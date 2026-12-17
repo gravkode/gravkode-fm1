@@ -15,7 +15,10 @@
 
 ---
 
-Поточна версія: **0.44.1**: працюють новіші FM-1 (продаються з осені 2026, логотип M-VAVE під екраном): SAVE
+Поточна версія: **0.45.0**: Terykons на сьогоднішній fm1-base (грудень 2026, підмодуль у `base/`) з усім, що
+платформа отримала з жовтня: виправлення для новіших FM-1, USB, другого ядра, TRS MIDI. USB-аудіо тепер завжди десять
+каналів (мікс на 1-2, кожна доріжка на 3–10; перемикача STEREO / MULTI більше немає), як і раніше на годиннику
+комп'ютера; звук і сторінки як у 0.44. Встановлення з сайту: [https://gravkode.github.io/gravkode-fm1/install/](https://gravkode.github.io/gravkode-fm1/install/). 0.44.1: працюють новіші FM-1 (продаються з осені 2026, логотип M-VAVE під екраном): SAVE
 зберігає все, оновлення запускаються (їхній чип флешу UC25HQ80 тепер відомий), а екран отримує власне налаштування
 M-VAVE (більше немає блідих кольорів чи чорного екрана). 0.44.0: шоу: коли FM-1 грає й нічого не чіпати (30 с, GLO → SCREEN, K3 SHOW), увесь
 екран стає картиною музики: за кожен крок ряд териконів, що відпливає до горизонту, піки там, де починаються ноти;
@@ -89,7 +92,7 @@ SELECT перемикає їх швидко.
   зберігаються з її звуком, локаються на кроках.
 - **Налаштування зберігаються** після вимкнення й оновлення прошивки.
 - **MIDI:** вхід по USB і TRS, вихід по USB, у кожної доріжки свій канал на вибір (сторінка MIDI на GLO); FM-1 працює
-  і як **USB-звукова карта**: мікс у стерео або (MULTI, сторінка USB на GLO) мікс і кожна доріжка на окремому вході
+  і як **USB-звукова карта**: мікс на входах 1-2 і кожна доріжка на окремому вході, 3–10 (мультитрек у DAW)
   (на Mac режим мікрофона DAW «Стандартний», не «Ізоляція голосу»: посібник, розділ 10).
 - **Розрахунок голосів на двох ядрах** і **сторінка DEBUG**: середнє й пікове навантаження, час обробки, пропуски
   аудіо та вимкнення голосів.
@@ -110,7 +113,7 @@ SELECT перемикає їх швидко.
 | ENV | ENV (синтової доріжки) | ATTACK (0–2 с) | DECAY (0–2 с, до 70 %) | RELEASE (0–4 с) |
 | GLO | GLO | VOICES доріжки (OFF, MONO, 2, 3, 4; усього чотири) | VELOCITY (ON, OFF) | METRONOME (OFF, REC, COUNT) |
 | GLO ще раз | MIDI | CHANNEL: канал доріжки (OFF, 1–16) | IN (SELECTED, CHANNELS) | CLOCK (OFF, IN, OUT, IN+OUT) |
-| GLO ще раз | USB | AUDIO: STEREO (мікс на 1-2, звук комп'ютера через FM-1) або MULTI (мікс на 1-2, кожна доріжка на своєму вході, 3–10) | — | — |
+| GLO ще раз | USB | Входи комп'ютера: мікс на 1-2, кожна доріжка на своєму, 3–10 (без ручок) | — | — |
 | GLO ще раз | SCREEN | THEME: кольори екрана (TEAL, AMBER, CYAN, ICE, GREEN, LIME, VIOLET, PINK, RED, MONO) | SKY: небо HOME (OFF, DAY, NIGHT) | SHOW: шоу, коли стільки грає без дотику (OFF, 10 S, 30 S, 1 MIN, 2 MIN) |
 | FX | HALL | AMOUNT (скільки йде в реверб) | TIME (довжина хвоста) | TONE (від темного до яскравого) |
 | FX ще раз | TAPE | QUALITY (DIGITAL, VINTAGE, CLEAN TAPE, DIRTY TAPE) | DIFFUSE | MOD (рух хвоста) |
@@ -179,33 +182,32 @@ K1 — TIMBRE, K2 — MORPH, K3 — HARMONICS (на екрані — свої н
 
 ## Встановлення
 
-1. Зберіть або завантажте пакет `terykons-ВЕРСІЯ.fwsc`.
-2. Зберіть сайт і запустіть його (або використайте опублікований):
+У Chrome або Edge відкрийте [https://gravkode.github.io/gravkode-fm1/install/](https://gravkode.github.io/gravkode-fm1/install/), підключіть FM-1 по USB (кабель
+для даних) і натисніть Install. На сайті також посібник і Terykons у браузері: грати мишею чи клавіатурою.
 
-   ```bash
-   python3 tools/make_site.py terykons terykons/build/terykons-0.44.1.fwsc 0.44.1 terykons/build/site
-   python3 -m http.server 8080 --directory terykons/build/site
-   ```
-
-3. У Chrome або Edge відкрийте `http://localhost:8080/install/`, підключіть FM-1 по USB і натисніть Install.
+З власної збірки: `python3 base/tools/make_site.py terykons terykons/build/terykons-0.45.0.fwsc 0.45.0
+terykons/build/site`, потім `python3 -m http.server 8080 --directory terykons/build/site` і
+`http://localhost:8080/install/`.
 
 З тієї ж сторінки можна повернути заводську прошивку M-VAVE. Встановлення — на ваш власний ризик.
 
 ## Збирання
 
-Terykons збирається інструментом fm1-base `tools/build.py`: потрібен тулчейн JieLi (Linux x86-64; на macOS він
-запускається в Docker) і AC79 SDK від JieLi.
+Terykons — застосунок на fm1-base (`base/`, git-підмодуль, у ньому felucca-bsp як `base/bsp`): клонуйте разом із
+підмодулями. Збирається інструментом fm1-base `tools/build.py`: потрібні тулчейн JieLi (Linux x86-64; на macOS він
+запускається в Docker), AC79 SDK від JieLi і Python із Pillow.
 
 ```bash
+git clone --recursive https://github.com/gravkode/gravkode-fm1
 export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/fw-AC79_AIoT_SDK"
-python3 tools/build.py terykons --release 0.44.1      # terykons/build/terykons-0.44.1.fwsc
-python3 tools/build.py terykons --host                # симулятор для тестів:
+python3 base/tools/build.py terykons --release 0.45.0   # terykons/build/terykons-0.45.0.fwsc
+python3 base/tools/build.py terykons --host             # симулятор для тестів:
 terykons/build/host/terykons_host terykons/tests/basic.txt terykons/build/host
-python3 tools/build.py terykons --web                 # емулятор у браузері (Emscripten)
+python3 base/tools/build.py terykons --web              # емулятор у браузері (Emscripten)
 ```
 
 Тести (`terykons/tests/`): `basic.txt` (клавіші, октава, збереження, MIDI), `engines.txt` (усі рушії звучать),
-`voices.txt` (поліфонія, MONO, velocity), `fx.txt` (ефект: HALL, TAPE, ECHO, його озеро, збереження, старі налаштування), `arp.txt` (арпеджіатор), `locks.txt` (параметр-локи), `envlfo.txt` (ENV і LFO кожної синтової доріжки), `tap.txt` (tap tempo), `midi.txt` (сторінка MIDI на GLO: канали, IN, CLOCK), `usb.txt` (сторінка USB на GLO: STEREO, MULTI, кожна доріжка на своєму вході), `copy.txt` (копіювання, вставка й очищення патернів), `chain.txt` (ланцюжки),
+`voices.txt` (поліфонія, MONO, velocity), `fx.txt` (ефект: HALL, TAPE, ECHO, його озеро, збереження, старі налаштування), `arp.txt` (арпеджіатор), `locks.txt` (параметр-локи), `envlfo.txt` (ENV і LFO кожної синтової доріжки), `tap.txt` (tap tempo), `midi.txt` (сторінка MIDI на GLO: канали, IN, CLOCK), `usb.txt` (USB-аудіо: мікс і кожна доріжка на своєму вході), `copy.txt` (копіювання, вставка й очищення патернів), `chain.txt` (ланцюжки),
 `seq.txt` (секвенсор), `rec.txt` (живий запис, метроном), `theme.txt` (кольори екрана й небо), `mixer.txt`
 (мікшер), `pan.txt` (PAN: обидва боки, збереження, старі налаштування), `show.txt` (шоу: коли вмикається й вимикається, SHOW, старі налаштування), `browser.txt` (терикони HOME, браузер пресетів), `playback.txt` (усі вісім доріжок грають, розподіл
 голосів VOICES), `tracks.txt` (синтові доріжки), `drums.txt` (барабанні доріжки), `patterns.txt` (патерни),
@@ -217,14 +219,13 @@ python3 tools/build.py terykons --web                 # емулятор у бр
 | Шлях | Що |
 | --- | --- |
 | `terykons/` | Сама прошивка: застосунок (`app.c`), DSP (`dsp/`: рушії Plaits по голосах, ефект, мікшер), голоси й модуляція (`synth/`), Plaits, реверб Beads та інший сторонній код (`vendor/`), тести, документація, сторінка сайту |
-| `device/`, `include/`, `lib/`, `host/`, `web/`, `tools/` | Платформа fm1-base: робота з FM-1, симулятор, емулятор, інсталятор, збирання ([FM1-BASE.md](FM1-BASE.md)) |
-| `bsp/` | felucca-bsp: підтримка чипа й плати FM-1 |
-| `template/`, `tests/`, `ble/` | Еталонний застосунок fm1-base і тести платформи, стек Bluetooth (у Terykons не збирається) |
+| `base/` | fm1-base (підмодуль: [gravkode/fm1-base](https://github.com/gravkode/fm1-base), гілка `terykons`: основа Charles Vestal із кількома змінами Terykons зверху): платформа FM-1, симулятор, емулятор, інсталятор, збирання ([base/README.md](base/README.md)); у ній felucca-bsp, `base/bsp` ([gravkode/felucca-bsp](https://github.com/gravkode/felucca-bsp), гілка `terykons`) |
+| `tools/` | Власні інструменти Terykons: `uac_check.py` і `uac_record.swift` (перевірка USB-аудіо покадрово на Mac), `grav_debug.py` (лічильники DEBUG по USB) |
 
 ## Автори й ліцензії
 
 - Основа: **fm1-base** (Charles Vestal) і **felucca-bsp** (Leo Kuroshita, Hügelton Instruments), MPL-2.0; див.
-  [CREDITS.md](CREDITS.md) і [LICENSING.md](LICENSING.md).
+  [base/CREDITS.md](base/CREDITS.md) і [base/LICENSING.md](base/LICENSING.md).
 - Звукові рушії — **Mutable Instruments Plaits**, реверб і стрічка — **Mutable Instruments Beads**, їхня бібліотека —
   **stmlib**; авторка — Émilie Gillet, ліцензія MIT ([terykons/vendor/plaits/LICENSE](terykons/vendor/plaits/LICENSE),
   [terykons/vendor/beads/LICENSE](terykons/vendor/beads/LICENSE)); що ще взято зі сторони й під якими

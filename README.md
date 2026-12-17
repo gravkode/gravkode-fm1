@@ -15,7 +15,10 @@ reverb, all on the FM-1's own panel and screen.
 
 ---
 
-Current version: **0.44.1**: the newer FM-1s (sold since autumn 2026, the M-VAVE logo under the screen) work:
+Current version: **0.45.0**: Terykons on today's fm1-base (December 2026, a submodule in `base/`), with what the
+platform gained since October: fixes for the newer FM-1s, the USB, the second core, TRS MIDI. USB audio is always the
+ten channels now (the mix on 1-2, each track on 3 to 10; the STEREO / MULTI switch gone), still on the computer's
+clock; the sound and the pages are as in 0.44. Installed from the site: [https://gravkode.github.io/gravkode-fm1/install/](https://gravkode.github.io/gravkode-fm1/install/). 0.44.1: the newer FM-1s (sold since autumn 2026, the M-VAVE logo under the screen) work:
 SAVE keeps everything and updates start (their UC25HQ80 flash chip is known now), and the screen gets M-VAVE's own
 setup (no more washed-out colours or a blank screen). 0.44.0: the show: left playing untouched (30 s, GLO's SCREEN K3 SHOW), the whole screen
 becomes a picture of the music, a row of terricons a step going back to the horizon, the peaks where notes begin;
@@ -89,7 +92,7 @@ hold HOME and turn SELECT to jump.
   its sound, lockable on the steps.
 - **Settings that stay** across a power cycle and a firmware update.
 - **MIDI** in over USB and TRS, out over USB, each track on a channel of its choosing (GLO's MIDI page); the FM-1 is
-  also a **USB sound card**: the mix in stereo, or (MULTI, GLO's USB page) the mix and each track on its own input
+  also a **USB sound card**: the mix on inputs 1-2 and each track on its own input, 3 to 10 (a multitrack in a DAW)
   (on a Mac, the DAW's Mic Mode Standard, not Voice Isolation: the manual, section 10).
 - **Two-core voice rendering** and a **DEBUG page** showing average/peak load, worker timing, audio xruns and voice cuts.
 - **A web installer** (Chrome or Edge), and the stock firmware back from the same page.
@@ -109,7 +112,7 @@ hold HOME and turn SELECT to jump.
 | ENV | ENV (the synth track's) | ATTACK (0 to 2 s) | DECAY (0 to 2 s, to 70 %) | RELEASE (0 to 4 s) |
 | GLO | GLO | VOICES, the track's (OFF, MONO, 2, 3, 4; four in all) | VELOCITY (ON, OFF) | METRONOME (OFF, REC, COUNT) |
 | GLO again | MIDI | CHANNEL: the track's (OFF, 1 to 16) | IN (SELECTED, CHANNELS) | CLOCK (OFF, IN, OUT, IN+OUT) |
-| GLO again | USB | AUDIO: STEREO (the mix on 1-2, the computer's sound through the FM-1) or MULTI (the mix on 1-2, each track on its own input, 3 to 10) | — | — |
+| GLO again | USB | The computer's inputs: the mix on 1-2, each track on its own, 3 to 10 (no knob) | — | — |
 | GLO again | SCREEN | THEME: the screen's colours (TEAL, AMBER, CYAN, ICE, GREEN, LIME, VIOLET, PINK, RED, MONO) | SKY: HOME's sky (OFF, DAY, NIGHT) | SHOW: the show after so long playing untouched (OFF, 10 S, 30 S, 1 MIN, 2 MIN) |
 | FX | HALL | AMOUNT (into the reverb) | TIME (the tail) | TONE (dark to bright) |
 | FX again | TAPE | QUALITY (DIGITAL, VINTAGE, CLEAN TAPE, DIRTY TAPE) | DIFFUSE | MOD (the tail's movement) |
@@ -174,33 +177,32 @@ manual has the details: [terykons/docs/MANUAL.md](terykons/docs/MANUAL.md).
 
 ## Install
 
-1. Build or download the package, `terykons-VERSION.fwsc`.
-2. Make the site and serve it (or use the published one):
+In Chrome or Edge, open [https://gravkode.github.io/gravkode-fm1/install/](https://gravkode.github.io/gravkode-fm1/install/), connect the FM-1 by USB (a data cable)
+and press Install. The site also has the manual and Terykons in the browser, played with the mouse or the keyboard.
 
-   ```bash
-   python3 tools/make_site.py terykons terykons/build/terykons-0.44.1.fwsc 0.44.1 terykons/build/site
-   python3 -m http.server 8080 --directory terykons/build/site
-   ```
-
-3. In Chrome or Edge, open `http://localhost:8080/install/`, connect the FM-1 by USB and press Install.
+From a build of your own: `python3 base/tools/make_site.py terykons terykons/build/terykons-0.45.0.fwsc 0.45.0
+terykons/build/site`, then `python3 -m http.server 8080 --directory terykons/build/site` and
+`http://localhost:8080/install/`.
 
 The same page writes M-VAVE's stock firmware back. Installing is at your own risk.
 
 ## Build
 
-Terykons builds with fm1-base's `tools/build.py`: JieLi's toolchain (Linux x86-64; on macOS it runs in Docker) and
-JieLi's AC79 SDK.
+Terykons is an app on fm1-base (`base/`, a git submodule, with felucca-bsp inside it as `base/bsp`): clone it with
+its submodules. It builds with fm1-base's `tools/build.py`: JieLi's toolchain (Linux x86-64; on macOS it runs in
+Docker), JieLi's AC79 SDK and Python with Pillow.
 
 ```bash
+git clone --recursive https://github.com/gravkode/gravkode-fm1
 export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/fw-AC79_AIoT_SDK"
-python3 tools/build.py terykons --release 0.44.1      # terykons/build/terykons-0.44.1.fwsc
-python3 tools/build.py terykons --host                # the simulator, for the tests:
+python3 base/tools/build.py terykons --release 0.45.0   # terykons/build/terykons-0.45.0.fwsc
+python3 base/tools/build.py terykons --host             # the simulator, for the tests:
 terykons/build/host/terykons_host terykons/tests/basic.txt terykons/build/host
-python3 tools/build.py terykons --web                 # the browser emulator (Emscripten)
+python3 base/tools/build.py terykons --web              # the browser emulator (Emscripten)
 ```
 
 The tests (`terykons/tests/`): `basic.txt` (keys, octave, saving, MIDI), `engines.txt` (every engine plays),
-`voices.txt` (polyphony, MONO, velocity), `fx.txt` (the effect: HALL, TAPE, ECHO, its lake, saving, older settings), `arp.txt` (the arpeggiator), `locks.txt` (parameter locks), `envlfo.txt` (each synth track's ENV and LFO), `tap.txt` (tap tempo), `midi.txt` (GLO's MIDI page: channels, IN, CLOCK), `usb.txt` (GLO's USB page: STEREO, MULTI, each track on its input), `copy.txt` (patterns copied, pasted, cleared), `chain.txt` (chains),
+`voices.txt` (polyphony, MONO, velocity), `fx.txt` (the effect: HALL, TAPE, ECHO, its lake, saving, older settings), `arp.txt` (the arpeggiator), `locks.txt` (parameter locks), `envlfo.txt` (each synth track's ENV and LFO), `tap.txt` (tap tempo), `midi.txt` (GLO's MIDI page: channels, IN, CLOCK), `usb.txt` (USB audio: the mix and each track on its input), `copy.txt` (patterns copied, pasted, cleared), `chain.txt` (chains),
 `dual_core.txt` (DEBUG and worker scheduling), `seq.txt` (the sequencer), `rec.txt` (live recording, the metronome), `theme.txt` (the screen's colours), `mixer.txt` (the mixer), `pan.txt` (PAN: each side, saving, older settings), `show.txt` (the show: when it starts and ends, SHOW, older settings), `browser.txt` (HOME's terricons, the presets' browser), `playback.txt` (all eight tracks playing, VOICES shared out), `tracks.txt` (the synth tracks), `drums.txt` (the drum tracks), `patterns.txt` (the patterns), `icons.txt` (the icons), `presets.txt` (browsing, saving, reboot and deferred/error writes), `sound_pages.txt` (advanced controls, all six FM operators, animation and migration), `seq_test.c` (its timing, to the sample, and
 `bank_test.c`, the patterns' flash: `run_seq_test.py`), `screens.txt` (the screenshots). More in
 [terykons/README.md](terykons/README.md).
@@ -210,14 +212,13 @@ The tests (`terykons/tests/`): `basic.txt` (keys, octave, saving, MIDI), `engine
 | Path | What |
 | --- | --- |
 | `terykons/` | Terykons: the app (`app.c`), its DSP (`dsp/`: Plaits' engines per voice, the effect, the mixer), its voices and modulation (`synth/`), the sequencer (`seq/`), Plaits, Beads' reverb and the other vendored code (`vendor/`), tests, docs, the site's page |
-| `device/`, `include/`, `lib/`, `host/`, `web/`, `tools/` | fm1-base: the FM-1 platform, the simulator, the emulator, the installer, the build ([FM1-BASE.md](FM1-BASE.md)) |
-| `bsp/` | felucca-bsp: the FM-1's chip and board support |
-| `template/`, `tests/`, `ble/` | fm1-base's reference app and its platform tests, its Bluetooth stack (not built into Terykons) |
+| `base/` | fm1-base (a submodule: [gravkode/fm1-base](https://github.com/gravkode/fm1-base), branch `terykons`: Charles Vestal's, with Terykons' few changes on top): the FM-1 platform, the simulator, the emulator, the installer, the build ([base/README.md](base/README.md)); felucca-bsp inside it, `base/bsp` ([gravkode/felucca-bsp](https://github.com/gravkode/felucca-bsp), branch `terykons`) |
+| `tools/` | Terykons' own: `uac_check.py` and `uac_record.swift` (USB audio checked frame by frame on a Mac), `grav_debug.py` (the DEBUG counters over USB) |
 
 ## Credits and licences
 
 - Built on **fm1-base** by Charles Vestal and **felucca-bsp** by Leo Kuroshita (Hügelton Instruments), MPL-2.0;
-  see [CREDITS.md](CREDITS.md) and [LICENSING.md](LICENSING.md).
+  see [base/CREDITS.md](base/CREDITS.md) and [base/LICENSING.md](base/LICENSING.md).
 - Sound engines: **Mutable Instruments Plaits**; reverb and tape: **Mutable Instruments Beads**; their library **stmlib**; by
   Émilie Gillet, MIT License ([terykons/vendor/plaits/LICENSE](terykons/vendor/plaits/LICENSE),
   [terykons/vendor/beads/LICENSE](terykons/vendor/beads/LICENSE)); what else is vendored and under which licence:

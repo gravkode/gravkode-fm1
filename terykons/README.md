@@ -32,11 +32,11 @@ a chunk behind the voices.
 K1 switches one/two-core processing; K2 clears peaks and counters. See
 [the debug guide](docs/DUAL_CORE_DEBUG.md) for measurements, automated tests and the device checklist.
 
-From the repository's root:
+From the repository's root (cloned with its submodules: `git clone --recursive`):
 
     export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/fw-AC79_AIoT_SDK"
-    python3 tools/build.py terykons                     # terykons/build/terykons.fwsc (no radio: no Bluetooth, WiFi)
-    python3 tools/build.py terykons --host              # the simulator, then each script:
+    python3 base/tools/build.py terykons                     # terykons/build/terykons.fwsc (no radio: no Bluetooth, WiFi)
+    python3 base/tools/build.py terykons --host              # the simulator, then each script:
     terykons/build/host/terykons_host terykons/tests/basic.txt terykons/build/host
     terykons/build/host/terykons_host terykons/tests/engines.txt terykons/build/host
     terykons/build/host/terykons_host terykons/tests/voices.txt terykons/build/host
@@ -56,32 +56,36 @@ From the repository's root:
     python3 terykons/tests/run_presets_test.py
     python3 terykons/tests/run_dual_core_test.py
     python3 terykons/tests/run_seq_test.py
-    python3 tools/build.py terykons --web               # the browser emulator: terykons/build/emu/
-    python3 tools/fm1_install.py terykons/build/terykons.fwsc
+    python3 base/tools/build.py terykons --web               # the browser emulator: terykons/build/emu/
+    python3 base/tools/fm1_install.py terykons/build/terykons.fwsc
 
 The JieLi toolchain is Linux x86-64: on macOS each tool runs in Docker (Docker Desktop running). The build needs
 Python with Pillow (the fonts).
 
 ## Release and site
 
-    python3 tools/build.py terykons --release 0.44.1    # terykons/build/terykons-0.44.1.fwsc, identity FM-1_73004401
-    python3 tools/build.py terykons --web
-    python3 tools/make_site.py terykons terykons/build/terykons-0.44.1.fwsc 0.44.1 terykons/build/site
+    python3 base/tools/build.py terykons --release 0.45.0    # terykons/build/terykons-0.45.0.fwsc, identity FM-1_73004500
+    python3 base/tools/build.py terykons --web
+    python3 base/tools/make_site.py terykons terykons/build/terykons-0.45.0.fwsc 0.45.0 terykons/build/site
 
 ## The pictures
 
-    python3 tools/build.py terykons --host --release 0.44.1   # (so GLO shows the version and identity)
+    python3 base/tools/build.py terykons --host --release 0.45.0   # (so GLO shows the version and identity)
     terykons/build/host/terykons_host terykons/tests/screens.txt terykons/docs/img
     python3 terykons/docs/img/compose.py
 
-## USB audio MULTI on the bench
+## USB audio on the bench
 
-A bench build sends sawtooths on the tracks' inputs (3 to 10) instead of the tracks, each frame a value of its own;
-recorded on a Mac, every frame is checked (lost, repeated or changed on the way):
+Terykons is an app on fm1-base (`base/`, gravkode/fm1-base's `terykons` branch: upstream with C++ units in the build,
+`plat_audio_debug`, `APP_PALETTES` and the USB audio below; felucca-bsp inside it, gravkode/felucca-bsp's `terykons`
+branch). USB audio is fm1.toml's `usb_audio_channels = 10` with `usb_audio_in_host_clock`: every channel the app's
+(`PLAT_USB_CH_ALL`), the render's block resampled to the computer's clock by a job on the second core
+(felucca-bsp `UA_MC_HC`; fm1-base's `tests/uac_mc_hc_test.c`). A bench build sends sawtooths on the tracks' inputs
+(3 to 10) instead of the tracks, each frame a value of its own; recorded on a Mac, every frame is checked (lost,
+repeated or changed on the way):
 
-    FM1B_UAC_SAW=1 python3 tools/build.py terykons --release 0.44.1-saw
-    python3 tools/fm1_install.py terykons/build/terykons-0.44.1-saw.fwsc
-    (GLO three times: USB; K1 to MULTI)
+    FM1B_UAC_SAW=1 python3 base/tools/build.py terykons
+    python3 base/tools/fm1_install.py terykons/build/terykons.fwsc
     python3 tools/uac_check.py --record 20
 
 `tools/uac_record.swift` records any input as the macOS driver hands it over (`uac_check.py` builds and runs it).

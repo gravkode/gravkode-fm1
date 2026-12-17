@@ -57,7 +57,9 @@ words = "words.tsv"
 # the site (tools/make_site.py, tools/publish_site.sh)
 tagline = "Hybrid DSP synthesizer for M-VAVE FM-1"
 repo = "https://github.com/gravkode/gravkode-fm1"
-# firmware.json, for firmware hubs (fm1-base docs/FIRMWARE-JSON.md); a release needs install too (the site's page)
+site = "https://gravkode.github.io/gravkode-fm1/"
+# firmware.json, for firmware hubs (fm1-base docs/FIRMWARE-JSON.md)
+install = "https://gravkode.github.io/gravkode-fm1/install/"
 author = "Kostiantyn Odynets"
 description = "Terykons turns the M-VAVE FM-1 into a hybrid DSP synthesizer and groovebox: four synth tracks on Plaits' 24 engines and four drum tracks, a sequencer of 64 steps with parameter locks, chains, an arpeggiator, a reverb and an echo after Beads, a mixer with pans, and a show of terricons for the screen. Over USB it is a sound card with the mix and every track on an input of its own, for a multitrack in a DAW."
 tags = ["synth", "groovebox", "sequencer", "drum-machine", "fm", "midi"]

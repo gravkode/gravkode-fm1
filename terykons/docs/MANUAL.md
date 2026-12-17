@@ -34,7 +34,8 @@ and the pattern stay across a power cycle. Until 0.36 it was called GRAV CODE.
 **Try it first:** the emulator on the site runs the same code in the browser, with sound, played with the mouse, a
 touch screen or the computer keyboard.
 
-**Install from the browser:** in Chrome or Edge, connect the FM-1 by USB (a data cable), open the installer and
+**Install from the browser:** in Chrome or Edge, connect the FM-1 by USB (a data cable), open the installer
+(https://gravkode.github.io/gravkode-fm1/install/) and
 press Install. The browser asks once to allow MIDI: allow it. Don't unplug the cable while it writes; the FM-1
 restarts into Terykons when it is done. Coming from another firmware, leave it running as it is: no update mode is
 needed.
@@ -103,7 +104,7 @@ From the top:
 | HOME | HOME's terricons (every track, 0.28) → TEMPO (0.36.2: TEMPO, SWING, LENGTH) → OSC → extra sound pages → OUTPUT → the terricons. A drum track: DRUM → SHAPE → OUTPUT. From step mode: the terricons. Hold HOME and turn SELECT to jump sound pages; with a white key, choose a pattern (several one after another: a chain, 0.41); with OCT-, OCT+, REC: copy, paste, clear it (0.40, section 5) |
 | LFO | The MOD page: the selected synth track's LFO RATE, LFO DEPTH, LFO DEST |
 | ENV | The ENV page: the selected synth track's ATTACK, DECAY, RELEASE |
-| GLO | The GLO page: VOICES, VELOCITY, METRONOME; again MIDI (0.39: the tracks' channels, IN, CLOCK); again USB (0.42: USB AUDIO, STEREO or MULTI, each track on its own channel); again SCREEN (THEME, the screen's colours; SKY; SHOW, 0.44: the show, section 5); again DEBUG (section 11) |
+| GLO | The GLO page: VOICES, VELOCITY, METRONOME; again MIDI (0.39: the tracks' channels, IN, CLOCK); again USB (0.42: the computer's inputs, the mix and each track on its own); again SCREEN (THEME, the screen's colours; SKY; SHOW, 0.44: the show, section 5); again DEBUG (section 11) |
 | FX | The effect's pages, again for the next (0.32): HALL, TAPE, ECHO (section 7). Lit while the effect runs |
 | ARP | The selected synth track's arpeggiator (0.34): ARP (MODE, RATE, OCTAVES), again ARP 2 (GATE, HOLD) (section 4). Lit while it is on |
 | EDIT | LOCK mode (0.35): tap, on or off; held with a white key, that step's locks cleared (section 5). Lit while on (0.32..0.34 free; FREEZE before) |
@@ -302,7 +303,7 @@ reverb's and the echo's tails spread over both sides as they always have. The pa
 side is 3 dB louder on that side than on either in the centre, and silent on the other, so it sounds as loud moved
 as it did in the middle. Every track in the centre, the sound is as before 0.43, sample for sample. PAN is not
 locked on a step (LOCK NOT ON THIS PAGE). Saved with the settings (SAVE); settings from before 0.43 have every track
-in the centre. In USB audio MULTI (section 10) the mix on 1-2 has the pans; each track's own input stays mono.
+in the centre. In USB audio (section 10) the mix on 1-2 has the pans; each track's own input stays mono.
 
 ### GLO (GLO)
 
@@ -340,19 +341,12 @@ three are saved with the settings (SAVE); settings from before 0.39 keep MIDI as
 
 ### USB (GLO again, 0.42)
 
-![GLO's USB page: AUDIO MULTI; above it each track with the computer's input it comes in on, S1 on 3 to D4 on 10; under it what 1-2 carry](img/screen-usb.png "The USB page")
+![GLO's USB page: the computer's inputs, 3 to 10 each with its track's name, S1 lit, and 1-2 the mix](img/screen-usb.png "The USB page")
 
-GLO again opens USB, what the computer gets over the cable (section 10):
-
-| Knob | Setting | Values |
-| --- | --- | --- |
-| K1 | AUDIO | STEREO (left, as it comes, as before 0.42): the mix to the computer on its inputs 1-2, and the computer's sound through the FM-1. MULTI (right): the mix on 1-2 and each track on an input of its own, S1 to S4 on 3 to 6, D1 to D4 on 7 to 10, at a fixed level, on the computer's clock (for a DAW: section 10); the computer's sound through the FM-1 as in STEREO (0.42.1; 0.42.0: none) |
-
-A turn reconnects the FM-1 to the computer (about a second): the computer finds it again with its new inputs (an
-app recording from it may need its audio device chosen again). In MULTI a Mac sees one device, Terykons FM-1 with
-10 inputs and 2 outputs (0.42.2; before, the input and the output were two). Above the knob every track with its input (the
-selected one lit; STEREO: a red dash, none of its own); under it what 1-2 carry. Saved with the settings (SAVE);
-settings from before 0.42 are STEREO.
+GLO again opens USB: what the computer gets over the cable (section 10), the mix on its inputs 1-2 and each track on
+an input of its own, S1 to S4 on 3 to 6, D1 to D4 on 7 to 10 (the selected track lit). The page has no knob: since
+0.45 the FM-1 is always these ten channels (0.42 to 0.44 had K1 AUDIO, STEREO or MULTI, and a turn reconnected it).
+A Mac sees one device, Terykons FM-1 with 10 inputs and 2 outputs.
 
 GLO again opens **SCREEN**: K1 THEME picks the screen's colours, at once, from ten palettes: TEAL (as it comes),
 AMBER (Terykons' until 0.25), CYAN, ICE, GREEN, LIME, VIOLET, PINK, RED and MONO, each shown under the knobs as
@@ -922,24 +916,23 @@ clock (24 a quarter note) and Stop (CLOCK OUT). No MIDI thru, no CC out.
 
 **MIDI clock in** (USB or TRS, CLOCK IN) leads the sequencer: section 5.
 
-**USB audio:** the FM-1 is also a USB sound card, 16-bit at 44.1 kHz, no driver needed. GLO's USB page (0.42) has
-two ways:
+**USB audio:** the FM-1 is also a USB sound card, 16-bit at 44.1 kHz, no driver needed: ten inputs and two outputs
+(GLO's USB page shows them; 0.42 to 0.44 also had a two-input STEREO way, chosen on that page):
 
-- **STEREO** (as it comes): a computer records the mix (inputs 1-2, at MASTER), and plays its own sound through the
-  FM-1's speaker and headphones, at MASTER.
-- **MULTI**: a computer records the mix on inputs 1-2 and each of the eight tracks on an input of its own: S1 on 3,
+- A computer records the mix on inputs 1-2 and each of the eight tracks on an input of its own: S1 on 3,
   S2 on 4, S3 on 5, S4 on 6, D1 on 7, D2 on 8, D3 on 9, D4 on 10 (a multitrack in a DAW). A track's input is its
   voices after its fader (VOL), as it plays in the mix, mono, without the effect (that is on 1-2 alone) and without
   its PAN (0.43: the mix on 1-2 has it; in the DAW a track is placed again on its own). All ten come
   at a fixed level whatever MASTER says: 6 dB under what a full MASTER gives the speaker (0.42.2; a hot drum stays
-  clean, where 0.42.0's tracks hit the limiter), on the computer's clock (0.42.1, below), about 7 ms later than in
-  STEREO. They carry the FM-1 alone: the computer's own playback through the FM-1 and the metronome's click are heard
-  but not sent (0.42.2; a DAW monitoring its inputs feeds nothing back), and the computer's sound comes through the
-  FM-1 as in STEREO.
+  clean, where 0.42.0's tracks hit the limiter), on the computer's clock (0.42.1, below), about 7 ms after the
+  FM-1's own output. They carry the FM-1 alone: the computer's own playback through the FM-1 and the metronome's
+  click are heard but not sent (0.42.2; a DAW monitoring its inputs feeds nothing back).
+- The computer plays its own sound through the FM-1's speaker and headphones, at MASTER.
 
-**Recording into a DAW: MULTI.** The FM-1's sound runs on its own clock, about 44,120 Hz by a Mac's (0.045 % fast).
-STEREO sends it so: a DAW that records from the FM-1 and plays through another device drifts from it and breaks
-the recording every few seconds (clicks, gaps). MULTI (0.42.1) converts it to the computer's own clock, exactly
+**Recording into a DAW.** The FM-1's sound runs on its own clock, about 44,120 Hz by a Mac's (0.045 % fast). Sent
+so (0.42.0's MULTI, and the STEREO way up to 0.44), a DAW that records from the FM-1 and plays through another device
+drifts from it and breaks the recording every few seconds (clicks, gaps). The FM-1 converts it to the computer's own
+clock (0.42.1), exactly
 44,100 frames a second by the cable, so the DAW can play through any device: the Mac's speakers, headphones, or the
 FM-1 (its output runs on the computer's clock too). It keeps a deeper buffer as well, so a busy FM-1 (the CPU high,
 the effect on) records without a hold. The DAW's sample rate must be 44100 (the FM-1 has 44.1 kHz alone): with an
@@ -956,12 +949,13 @@ Settings, Privacy & Security, Microphone).
 In Ableton Live, say: Preferences, Audio: Input Device Terykons FM-1, Output Device the one to hear it through
 (Terykons FM-1 too, or the Mac's), Sample Rate 44100; in Input Config the inputs 1/2 as a stereo pair and 3 to 10 as mono; then an audio track for
 each, its input the track's (3 for S1 and so on), armed. Monitoring the FM-1's inputs in the DAW while hearing the
-FM-1 itself plays them twice: leave monitoring off, or MASTER down. MULTI costs the FM-1 nothing it can hear: the
+FM-1 itself plays them twice: leave monitoring off, or MASTER down. Recording costs the FM-1 nothing it can hear: the
 work for the computer runs on its second core, after each block's sound is done (0.42.2; 0.42.1 spent 16 % of the
 first core on it, and a heavy patch with the effect then shed voices and broke up).
 
 Ten channels and the output at 44.1 kHz fill most of the full-speed USB the FM-1 has: they come in whole (checked on
-an FM-1 and macOS, every frame, the output playing); computers other than a Mac are not tested yet. Checked too: the
+an FM-1 and macOS, every frame, the output playing; again on 0.45's new base); computers other than a Mac are not
+tested yet. Checked too: the
 ten inputs read alike through CoreAudio's audio unit, a raw HAL IOProc and a stereo client, in Ableton Live 11 (its
 Mic Mode Standard) and in iZotope RX.
 

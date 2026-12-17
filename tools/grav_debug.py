@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Read Terykons' dual-core DEBUG counters over USB-MIDI, without changing settings."""
 import json
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "base" / "tools"))   # (fm1-base's fm1_remote)
 from fm1_remote import FM1
 
 HEADER = [0x7D, 0x47, 0x44]
