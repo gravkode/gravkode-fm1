@@ -15,8 +15,9 @@
 #include "seq/bank.h"
 #include "presets/presets.h"
 #include "presets/store.h"
-#if defined PLAT_USB_TRACKS
-_Static_assert(PLAT_USB_CH == GRAV_USB_CH, "USB audio MULTI: the mix and a channel for each track (fm1.toml usb_audio_tracks)");
+#if PLAT_USB_CH_ALL                         /* (0.45: fm1-base's channels, every one the app's, on the computer's clock) */
+_Static_assert(PLAT_USB_CH == GRAV_USB_CH && PLAT_USB_CH_STRIDE == GRAV_USB_CH,
+               "USB audio: the mix and a channel for each track (fm1.toml usb_audio_channels = 10, usb_audio_in_host_clock)");
 #endif
 
 _Static_assert(APP_BLOCK <= 256u, "dual-core voice buffers fit APP_BLOCK");
@@ -305,7 +306,7 @@ static const char *const PARAM_NAME[PAGE_N][3] = {
     [PAGE_ARP_2] = {"GATE", "HOLD", ""},
     [PAGE_TEMPO] = {"TEMPO", "SWING", "LENGTH"},
     [PAGE_MIDI] = {"CHANNEL", "IN", "CLOCK"},
-    [PAGE_USB] = {"AUDIO", "", ""},
+    [PAGE_USB] = {"", "", ""},
     [PAGE_PAN] = {"PAN", "", ""}
 };
 static const char *const MIDI_IN_NAME[2] = {"SELECTED", "CHANNELS"};
@@ -662,8 +663,11 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
     seq_event_t ev[SEQ_EVENTS];
     const uint32_t ne = seq_block(&seq, n, ev, SEQ_EVENTS);
     uint32_t pos = 0, k = 0;
-#ifdef PLAT_USB_TRACKS
-    int16_t *const trk = plat_usb_tracks();  /* (0.42) USB audio MULTI, recording: the mix and each track, apart */
+#if PLAT_USB_CH_ALL
+    uint32_t usb_run = 0;                    /* (0.42) USB audio, recording: the mix and each track, apart (0.45: the
+                                              * block fm1-base resamples to the computer's clock after the render) */
+    int16_t *const usb_p = plat_usb_ch(0, &usb_run);
+    int16_t *const trk = usb_p && usb_run >= n ? usb_p : 0;
 #else
     int16_t *const trk = 0;
 #endif
@@ -695,10 +699,6 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
         if (trk)
             memset(trk, 0, GRAV_USB_CH * n * sizeof *trk);
     }
-#ifdef PLAT_USB_TRACKS
-    if (trk)                                 /* (the metronome's click is heard, not sent) */
-        plat_usb_tracks_push();
-#endif
 }
 
 /* n samples of the voices (their LFO, the effect, MASTER), from where the last span left them */
@@ -1052,9 +1052,6 @@ void app_init(void)
         fx_params[i] = set.fx[i];
     fx_quality = set.fx_quality;
     synth_set_tracks(&synth, set.trk_voices);   /* (before the audio starts: no queue needed) */
-#ifdef PLAT_USB_TRACKS
-    plat_usb_audio_multi(set.usb_audio);     /* (0.42; before USB starts: presented so from the first) */
-#endif
 
     seq_init(&seq);
     seq.bpm = set.bpm;
@@ -1812,21 +1809,12 @@ static void glo_turn(uint32_t index, int32_t e)
     }
 }
 
-/* (0.42) GLO's USB: K1 AUDIO, STEREO (the mix to the computer on 1-2, and its sound through the FM-1) or MULTI (the mix
- * on 1-2 and each track on 3..10, dry; its sound through the FM-1 as ever). USB reconnects (about a second) */
+/* (0.42) GLO's USB: 0.42..0.44's K1 AUDIO (STEREO or MULTI) gone in 0.45: the FM-1 is always the ten channels (the mix
+ * on 1-2, each track on 3..10, dry; the computer's sound through the FM-1 as ever). The page shows them; no knob */
 static void usb_turn(uint32_t index, int32_t e)
 {
-    if (index)
-        return;
-#ifdef PLAT_USB_TRACKS
-    const uint8_t multi = e > 0;
-    if (multi != set.usb_audio) {
-        set.usb_audio = multi;
-        set_dirty = 1;
-        plat_usb_audio_multi(multi);
-    }
-#endif
-    app_say("USB AUDIO", set.usb_audio ? "MULTI" : "STEREO");
+    (void)index;
+    (void)e;
 }
 
 static void channel_text(uint32_t c, char *t)   /* (0.39) a track's MIDI channel: 1..16, or OFF */
@@ -4065,14 +4053,9 @@ static void knob_own(uint32_t i, knob_t *k)
         k->frac = (int32_t)theme_at() * 25600 / (int32_t)(THEMES - 1u);
         return;
     }
-    if (active_page == PAGE_USB) {           /* (0.42) K1 AUDIO; K2, K3 none */
+    if (active_page == PAGE_USB) {           /* (0.42; 0.45: no knob) */
         k->name = PARAM_NAME[PAGE_USB][i];
-        if (i) {
-            k->frac = KNOB_NONE;
-            return;
-        }
-        text_cat(k->value, set.usb_audio ? "MULTI" : "STEREO");
-        k->frac = set.usb_audio ? 25600 : 0;
+        k->frac = KNOB_NONE;
         return;
     }
     if (active_page == PAGE_MIDI) {          /* (0.39) */
@@ -4335,8 +4318,8 @@ static int animate_dials(uint32_t now)
     ui.dial_at = now;
     if (active_page == PAGE_SCREEN)          /* (THEME and SKY: K3 none) */
         ui.dial_dirty &= 3u;
-    if (active_page == PAGE_USB)             /* (AUDIO alone) */
-        ui.dial_dirty &= 1u;
+    if (active_page == PAGE_USB)             /* (0.45: none) */
+        ui.dial_dirty = 0;
     if (!ui.dial_dirty) return 0;
     /* One 80-wide tile of the row per frame (~2.5 ms SPI), even when a preset changes all three values at once. */
     uint32_t dial = ui.dial_next;
@@ -6023,24 +6006,21 @@ static void draw_midi_page(void)
     }
 }
 
-/* (0.42) GLO's USB: K1 AUDIO; above it the computer's input each track comes in on (MULTI: 3..10; STEREO: none, a red
- * dash), under it what 1-2 carry */
+/* (0.42) GLO's USB: the computer's inputs, each track's (3..10) by its name, the mix on 1-2 (0.45: always; 0.42..0.44
+ * had K1 AUDIO, STEREO or MULTI) */
 static void draw_usb_page(void)
 {
-    int32_t h, r;
     char t[8];
-    draw_dials(knob_row(&h, &r), 1u, 0);
+    cv_text(8, 30, &FONT_XS, "USB AUDIO: THE COMPUTER'S INPUTS", C_GRAY);
     for (uint32_t k = 0; k < SYNTH_TRACKS; k++) {
-        const int32_t x = 6 + (int32_t)k * 29;
-        cv_text(x, 26, &FONT_T, TRACK_NAME[k], k == track_sel ? C_HI : C_GRAY);
-        t[0] = '-', t[1] = 0;
-        if (set.usb_audio)
-            int_text((int32_t)k + 3, t);
-        cv_text(x + text_w(&FONT_T, TRACK_NAME[k]) + 2, 26, &FONT_T, t, set.usb_audio ? C_WHITE : C_RED);
+        const int32_t x = 10 + (int32_t)(k % 4u) * 56, y = 56 + (int32_t)(k / 4u) * 26;
+        int_text((int32_t)k + 3, t);
+        cv_text(x, y, &FONT_B, t, C_WHITE);
+        cv_text(x + text_w(&FONT_B, t) + 5, y + 2, &FONT_XS, TRACK_NAME[k], k == track_sel ? C_HI : C_GRAY);
     }
-    cv_text(8, 130, &FONT_XS, "1-2", C_GRAY);
-    cv_text(30, 130, &FONT_XS, set.usb_audio ? "THE MIX; EACH TRACK DRY ON ITS OWN" : "THE MIX; THE COMPUTER PLAYS HERE TOO",
-            C_WHITE);
+    cv_text(10, 112, &FONT_B, "1-2", C_WHITE);
+    cv_text(10 + text_w(&FONT_B, "1-2") + 5, 114, &FONT_XS, "THE MIX", C_GRAY);
+    cv_text(8, 130, &FONT_XS, "EACH TRACK DRY; THE COMPUTER PLAYS HERE TOO", C_GRAY);
 }
 
 /* GLO's SCREEN: THEME as a knob; beside it every palette in the knob's order, five a row: a swatch of its two
@@ -6998,13 +6978,14 @@ int app_expect(const char *what, int *got)
     }
     else if (!strcmp(what, "midi_clock"))
         *got = set.midi_clock;
-    else if (!strcmp(what, "usb_audio"))     /* (0.42) GLO's USB: AUDIO; the loudest sample in the last render's USB
-                                              * audio of a track (usb_trk<track>) or the mix (usb_mix its left,
-                                              * usb_mixr its right, 0.43; -1: not MULTI) */
-        *got = set.usb_audio;
-#ifdef PLAT_USB_TRACKS
+    else if (!strcmp(what, "usb_audio"))     /* (0.42) the ten channels (0.45: always 1); the loudest sample in the last
+                                              * render's USB audio of a track (usb_trk<track>) or the mix (usb_mix its
+                                              * left, usb_mixr its right, 0.43; -1: none) */
+        *got = PLAT_USB_CH_ALL;
+#if PLAT_USB_CH_ALL
     else if (!strcmp(what, "usb_side")) {   /* (0.43) the mix's loudest left sample less its loudest right one */
-        const int16_t *b = plat_usb_tracks();
+        uint32_t run;
+        const int16_t *b = plat_usb_ch(0, &run);
         int l = 0, r = 0;
         for (uint32_t i = 0; b && i < APP_BLOCK; i++) {
             const int x = b[i * GRAV_USB_CH], y = b[i * GRAV_USB_CH + 1];
@@ -7014,7 +6995,8 @@ int app_expect(const char *what, int *got)
         *got = l - r;
     }
     else if (!strncmp(what, "usb_trk", 7) || !strcmp(what, "usb_mix") || !strcmp(what, "usb_mixr")) {
-        const int16_t *b = plat_usb_tracks();
+        uint32_t run;
+        const int16_t *b = plat_usb_ch(0, &run);
         const uint32_t c = what[4] == 'm' ? (what[7] == 'r' ? 1u : 0u) : 2u + (uint32_t)atoi(what + 7) % SYNTH_TRACKS;
         int peak = -1;
         if (b) {

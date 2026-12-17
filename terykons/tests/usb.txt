@@ -1,12 +1,11 @@
-# GLO's USB page (0.42): GLO three times (GLO, MIDI, USB). K1 AUDIO: STEREO (as before: the mix to the computer on its
-# inputs 1-2, and the computer's sound through the FM-1) or MULTI (the mix on 1-2, MASTER aside, and each track on
-# 3..10, dry, after its fader; 0.42.1: the computer's sound through the FM-1 as in STEREO). The simulator records all
-# along in MULTI: usb_trk<t> is track t's loudest sample in the last render, usb_mix the mix's (-1: STEREO). Saved with
-# the settings; older: STEREO.
+# GLO's USB page (0.42): GLO three times (GLO, MIDI, USB). USB audio is the ten channels (0.45: always; 0.42..0.44 had
+# K1 AUDIO, STEREO or MULTI): the mix on the computer's inputs 1-2, MASTER aside, and each track on 3..10, dry, after
+# its fader; the computer's sound through the FM-1 as ever. The page shows them; its knobs do nothing. usb_trk<t> is
+# track t's loudest sample in the last render's USB audio, usb_mix the mix's (fm1-base's plat_usb_ch block, every
+# channel Terykons': PLAT_USB_CH_ALL)
 #   terykons/build/host/terykons_host terykons/tests/usb.txt terykons/build/host
 wait 600
-expect usb_audio 0
-expect usb_trk0 -1
+expect usb_audio 1
 # GLO's round: GLO, MIDI, USB, SCREEN, DEBUG, GLO
 tap GLO
 wait 30
@@ -31,19 +30,13 @@ wait 30
 tap GLO
 wait 30
 expect page 18
-listen
-# K2, K3: none
+# its knobs: nothing
+turn K1 1
 turn K2 1
 turn K3 1
 wait 30
-expect usb_audio 0
 expect dirty 0
-# MULTI: silence on every track and the mix
-turn K1 1
-wait 30
-expect usb_audio 1
-said USB AUDIO MULTI
-expect dirty 1
+# silence on every track and the mix
 wait 30
 expect usb_trk0 0
 expect usb_trk4 0
@@ -72,40 +65,21 @@ key 0 up
 wait 600
 turn SELECT -4
 wait 30
-# its fader: S1 at VOL 0 is silent on its channel (the tracks after their faders)
+# its fader: S1 at VOL 0 is silent on its channel (the tracks after their faders); played over MIDI (the mixer's keys
+# mute and solo)
 tap SEL
 wait 30
 turn K1 -100
 wait 30
-key 0 down 100 0
+midi 90 3C 64
 wait 200
 expect usb_trk0 0
-key 0 up
+midi 80 3C 00
 wait 300
 turn K1 100
 wait 30
-tap GLO
-wait 30
-expect page 18
-# STEREO again: no tracks
-turn K1 -1
-wait 30
-expect usb_audio 0
-said USB AUDIO STEREO
-expect usb_trk0 -1
-expect usb_mix -1
-turn K1 1
-wait 30
-# saved: a restart keeps it
-tap SAVE
+midi 90 3C 64
+wait 200
+expect usb_trk0 >100
+midi 80 3C 00
 wait 300
-reboot
-wait 600
-expect usb_audio 1
-expect usb_trk0 0
-# settings as 0.37..0.38 saved them: STEREO
-save038
-reboot
-wait 600
-expect usb_audio 0
-expect usb_trk0 -1
