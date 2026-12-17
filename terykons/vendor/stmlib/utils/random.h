@@ -32,7 +32,7 @@
 #include "stmlib/stmlib.h"
 // Terykons: Plaits and Beads can run on different FM-1 cores.
 #ifdef PLAT_HOST
-extern "C" uint32_t plat_cpu_index(void);
+extern "C" uint32_t plat_core(void);
 #else
 #include "fm1_core.h"  // inline core register read: no function call for each random sample
 #endif
@@ -64,7 +64,7 @@ class Random {
  private:
   static inline uint32_t& State() {
 #ifdef PLAT_HOST
-    return rng_state_[plat_cpu_index() & 1u];
+    return rng_state_[plat_core() & 1u];
 #else
     return rng_state_[fm1_cnum() & 1u];
 #endif

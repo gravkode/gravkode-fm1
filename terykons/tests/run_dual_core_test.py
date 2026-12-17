@@ -13,6 +13,6 @@ if not objects:
     raise SystemExit("Run tools/build.py terykons --host first")
 exe = out / "dual_core_test"
 subprocess.run([os.environ.get("CXX", "c++"), "-std=c++11", "-O2", "-ffp-contract=off", "-pthread",
-                "-DPLAT_HOST", "-I" + str(app), "-I" + str(app / "vendor"), "-I" + str(root / "include"),
+                "-DPLAT_HOST", "-I" + str(app), "-I" + str(app / "vendor"), "-I" + str(root / "base" / "include"),
                 str(app / "tests" / "dual_core_test.cpp"), *map(str, objects), "-lm", "-o", str(exe)], check=True)
 sys.exit(subprocess.run([str(exe)]).returncode)

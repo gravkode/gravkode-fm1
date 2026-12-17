@@ -13,6 +13,6 @@ exe = out / "seq_test"
 cc = [os.environ.get("CC", "cc"), "-std=c99", "-O2", "-Wall", "-Wextra", "-I" + str(app)]
 subprocess.run([*cc, str(app / "tests" / "seq_test.c"), str(app / "seq" / "seq.c"), "-o", str(exe)], check=True)
 bank = out / "bank_test"
-subprocess.run([*cc, "-I" + str(app.parent / "include"), str(app / "tests" / "bank_test.c"),
+subprocess.run([*cc, "-I" + str(app.parent / "base" / "include"), str(app / "tests" / "bank_test.c"),
                 str(app / "seq" / "bank.c"), str(app / "seq" / "seq.c"), "-o", str(bank)], check=True)
 sys.exit(subprocess.run([str(exe)]).returncode or subprocess.run([str(bank)]).returncode)

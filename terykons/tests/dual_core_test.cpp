@@ -26,7 +26,7 @@ static std::atomic<bool> running(false);
 static std::atomic<unsigned> overlaps(0);
 static unsigned dispatched;
 
-extern "C" uint32_t plat_cpu_index(void) { return core_index; }
+extern "C" uint32_t plat_core(void) { return core_index; }
 extern "C" uint32_t plat_ticks24(void) {
     if (!core_index && running.load()) ++overlaps;
     return uint32_t(std::chrono::duration_cast<std::chrono::nanoseconds>(

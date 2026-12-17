@@ -4612,6 +4612,21 @@ static void draw_moon(int32_t cx, int32_t cy, int32_t base, float time)
     }
 }
 
+/* (0.45: here, it was fm1-base's device/gfx.c before) c over what is on the canvas, each channel the brighter of the
+ * two: light over light (a ring crossing a ring) adds up to the brighter, never darkens it */
+static inline void cv_glow(int32_t x, int32_t y, uint16_t c)
+{
+    y += cv_oy;
+    if ((uint32_t)x < cv_w && y >= cv_y0 && y < cv_y1) {
+        uint16_t *p = &cv_px[(uint32_t)y * cv_w + (uint32_t)x];
+        const uint32_t o = swap16(*p);
+        const uint32_t r = (c & 0xF800u) > (o & 0xF800u) ? c & 0xF800u : o & 0xF800u;
+        const uint32_t g = (c & 0x07E0u) > (o & 0x07E0u) ? c & 0x07E0u : o & 0x07E0u;
+        const uint32_t b = (c & 0x001Fu) > (o & 0x001Fu) ? c & 0x001Fu : o & 0x001Fu;
+        *p = swap16(r | g | b);
+    }
+}
+
 /* the canvas's pixel at (x, y), or black off it (what a see-through thing is drawn over) */
 static uint16_t cv_get(int32_t x, int32_t y)
 {

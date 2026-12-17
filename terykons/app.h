@@ -11,6 +11,13 @@
 #define APP_SPLASH                       /* (0.36) app_splash: the logo, Terykons under its ridge */
 void app_splash(void);
 #define APP_PALETTE 6u                   /* (0.25.1) device/gfx.c PALETTES: TEAL (amber until 0.25) */
+/* (0.45) Terykons' own palettes, after fm1-base's five (GREEN, AMBER, CYAN, RED, MONO): 5..9, as saved (set.theme) */
+#define APP_PALETTES \
+    {"VIOLET", {NEUTRALS, RGB(146, 112, 255), RGB(198, 172, 255)}}, \
+    {"TEAL", {NEUTRALS, RGB(30, 196, 170), RGB(120, 236, 212)}}, \
+    {"ICE", {NEUTRALS, RGB(92, 156, 255), RGB(172, 208, 255)}}, \
+    {"PINK", {NEUTRALS, RGB(236, 72, 150), RGB(255, 142, 198)}}, \
+    {"LIME", {NEUTRALS, RGB(150, 206, 40), RGB(204, 240, 112)}},
 #define APP_BLOCK 256u                   /* frames per audio block: 5.8 ms at 44.1 kHz */
 #define APP_TOUCH                        /* velocity and pressure from the keys (lib/touch.h) */
 #define APP_OVERLOAD                     /* app_overload: the render ran long, a voice falls silent */
