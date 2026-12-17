@@ -53,6 +53,7 @@
 #include "fm1_audio.h"
 #include "fm1_adc.h"
 #include "fm1_lcd_hw.h"
+#include "fm1_flash_ok.h"                       /* (0.44.1) the flash parts the storage may use */
 #include "fm1_flash.h"
 #include "fm1_xip.h"
 #include "fm1_perf.h"

@@ -15,7 +15,9 @@
 
 ---
 
-Поточна версія: **0.44.0**: шоу: коли FM-1 грає й нічого не чіпати (30 с, GLO → SCREEN, K3 SHOW), увесь
+Поточна версія: **0.44.1**: працюють новіші FM-1 (продаються з осені 2026, логотип M-VAVE під екраном): SAVE
+зберігає все, оновлення запускаються (їхній чип флешу UC25HQ80 тепер відомий), а екран отримує власне налаштування
+M-VAVE (більше немає блідих кольорів чи чорного екрана). 0.44.0: шоу: коли FM-1 грає й нічого не чіпати (30 с, GLO → SCREEN, K3 SHOW), увесь
 екран стає картиною музики: за кожен крок ряд териконів, що відпливає до горизонту, піки там, де починаються ноти;
 кнопка чи ручка його завершує. 0.43.1: логотип при ввімкненні без бірюзового сонця за териконами. 0.43.0: панорама: SEL ще раз із мікшера відкриває PAN, і K1 ставить вибрану доріжку від
 крайнього ліва до крайнього права (L50, C, R50), у кожної доріжки пан-регулятор і індикатори зліва й справа; у центрі
@@ -181,7 +183,7 @@ K1 — TIMBRE, K2 — MORPH, K3 — HARMONICS (на екрані — свої н
 2. Зберіть сайт і запустіть його (або використайте опублікований):
 
    ```bash
-   python3 tools/make_site.py terykons terykons/build/terykons-0.44.0.fwsc 0.44.0 terykons/build/site
+   python3 tools/make_site.py terykons terykons/build/terykons-0.44.1.fwsc 0.44.1 terykons/build/site
    python3 -m http.server 8080 --directory terykons/build/site
    ```
 
@@ -196,7 +198,7 @@ Terykons збирається інструментом fm1-base `tools/build.py`
 
 ```bash
 export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/fw-AC79_AIoT_SDK"
-python3 tools/build.py terykons --release 0.44.0      # terykons/build/terykons-0.44.0.fwsc
+python3 tools/build.py terykons --release 0.44.1      # terykons/build/terykons-0.44.1.fwsc
 python3 tools/build.py terykons --host                # симулятор для тестів:
 terykons/build/host/terykons_host terykons/tests/basic.txt terykons/build/host
 python3 tools/build.py terykons --web                 # емулятор у браузері (Emscripten)

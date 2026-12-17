@@ -15,7 +15,9 @@ reverb, all on the FM-1's own panel and screen.
 
 ---
 
-Current version: **0.44.0**: the show: left playing untouched (30 s, GLO's SCREEN K3 SHOW), the whole screen
+Current version: **0.44.1**: the newer FM-1s (sold since autumn 2026, the M-VAVE logo under the screen) work:
+SAVE keeps everything and updates start (their UC25HQ80 flash chip is known now), and the screen gets M-VAVE's own
+setup (no more washed-out colours or a blank screen). 0.44.0: the show: left playing untouched (30 s, GLO's SCREEN K3 SHOW), the whole screen
 becomes a picture of the music, a row of terricons a step going back to the horizon, the peaks where notes begin;
 a button or a knob ends it. 0.43.1: the logo at power-on without the teal sun behind the terricons. 0.43.0: panning: SEL again from the mixer opens PAN, and K1 places the selected track from
 full left to full right (L50, C, R50), a pan pot and a left and right meter for each track; the centre sounds as
@@ -176,7 +178,7 @@ manual has the details: [terykons/docs/MANUAL.md](terykons/docs/MANUAL.md).
 2. Make the site and serve it (or use the published one):
 
    ```bash
-   python3 tools/make_site.py terykons terykons/build/terykons-0.44.0.fwsc 0.44.0 terykons/build/site
+   python3 tools/make_site.py terykons terykons/build/terykons-0.44.1.fwsc 0.44.1 terykons/build/site
    python3 -m http.server 8080 --directory terykons/build/site
    ```
 
@@ -191,7 +193,7 @@ JieLi's AC79 SDK.
 
 ```bash
 export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/fw-AC79_AIoT_SDK"
-python3 tools/build.py terykons --release 0.44.0      # terykons/build/terykons-0.44.0.fwsc
+python3 tools/build.py terykons --release 0.44.1      # terykons/build/terykons-0.44.1.fwsc
 python3 tools/build.py terykons --host                # the simulator, for the tests:
 terykons/build/host/terykons_host terykons/tests/basic.txt terykons/build/host
 python3 tools/build.py terykons --web                 # the browser emulator (Emscripten)

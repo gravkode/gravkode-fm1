@@ -113,19 +113,14 @@ static void lcd_blit(uint32_t x, uint32_t y, uint32_t w, uint32_t h, const uint1
 #endif
 }
 
-/* ST7789V init: reset, then 16-bit colour, scan direction and IPS inversion;
- * voltage and gamma stay at the defaults. Format: cmd, n, n data bytes;
- * cmd 0x00 = wait (data byte: ~ms). */
-static const uint8_t LCD_SEQ[] = {
-    0x01, 0,                     /* SWRESET */
-    0x00, 1, 150,
-    0x11, 0,                     /* SLPOUT */
-    0x00, 1, 120,
-    0x3A, 1, 0x55,               /* COLMOD: RGB565 */
-    0x36, 1, 0x00,               /* MADCTL: top-left origin, RGB order */
-    0x21, 0,                     /* INVON: IPS panel */
-    0x13, 0,                     /* NORON */
-};
+/* ST7789V init: M-VAVE's own whole setup, in its firmware's order (bsp/boards/fm1/fm1_lcd_init.h, from felucca-bsp;
+ * fm1-base's lcd_panel, on by default upstream since 2026-11-29): porch, gate, VCOM, the supplies, 60 Hz, both gamma
+ * curves, then colour format, scan direction and IPS inversion. The newer FM-1s (the FM-1 / M-VAVE logo under the
+ * screen) show washed-out colours, no reds or a blank screen with only the reset's voltages and gamma (as before
+ * Terykons 0.44.1); the first FM-1s look the same either way. Format: cmd, n, n data bytes; cmd 0x00 = wait (data
+ * byte: ~ms). Display-on is sent after the first fill */
+#include "fm1_lcd_init.h"
+#define LCD_SEQ FM1_LCD_INIT
 
 static void lcd_init(void)
 {

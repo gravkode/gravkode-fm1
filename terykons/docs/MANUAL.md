@@ -45,6 +45,11 @@ needed.
 **Back to the stock firmware:** the installer's last section writes M-VAVE's own firmware back. Installing is at
 your own risk.
 
+**Newer FM-1s** (sold since autumn 2026, the FM-1 / M-VAVE logo under the screen, a UC25HQ80 flash chip) need
+Terykons 0.44.1 or later. Before it, on those units SAVE did not keep anything past a power-off, the patterns could
+not be written, an update could not start from Terykons (the chip's update mode, REC held at power-on, still worked),
+and the screen's colours were washed out, without reds, or the screen stayed blank. The first FM-1s are not affected.
+
 ---
 
 ## 2. The screen
@@ -301,7 +306,7 @@ in the centre. In USB audio MULTI (section 10) the mix on 1-2 has the pans; each
 
 ### GLO (GLO)
 
-![The GLO page: the voices of S1..S4 and those free, S1's VOICES MONO, VELOCITY ON, METRONOME REC; ID FM-1_73004400, version 0.44.0](img/screen-glo.png "The GLO page")
+![The GLO page: the voices of S1..S4 and those free, S1's VOICES MONO, VELOCITY ON, METRONOME REC; ID FM-1_73004401, version 0.44.1](img/screen-glo.png "The GLO page")
 
 The firmware and its global settings:
 
@@ -995,6 +1000,10 @@ See [DEBUG controls and fields](https://github.com/gravkode/gravkode-fm1/blob/ma
 PARTICLE thin); a drum or a 6-OP FM patch may simply have decayed.
 
 **A crackle:** see section 11.
+
+**SAVE keeps nothing, or the colours are pale and there is no red:** a newer FM-1 on a Terykons before 0.44.1
+(section 1). Install the latest; if Terykons can't start the update, hold REC while switching on (the chip's update
+mode) and install from the browser.
 
 **The sound goes on after the keys are let go:** the effect: a long HALL TIME, or ECHO's FEEDBACK high. Both
 AMOUNTs at 0 stop anything new going in; what is in rings out.
