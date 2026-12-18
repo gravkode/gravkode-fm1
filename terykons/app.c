@@ -1211,6 +1211,9 @@ static struct {
     uint8_t mixer_from;                  /* the page SEL opened the mixer on (SEL again: back to it) */
     uint8_t mixer_step;                  /* (0.48) and step mode as it was there (step mode is SEQ's page alone) */
     uint8_t sel_down;                    /* SEL held (let go: the mixer) */
+    uint32_t lit_btn, mid_btn;           /* (0.50) the buttons lit, half lit, as lights() left them (the tests') */
+    uint8_t page_down, page_moved;       /* (0.50) GLO, FX or ARP held (its button + 1; 0 none); its page opened as it
+                                          * went down or SELECT turned meanwhile (let go: no next page) */
     uint16_t meter[SYNTH_TRACKS];        /* the mixer's meters, 0..256, falling back */
     float level[SYNTH_TRACKS];           /* (0.27) each track's level, followed: HOME's terricons (0.28; rings before) */
     uint8_t level_heard;                 /* (0.27.1) the tracks that sounded since a test last asked (a bit each) */
@@ -1244,6 +1247,7 @@ static struct {
 
 static void text_cat(char *d, const char *s);
 static uint32_t sound_pages(void);
+static void draw_track_line(int32_t y);
 
 static const char *preset_label(uint32_t t)  /* a track's sound's name (0.27: whole, and * once it is changed) */
 {
@@ -2029,22 +2033,112 @@ static const char *param_name(uint32_t page, uint32_t index)
     return PARAM_NAME[page][index % 3u];
 }
 
+/* (0.50) the selected track's sound page i by its name, as its tab has it: OSC (a drum's DRUM), the engine's own pages
+ * (a 6-op FM's operators' OP 1 ...; a drum's SHAPE), OUTPUT */
+static void sound_tab_name(uint32_t i, char *title)
+{
+    const uint32_t n = sound_pages(), e = *track_engine(track_sel);
+    title[0] = 0;
+    if (i == 0u)
+        text_cat(title, SYNTH_IS_DRUM(track_sel) ? "DRUM" : "OSC");
+    else if (i + 1u >= n)
+        text_cat(title, "OUTPUT");
+    else if (SYNTH_IS_DRUM(track_sel))
+        text_cat(title, "SHAPE");
+    else {
+        if (grav_controls_fm(e) && i >= 8u) {
+            char op[8];
+            text_cat(title, "OP "); int_text((i - 8u) / 8u + 1u, op);
+            text_cat(title, op); text_cat(title, " ");
+        }
+        text_cat(title, grav_control_page(e, i - 1u));
+    }
+}
+
+/* (0.50) the tabs: the pages of a page's button, in its order (EDIT's: sound_pages); *at the page's place there */
+static const uint8_t TABS_GLO[] = {PAGE_GLO, PAGE_MIDI, PAGE_USB, PAGE_SCREEN, PAGE_DEBUG};
+static const uint8_t TABS_FX[] = {PAGE_FX_HALL, PAGE_FX_TAPE, PAGE_FX_ECHO};
+static const uint8_t TABS_ARP[] = {PAGE_ARP, PAGE_ARP_2};
+static const uint8_t TABS_SEL[] = {PAGE_MIXER, PAGE_PAN};
+static const uint8_t TABS_HOME[] = {PAGE_HOME, PAGE_TEMPO};
+static const uint8_t TABS_MOD[] = {PAGE_MOD};
+static const uint8_t TABS_ENV[] = {PAGE_ENV};
+
+static const uint8_t *tab_list(uint32_t page, uint32_t *n)   /* 0: EDIT's (sound_pages) */
+{
+#define TABS(a) (*n = sizeof a / sizeof a[0], a)
+    for (uint32_t i = 0; i < sizeof TABS_GLO; i++)
+        if (TABS_GLO[i] == page) return TABS(TABS_GLO);
+    if (IS_FX_PAGE(page)) return TABS(TABS_FX);
+    if (IS_ARP_PAGE(page)) return TABS(TABS_ARP);
+    if (IS_MIXER_PAGE(page)) return TABS(TABS_SEL);
+    if (page == PAGE_HOME || page == PAGE_TEMPO) return TABS(TABS_HOME);
+    if (page == PAGE_MOD) return TABS(TABS_MOD);
+    if (page == PAGE_ENV) return TABS(TABS_ENV);
+#undef TABS
+    *n = sound_pages();
+    return 0;
+}
+
+static uint32_t tab_count(uint32_t page, uint32_t *at)   /* how many tabs; *at the page's */
+{
+    uint32_t n;
+    const uint8_t *l = tab_list(page, &n);
+    *at = 0;
+    if (!l)
+        *at = ui.sound_page[track_sel];
+    else
+        for (uint32_t i = 0; i < n; i++)
+            if (l[i] == page) *at = i;
+    return n;
+}
+
+static void tab_name(uint32_t page, uint32_t i, char *t)   /* the page's group's tab i, by its name */
+{
+    uint32_t n;
+    const uint8_t *l = tab_list(page, &n);
+    if (!l)
+        sound_tab_name(i, t);
+    else {
+        t[0] = 0;
+        text_cat(t, PAGE_NAME[l[i]]);
+    }
+}
+
 static const char *page_name(uint32_t page)   /* a drum track's OSC: DRUM */
 {
     if (page == PAGE_SOUND) {
         static char title[24];
-        title[0] = 0;
-        if (grav_controls_fm(*track_engine(track_sel)) && ui.sound_page[track_sel] >= 8u) {
-            char op[8];
-            text_cat(title, "OP "); int_text((ui.sound_page[track_sel] - 8u) / 8u + 1u, op);
-            text_cat(title, op); text_cat(title, " ");
-        }
-        text_cat(title, grav_control_page(*track_engine(track_sel), ui.sound_page[track_sel] - 1u));
+        sound_tab_name(ui.sound_page[track_sel], title);
         return title;
     }
     if (page == PAGE_HOME && ui.step_mode)   /* (0.48) HOME's page in step mode: SEQ */
         return "SEQ";
     return page == PAGE_OSC && SYNTH_IS_DRUM(track_sel) ? "DRUM" : PAGE_NAME[page];
+}
+
+/* (0.50) another page: its tabs show it; a screen reader hears it and its place, "PAGE MIDI, 2 OF 5" (the bottom
+ * band said PAGE MIDI until 0.49) */
+static void page_said(void)
+{
+    char t[48], n[8];
+    uint32_t at;
+    const uint32_t c = tab_count(active_page, &at);
+    ui.redraw = 1;
+    if (!ann_on())
+        return;
+    t[0] = 0;
+    text_cat(t, "PAGE ");
+    text_cat(t, page_name(active_page));
+    if (c > 1u) {
+        text_cat(t, ", ");
+        int_text(at + 1u, n);
+        text_cat(t, n);
+        text_cat(t, " OF ");
+        int_text(c, n);
+        text_cat(t, n);
+    }
+    ann_say(t, 0, ANN_NOW);
 }
 
 /* a knob's value as the screen and a screen reader give it: PITCH in semitones (Beads' law), the rest as it is */
@@ -3071,17 +3165,6 @@ static uint32_t page_button(uint32_t page)   /* the button that opens a page */
            IS_ARP_PAGE(page) ? B_ARP : B_FX;
 }
 
-/* its blink's period: the first of a button's pages slow, the next faster (FX: HALL, TAPE, ECHO) */
-static uint32_t page_period(uint32_t page)
-{
-    return page == PAGE_DEBUG ? 125u :       /* (GLO's fifth, 0.42) */
-           page == PAGE_USB ? 375u :         /* (GLO's third, 0.42) */
-           page == PAGE_PAN ? 500u :         /* (SEL's second, 0.43) */
-           page == PAGE_TEMPO || page == PAGE_MIDI || page == PAGE_FX_TAPE || page == PAGE_ARP_2 ? 500u :
-           page == PAGE_SOUND || page == PAGE_SHAPE || page == PAGE_OUTPUT ? 500u :   /* (0.46: EDIT's, after OSC) */
-           page == PAGE_FX_ECHO || page == PAGE_SCREEN ? 250u : 1000u;
-}
-
 /* recording live follows the sequencer: once it stops (PLAY, a MIDI stop), no more; the metronome and MIDI in's
  * notes while it lasts; SEQ held, the selected track's steps erased as they come */
 static void rec_follow(uint32_t now)
@@ -3257,20 +3340,19 @@ static void lights(uint32_t btn, uint32_t keys)
     seq_follow(now);
     uint32_t lit = (btn & ~play) | (set_dirty || preset_dirty || seq.edits != seq.saved ? 1u << B_SAVE : 0u) |
                    (ui.step_mode ? 1u << B_SEQ : 0u), mid = 0;
-    if (grav_fx_on() && !IS_FX_PAGE(active_page))
-        lit |= 1u << B_FX;
-    if (seq_arp_on(&seq, track_sel) && !IS_ARP_PAGE(active_page))   /* (0.34) the selected track's arp on */
-        lit |= 1u << B_ARP;
-    if (ui.lock_mode)                        /* (0.35) LOCK mode */
-        lit |= 1u << B_EDIT;
-    {
-        const uint32_t b = 1u << page_button(active_page), period = page_period(active_page);
-        if (now % period < period / 2u)
-            lit |= b;
-        else {
-            lit &= ~b;
-            mid |= b;
-        }
+    if (grav_fx_on())                        /* (0.50: half lit, the open page's button lit; full until 0.49) */
+        mid |= 1u << B_FX;
+    if (seq_arp_on(&seq, track_sel))         /* (0.34) the selected track's arp on */
+        mid |= 1u << B_ARP;
+    lit |= 1u << page_button(active_page);   /* (0.50) the open page's button, steady: which page of its, the tabs
+                                              * say (its blink's speed until 0.49) */
+    if (ui.lock_mode) {                      /* (0.35) LOCK mode: EDIT blinking (0.50; lit, and the page's blink over
+                                              * it on EDIT's pages, until 0.49) */
+        lit &= ~(1u << B_EDIT);
+        if (now % 500u < 250u)
+            lit |= 1u << B_EDIT;
+        else
+            mid |= 1u << B_EDIT;
     }
     if (ui.rec) {                            /* PLAY red; REC lit on each beat recording live, else blinking */
         const int on = seq.playing ? now - ui.beat_at < (ui.beat_bar ? 120u : 60u) : (now / 125u) & 1u;
@@ -3317,6 +3399,8 @@ static void lights(uint32_t btn, uint32_t keys)
         dim &= ~play;
     plat_lights(lit, k.lit, dim, k.dim, 2);
     plat_lights_mid(mid, k.mid);
+    ui.lit_btn = lit;                        /* (0.50, for the tests: expect led.EDIT) */
+    ui.mid_btn = mid;
 }
 
 static void page_open(uint32_t k)            /* a page's button: its page (HOME, GLO, FX again: the next one) */
@@ -3333,7 +3417,7 @@ static void page_open(uint32_t k)            /* a page's button: its page (HOME,
                                               * TEMPO the terricons again. (0.36.2..0.45: the sound's pages too, round:
                                               * EDIT's now) */
         active_page = home_page = active_page == PAGE_HOME ? PAGE_TEMPO : PAGE_HOME;
-        app_say("PAGE", page_name(active_page));
+        page_said();
         ui.redraw = 1;
         return;
     }
@@ -3347,7 +3431,7 @@ static void page_open(uint32_t k)            /* a page's button: its page (HOME,
                   k == B_ENV  ? PAGE_ENV :
                   k == B_GLO  ? glo_page :
                   k == B_ARP  ? arp_page : fx_page;
-    app_say("PAGE", page_name(active_page));
+    page_said();
     ui.redraw = 1;
 }
 
@@ -3620,11 +3704,17 @@ static void button_press(uint32_t k)
         chain.bn = 0;                        /* (0.41) */
         ui.home_at = plat_ms();
         break;
-    case B_LFO:
-    case B_ENV:
-    case B_GLO:
+    case B_GLO:                              /* (0.50) from another page its page at once; on its own pages the next
+                                              * when let go, unless SELECT jumped meanwhile (as EDIT) */
     case B_FX:
     case B_ARP:                              /* (0.34) */
+        ui.page_down = (uint8_t)(k + 1u);
+        ui.page_moved = page_button(active_page) != k;
+        if (ui.page_moved)
+            page_open(k);
+        break;
+    case B_LFO:
+    case B_ENV:
         page_open(k);
         break;
     case B_PLAY:
@@ -3739,7 +3829,7 @@ static void sel_follow(uint32_t btn)
             ui.mixer_step = active_page == PAGE_HOME ? ui.step_mode : 0u;
             active_page = PAGE_MIXER;
         }
-        app_say("PAGE", page_name(active_page));
+        page_said();
         ui.redraw = 1;
     }
 }
@@ -3750,7 +3840,7 @@ static void sel_follow(uint32_t btn)
 static void sound_next(void)
 {
     sound_activate(IS_SOUND_PAGE(active_page) ? ui.sound_page[track_sel] + 1u : ui.sound_page[track_sel]);
-    app_say("PAGE", page_name(active_page));
+    page_said();
 }
 
 /* the buttons let go: SAVE, HOME (its page, unless it picked a pattern), SEQ, EDIT, SEL */
@@ -3780,6 +3870,12 @@ static void buttons_let_go(uint32_t btn)
             lock_mode_toggle();
         else
             sound_next();
+    }
+    if (ui.page_down && !(btn & 1u << (ui.page_down - 1u))) {   /* (0.50) GLO, FX, ARP tapped on their own pages */
+        const uint32_t k = ui.page_down - 1u;
+        ui.page_down = 0;
+        if (!ui.page_moved && page_button(active_page) == k)
+            page_open(k);
     }
     sel_follow(btn);
 }
@@ -3830,7 +3926,21 @@ static void select_turn(int32_t e)
         ui.edit_used = 1;
         ui.patterns_until = ui.tracks_until = ui.splash_until = 0;
         sound_activate((uint32_t)(((int32_t)ui.sound_page[track_sel] + e % n + n) % n));
-        app_say("PAGE", page_name(active_page));
+        page_said();
+    } else if (ui.page_down) {               /* (0.50) GLO, FX or ARP held: its pages, round, as EDIT's */
+        uint32_t n;
+        const uint8_t *l = tab_list(active_page, &n);
+        uint32_t at;
+        tab_count(active_page, &at);
+        ui.page_moved = 1;
+        ui.patterns_until = ui.tracks_until = ui.splash_until = 0;
+        if (l && n > 1u && page_button(active_page) == ui.page_down - 1u) {
+            active_page = l[((int32_t)at + e % (int32_t)n + (int32_t)n) % (int32_t)n];
+            if (IS_FX_PAGE(active_page)) fx_page = (uint8_t)active_page;
+            else if (IS_ARP_PAGE(active_page)) arp_page = (uint8_t)active_page;
+            else glo_page = (uint8_t)active_page;
+            page_said();
+        }
     } else if (ui.rec && !seq.playing) {
         const int32_t n = (int32_t)TRK.length;
         char t[8];
@@ -4517,20 +4627,11 @@ static void draw_chips(int32_t y0, uint32_t mask, int32_t xoffset)
 
 static void draw_knobs(void)
 {
-    char title[24], n[8];
     int32_t h, r;
-    title[0] = 0;
-    text_cat(title, page_name(active_page));
-    if (IS_SOUND_PAGE(active_page)) {        /* the page, its number of how many; the engine's icon, alive */
-        char total[8];
-        int_text(ui.sound_page[track_sel] + 1u, n);
-        text_cat(n, "/");
-        int_text(sound_pages(), total);
-        text_cat(n, total);
-        cv_text(230 - text_w(&FONT_XS, n), 24, &FONT_XS, n, C_WHITE);
-        live_area(158, 22, 38, 20);
-    }
-    cv_text(8, 24, &FONT_XS, title, C_HI);
+    if (IS_SOUND_PAGE(active_page))          /* the engine's icon, alive (the page and its number of how many there
+                                              * until 0.49: the tabs now) */
+        live_area(194, 22, 38, 20);
+    draw_track_line(24);                     /* (0.50: the page's name here until 0.49) */
     if ((active_page == PAGE_MOD || active_page == PAGE_ENV) && SYNTH_IS_DRUM(track_sel)) {   /* (0.37) */
         const char *m = active_page == PAGE_MOD ? "THE LFO IS S1-S4'S" : "A DRUM ENVELOPES ITSELF";
         cv_text(120 - text_w(&FONT_XS, m) / 2, 80, &FONT_XS, m, C_DIM);
@@ -5509,9 +5610,15 @@ static void draw_lake(int32_t dy, uint32_t now)
             lake_px((int32_t)(h % 240u), hy + 2 + (int32_t)((h >> 8) % (uint32_t)(144 - LAKE_HORIZON - 2)), C_DIM, C_DIM, 110,
                     day);
         }
-    cv_text(9, 25 + dy, &FONT_XS, page_name(active_page), C_BLACK);   /* (over the sky, as every page has it; its
-                                                                         * shadow: readable by day) */
-    cv_text(8, 24 + dy, &FONT_XS, page_name(active_page), C_HI);
+    {                                        /* the track, over the sky, as every page has it (0.50; the page's name
+                                              * until 0.49: the tabs over it now); its shadow: readable by day */
+        const char *e = grav_engine_name(*track_engine(track_sel));
+        const int32_t x = 8 + text_w(&FONT_XS, TRACK_NAME[track_sel]) + 5;
+        cv_text(9, 25 + dy, &FONT_XS, TRACK_NAME[track_sel], C_BLACK);
+        cv_text(x + 1, 25 + dy, &FONT_XS, e, C_BLACK);
+        cv_text(8, 24 + dy, &FONT_XS, TRACK_NAME[track_sel], C_WHITE);
+        cv_text(x, 24 + dy, &FONT_XS, e, C_HI);
+    }
 }
 
 /* (0.34) the ARP pages: the selected track's arp as a ladder, its order across (a column a note, as RATE plays them;
@@ -5592,7 +5699,7 @@ static void draw_arp_ladder(int32_t dy, uint32_t now)
 
 static void draw_arp_page(void)
 {
-    cv_text(8, 24, &FONT_XS, page_name(active_page), C_HI);
+    draw_track_line(24);                     /* (0.50: the page's name until 0.49) */
     if (!SYNTH_IS_DRUM(track_sel) && arp_hold(track_sel))
         cv_text(232 - text_w(&FONT_XS, "HOLD"), 24, &FONT_XS, "HOLD", seq.arp[track_sel].latched ? C_HI : C_DIM);
     draw_arp_ladder(0, plat_ms());
@@ -6305,16 +6412,80 @@ static void draw_cpu(int32_t x, int32_t y)   /* the render's load; red once a re
     cv_text(x + 26, y, &FONT_XS, t, ui.xruns ? C_RED : C_HI);
 }
 
-/* the track's line, its top at y: the track and its engine; MUTE or SOLO (0.26: muted, or another soloed; 0.26.1:
- * SOLO) */
+/* the track's line, its top at y: the track and its engine; MUTE or SOLO after them (0.26: muted, or another soloed;
+ * 0.26.1: SOLO). (0.50) Small, under the tabs (the page's name was there; the track's line in FONT_S above until 0.49) */
 static void draw_track_line(int32_t y)
 {
-    cv_text(8, y, &FONT_S, TRACK_NAME[track_sel], C_WHITE);
-    cv_text(30, y, &FONT_S, grav_engine_name(*track_engine(track_sel)), C_HI);
+    const char *e = grav_engine_name(*track_engine(track_sel));
+    int32_t x = 8;
+    cv_text(x, y, &FONT_XS, TRACK_NAME[track_sel], C_WHITE);
+    x += text_w(&FONT_XS, TRACK_NAME[track_sel]) + 5;
+    cv_text(x, y, &FONT_XS, e, C_HI);
+    x += text_w(&FONT_XS, e) + 8;
     if (seq.mute >> track_sel & 1u)
-        cv_text(200, y + 2, &FONT_XS, "MUTE", C_RED);
+        cv_text(x, y, &FONT_XS, "MUTE", C_RED);
     else if (ui.solo >> track_sel & 1u)
-        cv_text(200, y + 2, &FONT_XS, "SOLO", C_HI);
+        cv_text(x, y, &FONT_XS, "SOLO", C_HI);
+}
+
+/* (0.50) one tab: the page's name, the open one filled in the theme's colour */
+static void draw_tab(int32_t x, int32_t y, int32_t w, const char *t, int on)
+{
+    if (on)
+        cv_rect(x, y, w, 16, C_HI);
+    cv_text(x + (w - text_w(&FONT_XS, t)) / 2, y + 1, &FONT_XS, t, on ? C_BLACK : C_GRAY);
+}
+
+/* (0.50) the tabs, their top at y: the pages of the open page's button (EDIT's the sound's, GLO's five, FX's three ...),
+ * the open one filled, a line under them. All alike wide (a third of the line at most) when every name fits; else each
+ * as wide as its name, and past the line's width a window round the open one, its place of how many at the right */
+static void draw_tabs(int32_t y)
+{
+    char t[24], k[8];
+    uint32_t at;
+    const uint32_t n = tab_count(active_page, &at);
+    const int32_t eq = 232 / (int32_t)(n < 3u ? 3u : n);
+    int fits = 1;
+    cv_rect(4, y + 16, 232, 1, C_LINE);
+    for (uint32_t i = 0; i < n && fits; i++) {
+        tab_name(active_page, i, t);
+        fits = text_w(&FONT_XS, t) + 4 <= eq;
+    }
+    if (fits) {
+        for (uint32_t i = 0; i < n; i++) {
+            tab_name(active_page, i, t);
+            draw_tab(4 + (int32_t)i * eq, y, eq - 2, t, i == at);
+        }
+        return;
+    }
+    int_text(at + 1u, t);                    /* the window's: 12/57 at the right */
+    text_cat(t, "/");
+    int_text(n, k);
+    text_cat(t, k);
+    const int32_t right = 232 - text_w(&FONT_T, t) - 6;
+    cv_text(236 - text_w(&FONT_T, t), y + 3, &FONT_T, t, C_GRAY);
+#define TAB_W(i) (tab_name(active_page, (i), t), text_w(&FONT_XS, t) + 12)
+    uint32_t s = at, e = at + 1u;
+    int32_t w = TAB_W(at) + 2;
+    if (s > 0u && w + TAB_W(s - 1u) + 2 <= right - 10) /* the one before, seen */
+        w += TAB_W(--s) + 2;
+    while (e < n && w + TAB_W(e) + 2 <= right - 10)
+        w += TAB_W(e++) + 2;
+    while (s > 0u && w + TAB_W(s - 1u) + 2 <= right - 10)
+        w += TAB_W(--s) + 2;
+    int32_t x = 4;
+    if (s > 0u) {                            /* more before: a mark */
+        cv_text(x, y + 1, &FONT_XS, "<", C_DIM);
+        x += 9;
+    }
+    for (uint32_t i = s; i < e; i++) {
+        const int32_t tw = TAB_W(i);
+        draw_tab(x, y, tw, t, i == at);
+        x += tw + 2;
+    }
+#undef TAB_W
+    if (e < n)                               /* and after */
+        cv_text(x + 1, y + 1, &FONT_XS, ">", C_DIM);
 }
 
 /* SEQ's bottom band (step mode): the track's line (0.28: its knobs at the page's top); under it PLAY or STOP, REC and its step / STEP / a MIDI clock in,
@@ -6453,9 +6624,9 @@ static void draw_status(int32_t y)
     if (active_page == PAGE_TEMPO) {         /* (0.38: its keys tap) */
         cv_text(8, y + 2, &FONT_T, "HOME  BACK", C_GRAY);
         cv_text(232 - text_w(&FONT_T, "ANY KEY  TAP TEMPO"), y + 2, &FONT_T, "ANY KEY  TAP TEMPO", C_GRAY);
-    } else if (IS_SOUND_PAGE(active_page)) {
-        cv_text(8, y + 2, &FONT_T, "EDIT  NEXT PAGE", C_GRAY);
-        cv_text(232 - text_w(&FONT_T, "HOLD EDIT + SELECT  JUMP"), y + 2, &FONT_T, "HOLD EDIT + SELECT  JUMP", C_DIM);
+    } else if (IS_SOUND_PAGE(active_page)) {   /* (0.50: as GLO's, FX's, ARP's) */
+        cv_text(8, y + 2, &FONT_T, "EDIT  NEXT TAB", C_GRAY);
+        cv_text(232 - text_w(&FONT_T, "EDIT + SELECT  JUMP"), y + 2, &FONT_T, "EDIT + SELECT  JUMP", C_DIM);
     }
 }
 
@@ -6576,7 +6747,7 @@ static void draw_page(void)
     cv_begin(240, 144, C_BLACK);
     ui.live_w = 0;                           /* (none, unless a page draws one) */
     if (active_page != PAGE_HOME)             /* (HOME's terricons: named in the bottom band; step mode too, 0.28) */
-        draw_track_line(4);
+        draw_tabs(2);                        /* (0.50; the track's line until 0.49: under them now, on the knobs' pages) */
     if (active_page == PAGE_GLO)
         draw_glo();
     else if (active_page == PAGE_MIDI)
@@ -7254,6 +7425,19 @@ int app_expect(const char *what, int *got)
         *got = undo_of;
     else if (!strcmp(what, "confirm"))       /* (0.49) PASTE or CLEAR asking: the button's (plat.h), 0 none */
         *got = ui.confirm;
+    else if (!strcmp(what, "tab")) {         /* (0.50) the open page's tab, from 0; tabs: how many */
+        uint32_t at;
+        tab_count(active_page, &at);
+        *got = (int)at;
+    } else if (!strcmp(what, "tabs")) {
+        uint32_t at;
+        *got = (int)tab_count(active_page, &at);
+    } else if (!strncmp(what, "led.", 4)) {  /* (0.50) led.EDIT: 2 lit, 1 half lit, 0 not */
+        *got = -1;
+        for (uint32_t b = 0; b < NB; b++)
+            if (!strcmp(what + 4, BTN_NAME[b]))
+                *got = ui.lit_btn >> b & 1u ? 2 : ui.mid_btn >> b & 1u ? 1 : 0;
+    }
     else if (!strcmp(what, "preset_grid"))
         *got = ui.preset_shown;
     else if (!strcmp(what, "place"))         /* (0.48) the name a sound saved takes: places.h's, from 0 */
