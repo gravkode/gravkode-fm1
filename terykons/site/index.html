@@ -427,10 +427,16 @@ THE SOFTWARE.</pre>
  * canvas's, their edges smooth; the canvas's each 1 to 3 of the page's), the terricons rising and settling smoothly;
  * and the page's own touches: the winding house's windows lit and going out softly, their light on the wall and the
  * ground; smoke from the chimney, red lamps on it and on the headframe in time; skips going up the gallery, the ropes
- * running with the sheaves, steam over the house; far heaps on a wide screen. AMBER: all of it through AMBER MONO, as
+ * running with the sheaves, steam over the house; far heaps on a wide screen; snow in winter. AMBER: all of it through AMBER MONO, as
  * the FM-1 can show it (app.c mono_set, app_blit_filter) */
 (function () {
   var AMBER = true;
+  /* (the page's) WINTER: snow falling, on the heaps' tops, the roofs and the ground; a garland on the winding house. From
+   * the 10th of December to the 15th of January, or as the address asks (?snow=1, ?snow=0) */
+  var WINTER = (function () {
+    var q = /[?&]snow=([01])/.exec(location.search), d = new Date();
+    return q ? q[1] === '1' : (d.getMonth() === 11 && d.getDate() >= 10) || (d.getMonth() === 0 && d.getDate() <= 15);
+  })();
   var cv = document.getElementById('ridge'), cx = cv.getContext('2d');
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   /*SPRITES*/ var SPRITES = {HEADFRAME:{w: 62,h:104,pal:[[0,0,0],[99,105,107],[74,77,82],[66,69,74],[57,65,66],[74,56,49],[49,52,57],[41,48,49],[41,44,49],[41,40,41],[33,36,41],[82,36,24],[24,32,41],[24,28,33],[16,24,24],[8,16,16]],px:"AAAAAAAAMgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIiEiIiIhEREREREAAAAAAAAAAAAAAAAAAAAAAAAAACEiIRERERERERERgAAAAAAAAAAAAAAAAAAAAAAAAAAAIiAAAAAAADEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACEzAAAAAAMBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAhA0AAAAAgAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIQAyAAADMBEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACEABEAAMwABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAhAABQQiAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIbAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACIAAAUAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAtSAAAABVAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAALUgAFAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAuyIFAAAABAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAALtRAAAAAAkAUQAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSMlZVVVNVVVFQAAAAAAAAAAAAAAAAAAAAAAAAAAAFVzJVVVVVVlVRIgAAAAAAAAAAAAAAAAAAAAAAAAqt6ZuWCZnZCQkJlIUAAAAAAAAAAAAAAAAAAAAAAAAEIjMzQyMzMzMzMzM6AAAAAAAAAAAAAAAAAAAAAAAADs3ezZ7d6eru3ZneyQAAAAAAAAAAAAAAAAAAAAAAAA9gDOyQiZCTYAAA2gAAAAAAAAAAAAAAAAAAAAAAAAAPQAfta4ZNBxYAD0oAAAAAAAAAAAAAAAAAAAAAAAAADzCGC0lik5cRUApwAAAAAAAAAAAAAAAAAAAAAAAAAA9PQADZYg1MEZuEAAAAAAAAAAAAAAAAAAAAAAAAAAAPTWAABHK7lGFHZgAAAAAAAAAAAAAAAAAAAAAAAAAAD0cAAAZyu75BHUAAAAAAAAAAAAAAAAAAAAAAAAAAAA9MAAAMYQAPIhKAAAAAAAAAAAAAAAAAAAAAAAAAAAAPRkRERHERERIR4AAAAAAAAAAAAAAAAAAAAAAAAAAAD0zd3d1xJnaOIWAAAAAAAAAAAAAAAAAAAAAAAAAAAA9HYAAGYmAABpEQAAAAAAAAAAAAAAAAAAAAAAAAAAAPTyAAh2F4AAPRGAAAAAAAAAAAAAAAAAAAAAAAAAAAD0AyDUBCBABGBBIAAAAAAAAAAAAAAAAAAAAAAAAAAA9AogSgYQB3QAARkAAAAAAAAAAAAAAAAAAAAAAAAAAPTwho4HEAomAAISAAAAAAAAAAAAAAAAAAAAAAAAAAD0p6NmdyAEMAAHEZAAAAAAAAAAAAAAAAAAAAAAAAAA9ABqIAYgZAAAABFgAAAAAAAAAAAAAAAAAAAAAAAAAPQMQEMEEIAAAACRHQAAAFAAAAAAAAAAAAAAAAAAAADzZoCiRCZgBVM1kRlVUyVRAAAAAAAAAAAAAAAAAAAA9KMAByYkAAUFAFUSkAUFCyAAAAAAAAAAAAAAAAAAAMp6AACGZwAFBQBQMXAFBQBQAAAAAAAAAAAAAAAAAACphmZkeHZmdnd2dnZ3d4hm4AAAAAAAAAAAAAAAAAAAmah4mIqIqImZiYmaiZh5muAAAAAAAAAAAAAAAAAAAIiQAPfYpMzZAEbACG0AAP0AAAAAAAAAAAAAAAAAAACHBgrqzqTK7A1GoAkk4ACAAAAAAAAAAAAAAAAAAAAATwCeqtqkzc0ARvoAYtALQAAAAAAAAAAAAAAAAAAAAEAApIjOhPoN0EYOj9IwuWAAAAAAAAAAAAAAAAAAAABACqxKDaPdAM6iAMj0LJbQAAAAAAAAAAAAAAAAAAAAT9hgpq6k0ADNwrAJrST3AAAAAAAAAAAAAAAAAAAAAE+qAPlOhOAACsILvaoypgAAAAAAAAAAAAAAAAAAAABIgAD4xnTgAArD/v/Gom0AAAAAAAAAAAAAAAAAAAANd0REREQzRESo46iqqtI6AAAAAAAAAAAAAAAAAAAADYzd3erNRs3d/+NgAAAIJgAAAAAAAAAAAAAAAAAAAA2IYAD36qSAAKrCYAAADSKgAAAAAAAAAAAAAAAAAAANh30A+I+IeQDEQ3AAAACCYAAAAAAAAAAAAAAAAAAADXCWCuo+lMkMiMNAAAAAwj4AAAAAAAAAAAAAAAAAAA1wh66q3aTHr3AKQAAAAAcqAAAAAAAAAAAAAAAAAAAJoKBKhw+k2KTACjAAAAAOIuAAAAAAAAAAAAAAAAAAB6AKh9cPo9zGAApAAAAAADLAAAAAAAAAAAAAAAAAAAagDaBK76TgeYAKQAAAAACCLQAAAAAAAAAAAAAAAAAGoKhg1u6kqICnDDAAAAAABCgAAAAAAAAAAAAAAAAAB35gCvh+pMcAB94vAAAAAAgj4AAAAAAAAAAAAAAAAAbaAAz4iMRwAA5+LAAAAAAMQsAAAAAAAAAAAAAAAADUfQAA7PpmoAAA3C0AAAAAANI3AAAAAAAAAAAAAAAA1mIjMiIzIiIiOHwoAAAAAADkJwAAAAAAAAAAAAAAANavAAD87megAADucwAAAAAADCLQAAAAAAAAAAAAAADW1gAA56TGQAAIxnMAAAAAAA5CoAAAAAAAAAAAAAAA1uxgDPxuhOgADKyDAAAAAAAAwk4AAAAAAAAAAAAAAIiqZsz67oT4cMpwcwAAAAAAAOQsAAAAAAAAAAAAAACHDASgfA2E3MpEAIIAAAAAAAANJOAAAAAAAAAAAAAApwCKeOjOpNCnegDCAAAAAAAADiLAAAAAAAAAAAAAAKgAakPnDqTMrEAA0gAAAAAAAACiQAAAAAAAAAAAAACIAApsqs2k3AY3ANIAAAAAAAAA8i4AAAAAAAAAAAAAighnoKbvo9B4qKCjYAAAAAAAAAcmAAAAAAAAAAAADTqKcAz3rqPAYA6I9EAAAAAAAAANItAAAAAAAAAAAA5MeAAK6NyDl6AARsRAAAAAAAAAAIKAAAAAAAAAAAANSXAAAOjkhIYAAAbEQAAAAAAAAADyLgAAAAAAAAAADUyoiIjKmEZ4iZzO5CAAAAAAAAAACCgAAAAAAAAAAA5MZmZmZ2ZDZmZ6zNogAAAAAAAAAA4i0AAAAAAAAAAMnmAAANgNNEAAAAisIAAAAAAAAAAAMqAAAAAAAAAADIrKAA7nzNR2AACsbDAAAAAAAAAAAMI9AAAAAAAAAAxgyoAM+K6k6JAKpoowAAAAAAAAAAAEKAAAAAAAAAAMcOyqwOzuhMBKrHgNJAAAAAAAAAAADCLgAAAAAAAACnAKDOCtraPQx+CADiYAAAAAAAAAAAAycAAAAAAAAATADcrJ596D0N5moA42AAAAAAAAAAAAwi8AAAAAAAAE8A2obecPo8ygZgAPJgAAAAAAAAAAAAQsAAAAAAAABPCqqODoDqPaAGqAAEMAAAAAAAAAAAAKJOAAAAAAAATgwG2g6M6k0AhmaACDAAAAAAAAAAAAAELAAAAAAAAEzAkAjPfNg+DHAMgAowAAAAAAAAAAAADCTwAAAAAA1siAAAz3DoPQagAKgKMAAAAAAAAAAAAA4iwAAAAAAKenAAAA2N6jqKAAAISiAAAAAAAAAAAAAAomAAAAAACnjQAAAPrexOwAAAAIgvAAAAAAAAAAAAANMuAAAAAAxjMzMzMzMzQzMzNoiMLwAAAAAAAAAAAAAKJwAAAAAKbe/u//7O9k7f7/7/7C8AAAAAAAAAAAAADzLgAAAACMiAAADOfKo+dgAAAE0oAAAAAAAAAAAAAACicAAAAAfQhwAKz6r6PQZwAAjQgwAAAAAAAAAAAAAA4y0AAAAHwAlgygjM6j0ARwBoAIMAAAAAAAAAAAAAAAwmAAAAB8AAjNCOgOo9AAR4gAByAAAAAAAAAAAAAAAOMuAAAAfQAMrHDszcPQADQwAAggAAAAAAAAAAAAAAAIKAAACmAAqXig9maDwACE0AAKIAAAAAAAAAAAAAAADzLQAA1ADKmgd/Zmo8AGbaoACiAAAAAAAAAAAAAAAACSYAAMYKx3AAfIZqOqxtAKoAogAAAAAAAAAAAAAAAA4jwADEyn4AAApHajrIwAANgKIAAAAAAAAAAAAAAAAAg8NgpqoAAAAPhHo8igAAAKrUYAAAAAAAAAAAAAAAANYRF4hAAAAAD2dsPJAAAAAK5EAAAAAAAAAAAAAAAA90ZmQ="}, HEADFRAME_SMALL:{w: 27,h:46,pal:[[0,0,0],[90,97,99],[66,69,74],[57,65,66],[49,56,57],[57,52,57],[41,52,57],[41,48,49],[82,40,33],[49,40,41],[33,44,49],[33,44,49],[33,40,41],[33,36,41],[24,36,41],[24,32,33]],px:"AAABEREREQAAAAAAAAAAAAEgAAIQAAAAAAAAAAAAAQIAIgAAAAAAAAAAAAABBQIAAAAAAAAAAAAAAAGIiAAAAAAAAAAAAAAAA4iIiAAAAAAAAAAAAACCiIhYEAAAAAAAAAAAAFOViFkgAAAAAAAAAAB3qalrlZAAAAAAAAAAAGCZWVWJAAAAAAAAAAAAawc5cYYAAAAAAAAAAAB+ACiRMAAAAAAAAAAAAGpGERIQAAAAAAAAAAAAZwcmBBAAAAAAAAAAAABvOyBAEYgAAAAAAAAAAG9kMDiBiIAAAAAAAAAASgImCIE4iAAAAAAAAADKB2eZiSmYAAAAAAAAALdKpqllWUkAAAAAAAAAsN/m+G6UiQAAAAAAAADMbPoPaPOXAAAAAAAAALwMxg1o9kAAAAAAAAAAt3pmfn3dIAAAAAAAAAC6DuYKQABDAAAAAAAAAKfc5rxwAAIAAAAAAAAAQH33t9MAA0AAAAAAAAB7vfZ64wAAIAAAAAAAB7DOpgDiAABEAAAAAAAHs0pkNPMAAAIAAAAAAAb278t9xAAABEAAAAAACgeu58cEAAAAIAAAAAAKCm331gYAAABGAAAAAArA7fRwdAAAAAIAAAAACrAPprDUAAAAA7AAAAANYzpDNMwAAAAAIAAAAAzg/fagyiAAAAAnAAAACg7f1LygIAAAAGIAAAAEDM721gAgAAAAAsAAAAbK3uYHoDAAAAALMAAArAAO5KAHQAAAAAAtAACnd3qmd95gAAAAAKQAAK0A3uZgC0AAAAAAAwAAcA6+9ARwQAAAAAAHQABw2wzKBLBAAAAAAAAwAH2wCqe6DGAAAAAAAEQApwALp6AA0gAAAAAA4yA="}, WINDING_HOUSE:{w: 70,h:34,pal:[[0,0,0],[107,113,123],[90,101,115],[140,73,57],[82,85,90],[132,60,49],[115,52,41],[99,52,41],[66,52,49],[90,40,33],[82,28,24],[66,32,33],[66,24,24],[33,32,33],[33,20,24],[24,12,16]],px:"AAAAAAAADUJCIiQiIkIiIhIkIiIiIiIiIiIiIiIhIAAAAAAAAAAAAADc1BEiJEREISIREhEiIiIRESQkSERIRCIhAAAAAAAAAAAADczNQREiJEIiERERERIiIhEREiJERCRCQiEQAAAAAAAAAADbzsrUESIiQiEiJEERISIiIhESEiJEQkRCIiEAAAAAAAAADczLzs0hEREkERISEhERERERERESEREhFEJCERAAAAAAAADbvqqs69ghEiRCEhIhIRIhESEhISEiIkIiIiEhEQAAAAAADczKqqrOroIRJERBIiEiESEhESEREREiIiIiIiIREAAAAADczLrOys7q6CIkREREQiISIiISERJCIiIiEiIiIiIhAAAADczrqr/8ru6+ghIkiIhIRBIiIREREREREhIRIiEiEREQAADczKqqvfqs2+rIRER4iIiIREREREREREREREREREREREQAAMrMqqzf+qrKyqlmZnmLiJdmZmZmZmZmZmZmeZmZ2JlmZgAAqsqquK/qqqrqqZmZmrvbmZmZmZmZmZmZmZmZvd3dupmXAADMzKuL7uyqusqmZmVmeIdlZmZlZlZmZmZWZWZnh4dmZWAAAJrKuav+6qqqypM3eZmZhZmZl3NZmauZd1eZmqVZuZmVMAAAu8y6zO7Kq6rqkzZmZnxzlnZppTu73Yq4V2Z3pldnZrZQAACri67KzsuqusqVM1VVW1NVNValN2d4Z3hVU1WmM1VVllAAAMjMerrMuqqaypMzUzNbU1MzNpM3M2VXdzVTM6Y1MzOWMAAAi+fv/sys//rrlVP//mtTf+/mlTe//8mXVv7+pjb/+pZQAAisi//7rKz++sqTM4jeajNdjcaTNn2NxpdV2N6WM9jallAAgLjK/+usrP366pUziN9aU11N5pM2TYjJdTWE3qYziNqWUAgAi8z//rus//zrpTPY32tTfY3nlTaN3cmVNtjepjXd2pZQAE27yv3bqqz96uqTM4SOWlNYTcajNkhIx3MzhN6mM4iKlTAI0LrM//y8rP/765VT2N5rU32N5pU2jd3HlTbY3qY13dqWMN0Aq8z//Kqs//rqlTPd31pTbd7GlTWN3ceTNdjepjXd2pZQAACqyv7bqqz92+qTM9jealNtjeaTNY2Ix5U12N6mM9iKljAAAMvM//zMrP/67JdV3d9qU37d6ZU1jd3JlTbd3qY23dqWYAAAqsr/+6qs/vvql2Pd3lozbd3HozON3ceTNdjepjXd2pZwAACsyv7bqrz9++yXc9jealN9jemVNY2Nx5U12N6mNd3al3AAAMrMqry6q7vM65dzczVaU2UzV5M1ZTM5lTVjNZY2Y1OWcAAAy+7u6qqszMrqmHOZmVpTaamZkzV7vZeVNZqZpjXdt5dwAADMzszMzMqsrPy4dlVma1NWZnmlNnmIaZZVZVWnZph1u4AAAOzuyszLqqqu/Lh3Vnd7VWVWe5Vnd3d5p1ZWZrd3Zla7gAAA7u7s7u6rzO7+2Ih5d3x3lmeLp3d5d5u3d3d3yXd2Z+uAAADezu7d3c3e3e3YiLiIi4eIeIu3eHd3e7d4iIi7eHiIy4A="}}; /*END SPRITES*/
@@ -452,6 +458,7 @@ THE SOFTWARE.</pre>
   var GROUND = 124, BACK = 150, FRONT = 172, MOON = [150, 175, 220], LAMP = [255, 210, 63], RED = [255, 64, 40];
   var STEEL = [70, 82, 112], ROPE = [92, 106, 142], SMOKE = [74, 84, 116], STEAM = [84, 96, 128];
   var WIN = [[26, 29], [35, 38], [44, 48], [54, 58], [62, 65]];   /* the winding house's windows, its rows 17..27 */
+  var SNOW = [176, 190, 222], SNOW_HI = [214, 224, 246];          /* (snow by moonlight) */
   var LUT = new Uint8Array(768);                    /* AMBER MONO: a brightness's colour */
   (function () {
     var HU = [255, 176, 40];
@@ -496,7 +503,10 @@ THE SOFTWARE.</pre>
     for (var c = 1; c < 16; c++) { nt[c] = night(o.pal[c]); rim[c] = mix(nt[c], MOON, .28); }
     var vent = 0;                                   /* (the roof's top at three quarters of its width) */
     while (vent < h && !at(Math.round(w * .78), vent)) vent++;
-    SP[k] = { w: w, h: h, W: W, H: H, m: m, pal: o.pal, nt: nt, rim: rim, top: top, mid: (x0 + x1 + 1) / 2, vent: vent };
+    var tops = [];                                  /* (its outline's top, a column's first pixel) */
+    for (x = 0; x < w; x++) { for (y = 0; y < h && !at(x, y); y++); tops.push(y); }
+    SP[k] = { w: w, h: h, W: W, H: H, m: m, pal: o.pal, nt: nt, rim: rim, top: top, mid: (x0 + x1 + 1) / 2, vent: vent,
+              tops: tops };
   });
 
   /* the canvas: a scene's unit (the FM-1's pixel) Q of its pixels; (x, y) of the scene at (x Q + OX, y Q + OY) */
@@ -531,12 +541,15 @@ THE SOFTWARE.</pre>
   }
   function sprite(sp, x0, y0, winc) {               /* (scene.c sc_sprite, by night); winc: the house's windows' colours */
     var X0 = x0 * Q + OX, Y0 = y0 * Q + OY, W = sp.W, m = sp.m;
+    function flat(j) { return m[j] && !m[j - W] && m[j - 1] && m[j + 1]; }   /* (a pixel of a top, open above) */
     for (var Y = 0; Y < sp.H; Y++) {
       if (Y0 + Y < 0 || Y0 + Y >= bh) continue;
       for (var X = 0; X < W; X++) {
         var j = Y * W + X, i = m[j];
         if (!i) continue;
         var c = X + 1 >= W || !m[j + 1] || !Y || !m[j - W] ? sp.rim[i] : sp.nt[i];
+        if (WINTER && Y > 1 && X > 0 && X + 1 < W && (flat(j) || flat(j - W)))   /* (snow on its tops, two deep) */
+          c = (X * 7 + Y * 3) % 5 ? SNOW : SNOW_HI;
         if (winc && Y >= 34 && Y < 56) {
           var p = sp.pal[i], ox = X >> 1;
           if (p[0] + p[1] + p[2] < 230)
@@ -680,6 +693,7 @@ THE SOFTWARE.</pre>
     var x0 = 92, y0 = 136, x1 = 129, y1 = 84;
     seg(x0, y0, x1, y1, 1, STEEL, 1);
     seg(x0, y0 - 7, x1, y1 - 7, 1, STEEL, 1);
+    if (WINTER) seg(x0, y0 - 7.8, x1, y1 - 7.8, .7, SNOW, .9);
     for (var i = 0; i <= 6; i++) {
       var t = i / 6, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t;
       seg(x, y, x, y - 7, .9, STEEL, 1);
@@ -712,6 +726,7 @@ THE SOFTWARE.</pre>
       winc.push(mix([40, 56, 90], LAMP, l));
     }
     sprite(Hs, wx, wy, winc);
+    if (WINTER) garland(wx, wy, beats);
     for (w = 0; w < 5; w++)
       if (lit[w] > .03) round(wx + (WIN[w][0] + WIN[w][1] + 1) / 2, wy + 22.5, 7, LAMP, .16 * lit[w], 1);
     var vx = wx + Math.round(Hs.w * .78), vy = wy + Hs.vent;
@@ -732,6 +747,38 @@ THE SOFTWARE.</pre>
         }
     };
   }
+  function garland(wx, wy, beats) {                 /* (the page's) a garland along the winding house's roof, chasing in
+                                                     * time */
+    var Hs = SP.WINDING_HOUSE, C = [[255, 70, 70], [255, 200, 60], [90, 230, 120], [90, 160, 255]], ch = Math.floor(beats * 2);
+    for (var x = 3, k = 0; x < Hs.w - 1; x += 4, k++) {
+      var y = Hs.tops[x], on = (k + ch) % 4 === 0 ? 1 : .35, c = C[k % 4];
+      if (y >= Hs.h) continue;
+      round(wx + x + .5, wy + y + .3, 2.6, c, .3 * on, 1);
+      round(wx + x + .5, wy + y + .3, .6, mix([60, 60, 70], c, .4 + .6 * on), 1, 0);
+    }
+  }
+  function snowfall(now, near, hat) {               /* (the page's) snow falling: the far flakes (behind the front
+                                                     * terricons), the near ones (before them), drifting */
+    var T = now * .001, wu = bw / Q + 40, hu = bh / Q + 20, n = Math.round(wu * hu / (near ? 420 : 220));
+    for (var i = 0; i < n; i++) {
+      var id = i * 2 + near, z = near ? .6 + .4 * rnd(id * 7 + 3) : .2 + .35 * rnd(id * 7 + 3);
+      var y = (rnd(id * 7 + 2) * hu + T * (5 + 13 * z)) % hu - 10, x = (rnd(id * 7 + 1) * wu - T * 3 * z) % wu;
+      if (x < 0) x += wu;
+      x += Math.sin(T * (.5 + .6 * rnd(id * 7 + 4)) + id) * (1.5 + 3 * z) - 20 - OX / Q;
+      y -= OY / Q;
+      if (near) round(x, y, .35 + .6 * z, [235, 240, 255], Math.min(1, .75 + .3 * hat * rnd(id)), 0);
+      else put(Math.floor(x * Q + OX), Math.floor(y * Q + OY), 225, 232, 248, .35 + .6 * z);
+    }
+  }
+  function glints(now) {                            /* (the page's) the snow on the ground glinting */
+    var wu = bw / Q, n = Math.round(wu * .5), deep = bh / Q - OY / Q - GROUND - 2;
+    for (var i = 0; i < n; i++) {
+      var tw = Math.sin(now / 1000 * (1.2 + 2 * rnd(i * 5 + 13)) + i * 2.3);
+      if (tw > .6)
+        put(Math.floor((rnd(i * 5 + 11) * wu - OX / Q) * Q + OX), Math.floor((GROUND + 2 + rnd(i * 5 + 12) * deep) * Q + OY),
+            235, 240, 255, (tw - .6) * 2.2);
+    }
+  }
   function horizon(kick) {                          /* the horizon, flaring at each kick (its glow: the page's) */
     var a = (.35 + .55 * kick) * .9, Y0 = GROUND * Q + OY;
     for (var k = -3 * Q; k < 3 * Q; k++) {
@@ -743,7 +790,14 @@ THE SOFTWARE.</pre>
   }
   function terricon(tx, base, hw, h, col, seed, glow, fog) {   /* (scene.c sc_terricon, by night; finer, smooth) */
     var CX = tx * Q + OX, CXi = Math.floor(CX), N = hw * .55 > 8 ? Math.floor(hw * .55 + .5) : 8;
-    var cr = col[0], cg = col[1], cb = col[2], rimA = Math.min(1, .6 + .4 * glow);
+    var cr = col[0], cg = col[1], cb = col[2], rimA = Math.min(1, .6 + .4 * glow), caps = null;
+    if (WINTER) {                                   /* (the snow cap's line across it, ahead: 64 steps) */
+      caps = new Float32Array(65);
+      for (var c0 = 0; c0 <= 64; c0++) {
+        var cu = c0 / 32 - 1;
+        caps[c0] = .78 + .05 * Math.sin(cu * 7 + seed * 1.3) + .025 * Math.sin(cu * 23 + seed);
+      }
+    }
     var Ya = Math.max(0, Math.floor((base - h - .5) * Q + OY)), Yb = Math.min(bh - 1, (base + 1) * Q + OY - 1);
     for (var Y = Ya; Y <= Yb; Y++) {
       var ys = (Y + .5 - OY) / Q - .5, t = (base - ys) / h;
@@ -754,7 +808,7 @@ THE SOFTWARE.</pre>
       if (WW < .3) continue;
       var fade = clamp((.82 - t) / .25), dark = t > .7 ? (t - .7) / .3 * .85 : 0;
       var gl = glow > 0 ? Math.min(1, glow * (.35 + .45 * t) * fade + glow * .2) : 0;
-      var lastK = -1e9, lastKK = -1e9, wob = 0, rr = 0, rg = 0, rb = 0, sk = 1;
+      var lastK = -1e9, lastKK = -1e9, wob = 0, rr = 0, rg = 0, rb = 0, sk = 1, sn = 2;
       var Xa = Math.max(0, Math.floor(CX - WW)), Xb = Math.min(bw - 1, Math.ceil(CX + WW));
       for (var X = Xa; X <= Xb; X++) {
         var dx = X + .5 - CX, adx = dx < 0 ? -dx : dx, cov = WW + .5 - adx;
@@ -770,14 +824,24 @@ THE SOFTWARE.</pre>
           var m = .4 * ((hs >>> 16) & 255) / 255;
           rr = ra[0] + (rc[0] - ra[0]) * m; rg = ra[1] + (rc[1] - ra[1]) * m; rb = ra[2] + (rc[2] - ra[2]) * m;
           sk = 1 + .05 * Math.sin((base - ys) * 1.3 + kk * 2.1);
+          sn = (hs >>> 24) & 1 ? .64 - .24 * ((hs >>> 25) & 127) / 127 : 2;   /* (in winter: how far down its ridge
+                                                     * the snow, every other ridge) */
           lastKK = kk;
         }
         var shade = .78 - .38 * u;
         if (f < .3) shade *= 1 - .42 * fade;
         else if (f < .45 && u < .4) shade *= 1 + .22 * fade;
-        shade *= sk * (1 + ((hash(((X - CXi) & 4095) * 7919 + Y * 131 + seed) & 255) / 255 - .5) * .12) * .72;
+        var nz = (hash(((X - CXi) & 4095) * 7919 + Y * 131 + seed) & 255) / 255 - .5;   /* (grain) */
+        shade *= sk * (1 + nz * .12) * .72;
         var pr = (rr + (70 - rr) * dark) * shade, pg = (rg + (62 - rg) * dark) * shade, pb = (rb + (70 - rb) * dark) * shade;
         pr += (40 - pr) * .14; pg += (60 - pg) * .14; pb += (120 - pb) * .14;
+        if (caps && t > .25) {                      /* (the page's) snow: a cap, streaks down the ridges */
+          var sw = t > caps[((u + 1) * 32) | 0] ? 1 : t > sn && f > .56 && f < .82 ? .55 * Math.min(1, (t - sn) * 8) : 0;
+          if (sw) {
+            var sl = (1.04 - .32 * u) * (1 + nz * .1);
+            pr += (SNOW[0] * sl - pr) * sw; pg += (SNOW[1] * sl - pg) * sw; pb += (SNOW[2] * sl - pb) * sw;
+          }
+        }
         if (gl > 0 && f < .3) { pr += (cr - pr) * gl; pg += (cg - pg) * gl; pb += (cb - pb) * gl; }
         var e = (adx / Q - ww + 1.2) * Q + .5;      /* its rim in its track's colour */
         if (e > 0) { e = (e > 1 ? 1 : e) * rimA; pr += (cr - pr) * e; pg += (cg - pg) * e; pb += (cb - pb) * e; }
@@ -826,8 +890,9 @@ THE SOFTWARE.</pre>
     for (var Y = 0; Y < bh; Y++) {                  /* the sky, its navy at the horizon; the plain, hazy there */
       var y = (Y + .5 - OY) / Q, c;
       if (y < GROUND + 1) c = mix([6, 11, 30], [20, 34, 82], clamp(1 - (GROUND + 1 - y) / 124));
-      else if (y < FRONT) c = mix([13, 21, 50], [6, 11, 30], clamp((y - GROUND - 1) / 16));
-      else c = mix([6, 11, 30], [3, 5, 14], clamp((y - FRONT) / 30));
+      else if (y < FRONT) c = WINTER ? mix([42, 54, 92], [28, 38, 70], clamp((y - GROUND - 1) / 40))   /* (snowy) */
+                                    : mix([13, 21, 50], [6, 11, 30], clamp((y - GROUND - 1) / 16));
+      else c = WINTER ? mix([28, 38, 70], [12, 16, 34], clamp((y - FRONT) / 30)) : mix([6, 11, 30], [3, 5, 14], clamp((y - FRONT) / 30));
       for (var i = Y * bw * 4, e = i + bw * 4; i < e; i += 4) { BG[i] = c[0]; BG[i + 1] = c[1]; BG[i + 2] = c[2]; BG[i + 3] = 255; }
     }
   }
@@ -852,7 +917,9 @@ THE SOFTWARE.</pre>
     var a = Math.max(0, (GROUND + 1) * Q + OY) * bw * 4, b = Math.min(bh, FRONT * Q + OY) * bw * 4;
     if (b > a) D.set(BG.subarray(a, b), a);         /* the plain over the works' feet */
     spill();
+    if (WINTER) glints(now);
     horizon(kick);
+    if (WINTER) snowfall(now, 0, hat);
     var rows = [[4, 5, 6, 7], [0, 1, 2, 3]];        /* the drums' behind, the synths' in front; each row its tallest first */
     for (var r = 0; r < 2; r++) {
       rows[r].sort(function (p, q) { return hS[q] - hS[p]; });
@@ -862,6 +929,7 @@ THE SOFTWARE.</pre>
         else terricon(BX[t - 4], BACK, hS[t] * 1.15 + 6, hS[t], HUE[t], 11 + t, gS[t], .32);
       }
     }
+    if (WINTER) snowfall(now, 1, hat);
     if (AMBER)
       for (var i = 0, e = D.length; i < e; i += 4) {
         var l = ((D[i] * 77 + D[i + 1] * 150 + D[i + 2] * 29) >> 8) * 3;
@@ -878,7 +946,7 @@ THE SOFTWARE.</pre>
       var a = performance.now();
       draw(now);
       cost = cost * .9 + (performance.now() - a) * .1;
-      skip = cost > 12 ? 1 : 0;                     /* (a slow machine: every other frame) */
+      skip = cost > 14 ? 1 : 0;                     /* (a slow machine: every other frame) */
     }
     raf = requestAnimationFrame(frame);
   }
