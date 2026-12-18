@@ -35,6 +35,17 @@ wait 30
 tap ENV
 wait 400
 shot screen-env.png
+# (0.58) ENV again: ENV 2, SUSTAIN 30 and CURVE EXP (as they were after it)
+tap ENV
+wait 30
+turn K1 -40
+turn K2 1
+wait 400
+shot screen-env-2.png
+turn K1 40
+turn K2 -1
+tap ENV
+wait 30
 # GLO: the firmware and its global settings
 tap GLO
 wait 400

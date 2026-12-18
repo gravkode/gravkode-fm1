@@ -296,7 +296,7 @@ static void step_sounds_update(void)
         ss.tune = p.drum ? p.tune : 50u;
         memcpy(ss.shape, p.shape, 3);
         memcpy(ss.lfo, p.lfo, 3);
-        memcpy(ss.env, p.env, 3);
+        preset_env(&p, ss.env);                  /* (0.58: SUSTAIN, CURVE too) */
         memcpy(ss.flt, preset_filter(&p), PRESET_FLT_N);
         ss.controls = p.controls;
         f = plat_lock();

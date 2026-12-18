@@ -246,12 +246,17 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
                     (float)lfo_depth * 0.01f);
             lfo_value = lfo_process(&trk_lfo[t]);
             lfo_dest = lfo_destination(own_mod ? trk_mod[t][2] : o->lfo[2]);
+            const int32_t sus = locked(t, SEQ_LK_SUSTAIN, own_mod ? trk_env[t][PRESET_ENV_SUSTAIN] :
+                                                                    o->env[PRESET_ENV_SUSTAIN]);   /* (0.58; 70 before) */
             synth_track_envelopes(&synth, t, (float)locked(t, SEQ_LK_ATTACK, own_mod ? trk_env[t][0] : o->env[0]) * 0.02f,
-                                  (float)locked(t, SEQ_LK_DECAY, own_mod ? trk_env[t][1] : o->env[1]) * 0.02f, 0.7f,
-                                  (float)locked(t, SEQ_LK_RELEASE, own_mod ? trk_env[t][2] : o->env[2]) * 0.04f, 44100.0f);
+                                  (float)locked(t, SEQ_LK_DECAY, own_mod ? trk_env[t][1] : o->env[1]) * 0.02f,
+                                  (float)sus / 100.0f,
+                                  (float)locked(t, SEQ_LK_RELEASE, own_mod ? trk_env[t][2] : o->env[2]) * 0.04f,
+                                  locked(t, SEQ_LK_CURVE, own_mod ? trk_env[t][PRESET_ENV_CURVE] : o->env[PRESET_ENV_CURVE]),
+                                  44100.0f);
         } else                               /* (a drum's voice: its outer envelope as one came before) */
             synth_track_envelopes(&synth, t, (float)ENV_DEFAULT[0] * 0.02f, (float)ENV_DEFAULT[1] * 0.02f, 0.7f,
-                                  (float)ENV_DEFAULT[2] * 0.04f, 44100.0f);
+                                  (float)ENV_DEFAULT[2] * 0.04f, 0, 44100.0f);
         float timbre = (float)locked(t, SEQ_LK_OSC0, osc0) * 0.01f;
         float morph = (float)locked(t, SEQ_LK_OSC1, osc1) * 0.01f;
         if (lfo_dest == 0 && !drum)

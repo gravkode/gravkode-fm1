@@ -32,7 +32,7 @@ static void track_defaults(settings_t *s)   /* the tracks' sounds: S1 the record
         s->trk_osc[t][1] = t ? 50 : s->osc[1];
         s->trk_osc[t][2] = t ? 75 : s->osc[2];
         s->trk_voices[t] = 1;
-        s->trk_reserved[t] = 0;
+        s->trk_sus[t] = 0;                   /* (0.58: SUSTAIN 70, as before) */
     }
 }
 
@@ -79,6 +79,8 @@ static void settings_defaults(void)
     for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {
         memcpy(set.trk_mod[t], MOD_DEFAULT, 3);
         memcpy(set.trk_env[t], ENV_DEFAULT, 3);
+        set.trk_sus[t] = 0;                  /* (0.58: SUSTAIN 70, LIN) */
+        set.trk_curve[t] = 0;
         memcpy(set.trk_flt[t], FLT_DEFAULT, PRESET_FLT_N);
     }
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {
@@ -113,11 +115,14 @@ static void settings_capture(void)
     set.engine_id = set.trk_engine[0];       /* (S1's, where older readers look) */
     for (uint32_t i = 0; i < 3; i++)
         set.osc[i] = set.trk_osc[0][i];
-    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++)   /* each track's; S1's where older readers look */
+    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {   /* each track's; S1's where older readers look */
         for (uint32_t i = 0; i < 3; i++) {
             set.trk_mod[t][i] = (uint8_t)trk_mod[t][i];
             set.trk_env[t][i] = (uint8_t)trk_env[t][i];
         }
+        set.trk_sus[t] = (uint8_t)(trk_env[t][PRESET_ENV_SUSTAIN] + 1);   /* (0.58) */
+        set.trk_curve[t] = (uint8_t)trk_env[t][PRESET_ENV_CURVE];
+    }
     for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++)
         for (uint32_t i = 0; i < PRESET_FLT_N; i++)
             set.trk_flt[t][i] = (uint8_t)trk_flt[t][i];
@@ -189,6 +194,12 @@ static void settings_upgrade(settings_t *s, int loaded)
         s->show = SHOW_30;
     if (loaded <= SET_SIZE_043 || s->cpu > 1u)
         s->cpu = 0;
+    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {   /* (0.58: before, SUSTAIN 70 and LIN: 0, reserved) */
+        if (s->trk_sus[t] > 101u)
+            s->trk_sus[t] = 0;
+        if (s->trk_curve[t] >= PRESET_CURVES)
+            s->trk_curve[t] = 0;
+    }
     for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {   /* (0.52: before, no filter: each open) */
         int bad = loaded <= SET_SIZE_051 || s->trk_flt[t][PRESET_FLT_TYPE] >= PRESET_FLT_TYPES;
         for (uint32_t i = 0; i < PRESET_FLT_N; i++)
@@ -300,6 +311,8 @@ void app_init(void)
             trk_mod[t][i] = set.trk_mod[t][i];
             trk_env[t][i] = set.trk_env[t][i];
         }
+        trk_env[t][PRESET_ENV_SUSTAIN] = set.trk_sus[t] ? set.trk_sus[t] - 1 : (int32_t)PRESET_SUSTAIN_DEFAULT;
+        trk_env[t][PRESET_ENV_CURVE] = set.trk_curve[t];
         for (uint32_t i = 0; i < PRESET_FLT_N; i++)   /* and its filter */
             trk_flt[t][i] = set.trk_flt[t][i];
         lfo_init(&trk_lfo[t], 44100.0f);

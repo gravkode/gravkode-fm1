@@ -22,7 +22,7 @@ static void track_clear(void)
 static uint32_t page_button(uint32_t page)   /* the button that opens a page */
 {
     return page == PAGE_HOME || page == PAGE_TEMPO ? B_HOME : IS_SOUND_PAGE(page) ? B_EDIT : page == PAGE_MOD ? B_LFO :
-           page == PAGE_ENV ? B_ENV :
+           IS_ENV_PAGE(page) ? B_ENV :
            page == PAGE_GLO || page == PAGE_MIDI || page == PAGE_USB || page == PAGE_SCREEN || page == PAGE_DEMOS ||
            page == PAGE_DEBUG ? B_GLO :
            IS_MIXER_PAGE(page) ? B_SEL :
@@ -295,8 +295,10 @@ static void page_open(uint32_t k)            /* a page's button: its page (HOME,
                    active_page == PAGE_DEBUG ? PAGE_GLO : glo_page;
     if (k == B_ARP && IS_ARP_PAGE(active_page))   /* ARP again: its other page */
         arp_page = active_page == PAGE_ARP ? PAGE_ARP_2 : PAGE_ARP;
+    if (k == B_ENV && IS_ENV_PAGE(active_page))   /* (0.58) ENV again: ENV 2 (SUSTAIN, CURVE) */
+        env_page = active_page == PAGE_ENV ? PAGE_ENV_2 : PAGE_ENV;
     active_page = k == B_LFO  ? PAGE_MOD :
-                  k == B_ENV  ? PAGE_ENV :
+                  k == B_ENV  ? env_page :
                   k == B_GLO  ? glo_page :
                   k == B_ARP  ? arp_page : fx_page;
     page_said();

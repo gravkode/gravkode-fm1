@@ -63,7 +63,8 @@ typedef struct {
     uint8_t trk_engine[SYNTH_S_TRACKS];
     uint8_t trk_osc[SYNTH_S_TRACKS][3];
     uint8_t trk_voices[SYNTH_S_TRACKS];
-    uint8_t trk_reserved[4];
+    uint8_t trk_sus[SYNTH_S_TRACKS];     /* (0.58, reserved before: 0) each synth track's SUSTAIN + 1 (1..101); 0, as
+                                          * saved before: 70 */
     /* 0.17: the drum tracks' sounds (D1..D4): a drum engine (KICK, SNARE, HI-HAT), OSC's three knobs */
     uint8_t drum_engine[SYNTH_D_TRACKS];
     uint8_t drum_osc[SYNTH_D_TRACKS][3];
@@ -79,7 +80,8 @@ typedef struct {
     /* 0.26: the mixer (SEL): each track's share through the effect (SEND, 0..100), the tracks muted (a bit each) */
     uint8_t send[SYNTH_TRACKS];
     uint8_t mute;
-    uint8_t mix_reserved[7];
+    uint8_t trk_curve[SYNTH_S_TRACKS];   /* (0.58, reserved before: 0) each synth track's envelope's CURVE: 0 LIN, 1 EXP */
+    uint8_t mix_reserved[3];
     /* 0.27: the mixer's fader on each track (VOL, 0..100; its sound's own LEVEL, OUTPUT's, goes with its preset) */
     uint8_t vol[SYNTH_TRACKS];
     /* 0.37: each synth track's LFO and envelope (mod[] and env[] above keep S1's, for the record's older readers) */
@@ -214,10 +216,12 @@ enum {
     PAGE_MIX_FLT,                        /* SEL a third time: each track's FILTER (LP, HP), RESONANCE */
     PAGE_DEMOS,                          /* (0.57) GLO again, after SCREEN: the demos into the empty patterns; again
                                           * DEBUG */
+    PAGE_ENV_2,                          /* (0.58) ENV again: the selected synth track's SUSTAIN, CURVE */
     PAGE_N
 };
 #define IS_FX_PAGE(p) ((p) >= PAGE_FX_HALL && (p) <= PAGE_FX_ECHO)
 #define IS_ARP_PAGE(p) ((p) == PAGE_ARP || (p) == PAGE_ARP_2)
+#define IS_ENV_PAGE(p) ((p) == PAGE_ENV || (p) == PAGE_ENV_2)
 #define IS_MIXER_PAGE(p) ((p) == PAGE_MIXER || (p) == PAGE_PAN || (p) == PAGE_MIX_FLT)   /* SEL's: the keys mute
                                                                                      * and solo on each */
 #define IS_SOUND_PAGE(p) ((p) == PAGE_OSC || (p) == PAGE_SHAPE || (p) == PAGE_SOUND || (p) == PAGE_OUTPUT || \
@@ -228,10 +232,11 @@ static uint8_t fx_page = PAGE_FX_HALL;   /* the FX page shown last: FX goes back
 static uint8_t home_page = PAGE_HOME;    /* HOME's (the terricons or TEMPO) shown last */
 static uint8_t glo_page = PAGE_GLO;
 static uint8_t arp_page = PAGE_ARP;      /* the ARP page shown last */
+static uint8_t env_page = PAGE_ENV;      /* (0.58) the ENV page shown last */
 static const char *const PAGE_NAME[PAGE_N] = {"OSC", "MOD", "ENV", "GLO", "HALL", "TAPE", "ECHO", "DEBUG",
                                               "HOME", "SHAPE", "DETAIL", "OUTPUT", "SCREEN", "MIXER", "ARP",
                                               "ARP 2", "TEMPO", "MIDI", "USB", "PAN", "FILTER",
-                                              "FLT MOD", "FILTER", "DEMOS"};
+                                              "FLT MOD", "FILTER", "DEMOS", "ENV 2"};
 static const char *page_name(uint32_t page);
 
 /* the controls by their names in plat.h, in its order */

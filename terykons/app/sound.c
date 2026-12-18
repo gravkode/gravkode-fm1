@@ -58,14 +58,14 @@ static const char *preset_label(uint32_t t)  /* a track's sound's name (0.27: wh
 /* a sound on track t: its engine (the render builds it anew in the track's voices, at the next block), its knobs and
  * controls; a drum track's TUNE and SHAPE too (shape: none on a synth track) */
 static void track_mod_set(uint32_t t, const uint8_t *lfo, const uint8_t *env)   /* a synth track's LFO and
-                                                                                 * envelope */
+                                                                                 * envelope (PRESET_ENV_N) */
 {
     if (SYNTH_IS_DRUM(t))
         return;
-    for (uint32_t i = 0; i < 3; i++) {
+    for (uint32_t i = 0; i < 3; i++)
         trk_mod[t][i] = lfo[i];
+    for (uint32_t i = 0; i < PRESET_ENV_N; i++)
         trk_env[t][i] = env[i];
-    }
 }
 
 static void track_flt_set(uint32_t t, const uint8_t *flt)   /* a synth track's filter */
@@ -100,8 +100,12 @@ static void preset_apply(uint32_t t, uint32_t engine, int id)
     if (!preset_get(&user_presets, engine, SYNTH_IS_DRUM(t), id, &p))
         return;
     track_sound_set(t, engine, &p.controls, p.osc, p.tune, p.drum ? p.shape : 0);
-    if (!p.drum && p.mod_set == PRESET_MOD)   /* its LFO and envelope (one saved before: the track's stay) */
-        track_mod_set(t, p.lfo, p.env);
+    if (!p.drum && p.mod_set == PRESET_MOD) {   /* its LFO and envelope (one saved before: the track's stay; 0.58 one
+                                              * saved before it: SUSTAIN 70, LIN) */
+        uint8_t env[PRESET_ENV_N];
+        preset_env(&p, env);
+        track_mod_set(t, p.lfo, env);
+    }
     if (!p.drum)                             /* its filter (one saved before: open, as it was made) */
         track_flt_set(t, preset_filter(&p));
     preset_id[t] = (int8_t)id;
@@ -115,7 +119,7 @@ static void preset_apply(uint32_t t, uint32_t engine, int id)
 /* a track's whole sound (its engine, knobs, LFO, envelope, filter, the preset it came from): the presets' browser's as
  * it opened (OCT-), and the one a preset replaced (HOME + SEQ) */
 typedef struct {
-    uint8_t track, engine, edited, osc[3], tune, shape[3], lfo[3], env[3];
+    uint8_t track, engine, edited, osc[3], tune, shape[3], lfo[3], env[PRESET_ENV_N];
     uint8_t flt[PRESET_FLT_N];
     int8_t id;
     grav_controls_t controls;
@@ -131,10 +135,10 @@ static void sound_keep(uint32_t t, track_sound_t *k)
     k->edited = ui.preset_edited >> t & 1u;
     k->controls = set.controls[t];
     for (uint32_t i = 0; i < 3; i++) k->osc[i] = (uint8_t)osc_params[t][i];
-    for (uint32_t i = 0; i < 3 && !drum; i++) {
+    for (uint32_t i = 0; i < 3 && !drum; i++)
         k->lfo[i] = (uint8_t)trk_mod[t][i];
+    for (uint32_t i = 0; i < PRESET_ENV_N && !drum; i++)
         k->env[i] = (uint8_t)trk_env[t][i];
-    }
     for (uint32_t i = 0; i < PRESET_FLT_N && !drum; i++)
         k->flt[i] = (uint8_t)trk_flt[t][i];
     if (drum) {

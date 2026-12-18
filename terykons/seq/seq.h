@@ -59,6 +59,8 @@ enum { SEQ_LK_OSC0, SEQ_LK_OSC1, SEQ_LK_OSC2,   /* OSC's (a drum's DRUM page: TO
        SEQ_LK_ENV_AMT, SEQ_LK_KEY_TRACK,         /* its FLT MOD page */
        SEQ_LK_PAN,                               /* and the mixer's: any track's PAN, */
        SEQ_LK_MIX_FLT, SEQ_LK_MIX_RES,           /* its FILTER (50 off) and RESONANCE */
+       SEQ_LK_SUSTAIN, SEQ_LK_CURVE,             /* (0.58) a synth track's ENV 2: SUSTAIN, CURVE (0 LIN, 1 EXP); a
+                                                  * Terykons before reads none of that pattern's locks */
        SEQ_LK_PARAMS };
 /* a lock's key: its parameter's low four bits, its step (6), its track (3), and its parameter's bank on top (0.53:
  * the parameters past the first 16 in bank 1). Sorted by key, a step's locks are a run in each bank. A key of bank 1

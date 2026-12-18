@@ -66,9 +66,11 @@ int preset_valid(const preset_t *p)
         return 0;
     for (uint32_t i = 0; i < 3; i++)
         if (p->osc[i] > 100 || p->shape[i] > 100) return 0;
-    if (p->mod_set == PRESET_MOD)            /* (0.37) its LFO and envelope */
+    if (p->mod_set == PRESET_MOD) {          /* (0.37) its LFO and envelope */
         for (uint32_t i = 0; i < 3; i++)
             if (p->drum || p->lfo[i] > 101 || p->env[i] > 100) return 0;   /* (0.52: LFO DEST 101, CUTOFF) */
+        if (p->env_sus > 101u || p->env_curve >= PRESET_CURVES) return 0;   /* (0.58) */
+    }
     if (p->flt_set == PRESET_FLT) {          /* (0.52) its filter */
         if (p->drum || p->flt[PRESET_FLT_TYPE] >= PRESET_FLT_TYPES) return 0;
         for (uint32_t i = 0; i < PRESET_FLT_N; i++)
@@ -121,11 +123,11 @@ int preset_get(const preset_bank_t *b, uint32_t e, int drum, int id, preset_t *p
         p->name[sizeof p->name - 1u] = 0;
         if (!drum) {                         /* (0.37) a factory sound: the LFO and the envelope as they come; (0.52)
                                               * its filter open */
-            static const uint8_t lfo[3] = PRESET_LFO_DEFAULT, env[3] = PRESET_ENV_DEFAULT, flt[PRESET_FLT_N] =
-                PRESET_FLT_DEFAULT;
+            static const uint8_t lfo[3] = PRESET_LFO_DEFAULT, env[PRESET_ENV_N] = PRESET_ENV_DEFAULT,
+                flt[PRESET_FLT_N] = PRESET_FLT_DEFAULT;
             p->mod_set = PRESET_MOD;
             memcpy(p->lfo, lfo, 3);
-            memcpy(p->env, env, 3);
+            preset_env_put(p, env);
             p->flt_set = PRESET_FLT;
             memcpy(p->flt, flt, PRESET_FLT_N);
         }
@@ -183,6 +185,32 @@ uint32_t preset_category(uint32_t e, int id, const char *name)
     }
 }
 
+void preset_env(const preset_t *p, uint8_t *env)
+{
+    static const uint8_t ENV[PRESET_ENV_N] = PRESET_ENV_DEFAULT;
+    memcpy(env, ENV, PRESET_ENV_N);
+    if (p->mod_set != PRESET_MOD)
+        return;
+    memcpy(env, p->env, 3);
+    env[PRESET_ENV_SUSTAIN] = p->env_sus && p->env_sus <= 101u ? (uint8_t)(p->env_sus - 1u) : PRESET_SUSTAIN_DEFAULT;
+    env[PRESET_ENV_CURVE] = p->env_curve < PRESET_CURVES ? p->env_curve : 0u;
+}
+
+void preset_env_put(preset_t *p, const uint8_t *env)
+{
+    memcpy(p->env, env, 3);
+    p->env_sus = (uint8_t)(env[PRESET_ENV_SUSTAIN] + 1u);
+    p->env_curve = env[PRESET_ENV_CURVE];
+}
+
+static int preset_env_same(const preset_t *p, const preset_t *q)
+{
+    uint8_t a[PRESET_ENV_N], b[PRESET_ENV_N];
+    preset_env(p, a);
+    preset_env(q, b);
+    return !memcmp(a, b, PRESET_ENV_N);
+}
+
 int preset_match(const preset_bank_t *b, const preset_t *p)
 {
     preset_t q;
@@ -193,7 +221,7 @@ int preset_match(const preset_bank_t *b, const preset_t *p)
             !memcmp(&p->controls, &q.controls, sizeof p->controls) &&
             (!p->drum || (p->tune == q.tune && !memcmp(p->shape, q.shape, 3))) &&
             (p->mod_set != PRESET_MOD || q.mod_set != PRESET_MOD ||   /* (0.37: one saved before: any LFO, envelope) */
-             (!memcmp(p->lfo, q.lfo, 3) && !memcmp(p->env, q.env, 3))) &&
+             (!memcmp(p->lfo, q.lfo, 3) && preset_env_same(p, &q))) &&   /* (0.58: SUSTAIN, CURVE too) */
             !memcmp(preset_filter(p), preset_filter(&q), PRESET_FLT_N)) return id;   /* (0.52) */
     }
     return PRESET_CUSTOM;

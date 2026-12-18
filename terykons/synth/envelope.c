@@ -1,4 +1,8 @@
 #include "envelope.h"
+#include "fastmath.h"            /* (fm_expf: the device has no libm) */
+
+#define ENV_FLOOR 0.0003f                /* (0.58) EXP: this near its end (-70 dB), there */
+#define ENV_GLIDE 0.002f                 /* (0.58) SUSTAIN turned while a note holds: the level after it, ~11 ms */
 
 static float clamp01(float x)
 {
@@ -26,6 +30,16 @@ void envelope_init(envelope_t *env)
     env->sustain = 0.7f;
     env->retrigger_samples = 1.0f;
     env->retrigger_step = 1.0f;
+    env->exp = 0;
+    env->decay_coef = env->release_coef = 0.0f;
+    env->decay_for = env->release_for = env->rate_for = -1.0f;
+}
+
+static float fall_for(float seconds, float sample_rate)   /* a sample's factor: -60 dB in seconds */
+{
+    if (seconds <= 0.0f || sample_rate <= 0.0f)
+        return 0.0f;
+    return fm_expf(-6.9077553f / (seconds * sample_rate));
 }
 
 void envelope_set(envelope_t *env,
@@ -46,6 +60,18 @@ void envelope_set(envelope_t *env,
         env->release_step *= env->release_samples / samples;
     env->release_samples = samples;
     env->retrigger_samples = sample_rate > 0.0f ? sample_rate * 0.002f : 1.0f;
+    if (sample_rate != env->rate_for || decay_seconds != env->decay_for || release_seconds != env->release_for) {
+        env->decay_coef = fall_for(decay_seconds, sample_rate);   /* (worked out again only as they change) */
+        env->release_coef = fall_for(release_seconds, sample_rate);
+        env->decay_for = decay_seconds;
+        env->release_for = release_seconds;
+        env->rate_for = sample_rate;
+    }
+}
+
+void envelope_curve(envelope_t *env, int exp)
+{
+    env->exp = (uint8_t)!!exp;
 }
 
 void envelope_note_on(envelope_t *env)
@@ -90,18 +116,38 @@ float envelope_process(envelope_t *env)
         break;
 
     case ENV_DECAY:
-        env->level -= env->decay_step;
-        if (env->level <= env->sustain) {
-            env->level = env->sustain;
-            env->stage = ENV_SUSTAIN;
+        if (env->exp) {                  /* (0.58) EXP: towards SUSTAIN, a factor a sample */
+            env->level = env->sustain + (env->level - env->sustain) * env->decay_coef;
+            if (fm_fabsf(env->level - env->sustain) < ENV_FLOOR) {
+                env->level = env->sustain;
+                env->stage = ENV_SUSTAIN;
+            }
+        } else {
+            const float was = env->level;
+            env->level -= env->decay_step;
+            if (env->level <= env->sustain) {   /* (SUSTAIN turned up past the level: it glides there) */
+                env->level = was < env->sustain ? was : env->sustain;
+                env->stage = ENV_SUSTAIN;
+            }
         }
         break;
 
-    case ENV_SUSTAIN:
-        env->level = env->sustain;
+    case ENV_SUSTAIN:                    /* (0.58) SUSTAIN turned: there in ~11 ms, not at once (a click) */
+        if (fm_fabsf(env->sustain - env->level) < 1e-6f)
+            env->level = env->sustain;
+        else
+            env->level += (env->sustain - env->level) * ENV_GLIDE;
         break;
 
     case ENV_RELEASE:
+        if (env->exp) {
+            env->level *= env->release_coef;
+            if (env->level < ENV_FLOOR) {
+                env->level = 0.0f;
+                env->stage = ENV_IDLE;
+            }
+            break;
+        }
         env->level -= env->release_step;
         if (env->level <= 0.0f) {
             env->level = 0.0f;

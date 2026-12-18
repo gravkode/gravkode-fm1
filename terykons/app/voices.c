@@ -44,16 +44,18 @@ static volatile int32_t drum_tune[SYNTH_D_TRACKS];          /* the drums' TUNE (
 static volatile int32_t drum_shape[SYNTH_D_TRACKS][3];      /* and SHAPE's knobs (dsp/grav_drums.h), 0..100 */
 static volatile uint8_t track_sel;       /* the track selected (SELECT): the keys, MIDI in and the pages play it */
 /* each synth track's LFO and envelope, part of its sound (its preset's): MOD's LFO RATE, LFO DEPTH, LFO DEST
- * and ENV's ATTACK, DECAY, RELEASE, 0..100 (DEST a third of the knob each). Until 0.36 one of each for every track.
- * The drum tracks have none: their drums envelope themselves */
+ * and ENV's ATTACK, DECAY, RELEASE, 0..100 (DEST a third of the knob each), 0.58 ENV 2's SUSTAIN (0..100) and CURVE
+ * (0 LIN, 1 EXP): PRESET_ENV_*. Until 0.36 one of each for every track. The drum tracks have none: their drums
+ * envelope themselves */
 static volatile int32_t trk_mod[SYNTH_S_TRACKS][3];
-static volatile int32_t trk_env[SYNTH_S_TRACKS][3];
+static volatile int32_t trk_env[SYNTH_S_TRACKS][PRESET_ENV_N];
 static volatile int32_t trk_flt[SYNTH_S_TRACKS][PRESET_FLT_N];   /* each synth track's filter: FILTER's
                                                                  * CUTOFF, RESONANCE, TYPE; FLT MOD's ENV AMT, KEY
                                                                  * TRACK (presets.h's PRESET_FLT_*) */
 static const uint8_t FLT_DEFAULT[PRESET_FLT_N] = PRESET_FLT_DEFAULT;   /* (open: no filter, as before) */
 static const char *const FLT_TYPE_NAME[PRESET_FLT_TYPES] = {"LP", "BP", "HP"};
-static const uint8_t MOD_DEFAULT[3] = PRESET_LFO_DEFAULT, ENV_DEFAULT[3] = PRESET_ENV_DEFAULT;
+static const uint8_t MOD_DEFAULT[3] = PRESET_LFO_DEFAULT, ENV_DEFAULT[PRESET_ENV_N] = PRESET_ENV_DEFAULT;
+static const char *const CURVE_NAME[PRESET_CURVES] = {"LIN", "EXP"};
 static lfo_t trk_lfo[SYNTH_S_TRACKS];
 static volatile int32_t no_param;            /* (MOD's and ENV's knobs on a drum track: nothing) */
 static preset_bank_t user_presets;
@@ -82,11 +84,13 @@ static void preset_capture(uint32_t t, preset_t *p)
         p->osc[2] = 0;
         for (uint32_t i = 0; i < 3; i++) p->shape[i] = (uint8_t)drum_shape[d][i];
     } else {                                 /* its LFO and envelope */
+        uint8_t env[PRESET_ENV_N];
         p->mod_set = PRESET_MOD;
-        for (uint32_t i = 0; i < 3; i++) {
+        for (uint32_t i = 0; i < 3; i++)
             p->lfo[i] = (uint8_t)trk_mod[t][i];
-            p->env[i] = (uint8_t)trk_env[t][i];
-        }
+        for (uint32_t i = 0; i < PRESET_ENV_N; i++)
+            env[i] = (uint8_t)trk_env[t][i];
+        preset_env_put(p, env);
         p->flt_set = PRESET_FLT;             /* and its filter */
         for (uint32_t i = 0; i < PRESET_FLT_N; i++)
             p->flt[i] = (uint8_t)trk_flt[t][i];
@@ -121,7 +125,8 @@ static const char *const PARAM_NAME[PAGE_N][3] = {
     [PAGE_FILTER] = {"CUTOFF", "RESONANCE", "TYPE"},
     [PAGE_FLT_MOD] = {"ENV AMT", "KEY TRACK", ""},
     [PAGE_MIX_FLT] = {"FILTER", "RESONANCE", ""},
-    [PAGE_DEMOS] = {"LOAD", "", ""}
+    [PAGE_DEMOS] = {"LOAD", "", ""},
+    [PAGE_ENV_2] = {"SUSTAIN", "CURVE", ""}
 };
 static const char *const MIDI_IN_NAME[2] = {"SELECTED", "CHANNELS"};
 static const char *const CLOCK_NAME[4] = {"OFF", "IN", "OUT", "IN+OUT"};
@@ -160,7 +165,7 @@ static struct {
 typedef struct {
     uint8_t used, engine, drum, mod_set;
     int8_t id;
-    uint8_t osc[3], tune, shape[3], lfo[3], env[3];
+    uint8_t osc[3], tune, shape[3], lfo[3], env[PRESET_ENV_N];   /* (0.58: SUSTAIN, CURVE; one saved before: 70, LIN) */
     uint8_t flt[PRESET_FLT_N];               /* its filter (one saved before: open) */
     grav_controls_t controls;
 } step_sound_t;
@@ -199,9 +204,15 @@ static uint32_t lock_flt_field(uint32_t p)  /* a filter's lock (RESONANCE .. KEY
            p == SEQ_LK_ENV_AMT ? PRESET_FLT_ENV : PRESET_FLT_KEY;
 }
 
-static int32_t lock_top(uint32_t p)          /* a lock's top: 100, the filter's TYPE 2 */
+static int32_t lock_top(uint32_t p)          /* a lock's top: 100, the filter's TYPE 2, the envelope's CURVE 1 */
 {
-    return p == SEQ_LK_FLT_TYPE ? (int32_t)PRESET_FLT_TYPES - 1 : 100;
+    return p == SEQ_LK_FLT_TYPE ? (int32_t)PRESET_FLT_TYPES - 1 : p == SEQ_LK_CURVE ? (int32_t)PRESET_CURVES - 1 : 100;
+}
+
+static uint32_t lock_env_field(uint32_t p)  /* an envelope's lock: its field (PRESET_ENV_*), PRESET_ENV_N none */
+{
+    return p >= SEQ_LK_ATTACK && p <= SEQ_LK_RELEASE ? p - SEQ_LK_ATTACK : p == SEQ_LK_SUSTAIN ? PRESET_ENV_SUSTAIN :
+           p == SEQ_LK_CURVE ? PRESET_ENV_CURVE : PRESET_ENV_N;
 }
 
 static int32_t lock_own(uint32_t t, uint32_t p)   /* a lockable knob's own value, the track's (0.51: the held step's
@@ -216,7 +227,7 @@ static int32_t lock_own(uint32_t t, uint32_t p)   /* a lockable knob's own value
         if (p <= SEQ_LK_OSC2) return o->osc[p];
         if (p == SEQ_LK_TUNE) return o->tune;
         if (p <= SEQ_LK_SHAPE2) return o->shape[p - SEQ_LK_SHAPE0];
-        if (p >= SEQ_LK_ATTACK && p <= SEQ_LK_RELEASE) return mod ? o->env[p - SEQ_LK_ATTACK] : trk_env[s][p - SEQ_LK_ATTACK];
+        if (lock_env_field(p) < PRESET_ENV_N) return mod ? o->env[lock_env_field(p)] : trk_env[s][lock_env_field(p)];
         if (p == SEQ_LK_LFO_RATE || p == SEQ_LK_LFO_DEPTH) return mod ? o->lfo[p - SEQ_LK_LFO_RATE] : trk_mod[s][p - SEQ_LK_LFO_RATE];
         if (p == SEQ_LK_CUTOFF) return o->flt[PRESET_FLT_CUTOFF];
         if (p >= SEQ_LK_RESONANCE && p <= SEQ_LK_KEY_TRACK) return o->flt[lock_flt_field(p)];
@@ -225,13 +236,14 @@ static int32_t lock_own(uint32_t t, uint32_t p)   /* a lockable knob's own value
         return trk_flt[s][PRESET_FLT_CUTOFF];
     if (p >= SEQ_LK_RESONANCE && p <= SEQ_LK_KEY_TRACK)   /* the rest of its filter */
         return trk_flt[s][lock_flt_field(p)];
+    if (lock_env_field(p) < PRESET_ENV_N)    /* (0.37) a synth track's ENV; 0.58 ENV 2's */
+        return trk_env[s][lock_env_field(p)];
     if (p == SEQ_LK_PAN) return set.pan[t];  /* the mixer's PAN, FILTER, RESONANCE */
     if (p == SEQ_LK_MIX_FLT) return set.mix_flt[t];
     if (p == SEQ_LK_MIX_RES) return set.mix_res[t];
     return p <= SEQ_LK_OSC2 ? osc_params[t][p] : p == SEQ_LK_TUNE ? drum_tune[d] :
            p <= SEQ_LK_SHAPE2 ? drum_shape[d][p - SEQ_LK_SHAPE0] : p == SEQ_LK_VOL ? set.vol[t] :
-           p == SEQ_LK_SEND ? set.send[t] : p <= SEQ_LK_RELEASE ? trk_env[s][p - SEQ_LK_ATTACK] :
-           trk_mod[s][p - SEQ_LK_LFO_RATE];   /* (0.37: a synth track's ENV, LFO) */
+           p == SEQ_LK_SEND ? set.send[t] : trk_mod[s][p - SEQ_LK_LFO_RATE];   /* (0.37: a synth track's LFO) */
 }
 
 static int lock_param(uint32_t page, uint32_t index)   /* a page's knob: its lock (SEQ_LK_*), -1 if it has none */
@@ -245,6 +257,8 @@ static int lock_param(uint32_t page, uint32_t index)   /* a page's knob: its loc
         return index ? SEQ_LK_SEND : SEQ_LK_VOL;
     if (page == PAGE_ENV && !SYNTH_IS_DRUM(track_sel))   /* a synth track's ATTACK, DECAY, RELEASE */
         return (int)(SEQ_LK_ATTACK + index);
+    if (page == PAGE_ENV_2 && !SYNTH_IS_DRUM(track_sel) && index < 2u)   /* (0.58) SUSTAIN, CURVE */
+        return index ? SEQ_LK_CURVE : SEQ_LK_SUSTAIN;
     if (page == PAGE_MOD && !SYNTH_IS_DRUM(track_sel) && index < 2u)   /* and LFO RATE, LFO DEPTH */
         return (int)(SEQ_LK_LFO_RATE + index);
     if (page == PAGE_FILTER && !SYNTH_IS_DRUM(track_sel))   /* and CUTOFF; 0.53 RESONANCE, TYPE */

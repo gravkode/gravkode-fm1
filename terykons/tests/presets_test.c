@@ -193,7 +193,30 @@ int main(void) {
                preset_user(&b, 6)->lfo[1] == 33 && preset_user(&b, 5)->mod_set != PRESET_MOD);
         q = p; q.env[2] = 101; assert(!preset_valid(&q));
         q = p; q.drum = 1; assert(!preset_valid(&q));
+        /* (0.58) SUSTAIN and CURVE in the two bytes reserved before: a factory sound's 70, LIN; one saved before
+         * (0, 0) the same; saved now, as they were; a sound the same but for them another (not slot 5's: saved
+         * before 0.37, any envelope its); out of range, refused */
+        uint8_t e[PRESET_ENV_N], e70[PRESET_ENV_N];
+        preset_env(&p, e);
+        assert(e[PRESET_ENV_SUSTAIN] == 70 && e[PRESET_ENV_CURVE] == 0);
+        q = p; q.env_sus = 0; q.env_curve = 0; preset_env(&q, e);
+        assert(preset_valid(&q) && e[PRESET_ENV_SUSTAIN] == 70 && e[PRESET_ENV_CURVE] == 0 && e[0] == 77);
+        memcpy(e70, e, sizeof e70);
+        p.osc[0] = (uint8_t)(p.osc[0] ^ 1u);
+        save(&b, 8, &p);
+        e[PRESET_ENV_SUSTAIN] = 0;
+        e[PRESET_ENV_CURVE] = 1;
+        preset_env_put(&p, e);
+        save(&b, 7, &p);
+        preset_store_init(&b);
+        preset_env(preset_user(&b, 7), e);
+        assert(e[PRESET_ENV_SUSTAIN] == 0 && e[PRESET_ENV_CURVE] == 1 && e[0] == 77);
+        assert(preset_match(&b, &p) == (int)PRESET_FACTORY + 7);
+        q = p; preset_env_put(&q, e70);
+        assert(preset_match(&b, &q) == (int)PRESET_FACTORY + 8);
+        q = p; q.env_sus = 102; assert(!preset_valid(&q));
+        q = p; q.env_curve = 2; assert(!preset_valid(&q));
     }
-    puts("PASS: 120 factory sounds, 64 expanded slots, queue bounds, record cuts, compaction, wear, legacy import, LFO and envelope");
+    puts("PASS: 120 factory sounds, 64 expanded slots, queue bounds, record cuts, compaction, wear, legacy import, LFO and envelope (SUSTAIN, CURVE)");
     return 0;
 }

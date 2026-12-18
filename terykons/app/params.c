@@ -60,6 +60,8 @@ static volatile int32_t *param_of(uint32_t page, uint32_t index)
         return SYNTH_IS_DRUM(track_sel) ? &no_param : &trk_mod[track_sel][index % 3u];
     if (page == PAGE_ENV)
         return SYNTH_IS_DRUM(track_sel) ? &no_param : &trk_env[track_sel][index % 3u];
+    if (page == PAGE_ENV_2)                  /* (0.58) SUSTAIN, CURVE (its K3 none) */
+        return SYNTH_IS_DRUM(track_sel) || index >= 2u ? &no_param : &trk_env[track_sel][PRESET_ENV_SUSTAIN + index];
     if (page == PAGE_FILTER || page == PAGE_FLT_MOD)   /* a synth track's filter */
         return SYNTH_IS_DRUM(track_sel) || (page == PAGE_FLT_MOD && index >= 2u) ? &no_param :
                &trk_flt[track_sel][(page == PAGE_FILTER ? 0u : 3u) + index % 3u];
@@ -87,8 +89,8 @@ static int32_t param_value(uint32_t page, uint32_t index)
         if (SYNTH_IS_DRUM(track_sel)) return index == 0 ? c->level : index == 1 ? c->accent : !!(c->flags & GRAV_DRUM_HOLD);
         return index == 0 ? c->tune : index == 1 ? c->level : c->aux;
     }
-    if (!IS_SOUND_PAGE(page) && page != PAGE_MOD && page != PAGE_ENV && !IS_FX_PAGE(page)) return -1;
-    if (page == PAGE_FLT_MOD && index >= 2u) return -1;   /* (0.52: its K3 none) */
+    if (!IS_SOUND_PAGE(page) && page != PAGE_MOD && !IS_ENV_PAGE(page) && !IS_FX_PAGE(page)) return -1;
+    if ((page == PAGE_FLT_MOD || page == PAGE_ENV_2) && index >= 2u) return -1;   /* (0.52: its K3 none; 0.58 ENV 2's) */
     const step_sound_t *o = sound_shown();   /* a step's held: its sound's */
     if (o && (page == PAGE_FILTER || page == PAGE_FLT_MOD))
         return o->flt[(page == PAGE_FILTER ? 0u : 3u) + index % 3u];
@@ -96,8 +98,8 @@ static int32_t param_value(uint32_t page, uint32_t index)
         return SYNTH_IS_DRUM(track_sel) ? (index == 0u ? o->tune : o->osc[2u - index % 3u]) : o->osc[index % 3u];
     if (o && page == PAGE_SHAPE)
         return o->shape[index % 3u];
-    if (o && o->mod_set == PRESET_MOD && !SYNTH_IS_DRUM(track_sel) && (page == PAGE_MOD || page == PAGE_ENV))
-        return page == PAGE_MOD ? o->lfo[index % 3u] : o->env[index % 3u];
+    if (o && o->mod_set == PRESET_MOD && !SYNTH_IS_DRUM(track_sel) && (page == PAGE_MOD || IS_ENV_PAGE(page)))
+        return page == PAGE_MOD ? o->lfo[index % 3u] : o->env[(page == PAGE_ENV ? 0u : PRESET_ENV_SUSTAIN) + index % 3u];
     return *param_of(page, index);
 }
 
@@ -173,7 +175,7 @@ static const uint8_t TABS_ARP[] = {PAGE_ARP, PAGE_ARP_2};
 static const uint8_t TABS_SEL[] = {PAGE_MIXER, PAGE_PAN, PAGE_MIX_FLT};
 static const uint8_t TABS_HOME[] = {PAGE_HOME, PAGE_TEMPO};
 static const uint8_t TABS_MOD[] = {PAGE_MOD};
-static const uint8_t TABS_ENV[] = {PAGE_ENV};
+static const uint8_t TABS_ENV[] = {PAGE_ENV, PAGE_ENV_2};
 
 static const uint8_t *tab_list(uint32_t page, uint32_t *n)   /* 0: EDIT's (sound_pages) */
 {
@@ -185,7 +187,7 @@ static const uint8_t *tab_list(uint32_t page, uint32_t *n)   /* 0: EDIT's (sound
     if (IS_MIXER_PAGE(page)) return TABS(TABS_SEL);
     if (page == PAGE_HOME || page == PAGE_TEMPO) return TABS(TABS_HOME);
     if (page == PAGE_MOD) return TABS(TABS_MOD);
-    if (page == PAGE_ENV) return TABS(TABS_ENV);
+    if (IS_ENV_PAGE(page)) return TABS(TABS_ENV);
 #undef TABS
     *n = pages_shown();
     return 0;
@@ -279,6 +281,11 @@ static void param_text(uint32_t page, uint32_t index, int32_t value, char *t)
     if (page == PAGE_FILTER && index == 2u) {   /* TYPE */
         t[0] = 0;
         text_cat(t, FLT_TYPE_NAME[clamp(value, 0, (int32_t)PRESET_FLT_TYPES - 1)]);
+        return;
+    }
+    if (page == PAGE_ENV_2 && index == 1u) {   /* (0.58) CURVE */
+        t[0] = 0;
+        text_cat(t, CURVE_NAME[clamp(value, 0, (int32_t)PRESET_CURVES - 1)]);
         return;
     }
     if (page == PAGE_FLT_MOD && index == 0u) {   /* ENV AMT: -50 .. +50 */

@@ -526,8 +526,10 @@ int app_expect(const char *what, int *got)
         *got = osc_params[track_sel][i];
     } else if (!strncmp(what, "mod", 3))     /* (0.37: the selected track's) */
         *got = *param_of(PAGE_MOD, (uint32_t)atoi(what + 3) % 3u);
-    else if (!strncmp(what, "env", 3))
-        *got = *param_of(PAGE_ENV, (uint32_t)atoi(what + 3) % 3u);
+    else if (!strncmp(what, "env", 3)) {     /* (0.58: env3 SUSTAIN, env4 CURVE, ENV 2's) */
+        const uint32_t n = (uint32_t)atoi(what + 3) % PRESET_ENV_N;
+        *got = *param_of(n < 3u ? PAGE_ENV : PAGE_ENV_2, n < 3u ? n : n - 3u);
+    }
     else
         return 0;
     return 1;

@@ -65,6 +65,7 @@ static int32_t param_frac(uint32_t i)   /* a page's knob's value, 0..25600 */
         if (grav_control_info(engine_shown(), sound_page_shown() - 1u, i, &info)) max = info.max;
     } else if (active_page == PAGE_MOD && i == 2) { v = (int32_t)lfo_destination(param_value(PAGE_MOD, 2)); max = 3; }
     else if (active_page == PAGE_FILTER && i == 2) max = PRESET_FLT_TYPES - 1;   /* TYPE */
+    else if (active_page == PAGE_ENV_2 && i == 1) max = PRESET_CURVES - 1;   /* (0.58) CURVE */
     else if (active_page == PAGE_FX_TAPE && i == 0) { v = fx_quality; max = GRAV_FX_QUALITIES - 1; }
     else if (active_page == PAGE_FX_ECHO && i == 1) max = GRAV_ECHO_TIMES - 1;
     else if (active_page == PAGE_OUTPUT && SYNTH_IS_DRUM(track_sel) && i == 2) max = 1;
@@ -93,6 +94,8 @@ static const char *dial_hint(uint32_t i)
         return i == 0 ? "Hz" : "";
     if (active_page == PAGE_FLT_MOD)
         return i == 1 ? "%" : "";
+    if (active_page == PAGE_ENV_2)           /* (0.58) SUSTAIN, CURVE */
+        return i == 0 ? "%" : "";
     if ((active_page == PAGE_OUTPUT && SYNTH_IS_DRUM(track_sel) && i == 2) ||
         (active_page == PAGE_MOD && i == 2) || (active_page == PAGE_FX_TAPE && i == 0) ||
         (active_page == PAGE_FX_ECHO && i == 1)) return "";
@@ -201,7 +204,12 @@ static void knob_own(uint32_t i, knob_t *k)
         }
         return;
     }
-    if ((active_page == PAGE_MOD || active_page == PAGE_ENV) && SYNTH_IS_DRUM(track_sel)) {   /* none */
+    if ((active_page == PAGE_MOD || IS_ENV_PAGE(active_page)) && SYNTH_IS_DRUM(track_sel)) {   /* none */
+        k->name = PARAM_NAME[active_page][i];
+        k->frac = KNOB_NONE;
+        return;
+    }
+    if (active_page == PAGE_ENV_2 && i == 2u) {   /* (0.58: none, as ARP 2's K3) */
         k->name = PARAM_NAME[active_page][i];
         k->frac = KNOB_NONE;
         return;
@@ -327,7 +335,7 @@ static void knob_get(uint32_t i, knob_t *k)
     if (v < 0)
         return;
     k->locked = 1;
-    k->frac = p == SEQ_LK_FLT_TYPE ? v * 25600 / lock_top((uint32_t)p) : v * 256;
+    k->frac = p == SEQ_LK_FLT_TYPE || p == SEQ_LK_CURVE ? v * 25600 / lock_top((uint32_t)p) : v * 256;
     k->value[0] = 0;
     if (active_page == PAGE_PAN)
         pan_text((uint32_t)v, k->value);
@@ -482,7 +490,7 @@ static void draw_knobs(void)
                                               * until 0.49: the tabs now) */
         live_area(194, 22, 38, 20);
     draw_track_line(24);                     /* (0.50: the page's name here until 0.49) */
-    if ((active_page == PAGE_MOD || active_page == PAGE_ENV) && SYNTH_IS_DRUM(track_sel)) {
+    if ((active_page == PAGE_MOD || IS_ENV_PAGE(active_page)) && SYNTH_IS_DRUM(track_sel)) {
         const char *m = active_page == PAGE_MOD ? "THE LFO IS S1-S4'S" : "A DRUM ENVELOPES ITSELF";
         cv_text(120 - text_w(&FONT_XS, m) / 2, 80, &FONT_XS, m, C_DIM);
         return;
@@ -504,12 +512,14 @@ static int list_open(void)
 
 static int animate_dials(uint32_t now)
 {
-    if (!(IS_SOUND_PAGE(active_page) || active_page == PAGE_MOD || active_page == PAGE_ENV || IS_FX_PAGE(active_page) ||
+    if (!(IS_SOUND_PAGE(active_page) || active_page == PAGE_MOD || IS_ENV_PAGE(active_page) || IS_FX_PAGE(active_page) ||
           IS_ARP_PAGE(active_page) || active_page == PAGE_TEMPO ||
           active_page == PAGE_HOME || active_page == PAGE_GLO || active_page == PAGE_MIDI || active_page == PAGE_USB ||
           active_page == PAGE_SCREEN || active_page == PAGE_DEMOS ||
           IS_MIXER_PAGE(active_page)) ||
         ui.splash_until || list_open()) return 0;
+    if ((active_page == PAGE_MOD || IS_ENV_PAGE(active_page)) && SYNTH_IS_DRUM(track_sel))
+        return 0;                            /* (0.58: a drum track's, no knobs: their tiles would wipe its line) */
     const uint32_t dt = now - ui.dial_at;
     if (dt < frame_ms()) return 0;
     uint32_t hot = 0;
