@@ -59,7 +59,7 @@ tracks' colours, its knobs at the top; every engine's icon a neon picture in its
 it: 0.27, the presets' browser on PRESET and the mixer's VOL its own fader; 0.26, the mixer on SEL (levels, sends,
 mutes, solos); 0.25, recording finished and the colours chosen on GLO; 0.24, live recording. HOME advances pages;
 hold HOME and turn SELECT to jump.
-[All sound controls](terykons/docs/SOUND_CONTROLS.md).
+[All sound controls](terykons/docs/MANUAL.md#advanced-sound-pages).
 
 <p align="center"><img src="terykons/docs/img/seq-playing.gif" width="490" alt="One bar playing, in the simulator: HOME's terricons, and step mode's grid of all eight tracks"> <img src="terykons/docs/img/sound-dials.gif" width="240" alt="The sound page's knobs easing to their values, in the simulator"></p>
 

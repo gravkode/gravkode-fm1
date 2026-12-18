@@ -1,7 +1,7 @@
 # terykons: the firmware
 
 Terykons' app, on fm1-base (the repository's root). What it is and does: the root [README.md](../README.md) and
-the manual, [docs/MANUAL.md](docs/MANUAL.md).
+the manual, [docs/MANUAL.md](docs/MANUAL.md) (in Ukrainian [docs/MANUAL.uk.md](docs/MANUAL.uk.md)).
 
 | File | What |
 | --- | --- |
@@ -24,7 +24,7 @@ arpeggiator's, 0.34; the parameter locks, 0.35, in step mode on every page since
 | `fm1.toml` | Build and site settings: name, identity, the DSP units, their flags, the site's tagline and credits |
 | `words.tsv` | The screen reader's words |
 | `tests/` | The simulator's scripts: `basic.txt`, `engines.txt`, `voices.txt`, `fx.txt`, `arp.txt`, `locks.txt`, `envlfo.txt`, `tap.txt`, `midi.txt`, `usb.txt`, `copy.txt`, `chain.txt`, `dual_core.txt`, `six_op_controls.txt`, `seq.txt`, `rec.txt`, `theme.txt`, `mixer.txt`, `pan.txt`, `show.txt`, `browser.txt`, `playback.txt`, `tracks.txt`, `drums.txt`, `patterns.txt`, `icons.txt`, `presets.txt`, `sound_pages.txt`, `names.txt` (0.48: the places' names, SEQ while recording, a step's DURATION, SEL back), `safety.txt` (0.49: ALGO back, SAVE's slots first, paste and clear asked, undo, the step mode's squares in the header (0.53; LOCK's padlock until 0.52)), `nav.txt` (0.50: the tabs, a page button held with SELECT, the buttons' lights, SEQ's blink in step mode (0.53; LOCK's until 0.52)), `soundlock.txt` (0.51: a step's own sound, chosen with PRESET, heard, played, put back, taken off, saved, the next pattern's ready, its knobs shown), `filter.txt` and `mix_filter.txt` (0.52: a synth track's filter, its pages, envelope, key tracking, LFO, CUTOFF lock, preset; the mixer's FILTER on each track, its centre, RESONANCE, saving; older settings), `hints.txt` (0.54: SEQ's and EDIT's hints, where they show and not, gone when used; SEQ's length on every page), and `screens.txt` and `icon_sheet.txt` (the manual's and the README's pictures); `seq_test.c` (the sequencer's timing) and `bank_test.c` (the patterns' bank on a flash of its own: a save cut short, damage, wear), `run_seq_test.py`; `presets_test.c` (`run_presets_test.py`); `dual_core_test.cpp` (`run_dual_core_test.py`; 0.52: the filters too); `companion_test.py` (0.46: the companion's files against `terykons_host --serve`: a backup and its restore, the librarian, refusals) |
-| `docs/` | The manual and its pictures (`docs/img/compose.py` makes the README's from them) |
+| `docs/` | The manual, in English and Ukrainian (MANUAL.md, MANUAL.uk.md; the site shows both, manual/ and manual/uk/), and its pictures (`docs/img/compose.py` makes the README's from them; `docs/img/panel.py` draws the labelled panel, panel.png and panel.uk.png) |
 | `site/index.html` | The site's front page, as it is (`make_site.py` takes it over `site/landing.md`, the Markdown one): the logo the FM-1's power-on, the hero HOME's scene drawn live in AMBER MONO (snowing from the 10th of December to the 15th of January; `?snow=1` / `?snow=0` to see it or not), its sprites put in by `site/gen_site_sprites.py` from `ui/scene_sprites.h` |
 
 ## Build, test, install
@@ -81,6 +81,7 @@ Python with Pillow (the fonts).
     python3 base/tools/build.py terykons --host --release 0.52.0   # (so GLO shows the version and identity)
     terykons/build/host/terykons_host terykons/tests/screens.txt terykons/docs/img
     python3 terykons/docs/img/compose.py
+    python3 terykons/docs/img/panel.py         # the labelled panel (after screen-playing.png; macOS for its Cyrillic)
 
 ## USB audio on the bench
 
@@ -111,7 +112,8 @@ repeated or changed on the way):
   A sound is 184 bytes; each 256-byte record commits its CRC header last. Fifteen records per sector leave the
   final page erased for loader compatibility. Eight RAM pending slots; compaction evacuates before erasing.
   The old object 2 bank at `0xDE000/DF000` stays intact for resumable import. Settings append eight control
-  blocks to the compatible 92-byte prefix (1404 bytes total). See [SOUND_CONTROLS.md](docs/SOUND_CONTROLS.md).
+  blocks to the compatible 92-byte prefix (1404 bytes total). The controls themselves: the manual's
+  [Advanced sound pages](docs/MANUAL.md#advanced-sound-pages).
 - The patterns (0.18) are in the flash's data area, 0x97000..0xD7000 (`seq/bank.c`), read in place: the audio
   interrupt copies the next one in at the pattern's end, so RAM holds only the one playing. A save writes a page
   (256 bytes) at a time with the interrupts off for each, into a slot erased beforehand; erasing (tens of ms with

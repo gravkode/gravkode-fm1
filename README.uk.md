@@ -11,7 +11,7 @@
 
 <p align="center"><img src="terykons/docs/img/readme-playing.png" width="480" alt="Terykons на екрані FM-1: акорд на рушії CHORDS, сторінка звуку з ручками, CHORD щойно повернули"></p>
 
-[English](README.md) · [Посібник (англійською)](terykons/docs/MANUAL.md)
+[English](README.md) · [Посібник](terykons/docs/MANUAL.uk.md)
 
 ---
 
@@ -59,7 +59,7 @@ Beads, що його забарвлюють) і ECHO (затримка в тем
 0.27 — браузер пресетів на PRESET і VOL у мікшері — власний фейдер; 0.26 — мікшер на SEL (гучність, посили, м'ют,
 соло); 0.25 — доведення запису й вибір кольорів на GLO; 0.24 — живий запис. HOME гортає сторінки; затиснутий HOME +
 SELECT перемикає їх швидко.
-[Усі параметри й керування](terykons/docs/SOUND_CONTROLS.md).
+[Усі параметри й керування](terykons/docs/MANUAL.uk.md#розширені-сторінки-звуку).
 
 <p align="center"><img src="terykons/docs/img/seq-playing.gif" width="490" alt="Один такт у симуляторі: терикони HOME і сітка всіх восьми доріжок у покроковому режимі"> <img src="terykons/docs/img/sound-dials.gif" width="240" alt="Ручки сторінки звуку плавно доходять до значення, у симуляторі"></p>
 
@@ -188,7 +188,7 @@ K1 — TIMBRE, K2 — MORPH, K3 — HARMONICS (на екрані — свої н
 
 Нота працює як тригер Plaits. Більшість рушіїв звучать, поки нота затиснута. STRING і MODAL отримують удар і
 звучать далі, поки тримаєш клавішу. Ударні, банки 6-OP FM, слова SPEECH і PARTICLE сприймають ноту як гейт.
-Подробиці — у [посібнику](terykons/docs/MANUAL.md).
+Подробиці — у [посібнику](terykons/docs/MANUAL.uk.md).
 
 ## Встановлення
 
