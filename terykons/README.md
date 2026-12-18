@@ -16,7 +16,7 @@ arpeggiator's, 0.34; LOCK mode on EDIT, the parameter locks, 0.35), the presets'
 | `dsp/grav_plaits.cpp` | Plaits' 24 engines: their table (names, trigger modes, levels), each voice its own (its track's; a drum voice's, in a small slot, one of the three drums), rendered 12 samples at a time |
 | `dsp/grav_drums.h` | The drum voices' drums (0.19): Plaits' drum models, the one chosen rendered, with the DRUM and SHAPE pages' knobs (the kick's PUNCH, SWEEP and DRIVE apart, where Plaits folds them onto HARMONICS) |
 | `ui/icons.c` | The engines' icons (0.20), drawn by code from the time, the engine's knobs and its track's notes; one line on each engine (included by `app.c`) |
-| `ui/scene.c` | HOME's scene (0.46): the sky, the mine (headframes, winding house, gallery, chimney, drawn from `ui/scene_sprites.h`, which `ui/gen_scene_sprites.py` makes from the brand book's sprites) and the terricons in two rows (included by `app.c`) |
+| `ui/scene.c` | HOME's scene (0.46): the sky, the mine (headframes, winding house, gallery, chimney, drawn from `ui/scene_sprites.h`, which `ui/gen_scene_sprites.py` makes from the brand book's sprites) and the terricons in two rows; the effect's pond (0.47, `scene_lake`): the same terricons and the mine far off, mirrored in the water (included by `app.c`) |
 | `files.c` | The companion's files (0.46): the patterns, the user sounds and the settings read and written by a computer over USB (fm1-base's `APP_FILES`; the site's companion page backs them up and puts them back) (included by `app.c`) |
 | `dsp/grav_fx.cpp` | The effect (0.32): ECHO, a delay in time with the tempo, and HALL, Beads' reverb (`dsp/grav_reverb.h`), coloured by TAPE's QUALITY (Beads' media); in mono, the sends in, the dry round it; off (and free) once nothing goes in and its tails have died. It measures what is sent in and HALL's tail for the FX pages' lake (0.33) |
 | `dsp/grav_libc.c` | The C library functions the FM-1's link lacks (`fabsf`, `sqrtf`, `abs`, `memmove`) |
@@ -66,13 +66,13 @@ Python with Pillow (the fonts).
 
 ## Release and site
 
-    python3 base/tools/build.py terykons --release 0.46.0    # terykons/build/terykons-0.46.0.fwsc, identity FM-1_73004600
+    python3 base/tools/build.py terykons --release 0.47.0    # terykons/build/terykons-0.47.0.fwsc, identity FM-1_73004700
     python3 base/tools/build.py terykons --web
-    python3 base/tools/make_site.py terykons terykons/build/terykons-0.46.0.fwsc 0.46.0 terykons/build/site
+    python3 base/tools/make_site.py terykons terykons/build/terykons-0.47.0.fwsc 0.47.0 terykons/build/site
 
 ## The pictures
 
-    python3 base/tools/build.py terykons --host --release 0.46.0   # (so GLO shows the version and identity)
+    python3 base/tools/build.py terykons --host --release 0.47.0   # (so GLO shows the version and identity)
     terykons/build/host/terykons_host terykons/tests/screens.txt terykons/docs/img
     python3 terykons/docs/img/compose.py
 

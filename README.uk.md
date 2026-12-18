@@ -15,7 +15,7 @@
 
 ---
 
-Поточна версія: **0.46.0**: HOME перемальований, шахтарське місто Донбасу вночі: терикони у два ряди, барабани позаду, синти попереду й більші, копер, чиї шківи крутяться, поки грає пісня, підйомна машина зі світлом у вікнах, стрічка світла в небі. HOME тепер — дім (терикони, TEMPO), EDIT — звук (його сторінки; затиснутий 0,4 с — LOCK). AMBER MONO — тема, що робить увесь екран одним бурштиновим; SKY — DAY або NIGHT. Резервна копія й бібліотека по USB: патерни, звуки користувача й налаштування файлами на комп'ютері (сторінка companion на сайті), усе одним zip або по одному. K3 на DEBUG: процесор на 396 МГц із наступного ввімкнення, для важкого патча. 0.45.0: Terykons на сьогоднішній fm1-base (грудень 2026, підмодуль у `base/`) з усім, що
+Поточна версія: **0.47.0**: сторінки ефекту (HALL, TAPE, ECHO) перемальовані, як HOME: ставок у шахтарському місті, уночі або вдень, як каже SKY, терикони барабанів на дальньому березі й синтів на ближньому, удалині копер, чиї шківи крутяться, усе віддзеркалюється у воді, а на ній кола ефекту. AMBER MONO тепер перша тема і та, з якою прошивка приходить. 0.46.0: HOME перемальований, шахтарське місто Донбасу вночі: терикони у два ряди, барабани позаду, синти попереду й більші, копер, чиї шківи крутяться, поки грає пісня, підйомна машина зі світлом у вікнах, стрічка світла в небі. HOME тепер — дім (терикони, TEMPO), EDIT — звук (його сторінки; затиснутий 0,4 с — LOCK). AMBER MONO — тема, що робить увесь екран одним бурштиновим; SKY — DAY або NIGHT. Резервна копія й бібліотека по USB: патерни, звуки користувача й налаштування файлами на комп'ютері (сторінка companion на сайті), усе одним zip або по одному. K3 на DEBUG: процесор на 396 МГц із наступного ввімкнення, для важкого патча. 0.45.0: Terykons на сьогоднішній fm1-base (грудень 2026, підмодуль у `base/`) з усім, що
 платформа отримала з жовтня: виправлення для новіших FM-1, USB, другого ядра, TRS MIDI. USB-аудіо тепер завжди десять
 каналів (мікс на 1-2, кожна доріжка на 3–10; перемикача STEREO / MULTI більше немає), як і раніше на годиннику
 комп'ютера; звук і сторінки як у 0.44. Встановлення з сайту: [https://gravkode.github.io/gravkode-fm1/install/](https://gravkode.github.io/gravkode-fm1/install/). 0.44.1: працюють новіші FM-1 (продаються з осені 2026, логотип M-VAVE під екраном): SAVE
@@ -63,7 +63,7 @@ SELECT перемикає їх швидко.
 
 <p align="center"><img src="terykons/docs/img/seq-playing.gif" width="490" alt="Один такт у симуляторі: терикони HOME і сітка всіх восьми доріжок у покроковому режимі"> <img src="terykons/docs/img/sound-dials.gif" width="240" alt="Ручки сторінки звуку плавно доходять до значення, у симуляторі"></p>
 
-<p align="center"><img src="terykons/docs/img/seq-notes.gif" width="490" alt="SEQ ще раз, один такт у симуляторі: ноти S1 як піано-рол і кроки D1, по сторінці в рядку"> <img src="terykons/docs/img/fx-lake.gif" width="240" alt="Сторінки ефекту під час гри, у симуляторі: терикони над озером, ноти падають у воду, кола повторів і хвоста"></p>
+<p align="center"><img src="terykons/docs/img/seq-notes.gif" width="490" alt="SEQ ще раз, один такт у симуляторі: ноти S1 як піано-рол і кроки D1, по сторінці в рядку"> <img src="terykons/docs/img/fx-lake.gif" width="240" alt="Сторінки ефекту під час гри, у симуляторі: терикони й шахта за ставком, віддзеркалені в ньому, ноти падають у воду, кола повторів і хвоста"></p>
 
 ## Можливості
 
@@ -115,7 +115,7 @@ SELECT перемикає їх швидко.
 | GLO | GLO | VOICES доріжки (OFF, MONO, 2, 3, 4; усього чотири) | VELOCITY (ON, OFF) | METRONOME (OFF, REC, COUNT) |
 | GLO ще раз | MIDI | CHANNEL: канал доріжки (OFF, 1–16) | IN (SELECTED, CHANNELS) | CLOCK (OFF, IN, OUT, IN+OUT) |
 | GLO ще раз | USB | Входи комп'ютера: мікс на 1-2, кожна доріжка на своєму, 3–10 (без ручок) | — | — |
-| GLO ще раз | SCREEN | THEME: кольори екрана (TEAL, AMBER, CYAN, ICE, GREEN, LIME, VIOLET, PINK, RED, MONO, AMBER MONO) | SKY: небо HOME (DAY, NIGHT) | SHOW: шоу, коли стільки грає без дотику (OFF, 10 S, 30 S, 1 MIN, 2 MIN) |
+| GLO ще раз | SCREEN | THEME: кольори екрана (AMBER MONO, як приходить, TEAL, AMBER, CYAN, ICE, GREEN, LIME, VIOLET, PINK, RED, MONO) | SKY: небо HOME, FX і шоу (DAY, NIGHT) | SHOW: шоу, коли стільки грає без дотику (OFF, 10 S, 30 S, 1 MIN, 2 MIN) |
 | FX | HALL | AMOUNT (скільки йде в реверб) | TIME (довжина хвоста) | TONE (від темного до яскравого) |
 | FX ще раз | TAPE | QUALITY (DIGITAL, VINTAGE, CLEAN TAPE, DIRTY TAPE) | DIFFUSE | MOD (рух хвоста) |
 | FX ще раз | ECHO | AMOUNT (скільки йде в луну) | TIME (від 1/32 до 1/2, тріолі й з крапкою, у темп) | FEEDBACK (повтори) |
@@ -186,7 +186,7 @@ K1 — TIMBRE, K2 — MORPH, K3 — HARMONICS (на екрані — свої н
 У Chrome або Edge відкрийте [https://gravkode.github.io/gravkode-fm1/install/](https://gravkode.github.io/gravkode-fm1/install/), підключіть FM-1 по USB (кабель
 для даних) і натисніть Install. На сайті також посібник і Terykons у браузері: грати мишею чи клавіатурою.
 
-З власної збірки: `python3 base/tools/make_site.py terykons terykons/build/terykons-0.46.0.fwsc 0.46.0
+З власної збірки: `python3 base/tools/make_site.py terykons terykons/build/terykons-0.47.0.fwsc 0.47.0
 terykons/build/site`, потім `python3 -m http.server 8080 --directory terykons/build/site` і
 `http://localhost:8080/install/`.
 
@@ -201,7 +201,7 @@ Terykons — застосунок на fm1-base (`base/`, git-підмодуль
 ```bash
 git clone --recursive https://github.com/gravkode/gravkode-fm1
 export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/fw-AC79_AIoT_SDK"
-python3 base/tools/build.py terykons --release 0.46.0   # terykons/build/terykons-0.46.0.fwsc
+python3 base/tools/build.py terykons --release 0.47.0   # terykons/build/terykons-0.47.0.fwsc
 python3 base/tools/build.py terykons --host             # симулятор для тестів:
 terykons/build/host/terykons_host terykons/tests/basic.txt terykons/build/host
 python3 base/tools/build.py terykons --web              # емулятор у браузері (Emscripten)

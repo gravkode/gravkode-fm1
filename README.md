@@ -15,7 +15,7 @@ reverb, all on the FM-1's own panel and screen.
 
 ---
 
-Current version: **0.46.0**: HOME redrawn, a Donbas mining town at night: the terricons in two rows, the drums behind, the synths in front, bigger, a headframe whose sheaves turn as the song plays, a winding house with its windows lit, a ribbon of light in the sky. HOME is home now (the terricons, TEMPO), EDIT the sound (its pages; held 0.4 s: LOCK). AMBER MONO, a theme that turns the whole screen into one amber; SKY is DAY or NIGHT. A backup and a librarian over USB: the patterns, the user sounds and the settings as files on a computer (the site's companion page), all in one zip or one at a time. DEBUG's K3: the CPU at 396 MHz from the next start, for a heavy patch. 0.45.0: Terykons on today's fm1-base (December 2026, a submodule in `base/`), with what the
+Current version: **0.47.0**: the effect's pages (HALL, TAPE, ECHO) redrawn as HOME: a pond in the mining town, by night or by day as SKY has it, the drums' terricons on the far bank and the synths' on the shore, the headframe far off with its sheaves turning, all of it mirrored in the water, the effect's rings on it. AMBER MONO is the first theme now, and the one it comes with. 0.46.0: HOME redrawn, a Donbas mining town at night: the terricons in two rows, the drums behind, the synths in front, bigger, a headframe whose sheaves turn as the song plays, a winding house with its windows lit, a ribbon of light in the sky. HOME is home now (the terricons, TEMPO), EDIT the sound (its pages; held 0.4 s: LOCK). AMBER MONO, a theme that turns the whole screen into one amber; SKY is DAY or NIGHT. A backup and a librarian over USB: the patterns, the user sounds and the settings as files on a computer (the site's companion page), all in one zip or one at a time. DEBUG's K3: the CPU at 396 MHz from the next start, for a heavy patch. 0.45.0: Terykons on today's fm1-base (December 2026, a submodule in `base/`), with what the
 platform gained since October: fixes for the newer FM-1s, the USB, the second core, TRS MIDI. USB audio is always the
 ten channels now (the mix on 1-2, each track on 3 to 10; the STEREO / MULTI switch gone), still on the computer's
 clock; the sound and the pages are as in 0.44. Installed from the site: [https://gravkode.github.io/gravkode-fm1/install/](https://gravkode.github.io/gravkode-fm1/install/). 0.44.1: the newer FM-1s (sold since autumn 2026, the M-VAVE logo under the screen) work:
@@ -63,7 +63,7 @@ hold HOME and turn SELECT to jump.
 
 <p align="center"><img src="terykons/docs/img/seq-playing.gif" width="490" alt="One bar playing, in the simulator: HOME's terricons, and step mode's grid of all eight tracks"> <img src="terykons/docs/img/sound-dials.gif" width="240" alt="The sound page's knobs easing to their values, in the simulator"></p>
 
-<p align="center"><img src="terykons/docs/img/seq-notes.gif" width="490" alt="SEQ again, one bar playing, in the simulator: S1's notes as a piano roll, and D1's steps a page a row"> <img src="terykons/docs/img/fx-lake.gif" width="240" alt="The effect's pages playing, in the simulator: the terricons over the lake, the notes dropping in, the echoes and the tail's rings"></p>
+<p align="center"><img src="terykons/docs/img/seq-notes.gif" width="490" alt="SEQ again, one bar playing, in the simulator: S1's notes as a piano roll, and D1's steps a page a row"> <img src="terykons/docs/img/fx-lake.gif" width="240" alt="The effect's pages playing, in the simulator: the terricons and the mine across a pond, mirrored in it, the notes dropping in, the echoes and the tail's rings"></p>
 
 ## What it does
 
@@ -114,7 +114,7 @@ hold HOME and turn SELECT to jump.
 | GLO | GLO | VOICES, the track's (OFF, MONO, 2, 3, 4; four in all) | VELOCITY (ON, OFF) | METRONOME (OFF, REC, COUNT) |
 | GLO again | MIDI | CHANNEL: the track's (OFF, 1 to 16) | IN (SELECTED, CHANNELS) | CLOCK (OFF, IN, OUT, IN+OUT) |
 | GLO again | USB | The computer's inputs: the mix on 1-2, each track on its own, 3 to 10 (no knob) | — | — |
-| GLO again | SCREEN | THEME: the screen's colours (TEAL, AMBER, CYAN, ICE, GREEN, LIME, VIOLET, PINK, RED, MONO, AMBER MONO) | SKY: HOME's sky (DAY, NIGHT) | SHOW: the show after so long playing untouched (OFF, 10 S, 30 S, 1 MIN, 2 MIN) |
+| GLO again | SCREEN | THEME: the screen's colours (AMBER MONO as it comes, TEAL, AMBER, CYAN, ICE, GREEN, LIME, VIOLET, PINK, RED, MONO) | SKY: the sky of HOME, FX and the show (DAY, NIGHT) | SHOW: the show after so long playing untouched (OFF, 10 S, 30 S, 1 MIN, 2 MIN) |
 | FX | HALL | AMOUNT (into the reverb) | TIME (the tail) | TONE (dark to bright) |
 | FX again | TAPE | QUALITY (DIGITAL, VINTAGE, CLEAN TAPE, DIRTY TAPE) | DIFFUSE | MOD (the tail's movement) |
 | FX again | ECHO | AMOUNT (into the echo) | TIME (1/32 to 1/2, triplets and dotted, at the tempo) | FEEDBACK |
@@ -181,7 +181,7 @@ manual has the details: [terykons/docs/MANUAL.md](terykons/docs/MANUAL.md).
 In Chrome or Edge, open [https://gravkode.github.io/gravkode-fm1/install/](https://gravkode.github.io/gravkode-fm1/install/), connect the FM-1 by USB (a data cable)
 and press Install. The site also has the manual and Terykons in the browser, played with the mouse or the keyboard.
 
-From a build of your own: `python3 base/tools/make_site.py terykons terykons/build/terykons-0.46.0.fwsc 0.46.0
+From a build of your own: `python3 base/tools/make_site.py terykons terykons/build/terykons-0.47.0.fwsc 0.47.0
 terykons/build/site`, then `python3 -m http.server 8080 --directory terykons/build/site` and
 `http://localhost:8080/install/`.
 
@@ -196,7 +196,7 @@ Docker), JieLi's AC79 SDK and Python with Pillow.
 ```bash
 git clone --recursive https://github.com/gravkode/gravkode-fm1
 export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/fw-AC79_AIoT_SDK"
-python3 base/tools/build.py terykons --release 0.46.0   # terykons/build/terykons-0.46.0.fwsc
+python3 base/tools/build.py terykons --release 0.47.0   # terykons/build/terykons-0.47.0.fwsc
 python3 base/tools/build.py terykons --host             # the simulator, for the tests:
 terykons/build/host/terykons_host terykons/tests/basic.txt terykons/build/host
 python3 base/tools/build.py terykons --web              # the browser emulator (Emscripten)

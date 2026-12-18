@@ -1,6 +1,8 @@
 # The manual's and the README's screenshots (terykons/docs/img): tools/build.py terykons --host, then
 #   terykons/build/host/terykons_host terykons/tests/screens.txt terykons/docs/img
 # and the README's composites from them: python3 terykons/docs/img/compose.py
+# (0.47) THEME TEAL for the pictures (each track in its colour); AMBER MONO, as it comes, is theme.txt's
+theme 7
 wait 900
 # EDIT (0.46; HOME twice before): the OSC page at rest, Waveshaping
 tap EDIT
@@ -338,7 +340,7 @@ shot screen-show.png
 tap SEL
 wait 30
 expect show 0
-# (0.33) the effect's pages, still playing: the lake under the terricons, the pattern dropping into it, the echoes
+# (0.33; 0.47 the pond in HOME's town) the effect's pages, still playing: the lake under the terricons, the pattern dropping into it, the echoes
 # following, the tail rippling. FX: ECHO (the page shown last), again HALL, again TAPE; then HOME
 tap FX
 wait 1400

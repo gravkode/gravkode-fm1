@@ -1734,8 +1734,9 @@ static void voices_turn(int32_t e)
  * METRONOME (OFF, REC, COUNT) */
 static const char *const METRO_NAME[3] = {"REC", "OFF", "COUNT"};
 
-/* (0.25.1) GLO's SCREEN, K1 THEME: the palettes (device/gfx.c) in the knob's order, the app's own (TEAL) first */
-static const uint8_t THEME_ORDER[] = {6, 1, 2, 7, 0, 9, 5, 8, 3, 4, APP_MONO_PALETTE};
+/* (0.25.1) GLO's SCREEN, K1 THEME: the palettes (device/gfx.c) in the knob's order, the app's own first (0.47: AMBER
+ * MONO; TEAL until 0.46, AMBER MONO last) */
+static const uint8_t THEME_ORDER[] = {APP_MONO_PALETTE, 6, 1, 2, 7, 0, 9, 5, 8, 3, 4};
 #define THEMES (sizeof THEME_ORDER / sizeof THEME_ORDER[0])
 _Static_assert(THEMES == NPALETTES, "every palette on the knob");
 
@@ -4476,12 +4477,7 @@ static void draw_pages(int32_t dy, uint32_t page, int32_t playing, int32_t frac)
 #define HOME_FOOT 28                         /* (0.29.2) HOME's scene goes on under the page, 28 rows more (two canvases:
                                               * 144 rows at most each); its band, 32 high, under it */
 #define HOME_BAND_Y (180 + HOME_FOOT)
-#define TC_BASE 160                          /* the ground line (in the scene, from the page's top) */
-#define TC_HALF 44                           /* half a terricon's foot */
 #define TC_N 22                              /* points up each slope (2 TC_N + 1 along it) */
-static const uint8_t TC_X[SEQ_TRACKS] = {26, 58, 92, 124, 152, 180, 206, 230};   /* its middle's x */
-static const uint8_t TC_H[SEQ_TRACKS] = {108, 88, 99, 78, 69, 78, 56, 62};       /* its height (to its point, cut) */
-static const uint8_t TC_ORDER[SEQ_TRACKS] = {0, 2, 1, 3, 5, 4, 7, 6};            /* tallest first */
 static const uint16_t TRACK_HUE[SEQ_TRACKS] = {   /* each track's colour, left to right: rose to violet */
     RGB(255, 61, 127), RGB(255, 106, 61), RGB(255, 166, 43), RGB(255, 225, 74),
     RGB(75, 227, 122), RGB(30, 196, 170), RGB(61, 155, 255), RGB(155, 107, 255)};
@@ -4797,114 +4793,12 @@ static void draw_sky(int32_t base, int32_t dy, uint32_t now)
     }
 }
 
-/* the terricons' ridge on a ground line at base, each h_pct % of its height (TC_H) and half its foot half wide
- * (HOME's: TC_HALF), from the furthest. A track with no step on in its pattern has none; one silent (muted, or another
- * soloed) is grey and still; one quiet is its colour, dim and still; one sounding lives: its slopes bend with its
- * sound (its level, followed), in its engine's way (a kick a strong, quick bulge, and its peak jumps as it hits; a
- * hi-hat small, quick teeth; a pad slow waves). The selected track's is thicker, white at its core; on HOME a marker
- * and its name over its peak. (0.33) Over the effect's lake (lake): a track with no step a grey heap, still; no
- * marker; and each heap's reflection under the ground line, its outline mirrored, half as high, on every other row,
- * dim, swayed sideways by sway px */
 static float LAKE_SIN[256];                  /* (the lake's) a turn in 256 steps */
-static void draw_ridge(int32_t base, int32_t h_pct, int32_t half, uint32_t now, int lake, float sway)
-{
-    const float time = (float)(now % 600000u) * 0.001f, scale = (float)h_pct * 0.01f;
-    const int day = !lake && set.sky == SKY_DAY;
-    const uint16_t earth = day ? RGB(18, 16, 22) : C_BLACK;   /* (the heaps' black, by day dark earth) */
-    int16_t px[2 * TC_N + 1], py[2 * TC_N + 1];
-    for (uint32_t pass = 0; pass < (lake ? 2u : 1u); pass++)   /* (the lake's: the heaps, then their reflections,
-                                                                 * the feet's glow cut between) */
-    for (uint32_t o = 0; o < SEQ_TRACKS; o++) {
-        const uint32_t t = TC_ORDER[o];
-        const int used = track_used(t);
-        if (pass && !o)
-            cv_rect(0, base + 1, 240, 2, C_BLACK);
-        if (!used && !lake)                  /* empty: no terricon */
-            continue;
-        const int muted = !used || seq.mute >> t & 1u, sel = t == track_sel;
-        const uint32_t look = track_look(*track_engine(t)), since = now - ui.hit_at[t];
-        const int drum_hit = !muted && look <= LOOK_HAT && since < 400u;
-        float amp = muted ? 0.0f : ui.level[t];
-        if (drum_hit)                        /* a drum's hit: a swell as it begins, its peak up a moment */
-            amp += 0.6f * fm_expf(-(float)since / 90.0f);
-        if (amp > 1.2f)
-            amp = 1.2f;
-        const float h = (float)TC_H[t] * scale * (drum_hit ? 1.0f + 0.18f * fm_expf(-(float)since / 120.0f) : 1.0f);
-        const float depth = 1.3f * scale * TRACK_LOOK[look].depth * (0.55f + 0.45f * (float)TC_H[t] / 96.0f) * amp;
-        const float wsum = TRACK_LOOK[look].w[0] + TRACK_LOOK[look].w[1] + TRACK_LOOK[look].w[2];
-        for (uint32_t i = 0; i <= 2u * TC_N; i++) {
-            const float u = (float)i / (float)TC_N - 1.0f, au = u < 0.0f ? -u : u;   /* -1 .. 1, foot to foot */
-            float d = 0.0f;
-            if (depth > 0.05f)
-                for (uint32_t k = 0; k < 3u; k++)
-                    if (TRACK_LOOK[look].k[k])
-                        d += TRACK_LOOK[look].w[k] * fm_sinf((float)TRACK_LOOK[look].k[k] * 3.1415927f * (u + 1.0f) +
-                                                             TRACK_LOOK[look].speed[k] * time + 1.3f * (float)t);
-            const float bend = depth * d / wsum * 4.0f * au * (1.0f - au);   /* (none at the feet, nor the peak) */
-            float y = (float)base - h * (1.0f - au) * (1.0f - 0.06f * u * u);
-            if (y < (float)base - h * 0.88f)  /* its top, flat */
-                y = (float)base - h * 0.88f;
-            if (au > 0.55f && au < 0.7f && y > (float)base - h * 0.45f + 2.0f)   /* a terrace on each slope */
-                y = (float)base - h * 0.45f + 2.0f;
-            px[i] = (int16_t)(TC_X[t] + (int32_t)((float)half * u + (u < 0.0f ? -0.5f : 0.5f)));
-            py[i] = (int16_t)(y - bend + 0.5f);
-        }
-        if (pass) {                          /* its reflection: the outline mirrored, half as high, every other row */
-            const uint16_t c = muted ? mix565(C_BLACK, C_DIM, 150) : mix565(C_BLACK, TRACK_HUE[t], sel ? 170 : 120);
-            for (uint32_t i = 0; i < 2u * TC_N; i++) {
-                const int32_t y0 = base + (base - py[i]) / 2, y1 = base + (base - py[i + 1u]) / 2;
-                const int32_t x0 = px[i], x1 = px[i + 1u];
-                const int32_t n = (x1 > x0 ? x1 - x0 : x0 - x1) + (y1 > y0 ? y1 - y0 : y0 - y1);
-                for (int32_t k = 0; k <= n; k++) {
-                    const int32_t y = y0 + (n ? (y1 - y0) * k / n : 0);
-                    if (y <= base || (y - base) & 1)
-                        continue;
-                    const float w = sway * LAKE_SIN[(uint32_t)(time * 81.5f + (float)y * 28.5f + (float)t * 40.0f) & 255u];
-                    cv_glow(x0 + (n ? (x1 - x0) * k / n : 0) + (int32_t)(w + (w < 0.0f ? -0.5f : 0.5f)), y, c);
-                }
-            }
-            continue;
-        }
-        ground_under(px, py, 2u * TC_N + 1u, base, earth);
-        for (int32_t k = -2; k <= 2; k++)    /* gullies down its slopes */
-            if (k) {
-                const uint32_t at = (uint32_t)((float)TC_N * (1.0f + 0.12f * (float)k) + 0.5f);
-                cv_line(px[at], py[at] + 3, TC_X[t] + (int32_t)(0.42f * (float)k * (float)half), base - 1,
-                        mix565(earth, day ? RGB(120, 114, 108) : muted ? C_DIM : TRACK_HUE[t], 70));
-            }
-        if (muted)                           /* silent: grey, still */
-            thick_line(px, py, 2u * TC_N + 1u, C_DIM, sel ? 2 : 1);
-        else if (amp < 0.02f)                /* quiet: its colour, dim (by day, dark: 0.29.1) */
-            thick_line(px, py, 2u * TC_N + 1u, mix565(earth, TRACK_HUE[t], day ? (sel ? 120 : 70) : sel ? 200 : 120),
-                       sel ? 2 : 1);
-        else {                               /* sounding: a glow under, brighter the louder; its colour on it */
-            thick_line(px, py, 2u * TC_N + 1u,
-                       mix565(earth, TRACK_HUE[t], day ? 20 + (int32_t)(amp * 45.0f) : 40 + (int32_t)(amp * 90.0f)),
-                       sel ? 5 : 4);
-            thick_line(px, py, 2u * TC_N + 1u, day ? mix565(earth, TRACK_HUE[t], 100 + (int32_t)(fm_minf(amp, 1.0f) * 70.0f))
-                                                   : TRACK_HUE[t], 2);
-        }
-        if (sel) {                           /* the selected track's: a white core; on HOME over its peak a marker,
-                                              * its name */
-            const int32_t tx = px[TC_N], ty = py[TC_N];
-            if (!muted)
-                thick_line(px, py, 2u * TC_N + 1u, day ? mix565(earth, C_WHITE, 170) : C_WHITE, 1);
-            if (lake)
-                continue;
-            for (int32_t k = 0; k < 6; k++)  /* (a shadow under it first: readable over a cloud) */
-                cv_rect(tx - k + 1, ty - 4 - k, 2 * k + 1, 1, C_BLACK);
-            for (int32_t k = 0; k < 6; k++)
-                cv_rect(tx - k, ty - 5 - k, 2 * k + 1, 1, C_WHITE);
-            cv_text(tx - text_w(&FONT_T, TRACK_NAME[t]) / 2 + 1, ty - 23, &FONT_T, TRACK_NAME[t], C_BLACK);
-            cv_text(tx - text_w(&FONT_T, TRACK_NAME[t]) / 2, ty - 24, &FONT_T, TRACK_NAME[t], C_WHITE);
-        }
-    }
-}
 
 #include "ui/scene.c"
 
-/* HOME: (0.46) the scene (ui/scene.c): the terricons in front of the mine's works, under the sky. (draw_ridge, the
- * terricons drawn as their outlines before, the effect's lake keeps) */
+/* HOME: (0.46) the scene (ui/scene.c): the terricons in front of the mine's works, under the sky (until 0.45 a ridge
+ * of their outlines; the effect's lake had it until 0.46) */
 static void draw_terricons(int32_t dy, uint32_t now)
 {
     scene_home(dy, now);
@@ -5020,7 +4914,8 @@ static void show_row(int32_t dy, float age, const float *lv, uint16_t ground, in
         const float cx = 120.0f + ((float)t - 3.5f) * 29.0f * s, hw = 13.0f * s, h = lv[t] * 70.0f / z;
         if (h < 1.0f)                        /* (silent: the plain goes on) */
             continue;
-        for (int32_t i = 0; i <= 2 * SHOW_BN; i++) {   /* (draw_ridge's shape: a flat top, a terrace each side) */
+        for (int32_t i = 0; i <= 2 * SHOW_BN; i++) {   /* (HOME's ridge's until 0.45: a flat top, a terrace
+                                                        * each side) */
             const float u = (float)i / (float)SHOW_BN - 1.0f, au = u < 0.0f ? -u : u;
             float y = h * (1.0f - au) * (1.0f - 0.06f * u * u);
             if (y > h * 0.88f)
@@ -5129,7 +5024,7 @@ static int show_due(uint32_t now)
  * sun behind them gone), TERYKONS under them, the version under those (0.36.1), kept until LOGO_MS (app_frame). It is drawn before the settings and the theme are read: its own colours. Two bands of the
  * canvas (144 rows at most each) */
 static void splash_heap(int16_t *px, int16_t *py, int32_t x, int32_t base, float h, int32_t half)
-{                                            /* a terricon's outline, still: draw_ridge's shape */
+{                                            /* a terricon's outline, still: HOME's ridge's until 0.45 */
     for (uint32_t i = 0; i <= 2u * TC_N; i++) {
         const float u = (float)i / (float)TC_N - 1.0f, au = u < 0.0f ? -u : u;
         float y = (float)base - h * (1.0f - au) * (1.0f - 0.06f * u * u);
@@ -5195,8 +5090,9 @@ static void draw_level(int32_t x, int32_t y)
         cv_rect(x + k * 7, y, 5, 8, k < lv ? TRACK_HUE[track_sel] : C_LINE);
 }
 
-/* (0.33) the effect's pages (HALL, TAPE, ECHO): a lake at night under HOME's terricons, smaller (draw_ridge), moving
- * with their tracks as they do there, mirrored in it. What goes into the effect drops into the water, a white ring as strong as it is loud; ECHO's
+/* (0.33) the effect's pages (HALL, TAPE, ECHO): a lake under HOME's terricons (0.47: HOME's scene, ui/scene.c
+ * scene_lake: its terricons, the mine far off, the sky as SKY has it), moving with their tracks as they do there,
+ * mirrored in it. What goes into the effect drops into the water, a white ring as strong as it is loud; ECHO's
  * repeats follow it, TIME apart, rings of the theme's colour, each weaker by FEEDBACK; HALL's tail ripples on while
  * it sounds, fainter rings, as many as DIFFUSE makes them, brighter as TONE is (darker and softer when not), carried
  * further as TIME is longer. MOD sways the rings and, while the water moves, the terricons' reflections; QUALITY shows as
@@ -5205,9 +5101,7 @@ static void draw_level(int32_t x, int32_t y)
  * the tail as the effect hears them (grav_fx_meters), the repeats from the drops: nothing sent, still water, nothing
  * redrawn */
 #define LAKE_Y 24                            /* the scene's top in the page, its name over it: redrawn from here */
-#define LAKE_HORIZON 86                      /* the shore: the ridge's ground line */
-#define LAKE_H_PCT 48                        /* the terricons' height, HOME's in % */
-#define LAKE_HALF 32                         /* half a terricon's foot (HOME's 44) */
+#define LAKE_HORIZON 86                      /* the shore: the far bank's foot, the water's top */
 #define LAKE_CY 116                          /* the rings' centre */
 #define LAKE_RINGS 96
 #define LAKE_TRAINS 8
@@ -5342,6 +5236,16 @@ static int32_t lake_snap(float v, int32_t s)  /* to the medium's steps of s pixe
     return s > 1 ? (int32_t)(v / (float)s + 0.5f) * s : (int32_t)(v + 0.5f);
 }
 
+/* a ring's point: by night lit on the dark water (c, the brighter of each channel); by day over the bright water, its
+ * colour (base) mixed in by a / 256 */
+static inline void lake_px(int32_t x, int32_t y, uint16_t c, uint16_t base, int32_t a, int day)
+{
+    if (day)
+        cv_rect(x, y, 1, 1, mix565(cv_get(x, y), base, a));
+    else
+        cv_glow(x, y, c);
+}
+
 /* the lake, its rows from LAKE_Y down to the page's foot (dy: the canvas's top row less the page's) */
 static void draw_lake(int32_t dy, uint32_t now)
 {
@@ -5354,6 +5258,7 @@ static void draw_lake(int32_t dy, uint32_t now)
     const float hall_k = active_page == PAGE_FX_HALL ? 1.0f : active_page == PAGE_FX_TAPE ? 0.8f : 0.4f;
     const float echo_k = active_page == PAGE_FX_ECHO ? 1.0f : active_page == PAGE_FX_TAPE ? 0.85f : 0.55f;
     const uint16_t hall_c = mix565(C_AMB, C_WHITE, (int32_t)(tone * 154.0f));
+    const int day = set.sky == SKY_DAY;
     float stir = 0.0f;                       /* how much the water moves: its rings' strength */
     for (uint32_t i = 0; i < LAKE_RINGS; i++)
         if (lake.kind[i] && now - lake.at[i] < LAKE_LIFE)
@@ -5362,10 +5267,9 @@ static void draw_lake(int32_t dy, uint32_t now)
     if (!LAKE_SIN[64])
         for (uint32_t i = 0; i < 256u; i++)
             LAKE_SIN[i] = fm_sinf((float)i * (6.2831853f / 256.0f));
-    /* the ridge: HOME's terricons, smaller, moving as they do; their reflections, swaying with MOD while the water
-     * moves; the shore */
-    draw_ridge(hy, LAKE_H_PCT, LAKE_HALF, now, 1, mod * 2.5f * stir);
-    cv_rect(0, hy, 240, 1, C_LINE);
+    /* (0.47) HOME's town across the pond (ui/scene.c): its terricons, smaller, growing as they sound; all of it
+     * mirrored in the water, swaying with MOD while the water moves */
+    scene_lake(LAKE_Y, LAKE_HORIZON, 144, dy, now, mod * 2.5f * stir);
     /* the rings, the newest first, up to a frame's points */
     int32_t budget = 12000;
     for (uint32_t n = 0; n < LAKE_RINGS && budget > 0; n++) {
@@ -5382,6 +5286,8 @@ static void draw_lake(int32_t dy, uint32_t now)
             continue;
         const uint16_t base = lake.kind[i] == RING_DROP ? C_WHITE : lake.kind[i] == RING_ECHO ? C_HI : hall_c;
         const uint16_t c = mix565(C_BLACK, base, (int32_t)(fm_minf(k, 1.0f) * 256.0f)), soft = mix565(C_BLACK, c, 128);
+        const int32_t ka = (int32_t)(fm_minf(k, 1.0f) * 220.0f);   /* (by day: the ring over the bright water, not lit
+                                                                      * on it) */
         const uint32_t pts = r * 4.4f < 24.0f ? 24u : (uint32_t)(r * 4.4f);   /* (about its perimeter: whole) */
         /* round it by turning a point: cos, sin a step at a time (and three times as fast, from its own phase, for
          * MOD's sway of its radius) */
@@ -5399,11 +5305,11 @@ static void draw_lake(int32_t dy, uint32_t now)
             if (y > hy + 1) {
                 for (int32_t by = 0; by < block; by++)   /* (DIRTY TAPE: coarse pixels, broken up) */
                     for (int32_t bx = 0; bx < block; bx++)
-                        cv_glow(x + bx, y + by, c);
+                        lake_px(x + bx, y + by, c, base, ka, day);
                 if (echo)
-                    cv_glow(x, y + block, c);
+                    lake_px(x, y + block, c, base, ka, day);
                 else if (tone < 0.45f)       /* dark: softer, a row thicker */
-                    cv_glow(x, y + block, soft);
+                    lake_px(x, y + block, soft, base, ka / 2, day);
             }
             const float c1n = c1 * cd - s1 * sd, c3n = c3 * cd3 - s3 * sd3;
             s1 = s1 * cd + c1 * sd;
@@ -5415,9 +5321,12 @@ static void draw_lake(int32_t dy, uint32_t now)
     if (q == GRAV_FX_DIRTY_TAPE && stir > 0.05f)   /* DIRTY TAPE's grain on the moving water */
         for (uint32_t i = 0; i < 60u; i++) {
             const uint32_t h = ic_hash(now * 131u + i * 977u);
-            cv_glow((int32_t)(h % 240u), hy + 2 + (int32_t)((h >> 8) % (uint32_t)(144 - LAKE_HORIZON - 2)), C_DIM);
+            lake_px((int32_t)(h % 240u), hy + 2 + (int32_t)((h >> 8) % (uint32_t)(144 - LAKE_HORIZON - 2)), C_DIM, C_DIM, 110,
+                    day);
         }
-    cv_text(8, 24 + dy, &FONT_XS, page_name(active_page), C_HI);   /* (over the sky, as every page has it) */
+    cv_text(9, 25 + dy, &FONT_XS, page_name(active_page), C_BLACK);   /* (over the sky, as every page has it; its
+                                                                         * shadow: readable by day) */
+    cv_text(8, 24 + dy, &FONT_XS, page_name(active_page), C_HI);
 }
 
 /* (0.34) the ARP pages: the selected track's arp as a ladder, its order across (a column a note, as RATE plays them;
@@ -5504,10 +5413,13 @@ static void draw_arp_page(void)
     draw_arp_ladder(0, plat_ms());
 }
 
-/* the effect's page: the lake (its name in it) */
+/* the effect's page: the lake (its name in it), drawn as its frames are (fx_frame): from LAKE_Y, nothing over the
+ * page's top line */
 static void draw_fx_page(void)
 {
-    draw_lake(0, plat_ms());
+    cv_band(LAKE_Y, 144 - LAKE_Y);
+    draw_lake(-LAKE_Y, plat_ms());
+    cv_band(0, 144);
 }
 
 /* SEQ (step mode): every track's steps of the page shown, a row each, in the track's colour (its terricon's, 0.28):
@@ -6882,6 +6794,13 @@ int app_host_cmd(const char *cmd, const char *a, const char *b, const char *c, c
     if (!strcmp(cmd, "soundpage")) { sound_activate((uint32_t)atoi(a)); return 1; }
     if (!strcmp(cmd, "splash")) {            /* (0.36) the splash at power-on, as the FM-1 draws it (the pictures) */
         app_splash();
+        return 1;
+    }
+    if (!strcmp(cmd, "theme")) {             /* (0.47) THEME at once (the pictures): set.theme, the palette + 1 */
+        set.theme = (uint8_t)clamp(atoi(a), 0, (int32_t)NPALETTES);
+        palette_set(theme_palette());
+        mono_set();
+        ui.redraw = 1;
         return 1;
     }
     if (!strcmp(cmd, "sky")) {               /* (0.28) HOME's sky at once (the pictures): 1 NIGHT, 3 DAY */

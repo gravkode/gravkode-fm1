@@ -352,12 +352,15 @@ an input of its own, S1 to S4 on 3 to 6, D1 to D4 on 7 to 10 (the selected track
 0.45 the FM-1 is always these ten channels (0.42 to 0.44 had K1 AUDIO, STEREO or MULTI, and a turn reconnected it).
 A Mac sees one device, Terykons FM-1 with 10 inputs and 2 outputs.
 
-GLO again opens **SCREEN**: K1 THEME picks the screen's colours, at once, from eleven palettes: TEAL (as it comes),
-AMBER (Terykons' until 0.25), CYAN, ICE, GREEN, LIME, VIOLET, PINK, RED, MONO and AMBER MONO (0.46), each shown
-under the knobs as a swatch of its two colours, the one shown framed. In the first ten only the theme's two brightest
-colours change (values, the knob turned, the selected track, the steps and notes); the greys stay, REC stays red.
-**AMBER MONO** turns the whole screen into shades of one amber, an old terminal's: HOME's scene, the icons, REC and
-the tracks' colours too, each by its brightness (its swatch: three steps of the ramp). K2 SKY (0.29) picks HOME's sky:
+GLO again opens **SCREEN**: K1 THEME picks the screen's colours, at once, from eleven palettes: AMBER MONO (as it
+comes since 0.47; the last in 0.46), TEAL (as it came from 0.25.1 to 0.46), AMBER (Terykons' until 0.25), CYAN, ICE,
+GREEN, LIME, VIOLET, PINK, RED and MONO, each shown under the knobs as a swatch of its two colours, the one shown
+framed. **AMBER MONO** turns the whole screen into shades of one amber, an old terminal's: HOME's scene, the icons,
+REC and the tracks' colours too, each by its brightness (its swatch: three steps of the ramp; while it is on, the
+other swatches show in amber too). In the other ten only the theme's two brightest colours change (values, the knob
+turned, the selected track, the steps and notes); the greys stay, REC stays red. Settings saved with a theme chosen
+keep it; settings whose THEME was never turned come up in AMBER MONO from 0.47. The pictures in this manual are in
+TEAL, each track in its colour. K2 SKY (0.29) picks the sky over HOME, the show and (0.47) the effect's pond:
 DAY (a blue sky paling to the horizon, a sun flaring at each kick, soft clouds drifting slowly at the tempo's pace) or
 NIGHT (as it comes since 0.30.2: a deep blue sky, a moon, stars twinkling at each hi-hat). SKY OFF (black) is gone in
 0.46: settings that had it come back NIGHT. K3 SHOW (0.44) picks how long the
@@ -365,7 +368,7 @@ FM-1 plays with nothing touched before the show fills the screen (section 5, The
 comes), 1 MIN, 2 MIN. All three are saved with the settings (SAVE); settings from before 0.44 have SHOW at 30 S.
 The splash at power-on (the logo) keeps its own colours: it is drawn before the settings are read.
 
-![GLO's SCREEN page: THEME at TEAL, SKY at NIGHT, SHOW at 30 S, the eleven palettes' swatches under them, TEAL framed](img/screen-theme.png "The SCREEN page")
+![GLO's SCREEN page: THEME at TEAL, SKY at NIGHT, SHOW at 30 S, the eleven palettes' swatches under them, AMBER MONO's first, TEAL framed](img/screen-theme.png "The SCREEN page")
 
 GLO once more opens DEBUG, the two cores' timings (section 11).
 
@@ -741,7 +744,7 @@ the next.
 
 ## 7. The effect (FX)
 
-![The HALL page while the pattern plays: the terricons over the lake, mirrored in it; a note's white ring in the middle, the tail's rings around it; AMOUNT 40, TIME 60, TONE 45, small, in the bottom band; ECHO 1/8. 375 MS, FX ON](img/screen-fx-hall.png "HALL") ![The TAPE page: the rings on every other row (VINTAGE); QUALITY VINTAGE, DIFFUSE 70, MOD 60](img/screen-fx-tape.png "TAPE") ![The ECHO page: the echoes' thicker rings, an eighth dotted apart; AMOUNT 30, TIME 1/8., FEEDBACK 45](img/screen-fx-echo.png "ECHO")
+![The HALL page while the pattern plays: the terricons and the mine across the pond, mirrored in it; a note's white ring in the middle, the tail's rings around it; AMOUNT 40, TIME 60, TONE 45, small, in the bottom band; ECHO 1/8. 375 MS, FX ON](img/screen-fx-hall.png "HALL") ![The TAPE page: the rings on every other row (VINTAGE); QUALITY VINTAGE, DIFFUSE 70, MOD 60](img/screen-fx-tape.png "TAPE") ![The ECHO page: the echoes' thicker rings, an eighth dotted apart; AMOUNT 30, TIME 1/8., FEEDBACK 45](img/screen-fx-echo.png "ECHO")
 
 Terykons' effect (0.32) is an echo in time with the tempo and the reverb of Mutable Instruments Beads, both
 coloured by Beads' media: digital, vintage or tape. The tracks go into it by their SEND (the mixer, section 4), in
@@ -757,13 +760,17 @@ value and in milliseconds at the tempo, whether the effect is on, and CPU.
 in; what is in the reverb and the echoes rings out, and once it has died away the effect is off and costs nothing
 (as it starts). FX is lit while it runs (on another page).
 
-### The lake (0.33)
+### The lake (0.33; 0.47)
 
-![The lake while the pattern plays, in the simulator: HALL, then ECHO; the terricons moving with their tracks, the notes dropping into the water, the echoes following, the tail rippling](img/fx-lake.gif "The lake")
+![The lake while the pattern plays, in the simulator: HALL, then ECHO; the terricons and the mine across the pond, mirrored in it, the notes dropping into the water, the echoes following, the tail rippling](img/fx-lake.gif "The lake")
 
-The effect's pages show what it does: a lake at night under HOME's terricons (section 5), smaller, each track's in
-its colour, moving with its sound as on HOME, mirrored in the water (a track with no step a grey heap). What is on
-the water is the effect's:
+The effect's pages show what it does: a pond in HOME's mining town (section 5), by night or by day as SKY has it
+(the moon and the stars, or the sun and two clouds). HOME's terricons stand round it in their places, smaller, a
+track's each, rock with its colour on the rim: the drums' on the far bank, the synths' in front on the shore, each
+growing as its track sounds, as on HOME (a track with no step has none; a muted one is grey). Far off on the horizon
+stands the mine, a chimney and HOME's headframe, its sheaves turning as the song plays. All of it is mirrored in the
+water, and the horizon flares at each kick. Until 0.46 the lake had the terricons' outlines, at night only. What is
+on the water is the effect's:
 
 - **A drop:** a note going into the effect (its track's SEND above 0) falls into the water, a white ring as bright as
   it is loud. A chord is one drop.
@@ -774,8 +781,8 @@ the water is the effect's:
 - **MOD** sways the rings, and the reflections while the water moves. **QUALITY** shows as the medium: VINTAGE's rings
   on every other row, CLEAN TAPE's wavering, DIRTY TAPE's broken up over a grain.
 
-The page's own part is the brighter: the tail on HALL, the echoes on ECHO, both on TAPE. With nothing going in the
-water is still, and nothing is redrawn.
+The page's own part is the brighter: the tail on HALL, the echoes on ECHO, both on TAPE. By day the rings are drawn
+darker than the bright water. With nothing going in the water is still, and nothing is redrawn.
 
 ### HALL
 

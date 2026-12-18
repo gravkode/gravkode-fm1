@@ -268,18 +268,28 @@ static float sc_amp(uint32_t t, uint32_t now)   /* a track's level (a drum's hit
     return fm_minf(a, 1.0f);
 }
 
+/* the terricons' places, as HOME has them: the drums' (D1..D4) in the back row, the synths' (S1..S4) in front; each
+ * its own height, a little (not twins) */
+static const uint8_t SC_BX[4] = {44, 104, 164, 224}, SC_FX[4] = {22, 84, 148, 212};
+static const int8_t SC_VAR[SEQ_TRACKS] = {2, -3, 5, 0, 3, -2, 4, 0};
+
 static uint32_t scene_us;                    /* the last frame's scene, both its canvases: DEBUG's HOME */
+static void sc_turn_follow(uint32_t now)   /* the sheaves on, once a frame: an eighth of a turn a beat, playing */
+{
+    static uint32_t turn_at;
+    if (seq.playing && turn_at && now - turn_at < 1000u)
+        sc_turn += (float)(now - turn_at) * 0.001f * (float)seq_bpm(&seq) / 60.0f * 0.7853982f;
+    turn_at = now;
+}
+
 static void scene_home(int32_t dy, uint32_t now)
 {
-    static uint32_t turn_at, took;
+    static uint32_t took;
     const uint32_t t0 = plat_ticks24();
     sc_dy = dy;
     const float n = set.sky == SKY_DAY ? 0.0f : 1.0f;
-    if (dy == 0) {                           /* (once a frame: its first canvas) */
-        if (seq.playing && turn_at && now - turn_at < 1000u)
-            sc_turn += (float)(now - turn_at) * 0.001f * (float)seq_bpm(&seq) / 60.0f * 0.7853982f;
-        turn_at = now;
-    }
+    if (dy == 0)                             /* (once a frame: its first canvas) */
+        sc_turn_follow(now);
     draw_sky(SC_GROUND + 1 + dy, dy, now);   /* (down to the horizon's row) */
     if (n > 0.0f)
         sc_ribbon(1.0f, now, (ui.level[0] + ui.level[1] + ui.level[2] + ui.level[3]) * 0.25f);
@@ -299,8 +309,8 @@ static void scene_home(int32_t dy, uint32_t now)
     /* the terricons: the drums' behind (smaller, in the haze), the synths' in front; each row its tallest first.
      * Big at rest (user 2026-12-18: as the mock-up's, its levels hitting 1 at each note), growing as they sound. A
      * track with no step on in its pattern has none */
-    static const uint8_t BX[4] = {44, 104, 164, 224}, FX[4] = {22, 84, 148, 212};
-    static const int8_t VAR[SEQ_TRACKS] = {2, -3, 5, 0, 3, -2, 4, 0};   /* (each its own height, a little: not twins) */
+    const uint8_t *BX = SC_BX, *FX = SC_FX;
+    const int8_t *VAR = SC_VAR;
     float hgt[SEQ_TRACKS], amp[SEQ_TRACKS];
     for (uint32_t t = 0; t < SEQ_TRACKS; t++) {
         amp[t] = sc_amp(t, now);
@@ -342,4 +352,174 @@ static void scene_home(int32_t dy, uint32_t now)
     took = (dy == 0 ? 0u : took) + (plat_ticks24() - t0) / PLAT_TICKS_PER_US;
     if (dy != 0)
         scene_us = took;
+}
+
+/* (0.47) the mine far off, in the haze, on the horizon hz (the scene's row; base: the drawing's, sky_at's): the
+ * chimney at chx; HOME's headframe, half its size, its left at x0 (each pixel four of its own, their colours averaged;
+ * one of four a half-tone), its two red sheaves turning as HOME's. The effect's pond's, the show's */
+static void sc_far_mine(int32_t hz, int32_t chx, int32_t x0, int32_t base, float n)
+{
+    const int32_t dy = base - hz;
+    {
+        const sc_rgb haze = sc_from(sky_at(hz - 20 + dy, base));
+        const sc_rgb ink = n > 0.0f ? sc_c(30, 42, 80) : sc_c(112, 124, 140);
+        const uint16_t c = sc_565(sc_mix(ink, haze, 0.3f));
+        for (int32_t y = hz - 26; y < hz; y++)   /* (the chimney, tapering) */
+            if (sc_row(y))
+                cv_rect(chx - (y - hz + 26 > 15 ? 1 : 0), y + dy, y - hz + 26 > 15 ? 3 : 2, 1, c);
+        const scene_sprite_t *s = &HEADFRAME;
+        const int32_t w = (int32_t)s->w / 2, h = (int32_t)s->h / 2, y0 = hz + 1 - h;
+        sc_rgb col[16];
+        for (uint32_t k = 1; k < 16u; k++) {
+            const sc_rgb p = sc_from(s->pal[k]);
+            col[k] = sc_mix(sc_mix(p, sc_mix(sc_night(p), SC_MOON, 0.3f), n), haze, 0.18f);   /* (by night moonlit:
+                                                                                          * seen across the plain) */
+        }
+        for (int32_t y = 0; y < h; y++) {
+            if (!sc_row(y0 + y))
+                continue;
+            for (int32_t x = 0; x < w; x++) {
+                sc_rgb sum = sc_c(0, 0, 0);
+                uint32_t m = 0;
+                for (uint32_t q = 0; q < 4u; q++) {
+                    const uint32_t i = sc_px(s, 2 * x + (int32_t)(q & 1u), 2 * y + (int32_t)(q >> 1));
+                    if (i) {
+                        sum = sc_c(sum.r + col[i].r, sum.g + col[i].g, sum.b + col[i].b);
+                        m++;
+                    }
+                }
+                if (!m)
+                    continue;
+                const sc_rgb a = sc_mul(sum, 1.0f / (float)m);
+                if (m >= 2u)
+                    sc_set(x0 + x, y0 + y, sc_565(a));
+                else
+                    sc_blend(x0 + x, y0 + y, sc_565(a), 0.5f);
+            }
+        }
+        const uint16_t red = sc_565(sc_mix(sc_mix(sc_c(196, 52, 40), sc_night(sc_c(196, 52, 40)), n), haze, 0.15f));
+        static const float WH[2][3] = {{10.0f, 7.5f, 1.0f}, {13.5f, 19.5f, -1.25f}};   /* (HOME's, halved; how fast) */
+        for (uint32_t k = 0; k < 2u; k++) {  /* a sheave: its rim, four spokes */
+            const float cx = (float)x0 + WH[k][0], cy = (float)y0 + WH[k][1], an = sc_turn * WH[k][2];
+            for (int32_t y = (int32_t)cy - 5; y <= (int32_t)cy + 5; y++)
+                for (int32_t x = (int32_t)cx - 5; x <= (int32_t)cx + 5; x++) {
+                    const float dx = (float)x + 0.5f - cx, dy2 = (float)y + 0.5f - cy, d = fm_sqrtf(dx * dx + dy2 * dy2);
+                    if (fm_fabsf(d - 3.6f) <= 0.6f && sc_row(y))
+                        sc_set(x, y, red);
+                }
+            for (uint32_t q = 0; q < 2u; q++) {
+                const float a = an + (float)q * 1.5707963f, ex = fm_cosf(a) * 3.0f, ey = fm_sinf(a) * 3.0f;
+                sc_line(cx - ex, cy - ey, cx + ex, cy + ey, red);
+            }
+        }
+    }
+}
+
+/* (0.47) the effect's pages (HALL, TAPE, ECHO): HOME's town across a pond, by night or by day as SKY has it. The sky
+ * from the page's row top down to the horizon, its stars and moon (by day the sun and two clouds); on the horizon,
+ * far off in the haze, the mine (a chimney, a headframe); the far bank under it, the drums' terricons on it, the
+ * synths' in front on the shore, as HOME's, smaller, in their places, each growing as its track sounds, the tallest of
+ * a row first. All of it mirrored in the water down to the row foot: darker the deeper, every other row darker still
+ * (the water's lines), each row swayed sideways a little, and by sway px more (MOD, while the water moves); the
+ * horizon flaring at each kick. The rings on the water: draw_lake. dy: the drawing's row less the page's */
+#define SL_BANK 7                            /* the far bank's rows, from the horizon to the water */
+static void scene_lake(int32_t top, int32_t shore, int32_t foot, int32_t dy, uint32_t now, float sway)
+{
+    sc_dy = dy;
+    const float n = set.sky == SKY_DAY ? 0.0f : 1.0f, time = (float)(now % 600000u) * 0.001f;
+    const int32_t hz = shore - SL_BANK, base = hz + dy;   /* (the horizon's drawing row: sky_at's, the moon's, the
+                                                           * clouds') */
+    for (int32_t y = top; y < hz; y++)
+        if (sc_row(y))
+            cv_rect(0, y + dy, 240, 1, sky_at(y + dy, base));
+    if (n > 0.0f) {                          /* the stars, twinkling, the brighter flashing at each hi-hat; the moon */
+        const float hat = sky_flare(LOOK_HAT, now, 90.0f);
+        for (uint32_t i = 0; i < 26u; i++) {
+            const uint32_t h = ic_hash(i * 977u + 31u);
+            const int32_t x = (int32_t)(h % 240u), y = top + 3 + (int32_t)((h >> 8) % (uint32_t)(hz - top - 12));
+            const int bright = i % 5u == 0u;
+            const float tw = fm_clampf(0.5f + 0.35f * fm_sinf(time * 2.6f + (float)i * 1.9f) + (bright ? hat * 0.8f : 0.0f),
+                                       0.0f, 1.0f);
+            const uint16_t sky = sky_at(y + dy, base), star = i % 7u == 3u ? RGB(200, 220, 255) : RGB(255, 255, 240);
+            if (bright) {
+                const uint16_t d = mix565(sky, star, (int32_t)(100.0f * tw));
+                cv_rect(x - 1, y + dy, 3, 1, d);
+                cv_rect(x, y - 1 + dy, 1, 3, d);
+            }
+            cv_rect(x, y + dy, 1, 1, mix565(sky, star, (int32_t)(256.0f * tw * (bright ? 1.0f : 0.75f))));
+        }
+        draw_moon(198, top + 24 + dy, base, time);
+    } else {                                 /* the sun, flaring at each kick; two clouds drifting at the tempo's pace */
+        const float kick = sky_flare(LOOK_KICK, now, 120.0f), speed = 3.0f * (float)seq_bpm(&seq) / 60.0f;
+        sky_light(198, top + 21 + dy, 8.0f + 1.5f * kick, 12.0f, RGB(255, 226, 110), RGB(255, 220, 90),
+                  0.45f + 0.4f * kick, base, 0, 0, 0.0f);
+        for (uint32_t c = 0; c < 2u; c++) {
+            const float sc = c ? 0.42f : 0.55f;
+            float pos = (c ? 150.0f : 20.0f) + time * speed * sc;
+            pos -= fm_floorf(pos / 300.0f) * 300.0f;
+            draw_cloud(pos - 40.0f, (float)(top + 17 + 8 * (int32_t)c + dy), sc, base, c);
+        }
+    }
+    sc_turn_follow(now);
+    sc_far_mine(hz, 54, 138, base, n);
+    for (int32_t y = hz; y < shore; y++)     /* the far bank */
+        if (sc_row(y)) {
+            const float t = (float)(y - hz) / (float)SL_BANK;
+            cv_rect(0, y + dy, 240, 1, n > 0.0f ? sc_565(sc_mix(sc_c(10, 16, 38), sc_c(6, 9, 22), t))
+                                                : sc_565(sc_mix(sc_c(92, 104, 74), sc_c(64, 74, 54), t)));
+        }
+    float hgt[SEQ_TRACKS], amp[SEQ_TRACKS];
+    for (uint32_t t = 0; t < SEQ_TRACKS; t++) {
+        amp[t] = sc_amp(t, now);
+        hgt[t] = (t < 4u ? 0.68f * (50.0f + 22.0f * fm_minf(1.0f, amp[t] * 1.3f))   /* (HOME's, two thirds and more) */
+                         : 0.72f * (28.0f + 16.0f * fm_minf(1.0f, amp[t] * 1.3f))) + 0.6f * (float)SC_VAR[t];
+    }
+    for (uint32_t row = 0; row < 2u; row++) {
+        const uint32_t first = row ? 0u : 4u;
+        uint32_t ord[4] = {first, first + 1u, first + 2u, first + 3u};
+        for (uint32_t i = 1; i < 4u; i++)     /* (tallest first) */
+            for (uint32_t j = i; j > 0u && hgt[ord[j]] > hgt[ord[j - 1u]]; j--) {
+                const uint32_t k = ord[j];
+                ord[j] = ord[j - 1u];
+                ord[j - 1u] = k;
+            }
+        for (uint32_t i = 0; i < 4u; i++) {
+            const uint32_t t = ord[i];
+            if (!track_used(t))
+                continue;
+            const int muted = seq.mute >> t & 1u;
+            if (row)
+                sc_terricon(SC_FX[t], shore, hgt[t] * 1.1f + 4.0f, hgt[t], TRACK_HUE[t], 11u + t, amp[t], n, 0.0f, muted,
+                            t == track_sel);
+            else
+                sc_terricon(SC_BX[t - 4u], hz + 3, hgt[t] * 1.15f + 4.0f, hgt[t], TRACK_HUE[t], 11u + t, amp[t], n,
+                            0.32f, muted, t == track_sel);
+        }
+    }
+    {                                        /* the horizon, flaring at each kick */
+        const float kick = sky_flare(LOOK_KICK, now, 120.0f);
+        const uint16_t glow = n > 0.0f ? RGB(255, 46, 147) : RGB(255, 200, 150);
+        for (int32_t x = 0; x < 240; x++)
+            if (sc_row(hz))
+                sc_blend(x, hz, glow, (0.3f + 0.55f * kick) * (n * 0.9f + 0.1f));
+    }
+    {                                        /* the water: all of it mirrored */
+        const uint16_t water = n > 0.0f ? RGB(3, 7, 20) : RGB(50, 82, 118);
+        for (int32_t y = shore; y < foot; y++) {
+            if (!sc_row(y))
+                continue;
+            const int32_t k = y - shore + 1, src = shore - k;
+            if (src < top)
+                break;
+            const float depth = (float)k / (float)(foot - shore);
+            const float wob = sway * fm_sinf(time * 5.0f + (float)y * 0.9f) +
+                              (0.5f + 1.5f * depth) * fm_sinf(time * 1.3f + (float)y * 1.7f);
+            const int32_t ox = (int32_t)fm_floorf(wob + 0.5f);
+            const int32_t a = (int32_t)(256.0f * ((n > 0.0f ? 0.36f : 0.3f) + 0.3f * depth + (k & 1 ? 0.1f : 0.0f)));
+            for (int32_t x = 0; x < 240; x++) {
+                const int32_t sx = x + ox < 0 ? 0 : x + ox > 239 ? 239 : x + ox;
+                sc_set(x, y, mix565(cv_get(sx, src + dy), water, a));
+            }
+        }
+    }
 }

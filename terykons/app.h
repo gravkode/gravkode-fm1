@@ -10,7 +10,8 @@
 #define APP_SPLASH_RGB RGB(60, 210, 185)   /* (0.25.1) the name on the splash screen, in the theme's teal */
 #define APP_SPLASH                       /* (0.36) app_splash: the logo, Terykons under its ridge */
 void app_splash(void);
-#define APP_PALETTE 6u                   /* (0.25.1) device/gfx.c PALETTES: TEAL (amber until 0.25) */
+#define APP_PALETTE 10u                  /* (0.25.1) device/gfx.c PALETTES: AMBER MONO (0.47; TEAL 0.25.1..0.46,
+                                          * amber before) */
 /* (0.45) Terykons' own palettes, after fm1-base's five (GREEN, AMBER, CYAN, RED, MONO): 5..9, as saved (set.theme);
  * (0.46) 10 AMBER MONO */
 #define APP_PALETTES \
