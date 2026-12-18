@@ -24,11 +24,21 @@ typedef struct {
     uint8_t env[3];                      /* ATTACK, DECAY, RELEASE (0..100) */
     uint8_t place;                       /* (0.48) a user's: its name a place's, places.h's 1.. (0: none, the
                                           * name its own; a sound saved before 0.37: 0xFF, none) */
+    uint8_t flt_set;                     /* (0.52) PRESET_FLT: flt[] is its (a sound saved before, or a drum's: not;
+                                          * its filter open, PRESET_FLT_DEFAULT, as it was made) */
+    uint8_t flt[5];                      /* a synth sound's filter: CUTOFF, RESONANCE, TYPE (0 LP, 1 BP, 2 HP), ENV
+                                          * AMT (50: none), KEY TRACK (0..100) */
+    uint8_t flt_reserved[2];
 } preset_t;
 #define PRESET_MOD 0xA5u
+#define PRESET_FLT 0x5Au
 #define PRESET_SIZE_036 184u             /* a sound as 0.22..0.36 saved it: up to mod_set (no LFO, no envelope) */
+#define PRESET_SIZE_051 192u             /* as 0.37..0.51 saved it: up to flt_set (no filter) */
 #define PRESET_LFO_DEFAULT {50, 0, 0}
 #define PRESET_ENV_DEFAULT {10, 50, 30}
+#define PRESET_FLT_DEFAULT {100, 0, 0, 50, 0}
+enum { PRESET_FLT_CUTOFF, PRESET_FLT_RES, PRESET_FLT_TYPE, PRESET_FLT_ENV, PRESET_FLT_KEY, PRESET_FLT_N };
+#define PRESET_FLT_TYPES 3u
 
 #define PRESET_LOG_RECORDS 120u
 #define PRESET_PENDING 8u
@@ -59,6 +69,7 @@ uint32_t preset_places(void);              /* (0.48) the places a sound can be n
 const char *preset_place(uint32_t i);
 extern const char *const PRESET_CATEGORY[PRESET_CATEGORIES];
 int preset_match(const preset_bank_t *b, const preset_t *p);
+const uint8_t *preset_filter(const preset_t *p);   /* (0.52) its filter: its own, or open (one saved before) */
 #ifdef __cplusplus
 }
 #endif

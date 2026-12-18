@@ -112,7 +112,10 @@ key 1 up
 wait 30
 expect mute 0
 expect solo 0
-# SEL again: back to SEQ's page; from an FX page: back there
+# SEL again: FILTER (0.52); again: back to SEQ's page; from an FX page: back there
+tap SEL
+wait 30
+expect page 22
 tap SEL
 wait 30
 expect page 8
@@ -124,6 +127,8 @@ wait 30
 tap SEL
 wait 30
 expect page 19
+tap SEL
+wait 30
 tap SEL
 wait 30
 expect page 4

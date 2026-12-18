@@ -15,7 +15,7 @@ reverb, all on the FM-1's own panel and screen.
 
 ---
 
-Current version: **0.51.0**: a step's own sound: hold a step (LOCK mode or step mode) and turn PRESET, and the step plays the sound you pick, another engine's too, until the track's next step: the browser opens for the step, OWN SOUND first; heard while held; OCT- puts it back; saved with the pattern, up to eight sounds in one. While such a step is held, the sound pages show its sound: its engine, its pages as the tabs, its knobs and their locks over them, its name in the bottom band. 0.50.0: the pages as tabs: under the header the pages of the open page's button side by side, the one you are on filled (a 6-OP FM's 57 in a window, 21/57); the button lit steady instead of blinking at a speed for each page; GLO, FX and ARP as EDIT: a tap the next of their pages, held with SELECT a jump to any; EDIT blinks while LOCK mode is on, on every page; FX and ARP half lit while on. 0.49.0: against losing work: ALGO turned away and back brings an engine's extra controls back, and its preset; SAVE and a white key save only once the slots show; HOME + REC (clear) and HOME + OCT+ (paste) ask first and act when pressed again, and HOME + SEQ undoes the last clear or paste (again: redo); a padlock in the header while LOCK mode is on. 0.48.0: the sounds named after Donetsk oblast: every factory sound after a town, a settlement or a village (OLHYNKA, KRAMATORSK, MAKIIVKA ...), and SAVE held, SELECT picks the name of the sound you save from 145 places, AMVROSIIVKA to ZUHRES. SEQ tapped while recording no longer ends it; a step's K3 is DURATION; the terricons' page is HOME everywhere; SEL comes back to step mode and to the track's sound page. 0.47.0: the effect's pages (HALL, TAPE, ECHO) redrawn as HOME: a pond in the mining town, by night or by day as SKY has it, the drums' terricons on the far bank and the synths' on the shore, the headframe far off with its sheaves turning, all of it mirrored in the water, the effect's rings on it. AMBER MONO is the first theme now, and the one it comes with. 0.46.0: HOME redrawn, a Donbas mining town at night: the terricons in two rows, the drums behind, the synths in front, bigger, a headframe whose sheaves turn as the song plays, a winding house with its windows lit, a ribbon of light in the sky. HOME is home now (the terricons, TEMPO), EDIT the sound (its pages; held 0.4 s: LOCK). AMBER MONO, a theme that turns the whole screen into one amber; SKY is DAY or NIGHT. A backup and a librarian over USB: the patterns, the user sounds and the settings as files on a computer (the site's companion page), all in one zip or one at a time. DEBUG's K3: the CPU at 396 MHz from the next start, for a heavy patch. 0.45.0: Terykons on today's fm1-base (December 2026, a submodule in `base/`), with what the
+Current version: **0.52.0**: filters: each synth track has its own after its engine (EDIT's FILTER: CUTOFF, RESONANCE, LP, BP or HP; FLT MOD: the envelope's share and key tracking), moved by its envelope, by the LFO (LFO DEST CUTOFF) and locked on a step; and the mixer has one on every track (SEL a third time, FILTER), a DJ knob each, centre off, left low-pass, right high-pass, with its resonance: the drums' filter. Open or off, they are not run and the sound is as before. 0.51.0: a step's own sound: hold a step (LOCK mode or step mode) and turn PRESET, and the step plays the sound you pick, another engine's too, until the track's next step: the browser opens for the step, OWN SOUND first; heard while held; OCT- puts it back; saved with the pattern, up to eight sounds in one. While such a step is held, the sound pages show its sound: its engine, its pages as the tabs, its knobs and their locks over them, its name in the bottom band. 0.50.0: the pages as tabs: under the header the pages of the open page's button side by side, the one you are on filled (a 6-OP FM's 57 in a window, 21/57); the button lit steady instead of blinking at a speed for each page; GLO, FX and ARP as EDIT: a tap the next of their pages, held with SELECT a jump to any; EDIT blinks while LOCK mode is on, on every page; FX and ARP half lit while on. 0.49.0: against losing work: ALGO turned away and back brings an engine's extra controls back, and its preset; SAVE and a white key save only once the slots show; HOME + REC (clear) and HOME + OCT+ (paste) ask first and act when pressed again, and HOME + SEQ undoes the last clear or paste (again: redo); a padlock in the header while LOCK mode is on. 0.48.0: the sounds named after Donetsk oblast: every factory sound after a town, a settlement or a village (OLHYNKA, KRAMATORSK, MAKIIVKA ...), and SAVE held, SELECT picks the name of the sound you save from 145 places, AMVROSIIVKA to ZUHRES. SEQ tapped while recording no longer ends it; a step's K3 is DURATION; the terricons' page is HOME everywhere; SEL comes back to step mode and to the track's sound page. 0.47.0: the effect's pages (HALL, TAPE, ECHO) redrawn as HOME: a pond in the mining town, by night or by day as SKY has it, the drums' terricons on the far bank and the synths' on the shore, the headframe far off with its sheaves turning, all of it mirrored in the water, the effect's rings on it. AMBER MONO is the first theme now, and the one it comes with. 0.46.0: HOME redrawn, a Donbas mining town at night: the terricons in two rows, the drums behind, the synths in front, bigger, a headframe whose sheaves turn as the song plays, a winding house with its windows lit, a ribbon of light in the sky. HOME is home now (the terricons, TEMPO), EDIT the sound (its pages; held 0.4 s: LOCK). AMBER MONO, a theme that turns the whole screen into one amber; SKY is DAY or NIGHT. A backup and a librarian over USB: the patterns, the user sounds and the settings as files on a computer (the site's companion page), all in one zip or one at a time. DEBUG's K3: the CPU at 396 MHz from the next start, for a heavy patch. 0.45.0: Terykons on today's fm1-base (December 2026, a submodule in `base/`), with what the
 platform gained since October: fixes for the newer FM-1s, the USB, the second core, TRS MIDI. USB audio is always the
 ten channels now (the mix on 1-2, each track on 3 to 10; the STEREO / MULTI switch gone), still on the computer's
 clock; the sound and the pages are as in 0.44. Installed from the site: [https://gravkode.github.io/gravkode-fm1/install/](https://gravkode.github.io/gravkode-fm1/install/). 0.44.1: the newer FM-1s (sold since autumn 2026, the M-VAVE logo under the screen) work:
@@ -88,8 +88,10 @@ hold HOME and turn SELECT to jump.
   MIDI in and the sequencer's chords through it, its notes out over MIDI; saved with the sound.
 - **Polyphony:** up to four voices (POLY), or one with legato (MONO).
 - **Velocity** from the FM-1's keys (or a fixed one), pressure sent as polyphonic aftertouch.
-- **An envelope** (attack, decay, release) and **an LFO** to TIMBRE, MORPH or pitch on each synth track, saved with
-  its sound, lockable on the steps.
+- **An envelope** (attack, decay, release) and **an LFO** to TIMBRE, MORPH, pitch or the filter on each synth track,
+  saved with its sound, lockable on the steps.
+- **Filters:** each synth track's own, a state-variable filter (LP, BP, HP; its cutoff moved by the envelope, the LFO,
+  the note, locked on a step), and a DJ-style filter on every track in the mixer (low-pass to high-pass on one knob).
 - **Settings that stay** across a power cycle and a firmware update, and **a backup** of everything over USB: the
   patterns, the user sounds and the settings as files (the site's companion page: all in one zip, or one at a time).
 - **MIDI** in over USB and TRS, out over USB, each track on a channel of its choosing (GLO's MIDI page); the FM-1 is
@@ -100,7 +102,7 @@ hold HOME and turn SELECT to jump.
 
 ## The screen and its pages
 
-<p align="center"><img src="terykons/docs/img/readme-pages.png" width="488" alt="Eight pages, each but HOME under its button's tabs, the open one filled: HOME (the terricons and the mine at night), OSC (FOLD, ASYMMETRY, CURVE; tabs OSC, SHAPE, OUTPUT), MOD (LFO RATE, DEPTH, DEST), ENV (ATTACK, DECAY, RELEASE), HALL (AMOUNT, TIME, TONE), ECHO (AMOUNT, TIME as a note value, FEEDBACK), GLO (VOICES, VELOCITY, METRONOME, the identity; tabs GLO, MIDI, USB, SCREEN, DEBUG) and ARP (the arp's ladder, MODE, RATE, OCTAVES)"></p>
+<p align="center"><img src="terykons/docs/img/readme-pages.png" width="488" alt="Eight pages, each but HOME under its button's tabs, the open one filled: HOME (the terricons and the mine at night), OSC (FOLD, ASYMMETRY, CURVE; tabs OSC, SHAPE, FILTER, FLT MOD, OUTPUT), MOD (LFO RATE, DEPTH, DEST), ENV (ATTACK, DECAY, RELEASE), HALL (AMOUNT, TIME, TONE), ECHO (AMOUNT, TIME as a note value, FEEDBACK), GLO (VOICES, VELOCITY, METRONOME, the identity; tabs GLO, MIDI, USB, SCREEN, DEBUG) and ARP (the arp's ladder, MODE, RATE, OCTAVES)"></p>
 
 <p align="center"><img src="terykons/docs/img/readme-icons.png" width="560" alt="The engines' poster: each engine's neon icon in its own colour, with its name"></p>
 
@@ -108,8 +110,10 @@ hold HOME and turn SELECT to jump.
 | --- | --- | --- | --- | --- |
 | HOME | HOME (the terricons) | TEMPO (30 to 300 BPM) | SWING (50 to 75 %) | LENGTH (1 to 64 steps) |
 | HOME again | TEMPO (its knobs shown; any key taps the tempo); HOME again: back | TEMPO | SWING | LENGTH |
-| EDIT | OSC, then the sound's other pages and OUTPUT (EDIT again; held with SELECT: a jump) | TIMBRE | MORPH | HARMONICS |
-| LFO | MOD (the synth track's) | LFO RATE (0.05 to 20 Hz) | LFO DEPTH | LFO DEST (TIMBRE, MORPH, PITCH) |
+| EDIT | OSC, then the sound's other pages, FILTER, FLT MOD and OUTPUT (EDIT again; held with SELECT: a jump) | TIMBRE | MORPH | HARMONICS |
+| EDIT on | FILTER (a synth track's, 0.52) | CUTOFF (20 Hz to 19.9 kHz) | RESONANCE | TYPE (LP, BP, HP) |
+| EDIT on | FLT MOD | ENV AMT (-50 to +50: the envelope on the cutoff) | KEY TRACK (0 to 100 %) | — |
+| LFO | MOD (the synth track's) | LFO RATE (0.05 to 20 Hz) | LFO DEPTH | LFO DEST (TIMBRE, MORPH, PITCH, CUTOFF) |
 | ENV | ENV (the synth track's) | ATTACK (0 to 2 s) | DECAY (0 to 2 s, to 70 %) | RELEASE (0 to 4 s) |
 | GLO | GLO | VOICES, the track's (OFF, MONO, 2, 3, 4; four in all) | VELOCITY (ON, OFF) | METRONOME (OFF, REC, COUNT) |
 | GLO again | MIDI | CHANNEL: the track's (OFF, 1 to 16) | IN (SELECTED, CHANNELS) | CLOCK (OFF, IN, OUT, IN+OUT) |
@@ -123,6 +127,7 @@ hold HOME and turn SELECT to jump.
 | GLO again | DEBUG | one/two cores | reset peaks/counters | MHZ: the CPU from the next start (360, 396; SAVE) |
 | SEL | MIXER | VOL (the selected track's fader) | SEND (its share through the effect) | RETURN (HALL's AMOUNT); white keys 1–8 mute the tracks, black keys 1–8 solo them |
 | SEL again | PAN | PAN: the selected track's place (L50 to C to R50) | — | —; the keys mute and solo, as on the mixer |
+| SEL again | FILTER (0.52) | FILTER: the selected track's (centre OFF; left LP, its cutoff down; right HP, up) | RESONANCE | —; the keys mute and solo, as on the mixer |
 
 SELECT picks the track (S1–S4, D1–D4) the keys, ALGO, PRESET, OSC, VOICES and the steps are for; ALGO picks its
 engine (on a drum track: bass drum, snare, hi-hat), OCT- and OCT+ the octave (-2 to +2), MASTER the volume, SAVE
@@ -134,7 +139,7 @@ velocity, duration; the black keys 1–8 the tracks; OCT- / OCT+ the pages; SEQ 
 the selected track alone, a synth track's notes as a piano roll, a drum's 64 steps; a third time: out), PLAY
 starts and stops, REC (stopped) records notes and chords step by step. HOME held and a white key, or K4, picks the
 pattern (playing: at the pattern's end). The tabs under the header show the open button's pages, the one you are on filled; its button is lit; held, SELECT jumps through them. EDIT blinks in LOCK mode; PLAY flashes green on the beat. SEL opens
-the mixer from every page, again PAN (each track's place from left to right), again back. The effect takes nothing in with both AMOUNTs at 0; once its tails have died away it is
+the mixer from every page, again PAN (each track's place from left to right), again FILTER (each track's filter), again back. The effect takes nothing in with both AMOUNTs at 0; once its tails have died away it is
 off, and costs nothing then.
 
 DEBUG keeps two-core mode on by default. Its controls are temporary and are not saved. Heavy FX settings can
@@ -181,7 +186,7 @@ manual has the details: [terykons/docs/MANUAL.md](terykons/docs/MANUAL.md).
 In Chrome or Edge, open [https://gravkode.github.io/gravkode-fm1/install/](https://gravkode.github.io/gravkode-fm1/install/), connect the FM-1 by USB (a data cable)
 and press Install. The site also has the manual and Terykons in the browser, played with the mouse or the keyboard.
 
-From a build of your own: `python3 base/tools/make_site.py terykons terykons/build/terykons-0.51.0.fwsc 0.51.0
+From a build of your own: `python3 base/tools/make_site.py terykons terykons/build/terykons-0.52.0.fwsc 0.52.0
 terykons/build/site`, then `python3 -m http.server 8080 --directory terykons/build/site` and
 `http://localhost:8080/install/`.
 
@@ -196,7 +201,7 @@ Docker), JieLi's AC79 SDK and Python with Pillow.
 ```bash
 git clone --recursive https://github.com/gravkode/gravkode-fm1
 export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/fw-AC79_AIoT_SDK"
-python3 base/tools/build.py terykons --release 0.51.0   # terykons/build/terykons-0.51.0.fwsc
+python3 base/tools/build.py terykons --release 0.52.0   # terykons/build/terykons-0.52.0.fwsc
 python3 base/tools/build.py terykons --host             # the simulator, for the tests:
 terykons/build/host/terykons_host terykons/tests/basic.txt terykons/build/host
 python3 base/tools/build.py terykons --web              # the browser emulator (Emscripten)
@@ -204,7 +209,7 @@ python3 base/tools/build.py terykons --web              # the browser emulator (
 
 The tests (`terykons/tests/`): `basic.txt` (keys, octave, saving, MIDI), `engines.txt` (every engine plays),
 `voices.txt` (polyphony, MONO, velocity), `fx.txt` (the effect: HALL, TAPE, ECHO, its lake, saving, older settings), `arp.txt` (the arpeggiator), `locks.txt` (parameter locks), `envlfo.txt` (each synth track's ENV and LFO), `tap.txt` (tap tempo), `midi.txt` (GLO's MIDI page: channels, IN, CLOCK), `usb.txt` (USB audio: the mix and each track on its input), `copy.txt` (patterns copied, pasted, cleared), `chain.txt` (chains),
-`dual_core.txt` (DEBUG and worker scheduling), `seq.txt` (the sequencer), `rec.txt` (live recording, the metronome), `theme.txt` (the screen's colours), `mixer.txt` (the mixer), `pan.txt` (PAN: each side, saving, older settings), `show.txt` (the show: when it starts and ends, SHOW, older settings), `browser.txt` (HOME's terricons, the presets' browser), `playback.txt` (all eight tracks playing, VOICES shared out), `tracks.txt` (the synth tracks), `drums.txt` (the drum tracks), `patterns.txt` (the patterns), `icons.txt` (the icons), `presets.txt` (browsing, saving, reboot and deferred/error writes), `names.txt` (the sounds' names, SAVE with SELECT, DURATION, SEL back, SEQ while recording), `safety.txt` (ALGO back, SAVE's slots first, paste and clear asked, undo, LOCK's padlock), `nav.txt` (the tabs, a page button held with SELECT, the buttons' lights, LOCK's blink), `soundlock.txt` (a step's own sound: chosen, heard, played, put back, taken off, saved, the next pattern's, its knobs), `sound_pages.txt` (advanced controls, all six FM operators, animation and migration), `seq_test.c` (its timing, to the sample, and
+`dual_core.txt` (DEBUG and worker scheduling), `seq.txt` (the sequencer), `rec.txt` (live recording, the metronome), `theme.txt` (the screen's colours), `mixer.txt` (the mixer), `pan.txt` (PAN: each side, saving, older settings), `filter.txt` (a synth track's filter: its pages, the envelope, key tracking, the LFO, a CUTOFF lock, a preset, older settings), `mix_filter.txt` (the mixer's FILTER: LP, HP, the centre, RESONANCE, a drum's, saving, older settings), `show.txt` (the show: when it starts and ends, SHOW, older settings), `browser.txt` (HOME's terricons, the presets' browser), `playback.txt` (all eight tracks playing, VOICES shared out), `tracks.txt` (the synth tracks), `drums.txt` (the drum tracks), `patterns.txt` (the patterns), `icons.txt` (the icons), `presets.txt` (browsing, saving, reboot and deferred/error writes), `names.txt` (the sounds' names, SAVE with SELECT, DURATION, SEL back, SEQ while recording), `safety.txt` (ALGO back, SAVE's slots first, paste and clear asked, undo, LOCK's padlock), `nav.txt` (the tabs, a page button held with SELECT, the buttons' lights, LOCK's blink), `soundlock.txt` (a step's own sound: chosen, heard, played, put back, taken off, saved, the next pattern's, its knobs), `sound_pages.txt` (advanced controls, all six FM operators, animation and migration), `seq_test.c` (its timing, to the sample, and
 `bank_test.c`, the patterns' flash: `run_seq_test.py`), `screens.txt` (the screenshots). More in
 [terykons/README.md](terykons/README.md).
 

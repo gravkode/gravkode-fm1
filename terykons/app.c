@@ -105,6 +105,10 @@ typedef struct {
     uint8_t cpu;                         /* (0.46, reserved before: 0) DEBUG's K3: the CPU's clock from the next start,
                                           * 0 360 MHz (the stock one), 1 396 (app_cpu_396) */
     uint8_t show_reserved[2];
+    uint8_t trk_flt[SYNTH_S_TRACKS][PRESET_FLT_N];   /* (0.52) each synth track's filter: CUTOFF, RESONANCE, TYPE, ENV
+                                                     * AMT, KEY TRACK (presets.h's order) */
+    uint8_t mix_flt[SYNTH_TRACKS];       /* (0.52) the mixer's FILTER on each track: 50 off, below LP, above HP */
+    uint8_t mix_res[SYNTH_TRACKS];       /* and its RESONANCE */
 } settings_t;
 #define SET_SIZE_012 20                  /* the record as 0.12 saved it: up to sky (a byte reserved then) */
 #define SET_SIZE_013 32                  /* as 0.13..0.15 saved it: up to fx_reserved[] (one sound) */
@@ -119,7 +123,12 @@ typedef struct {
 #define SET_SIZE_037 1452                /* as 0.37..0.38 saved it: up to MIDI's (channels 1..8, any in, clock both) */
 #define SET_SIZE_042 1464                /* as 0.39..0.42 saved it: up to the pans (each in the centre) */
 #define SET_SIZE_043 1472                /* as 0.43 saved it: up to SHOW (30 S) */
-_Static_assert(sizeof(settings_t) == 1476 && SET_SIZE_043 == __builtin_offsetof(settings_t, show) &&
+#define SET_SIZE_051 1476                /* as 0.44..0.51 saved it: up to the filters (each open, the mixer's off) */
+#define MIX_FLT_OFF 50u                  /* (0.52) the mixer's FILTER at its centre: off */
+#define MIX_RES_DEFAULT 30u
+#define MIX_FLT_REST 300u                /* ms: FILTER turned on to OFF rests there while turned on (a centre detent) */
+_Static_assert(sizeof(settings_t) == 1512 && SET_SIZE_043 == __builtin_offsetof(settings_t, show) &&
+               SET_SIZE_051 == __builtin_offsetof(settings_t, trk_flt) &&
                SET_SIZE_042 == __builtin_offsetof(settings_t, pan) &&
                SET_SIZE_037 == __builtin_offsetof(settings_t, midi_ch) &&
                SET_SIZE_036 == __builtin_offsetof(settings_t, trk_mod) &&
@@ -203,12 +212,17 @@ enum {
     PAGE_MIDI,                           /* (0.39) GLO again: the selected track's CHANNEL, IN, CLOCK; again USB */
     PAGE_USB,                            /* (0.42) GLO again: USB AUDIO, STEREO or MULTI; again SCREEN */
     PAGE_PAN,                            /* (0.43) SEL again: each track's PAN; again back */
+    PAGE_FILTER,                         /* (0.52) a synth track's sound: its filter's CUTOFF, RESONANCE, TYPE */
+    PAGE_FLT_MOD,                        /* and its ENV AMT, KEY TRACK (before OUTPUT) */
+    PAGE_MIX_FLT,                        /* (0.52) SEL a third time: each track's FILTER (LP, HP), RESONANCE */
     PAGE_N
 };
 #define IS_FX_PAGE(p) ((p) >= PAGE_FX_HALL && (p) <= PAGE_FX_ECHO)
 #define IS_ARP_PAGE(p) ((p) == PAGE_ARP || (p) == PAGE_ARP_2)
-#define IS_MIXER_PAGE(p) ((p) == PAGE_MIXER || (p) == PAGE_PAN)   /* (0.43) SEL's: the keys mute and solo on both */
-#define IS_SOUND_PAGE(p) ((p) == PAGE_OSC || (p) == PAGE_SHAPE || (p) == PAGE_SOUND || (p) == PAGE_OUTPUT)
+#define IS_MIXER_PAGE(p) ((p) == PAGE_MIXER || (p) == PAGE_PAN || (p) == PAGE_MIX_FLT)   /* (0.43) SEL's: the keys mute
+                                                                                     * and solo on each */
+#define IS_SOUND_PAGE(p) ((p) == PAGE_OSC || (p) == PAGE_SHAPE || (p) == PAGE_SOUND || (p) == PAGE_OUTPUT || \
+                          (p) == PAGE_FILTER || (p) == PAGE_FLT_MOD)
 
 static uint8_t active_page = PAGE_HOME;
 static uint8_t fx_page = PAGE_FX_HALL;   /* the FX page shown last: FX goes back to it (0.32: HALL first) */
@@ -217,7 +231,8 @@ static uint8_t glo_page = PAGE_GLO;
 static uint8_t arp_page = PAGE_ARP;      /* (0.34) the ARP page shown last */
 static const char *const PAGE_NAME[PAGE_N] = {"OSC", "MOD", "ENV", "GLO", "HALL", "TAPE", "ECHO", "DEBUG",
                                               "HOME", "SHAPE", "DETAIL", "OUTPUT", "SCREEN", "MIXER", "ARP",
-                                              "ARP 2", "TEMPO", "MIDI", "USB", "PAN"};
+                                              "ARP 2", "TEMPO", "MIDI", "USB", "PAN", "FILTER",
+                                              "FLT MOD", "FILTER"};
 static const char *page_name(uint32_t page);
 
 /* the controls by their names in plat.h, in its order */
@@ -268,6 +283,11 @@ static volatile uint8_t track_sel;       /* the track selected (SELECT): the key
  * The drum tracks have none: their drums envelope themselves */
 static volatile int32_t trk_mod[SYNTH_S_TRACKS][3];
 static volatile int32_t trk_env[SYNTH_S_TRACKS][3];
+static volatile int32_t trk_flt[SYNTH_S_TRACKS][PRESET_FLT_N];   /* (0.52) each synth track's filter: FILTER's
+                                                                 * CUTOFF, RESONANCE, TYPE; FLT MOD's ENV AMT, KEY
+                                                                 * TRACK (presets.h's PRESET_FLT_*) */
+static const uint8_t FLT_DEFAULT[PRESET_FLT_N] = PRESET_FLT_DEFAULT;   /* (open: no filter, as before) */
+static const char *const FLT_TYPE_NAME[PRESET_FLT_TYPES] = {"LP", "BP", "HP"};
 static const uint8_t MOD_DEFAULT[3] = PRESET_LFO_DEFAULT, ENV_DEFAULT[3] = PRESET_ENV_DEFAULT;
 static lfo_t trk_lfo[SYNTH_S_TRACKS];
 static volatile int32_t no_param;            /* (MOD's and ENV's knobs on a drum track: nothing) */
@@ -302,12 +322,17 @@ static void preset_capture(uint32_t t, preset_t *p)
             p->lfo[i] = (uint8_t)trk_mod[t][i];
             p->env[i] = (uint8_t)trk_env[t][i];
         }
+        p->flt_set = PRESET_FLT;             /* (0.52) and its filter */
+        for (uint32_t i = 0; i < PRESET_FLT_N; i++)
+            p->flt[i] = (uint8_t)trk_flt[t][i];
     }
 }
 
-static const char *const LFO_DEST_NAME[3] = {"TIMBRE", "MORPH", "PITCH"};
-/* Keep the saved 0..100 representation compatible with 0.14.0 and earlier. */
-static uint32_t lfo_destination(int32_t value) { return (uint32_t)clamp(value / 34, 0, 2); }
+static const char *const LFO_DEST_NAME[4] = {"TIMBRE", "MORPH", "PITCH", "CUTOFF"};
+/* Keep the saved 0..100 representation compatible with 0.14.0 and earlier; (0.52) CUTOFF past it, 101 (an older
+ * Terykons: PITCH) */
+#define LFO_DEST_CUTOFF 3u
+static uint32_t lfo_destination(int32_t value) { return value > 100 ? LFO_DEST_CUTOFF : (uint32_t)clamp(value / 34, 0, 2); }
 
 static const char *const PARAM_NAME[PAGE_N][3] = {
     {"TIMBRE", "MORPH", "HARMONICS"},
@@ -327,7 +352,10 @@ static const char *const PARAM_NAME[PAGE_N][3] = {
     [PAGE_TEMPO] = {"TEMPO", "SWING", "LENGTH"},
     [PAGE_MIDI] = {"CHANNEL", "IN", "CLOCK"},
     [PAGE_USB] = {"", "", ""},
-    [PAGE_PAN] = {"PAN", "", ""}
+    [PAGE_PAN] = {"PAN", "", ""},
+    [PAGE_FILTER] = {"CUTOFF", "RESONANCE", "TYPE"},
+    [PAGE_FLT_MOD] = {"ENV AMT", "KEY TRACK", ""},
+    [PAGE_MIX_FLT] = {"FILTER", "RESONANCE", ""}
 };
 static const char *const MIDI_IN_NAME[2] = {"SELECTED", "CHANNELS"};
 static const char *const CLOCK_NAME[4] = {"OFF", "IN", "OUT", "IN+OUT"};
@@ -364,6 +392,7 @@ typedef struct {
     uint8_t used, engine, drum, mod_set;
     int8_t id;
     uint8_t osc[3], tune, shape[3], lfo[3], env[3];
+    uint8_t flt[PRESET_FLT_N];               /* (0.52) its filter (one saved before: open) */
     grav_controls_t controls;
 } step_sound_t;
 static step_sound_t step_sound[STEP_SOUNDS];
@@ -409,7 +438,10 @@ static int32_t lock_own(uint32_t t, uint32_t p)   /* a lockable knob's own value
         if (p <= SEQ_LK_SHAPE2) return o->shape[p - SEQ_LK_SHAPE0];
         if (p >= SEQ_LK_ATTACK && p <= SEQ_LK_RELEASE) return mod ? o->env[p - SEQ_LK_ATTACK] : trk_env[s][p - SEQ_LK_ATTACK];
         if (p == SEQ_LK_LFO_RATE || p == SEQ_LK_LFO_DEPTH) return mod ? o->lfo[p - SEQ_LK_LFO_RATE] : trk_mod[s][p - SEQ_LK_LFO_RATE];
+        if (p == SEQ_LK_CUTOFF) return o->flt[PRESET_FLT_CUTOFF];
     }
+    if (p == SEQ_LK_CUTOFF)                  /* (0.52) */
+        return trk_flt[s][PRESET_FLT_CUTOFF];
     return p <= SEQ_LK_OSC2 ? osc_params[t][p] : p == SEQ_LK_TUNE ? drum_tune[d] :
            p <= SEQ_LK_SHAPE2 ? drum_shape[d][p - SEQ_LK_SHAPE0] : p == SEQ_LK_VOL ? set.vol[t] :
            p == SEQ_LK_SEND ? set.send[t] : p <= SEQ_LK_RELEASE ? trk_env[s][p - SEQ_LK_ATTACK] :
@@ -429,6 +461,8 @@ static int lock_param(uint32_t page, uint32_t index)   /* a page's knob: its loc
         return (int)(SEQ_LK_ATTACK + index);
     if (page == PAGE_MOD && !SYNTH_IS_DRUM(track_sel) && index < 2u)   /* and LFO RATE, LFO DEPTH */
         return (int)(SEQ_LK_LFO_RATE + index);
+    if (page == PAGE_FILTER && !SYNTH_IS_DRUM(track_sel) && index == 0u)   /* (0.52) and CUTOFF */
+        return SEQ_LK_CUTOFF;
     return -1;
 }
 
@@ -775,6 +809,16 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
 }
 
 /* n samples of the voices (their LFO, the effect, MASTER), from where the last span left them */
+/* (0.52) the mixer's FILTER's cutoff (semitones on the notes' scale): below 50, LP from 17.6 kHz (49) down to 46 Hz
+ * (0); above, HP from 22 Hz (51) up to 8.4 kHz (100) */
+static float mix_cutoff(uint32_t v)
+{
+    return v < MIX_FLT_OFF ? 135.0f - (float)(MIX_FLT_OFF - v) * 2.1f : 15.0f + (float)(v - MIX_FLT_OFF) * 2.1f;
+}
+
+static volatile uint8_t flt_running[SYNTH_TRACKS];   /* (0.52) each track's filter as the render last ran it
+                                                      * (GRAV_FLT_*, OFF: open, not run): the simulator's */
+
 static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav_fx_params_t *fx)
 {
     grav_sound_t sound[SYNTH_TRACKS];
@@ -789,10 +833,12 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
         const int32_t osc0 = o ? o->osc[0] : osc_params[t][0], osc1 = o ? o->osc[1] : osc_params[t][1],
                       osc2 = o ? o->osc[2] : osc_params[t][2];
         float lfo_value = 0.0f;
-        uint32_t lfo_dest = 3u;
+        uint32_t lfo_dest = 4u;
+        int32_t lfo_depth = 0;
         if (!drum) {
+            lfo_depth = locked(t, SEQ_LK_LFO_DEPTH, own_mod ? trk_mod[t][1] : o->lfo[1]);
             lfo_set(&trk_lfo[t], 0.05f + (float)locked(t, SEQ_LK_LFO_RATE, own_mod ? trk_mod[t][0] : o->lfo[0]) * 0.1995f,
-                    (float)locked(t, SEQ_LK_LFO_DEPTH, own_mod ? trk_mod[t][1] : o->lfo[1]) * 0.01f);
+                    (float)lfo_depth * 0.01f);
             lfo_value = lfo_process(&trk_lfo[t]);
             lfo_dest = lfo_destination(own_mod ? trk_mod[t][2] : o->lfo[2]);
             synth_track_envelopes(&synth, t, (float)locked(t, SEQ_LK_ATTACK, own_mod ? trk_env[t][0] : o->env[0]) * 0.02f,
@@ -821,12 +867,40 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
         sound[t].send = (float)locked(t, SEQ_LK_SEND, set.send[t]) * 0.01f;   /* (0.26) the mixer's SEND */
         sound[t].pan = (float)((int32_t)set.pan[t] - 50) * 0.02f;   /* (0.43) its PAN, -1 .. 1 */
         {
+            const uint32_t f = set.mix_flt[t];   /* (0.52) the mixer's FILTER */
+            sound[t].mix_flt = f == MIX_FLT_OFF ? GRAV_FLT_OFF : f < MIX_FLT_OFF ? GRAV_FLT_LP : GRAV_FLT_HP;
+            sound[t].mix_cut = mix_cutoff(f);
+            sound[t].mix_damp = 2.0f * fm_exp2f(-(float)set.mix_res[t] * 0.04f);   /* (Q 0.5 .. 8) */
+        }
+        {
             const int32_t vol = locked(t, SEQ_LK_VOL, set.vol[t]);
             sound[t].gain = (float)(vol * vol) * 0.0001f;   /* (0.27) its fader, squared (100: 1, exactly) */
         }
         for (uint32_t i = 0; i < 3; i++)
             sound[t].shape[i] = drum ? (float)locked(t, SEQ_LK_SHAPE0 + i, o ? o->shape[i] : drum_shape[d][i]) * 0.01f :
                                        0.0f;
+        sound[t].flt = GRAV_FLT_OFF;         /* (0.52) a synth track's filter (a step's sound's its own), CUTOFF as its
+                                              * steps lock it, the LFO on it; open (LP at the top, no envelope, no
+                                              * LFO, no key tracking): not run, the sound as before */
+        if (!drum) {
+            volatile const int32_t *tf = trk_flt[t];
+            const int32_t cut = locked(t, SEQ_LK_CUTOFF, o ? o->flt[PRESET_FLT_CUTOFF] : tf[PRESET_FLT_CUTOFF]);
+            const int32_t type = o ? o->flt[PRESET_FLT_TYPE] : tf[PRESET_FLT_TYPE];
+            const int32_t env = (o ? o->flt[PRESET_FLT_ENV] : tf[PRESET_FLT_ENV]) - 50;
+            const int32_t key = o ? o->flt[PRESET_FLT_KEY] : tf[PRESET_FLT_KEY];
+            const int32_t res = o ? o->flt[PRESET_FLT_RES] : tf[PRESET_FLT_RES];
+            const int lfo_on = lfo_dest == LFO_DEST_CUTOFF && lfo_depth > 0;
+            if (type != 0 || cut < 100 || env || key || lfo_on) {
+                sound[t].flt = (uint8_t)(GRAV_FLT_LP + clamp(type, 0, (int32_t)PRESET_FLT_TYPES - 1));
+                /* CUTOFF 0..100: 15..135 on the notes' scale (20 Hz .. 19.9 kHz), the LFO +-4 octaves at its depth;
+                 * ENV AMT +-50: +-8 octaves at the envelope's top; RESONANCE 0..100: Q 0.5 .. 32 */
+                sound[t].cutoff = 15.0f + (float)cut * 1.2f + (lfo_on ? lfo_value * 48.0f : 0.0f);
+                sound[t].flt_env = (float)env * 1.92f;
+                sound[t].flt_key = (float)key * 0.01f;
+                sound[t].damp = 2.0f * fm_exp2f(-(float)res * 0.06f);
+            }
+        }
+        flt_running[t] = sound[t].flt;
     }
 
     grav_engine_render_tracks(&grav_engine, lr, n, &synth, master_q12, sound, 0.0f, fx);
@@ -929,6 +1003,11 @@ static void settings_defaults(void)
     for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {   /* (0.37) */
         memcpy(set.trk_mod[t], MOD_DEFAULT, 3);
         memcpy(set.trk_env[t], ENV_DEFAULT, 3);
+        memcpy(set.trk_flt[t], FLT_DEFAULT, PRESET_FLT_N);   /* (0.52) */
+    }
+    for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {   /* (0.52) */
+        set.mix_flt[t] = MIX_FLT_OFF;
+        set.mix_res[t] = MIX_RES_DEFAULT;
     }
     set.voices = VOICES_DEFAULT;
     set.velocity_off = 0;
@@ -963,6 +1042,9 @@ static void settings_capture(void)
             set.trk_mod[t][i] = (uint8_t)trk_mod[t][i];
             set.trk_env[t][i] = (uint8_t)trk_env[t][i];
         }
+    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++)   /* (0.52) */
+        for (uint32_t i = 0; i < PRESET_FLT_N; i++)
+            set.trk_flt[t][i] = (uint8_t)trk_flt[t][i];
     memcpy(set.mod, set.trk_mod[0], 3);
     memcpy(set.env, set.trk_env[0], 3);
     for (int i = 0; i < FX_N; ++i)
@@ -977,7 +1059,8 @@ static int set_size_known(int n)
 {
     return n == SET_SIZE_012 || n == SET_SIZE_013 || n == SET_SIZE_016 || n == SET_SIZE_017 || n == SET_SIZE_018 ||
            n == SET_SIZE_021 || n == SET_SIZE_025 || n == SET_SIZE_026 || n == SET_SIZE_036 ||
-           n == SET_SIZE_037 || n == SET_SIZE_042 || n == SET_SIZE_043 || n == (int)sizeof(settings_t);
+           n == SET_SIZE_037 || n == SET_SIZE_042 || n == SET_SIZE_043 || n == SET_SIZE_051 ||
+           n == (int)sizeof(settings_t);
 }
 
 /* a record an older version saved (loaded: its size): what it lacks at its defaults */
@@ -1030,6 +1113,18 @@ static void settings_upgrade(settings_t *s, int loaded)
         s->show = SHOW_30;
     if (loaded <= SET_SIZE_043 || s->cpu > 1u)   /* (0.46) */
         s->cpu = 0;
+    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {   /* (0.52: before, no filter: each open) */
+        int bad = loaded <= SET_SIZE_051 || s->trk_flt[t][PRESET_FLT_TYPE] >= PRESET_FLT_TYPES;
+        for (uint32_t i = 0; i < PRESET_FLT_N; i++)
+            bad |= s->trk_flt[t][i] > 100u;
+        if (bad)
+            memcpy(s->trk_flt[t], FLT_DEFAULT, PRESET_FLT_N);
+    }
+    for (uint32_t t = 0; t < SYNTH_TRACKS; t++)   /* (0.52: before, no mixer's filter: off) */
+        if (loaded <= SET_SIZE_051 || s->mix_flt[t] > 100u || s->mix_res[t] > 100u) {
+            s->mix_flt[t] = MIX_FLT_OFF;
+            s->mix_res[t] = MIX_RES_DEFAULT;
+        }
     if (s->theme > NPALETTES)                /* (a byte reserved before 0.25.1) */
         s->theme = 0;
     if (s->sky != SKY_DAY)                   /* (a byte reserved before 0.29; 0.29..0.30.1 kept DAY, their default, as
@@ -1066,7 +1161,8 @@ static int settings_valid(const settings_t *s, int loaded)
     for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {
         voices += s->trk_voices[t];
         if (s->trk_engine[t] >= GRAV_ENGINE_COUNT || s->trk_voices[t] > 4u || !percent_ok(s->trk_osc[t], 3) ||
-            !percent_ok(s->trk_mod[t], 3) || !percent_ok(s->trk_env[t], 3))
+            !percent_ok(s->trk_mod[t], 2) || s->trk_mod[t][2] > 101u ||   /* (0.52: LFO DEST 101, CUTOFF) */
+            !percent_ok(s->trk_env[t], 3))
             return 0;
     }
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++)   /* (0.39) */
@@ -1074,7 +1170,8 @@ static int settings_valid(const settings_t *s, int loaded)
             return 0;
     if (s->midi_in > MIDI_IN_CHANNELS || s->midi_clock > CLOCK_BOTH)
         return 0;
-    return voices <= SYNTH_POLY_VOICES && percent_ok(s->osc, 3) && percent_ok(s->mod, 3) && percent_ok(s->env, 3) &&
+    return voices <= SYNTH_POLY_VOICES && percent_ok(s->osc, 3) && percent_ok(s->mod, 2) && s->mod[2] <= 101u &&
+           percent_ok(s->env, 3) &&
            percent_ok(s->fx, FX_N) && s->fx[FX_ECHO_TIME] < GRAV_ECHO_TIMES && s->voices <= SYNTH_POLY_VOICES &&
            s->velocity_off <= 1u && s->fx_quality < GRAV_FX_QUALITIES;
 }
@@ -1127,6 +1224,8 @@ void app_init(void)
             trk_mod[t][i] = set.trk_mod[t][i];
             trk_env[t][i] = set.trk_env[t][i];
         }
+        for (uint32_t i = 0; i < PRESET_FLT_N; i++)   /* (0.52) and its filter */
+            trk_flt[t][i] = set.trk_flt[t][i];
         lfo_init(&trk_lfo[t], 44100.0f);
     }
     for (int i = 0; i < FX_N; ++i)
@@ -1306,6 +1405,8 @@ static struct {
 static void text_cat(char *d, const char *s);
 static uint32_t sound_pages(void);
 static uint32_t pages_shown(void);
+static void sound_page_fit(uint32_t t);
+#define FLT_PAGES 2u                         /* (0.52) a synth track's FILTER and FLT MOD */
 static void draw_track_line(int32_t y);
 static void int_text(int32_t v, char *b);
 
@@ -1342,8 +1443,9 @@ static uint32_t sound_page_shown(void)
     const uint32_t p = ui.sound_page[track_sel];
     if (!sound_shown())
         return p;
-    const uint32_t n = pages_shown();
-    return p == 0u ? 0u : active_page == PAGE_OUTPUT ? n - 1u : p + 1u < n ? p : n;
+    const uint32_t n = pages_shown(), own = n - (SYNTH_IS_DRUM(track_sel) ? 1u : 1u + FLT_PAGES);
+    return p == 0u ? 0u : active_page == PAGE_OUTPUT ? n - 1u : active_page == PAGE_FILTER ? n - 3u :
+           active_page == PAGE_FLT_MOD ? n - 2u : p < own ? p : n;   /* (0.52: its FILTER, FLT MOD by theirs) */
 }
 
 static const char *preset_label(uint32_t t)  /* a track's sound's name (0.27: whole, and * once it is changed) */
@@ -1372,6 +1474,14 @@ static void track_mod_set(uint32_t t, const uint8_t *lfo, const uint8_t *env)   
     }
 }
 
+static void track_flt_set(uint32_t t, const uint8_t *flt)   /* (0.52) a synth track's filter */
+{
+    if (SYNTH_IS_DRUM(t))
+        return;
+    for (uint32_t i = 0; i < PRESET_FLT_N; i++)
+        trk_flt[t][i] = flt[i];
+}
+
 static void track_sound_set(uint32_t t, uint32_t engine, const grav_controls_t *controls, const uint8_t *osc,
                             uint8_t tune, const uint8_t *shape)
 {
@@ -1385,8 +1495,7 @@ static void track_sound_set(uint32_t t, uint32_t engine, const grav_controls_t *
         for (uint32_t i = 0; i < 3; i++) drum_shape[d][i] = shape[i];
     }
     plat_unlock(f);
-    if (ui.sound_page[t] >= sound_pages())   /* (another engine: fewer pages, perhaps) */
-        ui.sound_page[t] = 0;
+    sound_page_fit(t);                       /* (another engine: other pages, perhaps; 0.52: the same kind of page) */
 }
 
 /* (0.27) a preset on a track: its engine (if another), its knobs; the sequencer, the mixer and the other tracks as
@@ -1399,6 +1508,8 @@ static void preset_apply(uint32_t t, uint32_t engine, int id)
     track_sound_set(t, engine, &p.controls, p.osc, p.tune, p.drum ? p.shape : 0);
     if (!p.drum && p.mod_set == PRESET_MOD)   /* (0.37) its LFO and envelope (one saved before: the track's stay) */
         track_mod_set(t, p.lfo, p.env);
+    if (!p.drum)                             /* (0.52) its filter (one saved before: open, as it was made) */
+        track_flt_set(t, preset_filter(&p));
     preset_id[t] = (int8_t)id;
     ui.preset_edited &= (uint8_t)~(1u << t);
     set_dirty = 1;
@@ -1420,6 +1531,7 @@ static struct {
     int16_t sel;
     uint32_t until;
     uint8_t engine, edited, osc[3], tune, shape[3], lfo[3], env[3];   /* the sound as it opened (OCT-) */
+    uint8_t flt[PRESET_FLT_N];               /* (0.52) */
     int8_t id;
     grav_controls_t controls;
     uint8_t step;                            /* (0.51) a step held: its sound chosen (SEQ_LK_SOUND), not the track's */
@@ -1466,6 +1578,8 @@ static void pb_open(void)
         pb.lfo[i] = (uint8_t)trk_mod[t][i];
         pb.env[i] = (uint8_t)trk_env[t][i];
     }
+    for (uint32_t i = 0; i < PRESET_FLT_N && !drum; i++)   /* (0.52) */
+        pb.flt[i] = (uint8_t)trk_flt[t][i];
     if (drum) {
         pb.tune = drum_tune[t - SYNTH_S_TRACKS];
         for (uint32_t i = 0; i < 3; i++) pb.shape[i] = drum_shape[t - SYNTH_S_TRACKS][i];
@@ -1588,6 +1702,7 @@ static void pb_cancel(void)                  /* OCT-: the sound as it was when t
     }
     track_sound_set(t, pb.engine, &pb.controls, pb.osc, pb.tune, pb.shape);
     track_mod_set(t, pb.lfo, pb.env);
+    track_flt_set(t, pb.flt);
     preset_id[t] = pb.id;
     ui.preset_edited = (uint8_t)((ui.preset_edited & ~(1u << t)) | (uint32_t)pb.edited << t);
     pb_close();
@@ -1701,6 +1816,7 @@ static void step_sounds_update(void)
         memcpy(ss.shape, p.shape, 3);
         memcpy(ss.lfo, p.lfo, 3);
         memcpy(ss.env, p.env, 3);
+        memcpy(ss.flt, preset_filter(&p), PRESET_FLT_N);
         ss.controls = p.controls;
         f = plat_lock();
         step_sound[i] = ss;
@@ -2276,23 +2392,45 @@ static void midi_turn(uint32_t index, int32_t e)
     }
 }
 
+/* the selected track's sound pages: OSC (a drum's DRUM), the engine's own (a drum's SHAPE), (0.52) a synth's FILTER
+ * and FLT MOD (FLT_PAGES), OUTPUT */
 static uint32_t sound_pages(void)
 {
-    return SYNTH_IS_DRUM(track_sel) ? 3u : 2u + grav_control_pages(*track_engine(track_sel));
+    return SYNTH_IS_DRUM(track_sel) ? 3u : 2u + FLT_PAGES + grav_control_pages(*track_engine(track_sel));
 }
 
 static uint32_t pages_shown(void)            /* (0.51) the sound shown's pages, its tabs (a step's held: its) */
 {
-    return SYNTH_IS_DRUM(track_sel) ? 3u : 2u + grav_control_pages(engine_shown());
+    return SYNTH_IS_DRUM(track_sel) ? 3u : 2u + FLT_PAGES + grav_control_pages(engine_shown());
+}
+
+static uint32_t sound_page_kind(uint32_t p, uint32_t n)   /* sound page p of n: its PAGE_* */
+{
+    return p == 0 ? PAGE_OSC : p + 1u >= n ? PAGE_OUTPUT : SYNTH_IS_DRUM(track_sel) ? PAGE_SHAPE :
+           p + 3u == n ? PAGE_FILTER : p + 2u == n ? PAGE_FLT_MOD : PAGE_SOUND;
 }
 
 static void sound_activate(uint32_t page)
 {
     ui.sound_page[track_sel] = (uint8_t)(page % sound_pages());
-    const uint32_t p = ui.sound_page[track_sel];
-    active_page = home_page = p == 0 ? PAGE_OSC : p + 1u == sound_pages() ? PAGE_OUTPUT :
-                              SYNTH_IS_DRUM(track_sel) ? PAGE_SHAPE : PAGE_SOUND;
+    active_page = home_page = (uint8_t)sound_page_kind(ui.sound_page[track_sel], sound_pages());
     ui.redraw = 1;
+}
+
+/* (0.52) the track's sound page again where it was (its kind) once its engine changed: OSC, FILTER, FLT MOD and
+ * OUTPUT by their places, an engine's own page by its number if the engine has it (else OSC) */
+static void sound_page_fit(uint32_t t)
+{
+    if (t != track_sel || !IS_SOUND_PAGE(active_page)) {
+        if (ui.sound_page[t] >= (SYNTH_IS_DRUM(t) ? 3u : 2u + FLT_PAGES + grav_control_pages(*track_engine(t))))
+            ui.sound_page[t] = 0;
+        return;
+    }
+    const uint32_t n = sound_pages(), p = ui.sound_page[t];
+    const uint32_t q = active_page == PAGE_OSC ? 0u : active_page == PAGE_OUTPUT ? n - 1u :
+                       active_page == PAGE_FILTER ? n - 3u : active_page == PAGE_FLT_MOD ? n - 2u :
+                       sound_page_kind(p, n) == active_page ? p : 0u;
+    sound_activate(q);
 }
 
 /* a page's knob: K1..K3 (index 0..2) on OSC, MOD, ENV, the FX pages and a drum's SHAPE (not GLO's, nor MIX's
@@ -2310,6 +2448,9 @@ static volatile int32_t *param_of(uint32_t page, uint32_t index)
         return SYNTH_IS_DRUM(track_sel) ? &no_param : &trk_mod[track_sel][index % 3u];
     if (page == PAGE_ENV)
         return SYNTH_IS_DRUM(track_sel) ? &no_param : &trk_env[track_sel][index % 3u];
+    if (page == PAGE_FILTER || page == PAGE_FLT_MOD)   /* (0.52) a synth track's filter */
+        return SYNTH_IS_DRUM(track_sel) || (page == PAGE_FLT_MOD && index >= 2u) ? &no_param :
+               &trk_flt[track_sel][(page == PAGE_FILTER ? 0u : 3u) + index % 3u];
     static const uint8_t FX_SLOT[3][3] = {{FX_HALL, FX_HALL_TIME, FX_TONE}, {FX_N, FX_DIFFUSE, FX_MOD},
                                           {FX_ECHO, FX_ECHO_TIME, FX_FEEDBACK}};
     const uint32_t slot = FX_SLOT[(page - PAGE_FX_HALL) % 3u][index % 3u];
@@ -2335,7 +2476,10 @@ static int32_t param_value(uint32_t page, uint32_t index)
         return index == 0 ? c->tune : index == 1 ? c->level : c->aux;
     }
     if (!IS_SOUND_PAGE(page) && page != PAGE_MOD && page != PAGE_ENV && !IS_FX_PAGE(page)) return -1;
+    if (page == PAGE_FLT_MOD && index >= 2u) return -1;   /* (0.52: its K3 none) */
     const step_sound_t *o = sound_shown();   /* (0.51) a step's held: its sound's */
+    if (o && (page == PAGE_FILTER || page == PAGE_FLT_MOD))   /* (0.52) */
+        return o->flt[(page == PAGE_FILTER ? 0u : 3u) + index % 3u];
     if (o && page == PAGE_OSC)
         return SYNTH_IS_DRUM(track_sel) ? (index == 0u ? o->tune : o->osc[2u - index % 3u]) : o->osc[index % 3u];
     if (o && page == PAGE_SHAPE)
@@ -2354,7 +2498,8 @@ static int param_centred(uint32_t page, uint32_t index)
                (i.kind == GC_SIGNED || i.kind == GC_FM_SIGNED);
     }
     return (page == PAGE_OUTPUT && index == 0u && !SYNTH_IS_DRUM(track_sel)) ||
-           (page == PAGE_OSC && index == 0u && SYNTH_IS_DRUM(track_sel));
+           (page == PAGE_OSC && index == 0u && SYNTH_IS_DRUM(track_sel)) ||
+           (page == PAGE_FLT_MOD && index == 0u);   /* (0.52: ENV AMT, either way) */
 }
 
 /* a knob's name: a drum track's DRUM and SHAPE pages by its drum (dsp/grav_drums.h) */
@@ -2397,6 +2542,8 @@ static void sound_tab_name(uint32_t i, char *title)
         text_cat(title, "OUTPUT");
     else if (SYNTH_IS_DRUM(track_sel))
         text_cat(title, "SHAPE");
+    else if (i + 3u >= n)                    /* (0.52) */
+        text_cat(title, i + 3u == n ? "FILTER" : "FLT MOD");
     else {
         if (grav_controls_fm(e) && i >= 8u) {
             char op[8];
@@ -2411,7 +2558,7 @@ static void sound_tab_name(uint32_t i, char *title)
 static const uint8_t TABS_GLO[] = {PAGE_GLO, PAGE_MIDI, PAGE_USB, PAGE_SCREEN, PAGE_DEBUG};
 static const uint8_t TABS_FX[] = {PAGE_FX_HALL, PAGE_FX_TAPE, PAGE_FX_ECHO};
 static const uint8_t TABS_ARP[] = {PAGE_ARP, PAGE_ARP_2};
-static const uint8_t TABS_SEL[] = {PAGE_MIXER, PAGE_PAN};
+static const uint8_t TABS_SEL[] = {PAGE_MIXER, PAGE_PAN, PAGE_MIX_FLT};
 static const uint8_t TABS_HOME[] = {PAGE_HOME, PAGE_TEMPO};
 static const uint8_t TABS_MOD[] = {PAGE_MOD};
 static const uint8_t TABS_ENV[] = {PAGE_ENV};
@@ -2494,8 +2641,41 @@ static void page_said(void)
 }
 
 /* a knob's value as the screen and a screen reader give it: PITCH in semitones (Beads' law), the rest as it is */
+static void hz_text(float hz, char *t)       /* (0.52) a frequency: 20 .. 990, then 1.0K .. 19.9K */
+{
+    t[0] = 0;
+    if (hz < 995.0f) {
+        int_text((int32_t)(hz + 0.5f), t);
+        return;
+    }
+    const int32_t d = (int32_t)(hz * 0.01f + 0.5f);   /* (tenths of a kHz) */
+    char n[8];
+    int_text(d / 10, t);
+    text_cat(t, ".");
+    int_text(d % 10, n);
+    text_cat(t, n);
+    text_cat(t, "K");
+}
+
 static void param_text(uint32_t page, uint32_t index, int32_t value, char *t)
 {
+    if (page == PAGE_FILTER && index == 0u) {   /* (0.52) CUTOFF in Hz (as it sounds at C4, no envelope, no LFO) */
+        t[0] = 0;
+        hz_text(8.1757989f * fm_exp2f((15.0f + (float)value * 1.2f) * (1.0f / 12.0f)), t);
+        return;
+    }
+    if (page == PAGE_FILTER && index == 2u) {   /* TYPE */
+        t[0] = 0;
+        text_cat(t, FLT_TYPE_NAME[clamp(value, 0, (int32_t)PRESET_FLT_TYPES - 1)]);
+        return;
+    }
+    if (page == PAGE_FLT_MOD && index == 0u) {   /* ENV AMT: -50 .. +50 */
+        t[0] = value < 50 ? '-' : '+';
+        int_text(value < 50 ? 50 - value : value - 50, t + 1);
+        if (value == 50)
+            int_text(0, t);
+        return;
+    }
     if (page == PAGE_SOUND) {
         grav_control_info_t i;
         t[0] = 0;
@@ -2829,7 +3009,7 @@ static void lock_turn(uint32_t p, uint32_t index, int32_t e)
     }
     a[0] = 0;
     text_cat(a, "LOCK ");
-    if (active_page == PAGE_OSC || active_page == PAGE_SHAPE) {
+    if (active_page == PAGE_OSC || active_page == PAGE_SHAPE || active_page == PAGE_FILTER) {   /* (0.52: CUTOFF in Hz) */
         text_cat(a, param_name(active_page, index));
         param_text(active_page, index, v, b);
     } else {                                 /* (the mixer's VOL, SEND) */
@@ -3270,9 +3450,13 @@ static void track_select(uint32_t t)
         ui.lock_held = 0;                    /* (0.35) */
         lock_hear();
         if (IS_SOUND_PAGE(previous_page)) {
-            uint32_t page = previous_page == PAGE_OUTPUT ? sound_pages() - 1u :
+            const uint32_t n = sound_pages(), own = n - (SYNTH_IS_DRUM(t) ? 1u : 1u + FLT_PAGES);   /* (past the
+                                                                     * engine's own pages) */
+            uint32_t page = previous_page == PAGE_OUTPUT ? n - 1u :
+                            previous_page == PAGE_FILTER || previous_page == PAGE_FLT_MOD ?   /* (0.52; a drum: OSC) */
+                                (SYNTH_IS_DRUM(t) ? 0u : n - (previous_page == PAGE_FILTER ? 3u : 2u)) :
                             previous_page == PAGE_OSC || (!SYNTH_IS_DRUM(t) && previous_page == PAGE_SHAPE) ? 0u :
-                            previous_sound < sound_pages() - 1u ? previous_sound : sound_pages() - 2u;
+                            previous_sound < own ? previous_sound : own - 1u;
             sound_activate(page);
         }
     }
@@ -3501,6 +3685,52 @@ static void pan_turn(uint32_t index, int32_t e)
     a[0] = 0;
     text_cat(a, "PAN ");
     text_cat(a, TRACK_NAME[track_sel]);
+    app_say(a, t);
+}
+
+/* (0.52) the mixer's FILTER as text: OFF, or its cutoff (LP, HP: lp set) in Hz */
+static void mix_flt_text(uint32_t v, char *t, int type)
+{
+    t[0] = 0;
+    if (v == MIX_FLT_OFF) {
+        text_cat(t, "OFF");
+        return;
+    }
+    char hz[8];
+    if (type)
+        text_cat(t, v < MIX_FLT_OFF ? "LP " : "HP ");
+    hz_text(8.1757989f * fm_exp2f(mix_cutoff(v) * (1.0f / 12.0f)), hz);
+    text_cat(t, hz);
+}
+
+/* (0.52) SEL a third time, FILTER: K1 the selected track's filter (centre off; left LP, its cutoff down; right HP, up),
+ * K2 its RESONANCE. As on its bus: after its envelope and fader, before PAN and the effect */
+static void mix_flt_turn(uint32_t index, int32_t e)
+{
+    char a[20], t[12];
+    if (index > 1u)
+        return;
+    static uint32_t off_at;                  /* (FILTER came to OFF turning: it rests there while it keeps turning) */
+    const uint32_t now = plat_ms() | 1u;
+    uint8_t *v = index ? &set.mix_res[track_sel] : &set.mix_flt[track_sel];
+    const int32_t was = *v;
+    if (!index && was == (int32_t)MIX_FLT_OFF && off_at && now - off_at < MIX_FLT_REST) {
+        off_at = now;                        /* (a moment's rest at the centre, from LP on to HP and back) */
+        return;
+    }
+    *v = (uint8_t)clamp(was + e, 0, 100);
+    if (!index && was != (int32_t)MIX_FLT_OFF && (was < (int32_t)MIX_FLT_OFF) != (*v < MIX_FLT_OFF))
+        *v = MIX_FLT_OFF;                    /* (from LP to HP: through OFF) */
+    if (!index)
+        off_at = *v == MIX_FLT_OFF && was != (int32_t)MIX_FLT_OFF ? now : 0u;
+    set_dirty = 1;
+    a[0] = 0;
+    text_cat(a, index ? "RESONANCE " : "FILTER ");
+    text_cat(a, TRACK_NAME[track_sel]);
+    if (index)
+        int_text(*v, t);
+    else
+        mix_flt_text(*v, t, 1);
     app_say(a, t);
 }
 
@@ -4177,7 +4407,9 @@ static void sel_follow(uint32_t btn)
         ui.sel_down = 0;
         if (active_page == PAGE_MIXER)
             active_page = PAGE_PAN;
-        else if (active_page == PAGE_PAN) {
+        else if (active_page == PAGE_PAN)    /* (0.52) */
+            active_page = PAGE_MIX_FLT;
+        else if (active_page == PAGE_MIX_FLT) {
             if (IS_SOUND_PAGE(ui.mixer_from))   /* (0.48) the track's own sound page: it may be another track now */
                 sound_activate(ui.sound_page[track_sel]);
             else
@@ -4317,7 +4549,7 @@ static void select_turn(int32_t e)
     }
 }
 
-/* LFO's K3: where the LFO goes (TIMBRE, MORPH, PITCH), a third of the knob each */
+/* LFO's K3: where the LFO goes (TIMBRE, MORPH, PITCH; 0.52: CUTOFF, the filter's) */
 static void lfo_dest_turn(int32_t e)
 {
     if (SYNTH_IS_DRUM(track_sel)) {          /* (0.37) */
@@ -4325,8 +4557,8 @@ static void lfo_dest_turn(int32_t e)
         return;
     }
     volatile int32_t *dest = &trk_mod[track_sel][2];
-    const uint32_t destination = (uint32_t)clamp((int32_t)lfo_destination(*dest) + e, 0, 2);
-    const int32_t value = (int32_t)destination * 34;
+    const uint32_t destination = (uint32_t)clamp((int32_t)lfo_destination(*dest) + e, 0, (int32_t)LFO_DEST_CUTOFF);
+    const int32_t value = destination == LFO_DEST_CUTOFF ? 101 : (int32_t)destination * 34;
     if (value != *dest) {
         *dest = value;
         set_dirty = 1;
@@ -4354,12 +4586,17 @@ static void page_knob_turn(uint32_t index, int32_t e)
     volatile int32_t *value = param_of(active_page, index);
     const int32_t previous = *value;
     char t[12];
+    if (value == &no_param)                  /* (0.52: FLT MOD's K3) */
+        return;
     *value = active_page == PAGE_FX_ECHO && index == 1u ? clamp(previous + e, 0, GRAV_ECHO_TIMES - 1)   /* (0.32) */
+           : active_page == PAGE_FILTER && index == 2u ? clamp(previous + e, 0, (int32_t)PRESET_FLT_TYPES - 1)   /* (0.52)
+                                                                                                     * TYPE */
                                                         : clamp_percent(previous + e);
     if (*value != previous) {
         set_dirty = 1;
         if (active_page == PAGE_OSC || active_page == PAGE_SHAPE || active_page == PAGE_MOD ||
-            active_page == PAGE_ENV)         /* (0.37: the LFO and the envelope the sound's too) */
+            active_page == PAGE_ENV || active_page == PAGE_FILTER || active_page == PAGE_FLT_MOD)
+                                             /* (0.37: the LFO and the envelope the sound's too; 0.52: the filter) */
             ui.preset_edited |= (uint8_t)(1u << track_sel);
         if (active_page == PAGE_OSC && index == 2 && grav_controls_fm(*track_engine(track_sel)))
             controls_auto(track_sel);
@@ -4474,6 +4711,8 @@ static void encoder_turn(uint32_t k, int32_t e)
         mixer_turn(index, e);
     else if (knob && active_page == PAGE_PAN)
         pan_turn(index, e);
+    else if (knob && active_page == PAGE_MIX_FLT)
+        mix_flt_turn(index, e);
     else if (knob && active_page == PAGE_SCREEN) {
         if (index == 0u)                     /* (K3: SHOW, 0.44) */
             theme_turn(e);
@@ -4612,7 +4851,8 @@ static int32_t param_frac(uint32_t i)   /* a page's knob's value, 0..25600 */
     if (active_page == PAGE_SOUND) {
         grav_control_info_t info;
         if (grav_control_info(engine_shown(), sound_page_shown() - 1u, i, &info)) max = info.max;
-    } else if (active_page == PAGE_MOD && i == 2) { v = (int32_t)lfo_destination(*param_of(PAGE_MOD, 2)); max = 2; }
+    } else if (active_page == PAGE_MOD && i == 2) { v = (int32_t)lfo_destination(param_value(PAGE_MOD, 2)); max = 3; }
+    else if (active_page == PAGE_FILTER && i == 2) max = PRESET_FLT_TYPES - 1;   /* (0.52) TYPE */
     else if (active_page == PAGE_FX_TAPE && i == 0) { v = fx_quality; max = GRAV_FX_QUALITIES - 1; }
     else if (active_page == PAGE_FX_ECHO && i == 1) max = GRAV_ECHO_TIMES - 1;
     else if (active_page == PAGE_OUTPUT && SYNTH_IS_DRUM(track_sel) && i == 2) max = 1;
@@ -4637,6 +4877,10 @@ static const char *dial_hint(uint32_t i)
     }
     if ((active_page == PAGE_OUTPUT && !SYNTH_IS_DRUM(track_sel) && i == 0) ||
         (active_page == PAGE_OSC && SYNTH_IS_DRUM(track_sel) && i == 0)) return "st";
+    if (active_page == PAGE_FILTER)          /* (0.52) CUTOFF in Hz; RESONANCE, TYPE as they are */
+        return i == 0 ? "Hz" : "";
+    if (active_page == PAGE_FLT_MOD)
+        return i == 1 ? "%" : "";
     if ((active_page == PAGE_OUTPUT && SYNTH_IS_DRUM(track_sel) && i == 2) ||
         (active_page == PAGE_MOD && i == 2) || (active_page == PAGE_FX_TAPE && i == 0) ||
         (active_page == PAGE_FX_ECHO && i == 1)) return "";
@@ -4757,6 +5001,21 @@ static void knob_own(uint32_t i, knob_t *k)
         if (i)
             text_cat(k->value, "%");
         k->frac = v * 256;
+        return;
+    }
+    if (active_page == PAGE_MIX_FLT) {       /* (0.52) the selected track's FILTER, RESONANCE; K3 none */
+        k->name = PARAM_NAME[PAGE_MIX_FLT][i];
+        if (i > 1u) {
+            k->frac = KNOB_NONE;
+            return;
+        }
+        const uint32_t v = i ? set.mix_res[track_sel] : set.mix_flt[track_sel];
+        if (i)
+            int_text((int32_t)v, k->value);
+        else
+            mix_flt_text(v, k->value, 1);
+        k->frac = (int32_t)v * 256;
+        k->centred = !i;
         return;
     }
     if (active_page == PAGE_PAN) {           /* (0.43) the selected track's PAN; K2, K3 none */
@@ -6388,6 +6647,63 @@ static void draw_pan_body(int32_t dy)
     }
 }
 
+/* (0.52) SEL a third time, FILTER: each track's dial (the centre off; left LP, right HP), its cutoff, and its curve
+ * (20 Hz .. 20 kHz across, +12 .. -24 dB down; lit as the track sounds); M and S as on the mixer */
+static void draw_mix_flt_body(int32_t dy)
+{
+    char t[12];
+    const int32_t H = 26, W = 24;
+    for (uint32_t tr = 0; tr < SYNTH_TRACKS; tr++) {
+        const int32_t x = 8 + (int32_t)tr * 28, cx = x + 12, cy = 55 + dy, sel = tr == track_sel;
+        const int muted = seq.mute >> tr & 1u, mute = set.mute >> tr & 1u, solo = ui.solo >> tr & 1u;
+        const uint32_t f = set.mix_flt[tr];
+        const int8_t *d = DIAL_POINT[f * 48 / 100];
+        const uint16_t c = muted ? C_DIM : sel ? C_HI : C_WHITE;
+        if (sel)
+            cv_rect(x, 22 + dy, 26, 15, C_HI);
+        cv_text(x + 13 - text_w(&FONT_XS, TRACK_NAME[tr]) / 2, 22 + dy, &FONT_XS, TRACK_NAME[tr],
+                sel ? C_BLACK : muted ? C_DIM : C_WHITE);
+        dial_ring(cx, cy, 10, sel ? C_GRAY : C_DIM);
+        cv_rect(cx, cy - 13, 1, 2, C_GRAY);  /* the centre: off */
+        cv_line(cx, cy, cx + d[0] * 9 / 127, cy + d[1] * 9 / 127, c);
+        cv_line(cx + 1, cy, cx + 1 + d[0] * 9 / 127, cy + d[1] * 9 / 127, c);
+        mix_flt_text(f, t, 0);
+        cv_text(x + 13 - text_w(&FONT_XS, t) / 2, 70 + dy, &FONT_XS, t, muted ? C_DIM : f == MIX_FLT_OFF ? C_GRAY : c);
+        {                                    /* its curve: |H| of the filter (r: f / cutoff, dd: the damping) */
+            const int32_t top = 88 + dy, bx = x + 1;
+            const float fc = mix_cutoff(f), dd = 2.0f * fm_exp2f(-(float)set.mix_res[tr] * 0.04f);
+            const uint16_t bg = RGB(18, 18, 23);
+            const uint16_t fill = muted ? RGB(40, 40, 48) : mix565(bg, C_AMB, 80 + (int32_t)ui.meter[tr] * 160 / 256);
+            cv_rect(bx, top, W, H, bg);
+            if (f == MIX_FLT_OFF)            /* (off: the sound as it is, a flat line) */
+                cv_rect(bx, top + H / 3, W, 1, C_DIM);
+            else
+                for (int32_t i = 0; i < W; i++) {
+                    const float r = fm_exp2f((15.0f + (float)i * (120.0f / (float)(W - 1)) - fc) * (1.0f / 12.0f));
+                    const float r2 = r * r, den = (1.0f - r2) * (1.0f - r2) + dd * dd * r2;
+                    const float db = 3.0103f * fm_log2f((f < MIX_FLT_OFF ? 1.0f : r2 * r2) / fm_maxf(den, 1e-12f));
+                    const int32_t y = clamp((int32_t)((12.0f - db) * (float)H / 36.0f), 0, H);   /* (+12 .. -24 dB) */
+                    if (y < H) {
+                        cv_rect(bx + i, top + y, 1, H - y, fill);
+                        cv_rect(bx + i, top + y, 1, 1, c);
+                    }
+                }
+        }
+        for (uint32_t b = 0; b < 2u; b++) {  /* M, S: as on the mixer */
+            const int on = b ? solo : mute;
+            const int32_t bx = x + 1 + (int32_t)b * 12;
+            const char *l = b ? "S" : "M";
+            if (on)
+                cv_rect(bx, 120 + dy, 11, 14, b ? C_HI : C_RED);
+            else {
+                cv_rect(bx, 120 + dy, 11, 14, C_LINE);
+                cv_rect(bx + 1, 121 + dy, 9, 12, C_BLACK);
+            }
+            cv_text(bx + 6 - text_w(&FONT_T, l) / 2, 121 + dy, &FONT_T, l, on ? C_BLACK : C_DIM);
+        }
+    }
+}
+
 static uint32_t meter_of(float peak)         /* a track's loudest sample (0..~1) as a meter's height, 0..256 */
 {
     return peak > 0.0f ? (uint32_t)(peak / (peak + 0.15f) * 256.0f) : 0u;
@@ -6599,6 +6915,8 @@ static void draw_seq_grid(void)
         cv_begin(240, 144u - STRIP_Y, C_BLACK);
         if (active_page == PAGE_PAN)
             draw_pan_body(-STRIP_Y);
+        else if (active_page == PAGE_MIX_FLT)
+            draw_mix_flt_body(-STRIP_Y);
         else
             draw_mixer_body(-STRIP_Y);
         cv_blit(0, 36 + STRIP_Y);
@@ -6992,7 +7310,9 @@ static void draw_mixer_band(void)
 {
     char t[48];
     const int32_t y = 43;
-    draw_chips(CHIP_Y, active_page == PAGE_PAN ? 1u : 7u, 0);   /* (PAN, 0.43: K1 alone) */
+    draw_chips(CHIP_Y, active_page == PAGE_PAN ? 1u : active_page == PAGE_MIX_FLT ? 3u : 7u, 0);   /* (PAN, 0.43: K1
+                                                                                                 * alone; FILTER K1,
+                                                                                                 * K2) */
     if (band_message(t, 160))
         cv_text(8, y + 2, &FONT_T, t, preset_import_failed ? C_HI : C_GRAY);
     else if (ui.lock_mode)                   /* (0.35) LOCK: the steps for the keys */
@@ -7150,6 +7470,8 @@ static void draw_page(void)
         draw_mixer_body(0);
     else if (active_page == PAGE_PAN)
         draw_pan_body(0);
+    else if (active_page == PAGE_MIX_FLT)
+        draw_mix_flt_body(0);
     else if (IS_FX_PAGE(active_page))        /* (0.33) the lake; its knobs small, in the bottom band */
         draw_fx_page();
     else if (IS_ARP_PAGE(active_page))       /* (0.34) the arp's ladder; its knobs small, in the bottom band */
@@ -7617,6 +7939,11 @@ int app_host_cmd(const char *cmd, const char *a, const char *b, const char *c, c
                                             !strcmp(cmd, "save016") ? SET_SIZE_016 : !strcmp(cmd, "save018") ? SET_SIZE_018 : SET_SIZE_021);
         return 1;
     }
+    if (!strcmp(cmd, "save051")) {           /* (0.52) the settings as 0.44..0.51 saved them: no filters */
+        settings_capture();
+        plat_store_save(OBJ_SETTINGS, &set, SET_SIZE_051);
+        return 1;
+    }
     if (!strcmp(cmd, "save043")) {           /* (0.44) the settings as 0.43 saved them: no SHOW */
         settings_capture();
         plat_store_save(OBJ_SETTINGS, &set, SET_SIZE_043);
@@ -7836,6 +8163,16 @@ int app_expect(const char *what, int *got)
         for (uint32_t i = 0; i < STEP_SOUNDS; i++) *got += step_sound[i].used;
     } else if (!strcmp(what, "pb_step"))     /* the browser open for a step's sound */
         *got = pb.open && pb.step;
+    else if (!strncmp(what, "flt.", 4))      /* (0.52) the selected synth track's filter's knob N (PRESET_FLT_*) */
+        *got = SYNTH_IS_DRUM(track_sel) ? -1 : (int)trk_flt[track_sel][(uint32_t)atoi(what + 4) % PRESET_FLT_N];
+    else if (!strcmp(what, "mix_flt"))       /* (0.52) the mixer's FILTER on the selected track, its RESONANCE */
+        *got = set.mix_flt[track_sel];
+    else if (!strcmp(what, "mix_res"))
+        *got = set.mix_res[track_sel];
+    else if (!strcmp(what, "flt_running"))   /* as the render last ran it: 0 open (not run), 1 LP, 2 BP, 3 HP */
+        *got = flt_running[track_sel];
+    else if (!strcmp(what, "peak"))          /* the selected track's loudest sample in the last block, x 1000 */
+        *got = (int)(grav_track_peak[track_sel] * 1000.0f);
     else if (!strcmp(what, "engine_shown"))  /* the sound the pages show: a step's held, its engine */
         *got = (int)engine_shown();
     else if (!strncmp(what, "shown.", 6))    /* the page's knob N (from 0) as shown, -1 none */

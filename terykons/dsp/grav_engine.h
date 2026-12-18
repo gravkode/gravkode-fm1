@@ -44,7 +44,19 @@ typedef struct {
     float pan;                           /* (0.43) its place in the stereo, -1 left .. 0 centre .. 1 right: its dry
                                           * sound's (the effect's send stays mono). Every track at 0: as before,
                                           * sample for sample */
+    /* (0.52) a synth track's filter: after its engine, before its envelope, each voice its own (a state-variable
+     * filter, 12 dB an octave). flt GRAV_FLT_OFF: not run (as before, sample for sample); cutoff in semitones on the
+     * MIDI notes' scale (69: 440 Hz), flt_env the envelope's share at its top (semitones, either way), flt_key the
+     * note's (0..1, from C4), damp its damping (2: none .. small: ringing) */
+    uint8_t flt;
+    float cutoff, flt_env, flt_key, damp;
+    /* (0.52) the mixer's filter on the track, any track: after its envelope and its fader, as on the track's own bus
+     * (each voice its own: the same, the filter linear). mix_flt GRAV_FLT_LP or _HP, OFF: not run; mix_cut its cutoff
+     * (semitones, as cutoff), mix_damp its damping (as damp) */
+    uint8_t mix_flt;
+    float mix_cut, mix_damp;
 } grav_sound_t;
+enum { GRAV_FLT_OFF, GRAV_FLT_LP, GRAV_FLT_BP, GRAV_FLT_HP };
 
 void grav_engine_init(grav_engine_t *e);
 /* n stereo frames, 24-bit: the synth's voices (their notes, velocities, strikes and envelopes), each on its track's

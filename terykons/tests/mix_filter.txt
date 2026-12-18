@@ -1,0 +1,124 @@
+# (0.52) The mixer's FILTER: SEL a third time (MIXER, PAN, FILTER, back). Each of the eight tracks its filter, as on
+# its own bus (after its envelope and fader, before PAN and the effect): K1 from the centre (OFF: not run, the sound
+# as before), left LP (its cutoff down), right HP (up); turned through the centre it rests there a moment; K2 its
+# RESONANCE. The drums' only filter. The keys mute and solo here as on the mixer; saved with the settings (saved
+# before 0.52: each off).
+#   tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/mix_filter.txt terykons/build/host
+wait 600
+listen
+tap SEL
+wait 30
+tap SEL
+wait 30
+tap SEL
+wait 30
+said PAGE FILTER, 3 OF 3
+expect page 22
+expect tabs 3
+expect tab 2
+expect led.SEL 2
+expect mix_flt 50
+expect mix_res 30
+# off: not run (S1's notes over MIDI: the keys mute and solo here)
+midi 90 3C 64
+wait 400
+expect peak >120
+midi 80 3C 00
+wait 600
+# left: LP, its cutoff down
+turn K1 -30 2
+wait 30
+said FILTER S1 LP 523
+expect mix_flt 20
+midi 90 3C 64
+wait 400
+expect peak <100
+shot mix-filter-lp.png
+midi 80 3C 00
+wait 600
+# turned on through the centre: it rests at OFF while it is turned on; a moment later, on to HP
+turn K1 60 20
+wait 30
+said FILTER S1 OFF
+expect mix_flt 50
+wait 400
+turn K1 30 2
+wait 30
+said FILTER S1 HP 740
+expect mix_flt 80
+# RESONANCE: a peak at the cutoff
+turn K2 50 2
+wait 30
+said RESONANCE S1 80
+expect mix_res 80
+midi 90 3C 64
+wait 400
+expect peak >200
+shot mix-filter-hp.png
+midi 80 3C 00
+wait 600
+# a drum track's (D1 on MIDI channel 5): off, then LP
+turn SELECT 4
+wait 1600
+expect track 4
+expect page 22
+expect mix_flt 50
+midi 94 3C 64
+wait 30
+expect peak >100
+midi 84 3C 00
+wait 600
+turn K1 -45 2
+wait 30
+expect mix_flt 5
+midi 94 3C 64
+wait 30
+expect peak <40
+midi 84 3C 00
+wait 600
+# the keys: mute and solo, as on the mixer
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+said S1 MUTE
+expect mute 257
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+expect mute 0
+# saved with the settings; SEL on: back to the page it was opened on
+tap SAVE
+wait 300
+reboot
+wait 600
+expect mix_flt 80
+turn SELECT 4
+wait 1600
+expect track 4
+expect mix_flt 5
+turn SELECT -4
+wait 1600
+expect mix_flt 80
+expect mix_res 80
+tap SEL
+wait 30
+tap SEL
+wait 30
+tap SEL
+wait 30
+expect page 22
+tap SEL
+wait 30
+expect page 8
+# the settings as 0.44..0.51 saved them: each track's filter off
+save051
+reboot
+wait 600
+expect mix_flt 50
+expect mix_res 30
+turn SELECT 4
+wait 1600
+expect mix_flt 50

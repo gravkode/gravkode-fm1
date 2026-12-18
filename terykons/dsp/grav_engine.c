@@ -50,10 +50,72 @@ static struct {
     float send[SYNTH_VOICES_MAX];        /* (0.26) each voice's track's share through the effect */
     float gain[SYNTH_VOICES_MAX];        /* (0.27) and its fader */
     float pan_l[SYNTH_VOICES_MAX], pan_r[SYNTH_VOICES_MAX];   /* (0.43) and its pan's gains (1, 1 at the centre) */
+    uint8_t flt[SYNTH_VOICES_MAX];       /* (0.52) and its filter (GRAV_FLT_*), its cutoff, the envelope's and the
+                                          * note's shares, its damping (grav_sound_t's) */
+    float cut[SYNTH_VOICES_MAX], fenv[SYNTH_VOICES_MAX], fkey[SYNTH_VOICES_MAX], damp[SYNTH_VOICES_MAX];
+    uint8_t mix_flt[SYNTH_VOICES_MAX];   /* (0.52) and the mixer's filter on its track (GRAV_FLT_*): its coefficients */
+    float mix_g[SYNTH_VOICES_MAX], mix_d[SYNTH_VOICES_MAX];
     uint32_t panned;                     /* some live voice off the centre: the dry sound mixed in stereo */
     uint32_t split;                      /* some voice's share below 1: the rest of its sound goes past the effect */
     uint32_t ticks[2], fx_ticks, voice_ticks[SYNTH_VOICES_MAX];
 } work __attribute__((aligned(32)));
+
+/* (0.52) a filter (a TPT state-variable filter, as stmlib's Svf, 12 dB an octave), from block to block: its two
+ * integrators, and the coefficients it reached (on: they are its, else the first chunk takes them as they are). Each
+ * voice's, only the core rendering the voice touches */
+#define FLT_STEP 8u
+typedef struct {
+    float s1, s2, g, d;
+    uint8_t on;
+} svf_t;
+static svf_t flt_state[SYNTH_VOICES_MAX];
+static svf_t mix_state[SYNTH_VOICES_MAX];   /* (the mixer's filter's, each voice's: its track's bus) */
+
+static float svf_g(float semis)              /* a cutoff (semitones on the notes' scale) as the filter's coefficient */
+{
+    const float hz = fm_clampf(8.1757989f * fm_exp2f(semis * (1.0f / 12.0f)), 16.0f, 18000.0f);
+    return fm_tanf(hz * (3.14159265f / 44100.0f));
+}
+
+/* count samples through a filter of type (GRAV_FLT_*), its coefficients moving from where they were to g, d in
+ * steps of 8 samples, each step's exact (stable however fast the cutoff moves) */
+static void svf_run(svf_t *f, uint32_t type, float g, float d, float *x, uint32_t count)
+{
+    float s1 = f->s1, s2 = f->s2, gg = f->g, dd = f->d;
+    if (!f->on) {
+        gg = g;
+        dd = d;
+        f->on = 1;
+    }
+    const uint32_t steps = (count + FLT_STEP - 1u) / FLT_STEP;
+    const float dg = (g - gg) / (float)steps, ddd = (d - dd) / (float)steps;
+    for (uint32_t j = 0; j < count;) {
+        gg += dg;
+        dd += ddd;
+        const float h = 1.0f / (1.0f + dd * gg + gg * gg);
+        const uint32_t end = j + FLT_STEP < count ? j + FLT_STEP : count;
+        for (; j < end; ++j) {
+            const float hp = (x[j] - (dd + gg) * s1 - s2) * h;
+            const float bp = gg * hp + s1;
+            s1 = gg * hp + bp;
+            const float lp = gg * bp + s2;
+            s2 = gg * bp + lp;
+            x[j] = type == GRAV_FLT_LP ? lp : type == GRAV_FLT_HP ? hp : bp * dd;   /* (BP: its peak at 1) */
+        }
+    }
+    f->s1 = fm_fabsf(s1) < 1e-20f ? 0.0f : s1;   /* (no denormals as it dies away) */
+    f->s2 = fm_fabsf(s2) < 1e-20f ? 0.0f : s2;
+    f->g = g;
+    f->d = d;
+}
+
+/* a chunk of voice v through its filter: the cutoff from its track's, the envelope's level at the chunk's start and
+ * the note */
+static void voice_filter(uint32_t v, const synth_voice_t *voice, float *x, uint32_t count)
+{
+    const float semis = work.cut[v] + work.fenv[v] * voice->env.level + work.fkey[v] * (work.p[v].note - 60.0f);
+    svf_run(&flt_state[v], work.flt[v], svf_g(semis), work.damp[v], x, count);
+}
 
 #define JOB_VOICES (1u << 8)             /* a job: its voices' chunk (bits 0..7), */
 #define JOB_EFFECT (1u << 16)            /* the effect's chunk (bits 24..31), */
@@ -79,6 +141,8 @@ static void render_chunk(uint32_t core, uint32_t c)
             float peak = work.peak[v];
             work.own_envelope[v] = grav_plaits_render(v, &work.p[v], out, aux, count);
             work.p[v].strike = 0;
+            if (work.flt[v])                 /* (0.52) */
+                voice_filter(v, voice, out, count);
             for (uint32_t j = 0; j < count; ++j) {
                 const float level = envelope_process(&voice->env);
                 float sample = out[j] * ((work.own_envelope[v] ? 1.0f : level) *
@@ -87,9 +151,13 @@ static void render_chunk(uint32_t core, uint32_t c)
                     const uint32_t i = base + j;
                     sample *= i < fade ? (float)(fade - i) * (1.0f / (float)GRAV_SHED_FADE) : 0.0f;
                 }
-                const float a = fm_fabsf(sample);
-                if (a > peak) peak = a;
                 row[j] = sample;
+            }
+            if (work.mix_flt[v])             /* (0.52) the mixer's filter: as on its track's bus */
+                svf_run(&mix_state[v], work.mix_flt[v], work.mix_g[v], work.mix_d[v], row, count);
+            for (uint32_t j = 0; j < count; ++j) {
+                const float a = fm_fabsf(row[j]);
+                if (a > peak) peak = a;
             }
             work.peak[v] = peak;
         }
@@ -228,6 +296,8 @@ _Static_assert(GRAV_CHUNKS(GRAV_RENDER_FRAMES) <= 0xFFu, "a chunk's index fits a
 void grav_engine_init(grav_engine_t *e)
 {
     memset(&work, 0, sizeof work);
+    memset(flt_state, 0, sizeof flt_state);
+    memset(mix_state, 0, sizeof mix_state);
     memset(&grav_debug, 0, sizeof grav_debug);
     grav_dual_core = 1;
     grav_debug_reset = 0;
@@ -279,6 +349,12 @@ void grav_engine_render(
         sound[t].send = 1.0f;                /* (every voice through the effect, at its full level) */
         sound[t].gain = 1.0f;
         sound[t].pan = 0.0f;
+        sound[t].flt = GRAV_FLT_OFF;
+        sound[t].cutoff = sound[t].flt_env = sound[t].flt_key = 0.0f;
+        sound[t].damp = 2.0f;
+        sound[t].mix_flt = GRAV_FLT_OFF;
+        sound[t].mix_cut = 0.0f;
+        sound[t].mix_damp = 2.0f;
         grav_drum_shape(engine, harmonics, sound[t].shape);   /* (a drum's, as Plaits folds them on HARMONICS) */
     }
     grav_engine_render_tracks(e, lr, n, synth, master_q12, sound, pitch_offset, fx);
@@ -331,6 +407,24 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
         six_op[v] = (uint8_t)is_six_op(grav_plaits_voice_engine_id(v));
         int strike = voice->strikes != e->strikes_seen[v];   /* a note began on it since the last block */
         e->strikes_seen[v] = voice->strikes;
+        work.flt[v] = track < SYNTH_S_TRACKS ? snd->flt : (uint8_t)GRAV_FLT_OFF;   /* (0.52) a synth track's filter */
+        if (!work.flt[v] || (strike && e->asleep[v])) {   /* (off, or waking: from silence) */
+            flt_state[v].s1 = flt_state[v].s2 = 0.0f;
+            flt_state[v].on = 0;
+        }
+        work.mix_flt[v] = track < SYNTH_TRACKS ? snd->mix_flt : (uint8_t)GRAV_FLT_OFF;   /* (0.52) the mixer's */
+        if (!work.mix_flt[v] || (strike && e->asleep[v])) {
+            mix_state[v].s1 = mix_state[v].s2 = 0.0f;
+            mix_state[v].on = 0;
+        }
+        if (work.mix_flt[v]) {
+            work.mix_g[v] = svf_g(snd->mix_cut);
+            work.mix_d[v] = snd->mix_damp;
+        }
+        work.cut[v] = snd->cutoff;
+        work.fenv[v] = snd->flt_env;
+        work.fkey[v] = snd->flt_key;
+        work.damp[v] = snd->damp;
         if (strike) {
             e->asleep[v] = 0;
             e->fade_left[v] = 0;

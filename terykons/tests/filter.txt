@@ -1,0 +1,232 @@
+# (0.52) A synth track's filter: after its engine, before its envelope, each voice its own (a state-variable filter, 12
+# dB an octave). EDIT's FILTER page (CUTOFF, RESONANCE, TYPE LP/BP/HP) and FLT MOD (ENV AMT, KEY TRACK) before
+# OUTPUT; LFO DEST CUTOFF; CUTOFF locked on a step; kept in a sound (a preset) and the settings; a sound or settings
+# saved before open (the filter not run: the sound as before). A drum track has none.
+#   tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/filter.txt terykons/build/host
+wait 600
+listen
+expect flt_running 0
+expect flt.0 100
+expect flt.1 0
+expect flt.2 0
+expect flt.3 50
+expect flt.4 0
+# S1 (WAVESHAPE): OSC, SHAPE, FILTER, FLT MOD, OUTPUT
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+said PAGE FILTER, 3 OF 5
+expect page 20
+expect tabs 5
+expect tab 2
+# open: not run, the sound as before
+key 7 down 100 0
+wait 400
+expect flt_running 0
+expect peak >120
+key 7 up
+wait 600
+# CUTOFF down: LP, darker
+turn K1 -60
+wait 30
+said CUTOFF 311
+expect flt.0 40
+key 7 down 100 0
+wait 400
+expect flt_running 1
+expect peak <70
+key 7 up
+wait 600
+# RESONANCE: a peak at the cutoff
+turn K2 80
+wait 30
+said RESONANCE 80
+key 7 down 100 0
+wait 400
+expect peak >200
+shot filter-page.png
+key 7 up
+wait 600
+# TYPE: BP, HP (not past it), back to LP
+turn K3 1
+wait 30
+said TYPE BP
+key 7 down 100 0
+wait 200
+expect flt_running 2
+key 7 up
+turn K3 5
+wait 30
+said TYPE HP
+expect flt.2 2
+key 7 down 100 0
+wait 200
+expect flt_running 3
+key 7 up
+wait 600
+turn K3 -2
+turn K2 -80
+wait 30
+said TYPE LP
+expect flt.1 0
+# FLT MOD: ENV AMT opens it as the note begins
+tap EDIT
+wait 30
+said PAGE FLT MOD, 4 OF 5
+expect page 21
+turn K1 30
+wait 30
+said ENV AMT +30
+expect flt.3 80
+key 7 down 100 0
+wait 30
+expect peak <30
+wait 300
+expect peak >100
+key 7 up
+wait 800
+turn K1 -30
+wait 30
+said ENV AMT 0
+# KEY TRACK: a high note brighter with it
+key 19 down 100 0
+wait 400
+expect peak <12
+key 19 up
+wait 600
+turn K2 100
+wait 30
+said KEY TRACK 100
+key 19 down 100 0
+wait 400
+expect peak >15
+shot filter-mod.png
+key 19 up
+wait 600
+turn K2 -100
+wait 30
+# the LFO on CUTOFF (MOD's DEST): open, it runs
+turn K1 0
+tap LFO
+wait 30
+turn K2 60
+turn K3 3
+wait 30
+said LFO DEST CUTOFF
+expect lfo_dest 3
+# kept over a restart (the settings: 101, past the old three)
+tap SAVE
+wait 300
+reboot
+wait 600
+expect lfo_dest 3
+expect flt.0 40
+tap EDIT
+wait 30
+expect page 0
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+expect page 20
+turn K1 60
+wait 30
+expect flt.0 100
+key 7 down 100 0
+wait 200
+expect flt_running 1
+key 7 up
+wait 600
+tap LFO
+wait 30
+turn K3 -3
+turn K2 -60
+wait 30
+tap EDIT
+wait 30
+expect page 20
+key 7 down 100 0
+wait 200
+expect flt_running 0
+key 7 up
+wait 600
+# CUTOFF locked on a step (LOCK mode, the FILTER page): step 1 at 40
+turn K1 -60
+wait 30
+tap SEQ
+wait 30
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+tap SEQ
+wait 30
+tap SEQ
+wait 30
+expect page 20
+press EDIT
+wait 450
+release EDIT
+wait 30
+expect lock_mode 1
+key 0 down 100 0
+wait 30
+turn K1 -20
+wait 30
+said LOCK CUTOFF 78
+key 0 up
+wait 30
+expect lk1_15 20
+press EDIT
+wait 450
+release EDIT
+wait 30
+expect lock_mode 0
+# a sound keeps its filter: saved in slot 1 (CUTOFF 40), opened, back on it with PRESET
+press SAVE
+wait 400
+key 0 down 100 0
+wait 30
+key 0 up
+release SAVE
+wait 300
+expect preset 4
+turn K1 60
+wait 30
+expect flt.0 100
+turn PRESET -1
+wait 30
+expect flt.0 100
+turn PRESET 1
+wait 30
+expect preset 4
+expect flt.0 40
+turn PRESET 1
+wait 30
+expect flt.0 100
+turn PRESET -1
+wait 30
+expect flt.0 40
+wait 3200
+# the settings keep it (SAVE); saved before 0.52: open
+tap SAVE
+wait 300
+reboot
+wait 600
+expect flt.0 40
+save051
+reboot
+wait 600
+expect flt.0 100
+expect flt.3 50
+# a drum track: no filter pages
+turn SELECT 4
+wait 1600
+tap EDIT
+wait 30
+expect tabs 3
+expect flt.0 -1

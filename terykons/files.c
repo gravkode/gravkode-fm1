@@ -109,8 +109,9 @@ int app_file_begin(uint32_t i, uint32_t size)
     if (i < FILES_PATTERNS)
         return bank_ext_begin(&bank, i, size);
     if (i < FILES_SETTINGS) {
-        memset(&files_in, 0xFF, sizeof files_in);   /* (a sound saved before 0.37: no LFO, no envelope) */
-        return size == sizeof(preset_t) || size == PRESET_SIZE_036 || size == 0u ? 0 : -1;
+        memset(&files_in, 0xFF, sizeof files_in);   /* (a sound saved before 0.37: no LFO, no envelope; 0.52: no
+                                                     * filter) */
+        return size == sizeof(preset_t) || size == PRESET_SIZE_051 || size == PRESET_SIZE_036 || size == 0u ? 0 : -1;
     }
     if (i == FILES_SETTINGS) {
         memset(&files_in, 0, sizeof files_in);

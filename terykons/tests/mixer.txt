@@ -114,10 +114,13 @@ expect send 100
 expect vol 100
 wait 900
 expect meter 0
-# SEL again: PAN (0.43); again: back to SEQ's page; from an FX page too (0.26.2), held there as well (0.32)
+# SEL again: PAN (0.43); again: FILTER (0.52); again: back to SEQ's page; from an FX page too (0.26.2), held there as well (0.32)
 tap SEL
 wait 30
 expect page 19
+tap SEL
+wait 30
+expect page 22
 tap SEL
 wait 30
 expect page 8
@@ -131,12 +134,16 @@ tap SEL
 wait 30
 tap SEL
 wait 30
+tap SEL
+wait 30
 expect page 4
 press SEL
 wait 500
 release SEL
 wait 30
 expect page 13
+tap SEL
+wait 30
 tap SEL
 wait 30
 tap SEL

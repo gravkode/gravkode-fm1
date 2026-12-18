@@ -7,12 +7,12 @@ the manual, [docs/MANUAL.md](docs/MANUAL.md).
 | --- | --- |
 | `app.h` | The app's settings (name, block size, the store's objects, APP_OVERLOAD) and its half of the contract with the platform |
 | `app.c` | The app: the keys, buttons and knobs (`input`: a handler each), MIDI in and out; the pages (HOME's terricons, the sound's pages, SEQ, MOD, ENV, GLO, SCREEN, DEBUG, the mixer and PAN (0.43), the show (0.44), the three FX pages: HALL, TAPE, ECHO, over a lake under the terricons, 0.33; ARP and ARP 2, the
-arpeggiator's, 0.34; LOCK mode on EDIT, the parameter locks, 0.35; a step's own sound, 0.51: `step_sound`, `step_sounds_update`, `sound_shown`), the presets' browser, recording; the lights; the screen (`draw`: header, page, bottom band; `app_frame` redraws the least that shows a change); the settings (`settings_load`: older records brought up to date) and SAVE |
+arpeggiator's, 0.34; LOCK mode on EDIT, the parameter locks, 0.35; a step's own sound, 0.51: `step_sound`, `step_sounds_update`, `sound_shown`; a synth track's FILTER and FLT MOD pages, `trk_flt`, and the mixer's FILTER, `set.mix_flt`, `draw_mix_flt_body`, 0.52), the presets' browser, recording; the lights; the screen (`draw`: header, page, bottom band; `app_frame` redraws the least that shows a change); the settings (`settings_load`: older records brought up to date) and SAVE |
 | `synth/` | The voices (`synth.c`: four shared out among the synth tracks S1..S4, each MONO with legato, POLY or none, and one for each drum track D1..D4; the shedding), the envelope, the LFO, the event queue from the main loop to the audio interrupt |
 | `sound/` | Engine control/page metadata, native FM byte mapping and validation; AUTO follows the original macros |
-| `presets/` | Four factory starting points per engine; a 64-slot expanded preset log (184-byte sounds), indexed in flash with a bounded pending queue, CRC/commit and compaction tests |
-| `seq/` | The sequencer (`seq.c`): 64 steps, length, chords, tempo, swing, MIDI clock out and in, the next pattern in at the pattern's end; each block's events at their sample offsets, on a 24-sample grid (`app.c` renders between them); the synth tracks' arpeggiators on the song's ticks (0.34); a pattern's parameter locks, a pool of 512, and each step's lock event before its notes (0.35); a step's sound one of them, `SEQ_LK_SOUND` (0.51: `seq_lock_set_sound`, `seq_lock_sound`). The patterns' bank in the flash (`bank.c`): 16 patterns in 32 slots of 8 KiB, saved a page at a time into erased slots, the older copies erased when quiet |
-| `dsp/grav_engine.c` | The render: each voice through its engine and envelope, the mix through the effect, MASTER, the soft limiter, sleeping voices |
+| `presets/` | Four factory starting points per engine; a 64-slot expanded preset log (200-byte sounds since 0.52, with the filter; 192- and 184-byte ones read as before), indexed in flash with a bounded pending queue, CRC/commit and compaction tests |
+| `seq/` | The sequencer (`seq.c`): 64 steps, length, chords, tempo, swing, MIDI clock out and in, the next pattern in at the pattern's end; each block's events at their sample offsets, on a 24-sample grid (`app.c` renders between them); the synth tracks' arpeggiators on the song's ticks (0.34); a pattern's parameter locks, a pool of 512, and each step's lock event before its notes (0.35); a step's sound one of them, `SEQ_LK_SOUND` (0.51: `seq_lock_set_sound`, `seq_lock_sound`); a synth track's CUTOFF, `SEQ_LK_CUTOFF` (0.52, the sixteenth and last a lock's key has room for). The patterns' bank in the flash (`bank.c`): 16 patterns in 32 slots of 8 KiB, saved a page at a time into erased slots, the older copies erased when quiet |
+| `dsp/grav_engine.c` | The render: each voice through its engine, a synth track's filter (0.52) and its envelope, the mixer's filter on its track (0.52: `svf_run`, a TPT state-variable filter, each voice its own state), the mix through the effect, MASTER, the soft limiter, sleeping voices |
 | `dsp/grav_plaits.cpp` | Plaits' 24 engines: their table (names, trigger modes, levels), each voice its own (its track's; a drum voice's, in a small slot, one of the three drums), rendered 12 samples at a time |
 | `dsp/grav_drums.h` | The drum voices' drums (0.19): Plaits' drum models, the one chosen rendered, with the DRUM and SHAPE pages' knobs (the kick's PUNCH, SWEEP and DRIVE apart, where Plaits folds them onto HARMONICS) |
 | `ui/icons.c` | The engines' icons (0.20), drawn by code from the time, the engine's knobs and its track's notes; one line on each engine (included by `app.c`) |
@@ -23,7 +23,7 @@ arpeggiator's, 0.34; LOCK mode on EDIT, the parameter locks, 0.35; a step's own 
 | `vendor/` | Plaits, Beads' reverb engine and tape, stmlib, libc++ and newlib headers: [vendor/README.md](vendor/README.md) |
 | `fm1.toml` | Build and site settings: name, identity, the DSP units, their flags, the site's tagline and credits |
 | `words.tsv` | The screen reader's words |
-| `tests/` | The simulator's scripts: `basic.txt`, `engines.txt`, `voices.txt`, `fx.txt`, `arp.txt`, `locks.txt`, `envlfo.txt`, `tap.txt`, `midi.txt`, `usb.txt`, `copy.txt`, `chain.txt`, `dual_core.txt`, `six_op_controls.txt`, `seq.txt`, `rec.txt`, `theme.txt`, `mixer.txt`, `pan.txt`, `show.txt`, `browser.txt`, `playback.txt`, `tracks.txt`, `drums.txt`, `patterns.txt`, `icons.txt`, `presets.txt`, `sound_pages.txt`, `names.txt` (0.48: the places' names, SEQ while recording, a step's DURATION, SEL back), `safety.txt` (0.49: ALGO back, SAVE's slots first, paste and clear asked, undo, LOCK's padlock), `nav.txt` (0.50: the tabs, a page button held with SELECT, the buttons' lights, LOCK's blink), `soundlock.txt` (0.51: a step's own sound, chosen with PRESET, heard, played, put back, taken off, saved, the next pattern's ready, its knobs shown), and `screens.txt` and `icon_sheet.txt` (the manual's and the README's pictures); `seq_test.c` (the sequencer's timing) and `bank_test.c` (the patterns' bank on a flash of its own: a save cut short, damage, wear), `run_seq_test.py`; `presets_test.c` (`run_presets_test.py`); `dual_core_test.cpp` (`run_dual_core_test.py`); `companion_test.py` (0.46: the companion's files against `terykons_host --serve`: a backup and its restore, the librarian, refusals) |
+| `tests/` | The simulator's scripts: `basic.txt`, `engines.txt`, `voices.txt`, `fx.txt`, `arp.txt`, `locks.txt`, `envlfo.txt`, `tap.txt`, `midi.txt`, `usb.txt`, `copy.txt`, `chain.txt`, `dual_core.txt`, `six_op_controls.txt`, `seq.txt`, `rec.txt`, `theme.txt`, `mixer.txt`, `pan.txt`, `show.txt`, `browser.txt`, `playback.txt`, `tracks.txt`, `drums.txt`, `patterns.txt`, `icons.txt`, `presets.txt`, `sound_pages.txt`, `names.txt` (0.48: the places' names, SEQ while recording, a step's DURATION, SEL back), `safety.txt` (0.49: ALGO back, SAVE's slots first, paste and clear asked, undo, LOCK's padlock), `nav.txt` (0.50: the tabs, a page button held with SELECT, the buttons' lights, LOCK's blink), `soundlock.txt` (0.51: a step's own sound, chosen with PRESET, heard, played, put back, taken off, saved, the next pattern's ready, its knobs shown), `filter.txt` and `mix_filter.txt` (0.52: a synth track's filter, its pages, envelope, key tracking, LFO, CUTOFF lock, preset; the mixer's FILTER on each track, its centre, RESONANCE, saving; older settings), and `screens.txt` and `icon_sheet.txt` (the manual's and the README's pictures); `seq_test.c` (the sequencer's timing) and `bank_test.c` (the patterns' bank on a flash of its own: a save cut short, damage, wear), `run_seq_test.py`; `presets_test.c` (`run_presets_test.py`); `dual_core_test.cpp` (`run_dual_core_test.py`; 0.52: the filters too); `companion_test.py` (0.46: the companion's files against `terykons_host --serve`: a backup and its restore, the librarian, refusals) |
 | `docs/` | The manual and its pictures (`docs/img/compose.py` makes the README's from them) |
 | `site/index.html` | The site's front page, as it is (`make_site.py` takes it over `site/landing.md`, the Markdown one): the logo the FM-1's power-on, the hero HOME's scene drawn live in AMBER MONO (snowing from the 10th of December to the 15th of January; `?snow=1` / `?snow=0` to see it or not), its sprites put in by `site/gen_site_sprites.py` from `ui/scene_sprites.h` |
 
@@ -59,6 +59,8 @@ From the repository's root (cloned with its submodules: `git clone --recursive`)
     terykons/build/host/terykons_host terykons/tests/safety.txt terykons/build/host
     terykons/build/host/terykons_host terykons/tests/nav.txt terykons/build/host
     terykons/build/host/terykons_host terykons/tests/soundlock.txt terykons/build/host
+    terykons/build/host/terykons_host terykons/tests/filter.txt terykons/build/host
+    terykons/build/host/terykons_host terykons/tests/mix_filter.txt terykons/build/host
     python3 terykons/tests/run_presets_test.py
     python3 terykons/tests/run_dual_core_test.py
     python3 terykons/tests/run_seq_test.py
@@ -70,13 +72,13 @@ Python with Pillow (the fonts).
 
 ## Release and site
 
-    python3 base/tools/build.py terykons --release 0.51.0    # terykons/build/terykons-0.51.0.fwsc, identity FM-1_73005100
+    python3 base/tools/build.py terykons --release 0.52.0    # terykons/build/terykons-0.52.0.fwsc, identity FM-1_73005200
     python3 base/tools/build.py terykons --web
-    python3 base/tools/make_site.py terykons terykons/build/terykons-0.51.0.fwsc 0.51.0 terykons/build/site
+    python3 base/tools/make_site.py terykons terykons/build/terykons-0.52.0.fwsc 0.52.0 terykons/build/site
 
 ## The pictures
 
-    python3 base/tools/build.py terykons --host --release 0.51.0   # (so GLO shows the version and identity)
+    python3 base/tools/build.py terykons --host --release 0.52.0   # (so GLO shows the version and identity)
     terykons/build/host/terykons_host terykons/tests/screens.txt terykons/docs/img
     python3 terykons/docs/img/compose.py
 

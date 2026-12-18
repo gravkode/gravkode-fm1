@@ -52,7 +52,10 @@ enum { SEQ_LK_OSC0, SEQ_LK_OSC1, SEQ_LK_OSC2,   /* OSC's (a drum's DRUM page: TO
        SEQ_LK_SOUND,                             /* (0.51) the step's sound, a preset's: its value the preset's id
                                                   * (0..67), rsv its engine; the track's own sound until its next
                                                   * step that plays or locks, as every lock */
+       SEQ_LK_CUTOFF,                            /* (0.52) a synth track's filter's CUTOFF (the last the key's four
+                                                  * bits hold) */
        SEQ_LK_PARAMS };
+_Static_assert(SEQ_LK_PARAMS <= 16, "a lock's parameter in its key's low four bits");
 #define SEQ_LOCK_KEY(track, step, param) ((uint16_t)((uint32_t)(track) << 10 | (uint32_t)(step) << 4 | (uint32_t)(param)))
 typedef struct {
     uint16_t key;                        /* SEQ_LOCK_KEY */

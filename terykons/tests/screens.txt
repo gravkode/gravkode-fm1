@@ -332,6 +332,41 @@ turn SELECT -7
 wait 1600
 wait 600
 shot screen-pan.png
+# (0.52) SEL a third time, FILTER, still playing: S1 LP 667 with RESONANCE 70, D1 HP 280, D3 LP 3.6K, D4 LP 9.6K; S1
+# selected. Then each back to OFF (the show below as before) and SEL back to PAN's page
+tap SEL
+wait 30
+turn K1 -28 2
+turn K2 40 2
+turn SELECT 4
+wait 300
+turn K1 22 2
+turn K2 30 2
+turn SELECT 2
+wait 300
+turn K1 -14 2
+turn SELECT 1
+wait 300
+turn K1 -6 2
+turn SELECT -7
+wait 1600
+wait 600
+shot screen-mix-filter.png
+turn K1 28 2
+turn K2 -40 2
+turn SELECT 4
+wait 300
+turn K1 -22 2
+turn K2 -30 2
+turn SELECT 2
+wait 300
+turn K1 14 2
+turn SELECT 1
+wait 300
+turn K1 6 2
+turn SELECT -7
+wait 1600
+expect mix_flt 50
 # (0.44) the show: still playing, nothing touched for 30 s (SHOW 30 S, as it comes): the rows of terricons going back
 # to the horizon; SEL ends it (and goes back from PAN)
 wait 34000
@@ -485,6 +520,30 @@ press EDIT
 wait 450
 release EDIT
 wait 30
+# (0.52) S1's filter (CHORDS): EDIT on to FILTER (after the engine's own pages): CUTOFF down, RESONANCE up; FLT MOD:
+# ENV AMT +30, KEY TRACK 50. Then back as it was
+soundpage 4
+wait 30
+expect page 20
+turn K1 -45 2
+turn K2 60 2
+wait 600
+shot screen-filter.png
+tap EDIT
+wait 30
+expect page 21
+turn K1 30 2
+turn K2 50 2
+wait 600
+shot screen-flt-mod.png
+turn K1 -30 2
+turn K2 -50 2
+soundpage 4
+wait 30
+turn K1 45 2
+turn K2 -60 2
+wait 30
+expect flt_running 0
 # (0.36.2) HOME's next page (from the terricons, HOME again): TEMPO, SWING, LENGTH as knobs; (0.38) its keys tapping
 # the tempo, four beats 488 ms apart: 123
 tap SEQ

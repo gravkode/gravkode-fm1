@@ -4,7 +4,7 @@ tap EDIT
 wait 30
 wait 30
 expect page 0
-expect sound_pages 3
+expect sound_pages 5
 expect param0 65
 turn K1 5 4
 wait 180
@@ -25,6 +25,15 @@ expect param2 -1
 turn K3 20 1
 expect param2 -1
 shot sound-shape.png
+# (0.52) the filter's pages, then OUTPUT
+tap EDIT
+wait 30
+expect page 20
+expect sound_page 2
+tap EDIT
+wait 30
+expect page 21
+expect sound_page 3
 tap EDIT
 wait 30
 expect page 11
@@ -50,7 +59,7 @@ reboot
 wait 600
 tap HOME
 press EDIT
-turn SELECT 2
+turn SELECT 4
 release EDIT
 wait 30
 expect track 0
@@ -71,7 +80,7 @@ wait 200
 reboot
 wait 600
 turn SELECT 1
-soundpage 3
+soundpage 5
 wait 30
 expect param1 64
 expect param2 33
@@ -85,7 +94,7 @@ turn ALGO 18
 wait 1700
 expect wave 19
 expect fm_custom 0
-expect sound_pages 57
+expect sound_pages 59
 press EDIT
 turn SELECT 8
 release EDIT

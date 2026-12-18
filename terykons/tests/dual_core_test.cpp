@@ -49,7 +49,7 @@ extern "C" int plat_cpu2_wait(void) { worker.join(); return 0; }
 
 static std::vector<int32_t> render(unsigned engine, unsigned voices, bool fx_on,
                                  bool dual, bool reject, bool offline, bool toggle, bool drums = false, bool extended = false,
-                                 float send = 1.0f) {
+                                 float send = 1.0f, bool filter = false, bool mix = false) {
     stmlib::Random::Seed(0x21);
     synth_t synth;
     grav_engine_t dsp;
@@ -103,6 +103,18 @@ static std::vector<int32_t> render(unsigned engine, unsigned voices, bool fx_on,
                 sound[t].morph = drum ? 0.6f : 0.5f;
                 sound[t].harmonics = drum ? 0.45f : 0.75f;
                 sound[t].pitch = drum ? float(t) - 5.5f : 0.0f;   // (a drum's TUNE)
+                if (filter && !drum) {       // (0.52) a synth track's filter: LP, BP, HP; the envelope, the keys on it,
+                    sound[t].flt = uint8_t(GRAV_FLT_LP + t % 3);   // its cutoff moved mid-way (the coefficients glide)
+                    sound[t].cutoff = 62.0f + 9.0f * float(t) + (b >= 12 ? 14.0f : 0.0f);
+                    sound[t].flt_env = 30.0f;
+                    sound[t].flt_key = 0.5f;
+                    sound[t].damp = 0.35f;
+                }
+                if (mix) {                   // (0.52) the mixer's filter on every track, LP and HP in turn, moved
+                    sound[t].mix_flt = uint8_t(t & 1u ? GRAV_FLT_HP : GRAV_FLT_LP);
+                    sound[t].mix_cut = (t & 1u ? 40.0f : 95.0f) + 3.0f * float(t) + (b >= 20 ? 10.0f : 0.0f);
+                    sound[t].mix_damp = 0.6f;
+                }
                 grav_drum_shape(sound[t].engine, sound[t].harmonics, sound[t].shape);
                 if (drum)
                     sound[t].shape[1] = 0.25f * float(t - SYNTH_S_TRACKS);   // (some DRIVE, SWEEP)
@@ -583,7 +595,41 @@ int main() {
             return 1;
         }
     }
+    // (0.52) the synth tracks' filters, each voice its own: the same on one core or two, and heard
+    for (unsigned e = 0; e < GRAV_ENGINE_COUNT; e += 3)
+        for (bool fx : {false, true}) {
+            const auto reference = render(e, 4, fx, false, false, false, false, true, false, 1.0f, true);
+            for (unsigned mode = 0; mode < 4; ++mode) {
+                const auto actual = render(e, 4, fx, true, mode == 1, mode == 2, mode == 3, true, false, 1.0f, true);
+                if (actual != reference) {
+                    std::fprintf(stderr, "Filter dual-core mismatch engine=%u fx=%d mode=%u\n", e, fx, mode);
+                    return 1;
+                }
+                ++comparisons;
+            }
+            if (reference == render(e, 4, fx, false, false, false, false, true)) {
+                std::fprintf(stderr, "The filter changes nothing: engine=%u fx=%d\n", e, fx);
+                return 1;
+            }
+        }
+    // (0.52) the mixer's filter on each track (after the envelope, each voice its own): the same on one core or two
+    for (unsigned e = 1; e < GRAV_ENGINE_COUNT; e += 4)
+        for (bool fx : {false, true}) {
+            const auto reference = render(e, 4, fx, false, false, false, false, true, false, -1.0f, e & 2u, true);
+            for (unsigned mode = 0; mode < 4; ++mode) {
+                const auto actual = render(e, 4, fx, true, mode == 1, mode == 2, mode == 3, true, false, -1.0f, e & 2u, true);
+                if (actual != reference) {
+                    std::fprintf(stderr, "Mixer filter dual-core mismatch engine=%u fx=%d mode=%u\n", e, fx, mode);
+                    return 1;
+                }
+                ++comparisons;
+            }
+            if (reference == render(e, 4, fx, false, false, false, false, true, false, -1.0f, e & 2u)) {
+                std::fprintf(stderr, "The mixer's filter changes nothing: engine=%u fx=%d\n", e, fx);
+                return 1;
+            }
+        }
     assert(dispatched > 0 && overlaps > 0);
-    std::printf("PASS: %u bit-exact comparisons (960 stock + 48 extended controls + 10 track sends) across 24 engines, 1..4 voices and 4 + 4 drums, FX off/on; send 0 bypasses the effect; "
+    std::printf("PASS: %u bit-exact comparisons (960 stock + 48 extended controls + 10 track sends + 64 filters + 48 mixer filters) across 24 engines, 1..4 voices and 4 + 4 drums, FX off/on; send 0 bypasses the effect; "
                 "%u real worker jobs, %u overlap observations\n", comparisons, dispatched, overlaps.load());
 }

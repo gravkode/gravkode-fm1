@@ -106,7 +106,7 @@ expect engine 0
 tap EDIT
 wait 60
 expect engine_shown 0
-expect tabs 3
+expect tabs 5
 expect shown.0 65
 press EDIT
 wait 450
@@ -116,7 +116,7 @@ expect lock_mode 1
 key 4 down 100 0
 wait 60
 expect engine_shown 1
-expect tabs 4
+expect tabs 6
 expect tab 0
 expect shown.0 25
 expect shown.1 10
@@ -130,27 +130,38 @@ shot soundlock-knobs.png
 key 4 up
 wait 30
 expect engine_shown 0
-expect tabs 3
+expect tabs 5
 expect shown.0 65
-# EDIT on through the track's own pages (its SHAPE, its OUTPUT), the step's sound's shown by their place
+# EDIT on through the track's own pages (its SHAPE, FILTER, FLT MOD, OUTPUT), the step's sound's shown by their place
 tap EDIT
 wait 30
 key 4 down 100 0
 wait 60
 expect tab 1
-expect tabs 4
+expect tabs 6
 key 4 up
 wait 30
 tap EDIT
 wait 30
 key 4 down 100 0
 wait 60
+expect page 20
 expect tab 3
+expect shown.0 100
+key 4 up
+wait 30
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+key 4 down 100 0
+wait 60
+expect tab 5
 expect shown.1 100
 key 4 up
 wait 30
-expect tab 2
-expect sound_page 2
+expect tab 4
+expect sound_page 4
 press EDIT
 wait 450
 release EDIT

@@ -19,8 +19,13 @@ said LFO DEST PITCH
 expect lfo_dest 2
 turn K3 1
 wait 30
-expect lfo_dest 2
-turn K3 -1
+said LFO DEST CUTOFF
+expect lfo_dest 3
+expect mod2 101
+turn K3 1
+wait 30
+expect lfo_dest 3
+turn K3 -2
 wait 30
 said LFO DEST MORPH
 expect lfo_dest 1

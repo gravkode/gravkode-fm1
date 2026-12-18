@@ -3,8 +3,15 @@
 #include "../dsp/grav_plaits.h"
 #include <string.h>
 
-_Static_assert(sizeof(preset_t) == 192 && __builtin_offsetof(preset_t, mod_set) == PRESET_SIZE_036,
-               "expanded preset record layout (0.37: its LFO and envelope after 0.22's)");
+_Static_assert(sizeof(preset_t) == 200 && __builtin_offsetof(preset_t, mod_set) == PRESET_SIZE_036 &&
+               __builtin_offsetof(preset_t, flt_set) == PRESET_SIZE_051,
+               "expanded preset record layout (0.37: its LFO and envelope after 0.22's; 0.52: its filter)");
+
+const uint8_t *preset_filter(const preset_t *p)
+{
+    static const uint8_t open[PRESET_FLT_N] = PRESET_FLT_DEFAULT;
+    return p->flt_set == PRESET_FLT ? p->flt : open;
+}
 
 typedef struct { char name[PRESET_TITLE]; uint8_t osc[3], bass; } factory_t;   /* (0.27: names up to 16, the
                                                                                  * browser's; 0.48: bass, its kind) */
@@ -61,7 +68,12 @@ int preset_valid(const preset_t *p)
         if (p->osc[i] > 100 || p->shape[i] > 100) return 0;
     if (p->mod_set == PRESET_MOD)            /* (0.37) its LFO and envelope */
         for (uint32_t i = 0; i < 3; i++)
-            if (p->drum || p->lfo[i] > 100 || p->env[i] > 100) return 0;
+            if (p->drum || p->lfo[i] > 101 || p->env[i] > 100) return 0;   /* (0.52: LFO DEST 101, CUTOFF) */
+    if (p->flt_set == PRESET_FLT) {          /* (0.52) its filter */
+        if (p->drum || p->flt[PRESET_FLT_TYPE] >= PRESET_FLT_TYPES) return 0;
+        for (uint32_t i = 0; i < PRESET_FLT_N; i++)
+            if (p->flt[i] > 100) return 0;
+    }
     for (uint32_t i = 0; i < sizeof p->name; i++) {
         if (!p->name[i]) return i != 0;
         if ((uint8_t)p->name[i] < 32 || (uint8_t)p->name[i] > 126) return 0;
@@ -107,11 +119,15 @@ int preset_get(const preset_bank_t *b, uint32_t e, int drum, int id, preset_t *p
         memcpy(p->osc, factory[e][id].osc, 3);
         memcpy(p->name, factory[e][id].name, sizeof p->name - 1u);   /* (a long one cut: preset_title has it whole) */
         p->name[sizeof p->name - 1u] = 0;
-        if (!drum) {                         /* (0.37) a factory sound: the LFO and the envelope as they come */
-            static const uint8_t lfo[3] = PRESET_LFO_DEFAULT, env[3] = PRESET_ENV_DEFAULT;
+        if (!drum) {                         /* (0.37) a factory sound: the LFO and the envelope as they come; (0.52)
+                                              * its filter open */
+            static const uint8_t lfo[3] = PRESET_LFO_DEFAULT, env[3] = PRESET_ENV_DEFAULT, flt[PRESET_FLT_N] =
+                PRESET_FLT_DEFAULT;
             p->mod_set = PRESET_MOD;
             memcpy(p->lfo, lfo, 3);
             memcpy(p->env, env, 3);
+            p->flt_set = PRESET_FLT;
+            memcpy(p->flt, flt, PRESET_FLT_N);
         }
         if (drum) {
             /* Dedicated drums expose these controls independently (synth-track drums retain Plaits' fold). */
@@ -177,7 +193,8 @@ int preset_match(const preset_bank_t *b, const preset_t *p)
             !memcmp(&p->controls, &q.controls, sizeof p->controls) &&
             (!p->drum || (p->tune == q.tune && !memcmp(p->shape, q.shape, 3))) &&
             (p->mod_set != PRESET_MOD || q.mod_set != PRESET_MOD ||   /* (0.37: one saved before: any LFO, envelope) */
-             (!memcmp(p->lfo, q.lfo, 3) && !memcmp(p->env, q.env, 3)))) return id;
+             (!memcmp(p->lfo, q.lfo, 3) && !memcmp(p->env, q.env, 3))) &&
+            !memcmp(preset_filter(p), preset_filter(&q), PRESET_FLT_N)) return id;   /* (0.52) */
     }
     return PRESET_CUSTOM;
 }

@@ -23,8 +23,8 @@ static int committed(uint32_t r)
 {
     const log_head_t *h = head(r);
     return h && h->magic == LOG_MAGIC && h->slot < PRESET_USERS &&
-           (h->size == sizeof(preset_t) || h->size == PRESET_SIZE_036) &&   /* (0.37: or saved before, its LFO and
-                                                                             * envelope none: the record's rest erased) */
+           /* (0.37: or saved before, its LFO and envelope none; 0.52: its filter none: the record's rest erased) */
+           (h->size == sizeof(preset_t) || h->size == PRESET_SIZE_051 || h->size == PRESET_SIZE_036) &&
            h->hcrc == bank_crc32(h, offsetof(log_head_t, hcrc), 0) &&
            h->crc == bank_crc32(sound(r), h->size, 0) && preset_valid(sound(r));
 }
