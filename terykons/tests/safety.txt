@@ -1,0 +1,249 @@
+# (0.49) Against losing work: ALGO keeps the extra controls of the engines a track left, back when ALGO returns to one
+# (its preset too); a white key with SAVE held before the slots show only shows them; HOME + REC (CLEAR) and HOME +
+# OCT+ (PASTE) ask first and act when pressed again; HOME + SEQ undoes the last CLEAR, PASTE or a track's clear (SEQ +
+# REC), again redoes; LOCK mode's padlock in the header, on every page.
+#   tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/safety.txt terykons/build/host
+wait 600
+listen
+expect engine 0
+# ALGO: WAVESHAPE's extra control turned, then FM, then back: the control as it was
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+expect page 10
+expect param0 255
+turn K1 1
+wait 30
+expect param0 51
+expect controls_auto 0
+expect preset 0
+expect preset_edited 1
+turn ALGO 1
+wait 30
+expect engine 1
+expect controls_auto 1
+expect preset -1
+expect preset_edited 0
+turn ALGO -1
+wait 30
+expect engine 0
+expect controls_auto 0
+expect preset 0
+expect preset_edited 1
+tap EDIT
+wait 30
+expect page 10
+expect param0 51
+# through three engines and back at once: nothing forgotten on the way (those passed as they came)
+turn ALGO 3
+wait 30
+expect controls_auto 1
+turn ALGO -2
+wait 30
+turn ALGO -1
+wait 30
+expect engine 0
+expect controls_auto 0
+# a factory sound: ALGO away and back, the preset's name back too
+turn PRESET 1
+wait 30
+said PRESET OLHYNKA
+wait 3100
+expect preset 1
+expect preset_edited 0
+turn ALGO 1
+wait 30
+expect preset -1
+turn ALGO -1
+wait 30
+expect preset 1
+expect preset_edited 0
+# ... and edited: back as edited (OLHYNKA*)
+expect page 0
+tap EDIT
+wait 30
+expect page 10
+turn K1 1
+wait 30
+expect preset_edited 1
+turn ALGO 1
+wait 30
+turn ALGO -1
+wait 30
+expect preset 1
+expect preset_edited 1
+expect controls_auto 0
+# SAVE held, a white key at once (the slots not shown yet): the slots shown, nothing saved
+press SAVE
+key 0 down 100 0
+wait 30
+said KEY AGAIN TO SAVE
+expect preset_grid 1
+expect preset_dirty 0
+key 0 up
+wait 30
+key 0 down 100 0
+wait 30
+said PRESET QUEUED
+expect preset_dirty 1
+release SAVE
+wait 30
+key 0 up
+wait 300
+said PRESET SAVED
+# pattern 1: S1's steps 1 and 5
+tap HOME
+wait 30
+expect page 8
+tap SEQ
+wait 30
+key 0 down 100 0
+wait 30
+key 0 up
+key 7 down 100 0
+wait 30
+key 7 up
+wait 30
+tap SEQ
+wait 30
+tap SEQ
+wait 30
+expect step_mode 0
+expect step0 1
+expect step4 1
+# HOME + REC asks; HOME let go: not cleared
+press HOME
+wait 400
+tap REC
+wait 30
+said CLEAR PATTERN 1? REC AGAIN
+expect confirm 11
+shot safety-ask.png
+release HOME
+wait 30
+expect confirm 0
+expect step0 1
+expect rec 0
+# HOME + REC twice: cleared; HOME + SEQ: back (UNDO), again: cleared (REDO), again: back
+press HOME
+wait 400
+tap REC
+wait 30
+tap REC
+wait 30
+said CLEAR PATTERN 1
+expect step0 0
+expect step4 0
+expect undo 0
+tap SEQ
+wait 30
+said UNDO PATTERN 1
+expect step0 1
+expect step4 1
+shot safety-undo.png
+tap SEQ
+wait 30
+said REDO PATTERN 1
+expect step0 0
+tap SEQ
+wait 30
+said UNDO PATTERN 1
+expect step0 1
+release HOME
+wait 30
+expect step_mode 0
+expect page 8
+expect rec 0
+# PASTE asks too: copied, then OCT+ once (not pasted), a white key (pattern 2: asked no more)
+press HOME
+wait 30
+tap OCT-
+wait 30
+key 2 down 100 0
+wait 30
+key 2 up
+release HOME
+wait 300
+expect pattern 1
+expect step0 0
+press HOME
+wait 30
+tap OCT+
+wait 30
+said PASTE INTO 2? OCT+ AGAIN
+expect confirm 13
+release HOME
+wait 30
+expect step0 0
+# another pattern since: nothing to undo
+expect undo -1
+press HOME
+wait 30
+tap SEQ
+wait 30
+said UNDO NOTHING
+release HOME
+wait 30
+# pasted (OCT+ twice), undone
+press HOME
+wait 30
+tap OCT+
+wait 30
+tap OCT+
+wait 30
+said PASTE PATTERN 1
+expect step0 1
+tap SEQ
+wait 30
+said UNDO PATTERN 2
+expect step0 0
+release HOME
+wait 30
+# a track's clear (SEQ held, REC), undone
+press HOME
+wait 30
+tap OCT+
+wait 30
+tap OCT+
+wait 30
+release HOME
+wait 30
+expect step0 1
+press SEQ
+wait 30
+tap REC
+wait 30
+release SEQ
+wait 30
+said CLEAR S1
+expect step0 0
+press HOME
+wait 30
+tap SEQ
+wait 30
+said UNDO PATTERN 2
+expect step0 1
+release HOME
+wait 30
+# LOCK mode: the padlock in the header, on the mixer's page too
+press EDIT
+wait 500
+release EDIT
+wait 30
+expect lock_mode 1
+shot safety-lock.png
+tap SEL
+wait 30
+expect page 13
+shot safety-lock-mixer.png
+tap SEL
+wait 30
+tap SEL
+wait 30
+press EDIT
+wait 500
+release EDIT
+wait 30
+expect lock_mode 0

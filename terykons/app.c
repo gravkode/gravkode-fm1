@@ -150,6 +150,21 @@ static uint32_t files_at;                /* (files.c) the computer's last reques
 static bank_t bank;                      /* the patterns in the flash (seq/bank.h) */
 static int8_t copy_from = -1, clip_from = -1;   /* (0.40) the pattern copied (being, and done); -1: none, or not
                                                 * known (since a restart, the copy kept but not its number) */
+/* (0.49) UNDO (HOME + SEQ): the pattern as it was before its last CLEAR, PASTE or a track's clear (SEQ + REC), while
+ * that pattern plays; UNDO swaps it with the pattern, so again is REDO. In RAM */
+static seq_pattern_t undo_pat;
+static int8_t undo_of = -1;                     /* its pattern; -1: none (another pattern since, or none yet) */
+static uint8_t undo_done;                       /* 1: undone (HOME + SEQ again: REDO) */
+/* (0.49) ALGO: the extra controls of the engines a track left (algo_keep), two a track, the latest first. In RAM:
+ * power-off forgets them */
+#define ALGO_KEPT 2u
+typedef struct {
+    uint8_t used, engine, flags;             /* flags: GRAV_CUSTOM_FM's bit */
+    int8_t preset;
+    uint8_t edited;
+    uint8_t value[GRAV_CONTROL_BYTES];
+} algo_kept_t;
+static algo_kept_t algo_kept[SYNTH_TRACKS][ALGO_KEPT];
 /* (0.41) a chain: HOME held, white keys one after another: the patterns in that order, round (0.41.1: each once, a
  * key again not added; stopping ends it). pos: the one playing (-1: the first, still queued); turns: the sequencer's
  * pattern ends seen; build: the keys while HOME is held (two or more make the chain when it is let go) */
@@ -1068,6 +1083,9 @@ void app_init(void)
     while (bank_tidy(&bank))
         ;
     copy_from = clip_from = -1;              /* (0.40: a copy kept, its number not) */
+    undo_of = -1;                            /* (0.49) nothing to undo, no engine's controls kept, at power-on */
+    undo_done = 0;
+    memset(algo_kept, 0, sizeof algo_kept);
     if (bank_count(&bank, BANK_LIVE) == (bank_pattern(&bank, BANK_CLIP) ? 1u : 0u)) {   /* (the copy is no pattern) */ /* none yet: 0.17's pattern and before (OBJ_SEQ, OBJ_DRUMS) is pattern 1 */
         union { seq_record_t r; seq_pattern_v1_t v1; seq_drum_record_t d; } rec;
         const int n = plat_store_load(OBJ_SEQ, &rec, sizeof rec);
@@ -1205,6 +1223,8 @@ static struct {
     uint8_t full_said;                   /* (no free slot while playing: said once) */
     uint8_t copy_req, bank_copy;         /* (0.40) HOME + OCT-: the pattern to copy (into BANK_CLIP); its copy being
                                           * written */
+    uint8_t confirm;                     /* (0.49) HOME held: the button pressed once, asking (B_REC: CLEAR, B_OCTUP:
+                                          * PASTE); again, it acts. 0: none */
     uint8_t shown_pattern;               /* the pattern announced, + 1 (0: none yet) */
     uint32_t save_gen;                   /* the edits the save under way holds */
     uint32_t quiet_at, tidy_at, blink_at;   /* the last sound (stale copies erased 3 s after), an erase, a blink */
@@ -2518,9 +2538,40 @@ static void pattern_replaced(void)           /* (the tracks' locks heard so far:
     ui.redraw = 1;
 }
 
-static void pattern_paste(void)
+static void undo_keep(void)                  /* (0.49) under the lock: the pattern as it is, for UNDO */
+{
+    memcpy(&undo_pat, &seq.pat, sizeof undo_pat);
+    undo_of = (int8_t)seq.pattern;
+    undo_done = 0;
+}
+
+/* (0.49) HOME + SEQ: the pattern and the one kept swapped (UNDO, again REDO), while the pattern kept plays */
+static void pattern_undo(void)
 {
     char t[16];
+    if (undo_of < 0 || undo_of != (int8_t)seq.pattern) {
+        undo_of = -1;
+        app_say("UNDO", "NOTHING");
+        return;
+    }
+    uint32_t f = plat_lock();
+    uint32_t *a = (uint32_t *)(void *)&seq.pat, *b = (uint32_t *)(void *)&undo_pat;
+    for (uint32_t i = 0; i < sizeof undo_pat / 4u; i++) {
+        const uint32_t x = a[i];
+        a[i] = b[i];
+        b[i] = x;
+    }
+    pattern_replaced();
+    plat_unlock(f);
+    undo_done ^= 1u;
+    pattern_text(seq.pattern, t);
+    app_say(undo_done ? "UNDO" : "REDO", t);
+}
+
+/* HOME + OCT+: the copy into the pattern playing (0.49: asked first, ask; HOME + SEQ undoes it) */
+static void pattern_paste(int ask)
+{
+    char t[24], k[4];
     if (ui.copy_req || ui.bank_copy) {       /* (the copy still on its way into the flash: a moment) */
         app_say("PASTE", "WAIT");
         return;
@@ -2530,7 +2581,19 @@ static void pattern_paste(void)
         app_say("PASTE", "NOTHING COPIED");
         return;
     }
+    if (ask) {
+        t[0] = 0;
+        text_cat(t, "PASTE INTO ");
+        int_text(seq.pattern + 1, k);
+        text_cat(t, k);
+        text_cat(t, "?");
+        ui.confirm = B_OCTUP;
+        ui.redraw = 1;
+        app_say(t, "OCT+ AGAIN");
+        return;
+    }
     uint32_t f = plat_lock();
+    undo_keep();
     seq_replace(&seq, src);
     pattern_replaced();
     plat_unlock(f);
@@ -2538,10 +2601,26 @@ static void pattern_paste(void)
     app_say("PASTE", t);
 }
 
-static void pattern_clear(void)
+/* HOME + REC: the pattern playing emptied (0.49: asked first, ask; HOME + SEQ undoes it) */
+static void pattern_clear(int ask)
 {
-    char t[16];
+    char t[24];
+    if (ask) {
+        t[0] = 0;
+        text_cat(t, "CLEAR ");
+        {
+            char p[16];
+            pattern_text(seq.pattern, p);
+            text_cat(t, p);
+        }
+        text_cat(t, "?");
+        ui.confirm = B_REC;
+        ui.redraw = 1;
+        app_say(t, "REC AGAIN");
+        return;
+    }
     uint32_t f = plat_lock();
+    undo_keep();
     seq_replace(&seq, 0);
     pattern_replaced();
     plat_unlock(f);
@@ -2972,6 +3051,7 @@ static void pan_turn(uint32_t index, int32_t e)
 static void track_clear(void)
 {
     uint32_t f = plat_lock();
+    undo_keep();                             /* (0.49: HOME + SEQ undoes it) */
     for (uint32_t i = 0; i < SEQ_STEPS; i++)
         TRK.step[i].on = 0;
     seq_lock_clear(&seq.pat, track_sel, -1); /* (0.35: its locks too) */
@@ -3317,13 +3397,19 @@ static void key_down(uint32_t k)
     const uint32_t bit = 1u << k;
     const int w = key_index(WHITE_KEYS, 16, k), b = key_index(BLACK_KEYS, 11, k);
     if (ui.preset_down) {
+        const int shown = ui.preset_shown;   /* (0.49) a key before the slots are shown: shows them, saves nothing
+                                              * (until 0.48 it saved, unseen) */
         ui.key_preset |= bit;
         ui.preset_used = ui.preset_shown = 1;
-        if (w >= 0)
+        ui.redraw = 1;
+        if (w >= 0 && shown)
             preset_save_slot(16u * ui.preset_page + (uint32_t)w);
+        else if (w >= 0)
+            app_say("KEY AGAIN", "TO SAVE");
     } else if (ui.home_down) {
         ui.key_pat |= bit;
         ui.home_used = 1;
+        ui.confirm = 0;                      /* (0.49: a pattern picked, CLEAR or PASTE asked no more) */
         if (w >= 0 && !chain.bn)             /* the first: that pattern, as before */
             pattern_pick(w);
         int have = 0;                        /* (0.41.1: each pattern once) */
@@ -3496,15 +3582,22 @@ static void octave_press(int32_t e)
  * and the knobs) */
 static void button_press(uint32_t k)
 {
-    if (ui.home_down && (k == B_OCTDN || k == B_OCTUP || k == B_REC)) {   /* (0.40) HOME held: the pattern's COPY,
-                                                                         * PASTE, CLEAR (no page change after) */
+    if (ui.home_down && (k == B_OCTDN || k == B_OCTUP || k == B_REC || k == B_SEQ)) {   /* (0.40) HOME held: the
+                                                                         * pattern's COPY, PASTE, CLEAR (no page change
+                                                                         * after); 0.49: PASTE and CLEAR asked first,
+                                                                         * SEQ UNDO */
+        const int asked = ui.confirm == k;
         ui.home_used = 1;
+        ui.confirm = 0;
         if (k == B_OCTDN)
             pattern_copy();
+        else if (k == B_SEQ)
+            pattern_undo();
         else if (k == B_OCTUP)
-            pattern_paste();
+            pattern_paste(!asked);
         else
-            pattern_clear();
+            pattern_clear(!asked);
+        ui.redraw = 1;
         return;
     }
     if (pb.open) {
@@ -3667,6 +3760,7 @@ static void buttons_let_go(uint32_t btn)
         save_let_go();
     if (ui.home_down && !(btn & 1u << B_HOME)) {
         ui.home_down = 0;
+        ui.confirm = 0;                      /* (0.49: CLEAR or PASTE asked, HOME let go: not done) */
         if (chain.bn >= 2u)                  /* (0.41) two or more patterns picked: the chain */
             chain_start();
         chain.bn = 0;
@@ -3801,17 +3895,80 @@ static void page_knob_turn(uint32_t index, int32_t e)
     app_say(param_name(active_page, index), t);
 }
 
-/* ALGO: the selected track's engine, in Plaits' order (a drum track: its six drums); its sound the engine's own,
- * its first page, its splash a moment. The presets' browser closes (0.27) */
+/* (0.49) ALGO: the engines a track left, their extra controls (and the preset they were), two a track, the latest
+ * first (algo_kept, above); ALGO back on one brings them back. An engine left as it comes (its controls AUTO, no
+ * preset) is not kept, so turning through engines on the way forgets nothing */
+
+static void algo_forget(uint32_t t, uint32_t engine)
+{
+    for (uint32_t i = 0; i < ALGO_KEPT; i++)
+        if (algo_kept[t][i].used && algo_kept[t][i].engine == engine) {
+            for (uint32_t j = i; j + 1u < ALGO_KEPT; j++)
+                algo_kept[t][j] = algo_kept[t][j + 1u];
+            algo_kept[t][ALGO_KEPT - 1u].used = 0;
+            return;
+        }
+}
+
+static void algo_keep(uint32_t t, uint32_t engine)
+{
+    const grav_controls_t *c = &set.controls[t];
+    int edited = (c->flags & GRAV_CUSTOM_FM) || preset_id[t] != PRESET_CUSTOM;
+    for (uint32_t i = 0; i < GRAV_CONTROL_BYTES && !edited; i++)
+        edited = c->value[i] != GRAV_AUTO;
+    algo_forget(t, engine);
+    if (!edited)
+        return;
+    for (uint32_t j = ALGO_KEPT - 1u; j > 0; j--)
+        algo_kept[t][j] = algo_kept[t][j - 1u];
+    algo_kept_t *k = &algo_kept[t][0];
+    k->used = 1;
+    k->engine = (uint8_t)engine;
+    k->flags = (uint8_t)(c->flags & GRAV_CUSTOM_FM);
+    k->preset = preset_id[t];
+    k->edited = (uint8_t)(ui.preset_edited >> t & 1u);
+    memcpy(k->value, c->value, GRAV_CONTROL_BYTES);
+}
+
+static int algo_back(uint32_t t, uint32_t engine)   /* 1: the engine's controls as it was left */
+{
+    for (uint32_t i = 0; i < ALGO_KEPT; i++) {
+        const algo_kept_t *k = &algo_kept[t][i];
+        if (!k->used || k->engine != engine)
+            continue;
+        const uint32_t f = plat_lock();
+        set.controls[t].flags = (uint8_t)((set.controls[t].flags & ~GRAV_CUSTOM_FM) | k->flags);
+        memcpy(set.controls[t].value, k->value, GRAV_CONTROL_BYTES);
+        plat_unlock(f);
+        preset_t p;
+        preset_capture(t, &p);
+        const int id = preset_match(&user_presets, &p);
+        const int edited = id == PRESET_CUSTOM && k->preset != PRESET_CUSTOM;   /* (a knob turned since: its *) */
+        preset_id[t] = (int8_t)(id != PRESET_CUSTOM ? id : k->preset);
+        if (edited || (id == PRESET_CUSTOM && k->edited))
+            ui.preset_edited |= (uint8_t)(1u << t);
+        else
+            ui.preset_edited &= (uint8_t)~(1u << t);
+        algo_forget(t, engine);
+        return 1;
+    }
+    return 0;
+}
+
+/* ALGO: the selected track's engine, in Plaits' order (a drum track: its six drums); its sound the engine's own (0.49:
+ * or as it was left, algo_back), its first page, its splash a moment. The presets' browser closes (0.27) */
 static void algo_turn(int32_t e)
 {
     pb_close();
     uint8_t *engine = track_engine(track_sel);
+    algo_keep(track_sel, *engine);
     *engine = (uint8_t)(SYNTH_IS_DRUM(track_sel) ? grav_drum_step(*engine, e) : grav_engine_step(*engine, e));
     set_dirty = 1;
-    preset_id[track_sel] = PRESET_CUSTOM;
-    ui.preset_edited &= (uint8_t)~(1u << track_sel);
-    controls_auto(track_sel);
+    if (!algo_back(track_sel, *engine)) {
+        preset_id[track_sel] = PRESET_CUSTOM;
+        ui.preset_edited &= (uint8_t)~(1u << track_sel);
+        controls_auto(track_sel);
+    }
     ui.sound_page[track_sel] = 0;
     if (IS_SOUND_PAGE(active_page))
         sound_activate(0);
@@ -5790,9 +5947,16 @@ static void draw_patterns(void)
                     !chain.bn && (int32_t)i == chain.pos ? C_HI : C_WHITE);
         }
     } else {
-        cv_text(12, 129, &FONT_XS, "OCT- COPY", C_DIM);
-        cv_text(120 - text_w(&FONT_XS, "OCT+ PASTE") / 2, 129, &FONT_XS, "OCT+ PASTE", C_DIM);
-        cv_text(228 - text_w(&FONT_XS, "REC CLEAR"), 129, &FONT_XS, "REC CLEAR", C_DIM);
+        /* (0.49) and SEQ UNDO (REDO once undone), lit while there is one; PASTE or CLEAR lit while it asks */
+        const char *const what[4] = {"OCT- COPY", "OCT+ PASTE", "REC CLEAR", undo_done ? "SEQ REDO" : "SEQ UNDO"};
+        const uint16_t hue[4] = {C_DIM, ui.confirm == B_OCTUP ? C_HI : C_DIM, ui.confirm == B_REC ? C_HI : C_DIM,
+                                 undo_of >= 0 ? C_GRAY : C_DIM};
+        int32_t w = 0;
+        for (uint32_t i = 0; i < 4; i++)
+            w += text_w(&FONT_T, what[i]);
+        const int32_t gap = (216 - w) / 3;
+        for (int32_t i = 0, x = 12; i < 4; x += text_w(&FONT_T, what[i]) + gap, i++)
+            cv_text(i == 3 ? 228 - text_w(&FONT_T, what[3]) : x, 130, &FONT_T, what[i], hue[i]);
     }
     if (seq.next != SEQ_NO_PATTERN) {
         cv_text(150, 24, &FONT_XS, "NEXT", C_GRAY);
@@ -6365,7 +6529,7 @@ static void draw_battery(int batt)
 }
 
 /* the header: the name; the song's tempo in the middle (the theme's colour: a MIDI clock in's, leading); the pattern
- * and PLAY (a triangle), STOP (a square) or REC (a red dot) (0.27); the battery */
+ * and PLAY (a triangle), STOP (a square) or REC (a red dot) (0.27); LOCK mode's padlock (0.49); the battery */
 static void draw_header(void)
 {
     char t[4];
@@ -6394,6 +6558,13 @@ static void draw_header(void)
             cv_rect(180 + k, 11 + k / 2, 1, 9 - (k / 2) * 2, C_HI);
     } else
         cv_rect(180, 11, 8, 8, C_GRAY);
+    if (ui.lock_mode) {                      /* (0.49) LOCK mode on: a padlock, on every page */
+        cv_rect(193, 8, 4, 1, C_HI);         /* its shackle */
+        cv_rect(192, 9, 1, 4, C_HI);
+        cv_rect(197, 9, 1, 4, C_HI);
+        cv_rect(191, 13, 8, 7, C_HI);        /* its body, a keyhole in it */
+        cv_rect(194, 15, 2, 3, C_BLACK);
+    }
     draw_battery(plat_battery());
     cv_blit(0, 0);
 }
@@ -6701,6 +6872,8 @@ void app_frame(void)
     }
     input();
     patterns();
+    if (undo_of >= 0 && undo_of != (int8_t)seq.pattern)   /* (0.49) another pattern playing: nothing to undo */
+        undo_of = -1;
     presets_poll();
     files_poll(now);                         /* (0.46) */
     speak();
@@ -7073,6 +7246,14 @@ int app_expect(const char *what, int *got)
         *got = (int)param_value(active_page, (uint32_t)atoi(what + 5) % 3u);
     else if (!strcmp(what, "fm_custom"))
         *got = !!(set.controls[track_sel].flags & GRAV_CUSTOM_FM);
+    else if (!strcmp(what, "controls_auto")) {   /* (0.49) the selected track's extra controls all AUTO */
+        *got = 1;
+        for (uint32_t i = 0; i < GRAV_CONTROL_BYTES; i++)
+            if (set.controls[track_sel].value[i] != GRAV_AUTO) *got = 0;
+    } else if (!strcmp(what, "undo"))        /* (0.49) a pattern to undo to (its number), -1 none */
+        *got = undo_of;
+    else if (!strcmp(what, "confirm"))       /* (0.49) PASTE or CLEAR asking: the button's (plat.h), 0 none */
+        *got = ui.confirm;
     else if (!strcmp(what, "preset_grid"))
         *got = ui.preset_shown;
     else if (!strcmp(what, "place"))         /* (0.48) the name a sound saved takes: places.h's, from 0 */

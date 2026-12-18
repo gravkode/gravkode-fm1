@@ -67,7 +67,7 @@ From the top:
 - **The header:** the selected track's engine (since 0.30; Terykons before), as SELECT and ALGO change it;
   in the middle the tempo, the whole song's, in BPM (in the theme's teal while a MIDI clock coming in
   leads, section 5); the pattern playing (P01) and a triangle while it plays, a square stopped, a red dot recording
-  (0.27); the battery: three bars, green when full, yellow, then red; a lightning bolt while the FM-1
+  (0.27); a padlock while LOCK mode is on, on every page (0.49); the battery: three bars, green when full, yellow, then red; a lightning bolt while the FM-1
   runs on USB power. The page you are on is the one whose button blinks (faster on its second and third pages).
   Terykons starts on HOME, the terricons (section 5).
 - **The track selected** (S1 to S4, D1 to D4) and its engine, by its name. Turning SELECT shows the eight tracks for a
@@ -96,12 +96,12 @@ From the top:
 | --- | --- |
 | Keys | Play, with velocity (or a fixed one: GLO). 27 keys, F3 to G5 at OCT +0. On the TEMPO page (0.38): tap the tempo |
 | OCT- / OCT+ | The octave, -2 to +2. Keys held keep their notes until they are let go. In step mode: the pages |
-| ALGO (knob) | The selected track's engine: all 24 in Plaits' order, round from the last to the first; a drum track's: its drum, one of six (section 6). Each turn shows the engine's splash for a moment |
+| ALGO (knob) | The selected track's engine: all 24 in Plaits' order, round from the last to the first; a drum track's: its drum, one of six (section 6). Each turn shows the engine's splash for a moment. An engine left with its extra controls turned or a preset on comes back as it was left (0.49, section 6) |
 | PRESET (knob) | The presets' browser (0.27, section 9): every sound the track can play, engine after engine; each chosen plays at once, the engine changing with it. OCT+ its engine's alone, OCT- back as it was; it closes 3 s after the last turn. A sound changed after its preset reads its name with a * |
 | SELECT (knob) | The track: S1 to S4, then D1 to D4, on every page (the keys, MIDI in, PRESET, OSC, VOICES and the steps are for it); while step recording, the step |
 | K1, K2, K3 | The page's three parameters (the GLO page: its settings) |
 | K4 | The pattern: the next one (section 5) |
-| HOME | Home (0.46): from every page HOME's terricons (every track, 0.28); on them, TEMPO (0.36.2: TEMPO, SWING, LENGTH); on TEMPO, the terricons again. From step mode: the terricons. Hold HOME and a white key: choose a pattern (several one after another: a chain, 0.41); with OCT-, OCT+, REC: copy, paste, clear it (0.40, section 5) |
+| HOME | Home (0.46): from every page HOME's terricons (every track, 0.28); on them, TEMPO (0.36.2: TEMPO, SWING, LENGTH); on TEMPO, the terricons again. From step mode: the terricons. Hold HOME and a white key: choose a pattern (several one after another: a chain, 0.41); with OCT-, OCT+, REC: copy, paste, clear it (0.40; 0.49: paste and clear pressed twice), with SEQ: undo (0.49, section 5) |
 | LFO | The MOD page: the selected synth track's LFO RATE, LFO DEPTH, LFO DEST |
 | ENV | The ENV page: the selected synth track's ATTACK, DECAY, RELEASE |
 | GLO | The GLO page: VOICES, VELOCITY, METRONOME; again MIDI (0.39: the tracks' channels, IN, CLOCK); again USB (0.42: the computer's inputs, the mix and each track on its own); again SCREEN (THEME, the screen's colours; SKY; SHOW, 0.44: the show, section 5); again DEBUG (section 11) |
@@ -111,9 +111,9 @@ From the top:
 | SEL | The MIXER (section 4), from every page; SEL again: PAN (0.43, each track's place from left to right); again: back to the page it was opened on (0.48: step mode as it was; a sound page, the track's own, another track chosen meanwhile or not) |
 | SEQ | Step mode: every track on the screen, the white keys their steps (section 5). Lit while on. SEQ again (0.31): the selected track alone, a synth track's notes as a piano roll, a drum track's 64 steps; a third time: back to the page it was pressed on |
 | PLAY | The sequencer: start, stop. Green on each beat while it plays; red while recording |
-| REC | Stopped: step recording; playing: live recording (section 5). Held SEQ, then REC: the selected track cleared |
+| REC | Stopped: step recording; playing: live recording (section 5). Held SEQ, then REC: the selected track cleared (HOME + SEQ undoes it, 0.49) |
 | MASTER | The volume, glided: no step in the sound |
-| SAVE | Tap: stores settings and pattern, the white keys lighting one after another, first to last (0.31). Hold: user preset slots; SELECT the sound's name, a place of Donetsk oblast (0.48); OCT-/+ changes page, a white key saves/replaces the slot. Lit while changes remain unsaved (section 9) |
+| SAVE | Tap: stores settings and pattern, the white keys lighting one after another, first to last (0.31). Hold: user preset slots; SELECT the sound's name, a place of Donetsk oblast (0.48); OCT-/+ changes page, a white key saves/replaces the slot once the slots show (0.49: a key before only shows them). Lit while changes remain unsaved (section 9) |
 
 The page shown has its button blinking: slowly on a button's first page, faster on the next (FX: HALL, TAPE,
 ECHO; ARP: ARP, ARP 2; HOME: the terricons, TEMPO; EDIT: OSC or DRUM, then the other sound pages; GLO: GLO, MIDI,
@@ -312,7 +312,7 @@ in the centre. In USB audio (section 10) the mix on 1-2 has the pans; each track
 
 ### GLO (GLO)
 
-![The GLO page: the voices of S1..S4 and those free, S1's VOICES MONO, VELOCITY ON, METRONOME REC; ID FM-1_73004800, the identity of 0.48.0](img/screen-glo.png "The GLO page")
+![The GLO page: the voices of S1..S4 and those free, S1's VOICES MONO, VELOCITY ON, METRONOME REC; ID FM-1_73004900, the identity of 0.49.0](img/screen-glo.png "The GLO page")
 
 The firmware and its global settings:
 
@@ -595,13 +595,13 @@ stopped. SEQ let go then does not switch step mode.
 
 ### Parameter locks (EDIT, 0.35)
 
-![LOCK on the OSC page: S1's step 3 held, INVERSION 35 and CHORD 97 locked on it (in the theme's colour, marked), WAVE the track's own 50; in the bottom band the 16 steps on the white keys, the notes in S1's colour, steps 3, 6 and 7 marked as locked, step 3 held; LOCK; STEP 3 LOCKS 2](img/screen-lock.png "LOCK")
+![LOCK on the OSC page, its padlock in the header (0.49): S1's step 3 held, INVERSION 35 and CHORD 97 locked on it (in the theme's colour, marked), WAVE the track's own 50; in the bottom band the 16 steps on the white keys, the notes in S1's colour, steps 3, 6 and 7 marked as locked, step 3 held; LOCK; STEP 3 LOCKS 2](img/screen-lock.png "LOCK")
 
 A step can have its own value of a track's knobs: a parameter lock. It holds from the step until the track's next step
 that plays or locks; a step that plays without locks brings the track's own knobs back, and so does stopping.
 
 - **LOCK mode:** hold EDIT for 0.4 s and let it go (0.46; a tap until 0.45; a tap now opens the sound pages), lit
-  while on. On every page the white keys are then the selected track's steps (OCT- and
+  while on, and a padlock in the header on every page (0.49). On every page the white keys are then the selected track's steps (OCT- and
   OCT+ the other pages of 16), the black keys the tracks, as in step mode. A step locked or held is lit, one with a
   note half lit. The bottom band shows the 16 steps (a note in the track's colour, a lock marked white) and LOCK.
 - **A lock:** hold a step (or several) and turn a knob: each held step locks it, from its own lock or the track's
@@ -631,7 +631,7 @@ it): a swung hi-hat over a straight kick, say.
 
 ### Patterns (HOME held, K4)
 
-![HOME held: the sixteen patterns, pattern 1 playing (lit), pattern 2 next (blinking), pattern 3 with steps (underlined), the others empty (dim); under them OCT- COPY, OCT+ PASTE, REC CLEAR](img/screen-patterns.png "The patterns")
+![HOME held: the sixteen patterns, pattern 1 playing (lit), pattern 2 next (blinking), pattern 3 with steps (underlined), the others empty (dim); under them OCT- COPY, OCT+ PASTE, REC CLEAR, SEQ UNDO](img/screen-patterns.png "The patterns")
 
 There are sixteen patterns. Each has its own steps, LENGTH for each track, and SWING. The sound of the tracks (their
 engines, knobs and voices) and the TEMPO are the song's: the same whichever pattern plays.
@@ -651,9 +651,15 @@ engines, knobs and voices) and the TEMPO are the song's: the same whichever patt
 - **Copy, paste, clear (0.40)**, as on Elektron's machines, with HOME held: **OCT-** copies the pattern playing (COPY
   and its number at the grid's top), **OCT+** pastes the copy into the pattern playing, **REC** clears it (every
   step, lock, LENGTH and SWING as an empty pattern's). To copy one pattern into another: copy it, pick the other, paste.
-  A paste or a clear is heard at once, playing or not (the tracks go on from where they are), and is saved as any
-  edit. The octave, REC and the page stay as they were. The copy is kept in the flash across a restart (PASTE then
-  no longer knows its number); PASTE NOTHING COPIED if there is none. There is no undo.
+  **Paste and clear ask first (0.49):** the first press says PASTE INTO 2? OCT+ AGAIN or CLEAR PATTERN 1? REC AGAIN
+  (its hint lit at the grid's foot), the second, HOME still held, does it; HOME let go or a pattern picked, nothing
+  is done. A paste or a clear is heard at once, playing or not (the tracks go on from where they are), and is saved as
+  any edit. The octave, REC and the page stay as they were. The copy is kept in the flash across a restart (PASTE then
+  no longer knows its number); PASTE NOTHING COPIED if there is none.
+- **Undo (0.49):** HOME held, **SEQ** brings the pattern back as it was before its last paste, clear or a track's clear
+  (SEQ held, REC): UNDO PATTERN 1. Again, it is done again (REDO), and so on. SEQ UNDO at the grid's foot is lit while
+  there is something to undo. It lasts while that pattern plays: another pattern picked (or a chain moving on), and
+  UNDO NOTHING. It is kept in RAM, not across a restart.
 
 Stopped, the pattern changes at once. Playing, the one picked is queued (NEXT, blinking) and comes in at the end
 of the pattern playing: when its longest track with steps comes round (a pattern with no steps: every 16 steps).
@@ -683,7 +689,11 @@ tempo (0.15's, of one track, as S1's; 0.16's with the drum tracks empty).
 ALGO steps the selected track's engine through all 24 engines of Plaits, in Plaits' own order: its first sixteen,
 then the eight its firmware 1.2 added. K1 is TIMBRE, K2 MORPH, K3 HARMONICS; their screen labels describe the engine (FM 2-OP: INDEX, FEEDBACK, RATIO;
 WAVESHAPE: FOLD, ASYMMETRY, CURVE). What they do, engine by engine, is
-below. On a drum track ALGO steps among six drums alone, each with its DRUM and SHAPE knobs (section 4):
+below. **ALGO remembers (0.49):** an engine left with its extra controls turned (EDIT's pages after OSC) or a preset on
+keeps them, two engines a track, the latest; ALGO back on it brings them back, and its preset's name (marked * if the
+sound was edited). Engines turned through on the way, left as they came, are not kept, so they push nothing out. An
+engine not kept comes as it always did: its extra controls AUTO, the preset CUSTOM. Kept in RAM, not across a
+restart. On a drum track ALGO steps among six drums alone, each with its DRUM and SHAPE knobs (section 4):
 
 | Drum | What it is |
 | --- | --- |
@@ -887,7 +897,8 @@ and LFO (0.37). Track assignment, VOICES, FX, tempo and patterns are outside the
 controls differ. Factory starting points still need musical refinement by listening on the FM-1.
 
 Hold SAVE for 300 ms to open the 64-slot grid. OCT-/+ chooses one of four pages of sixteen; the sixteen white keys
-save the selected track's sound to the corresponding slot, **replacing it if occupied**. Lit slots contain a
+save the selected track's sound to the corresponding slot, **replacing it if occupied**. A white key pressed before the
+grid shows only shows it (KEY AGAIN TO SAVE; 0.49: until 0.48 it saved, unseen); press it again to save. Lit slots contain a
 preset; S/D marks its track kind. Release SAVE to close. Holding SAVE without
 choosing a key closes without saving settings.
 
