@@ -952,13 +952,14 @@ engines, knobs and voices) and the TEMPO are the song's: the same whichever patt
   done. A paste or a clear is heard at once, playing or not (the tracks go on from where they are), and is saved as
   any edit. The octave, REC and the page stay as they were. The copy is kept in the flash across a restart (PASTE then
   no longer knows its number); PASTE NOTHING COPIED if there is none.
-- **Undo:** HOME held, **SEQ** brings the pattern back as it was before the last thing that took something from it:
-  a paste, a clear, a track's clear (SEQ held, REC), a step turned off or its locks cleared, a take recorded (all of
-  it, from its first note), an erase while recording, the steps' sounds PRESET chose: UNDO PATTERN 1. Again, it is
-  done again (REDO), and so on. If a preset replaced a track's sound since (PRESET turned, the browser closed), that
-  sound comes back instead: UNDO S1 SOUND. SEQ UNDO at the grid's foot is lit while there is something to undo. A
-  pattern's lasts while that pattern plays: another pattern picked (or a chain moving on), and UNDO NOTHING. It is
-  kept in RAM, not across a restart.
+- **Undo:** HOME held, **SEQ** brings the pattern back as it was before the last thing that took something from it: a
+  paste, a clear, a track's clear (SEQ held, REC), a step turned off or its locks cleared, a take recorded (all of it,
+  from its first note), an erase while recording, the steps' sounds PRESET chose: UNDO PATTERN 1. Again, it is done
+  again (REDO), and so on. A demo's tempo and effect go and come back with it: a demo pasted and undone, the tempo and
+  the effect are again as they were before the paste. If a preset replaced a track's sound since (PRESET turned, the
+  browser closed), that sound comes back instead: UNDO S1 SOUND. SEQ UNDO at the grid's foot is lit while there is
+  something to undo. A pattern's lasts while that pattern plays: another pattern picked (or a chain moving on), and UNDO
+  NOTHING. It is kept in RAM, not across a restart.
 
 Stopped, the pattern changes at once. Playing, the one picked is queued (NEXT, blinking) and comes in at the end
 of the pattern playing: when its longest track with steps comes round (a pattern with no steps: every 16 steps).

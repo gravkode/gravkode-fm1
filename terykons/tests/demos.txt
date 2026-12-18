@@ -171,3 +171,102 @@ wait 1500
 expect pattern 6
 expect fx0 20
 expect fx5 28
+# (0.58.1) UNDO of a paste brings the song's tempo and effect back with the pattern. Stopped: HYPNOTIC TECHNO copied;
+# pattern 7 (its own none) at TEMPO 100 with HALL off; HYPNOTIC TECHNO pasted into it: 132, its HALL (20, as turned);
+# UNDO: 100 and HALL off again; REDO: 132 and 20
+expect seq_playing 0
+press HOME
+wait 30
+key 2 down 100 0
+wait 30
+key 2 up
+release HOME
+wait 300
+expect pattern 1
+expect bpm 132
+press HOME
+wait 400
+tap OCT-
+wait 100
+release HOME
+wait 30
+said COPY PATTERN 2
+press HOME
+wait 30
+key 11 down 100 0
+wait 30
+key 11 up
+release HOME
+wait 300
+expect pattern 6
+expect page 8
+tap HOME
+wait 30
+expect page 16
+turn K1 -32
+wait 30
+expect bpm 100
+tap FX
+wait 30
+turn K1 -20
+wait 30
+expect fx0 0
+press HOME
+wait 30
+tap OCT+
+wait 30
+tap OCT+
+wait 30
+release HOME
+wait 30
+said PASTE PATTERN 2
+expect bpm 132
+expect fx0 20
+press HOME
+wait 30
+tap SEQ
+wait 30
+release HOME
+wait 30
+said UNDO PATTERN 7
+expect bpm 100
+expect fx0 0
+press HOME
+wait 30
+tap SEQ
+wait 30
+release HOME
+wait 30
+said REDO PATTERN 7
+expect bpm 132
+expect fx0 20
+# a demo pasted over a demo: DUB TECHNO (120, HALL 25) under HYPNOTIC TECHNO (132); UNDO: DUB TECHNO's own again
+press HOME
+wait 30
+key 0 down 100 0
+wait 30
+key 0 up
+release HOME
+wait 300
+expect pattern 0
+expect bpm 120
+expect fx0 25
+press HOME
+wait 30
+tap OCT+
+wait 30
+tap OCT+
+wait 30
+release HOME
+wait 30
+expect bpm 132
+expect fx0 20
+press HOME
+wait 30
+tap SEQ
+wait 30
+release HOME
+wait 30
+said UNDO PATTERN 1
+expect bpm 120
+expect fx0 25

@@ -163,6 +163,9 @@ static int8_t undo_of = -1;                     /* its pattern; -1: none (anothe
 static uint8_t undo_done;                       /* 1: undone (HOME + SEQ again: REDO) */
 static uint8_t undo_sound;                      /* 1: HOME + SEQ swaps a track's sound back (undo_snd: a preset chosen
                                                  * since the pattern was last kept); 0: the pattern */
+static uint16_t undo_bpm;                       /* (0.58.1) the song's tempo and effect (FX_N, QUALITY) on the other
+                                                 * side of UNDO: back when a pattern of its own (a demo) goes */
+static uint8_t undo_fx[FX_N + 1u];
 /* ALGO: the extra controls of the engines a track left (algo_keep), two a track, the latest first. In RAM:
  * power-off forgets them */
 #define ALGO_KEPT 2u

@@ -100,12 +100,41 @@ static void pattern_replaced(void)           /* (the tracks' locks heard so far:
     ui.redraw = 1;
 }
 
-static void undo_keep(void)                  /* under the lock: the pattern as it is, for UNDO */
+static void undo_keep(void)                  /* under the lock: the pattern as it is, for UNDO; the song's tempo and
+                                              * effect with it (0.58.1) */
 {
     memcpy(&undo_pat, &seq.pat, sizeof undo_pat);
     undo_of = (int8_t)seq.pattern;
     undo_done = 0;
     undo_sound = 0;
+    undo_bpm = seq.bpm;
+    for (uint32_t i = 0; i < FX_N; i++)
+        undo_fx[i] = (uint8_t)fx_params[i];
+    undo_fx[FX_N] = (uint8_t)fx_quality;
+}
+
+/* (0.58.1) under the lock, the patterns swapped by UNDO: the song's tempo and effect swapped with them. The pattern
+ * come back with its own (a demo's): its own (the effect: pattern_replaced). The one gone with its own, the one come
+ * back without: the song's from before it came. Neither with its own: the song's as they are (a setting, not the
+ * take's) */
+static void undo_song(void)
+{
+    const uint16_t bpm = seq.bpm;
+    uint8_t fx[FX_N + 1u];
+    for (uint32_t i = 0; i < FX_N; i++)
+        fx[i] = (uint8_t)fx_params[i];
+    fx[FX_N] = (uint8_t)fx_quality;
+    if (seq.pat.flags & SEQ_PAT_TEMPO)
+        seq.bpm = seq.pat.bpm;
+    else if (undo_pat.flags & SEQ_PAT_TEMPO)
+        seq.bpm = undo_bpm;
+    if (!(seq.pat.flags & SEQ_PAT_FX) && (undo_pat.flags & SEQ_PAT_FX)) {
+        for (uint32_t i = 0; i < FX_N; i++)
+            fx_params[i] = undo_fx[i];
+        fx_quality = undo_fx[FX_N];
+    }
+    undo_bpm = bpm;
+    memcpy(undo_fx, fx, sizeof undo_fx);
 }
 
 static void rec_keep(void)                   /* under the lock: a take's first change, the pattern kept before it */
@@ -145,6 +174,7 @@ static void pattern_undo(void)
         a[i] = b[i];
         b[i] = x;
     }
+    undo_song();
     pattern_replaced();
     plat_unlock(f);
     undo_done ^= 1u;
