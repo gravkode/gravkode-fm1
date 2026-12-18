@@ -40,8 +40,15 @@ expect usb_mix >100
 expect usb_side 0
 midi 80 3C 00
 wait 3000
-# K2, K3: none
+# K2 (0.62): a synth track's WIDTH, back to OFF; K3: none
 turn K2 5
+wait 30
+said WIDTH S1 5%
+expect width 5
+turn K2 -5
+wait 30
+said WIDTH S1 OFF
+expect width 0
 turn K3 5
 wait 30
 expect pan 50

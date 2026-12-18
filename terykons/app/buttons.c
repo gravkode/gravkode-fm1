@@ -136,6 +136,10 @@ static void button_press(uint32_t k)
         ui.edit_down = 1;
         ui.edit_used = 0;
         ui.edit_at = plat_ms();
+        if (ui.seq_down) {                   /* (0.62) SEQ held: the track's locks on every step cleared */
+            ui.seq_used = ui.edit_used = 1;
+            lock_clear_all();
+        }
         break;
     case B_SEL:                              /* (let go: the mixer, from every page, 0.26.2) */
         ui.sel_down = 1;
@@ -181,8 +185,10 @@ static void save_let_go(void)
 static void seq_let_go(void)
 {
     ui.seq_down = 0;
-    if (ui.seq_used)
+    if (ui.seq_used) {
+        lock_hear();                         /* (0.62: the pattern's locks no longer heard alone) */
         return;
+    }
     if (ui.rec) {                            /* recording: SEQ never ends it (until 0.47 a tap did, into step
                                               * mode); held while playing, it erases */
         app_say(seq.playing ? "HOLD SEQ" : "REC ON", seq.playing ? "TO ERASE" : "REC TO STOP");

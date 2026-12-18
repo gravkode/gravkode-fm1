@@ -69,19 +69,27 @@ static uint32_t lock_first(void)            /* the first step held */
     return ui.view_page * SEQ_PAGE + (uint32_t)__builtin_ctz(ui.lock_held ? ui.lock_held : 1u);
 }
 
-static void lock_hear(void)                  /* the step held first: its locks heard (none held: the others again) */
+static int lock_all_held(void)               /* (0.62) SEQ held, a lock on every step made: those heard */
 {
+    return !ui.lock_held && ui.step_held < 0 && ui.seq_down && ui.seq_used;
+}
+
+static void lock_hear(void)                  /* the step held first: its locks heard (none held: the others again);
+                                              * (0.62) the pattern's under them, or, SEQ held, the pattern's alone */
+{
+    const int all = lock_all_held();
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
-        if (t != track_sel || !ui.lock_held)
+        if (t != track_sel || (!ui.lock_held && !all))
             lock_heard[t].mask = 0;
-    if (!ui.lock_held)
+    if (!ui.lock_held && !all)
         return;
-    uint8_t v[SEQ_LK_PARAMS];
-    const uint32_t m = seq_lock_mask(&seq.pat, track_sel, lock_first(), v);
+    uint8_t v[SEQ_LK_PARAMS], w[SEQ_LK_PARAMS];
+    const uint32_t m = all ? 0u : seq_lock_mask(&seq.pat, track_sel, lock_first(), v) & ~LK_STEP_ONLY;
+    const uint32_t ma = seq_lock_mask_all(&seq.pat, track_sel, w);
     for (uint32_t i = 0; i < SEQ_LK_PARAMS; i++)
-        if (m >> i & 1u)
-            lock_heard[track_sel].val[i] = v[i];
-    lock_heard[track_sel].mask = m;
+        if ((m | ma) >> i & 1u)
+            lock_heard[track_sel].val[i] = m >> i & 1u ? v[i] : w[i];
+    lock_heard[track_sel].mask = m | ma;
 }
 
 static void rec_keep(void);
@@ -136,11 +144,20 @@ static void held_say(uint32_t s)             /* a step held past the grid: STEP 
 static void lock_turn(uint32_t p, uint32_t index, int32_t e)
 {
     const uint32_t t = track_sel;
+    const int all = !ui.lock_held && !(ui.rec && seq.playing && ui.rec_down);   /* (0.62) SEQ held: every step's */
+    if (all) {
+        ui.seq_used = 1;                     /* (SEQ let go: no step mode) */
+        sound_hear();                        /* (the pattern's sound, if it has one: its knobs) */
+    }
     const int32_t own = lock_own(t, p);
     int32_t v = own, full = 0;
     char a[24], b[16];
     uint32_t f = plat_lock();
-    if (ui.lock_held) {
+    if (all) {
+        const int cur = seq_lock_get(&seq.pat, t, SEQ_STEP_ALL, p);
+        v = clamp((cur >= 0 ? cur : own) + e, 0, lock_top(p));
+        full = seq_lock_set(&seq.pat, t, SEQ_STEP_ALL, p, v) < 0;
+    } else if (ui.lock_held) {
         ui.lock_touched |= ui.lock_held;     /* (0.53: let go, not a tap) */
         ui.step_edited = 1;
         for (uint32_t i = 0; i < SEQ_PAGE; i++)
@@ -172,7 +189,7 @@ static void lock_turn(uint32_t p, uint32_t index, int32_t e)
         return;
     }
     a[0] = 0;
-    text_cat(a, "LOCK ");
+    text_cat(a, all ? "ALL " : "LOCK ");
     if (active_page == PAGE_OSC || active_page == PAGE_SHAPE || active_page == PAGE_CLICK ||
         active_page == PAGE_FILTER || active_page == PAGE_FLT_MOD || IS_ENV_PAGE(active_page)) {   /* (0.52: CUTOFF
                                                          * in Hz; 0.53 its FLT MOD; 0.58 CURVE as LIN, EXP; 0.59 the
@@ -195,6 +212,97 @@ static void lock_turn(uint32_t p, uint32_t index, int32_t e)
             text_cat(b, "%");
     }
     app_say(a, b);
+}
+
+/* (0.62) the track's locks on every step (SEQ held, EDIT): cleared (HOME + SEQ undoes it) */
+static void lock_clear_all(void)
+{
+    if (!seq_lock_mask_all(&seq.pat, track_sel, 0)) {
+        app_say("ALL STEPS", "NO LOCKS");
+        return;
+    }
+    uint32_t f = plat_lock();
+    undo_keep();
+    seq_lock_clear_all(&seq.pat, track_sel);
+    seq.edits++;
+    plat_unlock(f);
+    lock_hear();
+    app_say("ALL LOCKS", "CLEARED");
+    ui.redraw = 1;
+}
+
+/* (0.62) the steps held themselves (step mode's past the grid, the grid's one; not SEQ's, every step) */
+static uint32_t steps_own(uint8_t *s)
+{
+    return ui.lock_held || ui.step_held >= 0 ? steps_held(s) : 0u;
+}
+
+/* (0.62) a step's condition (ALGO, a step held): the chances down to the left of ALWAYS, the rounds to its right */
+static int32_t cond_index(int v)
+{
+    return v <= 0 ? 0 : v <= (int)SEQ_COND_PROB ? v - (int)SEQ_COND_RATIO : v - (int)SEQ_COND_PROB;
+}
+
+static int32_t cond_value(int32_t i)       /* (-1: none, ALWAYS) */
+{
+    return i < 0 ? (int32_t)SEQ_COND_RATIO + i : i > 0 ? (int32_t)SEQ_COND_PROB + i : -1;
+}
+
+/* (0.62) a step's own lock turned on the steps held: its COND (ALGO), its SLIDE (K4) */
+static void step_lock_turn(uint32_t p, int32_t e)
+{
+    uint8_t st[SEQ_PAGE];
+    char b[12];
+    const uint32_t n = steps_own(st);
+    if (!n)
+        return;
+    const int cur = seq_lock_get(&seq.pat, track_sel, st[0], p);
+    int32_t v;
+    if (p == SEQ_LK_COND)
+        v = cond_value(clamp(cond_index(cur) + e, -(int32_t)SEQ_COND_PROB, (int32_t)(SEQ_COND_MAX - SEQ_COND_PROB)));
+    else {
+        v = clamp((cur < 0 ? 0 : cur) + e, 0, (int32_t)SEQ_SLIDE_MAX);
+        if (!v)
+            v = -1;
+    }
+    int full = 0;
+    uint32_t f = plat_lock();
+    for (uint32_t k = 0; k < n; k++)
+        full |= seq_lock_set(&seq.pat, track_sel, st[k], p, v) < 0;
+    seq.edits++;
+    plat_unlock(f);
+    ui.lock_touched |= ui.lock_held;         /* (let go, not a tap) */
+    ui.step_edited = 1;
+    ui.redraw = 1;
+    if (full) {
+        app_say("LOCKS", "FULL");
+        return;
+    }
+    if (p == SEQ_LK_COND) {
+        seq_cond_text(v < 0 ? 0u : (uint32_t)v, b);
+        app_say("COND", b);
+    } else {
+        b[0] = 0;
+        if (v < 0)
+            text_cat(b, "OFF");
+        else
+            int_text(v, b);
+        app_say("SLIDE", b);
+    }
+}
+
+/* (0.62) the selected track's SPEED (SEQ held, K3 on SEQ's page): its step a 16th, an 8th, a quarter, a half */
+static const char *const SPEED_NAME[4] = {"1/16", "1/8", "1/4", "1/2"};
+static void speed_turn(int32_t e)
+{
+    const uint32_t sh = 2u * track_sel;
+    const int32_t v = clamp((int32_t)(seq.pat.speed >> sh & 3u) + e, 0, 3);
+    uint32_t f = plat_lock();
+    seq.pat.speed = (uint16_t)((seq.pat.speed & ~(3u << sh)) | (uint32_t)v << sh);
+    seq.edits++;
+    plat_unlock(f);
+    ui.seq_used = 1;                         /* (SEQ let go: no step mode) */
+    app_say("SPEED", SPEED_NAME[v]);
 }
 
 static void step_put_on(uint32_t s)          /* a step on: the last chord played (a drum: its note) */
@@ -336,7 +444,9 @@ static void seq_turn(uint32_t index, int32_t e)
         int_text((int32_t)seq_track_swing(&seq.pat, track_sel), t);
         text_cat(t, "%");
         app_say(all ? "SWING ALL" : "SWING", t);
-    } else {
+    } else if (ui.seq_down)                  /* (0.62) SEQ held: the track's SPEED */
+        speed_turn(e);
+    else {
         length_set((int32_t)TRK.length + e);
         int_text(TRK.length, t);
         app_say("LENGTH", t);

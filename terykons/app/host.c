@@ -289,6 +289,16 @@ int app_expect(const char *what, int *got)
         }
         *got = l - r;
     }
+    else if (!strcmp(what, "usb_diff")) {   /* (0.62) the mix's largest left less right, sample by sample (WIDTH) */
+        uint32_t run;
+        const int16_t *b = plat_usb_ch(0, &run);
+        int d = 0;
+        for (uint32_t i = 0; b && i < APP_BLOCK; i++) {
+            const int x = b[i * GRAV_USB_CH] - b[i * GRAV_USB_CH + 1];
+            d = (x < 0 ? -x : x) > d ? (x < 0 ? -x : x) : d;
+        }
+        *got = d;
+    }
     else if (!strncmp(what, "usb_trk", 7) || !strcmp(what, "usb_mix") || !strcmp(what, "usb_mixr")) {
         uint32_t run;
         const int16_t *b = plat_usb_ch(0, &run);
@@ -314,6 +324,21 @@ int app_expect(const char *what, int *got)
         *got = (int)ui.lock_held;
     else if (!strcmp(what, "hint"))          /* SEQ's (1) or EDIT's (2) hint shown; 0 none */
         *got = (int)ui.hint;
+    else if (!strncmp(what, "lkall", 5))     /* (0.62) the pattern's lock of knob N (on every step), -1 none */
+        *got = seq_lock_get(&seq.pat, track_sel, SEQ_STEP_ALL, (uint32_t)atoi(what + 5));
+    else if (!strncmp(what, "lkpat", 5)) {   /* (0.62) as the track plays: the pattern's lock of knob N, -1 none */
+        const uint32_t p = (uint32_t)atoi(what + 5) % SEQ_LK_PARAMS;
+        *got = lock_pat[track_sel].mask >> p & 1u ? (int)lock_pat[track_sel].val[p] : -1;
+    } else if (!strcmp(what, "speed"))       /* (0.62) the selected track's step, in the song's 16ths */
+        *got = (int)seq_track_div(&seq.pat, track_sel);
+    else if (!strcmp(what, "sliding"))       /* (0.62) the selected track's locks gliding */
+        *got = slide[track_sel].mask != 0u;
+    else if (!strcmp(what, "width"))         /* (0.62) a synth track's WIDTH, -1 a drum's */
+        *got = track_sel < SYNTH_S_TRACKS ? (int)set.width[track_sel] : -1;
+    else if (!strcmp(what, "trk_vel"))       /* (0.62) a synth track's filter VEL */
+        *got = track_sel < SYNTH_S_TRACKS ? (int)trk_vel[track_sel] : -1;
+    else if (!strncmp(what, "load.", 5))     /* (0.62) track N's (0..7) render time, tenths of a % of a block's */
+        *got = (int)(grav_track_load[(uint32_t)atoi(what + 5) % SYNTH_TRACKS] * 10.0f);
     else if (!strncmp(what, "lkon", 4))
         *got = (int)locked(track_sel, (uint32_t)atoi(what + 4) % SEQ_LK_PARAMS, -1);
     else if (!strncmp(what, "lk", 2) && strchr(what, '_'))
@@ -497,7 +522,9 @@ int app_expect(const char *what, int *got)
         int ahead;
         seq_quantize(&seq, track_sel, &ahead);
         *got = ahead;
-    } else if (!strcmp(what, "seq_hits"))    /* the selected track's notes begun by the sequencer */
+    } else if (!strcmp(what, "seq_rounds"))  /* (0.62) the selected track's rounds since PLAY */
+        *got = (int)seq.rounds[track_sel];
+    else if (!strcmp(what, "seq_hits"))    /* the selected track's notes begun by the sequencer */
         *got = (int)seq.hits[track_sel];
     else if (!strcmp(what, "rec_pos"))
         *got = ui.rec_pos;

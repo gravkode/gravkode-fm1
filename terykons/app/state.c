@@ -109,6 +109,10 @@ typedef struct {
                                                      * AMT, KEY TRACK (presets.h's order) */
     uint8_t mix_flt[SYNTH_TRACKS];       /* the mixer's FILTER on each track: 50 off, below LP, above HP */
     uint8_t mix_res[SYNTH_TRACKS];       /* and its RESONANCE */
+    /* 0.62 (a record past what a Terykons before reads: it loads the rest as it was): each synth track's filter VEL
+     * (FLT MOD's K3: velocity on its cutoff, 0 none) and its WIDTH (the mixer's PAN page, K2: 0 none) */
+    uint8_t trk_vel[SYNTH_S_TRACKS];
+    uint8_t width[SYNTH_S_TRACKS];
 } settings_t;
 #define SET_SIZE_012 20                  /* the record as 0.12 saved it: up to sky (a byte reserved then) */
 #define SET_SIZE_013 32                  /* as 0.13..0.15 saved it: up to fx_reserved[] (one sound) */
@@ -124,10 +128,12 @@ typedef struct {
 #define SET_SIZE_042 1464                /* as 0.39..0.42 saved it: up to the pans (each in the centre) */
 #define SET_SIZE_043 1472                /* as 0.43 saved it: up to SHOW (30 S) */
 #define SET_SIZE_051 1476                /* as 0.44..0.51 saved it: up to the filters (each open, the mixer's off) */
+#define SET_SIZE_061 1512                /* as 0.52..0.61 saved it: up to VEL and WIDTH (none) */
 #define MIX_FLT_OFF 50u                  /* the mixer's FILTER at its centre: off */
 #define MIX_RES_DEFAULT 30u
 #define MIX_FLT_REST 300u                /* ms: FILTER turned on to OFF rests there while turned on (a centre detent) */
-_Static_assert(sizeof(settings_t) == 1512 && SET_SIZE_043 == __builtin_offsetof(settings_t, show) &&
+_Static_assert(sizeof(settings_t) == 1520 && SET_SIZE_061 == __builtin_offsetof(settings_t, trk_vel) &&
+               SET_SIZE_043 == __builtin_offsetof(settings_t, show) &&
                SET_SIZE_051 == __builtin_offsetof(settings_t, trk_flt) &&
                SET_SIZE_042 == __builtin_offsetof(settings_t, pan) &&
                SET_SIZE_037 == __builtin_offsetof(settings_t, midi_ch) &&

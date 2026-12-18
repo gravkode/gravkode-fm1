@@ -467,6 +467,35 @@ extern "C" uint32_t grav_plaits_ram_used(uint32_t voice) {
   return voices[voice % GRAV_VOICES].ram_used;
 }
 
+/* (0.62) an engine's cost, 1 (light) .. 5 (heavy): a voice's render time against WAVESHAPE's (3), on the
+ * simulator, its knobs at a few places, notes struck four times a second; ALGO's splash. A guide: the FM-1's own
+ * times differ (TRACKS shows each track's as it plays) */
+static const uint8_t ENGINE_COST[GRAV_ENGINE_ALL] = {
+  3, 5, 2, 4, 3, 4, 3, 3, 1, 3, 2, 5, 4, 3, 2, 2, 2, 3, 4, 4, 4, 3, 3, 2, 1, 2, 3};
+extern "C" uint32_t grav_engine_cost(uint32_t engine) {
+  return engine < GRAV_ENGINE_ALL ? ENGINE_COST[engine] : 0u;
+}
+
+/* (0.62) a 6-OP engine's patch at HARMONICS (0..100), by its name (10 letters at most, upper case; a run of spaces
+ * one, those after it gone) */
+extern "C" void grav_fm_patch_name(uint32_t engine, uint32_t harmonics, char name[11]) {
+  name[0] = 0;
+  if (engine < GRAV_ENGINE_SIX_OP_1 || engine > GRAV_ENGINE_SIX_OP_3) return;
+  uint32_t index = harmonics * 3264u / 10000u;
+  if (index > 31) index = 31;
+  plaits::fm::Patch patch;
+  patch.Unpack(info[engine].user_data + index * plaits::fm::Patch::SYX_SIZE);
+  int n = 0, end = 0;
+  for (int i = 0; i < 10; ++i) {
+    char c = static_cast<char>(patch.name[i]);
+    c = c >= 'a' && c <= 'z' ? static_cast<char>(c - 32) : c < 32 || c > 126 ? ' ' : c;
+    if (c == ' ' && (n == 0 || name[n - 1] == ' ')) continue;
+    name[n++] = c;
+    if (c != ' ') end = n;
+  }
+  name[end] = 0;
+}
+
 extern "C" void grav_fm_patch(uint32_t engine, uint32_t harmonics, uint8_t raw[GRAV_CONTROL_BYTES]) {
   if (engine < GRAV_ENGINE_SIX_OP_1 || engine > GRAV_ENGINE_SIX_OP_3) return;
   uint32_t index = harmonics * 3264u / 10000u;

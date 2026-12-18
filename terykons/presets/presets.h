@@ -32,7 +32,9 @@ typedef struct {
     uint8_t env_sus;                     /* (0.58, reserved before: 0) its envelope's SUSTAIN + 1 (1..101); 0, a sound
                                           * saved before: 70, as it was */
     uint8_t env_curve;                   /* (0.58, reserved before: 0) its CURVE: 0 LIN, as before; 1 EXP. (0.59) Bit 1
-                                          * its RANGE: 0 LONG, as before; 1 SHORT (0.58 refuses the sound) */
+                                          * its RANGE: 0 LONG, as before; 1 SHORT (0.58 refuses the sound). (0.62)
+                                          * Bits 2..7 its filter's VEL / 2 (0..50: VEL 0..100, 0 as before; 0.61
+                                          * refuses a sound with one) */
 } preset_t;
 #define PRESET_MOD 0xA5u
 #define PRESET_FLT 0x5Au
@@ -84,6 +86,9 @@ const uint8_t *preset_filter(const preset_t *p);   /* (0.52) its filter: its own
 void preset_env(const preset_t *p, uint8_t *env);  /* (0.58) its envelope's PRESET_ENV_N (one saved before: SUSTAIN
                                                     * 70, LIN) */
 void preset_env_put(preset_t *p, const uint8_t *env);
+#define PRESET_VEL_MAX 100u
+uint32_t preset_vel(const preset_t *p);    /* (0.62) a synth sound's filter VEL, 0..100 (even): velocity on its cutoff */
+void preset_vel_put(preset_t *p, uint32_t vel);
 #ifdef __cplusplus
 }
 #endif

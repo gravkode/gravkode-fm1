@@ -131,9 +131,11 @@ static void settings_capture(void)
     for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++)
         if (trk_env[t][PRESET_ENV_RANGE])
             set.trk_range |= (uint8_t)(1u << t);
-    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++)
+    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {
         for (uint32_t i = 0; i < PRESET_FLT_N; i++)
             set.trk_flt[t][i] = (uint8_t)trk_flt[t][i];
+        set.trk_vel[t] = (uint8_t)trk_vel[t];   /* (0.62) */
+    }
     memcpy(set.mod, set.trk_mod[0], 3);
     memcpy(set.env, set.trk_env[0], 3);
     for (int i = 0; i < FX_N; ++i)
@@ -148,7 +150,7 @@ static int set_size_known(int n)
 {
     return n == SET_SIZE_012 || n == SET_SIZE_013 || n == SET_SIZE_016 || n == SET_SIZE_017 || n == SET_SIZE_018 ||
            n == SET_SIZE_021 || n == SET_SIZE_025 || n == SET_SIZE_026 || n == SET_SIZE_036 ||
-           n == SET_SIZE_037 || n == SET_SIZE_042 || n == SET_SIZE_043 || n == SET_SIZE_051 ||
+           n == SET_SIZE_037 || n == SET_SIZE_042 || n == SET_SIZE_043 || n == SET_SIZE_051 || n == SET_SIZE_061 ||
            n == (int)sizeof(settings_t);
 }
 
@@ -226,6 +228,12 @@ static void settings_upgrade(settings_t *s, int loaded)
             s->mix_flt[t] = MIX_FLT_OFF;
             s->mix_res[t] = MIX_RES_DEFAULT;
         }
+    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {   /* (0.62: before, no VEL, no WIDTH) */
+        if (loaded <= SET_SIZE_061 || s->trk_vel[t] > PRESET_VEL_MAX)
+            s->trk_vel[t] = 0;
+        if (loaded <= SET_SIZE_061 || s->width[t] > 100u)
+            s->width[t] = 0;
+    }
     if (s->theme > NPALETTES)                /* (a byte reserved before 0.25.1) */
         s->theme = 0;
     if (s->sky != SKY_DAY)                   /* (a byte reserved before 0.29; 0.29..0.30.1 kept DAY, their default, as
@@ -330,6 +338,7 @@ void app_init(void)
         trk_env[t][PRESET_ENV_RANGE] = (set.trk_range >> t) & 1u;   /* (0.59) */
         for (uint32_t i = 0; i < PRESET_FLT_N; i++)   /* and its filter */
             trk_flt[t][i] = set.trk_flt[t][i];
+        trk_vel[t] = set.trk_vel[t];         /* (0.62) */
         lfo_init(&trk_lfo[t], 44100.0f);
     }
     for (int i = 0; i < FX_N; ++i)

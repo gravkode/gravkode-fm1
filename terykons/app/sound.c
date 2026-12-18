@@ -68,12 +68,13 @@ static void track_mod_set(uint32_t t, const uint8_t *lfo, const uint8_t *env)   
         trk_env[t][i] = env[i];
 }
 
-static void track_flt_set(uint32_t t, const uint8_t *flt)   /* a synth track's filter */
+static void track_flt_set(uint32_t t, const uint8_t *flt, uint32_t vel)   /* a synth track's filter (0.62: VEL) */
 {
     if (SYNTH_IS_DRUM(t))
         return;
     for (uint32_t i = 0; i < PRESET_FLT_N; i++)
         trk_flt[t][i] = flt[i];
+    trk_vel[t] = (int32_t)vel;
 }
 
 static void track_sound_set(uint32_t t, uint32_t engine, const grav_controls_t *controls, const uint8_t *osc,
@@ -107,7 +108,7 @@ static void preset_apply(uint32_t t, uint32_t engine, int id)
         track_mod_set(t, p.lfo, env);
     }
     if (!p.drum)                             /* its filter (one saved before: open, as it was made) */
-        track_flt_set(t, preset_filter(&p));
+        track_flt_set(t, preset_filter(&p), preset_vel(&p));
     preset_id[t] = (int8_t)id;
     ui.preset_edited &= (uint8_t)~(1u << t);
     set_dirty = 1;
@@ -120,7 +121,7 @@ static void preset_apply(uint32_t t, uint32_t engine, int id)
  * it opened (OCT-), and the one a preset replaced (HOME + SEQ) */
 typedef struct {
     uint8_t track, engine, edited, osc[3], tune, shape[3], lfo[3], env[PRESET_ENV_N];
-    uint8_t flt[PRESET_FLT_N];
+    uint8_t flt[PRESET_FLT_N], vel;
     int8_t id;
     grav_controls_t controls;
 } track_sound_t;
@@ -141,6 +142,7 @@ static void sound_keep(uint32_t t, track_sound_t *k)
         k->env[i] = (uint8_t)trk_env[t][i];
     for (uint32_t i = 0; i < PRESET_FLT_N && !drum; i++)
         k->flt[i] = (uint8_t)trk_flt[t][i];
+    k->vel = drum ? 0u : (uint8_t)trk_vel[t];
     if (drum) {
         k->tune = drum_tune[t - SYNTH_S_TRACKS];
         for (uint32_t i = 0; i < 3; i++) k->shape[i] = drum_shape[t - SYNTH_S_TRACKS][i];
@@ -152,7 +154,7 @@ static void sound_put(const track_sound_t *k)
     const uint32_t t = k->track;
     track_sound_set(t, k->engine, &k->controls, k->osc, k->tune, k->shape);
     track_mod_set(t, k->lfo, k->env);
-    track_flt_set(t, k->flt);
+    track_flt_set(t, k->flt, k->vel);
     preset_id[t] = k->id;
     ui.preset_edited = (uint8_t)((ui.preset_edited & ~(1u << t)) | (uint32_t)k->edited << t);
 }

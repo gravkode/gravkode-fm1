@@ -641,6 +641,121 @@ int main(void)
               "a step's locks before its notes");
     }
 
-    printf("PASS: sequencer timing (straight, swing, length, chords, stop, clock out and in, 8 tracks, records, patterns, live quantizing, skip, beats, a track's swing, count-in, the arp, locks)\n");
+    /* (0.62) a lock event says whether its step plays a note (vel 1) or not (0) */
+    {
+        uint32_t on = 0, off = 0;
+        for (uint32_t i = 0; i < nlog; i++)
+            if (log_[i].e.type == SEQ_EV_LOCK)
+                *(log_[i].e.vel ? &on : &off) += 1u;
+        CHECK(on == 2 && off == 1, "lock events: %u with a note, %u without", on, off);
+    }
+
+    /* (0.62) a step's condition: 1:2 on the first of every two rounds; 3:4 the third of four; 1ST, NOT 1ST; a step
+     * that does not play leaves its locks too */
+    {
+        static const struct { uint8_t cond; const char *text; uint8_t plays[8]; } C[] = {
+            {SEQ_COND_RATIO, "1:2", {1, 0, 1, 0, 1, 0, 1, 0}},
+            {SEQ_COND_RATIO + 7u, "3:4", {0, 0, 1, 0, 0, 0, 1, 0}},
+            {SEQ_COND_FIRST, "1ST", {1, 0, 0, 0, 0, 0, 0, 0}},
+            {SEQ_COND_NOT_FIRST, "NOT 1ST", {0, 1, 1, 1, 1, 1, 1, 1}},
+        };
+        for (uint32_t c = 0; c < sizeof C / sizeof C[0]; c++) {
+            char t[12];
+            seq_cond_text(C[c].cond, t);
+            CHECK(!strcmp(t, C[c].text), "condition %u says %s", C[c].cond, t);
+            fresh(&s);
+            for (uint32_t i = 0; i < SEQ_PAGE; i++)
+                s.pat.track[0].step[i].on = 0;
+            s.pat.track[0].step[0].on = 1;
+            s.pat.track[0].length = 2;       /* (a round: two steps) */
+            seq_lock_set(&s.pat, 0, 0, SEQ_LK_COND, C[c].cond);
+            seq_lock_set(&s.pat, 0, 0, SEQ_LK_OSC0, 30);
+            s.want = SEQ_WANT_PLAY;
+            run(&s, 340);                    /* (just short of) 16 steps: 8 rounds */
+            uint32_t ons = 0;
+            for (uint32_t r = 0; r < 8; r++) {
+                const uint32_t at = grid(2u * r * step);
+                int heard = 0, locked = 0;
+                for (uint32_t i = 0; i < nlog; i++) {
+                    heard |= log_[i].t == at && log_[i].e.type == SEQ_EV_ON;
+                    locked |= log_[i].t == at && log_[i].e.type == SEQ_EV_LOCK;
+                }
+                CHECK(heard == C[c].plays[r] && locked == heard, "%s: round %u heard %d (its locks %d)", C[c].text, r,
+                      heard, locked);
+                ons += (uint32_t)heard;
+            }
+            CHECK(ons == count(SEQ_EV_ON), "%s: no other notes", C[c].text);
+        }
+        char t[12];
+        seq_cond_text(10, t);
+        CHECK(!strcmp(t, "50%"), "50%%: %s", t);
+        seq_cond_text(0, t);
+        CHECK(!strcmp(t, "ALWAYS"), "ALWAYS: %s", t);
+        /* 50 %: about half of 400 */
+        fresh(&s);
+        uint32_t pass = 0;
+        for (uint32_t i = 0; i < 400; i++)
+            pass += (uint32_t)seq_cond_pass(&s, 0, 10);
+        CHECK(pass > 160 && pass < 240, "50%%: %u of 400", pass);
+        for (uint32_t i = 0; i < 100; i++)
+            CHECK(seq_cond_pass(&s, 0, 0), "none: always");
+    }
+
+    /* (0.62) a track's SPEED: an 8th, a step every two 16ths (its notes twice as long); the pattern's end as long as
+     * its slowest track's */
+    fresh(&s);
+    s.pat.speed = 1u << 2u * 0u;         /* (track 0 an 8th) */
+    s.pat.track[0].length = 16;
+    s.pat.track[1].length = 16;
+    s.pat.track[1].step[0].on = 1;
+    CHECK(seq_track_div(&s.pat, 0) == 2u && seq_track_div(&s.pat, 1) == 1u, "the tracks' steps: 2, 1");
+    s.want = SEQ_WANT_PLAY;
+    run(&s, 85);                         /* (just short of) 4 16ths */
+    {
+        uint32_t t0 = 0, t1 = 0;
+        for (uint32_t i = 0; i < nlog; i++)
+            if (log_[i].e.type == SEQ_EV_ON)
+                *(log_[i].e.track ? &t1 : &t0) += 1u;
+        CHECK(t0 == 2 && t1 == 1, "an 8th: 2 notes in four 16ths (%u), the other track's 1 (%u)", t0, t1);
+        CHECK(find(SEQ_EV_ON, 1) == grid(2.0 * step) || find(SEQ_EV_ON, 2) == grid(2.0 * step), "the second an 8th on");
+    }
+    s.pat.speed = 3u;                    /* (a half note) */
+    CHECK(seq_track_div(&s.pat, 0) == 8u, "a half note: 8 16ths");
+
+    /* (0.62) a lock on every step: the pattern's, its key after every step's, a sound's too; a step's condition or
+     * slide never on every step; cleared alone */
+    {
+        static seq_pattern_t p;
+        memset(&p, 0, sizeof p);
+        CHECK(seq_lock_set(&p, 2, 5, SEQ_LK_OSC0, 10) == 0 && seq_lock_set(&p, 2, SEQ_STEP_ALL, SEQ_LK_OSC0, 70) == 0 &&
+              seq_lock_set(&p, 2, SEQ_STEP_ALL, SEQ_LK_VEL, 40) == 0, "set on every step");
+        CHECK(seq_lock_set(&p, 2, SEQ_STEP_ALL, SEQ_LK_COND, 3) == -1 && seq_lock_set(&p, 2, SEQ_STEP_ALL, SEQ_LK_SLIDE, 3)
+              == -1, "no condition, no slide on every step");
+        CHECK(seq_lock_get(&p, 2, SEQ_STEP_ALL, SEQ_LK_OSC0) == 70 && seq_lock_get(&p, 2, 5, SEQ_LK_OSC0) == 10 &&
+              seq_lock_get(&p, 2, 0, SEQ_LK_OSC0) == -1, "every step's apart from the steps'");
+        CHECK(seq_lock_set_sound(&p, 2, SEQ_STEP_ALL, 7, 3) == 0, "a sound on every step");
+        uint32_t e = 0;
+        CHECK(seq_lock_sound(&p, 2, SEQ_STEP_ALL, &e) == 3 && e == 7, "its sound");
+        uint8_t v[SEQ_LK_PARAMS];
+        const uint32_t m = seq_lock_mask_all(&p, 2, v);
+        CHECK(m == (1u << SEQ_LK_OSC0 | 1u << SEQ_LK_VEL | 1u << SEQ_LK_SOUND) && v[SEQ_LK_OSC0] == 70 &&
+              v[SEQ_LK_VEL] == 40, "every step's mask %x", m);
+        CHECK(seq_lock_mask(&p, 2, 0, 0) == 0 && seq_lock_mask_all(&p, 1, 0) == 0, "not a step's, not another track's");
+        CHECK(seq_locks_valid(&p), "valid");
+        CHECK(SEQ_LOCK_PARAM(p.lock[p.nlocks - 1u].key) >= SEQ_LK_ALL, "after every step's");
+        seq_lock_clear(&p, 2, -1);
+        CHECK(p.nlocks == 3 && seq_lock_mask_all(&p, 2, 0) != 0, "the track's steps' cleared, every step's kept");
+        seq_lock_clear_all(&p, 2);
+        CHECK(p.nlocks == 0, "every step's cleared");
+        seq_lock_set(&p, 2, 9, SEQ_LK_SLIDE, SEQ_SLIDE_MAX);
+        seq_lock_set(&p, 2, 9, SEQ_LK_COND, SEQ_COND_MAX);
+        CHECK(seq_locks_valid(&p) && seq_lock_get(&p, 2, 9, SEQ_LK_SLIDE) == (int)SEQ_SLIDE_MAX, "a step's slide");
+    }
+
+    if (fails) {                         /* (0.62: the checks after the count-in's too) */
+        printf("%d failures\n", fails);
+        return 1;
+    }
+    printf("PASS: sequencer timing (straight, swing, length, chords, stop, clock out and in, 8 tracks, records, patterns, live quantizing, skip, beats, a track's swing, count-in, the arp, locks, conditions, speed, every step's locks)\n");
     return 0;
 }

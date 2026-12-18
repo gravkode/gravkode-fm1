@@ -175,6 +175,18 @@ static void draw_tracks(void)
         cv_rect(142, y + 1, 20, 12, C_BLACK);   /* its icon, small (the list is where a track is picked) */
         icon_box(t, 143, y + 1, 18, 12, 1);
         cv_text(170, y + 1, &FONT_XS, track_voices_text(t), sel ? C_BLACK : C_GRAY);
+        {                                    /* (0.62) its voices' share of the render, as it plays (where the
+                                              * platform measures the load: the footer's CPU; the simulator none) */
+            char p[8];
+            const int32_t pct = ui.cpu ? (int32_t)(grav_track_load[t] + 0.5f) : 0;
+            p[0] = 0;
+            if (pct > 0) {
+                int_text(pct > 99 ? 99 : pct, p);
+                text_cat(p, "%");
+            } else
+                text_cat(p, "-");
+            cv_text(229 - text_w(&FONT_XS, p), y + 1, &FONT_XS, p, sel ? C_BLACK : pct >= 25 ? C_RED : C_GRAY);
+        }
     }
 }
 
@@ -194,6 +206,13 @@ static void draw_splash(void)
         int_text(drum ? 6 : GRAV_ENGINE_COUNT, n);
         text_cat(t, n);
         cv_text(228 - text_w(&FONT_XS, t), 24, &FONT_XS, t, C_GRAY);
+    }
+    {                                        /* (0.62) its cost, five bars: a guide to how heavy it is */
+        const uint32_t c = grav_engine_cost(e);
+        cv_text(10, 24, &FONT_XS, "CPU", C_GRAY);
+        for (uint32_t i = 0; i < 5u; i++)
+            cv_rect(34 + (int32_t)i * 5, 34 - 2 - (int32_t)i * 2, 3, 4 + (int32_t)i * 2,
+                    i < c ? (c >= 5u ? C_RED : c >= 4u ? C_AMB : C_HI) : C_DIM);
     }
     cv_text(120 - text_w(&FONT_M, name) / 2, 86, &FONT_M, name, C_HI);
     draw_wrapped(engine_desc(e), 10, 111, 220, 2u, 1, C_GRAY);

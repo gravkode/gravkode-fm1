@@ -24,6 +24,7 @@ grav_debug_t grav_debug;
 volatile uint32_t grav_dual_core = 1;
 volatile uint32_t grav_debug_reset;
 volatile float grav_track_peak[SYNTH_TRACKS];
+volatile float grav_track_load[SYNTH_TRACKS];
 int16_t *grav_usb_out;
 static float soft_limit(float x);
 
@@ -53,6 +54,9 @@ static struct {
     uint8_t flt[SYNTH_VOICES_MAX];       /* (0.52) and its filter (GRAV_FLT_*), its cutoff, the envelope's and the
                                           * note's shares, its damping (grav_sound_t's) */
     float cut[SYNTH_VOICES_MAX], fenv[SYNTH_VOICES_MAX], fkey[SYNTH_VOICES_MAX], damp[SYNTH_VOICES_MAX];
+    float fvel[SYNTH_VOICES_MAX];        /* (0.62) the velocity's share */
+    float width[SYNTH_S_TRACKS];         /* (0.62) each synth track's WIDTH's gain (0: none) */
+    uint32_t widened;                    /* some live voice's track wide */
     uint8_t mix_flt[SYNTH_VOICES_MAX];   /* (0.52) and the mixer's filter on its track (GRAV_FLT_*): its coefficients */
     float mix_g[SYNTH_VOICES_MAX], mix_d[SYNTH_VOICES_MAX];
     uint32_t panned;                     /* some live voice off the centre: the dry sound mixed in stereo */
@@ -70,6 +74,50 @@ typedef struct {
 } svf_t;
 static svf_t flt_state[SYNTH_VOICES_MAX];
 static svf_t mix_state[SYNTH_VOICES_MAX];   /* (the mixer's filter's, each voice's: its track's bus) */
+
+/* (0.62) WIDTH: each synth track's sound into a line, read back 4.5 .. 9.5 ms later (its delay moving slowly, each
+ * track at its own pace), added to the left and taken from the right, each side at the track's PAN (a track at a
+ * side: nothing on the other): the two sides apart, their sum (in the centre) as it was */
+#define WIDTH_LEN 512u
+#define WIDTH_D0 309.0f                  /* samples: 7 ms */
+#define WIDTH_DA 110.0f                  /* +- 2.5 ms */
+static float width_buf[SYNTH_S_TRACKS][WIDTH_LEN];
+static float width_ph[SYNTH_S_TRACKS];
+static uint32_t width_w;
+static uint8_t width_was[SYNTH_S_TRACKS];
+
+static void width_run(float ts[SYNTH_S_TRACKS][GRAV_PLAITS_BLOCK], const float *gl, const float *gr, float *dl,
+                      float *dr, uint32_t count)
+{
+    const uint32_t w = width_w;
+    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {
+        const float g = work.width[t];
+        if (g <= 0.0f)
+            continue;
+        float *buf = width_buf[t];
+        const float ph0 = width_ph[t];
+        float ph1 = ph0 + (0.31f + 0.07f * (float)t) * (float)count * (1.0f / 44100.0f);
+        if (ph1 >= 1.0f)
+            ph1 -= 1.0f;
+        width_ph[t] = ph1;
+        const float d0 = WIDTH_D0 + WIDTH_DA * fm_sinf(6.2831853f * ph0);
+        const float dd = (WIDTH_D0 + WIDTH_DA * fm_sinf(6.2831853f * ph1) - d0) / (float)count;
+        for (uint32_t j = 0; j < count; ++j) {
+            const uint32_t at = (w + j) & (WIDTH_LEN - 1u);
+            buf[at] = ts[t][j];
+            float rp = (float)at - (d0 + dd * (float)j);
+            if (rp < 0.0f)
+                rp += (float)WIDTH_LEN;
+            const uint32_t i0 = (uint32_t)rp;
+            const float fr = rp - (float)i0;
+            const float a = buf[i0 & (WIDTH_LEN - 1u)], b = buf[(i0 + 1u) & (WIDTH_LEN - 1u)];
+            const float y = g * (a + (b - a) * fr);
+            dl[j] += y * gl[t];
+            dr[j] -= y * gr[t];
+        }
+    }
+    width_w = (w + count) & (WIDTH_LEN - 1u);
+}
 
 static float svf_g(float semis)              /* a cutoff (semitones on the notes' scale) as the filter's coefficient */
 {
@@ -113,7 +161,8 @@ static void svf_run(svf_t *f, uint32_t type, float g, float d, float *x, uint32_
  * the note */
 static void voice_filter(uint32_t v, const synth_voice_t *voice, float *x, uint32_t count)
 {
-    const float semis = work.cut[v] + work.fenv[v] * voice->env.level + work.fkey[v] * (work.p[v].note - 60.0f);
+    const float semis = work.cut[v] + work.fenv[v] * voice->env.level + work.fkey[v] * (work.p[v].note - 60.0f) +
+                        work.fvel[v] * voice->velocity;   /* (0.62: VEL) */
     svf_run(&flt_state[v], work.flt[v], svf_g(semis), work.damp[v], x, count);
 }
 
@@ -178,6 +227,10 @@ static void effect_chunk(uint32_t c)
     if (work.panned) {                   /* (0.43) each voice's dry sound in its place; the effect's send mono, its
                                           * own sound (its out less its in) on top */
         float dl[GRAV_PLAITS_BLOCK], dr[GRAV_PLAITS_BLOCK];
+        float ts[SYNTH_S_TRACKS][GRAV_PLAITS_BLOCK];   /* (0.62) the wide tracks' sound, for WIDTH, and their pans */
+        float gl[SYNTH_S_TRACKS] = {1.0f, 1.0f, 1.0f, 1.0f}, gr[SYNTH_S_TRACKS] = {1.0f, 1.0f, 1.0f, 1.0f};
+        if (work.widened)
+            memset(ts, 0, sizeof ts);
         for (uint32_t j = 0; j < count; ++j) {
             float sample = 0.0f, l = 0.0f, r = 0.0f;
             for (uint32_t v = 0; v < SYNTH_VOICES_MAX; ++v)
@@ -186,11 +239,21 @@ static void effect_chunk(uint32_t c)
                     sample += work.split ? x * work.send[v] : x;
                     l += x * work.pan_l[v];
                     r += x * work.pan_r[v];
+                    if (work.widened) {
+                        const uint32_t t = work.synth->voice_track[v];
+                        if (t < SYNTH_S_TRACKS) {
+                            ts[t][j] += x;
+                            gl[t] = work.pan_l[v];
+                            gr[t] = work.pan_r[v];
+                        }
+                    }
                 }
             work.mix[base + j] = sample;
             dl[j] = l;
             dr[j] = r;
         }
+        if (work.widened)
+            width_run(ts, gl, gr, dl, dr, count);
         grav_fx_process(work.fx, &work.mix[base], &work.fx_l[base], &work.fx_r[base], count);
         for (uint32_t j = 0; j < count; ++j) {
             work.fx_l[base + j] = dl[j] + (work.fx_l[base + j] - work.mix[base + j]);
@@ -298,6 +361,10 @@ void grav_engine_init(grav_engine_t *e)
     memset(&work, 0, sizeof work);
     memset(flt_state, 0, sizeof flt_state);
     memset(mix_state, 0, sizeof mix_state);
+    memset(width_buf, 0, sizeof width_buf);  /* (0.62) WIDTH's lines, from the start */
+    memset(width_ph, 0, sizeof width_ph);
+    memset(width_was, 0, sizeof width_was);
+    width_w = 0;
     memset(&grav_debug, 0, sizeof grav_debug);
     grav_dual_core = 1;
     grav_debug_reset = 0;
@@ -350,7 +417,7 @@ void grav_engine_render(
         sound[t].gain = 1.0f;
         sound[t].pan = 0.0f;
         sound[t].flt = GRAV_FLT_OFF;
-        sound[t].cutoff = sound[t].flt_env = sound[t].flt_key = 0.0f;
+        sound[t].cutoff = sound[t].flt_env = sound[t].flt_key = sound[t].flt_vel = sound[t].width = 0.0f;
         sound[t].damp = 2.0f;
         sound[t].mix_flt = GRAV_FLT_OFF;
         sound[t].mix_cut = 0.0f;
@@ -424,6 +491,7 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
         work.cut[v] = snd->cutoff;
         work.fenv[v] = snd->flt_env;
         work.fkey[v] = snd->flt_key;
+        work.fvel[v] = snd->flt_vel;
         work.damp[v] = snd->damp;
         if (strike) {
             e->asleep[v] = 0;
@@ -478,12 +546,24 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
         }
     }
     work.live = work.masks[0] | work.masks[1];
-    work.split = work.panned = 0;
+    work.split = work.panned = work.widened = 0;
+    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {   /* (0.62) WIDTH: its line clear as it comes on */
+        const float wd = fm_clampf(sound[t].width, 0.0f, 1.0f) * 0.7f;
+        if (wd > 0.0f && !width_was[t]) {
+            memset(width_buf[t], 0, sizeof width_buf[t]);
+            width_ph[t] = 0.25f * (float)t;
+        }
+        width_was[t] = wd > 0.0f;
+        work.width[t] = wd;
+    }
     for (uint32_t v = 0; v < SYNTH_VOICES_MAX; v++) {
         if ((work.live & (1u << v)) && work.send[v] < 1.0f)
             work.split = 1;
         if ((work.live & (1u << v)) && (work.pan_l[v] != 1.0f || work.pan_r[v] != 1.0f))
             work.panned = 1;
+        if ((work.live & (1u << v)) && work.synth->voice_track[v] < SYNTH_S_TRACKS &&
+            work.width[work.synth->voice_track[v]] > 0.0f)
+            work.widened = work.panned = 1;
     }
 
     const uint32_t chunks = GRAV_CHUNKS(n);
@@ -546,6 +626,18 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
         lr[2 * i + 1] = (int32_t)(soft_limit(work.fx_r[i] * e->gain / GRAV_FULL_SCALE) * GRAV_FULL_SCALE);
     }
 
+
+    {                                    /* (0.62) each track's share of the block's time, smoothed */
+        uint32_t tk[SYNTH_TRACKS] = {0};
+        for (uint32_t v = 0; v < SYNTH_VOICES_MAX; v++) {
+            const uint32_t track = synth->voice_track[v];
+            if ((work.live & (1u << v)) && track < SYNTH_TRACKS)
+                tk[track] += work.voice_ticks[v];
+        }
+        const float per = 100.0f * 44100.0f / ((float)PLAT_TICKS_PER_US * 1000000.0f * (float)n);
+        for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
+            grav_track_load[t] += ((float)tk[t] * per - grav_track_load[t]) * 0.03f;
+    }
 
     /* the timings the next block splits by, smoothed: a voice's block (on average), the effect's */
     if (active) {

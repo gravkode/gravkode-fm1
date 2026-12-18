@@ -52,6 +52,7 @@ static volatile int32_t trk_env[SYNTH_S_TRACKS][PRESET_ENV_N];
 static volatile int32_t trk_flt[SYNTH_S_TRACKS][PRESET_FLT_N];   /* each synth track's filter: FILTER's
                                                                  * CUTOFF, RESONANCE, TYPE; FLT MOD's ENV AMT, KEY
                                                                  * TRACK (presets.h's PRESET_FLT_*) */
+static volatile int32_t trk_vel[SYNTH_S_TRACKS];   /* (0.62) its FLT MOD's VEL: velocity on its cutoff (0 none) */
 static const uint8_t FLT_DEFAULT[PRESET_FLT_N] = PRESET_FLT_DEFAULT;   /* (open: no filter, as before) */
 static const char *const FLT_TYPE_NAME[PRESET_FLT_TYPES] = {"LP", "BP", "HP"};
 static const uint8_t MOD_DEFAULT[3] = PRESET_LFO_DEFAULT, ENV_DEFAULT[PRESET_ENV_N] = PRESET_ENV_DEFAULT;
@@ -96,9 +97,10 @@ static void preset_capture(uint32_t t, preset_t *p)
         for (uint32_t i = 0; i < PRESET_ENV_N; i++)
             env[i] = (uint8_t)trk_env[t][i];
         preset_env_put(p, env);
-        p->flt_set = PRESET_FLT;             /* and its filter */
+        p->flt_set = PRESET_FLT;             /* and its filter (0.62: its VEL too) */
         for (uint32_t i = 0; i < PRESET_FLT_N; i++)
             p->flt[i] = (uint8_t)trk_flt[t][i];
+        preset_vel_put(p, (uint32_t)trk_vel[t]);
     }
 }
 
@@ -126,9 +128,9 @@ static const char *const PARAM_NAME[PAGE_N][3] = {
     [PAGE_TEMPO] = {"TEMPO", "SWING", "LENGTH"},
     [PAGE_MIDI] = {"CHANNEL", "IN", "CLOCK"},
     [PAGE_USB] = {"", "", ""},
-    [PAGE_PAN] = {"PAN", "", ""},
+    [PAGE_PAN] = {"PAN", "WIDTH", ""},
     [PAGE_FILTER] = {"CUTOFF", "RESONANCE", "TYPE"},
-    [PAGE_FLT_MOD] = {"ENV AMT", "KEY TRACK", ""},
+    [PAGE_FLT_MOD] = {"ENV AMT", "KEY TRACK", "VEL"},
     [PAGE_MIX_FLT] = {"FILTER", "RESONANCE", ""},
     [PAGE_DEMOS] = {"LOAD", "", ""},
     [PAGE_ENV_2] = {"SUSTAIN", "CURVE", "RANGE"},
@@ -156,7 +158,19 @@ static uint32_t arp_gate(uint32_t t) { return set.controls[t].arp[2] ? set.contr
 static struct {
     volatile uint32_t mask;              /* the knobs locked, a bit each (SEQ_LK_*; 0.53: 32 of them) */
     volatile uint8_t val[SEQ_LK_PARAMS];
-} lock_seq[SYNTH_TRACKS], lock_heard[SYNTH_TRACKS];
+} lock_seq[SYNTH_TRACKS], lock_heard[SYNTH_TRACKS],
+  lock_pat[SYNTH_TRACKS];                /* (0.62) the pattern's on every step of the track (SEQ_STEP_ALL): under
+                                          * its steps' own, while it plays */
+/* (0.62) a step's locks gliding (SEQ_LK_SLIDE): each knob from where it was to its lock, over the slide's samples */
+static struct {
+    volatile uint32_t mask;
+    float from[SEQ_LK_PARAMS];
+    uint32_t pos, len;
+} slide[SYNTH_TRACKS];
+#define LK_STEP_ONLY (1u << SEQ_LK_COND | 1u << SEQ_LK_SLIDE)   /* a step's own: no knob's */
+/* the knobs that glide (not a choice: a sound, a filter's TYPE, a CURVE, a RANGE) */
+#define LK_GLIDES (((1u << SEQ_LK_PARAMS) - 1u) & ~(LK_STEP_ONLY | 1u << SEQ_LK_SOUND | 1u << SEQ_LK_FLT_TYPE | \
+                                                  1u << SEQ_LK_CURVE | 1u << SEQ_LK_RANGE))
 
 /* the steps' sounds (SEQ_LK_SOUND, a preset's): those the pattern playing names, ready in RAM (the main loop's
  * step_sounds_update, from the presets), so that the audio interrupt takes one at its step as it takes a knob's lock;
@@ -165,7 +179,7 @@ static struct {
  * in both differs. Each track's: the step's playing (snd_seq),
  * the step held (snd_heard: over it; SND_OWN its own sound, a step without one held in LOCK mode), its index + 1, 0
  * none. The track's own sound (set) is never touched: its knobs, SAVE and the presets are its own */
-#define STEP_SOUNDS 8u                   /* a pattern's, at most */
+#define STEP_SOUNDS 16u                  /* a pattern's, at most (0.62; 8 before) */
 #define STEP_SOUND_SLOTS (2u * STEP_SOUNDS)
 #define SND_OWN 0xFFu
 typedef struct {
@@ -173,10 +187,12 @@ typedef struct {
     int8_t id;
     uint8_t osc[3], tune, shape[3], lfo[3], env[PRESET_ENV_N];   /* (0.58: SUSTAIN, CURVE; one saved before: 70, LIN) */
     uint8_t flt[PRESET_FLT_N];               /* its filter (one saved before: open) */
+    uint8_t vel;                             /* (0.62) its filter's VEL */
     grav_controls_t controls;
 } step_sound_t;
 static step_sound_t step_sound[STEP_SOUND_SLOTS];
 static volatile uint8_t snd_seq[SYNTH_TRACKS], snd_heard[SYNTH_TRACKS];
+static volatile uint8_t snd_pat[SYNTH_TRACKS];   /* (0.62) the pattern's sound of the track (SEQ_STEP_ALL's) */
 
 static uint32_t step_sound_find(uint32_t engine, int id, int drum)   /* index + 1, 0 none */
 {
@@ -187,20 +203,48 @@ static uint32_t step_sound_find(uint32_t engine, int id, int drum)   /* index + 
     return 0;
 }
 
-static const step_sound_t *snd_of(uint32_t t)   /* the sound a track plays now: a step's, or 0 its own */
+static const step_sound_t *snd_of(uint32_t t)   /* the sound a track plays now: a step's (0.62: the pattern's), or 0
+                                                 * its own */
 {
-    const uint32_t h = snd_heard[t], q = snd_seq[t];
+    const uint32_t h = snd_heard[t], q = snd_seq[t] ? snd_seq[t] : snd_pat[t];
     if (h)
         return h == SND_OWN ? 0 : &step_sound[h - 1u];
     return q ? &step_sound[q - 1u] : 0;
+}
+
+/* (0.62) a knob as the track's steps have it now (a step's lock, gliding to it), the pattern's, or own */
+static float lock_now_own(uint32_t t, uint32_t p, float own)
+{
+    if (lock_seq[t].mask >> p & 1u) {
+        const float v = (float)lock_seq[t].val[p];
+        if ((slide[t].mask >> p & 1u) && slide[t].pos < slide[t].len)
+            return slide[t].from[p] + (v - slide[t].from[p]) * ((float)slide[t].pos / (float)slide[t].len);
+        return v;
+    }
+    if (lock_pat[t].mask >> p & 1u)
+        return (float)lock_pat[t].val[p];
+    return own;
+}
+
+/* a knob as the track plays it: the step held's lock, or as its steps have it */
+static float lockedf(uint32_t t, uint32_t p, int32_t own)
+{
+    if (lock_heard[t].mask >> p & 1u)
+        return (float)lock_heard[t].val[p];
+    return lock_now_own(t, p, (float)own);
 }
 
 static int32_t locked(uint32_t t, uint32_t p, int32_t own)
 {
     if (lock_heard[t].mask >> p & 1u)
         return lock_heard[t].val[p];
-    if (lock_seq[t].mask >> p & 1u)
+    if (lock_seq[t].mask >> p & 1u) {
+        if ((slide[t].mask >> p & 1u) && slide[t].pos < slide[t].len)
+            return (int32_t)(lockedf(t, p, own) + 0.5f);
         return lock_seq[t].val[p];
+    }
+    if (lock_pat[t].mask >> p & 1u)
+        return lock_pat[t].val[p];
     return own;
 }
 
@@ -222,12 +266,11 @@ static uint32_t lock_env_field(uint32_t p)  /* an envelope's lock: its field (PR
            p == SEQ_LK_CURVE ? PRESET_ENV_CURVE : p == SEQ_LK_RANGE ? PRESET_ENV_RANGE : PRESET_ENV_N;
 }
 
-static int32_t lock_own(uint32_t t, uint32_t p)   /* a lockable knob's own value, the track's (0.51: the held step's
-                                                   * sound's, if it has one) */
+static int32_t own_of(uint32_t t, uint32_t p, uint32_t h)   /* a lockable knob's own value: sound h's (a step's,
+                                                             * index + 1), or (0, SND_OWN) the track's */
 {
     const uint32_t d = (t - SYNTH_S_TRACKS) % SYNTH_D_TRACKS;
     const uint32_t s = t % SYNTH_S_TRACKS;
-    const uint32_t h = snd_heard[t];
     if (h && h != SND_OWN) {
         const step_sound_t *o = &step_sound[h - 1u];
         const int mod = o->mod_set == PRESET_MOD;
@@ -239,7 +282,10 @@ static int32_t lock_own(uint32_t t, uint32_t p)   /* a lockable knob's own value
         if (p == SEQ_LK_CUTOFF) return o->flt[PRESET_FLT_CUTOFF];
         if (p >= SEQ_LK_RESONANCE && p <= SEQ_LK_KEY_TRACK) return o->flt[lock_flt_field(p)];
         if (p == SEQ_LK_CLICK || p == SEQ_LK_COLOR) return p == SEQ_LK_CLICK ? o->controls.aux : o->controls.tune;
+        if (p == SEQ_LK_VEL) return o->vel;
     }
+    if (p == SEQ_LK_VEL)                     /* (0.62) a synth track's VEL */
+        return trk_vel[s];
     if (p == SEQ_LK_CLICK || p == SEQ_LK_COLOR)   /* (0.60) a drum's CLICK page: kept in its controls' AUX, TUNE */
         return p == SEQ_LK_CLICK ? set.controls[t].aux : set.controls[t].tune;
     if (p == SEQ_LK_CUTOFF)
@@ -254,6 +300,20 @@ static int32_t lock_own(uint32_t t, uint32_t p)   /* a lockable knob's own value
     return p <= SEQ_LK_OSC2 ? osc_params[t][p] : p == SEQ_LK_TUNE ? drum_tune[d] :
            p <= SEQ_LK_SHAPE2 ? drum_shape[d][p - SEQ_LK_SHAPE0] : p == SEQ_LK_VOL ? set.vol[t] :
            p == SEQ_LK_SEND ? set.send[t] : trk_mod[s][p - SEQ_LK_LFO_RATE];   /* (0.37: a synth track's LFO) */
+}
+
+static int32_t lock_own(uint32_t t, uint32_t p)   /* a lockable knob's own value, the track's (0.51: the held step's
+                                                   * sound's, if it has one; 0.62 the pattern's lock over it) */
+{
+    const int a = seq_lock_get(&seq.pat, t, SEQ_STEP_ALL, p);
+    return a >= 0 ? a : own_of(t, p, snd_heard[t]);
+}
+
+/* (0.62) where a knob is as the track plays now, before a step's locks come (a slide's start) */
+static float lock_now(uint32_t t, uint32_t p)
+{
+    const uint32_t q = snd_seq[t] ? snd_seq[t] : snd_pat[t];
+    return lock_now_own(t, p, (float)own_of(t, p, q));
 }
 
 static int lock_param(uint32_t page, uint32_t index)   /* a page's knob: its lock (SEQ_LK_*), -1 if it has none */
@@ -278,8 +338,8 @@ static int lock_param(uint32_t page, uint32_t index)   /* a page's knob: its loc
         return (int)(SEQ_LK_LFO_RATE + index);
     if (page == PAGE_FILTER && !SYNTH_IS_DRUM(track_sel))   /* and CUTOFF; 0.53 RESONANCE, TYPE */
         return index == 0u ? SEQ_LK_CUTOFF : index == 1u ? SEQ_LK_RESONANCE : SEQ_LK_FLT_TYPE;
-    if (page == PAGE_FLT_MOD && !SYNTH_IS_DRUM(track_sel) && index < 2u)   /* ENV AMT, KEY TRACK */
-        return index ? SEQ_LK_KEY_TRACK : SEQ_LK_ENV_AMT;
+    if (page == PAGE_FLT_MOD && !SYNTH_IS_DRUM(track_sel))   /* ENV AMT, KEY TRACK; 0.62 VEL */
+        return index == 2u ? SEQ_LK_VEL : index ? SEQ_LK_KEY_TRACK : SEQ_LK_ENV_AMT;
     if (page == PAGE_PAN && index == 0u)     /* any track's PAN, FILTER, RESONANCE */
         return SEQ_LK_PAN;
     if (page == PAGE_MIX_FLT && index < 2u)

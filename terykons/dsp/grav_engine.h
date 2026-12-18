@@ -12,6 +12,8 @@ typedef struct {
 extern grav_debug_t grav_debug;         /* audio-owned; UI copies with plat_lock */
 extern volatile uint32_t grav_dual_core; /* UI request, sampled once at a block boundary */
 extern volatile uint32_t grav_debug_reset;
+extern volatile float grav_track_load[SYNTH_TRACKS];   /* (0.62) each track's voices' render time, smoothed, in % of
+                                                        * a block's time (one core's): TRACKS' CPU column */
 extern volatile float grav_track_peak[SYNTH_TRACKS];   /* (0.26) each track's loudest sample in the last block
                                                         * (its voices', before the effect and MASTER): the meters */
 #define GRAV_USB_CH (2u + SYNTH_TRACKS)  /* (0.42) USB audio MULTI's channels: the mix, then each track */
@@ -51,6 +53,10 @@ typedef struct {
      * note's (0..1, from C4), damp its damping (2: none .. small: ringing) */
     uint8_t flt;
     float cutoff, flt_env, flt_key, damp;
+    float flt_vel;                       /* (0.62) the note's velocity's share (semitones at velocity 127: up) */
+    float width;                         /* (0.62) a synth track's WIDTH, 0..1: its sound, a moment later and moving,
+                                          * added to one side and taken from the other (0: as before, sample for
+                                          * sample; the sum of the two sides as before) */
     /* (0.52) the mixer's filter on the track, any track: after its envelope and its fader, as on the track's own bus
      * (each voice its own: the same, the filter linear). mix_flt GRAV_FLT_LP or _HP, OFF: not run; mix_cut its cutoff
      * (semitones, as cutoff), mix_damp its damping (as damp) */

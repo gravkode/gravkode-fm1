@@ -91,6 +91,9 @@ static void page_knob_turn(uint32_t index, int32_t e)
                                                                                                      * TYPE */
            : active_page == PAGE_ENV_2 && index == 1u ? clamp(previous + e, 0, (int32_t)PRESET_CURVES - 1)   /* CURVE */
            : active_page == PAGE_ENV_2 && index == 2u ? clamp(previous + e, 0, (int32_t)PRESET_RANGES - 1)   /* RANGE */
+           : active_page == PAGE_FLT_MOD && index == 2u ? clamp(previous / 2 * 2 + 2 * e, 0, (int32_t)PRESET_VEL_MAX)
+                                                                                     /* (0.62) VEL, 2 a detent: a
+                                                                                      * sound keeps it halved */
                                                         : clamp_percent(previous + e);
     if (*value != previous) {
         set_dirty = 1;
@@ -197,7 +200,9 @@ static void encoder_turn(uint32_t k, int32_t e)
     if (knob && ui.lock_held)                /* a step held and a knob turned, locked or not: let go, not a
                                               * tap */
         ui.lock_touched |= ui.lock_held;
-    if (knob && ui.step_held >= 0 && active_page == PAGE_HOME)   /* (the grid's) */
+    if ((k == EN_ALGO || k == EN_K4) && (ui.step_held >= 0 || (ui.step_mode && ui.lock_held)))
+        step_lock_turn(k == EN_ALGO ? SEQ_LK_COND : SEQ_LK_SLIDE, e);   /* (0.62) a step held: its COND, SLIDE */
+    else if (knob && ui.step_held >= 0 && active_page == PAGE_HOME)   /* (the grid's) */
         step_turn(index, e);
     else if (knob && ((ui.step_mode && ui.lock_held) || (ui.rec && seq.playing && ui.rec_down)) &&
              lock_param(active_page, index) >= 0)   /* a lock: on the steps held, or, REC held recording live
@@ -205,6 +210,10 @@ static void encoder_turn(uint32_t k, int32_t e)
         lock_turn((uint32_t)lock_param(active_page, index), index, e);
     else if (knob && ui.step_mode && ui.lock_held)
         app_say("LOCK", "NOT ON THIS PAGE");
+    else if (knob && ui.seq_down && !ui.lock_held && ui.step_held < 0 && active_page != PAGE_HOME &&
+             active_page != PAGE_TEMPO && lock_param(active_page, index) >= 0)   /* (0.62) SEQ held: a lock on every
+                                                                                 * step, the pattern's */
+        lock_turn((uint32_t)lock_param(active_page, index), index, e);
     else if ((knob || k == EN_K4) && active_page == PAGE_DEBUG)
         debug_turn(index, e);
     else if (knob && (active_page == PAGE_HOME || active_page == PAGE_TEMPO))

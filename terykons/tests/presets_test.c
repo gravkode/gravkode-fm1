@@ -221,8 +221,19 @@ int main(void) {
         q = p; q.env_curve = 2; preset_env(&q, e);
         assert(preset_valid(&q) && e[PRESET_ENV_CURVE] == 0 && e[PRESET_ENV_RANGE] == 1);
         assert(preset_match(&b, &q) != (int)PRESET_FACTORY + 7);
-        q = p; q.env_curve = 4; assert(!preset_valid(&q));
+        q = p; q.env_curve = 4; assert(preset_valid(&q) && preset_vel(&q) == 2u);   /* (0.62: VEL 2) */
+        preset_env(&q, e);
+        assert(e[PRESET_ENV_CURVE] == 0 && e[PRESET_ENV_RANGE] == 0);
+        assert(preset_match(&b, &q) == PRESET_CUSTOM);
+        q = p; preset_vel_put(&q, 64);       /* VEL kept beside CURVE, RANGE; the envelope put back keeps it */
+        assert(q.env_curve == (3u | 32u << 2) && preset_vel(&q) == 64u && preset_valid(&q));
+        preset_env_put(&q, e70);
+        assert(preset_vel(&q) == 64u);
+        preset_vel_put(&q, 100);
+        assert(preset_vel(&q) == 100u && preset_valid(&q));
+        q.env_curve = (uint8_t)(51u << 2); assert(!preset_valid(&q));
+        q = p; q.mod_set = 0; q.env_curve = 8; assert(preset_vel(&q) == 0u);   /* (one with no envelope: none) */
     }
-    puts("PASS: 120 factory sounds, 64 expanded slots, queue bounds, record cuts, compaction, wear, legacy import, LFO and envelope (SUSTAIN, CURVE, RANGE)");
+    puts("PASS: 120 factory sounds, 64 expanded slots, queue bounds, record cuts, compaction, wear, legacy import, LFO and envelope (SUSTAIN, CURVE, RANGE), VEL");
     return 0;
 }

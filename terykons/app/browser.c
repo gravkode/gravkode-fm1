@@ -61,7 +61,10 @@ static void pb_open(void)
 static uint32_t steps_held(uint8_t *s)
 {
     uint32_t n = 0;
-    if (ui.lock_held) {
+    if (ui.seq_down && !ui.lock_held && ui.step_held < 0) {   /* (0.62) SEQ held: every step, the pattern's */
+        s[n++] = SEQ_STEP_ALL;
+        ui.seq_used = 1;
+    } else if (ui.lock_held) {
         for (uint32_t i = 0; i < SEQ_PAGE; i++)
             if (ui.lock_held >> i & 1u)
                 s[n++] = (uint8_t)(ui.view_page * SEQ_PAGE + i);
@@ -76,7 +79,7 @@ static uint32_t sounds_named(void)           /* the sounds the pattern's steps n
     uint32_t n = 0;
     for (uint32_t i = 0; i < seq.pat.nlocks && n <= STEP_SOUNDS; i++) {
         const seq_lock_t *l = &seq.pat.lock[i];
-        if (SEQ_LOCK_PARAM(l->key) != SEQ_LK_SOUND)
+        if ((SEQ_LOCK_PARAM(l->key) & ~SEQ_LK_ALL) != SEQ_LK_SOUND)   /* (0.62: the pattern's too) */
             continue;
         const uint16_t k = (uint16_t)((uint32_t)SYNTH_IS_DRUM(SEQ_LOCK_TRACK(l->key)) << 15 | (uint32_t)l->rsv << 7 | l->value);
         uint32_t j = 0;
@@ -111,14 +114,18 @@ static void step_sound_set(int32_t i)        /* the steps held: sound i of the b
             seq_lock_set_sound(&seq.pat, t, st[k], 0, -1);
         seq.edits++;
         plat_unlock(f);
-        app_say("8 SOUNDS A PATTERN", "NO MORE");
+        app_say("16 SOUNDS A PATTERN", "NO MORE");
     } else if (full)
         app_say("LOCKS FULL", "");
     else {
         a[0] = 0;
-        text_cat(a, "STEP ");
-        int_text(n ? st[0] + 1 : 0, b);
-        text_cat(a, b);
+        if (n && st[0] == SEQ_STEP_ALL)      /* (0.62: the pattern's sound of the track) */
+            text_cat(a, "ALL STEPS");
+        else {
+            text_cat(a, "STEP ");
+            int_text(n ? st[0] + 1 : 0, b);
+            text_cat(a, b);
+        }
         app_say(a, own ? "OWN SOUND" : preset_title(&user_presets, pb_engine(i), SYNTH_IS_DRUM(t), pb_id(i)));
     }
     step_sounds_update();
@@ -228,7 +235,7 @@ static void sounds_collect(const seq_pattern_t *pt, uint8_t *we, int8_t *wid, ui
     const uint32_t top = *n + STEP_SOUNDS < STEP_SOUND_SLOTS ? *n + STEP_SOUNDS : STEP_SOUND_SLOTS;
     for (uint32_t i = 0; i < pt->nlocks && *n < top; i++) {
         const seq_lock_t *l = &pt->lock[i];
-        if (SEQ_LOCK_PARAM(l->key) != SEQ_LK_SOUND)
+        if ((SEQ_LOCK_PARAM(l->key) & ~SEQ_LK_ALL) != SEQ_LK_SOUND)   /* (0.62: the pattern's too) */
             continue;
         const uint8_t d = (uint8_t)SYNTH_IS_DRUM(SEQ_LOCK_TRACK(l->key));
         uint32_t j = 0;
@@ -298,6 +305,7 @@ static void step_sounds_update(void)
         memcpy(ss.lfo, p.lfo, 3);
         preset_env(&p, ss.env);                  /* (0.58: SUSTAIN, CURVE too) */
         memcpy(ss.flt, preset_filter(&p), PRESET_FLT_N);
+        ss.vel = (uint8_t)preset_vel(&p);        /* (0.62) */
         ss.controls = p.controls;
         f = plat_lock();
         step_sound[i] = ss;
@@ -318,11 +326,15 @@ static void sound_hear(void)
         st = (int32_t)lock_first();
     else if (ui.step_held >= 0)
         st = ui.step_held;
+    else if (ui.seq_down && ui.seq_used)     /* (0.62) SEQ held, a lock on every step made: the pattern's */
+        st = SEQ_STEP_ALL;
     if (st >= 0) {
         uint32_t e = 0;
-        const int id = seq_lock_sound(&seq.pat, track_sel, (uint32_t)st, &e);
+        int id = st == SEQ_STEP_ALL ? -1 : seq_lock_sound(&seq.pat, track_sel, (uint32_t)st, &e);
+        if (id < 0)                          /* (0.62: none of its own, the pattern's) */
+            id = seq_lock_sound(&seq.pat, track_sel, SEQ_STEP_ALL, &e);
         h[track_sel] = id >= 0 ? (uint8_t)step_sound_find(e, id, SYNTH_IS_DRUM(track_sel)) : 0u;
-        if (!h[track_sel] && ui.lock_held && active_page != PAGE_HOME)
+        if (!h[track_sel] && ((ui.lock_held && active_page != PAGE_HOME) || st == SEQ_STEP_ALL))
             h[track_sel] = SND_OWN;
     }
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++)

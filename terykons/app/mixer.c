@@ -72,6 +72,19 @@ static void pan_text(uint32_t v, char *t)
 static void pan_turn(uint32_t index, int32_t e)
 {
     char a[16], t[8];
+    if (index == 1u && track_sel < SYNTH_S_TRACKS) {   /* (0.62) a synth track's WIDTH */
+        set.width[track_sel] = (uint8_t)clamp((int32_t)set.width[track_sel] + e, 0, 100);
+        set_dirty = 1;
+        t[0] = 0;
+        if (set.width[track_sel])
+            int_text(set.width[track_sel], t);
+        text_cat(t, set.width[track_sel] ? "%" : "OFF");
+        a[0] = 0;
+        text_cat(a, "WIDTH ");
+        text_cat(a, TRACK_NAME[track_sel]);
+        app_say(a, t);
+        return;
+    }
     if (index)
         return;
     set.pan[track_sel] = (uint8_t)clamp((int32_t)set.pan[track_sel] + e, 0, 100);

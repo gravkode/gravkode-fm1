@@ -643,6 +643,54 @@ wait 200
 shot screen-undo.png
 release HOME
 wait 30
+# (0.62) PAN's K2: S1's WIDTH at 60 % (its sound a moment later on one side, less on the other)
+tap HOME
+wait 30
+tap SEL
+wait 30
+tap SEL
+wait 400
+expect page 19
+turn K2 60
+wait 300
+shot screen-width.png
+turn K2 -60
+wait 30
+# (0.62) step mode, step 1 held, ALGO: its condition, 50 % (one time in two, at random)
+tap HOME
+wait 30
+tap SEQ
+wait 30
+tap EDIT
+wait 30
+key 0 down 100 0
+wait 30
+turn ALGO -10
+wait 300
+shot screen-cond.png
+turn ALGO 10
+wait 30
+key 0 up
+wait 30
+tap SEQ
+wait 30
+# (0.62) SPEECH's knobs by name: K3 the bank (NATO), K2 its word
+tap EDIT
+wait 30
+soundpage 0
+wait 30
+expect page 0
+turn ALGO 1
+wait 1600
+expect engine 8
+turn K3 -100
+turn K3 78
+turn K2 -100
+turn K2 30
+wait 400
+shot screen-speech.png
+turn ALGO -1
+wait 1600
 # (0.36) the splash at power-on: the logo, as the FM-1 draws it
 splash
 shot screen-logo.png

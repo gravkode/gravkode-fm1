@@ -63,12 +63,32 @@ enum { SEQ_LK_OSC0, SEQ_LK_OSC1, SEQ_LK_OSC2,   /* OSC's (a drum's DRUM page: TO
                                                   * Terykons before reads none of that pattern's locks */
        SEQ_LK_RANGE,                             /* (0.59) and its RANGE (0 LONG, 1 SHORT); as with those */
        SEQ_LK_CLICK, SEQ_LK_COLOR,               /* (0.60) a drum track's CLICK page; as with those */
+       SEQ_LK_VEL,                               /* (0.62) a synth track's FLT MOD VEL: velocity on its cutoff; */
+       SEQ_LK_COND,                              /* a step's condition (no knob's: seq.c, SEQ_COND_*), */
+       SEQ_LK_SLIDE,                             /* its locks reached gliding, over its value in steps (1..64); as
+                                                  * with those */
        SEQ_LK_PARAMS };
+/* (0.62) a step's condition (SEQ_LK_COND's value): 1..19 it plays 5 % .. 95 % of the times it comes; then A:B, on
+ * the A-th of every B rounds of its track (1:2, 2:2, 1:3 .. 3:3, 1:4 .. 4:4, 1:8 .. 8:8); 1ST on the track's first
+ * round only, NOT 1ST on all but it. A step that does not play leaves its locks too */
+#define SEQ_COND_PROB 19u                /* 1..19: 5 % .. 95 % */
+#define SEQ_COND_RATIO 20u               /* 20..36: the ratios, in order */
+#define SEQ_COND_RATIOS 17u
+#define SEQ_COND_FIRST 37u
+#define SEQ_COND_NOT_FIRST 38u
+#define SEQ_COND_MAX 38u
+#define SEQ_SLIDE_MAX 64u
+/* (0.62) a lock on every step of a track, the pattern's own value of its knob (a step's lock over it until the
+ * track's next step that plays): its key is SEQ_LOCK_KEY(track, 0, SEQ_LK_ALL + param), after every step's. The
+ * lock functions take SEQ_STEP_ALL as its step. A Terykons before reads none of that pattern's locks */
+#define SEQ_LK_ALL 64u
+#define SEQ_STEP_ALL 0xFFu
 /* a lock's key: its parameter's low four bits, its step (6), its track (3), and its parameter's bank on top (0.53:
  * the parameters past the first 16 in bank 1). Sorted by key, a step's locks are a run in each bank. A key of bank 1
  * read by a Terykons before 0.53 has a track past the eighth: that pattern's locks are dropped, all of them */
 #define SEQ_LOCK_BANKS ((SEQ_LK_PARAMS + 15u) / 16u)
-_Static_assert(SEQ_LK_PARAMS <= 128, "a lock's parameter in its key's low four bits and its top three");
+_Static_assert(SEQ_LK_PARAMS <= SEQ_LK_ALL, "a lock's parameter in its key's low four bits and its top three, under the "
+               "pattern's");
 #define SEQ_LOCK_KEY(track, step, param) ((uint16_t)(((uint32_t)(param) >> 4) << 13 | (uint32_t)(track) << 10 | \
                                                     (uint32_t)(step) << 4 | ((uint32_t)(param) & 15u)))
 #define SEQ_LOCK_PARAM(key) (((uint32_t)(key) & 15u) | ((uint32_t)(key) >> 13) << 4)
@@ -98,7 +118,9 @@ typedef struct {
     seq_track_t track[SEQ_TRACKS];
     uint32_t drum_magic;                 /* SEQ_MAGIC_DRUMS: the end of the drum tracks' record */
     uint16_t nlocks;                     /* (0.35) its parameter locks; a pattern saved before has none */
-    uint16_t lock_rsv;
+    uint16_t speed;                      /* (0.62, reserved before: 0) each track's SPEED, two bits each (track k's at
+                                          * 2k): its step a 16th (0, as before), an 8th, a quarter, a half note
+                                          * (seq_track_div). A Terykons before plays every track as 16ths */
     seq_lock_t lock[SEQ_LOCKS];
 } seq_pattern_t;
 #define SEQ_PATTERN_V018 __builtin_offsetof(seq_pattern_t, nlocks)   /* a pattern as 0.18..0.34 saved it */
@@ -124,6 +146,11 @@ typedef struct {                         /* 0.15's record: one track */
     seq_step_t step[SEQ_STEPS];
 } seq_pattern_v1_t;
 
+static inline uint32_t seq_track_div(const seq_pattern_t *p, uint32_t track)   /* (0.62) the song's 16ths a step */
+{
+    return 1u << (p->speed >> (2u * track) & 3u);
+}
+
 /* a block's events, in the order to apply them: by offset, a note's end before a note's start at the same one (and a
  * step's locks before its notes: SEQ_EV_LOCK, its step in note, 0.35) */
 enum { SEQ_EV_OFF = 1, SEQ_EV_STOP, SEQ_EV_START, SEQ_EV_CLOCK, SEQ_EV_LOCK, SEQ_EV_ON,
@@ -131,7 +158,8 @@ enum { SEQ_EV_OFF = 1, SEQ_EV_STOP, SEQ_EV_START, SEQ_EV_CLOCK, SEQ_EV_LOCK, SEQ
                                           * (note 1: the bar's first) */
 typedef struct {
     uint16_t at;                         /* sample offset in the block, a multiple of SEQ_GRID */
-    uint8_t type, note, vel, track;      /* a note's track (0..SEQ_TRACKS - 1) */
+    uint8_t type, note, vel, track;      /* a note's track (0..SEQ_TRACKS - 1); (0.62) SEQ_EV_LOCK's vel: 1 its step
+                                          * plays a note, 0 its locks alone (they change only their own knobs) */
 } seq_event_t;
 
 /* (0.34) a synth track's arpeggiator, its settings its sound's (app.c sets them every block). The notes held (the keys
@@ -219,6 +247,9 @@ typedef struct {
     uint32_t tick_no;
     uint8_t ext_ticks_n;                 /* clocks in since the last block: the arps' ticks at its start */
     uint32_t ext_tick[4];
+    uint8_t sub[SEQ_TRACKS];             /* (0.62) a slower track (SPEED): the song's 16ths into its step */
+    uint16_t rounds[SEQ_TRACKS];         /* each track's rounds since the pattern began (its conditions' A:B) */
+    uint32_t rnd;                        /* the conditions' chances */
 } seq_t;
 
 void seq_defaults(seq_pattern_t *p);
@@ -229,6 +260,7 @@ void seq_midi_clock(seq_t *s);           /* audio interrupt, MIDI in: a clock (F
 void seq_midi_start(seq_t *s, int cont); /* audio interrupt, MIDI in: start (FA) or continue (FB); stop (FC) is
                                           * want = SEQ_WANT_STOP */
 uint32_t seq_bpm(const seq_t *s);        /* the tempo playing: the song's, or the clock in's */
+int32_t seq_step_q8(const seq_t *s);     /* (0.62) a 16th's length now, in samples x 256 */
 /* (0.25) a track's swing: its own, or the pattern's */
 static inline uint32_t seq_track_swing(const seq_pattern_t *p, uint32_t track)
 {
@@ -253,6 +285,12 @@ int seq_lock_get(const seq_pattern_t *p, uint32_t track, uint32_t step, uint32_t
 int seq_lock_set(seq_pattern_t *p, uint32_t track, uint32_t step, uint32_t param, int32_t value);
 void seq_lock_clear(seq_pattern_t *p, uint32_t track, int32_t step);
 uint32_t seq_lock_mask(const seq_pattern_t *p, uint32_t track, uint32_t step, uint8_t *val);
+/* (0.62) a track's locks on every step (SEQ_STEP_ALL's), a bit each, their values into val; and gone, all of them */
+uint32_t seq_lock_mask_all(const seq_pattern_t *p, uint32_t track, uint8_t *val);
+void seq_lock_clear_all(seq_pattern_t *p, uint32_t track);
+/* (0.62) a step's condition met this round (SEQ_COND_*; 0, none: always); its words ("50%", "1:4", "1ST") */
+int seq_cond_pass(seq_t *s, uint32_t track, uint32_t cond);
+void seq_cond_text(uint32_t cond, char *t);
 /* (0.51) a step's sound (SEQ_LK_SOUND): set (id < 0: removed; -1 the pool full or out of range), and read (its id,
  * -1 none; *engine its engine) */
 int seq_lock_set_sound(seq_pattern_t *p, uint32_t track, uint32_t step, uint32_t engine, int32_t id);

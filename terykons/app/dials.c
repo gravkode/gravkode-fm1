@@ -96,7 +96,7 @@ static const char *dial_hint(uint32_t i)
     if (active_page == PAGE_CLICK)           /* (0.60) CLICK, COLOR in Hz */
         return i == 1 ? "Hz" : "%";
     if (active_page == PAGE_FLT_MOD)
-        return i == 1 ? "%" : "";
+        return i ? "%" : "";
     if (active_page == PAGE_ENV)             /* (0.59) ATTACK, DECAY, RELEASE in ms */
         return "ms";
     if (active_page == PAGE_ENV_2)           /* (0.58) SUSTAIN, CURVE; 0.59 RANGE */
@@ -238,8 +238,18 @@ static void knob_own(uint32_t i, knob_t *k)
         k->centred = !i;
         return;
     }
-    if (active_page == PAGE_PAN) {           /* the selected track's PAN; K2, K3 none */
+    if (active_page == PAGE_PAN) {           /* the selected track's PAN; (0.62) a synth track's WIDTH; K3 none */
         k->name = PARAM_NAME[PAGE_PAN][i];
+        if (i == 1u && track_sel < SYNTH_S_TRACKS) {
+            const uint32_t w = set.width[track_sel];
+            if (w) {
+                int_text((int32_t)w, k->value);
+                text_cat(k->value, "%");
+            } else
+                text_cat(k->value, "OFF");
+            k->frac = (int32_t)w * 256;
+            return;
+        }
         if (i) {
             k->frac = KNOB_NONE;
             return;
@@ -313,12 +323,26 @@ static void knob_own(uint32_t i, knob_t *k)
     k->frac = v == GRAV_AUTO ? KNOB_AUTO : param_frac(i);
 }
 
+/* (0.62) SEQ held, no step: the pattern's locks shown (on every step) */
+static int seq_all_shown(void)
+{
+    return !ui.lock_held && ui.step_held < 0 && ui.seq_down;
+}
+
+/* a lock a knob shows: the step held's, or (0.62) the pattern's under it, or SEQ held, the pattern's; -1 none */
+static int lock_shown(uint32_t t, uint32_t p)
+{
+    const int step = ui.step_mode && ui.lock_held;
+    if (t != track_sel || (!step && !seq_all_shown()))
+        return -1;
+    const int v = step ? seq_lock_get(&seq.pat, t, lock_first(), p) : -1;
+    return v >= 0 ? v : seq_lock_get(&seq.pat, t, SEQ_STEP_ALL, p);
+}
+
 /* the mixer's pages: a track's own value, or the selected track's step held's lock of it */
 static int32_t mix_shown(uint32_t t, uint32_t p, int32_t own)
 {
-    if (!ui.step_mode || !ui.lock_held || t != track_sel)
-        return own;
-    const int v = seq_lock_get(&seq.pat, t, lock_first(), p);
+    const int v = lock_shown(t, p);
     return v >= 0 ? v : own;
 }
 
@@ -329,9 +353,9 @@ static void knob_get(uint32_t i, knob_t *k)
     knob_own(i, k);
     k->locked = 0;
     const int p = lock_param(active_page, i);
-    if (!ui.step_mode || !ui.lock_held || p < 0 || k->frac < 0)
+    if (p < 0 || k->frac < 0)
         return;
-    const int v = seq_lock_get(&seq.pat, track_sel, lock_first(), (uint32_t)p);
+    const int v = lock_shown(track_sel, (uint32_t)p);
     if (v < 0)
         return;
     k->locked = 1;

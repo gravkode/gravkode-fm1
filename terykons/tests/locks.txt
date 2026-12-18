@@ -197,7 +197,7 @@ soundpage 0
 wait 30
 expect page 0
 # playing: step 1's TIMBRE heard at step 1, step 3's own (put back by UNDO) at step 3, with its filter's locks;
-# step 5 (no note) brings its MORPH; stopped, none
+# step 5 (no note) brings its MORPH over step 3's (0.62: kept); stopped, kept while the note rings, then none
 tap PLAY
 wait 60
 expect lkon0 >-1
@@ -207,10 +207,13 @@ expect lkon0 85
 expect lkon16 30
 wait 250
 expect lkon1 >-1
-expect lkon16 -1
+expect lkon16 30
 tap PLAY
 wait 30
+expect lkon1 >-1
+wait 3000
 expect lkon1 -1
+expect lkon16 -1
 # recording live (REC shows HOME: EDIT, the OSC page): TIMBRE turned alone is the track's own, not a lock; with REC
 # held it locks the step playing, heard at once; REC let go, still recording; tapped, it stops
 tap HOME

@@ -1,0 +1,237 @@
+# STEPS (0.62): a step's condition, its slide, a track's speed, the locks on every step. A step held (the grid's, or
+# step mode's past it): ALGO its COND (left of ALWAYS its chances, 95 % .. 5 %; right the rounds 1:2 .. 8:8, 1ST,
+# NOT 1ST), K4 its SLIDE (OFF, 1..64 steps: its locks reached gliding). SEQ held: K3 the track's SPEED (1/16, 1/8,
+# 1/4, 1/2), a knob that locks a lock on every step (ALL), EDIT those cleared. A step without a note brings its locks
+# over the note's. tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/cond.txt terykons/build/host
+wait 600
+listen
+# S1's step 1 on (step mode's grid); the track one step long
+tap SEQ
+wait 30
+expect step_mode 1
+expect page 8
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+expect step0 1
+press SEQ
+wait 30
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+release SEQ
+wait 30
+expect seq_length 1
+expect step_mode 1
+# step 1 held, ALGO: its condition; left, the chances; right, the rounds
+key 0 down 100 0
+wait 30
+turn ALGO -1
+wait 30
+said COND 95%
+expect lk1_29 19
+turn ALGO -18
+wait 30
+said COND 5%
+expect lk1_29 1
+turn ALGO -5
+wait 30
+expect lk1_29 1
+turn ALGO 20
+wait 30
+said COND 1:2
+expect lk1_29 20
+key 0 up
+wait 30
+expect step0 1
+expect engine 0
+# playing: 1:2, the first of every two rounds (each round one step, a 16th: 125 ms at 120; the simulator's sound
+# ~75 ms ahead of its clock: each check between two steps)
+tap PLAY
+wait 110
+expect seq_rounds 1
+expect seq_hits 1
+wait 125
+expect seq_hits 2
+wait 125
+expect seq_hits 2
+wait 125
+expect seq_rounds 4
+expect seq_hits 3
+tap PLAY
+wait 300
+# 1ST: on the first round only; NOT 1ST all but it
+key 0 down 100 0
+wait 30
+turn ALGO 17
+wait 30
+said COND 1ST
+expect lk1_29 37
+key 0 up
+wait 30
+tap PLAY
+wait 60
+expect seq_hits 4
+wait 500
+expect seq_hits 4
+tap PLAY
+wait 300
+key 0 down 100 0
+wait 30
+turn ALGO 1
+wait 30
+said COND NOT 1ST
+turn ALGO 5
+wait 30
+expect lk1_29 38
+key 0 up
+wait 30
+tap PLAY
+wait 110
+expect seq_hits 5
+wait 500
+expect seq_hits 9
+tap PLAY
+wait 300
+# ALWAYS again: the lock gone
+key 0 down 100 0
+wait 30
+turn ALGO -19
+wait 30
+said COND ALWAYS
+expect lk1_29 -1
+key 0 up
+wait 30
+# SEQ held, K3: the track's SPEED; each step an 8th, twice as long
+expect page 8
+press SEQ
+wait 30
+turn K3 1
+wait 30
+said SPEED 1/8
+expect speed 2
+turn K3 5
+wait 30
+said SPEED 1/2
+expect speed 8
+turn K3 -2
+wait 30
+expect speed 2
+release SEQ
+wait 30
+expect step_mode 1
+expect seq_length 1
+tap PLAY
+wait 110
+expect seq_hits 10
+wait 125
+expect seq_hits 11
+wait 125
+expect seq_hits 11
+wait 125
+expect seq_hits 12
+tap PLAY
+wait 300
+press SEQ
+wait 30
+turn K3 -1
+wait 30
+said SPEED 1/16
+expect speed 1
+release SEQ
+wait 30
+# the track 16 steps again; steps 1 and 9 on
+press SEQ
+wait 30
+key 26 down 100 0
+wait 30
+key 26 up
+wait 30
+release SEQ
+wait 30
+expect seq_length 16
+key 14 down 100 0
+wait 30
+key 14 up
+wait 30
+expect step8 1
+# SEQ held on OSC: TIMBRE locked on every step (ALL), heard while held; let go, the track's own heard
+tap EDIT
+wait 30
+expect page 0
+press SEQ
+wait 30
+turn K1 -20
+wait 30
+said ALL FOLD 45
+expect lkall0 45
+expect lkon0 45
+release SEQ
+wait 30
+expect step_mode 1
+expect lkon0 -1
+# step 9 held: TIMBRE 80 on it (from the pattern's 45), its SLIDE 4 (K4)
+key 14 down 100 0
+wait 30
+turn K1 35
+wait 30
+expect lk9_0 80
+turn K4 4
+wait 30
+said SLIDE 4
+expect lk9_30 4
+turn K4 -5
+wait 30
+said SLIDE OFF
+expect lk9_30 -1
+turn K4 4
+wait 30
+key 14 up
+wait 30
+# step 5 (no note): MORPH 30 on it
+key 7 down 100 0
+wait 30
+turn K2 -20
+wait 30
+expect lk5_1 30
+key 7 up
+wait 30
+expect step4 0
+# playing: step 1 the pattern's TIMBRE (45); step 5 brings its MORPH, the note's kept; step 9 glides to 80 over
+# four steps (500 ms); step 1 again: the pattern's
+tap PLAY
+wait 60
+expect lkpat0 45
+expect lkon0 45
+expect lkon1 -1
+wait 500
+expect lkon1 30
+expect lkon0 45
+wait 500
+expect sliding 1
+expect lkon0 >45
+expect lkon0 <80
+expect lkon1 -1
+wait 500
+expect sliding 0
+expect lkon0 80
+wait 1000
+expect lkon0 45
+tap PLAY
+wait 3000
+expect lkpat0 -1
+expect lkon0 -1
+# SEQ held, EDIT: the locks on every step cleared; HOME + SEQ puts them back
+press SEQ
+wait 30
+tap EDIT
+wait 30
+said ALL LOCKS CLEARED
+expect lkall0 -1
+release SEQ
+wait 30
+expect lk9_0 80
+expect page 0

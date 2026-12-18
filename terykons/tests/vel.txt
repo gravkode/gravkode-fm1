@@ -1,0 +1,166 @@
+# VEL, WIDTH, names, CPU (0.62). FLT MOD's K3 VEL (a synth track's, 0..100, 2 a detent): the cutoff down by up to four
+# octaves, a note's velocity lifting it back (127: CUTOFF itself); alone, it runs the filter. The mixer's PAN page K2:
+# a synth track's WIDTH (OFF, 1..100 %), its sound a moment later added to one side and taken from the other. Saved
+# with the settings (and a sound). OSC's knobs by name: a 6-OP engine's patch, SPEECH's model or bank and its word.
+# TRACKS (SELECT): each track's share of the render; ALGO's splash: an engine's cost, five bars.
+#   terykons/build/host/terykons_host terykons/tests/vel.txt terykons/build/host
+wait 600
+listen
+# S1 (WAVESHAPE): a soft note, a hard one, as they were
+soundpage 3
+wait 30
+expect page 21
+expect trk_vel 0
+expect flt_running 0
+key 7 down 20 0
+wait 300
+expect peak >25
+key 7 up
+wait 1500
+key 7 down 127 0
+wait 300
+expect peak >150
+key 7 up
+wait 1500
+# VEL 100: the filter on, the soft note darker, the hard one as it was
+turn K3 50
+wait 30
+said VEL 100
+expect trk_vel 100
+wait 30
+expect flt_running 1
+key 7 down 20 0
+wait 300
+expect peak <23
+key 7 up
+wait 1500
+key 7 down 127 0
+wait 300
+expect peak >150
+key 7 up
+wait 1500
+turn K3 -30
+wait 30
+said VEL 40
+expect trk_vel 40
+# a lock of it: step mode, step 1 held
+tap SEQ
+wait 30
+tap EDIT
+wait 30
+soundpage 3
+wait 30
+expect page 21
+key 0 down 100 0
+wait 30
+turn K3 -10
+wait 30
+said LOCK VEL 30
+expect lk1_28 30
+key 0 up
+wait 30
+tap SEQ
+wait 30
+# WIDTH: the mixer's PAN page (MULTI on: the mix's two sides read)
+tap GLO
+wait 30
+tap GLO
+wait 30
+tap GLO
+wait 30
+expect page 18
+turn K1 1
+wait 30
+expect usb_audio 1
+tap SEL
+wait 30
+tap SEL
+wait 30
+expect page 19
+expect width 0
+midi 90 3C 64
+wait 300
+expect usb_mix >100
+expect usb_diff 0
+midi 80 3C 00
+wait 2000
+turn K2 60
+wait 30
+said WIDTH S1 60%
+expect width 60
+midi 90 3C 64
+wait 300
+expect usb_diff >50
+midi 80 3C 00
+wait 2000
+# a drum track: none
+turn SELECT 4
+wait 1600
+turn K2 5
+wait 30
+expect width -1
+turn SELECT -4
+wait 1600
+# saved with the settings
+tap SAVE
+wait 300
+reboot
+wait 600
+expect width 60
+expect trk_vel 40
+# OSC by name: 6-OP FM 1's patches, SPEECH's banks and words
+tap EDIT
+wait 30
+expect page 0
+turn ALGO 17
+wait 1600
+expect engine 18
+turn K3 -100
+wait 30
+expect shown.2 0
+said PATCH SOLID BASS
+turn K3 50
+wait 30
+said PATCH CS 80
+turn ALGO -11
+wait 1600
+expect engine 8
+turn K3 -100
+wait 30
+said BANK VOWELS
+turn K3 20
+wait 30
+said BANK SAM
+turn K3 10
+wait 30
+said BANK LPC
+turn K3 18
+wait 30
+said BANK COLORS
+turn K2 -100
+wait 30
+said PHONEME RED
+turn K2 99
+wait 30
+said PHONEME VIOLET
+turn K3 30
+wait 30
+said BANK NATO
+turn K2 -100
+wait 30
+said PHONEME ALPHA
+turn K3 20
+wait 30
+said BANK SYNTH
+turn K2 50
+wait 30
+said PHONEME MACHINE
+# TRACKS: each track's share measured as it plays (shown where the platform measures its load)
+turn SELECT 1
+wait 300
+midi 90 3C 64
+wait 400
+expect track 1
+expect load.1 >0
+midi 80 3C 00
+wait 2000

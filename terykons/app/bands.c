@@ -277,9 +277,9 @@ static void draw_mixer_band(void)
 {
     char t[48];
     const int32_t y = 43;
-    draw_chips(CHIP_Y, active_page == PAGE_PAN ? 1u : active_page == PAGE_MIX_FLT ? 3u : 7u, 0);   /* (PAN, 0.43: K1
-                                                                                                 * alone; FILTER K1,
-                                                                                                 * K2) */
+    draw_chips(CHIP_Y, active_page == PAGE_PAN ? (track_sel < SYNTH_S_TRACKS ? 3u : 1u) :
+                       active_page == PAGE_MIX_FLT ? 3u : 7u, 0);   /* (PAN, 0.43: K1 alone, 0.62 a synth track's
+                                                                     * WIDTH K2; FILTER K1, K2) */
     if (band_message(t, 160))
         cv_text(8, y + 2, &FONT_T, t, preset_import_failed ? C_HI : C_GRAY);
     else if (ui.step_mode && ui.lock_held)   /* a step held as SEL went down: the steps (0.35..0.52 LOCK's) */

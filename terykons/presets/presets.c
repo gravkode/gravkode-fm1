@@ -69,7 +69,8 @@ int preset_valid(const preset_t *p)
     if (p->mod_set == PRESET_MOD) {          /* (0.37) its LFO and envelope */
         for (uint32_t i = 0; i < 3; i++)
             if (p->drum || p->lfo[i] > 101 || p->env[i] > 100) return 0;   /* (0.52: LFO DEST 101, CUTOFF) */
-        if (p->env_sus > 101u || p->env_curve >= PRESET_CURVES * PRESET_RANGES) return 0;   /* (0.58; 0.59 RANGE) */
+        if (p->env_sus > 101u || (p->env_curve >> 2) > PRESET_VEL_MAX / 2u) return 0;   /* (0.58; 0.59 RANGE; 0.62
+                                                                                        * VEL) */
     }
     if (p->flt_set == PRESET_FLT) {          /* (0.52) its filter */
         if (p->drum || p->flt[PRESET_FLT_TYPE] >= PRESET_FLT_TYPES) return 0;
@@ -193,16 +194,27 @@ void preset_env(const preset_t *p, uint8_t *env)
         return;
     memcpy(env, p->env, 3);
     env[PRESET_ENV_SUSTAIN] = p->env_sus && p->env_sus <= 101u ? (uint8_t)(p->env_sus - 1u) : PRESET_SUSTAIN_DEFAULT;
-    const uint8_t c = p->env_curve < PRESET_CURVES * PRESET_RANGES ? p->env_curve : 0u;
+    const uint8_t c = p->env_curve;
     env[PRESET_ENV_CURVE] = c & 1u;
-    env[PRESET_ENV_RANGE] = (uint8_t)(c >> 1);
+    env[PRESET_ENV_RANGE] = (uint8_t)(c >> 1 & 1u);
 }
 
-void preset_env_put(preset_t *p, const uint8_t *env)
+void preset_env_put(preset_t *p, const uint8_t *env)   /* (its VEL kept) */
 {
     memcpy(p->env, env, 3);
     p->env_sus = (uint8_t)(env[PRESET_ENV_SUSTAIN] + 1u);
-    p->env_curve = (uint8_t)((env[PRESET_ENV_CURVE] & 1u) | (env[PRESET_ENV_RANGE] & 1u) << 1);
+    p->env_curve = (uint8_t)((env[PRESET_ENV_CURVE] & 1u) | (env[PRESET_ENV_RANGE] & 1u) << 1 | (p->env_curve & ~3u));
+}
+
+uint32_t preset_vel(const preset_t *p)
+{
+    const uint32_t v = (uint32_t)(p->env_curve >> 2) * 2u;
+    return p->mod_set == PRESET_MOD && v <= PRESET_VEL_MAX ? v : 0u;
+}
+
+void preset_vel_put(preset_t *p, uint32_t vel)
+{
+    p->env_curve = (uint8_t)((p->env_curve & 3u) | ((vel > PRESET_VEL_MAX ? PRESET_VEL_MAX : vel) / 2u) << 2);
 }
 
 static int preset_env_same(const preset_t *p, const preset_t *q)
@@ -223,7 +235,8 @@ int preset_match(const preset_bank_t *b, const preset_t *p)
             !memcmp(&p->controls, &q.controls, sizeof p->controls) &&
             (!p->drum || (p->tune == q.tune && !memcmp(p->shape, q.shape, 3))) &&
             (p->mod_set != PRESET_MOD || q.mod_set != PRESET_MOD ||   /* (0.37: one saved before: any LFO, envelope) */
-             (!memcmp(p->lfo, q.lfo, 3) && preset_env_same(p, &q))) &&   /* (0.58: SUSTAIN, CURVE too) */
+             (!memcmp(p->lfo, q.lfo, 3) && preset_env_same(p, &q) && preset_vel(p) == preset_vel(&q))) &&   /* (0.58:
+                                                                      * SUSTAIN, CURVE too; 0.62 VEL) */
             !memcmp(preset_filter(p), preset_filter(&q), PRESET_FLT_N)) return id;   /* (0.52) */
     }
     return PRESET_CUSTOM;

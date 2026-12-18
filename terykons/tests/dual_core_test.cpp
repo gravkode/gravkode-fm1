@@ -49,6 +49,7 @@ extern "C" int plat_cpu2_run(void (*fn)(uint32_t), uint32_t arg) {
 }
 extern "C" int plat_cpu2_wait(void) { worker.join(); return 0; }
 
+static float g_vel, g_width;             // (0.62) the filters' VEL, the synth tracks' WIDTH, for every render
 static std::vector<int32_t> render(unsigned engine, unsigned voices, bool fx_on,
                                  bool dual, bool reject, bool offline, bool toggle, bool drums = false, bool extended = false,
                                  float send = 1.0f, bool filter = false, bool mix = false) {
@@ -110,8 +111,12 @@ static std::vector<int32_t> render(unsigned engine, unsigned voices, bool fx_on,
                     sound[t].cutoff = 62.0f + 9.0f * float(t) + (b >= 12 ? 14.0f : 0.0f);
                     sound[t].flt_env = 30.0f;
                     sound[t].flt_key = 0.5f;
+                    sound[t].flt_vel = g_vel;
+                    sound[t].cutoff -= g_vel;
                     sound[t].damp = 0.35f;
                 }
+                if (!drum)
+                    sound[t].width = g_width;
                 if (mix) {                   // (0.52) the mixer's filter on every track, LP and HP in turn, moved
                     sound[t].mix_flt = uint8_t(t & 1u ? GRAV_FLT_HP : GRAV_FLT_LP);
                     sound[t].mix_cut = (t & 1u ? 40.0f : 95.0f) + 3.0f * float(t) + (b >= 20 ? 10.0f : 0.0f);
@@ -712,7 +717,37 @@ int main() {
                 return 1;
             }
         }
+    // (0.62) VEL on the filters and WIDTH on the synth tracks (each its place): the same on one core or two, and heard
+    g_vel = 24.0f;
+    g_width = 0.6f;
+    for (unsigned e = 2; e < GRAV_ENGINE_COUNT; e += 5)
+        for (bool fx : {false, true}) {
+            const auto reference = render(e, 4, fx, false, false, false, false, true, false, -1.0f, true);
+            for (unsigned mode = 0; mode < 4; ++mode) {
+                const auto actual = render(e, 4, fx, true, mode == 1, mode == 2, mode == 3, true, false, -1.0f, true);
+                if (actual != reference) {
+                    std::fprintf(stderr, "VEL/WIDTH dual-core mismatch engine=%u fx=%d mode=%u\n", e, fx, mode);
+                    return 1;
+                }
+                ++comparisons;
+            }
+        }
+    {
+        const auto wide = render(2, 4, false, false, false, false, false, true, false, 0.0f, true);
+        g_width = 0.0f;
+        const auto narrow = render(2, 4, false, false, false, false, false, true, false, 0.0f, true);
+        g_vel = 0.0f;
+        bool apart = false, same = true;   // (WIDTH 0: left and right alike, the tracks in the centre)
+        for (size_t i = 0; i + 1 < wide.size(); i += 2) {
+            apart |= wide[i] != wide[i + 1];
+            same &= narrow[i] == narrow[i + 1];
+        }
+        if (!apart || !same) {
+            std::fprintf(stderr, "WIDTH: its sides apart %d, none alike %d\n", apart, same);
+            return 1;
+        }
+    }
     assert(dispatched > 0 && overlaps > 0);
-    std::printf("PASS: %u bit-exact comparisons (960 stock + 48 extended controls and drum clicks + 10 track sends + 64 filters + 48 mixer filters) across 24 engines, 1..4 voices and 4 + 4 drums, FX off/on; send 0 bypasses the effect; "
+    std::printf("PASS: %u bit-exact comparisons (960 stock + 48 extended controls and drum clicks + 10 track sends + 64 filters + 48 mixer filters + 40 VEL and WIDTH) across 24 engines, 1..4 voices and 4 + 4 drums, FX off/on; send 0 bypasses the effect; WIDTH apart, none alike; "
                 "%u real worker jobs, %u overlap observations\n", comparisons, dispatched, overlaps.load());
 }

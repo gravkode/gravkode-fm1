@@ -61,7 +61,9 @@ expect snd -1
 wait 250
 expect snd 1
 tap PLAY
-wait 60
+wait 30
+expect snd 1
+wait 4000
 expect snd -1
 # OCT-: the step's sound as it was
 key 4 down 100 0

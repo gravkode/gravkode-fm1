@@ -97,7 +97,7 @@ def main(out):
     check("pattern01 read whole, its CRC-32 as the FM-1 sums it", c.sum(P(1)) == (6192, zlib.crc32(pat1)))
     snd1 = c.read(U(1))
     sets = c.read(S)
-    check("the settings read (1512 bytes)", len(sets) == 1512, len(sets))
+    check("the settings read (1520 bytes)", len(sets) == 1520, len(sets))
 
     # a librarian: pattern 1 as pattern 5, sound 1 as sound 10
     c.write(P(5), pat1)

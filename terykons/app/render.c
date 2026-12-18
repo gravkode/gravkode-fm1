@@ -5,6 +5,20 @@
  * the panic.
  * (A part of app.c, included there in its order: one unit with the parts before it.) */
 
+/* (0.62) the pattern's locks and sound of a track (on every step: SEQ_STEP_ALL), as each of its steps comes */
+static void pattern_locks(uint32_t t)
+{
+    uint8_t v[SEQ_LK_PARAMS];
+    const uint32_t m = seq_lock_mask_all(&seq.pat, t, v);
+    for (uint32_t i = 0; i < SEQ_LK_PARAMS; i++)
+        if (m >> i & 1u)
+            lock_pat[t].val[i] = v[i];
+    lock_pat[t].mask = m;
+    uint32_t engine = 0;
+    const int id = m >> SEQ_LK_SOUND & 1u ? seq_lock_sound(&seq.pat, t, SEQ_STEP_ALL, &engine) : -1;
+    snd_pat[t] = id >= 0 ? (uint8_t)step_sound_find(engine, id, SYNTH_IS_DRUM(t)) : 0u;
+}
+
 /* a sequencer event, in the audio interrupt: to its track's voices, and out over USB MIDI on the track's channel
  * (GLO's MIDI, 0.39; OFF: none) while there is room, keeping room for the note-offs owed */
 static void seq_apply(const seq_event_t *e)
@@ -35,18 +49,33 @@ static void seq_apply(const seq_event_t *e)
             seq_midi_owed--;
         }
         break;
-    case SEQ_EV_LOCK: {                      /* a step's locks (or none): the track's knobs until its next */
+    case SEQ_EV_LOCK: {                      /* a step's locks (or none): the track's knobs until its next. (0.62) A
+                                              * step with a note: its locks alone, as before (the pattern's under
+                                              * them); one without: its locks over those playing (the note's kept). Its
+                                              * SLIDE: the knobs it locks glide there from where they are */
         uint8_t v[SEQ_LK_PARAMS];
-        const uint32_t m = seq_lock_mask(&seq.pat, track, e->note, v);
+        const uint32_t full = seq_lock_mask(&seq.pat, track, e->note, v), m = full & ~LK_STEP_ONLY;
+        const int note = e->vel != 0;
+        const uint32_t sl = full >> SEQ_LK_SLIDE & 1u ? v[SEQ_LK_SLIDE] : 0u;
+        pattern_locks(track);
+        if (sl && (m & LK_GLIDES)) {
+            for (uint32_t i = 0; i < SEQ_LK_PARAMS; i++)
+                if ((m & LK_GLIDES) >> i & 1u)
+                    slide[track].from[i] = lock_now(track, i);
+            slide[track].pos = 0;
+            slide[track].len = sl * seq_track_div(&seq.pat, track) * (uint32_t)seq_step_q8(&seq) >> 8;
+            slide[track].mask = m & LK_GLIDES;
+        } else
+            slide[track].mask &= note ? 0u : ~m;
         for (uint32_t i = 0; i < SEQ_LK_PARAMS; i++)
             if (m >> i & 1u)
                 lock_seq[track].val[i] = v[i];
-        lock_seq[track].mask = m;
+        lock_seq[track].mask = note ? m : lock_seq[track].mask | m;
         if (m >> SEQ_LK_SOUND & 1u) {        /* its sound, if it is ready (else the track's own) */
             uint32_t engine = 0;
             const int id = seq_lock_sound(&seq.pat, track, e->note, &engine);
             snd_seq[track] = (uint8_t)step_sound_find(engine, id, SYNTH_IS_DRUM(track));
-        } else
+        } else if (note)
             snd_seq[track] = 0;
         break;
     }
@@ -101,15 +130,30 @@ static void click_mix(int32_t *lr, uint32_t from, uint32_t to, uint32_t master_q
     }
 }
 
+static int track_ringing(uint32_t t)        /* (0.62) a voice of the track still sounding: held, or its envelope going */
+{
+    for (uint32_t v = 0; v < SYNTH_VOICES_MAX; v++)
+        if (synth.voice_track[v] == t && synth.voice[v].env.stage != ENV_IDLE)
+            return 1;
+    return 0;
+}
+
+static void track_unlock(uint32_t t)         /* its steps' locks and sound gone: its own knobs and sound again */
+{
+    lock_seq[t].mask = lock_pat[t].mask = 0;
+    snd_seq[t] = snd_pat[t] = 0;
+    slide[t].mask = 0;
+}
+
 void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
 {
     synth_event_t event;
     if (!seq.playing)                        /* stopped: the steps' locks gone, the tracks' own knobs (0.51: and
-                                              * sounds) */
-        for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {
-            lock_seq[t].mask = 0;
-            snd_seq[t] = 0;
-        }
+                                              * sounds); 0.62 once a track has rung out (a ringing step's tail kept
+                                              * its sound), or a key plays it */
+        for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
+            if ((lock_seq[t].mask || snd_seq[t] || lock_pat[t].mask || snd_pat[t]) && !track_ringing(t))
+                track_unlock(t);
     for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {   /* the arps, as the tracks' sounds have them */
         seq_arp_t *a = &seq.arp[t];
         a->rate = ARP_TICKS[arp_rate(t) % GRAV_ECHO_TIMES];
@@ -124,6 +168,8 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
         switch (event.type) {
         case SYNTH_EVENT_NOTE_ON:            /* (0.34: to the track's arp, if it is on) */
             synth_audio_mute = 0u;
+            if (!seq.playing && event.track < SYNTH_TRACKS)   /* (0.62: a step's tail over: the key its own sound) */
+                track_unlock(event.track);
             if (!seq_arp_note(&seq, event.track, (uint8_t)clamp(event.note, 0, 127), (uint8_t)event.velocity))
                 synth_track_note_on(&synth, event.track, event.note, event.velocity);
             break;
@@ -241,9 +287,10 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
         uint32_t lfo_dest = 4u;
         int32_t lfo_depth = 0;
         if (!drum) {
-            lfo_depth = locked(t, SEQ_LK_LFO_DEPTH, own_mod ? trk_mod[t][1] : o->lfo[1]);
-            lfo_set(&trk_lfo[t], 0.05f + (float)locked(t, SEQ_LK_LFO_RATE, own_mod ? trk_mod[t][0] : o->lfo[0]) * 0.1995f,
-                    (float)lfo_depth * 0.01f);
+            const float depth = lockedf(t, SEQ_LK_LFO_DEPTH, own_mod ? trk_mod[t][1] : o->lfo[1]);
+            lfo_depth = (int32_t)(depth + 0.5f);
+            lfo_set(&trk_lfo[t], 0.05f + lockedf(t, SEQ_LK_LFO_RATE, own_mod ? trk_mod[t][0] : o->lfo[0]) * 0.1995f,
+                    depth * 0.01f);
             lfo_value = lfo_process(&trk_lfo[t]);
             lfo_dest = lfo_destination(own_mod ? trk_mod[t][2] : o->lfo[2]);
             const int32_t sus = locked(t, SEQ_LK_SUSTAIN, own_mod ? trk_env[t][PRESET_ENV_SUSTAIN] :
@@ -260,8 +307,8 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
         } else                               /* (a drum's voice: its outer envelope as one came before) */
             synth_track_envelopes(&synth, t, (float)ENV_DEFAULT[0] * 0.02f, (float)ENV_DEFAULT[1] * 0.02f, 0.7f,
                                   (float)ENV_DEFAULT[2] * 0.04f, 0, 44100.0f);
-        float timbre = (float)locked(t, SEQ_LK_OSC0, osc0) * 0.01f;
-        float morph = (float)locked(t, SEQ_LK_OSC1, osc1) * 0.01f;
+        float timbre = lockedf(t, SEQ_LK_OSC0, osc0) * 0.01f;   /* (0.62: as it glides) */
+        float morph = lockedf(t, SEQ_LK_OSC1, osc1) * 0.01f;
         if (lfo_dest == 0 && !drum)
             timbre += lfo_value * 0.5f;
         else if (lfo_dest == 1 && !drum)
@@ -272,13 +319,14 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
         if (morph > 1.0f) morph = 1.0f;
         sound[t].engine = o ? o->engine : *track_engine(t);
         sound[t].controls = o ? &o->controls : &set.controls[t];
-        sound[t].pitch = drum ? (float)(locked(t, SEQ_LK_TUNE, o ? o->tune : drum_tune[d]) - 50) * 0.5f :
+        sound[t].pitch = drum ? (lockedf(t, SEQ_LK_TUNE, o ? o->tune : drum_tune[d]) - 50.0f) * 0.5f :
                          lfo_dest == 2u ? lfo_value * 2.0f : 0.0f;
         sound[t].timbre = timbre;            /* (a drum: TONE) */
         sound[t].morph = morph;              /* (a drum: DECAY) */
-        sound[t].harmonics = (float)locked(t, SEQ_LK_OSC2, osc2) / 100.0f;
-        sound[t].send = (float)locked(t, SEQ_LK_SEND, set.send[t]) * 0.01f;   /* the mixer's SEND */
-        sound[t].pan = (float)(locked(t, SEQ_LK_PAN, set.pan[t]) - 50) * 0.02f;   /* its PAN, -1 .. 1 */
+        sound[t].harmonics = lockedf(t, SEQ_LK_OSC2, osc2) / 100.0f;
+        sound[t].send = lockedf(t, SEQ_LK_SEND, set.send[t]) * 0.01f;   /* the mixer's SEND */
+        sound[t].pan = (lockedf(t, SEQ_LK_PAN, set.pan[t]) - 50.0f) * 0.02f;   /* its PAN, -1 .. 1 */
+        sound[t].width = t < SYNTH_S_TRACKS ? (float)set.width[t] * 0.01f : 0.0f;   /* (0.62) its WIDTH */
         {
             const uint32_t f = (uint32_t)locked(t, SEQ_LK_MIX_FLT, set.mix_flt[t]);   /* the mixer's FILTER
                                                                                        * (0.53: locked too) */
@@ -288,35 +336,39 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
                                                                                        * 0.5 .. 8) */
         }
         {
-            const int32_t vol = locked(t, SEQ_LK_VOL, set.vol[t]);
-            sound[t].gain = (float)(vol * vol) * 0.0001f;   /* its fader, squared (100: 1, exactly) */
+            const float vol = lockedf(t, SEQ_LK_VOL, set.vol[t]);
+            sound[t].gain = vol * vol * 0.0001f;   /* its fader, squared (100: 1, exactly) */
         }
         for (uint32_t i = 0; i < 3; i++)
-            sound[t].shape[i] = drum ? (float)locked(t, SEQ_LK_SHAPE0 + i, o ? o->shape[i] : drum_shape[d][i]) * 0.01f :
+            sound[t].shape[i] = drum ? lockedf(t, SEQ_LK_SHAPE0 + i, o ? o->shape[i] : drum_shape[d][i]) * 0.01f :
                                        0.0f;
-        sound[t].click[0] = drum ? (float)locked(t, SEQ_LK_CLICK, sound[t].controls->aux) * 0.01f : 0.0f;   /* (0.60:
+        sound[t].click[0] = drum ? lockedf(t, SEQ_LK_CLICK, sound[t].controls->aux) * 0.01f : 0.0f;   /* (0.60:
                                        * a drum's CLICK and COLOR, kept in its controls' AUX and TUNE: unused before) */
-        sound[t].click[1] = drum ? (float)locked(t, SEQ_LK_COLOR, sound[t].controls->tune) * 0.01f : 0.0f;
+        sound[t].click[1] = drum ? lockedf(t, SEQ_LK_COLOR, sound[t].controls->tune) * 0.01f : 0.0f;
+        sound[t].flt_vel = 0.0f;
         sound[t].flt = GRAV_FLT_OFF;         /* a synth track's filter (a step's sound's its own), CUTOFF as its
                                               * steps lock it, the LFO on it; open (LP at the top, no envelope, no
                                               * LFO, no key tracking): not run, the sound as before */
         if (!drum) {
             volatile const int32_t *tf = trk_flt[t];
-            const int32_t cut = locked(t, SEQ_LK_CUTOFF, o ? o->flt[PRESET_FLT_CUTOFF] : tf[PRESET_FLT_CUTOFF]);
+            const float cutf = lockedf(t, SEQ_LK_CUTOFF, o ? o->flt[PRESET_FLT_CUTOFF] : tf[PRESET_FLT_CUTOFF]);
             const int32_t type = locked(t, SEQ_LK_FLT_TYPE, o ? o->flt[PRESET_FLT_TYPE] : tf[PRESET_FLT_TYPE]);   /* (0.53:
                                                                                        * all of it locked too) */
             const int32_t env = locked(t, SEQ_LK_ENV_AMT, o ? o->flt[PRESET_FLT_ENV] : tf[PRESET_FLT_ENV]) - 50;
             const int32_t key = locked(t, SEQ_LK_KEY_TRACK, o ? o->flt[PRESET_FLT_KEY] : tf[PRESET_FLT_KEY]);
-            const int32_t res = locked(t, SEQ_LK_RESONANCE, o ? o->flt[PRESET_FLT_RES] : tf[PRESET_FLT_RES]);
+            const float res = lockedf(t, SEQ_LK_RESONANCE, o ? o->flt[PRESET_FLT_RES] : tf[PRESET_FLT_RES]);
+            const float vel = lockedf(t, SEQ_LK_VEL, o ? o->vel : trk_vel[t]);   /* (0.62) VEL */
             const int lfo_on = lfo_dest == LFO_DEST_CUTOFF && lfo_depth > 0;
-            if (type != 0 || cut < 100 || env || key || lfo_on) {
+            if (type != 0 || cutf < 100.0f || env || key || lfo_on || vel > 0.0f) {
                 sound[t].flt = (uint8_t)(GRAV_FLT_LP + clamp(type, 0, (int32_t)PRESET_FLT_TYPES - 1));
                 /* CUTOFF 0..100: 15..135 on the notes' scale (20 Hz .. 19.9 kHz), the LFO +-4 octaves at its depth;
                  * ENV AMT +-50: +-8 octaves at the envelope's top; RESONANCE 0..100: Q 0.5 .. 32 */
-                sound[t].cutoff = 15.0f + (float)cut * 1.2f + (lfo_on ? lfo_value * 48.0f : 0.0f);
+                /* (0.62) VEL 0..100: the cutoff down by up to 4 octaves, a hard note's velocity lifting it back */
+                sound[t].cutoff = 15.0f + cutf * 1.2f + (lfo_on ? lfo_value * 48.0f : 0.0f) - vel * 0.48f;
                 sound[t].flt_env = (float)env * 1.92f;
                 sound[t].flt_key = (float)key * 0.01f;
-                sound[t].damp = 2.0f * fm_exp2f(-(float)res * 0.06f);
+                sound[t].flt_vel = vel * 0.48f;
+                sound[t].damp = 2.0f * fm_exp2f(-res * 0.06f);
             }
         }
         flt_running[t] = sound[t].flt;
@@ -326,6 +378,12 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
 
     for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++)
         lfo_advance(&trk_lfo[t], n);
+    for (uint32_t t = 0; t < SYNTH_TRACKS; t++)   /* (0.62) the slides on: n samples further */
+        if (slide[t].mask) {
+            slide[t].pos += n;
+            if (slide[t].pos >= slide[t].len)
+                slide[t].mask = 0;
+        }
 }
 
 /* the render took over 90 % of its time (device/main_fm1.c, APP_OVERLOAD): the oldest voice sounding falls silent

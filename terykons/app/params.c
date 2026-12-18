@@ -64,8 +64,10 @@ static volatile int32_t *param_of(uint32_t page, uint32_t index)
         return SYNTH_IS_DRUM(track_sel) ? &no_param : &trk_env[track_sel][index % 3u];
     if (page == PAGE_ENV_2)                  /* (0.58) SUSTAIN, CURVE; (0.59) RANGE */
         return SYNTH_IS_DRUM(track_sel) ? &no_param : &trk_env[track_sel][PRESET_ENV_SUSTAIN + index % 3u];
+    if (page == PAGE_FLT_MOD && index == 2u)   /* (0.62) VEL */
+        return SYNTH_IS_DRUM(track_sel) ? &no_param : &trk_vel[track_sel];
     if (page == PAGE_FILTER || page == PAGE_FLT_MOD)   /* a synth track's filter */
-        return SYNTH_IS_DRUM(track_sel) || (page == PAGE_FLT_MOD && index >= 2u) ? &no_param :
+        return SYNTH_IS_DRUM(track_sel) ? &no_param :
                &trk_flt[track_sel][(page == PAGE_FILTER ? 0u : 3u) + index % 3u];
     static const uint8_t FX_SLOT[3][3] = {{FX_HALL, FX_HALL_TIME, FX_TONE}, {FX_N, FX_DIFFUSE, FX_MOD},
                                           {FX_ECHO, FX_ECHO_TIME, FX_FEEDBACK}};
@@ -102,8 +104,9 @@ static int32_t param_value(uint32_t page, uint32_t index)
         return index ? c->tune : c->aux;
     }
     if (!IS_SOUND_PAGE(page) && page != PAGE_MOD && !IS_ENV_PAGE(page) && !IS_FX_PAGE(page)) return -1;
-    if (page == PAGE_FLT_MOD && index >= 2u) return -1;   /* (0.52: its K3 none) */
     const step_sound_t *o = sound_shown();   /* a step's held: its sound's */
+    if (page == PAGE_FLT_MOD && index == 2u)   /* (0.62: its K3 VEL; 0.52..0.61 none) */
+        return SYNTH_IS_DRUM(track_sel) ? -1 : o ? o->vel : trk_vel[track_sel];
     if (o && (page == PAGE_FILTER || page == PAGE_FLT_MOD))
         return o->flt[(page == PAGE_FILTER ? 0u : 3u) + index % 3u];
     if (o && page == PAGE_OSC)
@@ -298,8 +301,73 @@ static uint32_t env_range_shown(void)
     return r != 0;
 }
 
+/* (0.62) SPEECH's model at HARMONICS (h 0..100; its WORD BANK over it, as Plaits has it): -3 its vowels, -2 SAM's,
+ * -1 LPC's phonemes, 0.. a bank of words (SPEECH_BANK_NAME) */
+static const char *const SPEECH_BANK_NAME[8] = {"VOWELS", "SAM", "LPC", "COLORS", "NUMBERS", "LETTERS", "NATO",
+                                                "SYNTH"};
+static const char *const SPEECH_WORDS[] = {
+    "RED", "ORANGE", "YELLOW", "GREEN", "BLUE", "INDIGO", "VIOLET",
+    "ZERO", "ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE", "TEN",
+    "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V",
+    "W", "X", "Y", "Z",
+    "ALPHA", "BRAVO", "CHARLIE", "DELTA", "ECHO", "FOXTROT", "GOLF", "HOTEL", "INDIA", "JULIET", "KILO", "LIMA",
+    "MIKE", "NOVEMBER", "OSCAR", "PAPA", "QUEBEC", "ROMEO", "SIERRA", "TANGO", "UNIFORM", "VICTOR", "WHISKEY",
+    "XRAY", "YANKEE", "ZULU",
+    "ANALOG", "CIRCUIT", "CLOCK", "CONTROL", "DIGITAL", "ELECTRONIC", "FILTER", "FREQUENCY", "GENERATOR",
+    "INSTRUMENT", "KNOB", "MACHINE", "MODULAR", "MODULATOR", "OPERATOR", "OSCILLATOR", "PATCH", "SEQUENCER",
+    "SYNTHESIZER", "VCA", "VOLTAGE", "WAVEFORM"};
+static const uint8_t SPEECH_BANK_WORDS[5] = {7, 11, 26, 26, 22};
+_Static_assert(sizeof SPEECH_WORDS / sizeof SPEECH_WORDS[0] == 92, "the five banks' words");
+
+static int speech_bank(uint32_t h, const grav_controls_t *c)
+{
+    const float group = (float)h * 0.06f;
+    if (group <= 0.5f) return -3;
+    if (group <= 1.5f) return -2;
+    if (group <= 2.0f) return -1;
+    if (c->value[3] != GRAV_AUTO && c->value[3] <= 5u)   /* (its WORD BANK) */
+        return (int)c->value[3] - 1;
+    return clamp((int32_t)((group - 2.0f) * 1.65f), 0, 5) - 1;
+}
+
+/* (0.62) OSC's knob as a name: a 6-OP engine's patch (HARMONICS; its own, edited, a number), SPEECH's model or bank
+ * (HARMONICS) and, a bank of words, the word (MORPH). 0: a number */
+static int osc_name(uint32_t index, int32_t value, char *t)
+{
+    const uint32_t e = engine_shown();
+    t[0] = 0;
+    if (SYNTH_IS_DRUM(track_sel) || value < 0 || value > 100)
+        return 0;
+    if (index == 2u && e >= GRAV_ENGINE_SIX_OP_1 && e <= GRAV_ENGINE_SIX_OP_3) {
+        if (controls_shown()->flags & GRAV_CUSTOM_FM)
+            return 0;
+        char n[11];
+        grav_fm_patch_name(e, (uint32_t)value, n);
+        text_cat(t, n);
+        return t[0] != 0;
+    }
+    if (e != GRAV_ENGINE_SPEECH || index == 0u)
+        return 0;
+    const int bank = speech_bank(index == 2u ? (uint32_t)value : osc_shown(2), controls_shown());
+    if (index == 2u) {
+        text_cat(t, SPEECH_BANK_NAME[bank + 3]);
+        return 1;
+    }
+    if (bank < 0)
+        return 0;
+    uint32_t first = 0;
+    for (int b = 0; b < bank; b++)
+        first += SPEECH_BANK_WORDS[b];
+    const uint32_t n = SPEECH_BANK_WORDS[bank];
+    uint32_t w = (uint32_t)value * n / 100u;
+    text_cat(t, SPEECH_WORDS[first + (w < n ? w : n - 1u)]);
+    return 1;
+}
+
 static void param_text(uint32_t page, uint32_t index, int32_t value, char *t)
 {
+    if (page == PAGE_OSC && osc_name(index, value, t))   /* (0.62) */
+        return;
     if (page == PAGE_ENV && !SYNTH_IS_DRUM(track_sel)) {   /* (0.59) ATTACK, DECAY, RELEASE in ms (env_ms) */
         t[0] = 0;
         int_text(env_ms(index, (uint32_t)value, env_range_shown()), t);

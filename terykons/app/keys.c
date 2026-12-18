@@ -11,7 +11,8 @@ static void track_clear(void)
     undo_keep();                             /* (0.49: HOME + SEQ undoes it) */
     for (uint32_t i = 0; i < SEQ_STEPS; i++)
         TRK.step[i].on = 0;
-    seq_lock_clear(&seq.pat, track_sel, -1); /* (0.35: its locks too) */
+    seq_lock_clear(&seq.pat, track_sel, -1); /* (0.35: its locks too; 0.62 those on every step) */
+    seq_lock_clear_all(&seq.pat, track_sel);
     seq.skip[track_sel] = 0;
     seq.edits++;
     plat_unlock(f);
