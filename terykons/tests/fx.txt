@@ -64,6 +64,7 @@ turn K1 60
 wait 30
 said AMOUNT 60
 expect fx_on 1
+expect fx_parts 2
 expect dirty 1
 midi 90 3C 64
 wait 300
@@ -115,12 +116,13 @@ turn K2 -6
 wait 30
 said TIME 1/8
 expect fx6 5
-# AMOUNT and FEEDBACK up: a short note's echoes go on long after it
+# AMOUNT and FEEDBACK up: a short note's echoes go on long after it; ECHO alone runs (0.55: HALL, at 0, takes no time)
 turn K1 50
 turn K3 35
 wait 30
 said FEEDBACK 70
 expect fx_on 1
+expect fx_parts 1
 midi 90 3C 64
 wait 60
 midi 80 3C 00
@@ -227,3 +229,34 @@ expect fx0 0
 expect quality 0
 expect fx_on 0
 expect dirty 0
+# (0.55) each part runs only while used: ECHO and HALL up, both; ECHO back to 0, its echoes out, HALL alone; HALL to 0
+# too, its tail out, off
+tap FX
+wait 30
+expect page 4
+turn K1 50
+wait 30
+tap FX
+wait 30
+tap FX
+wait 30
+expect page 6
+turn K1 40
+turn K3 -50
+wait 30
+expect fx_parts 3
+midi 90 3C 64
+wait 200
+midi 80 3C 00
+turn K1 -40 5
+wait 300
+expect fx5 0
+expect fx_parts 3
+wait 3000
+expect fx_parts 2
+tap FX
+wait 30
+turn K1 -60
+wait 9000
+expect fx_parts 0
+expect fx_on 0

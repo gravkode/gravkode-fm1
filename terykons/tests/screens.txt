@@ -577,6 +577,23 @@ wait 500
 shot screen-hint-edit.png
 release EDIT
 wait 30
+# (0.55) SAVE held: the preset slots, the name SELECT gives the sound saved (0.48); let go, nothing chosen: the settings
+# saved, as a tap saves them
+press SAVE
+wait 450
+shot preset-slots.png
+release SAVE
+wait 600
+# (0.55) a preset chosen, the browser closed; HOME held and SEQ: the sound it replaced back (UNDO S1 SOUND), SEQ REDO
+turn PRESET 1
+wait 3500
+press HOME
+wait 400
+tap SEQ
+wait 200
+shot screen-undo.png
+release HOME
+wait 30
 # (0.36) the splash at power-on: the logo, as the FM-1 draws it
 splash
 shot screen-logo.png

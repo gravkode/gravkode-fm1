@@ -23,10 +23,12 @@ typedef struct {
 } grav_fx_params_t;
 
 void grav_fx_init(void);
-/* n samples of the mono send (in) through the effect into l and r, the dry in them. With AMOUNT at 0 on both it
- * stops taking in; once its tails have died away it is off: l and r are in, and it takes no time */
+/* n samples of the mono send (in) through the effect into l and r, the dry in them. ECHO and HALL each run from its
+ * AMOUNT up until its tail has died away with it at 0 (0.55; until 0.54 both while either ran); neither: off, l and r
+ * are in, and it takes no time */
 void grav_fx_process(const grav_fx_params_t *p, const float *in, float *l, float *r, uint32_t n);
 int grav_fx_on(void);                    /* running (not off) */
+int grav_fx_parts(void);                 /* (0.55) the parts running: 1 ECHO, 2 HALL */
 int grav_fx_busy(const grav_fx_params_t *p);   /* running, or to start with p: the render's choice of core */
 const char *grav_echo_time_name(uint32_t i);   /* ECHO's TIME on the screen: 1/8, 1/8T, 1/8. ... */
 float grav_echo_seconds(uint32_t i, float bpm);   /* ECHO's TIME at a tempo, before it is fitted to the line */

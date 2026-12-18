@@ -151,6 +151,8 @@ static const uint8_t DRUM_NOTE[SYNTH_D_TRACKS] = {36, 55, 60, 60};
 #define FIXED_VELOCITY 100u              /* the keys' velocity with VELOCITY off */
 #define TAP_TAPS 5u                       /* (0.38) tap tempo: the last five taps, four beats, averaged */
 #define TAP_GAP_MS 2500u                 /* a pause longer: a new count (30 BPM is 2000 ms a beat) */
+#define TAP_MIN_MS (60000u / SEQ_BPM_MAX) /* closer: the same tap (a chord, a bounce; until 0.54 each counted, a chord
+                                           * set 300 BPM) */
 static settings_t set;
 static settings_t set_stored;            /* as the flash has it: SAVE writes the settings only when they differ */
 static uint8_t set_dirty;                /* changed since the last save: SAVE is lit (or the pattern unsaved) */
@@ -164,6 +166,8 @@ static int8_t copy_from = -1, clip_from = -1;   /* (0.40) the pattern copied (be
 static seq_pattern_t undo_pat;
 static int8_t undo_of = -1;                     /* its pattern; -1: none (another pattern since, or none yet) */
 static uint8_t undo_done;                       /* 1: undone (HOME + SEQ again: REDO) */
+static uint8_t undo_sound;                      /* 1: HOME + SEQ swaps a track's sound back (undo_snd: a preset chosen
+                                                 * since the pattern was last kept); 0: the pattern */
 /* (0.49) ALGO: the extra controls of the engines a track left (algo_keep), two a track, the latest first. In RAM:
  * power-off forgets them */
 #define ALGO_KEPT 2u
@@ -804,7 +808,13 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
     while (pos < n) {
         while (k < ne && ev[k].at <= pos)
             seq_apply(&ev[k++]);
-        const uint32_t end = k < ne && ev[k].at < n ? ev[k].at : n;
+        uint32_t j = k;                      /* (0.55) the next that changes the sound (a note, a step's locks) ends
+                                              * the span; MIDI's clock, start and stop and the metronome's beats go
+                                              * out with the span after them (until 0.54 each split the render) */
+        while (j < ne && ev[j].at < n && ev[j].type != SEQ_EV_ON && ev[j].type != SEQ_EV_OFF &&
+               ev[j].type != SEQ_EV_LOCK)
+            j++;
+        const uint32_t end = j < ne && ev[j].at < n ? ev[j].at : n;
         grav_usb_out = trk ? trk + GRAV_USB_CH * pos : 0;
         render_span(lr + 2u * pos, end - pos, master_q12, &fx);
         pos = end;
@@ -1268,6 +1278,7 @@ void app_init(void)
     copy_from = clip_from = -1;              /* (0.40: a copy kept, its number not) */
     undo_of = -1;                            /* (0.49) nothing to undo, no engine's controls kept, at power-on */
     undo_done = 0;
+    undo_sound = 0;
     memset(algo_kept, 0, sizeof algo_kept);
     if (bank_count(&bank, BANK_LIVE) == (bank_pattern(&bank, BANK_CLIP) ? 1u : 0u)) {   /* (the copy is no pattern) */ /* none yet: 0.17's pattern and before (OBJ_SEQ, OBJ_DRUMS) is pattern 1 */
         union { seq_record_t r; seq_pattern_v1_t v1; seq_drum_record_t d; } rec;
@@ -1330,6 +1341,8 @@ static struct {
     uint32_t turned_at[NE];              /* when each was last turned: it shows lit for a moment */
     uint32_t cpu, xruns, cpu_at;         /* the render's load (% of its time) and late renders, as last shown */
     uint8_t redraw;
+    uint8_t redraw_band;                 /* (0.55) the bottom band alone: the load, the volume, MIDI in, a message
+                                          * over (until 0.54 the whole screen) */
     uint32_t debug_at, debug_xruns_base;
     /* the sequencer's (seq) */
     uint8_t step_mode;                   /* SEQ: the white keys are the steps of view_page (on SEQ's page alone):
@@ -1371,6 +1384,7 @@ static struct {
     int32_t lane_step;                   /* SEQ: the selected track's step playing, and when it began (its flash) */
     uint32_t step_at, grid_at;           /* (and the steps' strip's last frame, the whole page's or its own) */
     uint32_t grid_frames, grid_alone_at; /* the strip's frames drawn alone, the last one's time (the tests) */
+    uint32_t band_frames, drawn_at;      /* (0.55) the bottom band's drawn alone; the whole screen's last (the tests) */
     uint32_t vol_at;                     /* the volume last moved (SEQ's band shows it a moment) */
     /* the patterns (0.18) */
     uint8_t home_down, home_used, home_shown;   /* HOME held; a pattern picked meanwhile (no page change); the grid shown */
@@ -1423,6 +1437,10 @@ static struct {
     uint32_t live_at, live_frames;       /* its last frame; frames drawn (the tests) */
     uint32_t splash_until;               /* ALGO turned: the engine's splash shown until then */
     uint8_t preset_down, preset_used, preset_shown, preset_page;
+    uint8_t rec_kept;                    /* a take's first note (or lock, or erase): the pattern kept for UNDO before it
+                                          * (once a take: HOME + SEQ undoes the whole take) */
+    uint8_t preset_saved;                /* SAVE held: a slot saved (let go without one, after the slots' page or a
+                                          * name: PRESET NOT SAVED) */
     uint8_t place;                       /* (0.48) SAVE held, SELECT: the name a sound saved takes (places.h, A to Z) */
     uint32_t preset_at, key_preset;      /* SAVE modifier, its grid, and keys that must never play/record notes */
     uint8_t sound_page[SYNTH_TRACKS];
@@ -1548,6 +1566,50 @@ static void preset_apply(uint32_t t, uint32_t engine, int id)
     ui.redraw = 1;
 }
 
+/* a track's whole sound (its engine, knobs, LFO, envelope, filter, the preset it came from): the presets' browser's as
+ * it opened (OCT-), and the one a preset replaced (HOME + SEQ) */
+typedef struct {
+    uint8_t track, engine, edited, osc[3], tune, shape[3], lfo[3], env[3];
+    uint8_t flt[PRESET_FLT_N];
+    int8_t id;
+    grav_controls_t controls;
+} track_sound_t;
+
+static void sound_keep(uint32_t t, track_sound_t *k)
+{
+    const int drum = SYNTH_IS_DRUM(t);
+    memset(k, 0, sizeof *k);
+    k->track = (uint8_t)t;
+    k->engine = *track_engine(t);
+    k->id = (int8_t)preset_id[t];
+    k->edited = ui.preset_edited >> t & 1u;
+    k->controls = set.controls[t];
+    for (uint32_t i = 0; i < 3; i++) k->osc[i] = (uint8_t)osc_params[t][i];
+    for (uint32_t i = 0; i < 3 && !drum; i++) {
+        k->lfo[i] = (uint8_t)trk_mod[t][i];
+        k->env[i] = (uint8_t)trk_env[t][i];
+    }
+    for (uint32_t i = 0; i < PRESET_FLT_N && !drum; i++)
+        k->flt[i] = (uint8_t)trk_flt[t][i];
+    if (drum) {
+        k->tune = drum_tune[t - SYNTH_S_TRACKS];
+        for (uint32_t i = 0; i < 3; i++) k->shape[i] = drum_shape[t - SYNTH_S_TRACKS][i];
+    }
+}
+
+static void sound_put(const track_sound_t *k)
+{
+    const uint32_t t = k->track;
+    track_sound_set(t, k->engine, &k->controls, k->osc, k->tune, k->shape);
+    track_mod_set(t, k->lfo, k->env);
+    track_flt_set(t, k->flt);
+    preset_id[t] = k->id;
+    ui.preset_edited = (uint8_t)((ui.preset_edited & ~(1u << t)) | (uint32_t)k->edited << t);
+}
+
+static track_sound_t undo_snd;               /* the sound the presets' browser replaced last (HOME + SEQ: back) */
+static void undo_keep(void);
+
 /* (0.27) the presets' browser (PRESET turned): every sound the selected track can play, engine after engine in
  * ALGO's order, each one's four factory sounds then the user's saved on it; or (OCT+) its current engine's alone.
  * Each one chosen plays at once, the other tracks going on; OCT- puts the sound back as it was when it opened. It
@@ -1560,10 +1622,7 @@ static struct {
     uint16_t n;
     int16_t sel;
     uint32_t until;
-    uint8_t engine, edited, osc[3], tune, shape[3], lfo[3], env[3];   /* the sound as it opened (OCT-) */
-    uint8_t flt[PRESET_FLT_N];               /* (0.52) */
-    int8_t id;
-    grav_controls_t controls;
+    track_sound_t was;                       /* the sound as it opened (OCT-) */
     uint8_t step;                            /* (0.51) a step held: its sound chosen (SEQ_LK_SOUND), not the track's */
     uint8_t nprev, prev_s[SEQ_PAGE], prev_e[SEQ_PAGE];   /* the steps held as it opened, their sounds (OCT-) */
     int8_t prev_id[SEQ_PAGE];
@@ -1599,21 +1658,7 @@ static void pb_open(void)
         }
     pb.sel = (int16_t)(playing >= 0 ? playing : first >= 0 ? first : 0);
     pb.track = (uint8_t)t;
-    pb.engine = *track_engine(t);
-    pb.id = (int8_t)preset_id[t];
-    pb.edited = ui.preset_edited >> t & 1u;
-    pb.controls = set.controls[t];
-    for (uint32_t i = 0; i < 3; i++) pb.osc[i] = (uint8_t)osc_params[t][i];
-    for (uint32_t i = 0; i < 3 && !drum; i++) {   /* (0.37) */
-        pb.lfo[i] = (uint8_t)trk_mod[t][i];
-        pb.env[i] = (uint8_t)trk_env[t][i];
-    }
-    for (uint32_t i = 0; i < PRESET_FLT_N && !drum; i++)   /* (0.52) */
-        pb.flt[i] = (uint8_t)trk_flt[t][i];
-    if (drum) {
-        pb.tune = drum_tune[t - SYNTH_S_TRACKS];
-        for (uint32_t i = 0; i < 3; i++) pb.shape[i] = drum_shape[t - SYNTH_S_TRACKS][i];
-    }
+    sound_keep(t, &pb.was);
     pb.all = 1;
     pb.open = pb.n > 0;
 }
@@ -1687,6 +1732,14 @@ static void step_sound_set(int32_t i)        /* (0.51) the steps held: sound i o
     ui.redraw = 1;
 }
 
+static void pb_apply(int32_t i)              /* the track's sound: browser's i, the one it opened on kept for UNDO */
+{
+    undo_snd = pb.was;
+    undo_sound = 1;
+    undo_done = 0;
+    preset_apply(pb.track, pb_engine(i), pb_id(i));
+}
+
 static void pb_close(void)
 {
     if (!pb.open)
@@ -1716,7 +1769,7 @@ static void pb_move(int32_t e)               /* the next sound shown (or before)
     if (i == pb.sel && preset_id[pb.track] == pb_id(i) && *track_engine(pb.track) == pb_engine(i))
         return;
     pb.sel = (int16_t)i;
-    preset_apply(pb.track, pb_engine(i), pb_id(i));
+    pb_apply(i);
 }
 
 static void pb_cancel(void)                  /* OCT-: the sound as it was when the browser opened */
@@ -1732,11 +1785,8 @@ static void pb_cancel(void)                  /* OCT-: the sound as it was when t
         app_say("STEP SOUND", "CANCEL");
         return;
     }
-    track_sound_set(t, pb.engine, &pb.controls, pb.osc, pb.tune, pb.shape);
-    track_mod_set(t, pb.lfo, pb.env);
-    track_flt_set(t, pb.flt);
-    preset_id[t] = pb.id;
-    ui.preset_edited = (uint8_t)((ui.preset_edited & ~(1u << t)) | (uint32_t)pb.edited << t);
+    sound_put(&pb.was);
+    undo_sound = 0;                          /* (back as it was: nothing of this to undo) */
     pb_close();
     app_say("PRESET", "CANCEL");
 }
@@ -1758,6 +1808,9 @@ static void step_sound_open(void)
     pb.sel++;
     pb.step = 1;
     pb.nprev = (uint8_t)n;
+    const uint32_t f = plat_lock();
+    undo_keep();                             /* (HOME + SEQ: the steps' sounds as they were) */
+    plat_unlock(f);
     for (uint32_t k = 0; k < n; k++) {
         uint32_t e = 0;
         pb.prev_s[k] = st[k];
@@ -1904,7 +1957,7 @@ static void preset_turn(int32_t e)           /* PRESET: the browser, and the nex
                 e++;
             } else
                 e--;
-            preset_apply(pb.track, pb_engine(pb.sel), pb_id(pb.sel));
+            pb_apply(pb.sel);
             pb.until = plat_ms() + 3000u;
         }
     }
@@ -2947,7 +3000,7 @@ static void lock_hear(void)                  /* the step held first: its locks h
     lock_heard[track_sel].mask = m;
 }
 
-static void undo_keep(void);
+static void rec_keep(void);
 static void pan_text(uint32_t v, char *t);
 static void mix_flt_text(uint32_t v, char *t, int type);
 
@@ -3020,6 +3073,7 @@ static void lock_turn(uint32_t p, uint32_t index, int32_t e)
             plat_unlock(f);
             return;
         }
+        rec_keep();
         const int cur = seq_lock_get(&seq.pat, t, (uint32_t)s, p);
         v = clamp((cur >= 0 ? cur : own) + e, 0, lock_top(p));
         full = seq_lock_set(&seq.pat, t, (uint32_t)s, p, v) < 0;
@@ -3072,7 +3126,13 @@ static void step_put_on(uint32_t s)          /* a step on: the last chord played
 static void step_take_off(uint32_t s)        /* a step off, its locks with it (0.35; 0.53: HOME + SEQ undoes it) */
 {
     seq_step_t st = TRK.step[s];
-    lock_clear_step(s);                      /* (first: the pattern kept for UNDO with the step on) */
+    if (seq_lock_mask(&seq.pat, track_sel, s, 0))
+        lock_clear_step(s);                  /* (first: the pattern kept for UNDO with the step on) */
+    else {                                   /* (a step alone: HOME + SEQ puts it back too) */
+        uint32_t f = plat_lock();
+        undo_keep();
+        plat_unlock(f);
+    }
     st.on = 0;
     step_write(s, &st);
 }
@@ -3247,12 +3307,34 @@ static void undo_keep(void)                  /* (0.49) under the lock: the patte
     memcpy(&undo_pat, &seq.pat, sizeof undo_pat);
     undo_of = (int8_t)seq.pattern;
     undo_done = 0;
+    undo_sound = 0;
+}
+
+static void rec_keep(void)                   /* under the lock: a take's first change, the pattern kept before it */
+{
+    if (!ui.rec_kept)
+        undo_keep();
+    ui.rec_kept = 1;
 }
 
 /* (0.49) HOME + SEQ: the pattern and the one kept swapped (UNDO, again REDO), while the pattern kept plays */
 static void pattern_undo(void)
 {
     char t[16];
+    if (undo_sound) {                        /* (a preset chosen last: the sound it replaced, swapped) */
+        track_sound_t now;
+        sound_keep(undo_snd.track, &now);
+        sound_put(&undo_snd);
+        undo_snd = now;
+        set_dirty = 1;
+        undo_done ^= 1u;
+        t[0] = 0;
+        text_cat(t, TRACK_NAME[now.track]);
+        text_cat(t, " SOUND");
+        app_say(undo_done ? "UNDO" : "REDO", t);
+        ui.redraw = 1;
+        return;
+    }
     if (undo_of < 0 || undo_of != (int8_t)seq.pattern) {
         undo_of = -1;
         app_say("UNDO", "NOTHING");
@@ -3590,6 +3672,9 @@ static void chord_done(void)
         st.note[k] = ui.last_chord[k];
     st.vel = ui.last_vel;
     st.len = 1;
+    uint32_t f = plat_lock();
+    rec_keep();
+    plat_unlock(f);
     step_write(ui.rec_pos, &st);
     ui.rec_pos = (uint8_t)((ui.rec_pos + 1u) % TRK.length);
     ui.view_page = (uint8_t)(ui.rec_pos / SEQ_PAGE);
@@ -3615,6 +3700,7 @@ static void live_note(uint32_t slot, int32_t note, uint32_t vel)
         plat_unlock(f);
         return;
     }
+    rec_keep();
     seq_step_t *st = &seq.pat.track[t].step[s];
     if (chord && st->on) {                   /* a chord's further note */
         int there = 0;
@@ -3841,6 +3927,7 @@ static uint32_t page_button(uint32_t page)   /* the button that opens a page */
 
 /* recording live follows the sequencer: once it stops (PLAY, a MIDI stop), no more; the metronome and MIDI in's
  * notes while it lasts; SEQ held, the selected track's steps erased as they come */
+#define ERASE_MS 300u                        /* (SEQ held this long; until 0.54, 150 ms: a slow tap erased a step) */
 static void rec_follow(uint32_t now)
 {
     if (ui.rec && seq.playing)
@@ -3853,10 +3940,12 @@ static void rec_follow(uint32_t now)
         ui.rec_live = 0;
     seq.beats = (uint8_t)(ui.rec && seq.playing && set.metro != METRO_OFF);
     rec_midi_on = (uint8_t)(ui.rec && seq.playing);
-    if (ui.rec && seq.playing && ui.seq_down && now - ui.seq_at >= 150u) {
+    if (ui.rec && seq.playing && ui.seq_down && now - ui.seq_at >= ERASE_MS) {
         const int32_t st = seq.step[track_sel];
         if (st >= 0 && (TRK.step[st].on || seq_lock_mask(&seq.pat, track_sel, (uint32_t)st, 0))) {
             uint32_t f = plat_lock();
+            if (!ui.erasing)                 /* (an erase: HOME + SEQ puts back what it took) */
+                undo_keep();
             TRK.step[st].on = 0;
             seq_lock_clear(&seq.pat, track_sel, st);   /* (0.35: its locks too) */
             seq.edits++;
@@ -4116,8 +4205,10 @@ static uint32_t keys_taken(void)
     return ui.key_preset | ui.key_pat | ui.key_mix | ui.key_step | ui.key_lock | ui.key_tap;
 }
 
-/* (0.38) a key on TEMPO: a tap. The tempo is the last taps' (up to TAP_TAPS: four beats) average; a pause longer than
- * TAP_GAP_MS starts a new count. Following a MIDI clock in, the clock leads: no tap. */
+/* (0.38) a key on TEMPO: a tap. The tempo is the last taps' (up to TAP_TAPS: four beats) average, from the third (two
+ * beats alike: a tune played here by mistake sets nothing); a pause longer than TAP_GAP_MS starts a new count, a beat
+ * a quarter longer or shorter than the last one, a new count from the last tap. Following a MIDI clock in, the clock
+ * leads: no tap. */
 static void tempo_tap(void)
 {
     const uint32_t now = plat_ms();
@@ -4126,15 +4217,24 @@ static void tempo_tap(void)
         app_say("TEMPO", "MIDI CLOCK");
         return;
     }
+    if (ui.tap_n && now - ui.tap_at[ui.tap_n - 1u] < TAP_MIN_MS)
+        return;
     if (ui.tap_n && now - ui.tap_at[ui.tap_n - 1u] > TAP_GAP_MS)
         ui.tap_n = 0;
+    if (ui.tap_n >= 2u) {
+        const uint32_t last = ui.tap_at[ui.tap_n - 1u] - ui.tap_at[ui.tap_n - 2u], beat = now - ui.tap_at[ui.tap_n - 1u];
+        if (beat * 4u > last * 5u || beat * 5u < last * 4u) {
+            ui.tap_at[0] = ui.tap_at[ui.tap_n - 1u];
+            ui.tap_n = 1;
+        }
+    }
     if (ui.tap_n == TAP_TAPS) {              /* (the oldest out; a loop: the device's C library declares no memmove) */
         for (uint32_t i = 1; i < TAP_TAPS; i++)
             ui.tap_at[i - 1u] = ui.tap_at[i];
         ui.tap_n--;
     }
     ui.tap_at[ui.tap_n++] = now;
-    if (ui.tap_n < 2u) {
+    if (ui.tap_n < 3u) {
         app_say("TAP", "AGAIN");
         return;
     }
@@ -4150,6 +4250,13 @@ static void tempo_tap(void)
 
 /* a key pressed: SAVE held, a preset slot; HOME held, a pattern (1..16); the mixer, a mute (white 1..8) or a solo
  * (black 1..8, 0.26.1); step mode, a step (white) or a track (black 1..8); else a note on the selected track */
+/* the page of steps the white keys stand for with SEQ or EDIT held: the one shown in step mode; elsewhere (the
+ * octave on OCT-/OCT+, the step page not shown) the first */
+static uint32_t held_page(void)
+{
+    return ui.step_mode ? ui.view_page : 0u;
+}
+
 static void key_down(uint32_t k)
 {
     const uint32_t bit = 1u << k;
@@ -4160,8 +4267,10 @@ static void key_down(uint32_t k)
         ui.key_preset |= bit;
         ui.preset_used = ui.preset_shown = 1;
         ui.redraw = 1;
-        if (w >= 0 && shown)
+        if (w >= 0 && shown) {
             preset_save_slot(16u * ui.preset_page + (uint32_t)w);
+            ui.preset_saved = 1;
+        }
         else if (w >= 0)
             app_say("KEY AGAIN", "TO SAVE");
     } else if (ui.home_down) {
@@ -4181,7 +4290,7 @@ static void key_down(uint32_t k)
     } else if (ui.seq_down && w >= 0) {      /* SEQ held, a white key: that step the last, the LENGTH (0.54: on every
                                               * page; in step mode only until 0.53, the keys played elsewhere) */
         char t[8];
-        const uint32_t s = ui.view_page * SEQ_PAGE + (uint32_t)w;
+        const uint32_t s = held_page() * SEQ_PAGE + (uint32_t)w;
         ui.key_lock |= bit;
         ui.seq_used = 1;
         length_set((int32_t)s + 1);
@@ -4190,7 +4299,7 @@ static void key_down(uint32_t k)
     } else if (ui.edit_down && w >= 0) {     /* (0.35) EDIT held, a white key: that step's locks cleared */
         ui.key_lock |= bit;
         ui.edit_used = 1;
-        lock_clear_step(ui.view_page * SEQ_PAGE + (uint32_t)w);
+        lock_clear_step(held_page() * SEQ_PAGE + (uint32_t)w);
     } else if (IS_MIXER_PAGE(active_page)) {   /* (the other keys silent; 0.53 in step mode too: a step held as SEL
                                                 * went down stays held) */
         ui.key_mix |= bit;
@@ -4300,6 +4409,7 @@ static void rec_press(void)
         return;
     }
     ui.rec = !ui.rec;
+    ui.rec_kept = 0;                         /* (a new take: its first note keeps the pattern for UNDO) */
     if (!ui.rec)
         app_say("REC", "OFF");
     else if (seq.playing) {
@@ -4432,14 +4542,17 @@ static void button_press(uint32_t k)
     }
 }
 
-/* SAVE let go: a tap saves the settings (and the presets waiting); held, it showed the preset slots */
+/* SAVE let go: a tap saves the settings (and the presets waiting), and so does a hold that only showed the preset
+ * slots; held to save a sound, its slot saved it (a page or a name chosen and no slot: PRESET NOT SAVED) */
 static void save_let_go(void)
 {
     ui.preset_down = 0;
     ui.redraw = 1;
-    if (!ui.preset_used && !ui.preset_shown && files_restart)   /* (0.46: the computer's settings kept) */
+    if (ui.preset_used && !ui.preset_saved)
+        app_say("PRESET", "NOT SAVED");
+    else if (!ui.preset_used && files_restart)   /* (the computer's settings kept) */
         app_say("SETTINGS IN", "RESTARTING");
-    else if (!ui.preset_used && !ui.preset_shown) {
+    else if (!ui.preset_used) {
         settings_capture();
         if (memcmp(&set, &set_stored, sizeof set) && plat_store_save(OBJ_SETTINGS, &set, sizeof set) != 0) {
             app_say("SAVE", "FAILED");
@@ -4863,7 +4976,7 @@ static void input(void)
     if ((btn & 1u << B_SAVE) && !(ui.btn & 1u << B_SAVE)) {   /* (SAVE latched before the keys: a white key in the
                                                                * same frame is a slot) */
         ui.preset_down = 1;
-        ui.preset_used = ui.preset_shown = 0;
+        ui.preset_used = ui.preset_shown = ui.preset_saved = 0;
         ui.preset_at = plat_ms();
     }
     int touched = (btn & ~ui.btn) != 0;      /* (0.44) a button or a knob: the show ends (a key: it plays on) */
@@ -6862,7 +6975,7 @@ static void draw_patterns(void)
         /* (0.49) and SEQ UNDO (REDO once undone), lit while there is one; PASTE or CLEAR lit while it asks */
         const char *const what[4] = {"OCT- COPY", "OCT+ PASTE", "REC CLEAR", undo_done ? "SEQ REDO" : "SEQ UNDO"};
         const uint16_t hue[4] = {C_DIM, ui.confirm == B_OCTUP ? C_HI : C_DIM, ui.confirm == B_REC ? C_HI : C_DIM,
-                                 undo_of >= 0 ? C_GRAY : C_DIM};
+                                 undo_of >= 0 || undo_sound ? C_GRAY : C_DIM};
         int32_t w = 0;
         for (uint32_t i = 0; i < 4; i++)
             w += text_w(&FONT_T, what[i]);
@@ -7283,22 +7396,53 @@ static void draw_debug(void)
 
 /* the bottom band's message: a moment's (app_say), the preset's state, an import failed; 0: none. Shorter if it
  * would be wider than w */
+static uint8_t band_wide;                /* a message too long for its band's room: the band's width, its CPU not drawn */
+#define BAND_ROOM 224                    /* (from x 8 to the screen's edge, less 8) */
+
 static int band_message(char *m, int32_t w)
 {
     m[0] = 0;
+    band_wide = 0;
     if (preset_import_failed) text_cat(m, "PRESET IMPORT: REBOOT TO RETRY");
     else if (ui.msg_until && plat_ms() < ui.msg_until) {
         text_cat(m, ui.msg[0]);
         if (ui.msg[1][0]) { text_cat(m, " "); text_cat(m, ui.msg[1]); }
-        if (text_w(&FONT_T, m) > w) { m[0] = 0; text_cat(m, ui.msg[0]); }
+        if (text_w(&FONT_T, m) > w) {    /* (the second half is mostly what to do: STOP TO SAVE, TO ERASE) */
+            if (text_w(&FONT_T, m) <= BAND_ROOM) band_wide = 1;
+            else { m[0] = 0; text_cat(m, ui.msg[0]); }
+        }
     } else if (preset_dirty)
         text_cat(m, preset_write_req ? "PRESET PENDING: STOP / RELEASE" : "PRESET UNSAVED: TAP SAVE");
     return m[0] != 0;
 }
 
+/* (0.55) a name in `room` px at x, y (FONT_XS's top): FONT_XS, else the smaller FONT_T, else FONT_T cut (until 0.54 a
+ * long preset's name ran into VOL) */
+static void text_fit(int32_t x, int32_t y, int32_t room, const char *s, uint16_t c)
+{
+    char t[24];
+    uint32_t n = 0;
+    if (text_w(&FONT_XS, s) <= room) {
+        cv_text(x, y, &FONT_XS, s, c);
+        return;
+    }
+    while (s[n] && n + 1u < sizeof t) {
+        t[n] = s[n];
+        n++;
+    }
+    t[n] = 0;
+    while (n > 1u && text_w(&FONT_T, t) > room)
+        t[--n] = 0;
+    cv_text(x, y + 2, &FONT_T, t, c);
+}
+
 static void draw_cpu(int32_t x, int32_t y)   /* the render's load; red once a render ran late (heard: a crackle) */
 {
     char t[8];
+    if (band_wide) {                         /* (a long message over it, for its moment) */
+        band_wide = 0;
+        return;
+    }
     cv_text(x, y, &FONT_XS, "CPU", C_GRAY);
     int_text((int32_t)ui.cpu, t);
     text_cat(t, "%");
@@ -7467,6 +7611,7 @@ static void draw_home_band(void)
         return;
     }
     if (band_message(t, 186)) {              /* a moment's message: its first word small, the rest a little larger */
+        band_wide = 0;                       /* (two lines' fonts here, its own room) */
         if (ui.msg_until && plat_ms() < ui.msg_until && ui.msg[1][0]) {
             cv_text(8, 17, &FONT_XS, ui.msg[0], C_GRAY);
             cv_text(8 + text_w(&FONT_XS, ui.msg[0]) + 6, 16, &FONT_S, ui.msg[1], C_HI);
@@ -7546,8 +7691,10 @@ static void draw_fx_band(void)
         text_cat(t, " MS");
         cv_text(44 + text_w(&FONT_XS, grav_echo_time_name(i)) + 8, y, &FONT_XS, t, C_GRAY);
     }
-    cv_text(128, y, &FONT_XS, "FX", C_GRAY);
-    cv_text(146, y, &FONT_XS, fx_wanted() ? "ON" : "OFF", fx_wanted() ? C_HI : C_WHITE);
+    if (!band_wide) {                        /* (a long message over FX ON too) */
+        cv_text(128, y, &FONT_XS, "FX", C_GRAY);
+        cv_text(146, y, &FONT_XS, fx_wanted() ? "ON" : "OFF", fx_wanted() ? C_HI : C_WHITE);
+    }
     draw_cpu(178, y);
 }
 
@@ -7746,7 +7893,7 @@ static void draw_bottom(void)
             const step_sound_t *o = sound_shown();
             const char *n = o ? preset_title(&user_presets, o->engine, o->drum, o->id) : 0;
             cv_text(62, 23, &FONT_XS, o ? "STEP" : "PRESET", C_GRAY);
-            cv_text(o ? 92 : 106, 23, &FONT_XS, o ? (n ? n : "--") : preset_label(track_sel), C_HI);
+            text_fit(o ? 92 : 106, 23, 174 - (o ? 92 : 106), o ? (n ? n : "--") : preset_label(track_sel), C_HI);
         }
         if (band_message(t, 170))
             cv_text(8, 43, &FONT_T, t, preset_dirty || preset_import_failed ? C_HI : C_GRAY);
@@ -7790,9 +7937,9 @@ void app_ui_init(void)
     if (preset_import_failed) app_say("PRESET IMPORT FAILED", "REBOOT TO RETRY");
 }
 
-/* what the header, the bottom band and the lists show, changed (a knob's light going out, the load, DEBUG's numbers,
- * MIDI in, the volume, a message over, the tempo, PLAY or STOP) or gone (the presets' browser 3 s after its last
- * turn, the tracks' list): all of it redrawn */
+/* what the header, the bottom band and the lists show, changed (a knob's light going out, DEBUG's numbers, the tempo,
+ * PLAY or STOP) or gone (the presets' browser 3 s after its last turn, the tracks' list): all of it redrawn; the
+ * load, MIDI in, the volume, a message over: the bottom band alone */
 static void frame_changes(uint32_t now, uint32_t pct)
 {
     static uint32_t last_pct, lit_until, last_midi;
@@ -7809,7 +7956,7 @@ static void frame_changes(uint32_t now, uint32_t pct)
         if (plat_cpu_pct() != ui.cpu || plat_xruns() != ui.xruns) {
             ui.cpu = plat_cpu_pct();
             ui.xruns = plat_xruns();
-            ui.redraw = 1;
+            ui.redraw_band = 1;
         }
     }
     if (active_page == PAGE_DEBUG && now - ui.debug_at >= 250u) {
@@ -7818,7 +7965,7 @@ static void frame_changes(uint32_t now, uint32_t pct)
     }
     if (midi_count != last_midi) {
         last_midi = midi_count;
-        ui.redraw = 1;
+        ui.redraw_band = 1;
     }
     if (pct != last_pct || (ui.msg_until && now >= ui.msg_until)) {
         if (pct != last_pct && seen)
@@ -7827,7 +7974,7 @@ static void frame_changes(uint32_t now, uint32_t pct)
         last_pct = pct;
         if (now >= ui.msg_until)
             ui.msg_until = 0;
-        ui.redraw = 1;
+        ui.redraw_band = 1;
     }
     if (seq_bpm(&seq) != ui.shown_bpm || seq.ext != ui.shown_ext) {   /* the tempo: TEMPO turned, or a clock in's */
         ui.shown_bpm = seq_bpm(&seq);
@@ -7876,7 +8023,7 @@ static void seq_frame(uint32_t now)
     }
     if (ui.vol_at && now - ui.vol_at >= 1300u) {
         ui.vol_at = 0;
-        ui.redraw = 1;
+        ui.redraw_band = 1;
     }
 }
 
@@ -8006,12 +8153,19 @@ void app_frame(void)
         }
         return;
     }
+    if (ui.redraw_band && (list_open() || ui.splash_until))   /* (a list or the splash over the band: the whole) */
+        ui.redraw = 1;
     if (ui.redraw) {
         ui.redraw = 0;
         ui.redraw_grid = 0;
-        ui.grid_at = now;
+        ui.redraw_band = 0;
+        ui.grid_at = ui.drawn_at = now;
         draw();
         ui.live_at = now;
+    } else if (ui.redraw_band) {
+        ui.redraw_band = 0;
+        ui.band_frames++;
+        draw_bottom();
     } else if (ui.redraw_grid) {
         ui.redraw_grid = 0;
         ui.grid_at = ui.grid_alone_at = now;
@@ -8080,6 +8234,23 @@ int app_host_cmd(const char *cmd, const char *a, const char *b, const char *c, c
     (void)a; (void)b; (void)c; (void)d;
     if (!strcmp(cmd, "preset_fail")) { preset_store_test_fail(atoi(a)); return 1; }
     if (!strcmp(cmd, "soundpage")) { sound_activate((uint32_t)atoi(a)); return 1; }
+    if (!strcmp(cmd, "redraw")) {            /* the whole screen drawn anew (a part drawn alone, compared) */
+        ui.redraw = 1;
+        return 1;
+    }
+    if (!strcmp(cmd, "say")) {               /* a moment's message, as app_say gives one (the bands' tests):
+                                              * say FIRST|SECOND */
+        char m[64] = {0};
+        const char *l = strstr(plat_host_line, "say ");
+        if (l) {
+            strncpy(m, l + 4, sizeof m - 1);
+            m[strcspn(m, "\r\n")] = 0;
+        }
+        char *bar = strchr(m, '|');
+        if (bar) *bar++ = 0;
+        app_say(m, bar ? bar : "");
+        return 1;
+    }
     if (!strcmp(cmd, "splash")) {            /* (0.36) the splash at power-on, as the FM-1 draws it (the pictures) */
         app_splash();
         return 1;
@@ -8257,6 +8428,10 @@ int app_expect(const char *what, int *got)
         *got = (int)sound_pages();
     else if (!strcmp(what, "dial_frames"))
         *got = (int)ui.dial_frames;
+    else if (!strcmp(what, "band_frames"))   /* (0.55) the bottom band drawn alone (the load, MIDI in, the volume) */
+        *got = (int)ui.band_frames;
+    else if (!strcmp(what, "drawn_since"))   /* (0.55) ms since the whole screen was drawn */
+        *got = (int)(plat_ms() - ui.drawn_at);
     else if (!strcmp(what, "grid_frames"))   /* SEQ's strip drawn alone (as it plays), and since its last frame, ms */
         *got = (int)ui.grid_frames;
     else if (!strcmp(what, "grid_since"))
@@ -8343,6 +8518,8 @@ int app_expect(const char *what, int *got)
             if (set.controls[track_sel].value[i] != GRAV_AUTO) *got = 0;
     } else if (!strcmp(what, "undo"))        /* (0.49) a pattern to undo to (its number), -1 none */
         *got = undo_of;
+    else if (!strcmp(what, "undo_sound"))    /* (a preset chosen last: HOME + SEQ swaps the sound it replaced) */
+        *got = undo_sound;
     else if (!strcmp(what, "confirm"))       /* (0.49) PASTE or CLEAR asking: the button's (plat.h), 0 none */
         *got = ui.confirm;
     else if (!strncmp(what, "sound_lock.", 11)) {   /* (0.51) step N's sound (from 1): its id, -1 none */
@@ -8521,6 +8698,8 @@ int app_expect(const char *what, int *got)
         *got = set.velocity_off;
     else if (!strcmp(what, "page"))          /* the page shown (PAGE_*: 4..6 the FX pages) */
         *got = active_page;
+    else if (!strcmp(what, "fx_parts"))      /* (0.55) its parts running: 1 ECHO, 2 HALL */
+        *got = grav_fx_parts();
     else if (!strcmp(what, "fx_on"))         /* the effect running (not off) */
         *got = grav_fx_on();
     else if (!strcmp(what, "quality"))       /* TAPE's QUALITY: GRAV_FX_* */

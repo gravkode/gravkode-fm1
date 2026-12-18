@@ -1,5 +1,6 @@
 # Tap tempo (0.38): on the TEMPO page (HOME from HOME's terricons) every key taps the tempo instead of playing: the
-# last four beats averaged, a pause over 2.5 s a new count, 30..300 BPM; following a MIDI clock in, the clock leads.
+# last four beats averaged, from the third tap (two beats alike: 0.55), a pause over 2.5 s a new count, keys closer
+# than 200 ms one tap (a chord: 0.55), 30..300 BPM; following a MIDI clock in, the clock leads.
 #   terykons/build/host/terykons_host terykons/tests/tap.txt terykons/build/host
 wait 600
 expect seq_bpm 120
@@ -59,16 +60,48 @@ tapkey 0 100
 wait 30
 expect seq_bpm 100
 said TAP TEMPO 100
-# too fast: 300 at most; too slow: 30 at least
+# a chord (keys within 200 ms): one tap, the tempo kept (until 0.54: 300 BPM)
+wait 3000
+key 0 down 100 0
+key 2 down 100 0
+wait 20
+key 4 down 100 0
+wait 40
+key 0 up
+key 2 up
+key 4 up
+wait 300
+expect seq_bpm 100
+# two taps only: no tempo yet (until 0.54 the second set it)
+tapkey 0 100
+wait 30
+said TAP AGAIN
+expect seq_bpm 100
+# a tune played on TEMPO by mistake (its beats unlike: 300, 600, 250, 500 ms): no tempo
 wait 3000
 tapkey 0 100
-wait 60
+wait 300
+tapkey 2 100
+wait 600
+tapkey 4 100
+wait 250
+tapkey 5 100
+wait 500
+tapkey 7 100
+wait 30
+expect seq_bpm 100
+# the fastest: a beat of 200 ms (a tap takes 90 ms), 300 BPM; too slow: 30 at least
+wait 3000
 tapkey 0 100
-wait 60
+wait 110
+tapkey 0 100
+wait 110
 tapkey 0 100
 wait 30
 expect seq_bpm 300
 wait 3000
+tapkey 0 100
+wait 2310
 tapkey 0 100
 wait 2310
 tapkey 0 100

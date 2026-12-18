@@ -36,7 +36,7 @@ FM-1's own panel and screen; the settings and the pattern stay across a power cy
 ![The FM-1's panel in Terykons: MASTER the volume, SELECT the track, PRESET the sounds, ALGO the engine; K1 to K3 the page's three knobs, K4 the pattern; OCT- and OCT+ the octave (in step mode the pages of steps); the buttons FX the effect, SEL the mixer, ENV the envelope, LFO the modulation, EDIT the sound, GLO the settings, HOME and its TEMPO, SAVE (held: the presets), ARP the arpeggio, SEQ the steps, PLAY start and stop, REC recording; the white keys numbered 1 to 16, the steps in step mode; the first eight black keys S1 to S4 and D1 to D4, the tracks in step mode](img/panel.png "The panel")
 
 1. **Install** Terykons from the site's installer page in Chrome or Edge, over USB (section 1). It starts on HOME:
-   the terricons, one for each track.
+   the mine by night. A track's terricon rises there once it has steps; a new FM-1's patterns are empty.
 2. **Play.** The keys play the selected track, S1 as it starts. SELECT picks the track: S1 to S4 are synths, D1 to
    D4 drums. ALGO picks the track's engine; PRESET goes through its sounds, every engine's, each heard as you turn.
    OCT- and OCT+ change the octave.
@@ -58,7 +58,7 @@ FM-1's own panel and screen; the settings and the pattern stay across a power cy
 ## Common tasks
 
 - **Pick a sound for a track:** SELECT the track, turn PRESET (OCT+ shows the engine's sounds alone, OCT- puts the
-  one you had back). For another engine, turn ALGO.
+  one you had back; once the list has closed, HOME held and SEQ). For another engine, turn ALGO.
 - **Write a melody step by step:** stop, then REC. Play notes or chords: each fills the next step. SELECT skips a
   step. REC again to finish (section 5).
 - **Set a track's length:** hold SEQ and press the white key of its last step (in step mode, OCT+ first for steps 17
@@ -169,7 +169,7 @@ From the top:
 | PLAY | The sequencer: start, stop. Green on each beat while it plays; red while recording |
 | REC | Stopped: step recording; playing: live recording (section 5). Held while recording and a knob turned: a lock on the step playing; recording goes on. Held SEQ, then REC: the selected track cleared (HOME + SEQ undoes it) |
 | MASTER | The volume, glided: no step in the sound |
-| SAVE | Tap: stores settings and pattern, the white keys lighting one after another, first to last. Hold: user preset slots; SELECT the sound's name, a place of Donetsk oblast; OCT-/+ changes page; once the slots show, a white key saves or replaces a slot (a key pressed before that only shows them). Lit while changes remain unsaved (section 9) |
+| SAVE | Tap: stores settings and pattern, the white keys lighting one after another, first to last. Hold: user preset slots; SELECT the sound's name, a place of Donetsk oblast; OCT-/+ changes page; once the slots show, a white key saves or replaces a slot (a key pressed before that only shows them); let go with nothing chosen, the settings as a tap. Lit while changes remain unsaved (section 9) |
 
 **The pages' buttons.** The button of the page shown is lit, steady; the tabs say which of its pages it is. Every page
 button works alike: from another page it opens its own (EDIT, GLO, FX, ARP: the one shown last); on its pages a tap
@@ -209,8 +209,10 @@ From HOME's terricons, HOME again shows the song's time as knobs: **TEMPO** (K1,
 the terricons.
 
 **Tap tempo.** On this page every key taps the tempo instead of playing (no note, no MIDI out). Tap along with the
-beat: the first tap says TAP AGAIN; from the second, TEMPO is the taps' average over the last four beats, shown as TAP
-TEMPO and the BPM. A pause longer than 2.5 s starts a new count. The tempo stays within 30 to 300 BPM, and a playing
+beat: the first two taps say TAP AGAIN; from the third, TEMPO is the taps' average over the last four beats, shown as
+TAP TEMPO and the BPM. Keys pressed within 200 ms of each other (a chord) are one tap, and a beat a quarter longer or
+shorter than the one before starts the count again from the last tap: a tune played here by mistake leaves the tempo
+alone. A pause longer than 2.5 s starts a new count. The tempo stays within 30 to 300 BPM, and a playing
 song follows it at once. SAVE keeps it, as it keeps TEMPO turned. A key held from another page still lets its note go;
 HOME held with a white key still picks a pattern. While Terykons follows a MIDI clock in, the clock leads: a tap says
 TEMPO MIDI CLOCK and changes nothing.
@@ -790,8 +792,10 @@ but a note in the last half step, which goes to the first).
   some notes and keep the rest.
 - **On a drum track** any key records the drum's hit.
 - **MIDI in's notes** (a keyboard over USB or TRS) are recorded the same way, with their own velocity and length.
-- **Hold SEQ while recording to erase:** the selected track's steps are switched off as the sequencer passes them
-  (ERASE in the bottom band), for as long as SEQ is held. Letting SEQ go then does not switch step mode.
+- **Hold SEQ while recording to erase:** after 300 ms the selected track's steps are switched off as the sequencer
+  passes them (ERASE in the bottom band), for as long as SEQ is held. Letting SEQ go then does not switch step mode.
+- **Undo a take:** HOME held and SEQ brings the pattern back as it was before the take's first note (or lock), or
+  before an erase; again, the take back (section 5, Patterns).
 - **SEQ tapped while recording** changes nothing: recording goes on, and the bottom band says HOLD SEQ TO ERASE
   (stepping, REC ON REC TO STOP). REC ends it, or PLAY.
 - SELECT picks the track as usual, so you can record one track, then the next, without stopping.
@@ -895,10 +899,13 @@ engines, knobs and voices) and the TEMPO are the song's: the same whichever patt
   done. A paste or a clear is heard at once, playing or not (the tracks go on from where they are), and is saved as
   any edit. The octave, REC and the page stay as they were. The copy is kept in the flash across a restart (PASTE then
   no longer knows its number); PASTE NOTHING COPIED if there is none.
-- **Undo:** HOME held, **SEQ** brings the pattern back as it was before its last paste, clear or a track's clear (SEQ
-  held, REC): UNDO PATTERN 1. Again, it is done again (REDO), and so on. SEQ UNDO at the grid's foot is lit while
-  there is something to undo. It lasts while that pattern plays: another pattern picked (or a chain moving on), and
-  UNDO NOTHING. It is kept in RAM, not across a restart.
+- **Undo:** HOME held, **SEQ** brings the pattern back as it was before the last thing that took something from it:
+  a paste, a clear, a track's clear (SEQ held, REC), a step turned off or its locks cleared, a take recorded (all of
+  it, from its first note), an erase while recording, the steps' sounds PRESET chose: UNDO PATTERN 1. Again, it is
+  done again (REDO), and so on. If a preset replaced a track's sound since (PRESET turned, the browser closed), that
+  sound comes back instead: UNDO S1 SOUND. SEQ UNDO at the grid's foot is lit while there is something to undo. A
+  pattern's lasts while that pattern plays: another pattern picked (or a chain moving on), and UNDO NOTHING. It is
+  kept in RAM, not across a restart.
 
 Stopped, the pattern changes at once. Playing, the one picked is queued (NEXT, blinking) and comes in at the end
 of the pattern playing: when its longest track with steps comes round (a pattern with no steps: every 16 steps).
@@ -1008,9 +1015,10 @@ page, FX goes back to the one shown last. Their tabs are over the lake, the sele
 knobs are small, in the bottom band (as the mixer's); under them are ECHO's time as a note value and in milliseconds at
 the tempo, whether the effect is on, and CPU.
 
-**On and off:** each AMOUNT is a send: how much goes into the reverb, or into the echo. With both at 0 nothing goes
-in; what is in the reverb and the echoes rings out, and once it has died away the effect is off and costs nothing (as
-it starts). FX is half lit while the effect runs.
+**On and off:** each AMOUNT is a send: how much goes into the reverb, or into the echo. With one at 0 nothing goes
+into that one; what is in it rings out, and once it has died away it is off and costs nothing: ECHO alone takes a
+fraction of the time both take. With both off the effect is off (as it starts). FX is half lit while the effect
+runs.
 
 ### The lake
 
@@ -1121,7 +1129,8 @@ characters) and its kind: SYNTH, BASS, LEAD, PAD, PLUCK, KEYS, DRUM, FX, or USER
   (VOL, SEND, mute, solo), the tempo and the other tracks stay, and the sequencer goes on. Nothing is written to the
   flash.
 - **OCT+** shows the current engine's sounds alone, and again all.
-- **OCT-** puts the sound back as it was when the browser opened, and closes it.
+- **OCT-** puts the sound back as it was when the browser opened, and closes it. Once it has closed, HOME held and
+  SEQ does (UNDO S1 SOUND; again, the preset).
 - It closes 3 s after the last turn, or as a page's button is pressed or another track is chosen, keeping the
   sound chosen. ALGO (an engine by hand) closes it too.
 - **A sound changed after its preset** (a knob turned) keeps the preset's name with a *. Loading a preset again, or
@@ -1140,7 +1149,8 @@ controls differ.
 Hold SAVE for 300 ms to open the 64-slot grid. OCT-/+ chooses one of four pages of sixteen; the sixteen white keys
 save the selected track's sound to the corresponding slot, **replacing it if occupied**. A white key pressed before
 the grid shows only shows it (KEY AGAIN TO SAVE); press it again to save. Lit slots contain a preset; S/D marks its
-track kind. Release SAVE to close. Holding SAVE without choosing a key closes without saving settings.
+track kind. Release SAVE to close. Let go with nothing chosen, SAVE saves the settings, as a tap does; with a page
+turned or a name chosen and no slot, it says PRESET NOT SAVED and saves nothing.
 
 **Names.** Every sound is named after a place of Donetsk oblast, Ukraine: a town, a settlement or a village, by its
 Ukrainian name in Latin letters (Ukraine's official transliteration). The factory sounds have theirs (WAVESHAPE's

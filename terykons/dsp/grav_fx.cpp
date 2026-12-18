@@ -7,7 +7,10 @@
  *   l, r = send + the echoes + the tail (through the tape's wow and flutter on CLEAN and DIRTY TAPE)
  *
  * QUALITY, as Beads' media: DIGITAL clean; VINTAGE 12 bits; CLEAN TAPE saturated, a little wow and flutter; DIRTY
- * TAPE 8-bit mu-law, saturated, the full wow and flutter. Off the media darken the echoes' loop and HALL's tail */
+ * TAPE 8-bit mu-law, saturated, the full wow and flutter. Off the media darken the echoes' loop and HALL's tail.
+ *
+ * Each part runs only while it is used: ECHO from its AMOUNT up until its loop has died away, HALL the same (until 0.54
+ * both ran whenever either's AMOUNT was up: ECHO alone paid for HALL, the most of the effect's time) */
 #include <algorithm>
 #include <cmath>
 #include <new>
@@ -46,8 +49,9 @@ alignas(beads::WowAndFlutter) char tape_storage[sizeof(beads::WowAndFlutter)];
 grav::Reverb* reverb;
 beads::WowAndFlutter* tape;
 
-bool running;                             // processing: off, it takes no time
-uint32_t quiet;                           // samples the tails have stayed under kQuietPeak with nothing sent
+bool running;                             // processing (either part): off, it takes no time
+bool echo_live, hall_live;                // each part processing
+uint32_t echo_quiet, hall_quiet;          // samples each part has stayed under kQuietPeak with nothing sent to it
 uint32_t random_state;                    // the wow and flutter's own random stream: the same on either core
 
 int32_t echo_write;                       // the line's next sample
@@ -77,14 +81,77 @@ inline float media(float x, uint8_t quality) {
   }
 }
 
-void start() {
-  reverb->Clear();
+void echo_start(float delay) {
   std::memset(echo_buffer, 0, sizeof echo_buffer);
   echo_write = 0;
   echo_lp = echo_hp = 0.0f;
-  echo_send = hall_send = 0.0f;
-  quiet = 0;
-  running = true;
+  echo_send = 0.0f;
+  echo_delay = delay;
+  echo_quiet = 0;
+  echo_live = true;
+}
+
+void hall_start() {
+  reverb->Clear();
+  hall_send = 0.0f;
+  hall_quiet = 0;
+  hall_live = true;
+}
+
+// a chunk through ECHO (E: it runs) and into HALL's input (H: it runs), each part's code only when it runs
+struct EchoIn {
+  const float* in;
+  size_t size;
+  float target, echo_target, feedback, loop_lp;
+  uint8_t quality;
+};
+
+template <bool E, bool H>
+inline void echo_chunk(const EchoIn& c, float* to_hall, beads::FloatFrame* wet, float* sent) {
+  const bool clean = c.quality == GRAV_FX_DIGITAL;
+  float s = *sent;
+  for (size_t i = 0; i < c.size; ++i) {
+    const float x = c.in[i];
+    float echo = 0.0f;
+    if (E) {
+      echo_send += (c.echo_target - echo_send) * 0.002f;
+      echo_delay += (c.target - echo_delay) * 0.0002f;   // (a change of TIME glides, ~110 ms)
+      // the echoes: read back, then the send and the loop written in
+      float read = echo_write - echo_delay;
+      if (read < 0.0f) {
+        read += float(kEchoSize);
+      }
+      const int32_t ri = static_cast<int32_t>(read);
+      const float rf = read - float(ri);
+      const float a = echo_buffer[ri % kEchoSize], b = echo_buffer[(ri + 1) % kEchoSize];
+      echo = (a + (b - a) * rf) / kEchoScale;
+      ONE_POLE(echo_lp, echo, c.loop_lp);
+      ONE_POLE(echo_hp, echo_lp, 0.0085f);   // (~60 Hz)
+      float loop = x * echo_send + (echo_lp - echo_hp) * c.feedback;
+      if (!clean) {
+        loop = media(loop, c.quality);
+      }
+      echo_buffer[echo_write] = static_cast<int16_t>(stmlib::Clip16(static_cast<int32_t>(loop * kEchoScale)));
+      echo_write = echo_write + 1 < kEchoSize ? echo_write + 1 : 0;
+    }
+    // into HALL: the send and the echoes, through the media
+    if (H) {
+      to_hall[i] = clean ? x + echo : media(x + echo, c.quality);
+    }
+    wet[i].l = wet[i].r = echo;
+    s = std::max(s, fabsf(x));
+  }
+  *sent = s;
+}
+
+// a part's quiet count: nothing sent and under kQuietPeak for `wait` samples, off
+bool still_live(bool sent, float peak, uint32_t n, uint32_t* quiet, uint32_t wait) {
+  if (sent || peak >= kQuietPeak) {
+    *quiet = 0;
+    return true;
+  }
+  *quiet += n;
+  return *quiet < wait;
 }
 
 }  // namespace
@@ -103,7 +170,7 @@ extern "C" void grav_fx_init(void) {
   tape = new (tape_storage) beads::WowAndFlutter();
   tape->Init(kSampleRate);
   tape->set_lp(0.6f);                     // (Beads' at 44.1 kHz)
-  running = false;
+  running = echo_live = hall_live = false;
   random_state = 0xBEAD5u;
   echo_delay = 0.0f;
 }
@@ -126,12 +193,16 @@ extern "C" int grav_fx_on(void) {
   return running;
 }
 
+extern "C" int grav_fx_parts(void) {
+  return (echo_live ? 1 : 0) | (hall_live ? 2 : 0);
+}
+
 extern "C" int grav_fx_busy(const grav_fx_params_t* p) {
   return running || p->hall > 0.0f || p->echo > 0.0f;
 }
 
 extern "C" void grav_fx_process(const grav_fx_params_t* p, const float* in, float* l, float* r, uint32_t n) {
-  const bool on = p->hall > 0.0f || p->echo > 0.0f;
+  const bool echo_on = p->echo > 0.0f, hall_on = p->hall > 0.0f, on = echo_on || hall_on;
   if (!running && !on) {
     float sent = 0.0f;
     for (uint32_t i = 0; i < n; ++i) {
@@ -143,9 +214,16 @@ extern "C" void grav_fx_process(const grav_fx_params_t* p, const float* in, floa
     }
     return;
   }
-  if (!running) {
-    start();
+  // ECHO's time fitted to the line (halved until it fits: still in time)
+  const float target = grav_echo_heard(p->echo_time, p->bpm) * kSampleRate;
+  if (echo_on && !echo_live) {
+    echo_start(target);
   }
+  if (hall_on && !hall_live) {
+    hall_start();
+  }
+  running = true;
+  const bool echo_runs = echo_live, hall_runs = hall_live;
   const uint8_t quality = p->quality % GRAV_FX_QUALITIES;
   const bool clean = quality == GRAV_FX_DIGITAL;
   const bool tape_on = quality >= GRAV_FX_CLEAN_TAPE;
@@ -162,12 +240,8 @@ extern "C" void grav_fx_process(const grav_fx_params_t* p, const float* in, floa
     reverb->set_mod(1.6f * p->mod);
   }
 
-  // ECHO: its time fitted to the line (halved until it fits: still in time), its send squared, the loop's gain under
-  // 1 (a tape's a little over: its saturation holds it), its low pass darker as the media wear
-  const float target = grav_echo_heard(p->echo_time, p->bpm) * kSampleRate;
-  if (echo_delay <= 0.0f) {
-    echo_delay = target;
-  }
+  // ECHO: its send squared, the loop's gain under 1 (a tape's a little over: its saturation holds it), its low pass
+  // darker as the media wear
   const float echo_target = p->echo * p->echo;
   const float feedback = p->feedback * (tape_on ? 1.04f : 0.97f);
   static const float kLoopLp[GRAV_FX_QUALITIES] = { 0.85f, 0.6f, 0.45f, 0.3f };
@@ -178,43 +252,32 @@ extern "C" void grav_fx_process(const grav_fx_params_t* p, const float* in, floa
   stmlib::Random::Seed(random_state);
   tape->set_amount(quality == GRAV_FX_DIRTY_TAPE ? 1.0f : 0.35f);
 
-  float peak = 0.0f, sent = 0.0f, tail = 0.0f;
+  float sent = 0.0f, tail = 0.0f, looped = 0.0f;
   for (uint32_t base = 0; base < n; base += kChunk) {
     const size_t size = std::min(size_t(n - base), kChunk);
     float to_hall[kChunk];
     beads::FloatFrame wet[kChunk];
-    for (size_t i = 0; i < size; ++i) {
-      const float x = in[base + i];
-      echo_send += (echo_target - echo_send) * 0.002f;
-      echo_delay += (target - echo_delay) * 0.0002f;   // (a change of TIME glides, ~110 ms)
-      // the echoes: read back, then the send and the loop written in
-      float read = echo_write - echo_delay;
-      if (read < 0.0f) {
-        read += float(kEchoSize);
-      }
-      const int32_t ri = static_cast<int32_t>(read);
-      const float rf = read - float(ri);
-      const float a = echo_buffer[ri % kEchoSize], b = echo_buffer[(ri + 1) % kEchoSize];
-      const float echo = (a + (b - a) * rf) / kEchoScale;
-      ONE_POLE(echo_lp, echo, loop_lp);
-      ONE_POLE(echo_hp, echo_lp, 0.0085f);   // (~60 Hz)
-      float loop = x * echo_send + (echo_lp - echo_hp) * feedback;
-      if (!clean) {
-        loop = media(loop, quality);
-      }
-      echo_buffer[echo_write] = static_cast<int16_t>(stmlib::Clip16(static_cast<int32_t>(loop * kEchoScale)));
-      echo_write = echo_write + 1 < kEchoSize ? echo_write + 1 : 0;
-      // into HALL: the send and the echoes, through the media
-      to_hall[i] = clean ? x + echo : media(x + echo, quality);
-      wet[i].l = wet[i].r = echo;
-      sent = std::max(sent, fabsf(x));
+    const EchoIn c = { in + base, size, target, echo_target, feedback, loop_lp, quality };
+    if (echo_runs && hall_runs) {
+      echo_chunk<true, true>(c, to_hall, wet, &sent);
+    } else if (echo_runs) {
+      echo_chunk<true, false>(c, to_hall, wet, &sent);
+    } else {
+      echo_chunk<false, true>(c, to_hall, wet, &sent);
     }
-    float hall_l[kChunk] = { 0.0f }, hall_r[kChunk] = { 0.0f };
-    reverb->Process(to_hall, hall_l, hall_r, size, hall_send);
-    for (size_t i = 0; i < size; ++i) {
-      wet[i].l += hall_l[i];
-      wet[i].r += hall_r[i];
-      tail = std::max(tail, std::max(fabsf(hall_l[i]), fabsf(hall_r[i])));
+    if (echo_runs && !echo_on) {             // (nothing sent to ECHO: its echoes watched, to stop once they end)
+      for (size_t i = 0; i < size; ++i) {
+        looped = std::max(looped, fabsf(wet[i].l));
+      }
+    }
+    if (hall_runs) {
+      float hall_l[kChunk] = { 0.0f }, hall_r[kChunk] = { 0.0f };
+      reverb->Process(to_hall, hall_l, hall_r, size, hall_send);
+      for (size_t i = 0; i < size; ++i) {
+        wet[i].l += hall_l[i];
+        wet[i].r += hall_r[i];
+        tail = std::max(tail, std::max(fabsf(hall_l[i]), fabsf(hall_r[i])));
+      }
     }
     if (tape_on) {
       tape->Process(wet, size);
@@ -223,8 +286,6 @@ extern "C" void grav_fx_process(const grav_fx_params_t* p, const float* in, floa
       const float x = in[base + i];
       l[base + i] = x + wet[i].l;
       r[base + i] = x + wet[i].r;
-      const float w = std::max(fabsf(wet[i].l), fabsf(wet[i].r));
-      peak = std::max(peak, w);
     }
   }
   random_state = stmlib::Random::state();
@@ -236,13 +297,13 @@ extern "C" void grav_fx_process(const grav_fx_params_t* p, const float* in, floa
     meter_hall = tail;
   }
 
-  // nothing sent, and the tails died away: off (the next start clears the lines)
-  if (!on && peak < kQuietPeak) {
-    quiet += n;
-    if (quiet >= kQuietSamples) {
-      running = false;
-    }
-  } else {
-    quiet = 0;
+  // each part: nothing sent to it, and its tail died away, off (its next start clears its line). ECHO's echoes quiet
+  // for its delay longer: what went in last has come out (and stayed under)
+  if (echo_runs) {
+    echo_live = still_live(echo_on, looped, n, &echo_quiet, kQuietSamples + static_cast<uint32_t>(echo_delay));
   }
+  if (hall_runs) {
+    hall_live = still_live(hall_on, tail, n, &hall_quiet, kQuietSamples);
+  }
+  running = echo_live || hall_live;
 }

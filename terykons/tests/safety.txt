@@ -247,3 +247,47 @@ wait 30
 tap HOME
 wait 30
 expect step_mode 0
+# SAVE held until the slots show, let go with nothing chosen: the settings saved, as a tap saves them (0.54: nothing,
+# silently)
+tap EDIT
+wait 30
+turn K1 3
+wait 30
+expect dirty 1
+press SAVE
+wait 450
+expect preset_grid 1
+release SAVE
+wait 600
+expect dirty 0
+said SAVED
+# ... after the slots' page turned (OCT+), no slot: the sound not saved, and said so; the settings left as they were
+turn K1 3
+wait 30
+expect dirty 1
+press SAVE
+wait 450
+tap OCT+
+wait 30
+release SAVE
+wait 60
+said PRESET NOT SAVED
+expect dirty 1
+shot safety-not-saved.png
+# a message too long for its band: the band's whole width, its CPU (and FX ON) under it for the moment
+tap FX
+wait 30
+say PRESET QUEUE FULL|STOP TO SAVE
+wait 30
+shot safety-band-long.png
+tap HOME
+wait 30
+tap SEQ
+wait 30
+say PRESET QUEUE FULL|STOP TO SAVE
+wait 30
+shot safety-band-seq.png
+tap SEQ
+wait 30
+tap SEQ
+wait 30

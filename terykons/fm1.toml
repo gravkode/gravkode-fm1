@@ -55,6 +55,9 @@ o2_cflags = ["-DM_PI=3.14159265358979323846", "-DTEST", "-D_LIBCPP_DISABLE_EXTER
 # the C library's and libc++'s headers from the AC79 SDK, which the toolchain's C++ compiler lacks (the FM-1 only)
 o2_device_include = ["vendor/cxx", "vendor/newlib"]
 words = "words.tsv"
+# (0.55) each glyph stored as its lit box only: the same pixels drawn, the fonts smaller in flash (font_pack would
+# shrink them more, at about three times the instructions a glyph: not while the flash has room)
+font_trim = true
 # no radio: Bluetooth (ble) and WiFi (wifi) are left out, so nothing of JieLi's radio libraries is linked
 # the site (tools/make_site.py, tools/publish_site.sh)
 tagline = "Hybrid DSP synthesizer for M-VAVE FM-1"

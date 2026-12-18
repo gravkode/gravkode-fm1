@@ -1,0 +1,148 @@
+# (0.55) HOME + SEQ undoes the last thing lost, again redoes: a step turned off (no locks), a take recorded (step by
+# step; live: from its first note), SEQ's erase while recording live (held 300 ms: a shorter press no erase), the
+# sound a preset replaced (the presets' browser closed since).
+#   tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/undo.txt terykons/build/host
+wait 600
+listen
+# a step on, then off (tapped on the grid): HOME + SEQ puts it back
+tap SEQ
+wait 30
+expect step_mode 1
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+expect step0 1
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+expect step0 0
+tap SEQ
+wait 30
+tap SEQ
+wait 30
+expect step_mode 0
+press HOME
+wait 400
+tap SEQ
+wait 30
+said UNDO PATTERN 1
+expect step0 1
+release HOME
+wait 30
+# a take recorded step by step (stopped): REC, two chords, REC; HOME + SEQ the pattern before it, again after
+tap REC
+wait 30
+expect rec 1
+said REC STEP 1
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+key 2 down 100 0
+wait 30
+key 2 up
+wait 30
+said REC STEP 3
+tap REC
+wait 30
+expect rec 0
+expect step1 1
+press HOME
+wait 400
+tap SEQ
+wait 30
+said UNDO PATTERN 1
+expect step0 1
+expect step1 0
+tap SEQ
+wait 30
+said REDO PATTERN 1
+expect step1 1
+release HOME
+wait 30
+# the sound a preset replaced: PRESET, the browser closed; HOME + SEQ the sound back, again the preset
+expect preset_edited 0
+tap EDIT
+wait 30
+turn K1 4
+wait 30
+expect preset_edited 1
+turn PRESET 1
+wait 30
+expect browser 1
+expect undo_sound 1
+expect preset_edited 0
+wait 3500
+expect browser 0
+press HOME
+wait 400
+tap SEQ
+wait 30
+said UNDO S1 SOUND
+expect preset_edited 1
+shot undo-sound.png
+tap SEQ
+wait 30
+said REDO S1 SOUND
+expect preset_edited 0
+tap SEQ
+wait 30
+release HOME
+wait 30
+expect preset_edited 1
+# OCT- in the browser: the sound back as it opened, nothing to undo of it
+turn PRESET 1
+wait 30
+expect undo_sound 1
+tap OCT-
+wait 30
+said PRESET CANCEL
+expect undo_sound 0
+expect preset_edited 1
+# a take recorded live: its first note keeps the pattern (the sound's undo gone)
+turn PRESET 1
+wait 3500
+expect undo_sound 1
+tap PLAY
+wait 30
+tap REC
+wait 30
+said REC LIVE
+wait 200
+key 4 down 100 0
+wait 100
+key 4 up
+wait 300
+expect undo_sound 0
+expect undo 0
+# SEQ pressed briefly while recording live: nothing erased (until 0.54, 150 ms did)
+press SEQ
+wait 200
+release SEQ
+wait 30
+said HOLD SEQ TO ERASE
+expect step0 1
+expect step1 1
+# ... held: the steps erased as they come, a whole round; HOME + SEQ puts them back
+press SEQ
+wait 2300
+said ERASE S1
+release SEQ
+wait 30
+expect step0 0
+expect step1 0
+tap PLAY
+wait 60
+expect rec 0
+press HOME
+wait 400
+tap SEQ
+wait 30
+said UNDO PATTERN 1
+expect step0 1
+expect step1 1
+release HOME
+wait 30

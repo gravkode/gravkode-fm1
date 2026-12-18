@@ -215,3 +215,21 @@ expect midi_ch1 2
 expect midi_ch4 5
 expect midi_in 0
 expect midi_clock 3
+# (0.55) MIDI in, the volume and the load change the bottom band alone, not the whole screen (until 0.54 each message
+# in redrew it all): a controller's CCs on OSC
+tap EDIT
+wait 30
+expect page 0
+wait 1500
+midi B0 4A 10
+wait 60
+midi B0 4A 20
+wait 60
+midi B0 4A 30
+wait 100
+expect drawn_since >1000
+expect band_frames >0
+shot midi-band.png
+redraw
+wait 60
+shot midi-full.png
