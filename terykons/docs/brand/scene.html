@@ -274,7 +274,7 @@ function sky(c, n, now, kick, hat) {
     const m = 1 - Math.abs(n * 2 - 1);
     c.rect(0, y, 240, 1, lerp(lerp(day, night, n), dusk, m * .85));
   }
-  if (n > 0) {                                     /* the night sky as the firmware's (app.c draw_sky): alive on its own */
+  if (n > 0) {                                     /* the night sky as the firmware's (app/home.c draw_sky): alive on its own */
     const time = (now % 600000) / 1000;
     for (let i = 0; i < 56; i++) {                  /* each star comes out, shines a few seconds, fades, comes out elsewhere */
       const period = 5 + 5 * rnd(i * 3 + 1);

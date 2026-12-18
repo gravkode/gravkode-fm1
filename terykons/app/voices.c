@@ -1,0 +1,262 @@
+/* SPDX-License-Identifier: MPL-2.0
+ * Copyright (C) 2026 Charles Vestal */
+/* The voices: the events from the main loop to the audio interrupt, a track's engine, its sound captured for a
+ * preset, a step's own sound and the locks looked up.
+ * (A part of app.c, included there in its order: one unit with the parts before it.) */
+
+/* ----------------------------------------------------------------- voices --- */
+/* the voices (MONO or POLY, synth/synth.h); the main loop and MIDI in set them, the audio interrupt plays them */
+static synth_t synth;
+static synth_event_queue_t synth_queue;
+static volatile uint32_t synth_queue_overflows;
+static volatile uint32_t synth_emergency_panic;
+static uint32_t synth_emergency_panic_seen;
+static volatile uint32_t synth_audio_mute;
+static volatile uint32_t synth_ota_mute;
+
+static void queue_key_event(synth_event_type_t type, int32_t note, uint32_t velocity, uint32_t track)
+{
+    synth_event_t event = {type, note, velocity, track};
+    if (!synth_event_queue_push(&synth_queue, &event)) {
+        synth_queue_overflows++;
+        synth_emergency_panic++;
+    }
+}
+
+static grav_engine_t grav_engine;
+
+/* the sequencer (seq/seq.h): its pattern edited here, played in the audio interrupt */
+static seq_t seq;
+#define TRK (seq.pat.track[track_sel])  /* the selected track's steps and length */
+static uint8_t seq_midi_sent[SYNTH_TRACKS][16];   /* each track's notes whose note-on went out: note-offs owed */
+static uint8_t seq_midi_ch[SYNTH_TRACKS] = {0, 1, 2, 3, 4, 5, 6, 7};   /* the channel they went out on (0xFF:
+                                                                         * none, the track OFF) */
+static uint32_t seq_midi_owed;
+
+/* the effect (0.32: HALL, TAPE, ECHO): its knobs (FX_*) and QUALITY; the audio interrupt reads them */
+static volatile int32_t fx_params[FX_N];
+static volatile int32_t fx_quality;      /* GRAV_FX_* */
+static const char *const QUALITY_NAME[GRAV_FX_QUALITIES] = {"DIGITAL", "VINTAGE", "CLEAN TAPE", "DIRTY TAPE"};
+
+/* Plaits' three knobs (OSC), each track's: 0..100% */
+static volatile int32_t osc_params[SYNTH_TRACKS][3];
+static volatile int32_t drum_tune[SYNTH_D_TRACKS];          /* the drums' TUNE (50: the note; a half semitone each) */
+static volatile int32_t drum_shape[SYNTH_D_TRACKS][3];      /* and SHAPE's knobs (dsp/grav_drums.h), 0..100 */
+static volatile uint8_t track_sel;       /* the track selected (SELECT): the keys, MIDI in and the pages play it */
+/* each synth track's LFO and envelope, part of its sound (its preset's): MOD's LFO RATE, LFO DEPTH, LFO DEST
+ * and ENV's ATTACK, DECAY, RELEASE, 0..100 (DEST a third of the knob each). Until 0.36 one of each for every track.
+ * The drum tracks have none: their drums envelope themselves */
+static volatile int32_t trk_mod[SYNTH_S_TRACKS][3];
+static volatile int32_t trk_env[SYNTH_S_TRACKS][3];
+static volatile int32_t trk_flt[SYNTH_S_TRACKS][PRESET_FLT_N];   /* each synth track's filter: FILTER's
+                                                                 * CUTOFF, RESONANCE, TYPE; FLT MOD's ENV AMT, KEY
+                                                                 * TRACK (presets.h's PRESET_FLT_*) */
+static const uint8_t FLT_DEFAULT[PRESET_FLT_N] = PRESET_FLT_DEFAULT;   /* (open: no filter, as before) */
+static const char *const FLT_TYPE_NAME[PRESET_FLT_TYPES] = {"LP", "BP", "HP"};
+static const uint8_t MOD_DEFAULT[3] = PRESET_LFO_DEFAULT, ENV_DEFAULT[3] = PRESET_ENV_DEFAULT;
+static lfo_t trk_lfo[SYNTH_S_TRACKS];
+static volatile int32_t no_param;            /* (MOD's and ENV's knobs on a drum track: nothing) */
+static preset_bank_t user_presets;
+static int8_t preset_id[SYNTH_TRACKS];
+static uint8_t preset_dirty, preset_write_req;
+static uint8_t preset_import_failed;
+_Static_assert(sizeof(settings_t) <= PLAT_STORE_MAX, "extended settings fit their existing store object");
+static const char *const TRACK_NAME[SYNTH_TRACKS] = {"S1", "S2", "S3", "S4", "D1", "D2", "D3", "D4"};
+
+static uint8_t *track_engine(uint32_t t)   /* a track's engine, where the settings keep it */
+{
+    return t < SYNTH_S_TRACKS ? &set.trk_engine[t] : &set.drum_engine[(t - SYNTH_S_TRACKS) % SYNTH_D_TRACKS];
+}
+
+static void preset_capture(uint32_t t, preset_t *p)
+{
+    memset(p, 0, sizeof *p);
+    p->engine = *track_engine(t);
+    p->drum = SYNTH_IS_DRUM(t);
+    p->tune = 50;
+    p->controls = set.controls[t];
+    for (uint32_t i = 0; i < 3; i++) p->osc[i] = (uint8_t)osc_params[t][i];
+    if (p->drum) {
+        const uint32_t d = t - SYNTH_S_TRACKS;
+        p->tune = (uint8_t)drum_tune[d];
+        p->osc[2] = 0;
+        for (uint32_t i = 0; i < 3; i++) p->shape[i] = (uint8_t)drum_shape[d][i];
+    } else {                                 /* its LFO and envelope */
+        p->mod_set = PRESET_MOD;
+        for (uint32_t i = 0; i < 3; i++) {
+            p->lfo[i] = (uint8_t)trk_mod[t][i];
+            p->env[i] = (uint8_t)trk_env[t][i];
+        }
+        p->flt_set = PRESET_FLT;             /* and its filter */
+        for (uint32_t i = 0; i < PRESET_FLT_N; i++)
+            p->flt[i] = (uint8_t)trk_flt[t][i];
+    }
+}
+
+static const char *const LFO_DEST_NAME[4] = {"TIMBRE", "MORPH", "PITCH", "CUTOFF"};
+/* Keep the saved 0..100 representation compatible with 0.14.0 and earlier; CUTOFF past it, 101 (an older
+ * Terykons: PITCH) */
+#define LFO_DEST_CUTOFF 3u
+static uint32_t lfo_destination(int32_t value) { return value > 100 ? LFO_DEST_CUTOFF : (uint32_t)clamp(value / 34, 0, 2); }
+
+static const char *const PARAM_NAME[PAGE_N][3] = {
+    {"TIMBRE", "MORPH", "HARMONICS"},
+    {"LFO RATE", "LFO DEPTH", "LFO DEST"},
+    {"ATTACK", "DECAY", "RELEASE"},
+    {"VOICES", "VELOCITY", "METRONOME"},
+    {"AMOUNT", "TIME", "TONE"},
+    {"QUALITY", "DIFFUSE", "MOD"},
+    {"AMOUNT", "TIME", "FEEDBACK"},
+    {"", "", ""},
+    {"TEMPO", "SWING", "LENGTH"},
+    {"PUNCH", "SWEEP", "DRIVE"},
+    [PAGE_SCREEN] = {"THEME", "SKY", "SHOW"},
+    [PAGE_MIXER] = {"VOL", "SEND", "RETURN"},
+    [PAGE_ARP] = {"MODE", "RATE", "OCTAVES"},
+    [PAGE_ARP_2] = {"GATE", "HOLD", ""},
+    [PAGE_TEMPO] = {"TEMPO", "SWING", "LENGTH"},
+    [PAGE_MIDI] = {"CHANNEL", "IN", "CLOCK"},
+    [PAGE_USB] = {"", "", ""},
+    [PAGE_PAN] = {"PAN", "", ""},
+    [PAGE_FILTER] = {"CUTOFF", "RESONANCE", "TYPE"},
+    [PAGE_FLT_MOD] = {"ENV AMT", "KEY TRACK", ""},
+    [PAGE_MIX_FLT] = {"FILTER", "RESONANCE", ""}
+};
+static const char *const MIDI_IN_NAME[2] = {"SELECTED", "CHANNELS"};
+static const char *const CLOCK_NAME[4] = {"OFF", "IN", "OUT", "IN+OUT"};
+
+/* the arpeggiator: a synth track's, its settings its sound's (grav_controls_t.arp; 0 as sounds were before:
+ * off). arp[0]: MODE (bits 0..2, SEQ_ARP_*), OCTAVES - 1 (bits 3..4), HOLD (bit 5); arp[1]: RATE, ECHO's note
+ * values, its index + 1 (0: a 16th); arp[2]: GATE, 5..100 % of RATE (0: 50) */
+static const char *const ARP_MODE_NAME[SEQ_ARP_MODES] = {"OFF", "UP", "DOWN", "UP-DOWN", "RANDOM", "AS PLAYED",
+                                                         "CHORD"};
+static const uint8_t ARP_TICKS[GRAV_ECHO_TIMES] = {3, 4, 6, 8, 9, 12, 16, 18, 24, 32, 36, 48};   /* (24 a quarter) */
+#define ARP_RATE_16TH 2u
+static uint32_t arp_mode(uint32_t t) { return SYNTH_IS_DRUM(t) ? SEQ_ARP_OFF : set.controls[t].arp[0] & 7u; }
+static uint32_t arp_octaves(uint32_t t) { return 1u + (set.controls[t].arp[0] >> 3 & 3u); }
+static uint32_t arp_hold(uint32_t t) { return set.controls[t].arp[0] >> 5 & 1u; }
+static uint32_t arp_rate(uint32_t t) { return set.controls[t].arp[1] ? set.controls[t].arp[1] - 1u : ARP_RATE_16TH; }
+static uint32_t arp_gate(uint32_t t) { return set.controls[t].arp[2] ? set.controls[t].arp[2] : 50u; }
+
+/* parameter locks: each track's knobs as its steps lock them (SEQ_EV_LOCK, in the audio interrupt: the step's
+ * locks, or none, until the track's next), and as the steps held in LOCK mode have them (the main loop: heard while
+ * held, over the others), over the track's own */
+static struct {
+    volatile uint32_t mask;              /* the knobs locked, a bit each (SEQ_LK_*; 0.53: 32 of them) */
+    volatile uint8_t val[SEQ_LK_PARAMS];
+} lock_seq[SYNTH_TRACKS], lock_heard[SYNTH_TRACKS];
+
+/* the steps' sounds (SEQ_LK_SOUND, a preset's): those the pattern playing names, ready in RAM (the main loop's
+ * step_sounds_update, from the presets), so that the audio interrupt takes one at its step as it takes a knob's lock;
+ * a sound not among them (more than STEP_SOUNDS) plays the track's own. Each track's: the step's playing (snd_seq),
+ * the step held (snd_heard: over it; SND_OWN its own sound, a step without one held in LOCK mode), its index + 1, 0
+ * none. The track's own sound (set) is never touched: its knobs, SAVE and the presets are its own */
+#define STEP_SOUNDS 8u
+#define SND_OWN 0xFFu
+typedef struct {
+    uint8_t used, engine, drum, mod_set;
+    int8_t id;
+    uint8_t osc[3], tune, shape[3], lfo[3], env[3];
+    uint8_t flt[PRESET_FLT_N];               /* its filter (one saved before: open) */
+    grav_controls_t controls;
+} step_sound_t;
+static step_sound_t step_sound[STEP_SOUNDS];
+static volatile uint8_t snd_seq[SYNTH_TRACKS], snd_heard[SYNTH_TRACKS];
+
+static uint32_t step_sound_find(uint32_t engine, int id, int drum)   /* index + 1, 0 none */
+{
+    for (uint32_t i = 0; i < STEP_SOUNDS; i++)
+        if (step_sound[i].used && step_sound[i].engine == engine && step_sound[i].id == id &&
+            step_sound[i].drum == (uint8_t)!!drum)
+            return i + 1u;
+    return 0;
+}
+
+static const step_sound_t *snd_of(uint32_t t)   /* the sound a track plays now: a step's, or 0 its own */
+{
+    const uint32_t h = snd_heard[t], q = snd_seq[t];
+    if (h)
+        return h == SND_OWN ? 0 : &step_sound[h - 1u];
+    return q ? &step_sound[q - 1u] : 0;
+}
+
+static int32_t locked(uint32_t t, uint32_t p, int32_t own)
+{
+    if (lock_heard[t].mask >> p & 1u)
+        return lock_heard[t].val[p];
+    if (lock_seq[t].mask >> p & 1u)
+        return lock_seq[t].val[p];
+    return own;
+}
+
+static uint32_t lock_flt_field(uint32_t p)  /* a filter's lock (RESONANCE .. KEY TRACK): its field in a sound */
+{
+    return p == SEQ_LK_RESONANCE ? PRESET_FLT_RES : p == SEQ_LK_FLT_TYPE ? PRESET_FLT_TYPE :
+           p == SEQ_LK_ENV_AMT ? PRESET_FLT_ENV : PRESET_FLT_KEY;
+}
+
+static int32_t lock_top(uint32_t p)          /* a lock's top: 100, the filter's TYPE 2 */
+{
+    return p == SEQ_LK_FLT_TYPE ? (int32_t)PRESET_FLT_TYPES - 1 : 100;
+}
+
+static int32_t lock_own(uint32_t t, uint32_t p)   /* a lockable knob's own value, the track's (0.51: the held step's
+                                                   * sound's, if it has one) */
+{
+    const uint32_t d = (t - SYNTH_S_TRACKS) % SYNTH_D_TRACKS;
+    const uint32_t s = t % SYNTH_S_TRACKS;
+    const uint32_t h = snd_heard[t];
+    if (h && h != SND_OWN) {
+        const step_sound_t *o = &step_sound[h - 1u];
+        const int mod = o->mod_set == PRESET_MOD;
+        if (p <= SEQ_LK_OSC2) return o->osc[p];
+        if (p == SEQ_LK_TUNE) return o->tune;
+        if (p <= SEQ_LK_SHAPE2) return o->shape[p - SEQ_LK_SHAPE0];
+        if (p >= SEQ_LK_ATTACK && p <= SEQ_LK_RELEASE) return mod ? o->env[p - SEQ_LK_ATTACK] : trk_env[s][p - SEQ_LK_ATTACK];
+        if (p == SEQ_LK_LFO_RATE || p == SEQ_LK_LFO_DEPTH) return mod ? o->lfo[p - SEQ_LK_LFO_RATE] : trk_mod[s][p - SEQ_LK_LFO_RATE];
+        if (p == SEQ_LK_CUTOFF) return o->flt[PRESET_FLT_CUTOFF];
+        if (p >= SEQ_LK_RESONANCE && p <= SEQ_LK_KEY_TRACK) return o->flt[lock_flt_field(p)];
+    }
+    if (p == SEQ_LK_CUTOFF)
+        return trk_flt[s][PRESET_FLT_CUTOFF];
+    if (p >= SEQ_LK_RESONANCE && p <= SEQ_LK_KEY_TRACK)   /* the rest of its filter */
+        return trk_flt[s][lock_flt_field(p)];
+    if (p == SEQ_LK_PAN) return set.pan[t];  /* the mixer's PAN, FILTER, RESONANCE */
+    if (p == SEQ_LK_MIX_FLT) return set.mix_flt[t];
+    if (p == SEQ_LK_MIX_RES) return set.mix_res[t];
+    return p <= SEQ_LK_OSC2 ? osc_params[t][p] : p == SEQ_LK_TUNE ? drum_tune[d] :
+           p <= SEQ_LK_SHAPE2 ? drum_shape[d][p - SEQ_LK_SHAPE0] : p == SEQ_LK_VOL ? set.vol[t] :
+           p == SEQ_LK_SEND ? set.send[t] : p <= SEQ_LK_RELEASE ? trk_env[s][p - SEQ_LK_ATTACK] :
+           trk_mod[s][p - SEQ_LK_LFO_RATE];   /* (0.37: a synth track's ENV, LFO) */
+}
+
+static int lock_param(uint32_t page, uint32_t index)   /* a page's knob: its lock (SEQ_LK_*), -1 if it has none */
+{
+    if (page == PAGE_OSC)                    /* (a drum's DRUM page: TUNE, then its knobs 1 and 0) */
+        return SYNTH_IS_DRUM(track_sel) ? (index == 0u ? SEQ_LK_TUNE : index == 1u ? SEQ_LK_OSC1 : SEQ_LK_OSC0)
+                                        : (int)(SEQ_LK_OSC0 + index);
+    if (page == PAGE_SHAPE && SYNTH_IS_DRUM(track_sel))
+        return (int)(SEQ_LK_SHAPE0 + index);
+    if (page == PAGE_MIXER && index < 2u)
+        return index ? SEQ_LK_SEND : SEQ_LK_VOL;
+    if (page == PAGE_ENV && !SYNTH_IS_DRUM(track_sel))   /* a synth track's ATTACK, DECAY, RELEASE */
+        return (int)(SEQ_LK_ATTACK + index);
+    if (page == PAGE_MOD && !SYNTH_IS_DRUM(track_sel) && index < 2u)   /* and LFO RATE, LFO DEPTH */
+        return (int)(SEQ_LK_LFO_RATE + index);
+    if (page == PAGE_FILTER && !SYNTH_IS_DRUM(track_sel))   /* and CUTOFF; 0.53 RESONANCE, TYPE */
+        return index == 0u ? SEQ_LK_CUTOFF : index == 1u ? SEQ_LK_RESONANCE : SEQ_LK_FLT_TYPE;
+    if (page == PAGE_FLT_MOD && !SYNTH_IS_DRUM(track_sel) && index < 2u)   /* ENV AMT, KEY TRACK */
+        return index ? SEQ_LK_KEY_TRACK : SEQ_LK_ENV_AMT;
+    if (page == PAGE_PAN && index == 0u)     /* any track's PAN, FILTER, RESONANCE */
+        return SEQ_LK_PAN;
+    if (page == PAGE_MIX_FLT && index < 2u)
+        return index ? SEQ_LK_MIX_RES : SEQ_LK_MIX_FLT;
+    return -1;
+}
+
+static int32_t clamp_percent(int32_t value)
+{
+    if (value < 0) return 0;
+    if (value > 100) return 100;
+    return value;
+}

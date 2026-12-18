@@ -1,4 +1,4 @@
-/* (0.46) Terykons' work as files for a computer: fm1-base's companion services (fm1.toml companion = true,
+/* Terykons' work as files for a computer: fm1-base's companion services (fm1.toml companion = true,
  * base/docs/COMPANION.md). Its page (the site's companion/) and tools/fm1_companion.py list them, back them all up
  * into one zip and put them back, or one at a time: a librarian.
  *

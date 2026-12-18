@@ -1,0 +1,286 @@
+/* SPDX-License-Identifier: MPL-2.0
+ * Copyright (C) 2026 Charles Vestal */
+/* The knobs: SELECT, LFO's DEST, a page's knob, ALGO (and back), every encoder turned; input(), a frame's keys,
+ * buttons and knobs read.
+ * (A part of app.c, included there in its order: one unit with the parts before it.) */
+
+/* SELECT: EDIT held, the sound's pages (round; 0.46, HOME held before); step recording, the step; else the track, on
+ * every page */
+static void select_turn(int32_t e)
+{
+    if (ui.preset_down) {                    /* SAVE held: the name the sound will take, a place's */
+        const int32_t n = (int32_t)preset_places();
+        ui.place = (uint8_t)(((int32_t)ui.place + e % n + n) % n);
+        ui.preset_used = ui.preset_shown = 1;   /* (the slots shown at once; let go, nothing saved) */
+        ui.redraw = 1;
+    } else if (ui.edit_down) {
+        const int32_t n = (int32_t)sound_pages();
+        ui.edit_used = 1;
+        ui.patterns_until = ui.tracks_until = ui.splash_until = 0;
+        sound_activate((uint32_t)(((int32_t)ui.sound_page[track_sel] + e % n + n) % n));
+        page_said();
+    } else if (ui.page_down) {               /* GLO, FX or ARP held: its pages, round, as EDIT's */
+        uint32_t n;
+        const uint8_t *l = tab_list(active_page, &n);
+        uint32_t at;
+        tab_count(active_page, &at);
+        ui.page_moved = 1;
+        ui.patterns_until = ui.tracks_until = ui.splash_until = 0;
+        if (l && n > 1u && page_button(active_page) == ui.page_down - 1u) {
+            active_page = l[((int32_t)at + e % (int32_t)n + (int32_t)n) % (int32_t)n];
+            if (IS_FX_PAGE(active_page)) fx_page = (uint8_t)active_page;
+            else if (IS_ARP_PAGE(active_page)) arp_page = (uint8_t)active_page;
+            else glo_page = (uint8_t)active_page;
+            page_said();
+        }
+    } else if (ui.rec && !seq.playing) {
+        const int32_t n = (int32_t)TRK.length;
+        char t[8];
+        ui.rec_pos = (uint8_t)(((int32_t)ui.rec_pos + e % n + n) % n);
+        ui.view_page = (uint8_t)(ui.rec_pos / SEQ_PAGE);
+        int_text(ui.rec_pos + 1, t);
+        app_say("REC STEP", t);
+    } else {
+        pb_close();                          /* (0.27: another track: the browser closes) */
+        track_select((uint32_t)clamp((int32_t)track_sel + e, 0, SYNTH_TRACKS - 1));
+    }
+}
+
+/* LFO's K3: where the LFO goes (TIMBRE, MORPH, PITCH; 0.52: CUTOFF, the filter's) */
+static void lfo_dest_turn(int32_t e)
+{
+    if (SYNTH_IS_DRUM(track_sel)) {
+        app_say("LFO", "S1-S4 ONLY");
+        return;
+    }
+    volatile int32_t *dest = &trk_mod[track_sel][2];
+    const uint32_t destination = (uint32_t)clamp((int32_t)lfo_destination(*dest) + e, 0, (int32_t)LFO_DEST_CUTOFF);
+    const int32_t value = destination == LFO_DEST_CUTOFF ? 101 : (int32_t)destination * 34;
+    if (value != *dest) {
+        *dest = value;
+        set_dirty = 1;
+        ui.preset_edited |= (uint8_t)(1u << track_sel);   /* (0.37: the sound's) */
+    }
+    app_say("LFO DEST", LFO_DEST_NAME[destination]);
+}
+
+/* the selected track's 6-op FM sound back to its engine's own (AUTO) values: a new engine, or ALGORITHM turned */
+static void controls_auto(uint32_t t)
+{
+    const uint32_t f = plat_lock();
+    set.controls[t].flags &= ~GRAV_CUSTOM_FM;
+    memset(set.controls[t].value, GRAV_AUTO, GRAV_CONTROL_BYTES);
+    plat_unlock(f);
+}
+
+/* a page's knob, 0..100: OSC, SHAPE, LFO, ENV, the effect's (the sound's edits marked *, 0.27) */
+static void page_knob_turn(uint32_t index, int32_t e)
+{
+    if ((active_page == PAGE_MOD || active_page == PAGE_ENV) && SYNTH_IS_DRUM(track_sel)) {
+        app_say(active_page == PAGE_MOD ? "LFO" : "ENV", "S1-S4 ONLY");
+        return;
+    }
+    volatile int32_t *value = param_of(active_page, index);
+    const int32_t previous = *value;
+    char t[12];
+    if (value == &no_param)                  /* (0.52: FLT MOD's K3) */
+        return;
+    *value = active_page == PAGE_FX_ECHO && index == 1u ? clamp(previous + e, 0, GRAV_ECHO_TIMES - 1)
+           : active_page == PAGE_FILTER && index == 2u ? clamp(previous + e, 0, (int32_t)PRESET_FLT_TYPES - 1)   /*
+                                                                                                     * TYPE */
+                                                        : clamp_percent(previous + e);
+    if (*value != previous) {
+        set_dirty = 1;
+        if (active_page == PAGE_OSC || active_page == PAGE_SHAPE || active_page == PAGE_MOD ||
+            active_page == PAGE_ENV || active_page == PAGE_FILTER || active_page == PAGE_FLT_MOD)
+                                             /* (0.37: the LFO and the envelope the sound's too; 0.52: the filter) */
+            ui.preset_edited |= (uint8_t)(1u << track_sel);
+        if (active_page == PAGE_OSC && index == 2 && grav_controls_fm(*track_engine(track_sel)))
+            controls_auto(track_sel);
+    }
+    param_text(active_page, index, *value, t);
+    app_say(param_name(active_page, index), t);
+}
+
+/* ALGO: the engines a track left, their extra controls (and the preset they were), two a track, the latest
+ * first (algo_kept, above); ALGO back on one brings them back. An engine left as it comes (its controls AUTO, no
+ * preset) is not kept, so turning through engines on the way forgets nothing */
+
+static void algo_forget(uint32_t t, uint32_t engine)
+{
+    for (uint32_t i = 0; i < ALGO_KEPT; i++)
+        if (algo_kept[t][i].used && algo_kept[t][i].engine == engine) {
+            for (uint32_t j = i; j + 1u < ALGO_KEPT; j++)
+                algo_kept[t][j] = algo_kept[t][j + 1u];
+            algo_kept[t][ALGO_KEPT - 1u].used = 0;
+            return;
+        }
+}
+
+static void algo_keep(uint32_t t, uint32_t engine)
+{
+    const grav_controls_t *c = &set.controls[t];
+    int edited = (c->flags & GRAV_CUSTOM_FM) || preset_id[t] != PRESET_CUSTOM;
+    for (uint32_t i = 0; i < GRAV_CONTROL_BYTES && !edited; i++)
+        edited = c->value[i] != GRAV_AUTO;
+    algo_forget(t, engine);
+    if (!edited)
+        return;
+    for (uint32_t j = ALGO_KEPT - 1u; j > 0; j--)
+        algo_kept[t][j] = algo_kept[t][j - 1u];
+    algo_kept_t *k = &algo_kept[t][0];
+    k->used = 1;
+    k->engine = (uint8_t)engine;
+    k->flags = (uint8_t)(c->flags & GRAV_CUSTOM_FM);
+    k->preset = preset_id[t];
+    k->edited = (uint8_t)(ui.preset_edited >> t & 1u);
+    memcpy(k->value, c->value, GRAV_CONTROL_BYTES);
+}
+
+static int algo_back(uint32_t t, uint32_t engine)   /* 1: the engine's controls as it was left */
+{
+    for (uint32_t i = 0; i < ALGO_KEPT; i++) {
+        const algo_kept_t *k = &algo_kept[t][i];
+        if (!k->used || k->engine != engine)
+            continue;
+        const uint32_t f = plat_lock();
+        set.controls[t].flags = (uint8_t)((set.controls[t].flags & ~GRAV_CUSTOM_FM) | k->flags);
+        memcpy(set.controls[t].value, k->value, GRAV_CONTROL_BYTES);
+        plat_unlock(f);
+        preset_t p;
+        preset_capture(t, &p);
+        const int id = preset_match(&user_presets, &p);
+        const int edited = id == PRESET_CUSTOM && k->preset != PRESET_CUSTOM;   /* (a knob turned since: its *) */
+        preset_id[t] = (int8_t)(id != PRESET_CUSTOM ? id : k->preset);
+        if (edited || (id == PRESET_CUSTOM && k->edited))
+            ui.preset_edited |= (uint8_t)(1u << t);
+        else
+            ui.preset_edited &= (uint8_t)~(1u << t);
+        algo_forget(t, engine);
+        return 1;
+    }
+    return 0;
+}
+
+/* ALGO: the selected track's engine, in Plaits' order (a drum track: its six drums); its sound the engine's own (0.49:
+ * or as it was left, algo_back), its first page, its splash a moment. The presets' browser closes */
+static void algo_turn(int32_t e)
+{
+    pb_close();
+    uint8_t *engine = track_engine(track_sel);
+    algo_keep(track_sel, *engine);
+    *engine = (uint8_t)(SYNTH_IS_DRUM(track_sel) ? grav_drum_step(*engine, e) : grav_engine_step(*engine, e));
+    set_dirty = 1;
+    if (!algo_back(track_sel, *engine)) {
+        preset_id[track_sel] = PRESET_CUSTOM;
+        ui.preset_edited &= (uint8_t)~(1u << track_sel);
+        controls_auto(track_sel);
+    }
+    ui.sound_page[track_sel] = 0;
+    if (IS_SOUND_PAGE(active_page))
+        sound_activate(0);
+    ui.splash_until = plat_ms() + 1500u;
+    app_say("ALGO", grav_engine_name(*engine));
+}
+
+/* an encoder turned: K1..K3 by the page (a held step's first), K4 the pattern, PRESET, ALGO, SELECT */
+static void encoder_turn(uint32_t k, int32_t e)
+{
+    const int knob = k >= EN_K1 && k <= EN_K3;
+    const uint32_t index = k - EN_K1;
+    ui.turns[k] += e;
+    ui.turned_at[k] = plat_ms();
+    ui.redraw = 1;
+    if (knob && ui.lock_held)                /* a step held and a knob turned, locked or not: let go, not a
+                                              * tap */
+        ui.lock_touched |= ui.lock_held;
+    if (knob && ui.step_held >= 0 && active_page == PAGE_HOME)   /* (the grid's) */
+        step_turn(index, e);
+    else if (knob && ((ui.step_mode && ui.lock_held) || (ui.rec && seq.playing && ui.rec_down)) &&
+             lock_param(active_page, index) >= 0)   /* a lock: on the steps held, or, REC held recording live
+                                                     * (0.53; every knob until 0.52), the one playing */
+        lock_turn((uint32_t)lock_param(active_page, index), index, e);
+    else if (knob && ui.step_mode && ui.lock_held)
+        app_say("LOCK", "NOT ON THIS PAGE");
+    else if ((knob || k == EN_K4) && active_page == PAGE_DEBUG)
+        debug_turn(index, e);
+    else if (knob && (active_page == PAGE_HOME || active_page == PAGE_TEMPO))
+        seq_turn(index, e);
+    else if (k == EN_SELECT)
+        select_turn(e);
+    else if (knob && active_page == PAGE_MIXER)
+        mixer_turn(index, e);
+    else if (knob && active_page == PAGE_PAN)
+        pan_turn(index, e);
+    else if (knob && active_page == PAGE_MIX_FLT)
+        mix_flt_turn(index, e);
+    else if (knob && active_page == PAGE_SCREEN) {
+        if (index == 0u)                     /* (K3: SHOW, 0.44) */
+            theme_turn(e);
+        else if (index == 1u)
+            sky_turn(e);
+        else
+            show_turn(e);
+    } else if (knob && active_page == PAGE_GLO)
+        glo_turn(index, e);
+    else if (knob && active_page == PAGE_MIDI)
+        midi_turn(index, e);
+    else if (knob && active_page == PAGE_USB)
+        usb_turn(index, e);
+    else if (k == EN_K1 && active_page == PAGE_FX_TAPE)
+        quality_turn(e);
+    else if (knob && IS_ARP_PAGE(active_page))
+        arp_turn(index, e);
+    else if (k == EN_K3 && active_page == PAGE_MOD)
+        lfo_dest_turn(e);
+    else if (knob && (active_page == PAGE_SOUND || active_page == PAGE_OUTPUT))
+        sound_param_turn(index, e);
+    else if (knob)
+        page_knob_turn(index, e);
+    else if (k == EN_K4)                     /* the pattern: the next (or the one queued) and on */
+        pattern_pick((int32_t)(seq.next != SEQ_NO_PATTERN ? seq.next : seq.pattern) + e);
+    else if (k == EN_PRESET)
+        preset_turn(e);
+    else if (k == EN_ALGO)
+        algo_turn(e);
+}
+
+static void input(void)
+{
+    const uint32_t btn = plat_buttons();
+    touch_poll();                            /* the sensed keys' presses, velocities and pressure */
+    const uint32_t keys = touch_keys();
+    if ((btn & 1u << B_SAVE) && !(ui.btn & 1u << B_SAVE)) {   /* (SAVE latched before the keys: a white key in the
+                                                               * same frame is a slot) */
+        ui.preset_down = 1;
+        ui.preset_used = ui.preset_shown = ui.preset_saved = 0;
+        ui.preset_at = plat_ms();
+    }
+    int touched = (btn & ~ui.btn) != 0;      /* a button or a knob: the show ends (a key: it plays on) */
+    if (touched || (keys & ~ui.keys))
+        ui.idle_at = plat_ms();
+    keys_input(keys);
+    for (uint32_t k = 0; k < NB; k++)
+        if ((btn & 1u << k) && !(ui.btn & 1u << k))
+            button_press(k);
+    buttons_let_go(btn);
+    for (uint32_t k = 0; k < NE; k++) {
+        const int32_t e = plat_enc((int)k);
+        if (e) {
+            encoder_turn(k, e);
+            touched = 1;
+            ui.idle_at = plat_ms();
+        }
+    }
+    if (touched && ui.show)
+        show_end();
+    if (btn != ui.btn || (keys != ui.keys && (ui.step_mode || ui.rec || ui.home_down || ui.preset_down)))
+        ui.redraw = 1;                       /* (the keys are not drawn: a key redraws where it acts) */
+    ui.keys = keys;
+    ui.btn = btn;
+    rec_midi();                              /* (MIDI in's notes, recording live) */
+    lights(btn, keys);                       /* (0.53: step mode stays on another page, its keys the steps; until 0.52
+                                              * the white keys played again there, step mode SEQ's page alone) */
+}
+
+void app_input_only(void) { input(); }

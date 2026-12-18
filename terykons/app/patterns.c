@@ -1,0 +1,358 @@
+/* SPDX-License-Identifier: MPL-2.0
+ * Copyright (C) 2026 Charles Vestal */
+/* The patterns: the next one queued and picked, copied, pasted, cleared and undone, the chain, the bank's
+ * patterns in use, and patterns(): the next one in at the pattern's end.
+ * (A part of app.c, included there in its order: one unit with the parts before it.) */
+
+/* HOME held and a white key, K4, MIDI program change: the pattern to play next (stopped: at once, patterns()); the
+ * one playing again: the queue undone */
+static void pattern_queue(uint32_t n)        /* the next one (the one playing: none) */
+{
+    uint32_t f = plat_lock();
+    seq.next = n == seq.pattern ? SEQ_NO_PATTERN : (uint8_t)n;
+    seq.next_ready = 0;
+    plat_unlock(f);
+}
+
+static void pattern_pick(int32_t n)
+{
+    char t[8];
+    n = clamp(n, 0, (int32_t)BANK_PATTERNS - 1);
+    chain.n = 0;                             /* (0.41: one pattern picked by hand, the chain gone) */
+    pattern_queue((uint32_t)n);
+    ui.patterns_until = plat_ms() + 1500u;
+    ui.redraw = 1;
+    int_text(n + 1, t);
+    if (seq.playing)
+        app_say(seq.next != SEQ_NO_PATTERN ? "NEXT PATTERN" : "PATTERN", t);
+}
+
+/* HOME held: OCT- copies the pattern playing (into the bank's copy slot, BANK_CLIP: kept across a restart),
+ * OCT+ pastes the copy into it, REC clears it. A paste or a clear is heard at once, and saved as any edit */
+static void pattern_text(int32_t n, char *t)    /* "PATTERN 3" (n < 0: "PATTERN") */
+{
+    char k[8];
+    t[0] = 0;
+    text_cat(t, "PATTERN");
+    if (n >= 0) {
+        int_text(n + 1, k);
+        text_cat(t, " ");
+        text_cat(t, k);
+    }
+}
+
+static void pattern_copy(void)
+{
+    char t[16];
+    ui.copy_req = 1;
+    copy_from = (int8_t)seq.pattern;
+    pattern_text(seq.pattern, t);
+    app_say("COPY", t);
+    ui.redraw = 1;
+}
+
+static void pattern_replaced(void)           /* (the tracks' locks heard so far: none, the new steps bring theirs) */
+{
+    for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {
+        lock_seq[t].mask = 0;
+        snd_seq[t] = 0;
+    }
+    seq.edits++;
+    ui.step_held = -1;
+    ui.redraw = 1;
+}
+
+static void undo_keep(void)                  /* under the lock: the pattern as it is, for UNDO */
+{
+    memcpy(&undo_pat, &seq.pat, sizeof undo_pat);
+    undo_of = (int8_t)seq.pattern;
+    undo_done = 0;
+    undo_sound = 0;
+}
+
+static void rec_keep(void)                   /* under the lock: a take's first change, the pattern kept before it */
+{
+    if (!ui.rec_kept)
+        undo_keep();
+    ui.rec_kept = 1;
+}
+
+/* HOME + SEQ: the pattern and the one kept swapped (UNDO, again REDO), while the pattern kept plays */
+static void pattern_undo(void)
+{
+    char t[16];
+    if (undo_sound) {                        /* (a preset chosen last: the sound it replaced, swapped) */
+        track_sound_t now;
+        sound_keep(undo_snd.track, &now);
+        sound_put(&undo_snd);
+        undo_snd = now;
+        set_dirty = 1;
+        undo_done ^= 1u;
+        t[0] = 0;
+        text_cat(t, TRACK_NAME[now.track]);
+        text_cat(t, " SOUND");
+        app_say(undo_done ? "UNDO" : "REDO", t);
+        ui.redraw = 1;
+        return;
+    }
+    if (undo_of < 0 || undo_of != (int8_t)seq.pattern) {
+        undo_of = -1;
+        app_say("UNDO", "NOTHING");
+        return;
+    }
+    uint32_t f = plat_lock();
+    uint32_t *a = (uint32_t *)(void *)&seq.pat, *b = (uint32_t *)(void *)&undo_pat;
+    for (uint32_t i = 0; i < sizeof undo_pat / 4u; i++) {
+        const uint32_t x = a[i];
+        a[i] = b[i];
+        b[i] = x;
+    }
+    pattern_replaced();
+    plat_unlock(f);
+    undo_done ^= 1u;
+    pattern_text(seq.pattern, t);
+    app_say(undo_done ? "UNDO" : "REDO", t);
+}
+
+/* HOME + OCT+: the copy into the pattern playing (0.49: asked first, ask; HOME + SEQ undoes it) */
+static void pattern_paste(int ask)
+{
+    char t[24], k[4];
+    if (ui.copy_req || ui.bank_copy) {       /* (the copy still on its way into the flash: a moment) */
+        app_say("PASTE", "WAIT");
+        return;
+    }
+    const seq_pattern_t *src = bank_pattern(&bank, BANK_CLIP);
+    if (!src) {
+        app_say("PASTE", "NOTHING COPIED");
+        return;
+    }
+    if (ask) {
+        t[0] = 0;
+        text_cat(t, "PASTE INTO ");
+        int_text(seq.pattern + 1, k);
+        text_cat(t, k);
+        text_cat(t, "?");
+        ui.confirm = B_OCTUP;
+        ui.redraw = 1;
+        app_say(t, "OCT+ AGAIN");
+        return;
+    }
+    uint32_t f = plat_lock();
+    undo_keep();
+    seq_replace(&seq, src);
+    pattern_replaced();
+    plat_unlock(f);
+    pattern_text(clip_from, t);
+    app_say("PASTE", t);
+}
+
+/* HOME + REC: the pattern playing emptied (0.49: asked first, ask; HOME + SEQ undoes it) */
+static void pattern_clear(int ask)
+{
+    char t[24];
+    if (ask) {
+        t[0] = 0;
+        text_cat(t, "CLEAR ");
+        {
+            char p[16];
+            pattern_text(seq.pattern, p);
+            text_cat(t, p);
+        }
+        text_cat(t, "?");
+        ui.confirm = B_REC;
+        ui.redraw = 1;
+        app_say(t, "REC AGAIN");
+        return;
+    }
+    uint32_t f = plat_lock();
+    undo_keep();
+    seq_replace(&seq, 0);
+    pattern_replaced();
+    plat_unlock(f);
+    pattern_text(seq.pattern, t);
+    app_say("CLEAR", t);
+}
+
+/* HOME let go after two or more white keys: the chain, from the first (picked as the keys went: stopped, in
+ * at once; playing, queued) */
+static void chain_start(void)
+{
+    char t[3 * CHAIN_MAX + 1], k[4];
+    memcpy(chain.at, chain.build, chain.bn);
+    chain.n = chain.bn;
+    chain.playing = seq.playing;
+    uint32_t f = plat_lock();
+    chain.turns = seq.turns;
+    chain.pos = !seq.playing || (seq.pattern == chain.at[0] && seq.next == SEQ_NO_PATTERN) ? 0 : -1;
+    plat_unlock(f);
+    t[0] = 0;
+    for (uint32_t i = 0; i < chain.n; i++) {
+        int_text(chain.at[i] + 1, k);
+        if (i)
+            text_cat(t, " ");
+        text_cat(t, k);
+    }
+    app_say("CHAIN", t);
+    ui.redraw = 1;
+}
+
+/* each frame: at each pattern's end the chain's next one has come in; the one after it queued while playing;
+ * stopped, the chain over (0.41.1; before, back to its first): the pattern it was on stays, nothing queued */
+static void chain_update(void)
+{
+    uint32_t f = plat_lock();
+    const uint32_t turns = seq.turns, next = seq.next, playing = seq.playing;
+    plat_unlock(f);
+    if (!chain.n) {
+        chain.turns = turns;
+        chain.playing = (uint8_t)playing;
+        return;
+    }
+    if (chain.playing && !playing) {         /* stopped: the chain over */
+        chain.n = 0;
+        chain.playing = 0;
+        pattern_queue(seq.pattern);          /* (its next one no longer queued) */
+        app_say("CHAIN", "OFF");
+        ui.redraw = 1;
+        return;
+    }
+    chain.playing = (uint8_t)playing;
+    if (turns != chain.turns) {              /* an end: the next one in (unless it could not come in yet) */
+        if (next == SEQ_NO_PATTERN)
+            chain.pos = (int8_t)((chain.pos + (int32_t)(turns - chain.turns)) % (int32_t)chain.n);
+        chain.turns = turns;
+        ui.redraw = 1;
+    }
+    if (playing && chain.pos >= 0) {
+        const uint32_t want = chain.at[((uint32_t)chain.pos + 1u) % chain.n];
+        if (want != next && !(want == seq.pattern && next == SEQ_NO_PATTERN))
+            pattern_queue(want);
+    }
+}
+
+static uint32_t patterns_used(void)          /* a bit for each pattern with a step on (the one playing: as it is) */
+{
+    if (used_seq != bank.seq) {              /* (the flash's, again after each save) */
+        used_seq = bank.seq;
+        used_mask = 0;
+        for (uint32_t n = 0; n < BANK_PATTERNS; n++) {
+            const seq_pattern_t *p = bank_pattern(&bank, n);
+            if (p && seq_has_steps(p))
+                used_mask |= 1u << n;
+        }
+    }
+    return (used_mask & ~(1u << seq.pattern)) | (seq_has_steps(&seq.pat) ? 1u << seq.pattern : 0u);
+}
+
+/* the patterns, each frame: the one playing saved when it is left (or on SAVE), a few pages a frame (the sound goes
+ * on); the next one readied for the audio interrupt (stopped: in at once); the stale copies erased once nothing has
+ * sounded for 3 s (an erase stops the sound for a moment) */
+static void patterns(void)
+{
+    const uint32_t now = plat_ms();
+    const int dirty = seq.edits != seq.saved;
+    char t[8];
+    chain_update();
+    if (midi_program) {                      /* a program change in: 1..16 the patterns */
+        const uint32_t program = midi_program - 1u;
+        midi_program = 0;
+        if (program < BANK_PATTERNS)
+            pattern_pick((int32_t)program);
+    }
+    if (bank_busy(&bank)) {
+        const int r = bank_step(&bank, &seq.pat, 8u);   /* (each page a moment with interrupts off) */
+        if (r > 0 && ui.bank_copy) {         /* the copy: ready to paste */
+            ui.bank_copy = 0;
+            clip_from = copy_from;
+            ui.redraw = 1;
+        } else if (r > 0) {
+            seq.saved = ui.save_gen;
+            ui.redraw = 1;
+        } else if (r < 0 && ui.bank_copy) {
+            ui.bank_copy = 0;
+            app_say("COPY", "FAILED");
+        } else if (r < 0) {
+            ui.save_req = 0;
+            app_say("SAVE", "FAILED");
+        }
+    } else if (ui.copy_req) {                /* HOME + OCT-: the pattern as it is, into the copy's slot */
+        if (bank_begin(&bank, BANK_CLIP) == 0) {
+            ui.copy_req = 0;
+            ui.bank_copy = 1;
+            ui.full_said = 0;
+        } else if (!seq.playing) {
+            bank_tidy(&bank);                /* stopped: room made now */
+        } else if (!ui.full_said) {
+            ui.full_said = 1;
+            app_say("COPY", "STOP TO COPY");
+        }
+    } else if (dirty && (ui.save_req || seq.next != SEQ_NO_PATTERN)) {
+        if (bank_begin(&bank, seq.pattern) == 0) {
+            ui.save_gen = seq.edits;
+            ui.full_said = 0;
+        } else if (!seq.playing) {
+            bank_tidy(&bank);                /* stopped: room made now */
+        } else if (!ui.full_said) {
+            ui.full_said = 1;
+            app_say("PATTERN", "STOP TO SAVE");
+        }
+    } else if (!dirty) {
+        if (ui.save_req) {
+            ui.save_req = 0;
+            app_say("SAVED", "");
+        }
+        if (seq.next != SEQ_NO_PATTERN && !seq.playing && !(chain.n && chain.playing)) {   /* stopped: the next one in
+                                                       * now (a chain's: not before it has seen the stop, 0.41.1) */
+            uint32_t f = plat_lock();
+            seq_load(&seq, bank_pattern(&bank, seq.next));
+            seq.pattern = seq.next;
+            seq.next = SEQ_NO_PATTERN;
+            seq.next_ready = 0;
+            plat_unlock(f);
+        } else if (seq.next != SEQ_NO_PATTERN && !seq.next_ready) {   /* playing: in at the pattern's end */
+            seq.next_src = bank_pattern(&bank, seq.next);
+            seq.next_ready = 1;
+        }
+    }
+    if (seq.pattern + 1u != ui.shown_pattern) {   /* switched: said, shown */
+        if (ui.shown_pattern) {
+            int_text(seq.pattern + 1, t);
+            app_say("PATTERN", t);
+        }
+        ui.shown_pattern = (uint8_t)(seq.pattern + 1u);
+        ui.step_held = -1;
+        ui.redraw = 1;
+    }
+    if (seq.next != SEQ_NO_PATTERN && now - ui.blink_at >= 250u) {   /* the next one blinks */
+        ui.blink_at = now;
+        ui.redraw = 1;
+    }
+    if (ui.patterns_until && now >= ui.patterns_until) {
+        ui.patterns_until = 0;
+        ui.redraw = 1;
+    }
+    if (ui.home_down && !ui.home_shown && now - ui.home_at >= 300u) {
+        ui.home_shown = 1;
+        ui.redraw = 1;
+    }
+    {                                        /* SEQ or EDIT held a while, nothing done with it: its hint (not
+                                              * recording live: SEQ erases) */
+        const uint8_t h = ui.home_down || ui.preset_down ? 0u :
+                          ui.seq_down && !ui.seq_used && !(ui.rec && seq.playing) && now - ui.seq_at >= HINT_MS ?
+                          HINT_SEQ : ui.edit_down && !ui.edit_used && now - ui.edit_at >= HINT_MS ? HINT_EDIT : 0u;
+        if (h != ui.hint) {
+            ui.hint = h;
+            ui.redraw = 1;
+            if (h)
+                hint_say();
+        }
+    }
+    if (seq.playing || ui.keys || !synth_quiet(&synth))
+        ui.quiet_at = now;
+    else if (!bank_busy(&bank) && bank_count(&bank, BANK_STALE) && now - ui.quiet_at >= 3000u &&
+             now - ui.tidy_at >= 250u) {
+        ui.tidy_at = now;
+        bank_tidy(&bank);
+    }
+}

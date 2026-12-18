@@ -1,0 +1,138 @@
+/* SPDX-License-Identifier: MPL-2.0
+ * Copyright (C) 2026 Charles Vestal */
+/* The UI's state (ui: the keys and knobs as last read, the messages, what is to be redrawn, recording, step mode,
+ * the hints) and the functions the parts below use before they are defined.
+ * (A part of app.c, included there in its order: one unit with the parts before it.) */
+
+/* --------------------------------------------------------------------- UI --- */
+#define C_RED RGB(240, 55, 45)               /* REC, MUTE, OFF, a fault: the one red, whatever the theme */
+#define LIVE_MIDI 8u                         /* MIDI in's notes held at once while recording live */
+#define LIVE_SLOTS (NKEYS + LIVE_MIDI)
+static struct {
+    char msg[2][24];                     /* a short message over the header */
+    uint32_t msg_until;
+    uint32_t keys, btn;                  /* held at the last input */
+    uint8_t vel[NKEYS], prs[NKEYS];      /* each key's last velocity, and its pressure while held */
+    uint8_t note[NKEYS];                 /* the note each held key plays: the octave it was pressed in, so OCTAVE
+                                          * while it is held changes the next notes, never this one's note-off */
+    int32_t last_key;                    /* the key pressed last: its numbers in the header */
+    int32_t turns[NE];                   /* detents since boot, per encoder */
+    uint32_t turned_at[NE];              /* when each was last turned: it shows lit for a moment */
+    uint32_t cpu, xruns, cpu_at;         /* the render's load (% of its time) and late renders, as last shown */
+    uint8_t redraw;
+    uint8_t redraw_band;                 /* the bottom band alone: the load, the volume, MIDI in, a message
+                                          * over (until 0.54 the whole screen) */
+    uint32_t debug_at, debug_xruns_base;
+    /* the sequencer's (seq) */
+    uint8_t step_mode;                   /* SEQ: the white keys are the steps of view_page (on SEQ's page alone):
+                                          * 1 every track, 2 (SEQ again, 0.31) the selected track alone */
+    uint8_t roll_lo;                     /* the piano roll's lowest note (0xFF: found again) */
+    uint32_t sweep_at;                   /* SAVE tapped, when: the white keys light first to last */
+    uint8_t seq_from, seq_from_home;     /* the page SEQ was pressed on (and HOME's): SEQ again goes back to it */
+    uint8_t view_page;                   /* the page of 16 steps shown and edited */
+    int8_t step_held;                    /* the step a white key holds (K1..K3 edit it); -1: none */
+    uint8_t step_was_on, step_edited;    /* (a step on, let go untouched, goes off) */
+    uint8_t seq_down, seq_used;          /* SEQ held; and a white key pressed meanwhile (the length: no mode change) */
+    uint8_t erasing;                     /* SEQ held while recording live: erasing */
+    uint8_t hint;                        /* SEQ or EDIT held a while, nothing done: what it does, over the page
+                                          * (HINT_SEQ, HINT_EDIT; 0 none) */
+    uint32_t seq_at;                     /* SEQ pressed, when */
+    uint8_t shown_count;                 /* the count-in's beat the screen shows (0: none) */
+    uint8_t rec, rec_pos;                /* REC (stopped): the next chord goes to rec_pos */
+    uint32_t key_step;                   /* the keys pressed as steps (let go as steps) */
+    uint8_t chord_open, chord_n, chord_vel, chord[SEQ_NOTES];   /* the notes held together, as they came */
+    uint8_t rec_live;                    /* REC while playing: the keys' notes written as they play */
+    uint8_t live_track, live_step, live_ahead, live_pattern;   /* the last note recorded live (a chord: the next */
+    uint32_t rec_at;                     /* within LIVE_CHORD_MS to the same step) and when */
+    uint8_t live_held[LIVE_SLOTS];       /* the notes recorded live still held, a slot each (a key's: its number;
+                                          * MIDI in's: NKEYS on): */
+    uint8_t live_slot_step[LIVE_SLOTS], live_slot_track[LIVE_SLOTS], live_slot_note[LIVE_SLOTS];   /* its step, */
+    uint32_t live_slot_at[LIVE_SLOTS];   /* track, note, and when (its length when let go) */
+    uint8_t last_n, last_vel, last_chord[SEQ_NOTES];             /* the last chord: a new step's */
+    uint32_t beat_count, beat_at;        /* PLAY's green: the last beat, and the bar's first */
+    uint8_t beat_bar;
+    int32_t shown_step;                  /* the step the screen shows playing, and whether */
+    uint8_t shown_playing, redraw_grid;
+    uint32_t shown_bpm;                  /* the tempo the header shows (seq_bpm), and whether a clock in's */
+    uint8_t shown_ext;
+    char bpm_text[8];
+    uint8_t key_track[NKEYS];            /* the track each held key plays (its note-off goes there) */
+    uint8_t key_ch[NKEYS];               /* and the MIDI channel its note-on went out on (its note-off there) */
+    uint32_t tracks_until;               /* SELECT turned: the tracks' list shown until then */
+    uint32_t shown_hits[SEQ_TRACKS], hit_at[SEQ_TRACKS];   /* each track's last note begun: its light flashes */
+    int32_t lane_step;                   /* SEQ: the selected track's step playing, and when it began (its flash) */
+    uint32_t step_at, grid_at;           /* (and the steps' strip's last frame, the whole page's or its own) */
+    uint32_t grid_frames, grid_alone_at; /* the strip's frames drawn alone, the last one's time (the tests) */
+    uint32_t band_frames, drawn_at;      /* the bottom band's drawn alone; the whole screen's last (the tests) */
+    uint32_t vol_at;                     /* the volume last moved (SEQ's band shows it a moment) */
+    /* the patterns */
+    uint8_t home_down, home_used, home_shown;   /* HOME held; a pattern picked meanwhile (no page change); the grid shown */
+    uint32_t home_at;                    /* when HOME went down */
+    uint32_t key_pat;                    /* the keys pressed as patterns (let go as such) */
+    uint32_t key_midi;                   /* the keys whose notes went out over MIDI (not to an arp: its notes go) */
+    uint8_t logo;                        /* the logo at power-on still shown (until LOGO_MS, or a touch) */
+    uint8_t show, show_clear;            /* the show on; it ended (the screen cleared, the page drawn again) */
+    uint32_t idle_at;                    /* the last button pressed, knob turned or key played */
+    uint32_t arp_sig, arp_at;            /* the ARP page: what its ladder showed, when it last changed; */
+    uint8_t arp_band;                    /* its band's (held, HOLD) */
+    uint8_t edit_down, edit_used;        /* EDIT held; a step's locks cleared or SELECT turned meanwhile (no page) */
+    uint32_t edit_at;                    /* when EDIT went down (0.53: held long, a word on where LOCK went) */
+    uint16_t lock_held;                  /* the view page's steps held in step mode, a bit each (0.35..0.52: LOCK
+                                          * mode's; the knobs lock them on every page but SEQ's grid) */
+    uint16_t lock_touched;               /* and those a knob or PRESET changed since (let go: not a tap) */
+    uint32_t held_at[SEQ_PAGE];          /* when each went down (held longer than a tap, let go: looked at) */
+    uint8_t rec_down, rec_used, rec_stop;   /* REC held; a knob locked meanwhile (recording live, the step
+                                             * playing); pressed recording live: let go untouched, it stops */
+    uint32_t key_lock;                   /* the keys pressed with EDIT held, a step's locks cleared (let go as such) */
+    uint32_t key_mix;                    /* the keys pressed on the mixer (mutes, tracks: let go as such) */
+    uint32_t key_tap;                    /* the keys tapped on TEMPO (let go as such) */
+    uint32_t tap_at[TAP_TAPS];           /* the last taps, oldest first (ms) */
+    uint8_t tap_n;                       /* how many of them count */
+    uint8_t mixer_from;                  /* the page SEL opened the mixer on (SEL again: back to it; 0.48..0.52 and
+                                          * step mode as it was there: it stays on now) */
+    uint8_t sel_down;                    /* SEL held (let go: the mixer) */
+    uint32_t lit_btn, mid_btn;           /* the buttons lit, half lit, as lights() left them (the tests') */
+    uint8_t page_down, page_moved;       /* GLO, FX or ARP held (its button + 1; 0 none); its page opened as it
+                                          * went down or SELECT turned meanwhile (let go: no next page) */
+    uint16_t meter[SYNTH_TRACKS];        /* the mixer's meters, 0..256, falling back */
+    float level[SYNTH_TRACKS];           /* each track's level, followed: HOME's terricons (0.28; rings before) */
+    uint8_t level_heard;                 /* the tracks that sounded since a test last asked (a bit each) */
+    uint32_t level_at;                   /* (its last update) */
+    uint8_t preset_edited;               /* the tracks whose sound was changed after its preset (a * by it) */
+    uint8_t solo;                        /* the tracks soloed, a bit each (black keys 1..8 on the mixer; not
+                                          * saved): some, and only they sound, whatever their mutes */
+    uint32_t patterns_until;             /* K4 turned: the patterns' grid shown until then */
+    uint8_t save_req;                    /* SAVE: the pattern too, then SAVED */
+    uint8_t full_said;                   /* (no free slot while playing: said once) */
+    uint8_t copy_req, bank_copy;         /* HOME + OCT-: the pattern to copy (into BANK_CLIP); its copy being
+                                          * written */
+    uint8_t confirm;                     /* HOME held: the button pressed once, asking (B_REC: CLEAR, B_OCTUP:
+                                          * PASTE); again, it acts. 0: none */
+    uint8_t shown_pattern;               /* the pattern announced, + 1 (0: none yet) */
+    uint32_t save_gen;                   /* the edits the save under way holds */
+    uint32_t quiet_at, tidy_at, blink_at;   /* the last sound (stale copies erased 3 s after), an erase, a blink */
+    /* the icons */
+    int32_t live_x, live_y, live_w, live_h; /* the live area on the page (0 wide: none): its icon redrawn alone */
+    uint32_t live_at, live_frames;       /* its last frame; frames drawn (the tests) */
+    uint32_t splash_until;               /* ALGO turned: the engine's splash shown until then */
+    uint8_t preset_down, preset_used, preset_shown, preset_page;
+    uint8_t rec_kept;                    /* a take's first note (or lock, or erase): the pattern kept for UNDO before it
+                                          * (once a take: HOME + SEQ undoes the whole take) */
+    uint8_t preset_saved;                /* SAVE held: a slot saved (let go without one, after the slots' page or a
+                                          * name: PRESET NOT SAVED) */
+    uint8_t place;                       /* SAVE held, SELECT: the name a sound saved takes (places.h, A to Z) */
+    uint32_t preset_at, key_preset;      /* SAVE modifier, its grid, and keys that must never play/record notes */
+    uint8_t sound_page[SYNTH_TRACKS];
+    int32_t dial_q8[3];
+    uint32_t dial_id, dial_at, dial_frames;
+    uint8_t dial_hot, dial_dirty, dial_next;
+    uint32_t icon_strikes[SYNTH_TRACKS], icon_hit_at[SYNTH_TRACKS];   /* each track's notes begun: its icon's strike */
+} ui;
+
+static void text_cat(char *d, const char *s);
+static uint32_t sound_pages(void);
+static uint32_t pages_shown(void);
+static void sound_page_fit(uint32_t t);
+#define FLT_PAGES 2u                         /* a synth track's FILTER and FLT MOD */
+static void draw_track_line(int32_t y);
+static void int_text(int32_t v, char *b);

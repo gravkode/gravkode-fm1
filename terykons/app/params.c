@@ -1,0 +1,447 @@
+/* SPDX-License-Identifier: MPL-2.0
+ * Copyright (C) 2026 Charles Vestal */
+/* The sound's pages: which a track has, their tabs and names, each knob's value, name and text, a knob turned
+ * (a lock while a step is held), ARP's and TAPE's QUALITY, whether the effect is wanted.
+ * (A part of app.c, included there in its order: one unit with the parts before it.) */
+
+/* the selected track's sound pages: OSC (a drum's DRUM), the engine's own (a drum's SHAPE), a synth's FILTER
+ * and FLT MOD (FLT_PAGES), OUTPUT */
+static uint32_t sound_pages(void)
+{
+    return SYNTH_IS_DRUM(track_sel) ? 3u : 2u + FLT_PAGES + grav_control_pages(*track_engine(track_sel));
+}
+
+static uint32_t pages_shown(void)            /* the sound shown's pages, its tabs (a step's held: its) */
+{
+    return SYNTH_IS_DRUM(track_sel) ? 3u : 2u + FLT_PAGES + grav_control_pages(engine_shown());
+}
+
+static uint32_t sound_page_kind(uint32_t p, uint32_t n)   /* sound page p of n: its PAGE_* */
+{
+    return p == 0 ? PAGE_OSC : p + 1u >= n ? PAGE_OUTPUT : SYNTH_IS_DRUM(track_sel) ? PAGE_SHAPE :
+           p + 3u == n ? PAGE_FILTER : p + 2u == n ? PAGE_FLT_MOD : PAGE_SOUND;
+}
+
+static void sound_activate(uint32_t page)
+{
+    ui.sound_page[track_sel] = (uint8_t)(page % sound_pages());
+    active_page = home_page = (uint8_t)sound_page_kind(ui.sound_page[track_sel], sound_pages());
+    ui.redraw = 1;
+}
+
+/* the track's sound page again where it was (its kind) once its engine changed: OSC, FILTER, FLT MOD and
+ * OUTPUT by their places, an engine's own page by its number if the engine has it (else OSC) */
+static void sound_page_fit(uint32_t t)
+{
+    if (t != track_sel || !IS_SOUND_PAGE(active_page)) {
+        if (ui.sound_page[t] >= (SYNTH_IS_DRUM(t) ? 3u : 2u + FLT_PAGES + grav_control_pages(*track_engine(t))))
+            ui.sound_page[t] = 0;
+        return;
+    }
+    const uint32_t n = sound_pages(), p = ui.sound_page[t];
+    const uint32_t q = active_page == PAGE_OSC ? 0u : active_page == PAGE_OUTPUT ? n - 1u :
+                       active_page == PAGE_FILTER ? n - 3u : active_page == PAGE_FLT_MOD ? n - 2u :
+                       sound_page_kind(p, n) == active_page ? p : 0u;
+    sound_activate(q);
+}
+
+/* a page's knob: K1..K3 (index 0..2) on OSC, MOD, ENV, the FX pages and a drum's SHAPE (not GLO's, nor MIX's
+ * QUALITY). A drum track's OSC is its DRUM page: TUNE, DECAY (MORPH), TONE (TIMBRE) */
+static volatile int32_t *param_of(uint32_t page, uint32_t index)
+{
+    const uint32_t d = (track_sel - SYNTH_S_TRACKS) % SYNTH_D_TRACKS;
+    if (page == PAGE_OSC && SYNTH_IS_DRUM(track_sel))
+        return index == 0u ? &drum_tune[d] : &osc_params[track_sel][2u - index];
+    if (page == PAGE_OSC)
+        return &osc_params[track_sel][index];
+    if (page == PAGE_SHAPE)
+        return &drum_shape[d][index % 3u];
+    if (page == PAGE_MOD)                    /* the selected track's (a drum's: none) */
+        return SYNTH_IS_DRUM(track_sel) ? &no_param : &trk_mod[track_sel][index % 3u];
+    if (page == PAGE_ENV)
+        return SYNTH_IS_DRUM(track_sel) ? &no_param : &trk_env[track_sel][index % 3u];
+    if (page == PAGE_FILTER || page == PAGE_FLT_MOD)   /* a synth track's filter */
+        return SYNTH_IS_DRUM(track_sel) || (page == PAGE_FLT_MOD && index >= 2u) ? &no_param :
+               &trk_flt[track_sel][(page == PAGE_FILTER ? 0u : 3u) + index % 3u];
+    static const uint8_t FX_SLOT[3][3] = {{FX_HALL, FX_HALL_TIME, FX_TONE}, {FX_N, FX_DIFFUSE, FX_MOD},
+                                          {FX_ECHO, FX_ECHO_TIME, FX_FEEDBACK}};
+    const uint32_t slot = FX_SLOT[(page - PAGE_FX_HALL) % 3u][index % 3u];
+    return slot < FX_N ? &fx_params[slot] : &fx_quality;   /* (TAPE's K1: QUALITY) */
+}
+
+static int32_t param_value(uint32_t page, uint32_t index)
+{
+    if (page == PAGE_FX_TAPE && index == 0) return fx_quality;
+    if (page == PAGE_SOUND) {
+        grav_control_info_t info;
+        if (!grav_control_info(engine_shown(), sound_page_shown() - 1u, index, &info)) return -1;
+        if (grav_controls_fm(engine_shown()) && !(controls_shown()->flags & GRAV_CUSTOM_FM)) {
+            grav_controls_t c = *controls_shown();
+            grav_fm_patch(engine_shown(), osc_shown(2), c.value);
+            return grav_control_read(&c, &info);
+        }
+        return grav_control_read(controls_shown(), &info);
+    }
+    if (page == PAGE_OUTPUT) {
+        const grav_controls_t *c = controls_shown();
+        if (SYNTH_IS_DRUM(track_sel)) return index == 0 ? c->level : index == 1 ? c->accent : !!(c->flags & GRAV_DRUM_HOLD);
+        return index == 0 ? c->tune : index == 1 ? c->level : c->aux;
+    }
+    if (!IS_SOUND_PAGE(page) && page != PAGE_MOD && page != PAGE_ENV && !IS_FX_PAGE(page)) return -1;
+    if (page == PAGE_FLT_MOD && index >= 2u) return -1;   /* (0.52: its K3 none) */
+    const step_sound_t *o = sound_shown();   /* a step's held: its sound's */
+    if (o && (page == PAGE_FILTER || page == PAGE_FLT_MOD))
+        return o->flt[(page == PAGE_FILTER ? 0u : 3u) + index % 3u];
+    if (o && page == PAGE_OSC)
+        return SYNTH_IS_DRUM(track_sel) ? (index == 0u ? o->tune : o->osc[2u - index % 3u]) : o->osc[index % 3u];
+    if (o && page == PAGE_SHAPE)
+        return o->shape[index % 3u];
+    if (o && o->mod_set == PRESET_MOD && !SYNTH_IS_DRUM(track_sel) && (page == PAGE_MOD || page == PAGE_ENV))
+        return page == PAGE_MOD ? o->lfo[index % 3u] : o->env[index % 3u];
+    return *param_of(page, index);
+}
+
+/* drawn from the middle: DENSITY (no grains there: clocked left, random right), PITCH and a drum's TUNE (0 there) */
+static int param_centred(uint32_t page, uint32_t index)
+{
+    if (page == PAGE_SOUND) {
+        grav_control_info_t i;
+        return grav_control_info(engine_shown(), sound_page_shown() - 1u, index, &i) &&
+               (i.kind == GC_SIGNED || i.kind == GC_FM_SIGNED);
+    }
+    return (page == PAGE_OUTPUT && index == 0u && !SYNTH_IS_DRUM(track_sel)) ||
+           (page == PAGE_OSC && index == 0u && SYNTH_IS_DRUM(track_sel)) ||
+           (page == PAGE_FLT_MOD && index == 0u);   /* (0.52: ENV AMT, either way) */
+}
+
+/* a knob's name: a drum track's DRUM and SHAPE pages by its drum (dsp/grav_drums.h) */
+static const char *param_name(uint32_t page, uint32_t index)
+{
+    if (page == PAGE_SOUND) {
+        grav_control_info_t info;
+        return grav_control_info(engine_shown(), sound_page_shown() - 1u, index, &info) ? info.name : "--";
+    }
+    if (page == PAGE_OUTPUT) {
+        static const char *const out[2][3] = {{"TUNE","LEVEL","AUX MIX"},{"LEVEL","ACCENT","HOLD"}};
+        return out[SYNTH_IS_DRUM(track_sel)][index];
+    }
+    static const char *const DRUM[3] = {"TUNE", "DECAY", "TONE"};
+    static const char *const SHAPE[3][3] = {{"PUNCH", "SWEEP", "DRIVE"}, {"SNAPPY", "DRIVE", "LEVEL"},
+                                            {"NOISE", "DRIVE", "LEVEL"}};
+    if (page == PAGE_OSC && SYNTH_IS_DRUM(track_sel))
+        return DRUM[index % 3u];
+    if (page == PAGE_SHAPE) {
+        const int kind = grav_drum_kind(engine_shown());
+        return SHAPE[kind > 0 ? kind : 0][index % 3u];
+    }
+    if (page == PAGE_OSC)                    /* by what each does on the engine: WAVESHAPE's FOLD, ASYMMETRY,
+                                              * CURVE; FM 2-OP's INDEX, FEEDBACK, RATIO */
+        return grav_engine_knob(engine_shown(), index);
+    return PARAM_NAME[page][index % 3u];
+}
+
+/* the selected track's sound page i by its name, as its tab has it: OSC (a drum's DRUM), the engine's own pages
+ * (a 6-op FM's operators' OP 1 ...; a drum's SHAPE), OUTPUT */
+static void sound_tab_name(uint32_t i, char *title)
+{
+    const uint32_t n = pages_shown(), e = engine_shown();
+    title[0] = 0;
+    if (i >= n)                              /* (0.51: a step's sound without the page) */
+        text_cat(title, "--");
+    else if (i == 0u)
+        text_cat(title, SYNTH_IS_DRUM(track_sel) ? "DRUM" : "OSC");
+    else if (i + 1u >= n)
+        text_cat(title, "OUTPUT");
+    else if (SYNTH_IS_DRUM(track_sel))
+        text_cat(title, "SHAPE");
+    else if (i + 3u >= n)
+        text_cat(title, i + 3u == n ? "FILTER" : "FLT MOD");
+    else {
+        if (grav_controls_fm(e) && i >= 8u) {
+            char op[8];
+            text_cat(title, "OP "); int_text((i - 8u) / 8u + 1u, op);
+            text_cat(title, op); text_cat(title, " ");
+        }
+        text_cat(title, grav_control_page(e, i - 1u));
+    }
+}
+
+/* the tabs: the pages of a page's button, in its order (EDIT's: sound_pages); *at the page's place there */
+static const uint8_t TABS_GLO[] = {PAGE_GLO, PAGE_MIDI, PAGE_USB, PAGE_SCREEN, PAGE_DEBUG};
+static const uint8_t TABS_FX[] = {PAGE_FX_HALL, PAGE_FX_TAPE, PAGE_FX_ECHO};
+static const uint8_t TABS_ARP[] = {PAGE_ARP, PAGE_ARP_2};
+static const uint8_t TABS_SEL[] = {PAGE_MIXER, PAGE_PAN, PAGE_MIX_FLT};
+static const uint8_t TABS_HOME[] = {PAGE_HOME, PAGE_TEMPO};
+static const uint8_t TABS_MOD[] = {PAGE_MOD};
+static const uint8_t TABS_ENV[] = {PAGE_ENV};
+
+static const uint8_t *tab_list(uint32_t page, uint32_t *n)   /* 0: EDIT's (sound_pages) */
+{
+#define TABS(a) (*n = sizeof a / sizeof a[0], a)
+    for (uint32_t i = 0; i < sizeof TABS_GLO; i++)
+        if (TABS_GLO[i] == page) return TABS(TABS_GLO);
+    if (IS_FX_PAGE(page)) return TABS(TABS_FX);
+    if (IS_ARP_PAGE(page)) return TABS(TABS_ARP);
+    if (IS_MIXER_PAGE(page)) return TABS(TABS_SEL);
+    if (page == PAGE_HOME || page == PAGE_TEMPO) return TABS(TABS_HOME);
+    if (page == PAGE_MOD) return TABS(TABS_MOD);
+    if (page == PAGE_ENV) return TABS(TABS_ENV);
+#undef TABS
+    *n = pages_shown();
+    return 0;
+}
+
+static uint32_t tab_count(uint32_t page, uint32_t *at)   /* how many tabs; *at the page's */
+{
+    uint32_t n;
+    const uint8_t *l = tab_list(page, &n);
+    *at = 0;
+    if (!l)
+        *at = sound_page_shown();            /* (0.51: past the last, a step's sound without it: none lit) */
+    else
+        for (uint32_t i = 0; i < n; i++)
+            if (l[i] == page) *at = i;
+    return n;
+}
+
+static void tab_name(uint32_t page, uint32_t i, char *t)   /* the page's group's tab i, by its name */
+{
+    uint32_t n;
+    const uint8_t *l = tab_list(page, &n);
+    if (!l)
+        sound_tab_name(i, t);
+    else {
+        t[0] = 0;
+        text_cat(t, PAGE_NAME[l[i]]);
+    }
+}
+
+static const char *page_name(uint32_t page)   /* a drum track's OSC: DRUM */
+{
+    if (page == PAGE_SOUND) {
+        static char title[24];
+        sound_tab_name(sound_page_shown(), title);
+        return title;
+    }
+    if (page == PAGE_HOME && ui.step_mode)   /* HOME's page in step mode: SEQ */
+        return "SEQ";
+    return page == PAGE_OSC && SYNTH_IS_DRUM(track_sel) ? "DRUM" : PAGE_NAME[page];
+}
+
+/* another page: its tabs show it; a screen reader hears it and its place, "PAGE MIDI, 2 OF 5" (the bottom
+ * band said PAGE MIDI until 0.49) */
+static void page_said(void)
+{
+    char t[48], n[8];
+    uint32_t at;
+    const uint32_t c = tab_count(active_page, &at);
+    ui.redraw = 1;
+    if (!ann_on())
+        return;
+    t[0] = 0;
+    text_cat(t, "PAGE ");
+    text_cat(t, page_name(active_page));
+    if (c > 1u) {
+        text_cat(t, ", ");
+        int_text(at + 1u, n);
+        text_cat(t, n);
+        text_cat(t, " OF ");
+        int_text(c, n);
+        text_cat(t, n);
+    }
+    ann_say(t, 0, ANN_NOW);
+}
+
+/* a knob's value as the screen and a screen reader give it: PITCH in semitones (Beads' law), the rest as it is */
+static void hz_text(float hz, char *t)       /* a frequency: 20 .. 990, then 1.0K .. 19.9K */
+{
+    t[0] = 0;
+    if (hz < 995.0f) {
+        int_text((int32_t)(hz + 0.5f), t);
+        return;
+    }
+    const int32_t d = (int32_t)(hz * 0.01f + 0.5f);   /* (tenths of a kHz) */
+    char n[8];
+    int_text(d / 10, t);
+    text_cat(t, ".");
+    int_text(d % 10, n);
+    text_cat(t, n);
+    text_cat(t, "K");
+}
+
+static void param_text(uint32_t page, uint32_t index, int32_t value, char *t)
+{
+    if (page == PAGE_FILTER && index == 0u) {   /* CUTOFF in Hz (as it sounds at C4, no envelope, no LFO) */
+        t[0] = 0;
+        hz_text(8.1757989f * fm_exp2f((15.0f + (float)value * 1.2f) * (1.0f / 12.0f)), t);
+        return;
+    }
+    if (page == PAGE_FILTER && index == 2u) {   /* TYPE */
+        t[0] = 0;
+        text_cat(t, FLT_TYPE_NAME[clamp(value, 0, (int32_t)PRESET_FLT_TYPES - 1)]);
+        return;
+    }
+    if (page == PAGE_FLT_MOD && index == 0u) {   /* ENV AMT: -50 .. +50 */
+        t[0] = value < 50 ? '-' : '+';
+        int_text(value < 50 ? 50 - value : value - 50, t + 1);
+        if (value == 50)
+            int_text(0, t);
+        return;
+    }
+    if (page == PAGE_SOUND) {
+        grav_control_info_t i;
+        t[0] = 0;
+        if (!grav_control_info(engine_shown(), sound_page_shown() - 1u, index, &i)) { text_cat(t,"--"); return; }
+        if (value == GRAV_AUTO) { text_cat(t,"AUTO"); return; }
+        if (i.kind == GC_STEP) {
+            if (engine_shown() == GRAV_ENGINE_CHIPTUNE && i.offset == 3) {
+                static const char *const mode[] = {"UP","DOWN","UP/DOWN","RANDOM"};
+                text_cat(t, mode[value]);
+            } else if (engine_shown() == GRAV_ENGINE_CHIPTUNE && i.offset == 4) int_text(1 << value, t);
+            else if (!value) text_cat(t,"VOWEL");
+            else int_text(value, t);
+            return;
+        }
+        if (i.kind == GC_FM && i.offset == 142) {
+            static const char *const wave[] = {"TRI","SAW DN","SAW UP","SQUARE","SINE","S&H"};
+            text_cat(t, wave[value]); return;
+        }
+        if (i.kind == GC_FM && i.offset < 126 && (i.offset % 21 == 11 || i.offset % 21 == 12)) {
+            static const char *const curve[] = {"-LIN","-EXP","+EXP","+LIN"};
+            text_cat(t, curve[value]); return;
+        }
+        if (i.kind == GC_FM && i.offset < 126 && i.offset % 21 == 18 && value == 0) {
+            uint8_t raw[GRAV_CONTROL_BYTES];
+            const uint8_t *patch = set.controls[track_sel].value;
+            if (!(set.controls[track_sel].flags & GRAV_CUSTOM_FM)) {
+                grav_fm_patch(engine_shown(), osc_shown(2), raw);
+                patch = raw;
+            }
+            text_cat(t, patch[i.offset - 1] ? "0" : "0.5");
+            return;
+        }
+        if (i.kind == GC_BOOL || i.kind == GC_FM_BOOL || i.kind == GC_FM_BIT) {
+            if (i.kind == GC_FM_BOOL && i.offset < 126 && i.offset % 21 == 17) text_cat(t, value ? "FIXED" : "RATIO");
+            else text_cat(t, value ? "ON" : "OFF");
+        } else {
+            if (i.kind == GC_SIGNED) value -= 50;
+            else if (i.kind == GC_FM_SIGNED) value -= i.offset == 144 ? 24 : 7;
+            else if (i.kind == GC_FM && i.offset == 134) value++;
+            int_text(value, t);
+        }
+    } else if (page == PAGE_FX_TAPE && index == 0) {
+        static const char *const quality[] = {"DIGITAL","VINTAGE","CLEAN","DIRTY"};
+        t[0] = 0; text_cat(t, quality[value % GRAV_FX_QUALITIES]);
+    } else if (page == PAGE_FX_ECHO && index == 1) {   /* ECHO's TIME: a note value */
+        t[0] = 0; text_cat(t, grav_echo_time_name((uint32_t)value));
+    } else if (page == PAGE_OUTPUT && SYNTH_IS_DRUM(track_sel) && index == 2) {
+        t[0] = 0; text_cat(t, value ? "ON" : "OFF");
+    } else if ((page == PAGE_OSC && index == 0u && SYNTH_IS_DRUM(track_sel)) ||
+               (page == PAGE_OUTPUT && index == 0 && !SYNTH_IS_DRUM(track_sel))) {
+        const int32_t half = value - 50, a = half < 0 ? -half : half;
+        t[0] = half < 0 ? '-' : '+';
+        int_text(a / 2, t + 1);
+        if (a & 1)
+            text_cat(t, ".5");
+    } else if (page == PAGE_MOD && index == 2u) {
+        t[0] = 0;
+        text_cat(t, LFO_DEST_NAME[lfo_destination(value)]);
+    } else
+        int_text(value, t);
+}
+
+static void sound_param_turn(uint32_t index, int32_t e)
+{
+    grav_controls_t c = set.controls[track_sel];
+    if (active_page == PAGE_SOUND) {
+        grav_control_info_t i;
+        if (!grav_control_info(*track_engine(track_sel), ui.sound_page[track_sel] - 1u, index, &i)) return;
+        if (grav_controls_fm(*track_engine(track_sel)) && !(c.flags & GRAV_CUSTOM_FM))
+            grav_fm_patch(*track_engine(track_sel), (uint32_t)osc_params[track_sel][2], c.value);
+        int32_t old = grav_control_read(&c, &i);
+        if (old == GRAV_AUTO) old = i.kind == GC_BOOL ? (e > 0 ? 0 : 1) : i.kind == GC_STEP ? (e > 0 ? -1 : i.max + 1) : 50;
+        int32_t value = clamp(old + e, i.kind < GC_FM ? -1 : 0, i.max);
+        grav_control_write(&c, &i, value < 0 ? GRAV_AUTO : (uint32_t)value);
+    } else if (SYNTH_IS_DRUM(track_sel)) {
+        if (index == 0) c.level = (uint8_t)clamp_percent(c.level + e);
+        else if (index == 1) c.accent = (uint8_t)clamp_percent(c.accent + e);
+        else if (e > 0) c.flags |= GRAV_DRUM_HOLD;
+        else c.flags &= ~GRAV_DRUM_HOLD;
+    } else {
+        uint8_t *v = index == 0 ? &c.tune : index == 1 ? &c.level : &c.aux;
+        *v = (uint8_t)clamp_percent(*v + e);
+    }
+    const uint32_t f = plat_lock();
+    set.controls[track_sel] = c;
+    plat_unlock(f);
+    ui.preset_edited |= (uint8_t)(1u << track_sel);   /* (0.27: its preset's name kept, marked *) */
+    set_dirty = 1;
+    char t[12]; param_text(active_page, index, param_value(active_page, index), t);
+    app_say(param_name(active_page, index), t);
+}
+
+/* the ARP pages' knobs: the selected synth track's arp, its sound's (marked * as its other edits) */
+static void arp_turn(uint32_t index, int32_t e)
+{
+    const uint32_t t = track_sel;
+    if (SYNTH_IS_DRUM(t)) {
+        app_say("ARP", "S1-S4 ONLY");
+        return;
+    }
+    grav_controls_t c = set.controls[t];
+    uint32_t mode = c.arp[0] & 7u, octaves = c.arp[0] >> 3 & 3u, hold = c.arp[0] >> 5 & 1u;
+    uint32_t rate = arp_rate(t), gate = arp_gate(t);
+    if (active_page == PAGE_ARP) {
+        if (index == 0u)
+            mode = (uint32_t)clamp((int32_t)mode + e, 0, SEQ_ARP_MODES - 1);
+        else if (index == 1u)
+            rate = (uint32_t)clamp((int32_t)rate + e, 0, GRAV_ECHO_TIMES - 1);
+        else
+            octaves = (uint32_t)clamp((int32_t)octaves + e, 0, 3);
+    } else if (index == 0u)
+        gate = (uint32_t)clamp((int32_t)gate + e, 5, 100);
+    else if (index == 1u)
+        hold = e > 0;
+    else
+        return;
+    c.arp[0] = (uint8_t)(mode | octaves << 3 | hold << 5);
+    c.arp[1] = (uint8_t)(rate + 1u);
+    c.arp[2] = (uint8_t)gate;
+    if (memcmp(c.arp, set.controls[t].arp, sizeof c.arp)) {
+        const uint32_t f = plat_lock();
+        memcpy(set.controls[t].arp, c.arp, sizeof c.arp);
+        plat_unlock(f);
+        ui.preset_edited |= (uint8_t)(1u << t);
+        set_dirty = 1;
+    }
+    char v[12];
+    v[0] = 0;
+    if (active_page == PAGE_ARP && index == 0u)
+        text_cat(v, ARP_MODE_NAME[mode]);
+    else if (active_page == PAGE_ARP && index == 1u)
+        text_cat(v, grav_echo_time_name(rate));
+    else if (active_page == PAGE_ARP)
+        int_text((int32_t)octaves + 1, v);
+    else if (index == 0u) {
+        int_text((int32_t)gate, v);
+        text_cat(v, "%");
+    } else
+        text_cat(v, hold ? "ON" : "OFF");
+    app_say(PARAM_NAME[active_page][index], v);
+}
+
+/* TAPE's K1: QUALITY, from DIGITAL to DIRTY TAPE (Beads' media) */
+static void quality_turn(int32_t e)
+{
+    int32_t q = clamp(fx_quality + e, 0, GRAV_FX_QUALITIES - 1);
+    if (q != fx_quality) {
+        fx_quality = q;
+        set_dirty = 1;
+    }
+    app_say("QUALITY", QUALITY_NAME[fx_quality]);
+}
+
+static int fx_wanted(void)               /* the effect on: HALL's AMOUNT or ECHO's up */
+{
+    return fx_params[FX_HALL] > 0 || fx_params[FX_ECHO] > 0;
+}

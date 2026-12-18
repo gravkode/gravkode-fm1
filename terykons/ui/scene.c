@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MPL-2.0 */
-/* (0.46) HOME's scene, as docs/brand/scene.html drew it (chosen 2026-12-18, layout B): the terricons in front of a
+/* HOME's scene, as docs/brand/scene.html drew it (chosen 2026-12-18, layout B): the terricons in front of a
  * mine's works. Two rows of spoil heaps on the plain, the synths' (S1..S4) big in front, the drums' (D1..D4) smaller
  * behind in the haze, each as high as its track sounds, its rocks in stripes down its slopes, its rim in the track's
  * colour, its gullies lit by its notes; behind them on the horizon a brick chimney, a small headframe, the conveyor
@@ -354,7 +354,7 @@ static void scene_home(int32_t dy, uint32_t now)
         scene_us = took;
 }
 
-/* (0.47) the mine far off, in the haze, on the horizon hz (the scene's row; base: the drawing's, sky_at's): the
+/* the mine far off, in the haze, on the horizon hz (the scene's row; base: the drawing's, sky_at's): the
  * chimney at chx; HOME's headframe, half its size, its left at x0 (each pixel four of its own, their colours averaged;
  * one of four a half-tone), its two red sheaves turning as HOME's. The effect's pond's, the show's */
 static void sc_far_mine(int32_t hz, int32_t chx, int32_t x0, int32_t base, float n)
@@ -415,7 +415,7 @@ static void sc_far_mine(int32_t hz, int32_t chx, int32_t x0, int32_t base, float
     }
 }
 
-/* (0.47) the effect's pages (HALL, TAPE, ECHO): HOME's town across a pond, by night or by day as SKY has it. The sky
+/* the effect's pages (HALL, TAPE, ECHO): HOME's town across a pond, by night or by day as SKY has it. The sky
  * from the page's row top down to the horizon, its stars and moon (by day the sun and two clouds); on the horizon,
  * far off in the haze, the mine (a chimney, a headframe); the far bank under it, the drums' terricons on it, the
  * synths' in front on the shore, as HOME's, smaller, in their places, each growing as its track sounds, the tallest of

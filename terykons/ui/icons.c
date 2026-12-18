@@ -18,7 +18,7 @@ typedef struct {
 #define IC_PI 3.14159265f
 #define IC_TAU 6.2831853f
 
-static const icon_t *ic;                 /* the icon being drawn: its shapes inside its box's margin (0.29.3) */
+static const icon_t *ic;                 /* the icon being drawn: its shapes inside its box's margin */
 static int32_t ic_x0, ic_y0, ic_x1, ic_y1;   /* its whole box: where light is clipped (a glow may reach the margin) */
 static uint16_t ic_halo;                 /* the glow added round each pixel of a line (0: none) */
 

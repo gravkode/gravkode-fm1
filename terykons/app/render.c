@@ -1,0 +1,337 @@
+/* SPDX-License-Identifier: MPL-2.0
+ * Copyright (C) 2026 Charles Vestal */
+/* The audio interrupt's side: a sequencer event to its voices and out over MIDI, the metronome's click, the
+ * render (app_render: the block cut at the events' offsets, render_span), an overload, the mute while updating,
+ * the panic.
+ * (A part of app.c, included there in its order: one unit with the parts before it.) */
+
+/* a sequencer event, in the audio interrupt: to its track's voices, and out over USB MIDI on the track's channel
+ * (GLO's MIDI, 0.39; OFF: none) while there is room, keeping room for the note-offs owed */
+static void seq_apply(const seq_event_t *e)
+{
+    const uint32_t bit = 1u << (e->note & 7u), at = e->note >> 3, track = e->track % SYNTH_TRACKS;
+    switch (e->type) {
+    case SEQ_EV_ON: {
+        const int ch = midi_out_ch(track);
+        synth_audio_mute = 0u;
+        synth_track_note_on(&synth, track, e->note, e->vel);
+        if (ch != (int)seq_midi_ch[track]) {  /* (its channel changed: the notes still out off where they went) */
+            seq_midi_flush(track);
+            seq_midi_ch[track] = (uint8_t)(ch < 0 ? 0xFF : ch);
+        }
+        if (ch >= 0 && !(seq_midi_sent[track][at] & bit) && plat_midi_out_room(TO_USB) > seq_midi_owed + 2u) {
+            plat_midi_send(0x09u | (0x90u | (uint32_t)ch) << 8 | (uint32_t)e->note << 16 | (uint32_t)e->vel << 24,
+                           TO_USB);
+            seq_midi_sent[track][at] |= (uint8_t)bit;
+            seq_midi_owed++;
+        }
+        break;
+    }
+    case SEQ_EV_OFF:
+        synth_track_note_off(&synth, track, e->note);
+        if (seq_midi_sent[track][at] & bit) {   /* (on the channel its note-on went out on) */
+            plat_midi_send(0x08u | (0x80u | seq_midi_ch[track]) << 8 | (uint32_t)e->note << 16, TO_USB);
+            seq_midi_sent[track][at] &= (uint8_t)~bit;
+            seq_midi_owed--;
+        }
+        break;
+    case SEQ_EV_LOCK: {                      /* a step's locks (or none): the track's knobs until its next */
+        uint8_t v[SEQ_LK_PARAMS];
+        const uint32_t m = seq_lock_mask(&seq.pat, track, e->note, v);
+        for (uint32_t i = 0; i < SEQ_LK_PARAMS; i++)
+            if (m >> i & 1u)
+                lock_seq[track].val[i] = v[i];
+        lock_seq[track].mask = m;
+        if (m >> SEQ_LK_SOUND & 1u) {        /* its sound, if it is ready (else the track's own) */
+            uint32_t engine = 0;
+            const int id = seq_lock_sound(&seq.pat, track, e->note, &engine);
+            snd_seq[track] = (uint8_t)step_sound_find(engine, id, SYNTH_IS_DRUM(track));
+        } else
+            snd_seq[track] = 0;
+        break;
+    }
+    case SEQ_EV_CLOCK:
+    case SEQ_EV_START:
+    case SEQ_EV_STOP:
+        if (clock_out() && plat_midi_out_room(TO_USB) > seq_midi_owed) {   /* (GLO's MIDI: CLOCK OUT, 0.39) */
+            const uint32_t st = e->type == SEQ_EV_CLOCK ? 0xF8u : e->type == SEQ_EV_START ? 0xFAu : 0xFCu;
+            plat_midi_send(0x0Fu | st << 8, TO_USB);
+        }
+        break;
+    default:
+        break;
+    }
+}
+
+static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav_fx_params_t *fx);
+
+/* the metronome's click, while recording live (GLO's METRONOME): a sine of 1.6 kHz (the bar's first: 2.4 kHz,
+ * louder) dying away over ~20 ms, 55 ms in all; made by a two-pole resonator, added after the effect and MASTER */
+#define CLICK_SAMPLES 2400u
+static struct {
+    float y1, y2, c, env;                /* the resonator's last two, its 2 cos(w); the level */
+    uint32_t left;                       /* samples still to come */
+} click;
+static volatile uint32_t clicks;         /* clicks begun (the tests) */
+
+static void click_start(int accent)
+{
+    /* sin(w) and 2 cos(w), w = 2 pi f / 44100 */
+    click.y1 = 0.0f;
+    click.y2 = accent ? -0.33532f : -0.22599f;   /* y[-1] = 0, y[-2] = -sin(w): a sine from 0 */
+    click.c = accent ? 1.88421f : 1.94826f;
+    click.env = accent ? 0.30f : 0.18f;
+    click.left = CLICK_SAMPLES;
+    clicks++;
+}
+
+static void click_mix(int32_t *lr, uint32_t from, uint32_t to, uint32_t master_q12)
+{
+    const float gain = (float)master_q12 / 4096.0f * 8388607.0f;
+    for (uint32_t i = from; i < to && click.left; i++, click.left--) {
+        const float y = click.c * click.y1 - click.y2;
+        click.y2 = click.y1;
+        click.y1 = y;
+        click.env *= 0.99887f;           /* (-1/e in 20 ms) */
+        const int32_t v = (int32_t)(y * click.env * gain);
+        for (uint32_t ch = 0; ch < 2u; ch++) {
+            int32_t o = lr[2u * i + ch] + v;
+            lr[2u * i + ch] = o > 8388607 ? 8388607 : o < -8388607 ? -8388607 : o;
+        }
+    }
+}
+
+void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
+{
+    synth_event_t event;
+    if (!seq.playing)                        /* stopped: the steps' locks gone, the tracks' own knobs (0.51: and
+                                              * sounds) */
+        for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {
+            lock_seq[t].mask = 0;
+            snd_seq[t] = 0;
+        }
+    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {   /* the arps, as the tracks' sounds have them */
+        seq_arp_t *a = &seq.arp[t];
+        a->rate = ARP_TICKS[arp_rate(t) % GRAV_ECHO_TIMES];
+        a->octaves = (uint8_t)arp_octaves(t);
+        a->gate = (uint8_t)arp_gate(t);
+        a->hold = (uint8_t)arp_hold(t);
+        a->mode = (uint8_t)arp_mode(t);
+    }
+
+
+    while (synth_event_queue_pop(&synth_queue, &event)) {
+        switch (event.type) {
+        case SYNTH_EVENT_NOTE_ON:            /* (0.34: to the track's arp, if it is on) */
+            synth_audio_mute = 0u;
+            if (!seq_arp_note(&seq, event.track, (uint8_t)clamp(event.note, 0, 127), (uint8_t)event.velocity))
+                synth_track_note_on(&synth, event.track, event.note, event.velocity);
+            break;
+        case SYNTH_EVENT_NOTE_OFF:
+            if (!seq_arp_note(&seq, event.track, (uint8_t)clamp(event.note, 0, 127), 0))
+                synth_track_note_off(&synth, event.track, event.note);
+            break;
+        case SYNTH_EVENT_PANIC:
+            synth_audio_mute = 1u;
+            synth_panic(&synth);
+            break;
+        case SYNTH_EVENT_VOICES: {           /* GLO: the tracks' voices (every voice let go) */
+            uint8_t counts[SYNTH_S_TRACKS];
+            for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++)
+                counts[t] = (uint8_t)((uint32_t)event.note >> (4u * t) & 15u);
+            synth_set_tracks(&synth, counts);
+            break;
+        }
+        default:
+            break;
+        }
+    }
+
+    uint32_t emergency = synth_emergency_panic;
+    if (emergency != synth_emergency_panic_seen) {
+        synth_emergency_panic_seen = emergency;
+        synth_audio_mute = 1u;
+        synth_panic(&synth);
+    }
+
+    midi_in();
+
+    const grav_fx_params_t fx = {
+        .hall = (float)fx_params[FX_HALL] * 0.01f, .time = (float)fx_params[FX_HALL_TIME] * 0.01f,
+        .tone = (float)fx_params[FX_TONE] * 0.01f, .diffuse = (float)fx_params[FX_DIFFUSE] * 0.01f,
+        .mod = (float)fx_params[FX_MOD] * 0.01f, .echo = (float)fx_params[FX_ECHO] * 0.01f,
+        .feedback = (float)fx_params[FX_FEEDBACK] * 0.01f, .echo_time = (uint8_t)fx_params[FX_ECHO_TIME],
+        .quality = (uint8_t)fx_quality, .bpm = (float)seq_bpm(&seq)
+    };
+
+    /* the sequencer's events in this block: the sound rendered in spans between them, each applied where it falls
+     * (on a 24-sample grid), not at the block's start */
+    seq_event_t ev[SEQ_EVENTS];
+    const uint32_t ne = seq_block(&seq, n, ev, SEQ_EVENTS);
+    uint32_t pos = 0, k = 0;
+#if PLAT_USB_CH_ALL
+    uint32_t usb_run = 0;                    /* USB audio, recording: the mix and each track, apart (0.45: the
+                                              * block fm1-base resamples to the computer's clock after the render) */
+    int16_t *const usb_p = plat_usb_ch(0, &usb_run);
+    int16_t *const trk = usb_p && usb_run >= n ? usb_p : 0;
+#else
+    int16_t *const trk = 0;
+#endif
+    while (pos < n) {
+        while (k < ne && ev[k].at <= pos)
+            seq_apply(&ev[k++]);
+        uint32_t j = k;                      /* the next that changes the sound (a note, a step's locks) ends
+                                              * the span; MIDI's clock, start and stop and the metronome's beats go
+                                              * out with the span after them (until 0.54 each split the render) */
+        while (j < ne && ev[j].at < n && ev[j].type != SEQ_EV_ON && ev[j].type != SEQ_EV_OFF &&
+               ev[j].type != SEQ_EV_LOCK)
+            j++;
+        const uint32_t end = j < ne && ev[j].at < n ? ev[j].at : n;
+        grav_usb_out = trk ? trk + GRAV_USB_CH * pos : 0;
+        render_span(lr + 2u * pos, end - pos, master_q12, &fx);
+        pos = end;
+    }
+    grav_usb_out = 0;
+    while (k < ne)
+        seq_apply(&ev[k++]);
+    {                                        /* the metronome: a click sounding goes on; a beat begins another */
+        uint32_t from = 0;
+        for (uint32_t i = 0; i < ne; i++)
+            if (ev[i].type == SEQ_EV_BEAT) {
+                click_mix(lr, from, ev[i].at < n ? ev[i].at : n, master_q12);
+                from = ev[i].at < n ? ev[i].at : n;
+                click_start(ev[i].note);
+            }
+        click_mix(lr, from, n, master_q12);
+    }
+
+    if (synth_audio_mute || synth_ota_mute) {
+        for (uint32_t i = 0; i < 2u * n; ++i)
+            lr[i] = 0;
+        if (trk)
+            memset(trk, 0, GRAV_USB_CH * n * sizeof *trk);
+    }
+}
+
+/* n samples of the voices (their LFO, the effect, MASTER), from where the last span left them */
+/* the mixer's FILTER's cutoff (semitones on the notes' scale): below 50, LP from 17.6 kHz (49) down to 46 Hz
+ * (0); above, HP from 22 Hz (51) up to 8.4 kHz (100) */
+static float mix_cutoff(uint32_t v)
+{
+    return v < MIX_FLT_OFF ? 135.0f - (float)(MIX_FLT_OFF - v) * 2.1f : 15.0f + (float)(v - MIX_FLT_OFF) * 2.1f;
+}
+
+static volatile uint8_t flt_running[SYNTH_TRACKS];   /* each track's filter as the render last ran it
+                                                      * (GRAV_FLT_*, OFF: open, not run): the simulator's */
+
+static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav_fx_params_t *fx)
+{
+    grav_sound_t sound[SYNTH_TRACKS];
+
+    for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {   /* each track's sound; a synth track's own LFO and envelope,
+                                                     * its steps' locks over them (at each span: a lock heard from its
+                                                     * step's note on) */
+        const int drum = SYNTH_IS_DRUM(t);
+        const uint32_t d = (t - SYNTH_S_TRACKS) % SYNTH_D_TRACKS;   /* (0.35: each knob as its steps lock it) */
+        const step_sound_t *o = snd_of(t);   /* a step's sound: its knobs the track's, its locks over them */
+        const int own_mod = !o || o->mod_set != PRESET_MOD;   /* (one with no LFO, envelope: the track's) */
+        const int32_t osc0 = o ? o->osc[0] : osc_params[t][0], osc1 = o ? o->osc[1] : osc_params[t][1],
+                      osc2 = o ? o->osc[2] : osc_params[t][2];
+        float lfo_value = 0.0f;
+        uint32_t lfo_dest = 4u;
+        int32_t lfo_depth = 0;
+        if (!drum) {
+            lfo_depth = locked(t, SEQ_LK_LFO_DEPTH, own_mod ? trk_mod[t][1] : o->lfo[1]);
+            lfo_set(&trk_lfo[t], 0.05f + (float)locked(t, SEQ_LK_LFO_RATE, own_mod ? trk_mod[t][0] : o->lfo[0]) * 0.1995f,
+                    (float)lfo_depth * 0.01f);
+            lfo_value = lfo_process(&trk_lfo[t]);
+            lfo_dest = lfo_destination(own_mod ? trk_mod[t][2] : o->lfo[2]);
+            synth_track_envelopes(&synth, t, (float)locked(t, SEQ_LK_ATTACK, own_mod ? trk_env[t][0] : o->env[0]) * 0.02f,
+                                  (float)locked(t, SEQ_LK_DECAY, own_mod ? trk_env[t][1] : o->env[1]) * 0.02f, 0.7f,
+                                  (float)locked(t, SEQ_LK_RELEASE, own_mod ? trk_env[t][2] : o->env[2]) * 0.04f, 44100.0f);
+        } else                               /* (a drum's voice: its outer envelope as one came before) */
+            synth_track_envelopes(&synth, t, (float)ENV_DEFAULT[0] * 0.02f, (float)ENV_DEFAULT[1] * 0.02f, 0.7f,
+                                  (float)ENV_DEFAULT[2] * 0.04f, 44100.0f);
+        float timbre = (float)locked(t, SEQ_LK_OSC0, osc0) * 0.01f;
+        float morph = (float)locked(t, SEQ_LK_OSC1, osc1) * 0.01f;
+        if (lfo_dest == 0 && !drum)
+            timbre += lfo_value * 0.5f;
+        else if (lfo_dest == 1 && !drum)
+            morph += lfo_value * 0.5f;
+        if (timbre < 0.0f) timbre = 0.0f;
+        if (timbre > 1.0f) timbre = 1.0f;
+        if (morph < 0.0f) morph = 0.0f;
+        if (morph > 1.0f) morph = 1.0f;
+        sound[t].engine = o ? o->engine : *track_engine(t);
+        sound[t].controls = o ? &o->controls : &set.controls[t];
+        sound[t].pitch = drum ? (float)(locked(t, SEQ_LK_TUNE, o ? o->tune : drum_tune[d]) - 50) * 0.5f :
+                         lfo_dest == 2u ? lfo_value * 2.0f : 0.0f;
+        sound[t].timbre = timbre;            /* (a drum: TONE) */
+        sound[t].morph = morph;              /* (a drum: DECAY) */
+        sound[t].harmonics = (float)locked(t, SEQ_LK_OSC2, osc2) / 100.0f;
+        sound[t].send = (float)locked(t, SEQ_LK_SEND, set.send[t]) * 0.01f;   /* the mixer's SEND */
+        sound[t].pan = (float)(locked(t, SEQ_LK_PAN, set.pan[t]) - 50) * 0.02f;   /* its PAN, -1 .. 1 */
+        {
+            const uint32_t f = (uint32_t)locked(t, SEQ_LK_MIX_FLT, set.mix_flt[t]);   /* the mixer's FILTER
+                                                                                       * (0.53: locked too) */
+            sound[t].mix_flt = f == MIX_FLT_OFF ? GRAV_FLT_OFF : f < MIX_FLT_OFF ? GRAV_FLT_LP : GRAV_FLT_HP;
+            sound[t].mix_cut = mix_cutoff(f);
+            sound[t].mix_damp = 2.0f * fm_exp2f(-(float)locked(t, SEQ_LK_MIX_RES, set.mix_res[t]) * 0.04f);   /* (Q
+                                                                                       * 0.5 .. 8) */
+        }
+        {
+            const int32_t vol = locked(t, SEQ_LK_VOL, set.vol[t]);
+            sound[t].gain = (float)(vol * vol) * 0.0001f;   /* its fader, squared (100: 1, exactly) */
+        }
+        for (uint32_t i = 0; i < 3; i++)
+            sound[t].shape[i] = drum ? (float)locked(t, SEQ_LK_SHAPE0 + i, o ? o->shape[i] : drum_shape[d][i]) * 0.01f :
+                                       0.0f;
+        sound[t].flt = GRAV_FLT_OFF;         /* a synth track's filter (a step's sound's its own), CUTOFF as its
+                                              * steps lock it, the LFO on it; open (LP at the top, no envelope, no
+                                              * LFO, no key tracking): not run, the sound as before */
+        if (!drum) {
+            volatile const int32_t *tf = trk_flt[t];
+            const int32_t cut = locked(t, SEQ_LK_CUTOFF, o ? o->flt[PRESET_FLT_CUTOFF] : tf[PRESET_FLT_CUTOFF]);
+            const int32_t type = locked(t, SEQ_LK_FLT_TYPE, o ? o->flt[PRESET_FLT_TYPE] : tf[PRESET_FLT_TYPE]);   /* (0.53:
+                                                                                       * all of it locked too) */
+            const int32_t env = locked(t, SEQ_LK_ENV_AMT, o ? o->flt[PRESET_FLT_ENV] : tf[PRESET_FLT_ENV]) - 50;
+            const int32_t key = locked(t, SEQ_LK_KEY_TRACK, o ? o->flt[PRESET_FLT_KEY] : tf[PRESET_FLT_KEY]);
+            const int32_t res = locked(t, SEQ_LK_RESONANCE, o ? o->flt[PRESET_FLT_RES] : tf[PRESET_FLT_RES]);
+            const int lfo_on = lfo_dest == LFO_DEST_CUTOFF && lfo_depth > 0;
+            if (type != 0 || cut < 100 || env || key || lfo_on) {
+                sound[t].flt = (uint8_t)(GRAV_FLT_LP + clamp(type, 0, (int32_t)PRESET_FLT_TYPES - 1));
+                /* CUTOFF 0..100: 15..135 on the notes' scale (20 Hz .. 19.9 kHz), the LFO +-4 octaves at its depth;
+                 * ENV AMT +-50: +-8 octaves at the envelope's top; RESONANCE 0..100: Q 0.5 .. 32 */
+                sound[t].cutoff = 15.0f + (float)cut * 1.2f + (lfo_on ? lfo_value * 48.0f : 0.0f);
+                sound[t].flt_env = (float)env * 1.92f;
+                sound[t].flt_key = (float)key * 0.01f;
+                sound[t].damp = 2.0f * fm_exp2f(-(float)res * 0.06f);
+            }
+        }
+        flt_running[t] = sound[t].flt;
+    }
+
+    grav_engine_render_tracks(&grav_engine, lr, n, &synth, master_q12, sound, 0.0f, fx);
+
+    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++)
+        lfo_advance(&trk_lfo[t], n);
+}
+
+/* the render took over 90 % of its time (device/main_fm1.c, APP_OVERLOAD): the oldest voice sounding falls silent
+ * rather than the sound breaking up; in the audio interrupt, after the render */
+void app_overload(void)
+{
+    synth_shed(&synth);
+    grav_debug.shed = synth.shed_count;
+}
+
+void app_ota_mute(int active)
+{
+    synth_ota_mute = active ? 1u : 0u;
+}
+
+void app_panic(void)
+{
+    synth_audio_mute = 1u;
+    queue_key_event(SYNTH_EVENT_PANIC, 0, 0, 0);
+}

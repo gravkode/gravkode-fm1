@@ -1,0 +1,366 @@
+/* SPDX-License-Identifier: MPL-2.0
+ * Copyright (C) 2026 Charles Vestal */
+/* The settings: the defaults, the record captured from the tracks and put back, older records brought up to
+ * date, checked and loaded; and app_init, the app's start.
+ * (A part of app.c, included there in its order: one unit with the parts before it.) */
+
+/* --------------------------------------------------------------- settings --- */
+static void drum_knobs_from(settings_t *s, uint32_t d)   /* a drum's TUNE and SHAPE from Plaits' HARMONICS */
+{
+    float shape[3];
+    grav_drum_shape(s->drum_engine[d], (float)s->drum_osc[d][2] * 0.01f, shape);
+    s->drum_tune[d] = 50;
+    for (uint32_t i = 0; i < 3; i++)
+        s->drum_shape[d][i] = (uint8_t)(shape[i] * 100.0f + 0.5f);
+}
+
+static void drum_defaults(settings_t *s)   /* the drum tracks' kit */
+{
+    for (uint32_t d = 0; d < SYNTH_D_TRACKS; d++) {
+        s->drum_engine[d] = DRUM_ENGINE[d];
+        for (uint32_t i = 0; i < 3; i++)
+            s->drum_osc[d][i] = DRUM_OSC[d][i];
+        drum_knobs_from(s, d);
+    }
+}
+
+static void track_defaults(settings_t *s)   /* the tracks' sounds: S1 the record's one, the others their own */
+{
+    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {
+        s->trk_engine[t] = t ? TRACK_ENGINE[t] : s->engine_id;
+        s->trk_osc[t][0] = t ? 65 : s->osc[0];
+        s->trk_osc[t][1] = t ? 50 : s->osc[1];
+        s->trk_osc[t][2] = t ? 75 : s->osc[2];
+        s->trk_voices[t] = 1;
+        s->trk_reserved[t] = 0;
+    }
+}
+
+static void fx_defaults(settings_t *s)   /* the effect's knobs at rest, off */
+{
+    for (int i = 0; i < FX_N; ++i)
+        s->fx[i] = FX_DEFAULT[i];
+    s->fx_quality = GRAV_FX_DIGITAL;
+    s->fx_layout = FX_LAYOUT;
+    for (int i = 0; i < 2; ++i)
+        s->fx_reserved[i] = 0;
+}
+
+static void midi_defaults(settings_t *s)    /* as before: S1..S4 on 1..4, D1..D4 on 5..8; any in; clock both */
+{
+    for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
+        s->midi_ch[t] = (uint8_t)(t + 1u);
+    s->midi_in = MIDI_IN_SELECTED;
+    s->midi_clock = CLOCK_BOTH;
+    s->usb_audio = s->midi_reserved = 0;
+}
+
+static void settings_defaults(void)
+{
+    set.magic = SET_MAGIC;
+    midi_defaults(&set);
+    for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {   /* the mixer: every track through the effect at its full
+                                              * level, none muted */
+        set.send[t] = 100;
+        set.vol[t] = 100;
+        set.pan[t] = 50;
+    }
+    set.show = SHOW_30;
+    memset(set.show_reserved, 0, sizeof set.show_reserved);
+    set.cpu = 0;
+    set.mute = 0;
+    set.octave = 0;
+    set.engine_id = 0;
+    set.rsv_ble = 0;
+    set.theme = 0;
+    set.osc[0] = 65; set.osc[1] = 50; set.osc[2] = 75;
+    set.mod[0] = 50; set.mod[1] = 0; set.mod[2] = 0;
+    set.env[0] = 10; set.env[1] = 50; set.env[2] = 30;
+    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {
+        memcpy(set.trk_mod[t], MOD_DEFAULT, 3);
+        memcpy(set.trk_env[t], ENV_DEFAULT, 3);
+        memcpy(set.trk_flt[t], FLT_DEFAULT, PRESET_FLT_N);
+    }
+    for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {
+        set.mix_flt[t] = MIX_FLT_OFF;
+        set.mix_res[t] = MIX_RES_DEFAULT;
+    }
+    set.voices = VOICES_DEFAULT;
+    set.velocity_off = 0;
+    set.sky = SKY_NIGHT;
+    fx_defaults(&set);
+    track_defaults(&set);
+    drum_defaults(&set);
+    set.bpm = 120;
+    set.pattern = 0;
+    set.metro = METRO_REC;
+    for (uint32_t t = 0; t < SYNTH_TRACKS; t++) grav_controls_init(&set.controls[t]);
+}
+
+/* the knobs' parameters as they are now, into the settings record (SAVE writes the record) */
+static void settings_capture(void)
+{
+    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++)
+        for (uint32_t i = 0; i < 3; i++)
+            set.trk_osc[t][i] = (uint8_t)osc_params[t][i];
+    for (uint32_t d = 0; d < SYNTH_D_TRACKS; d++) {
+        for (uint32_t i = 0; i < 3; i++) {
+            set.drum_osc[d][i] = (uint8_t)osc_params[SYNTH_S_TRACKS + d][i];
+            set.drum_shape[d][i] = (uint8_t)drum_shape[d][i];
+        }
+        set.drum_tune[d] = (uint8_t)drum_tune[d];
+    }
+    set.engine_id = set.trk_engine[0];       /* (S1's, where older readers look) */
+    for (uint32_t i = 0; i < 3; i++)
+        set.osc[i] = set.trk_osc[0][i];
+    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++)   /* each track's; S1's where older readers look */
+        for (uint32_t i = 0; i < 3; i++) {
+            set.trk_mod[t][i] = (uint8_t)trk_mod[t][i];
+            set.trk_env[t][i] = (uint8_t)trk_env[t][i];
+        }
+    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++)
+        for (uint32_t i = 0; i < PRESET_FLT_N; i++)
+            set.trk_flt[t][i] = (uint8_t)trk_flt[t][i];
+    memcpy(set.mod, set.trk_mod[0], 3);
+    memcpy(set.env, set.trk_env[0], 3);
+    for (int i = 0; i < FX_N; ++i)
+        set.fx[i] = (uint8_t)fx_params[i];
+    set.fx_quality = (uint8_t)fx_quality;
+    set.bpm = seq.bpm;
+    set.pattern = seq.pattern;
+}
+
+/* the settings record's sizes, as each version saved it (an older one is brought up to date as it loads) */
+static int set_size_known(int n)
+{
+    return n == SET_SIZE_012 || n == SET_SIZE_013 || n == SET_SIZE_016 || n == SET_SIZE_017 || n == SET_SIZE_018 ||
+           n == SET_SIZE_021 || n == SET_SIZE_025 || n == SET_SIZE_026 || n == SET_SIZE_036 ||
+           n == SET_SIZE_037 || n == SET_SIZE_042 || n == SET_SIZE_043 || n == SET_SIZE_051 ||
+           n == (int)sizeof(settings_t);
+}
+
+/* a record an older version saved (loaded: its size): what it lacks at its defaults */
+static void settings_upgrade(settings_t *s, int loaded)
+{
+    if (loaded <= SET_SIZE_021)              /* (before 0.22: no 6-op FM controls) */
+        for (uint32_t t = 0; t < SYNTH_TRACKS; t++) grav_controls_init(&s->controls[t]);
+    if (loaded == SET_SIZE_012)              /* (before 0.13, before the effect: its knobs at rest) */
+        fx_defaults(s);
+    if (s->fx_layout != FX_LAYOUT) {         /* (before 0.32, Beads' knobs: its REVERB HALL's AMOUNT, the rest at
+                                              * rest, QUALITY kept) */
+        const uint8_t reverb = s->fx[FX_OLD_REVERB], quality = s->fx_quality;
+        fx_defaults(s);
+        s->fx[FX_HALL] = reverb;
+        s->fx_quality = quality;
+    }
+    if (loaded <= SET_SIZE_013)              /* (before 0.16, one sound: S1's, the other tracks their own) */
+        track_defaults(s);
+    if (loaded <= SET_SIZE_016)              /* (before 0.17: the drums' kit as it comes) */
+        drum_defaults(s);
+    if (loaded <= SET_SIZE_017) {            /* (before 0.18: the tempo the pattern's, on pattern 1) */
+        s->bpm = 120;
+        s->pattern = 0;
+        s->metro = METRO_REC;
+    }
+    if (loaded <= SET_SIZE_018)              /* (before 0.19: TUNE as the note, SHAPE from HARMONICS) */
+        for (uint32_t d = 0; d < SYNTH_D_TRACKS; d++)
+            drum_knobs_from(s, d);
+    if (loaded <= SET_SIZE_025) {            /* (before 0.26: no mixer; every track sent whole, none muted) */
+        for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
+            s->send[t] = 100;
+        s->mute = 0;
+    }
+    if (loaded <= SET_SIZE_026)              /* (before 0.27: no faders; each at 100) */
+        for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
+            s->vol[t] = 100;
+    if (loaded <= SET_SIZE_036)              /* (before 0.37: one LFO and envelope for all: each track takes them) */
+        for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {
+            memcpy(s->trk_mod[t], s->mod, 3);
+            memcpy(s->trk_env[t], s->env, 3);
+        }
+    if (loaded <= SET_SIZE_037)              /* (before 0.39: MIDI as it was, the tracks on 1..8) */
+        midi_defaults(s);
+    if (s->usb_audio > 1u)
+        s->usb_audio = 0;
+    if (loaded <= SET_SIZE_042)              /* (before 0.43: no pans; each in the centre) */
+        for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
+            s->pan[t] = 50;
+    if (loaded <= SET_SIZE_043 || s->show >= SHOW_N)   /* (before 0.44: no show; 30 S) */
+        s->show = SHOW_30;
+    if (loaded <= SET_SIZE_043 || s->cpu > 1u)
+        s->cpu = 0;
+    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {   /* (0.52: before, no filter: each open) */
+        int bad = loaded <= SET_SIZE_051 || s->trk_flt[t][PRESET_FLT_TYPE] >= PRESET_FLT_TYPES;
+        for (uint32_t i = 0; i < PRESET_FLT_N; i++)
+            bad |= s->trk_flt[t][i] > 100u;
+        if (bad)
+            memcpy(s->trk_flt[t], FLT_DEFAULT, PRESET_FLT_N);
+    }
+    for (uint32_t t = 0; t < SYNTH_TRACKS; t++)   /* (0.52: before, no mixer's filter: off) */
+        if (loaded <= SET_SIZE_051 || s->mix_flt[t] > 100u || s->mix_res[t] > 100u) {
+            s->mix_flt[t] = MIX_FLT_OFF;
+            s->mix_res[t] = MIX_RES_DEFAULT;
+        }
+    if (s->theme > NPALETTES)                /* (a byte reserved before 0.25.1) */
+        s->theme = 0;
+    if (s->sky != SKY_DAY)                   /* (a byte reserved before 0.29; 0.29..0.30.1 kept DAY, their default, as
+                                              * 0: NIGHT now, as it comes; 0.46: OFF gone, NIGHT) */
+        s->sky = SKY_NIGHT;
+    if (s->metro > METRO_COUNT)              /* (a byte reserved before 0.24) */
+        s->metro = METRO_REC;
+}
+
+static int percent_ok(const uint8_t *v, uint32_t n)   /* every one 0..100 */
+{
+    for (uint32_t i = 0; i < n; i++)
+        if (v[i] > 100u)
+            return 0;
+    return 1;
+}
+
+/* every value of a record (brought up to date) in its range: else none of it is taken */
+static int settings_valid(const settings_t *s, int loaded)
+{
+    uint32_t voices = 0;
+    for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {
+        const uint32_t engine = t < SYNTH_S_TRACKS ? s->trk_engine[t] : s->drum_engine[t - SYNTH_S_TRACKS];
+        if ((loaded >= SET_SIZE_025 && !grav_controls_valid(engine, &s->controls[t])) || s->send[t] > 100u ||
+            s->vol[t] > 100u)
+            return 0;
+    }
+    if (s->bpm < SEQ_BPM_MIN || s->bpm > SEQ_BPM_MAX || s->pattern >= BANK_PATTERNS)
+        return 0;
+    for (uint32_t d = 0; d < SYNTH_D_TRACKS; d++)
+        if (s->drum_tune[d] > 100u || !percent_ok(s->drum_shape[d], 3) || !grav_engine_is_drum(s->drum_engine[d]) ||
+            !percent_ok(s->drum_osc[d], 3))
+            return 0;
+    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {
+        voices += s->trk_voices[t];
+        if (s->trk_engine[t] >= GRAV_ENGINE_COUNT || s->trk_voices[t] > 4u || !percent_ok(s->trk_osc[t], 3) ||
+            !percent_ok(s->trk_mod[t], 2) || s->trk_mod[t][2] > 101u ||   /* (0.52: LFO DEST 101, CUTOFF) */
+            !percent_ok(s->trk_env[t], 3))
+            return 0;
+    }
+    for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
+        if (s->midi_ch[t] > 16u || s->pan[t] > 100u)
+            return 0;
+    if (s->midi_in > MIDI_IN_CHANNELS || s->midi_clock > CLOCK_BOTH)
+        return 0;
+    return voices <= SYNTH_POLY_VOICES && percent_ok(s->osc, 3) && percent_ok(s->mod, 2) && s->mod[2] <= 101u &&
+           percent_ok(s->env, 3) &&
+           percent_ok(s->fx, FX_N) && s->fx[FX_ECHO_TIME] < GRAV_ECHO_TIMES && s->voices <= SYNTH_POLY_VOICES &&
+           s->velocity_off <= 1u && s->fx_quality < GRAV_FX_QUALITIES;
+}
+
+/* the settings saved (loaded: the record's size, 0 if none), into set if they are sound; 0.11's and 0.12's first
+ * records: their octave and engine. 1 if the tempo is still the pattern's (before 0.18) */
+static int settings_load(int *loaded)
+{
+    settings_t s = {0};
+    *loaded = plat_store_load(OBJ_SETTINGS, &s, sizeof s);
+    settings_defaults();
+    set_dirty = 0;
+    if (s.octave < -2 || s.octave > 2)
+        return 1;
+    if (set_size_known(*loaded) && s.magic == SET_MAGIC && s.engine_id < GRAV_ENGINE_COUNT) {
+        settings_upgrade(&s, *loaded);
+        if (!settings_valid(&s, *loaded))
+            return 1;
+        set = s;
+        if (set.voices == 0)                 /* (saved before 0.12, the byte reserved: the default) */
+            set.voices = VOICES_DEFAULT;
+        return *loaded <= SET_SIZE_017;
+    }
+    if (*loaded == 8 && (s.magic == PREV_SET_MAGIC || s.magic == OLD_SET_MAGIC) && s.engine_id <= 2u) {
+        set.octave = s.octave;
+        set.engine_id = set.trk_engine[0] = s.magic == PREV_SET_MAGIC ? s.engine_id : s.engine_id == 2u ? 1u : 0u;
+        set_dirty = 1;
+    }
+    return 1;
+}
+
+void app_init(void)
+{
+    synth_init(&synth);
+    synth_event_queue_init(&synth_queue);
+    grav_engine_init(&grav_engine);
+    int loaded;
+    const int tempo_old = settings_load(&loaded);
+    for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
+        for (uint32_t i = 0; i < 3; i++)
+            osc_params[t][i] = t < SYNTH_S_TRACKS ? set.trk_osc[t][i] : set.drum_osc[t - SYNTH_S_TRACKS][i];
+    for (uint32_t d = 0; d < SYNTH_D_TRACKS; d++) {
+        drum_tune[d] = set.drum_tune[d];
+        for (uint32_t i = 0; i < 3; i++)
+            drum_shape[d][i] = set.drum_shape[d][i];
+    }
+
+    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {   /* each track's LFO and envelope */
+        for (uint32_t i = 0; i < 3; i++) {
+            trk_mod[t][i] = set.trk_mod[t][i];
+            trk_env[t][i] = set.trk_env[t][i];
+        }
+        for (uint32_t i = 0; i < PRESET_FLT_N; i++)   /* and its filter */
+            trk_flt[t][i] = set.trk_flt[t][i];
+        lfo_init(&trk_lfo[t], 44100.0f);
+    }
+    for (int i = 0; i < FX_N; ++i)
+        fx_params[i] = set.fx[i];
+    fx_quality = set.fx_quality;
+    synth_set_tracks(&synth, set.trk_voices);   /* (before the audio starts: no queue needed) */
+
+    seq_init(&seq);
+    seq.bpm = set.bpm;
+    seq.mute = set.mute;                     /* the mixer's mutes */
+    bank_init(&bank);                        /* the patterns; their stale copies erased now, before the sound */
+    while (bank_tidy(&bank))
+        ;
+    copy_from = clip_from = -1;              /* (0.40: a copy kept, its number not) */
+    undo_of = -1;                            /* nothing to undo, no engine's controls kept, at power-on */
+    undo_done = 0;
+    undo_sound = 0;
+    memset(algo_kept, 0, sizeof algo_kept);
+    if (bank_count(&bank, BANK_LIVE) == (bank_pattern(&bank, BANK_CLIP) ? 1u : 0u)) {   /* (the copy is no pattern) */ /* none yet: 0.17's pattern and before (OBJ_SEQ, OBJ_DRUMS) is pattern 1 */
+        union { seq_record_t r; seq_pattern_v1_t v1; seq_drum_record_t d; } rec;
+        const int n = plat_store_load(OBJ_SEQ, &rec, sizeof rec);
+        int found = 0;
+        if (n == (int)sizeof rec.r)
+            found = seq_from_record(&rec.r, &seq.pat);
+        else if (n == (int)sizeof rec.v1)
+            found = seq_from_v1(&rec.v1, &seq.pat);
+        if (plat_store_load(OBJ_DRUMS, &rec, sizeof rec) == (int)sizeof rec.d)
+            found |= seq_from_drum_record(&rec.d, &seq.pat);
+        if (found) {
+            if (tempo_old)
+                seq.bpm = set.bpm = seq.pat.bpm;
+            if (bank_begin(&bank, 0) == 0)
+                while (bank_step(&bank, &seq.pat, BANK_SLOT / BANK_PAGE) == 0)
+                    ;
+            set.pattern = 0;
+            if (plat_store_save(OBJ_SETTINGS, &set, sizeof set) == 0)   /* (the tempo with it, at once) */
+                loaded = (int)sizeof set;
+        }
+    }
+    used_seq = ~bank.seq;                    /* (patterns_used: read the bank afresh) */
+    seq.pattern = set.pattern;               /* the pattern it was on */
+    seq_load(&seq, bank_pattern(&bank, set.pattern));
+    set_stored = set;
+    if (loaded != (int)sizeof set)           /* (an older record, or none: SAVE writes this one) */
+        memset(&set_stored, 0, sizeof set_stored);
+    preset_store_init(&user_presets);
+    {   /* 0.21 bank remains intact; interrupted imports resume at the next boot, before audio starts. */
+        uint8_t legacy[1296] __attribute__((aligned(4)));
+        const int size = plat_store_load(OBJ_PRESETS, legacy, sizeof legacy);
+        preset_import_failed = size > 0 && preset_store_import_021(&user_presets, legacy, (uint32_t)size) < 0;
+    }
+    preset_dirty = user_presets.n_pending != 0;
+    preset_write_req = 0;
+    for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {
+        preset_t p;
+        preset_capture(t, &p);
+        preset_id[t] = (int8_t)preset_match(&user_presets, &p);
+    }
+#if FM1B_CPU2
+    plat_cpu2_set(1);                     /* boot only, before audio/timers start */
+#endif
+}
