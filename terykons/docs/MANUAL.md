@@ -101,13 +101,13 @@ From the top:
 | SELECT (knob) | The track: S1 to S4, then D1 to D4, on every page (the keys, MIDI in, PRESET, OSC, VOICES and the steps are for it); while step recording, the step |
 | K1, K2, K3 | The page's three parameters (the GLO page: its settings) |
 | K4 | The pattern: the next one (section 5) |
-| HOME | HOME's terricons (every track, 0.28) → TEMPO (0.36.2: TEMPO, SWING, LENGTH) → OSC → extra sound pages → OUTPUT → the terricons. A drum track: DRUM → SHAPE → OUTPUT. From step mode: the terricons. Hold HOME and turn SELECT to jump sound pages; with a white key, choose a pattern (several one after another: a chain, 0.41); with OCT-, OCT+, REC: copy, paste, clear it (0.40, section 5) |
+| HOME | Home (0.46): from every page HOME's terricons (every track, 0.28); on them, TEMPO (0.36.2: TEMPO, SWING, LENGTH); on TEMPO, the terricons again. From step mode: the terricons. Hold HOME and a white key: choose a pattern (several one after another: a chain, 0.41); with OCT-, OCT+, REC: copy, paste, clear it (0.40, section 5) |
 | LFO | The MOD page: the selected synth track's LFO RATE, LFO DEPTH, LFO DEST |
 | ENV | The ENV page: the selected synth track's ATTACK, DECAY, RELEASE |
 | GLO | The GLO page: VOICES, VELOCITY, METRONOME; again MIDI (0.39: the tracks' channels, IN, CLOCK); again USB (0.42: the computer's inputs, the mix and each track on its own); again SCREEN (THEME, the screen's colours; SKY; SHOW, 0.44: the show, section 5); again DEBUG (section 11) |
 | FX | The effect's pages, again for the next (0.32): HALL, TAPE, ECHO (section 7). Lit while the effect runs |
 | ARP | The selected synth track's arpeggiator (0.34): ARP (MODE, RATE, OCTAVES), again ARP 2 (GATE, HOLD) (section 4). Lit while it is on |
-| EDIT | LOCK mode (0.35): tap, on or off; held with a white key, that step's locks cleared (section 5). Lit while on (0.32..0.34 free; FREEZE before) |
+| EDIT | The sound (0.46): the selected track's sound pages, OSC → extra sound pages → OUTPUT and round, opening on the one last shown; a drum track's DRUM → SHAPE → OUTPUT. Hold EDIT and turn SELECT to jump through them (a 6-OP FM bank has 57). Held alone for 0.4 s and let go: LOCK mode on or off (0.35); held with a white key, that step's locks cleared (section 5). Lit while LOCK is on (until 0.45 HOME led to the sound pages and a tap on EDIT was LOCK) |
 | SEL | The MIXER (section 4), from every page; SEL again: PAN (0.43, each track's place from left to right); again: back to the page it was opened on |
 | SEQ | Step mode: every track on the screen, the white keys their steps (section 5). Lit while on. SEQ again (0.31): the selected track alone, a synth track's notes as a piano roll, a drum track's 64 steps; a third time: back to the page it was pressed on |
 | PLAY | The sequencer: start, stop. Green on each beat while it plays; red while recording |
@@ -116,7 +116,8 @@ From the top:
 | SAVE | Tap: stores settings and pattern, the white keys lighting one after another, first to last (0.31). Hold: user preset slots; OCT-/+ changes page, a white key saves/replaces the slot. Lit while changes remain unsaved (section 9) |
 
 The page shown has its button blinking: slowly on a button's first page, faster on the next (FX: HALL, TAPE,
-ECHO; ARP: ARP, ARP 2; HOME: SEQ, TEMPO, OSC; GLO: GLO, MIDI, USB, SCREEN, DEBUG; SEL: MIXER, PAN).
+ECHO; ARP: ARP, ARP 2; HOME: the terricons, TEMPO; EDIT: OSC or DRUM, then the other sound pages; GLO: GLO, MIDI,
+USB, SCREEN, DEBUG; SEL: MIXER, PAN).
 
 **At power-on:** OCT- and OCT+ held is the panel's setup (the knobs' and keys' calibration); REC held starts the
 chip's update mode, a way to install when Terykons starts but its USB can't be reached.
@@ -131,11 +132,12 @@ The sequencer's page, Terykons' main one: section 5.
 
 ### TEMPO (HOME again, 0.36.2; tap tempo, 0.38)
 
-![The TEMPO page tapped: TEMPO 123 lit, SWING 58%, LENGTH 16 as knobs; HOME NEXT PAGE and ANY KEY TAP TEMPO in the bottom band, TAP TEMPO 123 under them](img/screen-tempo.png "TEMPO, tapped")
+![The TEMPO page tapped: TEMPO 123 lit, SWING 58%, LENGTH 16 as knobs; HOME BACK and ANY KEY TAP TEMPO in the bottom band, TAP TEMPO 123 under them](img/screen-tempo.png "TEMPO, tapped")
 
 From HOME's terricons, HOME again shows the song's time as knobs: **TEMPO** (K1, 30 to 300 BPM, the whole song's),
 **SWING** (K2, the selected track's, grey while it is the pattern's) and **LENGTH** (K3, the selected track's steps,
-1 to 64). They are the knobs HOME's terricons and step mode have too (section 5), shown here. HOME again: OSC.
+1 to 64). They are the knobs HOME's terricons and step mode have too (section 5), shown here. HOME again: back to
+the terricons (0.46; until 0.45, on to OSC).
 
 **Tap tempo (0.38).** On this page every key taps the tempo instead of playing (no note, no MIDI out): tap along with
 the beat, and from the second tap TEMPO is the taps' average over the last four beats (TAP TEMPO and the BPM; the
@@ -144,8 +146,9 @@ plays it follows at once. SAVE keeps it, as TEMPO turned. A key held from anothe
 held with a white key still picks a pattern, and in LOCK mode the white keys are still the steps. Following a MIDI
 clock in, the clock leads: a tap says TEMPO MIDI CLOCK and changes nothing.
 
-### OSC (HOME a third time)
+### OSC (EDIT, 0.46)
 
+EDIT opens the selected track's sound, from any page: the sound page shown last for that track, OSC the first time.
 The first sound page retains the engine's three main parameters, as on Plaits: **TIMBRE** (K1), **MORPH** (K2) and **HARMONICS** (K3). What each
 does depends on the engine: section 6. They start at 65, 50 and 75.
 
@@ -164,7 +167,8 @@ cross grow brighter, as neon does. Each keeps inside its box with a margin (0.29
 
 ### Advanced sound pages (0.22)
 
-HOME advances through independent engine controls, then OUTPUT; hold HOME and turn SELECT for fast navigation.
+EDIT advances through independent engine controls, then OUTPUT, and round to OSC; hold EDIT and turn SELECT for fast
+navigation, either way (0.46; HOME until 0.45).
 AUTO follows the original macro; turn left past zero to restore it. OUTPUT adds TUNE, LEVEL and AUX MIX. Dedicated
 drums instead get LEVEL, ACCENT and HOLD, alongside their existing DRUM/SHAPE pages.
 
@@ -176,14 +180,14 @@ that patch. Native DX envelope values are 0–99, rather than milliseconds. [Ful
 ![The sound page's knobs](img/sound-dials.png)
 ![The first FM operator](img/sound-op1.png)
 
-### DRUM, SHAPE (HOME again, on a drum track)
+### DRUM, SHAPE (EDIT, on a drum track)
 
 ![A kick's DRUM page: TUNE +1.5, DECAY 55, TONE 40](img/screen-drum.png "The DRUM page")
 
 ![A kick's SHAPE page: PUNCH 100, SWEEP 60, DRIVE 20](img/screen-shape.png "The SHAPE page")
 
-On a drum track HOME opens two pages of the drum's own knobs instead of OSC, then SEQ again (HOME blinks faster on
-the second):
+On a drum track EDIT opens two pages of the drum's own knobs instead of OSC, then OUTPUT (EDIT blinks faster after
+the first):
 
 - **DRUM:** **TUNE** (K1, from the middle: a half semitone a detent, up to two octaves either way, on every note the
   track plays), **DECAY** (K2), **TONE** (K3).
@@ -348,17 +352,20 @@ an input of its own, S1 to S4 on 3 to 6, D1 to D4 on 7 to 10 (the selected track
 0.45 the FM-1 is always these ten channels (0.42 to 0.44 had K1 AUDIO, STEREO or MULTI, and a turn reconnected it).
 A Mac sees one device, Terykons FM-1 with 10 inputs and 2 outputs.
 
-GLO again opens **SCREEN**: K1 THEME picks the screen's colours, at once, from ten palettes: TEAL (as it comes),
-AMBER (Terykons' until 0.25), CYAN, ICE, GREEN, LIME, VIOLET, PINK, RED and MONO, each shown under the knobs as
-a swatch of its two colours, the one shown framed. K2 SKY (0.29) picks HOME's sky: OFF (black, as before), DAY (a
-light blue sky, a sun flaring at each kick, soft clouds drifting slowly at the tempo's pace) or NIGHT (as it comes since
-0.30.2: a moon, stars twinkling at each hi-hat). Only the theme's two brightest colours change (values, the knob
-turned, the selected track, the steps and notes); the greys stay, REC stays red. K3 SHOW (0.44) picks how long the
+GLO again opens **SCREEN**: K1 THEME picks the screen's colours, at once, from eleven palettes: TEAL (as it comes),
+AMBER (Terykons' until 0.25), CYAN, ICE, GREEN, LIME, VIOLET, PINK, RED, MONO and AMBER MONO (0.46), each shown
+under the knobs as a swatch of its two colours, the one shown framed. In the first ten only the theme's two brightest
+colours change (values, the knob turned, the selected track, the steps and notes); the greys stay, REC stays red.
+**AMBER MONO** turns the whole screen into shades of one amber, an old terminal's: HOME's scene, the icons, REC and
+the tracks' colours too, each by its brightness (its swatch: three steps of the ramp). K2 SKY (0.29) picks HOME's sky:
+DAY (a blue sky paling to the horizon, a sun flaring at each kick, soft clouds drifting slowly at the tempo's pace) or
+NIGHT (as it comes since 0.30.2: a deep blue sky, a moon, stars twinkling at each hi-hat). SKY OFF (black) is gone in
+0.46: settings that had it come back NIGHT. K3 SHOW (0.44) picks how long the
 FM-1 plays with nothing touched before the show fills the screen (section 5, The show): OFF (never), 10 S, 30 S (as it
 comes), 1 MIN, 2 MIN. All three are saved with the settings (SAVE); settings from before 0.44 have SHOW at 30 S.
 The splash at power-on (the logo) keeps its own colours: it is drawn before the settings are read.
 
-![GLO's SCREEN page: THEME at TEAL, SKY at NIGHT, SHOW at 30 S, the ten palettes' swatches under them, TEAL framed](img/screen-theme.png "The SCREEN page")
+![GLO's SCREEN page: THEME at TEAL, SKY at NIGHT, SHOW at 30 S, the eleven palettes' swatches under them, TEAL framed](img/screen-theme.png "The SCREEN page")
 
 GLO once more opens DEBUG, the two cores' timings (section 11).
 
@@ -407,7 +414,7 @@ it when it changes the engine; a factory preset, and any sound from before 0.34,
 
 ## 5. The sequencer
 
-![HOME playing: four terricons on the ridge, S1 (rose, at the left, selected: white at its core, a marker and its name over its peak), S2 (orange), D1 (green) and D3 (blue), each bending with its sound; S1's level at the top right; TRK 01, CHORDS below](img/screen-seq.png "HOME: the terricons")
+![HOME playing at night: the mine behind (the chimney, the small headframe, the big one with its two red sheaves, the winding house with its windows lit), a yellow ribbon of light across the sky, the moon; S1 (rose, at the left, selected: a marker and its name over its top) and S2 (orange) in front, D1 (green) and D3 (blue) behind; S1's level at the bottom right; TRK 01, CHORDS below](img/screen-seq.png "HOME: the terricons and the mine")
 
 ![Step mode (SEQ) playing: the eight tracks' 16 steps a row each, S1 to S4 then D1 to D4, each in its track's colour, S1's row on a rose ground; each track's step playing lit, its notes flashing; a notch marks a chord; the four pages; STEP in the bottom band](img/screen-seq-steps.png "Step mode: every track")
 
@@ -428,35 +435,32 @@ four, its velocity and its length.
 A fresh FM-1's tracks are a lead (WAVESHAPE), a bass (VA VCF), chords (CHORDS) and a pluck (STRING), one voice each,
 and a kit: a kick (D1), a snare (D2), a closed hi-hat (D3) and an open one (D4).
 
-### HOME: the terricons (0.28) under the sky (0.29)
+### HOME: the terricons and the mine (0.28; 0.46)
 
-HOME opens on the song at a glance: a ridge of eight terricons, a track each, S1 at the left to D4 at the right on
-one ground line, each in a colour of its own (rose, orange, amber, yellow, green, teal, blue, violet, left to
-right). They are spoil heaps as the Donbas has them (since 0.29): their tops flat, a terrace on each slope, gullies
-running down them. Each has its own height and place; where they overlap, the lower one stands in front.
+HOME opens on the song at a glance: a Donbas mining town's skyline, its terricons a track each. Since 0.46 they stand
+in two rows on a plain: the four drum tracks behind (D1 to D4, left to right, smaller, in the haze), the four synth
+tracks in front (S1 to S4, bigger), each in a colour of its own (rose, orange, amber, yellow for S1 to S4; green,
+teal, blue, violet for D1 to D4). They are spoil heaps as the Donbas has them: rocky, flat-topped, gullies running
+down them, each its own height and shape; in each row the tallest stands behind the others.
 
-![HOME by day, in the simulator: a light blue sky, the sun at the top right, soft clouds drifting slowly, the terricons](img/home-day.gif "HOME by day") ![HOME at night, in the simulator: the moon at the top right, shimmering; stars coming out and fading; the terricons in their colours](img/home-night.gif "HOME at night")
+![HOME by day, in the simulator: a blue sky, the sun, clouds drifting, the mine behind the terricons, smoke from the chimney](img/home-day.gif "HOME by day") ![HOME at night, in the simulator: the moon, the stars, a ribbon of light waving, the sheaves turning, the winding house's windows lit](img/home-night.gif "HOME at night")
 
-- **The sky** (GLO's SCREEN, K2 SKY; 0.29): by DAY a light blue sky (0.30.2; 0.30.1 had none), its sun at the top
-  right flaring at each kick, three soft clouds drifting slowly across at the tempo's pace, low over the heaps' tops
-  (each its own shape, see-through, bright on top and greyer below, thinning at their edges, the sun showing through),
-  the heaps dark (their tracks' colours only on their rims, a little brighter as they sound; 0.29.1); by NIGHT, as it
-  comes (since 0.30.2), a clean crescent moon at the top right (its dark part the sky's, its glow by its lit edge),
-  its light shimmering, its glow breathing, a ripple of light going out from it now and again, and stars that come
-  out, shine a few seconds, fade and come out again elsewhere, twinkling, the brighter ones flashing at each hi-hat;
-  now and then a shooting star (0.29.1); OFF, black as before. With a sky the page moves on its own, about 20 times a
-  second while all is quiet.
-
+- **The mine** stands behind them (0.46): a headframe whose two sheaves turn while the song plays (an eighth of a turn
+  a beat; still when it stops), a smaller headframe and a gallery running up to the big one, a chimney smoking by
+  day, and the winding house, whose windows light up at night a few at a time, others every few seconds.
+- **The sky** (GLO's SCREEN, K2 SKY): by NIGHT, as it comes, a deep blue sky, the moon, stars twinkling at each
+  hi-hat, now and then a shooting star, and a yellow ribbon of light across it, waving with the synth tracks'
+  sound; the horizon glows rose and flares at each kick. By DAY a blue sky paling to the horizon, the sun flaring at
+  each kick, soft clouds drifting at the tempo's pace, the plain green and brown. With a sky the page moves on its
+  own, about 20 times a second while all is quiet.
 - **A track with no step on** in the pattern has no terricon; its place stays empty, so every one keeps its place.
-- **A quiet track's terricon** is its colour, dim and still. **A sounding one** lives: its slopes bend with the
-  track's own sound (measured before the mix, followed with an attack and a release), a glow under its line
-  brighter the louder. How it moves comes from its engine: a kick a strong quick bulge, its peak jumping up as it
-  hits, a snare a sharper one, a hi-hat small quick teeth, a bass big smooth waves, a pad slow ones.
+- **A quiet track's terricon** rests, its rim in its colour. **A sounding one** grows taller as it sounds and sinks
+  back as it fades, its rim brighter the louder (its own sound, measured before the mix; a drum's hit swells it).
 - **A muted track's terricon** (or one silenced by another's solo, the mixer) is grey and still.
-- **The selected track's terricon** is thicker, white at its core, with a marker and its name over its top; its
-  level, six segments in its colour, is at the right of the bottom band (0.29.1), under CPU, their edges in line.
-- **The scene is taller** (0.29.2): it goes on under the page, 28 rows more, so the heaps stand bigger, and HOME's
-  bottom band is half as high, its sound's name smaller. SELECT picks another.
+- **The selected track's terricon** has a thicker rim, a marker and its name over its top; its level, six segments
+  in its colour, is at the right of the bottom band, under CPU, their edges in line.
+- **The scene is taller** (0.29.2): it goes on under the page, 28 rows more, and HOME's bottom band is half as high,
+  its sound's name smaller. SELECT picks another track.
 - **The bottom band** (32 pixels high since 0.29.2): TRK 03 and its engine, MUTE / SOLO, CPU; its sound's name (a * once changed
   after its preset). A moment's message (TEMPO 120, PATTERN ...) takes its place, and while counting in IN 4 .. 1.
 - **K1 TEMPO** (30 to 300 BPM, a step is a 16th; the song's), **K2 SWING** (the selected track's, 50 % straight to
@@ -464,8 +468,9 @@ running down them. Each has its own height and place; where they overlap, the lo
   pattern, as before; their values show in the bottom band as they turn.
 
 The terricons redraw on their own while anything sounds, about 30 times a second (10 while the sound takes 75 % or
-more); still, nothing moves. In 0.27 HOME showed eight concentric rings, and before it the selected track as a
-piano roll; step mode (SEQ) shows every track's steps.
+more). Until 0.45 they stood in one row on a ridge under the sky alone; in 0.27 HOME showed eight concentric rings,
+and before it the selected track as a piano roll; step mode (SEQ) shows every track's steps. The scene's drawings
+(the headframes, the winding house) are in the brand book, docs/brand.
 
 A list over the page (the tracks, the patterns, a preset's slots, the presets' browser) stops it until the list
 goes.
@@ -484,8 +489,8 @@ chain playing on its own, or a pattern left to run.
 - **The rows go back towards the horizon** as the steps go on, one row a step, smaller, closer together and dimmer
   the further they go: the rhythm a range of hills going away. The newest row is at the front, growing as its step
   plays. The rows in front hide the ones behind them.
-- **The sky** is HOME's (K2 SKY): the stars and the moon at NIGHT, the sun and the clouds by DAY, black with SKY
-  OFF. The horizon glows in the pattern's colour, and flares at each kick.
+- **The sky** is HOME's (K2 SKY): the stars and the moon at NIGHT, the sun and the clouds by DAY. The horizon glows
+  in the pattern's colour, and flares at each kick.
 - **A new pattern** (a chain moving on, a pattern picked by MIDI) shows its number for a moment, P03, and a chain's
   patterns under it, the one playing lit.
 
@@ -589,7 +594,8 @@ stopped. SEQ let go then does not switch step mode.
 A step can have its own value of a track's knobs: a parameter lock. It holds from the step until the track's next step
 that plays or locks; a step that plays without locks brings the track's own knobs back, and so does stopping.
 
-- **LOCK mode:** tap EDIT (lit while on). On every page the white keys are then the selected track's steps (OCT- and
+- **LOCK mode:** hold EDIT for 0.4 s and let it go (0.46; a tap until 0.45; a tap now opens the sound pages), lit
+  while on. On every page the white keys are then the selected track's steps (OCT- and
   OCT+ the other pages of 16), the black keys the tracks, as in step mode. A step locked or held is lit, one with a
   note half lit. The bottom band shows the 16 steps (a note in the track's colour, a lock marked white) and LOCK.
 - **A lock:** hold a step (or several) and turn a knob: each held step locks it, from its own lock or the track's
@@ -899,6 +905,27 @@ lights the white keys one after another, first to last, then all of them for a m
 shown; SAVE FAILED lights none. A firmware update
 keeps them (settings saved by 0.12 load with the effect at rest).
 
+### Backup and the librarian (0.46)
+
+Over the USB cable a computer can keep Terykons' work as files: the sixteen patterns (pattern01 to pattern16), the 64
+user sounds (preset01 to preset64) and the settings (settings: GLO's, the mixer, the tracks' sounds, the tempo, the
+pattern it was on). In Chrome or Edge, open the site's companion page
+(https://gravkode.github.io/gravkode-fm1/companion/), connect the FM-1 and allow MIDI:
+
+- **Back up all** saves every file in one zip (TERYKONS-0.46.0-date.zip). Nothing on the FM-1 changes.
+- **Restore from a backup** sends a zip's files back, by name; with **Send only what changed** the ones the FM-1
+  already has as they are are skipped. A pattern empty in the backup is emptied. Only while stopped (PLAY): playing,
+  the page says so and nothing is written.
+- **One file at a time:** download one pattern or sound, or replace it with another, also from another FM-1: a
+  pattern copied to another number, a sound passed on. Delete empties a pattern.
+
+What goes over is what SAVE kept: edits not yet saved are not in a backup. A pattern or a sound written from the
+computer is written whole or not at all (a cable pulled leaves the old one); the pattern on screen is loaded again,
+its unsaved edits gone with it, and the bottom band says USB PATTERN 05 (or PRESET 12). The settings come last: once
+the computer has been quiet for 3 s, the FM-1 restarts with them (SETTINGS IN RESTARTING; SAVE does nothing until
+then). A sound slot empty in the backup is left as it is (the FM-1 can't empty one). The page is fm1-base's, the same
+for every firmware with these services; a script can do the same (base/tools/fm1_companion.py: ls, get, put, rm).
+
 ---
 
 ## 10. MIDI and USB audio
@@ -970,7 +997,14 @@ the FM-1's cores. With the effect off, the sounding Plaits voices are split betw
 it runs on the second core, a 24-sample chunk behind the voices, while the first renders them (0.32: its reverb and
 echo alone, about a quarter of what all of Beads took); the voices go to whichever core has room. Nothing is added to the latency,
 and the sound is the same on one core or two. GLO five times opens DEBUG (after GLO, MIDI, USB and SCREEN), where K1 selects one/two-core processing and K2
-resets peaks and counters. These debug choices are temporary.
+resets peaks and counters. These two choices are temporary.
+
+**396 MHz (0.46).** DEBUG's K3 picks the CPU's clock for the next start: 360 MHz (the FM-1's own, as it comes) or 396
+MHz, a tenth more time for the sound. SAVE keeps it, as GLO's settings; switch the FM-1 off and on and DEBUG shows MHZ
+396 (NEXT 396 until then; the bottom band says CPU 396 MHZ: SAVE, RESTART). 396 is above what JieLi rate the chip for in
+mass production, and Terykons at 396 is not yet measured on an FM-1: try it, and go back if anything is wrong. An FM-1
+whose start fails starts at 360 the next time (fm1-base's boot guard), and DEBUG shows MHZ 360; turn K3 back, SAVE. The simulator and the browser always run as
+at 360.
 
 Off (both AMOUNTs at 0, its tails died away), the effect is bypassed and costs nothing. If a block takes over 90% of its
 time, Terykons takes a voice: a synth track's before a drum's; one let go first, else the oldest. It fades out over 3 ms, so there is no click, and
@@ -1008,6 +1042,9 @@ AMOUNTs at 0 stop anything new going in; what is in rings out.
 Started but out of reach over USB: hold REC while switching on (update mode), then install.
 
 **The keys play no notes:** step mode is on (SEQ lit): press SEQ until it goes out (or HOME).
+
+**HOME doesn't reach the sound pages (0.46):** EDIT opens them now; HOME is home (the terricons, TEMPO). LOCK is EDIT
+held for 0.4 s.
 
 **The sequencer plays nothing:** the steps past the LENGTH don't play (they show as dots); a MIDI clock coming in
 leads it (MIDI CLOCK on SEQ): start it from there.

@@ -1,6 +1,7 @@
 # GLO's SCREEN page (0.25.1, GLO again): K1 THEME, the screen's colours: device/gfx.c's palettes in the knob's order,
 # the app's own (TEAL) first; shown at once, saved with the settings, as it was after a restart. GLO again: DEBUG.
-# (0.29) K2 SKY, HOME's sky: OFF, DAY, NIGHT (as it comes since 0.30.2); saved too.
+# (0.29) K2 SKY, HOME's sky: DAY, NIGHT (as it comes since 0.30.2; 0.46: OFF gone); saved too. (0.46) THEME's last, AMBER MONO:
+# the whole screen in shades of amber.
 #   tools/build.py terykons --host, then
 #   terykons/build/host/terykons_host terykons/tests/theme.txt terykons/build/host
 wait 600
@@ -40,6 +41,21 @@ wait 30
 expect palette 7
 expect sky 1
 shot theme-ice.png
+# (0.46) the knob's end: AMBER MONO (the whole screen in one hue, app_blit_filter); one back MONO; ICE again
+turn K1 20
+wait 30
+expect palette 10
+expect theme 11
+said THEME AMBER MONO
+shot theme-amber-mono.png
+turn K1 -1
+wait 30
+expect palette 4
+said THEME MONO
+turn K1 -6
+wait 30
+expect palette 7
+said THEME ICE
 # saved; a restart: ICE again
 tap SAVE
 wait 100
@@ -77,8 +93,8 @@ turn K1 -9
 wait 30
 expect palette 6
 expect theme 7
-# (0.29) K2 SKY: NIGHT at first (0.30.2), no further right; left DAY, then OFF, no further; right DAY again; saved,
-# a restart: DAY
+# (0.29) K2 SKY: NIGHT at first (0.30.2), no further right; left DAY, no further (0.46: OFF gone); right NIGHT,
+# left DAY again; saved, a restart: DAY
 expect sky 1
 listen
 turn K2 1
@@ -91,12 +107,12 @@ expect sky 3
 said SKY DAY
 turn K2 -1
 wait 30
-expect sky 2
-said SKY OFF
-turn K2 -1
-wait 30
-expect sky 2
+expect sky 3
 turn K2 1
+wait 30
+expect sky 1
+said SKY NIGHT
+turn K2 -1
 wait 30
 expect sky 3
 expect dirty 1

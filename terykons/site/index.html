@@ -1,0 +1,540 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<!-- Terykons' front page (fm1-base's tools/make_site.py takes it as it is, {{VERSION}} and {{PKG}} filled in). English
+     and Ukrainian side by side (lang="en" / lang="uk"), one shown; the hero's terricons drawn live on a canvas, as the
+     firmware's show draws them. No outside host: the fonts are the site's own (fonts/), the pictures the manual's. -->
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terykons · firmware for the M-VAVE FM-1</title>
+<meta name="description" content="Terykons turns the M-VAVE FM-1 into a hybrid DSP synthesizer and groovebox: 24 Plaits engines on eight tracks, a sequencer with parameter locks, reverb and echo after Beads, and every track on its own USB input. Free and open source.">
+<meta name="theme-color" content="#050608">
+<meta property="og:title" content="Terykons · firmware for the M-VAVE FM-1">
+<meta property="og:description" content="A hybrid DSP synthesizer and groovebox for the M-VAVE FM-1. Install it from the browser.">
+<meta property="og:image" content="manual/img/screen-seq.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root {
+  --bg: #050608; --bg-2: #0a0c11; --card: #0d1016; --line: #1b2029; --line-2: #262c37;
+  --text: #eef1f5; --muted: #9aa3b1; --faint: #6b7483;
+  --teal: #1ec4aa; --teal-hi: #7eedd6; --on-teal: #032019;
+  --s1: #ff3d7f; --s2: #ff6a3d; --s3: #ffa62b; --s4: #ffe14a; --d1: #4be37a; --d2: #1ec4aa; --d3: #3d9bff; --d4: #9b6bff;
+  --radius: 14px; --wrap: 1120px;
+  --head: 'Barlow Semi Condensed', 'Avenir Next Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
+  --body: 'Barlow', 'Avenir Next', 'Segoe UI', Roboto, system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+html[data-lang="en"] [lang="uk"], html[data-lang="uk"] [lang="en"] { display: none !important; }
+a { color: var(--teal-hi); text-underline-offset: 3px; }
+a:hover { color: #fff; }
+:focus-visible { outline: 2px solid var(--teal-hi); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+h1, h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1.08; letter-spacing: .01em; margin: 0; }
+h2 { font-size: clamp(30px, 4.4vw, 46px); }
+h3 { font-size: 22px; }
+.eyebrow { font: 600 13px/1.2 var(--head); letter-spacing: .14em; text-transform: uppercase; color: var(--teal); }
+.lead { color: var(--muted); font-size: 19px; max-width: 62ch; }
+.nw { white-space: nowrap; }
+.skip { position: absolute; left: -9999px; top: 8px; background: var(--teal); color: var(--on-teal); padding: 8px 14px; border-radius: 8px; z-index: 50; }
+.skip:focus { left: 12px; }
+
+/* the bar on top */
+.bar { position: sticky; top: 0; z-index: 30; background: rgba(5, 6, 8, .78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,.06); }
+.bar .wrap { display: flex; align-items: center; gap: 18px; height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font: 700 20px/1 var(--head); letter-spacing: .08em; }
+.brand svg { width: 34px; height: 22px; }
+.nav { display: flex; gap: 22px; margin-left: 12px; }
+.nav a { color: var(--muted); text-decoration: none; font: 600 15px/1 var(--head); letter-spacing: .04em; padding: 10px 0; }
+.nav a:hover { color: var(--text); }
+.bar .end { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.langs { display: inline-flex; border: 1px solid var(--line-2); border-radius: 999px; padding: 3px; }
+.langs button { appearance: none; border: 0; background: transparent; color: var(--muted); font: 700 13px/1 var(--head); letter-spacing: .08em; min-width: 46px; height: 34px; border-radius: 999px; cursor: pointer; }
+.langs button[aria-pressed="true"] { background: var(--line-2); color: var(--text); }
+.gh { display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; color: var(--muted); border-radius: 10px; }
+.gh:hover { color: var(--text); background: var(--line); }
+.gh svg { width: 22px; height: 22px; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 22px; border-radius: 12px; font: 700 17px/1 var(--head); letter-spacing: .04em; text-decoration: none; cursor: pointer; transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .18s ease; }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn.primary { background: var(--teal); color: var(--on-teal); }
+.btn.primary:hover { background: var(--teal-hi); color: var(--on-teal); }
+.btn.ghost { border: 1px solid var(--line-2); color: var(--text); background: rgba(255,255,255,.02); }
+.btn.ghost:hover { border-color: var(--teal); color: #fff; }
+.btn.small { min-height: 40px; padding: 0 16px; font-size: 15px; border-radius: 10px; }
+@media (prefers-reduced-motion: no-preference) { .btn:active { transform: translateY(1px); } }
+
+/* the hero */
+.hero { position: relative; min-height: min(92vh, 820px); display: flex; align-items: flex-end; overflow: hidden; border-bottom: 1px solid var(--line); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,6,8,.82) 0%, rgba(5,6,8,.45) 46%, rgba(5,6,8,0) 72%); pointer-events: none; }
+.hero .wrap { position: relative; z-index: 2; width: 100%; padding-top: 120px; padding-bottom: clamp(48px, 10vh, 110px); }
+.hero h1 { font-size: clamp(64px, 12vw, 148px); letter-spacing: .06em; line-height: .9; margin: 14px 0 18px; text-shadow: 0 2px 30px rgba(0,0,0,.6); }
+.hero .sub { font: 600 clamp(22px, 2.6vw, 30px)/1.2 var(--head); color: #fff; max-width: 32ch; margin: 0 0 14px; }
+.hero .lead { color: #c7cdd6; max-width: 52ch; text-shadow: 0 1px 12px rgba(0,0,0,.8); }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 14px; }
+.hero .note { color: var(--muted); font-size: 15px; }
+.badge { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(30,196,170,.4); background: rgba(30,196,170,.08); color: var(--teal-hi); padding: 6px 12px; border-radius: 999px; font: 600 13px/1 var(--head); letter-spacing: .08em; text-transform: uppercase; }
+.badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 10px var(--teal); }
+
+/* sections */
+section { padding: clamp(72px, 10vw, 120px) 0; border-bottom: 1px solid var(--line); }
+.head { display: grid; gap: 14px; margin-bottom: 44px; max-width: 760px; }
+.grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; transition: border-color .2s ease, transform .2s ease; }
+.card:hover { border-color: var(--line-2); }
+.card .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 16px; background: rgba(255,255,255,.04); }
+.card .ic svg { width: 24px; height: 24px; }
+.card p { color: var(--muted); margin: 10px 0 0; font-size: 16px; }
+
+/* the screens */
+.shots { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.shot { margin: 0; }
+.frame { background: #000; border-radius: 16px; padding: 12px; border: 1px solid var(--line-2); box-shadow: 0 0 0 6px #0b0d12, 0 18px 40px rgba(0,0,0,.5); }
+.frame img { display: block; width: 100%; height: auto; aspect-ratio: 1; image-rendering: pixelated; image-rendering: crisp-edges; border-radius: 4px; }
+.shot figcaption { color: var(--muted); font-size: 15px; margin-top: 14px; padding: 0 4px; }
+.shot figcaption b { display: block; color: var(--text); font: 700 17px/1.3 var(--head); letter-spacing: .02em; }
+
+/* USB */
+.usb { display: grid; gap: 40px; grid-template-columns: 1.05fr 1fr; align-items: center; }
+.lanes { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: grid; gap: 8px; }
+.lane { display: grid; grid-template-columns: 46px 1fr auto; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 10px; background: rgba(255,255,255,.025); }
+.lane .n { font: 700 15px/1 var(--head); color: var(--muted); text-align: right; }
+.lane .bar2 { height: 10px; border-radius: 6px; background: var(--c); opacity: .85; position: relative; overflow: hidden; }
+.lane .bar2::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 10px, rgba(0,0,0,.35) 10px 12px); }
+.lane .t { font: 700 15px/1 var(--head); letter-spacing: .06em; min-width: 54px; color: var(--c); }
+.lane.mix .bar2 { background: linear-gradient(90deg, var(--s1), var(--s3), var(--d1), var(--d3), var(--d4)); }
+.lane.mix .t { color: #fff; }
+@media (prefers-reduced-motion: no-preference) {        /* the lanes move as meters while they are on screen */
+  .lanes.in .bar2 { transform-origin: left center; animation: meter var(--d, 1.3s) ease-in-out infinite alternate; animation-delay: var(--w, 0s); }
+  @keyframes meter { 0% { transform: scaleX(.42); } 55% { transform: scaleX(.86); } 100% { transform: scaleX(.64); } }
+}
+.ticks { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; }
+.ticks li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; color: var(--muted); }
+.ticks svg { width: 20px; height: 20px; color: var(--teal); margin-top: 3px; }
+.tip { margin-top: 22px; border-left: 3px solid var(--teal); padding: 12px 16px; background: rgba(30,196,170,.06); border-radius: 0 10px 10px 0; color: #cdd3dc; font-size: 15px; }
+
+/* install */
+.steps { display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); counter-reset: s; }
+.step { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px 24px; }
+.step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--teal); color: var(--teal-hi); font: 700 18px/1 var(--head); margin-bottom: 16px; }
+.step p { margin: 8px 0 0; color: var(--muted); }
+.after { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; color: var(--muted); font-size: 15px; }
+.after code { background: var(--line); padding: 3px 7px; border-radius: 6px; color: var(--text); font-size: 14px; }
+
+/* news, feedback, credits */
+.news { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+.news li { display: grid; grid-template-columns: 92px 1fr; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.news li:last-child { border-bottom: 0; }
+.news .v { font: 700 18px/1.3 var(--head); color: var(--teal-hi); letter-spacing: .04em; }
+.news p { margin: 0; color: var(--muted); }
+.news p b { color: var(--text); font-weight: 600; }
+.two { display: grid; gap: 40px; grid-template-columns: 1fr 1fr; align-items: start; }
+.feedback { background: linear-gradient(135deg, rgba(30,196,170,.12), rgba(155,107,255,.10)); border: 1px solid var(--line-2); border-radius: 18px; padding: 32px; }
+.feedback p { color: #cdd3dc; margin: 12px 0 22px; }
+.credits p { color: var(--muted); font-size: 15.5px; }
+details { margin-top: 12px; }
+summary { cursor: pointer; color: var(--teal-hi); font: 600 15px/1.4 var(--head); letter-spacing: .02em; }
+pre { white-space: pre-wrap; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 16px; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+footer { padding: 40px 0 56px; color: var(--faint); font-size: 14px; }
+footer .wrap { display: grid; gap: 10px; }
+footer a { color: var(--muted); }
+
+@media (max-width: 960px) {
+  .usb, .two { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  .nav { display: none; }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .hero::after { background: linear-gradient(0deg, rgba(5,6,8,.92) 0%, rgba(5,6,8,.6) 55%, rgba(5,6,8,.1) 100%); }
+  .hero .wrap { padding-top: 200px; }
+  .bar .install-top { display: none; }
+  .news li { grid-template-columns: 1fr; gap: 4px; }
+  .lane { grid-template-columns: 34px 1fr auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span lang="en">Skip to the content</span><span lang="uk">До змісту</span></a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Terykons">
+      <svg viewBox="0 0 34 22" aria-hidden="true"><path d="M1 21 L8 7 L11 7 L17 21 Z" fill="#ff3d7f"/><path d="M9 21 L16 3 L19 3 L26 21 Z" fill="#1ec4aa"/><path d="M19 21 L25 10 L27 10 L33 21 Z" fill="#9b6bff"/></svg>
+      TERYKONS
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#inside"><span lang="en">Inside</span><span lang="uk">Що всередині</span></a>
+      <a href="#screens"><span lang="en">Screens</span><span lang="uk">Екрани</span></a>
+      <a href="#usb">USB</a>
+      <a href="#install"><span lang="en">Install</span><span lang="uk">Встановлення</span></a>
+      <a href="manual/"><span lang="en">Manual</span><span lang="uk">Посібник</span></a>
+    </nav>
+    <div class="end">
+      <div class="langs" role="group" aria-label="Language / Мова">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="uk" aria-pressed="false">УКР</button>
+      </div>
+      <a class="btn primary small install-top" href="install/"><span lang="en">Install</span><span lang="uk">Встановити</span></a>
+      <a class="gh" href="https://github.com/gravkode/gravkode-fm1" aria-label="Source on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero" id="top">
+  <canvas id="ridge" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="badge"><i></i><span lang="en">Firmware for the M-VAVE <span class="nw">FM-1</span> · {{VERSION}}</span><span lang="uk">Прошивка для M-VAVE <span class="nw">FM-1</span> · {{VERSION}}</span></span>
+    <h1>TERYKONS</h1>
+    <p class="sub"><span lang="en">A hybrid DSP synthesizer and groovebox</span><span lang="uk">Гібридний DSP-синтезатор і грувбокс</span></p>
+    <p class="lead"><span lang="en">Twenty-four Plaits engines on eight tracks, a sequencer with parameter locks, reverb and echo after Beads, and every track on its own USB input. Free and open source.</span><span lang="uk">Двадцять чотири рушії Plaits на восьми доріжках, секвенсор із параметр-локами, реверб і ехо за Beads, і кожна доріжка на окремому USB-вході. Вільна й відкрита.</span></p>
+    <div class="ctas">
+      <a class="btn primary" href="install/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span lang="en">Install from the browser</span><span lang="uk">Встановити з браузера</span></a>
+      <a class="btn ghost" href="emu/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span lang="en">Try it in your browser</span><span lang="uk">Спробувати в браузері</span></a>
+    </div>
+    <p class="note"><span lang="en">Chrome or Edge and a USB data cable. No account, no app. The stock firmware goes back from the same page.</span><span lang="uk">Chrome або Edge і USB-кабель для даних. Без акаунта й застосунків. Заводську прошивку можна повернути з тієї ж сторінки.</span></p>
+  </div>
+</div>
+
+<section id="inside">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow"><span lang="en">Inside</span><span lang="uk">Що всередині</span></span>
+      <h2><span lang="en">A whole studio on a pocket keyboard</span><span lang="uk">Ціла студія на кишеньковій клавіатурі</span></h2>
+      <p class="lead"><span lang="en">Named after the terricons, the spoil-heap hills of the Donbas: they rise on its screen, a hill for every track, moving with its sound.</span><span lang="uk">Назва — від териконів, гір-відвалів Донбасу: вони постають на екрані, по горі на кожну доріжку, і рухаються разом зі звуком.</span></p>
+    </div>
+    <div class="grid">
+      <article class="card reveal"><div class="ic" style="color:var(--s1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12c2.5-6 4.5-6 7 0s4.5 6 7 0 4.5-6 6-3"/></svg></div>
+        <h3><span lang="en">24 sound engines</span><span lang="uk">24 звукові рушії</span></h3>
+        <p><span lang="en">All of Mutable Instruments Plaits: virtual analog, FM and three 6-operator DX banks, grains, wavetables, chords, speech, strings, modal, particles, chiptune.</span><span lang="uk">Увесь Mutable Instruments Plaits: віртуальний аналог, FM і три 6-операторні банки DX, гранули, вейвтейбли, акорди, мова, струни, модальні резонатори, частинки, чіптюн.</span></p></article>
+      <article class="card reveal"><div class="ic" style="color:var(--s3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/><circle cx="8" cy="6" r="1.6" fill="currentColor"/><circle cx="15" cy="10" r="1.6" fill="currentColor"/><circle cx="11" cy="14" r="1.6" fill="currentColor"/><circle cx="17" cy="18" r="1.6" fill="currentColor"/></svg></div>
+        <h3><span lang="en">Eight tracks</span><span lang="uk">Вісім доріжок</span></h3>
+        <p><span lang="en">Four synth tracks, each its own engine, envelope and LFO, four voices shared out; four drum tracks of kick, snare and hi-hat models with drive.</span><span lang="uk">Чотири синтові доріжки, у кожної свій рушій, обвідна й LFO, чотири голоси на всіх; чотири барабанні — моделі бочки, малого й хай-хета з драйвом.</span></p></article>
+      <article class="card reveal"><div class="ic" style="color:var(--d1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="3.2" height="12" rx="1"/><rect x="8.2" y="6" width="3.2" height="12" rx="1" fill="currentColor"/><rect x="13.4" y="6" width="3.2" height="12" rx="1"/><rect x="18.6" y="6" width="3.2" height="12" rx="1" fill="currentColor"/></svg></div>
+        <h3><span lang="en">A sequencer that plays</span><span lang="uk">Секвенсор, що грає</span></h3>
+        <p><span lang="en">64 steps on the white keys like a TR, polymeters, chords, live and step recording, parameter locks, sixteen patterns, chains, tap tempo, MIDI clock in and out.</span><span lang="uk">64 кроки на білих клавішах, як у TR, поліметрія, акорди, живий і покроковий запис, параметр-локи, шістнадцять патернів, ланцюжки, tap tempo, MIDI clock на вхід і вихід.</span></p></article>
+      <article class="card reveal"><div class="ic" style="color:var(--d3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="15" rx="9" ry="3.2"/><ellipse cx="12" cy="15" rx="5" ry="1.6"/><path d="M12 3v7"/></svg></div>
+        <h3><span lang="en">Reverb, echo, tape</span><span lang="uk">Реверб, ехо, стрічка</span></h3>
+        <p><span lang="en">Beads' reverb and an echo in time, coloured by Beads' four media from digital to dirty tape. Each track sends its own share.</span><span lang="uk">Реверб Beads і ехо в темп, у кольорах чотирьох середовищ Beads — від цифрового до «брудної» стрічки. Кожна доріжка посилає свою частку.</span></p></article>
+      <article class="card reveal"><div class="ic" style="color:var(--s4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 4v16M12 4v16M18 4v16"/><rect x="4" y="13" width="4" height="3" rx="1" fill="currentColor"/><rect x="10" y="7" width="4" height="3" rx="1" fill="currentColor"/><rect x="16" y="11" width="4" height="3" rx="1" fill="currentColor"/></svg></div>
+        <h3><span lang="en">Mixer and pan</span><span lang="uk">Мікшер і панорама</span></h3>
+        <p><span lang="en">Faders, sends, mutes and solos on the keys, and each track's place in the stereo field.</span><span lang="uk">Фейдери, посили, м'ют і соло на клавішах і місце кожної доріжки в стереопанорамі.</span></p></article>
+      <article class="card reveal"><div class="ic" style="color:var(--d4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 18h3v-4h3v-4h3V6h3v4h4"/></svg></div>
+        <h3><span lang="en">Arpeggiator</span><span lang="uk">Арпеджіатор</span></h3>
+        <p><span lang="en">Six modes in time, up to four octaves, gate and hold, on every synth track; the keys, MIDI in and chord steps through it.</span><span lang="uk">Шість режимів у темп, до чотирьох октав, gate і hold на кожній синтовій доріжці; через нього — клавіші, MIDI-вхід і кроки з акордами.</span></p></article>
+      <article class="card reveal"><div class="ic" style="color:var(--s2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="8.5" cy="10" r="1.2" fill="currentColor"/><circle cx="12" cy="8.2" r="1.2" fill="currentColor"/><circle cx="15.5" cy="10" r="1.2" fill="currentColor"/><circle cx="9.5" cy="14" r="1.2" fill="currentColor"/><circle cx="14.5" cy="14" r="1.2" fill="currentColor"/></svg></div>
+        <h3><span lang="en">Presets and MIDI</span><span lang="uk">Пресети й MIDI</span></h3>
+        <p><span lang="en">Four factory sounds an engine and 64 of your own; MIDI in and out over USB and the TRS jacks, with velocity, clock and a channel a track.</span><span lang="uk">Чотири заводські звуки на рушій і 64 власні; MIDI на вхід і вихід через USB і TRS-гнізда, з велосити, клоком і каналом на доріжку.</span></p></article>
+      <article class="card reveal"><div class="ic" style="color:var(--teal)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 19 7 10l3 4 4-9 4 8 2-3 2 9z"/></svg></div>
+        <h3><span lang="en">The show</span><span lang="uk">Шоу</span></h3>
+        <p><span lang="en">Leave it playing and the screen becomes a range of terricons, a row a step, drifting off to the horizon, like the one above.</span><span lang="uk">Лиште його грати — і екран стає грядою териконів: ряд за кожен крок, що відпливає до горизонту, як нагорі сторінки.</span></p></article>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow"><span lang="en">On the <span class="nw">FM-1</span>'s screen</span><span lang="uk">На екрані <span class="nw">FM-1</span></span></span>
+      <h2><span lang="en">Every page drawn for its 240 pixels</span><span lang="uk">Кожна сторінка намальована для її 240 пікселів</span></h2>
+    </div>
+    <div class="shots">
+      <figure class="shot reveal"><div class="frame"><img src="manual/img/screen-seq.png" width="240" height="240" loading="lazy" alt="HOME at night: the mine behind, its headframe and winding house lit, a ribbon of light in the sky, the terricons of the tracks in front" data-alt-uk="HOME уночі: шахта позаду, копер і підйомна машина зі світлом, стрічка світла в небі, терикони доріжок попереду"></div>
+        <figcaption><b>HOME</b><span lang="en">A mining town at night, a terricon a track</span><span lang="uk">Шахтарське місто вночі, терикон на доріжку</span></figcaption></figure>
+      <figure class="shot reveal"><div class="frame"><img src="manual/img/screen-show.png" width="240" height="240" loading="lazy" alt="The show: rows of terricons in the tracks' colours going off to a pink horizon under the moon" data-alt-uk="Шоу: ряди териконів у кольорах доріжок відпливають до рожевого горизонту під місяцем"></div>
+        <figcaption><b>SHOW</b><span lang="en">The music as a range of hills</span><span lang="uk">Музика як гряда пагорбів</span></figcaption></figure>
+      <figure class="shot reveal"><div class="frame"><img src="manual/img/screen-fx-hall.png" width="240" height="240" loading="lazy" alt="The effect's page: the terricons over a lake, the reverb's rings on it" data-alt-uk="Сторінка ефекту: терикони над озером, на ньому кола реверберації"></div>
+        <figcaption><b>FX</b><span lang="en">The reverb as rings on a lake</span><span lang="uk">Реверб — кола на озері</span></figcaption></figure>
+      <figure class="shot reveal"><div class="frame"><img src="manual/img/screen-playing.png" width="240" height="240" loading="lazy" alt="A chord on CHORDS: its inversion, wave and chord knobs" data-alt-uk="Акорд на CHORDS: ручки обернення, хвилі й акорду"></div>
+        <figcaption><b>OSC</b><span lang="en">A chord, its knobs as you turn them</span><span lang="uk">Акорд і його ручки під пальцями</span></figcaption></figure>
+      <figure class="shot reveal"><div class="frame"><img src="manual/img/screen-seq-steps.png" width="240" height="240" loading="lazy" alt="Step mode: the steps of all eight tracks in their colours" data-alt-uk="Покроковий режим: кроки всіх восьми доріжок у їхніх кольорах"></div>
+        <figcaption><b>SEQ</b><span lang="en">Every track's steps at once</span><span lang="uk">Кроки всіх доріжок разом</span></figcaption></figure>
+      <figure class="shot reveal"><div class="frame"><img src="manual/img/screen-seq-notes.png" width="240" height="240" loading="lazy" alt="The piano roll of a synth track" data-alt-uk="Піаноролик синтової доріжки"></div>
+        <figcaption><b>NOTES</b><span lang="en">A track's notes as a piano roll</span><span lang="uk">Ноти доріжки як піаноролик</span></figcaption></figure>
+      <figure class="shot reveal"><div class="frame"><img src="manual/img/screen-mixer.png" width="240" height="240" loading="lazy" alt="The mixer: a fader, a meter, mute and solo for each track, the send and return" data-alt-uk="Мікшер: фейдер, індикатор, м'ют і соло для кожної доріжки, посил і повернення"></div>
+        <figcaption><b>MIXER</b><span lang="en">Faders, meters, sends, mutes</span><span lang="uk">Фейдери, індикатори, посили, м'ют</span></figcaption></figure>
+      <figure class="shot reveal"><div class="frame"><img src="manual/img/screen-arp.png" width="240" height="240" loading="lazy" alt="The arpeggiator: its notes as a ladder, its mode, rate and octaves" data-alt-uk="Арпеджіатор: його ноти драбиною, режим, швидкість і октави"></div>
+        <figcaption><b>ARP</b><span lang="en">The arpeggio as a ladder</span><span lang="uk">Арпеджіо як драбина</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="usb">
+  <div class="wrap usb">
+    <div class="reveal">
+      <span class="eyebrow"><span lang="en">Multitrack over USB</span><span lang="uk">Мультитрек по USB</span></span>
+      <h2 style="margin-top:14px"><span lang="en">Every track on its own input</span><span lang="uk">Кожна доріжка — на окремому вході</span></h2>
+      <p class="lead" style="margin-top:16px"><span lang="en">Plug the <span class="nw">FM-1</span> into a computer and it is a sound card with ten inputs: the mix on <span class="nw">1–2</span>, each of the eight tracks on <span class="nw">3–10</span>, dry and after its fader. No driver.</span><span lang="uk">Підключіть <span class="nw">FM-1</span> до комп'ютера — і це звукова карта з десятьма входами: мікс на <span class="nw">1–2</span>, кожна з восьми доріжок на <span class="nw">3–10</span>, суха й після свого фейдера. Без драйверів.</span></p>
+      <ul class="ticks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><span><span lang="en">On the computer's own clock: Ableton Live or any DAW records all ten as one take, whatever it plays through.</span><span lang="uk">На власному годиннику комп'ютера: Ableton Live чи будь-яка DAW записує всі десять одним дублем, хоч би через що вона грала.</span></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><span><span lang="en">The work runs on the <span class="nw">FM-1</span>'s second core: recording costs the sound nothing.</span><span lang="uk">Уся робота — на другому ядрі <span class="nw">FM-1</span>: запис нічого не забирає у звуку.</span></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><span><span lang="en">The computer plays back through the <span class="nw">FM-1</span>'s speaker and headphones too.</span><span lang="uk">Комп'ютер також грає через динамік і навушники <span class="nw">FM-1</span>.</span></span></li>
+      </ul>
+      <p class="tip"><span lang="en">On a Mac, set the DAW's Mic Mode to <b>Standard</b> in Control Center, not Voice Isolation: that one gates the first two inputs.</span><span lang="uk">На Mac у Пункті керування поставте для DAW режим мікрофона <b>«Стандартний»</b>, а не «Ізоляція голосу»: той глушить перші два входи.</span></p>
+    </div>
+    <div class="lanes reveal" role="img" aria-label="The ten USB inputs: 1-2 the mix, 3 S1, 4 S2, 5 S3, 6 S4, 7 D1, 8 D2, 9 D3, 10 D4">
+      <div class="lane mix"><span class="n">1–2</span><span class="bar2" style="--d:1.1s;--w:-0.00s"></span><span class="t">MIX</span></div>
+      <div class="lane" style="--c:var(--s1)"><span class="n">3</span><span class="bar2" style="--d:.9s;--w:-0.37s"></span><span class="t">S1</span></div>
+      <div class="lane" style="--c:var(--s2)"><span class="n">4</span><span class="bar2" style="--d:1.6s;--w:-0.74s"></span><span class="t">S2</span></div>
+      <div class="lane" style="--c:var(--s3)"><span class="n">5</span><span class="bar2" style="--d:.7s;--w:-1.11s"></span><span class="t">S3</span></div>
+      <div class="lane" style="--c:var(--s4)"><span class="n">6</span><span class="bar2" style="--d:2.2s;--w:-0.18s"></span><span class="t">S4</span></div>
+      <div class="lane" style="--c:var(--d1)"><span class="n">7</span><span class="bar2" style="--d:.47s;--w:-0.55s"></span><span class="t">D1</span></div>
+      <div class="lane" style="--c:var(--d2)"><span class="n">8</span><span class="bar2" style="--d:.94s;--w:-0.92s"></span><span class="t">D2</span></div>
+      <div class="lane" style="--c:var(--d3)"><span class="n">9</span><span class="bar2" style="--d:.35s;--w:-1.29s"></span><span class="t">D3</span></div>
+      <div class="lane" style="--c:var(--d4)"><span class="n">10</span><span class="bar2" style="--d:1.88s;--w:-0.36s"></span><span class="t">D4</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow"><span lang="en">Install</span><span lang="uk">Встановлення</span></span>
+      <h2><span lang="en">On your <span class="nw">FM-1</span> in a minute</span><span lang="uk">На вашому <span class="nw">FM-1</span> за хвилину</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3><span lang="en">Open the installer</span><span lang="uk">Відкрийте інсталятор</span></h3><p><span lang="en">In Chrome or Edge on a computer.</span><span lang="uk">У Chrome або Edge на комп'ютері.</span></p></div>
+      <div class="step reveal"><h3><span lang="en">Connect the <span class="nw">FM-1</span></span><span lang="uk">Підключіть <span class="nw">FM-1</span></span></h3><p><span lang="en">With a USB data cable; allow MIDI when the browser asks.</span><span lang="uk">USB-кабелем для даних; дозвольте MIDI, коли браузер спитає.</span></p></div>
+      <div class="step reveal"><h3><span lang="en">Press Install</span><span lang="uk">Натисніть «Встановити»</span></h3><p><span lang="en">Keep the cable in while it writes. The <span class="nw">FM-1</span> restarts into Terykons.</span><span lang="uk">Не виймайте кабель під час запису. <span class="nw">FM-1</span> перезапуститься вже з Terykons.</span></p></div>
+    </div>
+    <div class="after">
+      <a class="btn primary" href="install/"><span lang="en">Open the installer</span><span lang="uk">Відкрити інсталятор</span></a>
+      <span><span lang="en">Works on the newer <span class="nw">FM-1</span>s too (the M-VAVE logo under the screen). Installing is at your own risk; the same page puts M-VAVE's firmware back.</span><span lang="uk">Працює і на новіших <span class="nw">FM-1</span> (логотип M-VAVE під екраном). Встановлення — на ваш ризик; та сама сторінка повертає прошивку M-VAVE.</span></span>
+      <span><span lang="en">Or download</span><span lang="uk">Або завантажте</span> <a href="firmware/{{PKG}}">{{PKG}}</a> <span lang="en">for the command line:</span><span lang="uk">для командного рядка:</span> <code>python3 base/tools/fm1_install.py {{PKG}}</code></span>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap two">
+    <div class="reveal">
+      <span class="eyebrow"><span lang="en">What's new</span><span lang="uk">Що нового</span></span>
+      <h2 style="margin:14px 0 24px"><span lang="en">Lately</span><span lang="uk">Останнім часом</span></h2>
+      <ul class="news">
+        <li><span class="v">0.46</span><p><b><span lang="en">The mine at night.</span><span lang="uk">Шахта вночі.</span></b> <span lang="en">HOME redrawn; AMBER MONO; HOME home and EDIT the sound; a backup of everything over USB.</span><span lang="uk">HOME перемальовано; AMBER MONO; HOME — дім, EDIT — звук; резервна копія всього по USB.</span></p></li>
+        <li><span class="v">0.45</span><p><b><span lang="en">A new base.</span><span lang="uk">Нова основа.</span></b> <span lang="en">Today's fm1-base underneath, with its fixes; USB always the ten channels.</span><span lang="uk">Під капотом свіжа fm1-base з її виправленнями; USB завжди десять каналів.</span></p></li>
+        <li><span class="v">0.44</span><p><b><span lang="en">The show.</span><span lang="uk">Шоу.</span></b> <span lang="en">A full-screen picture of the music while it plays; newer <span class="nw">FM-1</span>s supported.</span><span lang="uk">Повноекранна картина музики під час гри; підтримка новіших <span class="nw">FM-1</span>.</span></p></li>
+        <li><span class="v">0.43</span><p><b>PAN.</b> <span lang="en">Each track's place in the stereo field.</span><span lang="uk">Місце кожної доріжки в стерео.</span></p></li>
+        <li><span class="v">0.42</span><p><b><span lang="en">Multitrack over USB.</span><span lang="uk">Мультитрек по USB.</span></b> <span lang="en">Every track into a DAW at once.</span><span lang="uk">Усі доріжки в DAW одночасно.</span></p></li>
+      </ul>
+    </div>
+    <div class="feedback reveal">
+      <span class="eyebrow"><span lang="en">Feedback</span><span lang="uk">Відгуки</span></span>
+      <h2 style="margin-top:14px;font-size:clamp(26px,3.4vw,36px)"><span lang="en">Made something with it?</span><span lang="uk">Зробили щось на ньому?</span></h2>
+      <p><span lang="en">Share a track, ask for a feature or report a problem. Every note is read.</span><span lang="uk">Поділіться треком, попросіть можливість або повідомте про проблему. Кожне повідомлення прочитаємо.</span></p>
+      <a class="btn ghost" href="https://github.com/gravkode/gravkode-fm1/issues"><span lang="en">Write on GitHub</span><span lang="uk">Написати на GitHub</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="credits" class="credits">
+  <div class="wrap">
+    <div class="head reveal" style="margin-bottom:24px">
+      <span class="eyebrow"><span lang="en">Credits and licences</span><span lang="uk">Автори й ліцензії</span></span>
+    </div>
+    <div class="two">
+      <div>
+        <p><span lang="en">The sound engines are Mutable Instruments Plaits', the reverb and the tape colours Mutable Instruments Beads', their library stmlib, all by Émilie Gillet, under the MIT License.</span><span lang="uk">Звукові рушії — Mutable Instruments Plaits, реверб і кольори стрічки — Mutable Instruments Beads, їхня бібліотека — stmlib; авторка — Émilie Gillet, ліцензія MIT.</span> (<a href="https://github.com/pichenettes/eurorack">source</a>)</p>
+        <p><span lang="en">Built on fm1-base by Charles Vestal and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments), MPL-2.0. The fonts are Barlow and, for Cyrillic, Fira Sans (SIL OFL 1.1).</span><span lang="uk">Побудовано на fm1-base (Charles Vestal) і felucca-bsp, від Felucca (Leo Kuroshita, Hügelton Instruments), MPL-2.0. Шрифти — Barlow і, для кирилиці, Fira Sans (SIL OFL 1.1).</span></p>
+        <p><span lang="en">Terykons' own code: MPL-2.0,</span><span lang="uk">Власний код Terykons: MPL-2.0,</span> <a href="https://github.com/gravkode/gravkode-fm1">github.com/gravkode/gravkode-fm1</a>.</p>
+      </div>
+      <div>
+        <details><summary><span lang="en">The MIT License of Plaits, Beads and stmlib</span><span lang="uk">Ліцензія MIT для Plaits, Beads і stmlib</span></summary>
+<pre>Copyright 2012-2021 Emilie Gillet.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.</pre>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Terykons {{VERSION}} · MPL-2.0 · <a href="https://github.com/gravkode/gravkode-fm1"><span lang="en">Source</span><span lang="uk">Код</span></a> · <a href="manual/"><span lang="en">Manual</span><span lang="uk">Посібник</span></a></div>
+    <div><span lang="en">M-VAVE and <span class="nw">FM-1</span> are trademarks of their owners. Terykons is not affiliated with M-VAVE or Mutable Instruments.</span><span lang="uk">M-VAVE і <span class="nw">FM-1</span> — торгові марки їхніх власників. Terykons не пов'язаний із M-VAVE чи Mutable Instruments.</span></div>
+  </div>
+</footer>
+
+<script>
+/* the language: the one chosen before (kept in this browser), else Ukrainian for a Ukrainian browser, else English */
+(function () {
+  var root = document.documentElement, keep = 'terykons-lang';
+  function set(l) {
+    root.setAttribute('data-lang', l);
+    root.lang = l;
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setLang === l)); });
+    document.querySelectorAll('img[data-alt-uk]').forEach(function (i) {
+      if (!i.dataset.altEn) i.dataset.altEn = i.alt;
+      i.alt = l === 'uk' ? i.dataset.altUk : i.dataset.altEn;
+    });
+    document.title = l === 'uk' ? 'Terykons · прошивка для M-VAVE FM-1' : 'Terykons · firmware for the M-VAVE FM-1';
+  }
+  var l = null;
+  try { l = localStorage.getItem(keep); } catch (e) {}
+  if (l !== 'en' && l !== 'uk')
+    l = (navigator.languages || [navigator.language || '']).some(function (x) { return /^uk\b/i.test(x || ''); }) ? 'uk' : 'en';
+  set(l);
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+    b.addEventListener('click', function () { set(b.dataset.setLang); try { localStorage.setItem(keep, b.dataset.setLang); } catch (e) {} });
+  });
+})();
+
+/* sections come up as they scroll in */
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function (e) { io.observe(e); });
+})();
+
+/* the hero: the firmware's show (its rows of terricons going off to the horizon, a row a step, a track's note a peak,
+ * its sound going on a low ridge), under the night sky, to a rhythm of its own at 118 BPM */
+(function () {
+  var cv = document.getElementById('ridge'), cx = cv.getContext('2d');
+  var HUE = ['#ff3d7f', '#ff6a3d', '#ffa62b', '#ffe14a', '#4be37a', '#1ec4aa', '#3d9bff', '#9b6bff'];
+  var RGB = HUE.map(function (h) { return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; });
+  /* sixteen steps a track: its velocity (0: none) */
+  var PAT = [
+    [.9, 0, 0, 0, 0, 0, .8, 0, .9, 0, 0, 0, 0, 0, .7, 0],          /* S1 chords */
+    [.8, 0, 0, .6, 0, 0, .7, 0, 0, 0, .8, 0, .6, 0, 0, .5],        /* S2 bass */
+    [0, 0, .7, 0, 0, 0, 0, .8, 0, 0, 0, .6, 0, 0, .7, 0],          /* S3 lead */
+    [.6, 0, 0, 0, 0, 0, 0, 0, .55, 0, 0, 0, 0, 0, 0, 0],           /* S4 pad */
+    [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, .7],             /* D1 kick */
+    [0, 0, 0, 0, .9, 0, 0, 0, 0, 0, 0, 0, .9, 0, 0, 0],            /* D2 snare */
+    [0, 0, .6, 0, 0, 0, .6, 0, 0, 0, .6, 0, 0, 0, .6, .45],        /* D3 hat */
+    [0, 0, 0, 0, 0, 0, 0, .5, 0, 0, 0, 0, 0, 0, 0, .55]];          /* D4 */
+  var TAIL = [.62, .45, .35, .82, .5, .3, .15, .4];                /* how much of a note's level the next step keeps */
+  var ROWS = 22, STEP = 60000 / 112 / 2, still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rows = [], lv = [0, 0, 0, 0, 0, 0, 0, 0], step = 0, W = 0, H = 0, dpr = 1, stars = [], moon = null;
+  function emit(at) {                               /* a step's row: a note begun a peak, a sound going on a ridge */
+    var r = [], s = step % 16, bar = Math.floor(step / 16) % 4;
+    for (var t = 0; t < 8; t++) {
+      var v = PAT[t][s] * (t === 2 && bar === 3 ? 1.15 : 1);
+      if (v > 0) { r.push(Math.max(.75, v)); lv[t] = v; }
+      else { lv[t] *= TAIL[t]; r.push(lv[t] * .45); }
+    }
+    rows.unshift({ at: at, lv: r, kick: PAT[4][s] > 0 });
+    if (rows.length > ROWS) rows.pop();
+    step++;
+  }
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var mr = Math.max(14, Math.min(W, H) * .035), m = document.createElement('canvas'), mc = m.getContext('2d');
+    m.width = m.height = Math.ceil(mr * 2.4 * dpr); mc.scale(dpr, dpr);
+    mc.fillStyle = '#f1edd2'; mc.beginPath(); mc.arc(mr * 1.2, mr * 1.2, mr, 0, 6.2832); mc.fill();
+    mc.globalCompositeOperation = 'destination-out';
+    mc.beginPath(); mc.arc(mr * 1.2 + mr * .55, mr * 1.2 - mr * .3, mr * .92, 0, 6.2832); mc.fill();
+    moon = { c: m, r: mr };
+    stars = [];
+    for (var i = 0; i < Math.round(W * H / 5200); i++)
+      stars.push({ x: Math.random() * W, y: Math.random() * H * .5, p: Math.random() * 6.28, b: Math.random() });
+  }
+  function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a.toFixed(3) + ')'; }
+  function draw(now) {
+    var hz = H * .56, kick = 0;
+    if (rows.length && rows[0].kick) kick = Math.max(0, 1 - (now - rows[0].at) / 260);
+    var g = cx.createLinearGradient(0, 0, 0, hz);
+    g.addColorStop(0, '#020308'); g.addColorStop(1, '#0a0c18');
+    cx.fillStyle = g; cx.fillRect(0, 0, W, hz);
+    for (var i = 0; i < stars.length; i++) {        /* the stars, twinkling */
+      var s = stars[i], a = .35 + .45 * Math.sin(now / 900 + s.p) * s.b + .2 * s.b;
+      cx.fillStyle = 'rgba(235,240,255,' + Math.max(0, a).toFixed(2) + ')';
+      cx.fillRect(s.x, s.y, s.b > .85 ? 2 : 1, s.b > .85 ? 2 : 1);
+    }
+    var mx = W * .82, my = H * .16, mr = moon.r;   /* the moon, a crescent, in a faint halo */
+    var mg = cx.createRadialGradient(mx, my, mr * .6, mx, my, mr * 3.2);
+    mg.addColorStop(0, 'rgba(235,232,200,.12)'); mg.addColorStop(1, 'rgba(235,232,200,0)');
+    cx.fillStyle = mg; cx.fillRect(mx - mr * 4, my - mr * 4, mr * 8, mr * 8);
+    cx.drawImage(moon.c, mx - mr * 1.2, my - mr * 1.2, mr * 2.4, mr * 2.4);
+    var hg = cx.createLinearGradient(0, hz - H * .2, 0, hz);   /* the horizon's glow, a kick flaring it */
+    hg.addColorStop(0, 'rgba(255,61,127,0)'); hg.addColorStop(1, 'rgba(255,61,127,' + (.22 + .3 * kick).toFixed(3) + ')');
+    cx.fillStyle = hg; cx.fillRect(0, hz - H * .2, W, H * .2);
+    cx.fillStyle = '#050608'; cx.fillRect(0, hz, W, H - hz);
+    cx.fillStyle = 'rgba(255,61,127,' + (.55 + .4 * kick).toFixed(3) + ')'; cx.fillRect(0, hz, W, 1.5);
+    var bottom = H - 14, span = Math.max(W * 1.3, 760), slot = span / 8;
+    for (var j = rows.length - 1; j >= 0; j--) {    /* the rows, the furthest first */
+      var rw = rows[j], age = (now - rw.at) / STEP;
+      if (age > ROWS - 2) continue;
+      var z = 1 + .34 * age, sc = 1 / (1 + .07 * (z - 1)), by = hz + (bottom - hz) / z, f = Math.pow(1 - age / (ROWS - 2), 2);
+      var front = age < 2.5, from = 0;
+      cx.lineJoin = 'round';
+      for (var t = 0; t < 8; t++) {
+        var cxp = W * .5 + (t - 3.5) * slot * sc, hw = slot * .7 * sc, h = rw.lv[t] * Math.min(slot * .9, H * .36) / z * Math.min(1, .25 + age * 1.5);
+        cx.strokeStyle = 'rgba(70,84,112,' + (f * .75).toFixed(3) + ')'; cx.lineWidth = 1;
+        if (h < 1.2) continue;
+        cx.beginPath(); cx.moveTo(from, by); cx.lineTo(cxp - hw, by); cx.stroke();
+        cx.beginPath();
+        for (var k = 0; k <= 16; k++) {             /* a terricon: a flat top, a terrace each side */
+          var u = k / 8 - 1, au = Math.abs(u), y = h * (1 - au) * (1 - .06 * u * u);
+          if (y > h * .88) y = h * .88;
+          if (au > .55 && au < .7 && y < h * .45 - 1) y = h * .45 - 1;
+          var px = cxp + hw * u, py = by - y;
+          if (k) cx.lineTo(px, py); else cx.moveTo(px, py);
+        }
+        cx.fillStyle = '#050608'; cx.lineTo(cxp + hw, by); cx.closePath(); cx.fill();
+        var lit = Math.min(1, f * (.55 + .6 * Math.min(rw.lv[t], 1)));
+        cx.strokeStyle = rgba(RGB[t], lit); cx.lineWidth = front ? 3 : age < 6 ? 2 : 1.4;
+        if (front) { cx.shadowColor = rgba(RGB[t], .8 * lit); cx.shadowBlur = 14; }
+        cx.stroke(); cx.shadowBlur = 0;
+        from = cxp + hw;
+      }
+      cx.strokeStyle = 'rgba(70,84,112,' + (f * .75).toFixed(3) + ')'; cx.lineWidth = 1;
+      cx.beginPath(); cx.moveTo(from, by); cx.lineTo(W, by); cx.stroke();
+    }
+  }
+  var running = false, raf = 0, last = 0;
+  function frame(now) {
+    if (!running) return;
+    while (now - last >= STEP) { last += STEP; emit(last); }
+    draw(now);
+    raf = requestAnimationFrame(frame);
+  }
+  function start() { if (running || still) return; running = true; last = performance.now(); raf = requestAnimationFrame(frame); }
+  function stop() { running = false; cancelAnimationFrame(raf); }
+  size();
+  var t = performance.now() - STEP * (ROWS - 2);    /* the plain filled in at once: the rows of the last bars */
+  for (var i = 0; i < ROWS - 2; i++) emit(t + i * STEP);
+  last = t + (ROWS - 3) * STEP;
+  draw(performance.now());
+  window.addEventListener('resize', function () { size(); draw(performance.now()); });
+  if (still) return;                                /* (reduced motion: that one picture) */
+  new IntersectionObserver(function (es) { es[0].isIntersecting ? start() : stop(); }).observe(cv);
+  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+})();
+</script>
+</body>
+</html>

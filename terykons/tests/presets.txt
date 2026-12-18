@@ -3,9 +3,8 @@
 wait 600
 expect preset 0
 expect store_writes 0
-tap HOME
+tap EDIT
 wait 30
-tap HOME
 wait 30
 listen
 turn PRESET 1
@@ -137,15 +136,14 @@ turn PRESET 2
 wait 30
 expect wave 13
 expect preset 1
-tap HOME
+tap EDIT
 wait 30
-tap HOME
 wait 30
 expect page 0
 turn K1 -7
 turn K2 9
 turn K3 11
-tap HOME
+tap EDIT
 wait 30
 expect page 9
 turn K1 3

@@ -11,13 +11,31 @@
 #define APP_SPLASH                       /* (0.36) app_splash: the logo, Terykons under its ridge */
 void app_splash(void);
 #define APP_PALETTE 6u                   /* (0.25.1) device/gfx.c PALETTES: TEAL (amber until 0.25) */
-/* (0.45) Terykons' own palettes, after fm1-base's five (GREEN, AMBER, CYAN, RED, MONO): 5..9, as saved (set.theme) */
+/* (0.45) Terykons' own palettes, after fm1-base's five (GREEN, AMBER, CYAN, RED, MONO): 5..9, as saved (set.theme);
+ * (0.46) 10 AMBER MONO */
 #define APP_PALETTES \
     {"VIOLET", {NEUTRALS, RGB(146, 112, 255), RGB(198, 172, 255)}}, \
     {"TEAL", {NEUTRALS, RGB(30, 196, 170), RGB(120, 236, 212)}}, \
     {"ICE", {NEUTRALS, RGB(92, 156, 255), RGB(172, 208, 255)}}, \
     {"PINK", {NEUTRALS, RGB(236, 72, 150), RGB(255, 142, 198)}}, \
-    {"LIME", {NEUTRALS, RGB(150, 206, 40), RGB(204, 240, 112)}},
+    {"LIME", {NEUTRALS, RGB(150, 206, 40), RGB(204, 240, 112)}}, \
+    {"AMBER MONO", {NEUTRALS, RGB(255, 176, 40), RGB(255, 214, 140)}},
+#define APP_MONO_PALETTE 10u             /* (0.46) THEME AMBER MONO: the whole screen in one hue (app_blit_filter) */
+#define APP_BLIT_FILTER                  /* app_blit_filter: the screen's colours, last, before they go out */
+#define APP_CPU_396                      /* (0.46) app_cpu_396: DEBUG's K3, the CPU at 396 MHz from the next start */
+int app_cpu_396(void);
+#define APP_RESTART                      /* (0.46) plat_restart: settings from a computer (files.c) */
+#define APP_FILES                        /* (0.46) the companion's files (files.c): patterns, sounds, settings */
+#define APP_COMPANION_EXTRAS "site=https://gravkode.github.io/gravkode-fm1/"
+int app_file(uint32_t i, plat_file_info_t *f);
+int app_file_read(uint32_t i, uint32_t off, uint8_t *dst, uint32_t n);
+int app_file_begin(uint32_t i, uint32_t size);
+int app_file_write(uint32_t i, uint32_t off, const uint8_t *src, uint32_t n);
+int app_file_commit(uint32_t i, uint32_t size, uint32_t crc);
+int app_file_delete(uint32_t i);
+int app_file_busy(void);
+#define APP_FILE_COUNT                   /* (the count fixed: app_file's name stays the one asked for) */
+uint32_t app_file_count(void);
 #define APP_BLOCK 256u                   /* frames per audio block: 5.8 ms at 44.1 kHz */
 #define APP_TOUCH                        /* velocity and pressure from the keys (lib/touch.h) */
 #define APP_OVERLOAD                     /* app_overload: the render ran long, a voice falls silent */

@@ -130,9 +130,9 @@ expect seq_step -1
 expect voices_held 0
 expect_out USB FC 00 00
 expect_out USB 80 41 00
-# (stopped, once every sound has faded: a sky on (NIGHT, as it comes since 0.30.2), the page goes on, its stars
-# coming and going, 20 frames a second; the sky OFF (GLO's SCREEN, K2: left of DAY), the page still, as before: 0.27,
-# HOME's rings, 0.28 its terricons, follow the tracks' sound)
+# (stopped, once every sound has faded: the sky (NIGHT, as it comes since 0.30.2) goes on, its stars coming and
+# going, 20 frames a second; by DAY too (GLO's SCREEN, K2 left), its clouds drifting. 0.46: no SKY OFF, so no still
+# page; 0.27, HOME's rings, 0.28 its terricons, follow the tracks' sound)
 wait 2500
 expect sky 1
 expect grid_since <60
@@ -150,20 +150,14 @@ expect page 12
 turn K2 -1
 wait 30
 expect sky 3
-turn K2 -1
-wait 30
-expect sky 2
 tap HOME
 wait 30
 expect page 8
 wait 2500
-expect grid_since >500
+expect grid_since <60
 tap GLO
 wait 30
 expect page 12
-turn K2 1
-wait 30
-expect sky 3
 turn K2 1
 wait 30
 expect sky 1
@@ -254,9 +248,8 @@ expect dial_frames >8
 # view (SEQ's page, step mode off), however SEQ was reached
 expect page 8
 expect step_mode 0
-tap HOME
+tap EDIT
 wait 30
-tap HOME
 wait 30
 expect page 0
 tap SEQ

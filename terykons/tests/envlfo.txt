@@ -74,7 +74,9 @@ expect env0 10
 expect mod1 0
 wait 3100
 # ATTACK locked on step 1 in LOCK mode
-tap EDIT
+press EDIT
+wait 450
+release EDIT
 wait 30
 key 0 down 100 0
 wait 30
@@ -83,7 +85,9 @@ wait 30
 key 0 up
 wait 30
 expect lk1_9 25
-tap EDIT
+press EDIT
+wait 450
+release EDIT
 wait 30
 # settings as 0.36 saved them (one envelope for all: ATTACK 33, DECAY 44, RELEASE 55): every synth track takes it
 save036 33 44 55

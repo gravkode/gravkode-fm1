@@ -18,9 +18,8 @@ turn ALGO 1
 wait 30
 expect wave 1
 # HOME again: OSC (the sound), from SEQ
-tap HOME
+tap EDIT
 wait 30
-tap HOME
 wait 30
 expect page 0
 turn K3 3
@@ -47,9 +46,8 @@ wait 30
 tap HOME
 wait 30
 expect page 8
-tap HOME
+tap EDIT
 wait 30
-tap HOME
 wait 30
 expect page 0
 turn K2 -5
@@ -191,6 +189,22 @@ wait 30
 said PAGE DEBUG
 expect page 7
 expect ble 0
+# (0.46) K3: the CPU at 396 MHz from the next start, kept by SAVE as GLO's settings are (the simulator runs at 360)
+expect cpu 0
+turn K3 1
+wait 30
+said CPU 396 MHZ: SAVE, RESTART
+expect cpu 1
+expect cpu_saved 0
+tap SAVE
+wait 50
+expect cpu_saved 1
+turn K3 -1
+wait 30
+said CPU 360 MHZ
+tap SAVE
+wait 50
+expect cpu_saved 0
 out
 key 7 down
 wait 50

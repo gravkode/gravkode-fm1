@@ -4,9 +4,8 @@
 #   terykons/build/host/terykons_host terykons/tests/icon_sheet.txt terykons/docs/img
 # and python3 terykons/docs/img/compose.py (it makes readme-icons.png of them, and removes them)
 wait 600
-tap HOME
+tap EDIT
 wait 30
-tap HOME
 wait 30
 turn ALGO -1
 wait 60

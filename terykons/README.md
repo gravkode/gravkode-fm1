@@ -16,12 +16,14 @@ arpeggiator's, 0.34; LOCK mode on EDIT, the parameter locks, 0.35), the presets'
 | `dsp/grav_plaits.cpp` | Plaits' 24 engines: their table (names, trigger modes, levels), each voice its own (its track's; a drum voice's, in a small slot, one of the three drums), rendered 12 samples at a time |
 | `dsp/grav_drums.h` | The drum voices' drums (0.19): Plaits' drum models, the one chosen rendered, with the DRUM and SHAPE pages' knobs (the kick's PUNCH, SWEEP and DRIVE apart, where Plaits folds them onto HARMONICS) |
 | `ui/icons.c` | The engines' icons (0.20), drawn by code from the time, the engine's knobs and its track's notes; one line on each engine (included by `app.c`) |
+| `ui/scene.c` | HOME's scene (0.46): the sky, the mine (headframes, winding house, gallery, chimney, drawn from `ui/scene_sprites.h`, which `ui/gen_scene_sprites.py` makes from the brand book's sprites) and the terricons in two rows (included by `app.c`) |
+| `files.c` | The companion's files (0.46): the patterns, the user sounds and the settings read and written by a computer over USB (fm1-base's `APP_FILES`; the site's companion page backs them up and puts them back) (included by `app.c`) |
 | `dsp/grav_fx.cpp` | The effect (0.32): ECHO, a delay in time with the tempo, and HALL, Beads' reverb (`dsp/grav_reverb.h`), coloured by TAPE's QUALITY (Beads' media); in mono, the sends in, the dry round it; off (and free) once nothing goes in and its tails have died. It measures what is sent in and HALL's tail for the FX pages' lake (0.33) |
 | `dsp/grav_libc.c` | The C library functions the FM-1's link lacks (`fabsf`, `sqrtf`, `abs`, `memmove`) |
 | `vendor/` | Plaits, Beads' reverb engine and tape, stmlib, libc++ and newlib headers: [vendor/README.md](vendor/README.md) |
 | `fm1.toml` | Build and site settings: name, identity, the DSP units, their flags, the site's tagline and credits |
 | `words.tsv` | The screen reader's words |
-| `tests/` | The simulator's scripts: `basic.txt`, `engines.txt`, `voices.txt`, `fx.txt`, `arp.txt`, `locks.txt`, `envlfo.txt`, `tap.txt`, `midi.txt`, `usb.txt`, `copy.txt`, `chain.txt`, `dual_core.txt`, `six_op_controls.txt`, `seq.txt`, `rec.txt`, `theme.txt`, `mixer.txt`, `pan.txt`, `show.txt`, `browser.txt`, `playback.txt`, `tracks.txt`, `drums.txt`, `patterns.txt`, `icons.txt`, `presets.txt`, `sound_pages.txt`, and `screens.txt` and `icon_sheet.txt` (the manual's and the README's pictures); `seq_test.c` (the sequencer's timing) and `bank_test.c` (the patterns' bank on a flash of its own: a save cut short, damage, wear), `run_seq_test.py`; `presets_test.c` (`run_presets_test.py`); `dual_core_test.cpp` (`run_dual_core_test.py`) |
+| `tests/` | The simulator's scripts: `basic.txt`, `engines.txt`, `voices.txt`, `fx.txt`, `arp.txt`, `locks.txt`, `envlfo.txt`, `tap.txt`, `midi.txt`, `usb.txt`, `copy.txt`, `chain.txt`, `dual_core.txt`, `six_op_controls.txt`, `seq.txt`, `rec.txt`, `theme.txt`, `mixer.txt`, `pan.txt`, `show.txt`, `browser.txt`, `playback.txt`, `tracks.txt`, `drums.txt`, `patterns.txt`, `icons.txt`, `presets.txt`, `sound_pages.txt`, and `screens.txt` and `icon_sheet.txt` (the manual's and the README's pictures); `seq_test.c` (the sequencer's timing) and `bank_test.c` (the patterns' bank on a flash of its own: a save cut short, damage, wear), `run_seq_test.py`; `presets_test.c` (`run_presets_test.py`); `dual_core_test.cpp` (`run_dual_core_test.py`); `companion_test.py` (0.46: the companion's files against `terykons_host --serve`: a backup and its restore, the librarian, refusals) |
 | `docs/` | The manual and its pictures (`docs/img/compose.py` makes the README's from them) |
 | `site/landing.md` | The site's front page |
 
@@ -64,13 +66,13 @@ Python with Pillow (the fonts).
 
 ## Release and site
 
-    python3 base/tools/build.py terykons --release 0.45.0    # terykons/build/terykons-0.45.0.fwsc, identity FM-1_73004500
+    python3 base/tools/build.py terykons --release 0.46.0    # terykons/build/terykons-0.46.0.fwsc, identity FM-1_73004600
     python3 base/tools/build.py terykons --web
-    python3 base/tools/make_site.py terykons terykons/build/terykons-0.45.0.fwsc 0.45.0 terykons/build/site
+    python3 base/tools/make_site.py terykons terykons/build/terykons-0.46.0.fwsc 0.46.0 terykons/build/site
 
 ## The pictures
 
-    python3 base/tools/build.py terykons --host --release 0.45.0   # (so GLO shows the version and identity)
+    python3 base/tools/build.py terykons --host --release 0.46.0   # (so GLO shows the version and identity)
     terykons/build/host/terykons_host terykons/tests/screens.txt terykons/docs/img
     python3 terykons/docs/img/compose.py
 

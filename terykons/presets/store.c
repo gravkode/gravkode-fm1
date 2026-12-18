@@ -137,6 +137,28 @@ int preset_store_flush(preset_bank_t *b)
     }
     return 1;
 }
+const preset_t *preset_store_saved(const preset_bank_t *b, uint32_t slot)
+{
+    return slot < PRESET_USERS && b->live[slot] >= 0 ? sound((uint32_t)b->live[slot]) : 0;
+}
+int preset_store_write(preset_bank_t *b, uint32_t slot, const preset_t *p)
+{
+    if (!b->ok || slot >= PRESET_USERS || !preset_valid(p)) return -1;
+#ifdef PLAT_HOST
+    if (fail_writes) return -1;
+#endif
+    for (uint32_t n = 0; n < b->n_pending; n++)
+        if (b->pending_slot[n] == slot) {    /* (replaced: dropped) */
+            for (b->n_pending--; n < b->n_pending; n++) {
+                b->pending_slot[n] = b->pending_slot[n + 1];
+                b->pending[n] = b->pending[n + 1];
+            }
+            break;
+        }
+    for (uint32_t n = 0; free_count(b) <= PER_SECTOR; n++)   /* (room kept as a flush keeps it) */
+        if (n >= SECTORS || compact(b)) return -1;
+    return append(b, slot, p, -1);
+}
 int preset_store_import_021(preset_bank_t *b, const void *data, uint32_t size)
 {
     typedef struct { uint8_t engine, osc[3], tune, shape[3]; char name[11]; uint8_t drum; } old_sound_t;

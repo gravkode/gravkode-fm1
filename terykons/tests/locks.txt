@@ -20,16 +20,17 @@ tap SEQ
 wait 30
 tap SEQ
 wait 30
-# LOCK mode: EDIT tapped, lit
-tap EDIT
+# LOCK mode: EDIT held, lit (0.46; tapped before)
+press EDIT
+wait 450
+release EDIT
 wait 30
 said LOCK ON
 expect lock_mode 1
 expect locks 0
 # the OSC page: step 1 held (white key 1), K1 turned: TIMBRE locked on it, heard while it is held
-tap HOME
+tap EDIT
 wait 30
-tap HOME
 wait 30
 expect page 0
 key 0 down 100 0
@@ -84,7 +85,7 @@ said LOCK NOT ON THIS PAGE
 key 0 up
 wait 30
 expect locks 2
-tap HOME
+tap EDIT
 wait 30
 expect page 0
 # playing: step 1's TIMBRE heard at step 1, the track's own again at step 3 (a note, no locks); step 5 (no note)
@@ -99,17 +100,16 @@ expect lkon1 >-1
 tap PLAY
 wait 30
 expect lkon1 -1
-# recording live in LOCK mode (REC shows HOME: HOME again, the OSC page): TIMBRE turned locks the step playing, heard
+# recording live in LOCK mode (REC shows HOME: EDIT, the OSC page; 0.46, HOME again before): TIMBRE turned locks the step playing, heard
 # at once (a knob turned on as the steps pass locks each of them: its move recorded)
 tap PLAY
 wait 130
 tap REC
 wait 20
 said REC LIVE
-tap HOME
+tap EDIT
 wait 30
-tap HOME
-wait 20
+wait 110
 expect page 0
 turn K1 1
 wait 10
@@ -166,7 +166,9 @@ wait 30
 key 1 up
 wait 1600
 # EDIT tapped again: LOCK off, the keys notes again
-tap EDIT
+press EDIT
+wait 450
+release EDIT
 wait 30
 said LOCK OFF
 expect lock_mode 0

@@ -7,10 +7,9 @@ wait 600
 # SEQ: no live area
 expect page 8
 expect live_w 0
-# OSC (HOME): the icon alive, ~30 frames a second
-tap HOME
+# OSC (EDIT; 0.46, HOME twice before): the icon alive, ~30 frames a second
+tap EDIT
 wait 30
-tap HOME
 wait 30
 expect page 0
 expect live_w 38
@@ -64,7 +63,11 @@ wait 400
 expect live_w 0
 release HOME
 wait 100
-expect page 10
+# (0.46) let go, no pattern picked: HOME's terricons; EDIT, the sound's page again, its live area back
+expect page 8
+tap EDIT
+wait 100
+expect page 0
 expect live_w 38
 tap SEQ
 wait 30
@@ -74,13 +77,12 @@ expect page 8
 # a drum's DRUM and SHAPE pages: the drum's icon
 turn SELECT 4
 wait 1600
-tap HOME
+tap EDIT
 wait 30
-tap HOME
 wait 30
 expect page 0
 expect live_w 38
-tap HOME
+tap EDIT
 wait 30
 expect page 9
 expect live_w 38

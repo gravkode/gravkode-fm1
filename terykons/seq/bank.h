@@ -42,6 +42,10 @@ typedef struct {
     uint8_t w_pattern;
     uint16_t w_at;
     uint32_t w_crc;
+    int8_t e_slot;                       /* (0.46) a pattern from a computer under way (bank_ext_*): its slot (-1: none),
+                                          * its pattern, its size */
+    uint8_t e_pattern;
+    uint16_t e_size;
 } bank_t;
 
 void bank_init(bank_t *b);               /* what the flash holds (nothing erased) */
@@ -55,4 +59,13 @@ int bank_begin(bank_t *b, uint32_t n);   /* a save of pattern n (or BANK_CLIP) i
 int bank_step(bank_t *b, const seq_pattern_t *p, uint32_t pages);
 static inline int bank_busy(const bank_t *b) { return b->w_slot >= 0; }
 int bank_tidy(bank_t *b);                /* a stale sector erased: 1, or 0 (none to) */
+/* (0.46) a pattern from a computer (the companion's files, files.c), apart from the app's own save (w_slot): its bytes
+ * into a free slot as they come, the header last, as a save does. Stopped only: begin may erase stale sectors to make
+ * room. bank_size: pattern n's bytes as saved (sizeof(seq_pattern_t), or SEQ_PATTERN_V018), 0 none */
+uint32_t bank_size(const bank_t *b, uint32_t n);
+int bank_ext_begin(bank_t *b, uint32_t n, uint32_t size);   /* 0 ready; -1 (no room, a bad size) */
+int bank_ext_write(bank_t *b, uint32_t off, const uint8_t *src, uint32_t n);   /* 0 written */
+int bank_ext_commit(bank_t *b, uint32_t crc);   /* all of it came: 0 pattern n is it now; -1 not (left to erase) */
+void bank_ext_drop(bank_t *b);           /* one begun and not committed: its slot left to erase */
+int bank_remove(bank_t *b, uint32_t n);  /* pattern n empty: the header of every copy of it erased; 0 done */
 uint32_t bank_crc32(const void *p, uint32_t n, uint32_t crc);   /* (crc: 0 to begin) */

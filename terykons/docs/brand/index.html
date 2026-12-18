@@ -1,0 +1,750 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<!-- Terykons' brand book, 0.1: the idea, the mark and the wordmark, the colours, the type, the elements (the terricon,
+     the knob, the headframe, the blades, the lamp), the FM-1's screen drawn as the firmware would draw it (240 x 240,
+     RGB565, on canvases here), motion, the web, credits. English and Ukrainian side by side, one shown. -->
+<html lang="uk" data-lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terykons · брендбук 0.1</title>
+<link rel="stylesheet" href="../../../base/web/fonts/fonts.css">
+<style>
+:root {
+  --night: #0B1533; --deep: #060B1E; --shaft: #59C8F2; --lamp: #FFD23F; --paper: #F5F0E6;
+  --magenta: #E5007D; --orange: #FF7A1C; --saffron: #FFB81F; --lime: #B8D432; --violet: #7D3FB0; --lilac: #C18BE0; --blue: #3D8BFF;
+  --rust: #9A4B30; --ash: #6E6470; --shale: #3B3340;
+  --ink: #EEF0F6; --muted: #A7AECA; --line: rgba(255,255,255,.10);
+  --head: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif; --body: 'Barlow', system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--deep); color: var(--ink); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+html[data-lang="en"] [lang="uk"], html[data-lang="uk"] [lang="en"] { display: none !important; }
+a { color: var(--shaft); }
+h1, h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1.05; margin: 0; letter-spacing: .01em; }
+h2 { font-size: clamp(34px, 5vw, 56px); }
+h3 { font-size: 22px; margin-bottom: 8px; }
+p { margin: 0 0 12px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.num { font: 700 14px/1 var(--head); letter-spacing: .2em; color: var(--lamp); text-transform: uppercase; }
+.lead { font-size: 20px; color: var(--muted); max-width: 68ch; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; color: var(--muted); }
+section { padding: 96px 0; border-top: 1px solid var(--line); }
+.head { display: grid; gap: 14px; margin-bottom: 40px; }
+.cols { display: grid; gap: 24px; }
+.c2 { grid-template-columns: repeat(2, 1fr); } .c3 { grid-template-columns: repeat(3, 1fr); } .c4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 900px) { .c2, .c3, .c4 { grid-template-columns: 1fr; } }
+.card { background: var(--night); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+.card.paper { background: var(--paper); color: #1B1A22; }
+.card.paper .small { color: #5A566A; }
+figure { margin: 0; }
+figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
+
+/* the bar */
+.bar { position: sticky; top: 0; z-index: 20; background: rgba(6, 11, 30, .82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; align-items: center; gap: 16px; height: 58px; }
+.bar img { height: 30px; }
+.bar .t { font: 700 15px/1 var(--head); letter-spacing: .16em; color: var(--muted); }
+.bar nav { display: flex; gap: 18px; margin-left: 16px; flex-wrap: wrap; }
+.bar nav a { color: var(--muted); text-decoration: none; font: 600 14px/1 var(--head); letter-spacing: .06em; }
+.bar nav a:hover { color: #fff; }
+.langs { margin-left: auto; display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+.langs button { border: 0; background: none; color: var(--muted); font: 700 13px/1 var(--head); letter-spacing: .08em; min-width: 46px; height: 32px; border-radius: 999px; cursor: pointer; }
+.langs button[aria-pressed="true"] { background: rgba(255,255,255,.12); color: #fff; }
+@media (max-width: 900px) { .bar nav { display: none; } }
+
+/* the cover */
+.cover { position: relative; overflow: hidden; border-top: 0; padding: 0; }
+.cover svg.art { display: block; width: 100%; height: auto; }
+.cover .over { position: absolute; left: 0; right: 0; top: 7%; }
+.cover .lock { display: flex; align-items: center; gap: 22px; }
+.cover .lock img.m { width: clamp(64px, 9vw, 120px); }
+.cover .lock img.w { width: clamp(220px, 36vw, 520px); }
+.cover .tag { font: 600 clamp(18px, 2.2vw, 26px)/1.2 var(--head); margin-top: 18px; color: #fff; letter-spacing: .02em; }
+.cover .ver { margin-top: 8px; font: 600 13px/1 var(--head); letter-spacing: .2em; color: var(--shaft); }
+
+/* the idea */
+.pillars .card h3 { color: #fff; }
+.pillars .card .k { font: 700 13px/1 var(--head); letter-spacing: .16em; margin-bottom: 14px; display: block; }
+
+/* the logo */
+.logo-stage { display: grid; place-items: center; min-height: 260px; border-radius: 16px; border: 1px solid var(--line); padding: 30px; }
+.logo-stage.night { background: var(--night); } .logo-stage.paper { background: var(--paper); } .logo-stage.mag { background: var(--magenta); }
+.lockup { display: flex; align-items: center; gap: 18px; }
+.lockup .m { width: 56px; } .lockup .w { width: 230px; height: auto; aspect-ratio: 248 / 44; }
+.clear { position: relative; display: inline-block; padding: 26px; border: 1px dashed rgba(89,200,242,.7); background: repeating-linear-gradient(45deg, rgba(89,200,242,.07) 0 6px, transparent 6px 12px); }
+.clear .lockup { background: var(--night); }
+.sizes { display: flex; align-items: end; gap: 26px; flex-wrap: wrap; }
+.sizes div { display: grid; justify-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.dont { position: relative; }
+.dont::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 1.5px), #F0372D calc(50% - 1.5px), #F0372D calc(50% + 1.5px), transparent calc(50% + 1.5px)); border-radius: 16px; pointer-events: none; }
+.alt svg { width: 100%; height: 150px; display: block; }
+
+/* colour */
+.sw { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--night); }
+.sw .chip { height: 110px; }
+.sw .meta { padding: 12px 14px; font-size: 13px; line-height: 1.45; }
+.sw .meta b { display: block; font: 700 16px/1.2 var(--head); letter-spacing: .02em; color: #fff; }
+.sw .meta code { color: var(--muted); font-size: 12px; }
+.tracks { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; }
+@media (max-width: 900px) { .tracks { grid-template-columns: repeat(4, 1fr); } }
+.tracks div { border-radius: 10px; padding: 12px 8px; text-align: center; font: 700 16px/1 var(--head); color: #0B1533; }
+.tracks small { display: block; font: 500 11px/1.3 var(--body); margin-top: 6px; opacity: .8; }
+
+/* type */
+.spec { font-family: var(--head); font-weight: 700; font-size: clamp(54px, 8vw, 110px); line-height: .95; letter-spacing: .02em; }
+.spec2 { font-family: var(--body); font-size: 22px; line-height: 1.45; }
+
+/* the screens */
+.lcd { background: #000; border-radius: 22px; padding: 16px; border: 1px solid #22283E; box-shadow: 0 0 0 8px #10142A, 0 24px 50px rgba(0,0,0,.5); display: inline-block; }
+.lcd canvas { display: block; width: 240px; height: 240px; image-rendering: pixelated; image-rendering: crisp-edges; }
+.lcd.x2 canvas { width: 480px; height: 480px; }
+@media (max-width: 560px) { .lcd.x2 canvas { width: 300px; height: 300px; } }
+.screens { display: flex; flex-wrap: wrap; gap: 34px; }
+.screens figure { flex: 0 0 auto; }
+.zoom canvas { width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; display: block; background: #000; border-radius: 12px; }
+.ctrl { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 14px; color: var(--muted); }
+.ctrl input { width: 180px; accent-color: var(--lamp); }
+
+/* motion, rules */
+.rules { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.rules li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; }
+.rules li b { color: #fff; }
+.rules li span.n { font: 700 18px/1.4 var(--head); color: var(--lamp); }
+.note { border-left: 3px solid var(--lamp); background: rgba(255,210,63,.07); padding: 14px 18px; border-radius: 0 12px 12px 0; color: #DDE1EE; }
+footer { padding: 40px 0 64px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+@media (prefers-reduced-motion: reduce) { .anim { animation: none !important; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <img src="mark.svg" alt="">
+    <span class="t">TERYKONS · <span lang="uk">БРЕНДБУК 0.1</span><span lang="en">BRAND BOOK 0.1</span></span>
+    <nav>
+      <a href="#idea"><span lang="uk">Ідея</span><span lang="en">Idea</span></a>
+      <a href="#logo"><span lang="uk">Знак</span><span lang="en">Logo</span></a>
+      <a href="#colour"><span lang="uk">Колір</span><span lang="en">Colour</span></a>
+      <a href="#type"><span lang="uk">Шрифт</span><span lang="en">Type</span></a>
+      <a href="#elements"><span lang="uk">Елементи</span><span lang="en">Elements</span></a>
+      <a href="#screen"><span lang="uk">Екран</span><span lang="en">Screen</span></a>
+      <a href="#motion"><span lang="uk">Рух</span><span lang="en">Motion</span></a>
+      <a href="#credits"><span lang="uk">Автори</span><span lang="en">Credits</span></a>
+    </nav>
+    <div class="langs" role="group" aria-label="Мова / Language">
+      <button type="button" data-set-lang="uk" aria-pressed="true">УКР</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<!-- the cover: the night over the shafts, the terricons, the mural's bands; the lamp with the instrument in its light -->
+<section class="cover" aria-label="Terykons">
+  <svg class="art" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060B1E"/><stop offset=".55" stop-color="#0B1533"/><stop offset="1" stop-color="#1A2A66"/></linearGradient>
+      <radialGradient id="glow" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".45" stop-color="#FFD23F"/><stop offset="1" stop-color="#FF7A1C" stop-opacity="0"/></radialGradient>
+      <linearGradient id="rock" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B0583A"/><stop offset=".5" stop-color="#8A4430"/><stop offset="1" stop-color="#4E2A2A"/></linearGradient>
+      <linearGradient id="rock2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A6A86"/><stop offset=".5" stop-color="#5A4E68"/><stop offset="1" stop-color="#2E2840"/></linearGradient>
+      <pattern id="gul" width="14" height="820" patternUnits="userSpaceOnUse"><rect width="3" height="820" fill="#000" opacity=".28"/><rect x="3" width="2" height="820" fill="#fff" opacity=".10"/></pattern>
+    </defs>
+    <rect width="1440" height="820" fill="url(#sky)"/>
+    <g fill="#fff" id="stars"></g>
+    <!-- the shafts' line work, cyan on the night -->
+    <g fill="none" stroke="#59C8F2" stroke-width="3" stroke-linejoin="round" opacity=".9">
+      <g transform="translate(1040 120)">
+        <path d="M0 330 L40 40 M80 330 L40 40 M10 260 H70 M18 190 H62 M26 120 H54 M10 260 L62 190 M18 190 L54 120 M70 260 L18 190 M62 190 L26 120"/>
+        <path d="M40 40 L150 330 M95 180 L80 330"/>
+        <circle cx="40" cy="40" r="30"/><circle cx="40" cy="40" r="5"/>
+        <path d="M40 10 V70 M10 40 H70 M19 19 L61 61 M61 19 L19 61"/>
+        <rect x="-6" y="70" width="92" height="12"/>
+      </g>
+      <g transform="translate(1250 230) scale(.62)">
+        <path d="M0 330 L40 40 M80 330 L40 40 M10 260 H70 M18 190 H62 M26 120 H54 M10 260 L62 190 M18 190 L54 120"/>
+        <path d="M40 40 L150 330"/>
+        <circle cx="40" cy="40" r="30"/><path d="M40 10 V70 M10 40 H70 M19 19 L61 61 M61 19 L19 61"/>
+      </g>
+      <path d="M1370 450 V250 H1394 V450 M1370 300 H1394 M1370 350 H1394"/>
+    </g>
+    <!-- the terricons: rock with its gullies -->
+    <g>
+      <path d="M520 560 L760 250 Q790 228 820 250 L1080 560 Z" fill="url(#rock)"/>
+      <path d="M520 560 L760 250 Q790 228 820 250 L1080 560 Z" fill="url(#gul)" transform="translate(0 0)" opacity=".9" id="t1g"/>
+      <path d="M180 600 L360 360 Q382 343 404 360 L600 600 Z" fill="url(#rock2)"/>
+    </g>
+    <g id="gullies" fill="none" stroke-linecap="round"></g>
+    <!-- the mural's bands: paint over paint -->
+    <g style="mix-blend-mode: normal">
+      <path d="M0 560 C240 500 420 640 700 600 S1160 500 1440 560 V820 H0 Z" fill="#7D3FB0" opacity=".92"/>
+      <path d="M0 610 C300 560 520 700 820 650 S1240 560 1440 620 V820 H0 Z" fill="#E5007D" opacity=".88"/>
+      <path d="M0 690 C260 640 560 760 900 700 S1300 650 1440 700 V820 H0 Z" fill="#FF7A1C" opacity=".9"/>
+      <path d="M0 650 C220 700 400 610 640 664 S1100 600 1440 640 V676 C1120 640 900 720 640 704 S220 744 0 704 Z" fill="#FFB81F" opacity=".85"/>
+      <path d="M0 790 C240 740 520 770 760 740 S1240 690 1440 680 V820 H0 Z" fill="#B8D432" opacity=".85"/>
+      <path d="M0 760 C180 720 300 800 520 780 L520 820 H0 Z" fill="#C18BE0" opacity=".9"/>
+    </g>
+    <!-- the yellow ribbon through the sky -->
+    <path d="M640 420 C760 330 900 380 1000 300 S1300 180 1440 230" fill="none" stroke="#FFD23F" stroke-width="5" opacity=".85"/>
+    <!-- the lamp: the miner's lamp, the FM-1 its light -->
+    <g transform="translate(300 300)">
+      <ellipse cx="80" cy="210" rx="150" ry="150" fill="url(#glow)" opacity=".55"/>
+      <path d="M80 30 C30 30 20 80 20 130 L10 300 H150 L140 130 C140 80 130 30 80 30 Z" fill="none" stroke="#3B3340" stroke-width="10"/>
+      <path d="M80 30 C30 30 20 80 20 130 L10 300 H150 L140 130 C140 80 130 30 80 30 Z" fill="#FFD23F" opacity=".18"/>
+      <circle cx="80" cy="14" r="14" fill="none" stroke="#3B3340" stroke-width="8"/>
+      <g transform="translate(34 210)">
+        <rect width="92" height="48" rx="6" fill="#0B1533"/>
+        <rect x="8" y="7" width="26" height="22" rx="2" fill="#59C8F2"/>
+        <circle cx="50" cy="15" r="6" fill="#E5007D"/><circle cx="66" cy="15" r="6" fill="#FF7A1C"/><circle cx="82" cy="15" r="6" fill="#B8D432"/>
+        <g fill="#F5F0E6"><rect x="6" y="34" width="9" height="10"/><rect x="17" y="34" width="9" height="10"/><rect x="28" y="34" width="9" height="10"/><rect x="39" y="34" width="9" height="10"/><rect x="50" y="34" width="9" height="10"/><rect x="61" y="34" width="9" height="10"/><rect x="72" y="34" width="9" height="10"/></g>
+      </g>
+    </g>
+  </svg>
+  <div class="over">
+    <div class="wrap">
+      <div class="lock"><img class="m" src="mark.svg" alt=""><img class="w" src="wordmark.svg" alt="TERYKONS"></div>
+      <p class="tag"><span lang="uk">Звук із породи. Синтезатор і грувбокс для M-VAVE FM-1.</span><span lang="en">Sound from the rock. A synthesizer and groovebox for the M-VAVE FM-1.</span></p>
+      <p class="ver"><span lang="uk">БРЕНДБУК 0.1 · ЧЕРНЕТКА · ГРУДЕНЬ 2026</span><span lang="en">BRAND BOOK 0.1 · DRAFT · DECEMBER 2026</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="idea">
+  <div class="wrap">
+    <div class="head">
+      <span class="num">01 · <span lang="uk">Ідея</span><span lang="en">Idea</span></span>
+      <h2><span lang="uk">Терикон — гора з того, що лишилося. Terykons — музика з того, що є під рукою.</span><span lang="en">A terricon is a hill made of what was left. Terykons is music made of what is at hand.</span></h2>
+      <p class="lead"><span lang="uk">Маленька клавіатура з двома ядрами стає цілою студією так само, як порода з-під землі стає горою на горизонті. Бренд стоїть на трьох опорах.</span><span lang="en">A small keyboard with two cores becomes a whole studio the way rock from under the ground becomes a hill on the horizon. The brand stands on three things.</span></p>
+    </div>
+    <div class="cols c3 pillars">
+      <div class="card"><span class="k" style="color:var(--rust)">ПОРОДА · ROCK</span>
+        <h3><span lang="uk">Донбас</span><span lang="en">The Donbas</span></h3>
+        <p class="muted"><span lang="uk">Терикони з промоїнами, копри з колесами-шківами, шахтарська лампа. Справжні форми, не стилізація «під завод».</span><span lang="en">Terricons cut by gullies, headframes with their sheave wheels, the miner's lamp. Real shapes, not an "industrial" pastiche.</span></p></div>
+      <div class="card"><span class="k" style="color:var(--magenta)">ФАРБА · PAINT</span>
+        <h3><span lang="uk">Мурал</span><span lang="en">The mural</span></h3>
+        <p class="muted"><span lang="uk">Мова муралів Яна Птушка: «чиста динаміка», кольорові площини, що перекривають одна одну, лінії-«лінійки», що ведуть око. Ніч угорі, фарба внизу.</span><span lang="en">The language of Yan Ptushko's murals: "pure dynamics", planes of colour over one another, lines that lead the eye. The night above, paint below.</span></p></div>
+      <div class="card"><span class="k" style="color:var(--shaft)">ПІКСЕЛЬ · PIXEL</span>
+        <h3><span lang="uk">Інструмент</span><span lang="en">The instrument</span></h3>
+        <p class="muted"><span lang="uk">Екран 240 × 240, 65 тисяч кольорів, кадр за кадром на другому ядрі. Усе мусить читатися з відстані руки й жити в такт.</span><span lang="en">A 240 × 240 screen, 65 thousand colours, frame after frame on the second core. Everything has to read at arm's length and move in time.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="logo">
+  <div class="wrap">
+    <div class="head">
+      <span class="num">02 · <span lang="uk">Знак і напис</span><span lang="en">Mark and wordmark</span></span>
+      <h2><span lang="uk">Терикон під світлом лампи. Напис — трафарет із колесом копра.</span><span lang="en">A terricon under the lamp's light. The wordmark: a stencil with a headframe's wheel.</span></h2>
+      <p class="lead"><span lang="uk">Знак: конус терикона, промоїни віялом від вершини (і промоїни, і спектр звуку), над ним жовте світло лампи. Напис: квадратні трафаретні літери, як на шахтних табличках; O — шків копра, єдина кругла літера. На екрані FM-1 шків обертається.</span><span lang="en">The mark: a terricon's cone, its gullies a fan from the top (erosion and a spectrum both), the lamp's yellow light above it. The wordmark: square stencil capitals, as on a mine's signs; the O a headframe's sheave wheel, the one round letter. On the FM-1's screen the wheel turns.</span></p>
+    </div>
+    <div class="cols c3">
+      <figure><div class="logo-stage night"><div class="lockup"><img class="m" src="mark.svg" alt=""><img class="w" src="wordmark.svg" alt="TERYKONS"></div></div>
+        <figcaption><span lang="uk">Основний: ніч</span><span lang="en">Primary: night</span></figcaption></figure>
+      <figure><div class="logo-stage paper"><div class="lockup"><img class="m" src="mark.svg" alt=""><svg class="w" viewBox="-4 -4 248 44" aria-label="TERYKONS"><use href="#wm" style="--wm:#0B1533;--wo:#E5007D"/></svg></div></div>
+        <figcaption><span lang="uk">На папері (сайт, друк)</span><span lang="en">On paper (web, print)</span></figcaption></figure>
+      <figure><div class="logo-stage mag"><div class="lockup"><svg class="m" viewBox="0 0 64 64"><use href="#mk" style="--mc:#F5F0E6;--mg:#E5007D;--ml:#FFD23F"/></svg><svg class="w" viewBox="-4 -4 248 44"><use href="#wm" style="--wm:#F5F0E6;--wo:#FFD23F"/></svg></div></div>
+        <figcaption><span lang="uk">На кольорі (одноколірний знак)</span><span lang="en">On colour (the mark in one colour)</span></figcaption></figure>
+    </div>
+    <div class="cols c2" style="margin-top:28px">
+      <div class="card">
+        <h3><span lang="uk">Охоронне поле</span><span lang="en">Clear space</span></h3>
+        <p class="small"><span lang="uk">Навколо — щонайменше висота світла лампи (коло над конусом). Нічого не заходить у пунктир.</span><span lang="en">Around it at least the height of the lamp's light (the circle over the cone). Nothing comes inside the dashes.</span></p>
+        <div class="clear"><div class="lockup"><img class="m" src="mark.svg" alt="" style="width:56px"><img class="w" src="wordmark.svg" alt="" style="width:220px"></div></div>
+      </div>
+      <div class="card">
+        <h3><span lang="uk">Розміри</span><span lang="en">Sizes</span></h3>
+        <p class="small"><span lang="uk">Знак тримається від 16 px (вкладка браузера) — тоді з двома промоїнами. Напис — від 96 px завширшки; на екрані FM-1 — 192 px.</span><span lang="en">The mark holds from 16 px (a browser tab), with two gullies there. The wordmark from 96 px wide; on the FM-1's screen 192 px.</span></p>
+        <div class="sizes">
+          <div><img src="mark.svg" alt="" style="width:96px">96</div>
+          <div><img src="mark.svg" alt="" style="width:48px">48</div>
+          <div><img src="mark.svg" alt="" style="width:32px">32</div>
+          <div><svg viewBox="0 0 64 64" style="width:16px"><use href="#mk16"/></svg>16</div>
+          <div><img src="wordmark.svg" alt="" style="width:96px">96</div>
+        </div>
+      </div>
+    </div>
+    <h3 style="margin:40px 0 14px"><span lang="uk">Інші напрямки (на вибір)</span><span lang="en">Other directions (to choose from)</span></h3>
+    <div class="cols c3 alt">
+      <figure class="card"><svg viewBox="0 0 300 150" aria-hidden="true">
+          <g transform="translate(150 75)"><circle r="52" fill="none" stroke="#FFD23F" stroke-width="12"/><g stroke="#FFD23F" stroke-width="6"><path d="M0 -10 V-42 M0 10 V42 M-10 0 H-42 M10 0 H42 M-7 -7 L-30 -30 M7 7 L30 30 M7 -7 L30 -30 M-7 7 L-30 30"/></g><circle r="11" fill="#FFD23F"/><path d="M-46 30 L-12 -14 L12 -14 L46 30 Z" fill="#E5007D" opacity=".9"/></g></svg>
+        <figcaption><b>B · <span lang="uk">Шків</span><span lang="en">The wheel</span></b> — <span lang="uk">колесо копра з териконом у ньому; добре крутиться, гірше читається як «гора».</span><span lang="en">a headframe's wheel with a terricon in it; turns well, reads less as a hill.</span></figcaption></figure>
+      <figure class="card"><svg viewBox="0 0 300 150" aria-hidden="true">
+          <g transform="translate(150 12)"><circle cx="0" cy="8" r="9" fill="none" stroke="#C18BE0" stroke-width="5"/><path d="M0 18 C-36 18 -42 52 -42 76 L-48 132 H48 L42 76 C42 52 36 18 0 18 Z" fill="#FFD23F"/><path d="M-34 132 L-4 84 L4 84 L34 132 Z" fill="#E5007D"/><path d="M0 18 C-36 18 -42 52 -42 76 L-48 132 H48 L42 76 C42 52 36 18 0 18 Z" fill="none" stroke="#3B3340" stroke-width="6"/></g></svg>
+        <figcaption><b>C · <span lang="uk">Лампа</span><span lang="en">The lamp</span></b> — <span lang="uk">шахтарська лампа, у її світлі терикон; найтепліший, найближчий до муралу.</span><span lang="en">the miner's lamp, a terricon in its light; the warmest, the closest to the mural.</span></figcaption></figure>
+      <figure class="card"><svg viewBox="0 0 300 150" aria-hidden="true">
+          <g transform="translate(70 20)"><path d="M0 110 L50 12 L66 12 L116 110 Z" fill="#7D3FB0" opacity=".85"/><path d="M50 110 L100 30 L112 30 L162 110 Z" fill="#E5007D" opacity=".8"/><path d="M92 110 L128 52 L138 52 L170 110 Z" fill="#FF7A1C" opacity=".85"/></g></svg>
+        <figcaption><b>D · <span lang="uk">Гряда</span><span lang="en">The ridge</span></b> — <span lang="uk">три терикони площинами фарби, як у муралі; продовжує нинішній знак.</span><span lang="en">three terricons as planes of paint, as in the mural; follows on from today's mark.</span></figcaption></figure>
+    </div>
+    <h3 style="margin:40px 0 14px"><span lang="uk">Не можна</span><span lang="en">Don't</span></h3>
+    <div class="cols c4">
+      <div class="logo-stage night dont" style="min-height:140px"><img src="mark.svg" alt="" style="width:60px;transform:scaleX(1.6)"></div>
+      <div class="logo-stage night dont" style="min-height:140px"><img src="mark.svg" alt="" style="width:60px;filter:hue-rotate(140deg)"></div>
+      <div class="logo-stage night dont" style="min-height:140px"><img src="wordmark.svg" alt="" style="width:160px;transform:rotate(-8deg)"></div>
+      <div class="logo-stage dont" style="min-height:140px;background:linear-gradient(90deg,#FF7A1C,#B8D432)"><img src="mark.svg" alt="" style="width:60px"></div>
+    </div>
+    <p class="small" style="margin-top:10px"><span lang="uk">Не розтягувати, не перефарбовувати, не крутити напис, не ставити повнокольоровий знак на строкатий фон (там — одноколірний).</span><span lang="en">No stretching, no recolouring, no turning the wordmark, no full-colour mark on a busy ground (there: the one-colour mark).</span></p>
+  </div>
+</section>
+
+<section id="colour">
+  <div class="wrap">
+    <div class="head">
+      <span class="num">03 · <span lang="uk">Колір</span><span lang="en">Colour</span></span>
+      <h2><span lang="uk">Ніч над шахтою, фарба муралу, іржа породи</span><span lang="en">Night over the shaft, the mural's paint, the rock's rust</span></h2>
+      <p class="lead"><span lang="uk">Кожен колір має HEX для вебу й RGB565 для екрана FM-1 (так його бачить прошивка).</span><span lang="en">Each colour has its HEX for the web and its RGB565 for the FM-1's screen (as the firmware holds it).</span></p>
+    </div>
+    <h3><span lang="uk">Основа</span><span lang="en">Core</span></h3>
+    <div class="cols c4" id="core" style="margin-bottom:28px"></div>
+    <h3><span lang="uk">Фарба муралу</span><span lang="en">The mural's paint</span></h3>
+    <div class="cols c4" id="paint" style="margin-bottom:28px"></div>
+    <h3><span lang="uk">Порода</span><span lang="en">Rock</span></h3>
+    <div class="cols c4" id="rockc" style="margin-bottom:28px"></div>
+    <h3><span lang="uk">Вісім доріжок</span><span lang="en">The eight tracks</span></h3>
+    <p class="small"><span lang="uk">Синти — гаряча половина муралу, барабани — холодна. На темному фоні кожен читається; поруч не стоять схожі.</span><span lang="en">The synths the mural's warm half, the drums its cool half. Each reads on the dark; no two alike stand side by side.</span></p>
+    <div class="tracks" id="tracks"></div>
+  </div>
+</section>
+
+<section id="type">
+  <div class="wrap">
+    <div class="head">
+      <span class="num">04 · <span lang="uk">Шрифт</span><span lang="en">Type</span></span>
+      <h2><span lang="uk">Вузький гротеск, як шахтні таблички</span><span lang="en">A narrow grotesque, like a mine's signs</span></h2>
+    </div>
+    <div class="cols c2">
+      <div class="card">
+        <div class="spec">TERYKONS<br>Терикони</div>
+        <p class="small" style="margin-top:16px">Barlow Semi Condensed 700 · <span lang="uk">кирилиця</span><span lang="en">Cyrillic</span>: Fira Sans Condensed 700 · <span lang="uk">заголовки, назви сторінок, кнопки</span><span lang="en">headings, page names, buttons</span></p>
+      </div>
+      <div class="card">
+        <p class="spec2"><span lang="uk">Двадцять чотири рушії Plaits на восьми доріжках, секвенсор із параметр-локами, реверб і ехо за Beads.</span><span lang="en">Twenty-four Plaits engines on eight tracks, a sequencer with parameter locks, reverb and echo after Beads.</span></p>
+        <p class="small">Barlow 400 / 600 · <span lang="uk">кирилиця</span><span lang="en">Cyrillic</span>: Fira Sans 400 / 600 · <span lang="uk">текст</span><span lang="en">text</span></p>
+        <p class="small"><span lang="uk">На екрані FM-1 — ті самі Barlow Semi Condensed, растром, 9–24 px; великі літери з розрядкою для назв.</span><span lang="en">On the FM-1's screen the same Barlow Semi Condensed, rasterised, 9 to 24 px; capitals, letter-spaced, for names.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="elements">
+  <div class="wrap">
+    <div class="head">
+      <span class="num">05 · <span lang="uk">Елементи</span><span lang="en">Elements</span></span>
+      <h2><span lang="uk">Терикон, ручка, копер, лопаті, лампа</span><span lang="en">The terricon, the knob, the headframe, the blades, the lamp</span></h2>
+      <p class="lead"><span lang="uk">Нижче все намальовано так, як намалює прошивка: 240 × 240, RGB565, піксель за пікселем; праворуч — збільшено.</span><span lang="en">Below, everything drawn as the firmware will draw it: 240 × 240, RGB565, pixel by pixel; on the right, enlarged.</span></p>
+    </div>
+    <div class="cols c2" style="align-items:start">
+      <div class="card">
+        <h3><span lang="uk">Терикон</span><span lang="en">The terricon</span></h3>
+        <p class="muted"><span lang="uk">Конус із пласкою вершиною; промоїни віялом від вершини, світло зліва, нижче — іржа, вище — попіл. Колір доріжки — по краю, як неон, і в промоїнах, коли вона звучить.</span><span lang="en">A cone with a flat top; gullies fanning from the top, the light from the left, rust below, ash above. The track's colour on its edge like neon, and in the gullies while it sounds.</span></p>
+        <div class="zoom"><canvas id="cv-terr" width="240" height="120"></canvas></div>
+        <div class="ctrl"><span lang="uk">Гучність</span><span lang="en">Level</span> <input type="range" id="terr-lv" min="0" max="100" value="80"></div>
+      </div>
+      <div class="card">
+        <h3><span lang="uk">Ручка (енкодер)</span><span lang="en">The knob (an encoder)</span></h3>
+        <p class="muted"><span lang="uk">Ручки K1–K3 — дуга-лопать, як площина з муралу: тонка на початку, найширша біля значення, гостра на кінці; значення — цифрою в середині. Модуляція — друга, напівпрозора лопать: де вони перекриваються, з'являється третій колір.</span><span lang="en">K1 to K3 as an arc-blade, a plane from the mural: thin where it starts, widest near the value, pointed at its end; the value a number in the middle. Modulation a second, translucent blade: where the two overlap a third colour appears.</span></p>
+        <div class="zoom"><canvas id="cv-wheel" width="240" height="120"></canvas></div>
+        <div class="ctrl"><span lang="uk">Значення</span><span lang="en">Value</span> <input type="range" id="wheel-v" min="0" max="100" value="35"></div>
+      </div>
+      <div class="card">
+        <h3><span lang="uk">Копер і обрій</span><span lang="en">The headframe and the horizon</span></h3>
+        <p class="muted"><span lang="uk">Копри, труби, естакади — тонкою блакитною лінією на нічному небі, як футуристичні шахти на муралі. Шківи копрів крутяться в темп.</span><span lang="en">Headframes, chimneys, gantries in a thin cyan line on the night sky, like the mural's futuristic mines. The headframes' wheels turn in time.</span></p>
+        <div class="zoom"><canvas id="cv-frame" width="240" height="120"></canvas></div>
+      </div>
+      <div class="card">
+        <h3><span lang="uk">Смуги</span><span lang="en">The bands</span></h3>
+        <p class="muted"><span lang="uk">«Лінійки» муралу: кольорові площини внахлест, плавні, що ведуть око. На екрані — фон заставки й шоу, повільно пливуть; на сайті — під кожним розділом.</span><span lang="en">The mural's lines: planes of colour overlapping, flowing, leading the eye. On the screen the splash's and the show's ground, drifting slowly; on the web under each section.</span></p>
+        <div class="zoom"><canvas id="cv-bands" width="240" height="120"></canvas></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screen">
+  <div class="wrap">
+    <div class="head">
+      <span class="num">06 · <span lang="uk">На екрані FM-1</span><span lang="en">On the FM-1's screen</span></span>
+      <h2><span lang="uk">Як це виглядатиме на пристрої</span><span lang="en">How it will look on the device</span></h2>
+      <p class="lead"><span lang="uk">Чотири ключові екрани, намальовані тими самими засобами, що є в прошивці. Це прототип: вигляд і рух, з яких потім пишеться код на C.</span><span lang="en">Four key screens, drawn with the same means the firmware has. A prototype: the look and the motion the C code is then written from.</span></p>
+    </div>
+    <div class="screens">
+      <figure><div class="lcd x2"><canvas id="s-boot" width="240" height="240"></canvas></div><figcaption><b><span lang="uk">Заставка</span><span lang="en">Power-on</span></b> — <span lang="uk">знак, напис, шків крутиться, смуги заходять знизу.</span><span lang="en">the mark, the wordmark, the wheel turning, the bands coming in from below.</span></figcaption></figure>
+      <figure><div class="lcd x2"><canvas id="s-home" width="240" height="240"></canvas></div><figcaption><b>HOME</b> — <span lang="uk">вісім териконів, копри на обрії, ніч; гора росте від звуку своєї доріжки.</span><span lang="en">eight terricons, the headframes on the horizon, the night; a hill grows with its track's sound.</span></figcaption></figure>
+      <figure><div class="lcd x2"><canvas id="s-osc" width="240" height="240"></canvas></div><figcaption><b>OSC</b> — <span lang="uk">три ручки-лопаті; та, що крутять, більшає й бере колір доріжки, жовта лопать — модуляція.</span><span lang="en">three blade knobs; the one being turned grows and takes the track's colour, the yellow blade its modulation.</span></figcaption></figure>
+      <figure><div class="lcd x2"><canvas id="s-show" width="240" height="240"></canvas></div><figcaption><b>SHOW</b> — <span lang="uk">ряди териконів ідуть до обрію, під ними пливуть смуги муралу.</span><span lang="en">rows of terricons go off to the horizon, the mural's bands drifting under them.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="motion">
+  <div class="wrap">
+    <div class="head">
+      <span class="num">07 · <span lang="uk">Рух</span><span lang="en">Motion</span></span>
+      <h2><span lang="uk">Усе рухається в такт або стоїть</span><span lang="en">Everything moves in time, or stands still</span></h2>
+    </div>
+    <ul class="rules">
+      <li><span class="n">1</span><span><b><span lang="uk">Темп — головний годинник.</span><span lang="en">The tempo is the clock.</span></b> <span lang="uk">Шківи, смуги, ряди шоу рухаються від кроків секвенсора, не від таймера.</span><span lang="en">The wheels, the bands, the show's rows move by the sequencer's steps, not by a timer.</span></span></li>
+      <li><span class="n">2</span><span><b><span lang="uk">Удар — спалах.</span><span lang="en">A hit, a flash.</span></b> <span lang="uk">Нота світить у промоїнах свого терикона й гасне за довжину звуку; бочка — обрій.</span><span lang="en">A note lights its terricon's gullies and fades over its sound; a kick, the horizon.</span></span></li>
+      <li><span class="n">3</span><span><b><span lang="uk">Рука — точність.</span><span lang="en">A hand, precision.</span></b> <span lang="uk">Лопать ручки росте рівно на стільки, на скільки повернули енкодер, з легкою інерцією (120 мс).</span><span lang="en">The knob's blade grows exactly as far as the encoder turned, with a little inertia (120 ms).</span></span></li>
+      <li><span class="n">4</span><span><b><span lang="uk">Тиша — спокій.</span><span lang="en">Silence, stillness.</span></b> <span lang="uk">Коли нічого не грає, рухаються лише зорі; на сайті — з «зменшити рух» усе стоїть.</span><span lang="en">When nothing plays only the stars move; on the web, with reduced motion, nothing does.</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="credits">
+  <div class="wrap">
+    <div class="head">
+      <span class="num">08 · <span lang="uk">Автори й дозволи</span><span lang="en">Credits and permissions</span></span>
+    </div>
+    <div class="cols c2">
+      <div>
+        <p><span lang="uk">Натхнення — мурал «Мрії» («Торецьк — місто майбутнього», 2019) Яна Птушка й Золтана Надя та інші мурали Яна в містах Донбасу. Мова кольорових площин і «лінійок» — його.</span><span lang="en">Inspired by the mural "Dreams" ("Toretsk, the city of the future", 2019) by Yan Ptushko and Zoltan Nagy, and Yan's other murals in the towns of the Donbas. The language of planes of colour and lines is his.</span></p>
+        <p class="note"><span lang="uk">Дівчинка в лампі — персонаж Яна. Беремо її (чи будь-яку фігуру з його робіт) лише з його згоди й з підписом; краще — попросити Яна намалювати персонажа Terykons. До того в брендбуці в лампі світиться сам FM-1.</span><span lang="en">The girl in the lamp is Yan's character. We use her (or any figure from his work) only with his consent and credit; better, ask Yan to draw Terykons' own. Until then, in this book, the lamp's light is the FM-1 itself.</span></p>
+      </div>
+      <div>
+        <p class="muted"><span lang="uk">Шрифти: Barlow (The Barlow Project Authors) і Fira Sans (Mozilla, Telefonica), SIL OFL 1.1. Знак, напис, ілюстрації цієї книги — Terykons, MPL-2.0.</span><span lang="en">Fonts: Barlow (The Barlow Project Authors) and Fira Sans (Mozilla, Telefonica), SIL OFL 1.1. The mark, the wordmark, this book's pictures: Terykons, MPL-2.0.</span></p>
+        <p class="muted"><span lang="uk">Далі: пошуки на fal.ai (терикони, копри, сцени в стилі муралу) як референси для малювання; остаточна графіка — вектор і код, не згенеровані картинки.</span><span lang="en">Next: explorations on fal.ai (terricons, headframes, scenes in the mural's manner) as references to draw from; the final graphics vector and code, not generated pictures.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Terykons · <span lang="uk">брендбук 0.1, чернетка</span><span lang="en">brand book 0.1, draft</span> · MPL-2.0</div></footer>
+
+<!-- the symbols the page reuses: the mark and the wordmark, their colours from CSS -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mk" viewBox="0 0 64 64">
+    <circle cx="32" cy="7.5" r="4.5" style="fill:var(--ml,#FFD23F)"/>
+    <path d="M3 58 L28.6 15.4 Q32 12.6 35.4 15.4 L61 58 Z" style="fill:var(--mc,#E5007D)"/>
+    <g style="fill:var(--mg,#0B1533)"><path d="M30.2 17 L30.9 17 L15.6 58 L12.4 58 Z"/><path d="M31.6 17 L32.3 17 L27.6 58 L24.4 58 Z"/><path d="M33 17 L33.7 17 L40 58 L36.8 58 Z"/><path d="M34.3 17 L35 17 L52 58 L48.8 58 Z"/></g>
+  </symbol>
+  <symbol id="mk16" viewBox="0 0 64 64">
+    <circle cx="32" cy="7" r="6" fill="#FFD23F"/>
+    <path d="M2 60 L27 16 L37 16 L62 60 Z" fill="#E5007D"/>
+    <g fill="#0B1533"><path d="M30 18 L31.5 18 L20 60 L14 60 Z"/><path d="M32.5 18 L34 18 L50 60 L44 60 Z"/></g>
+  </symbol>
+  <symbol id="wm" viewBox="-4 -4 248 44">
+    <g fill="none" style="stroke:var(--wm,#F5F0E6)" stroke-width="6" stroke-linejoin="miter">
+      <path d="M0 3 H22 M11 3 V36"/><path d="M51 3 H32 V33 H51 M32 18 H47"/><path d="M61 36 V3 H77 V18 H61 M70 18 L80 36"/>
+      <path d="M87 0 L98 18 L109 0 M98 17 V36"/><path d="M119 0 V36 M138 0 L122 20 M127 14 L139 36"/>
+      <path d="M191 36 V0 M190 1 L208 35 M207 36 V0"/><path d="M239 3 H220 V18 H236 V33 H217"/>
+    </g>
+    <g transform="translate(163 18)" style="stroke:var(--wo,#FFD23F)"><circle r="15" fill="none" stroke-width="6"/>
+      <path d="M0 -4 V-12 M3.5 2 L10.4 6 M-3.5 2 L-10.4 6 M0 4 V12 M3.5 -2 L10.4 -6 M-3.5 -2 L-10.4 -6" stroke-width="3"/>
+      <circle r="4" style="fill:var(--wo,#FFD23F)" stroke="none"/></g>
+  </symbol>
+</svg>
+
+<script>
+/* the language: kept in this browser; else Ukrainian */
+(function () {
+  const root = document.documentElement, KEY = 'terykons-brand-lang';
+  const set = (l) => { root.dataset.lang = l; root.lang = l; document.querySelectorAll('[data-set-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === l))); };
+  let l = null; try { l = localStorage.getItem(KEY); } catch (e) {}
+  set(l === 'en' ? 'en' : 'uk');
+  document.querySelectorAll('[data-set-lang]').forEach((b) => b.addEventListener('click', () => { set(b.dataset.setLang); try { localStorage.setItem(KEY, b.dataset.setLang); } catch (e) {} }));
+})();
+
+/* ---- the colours ---- */
+const PAL = {
+  core: [['Ніч', 'Night', '#0B1533', 'фон, небо · ground, sky'], ['Глибина', 'Deep', '#060B1E', 'тіні, екран · shadows, screen'], ['Шахта', 'Shaft', '#59C8F2', 'лінії, обрій · line work'], ['Лампа', 'Lamp', '#FFD23F', 'світло, акцент · light, accent'], ['Папір', 'Paper', '#F5F0E6', 'текст, фон друку · text, print']],
+  paint: [['Маджента', 'Magenta', '#E5007D'], ['Помаранч', 'Orange', '#FF7A1C'], ['Шафран', 'Saffron', '#FFB81F'], ['Лайм', 'Lime', '#B8D432'], ['Фіалка', 'Violet', '#7D3FB0'], ['Бузок', 'Lilac', '#C18BE0'], ['Синь', 'Blue', '#3D8BFF']],
+  rock: [['Іржа', 'Rust', '#9A4B30'], ['Попіл', 'Ash', '#6E6470'], ['Сланець', 'Shale', '#3B3340'], ['Порода', 'Spoil', '#C4774F']],
+};
+const TRACKS = [['S1', '#FF2E93'], ['S2', '#FF7A1C'], ['S3', '#FFB81F'], ['S4', '#B8D432'], ['D1', '#59C8F2'], ['D2', '#3D8BFF'], ['D3', '#A066F0'], ['D4', '#E58AD6']];
+const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const to565 = ([r, g, b]) => ((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3);
+function swatches(id, list) {
+  document.getElementById(id).innerHTML = list.map(([uk, en, h, use]) => {
+    const c = hex(h);
+    return `<div class="sw"><div class="chip" style="background:${h}"></div><div class="meta"><b><span lang="uk">${uk}</span><span lang="en">${en}</span></b>` +
+      `<code>${h} · RGB ${c.join(' ')} · 565 0x${to565(c).toString(16).toUpperCase().padStart(4, '0')}</code>${use ? `<br><span class="muted">${use}</span>` : ''}</div></div>`;
+  }).join('');
+}
+swatches('core', PAL.core); swatches('paint', PAL.paint); swatches('rockc', PAL.rock);
+document.getElementById('tracks').innerHTML = TRACKS.map(([n, h]) => `<div style="background:${h}">${n}<small>${h}</small></div>`).join('');
+
+/* ---- a 240-wide RGB565 canvas, as the firmware's (device/gfx.c: cv_pset, cv_rect, cv_line; the app's mix565) ---- */
+function Canvas(el) {
+  const W = el.width, H = el.height, ctx = el.getContext('2d'), img = ctx.createImageData(W, H), d = img.data;
+  const q = (v, bits) => { const m = (1 << bits) - 1, x = Math.round(v / 255 * m); return Math.round(x * 255 / m); };
+  const c = {
+    W, H,
+    rect(x, y, w, h, [r, g, b]) { for (let j = Math.max(0, y | 0); j < Math.min(H, (y + h) | 0); j++) for (let i = Math.max(0, x | 0); i < Math.min(W, (x + w) | 0); i++) c.set(i, j, r, g, b); },
+    set(x, y, r, g, b) { if (x < 0 || y < 0 || x >= W || y >= H) return; const k = ((y | 0) * W + (x | 0)) * 4; d[k] = q(r, 5); d[k + 1] = q(g, 6); d[k + 2] = q(b, 5); d[k + 3] = 255; },
+    get(x, y) { const k = ((y | 0) * W + (x | 0)) * 4; return [d[k], d[k + 1], d[k + 2]]; },
+    mix(x, y, [r, g, b], a) { if (x < 0 || y < 0 || x >= W || y >= H) return; const o = c.get(x, y); c.set(x, y, o[0] + (r - o[0]) * a, o[1] + (g - o[1]) * a, o[2] + (b - o[2]) * a); },
+    line(x0, y0, x1, y1, col, a = 1) { x0 |= 0; y0 |= 0; x1 |= 0; y1 |= 0; const dx = Math.abs(x1 - x0), sx = x0 < x1 ? 1 : -1, dy = -Math.abs(y1 - y0), sy = y0 < y1 ? 1 : -1; let e = dx + dy;
+      for (;;) { c.mix(x0, y0, col, a); if (x0 === x1 && y0 === y1) break; const e2 = 2 * e; if (e2 >= dy) { e += dy; x0 += sx; } if (e2 <= dx) { e += dx; y0 += sy; } } },
+    thick(x0, y0, x1, y1, col, w) { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) * 2 + 1; for (let i = 0; i <= n; i++) { const t = i / n; c.disc(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, w / 2, col); } },
+    disc(cx, cy, r, col, a = 1) { for (let y = Math.floor(cy - r); y <= Math.ceil(cy + r); y++) for (let x = Math.floor(cx - r); x <= Math.ceil(cx + r); x++) { const dd = Math.hypot(x + .5 - cx, y + .5 - cy); if (dd <= r) c.mix(x, y, col, a); } },
+    ring(cx, cy, r, w, col, a = 1) { for (let y = Math.floor(cy - r - w); y <= Math.ceil(cy + r + w); y++) for (let x = Math.floor(cx - r - w); x <= Math.ceil(cx + r + w); x++) { const dd = Math.abs(Math.hypot(x + .5 - cx, y + .5 - cy) - r); if (dd <= w / 2) c.mix(x, y, col, a); else if (dd <= w / 2 + .7) c.mix(x, y, col, a * .35); } },
+    text(s, x, y, size, col, align = 'left', spacing = 0) { c.flush(); ctx.save(); ctx.font = `700 ${size}px 'Barlow Semi Condensed'`; ctx.fillStyle = `rgb(${col})`; ctx.textAlign = align; ctx.textBaseline = 'top';
+      if ('letterSpacing' in ctx) ctx.letterSpacing = spacing + 'px'; ctx.fillText(s, x, y); ctx.restore(); const back = ctx.getImageData(0, 0, W, H); d.set(back.data); },
+    flush() { ctx.putImageData(img, 0, 0); },
+  };
+  return c;
+}
+const C = Object.fromEntries([...PAL.core, ...PAL.paint, ...PAL.rock].map(([, en, h]) => [en.toLowerCase(), hex(h)]));
+const TC = TRACKS.map(([, h]) => hex(h));
+const lerp = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const rnd = (s) => { let x = Math.sin(s * 127.1) * 43758.5453; return x - Math.floor(x); };
+
+/* the sky: the night's gradient, the stars twinkling */
+function sky(c, top, bottom, now, stars = 60) {
+  for (let y = top; y < bottom; y++) { const t = (y - top) / Math.max(1, bottom - top); const col = lerp(C.deep, lerp(C.night, [26, 42, 102], .6), t); c.rect(0, y, c.W, 1, col); }
+  for (let i = 0; i < stars; i++) { const x = rnd(i + 1) * c.W, y = top + rnd(i + 7.3) * (bottom - top) * .8, a = .35 + .5 * Math.abs(Math.sin(now / 900 + i)); c.mix(x, y, [235, 240, 255], a); }
+}
+
+/* the terricon, as the photographs show one: a wide cone (its base twice and more its height), its top rounded and
+ * dark; down its slopes gullies, many, meandering, each a stripe of its own rock (rust, ochre, grey, slag) with a
+ * lit ridge on its sunny side; the light from the upper left. At night the moon's blue over it. The track's colour
+ * on its rim like neon, and in its gullies while it sounds */
+const ROCKS = [[176, 88, 58], [196, 119, 79], [150, 82, 60], [122, 112, 112], [92, 80, 86], [168, 104, 72], [74, 63, 69]];
+function terricon(c, cx, base, hw, h, col, seed, glow = 0, night = 1, fog = 0) {
+  const top = base - h, N = Math.max(8, Math.round(hw * .55));
+  for (let y = Math.max(0, Math.floor(top)); y <= base; y++) {
+    const t = (base - y) / h;                                   /* 0 the foot .. 1 the top */
+    /* straight slopes to a narrow top, the top rounded over its last tenth */
+    const lin = hw * (.88 * (1 - t) + .12), tc = (t - .9) / .1;
+    const ww = t > .9 ? lin * Math.sqrt(Math.max(0, 1 - tc * tc)) : lin;
+    if (ww < .6) continue;
+    for (let x = Math.floor(cx - ww); x <= Math.ceil(cx + ww); x++) {
+      const u = (x + .5 - cx) / ww;
+      if (u < -1 || u > 1) continue;
+      const k = Math.floor((u + 1) * N / 2);                      /* the gully's stripe */
+      const wob = .9 * Math.sin(t * 11 + k * 1.7 + seed) * (1 - t) / N * 2;   /* meandering */
+      const s = (u + wob + 1) * N / 2, f = s - Math.floor(s), kk = Math.floor(s);
+      let rock = ROCKS[Math.floor(rnd(kk * 3.1 + seed) * ROCKS.length)];
+      rock = lerp(rock, ROCKS[Math.floor(rnd(kk * 5.7 + seed + 1) * ROCKS.length)], .4 * rnd(kk + seed * 2));
+      const fadeTop = Math.min(1, Math.max(0, (.82 - t) / .25));   /* the gullies fade towards the top */
+      let shade = .78 - .38 * u;                                  /* lit from the left */
+      if (f < .3) shade *= 1 - .42 * fadeTop;                     /* the gully */
+      else if (f < .45 && u < .4) shade *= 1 + .22 * fadeTop;     /* its lit ridge */
+      let p = lerp(rock, [70, 62, 70], Math.max(0, (t - .7) / .3) * .85);   /* the dark top */
+      p = p.map((v) => Math.min(255, v * shade));
+      if (night) p = lerp(p.map((v) => v * .72), [40, 60, 120], .14);
+      if (glow > 0 && f < .3) p = lerp(p, col, glow * (.35 + .45 * t) * fadeTop + glow * .2);
+      if (Math.abs(u) * ww > ww - 1.2) p = lerp(p, col, .6 + .4 * glow);   /* the rim */
+      if (fog > 0) p = lerp(p, [22, 34, 80], fog);
+      c.set(x, y, ...p);
+    }
+  }
+}
+
+/* a blade along an arc, as the mural's planes: from angle a0 to a1 at radius R, pointed at both ends and widest
+ * near a1 (its width w); alpha-mixed, so a blade over another makes a third colour */
+function arcBlade(c, cx, cy, R, a0, a1, w, col, a = 1) {
+  if (a1 - a0 < .02) return;
+  const r0 = Math.floor(R + w), span = a1 - a0;
+  for (let y = Math.floor(cy - r0); y <= cy + r0; y++) for (let x = Math.floor(cx - r0); x <= cx + r0; x++) {
+    const dx = x + .5 - cx, dy = y + .5 - cy, d = Math.hypot(dx, dy);
+    let an = Math.atan2(dy, dx); while (an < a0) an += Math.PI * 2;
+    const t = (an - a0) / span;
+    if (t > 1) continue;
+    const h = w / 2 * Math.pow(Math.sin(Math.PI * Math.pow(t, .62)), .8);
+    const e = h - Math.abs(d - R);
+    if (e > 0) c.mix(x, y, col, a * Math.min(1, e * 1.4));
+  }
+}
+
+/* the knob: a thin track of 270 degrees, the value a blade along it, the modulation a second blade over it, the value a
+ * number in the middle */
+function knob(c, cx, cy, R, v, col, hot, mod = null) {
+  const a0 = Math.PI * .75, span = Math.PI * 1.5;
+  for (let k = 0; k <= 160; k++) { const a = a0 + span * k / 160; c.mix(cx + Math.cos(a) * R, cy + Math.sin(a) * R, [52, 62, 104], .9); }
+  arcBlade(c, cx, cy, R, a0, a0 + span * v, hot ? 11 : 8, hot ? col : [150, 156, 184]);
+  if (mod) arcBlade(c, cx, cy, R + 1, a0 + span * mod[0], a0 + span * mod[1], hot ? 8 : 6, C.lamp, .6);
+  const ae = a0 + span * v;
+  c.disc(cx + Math.cos(ae) * R, cy + Math.sin(ae) * R, 1.6, [255, 255, 255]);
+}
+
+/* a headframe in line work: legs, braces, the back strut, the sheave turning */
+function headframe(c, x, base, s, turn, col = C.shaft, a = 1) {
+  const top = base - 46 * s, L = (x0, y0, x1, y1) => c.line(x + x0 * s, top + y0 * s, x + x1 * s, top + y1 * s, col, a);
+  L(-6, 46, 0, 6); L(6, 46, 0, 6); L(-5, 38, 5, 38); L(-4, 28, 4, 28); L(-2.6, 18, 2.6, 18); L(-5, 38, 4, 28); L(-4, 28, 2.6, 18); L(0, 6, 16, 46);
+  c.ring(x, top + 6 * s, 5 * s, 1, col, a);
+  for (let k = 0; k < 4; k++) { const an = turn + k * Math.PI / 4; c.line(x - Math.cos(an) * 5 * s, top + 6 * s - Math.sin(an) * 5 * s, x + Math.cos(an) * 5 * s, top + 6 * s + Math.sin(an) * 5 * s, col, a * .8); }
+}
+
+/* the bands: planes of the mural's paint, over one another, flowing; t moves them */
+const BANDS = [['violet', 0, .9], ['magenta', 1.7, .85], ['orange', 3.1, .88], ['saffron', 4.4, .8], ['lime', 5.6, .8], ['lilac', 7.2, .85]];
+function bands(c, y0, amp, t, rows = BANDS) {
+  rows.forEach(([name, ph, a], i) => {
+    const col = C[name], yb = y0 + i * (c.H - y0) / (rows.length + .5);
+    for (let x = 0; x < c.W; x++) {
+      const y1 = yb + amp * Math.sin(x / c.W * 5.2 + ph + t) + amp * .5 * Math.sin(x / c.W * 11 - ph * 1.3 + t * 1.7);
+      const y2 = y1 + 10 + 8 * (1 + Math.sin(x / c.W * 3 + ph * 2 - t));
+      for (let y = Math.max(0, Math.floor(y1)); y < Math.min(c.H, y2); y++) c.mix(x, y, col, a);
+      for (let y = Math.max(0, Math.floor(y2)); y < c.H && i === rows.length - 1; y++) c.mix(x, y, col, a);
+    }
+  });
+}
+
+/* the wordmark in pixels (its O the wheel, turning) */
+function wordmark(c, x, y, sc, turn) {
+  const P = [[[0, 3, 22, 3], [11, 3, 11, 36]], [[51, 3, 32, 3], [32, 3, 32, 33], [32, 33, 51, 33], [32, 18, 47, 18]],
+    [[61, 36, 61, 3], [61, 3, 77, 3], [77, 3, 77, 18], [77, 18, 61, 18], [70, 18, 80, 36]], [[87, 0, 98, 18], [109, 0, 98, 18], [98, 17, 98, 36]],
+    [[119, 0, 119, 36], [138, 0, 122, 20], [127, 14, 139, 36]], [[191, 36, 191, 0], [190, 1, 208, 35], [207, 36, 207, 0]],
+    [[239, 3, 220, 3], [220, 3, 220, 18], [220, 18, 236, 18], [236, 18, 236, 33], [236, 33, 217, 33]]];
+  P.flat().forEach(([a, b, e, f]) => c.thick(x + a * sc, y + b * sc, x + e * sc, y + f * sc, C.paper, 6 * sc));
+  const ox = x + 163 * sc, oy = y + 18 * sc;
+  c.ring(ox, oy, 15 * sc, 6 * sc, C.lamp);
+  for (let k = 0; k < 6; k++) { const a = turn + k * Math.PI / 3; c.thick(ox + Math.cos(a) * 4 * sc, oy + Math.sin(a) * 4 * sc, ox + Math.cos(a) * 12 * sc, oy + Math.sin(a) * 12 * sc, C.lamp, 2.6 * sc); }
+  c.disc(ox, oy, 4 * sc, C.lamp);
+}
+function mark(c, x, y, s) {   /* the mark in pixels: the lamp's light, the cone, its gullies */
+  c.disc(x + 32 * s, y + 7.5 * s, 4.5 * s, C.lamp);
+  for (let py = 13; py <= 58; py += .5 / s) {
+    const t = (58 - py) / 45, w = 29 * (1 - t) + 3.4 * t;
+    for (let px = 32 - w; px <= 32 + w; px += .5 / s) {
+      const u = (px - 32) / Math.max(w, .1), g = ((u + 1) * 2.5) % 1, cut = [-.68, -.25, .2, .62].some((k) => Math.abs(u - k) < .06 + .02 * (1 - t));
+      c.set(x + px * s, y + py * s, ...(cut ? C.night : u > .02 ? lerp(C.magenta, C.violet, .35) : C.magenta));
+    }
+  }
+}
+
+/* ---- the element studies ---- */
+const terr = Canvas(document.getElementById('cv-terr')), whl = Canvas(document.getElementById('cv-wheel'));
+const frm = Canvas(document.getElementById('cv-frame')), bnd = Canvas(document.getElementById('cv-bands'));
+let terrLv = .8, knobV = .35, knobShown = .35;
+document.getElementById('terr-lv').oninput = (e) => { terrLv = e.target.value / 100; };
+document.getElementById('wheel-v').oninput = (e) => { knobV = e.target.value / 100; };
+
+/* ---- the four screens ---- */
+const boot = Canvas(document.getElementById('s-boot')), home = Canvas(document.getElementById('s-home'));
+const osc = Canvas(document.getElementById('s-osc')), show = Canvas(document.getElementById('s-show'));
+const LV = [0, 0, 0, 0, 0, 0, 0, 0];
+const PAT = [[1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0], [1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1], [0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0], [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+  [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1], [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1], [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1]];
+const STEP = 60000 / 118 / 4, rows = [];
+let step = -1, kick = 0;
+const t0 = performance.now();
+
+function header(c, title, sub, col) {
+  c.rect(0, 0, 240, 18, C.deep);
+  c.text('CHORDS', 8, 3, 12, C.paper.join(','), 'left', 1);
+  c.text('118', 150, 3, 12, C.paper.join(','));
+  c.text('P01', 178, 3, 12, C.shaft.join(','));
+  c.rect(208, 5, 22, 9, [60, 210, 90]);
+  if (title) c.text(title, 8, 24, 11, col.join(','), 'left', 2);
+  if (sub) c.text(sub, 232, 24, 11, C.lamp.join(','), 'right', 1);
+}
+
+function frame(now) {
+  const s = Math.floor((now - t0) / STEP);
+  while (step < s) {
+    step++;
+    const k = step % 16, r = [];
+    for (let t = 0; t < 8; t++) { if (PAT[t][k]) LV[t] = 1; r.push(LV[t]); }
+    if (PAT[4][k]) kick = 1;
+    rows.unshift({ at: t0 + step * STEP, lv: r.slice(), hit: PAT.map((p) => p[k]) });
+    if (rows.length > 18) rows.pop();
+  }
+  for (let t = 0; t < 8; t++) LV[t] *= .9;
+  kick *= .86;
+  const turn = (now - t0) / STEP * Math.PI / 8;
+
+  /* the studies */
+  sky(terr, 0, 120, now, 30); terr.rect(0, 104, 240, 16, C.deep);
+  terricon(terr, 172, 106, 74, 64, TC[4], 5, terrLv * LV[4], 1);
+  terricon(terr, 74, 106, 70, 30 + 52 * terrLv, TC[0], 3, terrLv * (.4 + .6 * LV[0]), 1);
+  terr.flush();
+
+  whl.rect(0, 0, 240, 120, C.deep);
+  knobShown += (knobV - knobShown) * .2;
+  knob(whl, 64, 60, 34, knobShown, TC[0], 1);
+  whl.text(String(Math.round(knobShown * 100)), 64, 50, 18, C.paper.join(','), 'center');
+  const lfo = (Math.sin(now / 700) + 1) / 2, base = .45;
+  knob(whl, 176, 60, 34, base, TC[4], 1, [Math.min(base, base * .55 + lfo * .3), Math.max(base, base * .55 + lfo * .3 + .25)]);
+  whl.text('LFO', 176, 52, 13, C.lamp.join(','), 'center', 1);
+  whl.flush();
+
+  sky(frm, 0, 104, now, 40); frm.rect(0, 104, 240, 16, C.deep);
+  headframe(frm, 70, 104, 1.7, turn); headframe(frm, 160, 104, 1.1, -turn * 1.3); frm.rect(200, 52, 10, 52, C.deep);
+  for (let y = 52; y < 104; y += 1) { frm.mix(200, y, C.shaft, 1); frm.mix(209, y, C.shaft, 1); } frm.line(200, 70, 209, 70, C.shaft); frm.line(200, 88, 209, 88, C.shaft);
+  frm.line(0, 104, 240, 104, C.shaft, .7); frm.flush();
+
+  bnd.rect(0, 0, 240, 120, C.night); bands(bnd, 10, 9, (now - t0) / 4000); bnd.flush();
+
+  /* power-on */
+  boot.rect(0, 0, 240, 240, C.deep);
+  sky(boot, 0, 150, now, 40);
+  const rise = Math.min(1, ((now - t0) % 9000) / 1800);
+  bands(boot, 240 - 74 * rise, 6, (now - t0) / 3000);
+  mark(boot, 92, 34, .88);
+  wordmark(boot, 24, 108, .8, turn);
+  boot.text('0.46', 120, 144, 12, C.shaft.join(','), 'center', 3);
+  boot.flush();
+
+  /* HOME */
+  sky(home, 18, 150, now, 50);
+  home.disc(196, 50, 9, [241, 237, 210]); home.disc(200, 46, 8.5, lerp(C.deep, C.night, .3));
+  headframe(home, 34, 150, .9, turn, C.shaft, .75); headframe(home, 206, 150, .7, -turn, C.shaft, .6);
+  for (let x = 0; x < 240; x++) home.mix(x, 150, [255, 46, 147], .4 + .5 * kick);
+  home.rect(0, 151, 240, 89, C.deep);
+  const order = [0, 7, 1, 6, 2, 5, 3, 4];
+  const hh = LV.map((l) => 22 + 40 * Math.min(1, l * 1.1 + .12));
+  [...Array(8).keys()].sort((a, b) => hh[b] - hh[a]).forEach((t) => { terricon(home, 16 + t * 29.7, 197, hh[t] * 1.05 + 4, hh[t], TC[t], 11 + t, LV[t], 1); });
+  home.rect(0, 197, 240, 43, C.deep);
+  for (let t = 0; t < 8; t++) home.rect(10 + t * 29.2, 204, 16, 3, lerp(C.deep, TC[t], .4 + .6 * LV[t]));
+  header(home, '', '', C.lamp);
+  home.text('HOME', 8, 216, 11, [167, 174, 202].join(','), 'left', 2); home.text('S1 CHORDS', 232, 216, 11, TC[0].join(','), 'right', 1);
+  home.flush();
+
+  /* OSC */
+  osc.rect(0, 0, 240, 240, C.deep);
+  header(osc, 'S1 · OSC', '1/5', TC[0]);
+  for (let x = 8; x < 232; x++) { const ph = x / 224 * Math.PI * 6 + (now - t0) / 220, y = 76 + 20 * (Math.sin(ph) * .6 + Math.sin(ph * 2.01) * .25 + Math.sin(ph * 3) * .15) * (.4 + .6 * LV[0]);
+    osc.mix(x, y, TC[0], 1); osc.mix(x, y + 1, TC[0], .4); }
+  const vals = [.35 + .2 * Math.sin(now / 2300), .5, .78];
+  const names = ['INVERSION', 'WAVE', 'CHORD'];
+  for (let i = 0; i < 3; i++) {
+    const hot = i === 0, R = hot ? 27 : 23, cx = 40 + i * 80, l = (Math.sin(now / 900 + i) + 1) / 2;
+    knob(osc, cx, 166, R, vals[i], TC[0], hot, i === 1 ? [vals[i] - .12 - .1 * l, vals[i] + .08 + .1 * l] : null);
+    osc.text(names[i], cx, 120, 10, (hot ? TC[0] : [167, 174, 202]).join(','), 'center', 1);
+    osc.text(String(Math.round(vals[i] * 100)), cx, 158, hot ? 17 : 15, C.paper.join(','), 'center');
+  }
+  osc.rect(0, 222, 240, 18, C.night);
+  osc.text('OCT +0   PRESET CUSTOM   VOL 50%', 120, 226, 10, [167, 174, 202].join(','), 'center', 1);
+  osc.flush();
+
+  /* SHOW */
+  show.rect(0, 0, 240, 240, C.deep);
+  sky(show, 0, 104, now, 50);
+  headframe(show, 26, 104, .55, turn, C.shaft, .55); headframe(show, 214, 104, .45, -turn, C.shaft, .45);
+  show.rect(0, 105, 240, 135, [12, 20, 52]);
+  bands(show, 178, 5, (now - t0) / 2600, BANDS.slice(0, 4).map(([n, ph]) => [n, ph, .7]));
+  for (let x = 0; x < 240; x++) show.mix(x, 104, [255, 46, 147], .45 + .55 * kick);
+  for (let j = rows.length - 1; j >= 0; j--) {
+    const age = (now - rows[j].at) / STEP;
+    if (age > 16) continue;
+    const sc = 1 / (1 + .42 * age), by = 104 + 130 * sc, fog = Math.min(.85, age / 14);
+    for (let t = 0; t < 8; t++) {
+      const lv = rows[j].hit[t] ? 1 : rows[j].lv[t] * .45, h = lv * 64 * sc * Math.min(1, .3 + age * 1.4);
+      if (h < 1.5) continue;
+      terricon(show, 120 + (t - 3.5) * 29 * sc, by, h * 1.05 + 1, h, TC[t], 20 + t, rows[j].hit[t] ? Math.max(0, 1 - age / 2) : 0, 1, fog);
+    }
+  }
+  show.flush();
+}
+
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.fonts.ready.then(() => {
+  const loop = (now) => { frame(now); if (!still) requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+});
+
+/* the cover's stars and the big terricon's gullies */
+(function () {
+  const g = document.getElementById('stars');
+  for (let i = 0; i < 140; i++) { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', (rnd(i + 2) * 1440).toFixed(1)); c.setAttribute('cy', (rnd(i + 9.1) * 420).toFixed(1)); c.setAttribute('r', (rnd(i + 4.4) * 1.6 + .4).toFixed(2)); c.setAttribute('opacity', (.3 + rnd(i + 1.7) * .7).toFixed(2)); g.appendChild(c); }
+  const gl = document.getElementById('gullies'); const top = [790, 238], base = 560, L = 520, R = 1080;
+  document.getElementById('t1g').remove();
+  for (let k = 1; k < 16; k++) { const bx = L + (R - L) * k / 16 + (rnd(k) - .5) * 18, tx = 770 + 40 * k / 16;
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', `M${tx} ${top[1] + 14} Q ${(tx + bx) / 2 + (rnd(k + 3) - .5) * 30} ${(top[1] + base) / 2} ${bx} ${base}`);
+    p.setAttribute('stroke', k % 2 ? '#2A1620' : '#D9875F'); p.setAttribute('stroke-width', k % 2 ? 5 : 2); p.setAttribute('opacity', k % 2 ? .55 : .5); gl.appendChild(p); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 248 44" role="img" aria-label="TERYKONS">
+  <!-- SPDX-License-Identifier: MPL-2.0 -->
+  <!-- Terykons' wordmark (brand book 0.1): square stencil capitals, as painted on a mine's signs; the O a headframe's
+       sheave wheel, the one round letter. Strokes 6 wide on a 36-high cap. -->
+  <title>TERYKONS</title>
+  <g fill="none" stroke="#F5F0E6" stroke-width="6" stroke-linejoin="miter" stroke-linecap="butt">
+    <path d="M0 3 H22 M11 3 V36"/>
+    <path d="M51 3 H32 V33 H51 M32 18 H47"/>
+    <path d="M61 36 V3 H77 V18 H61 M70 18 L80 36"/>
+    <path d="M87 0 L98 18 L109 0 M98 17 V36"/>
+    <path d="M119 0 V36 M138 0 L122 20 M127 14 L139 36"/>
+    <path d="M191 36 V0 M190 1 L208 35 M207 36 V0"/>
+    <path d="M239 3 H220 V18 H236 V33 H217"/>
+  </g>
+  <g transform="translate(163 18)">
+    <circle r="15" fill="none" stroke="#FFD23F" stroke-width="6"/>
+    <g stroke="#FFD23F" stroke-width="3">
+      <path d="M0 -4 V-12 M3.5 2 L10.4 6 M-3.5 2 L-10.4 6"/>
+      <path d="M0 4 V12 M3.5 -2 L10.4 -6 M-3.5 -2 L-10.4 -6"/>
+    </g>
+    <circle r="4" fill="#FFD23F"/>
+  </g>
+</svg>

@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""(0.46) Terykons' files over fm1-base's companion services (files.c), in the host simulator through
+base/tools/fm1_companion.py, as the site's companion page and the tool use them: the list; a pattern, a sound and the
+settings read; a pattern copied to another number (a librarian), the one on screen loaded again, one emptied (none
+found after a restart either); a sound copied; damaged or wrong files refused, the old ones kept; nothing written while
+playing; the settings in, the restart with them; a whole backup put back after everything changed.
+    .venv/bin/python terykons/tests/companion_test.py [OUTDIR]   (after tools/build.py terykons --host)"""
+import struct
+import sys
+import tempfile
+import zlib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "base" / "tools"))
+C = __import__("fm1_companion")
+HOST = ROOT / "terykons" / "build" / "host" / "terykons_host"
+fails = 0
+
+
+def check(what, ok, got=""):
+    global fails
+    print(f"  {'ok  ' if ok else 'FAIL'} {what}" + (f": {got}" if not ok and got != "" else ""))
+    fails += not ok
+
+
+BTN = ["FX", "SEL", "ENV", "LFO", "EDIT", "GLO", "HOME", "SAVE", "ARP", "SEQ", "PLAY", "REC", "OCT-", "OCT+"]
+ENC = ["SELECT", "ALGO", "PRESET", "K1", "K2", "K3", "K4"]
+held = 0
+
+
+def script(link, *lines):
+    """script lines as a script has them (tap, press, release, key K VEL / up, turn, wait, expect), in --serve's
+    verbs (buttons MASK, key K VEL, turn ROLE N, run MS, expect); an expect's own result checked"""
+    global held
+    for line in lines:
+        w = line.split()
+        if w[0] == "tap":
+            b = 1 << BTN.index(w[1])
+            link.cmd(f"buttons {held | b}")
+            link.run(60)
+            link.cmd(f"buttons {held}")
+            link.run(10)
+        elif w[0] in ("press", "release"):
+            b = 1 << BTN.index(w[1])
+            held = held | b if w[0] == "press" else held & ~b
+            link.cmd(f"buttons {held}")
+        elif w[0] == "key":
+            link.cmd(f"key {w[1]} {0 if w[2] == 'up' else w[3] if w[2] == 'down' else w[2]}")
+        elif w[0] == "turn":
+            link.cmd(f"turn {ENC.index(w[1])} {w[2]}")
+        elif w[0] == "wait":
+            link.run(int(w[1]))
+        else:
+            out = link.cmd(line)
+            check(line, bool(out) and out[-1].startswith("  ok"), out[-1] if out else "")
+
+
+def refused(fn, code):
+    try:
+        fn()
+    except C.CompanionError as e:
+        return e.code == code
+    return False
+
+
+def main(out):
+    link = C.ServeLink([str(HOST), "--serve", str(out)])
+    link.run(700)
+    c = C.Client(link, tries=1)
+    h = c.hello()
+    check("files in the services", "files" in h["services"], h["services"])
+    check("name, and the site among the tags", h["name"] == "TERYKONS" and "site" in h["extras"], (h["name"], h["extras"]))
+    fs = c.files()
+    names = [f["name"] for f in fs]
+    check("81 files: pattern01..16, preset01..64, settings last",
+          names == [f"pattern{n:02}" for n in range(1, 17)] + [f"preset{n:02}" for n in range(1, 65)] + ["settings"],
+          names[:3] + names[-3:])
+    check("kinds and room", (fs[0]["kind"], fs[0]["room"], fs[16]["kind"], fs[80]["kind"]) ==
+          ("pattern", 6192, "preset", "settings"), (fs[0], fs[16], fs[80]))
+    check("a first start: no pattern, no sound saved", all(f["size"] == 0 for f in fs[:80]))
+    P = lambda n: n - 1                      # (the files' indices)
+    U = lambda n: 15 + n
+    S = 80
+
+    # pattern 1: steps 1 and 5, saved; a sound saved into user slot 1 (SAVE held, the first white key)
+    script(link, "tap SEQ", "wait 30", "key 0 down 100 0", "wait 30", "key 0 up", "key 7 down 100 0", "wait 30",
+           "key 7 up", "wait 30", "tap SEQ", "wait 30", "tap SAVE", "wait 300", "expect pattern_dirty 0",
+           "expect patterns_used 1")
+    script(link, "turn K1 7", "wait 30", "tap SEQ", "wait 30", "press SAVE", "wait 400", "key 0 down 100 0", "wait 30",
+           "release SAVE", "wait 30", "key 0 up", "wait 300", "expect preset_dirty 0", "tap SEQ",
+           "wait 30")
+    fs = c.files()
+    check("pattern01 and preset01 there now", (fs[P(1)]["size"], fs[U(1)]["size"]) == (6192, fs[U(1)]["room"]),
+          (fs[P(1)]["size"], fs[U(1)]["size"]))
+    pat1 = c.read(P(1))
+    check("pattern01 read whole, its CRC-32 as the FM-1 sums it", c.sum(P(1)) == (6192, zlib.crc32(pat1)))
+    snd1 = c.read(U(1))
+    sets = c.read(S)
+    check("the settings read (1476 bytes)", len(sets) == 1476, len(sets))
+
+    # a librarian: pattern 1 as pattern 5, sound 1 as sound 10
+    c.write(P(5), pat1)
+    check("pattern05 written, read back", c.read(P(5)) == pat1)
+    script(link, "expect patterns_used 17")
+    c.write(U(10), snd1)
+    check("preset10 written, read back", c.read(U(10)) == snd1)
+
+    # the one on screen replaced: its unsaved edits gone, the steps as sent
+    script(link, "tap SEQ", "wait 30", "key 4 down 100 0", "wait 30", "key 4 up", "wait 30", "tap SEQ", "wait 30",
+           "expect step2 1", "expect pattern_dirty 1")
+    c.write(P(1), c.read(P(5)))
+    script(link, "expect step2 0", "expect step0 1", "expect pattern_dirty 0")
+
+    # refused: a wrong CRC-32, a damaged pattern (its magic), a sound out of range, too big; the old ones kept
+    st, _ = c.file_op(C.OP_BEGIN, P(5), struct.pack("<II", 6192, 0x12345678))
+    for off in range(0, 6192, 512):
+        c.file_op(C.OP_DATA, P(5), struct.pack("<I", off) + pat1[off:off + 512])
+    st3, _ = c.file_op(C.OP_COMMIT, P(5))
+    check("a wrong CRC-32: refused at commit", st3 == 5, st3)
+    bad = bytearray(pat1)
+    bad[0] ^= 0x55
+    check("a damaged pattern refused (the flash's status)", refused(lambda: c.write(P(5), bytes(bad)), "failed"))
+    badsnd = bytearray(snd1)
+    badsnd[0] = 0xEE
+    check("a sound with no such engine refused", refused(lambda: c.write(U(10), bytes(badsnd)), "failed"))
+    check("the old pattern05 and preset10 still", c.read(P(5)) == pat1 and c.read(U(10)) == snd1)
+    check("a pattern of another size refused", refused(lambda: c.write(P(6), pat1[:5000]), "failed"))
+
+    # nothing written while playing; reads go on
+    script(link, "tap PLAY", "wait 100")
+    check("playing: a write refused (busy)", refused(lambda: c.write(P(6), pat1), "busy"))
+    check("playing: a delete refused (busy)", refused(lambda: c.delete(P(5)), "busy"))
+    check("playing: reads go on", c.read(P(5)) == pat1)
+    script(link, "tap PLAY", "wait 300")
+
+    # pattern 5 emptied: none found after a restart either (its older copies' headers erased too)
+    c.write(P(5), pat1)                      # (a second copy of 5 in the bank)
+    c.delete(P(5))
+    check("pattern05 deleted: empty", c.files()[P(5)]["size"] == 0 and c.read(P(5)) == b"")
+    script(link, "expect patterns_used 1")
+
+    # the whole backup, then everything changed, then the backup put back (as the page does: only what changed)
+    backup = {i: c.read(i) for i, f in enumerate(c.files()) if f["size"]}
+    c.write(P(9), pat1)
+    c.delete(P(1))
+    snd2 = bytearray(snd1)
+    snd2[1] = (snd2[1] + 10) % 100           # (OSC's first knob)
+    c.write(U(1), bytes(snd2))
+    for i, data in backup.items():
+        size, crc = c.sum(i)
+        if (size, crc) != (len(data), zlib.crc32(data)):
+            c.write(i, data)
+    for i in range(80):                       # (files the backup had empty: patterns deleted)
+        if i not in backup and c.files()[i]["size"] and i < 16:
+            c.delete(i)
+    after = {i: c.read(i) for i, f in enumerate(c.files()) if f["size"]}
+    check("put back: every file as in the backup", after == backup, sorted(set(after) ^ set(backup)))
+
+    # the settings in: the tempo of the backup's settings changed to 133, then the restart once the computer is quiet
+    s = bytearray(sets)
+    struct.pack_into("<H", s, 72, 133)
+    damaged = bytearray(s)
+    damaged[0] ^= 1
+    check("settings with a wrong magic refused", refused(lambda: c.write(S, bytes(damaged)), "failed"))
+    c.write(S, bytes(s))
+    script(link, "wait 1000")
+    check("not before the computer is quiet: no restart yet", link.cmd("expect seq_bpm 133")[-1].startswith("FAIL"))
+    script(link, "wait 3000", "wait 700", "expect seq_bpm 133")
+    check("the settings read back as sent", c.read(S) == bytes(s))
+    fs = c.files()
+    check("after the restart: pattern05 still empty", fs[P(5)]["size"] == 0, fs[P(5)])
+    diff = [fs[i]["name"] for i, d in backup.items() if i != S and c.read(i) != d]
+    check("after the restart: the patterns and sounds as put back", not diff, diff)
+    link.close()
+    print(f"companion_test: {'all ok' if not fails else f'{fails} FAILED'}")
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tempfile.mkdtemp())))

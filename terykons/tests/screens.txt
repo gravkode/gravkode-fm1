@@ -2,10 +2,9 @@
 #   terykons/build/host/terykons_host terykons/tests/screens.txt terykons/docs/img
 # and the README's composites from them: python3 terykons/docs/img/compose.py
 wait 900
-# HOME again (from SEQ): the OSC page at rest, Waveshaping
-tap HOME
+# EDIT (0.46; HOME twice before): the OSC page at rest, Waveshaping
+tap EDIT
 wait 30
-tap HOME
 wait 400
 shot screen-osc.png
 # a chord on CHORDS (five on from Waveshaping, in ALGO's order), its CHORD knob just turned (grown, lit)
@@ -99,11 +98,9 @@ shot screen-theme.png
 tap GLO
 wait 400
 shot screen-debug.png
-# SEQ (HOME, the one shown last of SEQ and OSC, then again): a pattern playing, S1 as a piano roll. Step mode:
+# SEQ (from HOME's terricons; 0.46, HOME goes there from every page): a pattern playing, S1 as a piano roll. Step mode:
 # steps 1, 5, 9, 13 on, step 9 a fifth up and softer; step recording: a chord on step 3; swing 58 %; PLAY, the shot
 # as step 13 begins (its flash; PLAY's message gone)
-tap HOME
-wait 30
 tap HOME
 wait 30
 tap SEQ
@@ -393,23 +390,22 @@ shot screen-patterns.png
 release HOME
 tap PLAY
 wait 30
-# a drum track's two pages (HOME on D1, the kick; the terricons, TEMPO, then DRUM, 0.36.2): DRUM with TUNE +1.5,
-# then SHAPE with DRIVE 20
+# a drum track's two pages (EDIT on D1, the kick, from the terricons: DRUM, again SHAPE; 0.46, HOME before): DRUM
+# with TUNE +1.5, then SHAPE with DRIVE 20
 turn SELECT 4
 wait 30
 tap SEQ
 wait 30
 tap HOME
 wait 30
-tap HOME
+tap EDIT
 wait 30
-tap HOME
 wait 30
 expect page 0
 turn K1 3
 wait 1600
 shot screen-drum.png
-tap HOME
+tap EDIT
 wait 30
 turn K3 20
 wait 400
@@ -445,9 +441,11 @@ turn K1 -3
 wait 30
 turn K4 -1
 wait 600
-tap EDIT
+press EDIT
+wait 450
+release EDIT
 wait 30
-tap HOME
+tap EDIT
 wait 400
 key 4 down 100 0
 wait 30
@@ -471,7 +469,9 @@ wait 600
 shot screen-lock.png
 key 4 up
 wait 30
-tap EDIT
+press EDIT
+wait 450
+release EDIT
 wait 30
 # (0.36.2) HOME's next page (from the terricons, HOME again): TEMPO, SWING, LENGTH as knobs; (0.38) its keys tapping
 # the tempo, four beats 488 ms apart: 123

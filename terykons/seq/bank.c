@@ -50,7 +50,7 @@ void bank_init(bank_t *b)
 {
     int32_t newest = -1;
     memset(b, 0, sizeof *b);
-    b->w_slot = -1;
+    b->w_slot = b->e_slot = -1;
     for (uint32_t n = 0; n <= BANK_CLIP; n++)
         b->live[n] = -1;
     b->ok = plat_data(BANK_LO) != 0 && plat_data(BANK_HI - 1u) != 0;
@@ -115,6 +115,27 @@ int bank_begin(bank_t *b, uint32_t n)
     return -1;
 }
 
+/* slot s holds pattern n whole (size bytes, CRC-32 crc): its header, the commit; the older copy stale. 0, -1 failed */
+static int commit(bank_t *b, uint32_t s, uint32_t n, uint32_t size, uint32_t crc)
+{
+    bank_head_t h;
+    h.magic = BANK_MAGIC;
+    h.pattern = (uint16_t)n;
+    h.size = (uint16_t)size;
+    h.seq = b->seq + 1u;
+    h.crc = crc;
+    h.hcrc = bank_crc32(&h, offsetof(bank_head_t, hcrc), 0);
+    memcpy(page, &h, sizeof h);
+    if (plat_data_write(slot_off(s), page, sizeof h) || !head_ok(head(s)))
+        return -1;
+    b->seq = h.seq;
+    if (b->live[n] >= 0)
+        b->state[b->live[n]] = BANK_STALE;   /* its older copy */
+    b->live[n] = (int8_t)s;
+    b->state[s] = BANK_LIVE;
+    return 0;
+}
+
 static int failed(bank_t *b)
 {
     b->w_slot = -1;                          /* (its slot stays stale: erased later) */
@@ -139,23 +160,9 @@ int bank_step(bank_t *b, const seq_pattern_t *p, uint32_t pages)
     }
     if (b->w_at < size)
         return 0;
-    if (bank_crc32(plat_data(off + BANK_DATA), size, 0) != b->w_crc)   /* read back: what the flash holds */
+    if (bank_crc32(plat_data(off + BANK_DATA), size, 0) != b->w_crc ||   /* read back: what the flash holds */
+        commit(b, s, b->w_pattern, size, b->w_crc))
         return failed(b);
-    bank_head_t h;
-    h.magic = BANK_MAGIC;
-    h.pattern = b->w_pattern;
-    h.size = (uint16_t)size;
-    h.seq = b->seq + 1u;
-    h.crc = b->w_crc;
-    h.hcrc = bank_crc32(&h, offsetof(bank_head_t, hcrc), 0);
-    memcpy(page, &h, sizeof h);
-    if (plat_data_write(off, page, sizeof h) || !head_ok(head(s)))   /* the commit */
-        return failed(b);
-    b->seq = h.seq;
-    if (b->live[b->w_pattern] >= 0)
-        b->state[b->live[b->w_pattern]] = BANK_STALE;   /* its older copy */
-    b->live[b->w_pattern] = (int8_t)s;
-    b->state[s] = BANK_LIVE;
     b->w_slot = -1;
     return 1;
 }
@@ -165,7 +172,8 @@ int bank_tidy(bank_t *b)
     if (!b->ok)
         return 0;
     for (uint32_t s = 0; s < BANK_SLOTS; s++) {
-        if ((int32_t)s == b->w_slot || (b->state[s] != BANK_STALE && b->state[s] != BANK_HALF))
+        if ((int32_t)s == b->w_slot || (int32_t)s == b->e_slot ||
+            (b->state[s] != BANK_STALE && b->state[s] != BANK_HALF))
             continue;
         const int half = b->state[s] == BANK_HALF;
         if (plat_data_erase(slot_off(s) + (half ? 0x1000u : 0u)))
@@ -173,5 +181,85 @@ int bank_tidy(bank_t *b)
         b->state[s] = half ? (erased(s) ? BANK_FREE : BANK_STALE) : BANK_HALF;
         return 1;
     }
+    return 0;
+}
+
+/* ------------------------------------------------------- (0.46) a pattern from a computer (files.c) --- */
+uint32_t bank_size(const bank_t *b, uint32_t n)
+{
+    return b->ok && n <= BANK_CLIP && b->live[n] >= 0 ? head((uint32_t)b->live[n])->size : 0u;
+}
+
+void bank_ext_drop(bank_t *b)
+{
+    b->e_slot = -1;                          /* (its slot stays stale: erased later) */
+}
+
+int bank_ext_begin(bank_t *b, uint32_t n, uint32_t size)
+{
+    bank_ext_drop(b);
+    if (!b->ok || n >= BANK_PATTERNS || (size != sizeof(seq_pattern_t) && size != SEQ_PATTERN_V018))
+        return -1;
+    for (;;) {
+        for (uint32_t i = 0; i < BANK_SLOTS; i++) {
+            const uint32_t s = (b->next + i) % BANK_SLOTS;
+            if (b->state[s] != BANK_FREE)
+                continue;
+            b->state[s] = BANK_STALE;        /* (until its header is written: no pattern in it) */
+            b->e_slot = (int8_t)s;
+            b->e_pattern = (uint8_t)n;
+            b->e_size = (uint16_t)size;
+            b->next = (s + 1u) % BANK_SLOTS;
+            return 0;
+        }
+        if (!bank_tidy(b))                   /* (stopped: room made now, a sector at a time) */
+            return -1;
+    }
+}
+
+int bank_ext_write(bank_t *b, uint32_t off, const uint8_t *src, uint32_t n)
+{
+    if (b->e_slot < 0 || off > b->e_size || n > b->e_size - off)
+        return -1;
+    const uint32_t at = slot_off((uint32_t)b->e_slot) + BANK_DATA;
+    while (n) {
+        uint32_t k = BANK_PAGE - off % BANK_PAGE;   /* (each write within a flash page) */
+        if (k > n)
+            k = n;
+        memcpy(page, src, k);
+        if (plat_data_write(at + off, page, k)) {
+            bank_ext_drop(b);
+            return -1;
+        }
+        off += k, src += k, n -= k;
+    }
+    return 0;
+}
+
+int bank_ext_commit(bank_t *b, uint32_t crc)
+{
+    if (b->e_slot < 0)
+        return -1;
+    const uint32_t s = (uint32_t)b->e_slot, size = b->e_size;
+    const seq_pattern_t *p = (const seq_pattern_t *)plat_data(slot_off(s) + BANK_DATA);
+    bank_ext_drop(b);
+    if (bank_crc32(p, size, 0) != crc || !seq_valid(p) ||   /* (what the flash holds, and a pattern this firmware reads) */
+        (size == sizeof *p && !seq_locks_valid(p)))
+        return -1;
+    return commit(b, s, b->e_pattern, size, crc);
+}
+
+int bank_remove(bank_t *b, uint32_t n)
+{
+    if (!b->ok || n > BANK_CLIP)
+        return -1;
+    for (uint32_t s = 0; s < BANK_SLOTS; s++) {   /* (its older copies too: none found at the next start) */
+        if ((int32_t)s == b->w_slot || (int32_t)s == b->e_slot || !head_ok(head(s)) || head(s)->pattern != n)
+            continue;
+        if (plat_data_erase(slot_off(s)))
+            return -1;
+        b->state[s] = BANK_HALF;
+    }
+    b->live[n] = -1;
     return 0;
 }

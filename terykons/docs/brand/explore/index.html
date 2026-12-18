@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<!-- Terykons' brand explorations: what gen.py made on fal.ai, job by job, with its prompt and references -->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terykons · пошук напрямку</title>
+<link rel="stylesheet" href="../../../../base/web/fonts/fonts.css">
+<style>
+:root { color-scheme: dark; --bg: #060B1E; --card: #0B1533; --ink: #EEF0F6; --muted: #A7AECA; --line: rgba(255,255,255,.1); --lamp: #FFD23F; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 'Barlow', system-ui, sans-serif; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 40px 24px 80px; }
+h1, h2 { font-family: 'Barlow Semi Condensed', sans-serif; font-weight: 700; margin: 0 0 8px; }
+h1 { font-size: 44px; } h2 { font-size: 28px; }
+.muted { color: var(--muted); }
+section { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px; margin-top: 16px; }
+.grid a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.grid img { display: block; width: 100%; height: auto; }
+.grid figcaption { padding: 8px 12px; font-size: 13px; color: var(--muted); }
+.refs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.refs img { height: 64px; border-radius: 6px; border: 1px solid var(--line); }
+details { margin-top: 10px; color: var(--muted); font-size: 14px; }
+.empty { background: var(--card); border: 1px dashed var(--line); border-radius: 14px; padding: 28px; color: var(--muted); }
+code { color: var(--lamp); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Пошук напрямку</h1>
+  <p class="muted">Нариси з fal.ai (Nano Banana Pro) — щоб обрати напрямок і було з чого малювати. Остаточна графіка бренду малюється вектором і кодом.</p>
+  <div id="jobs"><div class="empty">Ще нічого не згенеровано: <code>terykons/docs/brand/explore/gen.py</code>.</div></div>
+</div>
+<script>
+fetch('out/manifest.json', { cache: 'reload' }).then((r) => (r.ok ? r.json() : {})).then((man) => {
+  const names = Object.keys(man);
+  if (!names.length) return;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  document.getElementById('jobs').innerHTML = names.map((n) => {
+    const j = man[n];
+    return `<section><h2>${esc(j.title)}</h2>` +
+      `<div class="grid">${j.files.map((f) => `<a href="out/${esc(f)}" target="_blank"><figure style="margin:0"><img src="out/${esc(f)}" alt="" loading="lazy"><figcaption>${esc(f)}</figcaption></figure></a>`).join('')}</div>` +
+      (j.refs.length ? `<div class="refs">${j.refs.map((r) => `<img src="refs/${esc(r)}" alt="" title="${esc(r)}">`).join('')}</div>` : '') +
+      `<details><summary>Промпт</summary><p>${esc(j.prompt)}</p>${j.note ? `<p>${esc(j.note)}</p>` : ''}</details></section>`;
+  }).join('');
+});
+</script>
+</body>
+</html>

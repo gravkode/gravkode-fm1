@@ -1,8 +1,7 @@
 # Extended sound editor: navigation, circles, all-six-operator persistence, legacy settings.
 wait 600
-tap HOME
+tap EDIT
 wait 30
-tap HOME
 wait 30
 expect page 0
 expect sound_pages 3
@@ -12,7 +11,7 @@ wait 180
 expect param0 70
 expect dial_frames >0
 shot sound-dials.png
-tap HOME
+tap EDIT
 wait 30
 expect page 10
 expect sound_page 1
@@ -26,7 +25,7 @@ expect param2 -1
 turn K3 20 1
 expect param2 -1
 shot sound-shape.png
-tap HOME
+tap EDIT
 wait 30
 expect page 11
 turn K1 2
@@ -50,9 +49,9 @@ wait 200
 reboot
 wait 600
 tap HOME
-press HOME
+press EDIT
 turn SELECT 2
-release HOME
+release EDIT
 wait 30
 expect track 0
 expect page 11
@@ -87,9 +86,9 @@ wait 1700
 expect wave 19
 expect fm_custom 0
 expect sound_pages 57
-press HOME
+press EDIT
 turn SELECT 8
-release HOME
+release EDIT
 wait 30
 expect sound_page 8
 expect page 10
@@ -339,7 +338,7 @@ tap ENV
 turn ALGO 1
 wait 30
 expect wave 24
-tap HOME
+tap EDIT
 wait 30
 expect sound_page 0
 expect page 0

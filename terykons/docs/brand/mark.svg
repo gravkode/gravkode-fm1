@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Terykons">
+  <!-- SPDX-License-Identifier: MPL-2.0 -->
+  <!-- Terykons' mark (brand book 0.1): a terricon, its erosion gullies a fan from the top, the lamp's light above it -->
+  <title>Terykons</title>
+  <circle cx="32" cy="7.5" r="4.5" fill="#FFD23F"/>
+  <path d="M3 58 L28.6 15.4 Q32 12.6 35.4 15.4 L61 58 Z" fill="#E5007D"/>
+  <path d="M32 14 L61 58 L35.4 15.4 Q33.6 13.9 32 14 Z" fill="#7D3FB0" opacity=".55"/>
+  <g fill="#0B1533">
+    <path d="M30.2 17 L30.9 17 L15.6 58 L12.4 58 Z"/>
+    <path d="M31.6 17 L32.3 17 L27.6 58 L24.4 58 Z"/>
+    <path d="M33 17 L33.7 17 L40 58 L36.8 58 Z"/>
+    <path d="M34.3 17 L35 17 L52 58 L48.8 58 Z"/>
+  </g>
+</svg>

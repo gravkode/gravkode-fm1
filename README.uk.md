@@ -15,7 +15,7 @@
 
 ---
 
-Поточна версія: **0.45.0**: Terykons на сьогоднішній fm1-base (грудень 2026, підмодуль у `base/`) з усім, що
+Поточна версія: **0.46.0**: HOME перемальований, шахтарське місто Донбасу вночі: терикони у два ряди, барабани позаду, синти попереду й більші, копер, чиї шківи крутяться, поки грає пісня, підйомна машина зі світлом у вікнах, стрічка світла в небі. HOME тепер — дім (терикони, TEMPO), EDIT — звук (його сторінки; затиснутий 0,4 с — LOCK). AMBER MONO — тема, що робить увесь екран одним бурштиновим; SKY — DAY або NIGHT. Резервна копія й бібліотека по USB: патерни, звуки користувача й налаштування файлами на комп'ютері (сторінка companion на сайті), усе одним zip або по одному. K3 на DEBUG: процесор на 396 МГц із наступного ввімкнення, для важкого патча. 0.45.0: Terykons на сьогоднішній fm1-base (грудень 2026, підмодуль у `base/`) з усім, що
 платформа отримала з жовтня: виправлення для новіших FM-1, USB, другого ядра, TRS MIDI. USB-аудіо тепер завжди десять
 каналів (мікс на 1-2, кожна доріжка на 3–10; перемикача STEREO / MULTI більше немає), як і раніше на годиннику
 комп'ютера; звук і сторінки як у 0.44. Встановлення з сайту: [https://gravkode.github.io/gravkode-fm1/install/](https://gravkode.github.io/gravkode-fm1/install/). 0.44.1: працюють новіші FM-1 (продаються з осені 2026, логотип M-VAVE під екраном): SAVE
@@ -90,7 +90,8 @@ SELECT перемикає їх швидко.
 - **Velocity** з клавіш FM-1 (або фіксована), тиск клавіш іде по MIDI як поліфонічний післядотик.
 - **Обвідна** (атака, спад, затухання) і **LFO** на TIMBRE, MORPH або висоту тону — свої в кожної синтової доріжки,
   зберігаються з її звуком, локаються на кроках.
-- **Налаштування зберігаються** після вимкнення й оновлення прошивки.
+- **Налаштування зберігаються** після вимкнення й оновлення прошивки, а **резервна копія** всього — по USB:
+  патерни, звуки користувача й налаштування файлами (сторінка companion на сайті: усе одним zip або по одному).
 - **MIDI:** вхід по USB і TRS, вихід по USB, у кожної доріжки свій канал на вибір (сторінка MIDI на GLO); FM-1 працює
   і як **USB-звукова карта**: мікс на входах 1-2 і кожна доріжка на окремому вході, 3–10 (мультитрек у DAW)
   (на Mac режим мікрофона DAW «Стандартний», не «Ізоляція голосу»: посібник, розділ 10).
@@ -107,29 +108,29 @@ SELECT перемикає їх швидко.
 | Кнопка | Сторінка | K1 | K2 | K3 |
 | --- | --- | --- | --- | --- |
 | HOME | HOME (терикони) | TEMPO (30–300 BPM) | SWING (50–75 %) | LENGTH (1–64 кроки) |
-| HOME ще раз | TEMPO (ці ручки на екрані; будь-яка клавіша відстукує темп) | TEMPO | SWING | LENGTH |
-| HOME ще раз | OSC | TIMBRE | MORPH | HARMONICS |
+| HOME ще раз | TEMPO (ці ручки на екрані; будь-яка клавіша відстукує темп); HOME ще раз — назад | TEMPO | SWING | LENGTH |
+| EDIT | OSC, далі інші сторінки звуку й OUTPUT (EDIT ще раз; затиснутий із SELECT — стрибок) | TIMBRE | MORPH | HARMONICS |
 | LFO | MOD (синтової доріжки) | LFO RATE (0,05–20 Гц) | LFO DEPTH (глибина) | LFO DEST (TIMBRE, MORPH, PITCH) |
 | ENV | ENV (синтової доріжки) | ATTACK (0–2 с) | DECAY (0–2 с, до 70 %) | RELEASE (0–4 с) |
 | GLO | GLO | VOICES доріжки (OFF, MONO, 2, 3, 4; усього чотири) | VELOCITY (ON, OFF) | METRONOME (OFF, REC, COUNT) |
 | GLO ще раз | MIDI | CHANNEL: канал доріжки (OFF, 1–16) | IN (SELECTED, CHANNELS) | CLOCK (OFF, IN, OUT, IN+OUT) |
 | GLO ще раз | USB | Входи комп'ютера: мікс на 1-2, кожна доріжка на своєму, 3–10 (без ручок) | — | — |
-| GLO ще раз | SCREEN | THEME: кольори екрана (TEAL, AMBER, CYAN, ICE, GREEN, LIME, VIOLET, PINK, RED, MONO) | SKY: небо HOME (OFF, DAY, NIGHT) | SHOW: шоу, коли стільки грає без дотику (OFF, 10 S, 30 S, 1 MIN, 2 MIN) |
+| GLO ще раз | SCREEN | THEME: кольори екрана (TEAL, AMBER, CYAN, ICE, GREEN, LIME, VIOLET, PINK, RED, MONO, AMBER MONO) | SKY: небо HOME (DAY, NIGHT) | SHOW: шоу, коли стільки грає без дотику (OFF, 10 S, 30 S, 1 MIN, 2 MIN) |
 | FX | HALL | AMOUNT (скільки йде в реверб) | TIME (довжина хвоста) | TONE (від темного до яскравого) |
 | FX ще раз | TAPE | QUALITY (DIGITAL, VINTAGE, CLEAN TAPE, DIRTY TAPE) | DIFFUSE | MOD (рух хвоста) |
 | FX ще раз | ECHO | AMOUNT (скільки йде в луну) | TIME (від 1/32 до 1/2, тріолі й з крапкою, у темп) | FEEDBACK (повтори) |
 | ARP | ARP | MODE (OFF, UP, DOWN, UP-DOWN, RANDOM, AS PLAYED, CHORD) | RATE (від 1/32 до 1/2, у темп) | OCTAVES (1–4) |
 | ARP ще раз | ARP 2 | GATE (5–100 %) | HOLD (OFF, ON) | — |
-| GLO ще раз | DEBUG | одне/два ядра | скидання піків і лічильників | — |
+| GLO ще раз | DEBUG | одне/два ядра | скидання піків і лічильників | MHZ: процесор із наступного ввімкнення (360, 396; SAVE) |
 | SEL | MIXER | VOL (фейдер вибраної доріжки) | SEND (частка в ефект) | RETURN (AMOUNT ревербу HALL); білі клавіші 1–8 — м'ют доріжок, чорні 1–8 — соло |
 | SEL ще раз | PAN | PAN: місце вибраної доріжки (від L50 через C до R50) | — | —; клавіші — м'ют і соло, як у мікшері |
 
 SELECT вибирає доріжку (S1–S4, D1–D4), для неї працюють клавіші, ALGO, PRESET, OSC, VOICES і кроки; назва її
 рушія — у шапці. Ручка ALGO вибирає її рушій (на барабанній доріжці: бочка, малий барабан, хай-хет), OCT- і OCT+ —
-октаву (від -2 до +2), MASTER — гучність, короткий SAVE зберігає налаштування й патерн, EDIT вмикає й вимикає режим
-LOCK (параметр-локи). PRESET відкриває браузер
-усіх звуків доріжки за рушіями: кожен звучить одразу (OCT+ — лише цього рушія, OCT- — повернути, як було). HOME
-відкриває додаткові сторінки й OUTPUT (стрій, рівень, AUX); затиснутий HOME + поворот SELECT швидко вибирає сторінку.
+октаву (від -2 до +2), MASTER — гучність, короткий SAVE зберігає налаштування й патерн, EDIT відкриває сторінки звуку
+(затиснутий 0,4 с — вмикає й вимикає режим LOCK, параметр-локи). PRESET відкриває браузер
+усіх звуків доріжки за рушіями: кожен звучить одразу (OCT+ — лише цього рушія, OCT- — повернути, як було). EDIT
+відкриває додаткові сторінки й OUTPUT (стрій, рівень, AUX); затиснутий EDIT + поворот SELECT швидко вибирає сторінку.
 Затиснутий SAVE відкриває 64 комірки (чотири сторінки, OCT-/+); біла клавіша зберігає або замінює комірку. Запис
 чекає зупинки й відпускання нот; перед вимкненням дочекайся PRESET SAVED. SEQ вмикає покроковий режим (білі клавіші
 — кроки; затиснув крок і крутиш K1..K3 — його нота, сила, довжина; чорні клавіші 1–8 — доріжки; OCT- / OCT+ —
@@ -185,7 +186,7 @@ K1 — TIMBRE, K2 — MORPH, K3 — HARMONICS (на екрані — свої н
 У Chrome або Edge відкрийте [https://gravkode.github.io/gravkode-fm1/install/](https://gravkode.github.io/gravkode-fm1/install/), підключіть FM-1 по USB (кабель
 для даних) і натисніть Install. На сайті також посібник і Terykons у браузері: грати мишею чи клавіатурою.
 
-З власної збірки: `python3 base/tools/make_site.py terykons terykons/build/terykons-0.45.0.fwsc 0.45.0
+З власної збірки: `python3 base/tools/make_site.py terykons terykons/build/terykons-0.46.0.fwsc 0.46.0
 terykons/build/site`, потім `python3 -m http.server 8080 --directory terykons/build/site` і
 `http://localhost:8080/install/`.
 
@@ -200,7 +201,7 @@ Terykons — застосунок на fm1-base (`base/`, git-підмодуль
 ```bash
 git clone --recursive https://github.com/gravkode/gravkode-fm1
 export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/fw-AC79_AIoT_SDK"
-python3 base/tools/build.py terykons --release 0.45.0   # terykons/build/terykons-0.45.0.fwsc
+python3 base/tools/build.py terykons --release 0.46.0   # terykons/build/terykons-0.46.0.fwsc
 python3 base/tools/build.py terykons --host             # симулятор для тестів:
 terykons/build/host/terykons_host terykons/tests/basic.txt terykons/build/host
 python3 base/tools/build.py terykons --web              # емулятор у браузері (Emscripten)

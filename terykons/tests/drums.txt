@@ -51,9 +51,8 @@ key 7 up
 wait 300
 expect_out USB 84 3C 00
 # HOME again: D1's DRUM page, its own: TUNE (a half semitone a detent, from the middle), DECAY, TONE
-tap HOME
+tap EDIT
 wait 30
-tap HOME
 wait 30
 expect page 0
 said PAGE DRUM
@@ -71,7 +70,7 @@ said TONE 50
 wait 300
 shot drum-page.png
 # HOME again: its SHAPE page: the kick's PUNCH, SWEEP, DRIVE (from Plaits' HARMONICS 40: as it sounded)
-tap HOME
+tap EDIT
 wait 30
 expect page 9
 said PAGE SHAPE
@@ -104,10 +103,10 @@ wait 30
 expect osc0 50
 expect tune 53
 # HOME from DRUM: SHAPE, OUTPUT, then SEQ
-tap HOME
+tap EDIT
 wait 30
 expect page 9
-tap HOME
+tap EDIT
 wait 30
 expect page 11
 tap HOME
@@ -244,9 +243,8 @@ expect osc0 40
 expect step0 1
 expect tune 50
 # 0.18's settings (the drums on Plaits' three knobs): TUNE as the note, SHAPE from HARMONICS, TONE as saved
-tap HOME
+tap EDIT
 wait 30
-tap HOME
 wait 30
 expect page 0
 turn K1 4
@@ -254,7 +252,7 @@ turn K3 6
 wait 30
 expect tune 54
 expect osc0 46
-tap HOME
+tap EDIT
 wait 30
 turn K3 30
 wait 30

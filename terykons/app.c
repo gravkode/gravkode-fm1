@@ -36,10 +36,10 @@ enum { METRO_REC, METRO_OFF, METRO_COUNT };
 enum { MIDI_IN_SELECTED, MIDI_IN_CHANNELS };   /* (0.39) GLO's MIDI, IN: any channel the track selected; or a track's
                                                 * channel that track (the others the one selected) */
 enum { CLOCK_OFF, CLOCK_IN, CLOCK_OUT, CLOCK_BOTH };   /* and CLOCK (with Start, Continue, Stop): in the knob's order */
-/* (0.28) GLO's SCREEN, K2 SKY: HOME's sky. DAY (as it comes) a blue one, its sun flaring at each kick, clouds drifting
- * at the tempo; NIGHT a moon, stars twinkling at each hi-hat; OFF black, as before */
+/* (0.28) GLO's SCREEN, K2 SKY: HOME's sky. DAY a blue one, its sun flaring at each kick, clouds drifting at the
+ * tempo; NIGHT (as it comes) a moon, stars twinkling at each hi-hat. (0.46: OFF, black, gone; as saved, NIGHT) */
 enum { SKY_NIGHT = 1, SKY_OFF = 2, SKY_DAY = 3 };   /* (0.30.2: NIGHT as it comes; 0, as saved before, is NIGHT) */
-static const char *const SKY_NAME[4] = {"NIGHT", "NIGHT", "OFF", "DAY"};
+static const char *const SKY_NAME[4] = {"NIGHT", "NIGHT", "NIGHT", "DAY"};
 /* (0.44) GLO's SCREEN, K3 SHOW: how long playing with nothing touched before the show (OFF: never) */
 enum { SHOW_OFF, SHOW_10, SHOW_30, SHOW_60, SHOW_120, SHOW_N };
 static const char *const SHOW_NAME[SHOW_N] = {"OFF", "10 S", "30 S", "1 MIN", "2 MIN"};
@@ -102,7 +102,9 @@ typedef struct {
     uint8_t pan[SYNTH_TRACKS];           /* (0.43) the mixer's PAN (SEL again): 0 left .. 50 centre .. 100 right */
     uint8_t show;                        /* (0.44) GLO's SCREEN, K3 SHOW (SHOW_*): playing and nothing touched so long,
                                           * the screen a show of the music; older settings: 30 S */
-    uint8_t show_reserved[3];
+    uint8_t cpu;                         /* (0.46, reserved before: 0) DEBUG's K3: the CPU's clock from the next start,
+                                          * 0 360 MHz (the stock one), 1 396 (app_cpu_396) */
+    uint8_t show_reserved[2];
 } settings_t;
 #define SET_SIZE_012 20                  /* the record as 0.12 saved it: up to sky (a byte reserved then) */
 #define SET_SIZE_013 32                  /* as 0.13..0.15 saved it: up to fx_reserved[] (one sound) */
@@ -143,6 +145,8 @@ static const uint8_t DRUM_NOTE[SYNTH_D_TRACKS] = {36, 55, 60, 60};
 static settings_t set;
 static settings_t set_stored;            /* as the flash has it: SAVE writes the settings only when they differ */
 static uint8_t set_dirty;                /* changed since the last save: SAVE is lit (or the pattern unsaved) */
+static uint8_t files_restart;            /* (0.46, files.c) settings from a computer: the restart soon, no SAVE before */
+static uint32_t files_at;                /* (files.c) the computer's last request about the files */
 static bank_t bank;                      /* the patterns in the flash (seq/bank.h) */
 static int8_t copy_from = -1, clip_from = -1;   /* (0.40) the pattern copied (being, and done); -1: none, or not
                                                 * known (since a restart, the copy kept but not its number) */
@@ -839,6 +843,7 @@ static void settings_defaults(void)
     }
     set.show = SHOW_30;                      /* (0.44) */
     memset(set.show_reserved, 0, sizeof set.show_reserved);
+    set.cpu = 0;                             /* (0.46) */
     set.mute = 0;
     set.octave = 0;
     set.engine_id = 0;
@@ -949,10 +954,12 @@ static void settings_upgrade(settings_t *s, int loaded)
             s->pan[t] = 50;
     if (loaded <= SET_SIZE_043 || s->show >= SHOW_N)   /* (before 0.44: no show; 30 S) */
         s->show = SHOW_30;
+    if (loaded <= SET_SIZE_043 || s->cpu > 1u)   /* (0.46) */
+        s->cpu = 0;
     if (s->theme > NPALETTES)                /* (a byte reserved before 0.25.1) */
         s->theme = 0;
-    if (s->sky == 0 || s->sky > SKY_DAY)     /* (a byte reserved before 0.29; 0.29..0.30.1 kept DAY, their default, as
-                                              * 0: NIGHT now, as it comes) */
+    if (s->sky != SKY_DAY)                   /* (a byte reserved before 0.29; 0.29..0.30.1 kept DAY, their default, as
+                                              * 0: NIGHT now, as it comes; 0.46: OFF gone, NIGHT) */
         s->sky = SKY_NIGHT;
     if (s->metro > METRO_COUNT)              /* (a byte reserved before 0.24) */
         s->metro = METRO_REC;
@@ -1173,7 +1180,9 @@ static struct {
     uint8_t arp_band;                    /* its band's (held, HOLD) */
     uint8_t lock_mode;                   /* (0.35) EDIT: LOCK mode: the white keys the steps on every page, the knobs
                                           * lock the ones held (recording live: the one playing) */
-    uint8_t edit_down, edit_used;        /* EDIT held; a step's locks cleared meanwhile (no mode change) */
+    uint8_t edit_down, edit_used;        /* EDIT held; a step's locks cleared or SELECT turned meanwhile (no page, no
+                                          * LOCK change) */
+    uint32_t edit_at;                    /* (0.46) when EDIT went down: a tap the sound's next page, a hold LOCK */
     uint16_t lock_held;                  /* the view page's steps held in LOCK mode, a bit each */
     uint32_t key_lock;                   /* the keys pressed as LOCK's steps (let go as such) */
     uint32_t key_mix;                    /* (0.26) the keys pressed on the mixer (mutes, tracks: let go as such) */
@@ -1203,7 +1212,7 @@ static struct {
     uint32_t splash_until;               /* ALGO turned: the engine's splash shown until then */
     uint8_t preset_down, preset_used, preset_shown, preset_page;
     uint32_t preset_at, key_preset;      /* SAVE modifier, its grid, and keys that must never play/record notes */
-    uint8_t sound_page[SYNTH_TRACKS], sound_nav;
+    uint8_t sound_page[SYNTH_TRACKS];
     int32_t dial_q8[3];
     uint32_t dial_id, dial_at, dial_frames;
     uint8_t dial_hot, dial_dirty, dial_next;
@@ -1726,13 +1735,48 @@ static void voices_turn(int32_t e)
 static const char *const METRO_NAME[3] = {"REC", "OFF", "COUNT"};
 
 /* (0.25.1) GLO's SCREEN, K1 THEME: the palettes (device/gfx.c) in the knob's order, the app's own (TEAL) first */
-static const uint8_t THEME_ORDER[] = {6, 1, 2, 7, 0, 9, 5, 8, 3, 4};
+static const uint8_t THEME_ORDER[] = {6, 1, 2, 7, 0, 9, 5, 8, 3, 4, APP_MONO_PALETTE};
 #define THEMES (sizeof THEME_ORDER / sizeof THEME_ORDER[0])
 _Static_assert(THEMES == NPALETTES, "every palette on the knob");
 
 static uint32_t theme_palette(void)          /* the palette shown: the one chosen, or the app's */
 {
     return set.theme && set.theme <= NPALETTES ? set.theme - 1u : APP_PALETTE;
+}
+
+/* (0.46) THEME AMBER MONO: every pixel's brightness on a ramp of one hue (near black, the hue, near white), an S-curve
+ * for contrast; the screen's last step before it goes out (app_blit_filter, device/gfx.c) */
+static uint16_t mono_lut[256];               /* a brightness's colour, byte-swapped as the canvas holds it */
+static uint8_t mono_on;
+
+static void mono_set(void)                   /* after the palette changed */
+{
+    mono_on = theme_palette() == APP_MONO_PALETTE;
+    if (!mono_on || mono_lut[255])
+        return;
+    static const float HUE[3] = {255.0f, 176.0f, 40.0f};
+    for (uint32_t i = 0; i < 256u; i++) {
+        float l = fm_clampf(((float)i / 255.0f - 0.03f) * 1.15f, 0.0f, 1.0f);
+        l = l * 0.35f + l * l * (3.0f - 2.0f * l) * 0.65f;
+        int32_t c[3];
+        for (uint32_t k = 0; k < 3u; k++) {
+            const float dark = HUE[k] * 0.07f + 2.0f, light = HUE[k] + (255.0f - HUE[k]) * 0.82f;
+            c[k] = (int32_t)(l < 0.5f ? dark + (HUE[k] - dark) * l * 2.0f : HUE[k] + (light - HUE[k]) * (l - 0.5f) * 2.0f);
+        }
+        mono_lut[i] = swap16(RGB(c[0], c[1], c[2]));
+    }
+}
+
+void app_blit_filter(uint16_t *px, uint32_t n)
+{
+    if (!mono_on)
+        return;
+    for (uint32_t i = 0; i < n; i++) {
+        const uint32_t c = swap16(px[i]);
+        const uint32_t l = ((c >> 11) * 616u + ((c >> 5) & 63u) * 600u + (c & 31u) * 232u) >> 8;   /* (0.299, 0.587,
+                                                                                         * 0.114 of 0..255) */
+        px[i] = mono_lut[l > 255u ? 255u : l];
+    }
 }
 
 static uint32_t theme_at(void)               /* its place on the knob */
@@ -1743,11 +1787,9 @@ static uint32_t theme_at(void)               /* its place on the knob */
     return 0;
 }
 
-static void sky_turn(int32_t e)              /* (0.28) SCREEN's K2: OFF, DAY, NIGHT, left to right */
+static void sky_turn(int32_t e)              /* (0.28) SCREEN's K2: DAY, NIGHT, left to right (0.46: OFF gone) */
 {
-    static const uint8_t ORDER[3] = {SKY_OFF, SKY_DAY, SKY_NIGHT};
-    const int32_t at = set.sky == SKY_OFF ? 0 : set.sky == SKY_DAY ? 1 : 2;
-    const uint8_t sky = ORDER[clamp(at + (e > 0 ? 1 : -1), 0, 2)];
+    const uint8_t sky = e > 0 ? SKY_NIGHT : SKY_DAY;
     if (sky != set.sky) {
         set.sky = sky;
         set_dirty = 1;
@@ -1781,6 +1823,7 @@ static void theme_turn(int32_t e)
         set.theme = (uint8_t)(THEME_ORDER[at] + 1u);
         set_dirty = 1;
         palette_set(theme_palette());        /* (every colour the screen draws comes from it: the whole screen anew) */
+        mono_set();
         ui.redraw = 1;
     }
     app_say("THEME", PALETTES[theme_palette()].name);
@@ -2655,7 +2698,7 @@ static void patterns(void)
         ui.patterns_until = 0;
         ui.redraw = 1;
     }
-    if (ui.home_down && !ui.home_shown && !ui.sound_nav && now - ui.home_at >= 300u) {
+    if (ui.home_down && !ui.home_shown && now - ui.home_at >= 300u) {
         ui.home_shown = 1;
         ui.redraw = 1;
     }
@@ -2932,7 +2975,7 @@ static void track_clear(void)
 
 static uint32_t page_button(uint32_t page)   /* the button that opens a page */
 {
-    return page == PAGE_SEQ || page == PAGE_TEMPO || IS_SOUND_PAGE(page) ? B_HOME : page == PAGE_MOD ? B_LFO :
+    return page == PAGE_SEQ || page == PAGE_TEMPO ? B_HOME : IS_SOUND_PAGE(page) ? B_EDIT : page == PAGE_MOD ? B_LFO :
            page == PAGE_ENV ? B_ENV :
            page == PAGE_GLO || page == PAGE_MIDI || page == PAGE_USB || page == PAGE_SCREEN || page == PAGE_DEBUG ? B_GLO :
            IS_MIXER_PAGE(page) ? B_SEL :
@@ -2946,7 +2989,8 @@ static uint32_t page_period(uint32_t page)
            page == PAGE_USB ? 375u :         /* (GLO's third, 0.42) */
            page == PAGE_PAN ? 500u :         /* (SEL's second, 0.43) */
            page == PAGE_TEMPO || page == PAGE_MIDI || page == PAGE_FX_TAPE || page == PAGE_ARP_2 ? 500u :
-           page == PAGE_OSC || page == PAGE_FX_ECHO || page == PAGE_SHAPE || page == PAGE_SCREEN ? 250u : 1000u;
+           page == PAGE_SOUND || page == PAGE_SHAPE || page == PAGE_OUTPUT ? 500u :   /* (0.46: EDIT's, after OSC) */
+           page == PAGE_FX_ECHO || page == PAGE_SCREEN ? 250u : 1000u;
 }
 
 /* recording live follows the sequencer: once it stops (PLAY, a MIDI stop), no more; the metronome and MIDI in's
@@ -3196,14 +3240,10 @@ static void page_open(uint32_t k)            /* a page's button: its page (HOME,
         app_say("HOME", TRACK_NAME[track_sel]);
         return;
     }
-    if (k == B_HOME) {                       /* (0.36.2) HOME's terricons, TEMPO, the sound's pages, round */
-        if (active_page == PAGE_SEQ) active_page = home_page = PAGE_TEMPO;
-        else if (active_page == PAGE_TEMPO) sound_activate(0);
-        else if (IS_SOUND_PAGE(active_page)) {
-            if (ui.sound_page[track_sel] + 1u < sound_pages()) sound_activate(ui.sound_page[track_sel] + 1u);
-            else active_page = home_page = PAGE_SEQ;
-        } else if (IS_SOUND_PAGE(home_page)) sound_activate(ui.sound_page[track_sel]);
-        else active_page = home_page;
+    if (k == B_HOME) {                       /* (0.46) HOME is home: from every page the terricons; on them TEMPO, on
+                                              * TEMPO the terricons again. (0.36.2..0.45: the sound's pages too, round:
+                                              * EDIT's now) */
+        active_page = home_page = active_page == PAGE_SEQ ? PAGE_TEMPO : PAGE_SEQ;
         app_say("PAGE", page_name(active_page));
         ui.redraw = 1;
         return;
@@ -3476,7 +3516,6 @@ static void button_press(uint32_t k)
         ui.home_down = 1;
         ui.home_used = ui.home_shown = 0;
         chain.bn = 0;                        /* (0.41) */
-        ui.sound_nav = 0;
         ui.home_at = plat_ms();
         break;
     case B_LFO:
@@ -3497,10 +3536,12 @@ static void button_press(uint32_t k)
         ui.seq_used = 0;
         ui.seq_at = plat_ms();
         break;
-    case B_EDIT:                             /* (0.35) let go: LOCK mode on or off; held, a white key clears a step's
-                                              * locks (0.32..0.34 free; FREEZE until then) */
+    case B_EDIT:                             /* (0.46) let go: tapped, the sound's next page; held, LOCK mode on or off
+                                              * (0.35..0.45: tapped). Held, a white key clears a step's locks, SELECT
+                                              * jumps the sound's pages (0.32..0.34 free; FREEZE until then) */
         ui.edit_down = 1;
         ui.edit_used = 0;
+        ui.edit_at = plat_ms();
         break;
     case B_SEL:                              /* (let go: the mixer, from every page, 0.26.2) */
         ui.sel_down = 1;
@@ -3522,7 +3563,9 @@ static void save_let_go(void)
 {
     ui.preset_down = 0;
     ui.redraw = 1;
-    if (!ui.preset_used && !ui.preset_shown) {
+    if (!ui.preset_used && !ui.preset_shown && files_restart)   /* (0.46: the computer's settings kept) */
+        app_say("SETTINGS IN", "RESTARTING");
+    else if (!ui.preset_used && !ui.preset_shown) {
         settings_capture();
         if (memcmp(&set, &set_stored, sizeof set) && plat_store_save(OBJ_SETTINGS, &set, sizeof set) != 0) {
             app_say("SAVE", "FAILED");
@@ -3585,7 +3628,16 @@ static void sel_follow(uint32_t btn)
     }
 }
 
-/* the buttons let go: SAVE, HOME (its page, unless it picked a pattern), SEQ, SEL */
+/* (0.46) EDIT tapped: the selected track's sound, the page shown last (OSC at first); on one of its pages the next,
+ * round */
+#define EDIT_HOLD_MS 400u                    /* EDIT held this long and let go, nothing else done: LOCK mode */
+static void sound_next(void)
+{
+    sound_activate(IS_SOUND_PAGE(active_page) ? ui.sound_page[track_sel] + 1u : ui.sound_page[track_sel]);
+    app_say("PAGE", page_name(active_page));
+}
+
+/* the buttons let go: SAVE, HOME (its page, unless it picked a pattern), SEQ, EDIT, SEL */
 static void buttons_let_go(uint32_t btn)
 {
     if (ui.preset_down && !(btn & 1u << B_SAVE))
@@ -3603,15 +3655,29 @@ static void buttons_let_go(uint32_t btn)
     }
     if (ui.seq_down && !(btn & 1u << B_SEQ))
         seq_let_go();
-    if (ui.edit_down && !(btn & 1u << B_EDIT)) {   /* (0.35) */
+    if (ui.edit_down && !(btn & 1u << B_EDIT)) {   /* (0.35; 0.46: a tap the sound's pages, a hold LOCK) */
         ui.edit_down = 0;
-        if (!ui.edit_used)
+        if (ui.edit_used)
+            ;
+        else if (plat_ms() - ui.edit_at >= EDIT_HOLD_MS)
             lock_mode_toggle();
+        else
+            sound_next();
     }
     sel_follow(btn);
 }
 
 /* DEBUG's knobs: K1 one core or two, K2 its counts reset */
+/* (0.46) the CPU at 396 MHz from the next start, as the saved settings say (DEBUG's K3); the platform asks once, before
+ * its set-up, and starts at 360 after a start that failed (plat.h APP_CPU_396). A record from before 0.44 is shorter:
+ * 360 */
+int app_cpu_396(void)
+{
+    settings_t s;
+    const uint32_t n = __builtin_offsetof(settings_t, cpu) + 1u;
+    return plat_store_head(OBJ_SETTINGS, &s, n) == (int)n && s.cpu == 1u;
+}
+
 static void debug_turn(uint32_t index, int32_t e)
 {
     if (index == 0u) {
@@ -3622,16 +3688,24 @@ static void debug_turn(uint32_t index, int32_t e)
         plat_audio_debug_reset();
         ui.debug_xruns_base = plat_xruns();
         app_say("DEBUG", "RESET");
+    } else if (index == 2u) {                /* (0.46) the CPU's clock from the next start (SAVE keeps it, as GLO's) */
+        const uint8_t v = e > 0;
+        if (v != set.cpu) {
+            set.cpu = v;
+            set_dirty = 1;
+        }
+        app_say("CPU", set.cpu == (uint8_t)plat_cpu_396() ? (set.cpu ? "396 MHZ" : "360 MHZ") :
+                       set.cpu ? "396 MHZ: SAVE, RESTART" : "360 MHZ: SAVE, RESTART");
     }
 }
 
-/* SELECT: HOME held, the sound's pages (round); step recording, the step; else the track, on every page */
+/* SELECT: EDIT held, the sound's pages (round; 0.46, HOME held before); step recording, the step; else the track, on
+ * every page */
 static void select_turn(int32_t e)
 {
-    if (ui.home_down) {
+    if (ui.edit_down) {
         const int32_t n = (int32_t)sound_pages();
-        ui.home_used = ui.sound_nav = 1;
-        ui.home_shown = 0;
+        ui.edit_used = 1;
         ui.patterns_until = ui.tracks_until = ui.splash_until = 0;
         sound_activate((uint32_t)(((int32_t)ui.sound_page[track_sel] + e % n + n) % n));
         app_say("PAGE", page_name(active_page));
@@ -3807,7 +3881,7 @@ static void input(void)
     ui.keys = keys;
     ui.btn = btn;
     rec_midi();                              /* (MIDI in's notes, recording live) */
-    if (ui.step_mode && active_page != PAGE_SEQ)   /* another page opened (LFO, ENV, FX, GLO, HOME + SELECT): the
+    if (ui.step_mode && active_page != PAGE_SEQ)   /* another page opened (LFO, ENV, FX, GLO, EDIT): the
                                                     * white keys play again; step mode is SEQ's page alone */
         step_mode_off();
     lights(btn, keys);
@@ -4041,7 +4115,7 @@ static void knob_own(uint32_t i, knob_t *k)
         k->name = PARAM_NAME[PAGE_SCREEN][i];
         if (i == 1u) {
             text_cat(k->value, SKY_NAME[set.sky]);
-            k->frac = set.sky == SKY_OFF ? 0 : set.sky == SKY_DAY ? 12800 : 25600;
+            k->frac = set.sky == SKY_DAY ? 0 : 25600;
             return;
         }
         if (i) {                             /* (0.44) SHOW */
@@ -4517,12 +4591,14 @@ static void ground_under(const int16_t *x, const int16_t *y, uint32_t n, int32_t
         }
 }
 
-static uint16_t sky_at(int32_t y, int32_t base)   /* the sky's colour on row y: one colour (0.29.2; 0.29 darker up;
-                                                   * 0.30 by day a lighter blue) */
+static uint16_t sky_at(int32_t y, int32_t base)   /* the sky's colour on row y, the horizon at base (0.29.2..0.45: one
+                                                   * colour) */
 {
-    (void)y;
-    (void)base;
-    return set.sky == SKY_DAY ? RGB(92, 152, 228) : RGB(2, 3, 10);   /* (0.30.2: by day a light blue again) */
+    /* (0.46) as HOME's scene: by day blue above, a pale haze at the horizon; by night deep blue to a navy at it */
+    const float t = fm_clampf(1.0f - (float)(base - y) / 124.0f, 0.0f, 1.0f);
+    if (set.sky == SKY_DAY)
+        return mix565(RGB(96, 150, 214), RGB(205, 220, 228), (int32_t)(256.0f * t * (0.6f + 0.4f * t)));
+    return mix565(RGB(6, 11, 30), RGB(20, 34, 82), (int32_t)(256.0f * t));
 }
 
 static float sky_flare(uint32_t look, uint32_t now, float ms)   /* the last hit of a track of this look, fading */
@@ -4658,8 +4734,6 @@ static void draw_cloud(float x0, float y0, float sc, int32_t base, uint32_t n)
 
 static void draw_sky(int32_t base, int32_t dy, uint32_t now)
 {
-    if (set.sky == SKY_OFF)
-        return;
     for (int32_t y = 0; y < base; y++)
         cv_rect(0, y, 240, 1, sky_at(y, base));
     const float time = (float)(now % 600000u) * 0.001f;
@@ -4827,15 +4901,13 @@ static void draw_ridge(int32_t base, int32_t h_pct, int32_t half, uint32_t now, 
     }
 }
 
-/* HOME: the terricons, under the sky (draw_ridge), on the ground; the selected track's level at the top right */
+#include "ui/scene.c"
+
+/* HOME: (0.46) the scene (ui/scene.c): the terricons in front of the mine's works, under the sky. (draw_ridge, the
+ * terricons drawn as their outlines before, the effect's lake keeps) */
 static void draw_terricons(int32_t dy, uint32_t now)
 {
-    const int32_t base = TC_BASE + dy;
-    draw_sky(base, dy, now);
-    draw_ridge(base, 100, TC_HALF, now, 0, 0.0f);
-    cv_rect(0, base + 1, 240, 144, set.sky == SKY_DAY ? RGB(26, 24, 28) : C_BLACK);   /* the ground (the feet's glow
-                                                                                     * cut) */
-    cv_rect(0, base, 240, 1, C_LINE);
+    scene_home(dy, now);
 }
 
 /* (0.44) the show: playing, and no button, knob or key touched for SHOW's time (GLO's SCREEN, K3), the whole screen
@@ -4979,11 +5051,10 @@ static void draw_show(int32_t dy, uint32_t now)
     const int32_t hz = SHOW_HZ + dy;
     const float kick = sky_flare(LOOK_KICK, now, 160.0f), step = show_step_ms();
     if (hz > 0) {                            /* the sky, its glow down to the horizon */
-        if (set.sky != SKY_OFF)
-            draw_sky(hz, dy, now);
+        draw_sky(hz, dy, now);
         for (int32_t k = 1; k <= 18; k++) {
             const float g = 1.0f - (float)k / 19.0f;
-            const uint16_t sky = set.sky == SKY_OFF ? C_BLACK : sky_at(hz - k, hz);
+            const uint16_t sky = sky_at(hz - k, hz);
             cv_rect(0, hz - k, 240, 1, mix565(sky, tint, (int32_t)(g * g * (50.0f + 130.0f * kick))));
         }
     }
@@ -5005,7 +5076,7 @@ static void draw_show(int32_t dy, uint32_t now)
     if (hz > 0 && now - sh.pat_at < 2400u) { /* the pattern's number as it comes, fading; a chain's patterns under it */
         const uint32_t since = now - sh.pat_at;
         const float a = fm_minf(1.0f, (float)since / 200.0f) * (since < 1400u ? 1.0f : (float)(2400u - since) / 1000.0f);
-        const uint16_t sky = set.sky == SKY_OFF ? C_BLACK : sky_at(40 + dy, hz);
+        const uint16_t sky = sky_at(40 + dy, hz);
         char t[8];
         t[0] = 'P';
         t[1] = (char)('0' + (sh.pattern + 1u) / 10u);
@@ -6032,14 +6103,20 @@ static void draw_screen_page(void)
     int32_t h, r;
     const int32_t y = knob_row(&h, &r) + h + 3;
     draw_dials(knob_row(&h, &r), 7u, 0);     /* (K3 SHOW since 0.44) */
-    for (uint32_t i = 0; i < THEMES; i++) {
+    for (uint32_t i = 0; i < THEMES; i++) {  /* (0.46: eleven, 21 apart) */
         const palette_t *pl = &PALETTES[THEME_ORDER[i]];
-        const int32_t x = 9 + (int32_t)i * 23;
+        const int32_t x = 7 + (int32_t)i * 21;
         if (THEME_ORDER[i] == theme_palette())
-            cv_rect(x - 2, y - 2, 24, 13, C_WHITE);
-        cv_rect(x - 1, y - 1, 22, 11, C_BLACK);
-        cv_rect(x, y, 20, 5, pl->c[3]);
-        cv_rect(x, y + 5, 20, 4, pl->c[4]);
+            cv_rect(x - 2, y - 2, 22, 13, C_WHITE);
+        cv_rect(x - 1, y - 1, 20, 11, C_BLACK);
+        if (THEME_ORDER[i] == APP_MONO_PALETTE) {   /* (its ramp: dark, the hue, light) */
+            cv_rect(x, y, 6, 9, RGB(96, 62, 14));
+            cv_rect(x + 6, y, 6, 9, RGB(255, 176, 40));
+            cv_rect(x + 12, y, 6, 9, RGB(255, 222, 170));
+            continue;
+        }
+        cv_rect(x, y, 18, 5, pl->c[3]);
+        cv_rect(x, y + 5, 18, 4, pl->c[4]);
     }
 }
 
@@ -6091,7 +6168,12 @@ static void draw_debug(void)
     debug_number(126, 108, "MASK1", d.masks[1], 0);
     debug_number(8, 120, error ? "ERROR" : "BAD", error ? (uint32_t)error : bad, 0);
     debug_number(126, 120, "STACK", stack, 0);
-    cv_text(8, 132, &FONT_T, "K1 CORES   K2 RESET   us", C_HI);
+    debug_number(8, 132, "MHZ", plat_cpu_396() ? 396u : 360u, 0);   /* (0.46) this start's; the next one's if other */
+    if (set.cpu != (uint8_t)plat_cpu_396())
+        cv_text(126, 132, &FONT_T, set.cpu ? "NEXT 396" : "NEXT 360", C_HI);
+    else
+        debug_number(126, 132, "HOME", scene_us, 0);   /* (0.46) HOME's scene, the last frame's (us) */
+    cv_text(8, 144, &FONT_T, "K1 CORES  K2 RESET  K3 MHZ  us", C_HI);
 }
 
 /* the bottom band's message: a moment's (app_say), the preset's state, an import failed; 0: none. Shorter if it
@@ -6260,15 +6342,15 @@ static void draw_mixer_band(void)
     draw_cpu(178, y);
 }
 
-/* the page's state, in the bottom band's first line: a sound page's HOME */
+/* the page's state, in the bottom band's first line: a sound page's EDIT (0.46; HOME before), TEMPO's HOME */
 static void draw_status(int32_t y)
 {
     if (active_page == PAGE_TEMPO) {         /* (0.38: its keys tap) */
-        cv_text(8, y + 2, &FONT_T, "HOME  NEXT PAGE", C_GRAY);
+        cv_text(8, y + 2, &FONT_T, "HOME  BACK", C_GRAY);
         cv_text(232 - text_w(&FONT_T, "ANY KEY  TAP TEMPO"), y + 2, &FONT_T, "ANY KEY  TAP TEMPO", C_GRAY);
     } else if (IS_SOUND_PAGE(active_page)) {
-        cv_text(8, y + 2, &FONT_T, "HOME  NEXT PAGE", C_GRAY);
-        cv_text(232 - text_w(&FONT_T, "HOLD HOME + SELECT  JUMP"), y + 2, &FONT_T, "HOLD HOME + SELECT  JUMP", C_DIM);
+        cv_text(8, y + 2, &FONT_T, "EDIT  NEXT PAGE", C_GRAY);
+        cv_text(232 - text_w(&FONT_T, "HOLD EDIT + SELECT  JUMP"), y + 2, &FONT_T, "HOLD EDIT + SELECT  JUMP", C_DIM);
     }
 }
 
@@ -6508,6 +6590,7 @@ void app_ui_init(void)
     ui.shown_step = -2;
     touch_on(1);                             /* velocity and pressure: the keys' readings on */
     palette_set(theme_palette());            /* (0.25.1) GLO's SCREEN: the theme chosen (the start set the app's) */
+    mono_set();
     pb.open = 0;                             /* (0.27) no presets' browser at the start */
     ui.logo = plat_ms() < LOGO_MS;           /* (0.36.1) the logo kept a while; else the page at once */
     if (!ui.logo)
@@ -6579,7 +6662,7 @@ static void frame_changes(uint32_t now, uint32_t pct)
 static void seq_frame(uint32_t now)
 {
     if (!ui.step_mode) {                     /* (0.28: a sky moves on its own, 20 frames a second while all is quiet) */
-        if (now - ui.grid_at >= frame_ms() && (levels_update(now) || (set.sky != SKY_OFF && now - ui.grid_at >= 50u)))
+        if (now - ui.grid_at >= frame_ms() && (levels_update(now) || now - ui.grid_at >= 50u))
             ui.redraw_grid = 1;
     } else {
         ui.level_at = now;
@@ -6664,6 +6747,8 @@ static void arp_frame(uint32_t now)
 
 /* a frame: the input, the patterns, the presets, the screen reader; then whatever changed drawn, the least that
  * shows it: everything, SEQ's or the mixer's strip, a knob's tile, or a live icon's area */
+#include "files.c"                       /* (0.46) the patterns, sounds and settings as files for a computer */
+
 void app_frame(void)
 {
     static int last_batt = -2;
@@ -6676,6 +6761,7 @@ void app_frame(void)
     input();
     patterns();
     presets_poll();
+    files_poll(now);                         /* (0.46) */
     speak();
     frame_changes(now, pct);
     lake_listen(now);                        /* (0.33: the effect's levels, every frame) */
@@ -6798,8 +6884,8 @@ int app_host_cmd(const char *cmd, const char *a, const char *b, const char *c, c
         app_splash();
         return 1;
     }
-    if (!strcmp(cmd, "sky")) {               /* (0.28) HOME's sky at once (the pictures): 1 NIGHT, 2 OFF, 3 DAY */
-        set.sky = (uint8_t)clamp(atoi(a), SKY_NIGHT, SKY_DAY);
+    if (!strcmp(cmd, "sky")) {               /* (0.28) HOME's sky at once (the pictures): 1 NIGHT, 3 DAY */
+        set.sky = atoi(a) == SKY_DAY ? SKY_DAY : SKY_NIGHT;
         ui.redraw = 1;
         return 1;
     }
@@ -6887,6 +6973,10 @@ int app_expect(const char *what, int *got)
 {
     if (!strcmp(what, "octave"))
         *got = set.octave;
+    else if (!strcmp(what, "cpu"))           /* (0.46) DEBUG's K3, and the choice as saved (app_cpu_396) */
+        *got = set.cpu;
+    else if (!strcmp(what, "cpu_saved"))
+        *got = app_cpu_396();
     else if (!strcmp(what, "dual_core"))
         *got = (int)grav_dual_core;
     else if (!strcmp(what, "worker_jobs"))

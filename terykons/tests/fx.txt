@@ -181,7 +181,9 @@ expect page 19
 tap SEL
 wait 30
 expect page 4
-tap EDIT
+press EDIT
+wait 450
+release EDIT
 wait 30
 expect page 4
 # SAVE, a reboot: the effect as it was (on)

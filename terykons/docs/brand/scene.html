@@ -1,0 +1,427 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<!-- Terykons' HOME scene, by day and by night: the terricons in front, a mine's headframe behind them. Drawn as the
+     firmware draws (240 x 240, RGB565, pixel by pixel), to iterate on before it is written in C. -->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terykons · сцена: день і ніч</title>
+<link rel="stylesheet" href="../../../base/web/fonts/fonts.css">
+<style>
+:root { color-scheme: dark; --bg: #060B1E; --ink: #EEF0F6; --muted: #A7AECA; --line: rgba(255,255,255,.1); --lamp: #FFD23F; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 'Barlow', system-ui, sans-serif; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 32px 24px 64px; }
+h1 { font: 700 40px/1.1 'Barlow Semi Condensed', sans-serif; margin: 0 0 6px; }
+h2 { font: 700 26px/1.1 'Barlow Semi Condensed', sans-serif; margin: 34px 0 0; }
+.muted { color: var(--muted); }
+.pair { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 26px; }
+figure { margin: 0; }
+figcaption { margin-top: 10px; font: 700 15px/1 'Barlow Semi Condensed', sans-serif; letter-spacing: .14em; color: var(--muted); }
+.lcd { background: #000; border-radius: 22px; padding: 16px; border: 1px solid #22283E; box-shadow: 0 0 0 8px #10142A, 0 24px 50px rgba(0,0,0,.5); }
+.lcd canvas { display: block; width: 480px; height: 480px; image-rendering: pixelated; image-rendering: crisp-edges; }
+@media (max-width: 560px) { .lcd canvas { width: 300px; height: 300px; } }
+.real { display: flex; flex-wrap: wrap; gap: 18px; align-items: end; margin-top: 14px; }
+.real canvas { width: 240px; height: 240px; image-rendering: pixelated; border-radius: 6px; }
+.bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 22px; }
+button { font: 700 14px/1 'Barlow Semi Condensed', sans-serif; letter-spacing: .1em; color: var(--ink); background: #0B1533; border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px; cursor: pointer; }
+button[aria-pressed="true"] { background: var(--lamp); color: #0B1533; border-color: var(--lamp); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>HOME: день і ніч</h1>
+  <p class="muted">Терикони попереду, за ними копер. Вдень сталь, червоні шківи й цегла, як на фото; вночі ті самі кольори, темніші, з місячним краєм і світлом у вікнах. Копер і будівля підйомної машини — піксельні спрайти за зразками з fal.ai (шківи поверх них малює код, вони крутяться в темп). Нічне небо живе само, як у прошивці: зорі спалахують, світять і гаснуть, з'являються деінде, часом падає зірка; місяць мерехтить, його сяйво дихає. Сонце й обрій спалахують на бочці.</p>
+  <div class="bar">
+    <button type="button" id="play" aria-pressed="true">▶ ГРАЄ</button>
+    <button type="button" id="dusk" aria-pressed="false">ПЕРЕХІД ДЕНЬ ↔ НІЧ</button>
+  </div>
+  <h2>Ніч</h2>
+  <div class="pair">
+    <figure><div class="lcd"><canvas id="n-row" width="240" height="240"></canvas></div><figcaption>A · ВІСІМ У РЯД</figcaption></figure>
+    <figure><div class="lcd"><canvas id="n-two" width="240" height="240"></canvas></div><figcaption>B · ДВА РЯДИ: СИНТИ ПОПЕРЕДУ, БАРАБАНИ ЗА НИМИ</figcaption></figure>
+  </div>
+  <h2>День</h2>
+  <div class="pair">
+    <figure><div class="lcd"><canvas id="d-row" width="240" height="240"></canvas></div><figcaption>A · ВІСІМ У РЯД</figcaption></figure>
+    <figure><div class="lcd"><canvas id="d-two" width="240" height="240"></canvas></div><figcaption>B · ДВА РЯДИ: СИНТИ ПОПЕРЕДУ, БАРАБАНИ ЗА НИМИ</figcaption></figure>
+  </div>
+  <h2>Монохром</h2>
+  <p class="muted">Уся сцена в одному відтінку — колір теми з GLO (VIOLET, TEAL, ICE, PINK, LIME) або новий AMBER. Доріжки різняться лише яскравістю й місцем.</p>
+  <div class="bar" id="hues"></div>
+  <div class="pair">
+    <figure><div class="lcd"><canvas id="m-n-row" width="240" height="240"></canvas></div><figcaption>НІЧ · A В РЯД</figcaption></figure>
+    <figure><div class="lcd"><canvas id="m-n-two" width="240" height="240"></canvas></div><figcaption>НІЧ · B ДВА РЯДИ</figcaption></figure>
+    <figure><div class="lcd"><canvas id="m-d-row" width="240" height="240"></canvas></div><figcaption>ДЕНЬ · A В РЯД</figcaption></figure>
+    <figure><div class="lcd"><canvas id="m-d-two" width="240" height="240"></canvas></div><figcaption>ДЕНЬ · B ДВА РЯДИ</figcaption></figure>
+  </div>
+  <p class="muted" style="margin-top:28px">Справжній розмір (екран FM-1 — 240 × 240):</p>
+  <div class="real"><canvas id="r0" width="240" height="240"></canvas><canvas id="r1" width="240" height="240"></canvas><canvas id="r2" width="240" height="240"></canvas><canvas id="r3" width="240" height="240"></canvas><canvas id="r4" width="240" height="240"></canvas><canvas id="r5" width="240" height="240"></canvas></div>
+</div>
+<script>
+/* ---- a 240-wide RGB565 canvas, as the firmware's ---- */
+function Canvas(el) {
+  const W = el.width, H = el.height, ctx = el.getContext('2d'), img = ctx.createImageData(W, H), d = img.data;
+  const q = (v, bits) => { const m = (1 << bits) - 1, x = Math.round(Math.max(0, Math.min(255, v)) / 255 * m); return Math.round(x * 255 / m); };
+  const c = {
+    W, H, ctx, data: d,
+    set(x, y, r, g, b) { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= W || y >= H) return; const k = (y * W + x) * 4; d[k] = q(r, 5); d[k + 1] = q(g, 6); d[k + 2] = q(b, 5); d[k + 3] = 255; },
+    get(x, y) { const k = ((y | 0) * W + (x | 0)) * 4; return [d[k], d[k + 1], d[k + 2]]; },
+    mix(x, y, col, a) { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= W || y >= H || a <= 0) return; const o = c.get(x, y); a = Math.min(1, a); c.set(x, y, o[0] + (col[0] - o[0]) * a, o[1] + (col[1] - o[1]) * a, o[2] + (col[2] - o[2]) * a); },
+    rect(x, y, w, h, col, a = 1) { for (let j = Math.max(0, y | 0); j < Math.min(H, (y + h) | 0); j++) for (let i = Math.max(0, x | 0); i < Math.min(W, (x + w) | 0); i++) a >= 1 ? c.set(i, j, ...col) : c.mix(i, j, col, a); },
+    line(x0, y0, x1, y1, col, a = 1) { x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1);
+      const dx = Math.abs(x1 - x0), sx = x0 < x1 ? 1 : -1, dy = -Math.abs(y1 - y0), sy = y0 < y1 ? 1 : -1; let e = dx + dy;
+      for (;;) { c.mix(x0, y0, col, a); if (x0 === x1 && y0 === y1) break; const e2 = 2 * e; if (e2 >= dy) { e += dy; x0 += sx; } if (e2 <= dx) { e += dx; y0 += sy; } } },
+    disc(cx, cy, r, col, a = 1) { for (let y = Math.floor(cy - r - 1); y <= cy + r + 1; y++) for (let x = Math.floor(cx - r - 1); x <= cx + r + 1; x++) { const e = r - Math.hypot(x + .5 - cx, y + .5 - cy); if (e > 0) c.mix(x, y, col, a * Math.min(1, e + .3)); } },
+    ring(cx, cy, r, w, col, a = 1) { for (let y = Math.floor(cy - r - w - 1); y <= cy + r + w + 1; y++) for (let x = Math.floor(cx - r - w - 1); x <= cx + r + w + 1; x++) { const e = w / 2 - Math.abs(Math.hypot(x + .5 - cx, y + .5 - cy) - r); if (e > -.5) c.mix(x, y, col, a * Math.min(1, e + .5)); } },
+    text(s, x, y, size, col, align = 'left', sp = 0) { c.flush(); ctx.save(); ctx.font = `700 ${size}px 'Barlow Semi Condensed'`; ctx.fillStyle = `rgb(${col.join(',')})`; ctx.textAlign = align; ctx.textBaseline = 'top';
+      if ('letterSpacing' in ctx) ctx.letterSpacing = sp + 'px'; ctx.fillText(s, x, y); ctx.restore(); d.set(ctx.getImageData(0, 0, W, H).data); },
+    flush() { ctx.putImageData(img, 0, 0); },
+  };
+  return c;
+}
+const lerp = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const rnd = (s) => { const x = Math.sin(s * 127.1) * 43758.5453; return x - Math.floor(x); };
+const smooth = (t) => t * t * (3 - 2 * t);
+const TC = [[255, 46, 147], [255, 122, 28], [255, 184, 31], [184, 212, 50], [89, 200, 242], [61, 139, 255], [160, 102, 240], [229, 138, 214]];
+const SHAFT = [89, 200, 242], LAMP = [255, 210, 63], PAPER = [245, 240, 230], DEEP = [6, 11, 30], NIGHT = [11, 21, 51];
+
+/* ---- the terricon (as in the brand book: kept) ---- */
+const ROCKS = [[176, 88, 58], [196, 119, 79], [150, 82, 60], [122, 112, 112], [92, 80, 86], [168, 104, 72], [74, 63, 69]];
+function terricon(c, cx, base, hw, h, col, seed, glow, n, fog = 0) {   /* n: 1 night .. 0 day; fog: far away */
+  const top = base - h, N = Math.max(8, Math.round(hw * .55));
+  for (let y = Math.max(0, Math.floor(top)); y <= base; y++) {
+    const t = (base - y) / h, lin = hw * (.88 * (1 - t) + .12), tc = (t - .9) / .1;
+    const ww = t > .9 ? lin * Math.sqrt(Math.max(0, 1 - tc * tc)) : lin;
+    if (ww < .6) continue;
+    for (let x = Math.floor(cx - ww); x <= Math.ceil(cx + ww); x++) {
+      const u = (x + .5 - cx) / ww;
+      if (u < -1 || u > 1) continue;
+      const k = Math.floor((u + 1) * N / 2), wob = .9 * Math.sin(t * 11 + k * 1.7 + seed) * (1 - t) / N * 2;
+      const s = (u + wob + 1) * N / 2, f = s - Math.floor(s), kk = Math.floor(s);
+      let rock = ROCKS[Math.floor(rnd(kk * 3.1 + seed) * ROCKS.length)];
+      rock = lerp(rock, ROCKS[Math.floor(rnd(kk * 5.7 + seed + 1) * ROCKS.length)], .4 * rnd(kk + seed * 2));
+      const fadeTop = Math.min(1, Math.max(0, (.82 - t) / .25));
+      let shade = .78 - .38 * u;
+      if (f < .3) shade *= 1 - .42 * fadeTop; else if (f < .45 && u < .4) shade *= 1 + .22 * fadeTop;
+      let p = lerp(rock, [70, 62, 70], Math.max(0, (t - .7) / .3) * .85).map((v) => Math.min(255, v * shade));
+      const night = lerp(p.map((v) => v * .72), [40, 60, 120], .14), day = p.map((v) => Math.min(255, v * 1.08));
+      p = lerp(day, night, n);
+      if (glow > 0 && f < .3) p = lerp(p, col, glow * (.35 + .45 * t) * fadeTop + glow * .2);
+      if (Math.abs(u) * ww > ww - 1.2) p = lerp(p, col, (.35 + .25 * n) + .4 * glow);
+      if (fog > 0) p = lerp(p, lerp([188, 204, 216], [24, 36, 82], n), fog);
+      c.set(x, y, ...p);
+    }
+  }
+}
+
+/* the works as sprites: the small headframe, the gallery (code), the big headframe, the ropes (code), the house */
+const HF_AT = {   /* where each big headframe stands, and its sheaves' rope points (sprite pixels) */
+  'headframe-classic': { x: 124, y: 58, ropes: [[26, 10], [36, 34]], gal: 5, sheaves: [[20, 15, 7], [27, 39, 7]] },
+};
+function worksSprites(c, n, steel, red, turn, wheel, LS, setDy) {
+  const S = SPR[HFMODE], at = HF_AT[HFMODE], hs = SPR['winding-house'], sm = SPR['headframe-small'];
+  sprite(c, sm, 64, GROUND + 10 - sm.h, n);
+  setDy(18);                                            /* the conveyor gallery, up to the big headframe's left leg */
+  const g0 = [92, GROUND - 6], g1 = [at.x + at.gal, 92];
+  LS(g0[0], g0[1], g1[0], g1[1]); LS(g0[0], g0[1] - 7, g1[0], g1[1] - 7);
+  for (let i = 0; i <= 6; i++) { const t = i / 6, x = g0[0] + (g1[0] - g0[0]) * t, y = g0[1] + (g1[1] - g0[1]) * t; LS(x, y, x, y - 7); if (i % 2 === 0 && i < 6) LS(x, y, x, GROUND); }
+  setDy(0);
+  sprite(c, S, at.x, at.y, n, null, at.sheaves);
+  at.sheaves.forEach(([cx, cy, r], i) => wheel(at.x + cx, at.y + cy, r, i ? -turn * 1.25 : turn, red));   /* turning in time */
+  const hx = 240 - hs.w, hy = GROUND - hs.h;           /* the ropes into the house's gable */
+  at.ropes.forEach(([rx, ry], i) => c.line(at.x + rx, at.y + ry, hx + 8 + i, hy + 11 + i, steel, .9));
+  const WIN = [[26, 29], [35, 38], [44, 48], [54, 58], [62, 65]];   /* the long wall's windows, rows 17..27 */
+  sprite(c, hs, hx, hy, n, (x, y, p) => y >= 17 && y <= 27 && p[0] + p[1] + p[2] < 230 && WIN.some(([a, b]) => x >= a && x <= b));
+}
+
+/* ---- the pixel sprites (sprites/*.png): drawn from fal.ai pictures (explore/gen.py hf-*, wh-house), shrunk
+ * to the screen, 16 colours each. By night the same colours, darkened, a moonlit rim, the winding house's windows lit
+ * (the cyan line work was dropped: the user, 2026-12-18) ---- */
+const SPR = {};
+['headframe-classic', 'headframe-small', 'winding-house'].forEach((name) => {
+  const im = new Image();
+  im.onload = () => {
+    const cv2 = document.createElement('canvas'); cv2.width = im.width; cv2.height = im.height;
+    const x = cv2.getContext('2d'); x.drawImage(im, 0, 0);
+    SPR[name] = { w: im.width, h: im.height, d: x.getImageData(0, 0, im.width, im.height).data };
+  };
+  im.src = `sprites/${name}.png`;
+});
+const HFMODE = 'headframe-classic';
+const MOON = [150, 175, 220], nightOf = (p) => lerp(p.map((v) => v * .75), [40, 60, 120], .2);   /* by night: its own colour, darkened and blued, as the heaps */   /* chosen 2026-12-18 over the clad one from the photograph */
+function sprite(c, S, x0, y0, n, win, holes = []) {   /* win(x, y, p): a window pixel? then by night it is lit;
+                                                       holes: [cx, cy, r], sheaves the code draws: their red is left out */
+  const { w, h, d } = S;
+  const hole = (x, y) => { const k = (y * w + x) * 4;
+    return d[k] > d[k + 1] + 35 && d[k] > d[k + 2] + 30 && holes.some(([cx, cy, r]) => (x - cx) ** 2 + (y - cy) ** 2 <= (r + 1.2) ** 2); };
+  const op = (x, y) => x >= 0 && y >= 0 && x < w && y < h && d[(y * w + x) * 4 + 3] > 127 && !hole(x, y);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    if (!op(x, y)) continue;
+    const k = (y * w + x) * 4, p = [d[k], d[k + 1], d[k + 2]];
+    let night = nightOf(p);
+    if (!op(x + 1, y) || !op(x, y - 1)) night = lerp(night, MOON, .28);   /* the moon from the upper right */
+    if (win && win(x, y, p)) night = rnd(Math.floor(x / 7) * 7 + Math.floor(performance.now() / 4000)) > .3 ? LAMP : [40, 56, 90];
+    c.set(x0 + x, y0 + y, ...lerp(p, night, n));
+  }
+}
+
+/* ---- the headframe and its works: steel and red sheaves, a brick chimney; darkened by night ---- */
+const GROUND = 150;
+function works(c, n, turn, now) {
+  const sp = SPR[HFMODE] && SPR['headframe-small'] && SPR['winding-house'];   /* until they load: the old line work */
+  const steel = lerp([46, 50, 60], sp ? [70, 82, 112] : SHAFT, n), red = lerp([196, 52, 40], sp ? nightOf([196, 52, 40]) : SHAFT, n);
+  const glow = sp ? 0 : n * .16;
+  const L = (x0, y0, x1, y1, col = steel, w = 1) => {
+    if (glow > 0) for (let o = -1; o <= 1; o++) { c.line(x0 + o, y0, x1 + o, y1, SHAFT, glow); c.line(x0, y0 + o, x1, y1 + o, SHAFT, glow); }
+    c.line(x0, y0, x1, y1, col); if (w > 1) c.line(x0 + 1, y0, x1 + 1, y1, col);
+  };
+  const wheel = (cx, cy, r, a, col) => {
+    if (glow > 0) c.ring(cx, cy, r, 3, SHAFT, glow);
+    c.ring(cx, cy, r, 1.6 - n * .4, col);
+    for (let k = 0; k < 8; k++) { const an = a + k * Math.PI / 4; c.line(cx, cy, cx + Math.cos(an) * (r - 1), cy + Math.sin(an) * (r - 1), col, .85); }
+    c.disc(cx, cy, 1.6, col);
+  };
+
+  /* the chimney, left: brick by day, line work by night; its smoke drifting at the tempo by day */
+  const chx = 34, cht = 64;
+  for (let y = cht; y < GROUND; y++) {
+    const t = (y - cht) / (GROUND - cht), hw = 3 + 2.2 * t;
+    if (n < 1 || sp) for (let x = Math.round(chx - hw); x <= Math.round(chx + hw); x++) {
+      const band = Math.floor((y - cht) / 9) % 2 === 0 && y < cht + 30;
+      const col = band ? [214, 214, 206] : lerp([150, 72, 52], [96, 50, 40], (x - chx + hw) / (2 * hw));
+      if (sp) c.set(x, y, ...lerp(col, x === Math.round(chx + hw) ? lerp(nightOf(col), MOON, .28) : nightOf(col), n));
+      else c.mix(x, y, col, 1 - n);
+    }
+    if (sp) continue;
+    c.mix(chx - hw, y, SHAFT, n); c.mix(chx + hw, y, SHAFT, n);
+    if (n > 0 && (y - cht) % 9 === 0 && y < cht + 30) c.line(chx - hw, y, chx + hw, y, SHAFT, n * .7);
+  }
+  if (n > 0 && !sp) c.line(chx - 3, cht, chx + 3, cht, SHAFT, n);
+  if (n < 1) for (let i = 0; i < 7; i++) {                     /* the smoke */
+    const age = ((now / 900 + i / 7) % 1), x = chx + 4 + age * 34, y = cht - 4 - age * 22 + Math.sin(age * 6 + i) * 2;
+    c.disc(x, y, 2.5 + age * 5, [228, 230, 232], (1 - n) * .45 * (1 - age));
+  }
+
+  /* the works at their size, set dy pixels lower: their feet go under the ground (drawn after them) and behind the
+   * heaps; every point goes through T */
+  let dy = 0;
+  const k = 1, T = (x, y) => [x, y + dy];
+  const LS = (x0, y0, x1, y1, col = steel, w = 1) => L(...T(x0, y0), ...T(x1, y1), col, w);
+  const WS = (x, y, r, a, col) => wheel(...T(x, y), r * k, a, col);
+  const box = (x0, y0, x1, y1, f) => {                 /* fill a rectangle given before shrinking; f(x, y, edge) */
+    const [ax, ay] = T(x0, y0), [bx, by] = T(x1, y1), X0 = Math.round(ax), Y0 = Math.round(ay), X1 = Math.round(bx), Y1 = Math.round(by);
+    for (let x = X0; x <= X1; x++) for (let y = Y0; y <= Y1; y++) f(x, y, x === X0 || x === X1 || y === Y0 || y === Y1);
+  };
+
+  if (sp) { worksSprites(c, n, steel, red, turn, wheel, LS, (v) => { dy = v; }); return; }
+  /* until the sprites load: the works drawn by code, as before */
+
+  /* a small headframe far left, behind */
+  dy = 10;
+  const s2 = .55, x2 = 78, t2 = GROUND - 86 * s2;
+  LS(x2 - 7 * s2, GROUND, x2 - 3 * s2, t2 + 8 * s2); LS(x2 + 7 * s2, GROUND, x2 + 3 * s2, t2 + 8 * s2);
+  for (let i = 1; i < 5; i++) { const y = GROUND - i * (GROUND - t2 - 8 * s2) / 5; LS(x2 - 6, y, x2 + 6, y); }
+  LS(x2 - 5, t2 + 8 * s2, x2 + 5, t2 + 8 * s2);
+  WS(x2, t2 + 2, 5, -turn * 1.2, red);
+
+  /* the conveyor gallery from the left up to the big headframe */
+  dy = 18;
+  const g0 = [92, GROUND - 6], g1 = [140, 92];   /* (the sprites' works use their own) */
+  LS(g0[0], g0[1], g1[0], g1[1]); LS(g0[0], g0[1] - 7, g1[0], g1[1] - 7);
+  for (let i = 0; i <= 6; i++) { const t = i / 6, x = g0[0] + (g1[0] - g0[0]) * t, y = g0[1] + (g1[1] - g0[1]) * t; LS(x, y, x, y - 7); if (i % 2 === 0 && i < 6) LS(x, y, x, GROUND); }
+
+  /* the big headframe: four legs (two seen), X-braced, the head, two sheaves; the back struts to the right */
+  const X = 150, TOP = 58;
+  LS(X - 13, GROUND, X - 8, TOP + 8, steel, 2); LS(X + 11, GROUND, X + 6, TOP + 8, steel, 2);
+  const lev = [GROUND, 132, 114, 96, 80, TOP + 8];
+  for (let i = 0; i < lev.length - 1; i++) {
+    const ya = lev[i], yb = lev[i + 1], wa = 13 - 5 * (GROUND - ya) / (GROUND - TOP - 8), wb = 13 - 5 * (GROUND - yb) / (GROUND - TOP - 8);
+    LS(X - wb + 1, yb, X + wb - 1, yb); LS(X - wa + 1, ya, X + wb - 1, yb); LS(X + wa - 1, ya, X - wb + 1, yb);
+  }
+  box(X - 14, TOP + 2, X + 14, TOP + 8, (x, y, edge) => {   /* the head's platform */
+    if (n < 1 && !edge) c.mix(x, y, [58, 62, 72], 1 - n);
+    if (edge) c.mix(x, y, steel, 1);
+  });
+  LS(X - 10, TOP + 2, X - 6, TOP - 4); LS(X + 10, TOP + 2, X + 6, TOP - 4); LS(X - 6, TOP - 4, X + 6, TOP - 4);
+  LS(X + 4, TOP + 8, X + 42, GROUND, steel, 2); LS(X + 9, TOP + 8, X + 50, GROUND, steel, 2);   /* the struts */
+  for (let i = 1; i < 5; i++) { const t = i / 5; LS(X + 4 + 38 * t, TOP + 8 + (GROUND - TOP - 8) * t, X + 9 + 41 * t, TOP + 8 + (GROUND - TOP - 8) * t); }
+  WS(X - 4, TOP - 6, 10, turn, red);
+  WS(X + 9, TOP + 1, 8, -turn * 1.25, red);
+
+  /* the ropes, from the sheaves down to the winding house */
+  const H0 = [X + 58, 116];
+  c.line(...T(X - 4 + 9, TOP - 11), H0[0] + 2, H0[1] + 4, steel, .9); c.line(...T(X + 9 + 7, TOP - 2), H0[0] + 6, H0[1] + 6, steel, .9);
+  dy = 0;                                              /* the house stays where it stood */
+  /* the winding house: a pitched roof, its windows lit by night */
+  if (n < 1) box(H0[0] + 1, H0[1] + 5, H0[0] + 33, GROUND - 1, (x, y) => c.mix(x, y, [70, 66, 70], 1 - n));
+  LS(H0[0], H0[1] + 4, H0[0], GROUND); LS(H0[0] + 34, H0[1] + 4, H0[0] + 34, GROUND); LS(H0[0] - 2, H0[1] + 4, H0[0] + 36, H0[1] + 4);
+  LS(H0[0] - 2, H0[1] + 4, H0[0] + 17, H0[1] - 6); LS(H0[0] + 36, H0[1] + 4, H0[0] + 17, H0[1] - 6);
+  for (let r = 0; r < 2; r++) for (let i = 0; i < 4; i++) {
+    const wx = H0[0] + 4 + i * 8, wy = H0[1] + 10 + r * 11, lit = rnd(i * 7 + r * 3 + Math.floor(now / 4000)) > .3;
+    const [x, y] = T(wx, wy);
+    c.rect(Math.round(x), Math.round(y), Math.round(4 * k), Math.round(6 * k), lerp([40, 44, 52], lit ? LAMP : [40, 56, 90], n));
+  }
+}
+
+/* ---- the sky ---- */
+function sky(c, n, now, kick, hat) {
+  for (let y = 18; y < GROUND; y++) {
+    const t = (y - 18) / (GROUND - 18);
+    const day = lerp([96, 150, 214], [205, 220, 228], Math.pow(t, 1.4));       /* blue above, a pale haze at the horizon */
+    const night = lerp(DEEP, lerp(NIGHT, [26, 42, 102], .6), t);
+    const dusk = lerp([44, 52, 112], [250, 140, 90], Math.pow(t, 1.6));          /* between them, the dusk */
+    const m = 1 - Math.abs(n * 2 - 1);
+    c.rect(0, y, 240, 1, lerp(lerp(day, night, n), dusk, m * .85));
+  }
+  if (n > 0) {                                     /* the night sky as the firmware's (app.c draw_sky): alive on its own */
+    const time = (now % 600000) / 1000;
+    for (let i = 0; i < 56; i++) {                  /* each star comes out, shines a few seconds, fades, comes out elsewhere */
+      const period = 5 + 5 * rnd(i * 3 + 1);
+      let ph = time / period + rnd(i * 3 + 2);
+      const cycle = Math.floor(ph); ph -= cycle;
+      const life = ph < .2 ? ph * 5 : ph < .7 ? 1 : ph < .9 ? (.9 - ph) * 5 : 0;
+      if (life <= 0) continue;
+      const x = Math.floor(rnd(i * 977 + cycle * 131) * 240), y = 20 + Math.floor(rnd(i * 977 + cycle * 131 + .5) * 110);
+      if (y >= GROUND - 4) continue;
+      const bright = i % 5 === 0, tw = Math.min(1, (.7 + .3 * Math.sin(time * 3 + i * 1.7)) * life) * n;
+      const star = i % 7 === 3 ? [200, 220, 255] : i % 7 === 5 ? [255, 235, 200] : [255, 255, 240];
+      if (bright) { for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) c.mix(x + dx, y + dy, star, tw * .43); }   /* a cross of light */
+      c.mix(x, y, star, tw);
+    }
+    {                                               /* now and then a shooting star, down to the left */
+      const k0 = Math.floor(time / 11), f0 = (time - k0 * 11) / .7;
+      if (f0 < 1) {
+        const x0 = 60 + rnd(k0 * 7919 + 17) * 150, y0 = 22 + rnd(k0 * 7919 + 17.5) * 24;
+        for (let k = 0; k < 12; k++) {
+          const f = f0 - k * .03;
+          if (f < 0) break;
+          c.mix(x0 - f * 70, y0 + f * 30, [255, 255, 255], n * (230 - k * 18) / 256);
+        }
+      }
+    }
+    moon(c, 196, 44, n, time);
+  }
+  if (n < 1) {
+    const sun = 1 - n, sx = 196, sy = 36 + n * 60;                               /* the sun, flaring at each kick */
+    c.disc(sx, sy, 22 + 8 * kick, [255, 236, 170], sun * (.12 + .18 * kick));
+    c.disc(sx, sy, 13 + 3 * kick, [255, 236, 170], sun * (.25 + .2 * kick));
+    c.disc(sx, sy, 8, [255, 244, 214], sun);
+    for (let i = 0; i < 3; i++) {                                               /* the clouds, drifting at the tempo */
+      const cx = ((now / 220 * (1 + i * .3) + i * 97) % 320) - 40, cy = 34 + i * 18;
+      for (let k = 0; k < 5; k++) c.disc(cx + k * 6 - 12, cy - Math.sin(k / 4 * Math.PI) * 4, 5 + Math.sin(k / 4 * Math.PI) * 3, [250, 251, 252], sun * .85);
+    }
+  }
+}
+
+/* the moon, top right (the firmware's draw_moon): a crescent, its light shimmering, its glow breathing, a ripple of
+ * light going out from it now and again; its glow by its lit edge alone, its dark part the sky */
+function moon(c, cx, cy, n, time) {
+  const r = 12, rc = 11, g = 14 + 3 * Math.sin(time * .6), a = .22 + .08 * Math.sin(time * .9) + .05 * Math.sin(time * 2.3);
+  let ring = time * 5; ring -= Math.floor(ring / 19) * 19;
+  const lit = lerp([225, 222, 190], [255, 251, 230], .5 + .5 * Math.sin(time * 1.3)), e = Math.ceil(r + g) + 2;
+  for (let y = cy - e; y <= cy + e; y++) for (let x = cx - e; x <= cx + e; x++) {
+    const fx = x - cx, fy = y - cy, ox = fx - 6, oy = fy + 4, d1 = Math.hypot(fx, fy), d2 = Math.hypot(ox, oy);
+    if (d1 <= r) { if (d2 > rc) c.mix(x, y, lit, n * Math.min(1, (d2 - rc) * .7 + .35)); continue; }
+    if (d1 - r > g) continue;
+    const qx = fx / d1 * r - 6, qy = fy / d1 * r + 4, litEdge = Math.min(1, Math.max(0, (Math.hypot(qx, qy) - rc) * .25 + .3));
+    const k = 1 - (d1 - r) / g, w = d1 - r - ring;
+    c.mix(x, y, [230, 230, 205], n * Math.min(1, (a * k * k + .12 * Math.exp(-w * w / 3) * (1 - ring / 19)) * litEdge));
+  }
+}
+
+/* the yellow ribbon through the night sky: the mix's level moves it */
+function ribbon(c, n, now, lv) {
+  if (n <= 0) return;
+  let py = null;
+  for (let x = 0; x < 240; x++) {
+    const y = 74 - 18 * Math.sin(x / 240 * Math.PI * 1.3 + .4) + (3 + 6 * lv) * Math.sin(x / 15 - now / 180) * Math.sin(x / 240 * Math.PI);
+    if (py !== null) { c.line(x - 1, py, x, y, LAMP, n * .95); c.line(x - 1, py + 1, x, y + 1, LAMP, n * .25); c.line(x - 1, py - 1, x, y - 1, LAMP, n * .25); }
+    py = y;
+  }
+}
+
+/* ---- the screen ---- */
+const PAT = [[1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0], [1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1], [0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0], [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+  [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1], [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1], [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1]];
+const STEP = 60000 / 118 / 4, LV = [0, 0, 0, 0, 0, 0, 0, 0];
+let playing = true, step = -1, kick = 0, hat = 0, t0 = performance.now(), beat = 0, dusk = false;
+function header(c) {
+  c.rect(0, 0, 240, 18, DEEP);
+  c.text('CHORDS', 8, 3, 12, PAPER, 'left', 1); c.text('118', 150, 3, 12, PAPER); c.text('P01', 178, 3, 12, SHAFT);
+  c.rect(208, 5, 22, 9, [60, 210, 90]);
+}
+function home(c, n, now, rows) {
+  sky(c, n, now, kick, hat);
+  ribbon(c, n, now, (LV[0] + LV[1] + LV[2] + LV[3]) / 4);
+  works(c, n, beat * Math.PI / 4, now);
+  const horizon = lerp([255, 46, 147], [255, 200, 150], 1 - n);
+  for (let x = 0; x < 240; x++) c.mix(x, GROUND, horizon, (.35 + .55 * kick) * (n * .9 + .1));
+  for (let y = GROUND + 1; y < 240; y++) c.rect(0, y, 240, 1, lerp(lerp([70, 84, 56], [40, 46, 36], (y - GROUND) / 50), DEEP, n));
+  if (rows) {
+    /* two rows: the drums (D1..D4) behind, smaller and hazed; the synths (S1..S4) in front, big */
+    const back = [4, 5, 6, 7], front = [0, 1, 2, 3], bx = [44, 104, 164, 224], fx = [22, 84, 148, 212];
+    const hb = back.map((t) => 14 + 26 * Math.min(1, LV[t] * 1.1 + .15)), hf = front.map((t) => 28 + 44 * Math.min(1, LV[t] * 1.1 + .12));
+    [0, 1, 2, 3].sort((a, b) => hb[b] - hb[a]).forEach((i) => terricon(c, bx[i], 176, hb[i] * 1.15 + 6, hb[i], TC[back[i]], 11 + back[i], LV[back[i]], n, .32));
+    [0, 1, 2, 3].sort((a, b) => hf[b] - hf[a]).forEach((i) => terricon(c, fx[i], 198, hf[i] * 1.1 + 6, hf[i], TC[front[i]], 11 + front[i], LV[front[i]], n));
+  } else {
+    const hh = LV.map((l) => 24 + 40 * Math.min(1, l * 1.1 + .12));
+    [...Array(8).keys()].sort((a, b) => hh[b] - hh[a]).forEach((t) => terricon(c, 16 + t * 29.7, 197, hh[t] * 1.05 + 4, hh[t], TC[t], 11 + t, LV[t], n));
+  }
+  c.rect(0, 198, 240, 42, lerp([24, 28, 26], DEEP, n));
+  for (let t = 0; t < 8; t++) c.rect(9 + t * 29.7, 205, 16, 3, lerp(lerp([24, 28, 26], DEEP, n), TC[t], .4 + .6 * LV[t]));
+  header(c);
+  c.text('HOME', 8, 217, 11, [167, 174, 202], 'left', 2); c.text('S1 CHORDS', 232, 217, 11, TC[0], 'right', 1);
+  c.flush();
+}
+
+const IDS = ['n-row', 'n-two', 'd-row', 'd-two'];
+const cv = IDS.map((id) => Canvas(document.getElementById(id)));
+const real = ['r0', 'r1', 'r2', 'r3', 'r4', 'r5'].map((id) => document.getElementById(id).getContext('2d'));
+
+/* monochrome: each pixel's brightness on a ramp of one hue (near black, the hue, near white), in RGB565 */
+const HUES = [['VIOLET', [146, 112, 255]], ['TEAL', [30, 196, 170]], ['ICE', [92, 156, 255]], ['PINK', [236, 72, 150]], ['LIME', [150, 206, 40]], ['AMBER', [255, 176, 40]]];
+let hue = HUES[5][1];
+const MONO = ['m-n-row', 'm-n-two', 'm-d-row', 'm-d-two'].map((id) => { const el = document.getElementById(id), x = el.getContext('2d'); return { el, x, img: x.createImageData(240, 240) }; });
+const q565 = (v, bits) => { const m = (1 << bits) - 1; return Math.round(Math.round(Math.max(0, Math.min(255, v)) / 255 * m) * 255 / m); };
+function mono(src, dst) {
+  const a = src.data, b = dst.img.data, dark = hue.map((v) => v * .07 + 2), light = lerp(hue, [255, 255, 255], .82);
+  for (let k = 0; k < a.length; k += 4) {
+    let L = (a[k] * .299 + a[k + 1] * .587 + a[k + 2] * .114) / 255;
+    L = Math.min(1, Math.max(0, (L - .03) * 1.15)); L = L * .35 + smooth(L) * .65;   /* more contrast: an S-curve */
+    const p = L < .5 ? lerp(dark, hue, L / .5) : lerp(hue, light, (L - .5) / .5);
+    b[k] = q565(p[0], 5); b[k + 1] = q565(p[1], 6); b[k + 2] = q565(p[2], 5); b[k + 3] = 255;
+  }
+  dst.x.putImageData(dst.img, 0, 0);
+}
+const hb = document.getElementById('hues');
+HUES.forEach(([name, col], i) => {
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.textContent = name; btn.setAttribute('aria-pressed', String(i === 5));
+  btn.style.boxShadow = `inset 0 -3px 0 rgb(${col.join(',')})`;
+  btn.onclick = () => { hue = col; hb.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === btn))); };
+  hb.appendChild(btn);
+});
+function frame(now) {
+  if (playing) {
+    const s = Math.floor((now - t0) / STEP);
+    while (step < s) { step++; const k = step % 16; for (let t = 0; t < 8; t++) if (PAT[t][k]) LV[t] = 1; if (PAT[4][k]) kick = 1; if (PAT[6][k]) hat = 1; }
+    beat = (now - t0) / STEP / 4;
+  }
+  for (let t = 0; t < 8; t++) LV[t] *= .9;
+  kick *= .86; hat *= .8;
+  let nN = 1, nD = 0;
+  if (dusk) { const p = smooth((Math.sin(now / 3000) + 1) / 2); nN = p; nD = 1 - p; }
+  home(cv[0], nN, now, false); home(cv[1], nN, now, true); home(cv[2], nD, now, false); home(cv[3], nD, now, true);
+  cv.forEach((c, i) => mono(c.ctx.getImageData(0, 0, 240, 240), MONO[i]));
+  real[0].drawImage(document.getElementById('n-two'), 0, 0); real[1].drawImage(document.getElementById('d-two'), 0, 0);
+  real[2].drawImage(MONO[1].el, 0, 0); real[3].drawImage(MONO[3].el, 0, 0);
+  real[4].drawImage(document.getElementById('n-row'), 0, 0); real[5].drawImage(MONO[0].el, 0, 0);
+  requestAnimationFrame(frame);
+}
+document.getElementById('play').onclick = (e) => { playing = !playing; if (playing) { t0 = performance.now(); step = -1; } e.currentTarget.setAttribute('aria-pressed', String(playing)); e.currentTarget.textContent = playing ? '▶ ГРАЄ' : '■ СТОП'; };
+document.getElementById('dusk').onclick = (e) => { dusk = !dusk; e.currentTarget.setAttribute('aria-pressed', String(dusk)); };
+document.fonts.ready.then(() => requestAnimationFrame(frame));
+</script>
+</body>
+</html>

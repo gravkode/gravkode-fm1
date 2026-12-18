@@ -116,7 +116,9 @@ wait 800
 expect seq_ext 0
 expect seq_bpm 120
 # LOCK mode: the white keys are its steps, on TEMPO too
-tap EDIT
+press EDIT
+wait 450
+release EDIT
 wait 30
 expect lock_mode 1
 tapkey 0 100
@@ -126,10 +128,12 @@ wait 310
 tapkey 0 100
 wait 30
 expect seq_bpm 120
-tap EDIT
+press EDIT
+wait 450
+release EDIT
 wait 30
 # HOME again: OSC, the keys play
-tap HOME
+tap EDIT
 wait 30
 expect page 0
 key 0 down 100 0
