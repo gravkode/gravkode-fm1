@@ -152,15 +152,18 @@ key 0 up
 wait 30
 expect locks 3
 expect step0 1
-# EDIT held long: no LOCK mode now, a word on it; no page change
+# EDIT held long: no LOCK mode now; its hint (0.54; a word on the locks when let go in 0.53), the locks in step mode;
+# let go, no page change
 tap EDIT
 wait 30
 expect page 0
 press EDIT
 wait 450
+expect hint 2
+said LOCKS HOLD A STEP, TURN
 release EDIT
 wait 30
-said LOCKS: SEQ, HOLD A STEP
+expect hint 0
 expect page 0
 # FILTER (0.53): RESONANCE and TYPE locked on step 3; FLT MOD: ENV AMT
 soundpage 2

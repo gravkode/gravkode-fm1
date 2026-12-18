@@ -1342,6 +1342,8 @@ static struct {
     uint8_t step_was_on, step_edited;    /* (a step on, let go untouched, goes off) */
     uint8_t seq_down, seq_used;          /* SEQ held; and a white key pressed meanwhile (the length: no mode change) */
     uint8_t erasing;                     /* (0.25) SEQ held while recording live: erasing */
+    uint8_t hint;                        /* (0.54) SEQ or EDIT held a while, nothing done: what it does, over the page
+                                          * (HINT_SEQ, HINT_EDIT; 0 none) */
     uint32_t seq_at;                     /* SEQ pressed, when */
     uint8_t shown_count;                 /* the count-in's beat the screen shows (0: none) */
     uint8_t rec, rec_pos;                /* REC (stopped): the next chord goes to rec_pos */
@@ -3081,19 +3083,15 @@ static void step_take_off(uint32_t s)        /* a step off, its locks with it (0
  * its locks alone), and a step tapped goes on or off. Held longer, untouched: looked at (its locks, its sound), as it
  * was. With SEQ held, the last step */
 #define STEP_TAP_MS 400u
+#define HINT_MS 400u                         /* (0.54) SEQ or EDIT held this long, nothing done: its hint (EDIT let go
+                                              * then: no page; 0.35..0.52 LOCK mode, 0.53 a word on the locks) */
+enum { HINT_SEQ = 1, HINT_EDIT };
+static void hint_say(void);
 static void step_key(uint32_t i, int down)
 {
     const uint32_t s = ui.view_page * SEQ_PAGE + i;
     const uint16_t bit = (uint16_t)(1u << i);
-    char t[8];
     if (down) {
-        if (ui.seq_down) {
-            length_set((int32_t)s + 1);
-            ui.seq_used = 1;
-            int_text((int32_t)s + 1, t);
-            app_say("LENGTH", t);
-            return;
-        }
         ui.lock_held |= bit;
         ui.lock_touched &= (uint16_t)~bit;
         ui.held_at[i] = plat_ms();
@@ -3107,7 +3105,7 @@ static void step_key(uint32_t i, int down)
         } else
             held_say(s);
     } else {
-        if (!(ui.lock_held & bit))           /* (a length set with SEQ held; or the steps let go meanwhile) */
+        if (!(ui.lock_held & bit))           /* (the steps let go meanwhile) */
             return;
         const int touched = (ui.lock_touched & bit) || plat_ms() - ui.held_at[i] >= STEP_TAP_MS;   /* (or looked
                                                                          * at, 0.53) */
@@ -3495,6 +3493,18 @@ static void patterns(void)
     if (ui.home_down && !ui.home_shown && now - ui.home_at >= 300u) {
         ui.home_shown = 1;
         ui.redraw = 1;
+    }
+    {                                        /* (0.54) SEQ or EDIT held a while, nothing done with it: its hint (not
+                                              * recording live: SEQ erases) */
+        const uint8_t h = ui.home_down || ui.preset_down ? 0u :
+                          ui.seq_down && !ui.seq_used && !(ui.rec && seq.playing) && now - ui.seq_at >= HINT_MS ?
+                          HINT_SEQ : ui.edit_down && !ui.edit_used && now - ui.edit_at >= HINT_MS ? HINT_EDIT : 0u;
+        if (h != ui.hint) {
+            ui.hint = h;
+            ui.redraw = 1;
+            if (h)
+                hint_say();
+        }
     }
     if (seq.playing || ui.keys || !synth_quiet(&synth))
         ui.quiet_at = now;
@@ -4168,6 +4178,15 @@ static void key_down(uint32_t k)
             chain.build[chain.bn++] = (uint8_t)w;
             ui.redraw = 1;
         }
+    } else if (ui.seq_down && w >= 0) {      /* SEQ held, a white key: that step the last, the LENGTH (0.54: on every
+                                              * page; in step mode only until 0.53, the keys played elsewhere) */
+        char t[8];
+        const uint32_t s = ui.view_page * SEQ_PAGE + (uint32_t)w;
+        ui.key_lock |= bit;
+        ui.seq_used = 1;
+        length_set((int32_t)s + 1);
+        int_text((int32_t)s + 1, t);
+        app_say("LENGTH", t);
     } else if (ui.edit_down && w >= 0) {     /* (0.35) EDIT held, a white key: that step's locks cleared */
         ui.key_lock |= bit;
         ui.edit_used = 1;
@@ -4220,7 +4239,8 @@ static void key_down(uint32_t k)
 static void key_up(uint32_t k)
 {
     const uint32_t bit = 1u << k;
-    if (ui.key_lock & bit) {                 /* (0.35) one whose step's locks were cleared: let go as such */
+    if (ui.key_lock & bit) {                 /* (0.35) one whose step's locks were cleared (0.54: or a length set):
+                                              * let go as such */
         ui.key_lock &= ~bit;
     } else if (ui.key_step & bit) {          /* (a step: let go as one) */
         const int w = key_index(WHITE_KEYS, 16, k);
@@ -4509,8 +4529,6 @@ static void sel_follow(uint32_t btn)
 
 /* (0.46) EDIT tapped: the selected track's sound, the page shown last (OSC at first); on one of its pages the next,
  * round */
-#define EDIT_HOLD_MS 400u                    /* EDIT held this long and let go, nothing else done: LOCK mode (0.35..0.52;
-                                              * 0.53 a word on where it went) */
 static void sound_next(void)
 {
     sound_activate(IS_SOUND_PAGE(active_page) ? ui.sound_page[track_sel] + 1u : ui.sound_page[track_sel]);
@@ -4541,8 +4559,9 @@ static void buttons_let_go(uint32_t btn)
         ui.edit_down = 0;
         if (ui.edit_used)
             ;
-        else if (plat_ms() - ui.edit_at >= EDIT_HOLD_MS)
-            app_say("LOCKS: SEQ,", "HOLD A STEP");
+        else if (plat_ms() - ui.edit_at >= HINT_MS)
+            ;                                /* (0.54: held, its hint shown: let go, nothing; 0.53 LOCKS: SEQ, HOLD A
+                                              * STEP said here, LOCK mode on or off until 0.52) */
         else
             sound_next();
     }
@@ -5377,7 +5396,7 @@ static uint32_t frame_ms(void)
 /* a list over the page (the tracks, the patterns, the preset slots, the presets' browser): what is under it stays */
 static int list_open(void)
 {
-    return ui.tracks_until || ui.patterns_until || ui.home_shown || ui.preset_shown || pb.open;
+    return ui.tracks_until || ui.patterns_until || ui.home_shown || ui.preset_shown || pb.open || ui.hint;
 }
 
 static int animate_dials(uint32_t now)
@@ -6875,6 +6894,75 @@ static void draw_patterns(void)
     }
 }
 
+/* (0.54) SEQ's or EDIT's hint: its title, what letting go does ("": nothing), and its rows, a control and what it does
+ * with the button held. SEQ: a white key the LENGTH, REC the track cleared, K2 (where TEMPO, SWING, LENGTH are) every
+ * track's swing; EDIT: a white key its step's locks cleared, SELECT the sound's pages, and where the locks are */
+static uint32_t hint_rows(const char **title, const char **go, const char *key[3], const char *what[3], char *clr)
+{
+    uint32_t n = 0;
+    if (ui.hint == HINT_SEQ) {
+        *title = "SEQ HELD";
+        *go = ui.rec ? "" : !ui.step_mode ? "STEP MODE" : active_page != PAGE_HOME ? "THE GRID" :
+              ui.step_mode == 1 ? "THE TRACK" : "STEP MODE OFF";
+        clr[0] = 0;
+        text_cat(clr, "CLEAR ");
+        text_cat(clr, TRACK_NAME[track_sel]);
+        key[n] = "KEY", what[n++] = "LENGTH";
+        key[n] = "REC", what[n++] = clr;
+        if (active_page == PAGE_HOME || active_page == PAGE_TEMPO)
+            key[n] = "K2", what[n++] = "SWING, ALL TRACKS";
+    } else {
+        *title = "EDIT HELD";
+        *go = "";
+        key[n] = "KEY", what[n++] = "CLEAR ITS LOCKS";
+        key[n] = "SELECT", what[n++] = "THE SOUND'S PAGES";
+        key[n] = "LOCKS", what[n++] = ui.step_mode ? "HOLD A STEP, TURN" : "SEQ, HOLD A STEP";
+    }
+    return n;
+}
+
+static void hint_say(void)                   /* (to a screen reader: SEQ HELD: KEY LENGTH, REC CLEAR S1 ...) */
+{
+    const char *title, *go, *key[3], *what[3];
+    char clr[12], t[120];
+    const uint32_t n = hint_rows(&title, &go, key, what, clr);
+    t[0] = 0;
+    text_cat(t, title);
+    for (uint32_t i = 0; i < n; i++) {
+        text_cat(t, i ? ", " : ": ");
+        text_cat(t, key[i]);
+        text_cat(t, " ");
+        text_cat(t, what[i]);
+    }
+    if (*go) {
+        text_cat(t, "; LET GO: ");
+        text_cat(t, go);
+    }
+    if (ann_on())
+        ann_say(t, 0, ANN_NOW);
+}
+
+static void draw_hint(void)                  /* (over the page's foot: the title, LET GO and what; the rows) */
+{
+    const char *title, *go, *key[3], *what[3];
+    char clr[12];
+    const uint32_t n = hint_rows(&title, &go, key, what, clr);
+    const int32_t h = 10 + 17 * ((int32_t)n + 1), y = 140 - h;
+    cv_rect(4, y, 232, h, C_LINE);
+    cv_rect(5, y + 1, 230, h - 2, C_BLACK);
+    cv_text(12, y + 5, &FONT_XS, title, C_HI);
+    if (*go) {
+        const int32_t wg = text_w(&FONT_XS, go);
+        cv_text(228 - wg, y + 5, &FONT_XS, go, C_WHITE);
+        cv_text(228 - wg - 6 - text_w(&FONT_XS, "LET GO"), y + 5, &FONT_XS, "LET GO", C_GRAY);
+    }
+    cv_rect(12, y + 22, 216, 1, C_LINE);
+    for (uint32_t i = 0; i < n; i++) {
+        cv_text(12, y + 27 + 17 * (int32_t)i, &FONT_XS, key[i], C_GRAY);
+        cv_text(66, y + 27 + 17 * (int32_t)i, &FONT_XS, what[i], C_WHITE);
+    }
+}
+
 static void draw_preset_slots(void)
 {
     char t[12];
@@ -7595,6 +7683,8 @@ static void draw_page(void)
         draw_preset_slots();
     if (pb.open)
         draw_preset_browser();
+    if (ui.hint)
+        draw_hint();
     cv_blit(0, 36);
 }
 
@@ -8227,6 +8317,8 @@ int app_expect(const char *what, int *got)
         *got = (int)seq.pat.nlocks;
     else if (!strcmp(what, "lock_held"))
         *got = (int)ui.lock_held;
+    else if (!strcmp(what, "hint"))          /* (0.54) SEQ's (1) or EDIT's (2) hint shown; 0 none */
+        *got = (int)ui.hint;
     else if (!strncmp(what, "lkon", 4))
         *got = (int)locked(track_sel, (uint32_t)atoi(what + 4) % SEQ_LK_PARAMS, -1);
     else if (!strncmp(what, "lk", 2) && strchr(what, '_'))

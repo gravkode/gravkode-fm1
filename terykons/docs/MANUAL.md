@@ -116,9 +116,9 @@ From the top:
 | GLO | The GLO page: VOICES, VELOCITY, METRONOME; again MIDI (0.39: the tracks' channels, IN, CLOCK); again USB (0.42: the computer's inputs, the mix and each track on its own); again SCREEN (THEME, the screen's colours; SKY; SHOW, 0.44: the show, section 5); again DEBUG (section 11). From another page it opens the one shown last. Hold GLO and turn SELECT to jump to any of them (0.50) |
 | FX | The effect's pages, again for the next (0.32): HALL, TAPE, ECHO (section 7); held with SELECT, a jump (0.50). Half lit while the effect runs (0.50; lit until 0.49) |
 | ARP | The selected synth track's arpeggiator (0.34): ARP (MODE, RATE, OCTAVES), again ARP 2 (GATE, HOLD) (section 4); held with SELECT, a jump (0.50). Half lit while it is on (0.50; lit until 0.49) |
-| EDIT | The sound (0.46): the selected track's sound pages, OSC → extra sound pages → FILTER → FLT MOD (0.52) → OUTPUT and round, opening on the one last shown; a drum track's DRUM → SHAPE → OUTPUT. Hold EDIT and turn SELECT to jump through them (a 6-OP FM bank has 59). Held with a white key: that step's locks cleared (section 5). In step mode the white keys stay the steps on these pages: a step held and a knob turned locks it (0.53). Held alone for 0.4 s and let go: LOCKS: SEQ, HOLD A STEP (0.53; from 0.35 to 0.52 LOCK mode on or off, EDIT blinking while it was on; until 0.45 HOME led to the sound pages and a tap on EDIT was LOCK) |
+| EDIT | The sound (0.46): the selected track's sound pages, OSC → extra sound pages → FILTER → FLT MOD (0.52) → OUTPUT and round, opening on the one last shown; a drum track's DRUM → SHAPE → OUTPUT. Hold EDIT and turn SELECT to jump through them (a 6-OP FM bank has 59). Held with a white key: that step's locks cleared (section 5). In step mode the white keys stay the steps on these pages: a step held and a knob turned locks it (0.53). Held alone for 0.4 s: its hint (0.54, below); let go then, nothing (0.53 said LOCKS: SEQ, HOLD A STEP; from 0.35 to 0.52 LOCK mode on or off, EDIT blinking while it was on; until 0.45 HOME led to the sound pages and a tap on EDIT was LOCK) |
 | SEL | The MIXER (section 4), from every page; SEL again: PAN (0.43, each track's place from left to right); again: FILTER (0.52, each track's filter, LP or HP); again: back to the page it was opened on (0.48: step mode as it was; a sound page, the track's own, another track chosen meanwhile or not). The keys mute and solo there in step mode too; a step held as SEL goes down: the mixer's knobs lock on it (0.53, section 5) |
-| SEQ | Step mode: every track on the screen, the white keys their steps (section 5). Lit while on. SEQ again (0.31): the selected track alone, a synth track's notes as a piano roll, a drum track's 64 steps; a third time: back to the page it was pressed on. Step mode stays on other pages (0.53): SEQ blinks there, and SEQ goes back to the grid |
+| SEQ | Step mode: every track on the screen, the white keys their steps (section 5). Lit while on. SEQ again (0.31): the selected track alone, a synth track's notes as a piano roll, a drum track's 64 steps; a third time: back to the page it was pressed on. Step mode stays on other pages (0.53): SEQ blinks there, and SEQ goes back to the grid. Held and a white key: the LENGTH, on every page (0.54; in step mode only until 0.53); held 0.4 s, its hint (below) |
 | PLAY | The sequencer: start, stop. Green on each beat while it plays; red while recording |
 | REC | Stopped: step recording; playing: live recording (section 5). Held while recording and a knob turned: a lock on the step playing (0.53); recording goes on. Held SEQ, then REC: the selected track cleared (HOME + SEQ undoes it, 0.49) |
 | MASTER | The volume, glided: no step in the sound |
@@ -131,6 +131,16 @@ jumps through them either way, and letting go stays there. Blinking means someth
 on another page (0.53; EDIT in LOCK mode until 0.52), REC while recording. FX and ARP are half lit while the effect or the selected track's arp is on, so
 the open page's button is never mistaken for them. A screen reader hears the page and its place: PAGE MIDI, 2 OF 5
 (the bottom band no longer says PAGE MIDI: the tabs show it).
+
+![SEQ held on TEMPO: its hint over the page's foot, SEQ HELD, LET GO STEP MODE; KEY LENGTH, REC CLEAR S1, K2 SWING, ALL TRACKS](img/screen-hint-seq.png "SEQ held") ![EDIT held on CHORDS' FILTER page: EDIT HELD; KEY CLEAR ITS LOCKS, SELECT THE SOUND'S PAGES, LOCKS SEQ, HOLD A STEP](img/screen-hint-edit.png "EDIT held")
+
+**The buttons held (0.54).** SEQ or EDIT held for 0.4 s with nothing else pressed shows what it does held, in a frame
+over the page's foot (and says it to a screen reader), until it is used or let go; a tap shows nothing. SEQ: a white
+key the LENGTH, REC the track cleared, K2 every track's swing (where TEMPO, SWING and LENGTH are: HOME, the grid,
+TEMPO), and what letting go does (STEP MODE, THE TRACK, STEP MODE OFF, THE GRID); none while recording live, where SEQ
+held erases. EDIT: a white key its step's locks cleared, SELECT the sound's pages, and where the locks are (SEQ, HOLD
+A STEP; in step mode HOLD A STEP, TURN). HOME held shows the patterns with its own (OCT- COPY, OCT+ PASTE, REC CLEAR,
+SEQ UNDO), SAVE held the slots with its (SELECT NAME, OCT-/+ PAGE, KEY SAVE).
 
 **At power-on:** OCT- and OCT+ held is the panel's setup (the knobs' and keys' calibration); REC held starts the
 chip's update mode, a way to install when Terykons starts but its USB can't be reached.
@@ -609,7 +619,7 @@ note flashing white as it begins. A held step is framed in white. The pages are 
 | Hold a white key, turn K2 / K3 | Its VELOCITY / its DURATION, how many steps its notes last (1 to 64; 0.48: not LENGTH, the track's) |
 | The first eight black keys | Track S1, S2, S3, S4, D1, D2, D3, D4 |
 | OCT- / OCT+ | The page before / after |
-| Hold SEQ, tap a white key | That step is the last: the LENGTH (step mode stays on) |
+| Hold SEQ, tap a white key | That step is the last: the LENGTH (step mode stays on; on every page, 0.54) |
 
 The keys' lights show the selected track's steps: a step on lit, an empty one mid, one past the LENGTH dim, the
 step playing the other way round (an empty one lights, one on goes out); the black keys show the tracks: the
@@ -687,7 +697,8 @@ that plays or locks; a step that plays without locks brings the track's own knob
   blinking, four squares in the header). The white keys are the selected track's steps there (OCT- and OCT+ the other
   pages of 16), the black keys the tracks. A step locked or held is lit, one with a note half lit. The bottom band
   shows the 16 steps (a note in the track's colour, a lock marked white) and STEP. From 0.35 to 0.52 this was LOCK
-  mode (EDIT held for 0.4 s); it is gone, and EDIT held says LOCKS: SEQ, HOLD A STEP.
+  mode (EDIT held for 0.4 s); it is gone, and EDIT held shows where the locks are (0.54: its hint; 0.53 said it
+  when let go).
 - **A tap, a hold:** a tap on a step's white key puts it on or off, as on the grid. Held, the step is shown (STEP 3
   LOCKS 2 CHORD, and OFF for a step that is off), its locks heard and on the page; let go after 0.4 s or after a knob
   turned, it stays as it was.
@@ -1194,7 +1205,9 @@ Started but out of reach over USB: hold REC while switching on (update mode), th
 **HOME doesn't reach the sound pages (0.46):** EDIT opens them now; HOME is home (the terricons, TEMPO).
 
 **Where is LOCK? (0.53)** Gone: locks are made in step mode. SEQ, then the knob's page (EDIT, LFO, ENV, SEL), hold a
-step, turn the knob.
+step, turn the knob. EDIT held for 0.4 s says so too (0.54).
+
+**What does a button do held? (0.54)** Hold it: SEQ, EDIT, HOME and SAVE show their keys after a moment.
 
 **The sequencer plays nothing:** the steps past the LENGTH don't play (they show as dots); a MIDI clock coming in
 leads it (MIDI CLOCK on HOME): start it from there.
