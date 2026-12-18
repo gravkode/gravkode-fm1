@@ -23,7 +23,7 @@ arpeggiator's, 0.34; LOCK mode on EDIT, the parameter locks, 0.35), the presets'
 | `vendor/` | Plaits, Beads' reverb engine and tape, stmlib, libc++ and newlib headers: [vendor/README.md](vendor/README.md) |
 | `fm1.toml` | Build and site settings: name, identity, the DSP units, their flags, the site's tagline and credits |
 | `words.tsv` | The screen reader's words |
-| `tests/` | The simulator's scripts: `basic.txt`, `engines.txt`, `voices.txt`, `fx.txt`, `arp.txt`, `locks.txt`, `envlfo.txt`, `tap.txt`, `midi.txt`, `usb.txt`, `copy.txt`, `chain.txt`, `dual_core.txt`, `six_op_controls.txt`, `seq.txt`, `rec.txt`, `theme.txt`, `mixer.txt`, `pan.txt`, `show.txt`, `browser.txt`, `playback.txt`, `tracks.txt`, `drums.txt`, `patterns.txt`, `icons.txt`, `presets.txt`, `sound_pages.txt`, and `screens.txt` and `icon_sheet.txt` (the manual's and the README's pictures); `seq_test.c` (the sequencer's timing) and `bank_test.c` (the patterns' bank on a flash of its own: a save cut short, damage, wear), `run_seq_test.py`; `presets_test.c` (`run_presets_test.py`); `dual_core_test.cpp` (`run_dual_core_test.py`); `companion_test.py` (0.46: the companion's files against `terykons_host --serve`: a backup and its restore, the librarian, refusals) |
+| `tests/` | The simulator's scripts: `basic.txt`, `engines.txt`, `voices.txt`, `fx.txt`, `arp.txt`, `locks.txt`, `envlfo.txt`, `tap.txt`, `midi.txt`, `usb.txt`, `copy.txt`, `chain.txt`, `dual_core.txt`, `six_op_controls.txt`, `seq.txt`, `rec.txt`, `theme.txt`, `mixer.txt`, `pan.txt`, `show.txt`, `browser.txt`, `playback.txt`, `tracks.txt`, `drums.txt`, `patterns.txt`, `icons.txt`, `presets.txt`, `sound_pages.txt`, `names.txt` (0.48: the places' names, SEQ while recording, a step's DURATION, SEL back), and `screens.txt` and `icon_sheet.txt` (the manual's and the README's pictures); `seq_test.c` (the sequencer's timing) and `bank_test.c` (the patterns' bank on a flash of its own: a save cut short, damage, wear), `run_seq_test.py`; `presets_test.c` (`run_presets_test.py`); `dual_core_test.cpp` (`run_dual_core_test.py`); `companion_test.py` (0.46: the companion's files against `terykons_host --serve`: a backup and its restore, the librarian, refusals) |
 | `docs/` | The manual and its pictures (`docs/img/compose.py` makes the README's from them) |
 | `site/index.html` | The site's front page, as it is (`make_site.py` takes it over `site/landing.md`, the Markdown one): the logo the FM-1's power-on, the hero HOME's scene drawn live in AMBER MONO (snowing from the 10th of December to the 15th of January; `?snow=1` / `?snow=0` to see it or not), its sprites put in by `site/gen_site_sprites.py` from `ui/scene_sprites.h` |
 
@@ -55,6 +55,7 @@ From the repository's root (cloned with its submodules: `git clone --recursive`)
     terykons/build/host/terykons_host terykons/tests/icons.txt terykons/build/host
     terykons/build/host/terykons_host terykons/tests/presets.txt terykons/build/host
     terykons/build/host/terykons_host terykons/tests/sound_pages.txt terykons/build/host
+    terykons/build/host/terykons_host terykons/tests/names.txt terykons/build/host
     python3 terykons/tests/run_presets_test.py
     python3 terykons/tests/run_dual_core_test.py
     python3 terykons/tests/run_seq_test.py
@@ -66,13 +67,13 @@ Python with Pillow (the fonts).
 
 ## Release and site
 
-    python3 base/tools/build.py terykons --release 0.47.0    # terykons/build/terykons-0.47.0.fwsc, identity FM-1_73004700
+    python3 base/tools/build.py terykons --release 0.48.0    # terykons/build/terykons-0.48.0.fwsc, identity FM-1_73004800
     python3 base/tools/build.py terykons --web
-    python3 base/tools/make_site.py terykons terykons/build/terykons-0.47.0.fwsc 0.47.0 terykons/build/site
+    python3 base/tools/make_site.py terykons terykons/build/terykons-0.48.0.fwsc 0.48.0 terykons/build/site
 
 ## The pictures
 
-    python3 base/tools/build.py terykons --host --release 0.47.0   # (so GLO shows the version and identity)
+    python3 base/tools/build.py terykons --host --release 0.48.0   # (so GLO shows the version and identity)
     terykons/build/host/terykons_host terykons/tests/screens.txt terykons/docs/img
     python3 terykons/docs/img/compose.py
 

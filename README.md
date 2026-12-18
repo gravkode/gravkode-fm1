@@ -15,7 +15,7 @@ reverb, all on the FM-1's own panel and screen.
 
 ---
 
-Current version: **0.47.0**: the effect's pages (HALL, TAPE, ECHO) redrawn as HOME: a pond in the mining town, by night or by day as SKY has it, the drums' terricons on the far bank and the synths' on the shore, the headframe far off with its sheaves turning, all of it mirrored in the water, the effect's rings on it. AMBER MONO is the first theme now, and the one it comes with. 0.46.0: HOME redrawn, a Donbas mining town at night: the terricons in two rows, the drums behind, the synths in front, bigger, a headframe whose sheaves turn as the song plays, a winding house with its windows lit, a ribbon of light in the sky. HOME is home now (the terricons, TEMPO), EDIT the sound (its pages; held 0.4 s: LOCK). AMBER MONO, a theme that turns the whole screen into one amber; SKY is DAY or NIGHT. A backup and a librarian over USB: the patterns, the user sounds and the settings as files on a computer (the site's companion page), all in one zip or one at a time. DEBUG's K3: the CPU at 396 MHz from the next start, for a heavy patch. 0.45.0: Terykons on today's fm1-base (December 2026, a submodule in `base/`), with what the
+Current version: **0.48.0**: the sounds named after Donetsk oblast: every factory sound after a town, a settlement or a village (OLHYNKA, KRAMATORSK, MAKIIVKA ...), and SAVE held, SELECT picks the name of the sound you save from 145 places, AMVROSIIVKA to ZUHRES. SEQ tapped while recording no longer ends it; a step's K3 is DURATION; the terricons' page is HOME everywhere; SEL comes back to step mode and to the track's sound page. 0.47.0: the effect's pages (HALL, TAPE, ECHO) redrawn as HOME: a pond in the mining town, by night or by day as SKY has it, the drums' terricons on the far bank and the synths' on the shore, the headframe far off with its sheaves turning, all of it mirrored in the water, the effect's rings on it. AMBER MONO is the first theme now, and the one it comes with. 0.46.0: HOME redrawn, a Donbas mining town at night: the terricons in two rows, the drums behind, the synths in front, bigger, a headframe whose sheaves turn as the song plays, a winding house with its windows lit, a ribbon of light in the sky. HOME is home now (the terricons, TEMPO), EDIT the sound (its pages; held 0.4 s: LOCK). AMBER MONO, a theme that turns the whole screen into one amber; SKY is DAY or NIGHT. A backup and a librarian over USB: the patterns, the user sounds and the settings as files on a computer (the site's companion page), all in one zip or one at a time. DEBUG's K3: the CPU at 396 MHz from the next start, for a heavy patch. 0.45.0: Terykons on today's fm1-base (December 2026, a submodule in `base/`), with what the
 platform gained since October: fixes for the newer FM-1s, the USB, the second core, TRS MIDI. USB audio is always the
 ten channels now (the mix on 1-2, each track on 3 to 10; the STEREO / MULTI switch gone), still on the computer's
 clock; the sound and the pages are as in 0.44. Installed from the site: [https://gravkode.github.io/gravkode-fm1/install/](https://gravkode.github.io/gravkode-fm1/install/). 0.44.1: the newer FM-1s (sold since autumn 2026, the M-VAVE logo under the screen) work:
@@ -128,9 +128,9 @@ SELECT picks the track (S1–S4, D1–D4) the keys, ALGO, PRESET, OSC, VOICES an
 engine (on a drum track: bass drum, snare, hi-hat), OCT- and OCT+ the octave (-2 to +2), MASTER the volume, SAVE
 stores the settings and pattern, EDIT opens the sound's pages (held 0.4 s: LOCK mode on and off, parameter locks). Sound pages include the engine's extra controls and OUTPUT (tune, level, AUX mix);
 PRESET browses four factory sounds and the user presets for this engine.
-Hold SAVE for the 64 user slots (four pages, OCT-/+); a white key saves or replaces that slot. A queued preset
+Hold SAVE for the 64 user slots (four pages, OCT-/+); SELECT picks the sound's name, a place of Donetsk oblast; a white key saves or replaces that slot. A queued preset
 is written after stopping and releasing the notes; wait for PRESET SAVED before powering off. SEQ turns step mode on (the white keys are the steps; hold one and turn K1..K3 for its note,
-velocity, length; the black keys 1–8 the tracks; OCT- / OCT+ the pages; SEQ held and a step: the length; SEQ again:
+velocity, duration; the black keys 1–8 the tracks; OCT- / OCT+ the pages; SEQ held and a step: the length; SEQ again:
 the selected track alone, a synth track's notes as a piano roll, a drum's 64 steps; a third time: out), PLAY
 starts and stops, REC (stopped) records notes and chords step by step. HOME held and a white key, or K4, picks the
 pattern (playing: at the pattern's end). The open page's button blinks, faster on its next page; PLAY flashes green on the beat. SEL opens
@@ -181,7 +181,7 @@ manual has the details: [terykons/docs/MANUAL.md](terykons/docs/MANUAL.md).
 In Chrome or Edge, open [https://gravkode.github.io/gravkode-fm1/install/](https://gravkode.github.io/gravkode-fm1/install/), connect the FM-1 by USB (a data cable)
 and press Install. The site also has the manual and Terykons in the browser, played with the mouse or the keyboard.
 
-From a build of your own: `python3 base/tools/make_site.py terykons terykons/build/terykons-0.47.0.fwsc 0.47.0
+From a build of your own: `python3 base/tools/make_site.py terykons terykons/build/terykons-0.48.0.fwsc 0.48.0
 terykons/build/site`, then `python3 -m http.server 8080 --directory terykons/build/site` and
 `http://localhost:8080/install/`.
 
@@ -196,7 +196,7 @@ Docker), JieLi's AC79 SDK and Python with Pillow.
 ```bash
 git clone --recursive https://github.com/gravkode/gravkode-fm1
 export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/fw-AC79_AIoT_SDK"
-python3 base/tools/build.py terykons --release 0.47.0   # terykons/build/terykons-0.47.0.fwsc
+python3 base/tools/build.py terykons --release 0.48.0   # terykons/build/terykons-0.48.0.fwsc
 python3 base/tools/build.py terykons --host             # the simulator, for the tests:
 terykons/build/host/terykons_host terykons/tests/basic.txt terykons/build/host
 python3 base/tools/build.py terykons --web              # the browser emulator (Emscripten)
@@ -204,7 +204,7 @@ python3 base/tools/build.py terykons --web              # the browser emulator (
 
 The tests (`terykons/tests/`): `basic.txt` (keys, octave, saving, MIDI), `engines.txt` (every engine plays),
 `voices.txt` (polyphony, MONO, velocity), `fx.txt` (the effect: HALL, TAPE, ECHO, its lake, saving, older settings), `arp.txt` (the arpeggiator), `locks.txt` (parameter locks), `envlfo.txt` (each synth track's ENV and LFO), `tap.txt` (tap tempo), `midi.txt` (GLO's MIDI page: channels, IN, CLOCK), `usb.txt` (USB audio: the mix and each track on its input), `copy.txt` (patterns copied, pasted, cleared), `chain.txt` (chains),
-`dual_core.txt` (DEBUG and worker scheduling), `seq.txt` (the sequencer), `rec.txt` (live recording, the metronome), `theme.txt` (the screen's colours), `mixer.txt` (the mixer), `pan.txt` (PAN: each side, saving, older settings), `show.txt` (the show: when it starts and ends, SHOW, older settings), `browser.txt` (HOME's terricons, the presets' browser), `playback.txt` (all eight tracks playing, VOICES shared out), `tracks.txt` (the synth tracks), `drums.txt` (the drum tracks), `patterns.txt` (the patterns), `icons.txt` (the icons), `presets.txt` (browsing, saving, reboot and deferred/error writes), `sound_pages.txt` (advanced controls, all six FM operators, animation and migration), `seq_test.c` (its timing, to the sample, and
+`dual_core.txt` (DEBUG and worker scheduling), `seq.txt` (the sequencer), `rec.txt` (live recording, the metronome), `theme.txt` (the screen's colours), `mixer.txt` (the mixer), `pan.txt` (PAN: each side, saving, older settings), `show.txt` (the show: when it starts and ends, SHOW, older settings), `browser.txt` (HOME's terricons, the presets' browser), `playback.txt` (all eight tracks playing, VOICES shared out), `tracks.txt` (the synth tracks), `drums.txt` (the drum tracks), `patterns.txt` (the patterns), `icons.txt` (the icons), `presets.txt` (browsing, saving, reboot and deferred/error writes), `names.txt` (the sounds' names, SAVE with SELECT, DURATION, SEL back, SEQ while recording), `sound_pages.txt` (advanced controls, all six FM operators, animation and migration), `seq_test.c` (its timing, to the sample, and
 `bank_test.c`, the patterns' flash: `run_seq_test.py`), `screens.txt` (the screenshots). More in
 [terykons/README.md](terykons/README.md).
 

@@ -174,8 +174,9 @@ enum {
     PAGE_FX_TAPE,                        /* QUALITY, DIFFUSE, MOD */
     PAGE_FX_ECHO,                        /* the delay's AMOUNT, TIME, FEEDBACK */
     PAGE_DEBUG,                          /* GLO again: dual-core diagnostics */
-    PAGE_SEQ,                            /* HOME: the sequence (HOME again: OSC, the sound) */
-    PAGE_SHAPE,                          /* a drum track's: HOME after its DRUM page (OSC's): SHAPE's knobs */
+    PAGE_HOME,                           /* HOME: the terricons (HOME again: TEMPO); SEQ: step mode on it (0.48: SEQ
+                                          * until then) */
+    PAGE_SHAPE,                          /* a drum track's: EDIT after its DRUM page (OSC's): SHAPE's knobs */
     PAGE_SOUND,
     PAGE_OUTPUT,
     PAGE_SCREEN,                         /* (0.25.1) GLO again: THEME, the screen's colours (GLO again: DEBUG) */
@@ -194,13 +195,13 @@ enum {
 #define IS_MIXER_PAGE(p) ((p) == PAGE_MIXER || (p) == PAGE_PAN)   /* (0.43) SEL's: the keys mute and solo on both */
 #define IS_SOUND_PAGE(p) ((p) == PAGE_OSC || (p) == PAGE_SHAPE || (p) == PAGE_SOUND || (p) == PAGE_OUTPUT)
 
-static uint8_t active_page = PAGE_SEQ;
+static uint8_t active_page = PAGE_HOME;
 static uint8_t fx_page = PAGE_FX_HALL;   /* the FX page shown last: FX goes back to it (0.32: HALL first) */
-static uint8_t home_page = PAGE_SEQ;     /* HOME's (SEQ or OSC) and GLO's (GLO or DEBUG) shown last */
+static uint8_t home_page = PAGE_HOME;    /* HOME's (the terricons or TEMPO) shown last */
 static uint8_t glo_page = PAGE_GLO;
 static uint8_t arp_page = PAGE_ARP;      /* (0.34) the ARP page shown last */
 static const char *const PAGE_NAME[PAGE_N] = {"OSC", "MOD", "ENV", "GLO", "HALL", "TAPE", "ECHO", "DEBUG",
-                                              "SEQ", "SHAPE", "DETAIL", "OUTPUT", "SCREEN", "MIXER", "ARP",
+                                              "HOME", "SHAPE", "DETAIL", "OUTPUT", "SCREEN", "MIXER", "ARP",
                                               "ARP 2", "TEMPO", "MIDI", "USB", "PAN"};
 static const char *page_name(uint32_t page);
 
@@ -1190,6 +1191,7 @@ static struct {
     uint32_t tap_at[TAP_TAPS];           /* the last taps, oldest first (ms) */
     uint8_t tap_n;                       /* how many of them count */
     uint8_t mixer_from;                  /* the page SEL opened the mixer on (SEL again: back to it) */
+    uint8_t mixer_step;                  /* (0.48) and step mode as it was there (step mode is SEQ's page alone) */
     uint8_t sel_down;                    /* SEL held (let go: the mixer) */
     uint16_t meter[SYNTH_TRACKS];        /* the mixer's meters, 0..256, falling back */
     float level[SYNTH_TRACKS];           /* (0.27) each track's level, followed: HOME's terricons (0.28; rings before) */
@@ -1211,6 +1213,7 @@ static struct {
     uint32_t live_at, live_frames;       /* its last frame; frames drawn (the tests) */
     uint32_t splash_until;               /* ALGO turned: the engine's splash shown until then */
     uint8_t preset_down, preset_used, preset_shown, preset_page;
+    uint8_t place;                       /* (0.48) SAVE held, SELECT: the name a sound saved takes (places.h, A to Z) */
     uint32_t preset_at, key_preset;      /* SAVE modifier, its grid, and keys that must never play/record notes */
     uint8_t sound_page[SYNTH_TRACKS];
     int32_t dial_q8[3];
@@ -1405,9 +1408,11 @@ static void preset_save_slot(uint32_t slot)
 {
     preset_t p;
     preset_capture(track_sel, &p);
-    memcpy(p.name, "USER 00", 8);
-    p.name[5] = (char)('0' + (slot + 1u) / 10u);
-    p.name[6] = (char)('0' + (slot + 1u) % 10u);
+    const char *name = preset_place(ui.place);   /* (0.48) the place SELECT chose (its first ten letters kept as the
+                                                  * name too, for what reads the record alone) */
+    for (uint32_t i = 0; i + 1u < sizeof p.name && name[i]; i++)
+        p.name[i] = name[i];
+    p.place = (uint8_t)(ui.place + 1u);
     if (!preset_put(&user_presets, slot, &p)) {
         app_say("PRESET QUEUE FULL", "STOP TO SAVE");
         return;
@@ -1419,7 +1424,8 @@ static void preset_save_slot(uint32_t slot)
     ui.preset_edited &= (uint8_t)~(1u << track_sel);
     preset_dirty = preset_write_req = 1;
     ui.redraw = 1;
-    app_say("PRESET QUEUED", seq.playing ? "STOP TO SAVE" : p.name);
+    app_say("PRESET QUEUED", seq.playing ? "STOP TO SAVE" : name);
+    ui.place = (uint8_t)((ui.place + 1u) % preset_places());   /* (the next one offered: a new name each time) */
 }
 
 static void presets_poll(void)
@@ -2016,6 +2022,8 @@ static const char *page_name(uint32_t page)   /* a drum track's OSC: DRUM */
         text_cat(title, grav_control_page(*track_engine(track_sel), ui.sound_page[track_sel] - 1u));
         return title;
     }
+    if (page == PAGE_HOME && ui.step_mode)   /* (0.48) HOME's page in step mode: SEQ */
+        return "SEQ";
     return page == PAGE_OSC && SYNTH_IS_DRUM(track_sel) ? "DRUM" : PAGE_NAME[page];
 }
 
@@ -2288,7 +2296,7 @@ static void lock_key(uint32_t i, int down)
     char t[16];
     if (down) {
         ui.lock_held |= (uint16_t)(1u << i);
-        if (active_page == PAGE_SEQ && ui.step_mode)   /* (step mode: its NOTE, VELOCITY, LENGTH on the knobs) */
+        if (active_page == PAGE_HOME && ui.step_mode)   /* (step mode: its NOTE, VELOCITY, LENGTH on the knobs) */
             ui.step_held = (int8_t)s;
         int_text((int32_t)s + 1, t);
         const uint32_t m = seq_lock_mask(&seq.pat, track_sel, s, 0);
@@ -2416,7 +2424,7 @@ static void step_turn(uint32_t index, int32_t e)
     } else {
         st.len = (uint8_t)clamp((int32_t)st.len + e, 1, (int32_t)SEQ_STEPS);
         int_text(st.len, t);
-        app_say("LENGTH", t);
+        app_say("DURATION", t);
     }
     ui.step_edited = 1;
     step_write(s, &st);
@@ -2752,7 +2760,7 @@ static void step_mode_off(void)
 static void show_home(void)
 {
     step_mode_off();
-    active_page = home_page = PAGE_SEQ;
+    active_page = home_page = PAGE_HOME;
 }
 
 static void rec_step_say(void)               /* step recording: the step the next chord goes to */
@@ -2976,7 +2984,7 @@ static void track_clear(void)
 
 static uint32_t page_button(uint32_t page)   /* the button that opens a page */
 {
-    return page == PAGE_SEQ || page == PAGE_TEMPO ? B_HOME : IS_SOUND_PAGE(page) ? B_EDIT : page == PAGE_MOD ? B_LFO :
+    return page == PAGE_HOME || page == PAGE_TEMPO ? B_HOME : IS_SOUND_PAGE(page) ? B_EDIT : page == PAGE_MOD ? B_LFO :
            page == PAGE_ENV ? B_ENV :
            page == PAGE_GLO || page == PAGE_MIDI || page == PAGE_USB || page == PAGE_SCREEN || page == PAGE_DEBUG ? B_GLO :
            IS_MIXER_PAGE(page) ? B_SEL :
@@ -3244,7 +3252,7 @@ static void page_open(uint32_t k)            /* a page's button: its page (HOME,
     if (k == B_HOME) {                       /* (0.46) HOME is home: from every page the terricons; on them TEMPO, on
                                               * TEMPO the terricons again. (0.36.2..0.45: the sound's pages too, round:
                                               * EDIT's now) */
-        active_page = home_page = active_page == PAGE_SEQ ? PAGE_TEMPO : PAGE_SEQ;
+        active_page = home_page = active_page == PAGE_HOME ? PAGE_TEMPO : PAGE_HOME;
         app_say("PAGE", page_name(active_page));
         ui.redraw = 1;
         return;
@@ -3587,6 +3595,11 @@ static void seq_let_go(void)
     ui.seq_down = 0;
     if (ui.seq_used)
         return;
+    if (ui.rec) {                            /* (0.48) recording: SEQ never ends it (until 0.47 a tap did, into step
+                                              * mode); held while playing, it erases */
+        app_say(seq.playing ? "HOLD SEQ" : "REC ON", seq.playing ? "TO ERASE" : "REC TO STOP");
+        return;
+    }
     ui.step_mode = ui.step_mode == 0 ? 1u : ui.step_mode == 1 ? 2u : 0u;   /* (0.31: every track, the track alone,
                                                                          * back) */
     ui.step_held = -1;
@@ -3594,7 +3607,7 @@ static void seq_let_go(void)
         ui.rec = 0;
         ui.seq_from = active_page;
         ui.seq_from_home = home_page;
-        active_page = home_page = PAGE_SEQ;
+        active_page = home_page = PAGE_HOME;
     } else if (ui.step_mode == 2)
         ui.roll_lo = 0xFF;
     else if (IS_SOUND_PAGE(ui.seq_from))     /* (the track's own sound page: it may be another track now) */
@@ -3618,10 +3631,19 @@ static void sel_follow(uint32_t btn)
         ui.sel_down = 0;
         if (active_page == PAGE_MIXER)
             active_page = PAGE_PAN;
-        else if (active_page == PAGE_PAN)
-            active_page = ui.mixer_from;
-        else {
+        else if (active_page == PAGE_PAN) {
+            if (IS_SOUND_PAGE(ui.mixer_from))   /* (0.48) the track's own sound page: it may be another track now */
+                sound_activate(ui.sound_page[track_sel]);
+            else
+                active_page = ui.mixer_from;
+            if (active_page == PAGE_HOME && ui.mixer_step) {   /* (0.48) step mode as it was */
+                ui.step_mode = ui.mixer_step;
+                ui.step_held = -1;
+                ui.roll_lo = 0xFF;
+            }
+        } else {
             ui.mixer_from = active_page;
+            ui.mixer_step = active_page == PAGE_HOME ? ui.step_mode : 0u;
             active_page = PAGE_MIXER;
         }
         app_say("PAGE", page_name(active_page));
@@ -3704,7 +3726,12 @@ static void debug_turn(uint32_t index, int32_t e)
  * every page */
 static void select_turn(int32_t e)
 {
-    if (ui.edit_down) {
+    if (ui.preset_down) {                    /* (0.48) SAVE held: the name the sound will take, a place's */
+        const int32_t n = (int32_t)preset_places();
+        ui.place = (uint8_t)(((int32_t)ui.place + e % n + n) % n);
+        ui.preset_used = ui.preset_shown = 1;   /* (the slots shown at once; let go, nothing saved) */
+        ui.redraw = 1;
+    } else if (ui.edit_down) {
         const int32_t n = (int32_t)sound_pages();
         ui.edit_used = 1;
         ui.patterns_until = ui.tracks_until = ui.splash_until = 0;
@@ -3809,7 +3836,7 @@ static void encoder_turn(uint32_t k, int32_t e)
         app_say("LOCK", "NOT ON THIS PAGE");
     else if ((knob || k == EN_K4) && active_page == PAGE_DEBUG)
         debug_turn(index, e);
-    else if (knob && (active_page == PAGE_SEQ || active_page == PAGE_TEMPO))
+    else if (knob && (active_page == PAGE_HOME || active_page == PAGE_TEMPO))
         seq_turn(index, e);
     else if (k == EN_SELECT)
         select_turn(e);
@@ -3882,7 +3909,7 @@ static void input(void)
     ui.keys = keys;
     ui.btn = btn;
     rec_midi();                              /* (MIDI in's notes, recording live) */
-    if (ui.step_mode && active_page != PAGE_SEQ)   /* another page opened (LFO, ENV, FX, GLO, EDIT): the
+    if (ui.step_mode && active_page != PAGE_HOME)   /* another page opened (LFO, ENV, FX, GLO, EDIT): the
                                                     * white keys play again; step mode is SEQ's page alone */
         step_mode_off();
     lights(btn, keys);
@@ -4024,8 +4051,9 @@ static void knob_own(uint32_t i, knob_t *k)
     k->centred = 0;
     k->inherit = 0;
     k->value[0] = 0;
-    if (active_page == PAGE_SEQ || active_page == PAGE_TEMPO) {   /* (0.36.2: TEMPO's page, HOME's next, the same) */
-        static const char *const HELD[3] = {"NOTE", "VELOCITY", "LENGTH"};
+    if (active_page == PAGE_HOME || active_page == PAGE_TEMPO) {   /* (0.36.2: TEMPO's page, HOME's next, the same) */
+        static const char *const HELD[3] = {"NOTE", "VELOCITY", "DURATION"};   /* (0.48: not LENGTH, the
+                                                                                 * track's) */
         if (ui.step_held >= 0) {
             const seq_step_t *st = &TRK.step[(uint32_t)ui.step_held];
             k->name = HELD[i];
@@ -4041,7 +4069,7 @@ static void knob_own(uint32_t i, knob_t *k)
             }
         } else {
             const int32_t bpm = (int32_t)seq_bpm(&seq);
-            k->name = PARAM_NAME[PAGE_SEQ][i];
+            k->name = PARAM_NAME[PAGE_HOME][i];
             if (i == 0u) {
                 int_text(bpm, k->value);
                 k->frac = clamp(bpm - (int32_t)SEQ_BPM_MIN, 0, SEQ_BPM_MAX - SEQ_BPM_MIN) * 25600 /
@@ -4370,7 +4398,7 @@ static int animate_dials(uint32_t now)
 {
     if (!(IS_SOUND_PAGE(active_page) || active_page == PAGE_MOD || active_page == PAGE_ENV || IS_FX_PAGE(active_page) ||
           IS_ARP_PAGE(active_page) || active_page == PAGE_TEMPO ||
-          active_page == PAGE_SEQ || active_page == PAGE_GLO || active_page == PAGE_MIDI || active_page == PAGE_USB ||
+          active_page == PAGE_HOME || active_page == PAGE_GLO || active_page == PAGE_MIDI || active_page == PAGE_USB ||
           active_page == PAGE_SCREEN ||
           IS_MIXER_PAGE(active_page)) ||
         ui.splash_until || list_open()) return 0;
@@ -4401,14 +4429,14 @@ static int animate_dials(uint32_t now)
     for (uint32_t n = 0; n < 3; n++, dial = (dial + 1u) % 3u)
         if (ui.dial_dirty & 1u << dial) break;
     ui.dial_next = (uint8_t)((dial + 1u) % 3u);
-    if (active_page == PAGE_SEQ && !ui.step_mode)   /* (HOME's terricons: no knobs drawn) */
+    if (active_page == PAGE_HOME && !ui.step_mode)   /* (HOME's terricons: no knobs drawn) */
         return 0;
-    if (active_page == PAGE_SEQ || IS_MIXER_PAGE(active_page) || IS_FX_PAGE(active_page) || IS_ARP_PAGE(active_page)) {   /* (small: SEQ's at the
+    if (active_page == PAGE_HOME || IS_MIXER_PAGE(active_page) || IS_FX_PAGE(active_page) || IS_ARP_PAGE(active_page)) {   /* (small: SEQ's at the
                                                                    * page's top, 0.28; the mixer's and, 0.33, the
                                                                    * effect's in the bottom band) */
         cv_begin(80, CHIP_H, C_BLACK);
         draw_chips(0, 1u << dial, (int32_t)dial * 80);
-        cv_blit(dial * 80, active_page == PAGE_SEQ ? 36u : 180u + CHIP_Y);
+        cv_blit(dial * 80, active_page == PAGE_HOME ? 36u : 180u + CHIP_Y);
     } else {
         int32_t h, r;
         const int32_t top = knob_row(&h, &r);
@@ -5795,7 +5823,8 @@ static void draw_preset_slots(void)
     char t[12];
     cv_rect(4, 20, 232, 123, C_LINE);
     cv_rect(5, 21, 230, 121, C_BLACK);
-    cv_text(12, 24, &FONT_XS, "SAVE PRESET", C_HI);
+    cv_text(12, 24, &FONT_XS, "SAVE AS", C_HI);   /* (0.48) and the name, SELECT's */
+    cv_text(12 + text_w(&FONT_XS, "SAVE AS") + 6, 22, &FONT_S, preset_place(ui.place), C_WHITE);
     int_text(ui.preset_page + 1, t);
     text_cat(t, "/4");
     cv_text(195, 24, &FONT_XS, t, C_WHITE);
@@ -5810,7 +5839,7 @@ static void draw_preset_slots(void)
         if (used) cv_text(x + 39, y + 5, &FONT_XS, preset_user(&user_presets, slot)->drum ? "D" : "S",
                           held ? C_BLACK : C_HI);
     }
-    cv_text(10, 128, &FONT_T, "OCT-/+ PAGE  KEY: SAVE/REPLACE", C_GRAY);
+    cv_text(10, 128, &FONT_T, "SELECT NAME  OCT-/+ PAGE  KEY SAVE", C_GRAY);
 }
 
 /* (0.27) the presets' browser, over the page: PRESETS and what it shows (ALL ENGINES, or the engine's); five rows, the
@@ -5901,7 +5930,7 @@ static void draw_splash(void)
 /* only the strip under the track's line (the steps moved, a flash, the cursor): not the whole screen */
 static void draw_seq_grid(void)
 {
-    if (active_page == PAGE_SEQ && !ui.step_mode) {   /* HOME's terricons: the whole page, the scene's foot under
+    if (active_page == PAGE_HOME && !ui.step_mode) {   /* HOME's terricons: the whole page, the scene's foot under
                                                        * it; the level, in the band */
         const uint32_t now = plat_ms();
         cv_begin(240, 144, C_BLACK);
@@ -6375,7 +6404,7 @@ static void draw_page(void)
 {
     cv_begin(240, 144, C_BLACK);
     ui.live_w = 0;                           /* (none, unless a page draws one) */
-    if (active_page != PAGE_SEQ)             /* (HOME's terricons: named in the bottom band; step mode too, 0.28) */
+    if (active_page != PAGE_HOME)             /* (HOME's terricons: named in the bottom band; step mode too, 0.28) */
         draw_track_line(4);
     if (active_page == PAGE_GLO)
         draw_glo();
@@ -6387,7 +6416,7 @@ static void draw_page(void)
         draw_screen_page();
     else if (active_page == PAGE_DEBUG)
         draw_debug();
-    else if (active_page == PAGE_SEQ)
+    else if (active_page == PAGE_HOME)
         draw_seq();
     else if (active_page == PAGE_MIXER)
         draw_mixer_body(0);
@@ -6430,7 +6459,7 @@ static void draw_midi_in(void)
 static void draw_bottom(void)
 {
     char t[48];
-    if (active_page == PAGE_SEQ) {           /* HOME (0.29.2), step mode (0.30.1): the page's foot, then a band 32
+    if (active_page == PAGE_HOME) {           /* HOME (0.29.2), step mode (0.30.1): the page's foot, then a band 32
                                               * high */
         cv_begin(240, HOME_FOOT, C_BLACK);
         if (ui.step_mode)
@@ -6448,9 +6477,9 @@ static void draw_bottom(void)
     }
     cv_begin(240, 60, C_BLACK);
     cv_rect(8, 0, 224, 1, C_LINE);
-    if (active_page == PAGE_SEQ && !ui.step_mode)
+    if (active_page == PAGE_HOME && !ui.step_mode)
         draw_home_band();
-    else if (active_page == PAGE_SEQ)
+    else if (active_page == PAGE_HOME)
         draw_seq_band();
     else if (IS_MIXER_PAGE(active_page))
         draw_mixer_band();
@@ -6677,7 +6706,7 @@ void app_frame(void)
     speak();
     frame_changes(now, pct);
     lake_listen(now);                        /* (0.33: the effect's levels, every frame) */
-    if (active_page == PAGE_SEQ)
+    if (active_page == PAGE_HOME)
         seq_frame(now);
     else if (IS_MIXER_PAGE(active_page))
         mixer_frame(now);
@@ -6779,7 +6808,7 @@ void app_host_reboot(void)
 {
     memset(&ui, 0, sizeof ui);
     track_sel = 0;
-    active_page = home_page = PAGE_SEQ;
+    active_page = home_page = PAGE_HOME;
     glo_page = PAGE_GLO;
     fx_page = PAGE_FX_HALL;
     memset(seq_midi_sent, 0, sizeof seq_midi_sent);   /* (every track's) */
@@ -7046,6 +7075,8 @@ int app_expect(const char *what, int *got)
         *got = !!(set.controls[track_sel].flags & GRAV_CUSTOM_FM);
     else if (!strcmp(what, "preset_grid"))
         *got = ui.preset_shown;
+    else if (!strcmp(what, "place"))         /* (0.48) the name a sound saved takes: places.h's, from 0 */
+        *got = ui.place;
     else if (!strcmp(what, "preset_page"))
         *got = ui.preset_page;
     else if (!strncmp(what, "preset_used", 11))

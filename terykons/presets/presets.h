@@ -3,7 +3,8 @@
 #include "../sound/controls.h"
 
 #define PRESET_FACTORY 4u
-#define PRESET_TITLE 17u                 /* (0.27) a factory sound's name: up to 16 (a user's record keeps its 10) */
+#define PRESET_TITLE 17u                 /* (0.27) a factory sound's name: up to 16 (a user's record keeps its 10;
+                                          * 0.48: or a place's, up to 16 too) */
 enum { PRESET_CAT_SYNTH, PRESET_CAT_BASS, PRESET_CAT_LEAD, PRESET_CAT_PAD, PRESET_CAT_PLUCK, PRESET_CAT_KEYS,
        PRESET_CAT_DRUM, PRESET_CAT_FX, PRESET_CAT_USER, PRESET_CATEGORIES };
 #define PRESET_USERS 64u
@@ -11,7 +12,8 @@ enum { PRESET_CAT_SYNTH, PRESET_CAT_BASS, PRESET_CAT_LEAD, PRESET_CAT_PAD, PRESE
 
 /* A sound, independent of track/voice allocation, FX and patterns; since 0.37 with its LFO and envelope (a synth
  * track's MOD and ENV pages: mod_set PRESET_MOD; a sound saved before has none, and leaves the track's as they are). Drum and synth versions of an
- * engine have different controls: keep their presets separate. Names are at most ten ASCII characters. */
+ * engine have different controls: keep their presets separate. Names are at most ten ASCII characters (0.48: a
+ * user's also a place, by its number: place). */
 typedef struct {
     uint8_t engine, osc[3], tune, shape[3];
     char name[11];
@@ -20,7 +22,8 @@ typedef struct {
     uint8_t mod_set;                     /* (0.37) PRESET_MOD: lfo[] and env[] are its (a sound saved before: 0xFF) */
     uint8_t lfo[3];                      /* LFO RATE, LFO DEPTH, LFO DEST (0..100, as MOD's knobs) */
     uint8_t env[3];                      /* ATTACK, DECAY, RELEASE (0..100) */
-    uint8_t mod_rsv;
+    uint8_t place;                       /* (0.48) a user's: its name a place's, places.h's 1.. (0: none, the
+                                          * name its own; a sound saved before 0.37: 0xFF, none) */
 } preset_t;
 #define PRESET_MOD 0xA5u
 #define PRESET_SIZE_036 184u             /* a sound as 0.22..0.36 saved it: up to mod_set (no LFO, no envelope) */
@@ -52,6 +55,8 @@ int preset_get(const preset_bank_t *b, uint32_t engine, int drum, int id, preset
  * USER), and the kinds' names */
 const char *preset_title(const preset_bank_t *b, uint32_t engine, int drum, int id);
 uint32_t preset_category(uint32_t engine, int id, const char *name);
+uint32_t preset_places(void);              /* (0.48) the places a sound can be named after (places.h), A to Z */
+const char *preset_place(uint32_t i);
 extern const char *const PRESET_CATEGORY[PRESET_CATEGORIES];
 int preset_match(const preset_bank_t *b, const preset_t *p);
 #ifdef __cplusplus

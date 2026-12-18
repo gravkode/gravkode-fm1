@@ -14,7 +14,7 @@ expect preset 1
 expect osc0 20
 expect osc1 35
 expect osc2 35
-said PRESET SOFT FOLD
+said PRESET OLHYNKA
 shot preset-factory.png
 # A knob changes the sound: its preset kept, marked * (0.27; before, a custom sound); ENV is the sound's too (0.37).
 turn K1 7

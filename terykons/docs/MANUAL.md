@@ -69,7 +69,7 @@ From the top:
   leads, section 5); the pattern playing (P01) and a triangle while it plays, a square stopped, a red dot recording
   (0.27); the battery: three bars, green when full, yellow, then red; a lightning bolt while the FM-1
   runs on USB power. The page you are on is the one whose button blinks (faster on its second and third pages).
-  Terykons starts on SEQ, the sequencer's page (section 5).
+  Terykons starts on HOME, the terricons (section 5).
 - **The track selected** (S1 to S4, D1 to D4) and its engine, by its name. Turning SELECT shows the eight tracks for a
   moment, the selected one lit, each with its engine, its icon (small) and its voices.
 - **The page's three parameters** as knobs, K1 to K3, on every page: a thin ring, ticks over its travel lit up to
@@ -108,12 +108,12 @@ From the top:
 | FX | The effect's pages, again for the next (0.32): HALL, TAPE, ECHO (section 7). Lit while the effect runs |
 | ARP | The selected synth track's arpeggiator (0.34): ARP (MODE, RATE, OCTAVES), again ARP 2 (GATE, HOLD) (section 4). Lit while it is on |
 | EDIT | The sound (0.46): the selected track's sound pages, OSC → extra sound pages → OUTPUT and round, opening on the one last shown; a drum track's DRUM → SHAPE → OUTPUT. Hold EDIT and turn SELECT to jump through them (a 6-OP FM bank has 57). Held alone for 0.4 s and let go: LOCK mode on or off (0.35); held with a white key, that step's locks cleared (section 5). Lit while LOCK is on (until 0.45 HOME led to the sound pages and a tap on EDIT was LOCK) |
-| SEL | The MIXER (section 4), from every page; SEL again: PAN (0.43, each track's place from left to right); again: back to the page it was opened on |
+| SEL | The MIXER (section 4), from every page; SEL again: PAN (0.43, each track's place from left to right); again: back to the page it was opened on (0.48: step mode as it was; a sound page, the track's own, another track chosen meanwhile or not) |
 | SEQ | Step mode: every track on the screen, the white keys their steps (section 5). Lit while on. SEQ again (0.31): the selected track alone, a synth track's notes as a piano roll, a drum track's 64 steps; a third time: back to the page it was pressed on |
 | PLAY | The sequencer: start, stop. Green on each beat while it plays; red while recording |
 | REC | Stopped: step recording; playing: live recording (section 5). Held SEQ, then REC: the selected track cleared |
 | MASTER | The volume, glided: no step in the sound |
-| SAVE | Tap: stores settings and pattern, the white keys lighting one after another, first to last (0.31). Hold: user preset slots; OCT-/+ changes page, a white key saves/replaces the slot. Lit while changes remain unsaved (section 9) |
+| SAVE | Tap: stores settings and pattern, the white keys lighting one after another, first to last (0.31). Hold: user preset slots; SELECT the sound's name, a place of Donetsk oblast (0.48); OCT-/+ changes page, a white key saves/replaces the slot. Lit while changes remain unsaved (section 9) |
 
 The page shown has its button blinking: slowly on a button's first page, faster on the next (FX: HALL, TAPE,
 ECHO; ARP: ARP, ARP 2; HOME: the terricons, TEMPO; EDIT: OSC or DRUM, then the other sound pages; GLO: GLO, MIDI,
@@ -126,9 +126,10 @@ chip's update mode, a way to install when Terykons starts but its USB can't be r
 
 ## 4. The pages
 
-### SEQ (HOME)
+### HOME
 
-The sequencer's page, Terykons' main one: section 5.
+HOME's terricons, Terykons' main page, the song at a glance: section 5. (Its page was called SEQ until 0.47: SEQ is
+its step mode.)
 
 ### TEMPO (HOME again, 0.36.2; tap tempo, 0.38)
 
@@ -311,7 +312,7 @@ in the centre. In USB audio (section 10) the mix on 1-2 has the pans; each track
 
 ### GLO (GLO)
 
-![The GLO page: the voices of S1..S4 and those free, S1's VOICES MONO, VELOCITY ON, METRONOME REC; ID FM-1_73004401, version 0.44.1](img/screen-glo.png "The GLO page")
+![The GLO page: the voices of S1..S4 and those free, S1's VOICES MONO, VELOCITY ON, METRONOME REC; ID FM-1_73004800, the identity of 0.48.0](img/screen-glo.png "The GLO page")
 
 The firmware and its global settings:
 
@@ -522,7 +523,7 @@ note flashing white as it begins. A held step is framed in white. The pages are 
 | --- | --- |
 | Tap a white key | Its step on (with the last note or chord you played: C4 before any; on a drum track, the drum's own note), or off |
 | Hold a white key, turn K1 | Its notes up or down, a semitone a detent |
-| Hold a white key, turn K2 / K3 | Its velocity / its length in steps (1 to 64) |
+| Hold a white key, turn K2 / K3 | Its VELOCITY / its DURATION, how many steps its notes last (1 to 64; 0.48: not LENGTH, the track's) |
 | The first eight black keys | Track S1, S2, S3, S4, D1, D2, D3, D4 |
 | OCT- / OCT+ | The page before / after |
 | Hold SEQ, tap a white key | That step is the last: the LENGTH (step mode stays on) |
@@ -580,6 +581,8 @@ band; nothing plays or records meanwhile but a note in the last half step, which
 - **MIDI in's notes** (a keyboard over USB or TRS) are recorded the same way, with their own velocity and length.
 - **Hold SEQ while recording to erase:** the selected track's steps are switched off as the sequencer passes them
   (ERASE in the bottom band), for as long as SEQ is held. Letting SEQ go then does not switch step mode.
+- **SEQ tapped while recording** (0.48) changes nothing: recording goes on, and the bottom band says HOLD SEQ TO ERASE
+  (stepping, REC ON REC TO STOP). Until 0.47 a tap ended it, into step mode. REC ends it, or PLAY.
 - SELECT picks the track as usual, so you can record one track, then the next, without stopping.
 
 **The metronome:** GLO's K3 METRONOME at REC (as it comes) clicks on each quarter note while recording live, the
@@ -665,7 +668,7 @@ empty pattern starts with every track 16 steps long.
 The sequencer's notes land within half a millisecond (a 24-sample grid), not on the 5.8 ms audio blocks. Over USB
 MIDI it sends each track's notes on its channel (S1 to S4 on 1 to 4, D1 to D4 on 5 to 8, as the keys of the track
 selected) and, while it plays, Start, 24 clocks a quarter note and Stop.
-A MIDI clock coming in (USB or TRS) leads it: Start, Continue and Stop start and stop it, its tempo shows on SEQ
+A MIDI clock coming in (USB or TRS) leads it: Start, Continue and Stop start and stop it, its tempo shows on HOME
 (MIDI CLOCK), swing still applies; half a second without a clock, the sequencer's own TEMPO takes over again.
 
 SAVE keeps the pattern playing too, its locks with it (section 9). The pattern 0.17 and before saved becomes pattern 1, with its
@@ -858,7 +861,7 @@ The keys' pressure goes out over MIDI as polyphonic aftertouch; it doesn't chang
 
 ### The presets' browser (PRESET)
 
-![The presets' browser over HOME: PRESETS, ALL ENGINES; five rows, each its engine's icon, its name and its kind (SYNTH, LEAD ...), SOFT FOLD framed; OCT+ ALL / ENGINE, OCT- CANCEL at its foot](img/screen-browser.png "The presets' browser")
+![The presets' browser over HOME: PRESETS, ALL ENGINES; five rows, each its engine's icon, its name and its kind (SYNTH, PAD ...): CHORDS' BAKHMUT, CHASIV YAR, INIT framed, OLEKSANDRIVKA, MARINKA; OCT+ ALL / ENGINE, OCT- CANCEL at its foot](img/screen-browser.png "The presets' browser")
 
 Turning PRESET opens the browser over the page, on the sound playing. It lists every sound the selected track can
 play, engine after engine in ALGO's order: each engine's four factory sounds, then the user's saved on it (a drum
@@ -885,8 +888,15 @@ controls differ. Factory starting points still need musical refinement by listen
 
 Hold SAVE for 300 ms to open the 64-slot grid. OCT-/+ chooses one of four pages of sixteen; the sixteen white keys
 save the selected track's sound to the corresponding slot, **replacing it if occupied**. Lit slots contain a
-preset; S/D marks its track kind. Names are USER 01 through USER 64. Release SAVE to close. Holding SAVE without
-choosing a key closes without saving settings. The modifier keys never play or record notes.
+preset; S/D marks its track kind. Release SAVE to close. Holding SAVE without
+choosing a key closes without saving settings.
+
+**Names (0.48).** Every sound is named after a place of Donetsk oblast, Ukraine: a town, a settlement or a village, by
+its Ukrainian name in Latin letters (Ukraine's official transliteration). The factory sounds have theirs (WAVESHAPE's
+OLHYNKA, KRAMATORSK and MAKIIVKA; each engine's first stays INIT). Saving, SELECT turned with SAVE held chooses the
+sound's: 145 places from AMVROSIIVKA to ZUHRES, round, the one chosen at the slots' top (SAVE AS BAKHMUT); the white
+key then saves it under that name, and the next is offered for the next save. Sounds saved before 0.48 keep their
+names (USER 01 to USER 64). The list is the source's terykons/presets/places.h. The modifier keys never play or record notes.
 
 PRESET QUEUED means the new sound is still in RAM: stop playback and release the notes, then wait for
 **PRESET SAVED** before powering off. The pending queue holds eight different slots; QUEUE FULL asks you to stop before saving another.
@@ -1054,7 +1064,7 @@ Started but out of reach over USB: hold REC while switching on (update mode), th
 held for 0.4 s.
 
 **The sequencer plays nothing:** the steps past the LENGTH don't play (they show as dots); a MIDI clock coming in
-leads it (MIDI CLOCK on SEQ): start it from there.
+leads it (MIDI CLOCK on HOME): start it from there.
 
 **The knobs or keys read wrong:** hold OCT- and OCT+ while switching on, for the panel's setup.
 

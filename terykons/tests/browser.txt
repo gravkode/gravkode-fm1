@@ -32,7 +32,7 @@ expect browser_all 1
 expect browser_n 96
 expect engine 0
 expect preset 1
-said PRESET SOFT FOLD
+said PRESET OLHYNKA
 shot browser-all.png
 # past WAVESHAPE's four: FM's first, the engine changing with it
 turn PRESET 3

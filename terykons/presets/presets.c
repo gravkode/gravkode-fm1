@@ -1,46 +1,54 @@
 #include "presets.h"
+#include "places.h"
 #include "../dsp/grav_plaits.h"
 #include <string.h>
 
 _Static_assert(sizeof(preset_t) == 192 && __builtin_offsetof(preset_t, mod_set) == PRESET_SIZE_036,
                "expanded preset record layout (0.37: its LFO and envelope after 0.22's)");
 
-typedef struct { char name[PRESET_TITLE]; uint8_t osc[3]; } factory_t;   /* (0.27: names up to 16, the browser's) */
-#define F(n,a,b,c) {n,{a,b,c}}
+typedef struct { char name[PRESET_TITLE]; uint8_t osc[3], bass; } factory_t;   /* (0.27: names up to 16, the
+                                                                                 * browser's; 0.48: bass, its kind) */
+#define F(n,a,b,c) {n,{a,b,c},0}
+#define FB(n,a,b,c) {n,{a,b,c},1}
 #define INIT F("INIT",65,50,75)
 /* Starting points, rather than imitations of named instruments. Engine IDs are the saved IDs, not ALGO order.
- * These tables live in flash. Listening and refining the bank on the instrument is a separate musical task. */
+ * These tables live in flash. Listening and refining the bank on the instrument is a separate musical task.
+ * (0.48) Each named after a place of Donetsk oblast (places.h), what it was called before beside it. */
 static const factory_t factory[GRAV_ENGINE_ALL][PRESET_FACTORY] = {
-    {INIT,F("SOFT FOLD",20,35,35),F("BRASS FOLD",55,30,60),F("HARD FOLD",85,70,90)},
-    {INIT,F("SINE BELL",25,10,35),F("FM BASS",40,20,0),F("METAL",85,70,85)},
-    {INIT,F("SAW DUO",0,65,20),F("SQUARE DUO",75,0,15),F("DETUNED",65,65,85)},
-    {INIT,F("WOOD",25,35,10),F("METAL",60,70,70),F("GLASS",85,85,95)},
-    {INIT,F("LOW GRAIN",20,30,20),F("VOWEL",55,55,50),F("HIGH GRAIN",85,75,85)},
-    {INIT,F("ROUND",20,20,25),F("HOLLOW",50,70,50),F("BRIGHT",85,40,90)},
-    {INIT,F("TABLE A",20,20,0),F("TABLE B",50,60,35),F("TABLE C",80,35,80)},
-    {INIT,F("OPEN",20,20,15),F("MINOR",50,40,45),F("WIDE",75,75,85)},
-    {INIT,F("VOWEL",30,20,0),F("FORMANT",70,65,25),F("WORDS",50,50,85)},
-    {INIT,F("SPARSE",20,30,20),F("CLUSTER",55,60,60),F("DENSE",90,80,85)},
-    {INIT,F("DARK",35,20,20),F("WHISTLE",65,85,60),F("AIR",95,15,90)},
-    {INIT,F("DUST",20,30,35),F("RAIN",65,65,65),F("BURST",95,85,90)},
-    {INIT,F("PLUCK",15,25,20),F("ROUND",35,55,50),F("RING",80,85,85)},
-    {INIT,F("SHORT",35,20,35),F("DEEP",50,65,65),F("HARD",85,45,95)},
-    {INIT,F("TIGHT",40,20,45),F("WIRE",65,45,80),F("LONG",80,85,65)},
-    {INIT,F("CLOSED",45,10,40),F("OPEN",65,80,65),F("BRIGHT",90,40,90)},
-    {INIT,F("SUB",20,20,10),F("ACID",45,50,85),F("OPEN",90,75,25)},
-    {INIT,F("ROUND",20,25,20),F("BENT",60,60,50),F("HARD",90,85,85)},
-    {INIT,F("PATCH 01",50,50,0),F("PATCH 12",65,50,35),F("PATCH 27",75,60,82)},
-    {INIT,F("PATCH 01",50,50,0),F("PATCH 12",65,50,35),F("PATCH 27",75,60,82)},
-    {INIT,F("PATCH 01",50,50,0),F("PATCH 12",65,50,35),F("PATCH 27",75,60,82)},
-    {INIT,F("SMALL",20,25,15),F("ORBIT",55,60,50),F("WIDE",90,80,85)},
-    {INIT,F("SOFT",20,20,15),F("ENSEMBLE",70,50,50),F("HIGH",90,85,85)},
-    {INIT,F("PULSE",0,25,0),F("CHORD",20,60,45),F("ARPEGGIO",85,40,80)},
-    {INIT,F("SHORT",35,20,35),F("DEEP",50,65,65),F("HARD",85,45,95)},
-    {INIT,F("TIGHT",40,20,45),F("WIRE",65,45,80),F("LONG",80,85,65)},
-    {INIT,F("CLOSED",45,10,40),F("OPEN",65,80,65),F("BRIGHT",90,40,90)}
+    {INIT,F("OLHYNKA",20,35,35),F("KRAMATORSK",55,30,60),F("MAKIIVKA",85,70,90)},          /* soft, brass, hard fold */
+    {INIT,F("SVIATOHIRSK",25,10,35),FB("SHAKHTARSK",40,20,0),F("MARIUPOL",85,70,85)},       /* sine bell, FM bass, metal */
+    {INIT,F("DRUZHKIVKA",0,65,20),F("DEBALTSEVE",75,0,15),F("SIVERSK",65,65,85)},           /* saw duo, square duo, detuned */
+    {INIT,F("LYMAN",25,35,10),F("YENAKIIEVE",60,70,70),F("KOSTIANTYNIVKA",85,85,95)},       /* wood, metal, glass */
+    {INIT,F("HRANITNE",20,30,20),F("VOLNOVAKHA",55,55,50),F("DOKUCHAIEVSK",85,75,85)},      /* low grain, vowel, high grain */
+    {INIT,F("DOLYNA",20,20,25),F("KAMIANKA",50,70,50),F("SVITLODARSK",85,40,90)},           /* round, hollow, bright */
+    {INIT,F("AMVROSIIVKA",20,20,0),F("BAKHMUT",50,60,35),F("CHASIV YAR",80,35,80)},         /* tables A, B, C */
+    {INIT,F("OLEKSANDRIVKA",20,20,15),F("MARINKA",50,40,45),F("SHYROKYNE",75,75,85)},       /* open, minor, wide */
+    {INIT,F("YALTA",30,20,0),F("HORLIVKA",70,65,25),F("SLOVIANSK",50,50,85)},               /* vowel, formant, words */
+    {INIT,F("TERNY",20,30,20),F("MYRNOHRAD",55,60,60),F("DONETSK",90,80,85)},               /* sparse, cluster, dense */
+    {INIT,F("VUHLEDAR",35,20,20),F("NOVOAZOVSK",65,85,60),F("SNIZHNE",95,15,90)},           /* dark, whistle, air */
+    {INIT,F("SOLEDAR",20,30,35),F("VODIANE",65,65,65),F("ZUHRES",95,85,90)},                /* dust, rain, burst */
+    {INIT,F("SPIRNE",15,25,20),F("POKROVSK",35,55,50),F("MYKOLAIVKA",80,85,85)},            /* pluck, round, ring */
+    {INIT,F("HIRNYK",35,20,35),F("VUHLEHIRSK",50,65,65),F("KALMIUSKE",85,45,95)},           /* short, deep, hard */
+    {INIT,F("TORETSK",40,20,45),F("ZALIZNE",65,45,80),F("DOBROPILLIA",80,85,65)},           /* tight, wire, long */
+    {INIT,F("ZARICHNE",45,10,40),F("PAVLOPIL",65,80,65),F("BLAHODATNE",90,40,90)},          /* closed, open, bright */
+    {INIT,F("SHAKHOVE",20,20,10),F("AVDIIVKA",45,50,85),F("OCHERETYNE",90,75,25)},          /* sub, acid, open */
+    {INIT,F("NOVOHRODIVKA",20,25,20),F("KURAKHOVE",60,60,50),F("KHARTSYZK",90,85,85)},      /* round, bent, hard */
+    {INIT,F("SELYDOVE",50,50,0),F("BILOZERSKE",65,50,35),F("RODYNSKE",75,60,82)},           /* patches 01, 12, 27 */
+    {INIT,F("YASYNUVATA",50,50,0),F("ILOVAISK",65,50,35),F("ZHDANIVKA",75,60,82)},          /* patches 01, 12, 27 */
+    {INIT,F("BOHORODYCHNE",50,50,0),F("RAIHORODOK",65,50,35),F("CHERKASKE",75,60,82)},      /* patches 01, 12, 27 */
+    {INIT,F("TONENKE",20,25,15),F("NIKOLSKE",55,60,50),F("VELYKA NOVOSILKA",90,80,85)},     /* small, orbit, wide */
+    {INIT,F("SEREBRIANKA",20,20,15),F("NIU-YORK",70,50,50),F("KRASNA HORA",90,85,85)},      /* soft, ensemble, high */
+    {INIT,F("PROHRES",0,25,0),F("MYRONIVSKYI",20,60,45),F("TALAKIVKA",85,40,80)},           /* pulse, chord, arpeggio */
+    {INIT,F("BILYTSKE",35,20,35),F("UKRAINSK",50,65,65),F("CHYSTIAKOVE",85,45,95)},         /* short, deep, hard */
+    {INIT,F("YAMPIL",40,20,45),F("KHRESTIVKA",65,45,80),F("STAROBESHEVE",80,85,65)},        /* tight, wire, long */
+    {INIT,F("ZHELANNE",45,10,40),F("MANHUSH",65,80,65),F("MOSPYNE",90,40,90)}               /* closed, open, bright */
 };
 #undef INIT
 #undef F
+#undef FB
+
+uint32_t preset_places(void) { return (uint32_t)PLACES_N; }
+const char *preset_place(uint32_t i) { return i < PLACES_N ? PLACES[i] : ""; }
 
 static int drum_engine(uint32_t e) { return (e >= 13u && e <= 15u) || (e >= 24u && e < GRAV_ENGINE_ALL); }
 int preset_valid(const preset_t *p)
@@ -129,7 +137,8 @@ const char *preset_title(const preset_bank_t *b, uint32_t e, int drum, int id)
     preset_t p;
     if (!preset_get(b, e, drum, id, &p)) return 0;
     if (id < (int)PRESET_FACTORY) return factory[e][id].name;
-    return preset_user(b, (uint32_t)id - PRESET_FACTORY)->name;
+    const preset_t *u = preset_user(b, (uint32_t)id - PRESET_FACTORY);
+    return u->place >= 1u && u->place <= PLACES_N ? PLACES[u->place - 1u] : u->name;   /* (0.48: its place's name) */
 }
 
 const char *const PRESET_CATEGORY[PRESET_CATEGORIES] = {"SYNTH", "BASS", "LEAD", "PAD", "PLUCK", "KEYS", "DRUM", "FX",
@@ -138,9 +147,10 @@ const char *const PRESET_CATEGORY[PRESET_CATEGORIES] = {"SYNTH", "BASS", "LEAD",
 uint32_t preset_category(uint32_t e, int id, const char *name)
 {
     if (id >= (int)PRESET_FACTORY) return PRESET_CAT_USER;
-    for (const char *c = name; c && *c; c++)   /* by its name first: a BASS, a SUB */
-        if ((c[0] == 'B' && c[1] == 'A' && c[2] == 'S' && c[3] == 'S') || (c[0] == 'S' && c[1] == 'U' && c[2] == 'B'))
-            return PRESET_CAT_BASS;
+    (void)name;
+    if (e < GRAV_ENGINE_ALL && id >= 0 && factory[e][id].bass)   /* a bass first (0.48: the table says, its name a
+                                                                   * place's now) */
+        return PRESET_CAT_BASS;
     switch (e) {                             /* then by its engine */
     case GRAV_ENGINE_VA_VCF: return PRESET_CAT_BASS;
     case GRAV_ENGINE_WAVESHAPING: case GRAV_ENGINE_PHASE_DISTORTION: case GRAV_ENGINE_CHIPTUNE: return PRESET_CAT_LEAD;
