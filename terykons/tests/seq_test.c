@@ -552,6 +552,15 @@ int main(void)
               "a step's locks");
         seq_lock_set(&p, 3, 10, SEQ_LK_OSC0, -1);
         CHECK(seq_lock_mask(&p, 3, 10, 0) == 1u << SEQ_LK_OSC2, "a lock removed");
+        {                                    /* (0.51) a step's sound: its id and engine, a knob's lock beside it */
+            uint32_t e = 0;
+            CHECK(seq_lock_set_sound(&p, 3, 10, 21, 66) == 0 && seq_lock_sound(&p, 3, 10, &e) == 66 && e == 21 &&
+                  seq_lock_mask(&p, 3, 10, 0) == (1u << SEQ_LK_OSC2 | 1u << SEQ_LK_SOUND) && seq_locks_valid(&p),
+                  "a step's sound");
+            CHECK(seq_lock_set_sound(&p, 3, 10, 21, 101) == -1 && seq_lock_sound(&p, 3, 11, 0) == -1, "a sound out of range");
+            seq_lock_set_sound(&p, 3, 10, 0, -1);
+            CHECK(seq_lock_sound(&p, 3, 10, 0) == -1 && seq_lock_mask(&p, 3, 10, 0) == 1u << SEQ_LK_OSC2, "a sound removed");
+        }
         seq_lock_set(&p, 3, 20, SEQ_LK_SEND, 0);
         seq_lock_clear(&p, 3, 10);
         CHECK(seq_lock_get(&p, 3, 10, SEQ_LK_OSC2) == -1 && seq_lock_get(&p, 3, 20, SEQ_LK_SEND) == 0, "a step's cleared");

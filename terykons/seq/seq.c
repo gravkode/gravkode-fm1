@@ -124,6 +124,27 @@ int seq_lock_set(seq_pattern_t *p, uint32_t track, uint32_t step, uint32_t param
     return 0;
 }
 
+int seq_lock_set_sound(seq_pattern_t *p, uint32_t track, uint32_t step, uint32_t engine, int32_t id)
+{
+    if (id < 0)
+        return seq_lock_set(p, track, step, SEQ_LK_SOUND, -1);
+    if (id > 100 || engine > 255u || seq_lock_set(p, track, step, SEQ_LK_SOUND, id))
+        return -1;
+    p->lock[lock_at(p, SEQ_LOCK_KEY(track, step, SEQ_LK_SOUND))].rsv = (uint8_t)engine;
+    return 0;
+}
+
+int seq_lock_sound(const seq_pattern_t *p, uint32_t track, uint32_t step, uint32_t *engine)
+{
+    const uint16_t key = SEQ_LOCK_KEY(track, step, SEQ_LK_SOUND);
+    const uint32_t i = lock_at(p, key);
+    if (i >= p->nlocks || p->lock[i].key != key)
+        return -1;
+    if (engine)
+        *engine = p->lock[i].rsv;
+    return p->lock[i].value;
+}
+
 void seq_lock_clear(seq_pattern_t *p, uint32_t track, int32_t step)
 {
     const uint16_t lo = step < 0 ? SEQ_LOCK_KEY(track, 0, 0) : SEQ_LOCK_KEY(track, step, 0);

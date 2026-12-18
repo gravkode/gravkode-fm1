@@ -103,7 +103,7 @@ From the top:
 | Keys | Play, with velocity (or a fixed one: GLO). 27 keys, F3 to G5 at OCT +0. On the TEMPO page (0.38): tap the tempo |
 | OCT- / OCT+ | The octave, -2 to +2. Keys held keep their notes until they are let go. In step mode: the pages |
 | ALGO (knob) | The selected track's engine: all 24 in Plaits' order, round from the last to the first; a drum track's: its drum, one of six (section 6). Each turn shows the engine's splash for a moment. An engine left with its extra controls turned or a preset on comes back as it was left (0.49, section 6) |
-| PRESET (knob) | The presets' browser (0.27, section 9): every sound the track can play, engine after engine; each chosen plays at once, the engine changing with it. OCT+ its engine's alone, OCT- back as it was; it closes 3 s after the last turn. A sound changed after its preset reads its name with a * |
+| PRESET (knob) | The presets' browser (0.27, section 9): every sound the track can play, engine after engine; each chosen plays at once, the engine changing with it. OCT+ its engine's alone, OCT- back as it was; it closes 3 s after the last turn. A sound changed after its preset reads its name with a *. With a step held (LOCK mode, or step mode), that step's own sound (0.51, section 5) |
 | SELECT (knob) | The track: S1 to S4, then D1 to D4, on every page (the keys, MIDI in, PRESET, OSC, VOICES and the steps are for it); while step recording, the step |
 | K1, K2, K3 | The page's three parameters (the GLO page: its settings) |
 | K4 | The pattern: the next one (section 5) |
@@ -623,15 +623,33 @@ that plays or locks; a step that plays without locks brings the track's own knob
   (0.37); a drum track's DRUM page (TUNE and its two knobs) and SHAPE; the mixer's VOL and SEND (SEND locked on a step
   throws it into the effect). Elsewhere (LFO DEST, the effect, the arp, the sound's other pages) LOCK NOT ON THIS PAGE:
   those are not locked.
+- **A step's own sound (0.51):** hold a step (or several) and turn PRESET: the presets' browser opens for the step,
+  STEP 3 SOUND at its top (STEP 3 +2 with three held), on the step's sound, OWN SOUND first and then every sound the
+  track can play, engine after engine; each chosen is the step's at once, heard while it is held. The step then plays
+  that sound, another engine's too, until the track's next step that plays or locks, as a lock does; its other
+  locks over it. OWN SOUND takes it off, OCT- puts the steps' sounds back as they were when the browser opened;
+  letting the steps go closes it. The track's own sound, its knobs, its preset and SAVE are untouched; VOL, SEND,
+  PAN and the arp stay the track's. Up to 8 different sounds in a pattern (a ninth: 8 SOUNDS A PATTERN), each a
+  lock of its step; a sound saved again in its user slot plays as saved. In step mode a step held and PRESET turned
+  does the same.
+- **The step's sound's knobs (0.51):** while a step with a sound of its own is held, the sound pages show that
+  sound: its engine in the header (lit) and under the tabs, its pages as the tabs, its knobs' names and values, its
+  icon, STEP and its name in the bottom band instead of PRESET. A knob that can lock locks from the sound's value;
+  the others only show it (LOCK NOT ON THIS PAGE). EDIT still goes through the track's own pages: OSC and OUTPUT are
+  the sound's OSC and OUTPUT, the engine's own pages by their place (one it lacks: --).
 - **A lock without a note:** hold a step that is off and lock it: it changes the sound as the song passes it, without
   a note (a pad's long chord moving under it).
 - **Recording the knobs:** in LOCK mode, recording live (REC while playing; REC shows HOME: open the knob's page), a
   knob turned locks the step playing, heard at once: a move over several steps locks each of them.
-- **Clearing:** hold EDIT and press a step's white key: its locks go (LOCK mode stays as it was). A step taken off in
-  step mode loses its locks too; clearing a track (SEQ held, REC) clears its locks.
+- **Clearing:** hold EDIT and press a step's white key: its locks go, its sound with them (LOCK mode stays as it
+  was). A step taken off in step mode loses its locks too; clearing a track (SEQ held, REC) clears its locks.
 
-In step mode a step with locks has a white mark at its foot. A pattern holds up to 512 locks, saved with it; patterns
-saved before 0.35 load as they were, with none.
+![A step's own sound: LOCK mode on the OSC page, CHORDS' step 3 held and PRESET turned; the browser for it, STEP 3 SOUND, ALL ENGINES; SPEECH's SHYROKYNE, INIT, YALTA framed, HORLIVKA, SLOVIANSK; STEP YALTA in the bottom band](img/screen-step-sound.png "A step's sound")
+![The step held again: the page shows its sound, SPEECH (in the header lit, under the tabs, its icon), its tabs OSC, SHAPE, DETAIL, OUTPUT; SPECIES 35 and BANK 97 locked over it (marked), PHONEME its own 20; STEP YALTA, STEP 3 LOCKS 3 YALTA in the bottom band](img/screen-step-knobs.png "Its knobs")
+
+In step mode a step with locks has a white mark at its foot. A pattern holds up to 512 locks, saved with it (a step's
+sound is one); patterns saved before 0.35 load as they were, with none. A pattern with a step's sound loaded by a
+Terykons before 0.51 loads without any of its locks.
 
 ### Playing (PLAY)
 
@@ -901,6 +919,8 @@ characters) and its kind: SYNTH, BASS, LEAD, PAD, PLUCK, KEYS, DRUM, FX, or USER
   sound chosen. ALGO (an engine by hand) closes it too.
 - **A sound changed after its preset** (a knob turned) keeps the preset's name with a * (until 0.27 it read
   CUSTOM). Loading a preset again, or saving the sound, clears it.
+- **A step held** (LOCK mode, or step mode) and PRESET turned: the browser is for that step's own sound, not the
+  track's (0.51, section 5, Parameter locks).
 
 
 **Sound presets (0.21).** ALGO chooses the engine; PRESET scrolls through its four factory starting points and

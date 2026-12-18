@@ -1,0 +1,214 @@
+# (0.51) A step's sound (a sound lock): a step held (LOCK mode, or step mode) and PRESET turned: the presets' browser
+# for the step (STEP 3 SOUND), OWN SOUND first, then every sound the track can play; the step plays that sound from it
+# until the track's next step, its knobs' locks over it; heard while it is held; OCT- puts it back, OWN SOUND or EDIT +
+# its key takes it off; saved with the pattern. The track's own sound is never touched.
+#   tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/soundlock.txt terykons/build/host
+wait 600
+listen
+expect engine 0
+expect preset 0
+# S1's steps 1 and 3 on (step mode)
+tap SEQ
+wait 30
+key 0 down 100 0
+wait 30
+key 0 up
+key 4 down 100 0
+wait 30
+key 4 up
+wait 30
+tap SEQ
+wait 30
+tap SEQ
+wait 30
+# LOCK mode, step 3 held, PRESET: the browser for the step, from the track's own sound (INIT) on
+press EDIT
+wait 450
+release EDIT
+wait 30
+expect lock_mode 1
+key 4 down 100 0
+wait 30
+said STEP 3
+expect snd -1
+turn PRESET 1
+wait 30
+expect pb_step 1
+said STEP 3 OLHYNKA
+expect sound_lock.3 1
+expect sound_lock_engine.3 0
+expect snd_ready 1
+# on into the next engine's: FM 2-OP's SVIATOHIRSK, heard while held (its engine in the header)
+turn PRESET 4
+wait 30
+said STEP 3 SVIATOHIRSK
+expect sound_lock.3 1
+expect sound_lock_engine.3 1
+expect snd 1
+expect snd_ready 1
+shot soundlock-browser.png
+# the track's own sound untouched
+expect engine 0
+expect preset 0
+key 4 up
+wait 30
+expect pb_step 0
+expect snd -1
+# playing: step 3 in FM 2-OP's sound, step 1 in the track's own
+tap PLAY
+wait 300
+expect snd 1
+wait 1800
+expect snd -1
+wait 250
+expect snd 1
+tap PLAY
+wait 60
+expect snd -1
+# OCT-: the step's sound as it was
+key 4 down 100 0
+wait 30
+said STEP 3 LOCKS 1 SVIATOHIRSK
+turn PRESET 1
+wait 30
+said STEP 3 SHAKHTARSK
+expect sound_lock.3 2
+tap OCT-
+wait 30
+said STEP SOUND CANCEL
+expect pb_step 0
+expect sound_lock.3 1
+expect sound_lock_engine.3 1
+# OWN SOUND (the list's first): none, the track's own heard
+turn PRESET -10
+wait 30
+said STEP 3 OWN SOUND
+expect sound_lock.3 -1
+expect snd -1
+shot soundlock-own.png
+turn PRESET 10
+wait 30
+said STEP 3 SVIATOHIRSK
+expect sound_lock.3 1
+key 4 up
+wait 30
+# saved with the pattern
+tap SAVE
+wait 600
+reboot
+wait 600
+expect sound_lock.3 1
+expect sound_lock_engine.3 1
+expect engine 0
+# the step's sound's knobs (LOCK mode, step 3 held on EDIT's pages): its engine's as it has them (FM 2-OP's INDEX ...),
+# its pages the tabs; turned, a lock from its value (only a lock: not its sound); let go, the track's own
+tap EDIT
+wait 60
+expect engine_shown 0
+expect tabs 3
+expect shown.0 65
+press EDIT
+wait 450
+release EDIT
+wait 30
+expect lock_mode 1
+key 4 down 100 0
+wait 60
+expect engine_shown 1
+expect tabs 4
+expect tab 0
+expect shown.0 25
+expect shown.1 10
+expect shown.2 35
+turn K1 3
+wait 30
+said LOCK INDEX 28
+expect shown.0 25
+wait 3000
+shot soundlock-knobs.png
+key 4 up
+wait 30
+expect engine_shown 0
+expect tabs 3
+expect shown.0 65
+# EDIT on through the track's own pages (its SHAPE, its OUTPUT), the step's sound's shown by their place
+tap EDIT
+wait 30
+key 4 down 100 0
+wait 60
+expect tab 1
+expect tabs 4
+key 4 up
+wait 30
+tap EDIT
+wait 30
+key 4 down 100 0
+wait 60
+expect tab 3
+expect shown.1 100
+key 4 up
+wait 30
+expect tab 2
+expect sound_page 2
+press EDIT
+wait 450
+release EDIT
+wait 30
+expect lock_mode 0
+# another pattern (empty): no sound named, none ready; pattern 1 queued while 2 plays: its sounds ready before it
+# comes in, its step 3 in its sound from the first time round
+press HOME
+wait 30
+key 2 down 100 0
+wait 30
+key 2 up
+release HOME
+wait 300
+expect pattern 1
+expect snd_ready 0
+tap PLAY
+wait 200
+press HOME
+wait 30
+key 0 down 100 0
+wait 30
+key 0 up
+release HOME
+wait 100
+expect pattern 1
+expect snd_ready 1
+wait 1600
+expect pattern 0
+expect snd -1
+wait 300
+expect snd 1
+tap PLAY
+wait 60
+# step mode: a step held and PRESET its sound too
+tap SEQ
+wait 30
+key 0 down 100 0
+wait 30
+turn PRESET 1
+wait 30
+expect pb_step 1
+expect sound_lock.1 1
+expect sound_lock_engine.1 0
+key 0 up
+wait 30
+expect pb_step 0
+tap SEQ
+wait 30
+tap SEQ
+wait 30
+# EDIT held and the key: the step's locks, its sound with them, gone
+press EDIT
+key 4 down 100 0
+wait 30
+key 4 up
+release EDIT
+wait 30
+said LOCKS CLEARED
+expect sound_lock.3 -1
+expect lock_mode 0

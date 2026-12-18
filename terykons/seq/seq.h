@@ -49,12 +49,15 @@ enum { SEQ_LK_OSC0, SEQ_LK_OSC1, SEQ_LK_OSC2,   /* OSC's (a drum's DRUM page: TO
        SEQ_LK_VOL, SEQ_LK_SEND,                  /* the mixer's */
        SEQ_LK_ATTACK, SEQ_LK_DECAY, SEQ_LK_RELEASE,   /* (0.37) a synth track's ENV */
        SEQ_LK_LFO_RATE, SEQ_LK_LFO_DEPTH,        /* and its LFO */
+       SEQ_LK_SOUND,                             /* (0.51) the step's sound, a preset's: its value the preset's id
+                                                  * (0..67), rsv its engine; the track's own sound until its next
+                                                  * step that plays or locks, as every lock */
        SEQ_LK_PARAMS };
 #define SEQ_LOCK_KEY(track, step, param) ((uint16_t)((uint32_t)(track) << 10 | (uint32_t)(step) << 4 | (uint32_t)(param)))
 typedef struct {
     uint16_t key;                        /* SEQ_LOCK_KEY */
     uint8_t value;                       /* 0..100 */
-    uint8_t rsv;
+    uint8_t rsv;                         /* (0.51) SEQ_LK_SOUND's: the sound's engine; else 0 */
 } seq_lock_t;
 
 typedef struct {
@@ -222,6 +225,10 @@ int seq_lock_get(const seq_pattern_t *p, uint32_t track, uint32_t step, uint32_t
 int seq_lock_set(seq_pattern_t *p, uint32_t track, uint32_t step, uint32_t param, int32_t value);
 void seq_lock_clear(seq_pattern_t *p, uint32_t track, int32_t step);
 uint32_t seq_lock_mask(const seq_pattern_t *p, uint32_t track, uint32_t step, uint8_t *val);
+/* (0.51) a step's sound (SEQ_LK_SOUND): set (id < 0: removed; -1 the pool full or out of range), and read (its id,
+ * -1 none; *engine its engine) */
+int seq_lock_set_sound(seq_pattern_t *p, uint32_t track, uint32_t step, uint32_t engine, int32_t id);
+int seq_lock_sound(const seq_pattern_t *p, uint32_t track, uint32_t step, uint32_t *engine);
 /* 0.15's record, read into S1 of a pattern (the others empty); 0 if it is no such record */
 int seq_from_v1(const seq_pattern_v1_t *v1, seq_pattern_t *p);
 /* a pattern's two records, where they lie in it: OBJ_SEQ's (a seq_record_t) and OBJ_DRUMS' (a seq_drum_record_t) */

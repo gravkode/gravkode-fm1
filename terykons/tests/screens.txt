@@ -469,6 +469,16 @@ wait 30
 key 4 down 100 0
 wait 600
 shot screen-lock.png
+# (0.51) a step's own sound: step 3 still held, PRESET turned: the browser for it (STEP 3 SOUND, OWN SOUND first), on
+# to another engine's sound; let go and held again, the page shows that sound's knobs and tabs, its locks over them
+turn PRESET 5
+wait 300
+shot screen-step-sound.png
+key 4 up
+wait 30
+key 4 down 100 0
+wait 600
+shot screen-step-knobs.png
 key 4 up
 wait 30
 press EDIT
