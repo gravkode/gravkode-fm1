@@ -92,9 +92,14 @@ static int32_t param_value(uint32_t page, uint32_t index)
         return index == 0 ? c->tune : index == 1 ? c->level : c->aux;
     }
     if (page == PAGE_CLICK) {                /* (0.60) a drum's CLICK, COLOR: its controls' AUX and TUNE, which a
-                                              * drum had no use for (0 and 50: no click, its colour mid-way) */
+                                              * drum had no use for (0 and 50: no click, its colour mid-way); (0.61) a
+                                              * snare's BODY, HI HAT's CLEAN: its third OSC byte (0: none) */
         const grav_controls_t *c = controls_shown();
-        return !SYNTH_IS_DRUM(track_sel) || index >= 2u ? -1 : index ? c->tune : c->aux;
+        if (!SYNTH_IS_DRUM(track_sel) || index > 2u || (index == 2u && !drum_k3(engine_shown())))
+            return -1;
+        if (index == 2u)
+            return sound_shown() ? sound_shown()->osc[2] : osc_params[track_sel][2];
+        return index ? c->tune : c->aux;
     }
     if (!IS_SOUND_PAGE(page) && page != PAGE_MOD && !IS_ENV_PAGE(page) && !IS_FX_PAGE(page)) return -1;
     if (page == PAGE_FLT_MOD && index >= 2u) return -1;   /* (0.52: its K3 none) */
@@ -139,6 +144,8 @@ static const char *param_name(uint32_t page, uint32_t index)
                                             {"NOISE", "DRIVE", "LEVEL"}};
     if (page == PAGE_OSC && SYNTH_IS_DRUM(track_sel))
         return DRUM[index % 3u];
+    if (page == PAGE_CLICK && index == 2u && SYNTH_IS_DRUM(track_sel) && drum_k3(engine_shown()))
+        return drum_k3(engine_shown());      /* (0.61) BODY, CLEAN */
     if (page == PAGE_SHAPE) {
         const int kind = grav_drum_kind(engine_shown());
         return SHAPE[kind > 0 ? kind : 0][index % 3u];
@@ -405,10 +412,14 @@ static void sound_param_turn(uint32_t index, int32_t e)
         if (old == GRAV_AUTO) old = i.kind == GC_BOOL ? (e > 0 ? 0 : 1) : i.kind == GC_STEP ? (e > 0 ? -1 : i.max + 1) : 50;
         int32_t value = clamp(old + e, i.kind < GC_FM ? -1 : 0, i.max);
         grav_control_write(&c, &i, value < 0 ? GRAV_AUTO : (uint32_t)value);
-    } else if (active_page == PAGE_CLICK) {   /* (0.60) a drum's CLICK, COLOR */
-        if (!SYNTH_IS_DRUM(track_sel) || index >= 2u) return;
-        uint8_t *v = index ? &c.tune : &c.aux;
-        *v = (uint8_t)clamp_percent(*v + e);
+    } else if (active_page == PAGE_CLICK) {   /* (0.60) a drum's CLICK, COLOR; 0.61 a snare's BODY, HI HAT's CLEAN */
+        if (param_value(PAGE_CLICK, index) < 0) return;
+        if (index == 2u)
+            osc_params[track_sel][2] = clamp_percent(osc_params[track_sel][2] + e);
+        else {
+            uint8_t *v = index ? &c.tune : &c.aux;
+            *v = (uint8_t)clamp_percent(*v + e);
+        }
     } else if (SYNTH_IS_DRUM(track_sel)) {
         if (index == 0) c.level = (uint8_t)clamp_percent(c.level + e);
         else if (index == 1) c.accent = (uint8_t)clamp_percent(c.accent + e);

@@ -1,0 +1,134 @@
+# (0.61) a snare's BODY, its CLICK page's K3: the drum (the shell) that SNAPPY takes away given back, all of it at
+# 100; 0, none: the snare as it was (the demos sample for sample). A snare's only (SNARE, SYN SNARE): a kick's K3
+# none, a HI HAT's its CLEAN (tests/clean.txt). Part of its sound (a user preset; a preset chosen, its own), saved
+# with the settings, locked on a step; the drums' third OSC byte as 0.60 and before saved it (Plaits' HARMONICS,
+# unread) none. (Heard: the drum's energy below some 300 Hz many times more at 100, and a kick unmoved, in
+# tests/dual_core_test.cpp.)
+# tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/body.txt terykons/build/host
+wait 600
+listen
+turn SELECT 5
+wait 1600
+expect track 5
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+expect page 25
+expect param2 0
+# ZALIZNE (SNAPPY 90): its drum all but gone
+turn PRESET 3
+wait 3200
+expect engine 14
+expect preset 2
+said ZALIZNE
+expect param2 0
+# BODY 100: the drum back
+turn K3 100
+wait 30
+said BODY 100
+expect param2 100
+expect osc2 100
+expect preset_edited 1
+# D1 (a kick): no BODY, K3 nothing; D3 (a HI HAT): its CLEAN there instead; D2 again: its 100
+turn SELECT -1
+wait 1600
+expect page 25
+expect param2 -1
+turn K3 30
+wait 30
+unsaid BODY
+expect osc2 0
+turn SELECT 2
+wait 1600
+expect track 6
+expect page 25
+expect param2 100
+turn SELECT -1
+wait 1600
+expect track 5
+expect param2 100
+# SYN SNARE's YAMPIL: its own BODY, none; a BODY too
+turn PRESET 3
+wait 3200
+expect engine 25
+expect preset 1
+said YAMPIL
+expect param2 0
+turn K3 45
+wait 30
+said BODY 45
+expect param2 45
+# ZALIZNE with BODY 60 saved to user slot 1, changed, the slot chosen again: 60 back
+turn PRESET -3
+wait 3200
+expect engine 14
+expect preset 2
+expect param2 0
+turn K3 60
+wait 30
+expect param2 60
+tap HOME
+wait 30
+press SAVE
+wait 400
+key 0 down 100 0
+wait 30
+key 0 up
+release SAVE
+wait 400
+tap EDIT
+wait 30
+expect page 25
+turn K3 -40
+wait 30
+expect param2 20
+turn PRESET -1
+wait 30
+turn PRESET 1
+wait 30
+expect param2 60
+wait 3100
+# locked on step 1 in step mode: BODY 90; its own as it was
+tap SEQ
+wait 30
+tap EDIT
+wait 30
+expect page 25
+expect step_mode 1
+key 0 down 100 0
+wait 30
+turn K3 30
+wait 30
+said LOCK BODY 90
+key 0 up
+wait 30
+expect lk1_2 90
+expect param2 60
+tap HOME
+wait 30
+expect step_mode 0
+# saved with the settings: D2's BODY 60 back after a restart
+tap SAVE
+wait 300
+reboot
+wait 600
+turn SELECT 5
+wait 1600
+expect track 5
+expect osc2 60
+# the settings as 0.60 saved them: the third OSC byte Plaits' HARMONICS (40, 50 as the kit came): BODY none
+save060
+reboot
+wait 600
+turn SELECT 4
+wait 1600
+expect track 4
+expect osc2 0
+turn SELECT 1
+wait 1600
+expect track 5
+expect osc2 0

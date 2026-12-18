@@ -73,7 +73,7 @@ typedef struct {
     uint8_t pattern;                     /* 0..BANK_PATTERNS - 1 */
     uint8_t metro;                       /* 0.24: GLO's METRONOME, METRO_*: REC (0, as saved before), OFF, COUNT */
     /* 0.19: the drums' knobs beyond TONE and DECAY (drum_osc's TIMBRE and MORPH): TUNE (50: as the note), and SHAPE's
-     * three (dsp/grav_drums.h); drum_osc's HARMONICS unread since */
+     * three (dsp/grav_drums.h); drum_osc's HARMONICS unread since (0.61: a snare's BODY there, HI HAT's CLEAN: drum_body) */
     uint8_t drum_tune[SYNTH_D_TRACKS];
     uint8_t drum_shape[SYNTH_D_TRACKS][3];
     grav_controls_t controls[SYNTH_TRACKS];
@@ -83,7 +83,10 @@ typedef struct {
     uint8_t trk_curve[SYNTH_S_TRACKS];   /* (0.58, reserved before: 0) each synth track's envelope's CURVE: 0 LIN, 1 EXP */
     uint8_t trk_range;                   /* (0.59, reserved before: 0) the synth tracks' envelopes' RANGE, a bit each:
                                           * 0 LONG, as before; 1 SHORT */
-    uint8_t mix_reserved[2];
+    uint8_t drum_body;                   /* (0.61, reserved before: 0) 1: drum_osc's third byte each drum's BODY or
+                                          * CLEAN (0 none); 0, saved before: Plaits' HARMONICS there, unread since
+                                          * 0.19, cleared as it loads */
+    uint8_t mix_reserved;
     /* 0.27: the mixer's fader on each track (VOL, 0..100; its sound's own LEVEL, OUTPUT's, goes with its preset) */
     uint8_t vol[SYNTH_TRACKS];
     /* 0.37: each synth track's LFO and envelope (mod[] and env[] above keep S1's, for the record's older readers) */
@@ -142,7 +145,10 @@ static const uint8_t TRACK_ENGINE[SYNTH_S_TRACKS] = {GRAV_ENGINE_WAVESHAPING, GR
  * (the one a new step plays) */
 static const uint8_t DRUM_ENGINE[SYNTH_D_TRACKS] = {GRAV_ENGINE_BASS_DRUM, GRAV_ENGINE_SNARE_DRUM, GRAV_ENGINE_HI_HAT,
                                                     GRAV_ENGINE_HI_HAT};
-static const uint8_t DRUM_OSC[SYNTH_D_TRACKS][3] = {{40, 55, 40}, {50, 50, 50}, {70, 25, 50}, {70, 70, 50}};
+/* the kit: TONE, DECAY, and Plaits' HARMONICS its SHAPE comes from (settings.c drum_knobs_from); 0.61 its hats
+ * brighter (TONE 85, 70 before: a clang at 2.7 kHz) and CLEAN (DRUM_K3: the drums' third OSC byte, BODY or CLEAN) */
+static const uint8_t DRUM_OSC[SYNTH_D_TRACKS][3] = {{40, 55, 40}, {50, 50, 50}, {85, 25, 50}, {85, 70, 50}};
+static const uint8_t DRUM_K3[SYNTH_D_TRACKS] = {0, 0, 100, 100};
 static const uint8_t DRUM_NOTE[SYNTH_D_TRACKS] = {36, 55, 60, 60};
 #define VOICES_DEFAULT SYNTH_POLY_VOICES
 #define FIXED_VELOCITY 100u              /* the keys' velocity with VELOCITY off */
@@ -222,7 +228,7 @@ enum {
     PAGE_DEMOS,                          /* (0.57) GLO again, after SCREEN: the demos into the empty patterns; again
                                           * DEBUG */
     PAGE_ENV_2,                          /* (0.58) ENV again: the selected synth track's SUSTAIN, CURVE */
-    PAGE_CLICK,                          /* (0.60) a drum track's: EDIT after SHAPE: CLICK, COLOR */
+    PAGE_CLICK,                          /* (0.60) a drum track's: EDIT after SHAPE: CLICK, COLOR; 0.61 BODY, CLEAN */
     PAGE_N
 };
 #define IS_FX_PAGE(p) ((p) >= PAGE_FX_HALL && (p) <= PAGE_FX_ECHO)
@@ -244,6 +250,12 @@ static const char *const PAGE_NAME[PAGE_N] = {"OSC", "MOD", "ENV", "GLO", "HALL"
                                               "ARP 2", "TEMPO", "MIDI", "USB", "PAN", "FILTER",
                                               "FLT MOD", "FILTER", "DEMOS", "ENV 2", "CLICK"};
 static const char *page_name(uint32_t page);
+static uint32_t engine_shown(void);          /* (sound.c) */
+static const char *drum_k3(uint32_t engine)   /* (0.61) a drum's CLICK page's K3, its third OSC byte: a snare's BODY,
+                                               * HI HAT's CLEAN; 0, none (a kick's, RING HAT's) */
+{
+    return grav_drum_kind(engine) == 1 ? "BODY" : engine == GRAV_ENGINE_HI_HAT ? "CLEAN" : 0;
+}
 
 /* the controls by their names in plat.h, in its order */
 static const char *const BTN_NAME[NB] = {"FX", "SEL", "ENV", "LFO", "EDIT", "GLO", "HOME", "SAVE", "ARP", "SEQ",

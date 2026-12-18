@@ -76,7 +76,9 @@ class SyntheticSnareDrum {
       float decay,
       float snappy,
       float* out,
-      size_t size) {
+      size_t size,
+      float body = 0.0f) {
+    // Terykons (0.61): body, 0..1, the drum that SNAPPY takes away given back, all of it at 1; 0, as Plaits
     const float decay_xt = decay * (1.0f + decay * (decay - 1.0f));
     fm_amount *= fm_amount;
     const float drum_decay = 1.0f - 1.0f / (0.015f * kSampleRate) * \
@@ -89,7 +91,7 @@ class SyntheticSnareDrum {
     snappy = snappy * 1.1f - 0.05f;
     CONSTRAIN(snappy, 0.0f, 1.0f);
     
-    const float drum_level = stmlib::Sqrt(1.0f - snappy);
+    const float drum_level = stmlib::Sqrt(body > 0.0f ? 1.0f - snappy + body * snappy : 1.0f - snappy);
     const float snare_level = stmlib::Sqrt(snappy);
     
     const float snare_f_min = std::min(10.0f * f0, 0.5f);

@@ -1,0 +1,105 @@
+# (0.61) HI HAT's CLEAN, its CLICK page's K3: the 808's swing VCA (Plaits' first hat's) turned linear, its fizz gone
+# at 100, as loud; 0, none: the hat as it was (the demos sample for sample). HI HAT's only: RING HAT's K3 none (its VCA
+# linear already). The kit's hats (D3 closed, D4 open) TONE 85 (70 before: a clang at 2.7 kHz) and CLEAN 100; a
+# preset chosen, its own (the factory's: 0, as they were). Locked on a step; saved with the settings; as 0.60 and
+# before saved them (Plaits' HARMONICS in the byte, unread), none. (Heard: the energy above some 8 kHz a third of
+# what it was, as loud, in tests/dual_core_test.cpp.)
+# tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/clean.txt terykons/build/host
+wait 600
+listen
+turn SELECT 6
+wait 1600
+expect track 6
+expect engine 15
+expect osc0 85
+expect osc1 25
+expect osc2 100
+soundpage 2
+wait 30
+expect page 25
+expect param2 100
+turn K3 -60
+wait 30
+said CLEAN 40
+expect param2 40
+expect osc2 40
+# D4 (the open hat) the same: TONE 85, CLEAN 100
+turn SELECT 1
+wait 1600
+expect track 7
+expect engine 15
+expect osc0 85
+expect osc1 70
+expect page 25
+expect param2 100
+# a factory preset (ZARICHNE): its own, 0, as it was; RING HAT: none, K3 nothing
+turn PRESET 2
+wait 3200
+expect engine 15
+expect preset 1
+said ZARICHNE
+expect param2 0
+turn PRESET 4
+wait 3200
+expect engine 26
+expect preset 1
+said ZHELANNE
+expect param2 -1
+turn K3 30
+wait 30
+unsaid CLEAN
+expect osc2 0
+# ZARICHNE again, CLEAN 80, locked on step 1 in step mode: 55; its own as it was
+turn PRESET -4
+wait 3200
+expect engine 15
+expect preset 1
+turn K3 80
+wait 30
+expect param2 80
+wait 3100
+tap SEQ
+wait 30
+soundpage 2
+wait 30
+expect page 25
+expect step_mode 1
+key 0 down 100 0
+wait 30
+turn K3 -25
+wait 30
+said LOCK CLEAN 55
+key 0 up
+wait 30
+expect lk1_2 55
+expect param2 80
+tap HOME
+wait 30
+expect step_mode 0
+# saved with the settings: D3's 40, D4's 80 back after a restart
+tap SAVE
+wait 300
+reboot
+wait 600
+turn SELECT 6
+wait 1600
+expect track 6
+expect osc2 40
+turn SELECT 1
+wait 1600
+expect track 7
+expect osc2 80
+# the settings as 0.60 saved them (the byte Plaits' HARMONICS): CLEAN none, their TONE as saved
+save060
+reboot
+wait 600
+turn SELECT 6
+wait 1600
+expect track 6
+expect osc0 85
+expect osc2 0
+turn SELECT 1
+wait 1600
+expect track 7
+expect osc2 0

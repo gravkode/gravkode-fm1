@@ -192,7 +192,10 @@ class HiHat {
       float* temp_1,
       float* temp_2,
       float* out,
-      size_t size) {
+      size_t size,
+      float clean = 0.0f) {
+    // Terykons (0.61): clean, 0..1, the VCA linear in place of VCA (the 808's swing VCA's fizz, gone at 1); 0, as
+    // Plaits
     const float envelope_decay = 1.0f - 0.003f * stmlib::SemitonesToRatio(
         -decay * 84.0f);
     const float cut_decay = 1.0f - 0.0025f * stmlib::SemitonesToRatio(
@@ -240,7 +243,13 @@ class HiHat {
       envelope_ *= envelope_ > 0.5f || !two_stage_envelope
           ? envelope_decay
           : cut_decay;
-      out[i] = vca(out[i], sustain ? sustain_gain.Next() : envelope_);
+      if (clean > 0.0f) {
+        const float gain = sustain ? sustain_gain.Next() : envelope_;
+        const float dirty = vca(out[i], gain);
+        out[i] = dirty + (out[i] * gain * kCleanGain - dirty) * clean;
+      } else {
+        out[i] = vca(out[i], sustain ? sustain_gain.Next() : envelope_);
+      }
     }
     
     hpf_.set_f_q<stmlib::FREQUENCY_ACCURATE>(cutoff, 0.5f);
@@ -252,6 +261,8 @@ class HiHat {
   float noise_clock_;
   float noise_sample_;
   float sustain_gain_;
+
+  static constexpr float kCleanGain = 1.2f;   // (Terykons: as loud clean as not, 1.6 dB up)
 
   MetallicNoiseSource metallic_noise_;
   stmlib::Svf noise_coloration_svf_;

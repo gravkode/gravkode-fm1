@@ -73,7 +73,9 @@ class AnalogSnareDrum {
       float decay,
       float snappy,
       float* out,
-      size_t size) {
+      size_t size,
+      float body = 0.0f) {
+    // Terykons (0.61): body, 0..1, the drum (shell) that SNAPPY takes away given back, all of it at 1; 0, as Plaits
     const float decay_xt = decay * (1.0f + decay * (decay - 1.0f));
     const int kTriggerPulseDuration = 1.0e-3f * kSampleRate;
     const float kPulseDecayTime = 0.1e-3f * kSampleRate;
@@ -84,6 +86,7 @@ class AnalogSnareDrum {
     
     snappy = snappy * 1.1f - 0.05f;
     CONSTRAIN(snappy, 0.0f, 1.0f);
+    const float shell_level = body > 0.0f ? 1.0f - snappy + body * snappy : 1.0f - snappy;
     
     if (trigger) {
       pulse_remaining_samples_ = kTriggerPulseDuration;
@@ -175,7 +178,7 @@ class AnalogSnareDrum {
       noise = noise_filter_.Process<stmlib::FILTER_MODE_BAND_PASS>(noise);
       
       // IC13
-      *out++ = noise + shell * (1.0f - snappy);
+      *out++ = noise + shell * shell_level;
     }
   }
 

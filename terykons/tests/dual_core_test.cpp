@@ -7,6 +7,8 @@
 #include <cmath>
 #include <thread>
 #include <vector>
+#include "plaits/dsp/dsp.h"
+#include "stmlib/dsp/filter.h"
 #include "stmlib/utils/random.h"
 extern "C" {
 #include "dsp/grav_engine.h"
@@ -239,6 +241,82 @@ static bool six_op_controls() {
         }
     }
     std::puts("PASS: all three 6-op banks respond to ATTACK, DECAY, RELEASE and TIMBRE/MORPH/PITCH modulation");
+    return true;
+}
+
+// (0.61) A drum's third OSC byte (its voice's HARMONICS): a snare's BODY, at 1 the drum SNAPPY took given back, the
+// energy below some 300 Hz over the hit's first 300 ms many times what it is at 0 (SNAPPY 90: as ZALIZNE); HI HAT's
+// CLEAN, at 1 its VCA linear, the fizz the 808's swing VCA makes (the energy above some 8 kHz, of all of it) half
+// of it or less, as loud (its energy within 1 dB); a kick's and RING HAT's unmoved by it.
+struct drum_energy_t { double low, high, all; };
+static drum_energy_t drum_energy(unsigned engine, float k3, std::vector<float> *all) {
+    const bool hat = grav_drum_kind(engine) == 2;
+    grav_plaits_voice_engine(GRAV_BIG_VOICES, engine == GRAV_ENGINE_HI_HAT ? GRAV_ENGINE_BASS_DRUM : GRAV_ENGINE_HI_HAT);
+    grav_plaits_voice_engine(GRAV_BIG_VOICES, engine);
+    stmlib::Random::Seed(0x21);              // (anew from another, the same noise each time)
+    grav_plaits_params_t p;
+    std::memset(&p, 0, sizeof p);
+    p.note = hat ? 60.0f : 55.0f;
+    p.timbre = hat ? 0.85f : 0.65f;
+    p.morph = hat ? 0.25f : 0.45f;
+    p.harmonics = k3;
+    p.accent = 0.8f;
+    p.shape[0] = hat ? 0.5f : 0.9f;
+    p.shape[1] = hat ? 0.0f : 0.2f;
+    p.shape[2] = 1.0f;
+    float out[24], aux[24], low = 0.0f, high[24];
+    stmlib::Svf above[2];                    // (8 kHz, four poles: what is above it)
+    for (stmlib::Svf& f : above) {
+        f.Init();
+        f.set_f_q<stmlib::FREQUENCY_ACCURATE>(8000.0f / plaits::kSampleRate, 0.7f);
+    }
+    drum_energy_t e = {0.0, 0.0, 0.0};
+    for (unsigned b = 0; b < 600u; ++b) {
+        p.gate = b < 20u;
+        p.strike = b == 0;
+        grav_plaits_render(GRAV_BIG_VOICES, &p, out, aux, 24);
+        above[0].Process<stmlib::FILTER_MODE_HIGH_PASS>(out, high, 24);
+        above[1].Process<stmlib::FILTER_MODE_HIGH_PASS>(high, high, 24);
+        for (unsigned i = 0; i < 24; ++i) {
+            low += 0.04f * (out[i] - low);   // (one pole at some 300 Hz)
+            e.low += double(low) * low;
+            e.high += double(high[i]) * high[i];
+            e.all += double(out[i]) * out[i];
+            if (all) all->push_back(out[i]);
+        }
+    }
+    return e;
+}
+static bool drum_k3() {
+    for (unsigned engine : {GRAV_ENGINE_SNARE_DRUM, GRAV_ENGINE_SYN_SNARE}) {
+        const double none = drum_energy(engine, 0.0f, nullptr).low, half = drum_energy(engine, 0.5f, nullptr).low,
+                     whole = drum_energy(engine, 1.0f, nullptr).low;
+        std::printf("%s BODY 0/50/100: energy below 300 Hz %.4f %.4f %.4f\n", grav_engine_name(engine), none, half,
+                    whole);
+        if (!(half > 2.0 * none && whole > 1.2 * half)) {
+            std::fprintf(stderr, "%s: BODY gives no drum back\n", grav_engine_name(engine));
+            return false;
+        }
+    }
+    const drum_energy_t dirty = drum_energy(GRAV_ENGINE_HI_HAT, 0.0f, nullptr),
+                        clean = drum_energy(GRAV_ENGINE_HI_HAT, 1.0f, nullptr);
+    const double fizz0 = dirty.high / dirty.all, fizz1 = clean.high / clean.all, level = clean.all / dirty.all;
+    std::printf("HI-HAT CLEAN 0/100: above 8 kHz %.3f %.3f of it, as loud x %.3f\n", fizz0, fizz1, level);
+    if (!(fizz1 < 0.5 * fizz0 && level > 0.79 && level < 1.26)) {
+        std::fprintf(stderr, "HI-HAT: CLEAN takes no fizz away, or not as loud\n");
+        return false;
+    }
+    for (unsigned engine : {GRAV_ENGINE_BASS_DRUM, GRAV_ENGINE_SYN_KICK, GRAV_ENGINE_RING_HAT}) {
+        std::vector<float> a, b;
+        drum_energy(engine, 0.0f, &a);
+        drum_energy(engine, 1.0f, &b);
+        if (a != b) {
+            std::fprintf(stderr, "%s: HARMONICS (BODY, CLEAN) heard\n", grav_engine_name(engine));
+            return false;
+        }
+    }
+    std::puts("PASS: a snare's BODY gives its drum back (SNARE, SYN SNARE), HI HAT's CLEAN takes its fizz away; kicks "
+              "and RING HAT unmoved by them");
     return true;
 }
 
@@ -533,6 +611,7 @@ int main() {
     if (!preset_audio()) return 1;
     if (!start_clicks()) return 1;
     if (!shed_fade()) return 1;
+    if (!drum_k3()) return 1;
     // Retrigger a still-audible envelope, then shorten a release which is already in progress.
     envelope_t envelope;
     envelope_init(&envelope);

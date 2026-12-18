@@ -86,8 +86,7 @@ static void preset_capture(uint32_t t, preset_t *p)
     for (uint32_t i = 0; i < 3; i++) p->osc[i] = (uint8_t)osc_params[t][i];
     if (p->drum) {
         const uint32_t d = t - SYNTH_S_TRACKS;
-        p->tune = (uint8_t)drum_tune[d];
-        p->osc[2] = 0;
+        p->tune = (uint8_t)drum_tune[d];   /* (osc[2]: 0.61 BODY, CLEAN; 0 before, unused) */
         for (uint32_t i = 0; i < 3; i++) p->shape[i] = (uint8_t)drum_shape[d][i];
     } else {                                 /* its LFO and envelope */
         uint8_t env[PRESET_ENV_N];
@@ -266,6 +265,9 @@ static int lock_param(uint32_t page, uint32_t index)   /* a page's knob: its loc
         return (int)(SEQ_LK_SHAPE0 + index);
     if (page == PAGE_CLICK && SYNTH_IS_DRUM(track_sel) && index < 2u)   /* (0.60) CLICK, COLOR */
         return index ? SEQ_LK_COLOR : SEQ_LK_CLICK;
+    if (page == PAGE_CLICK && SYNTH_IS_DRUM(track_sel) && index == 2u && drum_k3(engine_shown()))
+        return SEQ_LK_OSC2;                  /* (0.61) a snare's BODY, HI HAT's CLEAN: its third OSC byte, a drum's
+                                              * lock unused before */
     if (page == PAGE_MIXER && index < 2u)
         return index ? SEQ_LK_SEND : SEQ_LK_VOL;
     if (page == PAGE_ENV && !SYNTH_IS_DRUM(track_sel))   /* a synth track's ATTACK, DECAY, RELEASE */

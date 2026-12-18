@@ -17,6 +17,15 @@ void app_host_reboot(void)
     memset(&chain, 0, sizeof chain);         /* (0.41: a chain is RAM's, gone at power-off) */
 }
 
+static settings_t legacy_harmonics(void)   /* the settings captured, the drums' third OSC byte as an older Terykons
+                                           * saved it (0.60 and before: Plaits' HARMONICS, the kit's) */
+{
+    settings_t s = set;
+    for (uint32_t d = 0; d < SYNTH_D_TRACKS; d++)
+        s.drum_osc[d][2] = DRUM_OSC[d][2];
+    return s;
+}
+
 int app_host_cmd(const char *cmd, const char *a, const char *b, const char *c, const char *d)
 {
     (void)a; (void)b; (void)c; (void)d;
@@ -76,9 +85,11 @@ int app_host_cmd(const char *cmd, const char *a, const char *b, const char *c, c
     }
     if (!strcmp(cmd, "save017")) {           /* the flash as 0.17 left it: the pattern in OBJ_SEQ and OBJ_DRUMS (with the
                                               * tempo), the settings without one, no bank */
+        settings_t s;
         settings_capture();
+        s = legacy_harmonics();
         seq.pat.bpm = seq.bpm;
-        plat_store_save(OBJ_SETTINGS, &set, SET_SIZE_017);
+        plat_store_save(OBJ_SETTINGS, &s, SET_SIZE_017);
         plat_store_save(OBJ_SEQ, seq_record_of(&seq.pat), sizeof(seq_record_t));
         plat_store_save(OBJ_DRUMS, seq_drum_record_of(&seq.pat), sizeof(seq_drum_record_t));
         for (uint32_t off = BANK_LO; off < BANK_HI; off += 0x1000u)
@@ -97,9 +108,20 @@ int app_host_cmd(const char *cmd, const char *a, const char *b, const char *c, c
     }
     if (!strcmp(cmd, "save012") || !strcmp(cmd, "save016") || !strcmp(cmd, "save018") || !strcmp(cmd, "save021")) {   /* the settings as 0.12,
                                                                                                 * 0.16, 0.18 saved them */
+        settings_t s;
         settings_capture();
-        plat_store_save(OBJ_SETTINGS, &set, !strcmp(cmd, "save012") ? SET_SIZE_012 :
+        s = legacy_harmonics();
+        plat_store_save(OBJ_SETTINGS, &s, !strcmp(cmd, "save012") ? SET_SIZE_012 :
                                             !strcmp(cmd, "save016") ? SET_SIZE_016 : !strcmp(cmd, "save018") ? SET_SIZE_018 : SET_SIZE_021);
+        return 1;
+    }
+    if (!strcmp(cmd, "save060")) {           /* the settings as 0.59..0.60 saved them: the drums' HARMONICS where
+                                              * BODY is now, drum_body 0 */
+        settings_t s;
+        settings_capture();
+        s = legacy_harmonics();
+        s.drum_body = 0;
+        plat_store_save(OBJ_SETTINGS, &s, sizeof s);
         return 1;
     }
     if (!strcmp(cmd, "save051")) {           /* the settings as 0.44..0.51 saved them: no filters */

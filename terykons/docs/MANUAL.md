@@ -375,6 +375,8 @@ OUTPUT:
 
 ![A kick's CLICK page: CLICK 75, COLOR 3.8K (Hz), K3 empty](img/screen-click.png "The CLICK page")
 
+![A snare's CLICK page: CLICK 0, COLOR 2.0K, BODY 60](img/screen-body.png "A snare's BODY")
+
 On a drum track EDIT opens three pages of the drum's own knobs instead of OSC, then OUTPUT (its tabs DRUM, SHAPE,
 CLICK, OUTPUT):
 
@@ -386,15 +388,25 @@ CLICK, OUTPUT):
   and **LEVEL**.
 - **CLICK:** a short burst of noise on every hit, over the drum's own sound, the same on each hit as a sample's (about
   3 ms). **CLICK** (K1) is its level, 0 to 100 %; at 0 (as it comes) there is none and the drum sounds as it always
-  did. **COLOR** (K2) is its pitch, shown in Hz: 400 (a knock) to 10.0K (a tick), 2.0K in the middle. K3 is empty.
-  The hit's velocity and ACCENT reach it too.
+  did. **COLOR** (K2) is its pitch, shown in Hz: 400 (a knock) to 10.0K (a tick), 2.0K in the middle. The hit's
+  velocity and ACCENT reach it too. K3 is a snare's BODY and HI HAT's CLEAN (below); a kick's and RING HAT's is empty.
   - **A deep kick's attack:** a kick's TONE filters its own attack away with its top, so at a low TONE the kick has
     almost no click. CLICK comes after that filter (and after DRIVE), so a deep, dark kick can still cut through: on a
     kick at TONE 20, CLICK 25 is a touch, 50 a clear click, 75 as clicky as a club record's, 100 more than most.
   - On a snare or a hi-hat it is a sharper attack, and SHAPE's DRIVE and LEVEL take it with the rest of the drum.
-  - CLICK and COLOR are part of the drum's sound: kept by SAVE, held by a user preset (a factory preset has none),
-    and locked on a step. Sounds and settings saved before 0.60 load with none; a Terykons before 0.60 plays a drum
-    saved with a click without it.
+- **BODY** (K3 on CLICK, a snare's: SNARE and SYN SNARE): the drum under the snares. SNAPPY doesn't add the snares'
+  noise to the drum, it trades one for the other, so a snare with SNAPPY high has almost no drum left (ZALIZNE, SNAPPY
+  90: its drum 23 dB under the crack). BODY gives back what SNAPPY took, half of it at 50 and all of it at 100, the
+  snares as loud as they were (ZALIZNE at BODY 100: 2.5 dB under). At 0, as it comes, the snare sounds as it did.
+- **CLEAN** (K3 on CLICK, HI HAT's): its VCA linear. HI HAT is the 808's, with a VCA that overdrives one half of the
+  wave and all but silences the other, which puts a fizz over the whole top. At CLEAN 100 the fizz is gone (above 8
+  kHz a third of what it was) and the hat as loud; at 0 it is the 808's. RING HAT's VCA is linear already.
+  - **A hi-hat's TONE** moves its band from 150 Hz to 10.8 kHz, so a hat lives in the top quarter (TONE 75 to 100); at
+    70 its band is at 2.7 kHz and it clangs. The kit's hats (D3, D4) come at TONE 85 and CLEAN 100.
+- CLICK, COLOR, BODY and CLEAN are part of the drum's sound: kept by SAVE, held by a user preset (a factory preset has
+  none of them), and locked on a step. Sounds and settings saved before 0.60 load with no click, and before 0.61 with
+  BODY and CLEAN at 0, sounding as they did; a Terykons before 0.60 plays a drum saved with a click without it, and one
+  before 0.61 without its BODY or CLEAN.
 
 ### MOD (LFO)
 
@@ -716,8 +728,8 @@ LENGTH (1 to 64): tracks of different lengths drift against each other and meet 
 note or a chord of up to four, its velocity and its length.
 
 A fresh FM-1's tracks are a lead (WAVESHAPE), a bass (VA VCF), chords (CHORDS) and a pluck (STRING), one voice each,
-and a kit: a kick (D1), a snare (D2), a closed hi-hat (D3) and an open one (D4). AMBIENT, the demo in pattern 6, is
-written for these; the other demos bring sounds of their own.
+and a kit: a kick (D1), a snare (D2), a closed hi-hat (D3) and an open one (D4), the hats bright and clean (TONE 85,
+CLEAN 100). AMBIENT, the demo in pattern 6, is written for these; the other demos bring sounds of their own.
 
 ### HOME: the terricons and the mine
 
@@ -898,9 +910,9 @@ that plays or locks; a step that plays without locks brings the track's own knob
   VELOCITY and DURATION.
 - **What can lock:** OSC's three knobs; a synth track's ENV (ATTACK, DECAY, RELEASE), ENV 2 (SUSTAIN, CURVE, RANGE) and
   MOD's LFO RATE and LFO DEPTH; its FILTER, CUTOFF, RESONANCE and TYPE, and FLT MOD's ENV AMT and KEY TRACK; a drum
-  track's DRUM page (TUNE and its two knobs), SHAPE and CLICK (CLICK, COLOR); the mixer's VOL and SEND (SEND locked on a
-  step throws it into the effect), PAN, FILTER and RESONANCE. Elsewhere (LFO DEST, the effect, the arp, GLO, the sound's
-  other pages) the screen says LOCK NOT ON THIS PAGE: those are not locked.
+  track's DRUM page (TUNE and its two knobs), SHAPE and CLICK (CLICK, COLOR, BODY, CLEAN); the mixer's VOL and SEND
+  (SEND locked on a step throws it into the effect), PAN, FILTER and RESONANCE. Elsewhere (LFO DEST, the effect, the
+  arp, GLO, the sound's other pages) the screen says LOCK NOT ON THIS PAGE: those are not locked.
 - **The mixer's:** its keys mute and solo in step mode too, so hold the step on another page and press SEL (again
   for PAN, again for FILTER) with it held: its locks show on the selected track's strip and the knobs lock it (LOCK
   PAN L20, LOCK FILTER LP 4.6K). Let go, the strip shows the track's own.
@@ -1214,10 +1226,10 @@ characters) and its kind: SYNTH, BASS, LEAD, PAD, PLUCK, KEYS, DRUM, FX, or USER
 **Sound presets.** ALGO chooses the engine; each engine has four factory starting points, and user presets are kept by
 the engine and the track kind they were saved on. A sound preset stores its main engine knobs, all additional controls
 (the full edited FM patch when applicable), OUTPUT, and on a dedicated drum TUNE, DECAY, TONE, all SHAPE controls and
-CLICK and COLOR; a synth sound also its ARP, its ENV and LFO and its filter (a sound saved before 0.52 loads with its
-filter open). A Terykons older than 0.52 doesn't read a sound saved by 0.52 or later. Track assignment, VOICES, FX,
-tempo and patterns are outside the preset. Synth-track drums and dedicated drums have separate preset lists because
-their controls differ.
+CLICK, COLOR and BODY or CLEAN; a synth sound also its ARP, its ENV and LFO and its filter (a sound saved before 0.52
+loads with its filter open). A Terykons older than 0.52 doesn't read a sound saved by 0.52 or later. Track assignment,
+VOICES, FX, tempo and patterns are outside the preset. Synth-track drums and dedicated drums have separate preset lists
+because their controls differ.
 
 Hold SAVE for 300 ms to open the 64-slot grid. OCT-/+ chooses one of four pages of sixteen; the sixteen white keys
 save the selected track's sound to the corresponding slot, **replacing it if occupied**. A white key pressed before
@@ -1253,10 +1265,10 @@ leave it; edits to the one you are on that neither SAVE nor leaving it saved are
 the white keys one after another, first to last, then all of them for a moment, whatever page is shown; SAVE FAILED
 lights none. A firmware update keeps the saved settings.
 
-Settings saved by older versions load as follows: saved before 0.16, S1 gets their sound and the other tracks start
-fresh, one voice each; saved by 0.16, the kit as it comes; by 0.18, with TUNE at the note and SHAPE as Plaits made the
-drum sound from its HARMONICS; by 0.31 or before, with their REVERB as HALL's AMOUNT and the effect's other knobs at
-rest; by 0.12, with the effect at rest.
+Settings saved by older versions load as follows: saved before 0.61, with every drum's BODY and CLEAN at 0 (the hats as
+they were); saved before 0.16, S1 gets their sound and the other tracks start fresh, one voice each; saved by 0.16, the
+kit as it comes; by 0.18, with TUNE at the note and SHAPE as Plaits made the drum sound from its HARMONICS; by 0.31 or
+before, with their REVERB as HALL's AMOUNT and the effect's other knobs at rest; by 0.12, with the effect at rest.
 
 ### Backup and the librarian
 

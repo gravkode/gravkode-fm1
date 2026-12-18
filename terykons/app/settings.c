@@ -21,7 +21,10 @@ static void drum_defaults(settings_t *s)   /* the drum tracks' kit */
         for (uint32_t i = 0; i < 3; i++)
             s->drum_osc[d][i] = DRUM_OSC[d][i];
         drum_knobs_from(s, d);
+        s->drum_osc[d][2] = DRUM_K3[d];      /* (0.61: BODY none, the hats CLEAN; the kit's HARMONICS above only its
+                                              * SHAPE's start) */
     }
+    s->drum_body = 1;
 }
 
 static void track_defaults(settings_t *s)   /* the tracks' sounds: S1 the record's one, the others their own */
@@ -206,6 +209,11 @@ static void settings_upgrade(settings_t *s, int loaded)
             s->trk_curve[t] = 0;
     }
     s->trk_range &= (uint8_t)((1u << SYNTH_S_TRACKS) - 1u);   /* (0.59: before, LONG: 0, reserved) */
+    if (s->drum_body != 1u) {                /* (0.61: before, the drums' HARMONICS, unread: BODY none) */
+        for (uint32_t d = 0; d < SYNTH_D_TRACKS; d++)
+            s->drum_osc[d][2] = 0;
+        s->drum_body = 1;
+    }
     for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {   /* (0.52: before, no filter: each open) */
         int bad = loaded <= SET_SIZE_051 || s->trk_flt[t][PRESET_FLT_TYPE] >= PRESET_FLT_TYPES;
         for (uint32_t i = 0; i < PRESET_FLT_N; i++)

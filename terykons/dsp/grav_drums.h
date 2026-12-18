@@ -3,8 +3,10 @@
  * knobs (the bass drum's HARMONICS is its attack, its pitch sweep and its drive in turn). Here a drum renders the
  * one model chosen, with the DRUM page's TONE and DECAY (timbre, morph) and three knobs more, the SHAPE page's:
  *   kick:  PUNCH (the attack's pitch FM), SWEEP (the body's self FM; the digital kick's sweep time), DRIVE
- *   snare: SNAPPY (the snares' noise), DRIVE, LEVEL
- *   hat:   NOISE (metal against noise), DRIVE, LEVEL
+ *   snare: SNAPPY (the snares' noise), DRIVE, LEVEL; (0.61) on its CLICK page BODY too, the drum SNAPPY takes away
+ *          given back (the voice's HARMONICS: the drum track's third OSC byte, unread before)
+ *   hat:   NOISE (metal against noise), DRIVE, LEVEL; (0.61) on its CLICK page the first's (HI HAT's) CLEAN too, the
+ *          808's swing VCA turned linear (its fizz gone; the same byte as a snare's BODY)
  * The first model is the one Plaits' engine sends to its main out: built the same, it sounds as it did.
  * (0.60) Every drum has a CLICK page too: CLICK and COLOR, a short burst on each hit over the drum's own sound
  * (Click, below): past the kick's TONE filter, which takes a deep kick's attack away with its top, and its DRIVE; the
@@ -131,10 +133,11 @@ class Snare : public Drum {
   virtual void Render(const plaits::EngineParameters& p, float* out, float* aux, size_t size,
                       bool* already_enveloped) {
     const float f0 = plaits::NoteToFrequency(p.note);
+    const float body = std::min(std::max(p.harmonics, 0.0f), 1.0f);   // (0.61) BODY
     if (!second_) {
-      analog_.Render(Sustain(p), Trigger(p), p.accent, f0, p.timbre, p.morph, shape[0], out, size);
+      analog_.Render(Sustain(p), Trigger(p), p.accent, f0, p.timbre, p.morph, shape[0], out, size, body);
     } else {
-      synthetic_.Render(Sustain(p), Trigger(p), p.accent, f0, p.timbre, p.morph, shape[0], out, size);
+      synthetic_.Render(Sustain(p), Trigger(p), p.accent, f0, p.timbre, p.morph, shape[0], out, size, body);
     }
     Click(p, out, size);
     DriveLevel(shape[1], shape[2], out, size);
@@ -159,9 +162,10 @@ class Hat : public Drum {
   virtual void Render(const plaits::EngineParameters& p, float* out, float* aux, size_t size,
                       bool* already_enveloped) {
     const float f0 = plaits::NoteToFrequency(p.note);
-    if (!second_) {
+    if (!second_) {                  // (0.61) CLEAN: the voice's HARMONICS
+      const float clean = std::min(std::max(p.harmonics, 0.0f), 1.0f);
       metal_.Render(Sustain(p), Trigger(p), p.accent, f0, p.timbre, p.morph, shape[0], temp_, temp_ + size, out,
-                    size);
+                    size, clean);
     } else {
       ring_.Render(Sustain(p), Trigger(p), p.accent, f0, p.timbre, p.morph, shape[0], temp_, temp_ + size, out,
                    size);
