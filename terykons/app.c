@@ -377,7 +377,7 @@ static uint32_t arp_gate(uint32_t t) { return set.controls[t].arp[2] ? set.contr
  * locks, or none, until the track's next), and as the steps held in LOCK mode have them (the main loop: heard while
  * held, over the others), over the track's own */
 static struct {
-    volatile uint16_t mask;              /* the knobs locked, a bit each (SEQ_LK_*) */
+    volatile uint32_t mask;              /* the knobs locked, a bit each (SEQ_LK_*; 0.53: 32 of them) */
     volatile uint8_t val[SEQ_LK_PARAMS];
 } lock_seq[SYNTH_TRACKS], lock_heard[SYNTH_TRACKS];
 
@@ -424,6 +424,17 @@ static int32_t locked(uint32_t t, uint32_t p, int32_t own)
     return own;
 }
 
+static uint32_t lock_flt_field(uint32_t p)  /* (0.53) a filter's lock (RESONANCE .. KEY TRACK): its field in a sound */
+{
+    return p == SEQ_LK_RESONANCE ? PRESET_FLT_RES : p == SEQ_LK_FLT_TYPE ? PRESET_FLT_TYPE :
+           p == SEQ_LK_ENV_AMT ? PRESET_FLT_ENV : PRESET_FLT_KEY;
+}
+
+static int32_t lock_top(uint32_t p)          /* (0.53) a lock's top: 100, the filter's TYPE 2 */
+{
+    return p == SEQ_LK_FLT_TYPE ? (int32_t)PRESET_FLT_TYPES - 1 : 100;
+}
+
 static int32_t lock_own(uint32_t t, uint32_t p)   /* a lockable knob's own value, the track's (0.51: the held step's
                                                    * sound's, if it has one) */
 {
@@ -439,9 +450,15 @@ static int32_t lock_own(uint32_t t, uint32_t p)   /* a lockable knob's own value
         if (p >= SEQ_LK_ATTACK && p <= SEQ_LK_RELEASE) return mod ? o->env[p - SEQ_LK_ATTACK] : trk_env[s][p - SEQ_LK_ATTACK];
         if (p == SEQ_LK_LFO_RATE || p == SEQ_LK_LFO_DEPTH) return mod ? o->lfo[p - SEQ_LK_LFO_RATE] : trk_mod[s][p - SEQ_LK_LFO_RATE];
         if (p == SEQ_LK_CUTOFF) return o->flt[PRESET_FLT_CUTOFF];
+        if (p >= SEQ_LK_RESONANCE && p <= SEQ_LK_KEY_TRACK) return o->flt[lock_flt_field(p)];
     }
     if (p == SEQ_LK_CUTOFF)                  /* (0.52) */
         return trk_flt[s][PRESET_FLT_CUTOFF];
+    if (p >= SEQ_LK_RESONANCE && p <= SEQ_LK_KEY_TRACK)   /* (0.53) the rest of its filter */
+        return trk_flt[s][lock_flt_field(p)];
+    if (p == SEQ_LK_PAN) return set.pan[t];  /* (0.53) the mixer's PAN, FILTER, RESONANCE */
+    if (p == SEQ_LK_MIX_FLT) return set.mix_flt[t];
+    if (p == SEQ_LK_MIX_RES) return set.mix_res[t];
     return p <= SEQ_LK_OSC2 ? osc_params[t][p] : p == SEQ_LK_TUNE ? drum_tune[d] :
            p <= SEQ_LK_SHAPE2 ? drum_shape[d][p - SEQ_LK_SHAPE0] : p == SEQ_LK_VOL ? set.vol[t] :
            p == SEQ_LK_SEND ? set.send[t] : p <= SEQ_LK_RELEASE ? trk_env[s][p - SEQ_LK_ATTACK] :
@@ -461,8 +478,14 @@ static int lock_param(uint32_t page, uint32_t index)   /* a page's knob: its loc
         return (int)(SEQ_LK_ATTACK + index);
     if (page == PAGE_MOD && !SYNTH_IS_DRUM(track_sel) && index < 2u)   /* and LFO RATE, LFO DEPTH */
         return (int)(SEQ_LK_LFO_RATE + index);
-    if (page == PAGE_FILTER && !SYNTH_IS_DRUM(track_sel) && index == 0u)   /* (0.52) and CUTOFF */
-        return SEQ_LK_CUTOFF;
+    if (page == PAGE_FILTER && !SYNTH_IS_DRUM(track_sel))   /* (0.52) and CUTOFF; 0.53 RESONANCE, TYPE */
+        return index == 0u ? SEQ_LK_CUTOFF : index == 1u ? SEQ_LK_RESONANCE : SEQ_LK_FLT_TYPE;
+    if (page == PAGE_FLT_MOD && !SYNTH_IS_DRUM(track_sel) && index < 2u)   /* (0.53) ENV AMT, KEY TRACK */
+        return index ? SEQ_LK_KEY_TRACK : SEQ_LK_ENV_AMT;
+    if (page == PAGE_PAN && index == 0u)     /* (0.53) any track's PAN, FILTER, RESONANCE */
+        return SEQ_LK_PAN;
+    if (page == PAGE_MIX_FLT && index < 2u)
+        return index ? SEQ_LK_MIX_RES : SEQ_LK_MIX_FLT;
     return -1;
 }
 
@@ -642,7 +665,7 @@ static void seq_apply(const seq_event_t *e)
         for (uint32_t i = 0; i < SEQ_LK_PARAMS; i++)
             if (m >> i & 1u)
                 lock_seq[track].val[i] = v[i];
-        lock_seq[track].mask = (uint16_t)m;
+        lock_seq[track].mask = m;
         if (m >> SEQ_LK_SOUND & 1u) {        /* (0.51) its sound, if it is ready (else the track's own) */
             uint32_t engine = 0;
             const int id = seq_lock_sound(&seq.pat, track, e->note, &engine);
@@ -865,12 +888,14 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
         sound[t].morph = morph;              /* (a drum: DECAY) */
         sound[t].harmonics = (float)locked(t, SEQ_LK_OSC2, osc2) / 100.0f;
         sound[t].send = (float)locked(t, SEQ_LK_SEND, set.send[t]) * 0.01f;   /* (0.26) the mixer's SEND */
-        sound[t].pan = (float)((int32_t)set.pan[t] - 50) * 0.02f;   /* (0.43) its PAN, -1 .. 1 */
+        sound[t].pan = (float)(locked(t, SEQ_LK_PAN, set.pan[t]) - 50) * 0.02f;   /* (0.43) its PAN, -1 .. 1 */
         {
-            const uint32_t f = set.mix_flt[t];   /* (0.52) the mixer's FILTER */
+            const uint32_t f = (uint32_t)locked(t, SEQ_LK_MIX_FLT, set.mix_flt[t]);   /* (0.52) the mixer's FILTER
+                                                                                       * (0.53: locked too) */
             sound[t].mix_flt = f == MIX_FLT_OFF ? GRAV_FLT_OFF : f < MIX_FLT_OFF ? GRAV_FLT_LP : GRAV_FLT_HP;
             sound[t].mix_cut = mix_cutoff(f);
-            sound[t].mix_damp = 2.0f * fm_exp2f(-(float)set.mix_res[t] * 0.04f);   /* (Q 0.5 .. 8) */
+            sound[t].mix_damp = 2.0f * fm_exp2f(-(float)locked(t, SEQ_LK_MIX_RES, set.mix_res[t]) * 0.04f);   /* (Q
+                                                                                       * 0.5 .. 8) */
         }
         {
             const int32_t vol = locked(t, SEQ_LK_VOL, set.vol[t]);
@@ -885,10 +910,11 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
         if (!drum) {
             volatile const int32_t *tf = trk_flt[t];
             const int32_t cut = locked(t, SEQ_LK_CUTOFF, o ? o->flt[PRESET_FLT_CUTOFF] : tf[PRESET_FLT_CUTOFF]);
-            const int32_t type = o ? o->flt[PRESET_FLT_TYPE] : tf[PRESET_FLT_TYPE];
-            const int32_t env = (o ? o->flt[PRESET_FLT_ENV] : tf[PRESET_FLT_ENV]) - 50;
-            const int32_t key = o ? o->flt[PRESET_FLT_KEY] : tf[PRESET_FLT_KEY];
-            const int32_t res = o ? o->flt[PRESET_FLT_RES] : tf[PRESET_FLT_RES];
+            const int32_t type = locked(t, SEQ_LK_FLT_TYPE, o ? o->flt[PRESET_FLT_TYPE] : tf[PRESET_FLT_TYPE]);   /* (0.53:
+                                                                                       * all of it locked too) */
+            const int32_t env = locked(t, SEQ_LK_ENV_AMT, o ? o->flt[PRESET_FLT_ENV] : tf[PRESET_FLT_ENV]) - 50;
+            const int32_t key = locked(t, SEQ_LK_KEY_TRACK, o ? o->flt[PRESET_FLT_KEY] : tf[PRESET_FLT_KEY]);
+            const int32_t res = locked(t, SEQ_LK_RESONANCE, o ? o->flt[PRESET_FLT_RES] : tf[PRESET_FLT_RES]);
             const int lfo_on = lfo_dest == LFO_DEST_CUTOFF && lfo_depth > 0;
             if (type != 0 || cut < 100 || env || key || lfo_on) {
                 sound[t].flt = (uint8_t)(GRAV_FLT_LP + clamp(type, 0, (int32_t)PRESET_FLT_TYPES - 1));
@@ -1354,19 +1380,21 @@ static struct {
     uint32_t idle_at;                    /* (0.44) the last button pressed, knob turned or key played */
     uint32_t arp_sig, arp_at;            /* (0.34) the ARP page: what its ladder showed, when it last changed; */
     uint8_t arp_band;                    /* its band's (held, HOLD) */
-    uint8_t lock_mode;                   /* (0.35) EDIT: LOCK mode: the white keys the steps on every page, the knobs
-                                          * lock the ones held (recording live: the one playing) */
-    uint8_t edit_down, edit_used;        /* EDIT held; a step's locks cleared or SELECT turned meanwhile (no page, no
-                                          * LOCK change) */
-    uint32_t edit_at;                    /* (0.46) when EDIT went down: a tap the sound's next page, a hold LOCK */
-    uint16_t lock_held;                  /* the view page's steps held in LOCK mode, a bit each */
-    uint32_t key_lock;                   /* the keys pressed as LOCK's steps (let go as such) */
+    uint8_t edit_down, edit_used;        /* EDIT held; a step's locks cleared or SELECT turned meanwhile (no page) */
+    uint32_t edit_at;                    /* (0.46) when EDIT went down (0.53: held long, a word on where LOCK went) */
+    uint16_t lock_held;                  /* the view page's steps held in step mode, a bit each (0.35..0.52: LOCK
+                                          * mode's; the knobs lock them on every page but SEQ's grid) */
+    uint16_t lock_touched;               /* (0.53) and those a knob or PRESET changed since (let go: not a tap) */
+    uint32_t held_at[SEQ_PAGE];          /* (0.53) when each went down (held longer than a tap, let go: looked at) */
+    uint8_t rec_down, rec_used, rec_stop;   /* (0.53) REC held; a knob locked meanwhile (recording live, the step
+                                             * playing); pressed recording live: let go untouched, it stops */
+    uint32_t key_lock;                   /* the keys pressed with EDIT held, a step's locks cleared (let go as such) */
     uint32_t key_mix;                    /* (0.26) the keys pressed on the mixer (mutes, tracks: let go as such) */
     uint32_t key_tap;                    /* (0.38) the keys tapped on TEMPO (let go as such) */
     uint32_t tap_at[TAP_TAPS];           /* the last taps, oldest first (ms) */
     uint8_t tap_n;                       /* how many of them count */
-    uint8_t mixer_from;                  /* the page SEL opened the mixer on (SEL again: back to it) */
-    uint8_t mixer_step;                  /* (0.48) and step mode as it was there (step mode is SEQ's page alone) */
+    uint8_t mixer_from;                  /* the page SEL opened the mixer on (SEL again: back to it; 0.48..0.52 and
+                                          * step mode as it was there: it stays on now) */
     uint8_t sel_down;                    /* SEL held (let go: the mixer) */
     uint32_t lit_btn, mid_btn;           /* (0.50) the buttons lit, half lit, as lights() left them (the tests') */
     uint8_t page_down, page_moved;       /* (0.50) GLO, FX or ARP held (its button + 1; 0 none); its page opened as it
@@ -1588,11 +1616,11 @@ static void pb_open(void)
     pb.open = pb.n > 0;
 }
 
-/* (0.51) the steps held (LOCK mode's on the page shown, step mode's one): how many, which */
+/* (0.51) the steps held (step mode's on the page shown; 0.51..0.52 LOCK mode's, or step mode's one): how many, which */
 static uint32_t steps_held(uint8_t *s)
 {
     uint32_t n = 0;
-    if (ui.lock_mode && ui.lock_held) {
+    if (ui.lock_held) {
         for (uint32_t i = 0; i < SEQ_PAGE; i++)
             if (ui.lock_held >> i & 1u)
                 s[n++] = (uint8_t)(ui.view_page * SEQ_PAGE + i);
@@ -1607,9 +1635,9 @@ static uint32_t sounds_named(void)           /* (0.51) the sounds the pattern's 
     uint32_t n = 0;
     for (uint32_t i = 0; i < seq.pat.nlocks && n <= STEP_SOUNDS; i++) {
         const seq_lock_t *l = &seq.pat.lock[i];
-        if ((l->key & 15u) != SEQ_LK_SOUND)
+        if (SEQ_LOCK_PARAM(l->key) != SEQ_LK_SOUND)
             continue;
-        const uint16_t k = (uint16_t)((uint32_t)SYNTH_IS_DRUM(l->key >> 10) << 15 | (uint32_t)l->rsv << 7 | l->value);
+        const uint16_t k = (uint16_t)((uint32_t)SYNTH_IS_DRUM(SEQ_LOCK_TRACK(l->key)) << 15 | (uint32_t)l->rsv << 7 | l->value);
         uint32_t j = 0;
         while (j < n && seen[j] != k)
             j++;
@@ -1634,6 +1662,8 @@ static void step_sound_set(int32_t i)        /* (0.51) the steps held: sound i o
         full |= seq_lock_set_sound(&seq.pat, t, st[k], own ? 0u : pb_engine(i), own ? -1 : pb_id(i)) != 0;
     seq.edits++;
     plat_unlock(f);
+    ui.lock_touched |= ui.lock_held;         /* (0.53: let go, not a tap) */
+    ui.step_edited = 1;
     if (sounds_named() > STEP_SOUNDS) {      /* (more sounds than are kept ready: not this one) */
         f = plat_lock();
         for (uint32_t k = 0; k < n; k++)
@@ -1747,9 +1777,9 @@ static void sounds_collect(const seq_pattern_t *pt, uint8_t *we, int8_t *wid, ui
 {                                            /* the sounds its steps name, each once, after those already there */
     for (uint32_t i = 0; i < pt->nlocks && *n < STEP_SOUNDS; i++) {
         const seq_lock_t *l = &pt->lock[i];
-        if ((l->key & 15u) != SEQ_LK_SOUND)
+        if (SEQ_LOCK_PARAM(l->key) != SEQ_LK_SOUND)
             continue;
-        const uint8_t d = (uint8_t)SYNTH_IS_DRUM(l->key >> 10);
+        const uint8_t d = (uint8_t)SYNTH_IS_DRUM(SEQ_LOCK_TRACK(l->key));
         uint32_t j = 0;
         while (j < *n && !(we[j] == l->rsv && wid[j] == (int8_t)l->value && wd[j] == d))
             j++;
@@ -1824,15 +1854,16 @@ static void step_sounds_update(void)
     }
 }
 
-/* (0.51) the step held, heard: its sound over the one playing; a step without one held in LOCK mode, the track's own
- * (as it plays it); step mode's, only a sound of its own */
+/* (0.51) the step held, heard: its sound over the one playing; a step without one held on a page that locks (0.53:
+ * step mode's past SEQ's grid; LOCK mode's until 0.52), the track's own (as it plays it); on the grid, only a sound of
+ * its own */
 static uint32_t lock_first(void);
 static void sound_hear(void)
 {
     uint8_t h[SYNTH_TRACKS];
     int32_t st = -1;
     memset(h, 0, sizeof h);
-    if (ui.lock_mode && ui.lock_held)
+    if (ui.lock_held)
         st = (int32_t)lock_first();
     else if (ui.step_held >= 0)
         st = ui.step_held;
@@ -1840,7 +1871,7 @@ static void sound_hear(void)
         uint32_t e = 0;
         const int id = seq_lock_sound(&seq.pat, track_sel, (uint32_t)st, &e);
         h[track_sel] = id >= 0 ? (uint8_t)step_sound_find(e, id, SYNTH_IS_DRUM(track_sel)) : 0u;
-        if (!h[track_sel] && ui.lock_mode && ui.lock_held)
+        if (!h[track_sel] && ui.lock_held && active_page != PAGE_HOME)
             h[track_sel] = SND_OWN;
     }
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
@@ -2888,10 +2919,12 @@ static void step_say(uint32_t s)
     app_say(a, b);
 }
 
-/* (0.35) LOCK mode (EDIT): the white keys the steps of the view page (OCT- / OCT+ the others) on every page; a step
- * held, the knobs that can lock (OSC's, a drum's DRUM and SHAPE, the mixer's VOL and SEND) lock it, its locks heard
- * while it is held; recording live, they lock the step playing (the knobs' moves recorded). A step off can hold locks
- * too: its locks alone, no note. EDIT held and a white key: that step's locks cleared */
+/* (0.35) the parameter locks. 0.53: in step mode (SEQ), on every page but SEQ's grid and the mixer's (its keys mute
+ * and solo), the white keys are the steps of the view page (OCT- / OCT+ the others); a step held, the knobs that can
+ * lock lock it, its locks heard while it is held; held as SEL opens the mixer, its VOL, SEND, PAN and FILTER too.
+ * Recording live, a knob turned with REC held locks the step playing (the knobs' moves recorded). A step off can hold
+ * locks too: its locks alone, no note. EDIT held and a white key: that step's locks cleared (HOME + SEQ undoes it).
+ * (0.35..0.52: LOCK mode, EDIT held, the steps on every page; recording live, every knob turned) */
 static uint32_t lock_first(void)            /* the first step held */
 {
     return ui.view_page * SEQ_PAGE + (uint32_t)__builtin_ctz(ui.lock_held ? ui.lock_held : 1u);
@@ -2909,17 +2942,12 @@ static void lock_hear(void)                  /* the step held first: its locks h
     for (uint32_t i = 0; i < SEQ_LK_PARAMS; i++)
         if (m >> i & 1u)
             lock_heard[track_sel].val[i] = v[i];
-    lock_heard[track_sel].mask = (uint16_t)m;
+    lock_heard[track_sel].mask = m;
 }
 
-static void lock_mode_toggle(void)
-{
-    ui.lock_mode = !ui.lock_mode;
-    ui.lock_held = 0;
-    lock_hear();
-    app_say("LOCK", ui.lock_mode ? "ON" : "OFF");
-    ui.redraw = 1;
-}
+static void undo_keep(void);
+static void pan_text(uint32_t v, char *t);
+static void mix_flt_text(uint32_t v, char *t, int type);
 
 static void lock_clear_step(uint32_t s)
 {
@@ -2927,6 +2955,7 @@ static void lock_clear_step(uint32_t s)
     if (!seq_lock_mask(&seq.pat, track_sel, s, 0))
         return;
     uint32_t f = plat_lock();
+    undo_keep();                             /* (0.53: HOME + SEQ puts them back) */
     seq_lock_clear(&seq.pat, track_sel, (int32_t)s);
     seq.edits++;
     plat_unlock(f);
@@ -2936,14 +2965,10 @@ static void lock_clear_step(uint32_t s)
     ui.redraw = 1;
 }
 
-static void lock_key(uint32_t i, int down)
+static void held_say(uint32_t s)             /* a step held past the grid: STEP 3 LOCKS 2, its sound's name */
 {
-    const uint32_t s = ui.view_page * SEQ_PAGE + i;
     char t[40];
-    if (down) {
-        ui.lock_held |= (uint16_t)(1u << i);
-        if (active_page == PAGE_HOME && ui.step_mode)   /* (step mode: its NOTE, VELOCITY, LENGTH on the knobs) */
-            ui.step_held = (int8_t)s;
+    {
         int_text((int32_t)s + 1, t);
         const uint32_t m = seq_lock_mask(&seq.pat, track_sel, s, 0);
         if (m) {
@@ -2961,18 +2986,14 @@ static void lock_key(uint32_t i, int down)
                 text_cat(t, nm);
             }
         }
+        if (!TRK.step[s].on)
+            text_cat(t, " OFF");
         app_say("STEP", t);
-    } else {
-        ui.lock_held &= (uint16_t)~(1u << i);
-        if (ui.step_held == (int8_t)s)
-            ui.step_held = -1;
     }
-    lock_hear();
-    ui.redraw = 1;
 }
 
-/* a knob turned in LOCK mode: its lock on each step held (from its value there, or the track's own), or recording
- * live on the step playing (heard at once) */
+/* a knob that can lock turned: its lock on each step held (from its value there, or the track's own), or, recording
+ * live with REC held, on the step playing (heard at once) */
 static void lock_turn(uint32_t p, uint32_t index, int32_t e)
 {
     const uint32_t t = track_sel;
@@ -2981,24 +3002,27 @@ static void lock_turn(uint32_t p, uint32_t index, int32_t e)
     char a[24], b[16];
     uint32_t f = plat_lock();
     if (ui.lock_held) {
+        ui.lock_touched |= ui.lock_held;     /* (0.53: let go, not a tap) */
+        ui.step_edited = 1;
         for (uint32_t i = 0; i < SEQ_PAGE; i++)
             if (ui.lock_held >> i & 1u) {
                 const uint32_t s = ui.view_page * SEQ_PAGE + i;
                 const int cur = seq_lock_get(&seq.pat, t, s, p);
-                v = clamp((cur >= 0 ? cur : own) + e, 0, 100);
+                v = clamp((cur >= 0 ? cur : own) + e, 0, lock_top(p));
                 full |= seq_lock_set(&seq.pat, t, s, p, v) < 0;
             }
     } else {
         const int32_t s = seq.step[t];
+        ui.rec_used = 1;                     /* (0.53: REC let go, still recording) */
         if (s < 0) {
             plat_unlock(f);
             return;
         }
         const int cur = seq_lock_get(&seq.pat, t, (uint32_t)s, p);
-        v = clamp((cur >= 0 ? cur : own) + e, 0, 100);
+        v = clamp((cur >= 0 ? cur : own) + e, 0, lock_top(p));
         full = seq_lock_set(&seq.pat, t, (uint32_t)s, p, v) < 0;
         lock_seq[t].val[p] = (uint8_t)v;     /* (heard now, as the step plays) */
-        lock_seq[t].mask |= (uint16_t)(1u << p);
+        lock_seq[t].mask |= 1u << p;
     }
     seq.edits++;
     plat_unlock(f);
@@ -3009,9 +3033,19 @@ static void lock_turn(uint32_t p, uint32_t index, int32_t e)
     }
     a[0] = 0;
     text_cat(a, "LOCK ");
-    if (active_page == PAGE_OSC || active_page == PAGE_SHAPE || active_page == PAGE_FILTER) {   /* (0.52: CUTOFF in Hz) */
+    if (active_page == PAGE_OSC || active_page == PAGE_SHAPE || active_page == PAGE_FILTER ||
+        active_page == PAGE_FLT_MOD) {       /* (0.52: CUTOFF in Hz; 0.53 its FLT MOD) */
         text_cat(a, param_name(active_page, index));
         param_text(active_page, index, v, b);
+    } else if (active_page == PAGE_PAN) {    /* (0.53) */
+        text_cat(a, "PAN");
+        pan_text((uint32_t)v, b);
+    } else if (active_page == PAGE_MIX_FLT) {   /* (0.53) */
+        text_cat(a, PARAM_NAME[PAGE_MIX_FLT][index]);
+        if (index)
+            int_text(v, b);
+        else
+            mix_flt_text((uint32_t)v, b, 1);
     } else {                                 /* (the mixer's VOL, SEND) */
         text_cat(a, PARAM_NAME[active_page][index]);
         int_text(v, b);
@@ -3021,11 +3055,36 @@ static void lock_turn(uint32_t p, uint32_t index, int32_t e)
     app_say(a, b);
 }
 
-/* a white key in step mode: its step on (the last chord played) when pressed, off when let go if it was on and its
- * knobs were not turned; with SEQ held, the last step */
+static void step_put_on(uint32_t s)          /* a step on: the last chord played (a drum: its note) */
+{
+    seq_step_t st = TRK.step[s];
+    st.on = 1;
+    st.n = SYNTH_IS_DRUM(track_sel) ? 1 : ui.last_n;   /* a drum: its note; a synth track: the last chord */
+    for (uint32_t k = 0; k < SEQ_NOTES; k++)
+        st.note[k] = SYNTH_IS_DRUM(track_sel) ? DRUM_NOTE[track_sel - SYNTH_S_TRACKS] : ui.last_chord[k];
+    st.vel = ui.last_vel;
+    st.len = 1;
+    step_write(s, &st);
+}
+
+static void step_take_off(uint32_t s)        /* a step off, its locks with it (0.35; 0.53: HOME + SEQ undoes it) */
+{
+    seq_step_t st = TRK.step[s];
+    lock_clear_step(s);                      /* (first: the pattern kept for UNDO with the step on) */
+    st.on = 0;
+    step_write(s, &st);
+}
+
+/* a white key in step mode (0.53: on every page but the mixer's): its step held. On SEQ's grid a step off goes on
+ * when pressed (the last chord played), K1..K3 its NOTE, VELOCITY, DURATION, and one on goes off when tapped (let go
+ * untouched, within STEP_TAP_MS); on another page the knobs that can lock lock the steps held (an off one stays off:
+ * its locks alone), and a step tapped goes on or off. Held longer, untouched: looked at (its locks, its sound), as it
+ * was. With SEQ held, the last step */
+#define STEP_TAP_MS 400u
 static void step_key(uint32_t i, int down)
 {
     const uint32_t s = ui.view_page * SEQ_PAGE + i;
+    const uint16_t bit = (uint16_t)(1u << i);
     char t[8];
     if (down) {
         if (ui.seq_down) {
@@ -3035,30 +3094,40 @@ static void step_key(uint32_t i, int down)
             app_say("LENGTH", t);
             return;
         }
-        ui.step_held = (int8_t)s;
-        ui.step_was_on = TRK.step[s].on;
-        ui.step_edited = 0;
-        if (!ui.step_was_on) {
-            seq_step_t st = TRK.step[s];
-            st.on = 1;
-            st.n = SYNTH_IS_DRUM(track_sel) ? 1 : ui.last_n;   /* a drum: its note; a synth track: the last chord */
-            for (uint32_t k = 0; k < SEQ_NOTES; k++)
-                st.note[k] = SYNTH_IS_DRUM(track_sel) ? DRUM_NOTE[track_sel - SYNTH_S_TRACKS] : ui.last_chord[k];
-            st.vel = ui.last_vel;
-            st.len = 1;
-            step_write(s, &st);
-        }
-        step_say(s);
-    } else if (ui.step_held == (int8_t)s) {
-        if (ui.step_was_on && !ui.step_edited) {
-            seq_step_t st = TRK.step[s];
-            st.on = 0;
-            step_write(s, &st);
-            lock_clear_step(s);              /* (0.35: a step taken off, its locks with it) */
+        ui.lock_held |= bit;
+        ui.lock_touched &= (uint16_t)~bit;
+        ui.held_at[i] = plat_ms();
+        if (active_page == PAGE_HOME) {      /* the grid */
+            ui.step_held = (int8_t)s;
+            ui.step_was_on = TRK.step[s].on;
+            ui.step_edited = 0;
+            if (!ui.step_was_on)
+                step_put_on(s);
+            step_say(s);
+        } else
+            held_say(s);
+    } else {
+        if (!(ui.lock_held & bit))           /* (a length set with SEQ held; or the steps let go meanwhile) */
+            return;
+        const int touched = (ui.lock_touched & bit) || plat_ms() - ui.held_at[i] >= STEP_TAP_MS;   /* (or looked
+                                                                         * at, 0.53) */
+        ui.lock_held &= (uint16_t)~bit;
+        if (ui.step_held == (int8_t)s) {     /* (pressed on the grid) */
+            if (ui.step_was_on && !ui.step_edited && !touched) {
+                step_take_off(s);
+                step_say(s);
+            }
+            ui.step_held = -1;
+        } else if (!touched) {               /* (0.53) past the grid, a tap: on or off */
+            if (TRK.step[s].on)
+                step_take_off(s);
+            else
+                step_put_on(s);
             step_say(s);
         }
-        ui.step_held = -1;
     }
+    lock_hear();
+    ui.redraw = 1;
 }
 
 /* the held step's knobs: K1 its notes (a semitone a detent), K2 its velocity, K3 its length in steps */
@@ -3474,6 +3543,8 @@ static void step_mode_off(void)
 {
     ui.step_mode = 0;
     ui.step_held = -1;
+    ui.lock_held = 0;                        /* (0.53) */
+    lock_hear();
 }
 
 /* HOME's own view: the terricons (SEQ's page, step mode off) */
@@ -3939,13 +4010,13 @@ static void lights(uint32_t btn, uint32_t keys)
         mid |= 1u << B_ARP;
     lit |= 1u << page_button(active_page);   /* (0.50) the open page's button, steady: which page of its, the tabs
                                               * say (its blink's speed until 0.49) */
-    if (ui.lock_mode) {                      /* (0.35) LOCK mode: EDIT blinking (0.50; lit, and the page's blink over
-                                              * it on EDIT's pages, until 0.49) */
-        lit &= ~(1u << B_EDIT);
+    if (ui.step_mode && active_page != PAGE_HOME) {   /* (0.53) step mode past its grid, the keys the steps: SEQ
+                                              * blinking (0.35..0.52: LOCK mode's EDIT) */
+        lit &= ~(1u << B_SEQ);
         if (now % 500u < 250u)
-            lit |= 1u << B_EDIT;
+            lit |= 1u << B_SEQ;
         else
-            mid |= 1u << B_EDIT;
+            mid |= 1u << B_SEQ;
     }
     if (ui.rec) {                            /* PLAY red; REC lit on each beat recording live, else blinking */
         const int on = seq.playing ? now - ui.beat_at < (ui.beat_bar ? 120u : 60u) : (now / 125u) & 1u;
@@ -3957,18 +4028,18 @@ static void lights(uint32_t btn, uint32_t keys)
     } else if (seq.playing && now - ui.beat_at < (ui.beat_bar ? 120u : 60u))
         lit |= LED_PLAY_GREEN;               /* PLAY green on each beat, longer on the bar's first */
     key_lights_t k = {keys, 0, 0};
-    if (ui.preset_down || ui.home_down || ui.lock_mode || ui.step_mode || IS_MIXER_PAGE(active_page)) {
+    if (ui.preset_down || ui.home_down || ui.step_mode || IS_MIXER_PAGE(active_page)) {
         k.lit = k.mid = 0;
         if (ui.preset_down)
             slot_lights(&k);
         else if (ui.home_down)
             pattern_lights(&k, now);
-        else if (ui.lock_mode)
-            lock_lights(&k, now);
-        else if (ui.step_mode)
-            step_lights(&k, now);
-        else
+        else if (IS_MIXER_PAGE(active_page))   /* (0.53: in step mode too) */
             mixer_lights(&k, now);
+        else if (active_page == PAGE_HOME)
+            step_lights(&k, now);
+        else                                 /* (0.53: step mode past its grid; LOCK mode's until 0.52) */
+            lock_lights(&k, now);
     }
     {
         const uint32_t n = save_sweep(now);
@@ -4101,19 +4172,14 @@ static void key_down(uint32_t k)
         ui.key_lock |= bit;
         ui.edit_used = 1;
         lock_clear_step(ui.view_page * SEQ_PAGE + (uint32_t)w);
-    } else if (ui.lock_mode) {               /* (0.35) LOCK: a step held (white), a track (black 1..8) */
-        ui.key_lock |= bit;
-        if (w >= 0)
-            lock_key((uint32_t)w, 1);
-        else if (b >= 0 && b < (int)SYNTH_TRACKS)
-            track_select((uint32_t)b);
-    } else if (IS_MIXER_PAGE(active_page)) {   /* (the other keys silent) */
+    } else if (IS_MIXER_PAGE(active_page)) {   /* (the other keys silent; 0.53 in step mode too: a step held as SEL
+                                                * went down stays held) */
         ui.key_mix |= bit;
         if (w >= 0 && w < (int)SYNTH_TRACKS)
             mute_toggle((uint32_t)w);
         else if (b >= 0 && b < (int)SYNTH_TRACKS)
             solo_toggle((uint32_t)b);
-    } else if (ui.step_mode) {
+    } else if (ui.step_mode) {               /* (0.53: on every page but the mixer's) */
         ui.key_step |= bit;
         if (w >= 0)
             step_key((uint32_t)w, 1);
@@ -4154,11 +4220,8 @@ static void key_down(uint32_t k)
 static void key_up(uint32_t k)
 {
     const uint32_t bit = 1u << k;
-    if (ui.key_lock & bit) {                 /* (0.35) a LOCK step, or one cleared: let go as such */
-        const int w = key_index(WHITE_KEYS, 16, k);
+    if (ui.key_lock & bit) {                 /* (0.35) one whose step's locks were cleared: let go as such */
         ui.key_lock &= ~bit;
-        if (w >= 0 && ui.lock_held >> w & 1u)
-            lock_key((uint32_t)w, 0);
     } else if (ui.key_step & bit) {          /* (a step: let go as one) */
         const int w = key_index(WHITE_KEYS, 16, k);
         ui.key_step &= ~bit;
@@ -4210,6 +4273,12 @@ static void rec_press(void)
         track_clear();
         return;
     }
+    ui.rec_down = 1;                         /* (0.53) held recording live, a knob turned locks the step playing */
+    ui.rec_used = 0;
+    if (ui.rec && seq.playing) {             /* (0.53) recording live: it stops when let go, unless a knob locked */
+        ui.rec_stop = 1;
+        return;
+    }
     ui.rec = !ui.rec;
     if (!ui.rec)
         app_say("REC", "OFF");
@@ -4243,7 +4312,7 @@ static void octave_press(int32_t e)
     if (ui.preset_down) {
         ui.preset_page = (uint8_t)clamp((int32_t)ui.preset_page + e, 0, 3);
         ui.preset_used = ui.preset_shown = ui.redraw = 1;
-    } else if (ui.step_mode || ui.lock_mode) {   /* (0.35: LOCK's steps too) */
+    } else if (ui.step_mode) {
         char t[4];
         ui.view_page = (uint8_t)clamp((int32_t)ui.view_page + e, 0, SEQ_PAGES - 1);
         ui.lock_held = 0;
@@ -4376,9 +4445,24 @@ static void seq_let_go(void)
         app_say(seq.playing ? "HOLD SEQ" : "REC ON", seq.playing ? "TO ERASE" : "REC TO STOP");
         return;
     }
+    if (ui.step_mode && active_page != PAGE_HOME) {   /* (0.53) step mode on another page: its grid again (as a
+                                              * page's button from another page), the page left to go back to */
+        ui.step_held = -1;
+        ui.seq_from = active_page;
+        ui.seq_from_home = home_page;
+        active_page = home_page = PAGE_HOME;
+        ui.roll_lo = 0xFF;
+        page_said();
+        ui.redraw = 1;
+        return;
+    }
     ui.step_mode = ui.step_mode == 0 ? 1u : ui.step_mode == 1 ? 2u : 0u;   /* (0.31: every track, the track alone,
                                                                          * back) */
     ui.step_held = -1;
+    if (!ui.step_mode) {                     /* (0.53) */
+        ui.lock_held = 0;
+        lock_hear();
+    }
     if (ui.step_mode == 1) {
         ui.rec = 0;
         ui.seq_from = active_page;
@@ -4414,14 +4498,8 @@ static void sel_follow(uint32_t btn)
                 sound_activate(ui.sound_page[track_sel]);
             else
                 active_page = ui.mixer_from;
-            if (active_page == PAGE_HOME && ui.mixer_step) {   /* (0.48) step mode as it was */
-                ui.step_mode = ui.mixer_step;
-                ui.step_held = -1;
-                ui.roll_lo = 0xFF;
-            }
         } else {
             ui.mixer_from = active_page;
-            ui.mixer_step = active_page == PAGE_HOME ? ui.step_mode : 0u;
             active_page = PAGE_MIXER;
         }
         page_said();
@@ -4431,7 +4509,8 @@ static void sel_follow(uint32_t btn)
 
 /* (0.46) EDIT tapped: the selected track's sound, the page shown last (OSC at first); on one of its pages the next,
  * round */
-#define EDIT_HOLD_MS 400u                    /* EDIT held this long and let go, nothing else done: LOCK mode */
+#define EDIT_HOLD_MS 400u                    /* EDIT held this long and let go, nothing else done: LOCK mode (0.35..0.52;
+                                              * 0.53 a word on where it went) */
 static void sound_next(void)
 {
     sound_activate(IS_SOUND_PAGE(active_page) ? ui.sound_page[track_sel] + 1u : ui.sound_page[track_sel]);
@@ -4457,14 +4536,23 @@ static void buttons_let_go(uint32_t btn)
     }
     if (ui.seq_down && !(btn & 1u << B_SEQ))
         seq_let_go();
-    if (ui.edit_down && !(btn & 1u << B_EDIT)) {   /* (0.35; 0.46: a tap the sound's pages, a hold LOCK) */
+    if (ui.edit_down && !(btn & 1u << B_EDIT)) {   /* (0.35; 0.46: a tap the sound's pages, a hold LOCK mode,
+                                                    * until 0.52; 0.53: held, a word on where the locks went) */
         ui.edit_down = 0;
         if (ui.edit_used)
             ;
         else if (plat_ms() - ui.edit_at >= EDIT_HOLD_MS)
-            lock_mode_toggle();
+            app_say("LOCKS: SEQ,", "HOLD A STEP");
         else
             sound_next();
+    }
+    if (ui.rec_down && !(btn & 1u << B_REC)) {   /* (0.53) REC let go: pressed recording live, untouched, it stops */
+        ui.rec_down = 0;
+        if (ui.rec_stop && !ui.rec_used && ui.rec) {
+            ui.rec = 0;
+            app_say("REC", "OFF");
+        }
+        ui.rec_stop = 0;
     }
     if (ui.page_down && !(btn & 1u << (ui.page_down - 1u))) {   /* (0.50) GLO, FX, ARP tapped on their own pages */
         const uint32_t k = ui.page_down - 1u;
@@ -4694,12 +4782,16 @@ static void encoder_turn(uint32_t k, int32_t e)
     ui.turns[k] += e;
     ui.turned_at[k] = plat_ms();
     ui.redraw = 1;
-    if (knob && ui.step_held >= 0)
+    if (knob && ui.lock_held)                /* (0.53) a step held and a knob turned, locked or not: let go, not a
+                                              * tap */
+        ui.lock_touched |= ui.lock_held;
+    if (knob && ui.step_held >= 0 && active_page == PAGE_HOME)   /* (the grid's) */
         step_turn(index, e);
-    else if (knob && ui.lock_mode && (ui.lock_held || (ui.rec && seq.playing)) &&
-             lock_param(active_page, index) >= 0)   /* (0.35) a lock: on the steps held, or the one playing */
+    else if (knob && ((ui.step_mode && ui.lock_held) || (ui.rec && seq.playing && ui.rec_down)) &&
+             lock_param(active_page, index) >= 0)   /* (0.35) a lock: on the steps held, or, REC held recording live
+                                                     * (0.53; every knob until 0.52), the one playing */
         lock_turn((uint32_t)lock_param(active_page, index), index, e);
-    else if (knob && ui.lock_mode && ui.lock_held)
+    else if (knob && ui.step_mode && ui.lock_held)
         app_say("LOCK", "NOT ON THIS PAGE");
     else if ((knob || k == EN_K4) && active_page == PAGE_DEBUG)
         debug_turn(index, e);
@@ -4778,10 +4870,8 @@ static void input(void)
     ui.keys = keys;
     ui.btn = btn;
     rec_midi();                              /* (MIDI in's notes, recording live) */
-    if (ui.step_mode && active_page != PAGE_HOME)   /* another page opened (LFO, ENV, FX, GLO, EDIT): the
-                                                    * white keys play again; step mode is SEQ's page alone */
-        step_mode_off();
-    lights(btn, keys);
+    lights(btn, keys);                       /* (0.53: step mode stays on another page, its keys the steps; until 0.52
+                                              * the white keys played again there, step mode SEQ's page alone) */
 }
 
 void app_input_only(void) { input(); }
@@ -5093,21 +5183,37 @@ static void knob_own(uint32_t i, knob_t *k)
     k->frac = v == GRAV_AUTO ? KNOB_AUTO : param_frac(i);
 }
 
-/* a knob as the page shows it: its own value; in LOCK mode with a step held, the step's lock of it (marked locked) */
+/* (0.53) the mixer's pages: a track's own value, or the selected track's step held's lock of it */
+static int32_t mix_shown(uint32_t t, uint32_t p, int32_t own)
+{
+    if (!ui.step_mode || !ui.lock_held || t != track_sel)
+        return own;
+    const int v = seq_lock_get(&seq.pat, t, lock_first(), p);
+    return v >= 0 ? v : own;
+}
+
+/* a knob as the page shows it: its own value; a step held that can lock (0.53: step mode; LOCK mode until 0.52), the
+ * step's lock of it (marked locked) */
 static void knob_get(uint32_t i, knob_t *k)
 {
     knob_own(i, k);
     k->locked = 0;
     const int p = lock_param(active_page, i);
-    if (!ui.lock_mode || !ui.lock_held || p < 0 || k->frac < 0)
+    if (!ui.step_mode || !ui.lock_held || p < 0 || k->frac < 0)
         return;
     const int v = seq_lock_get(&seq.pat, track_sel, lock_first(), (uint32_t)p);
     if (v < 0)
         return;
     k->locked = 1;
-    k->frac = v * 256;
+    k->frac = p == SEQ_LK_FLT_TYPE ? v * 25600 / lock_top((uint32_t)p) : v * 256;
     k->value[0] = 0;
-    if (active_page == PAGE_MIXER) {
+    if (active_page == PAGE_PAN)             /* (0.53) */
+        pan_text((uint32_t)v, k->value);
+    else if (active_page == PAGE_MIX_FLT && !i)
+        mix_flt_text((uint32_t)v, k->value, 1);
+    else if (active_page == PAGE_MIX_FLT)
+        int_text(v, k->value);
+    else if (active_page == PAGE_MIXER) {
         int_text(v, k->value);
         if (i)
             text_cat(k->value, "%");
@@ -5918,7 +6024,7 @@ static void draw_show_frame(uint32_t now)    /* the whole screen, two canvases *
 static int show_due(uint32_t now)
 {
     return set.show != SHOW_OFF && set.show < SHOW_N && seq.playing && !ui.logo && now - ui.idle_at >= SHOW_MS[set.show] &&
-           !ui.step_mode && !ui.lock_mode && !ui.rec && !list_open() && !ui.splash_until && ui.step_held < 0 && !ui.btn &&
+           !ui.step_mode && !ui.rec && !list_open() && !ui.splash_until && ui.step_held < 0 && !ui.btn &&
            active_page != PAGE_DEBUG;
 }
 
@@ -6368,7 +6474,7 @@ static void draw_grid(int32_t dy, uint32_t now)
                 cv_rect(x + 9, y, 3, 3, sel ? sel_lo : RGB(20, 20, 25));
             if (seq_lock_mask(&seq.pat, t, s, 0))   /* (0.35) its locks: a mark at its foot */
                 cv_rect(x + 1, y + CELL_H - 3, 4, 2, sel ? C_WHITE : C_GRAY);
-            if (sel && (ui.step_held == (int8_t)s || (ui.lock_mode && (ui.lock_held >> i & 1u)))) {   /* held: framed */
+            if (sel && (ui.step_held == (int8_t)s || (ui.lock_held >> i & 1u))) {   /* held: framed */
                 cv_rect(x - 1, y - 1, 14, 1, C_WHITE);
                 cv_rect(x - 1, y + CELL_H, 14, 1, C_WHITE);
                 cv_rect(x - 1, y, 1, CELL_H, C_WHITE);
@@ -6573,7 +6679,7 @@ static void draw_mixer_body(int32_t dy)
         const int32_t x = 8 + (int32_t)t * 28, top = 40 + dy, sel = t == track_sel;
         const int muted = seq.mute >> t & 1u, mute = set.mute >> t & 1u, solo = ui.solo >> t & 1u;   /* (silent:
                                                                      * muted, or another soloed) */
-        const int32_t lv = (int32_t)set.vol[t] * H / 100, m = (int32_t)ui.meter[t] * H / 256;
+        const int32_t lv = mix_shown(t, SEQ_LK_VOL, set.vol[t]) * H / 100, m = (int32_t)ui.meter[t] * H / 256;
         if (sel)
             cv_rect(x, 22 + dy, 26, 15, C_HI);
         cv_text(x + 13 - text_w(&FONT_XS, TRACK_NAME[t]) / 2, 22 + dy, &FONT_XS, TRACK_NAME[t],
@@ -6585,7 +6691,7 @@ static void draw_mixer_body(int32_t dy)
         for (int32_t r = 0; r < m; r += 2)
             cv_rect(x + 16, top + H - 1 - r, 6, 1, r >= H * 7 / 8 ? C_WHITE : r >= H / 2 ? C_HI : C_AMB);
         cv_rect(x + 1, 110 + dy, 22, 4, RGB(24, 24, 30));   /* the send */
-        cv_rect(x + 1, 110 + dy, (int32_t)set.send[t] * 22 / 100, 4, muted ? C_DIM : sel ? C_HI : C_GRAY);
+        cv_rect(x + 1, 110 + dy, mix_shown(t, SEQ_LK_SEND, set.send[t]) * 22 / 100, 4, muted ? C_DIM : sel ? C_HI : C_GRAY);
         for (uint32_t b = 0; b < 2u; b++) {  /* M: muted, lit red; S (0.26.1): soloed, lit in the theme's colour */
             const int on = b ? solo : mute;
             const int32_t bx = x + 1 + (int32_t)b * 12;
@@ -6612,7 +6718,7 @@ static void draw_pan_body(int32_t dy)
     for (uint32_t tr = 0; tr < SYNTH_TRACKS; tr++) {
         const int32_t x = 8 + (int32_t)tr * 28, cx = x + 12, cy = 55 + dy, sel = tr == track_sel;
         const int muted = seq.mute >> tr & 1u, mute = set.mute >> tr & 1u, solo = ui.solo >> tr & 1u;
-        const int32_t pan = set.pan[tr], m = (int32_t)ui.meter[tr] * H / 256;
+        const int32_t pan = mix_shown(tr, SEQ_LK_PAN, set.pan[tr]), m = (int32_t)ui.meter[tr] * H / 256;
         const int32_t ml = m * (pan > 50 ? 100 - pan : 50) / 50, mr = m * (pan < 50 ? pan : 50) / 50;
         const int8_t *d = DIAL_POINT[pan * 48 / 100];
         const uint16_t c = muted ? C_DIM : sel ? C_HI : C_WHITE;
@@ -6656,7 +6762,7 @@ static void draw_mix_flt_body(int32_t dy)
     for (uint32_t tr = 0; tr < SYNTH_TRACKS; tr++) {
         const int32_t x = 8 + (int32_t)tr * 28, cx = x + 12, cy = 55 + dy, sel = tr == track_sel;
         const int muted = seq.mute >> tr & 1u, mute = set.mute >> tr & 1u, solo = ui.solo >> tr & 1u;
-        const uint32_t f = set.mix_flt[tr];
+        const uint32_t f = (uint32_t)mix_shown(tr, SEQ_LK_MIX_FLT, set.mix_flt[tr]);
         const int8_t *d = DIAL_POINT[f * 48 / 100];
         const uint16_t c = muted ? C_DIM : sel ? C_HI : C_WHITE;
         if (sel)
@@ -6671,7 +6777,8 @@ static void draw_mix_flt_body(int32_t dy)
         cv_text(x + 13 - text_w(&FONT_XS, t) / 2, 70 + dy, &FONT_XS, t, muted ? C_DIM : f == MIX_FLT_OFF ? C_GRAY : c);
         {                                    /* its curve: |H| of the filter (r: f / cutoff, dd: the damping) */
             const int32_t top = 88 + dy, bx = x + 1;
-            const float fc = mix_cutoff(f), dd = 2.0f * fm_exp2f(-(float)set.mix_res[tr] * 0.04f);
+            const float fc = mix_cutoff(f), dd = 2.0f * fm_exp2f(-(float)mix_shown(tr, SEQ_LK_MIX_RES, set.mix_res[tr]) *
+                                                                0.04f);
             const uint16_t bg = RGB(18, 18, 23);
             const uint16_t fill = muted ? RGB(40, 40, 48) : mix565(bg, C_AMB, 80 + (int32_t)ui.meter[tr] * 160 / 256);
             cv_rect(bx, top, W, H, bg);
@@ -7315,7 +7422,7 @@ static void draw_mixer_band(void)
                                                                                                  * K2) */
     if (band_message(t, 160))
         cv_text(8, y + 2, &FONT_T, t, preset_import_failed ? C_HI : C_GRAY);
-    else if (ui.lock_mode)                   /* (0.35) LOCK: the steps for the keys */
+    else if (ui.step_mode && ui.lock_held)   /* (0.53) a step held as SEL went down: the steps (0.35..0.52 LOCK's) */
         draw_lock_strip(y + 2);
     else
         cv_text(8, y + 2, &FONT_T, "WHITE 1-8 MUTE  BLACK 1-8 SOLO", C_GRAY);
@@ -7435,12 +7542,10 @@ static void draw_header(void)
             cv_rect(180 + k, 11 + k / 2, 1, 9 - (k / 2) * 2, C_HI);
     } else
         cv_rect(180, 11, 8, 8, C_GRAY);
-    if (ui.lock_mode) {                      /* (0.49) LOCK mode on: a padlock, on every page */
-        cv_rect(193, 8, 4, 1, C_HI);         /* its shackle */
-        cv_rect(192, 9, 1, 4, C_HI);
-        cv_rect(197, 9, 1, 4, C_HI);
-        cv_rect(191, 13, 8, 7, C_HI);        /* its body, a keyhole in it */
-        cv_rect(194, 15, 2, 3, C_BLACK);
+    if (ui.step_mode) {                      /* (0.53) step mode on: four steps, on every page (0.49..0.52 LOCK
+                                              * mode's padlock) */
+        for (int32_t i = 0; i < 4; i++)      /* (a grid of four, one off) */
+            cv_rect(191 + (i & 1) * 5, 10 + (i >> 1) * 5, 4, 4, i == 3 ? C_GRAY : C_HI);
     }
     draw_battery(plat_battery());
     cv_blit(0, 0);
@@ -7538,9 +7643,10 @@ static void draw_bottom(void)
     else if (IS_ARP_PAGE(active_page))
         draw_arp_band();
     else {
-        if (ui.lock_mode) {                  /* (0.35) LOCK: the steps for the keys, in the page's state's place */
+        if (ui.step_mode) {                  /* (0.35) the steps for the keys, in the page's state's place (0.53: step
+                                              * mode's; LOCK mode's until 0.52) */
             draw_lock_strip(4);
-            cv_text(184, 2, &FONT_XS, "LOCK", C_HI);
+            cv_text(184, 2, &FONT_XS, "STEP", C_HI);
         } else
             draw_status(6);
         octave_text(t);
@@ -8116,10 +8222,8 @@ int app_expect(const char *what, int *got)
         *got = peak;
     }
 #endif
-    else if (!strcmp(what, "lock_mode"))     /* (0.35) LOCK mode; the pattern's locks; the steps held; a step's lock
+    else if (!strcmp(what, "locks"))         /* (0.35) the pattern's locks; the steps held; a step's lock
                                               * (lk<step>_<param>, -1 none); a knob heard locked (lkon<param>, -1) */
-        *got = ui.lock_mode;
-    else if (!strcmp(what, "locks"))
         *got = (int)seq.pat.nlocks;
     else if (!strcmp(what, "lock_held"))
         *got = (int)ui.lock_held;

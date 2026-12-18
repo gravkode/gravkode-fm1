@@ -53,10 +53,21 @@ enum { SEQ_LK_OSC0, SEQ_LK_OSC1, SEQ_LK_OSC2,   /* OSC's (a drum's DRUM page: TO
                                                   * (0..67), rsv its engine; the track's own sound until its next
                                                   * step that plays or locks, as every lock */
        SEQ_LK_CUTOFF,                            /* (0.52) a synth track's filter's CUTOFF (the last the key's four
-                                                  * bits hold) */
+                                                  * low bits hold: the next ones, 0.53, in its bank 1) */
+       SEQ_LK_RESONANCE, SEQ_LK_FLT_TYPE,        /* (0.53) the rest of its FILTER page (TYPE 0..2), */
+       SEQ_LK_ENV_AMT, SEQ_LK_KEY_TRACK,         /* its FLT MOD page */
+       SEQ_LK_PAN,                               /* and the mixer's: any track's PAN, */
+       SEQ_LK_MIX_FLT, SEQ_LK_MIX_RES,           /* its FILTER (50 off) and RESONANCE */
        SEQ_LK_PARAMS };
-_Static_assert(SEQ_LK_PARAMS <= 16, "a lock's parameter in its key's low four bits");
-#define SEQ_LOCK_KEY(track, step, param) ((uint16_t)((uint32_t)(track) << 10 | (uint32_t)(step) << 4 | (uint32_t)(param)))
+/* a lock's key: its parameter's low four bits, its step (6), its track (3), and its parameter's bank on top (0.53:
+ * the parameters past the first 16 in bank 1). Sorted by key, a step's locks are a run in each bank. A key of bank 1
+ * read by a Terykons before 0.53 has a track past the eighth: that pattern's locks are dropped, all of them */
+#define SEQ_LOCK_BANKS ((SEQ_LK_PARAMS + 15u) / 16u)
+_Static_assert(SEQ_LK_PARAMS <= 128, "a lock's parameter in its key's low four bits and its top three");
+#define SEQ_LOCK_KEY(track, step, param) ((uint16_t)(((uint32_t)(param) >> 4) << 13 | (uint32_t)(track) << 10 | \
+                                                    (uint32_t)(step) << 4 | ((uint32_t)(param) & 15u)))
+#define SEQ_LOCK_PARAM(key) (((uint32_t)(key) & 15u) | ((uint32_t)(key) >> 13) << 4)
+#define SEQ_LOCK_TRACK(key) ((uint32_t)(key) >> 10 & 7u)
 typedef struct {
     uint16_t key;                        /* SEQ_LOCK_KEY */
     uint8_t value;                       /* 0..100 */

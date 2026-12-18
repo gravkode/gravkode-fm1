@@ -244,8 +244,9 @@ expect seq_swing 60
 wait 600
 expect dial_frames >8
 # (0.23) the buttons and the page's two views: HOME, SEQ's page, shows the selected track alone; SEQ (step mode) every
-# track. SEQ on OSC, then SEQ again: OSC again; SEQ, then LFO: step mode ends (the keys play); SEQ, then HOME: HOME's
-# view (SEQ's page, step mode off), however SEQ was reached
+# track. SEQ on OSC, then SEQ again: OSC again; SEQ, then LFO: step mode stays, the keys the steps there (0.53; it
+# ended until 0.52, the keys played), SEQ its grid again; HOME: HOME's view (SEQ's page, step mode off), however SEQ
+# was reached
 expect page 8
 expect step_mode 0
 tap EDIT
@@ -269,9 +270,10 @@ wait 30
 tap LFO
 wait 30
 expect page 1
-expect step_mode 0
+expect step_mode 1
 tap SEQ
 wait 30
+expect page 8
 expect step_mode 1
 tap HOME
 wait 30

@@ -227,23 +227,23 @@ said UNDO PATTERN 2
 expect step0 1
 release HOME
 wait 30
-# LOCK mode: the padlock in the header, on the mixer's page too
-press EDIT
-wait 500
-release EDIT
+# step mode: four steps in the header, past its grid and on the mixer's page too (0.53; LOCK mode's padlock until
+# 0.52)
+tap SEQ
 wait 30
-expect lock_mode 1
+tap EDIT
+wait 30
+expect step_mode 1
 shot safety-lock.png
 tap SEL
 wait 30
 expect page 13
+expect step_mode 1
 shot safety-lock-mixer.png
 tap SEL
 wait 30
 tap SEL
 wait 30
-press EDIT
-wait 500
-release EDIT
+tap HOME
 wait 30
-expect lock_mode 0
+expect step_mode 0

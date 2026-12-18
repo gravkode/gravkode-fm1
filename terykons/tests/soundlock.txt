@@ -1,4 +1,5 @@
-# (0.51) A step's sound (a sound lock): a step held (LOCK mode, or step mode) and PRESET turned: the presets' browser
+# (0.51) A step's sound (a sound lock): a step held (step mode, on its grid or another page; 0.51..0.52 LOCK mode too)
+# and PRESET turned: the presets' browser
 # for the step (STEP 3 SOUND), OWN SOUND first, then every sound the track can play; the step plays that sound from it
 # until the track's next step, its knobs' locks over it; heard while it is held; OCT- puts it back, OWN SOUND or EDIT +
 # its key takes it off; saved with the pattern. The track's own sound is never touched.
@@ -18,16 +19,12 @@ key 4 down 100 0
 wait 30
 key 4 up
 wait 30
-tap SEQ
+# step mode on EDIT's OSC page (0.53; LOCK mode until 0.52), step 3 held, PRESET: the browser for the step, from the
+# track's own sound (INIT) on
+tap EDIT
 wait 30
-tap SEQ
-wait 30
-# LOCK mode, step 3 held, PRESET: the browser for the step, from the track's own sound (INIT) on
-press EDIT
-wait 450
-release EDIT
-wait 30
-expect lock_mode 1
+expect step_mode 1
+expect page 0
 key 4 down 100 0
 wait 30
 said STEP 3
@@ -101,18 +98,19 @@ wait 600
 expect sound_lock.3 1
 expect sound_lock_engine.3 1
 expect engine 0
-# the step's sound's knobs (LOCK mode, step 3 held on EDIT's pages): its engine's as it has them (FM 2-OP's INDEX ...),
+# the step's sound's knobs (step mode, step 3 held on EDIT's pages): its engine's as it has them (FM 2-OP's INDEX ...),
 # its pages the tabs; turned, a lock from its value (only a lock: not its sound); let go, the track's own
 tap EDIT
 wait 60
 expect engine_shown 0
 expect tabs 5
 expect shown.0 65
-press EDIT
-wait 450
-release EDIT
+tap SEQ
 wait 30
-expect lock_mode 1
+tap EDIT
+wait 30
+expect step_mode 1
+expect page 0
 key 4 down 100 0
 wait 60
 expect engine_shown 1
@@ -133,18 +131,20 @@ expect engine_shown 0
 expect tabs 5
 expect shown.0 65
 # EDIT on through the track's own pages (its SHAPE, FILTER, FLT MOD, OUTPUT), the step's sound's shown by their place
+# (held longer than a tap: looked at, the step as it was, 0.53)
 tap EDIT
 wait 30
 key 4 down 100 0
-wait 60
+wait 450
 expect tab 1
 expect tabs 6
 key 4 up
 wait 30
+expect step2 1
 tap EDIT
 wait 30
 key 4 down 100 0
-wait 60
+wait 450
 expect page 20
 expect tab 3
 expect shown.0 100
@@ -155,18 +155,16 @@ wait 30
 tap EDIT
 wait 30
 key 4 down 100 0
-wait 60
+wait 450
 expect tab 5
 expect shown.1 100
 key 4 up
 wait 30
 expect tab 4
 expect sound_page 4
-press EDIT
-wait 450
-release EDIT
+tap HOME
 wait 30
-expect lock_mode 0
+expect step_mode 0
 # another pattern (empty): no sound named, none ready; pattern 1 queued while 2 plays: its sounds ready before it
 # comes in, its step 3 in its sound from the first time round
 press HOME
@@ -222,4 +220,4 @@ release EDIT
 wait 30
 said LOCKS CLEARED
 expect sound_lock.3 -1
-expect lock_mode 0
+expect step_mode 0

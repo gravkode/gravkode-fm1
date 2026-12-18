@@ -115,12 +115,12 @@ midi FC
 wait 800
 expect seq_ext 0
 expect seq_bpm 120
-# LOCK mode: the white keys are its steps, on TEMPO too
-press EDIT
-wait 450
-release EDIT
+# step mode (SEQ from TEMPO: its grid): the white keys are its steps, not taps (0.53; LOCK mode's on TEMPO until
+# 0.52); HOME: off
+tap SEQ
 wait 30
-expect lock_mode 1
+expect step_mode 1
+expect page 8
 tapkey 0 100
 wait 310
 tapkey 0 100
@@ -128,11 +128,10 @@ wait 310
 tapkey 0 100
 wait 30
 expect seq_bpm 120
-press EDIT
-wait 450
-release EDIT
+tap HOME
 wait 30
-# HOME again: OSC, the keys play
+expect step_mode 0
+# EDIT: OSC, the keys play
 tap EDIT
 wait 30
 expect page 0

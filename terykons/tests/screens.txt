@@ -472,15 +472,14 @@ key 7 up
 key 11 up
 key 14 up
 wait 30
-# (0.35) LOCK (EDIT), the arp off again, pattern 1 again: on the OSC page S1's step 3 held, INVERSION and CHORD locked on it (in the
-# theme's colour, marked), step 7 MORPH, step 6 (no note) INVERSION; the steps in the bottom band, the locked marked
+# (0.35) locks (0.53: step mode, SEQ, then EDIT; LOCK mode until 0.52), the arp off again, pattern 1 again: on the OSC
+# page S1's step 3 held, INVERSION and CHORD locked on it (in the theme's colour, marked), step 7 MORPH, step 6 (no
+# note) INVERSION; the steps in the bottom band, the locked marked; four steps in the header
 turn K1 -3
 wait 30
 turn K4 -1
 wait 600
-press EDIT
-wait 450
-release EDIT
+tap SEQ
 wait 30
 tap EDIT
 wait 400
@@ -516,10 +515,9 @@ wait 600
 shot screen-step-knobs.png
 key 4 up
 wait 30
-press EDIT
-wait 450
-release EDIT
+tap HOME
 wait 30
+expect step_mode 0
 # (0.52) S1's filter (CHORDS): EDIT on to FILTER (after the engine's own pages): CUTOFF down, RESONANCE up; FLT MOD:
 # ENV AMT +30, KEY TRACK 50. Then back as it was
 soundpage 4

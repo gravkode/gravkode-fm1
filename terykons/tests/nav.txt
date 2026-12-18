@@ -94,30 +94,34 @@ expect tab 0
 expect tabs 5
 expect led.EDIT 2
 shot nav-osc.png
-# LOCK (EDIT held): EDIT blinks, lit and half lit in turn, on the sound's pages too
-press EDIT
-wait 500
-release EDIT
+# step mode past its grid (0.53; LOCK mode's EDIT until 0.52): SEQ blinks, lit and half lit in turn; on its grid
+# lit
+tap SEQ
 wait 30
-expect lock_mode 1
+expect led.SEQ 2
+expect page 8
+tap EDIT
+wait 340
+expect step_mode 1
+expect page 0
 expect led.EDIT 2
+expect led.SEQ 2
 wait 250
-expect led.EDIT 1
+expect led.SEQ 1
 wait 250
-expect led.EDIT 2
+expect led.SEQ 2
 tap GLO
 wait 30
 expect page 7
 expect led.GLO 2
 wait 250
-expect led.EDIT 2
+expect led.SEQ 2
 wait 250
-expect led.EDIT 1
-press EDIT
-wait 500
-release EDIT
+expect led.SEQ 1
+tap HOME
 wait 30
-expect lock_mode 0
+expect step_mode 0
+expect led.SEQ 0
 # a 6-op FM: 59 pages, a window of tabs, the place of how many
 turn ALGO 18
 wait 1700

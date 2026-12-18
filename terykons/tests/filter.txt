@@ -154,7 +154,8 @@ wait 200
 expect flt_running 0
 key 7 up
 wait 600
-# CUTOFF locked on a step (LOCK mode, the FILTER page): step 1 at 40
+# CUTOFF locked on a step (step mode on the FILTER page, 0.53; LOCK mode until 0.52): step 1 at 40; SEQ: the grid,
+# again the track alone, again back to FILTER
 turn K1 -60
 wait 30
 tap SEQ
@@ -163,16 +164,10 @@ key 0 down 100 0
 wait 30
 key 0 up
 wait 30
-tap SEQ
-wait 30
-tap SEQ
+tap EDIT
 wait 30
 expect page 20
-press EDIT
-wait 450
-release EDIT
-wait 30
-expect lock_mode 1
+expect step_mode 1
 key 0 down 100 0
 wait 30
 turn K1 -20
@@ -181,11 +176,15 @@ said LOCK CUTOFF 78
 key 0 up
 wait 30
 expect lk1_15 20
-press EDIT
-wait 450
-release EDIT
+expect step0 1
+tap SEQ
 wait 30
-expect lock_mode 0
+tap SEQ
+wait 30
+tap SEQ
+wait 30
+expect step_mode 0
+expect page 20
 # a sound keeps its filter: saved in slot 1 (CUTOFF 40), opened, back on it with PRESET
 press SAVE
 wait 400

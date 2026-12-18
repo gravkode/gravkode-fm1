@@ -67,7 +67,8 @@ From the top:
 - **The header:** the selected track's engine (since 0.30; Terykons before), as SELECT and ALGO change it;
   in the middle the tempo, the whole song's, in BPM (in the theme's teal while a MIDI clock coming in
   leads, section 5); the pattern playing (P01) and a triangle while it plays, a square stopped, a red dot recording
-  (0.27); a padlock while LOCK mode is on, on every page (0.49); the battery: three bars, green when full, yellow, then red; a lightning bolt while the FM-1
+  (0.27); four squares, one of them grey, while step mode is on, on every page (0.53; a padlock in LOCK mode, 0.49 to
+  0.52); the battery: three bars, green when full, yellow, then red; a lightning bolt while the FM-1
   runs on USB power. Terykons starts on HOME, the terricons (section 5).
 - **The tabs (0.50):** the pages of the open page's button, side by side, the one you are on filled in the theme's
   colour: EDIT's are the selected track's sound pages (OSC, the engine's own, a synth track's FILTER and FLT MOD,
@@ -89,7 +90,8 @@ From the top:
   message in and where from (USB or TRS); CPU, the share of its time the sound takes: it turns red once a block of
   sound came late (heard as a crackle), until the next power-on. In step mode (0.30.1) one line: PLAY or
   STOP, REC or STEP (the track alone: its name and NOTES, a drum's STEPS), the pattern, UNSAVED, and CPU
-  (the engine is in the header). In LOCK mode (0.35) the page's state is the 16 steps on the white keys and LOCK. On
+  (the engine is in the header). In step mode on another page (0.53; LOCK mode from 0.35 to 0.52) the page's state is
+  the 16 steps on the white keys and STEP. On
   the mixer, PAN (0.43), the effect's (0.33) and the arp's (0.34) pages the page's knobs,
   small, and under them what the mixer's keys do, ECHO's time and whether the effect is on, or the notes the arp
   holds; and CPU. The keys are not drawn: the
@@ -108,25 +110,25 @@ From the top:
 | SELECT (knob) | The track: S1 to S4, then D1 to D4, on every page (the keys, MIDI in, PRESET, OSC, VOICES and the steps are for it); while step recording, the step |
 | K1, K2, K3 | The page's three parameters (the GLO page: its settings) |
 | K4 | The pattern: the next one (section 5) |
-| HOME | Home (0.46): from every page HOME's terricons (every track, 0.28); on them, TEMPO (0.36.2: TEMPO, SWING, LENGTH); on TEMPO, the terricons again. From step mode: the terricons. Hold HOME and a white key: choose a pattern (several one after another: a chain, 0.41); with OCT-, OCT+, REC: copy, paste, clear it (0.40; 0.49: paste and clear pressed twice), with SEQ: undo (0.49, section 5) |
+| HOME | Home (0.46): from every page HOME's terricons (every track, 0.28); on them, TEMPO (0.36.2: TEMPO, SWING, LENGTH); on TEMPO, the terricons again. From step mode, on any page: the terricons, step mode off. Hold HOME and a white key: choose a pattern (several one after another: a chain, 0.41); with OCT-, OCT+, REC: copy, paste, clear it (0.40; 0.49: paste and clear pressed twice), with SEQ: undo (0.49, section 5) |
 | LFO | The MOD page: the selected synth track's LFO RATE, LFO DEPTH, LFO DEST |
 | ENV | The ENV page: the selected synth track's ATTACK, DECAY, RELEASE |
 | GLO | The GLO page: VOICES, VELOCITY, METRONOME; again MIDI (0.39: the tracks' channels, IN, CLOCK); again USB (0.42: the computer's inputs, the mix and each track on its own); again SCREEN (THEME, the screen's colours; SKY; SHOW, 0.44: the show, section 5); again DEBUG (section 11). From another page it opens the one shown last. Hold GLO and turn SELECT to jump to any of them (0.50) |
 | FX | The effect's pages, again for the next (0.32): HALL, TAPE, ECHO (section 7); held with SELECT, a jump (0.50). Half lit while the effect runs (0.50; lit until 0.49) |
 | ARP | The selected synth track's arpeggiator (0.34): ARP (MODE, RATE, OCTAVES), again ARP 2 (GATE, HOLD) (section 4); held with SELECT, a jump (0.50). Half lit while it is on (0.50; lit until 0.49) |
-| EDIT | The sound (0.46): the selected track's sound pages, OSC → extra sound pages → FILTER → FLT MOD (0.52) → OUTPUT and round, opening on the one last shown; a drum track's DRUM → SHAPE → OUTPUT. Hold EDIT and turn SELECT to jump through them (a 6-OP FM bank has 59). Held alone for 0.4 s and let go: LOCK mode on or off (0.35); held with a white key, that step's locks cleared (section 5). Blinking while LOCK is on, on every page (0.50; lit until 0.49, and the sound pages' blink over it there; until 0.45 HOME led to the sound pages and a tap on EDIT was LOCK) |
-| SEL | The MIXER (section 4), from every page; SEL again: PAN (0.43, each track's place from left to right); again: FILTER (0.52, each track's filter, LP or HP); again: back to the page it was opened on (0.48: step mode as it was; a sound page, the track's own, another track chosen meanwhile or not) |
-| SEQ | Step mode: every track on the screen, the white keys their steps (section 5). Lit while on. SEQ again (0.31): the selected track alone, a synth track's notes as a piano roll, a drum track's 64 steps; a third time: back to the page it was pressed on |
+| EDIT | The sound (0.46): the selected track's sound pages, OSC → extra sound pages → FILTER → FLT MOD (0.52) → OUTPUT and round, opening on the one last shown; a drum track's DRUM → SHAPE → OUTPUT. Hold EDIT and turn SELECT to jump through them (a 6-OP FM bank has 59). Held with a white key: that step's locks cleared (section 5). In step mode the white keys stay the steps on these pages: a step held and a knob turned locks it (0.53). Held alone for 0.4 s and let go: LOCKS: SEQ, HOLD A STEP (0.53; from 0.35 to 0.52 LOCK mode on or off, EDIT blinking while it was on; until 0.45 HOME led to the sound pages and a tap on EDIT was LOCK) |
+| SEL | The MIXER (section 4), from every page; SEL again: PAN (0.43, each track's place from left to right); again: FILTER (0.52, each track's filter, LP or HP); again: back to the page it was opened on (0.48: step mode as it was; a sound page, the track's own, another track chosen meanwhile or not). The keys mute and solo there in step mode too; a step held as SEL goes down: the mixer's knobs lock on it (0.53, section 5) |
+| SEQ | Step mode: every track on the screen, the white keys their steps (section 5). Lit while on. SEQ again (0.31): the selected track alone, a synth track's notes as a piano roll, a drum track's 64 steps; a third time: back to the page it was pressed on. Step mode stays on other pages (0.53): SEQ blinks there, and SEQ goes back to the grid |
 | PLAY | The sequencer: start, stop. Green on each beat while it plays; red while recording |
-| REC | Stopped: step recording; playing: live recording (section 5). Held SEQ, then REC: the selected track cleared (HOME + SEQ undoes it, 0.49) |
+| REC | Stopped: step recording; playing: live recording (section 5). Held while recording and a knob turned: a lock on the step playing (0.53); recording goes on. Held SEQ, then REC: the selected track cleared (HOME + SEQ undoes it, 0.49) |
 | MASTER | The volume, glided: no step in the sound |
 | SAVE | Tap: stores settings and pattern, the white keys lighting one after another, first to last (0.31). Hold: user preset slots; SELECT the sound's name, a place of Donetsk oblast (0.48); OCT-/+ changes page, a white key saves/replaces the slot once the slots show (0.49: a key before only shows them). Lit while changes remain unsaved (section 9) |
 
 **The pages' buttons (0.50).** The button of the page shown is lit, steady; which of its pages it is, the tabs say
 (until 0.49 its blink did: slow on its first page, faster on the next). Every page button works alike: from another
 page it opens its own (EDIT, GLO, FX, ARP: the one shown last); on its pages a tap opens the next, round; held, SELECT
-jumps through them either way, and letting go stays there. Blinking means something is going on: EDIT while LOCK
-mode is on, REC while recording. FX and ARP are half lit while the effect or the selected track's arp is on, so
+jumps through them either way, and letting go stays there. Blinking means something is going on: SEQ while step mode is
+on another page (0.53; EDIT in LOCK mode until 0.52), REC while recording. FX and ARP are half lit while the effect or the selected track's arp is on, so
 the open page's button is never mistaken for them. A screen reader hears the page and its place: PAGE MIDI, 2 OF 5
 (the bottom band no longer says PAGE MIDI: the tabs show it).
 
@@ -155,7 +157,7 @@ the terricons (0.46; until 0.45, on to OSC).
 the beat, and from the second tap TEMPO is the taps' average over the last four beats (TAP TEMPO and the BPM; the
 first says TAP AGAIN). A pause longer than 2.5 s starts a new count; it stays within 30 to 300 BPM. While the song
 plays it follows at once. SAVE keeps it, as TEMPO turned. A key held from another page still lets its note go; HOME
-held with a white key still picks a pattern, and in LOCK mode the white keys are still the steps. Following a MIDI
+held with a white key still picks a pattern. Following a MIDI
 clock in, the clock leads: a tap says TEMPO MIDI CLOCK and changes nothing.
 
 ### OSC (EDIT, 0.46)
@@ -221,8 +223,8 @@ OUTPUT:
   decays and is let go (a pluck, an acid line); down, the other way.
 - **The LFO** has CUTOFF as a fourth destination (MOD's LFO DEST: TIMBRE, MORPH, PITCH, CUTOFF): at full depth four
   octaves either way.
-- **CUTOFF can be locked on a step** (LOCK mode, section 5): the step's own cutoff, in Hz as it locks (LOCK CUTOFF
-  1.2K). The other knobs are the track's.
+- **Locked on a step** (section 5): CUTOFF (0.52), the step's own cutoff, in Hz as it locks (LOCK CUTOFF 1.2K);
+  RESONANCE, TYPE, and FLT MOD's ENV AMT and KEY TRACK too (0.53).
 - **Part of the track's sound:** SAVE keeps each track's, a user preset holds it, a factory preset brings it open; a
   sound saved before 0.52 loads with it open, and settings from before 0.52 have each track's open. A step's own sound
   (section 5) plays with its own filter.
@@ -327,7 +329,9 @@ back to the page the mixer was opened on. Each track is a strip, S1 to S4 then D
 | Black keys 1–8 | solo a track (again: not); several at once. While any track is soloed, only the soloed ones sound, whatever their mutes; the mutes come back as they were once no track is. The keys are lit while their track is soloed. Solos are not saved |
 | SELECT | pick the track K1 and K2 are for |
 
-The other keys do not play on the mixer. A silent track (muted, or another soloed) shows MUTE at the top of every
+The other keys do not play on the mixer, and in step mode the keys mute and solo here too (0.53). A step held on
+another page as SEL goes down stays held here: K1 and K2 lock VOL and SEND on it, and its locks show on the selected
+track's strip (section 5, Parameter locks). A silent track (muted, or another soloed) shows MUTE at the top of every
 page and its row red in step mode; a soloed one shows SOLO. The keys still play a silent track. Live recording goes on while muted. SEND and the mutes are saved with the settings
 (SAVE); settings saved before 0.26 have every track sent whole and none muted.
 
@@ -354,8 +358,8 @@ below), and again goes back to the page the mixer was opened on. Each track is a
 PAN places a track's own sound; what it sends through the effect (SEND) goes in as before, in the middle, and the
 reverb's and the echo's tails spread over both sides as they always have. The pan is constant power: a track at a
 side is 3 dB louder on that side than on either in the centre, and silent on the other, so it sounds as loud moved
-as it did in the middle. Every track in the centre, the sound is as before 0.43, sample for sample. PAN is not
-locked on a step (LOCK NOT ON THIS PAGE). Saved with the settings (SAVE); settings from before 0.43 have every track
+as it did in the middle. Every track in the centre, the sound is as before 0.43, sample for sample. PAN can be
+locked on a step (0.53, section 5: a step held, then SEL). Saved with the settings (SAVE); settings from before 0.43 have every track
 in the centre. In USB audio (section 10) the mix on 1-2 has the pans; each track's own input stays mono.
 
 ### FILTER (SEL a third time, 0.52)
@@ -383,8 +387,8 @@ goes back to the page the mixer was opened on. Each track is a strip:
 The filter is on the track as on a channel of a mixing desk: after its envelope and its fader (VOL), before its PAN
 and what it sends to the effect. Turned from LP to HP or back, K1 stops at OFF for a moment (turned on after a short
 pause, it goes on), so the track's own sound is easy to find. OFF, the filter is not run: the sound as before,
-sample for sample. Not locked on a step (LOCK NOT ON THIS PAGE). Saved with the settings (SAVE); settings from before
-0.52 have every track's OFF. In USB audio each track's own input has its filter.
+sample for sample. FILTER and RESONANCE can be locked on a step (0.53, section 5: a step held, then SEL). Saved with
+the settings (SAVE); settings from before 0.52 have every track's OFF. In USB audio each track's own input has its filter.
 
 ### GLO (GLO)
 
@@ -576,7 +580,7 @@ chain playing on its own, or a pattern left to run.
 
 A button or a knob ends the show and does what it does (PLAY stops at once, a knob turns): the page is back. The keys
 play on under it, and the show follows them; on the mixer and PAN pages they mute and solo as ever. Stopping ends
-it. It does not start in step mode, in LOCK mode, while recording, over a list, or on DEBUG. Its frames come as
+it. It does not start in step mode, while recording, over a list, or on DEBUG. Its frames come as
 HOME's do: about 30 a second, 10 while the sound takes 75 % or more of the time; the sound is never held up by it.
 
 ### Step mode (SEQ)
@@ -584,7 +588,10 @@ HOME's do: about 30 a second, 10 while the sound takes 75 % or more of the time;
 SEQ turns step mode on (SEQ lit), from any page: the screen shows every track, the 16 white keys are the steps of
 the page shown, and the keys no longer play. SEQ again shows the selected track alone (0.31, below), and a third
 time turns step mode off and goes back to the page it was pressed on; HOME turns it off and shows HOME's
-terricons; another page's button (LFO, ENV, FX, GLO) turns it off and opens that page.
+terricons. Another page's button (EDIT, LFO, ENV, SEL, FX, GLO, ARP) opens that page and step mode stays on (0.53;
+until 0.52 it ended): the white keys are still the steps there, the black keys the tracks, OCT- and OCT+ the pages
+of 16; a step held and a knob turned locks the knob on it (Parameter locks, below). SEQ blinks while step mode is on
+another page, four squares in the header; SEQ there goes back to the grid.
 
 The screen shows every track then, as the keys do, under TEMPO, SWING and LENGTH (small knobs at the page's top
 since 0.29; the engine in the header, the bottom band one line of state since 0.30.1): eight rows, 15 pixels apart
@@ -597,7 +604,7 @@ note flashing white as it begins. A held step is framed in white. The pages are 
 
 | Do | What happens |
 | --- | --- |
-| Tap a white key | Its step on (with the last note or chord you played: C4 before any; on a drum track, the drum's own note), or off |
+| Tap a white key | Its step on (with the last note or chord you played: C4 before any; on a drum track, the drum's own note), or off. Held longer than 0.4 s, or with a knob turned, a step on stays on (0.53) |
 | Hold a white key, turn K1 | Its notes up or down, a semitone a detent |
 | Hold a white key, turn K2 / K3 | Its VELOCITY / its DURATION, how many steps its notes last (1 to 64; 0.48: not LENGTH, the track's) |
 | The first eight black keys | Track S1, S2, S3, S4, D1, D2, D3, D4 |
@@ -669,24 +676,33 @@ It is saved with the settings.
 **Clearing a track:** hold SEQ and press REC: the selected track's steps all go off (its length stays), playing or
 stopped. SEQ let go then does not switch step mode.
 
-### Parameter locks (EDIT, 0.35)
+### Parameter locks (0.35; in step mode, 0.53)
 
-![LOCK on the OSC page, its padlock in the header (0.49); CHORDS' five tabs, OSC, SHAPE, DETAIL, MIX, OUTPUT: S1's step 3 held, INVERSION 35 and CHORD 97 locked on it (in the theme's colour, marked), WAVE the track's own 50; in the bottom band the 16 steps on the white keys, the notes in S1's colour, steps 3, 6 and 7 marked as locked, step 3 held; LOCK; STEP 3 LOCKS 2](img/screen-lock.png "LOCK")
+![Step mode on the OSC page, four squares in the header (0.53); CHORDS' five tabs, OSC, SHAPE, DETAIL, MIX, OUTPUT: S1's step 3 held, INVERSION 35 and CHORD 97 locked on it (in the theme's colour, marked), WAVE the track's own 50; in the bottom band the 16 steps on the white keys, the notes in S1's colour, steps 3, 6 and 7 marked as locked, step 3 held; STEP; STEP 3 LOCKS 2](img/screen-lock.png "Locks")
 
 A step can have its own value of a track's knobs: a parameter lock. It holds from the step until the track's next step
 that plays or locks; a step that plays without locks brings the track's own knobs back, and so does stopping.
 
-- **LOCK mode:** hold EDIT for 0.4 s and let it go (0.46; a tap until 0.45; a tap now opens the sound pages), EDIT
-  blinking while on (0.50; lit until 0.49), and a padlock in the header on every page (0.49). On every page the white keys are then the selected track's steps (OCT- and
-  OCT+ the other pages of 16), the black keys the tracks, as in step mode. A step locked or held is lit, one with a
-  note half lit. The bottom band shows the 16 steps (a note in the track's colour, a lock marked white) and LOCK.
+- **Where (0.53):** in step mode, on the knob's page: SEQ, then EDIT, LFO, ENV or SEL (step mode stays on, SEQ
+  blinking, four squares in the header). The white keys are the selected track's steps there (OCT- and OCT+ the other
+  pages of 16), the black keys the tracks. A step locked or held is lit, one with a note half lit. The bottom band
+  shows the 16 steps (a note in the track's colour, a lock marked white) and STEP. From 0.35 to 0.52 this was LOCK
+  mode (EDIT held for 0.4 s); it is gone, and EDIT held says LOCKS: SEQ, HOLD A STEP.
+- **A tap, a hold:** a tap on a step's white key puts it on or off, as on the grid. Held, the step is shown (STEP 3
+  LOCKS 2 CHORD, and OFF for a step that is off), its locks heard and on the page; let go after 0.4 s or after a knob
+  turned, it stays as it was.
 - **A lock:** hold a step (or several) and turn a knob: each held step locks it, from its own lock or the track's
   value. While held, the step's locks are heard and the page shows them: a locked knob's name and value in the theme's
-  colour, marked. Let go, the knobs show the track's own again.
+  colour, marked. Let go, the knobs show the track's own again. On the grid the knobs are still the step's notes,
+  VELOCITY and DURATION.
 - **What can lock:** OSC's three knobs; a synth track's ENV (ATTACK, DECAY, RELEASE) and MOD's LFO RATE and LFO DEPTH
-  (0.37); its filter's CUTOFF (0.52); a drum track's DRUM page (TUNE and its two knobs) and SHAPE; the mixer's VOL and
-  SEND (SEND locked on a step throws it into the effect). Elsewhere (LFO DEST, the filter's other knobs, the mixer's
-  FILTER, the effect, the arp, the sound's other pages) LOCK NOT ON THIS PAGE: those are not locked.
+  (0.37); its FILTER, CUTOFF (0.52), RESONANCE and TYPE, and FLT MOD's ENV AMT and KEY TRACK (0.53); a drum track's
+  DRUM page (TUNE and its two knobs) and SHAPE; the mixer's VOL and SEND (SEND locked on a step throws it into the
+  effect), PAN, FILTER and RESONANCE (0.53). Elsewhere (LFO DEST, the effect, the arp, GLO, the sound's other pages)
+  LOCK NOT ON THIS PAGE: those are not locked.
+- **The mixer's (0.53):** its keys mute and solo in step mode too, so hold the step on another page and press SEL
+  (again for PAN, again for FILTER) with it held: its locks show on the selected track's strip and the knobs lock it
+  (LOCK PAN L20, LOCK FILTER LP 4.6K). Let go, the strip shows the track's own.
 - **A step's own sound (0.51):** hold a step (or several) and turn PRESET: the presets' browser opens for the step,
   STEP 3 SOUND at its top (STEP 3 +2 with three held), on the step's sound, OWN SOUND first and then every sound the
   track can play, engine after engine; each chosen is the step's at once, heard while it is held. The step then plays
@@ -694,26 +710,28 @@ that plays or locks; a step that plays without locks brings the track's own knob
   locks over it. OWN SOUND takes it off, OCT- puts the steps' sounds back as they were when the browser opened;
   letting the steps go closes it. The track's own sound, its knobs, its preset and SAVE are untouched; VOL, SEND,
   PAN and the arp stay the track's. Up to 8 different sounds in a pattern (a ninth: 8 SOUNDS A PATTERN), each a
-  lock of its step; a sound saved again in its user slot plays as saved. In step mode a step held and PRESET turned
-  does the same.
+  lock of its step; a sound saved again in its user slot plays as saved.
 - **The step's sound's knobs (0.51):** while a step with a sound of its own is held, the sound pages show that
   sound: its engine in the header (lit) and under the tabs, its pages as the tabs, its knobs' names and values, its
   icon, STEP and its name in the bottom band instead of PRESET. A knob that can lock locks from the sound's value;
   the others only show it (LOCK NOT ON THIS PAGE). EDIT still goes through the track's own pages: OSC and OUTPUT are
   the sound's OSC and OUTPUT, the engine's own pages by their place (one it lacks: --).
-- **A lock without a note:** hold a step that is off and lock it: it changes the sound as the song passes it, without
-  a note (a pad's long chord moving under it).
-- **Recording the knobs:** in LOCK mode, recording live (REC while playing; REC shows HOME: open the knob's page), a
-  knob turned locks the step playing, heard at once: a move over several steps locks each of them.
-- **Clearing:** hold EDIT and press a step's white key: its locks go, its sound with them (LOCK mode stays as it
-  was). A step taken off in step mode loses its locks too; clearing a track (SEQ held, REC) clears its locks.
+- **A lock without a note:** on a page other than the grid, hold a step that is off and lock it: it stays off and
+  changes the sound as the song passes it, without a note (a pad's long chord moving under it).
+- **Recording the knobs (0.53):** recording live (REC while playing; REC shows HOME: open the knob's page), hold REC
+  and turn a knob: it locks the step playing, heard at once; a move over several steps locks each of them. Let REC go
+  after and recording goes on; a tap on REC still stops it. A knob turned without REC held only changes the sound
+  (until 0.52 every knob turned in LOCK mode locked).
+- **Clearing:** hold EDIT and press a step's white key: its locks go, its sound with them. A step tapped off loses
+  its locks too; clearing a track (SEQ held, REC) clears its locks. HOME + SEQ undoes each (0.53 for the first two).
 
-![A step's own sound: LOCK mode on the OSC page, CHORDS' step 3 held and PRESET turned; the browser for it, STEP 3 SOUND, ALL ENGINES; SPEECH's SHYROKYNE, INIT, YALTA framed, HORLIVKA, SLOVIANSK; STEP YALTA in the bottom band](img/screen-step-sound.png "A step's sound")
+![A step's own sound: step mode on the OSC page, CHORDS' step 3 held and PRESET turned; the browser for it, STEP 3 SOUND, ALL ENGINES; SPEECH's SHYROKYNE, INIT, YALTA framed, HORLIVKA, SLOVIANSK; STEP YALTA in the bottom band](img/screen-step-sound.png "A step's sound")
 ![The step held again: the page shows its sound, SPEECH (in the header lit, under the tabs, its icon), its tabs OSC, SHAPE, DETAIL, OUTPUT; SPECIES 35 and BANK 97 locked over it (marked), PHONEME its own 20; STEP YALTA, STEP 3 LOCKS 3 YALTA in the bottom band](img/screen-step-knobs.png "Its knobs")
 
 In step mode a step with locks has a white mark at its foot. A pattern holds up to 512 locks, saved with it (a step's
 sound is one); patterns saved before 0.35 load as they were, with none. A pattern with a step's sound loaded by a
-Terykons before 0.51, or with a CUTOFF lock by one before 0.52, loads without any of its locks.
+Terykons before 0.51, with a CUTOFF lock by one before 0.52, or with a lock 0.53 added (RESONANCE, TYPE, ENV AMT, KEY
+TRACK, PAN, the mixer's FILTER and RESONANCE) by one before 0.53, loads without any of its locks.
 
 ### Playing (PLAY)
 
@@ -983,7 +1001,7 @@ characters) and its kind: SYNTH, BASS, LEAD, PAD, PLUCK, KEYS, DRUM, FX, or USER
   sound chosen. ALGO (an engine by hand) closes it too.
 - **A sound changed after its preset** (a knob turned) keeps the preset's name with a * (until 0.27 it read
   CUSTOM). Loading a preset again, or saving the sound, clears it.
-- **A step held** (LOCK mode, or step mode) and PRESET turned: the browser is for that step's own sound, not the
+- **A step held** in step mode and PRESET turned: the browser is for that step's own sound, not the
   track's (0.51, section 5, Parameter locks).
 
 
@@ -1171,10 +1189,12 @@ AMOUNTs at 0 stop anything new going in; what is in rings out.
 **The installer doesn't find the FM-1:** a data cable, other MIDI apps and browser tabs closed, Chrome or Edge.
 Started but out of reach over USB: hold REC while switching on (update mode), then install.
 
-**The keys play no notes:** step mode is on (SEQ lit): press SEQ until it goes out (or HOME).
+**The keys play no notes:** step mode is on (SEQ lit, or blinking on another page): HOME, or SEQ until it goes out.
 
-**HOME doesn't reach the sound pages (0.46):** EDIT opens them now; HOME is home (the terricons, TEMPO). LOCK is EDIT
-held for 0.4 s.
+**HOME doesn't reach the sound pages (0.46):** EDIT opens them now; HOME is home (the terricons, TEMPO).
+
+**Where is LOCK? (0.53)** Gone: locks are made in step mode. SEQ, then the knob's page (EDIT, LFO, ENV, SEL), hold a
+step, turn the knob.
 
 **The sequencer plays nothing:** the steps past the LENGTH don't play (they show as dots); a MIDI clock coming in
 leads it (MIDI CLOCK on HOME): start it from there.

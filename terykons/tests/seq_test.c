@@ -561,9 +561,27 @@ int main(void)
             seq_lock_set_sound(&p, 3, 10, 0, -1);
             CHECK(seq_lock_sound(&p, 3, 10, 0) == -1 && seq_lock_mask(&p, 3, 10, 0) == 1u << SEQ_LK_OSC2, "a sound removed");
         }
+        {                                    /* (0.53) bank 1: past the first 16, a run of its own, its key's top bits */
+            CHECK(seq_lock_set(&p, 3, 10, SEQ_LK_MIX_RES, 77) == 0 && seq_lock_set(&p, 3, 10, SEQ_LK_RESONANCE, 9) == 0 &&
+                  seq_lock_set(&p, 7, 63, SEQ_LK_PAN, 100) == 0 && seq_locks_valid(&p), "bank 1's locks set");
+            CHECK(seq_lock_mask(&p, 3, 10, val) == (1u << SEQ_LK_OSC2 | 1u << SEQ_LK_RESONANCE | 1u << SEQ_LK_MIX_RES) &&
+                  val[SEQ_LK_MIX_RES] == 77 && val[SEQ_LK_RESONANCE] == 9 && seq_lock_get(&p, 7, 63, SEQ_LK_PAN) == 100,
+                  "a step's locks in both banks");
+            CHECK(SEQ_LOCK_PARAM(SEQ_LOCK_KEY(5, 33, SEQ_LK_MIX_FLT)) == SEQ_LK_MIX_FLT &&
+                  SEQ_LOCK_TRACK(SEQ_LOCK_KEY(5, 33, SEQ_LK_MIX_FLT)) == 5 &&
+                  SEQ_LOCK_KEY(5, 33, SEQ_LK_CUTOFF) == (5u << 10 | 33u << 4 | 15u), "the key's bank on top, bank 0 as before");
+            CHECK((SEQ_LOCK_KEY(0, 0, SEQ_LK_PAN) >> 10) >= SEQ_TRACKS, "bank 1 read by 0.52 as past the eighth track");
+            seq_lock_set(&p, 7, 63, SEQ_LK_PAN, -1);
+            p.lock[p.nlocks - 1u].key |= 7u << 13;   /* (a parameter past them all: refused) */
+            CHECK(!seq_locks_valid(&p), "a parameter past the last refused");
+            p.lock[p.nlocks - 1u].key &= (uint16_t)~(6u << 13);
+            CHECK(seq_locks_valid(&p), "and put back");
+        }
         seq_lock_set(&p, 3, 20, SEQ_LK_SEND, 0);
         seq_lock_clear(&p, 3, 10);
-        CHECK(seq_lock_get(&p, 3, 10, SEQ_LK_OSC2) == -1 && seq_lock_get(&p, 3, 20, SEQ_LK_SEND) == 0, "a step's cleared");
+        CHECK(seq_lock_get(&p, 3, 10, SEQ_LK_OSC2) == -1 && seq_lock_get(&p, 3, 10, SEQ_LK_MIX_RES) == -1 &&
+              seq_lock_get(&p, 3, 20, SEQ_LK_SEND) == 0, "a step's cleared, both banks");
+        seq_lock_set(&p, 3, 63, SEQ_LK_ENV_AMT, 60);
         seq_lock_clear(&p, 3, -1);
         CHECK(p.nlocks == 1 && seq_lock_get(&p, 0, 1, SEQ_LK_VOL) == 90, "a track's cleared");
         uint32_t n = 0;

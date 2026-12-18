@@ -1,14 +1,18 @@
-# LOCKS (0.35): parameter locks. EDIT tapped: LOCK mode, the white keys the steps on every page; a step held and a
-# knob turned (OSC's, a drum's DRUM and SHAPE, the mixer's VOL and SEND): a lock on it, heard while it is held; a step
-# off can hold locks (no note: its locks alone); EDIT held and a white key: that step's locks cleared. Playing, a
-# step's locks hold until the track's next step; recording live in LOCK mode, the knobs lock the step playing. Saved
+# LOCKS (0.35; 0.53: in step mode): parameter locks. SEQ: step mode, its keys the steps on every page but the mixer's
+# (there they mute and solo); past SEQ's grid a step held and a knob turned (OSC's, a drum's DRUM and SHAPE, ENV, the
+# LFO's RATE and DEPTH, FILTER and FLT MOD; the mixer's VOL, SEND, PAN, FILTER, RESONANCE with a step held as SEL went
+# down): a lock on it, heard while it is held; a step tapped goes on or off; a step off can hold locks (no note: its
+# locks alone); EDIT held and a white key: that step's locks cleared, HOME + SEQ puts them back. Playing, a step's
+# locks hold until the track's next step; recording live, a knob turned with REC held locks the step playing. Saved
 # with the pattern. tools/build.py terykons --host, then
 #   terykons/build/host/terykons_host terykons/tests/locks.txt terykons/build/host
 wait 600
 listen
-# S1's steps 1 and 3 on (step mode), as the locks' notes
+# S1's steps 1 and 3 on (step mode's grid), as the locks' notes
 tap SEQ
 wait 30
+expect step_mode 1
+expect page 8
 key 0 down 100 0
 wait 30
 key 0 up
@@ -16,23 +20,22 @@ key 4 down 100 0
 wait 30
 key 4 up
 wait 30
-tap SEQ
-wait 30
-tap SEQ
-wait 30
-# LOCK mode: EDIT held, lit (0.46; tapped before)
-press EDIT
-wait 450
-release EDIT
-wait 30
-said LOCK ON
-expect lock_mode 1
+expect step0 1
+expect step2 1
 expect locks 0
-# the OSC page: step 1 held (white key 1), K1 turned: TIMBRE locked on it, heard while it is held
+expect led.SEQ 2
+# held longer than a tap, untouched: looked at, still on (0.53; a tap takes it off)
+key 0 down 100 0
+wait 450
+key 0 up
+wait 30
+expect step0 1
+# EDIT: the OSC page, step mode still on (SEQ blinking), the keys the steps
 tap EDIT
 wait 30
-wait 30
 expect page 0
+expect step_mode 1
+# step 1 held (white key 1), K1 turned: TIMBRE locked on it, heard while it is held; let go, still on
 key 0 down 100 0
 wait 30
 said STEP 1
@@ -46,16 +49,39 @@ key 0 up
 wait 30
 expect lock_held 0
 expect lkon0 -1
-# a lock without a note: step 5 (off) held, MORPH up
+expect step0 1
+# a lock without a note: step 5 (off) held, MORPH up; let go, still off
 key 7 down 100 0
 wait 30
+said STEP 5 OFF
 turn K2 25
 wait 30
 key 7 up
 wait 30
 expect locks 2
 expect lk5_1 >-1
-# a step held, then cleared: step 3 TIMBRE locked, then EDIT held and its key: its locks gone, LOCK mode stays
+expect step4 0
+# a step tapped past the grid: step 7 on (the last chord), again off
+key 11 down 100 0
+wait 30
+key 11 up
+wait 30
+said STEP 7
+expect step6 1
+key 11 down 100 0
+wait 30
+key 11 up
+wait 30
+said STEP 7 OFF
+expect step6 0
+# held longer, untouched: as it was
+key 0 down 100 0
+wait 450
+key 0 up
+wait 30
+expect step0 1
+# a step held, then cleared: step 3 TIMBRE locked, then EDIT held and its key: its locks gone, step mode stays;
+# HOME + SEQ: back (UNDO), again gone (REDO)
 key 4 down 100 0
 wait 30
 turn K1 20
@@ -73,10 +99,50 @@ release EDIT
 wait 30
 said LOCKS CLEARED 3
 expect locks 2
-expect lock_mode 1
+expect step_mode 1
+expect page 0
+press HOME
+wait 30
+tap SEQ
+wait 30
+release HOME
+wait 30
+said UNDO PATTERN 1
+expect locks 3
+press HOME
+wait 30
+tap SEQ
+wait 30
+release HOME
+wait 30
+expect locks 2
+# a step with locks tapped off: its locks with it; HOME + SEQ: back, the step on
+key 4 down 100 0
+wait 30
+turn K1 20
+wait 30
+key 4 up
+wait 30
+expect locks 3
+key 4 down 100 0
+wait 30
+key 4 up
+wait 30
+expect step2 0
+expect locks 2
+press HOME
+wait 30
+tap SEQ
+wait 30
+release HOME
+wait 30
+expect step2 1
+expect locks 3
+expect page 0
 # a knob with no lock (the effect's HALL page) with a step held: not locked
 tap FX
 wait 30
+expect step_mode 1
 key 0 down 100 0
 wait 30
 turn K1 5
@@ -84,69 +150,174 @@ wait 30
 said LOCK NOT ON THIS PAGE
 key 0 up
 wait 30
-expect locks 2
+expect locks 3
+expect step0 1
+# EDIT held long: no LOCK mode now, a word on it; no page change
 tap EDIT
 wait 30
 expect page 0
-# playing: step 1's TIMBRE heard at step 1, the track's own again at step 3 (a note, no locks); step 5 (no note)
-# brings its MORPH; stopped, none
+press EDIT
+wait 450
+release EDIT
+wait 30
+said LOCKS: SEQ, HOLD A STEP
+expect page 0
+# FILTER (0.53): RESONANCE and TYPE locked on step 3; FLT MOD: ENV AMT
+soundpage 2
+wait 30
+expect page 20
+key 4 down 100 0
+wait 30
+turn K2 30
+wait 30
+said LOCK RESONANCE 30
+turn K3 1
+wait 30
+said LOCK TYPE BP
+key 4 up
+wait 30
+expect lk3_16 30
+expect lk3_17 1
+tap EDIT
+wait 30
+expect page 21
+key 4 down 100 0
+wait 30
+turn K1 10
+wait 30
+said LOCK ENV AMT +10
+key 4 up
+wait 30
+expect lk3_18 60
+expect locks 6
+soundpage 0
+wait 30
+expect page 0
+# playing: step 1's TIMBRE heard at step 1, step 3's own (put back by UNDO) at step 3, with its filter's locks;
+# step 5 (no note) brings its MORPH; stopped, none
 tap PLAY
 wait 60
 expect lkon0 >-1
+expect lkon16 -1
 wait 250
-expect lkon0 -1
+expect lkon0 85
+expect lkon16 30
 wait 250
 expect lkon1 >-1
+expect lkon16 -1
 tap PLAY
 wait 30
 expect lkon1 -1
-# recording live in LOCK mode (REC shows HOME: EDIT, the OSC page; 0.46, HOME again before): TIMBRE turned locks the step playing, heard
-# at once (a knob turned on as the steps pass locks each of them: its move recorded)
+# recording live (REC shows HOME: EDIT, the OSC page): TIMBRE turned alone is the track's own, not a lock; with REC
+# held it locks the step playing, heard at once; REC let go, still recording; tapped, it stops
+tap HOME
+wait 30
+expect step_mode 0
 tap PLAY
 wait 130
 tap REC
 wait 20
 said REC LIVE
 tap EDIT
-wait 30
-wait 110
+wait 140
 expect page 0
 turn K1 1
 wait 10
+expect locks 6
+press REC
+wait 10
+turn K1 1
+wait 10
 expect lkon0 >-1
-expect locks 3
+expect locks 7
+release REC
+wait 30
+expect rec 1
 tap REC
 wait 30
+expect rec 0
 tap PLAY
 wait 30
-# the mixer: SEND locked on a step; RETURN cannot be
+# the mixer in step mode: its keys mute and solo; a step held as SEL went down locks SEND (RETURN cannot be), then
+# PAN and FILTER
+tap SEQ
+wait 30
+expect step_mode 1
 tap SEL
 wait 30
+expect page 13
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+expect mute 257
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+expect mute 0
+expect locks 7
+tap SEL
+wait 30
+tap SEL
+wait 30
+tap SEL
+wait 30
+expect page 8
+expect step_mode 1
 key 2 down 100 0
 wait 30
+tap SEL
+wait 30
+expect page 13
 turn K2 -40
 wait 30
 said LOCK SEND 60%
 turn K3 5
 wait 30
 said LOCK NOT ON THIS PAGE
+tap SEL
+wait 30
+expect page 19
+turn K1 -20
+wait 30
+said LOCK PAN L20
+tap SEL
+wait 30
+expect page 22
+turn K1 -12
+wait 30
+said LOCK FILTER LP 4.6K
+turn K2 40
+wait 30
+said LOCK RESONANCE 70
 key 2 up
 wait 30
 expect lk2_8 60
+expect lk2_20 30
+expect lk2_21 38
+expect lk2_22 70
 tap SEL
 wait 30
-tap SEL
+expect step_mode 1
+# OCT+ in step mode past the grid: the next 16 steps on the keys
+tap EDIT
 wait 30
-tap SEL
-wait 30
-# OCT+ in LOCK mode: the next 16 steps on the keys
+expect page 0
 tap OCT+
 wait 30
 said PAGE 2
 key 0 down 100 0
 wait 30
-said STEP 17
+said STEP 17 OFF
 key 0 up
+wait 30
+expect step16 1
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+expect step16 0
 tap OCT-
 wait 30
 # a drum track: D1 (black key 5, a track as in step mode), its DRUM page's TUNE locked on step 1; S1 again
@@ -162,23 +333,41 @@ wait 30
 key 0 up
 wait 30
 expect lk1_3 >-1
-expect locks 5
+expect locks 12
 key 1 down 100 0
 wait 30
 key 1 up
 wait 1600
-# EDIT tapped again: LOCK off, the keys notes again
-press EDIT
-wait 450
-release EDIT
+# SEQ past the grid: the grid again (step mode on); again the track alone; again off, back to OSC
+tap SEQ
 wait 30
-said LOCK OFF
-expect lock_mode 0
-# SAVE, a reboot: the pattern's locks kept
-expect locks 5
+expect page 8
+expect step_mode 1
+tap SEQ
+wait 30
+expect step_mode 2
+tap SEQ
+wait 30
+expect step_mode 0
+expect page 0
+expect led.SEQ 0
+# HOME in step mode: off, the terricons
+tap SEQ
+wait 30
+tap EDIT
+wait 30
+expect step_mode 1
+tap HOME
+wait 30
+expect step_mode 0
+expect page 8
+# SAVE, a reboot: the pattern's locks kept, both banks
+expect locks 12
 tap SAVE
 wait 400
 reboot
 wait 600
-expect locks 5
+expect locks 12
 expect lk2_8 60
+expect lk2_22 70
+expect lk3_17 1

@@ -65,13 +65,15 @@ int seq_valid(const seq_pattern_t *p)
 /* ------------------------------------------------------------------ the parameter locks (0.35) --- */
 _Static_assert(SEQ_PATTERN_V018 == 4140u, "the pattern before its locks, as 0.18..0.34 saved it");
 
+_Static_assert(SEQ_LK_PARAMS <= 32, "a step's locks a bit each in seq_lock_mask's 32");
+
 int seq_locks_valid(const seq_pattern_t *p)
 {
     if (p->nlocks > SEQ_LOCKS)
         return 0;
     for (uint32_t i = 0; i < p->nlocks; i++) {
         const uint32_t k = p->lock[i].key;
-        if ((k & 15u) >= SEQ_LK_PARAMS || (k >> 10) >= SEQ_TRACKS || p->lock[i].value > 100u ||
+        if (SEQ_LOCK_PARAM(k) >= SEQ_LK_PARAMS || p->lock[i].value > 100u ||
             (i && k <= p->lock[i - 1u].key))
             return 0;
     }
@@ -147,24 +149,30 @@ int seq_lock_sound(const seq_pattern_t *p, uint32_t track, uint32_t step, uint32
 
 void seq_lock_clear(seq_pattern_t *p, uint32_t track, int32_t step)
 {
-    const uint16_t lo = step < 0 ? SEQ_LOCK_KEY(track, 0, 0) : SEQ_LOCK_KEY(track, step, 0);
-    const uint32_t hi = step < 0 ? SEQ_LOCK_KEY(track + 1u, 0, 0) : SEQ_LOCK_KEY(track, step + 1, 0);
-    const uint32_t a = lock_at(p, lo);
-    uint32_t b = a;
-    while (b < p->nlocks && p->lock[b].key < hi)
-        b++;
-    memmove(&p->lock[a], &p->lock[b], (p->nlocks - b) * sizeof p->lock[0]);
-    p->nlocks = (uint16_t)(p->nlocks - (b - a));
+    for (uint32_t bank = 0; bank < SEQ_LOCK_BANKS; bank++) {   /* (0.53: each bank's run) */
+        const uint16_t lo = SEQ_LOCK_KEY(track, step < 0 ? 0 : step, bank * 16u);
+        const uint32_t hi = SEQ_LOCK_KEY(track, step < 0 ? SEQ_STEPS - 1u : (uint32_t)step, bank * 16u + 15u) + 1u;
+        const uint32_t a = lock_at(p, lo);
+        uint32_t b = a;
+        while (b < p->nlocks && p->lock[b].key < hi)
+            b++;
+        memmove(&p->lock[a], &p->lock[b], (p->nlocks - b) * sizeof p->lock[0]);
+        p->nlocks = (uint16_t)(p->nlocks - (b - a));
+    }
 }
 
 uint32_t seq_lock_mask(const seq_pattern_t *p, uint32_t track, uint32_t step, uint8_t *val)
 {
     uint32_t mask = 0;
-    for (uint32_t i = lock_at(p, SEQ_LOCK_KEY(track, step, 0));
-         i < p->nlocks && p->lock[i].key >> 4 == (track << 6 | step); i++) {
-        mask |= 1u << (p->lock[i].key & 15u);
-        if (val)
-            val[p->lock[i].key & 15u] = p->lock[i].value;
+    for (uint32_t bank = 0; bank < SEQ_LOCK_BANKS; bank++) {   /* (0.53: each bank's run) */
+        const uint32_t run = SEQ_LOCK_KEY(track, step, bank * 16u) >> 4;
+        for (uint32_t i = lock_at(p, SEQ_LOCK_KEY(track, step, bank * 16u));
+             i < p->nlocks && (uint32_t)p->lock[i].key >> 4 == run; i++) {
+            const uint32_t q = SEQ_LOCK_PARAM(p->lock[i].key);
+            mask |= 1u << q;
+            if (val)
+                val[q] = p->lock[i].value;
+        }
     }
     return mask;
 }
