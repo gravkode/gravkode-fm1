@@ -120,7 +120,8 @@ static const char *const PARAM_NAME[PAGE_N][3] = {
     [PAGE_PAN] = {"PAN", "", ""},
     [PAGE_FILTER] = {"CUTOFF", "RESONANCE", "TYPE"},
     [PAGE_FLT_MOD] = {"ENV AMT", "KEY TRACK", ""},
-    [PAGE_MIX_FLT] = {"FILTER", "RESONANCE", ""}
+    [PAGE_MIX_FLT] = {"FILTER", "RESONANCE", ""},
+    [PAGE_DEMOS] = {"LOAD", "", ""}
 };
 static const char *const MIDI_IN_NAME[2] = {"SELECTED", "CHANNELS"};
 static const char *const CLOCK_NAME[4] = {"OFF", "IN", "OUT", "IN+OUT"};
@@ -148,10 +149,13 @@ static struct {
 
 /* the steps' sounds (SEQ_LK_SOUND, a preset's): those the pattern playing names, ready in RAM (the main loop's
  * step_sounds_update, from the presets), so that the audio interrupt takes one at its step as it takes a knob's lock;
- * a sound not among them (more than STEP_SOUNDS) plays the track's own. Each track's: the step's playing (snd_seq),
+ * a sound not among them (more than STEP_SOUNDS) plays the track's own. (0.57) Room for the pattern playing's and
+ * the queued one's, STEP_SOUNDS each (STEP_SOUND_SLOTS): the next one's in from its first step, even when every sound
+ * in both differs. Each track's: the step's playing (snd_seq),
  * the step held (snd_heard: over it; SND_OWN its own sound, a step without one held in LOCK mode), its index + 1, 0
  * none. The track's own sound (set) is never touched: its knobs, SAVE and the presets are its own */
-#define STEP_SOUNDS 8u
+#define STEP_SOUNDS 8u                   /* a pattern's, at most */
+#define STEP_SOUND_SLOTS (2u * STEP_SOUNDS)
 #define SND_OWN 0xFFu
 typedef struct {
     uint8_t used, engine, drum, mod_set;
@@ -160,12 +164,12 @@ typedef struct {
     uint8_t flt[PRESET_FLT_N];               /* its filter (one saved before: open) */
     grav_controls_t controls;
 } step_sound_t;
-static step_sound_t step_sound[STEP_SOUNDS];
+static step_sound_t step_sound[STEP_SOUND_SLOTS];
 static volatile uint8_t snd_seq[SYNTH_TRACKS], snd_heard[SYNTH_TRACKS];
 
 static uint32_t step_sound_find(uint32_t engine, int id, int drum)   /* index + 1, 0 none */
 {
-    for (uint32_t i = 0; i < STEP_SOUNDS; i++)
+    for (uint32_t i = 0; i < STEP_SOUND_SLOTS; i++)
         if (step_sound[i].used && step_sound[i].engine == engine && step_sound[i].id == id &&
             step_sound[i].drum == (uint8_t)!!drum)
             return i + 1u;

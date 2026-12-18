@@ -167,7 +167,7 @@ static void sound_tab_name(uint32_t i, char *title)
 }
 
 /* the tabs: the pages of a page's button, in its order (EDIT's: sound_pages); *at the page's place there */
-static const uint8_t TABS_GLO[] = {PAGE_GLO, PAGE_MIDI, PAGE_USB, PAGE_SCREEN, PAGE_DEBUG};
+static const uint8_t TABS_GLO[] = {PAGE_GLO, PAGE_MIDI, PAGE_USB, PAGE_SCREEN, PAGE_DEMOS, PAGE_DEBUG};
 static const uint8_t TABS_FX[] = {PAGE_FX_HALL, PAGE_FX_TAPE, PAGE_FX_ECHO};
 static const uint8_t TABS_ARP[] = {PAGE_ARP, PAGE_ARP_2};
 static const uint8_t TABS_SEL[] = {PAGE_MIXER, PAGE_PAN, PAGE_MIX_FLT};

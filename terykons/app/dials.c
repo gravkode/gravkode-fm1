@@ -257,8 +257,8 @@ static void knob_own(uint32_t i, knob_t *k)
         k->frac = (int32_t)theme_at() * 25600 / (int32_t)(THEMES - 1u);
         return;
     }
-    if (active_page == PAGE_USB) {           /* (0.42; 0.45: no knob) */
-        k->name = PARAM_NAME[PAGE_USB][i];
+    if (active_page == PAGE_USB || active_page == PAGE_DEMOS) {   /* (0.42; 0.45: no knob; DEMOS' K1 no dial) */
+        k->name = PARAM_NAME[active_page][i];
         k->frac = KNOB_NONE;
         return;
     }
@@ -364,8 +364,8 @@ static void dials_sync(void)
  * radius. (SEQ's are small, in the bottom band: draw_chips) */
 static int32_t knob_row(int32_t *h, int32_t *r)
 {
-    *h = active_page == PAGE_GLO || active_page == PAGE_MIDI || active_page == PAGE_USB || active_page == PAGE_SCREEN ?
-         84 : 96;
+    *h = active_page == PAGE_GLO || active_page == PAGE_MIDI || active_page == PAGE_USB || active_page == PAGE_SCREEN ||
+         active_page == PAGE_DEMOS ? 84 : 96;
     *r = 17;
     return 46;
 }
@@ -507,7 +507,7 @@ static int animate_dials(uint32_t now)
     if (!(IS_SOUND_PAGE(active_page) || active_page == PAGE_MOD || active_page == PAGE_ENV || IS_FX_PAGE(active_page) ||
           IS_ARP_PAGE(active_page) || active_page == PAGE_TEMPO ||
           active_page == PAGE_HOME || active_page == PAGE_GLO || active_page == PAGE_MIDI || active_page == PAGE_USB ||
-          active_page == PAGE_SCREEN ||
+          active_page == PAGE_SCREEN || active_page == PAGE_DEMOS ||
           IS_MIXER_PAGE(active_page)) ||
         ui.splash_until || list_open()) return 0;
     const uint32_t dt = now - ui.dial_at;
@@ -529,7 +529,7 @@ static int animate_dials(uint32_t now)
     ui.dial_at = now;
     if (active_page == PAGE_SCREEN)          /* (THEME and SKY: K3 none) */
         ui.dial_dirty &= 3u;
-    if (active_page == PAGE_USB)             /* (0.45: none) */
+    if (active_page == PAGE_USB || active_page == PAGE_DEMOS)   /* (0.45: none) */
         ui.dial_dirty = 0;
     if (!ui.dial_dirty) return 0;
     /* One 80-wide tile of the row per frame (~2.5 ms SPI), even when a preset changes all three values at once. */

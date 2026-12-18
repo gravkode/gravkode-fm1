@@ -39,6 +39,14 @@ int app_host_cmd(const char *cmd, const char *a, const char *b, const char *c, c
         app_say(m, bar ? bar : "");
         return 1;
     }
+#ifndef PLAT_WEB
+    if (!strcmp(cmd, "demos_new")) {         /* (0.57) demos_new 1: from the next power-on with nothing saved, a new
+                                              * FM-1 as it comes, the demos in 1..6 (0: as the tests start, none;
+                                              * the page's emulator: always as the FM-1) */
+        demos_new = (uint8_t)!!atoi(a);
+        return 1;
+    }
+#endif
     if (!strcmp(cmd, "splash")) {            /* the splash at power-on, as the FM-1 draws it (the pictures) */
         app_splash();
         return 1;
@@ -278,6 +286,8 @@ int app_expect(const char *what, int *got)
     else if (!strcmp(what, "locks"))         /* the pattern's locks; the steps held; a step's lock
                                               * (lk<step>_<param>, -1 none); a knob heard locked (lkon<param>, -1) */
         *got = (int)seq.pat.nlocks;
+    else if (!strcmp(what, "bpm"))           /* (0.57) the song's tempo */
+        *got = (int)seq.bpm;
     else if (!strcmp(what, "lock_held"))
         *got = (int)ui.lock_held;
     else if (!strcmp(what, "hint"))          /* SEQ's (1) or EDIT's (2) hint shown; 0 none */
@@ -304,7 +314,12 @@ int app_expect(const char *what, int *got)
         *got = 1;
         for (uint32_t i = 0; i < GRAV_CONTROL_BYTES; i++)
             if (set.controls[track_sel].value[i] != GRAV_AUTO) *got = 0;
-    } else if (!strcmp(what, "undo"))        /* a pattern to undo to (its number), -1 none */
+    } else if (!strncmp(what, "demo_at.", 8)) {   /* (0.57) demo N's (from 1) pattern, untouched, 0..15; -1 none */
+        demos_find();
+        *got = demo_at[(uint32_t)(atoi(what + 8) - 1) % DEMOS];
+    } else if (!strcmp(what, "demos_loading"))   /* those still to put, a bit each, and one being written (16) */
+        *got = demo_want | demo_writing << 4;
+    else if (!strcmp(what, "undo"))          /* a pattern to undo to (its number), -1 none */
         *got = undo_of;
     else if (!strcmp(what, "undo_sound"))    /* (a preset chosen last: HOME + SEQ swaps the sound it replaced) */
         *got = undo_sound;
@@ -321,7 +336,7 @@ int app_expect(const char *what, int *got)
     } else if (!strcmp(what, "snd_ready"))   /* the steps' sounds ready */
     {
         *got = 0;
-        for (uint32_t i = 0; i < STEP_SOUNDS; i++) *got += step_sound[i].used;
+        for (uint32_t i = 0; i < STEP_SOUND_SLOTS; i++) *got += step_sound[i].used;
     } else if (!strcmp(what, "pb_step"))     /* the browser open for a step's sound */
         *got = pb.open && pb.step;
     else if (!strncmp(what, "flt.", 4))      /* the selected synth track's filter's knob N (PRESET_FLT_*) */

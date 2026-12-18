@@ -36,7 +36,10 @@ FM-1's own panel and screen; the settings and the pattern stay across a power cy
 ![The FM-1's panel in Terykons: MASTER the volume, SELECT the track, PRESET the sounds, ALGO the engine; K1 to K3 the page's three knobs, K4 the pattern; OCT- and OCT+ the octave (in step mode the pages of steps); the buttons FX the effect, SEL the mixer, ENV the envelope, LFO the modulation, EDIT the sound, GLO the settings, HOME and its TEMPO, SAVE (held: the presets), ARP the arpeggio, SEQ the steps, PLAY start and stop, REC recording; the white keys numbered 1 to 16, the steps in step mode; the first eight black keys S1 to S4 and D1 to D4, the tracks in step mode](img/panel.png "The panel")
 
 1. **Install** Terykons from the site's installer page in Chrome or Edge, over USB (section 1). It starts on HOME:
-   the mine by night. A track's terricon rises there once it has steps; a new FM-1's patterns are empty.
+   the mine by night. A new FM-1 comes with six demos in patterns 1 to 6: PLAY plays the first, DUB TECHNO; hold
+   HOME and press white key 2 to 6 for HYPNOTIC TECHNO, BREAKBEAT, ELECTRO, HOUSE and AMBIENT (an FM-1 that ran
+   Terykons before keeps its own: GLO's DEMOS page puts them into its empty patterns, section 4). A track's terricon
+   rises once it has steps.
 2. **Play.** The keys play the selected track, S1 as it starts. SELECT picks the track: S1 to S4 are synths, D1 to
    D4 drums. ALGO picks the track's engine; PRESET goes through its sounds, every engine's, each heard as you turn.
    OCT- and OCT+ change the octave.
@@ -57,6 +60,8 @@ FM-1's own panel and screen; the settings and the pattern stay across a power cy
 
 ## Common tasks
 
+- **Get the demos back:** GLO until DEMOS, turn K1: those missing go into the empty patterns, none overwritten
+  (section 4).
 - **Pick a sound for a track:** SELECT the track, turn PRESET (OCT+ shows the engine's sounds alone, OCT- puts the
   one you had back; once the list has closed, HOME held and SEQ). For another engine, turn ALGO.
 - **Write a melody step by step:** stop, then REC. Play notes or chords: each fills the next step. SELECT skips a
@@ -121,8 +126,9 @@ From the top:
   on USB power. Terykons starts on HOME, the terricons (section 5).
 - **The tabs:** the pages of the open page's button, side by side, the one you are on filled in the theme's colour:
   EDIT's are the selected track's sound pages (OSC, the engine's own, a synth track's FILTER and FLT MOD, OUTPUT),
-  GLO's GLO, MIDI, USB, SCREEN and DEBUG, FX's HALL, TAPE and ECHO, ARP's ARP and ARP 2, SEL's MIXER, PAN and FILTER,
-  HOME's HOME and TEMPO (HOME's terricons have none: the whole screen is theirs); LFO's and ENV's one each. A 6-OP FM
+  GLO's GLO, MIDI, USB, SCREEN, DEMOS and DEBUG, FX's HALL, TAPE and ECHO, ARP's ARP and ARP 2, SEL's MIXER, PAN
+  and FILTER, HOME's HOME and TEMPO (HOME's terricons have none: the whole screen is theirs); LFO's and ENV's one
+  each. When the names do not fit in equal widths, each tab is as wide as its name. A 6-OP FM
   bank's 59 sound pages do not fit: a window of them round the one you are on, < and > at its ends, its place of how
   many at the right (21/59).
 - **The track selected** (S1 to S4, D1 to D4) and its engine, by its name, small, under the tabs (on the effect's
@@ -203,10 +209,10 @@ HOME's terricons, Terykons' main page, the song at a glance: section 5. In step 
 
 ![The TEMPO page tapped: TEMPO 123 lit, SWING 58%, LENGTH 16 as knobs; HOME BACK and ANY KEY TAP TEMPO in the bottom band, TAP TEMPO 123 under them](img/screen-tempo.png "TEMPO, tapped")
 
-From HOME's terricons, HOME again shows the song's time as knobs: **TEMPO** (K1, 30 to 300 BPM, the whole song's),
-**SWING** (K2, the selected track's, grey while it is the pattern's) and **LENGTH** (K3, the selected track's steps,
-1 to 64). They are the knobs HOME's terricons and step mode have too (section 5), shown here. HOME again goes back to
-the terricons.
+From HOME's terricons, HOME again shows the song's time as knobs: **TEMPO** (K1, 30 to 300 BPM, the whole song's;
+a demo brings its own, section 4), **SWING** (K2, the selected track's, grey while it is the pattern's) and **LENGTH**
+(K3, the selected track's steps, 1 to 64). They are the knobs HOME's terricons and step mode have too (section 5),
+shown here. HOME again goes back to the terricons.
 
 **Tap tempo.** On this page every key taps the tempo instead of playing (no note, no MIDI out). Tap along with the
 beat: the first two taps say TAP AGAIN; from the third, TEMPO is the taps' average over the last four beats, shown as
@@ -526,7 +532,7 @@ has its filter.
 
 ### GLO (GLO)
 
-![The GLO page: its tabs GLO, MIDI, USB, SCREEN, DEBUG, GLO filled; the voices of S1..S4 and those free, S1's VOICES MONO, VELOCITY ON, METRONOME REC; under them ID and VER, the package's identity and the firmware's version](img/screen-glo.png "The GLO page")
+![The GLO page: its tabs GLO, MIDI, USB, SCREEN, DEMOS, DEBUG, GLO filled; the voices of S1..S4 and those free, S1's VOICES MONO, VELOCITY ON, METRONOME REC; under them ID and VER, the package's identity and the firmware's version](img/screen-glo.png "The GLO page")
 
 The firmware and its global settings:
 
@@ -582,6 +588,37 @@ from before 0.44 have SHOW at 30 S. The splash at power-on (the logo) keeps its 
 settings are read.
 
 ![GLO's SCREEN page: THEME at TEAL, SKY at NIGHT, SHOW at 30 S, the eleven palettes' swatches under them, AMBER MONO's first, TEAL framed](img/screen-theme.png "The SCREEN page")
+
+### DEMOS (GLO again)
+
+![GLO's DEMOS page: DUB TECHNO, HYPNOTIC TECHNO, BREAKBEAT, ELECTRO, HOUSE and AMBIENT, each with what it shows (STEP ECHOES, A RUMBLE, A DX BASS, ROBOT TALK, SWEEPS, LONG NOTES) and the pattern K1 would put it into, INTO 1 to INTO 6](img/screen-demos.png "The DEMOS page")
+
+A new FM-1 (one with nothing saved yet) starts with six demos in patterns 1 to 6, each in another style, with a
+tempo and an effect of its own (HALL and ECHO, section 7): they become the song's as the demo comes in (turned while
+it plays, the demo keeps them). The first
+five give every note a sound of its own (a step's sound, section 5: a factory preset, its knobs locked over it), so
+they sound as made whatever sounds the tracks have, and their filter sweeps are a lock on each note, one a little
+further than the one before; AMBIENT plays the tracks' own sounds as a new FM-1 has them, three of its notes sounds
+of their own:
+
+| Pattern | Demo | What it shows |
+| --- | --- | --- |
+| 1 | DUB TECHNO, 120 | A Dm9 stab (CHORDS) off the beat and its echoes, written into the steps a dotted eighth apart, each quieter and darker (its velocity and CUTOFF); a sub (VA VCF), vinyl dust (PARTICLE), a grainy pad its LFO sways (GRAIN), a soft kick, a rim and hats, swung. Only the stab, the rim and the pad are sent to the effect: only they echo and ring |
+| 2 | HYPNOTIC TECHNO, 132 | Few sounds and the middle kept clear: a deep digital kick (SYN KICK) whose pitch falls from about 125 Hz to its body at 50 Hz, a rumble swelling after each (dark NOISE, its filter opening over the four bars), a vibraphone's motif of four notes every three steps against the four (6-OP: VIBE 1) through a band pass sweeping up; a blip once a bar and its echoes written into the steps, left and right (WAVESHAPING), wood in sevens (MODAL), a rim, clean hats on the off beats (the ring hat, more metal than noise), an open one once a bar |
+| 3 | BREAKBEAT, 120 | Electro breaks, deep and dark: a break (a deep kick off the grid, a snare with a body and its ghosts, dark hats on the off sixteenths, an open one every two bars), a plucked bass (6-OP: MORHOL TB1) whose riff answers itself in the second and fourth bars over a sub held under it (VA VCF), a brassy lead (WAVESHAPE) its resonant filter opening note by note over the four bars, a noise riser in the last bar |
+| 4 | ELECTRO, 126 | A robot's words (SPEECH: ELECTRONIC, MACHINE, SYNTHESIZER, VOLTAGE) answering a melody sung on vowels (SPEECH's formants, a vowel a note), an acid bass in octaves (VA VCF, its own filter moving), bleeps and their echo, an 808-like kick, a clap, a cowbell, swung |
+| 5 | HOUSE, 122 | Fm9, Dbmaj9, Bbm11, Eb6/9 stabbed (CHORDS, the CHORD on each) through a resonant filter opening over three bars and closing in the fourth; a DX e-piano's melody, a DX bass and an M1 pad (6-OP), a deep kick high passed away in the last bar, a clap, a shaker, the open hat brightening, swung |
+| 6 | AMBIENT, 120 | Long notes, slow envelopes, no drums; S1 a STRING MACHINE's sound, three of the melody's notes glass and a bell |
+
+They are ordinary patterns: play them, change them, clear them. GLO again after SCREEN opens DEMOS: each demo with
+its pattern, IN and its number where it is as it came, untouched; INTO and the pattern K1 would put it into
+otherwise. **K1** turned puts the demos missing into the empty patterns, one after another, the sound going on:
+DEMOS LOADING, then DEMOS IN and where each one is. A pattern with a step on is never touched, nor the one playing
+while it has unsaved changes, nor the one queued; a demo there already, untouched, is not put in twice. No empty
+pattern left: DEMOS NO EMPTY PATTERN. Playing, with the flash's spare room used up: DEMOS STOP TO LOAD (stopped, room
+is made). Putting them in forgets HOME + SEQ's undo: its memory holds each demo as it is written. Your own patterns
+play at the song's tempo and through its effect, whichever demo set them last (a new FM-1 without the demos starts with
+HALL and ECHO off).
 
 GLO once more opens DEBUG, the two cores' timings (section 11).
 
@@ -648,7 +685,8 @@ LENGTH (1 to 64): tracks of different lengths drift against each other and meet 
 note or a chord of up to four, its velocity and its length.
 
 A fresh FM-1's tracks are a lead (WAVESHAPE), a bass (VA VCF), chords (CHORDS) and a pluck (STRING), one voice each,
-and a kit: a kick (D1), a snare (D2), a closed hi-hat (D3) and an open one (D4).
+and a kit: a kick (D1), a snare (D2), a closed hi-hat (D3) and an open one (D4). AMBIENT, the demo in pattern 6, is
+written for these; the other demos bring sounds of their own.
 
 ### HOME: the terricons and the mine
 
@@ -842,7 +880,8 @@ that plays or locks; a step that plays without locks brings the track's own knob
   apply over it. OWN SOUND takes it off, OCT- puts the steps' sounds back as they were when the browser opened;
   letting the steps go closes it. The track's own sound, its knobs, its preset and SAVE are untouched; VOL, SEND,
   PAN and the arp stay the track's. Up to 8 different sounds in a pattern (a ninth: 8 SOUNDS A PATTERN), each a
-  lock of its step; a sound saved again in its user slot plays as saved.
+  lock of its step; a sound saved again in its user slot plays as saved. Playing, the pattern queued has its sounds
+  ready too, from its first step.
 - **The step's sound's knobs:** while a step with a sound of its own is held, the sound pages show that sound: its
   engine in the header (lit) and under the tabs, its pages as the tabs, its knobs' names and values, its icon, STEP
   and its name in the bottom band instead of PRESET. A knob that can lock locks from the sound's value; the others
@@ -913,7 +952,7 @@ Every track then starts from its first step. Picking the one playing again takes
 
 A pattern you leave is saved by itself, edits and all; while playing it is written into the flash a little at a
 time, without a gap in the sound, and the next one comes in once it is (a moment, at most a pattern later). An
-empty pattern starts with every track 16 steps long.
+empty pattern starts with every track 16 steps long. A new FM-1's first six are the demos (section 4, DEMOS).
 
 ### Timing and MIDI
 
@@ -1008,7 +1047,8 @@ TIMBRE (its exciter thins to a sparse crackle below the default), the 6-OP FM pa
 
 Terykons' effect is an echo in time with the tempo and the reverb of Mutable Instruments Beads, both coloured by Beads'
 media: digital, vintage or tape. The tracks go into it by their SEND (the mixer, section 4), in mono; what each does
-not send goes past it, dry. The echoes go on into the reverb; the reverb plays in stereo.
+not send goes past it, dry. The echoes go on into the reverb; the reverb plays in stereo. A demo brings an effect of
+its own (section 4): turned while it plays, the demo keeps it.
 
 FX opens its pages; pressed again, the next: HALL, TAPE, ECHO, round (FX held, SELECT jumps among them). From another
 page, FX goes back to the one shown last. Their tabs are over the lake, the selected track over its sky. Their three
@@ -1271,8 +1311,8 @@ Terykons has no Bluetooth or WiFi.
 CPU (bottom right) is the smoothed share of each audio block's time used by rendering. Terykons uses both of the
 FM-1's cores. With the effect off, the sounding Plaits voices are split between them. With the effect on, it runs on
 the second core, a 24-sample chunk behind the voices, while the first renders them; the voices go to whichever core
-has room. Nothing is added to the latency, and the sound is the same on one core or two. GLO five times opens DEBUG
-(after GLO, MIDI, USB and SCREEN), where K1 selects one/two-core processing and K2 resets peaks and counters. These two
+has room. Nothing is added to the latency, and the sound is the same on one core or two. GLO six times opens DEBUG
+(after GLO, MIDI, USB, SCREEN and DEMOS), where K1 selects one/two-core processing and K2 resets peaks and counters. These two
 choices are temporary.
 
 **396 MHz.** DEBUG's K3 picks the CPU's clock for the next start: 360 MHz (the FM-1's own, as it comes) or 396 MHz, a

@@ -69,6 +69,36 @@ static void draw_usb_page(void)
     cv_text(8, 130, &FONT_XS, "EACH TRACK DRY; THE COMPUTER PLAYS HERE TOO", C_GRAY);
 }
 
+/* GLO's DEMOS (0.57): the six, each with what it shows and its pattern: where it is (untouched), or where K1 would
+ * put it */
+static void draw_demos_page(void)
+{
+    char t[12], k[4];
+    int8_t to[DEMOS];
+    demos_plan(to);
+    int32_t x = 0;                           /* (what each shows: after the widest name) */
+    for (uint32_t d = 0; d < DEMOS; d++)
+        if (text_w(&FONT_S, DEMO_NAME[d]) > x)
+            x = text_w(&FONT_S, DEMO_NAME[d]);
+    x += 10 + 6;
+    cv_text(8, 30, &FONT_XS, "K1: THE DEMOS INTO EMPTY PATTERNS", C_GRAY);
+    for (uint32_t d = 0; d < DEMOS; d++) {
+        const int32_t y = 42 + (int32_t)d * 15;
+        cv_text(10, y, &FONT_S, DEMO_NAME[d], C_WHITE);
+        t[0] = 0;
+        text_cat(t, demo_at[d] >= 0 ? "IN " : to[d] >= 0 ? "INTO " : "NO ROOM");
+        if (demo_at[d] >= 0 || to[d] >= 0) {
+            int_text((demo_at[d] >= 0 ? demo_at[d] : to[d]) + 1, k);
+            text_cat(t, k);
+        }
+        const int32_t at = 230 - text_w(&FONT_XS, t);
+        if (x + text_w(&FONT_XS, DEMO_SHOWS[d]) <= at - 4)   /* (what it shows, if it fits before where it goes) */
+            cv_text(x, y + 2, &FONT_XS, DEMO_SHOWS[d], C_GRAY);
+        cv_text(at, y + 2, &FONT_XS, t, demo_at[d] >= 0 ? C_HI : to[d] >= 0 ? C_WHITE : C_DIM);
+    }
+    cv_text(8, 132, &FONT_XS, "NONE OVERWRITTEN, NONE TWICE", C_GRAY);
+}
+
 /* GLO's SCREEN: THEME as a knob; beside it every palette in the knob's order, five a row: a swatch of its two
  * colours and its name, the one shown framed */
 /* GLO's SCREEN: K1 THEME, K2 SKY; under the knobs every palette's swatch in THEME's order, the one shown

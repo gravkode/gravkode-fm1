@@ -83,9 +83,10 @@ static void draw_tab(int32_t x, int32_t y, int32_t w, const char *t, int on)
     cv_text(x + (w - text_w(&FONT_XS, t)) / 2, y + 1, &FONT_XS, t, on ? C_BLACK : C_GRAY);
 }
 
-/* the tabs, their top at y: the pages of the open page's button (EDIT's the sound's, GLO's five, FX's three ...),
+/* the tabs, their top at y: the pages of the open page's button (EDIT's the sound's, GLO's six, FX's three ...),
  * the open one filled, a line under them. All alike wide (a third of the line at most) when every name fits; else each
- * as wide as its name, and past the line's width a window round the open one, its place of how many at the right */
+ * as wide as its name (the room left shared out, while all fit), and past the line's width a window round the open
+ * one, its place of how many at the right */
 static void draw_tabs(int32_t y)
 {
     char t[24], k[8];
@@ -102,6 +103,22 @@ static void draw_tabs(int32_t y)
         for (uint32_t i = 0; i < n; i++) {
             tab_name(active_page, i, t);
             draw_tab(4 + (int32_t)i * eq, y, eq - 2, t, i == at);
+        }
+        return;
+    }
+    int32_t sum = 0;                         /* (0.57) not in equal widths: each as wide as its name, what is left
+                                              * shared out, if all fit so (GLO's six) */
+    for (uint32_t i = 0; i < n; i++) {
+        tab_name(active_page, i, t);
+        sum += text_w(&FONT_XS, t) + 6;
+    }
+    if (sum <= 232) {
+        const int32_t more = (232 - sum) / (int32_t)n;
+        for (uint32_t i = 0, x = 4; i < n; i++) {
+            tab_name(active_page, i, t);
+            const int32_t w = text_w(&FONT_XS, t) + 6 + more;
+            draw_tab((int32_t)x, y, w - 2, t, i == at);
+            x += (uint32_t)w;
         }
         return;
     }
@@ -410,6 +427,8 @@ static void draw_page(void)
         draw_midi_page();
     else if (active_page == PAGE_USB)
         draw_usb_page();
+    else if (active_page == PAGE_DEMOS)
+        draw_demos_page();
     else if (active_page == PAGE_SCREEN)
         draw_screen_page();
     else if (active_page == PAGE_DEBUG)

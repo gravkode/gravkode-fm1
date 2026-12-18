@@ -200,7 +200,7 @@ enum {
     PAGE_SHAPE,                          /* a drum track's: EDIT after its DRUM page (OSC's): SHAPE's knobs */
     PAGE_SOUND,
     PAGE_OUTPUT,
-    PAGE_SCREEN,                         /* GLO again: THEME, the screen's colours (GLO again: DEBUG) */
+    PAGE_SCREEN,                         /* GLO again: THEME, the screen's colours (GLO again: DEMOS) */
     PAGE_MIXER,                          /* SEL: the eight tracks' LEVEL, SEND, mutes; the effect's RETURN */
     PAGE_ARP,                            /* ARP: the selected track's arpeggiator: MODE, RATE, OCTAVES */
     PAGE_ARP_2,                          /* ARP again: GATE, HOLD */
@@ -212,6 +212,8 @@ enum {
     PAGE_FILTER,                         /* a synth track's sound: its filter's CUTOFF, RESONANCE, TYPE */
     PAGE_FLT_MOD,                        /* and its ENV AMT, KEY TRACK (before OUTPUT) */
     PAGE_MIX_FLT,                        /* SEL a third time: each track's FILTER (LP, HP), RESONANCE */
+    PAGE_DEMOS,                          /* (0.57) GLO again, after SCREEN: the demos into the empty patterns; again
+                                          * DEBUG */
     PAGE_N
 };
 #define IS_FX_PAGE(p) ((p) >= PAGE_FX_HALL && (p) <= PAGE_FX_ECHO)
@@ -229,7 +231,7 @@ static uint8_t arp_page = PAGE_ARP;      /* the ARP page shown last */
 static const char *const PAGE_NAME[PAGE_N] = {"OSC", "MOD", "ENV", "GLO", "HALL", "TAPE", "ECHO", "DEBUG",
                                               "HOME", "SHAPE", "DETAIL", "OUTPUT", "SCREEN", "MIXER", "ARP",
                                               "ARP 2", "TEMPO", "MIDI", "USB", "PAN", "FILTER",
-                                              "FLT MOD", "FILTER"};
+                                              "FLT MOD", "FILTER", "DEMOS"};
 static const char *page_name(uint32_t page);
 
 /* the controls by their names in plat.h, in its order */

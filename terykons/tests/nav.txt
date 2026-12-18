@@ -13,15 +13,15 @@ tap GLO
 wait 30
 expect page 3
 expect tab 0
-expect tabs 5
-said PAGE GLO, 1 OF 5
+expect tabs 6
+said PAGE GLO, 1 OF 6
 expect led.GLO 2
 expect led.HOME 0
 tap GLO
 wait 30
 expect page 17
 expect tab 1
-said PAGE MIDI, 2 OF 5
+said PAGE MIDI, 2 OF 6
 shot nav-midi.png
 # GLO held: SELECT jumps, let go no next page
 press GLO
@@ -34,7 +34,7 @@ release GLO
 wait 30
 expect page 12
 expect tab 3
-said PAGE SCREEN, 4 OF 5
+said PAGE SCREEN, 4 OF 6
 press GLO
 turn SELECT -4
 release GLO

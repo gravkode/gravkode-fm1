@@ -271,6 +271,31 @@ int main(void)
         s.want = SEQ_WANT_PLAY;
         run(&s, 100);
         CHECK(find(SEQ_EV_ON, 1) == grid(2.0 * step), "the song's tempo, not the pattern's: %u", find(SEQ_EV_ON, 1));
+        /* 0.57: one with a tempo of its own (a demo's) sets the song's as it comes in, loaded or queued; one
+         * without leaves it */
+        {
+            static seq_pattern_t own;
+            seq_defaults(&own);
+            own.flags = SEQ_PAT_TEMPO;
+            own.bpm = 172;
+            own.track[0].length = 2;
+            own.track[0].step[0].on = 1;
+            fresh(&s);
+            s.bpm = 90;
+            seq_load(&s, &own);
+            CHECK(s.bpm == 172, "loaded: its tempo, the song's: %u", s.bpm);
+            seq_load(&s, 0);
+            CHECK(s.bpm == 172, "an empty one loaded: the song's kept: %u", s.bpm);
+            own.bpm = 140;
+            s.next = 2;
+            s.next_src = &own;
+            s.next_ready = 1;
+            s.want = SEQ_WANT_PLAY;
+            run(&s, 300);                /* (an empty pattern's 16 steps at 172, then in) */
+            CHECK(s.pattern == 2 && s.bpm == 140, "queued: its tempo as it comes in: pattern %u, %u", s.pattern, s.bpm);
+            seq_replace(&s, 0);
+            CHECK(s.bpm == 140 && !(s.pat.flags & SEQ_PAT_TEMPO), "cleared: the song's kept, no tempo of its own");
+        }
     }
 
     /* a record saved, read back; 0.15's (one track) read into S1 */

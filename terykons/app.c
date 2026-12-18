@@ -21,6 +21,7 @@
 #include "app/voices.c"
 #include "app/midi.c"
 #include "app/render.c"
+#include "app/demos.c"
 #include "app/settings.c"
 #include "app/ui.c"
 #include "app/sound.c"

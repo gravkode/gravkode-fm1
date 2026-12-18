@@ -223,8 +223,10 @@ static void step_sound_open(void)
  * playing another); again whenever the pattern, its locks, the one queued or the user's sounds change */
 static uint32_t sound_gen;                   /* the user's sounds changed (a slot saved) */
 static void sounds_collect(const seq_pattern_t *pt, uint8_t *we, int8_t *wid, uint8_t *wd, uint32_t *n)
-{                                            /* the sounds its steps name, each once, after those already there */
-    for (uint32_t i = 0; i < pt->nlocks && *n < STEP_SOUNDS; i++) {
+{                                            /* the sounds its steps name, each once, after those already there (0.57:
+                                              * STEP_SOUNDS of its own at most, so the next one's have room too) */
+    const uint32_t top = *n + STEP_SOUNDS < STEP_SOUND_SLOTS ? *n + STEP_SOUNDS : STEP_SOUND_SLOTS;
+    for (uint32_t i = 0; i < pt->nlocks && *n < top; i++) {
         const seq_lock_t *l = &pt->lock[i];
         if (SEQ_LOCK_PARAM(l->key) != SEQ_LK_SOUND)
             continue;
@@ -244,8 +246,8 @@ static void step_sounds_update(void)
     static uint32_t edits = 0xFFFFFFFFu, gen = 0xFFFFFFFFu;
     static uint8_t pattern = 0xFFu;
     static const seq_pattern_t *queued;
-    uint8_t we[STEP_SOUNDS], wd[STEP_SOUNDS];
-    int8_t wid[STEP_SOUNDS];
+    uint8_t we[STEP_SOUND_SLOTS], wd[STEP_SOUND_SLOTS];
+    int8_t wid[STEP_SOUND_SLOTS];
     uint32_t n = 0;
     const seq_pattern_t *next = seq.next != SEQ_NO_PATTERN && seq.next_ready ? seq.next_src : 0;
     if (next && !seq_locks_valid(next))      /* (one saved before its locks: none) */
@@ -261,7 +263,7 @@ static void step_sounds_update(void)
     sounds_collect(&seq.pat, we, wid, wd, &n);   /* the one playing's, then the next one's */
     if (next)
         sounds_collect(next, we, wid, wd, &n);
-    for (uint32_t i = 0; i < STEP_SOUNDS; i++) {   /* those not named (or changed) let go */
+    for (uint32_t i = 0; i < STEP_SOUND_SLOTS; i++) {   /* those not named (or changed) let go */
         uint32_t j = 0;
         while (j < n && !(we[j] == step_sound[i].engine && wid[j] == step_sound[i].id && wd[j] == step_sound[i].drum))
             j++;
@@ -280,9 +282,9 @@ static void step_sounds_update(void)
         uint32_t i = 0;
         if (step_sound_find(we[j], wid[j], wd[j]) || !preset_get(&user_presets, we[j], wd[j], wid[j], &p))
             continue;
-        while (i < STEP_SOUNDS && step_sound[i].used)
+        while (i < STEP_SOUND_SLOTS && step_sound[i].used)
             i++;
-        if (i == STEP_SOUNDS)
+        if (i == STEP_SOUND_SLOTS)
             break;
         memset(&ss, 0, sizeof ss);
         ss.used = 1;

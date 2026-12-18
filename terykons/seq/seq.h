@@ -36,7 +36,8 @@ typedef struct {
     uint8_t length;                      /* steps that play, 1..SEQ_STEPS */
     uint8_t swing;                       /* (0.25) its own swing, SEQ_SWING_MIN..MAX; 0 (as saved before): the
                                           * pattern's */
-    uint8_t rsv[2];
+    uint8_t fx[2];                       /* (0.57) two of its pattern's own effect's values (SEQ_PAT_FX: seq_pat_fx);
+                                          * 0 as saved before (rsv) */
     seq_step_t step[SEQ_STEPS];
 } seq_track_t;
 
@@ -68,6 +69,15 @@ _Static_assert(SEQ_LK_PARAMS <= 128, "a lock's parameter in its key's low four b
                                                     (uint32_t)(step) << 4 | ((uint32_t)(param) & 15u)))
 #define SEQ_LOCK_PARAM(key) (((uint32_t)(key) & 15u) | ((uint32_t)(key) >> 13) << 4)
 #define SEQ_LOCK_TRACK(key) ((uint32_t)(key) >> 10 & 7u)
+/* (0.57) a pattern with a tempo of its own (the demos): bpm the song's from the moment it comes in (loaded,
+ * replaced); turned while it plays, its own too */
+#define SEQ_PAT_TEMPO 1u
+/* (0.57) a pattern with an effect of its own (the demos): up to SEQ_PAT_FX_MAX values (the app's: its effect's knobs),
+ * two in each track (seq_track_t.fx); the song's effect from the moment it comes in, turned while it plays its own too */
+#define SEQ_PAT_FX 2u
+#define SEQ_PAT_FX_MAX (2u * SEQ_TRACKS)
+#define seq_pat_fx(p, i) ((p)->track[(i) >> 1].fx[(i) & 1u])
+
 typedef struct {
     uint16_t key;                        /* SEQ_LOCK_KEY */
     uint8_t value;                       /* 0..100 */
@@ -77,10 +87,10 @@ typedef struct {
 typedef struct {
     uint32_t magic;                      /* SEQ_MAGIC */
     uint16_t bpm;                        /* the tempo it was saved with (SEQ_BPM_MIN..MAX); since 0.18 the song's
-                                          * tempo is seq_t's, every pattern's */
+                                          * tempo is seq_t's, every pattern's (0.57: but one with SEQ_PAT_TEMPO) */
     uint8_t swing;                       /* SEQ_SWING_MIN..MAX: the first of each pair of steps' share, in %: every
                                           * track's but those with their own (seq_track_t.swing) */
-    uint8_t rsv;
+    uint8_t flags;                       /* (0.57) SEQ_PAT_*; 0 as saved before (rsv) */
     seq_track_t track[SEQ_TRACKS];
     uint32_t drum_magic;                 /* SEQ_MAGIC_DRUMS: the end of the drum tracks' record */
     uint16_t nlocks;                     /* (0.35) its parameter locks; a pattern saved before has none */

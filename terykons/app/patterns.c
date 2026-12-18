@@ -51,8 +51,46 @@ static void pattern_copy(void)
     ui.redraw = 1;
 }
 
+/* (0.57) a pattern with an effect of its own (the demos, SEQ_PAT_FX): its effect the song's as it comes in (loaded,
+ * queued, pasted, undone): its knobs (FX_N) and TAPE's QUALITY after them; values out of range leave the song's */
+_Static_assert(FX_N + 1u <= SEQ_PAT_FX_MAX, "the effect's values in a pattern's tracks");
+static void pattern_fx_in(void)
+{
+    if (!(seq.pat.flags & SEQ_PAT_FX))
+        return;
+    for (uint32_t i = 0; i < FX_N; i++)
+        if (seq_pat_fx(&seq.pat, i) > (i == FX_ECHO_TIME ? GRAV_ECHO_TIMES - 1u : 100u) ||
+            seq_pat_fx(&seq.pat, FX_N) >= GRAV_FX_QUALITIES)
+            return;
+    for (uint32_t i = 0; i < FX_N; i++)
+        fx_params[i] = seq_pat_fx(&seq.pat, i);
+    fx_quality = seq_pat_fx(&seq.pat, FX_N);
+}
+
+static void pattern_fx_keep(void)            /* each frame: the effect turned while such a pattern plays, its own too */
+{
+    if (!(seq.pat.flags & SEQ_PAT_FX))
+        return;
+    uint32_t f = plat_lock();
+    if (seq.pattern + 1u == ui.shown_pattern && (seq.pat.flags & SEQ_PAT_FX)) {   /* (not one just come in, its
+                                                       * effect not yet the song's) */
+        int changed = 0;
+        for (uint32_t i = 0; i <= FX_N; i++) {
+            const uint8_t v = (uint8_t)(i < FX_N ? fx_params[i] : fx_quality);
+            if (seq_pat_fx(&seq.pat, i) != v) {
+                seq_pat_fx(&seq.pat, i) = v;
+                changed = 1;
+            }
+        }
+        if (changed)
+            seq.edits++;
+    }
+    plat_unlock(f);
+}
+
 static void pattern_replaced(void)           /* (the tracks' locks heard so far: none, the new steps bring theirs) */
 {
+    pattern_fx_in();
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {
         lock_seq[t].mask = 0;
         snd_seq[t] = 0;
@@ -245,6 +283,147 @@ static uint32_t patterns_used(void)          /* a bit for each pattern with a st
     return (used_mask & ~(1u << seq.pattern)) | (seq_has_steps(&seq.pat) ? 1u << seq.pattern : 0u);
 }
 
+/* GLO's DEMOS (0.57): K1 puts the demos missing into the empty patterns, one after another as a save goes (the sound
+ * on), each built in undo_pat (the undo kept lost: its room); none overwritten, none twice */
+static uint8_t demo_want;                    /* those still to put, a bit each */
+static uint8_t demo_writing, demo_said;      /* the bank writing one (into demo_to); "STOP TO LOAD" said */
+static uint8_t demo_to;
+static int8_t demo_at[DEMOS];                /* where each is (its sum's pattern), -1 none: demos_find's */
+
+static int demo_room(uint32_t n, uint32_t used)   /* a pattern for one: no step on, not the one queued; the one playing
+                                                   * only as it is saved */
+{
+    return !(used >> n & 1u) && n != seq.next && (n != seq.pattern || seq.edits == seq.saved);
+}
+
+static void demos_find(void)                 /* demo_at, afresh once the patterns have changed */
+{
+    static uint32_t seen = 0xFFFFFFFFu, edits, pattern;
+    if (seen == bank.seq && edits == seq.edits && pattern == seq.pattern)
+        return;
+    seen = bank.seq;
+    edits = seq.edits;
+    pattern = seq.pattern;
+    for (uint32_t d = 0; d < DEMOS; d++)
+        demo_at[d] = -1;
+    for (uint32_t n = 0; n < BANK_PATTERNS; n++) {
+        const seq_pattern_t *p = n == seq.pattern ? &seq.pat : bank_pattern(&bank, n);
+        if (!p || !seq_has_steps(p))
+            continue;
+        const uint32_t h = demo_sum_of(p);
+        for (uint32_t d = 0; d < DEMOS; d++)
+            if (demo_at[d] < 0 && h == demo_sum[d]) {
+                demo_at[d] = (int8_t)n;
+                break;
+            }
+    }
+}
+
+/* where the demos missing would go: each its pattern, -1 none (no room left) */
+static void demos_plan(int8_t *to)
+{
+    const uint32_t used = patterns_used();
+    uint32_t n = 0;
+    demos_find();
+    for (uint32_t d = 0; d < DEMOS; d++) {
+        to[d] = -1;
+        if (demo_at[d] >= 0)
+            continue;
+        while (n < BANK_PATTERNS && !demo_room(n, used))
+            n++;
+        if (n < BANK_PATTERNS)
+            to[d] = (int8_t)n++;
+    }
+}
+
+static void demos_said_where(void)           /* all in: where; else, no room for the rest */
+{
+    char t[24], k[4];
+    demos_find();
+    t[0] = 0;
+    text_cat(t, "IN");
+    for (uint32_t d = 0; d < DEMOS; d++) {
+        if (demo_at[d] < 0) {
+            app_say("DEMOS", "NO ROOM FOR ALL");
+            return;
+        }
+        int_text(demo_at[d] + 1, k);
+        text_cat(t, " ");
+        text_cat(t, k);
+    }
+    app_say("DEMOS", t);
+}
+
+static void demos_turn(int32_t e)
+{
+    int8_t to[DEMOS];
+    uint32_t want = 0;
+    (void)e;
+    if (demo_want || demo_writing) {
+        app_say("DEMOS", "LOADING");
+        return;
+    }
+    demos_plan(to);
+    for (uint32_t d = 0; d < DEMOS; d++)
+        if (demo_at[d] < 0 && to[d] >= 0)
+            want |= 1u << d;
+    if (want) {
+        demo_want = (uint8_t)want;
+        demo_said = 0;
+        app_say("DEMOS", "LOADING");
+    } else if (demo_at[0] >= 0 && demo_at[1] >= 0 && demo_at[2] >= 0 && demo_at[3] >= 0)
+        demos_said_where();
+    else
+        app_say("DEMOS", "NO EMPTY PATTERN");
+}
+
+static void demos_next(void)                 /* (patterns: the bank idle, nothing queued) the next one, into the first
+                                              * pattern with room */
+{
+    int8_t to[DEMOS];
+    uint32_t d = 0;
+    demos_plan(to);
+    while (d < DEMOS && !(demo_want >> d & 1u && to[d] >= 0))
+        d++;
+    if (d == DEMOS) {                        /* (no room left, or each there by now) */
+        demo_want = 0;
+        demos_said_where();
+    } else if (bank_begin(&bank, (uint32_t)to[d]) == 0) {
+        undo_of = -1;                        /* (its room taken) */
+        undo_done = 0;
+        demo_build(d, &undo_pat);
+        demo_to = (uint8_t)to[d];
+        demo_writing = 1;
+        demo_want &= (uint8_t)~(1u << d);
+    } else if (!seq.playing) {
+        bank_tidy(&bank);                    /* stopped: room made now */
+    } else if (!demo_said) {
+        demo_said = 1;
+        app_say("DEMOS", "STOP TO LOAD");
+    }
+}
+
+static void demo_written(int ok)             /* (patterns: the bank done) the one playing, empty, is the demo now, as
+                                              * saved */
+{
+    demo_writing = 0;
+    if (!ok) {
+        demo_want = 0;
+        app_say("DEMOS", "FAILED");
+        return;
+    }
+    if (demo_to == seq.pattern && seq.edits == seq.saved) {
+        uint32_t f = plat_lock();
+        seq_replace(&seq, &undo_pat);
+        pattern_replaced();
+        seq.saved = seq.edits;
+        plat_unlock(f);
+    }
+    if (!demo_want)
+        demos_said_where();
+    ui.redraw = 1;
+}
+
 /* the patterns, each frame: the one playing saved when it is left (or on SAVE), a few pages a frame (the sound goes
  * on); the next one readied for the audio interrupt (stopped: in at once); the stale copies erased once nothing has
  * sounded for 3 s (an erase stops the sound for a moment) */
@@ -261,8 +440,11 @@ static void patterns(void)
             pattern_pick((int32_t)program);
     }
     if (bank_busy(&bank)) {
-        const int r = bank_step(&bank, &seq.pat, 8u);   /* (each page a moment with interrupts off) */
-        if (r > 0 && ui.bank_copy) {         /* the copy: ready to paste */
+        const int r = bank_step(&bank, demo_writing ? &undo_pat : &seq.pat, 8u);   /* (each page a moment with
+                                                                                     * interrupts off) */
+        if (r != 0 && demo_writing) {        /* a demo (GLO's DEMOS) */
+            demo_written(r > 0);
+        } else if (r > 0 && ui.bank_copy) {         /* the copy: ready to paste */
             ui.bank_copy = 0;
             clip_from = copy_from;
             ui.redraw = 1;
@@ -297,6 +479,8 @@ static void patterns(void)
             ui.full_said = 1;
             app_say("PATTERN", "STOP TO SAVE");
         }
+    } else if (demo_want && seq.next == SEQ_NO_PATTERN) {
+        demos_next();
     } else if (!dirty) {
         if (ui.save_req) {
             ui.save_req = 0;
@@ -323,7 +507,9 @@ static void patterns(void)
         ui.shown_pattern = (uint8_t)(seq.pattern + 1u);
         ui.step_held = -1;
         ui.redraw = 1;
+        pattern_fx_in();
     }
+    pattern_fx_keep();
     if (seq.next != SEQ_NO_PATTERN && now - ui.blink_at >= 250u) {   /* the next one blinks */
         ui.blink_at = now;
         ui.redraw = 1;

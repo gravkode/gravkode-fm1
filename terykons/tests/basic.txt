@@ -167,7 +167,7 @@ expect prs >40
 shot touch.png
 key 7 up
 wait 50
-# no radio: GLO five times opens DEBUG (MIDI, USB and SCREEN between), Bluetooth stays off, and the keys go out over
+# no radio: GLO six times opens DEBUG (MIDI, USB, SCREEN and DEMOS between), Bluetooth stays off, and the keys go out over
 # USB alone
 listen
 tap GLO
@@ -184,6 +184,10 @@ tap GLO
 wait 30
 said PAGE SCREEN
 expect page 12
+tap GLO
+wait 30
+said PAGE DEMOS
+expect page 23
 tap GLO
 wait 30
 said PAGE DEBUG

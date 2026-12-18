@@ -346,6 +346,12 @@ uint32_t seq_length(const seq_pattern_t *p)
     return n ? n : SEQ_PAGE;
 }
 
+static void own_tempo(seq_t *s)          /* (0.57) a pattern with its own tempo: the song's now */
+{
+    if (s->pat.flags & SEQ_PAT_TEMPO)
+        s->bpm = s->pat.bpm;
+}
+
 void seq_load(seq_t *s, const seq_pattern_t *src)
 {
     if (src)
@@ -354,6 +360,7 @@ void seq_load(seq_t *s, const seq_pattern_t *src)
         seq_defaults(&s->pat);
     if (!seq_locks_valid(&s->pat))       /* (0.35: one saved before its locks: the flash erased past it, none) */
         s->pat.nlocks = 0;
+    own_tempo(s);
     steps_reset(s);
 }
 
@@ -368,6 +375,7 @@ void seq_replace(seq_t *s, const seq_pattern_t *src)
         seq_defaults(&s->pat);
     if (!seq_locks_valid(&s->pat))
         s->pat.nlocks = 0;
+    own_tempo(s);
 }
 
 /* a track's step: its notes start at at_q8 (one already sounding on the track is ended first), and end gate later */

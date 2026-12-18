@@ -296,12 +296,25 @@ static void step_turn(uint32_t index, int32_t e)
     step_write(s, &st);
 }
 
+/* the song's tempo set (TEMPO turned, tapped); (0.57) a pattern with its own (a demo's), its own too: an edit of it,
+ * saved with it */
+static void tempo_put(int32_t bpm)
+{
+    seq.bpm = (uint16_t)clamp(bpm, SEQ_BPM_MIN, SEQ_BPM_MAX);
+    if ((seq.pat.flags & SEQ_PAT_TEMPO) && seq.pat.bpm != seq.bpm) {
+        uint32_t f = plat_lock();
+        seq.pat.bpm = seq.bpm;
+        seq.edits++;
+        plat_unlock(f);
+    }
+}
+
 /* SEQ's knobs: K1 TEMPO, K2 SWING, K3 LENGTH */
 static void seq_turn(uint32_t index, int32_t e)
 {
     char t[12];
     if (index == 0u) {                       /* the song's (a setting) */
-        seq.bpm = (uint16_t)clamp((int32_t)seq.bpm + e, SEQ_BPM_MIN, SEQ_BPM_MAX);
+        tempo_put((int32_t)seq.bpm + e);
         int_text(seq.bpm, t);
         app_say("TEMPO", t);
         set_dirty = 1;

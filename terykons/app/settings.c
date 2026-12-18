@@ -320,6 +320,7 @@ void app_init(void)
     undo_done = 0;
     undo_sound = 0;
     memset(algo_kept, 0, sizeof algo_kept);
+    demos_init();
     if (bank_count(&bank, BANK_LIVE) == (bank_pattern(&bank, BANK_CLIP) ? 1u : 0u)) {   /* (the copy is no pattern) */ /* none yet: 0.17's pattern and before (OBJ_SEQ, OBJ_DRUMS) is pattern 1 */
         union { seq_record_t r; seq_pattern_v1_t v1; seq_drum_record_t d; } rec;
         const int n = plat_store_load(OBJ_SEQ, &rec, sizeof rec);
@@ -338,6 +339,16 @@ void app_init(void)
                     ;
             set.pattern = 0;
             if (plat_store_save(OBJ_SETTINGS, &set, sizeof set) == 0)   /* (the tempo with it, at once) */
+                loaded = (int)sizeof set;
+        } else if (loaded <= 0 && demos_new) {   /* (0.57) a new FM-1, no settings saved yet: the demos in 1..6, and
+                                              * the settings saved (not new from now on, its patterns cleared or not) */
+            for (uint32_t d = 0; d < DEMOS; d++) {
+                demo_build(d, &undo_pat);
+                if (bank_begin(&bank, d) == 0)   /* (every stale slot erased above: room for them) */
+                    while (bank_step(&bank, &undo_pat, BANK_SLOT / BANK_PAGE) == 0)
+                        ;
+            }
+            if (plat_store_save(OBJ_SETTINGS, &set, sizeof set) == 0)
                 loaded = (int)sizeof set;
         }
     }

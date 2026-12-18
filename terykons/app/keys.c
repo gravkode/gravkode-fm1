@@ -23,7 +23,8 @@ static uint32_t page_button(uint32_t page)   /* the button that opens a page */
 {
     return page == PAGE_HOME || page == PAGE_TEMPO ? B_HOME : IS_SOUND_PAGE(page) ? B_EDIT : page == PAGE_MOD ? B_LFO :
            page == PAGE_ENV ? B_ENV :
-           page == PAGE_GLO || page == PAGE_MIDI || page == PAGE_USB || page == PAGE_SCREEN || page == PAGE_DEBUG ? B_GLO :
+           page == PAGE_GLO || page == PAGE_MIDI || page == PAGE_USB || page == PAGE_SCREEN || page == PAGE_DEMOS ||
+           page == PAGE_DEBUG ? B_GLO :
            IS_MIXER_PAGE(page) ? B_SEL :
            IS_ARP_PAGE(page) ? B_ARP : B_FX;
 }
@@ -289,7 +290,8 @@ static void page_open(uint32_t k)            /* a page's button: its page (HOME,
     }
     if (k == B_GLO)                          /* GLO: GLO, again DEBUG, and back */
         glo_page = active_page == PAGE_GLO ? PAGE_MIDI : active_page == PAGE_MIDI ? PAGE_USB :   /* (0.39, 0.42) */
-                   active_page == PAGE_USB ? PAGE_SCREEN : active_page == PAGE_SCREEN ? PAGE_DEBUG :
+                   active_page == PAGE_USB ? PAGE_SCREEN : active_page == PAGE_SCREEN ? PAGE_DEMOS :
+                   active_page == PAGE_DEMOS ? PAGE_DEBUG :
                    active_page == PAGE_DEBUG ? PAGE_GLO : glo_page;
     if (k == B_ARP && IS_ARP_PAGE(active_page))   /* ARP again: its other page */
         arp_page = active_page == PAGE_ARP ? PAGE_ARP_2 : PAGE_ARP;
@@ -343,7 +345,7 @@ static void tempo_tap(void)
     }
     const uint32_t span = now - ui.tap_at[0], beats = ui.tap_n - 1u;
     const uint32_t bpm = span ? (60000u * beats + span / 2u) / span : SEQ_BPM_MAX;
-    seq.bpm = (uint16_t)clamp((int32_t)bpm, SEQ_BPM_MIN, SEQ_BPM_MAX);
+    tempo_put((int32_t)bpm);
     set_dirty = 1;
     ui.turned_at[EN_K1] = now;               /* (TEMPO's knob lit, easing to it, as turned) */
     ui.redraw = 1;

@@ -227,6 +227,10 @@ static void encoder_turn(uint32_t k, int32_t e)
         midi_turn(index, e);
     else if (knob && active_page == PAGE_USB)
         usb_turn(index, e);
+    else if (knob && active_page == PAGE_DEMOS) {
+        if (index == 0u)                     /* (K1 alone) */
+            demos_turn(e);
+    }
     else if (k == EN_K1 && active_page == PAGE_FX_TAPE)
         quality_turn(e);
     else if (knob && IS_ARP_PAGE(active_page))

@@ -96,6 +96,10 @@ turn K1 -1
 tap GLO
 wait 1400
 shot screen-theme.png
+# (0.57) DEMOS (GLO again): the six, each with what it shows and where K1 would put it
+tap GLO
+wait 400
+shot screen-demos.png
 # DEBUG (GLO again): its fields and controls, with the effect still on
 tap GLO
 wait 400
