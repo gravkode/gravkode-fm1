@@ -463,6 +463,24 @@ turn K3 20
 wait 400
 shot screen-shape.png
 wait 30
+# (0.60) again its CLICK page: CLICK 75, COLOR 3.8K; then both back to none, and round to SHAPE again
+tap EDIT
+wait 30
+expect page 25
+turn K1 75
+turn K2 20
+wait 400
+shot screen-click.png
+turn K1 -75
+turn K2 -20
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+expect page 9
+wait 30
 # ALGO on S1: the next engine's splash, its icon alive
 turn SELECT -4
 wait 1600

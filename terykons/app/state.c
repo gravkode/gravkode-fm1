@@ -222,6 +222,7 @@ enum {
     PAGE_DEMOS,                          /* (0.57) GLO again, after SCREEN: the demos into the empty patterns; again
                                           * DEBUG */
     PAGE_ENV_2,                          /* (0.58) ENV again: the selected synth track's SUSTAIN, CURVE */
+    PAGE_CLICK,                          /* (0.60) a drum track's: EDIT after SHAPE: CLICK, COLOR */
     PAGE_N
 };
 #define IS_FX_PAGE(p) ((p) >= PAGE_FX_HALL && (p) <= PAGE_FX_ECHO)
@@ -230,7 +231,7 @@ enum {
 #define IS_MIXER_PAGE(p) ((p) == PAGE_MIXER || (p) == PAGE_PAN || (p) == PAGE_MIX_FLT)   /* SEL's: the keys mute
                                                                                      * and solo on each */
 #define IS_SOUND_PAGE(p) ((p) == PAGE_OSC || (p) == PAGE_SHAPE || (p) == PAGE_SOUND || (p) == PAGE_OUTPUT || \
-                          (p) == PAGE_FILTER || (p) == PAGE_FLT_MOD)
+                          (p) == PAGE_FILTER || (p) == PAGE_FLT_MOD || (p) == PAGE_CLICK)
 
 static uint8_t active_page = PAGE_HOME;
 static uint8_t fx_page = PAGE_FX_HALL;   /* the FX page shown last: FX goes back to it (0.32: HALL first) */
@@ -241,7 +242,7 @@ static uint8_t env_page = PAGE_ENV;      /* (0.58) the ENV page shown last */
 static const char *const PAGE_NAME[PAGE_N] = {"OSC", "MOD", "ENV", "GLO", "HALL", "TAPE", "ECHO", "DEBUG",
                                               "HOME", "SHAPE", "DETAIL", "OUTPUT", "SCREEN", "MIXER", "ARP",
                                               "ARP 2", "TEMPO", "MIDI", "USB", "PAN", "FILTER",
-                                              "FLT MOD", "FILTER", "DEMOS", "ENV 2"};
+                                              "FLT MOD", "FILTER", "DEMOS", "ENV 2", "CLICK"};
 static const char *page_name(uint32_t page);
 
 /* the controls by their names in plat.h, in its order */

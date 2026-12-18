@@ -4,21 +4,23 @@
  * (a lock while a step is held), ARP's and TAPE's QUALITY, whether the effect is wanted.
  * (A part of app.c, included there in its order: one unit with the parts before it.) */
 
-/* the selected track's sound pages: OSC (a drum's DRUM), the engine's own (a drum's SHAPE), a synth's FILTER
- * and FLT MOD (FLT_PAGES), OUTPUT */
+/* the selected track's sound pages: OSC (a drum's DRUM), the engine's own (a drum's SHAPE and, 0.60, CLICK), a
+ * synth's FILTER and FLT MOD (FLT_PAGES), OUTPUT */
+#define DRUM_PAGES 4u                        /* a drum's: DRUM, SHAPE, CLICK, OUTPUT */
 static uint32_t sound_pages(void)
 {
-    return SYNTH_IS_DRUM(track_sel) ? 3u : 2u + FLT_PAGES + grav_control_pages(*track_engine(track_sel));
+    return SYNTH_IS_DRUM(track_sel) ? DRUM_PAGES : 2u + FLT_PAGES + grav_control_pages(*track_engine(track_sel));
 }
 
 static uint32_t pages_shown(void)            /* the sound shown's pages, its tabs (a step's held: its) */
 {
-    return SYNTH_IS_DRUM(track_sel) ? 3u : 2u + FLT_PAGES + grav_control_pages(engine_shown());
+    return SYNTH_IS_DRUM(track_sel) ? DRUM_PAGES : 2u + FLT_PAGES + grav_control_pages(engine_shown());
 }
 
 static uint32_t sound_page_kind(uint32_t p, uint32_t n)   /* sound page p of n: its PAGE_* */
 {
-    return p == 0 ? PAGE_OSC : p + 1u >= n ? PAGE_OUTPUT : SYNTH_IS_DRUM(track_sel) ? PAGE_SHAPE :
+    return p == 0 ? PAGE_OSC : p + 1u >= n ? PAGE_OUTPUT :
+           SYNTH_IS_DRUM(track_sel) ? (p == 1u ? PAGE_SHAPE : PAGE_CLICK) :
            p + 3u == n ? PAGE_FILTER : p + 2u == n ? PAGE_FLT_MOD : PAGE_SOUND;
 }
 
@@ -34,7 +36,7 @@ static void sound_activate(uint32_t page)
 static void sound_page_fit(uint32_t t)
 {
     if (t != track_sel || !IS_SOUND_PAGE(active_page)) {
-        if (ui.sound_page[t] >= (SYNTH_IS_DRUM(t) ? 3u : 2u + FLT_PAGES + grav_control_pages(*track_engine(t))))
+        if (ui.sound_page[t] >= (SYNTH_IS_DRUM(t) ? DRUM_PAGES : 2u + FLT_PAGES + grav_control_pages(*track_engine(t))))
             ui.sound_page[t] = 0;
         return;
     }
@@ -88,6 +90,11 @@ static int32_t param_value(uint32_t page, uint32_t index)
         const grav_controls_t *c = controls_shown();
         if (SYNTH_IS_DRUM(track_sel)) return index == 0 ? c->level : index == 1 ? c->accent : !!(c->flags & GRAV_DRUM_HOLD);
         return index == 0 ? c->tune : index == 1 ? c->level : c->aux;
+    }
+    if (page == PAGE_CLICK) {                /* (0.60) a drum's CLICK, COLOR: its controls' AUX and TUNE, which a
+                                              * drum had no use for (0 and 50: no click, its colour mid-way) */
+        const grav_controls_t *c = controls_shown();
+        return !SYNTH_IS_DRUM(track_sel) || index >= 2u ? -1 : index ? c->tune : c->aux;
     }
     if (!IS_SOUND_PAGE(page) && page != PAGE_MOD && !IS_ENV_PAGE(page) && !IS_FX_PAGE(page)) return -1;
     if (page == PAGE_FLT_MOD && index >= 2u) return -1;   /* (0.52: its K3 none) */
@@ -155,7 +162,7 @@ static void sound_tab_name(uint32_t i, char *title)
     else if (i + 1u >= n)
         text_cat(title, "OUTPUT");
     else if (SYNTH_IS_DRUM(track_sel))
-        text_cat(title, "SHAPE");
+        text_cat(title, i == 1u ? "SHAPE" : "CLICK");
     else if (i + 3u >= n)
         text_cat(title, i + 3u == n ? "FILTER" : "FLT MOD");
     else {
@@ -301,6 +308,12 @@ static void param_text(uint32_t page, uint32_t index, int32_t value, char *t)
         hz_text(8.1757989f * fm_exp2f((15.0f + (float)value * 1.2f) * (1.0f / 12.0f)), t);
         return;
     }
+    if (page == PAGE_CLICK && index == 1u) {   /* (0.60) a drum's COLOR: its click's centre in Hz (400 .. 10 k,
+                                                * dsp/grav_drums.h) */
+        t[0] = 0;
+        hz_text(400.0f * fm_exp2f((float)value * (55.7f / 1200.0f)), t);
+        return;
+    }
     if (page == PAGE_FILTER && index == 2u) {   /* TYPE */
         t[0] = 0;
         text_cat(t, FLT_TYPE_NAME[clamp(value, 0, (int32_t)PRESET_FLT_TYPES - 1)]);
@@ -392,6 +405,10 @@ static void sound_param_turn(uint32_t index, int32_t e)
         if (old == GRAV_AUTO) old = i.kind == GC_BOOL ? (e > 0 ? 0 : 1) : i.kind == GC_STEP ? (e > 0 ? -1 : i.max + 1) : 50;
         int32_t value = clamp(old + e, i.kind < GC_FM ? -1 : 0, i.max);
         grav_control_write(&c, &i, value < 0 ? GRAV_AUTO : (uint32_t)value);
+    } else if (active_page == PAGE_CLICK) {   /* (0.60) a drum's CLICK, COLOR */
+        if (!SYNTH_IS_DRUM(track_sel) || index >= 2u) return;
+        uint8_t *v = index ? &c.tune : &c.aux;
+        *v = (uint8_t)clamp_percent(*v + e);
     } else if (SYNTH_IS_DRUM(track_sel)) {
         if (index == 0) c.level = (uint8_t)clamp_percent(c.level + e);
         else if (index == 1) c.accent = (uint8_t)clamp_percent(c.accent + e);

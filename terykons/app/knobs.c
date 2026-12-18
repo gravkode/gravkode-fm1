@@ -240,7 +240,7 @@ static void encoder_turn(uint32_t k, int32_t e)
         arp_turn(index, e);
     else if (k == EN_K3 && active_page == PAGE_MOD)
         lfo_dest_turn(e);
-    else if (knob && (active_page == PAGE_SOUND || active_page == PAGE_OUTPUT))
+    else if (knob && (active_page == PAGE_SOUND || active_page == PAGE_OUTPUT || active_page == PAGE_CLICK))
         sound_param_turn(index, e);
     else if (knob)
         page_knob_turn(index, e);

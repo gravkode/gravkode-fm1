@@ -23,14 +23,18 @@ static void track_select(uint32_t t)
             uint32_t page = previous_page == PAGE_OUTPUT ? n - 1u :
                             previous_page == PAGE_FILTER || previous_page == PAGE_FLT_MOD ?   /* (0.52; a drum: OSC) */
                                 (SYNTH_IS_DRUM(t) ? 0u : n - (previous_page == PAGE_FILTER ? 3u : 2u)) :
-                            previous_page == PAGE_OSC || (!SYNTH_IS_DRUM(t) && previous_page == PAGE_SHAPE) ? 0u :
+                            previous_page == PAGE_OSC || (!SYNTH_IS_DRUM(t) && (previous_page == PAGE_SHAPE ||
+                                                                                previous_page == PAGE_CLICK)) ? 0u :
+                            SYNTH_IS_DRUM(t) && previous_page != PAGE_CLICK ? 1u :   /* (a drum: SHAPE; 0.60 CLICK
+                                                                                      * from a drum's) */
                             previous_sound < own ? previous_sound : own - 1u;
             sound_activate(page);
         }
     }
-    if (!SYNTH_IS_DRUM(t) && home_page == PAGE_SHAPE)   /* (SHAPE: a drum's; a synth track's sound instead) */
+    if (!SYNTH_IS_DRUM(t) && (home_page == PAGE_SHAPE || home_page == PAGE_CLICK))   /* (SHAPE, CLICK: a drum's; a
+                                                                                     * synth track's sound instead) */
         home_page = PAGE_OSC;
-    if (!SYNTH_IS_DRUM(t) && active_page == PAGE_SHAPE)
+    if (!SYNTH_IS_DRUM(t) && (active_page == PAGE_SHAPE || active_page == PAGE_CLICK))
         active_page = PAGE_OSC;
     ui.tracks_until = plat_ms() + 1500u;
     ui.redraw = 1;

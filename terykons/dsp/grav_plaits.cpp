@@ -330,10 +330,12 @@ extern "C" int grav_plaits_render(uint32_t voice, const grav_plaits_params_t* in
   const uint32_t previous_random = stmlib::Random::state();
   stmlib::Random::Seed(v.random_state);
   const Info& e = info[v.id < GRAV_ENGINE_ALL ? v.id : 0];
-  if (v.drum) {                      // a drum: its SHAPE knobs
+  if (v.drum) {                      // a drum: its SHAPE knobs (0.60: and its CLICK page's)
     for (uint32_t k = 0; k < 3; ++k) {
       v.drum->shape[k] = in->shape[k];
     }
+    v.drum->click[0] = in->click[0];
+    v.drum->click[1] = in->click[1];
   }
 
   int first, held;                   // the trigger in the first block, and in the blocks after it

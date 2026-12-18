@@ -173,9 +173,10 @@ static void lock_turn(uint32_t p, uint32_t index, int32_t e)
     }
     a[0] = 0;
     text_cat(a, "LOCK ");
-    if (active_page == PAGE_OSC || active_page == PAGE_SHAPE || active_page == PAGE_FILTER ||
-        active_page == PAGE_FLT_MOD || IS_ENV_PAGE(active_page)) {   /* (0.52: CUTOFF in Hz; 0.53 its FLT MOD; 0.58
-                                                                      * CURVE as LIN, EXP; 0.59 the times in ms) */
+    if (active_page == PAGE_OSC || active_page == PAGE_SHAPE || active_page == PAGE_CLICK ||
+        active_page == PAGE_FILTER || active_page == PAGE_FLT_MOD || IS_ENV_PAGE(active_page)) {   /* (0.52: CUTOFF
+                                                         * in Hz; 0.53 its FLT MOD; 0.58 CURVE as LIN, EXP; 0.59 the
+                                                         * times in ms; 0.60 a drum's CLICK page) */
         text_cat(a, param_name(active_page, index));
         param_text(active_page, index, v, b);
     } else if (active_page == PAGE_PAN) {

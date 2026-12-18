@@ -54,6 +54,7 @@ typedef struct {
     uint8_t gate;                        /* the voice's note is held */
     uint8_t strike;                      /* a new note began on it */
     float shape[3];                      /* a drum voice's SHAPE knobs, 0..1 (dsp/grav_drums.h) */
+    float click[2];                      /* (0.60) and its CLICK page's: CLICK, COLOR, 0..1 (CLICK 0: none) */
     const grav_controls_t *controls;    /* optional per-track advanced settings; NULL keeps original Plaits */
 } grav_plaits_params_t;
 

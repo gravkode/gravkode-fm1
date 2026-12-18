@@ -37,6 +37,7 @@ typedef struct {
     float pitch;                         /* semitones on its notes (the LFO's; a drum's TUNE), beside the render's
                                           * pitch_offset */
     float shape[3];                      /* a drum's SHAPE knobs, 0..1 (dsp/grav_drums.h) */
+    float click[2];                      /* (0.60) a drum's CLICK page: CLICK, COLOR, 0..1 (CLICK 0: none) */
     const grav_controls_t *controls;
     float send;                          /* (0.26) its share through the effect, 0..1; the rest goes past it, dry. 1
                                           * (every track): the whole mix through it, as before */

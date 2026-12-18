@@ -124,6 +124,10 @@ static std::vector<int32_t> render(unsigned engine, unsigned voices, bool fx_on,
                     controls[t].tune = 45 + t;
                     controls[t].aux = drum ? 0 : 35;
                     controls[t].accent = 80;
+                    if (drum) {              // (0.60) the drums' CLICK, each its own, COLOR a knock .. a tick
+                        sound[t].click[0] = 0.4f + 0.2f * float(t - SYNTH_S_TRACKS);
+                        sound[t].click[1] = 0.3f * float(t - SYNTH_S_TRACKS);
+                    }
                     if (!drum && grav_controls_fm(current_engine)) {
                         grav_fm_patch(current_engine, 75, controls[t].value);
                         controls[t].flags = GRAV_CUSTOM_FM;
@@ -630,6 +634,6 @@ int main() {
             }
         }
     assert(dispatched > 0 && overlaps > 0);
-    std::printf("PASS: %u bit-exact comparisons (960 stock + 48 extended controls + 10 track sends + 64 filters + 48 mixer filters) across 24 engines, 1..4 voices and 4 + 4 drums, FX off/on; send 0 bypasses the effect; "
+    std::printf("PASS: %u bit-exact comparisons (960 stock + 48 extended controls and drum clicks + 10 track sends + 64 filters + 48 mixer filters) across 24 engines, 1..4 voices and 4 + 4 drums, FX off/on; send 0 bypasses the effect; "
                 "%u real worker jobs, %u overlap observations\n", comparisons, dispatched, overlaps.load());
 }

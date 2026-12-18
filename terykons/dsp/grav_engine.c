@@ -444,6 +444,8 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
         work.p[v].shape[0] = snd->shape[0];
         work.p[v].shape[1] = snd->shape[1];
         work.p[v].shape[2] = snd->shape[2];
+        work.p[v].click[0] = snd->click[0];
+        work.p[v].click[1] = snd->click[1];
         work.p[v].accent = voice->velocity;
         work.p[v].controls = snd->controls;
         work.send[v] = track < SYNTH_TRACKS ? snd->send : 1.0f;

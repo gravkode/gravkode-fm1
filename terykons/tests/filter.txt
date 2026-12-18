@@ -222,10 +222,10 @@ reboot
 wait 600
 expect flt.0 100
 expect flt.3 50
-# a drum track: no filter pages
+# a drum track: no filter pages (DRUM, SHAPE, CLICK, OUTPUT)
 turn SELECT 4
 wait 1600
 tap EDIT
 wait 30
-expect tabs 3
+expect tabs 4
 expect flt.0 -1

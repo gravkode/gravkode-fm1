@@ -169,7 +169,7 @@ From the top:
 | GLO | The GLO page: VOICES, VELOCITY, METRONOME; again MIDI (the tracks' channels, IN, CLOCK); again USB (the computer's inputs, the mix and each track on its own); again SCREEN (THEME, the screen's colours; SKY; SHOW, the show, section 5); again DEBUG (section 11). From another page it opens the one shown last. Hold GLO and turn SELECT to jump to any of them |
 | FX | The effect's pages, again for the next: HALL, TAPE, ECHO (section 7); held with SELECT, a jump. Half lit while the effect runs |
 | ARP | The selected synth track's arpeggiator: ARP (MODE, RATE, OCTAVES), again ARP 2 (GATE, HOLD) (section 4); held with SELECT, a jump. Half lit while it is on |
-| EDIT | The sound: the selected track's sound pages, OSC → extra sound pages → FILTER → FLT MOD → OUTPUT and round, opening on the one last shown; a drum track's DRUM → SHAPE → OUTPUT. Hold EDIT and turn SELECT to jump through them (a 6-OP FM bank has 59). Held with a white key: that step's locks cleared (section 5). In step mode the white keys stay the steps on these pages: a step held and a knob turned locks it. Held alone for 0.4 s: its hint (below); let go then, nothing |
+| EDIT | The sound: the selected track's sound pages, OSC → extra sound pages → FILTER → FLT MOD → OUTPUT and round, opening on the one last shown; a drum track's DRUM → SHAPE → CLICK → OUTPUT. Hold EDIT and turn SELECT to jump through them (a 6-OP FM bank has 59). Held with a white key: that step's locks cleared (section 5). In step mode the white keys stay the steps on these pages: a step held and a knob turned locks it. Held alone for 0.4 s: its hint (below); let go then, nothing |
 | SEL | The MIXER (section 4), from every page; SEL again: PAN (each track's place from left to right); again: FILTER (each track's filter, LP or HP); again: back to the page it was opened on (step mode as it was; from a sound page, the selected track's own, even if another track was chosen meanwhile). The keys mute and solo there in step mode too; a step held as SEL goes down: the mixer's knobs lock on it (section 5) |
 | SEQ | Step mode: every track on the screen, the white keys their steps (section 5). Lit while on. SEQ again: the selected track alone, a synth track's notes as a piano roll, a drum track's 64 steps; a third time: back to the page it was pressed on. Step mode stays on other pages: SEQ blinks there, and SEQ goes back to the grid. Held and a white key: the LENGTH, on every page; held 0.4 s, its hint (below) |
 | PLAY | The sequencer: start, stop. Green on each beat while it plays; red while recording |
@@ -237,7 +237,7 @@ icon. Terykons draws each engine's icon as a neon picture in the engine's own co
 section 6). The icon moves with its knobs and its notes: WAVESHAPE's ribbons fold further as TIMBRE goes up, FM 2-OP's
 loops bend with INDEX and multiply with RATIO, CHORDS stacks a plane for each note of its chord, a kick's rings jump
 out at each hit, a snare bursts into rays. Lines that cross grow brighter, as neon does. Each icon keeps inside its box
-with a margin, never cut by its edge. A drum's DRUM and SHAPE pages show it the same way.
+with a margin, never cut by its edge. A drum's DRUM, SHAPE and CLICK pages show it the same way.
 
 ![ALGO turned: SPEECH's splash, its icon alive, its name and its line](img/screen-splash.png "The engine's splash")
 
@@ -288,9 +288,9 @@ RANGE work with CLOCK on. **DIFFUSE**: PARTICLE's SIZE works with DIFFUSE up. **
 
 **OUTPUT**, a synth track's last page: **TUNE** (K1, from the middle: a half semitone a step, up to 25 semitones either
 way), **LEVEL** (K2, 0 to 100 %) and **AUX MIX** (K3, 0 to 100 %). AUX MIX blends in Plaits' second output: a second
-drum model (KICK, SNARE, HI-HAT), FM 2-OP's sub-oscillator, another waveform. It starts at TUNE 0, LEVEL 100 and AUX
-MIX 0. A drum track's OUTPUT has **LEVEL**, **ACCENT** (how hard each note strikes the drum, 0 to 100 %) and **HOLD**
-(ON or OFF: on, the drum sounds on while its key is held) instead, after its DRUM and SHAPE pages; they start at 100,
+drum model (KICK, SNARE, HI-HAT), FM 2-OP's sub-oscillator, another waveform. It starts at TUNE 0, LEVEL 100 and AUX MIX
+0. A drum track's OUTPUT has **LEVEL**, **ACCENT** (how hard each note strikes the drum, 0 to 100 %) and **HOLD** (ON or
+OFF: on, the drum sounds on while its key is held) instead, after its DRUM, SHAPE and CLICK pages; they start at 100,
 100 and OFF.
 
 **6-OP FM 1, 2 and 3.** Each bank has 59 sound pages: OSC, seven pages for the whole patch, eight for each of the six
@@ -367,14 +367,16 @@ OUTPUT:
   open. A step's own sound (section 5) plays with its own filter.
 - **A drum track has none** here: its filter is the mixer's (FILTER on SEL, below), as every track's.
 
-### DRUM, SHAPE (EDIT, on a drum track)
+### DRUM, SHAPE, CLICK (EDIT, on a drum track)
 
-![A kick's DRUM page: TUNE +1.5, DECAY 55, TONE 40](img/screen-drum.png "The DRUM page")
+![A kick's DRUM page: TUNE +1.5, DECAY 55, TONE 40; its tabs DRUM, SHAPE, CLICK, OUTPUT](img/screen-drum.png "The DRUM page")
 
 ![A kick's SHAPE page: PUNCH 100, SWEEP 60, DRIVE 20](img/screen-shape.png "The SHAPE page")
 
-On a drum track EDIT opens two pages of the drum's own knobs instead of OSC, then OUTPUT (its tabs DRUM, SHAPE,
-OUTPUT):
+![A kick's CLICK page: CLICK 75, COLOR 3.8K (Hz), K3 empty](img/screen-click.png "The CLICK page")
+
+On a drum track EDIT opens three pages of the drum's own knobs instead of OSC, then OUTPUT (its tabs DRUM, SHAPE,
+CLICK, OUTPUT):
 
 - **DRUM:** **TUNE** (K1, from the middle: a half semitone a detent, up to two octaves either way, on every note the
   track plays), **DECAY** (K2), **TONE** (K3).
@@ -382,6 +384,17 @@ OUTPUT):
   level; on SYN KICK the sweep's time) and **DRIVE** (overdrive; on SYN KICK its dirt); a snare's **SNAPPY** (the
   snares' noise against the drum), **DRIVE** and **LEVEL**; a hi-hat's **NOISE** (noise against the metal), **DRIVE**
   and **LEVEL**.
+- **CLICK:** a short burst of noise on every hit, over the drum's own sound, the same on each hit as a sample's (about
+  3 ms). **CLICK** (K1) is its level, 0 to 100 %; at 0 (as it comes) there is none and the drum sounds as it always
+  did. **COLOR** (K2) is its pitch, shown in Hz: 400 (a knock) to 10.0K (a tick), 2.0K in the middle. K3 is empty.
+  The hit's velocity and ACCENT reach it too.
+  - **A deep kick's attack:** a kick's TONE filters its own attack away with its top, so at a low TONE the kick has
+    almost no click. CLICK comes after that filter (and after DRIVE), so a deep, dark kick can still cut through: on a
+    kick at TONE 20, CLICK 25 is a touch, 50 a clear click, 75 as clicky as a club record's, 100 more than most.
+  - On a snare or a hi-hat it is a sharper attack, and SHAPE's DRIVE and LEVEL take it with the rest of the drum.
+  - CLICK and COLOR are part of the drum's sound: kept by SAVE, held by a user preset (a factory preset has none),
+    and locked on a step. Sounds and settings saved before 0.60 load with none; a Terykons before 0.60 plays a drum
+    saved with a click without it.
 
 ### MOD (LFO)
 
@@ -885,9 +898,9 @@ that plays or locks; a step that plays without locks brings the track's own knob
   VELOCITY and DURATION.
 - **What can lock:** OSC's three knobs; a synth track's ENV (ATTACK, DECAY, RELEASE), ENV 2 (SUSTAIN, CURVE, RANGE) and
   MOD's LFO RATE and LFO DEPTH; its FILTER, CUTOFF, RESONANCE and TYPE, and FLT MOD's ENV AMT and KEY TRACK; a drum
-  track's DRUM page (TUNE and its two knobs) and SHAPE; the mixer's VOL and SEND (SEND locked on a step throws it into
-  the effect), PAN, FILTER and RESONANCE. Elsewhere (LFO DEST, the effect, the arp, GLO, the sound's other pages) the
-  screen says LOCK NOT ON THIS PAGE: those are not locked.
+  track's DRUM page (TUNE and its two knobs), SHAPE and CLICK (CLICK, COLOR); the mixer's VOL and SEND (SEND locked on a
+  step throws it into the effect), PAN, FILTER and RESONANCE. Elsewhere (LFO DEST, the effect, the arp, GLO, the sound's
+  other pages) the screen says LOCK NOT ON THIS PAGE: those are not locked.
 - **The mixer's:** its keys mute and solo in step mode too, so hold the step on another page and press SEL (again
   for PAN, again for FILTER) with it held: its locks show on the selected track's strip and the knobs lock it (LOCK
   PAN L20, LOCK FILTER LP 4.6K). Let go, the strip shows the track's own.
@@ -919,7 +932,8 @@ that plays or locks; a step that plays without locks brings the track's own knob
 In step mode a step with locks has a white mark at its foot. A pattern holds up to 512 locks, saved with it (a step's
 sound is one). Patterns saved before 0.35 load as they were, with no locks. An older Terykons loads a pattern without
 any of its locks if the pattern has a step's sound (Terykons before 0.51), a CUTOFF lock (before 0.52), or a lock on
-RESONANCE, TYPE, ENV AMT, KEY TRACK, PAN, or the mixer's FILTER or RESONANCE (before 0.53).
+RESONANCE, TYPE, ENV AMT, KEY TRACK, PAN, or the mixer's FILTER or RESONANCE (before 0.53), or a drum's CLICK or
+COLOR (before 0.60).
 
 ### Playing (PLAY)
 
@@ -1197,13 +1211,13 @@ characters) and its kind: SYNTH, BASS, LEAD, PAD, PLUCK, KEYS, DRUM, FX, or USER
 - **A step held** in step mode and PRESET turned: the browser is for that step's own sound, not the track's
   (section 5, Parameter locks).
 
-**Sound presets.** ALGO chooses the engine; each engine has four factory starting points, and user presets are kept
-by the engine and the track kind they were saved on. A sound preset stores its main engine knobs, all additional
-controls (the full edited FM patch when applicable), OUTPUT, and on a dedicated drum TUNE, DECAY, TONE and all SHAPE
-controls; a synth sound also its ARP, its ENV and LFO and its filter (a sound saved before 0.52 loads with its filter
-open). A Terykons older than 0.52 doesn't read a sound saved by 0.52 or later. Track assignment, VOICES, FX, tempo and
-patterns are outside the preset. Synth-track drums and dedicated drums have separate preset lists because their
-controls differ.
+**Sound presets.** ALGO chooses the engine; each engine has four factory starting points, and user presets are kept by
+the engine and the track kind they were saved on. A sound preset stores its main engine knobs, all additional controls
+(the full edited FM patch when applicable), OUTPUT, and on a dedicated drum TUNE, DECAY, TONE, all SHAPE controls and
+CLICK and COLOR; a synth sound also its ARP, its ENV and LFO and its filter (a sound saved before 0.52 loads with its
+filter open). A Terykons older than 0.52 doesn't read a sound saved by 0.52 or later. Track assignment, VOICES, FX,
+tempo and patterns are outside the preset. Synth-track drums and dedicated drums have separate preset lists because
+their controls differ.
 
 Hold SAVE for 300 ms to open the 64-slot grid. OCT-/+ chooses one of four pages of sixteen; the sixteen white keys
 save the selected track's sound to the corresponding slot, **replacing it if occupied**. A white key pressed before
@@ -1229,15 +1243,15 @@ well to keep the current track's sound at boot.
 ![Factory sound with engine-specific knob labels](img/preset-factory.png)
 ![User preset slots, sixteen white keys per page](img/preset-slots.png)
 
-SAVE stores the octave, each track's engine (a drum track's drum) and OSC values (a drum's DRUM and SHAPE), the synth
-tracks' VOICES, the MOD and ENV values, the filters, the arps, VELOCITY, the effect's eight knobs and QUALITY, the
-mixer (VOL, SEND, PAN, the mixer's FILTER, the mutes), GLO's MIDI and SCREEN settings, the TEMPO and the pattern you
-are on, and that pattern's steps; Terykons starts with them at the next power-on. SAVE is lit while something has
-changed and isn't stored yet. Writing the settings stops the sound for a moment, so SAVE writes them only when they
-changed: save them while the sequencer is stopped. A pattern is written without a gap (section 5), and saved by itself
-when you leave it; edits to the one you are on that neither SAVE nor leaving it saved are lost at power-off. A tap on
-SAVE lights the white keys one after another, first to last, then all of them for a moment, whatever page is shown;
-SAVE FAILED lights none. A firmware update keeps the saved settings.
+SAVE stores the octave, each track's engine (a drum track's drum) and OSC values (a drum's DRUM, SHAPE and CLICK), the
+synth tracks' VOICES, the MOD and ENV values, the filters, the arps, VELOCITY, the effect's eight knobs and QUALITY, the
+mixer (VOL, SEND, PAN, the mixer's FILTER, the mutes), GLO's MIDI and SCREEN settings, the TEMPO and the pattern you are
+on, and that pattern's steps; Terykons starts with them at the next power-on. SAVE is lit while something has changed
+and isn't stored yet. Writing the settings stops the sound for a moment, so SAVE writes them only when they changed:
+save them while the sequencer is stopped. A pattern is written without a gap (section 5), and saved by itself when you
+leave it; edits to the one you are on that neither SAVE nor leaving it saved are lost at power-off. A tap on SAVE lights
+the white keys one after another, first to last, then all of them for a moment, whatever page is shown; SAVE FAILED
+lights none. A firmware update keeps the saved settings.
 
 Settings saved by older versions load as follows: saved before 0.16, S1 gets their sound and the other tracks start
 fresh, one voice each; saved by 0.16, the kit as it comes; by 0.18, with TUNE at the note and SHAPE as Plaits made the

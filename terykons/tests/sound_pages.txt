@@ -260,10 +260,10 @@ soundpage 48
 expect param0 60
 expect param1 6
 expect param2 66
-# The drum's existing SHAPE is followed by output, independent accent and held-gate mode.
+# The drum's SHAPE (0.60: and CLICK) is followed by output, independent accent and held-gate mode.
 turn SELECT 4
 wait 1600
-soundpage 2
+soundpage 3
 expect page 11
 expect param0 100
 expect param1 100
@@ -281,7 +281,7 @@ wait 200
 reboot
 wait 600
 turn SELECT 4
-soundpage 2
+soundpage 3
 expect param0 70
 expect param1 80
 expect param2 1

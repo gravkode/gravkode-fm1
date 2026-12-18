@@ -294,6 +294,9 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
         for (uint32_t i = 0; i < 3; i++)
             sound[t].shape[i] = drum ? (float)locked(t, SEQ_LK_SHAPE0 + i, o ? o->shape[i] : drum_shape[d][i]) * 0.01f :
                                        0.0f;
+        sound[t].click[0] = drum ? (float)locked(t, SEQ_LK_CLICK, sound[t].controls->aux) * 0.01f : 0.0f;   /* (0.60:
+                                       * a drum's CLICK and COLOR, kept in its controls' AUX and TUNE: unused before) */
+        sound[t].click[1] = drum ? (float)locked(t, SEQ_LK_COLOR, sound[t].controls->tune) * 0.01f : 0.0f;
         sound[t].flt = GRAV_FLT_OFF;         /* a synth track's filter (a step's sound's its own), CUTOFF as its
                                               * steps lock it, the LFO on it; open (LP at the top, no envelope, no
                                               * LFO, no key tracking): not run, the sound as before */

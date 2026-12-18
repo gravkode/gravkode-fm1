@@ -102,10 +102,13 @@ turn SELECT 4
 wait 30
 expect osc0 50
 expect tune 53
-# HOME from DRUM: SHAPE, OUTPUT, then SEQ
+# HOME from DRUM: SHAPE, CLICK (0.60), OUTPUT, then SEQ
 tap EDIT
 wait 30
 expect page 9
+tap EDIT
+wait 30
+expect page 25
 tap EDIT
 wait 30
 expect page 11

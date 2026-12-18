@@ -132,7 +132,8 @@ static const char *const PARAM_NAME[PAGE_N][3] = {
     [PAGE_FLT_MOD] = {"ENV AMT", "KEY TRACK", ""},
     [PAGE_MIX_FLT] = {"FILTER", "RESONANCE", ""},
     [PAGE_DEMOS] = {"LOAD", "", ""},
-    [PAGE_ENV_2] = {"SUSTAIN", "CURVE", "RANGE"}
+    [PAGE_ENV_2] = {"SUSTAIN", "CURVE", "RANGE"},
+    [PAGE_CLICK] = {"CLICK", "COLOR", ""}
 };
 static const char *const MIDI_IN_NAME[2] = {"SELECTED", "CHANNELS"};
 static const char *const CLOCK_NAME[4] = {"OFF", "IN", "OUT", "IN+OUT"};
@@ -238,7 +239,10 @@ static int32_t lock_own(uint32_t t, uint32_t p)   /* a lockable knob's own value
         if (p == SEQ_LK_LFO_RATE || p == SEQ_LK_LFO_DEPTH) return mod ? o->lfo[p - SEQ_LK_LFO_RATE] : trk_mod[s][p - SEQ_LK_LFO_RATE];
         if (p == SEQ_LK_CUTOFF) return o->flt[PRESET_FLT_CUTOFF];
         if (p >= SEQ_LK_RESONANCE && p <= SEQ_LK_KEY_TRACK) return o->flt[lock_flt_field(p)];
+        if (p == SEQ_LK_CLICK || p == SEQ_LK_COLOR) return p == SEQ_LK_CLICK ? o->controls.aux : o->controls.tune;
     }
+    if (p == SEQ_LK_CLICK || p == SEQ_LK_COLOR)   /* (0.60) a drum's CLICK page: kept in its controls' AUX, TUNE */
+        return p == SEQ_LK_CLICK ? set.controls[t].aux : set.controls[t].tune;
     if (p == SEQ_LK_CUTOFF)
         return trk_flt[s][PRESET_FLT_CUTOFF];
     if (p >= SEQ_LK_RESONANCE && p <= SEQ_LK_KEY_TRACK)   /* the rest of its filter */
@@ -260,6 +264,8 @@ static int lock_param(uint32_t page, uint32_t index)   /* a page's knob: its loc
                                         : (int)(SEQ_LK_OSC0 + index);
     if (page == PAGE_SHAPE && SYNTH_IS_DRUM(track_sel))
         return (int)(SEQ_LK_SHAPE0 + index);
+    if (page == PAGE_CLICK && SYNTH_IS_DRUM(track_sel) && index < 2u)   /* (0.60) CLICK, COLOR */
+        return index ? SEQ_LK_COLOR : SEQ_LK_CLICK;
     if (page == PAGE_MIXER && index < 2u)
         return index ? SEQ_LK_SEND : SEQ_LK_VOL;
     if (page == PAGE_ENV && !SYNTH_IS_DRUM(track_sel))   /* a synth track's ATTACK, DECAY, RELEASE */

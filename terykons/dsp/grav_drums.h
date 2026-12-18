@@ -6,6 +6,9 @@
  *   snare: SNAPPY (the snares' noise), DRIVE, LEVEL
  *   hat:   NOISE (metal against noise), DRIVE, LEVEL
  * The first model is the one Plaits' engine sends to its main out: built the same, it sounds as it did.
+ * (0.60) Every drum has a CLICK page too: CLICK and COLOR, a short burst on each hit over the drum's own sound
+ * (Click, below): past the kick's TONE filter, which takes a deep kick's attack away with its top, and its DRIVE; the
+ * snare's and the hat's DRIVE and LEVEL take it with the rest. CLICK 0, none: the drum as it was.
  * C++ only (dsp/grav_plaits.cpp builds them in the drum voices' slots). */
 #pragma once
 #include <algorithm>
@@ -18,16 +21,23 @@
 #include "plaits/dsp/drums/synthetic_snare_drum.h"
 #include "plaits/dsp/engine/engine.h"
 #include "plaits/dsp/fx/overdrive.h"
+#include "stmlib/dsp/filter.h"
+#include "stmlib/dsp/units.h"
 #include "stmlib/utils/buffer_allocator.h"
 
 namespace grav {
 
 class Drum : public plaits::Engine {
  public:
-  explicit Drum(bool second) : second_(second) { shape[0] = shape[1] = shape[2] = 0.0f; }
+  explicit Drum(bool second) : second_(second), click_env_(0.0f), click_noise_(kClickSeed) {
+    shape[0] = shape[1] = shape[2] = 0.0f;
+    click[0] = click[1] = 0.0f;
+    click_filter_.Init();
+  }
   virtual void Reset() { }
   virtual void LoadUserData(const uint8_t* user_data) { (void)user_data; }
   float shape[3];                        // the SHAPE page's knobs, 0..1 (set before each block)
+  float click[2];                        // (0.60) the CLICK page's: CLICK, COLOR, 0..1 (set before each block)
 
  protected:
   static bool Sustain(const plaits::EngineParameters& p) { return p.trigger & plaits::TRIGGER_UNPATCHED; }
@@ -42,9 +52,42 @@ class Drum : public plaits::Engine {
     }
   }
   static void Silence(float* aux, size_t size) { std::fill(aux, aux + size, 0.0f); }
+  // (0.60) CLICK over the hit: a burst of noise, the same on every hit (as a sample's), falling to a third in 3 ms,
+  // through a band pass at COLOR's centre (400 Hz .. 10 kHz: a knock .. a tick); CLICK its level (squared: 25 a
+  // touch, 75 a deep kick's as clicky as a club record's), the hit's accent too. CLICK 0: nothing done, the drum
+  // sample for sample as it was
+  void Click(const plaits::EngineParameters& p, float* out, size_t size) {
+    if (click[0] <= 0.0f) {              // (none: no hit's click left to sound once it is turned up)
+      click_env_ = 0.0f;
+      return;
+    }
+    if (Trigger(p)) {
+      click_env_ = 1.0f;
+      click_noise_ = kClickSeed;
+      click_filter_.Reset();
+    }
+    if (click_env_ < 1.0e-4f) {
+      return;
+    }
+    const float f = std::min(400.0f * stmlib::SemitonesToRatio(click[1] * 55.7f) / plaits::kSampleRate, 0.24f);
+    click_filter_.set_f_q<stmlib::FREQUENCY_FAST>(f, 0.7f);
+    const float level = click[0] * click[0] * (0.3f + 0.7f * p.accent) * kClickGain;
+    for (size_t i = 0; i < size; ++i) {
+      click_noise_ = click_noise_ * 1664525u + 1013904223u;
+      const float x = static_cast<float>(static_cast<int32_t>(click_noise_)) * (1.0f / 2147483648.0f);
+      out[i] += level * click_env_ * click_filter_.Process<stmlib::FILTER_MODE_BAND_PASS>(x);
+      click_env_ *= kClickFall;
+    }
+  }
+  static constexpr float kClickGain = 6.0f;
+  static constexpr float kClickFall = 0.99247f;      // exp(-1 / (3 ms at 44.1 kHz))
+  static constexpr uint32_t kClickSeed = 0x2545F491u;
 
   bool second_;                          // the second model (Plaits' AUX)
   plaits::Overdrive overdrive_;
+  float click_env_;                      // (0.60) the click falling, its noise's state, its band pass
+  uint32_t click_noise_;
+  stmlib::Svf click_filter_;
 };
 
 class Kick : public Drum {
@@ -66,6 +109,7 @@ class Kick : public Drum {
     } else {                             // the digital one: DRIVE its dirt, PUNCH and SWEEP its pitch envelope
       synthetic_.Render(Sustain(p), Trigger(p), p.accent, f0, p.timbre, p.morph, drive, punch, sweep, out, size);
     }
+    Click(p, out, size);
     Silence(aux, size);
     *already_enveloped = true;
   }
@@ -92,6 +136,7 @@ class Snare : public Drum {
     } else {
       synthetic_.Render(Sustain(p), Trigger(p), p.accent, f0, p.timbre, p.morph, shape[0], out, size);
     }
+    Click(p, out, size);
     DriveLevel(shape[1], shape[2], out, size);
     Silence(aux, size);
     *already_enveloped = true;
@@ -121,6 +166,7 @@ class Hat : public Drum {
       ring_.Render(Sustain(p), Trigger(p), p.accent, f0, p.timbre, p.morph, shape[0], temp_, temp_ + size, out,
                    size);
     }
+    Click(p, out, size);
     DriveLevel(shape[1], shape[2], out, size);
     Silence(aux, size);
     *already_enveloped = true;

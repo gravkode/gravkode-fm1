@@ -93,6 +93,8 @@ static const char *dial_hint(uint32_t i)
         (active_page == PAGE_OSC && SYNTH_IS_DRUM(track_sel) && i == 0)) return "st";
     if (active_page == PAGE_FILTER)          /* CUTOFF in Hz; RESONANCE, TYPE as they are */
         return i == 0 ? "Hz" : "";
+    if (active_page == PAGE_CLICK)           /* (0.60) CLICK, COLOR in Hz */
+        return i == 1 ? "Hz" : "%";
     if (active_page == PAGE_FLT_MOD)
         return i == 1 ? "%" : "";
     if (active_page == PAGE_ENV)             /* (0.59) ATTACK, DECAY, RELEASE in ms */

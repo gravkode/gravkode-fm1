@@ -1,0 +1,155 @@
+# (0.60) a drum track's CLICK page, EDIT after SHAPE: CLICK and COLOR, a burst of noise on each hit over the drum's
+# own sound (past the kick's TONE filter); CLICK 0, none: the drum as it was (the demos sample for sample). Heard (the
+# selected track's peak, x 1000, 9 ms into the hit), part of its sound (a user preset), saved with the settings,
+# locked on a step; a synth track has no CLICK page.
+# tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/click.txt terykons/build/host
+wait 600
+listen
+turn SELECT 4
+wait 1600
+tap EDIT
+wait 30
+expect page 0
+tap EDIT
+wait 30
+expect page 9
+tap EDIT
+wait 30
+expect page 25
+said PAGE CLICK
+expect tabs 4
+expect param0 0
+expect param1 50
+expect param2 -1
+# the kick as it was: no click
+key 0 down 100 0
+wait 9
+expect peak <400
+key 0 up
+wait 600
+# CLICK 100: the hit's first ms loud with it; K3 none
+turn K1 100
+wait 30
+said CLICK 100
+turn K3 5
+wait 30
+unsaid COLOR
+expect param0 100
+expect param2 -1
+key 0 down 100 0
+wait 9
+expect peak >600
+key 0 up
+wait 600
+# COLOR: 0 .. 100, its centre 400 Hz .. 10 kHz (a knock .. a tick), shown in Hz
+turn K2 -60
+wait 30
+said COLOR 400
+expect param1 0
+turn K2 70
+wait 30
+said COLOR 3.8K
+expect preset_edited 1
+# D2 on CLICK too: its own, none; S1: no CLICK page, its OSC instead; D1 again from there: its DRUM page
+turn SELECT 1
+wait 1600
+expect page 25
+expect param0 0
+expect param1 50
+turn SELECT -5
+wait 1600
+expect page 0
+expect tabs 5
+turn SELECT 4
+wait 1600
+expect page 0
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+expect page 25
+expect param0 100
+expect param1 70
+# D1's sound saved to user slot 1 (CLICK 100, COLOR 70), changed, the slot chosen again: both back
+tap HOME
+wait 30
+press SAVE
+wait 400
+key 0 down 100 0
+wait 30
+key 0 up
+release SAVE
+wait 400
+tap EDIT
+wait 30
+expect page 25
+turn K1 -60
+turn K2 -30
+wait 30
+expect param0 40
+expect param1 40
+turn PRESET -1
+wait 30
+turn PRESET 1
+wait 30
+expect param0 100
+expect param1 70
+wait 3100
+# locked on step 1 in step mode on CLICK: CLICK 30, COLOR 90; its own values as they were
+tap SEQ
+wait 30
+tap EDIT
+wait 30
+expect page 25
+expect step_mode 1
+key 0 down 100 0
+wait 30
+turn K1 -70
+wait 30
+said LOCK CLICK 30
+turn K2 20
+wait 30
+said LOCK COLOR 7.2K
+turn K3 5
+wait 30
+said LOCK NOT ON THIS PAGE
+key 0 up
+wait 30
+expect lk1_26 30
+expect lk1_27 90
+expect param0 100
+expect param1 70
+tap HOME
+wait 30
+expect step_mode 0
+# saved with the settings: D1's CLICK 60, COLOR 20 come back after a restart, D2's none
+tap EDIT
+wait 30
+expect page 25
+turn K1 -40
+turn K2 -50
+wait 30
+expect param0 60
+expect param1 20
+tap SAVE
+wait 300
+reboot
+wait 600
+turn SELECT 4
+wait 1600
+expect track 4
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+expect page 25
+expect param0 60
+expect param1 20
+turn SELECT 1
+wait 1600
+expect page 25
+expect param0 0
+expect param1 50
