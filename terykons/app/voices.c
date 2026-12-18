@@ -56,6 +56,12 @@ static const uint8_t FLT_DEFAULT[PRESET_FLT_N] = PRESET_FLT_DEFAULT;   /* (open:
 static const char *const FLT_TYPE_NAME[PRESET_FLT_TYPES] = {"LP", "BP", "HP"};
 static const uint8_t MOD_DEFAULT[3] = PRESET_LFO_DEFAULT, ENV_DEFAULT[PRESET_ENV_N] = PRESET_ENV_DEFAULT;
 static const char *const CURVE_NAME[PRESET_CURVES] = {"LIN", "EXP"};
+static const char *const RANGE_NAME[PRESET_RANGES] = {"LONG", "SHORT"};   /* (0.59) */
+/* (0.59) an envelope's time (ENV's knob i: ATTACK, DECAY 20 ms a step, RELEASE 40; SHORT a tenth), in ms */
+static uint32_t env_ms(uint32_t i, uint32_t value, uint32_t short_range)
+{
+    return value * (i == 2u ? 40u : 20u) / (short_range ? 10u : 1u);
+}
 static lfo_t trk_lfo[SYNTH_S_TRACKS];
 static volatile int32_t no_param;            /* (MOD's and ENV's knobs on a drum track: nothing) */
 static preset_bank_t user_presets;
@@ -126,7 +132,7 @@ static const char *const PARAM_NAME[PAGE_N][3] = {
     [PAGE_FLT_MOD] = {"ENV AMT", "KEY TRACK", ""},
     [PAGE_MIX_FLT] = {"FILTER", "RESONANCE", ""},
     [PAGE_DEMOS] = {"LOAD", "", ""},
-    [PAGE_ENV_2] = {"SUSTAIN", "CURVE", ""}
+    [PAGE_ENV_2] = {"SUSTAIN", "CURVE", "RANGE"}
 };
 static const char *const MIDI_IN_NAME[2] = {"SELECTED", "CHANNELS"};
 static const char *const CLOCK_NAME[4] = {"OFF", "IN", "OUT", "IN+OUT"};
@@ -204,15 +210,16 @@ static uint32_t lock_flt_field(uint32_t p)  /* a filter's lock (RESONANCE .. KEY
            p == SEQ_LK_ENV_AMT ? PRESET_FLT_ENV : PRESET_FLT_KEY;
 }
 
-static int32_t lock_top(uint32_t p)          /* a lock's top: 100, the filter's TYPE 2, the envelope's CURVE 1 */
+static int32_t lock_top(uint32_t p)          /* a lock's top: 100, the filter's TYPE 2, CURVE and RANGE 1 */
 {
-    return p == SEQ_LK_FLT_TYPE ? (int32_t)PRESET_FLT_TYPES - 1 : p == SEQ_LK_CURVE ? (int32_t)PRESET_CURVES - 1 : 100;
+    return p == SEQ_LK_FLT_TYPE ? (int32_t)PRESET_FLT_TYPES - 1 : p == SEQ_LK_CURVE ? (int32_t)PRESET_CURVES - 1 :
+           p == SEQ_LK_RANGE ? (int32_t)PRESET_RANGES - 1 : 100;
 }
 
 static uint32_t lock_env_field(uint32_t p)  /* an envelope's lock: its field (PRESET_ENV_*), PRESET_ENV_N none */
 {
     return p >= SEQ_LK_ATTACK && p <= SEQ_LK_RELEASE ? p - SEQ_LK_ATTACK : p == SEQ_LK_SUSTAIN ? PRESET_ENV_SUSTAIN :
-           p == SEQ_LK_CURVE ? PRESET_ENV_CURVE : PRESET_ENV_N;
+           p == SEQ_LK_CURVE ? PRESET_ENV_CURVE : p == SEQ_LK_RANGE ? PRESET_ENV_RANGE : PRESET_ENV_N;
 }
 
 static int32_t lock_own(uint32_t t, uint32_t p)   /* a lockable knob's own value, the track's (0.51: the held step's
@@ -257,8 +264,8 @@ static int lock_param(uint32_t page, uint32_t index)   /* a page's knob: its loc
         return index ? SEQ_LK_SEND : SEQ_LK_VOL;
     if (page == PAGE_ENV && !SYNTH_IS_DRUM(track_sel))   /* a synth track's ATTACK, DECAY, RELEASE */
         return (int)(SEQ_LK_ATTACK + index);
-    if (page == PAGE_ENV_2 && !SYNTH_IS_DRUM(track_sel) && index < 2u)   /* (0.58) SUSTAIN, CURVE */
-        return index ? SEQ_LK_CURVE : SEQ_LK_SUSTAIN;
+    if (page == PAGE_ENV_2 && !SYNTH_IS_DRUM(track_sel))   /* (0.58) SUSTAIN, CURVE; 0.59 RANGE */
+        return index == 0u ? SEQ_LK_SUSTAIN : index == 1u ? SEQ_LK_CURVE : SEQ_LK_RANGE;
     if (page == PAGE_MOD && !SYNTH_IS_DRUM(track_sel) && index < 2u)   /* and LFO RATE, LFO DEPTH */
         return (int)(SEQ_LK_LFO_RATE + index);
     if (page == PAGE_FILTER && !SYNTH_IS_DRUM(track_sel))   /* and CUTOFF; 0.53 RESONANCE, TYPE */

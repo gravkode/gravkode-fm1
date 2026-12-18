@@ -81,7 +81,9 @@ typedef struct {
     uint8_t send[SYNTH_TRACKS];
     uint8_t mute;
     uint8_t trk_curve[SYNTH_S_TRACKS];   /* (0.58, reserved before: 0) each synth track's envelope's CURVE: 0 LIN, 1 EXP */
-    uint8_t mix_reserved[3];
+    uint8_t trk_range;                   /* (0.59, reserved before: 0) the synth tracks' envelopes' RANGE, a bit each:
+                                          * 0 LONG, as before; 1 SHORT */
+    uint8_t mix_reserved[2];
     /* 0.27: the mixer's fader on each track (VOL, 0..100; its sound's own LEVEL, OUTPUT's, goes with its preset) */
     uint8_t vol[SYNTH_TRACKS];
     /* 0.37: each synth track's LFO and envelope (mod[] and env[] above keep S1's, for the record's older readers) */

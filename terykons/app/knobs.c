@@ -84,12 +84,13 @@ static void page_knob_turn(uint32_t index, int32_t e)
     volatile int32_t *value = param_of(active_page, index);
     const int32_t previous = *value;
     char t[12];
-    if (value == &no_param)                  /* (0.52: FLT MOD's K3; 0.58 ENV 2's) */
+    if (value == &no_param)                  /* (0.52: FLT MOD's K3) */
         return;
     *value = active_page == PAGE_FX_ECHO && index == 1u ? clamp(previous + e, 0, GRAV_ECHO_TIMES - 1)
            : active_page == PAGE_FILTER && index == 2u ? clamp(previous + e, 0, (int32_t)PRESET_FLT_TYPES - 1)   /*
                                                                                                      * TYPE */
            : active_page == PAGE_ENV_2 && index == 1u ? clamp(previous + e, 0, (int32_t)PRESET_CURVES - 1)   /* CURVE */
+           : active_page == PAGE_ENV_2 && index == 2u ? clamp(previous + e, 0, (int32_t)PRESET_RANGES - 1)   /* RANGE */
                                                         : clamp_percent(previous + e);
     if (*value != previous) {
         set_dirty = 1;

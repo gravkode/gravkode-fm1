@@ -83,6 +83,7 @@ static void settings_defaults(void)
         set.trk_curve[t] = 0;
         memcpy(set.trk_flt[t], FLT_DEFAULT, PRESET_FLT_N);
     }
+    set.trk_range = 0;                       /* (0.59: LONG) */
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {
         set.mix_flt[t] = MIX_FLT_OFF;
         set.mix_res[t] = MIX_RES_DEFAULT;
@@ -123,6 +124,10 @@ static void settings_capture(void)
         set.trk_sus[t] = (uint8_t)(trk_env[t][PRESET_ENV_SUSTAIN] + 1);   /* (0.58) */
         set.trk_curve[t] = (uint8_t)trk_env[t][PRESET_ENV_CURVE];
     }
+    set.trk_range = 0;                       /* (0.59) */
+    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++)
+        if (trk_env[t][PRESET_ENV_RANGE])
+            set.trk_range |= (uint8_t)(1u << t);
     for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++)
         for (uint32_t i = 0; i < PRESET_FLT_N; i++)
             set.trk_flt[t][i] = (uint8_t)trk_flt[t][i];
@@ -200,6 +205,7 @@ static void settings_upgrade(settings_t *s, int loaded)
         if (s->trk_curve[t] >= PRESET_CURVES)
             s->trk_curve[t] = 0;
     }
+    s->trk_range &= (uint8_t)((1u << SYNTH_S_TRACKS) - 1u);   /* (0.59: before, LONG: 0, reserved) */
     for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {   /* (0.52: before, no filter: each open) */
         int bad = loaded <= SET_SIZE_051 || s->trk_flt[t][PRESET_FLT_TYPE] >= PRESET_FLT_TYPES;
         for (uint32_t i = 0; i < PRESET_FLT_N; i++)
@@ -313,6 +319,7 @@ void app_init(void)
         }
         trk_env[t][PRESET_ENV_SUSTAIN] = set.trk_sus[t] ? set.trk_sus[t] - 1 : (int32_t)PRESET_SUSTAIN_DEFAULT;
         trk_env[t][PRESET_ENV_CURVE] = set.trk_curve[t];
+        trk_env[t][PRESET_ENV_RANGE] = (set.trk_range >> t) & 1u;   /* (0.59) */
         for (uint32_t i = 0; i < PRESET_FLT_N; i++)   /* and its filter */
             trk_flt[t][i] = set.trk_flt[t][i];
         lfo_init(&trk_lfo[t], 44100.0f);

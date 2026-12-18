@@ -9,7 +9,7 @@ tap ENV
 wait 30
 turn K1 30
 wait 30
-said ATTACK 40
+said ATTACK 800
 expect env0 40
 expect preset_edited 1
 tap LFO

@@ -66,6 +66,7 @@ static int32_t param_frac(uint32_t i)   /* a page's knob's value, 0..25600 */
     } else if (active_page == PAGE_MOD && i == 2) { v = (int32_t)lfo_destination(param_value(PAGE_MOD, 2)); max = 3; }
     else if (active_page == PAGE_FILTER && i == 2) max = PRESET_FLT_TYPES - 1;   /* TYPE */
     else if (active_page == PAGE_ENV_2 && i == 1) max = PRESET_CURVES - 1;   /* (0.58) CURVE */
+    else if (active_page == PAGE_ENV_2 && i == 2) max = PRESET_RANGES - 1;   /* (0.59) RANGE */
     else if (active_page == PAGE_FX_TAPE && i == 0) { v = fx_quality; max = GRAV_FX_QUALITIES - 1; }
     else if (active_page == PAGE_FX_ECHO && i == 1) max = GRAV_ECHO_TIMES - 1;
     else if (active_page == PAGE_OUTPUT && SYNTH_IS_DRUM(track_sel) && i == 2) max = 1;
@@ -94,7 +95,9 @@ static const char *dial_hint(uint32_t i)
         return i == 0 ? "Hz" : "";
     if (active_page == PAGE_FLT_MOD)
         return i == 1 ? "%" : "";
-    if (active_page == PAGE_ENV_2)           /* (0.58) SUSTAIN, CURVE */
+    if (active_page == PAGE_ENV)             /* (0.59) ATTACK, DECAY, RELEASE in ms */
+        return "ms";
+    if (active_page == PAGE_ENV_2)           /* (0.58) SUSTAIN, CURVE; 0.59 RANGE */
         return i == 0 ? "%" : "";
     if ((active_page == PAGE_OUTPUT && SYNTH_IS_DRUM(track_sel) && i == 2) ||
         (active_page == PAGE_MOD && i == 2) || (active_page == PAGE_FX_TAPE && i == 0) ||
@@ -205,11 +208,6 @@ static void knob_own(uint32_t i, knob_t *k)
         return;
     }
     if ((active_page == PAGE_MOD || IS_ENV_PAGE(active_page)) && SYNTH_IS_DRUM(track_sel)) {   /* none */
-        k->name = PARAM_NAME[active_page][i];
-        k->frac = KNOB_NONE;
-        return;
-    }
-    if (active_page == PAGE_ENV_2 && i == 2u) {   /* (0.58: none, as ARP 2's K3) */
         k->name = PARAM_NAME[active_page][i];
         k->frac = KNOB_NONE;
         return;
@@ -335,7 +333,8 @@ static void knob_get(uint32_t i, knob_t *k)
     if (v < 0)
         return;
     k->locked = 1;
-    k->frac = p == SEQ_LK_FLT_TYPE || p == SEQ_LK_CURVE ? v * 25600 / lock_top((uint32_t)p) : v * 256;
+    k->frac = p == SEQ_LK_FLT_TYPE || p == SEQ_LK_CURVE || p == SEQ_LK_RANGE ? v * 25600 / lock_top((uint32_t)p)
+                                                                              : v * 256;
     k->value[0] = 0;
     if (active_page == PAGE_PAN)
         pan_text((uint32_t)v, k->value);

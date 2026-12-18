@@ -21,7 +21,8 @@ typedef struct {
     grav_controls_t controls;
     uint8_t mod_set;                     /* (0.37) PRESET_MOD: lfo[] and env[] are its (a sound saved before: 0xFF) */
     uint8_t lfo[3];                      /* LFO RATE, LFO DEPTH, LFO DEST (0..100, as MOD's knobs) */
-    uint8_t env[3];                      /* ATTACK, DECAY, RELEASE (0..100); (0.58) SUSTAIN, CURVE: env_sus, env_curve */
+    uint8_t env[3];                      /* ATTACK, DECAY, RELEASE (0..100); (0.58) SUSTAIN, CURVE: env_sus, env_curve
+                                          * (0.59: and RANGE) */
     uint8_t place;                       /* (0.48) a user's: its name a place's, places.h's 1.. (0: none, the
                                           * name its own; a sound saved before 0.37: 0xFF, none) */
     uint8_t flt_set;                     /* (0.52) PRESET_FLT: flt[] is its (a sound saved before, or a drum's: not;
@@ -30,18 +31,22 @@ typedef struct {
                                           * AMT (50: none), KEY TRACK (0..100) */
     uint8_t env_sus;                     /* (0.58, reserved before: 0) its envelope's SUSTAIN + 1 (1..101); 0, a sound
                                           * saved before: 70, as it was */
-    uint8_t env_curve;                   /* (0.58, reserved before: 0) its CURVE: 0 LIN, as before; 1 EXP */
+    uint8_t env_curve;                   /* (0.58, reserved before: 0) its CURVE: 0 LIN, as before; 1 EXP. (0.59) Bit 1
+                                          * its RANGE: 0 LONG, as before; 1 SHORT (0.58 refuses the sound) */
 } preset_t;
 #define PRESET_MOD 0xA5u
 #define PRESET_FLT 0x5Au
 #define PRESET_SIZE_036 184u             /* a sound as 0.22..0.36 saved it: up to mod_set (no LFO, no envelope) */
 #define PRESET_SIZE_051 192u             /* as 0.37..0.51 saved it: up to flt_set (no filter) */
 #define PRESET_LFO_DEFAULT {50, 0, 0}
-/* (0.58) a synth sound's envelope, whole: ATTACK, DECAY, RELEASE (env[]), SUSTAIN (0..100), CURVE (0 LIN, 1 EXP) */
-enum { PRESET_ENV_ATTACK, PRESET_ENV_DECAY, PRESET_ENV_RELEASE, PRESET_ENV_SUSTAIN, PRESET_ENV_CURVE, PRESET_ENV_N };
-#define PRESET_ENV_DEFAULT {10, 50, 30, 70, 0}
+/* (0.58) a synth sound's envelope, whole: ATTACK, DECAY, RELEASE (env[]), SUSTAIN (0..100), CURVE (0 LIN, 1 EXP);
+ * (0.59) RANGE: 0 LONG, the times as before (ATTACK, DECAY 20 ms a step, RELEASE 40), 1 SHORT (a tenth: 2, 4) */
+enum { PRESET_ENV_ATTACK, PRESET_ENV_DECAY, PRESET_ENV_RELEASE, PRESET_ENV_SUSTAIN, PRESET_ENV_CURVE, PRESET_ENV_RANGE,
+       PRESET_ENV_N };
+#define PRESET_ENV_DEFAULT {10, 50, 30, 70, 0, 0}
 #define PRESET_SUSTAIN_DEFAULT 70u       /* (as it was, fixed, before 0.58) */
 #define PRESET_CURVES 2u
+#define PRESET_RANGES 2u
 #define PRESET_FLT_DEFAULT {100, 0, 0, 50, 0}
 enum { PRESET_FLT_CUTOFF, PRESET_FLT_RES, PRESET_FLT_TYPE, PRESET_FLT_ENV, PRESET_FLT_KEY, PRESET_FLT_N };
 #define PRESET_FLT_TYPES 3u

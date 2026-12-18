@@ -165,7 +165,7 @@ From the top:
 | K4 | The pattern: the next one (section 5) |
 | HOME | Home: from every page HOME's terricons (every track); on them, TEMPO (TEMPO, SWING, LENGTH); on TEMPO, the terricons again. From step mode, on any page: the terricons, step mode off. Hold HOME and a white key: choose a pattern (several one after another: a chain); with OCT-, OCT+, REC: copy, paste, clear it (paste and clear pressed twice); with SEQ: undo (section 5) |
 | LFO | The MOD page: the selected synth track's LFO RATE, LFO DEPTH, LFO DEST |
-| ENV | The ENV page: the selected synth track's ATTACK, DECAY, RELEASE; again ENV 2: its SUSTAIN, CURVE |
+| ENV | The ENV page: the selected synth track's ATTACK, DECAY, RELEASE; again ENV 2: its SUSTAIN, CURVE, RANGE |
 | GLO | The GLO page: VOICES, VELOCITY, METRONOME; again MIDI (the tracks' channels, IN, CLOCK); again USB (the computer's inputs, the mix and each track on its own); again SCREEN (THEME, the screen's colours; SKY; SHOW, the show, section 5); again DEBUG (section 11). From another page it opens the one shown last. Hold GLO and turn SELECT to jump to any of them |
 | FX | The effect's pages, again for the next: HALL, TAPE, ECHO (section 7); held with SELECT, a jump. Half lit while the effect runs |
 | ARP | The selected synth track's arpeggiator: ARP (MODE, RATE, OCTAVES), again ARP 2 (GATE, HOLD) (section 4); held with SELECT, a jump. Half lit while it is on |
@@ -414,36 +414,40 @@ decayed. TIMBRE and PITCH are the useful destinations for continuous brightness 
 
 ### ENV (ENV)
 
-![The ENV page: ATTACK 10, DECAY 50, RELEASE 30](img/screen-env.png "The ENV page")
+![The ENV page: ATTACK 200 ms, DECAY 1000 ms, RELEASE 1200 ms](img/screen-env.png "The ENV page")
 
 Each synth track has its own envelope, which shapes the level of its voices (and, with FLT MOD's ENV AMT, its
-filter). ENV shows the selected track's; ENV again, ENV 2:
+filter). ENV shows the selected track's, its knobs the times in ms; ENV again, ENV 2:
 
 | Page | Knob | Parameter | Range |
 | --- | --- | --- | --- |
-| ENV | K1 | ATTACK | 0 to 2 s |
-| ENV | K2 | DECAY | 0 to 2 s, down to SUSTAIN |
-| ENV | K3 | RELEASE | 0 to 4 s, after the key is let go |
+| ENV | K1 | ATTACK | 0 to 2 s, in steps of 20 ms (RANGE SHORT: 0 to 200 ms, in steps of 2 ms) |
+| ENV | K2 | DECAY | 0 to 2 s, down to SUSTAIN (SHORT: 0 to 200 ms) |
+| ENV | K3 | RELEASE | 0 to 4 s, after the key is let go (SHORT: 0 to 400 ms) |
 | ENV 2 | K1 | SUSTAIN | 0 to 100 %: the level a held note stays at after DECAY |
 | ENV 2 | K2 | CURVE | LIN: DECAY and RELEASE fall in a straight line, at their end in their time; EXP: they fall by a factor, as a plucked string does, to -60 dB in their time |
+| ENV 2 | K3 | RANGE | LONG: the times above; SHORT: a tenth of them, ATTACK and DECAY in steps of 2 ms, RELEASE 4 ms: a tick, a click, a tight pluck |
 
-![ENV 2: SUSTAIN 30, CURVE EXP](img/screen-env-2.png "ENV 2")
+![ENV 2: SUSTAIN 30, CURVE EXP, RANGE LONG](img/screen-env-2.png "ENV 2")
 
-It starts at ATTACK 10 (0.2 s), DECAY 50 (1 s), RELEASE 30 (1.2 s), SUSTAIN 70 and LIN: the envelope as it always
+It starts at ATTACK 10 (200 ms), DECAY 50 (1 s), RELEASE 30 (1.2 s), SUSTAIN 70, LIN and LONG: the envelope as it always
 sounded.
 
 - **A pluck:** ATTACK 0, a short DECAY, SUSTAIN 0, CURVE EXP. The note falls away while the key is still held; with
   ENV AMT up the filter closes with it, an acid line.
+- **A tick:** a pluck with RANGE SHORT and DECAY 2 to 10 (4 to 20 ms). ATTACK 1 to 3 (2 to 6 ms) takes the click off a
+  hard start.
 - **An organ:** SUSTAIN 100. A held note stays at its full level; DECAY does nothing.
 - **SUSTAIN turned while a note holds** takes its level there in about 10 ms, without a click.
 
-Like the LFO it is part of the track's sound (SAVE, a user preset; a factory preset brings it as it starts), and all
-five can be locked on a step: a step's lock reaches the notes playing too, a long ATTACK on one step, a short RELEASE
-or SUSTAIN 0 on another. A drum track has none: its drums decay by their own DECAY; its ENV and ENV 2 pages read A
-DRUM ENVELOPES ITSELF, and a knob turned there says ENV S1-S4 ONLY.
+Like the LFO it is part of the track's sound (SAVE, a user preset; a factory preset brings it as it starts), and all six
+can be locked on a step: a step's lock reaches the notes playing too, a long ATTACK on one step, a short RELEASE,
+SUSTAIN 0 or RANGE SHORT on another. A drum track has none: its drums decay by their own DECAY; its ENV and ENV 2 pages
+read A DRUM ENVELOPES ITSELF, and a knob turned there says ENV S1-S4 ONLY.
 
-A sound or settings saved before SUSTAIN and CURVE came load with 70 and LIN, as they sounded. An older Terykons plays
-a sound saved now at SUSTAIN 70 and LIN, and does not read the locks of a pattern with a SUSTAIN or CURVE lock.
+A sound or settings saved before SUSTAIN, CURVE and RANGE came load with 70, LIN and LONG, as they sounded. An older
+Terykons plays a sound saved now at SUSTAIN 70, LIN and LONG; the one that brought SUSTAIN and CURVE does not see a
+sound saved with RANGE SHORT. None reads the locks of a pattern with a lock it does not know (SUSTAIN, CURVE, RANGE).
 
 A repeated note restarts the attack from zero even if the previous release is still running. A short 2 ms fade removes
 the old level before a nonzero attack. Changing RELEASE during a release updates its remaining fade rate without a
@@ -879,11 +883,11 @@ that plays or locks; a step that plays without locks brings the track's own knob
   value. While held, the step's locks are heard and the page shows them: a locked knob's name and value in the theme's
   colour, marked. Let go, the knobs show the track's own again. On the grid the knobs are still the step's notes,
   VELOCITY and DURATION.
-- **What can lock:** OSC's three knobs; a synth track's ENV (ATTACK, DECAY, RELEASE), ENV 2 (SUSTAIN, CURVE) and MOD's
-  LFO RATE and LFO DEPTH; its FILTER, CUTOFF, RESONANCE and TYPE, and FLT MOD's ENV AMT and KEY TRACK; a drum track's
-  DRUM page (TUNE and its two knobs) and SHAPE; the mixer's VOL and SEND (SEND locked on a step throws it into the
-  effect), PAN, FILTER and RESONANCE. Elsewhere (LFO DEST, the effect, the arp, GLO, the sound's other pages) the screen
-  says LOCK NOT ON THIS PAGE: those are not locked.
+- **What can lock:** OSC's three knobs; a synth track's ENV (ATTACK, DECAY, RELEASE), ENV 2 (SUSTAIN, CURVE, RANGE) and
+  MOD's LFO RATE and LFO DEPTH; its FILTER, CUTOFF, RESONANCE and TYPE, and FLT MOD's ENV AMT and KEY TRACK; a drum
+  track's DRUM page (TUNE and its two knobs) and SHAPE; the mixer's VOL and SEND (SEND locked on a step throws it into
+  the effect), PAN, FILTER and RESONANCE. Elsewhere (LFO DEST, the effect, the arp, GLO, the sound's other pages) the
+  screen says LOCK NOT ON THIS PAGE: those are not locked.
 - **The mixer's:** its keys mute and solo in step mode too, so hold the step on another page and press SEL (again
   for PAN, again for FILTER) with it held: its locks show on the selected track's strip and the knobs lock it (LOCK
   PAN L20, LOCK FILTER LP 4.6K). Let go, the strip shows the track's own.

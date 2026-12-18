@@ -248,10 +248,13 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
             lfo_dest = lfo_destination(own_mod ? trk_mod[t][2] : o->lfo[2]);
             const int32_t sus = locked(t, SEQ_LK_SUSTAIN, own_mod ? trk_env[t][PRESET_ENV_SUSTAIN] :
                                                                     o->env[PRESET_ENV_SUSTAIN]);   /* (0.58; 70 before) */
-            synth_track_envelopes(&synth, t, (float)locked(t, SEQ_LK_ATTACK, own_mod ? trk_env[t][0] : o->env[0]) * 0.02f,
-                                  (float)locked(t, SEQ_LK_DECAY, own_mod ? trk_env[t][1] : o->env[1]) * 0.02f,
+            const float span = locked(t, SEQ_LK_RANGE, own_mod ? trk_env[t][PRESET_ENV_RANGE] : o->env[PRESET_ENV_RANGE])
+                               ? 0.1f : 1.0f;   /* (0.59) RANGE SHORT: the times a tenth (env_ms) */
+            synth_track_envelopes(&synth, t,
+                                  (float)locked(t, SEQ_LK_ATTACK, own_mod ? trk_env[t][0] : o->env[0]) * (0.02f * span),
+                                  (float)locked(t, SEQ_LK_DECAY, own_mod ? trk_env[t][1] : o->env[1]) * (0.02f * span),
                                   (float)sus / 100.0f,
-                                  (float)locked(t, SEQ_LK_RELEASE, own_mod ? trk_env[t][2] : o->env[2]) * 0.04f,
+                                  (float)locked(t, SEQ_LK_RELEASE, own_mod ? trk_env[t][2] : o->env[2]) * (0.04f * span),
                                   locked(t, SEQ_LK_CURVE, own_mod ? trk_env[t][PRESET_ENV_CURVE] : o->env[PRESET_ENV_CURVE]),
                                   44100.0f);
         } else                               /* (a drum's voice: its outer envelope as one came before) */

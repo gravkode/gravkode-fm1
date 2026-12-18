@@ -60,8 +60,8 @@ static volatile int32_t *param_of(uint32_t page, uint32_t index)
         return SYNTH_IS_DRUM(track_sel) ? &no_param : &trk_mod[track_sel][index % 3u];
     if (page == PAGE_ENV)
         return SYNTH_IS_DRUM(track_sel) ? &no_param : &trk_env[track_sel][index % 3u];
-    if (page == PAGE_ENV_2)                  /* (0.58) SUSTAIN, CURVE (its K3 none) */
-        return SYNTH_IS_DRUM(track_sel) || index >= 2u ? &no_param : &trk_env[track_sel][PRESET_ENV_SUSTAIN + index];
+    if (page == PAGE_ENV_2)                  /* (0.58) SUSTAIN, CURVE; (0.59) RANGE */
+        return SYNTH_IS_DRUM(track_sel) ? &no_param : &trk_env[track_sel][PRESET_ENV_SUSTAIN + index % 3u];
     if (page == PAGE_FILTER || page == PAGE_FLT_MOD)   /* a synth track's filter */
         return SYNTH_IS_DRUM(track_sel) || (page == PAGE_FLT_MOD && index >= 2u) ? &no_param :
                &trk_flt[track_sel][(page == PAGE_FILTER ? 0u : 3u) + index % 3u];
@@ -90,7 +90,7 @@ static int32_t param_value(uint32_t page, uint32_t index)
         return index == 0 ? c->tune : index == 1 ? c->level : c->aux;
     }
     if (!IS_SOUND_PAGE(page) && page != PAGE_MOD && !IS_ENV_PAGE(page) && !IS_FX_PAGE(page)) return -1;
-    if ((page == PAGE_FLT_MOD || page == PAGE_ENV_2) && index >= 2u) return -1;   /* (0.52: its K3 none; 0.58 ENV 2's) */
+    if (page == PAGE_FLT_MOD && index >= 2u) return -1;   /* (0.52: its K3 none) */
     const step_sound_t *o = sound_shown();   /* a step's held: its sound's */
     if (o && (page == PAGE_FILTER || page == PAGE_FLT_MOD))
         return o->flt[(page == PAGE_FILTER ? 0u : 3u) + index % 3u];
@@ -271,8 +271,31 @@ static void hz_text(float hz, char *t)       /* a frequency: 20 .. 990, then 1.0
     text_cat(t, "K");
 }
 
+/* (0.59) the envelope's RANGE as the knobs show it: the step held's lock of it, its sound's, the track's */
+static uint32_t env_range_shown(void)
+{
+    const step_sound_t *o = sound_shown();
+    int32_t r = o && o->mod_set == PRESET_MOD ? o->env[PRESET_ENV_RANGE] : trk_env[track_sel][PRESET_ENV_RANGE];
+    if (ui.step_mode && ui.lock_held) {
+        const int v = seq_lock_get(&seq.pat, track_sel, lock_first(), SEQ_LK_RANGE);
+        if (v >= 0)
+            r = v;
+    }
+    return r != 0;
+}
+
 static void param_text(uint32_t page, uint32_t index, int32_t value, char *t)
 {
+    if (page == PAGE_ENV && !SYNTH_IS_DRUM(track_sel)) {   /* (0.59) ATTACK, DECAY, RELEASE in ms (env_ms) */
+        t[0] = 0;
+        int_text(env_ms(index, (uint32_t)value, env_range_shown()), t);
+        return;
+    }
+    if (page == PAGE_ENV_2 && index == 2u) {   /* (0.59) RANGE */
+        t[0] = 0;
+        text_cat(t, RANGE_NAME[clamp(value, 0, (int32_t)PRESET_RANGES - 1)]);
+        return;
+    }
     if (page == PAGE_FILTER && index == 0u) {   /* CUTOFF in Hz (as it sounds at C4, no envelope, no LFO) */
         t[0] = 0;
         hz_text(8.1757989f * fm_exp2f((15.0f + (float)value * 1.2f) * (1.0f / 12.0f)), t);
