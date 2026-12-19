@@ -256,8 +256,9 @@ five-bar engine with the effect on may not all fit (section 11).
 **Values by name.** Where a knob picks one of a list, the screen shows what it picks, not a number. On a 6-OP FM
 bank, HARMONICS is PATCH and shows the patch's name (SOLID BASS, CS 80) until its own pages are changed (then a
 number, the patch CUSTOM). On SPEECH, HARMONICS shows the bank: VOWELS, SAM and LPC (sung vowels and phonemes), then
-the word banks COLORS, NUMBERS, LETTERS, NATO and SYNTH; in a word bank, MORPH shows the word it speaks (RED, ALPHA,
-MACHINE). A lock shows its value the same way, and a screen reader hears it.
+the word banks COLORS, NUMBERS, LETTERS, NATO and SYNTH (and, WORD BANK at 6, TERYKONS: its own UKRAINE, WIN,
+GRAVCODE and DEVELOPMENT); in a word bank, MORPH shows the word it speaks (RED, ALPHA, MACHINE). A lock shows its
+value the same way, and a screen reader hears it.
 
 ### Advanced sound pages
 
@@ -283,7 +284,7 @@ order:
 | ADDITIVE | SLOPE, EVEN, ODD |
 | WAVETABLE | STEPPED, SLEW (how fast the position in the table follows; 0 holds it), PHASE |
 | CHORDS | REGIST, TABLE MIX, VOICE 1 to VOICE 5 |
-| SPEECH | SPEED ±, PROSODY, REPLAY (ON/OFF), WORD BANK (VOWEL, 1 to 5) |
+| SPEECH | SPEED ±, PROSODY, REPLAY (ON/OFF), WORD BANK (VOWEL, 1 to 6; 6 is TERYKONS, its own words) |
 | SWARM | BURST (ON/OFF), GRAIN TUNE, LINEAR FM |
 | NOISE | FILTER, CUTOFF ±, BAND 2 ± |
 | PARTICLE | RESONANCE, DIFFUSE, SIZE |
@@ -680,7 +681,7 @@ of their own:
 | 1 | DUB TECHNO, 120 | A Dm9 stab (CHORDS) off the beat and its echoes, written into the steps a dotted eighth apart, each quieter and darker (its velocity and CUTOFF); a sub (VA VCF), vinyl dust (PARTICLE), a grainy pad its LFO sways (GRAIN), a soft kick, a rim and hats, swung. Only the stab, the rim and the pad are sent to the effect: only they echo and ring |
 | 2 | HYPNOTIC TECHNO, 132 | Few sounds and the middle kept clear: a deep digital kick (SYN KICK) whose pitch falls from about 125 Hz to its body at 50 Hz, a rumble swelling after each (dark NOISE, its filter opening over the four bars), a vibraphone's motif of four notes every three steps against the four (6-OP: VIBE 1) through a band pass sweeping up; a blip once a bar and its echoes written into the steps, left and right (WAVESHAPING), wood in sevens (MODAL), a rim, clean hats on the off beats (the ring hat, more metal than noise), an open one once a bar |
 | 3 | BREAKBEAT, 120 | Electro breaks, deep and dark: a break (a deep kick off the grid, a snare with a body and its ghosts, dark hats on the off sixteenths, an open one every two bars), a plucked bass (6-OP: MORHOL TB1) whose riff answers itself in the second and fourth bars over a sub held under it (VA VCF), a brassy lead (WAVESHAPE) its resonant filter opening note by note over the four bars, a noise riser in the last bar |
-| 4 | ELECTRO, 124 | Two robots' words (SPEECH): a large one's ELECTRONIC on every pass, its MACHINE on one pass and a small one's SYNTHESIZER on the next (a condition on each, 1:2 and 2:2), DIGITAL after them; vowels stabbed through a band pass (SPEECH's formants, a vowel a note), an FM bass in octaves, a bell's bleeps and their echo, an 808-like kick off the beat, a snare, clean hats, a rim |
+| 4 | ELECTRO, 124 | Two robots' words (SPEECH): a large one's UKRAINE ... WIN in the first bar of a pass and GRAVCODE DEVELOPMENT in that of the next (TERYKONS' words, a step's sound of their own, SHEVCHENKO), its ELECTRONIC on every pass, its MACHINE on one pass and a small one's SYNTHESIZER on the next (a condition on each, 1:2 and 2:2), DIGITAL after them; vowels stabbed through a band pass (SPEECH's formants, a vowel a note), an FM bass in octaves, a bell's bleeps and their echo, an 808-like kick off the beat, a snare, clean hats, a rim |
 | 5 | HOUSE, 126 | Four engines on the four synth tracks, none alike: Cm9, Abmaj9, Fm11, Gm7 stabbed left and right (CHORDS, the CHORD on each) through a resonant filter opening over three bars and closing in the fourth, the hard stabs brighter (VEL); a round bass (PHASE DIST) growling up in the last bar; a DX e-piano's phrase (6-OP), its answer on every other pass (a condition, 2:2); a string machine's fifths (STRING MCH) through a high pass gliding up over three bars and down in the fourth (SLIDE); a deep kick on every beat, a clap and its fill every fourth bar (4:4), a closed hat, an open one off the beat brightening, swung |
 | 6 | AMBIENT, 120 | Long notes, slow envelopes, no drums; S1 a STRING MACHINE's sound, three of the melody's notes glass and a bell |
 

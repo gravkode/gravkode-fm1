@@ -50,6 +50,9 @@ static const factory_t factory[GRAV_ENGINE_ALL][PRESET_FACTORY] = {
     {INIT,F("YAMPIL",40,20,45),F("KHRESTIVKA",65,45,80),F("STAROBESHEVE",80,85,65)},        /* tight, wire, long */
     {INIT,F("ZHELANNE",45,10,40),F("MANHUSH",65,80,65),F("MOSPYNE",90,40,90)}               /* closed, open, bright */
 };
+/* (0.63) SPEECH's fifth (PRESET_WORDS): a word of Terykons' own bank, its WORD BANK 6 (named after a place of the
+ * oblast, as the others, Shevchenko's: the poet's word) */
+static const factory_t words_sound = F("SHEVCHENKO",50,50,85);
 #undef INIT
 #undef F
 #undef FB
@@ -113,14 +116,18 @@ int preset_put(preset_bank_t *b, uint32_t slot, const preset_t *p)
 int preset_get(const preset_bank_t *b, uint32_t e, int drum, int id, preset_t *p)
 {
     if (e >= GRAV_ENGINE_ALL || (drum ? !drum_engine(e) : e >= GRAV_ENGINE_COUNT) || id < 0) return 0;
-    if (id < (int)PRESET_FACTORY) {
+    const int words = e == GRAV_ENGINE_SPEECH && !drum && id == (int)PRESET_WORDS;   /* (0.63) */
+    if (id < (int)PRESET_FACTORY || words) {
+        const factory_t *f = words ? &words_sound : &factory[e][id];
         memset(p, 0, sizeof *p);
         grav_controls_init(&p->controls);
+        if (words)
+            p->controls.value[3] = 6u;       /* (its WORD BANK: Terykons' words) */
         p->engine = (uint8_t)e;
         p->drum = !!drum;
         p->tune = 50;
-        memcpy(p->osc, factory[e][id].osc, 3);
-        memcpy(p->name, factory[e][id].name, sizeof p->name - 1u);   /* (a long one cut: preset_title has it whole) */
+        memcpy(p->osc, f->osc, 3);
+        memcpy(p->name, f->name, sizeof p->name - 1u);   /* (a long one cut: preset_title has it whole) */
         p->name[sizeof p->name - 1u] = 0;
         if (!drum) {                         /* (0.37) a factory sound: the LFO and the envelope as they come; (0.52)
                                               * its filter open */
@@ -156,6 +163,7 @@ const char *preset_title(const preset_bank_t *b, uint32_t e, int drum, int id)
     preset_t p;
     if (!preset_get(b, e, drum, id, &p)) return 0;
     if (id < (int)PRESET_FACTORY) return factory[e][id].name;
+    if (id == (int)PRESET_WORDS) return words_sound.name;   /* (0.63) */
     const preset_t *u = preset_user(b, (uint32_t)id - PRESET_FACTORY);
     return u->place >= 1u && u->place <= PLACES_N ? PLACES[u->place - 1u] : u->name;   /* (0.48: its place's name) */
 }
@@ -165,10 +173,10 @@ const char *const PRESET_CATEGORY[PRESET_CATEGORIES] = {"SYNTH", "BASS", "LEAD",
 
 uint32_t preset_category(uint32_t e, int id, const char *name)
 {
-    if (id >= (int)PRESET_FACTORY) return PRESET_CAT_USER;
+    if (id >= (int)PRESET_FACTORY && id != (int)PRESET_WORDS) return PRESET_CAT_USER;
     (void)name;
-    if (e < GRAV_ENGINE_ALL && id >= 0 && factory[e][id].bass)   /* a bass first (0.48: the table says, its name a
-                                                                   * place's now) */
+    /* a bass first (0.48: the table says, its name a place's now) */
+    if (e < GRAV_ENGINE_ALL && id >= 0 && id < (int)PRESET_FACTORY && factory[e][id].bass)
         return PRESET_CAT_BASS;
     switch (e) {                             /* then by its engine */
     case GRAV_ENGINE_VA_VCF: return PRESET_CAT_BASS;
