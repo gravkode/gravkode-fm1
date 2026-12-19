@@ -92,7 +92,7 @@ int main(void) {
     assert(!preset_get(&b, GRAV_ENGINE_SYN_KICK, 0, 0, &p));
     assert(!preset_get(&b, GRAV_ENGINE_FM, 1, 0, &p));
     assert(!preset_used(&b, 64));
-    /* (0.63) SPEECH's fifth factory sound, past the users' slots: its WORD BANK 6 (Terykons' words); SPEECH's alone */
+    /* (0.64) SPEECH's fifth factory sound, past the users' slots: its WORD BANK 6 (Terykons' words); SPEECH's alone */
     assert(preset_get(&b, GRAV_ENGINE_SPEECH, 0, (int)PRESET_WORDS, &p) && preset_valid(&p));
     assert(p.controls.value[3] == 6 && p.osc[2] > 33);
     assert(!strcmp(preset_title(&b, GRAV_ENGINE_SPEECH, 0, (int)PRESET_WORDS), "SHEVCHENKO"));

@@ -94,9 +94,11 @@ Terykons is an app on fm1-base (`base/`, gravkode/fm1-base's `terykons` branch: 
 `plat_audio_debug`, `APP_PALETTES` and the USB audio below; felucca-bsp inside it, gravkode/felucca-bsp's `terykons`
 branch). USB audio is fm1.toml's `usb_audio_channels = 10` with `usb_audio_in_host_clock`: every channel the app's
 (`PLAT_USB_CH_ALL`), the render's block resampled to the computer's clock by a job on the second core
-(felucca-bsp `UA_MC_HC`; fm1-base's `tests/uac_mc_hc_test.c`). A bench build sends sawtooths on the tracks' inputs
-(3 to 10) instead of the tracks, each frame a value of its own; recorded on a Mac, every frame is checked (lost,
-repeated or changed on the way):
+(felucca-bsp `UA_MC_HC`; fm1-base's `tests/uac_mc_hc_test.c`). Since 0.64 `usb_serial = true`: a serial
+number from the chip's ID, the USB audio configuration's digest mixed in, so a computer knows the FM-1 as a device of
+its own (without one macOS knew it by its USB port and kept the first name it saw there, Felucca on many). A bench
+build sends sawtooths on the tracks' inputs (3 to 10) instead of the tracks, each frame a value of its own; recorded
+on a Mac, every frame is checked (lost, repeated or changed on the way):
 
     FM1B_UAC_SAW=1 python3 base/tools/build.py terykons
     python3 base/tools/fm1_install.py terykons/build/terykons.fwsc

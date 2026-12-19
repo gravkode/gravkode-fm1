@@ -1562,7 +1562,7 @@ const uint8_t bank_4[] = {
 };
 
 /* extern */
-// (Terykons 0.63) Its own words, a sixth bank (WORD BANK 6 alone: HARMONICS keeps the five): each spliced from the
+// (Terykons 0.64) Its own words, a sixth bank (WORD BANK 6 alone: HARMONICS keeps the five): each spliced from the
 // frames of the words above (U's "you", CLOCK's k, GENERATOR's "ra", GREEN's n; WHISKEY's w, DIGITAL's i, the
 // letter N's n; GREEN's gr, ANALOG's a, FIVE's v, ECHO's "co", RED's d; the letter D, V, DELTA's "el", OPERATOR's
 // "op", INSTRUMENT's "ment").

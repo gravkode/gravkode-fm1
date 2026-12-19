@@ -651,7 +651,7 @@ is always these ten channels. A Mac sees one device, Terykons FM-1 with 10 input
 
 ### BT (GLO again)
 
-![GLO's BT page, BT filled in the tabs: BLUETOOTH MIDI ON, WAITING; the NAME a computer or a phone finds the FM-1 by, TERYKONS and four digits; under it what to do next, and that SAVE keeps it](img/screen-bt.png "The BT page")
+![GLO's BT page, BT filled in the tabs: BLUETOOTH MIDI ON, WAITING; the NAME a computer or a phone finds the FM-1 by, Terykons and four digits; under it what to do next, and that SAVE keeps it](img/screen-bt.png "The BT page")
 
 GLO again opens BT, Bluetooth MIDI (section 10): a computer or a phone plays the FM-1 without a cable, and gets its
 notes and its clock. **K1** to the right turns it on, to the left off. It is off as it comes, and SAVE keeps it for
@@ -661,7 +661,7 @@ the next start, with the settings. Beside ON, the link in a word; under the NAME
 | --- | --- |
 | OFF | The radio is off: nothing is sent, nothing can connect |
 | ON, STARTING | The radio is starting: a moment |
-| ON, WAITING | The FM-1 can be found: pick it among the computer's or the phone's Bluetooth MIDI devices by its NAME, TERYKONS and four digits (this FM-1's own) |
+| ON, WAITING | The FM-1 can be found: pick it among the computer's or the phone's Bluetooth MIDI devices by its NAME, Terykons and four digits (this FM-1's own: Terykons 1899, say) |
 | ON, CONNECTING | A computer or a phone has linked and is opening MIDI |
 | ON, CONNECTED | MIDI goes both ways, as over USB |
 | ON, FAILED | The radio did not start: K1 left and right, or switch the FM-1 off and on |
@@ -1378,6 +1378,8 @@ for every firmware with these services; a script can do the same (base/tools/fm1
 
 ## 10. MIDI and USB audio
 
+Over USB the FM-1 is one device, **Terykons FM-1**: one MIDI port in and out of that name, and its sound (below).
+
 **MIDI in,** over USB, the TRS jack and, switched on, Bluetooth: notes play the selected track (a drum track too),
 with their velocity, from any channel; or, with GLO's MIDI page's IN at CHANNELS, each track the notes on its channel
 (section 4). A program change 0 to 15, on any channel, picks pattern 1 to 16 (section 5). Recording live records the
@@ -1392,7 +1394,7 @@ own tempo, MIDI Start, clock (24 a quarter note) and Stop (CLOCK OUT). No MIDI t
 **MIDI clock in** (USB, TRS or Bluetooth, CLOCK IN) leads the sequencer: section 5.
 
 **Bluetooth MIDI:** with GLO's BT page ON (section 4), a computer or a phone connects to the FM-1 by its name,
-TERYKONS and four digits, and MIDI goes over the air as it does over the cable. Every message out goes to USB and to
+Terykons and four digits, and MIDI goes over the air as it does over the cable. Every message out goes to USB and to
 Bluetooth at once; a message in is taken from either, and from the TRS jack. The page says WAITING until something
 connects, then CONNECTED.
 
@@ -1520,6 +1522,10 @@ a step, turn the knob. EDIT held for 0.4 s says so too.
 
 **The sequencer plays nothing:** the steps past the LENGTH don't play (they show as dots); a MIDI clock coming in
 leads it (MIDI CLOCK on HOME): start it from there.
+
+**A Mac's apps show the FM-1's MIDI port by an old name** (Felucca, FM-1: what ran on it before): macOS keeps the
+name it first saw. Unplug the FM-1; in Audio MIDI Setup (Window, Show MIDI Studio) select the grey device of that name
+and delete it; plug the FM-1 in again: Terykons FM-1.
 
 **Bluetooth: the FM-1 is not in the list:** GLO's BT page must say ON, WAITING (K1 to the right). Look among
 Bluetooth MIDI devices (a Mac's Audio MIDI Setup, a MIDI app's own list on a phone), not among the system's ordinary

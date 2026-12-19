@@ -34,7 +34,7 @@
 namespace plaits {
 
 #define LPC_SPEECH_SYNTH_NUM_WORD_BANKS 5   // those HARMONICS picks
-#define LPC_SPEECH_SYNTH_NUM_ALL_BANKS 6    // (Terykons 0.63) and its own, WORD BANK's alone
+#define LPC_SPEECH_SYNTH_NUM_ALL_BANKS 6    // (Terykons 0.64) and its own, WORD BANK's alone
 
 extern const uint8_t bank_0[1233];
 extern const uint8_t bank_1[900];

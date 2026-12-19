@@ -3,6 +3,10 @@ name = "TERYKONS"              # APP_NAME is in app.h; this names the build's fi
 id_prefix = "FM-1_73"          # package identity (each firmware its own; the template's is 11): dev FM-1_7300, releases FM-1_73XXYYZZ
 usb_manufacturer = "Terykons"
 usb_product = "Terykons FM-1"
+# (0.64) a USB serial number from the chip's ID, the USB audio configuration mixed in: a computer takes the FM-1 for a
+# device of its own. Without one, macOS's MIDI setup knew a device by its USB port alone and kept the name of the one
+# it first saw there: an FM-1 that had run Felucca stayed "Felucca" in every app's MIDI ports
+usb_serial = true
 include = ["vendor"]
 # (0.42; 0.45 on fm1-base's channels) USB audio: the mix on the computer's inputs 1-2 and each track on 3..10, all of
 # them the app's (PLAT_USB_CH_ALL), on the computer's clock (gravkode/felucca-bsp's UA_MC_HC: resampled by a job on the

@@ -15,6 +15,8 @@ void app_host_reboot(void)
     memset(seq_midi_sent, 0, sizeof seq_midi_sent);   /* (every track's) */
     seq_midi_owed = 0;
     memset(&chain, 0, sizeof chain);         /* (0.41: a chain is RAM's, gone at power-off) */
+    files_restart = 0;                       /* (0.64: the settings in, the restart done: RAM's, as on the FM-1;
+                                              * kept, the simulator restarted again at every stop) */
 }
 
 static settings_t legacy_harmonics(void)   /* the settings captured, the drums' third OSC byte as an older Terykons

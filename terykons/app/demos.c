@@ -6,7 +6,7 @@
  * nothing else); HYPNOTIC TECHNO a kick swept down to its body, a rumble swelling after it, a vibraphone's motif in
  * threes through a band pass opening over the bars, a blip and its echoes, wood in sevens, the middle kept clear;
  * BREAKBEAT a break, a plucked DX bass over a held sub, a brassy lead its filter opening, a riser;
- * ELECTRO two robots' words changing with the rounds (their conditions; 0.63: Terykons' own among them, UKRAINE WIN,
+ * ELECTRO two robots' words changing with the rounds (their conditions; 0.64: Terykons' own among them, UKRAINE WIN,
  * GRAVCODE DEVELOPMENT), vowels stabbed, an FM bass, an 808-like kit;
  * HOUSE chords through a resonant filter sweeping over the bars, a phase distortion bass, a DX e-piano, a string
  * machine high passed, its filter gliding (SLIDE); AMBIENT long notes and slow envelopes. The first five take none of
@@ -171,7 +171,7 @@ static void demo_whole(seq_pattern_t *p, uint32_t t, uint32_t param, int32_t val
     (void)seq_lock_set(p, t, SEQ_STEP_ALL, param, value);
 }
 
-/* (0.63) a word of Terykons' own (SPEECH's SHEVCHENKO, its WORD BANK 6: UKRAINE, WIN, GRAVCODE, DEVELOPMENT) at a step
+/* (0.64) a word of Terykons' own (SPEECH's SHEVCHENKO, its WORD BANK 6: UKRAINE, WIN, GRAVCODE, DEVELOPMENT) at a step
  * of its own, held len steps, note semitones above root; on the rounds its condition says, the line's notes not
  * playing then (a step whose condition fails plays nothing, the note before held its own length) */
 static void demo_word(seq_pattern_t *p, uint32_t t, uint32_t step, uint32_t len, uint32_t note, uint32_t word,
@@ -379,7 +379,7 @@ static void demo_build(uint32_t d, seq_pattern_t *p)
                                               * bar's first a boom, a snare on two and four, clean hats, a rim; an FM
                                               * bass in octaves, dry; two robots' words (SPEECH): a low one's
                                               * UKRAINE ... WIN in the first bar of a round, GRAVCODE DEVELOPMENT in
-                                              * the next's (0.63: Terykons' own), its ELECTRONIC every round, its
+                                              * the next's (0.64: Terykons' own), its ELECTRONIC every round, its
                                               * MACHINE one round and a high one's SYNTHESIZER the other (their
                                               * conditions), DIGITAL after them; vowels
                                               * stabbed through a band pass, a bell's bleeps and their echo. A track's
@@ -432,7 +432,7 @@ static void demo_build(uint32_t d, seq_pattern_t *p)
         demo_whole(p, TS1, SEQ_LK_CUTOFF, 78);
         demo_whole(p, TS1, SEQ_LK_VOL, 75);
         demo_whole(p, TS1, SEQ_LK_SEND, 45);
-        demo_word(p, TS1, 0, 8, 42, 0, COND_1_2);              /* (0.63) the first bar's, UKRAINE ... WIN on a */
+        demo_word(p, TS1, 0, 8, 42, 0, COND_1_2);              /* (0.64) the first bar's, UKRAINE ... WIN on a */
         demo_word(p, TS1, 12, 4, 49, 1, COND_1_2);             /* round, GRAVCODE DEVELOPMENT on the next */
         demo_word(p, TS1, 2, 6, 47, 2, COND_2_2);
         demo_word(p, TS1, 8, 8, 42, 3, COND_2_2);

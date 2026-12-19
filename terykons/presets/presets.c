@@ -50,7 +50,7 @@ static const factory_t factory[GRAV_ENGINE_ALL][PRESET_FACTORY] = {
     {INIT,F("YAMPIL",40,20,45),F("KHRESTIVKA",65,45,80),F("STAROBESHEVE",80,85,65)},        /* tight, wire, long */
     {INIT,F("ZHELANNE",45,10,40),F("MANHUSH",65,80,65),F("MOSPYNE",90,40,90)}               /* closed, open, bright */
 };
-/* (0.63) SPEECH's fifth (PRESET_WORDS): a word of Terykons' own bank, its WORD BANK 6 (named after a place of the
+/* (0.64) SPEECH's fifth (PRESET_WORDS): a word of Terykons' own bank, its WORD BANK 6 (named after a place of the
  * oblast, as the others, Shevchenko's: the poet's word) */
 static const factory_t words_sound = F("SHEVCHENKO",50,50,85);
 #undef INIT
@@ -121,7 +121,7 @@ int preset_put(preset_bank_t *b, uint32_t slot, const preset_t *p)
 int preset_get(const preset_bank_t *b, uint32_t e, int drum, int id, preset_t *p)
 {
     if (e >= GRAV_ENGINE_ALL || (drum ? !drum_engine(e) : e >= GRAV_ENGINE_COUNT) || id < 0) return 0;
-    const int words = e == GRAV_ENGINE_SPEECH && !drum && id == (int)PRESET_WORDS;   /* (0.63) */
+    const int words = e == GRAV_ENGINE_SPEECH && !drum && id == (int)PRESET_WORDS;   /* (0.64) */
     if (id < (int)PRESET_FACTORY || words) {
         const factory_t *f = words ? &words_sound : &factory[e][id];
         memset(p, 0, sizeof *p);
@@ -168,7 +168,7 @@ const char *preset_title(const preset_bank_t *b, uint32_t e, int drum, int id)
     preset_t p;
     if (!preset_get(b, e, drum, id, &p)) return 0;
     if (id < (int)PRESET_FACTORY) return factory[e][id].name;
-    if (id == (int)PRESET_WORDS) return words_sound.name;   /* (0.63) */
+    if (id == (int)PRESET_WORDS) return words_sound.name;   /* (0.64) */
     const preset_t *u = preset_user(b, (uint32_t)id - PRESET_FACTORY);
     return u->place >= 1u && u->place <= PLACES_N ? PLACES[u->place - 1u] : u->name;   /* (0.48: its place's name) */
 }
