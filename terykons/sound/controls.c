@@ -17,7 +17,7 @@ static const item_t extra[GRAV_ENGINE_ALL][9] = {
     {A("SLOPE"), A("EVEN"), A("ODD")},
     {A("STEPPED"), A("SLEW"), A("PHASE")},
     {A("REGIST"), A("TABLE MIX"), A("VOICE 1"), A("VOICE 2"), A("VOICE 3"), A("VOICE 4"), A("VOICE 5")},
-    {S("SPEED"), A("PROSODY"), B("REPLAY"), D("WORD BANK",5)},
+    {S("SPEED"), A("PROSODY"), B("REPLAY"), D("WORD BANK",6)},
     {B("BURST"), A("GRAIN TUNE"), A("LINEAR FM")},
     {A("FILTER"), S("CUTOFF"), S("BAND 2")},
     {A("RESONANCE"), A("DIFFUSE"), A("SIZE")},

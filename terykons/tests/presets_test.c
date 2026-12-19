@@ -92,6 +92,15 @@ int main(void) {
     assert(!preset_get(&b, GRAV_ENGINE_SYN_KICK, 0, 0, &p));
     assert(!preset_get(&b, GRAV_ENGINE_FM, 1, 0, &p));
     assert(!preset_used(&b, 64));
+    /* (0.63) SPEECH's fifth factory sound, past the users' slots: its WORD BANK 6 (Terykons' words); SPEECH's alone */
+    assert(preset_get(&b, GRAV_ENGINE_SPEECH, 0, (int)PRESET_WORDS, &p) && preset_valid(&p));
+    assert(p.controls.value[3] == 6 && p.osc[2] > 33);
+    assert(!strcmp(preset_title(&b, GRAV_ENGINE_SPEECH, 0, (int)PRESET_WORDS), "SHEVCHENKO"));
+    assert(preset_category(GRAV_ENGINE_SPEECH, (int)PRESET_WORDS, p.name) == PRESET_CAT_FX);
+    assert(preset_match(&b, &p) == PRESET_CUSTOM);
+    assert(!preset_get(&b, GRAV_ENGINE_FM, 0, (int)PRESET_WORDS, &q));
+    assert(!preset_title(&b, GRAV_ENGINE_FM, 0, (int)PRESET_WORDS));
+    assert(!preset_get(&b, GRAV_ENGINE_SPEECH, 0, (int)PRESET_WORDS + 1, &q));
     /* Every cut within payload/header leaves the previous committed sound available after boot. */
     memcpy(saved_flash, flash, sizeof flash);
     p = expected[0]; p.osc[0] = 100; save(&b, 0, &p);

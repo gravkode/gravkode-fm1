@@ -9,6 +9,9 @@ enum { PRESET_CAT_SYNTH, PRESET_CAT_BASS, PRESET_CAT_LEAD, PRESET_CAT_PAD, PRESE
        PRESET_CAT_DRUM, PRESET_CAT_FX, PRESET_CAT_USER, PRESET_CATEGORIES };
 #define PRESET_USERS 64u
 #define PRESET_CUSTOM (-1)
+#define PRESET_WORDS 68u                 /* (0.63) SPEECH's fifth factory sound, SHEVCHENKO: Terykons' own words (its
+                                          * WORD BANK 6). Past the users' slots, so that no id moves; a step's sound
+                                          * alone (the ELECTRO demo's), not in the browser, nor a track's preset */
 
 /* A sound, independent of track/voice allocation, FX and patterns; since 0.37 with its LFO and envelope (a synth
  * track's MOD and ENV pages: mod_set PRESET_MOD; a sound saved before has none, and leaves the track's as they are). Drum and synth versions of an
@@ -72,7 +75,8 @@ int preset_valid(const preset_t *p);
 const preset_t *preset_user(const preset_bank_t *b, uint32_t slot);
 int preset_used(const preset_bank_t *b, uint32_t slot);
 int preset_put(preset_bank_t *b, uint32_t slot, const preset_t *p);
-/* IDs: 0..3 factory, 4..67 user slots, -1 custom. Only matching engine AND track kind are browsed. */
+/* IDs: 0..3 factory, 4..67 user slots, -1 custom; (0.63) 68, PRESET_WORDS, SPEECH's words. Only matching engine AND
+ * track kind are browsed. */
 int preset_get(const preset_bank_t *b, uint32_t engine, int drum, int id, preset_t *p);
 /* (0.27) a sound's whole name (a factory one's up to 16), 0 if there is none; its kind, for the browser (a user's:
  * USER), and the kinds' names */

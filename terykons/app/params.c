@@ -306,9 +306,10 @@ static uint32_t env_range_shown(void)
 }
 
 /* (0.62) SPEECH's model at HARMONICS (h 0..100; its WORD BANK over it, as Plaits has it): -3 its vowels, -2 SAM's,
- * -1 LPC's phonemes, 0.. a bank of words (SPEECH_BANK_NAME) */
-static const char *const SPEECH_BANK_NAME[8] = {"VOWELS", "SAM", "LPC", "COLORS", "NUMBERS", "LETTERS", "NATO",
-                                                "SYNTH"};
+ * -1 LPC's phonemes, 0.. a bank of words (SPEECH_BANK_NAME). (0.63) The sixth, Terykons' own words, by WORD BANK
+ * alone: HARMONICS picks among the five as before */
+static const char *const SPEECH_BANK_NAME[9] = {"VOWELS", "SAM", "LPC", "COLORS", "NUMBERS", "LETTERS", "NATO",
+                                                "SYNTH", "TERYKONS"};
 static const char *const SPEECH_WORDS[] = {
     "RED", "ORANGE", "YELLOW", "GREEN", "BLUE", "INDIGO", "VIOLET",
     "ZERO", "ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE", "TEN",
@@ -319,9 +320,10 @@ static const char *const SPEECH_WORDS[] = {
     "XRAY", "YANKEE", "ZULU",
     "ANALOG", "CIRCUIT", "CLOCK", "CONTROL", "DIGITAL", "ELECTRONIC", "FILTER", "FREQUENCY", "GENERATOR",
     "INSTRUMENT", "KNOB", "MACHINE", "MODULAR", "MODULATOR", "OPERATOR", "OSCILLATOR", "PATCH", "SEQUENCER",
-    "SYNTHESIZER", "VCA", "VOLTAGE", "WAVEFORM"};
-static const uint8_t SPEECH_BANK_WORDS[5] = {7, 11, 26, 26, 22};
-_Static_assert(sizeof SPEECH_WORDS / sizeof SPEECH_WORDS[0] == 92, "the five banks' words");
+    "SYNTHESIZER", "VCA", "VOLTAGE", "WAVEFORM",
+    "UKRAINE", "WIN", "GRAVCODE", "DEVELOPMENT"};
+static const uint8_t SPEECH_BANK_WORDS[6] = {7, 11, 26, 26, 22, 4};
+_Static_assert(sizeof SPEECH_WORDS / sizeof SPEECH_WORDS[0] == 96, "the six banks' words");
 
 static int speech_bank(uint32_t h, const grav_controls_t *c)
 {
@@ -329,7 +331,7 @@ static int speech_bank(uint32_t h, const grav_controls_t *c)
     if (group <= 0.5f) return -3;
     if (group <= 1.5f) return -2;
     if (group <= 2.0f) return -1;
-    if (c->value[3] != GRAV_AUTO && c->value[3] <= 5u)   /* (its WORD BANK) */
+    if (c->value[3] != GRAV_AUTO && c->value[3] <= 6u)   /* (its WORD BANK; 0.63: 6, Terykons' words) */
         return (int)c->value[3] - 1;
     return clamp((int32_t)((group - 2.0f) * 1.65f), 0, 5) - 1;
 }

@@ -43,7 +43,7 @@ void SpeechEngine::Init(BufferAllocator* allocator) {
   naive_speech_synth_.Init();
   lpc_speech_synth_word_bank_.Init(
       word_banks_,
-      LPC_SPEECH_SYNTH_NUM_WORD_BANKS,
+      LPC_SPEECH_SYNTH_NUM_ALL_BANKS,   // (Terykons: its own a sixth, by WORD BANK alone; HARMONICS' five as they were)
       allocator);
   lpc_speech_synth_controller_.Init(&lpc_speech_synth_word_bank_);
   word_bank_quantizer_.Init(LPC_SPEECH_SYNTH_NUM_WORD_BANKS + 1, 0.1f, false);

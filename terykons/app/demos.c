@@ -6,7 +6,8 @@
  * nothing else); HYPNOTIC TECHNO a kick swept down to its body, a rumble swelling after it, a vibraphone's motif in
  * threes through a band pass opening over the bars, a blip and its echoes, wood in sevens, the middle kept clear;
  * BREAKBEAT a break, a plucked DX bass over a held sub, a brassy lead its filter opening, a riser;
- * ELECTRO two robots' words changing with the rounds (their conditions), vowels stabbed, an FM bass, an 808-like kit;
+ * ELECTRO two robots' words changing with the rounds (their conditions; 0.63: Terykons' own among them, UKRAINE WIN,
+ * GRAVCODE DEVELOPMENT), vowels stabbed, an FM bass, an 808-like kit;
  * HOUSE chords through a resonant filter sweeping over the bars, a phase distortion bass, a DX e-piano, a string
  * machine high passed, its filter gliding (SLIDE); AMBIENT long notes and slow envelopes. The first five take none of
  * the tracks' own sounds: they sound as made whatever those are. The first three give every note a sound of its own
@@ -168,6 +169,23 @@ static void demo_track(seq_pattern_t *p, uint32_t t, uint32_t engine, int32_t id
 static void demo_whole(seq_pattern_t *p, uint32_t t, uint32_t param, int32_t value)
 {
     (void)seq_lock_set(p, t, SEQ_STEP_ALL, param, value);
+}
+
+/* (0.63) a word of Terykons' own (SPEECH's SHEVCHENKO, its WORD BANK 6: UKRAINE, WIN, GRAVCODE, DEVELOPMENT) at a step
+ * of its own, held len steps, note semitones above root; on the rounds its condition says, the line's notes not
+ * playing then (a step whose condition fails plays nothing, the note before held its own length) */
+static void demo_word(seq_pattern_t *p, uint32_t t, uint32_t step, uint32_t len, uint32_t note, uint32_t word,
+                      uint32_t cond)
+{
+    seq_step_t *st = &p->track[t].step[step];
+    st->on = 1;
+    st->n = 1;
+    st->note[0] = (uint8_t)note;
+    st->vel = 110;
+    st->len = (uint8_t)len;
+    (void)seq_lock_set_sound(p, t, step, GRAV_ENGINE_SPEECH, PRESET_WORDS);
+    (void)seq_lock_set(p, t, step, SEQ_LK_OSC1, (int32_t)(word * 25u + 10u));   /* (MORPH: the word, a quarter each) */
+    (void)seq_lock_set(p, t, step, SEQ_LK_COND, (int32_t)cond);
 }
 
 static void demo_tempo(seq_pattern_t *p, uint32_t bpm)   /* its own tempo, the song's when it comes in */
@@ -360,8 +378,10 @@ static void demo_build(uint32_t d, seq_pattern_t *p)
     } else if (d == 3u) {                    /* ELECTRO, 124, F sharp minor, straight: an 808's kick off the beat, the
                                               * bar's first a boom, a snare on two and four, clean hats, a rim; an FM
                                               * bass in octaves, dry; two robots' words (SPEECH): a low one's
-                                              * ELECTRONIC every round, its MACHINE one round and a high one's
-                                              * SYNTHESIZER the other (their conditions), DIGITAL after them; vowels
+                                              * UKRAINE ... WIN in the first bar of a round, GRAVCODE DEVELOPMENT in
+                                              * the next's (0.63: Terykons' own), its ELECTRONIC every round, its
+                                              * MACHINE one round and a high one's SYNTHESIZER the other (their
+                                              * conditions), DIGITAL after them; vowels
                                               * stabbed through a band pass, a bell's bleeps and their echo. A track's
                                               * sound and its knobs: a lock each for the whole pattern (demo_track,
                                               * demo_whole) */
@@ -412,6 +432,10 @@ static void demo_build(uint32_t d, seq_pattern_t *p)
         demo_whole(p, TS1, SEQ_LK_CUTOFF, 78);
         demo_whole(p, TS1, SEQ_LK_VOL, 75);
         demo_whole(p, TS1, SEQ_LK_SEND, 45);
+        demo_word(p, TS1, 0, 8, 42, 0, COND_1_2);              /* (0.63) the first bar's, UKRAINE ... WIN on a */
+        demo_word(p, TS1, 12, 4, 49, 1, COND_1_2);             /* round, GRAVCODE DEVELOPMENT on the next */
+        demo_word(p, TS1, 2, 6, 47, 2, COND_2_2);
+        demo_word(p, TS1, 8, 8, 42, 3, COND_2_2);
         demo_notes(p, TS4, 32, 54, 100, ".......7-.....5-.......A-..7-...");
         demo_track(p, TS4, GRAV_ENGINE_SPEECH, 2);             /* (HORLIVKA: formants) */
         demo_locks(p, TS4, SEQ_LK_OSC1, "28FC");               /* (a vowel a note) */
