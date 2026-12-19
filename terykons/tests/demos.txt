@@ -10,7 +10,9 @@ flash_dump out:new.bin
 listen
 expect patterns_used 0
 expect demo_at.1 -1
-# GLO five times: DEMOS, each demo where K1 would put it (1..6: the one playing is empty and saved)
+# GLO six times: DEMOS, each demo where K1 would put it (1..6: the one playing is empty and saved)
+tap GLO
+wait 30
 tap GLO
 wait 30
 tap GLO
@@ -22,7 +24,7 @@ wait 30
 tap GLO
 wait 100
 expect page 23
-said PAGE DEMOS, 5 OF 6
+said PAGE DEMOS, 6 OF 7
 shot demos-empty.png
 # K1: all six, into 1..6; the one playing (1) is DUB TECHNO at once, as saved, its tempo the song's; the undo kept is
 # gone (its room)

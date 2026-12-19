@@ -134,7 +134,8 @@ static const char *const PARAM_NAME[PAGE_N][3] = {
     [PAGE_MIX_FLT] = {"FILTER", "RESONANCE", ""},
     [PAGE_DEMOS] = {"LOAD", "", ""},
     [PAGE_ENV_2] = {"SUSTAIN", "CURVE", "RANGE"},
-    [PAGE_CLICK] = {"CLICK", "COLOR", ""}
+    [PAGE_CLICK] = {"CLICK", "COLOR", ""},
+    [PAGE_BLE] = {"BLUETOOTH", "", ""}
 };
 static const char *const MIDI_IN_NAME[2] = {"SELECTED", "CHANNELS"};
 static const char *const CLOCK_NAME[4] = {"OFF", "IN", "OUT", "IN+OUT"};
@@ -147,13 +148,21 @@ static const char *const ARP_MODE_NAME[SEQ_ARP_MODES] = {"OFF", "UP", "DOWN", "U
 static const uint8_t ARP_TICKS[GRAV_ECHO_TIMES] = {3, 4, 6, 8, 9, 12, 16, 18, 24, 32, 36, 48};   /* (24 a quarter) */
 #define ARP_RATE_16TH 2u
 static uint32_t arp_mode(uint32_t t) { return SYNTH_IS_DRUM(t) ? SEQ_ARP_OFF : set.controls[t].arp[0] & 7u; }
+/* the track's arpeggiator; a drum track has none (seq.arp is the synth tracks'): one at rest. (Until 0.63 the ARP
+ * pages read past the sequencer's end for a drum track: whatever lay there counted as its notes, the page drawn again
+ * as that changed) */
+static const seq_arp_t *arp_of(uint32_t t)
+{
+    static const seq_arp_t none;
+    return SYNTH_IS_DRUM(t) ? &none : &seq.arp[t];
+}
 static uint32_t arp_octaves(uint32_t t) { return 1u + (set.controls[t].arp[0] >> 3 & 3u); }
 static uint32_t arp_hold(uint32_t t) { return set.controls[t].arp[0] >> 5 & 1u; }
 static uint32_t arp_rate(uint32_t t) { return set.controls[t].arp[1] ? set.controls[t].arp[1] - 1u : ARP_RATE_16TH; }
 static uint32_t arp_gate(uint32_t t) { return set.controls[t].arp[2] ? set.controls[t].arp[2] : 50u; }
 
 /* parameter locks: each track's knobs as its steps lock them (SEQ_EV_LOCK, in the audio interrupt: the step's
- * locks, or none, until the track's next), and as the steps held in LOCK mode have them (the main loop: heard while
+ * locks, or none, until the track's next), and as the steps held in step mode have them (the main loop: heard while
  * held, over the others), over the track's own */
 static struct {
     volatile uint32_t mask;              /* the knobs locked, a bit each (SEQ_LK_*; 0.53: 32 of them) */
@@ -161,6 +170,9 @@ static struct {
 } lock_seq[SYNTH_TRACKS], lock_heard[SYNTH_TRACKS],
   lock_pat[SYNTH_TRACKS];                /* (0.62) the pattern's on every step of the track (SEQ_STEP_ALL): under
                                           * its steps' own, while it plays */
+/* (0.63) the tracks whose locks and sound heard are a pattern's that plays no more (another came in): gone once the
+ * track has rung out, unless a step of the new one has brought its own (app_render, seq_apply) */
+static uint8_t lock_stale;
 /* (0.62) a step's locks gliding (SEQ_LK_SLIDE): each knob from where it was to its lock, over the slide's samples */
 static struct {
     volatile uint32_t mask;
@@ -177,7 +189,7 @@ static struct {
  * a sound not among them (more than STEP_SOUNDS) plays the track's own. (0.57) Room for the pattern playing's and
  * the queued one's, STEP_SOUNDS each (STEP_SOUND_SLOTS): the next one's in from its first step, even when every sound
  * in both differs. Each track's: the step's playing (snd_seq),
- * the step held (snd_heard: over it; SND_OWN its own sound, a step without one held in LOCK mode), its index + 1, 0
+ * the step held (snd_heard: over it; SND_OWN its own sound, a step without one held), its index + 1, 0
  * none. The track's own sound (set) is never touched: its knobs, SAVE and the presets are its own */
 #define STEP_SOUNDS 16u                  /* a pattern's, at most (0.62; 8 before) */
 #define STEP_SOUND_SLOTS (2u * STEP_SOUNDS)

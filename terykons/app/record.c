@@ -76,6 +76,9 @@ static void chord_done(void)
     ui.last_vel = ui.chord_vel;
     if (!ui.rec || seq.playing)              /* (recording live: written as they came, live_note) */
         return;
+    if (ui.rec_pos >= TRK.length)            /* (0.63: another track picked, or LENGTH turned down, since: the
+                                              * chord went to a step past the track's end, never played) */
+        ui.rec_pos = 0;
     seq_step_t st = TRK.step[ui.rec_pos];
     st.on = 1;
     st.n = ui.last_n;
@@ -152,7 +155,10 @@ static void live_release(uint32_t slot)      /* a note recorded live let go: its
     ui.live_held[slot] = 0;
     if (ui.live_pattern != seq.pattern)      /* (another pattern came in meanwhile) */
         return;
-    const uint32_t step_ms = 15000u / (seq_bpm(&seq) ? seq_bpm(&seq) : 120u);
+    /* (0.63: the track's own step, SPEED's; a 16th before, so a note held a step of a track at 1/4 was written four
+     * steps long, and played a bar) */
+    const uint32_t step_ms = 15000u * seq_track_div(&seq.pat, ui.live_slot_track[slot]) /
+                             (seq_bpm(&seq) ? seq_bpm(&seq) : 120u);
     const uint32_t len = (uint32_t)clamp((int32_t)((plat_ms() - ui.live_slot_at[slot] + step_ms / 2u) / step_ms), 1,
                                          (int32_t)SEQ_STEPS);
     uint32_t f = plat_lock();

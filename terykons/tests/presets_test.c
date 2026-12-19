@@ -12,7 +12,7 @@ static uint8_t flash[PRESET_LOG_HI - PRESET_LOG_LO], saved_flash[sizeof flash];
 static int budget = -1;
 static unsigned erases[8], writes;
 const uint8_t *plat_data(uint32_t off) {
-    return off >= PRESET_LOG_LO && off < PRESET_LOG_HI ? flash + off - PRESET_LOG_LO : 0;
+    return off >= PRESET_LOG_LO && off < PRESET_LOG_HI ? flash + (off - PRESET_LOG_LO) : 0;
 }
 int plat_data_write(uint32_t off, const void *data, uint32_t n) {
     assert(off >= PRESET_LOG_LO && off + n <= PRESET_LOG_HI);
@@ -26,7 +26,7 @@ int plat_data_write(uint32_t off, const void *data, uint32_t n) {
 int plat_data_erase(uint32_t off) {
     assert((off & 4095u) == 0 && off >= PRESET_LOG_LO && off + 4096 <= PRESET_LOG_HI);
     unsigned take = budget < 0 || budget >= 4096 ? 4096 : (unsigned)budget;
-    memset(flash + off - PRESET_LOG_LO, 255, take);
+    memset(flash + (off - PRESET_LOG_LO), 255, take);
     if (budget >= 0) budget -= take;
     erases[(off - PRESET_LOG_LO) / 4096]++;
     return take == 4096 ? 0 : -1;
@@ -167,6 +167,44 @@ int main(void) {
     q = p; memset(q.name, 'A', 11); assert(!preset_valid(&q));
     q = p; q.name[0] = 1; assert(!preset_valid(&q));
     assert(!preset_get(&b, 0, 0, INT_MIN, &q));
+    /* (0.63) a synth sound 0.37..0.51 saved (its 192 bytes: its LFO and envelope, no filter, the record's rest
+     * erased) is read and valid, its SUSTAIN, CURVE, RANGE and VEL as they were then; so is the copy 0.52..0.57 made
+     * of it tidying the log (200 bytes, the erased ones with it). 0.58..0.62 refused both for those erased bytes:
+     * the sound gone from its slot */
+    memset(flash, 255, sizeof flash);
+    {
+        typedef struct { uint32_t magic; uint16_t slot, size; uint32_t seq, crc, hcrc; } head_t;
+        preset_t s;
+        uint8_t rec[256], e[PRESET_ENV_N];
+        assert(preset_get(&b, 0, 0, 1, &s) && s.mod_set == PRESET_MOD);
+        s.env[0] = 12;
+        s.lfo[1] = 34;
+        memset((uint8_t *)&s + PRESET_SIZE_051, 255, sizeof s - PRESET_SIZE_051);
+        for (unsigned full = 0; full < 2; full++) {
+            const uint16_t size = full ? (uint16_t)sizeof s : (uint16_t)PRESET_SIZE_051;
+            head_t h = {0x50525332u, (uint16_t)(9u + full), size, 1u + full, bank_crc32(&s, size, 0), 0};
+            h.hcrc = bank_crc32(&h, offsetof(head_t, hcrc), 0);
+            memset(rec, 255, sizeof rec);
+            memcpy(rec, &h, sizeof h);
+            memcpy(rec + sizeof h, &s, size);
+            assert(plat_data_write(PRESET_LOG_LO + full * 256u, rec, sizeof h + size) == 0);
+        }
+        preset_store_init(&b);
+        assert(presets_valid(&b));
+        for (unsigned slot = 9; slot < 11; slot++) {
+            const preset_t *u = preset_user(&b, slot);
+            assert(u && u->mod_set == PRESET_MOD && u->env[0] == 12 && u->lfo[1] == 34 && u->flt_set != PRESET_FLT);
+            preset_env(u, e);
+            assert(e[0] == 12 && e[PRESET_ENV_SUSTAIN] == PRESET_SUSTAIN_DEFAULT && e[PRESET_ENV_CURVE] == 0 &&
+                   e[PRESET_ENV_RANGE] == 0 && preset_vel(u) == 0u);
+        }
+        s.flt_set = PRESET_FLT;              /* (with a filter the two bytes are its own: out of range, refused) */
+        memset(s.flt, 0, sizeof s.flt);
+        assert(!preset_valid(&s));
+        s.env_sus = 0;
+        s.env_curve = 0;
+        assert(preset_valid(&s));
+    }
     /* (0.37) a sound saved before (its 184 bytes, the record's rest erased: no LFO, no envelope) is read and valid,
      * its LFO and envelope none; one saved now brings them back; out of range, refused */
     memset(flash, 255, sizeof flash);

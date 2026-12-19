@@ -57,7 +57,8 @@ static void pb_open(void)
     pb.open = pb.n > 0;
 }
 
-/* the steps held (step mode's on the page shown; 0.51..0.52 LOCK mode's, or step mode's one): how many, which */
+/* the steps held (step mode's on the page shown; SEQ alone held: every step, SEQ_STEP_ALL, and SEQ used): how
+ * many, which */
 static uint32_t steps_held(uint8_t *s)
 {
     uint32_t n = 0;
@@ -279,6 +280,8 @@ static void step_sounds_update(void)
             for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {
                 if (snd_seq[t] == i + 1u) snd_seq[t] = 0;
                 if (snd_heard[t] == i + 1u) snd_heard[t] = 0;
+                if (snd_pat[t] == i + 1u) snd_pat[t] = 0;   /* (0.63: the pattern's too; the slot's next sound,
+                                                            * another's, played on the track until then) */
             }
         }
     }

@@ -56,6 +56,10 @@ static void octave_press(int32_t e)
         char t[4];
         ui.view_page = (uint8_t)clamp((int32_t)ui.view_page + e, 0, SEQ_PAGES - 1);
         ui.lock_held = 0;
+        ui.step_held = -1;                   /* (0.63: the grid's step held too. Its key let go is not seen after
+                                              * this, so it stayed held with no key down: K1..K3 its note, velocity
+                                              * and length, ALGO its COND, K4 its SLIDE, PRESET its sound, until
+                                              * another step was tapped) */
         lock_hear();
         int_text(ui.view_page + 1, t);
         app_say("PAGE", t);
@@ -168,10 +172,12 @@ static void save_let_go(void)
         app_say("SETTINGS IN", "RESTARTING");
     else if (!ui.preset_used) {
         settings_capture();
-        if (memcmp(&set, &set_stored, sizeof set) && plat_store_save(OBJ_SETTINGS, &set, sizeof set) != 0) {
+        const uint32_t sum = set_sum_of(&set);
+        if ((!set_stored_any || sum != set_stored_sum) && plat_store_save(OBJ_SETTINGS, &set, sizeof set) != 0) {
             app_say("SAVE", "FAILED");
         } else {
-            set_stored = set;
+            set_stored_sum = sum;
+            set_stored_any = 1;
             set_dirty = 0;
             ui.save_req = 1;
             ui.sweep_at = plat_ms() | 1u;    /* the white keys light first to last */
@@ -311,7 +317,6 @@ static void buttons_let_go(uint32_t btn)
     sel_follow(btn);
 }
 
-/* DEBUG's knobs: K1 one core or two, K2 its counts reset */
 /* the CPU at 396 MHz from the next start, as the saved settings say (DEBUG's K3); the platform asks once, before
  * its set-up, and starts at 360 after a start that failed (plat.h APP_CPU_396). A record from before 0.44 is shorter:
  * 360 */
@@ -322,6 +327,7 @@ int app_cpu_396(void)
     return plat_store_head(OBJ_SETTINGS, &s, n) == (int)n && s.cpu == 1u;
 }
 
+/* DEBUG's knobs: K1 one core or two, K2 its counts reset, K3 the next start's MHz */
 static void debug_turn(uint32_t index, int32_t e)
 {
     if (index == 0u) {

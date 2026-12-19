@@ -275,7 +275,8 @@ static void knob_own(uint32_t i, knob_t *k)
         k->frac = (int32_t)theme_at() * 25600 / (int32_t)(THEMES - 1u);
         return;
     }
-    if (active_page == PAGE_USB || active_page == PAGE_DEMOS) {   /* (0.42; 0.45: no knob; DEMOS' K1 no dial) */
+    if (active_page == PAGE_USB || active_page == PAGE_DEMOS || active_page == PAGE_BLE) {   /* (0.42; 0.45: no knob;
+                                              * DEMOS' K1, BT's: no dial) */
         k->name = PARAM_NAME[active_page][i];
         k->frac = KNOB_NONE;
         return;
@@ -398,7 +399,7 @@ static void dials_sync(void)
 static int32_t knob_row(int32_t *h, int32_t *r)
 {
     *h = active_page == PAGE_GLO || active_page == PAGE_MIDI || active_page == PAGE_USB || active_page == PAGE_SCREEN ||
-         active_page == PAGE_DEMOS ? 84 : 96;
+         active_page == PAGE_DEMOS || active_page == PAGE_BLE ? 84 : 96;
     *r = 17;
     return 46;
 }
@@ -540,7 +541,7 @@ static int animate_dials(uint32_t now)
     if (!(IS_SOUND_PAGE(active_page) || active_page == PAGE_MOD || IS_ENV_PAGE(active_page) || IS_FX_PAGE(active_page) ||
           IS_ARP_PAGE(active_page) || active_page == PAGE_TEMPO ||
           active_page == PAGE_HOME || active_page == PAGE_GLO || active_page == PAGE_MIDI || active_page == PAGE_USB ||
-          active_page == PAGE_SCREEN || active_page == PAGE_DEMOS ||
+          active_page == PAGE_SCREEN || active_page == PAGE_DEMOS || active_page == PAGE_BLE ||
           IS_MIXER_PAGE(active_page)) ||
         ui.splash_until || list_open()) return 0;
     if ((active_page == PAGE_MOD || IS_ENV_PAGE(active_page)) && SYNTH_IS_DRUM(track_sel))
@@ -562,9 +563,7 @@ static int animate_dials(uint32_t now)
         } else ui.dial_q8[i] = target;
     }
     ui.dial_at = now;
-    if (active_page == PAGE_SCREEN)          /* (THEME and SKY: K3 none) */
-        ui.dial_dirty &= 3u;
-    if (active_page == PAGE_USB || active_page == PAGE_DEMOS)   /* (0.45: none) */
+    if (active_page == PAGE_USB || active_page == PAGE_DEMOS || active_page == PAGE_BLE)   /* (0.45: none) */
         ui.dial_dirty = 0;
     if (!ui.dial_dirty) return 0;
     /* One 80-wide tile of the row per frame (~2.5 ms SPI), even when a preset changes all three values at once. */
@@ -625,7 +624,9 @@ static int32_t flash256(uint32_t since, uint32_t ms)   /* a flash's strength: 25
 
 static int32_t step_frac(uint32_t now)       /* how far through the step playing, 0..256 */
 {
-    const uint32_t bpm = seq_bpm(&seq), ms = 15000u / (bpm ? bpm : 120u);
+    /* (0.63: the selected track's own step, SPEED's: a 16th before, so a slower track's place stood still for the
+     * rest of each step) */
+    const uint32_t bpm = seq_bpm(&seq), ms = 15000u * seq_track_div(&seq.pat, track_sel) / (bpm ? bpm : 120u);
     return clamp((int32_t)((now - ui.step_at) * 256u / ms), 0, 256);
 }
 

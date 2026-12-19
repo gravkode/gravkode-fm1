@@ -209,11 +209,34 @@ static void render_chunk(uint32_t core, uint32_t c)
                 if (a > peak) peak = a;
             }
             work.peak[v] = peak;
+            if (!(row[count - 1] - row[count - 1] == 0.0f)) {   /* (0.63) no number, or none finite: an engine's
+                                              * state gone wrong, and it stays so (one test a chunk: its end shows
+                                              * it). The chunk silent, the engine and the voice's filters from
+                                              * nothing: the other voices play on, where one such voice had the
+                                              * whole mix silent, and HALL's loop until it was turned off */
+                memset(row, 0, count * sizeof *row);
+                grav_plaits_reset_voice(v);
+                flt_state[v].s1 = flt_state[v].s2 = 0.0f;
+                mix_state[v].s1 = mix_state[v].s2 = 0.0f;
+            }
         }
         const uint32_t t = plat_ticks24() - start;
         work.voice_ticks[v] += t;
         work.ticks[core] += t;
     }
+}
+
+/* (0.63) a chunk of the effects' send with no sample that is not a number in it: such a one silent (an engine's,
+ * between good ones; a voice that stays so is silenced in render_chunk), not kept in HALL's and the tape's filters */
+static void finite_chunk(float *x, uint32_t count)
+{
+    float sum = 0.0f;
+    for (uint32_t j = 0; j < count; ++j)
+        sum += x[j] - x[j];              /* (0 for a number, not a number for the rest) */
+    if (sum != 0.0f)
+        for (uint32_t j = 0; j < count; ++j)
+            if (!(x[j] - x[j] == 0.0f))
+                x[j] = 0.0f;
 }
 
 /* chunk c of the mix (every voice rendered, in order) through the effect */
@@ -254,6 +277,7 @@ static void effect_chunk(uint32_t c)
         }
         if (work.widened)
             width_run(ts, gl, gr, dl, dr, count);
+        finite_chunk(&work.mix[base], count);
         grav_fx_process(work.fx, &work.mix[base], &work.fx_l[base], &work.fx_r[base], count);
         for (uint32_t j = 0; j < count; ++j) {
             work.fx_l[base + j] = dl[j] + (work.fx_l[base + j] - work.mix[base + j]);
@@ -275,6 +299,7 @@ static void effect_chunk(uint32_t c)
         work.mix[base + j] = sample;
         past[j] = dry;
     }
+    finite_chunk(&work.mix[base], count);
     grav_fx_process(work.fx, &work.mix[base], &work.fx_l[base], &work.fx_r[base], count);
     if (work.split)
         for (uint32_t j = 0; j < count; ++j) {
@@ -386,6 +411,9 @@ static float soft_limit(float x)
     float a = fm_fabsf(x);
     if (a <= GRAV_LIMIT_KNEE)
         return x;
+    if (!(a < 1e9f))                     /* (0.63) not a number, or none finite: silence and the full scale, where
+                                          * what came out went to an integer as the processor pleased */
+        return x > 0.0f ? 1.0f : x < 0.0f ? -1.0f : 0.0f;
     const float room = 1.0f - GRAV_LIMIT_KNEE;
     float over = a - GRAV_LIMIT_KNEE;
     float y = GRAV_LIMIT_KNEE + room * over / (over + room);
@@ -564,6 +592,18 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
         if ((work.live & (1u << v)) && work.synth->voice_track[v] < SYNTH_S_TRACKS &&
             work.width[work.synth->voice_track[v]] > 0.0f)
             work.widened = work.panned = 1;
+    }
+    {                                        /* (0.63) the wide tracks' lines clear once none of them sounds: they
+                                              * run while one does, so the last 4.5 .. 9.5 ms of a note cut short
+                                              * (a short release, a voice taken, PANIC) stayed in its line, and
+                                              * were heard at the next note's start, the two sides in opposition */
+        static uint8_t width_ran;
+        if (work.widened)
+            width_ran = 1;
+        else if (width_ran) {
+            memset(width_buf, 0, sizeof width_buf);
+            width_ran = 0;
+        }
     }
 
     const uint32_t chunks = GRAV_CHUNKS(n);

@@ -28,7 +28,7 @@ static void solo_toggle(uint32_t t)
 }
 
 /* the mixer's knobs: K1 the selected track's VOL (its fader, 0.27; before, its sound's LEVEL), K2 its SEND (its
- * share through the effect), K3 the effect's RETURN (FX MIX's DRY/WET) */
+ * share through the effect), K3 the effect's RETURN (HALL's AMOUNT since 0.32) */
 static void mixer_turn(uint32_t index, int32_t e)
 {
     char a[16], t[8];

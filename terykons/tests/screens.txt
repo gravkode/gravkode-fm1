@@ -103,9 +103,13 @@ turn K1 1
 wait 1400
 shot screen-usb.png
 turn K1 -1
+# (0.63) BT (GLO again): Bluetooth MIDI, off as it comes (its picture is the last but one, switched on: taken here it
+# would move every later picture's moment)
+tap GLO
+wait 400
 # SCREEN (GLO again, 0.25.1): THEME, every palette's swatch under it, the one shown framed
 tap GLO
-wait 1400
+wait 920
 shot screen-theme.png
 # (0.57) DEMOS (GLO again): the six, each with what it shows and where K1 would put it
 tap GLO
@@ -691,6 +695,32 @@ wait 400
 shot screen-speech.png
 turn ALGO -1
 wait 1600
+# (0.63) BT: HOME (step mode off: its steps' strip is not this page's), GLO (the page it showed last, DEBUG), then
+# round to BT; K1 right, Bluetooth MIDI on: the radio started (a second in the simulator), waiting for a computer or
+# a phone, the name it is found by; off again after the picture
+tap HOME
+wait 30
+expect step_mode 0
+tap GLO
+wait 30
+tap GLO
+wait 30
+tap GLO
+wait 30
+tap GLO
+wait 30
+tap GLO
+wait 30
+expect page 26
+turn K1 1
+wait 1500
+expect ble_is 2
+shot screen-bt.png
+turn K1 -1
+wait 30
+expect ble_on 0
+tap HOME
+wait 30
 # (0.36) the splash at power-on: the logo, as the FM-1 draws it
 splash
 shot screen-logo.png

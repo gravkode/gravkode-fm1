@@ -74,7 +74,7 @@ static void settings_defaults(void)
     set.mute = 0;
     set.octave = 0;
     set.engine_id = 0;
-    set.rsv_ble = 0;
+    set.ble = 0;
     set.theme = 0;
     set.osc[0] = 65; set.osc[1] = 50; set.osc[2] = 75;
     set.mod[0] = 50; set.mod[1] = 0; set.mod[2] = 0;
@@ -177,7 +177,10 @@ static void settings_upgrade(settings_t *s, int loaded)
         s->pattern = 0;
         s->metro = METRO_REC;
     }
-    if (loaded <= SET_SIZE_018)              /* (before 0.19: TUNE as the note, SHAPE from HARMONICS) */
+    if (loaded > SET_SIZE_016 && loaded <= SET_SIZE_018)   /* (0.17, 0.18: TUNE as the note, SHAPE from HARMONICS;
+                                              * 0.63: not the kit drum_defaults has just set, its third knob
+                                              * BODY and CLEAN since 0.61, no longer the HARMONICS its SHAPE is
+                                              * made from: the kick's PUNCH and SWEEP came out 0, the hats' NOISE 100) */
         for (uint32_t d = 0; d < SYNTH_D_TRACKS; d++)
             drum_knobs_from(s, d);
     if (loaded <= SET_SIZE_025) {            /* (before 0.26: no mixer; every track sent whole, none muted) */
@@ -392,9 +395,8 @@ void app_init(void)
     used_seq = ~bank.seq;                    /* (patterns_used: read the bank afresh) */
     seq.pattern = set.pattern;               /* the pattern it was on */
     seq_load(&seq, bank_pattern(&bank, set.pattern));
-    set_stored = set;
-    if (loaded != (int)sizeof set)           /* (an older record, or none: SAVE writes this one) */
-        memset(&set_stored, 0, sizeof set_stored);
+    set_stored_sum = set_sum_of(&set);
+    set_stored_any = loaded == (int)sizeof set;   /* (an older record, or none: SAVE writes this one) */
     preset_store_init(&user_presets);
     {   /* 0.21 bank remains intact; interrupted imports resume at the next boot, before audio starts. */
         uint8_t legacy[1296] __attribute__((aligned(4)));

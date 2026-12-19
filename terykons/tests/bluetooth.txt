@@ -1,0 +1,149 @@
+# Bluetooth MIDI (0.63): GLO's BT page, after USB. Off as it comes (and after an update: the byte 0.10..0.62 kept
+# unread); K1 right switches it on: the radio starts, waits, a computer or a phone connects; the keys', the
+# sequencer's notes and the clock then go out over USB and Bluetooth both, and MIDI in from Bluetooth plays the
+# track as USB's does. K1 left: off, the link ended. Kept with the settings (SAVE): on again after a restart.
+#   tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/bluetooth.txt terykons/build/host
+wait 600
+listen
+expect ble_on 0
+expect ble 0
+expect ble_is 0
+# off: a key goes out over USB alone, and nothing waits for a link that is not there
+out
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+expect_out USB 90 35 64
+expect_no_out BLE 90 35 64
+expect room_ble 0
+# GLO four times: BT, the fourth of GLO's seven
+tap GLO
+wait 30
+tap GLO
+wait 30
+tap GLO
+wait 30
+tap GLO
+wait 30
+expect page 26
+expect tab 3
+expect tabs 7
+said PAGE BT, 4 OF 7
+shot bt-off.png
+# K2, K3: nothing; K1 left: off as it is
+turn K2 1
+turn K3 1
+turn K1 -1
+wait 30
+expect ble_on 0
+expect ble 0
+said BLUETOOTH OFF
+expect dirty 0
+# K1 right: on; the radio starts (a second in the simulator), then waits for a computer or a phone
+turn K1 1
+wait 30
+said BLUETOOTH ON
+expect ble_on 1
+expect dirty 1
+expect ble 1
+expect ble_is 1
+wait 1100
+expect ble 2
+expect ble_is 2
+shot bt-waiting.png
+# one connects: said; a key goes out to both, the note-off too
+ble connect
+wait 60
+said BLUETOOTH CONNECTED
+expect ble_is 4
+shot bt-connected.png
+out
+key 2 down 100 0
+wait 30
+expect_out USB 90 37 64
+expect_out BLE 90 37 64
+key 2 up
+wait 30
+expect_out USB 80 37 00
+expect_out BLE 80 37 00
+# MIDI in from Bluetooth plays the selected track, as USB's
+midi BLE 90 40 64
+wait 30
+expect note 64
+midi BLE 80 40 00
+wait 30
+# it goes: said; the keys over USB alone again; and back
+ble disconnect
+wait 60
+said BLUETOOTH DISCONNECTED
+expect ble_is 2
+out
+key 4 down 100 0
+wait 30
+key 4 up
+wait 30
+expect_out USB 90 39 64
+expect_no_out BLE 90 39 64
+ble connect
+wait 60
+said BLUETOOTH CONNECTED
+# the sequencer's notes and the clock out over both (CLOCK OUT), its stop too
+tap HOME
+wait 30
+tap SEQ
+wait 30
+expect step_mode 1
+tapkey 0
+wait 30
+out
+tap PLAY
+wait 400
+expect_out USB FA 00 00
+expect_out BLE FA 00 00
+expect_out BLE F8 00 00
+expect_out USB 90 39 64
+expect_out BLE 90 39 64
+tap PLAY
+wait 60
+expect_out BLE FC 00 00
+ble disconnect
+wait 60
+# SAVE keeps it: on again after a restart, the radio started at power-on
+tap SAVE
+wait 300
+expect dirty 0
+reboot
+wait 1300
+expect ble_on 1
+expect ble 2
+expect ble_is 2
+# K1 left with one connected: off, the link ended (no "disconnected": it was switched off), the radio quiet
+ble connect
+wait 60
+expect ble_is 4
+tap GLO
+wait 30
+tap GLO
+wait 30
+tap GLO
+wait 30
+tap GLO
+wait 30
+expect page 26
+listen
+turn K1 -1
+wait 60
+said BLUETOOTH OFF
+expect ble_on 0
+expect ble 0
+expect ble_is 0
+expect room_ble 0
+# and off after a restart once saved
+tap SAVE
+wait 300
+reboot
+wait 1300
+expect ble_on 0
+expect ble 0

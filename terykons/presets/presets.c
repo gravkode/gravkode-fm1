@@ -58,6 +58,8 @@ uint32_t preset_places(void) { return (uint32_t)PLACES_N; }
 const char *preset_place(uint32_t i) { return i < PLACES_N ? PLACES[i] : ""; }
 
 static int drum_engine(uint32_t e) { return (e >= 13u && e <= 15u) || (e >= 24u && e < GRAV_ENGINE_ALL); }
+/* env_sus and env_curve are the sound's own (preset_valid) */
+static int preset_tail(const preset_t *p) { return p->mod_set == PRESET_MOD && p->flt_set == PRESET_FLT; }
 int preset_valid(const preset_t *p)
 {
     if (p->engine >= GRAV_ENGINE_ALL || p->drum > 1 ||
@@ -69,8 +71,11 @@ int preset_valid(const preset_t *p)
     if (p->mod_set == PRESET_MOD) {          /* (0.37) its LFO and envelope */
         for (uint32_t i = 0; i < 3; i++)
             if (p->drum || p->lfo[i] > 101 || p->env[i] > 100) return 0;   /* (0.52: LFO DEST 101, CUTOFF) */
-        if (p->env_sus > 101u || (p->env_curve >> 2) > PRESET_VEL_MAX / 2u) return 0;   /* (0.58; 0.59 RANGE; 0.62
-                                                                                        * VEL) */
+        /* (0.58 SUSTAIN, CURVE; 0.59 RANGE; 0.62 VEL) in the record's last two bytes, its own with its filter alone
+         * (every synth sound saved since 0.52 has one; 0, reserved, until 0.58). A sound 0.37..0.51 saved ends before
+         * them: erased flash there, and in the copy tidying the log made of it. Until 0.63 such a sound was
+         * refused for it (since 0.58: gone from its slot) */
+        if (preset_tail(p) && (p->env_sus > 101u || (p->env_curve >> 2) > PRESET_VEL_MAX / 2u)) return 0;
     }
     if (p->flt_set == PRESET_FLT) {          /* (0.52) its filter */
         if (p->drum || p->flt[PRESET_FLT_TYPE] >= PRESET_FLT_TYPES) return 0;
@@ -193,6 +198,8 @@ void preset_env(const preset_t *p, uint8_t *env)
     if (p->mod_set != PRESET_MOD)
         return;
     memcpy(env, p->env, 3);
+    if (!preset_tail(p))                     /* (one 0.37..0.51 saved: SUSTAIN, CURVE and RANGE as they were then) */
+        return;
     env[PRESET_ENV_SUSTAIN] = p->env_sus && p->env_sus <= 101u ? (uint8_t)(p->env_sus - 1u) : PRESET_SUSTAIN_DEFAULT;
     const uint8_t c = p->env_curve;
     env[PRESET_ENV_CURVE] = c & 1u;
@@ -209,7 +216,7 @@ void preset_env_put(preset_t *p, const uint8_t *env)   /* (its VEL kept) */
 uint32_t preset_vel(const preset_t *p)
 {
     const uint32_t v = (uint32_t)(p->env_curve >> 2) * 2u;
-    return p->mod_set == PRESET_MOD && v <= PRESET_VEL_MAX ? v : 0u;
+    return preset_tail(p) && v <= PRESET_VEL_MAX ? v : 0u;
 }
 
 void preset_vel_put(preset_t *p, uint32_t vel)

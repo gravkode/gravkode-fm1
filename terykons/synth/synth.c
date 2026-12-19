@@ -28,7 +28,6 @@ void synth_init(synth_t *s)
         s->voice_track[SYNTH_POLY_VOICES + d] = (uint8_t)(SYNTH_S_TRACKS + d);
     }
     synth_set_tracks(s, ONE_TRACK);
-    lfo_init(&s->mod_lfo, 44100.0f);
 }
 
 /* takes note out of a track's held list; 1 if it was there */

@@ -186,7 +186,11 @@ static void sound_tab_name(uint32_t i, char *title)
 }
 
 /* the tabs: the pages of a page's button, in its order (EDIT's: sound_pages); *at the page's place there */
-static const uint8_t TABS_GLO[] = {PAGE_GLO, PAGE_MIDI, PAGE_USB, PAGE_SCREEN, PAGE_DEMOS, PAGE_DEBUG};
+static const uint8_t TABS_GLO[] = {PAGE_GLO, PAGE_MIDI, PAGE_USB,
+#if FM1B_BLE
+                                   PAGE_BLE,     /* (0.63; a build without Bluetooth: no page) */
+#endif
+                                   PAGE_SCREEN, PAGE_DEMOS, PAGE_DEBUG};
 static const uint8_t TABS_FX[] = {PAGE_FX_HALL, PAGE_FX_TAPE, PAGE_FX_ECHO};
 static const uint8_t TABS_ARP[] = {PAGE_ARP, PAGE_ARP_2};
 static const uint8_t TABS_SEL[] = {PAGE_MIXER, PAGE_PAN, PAGE_MIX_FLT};
@@ -430,8 +434,8 @@ static void param_text(uint32_t page, uint32_t index, int32_t value, char *t)
         }
         if (i.kind == GC_FM && i.offset < 126 && i.offset % 21 == 18 && value == 0) {
             uint8_t raw[GRAV_CONTROL_BYTES];
-            const uint8_t *patch = set.controls[track_sel].value;
-            if (!(set.controls[track_sel].flags & GRAV_CUSTOM_FM)) {
+            const uint8_t *patch = controls_shown()->value;   /* (0.63: a step's sound shown: its own, not the track's) */
+            if (!(controls_shown()->flags & GRAV_CUSTOM_FM)) {
                 grav_fm_patch(engine_shown(), osc_shown(2), raw);
                 patch = raw;
             }

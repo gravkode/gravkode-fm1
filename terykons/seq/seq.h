@@ -248,7 +248,7 @@ typedef struct {
     uint8_t ext_ticks_n;                 /* clocks in since the last block: the arps' ticks at its start */
     uint32_t ext_tick[4];
     uint8_t sub[SEQ_TRACKS];             /* (0.62) a slower track (SPEED): the song's 16ths into its step */
-    uint16_t rounds[SEQ_TRACKS];         /* each track's rounds since the pattern began (its conditions' A:B) */
+    uint32_t rounds[SEQ_TRACKS];         /* each track's rounds since the pattern began (its conditions' A:B) */
     uint32_t rnd;                        /* the conditions' chances */
 } seq_t;
 

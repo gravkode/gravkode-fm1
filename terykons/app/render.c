@@ -19,8 +19,9 @@ static void pattern_locks(uint32_t t)
     snd_pat[t] = id >= 0 ? (uint8_t)step_sound_find(engine, id, SYNTH_IS_DRUM(t)) : 0u;
 }
 
-/* a sequencer event, in the audio interrupt: to its track's voices, and out over USB MIDI on the track's channel
- * (GLO's MIDI, 0.39; OFF: none) while there is room, keeping room for the note-offs owed */
+/* a sequencer event, in the audio interrupt: to its track's voices, and out over MIDI (USB, and Bluetooth since
+ * 0.63: MIDI_OUT) on the track's channel (GLO's MIDI, 0.39; OFF: none) while there is room, keeping room for the
+ * note-offs owed */
 static void seq_apply(const seq_event_t *e)
 {
     const uint32_t bit = 1u << (e->note & 7u), at = e->note >> 3, track = e->track % SYNTH_TRACKS;
@@ -29,13 +30,16 @@ static void seq_apply(const seq_event_t *e)
         const int ch = midi_out_ch(track);
         synth_audio_mute = 0u;
         synth_track_note_on(&synth, track, e->note, e->vel);
-        if (ch != (int)seq_midi_ch[track]) {  /* (its channel changed: the notes still out off where they went) */
+        if ((uint8_t)(ch < 0 ? 0xFF : ch) != seq_midi_ch[track]) {   /* (its channel changed: the notes still out off
+                                              * where they went. 0.63: a track with MIDI OFF, -1 against the 0xFF
+                                              * kept for it, looked changed at every note: its 128 notes gone
+                                              * through for nothing, in the audio interrupt) */
             seq_midi_flush(track);
             seq_midi_ch[track] = (uint8_t)(ch < 0 ? 0xFF : ch);
         }
-        if (ch >= 0 && !(seq_midi_sent[track][at] & bit) && plat_midi_out_room(TO_USB) > seq_midi_owed + 2u) {
+        if (ch >= 0 && !(seq_midi_sent[track][at] & bit) && plat_midi_out_room(MIDI_OUT) > seq_midi_owed + 2u) {
             plat_midi_send(0x09u | (0x90u | (uint32_t)ch) << 8 | (uint32_t)e->note << 16 | (uint32_t)e->vel << 24,
-                           TO_USB);
+                           MIDI_OUT);
             seq_midi_sent[track][at] |= (uint8_t)bit;
             seq_midi_owed++;
         }
@@ -44,7 +48,7 @@ static void seq_apply(const seq_event_t *e)
     case SEQ_EV_OFF:
         synth_track_note_off(&synth, track, e->note);
         if (seq_midi_sent[track][at] & bit) {   /* (on the channel its note-on went out on) */
-            plat_midi_send(0x08u | (0x80u | seq_midi_ch[track]) << 8 | (uint32_t)e->note << 16, TO_USB);
+            plat_midi_send(0x08u | (0x80u | seq_midi_ch[track]) << 8 | (uint32_t)e->note << 16, MIDI_OUT);
             seq_midi_sent[track][at] &= (uint8_t)~bit;
             seq_midi_owed--;
         }
@@ -57,6 +61,7 @@ static void seq_apply(const seq_event_t *e)
         const uint32_t full = seq_lock_mask(&seq.pat, track, e->note, v), m = full & ~LK_STEP_ONLY;
         const int note = e->vel != 0;
         const uint32_t sl = full >> SEQ_LK_SLIDE & 1u ? v[SEQ_LK_SLIDE] : 0u;
+        lock_stale &= (uint8_t)~(1u << track);
         pattern_locks(track);
         if (sl && (m & LK_GLIDES)) {
             for (uint32_t i = 0; i < SEQ_LK_PARAMS; i++)
@@ -82,9 +87,9 @@ static void seq_apply(const seq_event_t *e)
     case SEQ_EV_CLOCK:
     case SEQ_EV_START:
     case SEQ_EV_STOP:
-        if (clock_out() && plat_midi_out_room(TO_USB) > seq_midi_owed) {   /* (GLO's MIDI: CLOCK OUT, 0.39) */
+        if (clock_out() && plat_midi_out_room(MIDI_OUT) > seq_midi_owed) {   /* (GLO's MIDI: CLOCK OUT, 0.39) */
             const uint32_t st = e->type == SEQ_EV_CLOCK ? 0xF8u : e->type == SEQ_EV_START ? 0xFAu : 0xFCu;
-            plat_midi_send(0x0Fu | st << 8, TO_USB);
+            plat_midi_send(0x0Fu | st << 8, MIDI_OUT);
         }
         break;
     default:
@@ -154,6 +159,11 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
         for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
             if ((lock_seq[t].mask || snd_seq[t] || lock_pat[t].mask || snd_pat[t]) && !track_ringing(t))
                 track_unlock(t);
+    for (uint32_t t = 0; t < SYNTH_TRACKS && lock_stale; t++)   /* (0.63) another pattern's: the same, playing */
+        if ((lock_stale >> t & 1u) && !track_ringing(t)) {
+            track_unlock(t);
+            lock_stale &= (uint8_t)~(1u << t);
+        }
     for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {   /* the arps, as the tracks' sounds have them */
         seq_arp_t *a = &seq.arp[t];
         a->rate = ARP_TICKS[arp_rate(t) % GRAV_ECHO_TIMES];
@@ -215,6 +225,17 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
     seq_event_t ev[SEQ_EVENTS];
     const uint32_t ne = seq_block(&seq, n, ev, SEQ_EVENTS);
     uint32_t pos = 0, k = 0;
+    {                                        /* (0.63) another pattern came in (a queued one, in this block): the
+                                              * locks and sound each track has are the old one's. A track with a
+                                              * step in the new one gets its own with it (the block's events,
+                                              * below); one with none kept the old pattern's, its ALL locks and
+                                              * sound too, for as long as the new one played */
+        static uint8_t pattern_was;
+        if (seq.pattern != pattern_was) {
+            pattern_was = seq.pattern;
+            lock_stale = 0xFFu;
+        }
+    }
 #if PLAT_USB_CH_ALL
     uint32_t usb_run = 0;                    /* USB audio, recording: the mix and each track, apart (0.45: the
                                               * block fm1-base resamples to the computer's clock after the render) */

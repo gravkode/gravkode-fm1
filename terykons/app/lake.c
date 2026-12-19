@@ -187,9 +187,6 @@ static void draw_lake(int32_t dy, uint32_t now)
         if (lake.kind[i] && now - lake.at[i] < LAKE_LIFE)
             stir += (float)lake.amp[i] * (1.0f / 255.0f) * fm_expf(-(float)(now - lake.at[i]) * (1.0f / 900.0f));
     stir = fm_minf(stir, 1.0f);
-    if (!LAKE_SIN[64])
-        for (uint32_t i = 0; i < 256u; i++)
-            LAKE_SIN[i] = fm_sinf((float)i * (6.2831853f / 256.0f));
     /* HOME's town across the pond (ui/scene.c): its terricons, smaller, growing as they sound; all of it
      * mirrored in the water, swaying with MOD while the water moves */
     scene_lake(LAKE_Y, LAKE_HORIZON, 144, dy, now, mod * 2.5f * stir);
@@ -338,7 +335,7 @@ static void draw_arp_page(void)
 {
     draw_track_line(24);                     /* (0.50: the page's name until 0.49) */
     if (!SYNTH_IS_DRUM(track_sel) && arp_hold(track_sel))
-        cv_text(232 - text_w(&FONT_XS, "HOLD"), 24, &FONT_XS, "HOLD", seq.arp[track_sel].latched ? C_HI : C_DIM);
+        cv_text(232 - text_w(&FONT_XS, "HOLD"), 24, &FONT_XS, "HOLD", arp_of(track_sel)->latched ? C_HI : C_DIM);
     draw_arp_ladder(0, plat_ms());
 }
 

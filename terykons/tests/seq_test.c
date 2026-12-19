@@ -752,10 +752,80 @@ int main(void)
         CHECK(seq_locks_valid(&p) && seq_lock_get(&p, 2, 9, SEQ_LK_SLIDE) == (int)SEQ_SLIDE_MAX, "a step's slide");
     }
 
+    /* (0.63) a long step of a slow track at a slow tempo, 64 steps at 1/2 and 30 BPM: its length, 512 16ths of
+     * 5644800, past what 32 bits hold: the note ends after it began (it never ended until 0.63), as late as they hold */
+    fresh(&s);
+    s.bpm = 30;
+    s.pat.speed = 3u;
+    for (uint32_t i = 1; i < SEQ_PAGE; i++)
+        s.pat.track[0].step[i].on = 0;
+    s.pat.track[0].length = 64;
+    s.pat.track[0].step[0].len = 64;
+    s.want = SEQ_WANT_PLAY;
+    run(&s, 29500);                      /* 171 s */
+    CHECK(count(SEQ_EV_ON) == 1 && count(SEQ_EV_OFF) == 1, "a long slow note: on %u, off %u", count(SEQ_EV_ON),
+          count(SEQ_EV_OFF));
+    CHECK(find(SEQ_EV_OFF, 0) != ~0u && find(SEQ_EV_OFF, 0) > find(SEQ_EV_ON, 0) + 100u * 44100u,
+          "its end long after its start: %u", find(SEQ_EV_OFF, 0));
+
+    /* (0.63) the swing's pairs by the pattern's own steps: after a pattern of an odd length the next one's first
+     * step on its time, its second late (the other way round until 0.63, in every pattern after it) */
+    {
+        static seq_pattern_t next;
+        seq_defaults(&next);
+        next.swing = 75;
+        next.track[0].length = 4;
+        for (uint32_t i = 0; i < 4; i++) {
+            next.track[0].step[i].on = 1;
+            next.track[0].step[i].note[0] = 70;
+        }
+        fresh(&s);
+        s.pat.swing = 75;
+        s.pat.track[0].length = 3;
+        s.next = 3;
+        s.next_src = &next;
+        s.next_ready = 1;
+        s.saved = s.edits;
+        s.want = SEQ_WANT_PLAY;
+        run(&s, 160);                    /* 40960 samples: 7.4 steps */
+        CHECK(s.pattern == 3, "the next pattern in: %u", s.pattern);
+        CHECK(find(SEQ_EV_ON, 2) == grid(2.0 * step), "the odd pattern's third step at %u", find(SEQ_EV_ON, 2));
+        CHECK(find(SEQ_EV_ON, 3) == grid(3.0 * step), "the next pattern's first step on its time: %u, not %u",
+              find(SEQ_EV_ON, 3), grid(3.0 * step));
+        CHECK(find(SEQ_EV_ON, 4) == grid(4.5 * step), "its second swung: %u, not %u", find(SEQ_EV_ON, 4), grid(4.5 * step));
+        CHECK(find(SEQ_EV_ON, 5) == grid(5.0 * step), "its third on its time: %u", find(SEQ_EV_ON, 5));
+    }
+
+    /* (0.63) a queued pattern with a tempo of its own: its first step's note as long as its own tempo's step (the
+     * tempo before it until 0.63) */
+    {
+        static seq_pattern_t next;
+        seq_defaults(&next);
+        next.flags |= SEQ_PAT_TEMPO;
+        next.bpm = 60;
+        next.track[0].length = 4;
+        for (uint32_t i = 0; i < 4; i++) {
+            next.track[0].step[i].on = 1;
+            next.track[0].step[i].note[0] = 70;
+        }
+        fresh(&s);
+        s.pat.track[0].length = 4;
+        s.next = 3;
+        s.next_src = &next;
+        s.next_ready = 1;
+        s.saved = s.edits;
+        s.want = SEQ_WANT_PLAY;
+        run(&s, 160);                    /* 40960 samples: four steps at 120, then 1.7 at 60 */
+        const uint32_t on = find(SEQ_EV_ON, 4), off = find(SEQ_EV_OFF, 4), want = grid(4.0 * step + 2.0 * step * 7.0 / 8.0);
+        CHECK(s.pattern == 3 && seq_bpm(&s) == 60, "the next pattern and its tempo in: %u, %u", s.pattern, seq_bpm(&s));
+        CHECK(on == grid(4.0 * step), "its first step at %u", on);
+        CHECK(off != ~0u && off + 48u >= want && off <= want + 48u, "its first note's end at %u, not %u", off, want);
+    }
+
     if (fails) {                         /* (0.62: the checks after the count-in's too) */
         printf("%d failures\n", fails);
         return 1;
     }
-    printf("PASS: sequencer timing (straight, swing, length, chords, stop, clock out and in, 8 tracks, records, patterns, live quantizing, skip, beats, a track's swing, count-in, the arp, locks, conditions, speed, every step's locks)\n");
+    printf("PASS: sequencer timing (straight, swing, length, chords, stop, clock out and in, 8 tracks, records, patterns, live quantizing, skip, beats, a track's swing, count-in, the arp, locks, conditions, speed, every step's locks, a long slow note, swing after an odd pattern, a queued pattern's tempo)\n");
     return 0;
 }

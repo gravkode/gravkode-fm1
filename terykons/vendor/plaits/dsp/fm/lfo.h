@@ -99,6 +99,12 @@ class Lfo {
     phase_ += scale * frequency_;
     if (phase_ >= 1.0f) {
       phase_ -= 1.0f;
+      // (Terykons 0.63) a voice with no patch yet steps at Init's 0.1 a sample: 1.2 a block, of which 1 was taken
+      // off, so its phase grew without end; a patch whose LFO is not reset at the key then began thousands of
+      // cycles in, its pitch and level modulation with it (NaN out of the operators). A phase below 2 as before.
+      if (phase_ >= 1.0f) {
+        phase_ -= static_cast<float>(static_cast<int32_t>(phase_));
+      }
       random_value_ = stmlib::Random::GetFloat();
     }
     value_ = value();

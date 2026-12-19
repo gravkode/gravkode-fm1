@@ -38,8 +38,10 @@ static void frame_changes(uint32_t now, uint32_t pct)
 {
     static uint32_t last_pct, lit_until, last_midi;
     static uint8_t seen;
-    for (uint32_t i = 0; i < NE; i++)        /* an encoder's light goes out */
-        if (ui.turned_at[i] && now - ui.turned_at[i] < 400u && now > lit_until)
+    for (uint32_t i = 0; i < NE; i++)        /* an encoder's light goes out: once, 300 ms after its turn (0.63:
+                                              * armed again, already due, on every frame until 400 ms after it:
+                                              * the whole screen drawn again each frame for a tenth of a second) */
+        if (ui.turned_at[i] && now - ui.turned_at[i] < 300u && now > lit_until)
             lit_until = ui.turned_at[i] + 300u;
     if (lit_until && now >= lit_until) {
         lit_until = 0;
@@ -160,7 +162,7 @@ static void arp_frame(uint32_t now)
 {
     if (now - ui.grid_at < frame_ms() || list_open() || ui.splash_until)
         return;
-    const seq_arp_t *a = &seq.arp[track_sel];
+    const seq_arp_t *a = arp_of(track_sel);
     uint32_t sig = a->played * 977u + a->n * 31u + a->pos + arp_mode(track_sel) * 7919u;
     for (uint32_t i = 0; i < a->n && i < SEQ_ARP_NOTES; i++)
         sig = sig * 131u + a->note[i];

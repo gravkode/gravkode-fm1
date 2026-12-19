@@ -15,6 +15,11 @@ static void track_clear(void)
     seq_lock_clear_all(&seq.pat, track_sel);
     seq.skip[track_sel] = 0;
     seq.edits++;
+    lock_seq[track_sel].mask = lock_pat[track_sel].mask = 0;   /* (0.63) and those heard: with no step left to
+                                                                * bring others, the last one's and the pattern's
+                                                                * stayed on the track's keys until STOP */
+    snd_seq[track_sel] = snd_pat[track_sel] = 0;
+    slide[track_sel].mask = 0;
     plat_unlock(f);
     ui.step_held = -1;
     app_say("CLEAR", TRACK_NAME[track_sel]);
@@ -25,7 +30,7 @@ static uint32_t page_button(uint32_t page)   /* the button that opens a page */
     return page == PAGE_HOME || page == PAGE_TEMPO ? B_HOME : IS_SOUND_PAGE(page) ? B_EDIT : page == PAGE_MOD ? B_LFO :
            IS_ENV_PAGE(page) ? B_ENV :
            page == PAGE_GLO || page == PAGE_MIDI || page == PAGE_USB || page == PAGE_SCREEN || page == PAGE_DEMOS ||
-           page == PAGE_DEBUG ? B_GLO :
+           page == PAGE_DEBUG || page == PAGE_BLE ? B_GLO :
            IS_MIXER_PAGE(page) ? B_SEL :
            IS_ARP_PAGE(page) ? B_ARP : B_FX;
 }
@@ -289,11 +294,13 @@ static void page_open(uint32_t k)            /* a page's button: its page (HOME,
         ui.redraw = 1;
         return;
     }
-    if (k == B_GLO)                          /* GLO: GLO, again DEBUG, and back */
-        glo_page = active_page == PAGE_GLO ? PAGE_MIDI : active_page == PAGE_MIDI ? PAGE_USB :   /* (0.39, 0.42) */
-                   active_page == PAGE_USB ? PAGE_SCREEN : active_page == PAGE_SCREEN ? PAGE_DEMOS :
-                   active_page == PAGE_DEMOS ? PAGE_DEBUG :
-                   active_page == PAGE_DEBUG ? PAGE_GLO : glo_page;
+    if (k == B_GLO)                          /* GLO: GLO; again its next page (MIDI, USB, BT, SCREEN, DEMOS, DEBUG:
+                                              * its tabs' order), and round */
+        for (uint32_t i = 0; i < sizeof TABS_GLO; i++)
+            if (TABS_GLO[i] == active_page) {
+                glo_page = TABS_GLO[(i + 1u) % sizeof TABS_GLO];
+                break;
+            }
     if (k == B_ARP && IS_ARP_PAGE(active_page))   /* ARP again: its other page */
         arp_page = active_page == PAGE_ARP ? PAGE_ARP_2 : PAGE_ARP;
     if (k == B_ENV && IS_ENV_PAGE(active_page))   /* (0.58) ENV again: ENV 2 (SUSTAIN, CURVE) */
@@ -438,7 +445,7 @@ static void key_down(uint32_t k)
             ui.key_midi &= ~bit;
         else {
             ui.key_ch[k] = (uint8_t)midi_out_ch(track_sel);   /* its channel (GLO's MIDI) */
-            plat_midi_send(0x09u | (0x90u | ui.key_ch[k]) << 8 | (uint32_t)note << 16 | v << 24, TO_USB);
+            plat_midi_send(0x09u | (0x90u | ui.key_ch[k]) << 8 | (uint32_t)note << 16 | v << 24, MIDI_OUT);
             ui.key_midi |= bit;
         }
         if (ui.rec && seq.playing)           /* recording live: written as it plays */
@@ -474,7 +481,7 @@ static void key_up(uint32_t k)
         ui.prs[k] = 0;
         queue_key_event(SYNTH_EVENT_NOTE_OFF, note, 0, ui.key_track[k]);
         if (ui.key_midi & bit)
-            plat_midi_send(0x08u | (0x80u | ui.key_ch[k]) << 8 | (uint32_t)note << 16, TO_USB);
+            plat_midi_send(0x08u | (0x80u | ui.key_ch[k]) << 8 | (uint32_t)note << 16, MIDI_OUT);
         ui.key_midi &= ~bit;
         live_release(k);
     }
@@ -492,7 +499,7 @@ static void keys_input(uint32_t keys)
         else if ((keys & bit) && !(keys_taken() & bit) && (ui.key_midi & bit) && touch_pressure(k) != ui.prs[k]) {
             ui.prs[k] = touch_pressure(k);
             plat_midi_send(0x0Au | (0xA0u | ui.key_ch[k]) << 8 | (uint32_t)ui.note[k] << 16 |
-                           (uint32_t)ui.prs[k] << 24, TO_USB);
+                           (uint32_t)ui.prs[k] << 24, MIDI_OUT);
         }
     }
     if (ui.chord_open && !(keys & ~keys_taken())) {

@@ -6,7 +6,9 @@
 wait 600
 expect show_set 2
 expect show 0
-# GLO four times: SCREEN; K3 SHOW to 10 S
+# GLO five times: SCREEN (0.63: BT before it); K3 SHOW to 10 S
+tap GLO
+wait 30
 tap GLO
 wait 30
 tap GLO

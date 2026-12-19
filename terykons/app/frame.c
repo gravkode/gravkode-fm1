@@ -23,11 +23,15 @@ void app_frame(void)
         if (!steps_held(held))
             pb_close();
     }
-    if (undo_of >= 0 && undo_of != (int8_t)seq.pattern)   /* another pattern playing: nothing to undo */
+    if (undo_of >= 0 && undo_of != (int8_t)seq.pattern) { /* another pattern playing: nothing to undo */
         undo_of = -1;
+        ui.rec_kept = 0;                     /* (0.63: and a take going on keeps the new one at its next change;
+                                              * it kept none, REC not pressed again, and there was no UNDO) */
+    }
     presets_poll();
     files_poll(now);
     speak();
+    bt_changes();                              /* (0.63: Bluetooth's link as it changes) */
     frame_changes(now, pct);
     lake_listen(now);                        /* (0.33: the effect's levels, every frame) */
     if (active_page == PAGE_HOME)

@@ -92,17 +92,25 @@ static void pattern_replaced(void)           /* (the tracks' locks heard so far:
 {
     pattern_fx_in();
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {
-        lock_seq[t].mask = 0;
-        snd_seq[t] = 0;
+        lock_seq[t].mask = lock_pat[t].mask = 0;   /* (0.63: the pattern's own on every step, and the slides,
+                                                    * with them: a track with no step in the new one kept them) */
+        snd_seq[t] = snd_pat[t] = 0;
+        slide[t].mask = 0;
     }
     seq.edits++;
     ui.step_held = -1;
     ui.redraw = 1;
 }
 
+static uint8_t demo_writing;                 /* GLO's DEMOS: the bank writing one (into demo_to), from undo_pat */
 static void undo_keep(void)                  /* under the lock: the pattern as it is, for UNDO; the song's tempo and
                                               * effect with it (0.58.1) */
 {
+    if (demo_writing)                        /* (0.63: a demo on its way into the flash is in undo_pat, page by page
+                                              * over a few frames: a step, lock or take changed meanwhile wrote the
+                                              * player's pattern over it, and the two went into the demo's slot
+                                              * mixed. Nothing kept for that change: no UNDO of it) */
+        return;
     memcpy(&undo_pat, &seq.pat, sizeof undo_pat);
     undo_of = (int8_t)seq.pattern;
     undo_done = 0;
@@ -316,7 +324,7 @@ static uint32_t patterns_used(void)          /* a bit for each pattern with a st
 /* GLO's DEMOS (0.57): K1 puts the demos missing into the empty patterns, one after another as a save goes (the sound
  * on), each built in undo_pat (the undo kept lost: its room); none overwritten, none twice */
 static uint8_t demo_want;                    /* those still to put, a bit each */
-static uint8_t demo_writing, demo_said;      /* the bank writing one (into demo_to); "STOP TO LOAD" said */
+static uint8_t demo_said;                    /* "STOP TO LOAD" said (demo_writing: above, with undo_keep) */
 static uint8_t demo_to;
 static int8_t demo_at[DEMOS];                /* where each is (its sum's pattern), -1 none: demos_find's */
 
@@ -401,10 +409,15 @@ static void demos_turn(int32_t e)
         demo_want = (uint8_t)want;
         demo_said = 0;
         app_say("DEMOS", "LOADING");
-    } else if (demo_at[0] >= 0 && demo_at[1] >= 0 && demo_at[2] >= 0 && demo_at[3] >= 0)
-        demos_said_where();
-    else
-        app_say("DEMOS", "NO EMPTY PATTERN");
+    } else {                                 /* (0.63: every one of them; the first four, as when there were four) */
+        uint32_t in = 0;
+        for (uint32_t d = 0; d < DEMOS; d++)
+            in += demo_at[d] >= 0;
+        if (in == DEMOS)
+            demos_said_where();
+        else
+            app_say("DEMOS", "NO EMPTY PATTERN");
+    }
 }
 
 static void demos_next(void)                 /* (patterns: the bank idle, nothing queued) the next one, into the first
@@ -474,8 +487,16 @@ static void patterns(void)
                                                                                      * interrupts off) */
         if (r != 0 && demo_writing) {        /* a demo (GLO's DEMOS) */
             demo_written(r > 0);
+        } else if (r > 0 && ui.bank_copy && seq.edits != copy_gen && copy_tries < 2u) {
+            ui.bank_copy = 0;                /* (0.63) the pattern changed while its copy went into the flash, page by
+                                              * page (a step, a lock, a take's notes): part before the change, part
+                                              * after (a lock's place moved: no lock pasted at all). Once more,
+                                              * twice at most (a take going on: as it is then) */
+            ui.copy_req = 1;
+            copy_tries++;
         } else if (r > 0 && ui.bank_copy) {         /* the copy: ready to paste */
             ui.bank_copy = 0;
+            copy_tries = 0;
             clip_from = copy_from;
             ui.redraw = 1;
         } else if (r > 0) {
@@ -483,6 +504,7 @@ static void patterns(void)
             ui.redraw = 1;
         } else if (r < 0 && ui.bank_copy) {
             ui.bank_copy = 0;
+            copy_tries = 0;
             app_say("COPY", "FAILED");
         } else if (r < 0) {
             ui.save_req = 0;
@@ -493,6 +515,10 @@ static void patterns(void)
             ui.copy_req = 0;
             ui.bank_copy = 1;
             ui.full_said = 0;
+            copy_gen = seq.edits;
+            seq.next_ready = 0;              /* (0.63: a queued pattern waits for the copy: in at the pattern's end
+                                              * meanwhile, the copy was part this pattern, part that one. Made ready
+                                              * again below, once the bank is idle) */
         } else if (!seq.playing) {
             bank_tidy(&bank);                /* stopped: room made now */
         } else if (!ui.full_said) {

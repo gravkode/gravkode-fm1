@@ -299,6 +299,9 @@ static void speed_turn(int32_t e)
     const int32_t v = clamp((int32_t)(seq.pat.speed >> sh & 3u) + e, 0, 3);
     uint32_t f = plat_lock();
     seq.pat.speed = (uint16_t)((seq.pat.speed & ~(3u << sh)) | (uint32_t)v << sh);
+    seq.sub[track_sel] = (uint8_t)(seq.pat_steps % (1u << v));   /* (0.63) its steps on the pattern's own: turned
+                                              * while playing it stepped from the 16th it was turned on, between the
+                                              * other tracks' (at 1/8 on the odd 16ths, each one swung), until STOP */
     seq.edits++;
     plat_unlock(f);
     ui.seq_used = 1;                         /* (SEQ let go: no step mode) */
@@ -349,10 +352,13 @@ static void step_key(uint32_t i, int down)
         ui.lock_held |= bit;
         ui.lock_touched &= (uint16_t)~bit;
         ui.held_at[i] = plat_ms();
+        ui.grid_keys &= (uint16_t)~bit;
         if (active_page == PAGE_HOME) {      /* the grid */
             ui.step_held = (int8_t)s;
             ui.step_was_on = TRK.step[s].on;
             ui.step_edited = 0;
+            ui.grid_keys |= bit;
+            ui.grid_was_on = (uint16_t)(ui.step_was_on ? ui.grid_was_on | bit : ui.grid_was_on & ~bit);
             if (!ui.step_was_on)
                 step_put_on(s);
             step_say(s);
@@ -370,6 +376,15 @@ static void step_key(uint32_t i, int down)
                 step_say(s);
             }
             ui.step_held = -1;
+        } else if (ui.grid_keys & bit) {     /* (0.63) pressed on the grid, another step's key down since (it is the
+                                              * one held now): as the grid has it, a step that was on goes off when
+                                              * tapped, one this press put on stays on. It went through the tap
+                                              * below: two steps put on with fingers overlapping, the first went
+                                              * off again */
+            if ((ui.grid_was_on & bit) && !touched) {
+                step_take_off(s);
+                step_say(s);
+            }
         } else if (!touched) {               /* past the grid, a tap: on or off */
             if (TRK.step[s].on)
                 step_take_off(s);

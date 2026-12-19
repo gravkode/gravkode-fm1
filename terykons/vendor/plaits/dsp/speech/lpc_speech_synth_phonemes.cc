@@ -33,7 +33,7 @@ namespace plaits {
 
 /* static */
 const LPCSpeechSynth::Frame
-  LPCSpeechSynthController::phonemes_[kLPCSpeechSynthNumPhonemes] = {
+  LPCSpeechSynthController::phonemes_[kLPCSpeechSynthNumPhonemes + 1] = {
   {
     192,
     80,
@@ -116,6 +116,12 @@ const LPCSpeechSynth::Frame
     -9, -5, 55, 37, 22
   },
   {
+    64,
+    80,
+    21632, -17536, -97, 85, 57,
+    -20, -17, 31, -4, 59
+  },
+  {  // (Terykons 0.63) the last one again: read beside it, never heard
     64,
     80,
     21632, -17536, -97, 85, 57,

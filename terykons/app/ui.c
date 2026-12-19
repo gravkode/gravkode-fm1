@@ -24,7 +24,7 @@ static struct {
                                           * over (until 0.54 the whole screen) */
     uint32_t debug_at, debug_xruns_base;
     /* the sequencer's (seq) */
-    uint8_t step_mode;                   /* SEQ: the white keys are the steps of view_page (on SEQ's page alone):
+    uint8_t step_mode;                   /* SEQ: the white keys are the steps of view_page (on HOME's page alone):
                                           * 1 every track, 2 (SEQ again, 0.31) the selected track alone */
     uint8_t roll_lo;                     /* the piano roll's lowest note (0xFF: found again) */
     uint32_t sweep_at;                   /* SAVE tapped, when: the white keys light first to last */
@@ -32,6 +32,8 @@ static struct {
     uint8_t view_page;                   /* the page of 16 steps shown and edited */
     int8_t step_held;                    /* the step a white key holds (K1..K3 edit it); -1: none */
     uint8_t step_was_on, step_edited;    /* (a step on, let go untouched, goes off) */
+    uint16_t grid_keys, grid_was_on;     /* (0.63) the keys pressed on the grid, and those whose step was on then:
+                                          * a step's key let go after another's went down is still the grid's */
     uint8_t seq_down, seq_used;          /* SEQ held; and a white key pressed meanwhile (the length: no mode change) */
     uint8_t erasing;                     /* SEQ held while recording live: erasing */
     uint8_t hint;                        /* SEQ or EDIT held a while, nothing done: what it does, over the page

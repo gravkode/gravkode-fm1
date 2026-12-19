@@ -45,7 +45,6 @@ typedef struct {
     synth_track_t track[SYNTH_TRACKS];
     uint32_t clock;                      /* notes begun so far: the voices' ages */
     uint32_t steals, shed_count;         /* diagnostic: reassigned ringing voices and overload cuts */
-    lfo_t mod_lfo;
 } synth_t;
 
 void synth_init(synth_t *s);

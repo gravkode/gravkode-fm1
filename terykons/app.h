@@ -44,10 +44,21 @@ void app_overload(void);
 #define APP_SYSEX                        /* read-only dual-core debug snapshot over USB-MIDI */
 int app_sysex(const uint8_t *p, uint32_t n);
 
+/* (0.63) Bluetooth MIDI (fm1.toml ble, ble_stack = "own"; app/ble.c): the FM-1 is "Terykons XXXX" to a computer or
+ * a phone; off until GLO's BT turns it on (the setting, read after the settings load); what the radio keeps is in
+ * the app's own sector (ble/rec.c), not a store object: the data area has no pair of sectors left for one */
+#define BLE_DEVICE_NAME "Terykons"
+#define BLE_NAME_SEP " "
+#define APP_BLE_STORE
+#define APP_BLE_AT_BOOT (app_ble_on())
+int app_ble_on(void);
+
 /* Object 2 holds the old 0.21 preset bank, retained for resumable migration. New expanded presets use their own
  * log E5000..ED000 (presets/store.c). Settings, panel calibration, legacy SEQ/DRUMS and the pattern bank keep
- * their addresses. No radio since 0.10: older BLE contents are rejected by size/magic. */
+ * their addresses. No OBJ_BLE (0.10..0.62: no radio; 0.63: Bluetooth's record is ble/rec.c's sector, 0xD7000). */
 enum { OBJ_SETTINGS, OBJ_PANEL, OBJ_PRESETS, OBJ_SEQ, OBJ_DRUMS, OBJ_NOBJ };
+#define APP_STORE_BOUNCE 1               /* (0.63) the store's RAM one 256-byte page, not a whole object's 3,840 B:
+                                          * the same flash, the same results (base/device/storage.c) */
 #define APP_STORE_MAP {0xFC000u, 0xDC000u, 0xDE000u, 0xDA000u, 0xD8000u}
 
 /* the contract: the platform calls these */

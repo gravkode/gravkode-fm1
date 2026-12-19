@@ -562,7 +562,7 @@ static void flush_pending(seq_t *s, int32_t limit_q8, seq_event_t *ev, uint32_t 
 static void fire(seq_t *s, int32_t at_q8, seq_event_t *ev, uint32_t *ne, uint32_t max)
 {
     const uint32_t count = s->count++;
-    const int32_t st = straight_q8(s);
+    int32_t st = straight_q8(s);
     if (s->count_in) {                   /* a count-in: a beat on each quarter note, the tracks waiting */
         if (count % 4u == 0u)
             put(ev, ne, max, at_q8, SEQ_EV_BEAT, count % 16u == 0u, 0, 0);
@@ -591,6 +591,8 @@ static void fire(seq_t *s, int32_t at_q8, seq_event_t *ev, uint32_t *ne, uint32_
             s->pattern = s->next;
             s->next = SEQ_NO_PATTERN;
             s->next_ready = 0;
+            st = straight_q8(s);         /* (0.63: its own tempo's step, if it has one: its first step's notes
+                                          * were as long as the old tempo's) */
         }
     }
     s->pat_steps++;
@@ -627,9 +629,17 @@ static void fire(seq_t *s, int32_t at_q8, seq_event_t *ev, uint32_t *ne, uint32_
             if (cond > 0 && !seq_cond_pass(s, track, (uint32_t)cond))
                 continue;
         }
-        const int32_t late = swing_q8(s, track, count);
+        /* (0.63) the pair by the pattern's own 16ths, not the song's since PLAY: the same while every pattern
+         * played is an even number of them long; after one of an odd length the swing was the other way round, the
+         * first of each pair late, in every pattern after it (and in its own every second time round) */
+        const uint32_t pair = s->pat_steps - 1u;
+        const int32_t late = swing_q8(s, track, pair);
         const uint32_t span = t->len * div;   /* (its length in the song's 16ths) */
-        const int32_t gate = (int32_t)span * st + swing_q8(s, track, count + span) - late - st / 8;
+        /* (0.63: no further than 32 bits hold. A long step of a slow track at a slow tempo, 48 steps at 1/2 and
+         * 30 BPM, went past them: a length below nothing, the note's end put before its start, and the note never
+         * ended, here or over MIDI) */
+        const int64_t whole = (int64_t)span * st + swing_q8(s, track, pair + span) - late - st / 8;
+        const int32_t gate = whole > 0x70000000 ? 0x70000000 : (int32_t)whole;
         if (late > 0) {                  /* swung: when its time comes (before the next step) */
             s->pend_q8[track] = at_q8 + late;
             s->pend_gate[track] = gate;

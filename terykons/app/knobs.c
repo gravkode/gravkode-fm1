@@ -143,29 +143,37 @@ static void algo_keep(uint32_t t, uint32_t engine)
     memcpy(k->value, c->value, GRAV_CONTROL_BYTES);
 }
 
-static int algo_back(uint32_t t, uint32_t engine)   /* 1: the engine's controls as it was left */
+/* track t's engine now `engine`, its controls as it was left (1) or its own (AUTO). (0.63) The two as one for the
+ * render: the engine was written first, and a block rendered between had the new engine with the old one's controls,
+ * each byte meant for another knob (out of an engine's range: CHIPTUNE's arpeggiator with no notes, its loop without
+ * an end in the audio interrupt) */
+static int algo_back(uint32_t t, uint32_t engine)
 {
-    for (uint32_t i = 0; i < ALGO_KEPT; i++) {
-        const algo_kept_t *k = &algo_kept[t][i];
-        if (!k->used || k->engine != engine)
-            continue;
-        const uint32_t f = plat_lock();
+    const algo_kept_t *k = 0;
+    for (uint32_t i = 0; i < ALGO_KEPT && !k; i++)
+        if (algo_kept[t][i].used && algo_kept[t][i].engine == engine)
+            k = &algo_kept[t][i];
+    const uint32_t f = plat_lock();
+    *track_engine(t) = (uint8_t)engine;
+    if (k) {
         set.controls[t].flags = (uint8_t)((set.controls[t].flags & ~GRAV_CUSTOM_FM) | k->flags);
         memcpy(set.controls[t].value, k->value, GRAV_CONTROL_BYTES);
-        plat_unlock(f);
-        preset_t p;
-        preset_capture(t, &p);
-        const int id = preset_match(&user_presets, &p);
-        const int edited = id == PRESET_CUSTOM && k->preset != PRESET_CUSTOM;   /* (a knob turned since: its *) */
-        preset_id[t] = (int8_t)(id != PRESET_CUSTOM ? id : k->preset);
-        if (edited || (id == PRESET_CUSTOM && k->edited))
-            ui.preset_edited |= (uint8_t)(1u << t);
-        else
-            ui.preset_edited &= (uint8_t)~(1u << t);
-        algo_forget(t, engine);
-        return 1;
-    }
-    return 0;
+    } else
+        controls_auto(t);
+    plat_unlock(f);
+    if (!k)
+        return 0;
+    preset_t p;
+    preset_capture(t, &p);
+    const int id = preset_match(&user_presets, &p);
+    const int edited = id == PRESET_CUSTOM && k->preset != PRESET_CUSTOM;   /* (a knob turned since: its *) */
+    preset_id[t] = (int8_t)(id != PRESET_CUSTOM ? id : k->preset);
+    if (edited || (id == PRESET_CUSTOM && k->edited))
+        ui.preset_edited |= (uint8_t)(1u << t);
+    else
+        ui.preset_edited &= (uint8_t)~(1u << t);
+    algo_forget(t, engine);
+    return 1;
 }
 
 /* ALGO: the selected track's engine, in Plaits' order (a drum track: its six drums); its sound the engine's own (0.49:
@@ -175,12 +183,10 @@ static void algo_turn(int32_t e)
     pb_close();
     uint8_t *engine = track_engine(track_sel);
     algo_keep(track_sel, *engine);
-    *engine = (uint8_t)(SYNTH_IS_DRUM(track_sel) ? grav_drum_step(*engine, e) : grav_engine_step(*engine, e));
     set_dirty = 1;
-    if (!algo_back(track_sel, *engine)) {
+    if (!algo_back(track_sel, SYNTH_IS_DRUM(track_sel) ? grav_drum_step(*engine, e) : grav_engine_step(*engine, e))) {
         preset_id[track_sel] = PRESET_CUSTOM;
         ui.preset_edited &= (uint8_t)~(1u << track_sel);
-        controls_auto(track_sel);
     }
     ui.sound_page[track_sel] = 0;
     if (IS_SOUND_PAGE(active_page))
@@ -227,7 +233,7 @@ static void encoder_turn(uint32_t k, int32_t e)
     else if (knob && active_page == PAGE_MIX_FLT)
         mix_flt_turn(index, e);
     else if (knob && active_page == PAGE_SCREEN) {
-        if (index == 0u)                     /* (K3: SHOW, 0.44) */
+        if (index == 0u)                     /* (K1 THEME, K2 SKY, K3 SHOW since 0.44) */
             theme_turn(e);
         else if (index == 1u)
             sky_turn(e);
@@ -238,7 +244,11 @@ static void encoder_turn(uint32_t k, int32_t e)
     else if (knob && active_page == PAGE_MIDI)
         midi_turn(index, e);
     else if (knob && active_page == PAGE_USB)
-        usb_turn(index, e);
+        ;                                    /* (the ten channels shown: no knob) */
+    else if (knob && active_page == PAGE_BLE) {
+        if (index == 0u)                     /* (K1 alone) */
+            bt_turn(e);
+    }
     else if (knob && active_page == PAGE_DEMOS) {
         if (index == 0u)                     /* (K1 alone) */
             demos_turn(e);

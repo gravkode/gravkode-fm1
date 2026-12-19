@@ -110,13 +110,17 @@ static void draw_preset_browser(void)
         char n[8];
         const uint32_t h = steps_held(st);
         t[0] = 0;
-        text_cat(t, "STEP ");
-        int_text(h ? st[0] + 1 : 0, n);
-        text_cat(t, n);
-        if (h > 1u) {
-            text_cat(t, " +");
-            int_text((int32_t)h - 1, n);
+        if (h && st[0] == SEQ_STEP_ALL)      /* (0.63: SEQ held, the pattern's sound of the track; "STEP 256") */
+            text_cat(t, "ALL STEPS");
+        else {
+            text_cat(t, "STEP ");
+            int_text(h ? st[0] + 1 : 0, n);
             text_cat(t, n);
+            if (h > 1u) {
+                text_cat(t, " +");
+                int_text((int32_t)h - 1, n);
+                text_cat(t, n);
+            }
         }
         text_cat(t, " SOUND");
         cv_text(12, 24, &FONT_XS, t, C_HI);
@@ -207,11 +211,13 @@ static void draw_splash(void)
         text_cat(t, n);
         cv_text(228 - text_w(&FONT_XS, t), 24, &FONT_XS, t, C_GRAY);
     }
-    {                                        /* (0.62) its cost, five bars: a guide to how heavy it is */
+    {                                        /* (0.62) its cost, five bars: a guide to how heavy it is. (0.63: left
+                                              * of the icon's live area, x 50 on. The last two stood in it, to x 56:
+                                              * the icon's next frame wiped them, a heavy engine's 4 and 5 gone) */
         const uint32_t c = grav_engine_cost(e);
         cv_text(10, 24, &FONT_XS, "CPU", C_GRAY);
         for (uint32_t i = 0; i < 5u; i++)
-            cv_rect(34 + (int32_t)i * 5, 34 - 2 - (int32_t)i * 2, 3, 4 + (int32_t)i * 2,
+            cv_rect(31 + (int32_t)i * 4, 34 - 2 - (int32_t)i * 2, 3, 4 + (int32_t)i * 2,
                     i < c ? (c >= 5u ? C_RED : c >= 4u ? C_AMB : C_HI) : C_DIM);
     }
     cv_text(120 - text_w(&FONT_M, name) / 2, 86, &FONT_M, name, C_HI);

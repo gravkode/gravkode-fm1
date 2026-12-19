@@ -37,14 +37,19 @@ static const char *const SKY_NAME[4] = {"NIGHT", "NIGHT", "NIGHT", "DAY"};
 enum { SHOW_OFF, SHOW_10, SHOW_30, SHOW_60, SHOW_120, SHOW_N };
 static const char *const SHOW_NAME[SHOW_N] = {"OFF", "10 S", "30 S", "1 MIN", "2 MIN"};
 static const uint32_t SHOW_MS[SHOW_N] = {0u, 10000u, 30000u, 60000u, 120000u};
+#define BLE_SET_ON 2u
+/* (0.63) MIDI out: to the computer over USB and to the one connected over Bluetooth (a link no one listens on takes
+ * nothing; a build without Bluetooth: USB alone) */
+#define MIDI_OUT (TO_USB | TO_BLE)
 #define PREV_SET_MAGIC 0x54504C32u
 #define OLD_SET_MAGIC 0x54504C31u            /* "TPL1": the settings record; another magic loads defaults */
 typedef struct {
     uint32_t magic;
     int8_t octave;                       /* -2 .. +2 */
     uint8_t engine_id;                   /* GRAV_ENGINE_* (dsp/grav_plaits.h): one of Plaits' 24 */
-    uint8_t rsv_ble;                     /* was Bluetooth switched off (REC held), when there was Bluetooth: kept,
-                                          * unread, for the record's layout (saved settings still load) */
+    uint8_t ble;                         /* (0.63) GLO's BT: BLE_SET_ON, Bluetooth MIDI on; anything else off (0, as
+                                          * saved by 0.10..0.62, which kept the byte unread; 1 was 0.8's "switched
+                                          * off") */
     uint8_t theme;                       /* GLO's SCREEN: the palette + 1 (device/gfx.c PALETTES); 0 (as saved
                                           * before): the app's, APP_PALETTE */
     uint8_t osc[3];
@@ -163,11 +168,24 @@ static const uint8_t DRUM_NOTE[SYNTH_D_TRACKS] = {36, 55, 60, 60};
 #define TAP_MIN_MS (60000u / SEQ_BPM_MAX) /* closer: the same tap (a chord, a bounce; until 0.54 each counted, a chord
                                            * set 300 BPM) */
 static settings_t set;
-static settings_t set_stored;            /* as the flash has it: SAVE writes the settings only when they differ */
+/* What the flash has of them, as a sum (FNV-1a; 0.63: a whole copy until then, 1.5 KB of RAM): SAVE writes the
+ * settings only when theirs differs. set_stored_any 0: none of this version's there, SAVE writes */
+static uint32_t set_stored_sum;
+static uint8_t set_stored_any;
+static uint32_t set_sum_of(const settings_t *s)
+{
+    uint32_t h = 2166136261u;
+    const uint8_t *b = (const uint8_t *)s;
+    for (uint32_t i = 0; i < sizeof *s; i++)
+        h = (h ^ b[i]) * 16777619u;
+    return h;
+}
 static uint8_t set_dirty;                /* changed since the last save: SAVE is lit (or the pattern unsaved) */
 static uint8_t files_restart;            /* (0.46, files.c) settings from a computer: the restart soon, no SAVE before */
 static uint32_t files_at;                /* (files.c) the computer's last request about the files */
 static bank_t bank;                      /* the patterns in the flash (seq/bank.h) */
+static uint32_t copy_gen;                /* (0.63) the pattern's edits as its copy began, */
+static uint8_t copy_tries;               /* and the copies made again for a change under them */
 static int8_t copy_from = -1, clip_from = -1;   /* the pattern copied (being, and done); -1: none, or not
                                                 * known (since a restart, the copy kept but not its number) */
 /* UNDO (HOME + SEQ): the pattern as it was before its last CLEAR, PASTE or a track's clear (SEQ + REC), while
@@ -219,14 +237,14 @@ enum {
     PAGE_SHAPE,                          /* a drum track's: EDIT after its DRUM page (OSC's): SHAPE's knobs */
     PAGE_SOUND,
     PAGE_OUTPUT,
-    PAGE_SCREEN,                         /* GLO again: THEME, the screen's colours (GLO again: DEMOS) */
+    PAGE_SCREEN,                         /* GLO again: THEME, SKY, SHOW (GLO again: DEMOS) */
     PAGE_MIXER,                          /* SEL: the eight tracks' LEVEL, SEND, mutes; the effect's RETURN */
     PAGE_ARP,                            /* ARP: the selected track's arpeggiator: MODE, RATE, OCTAVES */
     PAGE_ARP_2,                          /* ARP again: GATE, HOLD */
     PAGE_TEMPO,                          /* HOME again (from HOME's terricons): TEMPO, SWING, LENGTH; again
                                           * the sound's pages */
     PAGE_MIDI,                           /* GLO again: the selected track's CHANNEL, IN, CLOCK; again USB */
-    PAGE_USB,                            /* GLO again: USB AUDIO, STEREO or MULTI; again SCREEN */
+    PAGE_USB,                            /* GLO again: USB's ten channels, shown; again SCREEN */
     PAGE_PAN,                            /* SEL again: each track's PAN; again back */
     PAGE_FILTER,                         /* a synth track's sound: its filter's CUTOFF, RESONANCE, TYPE */
     PAGE_FLT_MOD,                        /* and its ENV AMT, KEY TRACK (before OUTPUT) */
@@ -235,6 +253,7 @@ enum {
                                           * DEBUG */
     PAGE_ENV_2,                          /* (0.58) ENV again: the selected synth track's SUSTAIN, CURVE */
     PAGE_CLICK,                          /* (0.60) a drum track's: EDIT after SHAPE: CLICK, COLOR; 0.61 BODY, CLEAN */
+    PAGE_BLE,                            /* (0.63) GLO again, after USB: Bluetooth MIDI on or off, its link */
     PAGE_N
 };
 #define IS_FX_PAGE(p) ((p) >= PAGE_FX_HALL && (p) <= PAGE_FX_ECHO)
@@ -254,7 +273,7 @@ static uint8_t env_page = PAGE_ENV;      /* (0.58) the ENV page shown last */
 static const char *const PAGE_NAME[PAGE_N] = {"OSC", "MOD", "ENV", "GLO", "HALL", "TAPE", "ECHO", "DEBUG",
                                               "HOME", "SHAPE", "DETAIL", "OUTPUT", "SCREEN", "MIXER", "ARP",
                                               "ARP 2", "TEMPO", "MIDI", "USB", "PAN", "FILTER",
-                                              "FLT MOD", "FILTER", "DEMOS", "ENV 2", "CLICK"};
+                                              "FLT MOD", "FILTER", "DEMOS", "ENV 2", "CLICK", "BT"};
 static const char *page_name(uint32_t page);
 static uint32_t engine_shown(void);          /* (sound.c) */
 static const char *drum_k3(uint32_t engine)   /* (0.61) a drum's CLICK page's K3, its third OSC byte: a snare's BODY,

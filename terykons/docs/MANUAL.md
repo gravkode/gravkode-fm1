@@ -82,6 +82,8 @@ FM-1's own panel and screen; the settings and the pattern stay across a power cy
   its own (section 10).
 - **Back up everything:** the site's companion page, over USB (section 9).
 - **Follow a MIDI clock:** GLO to its MIDI page, K3 CLOCK to IN (section 4).
+- **Play it from a computer or a phone without a cable:** GLO until BT, K1 to the right; then pick TERYKONS among
+  the computer's or the phone's Bluetooth MIDI devices (section 10).
 
 ---
 
@@ -126,7 +128,7 @@ From the top:
   on USB power. Terykons starts on HOME, the terricons (section 5).
 - **The tabs:** the pages of the open page's button, side by side, the one you are on filled in the theme's colour:
   EDIT's are the selected track's sound pages (OSC, the engine's own, a synth track's FILTER and FLT MOD, OUTPUT),
-  GLO's GLO, MIDI, USB, SCREEN, DEMOS and DEBUG, FX's HALL, TAPE and ECHO, ARP's ARP and ARP 2, SEL's MIXER, PAN
+  GLO's GLO, MIDI, USB, BT, SCREEN, DEMOS and DEBUG, FX's HALL, TAPE and ECHO, ARP's ARP and ARP 2, SEL's MIXER, PAN
   and FILTER, HOME's HOME and TEMPO (HOME's terricons have none: the whole screen is theirs), ENV's ENV and ENV 2;
   LFO's one. When the names do not fit in equal widths, each tab is as wide as its name. A 6-OP FM
   bank's 59 sound pages do not fit: a window of them round the one you are on, < and > at its ends, its place of how
@@ -166,7 +168,7 @@ From the top:
 | HOME | Home: from every page HOME's terricons (every track); on them, TEMPO (TEMPO, SWING, LENGTH); on TEMPO, the terricons again. From step mode, on any page: the terricons, step mode off. Hold HOME and a white key: choose a pattern (several one after another: a chain); with OCT-, OCT+, REC: copy, paste, clear it (paste and clear pressed twice); with SEQ: undo (section 5) |
 | LFO | The MOD page: the selected synth track's LFO RATE, LFO DEPTH, LFO DEST |
 | ENV | The ENV page: the selected synth track's ATTACK, DECAY, RELEASE; again ENV 2: its SUSTAIN, CURVE, RANGE |
-| GLO | The GLO page: VOICES, VELOCITY, METRONOME; again MIDI (the tracks' channels, IN, CLOCK); again USB (the computer's inputs, the mix and each track on its own); again SCREEN (THEME, the screen's colours; SKY; SHOW, the show, section 5); again DEBUG (section 11). From another page it opens the one shown last. Hold GLO and turn SELECT to jump to any of them |
+| GLO | The GLO page: VOICES, VELOCITY, METRONOME; again MIDI (the tracks' channels, IN, CLOCK); again USB (the computer's inputs, the mix and each track on its own); again BT (Bluetooth MIDI, on or off); again SCREEN (THEME, the screen's colours; SKY; SHOW, the show, section 5); again DEMOS (the demos back into the empty patterns); again DEBUG (section 11). From another page it opens the one shown last. Hold GLO and turn SELECT to jump to any of them |
 | FX | The effect's pages, again for the next: HALL, TAPE, ECHO (section 7); held with SELECT, a jump. Half lit while the effect runs |
 | ARP | The selected synth track's arpeggiator: ARP (MODE, RATE, OCTAVES), again ARP 2 (GATE, HOLD) (section 4); held with SELECT, a jump. Half lit while it is on |
 | EDIT | The sound: the selected track's sound pages, OSC → extra sound pages → FILTER → FLT MOD → OUTPUT and round, opening on the one last shown; a drum track's DRUM → SHAPE → CLICK → OUTPUT. Hold EDIT and turn SELECT to jump through them (a 6-OP FM bank has 59). Held with a white key: that step's locks cleared (section 5). In step mode the white keys stay the steps on these pages: a step held and a knob turned locks it. Held alone for 0.4 s: its hint (below); let go then, nothing |
@@ -568,7 +570,7 @@ SEL). Saved with the settings (SAVE); settings from before 0.43 have every track
 
 ![PAN, S1 selected: WIDTH 60 % on K2](img/screen-width.png "WIDTH")
 
-**WIDTH** (K2) spreads a synth track's sound between the sides. A copy of the track, 5 to 9 ms late, is added to
+**WIDTH** (K2) spreads a synth track's sound between the sides. A copy of the track, 4.5 to 9.5 ms late, is added to
 the left and taken from the right. That delay drifts slowly, each track at its own pace. One voice no longer sounds
 in a single spot: a pad or a lead spreads like a stereo chorus. Summed to mono, the copy cancels and the track sounds
 as it did. A track panned to one side widens on that side alone. WIDTH OFF leaves the track as it was, sample for
@@ -606,7 +608,7 @@ has its filter.
 
 ### GLO (GLO)
 
-![The GLO page: its tabs GLO, MIDI, USB, SCREEN, DEMOS, DEBUG, GLO filled; the voices of S1..S4 and those free, S1's VOICES MONO, VELOCITY ON, METRONOME REC; under them ID and VER, the package's identity and the firmware's version](img/screen-glo.png "The GLO page")
+![The GLO page: its tabs GLO, MIDI, USB, BT, SCREEN, DEMOS, DEBUG, GLO filled; the voices of S1..S4 and those free, S1's VOICES MONO, VELOCITY ON, METRONOME REC; under them ID and VER, the package's identity and the firmware's version](img/screen-glo.png "The GLO page")
 
 The firmware and its global settings:
 
@@ -645,6 +647,26 @@ three are saved with the settings (SAVE); settings from before 0.39 have them as
 GLO again opens USB: what the computer gets over the cable (section 10), the mix on its inputs 1-2 and each track on
 an input of its own, S1 to S4 on 3 to 6, D1 to D4 on 7 to 10 (the selected track lit). The page has no knob: the FM-1
 is always these ten channels. A Mac sees one device, Terykons FM-1 with 10 inputs and 2 outputs.
+
+### BT (GLO again)
+
+![GLO's BT page, BT filled in the tabs: BLUETOOTH MIDI ON, WAITING; the NAME a computer or a phone finds the FM-1 by, TERYKONS and four digits; under it what to do next, and that SAVE keeps it](img/screen-bt.png "The BT page")
+
+GLO again opens BT, Bluetooth MIDI (section 10): a computer or a phone plays the FM-1 without a cable, and gets its
+notes and its clock. **K1** to the right turns it on, to the left off. It is off as it comes, and SAVE keeps it for
+the next start, with the settings. Beside ON, the link in a word; under the NAME, what to do next:
+
+| Shown | What it means |
+| --- | --- |
+| OFF | The radio is off: nothing is sent, nothing can connect |
+| ON, STARTING | The radio is starting: a moment |
+| ON, WAITING | The FM-1 can be found: pick it among the computer's or the phone's Bluetooth MIDI devices by its NAME, TERYKONS and four digits (this FM-1's own) |
+| ON, CONNECTING | A computer or a phone has linked and is opening MIDI |
+| ON, CONNECTED | MIDI goes both ways, as over USB |
+| ON, FAILED | The radio did not start: K1 left and right, or switch the FM-1 off and on |
+
+BLUETOOTH CONNECTED and BLUETOOTH DISCONNECTED are said as the link comes and goes. One computer or phone at a
+time. The page has one knob, K1.
 
 GLO again opens **SCREEN**: K1 THEME picks the screen's colours, at once, from eleven palettes: AMBER MONO (as it
 comes), TEAL, AMBER, CYAN, ICE, GREEN, LIME, VIOLET, PINK, RED and MONO, each shown under the knobs as a swatch of its
@@ -689,7 +711,8 @@ its pattern, IN and its number where it is as it came, untouched; INTO and the p
 otherwise. **K1** turned puts the demos missing into the empty patterns, one after another, the sound going on:
 DEMOS LOADING, then DEMOS IN and where each one is. A pattern with a step on is never touched, nor the one playing
 while it has unsaved changes, nor the one queued; a demo there already, untouched, is not put in twice. No empty
-pattern left: DEMOS NO EMPTY PATTERN. Playing, with the flash's spare room used up: DEMOS STOP TO LOAD (stopped, room
+pattern left: DEMOS NO EMPTY PATTERN. Fewer empty patterns than demos missing: those that fit go in, DEMOS NO ROOM
+FOR ALL, and the page shows NO ROOM by the rest. Playing, with the flash's spare room used up: DEMOS STOP TO LOAD (stopped, room
 is made). Putting them in forgets HOME + SEQ's undo: its memory holds each demo as it is written. Your own patterns
 play at the song's tempo and through its effect, whichever demo set them last (a new FM-1 without the demos starts with
 HALL and ECHO off).
@@ -1354,17 +1377,33 @@ for every firmware with these services; a script can do the same (base/tools/fm1
 
 ## 10. MIDI and USB audio
 
-**MIDI in,** over USB and the TRS jack: notes play the selected track (a drum track too), with their velocity, from
-any channel; or, with GLO's MIDI page's IN at CHANNELS, each track the notes on its channel (section 4). A program
-change 0 to 15, on any channel, picks pattern 1 to 16 (section 5). Recording live records the notes that play the
-selected track. The last message shows at the bottom of the screen. CC, pitch bend and aftertouch in are not used.
+**MIDI in,** over USB, the TRS jack and, switched on, Bluetooth: notes play the selected track (a drum track too),
+with their velocity, from any channel; or, with GLO's MIDI page's IN at CHANNELS, each track the notes on its channel
+(section 4). A program change 0 to 15, on any channel, picks pattern 1 to 16 (section 5). Recording live records the
+notes that play the selected track. The last message shows at the bottom of the screen. CC, pitch bend and aftertouch
+in are not used.
 
-**MIDI out,** over USB (the FM-1 has no MIDI out jack), on each track's channel (GLO's MIDI page; at first S1 to S4 on
-1 to 4, D1 to D4 on 5 to 8; OFF: none): the keys' notes (the selected track's), their velocity and their pressure
-(polyphonic aftertouch), the arp's notes, and the sequencer's notes; while it plays by its own tempo, MIDI Start,
-clock (24 a quarter note) and Stop (CLOCK OUT). No MIDI thru, no CC out.
+**MIDI out,** over USB and, switched on, Bluetooth (the FM-1 has no MIDI out jack), on each track's channel (GLO's
+MIDI page; at first S1 to S4 on 1 to 4, D1 to D4 on 5 to 8; OFF: none): the keys' notes (the selected track's), their
+velocity and their pressure (polyphonic aftertouch), the arp's notes, and the sequencer's notes; while it plays by its
+own tempo, MIDI Start, clock (24 a quarter note) and Stop (CLOCK OUT). No MIDI thru, no CC out.
 
-**MIDI clock in** (USB or TRS, CLOCK IN) leads the sequencer: section 5.
+**MIDI clock in** (USB, TRS or Bluetooth, CLOCK IN) leads the sequencer: section 5.
+
+**Bluetooth MIDI:** with GLO's BT page ON (section 4), a computer or a phone connects to the FM-1 by its name,
+TERYKONS and four digits, and MIDI goes over the air as it does over the cable. Every message out goes to USB and to
+Bluetooth at once; a message in is taken from either, and from the TRS jack. The page says WAITING until something
+connects, then CONNECTED.
+
+- **On a Mac:** Audio MIDI Setup, Window, Show MIDI Studio, the Bluetooth button; Connect beside the FM-1's name.
+  It is then a MIDI device in every app, until it is disconnected or switched off.
+- **On an iPhone or iPad:** in a MIDI app's own list of Bluetooth MIDI devices (in GarageBand: Settings, Advanced,
+  Bluetooth MIDI Devices). It does not show among the system's ordinary Bluetooth devices.
+
+One computer or phone at a time. The FM-1 does not pair: there is no code to enter. macOS and iOS connect without
+pairing; a device that insists on pairing first (some Windows and Android ones) does not connect. Over Bluetooth messages arrive in small bursts, some milliseconds apart: fine for playing,
+and for a clock a DAW smooths; the cable is tighter. Bluetooth carries MIDI alone: no sound, and the FM-1 does not
+itself connect to a Bluetooth keyboard or controller. Windows and Android are not tested.
 
 **USB audio:** the FM-1 is also a USB sound card, 16-bit at 44.1 kHz, no driver needed: ten inputs and two outputs
 (GLO's USB page shows them):
@@ -1406,7 +1445,7 @@ an FM-1 and macOS, every frame, the output playing); computers other than a Mac 
 ten inputs read alike through CoreAudio's audio unit, a raw HAL IOProc and a stereo client, in Ableton Live 11 (its
 Mic Mode Standard) and in iZotope RX.
 
-Terykons has no Bluetooth or WiFi.
+Terykons has no Bluetooth audio and no WiFi.
 
 ---
 
@@ -1415,8 +1454,8 @@ Terykons has no Bluetooth or WiFi.
 CPU (bottom right) is the smoothed share of each audio block's time used by rendering. Terykons uses both of the
 FM-1's cores. With the effect off, the sounding Plaits voices are split between them. With the effect on, it runs on
 the second core, a 24-sample chunk behind the voices, while the first renders them; the voices go to whichever core
-has room. Nothing is added to the latency, and the sound is the same on one core or two. GLO six times opens DEBUG
-(after GLO, MIDI, USB, SCREEN and DEMOS), where K1 selects one/two-core processing and K2 resets peaks and counters. These two
+has room. Nothing is added to the latency, and the sound is the same on one core or two. GLO seven times opens DEBUG
+(after GLO, MIDI, USB, BT, SCREEN and DEMOS), where K1 selects one/two-core processing and K2 resets peaks and counters. These two
 choices are temporary.
 
 **396 MHz.** DEBUG's K3 picks the CPU's clock for the next start: 360 MHz (the FM-1's own, as it comes) or 396 MHz, a
@@ -1480,6 +1519,11 @@ a step, turn the knob. EDIT held for 0.4 s says so too.
 
 **The sequencer plays nothing:** the steps past the LENGTH don't play (they show as dots); a MIDI clock coming in
 leads it (MIDI CLOCK on HOME): start it from there.
+
+**Bluetooth: the FM-1 is not in the list:** GLO's BT page must say ON, WAITING (K1 to the right). Look among
+Bluetooth MIDI devices (a Mac's Audio MIDI Setup, a MIDI app's own list on a phone), not among the system's ordinary
+Bluetooth devices. CONNECTED already: something else has it, and it takes one at a time. FAILED: K1 left and right,
+or switch the FM-1 off and on.
 
 **The knobs or keys read wrong:** hold OCT- and OCT+ while switching on, for the panel's setup.
 

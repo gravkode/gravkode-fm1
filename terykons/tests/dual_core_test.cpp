@@ -10,6 +10,7 @@
 #include "plaits/dsp/dsp.h"
 #include "stmlib/dsp/filter.h"
 #include "stmlib/utils/random.h"
+#include "plaits/dsp/fm/lfo.h"
 extern "C" {
 #include "dsp/grav_engine.h"
 #include "dsp/grav_plaits.h"
@@ -611,7 +612,33 @@ static bool all_controls() {
     return failures == 0;
 }
 
+// (0.63) a 6-OP voice's LFO stepped with no patch yet (as the engine steps its inner voices' before a first note):
+// at Init's 0.1 a sample it went 1.2 a block, 1 taken off (dsp/fm/lfo.h), so its phase grew without end, and a
+// patch whose LFO is not reset at the key began thousands of cycles in: its level and pitch modulation thousands of
+// times their depth, and no number out of the operators
+static bool six_op_idle_lfo() {
+    plaits::fm::Lfo lfo;
+    lfo.Init(44100.0f);
+    for (unsigned block = 0; block < 12000; ++block) lfo.Step(12.0f);
+    plaits::fm::Patch::ModulationParameters m = {};
+    m.rate = 35; m.delay = 0; m.pitch_mod_depth = 99; m.amp_mod_depth = 99; m.reset_phase = 0; m.waveform = 0;
+    m.pitch_mod_sensitivity = 7;
+    lfo.Set(m);
+    lfo.Reset();
+    float amp = 0.0f, pitch = 0.0f;
+    for (unsigned block = 0; block < 4000; ++block) {
+        lfo.Step(12.0f);
+        amp = std::max(amp, std::fabs(lfo.amp_mod()));
+        pitch = std::max(pitch, std::fabs(lfo.pitch_mod()));
+    }
+    const bool ok = amp <= 0.9901f && pitch <= 0.9901f && amp > 0.5f && pitch > 0.05f;   // (half the wave, x 2 at 7)
+    std::printf("%s: a 6-OP LFO stepped with no patch, then given one: its level modulation %.3f at most (0.99), "
+                "its pitch's %.3f (0.99)\n", ok ? "PASS" : "FAIL", double(amp), double(pitch));
+    return ok;
+}
+
 int main() {
+    if (!six_op_idle_lfo()) return 1;
     if (!all_controls()) return 1;
     if (!preset_audio()) return 1;
     if (!start_clicks()) return 1;

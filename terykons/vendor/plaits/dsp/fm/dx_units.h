@@ -41,7 +41,7 @@ namespace plaits {
 
 namespace fm {
 
-extern const float lut_cube_root[17];
+extern const float lut_cube_root[18];
 extern const float lut_amp_mod_sensitivity[4];
 extern const float lut_pitch_mod_sensitivity[8];
 extern const float lut_coarse[32];
@@ -76,7 +76,8 @@ inline float Pow2Fast(float x) {
   } else if (order == 3) {
     r.f = 1.0f + x * (0.6958f + x * (0.2251f + x * 0.0791f));
   }
-  r.w += x_integral << 23;
+  // (Terykons 0.63: the shift on an unsigned, the same bits; a negative value's is undefined)
+  r.w += static_cast<int32_t>(static_cast<uint32_t>(x_integral) << 23);
   return r.f;
 }
 

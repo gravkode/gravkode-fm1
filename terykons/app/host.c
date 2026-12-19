@@ -198,6 +198,10 @@ int app_expect(const char *what, int *got)
         *got = chain.pos;
     else if (!strcmp(what, "clip"))          /* a copy to paste (1), its pattern (clip_from, -1 not known) */
         *got = bank_pattern(&bank, BANK_CLIP) != 0;
+    else if (!strcmp(what, "ble_on"))        /* (0.63) GLO's BT: Bluetooth MIDI switched on */
+        *got = set.ble == BLE_SET_ON;
+    else if (!strcmp(what, "ble_is"))        /* its link: 0 off, 1 starting, 2 waiting, 3 linked, 4 connected, 5 failed */
+        *got = (int)bt_link();
     else if (!strcmp(what, "clip_from"))
         *got = clip_from;
     else if (!strcmp(what, "pattern_next"))
@@ -347,9 +351,9 @@ int app_expect(const char *what, int *got)
         const char *w = what + 4;
         *got = !strcmp(w, "mode") ? (int)arp_mode(track_sel) : !strcmp(w, "rate") ? (int)arp_rate(track_sel) :
                !strcmp(w, "oct") ? (int)arp_octaves(track_sel) : !strcmp(w, "gate") ? (int)arp_gate(track_sel) :
-               !strcmp(w, "hold") ? (int)arp_hold(track_sel) : !strcmp(w, "held") ? (int)seq.arp[track_sel].n :
-               !strcmp(w, "latched") ? (int)seq.arp[track_sel].latched :
-               !strcmp(w, "played") ? (int)seq.arp[track_sel].played : -1;
+               !strcmp(w, "hold") ? (int)arp_hold(track_sel) : !strcmp(w, "held") ? (int)arp_of(track_sel)->n :
+               !strcmp(w, "latched") ? (int)arp_of(track_sel)->latched :
+               !strcmp(w, "played") ? (int)arp_of(track_sel)->played : -1;
     }
     else if (!strcmp(what, "lake_moving"))
         *got = lake_moving(plat_ms());

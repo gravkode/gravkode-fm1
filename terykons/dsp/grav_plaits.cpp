@@ -131,9 +131,10 @@ constexpr size_t LargestAlign() { return Larger(alignof(T), LargestAlign<U, Rest
 const size_t kSlotSize = LargestSize<GRAV_ENGINE_TYPES>();    // the 6-op FM's, 4.3 KB on the FM-1
 const size_t kSlotAlign = LargestAlign<GRAV_ENGINE_TYPES>();
 
-// Each voice's RAM for its engine's Init: Particle takes the most, 16 KB (on the host: String 15, Speech 14, the
-// 6-op FM 5, the string machine 4); tests/engines.txt checks every engine's share.
-const size_t kVoiceRam = 20 * 1024;
+// Each voice's RAM for its engine's Init, as much as Plaits gives its own: Particle takes it all (its diffuser's
+// 8192 16-bit samples: 16,384 B, the same on the FM-1 and the host), String 15 KB, Speech 14, the 6-op FM 5, the
+// string machine 4; tests/engines.txt checks every engine's share. (20 KB until 0.63: 4 KB a voice nothing took.)
+const size_t kVoiceRam = 16 * 1024;
 
 // A drum voice's: Terykons' drums (a few hundred bytes each; the hi-hat's Init takes 192 bytes of RAM)
 #define GRAV_DRUM_TYPES grav::Kick, grav::Snare, grav::Hat
@@ -166,7 +167,7 @@ struct Voice {
   grav::Drum* drum;                  // a drum voice's drum (its SHAPE knobs set before each block), or none
 };
 
-// The voices (plain data: nothing to construct); the synth voices' slots and RAM in the FM-1's pool (4 x 24 KB),
+// The voices (plain data: nothing to construct); the synth voices' slots and RAM in the FM-1's pool (4 x 20.4 KB),
 // the drum voices' in the RAM (4 x 1 KB)
 Voice voices[GRAV_VOICES];
 alignas(kSlotAlign) unsigned char voice_slot[GRAV_BIG_VOICES][kSlotSize] GRAV_POOL;

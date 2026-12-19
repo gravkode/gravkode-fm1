@@ -187,7 +187,9 @@ class LPCSpeechSynthController {
 
   LPCSpeechSynthWordBank* word_bank_;
   
-  static const LPCSpeechSynth::Frame phonemes_[kLPCSpeechSynthNumPhonemes];
+  // (Terykons 0.63) one entry more: PlayFrame takes the frame after the one it plays too (with no weight when it
+  // does not interpolate), and the last consonant's was whatever lay after the table
+  static const LPCSpeechSynth::Frame phonemes_[kLPCSpeechSynthNumPhonemes + 1];
   
   DISALLOW_COPY_AND_ASSIGN(LPCSpeechSynthController);
 };

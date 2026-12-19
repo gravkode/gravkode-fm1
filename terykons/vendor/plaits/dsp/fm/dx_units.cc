@@ -89,7 +89,7 @@ const float lut_pitch_mod_sensitivity[8] = {
 };
 
 /* extern */
-const float lut_cube_root[17] = {
+const float lut_cube_root[18] = {
   0.0f,
   0.39685062976f,
   0.50000000000f,
@@ -106,7 +106,9 @@ const float lut_cube_root[17] = {
   0.93312785379f,
   0.95646563396f,
   0.97871693135f,
-  1.0f
+  1.0f,
+  1.0f  // (Terykons 0.63) the entry a full velocity reads beside the last: Interpolate takes table[i + 1] too, with
+        // no weight; it was whatever lay after the table (finite by luck: the result is the same)
 };
 
 

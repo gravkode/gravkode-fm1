@@ -69,6 +69,37 @@ static void draw_usb_page(void)
     cv_text(8, 130, &FONT_XS, "EACH TRACK DRY; THE COMPUTER PLAYS HERE TOO", C_GRAY);
 }
 
+/* GLO's BT (0.63): Bluetooth MIDI on or off (K1), the link in a word, the name a computer or a phone finds it by
+ * ("Terykons XXXX": app.h BLE_DEVICE_NAME and this FM-1's four digits), and what to do next */
+static void draw_bt_page(void)
+{
+    static const char *const WORD[] = {"", "STARTING", "WAITING", "CONNECTING", "CONNECTED", "FAILED"};
+    static const char *const NEXT[] = {"K1 RIGHT: A COMPUTER OR A PHONE PLAYS IT",
+                                       "THE RADIO IS STARTING",
+                                       "PICK IT IN THE COMPUTER'S OR PHONE'S MIDI",
+                                       "THE COMPUTER OR PHONE IS CONNECTING",
+                                       "NOTES, CLOCK, PROGRAMS: AS OVER USB",
+                                       "K1 LEFT AND RIGHT, OR RESTART THE FM-1"};
+    static const char HEX[] = "0123456789ABCDEF";
+    const uint32_t is = bt_link();
+    const int id = plat_dev_id();
+    char name[16];
+    cv_text(8, 30, &FONT_XS, "K1: BLUETOOTH MIDI", C_GRAY);
+    cv_text(10, 46, &FONT_B, is == BT_IS_OFF ? "OFF" : "ON", is == BT_IS_OFF ? C_WHITE : C_HI);
+    cv_text(10 + text_w(&FONT_B, "OFF") + 10, 50, &FONT_S, WORD[is],
+            is == BT_IS_FAILED ? C_RED : is == BT_IS_CONNECTED ? C_HI : C_GRAY);
+    name[0] = 0;
+    text_cat(name, "TERYKONS");
+    if (id >= 0) {                           /* (no ID: the name's digits the radio's own, not known here) */
+        const char d[6] = {' ', HEX[id >> 12 & 15], HEX[id >> 8 & 15], HEX[id >> 4 & 15], HEX[id & 15], 0};
+        text_cat(name, d);
+    }
+    cv_text(8, 80, &FONT_XS, "NAME", C_GRAY);
+    cv_text(8 + text_w(&FONT_XS, "NAME") + 8, 78, &FONT_S, name, is == BT_IS_OFF ? C_GRAY : C_WHITE);
+    cv_text(8, 104, &FONT_XS, NEXT[is], C_WHITE);
+    cv_text(8, 130, &FONT_XS, "SAVE KEEPS IT FOR THE NEXT START", C_GRAY);
+}
+
 /* GLO's DEMOS (0.57): the six, each with what it shows and its pattern: where it is (untouched), or where K1 would
  * put it */
 static void draw_demos_page(void)
@@ -99,9 +130,7 @@ static void draw_demos_page(void)
     cv_text(8, 132, &FONT_XS, "NONE OVERWRITTEN, NONE TWICE", C_GRAY);
 }
 
-/* GLO's SCREEN: THEME as a knob; beside it every palette in the knob's order, five a row: a swatch of its two
- * colours and its name, the one shown framed */
-/* GLO's SCREEN: K1 THEME, K2 SKY; under the knobs every palette's swatch in THEME's order, the one shown
+/* GLO's SCREEN: K1 THEME, K2 SKY, K3 SHOW; under the knobs every palette's swatch in THEME's order, the one shown
  * framed (below the knobs' tiles, so a knob turning never redraws them) */
 static void draw_screen_page(void)
 {
@@ -178,5 +207,5 @@ static void draw_debug(void)
         cv_text(126, 132, &FONT_T, set.cpu ? "NEXT 396" : "NEXT 360", C_HI);
     else
         debug_number(126, 132, "HOME", scene_us, 0);   /* HOME's scene, the last frame's (us) */
-    cv_text(8, 144, &FONT_T, "K1 CORES  K2 RESET  K3 MHZ  us", C_HI);
-}
+}                                            /* (K1 CORES, K2 RESET, K3 MHZ: the manual's; a line with them was
+                                              * drawn at row 144 of the canvas's 144 until 0.63, never seen) */

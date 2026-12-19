@@ -131,7 +131,7 @@ static void seq_midi_flush(uint32_t track)   /* audio interrupt */
     for (uint32_t at = 0; at < 16u; at++)
         for (uint32_t b = 0; b < 8u; b++)
             if (seq_midi_sent[track][at] >> b & 1u) {
-                plat_midi_send(0x08u | (0x80u | seq_midi_ch[track]) << 8 | (at << 3 | b) << 16, TO_USB);
+                plat_midi_send(0x08u | (0x80u | seq_midi_ch[track]) << 8 | (at << 3 | b) << 16, MIDI_OUT);
                 seq_midi_owed--;
             }
     memset(seq_midi_sent[track], 0, sizeof seq_midi_sent[track]);

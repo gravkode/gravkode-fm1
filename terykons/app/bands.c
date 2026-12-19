@@ -331,7 +331,7 @@ static void draw_arp_band(void)
 {
     char t[48];
     const int32_t y = 43;
-    const seq_arp_t *a = &seq.arp[track_sel];
+    const seq_arp_t *a = arp_of(track_sel);
     draw_chips(CHIP_Y, 7u, 0);
     if (band_message(t, 160))
         cv_text(8, y + 2, &FONT_T, t, preset_import_failed ? C_HI : C_GRAY);
@@ -427,6 +427,8 @@ static void draw_page(void)
         draw_midi_page();
     else if (active_page == PAGE_USB)
         draw_usb_page();
+    else if (active_page == PAGE_BLE)
+        draw_bt_page();
     else if (active_page == PAGE_DEMOS)
         draw_demos_page();
     else if (active_page == PAGE_SCREEN)

@@ -128,11 +128,6 @@ static void glo_turn(uint32_t index, int32_t e)
 
 /* GLO's USB: 0.42..0.44's K1 AUDIO (STEREO or MULTI) gone in 0.45: the FM-1 is always the ten channels (the mix
  * on 1-2, each track on 3..10, dry; the computer's sound through the FM-1 as ever). The page shows them; no knob */
-static void usb_turn(uint32_t index, int32_t e)
-{
-    (void)index;
-    (void)e;
-}
 
 static void channel_text(uint32_t c, char *t)   /* a track's MIDI channel: 1..16, or OFF */
 {
@@ -174,7 +169,7 @@ static void midi_turn(uint32_t index, int32_t e)
             set_dirty = 1;
         }
         if (out && !clock_out() && seq.playing && !seq.ext)
-            plat_midi_send(0x0Fu | 0xFCu << 8, TO_USB);
+            plat_midi_send(0x0Fu | 0xFCu << 8, MIDI_OUT);
         if (in && !clock_in() && seq.ext)
             seq.want = SEQ_WANT_STOP;
         app_say("CLOCK", CLOCK_NAME[set.midi_clock]);

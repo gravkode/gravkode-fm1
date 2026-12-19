@@ -381,11 +381,19 @@ static void draw_patterns(void)
     if (chain.bn || chain.n) {               /* the chain (being made: the keys so far), the one playing lit */
         const uint32_t n = chain.bn ? chain.bn : chain.n;
         const uint8_t *at = chain.bn ? chain.build : chain.at;
+        int32_t w = 0, x = 46;
         cv_text(12, 129, &FONT_XS, "CHAIN", C_GRAY);
         for (uint32_t i = 0; i < n; i++) {
             int_text(at[i] + 1, t);
-            cv_text(46 + (int32_t)i * 12, 129, &FONT_XS, t,
-                    !chain.bn && (int32_t)i == chain.pos ? C_HI : C_WHITE);
+            w += text_w(&FONT_XS, t);
+        }
+        /* (0.63) each number its own width and a gap, 6 px or as little as 3 so that sixteen fit: 12 px each
+         * before, a two-digit one's whole width: 10 11 12 read 101112 */
+        const int32_t gap = n > 1u ? clamp((186 - w) / (int32_t)(n - 1u), 3, 6) : 0;
+        for (uint32_t i = 0; i < n; i++) {
+            int_text(at[i] + 1, t);
+            cv_text(x, 129, &FONT_XS, t, !chain.bn && (int32_t)i == chain.pos ? C_HI : C_WHITE);
+            x += text_w(&FONT_XS, t) + gap;
         }
     } else {
         /* and SEQ UNDO (REDO once undone), lit while there is one; PASTE or CLEAR lit while it asks */

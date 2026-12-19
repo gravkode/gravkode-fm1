@@ -17,6 +17,12 @@ cpu2_fallback = true
 cpu2_stack = 8192              # nested Plaits engine calls; DEBUG shows the measured high water mark
 ram_layout = "packed"          # (0.46) the RAM code, .data/.bss and the pool one budget (base/device/app_packed.ld)
 companion = true               # (0.46) the patterns, sounds and settings as files (files.c; the site's companion/)
+stack_check = true             # (0.63) the stacks' static worst checked against their sizes (base/tools/stack_depth.py)
+ir_pass = "tools/ir_same.py"   # (0.63) each unit's code from its IR, unchanged: the check needs the optimised IR
+# (0.63) the main loop's stack: 6,340 B at its static worst (a page written to the flash), 24,320 B by default.
+# The rest is the SRAM's now. The interrupts' (6,216 B of 7,936, the radio's among them) and the second core's stay
+# as they were
+main_stack = 8192
 
 o2 = [
     "dsp/grav_engine.c",
@@ -27,6 +33,7 @@ o2 = [
     "synth/event_queue.c",
     "seq/seq.c",
     "seq/bank.c",                               # the patterns in the flash (main loop)
+    "ble/rec.c",                                # (0.63) what Bluetooth keeps, in its own sector (main loop)
     "presets/presets.c",
     "presets/store.c",
     "sound/controls.c",
@@ -58,7 +65,11 @@ words = "words.tsv"
 # (0.55) each glyph stored as its lit box only: the same pixels drawn, the fonts smaller in flash (font_pack would
 # shrink them more, at about three times the instructions a glyph: not while the flash has room)
 font_trim = true
-# no radio: Bluetooth (ble) and WiFi (wifi) are left out, so nothing of JieLi's radio libraries is linked
+# (0.63) Bluetooth MIDI with a computer or a phone, on fm1-base's own stack: nothing of JieLi's radio libraries is
+# linked (the build checks). Off until GLO's BT turns it on (app/ble.c). No pairing, no devices, no audio: each asks
+# for more of the RAM and the interrupts' stack. No WiFi
+ble = true
+ble_stack = "own"
 # the site (tools/make_site.py, tools/publish_site.sh)
 tagline = "Hybrid DSP synthesizer for M-VAVE FM-1"
 repo = "https://github.com/gravkode/gravkode-fm1"
