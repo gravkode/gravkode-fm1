@@ -272,13 +272,17 @@ static void drift_run(uint32_t v, float amount, int strike, uint32_t n, float *n
 
 /* (0.71) CHARACTER and SUB: each synth voice's sub-oscillator added to its engine's sound, then its drive, before
  * its filter. Each voice's state only the core rendering it touches; the targets come with the block (work.*), the
- * values glide to them over each chunk (no zipper as a knob turns). XIP code: cheap beside an engine, and only a voice
- * with either on runs it. A target of 0 reached: the voice as before, sample for sample */
+ * values glide to them over each chunk (no zipper as a knob turns). Only a voice with either on runs it. A target of 0
+ * reached: the voice as before, sample for sample. Measured on the FM-1, one voice with all of it on: as first
+ * written (one loop in the flash asking its TYPE and dividing every sample, two powers every chunk, SUB's square
+ * looking for its edges every sample) 3.3 % of a block; now (each WAVE and TYPE its own loop, in SRAM: chr_run;
+ * DRIVE's gain and level once for each DRIVE; the square's level alone in a chunk with no edge) 0.4 to 1.2 % */
 static struct {
     float drive, sub;                    /* where DRIVE and SUB's LEVEL have got to */
     float phase;                         /* the sub-oscillator's, 0..1 */
-    float dc_x, dc_y, lp;                /* TUBE's and DIRTY's DC blocker, TAPE's low-pass */
-    uint8_t type;
+    float dc_x, dc_y, lp;                /* TUBE's DC blocker, TAPE's low-pass */
+    float at, g, m, a;                   /* DRIVE at, its gain, level after and TAPE's low-pass (when known) */
+    uint8_t type, known;
 } chr_state[SYNTH_POLY_VOICES];
 
 /* a soft clip (tanh's Pade approximant, exact 1 at 3) */
@@ -301,59 +305,160 @@ static inline __attribute__((always_inline)) float chr_makeup(uint32_t type, flo
     return fm_exp2f(-(type == GRAV_DRIVE_DIRTY ? 0.30f : type == GRAV_DRIVE_TAPE ? 0.45f : 0.40f) * fm_log2f(g));
 }
 
+/* chr_state[v]'s g, m and a for DRIVE d (TAPE: its highs rounded off, the more the harder it is driven) */
+static __attribute__((noinline)) void chr_drive_calc(uint32_t v, uint32_t type, float d)
+{
+    chr_state[v].at = d;
+    chr_state[v].known = 1;
+    chr_state[v].g = chr_gain(type, d);
+    chr_state[v].m = chr_makeup(type, chr_state[v].g);
+    chr_state[v].a = type == GRAV_DRIVE_TAPE ? 1.0f - fm_expf(-6.2831853f * (18000.0f - 10000.0f * d) / 44100.0f)
+                                             : 0.0f;
+}
+
+static inline __attribute__((always_inline)) void chr_drive_at(uint32_t v, uint32_t type, float d)
+{
+    if (!chr_state[v].known || chr_state[v].at != d)
+        chr_drive_calc(v, type, d);
+}
+
+/* SUB's square: its edges band-limited, a polyBLEP each (as loud as the sine) */
+static inline __attribute__((always_inline)) float sub_square(float ph, float inc)
+{
+    float y = ph < 0.5f ? 1.0f : -1.0f;
+    float t = ph;
+    if (t < inc) { t /= inc; y += t + t - t * t - 1.0f; }
+    else if (t > 1.0f - inc) { t = (t - 1.0f) / inc; y += t * t + t + t + 1.0f; }
+    t = ph - 0.5f;
+    if (t < 0.0f) t += 1.0f;
+    if (t < inc) { t /= inc; y -= t + t - t * t - 1.0f; }
+    else if (t > 1.0f - inc) { t = (t - 1.0f) / inc; y -= t * t + t + t + 1.0f; }
+    return y * 0.7071f;
+}
+static inline __attribute__((always_inline)) float sub_sine(float ph)   /* (within 0.1 %) */
+{
+    const float p = ph < 0.5f ? 4.0f * ph : 4.0f * ph - 4.0f;   /* -2 .. 2 */
+    const float q = p * (2.0f - fm_fabsf(p));   /* -1 .. 1 */
+    return 0.225f * (q * fm_fabsf(q) - q) + q;
+}
+
+/* one WAVE's loop: LEVEL from s gliding by ds a sample (0: held), squared (100 %: as loud as a full engine) */
+#define SUB_LOOP(WAVE)                                   \
+    for (uint32_t j = 0; j < count; ++j) {               \
+        s += ds;                                         \
+        const float amp = s * s, y = WAVE;               \
+        x[j] += amp * y;                                 \
+        ph += inc;                                       \
+        if (ph >= 1.0f) ph -= 1.0f;                      \
+    }
+
+typedef struct {                         /* what voice_character worked out for chr_run */
+    float s, ds, inc;                    /* SUB: its LEVEL, gliding by ds a sample; its phase's step */
+    float g, m, bias, off, a;            /* DRIVE held: its gain, level after, TUBE's bias (and its curve's), TAPE's */
+    uint8_t sub, wave, held, type;       /* (sub: SUB on; held: DRIVE on and held, its TYPE) */
+} chr_job_t;
+
+/* SUB, then DRIVE held: the loops, in SRAM beside finish_voice (from the flash, fetched again every chunk after the
+ * engine, they cost a voice as much again) */
+static PLAT_RAM_CODE __attribute__((noinline)) void chr_run(uint32_t v, float *x, uint32_t count, const chr_job_t *job)
+{
+    if (job->sub) {
+        const float ds = job->ds, inc = job->inc;
+        float ph = chr_state[v].phase, s = job->s;
+        const float end = ph + inc * (float)count;   /* (past the chunk's last sample) */
+        if (job->wave == GRAV_SUB_SQUARE && ph >= inc + inc && end <= 0.5f - inc - inc)
+            SUB_LOOP(0.7071f)                /* (no edge near this chunk, as most: its level alone) */
+        else if (job->wave == GRAV_SUB_SQUARE && ph >= 0.5f + inc + inc && end <= 1.0f - inc - inc)
+            SUB_LOOP(-0.7071f)
+        else if (job->wave == GRAV_SUB_SQUARE)
+            SUB_LOOP(sub_square(ph, inc))
+        else if (job->wave == GRAV_SUB_TRIANGLE)
+            SUB_LOOP(1.2247f * (4.0f * fm_fabsf(ph - 0.5f) - 1.0f))
+        else
+            SUB_LOOP(sub_sine(ph))
+        chr_state[v].phase = ph;
+    }
+    if (job->held) {
+        const float g = job->g, m = job->m;
+        float dc_x = chr_state[v].dc_x, dc_y = chr_state[v].dc_y, lp = chr_state[v].lp;
+        if (job->type == GRAV_DRIVE_DIRTY) {
+            for (uint32_t j = 0; j < count; ++j)
+                x[j] = fm_clampf(g * x[j], -1.0f, 1.0f) * m;
+        } else if (job->type == GRAV_DRIVE_TUBE) {   /* (its DC, the curve's asymmetry, taken away: 3.5 Hz) */
+            const float bias = job->bias, off = job->off;
+            for (uint32_t j = 0; j < count; ++j) {
+                const float y = chr_sat(g * x[j] + bias) - off, h = y - dc_x + 0.9995f * dc_y;
+                dc_x = y;
+                dc_y = h;
+                x[j] = h * m;
+            }
+        } else if (job->type == GRAV_DRIVE_TAPE) {
+            const float a = job->a;
+            for (uint32_t j = 0; j < count; ++j) {
+                lp += a * (chr_sat(g * x[j]) - lp);
+                x[j] = lp * m;
+            }
+        } else {
+            for (uint32_t j = 0; j < count; ++j)
+                x[j] = chr_sat(g * x[j]) * m;
+        }
+        chr_state[v].dc_x = fm_flush(dc_x);
+        chr_state[v].dc_y = fm_flush(dc_y);
+        chr_state[v].lp = fm_flush(lp);
+    }
+}
+#undef SUB_LOOP
+
+/* a voice's CHARACTER and SUB for a chunk: what each comes to worked out here (DRIVE's gain and level once for each
+ * DRIVE), the loops in chr_run; DRIVE turned (a chunk now and then), here */
 static void voice_character(uint32_t v, float *x, uint32_t count)
 {
     if (v >= SYNTH_POLY_VOICES)
         return;
     const float drive_to = work.drive[v], sub_to = work.sub[v];
     const uint32_t type = work.drive_type[v];
+    chr_job_t job;
     if (chr_state[v].type != type) {        /* (another TYPE: its filters from rest) */
         chr_state[v].type = (uint8_t)type;
+        chr_state[v].known = 0;
         chr_state[v].dc_x = chr_state[v].dc_y = chr_state[v].lp = 0.0f;
     }
-    if (sub_to > 0.0f || chr_state[v].sub > 0.0f) {   /* SUB: one or two octaves under the note */
-        const float s0 = chr_state[v].sub, ds = (sub_to - s0) / (float)count, inc = work.sub_inc[v];
-        const uint32_t wave = work.sub_wave[v];
-        float ph = chr_state[v].phase;
-        for (uint32_t j = 0; j < count; ++j) {
-            const float level = s0 + ds * (float)(j + 1u);
-            const float amp = level * level;   /* (100 %: as loud as a full engine) */
-            float y;
-            if (wave == GRAV_SUB_SQUARE) {   /* (its edges band-limited: a polyBLEP each) */
-                y = ph < 0.5f ? 1.0f : -1.0f;
-                float t = ph;
-                if (t < inc) { t /= inc; y += t + t - t * t - 1.0f; }
-                else if (t > 1.0f - inc) { t = (t - 1.0f) / inc; y += t * t + t + t + 1.0f; }
-                t = ph - 0.5f;
-                if (t < 0.0f) t += 1.0f;
-                if (t < inc) { t /= inc; y -= t + t - t * t - 1.0f; }
-                else if (t > 1.0f - inc) { t = (t - 1.0f) / inc; y -= t * t + t + t + 1.0f; }
-                y *= 0.7071f;                /* (as loud as the sine) */
-            } else if (wave == GRAV_SUB_TRIANGLE) {
-                y = 1.2247f * (4.0f * fm_fabsf(ph - 0.5f) - 1.0f);
-            } else {                         /* (a sine within 0.1 %) */
-                const float p = ph < 0.5f ? 4.0f * ph : 4.0f * ph - 4.0f;   /* -2 .. 2 */
-                const float q = p * (2.0f - fm_fabsf(p));   /* -1 .. 1 */
-                y = 0.225f * (q * fm_fabsf(q) - q) + q;
-            }
-            x[j] += amp * y;
-            ph += inc;
-            if (ph >= 1.0f) ph -= 1.0f;
-        }
-        chr_state[v].phase = ph;
+    job.sub = sub_to > 0.0f || chr_state[v].sub > 0.0f;   /* SUB: one or two octaves under the note */
+    if (job.sub) {
+        const float s0 = chr_state[v].sub;
+        job.s = s0;
+        job.ds = s0 == sub_to ? 0.0f : (sub_to - s0) / (float)count;
+        job.inc = work.sub_inc[v];
+        job.wave = work.sub_wave[v];
         chr_state[v].sub = sub_to;
     }
-    if (drive_to > 0.0f || chr_state[v].drive > 0.0f) {   /* DRIVE */
-        const float d0 = chr_state[v].drive, d1 = drive_to;
-        const float g0 = chr_gain(type, d0), g1 = chr_gain(type, d1);
-        const float m0 = chr_makeup(type, g0), m1 = chr_makeup(type, g1);
-        const float dg = (g1 - g0) / (float)count, dm = (m1 - m0) / (float)count;
-        const float bias = type == GRAV_DRIVE_TUBE ? 0.35f * d1 : 0.0f, off = chr_sat(bias);
-        const float a = type == GRAV_DRIVE_TAPE ? 1.0f - fm_expf(-6.2831853f * (18000.0f - 10000.0f * d1) / 44100.0f)
-                                                : 0.0f;
+    const float d0 = chr_state[v].drive, d1 = drive_to;
+    const int drive = d1 > 0.0f || d0 > 0.0f;
+    job.held = drive && d0 == d1 && d1 >= 0.05f;
+    float g0 = 1.0f, m0 = 1.0f;
+    if (drive) {
+        chr_drive_at(v, type, d0);
+        g0 = chr_state[v].g;
+        m0 = chr_state[v].m;
+        chr_drive_at(v, type, d1);
+        job.g = chr_state[v].g;
+        job.m = chr_state[v].m;
+        job.a = chr_state[v].a;
+        job.bias = type == GRAV_DRIVE_TUBE ? 0.35f * d1 : 0.0f;
+        job.off = chr_sat(job.bias);
+        job.type = (uint8_t)type;
+    }
+    if (job.sub || job.held)
+        PLAT_FAR(chr_run)(v, x, count, &job);
+    if (drive && !job.held) {                /* turned: gliding there, the dry sound back as it nears 0 */
+        const float k = 1.0f / (float)count, dg = (job.g - g0) * k, dm = (job.m - m0) * k, dd = (d1 - d0) * k;
+        const float bias = job.bias, off = job.off, a = job.a;
+        float g = g0, m = m0, d = d0;
         float dc_x = chr_state[v].dc_x, dc_y = chr_state[v].dc_y, lp = chr_state[v].lp;
         for (uint32_t j = 0; j < count; ++j) {
-            const float g = g0 + dg * (float)(j + 1u), m = m0 + dm * (float)(j + 1u);
+            g += dg;
+            m += dm;
+            d += dd;
             const float in = x[j];
             float y;
             if (type == GRAV_DRIVE_DIRTY)
@@ -362,25 +467,24 @@ static void voice_character(uint32_t v, float *x, uint32_t count)
                 y = chr_sat(g * in + bias) - off;
             else
                 y = chr_sat(g * in);
-            if (type == GRAV_DRIVE_TAPE) {   /* (its highs rounded off, the more the harder it is driven) */
+            if (type == GRAV_DRIVE_TAPE) {
                 lp += a * (y - lp);
                 y = lp;
-            } else if (type == GRAV_DRIVE_TUBE) {   /* (its DC, the curve's asymmetry, taken away: 3.5 Hz) */
+            } else if (type == GRAV_DRIVE_TUBE) {
                 const float h = y - dc_x + 0.9995f * dc_y;
                 dc_x = y;
                 dc_y = h;
                 y = h;
             }
             y *= m;
-            /* the dry sound back as DRIVE nears 0: at 0, exactly it */
-            const float d = d0 + (d1 - d0) * (float)(j + 1u) / (float)count;
-            x[j] = d >= 0.05f ? y : in + (y - in) * (d * 20.0f);
+            x[j] = d >= 0.05f ? y : in + (y - in) * (d * 20.0f);   /* (at 0: exactly it) */
         }
         chr_state[v].dc_x = fm_flush(dc_x);
         chr_state[v].dc_y = fm_flush(dc_y);
         chr_state[v].lp = fm_flush(lp);
-        chr_state[v].drive = d1;
     }
+    if (drive)
+        chr_state[v].drive = d1;
 }
 
 /* Keep the common post-oscillator loop in SRAM. Both cores run it on
