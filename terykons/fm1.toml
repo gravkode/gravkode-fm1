@@ -1,6 +1,9 @@
 # Terykons' build settings (tools/build.py)
 name = "TERYKONS"              # APP_NAME is in app.h; this names the build's files
-id_prefix = "FM-1_73"          # package identity (each firmware its own; the template's is 11): dev FM-1_7300, releases FM-1_73XXYYZZ
+id_prefix = "FM-1_879"         # package identity: dev FM-1_87900, releases FM-1_879XXYYZZ (0.74; 879 is TRY on a phone
+                               # keypad, from TeRYkons). Until 0.73 FM-1_73, which other firmwares use too; the firmware hubs
+                               # tell firmwares apart by it
+usb_serial_id = "FM-1_73"      # (0.74) the old identity in the USB serial, so computers keep the FM-1 as the same device
 usb_manufacturer = "Terykons"
 usb_product = "Terykons FM-1"
 # (0.64) a USB serial number from the chip's ID, the USB audio configuration mixed in: a computer takes the FM-1 for a
@@ -89,7 +92,7 @@ install_app = "web/install_app.js"   # (0.70) the installer counts an install (G
 author = "GRAVCODE"
 description = "Terykons turns the M-VAVE FM-1 into a hybrid DSP synthesizer and groovebox: four synth tracks on Plaits' 24 engines and four drum tracks, a sequencer of 64 steps with parameter locks, chains, an arpeggiator, a reverb and an echo after Beads, a mixer with pans, and a show of terricons for the screen. Over USB it is a sound card with the mix and every track on an input of its own, for a multitrack in a DAW."
 tags = ["synth", "groovebox", "sequencer", "drum-machine", "fm", "midi"]
-screenshot = "docs/img/screen-playing.png"
+screenshot = "terykons/docs/img/card.png"   # (0.74) from the repository's root, as hubs fetch it: HOME at night (tests/screens.txt)
 licence = "MPL-2.0"
 credits = "Firmware by GRAVCODE. Built on fm1-base. Sound engines: Mutable Instruments Plaits; reverb and tape from Mutable Instruments Beads; both by Émilie Gillet (MIT)."
 

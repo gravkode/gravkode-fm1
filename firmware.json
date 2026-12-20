@@ -10,11 +10,11 @@
   "install": "https://gravkode.github.io/gravkode-fm1/install/",
   "site": "https://gravkode.github.io/gravkode-fm1/",
   "source": "https://github.com/gravkode/gravkode-fm1",
-  "screenshot": "docs/img/screen-playing.png",
+  "screenshot": "terykons/docs/img/card.png",
   "hardware": {
     "models": ["FM-1"],
     "flash": ["856014", "B36014"],
-    "features": ["usb-audio-in", "usb-audio-out", "second-core", "velocity", "pressure", "screen-reader"]
+    "features": ["bluetooth-midi", "usb-audio-in", "usb-audio-out", "second-core", "velocity", "pressure", "screen-reader", "companion"]
   },
-  "credits": "Built on fm1-base. Sound engines: Mutable Instruments Plaits; reverb and tape from Mutable Instruments Beads; both by Émilie Gillet (MIT)."
+  "credits": "Firmware by GRAVCODE. Built on fm1-base. Sound engines: Mutable Instruments Plaits; reverb and tape from Mutable Instruments Beads; both by Émilie Gillet (MIT)."
 }

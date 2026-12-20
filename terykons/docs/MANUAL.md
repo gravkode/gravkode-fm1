@@ -102,6 +102,11 @@ leave it running as it is: no update mode is needed.
 **Back to the stock firmware:** the installer's last section writes M-VAVE's own firmware back. Installing is at
 your own risk.
 
+**Other firmwares:** Terykons does not read other firmwares' projects, sounds or samples. It keeps its own in the
+FM-1's flash, where it can write over what another firmware saved there: keep that with the other firmware's own
+tools first. Before you install another firmware, the companion page keeps Terykons' patterns, sounds and settings as
+files (section 9).
+
 **Newer FM-1s** (sold since autumn 2026, the FM-1 / M-VAVE logo under the screen, a UC25HQ80 flash chip) need
 Terykons 0.44.1 or later. With an older version on them, SAVE keeps nothing past a power-off, the patterns cannot be
 written, an update cannot start from Terykons (the chip's update mode, REC held at power-on, still works), and the

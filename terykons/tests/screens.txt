@@ -253,6 +253,8 @@ turn K2 8
 tap PLAY
 wait 1476
 shot screen-seq.png
+# (0.74) the same, the firmware hubs' card (fmhub.json image, firmware.json screenshot)
+shot card.png
 # SEQ (step mode): every track's steps of the page shown, still playing, a bar later (STEP ON's message gone)
 tap SEQ
 wait 2000

@@ -15,7 +15,9 @@ reverb, all on the FM-1's own panel and screen.
 
 ---
 
-Current version **0.73.0**. Cleaner drive: DRIVE on CHARACTER and on MASTER now works at twice the sample rate, so high notes driven hard stay free of digital grit, at the same level. Turn DRIVE on EDIT → CHARACTER or on FX → MASTER. [0.73.0](terykons/docs/RELEASE_0.73.0.md)
+Current version **0.74.0**. Ready for firmware catalogs: Terykons has an identity of its own (FM-1_879), one no other firmware uses, and its repository carries the card the hubs read. The sound is unchanged, and the computer still sees the same FM-1. [0.74.0](terykons/docs/RELEASE_0.74.0.md)
+
+0.73.0. Cleaner drive: DRIVE on CHARACTER and on MASTER now works at twice the sample rate, so high notes driven hard stay free of digital grit, at the same level. Turn DRIVE on EDIT → CHARACTER or on FX → MASTER. [0.73.0](terykons/docs/RELEASE_0.73.0.md)
 
 0.72.0. Drive, drift and a sub-oscillator on every synth track, unison of up to four voices and three new filter models: LADDER, ACID and DIRTY. Find them on EDIT after FLT MOD and on FILTER's TYPE. [0.72.0](terykons/docs/RELEASE_0.72.0.md)
 
@@ -218,6 +220,10 @@ terykons/build/site`, then `python3 -m http.server 8080 --directory terykons/bui
 `http://localhost:8080/install/`.
 
 The same page writes M-VAVE's stock firmware back. Installing is at your own risk.
+
+Terykons does not read other firmwares' projects, sounds or samples. It keeps its own in the FM-1's flash, where it
+can write over what another firmware saved there: keep that with the other firmware's own tools first. Before you
+install another firmware, the site's companion page keeps Terykons' patterns, sounds and settings as files.
 
 ## Build
 
