@@ -1,0 +1,38 @@
+wait 600
+tap SEQ
+wait 30
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+tap EDIT
+wait 30
+key 0 down 100 0
+wait 30
+turn K1 -60
+wait 30
+turn K4 8
+wait 30
+key 0 up
+wait 30
+expect lk1_0 5
+expect lk1_30 8
+key 7 down 100 0
+wait 30
+turn K2 -40
+wait 30
+turn K4 4
+wait 30
+key 7 up
+wait 30
+expect step4 0
+expect lk5_1 10
+expect lk5_30 4
+tap PLAY
+wait 400
+expect lkon0 >30
+wait 110
+expect lkon1 <50
+expect lkon0 >20
+wait 200
+expect lkon0 >10

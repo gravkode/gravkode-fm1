@@ -123,9 +123,19 @@ static void algo_forget(uint32_t t, uint32_t engine)
         }
 }
 
+static uint32_t drum_index(uint32_t engine)
+{
+    return engine >= 24u ? engine - 24u + 3u : engine - 13u;
+}
+
 static void algo_keep(uint32_t t, uint32_t engine)
 {
     const grav_controls_t *c = &set.controls[t];
+    if (SYNTH_IS_DRUM(t)) {
+        uint8_t *shape = drum_memory[t - SYNTH_S_TRACKS][drum_index(engine)];
+        for (uint32_t i = 0; i < 3; i++) shape[i] = (uint8_t)drum_shape[t - SYNTH_S_TRACKS][i];
+        shape[3] = 1;
+    }
     int edited = (c->flags & GRAV_CUSTOM_FM) || preset_id[t] != PRESET_CUSTOM;
     for (uint32_t i = 0; i < GRAV_CONTROL_BYTES && !edited; i++)
         edited = c->value[i] != GRAV_AUTO;
@@ -155,6 +165,13 @@ static int algo_back(uint32_t t, uint32_t engine)
             k = &algo_kept[t][i];
     const uint32_t f = plat_lock();
     *track_engine(t) = (uint8_t)engine;
+    if (SYNTH_IS_DRUM(t)) {
+        /* A kick's DRIVE shares the byte used for snare and hat LEVEL. */
+        static const uint8_t initial[2][3] = {{75,75,0}, {75,0,100}};
+        const uint8_t *shape = drum_memory[t - SYNTH_S_TRACKS][drum_index(engine)];
+        if (!shape[3]) shape = initial[engine != GRAV_ENGINE_BASS_DRUM && engine != GRAV_ENGINE_SYN_KICK];
+        for (uint32_t i = 0; i < 3; i++) drum_shape[t - SYNTH_S_TRACKS][i] = shape[i];
+    }
     if (k) {
         set.controls[t].flags = (uint8_t)((set.controls[t].flags & ~GRAV_CUSTOM_FM) | k->flags);
         memcpy(set.controls[t].value, k->value, GRAV_CONTROL_BYTES);

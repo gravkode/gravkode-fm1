@@ -1,0 +1,126 @@
+wait 600
+turn K3 2
+wait 30
+tap SEQ
+wait 30
+tap EDIT
+wait 30
+key 0 down 100 0
+wait 30
+turn PRESET 1
+wait 30
+key 0 up
+wait 30
+key 2 down 100 0
+wait 30
+turn PRESET 2
+wait 30
+key 2 up
+wait 30
+key 4 down 100 0
+wait 30
+turn PRESET 3
+wait 30
+key 4 up
+wait 30
+key 6 down 100 0
+wait 30
+turn PRESET 4
+wait 30
+key 6 up
+wait 30
+key 7 down 100 0
+wait 30
+turn PRESET 5
+wait 30
+key 7 up
+wait 30
+key 9 down 100 0
+wait 30
+turn PRESET 6
+wait 30
+key 9 up
+wait 30
+key 11 down 100 0
+wait 30
+turn PRESET 7
+wait 30
+key 11 up
+wait 30
+key 12 down 100 0
+wait 30
+turn PRESET 8
+wait 30
+key 12 up
+wait 30
+key 14 down 100 0
+wait 30
+turn PRESET 9
+wait 30
+key 14 up
+wait 30
+key 16 down 100 0
+wait 30
+turn PRESET 10
+wait 30
+key 16 up
+wait 30
+key 18 down 100 0
+wait 30
+turn PRESET 11
+wait 30
+key 18 up
+wait 30
+key 19 down 100 0
+wait 30
+turn PRESET 12
+wait 30
+key 19 up
+wait 30
+key 21 down 100 0
+wait 30
+turn PRESET 13
+wait 30
+key 21 up
+wait 30
+key 23 down 100 0
+wait 30
+turn PRESET 14
+wait 30
+key 23 up
+wait 30
+key 24 down 100 0
+wait 30
+turn PRESET 15
+wait 30
+key 24 up
+wait 30
+key 26 down 100 0
+wait 30
+turn PRESET 16
+wait 30
+key 26 up
+wait 30
+expect snd_ready 16
+tap OCT+
+wait 40
+key 0 down 100 0
+wait 30
+turn PRESET 16
+wait 40
+key 0 up
+wait 30
+expect sound_lock.17 2
+expect sound_lock_engine.17 4
+expect snd_ready 16
+listen
+key 0 down 100 0
+wait 30
+turn PRESET 1
+wait 40
+said 16 SOUNDS A PATTERN
+key 0 up
+wait 30
+expect sound_lock.17 2
+expect sound_lock_engine.17 4
+expect snd_ready 16

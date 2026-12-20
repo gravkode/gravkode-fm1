@@ -177,7 +177,7 @@ static uint8_t lock_stale;
 static struct {
     volatile uint32_t mask;
     float from[SEQ_LK_PARAMS];
-    uint32_t pos, len;
+    uint32_t pos[SEQ_LK_PARAMS], len[SEQ_LK_PARAMS];
 } slide[SYNTH_TRACKS];
 #define LK_STEP_ONLY (1u << SEQ_LK_COND | 1u << SEQ_LK_SLIDE)   /* a step's own: no knob's */
 /* the knobs that glide (not a choice: a sound, a filter's TYPE, a CURVE, a RANGE) */
@@ -229,8 +229,8 @@ static float lock_now_own(uint32_t t, uint32_t p, float own)
 {
     if (lock_seq[t].mask >> p & 1u) {
         const float v = (float)lock_seq[t].val[p];
-        if ((slide[t].mask >> p & 1u) && slide[t].pos < slide[t].len)
-            return slide[t].from[p] + (v - slide[t].from[p]) * ((float)slide[t].pos / (float)slide[t].len);
+        if ((slide[t].mask >> p & 1u) && slide[t].pos[p] < slide[t].len[p])
+            return slide[t].from[p] + (v - slide[t].from[p]) * ((float)slide[t].pos[p] / (float)slide[t].len[p]);
         return v;
     }
     if (lock_pat[t].mask >> p & 1u)
@@ -251,7 +251,7 @@ static int32_t locked(uint32_t t, uint32_t p, int32_t own)
     if (lock_heard[t].mask >> p & 1u)
         return lock_heard[t].val[p];
     if (lock_seq[t].mask >> p & 1u) {
-        if ((slide[t].mask >> p & 1u) && slide[t].pos < slide[t].len)
+        if ((slide[t].mask >> p & 1u) && slide[t].pos[p] < slide[t].len[p])
             return (int32_t)(lockedf(t, p, own) + 0.5f);
         return lock_seq[t].val[p];
     }

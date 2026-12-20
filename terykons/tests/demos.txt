@@ -1,5 +1,5 @@
 # The demos (0.57): a new FM-1 (nothing saved) starts with six patterns in 1..6, DUB TECHNO, HYPNOTIC TECHNO,
-# BREAKBEAT, ELECTRO, HOUSE, AMBIENT, ordinary patterns, its settings saved with them; each with a tempo and an
+# BREAKBEAT, ELECTRO, CLUB, AMBIENT, ordinary patterns, its settings saved with them; each with a tempo and an
 # effect of its own (HALL and ECHO), the song's as it comes in, turned while it plays its own too. GLO's DEMOS (after SCREEN) shows each with its pattern; K1 puts
 # those missing into the empty patterns, one after another as a save goes, the sound going on: none overwritten (one
 # with a step on; the one playing only as it is saved), none twice (one there untouched, by its sum). The simulator

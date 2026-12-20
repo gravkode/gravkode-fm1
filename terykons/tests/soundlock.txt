@@ -37,7 +37,7 @@ expect sound_lock.3 1
 expect sound_lock_engine.3 0
 expect snd_ready 1
 # on into the next engine's: FM 2-OP's SVIATOHIRSK, heard while held (its engine in the header)
-turn PRESET 4
+turn PRESET 7
 wait 30
 said STEP 3 SVIATOHIRSK
 expect sound_lock.3 1
@@ -80,13 +80,13 @@ expect pb_step 0
 expect sound_lock.3 1
 expect sound_lock_engine.3 1
 # OWN SOUND (the list's first): none, the track's own heard
-turn PRESET -10
+turn PRESET -16
 wait 30
 said STEP 3 OWN SOUND
 expect sound_lock.3 -1
 expect snd -1
 shot soundlock-own.png
-turn PRESET 10
+turn PRESET 16
 wait 30
 said STEP 3 SVIATOHIRSK
 expect sound_lock.3 1

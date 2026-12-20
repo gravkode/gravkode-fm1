@@ -157,7 +157,9 @@ static void draw_preset_browser(void)
         ic.k[0] = ic.k[1] = ic.k[2] = 0.5f;
         icon_draw(e, &ic);
         cv_text(36, y - 1, &FONT_S, name ? name : "", sel ? C_WHITE : C_GRAY);
-        const char *cat = own ? preset_label(pb.track) : PRESET_CATEGORY[preset_category(e, id, name)];   /* (0.51: the
+        const char *cat = own ? preset_label(pb.track) :
+            id >= PRESET_CLUB && SYNTH_IS_DRUM(pb.track) && (e == GRAV_ENGINE_HI_HAT || e == GRAV_ENGINE_RING_HAT) ?
+            (id >= PRESET_OPEN ? "OPEN" : "CLOSED") : PRESET_CATEGORY[preset_category(e, id, name)];   /* (0.51: the
                                                                      * track's own: its preset) */
         cv_text(226 - text_w(&FONT_T, cat), y + 2, &FONT_T, cat, sel ? C_HI : C_DIM);
     }

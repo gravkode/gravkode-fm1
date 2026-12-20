@@ -5,10 +5,10 @@
  * (A part of app.c, included there in its order: one unit with the parts before it.) */
 
 /* the presets' browser (PRESET turned): every sound the selected track can play, engine after engine in
- * ALGO's order, each one's four factory sounds then the user's saved on it; or (OCT+) its current engine's alone.
+ * ALGO's order, each one's original and Three sounds then the user's saved on it; or (OCT+) its current engine's alone.
  * Each one chosen plays at once, the other tracks going on; OCT- puts the sound back as it was when it opened. It
  * closes 3 s after the last turn, or as a page opens or another track is chosen, keeping the sound chosen */
-#define PB_MAX (GRAV_ENGINE_COUNT * PRESET_FACTORY + PRESET_USERS)
+#define PB_MAX (GRAV_ENGINE_COUNT * (PRESET_FACTORY + 3u) + PRESET_USERS)
 #define PB_ROWS 5u
 static struct {
     uint8_t open, all, track;
@@ -38,9 +38,11 @@ static void pb_open(void)
     pb.step = 0;
     for (uint32_t i = 0; i < engines; i++) {
         const uint32_t e = grav_engine_at((int)drum, i);
-        for (int id = 0; id < (int)(PRESET_FACTORY + PRESET_USERS) && pb.n < PB_MAX; id++)
+        for (int j = 0; j < PRESET_END - 1 && pb.n < PB_MAX; j++) {
+            const int id = j < 4 ? j : j < 10 ? PRESET_CLUB + j - 4 : j - 6;
             if (preset_get(&user_presets, e, (int)drum, id, &p))
                 pb.list[pb.n++] = (uint16_t)(e << 8 | (uint32_t)id);
+        }
     }
     int32_t playing = -1, first = -1;        /* the sound playing, else its engine's first */
     for (int32_t i = 0; i < pb.n; i++)
@@ -74,14 +76,21 @@ static uint32_t steps_held(uint8_t *s)
     return n;
 }
 
-static uint32_t sounds_named(void)           /* the sounds the pattern's steps name, each once */
+static uint32_t sounds_named(uint32_t t, const uint8_t *st, uint32_t count, uint32_t e, uint32_t id)           /* the sounds the pattern's steps name, each once */
 {
     uint16_t seen[STEP_SOUNDS + 1u];
-    uint32_t n = 0;
+    seen[0] = (uint16_t)((uint32_t)SYNTH_IS_DRUM(t) << 15 | e << 7 | id);
+    uint32_t n = 1;
     for (uint32_t i = 0; i < seq.pat.nlocks && n <= STEP_SOUNDS; i++) {
         const seq_lock_t *l = &seq.pat.lock[i];
         if ((SEQ_LOCK_PARAM(l->key) & ~SEQ_LK_ALL) != SEQ_LK_SOUND)   /* (0.62: the pattern's too) */
             continue;
+        if (SEQ_LOCK_TRACK(l->key) == t) {
+            const uint8_t step = SEQ_LOCK_PARAM(l->key) & SEQ_LK_ALL ? SEQ_STEP_ALL : (l->key >> 4) & 63u;
+            uint32_t j = 0;
+            while (j < count && st[j] != step) j++;
+            if (j < count) continue;
+        }
         const uint16_t k = (uint16_t)((uint32_t)SYNTH_IS_DRUM(SEQ_LOCK_TRACK(l->key)) << 15 | (uint32_t)l->rsv << 7 | l->value);
         uint32_t j = 0;
         while (j < n && seen[j] != k)
@@ -101,24 +110,30 @@ static void step_sound_set(int32_t i)        /* the steps held: sound i of the b
     char a[24], b[8];
     const uint32_t n = steps_held(st), t = pb.track;
     const int own = pb.list[i] == PB_OWN;
-    int full = 0;
+    ui.lock_touched |= ui.lock_held;
+    ui.step_edited = 1;
+    if (!own) {
+        uint32_t extra = 0;
+        for (uint32_t k = 0; k < n; k++) {
+            uint32_t engine;
+            extra += seq_lock_sound(&seq.pat, t, st[k], &engine) < 0;
+        }
+        if (seq.pat.nlocks + extra > SEQ_LOCKS) {
+            app_say("LOCKS FULL", "");
+            return;
+        }
+        if (sounds_named(t, st, n, pb_engine(i), pb_id(i)) > STEP_SOUNDS) {
+            app_say("16 SOUNDS A PATTERN", "NO MORE");
+            return;
+        }
+    }
+    pb.sel = (int16_t)i;
     uint32_t f = plat_lock();
     for (uint32_t k = 0; k < n; k++)
-        full |= seq_lock_set_sound(&seq.pat, t, st[k], own ? 0u : pb_engine(i), own ? -1 : pb_id(i)) != 0;
+        seq_lock_set_sound(&seq.pat, t, st[k], own ? 0u : pb_engine(i), own ? -1 : pb_id(i));
     seq.edits++;
     plat_unlock(f);
-    ui.lock_touched |= ui.lock_held;         /* (0.53: let go, not a tap) */
-    ui.step_edited = 1;
-    if (sounds_named() > STEP_SOUNDS) {      /* (more sounds than are kept ready: not this one) */
-        f = plat_lock();
-        for (uint32_t k = 0; k < n; k++)
-            seq_lock_set_sound(&seq.pat, t, st[k], 0, -1);
-        seq.edits++;
-        plat_unlock(f);
-        app_say("16 SOUNDS A PATTERN", "NO MORE");
-    } else if (full)
-        app_say("LOCKS FULL", "");
-    else {
+    {
         a[0] = 0;
         if (n && st[0] == SEQ_STEP_ALL)      /* (0.62: the pattern's sound of the track) */
             text_cat(a, "ALL STEPS");
@@ -163,7 +178,6 @@ static void pb_move(int32_t e)               /* the next sound shown (or before)
     pb.until = plat_ms() + 3000u;
     if (pb.step) {                           /* the steps held: their sound */
         if (i != pb.sel) {
-            pb.sel = (int16_t)i;
             step_sound_set(i);
         }
         return;

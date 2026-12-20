@@ -61,11 +61,11 @@ said PRESET SAVED
 tap SEQ
 wait 30
 # Browse back to factory and forward to the saved sound, then a different engine excludes that user slot.
-turn PRESET -1
+turn PRESET -4
 wait 30
 expect preset 3
 expect osc0 85
-turn PRESET 1
+turn PRESET 4
 wait 30
 expect preset 4
 expect osc0 27
@@ -79,11 +79,11 @@ wait 30
 expect wave 1
 expect preset 3
 # (0.27) the browser shows every engine's: on, the next engine's first; OCT+ its engine's alone, round: FM's first
-turn PRESET 1
+turn PRESET 4
 wait 30
 expect wave 4
 expect preset 0
-turn PRESET -1
+turn PRESET -4
 wait 30
 expect wave 1
 expect preset 3
@@ -91,7 +91,7 @@ tap OCT+
 wait 30
 expect browser_all 0
 expect octave 0
-turn PRESET 1
+turn PRESET 4
 wait 30
 expect wave 1
 expect preset 0

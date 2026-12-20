@@ -1,0 +1,29 @@
+wait 600
+listen
+tap PLAY
+tap REC
+wait 20
+expect rec_live 1
+expect seq_step 1
+midi 90 3C 64
+wait 350
+expect stepnote1 60
+tap REC
+wait 30
+expect rec_live 0
+wait 250
+midi 80 3C 00
+wait 30
+expect steplen1 <8
+wait 250
+tap REC
+wait 30
+expect rec_live 1
+expect seq_step >8
+midi 90 3C 64
+wait 40
+midi 80 3C 00
+wait 30
+expect steplen1 <8
+tap PLAY
+wait 60

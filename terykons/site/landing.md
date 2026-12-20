@@ -8,8 +8,7 @@ morph or pitch; its effect is an echo in time with the tempo and Mutable Instrum
 and digital colours; a sequencer
 of eight tracks, four synth tracks each its own engine and four drum tracks, 64 steps on the white keys and sixteen
 patterns, plays it, with swing and MIDI clock; the settings and the pattern save; MIDI goes out
-and comes in over USB and TRS. ALGO chooses the engine, PRESET its sound: four factory starting points per
-engine and 64 user slots, saved with held SAVE and a white key. The sound editor (0.22) adds independent engine
+and comes in over USB and TRS. ALGO chooses the engine, PRESET its sound: 216 factory sounds across the synth and drum engines and 64 user slots, saved with held SAVE and a white key. The sound editor (0.22) adds independent engine
 controls, all six FM operators, small animated knobs and extended preset storage; HOME advances pages, held
 HOME with SELECT jumps between them. The sequencer's screen (0.23) shows the selected track as a piano roll on
 HOME, and all eight tracks as a grid in step mode, both moving as they play. Live recording (0.24): REC while

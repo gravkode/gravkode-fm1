@@ -1,0 +1,19 @@
+demos_new 1
+power
+wait 1900
+press HOME
+wait 50
+key 7 down 100 0
+wait 50
+key 7 up
+release HOME
+wait 350
+expect pattern 4
+expect bpm 120
+expect snd_ready 8
+usbwav club.wav
+tap PLAY
+wait 8150
+tap PLAY
+wait 800
+usbwavstop

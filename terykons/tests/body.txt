@@ -52,7 +52,7 @@ wait 1600
 expect track 5
 expect param2 100
 # SYN SNARE's YAMPIL: its own BODY, none; a BODY too
-turn PRESET 3
+turn PRESET 6
 wait 3200
 expect engine 25
 expect preset 1
@@ -63,7 +63,7 @@ wait 30
 said BODY 45
 expect param2 45
 # ZALIZNE with BODY 60 saved to user slot 1, changed, the slot chosen again: 60 back
-turn PRESET -3
+turn PRESET -6
 wait 3200
 expect engine 14
 expect preset 2

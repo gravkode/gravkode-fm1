@@ -37,7 +37,7 @@ FM-1's own panel and screen; the settings and the pattern stay across a power cy
 
 1. **Install** Terykons from the site's installer page in Chrome or Edge, over USB (section 1). It starts on HOME:
    the mine by night. A new FM-1 comes with six demos in patterns 1 to 6: PLAY plays the first, DUB TECHNO; hold
-   HOME and press white key 2 to 6 for HYPNOTIC TECHNO, BREAKBEAT, ELECTRO, HOUSE and AMBIENT (an FM-1 that ran
+   HOME and press white key 2 to 6 for HYPNOTIC TECHNO, BREAKBEAT, ELECTRO, CLUB and AMBIENT (an FM-1 that ran
    Terykons before keeps its own: GLO's DEMOS page puts them into its empty patterns, section 4). A track's terricon
    rises once it has steps.
 2. **Play.** The keys play the selected track, S1 as it starts. SELECT picks the track: S1 to S4 are synths, D1 to
@@ -688,7 +688,9 @@ settings are read.
 
 ### DEMOS (GLO again)
 
-![GLO's DEMOS page: DUB TECHNO, HYPNOTIC TECHNO, BREAKBEAT, ELECTRO, HOUSE and AMBIENT, each with what it shows (STEP ECHOES, A RUMBLE, A DX BASS, ROBOT TALK, SWEEPS, LONG NOTES) and the pattern K1 would put it into, INTO 1 to INTO 6](img/screen-demos.png "The DEMOS page")
+![GLO's DEMOS page: DUB TECHNO, HYPNOTIC TECHNO, BREAKBEAT, ELECTRO, CLUB and AMBIENT, each with what it shows (STEP ECHOES, A RUMBLE, A DX BASS, ROBOT TALK, NEW SOUNDS, LONG NOTES) and the pattern K1 would put it into, INTO 1 to INTO 6](img/screen-demos.png "The DEMOS page")
+
+Club, Warm and Industrial add 96 factory sounds. Turn PRESET and look for C, W and I after the original four sounds on each engine. CLUB replaces HOUSE in the demo list. On an existing instrument, turn K1 on GLO’s DEMOS page to load missing demos into unused slots. Saved patterns stay in place.
 
 A new FM-1 (one with nothing saved yet) starts with six demos in patterns 1 to 6, each in another style, with a
 tempo and an effect of its own (HALL and ECHO, section 7): they become the song's as the demo comes in (turned while
@@ -704,13 +706,13 @@ of their own:
 | 2 | HYPNOTIC TECHNO, 132 | Few sounds and the middle kept clear: a deep digital kick (SYN KICK) whose pitch falls from about 125 Hz to its body at 50 Hz, a rumble swelling after each (dark NOISE, its filter opening over the four bars), a vibraphone's motif of four notes every three steps against the four (6-OP: VIBE 1) through a band pass sweeping up; a blip once a bar and its echoes written into the steps, left and right (WAVESHAPING), wood in sevens (MODAL), a rim, clean hats on the off beats (the ring hat, more metal than noise), an open one once a bar |
 | 3 | BREAKBEAT, 120 | Electro breaks, deep and dark: a break (a deep kick off the grid, a snare with a body and its ghosts, dark hats on the off sixteenths, an open one every two bars), a plucked bass (6-OP: MORHOL TB1) whose riff answers itself in the second and fourth bars over a sub held under it (VA VCF), a brassy lead (WAVESHAPE) its resonant filter opening note by note over the four bars, a noise riser in the last bar |
 | 4 | ELECTRO, 124 | Two robots' words (SPEECH): a large one's UKRAINE ... WIN in the first bar of a pass and GRAVCODE DEVELOPMENT in that of the next (TERYKONS' words, a step's sound of their own, SHEVCHENKO), its ELECTRONIC on every pass, its MACHINE on one pass and a small one's SYNTHESIZER on the next (a condition on each, 1:2 and 2:2), DIGITAL after them; vowels stabbed through a band pass (SPEECH's formants, a vowel a note), an FM bass in octaves, a bell's bleeps and their echo, an 808-like kick off the beat, a snare, clean hats, a rim |
-| 5 | HOUSE, 126 | Four engines on the four synth tracks, none alike: Cm9, Abmaj9, Fm11, Gm7 stabbed left and right (CHORDS, the CHORD on each) through a resonant filter opening over three bars and closing in the fourth, the hard stabs brighter (VEL); a round bass (PHASE DIST) growling up in the last bar; a DX e-piano's phrase (6-OP), its answer on every other pass (a condition, 2:2); a string machine's fifths (STRING MCH) through a high pass gliding up over three bars and down in the fourth (SLIDE); a deep kick on every beat, a clap and its fill every fourth bar (4:4), a closed hat, an open one off the beat brightening, swung |
+| 5 | CLUB, 120 | Four bars on eight tracks. The kick and FM bass start together. CHORDS joins in bar two, then 6-OP FM and WAVESHAPE answer over closed and open hats. |
 | 6 | AMBIENT, 120 | Long notes, slow envelopes, no drums; S1 a STRING MACHINE's sound, three of the melody's notes glass and a bell |
 
 They are ordinary patterns: play them, change them, clear them. GLO again after SCREEN opens DEMOS: each demo with
 its pattern, IN and its number where it is as it came, untouched; INTO and the pattern K1 would put it into
 otherwise. **K1** turned puts the demos missing into the empty patterns, one after another, the sound going on:
-DEMOS LOADING, then DEMOS IN and where each one is. A pattern with a step on is never touched, nor the one playing
+DEMOS LOADING, then DEMOS IN and where each one is. A saved slot is always protected, even with only locks or hidden steps, nor the one playing
 while it has unsaved changes, nor the one queued; a demo there already, untouched, is not put in twice. No empty
 pattern left: DEMOS NO EMPTY PATTERN. Fewer empty patterns than demos missing: those that fit go in, DEMOS NO ROOM
 FOR ALL, and the page shows NO ROOM by the rest. Playing, with the flash's spare room used up: DEMOS STOP TO LOAD (stopped, room
@@ -1288,7 +1290,7 @@ The keys' pressure goes out over MIDI as polyphonic aftertouch; it doesn't chang
 ![The presets' browser over HOME: PRESETS, ALL ENGINES; five rows, each its engine's icon, its name and its kind (SYNTH, PAD ...): CHORDS' BAKHMUT, CHASIV YAR, INIT framed, OLEKSANDRIVKA, MARINKA; OCT+ ALL / ENGINE, OCT- CANCEL at its foot](img/screen-browser.png "The presets' browser")
 
 Turning PRESET opens the browser over the page, on the sound playing. It lists every sound the selected track can
-play, engine after engine in ALGO's order: each engine's four factory sounds, then the user's saved on it (a drum
+play, engine after engine in ALGO's order: the four original sounds, Club, Warm and Industrial (extra OPEN versions on both dedicated hat models), then the user's saved on it (a drum
 track: its six drums' only). Each row shows the engine's icon, the sound's name (a factory one's up to 16
 characters) and its kind: SYNTH, BASS, LEAD, PAD, PLUCK, KEYS, DRUM, FX, or USER.
 
@@ -1306,7 +1308,7 @@ characters) and its kind: SYNTH, BASS, LEAD, PAD, PLUCK, KEYS, DRUM, FX, or USER
 - **A step held** in step mode and PRESET turned: the browser is for that step's own sound, not the track's
   (section 5, Parameter locks).
 
-**Sound presets.** ALGO chooses the engine; each engine has four factory starting points, and user presets are kept by
+**Sound presets.** ALGO chooses the engine; each engine has seven factory sounds (ten on dedicated hats), and user presets are kept by
 the engine and the track kind they were saved on. A sound preset stores its main engine knobs, all additional controls
 (the full edited FM patch when applicable), OUTPUT, and on a dedicated drum TUNE, DECAY, TONE, all SHAPE controls and
 CLICK, COLOR and BODY or CLEAN; a synth sound also its ARP, its ENV and LFO and its filter (a sound saved before 0.52

@@ -29,13 +29,13 @@ turn PRESET 1
 wait 30
 expect browser 1
 expect browser_all 1
-expect browser_n 96
+expect browser_n 168
 expect engine 0
 expect preset 1
 said PRESET OLHYNKA
 shot browser-all.png
-# past WAVESHAPE's four: FM's first, the engine changing with it
-turn PRESET 3
+# past WAVESHAPE's seven: FM's first, the engine changing with it
+turn PRESET 6
 wait 30
 expect engine 1
 expect preset 0
@@ -48,7 +48,7 @@ expect preset 0
 expect octave 0
 said PRESET CANCEL
 # back from WAVESHAPE's first: the engine before (ANALOG)'s third; OCT+ its engine's alone, round
-turn PRESET -2
+turn PRESET -5
 wait 30
 expect engine 2
 expect preset 2
@@ -57,7 +57,7 @@ wait 30
 expect browser_all 0
 said PRESETS
 shot browser-engine.png
-turn PRESET 2
+turn PRESET 5
 wait 30
 expect engine 2
 expect preset 0
@@ -115,7 +115,7 @@ wait 600
 expect terricons_sounding 1
 turn PRESET 1
 wait 30
-turn PRESET 3
+turn PRESET 6
 wait 30
 expect seq_playing 1
 expect step0 1
@@ -149,7 +149,7 @@ wait 1600
 turn PRESET 1
 wait 30
 expect browser 1
-expect browser_n 24
+expect browser_n 48
 tap PLAY
 wait 60
 # stopped and silent: the terricons still

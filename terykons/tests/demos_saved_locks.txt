@@ -1,0 +1,41 @@
+wait 600
+listen
+tap EDIT
+wait 30
+press SEQ
+wait 30
+turn K1 -5
+wait 30
+release SEQ
+wait 30
+expect lkall0 60
+tap SAVE
+wait 600
+power
+wait 600
+expect pattern 0
+expect lkall0 60
+expect pattern_dirty 0
+expect locks 1
+tap GLO
+wait 30
+tap GLO
+wait 30
+tap GLO
+wait 30
+tap GLO
+wait 30
+tap GLO
+wait 30
+tap GLO
+wait 100
+expect page 23
+turn K1 1
+wait 1500
+expect demos_loading 0
+expect demo_at.1 >-1
+power
+wait 600
+expect pattern 0
+expect lkall0 60
+expect locks 1

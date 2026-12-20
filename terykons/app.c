@@ -20,6 +20,7 @@
 /* the app's parts, in this order: one unit, each part seeing what the ones before it declare */
 #include "app/state.c"
 #include "app/voices.c"
+static void track_unlock(uint32_t t);
 #include "app/midi.c"
 #include "app/render.c"
 #include "app/demos.c"

@@ -42,10 +42,10 @@ key 0 up
 wait 300
 said PRESET SAVED
 # The browser: the sound saved by its name
-turn PRESET -1
+turn PRESET -4
 wait 30
 said PRESET MAKIIVKA
-turn PRESET 1
+turn PRESET 4
 wait 30
 said PRESET BAKHMUT
 expect preset 4

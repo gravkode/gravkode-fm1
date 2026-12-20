@@ -1,0 +1,11 @@
+wait 600
+turn SELECT 4
+wait 40
+turn ALGO 2
+wait 50
+expect engine 14
+tap EDIT
+wait 40
+tap EDIT
+wait 40
+expect param2 100

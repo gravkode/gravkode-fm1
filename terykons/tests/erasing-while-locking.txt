@@ -1,0 +1,31 @@
+wait 600
+listen
+tap SEQ
+wait 30
+key 9 down 100 0
+wait 30
+key 9 up
+wait 30
+expect step5 1
+tap HOME
+wait 30
+expect step_mode 0
+tap PLAY
+tap REC
+wait 30
+expect rec_live 1
+tap EDIT
+wait 30
+press SEQ
+wait 30
+turn K1 -5
+expect lkall0 60
+wait 400
+turn K1 -5
+wait 100
+release SEQ
+wait 30
+expect lkall0 55
+expect step5 1
+tap PLAY
+wait 60

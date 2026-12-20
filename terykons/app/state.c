@@ -207,6 +207,7 @@ typedef struct {
     uint8_t edited;
     uint8_t value[GRAV_CONTROL_BYTES];
 } algo_kept_t;
+static uint8_t drum_memory[SYNTH_D_TRACKS][6][4];  /* SHAPE and a valid bit per model */
 static algo_kept_t algo_kept[SYNTH_TRACKS][ALGO_KEPT];
 /* a chain: HOME held, white keys one after another: the patterns in that order, round (0.41.1: each once, a
  * key again not added; stopping ends it). pos: the one playing (-1: the first, still queued); turns: the sequencer's

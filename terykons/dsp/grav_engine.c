@@ -706,7 +706,8 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
         /* a voice let go falls asleep once it is silent: its envelope done, or (an engine with its own) its sound */
         if (voice->gate)
             continue;
-        if (work.own_envelope[v] ? work.peak[v] < GRAV_ASLEEP_PEAK : voice->env.stage == ENV_IDLE) {
+        if (work.own_envelope[v] ? work.peak[v] < GRAV_ASLEEP_PEAK :
+            (voice->env.stage == ENV_IDLE && (!work.mix_flt[v] || work.peak[v] < GRAV_ASLEEP_PEAK))) {
             if (six_op[v])
                 grav_plaits_reset_voice(v);   /* no deferred old DX release on the next note */
             /* A self-enveloped drum can finish before the outer release. Sleeping stops processing that

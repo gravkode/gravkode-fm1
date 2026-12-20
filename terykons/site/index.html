@@ -134,6 +134,9 @@ section { padding: clamp(72px, 10vw, 120px) 0; border-bottom: 1px solid var(--li
 .news li:last-child { border-bottom: 0; }
 .news .v { font: 700 18px/1.3 var(--head); color: var(--teal-hi); letter-spacing: .04em; }
 .news p { margin: 0; color: var(--muted); }
+.bank-clips { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr)); gap:16px; margin:20px 0 28px; }
+.bank-clips audio { display:block; width:100%; margin-top:10px; height:42px; }
+.bank-clips b { font:700 18px var(--head); color:var(--teal-hi); }
 .news p b { color: var(--text); font-weight: 600; }
 .two { display: grid; gap: 40px; grid-template-columns: 1fr 1fr; align-items: start; }
 .feedback { background: linear-gradient(135deg, rgba(30,196,170,.12), rgba(155,107,255,.10)); border: 1px solid var(--line-2); border-radius: 18px; padding: 32px; }
@@ -237,7 +240,7 @@ footer a { color: var(--muted); }
         <p><span lang="en">Six modes in time, up to four octaves, gate and hold, on every synth track; the keys, MIDI in and chord steps through it.</span><span lang="uk">Шість режимів у темп, до чотирьох октав, gate і hold на кожній синтовій доріжці; через нього — клавіші, MIDI-вхід і кроки з акордами.</span></p></article>
       <article class="card reveal"><div class="ic" style="color:var(--s2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="8.5" cy="10" r="1.2" fill="currentColor"/><circle cx="12" cy="8.2" r="1.2" fill="currentColor"/><circle cx="15.5" cy="10" r="1.2" fill="currentColor"/><circle cx="9.5" cy="14" r="1.2" fill="currentColor"/><circle cx="14.5" cy="14" r="1.2" fill="currentColor"/></svg></div>
         <h3><span lang="en">Presets and MIDI</span><span lang="uk">Пресети й MIDI</span></h3>
-        <p><span lang="en">Four factory sounds an engine and 64 of your own; MIDI in and out over USB, Bluetooth and the TRS jacks, with velocity, clock and a channel a track.</span><span lang="uk">Чотири заводські звуки на рушій і 64 власні; MIDI на вхід і вихід через USB, Bluetooth і TRS-гнізда, з велосити, клоком і каналом на доріжку.</span></p></article>
+        <p><span lang="en">216 factory sounds and 64 of your own; MIDI in and out over USB, Bluetooth and the TRS jacks, with velocity, clock and a channel a track.</span><span lang="uk">216 заводських звуків і 64 власні; MIDI на вхід і вихід через USB, Bluetooth і TRS-гнізда, з велосити, клоком і каналом на доріжку.</span></p></article>
       <article class="card reveal"><div class="ic" style="color:var(--teal)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 19 7 10l3 4 4-9 4 8 2-3 2 9z"/></svg></div>
         <h3><span lang="en">The show</span><span lang="uk">Шоу</span></h3>
         <p><span lang="en">Leave it playing and the screen becomes a range of terricons, a row a step, drifting off to the horizon.</span><span lang="uk">Лиште його грати — і екран стає грядою териконів: ряд за кожен крок, що відпливає до горизонту.</span></p></article>
@@ -323,7 +326,19 @@ footer a { color: var(--muted); }
     <div class="reveal">
       <span class="eyebrow"><span lang="en">What's new</span><span lang="uk">Що нового</span></span>
       <h2 style="margin:14px 0 24px"><span lang="en">Lately</span><span lang="uk">Останнім часом</span></h2>
+      <div class="bank-clips">
+        <div><b>Club · 120 BPM</b><audio controls preload="none" aria-label="Club" src="img/club.mp3"></audio></div>
+        <div><b>Warm</b><audio controls preload="none" aria-label="Warm" src="img/Warm.mp3"></audio></div>
+        <div><b>Industrial</b><audio controls preload="none" aria-label="Industrial" src="img/Industrial.mp3"></audio></div>
+      </div>
+      <script>
+        const clips = document.querySelectorAll('.bank-clips audio');
+        for (const clip of clips) clip.addEventListener('play', () => {
+          for (const other of clips) if (other !== clip) other.pause();
+        });
+      </script>
       <ul class="news">
+        <li><span class="v">0.65</span><p><b>Club · Warm · Industrial.</b> <span lang="en">96 new factory sounds with tailored envelopes, FM patches and drum kits. Hear all eight tracks in CLUB at 120 BPM. After updating, turn K1 on GLO → DEMOS to add missing demos to unused slots.</span><span lang="uk">96 нових заводських звуків зі своїми обвідними, патчами FM та ударними. У CLUB усі вісім доріжок звучать при 120 BPM. Після оновлення поверни K1 на GLO → DEMOS, щоб додати відсутні демо у вільні комірки.</span></p></li>
         <li><span class="v">0.64</span><p><b><span lang="en">Its own name, its own words.</span><span lang="uk">Власне ім'я, власні слова.</span></b> <span lang="en">A Mac shows the FM-1 as Terykons FM-1, not Felucca: it gives the computer a serial number of its own. SPEECH's sixth word bank, TERYKONS: UKRAINE, WIN, GRAVCODE, DEVELOPMENT, and ELECTRO says them.</span><span lang="uk">Mac показує FM-1 як Terykons FM-1, а не Felucca: він дає комп'ютерові власний серійний номер. Шостий банк слів SPEECH, TERYKONS: UKRAINE, WIN, GRAVCODE, DEVELOPMENT — і ELECTRO їх каже.</span></p></li>
         <li><span class="v">0.63</span><p><b><span lang="en">Bluetooth MIDI.</span><span lang="uk">Bluetooth MIDI.</span></b> <span lang="en">A computer or a phone plays the FM-1 without a cable: GLO's new BT page, K1, off as it comes. 40 KB of RAM freed to make room for it. ELECTRO and HOUSE rebuilt. Fixed: steps pressed with fingers overlapping, a long note on a slow track, swing after an odd-length pattern, the splash's CPU bars.</span><span lang="uk">Комп'ютер чи телефон грає на FM-1 без кабелю: нова сторінка BT в GLO, ручка K1, із коробки вимкнено. Для цього звільнено 40 КБ оперативної пам'яті. Демо ELECTRO і HOUSE перероблено. Виправлено: кроки, натиснуті пальцями внапуск, довгу ноту на повільній доріжці, свінг після патерна непарної довжини, смужки CPU на заставці.</span></p></li>
         <li><span class="v">0.62</span><p><b><span lang="en">Conditions and slides.</span><span lang="uk">Умови й ковзання.</span></b> <span lang="en">A step's condition (a chance, 1:2 to 8:8, the first pass), SLIDE between locks, locks on every step, a track's SPEED, 16 step sounds. VEL opens the filter with the velocity, WIDTH spreads a synth in stereo, and the knobs show patches and words by name.</span><span lang="uk">Умова кроку (імовірність, від 1:2 до 8:8, перший прохід), SLIDE між локами, локи на всіх кроках, SPEED доріжки, 16 звуків кроків. VEL відкриває фільтр силою натиску, WIDTH розводить синт у стерео, а ручки показують патчі й слова назвами.</span></p></li>

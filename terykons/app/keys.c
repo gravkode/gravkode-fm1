@@ -49,24 +49,30 @@ static void rec_follow(uint32_t now)
     if (!ui.rec)
         ui.rec_live = 0;
     seq.beats = (uint8_t)(ui.rec && seq.playing && set.metro != METRO_OFF);
+    const uint8_t ending = rec_midi_on && !(ui.rec && seq.playing);
     rec_midi_on = (uint8_t)(ui.rec && seq.playing);
-    if (ui.rec && seq.playing && ui.seq_down && now - ui.seq_at >= ERASE_MS) {
+    if (ending)
+        for (uint32_t i = 0; i < LIVE_SLOTS; i++)
+            live_release(i);
+    if (ui.rec && seq.playing && ui.seq_down && (!ui.seq_used || ui.erasing) && now - ui.seq_at >= ERASE_MS) {
+        const int started = !ui.erasing;
         const int32_t st = seq.step[track_sel];
         if (st >= 0 && (TRK.step[st].on || seq_lock_mask(&seq.pat, track_sel, (uint32_t)st, 0))) {
             uint32_t f = plat_lock();
-            if (!ui.erasing)                 /* (an erase: HOME + SEQ puts back what it took) */
+            if (ui.erasing != 2)             /* (an erase: HOME + SEQ puts back what it took) */
                 undo_keep();
+            ui.erasing = 2;
             TRK.step[st].on = 0;
             seq_lock_clear(&seq.pat, track_sel, st);   /* (0.35: its locks too) */
             seq.edits++;
             plat_unlock(f);
         }
-        if (!ui.erasing) {
-            ui.erasing = 1;
+        if (started) {
+            if (!ui.erasing) ui.erasing = 1;
             ui.seq_used = 1;                 /* (SEQ let go: no step mode) */
             app_say("ERASE", TRACK_NAME[track_sel]);
         }
-    } else if (ui.erasing && !ui.seq_down) {
+    } else if (ui.erasing) {
         ui.erasing = 0;
         ui.redraw = 1;
     }

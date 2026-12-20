@@ -1,0 +1,37 @@
+wait 600
+tap SEQ
+wait 30
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+key 0 down 100 0
+wait 30
+tap SEL
+wait 30
+turn K1 -100
+wait 30
+key 0 up
+wait 30
+expect lk1_7 0
+tap HOME
+wait 30
+expect step_mode 0
+tap PLAY
+wait 90
+expect lkon7 0
+tap PLAY
+wait 30
+expect lkon7 0
+midi 90 3C 64
+wait 300
+expect vgate0 1
+expect lkon7 -1
+expect usb_trk0 >100
+wait 3000
+expect lkon7 -1
+expect usb_trk0 >100
+key 11 down 100 0
+wait 300
+expect lkon7 -1
+expect usb_trk0 >100

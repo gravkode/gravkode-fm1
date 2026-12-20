@@ -64,12 +64,14 @@ static void seq_apply(const seq_event_t *e)
         lock_stale &= (uint8_t)~(1u << track);
         pattern_locks(track);
         if (sl && (m & LK_GLIDES)) {
+            const uint32_t len = sl * seq_track_div(&seq.pat, track) * ((uint32_t)seq_step_q8(&seq) >> 8);
             for (uint32_t i = 0; i < SEQ_LK_PARAMS; i++)
-                if ((m & LK_GLIDES) >> i & 1u)
+                if ((m & LK_GLIDES) >> i & 1u) {
                     slide[track].from[i] = lock_now(track, i);
-            slide[track].pos = 0;
-            slide[track].len = sl * seq_track_div(&seq.pat, track) * (uint32_t)seq_step_q8(&seq) >> 8;
-            slide[track].mask = m & LK_GLIDES;
+                    slide[track].pos[i] = 0;
+                    slide[track].len[i] = len;
+                }
+            slide[track].mask = (note ? 0u : slide[track].mask) | (m & LK_GLIDES);
         } else
             slide[track].mask &= note ? 0u : ~m;
         for (uint32_t i = 0; i < SEQ_LK_PARAMS; i++)
@@ -401,9 +403,12 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
         lfo_advance(&trk_lfo[t], n);
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++)   /* (0.62) the slides on: n samples further */
         if (slide[t].mask) {
-            slide[t].pos += n;
-            if (slide[t].pos >= slide[t].len)
-                slide[t].mask = 0;
+            for (uint32_t bits = slide[t].mask; bits; bits &= bits - 1u) {
+                const uint32_t i = (uint32_t)__builtin_ctz(bits);
+                slide[t].pos[i] += n;
+                if (slide[t].pos[i] >= slide[t].len[i])
+                    slide[t].mask &= ~(1u << i);
+            }
         }
 }
 

@@ -48,6 +48,16 @@ int main(void) {
     memset(flash, 255, sizeof flash);
     preset_store_init(&b);
     assert(b.ok && presets_valid(&b));
+    unsigned added = 0;
+    for (unsigned drum = 0; drum < 2; drum++)
+        for (unsigned e = 0; e < GRAV_ENGINE_ALL; e++)
+            for (int id = PRESET_CLUB; id < PRESET_END; id++)
+                if (preset_get(&b, e, drum, id, &p)) {
+                    assert(preset_valid(&p) && preset_match(&b, &p) == id);
+                    assert(!strcmp(p.name, preset_title(&b, e, drum, id)));
+                    added++;
+                }
+    assert(added == 96);
     unsigned factories = 0;
     for (unsigned drum = 0; drum < 2; drum++)
         for (unsigned e = 0; e < GRAV_ENGINE_ALL; e++)
@@ -100,7 +110,7 @@ int main(void) {
     assert(preset_match(&b, &p) == PRESET_CUSTOM);
     assert(!preset_get(&b, GRAV_ENGINE_FM, 0, (int)PRESET_WORDS, &q));
     assert(!preset_title(&b, GRAV_ENGINE_FM, 0, (int)PRESET_WORDS));
-    assert(!preset_get(&b, GRAV_ENGINE_SPEECH, 0, (int)PRESET_WORDS + 1, &q));
+    assert(!preset_get(&b, GRAV_ENGINE_SPEECH, 0, PRESET_END, &q));
     /* Every cut within payload/header leaves the previous committed sound available after boot. */
     memcpy(saved_flash, flash, sizeof flash);
     p = expected[0]; p.osc[0] = 100; save(&b, 0, &p);
@@ -281,6 +291,6 @@ int main(void) {
         q.env_curve = (uint8_t)(51u << 2); assert(!preset_valid(&q));
         q = p; q.mod_set = 0; q.env_curve = 8; assert(preset_vel(&q) == 0u);   /* (one with no envelope: none) */
     }
-    puts("PASS: 120 factory sounds, 64 expanded slots, queue bounds, record cuts, compaction, wear, legacy import, LFO and envelope (SUSTAIN, CURVE, RANGE), VEL");
+    puts("PASS: 216 factory sounds, 64 expanded slots, queue bounds, record cuts, compaction, wear, legacy import, LFO and envelope (SUSTAIN, CURVE, RANGE), VEL");
     return 0;
 }

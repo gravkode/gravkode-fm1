@@ -40,7 +40,7 @@ expect engine 15
 expect preset 1
 said ZARICHNE
 expect param2 0
-turn PRESET 4
+turn PRESET 10
 wait 3200
 expect engine 26
 expect preset 1
@@ -51,7 +51,7 @@ wait 30
 unsaid CLEAN
 expect osc2 0
 # ZARICHNE again, CLEAN 80, locked on step 1 in step mode: 55; its own as it was
-turn PRESET -4
+turn PRESET -10
 wait 3200
 expect engine 15
 expect preset 1

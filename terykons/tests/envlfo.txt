@@ -68,7 +68,7 @@ wait 30
 expect env0 40
 expect mod1 25
 # a factory sound: the envelope and LFO as they come
-turn PRESET -2
+turn PRESET -5
 wait 30
 expect env0 10
 expect mod1 0

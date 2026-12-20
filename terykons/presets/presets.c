@@ -73,7 +73,7 @@ int preset_valid(const preset_t *p)
         if (p->osc[i] > 100 || p->shape[i] > 100) return 0;
     if (p->mod_set == PRESET_MOD) {          /* (0.37) its LFO and envelope */
         for (uint32_t i = 0; i < 3; i++)
-            if (p->drum || p->lfo[i] > 101 || p->env[i] > 100) return 0;   /* (0.52: LFO DEST 101, CUTOFF) */
+            if (p->drum || p->lfo[i] > (i == 2 ? 101 : 100) || p->env[i] > 100) return 0;   /* (0.52: LFO DEST 101, CUTOFF) */
         /* (0.58 SUSTAIN, CURVE; 0.59 RANGE; 0.62 VEL) in the record's last two bytes, its own with its filter alone
          * (every synth sound saved since 0.52 has one; 0, reserved, until 0.58). A sound 0.37..0.51 saved ends before
          * them: erased flash there, and in the copy tidying the log made of it. Until 0.63 such a sound was
@@ -118,9 +118,29 @@ int preset_put(preset_bank_t *b, uint32_t slot, const preset_t *p)
     b->pending[n] = *p;
     return 1;
 }
+#include "three.h"
+
+/* Keep the original factory, user and speech IDs stable in saved locks. */
+static const preset_t *bank_sound(uint32_t e, int drum, int id)
+{
+    if (id < PRESET_CLUB || id >= PRESET_END) return 0;
+    const preset_t *row = three[(id - PRESET_CLUB) % 3];
+    const int first = id >= PRESET_OPEN ? 30 : drum ? 24 : 0;
+    const int end = id >= PRESET_OPEN ? 32 : drum ? 30 : 24;
+    for (int i = first; i < end; i++)
+        if (row[i].engine == e && row[i].drum == !!drum) return &row[i];
+    return 0;
+}
+
 int preset_get(const preset_bank_t *b, uint32_t e, int drum, int id, preset_t *p)
 {
     if (e >= GRAV_ENGINE_ALL || (drum ? !drum_engine(e) : e >= GRAV_ENGINE_COUNT) || id < 0) return 0;
+    if (id >= PRESET_CLUB) {
+        const preset_t *sound = bank_sound(e, drum, id);
+        if (!sound) return 0;
+        *p = *sound;
+        return 1;
+    }
     const int words = e == GRAV_ENGINE_SPEECH && !drum && id == (int)PRESET_WORDS;   /* (0.64) */
     if (id < (int)PRESET_FACTORY || words) {
         const factory_t *f = words ? &words_sound : &factory[e][id];
@@ -167,6 +187,10 @@ const char *preset_title(const preset_bank_t *b, uint32_t e, int drum, int id)
 {
     preset_t p;
     if (!preset_get(b, e, drum, id, &p)) return 0;
+    if (id >= PRESET_CLUB) {
+        const preset_t *sound = bank_sound(e, drum, id);
+        return sound ? sound->name : 0;
+    }
     if (id < (int)PRESET_FACTORY) return factory[e][id].name;
     if (id == (int)PRESET_WORDS) return words_sound.name;   /* (0.64) */
     const preset_t *u = preset_user(b, (uint32_t)id - PRESET_FACTORY);
@@ -178,7 +202,8 @@ const char *const PRESET_CATEGORY[PRESET_CATEGORIES] = {"SYNTH", "BASS", "LEAD",
 
 uint32_t preset_category(uint32_t e, int id, const char *name)
 {
-    if (id >= (int)PRESET_FACTORY && id != (int)PRESET_WORDS) return PRESET_CAT_USER;
+    if (id >= (int)PRESET_FACTORY && id < (int)PRESET_WORDS) return PRESET_CAT_USER;
+    if (id >= PRESET_CLUB && e == GRAV_ENGINE_FM) return PRESET_CAT_BASS;
     (void)name;
     /* a bass first (0.48: the table says, its name a place's now) */
     if (e < GRAV_ENGINE_ALL && id >= 0 && id < (int)PRESET_FACTORY && factory[e][id].bass)
@@ -244,8 +269,9 @@ int preset_match(const preset_bank_t *b, const preset_t *p)
 {
     preset_t q;
     /* A saved sound takes precedence over an identical factory starting point. Ignore its name. */
-    for (int k = 0; k < (int)(PRESET_USERS + PRESET_FACTORY); k++) {
-        const int id = k < (int)PRESET_USERS ? k + (int)PRESET_FACTORY : k - (int)PRESET_USERS;
+    for (int k = 0; k < PRESET_END; k++) {
+        if (k == (int)PRESET_WORDS) continue;
+        const int id = k >= PRESET_CLUB ? k : k < (int)PRESET_USERS ? k + (int)PRESET_FACTORY : k - (int)PRESET_USERS;
         if (preset_get(b, p->engine, p->drum, id, &q) && !memcmp(p->osc, q.osc, 3) &&
             !memcmp(&p->controls, &q.controls, sizeof p->controls) &&
             (!p->drum || (p->tune == q.tune && !memcmp(p->shape, q.shape, 3))) &&

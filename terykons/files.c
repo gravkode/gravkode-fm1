@@ -174,6 +174,7 @@ int app_file_commit(uint32_t i, uint32_t size, uint32_t crc)
             preset_capture(t, &p);
             preset_id[t] = (int8_t)preset_match(&user_presets, &p);
         }
+        sound_gen++;  /* Refresh step sounds that reference the replaced slot. */
         preset_dirty = user_presets.n_pending != 0;
         ui.redraw = 1;
         files_said("PRESET ", i - FILES_PATTERNS + 1u);

@@ -51,7 +51,7 @@ enum { SEQ_LK_OSC0, SEQ_LK_OSC1, SEQ_LK_OSC2,   /* OSC's (a drum's DRUM page: TO
        SEQ_LK_ATTACK, SEQ_LK_DECAY, SEQ_LK_RELEASE,   /* (0.37) a synth track's ENV */
        SEQ_LK_LFO_RATE, SEQ_LK_LFO_DEPTH,        /* and its LFO */
        SEQ_LK_SOUND,                             /* (0.51) the step's sound, a preset's: its value the preset's id
-                                                  * (0..67), rsv its engine; the track's own sound until its next
+                                                  * (0..74), rsv its engine; the track's own sound until its next
                                                   * step that plays or locks, as every lock */
        SEQ_LK_CUTOFF,                            /* (0.52) a synth track's filter's CUTOFF (the last the key's four
                                                   * low bits hold: the next ones, 0.53, in its bank 1) */

@@ -328,10 +328,12 @@ static uint8_t demo_said;                    /* "STOP TO LOAD" said (demo_writin
 static uint8_t demo_to;
 static int8_t demo_at[DEMOS];                /* where each is (its sum's pattern), -1 none: demos_find's */
 
-static int demo_room(uint32_t n, uint32_t used)   /* a pattern for one: no step on, not the one queued; the one playing
-                                                   * only as it is saved */
+/* Reserve every saved slot, including automation-only patterns, short loops with
+ * hidden steps and settings-only edits. A never-written slot has no bank record. */
+static int demo_room(uint32_t n, uint32_t used)
 {
-    return !(used >> n & 1u) && n != seq.next && (n != seq.pattern || seq.edits == seq.saved);
+    return !(used >> n & 1u) && !bank_pattern(&bank, n) && n != seq.next &&
+           (n != seq.pattern || seq.edits == seq.saved);
 }
 
 static void demos_find(void)                 /* demo_at, afresh once the patterns have changed */

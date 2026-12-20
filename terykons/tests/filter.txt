@@ -197,10 +197,10 @@ expect preset 4
 turn K1 60
 wait 30
 expect flt.0 100
-turn PRESET -1
+turn PRESET -4
 wait 30
 expect flt.0 100
-turn PRESET 1
+turn PRESET 4
 wait 30
 expect preset 4
 expect flt.0 40

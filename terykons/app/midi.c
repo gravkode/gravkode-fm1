@@ -95,8 +95,11 @@ static void midi_in(void)                    /* audio interrupt: the packets tha
             const uint32_t to = midi_in_tracks(ch), rec = to >> track_sel & 1u;
             synth_audio_mute = 0u;
             for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
-                if (to >> t & 1u && !seq_arp_note(&seq, t, (uint8_t)d1, (uint8_t)d2))
-                    synth_track_note_on(&synth, t, (int32_t)d1, d2);
+                if (to >> t & 1u) {
+                    if (!seq.playing) track_unlock(t);
+                    if (!seq_arp_note(&seq, t, (uint8_t)d1, (uint8_t)d2))
+                        synth_track_note_on(&synth, t, (int32_t)d1, d2);
+                }
             midi_held_put(ch, d1, to | (rec ? MIDI_HELD_REC : 0u));
             if (rec)
                 rec_midi_put(d1, d2);
