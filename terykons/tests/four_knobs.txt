@@ -9,7 +9,7 @@ expect speed 1
 tap EDIT
 turn K4 -21
 expect param3 79
-soundpage 6
+soundpage 7
 expect param1 79
 soundpage 2
 turn K4 14

@@ -15,11 +15,14 @@ void synth_init(synth_t *s)
         v->shed = 0;
         v->strikes = 0;
         v->age = 0;
+        v->uni = 0;
+        v->uni_n = 1;
         envelope_init(&v->env);
         s->voice_track[i] = SYNTH_NO_TRACK;
     }
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {
         s->track[t].first = s->track[t].count = 0;
+        s->track[t].unison = 1;
         s->track[t].held_n = 0;
     }
     for (uint32_t d = 0; d < SYNTH_D_TRACKS; d++) {   /* a drum track: its one voice, always */
@@ -56,7 +59,7 @@ static void held_push(synth_track_t *k, int32_t note, uint32_t velocity)
     k->held_n++;
 }
 
-static void voice_start(synth_t *s, synth_voice_t *v, int32_t note, uint32_t velocity)
+static void voice_start(synth_t *s, synth_voice_t *v, int32_t note, uint32_t velocity, uint32_t uni, uint32_t uni_n)
 {
     if (v->note >= 0 && v->note != note && !v->shed && (v->gate || v->env.stage != ENV_IDLE))
         s->steals++;
@@ -66,15 +69,24 @@ static void voice_start(synth_t *s, synth_voice_t *v, int32_t note, uint32_t vel
     v->shed = 0;
     v->strikes++;
     v->age = ++s->clock;
+    v->uni = (uint8_t)uni;
+    v->uni_n = (uint8_t)uni_n;
     envelope_note_on(&v->env);
 }
 
+/* (0.72) the voices a track's note takes: its UNISON, as many as it has at most */
+static uint32_t track_unison(const synth_track_t *k)
+{
+    const uint32_t u = k->unison < k->count ? k->unison : k->count;
+    return u > 1u ? u : 1u;
+}
+
 /* POLY: the track's voice for a new note: the one already on it, else a free one (quiet), else the one let go
- * with the quietest tail, else the oldest held */
-static synth_voice_t *voice_for(synth_t *s, const synth_track_t *k, int32_t note)
+ * with the quietest tail, else the oldest held. (0.72) Its stack's first, u voices (each stack by its first) */
+static synth_voice_t *voice_for(synth_t *s, const synth_track_t *k, int32_t note, uint32_t u)
 {
     synth_voice_t *free_v = 0, *released = 0, *oldest = 0;
-    for (uint32_t i = k->first; i < (uint32_t)k->first + k->count; i++) {
+    for (uint32_t i = k->first; i + u <= (uint32_t)k->first + k->count; i += u) {
         synth_voice_t *v = &s->voice[i];
         if (v->note == note && (v->gate || v->env.stage != ENV_IDLE))
             return v;
@@ -106,7 +118,10 @@ void synth_track_note_on(synth_t *s, uint32_t track, int32_t note, uint32_t velo
         velocity = 127u;
     held_push(k, note, velocity);
     s->note = note;
-    voice_start(s, k->count > 1 ? voice_for(s, k, note) : &s->voice[k->first], note, velocity);
+    const uint32_t u = track_unison(k);
+    synth_voice_t *v = k->count / u > 1u ? voice_for(s, k, note, u) : &s->voice[k->first];
+    for (uint32_t i = 0; i < u; i++)         /* (0.72: its UNISON stack, the voices in a row) */
+        voice_start(s, v + i, note, velocity, i, u);
 }
 
 void synth_track_note_off(synth_t *s, uint32_t track, int32_t note)
@@ -117,7 +132,7 @@ void synth_track_note_off(synth_t *s, uint32_t track, int32_t note)
     if (!held_remove(k, note))
         return;
     s->note = k->held_n ? k->held[k->held_n - 1] : -1;
-    if (k->count > 1) {                      /* POLY: its voice lets go */
+    if (k->count / track_unison(k) > 1u) {   /* POLY: its voice lets go (0.72: its stack's) */
         for (uint32_t i = k->first; i < (uint32_t)k->first + k->count; i++) {
             synth_voice_t *v = &s->voice[i];
             if (v->gate && v->note == note) {
@@ -127,18 +142,18 @@ void synth_track_note_off(synth_t *s, uint32_t track, int32_t note)
         }
         return;
     }
-    if (!k->count)
-        return;
-    synth_voice_t *v = &s->voice[k->first];  /* MONO */
-    if (!v->gate || v->note != note)
-        return;                              /* held under the one sounding */
-    if (k->held_n) {                         /* back to the note held before, as it is (no new attack) */
-        v->note = k->held[k->held_n - 1];
-        v->velocity = (float)k->held_vel[k->held_n - 1] / 127.0f;
-        return;
+    for (uint32_t i = k->first; i < (uint32_t)k->first + k->count; i++) {   /* MONO (0.72: its stack) */
+        synth_voice_t *v = &s->voice[i];
+        if (!v->gate || v->note != note)
+            continue;                        /* held under the one sounding */
+        if (k->held_n) {                     /* back to the note held before, as it is (no new attack) */
+            v->note = k->held[k->held_n - 1];
+            v->velocity = (float)k->held_vel[k->held_n - 1] / 127.0f;
+            continue;
+        }
+        v->gate = 0;
+        envelope_note_off(&v->env);
     }
-    v->gate = 0;
-    envelope_note_off(&v->env);
 }
 
 void synth_note_on(synth_t *s, int32_t note, uint32_t velocity) { synth_track_note_on(s, 0, note, velocity); }

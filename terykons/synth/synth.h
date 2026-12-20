@@ -20,15 +20,19 @@ typedef struct {
     uint8_t shed;                        /* silenced to save the CPU (synth_shed): quiet until its next note */
     uint32_t strikes;                    /* notes begun on it: a change is a new attack (an engine that strikes) */
     uint32_t age;                        /* when its note began (the synth's clock): the oldest is taken first */
+    uint8_t uni, uni_n;                  /* (0.72) its place in its note's UNISON stack, of how many (1: alone) */
     envelope_t env;
 } synth_voice_t;
 
 /* A track: its voices (first..first + count - 1; none: it is silent), and the notes held on it. One voice: MONO
  * (the last note wins; letting go of it goes back to the note held before, without a new attack, and only the last
  * one lets the envelope release). More: POLY (each note a voice of the track's, a free one first, else the one let
- * go with the quietest envelope, else the oldest held). */
+ * go with the quietest envelope, else the oldest held). (0.72) UNISON: each note a stack of unison voices (at most
+ * count): count / unison notes at once, as many stacks of them in a row from first (the rest idle); one: MONO, the
+ * stack as its voice */
 typedef struct {
     uint8_t first, count;
+    uint8_t unison;                      /* (0.72) the voices a note takes (1: one; its sound's, set before its notes) */
     uint8_t held[SYNTH_HELD_MAX];        /* the notes held, oldest first */
     uint8_t held_vel[SYNTH_HELD_MAX];    /* and the velocity each came with */
     uint32_t held_n;

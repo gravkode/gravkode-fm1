@@ -211,6 +211,10 @@ int main(void) {
         s.chr[PRESET_CHR_SUB] = 70;
         s.chr[PRESET_CHR_WAVE] = 2;
         s.chr[PRESET_CHR_OCT] = 1;
+        s.chr[PRESET_CHR_UNISON] = 2;        /* (0.72) UNISON 3, DETUNE, SPREAD, LADDER */
+        s.chr[PRESET_CHR_DETUNE] = 40;
+        s.chr[PRESET_CHR_SPREAD] = 70;
+        s.chr[PRESET_CHR_MODEL] = 1;
         assert(preset_valid(&s) && preset_match(&b, &s) != 1);
         save(&b, 3, &s);
         p = s;
@@ -227,6 +231,10 @@ int main(void) {
         q = s; q.chr[PRESET_CHR_TYPE] = PRESET_CHR_TYPES; assert(!preset_valid(&q));
         q = s; q.chr[PRESET_CHR_WAVE] = PRESET_SUB_WAVES; assert(!preset_valid(&q));
         q = s; q.chr[PRESET_CHR_OCT] = PRESET_SUB_OCTS; assert(!preset_valid(&q));
+        q = s; q.chr[PRESET_CHR_UNISON] = PRESET_UNISONS; assert(!preset_valid(&q));   /* (0.72) */
+        q = s; q.chr[PRESET_CHR_MODEL] = PRESET_FLT_MODELS; assert(!preset_valid(&q));
+        q = s; q.chr[PRESET_CHR_UNISON] = PRESET_UNISONS - 1; q.chr[PRESET_CHR_DETUNE] = 100;
+        q.chr[PRESET_CHR_SPREAD] = 100; q.chr[PRESET_CHR_MODEL] = PRESET_FLT_MODELS - 1; assert(preset_valid(&q));
         q = s; q.chr[PRESET_CHR_N - 1] = 101; assert(!preset_valid(&q));
         q = s; q.chr_set = 0x3C; q.chr[PRESET_CHR_TYPE] = 200; assert(preset_valid(&q) && preset_chr(&q)[1] == 0);
         assert(preset_get(&b, GRAV_ENGINE_BASS_DRUM, 1, 0, &q) && q.drum && preset_valid(&q));

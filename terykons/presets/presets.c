@@ -96,7 +96,8 @@ int preset_valid(const preset_t *p)
     if (p->chr_set == PRESET_CHR) {          /* (0.71) its CHARACTER and SUB (any other byte there: none, a sound
                                               * saved before, its record's erased rest) */
         if (p->drum || p->chr[PRESET_CHR_TYPE] >= PRESET_CHR_TYPES || p->chr[PRESET_CHR_WAVE] >= PRESET_SUB_WAVES ||
-            p->chr[PRESET_CHR_OCT] >= PRESET_SUB_OCTS)
+            p->chr[PRESET_CHR_OCT] >= PRESET_SUB_OCTS || p->chr[PRESET_CHR_UNISON] >= PRESET_UNISONS ||
+            p->chr[PRESET_CHR_MODEL] >= PRESET_FLT_MODELS)   /* (0.72) */
             return 0;
         for (uint32_t i = 0; i < PRESET_CHR_N; i++)
             if (p->chr[i] > 100) return 0;

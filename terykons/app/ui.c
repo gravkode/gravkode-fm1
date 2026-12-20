@@ -139,10 +139,10 @@ static void text_cat(char *d, const char *s);
 static uint32_t sound_pages(void);
 static uint32_t pages_shown(void);
 static void sound_page_fit(uint32_t t);
-#define FLT_PAGES 4u                         /* a synth track's FILTER and FLT MOD; (0.71) CHARACTER, SUB */
-/* a synth track's page past its engine's by its place from the end (OUTPUT 1, SUB 2, CHARACTER 3, FLT MOD 4, FILTER
- * 5; another page: 0) */
-#define TAIL_BACK(p) ((p) == PAGE_OUTPUT ? 1u : (p) == PAGE_SUB ? 2u : (p) == PAGE_CHARACTER ? 3u : \
-                      (p) == PAGE_FLT_MOD ? 4u : (p) == PAGE_FILTER ? 5u : 0u)
+#define FLT_PAGES 5u                         /* a synth track's FILTER and FLT MOD; (0.71) CHARACTER, SUB; (0.72) UNISON */
+/* a synth track's page past its engine's by its place from the end (OUTPUT 1, UNISON 2, SUB 3, CHARACTER 4, FLT MOD
+ * 5, FILTER 6; another page: 0) */
+#define TAIL_BACK(p) ((p) == PAGE_OUTPUT ? 1u : (p) == PAGE_UNISON ? 2u : (p) == PAGE_SUB ? 3u : \
+                      (p) == PAGE_CHARACTER ? 4u : (p) == PAGE_FLT_MOD ? 5u : (p) == PAGE_FILTER ? 6u : 0u)
 static void draw_track_line(int32_t y);
 static void int_text(int32_t v, char *b);

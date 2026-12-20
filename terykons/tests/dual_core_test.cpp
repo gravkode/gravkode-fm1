@@ -53,6 +53,8 @@ extern "C" int plat_cpu2_wait(void) { worker.join(); return 0; }
 static float g_vel, g_width;             // (0.62) the filters' VEL, the synth tracks' WIDTH, for every render
 static float g_drive, g_sub, g_drift;    // (0.71) the synth tracks' CHARACTER and SUB, for every render
 static uint8_t g_type, g_wave, g_oct;
+static uint8_t g_unison = 1;             // (0.72) S1's UNISON, DETUNE, SPREAD, for every render
+static float g_detune, g_spread;
 static std::vector<int32_t> render(unsigned engine, unsigned voices, bool fx_on,
                                  bool dual, bool reject, bool offline, bool toggle, bool drums = false, bool extended = false,
                                  float send = 1.0f, bool filter = false, bool mix = false, float drive = 0.0f, float blend = 0.0f, unsigned sc = 0) {
@@ -61,6 +63,7 @@ static std::vector<int32_t> render(unsigned engine, unsigned voices, bool fx_on,
     grav_engine_t dsp;
     synth_init(&synth);
     synth_set_voices(&synth, voices);
+    synth.track[0].unison = g_unison;
     synth_envelopes(&synth, 0.005f, 0.02f, 0.7f, 0.025f, 44100.0f);
     grav_engine_init(&dsp);
     grav_dual_core = dual;
@@ -135,6 +138,8 @@ static std::vector<int32_t> render(unsigned engine, unsigned voices, bool fx_on,
                     sound[t].sub_wave = g_wave;
                     sound[t].sub_oct = uint8_t((g_oct + t) & 1u);
                     sound[t].drift = g_drift;
+                    sound[t].detune = g_detune;   // (0.72) UNISON's
+                    sound[t].spread = g_spread;
                 }
                 if (mix) {                   // (0.52) the mixer's filter on every track, LP and HP in turn, moved
                     sound[t].mix_flt = uint8_t(t & 1u ? GRAV_FLT_HP : GRAV_FLT_LP);
@@ -896,6 +901,29 @@ int main() {
             return 1;
         }
     }
+    // (0.72) UNISON on S1 (4 voices: two stacks of 2, one of 4), DETUNE and SPREAD: the same on one core or two, heard
+    for (unsigned u = 0; u < 3; ++u) {
+        const unsigned e = 2 + 5 * u;
+        const auto plain = render(e, 4, u == 1, false, false, false, false, true, false, 1.0f, u == 2);
+        g_unison = uint8_t(u == 0 ? 2 : 4);
+        g_detune = 0.08f + 0.2f * float(u);
+        g_spread = u == 1 ? 0.0f : 0.5f + 0.5f * float(u == 2);
+        const auto reference = render(e, 4, u == 1, false, false, false, false, true, false, 1.0f, u == 2);
+        for (unsigned mode = 0; mode < 4; ++mode) {
+            const auto actual = render(e, 4, u == 1, true, mode == 1, mode == 2, mode == 3, true, false, 1.0f, u == 2);
+            if (actual != reference) {
+                std::fprintf(stderr, "UNISON dual-core mismatch u=%u mode=%u\n", u, mode);
+                return 1;
+            }
+            ++comparisons;
+        }
+        g_unison = 1;
+        g_detune = g_spread = 0.0f;
+        if (reference == plain) {
+            std::fprintf(stderr, "UNISON changes nothing: u=%u\n", u);
+            return 1;
+        }
+    }
     for (bool fx : {false, true}) {
         const auto dry = render(2, 4, fx, false, false, false, false, true);
         for (float drive : {0.0f, 0.3f, 1.0f})
@@ -908,6 +936,6 @@ int main() {
             }
     }
     assert(dispatched > 0 && overlaps > 0);
-    std::printf("PASS: %u bit-exact comparisons (960 stock + 48 extended controls and drum clicks + 10 track sends + 64 filters + 48 mixer filters + 40 VEL and WIDTH + 16 CHARACTER and SUB + 18 master) across 24 engines, 1..4 voices and 4 + 4 drums, FX off/on; send 0 bypasses the effect; WIDTH apart, none alike; "
+    std::printf("PASS: %u bit-exact comparisons (960 stock + 48 extended controls and drum clicks + 10 track sends + 64 filters + 48 mixer filters + 40 VEL and WIDTH + 16 CHARACTER and SUB + 12 UNISON + 18 master) across 24 engines, 1..4 voices and 4 + 4 drums, FX off/on; send 0 bypasses the effect; WIDTH apart, none alike; "
                 "%u real worker jobs, %u overlap observations\n", comparisons, dispatched, overlaps.load());
 }

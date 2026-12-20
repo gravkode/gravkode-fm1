@@ -76,6 +76,10 @@ typedef struct {
     uint8_t sub_wave, sub_oct;           /* SUB's WAVE (GRAV_SUB_*), OCTAVE (0: one down, 1: two) */
     float sub;                           /* SUB's LEVEL, 0..1 */
     float drift;                         /* CHARACTER's DRIFT, 0..1: each voice's pitch, timbre and cutoff wandering */
+    /* (0.72) UNISON: a note's stack of voices (synth.h: the voices' places in it, synth_voice_t uni, uni_n), each
+     * apart by up to detune semitones (the stack's ends: -detune, +detune, the rest evenly between) and spread about
+     * the track's PAN (the ends at -spread, +spread, 0..1), each at 1 / sqrt(the stack's voices) */
+    float detune, spread;
 } grav_sound_t;
 enum { GRAV_FLT_OFF, GRAV_FLT_LP, GRAV_FLT_BP, GRAV_FLT_HP };
 enum { GRAV_DRIVE_WARM, GRAV_DRIVE_TUBE, GRAV_DRIVE_TAPE, GRAV_DRIVE_DIRTY };

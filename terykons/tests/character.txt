@@ -25,9 +25,9 @@ tap EDIT
 wait 30
 tap EDIT
 wait 30
-said PAGE CHARACTER, 5 OF 7
+said PAGE CHARACTER, 5 OF 8
 expect page 30
-expect tabs 7
+expect tabs 8
 expect tab 4
 # none: the sound as before
 key 7 down 100 0
@@ -95,7 +95,7 @@ wait 600
 # SUB: WAVE, OCTAVE (not past them); its K4 DRIVE
 tap EDIT
 wait 30
-said PAGE SUB, 6 OF 7
+said PAGE SUB, 6 OF 8
 expect page 31
 expect tab 5
 expect param0 100
@@ -122,8 +122,10 @@ key 7 up
 wait 600
 tap EDIT
 wait 30
-said PAGE OUTPUT, 7 OF 7
+said PAGE UNISON, 7 OF 8
 # no locks: a step held on SUB
+tap EDIT
+wait 30
 tap EDIT
 wait 30
 tap EDIT

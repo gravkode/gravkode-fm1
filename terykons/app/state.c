@@ -263,7 +263,8 @@ enum {
     PAGE_MASTER,                         /* master saturation after HALL and ECHO */
     PAGE_SC, PAGE_SC_TIME,              /* SEL 4 and 5: routing, then dynamics */
     PAGE_CHARACTER,                      /* (0.71) a synth track's sound after FLT MOD: DRIVE, TYPE, DRIFT */
-    PAGE_SUB,                            /* (0.71) and its sub-oscillator's LEVEL, WAVE, OCTAVE (before OUTPUT) */
+    PAGE_SUB,                            /* (0.71) and its sub-oscillator's LEVEL, WAVE, OCTAVE */
+    PAGE_UNISON,                         /* (0.72) and its UNISON, DETUNE, SPREAD (before OUTPUT) */
     PAGE_N
 };
 #define IS_FX_PAGE(p) (((p) >= PAGE_FX_HALL && (p) <= PAGE_FX_ECHO) || (p) == PAGE_MASTER)
@@ -274,7 +275,7 @@ enum {
                                                                                      * and solo on each */
 #define IS_SOUND_PAGE(p) ((p) == PAGE_OSC || (p) == PAGE_SHAPE || (p) == PAGE_SOUND || (p) == PAGE_OUTPUT || \
                           (p) == PAGE_FILTER || (p) == PAGE_FLT_MOD || (p) == PAGE_CLICK || \
-                          (p) == PAGE_CHARACTER || (p) == PAGE_SUB)
+                          (p) == PAGE_CHARACTER || (p) == PAGE_SUB || (p) == PAGE_UNISON)
 
 static uint8_t active_page = PAGE_HOME;
 static uint8_t fx_page = PAGE_FX_HALL;   /* the FX page shown last: FX goes back to it (0.32: HALL first) */
@@ -286,7 +287,7 @@ static const char *const PAGE_NAME[PAGE_N] = {"OSC", "MOD", "ENV", "GLO", "HALL"
                                               "HOME", "SHAPE", "DETAIL", "OUTPUT", "SCREEN", "MIXER", "ARP",
                                               "ARP 2", "TEMPO", "MIDI", "USB", "PAN", "FILTER",
                                               "FLT MOD", "FILTER", "DEMOS", "ENV 2", "CLICK", "BT", "MASTER",
-                                              "SIDECHAIN", "SC TIME", "CHARACTER", "SUB"};
+                                              "SIDECHAIN", "SC TIME", "CHARACTER", "SUB", "UNISON"};
 static const char *page_name(uint32_t page);
 static uint32_t engine_shown(void);          /* (sound.c) */
 static const char *drum_k3(uint32_t engine)   /* (0.61) a drum's CLICK page's K3, its third OSC byte: a snare's BODY,

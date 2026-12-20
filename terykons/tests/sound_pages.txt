@@ -4,7 +4,7 @@ tap EDIT
 wait 30
 wait 30
 expect page 0
-expect sound_pages 7
+expect sound_pages 8
 expect param0 65
 turn K1 5 4
 wait 180
@@ -40,6 +40,8 @@ tap EDIT
 wait 30
 tap EDIT
 wait 30
+tap EDIT
+wait 30
 expect page 11
 turn K1 2
 turn K2 -20 1
@@ -63,7 +65,7 @@ reboot
 wait 600
 tap HOME
 press EDIT
-turn SELECT 6
+turn SELECT 7
 release EDIT
 wait 30
 expect track 0
@@ -84,7 +86,7 @@ wait 200
 reboot
 wait 600
 turn SELECT 1
-soundpage 7
+soundpage 8
 wait 30
 expect param1 64
 expect param2 33
@@ -98,7 +100,7 @@ turn ALGO 18
 wait 1700
 expect wave 19
 expect fm_custom 0
-expect sound_pages 8
+expect sound_pages 9
 press EDIT
 turn SELECT 2
 release EDIT

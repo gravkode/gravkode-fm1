@@ -55,6 +55,8 @@ static struct {
     uint32_t ramp[SYNTH_VOICES_MAX];
     float gain[SYNTH_VOICES_MAX];        /* (0.27) and its fader */
     float pan_l[SYNTH_VOICES_MAX], pan_r[SYNTH_VOICES_MAX];   /* (0.43) and its pan's gains (1, 1 at the centre) */
+    float tpan_l[SYNTH_VOICES_MAX], tpan_r[SYNTH_VOICES_MAX];   /* (0.72) its track's (its own SPREAD aside) */
+    float uni[SYNTH_VOICES_MAX];         /* (0.72) its share of its UNISON stack: 1 / sqrt(its voices); alone 1 */
     uint8_t flt[SYNTH_VOICES_MAX];       /* (0.52) and its filter (GRAV_FLT_*), its cutoff, the envelope's and the
                                           * note's shares, its damping (grav_sound_t's) */
     float cut[SYNTH_VOICES_MAX], fenv[SYNTH_VOICES_MAX], fkey[SYNTH_VOICES_MAX], damp[SYNTH_VOICES_MAX];
@@ -569,7 +571,7 @@ static PLAT_RAM_CODE __attribute__((noinline)) void finish_voice(uint32_t v, uin
     for (uint32_t j = 0; j < count; ++j) {
         const float level = envelope_process(&voice->env);
         float sample = out[j] * ((work.own_envelope[v] ? 1.0f : level) *
-                                 (GRAV_VOICE_GAIN * voice->velocity)) * gain;   /* (x 1: exact) */
+                                 (GRAV_VOICE_GAIN * voice->velocity * work.uni[v])) * gain;   /* (x 1: exact) */
         if (fade) {
             const uint32_t i = base + j;
             sample *= i < fade ? (float)(fade - i) * (1.0f / (float)GRAV_SHED_FADE) : 0.0f;
@@ -803,8 +805,8 @@ static void effect_chunk(uint32_t c)
             if (work.widened && t < SYNTH_S_TRACKS) {
                 for (uint32_t j = 0; j < count; ++j)
                     ts[t][j] += row[j];
-                gl[t] = l;
-                gr[t] = r;
+                gl[t] = work.tpan_l[v];          /* (0.72: the track's, its voices spread or not) */
+                gr[t] = work.tpan_r[v];
             }
         }
         if (work.widened)
@@ -1110,18 +1112,40 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
         work.p[v].controls = snd->controls;
         work.send[v] = track < SYNTH_TRACKS ? snd->send : 1.0f;
         work.gain[v] = track < SYNTH_TRACKS ? snd->gain : 1.0f;
+        /* (0.72) UNISON: its place in its note's stack, -1 .. 1 (the ends), and its share */
+        const uint32_t uni_n = v < SYNTH_POLY_VOICES && track < SYNTH_S_TRACKS && voice->uni_n > 1u &&
+                               voice->uni < voice->uni_n ? voice->uni_n : 1u;
+        const float uni_at = uni_n > 1u ? 2.0f * (float)voice->uni / (float)(uni_n - 1u) - 1.0f : 0.0f;
+        work.uni[v] = uni_n == 2u ? 0.70710678f : uni_n == 3u ? 0.57735027f : uni_n == 4u ? 0.5f : 1.0f;
         {   /* (0.43) its pan: constant power, unity on both sides at the centre (the mix as before), +3 dB at an end */
-            const float p = track < SYNTH_TRACKS ? fm_clampf(snd->pan, -1.0f, 1.0f) : 0.0f;
-            if (p == 0.0f) {
-                work.pan_l[v] = work.pan_r[v] = 1.0f;
-            } else {
-                const float a = (p + 1.0f) * 0.78539816f;   /* (0 .. pi/2) */
-                work.pan_l[v] = 1.41421356f * fm_cosf(a);
-                work.pan_r[v] = 1.41421356f * fm_sinf(a);
+            const float tp = track < SYNTH_TRACKS ? fm_clampf(snd->pan, -1.0f, 1.0f) : 0.0f;
+            for (int k = 0; k < 2; k++) {    /* (0.72) the track's; then the voice's, its stack's SPREAD on it */
+                const float p = k && uni_n > 1u ? fm_clampf(tp + fm_clampf(snd->spread, 0.0f, 1.0f) * uni_at, -1.0f, 1.0f)
+                                                : tp;
+                float l = 1.0f, r = 1.0f;
+                if (p != 0.0f) {
+                    const float a = (p + 1.0f) * 0.78539816f;   /* (0 .. pi/2) */
+                    l = 1.41421356f * fm_cosf(a);
+                    r = 1.41421356f * fm_sinf(a);
+                }
+                if (k) {
+                    work.pan_l[v] = l;
+                    work.pan_r[v] = r;
+                } else {
+                    work.tpan_l[v] = l;
+                    work.tpan_r[v] = r;
+                    if (uni_n == 1u) {
+                        work.pan_l[v] = l;
+                        work.pan_r[v] = r;
+                        break;
+                    }
+                }
             }
         }
         if (snd->controls && track < SYNTH_S_TRACKS)
             work.p[v].note += ((int32_t)snd->controls->tune - 50) * 0.5f;
+        if (uni_n > 1u)                      /* (0.72) DETUNE: the stack's voices apart */
+            work.p[v].note += fm_clampf(snd->detune, 0.0f, 1.0f) * uni_at;
         if (v < SYNTH_POLY_VOICES) {         /* (0.71) CHARACTER and SUB: a synth track's */
             const int synth_track = track < SYNTH_S_TRACKS;
             drift_run(v, synth_track ? fm_clampf(snd->drift, 0.0f, 1.0f) : 0.0f, strike, n, &work.p[v].note,

@@ -65,7 +65,8 @@ static int chr_ok(const uint8_t *c)          /* a CHARACTER and SUB as a sound k
     for (uint32_t i = 0; i < PRESET_CHR_N; i++)
         if (c[i] > 100u) return 0;
     return c[PRESET_CHR_TYPE] < PRESET_CHR_TYPES && c[PRESET_CHR_WAVE] < PRESET_SUB_WAVES &&
-           c[PRESET_CHR_OCT] < PRESET_SUB_OCTS;
+           c[PRESET_CHR_OCT] < PRESET_SUB_OCTS && c[PRESET_CHR_UNISON] < PRESET_UNISONS &&
+           c[PRESET_CHR_MODEL] < PRESET_FLT_MODELS;   /* (0.72) */
 }
 static const uint8_t FLT_DEFAULT[PRESET_FLT_N] = PRESET_FLT_DEFAULT;   /* (open: no filter, as before) */
 static const char *const FLT_TYPE_NAME[PRESET_FLT_TYPES] = {"LP", "BP", "HP"};
@@ -150,6 +151,7 @@ static const char *const PARAM_NAME[PAGE_N][4] = {
     [PAGE_FLT_MOD] = {"ENV AMT", "KEY TRACK", "VEL"},
     [PAGE_CHARACTER] = {"DRIVE", "TYPE", "DRIFT"},   /* (0.71) */
     [PAGE_SUB] = {"LEVEL", "WAVE", "OCTAVE"},
+    [PAGE_UNISON] = {"UNISON", "DETUNE", "SPREAD"},   /* (0.72) */
     [PAGE_MIX_FLT] = {"FILTER", "RESONANCE", ""},
     [PAGE_DEMOS] = {"LOAD", "", ""},
     [PAGE_ENV_2] = {"SUSTAIN", "CURVE", "RANGE"},

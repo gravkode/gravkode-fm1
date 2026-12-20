@@ -19,6 +19,17 @@ static void pattern_locks(uint32_t t)
     snd_pat[t] = id >= 0 ? (uint8_t)step_sound_find(engine, id, SYNTH_IS_DRUM(t)) : 0u;
 }
 
+/* (0.72) a synth track's UNISON as the sound it plays has it now (a step's, or its own): the voices its next note
+ * takes */
+static void unison_sync(uint32_t t)
+{
+    if (SYNTH_IS_DRUM(t))
+        return;
+    const step_sound_t *o = snd_of(t);
+    synth.track[t].unison = (uint8_t)(1u + (o ? o->chr[PRESET_CHR_UNISON] : (uint32_t)trk_chr[t][PRESET_CHR_UNISON]) %
+                                           PRESET_UNISONS);
+}
+
 /* a sequencer event, in the audio interrupt: to its track's voices, and out over MIDI (USB, and Bluetooth since
  * 0.63: MIDI_OUT) on the track's channel (GLO's MIDI, 0.39; OFF: none) while there is room, keeping room for the
  * note-offs owed */
@@ -29,6 +40,7 @@ static void seq_apply(const seq_event_t *e)
     case SEQ_EV_ON: {
         const int ch = midi_out_ch(track);
         synth_audio_mute = 0u;
+        unison_sync(track);                  /* (0.72: the step's sound's, its locks just in) */
         synth_track_note_on(&synth, track, e->note, e->vel);
         if ((uint8_t)(ch < 0 ? 0xFF : ch) != seq_midi_ch[track]) {   /* (its channel changed: the notes still out off
                                               * where they went. 0.63: a track with MIDI OFF, -1 against the 0xFF
@@ -194,14 +206,18 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
     }
 
 
+    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++)   /* (0.72) the keys' and MIDI's notes: each track's UNISON */
+        unison_sync(t);
     while (synth_event_queue_pop(&synth_queue, &event)) {
         switch (event.type) {
         case SYNTH_EVENT_NOTE_ON:            /* (0.34: to the track's arp, if it is on) */
             synth_audio_mute = 0u;
             if (!seq.playing && event.track < SYNTH_TRACKS)   /* (0.62: a step's tail over: the key its own sound) */
                 track_unlock(event.track);
-            if (!seq_arp_note(&seq, event.track, (uint8_t)clamp(event.note, 0, 127), (uint8_t)event.velocity))
+            if (!seq_arp_note(&seq, event.track, (uint8_t)clamp(event.note, 0, 127), (uint8_t)event.velocity)) {
+                unison_sync(event.track % SYNTH_TRACKS);   /* (0.72: its own sound's, if a step's just let go) */
                 synth_track_note_on(&synth, event.track, event.note, event.velocity);
+            }
             break;
         case SYNTH_EVENT_NOTE_OFF:
             if (!seq_arp_note(&seq, event.track, (uint8_t)clamp(event.note, 0, 127), 0))
@@ -459,6 +475,7 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
         sound[t].drive = sound[t].sub = sound[t].drift = 0.0f;   /* (0.71) a synth track's CHARACTER and SUB (a step's
                                               * sound's its own; a drum track: none) */
         sound[t].drive_type = sound[t].sub_wave = sound[t].sub_oct = 0;
+        sound[t].detune = sound[t].spread = 0.0f;   /* (0.72) UNISON's */
         if (!drum) {
             uint8_t c[PRESET_CHR_USED];
             for (uint32_t i = 0; i < PRESET_CHR_USED; i++)
@@ -469,6 +486,10 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
             sound[t].sub = (float)c[PRESET_CHR_SUB] * 0.01f;
             sound[t].sub_wave = c[PRESET_CHR_WAVE];
             sound[t].sub_oct = c[PRESET_CHR_OCT];
+            const float dt = (float)c[PRESET_CHR_DETUNE] * 0.01f;   /* (0.72) DETUNE: up to 50 cents at each end of
+                                              * the stack, finer near 0 (25: 3 cents, 50: 12.5) */
+            sound[t].detune = 0.5f * dt * dt;
+            sound[t].spread = (float)c[PRESET_CHR_SPREAD] * 0.01f;
         }
     }
 

@@ -42,8 +42,8 @@ static uint32_t sound_page_kind(uint32_t p, uint32_t n)   /* sound page p of n: 
 {
     return p == 0 ? PAGE_OSC : p + 1u >= n ? PAGE_OUTPUT :
            SYNTH_IS_DRUM(track_sel) ? (p == 1u ? PAGE_SHAPE : PAGE_CLICK) :
-           p + 5u == n ? PAGE_FILTER : p + 4u == n ? PAGE_FLT_MOD : p + 3u == n ? PAGE_CHARACTER :
-           p + 2u == n ? PAGE_SUB : PAGE_SOUND;
+           p + 6u == n ? PAGE_FILTER : p + 5u == n ? PAGE_FLT_MOD : p + 4u == n ? PAGE_CHARACTER :
+           p + 3u == n ? PAGE_SUB : p + 2u == n ? PAGE_UNISON : PAGE_SOUND;
 }
 
 static void sound_activate(uint32_t page)
@@ -68,6 +68,12 @@ static void sound_page_fit(uint32_t t)
     sound_activate(q);
 }
 
+/* (0.71) a synth track's CHARACTER, SUB, (0.72) UNISON page: its K1's place in chr[] (PRESET_CHR_*) */
+static uint32_t chr_base(uint32_t page)
+{
+    return page == PAGE_CHARACTER ? PRESET_CHR_DRIVE : page == PAGE_SUB ? PRESET_CHR_SUB : PRESET_CHR_UNISON;
+}
+
 /* a page's knob: K1..K3 (index 0..2) on OSC, MOD, ENV, the FX pages and a drum's SHAPE (not GLO's, nor MIX's
  * QUALITY). A drum track's OSC is its DRUM page: TUNE, DECAY (MORPH), TONE (TIMBRE) */
 static volatile int32_t *param_of(uint32_t page, uint32_t index)
@@ -90,9 +96,8 @@ static volatile int32_t *param_of(uint32_t page, uint32_t index)
     if (page == PAGE_FILTER || page == PAGE_FLT_MOD)   /* a synth track's filter */
         return SYNTH_IS_DRUM(track_sel) ? &no_param :
                &trk_flt[track_sel][(page == PAGE_FILTER ? 0u : 3u) + index % 3u];
-    if (page == PAGE_CHARACTER || page == PAGE_SUB)   /* (0.71) its CHARACTER, SUB */
-        return SYNTH_IS_DRUM(track_sel) ? &no_param :
-               &trk_chr[track_sel][(page == PAGE_CHARACTER ? PRESET_CHR_DRIVE : PRESET_CHR_SUB) + index % 3u];
+    if (page == PAGE_CHARACTER || page == PAGE_SUB || page == PAGE_UNISON)   /* (0.71) its CHARACTER, SUB; 0.72 UNISON */
+        return SYNTH_IS_DRUM(track_sel) ? &no_param : &trk_chr[track_sel][chr_base(page) + index % 3u];
     if (page == PAGE_MASTER) return &master_color[index % 3u];
     static const uint8_t FX_SLOT[3][3] = {{FX_HALL, FX_HALL_TIME, FX_TONE}, {FX_N, FX_DIFFUSE, FX_MOD},
                                           {FX_ECHO, FX_ECHO_TIME, FX_FEEDBACK}};
@@ -112,6 +117,10 @@ static int fourth_target(uint32_t page, uint32_t *dest, uint32_t *slot)
     case PAGE_CHARACTER: case PAGE_SUB:      /* (0.71) the one's K4 the other's K1: SUB's LEVEL, DRIVE */
         if (SYNTH_IS_DRUM(track_sel)) return 0;
         *dest = page == PAGE_CHARACTER ? PAGE_SUB : PAGE_CHARACTER;
+        break;
+    case PAGE_UNISON:                        /* (0.72) the track's VOICES (GLO's), its stacks' voices */
+        if (SYNTH_IS_DRUM(track_sel)) return 0;
+        *dest = PAGE_GLO;
         break;
     case PAGE_FLT_MOD: case PAGE_MOD: case PAGE_ENV: case PAGE_ENV_2:
         if (SYNTH_IS_DRUM(track_sel)) return 0;
@@ -184,9 +193,8 @@ static int32_t param_value(uint32_t page, uint32_t index)
         return SYNTH_IS_DRUM(track_sel) ? -1 : o ? o->vel : trk_vel[track_sel];
     if (o && (page == PAGE_FILTER || page == PAGE_FLT_MOD))
         return o->flt[(page == PAGE_FILTER ? 0u : 3u) + index % 3u];
-    if (o && (page == PAGE_CHARACTER || page == PAGE_SUB))   /* (0.71) */
-        return SYNTH_IS_DRUM(track_sel) ? -1 :
-               o->chr[(page == PAGE_CHARACTER ? PRESET_CHR_DRIVE : PRESET_CHR_SUB) + index % 3u];
+    if (o && (page == PAGE_CHARACTER || page == PAGE_SUB || page == PAGE_UNISON))   /* (0.71; 0.72 UNISON) */
+        return SYNTH_IS_DRUM(track_sel) ? -1 : o->chr[chr_base(page) + index % 3u];
     if (o && page == PAGE_OSC)
         return SYNTH_IS_DRUM(track_sel) ? (index == 0u ? o->tune : o->osc[2u - index % 3u]) : o->osc[index % 3u];
     if (o && page == PAGE_SHAPE)
@@ -251,7 +259,7 @@ static void sound_tab_name(uint32_t i, char *title)
         text_cat(title, "OUTPUT");
     else if (SYNTH_IS_DRUM(track_sel))
         text_cat(title, i == 1u ? "SHAPE" : "CLICK");
-    else if (i + 5u >= n)                    /* (0.71: CHARACTER, SUB too) */
+    else if (i + 6u >= n)                    /* (0.71: CHARACTER, SUB too; 0.72 UNISON) */
         text_cat(title, PAGE_NAME[sound_page_kind(i, n)]);   /* (not page_name: it asks this for PAGE_SOUND) */
     else {
         const uint32_t cp = control_page(e, i - 1u);
@@ -482,6 +490,12 @@ static void param_text(uint32_t page, uint32_t index, int32_t value, char *t)
     if (page == PAGE_CHARACTER && index == 1u) {   /* (0.71) its TYPE */
         t[0] = 0;
         text_cat(t, CHR_TYPE_NAME[clamp(value, 0, (int32_t)PRESET_CHR_TYPES - 1)]);
+        return;
+    }
+    if (page == PAGE_UNISON && index == 0u) {   /* (0.72) UNISON: OFF, or the voices a note takes */
+        t[0] = 0;
+        if (value <= 0) text_cat(t, "OFF");
+        else int_text(clamp(value, 0, (int32_t)PRESET_UNISONS - 1) + 1, t);
         return;
     }
     if (page == PAGE_SUB && index) {         /* (0.71) its WAVE, OCTAVE */

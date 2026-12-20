@@ -95,6 +95,8 @@ static void page_knob_turn(uint32_t page, uint32_t index, int32_t e)
                                                                                                     * TYPE */
            : page == PAGE_SUB && index == 1u ? clamp(previous + e, 0, (int32_t)PRESET_SUB_WAVES - 1)   /* WAVE */
            : page == PAGE_SUB && index == 2u ? clamp(previous + e, 0, (int32_t)PRESET_SUB_OCTS - 1)   /* OCTAVE */
+           : page == PAGE_UNISON && index == 0u ? clamp(previous + e, 0, (int32_t)PRESET_UNISONS - 1)   /* (0.72)
+                                                                                                    * UNISON */
            : page == PAGE_FLT_MOD && index == 2u ? clamp(previous / 2 * 2 + 2 * e, 0, (int32_t)PRESET_VEL_MAX)
                                                                                      /* (0.62) VEL, 2 a detent: a
                                                                                       * sound keeps it halved */
@@ -103,13 +105,25 @@ static void page_knob_turn(uint32_t page, uint32_t index, int32_t e)
         set_dirty = 1;
         if (page == PAGE_OSC || page == PAGE_SHAPE || page == PAGE_MOD ||
             IS_ENV_PAGE(page) || page == PAGE_FILTER || page == PAGE_FLT_MOD || page == PAGE_CHARACTER ||
-            page == PAGE_SUB)                /* (0.37: the LFO and the envelope the sound's too; 0.52: the filter;
-                                              * 0.71 CHARACTER, SUB) */
+            page == PAGE_SUB || page == PAGE_UNISON)   /* (0.37: the LFO and the envelope the sound's too; 0.52: the
+                                              * filter; 0.71 CHARACTER, SUB; 0.72 UNISON) */
             ui.preset_edited |= (uint8_t)(1u << track_sel);
         if (page == PAGE_OSC && index == 2 && grav_controls_fm(*track_engine(track_sel)))
             controls_auto(track_sel);
+        if (page == PAGE_UNISON && index == 0u && !previous && !trk_chr[track_sel][PRESET_CHR_DETUNE])
+            trk_chr[track_sel][PRESET_CHR_DETUNE] = UNISON_DETUNE;   /* (0.72) on, with none: some (the voices
+                                              * alike, a fixed comb: half as loud as one at worst) */
     }
     param_text(page, index, *value, t);
+    if (page == PAGE_UNISON && index == 0u && *value + 1 > (int32_t)set.trk_voices[track_sel]) {
+        char w[24];                          /* (0.72) more than the track's VOICES: as many as it has */
+        w[0] = 0;
+        text_cat(w, t);
+        text_cat(w, ", VOICES ");
+        text_cat(w, voices_text(set.trk_voices[track_sel]));
+        app_say("UNISON", w);
+        return;
+    }
     app_say(page == PAGE_FX_HALL && active_page != page ? "HALL" :
             page == PAGE_SUB && active_page != page && !index ? "SUB" : param_name(page, index), t);
 }
@@ -265,6 +279,7 @@ static void fourth_turn(int32_t e)
         else if (page == PAGE_PAN) pan_turn(slot, e);
         else if (page == PAGE_MIXER) mixer_turn(slot, e);
         else if (IS_ARP_PAGE(page)) arp_turn(page, slot, e);
+        else if (page == PAGE_GLO) voices_turn(e);   /* (0.72: UNISON's K4) */
         else if (!SYNTH_IS_DRUM(track_sel) || IS_FX_PAGE(page)) page_knob_turn(page, slot, e);
     }
 }

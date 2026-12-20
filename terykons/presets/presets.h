@@ -18,13 +18,19 @@ enum { PRESET_CAT_SYNTH, PRESET_CAT_BASS, PRESET_CAT_LEAD, PRESET_CAT_PAD, PRESE
 
 /* (0.71) a synth sound's CHARACTER and SUB pages (chr[]): DRIVE (0..100, 0: none), TYPE (PRESET_CHR_TYPES: WARM,
  * TUBE, TAPE, DIRTY), DRIFT (0..100); SUB's LEVEL (0..100, 0: none), WAVE (SINE, TRIANGLE, SQUARE), OCTAVE (0: one
- * down, 1: two). The rest reserved: 0 (each 0..100). All 0: the sound as it was, sample for sample */
+ * down, 1: two). (0.72) UNISON's: UNISON (0 OFF, 1..3: 2..4 voices a note), DETUNE, SPREAD (0..100); its filter's
+ * model (PRESET_FLT_MODELS: 0 the SVF, as before; LADDER, ACID, DIRTY: LP each, flt[]'s TYPE 0 with them, so that
+ * the settings of a Terykons before read its filter as an LP). The rest reserved: 0 (each 0..100). All 0: the sound as it was,
+ * sample for sample */
 enum { PRESET_CHR_DRIVE, PRESET_CHR_TYPE, PRESET_CHR_DRIFT, PRESET_CHR_SUB, PRESET_CHR_WAVE, PRESET_CHR_OCT,
-       PRESET_CHR_USED };
+       PRESET_CHR_UNISON, PRESET_CHR_DETUNE, PRESET_CHR_SPREAD, PRESET_CHR_MODEL, PRESET_CHR_USED };
 #define PRESET_CHR_N 15u
 #define PRESET_CHR_TYPES 4u
 #define PRESET_SUB_WAVES 3u
 #define PRESET_SUB_OCTS 2u
+#define PRESET_UNISONS 4u
+#define UNISON_DETUNE 40u                /* (0.72) DETUNE as UNISON comes on with none: 8 cents at the ends */
+#define PRESET_FLT_MODELS 4u
 
 /* A sound, independent of track/voice allocation, FX and patterns; since 0.37 with its LFO and envelope (a synth
  * track's MOD and ENV pages: mod_set PRESET_MOD; a sound saved before has none, and leaves the track's as they are). Drum and synth versions of an
@@ -73,6 +79,9 @@ enum { PRESET_ENV_ATTACK, PRESET_ENV_DECAY, PRESET_ENV_RELEASE, PRESET_ENV_SUSTA
 #define PRESET_FLT_DEFAULT {100, 0, 0, 50, 0}
 enum { PRESET_FLT_CUTOFF, PRESET_FLT_RES, PRESET_FLT_TYPE, PRESET_FLT_ENV, PRESET_FLT_KEY, PRESET_FLT_N };
 #define PRESET_FLT_TYPES 3u
+/* (0.72) FILTER's TYPE knob: LP, BP, HP (the SVF's), then the models' (LADDER, ACID, DIRTY: LP each); kept as the TYPE
+ * (flt[]) and the model (chr[]) apart, a step's lock as the knob's */
+#define FLT_KNOB_TYPES (PRESET_FLT_TYPES + PRESET_FLT_MODELS - 1u)
 
 #define PRESET_LOG_RECORDS 120u
 #define PRESET_PENDING 8u

@@ -1,0 +1,218 @@
+# (0.72) A synth track's UNISON page, after SUB, before OUTPUT: UNISON (OFF, 2, 3, 4: the voices a note takes, from the
+# track's own VOICES, GLO's: as many notes at once as stacks fit in them; one: MONO, the stack its voice), DETUNE (the
+# stack's voices apart, its ends up to 50 cents either way), SPREAD (and about the track's PAN, its ends at the sides
+# at 100). Each voice at 1 / sqrt(the stack's voices): about as loud as one. K4: the track's VOICES (GLO's). No locks.
+# Kept in a sound (a preset) and in the settings; one saved before 0.72: none. A drum track has none. Read through USB
+# audio MULTI (usb_diff: the mix's largest left less right).
+#   tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/unison.txt terykons/build/host
+wait 600
+listen
+expect chr.6 0
+expect chr.7 0
+expect chr.8 0
+expect voices 1
+# MULTI (GLO three times: USB, K1); S1's SEND 0: its dry sound alone on the mix
+tap GLO
+wait 30
+tap GLO
+wait 30
+tap GLO
+wait 30
+expect page 18
+turn K1 1
+wait 30
+expect usb_audio 1
+tap SEL
+wait 30
+turn K2 -100
+wait 30
+expect send 0
+tap HOME
+wait 30
+# S1 (WAVESHAPE): OSC, SHAPE, FILTER, FLT MOD, CHARACTER, SUB, UNISON, OUTPUT
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+said PAGE UNISON, 7 OF 8
+expect page 32
+expect tabs 8
+expect tab 6
+# OFF: a note, a voice
+key 7 down 100 0
+wait 400
+expect voices_held 1
+expect peak >120
+key 7 up
+wait 1200
+# UNISON 2 on a MONO track: as many as it has (one), grey; DETUNE some (40), as it had none
+turn K1 1
+wait 30
+said UNISON 2, VOICES MONO
+expect chr.6 1
+expect chr.7 40
+shot unison-grey.png
+key 7 down 100 0
+wait 200
+expect voices_held 1
+key 7 up
+wait 1200
+# K4: its VOICES. None free: S2..S4 give theirs (K4 on their UNISON pages), S1 takes two
+turn K4 1
+wait 30
+said S1 VOICES NO VOICE FREE
+expect voices 1
+turn SELECT 1
+wait 1600
+expect track 1
+expect page 32
+turn K4 -1
+wait 30
+said S2 VOICES OFF
+turn SELECT 1
+wait 1600
+turn K4 -1
+wait 30
+said S3 VOICES OFF
+turn SELECT 1
+wait 1600
+turn K4 -1
+wait 30
+said S4 VOICES OFF
+turn SELECT -3
+wait 1600
+expect track 0
+expect page 32
+turn K4 1
+wait 30
+said S1 VOICES 2
+expect voices 2
+# a note: both voices (MONO: one note at a time; another key takes the stack, letting it go back to the one held)
+key 7 down 100 0
+wait 300
+expect voices_held 2
+expect vgate0 1
+expect vgate1 1
+expect peak >60
+expect peak <300
+key 9 down 100 0
+wait 200
+expect voices_held 2
+key 9 up
+wait 200
+expect voices_held 2
+key 7 up
+wait 1600
+expect voices_held 0
+# VOICES 4: two stacks, two notes at once (a third takes the oldest)
+turn K4 2
+wait 30
+said S1 VOICES 4
+key 7 down 100 0
+wait 100
+key 9 down 100 0
+wait 200
+expect voices_held 4
+key 11 down 100 0
+wait 200
+expect voices_held 4
+key 7 up
+key 9 up
+key 11 up
+wait 1600
+expect voices_held 0
+# UNISON 4: one stack of four (not past it)
+turn K1 5
+wait 30
+said UNISON 4
+expect chr.6 3
+key 7 down 100 0
+wait 100
+key 9 down 100 0
+wait 200
+expect voices_held 4
+key 9 up
+key 7 up
+wait 1600
+# SPREAD: the stack about the centre, its ends to the sides (0: both sides alike); DETUNE apart
+turn K1 -2
+wait 30
+said UNISON 2
+turn K4 -2
+wait 30
+said S1 VOICES 2
+turn K2 20
+wait 30
+said DETUNE 60
+expect chr.7 60
+key 7 down 100 0
+wait 400
+expect usb_mix >100
+expect usb_diff 0
+turn K3 100
+wait 30
+said SPREAD 100
+expect chr.8 100
+wait 400
+expect usb_diff >300
+shot unison-page.png
+key 7 up
+wait 1600
+# a sound keeps them: saved in slot 1, another sound, back on it
+press SAVE
+wait 400
+key 0 down 100 0
+wait 30
+key 0 up
+release SAVE
+wait 300
+expect preset 4
+expect preset_dirty 0
+turn K3 -40
+wait 30
+expect chr.8 60
+expect preset_edited 1
+turn PRESET -4
+wait 30
+expect chr.6 0
+expect chr.7 0
+expect chr.8 0
+turn PRESET 4
+wait 30
+expect preset 4
+expect chr.6 1
+expect chr.7 60
+expect chr.8 100
+wait 3200
+# the settings keep them (SAVE); saved before 0.71: none
+tap SAVE
+wait 300
+reboot
+wait 600
+expect chr.6 1
+expect chr.7 60
+expect chr.8 100
+expect voices 2
+save070
+reboot
+wait 600
+expect chr.6 0
+expect chr.7 0
+expect chr.8 0
+# a drum track: none (DRUM, SHAPE, CLICK, OUTPUT)
+turn SELECT 4
+wait 1600
+tap EDIT
+wait 30
+expect tabs 4

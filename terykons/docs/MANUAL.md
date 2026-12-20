@@ -116,7 +116,7 @@ screen's colours are washed out, without reds, or the screen stays blank. The fi
 At power-on, the logo: five terricons in ink, the name, the version and DEVELOPED BY GRAVCODE under them, for about
 four seconds while the FM-1 starts (a key, a button or a knob turned ends it at once; the FM-1 plays meanwhile).
 
-![The OSC page at rest: the engine (WAVESHAPE) and the tempo (120 BPM) at the top, the battery at the right; the tabs OSC, SHAPE, FILTER, FLT MOD and an arrow to the rest, OSC filled, 1/7 at the right; S1 and WAVESHAPE under them, its icon, alive, at the right; FOLD 65, ASYMMETRY 50, CURVE 75 as knobs; the page's state, OCT +0, PRESET INIT, VOL 50%, CPU 0%](img/screen-osc.png "The OSC page")
+![The OSC page at rest: the engine (WAVESHAPE) and the tempo (120 BPM) at the top, the battery at the right; the tabs OSC, SHAPE, FILTER, FLT MOD and an arrow to the rest, OSC filled, 1/9 at the right; S1 and WAVESHAPE under them, its icon, alive, at the right; FOLD 65, ASYMMETRY 50, CURVE 75 as knobs; the page's state, OCT +0, PRESET INIT, VOL 50%, CPU 0%](img/screen-osc.png "The OSC page")
 
 From the top:
 
@@ -126,7 +126,7 @@ From the top:
   on, on every page; the battery: three bars, green when full, yellow, then red; a lightning bolt while the FM-1 runs
   on USB power. Terykons starts on HOME, the terricons (section 5).
 - **The tabs:** the pages of the open page's button, side by side, the one you are on filled in the theme's colour:
-  EDIT's are the selected track's sound pages (OSC, the engine's own, a synth track's FILTER, FLT MOD, CHARACTER and SUB, OUTPUT),
+  EDIT's are the selected track's sound pages (OSC, the engine's own, a synth track's FILTER, FLT MOD, CHARACTER, SUB and UNISON, OUTPUT),
   GLO's GLO, MIDI, USB, BT, SCREEN, DEMOS and DEBUG, FX's HALL, TAPE, ECHO and MASTER, ARP's ARP and ARP 2, SEL's MIXER, PAN,
   FILTER, SIDECHAIN and SC TIME, HOME's HOME and TEMPO (HOME's terricons have none: the whole screen is theirs), ENV's ENV and ENV 2;
   LFO's one. When the names do not fit in equal widths, each tab is as wide as its name. A 6-OP FM
@@ -171,7 +171,7 @@ From the top:
 | GLO | The GLO page: VOICES, VELOCITY, METRONOME; again MIDI (the tracks' channels, IN, CLOCK); again USB (the computer's inputs, the mix and each track on its own); again BT (Bluetooth MIDI, on or off); again SCREEN (THEME, the screen's colours; SKY; SHOW, the show, section 5); again DEMOS (the demos back into the empty patterns); again DEBUG (section 11). From another page it opens the one shown last. Hold GLO and turn SELECT to jump to any of them |
 | FX | The effect's pages, again for the next: HALL, TAPE, ECHO, MASTER (section 7); held with SELECT, a jump. Half lit while the effect runs |
 | ARP | The selected synth track's arpeggiator: ARP (MODE, RATE, OCTAVES), again ARP 2 (GATE, HOLD) (section 4); held with SELECT, a jump. Half lit while it is on |
-| EDIT | The sound: the selected track's sound pages, OSC → extra sound pages → FILTER → FLT MOD → CHARACTER → SUB → OUTPUT and round, opening on the one last shown; a drum track's DRUM → SHAPE → CLICK → OUTPUT. Hold EDIT and turn SELECT to jump through them (a 6-OP FM bank has 8 or 17). Held with a white key: that step's locks cleared (section 5). In step mode the white keys stay the steps on these pages: a step held and a knob turned locks it. Held alone for 0.4 s: its hint (below); let go then, nothing |
+| EDIT | The sound: the selected track's sound pages, OSC → extra sound pages → FILTER → FLT MOD → CHARACTER → SUB → UNISON → OUTPUT and round, opening on the one last shown; a drum track's DRUM → SHAPE → CLICK → OUTPUT. Hold EDIT and turn SELECT to jump through them (a 6-OP FM bank has 9 or 18). Held with a white key: that step's locks cleared (section 5). In step mode the white keys stay the steps on these pages: a step held and a knob turned locks it. Held alone for 0.4 s: its hint (below); let go then, nothing |
 | SEL | The MIXER (section 4), from every page; SEL again: PAN (each track's place from left to right); again: FILTER (each track's filter, LP or HP), then SIDECHAIN and SC TIME, then back to the page it was opened on (step mode as it was; from a sound page, the selected track's own, even if another track was chosen meanwhile). The keys mute and solo there in step mode too; a step held as SEL goes down: the mixer's knobs lock on it (section 5) |
 | SEQ | Step mode: every track on the screen, the white keys their steps (section 5). Lit while on. SEQ again: the selected track alone, a synth track's notes as a piano roll, a drum track's 64 steps; a third time: back to the page it was pressed on. Step mode stays on other pages: SEQ blinks there, and SEQ goes back to the grid. Held and a white key: the LENGTH, on every page; held and K3 where LENGTH is: the track's SPEED; held and a knob turned on a page that locks: an ALL lock, on every step; held and PRESET: the track's sound for the whole pattern; held and EDIT: its ALL locks cleared (section 5); held 0.4 s, its hint (below) |
 | PLAY | The sequencer: start, stop. Green on each beat while it plays; red while recording |
@@ -264,10 +264,10 @@ value the same way, and a screen reader hears it.
 
 ### Advanced sound pages
 
-EDIT steps through the engine's extra controls, then a synth track's FILTER, FLT MOD, CHARACTER and SUB (below), then
-OUTPUT, and round to OSC. Hold EDIT and turn SELECT to jump through them either way. The tabs name them all: OSC, SHAPE,
-DETAIL, MIX, FILTER, FLT MOD, CHARACTER, SUB and OUTPUT on an engine with the most, in a window when they do not fit, with
-the page's place out of all of them (out of 8 or 17 on a six-op bank).
+EDIT steps through the engine's extra controls, then a synth track's FILTER, FLT MOD, CHARACTER, SUB and UNISON (below),
+then OUTPUT, and round to OSC. Hold EDIT and turn SELECT to jump through them either way. The tabs name them all: OSC,
+SHAPE, DETAIL, MIX, FILTER, FLT MOD, CHARACTER, SUB, UNISON and OUTPUT on an engine with the most, in a window when they
+do not fit, with the page's place out of all of them (out of 9 or 18 on a six-op bank).
 
 **AUTO.** Every extra control starts at **AUTO**: it follows the engine's main knobs (Plaits' macros), so the engine
 sounds as it does on Plaits. A turn gives the control a value of its own, which replaces its part of the macro (a 0 to
@@ -312,7 +312,7 @@ drum model (KICK, SNARE, HI-HAT), FM 2-OP's sub-oscillator, another waveform. It
 OFF: on, the drum sounds on while its key is held) instead, after its DRUM, SHAPE and CLICK pages; they start at 100,
 100 and OFF.
 
-**6-OP FM 1, 2 and 3.** QUICK shows OSC, ROUTING, OP OSC, FILTER, FLT MOD, CHARACTER, SUB and OUTPUT.
+**6-OP FM 1, 2 and 3.** QUICK shows OSC, ROUTING, OP OSC, FILTER, FLT MOD, CHARACTER, SUB, UNISON and OUTPUT.
 On OP OSC turn K4 to choose an operator without editing the sound. Each track remembers its operator and view until restart.
 Hold EDIT and turn K4 right for DEEP or left for QUICK. DEEP adds nine pages between OP OSC and FILTER.
 On other tracks EDIT + K4 with no step held changes nothing and reminds you: SLIDE, HOLD A STEP FIRST.
@@ -337,6 +337,7 @@ Changing PATCH on OSC resets the operator edits. DX envelopes use rates and leve
 | FLT MOD | ENV AMT | KEY TRACK | VEL | CUTOFF |
 | CHARACTER | DRIVE | TYPE | DRIFT | SUB |
 | SUB | LEVEL | WAVE | OCTAVE | DRIVE |
+| UNISON | UNISON | DETUNE | SPREAD | VOICES |
 | OUTPUT | TUNE | LEVEL | AUX MIX | CUTOFF |
 
 **K4 shortcuts** include LEVEL on drum DRUM, SHAPE and CLICK, CLICK on drum OUTPUT,
@@ -351,7 +352,7 @@ SAVE and a preset keep all of it: the extra controls, the operator edits and OUT
 
 ### FILTER, FLT MOD (EDIT)
 
-![CHORDS' FILTER page: CUTOFF 880 Hz, RESONANCE 60, TYPE LP; its tabs SHAPE, DETAIL, FILTER, FLT MOD, 4/8](img/screen-filter.png "FILTER")
+![CHORDS' FILTER page: CUTOFF 880 Hz, RESONANCE 60, TYPE LP; its tabs SHAPE, DETAIL, FILTER, FLT MOD, 4/9](img/screen-filter.png "FILTER")
 
 Each synth track (S1 to S4) has a filter of its own after its engine: each voice goes through it, before the track's
 envelope (ENV) shapes its level. It is a state-variable filter, 12 dB an octave, as in Mutable Instruments' modules
@@ -390,11 +391,11 @@ OUTPUT:
 
 ### CHARACTER, SUB (EDIT)
 
-![CHORDS' CHARACTER page: DRIVE 40, TYPE TUBE, DRIFT 30, SUB 0 on K4; its tabs FLT MOD, CHARACTER, SUB, 6/8](img/screen-character.png "CHARACTER")
+![CHORDS' CHARACTER page: DRIVE 40, TYPE TUBE, DRIFT 30, SUB 0 on K4; its tabs FLT MOD, CHARACTER, SUB, 6/9](img/screen-character.png "CHARACTER")
 
 Each synth track (S1 to S4) can colour its sound before its filter: each voice gets a sub-oscillator under its note
 and then a drive, and its pitch can wander slightly, as an analogue synth's does. The order is the engine, then SUB, then
-DRIVE, then the FILTER, then the envelope (ENV). EDIT reaches the two pages after FLT MOD and before OUTPUT:
+DRIVE, then the FILTER, then the envelope (ENV). EDIT reaches the two pages after FLT MOD (UNISON, below, comes next):
 
 | Page | Knob | Parameter | Range |
 | --- | --- | --- | --- |
@@ -423,6 +424,38 @@ K4 on CHARACTER turns SUB's LEVEL, and K4 on SUB turns DRIVE.
 - **Part of the track's sound:** SAVE keeps each track's, a user preset holds it, a factory preset brings none. A sound
   saved by a Terykons before 0.71 loads with none, and settings from before 0.71 have none on each track. A sound
   saved with them is one a Terykons before 0.71 does not load; one saved with all of them at 0 it still does.
+- **A drum track has none.**
+
+### UNISON (EDIT)
+
+![UNISON: 2 voices a note, DETUNE 40, SPREAD 70, the track's VOICES 2 on K4](img/screen-unison.png "UNISON")
+
+A synth track can play each note on a stack of its voices at once, each a little apart in pitch and in place, for the
+thick, wide sound of a classic unison. EDIT reaches the page after SUB and before OUTPUT:
+
+| Page | Knob | Parameter | Range |
+| --- | --- | --- | --- |
+| UNISON | K1 | UNISON | OFF, 2, 3 or 4: the voices each note takes |
+| UNISON | K2 | DETUNE | 0 to 100 %: the stack's voices apart in pitch, its outer two up to 50 cents either way, finer near 0 (25: 3 cents, 50: 12, 75: 28) |
+| UNISON | K3 | SPREAD | 0 (every voice at the track's PAN) to 100 % (its outer two at the far left and right) |
+| UNISON | K4 | VOICES | the track's VOICES, as on GLO |
+
+- **The voices are the track's own.** A stack takes them from the track's VOICES (GLO, or K4 here), so as many notes
+  play at once as stacks fit in them: VOICES 4 with UNISON 2 plays two notes of two voices each; VOICES 4 with UNISON
+  4, one note of four, as MONO does (the last note held wins). With fewer VOICES than UNISON, a stack has as many as
+  the track, and UNISON shows grey. The FM-1 has four synth voices in all, every track MONO at first: for a stack, set
+  another track's VOICES lower or OFF (K4 says NO VOICE FREE when none is free). A stack costs the CPU what as many
+  voices playing a chord cost, no more.
+- **As loud as one voice.** Each voice of a stack plays at 1/√ of their number, so a held note is as loud as it was
+  alone (within a dB), only thicker and, with SPREAD, wider. Its first moment varies a little from note to note, as
+  the voices meet each other in a different phase each time.
+- **DETUNE starts at 40 %** when UNISON comes on from OFF with DETUNE at 0: voices at one pitch exactly do not beat
+  but hollow the sound out, and can take half of it away.
+- **SPREAD** places the stack about the track's PAN: a track panned to one side keeps its stack there. WIDTH still
+  widens the track as a whole, and DRIFT has each voice of a stack wander its own way.
+- **No locks** on this page; a step's own sound (section 5) plays with its own UNISON.
+- **Part of the track's sound:** SAVE keeps each track's, a user preset holds it. A sound or settings from before 0.72
+  have UNISON OFF. UNISON OFF leaves the sound as it was, sample for sample.
 - **A drum track has none.**
 
 ### DRUM, SHAPE, CLICK (EDIT, on a drum track)
