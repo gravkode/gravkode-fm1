@@ -2,7 +2,7 @@
 # GLO's seven, FX's four, ARP's two, SEL's MIXER and PAN, HOME's HOME and TEMPO); its button lit steady (its blink's
 # speed told the page until 0.49); GLO, FX, ARP tapped on their own pages the next (when let go), held with SELECT a
 # jump among them, as EDIT's; LOCK mode: EDIT blinking on every page (lit, and the page's blink over it, until 0.49);
-# FX's and ARP's on: half lit. A 6-op FM's 59 pages (0.52: with FILTER and FLT MOD): a window of tabs round the open one, its place of how many.
+# FX's and ARP's on: half lit. A 6-op FM's QUICK and DEEP views: a window of tabs round the open one, its place of how many.
 #   tools/build.py terykons --host, then
 #   terykons/build/host/terykons_host terykons/tests/nav.txt terykons/build/host
 wait 600
@@ -125,18 +125,45 @@ tap HOME
 wait 30
 expect step_mode 0
 expect led.SEQ 0
-# a 6-op FM: 59 pages, a window of tabs, the place of how many
+# A quick FM view and the full DX controls on demand.
 turn ALGO 18
 wait 1700
-expect sound_pages 59
+expect sound_pages 6
 tap EDIT
 wait 30
 press EDIT
-turn SELECT 20
+turn SELECT 2
 release EDIT
 wait 30
-expect sound_page 20
-expect tab 20
-expect tabs 59
+turn K4 1
+wait 80
+expect param3 2
+expect fm_custom 0
+expect tab 2
+expect tabs 6
 shot nav-fm.png
-said PAGE OP 2 LEVELS, 21 OF 59
+said PAGE OP 2 OSC, 3 OF 6
+press EDIT
+turn K4 1
+release EDIT
+wait 80
+expect sound_pages 15
+expect sound_page 2
+press EDIT
+turn SELECT 7
+release EDIT
+wait 80
+said PAGE OP 2 LEVELS, 10 OF 15
+turn K4 -100
+turn K4 53
+wait 500
+expect param3 53
+expect fm_custom 1
+shot nav-deep.png
+press EDIT
+turn K4 -1
+release EDIT
+wait 80
+expect sound_pages 6
+expect sound_page 0
+expect pattern 0

@@ -26,7 +26,12 @@ static uint32_t hint_rows(const char **title, const char **go, const char *key[3
         *go = "";
         key[n] = "KEY", what[n++] = "CLEAR ITS LOCKS";
         key[n] = "SELECT", what[n++] = "THE SOUND'S PAGES";
-        key[n] = "LOCKS", what[n++] = ui.step_mode ? "HOLD A STEP, TURN" : "SEQ, HOLD A STEP";
+        if (ui.lock_held || ui.step_held >= 0)
+            key[n] = "K4", what[n++] = "SLIDE";
+        else if (grav_controls_fm(*track_engine(track_sel)))
+            key[n] = "K4", what[n++] = "QUICK / DEEP";
+        else
+            key[n] = "LOCKS", what[n++] = ui.step_mode ? "HOLD A STEP, TURN" : "SEQ, HOLD A STEP";
     }
     return n;
 }

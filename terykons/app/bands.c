@@ -283,14 +283,14 @@ static void draw_lock_strip(int32_t y)
     }
 }
 
-/* the mixer's bottom band: its three knobs, small; under them how the keys act here, or a moment's message;
+/* the mixer's bottom band: its knobs, small; under them how the keys act here, or a moment's message;
  * the load */
 static void draw_mixer_band(void)
 {
     char t[48];
     const int32_t y = 43;
     draw_chips(CHIP_Y, active_page == PAGE_PAN ? (track_sel < SYNTH_S_TRACKS ? 3u : 1u) :
-                       active_page == PAGE_MIX_FLT ? 3u : 7u, 0);   /* (PAN, 0.43: K1 alone, 0.62 a synth track's
+                       active_page == PAGE_MIX_FLT ? 3u : 15u, 0);   /* (PAN, 0.43: K1 alone, 0.62 a synth track's
                                                                      * WIDTH K2; FILTER K1, K2) */
     if (band_message(t, 160))
         cv_text(8, y + 2, &FONT_T, t, preset_import_failed ? C_HI : C_GRAY);
@@ -309,17 +309,19 @@ static void draw_status(int32_t y)
         cv_text(232 - text_w(&FONT_T, "ANY KEY  TAP TEMPO"), y + 2, &FONT_T, "ANY KEY  TAP TEMPO", C_GRAY);
     } else if (IS_SOUND_PAGE(active_page)) {   /* (0.50: as GLO's, FX's, ARP's) */
         cv_text(8, y + 2, &FONT_T, "EDIT  NEXT TAB", C_GRAY);
-        cv_text(232 - text_w(&FONT_T, "EDIT + SELECT  JUMP"), y + 2, &FONT_T, "EDIT + SELECT  JUMP", C_DIM);
+        const char *jump = grav_controls_fm(engine_shown()) ?
+            (ui.fm_deep[track_sel] ? "EDIT + K4  QUICK" : "EDIT + K4  DEEP") : "EDIT + SELECT  JUMP";
+        cv_text(232 - text_w(&FONT_T, jump), y + 2, &FONT_T, jump, C_DIM);
     }
 }
 
-/* the effect's bottom band: its three knobs, small (as the mixer's); under them ECHO's TIME, its note value
+/* the effect's bottom band: its controls, small (as the mixer's); under them ECHO's TIME, its note value
  * and in ms at the tempo, or a moment's message; whether the effect is on; the load */
 static void draw_fx_band(void)
 {
     char t[48];
     const int32_t y = 43;
-    draw_chips(CHIP_Y, 7u, 0);
+    draw_chips(CHIP_Y, 15u, 0);
     if (band_message(t, 116))
         cv_text(8, y + 2, &FONT_T, t, preset_import_failed ? C_HI : C_GRAY);
     else if (active_page == PAGE_MASTER)
@@ -346,7 +348,7 @@ static void draw_arp_band(void)
     char t[48];
     const int32_t y = 43;
     const seq_arp_t *a = arp_of(track_sel);
-    draw_chips(CHIP_Y, 7u, 0);
+    draw_chips(CHIP_Y, 15u, 0);
     if (band_message(t, 160))
         cv_text(8, y + 2, &FONT_T, t, preset_import_failed ? C_HI : C_GRAY);
     else if (!SYNTH_IS_DRUM(track_sel)) {

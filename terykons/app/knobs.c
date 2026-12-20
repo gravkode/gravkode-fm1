@@ -75,37 +75,37 @@ static void controls_auto(uint32_t t)
 }
 
 /* a page's knob, 0..100: OSC, SHAPE, LFO, ENV, the effect's (the sound's edits marked *, 0.27) */
-static void page_knob_turn(uint32_t index, int32_t e)
+static void page_knob_turn(uint32_t page, uint32_t index, int32_t e)
 {
-    if ((active_page == PAGE_MOD || IS_ENV_PAGE(active_page)) && SYNTH_IS_DRUM(track_sel)) {
-        app_say(active_page == PAGE_MOD ? "LFO" : "ENV", "S1-S4 ONLY");
+    if ((page == PAGE_MOD || IS_ENV_PAGE(page)) && SYNTH_IS_DRUM(track_sel)) {
+        app_say(page == PAGE_MOD ? "LFO" : "ENV", "S1-S4 ONLY");
         return;
     }
-    volatile int32_t *value = param_of(active_page, index);
+    volatile int32_t *value = param_of(page, index);
     const int32_t previous = *value;
     char t[12];
     if (value == &no_param)                  /* (0.52: FLT MOD's K3) */
         return;
-    *value = active_page == PAGE_FX_ECHO && index == 1u ? clamp(previous + e, 0, GRAV_ECHO_TIMES - 1)
-           : active_page == PAGE_FILTER && index == 2u ? clamp(previous + e, 0, (int32_t)PRESET_FLT_TYPES - 1)   /*
+    *value = page == PAGE_FX_ECHO && index == 1u ? clamp(previous + e, 0, GRAV_ECHO_TIMES - 1)
+           : page == PAGE_FILTER && index == 2u ? clamp(previous + e, 0, (int32_t)PRESET_FLT_TYPES - 1)   /*
                                                                                                      * TYPE */
-           : active_page == PAGE_ENV_2 && index == 1u ? clamp(previous + e, 0, (int32_t)PRESET_CURVES - 1)   /* CURVE */
-           : active_page == PAGE_ENV_2 && index == 2u ? clamp(previous + e, 0, (int32_t)PRESET_RANGES - 1)   /* RANGE */
-           : active_page == PAGE_FLT_MOD && index == 2u ? clamp(previous / 2 * 2 + 2 * e, 0, (int32_t)PRESET_VEL_MAX)
+           : page == PAGE_ENV_2 && index == 1u ? clamp(previous + e, 0, (int32_t)PRESET_CURVES - 1)   /* CURVE */
+           : page == PAGE_ENV_2 && index == 2u ? clamp(previous + e, 0, (int32_t)PRESET_RANGES - 1)   /* RANGE */
+           : page == PAGE_FLT_MOD && index == 2u ? clamp(previous / 2 * 2 + 2 * e, 0, (int32_t)PRESET_VEL_MAX)
                                                                                      /* (0.62) VEL, 2 a detent: a
                                                                                       * sound keeps it halved */
                                                         : clamp_percent(previous + e);
     if (*value != previous) {
         set_dirty = 1;
-        if (active_page == PAGE_OSC || active_page == PAGE_SHAPE || active_page == PAGE_MOD ||
-            IS_ENV_PAGE(active_page) || active_page == PAGE_FILTER || active_page == PAGE_FLT_MOD)
+        if (page == PAGE_OSC || page == PAGE_SHAPE || page == PAGE_MOD ||
+            IS_ENV_PAGE(page) || page == PAGE_FILTER || page == PAGE_FLT_MOD)
                                              /* (0.37: the LFO and the envelope the sound's too; 0.52: the filter) */
             ui.preset_edited |= (uint8_t)(1u << track_sel);
-        if (active_page == PAGE_OSC && index == 2 && grav_controls_fm(*track_engine(track_sel)))
+        if (page == PAGE_OSC && index == 2 && grav_controls_fm(*track_engine(track_sel)))
             controls_auto(track_sel);
     }
-    param_text(active_page, index, *value, t);
-    app_say(param_name(active_page, index), t);
+    param_text(page, index, *value, t);
+    app_say(page == PAGE_FX_HALL && active_page != page ? "HALL" : param_name(page, index), t);
 }
 
 /* ALGO: the engines a track left, their extra controls (and the preset they were), two a track, the latest
@@ -212,7 +212,36 @@ static void algo_turn(int32_t e)
     app_say("ALGO", grav_engine_name(*engine));
 }
 
-/* an encoder turned: K1..K3 by the page (a held step's first), K4 the pattern, PRESET, ALGO, SELECT */
+/* HOME + K4 is the only pattern shortcut on the encoders. */
+static void fourth_turn(int32_t e)
+{
+    uint32_t page, slot;
+    if (ui.home_down) {
+        ui.home_used = 1;
+        ui.confirm = 0;
+        pattern_pick((int32_t)(seq.next != SEQ_NO_PATTERN ? seq.next : seq.pattern) + e);
+    } else if (ui.edit_down && grav_controls_fm(*track_engine(track_sel))) {
+        ui.edit_used = 1;
+        ui.fm_deep[track_sel] = e > 0;
+        sound_page_fit(track_sel);
+        app_say("FM", e > 0 ? "DEEP" : "QUICK");
+    } else if (active_page == PAGE_TEMPO || (active_page == PAGE_HOME && ui.step_mode)) {
+        speed_turn(e);
+    } else if (op_selector()) {
+        ui.fm_op[track_sel] = (uint8_t)clamp(ui.fm_op[track_sel] + e, 0, 5);
+        page_said();
+    } else if (IS_SC_PAGE(active_page)) {
+        sidechain_turn(3, e);
+    } else if (active_page == PAGE_SOUND) {
+        sound_param_turn(active_page, 3, e);
+    } else if (fourth_target(active_page, &page, &slot)) {
+        if (page == PAGE_OUTPUT || page == PAGE_CLICK) sound_param_turn(page, slot, e);
+        else if (page == PAGE_PAN) pan_turn(slot, e);
+        else if (page == PAGE_ARP_2) arp_turn(page, slot, e);
+        else if (!SYNTH_IS_DRUM(track_sel) || IS_FX_PAGE(page)) page_knob_turn(page, slot, e);
+    }
+}
+
 static void encoder_turn(uint32_t k, int32_t e)
 {
     const int knob = k >= EN_K1 && k <= EN_K3;
@@ -221,24 +250,34 @@ static void encoder_turn(uint32_t k, int32_t e)
     ui.turns[k] += e;
     ui.turned_at[k] = plat_ms();
     ui.redraw = 1;
-    if (knob && ui.lock_held)                /* a step held and a knob turned, locked or not: let go, not a
+    uint32_t page, slot;
+    knob_address(index, &page, &slot);
+    const int param = knob || k == EN_K4;
+    const int lock = param ? lock_param(page, slot) : -1;
+    const int held = ui.step_held >= 0 || (ui.step_mode && ui.lock_held);
+    if (param && ui.lock_held)                /* a step held and a knob turned, locked or not: let go, not a
                                               * tap */
         ui.lock_touched |= ui.lock_held;
-    if ((k == EN_ALGO || k == EN_K4) && (ui.step_held >= 0 || (ui.step_mode && ui.lock_held)))
-        step_lock_turn(k == EN_ALGO ? SEQ_LK_COND : SEQ_LK_SLIDE, e);   /* (0.62) a step held: its COND, SLIDE */
+    if (k == EN_K4 && ui.home_down)
+        fourth_turn(e);
+    else if (held && (k == EN_ALGO || (k == EN_K4 && ui.edit_down))) {
+        if (k == EN_K4) ui.edit_used = 1;
+        step_lock_turn(k == EN_ALGO ? SEQ_LK_COND : SEQ_LK_SLIDE, e);
+    } else if (k == EN_K4 && ui.edit_down && grav_controls_fm(*track_engine(track_sel)))
+        fourth_turn(e);
     else if (knob && ui.step_held >= 0 && active_page == PAGE_HOME)   /* (the grid's) */
         step_turn(index, e);
-    else if (knob && ((ui.step_mode && ui.lock_held) || (ui.rec && seq.playing && ui.rec_down)) &&
-             lock_param(active_page, index) >= 0)   /* a lock: on the steps held, or, REC held recording live
+    else if (param && ((ui.step_mode && ui.lock_held) || (ui.rec && seq.playing && ui.rec_down)) &&
+             lock >= 0)   /* a lock: on the steps held, or, REC held recording live
                                                      * (0.53; every knob until 0.52), the one playing */
-        lock_turn((uint32_t)lock_param(active_page, index), index, e);
-    else if (knob && ui.step_mode && ui.lock_held)
+        lock_turn(page, (uint32_t)lock, slot, e);
+    else if (param && held)
         app_say("LOCK", "NOT ON THIS PAGE");
-    else if (knob && ui.seq_down && !ui.lock_held && ui.step_held < 0 && active_page != PAGE_HOME &&
-             active_page != PAGE_TEMPO && lock_param(active_page, index) >= 0)   /* (0.62) SEQ held: a lock on every
+    else if (param && ui.seq_down && !ui.lock_held && ui.step_held < 0 && active_page != PAGE_HOME &&
+             active_page != PAGE_TEMPO && lock >= 0)   /* (0.62) SEQ held: a lock on every
                                                                                  * step, the pattern's */
-        lock_turn((uint32_t)lock_param(active_page, index), index, e);
-    else if ((knob || k == EN_K4) && active_page == PAGE_DEBUG)
+        lock_turn(page, (uint32_t)lock, slot, e);
+    else if (param && active_page == PAGE_DEBUG)
         debug_turn(index, e);
     else if (knob && (active_page == PAGE_HOME || active_page == PAGE_TEMPO))
         seq_turn(index, e);
@@ -276,15 +315,15 @@ static void encoder_turn(uint32_t k, int32_t e)
     else if (k == EN_K1 && active_page == PAGE_FX_TAPE)
         quality_turn(e);
     else if (knob && IS_ARP_PAGE(active_page))
-        arp_turn(index, e);
+        arp_turn(active_page, index, e);
     else if (k == EN_K3 && active_page == PAGE_MOD)
         lfo_dest_turn(e);
     else if (knob && (active_page == PAGE_SOUND || active_page == PAGE_OUTPUT || active_page == PAGE_CLICK))
-        sound_param_turn(index, e);
+        sound_param_turn(active_page, index, e);
     else if (knob)
-        page_knob_turn(index, e);
-    else if (k == EN_K4)                     /* the pattern: the next (or the one queued) and on */
-        pattern_pick((int32_t)(seq.next != SEQ_NO_PATTERN ? seq.next : seq.pattern) + e);
+        page_knob_turn(active_page, index, e);
+    else if (k == EN_K4)
+        fourth_turn(e);
     else if (k == EN_PRESET)
         preset_turn(e);
     else if (k == EN_ALGO)
@@ -292,7 +331,7 @@ static void encoder_turn(uint32_t k, int32_t e)
 
     /* A manual mixer/FX turn changes the bottom controls. The scene or
      * meter strip refreshes independently. Never discard a pending redraw. */
-    if (knob && (IS_MIXER_PAGE(active_page) || IS_FX_PAGE(active_page)) &&
+    if ((knob || (k == EN_K4 && !ui.home_down && !ui.edit_down)) && (IS_MIXER_PAGE(active_page) || IS_FX_PAGE(active_page)) &&
         !ui.step_mode && !ui.btn && !ui.splash_until && !ui.tracks_until &&
         !ui.patterns_until && !pb.open && !ui.show && !ui.logo) {
         ui.redraw = redraw_before;

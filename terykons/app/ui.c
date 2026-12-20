@@ -126,7 +126,8 @@ static struct {
     uint8_t place;                       /* SAVE held, SELECT: the name a sound saved takes (places.h, A to Z) */
     uint32_t preset_at, key_preset;      /* SAVE modifier, its grid, and keys that must never play/record notes */
     uint8_t sound_page[SYNTH_TRACKS];
-    int32_t dial_q8[3];
+    uint8_t fm_deep[SYNTH_TRACKS], fm_op[SYNTH_TRACKS];
+    int32_t dial_q8[4];
     uint32_t dial_id, dial_at, dial_frames;
     uint8_t dial_hot, dial_dirty, dial_next;
     uint32_t icon_strikes[SYNTH_TRACKS], icon_hit_at[SYNTH_TRACKS];   /* each track's notes begun: its icon's strike */

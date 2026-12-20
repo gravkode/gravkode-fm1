@@ -141,7 +141,7 @@ static void held_say(uint32_t s)             /* a step held past the grid: STEP 
 
 /* a knob that can lock turned: its lock on each step held (from its value there, or the track's own), or, recording
  * live with REC held, on the step playing (heard at once) */
-static void lock_turn(uint32_t p, uint32_t index, int32_t e)
+static void lock_turn(uint32_t page, uint32_t p, uint32_t index, int32_t e)
 {
     const uint32_t t = track_sel;
     const int all = !ui.lock_held && !(ui.rec && seq.playing && ui.rec_down);   /* (0.62) SEQ held: every step's */
@@ -190,23 +190,23 @@ static void lock_turn(uint32_t p, uint32_t index, int32_t e)
     }
     a[0] = 0;
     text_cat(a, all ? "ALL " : "LOCK ");
-    if (active_page == PAGE_OSC || active_page == PAGE_SHAPE || active_page == PAGE_CLICK ||
-        active_page == PAGE_FILTER || active_page == PAGE_FLT_MOD || IS_ENV_PAGE(active_page)) {   /* (0.52: CUTOFF
+    if (page == PAGE_OSC || page == PAGE_SHAPE || page == PAGE_CLICK ||
+        page == PAGE_FILTER || page == PAGE_FLT_MOD || IS_ENV_PAGE(page)) {   /* (0.52: CUTOFF
                                                          * in Hz; 0.53 its FLT MOD; 0.58 CURVE as LIN, EXP; 0.59 the
                                                          * times in ms; 0.60 a drum's CLICK page) */
-        text_cat(a, param_name(active_page, index));
-        param_text(active_page, index, v, b);
-    } else if (active_page == PAGE_PAN) {
+        text_cat(a, param_name(page, index));
+        param_text(page, index, v, b);
+    } else if (page == PAGE_PAN) {
         text_cat(a, "PAN");
         pan_text((uint32_t)v, b);
-    } else if (active_page == PAGE_MIX_FLT) {
+    } else if (page == PAGE_MIX_FLT) {
         text_cat(a, PARAM_NAME[PAGE_MIX_FLT][index]);
         if (index)
             int_text(v, b);
         else
             mix_flt_text((uint32_t)v, b, 1);
     } else {                                 /* (the mixer's VOL, SEND) */
-        text_cat(a, PARAM_NAME[active_page][index]);
+        text_cat(a, PARAM_NAME[page][index]);
         int_text(v, b);
         if (index)
             text_cat(b, "%");
@@ -248,7 +248,7 @@ static int32_t cond_value(int32_t i)       /* (-1: none, ALWAYS) */
     return i < 0 ? (int32_t)SEQ_COND_RATIO + i : i > 0 ? (int32_t)SEQ_COND_PROB + i : -1;
 }
 
-/* (0.62) a step's own lock turned on the steps held: its COND (ALGO), its SLIDE (K4) */
+/* (0.62) a step's own lock turned on the steps held: its COND (ALGO), its SLIDE (EDIT + K4) */
 static void step_lock_turn(uint32_t p, int32_t e)
 {
     uint8_t st[SEQ_PAGE];
@@ -304,7 +304,7 @@ static void speed_turn(int32_t e)
                                               * other tracks' (at 1/8 on the odd 16ths, each one swung), until STOP */
     seq.edits++;
     plat_unlock(f);
-    ui.seq_used = 1;                         /* (SEQ let go: no step mode) */
+    if (ui.seq_down) ui.seq_used = 1;
     app_say("SPEED", SPEED_NAME[v]);
 }
 

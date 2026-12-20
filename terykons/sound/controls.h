@@ -2,6 +2,8 @@
 #include <stdint.h>
 
 #define GRAV_CONTROL_BYTES 156u
+#define FM_GLOBALS 5u
+#define FM_OP_PAGES 6u
 #define GRAV_AUTO 255u
 #define GRAV_CUSTOM_FM 1u
 #define GRAV_DRUM_HOLD 2u

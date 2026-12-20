@@ -35,7 +35,9 @@ expect page 27
 expect param0 100
 expect param1 15
 expect param2 100
+press HOME
 turn K4 1
+release HOME
 wait 450
 expect param0 100
 turn K1 -100

@@ -116,7 +116,7 @@ expect page 0
 key 4 down 100 0
 wait 60
 expect engine_shown 1
-expect tabs 6
+expect tabs 5
 expect tab 0
 expect shown.0 25
 expect shown.1 10
@@ -139,7 +139,7 @@ wait 30
 key 4 down 100 0
 wait 450
 expect tab 1
-expect tabs 6
+expect tabs 5
 key 4 up
 wait 30
 expect step2 1
@@ -148,7 +148,7 @@ wait 30
 key 4 down 100 0
 wait 450
 expect page 20
-expect tab 3
+expect tab 2
 expect shown.0 100
 key 4 up
 wait 30
@@ -158,7 +158,7 @@ tap EDIT
 wait 30
 key 4 down 100 0
 wait 450
-expect tab 5
+expect tab 4
 expect shown.1 100
 key 4 up
 wait 30

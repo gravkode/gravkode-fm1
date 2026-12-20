@@ -1,5 +1,5 @@
 # The patterns (0.18): 16, each with its own steps, lengths and swing; the tempo and the sound are the song's. HOME held
-# and a white key, or K4, picks one: stopped, at once; playing, at the pattern's end (its longest track with steps),
+# and a white key, or HOME + K4, picks one: stopped, at once; playing, at the pattern's end (its longest track with steps),
 # the next one blinking. The one left is saved by itself into the flash's bank, a page at a time (no gap in the
 # sound); SAVE saves it too; stale copies are erased once nothing has sounded for 3 s. A MIDI program change 0..15
 # picks one too. 0.17's pattern becomes pattern 1, with its tempo.
@@ -83,8 +83,10 @@ said HOME S1
 turn K2 10
 wait 30
 expect seq_swing 60
-# K4 back: pattern 1, its steps and swing as they were; both saved, both with steps
+# HOME + K4 back: pattern 1, its steps and swing as they were; both saved, both with steps
+press HOME
 turn K4 -1
+release HOME
 wait 100
 expect pattern 0
 expect step0 1
@@ -97,7 +99,9 @@ expect patterns_used 3
 turn K1 10
 wait 30
 expect seq_bpm 130
+press HOME
 turn K4 1
+release HOME
 wait 100
 expect pattern 1
 expect seq_bpm 130
@@ -106,7 +110,9 @@ expect step2 1
 # playing pattern 2: K4 queues pattern 1, which comes in at pattern 2's end (16 steps at 130 BPM: 1.85 s)
 tap PLAY
 wait 300
+press HOME
 turn K4 -1
+release HOME
 wait 60
 expect pattern 1
 expect pattern_next 0
@@ -132,7 +138,9 @@ wait 30
 tap SEQ
 expect pattern_dirty 1
 expect bank_stale 0
+press HOME
 turn K4 1
+release HOME
 wait 100
 expect pattern_dirty 0
 expect bank_stale 1
@@ -178,7 +186,9 @@ expect step0 1
 expect step8 1
 expect step9 1
 expect bank_live 2
+press HOME
 turn K4 1
+release HOME
 wait 100
 expect pattern 1
 expect step2 1

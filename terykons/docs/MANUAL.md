@@ -33,7 +33,7 @@ FM-1's own panel and screen; the settings and the pattern stay across a power cy
 
 ## Quick start
 
-![The FM-1's panel in Terykons: MASTER the volume, SELECT the track, PRESET the sounds, ALGO the engine; K1 to K3 the page's three knobs, K4 the pattern; OCT- and OCT+ the octave (in step mode the pages of steps); the buttons FX the effect, SEL the mixer, ENV the envelope, LFO the modulation, EDIT the sound, GLO the settings, HOME and its TEMPO, SAVE (held: the presets), ARP the arpeggio, SEQ the steps, PLAY start and stop, REC recording; the white keys numbered 1 to 16, the steps in step mode; the first eight black keys S1 to S4 and D1 to D4, the tracks in step mode](img/panel.png "The panel")
+![The FM-1's panel in Terykons: MASTER the volume, SELECT the track, PRESET the sounds, ALGO the engine; K1 to K3 the page's three knobs, HOME + K4 the pattern; OCT- and OCT+ the octave (in step mode the pages of steps); the buttons FX the effect, SEL the mixer, ENV the envelope, LFO the modulation, EDIT the sound, GLO the settings, HOME and its TEMPO, SAVE (held: the presets), ARP the arpeggio, SEQ the steps, PLAY start and stop, REC recording; the white keys numbered 1 to 16, the steps in step mode; the first eight black keys S1 to S4 and D1 to D4, the tracks in step mode](img/panel.png "The panel")
 
 1. **Install** Terykons from the site's installer page in Chrome or Edge, over USB (section 1). It starts on HOME:
    the mine by night. A new FM-1 comes with four demos in patterns 1 to 4: PLAY plays the first, CLUB; hold
@@ -43,8 +43,7 @@ FM-1's own panel and screen; the settings and the pattern stay across a power cy
 2. **Play.** The keys play the selected track, S1 as it starts. SELECT picks the track: S1 to S4 are synths, D1 to
    D4 drums. ALGO picks the track's engine; PRESET goes through its sounds, every engine's, each heard as you turn.
    OCT- and OCT+ change the octave.
-3. **Shape the sound.** EDIT opens the sound's pages (OSC first; EDIT again for the next). K1, K2 and K3 are the
-   three knobs on the screen, on every page. ENV is the envelope, LFO the modulation, FX the effect (HALL, TAPE,
+3. **Shape the sound.** EDIT opens the sound's pages (OSC first; EDIT again for the next). K1–K4 follow the labels on screen. ENV is the envelope, LFO the modulation, FX the effect (HALL, TAPE,
    ECHO, MASTER), SEL the mixer.
 4. **Make a beat.** SEQ turns on step mode: every track's 16 steps on the screen, and the white keys are the
    selected track's steps. Tap a key to put its step on or off; the first eight black keys pick the track. PLAY
@@ -53,7 +52,7 @@ FM-1's own panel and screen; the settings and the pattern stay across a power cy
    REC again stops recording; the song plays on.
 6. **Lock a knob on a step.** In step mode open the knob's page (EDIT, LFO, ENV or SEL). Hold a step and turn the
    knob: that step plays with its own value.
-7. **Patterns.** Hold HOME and press a white key: one of sixteen patterns (K4 steps through them too).
+7. **Patterns.** Hold HOME and press a white key: one of sixteen patterns (HOME + K4 steps through them too).
 8. **Save.** Tap SAVE to keep the settings and the pattern; SAVE stays lit while something is unsaved. Hold SAVE
    to keep the sound as one of your presets.
 9. **Lost?** HOME goes home. Hold SEQ, EDIT, HOME or SAVE for a moment: the screen shows what its keys do.
@@ -131,12 +130,12 @@ From the top:
   GLO's GLO, MIDI, USB, BT, SCREEN, DEMOS and DEBUG, FX's HALL, TAPE, ECHO and MASTER, ARP's ARP and ARP 2, SEL's MIXER, PAN,
   FILTER, SIDECHAIN and SC TIME, HOME's HOME and TEMPO (HOME's terricons have none: the whole screen is theirs), ENV's ENV and ENV 2;
   LFO's one. When the names do not fit in equal widths, each tab is as wide as its name. A 6-OP FM
-  bank's 59 sound pages do not fit: a window of them round the one you are on, < and > at its ends, its place of how
-  many at the right (21/59).
+  bank's 15 DEEP pages do not fit: a window of them round the one you are on, < and > at its ends, its place of how
+  many at the right (10/15).
 - **The track selected** (S1 to S4, D1 to D4) and its engine, by its name, small, under the tabs (on the effect's
   pages over the sky; GLO's, the mixer's and PAN show every track themselves). Turning SELECT shows the eight tracks
   for a moment, the selected one lit, each with its engine, its icon (small) and its voices.
-- **The page's three parameters** as knobs, K1 to K3, on every page: a thin ring, ticks over its travel lit up to
+- **The page’s parameters** as knobs, K1 to K4, on every page: a thin ring, ticks over its travel lit up to
   the value, a pointer easing to it; the name above, the value under. A knob that starts from the middle (DENSITY,
   PITCH, TUNE) has a longer tick there. The knob being turned grows a little and takes the theme's colour, then
   settles back. In step mode (SEQ) its knobs are small, at the page's top, above the tracks' steps (section 5); on
@@ -155,7 +154,7 @@ From the top:
 
 ## 3. Controls
 
-![The FM-1's panel with what each control does in Terykons: the knobs MASTER (volume), SELECT (track), PRESET (sounds), ALGO (engine), K1 to K3 (the page's knobs), K4 (pattern); OCT- and OCT+; the buttons FX, SEL, ENV, LFO, EDIT, GLO, HOME, SAVE, ARP, SEQ, PLAY, REC; the white keys 1 to 16, the steps; the black keys S1 to D4, the tracks](img/panel.png "The panel")
+![The FM-1's panel with what each control does in Terykons: the knobs MASTER (volume), SELECT (track), PRESET (sounds), ALGO (engine), K1 to K3 (the page's knobs), HOME + K4 (pattern); OCT- and OCT+; the buttons FX, SEL, ENV, LFO, EDIT, GLO, HOME, SAVE, ARP, SEQ, PLAY, REC; the white keys 1 to 16, the steps; the black keys S1 to D4, the tracks](img/panel.png "The panel")
 
 | Control | What it does |
 | --- | --- |
@@ -165,14 +164,14 @@ From the top:
 | PRESET (knob) | The presets' browser (section 9): every sound the track can play, engine after engine; each chosen plays at once, the engine changing with it. OCT+ its engine's alone, OCT- back as it was; it closes 3 s after the last turn. A sound changed after its preset reads its name with a *. With a step held in step mode: that step's own sound (section 5) |
 | SELECT (knob) | The track: S1 to S4, then D1 to D4, on every page (the keys, MIDI in, PRESET, OSC, VOICES and the steps are for it); while step recording, the step |
 | K1, K2, K3 | The page's three parameters (the GLO page: its settings) |
-| K4 | The pattern: the next one (section 5). With a step held in step mode: its SLIDE (section 5) |
+| K4 | Fourth parameter. HOME + K4 changes patterns. For SLIDE hold the step first, then hold EDIT and turn K4 |
 | HOME | Home: from every page HOME's terricons (every track); on them, TEMPO (TEMPO, SWING, LENGTH); on TEMPO, the terricons again. From step mode, on any page: the terricons, step mode off. Hold HOME and a white key: choose a pattern (several one after another: a chain); with OCT-, OCT+, REC: copy, paste, clear it (paste and clear pressed twice); with SEQ: undo (section 5) |
 | LFO | The MOD page: the selected synth track's LFO RATE, LFO DEPTH, LFO DEST |
 | ENV | The ENV page: the selected synth track's ATTACK, DECAY, RELEASE; again ENV 2: its SUSTAIN, CURVE, RANGE |
 | GLO | The GLO page: VOICES, VELOCITY, METRONOME; again MIDI (the tracks' channels, IN, CLOCK); again USB (the computer's inputs, the mix and each track on its own); again BT (Bluetooth MIDI, on or off); again SCREEN (THEME, the screen's colours; SKY; SHOW, the show, section 5); again DEMOS (the demos back into the empty patterns); again DEBUG (section 11). From another page it opens the one shown last. Hold GLO and turn SELECT to jump to any of them |
 | FX | The effect's pages, again for the next: HALL, TAPE, ECHO, MASTER (section 7); held with SELECT, a jump. Half lit while the effect runs |
 | ARP | The selected synth track's arpeggiator: ARP (MODE, RATE, OCTAVES), again ARP 2 (GATE, HOLD) (section 4); held with SELECT, a jump. Half lit while it is on |
-| EDIT | The sound: the selected track's sound pages, OSC → extra sound pages → FILTER → FLT MOD → OUTPUT and round, opening on the one last shown; a drum track's DRUM → SHAPE → CLICK → OUTPUT. Hold EDIT and turn SELECT to jump through them (a 6-OP FM bank has 59). Held with a white key: that step's locks cleared (section 5). In step mode the white keys stay the steps on these pages: a step held and a knob turned locks it. Held alone for 0.4 s: its hint (below); let go then, nothing |
+| EDIT | The sound: the selected track's sound pages, OSC → extra sound pages → FILTER → FLT MOD → OUTPUT and round, opening on the one last shown; a drum track's DRUM → SHAPE → CLICK → OUTPUT. Hold EDIT and turn SELECT to jump through them (a 6-OP FM bank has 6 or 15). Held with a white key: that step's locks cleared (section 5). In step mode the white keys stay the steps on these pages: a step held and a knob turned locks it. Held alone for 0.4 s: its hint (below); let go then, nothing |
 | SEL | The MIXER (section 4), from every page; SEL again: PAN (each track's place from left to right); again: FILTER (each track's filter, LP or HP), then SIDECHAIN and SC TIME, then back to the page it was opened on (step mode as it was; from a sound page, the selected track's own, even if another track was chosen meanwhile). The keys mute and solo there in step mode too; a step held as SEL goes down: the mixer's knobs lock on it (section 5) |
 | SEQ | Step mode: every track on the screen, the white keys their steps (section 5). Lit while on. SEQ again: the selected track alone, a synth track's notes as a piano roll, a drum track's 64 steps; a third time: back to the page it was pressed on. Step mode stays on other pages: SEQ blinks there, and SEQ goes back to the grid. Held and a white key: the LENGTH, on every page; held and K3 where LENGTH is: the track's SPEED; held and a knob turned on a page that locks: an ALL lock, on every step; held and PRESET: the track's sound for the whole pattern; held and EDIT: its ALL locks cleared (section 5); held 0.4 s, its hint (below) |
 | PLAY | The sequencer: start, stop. Green on each beat while it plays; red while recording |
@@ -237,7 +236,7 @@ EDIT opens the selected track's sound from any page: the sound page shown last f
 The first sound page has the engine's three main parameters, as on Plaits: **TIMBRE** (K1), **MORPH** (K2) and
 **HARMONICS** (K3). What each does depends on the engine: section 6. They start at 65, 50 and 75.
 
-K1 to K3 are drawn as small knobs, in the Octatrack's manner: a thin ring, nine ticks over its travel (lighter up to the
+K1 to K4 are drawn as small knobs, in the Octatrack's manner: a thin ring, nine ticks over its travel (lighter up to the
 value; a centred control's middle tick longer), a pointer that eases to the value; the name above, the value under,
 and a mode under that when it matters (AUX, WORDS, DX). They are grey and white; the knob being turned lights in the
 theme's colour for a moment. Above them are the tabs, the track and its engine, and at the right a compact live engine
@@ -267,14 +266,13 @@ value the same way, and a screen reader hears it.
 
 EDIT steps through the engine's extra controls, then a synth track's FILTER and FLT MOD (below), then OUTPUT, and
 round to OSC. Hold EDIT and turn SELECT to jump through them either way. The tabs name them all: OSC, SHAPE, DETAIL,
-MIX, FILTER, FLT MOD and OUTPUT on an engine with the most; a six-op bank's in a window, with the page's place out of
-59.
+MIX, FILTER, FLT MOD and OUTPUT on an engine with the most; a six-op bank's in a window, with the page's place out of 6 or 15.
 
 **AUTO.** Every extra control starts at **AUTO**: it follows the engine's main knobs (Plaits' macros), so the engine
 sounds as it does on Plaits. A turn gives the control a value of its own, which replaces its part of the macro (a 0 to
 100 or centred control leaves AUTO at its middle). Turn it left past its lowest value to restore AUTO. An AUTO knob
 shows its ring alone, no pointer, and AUTO as its value. Most extra controls go from 0 to 100; a centred one (± below)
-from -50 to +50; a few are switches (ON or OFF) or steps. They come three to a page, on SHAPE, DETAIL and MIX in that
+from -50 to +50; a few are switches (ON or OFF) or steps. They come up to four to a page, on SHAPE, DETAIL and MIX in that
 order:
 
 | Engine | Extra controls |
@@ -313,40 +311,33 @@ drum model (KICK, SNARE, HI-HAT), FM 2-OP's sub-oscillator, another waveform. It
 OFF: on, the drum sounds on while its key is held) instead, after its DRUM, SHAPE and CLICK pages; they start at 100,
 100 and OFF.
 
-**6-OP FM 1, 2 and 3.** Each bank has 59 sound pages: OSC, seven pages for the whole patch, eight for each of the six
-operators, FILTER, FLT MOD and OUTPUT. They hold 151 patch fields, every one but the patch's name: all operator levels,
-frequency, mode and detune, four envelope rates and levels, keyboard scaling, velocity and modulation, the algorithm
-and feedback, the patch's internal LFO and its pitch envelope. The values are the DX's own, mostly 0 to 99; the
-envelope values are DX rates and levels, not milliseconds. These controls have no AUTO: they show the selected PATCH's
-values. The first change makes an editable copy of the patch, and changes reach held notes. Changing PATCH on OSC resets
-the operator edits to that patch. OSC's BRIGHTNESS and ENVELOPE still act on the edited patch.
+**6-OP FM 1, 2 and 3.** QUICK shows OSC, ROUTING, OP OSC, FILTER, FLT MOD and OUTPUT.
+On OP OSC turn K4 to choose an operator without editing the sound. Each track remembers its operator and view until restart.
+Hold EDIT and turn K4 right for DEEP or left for QUICK. DEEP adds nine pages between OP OSC and FILTER.
+All 151 DX controls remain available. The first DX edit makes an editable copy and reaches held notes.
+Changing PATCH on OSC resets the operator edits. DX envelopes use rates and levels. COARSE zero reads 0.5 in RATIO mode.
 
-The patch's own pages come after OSC:
+| Page | K1 | K2 | K3 | K4 |
+| --- | --- | --- | --- | --- |
+| OSC | BRIGHTNESS | ENVELOPE | PATCH | LEVEL |
+| ROUTING | ALGORITHM | FEEDBACK | KEY SYNC | TRANSPOSE |
+| OP 1–6 OSC | LEVEL | COARSE | FINE | OP 1–6 |
+| FM LFO | LFO RATE | LFO DELAY | LFO WAVE | LFO SYNC |
+| FM DEPTH | PITCH MOD | AMP MOD | PM SENSE | — |
+| PITCH RATE | RATE 1 | RATE 2 | RATE 3 | RATE 4 |
+| PITCH LEVEL | LEVEL 1 | LEVEL 2 | LEVEL 3 | LEVEL 4 |
+| OP TUNE | MODE | DETUNE | ENABLE | VEL SENSE |
+| OP RATES | RATE 1 | RATE 2 | RATE 3 | RATE 4 |
+| OP LEVELS | LEVEL 1 | LEVEL 2 | LEVEL 3 | LEVEL 4 |
+| OP KEYS | BREAKPOINT | LEFT DEPTH | RIGHT DEP | RATE SCALE |
+| OP CURVES | LEFT CURVE | RIGHT CURV | AM SENSE | — |
+| FILTER | CUTOFF | RESONANCE | TYPE | ENV AMT |
+| FLT MOD | ENV AMT | KEY TRACK | VEL | CUTOFF |
+| OUTPUT | TUNE | LEVEL | AUX MIX | CUTOFF |
 
-| Page | K1 | K2 | K3 |
-| --- | --- | --- | --- |
-| FM ROUTING | ALGORITHM (1 to 32) | FEEDBACK (0 to 7) | KEY SYNC (ON/OFF) |
-| FM MOD | TRANSPOSE (-24 to +24) | LFO RATE | LFO DELAY |
-| FM DEPTH | PITCH MOD | AMP MOD | PM SENSE (0 to 7) |
-| FM LFO | LFO WAVE (TRI, SAW DN, SAW UP, SQUARE, SINE, S&H) | LFO SYNC (ON/OFF) | — |
-| PITCH RATE | RATE 1 | RATE 2 | RATE 3 |
-| PITCH ENV | RATE 4 | LEVEL 1 | LEVEL 2 |
-| PITCH LEVEL | LEVEL 3 | LEVEL 4 | — |
-
-Then each operator's eight pages, OP 1's to OP 6's (their tabs OP 1 OSC, OP 1 TUNE and so on; numbered as on a DX7):
-
-| Page | K1 | K2 | K3 |
-| --- | --- | --- | --- |
-| OSC | LEVEL | COARSE (0 to 31; 0 reads 0.5 in RATIO mode) | FINE |
-| TUNE | MODE (RATIO or FIXED) | DETUNE (-7 to +7) | ENABLE (ON/OFF) |
-| RATES | RATE 1 | RATE 2 | RATE 3 |
-| ENV | RATE 4 | LEVEL 1 | LEVEL 2 |
-| LEVELS | LEVEL 3 | LEVEL 4 | RATE SCALE (0 to 7) |
-| KEYBOARD | BREAKPOINT | LEFT DEPTH | RIGHT DEP |
-| CURVES | LEFT CURVE | RIGHT CURV | VEL SENSE (0 to 7) |
-| MOD | AM SENSE (0 to 3) | — | — |
-
-LEFT CURVE and RIGHT CURV read -LIN, -EXP, +EXP or +LIN; the rest without a range go from 0 to 99.
+**K4 shortcuts** include LEVEL on drum DRUM, SHAPE and CLICK, CLICK on drum OUTPUT,
+SUSTAIN on ENV, RELEASE on ENV 2, CUTOFF on LFO, PAN on MIXER, RELEASE on SIDECHAIN, DEPTH on SC TIME,
+DIFFUSE on HALL, HALL on TAPE and ECHO, GATE on ARP and SPEED on SEQ and TEMPO.
 
 SAVE and a preset keep all of it: the extra controls, the operator edits and OUTPUT (section 9).
 
@@ -355,7 +346,7 @@ SAVE and a preset keep all of it: the extra controls, the operator edits and OUT
 
 ### FILTER, FLT MOD (EDIT)
 
-![CHORDS' FILTER page: CUTOFF 880 Hz, RESONANCE 60, TYPE LP; its tabs MIX, FILTER, FLT MOD, OUTPUT in a window, 5/7](img/screen-filter.png "FILTER")
+![CHORDS' FILTER page: CUTOFF 880 Hz, RESONANCE 60, TYPE LP; its tabs SHAPE, DETAIL, FILTER, FLT MOD, 4/6](img/screen-filter.png "FILTER")
 
 Each synth track (S1 to S4) has a filter of its own after its engine: each voice goes through it, before the track's
 envelope (ENV) shapes its level. It is a state-variable filter, 12 dB an octave, as in Mutable Instruments' modules
@@ -829,7 +820,7 @@ each its own height and shape; in each row the tallest stands behind the others.
 - **The bottom band:** TRK 03 and its engine, MUTE / SOLO, CPU; its sound's name (a * once changed after its
   preset). A moment's message (TEMPO 120, PATTERN ...) takes its place, and while counting in IN 4 .. 1.
 - **K1 TEMPO** (30 to 300 BPM, a step is a 16th; the song's), **K2 SWING** (the selected track's, 50 % straight to
-  75 %; with SEQ held, the pattern's, every track's), **K3 LENGTH** (the selected track's, 1 to 64 steps), K4 the
+  75 %; with SEQ held, the pattern's, every track's), **K3 LENGTH** (the selected track's, 1 to 64 steps), HOME + K4 the
   pattern (Patterns, below); their values show in the bottom band as they turn.
 
 The terricons redraw on their own while anything sounds, about 30 times a second (10 while the sound takes 75 % or
@@ -1004,7 +995,7 @@ died away.
 - **A lock without a note:** on a page other than the grid, hold a step that is off and lock it: it stays off and
   changes the sound as the song passes it, without a note (a pad's long chord moving under it). It changes only what
   it locks: the locks of the step that played before stay (CUTOFF moving under that step's own MORPH).
-- **SLIDE** (K4, a step held): the step's locks are reached gliding, over SLIDE of the track's steps (1 to 64; OFF
+- **SLIDE** (hold the step first, then hold EDIT and turn K4): the step's locks are reached gliding, over SLIDE of the track's steps (1 to 64; OFF
   as it comes), from the values sounding before. A filter sweeps from one step to the next, a morph drifts over a
   bar over steps that are off. TYPE, CURVE, RANGE and a step's sound still change at once. The glide runs until it
   arrives or the track's next step plays (that step's locks, or the track's knobs, come at once); a step that locks
@@ -1061,14 +1052,14 @@ engines, knobs and voices) and the TEMPO are the song's: the same whichever patt
 - **HOME held** shows the sixteen for as long as it is held, and the white keys light them: the one playing lit,
   the next one blinking, one with steps mid, an empty one dim. A white key picks that pattern. (HOME tapped changes
   the page, on its release.)
-- **K4** picks the pattern after the one playing (or the one queued), or before it, and shows the sixteen for a
+- **HOME + K4** picks the pattern after the one playing (or the one queued), or before it, and shows the sixteen for a
   moment.
 - **A MIDI program change** 0 to 15 (any channel, USB or TRS) picks pattern 1 to 16.
 - **A chain:** HOME held, white keys one after another: those patterns in that order, round, each coming in at the
   end of the one before. Each pattern goes in once: a key pressed again is not added, so a pattern picked twice is
   still just that pattern. Stopped, the chain starts from its first at once; playing, its first is queued. The
   grid's bottom line shows CHAIN and its patterns, the one playing lit. **Stopping ends it** (CHAIN OFF): the pattern
-  it was on stays. One pattern picked by hand (HOME and one key, K4, a program change) ends it too; to end it and keep
+  it was on stays. One pattern picked by hand (HOME and one key, HOME + K4, a program change) ends it too; to end it and keep
   playing as you are, HOME and the key of the pattern playing. A chain is not saved.
 - **Copy, paste, clear**, as on Elektron's machines, with HOME held: **OCT-** copies the pattern playing (COPY and its
   number at the grid's top), **OCT+** pastes the copy into the pattern playing, **REC** clears it (every step, lock,

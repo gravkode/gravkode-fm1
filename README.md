@@ -113,28 +113,34 @@ hold HOME and turn SELECT to jump.
 
 <p align="center"><img src="terykons/docs/img/readme-icons.png" width="560" alt="The engines' poster: each engine's neon icon in its own colour, with its name"></p>
 
-| Button | Page | K1 | K2 | K3 |
-| --- | --- | --- | --- | --- |
-| HOME | HOME (the terricons) | TEMPO (30 to 300 BPM) | SWING (50 to 75 %) | LENGTH (1 to 64 steps) |
-| HOME again | TEMPO (its knobs shown; any key taps the tempo); HOME again: back | TEMPO | SWING | LENGTH |
-| EDIT | OSC, then the sound's other pages, FILTER, FLT MOD and OUTPUT (EDIT again; held with SELECT: a jump) | TIMBRE | MORPH | HARMONICS |
-| EDIT on | FILTER (a synth track's, 0.52) | CUTOFF (20 Hz to 19.9 kHz) | RESONANCE | TYPE (LP, BP, HP) |
-| EDIT on | FLT MOD | ENV AMT (-50 to +50: the envelope on the cutoff) | KEY TRACK (0 to 100 %) | — |
-| LFO | MOD (the synth track's) | LFO RATE (0.05 to 20 Hz) | LFO DEPTH | LFO DEST (TIMBRE, MORPH, PITCH, CUTOFF) |
-| ENV | ENV (the synth track's) | ATTACK (0 to 2 s) | DECAY (0 to 2 s, to 70 %) | RELEASE (0 to 4 s) |
-| GLO | GLO | VOICES, the track's (OFF, MONO, 2, 3, 4; four in all) | VELOCITY (ON, OFF) | METRONOME (OFF, REC, COUNT) |
-| GLO again | MIDI | CHANNEL: the track's (OFF, 1 to 16) | IN (SELECTED, CHANNELS) | CLOCK (OFF, IN, OUT, IN+OUT) |
-| GLO again | USB | The computer's inputs: the mix on 1-2, each track on its own, 3 to 10 (no knob) | — | — |
-| GLO again | SCREEN | THEME: the screen's colours (AMBER MONO as it comes, TEAL, AMBER, CYAN, ICE, GREEN, LIME, VIOLET, PINK, RED, MONO) | SKY: the sky of HOME, FX and the show (DAY, NIGHT) | SHOW: the show after so long playing untouched (OFF, 10 S, 30 S, 1 MIN, 2 MIN) |
-| FX | HALL | AMOUNT (into the reverb) | TIME (the tail) | TONE (dark to bright) |
-| FX again | TAPE | QUALITY (DIGITAL, VINTAGE, CLEAN TAPE, DIRTY TAPE) | DIFFUSE | MOD (the tail's movement) |
-| FX again | ECHO | AMOUNT (into the echo) | TIME (1/32 to 1/2, triplets and dotted, at the tempo) | FEEDBACK |
-| ARP | ARP | MODE (OFF, UP, DOWN, UP-DOWN, RANDOM, AS PLAYED, CHORD) | RATE (1/32 to 1/2, at the tempo) | OCTAVES (1 to 4) |
-| ARP again | ARP 2 | GATE (5 to 100 %) | HOLD (OFF, ON) | — |
-| GLO again | DEBUG | one/two cores | reset peaks/counters | MHZ: the CPU from the next start (360, 396; SAVE) |
-| SEL | MIXER | VOL (the selected track's fader) | SEND (its share through the effect) | RETURN (HALL's AMOUNT); white keys 1–8 mute the tracks, black keys 1–8 solo them |
-| SEL again | PAN | PAN: the selected track's place (L50 to C to R50) | — | —; the keys mute and solo, as on the mixer |
-| SEL again | FILTER (0.52) | FILTER: the selected track's (centre OFF; left LP, its cutoff down; right HP, up) | RESONANCE | —; the keys mute and solo, as on the mixer |
+| Button | Page | K1 | K2 | K3 | K4 |
+| --- | --- | --- | --- | --- | --- |
+| HOME | HOME (the terricons) | TEMPO (30 to 300 BPM) | SWING (50 to 75 %) | LENGTH (1 to 64 steps) | — |
+| HOME again | TEMPO (its knobs shown; any key taps the tempo); HOME again: back | TEMPO | SWING | LENGTH | SPEED |
+| EDIT | OSC, then the sound's other pages, FILTER, FLT MOD and OUTPUT (EDIT again; held with SELECT: a jump) | TIMBRE | MORPH | HARMONICS | LEVEL |
+| EDIT on | FILTER (a synth track's, 0.52) | CUTOFF (20 Hz to 19.9 kHz) | RESONANCE | TYPE (LP, BP, HP) | ENV AMT |
+| EDIT on | FLT MOD | ENV AMT (-50 to +50: the envelope on the cutoff) | KEY TRACK (0 to 100 %) | VEL | CUTOFF |
+| LFO | MOD (the synth track's) | LFO RATE (0.05 to 20 Hz) | LFO DEPTH | LFO DEST (TIMBRE, MORPH, PITCH, CUTOFF) | CUTOFF |
+| ENV | ENV (the synth track's) | ATTACK (0 to 2 s) | DECAY (0 to 2 s, to 70 %) | RELEASE (0 to 4 s) | SUSTAIN |
+| GLO | GLO | VOICES, the track's (OFF, MONO, 2, 3, 4; four in all) | VELOCITY (ON, OFF) | METRONOME (OFF, REC, COUNT) | — |
+| GLO again | MIDI | CHANNEL: the track's (OFF, 1 to 16) | IN (SELECTED, CHANNELS) | CLOCK (OFF, IN, OUT, IN+OUT) | — |
+| GLO again | USB | The computer's inputs: the mix on 1-2, each track on its own, 3 to 10 (no knob) | — | — | — |
+| GLO again | SCREEN | THEME: the screen's colours (AMBER MONO as it comes, TEAL, AMBER, CYAN, ICE, GREEN, LIME, VIOLET, PINK, RED, MONO) | SKY: the sky of HOME, FX and the show (DAY, NIGHT) | SHOW: the show after so long playing untouched (OFF, 10 S, 30 S, 1 MIN, 2 MIN) | — |
+| FX | HALL | AMOUNT (into the reverb) | TIME (the tail) | TONE (dark to bright) | DIFFUSE |
+| FX again | TAPE | QUALITY (DIGITAL, VINTAGE, CLEAN TAPE, DIRTY TAPE) | DIFFUSE | MOD (the tail's movement) | HALL |
+| FX again | ECHO | AMOUNT (into the echo) | TIME (1/32 to 1/2, triplets and dotted, at the tempo) | FEEDBACK | HALL |
+| ARP | ARP | MODE (OFF, UP, DOWN, UP-DOWN, RANDOM, AS PLAYED, CHORD) | RATE (1/32 to 1/2, at the tempo) | OCTAVES (1 to 4) | GATE |
+| ARP again | ARP 2 | GATE (5 to 100 %) | HOLD (OFF, ON) | — | — |
+| GLO again | DEBUG | one/two cores | reset peaks/counters | MHZ: the CPU from the next start (360, 396; SAVE) | — |
+| SEL | MIXER | VOL (the selected track's fader) | SEND (its share through the effect) | RETURN (HALL's AMOUNT); white keys 1–8 mute the tracks, black keys 1–8 solo them | PAN |
+| SEL again | PAN | PAN: the selected track's place (L50 to C to R50) | — | —; the keys mute and solo, as on the mixer | — |
+| SEL again | FILTER (0.52) | FILTER: the selected track's (centre OFF; left LP, its cutoff down; right HP, up) | RESONANCE | —; the keys mute and solo, as on the mixer | — |
+| SEL | SIDECHAIN | SOURCE | DEPTH | THRESH | RELEASE |
+| SEL | SC TIME | ATTACK | RELEASE | RATIO | DEPTH |
+| SEQ | SEQ | TEMPO | SWING | LENGTH | SPEED |
+| EDIT | 6-OP FM • OP | LEVEL | COARSE | FINE | OP 1–6 |
+
+**6-OP FM** opens in QUICK (6 pages). Hold EDIT and turn K4 right for DEEP (15 pages) or left for QUICK. For SLIDE hold the step first, then hold EDIT and turn K4.
 
 SELECT picks the track (S1–S4, D1–D4) the keys, ALGO, PRESET, OSC, VOICES and the steps are for; ALGO picks its
 engine (on a drum track: bass drum, snare, hi-hat), OCT- and OCT+ the octave (-2 to +2), MASTER the volume, SAVE
@@ -146,7 +152,7 @@ velocity, duration; on another page, EDIT's, LFO, ENV or the mixer's, step mode 
 knob turned, SEQ blinking there and four squares in the header, SEQ back to the grid; the black keys 1–8 the tracks; OCT- / OCT+ the pages; SEQ held and a step: the length; SEQ again:
 the selected track alone, a synth track's notes as a piano roll, a drum's 64 steps; a third time: out; held 0.4 s,
 SEQ and EDIT show what they do held), PLAY
-starts and stops, REC (stopped) records notes and chords step by step. HOME held and a white key, or K4, picks the
+starts and stops, REC (stopped) records notes and chords step by step. HOME held with a white key or with K4, picks the
 pattern (playing: at the pattern's end). The tabs under the header show the open button's pages, the one you are on filled; its button is lit; held, SELECT jumps through them. PLAY flashes green on the beat. SEL opens
 the mixer from every page, again PAN (each track's place from left to right), again FILTER (each track's filter), again back. The effect takes nothing in with both AMOUNTs at 0; once its tails have died away it is
 off, and costs nothing then.

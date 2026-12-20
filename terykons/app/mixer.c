@@ -144,6 +144,7 @@ static void mix_flt_turn(uint32_t index, int32_t e)
 
 static uint32_t sc_index(uint32_t i)
 {
+    if (i == 3u) return active_page == PAGE_SC ? SC_RELEASE : SC_DEPTH;
     return active_page == PAGE_SC ? i : i + 3u;
 }
 

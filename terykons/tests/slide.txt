@@ -11,7 +11,9 @@ key 0 down 100 0
 wait 30
 turn K1 -60
 wait 30
+press EDIT
 turn K4 8
+release EDIT
 wait 30
 key 0 up
 wait 30
@@ -21,7 +23,9 @@ key 7 down 100 0
 wait 30
 turn K2 -40
 wait 30
+press EDIT
 turn K4 4
+release EDIT
 wait 30
 key 7 up
 wait 30

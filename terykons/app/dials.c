@@ -56,29 +56,29 @@ static const int8_t DIAL_POINT[49][2] = {
     {98,81},
     {90,90}
 };
-static int32_t param_frac(uint32_t i)   /* a page's knob's value, 0..25600 */
+static int32_t param_frac(uint32_t page, uint32_t i, int32_t v)   /* a page's knob's value, 0..25600 */
 {
-    int32_t v = param_value(active_page, i), max = 100;
+    int32_t max = 100;
     if (v < 0 || v == GRAV_AUTO) return 0;
-    if (active_page == PAGE_SOUND) {
+    if (page == PAGE_SOUND) {
         grav_control_info_t info;
-        if (grav_control_info(engine_shown(), sound_page_shown() - 1u, i, &info)) max = info.max;
-    } else if (active_page == PAGE_MOD && i == 2) { v = (int32_t)lfo_destination(param_value(PAGE_MOD, 2)); max = 3; }
-    else if (active_page == PAGE_FILTER && i == 2) max = PRESET_FLT_TYPES - 1;   /* TYPE */
-    else if (active_page == PAGE_ENV_2 && i == 1) max = PRESET_CURVES - 1;   /* (0.58) CURVE */
-    else if (active_page == PAGE_ENV_2 && i == 2) max = PRESET_RANGES - 1;   /* (0.59) RANGE */
-    else if (active_page == PAGE_FX_TAPE && i == 0) { v = fx_quality; max = GRAV_FX_QUALITIES - 1; }
-    else if (active_page == PAGE_FX_ECHO && i == 1) max = GRAV_ECHO_TIMES - 1;
-    else if (active_page == PAGE_OUTPUT && SYNTH_IS_DRUM(track_sel) && i == 2) max = 1;
+        if (knob_info(engine_shown(), sound_page_shown() - 1u, i, &info)) max = info.max;
+    } else if (page == PAGE_MOD && i == 2) { v = (int32_t)lfo_destination(v); max = 3; }
+    else if (page == PAGE_FILTER && i == 2) max = PRESET_FLT_TYPES - 1;   /* TYPE */
+    else if (page == PAGE_ENV_2 && i == 1) max = PRESET_CURVES - 1;   /* (0.58) CURVE */
+    else if (page == PAGE_ENV_2 && i == 2) max = PRESET_RANGES - 1;   /* (0.59) RANGE */
+    else if (page == PAGE_FX_TAPE && i == 0) { v = fx_quality; max = GRAV_FX_QUALITIES - 1; }
+    else if (page == PAGE_FX_ECHO && i == 1) max = GRAV_ECHO_TIMES - 1;
+    else if (page == PAGE_OUTPUT && SYNTH_IS_DRUM(track_sel) && i == 2) max = 1;
     return clamp(v, 0, max) * 25600 / max;
 }
 
-static const char *dial_hint(uint32_t i)
+static const char *dial_hint(uint32_t page, uint32_t i)
 {
-    if (active_page == PAGE_SOUND) {
+    if (page == PAGE_SOUND) {
         const uint32_t e = engine_shown();
         grav_control_info_t info;
-        if (!grav_control_info(e, sound_page_shown() - 1u, i, &info)) return "";
+        if (!knob_info(e, sound_page_shown() - 1u, i, &info)) return "";
         if (grav_controls_fm(e)) return "DX";
         if ((e == GRAV_ENGINE_WAVESHAPING && info.offset == 0) ||
             (e == GRAV_ENGINE_GRAIN && info.offset >= 3) ||
@@ -89,21 +89,21 @@ static const char *dial_hint(uint32_t i)
         if (e == GRAV_ENGINE_PARTICLE && info.offset == 2) return "DIFFUSE";
         return info.kind == GC_BOOL || info.kind == GC_STEP ? "" : "%";
     }
-    if ((active_page == PAGE_OUTPUT && !SYNTH_IS_DRUM(track_sel) && i == 0) ||
-        (active_page == PAGE_OSC && SYNTH_IS_DRUM(track_sel) && i == 0)) return "st";
-    if (active_page == PAGE_FILTER)          /* CUTOFF in Hz; RESONANCE, TYPE as they are */
+    if ((page == PAGE_OUTPUT && !SYNTH_IS_DRUM(track_sel) && i == 0) ||
+        (page == PAGE_OSC && SYNTH_IS_DRUM(track_sel) && i == 0)) return "st";
+    if (page == PAGE_FILTER)          /* CUTOFF in Hz; RESONANCE, TYPE as they are */
         return i == 0 ? "Hz" : "";
-    if (active_page == PAGE_CLICK)           /* (0.60) CLICK, COLOR in Hz */
+    if (page == PAGE_CLICK)           /* (0.60) CLICK, COLOR in Hz */
         return i == 1 ? "Hz" : "%";
-    if (active_page == PAGE_FLT_MOD)
+    if (page == PAGE_FLT_MOD)
         return i ? "%" : "";
-    if (active_page == PAGE_ENV)             /* (0.59) ATTACK, DECAY, RELEASE in ms */
+    if (page == PAGE_ENV)             /* (0.59) ATTACK, DECAY, RELEASE in ms */
         return "ms";
-    if (active_page == PAGE_ENV_2)           /* (0.58) SUSTAIN, CURVE; 0.59 RANGE */
+    if (page == PAGE_ENV_2)           /* (0.58) SUSTAIN, CURVE; 0.59 RANGE */
         return i == 0 ? "%" : "";
-    if ((active_page == PAGE_OUTPUT && SYNTH_IS_DRUM(track_sel) && i == 2) ||
-        (active_page == PAGE_MOD && i == 2) || (active_page == PAGE_FX_TAPE && i == 0) ||
-        (active_page == PAGE_FX_ECHO && i == 1)) return "";
+    if ((page == PAGE_OUTPUT && SYNTH_IS_DRUM(track_sel) && i == 2) ||
+        (page == PAGE_MOD && i == 2) || (page == PAGE_FX_TAPE && i == 0) ||
+        (page == PAGE_FX_ECHO && i == 1)) return "";
     return "%";
 }
 
@@ -124,7 +124,7 @@ static void dial_ring(int32_t cx, int32_t cy, int32_t r, uint16_t c)
     }
 }
 
-/* A knob of the page's three (K1..K3): its name, its value as text, where its pointer goes (0..25600), whether it
+/* A knob of the page (K1..K4): its name, its value as text, where its pointer goes (0..25600), whether it
  * starts from the middle, a mode under it when that says something (AUX, WORDS, DX). The same on every page: the
  * sound's, MOD, ENV, the effect's; SEQ's TEMPO, SWING, LENGTH (a step held: its NOTE, VELOCITY, LENGTH); GLO's. */
 #define KNOB_AUTO (-1)                       /* a ring alone: AUTO, Plaits' own value */
@@ -139,13 +139,13 @@ typedef struct {
     const char *hint;
 } knob_t;
 
-static void knob_own(uint32_t i, knob_t *k)
+static void knob_page(uint32_t page, uint32_t i, knob_t *k)
 {
     k->hint = "";
     k->centred = 0;
     k->inherit = 0;
     k->value[0] = 0;
-    if (active_page == PAGE_HOME || active_page == PAGE_TEMPO) {   /* (0.36.2: TEMPO's page, HOME's next, the same) */
+    if (page == PAGE_HOME || page == PAGE_TEMPO) {   /* (0.36.2: TEMPO's page, HOME's next, the same) */
         static const char *const HELD[3] = {"NOTE", "VELOCITY", "DURATION"};   /* (0.48: not LENGTH, the
                                                                                  * track's) */
         if (ui.step_held >= 0) {
@@ -181,14 +181,14 @@ static void knob_own(uint32_t i, knob_t *k)
         }
         return;
     }
-    if (IS_ARP_PAGE(active_page)) {          /* the selected track's arp (a drum track has none) */
+    if (IS_ARP_PAGE(page)) {          /* the selected track's arp (a drum track has none) */
         const uint32_t t = track_sel;
-        k->name = PARAM_NAME[active_page][i];
-        if (SYNTH_IS_DRUM(t) || (active_page == PAGE_ARP_2 && i == 2u)) {
+        k->name = PARAM_NAME[page][i];
+        if (SYNTH_IS_DRUM(t) || (page == PAGE_ARP_2 && i == 2u)) {
             k->frac = KNOB_NONE;
             return;
         }
-        if (active_page == PAGE_ARP) {
+        if (page == PAGE_ARP) {
             if (i == 0u) {
                 text_cat(k->value, ARP_MODE_NAME[arp_mode(t)]);
                 k->frac = (int32_t)arp_mode(t) * 25600 / (int32_t)(SEQ_ARP_MODES - 1u);
@@ -209,20 +209,20 @@ static void knob_own(uint32_t i, knob_t *k)
         }
         return;
     }
-    if ((active_page == PAGE_MOD || IS_ENV_PAGE(active_page)) && SYNTH_IS_DRUM(track_sel)) {   /* none */
-        k->name = PARAM_NAME[active_page][i];
+    if ((page == PAGE_MOD || IS_ENV_PAGE(page)) && SYNTH_IS_DRUM(track_sel)) {   /* none */
+        k->name = PARAM_NAME[page][i];
         k->frac = KNOB_NONE;
         return;
     }
-    if (IS_SC_PAGE(active_page)) {
+    if (IS_SC_PAGE(page)) {
         const unsigned q = sc_index(i);
         const int v = seq.pat.sc[track_sel].knob[q], lo = q == SC_RATIO;
-        k->name = PARAM_NAME[active_page][i];
+        k->name = PARAM_NAME[page][i];
         sc_text(q, v, k->value);
         k->frac = (v - lo) * 25600 / ((int)sc_max(q) - lo);
         return;
     }
-    if (active_page == PAGE_MIXER) {         /* the selected track's VOL and SEND, the effect's RETURN */
+    if (page == PAGE_MIXER) {         /* the selected track's VOL and SEND, the effect's RETURN */
         const int32_t v = i == 0u ? set.vol[track_sel] : i == 1u ? set.send[track_sel] : fx_params[FX_HALL];
         k->name = PARAM_NAME[PAGE_MIXER][i];
         int_text(v, k->value);
@@ -231,7 +231,7 @@ static void knob_own(uint32_t i, knob_t *k)
         k->frac = v * 256;
         return;
     }
-    if (active_page == PAGE_MIX_FLT) {       /* the selected track's FILTER, RESONANCE; K3 none */
+    if (page == PAGE_MIX_FLT) {       /* the selected track's FILTER, RESONANCE; K3 none */
         k->name = PARAM_NAME[PAGE_MIX_FLT][i];
         if (i > 1u) {
             k->frac = KNOB_NONE;
@@ -246,7 +246,7 @@ static void knob_own(uint32_t i, knob_t *k)
         k->centred = !i;
         return;
     }
-    if (active_page == PAGE_PAN) {           /* the selected track's PAN; (0.62) a synth track's WIDTH; K3 none */
+    if (page == PAGE_PAN) {           /* the selected track's PAN; (0.62) a synth track's WIDTH; K3 none */
         k->name = PARAM_NAME[PAGE_PAN][i];
         if (i == 1u && track_sel < SYNTH_S_TRACKS) {
             const uint32_t w = set.width[track_sel];
@@ -267,7 +267,7 @@ static void knob_own(uint32_t i, knob_t *k)
         k->centred = 1;
         return;
     }
-    if (active_page == PAGE_SCREEN) {        /* THEME, SKY */
+    if (page == PAGE_SCREEN) {        /* THEME, SKY */
         k->name = PARAM_NAME[PAGE_SCREEN][i];
         if (i == 1u) {
             text_cat(k->value, SKY_NAME[set.sky]);
@@ -283,13 +283,13 @@ static void knob_own(uint32_t i, knob_t *k)
         k->frac = (int32_t)theme_at() * 25600 / (int32_t)(THEMES - 1u);
         return;
     }
-    if (active_page == PAGE_USB || active_page == PAGE_DEMOS || active_page == PAGE_BLE) {   /* (0.42; 0.45: no knob;
+    if (page == PAGE_USB || page == PAGE_DEMOS || page == PAGE_BLE) {   /* (0.42; 0.45: no knob;
                                               * DEMOS' K1, BT's: no dial) */
-        k->name = PARAM_NAME[active_page][i];
+        k->name = PARAM_NAME[page][i];
         k->frac = KNOB_NONE;
         return;
     }
-    if (active_page == PAGE_MIDI) {
+    if (page == PAGE_MIDI) {
         k->name = PARAM_NAME[PAGE_MIDI][i];
         if (i == 0u) {
             channel_text(set.midi_ch[track_sel], k->value);
@@ -303,7 +303,7 @@ static void knob_own(uint32_t i, knob_t *k)
         }
         return;
     }
-    if (active_page == PAGE_GLO) {
+    if (page == PAGE_GLO) {
         k->name = PARAM_NAME[PAGE_GLO][i];
         if (i == 0u) {
             const uint32_t voices = SYNTH_IS_DRUM(track_sel) ? 1u : set.trk_voices[track_sel];
@@ -318,18 +318,18 @@ static void knob_own(uint32_t i, knob_t *k)
         }
         return;
     }
-    const int32_t v = param_value(active_page, i);
-    k->name = param_name(active_page, i);
+    const int32_t v = param_value(page, i);
+    k->name = param_name(page, i);
     if (v < 0) {
         k->frac = KNOB_NONE;
         return;
     }
-    param_text(active_page, i, v, k->value);
-    k->centred = (uint8_t)param_centred(active_page, i);
-    k->hint = dial_hint(i);
+    param_text(page, i, v, k->value);
+    k->centred = (uint8_t)param_centred(page, i);
+    k->hint = dial_hint(page, i);
     if (k->hint[0] == '%' && !k->hint[1])    /* (a percentage goes without saying) */
         k->hint = "";
-    k->frac = v == GRAV_AUTO ? KNOB_AUTO : param_frac(i);
+    k->frac = v == GRAV_AUTO ? KNOB_AUTO : param_frac(page, i, v);
 }
 
 /* (0.62) SEQ held, no step: the pattern's locks shown (on every step) */
@@ -359,9 +359,24 @@ static int32_t mix_shown(uint32_t t, uint32_t p, int32_t own)
  * step's lock of it (marked locked) */
 static void knob_get(uint32_t i, knob_t *k)
 {
-    knob_own(i, k);
+    uint32_t page, slot;
+    knob_address(i, &page, &slot);
+    if (i == 3u && (page == PAGE_TEMPO || page == PAGE_HOME)) {
+        const uint32_t speed = seq.pat.speed >> (2u * track_sel) & 3u;
+        *k = (knob_t){.name = "SPEED", .frac = (int32_t)speed * 25600 / 3, .hint = ""};
+        text_cat(k->value, SPEED_NAME[speed]);
+        return;
+    }
+    if (i == 3u && op_selector()) {
+        *k = (knob_t){.name = "OP", .frac = ui.fm_op[track_sel] * 5120, .hint = "SELECT"};
+        int_text(ui.fm_op[track_sel] + 1, k->value);
+        return;
+    }
+    knob_page(page, slot, k);
+    if (i == 3u && (active_page == PAGE_FX_TAPE || active_page == PAGE_FX_ECHO))
+        k->name = "HALL";
     k->locked = 0;
-    const int p = lock_param(active_page, i);
+    const int p = lock_param(page, slot);
     if (p < 0 || k->frac < 0)
         return;
     const int v = lock_shown(track_sel, (uint32_t)p);
@@ -371,18 +386,18 @@ static void knob_get(uint32_t i, knob_t *k)
     k->frac = p == SEQ_LK_FLT_TYPE || p == SEQ_LK_CURVE || p == SEQ_LK_RANGE ? v * 25600 / lock_top((uint32_t)p)
                                                                               : v * 256;
     k->value[0] = 0;
-    if (active_page == PAGE_PAN)
+    if (page == PAGE_PAN)
         pan_text((uint32_t)v, k->value);
-    else if (active_page == PAGE_MIX_FLT && !i)
+    else if (page == PAGE_MIX_FLT && !slot)
         mix_flt_text((uint32_t)v, k->value, 1);
-    else if (active_page == PAGE_MIX_FLT)
+    else if (page == PAGE_MIX_FLT)
         int_text(v, k->value);
-    else if (active_page == PAGE_MIXER) {
+    else if (page == PAGE_MIXER) {
         int_text(v, k->value);
-        if (i)
+        if (slot)
             text_cat(k->value, "%");
     } else
-        param_text(active_page, i, v, k->value);
+        param_text(page, slot, v, k->value);
 }
 
 static int32_t dial_target(uint32_t i)
@@ -392,17 +407,31 @@ static int32_t dial_target(uint32_t i)
     return k.frac >= 0 ? k.frac : 0;
 }
 
+static uint32_t dial_count(void)
+{
+    uint32_t page, slot;
+    if (active_page == PAGE_SOUND) {
+        grav_control_info_t info;
+        return op_selector() || knob_info(engine_shown(), sound_page_shown() - 1u, 3, &info) ? 4u : 3u;
+    }
+    if (active_page == PAGE_TEMPO || (active_page == PAGE_HOME && ui.step_mode))
+        return ui.step_held < 0 ? 4u : 3u;
+    return IS_SC_PAGE(active_page) || fourth_target(active_page, &page, &slot) ? 4u : 3u;
+}
+
 static void dials_sync(void)
 {
-    const uint32_t id = 1u + ((uint32_t)active_page << 24) + ((uint32_t)track_sel << 16) +
+    const uint32_t count = dial_count();
+    const uint32_t id = 1u + ((count - 3u) << 31) + ((uint32_t)active_page << 24) + ((uint32_t)track_sel << 16) +
                         ((uint32_t)sound_page_shown() << 8) + engine_shown() + ((uint32_t)!!sound_shown() << 7);
     if (ui.dial_id == id) return;
     ui.dial_id = id;
-    for (uint32_t i = 0; i < 3; i++) ui.dial_q8[i] = dial_target(i);
+    ui.dial_dirty = ui.dial_hot = ui.dial_next = 0;
+    for (uint32_t i = 0; i < count; i++) ui.dial_q8[i] = dial_target(i);
     ui.dial_at = plat_ms();
 }
 
-/* the knobs' row on this page: its top, its height (a knob redraws alone in an 80-wide tile of it) and the knobs'
+/* the knobs' row on this page: its top, its height (a knob redraws alone in its tile) and the knobs'
  * radius. (SEQ's are small, in the bottom band: draw_chips) */
 static int32_t knob_row(int32_t *h, int32_t *r)
 {
@@ -453,10 +482,10 @@ static void dial_face(int32_t x, int32_t y, int32_t rr, const knob_t *k, uint32_
     cv_rect(x - 1, y - 1, 2, 2, C_DIM);
 }
 
-/* K1..K3 as knobs, in the manner of the Octatrack's: a thin ring, nine ticks over its 270 degrees (lighter up to
+/* K1..K4 as knobs, in the manner of the Octatrack's: a thin ring, nine ticks over its 270 degrees (lighter up to
  * the value; a centred one's middle tick longer), a pointer easing to the value; the name above, the value under,
  * a mode under that when it says something. Grey and white; the knob being turned grows a little and takes the
- * theme's colour, then settles back. Each in an 80-wide tile of the row: animate_dials redraws one a frame. */
+ * theme's colour, then settles back. Each in a 60- or 80-wide tile of the row: animate_dials redraws one a frame. */
 static void draw_dials(int32_t y0, uint32_t mask, int32_t xoffset)
 {
     int32_t h, r;
@@ -466,21 +495,25 @@ static void draw_dials(int32_t y0, uint32_t mask, int32_t xoffset)
     dials_sync();
     ui.dial_hot &= (uint8_t)~mask;
     ui.dial_dirty &= (uint8_t)~mask;
-    for (uint32_t i = 0; i < 3u; i++) {
+    const uint32_t count = dial_count();
+    const int32_t width = count == 4 ? 60 : 80;
+    for (uint32_t i = 0; i < count; i++) {
         if (!(mask & 1u << i))
             continue;
         knob_t k;
         knob_get(i, &k);
         if (k.frac == KNOB_NONE)
             continue;
-        const int32_t x = 40 + (int32_t)i * 80 - xoffset, y = y0 + cy0;
+        const int32_t x = width / 2 + (int32_t)i * width - xoffset, y = y0 + cy0;
         const int hot = knob_since(i) < 450u;
         ui.dial_hot |= (uint8_t)(hot << i);
-        cv_text(x - text_w(&FONT_XS, k.name) / 2, y0, &FONT_XS, k.name, hot || k.locked ? C_HI : C_GRAY);
+        const felucca_font_t *label = text_w(&FONT_XS, k.name) <= width - 6 ? &FONT_XS : &FONT_T;
+        cv_text(x - text_w(label, k.name) / 2, y0, label, k.name, hot || k.locked ? C_HI : C_GRAY);
         if (k.locked)                        /* locked: a mark before its name */
-            cv_rect(x - text_w(&FONT_XS, k.name) / 2 - 6, y0 + 5, 3, 3, C_HI);
+            cv_rect(x - text_w(label, k.name) / 2 - 5, y0 + 5, 3, 3, C_HI);
         dial_face(x, y, r + knob_grow(i, full), &k, i, hot, 3, 5);
-        const felucca_font_t *font = text_w(&FONT_S, k.value) <= 70 ? &FONT_S : &FONT_XS;
+        const felucca_font_t *font = text_w(&FONT_S, k.value) <= width - 4 ? &FONT_S :
+                                     text_w(&FONT_XS, k.value) <= width - 2 ? &FONT_XS : &FONT_T;
         cv_text(x - text_w(font, k.value) / 2, y + r + 6, font, k.value, k.locked ? C_HI : k.frac >= 0 ? C_WHITE : C_GRAY);
         if (k.hint[0])
             cv_text(x - text_w(&FONT_T, k.hint) / 2, y + r + 24, &FONT_T, k.hint, C_DIM);
@@ -488,8 +521,7 @@ static void draw_dials(int32_t y0, uint32_t mask, int32_t xoffset)
 }
 
 /* SEQ's knobs (TEMPO, SWING, LENGTH; a step held: its NOTE, VELOCITY, LENGTH), small, in the bottom band's first
- * CHIP_H rows: each in an 80-wide tile, its knob at the left, its name and value beside it. They grow as they turn,
- * as the others do. */
+ * CHIP_H rows. Four controls use narrow meters below the values to leave space for text. */
 #define CHIP_Y 2                             /* (in the bottom band) */
 #define CHIP_H 38
 static void draw_chips(int32_t y0, uint32_t mask, int32_t xoffset)
@@ -497,16 +529,27 @@ static void draw_chips(int32_t y0, uint32_t mask, int32_t xoffset)
     dials_sync();
     ui.dial_hot &= (uint8_t)~mask;
     ui.dial_dirty &= (uint8_t)~mask;
-    for (uint32_t i = 0; i < 3u; i++) {
+    const uint32_t count = dial_count();
+    const int32_t width = count == 4 ? 60 : 80;
+    for (uint32_t i = 0; i < count; i++) {
         if (!(mask & 1u << i))
             continue;
         knob_t k;
         knob_get(i, &k);
         if (k.frac == KNOB_NONE)             /* (0.34: none, as ARP 2's K3) */
             continue;
-        const int32_t x = 18 + (int32_t)i * 80 - xoffset, y = y0 + 19;
+        const int32_t x = (count == 4 ? width / 2 : 18) + (int32_t)i * width - xoffset, y = y0 + 19;
         const int hot = knob_since(i) < 450u;
         ui.dial_hot |= (uint8_t)(hot << i);
+        if (count == 4) {
+            const felucca_font_t *font = text_w(&FONT_S, k.value) <= 56 ? &FONT_S :
+                                         text_w(&FONT_XS, k.value) <= 58 ? &FONT_XS : &FONT_T;
+            cv_text(x - text_w(&FONT_T, k.name) / 2, y0 + 1, &FONT_T, k.name, hot || k.locked ? C_HI : C_GRAY);
+            cv_text(x - text_w(font, k.value) / 2, y0 + 14, font, k.value, k.locked ? C_HI : C_WHITE);
+            cv_rect(x - 24, y0 + 34, 48, 2, C_DIM);
+            cv_rect(x - 24, y0 + 34, clamp(ui.dial_q8[i], 0, 25600) * 48 / 25600, 2, hot ? C_HI : C_GRAY);
+            continue;
+        }
         dial_face(x, y, 10 + knob_grow(i, 2), &k, i, hot, 2, 4);
         cv_text(x + 17, y0 + 2, &FONT_T, k.name, hot || k.locked ? C_HI : C_GRAY);
         if (k.locked)                        /* locked: a mark after its name */
@@ -529,7 +572,7 @@ static void draw_knobs(void)
         cv_text(120 - text_w(&FONT_XS, m) / 2, 80, &FONT_XS, m, C_DIM);
         return;
     }
-    draw_dials(knob_row(&h, &r), 7u, 0);
+    draw_dials(knob_row(&h, &r), 15u, 0);
 }
 
 /* Fade background animation from 30 to 78 ms over the busy range.
@@ -558,14 +601,15 @@ static int animate_dials(uint32_t now)
         return 0;                            /* (0.58: a drum track's, no knobs: their tiles would wipe its line) */
     const uint32_t dt = now - ui.dial_at;
     if (dt < 30u) return 0;
+    const uint32_t count = dial_count(), width = count == 4 ? 60 : 80;
     uint32_t hot = 0;
-    for (uint32_t i = 0; i < 3; i++) {
+    for (uint32_t i = 0; i < count; i++) {
         hot |= (knob_since(i) < 450u) << i;
         if (knob_since(i) < 470u)
             ui.dial_dirty |= (uint8_t)(1u << i);   /* (growing, or settling back) */
     }
     ui.dial_dirty |= (uint8_t)(hot ^ ui.dial_hot);
-    for (uint32_t i = 0; i < 3; i++) {
+    for (uint32_t i = 0; i < count; i++) {
         const int32_t target = dial_target(i), delta = target - ui.dial_q8[i];
         if (delta > 12 || delta < -12) {
             ui.dial_q8[i] += delta * (int32_t)(dt < 60u ? dt : 60u) / 80;
@@ -576,25 +620,25 @@ static int animate_dials(uint32_t now)
     if (active_page == PAGE_USB || active_page == PAGE_DEMOS || active_page == PAGE_BLE)   /* (0.45: none) */
         ui.dial_dirty = 0;
     if (!ui.dial_dirty) return 0;
-    /* One 80-wide tile of the row per frame (~2.5 ms SPI), even when a preset changes all three values at once. */
+    /* One tile per frame even when a preset changes all values at once. */
     uint32_t dial = ui.dial_next;
-    for (uint32_t n = 0; n < 3; n++, dial = (dial + 1u) % 3u)
+    for (uint32_t n = 0; n < count; n++, dial = (dial + 1u) % count)
         if (ui.dial_dirty & 1u << dial) break;
-    ui.dial_next = (uint8_t)((dial + 1u) % 3u);
+    ui.dial_next = (uint8_t)((dial + 1u) % count);
     if (active_page == PAGE_HOME && !ui.step_mode)   /* (HOME's terricons: no knobs drawn) */
         return 0;
     if (active_page == PAGE_HOME || IS_MIXER_PAGE(active_page) || IS_FX_PAGE(active_page) || IS_ARP_PAGE(active_page)) {   /* (small: SEQ's at the
                                                                    * page's top, 0.28; the mixer's and, 0.33, the
                                                                    * effect's in the bottom band) */
-        cv_begin(80, CHIP_H, C_BLACK);
-        draw_chips(0, 1u << dial, (int32_t)dial * 80);
-        cv_blit(dial * 80, active_page == PAGE_HOME ? 36u : 180u + CHIP_Y);
+        cv_begin(width, CHIP_H, C_BLACK);
+        draw_chips(0, 1u << dial, (int32_t)dial * width);
+        cv_blit(dial * width, active_page == PAGE_HOME ? 36u : 180u + CHIP_Y);
     } else {
         int32_t h, r;
         const int32_t top = knob_row(&h, &r);
-        cv_begin(80, (uint32_t)h, C_BLACK);
-        draw_dials(0, 1u << dial, (int32_t)dial * 80);
-        cv_blit(dial * 80, 36u + (uint32_t)top);
+        cv_begin(width, (uint32_t)h, C_BLACK);
+        draw_dials(0, 1u << dial, (int32_t)dial * width);
+        cv_blit(dial * width, 36u + (uint32_t)top);
     }
     ui.dial_frames++;
     return 1;

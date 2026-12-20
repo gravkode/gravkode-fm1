@@ -1,0 +1,85 @@
+# K4 stays local. HOME is required to switch patterns.
+wait 800
+turn K4 1
+wait 300
+expect pattern 0
+tap EDIT
+turn K4 -21
+expect param3 79
+soundpage 4
+expect param1 79
+soundpage 2
+turn K4 14
+expect param3 64
+soundpage 3
+expect param0 64
+turn K4 -12
+expect param3 88
+tap LFO
+turn K4 -1
+expect param3 87
+tap ENV
+turn K4 -15
+expect env3 55
+wait 600
+shot four-env.png
+tap SEQ
+turn K4 1
+expect speed 2
+wait 600
+shot speed.png
+turn K4 -1
+tap ENV
+wait 50
+key 0 down 100 0
+wait 30
+turn K4 -10
+wait 150
+expect lk1_23 45
+expect lk1_30 -1
+expect env3 55
+key 0 up
+tap HOME
+tap ARP
+turn K4 -100
+expect arp_gate 5
+tap FX
+turn K4 -20
+expect fx3 50
+tap FX
+turn K4 20
+expect fx0 20
+tap FX
+turn K4 5
+expect fx0 25
+wait 700
+shot echo-four.png
+tap SEL
+turn K4 20
+expect pan 70
+wait 500
+shot mixer-four.png
+tap SEL
+tap SEL
+tap SEL
+turn K4 -5
+expect sc_4 14
+tap SEL
+turn K4 -20
+expect sc_1 55
+turn SELECT 4
+wait 1600
+soundpage 0
+turn K4 -30
+expect param3 70
+soundpage 3
+expect param0 70
+turn K4 12
+soundpage 2
+expect param0 12
+expect pattern 0
+press HOME
+turn K4 1
+release HOME
+wait 500
+expect pattern 1

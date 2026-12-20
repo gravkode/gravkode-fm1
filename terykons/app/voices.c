@@ -111,7 +111,7 @@ static const char *const LFO_DEST_NAME[4] = {"TIMBRE", "MORPH", "PITCH", "CUTOFF
 #define LFO_DEST_CUTOFF 3u
 static uint32_t lfo_destination(int32_t value) { return value > 100 ? LFO_DEST_CUTOFF : (uint32_t)clamp(value / 34, 0, 2); }
 
-static const char *const PARAM_NAME[PAGE_N][3] = {
+static const char *const PARAM_NAME[PAGE_N][4] = {
     {"TIMBRE", "MORPH", "HARMONICS"},
     {"LFO RATE", "LFO DEPTH", "LFO DEST"},
     {"ATTACK", "DECAY", "RELEASE"},
@@ -137,8 +137,8 @@ static const char *const PARAM_NAME[PAGE_N][3] = {
     [PAGE_ENV_2] = {"SUSTAIN", "CURVE", "RANGE"},
     [PAGE_CLICK] = {"CLICK", "COLOR", ""},
     [PAGE_BLE] = {"BLUETOOTH", "", ""},
-    [PAGE_SC] = {"SOURCE", "DEPTH", "THRESH"},
-    [PAGE_SC_TIME] = {"ATTACK", "RELEASE", "RATIO"},
+    [PAGE_SC] = {"SOURCE", "DEPTH", "THRESH", "RELEASE"},
+    [PAGE_SC_TIME] = {"ATTACK", "RELEASE", "RATIO", "DEPTH"},
     [PAGE_MASTER] = {"DRIVE", "WARMTH", "MIX"}
 };
 static const char *const MIDI_IN_NAME[2] = {"SELECTED", "CHANNELS"};
@@ -334,6 +334,7 @@ static float lock_now(uint32_t t, uint32_t p)
 
 static int lock_param(uint32_t page, uint32_t index)   /* a page's knob: its lock (SEQ_LK_*), -1 if it has none */
 {
+    if (index >= 3u) return -1;
     if (page == PAGE_OSC)                    /* (a drum's DRUM page: TUNE, then its knobs 1 and 0) */
         return SYNTH_IS_DRUM(track_sel) ? (index == 0u ? SEQ_LK_TUNE : index == 1u ? SEQ_LK_OSC1 : SEQ_LK_OSC0)
                                         : (int)(SEQ_LK_OSC0 + index);

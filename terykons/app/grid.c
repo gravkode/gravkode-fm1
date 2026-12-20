@@ -226,7 +226,7 @@ static void draw_seq_body(int32_t dy)        /* the strip (rows STRIP_Y on), dra
 static void draw_seq(void)
 {
     if (ui.step_mode)                        /* step mode: its knobs at the page's top */
-        draw_chips(0, 7u, 0);
+        draw_chips(0, 15u, 0);
     draw_seq_body(0);
 }
 

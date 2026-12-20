@@ -116,28 +116,34 @@ SELECT перемикає їх швидко.
 
 <p align="center"><img src="terykons/docs/img/readme-icons.png" width="560" alt="Постер рушіїв: неонова іконка кожного рушія у своєму кольорі, з назвою"></p>
 
-| Кнопка | Сторінка | K1 | K2 | K3 |
-| --- | --- | --- | --- | --- |
-| HOME | HOME (терикони) | TEMPO (30–300 BPM) | SWING (50–75 %) | LENGTH (1–64 кроки) |
-| HOME ще раз | TEMPO (ці ручки на екрані; будь-яка клавіша відстукує темп); HOME ще раз — назад | TEMPO | SWING | LENGTH |
-| EDIT | OSC, далі інші сторінки звуку, FILTER, FLT MOD і OUTPUT (EDIT ще раз; затиснутий із SELECT — стрибок) | TIMBRE | MORPH | HARMONICS |
-| EDIT далі | FILTER (синтової доріжки, 0.52) | CUTOFF (20 Гц – 19,9 кГц) | RESONANCE (резонанс) | TYPE (LP, BP, HP) |
-| EDIT далі | FLT MOD | ENV AMT (від -50 до +50: обвідна на зрізі) | KEY TRACK (0–100 %: за нотою) | — |
-| LFO | MOD (синтової доріжки) | LFO RATE (0,05–20 Гц) | LFO DEPTH (глибина) | LFO DEST (TIMBRE, MORPH, PITCH, CUTOFF) |
-| ENV | ENV (синтової доріжки) | ATTACK (0–2 с) | DECAY (0–2 с, до 70 %) | RELEASE (0–4 с) |
-| GLO | GLO | VOICES доріжки (OFF, MONO, 2, 3, 4; усього чотири) | VELOCITY (ON, OFF) | METRONOME (OFF, REC, COUNT) |
-| GLO ще раз | MIDI | CHANNEL: канал доріжки (OFF, 1–16) | IN (SELECTED, CHANNELS) | CLOCK (OFF, IN, OUT, IN+OUT) |
-| GLO ще раз | USB | Входи комп'ютера: мікс на 1-2, кожна доріжка на своєму, 3–10 (без ручок) | — | — |
-| GLO ще раз | SCREEN | THEME: кольори екрана (AMBER MONO, як приходить, TEAL, AMBER, CYAN, ICE, GREEN, LIME, VIOLET, PINK, RED, MONO) | SKY: небо HOME, FX і шоу (DAY, NIGHT) | SHOW: шоу, коли стільки грає без дотику (OFF, 10 S, 30 S, 1 MIN, 2 MIN) |
-| FX | HALL | AMOUNT (скільки йде в реверб) | TIME (довжина хвоста) | TONE (від темного до яскравого) |
-| FX ще раз | TAPE | QUALITY (DIGITAL, VINTAGE, CLEAN TAPE, DIRTY TAPE) | DIFFUSE | MOD (рух хвоста) |
-| FX ще раз | ECHO | AMOUNT (скільки йде в луну) | TIME (від 1/32 до 1/2, тріолі й з крапкою, у темп) | FEEDBACK (повтори) |
-| ARP | ARP | MODE (OFF, UP, DOWN, UP-DOWN, RANDOM, AS PLAYED, CHORD) | RATE (від 1/32 до 1/2, у темп) | OCTAVES (1–4) |
-| ARP ще раз | ARP 2 | GATE (5–100 %) | HOLD (OFF, ON) | — |
-| GLO ще раз | DEBUG | одне/два ядра | скидання піків і лічильників | MHZ: процесор із наступного ввімкнення (360, 396; SAVE) |
-| SEL | MIXER | VOL (фейдер вибраної доріжки) | SEND (частка в ефект) | RETURN (AMOUNT ревербу HALL); білі клавіші 1–8 — м'ют доріжок, чорні 1–8 — соло |
-| SEL ще раз | PAN | PAN: місце вибраної доріжки (від L50 через C до R50) | — | —; клавіші — м'ют і соло, як у мікшері |
-| SEL ще раз | FILTER (0.52) | FILTER вибраної доріжки (по центру OFF; ліворуч LP, зріз униз; праворуч HP, угору) | RESONANCE | —; клавіші — м'ют і соло, як у мікшері |
+| Кнопка | Сторінка | K1 | K2 | K3 | K4 |
+| --- | --- | --- | --- | --- | --- |
+| HOME | HOME (терикони) | TEMPO (30–300 BPM) | SWING (50–75 %) | LENGTH (1–64 кроки) | — |
+| HOME ще раз | TEMPO (ці ручки на екрані; будь-яка клавіша відстукує темп); HOME ще раз — назад | TEMPO | SWING | LENGTH | SPEED |
+| EDIT | OSC, далі інші сторінки звуку, FILTER, FLT MOD і OUTPUT (EDIT ще раз; затиснутий із SELECT — стрибок) | TIMBRE | MORPH | HARMONICS | LEVEL |
+| EDIT далі | FILTER (синтової доріжки, 0.52) | CUTOFF (20 Гц – 19,9 кГц) | RESONANCE (резонанс) | TYPE (LP, BP, HP) | ENV AMT |
+| EDIT далі | FLT MOD | ENV AMT (від -50 до +50: обвідна на зрізі) | KEY TRACK (0–100 %: за нотою) | VEL | CUTOFF |
+| LFO | MOD (синтової доріжки) | LFO RATE (0,05–20 Гц) | LFO DEPTH (глибина) | LFO DEST (TIMBRE, MORPH, PITCH, CUTOFF) | CUTOFF |
+| ENV | ENV (синтової доріжки) | ATTACK (0–2 с) | DECAY (0–2 с, до 70 %) | RELEASE (0–4 с) | SUSTAIN |
+| GLO | GLO | VOICES доріжки (OFF, MONO, 2, 3, 4; усього чотири) | VELOCITY (ON, OFF) | METRONOME (OFF, REC, COUNT) | — |
+| GLO ще раз | MIDI | CHANNEL: канал доріжки (OFF, 1–16) | IN (SELECTED, CHANNELS) | CLOCK (OFF, IN, OUT, IN+OUT) | — |
+| GLO ще раз | USB | Входи комп'ютера: мікс на 1-2, кожна доріжка на своєму, 3–10 (без ручок) | — | — | — |
+| GLO ще раз | SCREEN | THEME: кольори екрана (AMBER MONO, як приходить, TEAL, AMBER, CYAN, ICE, GREEN, LIME, VIOLET, PINK, RED, MONO) | SKY: небо HOME, FX і шоу (DAY, NIGHT) | SHOW: шоу, коли стільки грає без дотику (OFF, 10 S, 30 S, 1 MIN, 2 MIN) | — |
+| FX | HALL | AMOUNT (скільки йде в реверб) | TIME (довжина хвоста) | TONE (від темного до яскравого) | DIFFUSE |
+| FX ще раз | TAPE | QUALITY (DIGITAL, VINTAGE, CLEAN TAPE, DIRTY TAPE) | DIFFUSE | MOD (рух хвоста) | HALL |
+| FX ще раз | ECHO | AMOUNT (скільки йде в луну) | TIME (від 1/32 до 1/2, тріолі й з крапкою, у темп) | FEEDBACK (повтори) | HALL |
+| ARP | ARP | MODE (OFF, UP, DOWN, UP-DOWN, RANDOM, AS PLAYED, CHORD) | RATE (від 1/32 до 1/2, у темп) | OCTAVES (1–4) | GATE |
+| ARP ще раз | ARP 2 | GATE (5–100 %) | HOLD (OFF, ON) | — | — |
+| GLO ще раз | DEBUG | одне/два ядра | скидання піків і лічильників | MHZ: процесор із наступного ввімкнення (360, 396; SAVE) | — |
+| SEL | MIXER | VOL (фейдер вибраної доріжки) | SEND (частка в ефект) | RETURN (AMOUNT ревербу HALL); білі клавіші 1–8 — м'ют доріжок, чорні 1–8 — соло | PAN |
+| SEL ще раз | PAN | PAN: місце вибраної доріжки (від L50 через C до R50) | — | —; клавіші — м'ют і соло, як у мікшері | — |
+| SEL ще раз | FILTER (0.52) | FILTER вибраної доріжки (по центру OFF; ліворуч LP, зріз униз; праворуч HP, угору) | RESONANCE | —; клавіші — м'ют і соло, як у мікшері | — |
+| SEL | SIDECHAIN | SOURCE | DEPTH | THRESH | RELEASE |
+| SEL | SC TIME | ATTACK | RELEASE | RATIO | DEPTH |
+| SEQ | SEQ | TEMPO | SWING | LENGTH | SPEED |
+| EDIT | 6-OP FM • OP | LEVEL | COARSE | FINE | OP 1–6 |
+
+**6-OP FM** відкривається у QUICK (6 сторінок). Затисни EDIT і поверни K4 вправо для DEEP (15 сторінок) або вліво для QUICK. Для SLIDE спочатку затисни крок, потім EDIT і поверни K4.
 
 SELECT вибирає доріжку (S1–S4, D1–D4), для неї працюють клавіші, ALGO, PRESET, OSC, VOICES і кроки; назва її
 рушія — у шапці. Ручка ALGO вибирає її рушій (на барабанній доріжці: бочка, малий барабан, хай-хет), OCT- і OCT+ —
@@ -152,7 +158,7 @@ SELECT вибирає доріжку (S1–S4, D1–D4), для неї прац�
 повертає до сітки; чорні клавіші 1–8 — доріжки; OCT- / OCT+ —
 сторінки; затиснутий SEQ + крок — довжина; SEQ ще раз — лише вибрана доріжка: ноти синтезатора як піано-рол, усі
 64 кроки барабана; утретє — вихід; затиснуті на 0,4 с SEQ і EDIT показують, що вони роблять), PLAY запускає й зупиняє, REC (на стопі) записує ноти й акорди по кроку,
-а під час гри — наживо. Затиснутий HOME + біла клавіша або ручка K4 — патерн (під час гри — у кінці поточного).
+а під час гри — наживо. Затиснутий HOME + біла клавіша або HOME + K4 — патерн (під час гри — у кінці поточного).
 Вкладки під шапкою показують сторінки відкритої кнопки, поточна залита; кнопка світиться; затиснута — SELECT перестрибує між ними. PLAY блимає зеленим у долю. SEL відкриває мікшер
 із будь-якої сторінки, ще раз — PAN (місце кожної доріжки зліва направо), ще раз — FILTER (фільтр кожної доріжки), ще раз — назад. Коли обидва AMOUNT на 0, в ефект нічого не йде; щойно хвости стихнуть, він вимикається й не
 витрачає процесор.

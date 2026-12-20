@@ -31,6 +31,15 @@ static settings_t legacy_harmonics(void)   /* the settings captured, the drums' 
 int app_host_cmd(const char *cmd, const char *a, const char *b, const char *c, const char *d)
 {
     (void)a; (void)b; (void)c; (void)d;
+    if (!strcmp(cmd, "audition")) {   /* deterministic bank audition on S1 or D1 */
+        unsigned t = atoi(a), engine = atoi(b);
+        int id = atoi(c);
+        if ((t != 0 && t != SYNTH_S_TRACKS) || engine >= GRAV_ENGINE_ALL ||
+            !preset_title(&user_presets, engine, SYNTH_IS_DRUM(t), id))
+            return 0;
+        preset_apply(t, engine, id);
+        return 1;
+    }
     if (!strcmp(cmd, "preset_fail")) { preset_store_test_fail(atoi(a)); return 1; }
     if (!strcmp(cmd, "soundpage")) { sound_activate((uint32_t)atoi(a)); return 1; }
     if (!strcmp(cmd, "redraw")) {            /* the whole screen drawn anew (a part drawn alone, compared) */
@@ -362,7 +371,7 @@ int app_expect(const char *what, int *got)
     else if (!strcmp(what, "lake_moving"))
         *got = lake_moving(plat_ms());
     else if (!strncmp(what, "param", 5))
-        *got = (int)param_value(active_page, (uint32_t)atoi(what + 5) % 3u);
+        *got = (int)param_value(active_page, (uint32_t)atoi(what + 5) % 4u);
     else if (!strcmp(what, "fm_custom"))
         *got = !!(set.controls[track_sel].flags & GRAV_CUSTOM_FM);
     else if (!strcmp(what, "controls_auto")) {   /* the selected track's extra controls all AUTO */

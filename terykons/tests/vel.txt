@@ -155,14 +155,12 @@ said BANK SYNTH
 turn K2 50
 wait 30
 said PHONEME MACHINE
-# (0.64) WORD BANK 6 (SOUND's second page, K1): Terykons' own words, HARMONICS where it was; back to AUTO (OSC
+# (0.64) WORD BANK 6 (SOUND's first page, K4): Terykons' own words, HARMONICS where it was; back to AUTO (OSC
 # again past FILTER, FLT MOD and OUTPUT)
 tap EDIT
 wait 30
-tap EDIT
-wait 30
-expect sound_page 2
-turn K1 7
+expect sound_page 1
+turn K4 7
 wait 30
 said WORD BANK 6
 tap EDIT
@@ -191,9 +189,7 @@ wait 30
 said PHONEME DEVELOPMENT
 tap EDIT
 wait 30
-tap EDIT
-wait 30
-turn K1 -7
+turn K4 -7
 wait 30
 said WORD BANK AUTO
 tap EDIT

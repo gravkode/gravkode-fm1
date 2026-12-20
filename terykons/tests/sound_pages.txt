@@ -94,16 +94,18 @@ turn ALGO 18
 wait 1700
 expect wave 19
 expect fm_custom 0
-expect sound_pages 59
+expect sound_pages 6
 press EDIT
-turn SELECT 8
+turn SELECT 2
 release EDIT
 wait 30
-expect sound_page 8
+expect sound_page 2
 expect page 10
 expect track 0
 shot sound-op1.png
-soundpage 8
+soundpage 2
+turn K4 -6
+expect param3 1
 turn K1 -100 1
 turn K1 10 1
 turn K2 -100 1
@@ -115,7 +117,10 @@ expect param0 10
 expect param1 1
 expect param2 11
 expect fm_custom 1
-soundpage 16
+soundpage 2
+turn K4 -6
+turn K4 1
+expect param3 2
 turn K1 -100 1
 turn K1 20 1
 turn K2 -100 1
@@ -127,7 +132,10 @@ expect param0 20
 expect param1 2
 expect param2 22
 expect fm_custom 1
-soundpage 24
+soundpage 2
+turn K4 -6
+turn K4 2
+expect param3 3
 turn K1 -100 1
 turn K1 30 1
 turn K2 -100 1
@@ -139,7 +147,10 @@ expect param0 30
 expect param1 3
 expect param2 33
 expect fm_custom 1
-soundpage 32
+soundpage 2
+turn K4 -6
+turn K4 3
+expect param3 4
 turn K1 -100 1
 turn K1 40 1
 turn K2 -100 1
@@ -151,7 +162,10 @@ expect param0 40
 expect param1 4
 expect param2 44
 expect fm_custom 1
-soundpage 40
+soundpage 2
+turn K4 -6
+turn K4 4
+expect param3 5
 turn K1 -100 1
 turn K1 50 1
 turn K2 -100 1
@@ -163,7 +177,10 @@ expect param0 50
 expect param1 5
 expect param2 55
 expect fm_custom 1
-soundpage 48
+soundpage 2
+turn K4 -6
+turn K4 5
+expect param3 6
 turn K1 -100 1
 turn K1 60 1
 turn K2 -100 1
@@ -198,32 +215,49 @@ wait 600
 expect wave 19
 expect preset 5
 expect fm_custom 1
-soundpage 8
+soundpage 2
+turn K4 -6
+expect param3 1
 wait 30
 expect param0 10
 expect param1 1
 expect param2 11
-soundpage 16
+soundpage 2
+turn K4 -6
+turn K4 1
+expect param3 2
 wait 30
 expect param0 20
 expect param1 2
 expect param2 22
-soundpage 24
+soundpage 2
+turn K4 -6
+turn K4 2
+expect param3 3
 wait 30
 expect param0 30
 expect param1 3
 expect param2 33
-soundpage 32
+soundpage 2
+turn K4 -6
+turn K4 3
+expect param3 4
 wait 30
 expect param0 40
 expect param1 4
 expect param2 44
-soundpage 40
+soundpage 2
+turn K4 -6
+turn K4 4
+expect param3 5
 wait 30
 expect param0 50
 expect param1 5
 expect param2 55
-soundpage 48
+soundpage 2
+turn K4 -6
+turn K4 5
+expect param3 6
 wait 30
 expect param0 60
 expect param1 6
@@ -256,7 +290,10 @@ expect preset_used1 1
 turn PRESET -1
 wait 30
 expect fm_custom 1
-soundpage 48
+soundpage 2
+turn K4 -6
+turn K4 5
+expect param3 6
 expect param0 60
 expect param1 6
 expect param2 66

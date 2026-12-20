@@ -151,11 +151,11 @@ static std::vector<int32_t> render(unsigned engine, unsigned voices, bool fx_on,
                         for (unsigned op = 0; op < 6; op++) controls[t].value[op * 21 + 16] = 60 + op;
                     } else if (!drum) {
                         for (unsigned page = 0; page < grav_control_pages(current_engine); page++)
-                            for (unsigned knob = 0; knob < 3; knob++) {
+                            for (unsigned knob = 0; knob < 4; knob++) {
                                 grav_control_info_t info;
                                 if (grav_control_info(current_engine, page, knob, &info))
                                     grav_control_write(&controls[t], &info, info.max == 1 ? 1 : info.max == 100 ?
-                                        20 + (page * 3 + knob) * 7 % 70 : (page * 3 + knob) % (info.max + 1));
+                                        20 + (page * 4 + knob) * 7 % 70 : (page * 4 + knob) % (info.max + 1));
                             }
                     }
                     sound[t].controls = &controls[t];
@@ -530,7 +530,7 @@ static bool all_controls() {
                 limits.flags = GRAV_CUSTOM_FM;
             }
             for (unsigned page = 0; page < grav_control_pages(e); page++)
-                for (unsigned knob = 0; knob < 3; knob++) {
+                for (unsigned knob = 0; knob < 4; knob++) {
                     grav_control_info_t info;
                     if (grav_control_info(e, page, knob, &info)) grav_control_write(&limits, &info, extreme ? info.max : 0);
                 }
@@ -539,7 +539,7 @@ static bool all_controls() {
         }
         if (grav_controls_fm(e)) continue;
         for (unsigned page = 0; page < grav_control_pages(e); ++page)
-            for (unsigned knob = 0; knob < 3; ++knob) {
+            for (unsigned knob = 0; knob < 4; ++knob) {
                 grav_control_info_t info;
                 if (!grav_control_info(e, page, knob, &info)) continue;
                 bool changed = false;
@@ -572,7 +572,7 @@ static bool all_controls() {
     c.flags = GRAV_CUSTOM_FM;
     assert(grav_controls_valid(GRAV_ENGINE_SIX_OP_2, &c));
     for (unsigned page = 0; page < grav_control_pages(GRAV_ENGINE_SIX_OP_2); ++page)
-        for (unsigned knob = 0; knob < 3; ++knob) {
+        for (unsigned knob = 0; knob < 4; ++knob) {
             grav_control_info_t info;
             if (!grav_control_info(GRAV_ENGINE_SIX_OP_2, page, knob, &info)) continue;
             const unsigned previous = grav_control_read(&c, &info);

@@ -58,7 +58,7 @@ static void octave_press(int32_t e)
         ui.lock_held = 0;
         ui.step_held = -1;                   /* (0.63: the grid's step held too. Its key let go is not seen after
                                               * this, so it stayed held with no key down: K1..K3 its note, velocity
-                                              * and length, ALGO its COND, K4 its SLIDE, PRESET its sound, until
+                                              * and length, ALGO its COND, EDIT + K4 its SLIDE, PRESET its sound, until
                                               * another step was tapped) */
         lock_hear();
         int_text(ui.view_page + 1, t);

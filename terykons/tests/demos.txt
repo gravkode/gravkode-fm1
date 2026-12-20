@@ -55,7 +55,9 @@ said DEMOS IN 1 2 3 4
 wait 500
 expect bank_live 4
 # AMBIENT (2) cleared, not saved yet: missing, its pattern not empty as saved: K1 puts it into 5, playing
+press HOME
 turn K4 1
+release HOME
 wait 300
 expect pattern 1
 expect bpm 82
@@ -86,7 +88,9 @@ expect patterns_used 29
 expect bpm 82
 tap PLAY
 wait 300
+press HOME
 turn K4 1
+release HOME
 wait 300
 expect pattern 2
 expect bpm 126
@@ -127,7 +131,9 @@ tap PLAY
 wait 300
 expect seq_playing 1
 expect snd_ready 8
+press HOME
 turn K4 1
+release HOME
 wait 300
 expect snd_ready 12
 wait 8600
@@ -148,11 +154,15 @@ expect fx0 20
 expect pattern_dirty 1
 tap HOME
 wait 30
+press HOME
 turn K4 -1
+release HOME
 wait 1500
 expect pattern 0
 expect fx0 21
+press HOME
 turn K4 1
+release HOME
 wait 1500
 expect pattern 1
 expect fx0 20

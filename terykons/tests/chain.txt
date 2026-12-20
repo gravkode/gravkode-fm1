@@ -1,7 +1,7 @@
 # Chains (0.41): HOME held, white keys one after another: those patterns in that order, round, each coming in at the
 # end of the one before (here empty patterns: 16 steps, 2 s at 120 BPM). Stopped, the first at once; playing, queued.
 # (0.41.1) Each pattern once: a key again is not added; stopping ends the chain, the pattern it was on staying. One
-# pattern picked by hand (HOME and one key, K4, a MIDI program change) ends it too. The grid shows it: CHAIN and its
+# pattern picked by hand (HOME and one key, HOME + K4, a MIDI program change) ends it too. The grid shows it: CHAIN and its
 # patterns, the one playing lit.
 #   terykons/build/host/terykons_host terykons/tests/chain.txt terykons/build/host
 wait 600
@@ -103,8 +103,10 @@ expect chain_pos 1
 wait 2000
 expect pattern 1
 expect chain_pos 0
-# K4: one pattern, the chain gone
+# HOME + K4: one pattern, the chain gone
+press HOME
 turn K4 1
+release HOME
 wait 30
 expect chain_n 0
 # a MIDI program change too
