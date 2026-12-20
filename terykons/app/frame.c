@@ -88,6 +88,8 @@ void app_frame(void)
         ui.redraw_band = 0;
         ui.band_frames++;
         draw_bottom();
+    } else if (ui.dial_dirty && now - ui.grid_at < 80u && animate_dials(now)) {
+        /* Give a moving knob a turn before the next decorative frame. */
     } else if (ui.redraw_grid) {
         ui.redraw_grid = 0;
         ui.grid_at = ui.grid_alone_at = now;

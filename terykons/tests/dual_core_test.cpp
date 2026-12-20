@@ -638,7 +638,72 @@ static bool six_op_idle_lfo() {
     return ok;
 }
 
+static void short_strikes() {
+    grav_plaits_init();
+    for (unsigned phase = 1; phase <= 12; ++phase) {
+        for (unsigned n = 1; n <= 12; ++n) {
+            grav_plaits_voice_engine(4, GRAV_ENGINE_SNARE_DRUM);
+            grav_plaits_voice_engine(4, GRAV_ENGINE_BASS_DRUM);
+            grav_plaits_params_t p = {};
+            p.note = 36;
+            p.timbre = p.morph = p.harmonics = 0.5f;
+            p.accent = 1;
+            float out[24], aux[24], peak = 0;
+            grav_plaits_render(4, &p, out, aux, phase);
+            p.strike = p.gate = 1;
+            grav_plaits_render(4, &p, out, aux, n);
+            assert(grav_plaits_pending(4) == (phase + n <= 12));
+            p.strike = p.gate = 0;
+            for (unsigned k = 0; k < 24; ++k) {
+                grav_plaits_render(4, &p, out, aux, 24);
+                for (float sample : out) peak = std::max(peak, std::fabs(sample));
+            }
+            assert(peak > 0.01f && !grav_plaits_pending(4));
+        }
+    }
+    std::puts("PASS: KICK at all 144 FIFO phases and short span lengths");
+}
+
+static void fader_glide() {
+    synth_t synth;
+    grav_engine_t dsp;
+    synth_init(&synth);
+    synth_envelopes(&synth, 0, 0, 0.7f, 1, 44100);
+    grav_engine_init(&dsp);
+    grav_dual_core = 0;
+    grav_sound_t sound[SYNTH_TRACKS] = {};
+    grav_fx_params_t fx = {};
+    int32_t out[512];
+    auto render = [&](unsigned n) {
+        grav_engine_render_tracks(&dsp, out, n, &synth, 3200, sound, 0, &fx);
+    };
+    synth_track_note_on(&synth, 0, 60, 100);
+    sound[0].manual_gain = 1;
+    sound[0].gain = 1.0f;
+    render(256);
+    unsigned v = 0;
+    while (v < SYNTH_VOICES_MAX && !synth.voice[v].gate) ++v;
+    assert(v < SYNTH_VOICES_MAX && dsp.fader[v] == 1 && !dsp.ramp[v]);
+    sound[0].gain = 0;
+    render(44);
+    assert(dsp.ramp[v] == 44 && std::fabs(dsp.fader[v] - 0.5f) < 1e-6f);
+    render(43);
+    assert(dsp.ramp[v] == 1);
+    render(1);
+    assert(!dsp.ramp[v] && dsp.fader[v] == 0);
+    sound[0].gain = 1;
+    render(12);
+    assert(dsp.ramp[v] == 76);
+    sound[0].manual_gain = 0;
+    sound[0].gain = 0.25f;
+    render(1);
+    assert(!dsp.ramp[v] && dsp.fader[v] == 0.25f);
+    std::puts("PASS: split fader glide and immediate volume locks");
+}
+
 int main() {
+    fader_glide();
+    short_strikes();
     if (!six_op_idle_lfo()) return 1;
     if (!all_controls()) return 1;
     if (!preset_audio()) return 1;

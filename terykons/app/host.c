@@ -184,6 +184,8 @@ int app_expect(const char *what, int *got)
         *got = (int)grav_dual_core;
     else if (!strcmp(what, "worker_jobs"))
         *got = (int)grav_debug.jobs;
+    else if (!strcmp(what, "worker_voices"))
+        *got = __builtin_popcount(grav_debug.masks[1]);
     else if (!strcmp(what, "worker_mask"))
         *got = (int)grav_debug.masks[1];
     else if (!strcmp(what, "fx_core"))       /* the core the effect ran on: 1 CPU1, a chunk behind the voices */

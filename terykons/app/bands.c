@@ -46,6 +46,18 @@ static void text_fit(int32_t x, int32_t y, int32_t room, const char *s, uint16_t
     cv_text(x, y + 2, &FONT_T, t, c);
 }
 
+/* A fault stays visible until DEBUG reset. The label also works in mono. */
+static const char *cpu_label(void)
+{
+    return ui.xruns ? "XR" : ui.shed ? "SH" : ui.peak_pct >= 90u ? "PK" : "CPU";
+}
+
+static uint16_t cpu_ink(void)
+{
+    return ui.xruns ? C_RED : ui.shed ? RGB(255, 144, 30) :
+           ui.peak_pct >= 90u ? RGB(255, 220, 48) : C_HI;
+}
+
 static void draw_cpu(int32_t x, int32_t y)   /* the render's load; red once a render ran late (heard: a crackle) */
 {
     char t[8];
@@ -53,10 +65,10 @@ static void draw_cpu(int32_t x, int32_t y)   /* the render's load; red once a re
         band_wide = 0;
         return;
     }
-    cv_text(x, y, &FONT_XS, "CPU", C_GRAY);
-    int_text((int32_t)ui.cpu, t);
+    cv_text(x, y, &FONT_XS, cpu_label(), C_GRAY);
+    int_text((int32_t)(ui.peak_pct >= 90u ? ui.peak_pct : ui.cpu), t);
     text_cat(t, "%");
-    cv_text(x + 26, y, &FONT_XS, t, ui.xruns ? C_RED : C_HI);
+    cv_text(x + 26, y, &FONT_XS, t, cpu_ink());
 }
 
 /* the track's line, its top at y: the track and its engine; MUTE or SOLO after them (0.26: muted, or another soloed;
@@ -225,10 +237,10 @@ static void draw_home_band(void)
             silent || seq.mute >> tr & 1u ? C_RED : C_HI);
     {                                        /* CPU over the level, their edges in line */
         char c[8];
-        int_text((int32_t)ui.cpu, c);
+        int_text((int32_t)(ui.peak_pct >= 90u ? ui.peak_pct : ui.cpu), c);
         text_cat(c, "%");
-        cv_text(LEVEL_X, 1, &FONT_XS, "CPU", C_GRAY);
-        cv_text(LEVEL_X + 40 - text_w(&FONT_XS, c), 1, &FONT_XS, c, ui.xruns ? C_RED : C_HI);
+        cv_text(LEVEL_X, 1, &FONT_XS, cpu_label(), C_GRAY);
+        cv_text(LEVEL_X + 40 - text_w(&FONT_XS, c), 1, &FONT_XS, c, cpu_ink());
     }
     draw_level(LEVEL_X, LEVEL_Y);
     if (ui.shown_count) {                    /* counting in: the beats to come */

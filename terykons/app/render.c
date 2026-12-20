@@ -248,6 +248,8 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
 #else
     int16_t *const trk = 0;
 #endif
+    /* Keep DEBUG comparable with the platform block time when events split it. */
+    uint32_t syn0 = 0, syn1 = 0, effect = 0, wait = 0;
     while (pos < n) {
         while (k < ne && ev[k].at <= pos)
             seq_apply(&ev[k++]);
@@ -260,8 +262,16 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
         const uint32_t end = j < ne && ev[j].at < n ? ev[j].at : n;
         grav_usb_out = trk ? trk + GRAV_USB_CH * pos : 0;
         render_span(lr + 2u * pos, end - pos, master_q12, &fx);
+        syn0 += grav_debug.voice_us[0];
+        syn1 += grav_debug.voice_us[1];
+        effect += grav_debug.fx_us;
+        wait += grav_debug.wait_us;
         pos = end;
     }
+    grav_debug.voice_us[0] = syn0;
+    grav_debug.voice_us[1] = syn1;
+    grav_debug.fx_us = effect;
+    grav_debug.wait_us = wait;
     grav_usb_out = 0;
     while (k < ne)
         seq_apply(&ev[k++]);
@@ -357,11 +367,13 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
                                                                                        * (0.53: locked too) */
             sound[t].mix_flt = f == MIX_FLT_OFF ? GRAV_FLT_OFF : f < MIX_FLT_OFF ? GRAV_FLT_LP : GRAV_FLT_HP;
             sound[t].mix_cut = mix_cutoff(f);
-            sound[t].mix_damp = 2.0f * fm_exp2f(-(float)locked(t, SEQ_LK_MIX_RES, set.mix_res[t]) * 0.04f);   /* (Q
+            sound[t].mix_damp = f == MIX_FLT_OFF ? 2.0f : 2.0f * fm_exp2f(-(float)locked(t, SEQ_LK_MIX_RES, set.mix_res[t]) * 0.04f);   /* (Q
                                                                                        * 0.5 .. 8) */
         }
         {
             const float vol = lockedf(t, SEQ_LK_VOL, set.vol[t]);
+            sound[t].manual_gain = !((lock_heard[t].mask | lock_seq[t].mask | lock_pat[t].mask) &
+                                     (1u << SEQ_LK_VOL));
             sound[t].gain = vol * vol * 0.0001f;   /* its fader, squared (100: 1, exactly) */
         }
         for (uint32_t i = 0; i < 3; i++)

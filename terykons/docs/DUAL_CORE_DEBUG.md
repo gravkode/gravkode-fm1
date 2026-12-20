@@ -8,13 +8,18 @@ See [the measured hardware results](DUAL_CORE_RESULTS.md) for the installed buil
 CPU0 handles input, MIDI, the UI, its share of the active Plaits voices, MASTER and the limiter.
 Releases still count as active until silent. Since **0.14.1** the split depends on the effect:
 
-- **Beads off** (bypassed): CPU1 renders the other active voices for the whole block in one job (four voices:
-  2 + 2; three: 2 + 1; one: CPU0 alone, no job). CPU0 joins CPU1, mixes and passes the mix through.
+- **Beads off** (bypassed): CPU1 renders the other active voices for the whole block in one job.
+  A single voice stays on CPU0. CPU0 joins CPU1, mixes and passes the mix through.
 - **Beads on** (or fading out): CPU1 runs Beads, one 24-sample chunk behind the voices. Job c renders CPU1's
   voices' chunk c (if any) and takes chunk c-1 of the mix through Beads, while CPU0 renders its voices' chunk c;
   CPU0 joins each job before handing over the next (about 12 jobs a block). The voices go to the core with less
   work by the last blocks' timings (Beads' time counts on CPU1), so with a heavy Beads they often all stay on
   CPU0 (MASK1 0).
+
+In 0.67 the scheduler assigns the most expensive voices first. Each voice has its own
+smoothed estimate, updated from spans of at least 96 samples. Different engines can
+give a 3 + 1 split with four voices. The mix order is unchanged. Synthesis, wait and
+effect times include all spans in the block. See [0.67 measurements](PERFORMANCE_0.67.md).
 
 CPU0 joins CPU1 before mixing into the output, returning from the audio interrupt, changing engines or writing
 flash. No extra audio block of latency is introduced.

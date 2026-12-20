@@ -143,8 +143,9 @@ From the top:
   the mixer's pages (MIXER, PAN, FILTER), the effect's and the arp's small too, in the bottom band.
 - **The bottom band:** the page's state (a sound page: EDIT NEXT TAB, EDIT + SELECT JUMP); OCT (the octave), PRESET
   (the selected sound, or CUSTOM after editing), VOL (MASTER); a message, or the last MIDI message in and where from
-  (USB or TRS); CPU, the share of its time the sound takes: it turns red once a block of sound came late (heard as a
-  crackle), until the next power-on. In step mode one line: PLAY or STOP, REC or STEP (the track alone: its name and
+  (USB or TRS). CPU shows average audio load. From 90% the display shows the peak (PK, yellow).
+  SH (orange) means a voice was dropped to stay on time. XR (red) means an audio block ran late.
+  Turn K2 on DEBUG to clear the counters and peak. In step mode one line: PLAY or STOP, REC or STEP (the track alone: its name and
   NOTES, a drum's STEPS), the pattern, UNSAVED, and CPU (the engine is in the header). In step mode on another page,
   the page's state is the 16 steps on the white keys and STEP. On the mixer's pages, the effect's and the arp's:
   the page's knobs, small, and under them what the mixer's keys do, ECHO's time and whether the effect is on, or the
@@ -1457,7 +1458,7 @@ choices are temporary.
 **396 MHz.** DEBUG's K3 picks the CPU's clock for the next start: 360 MHz (the FM-1's own, as it comes) or 396 MHz, a
 tenth more time for the sound. SAVE keeps it, as GLO's settings; switch the FM-1 off and on and DEBUG shows MHZ 396
 (NEXT 396 until then; the bottom band says CPU 396 MHZ: SAVE, RESTART). 396 is above what JieLi rate the chip for in
-mass production, and Terykons at 396 is not yet measured on an FM-1: try it, and go back if anything is wrong. An FM-1
+mass production. A short playback test on one FM-1 cannot establish long-term stability. An FM-1
 whose start fails starts at 360 the next time (fm1-base's boot guard), and DEBUG shows MHZ 360; turn K3 back, SAVE.
 The simulator and the browser always run as at 360.
 
@@ -1475,8 +1476,9 @@ its time, Terykons takes a voice: a synth track's before a drum's; one let go fi
 3 ms, so there is no click, and the last voice sounding is never taken (nor MONO's one voice). The average CPU display
 can stay below 90% even when short peaks trigger protection. A released voice that is silent costs nothing.
 
-DEBUG's PEAK, OVER, SHED and XRUN distinguish peaks, protection cuts and missed audio deadlines. The footer CPU turns
-red once a block is late and remains red until power-on. Fewer VOICES, a lighter engine, or the effect off can reduce
+DEBUG's PEAK, OVER, SHED and XRUN distinguish peaks, protection cuts and missed audio deadlines. The footer shows
+the peak from 90% (PK), a protective cut (SH) or a missed deadline (XR) until DEBUG K2 or restart.
+Fewer VOICES, a lighter engine, or the effect off can reduce
 load. Two cores increase capacity but do not guarantee four voices and four drums at every FX setting.
 
 See [DEBUG controls and fields](https://github.com/gravkode/gravkode-fm1/blob/main/terykons/docs/DUAL_CORE_DEBUG.md) and [measured hardware results](https://github.com/gravkode/gravkode-fm1/blob/main/terykons/docs/DUAL_CORE_RESULTS.md).

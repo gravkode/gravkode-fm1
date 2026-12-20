@@ -36,6 +36,10 @@
 // Terykons: the sound editor's independent controls in Render (engine.h GravExtra, GravFlag): each 255, AUTO,
 // keeps Plaits' own value, so a sound left alone renders as on Plaits.
 
+extern "C" {
+#include "plat.h"
+}
+
 namespace plaits {
 
 using namespace std;
@@ -125,10 +129,10 @@ inline float TerrainLookupWT(float x, float y, int bank) {
 
 inline float Squash(float x, float a) {
   x *= a;
-  return x / (1.0f + fabsf(x));
+  return x / (1.0f + __builtin_fabsf(x));
 }
 
-inline float WaveTerrainEngine::Terrain(float x, float y, int terrain_index) {
+PLAT_RAM_CODE __attribute__((noinline)) float WaveTerrainEngine::Terrain(float x, float y, int terrain_index) {
   // The Sine function only works for a positive argument.
   // Thus, all calls to Sine include a positive offset of the argument!
   const float k = 4.0f;
@@ -155,14 +159,14 @@ inline float WaveTerrainEngine::Terrain(float x, float y, int terrain_index) {
       {
         const float xy = x * y;
         const float xys = (x - 0.25f) * (y + 0.25f);
-        return Sine(k + xy / (2.0f + fabsf(5.0f * xys)) * 6.366f);
+        return Sine(k + xy / (2.0f + __builtin_fabsf(5.0f * xys)) * 6.366f);
       }
       break;
     case 4:
       {
         return Sine(
-          0.159f / (0.170f + fabsf(y - 0.25f)) + \
-          0.477f / (0.350f + fabsf((x + 0.5f) * (y + 1.5f))) + k);
+          0.159f / (0.170f + __builtin_fabsf(y - 0.25f)) + \
+          0.477f / (0.350f + __builtin_fabsf((x + 0.5f) * (y + 1.5f))) + k);
       }
       break;
     case 5:
@@ -180,7 +184,7 @@ inline float WaveTerrainEngine::Terrain(float x, float y, int terrain_index) {
   return 0.0f;
 }
 
-void WaveTerrainEngine::Render(
+PLAT_RAM_CODE void WaveTerrainEngine::Render(
     const EngineParameters& parameters,
     float* out,
     float* aux,
@@ -225,7 +229,7 @@ void WaveTerrainEngine::Render(
     for (size_t j = 0; j < kOversampling; ++j) {
       const float px = path_x[ij] * cs - path_y[ij] * sn;
       const float py = path_x[ij] * sn + path_y[ij] * cs;
-      float x = px * GravExtra(parameters, 2, 1.0f - fabsf(x_offset)) + x_offset;
+      float x = px * GravExtra(parameters, 2, 1.0f - __builtin_fabsf(x_offset)) + x_offset;
       float y = py * GravExtra(parameters, 1, 1.0f) + (GravExtra(parameters, 0, 0.5f) - 0.5f) * 1.9f;
       if (edited) {
         CONSTRAIN(x, -0.999f, 0.999f);

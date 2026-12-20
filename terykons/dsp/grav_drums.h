@@ -14,6 +14,9 @@
  * C++ only (dsp/grav_plaits.cpp builds them in the drum voices' slots). */
 #pragma once
 #include <algorithm>
+extern "C" {
+#include "plat.h"
+}
 
 #include "plaits/dsp/dsp.h"
 #include "plaits/dsp/drums/analog_bass_drum.h"
@@ -53,7 +56,7 @@ class Drum : public plaits::Engine {
       out[i] *= level;
     }
   }
-  static void Silence(float* aux, size_t size) { std::fill(aux, aux + size, 0.0f); }
+  static void Silence(float* aux, size_t size) { for (size_t i = 0; i < size; ++i) aux[i] = 0.0f; }
   // (0.60) CLICK over the hit: a burst of noise, the same on every hit (as a sample's), falling to a third in 3 ms,
   // through a band pass at COLOR's centre (400 Hz .. 10 kHz: a knock .. a tick); CLICK its level (squared: 25 a
   // touch, 75 a deep kick's as clicky as a club record's), the hit's accent too. CLICK 0: nothing done, the drum
@@ -101,7 +104,7 @@ class Kick : public Drum {
     synthetic_.Init();
     overdrive_.Init();
   }
-  virtual void Render(const plaits::EngineParameters& p, float* out, float* aux, size_t size,
+  virtual PLAT_RAM_CODE void Render(const plaits::EngineParameters& p, float* out, float* aux, size_t size,
                       bool* already_enveloped) {
     const float f0 = plaits::NoteToFrequency(p.note);
     const float punch = shape[0], sweep = shape[1], drive = shape[2];
@@ -159,7 +162,7 @@ class Hat : public Drum {
     overdrive_.Init();
     temp_ = allocator->Allocate<float>(plaits::kMaxBlockSize * 2);
   }
-  virtual void Render(const plaits::EngineParameters& p, float* out, float* aux, size_t size,
+  virtual PLAT_RAM_CODE void Render(const plaits::EngineParameters& p, float* out, float* aux, size_t size,
                       bool* already_enveloped) {
     const float f0 = plaits::NoteToFrequency(p.note);
     if (!second_) {                  // (0.61) CLEAN: the voice's HARMONICS

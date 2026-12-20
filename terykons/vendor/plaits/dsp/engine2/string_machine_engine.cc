@@ -35,6 +35,10 @@
 // Terykons: the sound editor's independent controls in Render (engine.h GravExtra, GravFlag): each 255, AUTO,
 // keeps Plaits' own value, so a sound left alone renders as on Plaits.
 
+extern "C" {
+#include "plat.h"
+}
+
 namespace plaits {
 
 using namespace std;
@@ -85,7 +89,7 @@ void StringMachineEngine::ComputeRegistration(
   }
 }
 
-void StringMachineEngine::Render(
+PLAT_RAM_CODE void StringMachineEngine::Render(
     const EngineParameters& parameters,
     float* out,
     float* aux,
@@ -132,7 +136,7 @@ void StringMachineEngine::Render(
   }
 
   // Ensemble FX.
-  const float amount = fabsf(parameters.timbre - 0.5f) * 2.0f;
+  const float amount = __builtin_fabsf(parameters.timbre - 0.5f) * 2.0f;
   const float depth = 0.35f + 0.65f * parameters.timbre;
   ensemble_.set_amount(GravExtra(parameters, 1, amount));
   ensemble_.set_depth(GravExtra(parameters, 2, depth));

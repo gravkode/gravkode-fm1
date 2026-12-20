@@ -37,6 +37,10 @@ using namespace std;
 // Terykons: the sound editor's independent controls in Render (engine.h GravExtra, GravFlag): each 255, AUTO,
 // keeps Plaits' own value, so a sound left alone renders as on Plaits.
 
+extern "C" {
+#include "plat.h"
+}
+
 namespace plaits {
 
 using namespace std;
@@ -60,7 +64,7 @@ void VirtualAnalogVCFEngine::Reset() {
   
 }
 
-void VirtualAnalogVCFEngine::Render(
+PLAT_RAM_CODE void VirtualAnalogVCFEngine::Render(
     const EngineParameters& parameters,
     float* out,
     float* aux,
@@ -80,7 +84,7 @@ void VirtualAnalogVCFEngine::Render(
   if (parameters.extra && parameters.extra[0] != 255) pw = 0.5f + 0.48f * GravExtra(parameters, 0, 0.5f);
   shape = GravExtra(parameters, 4, shape);
   
-  float sub_gain = max(fabsf(parameters.morph - 0.5f) - 0.3f, 0.0f) * 5.0f;
+  float sub_gain = max(__builtin_fabsf(parameters.morph - 0.5f) - 0.3f, 0.0f) * 5.0f;
 
   sub_gain = GravExtra(parameters, 1, sub_gain);
   oscillator_.Render(f0, pw, shape, out, size);
@@ -94,7 +98,7 @@ void VirtualAnalogVCFEngine::Render(
   stage2_gain = GravExtra(parameters, 2, stage2_gain);
   
   const float resonance = 2.667f * \
-      max(fabsf(parameters.harmonics - 0.5f) - 0.125f, 0.0f);
+      max(__builtin_fabsf(parameters.harmonics - 0.5f) - 0.125f, 0.0f);
   const float resonance_sqr = resonance * resonance;
   const float q = resonance_sqr * resonance_sqr * 48.0f;
   float gain = (parameters.harmonics - 0.7f) + 0.85f;

@@ -89,7 +89,7 @@ class VariableShapeOscillator {
   }
   
   template<bool enable_sync, bool output_phase>
-  void Render(
+  __attribute__((always_inline)) void Render(
       float master_frequency,
       float frequency,
       float pw,

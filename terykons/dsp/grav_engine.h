@@ -28,8 +28,10 @@ typedef struct {
     uint32_t strikes_seen[SYNTH_VOICES_MAX];   /* each voice's strikes count at the last render */
     uint8_t asleep[SYNTH_VOICES_MAX];    /* quiet and let go: not rendered until its next note (the CPU, the battery) */
     uint32_t fade_left[SYNTH_VOICES_MAX];   /* taken by the overload protection: samples of its fade-out left */
-    int32_t voice_cost, fx_cost;         /* a voice's block and the effect's, in plat_ticks24 ticks (smoothed): the
-                                          * cores' split */
+    uint32_t cost[SYNTH_VOICES_MAX], fx_cost;  /* measured ticks per 256 frames */
+    uint8_t engine[SYNTH_VOICES_MAX];
+    float fader[SYNTH_VOICES_MAX];
+    uint8_t ramp[SYNTH_VOICES_MAX];
 } grav_engine_t;
 
 /* a track's sound: its engine and Plaits' three knobs (the LFO's share in) */
@@ -44,6 +46,7 @@ typedef struct {
     float send;                          /* (0.26) its share through the effect, 0..1; the rest goes past it, dry. 1
                                           * (every track): the whole mix through it, as before */
     float gain;                          /* (0.27) the mixer's fader on it, 0..1 (1: as before, sample for sample) */
+    uint8_t manual_gain;                 /* glide manual edits only, never sequencer locks */
     float pan;                           /* (0.43) its place in the stereo, -1 left .. 0 centre .. 1 right: its dry
                                           * sound's (the effect's send stays mono). Every track at 0: as before,
                                           * sample for sample */

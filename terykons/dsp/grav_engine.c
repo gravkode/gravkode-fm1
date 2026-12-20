@@ -26,7 +26,7 @@ volatile uint32_t grav_debug_reset;
 volatile float grav_track_peak[SYNTH_TRACKS];
 volatile float grav_track_load[SYNTH_TRACKS];
 int16_t *grav_usb_out;
-static float soft_limit(float x);
+static inline __attribute__((always_inline)) float soft_limit(float x);
 
 /* The render, on one core or two (CPU0: the audio interrupt; CPU1: the worker, one job at a time).
  *   The effect off: CPU1 renders its share of the voices for the whole block in one job while CPU0 renders the
@@ -49,6 +49,8 @@ static struct {
     float out[SYNTH_VOICES_MAX][GRAV_RENDER_FRAMES];
     float mix[GRAV_RENDER_FRAMES], fx_l[GRAV_RENDER_FRAMES], fx_r[GRAV_RENDER_FRAMES];
     float send[SYNTH_VOICES_MAX];        /* (0.26) each voice's track's share through the effect */
+    float gain_before[SYNTH_VOICES_MAX], gain_step[SYNTH_VOICES_MAX];
+    uint32_t ramp[SYNTH_VOICES_MAX];
     float gain[SYNTH_VOICES_MAX];        /* (0.27) and its fader */
     float pan_l[SYNTH_VOICES_MAX], pan_r[SYNTH_VOICES_MAX];   /* (0.43) and its pan's gains (1, 1 at the centre) */
     uint8_t flt[SYNTH_VOICES_MAX];       /* (0.52) and its filter (GRAV_FLT_*), its cutoff, the envelope's and the
@@ -192,15 +194,24 @@ static void render_chunk(uint32_t core, uint32_t c)
             work.p[v].strike = 0;
             if (work.flt[v])                 /* (0.52) */
                 voice_filter(v, voice, out, count);
+            const float gain = base < work.ramp[v] ? 1.0f : work.gain[v];
             for (uint32_t j = 0; j < count; ++j) {
                 const float level = envelope_process(&voice->env);
                 float sample = out[j] * ((work.own_envelope[v] ? 1.0f : level) *
-                                         (GRAV_VOICE_GAIN * voice->velocity)) * work.gain[v];   /* (x 1: exact) */
+                                         (GRAV_VOICE_GAIN * voice->velocity)) * gain;   /* (x 1: exact) */
                 if (fade) {
                     const uint32_t i = base + j;
                     sample *= i < fade ? (float)(fade - i) * (1.0f / (float)GRAV_SHED_FADE) : 0.0f;
                 }
                 row[j] = sample;
+            }
+            if (base < work.ramp[v]) {
+                const uint32_t left = work.ramp[v] - base;
+                const uint32_t stop = left < count ? left : count;
+                for (uint32_t j = 0; j < stop; ++j)
+                    row[j] *= work.gain_before[v] + work.gain_step[v] * (float)(base + j + 1u);
+                for (uint32_t j = stop; j < count; ++j)
+                    row[j] *= work.gain[v];
             }
             if (work.mix_flt[v])             /* (0.52) the mixer's filter: as on its track's bus */
                 svf_run(&mix_state[v], work.mix_flt[v], work.mix_g[v], work.mix_d[v], row, count);
@@ -244,7 +255,7 @@ static void finite_chunk(float *x, uint32_t count)
  * Smooth the controls at 44.1 kHz. A zero drive or blend settles to exact bypass. */
 static struct { float drive, warmth, wet, low[2]; } color_bus;
 
-static float color_sample(float x, uint32_t ch, float drive, float warmth, float wet)
+static inline __attribute__((always_inline)) float color_sample(float x, uint32_t ch, float drive, float warmth, float wet)
 {
     /* Extra gain in the final third flattens transients into a hard grind. */
     const float grit = fm_maxf(0.0f, (drive - 0.65f) * 2.857143f);
@@ -259,11 +270,12 @@ static float color_sample(float x, uint32_t ch, float drive, float warmth, float
     return x + wet * (y + warmth * 0.72f * (low - y) - x);
 }
 
-static void color_mix(uint32_t base, uint32_t count)
+static PLAT_RAM_CODE __attribute__((noinline)) void color_mix(uint32_t base, uint32_t count)
 {
     const grav_fx_params_t *p = work.fx;
     if (!p) return;
-    const float wet = p->blend * fm_minf(1.0f, p->drive * 3.0f);
+    const float amount = p->drive * 3.0f;
+    const float wet = p->blend * (1.0f < amount ? 1.0f : amount);
     if (wet == 0.0f && color_bus.wet < 0.00001f) {
         color_bus.wet = color_bus.low[0] = color_bus.low[1] = 0.0f;
         color_bus.drive = p->drive;
@@ -277,6 +289,38 @@ static void color_mix(uint32_t base, uint32_t count)
         work.fx_l[i] = color_sample(work.fx_l[i], 0, color_bus.drive, color_bus.warmth, color_bus.wet);
         work.fx_r[i] = color_sample(work.fx_r[i], 1, color_bus.drive, color_bus.warmth, color_bus.wet);
     }
+}
+
+/* Split stems directly into the interleaved USB buffer. A single voice
+ * needs no temporary mix. Preserve sum order for polyphonic tracks. */
+static PLAT_RAM_CODE __attribute__((noinline)) void usb_chunk(uint32_t base, uint32_t count)
+{
+#define USB16(x) ((int16_t)(soft_limit((x) * (GRAV_USB_GAIN * GRAV_OUT_FULL / GRAV_FULL_SCALE)) * 32767.0f))
+    int16_t *o = grav_usb_out + GRAV_USB_CH * base;
+    for (uint32_t j = 0; j < count; ++j) {
+        o[j * GRAV_USB_CH] = USB16(work.fx_l[base + j]);
+        o[j * GRAV_USB_CH + 1u] = USB16(work.fx_r[base + j]);
+    }
+    for (uint32_t t = 0; t < SYNTH_TRACKS; ++t) {
+        float sum[GRAV_PLAITS_BLOCK];
+        const float *src = 0;
+        for (uint32_t bits = work.live; bits; bits &= bits - 1u) {
+            const uint32_t v = (uint32_t)__builtin_ctz(bits);
+            if (work.synth->voice_track[v] != t) continue;
+            const float *row = &work.out[v][base];
+            if (!src) {
+                src = row;
+                continue;
+            }
+            for (uint32_t j = 0; j < count; ++j)
+                sum[j] = src[j] + row[j];
+            src = sum;
+        }
+        int16_t *dst = o + 2u + t;
+        for (uint32_t j = 0; j < count; ++j)
+            dst[j * GRAV_USB_CH] = src ? USB16(src[j]) : 0;
+    }
+#undef USB16
 }
 
 /* chunk c of the mix (every voice rendered, in order) through the effect */
@@ -294,26 +338,25 @@ static void effect_chunk(uint32_t c)
         float gl[SYNTH_S_TRACKS] = {1.0f, 1.0f, 1.0f, 1.0f}, gr[SYNTH_S_TRACKS] = {1.0f, 1.0f, 1.0f, 1.0f};
         if (work.widened)
             memset(ts, 0, sizeof ts);
-        for (uint32_t j = 0; j < count; ++j) {
-            float sample = 0.0f, l = 0.0f, r = 0.0f;
-            for (uint32_t v = 0; v < SYNTH_VOICES_MAX; ++v)
-                if (work.live & (1u << v)) {
-                    const float x = work.out[v][base + j];
-                    sample += work.split ? x * work.send[v] : x;
-                    l += x * work.pan_l[v];
-                    r += x * work.pan_r[v];
-                    if (work.widened) {
-                        const uint32_t t = work.synth->voice_track[v];
-                        if (t < SYNTH_S_TRACKS) {
-                            ts[t][j] += x;
-                            gl[t] = work.pan_l[v];
-                            gr[t] = work.pan_r[v];
-                        }
-                    }
-                }
-            work.mix[base + j] = sample;
-            dl[j] = l;
-            dr[j] = r;
+        float *mix = &work.mix[base];
+        for (uint32_t j = 0; j < count; ++j)
+            mix[j] = dl[j] = dr[j] = 0.0f;
+        for (uint32_t bits = work.live; bits; bits &= bits - 1u) {
+            const uint32_t v = (uint32_t)__builtin_ctz(bits);
+            const float *row = &work.out[v][base];
+            const float send = work.send[v], l = work.pan_l[v], r = work.pan_r[v];
+            for (uint32_t j = 0; j < count; ++j) {
+                mix[j] += row[j] * send;
+                dl[j] += row[j] * l;
+                dr[j] += row[j] * r;
+            }
+            const uint32_t t = work.synth->voice_track[v];
+            if (work.widened && t < SYNTH_S_TRACKS) {
+                for (uint32_t j = 0; j < count; ++j)
+                    ts[t][j] += row[j];
+                gl[t] = l;
+                gr[t] = r;
+            }
         }
         if (work.widened)
             width_run(ts, gl, gr, dl, dr, count);
@@ -347,32 +390,12 @@ static void effect_chunk(uint32_t c)
             work.fx_r[base + j] += past[j];
         }
 usb:
-    color_mix(base, count);
+    PLAT_FAR(color_mix)(base, count);
     if (grav_usb_out) {                  /* (0.42) USB audio MULTI: the mix as it is here (MASTER aside) and each
                                           * track's voices alone, 16-bit, at GRAV_USB_GAIN, the master's limiter on
                                           * each (here, on the core the effect has: the first core's render is not
                                           * longer for it) */
-        float trk[SYNTH_TRACKS][GRAV_PLAITS_BLOCK];
-        int16_t *o = grav_usb_out + GRAV_USB_CH * base;
-        for (uint32_t t = 0; t < SYNTH_TRACKS; ++t)
-            for (uint32_t j = 0; j < count; ++j)
-                trk[t][j] = 0.0f;
-        for (uint32_t v = 0; v < SYNTH_VOICES_MAX; ++v) {
-            const uint32_t t = work.synth->voice_track[v];
-            if ((work.live & (1u << v)) && t < SYNTH_TRACKS) {
-                const float *x = &work.out[v][base];
-                for (uint32_t j = 0; j < count; ++j)
-                    trk[t][j] += x[j];
-            }
-        }
-#define USB16(x) ((int16_t)(soft_limit((x) * (GRAV_USB_GAIN * GRAV_OUT_FULL / GRAV_FULL_SCALE)) * 32767.0f))
-        for (uint32_t j = 0; j < count; ++j, o += GRAV_USB_CH) {
-            o[0] = USB16(work.fx_l[base + j]);
-            o[1] = USB16(work.fx_r[base + j]);
-            for (uint32_t t = 0; t < SYNTH_TRACKS; ++t)
-                o[2u + t] = USB16(trk[t][j]);
-        }
-#undef USB16
+        PLAT_FAR(usb_chunk)(base, count);
     }
     work.fx_ticks += plat_ticks24() - start;
 }
@@ -438,7 +461,10 @@ void grav_engine_init(grav_engine_t *e)
     grav_fx_init();
     memset(&color_bus, 0, sizeof color_bus);
     e->gain = 0.0f;
-    e->voice_cost = e->fx_cost = 0;
+    e->fx_cost = 30000u;
+    memset(e->cost, 0, sizeof e->cost);
+    memset(e->ramp, 0, sizeof e->ramp);
+    memset(e->fader, 0, sizeof e->fader);
     for (uint32_t v = 0; v < SYNTH_VOICES_MAX; v++) {
         e->strikes_seen[v] = 0;
         e->asleep[v] = 1;
@@ -448,7 +474,7 @@ void grav_engine_init(grav_engine_t *e)
 
 /* x in full scales (1.0: 0 dBFS): linear up to the knee, then bending smoothly towards the full scale (slope 1 at
  * the knee), so that voices adding up never clip hard */
-static float soft_limit(float x)
+static inline __attribute__((always_inline)) float soft_limit(float x)
 {
     float a = fm_fabsf(x);
     if (a <= GRAV_LIMIT_KNEE)
@@ -485,6 +511,8 @@ void grav_engine_render(
         sound[t].controls = 0;
         sound[t].send = 1.0f;                /* (every voice through the effect, at its full level) */
         sound[t].gain = 1.0f;
+        sound[t].manual_gain = 0;
+        sound[t].click[0] = sound[t].click[1] = 0.0f;
         sound[t].pan = 0.0f;
         sound[t].flt = GRAV_FLT_OFF;
         sound[t].cutoff = sound[t].flt_env = sound[t].flt_key = sound[t].flt_vel = sound[t].width = 0.0f;
@@ -514,6 +542,7 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
         grav_debug_reset = 0;
     }
     /* The platform calls with APP_BLOCK <= 256. Reject an invalid call before any buffer access. */
+    if (!n) return;
     if (n > GRAV_RENDER_FRAMES) {
         memset(lr, 0, 2u * n * sizeof *lr);
         return;
@@ -532,7 +561,7 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
     const uint32_t fx_core = dual && grav_fx_busy(fx) ? 1u : 0u;
     /* the cores' work so far this block, by the last blocks' timings: the effect, then each voice to the core with
      * less (a tie: CPU0, CPU1 every other voice with the effect off) */
-    int32_t load[2] = {0, fx_core ? e->fx_cost : 0};
+    uint8_t order[SYNTH_VOICES_MAX];
     uint32_t active = 0;
     for (uint32_t v = 0; v < SYNTH_VOICES_MAX; v++) {
         synth_voice_t *voice = &synth->voice[v];
@@ -563,6 +592,27 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
         work.fkey[v] = snd->flt_key;
         work.fvel[v] = snd->flt_vel;
         work.damp[v] = snd->damp;
+        /* Only manual volume edits glide. A note or a sequencer lock starts at
+         * its exact level. Carry an unfinished 2 ms ramp across split spans. */
+        const float target = track < SYNTH_TRACKS ? snd->gain : 1.0f;
+        if (strike || e->asleep[v] || !snd->manual_gain || track == SYNTH_NO_TRACK) {
+            e->fader[v] = target;
+            e->ramp[v] = 0;
+        } else if (e->fader[v] != target && !e->ramp[v]) {
+            e->ramp[v] = 88;
+        }
+        work.ramp[v] = e->ramp[v];
+        if (e->ramp[v]) {
+            work.gain_before[v] = e->fader[v];
+            work.gain_step[v] = (target - e->fader[v]) / (float)e->ramp[v];
+            if (n >= e->ramp[v]) {
+                e->ramp[v] = 0;
+                e->fader[v] = target;
+            } else {
+                e->ramp[v] -= n;
+                e->fader[v] += (float)n * work.gain_step[v];
+            }
+        }
         if (strike) {
             e->asleep[v] = 0;
             e->fade_left[v] = 0;
@@ -609,11 +659,25 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
         work.fade[v] = e->fade_left[v];
         work.voice_ticks[v] = 0;
         if (!e->asleep[v]) {
-            const uint32_t core = dual && load[1] < load[0] ? 1u : 0u;
-            work.masks[core] |= 1u << v;
-            load[core] += e->voice_cost + 1;
-            active++;
+            if (!e->cost[v] || e->engine[v] != snd->engine) {
+                e->engine[v] = (uint8_t)snd->engine;
+                e->cost[v] = 4800u * grav_engine_cost(snd->engine);
+            }
+            /* Longest measured voice first. Preserve voice order in the mix. */
+            uint32_t j = active++;
+            while (j && e->cost[order[j-1]] < e->cost[v]) {
+                order[j] = order[j-1];
+                --j;
+            }
+            order[j] = (uint8_t)v;
         }
+    }
+    uint32_t load[2] = {0, fx_core ? e->fx_cost : 0};
+    for (uint32_t i = 0; i < active; ++i) {
+        const uint32_t v = order[i];
+        const uint32_t core = dual && load[1] < load[0];
+        work.masks[core] |= 1u << v;
+        load[core] += e->cost[v];
     }
     work.live = work.masks[0] | work.masks[1];
     work.split = work.panned = work.widened = 0;
@@ -721,15 +785,17 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
             grav_track_load[t] += ((float)tk[t] * per - grav_track_load[t]) * 0.03f;
     }
 
-    /* the timings the next block splits by, smoothed: a voice's block (on average), the effect's */
-    if (active) {
-        uint32_t sum = 0;
-        for (uint32_t v = 0; v < SYNTH_VOICES_MAX; v++)
-            sum += work.voice_ticks[v];
-        e->voice_cost += ((int32_t)(sum / active) - e->voice_cost) / 4;
+    /* Tiny spans may only drain a FIFO. Learn ticks per full block from
+     * representative spans and retain estimates across silent releases. */
+    if (n >= 96u) {
+        for (uint32_t v = 0; v < SYNTH_VOICES_MAX; ++v)
+            if ((work.live & (1u << v)) && !work.fade[v]) {
+                uint32_t ticks = work.voice_ticks[v] * GRAV_RENDER_FRAMES / n;
+                e->cost[v] = (3u * e->cost[v] + ticks + 2u) / 4u;
+            }
+        if (fx_core)
+            e->fx_cost = (3u * e->fx_cost + work.fx_ticks * GRAV_RENDER_FRAMES / n + 2u) / 4u;
     }
-    if (grav_fx_on())
-        e->fx_cost += ((int32_t)work.fx_ticks - e->fx_cost) / 4;
 
     for (uint32_t v = 0; v < SYNTH_VOICES_MAX; v++) {
         synth_voice_t *voice = &synth->voice[v];
@@ -746,7 +812,7 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
             continue;                    /* (or the rest of its fade next block) */
         }
         /* a voice let go falls asleep once it is silent: its envelope done, or (an engine with its own) its sound */
-        if (voice->gate)
+        if (voice->gate || grav_plaits_pending(v))
             continue;
         if (work.own_envelope[v] ? work.peak[v] < GRAV_ASLEEP_PEAK :
             (voice->env.stage == ENV_IDLE && (!work.mix_flt[v] || work.peak[v] < GRAV_ASLEEP_PEAK))) {

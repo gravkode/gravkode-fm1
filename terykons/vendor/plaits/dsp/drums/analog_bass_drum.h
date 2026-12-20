@@ -67,7 +67,7 @@ class AnalogBassDrum {
       return x;
     } else {
       x *= 2.0f;
-      return 0.7f * x / (1.0f + fabsf(x));
+      return 0.7f * x / (1.0f + __builtin_fabsf(x));
     }
   }
   

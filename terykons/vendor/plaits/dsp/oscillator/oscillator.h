@@ -99,7 +99,7 @@ class Oscillator {
       } else {
         CONSTRAIN(frequency, -kMaxFrequency, kMaxFrequency);
       }
-      CONSTRAIN(pw, fabsf(frequency) * 2.0f, 1.0f - 2.0f * fabsf(frequency))
+      CONSTRAIN(pw, __builtin_fabsf(frequency) * 2.0f, 1.0f - 2.0f * __builtin_fabsf(frequency))
     }
     
     stmlib::ParameterInterpolator fm(&frequency_, frequency, size);
@@ -123,7 +123,7 @@ class Oscillator {
       float pw = (shape == OSCILLATOR_SHAPE_SQUARE_TRIANGLE ||
                   shape == OSCILLATOR_SHAPE_TRIANGLE) ? 0.5f : pwm.Next();
       if (has_external_fm) {
-        CONSTRAIN(pw, fabsf(frequency) * 2.0f, 1.0f - 2.0f * fabsf(frequency))
+        CONSTRAIN(pw, __builtin_fabsf(frequency) * 2.0f, 1.0f - 2.0f * __builtin_fabsf(frequency))
       }
       phase_ += frequency;
       

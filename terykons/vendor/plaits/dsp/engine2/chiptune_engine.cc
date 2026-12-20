@@ -33,7 +33,17 @@
 // Terykons: the sound editor's independent controls in Render (engine.h GravExtra, GravFlag): each 255, AUTO,
 // keeps Plaits' own value, so a sound left alone renders as on Plaits.
 
+extern "C" {
+#include "plat.h"
+}
+
 namespace plaits {
+
+// ChordEngine shares this SRAM routine. Keep the flash caller in range.
+static PLAT_RAM_CODE __attribute__((noinline)) int inversion(
+    ChordBank* chord, float value, float* ratios, float* amplitudes) {
+  return chord->ComputeChordInversion(value, ratios, amplitudes);
+}
 
 using namespace std;
 using namespace stmlib;
@@ -97,7 +107,7 @@ void ChiptuneEngine::Render(
     float amplitudes[kChordNumVoices];
 
     chords_.set_chord(parameters.harmonics);
-    chords_.ComputeChordInversion(parameters.timbre, ratios, amplitudes);
+    PLAT_FAR(inversion)(&chords_, parameters.timbre, ratios, amplitudes);
     for (int j = 1; j < kChordNumVoices; j += 2) {
       amplitudes[j] = -amplitudes[j];
     }

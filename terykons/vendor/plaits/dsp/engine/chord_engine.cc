@@ -35,6 +35,10 @@
 // Terykons: the sound editor's independent controls in Render (engine.h GravExtra, GravFlag): each 255, AUTO,
 // keeps Plaits' own value, so a sound left alone renders as on Plaits.
 
+extern "C" {
+#include "plat.h"
+}
+
 namespace plaits {
 
 using namespace std;
@@ -104,7 +108,7 @@ const int16_t* const wavetable[] = {
   WAVE(2, 4, 0),
 };
 
-void ChordEngine::Render(
+PLAT_RAM_CODE void ChordEngine::Render(
     const EngineParameters& parameters,
     float* out,
     float* aux,

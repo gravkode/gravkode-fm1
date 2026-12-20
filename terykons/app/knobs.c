@@ -217,6 +217,7 @@ static void encoder_turn(uint32_t k, int32_t e)
 {
     const int knob = k >= EN_K1 && k <= EN_K3;
     const uint32_t index = k - EN_K1;
+    const uint8_t redraw_before = ui.redraw;
     ui.turns[k] += e;
     ui.turned_at[k] = plat_ms();
     ui.redraw = 1;
@@ -286,6 +287,16 @@ static void encoder_turn(uint32_t k, int32_t e)
         preset_turn(e);
     else if (k == EN_ALGO)
         algo_turn(e);
+
+    /* A manual mixer/FX turn changes the bottom controls. The scene or
+     * meter strip refreshes independently. Never discard a pending redraw. */
+    if (knob && (IS_MIXER_PAGE(active_page) || IS_FX_PAGE(active_page)) &&
+        !ui.step_mode && !ui.btn && !ui.splash_until && !ui.tracks_until &&
+        !ui.patterns_until && !pb.open && !ui.show && !ui.logo) {
+        ui.redraw = redraw_before;
+        ui.redraw_band = 1;
+        ui.redraw_grid = 1;
+    }
 }
 
 static void input(void)

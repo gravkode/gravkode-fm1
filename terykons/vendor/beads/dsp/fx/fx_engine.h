@@ -170,7 +170,8 @@ class FxEngine {
     template<typename D>
     inline void Write(D& d, int32_t offset, float scale) {
       STATIC_ASSERT(D::base + D::length <= size, delay_memory_full);
-      peak_ = std::max(peak_, fabsf(accumulator_));
+      // Terykons builds with -fno-builtin. Let unused peak metering fold away.
+      peak_ = std::max(peak_, __builtin_fabsf(accumulator_));
       T w = DataType<format>::Compress(accumulator_);
       if (offset == -1) {
         buffer_[(write_ptr_ + D::base + D::length - 1) & MASK] = w;

@@ -61,9 +61,9 @@ class Reverb {
     send_ = 0.0f;
   }
 
-  // in: the mono send; its wet added to l and r. send: how much of in goes in
+  // in: the mono send; its wet written to l and r. send: how much of in goes in
   // (Beads' REVERB's share, its curve outside), interpolated over the block
-  void Process(const float* in, float* l, float* r, size_t size, float send) {
+  inline __attribute__((always_inline)) void Process(const float* in, float* l, float* r, size_t size, float send) {
     // The Griesinger topology described in the Dattorro paper (4 AP diffusers
     // on the input, then a loop of 2x 2AP+1Delay). Modulation in the loop of
     // the first diffuser AP smears it; on the two long delays, a slow shimmer.
@@ -129,7 +129,7 @@ class Reverb {
       c.WriteAllPass(dap1b, -kap);
       c.Write(del1, 1.0f);
       c.Write(wet);
-      l[i] += wet * output_gain;
+      l[i] = wet * output_gain;
 
       c.Load(apout);
       c.Interpolate(del1, 4500.0f - m3, beads::LFO_1, m3, krt);
@@ -140,7 +140,7 @@ class Reverb {
       c.WriteAllPass(dap2b, kap);
       c.Write(del2, 1.0f);
       c.Write(wet);
-      r[i] += wet * output_gain;
+      r[i] = wet * output_gain;
     }
   }
 

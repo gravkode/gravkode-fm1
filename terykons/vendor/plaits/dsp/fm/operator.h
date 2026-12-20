@@ -35,6 +35,10 @@
 
 #include "stmlib/dsp/dsp.h"
 
+extern "C" {
+#include "plat.h"
+}
+
 namespace plaits {
 
 namespace fm {
@@ -66,7 +70,7 @@ typedef void (*RenderFn)(
     size_t size);
 
 template<int n, int modulation_source, bool additive>
-void RenderOperators(
+PLAT_RAM_CODE void RenderOperators(
     Operator* ops,
     const float* f,
     const float* a,

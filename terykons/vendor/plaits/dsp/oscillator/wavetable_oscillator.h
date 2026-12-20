@@ -108,7 +108,7 @@ class WavetableOscillator {
     differentiator_.Init();
   }
   
-  void Render(
+  __attribute__((always_inline)) void Render(
       float frequency,
       float amplitude,
       float waveform,

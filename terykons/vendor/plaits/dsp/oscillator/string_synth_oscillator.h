@@ -63,7 +63,7 @@ class StringSynthOscillator {
     saw_1_gain_ = 0.0f;
   }
   
-  inline void Render(
+  __attribute__((always_inline)) inline void Render(
       float frequency,
       const float* unshifted_registration,
       float gain,
@@ -84,13 +84,16 @@ class StringSynthOscillator {
       return;
     }
     
-    float registration[7];
-    std::fill(&registration[0], &registration[shift], 0.0f);
-    std::copy(
-        &unshifted_registration[0],
-        &unshifted_registration[7 - shift],
-        &registration[shift]);
-    
+    // Terykons: the common case already has its seven harmonics in place.
+    // Shift high notes explicitly, avoiding a libc call from the RAM kernel.
+    float shifted[7];
+    const float* registration = unshifted_registration;
+    if (shift) {
+      for (size_t i = 0; i < 7; ++i)
+        shifted[i] = i < shift ? 0.0f : unshifted_registration[i - shift];
+      registration = shifted;
+    }
+
     stmlib::ParameterInterpolator fm(&frequency_, frequency, size);
     stmlib::ParameterInterpolator saw_8_gain_modulation(
         &saw_8_gain_,

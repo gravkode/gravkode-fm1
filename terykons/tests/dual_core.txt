@@ -48,7 +48,9 @@ midi 90 43 64
 midi 90 47 64
 wait 100
 expect render_voices 4
-expect worker_mask 10
+# The measured scheduler may choose either pair. Both cores must contribute.
+expect worker_voices >0
+expect worker_voices <4
 expect worker_jobs >0
 # A fifth note reuses an audible voice; this is separate from an overload cut.
 midi 90 48 64

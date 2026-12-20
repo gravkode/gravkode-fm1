@@ -1,9 +1,6 @@
 #include "envelope.h"
 #include "fastmath.h"            /* (fm_expf: the device has no libm) */
 
-#define ENV_FLOOR 0.0003f                /* (0.58) EXP: this near its end (-70 dB), there */
-#define ENV_GLIDE 0.002f                 /* (0.58) SUSTAIN turned while a note holds: the level after it, ~11 ms */
-
 static float clamp01(float x)
 {
     if (x < 0.0f) return 0.0f;
@@ -95,71 +92,4 @@ void envelope_note_off(envelope_t *env)
         env->release_step = env->level / env->release_samples;
         env->stage = ENV_RELEASE;
     }
-}
-
-float envelope_process(envelope_t *env)
-{
-    switch (env->stage) {
-    case ENV_RETRIGGER:
-        env->level -= env->retrigger_step;
-        if (env->level <= 0.0f) {
-            env->level = 0.0f;
-            env->stage = ENV_ATTACK;
-        }
-        break;
-    case ENV_ATTACK:
-        env->level += env->attack_step;
-        if (env->level >= 1.0f) {
-            env->level = 1.0f;
-            env->stage = ENV_DECAY;
-        }
-        break;
-
-    case ENV_DECAY:
-        if (env->exp) {                  /* (0.58) EXP: towards SUSTAIN, a factor a sample */
-            env->level = env->sustain + (env->level - env->sustain) * env->decay_coef;
-            if (fm_fabsf(env->level - env->sustain) < ENV_FLOOR) {
-                env->level = env->sustain;
-                env->stage = ENV_SUSTAIN;
-            }
-        } else {
-            const float was = env->level;
-            env->level -= env->decay_step;
-            if (env->level <= env->sustain) {   /* (SUSTAIN turned up past the level: it glides there) */
-                env->level = was < env->sustain ? was : env->sustain;
-                env->stage = ENV_SUSTAIN;
-            }
-        }
-        break;
-
-    case ENV_SUSTAIN:                    /* (0.58) SUSTAIN turned: there in ~11 ms, not at once (a click) */
-        if (fm_fabsf(env->sustain - env->level) < 1e-6f)
-            env->level = env->sustain;
-        else
-            env->level += (env->sustain - env->level) * ENV_GLIDE;
-        break;
-
-    case ENV_RELEASE:
-        if (env->exp) {
-            env->level *= env->release_coef;
-            if (env->level < ENV_FLOOR) {
-                env->level = 0.0f;
-                env->stage = ENV_IDLE;
-            }
-            break;
-        }
-        env->level -= env->release_step;
-        if (env->level <= 0.0f) {
-            env->level = 0.0f;
-            env->stage = ENV_IDLE;
-        }
-        break;
-
-    case ENV_IDLE:
-    default:
-        env->level = 0.0f;
-        break;
-    }
-
-    return env->level;
 }

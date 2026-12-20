@@ -524,10 +524,12 @@ static void draw_knobs(void)
     draw_dials(knob_row(&h, &r), 7u, 0);
 }
 
-/* an animation's frame: ~30 a second, 10 while the sound takes 75 % or more of its time */
+/* Fade background animation from 30 to 78 ms over the busy range.
+ * Value tiles have their own budget, independent of the scene. */
 static uint32_t frame_ms(void)
 {
-    return plat_cpu_pct() >= 75u ? 96u : 30u;
+    const uint32_t load = plat_cpu_pct();
+    return load <= 55u ? 30u : load >= 95u ? 78u : 30u + (load - 55u) * 6u / 5u;
 }
 
 /* a list over the page (the tracks, the patterns, the preset slots, the presets' browser): what is under it stays */
@@ -547,7 +549,7 @@ static int animate_dials(uint32_t now)
     if ((active_page == PAGE_MOD || IS_ENV_PAGE(active_page)) && SYNTH_IS_DRUM(track_sel))
         return 0;                            /* (0.58: a drum track's, no knobs: their tiles would wipe its line) */
     const uint32_t dt = now - ui.dial_at;
-    if (dt < frame_ms()) return 0;
+    if (dt < 30u) return 0;
     uint32_t hot = 0;
     for (uint32_t i = 0; i < 3; i++) {
         hot |= (knob_since(i) < 450u) << i;

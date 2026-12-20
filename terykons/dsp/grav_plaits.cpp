@@ -161,6 +161,9 @@ struct Voice {
   float fifo_aux[plaits::kBlockSize];
   uint32_t fifo_read;                // kBlockSize: all read, the next sample wants a new block
   bool fifo_enveloped;
+  bool pending;
+  grav_plaits_params_t attack;
+  grav_controls_t attack_controls;
   uint32_t random_state;             // voice-local stream: independent of scheduling and of Beads
   uint32_t id;                       // the engine built in it (GRAV_ENGINE_*; GRAV_ENGINE_ALL: none yet)
   uint32_t ram_used;                 // bytes of its RAM the engine's Init took
@@ -271,6 +274,7 @@ void choose(uint32_t i, uint32_t engine) {
     }
   }
   v.fifo_read = plaits::kBlockSize;
+  v.pending = false;
   v.fifo_enveloped = info[engine].own_envelope;
   v.random_state = stmlib::Random::state();
   v.id = engine;
@@ -319,10 +323,11 @@ extern "C" void grav_plaits_reset_voice(uint32_t voice) {
   Voice& v = voices[voice];
   v.engine->Reset();
   v.fifo_read = plaits::kBlockSize;
+  v.pending = false;
   v.fifo_enveloped = info[v.id].own_envelope;
 }
 
-extern "C" int grav_plaits_render(uint32_t voice, const grav_plaits_params_t* in, float* out, float* aux,
+static int render_fifo(uint32_t voice, const grav_plaits_params_t* in, float* out, float* aux,
                                   uint32_t size) {
   if (!initialized) {
     grav_plaits_init();
@@ -355,7 +360,7 @@ extern "C" int grav_plaits_render(uint32_t voice, const grav_plaits_params_t* in
   }
 
   plaits::EngineParameters p = {};
-  p.trigger = first;                 // (a call of kBlockSize samples or more renders a block: no strike is lost)
+  p.trigger = first;
   p.note = in->note;
   p.timbre = in->timbre;
   p.morph = in->morph;
@@ -372,35 +377,63 @@ extern "C" int grav_plaits_render(uint32_t voice, const grav_plaits_params_t* in
     }
   }
 
-  for (uint32_t i = 0; i < size; ++i) {
+  const float mix = in->controls && !v.drum ? in->controls->aux * 0.01f : 0.0f;
+  const float level = in->controls ? in->controls->level * 0.01f : 1.0f;
+  for (uint32_t i = 0; i < size;) {
     if (v.fifo_read == plaits::kBlockSize) {
       bool already_enveloped = e.own_envelope;   // an engine may say otherwise (Speech: a word, or a vowel)
       v.engine->Render(p, v.fifo_out, v.fifo_aux, plaits::kBlockSize, &already_enveloped);
-      if (e.gain != 1.0f) {
-        for (size_t j = 0; j < plaits::kBlockSize; ++j) {
-          v.fifo_out[j] *= e.gain;
-          v.fifo_aux[j] *= e.gain;
-        }
-      }
       v.fifo_enveloped = already_enveloped;
       p.trigger = held;
       p.grav_strike = false;
       v.fifo_read = 0;
     }
-    out[i] = v.fifo_out[v.fifo_read];
-    aux[i] = v.fifo_aux[v.fifo_read];
-    if (in->controls) {
-      if (!v.drum && in->controls->aux)
-        out[i] += (aux[i] - out[i]) * (in->controls->aux * 0.01f);
-      const float level = in->controls->level * 0.01f;
-      out[i] *= level;
-      aux[i] *= level;
+    const uint32_t k = v.fifo_read;
+    const uint32_t n = std::min(size - i, uint32_t(plaits::kBlockSize) - k);
+    for (uint32_t j = 0; j < n; ++j) {
+      float x = v.fifo_out[k + j] * e.gain;
+      const float y = v.fifo_aux[k + j] * e.gain;
+      if (mix) x += (y - x) * mix;
+      out[i + j] = x * level;
+      aux[i + j] = y * level;
     }
-    ++v.fifo_read;
+    i += n;
+    v.fifo_read = k + n;
   }
   v.random_state = stmlib::Random::state();
   stmlib::Random::Seed(previous_random);
   return v.fifo_enveloped ? 1 : 0;
+}
+
+// A sequencer event can leave less than one Plaits block in this span. If the
+// FIFO covers all of it, keep the strike until the first actual engine call.
+// Copy the controls too: a lock or a new span can change them in the meantime.
+extern "C" int grav_plaits_render(uint32_t voice, const grav_plaits_params_t* in, float* out, float* aux,
+                                  uint32_t size) {
+  if (!initialized) grav_plaits_init();
+  Voice& v = voices[voice < GRAV_VOICES ? voice : 0];
+  const uint32_t left = plaits::kBlockSize - v.fifo_read;
+  if (in->strike) {
+    v.pending = size <= left;  // at most one attack per 12-sample synthesis period
+    if (v.pending) {
+      v.attack = *in;
+      if (in->controls) {
+        v.attack_controls = *in->controls;
+        v.attack.controls = &v.attack_controls;
+      }
+    }
+  } else if (v.pending && size > left) {
+    v.pending = false;
+    const uint32_t first = std::min(size, left + uint32_t(plaits::kBlockSize));
+    const int own = render_fifo(voice, &v.attack, out, aux, first);
+    if (size == first) return own;
+    return render_fifo(voice, in, out + first, aux + first, size - first);
+  }
+  return render_fifo(voice, in, out, aux, size);
+}
+
+extern "C" int grav_plaits_pending(uint32_t voice) {
+  return voice < GRAV_VOICES && voices[voice].pending;
 }
 
 extern "C" int grav_engine_is_drum(uint32_t engine) {

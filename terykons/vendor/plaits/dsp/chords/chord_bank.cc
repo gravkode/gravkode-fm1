@@ -30,6 +30,10 @@
 
 #include "stmlib/dsp/units.h"
 
+extern "C" {
+#include "plat.h"
+}
+
 namespace plaits {
 
 using namespace stmlib;
@@ -104,7 +108,7 @@ void ChordBank::Reset() {
   Sort();
 }
 
-int ChordBank::ComputeChordInversion(
+PLAT_RAM_CODE int ChordBank::ComputeChordInversion(
     float inversion,
     float* ratios,
     float* amplitudes) {

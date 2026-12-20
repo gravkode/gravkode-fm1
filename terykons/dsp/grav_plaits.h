@@ -65,7 +65,8 @@ void grav_plaits_voice_engine(uint32_t voice, uint32_t engine);
 uint32_t grav_plaits_voice_engine_id(uint32_t voice);   /* the engine built in it (GRAV_ENGINE_ALL: none) */
 /* At zero outer amplitude, discard a six-op voice's held gate/FIFO before it sleeps. Joined worker only. */
 void grav_plaits_reset_voice(uint32_t voice);
-/* size samples of voice (12 or more, so that a strike is never lost: GRAV_PLAITS_BLOCK chunks), the engine's
+int grav_plaits_pending(uint32_t voice);
+/* Any positive span length, including fragments at event boundaries. The engine's
  * 12-sample blocks through the voice's FIFO; 1 when the engine shaped them with an envelope of its own (a drum, the
  * a spoken word: Terykons' envelope leaves them, as Plaits' low-pass gate does). The six-op FM banks keep
  * their DX operator envelopes but return 0 so the app's ENV also controls their final amplitude. */

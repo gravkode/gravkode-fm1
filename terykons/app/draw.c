@@ -49,9 +49,16 @@ static void frame_changes(uint32_t now, uint32_t pct)
     }
     if (now - ui.cpu_at >= 500u) {           /* the load, twice a second */
         ui.cpu_at = now;
-        if (plat_cpu_pct() != ui.cpu || plat_xruns() != ui.xruns) {
+        plat_audio_debug_t audio;
+        plat_audio_debug(&audio);
+        const uint32_t peak = audio.budget_us ? audio.peak_us * 100u / audio.budget_us : 0;
+        const uint32_t shed = grav_debug.shed;
+        const uint32_t xruns = plat_xruns() - ui.debug_xruns_base;
+        if (plat_cpu_pct() != ui.cpu || xruns != ui.xruns || peak != ui.peak_pct || shed != ui.shed) {
             ui.cpu = plat_cpu_pct();
-            ui.xruns = plat_xruns();
+            ui.xruns = xruns;
+            ui.peak_pct = peak;
+            ui.shed = shed;
             ui.redraw_band = 1;
         }
     }
@@ -91,7 +98,7 @@ static void frame_changes(uint32_t now, uint32_t pct)
 }
 
 /* SEQ's page: HOME's terricons while they move; step mode's grid when a step moves, and while it plays its
- * flashes and cursor; ~30 times a second (10 while the sound is busy), not under a list. The count-in's beats to
+ * flashes and cursor; at an adaptive rate, not under a list. The count-in's beats to
  * come (4 .. 1, in the bottom band); the volume's moment over */
 static void seq_frame(uint32_t now)
 {
@@ -144,8 +151,7 @@ static void mixer_frame(uint32_t now)
         ui.grid_at = now;                    /* (still: the next fall from now) */
 }
 
-/* the effect's pages: the lake redrawn while its water or its terricons move (~30 times a second, 10 while
- * the sound is busy), once more as all stills; not under a list */
+/* the effect's pages: the lake redrawn while its water or its terricons move (adaptive rate), once more as all stills; not under a list */
 static void fx_frame(uint32_t now)
 {
     if (now - ui.grid_at < frame_ms() || list_open() || ui.splash_until)

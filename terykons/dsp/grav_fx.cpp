@@ -17,6 +17,9 @@
 #include <cstring>
 
 #include "grav_fx.h"
+extern "C" {
+#include "plat.h"
+}
 #include "grav_reverb.h"
 
 #include "beads/dsp/fx/wow_and_flutter.h"
@@ -91,6 +94,13 @@ void echo_start(float delay) {
   echo_live = true;
 }
 
+// Keep the delay lattice in SRAM to avoid fetching the body from flash
+// alongside the two cores' oscillator code. No changes to the Beads delays.
+static PLAT_RAM_CODE __attribute__((noinline)) void hall_process(
+    const float* input, float* l, float* r, size_t n, float send) {
+  reverb->Process(input, l, r, n, send);
+}
+
 void hall_start() {
   reverb->Clear();
   hall_send = 0.0f;
@@ -139,7 +149,7 @@ inline void echo_chunk(const EchoIn& c, float* to_hall, beads::FloatFrame* wet, 
       to_hall[i] = clean ? x + echo : media(x + echo, c.quality);
     }
     wet[i].l = wet[i].r = echo;
-    s = std::max(s, fabsf(x));
+    s = std::max(s, __builtin_fabsf(x));
   }
   *sent = s;
 }
@@ -207,7 +217,7 @@ extern "C" void grav_fx_process(const grav_fx_params_t* p, const float* in, floa
     float sent = 0.0f;
     for (uint32_t i = 0; i < n; ++i) {
       l[i] = r[i] = in[i];
-      sent = std::max(sent, fabsf(in[i]));
+      sent = std::max(sent, __builtin_fabsf(in[i]));
     }
     if (sent > meter_in) {
       meter_in = sent;
@@ -248,9 +258,12 @@ extern "C" void grav_fx_process(const grav_fx_params_t* p, const float* in, floa
   const float loop_lp = kLoopLp[quality];
 
   // the wow and flutter's randomness from its own stream, whichever core runs it
-  const uint32_t previous_random = stmlib::Random::state();
-  stmlib::Random::Seed(random_state);
-  tape->set_amount(quality == GRAV_FX_DIRTY_TAPE ? 1.0f : 0.35f);
+  uint32_t previous_random = 0;
+  if (tape_on) {
+    previous_random = stmlib::Random::state();
+    stmlib::Random::Seed(random_state);
+    tape->set_amount(quality == GRAV_FX_DIRTY_TAPE ? 1.0f : 0.35f);
+  }
 
   float sent = 0.0f, tail = 0.0f, looped = 0.0f;
   for (uint32_t base = 0; base < n; base += kChunk) {
@@ -267,16 +280,16 @@ extern "C" void grav_fx_process(const grav_fx_params_t* p, const float* in, floa
     }
     if (echo_runs && !echo_on) {             // (nothing sent to ECHO: its echoes watched, to stop once they end)
       for (size_t i = 0; i < size; ++i) {
-        looped = std::max(looped, fabsf(wet[i].l));
+        looped = std::max(looped, __builtin_fabsf(wet[i].l));
       }
     }
     if (hall_runs) {
-      float hall_l[kChunk] = { 0.0f }, hall_r[kChunk] = { 0.0f };
-      reverb->Process(to_hall, hall_l, hall_r, size, hall_send);
+      float hall_l[kChunk], hall_r[kChunk];
+      PLAT_FAR(hall_process)(to_hall, hall_l, hall_r, size, hall_send);
       for (size_t i = 0; i < size; ++i) {
         wet[i].l += hall_l[i];
         wet[i].r += hall_r[i];
-        tail = std::max(tail, std::max(fabsf(hall_l[i]), fabsf(hall_r[i])));
+        tail = std::max(tail, std::max(__builtin_fabsf(hall_l[i]), __builtin_fabsf(hall_r[i])));
       }
     }
     if (tape_on) {
@@ -288,8 +301,10 @@ extern "C" void grav_fx_process(const grav_fx_params_t* p, const float* in, floa
       r[base + i] = x + wet[i].r;
     }
   }
-  random_state = stmlib::Random::state();
-  stmlib::Random::Seed(previous_random);
+  if (tape_on) {
+    random_state = stmlib::Random::state();
+    stmlib::Random::Seed(previous_random);
+  }
   if (sent > meter_in) {
     meter_in = sent;
   }
