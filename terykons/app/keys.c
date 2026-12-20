@@ -493,7 +493,8 @@ static void key_up(uint32_t k)
     }
 }
 
-/* the keys: pressed, let go, a held note's pressure (out over MIDI; not drawn); the chord done once its notes are */
+/* the keys: pressed, let go, a held note's pressure (out over MIDI; 0.76 its filter opened; not drawn); the chord done
+ * once its notes are */
 static void keys_input(uint32_t keys)
 {
     for (uint32_t k = 0; k < NKEYS; k++) {
@@ -502,10 +503,12 @@ static void keys_input(uint32_t keys)
             key_down(k);
         else if (!(keys & bit) && (ui.keys & bit))
             key_up(k);
-        else if ((keys & bit) && !(keys_taken() & bit) && (ui.key_midi & bit) && touch_pressure(k) != ui.prs[k]) {
+        else if ((keys & bit) && !(keys_taken() & bit) && touch_pressure(k) != ui.prs[k]) {
             ui.prs[k] = touch_pressure(k);
-            plat_midi_send(0x0Au | (0xA0u | ui.key_ch[k]) << 8 | (uint32_t)ui.note[k] << 16 |
-                           (uint32_t)ui.prs[k] << 24, MIDI_OUT);
+            midi_poly_prs(ui.key_track[k], ui.note[k], ui.prs[k]);   /* (0.76) its note's filter opened */
+            if (ui.key_midi & bit)
+                plat_midi_send(0x0Au | (0xA0u | ui.key_ch[k]) << 8 | (uint32_t)ui.note[k] << 16 |
+                               (uint32_t)ui.prs[k] << 24, MIDI_OUT);
         }
     }
     if (ui.chord_open && !(keys & ~keys_taken())) {

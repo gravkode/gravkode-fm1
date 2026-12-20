@@ -1125,6 +1125,7 @@ died away.
 - **Recording the knobs:** recording live (REC while playing; REC shows HOME: open the knob's page), hold REC and
   turn a knob: it locks the step playing, heard at once; a move over several steps locks each of them. Let REC go
   after and recording goes on; a tap on REC still stops it. A knob turned without REC held only changes the sound.
+  A controller coming in over MIDI locks the step the same way, without REC held (section 10).
 - **Clearing:** hold EDIT and press a step's white key: its locks go, its sound, condition and SLIDE with them. A
   step tapped off loses its locks too; clearing a track (SEQ held, REC) clears its locks, ALL locks too. HOME + SEQ
   undoes each.
@@ -1387,7 +1388,8 @@ than clips.
 MIDI coming in keeps its own velocity either way. The velocity sets a voice's level and how hard it strikes, and,
 with FLT MOD's VEL, how bright a synth track's filter is (section 4).
 
-The keys' pressure goes out over MIDI as polyphonic aftertouch; it doesn't change the sound (yet).
+The keys' pressure goes out over MIDI as polyphonic aftertouch. On a synth track it also opens the filter, by up to 2
+octaves (section 10).
 
 ---
 
@@ -1504,8 +1506,30 @@ Over USB the FM-1 is one device, **Terykons FM-1**: one MIDI port in and out of 
 **MIDI in,** over USB, the TRS jack and, switched on, Bluetooth: notes play the selected track (a drum track too),
 with their velocity, from any channel; or, with GLO's MIDI page's IN at CHANNELS, each track the notes on its channel
 (section 4). A program change 0 to 15, on any channel, picks pattern 1 to 16 (section 5). Recording live records the
-notes that play the selected track. The last message shows at the bottom of the screen. CC, pitch bend and aftertouch
-in are not used.
+notes that play the selected track. The last message shows at the bottom of the screen.
+
+**Controllers in** go where a note on their channel would go (the selected track, or with IN at CHANNELS the tracks on
+that channel):
+
+| CC | Sets | CC | Sets |
+| --- | --- | --- | --- |
+| 1 (mod wheel) | LFO DEPTH | 71 | RESONANCE |
+| 7 | VOL | 72 | RELEASE |
+| 10 | PAN | 73 | ATTACK |
+| 16, 17, 18 | the OSC page's K1, K2, K3 (a drum: TUNE, DECAY, TONE) | 74 | CUTOFF |
+| 91 | SEND | 75 | DECAY |
+| | | 76 | LFO RATE |
+
+- **Values.** 0 to 127 maps to the knob's 0 to 100, as if the knob had been turned on the FM-1. The sound is marked *
+  as a knob would mark it, and nothing is said on the screen. A drum track takes the mixer's and the OSC page's.
+- **Recording live,** a controller on the selected track locks the step playing, as a knob turned with REC held does
+  (section 5). The track's own knob stays as it was.
+- **Pitch bend** bends a track by up to 2 semitones either way.
+- **Pressure** opens a synth track's filter by up to 2 octaves. This is channel pressure, a held note's polyphonic
+  aftertouch, or the FM-1's own keys pressed harder. A sound whose filter is open all the way has nothing to open.
+- **64, the sustain pedal,** holds the notes let go while it is down, on its channel, until it comes up.
+- **123 and 120** let go every note held on the channel. **121** resets bend, pressure and the pedal.
+- **Other controllers** show at the bottom of the screen and change nothing.
 
 **MIDI out,** over USB and, switched on, Bluetooth (the FM-1 has no MIDI out jack), on each track's channel (GLO's
 MIDI page; at first S1 to S4 on 1 to 4, D1 to D4 on 5 to 8; OFF: none): the keys' notes (the selected track's), their

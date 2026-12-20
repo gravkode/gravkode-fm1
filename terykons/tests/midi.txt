@@ -222,16 +222,16 @@ expect midi_ch4 5
 expect midi_in 0
 expect midi_clock 3
 # (0.55) MIDI in, the volume and the load change the bottom band alone, not the whole screen (until 0.54 each message
-# in redrew it all): a controller's CCs on OSC
+# in redrew it all): a controller's CCs on OSC (0.76: one the FM-1 doesn't use; midi_cc.txt: those it does)
 tap EDIT
 wait 30
 expect page 0
 wait 1500
-midi B0 4A 10
+midi B0 14 10
 wait 60
-midi B0 4A 20
+midi B0 14 20
 wait 60
-midi B0 4A 30
+midi B0 14 30
 wait 100
 expect drawn_since >1000
 expect band_frames >0

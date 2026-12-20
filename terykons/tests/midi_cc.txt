@@ -1,0 +1,200 @@
+# MIDI in's controllers (0.76). A control change sets a track's knob, on the tracks a note on its channel would play
+# (IN SELECTED: the track selected; CHANNELS: each track on the channel, else the one selected), 0..127 as 0..100:
+# 1 LFO DEPTH, 7 VOL, 10 PAN, 16..18 the OSC page's K1..K3 (a drum's TUNE, DECAY, TONE), 71 RESONANCE, 72 RELEASE,
+# 73 ATTACK, 74 CUTOFF, 75 DECAY, 76 LFO RATE, 91 SEND; the sound's marked *, nothing said. Recording live, on the
+# track selected, a lock on the step playing instead. Pitch bend +- 2 semitones; pressure (the channel's, a note's)
+# opens the filter, up to 2 octaves; 64 the sustain pedal; 123 (and 120) all notes off; 121 reset (bend, pressure,
+# pedal).
+#   terykons/build/host/terykons_host terykons/tests/midi_cc.txt terykons/build/host
+wait 600
+listen
+expect track 0
+expect midi_in 0
+expect preset_edited 0
+# CUTOFF and RESONANCE, on any channel: S1's
+midi B0 4A 00
+wait 30
+expect own.15 0
+expect flt.0 0
+expect preset_edited 1
+midi B5 4A 7F
+wait 30
+expect flt.0 100
+midi B0 47 40
+wait 30
+expect own.16 50
+# the mixer's VOL, PAN, SEND
+midi B0 07 50
+wait 30
+expect vol 63
+midi B0 0A 40
+wait 30
+expect pan 50
+midi B0 0A 00
+wait 30
+expect pan 0
+midi B0 5B 7F
+wait 30
+expect own.8 100
+# OSC's K1..K3
+midi B0 10 00
+midi B0 11 7F
+midi B0 12 40
+wait 30
+expect own.0 0
+expect own.1 100
+expect own.2 50
+# the LFO and the envelope
+midi B0 01 7F
+midi B0 4C 00
+midi B0 49 00
+midi B0 4B 7F
+midi B0 48 40
+wait 30
+expect own.13 100
+expect own.12 0
+expect own.9 0
+expect own.10 100
+expect own.11 50
+# one the FM-1 doesn't use: nothing changed
+midi B0 14 00
+wait 30
+expect own.0 0
+expect own.1 100
+# a drum track: CC16 its TUNE, CC17 DECAY, CC18 TONE; no filter there (S1's stays)
+turn SELECT 4
+wait 1600
+expect track 4
+midi B0 10 00
+midi B0 11 7F
+midi B0 12 00
+midi B0 4A 00
+wait 30
+expect own.3 0
+expect own.1 100
+expect own.0 0
+turn SELECT -4
+wait 1600
+expect track 0
+expect flt.0 100
+# pitch bend: +- 2 semitones, 8192 the middle
+midi E0 7F 7F
+wait 30
+expect bend 200
+midi E0 00 00
+wait 30
+expect bend -200
+# IN SELECTED: another track selected bends as S1 did, S1 let go
+turn SELECT 1
+wait 1600
+expect track 1
+expect bend -200
+turn SELECT -1
+wait 1600
+expect bend -200
+midi E0 00 40
+wait 30
+expect bend 0
+# pressure: the channel's, then a note's while it is held
+midi D0 7F
+wait 30
+expect pressure 127
+midi D0 00
+wait 30
+expect pressure 0
+midi 90 3C 64
+wait 30
+midi A0 3C 40
+wait 30
+expect pressure 64
+midi A0 3E 7F
+wait 30
+expect pressure 64
+midi 80 3C 00
+wait 30
+expect pressure 0
+# the sustain pedal: a note let go under it held on, until the pedal is up
+midi 90 3C 64
+wait 30
+expect held_tracks 1
+midi B0 40 7F
+wait 30
+expect sustain 1
+midi 80 3C 00
+wait 300
+expect held_tracks 1
+midi B0 40 00
+wait 30
+expect sustain 0
+expect held_tracks 0
+# on another channel: its own pedal
+midi 90 3C 64
+midi B3 40 7F
+wait 30
+midi 80 3C 00
+wait 30
+expect held_tracks 0
+midi B3 40 00
+wait 30
+# all notes off: those held let go
+midi 90 3C 64
+midi 90 40 64
+wait 30
+expect held_tracks 1
+midi B0 7B 00
+wait 30
+expect held_tracks 0
+# reset all controllers: bend, pressure, pedal
+midi E0 7F 7F
+midi D0 50
+midi B0 40 7F
+wait 30
+expect sustain 1
+midi B0 79 00
+wait 30
+expect bend 0
+expect pressure 0
+expect sustain 0
+# recording live: a lock on the step playing, the track's own knob as it was
+expect locks 0
+tap PLAY
+tap REC
+wait 200
+expect rec_live 1
+midi B0 4A 20
+wait 30
+expect locks >0
+expect own.15 100
+tap PLAY
+wait 60
+# IN CHANNELS: D1's channel (5, as it comes) sets D1's VOL though S1 is selected
+tap GLO
+wait 30
+tap GLO
+wait 30
+expect page 17
+turn K2 1
+wait 30
+expect midi_in 1
+midi B4 07 00
+wait 30
+expect vol 63
+turn SELECT 4
+wait 1600
+expect vol 0
+# the screen: a CC on a knob the page doesn't show (CUTOFF on OSC) changes the bottom band alone; one it shows redraws
+turn SELECT -4
+wait 1600
+expect track 0
+tap EDIT
+wait 30
+expect page 0
+wait 1500
+midi B0 4A 10
+wait 60
+midi B0 4A 20
+wait 100
+expect drawn_since >1000
+midi B0 10 20
+wait 100
+expect drawn_since <200

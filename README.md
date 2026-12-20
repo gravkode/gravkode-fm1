@@ -15,7 +15,9 @@ reverb, all on the FM-1's own panel and screen.
 
 ---
 
-Current version **0.75.0**. The factory banks gain character, and there is a fifth demo. Club, Warm and Industrial sounds now bring their own drive, drift, sub, unison and filter model. ACID TECHNO, Black Gold, is in pattern 5: a dark acid line at 134 BPM. On an FM-1 that ran Terykons before, GLO → DEMOS → K1 puts it into an empty pattern. [0.75.0](terykons/docs/RELEASE_0.75.0.md)
+Current version **0.76.0**. MIDI controllers in: a controller or a DAW turns the FM-1's knobs (CC 74 CUTOFF, 71 RESONANCE, 1 LFO DEPTH and more), and recording live writes them into the pattern as locks. Pitch bend bends by up to 2 semitones, the sustain pedal holds notes, and pressure (aftertouch, or the FM-1's own keys pressed harder) opens the filter. 3.9 KB more RAM is free for what comes next. [0.76.0](terykons/docs/RELEASE_0.76.0.md)
+
+0.75.0. The factory banks gain character, and there is a fifth demo. Club, Warm and Industrial sounds now bring their own drive, drift, sub, unison and filter model. ACID TECHNO, Black Gold, is in pattern 5: a dark acid line at 134 BPM. On an FM-1 that ran Terykons before, GLO → DEMOS → K1 puts it into an empty pattern. [0.75.0](terykons/docs/RELEASE_0.75.0.md)
 
 0.74.0. Ready for firmware catalogs: Terykons has an identity of its own (FM-1_879), one no other firmware uses, and its repository carries the card the hubs read. The sound is unchanged, and the computer still sees the same FM-1. [0.74.0](terykons/docs/RELEASE_0.74.0.md)
 
@@ -108,7 +110,8 @@ hold HOME and turn SELECT to jump.
   voices, detuned and spread across the stereo.
 - **Character** on each synth track: a drive (WARM, TUBE, TAPE, DIRTY) that keeps the level and stays clean on high
   notes (it works at twice the sample rate), an analogue drift, and a sub-oscillator one or two octaves down.
-- **Velocity** from the FM-1's keys (or a fixed one), pressure sent as polyphonic aftertouch.
+- **Velocity** from the FM-1's keys (or a fixed one); their pressure opens the filter and goes out as polyphonic
+  aftertouch.
 - **An envelope** (attack, decay, release) and **an LFO** to TIMBRE, MORPH, pitch or the filter on each synth track,
   saved with its sound, lockable on the steps.
 - **Filters:** each synth track's own, a state-variable filter (LP, BP, HP) or one of three low-pass models (LADDER,
@@ -116,7 +119,9 @@ hold HOME and turn SELECT to jump.
   track in the mixer (low-pass to high-pass on one knob).
 - **Settings that stay** across a power cycle and a firmware update, and **a backup** of everything over USB: the
   patterns, the user sounds and the settings as files (the site's companion page: all in one zip, or one at a time).
-- **MIDI** in over USB and TRS, out over USB, each track on a channel of its choosing (GLO's MIDI page), and both ways
+- **MIDI** in over USB and TRS, out over USB, each track on a channel of its choosing (GLO's MIDI page); controllers in
+  (CUTOFF, RESONANCE, the envelope, the LFO, the OSC knobs, VOL, PAN, SEND), pitch bend, pressure and the sustain
+  pedal, controllers recorded as locks while recording live; and both ways
   over **Bluetooth** with a computer or a phone (GLO's BT page, off as it comes); the FM-1 is
   also a **USB sound card**: the mix on inputs 1-2 and each track on its own input, 3 to 10 (a multitrack in a DAW)
   (on a Mac, the DAW's Mic Mode Standard, not Voice Isolation: the manual, section 10).

@@ -403,8 +403,8 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
         sound[t].sound_revision = sound_revision[t];
         sound[t].engine = o ? o->engine : *track_engine(t);
         sound[t].controls = o ? &o->controls : &set.controls[t];
-        sound[t].pitch = drum ? (lockedf(t, SEQ_LK_TUNE, o ? o->tune : drum_tune[d]) - 50.0f) * 0.5f :
-                         lfo_dest == 2u ? lfo_value * 2.0f : 0.0f;
+        sound[t].pitch = (drum ? (lockedf(t, SEQ_LK_TUNE, o ? o->tune : drum_tune[d]) - 50.0f) * 0.5f :
+                          lfo_dest == 2u ? lfo_value * 2.0f : 0.0f) + midi_bend[t];   /* (0.76) MIDI's pitch bend */
         sound[t].timbre = timbre;            /* (a drum: TONE) */
         sound[t].morph = morph;              /* (a drum: DECAY) */
         sound[t].harmonics = lockedf(t, SEQ_LK_OSC2, osc2) / 100.0f;
@@ -467,7 +467,9 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
                 /* CUTOFF 0..100: 15..135 on the notes' scale (20 Hz .. 19.9 kHz), the LFO +-4 octaves at its depth;
                  * ENV AMT +-50: +-8 octaves at the envelope's top; RESONANCE 0..100: Q 0.5 .. 32 */
                 /* (0.62) VEL 0..100: the cutoff down by up to 4 octaves, a hard note's velocity lifting it back */
-                sound[t].cutoff = 15.0f + cutf * 1.2f + (lfo_on ? lfo_value * 48.0f : 0.0f) - vel * 0.48f;
+                /* (0.76) pressure (MIDI's, the keys'): up to 2 octaves up */
+                sound[t].cutoff = 15.0f + cutf * 1.2f + (lfo_on ? lfo_value * 48.0f : 0.0f) - vel * 0.48f +
+                                  24.0f * midi_pressure(t);
                 sound[t].flt_env = (float)env * 1.92f;
                 sound[t].flt_key = (float)key * 0.01f;
                 sound[t].flt_vel = vel * 0.48f;

@@ -138,7 +138,9 @@ static ladder_t ladder_state[SYNTH_POLY_VOICES];
 #define WIDTH_LEN 512u
 #define WIDTH_D0 309.0f                  /* samples: 7 ms */
 #define WIDTH_DA 110.0f                  /* +- 2.5 ms */
-static float width_buf[SYNTH_S_TRACKS][WIDTH_LEN];
+#define WIDTH_SCALE 16384.0f             /* (0.76) a sample of 1 in the line, 16-bit as ECHO's (headroom: 2 before it
+                                          * clips; 4 KB of RAM less than floats, its step 96 dB under full scale) */
+static int16_t width_buf[SYNTH_S_TRACKS][WIDTH_LEN];
 static float width_ph[SYNTH_S_TRACKS];
 static uint32_t width_w;
 static uint8_t width_was[SYNTH_S_TRACKS];
@@ -151,7 +153,7 @@ static void width_run(float ts[SYNTH_S_TRACKS][GRAV_PLAITS_BLOCK], const float *
         const float g = work.width[t];
         if (g <= 0.0f)
             continue;
-        float *buf = width_buf[t];
+        int16_t *buf = width_buf[t];
         const float ph0 = width_ph[t];
         float ph1 = ph0 + (0.31f + 0.07f * (float)t) * (float)count * (1.0f / 44100.0f);
         if (ph1 >= 1.0f)
@@ -161,14 +163,15 @@ static void width_run(float ts[SYNTH_S_TRACKS][GRAV_PLAITS_BLOCK], const float *
         const float dd = (WIDTH_D0 + WIDTH_DA * fm_sinf(6.2831853f * ph1) - d0) / (float)count;
         for (uint32_t j = 0; j < count; ++j) {
             const uint32_t at = (w + j) & (WIDTH_LEN - 1u);
-            buf[at] = ts[t][j];
+            const float x = ts[t][j] * WIDTH_SCALE + (ts[t][j] < 0.0f ? -0.5f : 0.5f);   /* (rounded) */
+            buf[at] = (int16_t)(x > 32767.0f ? 32767.0f : x < -32768.0f ? -32768.0f : x);
             float rp = (float)at - (d0 + dd * (float)j);
             if (rp < 0.0f)
                 rp += (float)WIDTH_LEN;
             const uint32_t i0 = (uint32_t)rp;
             const float fr = rp - (float)i0;
             const float a = buf[i0 & (WIDTH_LEN - 1u)], b = buf[(i0 + 1u) & (WIDTH_LEN - 1u)];
-            const float y = g * (a + (b - a) * fr);
+            const float y = g * (1.0f / WIDTH_SCALE) * (a + (b - a) * fr);
             dl[j] += y * gl[t];
             dr[j] -= y * gr[t];
         }

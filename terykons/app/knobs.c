@@ -456,6 +456,7 @@ static void input(void)
     ui.keys = keys;
     ui.btn = btn;
     rec_midi();                              /* (MIDI in's notes, recording live) */
+    midi_cc();                               /* (0.76) and its control changes */
     lights(btn, keys);                       /* (0.53: step mode stays on another page, its keys the steps; until 0.52
                                               * the white keys played again there, step mode SEQ's page alone) */
 }

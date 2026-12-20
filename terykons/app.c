@@ -37,6 +37,7 @@ static void track_unlock(uint32_t t);
 #include "app/steps.c"
 #include "app/patterns.c"
 #include "app/record.c"
+#include "app/cc.c"                      /* (0.76) MIDI in's control changes */
 #include "app/mixer.c"
 #include "app/keys.c"
 #include "app/buttons.c"

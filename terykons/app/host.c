@@ -378,6 +378,14 @@ int app_expect(const char *what, int *got)
         *got = lake_moving(plat_ms());
     else if (!strncmp(what, "param", 5))
         *got = (int)param_value(active_page, (uint32_t)atoi(what + 5) % 4u);
+    else if (!strncmp(what, "own.", 4))      /* (0.76) the selected track's own value of knob N (SEQ_LK_*) */
+        *got = (int)own_of(track_sel, (uint32_t)atoi(what + 4) % SEQ_LK_PARAMS, 0);
+    else if (!strcmp(what, "bend"))          /* (0.76) its MIDI pitch bend, cents */
+        *got = (int)(midi_bend[track_sel] * 100.0f + (midi_bend[track_sel] < 0.0f ? -0.5f : 0.5f));
+    else if (!strcmp(what, "pressure"))      /* (0.76) a synth track's pressure, 0..127 (-1 a drum's) */
+        *got = SYNTH_IS_DRUM(track_sel) ? -1 : (int)(midi_pressure(track_sel) * 127.0f + 0.5f);
+    else if (!strcmp(what, "sustain"))       /* (0.76) the channels whose sustain pedal is down, a bit each */
+        *got = (int)midi_sus_ch;
     else if (!strcmp(what, "fm_custom"))
         *got = !!(set.controls[track_sel].flags & GRAV_CUSTOM_FM);
     else if (!strcmp(what, "controls_auto")) {   /* the selected track's extra controls all AUTO */
