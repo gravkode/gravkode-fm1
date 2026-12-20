@@ -247,6 +247,8 @@ static void draw_seq_grid(void)
         cv_begin(240, 144u - STRIP_Y, C_BLACK);
         if (active_page == PAGE_PAN)
             draw_pan_body(-STRIP_Y);
+        else if (IS_SC_PAGE(active_page))
+            draw_pistons(-STRIP_Y);
         else if (active_page == PAGE_MIX_FLT)
             draw_mix_flt_body(-STRIP_Y);
         else

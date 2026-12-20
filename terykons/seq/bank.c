@@ -32,7 +32,7 @@ static const bank_head_t *head(uint32_t s) { return (const bank_head_t *)plat_da
 static int head_ok(const bank_head_t *h)
 {
     return h->magic == BANK_MAGIC && h->pattern <= BANK_CLIP &&
-           (h->size == sizeof(seq_pattern_t) || h->size == SEQ_PATTERN_V018) &&   /* (0.35: or as saved before its
+           (h->size == sizeof(seq_pattern_t) || h->size == SEQ_PATTERN_V067 || h->size == SEQ_PATTERN_V018) &&   /* (0.35: or as saved before its
                                                                                   * locks: seq_load finds none) */
            h->hcrc == bank_crc32(h, offsetof(bank_head_t, hcrc), 0);
 }
@@ -60,7 +60,7 @@ void bank_init(bank_t *b)
         const bank_head_t *h = head(s);
         const uint8_t *data = (const uint8_t *)h + BANK_DATA;
         if (!head_ok(h) || bank_crc32(data, h->size, 0) != h->crc || !seq_valid((const seq_pattern_t *)data) ||
-            (h->size == sizeof(seq_pattern_t) && !seq_locks_valid((const seq_pattern_t *)data))) {
+            (h->size >= SEQ_PATTERN_V067 && !seq_locks_valid((const seq_pattern_t *)data))) {
             b->state[s] = erased(s) ? BANK_FREE : BANK_STALE;   /* (a save cut short: to erase) */
             continue;
         }
@@ -198,7 +198,7 @@ void bank_ext_drop(bank_t *b)
 int bank_ext_begin(bank_t *b, uint32_t n, uint32_t size)
 {
     bank_ext_drop(b);
-    if (!b->ok || n >= BANK_PATTERNS || (size != sizeof(seq_pattern_t) && size != SEQ_PATTERN_V018))
+    if (!b->ok || n >= BANK_PATTERNS || (size != sizeof(seq_pattern_t) && size != SEQ_PATTERN_V067 && size != SEQ_PATTERN_V018))
         return -1;
     for (;;) {
         for (uint32_t i = 0; i < BANK_SLOTS; i++) {
@@ -244,7 +244,7 @@ int bank_ext_commit(bank_t *b, uint32_t crc)
     const seq_pattern_t *p = (const seq_pattern_t *)plat_data(slot_off(s) + BANK_DATA);
     bank_ext_drop(b);
     if (bank_crc32(p, size, 0) != crc || !seq_valid(p) ||   /* (what the flash holds, and a pattern this firmware reads) */
-        (size == sizeof *p && !seq_locks_valid(p)))
+        (size >= SEQ_PATTERN_V067 && !seq_locks_valid(p)))
         return -1;
     return commit(b, s, b->e_pattern, size, crc);
 }

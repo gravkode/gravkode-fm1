@@ -77,7 +77,7 @@ def main(out):
           names == [f"pattern{n:02}" for n in range(1, 17)] + [f"preset{n:02}" for n in range(1, 65)] + ["settings"],
           names[:3] + names[-3:])
     check("kinds and room", (fs[0]["kind"], fs[0]["room"], fs[16]["kind"], fs[80]["kind"]) ==
-          ("pattern", 6192, "preset", "settings"), (fs[0], fs[16], fs[80]))
+          ("pattern", 6240, "preset", "settings"), (fs[0], fs[16], fs[80]))
     check("a first start: no pattern, no sound saved", all(f["size"] == 0 for f in fs[:80]))
     P = lambda n: n - 1                      # (the files' indices)
     U = lambda n: 15 + n
@@ -91,10 +91,13 @@ def main(out):
            "release SAVE", "wait 30", "key 0 up", "wait 300", "expect preset_dirty 0", "tap SEQ",
            "wait 30")
     fs = c.files()
-    check("pattern01 and preset01 there now", (fs[P(1)]["size"], fs[U(1)]["size"]) == (6192, fs[U(1)]["room"]),
+    check("pattern01 and preset01 there now", (fs[P(1)]["size"], fs[U(1)]["size"]) == (6240, fs[U(1)]["room"]),
           (fs[P(1)]["size"], fs[U(1)]["size"]))
     pat1 = c.read(P(1))
-    check("pattern01 read whole, its CRC-32 as the FM-1 sums it", c.sum(P(1)) == (6192, zlib.crc32(pat1)))
+    check("pattern01 read whole, its CRC-32 as the FM-1 sums it", c.sum(P(1)) == (6240, zlib.crc32(pat1)))
+    c.write(P(6), pat1[:6192])
+    check("0.67 patterns still import", c.read(P(6)) == pat1[:6192])
+    c.delete(P(6))
     snd1 = c.read(U(1))
     sets = c.read(S)
     check("the settings read (1520 bytes)", len(sets) == 1520, len(sets))
@@ -113,8 +116,8 @@ def main(out):
     script(link, "expect step2 0", "expect step0 1", "expect pattern_dirty 0")
 
     # refused: a wrong CRC-32, a damaged pattern (its magic), a sound out of range, too big; the old ones kept
-    st, _ = c.file_op(C.OP_BEGIN, P(5), struct.pack("<II", 6192, 0x12345678))
-    for off in range(0, 6192, 512):
+    st, _ = c.file_op(C.OP_BEGIN, P(5), struct.pack("<II", 6240, 0x12345678))
+    for off in range(0, 6240, 512):
         c.file_op(C.OP_DATA, P(5), struct.pack("<I", off) + pat1[off:off + 512])
     st3, _ = c.file_op(C.OP_COMMIT, P(5))
     check("a wrong CRC-32: refused at commit", st3 == 5, st3)

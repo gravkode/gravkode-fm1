@@ -13,9 +13,9 @@ tap SEL
 wait 30
 tap SEL
 wait 30
-said PAGE FILTER, 3 OF 3
+said PAGE FILTER, 3 OF 5
 expect page 22
-expect tabs 3
+expect tabs 5
 expect tab 2
 expect led.SEL 2
 expect mix_flt 50
@@ -110,6 +110,12 @@ wait 30
 tap SEL
 wait 30
 expect page 22
+tap SEL
+wait 30
+expect page 28
+tap SEL
+wait 30
+expect page 29
 tap SEL
 wait 30
 expect page 8

@@ -1,6 +1,8 @@
 #pragma once
 #include <stdint.h>
 #include "../synth/synth.h"
+#include "sidechain.h"
+extern volatile uint8_t grav_reduction[SYNTH_TRACKS];   /* gain reduction, dB */
 #include "grav_fx.h"
 #include "../sound/controls.h"
 
@@ -65,6 +67,7 @@ typedef struct {
      * (semitones, as cutoff), mix_damp its damping (as damp) */
     uint8_t mix_flt;
     float mix_cut, mix_damp;
+    sidechain_t sc;
 } grav_sound_t;
 enum { GRAV_FLT_OFF, GRAV_FLT_LP, GRAV_FLT_BP, GRAV_FLT_HP };
 

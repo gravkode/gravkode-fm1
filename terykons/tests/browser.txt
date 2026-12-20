@@ -78,6 +78,12 @@ tap SEL
 wait 30
 tap SEL
 wait 30
+expect page 28
+tap SEL
+wait 30
+expect page 29
+tap SEL
+wait 30
 expect vol 80
 expect send 70
 expect store_writes 0
@@ -97,7 +103,13 @@ wait 30
 tap SEL
 wait 30
 tap SEL
-wait 600
+wait 30
+expect page 28
+tap SEL
+wait 30
+expect page 29
+tap SEL
+wait 380
 expect page 8
 expect terricons_sounding 0
 tap SEL
@@ -111,7 +123,13 @@ wait 30
 tap SEL
 wait 30
 tap SEL
-wait 600
+wait 30
+expect page 28
+tap SEL
+wait 30
+expect page 29
+tap SEL
+wait 380
 expect terricons_sounding 1
 turn PRESET 1
 wait 30

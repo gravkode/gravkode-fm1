@@ -291,6 +291,8 @@ static PLAT_RAM_CODE __attribute__((noinline)) void color_mix(uint32_t base, uin
     }
 }
 
+#include "sidechain.inc"
+
 /* Split stems directly into the interleaved USB buffer. A single voice
  * needs no temporary mix. Preserve sum order for polyphonic tracks. */
 static PLAT_RAM_CODE __attribute__((noinline)) void usb_chunk(uint32_t base, uint32_t count)
@@ -330,6 +332,7 @@ static void effect_chunk(uint32_t c)
     const uint32_t base = c * GRAV_PLAITS_BLOCK;
     uint32_t count = work.n - base;
     if (count > GRAV_PLAITS_BLOCK) count = GRAV_PLAITS_BLOCK;
+    if (sc_targets) PLAT_FAR(sc_process)(base, count);
     float past[GRAV_PLAITS_BLOCK];       /* (0.26) the voices' sound not sent through the effect: added after it */
     if (work.panned) {                   /* (0.43) each voice's dry sound in its place; the effect's send mono, its
                                           * own sound (its out less its in) on top */
@@ -447,6 +450,7 @@ _Static_assert(GRAV_CHUNKS(GRAV_RENDER_FRAMES) <= 0xFFu, "a chunk's index fits a
 
 void grav_engine_init(grav_engine_t *e)
 {
+    sc_reset();
     memset(&work, 0, sizeof work);
     memset(flt_state, 0, sizeof flt_state);
     memset(mix_state, 0, sizeof mix_state);
@@ -511,6 +515,7 @@ void grav_engine_render(
         sound[t].controls = 0;
         sound[t].send = 1.0f;                /* (every voice through the effect, at its full level) */
         sound[t].gain = 1.0f;
+        sound[t].sc = (sidechain_t)SC_DEFAULT;
         sound[t].manual_gain = 0;
         sound[t].click[0] = sound[t].click[1] = 0.0f;
         sound[t].pan = 0.0f;
@@ -712,6 +717,7 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
         }
     }
 
+    sc_prepare(sound);
     const uint32_t chunks = GRAV_CHUNKS(n);
     int failed = 0;
     if (!fx_core) {

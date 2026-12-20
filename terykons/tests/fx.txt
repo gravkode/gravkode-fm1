@@ -193,6 +193,12 @@ wait 30
 expect page 22
 tap SEL
 wait 30
+expect page 28
+tap SEL
+wait 30
+expect page 29
+tap SEL
+wait 30
 expect page 4
 press EDIT
 wait 450

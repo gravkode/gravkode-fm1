@@ -89,6 +89,12 @@ wait 30
 expect page 22
 tap SEL
 wait 30
+expect page 28
+tap SEL
+wait 30
+expect page 29
+tap SEL
+wait 30
 expect page 8
 expect step_mode 1
 tap SEQ
@@ -114,6 +120,12 @@ tap SEL
 wait 30
 tap SEL
 wait 30
+tap SEL
+wait 30
+expect page 28
+tap SEL
+wait 30
+expect page 29
 tap SEL
 wait 30
 expect page 0

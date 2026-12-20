@@ -145,6 +145,14 @@ static void mixer_frame(uint32_t now)
         moving |= m != ui.meter[t] || m;
         ui.meter[t] = (uint16_t)m;
     }
+    if (IS_SC_PAGE(active_page)) {
+        static uint8_t shown[SYNTH_TRACKS];
+        for (unsigned t = 0; t < SYNTH_TRACKS; ++t) {
+            uint8_t db = grav_reduction[t];
+            moving |= shown[t] != db;
+            shown[t] = db;
+        }
+    }
     if (moving && !(list_open() || ui.splash_until))
         ui.redraw_grid = 1;
     else

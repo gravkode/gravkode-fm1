@@ -53,7 +53,7 @@ extern "C" int plat_cpu2_wait(void) { worker.join(); return 0; }
 static float g_vel, g_width;             // (0.62) the filters' VEL, the synth tracks' WIDTH, for every render
 static std::vector<int32_t> render(unsigned engine, unsigned voices, bool fx_on,
                                  bool dual, bool reject, bool offline, bool toggle, bool drums = false, bool extended = false,
-                                 float send = 1.0f, bool filter = false, bool mix = false, float drive = 0.0f, float blend = 0.0f) {
+                                 float send = 1.0f, bool filter = false, bool mix = false, float drive = 0.0f, float blend = 0.0f, unsigned sc = 0) {
     stmlib::Random::Seed(0x21);
     synth_t synth;
     grav_engine_t dsp;
@@ -99,6 +99,13 @@ static std::vector<int32_t> render(unsigned engine, unsigned voices, bool fx_on,
             grav_sound_t sound[SYNTH_TRACKS] = {};
             grav_controls_t controls[SYNTH_TRACKS];
             for (unsigned t = 0; t < SYNTH_TRACKS; ++t) {
+                if (sc) {
+                    sound[t].sc = sidechain_t SC_DEFAULT;
+                    sound[t].sc.knob[SC_SOURCE] = sc == 1 ? 5 : 1 + (t + 4) % 8;
+                    sound[t].sc.knob[SC_THRESHOLD] = 10;
+                    if (sc == 3) sound[t].sc.knob[SC_DEPTH] = 0;
+                    if (sc == 4) sound[t].sc.knob[SC_RATIO] = 1;
+                }
                 const bool drum = t >= SYNTH_S_TRACKS;
                 sound[t].send = send < 0.0f ? 0.5f * float(t % 3) : send;   // (0.26: < 0, each its own: 0, 0.5, 1)
                 sound[t].gain = send < 0.0f ? 0.25f * float(t % 4) + 0.25f : 1.0f;   // (0.27: the faders, with them)
@@ -702,6 +709,19 @@ static void fader_glide() {
 }
 
 int main() {
+    for (bool fx : {false, true}) {
+        auto mix = [fx](bool dual, unsigned mode) {
+            return render(GRAV_ENGINE_WAVESHAPING, 4, fx, dual, false, false, false,
+                          true, false, 1, false, false, 0, 0, mode);
+        };
+        auto dry = mix(false, 0);
+        assert(dry == mix(true, 3) && dry == mix(true, 4));
+        for (unsigned mode : {1u, 2u}) {
+            auto duck = mix(false, mode);
+            assert(duck != dry && duck == mix(true, mode));
+        }
+    }
+    std::puts("PASS: shared and mutual detectors, FX, bypass and dual-core equality");
     fader_glide();
     short_strikes();
     if (!six_op_idle_lfo()) return 1;

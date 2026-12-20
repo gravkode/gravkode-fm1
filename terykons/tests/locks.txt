@@ -269,6 +269,12 @@ tap SEL
 wait 30
 tap SEL
 wait 30
+expect page 28
+tap SEL
+wait 30
+expect page 29
+tap SEL
+wait 30
 expect page 8
 expect step_mode 1
 key 2 down 100 0
@@ -303,6 +309,12 @@ expect lk2_8 60
 expect lk2_20 30
 expect lk2_21 38
 expect lk2_22 70
+tap SEL
+wait 30
+expect page 28
+tap SEL
+wait 30
+expect page 29
 tap SEL
 wait 30
 expect step_mode 1

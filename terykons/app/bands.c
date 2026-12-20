@@ -451,6 +451,8 @@ static void draw_page(void)
         draw_debug();
     else if (active_page == PAGE_HOME)
         draw_seq();
+    else if (IS_SC_PAGE(active_page))
+        draw_pistons(0);
     else if (active_page == PAGE_MIXER)
         draw_mixer_body(0);
     else if (active_page == PAGE_PAN)

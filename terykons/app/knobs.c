@@ -244,6 +244,8 @@ static void encoder_turn(uint32_t k, int32_t e)
         seq_turn(index, e);
     else if (k == EN_SELECT)
         select_turn(e);
+    else if (knob && IS_SC_PAGE(active_page))
+        sidechain_turn(index, e);
     else if (knob && active_page == PAGE_MIXER)
         mixer_turn(index, e);
     else if (knob && active_page == PAGE_PAN)

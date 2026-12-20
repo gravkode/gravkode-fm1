@@ -430,3 +430,42 @@ static void draw_patterns(void)
                 cur || (nxt && blink) ? C_BLACK : used & 1u << n || nxt ? C_WHITE : C_DIM);
     }
 }
+
+/* Eight hydraulic presses. The head travels 2 px per dB to 20 dB.
+ * Read the audio envelope directly, including the release after a hit. */
+static void draw_pistons(int32_t dy)
+{
+    for (unsigned t = 0; t < SYNTH_TRACKS; ++t) {
+        const int x = 8 + 28 * (int)t, y = 40 + dy;
+        const int muted = (seq.mute >> t) & 1u, sel = track_sel == t;
+        const uint8_t *k = seq.pat.sc[t].knob;
+        const unsigned src = k[SC_SOURCE], db = grav_reduction[t];
+        const int on = src && k[SC_DEPTH] && k[SC_RATIO] > 1;
+        const uint16_t ink = !on || muted ? C_DIM : sel ? C_HI : C_WHITE;
+        const int head = y + 11 + 2 * (int)(db > 20 ? 20 : db);
+        strip_name(x, dy, t, sel, muted);
+        cv_rect(x + 1, y, 24, 60, RGB(19, 22, 25));
+        for (int j = 0; j < 2; ++j) {
+            const int rail = x + 2 + 20 * j;
+            cv_rect(rail, y + 4, 2, 54, C_LINE);
+            for (int i = 0; i <= 4; ++i)
+                cv_rect(rail, y + 14 + i * 10, 2, 1, C_GRAY);
+        }
+        cv_rect(x + 9, y + 4, 8, head - y, C_DIM);
+        cv_rect(x + 10, y + 4, 2, head - y, ink);
+        cv_rect(x + 4, y, 18, 7, C_LINE);
+        cv_rect(x + 5, y + 1, 16, 1, ink);
+        cv_rect(x + 7, y + 3, 2, 2, C_GRAY);
+        cv_rect(x + 17, y + 3, 2, 2, C_GRAY);
+        for (int i = y + 57; i > head + 6; i -= 3)
+            cv_rect(x + 6, i, 14, 2, on ? mix565(C_LINE, C_AMB, 48 + (int)(db > 12 ? 12 : db) * 16) : C_LINE);
+        cv_rect(x + 4, head, 18, 6, ink);
+        cv_rect(x + 4, head + 4, 18, 2, db ? C_AMB : C_DIM);
+        cv_rect(x + 1, y + 59, 24, 2, C_GRAY);
+        char label[12];
+        if (active_page == PAGE_SC) sc_text(SC_SOURCE, src, label);
+        else int_text(-(int32_t)db, label);
+        cv_text(x + 13 - text_w(&FONT_XS, label) / 2, y + 62, &FONT_XS, label, ink);
+        strip_mute_solo(x, dy, t);
+    }
+}

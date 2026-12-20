@@ -312,6 +312,7 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {   /* each track's sound; a synth track's own LFO and envelope,
                                                      * its steps' locks over them (at each span: a lock heard from its
                                                      * step's note on) */
+        sound[t].sc = seq.pat.sc[t];
         const int drum = SYNTH_IS_DRUM(t);
         const uint32_t d = (t - SYNTH_S_TRACKS) % SYNTH_D_TRACKS;   /* (0.35: each knob as its steps lock it) */
         const step_sound_t *o = snd_of(t);   /* a step's sound: its knobs the track's, its locks over them */

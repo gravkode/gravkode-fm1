@@ -128,8 +128,8 @@ From the top:
   on USB power. Terykons starts on HOME, the terricons (section 5).
 - **The tabs:** the pages of the open page's button, side by side, the one you are on filled in the theme's colour:
   EDIT's are the selected track's sound pages (OSC, the engine's own, a synth track's FILTER and FLT MOD, OUTPUT),
-  GLO's GLO, MIDI, USB, BT, SCREEN, DEMOS and DEBUG, FX's HALL, TAPE, ECHO and MASTER, ARP's ARP and ARP 2, SEL's MIXER, PAN
-  and FILTER, HOME's HOME and TEMPO (HOME's terricons have none: the whole screen is theirs), ENV's ENV and ENV 2;
+  GLO's GLO, MIDI, USB, BT, SCREEN, DEMOS and DEBUG, FX's HALL, TAPE, ECHO and MASTER, ARP's ARP and ARP 2, SEL's MIXER, PAN,
+  FILTER, SIDECHAIN and SC TIME, HOME's HOME and TEMPO (HOME's terricons have none: the whole screen is theirs), ENV's ENV and ENV 2;
   LFO's one. When the names do not fit in equal widths, each tab is as wide as its name. A 6-OP FM
   bank's 59 sound pages do not fit: a window of them round the one you are on, < and > at its ends, its place of how
   many at the right (21/59).
@@ -140,7 +140,7 @@ From the top:
   the value, a pointer easing to it; the name above, the value under. A knob that starts from the middle (DENSITY,
   PITCH, TUNE) has a longer tick there. The knob being turned grows a little and takes the theme's colour, then
   settles back. In step mode (SEQ) its knobs are small, at the page's top, above the tracks' steps (section 5); on
-  the mixer's pages (MIXER, PAN, FILTER), the effect's and the arp's small too, in the bottom band.
+  the mixer's pages (MIXER, PAN, FILTER, SIDECHAIN, SC TIME), the effect's and the arp's small too, in the bottom band.
 - **The bottom band:** the page's state (a sound page: EDIT NEXT TAB, EDIT + SELECT JUMP); OCT (the octave), PRESET
   (the selected sound, or CUSTOM after editing), VOL (MASTER); a message, or the last MIDI message in and where from
   (USB or TRS). CPU shows average audio load. From 90% the display shows the peak (PK, yellow).
@@ -173,7 +173,7 @@ From the top:
 | FX | The effect's pages, again for the next: HALL, TAPE, ECHO, MASTER (section 7); held with SELECT, a jump. Half lit while the effect runs |
 | ARP | The selected synth track's arpeggiator: ARP (MODE, RATE, OCTAVES), again ARP 2 (GATE, HOLD) (section 4); held with SELECT, a jump. Half lit while it is on |
 | EDIT | The sound: the selected track's sound pages, OSC → extra sound pages → FILTER → FLT MOD → OUTPUT and round, opening on the one last shown; a drum track's DRUM → SHAPE → CLICK → OUTPUT. Hold EDIT and turn SELECT to jump through them (a 6-OP FM bank has 59). Held with a white key: that step's locks cleared (section 5). In step mode the white keys stay the steps on these pages: a step held and a knob turned locks it. Held alone for 0.4 s: its hint (below); let go then, nothing |
-| SEL | The MIXER (section 4), from every page; SEL again: PAN (each track's place from left to right); again: FILTER (each track's filter, LP or HP); again: back to the page it was opened on (step mode as it was; from a sound page, the selected track's own, even if another track was chosen meanwhile). The keys mute and solo there in step mode too; a step held as SEL goes down: the mixer's knobs lock on it (section 5) |
+| SEL | The MIXER (section 4), from every page; SEL again: PAN (each track's place from left to right); again: FILTER (each track's filter, LP or HP), then SIDECHAIN and SC TIME, then back to the page it was opened on (step mode as it was; from a sound page, the selected track's own, even if another track was chosen meanwhile). The keys mute and solo there in step mode too; a step held as SEL goes down: the mixer's knobs lock on it (section 5) |
 | SEQ | Step mode: every track on the screen, the white keys their steps (section 5). Lit while on. SEQ again: the selected track alone, a synth track's notes as a piano roll, a drum track's 64 steps; a third time: back to the page it was pressed on. Step mode stays on other pages: SEQ blinks there, and SEQ goes back to the grid. Held and a white key: the LENGTH, on every page; held and K3 where LENGTH is: the track's SPEED; held and a knob turned on a page that locks: an ALL lock, on every step; held and PRESET: the track's sound for the whole pattern; held and EDIT: its ALL locks cleared (section 5); held 0.4 s, its hint (below) |
 | PLAY | The sequencer: start, stop. Green on each beat while it plays; red while recording |
 | REC | Stopped: step recording; playing: live recording (section 5). Held while recording and a knob turned: a lock on the step playing; recording goes on. Held SEQ, then REC: the selected track cleared (HOME + SEQ undoes it) |
@@ -515,7 +515,7 @@ extending RELEASE cannot restore a carrier that has already gone silent.
 
 ![The mixer playing: the eight tracks a strip each, S1 selected; each with its fader, its meter moving, its send bar, its M and S; VOL, SEND, RETURN below](img/screen-mixer.png "The mixer")
 
-SEL opens the mixer, from every page; SEL again opens PAN (below), again FILTER (below), and again goes back to the
+SEL opens the mixer, from every page; SEL again opens PAN (below), then FILTER, SIDECHAIN and SC TIME, then goes back to the
 page the mixer was opened on. Each track is a strip, S1 to S4 then D1 to D4:
 
 - **its name**, the selected track's in the theme's colour;
@@ -546,8 +546,8 @@ whole and none muted.
 
 ![PAN playing: the eight tracks a strip each, S1 selected at L35; each with its pan pot, its PAN, its sound on the left and on the right, its M and S; PAN L35 below](img/screen-pan.png "PAN")
 
-SEL on the mixer opens PAN: where each track sits between the left and the right. SEL again opens FILTER (below), and
-again goes back to the page the mixer was opened on. Each track is a strip, as on the mixer:
+SEL on the mixer opens PAN: where each track sits between the left and the right. SEL continues to FILTER, SIDECHAIN and SC TIME,
+then goes back to the page the mixer was opened on. Each track is a strip, as on the mixer:
 
 - **its name**, the selected track's in the theme's colour;
 - **a pan pot**: its pointer up in the centre, at its left end full left, at its right end full right;
@@ -585,7 +585,7 @@ effect's own width (HALL, TAPE, ECHO) is apart from it.
 
 SEL on PAN opens FILTER: a filter on each of the eight tracks, as a DJ mixer has on its channels, one knob from
 low-pass to high-pass. It is the drums' only filter, and the synths' second (after their own, EDIT's FILTER). SEL
-again goes back to the page the mixer was opened on. Each track is a strip:
+again opens SIDECHAIN. Each track is a strip:
 
 - **its name**, the selected track's in the theme's colour;
 - **its dial**: up in the centre, OFF; turned left, low-pass, its cutoff going down; right, high-pass, going up;
@@ -607,6 +607,26 @@ short pause, it goes on), so the track's own sound is easy to find. OFF, the fil
 untouched, sample for sample. FILTER and RESONANCE can be locked on a step (section 5: a step held, then SEL). Saved
 with the settings (SAVE); settings from before 0.52 have every track's filter OFF. In USB audio each track's own input
 has its filter.
+
+### SIDECHAIN and SC TIME
+
+Choose the track to turn down with SELECT. Press SEL four times from HOME. For a bass line
+that dips with each kick, select D1 as its source. Each piston moves down as gain falls.
+The label below it shows the source on SIDECHAIN and the gain change in dB on SC TIME.
+
+| Page | K1 | K2 | K3 |
+| --- | --- | --- | --- |
+| SIDECHAIN | SOURCE — OFF, S1–S4, D1–D4 | DEPTH 0–100% | THRESH −60 to 0 dB |
+| SC TIME | ATTACK 1–100 ms | RELEASE 10–1000 ms | RATIO 1:1 to 20:1 |
+
+Try DEPTH 90%, THRESH −36 dB, ATTACK 3 ms, RELEASE 160 ms and RATIO 6:1.
+Select the same track as its own source for ordinary compression. Detection follows VOL
+and FILTER, before compression. Gain reduction affects the mix, sends and individual USB stem.
+OFF, zero depth or 1:1 bypasses compression. SEL after SC TIME returns to the previous page.
+SAVE stores all eight compressors in the pattern. Older patterns load with SOURCE off.
+Back up before downgrading. Firmware 0.67 cannot read patterns saved by 0.68.
+
+![SIDECHAIN](img/sidechain.png) ![SC TIME](img/pressure.png)
 
 ### GLO (GLO)
 

@@ -396,6 +396,10 @@ int app_expect(const char *what, int *got)
         *got = pb.open && pb.step;
     else if (!strncmp(what, "flt.", 4))      /* the selected synth track's filter's knob N (PRESET_FLT_*) */
         *got = SYNTH_IS_DRUM(track_sel) ? -1 : (int)trk_flt[track_sel][(uint32_t)atoi(what + 4) % PRESET_FLT_N];
+    else if (!strncmp(what, "sc_", 3) && what[3] >= '0' && what[3] <= '5')
+        *got = seq.pat.sc[track_sel].knob[what[3] - '0'];
+    else if (!strcmp(what, "reduction"))
+        *got = grav_reduction[track_sel];
     else if (!strcmp(what, "mix_flt"))       /* the mixer's FILTER on the selected track, its RESONANCE */
         *got = set.mix_flt[track_sel];
     else if (!strcmp(what, "mix_res"))

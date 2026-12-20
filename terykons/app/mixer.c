@@ -141,3 +141,38 @@ static void mix_flt_turn(uint32_t index, int32_t e)
         mix_flt_text(*v, t, 1);
     app_say(a, t);
 }
+
+static uint32_t sc_index(uint32_t i)
+{
+    return active_page == PAGE_SC ? i : i + 3u;
+}
+
+static void sc_text(uint32_t q, int32_t v, char *s)
+{
+    s[0] = 0;
+    if (q == SC_SOURCE) {
+        text_cat(s, v ? TRACK_NAME[v - 1] : "OFF");
+        return;
+    }
+    if (q == SC_THRESHOLD) v -= 60;
+    if (q == SC_ATTACK) v++;
+    if (q == SC_RELEASE) v = (v + 1) * 10;
+    int_text(v, s);
+    text_cat(s, q == SC_RATIO ? ":1" : q == SC_DEPTH ? "%" : q == SC_THRESHOLD ? " DB" : " MS");
+}
+
+static void sidechain_turn(uint32_t index, int32_t delta)
+{
+    const unsigned q = sc_index(index);
+    const uint32_t f = plat_lock();
+    uint8_t *p = &seq.pat.sc[track_sel].knob[q];
+    const int32_t v = clamp(*p + delta, q == SC_RATIO, sc_max(q));
+    if (*p != v) {
+        *p = (uint8_t)v;
+        seq.edits++;
+    }
+    plat_unlock(f);
+    char s[16];
+    sc_text(q, v, s);
+    app_say(PARAM_NAME[active_page][index], s);
+}

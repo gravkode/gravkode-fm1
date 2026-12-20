@@ -248,7 +248,11 @@ static void sel_follow(uint32_t btn)
             active_page = PAGE_PAN;
         else if (active_page == PAGE_PAN)
             active_page = PAGE_MIX_FLT;
-        else if (active_page == PAGE_MIX_FLT) {
+        else if (active_page == PAGE_MIX_FLT)
+            active_page = PAGE_SC;
+        else if (active_page == PAGE_SC)
+            active_page = PAGE_SC_TIME;
+        else if (active_page == PAGE_SC_TIME) {
             if (IS_SOUND_PAGE(ui.mixer_from))   /* the track's own sound page: it may be another track now */
                 sound_activate(ui.sound_page[track_sel]);
             else

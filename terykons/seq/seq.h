@@ -6,6 +6,8 @@
 #pragma once
 #include <stdint.h>
 
+#include "../dsp/sidechain.h"
+
 #define SEQ_STEPS 64u
 #define SEQ_PAGE 16u                     /* steps on a page: the white keys */
 #define SEQ_PAGES (SEQ_STEPS / SEQ_PAGE)
@@ -122,7 +124,9 @@ typedef struct {
                                           * 2k): its step a 16th (0, as before), an 8th, a quarter, a half note
                                           * (seq_track_div). A Terykons before plays every track as 16ths */
     seq_lock_t lock[SEQ_LOCKS];
+    sidechain_t sc[SEQ_TRACKS];
 } seq_pattern_t;
+#define SEQ_PATTERN_V067 __builtin_offsetof(seq_pattern_t, sc)
 #define SEQ_PATTERN_V018 __builtin_offsetof(seq_pattern_t, nlocks)   /* a pattern as 0.18..0.34 saved it */
 
 /* saved in two records (a store object holds 3840 bytes at most), each as it lies in the pattern (no copy to save):

@@ -80,7 +80,7 @@ tap SEL
 wait 30
 expect page 13
 expect tab 0
-expect tabs 3
+expect tabs 5
 expect led.SEL 2
 tap HOME
 wait 30

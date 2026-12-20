@@ -214,6 +214,14 @@ static void knob_own(uint32_t i, knob_t *k)
         k->frac = KNOB_NONE;
         return;
     }
+    if (IS_SC_PAGE(active_page)) {
+        const unsigned q = sc_index(i);
+        const int v = seq.pat.sc[track_sel].knob[q], lo = q == SC_RATIO;
+        k->name = PARAM_NAME[active_page][i];
+        sc_text(q, v, k->value);
+        k->frac = (v - lo) * 25600 / ((int)sc_max(q) - lo);
+        return;
+    }
     if (active_page == PAGE_MIXER) {         /* the selected track's VOL and SEND, the effect's RETURN */
         const int32_t v = i == 0u ? set.vol[track_sel] : i == 1u ? set.send[track_sel] : fx_params[FX_HALL];
         k->name = PARAM_NAME[PAGE_MIXER][i];

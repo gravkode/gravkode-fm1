@@ -137,6 +137,8 @@ static const char *const PARAM_NAME[PAGE_N][3] = {
     [PAGE_ENV_2] = {"SUSTAIN", "CURVE", "RANGE"},
     [PAGE_CLICK] = {"CLICK", "COLOR", ""},
     [PAGE_BLE] = {"BLUETOOTH", "", ""},
+    [PAGE_SC] = {"SOURCE", "DEPTH", "THRESH"},
+    [PAGE_SC_TIME] = {"ATTACK", "RELEASE", "RATIO"},
     [PAGE_MASTER] = {"DRIVE", "WARMTH", "MIX"}
 };
 static const char *const MIDI_IN_NAME[2] = {"SELECTED", "CHANNELS"};

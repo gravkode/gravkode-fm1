@@ -24,6 +24,7 @@ void seq_defaults(seq_pattern_t *p)
     p->bpm = 120;
     p->swing = SEQ_SWING_MIN;
     for (uint32_t k = 0; k < SEQ_TRACKS; k++) {
+        p->sc[k] = (sidechain_t)SC_DEFAULT;
         p->track[k].length = SEQ_PAGE;
         for (uint32_t i = 0; i < SEQ_STEPS; i++)
             step_defaults(&p->track[k].step[i]);
@@ -63,6 +64,7 @@ int seq_valid(const seq_pattern_t *p)
 }
 
 /* ------------------------------------------------------------------ the parameter locks (0.35) --- */
+_Static_assert(SEQ_PATTERN_V067 == 6192u, "0.35..0.67 pattern layout");
 _Static_assert(SEQ_PATTERN_V018 == 4140u, "the pattern before its locks, as 0.18..0.34 saved it");
 
 _Static_assert(SEQ_LK_PARAMS <= 32, "a step's locks a bit each in seq_lock_mask's 32");
@@ -480,6 +482,9 @@ void seq_load(seq_t *s, const seq_pattern_t *src)
         memcpy(&s->pat, src, sizeof s->pat);
     else
         seq_defaults(&s->pat);
+    /* Old bank slots have erased bytes beyond the saved record. */
+    for (unsigned t = 0; t < SEQ_TRACKS; ++t)
+        if (!sc_valid(&s->pat.sc[t])) s->pat.sc[t] = (sidechain_t)SC_DEFAULT;
     if (!seq_locks_valid(&s->pat)) {     /* (0.35: one saved before its locks: the flash erased past it, none; 0.62
                                           * nor its SPEED) */
         s->pat.nlocks = 0;
@@ -498,6 +503,9 @@ void seq_replace(seq_t *s, const seq_pattern_t *src)
         memcpy(&s->pat, src, sizeof s->pat);
     else
         seq_defaults(&s->pat);
+    /* Old bank slots have erased bytes beyond the saved record. */
+    for (unsigned t = 0; t < SEQ_TRACKS; ++t)
+        if (!sc_valid(&s->pat.sc[t])) s->pat.sc[t] = (sidechain_t)SC_DEFAULT;
     if (!seq_locks_valid(&s->pat)) {
         s->pat.nlocks = 0;
         s->pat.speed = 0;
