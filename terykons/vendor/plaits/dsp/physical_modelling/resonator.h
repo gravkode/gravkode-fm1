@@ -51,7 +51,7 @@ class ResonatorSvf {
   }
   
   template<stmlib::FilterMode mode, bool add>
-  void Process(
+  inline __attribute__((always_inline)) void Process(
       const float* f,
       const float* q,
       const float* gain,

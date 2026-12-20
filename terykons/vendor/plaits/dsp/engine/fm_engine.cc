@@ -36,6 +36,10 @@
 // Terykons: the sound editor's independent controls in Render (engine.h GravExtra, GravFlag): each 255, AUTO,
 // keeps Plaits' own value, so a sound left alone renders as on Plaits.
 
+extern "C" {
+#include "plat.h"
+}
+
 namespace plaits {
 
 using namespace stmlib;
@@ -56,7 +60,7 @@ void FMEngine::Reset() {
   
 }
 
-void FMEngine::Render(
+PLAT_RAM_CODE void FMEngine::Render(
     const EngineParameters& parameters,
     float* out,
     float* aux,
@@ -94,6 +98,9 @@ void FMEngine::Render(
   Downsampler carrier_downsampler(&carrier_fir_);
   Downsampler sub_downsampler(&sub_fir_);
   
+  // Terykons: the sub index is constant for this block and feedback
+  // changes once per output sample, not at the 4x oversampling rate.
+  const float sub_index = GravExtra(parameters, 3, 0.25f);
   while (size--) {
     const float max_uint32 = 4294967296.0f;
     const float amount = amount_modulation.Next();
@@ -104,17 +111,17 @@ void FMEngine::Render(
         max_uint32 * carrier_frequency.Next());
     float _modulator_frequency = modulator_frequency.Next();
 
+    const float fb = feedback > 0.0f ? 0.25f * feedback * feedback : 0.0f;
+    const float modulator_fb = GravExtra(parameters, 2, fb * 4.0f) * 0.25f;
     for (size_t j = 0; j < kOversampling; ++j) {
       modulator_phase_ += static_cast<uint32_t>(max_uint32 * \
            _modulator_frequency * (1.0f + previous_sample_ * phase_feedback));
       carrier_phase_ += carrier_increment;
       sub_phase_ += carrier_increment >> 1;
-      float modulator_fb = feedback > 0.0f ? 0.25f * feedback * feedback : 0.0f;
-      modulator_fb = GravExtra(parameters, 2, modulator_fb * 4.0f) * 0.25f;
       float modulator = SinePM(
           modulator_phase_, modulator_fb * previous_sample_);
       float carrier = SinePM(carrier_phase_, amount * modulator);
-      float sub = SinePM(sub_phase_, amount * carrier * GravExtra(parameters, 3, 0.25f));
+      float sub = SinePM(sub_phase_, amount * carrier * sub_index);
       ONE_POLE(previous_sample_, carrier, 0.05f);
       carrier_downsampler.Accumulate(j, carrier);
       sub_downsampler.Accumulate(j, sub);

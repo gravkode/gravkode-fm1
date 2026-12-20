@@ -58,7 +58,8 @@ class Reverb {
   void Clear() {
     engine_.Clear();
     lp_1_ = lp_2_ = 0.0f;
-    send_ = 0.0f;
+    send_ = sub_ = 0.0f;
+    fresh_ = true;
   }
 
   // in: the mono send; its wet written to l and r. send: how much of in goes in
@@ -108,7 +109,11 @@ class Reverb {
       c.Interpolate(ap1, 10.0f, beads::LFO_1, m1, 1.0f);
       c.Write(ap1, 100, 0.0f);
 
-      c.Read(in[i] * 2.0f, send_amount);   // (Beads: left + right, a mono pair)
+      // Roll off the wet input below 78 Hz. Filter after the send so a
+      // muted source cannot charge the filter while the tail is running.
+      const float excitation = in[i] * send_amount;
+      sub_ += 0.01105f * (excitation - sub_);
+      c.Read(excitation - sub_, 2.0f);
 
       c.Read(ap1 TAIL, kap);
       c.WriteAllPass(ap1, -kap);
@@ -142,14 +147,27 @@ class Reverb {
       c.Write(wet);
       r[i] = wet * output_gain;
     }
+    if (__builtin_fabsf(sub_) < 1e-20f) sub_ = 0.0f;
   }
 
-  inline void set_time(float reverb_time) { time_ = reverb_time; }   // the loop's gain, under 1
-  inline void set_lp(float lp) { lp_ = lp; }                          // the loop's low pass: 1 open
-  inline void set_diffusion(float kap) { diffusion_ = kap; }         // the all-passes' gain (Beads: 0.625)
-  inline void set_mod(float mod) { mod_ = mod; }                      // 0 still, 1 Beads', 1.6 at most
+  // Slew at the render span rate. The first span after Clear starts at
+  // the requested settings. Split spans use their actual sample count.
+  void Configure(float time, float lp, float diffusion, float mod, size_t n) {
+    const float a = fresh_ ? 1.0f : float(n) / (float(n) + 882.0f);
+    fresh_ = false;
+    time_ = Approach(time_, time, a);
+    lp_ = Approach(lp_, lp, a);
+    diffusion_ = Approach(diffusion_, diffusion, a);
+    mod_ = Approach(mod_, mod, a);
+  }
 
  private:
+  static float Approach(float x, float target, float a) {
+    const float d = target - x;
+    return __builtin_fabsf(d) < 0.00001f || a == 1.0f ? target : x + a * d;
+  }
+  float sub_;
+  bool fresh_;
   typedef beads::FxEngine<32768, beads::FORMAT_16_BIT> E;
   E engine_;
 

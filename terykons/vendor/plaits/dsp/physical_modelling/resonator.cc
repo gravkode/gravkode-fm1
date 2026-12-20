@@ -36,6 +36,10 @@
 
 #include "plaits/resources.h"
 
+extern "C" {
+#include "plat.h"
+}
+
 namespace plaits {
 
 using namespace std;
@@ -67,6 +71,14 @@ inline float NthHarmonicCompensation(int n, float stiffness) {
     }
   }
   return 1.0f / stretch_factor;
+}
+
+// Terykons: keep the four-mode inner loop in SRAM alongside the FM
+// operators. The excitation filter still uses the single-mode template.
+static PLAT_RAM_CODE __attribute__((noinline)) void RenderModes(
+    ResonatorSvf<kModeBatchSize>* batch, const float* f, const float* q,
+    const float* gain, const float* in, float* out, size_t size) {
+  batch->Process<FILTER_MODE_BAND_PASS, true>(f, q, gain, in, out, size);
 }
 
 void Resonator::Process(
@@ -110,7 +122,7 @@ void Resonator::Process(
     
     if (batch_counter == kModeBatchSize) {
       batch_counter = 0;
-      batch_processor->Process<FILTER_MODE_BAND_PASS, true>(
+      PLAT_FAR(RenderModes)(batch_processor,
           mode_f,
           mode_q,
           mode_a,

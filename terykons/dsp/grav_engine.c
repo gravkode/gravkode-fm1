@@ -43,6 +43,7 @@ static struct {
     const grav_fx_params_t *fx;
     uint32_t n, masks[2], live;          /* the voices each core renders; live: both (the mix) */
     grav_plaits_params_t p[SYNTH_VOICES_MAX];
+    float body[SYNTH_VOICES_MAX], soften[SYNTH_VOICES_MAX];
     float peak[SYNTH_VOICES_MAX];
     int own_envelope[SYNTH_VOICES_MAX];
     uint32_t fade[SYNTH_VOICES_MAX];     /* a voice fading out (shed): its fade's samples left at the block's start */
@@ -74,6 +75,35 @@ typedef struct {
     float s1, s2, g, d;
     uint8_t on;
 } svf_t;
+/* One history per physical voice. The worker owning the voice is the only
+ * writer while rendering. No filter state is shared by notes on a track. */
+typedef struct { float bass, treble; } tone_t;
+static tone_t tone[SYNTH_VOICES_MAX];
+
+static inline __attribute__((always_inline)) void voice_tone(uint32_t v, float *x, uint32_t n)
+{
+    const float body = work.body[v], soften = work.soften[v];
+    if (body > 0.0f) {
+        /* A low shelf around 155 Hz. Roll the lift off with note number so
+         * upper chord tones leave room for bass. Keep the original attack. */
+        float low = tone[v].bass;
+        for (uint32_t i = 0; i < n; ++i) {
+            low += 0.02184f * (x[i] - low);
+            x[i] += body * low;
+        }
+        tone[v].bass = fm_fabsf(low) < 1e-20f ? 0.0f : low;
+    } else tone[v].bass = 0.0f;
+    if (soften > 0.0f) {
+        /* FM output shelf. Preserve DC gain and the DX operator ratios. */
+        float smooth = tone[v].treble;
+        for (uint32_t i = 0; i < n; ++i) {
+            smooth += 0.64f * (x[i] - smooth);
+            x[i] += soften * (smooth - x[i]);
+        }
+        tone[v].treble = fm_fabsf(smooth) < 1e-20f ? 0.0f : smooth;
+    } else tone[v].treble = 0.0f;
+}
+
 static svf_t flt_state[SYNTH_VOICES_MAX];
 static svf_t mix_state[SYNTH_VOICES_MAX];   /* (the mixer's filter's, each voice's: its track's bus) */
 
@@ -121,7 +151,7 @@ static void width_run(float ts[SYNTH_S_TRACKS][GRAV_PLAITS_BLOCK], const float *
     width_w = (w + count) & (WIDTH_LEN - 1u);
 }
 
-static float svf_g(float semis)              /* a cutoff (semitones on the notes' scale) as the filter's coefficient */
+static inline __attribute__((always_inline)) float svf_g(float semis)              /* a cutoff (semitones on the notes' scale) as the filter's coefficient */
 {
     const float hz = fm_clampf(8.1757989f * fm_exp2f(semis * (1.0f / 12.0f)), 16.0f, 18000.0f);
     return fm_tanf(hz * (3.14159265f / 44100.0f));
@@ -129,7 +159,7 @@ static float svf_g(float semis)              /* a cutoff (semitones on the notes
 
 /* count samples through a filter of type (GRAV_FLT_*), its coefficients moving from where they were to g, d in
  * steps of 8 samples, each step's exact (stable however fast the cutoff moves) */
-static void svf_run(svf_t *f, uint32_t type, float g, float d, float *x, uint32_t count)
+static PLAT_RAM_CODE __attribute__((noinline)) void svf_run(svf_t *f, uint32_t type, float g, float d, float *x, uint32_t count)
 {
     float s1 = f->s1, s2 = f->s2, gg = f->g, dd = f->d;
     if (!f->on) {
@@ -161,11 +191,62 @@ static void svf_run(svf_t *f, uint32_t type, float g, float d, float *x, uint32_
 
 /* a chunk of voice v through its filter: the cutoff from its track's, the envelope's level at the chunk's start and
  * the note */
-static void voice_filter(uint32_t v, const synth_voice_t *voice, float *x, uint32_t count)
+static inline __attribute__((always_inline)) void voice_filter(uint32_t v, const synth_voice_t *voice, float *x, uint32_t count)
 {
     const float semis = work.cut[v] + work.fenv[v] * voice->env.level + work.fkey[v] * (work.p[v].note - 60.0f) +
                         work.fvel[v] * voice->velocity;   /* (0.62: VEL) */
     svf_run(&flt_state[v], work.flt[v], svf_g(semis), work.damp[v], x, count);
+    /* A continuous soft knee on resonant peaks, outside the feedback loop.
+     * Unity slope through the knee. The mixer's filter stays linear. */
+    if (work.damp[v] < 0.5f && work.flt[v] != GRAV_FLT_BP) {
+        const float amount = 0.75f * (0.5f - work.damp[v]);
+        for (uint32_t j = 0; j < count; ++j) {
+            const float excess = fm_fabsf(x[j]) - 0.9f;
+            if (excess > 0.0f) {
+                const float y = 0.9f + excess / (1.0f + amount * excess);
+                x[j] = x[j] < 0.0f ? -y : y;
+            }
+        }
+    }
+}
+
+/* Keep the common post-oscillator loop in SRAM. Both cores run it on
+ * every active voice, concurrently with oscillator fetches from flash. */
+static PLAT_RAM_CODE __attribute__((noinline)) void finish_voice(uint32_t v, uint32_t base, uint32_t count, float *out)
+{
+    synth_voice_t *voice = &work.synth->voice[v];
+    const uint32_t fade = work.fade[v];
+    float *row = &work.out[v][base];
+    float peak = work.peak[v];
+    voice_tone(v, out, count);
+    if (work.flt[v])                 /* (0.52) */
+        voice_filter(v, voice, out, count);
+    const float gain = base < work.ramp[v] ? 1.0f : work.gain[v];
+    for (uint32_t j = 0; j < count; ++j) {
+        const float level = envelope_process(&voice->env);
+        float sample = out[j] * ((work.own_envelope[v] ? 1.0f : level) *
+                                 (GRAV_VOICE_GAIN * voice->velocity)) * gain;   /* (x 1: exact) */
+        if (fade) {
+            const uint32_t i = base + j;
+            sample *= i < fade ? (float)(fade - i) * (1.0f / (float)GRAV_SHED_FADE) : 0.0f;
+        }
+        row[j] = sample;
+    }
+    if (base < work.ramp[v]) {
+        const uint32_t left = work.ramp[v] - base;
+        const uint32_t stop = left < count ? left : count;
+        for (uint32_t j = 0; j < stop; ++j)
+            row[j] *= work.gain_before[v] + work.gain_step[v] * (float)(base + j + 1u);
+        for (uint32_t j = stop; j < count; ++j)
+            row[j] *= work.gain[v];
+    }
+    if (work.mix_flt[v])             /* (0.52) the mixer's filter: as on its track's bus */
+        svf_run(&mix_state[v], work.mix_flt[v], work.mix_g[v], work.mix_d[v], row, count);
+    for (uint32_t j = 0; j < count; ++j) {
+        const float a = fm_fabsf(row[j]);
+        if (a > peak) peak = a;
+    }
+    work.peak[v] = peak;
 }
 
 #define JOB_VOICES (1u << 8)             /* a job: its voices' chunk (bits 0..7), */
@@ -183,43 +264,14 @@ static void render_chunk(uint32_t core, uint32_t c)
         if (!(work.masks[core] & (1u << v)))
             continue;
         const uint32_t start = plat_ticks24();
-        synth_voice_t *voice = &work.synth->voice[v];
         const uint32_t fade = work.fade[v];
         float *row = &work.out[v][base];
         if (fade && base >= fade) {      /* faded out: silence, and no engine to run */
             memset(row, 0, count * sizeof *row);
         } else {
-            float peak = work.peak[v];
             work.own_envelope[v] = grav_plaits_render(v, &work.p[v], out, aux, count);
             work.p[v].strike = 0;
-            if (work.flt[v])                 /* (0.52) */
-                voice_filter(v, voice, out, count);
-            const float gain = base < work.ramp[v] ? 1.0f : work.gain[v];
-            for (uint32_t j = 0; j < count; ++j) {
-                const float level = envelope_process(&voice->env);
-                float sample = out[j] * ((work.own_envelope[v] ? 1.0f : level) *
-                                         (GRAV_VOICE_GAIN * voice->velocity)) * gain;   /* (x 1: exact) */
-                if (fade) {
-                    const uint32_t i = base + j;
-                    sample *= i < fade ? (float)(fade - i) * (1.0f / (float)GRAV_SHED_FADE) : 0.0f;
-                }
-                row[j] = sample;
-            }
-            if (base < work.ramp[v]) {
-                const uint32_t left = work.ramp[v] - base;
-                const uint32_t stop = left < count ? left : count;
-                for (uint32_t j = 0; j < stop; ++j)
-                    row[j] *= work.gain_before[v] + work.gain_step[v] * (float)(base + j + 1u);
-                for (uint32_t j = stop; j < count; ++j)
-                    row[j] *= work.gain[v];
-            }
-            if (work.mix_flt[v])             /* (0.52) the mixer's filter: as on its track's bus */
-                svf_run(&mix_state[v], work.mix_flt[v], work.mix_g[v], work.mix_d[v], row, count);
-            for (uint32_t j = 0; j < count; ++j) {
-                const float a = fm_fabsf(row[j]);
-                if (a > peak) peak = a;
-            }
-            work.peak[v] = peak;
+            PLAT_FAR(finish_voice)(v, base, count, out);
             if (!(row[count - 1] - row[count - 1] == 0.0f)) {   /* (0.63) no number, or none finite: an engine's
                                               * state gone wrong, and it stays so (one test a chunk: its end shows
                                               * it). The chunk silent, the engine and the voice's filters from
@@ -227,6 +279,7 @@ static void render_chunk(uint32_t core, uint32_t c)
                                               * whole mix silent, and HALL's loop until it was turned off */
                 memset(row, 0, count * sizeof *row);
                 grav_plaits_reset_voice(v);
+                tone[v] = (tone_t){0};
                 flt_state[v].s1 = flt_state[v].s2 = 0.0f;
                 mix_state[v].s1 = mix_state[v].s2 = 0.0f;
             }
@@ -452,6 +505,7 @@ void grav_engine_init(grav_engine_t *e)
 {
     sc_reset();
     memset(&work, 0, sizeof work);
+    memset(tone, 0, sizeof tone);
     memset(flt_state, 0, sizeof flt_state);
     memset(mix_state, 0, sizeof mix_state);
     memset(width_buf, 0, sizeof width_buf);  /* (0.62) WIDTH's lines, from the start */
@@ -655,6 +709,16 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
         }
         if (snd->controls && track < SYNTH_S_TRACKS)
             work.p[v].note += ((int32_t)snd->controls->tune - 50) * 0.5f;
+        const uint32_t engine = snd->engine;
+        if (strike || e->asleep[v] || e->engine[v] != engine) tone[v] = (tone_t){0};
+        const int kick = engine == GRAV_ENGINE_BASS_DRUM || engine == GRAV_ENGINE_SYN_KICK;
+        const int pitched = engine == GRAV_ENGINE_FM || six_op[v] || engine == GRAV_ENGINE_VIRTUAL_ANALOG ||
+                            engine == GRAV_ENGINE_WAVESHAPING || engine == GRAV_ENGINE_VA_VCF ||
+                            engine == GRAV_ENGINE_WAVETABLE || engine == GRAV_ENGINE_PHASE_DISTORTION;
+        work.body[v] = kick ? 0.14f : pitched ?
+            0.20f * fm_clampf((56.0f - work.p[v].note) / 16.0f, 0.0f, 1.0f) : 0.0f;
+        work.soften[v] = engine == GRAV_ENGINE_FM || six_op[v] ?
+            0.16f + 0.36f * work.p[v].timbre + 0.12f * fm_clampf((work.p[v].note - 60.0f) / 24.0f, 0.0f, 1.0f) : 0.0f;
         /* Let the outer ENV own the six-op note's release. Releasing the DX gate here would
          * also start its short patch release and cut off the app's longer release. */
         work.p[v].gate = voice->gate || (six_op[v] && voice->env.stage != ENV_IDLE);

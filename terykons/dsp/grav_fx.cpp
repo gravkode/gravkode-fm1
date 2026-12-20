@@ -244,10 +244,11 @@ extern "C" void grav_fx_process(const grav_fx_params_t* p, const float* in, floa
     const float m = 0.9f * p->hall * p->hall;
     const float s = m * (2.0f - m);
     hall_send = s * (2.0f - s);
-    reverb->set_time((clean ? 0.3f : 0.38f) + (clean ? 0.67f : 0.6f) * p->time);
-    reverb->set_lp((0.2f + 0.75f * p->tone) * (clean ? 1.0f : 0.72f));
-    reverb->set_diffusion(0.3f + 0.45f * p->diffuse);
-    reverb->set_mod(1.6f * p->mod);
+    if (hall_runs) {
+      reverb->Configure((clean ? 0.3f : 0.38f) + (clean ? 0.67f : 0.6f) * p->time,
+                        (0.2f + 0.75f * p->tone) * (clean ? 1.0f : 0.72f),
+                        0.3f + 0.45f * p->diffuse, 1.6f * p->mod, n);
+    }
   }
 
   // ECHO: its send squared, the loop's gain under 1 (a tape's a little over: its saturation holds it), its low pass
