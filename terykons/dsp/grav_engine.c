@@ -62,6 +62,10 @@ static struct {
     float width[SYNTH_S_TRACKS];         /* (0.62) each synth track's WIDTH's gain (0: none) */
     float drive[SYNTH_POLY_VOICES], sub[SYNTH_POLY_VOICES], sub_inc[SYNTH_POLY_VOICES];   /* (0.71) CHARACTER, SUB */
     uint8_t drive_type[SYNTH_POLY_VOICES], sub_wave[SYNTH_POLY_VOICES];
+    float drive_l[SYNTH_POLY_VOICES], drive_c[SYNTH_POLY_VOICES];   /* DRIVE's level: its track's (chr_level) */
+    float chr_in[SYNTH_POLY_VOICES], chr_out[SYNTH_POLY_VOICES];   /* the block's energy into DRIVE and out of it, */
+    float chr_n[SYNTH_POLY_VOICES];      /* over so many samples */
+    uint8_t chr_owner[SYNTH_POLY_VOICES];   /* (and whose: its synth track + 1, 0 none) */
     uint32_t chr_on;                     /* the voices with either on, or still gliding to 0 (a bit each) */
     uint32_t widened;                    /* some live voice's track wide */
     uint8_t mix_flt[SYNTH_VOICES_MAX];   /* (0.52) and the mixer's filter on its track (GRAV_FLT_*): its coefficients */
@@ -281,9 +285,22 @@ static struct {
     float drive, sub;                    /* where DRIVE and SUB's LEVEL have got to */
     float phase;                         /* the sub-oscillator's, 0..1 */
     float dc_x, dc_y, lp;                /* TUBE's DC blocker, TAPE's low-pass */
-    float at, g, m, a;                   /* DRIVE at, its gain, level after and TAPE's low-pass (when known) */
+    float at, at_l, g, m, a;             /* DRIVE at (the sound's level at_l), its gain, level after, TAPE's low-pass */
+    uint32_t rng;                        /* (which chunks DRIVE's level measures: one in four, at random) */
     uint8_t type, known;
 } chr_state[SYNTH_POLY_VOICES];
+
+/* DRIVE keeps the level: each synth track's driven voices as loud as they are undriven. A curve takes a quiet sound
+ * as it is and holds a loud one down, so its makeup (chr_makeup) follows the sound's level L as well as DRIVE: L, the
+ * track's sound's RMS going into DRIVE, measured block by block over about 200 ms (turning DRIVE leaves it as it is:
+ * the makeup follows the knob at once). What is left (a sound's shape: the curve was fitted on a sine; TUBE's bias)
+ * the same measuring takes out slowly: c, the root of what went in over what came out. Both a track's, kept while
+ * none of its voices is driven: the next note starts where the last left off */
+static struct {
+    float e_in, e_n, e_out;              /* the energies in and out and the samples, smoothed */
+    float c;                             /* what is left (0: not known yet, 1) */
+} chr_level[SYNTH_S_TRACKS];
+#define CHR_LEVEL 0.5f                   /* a sound's L before it is known: an engine's usual (0.46 to 0.5) */
 
 /* a soft clip (tanh's Pade approximant, exact 1 at 3) */
 static inline __attribute__((always_inline)) float chr_sat(float x)
@@ -294,32 +311,35 @@ static inline __attribute__((always_inline)) float chr_sat(float x)
     return x * (27.0f + x2) / (27.0f + 9.0f * x2);
 }
 
-/* DRIVE d (0..1) of TYPE: the gain into the curve, and the level after it (louder sounds stay about as loud, quieter
- * ones come up, as a drive does) */
+/* DRIVE d (0..1) of TYPE: the gain into the curve, and the level after it for a sound of level l */
 static inline __attribute__((always_inline)) float chr_gain(uint32_t type, float d)
 {
     return 1.0f + (type == GRAV_DRIVE_DIRTY ? 15.0f : type == GRAV_DRIVE_TAPE ? 5.0f : 7.0f) * d * d;
 }
-static inline __attribute__((always_inline)) float chr_makeup(uint32_t type, float g)
-{
-    return fm_exp2f(-(type == GRAV_DRIVE_DIRTY ? 0.30f : type == GRAV_DRIVE_TAPE ? 0.45f : 0.40f) * fm_log2f(g));
+static inline __attribute__((always_inline)) float chr_makeup(uint32_t type, float g, float l)
+{   /* (a sine of RMS u through the curve comes out u (1 + u^p)^(-1/p): p 2 (WARM, TUBE, TAPE; within 0.2 dB but
+     * TUBE's bias, 1), 4 (DIRTY, 0.6 dB)) */
+    const float u = g * l, u2 = u * u;
+    return (type == GRAV_DRIVE_DIRTY ? fm_sqrtf(fm_sqrtf(1.0f + u2 * u2)) : fm_sqrtf(1.0f + u2)) / g;
 }
 
-/* chr_state[v]'s g, m and a for DRIVE d (TAPE: its highs rounded off, the more the harder it is driven) */
-static __attribute__((noinline)) void chr_drive_calc(uint32_t v, uint32_t type, float d)
+/* chr_state[v]'s g, m and a for DRIVE d, its sound's level l (TAPE: its highs rounded off, the more the harder it is
+ * driven) */
+static __attribute__((noinline)) void chr_drive_calc(uint32_t v, uint32_t type, float d, float l)
 {
     chr_state[v].at = d;
+    chr_state[v].at_l = l;
     chr_state[v].known = 1;
     chr_state[v].g = chr_gain(type, d);
-    chr_state[v].m = chr_makeup(type, chr_state[v].g);
+    chr_state[v].m = chr_makeup(type, chr_state[v].g, l);
     chr_state[v].a = type == GRAV_DRIVE_TAPE ? 1.0f - fm_expf(-6.2831853f * (18000.0f - 10000.0f * d) / 44100.0f)
                                              : 0.0f;
 }
 
-static inline __attribute__((always_inline)) void chr_drive_at(uint32_t v, uint32_t type, float d)
+static inline __attribute__((always_inline)) void chr_drive_at(uint32_t v, uint32_t type, float d, float l)
 {
-    if (!chr_state[v].known || chr_state[v].at != d)
-        chr_drive_calc(v, type, d);
+    if (!chr_state[v].known || chr_state[v].at != d || chr_state[v].at_l != l)
+        chr_drive_calc(v, type, d, l);
 }
 
 /* SUB's square: its edges band-limited, a polyBLEP each (as loud as the sine) */
@@ -355,12 +375,62 @@ static inline __attribute__((always_inline)) float sub_sine(float ph)   /* (with
 typedef struct {                         /* what voice_character worked out for chr_run */
     float s, ds, inc;                    /* SUB: its LEVEL, gliding by ds a sample; its phase's step */
     float g, m, bias, off, a;            /* DRIVE held: its gain, level after, TUBE's bias (and its curve's), TAPE's */
+    float mc;                            /* and m with its track's correction */
+    float sx, sh;                        /* (back: the energy into DRIVE held, and out of its curve, before m) */
     uint8_t sub, wave, held, type;       /* (sub: SUB on; held: DRIVE on and held, its TYPE) */
+    uint8_t measure;                     /* (and this chunk measured for its level) */
 } chr_job_t;
+
+/* DRIVE held, each TYPE its own loop; measuring for its level or not (MEAS, a constant: two copies) */
+static inline __attribute__((always_inline)) void chr_held(uint32_t v, float *x, uint32_t count, chr_job_t *job,
+                                                          const int MEAS)
+{
+    const float g = job->g, m = job->mc;
+    float dc_x = chr_state[v].dc_x, dc_y = chr_state[v].dc_y, lp = chr_state[v].lp, sx = 0.0f, sh = 0.0f;
+    if (job->type == GRAV_DRIVE_DIRTY) {
+        for (uint32_t j = 0; j < count; ++j) {
+            const float in = x[j], h = fm_clampf(g * in, -1.0f, 1.0f);
+            if (MEAS) sx += in * in;
+            if (MEAS) sh += h * h;
+            x[j] = h * m;
+        }
+    } else if (job->type == GRAV_DRIVE_TUBE) {   /* (its DC, the curve's asymmetry, taken away: 3.5 Hz) */
+        const float bias = job->bias, off = job->off;
+        for (uint32_t j = 0; j < count; ++j) {
+            const float in = x[j], y = chr_sat(g * in + bias) - off, h = y - dc_x + 0.9995f * dc_y;
+            dc_x = y;
+            dc_y = h;
+            if (MEAS) sx += in * in;
+            if (MEAS) sh += h * h;
+            x[j] = h * m;
+        }
+    } else if (job->type == GRAV_DRIVE_TAPE) {
+        const float a = job->a;
+        for (uint32_t j = 0; j < count; ++j) {
+            const float in = x[j];
+            lp += a * (chr_sat(g * in) - lp);
+            if (MEAS) sx += in * in;
+            if (MEAS) sh += lp * lp;
+            x[j] = lp * m;
+        }
+    } else {
+        for (uint32_t j = 0; j < count; ++j) {
+            const float in = x[j], h = chr_sat(g * in);
+            if (MEAS) sx += in * in;
+            if (MEAS) sh += h * h;
+            x[j] = h * m;
+        }
+    }
+    chr_state[v].dc_x = fm_flush(dc_x);
+    chr_state[v].dc_y = fm_flush(dc_y);
+    chr_state[v].lp = fm_flush(lp);
+    job->sx = sx;
+    job->sh = sh;
+}
 
 /* SUB, then DRIVE held: the loops, in SRAM beside finish_voice (from the flash, fetched again every chunk after the
  * engine, they cost a voice as much again) */
-static PLAT_RAM_CODE __attribute__((noinline)) void chr_run(uint32_t v, float *x, uint32_t count, const chr_job_t *job)
+static PLAT_RAM_CODE __attribute__((noinline)) void chr_run(uint32_t v, float *x, uint32_t count, chr_job_t *job)
 {
     if (job->sub) {
         const float ds = job->ds, inc = job->inc;
@@ -379,34 +449,13 @@ static PLAT_RAM_CODE __attribute__((noinline)) void chr_run(uint32_t v, float *x
         chr_state[v].phase = ph;
     }
     if (job->held) {
-        const float g = job->g, m = job->m;
-        float dc_x = chr_state[v].dc_x, dc_y = chr_state[v].dc_y, lp = chr_state[v].lp;
-        if (job->type == GRAV_DRIVE_DIRTY) {
-            for (uint32_t j = 0; j < count; ++j)
-                x[j] = fm_clampf(g * x[j], -1.0f, 1.0f) * m;
-        } else if (job->type == GRAV_DRIVE_TUBE) {   /* (its DC, the curve's asymmetry, taken away: 3.5 Hz) */
-            const float bias = job->bias, off = job->off;
-            for (uint32_t j = 0; j < count; ++j) {
-                const float y = chr_sat(g * x[j] + bias) - off, h = y - dc_x + 0.9995f * dc_y;
-                dc_x = y;
-                dc_y = h;
-                x[j] = h * m;
-            }
-        } else if (job->type == GRAV_DRIVE_TAPE) {
-            const float a = job->a;
-            for (uint32_t j = 0; j < count; ++j) {
-                lp += a * (chr_sat(g * x[j]) - lp);
-                x[j] = lp * m;
-            }
-        } else {
-            for (uint32_t j = 0; j < count; ++j)
-                x[j] = chr_sat(g * x[j]) * m;
-        }
-        chr_state[v].dc_x = fm_flush(dc_x);
-        chr_state[v].dc_y = fm_flush(dc_y);
-        chr_state[v].lp = fm_flush(lp);
+        if (job->measure)
+            chr_held(v, x, count, job, 1);
+        else
+            chr_held(v, x, count, job, 0);
     }
 }
+
 #undef SUB_LOOP
 
 /* a voice's CHARACTER and SUB for a chunk: what each comes to worked out here (DRIVE's gain and level once for each
@@ -437,23 +486,35 @@ static void voice_character(uint32_t v, float *x, uint32_t count)
     job.held = drive && d0 == d1 && d1 >= 0.05f;
     float g0 = 1.0f, m0 = 1.0f;
     if (drive) {
-        chr_drive_at(v, type, d0);
+        const float l = work.drive_l[v];
+        chr_drive_at(v, type, d0, l);
         g0 = chr_state[v].g;
         m0 = chr_state[v].m;
-        chr_drive_at(v, type, d1);
+        chr_drive_at(v, type, d1, l);
         job.g = chr_state[v].g;
         job.m = chr_state[v].m;
         job.a = chr_state[v].a;
         job.bias = type == GRAV_DRIVE_TUBE ? 0.35f * d1 : 0.0f;
         job.off = chr_sat(job.bias);
         job.type = (uint8_t)type;
+        job.mc = job.m * work.drive_c[v];
+        uint32_t r = chr_state[v].rng ? chr_state[v].rng : 0x9E3779B9u + v;
+        r ^= r << 13;
+        r ^= r >> 17;
+        r ^= r << 5;
+        chr_state[v].rng = r;
+        job.measure = (r & 3u) == 0u;
     }
     if (job.sub || job.held)
         PLAT_FAR(chr_run)(v, x, count, &job);
-    if (drive && !job.held) {                /* turned: gliding there, the dry sound back as it nears 0 */
+    if (job.held && job.measure) {
+        work.chr_in[v] += job.sx;
+        work.chr_out[v] += job.sh * job.m * job.m;
+        work.chr_n[v] += (float)count;
+    } else if (drive && !job.held) {         /* turned: gliding there, the dry sound back as it nears 0 */
         const float k = 1.0f / (float)count, dg = (job.g - g0) * k, dm = (job.m - m0) * k, dd = (d1 - d0) * k;
-        const float bias = job.bias, off = job.off, a = job.a;
-        float g = g0, m = m0, d = d0;
+        const float bias = job.bias, off = job.off, a = job.a, c = work.drive_c[v];
+        float g = g0, m = m0, d = d0, sx = 0.0f, sw = 0.0f;
         float dc_x = chr_state[v].dc_x, dc_y = chr_state[v].dc_y, lp = chr_state[v].lp;
         for (uint32_t j = 0; j < count; ++j) {
             g += dg;
@@ -477,11 +538,17 @@ static void voice_character(uint32_t v, float *x, uint32_t count)
                 y = h;
             }
             y *= m;
+            sx += in * in;
+            sw += y * y;
+            y *= c;
             x[j] = d >= 0.05f ? y : in + (y - in) * (d * 20.0f);   /* (at 0: exactly it) */
         }
         chr_state[v].dc_x = fm_flush(dc_x);
         chr_state[v].dc_y = fm_flush(dc_y);
         chr_state[v].lp = fm_flush(lp);
+        work.chr_in[v] += sx;
+        work.chr_out[v] += sw;
+        work.chr_n[v] += (float)count;
     }
     if (drive)
         chr_state[v].drive = d1;
@@ -543,6 +610,40 @@ static PLAT_RAM_CODE __attribute__((noinline)) void finish_voice(uint32_t v, uin
 #define JOB_BLOCK (1u << 17)             /* or its voices' whole block */
 
 /* chunk c of the voices one core renders (mask index core) */
+/* (0.71) chr_level from the last block's energies (n frames: about 200 ms; c itself glides, about 30 ms) */
+static void chr_level_update(uint32_t n)
+{
+    float in[SYNTH_S_TRACKS] = {0}, out[SYNTH_S_TRACKS] = {0}, cnt[SYNTH_S_TRACKS] = {0};
+    for (uint32_t v = 0; v < SYNTH_POLY_VOICES; v++) {
+        const uint32_t t = work.chr_owner[v];
+        if (t && t <= SYNTH_S_TRACKS) {
+            in[t - 1u] += work.chr_in[v];
+            out[t - 1u] += work.chr_out[v];
+            cnt[t - 1u] += work.chr_n[v];
+        }
+        work.chr_in[v] = work.chr_out[v] = work.chr_n[v] = 0.0f;
+    }
+    const float k = fm_minf(1.0f, (float)n * (1.0f / 8820.0f));
+    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {
+        if (!(cnt[t] > 0.0f && out[t] > 0.0f && out[t] < 1e9f && in[t] > 0.0f && in[t] < 1e9f))
+            continue;                        /* (none driven, silent, or a bad number: as it was) */
+        chr_level[t].e_in = fm_flush(chr_level[t].e_in + k * (in[t] - chr_level[t].e_in));
+        chr_level[t].e_out = fm_flush(chr_level[t].e_out + k * (out[t] - chr_level[t].e_out));
+        chr_level[t].e_n += k * (cnt[t] - chr_level[t].e_n);
+        const float c = chr_level[t].c > 0.0f ? chr_level[t].c : 1.0f;
+        if (chr_level[t].e_out > 1e-12f)
+            chr_level[t].c = c + fm_minf(1.0f, 5.0f * k) *
+                                 (fm_clampf(fm_sqrtf(chr_level[t].e_in / chr_level[t].e_out), 0.25f, 4.0f) - c);
+    }
+}
+
+/* a synth track's sound's level going into DRIVE (CHR_LEVEL until it is known), its makeup's what is left */
+static inline float chr_level_l(uint32_t t)
+{
+    return chr_level[t].e_n > 0.0f && chr_level[t].e_in > 0.0f ?
+           fm_clampf(fm_sqrtf(chr_level[t].e_in / chr_level[t].e_n), 0.001f, 4.0f) : CHR_LEVEL;
+}
+
 static void render_chunk(uint32_t core, uint32_t c)
 {
     float out[GRAV_PLAITS_BLOCK];
@@ -804,8 +905,8 @@ void grav_engine_init(grav_engine_t *e)
     memset(width_buf, 0, sizeof width_buf);  /* (0.62) WIDTH's lines, from the start */
     memset(width_ph, 0, sizeof width_ph);
     memset(width_was, 0, sizeof width_was);
-    memset(chr_state, 0, sizeof chr_state);   /* (0.71) CHARACTER, SUB and DRIFT from rest (DRIFT's random from its
-                                              * seed: the same each time) */
+    memset(chr_state, 0, sizeof chr_state);   /* (0.71) CHARACTER, SUB, DRIVE's level, DRIFT from rest (DRIFT's */
+    memset(chr_level, 0, sizeof chr_level);   /* random from its seed: the same each time) */
     memset(drift_state, 0, sizeof drift_state);
     width_w = 0;
     memset(&grav_debug, 0, sizeof grav_debug);
@@ -921,6 +1022,7 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
      * less (a tie: CPU0, CPU1 every other voice with the effect off) */
     uint8_t order[SYNTH_VOICES_MAX];
     uint32_t active = 0;
+    chr_level_update(n);                 /* (0.71) DRIVE's level, from the last block */
     for (uint32_t v = 0; v < SYNTH_VOICES_MAX; v++) {
         synth_voice_t *voice = &synth->voice[v];
         const uint32_t track = synth->voice_track[v];
@@ -1026,6 +1128,9 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
                       &work.p[v].timbre, &work.cut[v]);
             work.drive[v] = synth_track ? fm_clampf(snd->drive, 0.0f, 1.0f) : 0.0f;
             work.drive_type[v] = synth_track && snd->drive_type <= GRAV_DRIVE_DIRTY ? snd->drive_type : 0u;
+            work.chr_owner[v] = synth_track ? (uint8_t)(track + 1u) : 0u;
+            work.drive_c[v] = synth_track && chr_level[track].c > 0.0f ? chr_level[track].c : 1.0f;
+            work.drive_l[v] = synth_track ? chr_level_l(track) : CHR_LEVEL;
             work.sub[v] = synth_track ? fm_clampf(snd->sub, 0.0f, 1.0f) : 0.0f;
             work.sub_wave[v] = synth_track && snd->sub_wave <= GRAV_SUB_SQUARE ? snd->sub_wave : 0u;
             work.sub_inc[v] = fm_minf(0.25f, 440.0f / 44100.0f *

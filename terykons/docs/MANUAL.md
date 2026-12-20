@@ -411,9 +411,11 @@ K4 on CHARACTER turns SUB's LEVEL, and K4 on SUB turns DRIVE.
 
 - **At 0, they are not there.** DRIVE, DRIFT and SUB's LEVEL at 0 leave the sound as it was before 0.71, sample for
   sample, and cost nothing.
-- **DRIVE keeps the level.** A loud sound driven harder grows denser and rounder rather than louder: its peaks come
-  down as its body fills out, so you can compare it with the sound undriven at about the same loudness. A quiet sound
-  comes up.
+- **DRIVE keeps the level.** A sound driven harder grows denser and rounder, neither louder nor quieter: its peaks come
+  down as its body fills out. Each track's sound is measured as it plays and DRIVE's is brought to its loudness, loud
+  sounds and quiet ones alike, so turning DRIVE changes the colour, not the volume, and you can compare it with the
+  sound undriven. A plucked sound (STRING, MODAL) is held up by DRIVE as it dies away: its attack comes out a little
+  softer.
 - **SUB before DRIVE and the FILTER**: the filter shapes it with the rest of the voice, and DRIVE colours the two
   together. A SQUARE driven is a classic thick bass.
 - **No locks** on these pages: a step held and a knob turned says LOCK NOT ON THIS PAGE. A step's own sound (section 5)
