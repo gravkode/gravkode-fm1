@@ -273,6 +273,31 @@ static float sc_amp(uint32_t t, uint32_t now)   /* a track's level (a drum's hit
 static const uint8_t SC_BX[4] = {44, 104, 164, 224}, SC_FX[4] = {22, 84, 148, 212};
 static const int8_t SC_VAR[SEQ_TRACKS] = {2, -3, 5, 0, 3, -2, 4, 0};
 
+/* Back to front within each row, matching the original resting silhouette.
+ * Animated height must never swap two overlapping slopes. */
+static const uint8_t SC_ORDER[2][4] = {{6, 4, 7, 5}, {2, 0, 3, 1}};
+
+/* The audio meter already follows the decay. Ease the visible rise over a few
+ * frames and keep a single set of heights for both strips of HOME. */
+static float sc_level[SEQ_TRACKS];
+static void sc_motion(uint32_t now)
+{
+    static uint32_t last;
+    const uint32_t elapsed = now - last;
+    last = now;
+    const float dt = (float)(elapsed > 48u ? 48u : elapsed);
+    const float rise = 1.0f - fm_expf(-dt / 58.0f);
+    const float fall = 1.0f - fm_expf(-dt / 42.0f);
+    for (uint32_t t = 0; t < SEQ_TRACKS; t++) {
+        const float target = sc_amp(t, now);
+        const float delta = target - sc_level[t];
+        if (elapsed > 250u || (delta > -0.002f && delta < 0.002f))
+            sc_level[t] = target;
+        else
+            sc_level[t] += delta * (delta > 0.0f ? rise : fall);
+    }
+}
+
 static uint32_t scene_us;                    /* the last frame's scene, both its canvases: DEBUG's HOME */
 static void sc_turn_follow(uint32_t now)   /* the sheaves on, once a frame: an eighth of a turn a beat, playing */
 {
@@ -306,28 +331,21 @@ static void scene_home(int32_t dy, uint32_t now)
         for (int32_t x = 0; x < 240; x++)
             sc_blend(x, SC_GROUND, hz, (0.35f + 0.55f * kick) * (n * 0.9f + 0.1f));
     }
-    /* the terricons: the drums' behind (smaller, in the haze), the synths' in front; each row its tallest first.
+    /* the terricons: the drums' behind (smaller, in the haze), the synths' in front; fixed depth within each row.
      * Big at rest (user 2026-12-18: as the mock-up's, its levels hitting 1 at each note), growing as they sound. A
      * track with no step on in its pattern has none */
     const uint8_t *BX = SC_BX, *FX = SC_FX;
     const int8_t *VAR = SC_VAR;
-    float hgt[SEQ_TRACKS], amp[SEQ_TRACKS];
+    if (dy == 0) sc_motion(now);
+    float hgt[SEQ_TRACKS];
+    const float *amp = sc_level;
     for (uint32_t t = 0; t < SEQ_TRACKS; t++) {
-        amp[t] = sc_amp(t, now);
         hgt[t] = (t < 4u ? 50.0f + 22.0f * fm_minf(1.0f, amp[t] * 1.3f) : 28.0f + 16.0f * fm_minf(1.0f, amp[t] * 1.3f)) +
                  (float)VAR[t];
     }
     for (uint32_t row = 0; row < 2u; row++) {
-        const uint32_t first = row ? 0u : 4u;
-        uint32_t ord[4] = {first, first + 1u, first + 2u, first + 3u};
-        for (uint32_t i = 1; i < 4u; i++)     /* (tallest first) */
-            for (uint32_t j = i; j > 0u && hgt[ord[j]] > hgt[ord[j - 1u]]; j--) {
-                const uint32_t s = ord[j];
-                ord[j] = ord[j - 1u];
-                ord[j - 1u] = s;
-            }
         for (uint32_t i = 0; i < 4u; i++) {
-            const uint32_t t = ord[i];
+            const uint32_t t = SC_ORDER[row][i];
             if (!track_used(t))
                 continue;
             const int muted = seq.mute >> t & 1u;
@@ -462,29 +480,22 @@ static void scene_lake(int32_t top, int32_t shore, int32_t foot, int32_t dy, uin
     }
     sc_turn_follow(now);
     sc_far_mine(hz, 54, 138, base, n);
+    sc_motion(now);
     for (int32_t y = hz; y < shore; y++)     /* the far bank */
         if (sc_row(y)) {
             const float t = (float)(y - hz) / (float)SL_BANK;
             cv_rect(0, y + dy, 240, 1, n > 0.0f ? sc_565(sc_mix(sc_c(10, 16, 38), sc_c(6, 9, 22), t))
                                                 : sc_565(sc_mix(sc_c(92, 104, 74), sc_c(64, 74, 54), t)));
         }
-    float hgt[SEQ_TRACKS], amp[SEQ_TRACKS];
+    float hgt[SEQ_TRACKS];
+    const float *amp = sc_level;
     for (uint32_t t = 0; t < SEQ_TRACKS; t++) {
-        amp[t] = sc_amp(t, now);
         hgt[t] = (t < 4u ? 0.68f * (50.0f + 22.0f * fm_minf(1.0f, amp[t] * 1.3f))   /* (HOME's, two thirds and more) */
                          : 0.72f * (28.0f + 16.0f * fm_minf(1.0f, amp[t] * 1.3f))) + 0.6f * (float)SC_VAR[t];
     }
     for (uint32_t row = 0; row < 2u; row++) {
-        const uint32_t first = row ? 0u : 4u;
-        uint32_t ord[4] = {first, first + 1u, first + 2u, first + 3u};
-        for (uint32_t i = 1; i < 4u; i++)     /* (tallest first) */
-            for (uint32_t j = i; j > 0u && hgt[ord[j]] > hgt[ord[j - 1u]]; j--) {
-                const uint32_t k = ord[j];
-                ord[j] = ord[j - 1u];
-                ord[j - 1u] = k;
-            }
         for (uint32_t i = 0; i < 4u; i++) {
-            const uint32_t t = ord[i];
+            const uint32_t t = SC_ORDER[row][i];
             if (!track_used(t))
                 continue;
             const int muted = seq.mute >> t & 1u;
