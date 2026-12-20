@@ -1,0 +1,187 @@
+# (0.72) A synth track's filter's models, on FILTER's TYPE after LP, BP, HP: LADDER (24 dB an octave, most of the bass
+# its resonance takes given back), ACID (18 dB, brighter, its ring saturating soon, thinner as it resonates), DIRTY
+# (12 dB, its ring clipped: a growl). Each an LP, kept as TYPE LP and the sound's MODEL (chr 9): a Terykons before
+# plays it as the LP. A step's lock holds TYPE as its knob has it (0..5). Kept in a sound (a preset) and in the
+# settings; saved before 0.72: the SVF. Each about as loud as the LP (its peak read on the track).
+#   tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/flt_models.txt terykons/build/host
+wait 600
+listen
+expect chr.9 0
+expect flt.2 0
+# S1 (WAVESHAPE): OSC, SHAPE, FILTER
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+expect page 20
+expect param2 0
+# CUTOFF 45, RESONANCE 60, LP: a note held
+turn K1 -55 2
+turn K2 60 2
+wait 30
+expect flt.0 45
+expect flt.1 60
+key 7 down 100 0
+wait 400
+expect flt_running 1
+expect peak >80
+expect peak <180
+key 7 up
+wait 600
+# LADDER, ACID, DIRTY: each run, about as loud
+turn K3 3
+wait 30
+said TYPE LADDER
+expect flt.2 0
+expect chr.9 1
+expect param2 3
+expect preset_edited 1
+wait 600
+shot flt-ladder.png
+key 7 down 100 0
+wait 400
+expect flt_running 4
+expect peak >70
+expect peak <180
+key 7 up
+wait 600
+turn K3 1
+wait 30
+said TYPE ACID
+expect chr.9 2
+expect param2 4
+key 7 down 100 0
+wait 400
+expect flt_running 5
+expect peak >70
+expect peak <180
+key 7 up
+wait 600
+turn K3 1
+wait 30
+said TYPE DIRTY
+expect chr.9 3
+expect param2 5
+key 7 down 100 0
+wait 400
+expect flt_running 6
+expect peak >70
+expect peak <180
+key 7 up
+wait 600
+shot flt-dirty.png
+# not past it; back to HP, the SVF's; on to LADDER, its TYPE back at LP
+turn K3 3
+wait 30
+said TYPE DIRTY
+expect chr.9 3
+turn K3 -3
+wait 30
+said TYPE HP
+expect flt.2 2
+expect chr.9 0
+key 7 down 100 0
+wait 200
+expect flt_running 3
+key 7 up
+wait 600
+turn K3 1
+wait 30
+said TYPE LADDER
+expect flt.2 0
+expect chr.9 1
+# RESONANCE 100, the cutoff swept by its envelope: still bounded, not silent
+turn K2 40 2
+wait 30
+expect flt.1 100
+tap EDIT
+wait 30
+expect page 21
+turn K1 40 2
+wait 30
+key 7 down 127 0
+wait 300
+expect peak >120
+expect peak <400
+key 7 up
+wait 600
+turn K1 -40 2
+wait 30
+soundpage 2
+wait 30
+expect page 20
+turn K2 -40 2
+wait 30
+# a step's lock: step 1 ACID over the track's LADDER (step mode), heard as it plays
+tap SEQ
+wait 30
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+tap EDIT
+wait 30
+expect page 20
+expect step_mode 1
+key 0 down 100 0
+wait 30
+turn K3 1
+wait 30
+said LOCK TYPE ACID
+key 0 up
+wait 30
+expect lk1_17 4
+tap PLAY
+wait 300
+expect lkon17 4
+expect flt_running 5
+tap PLAY
+wait 600
+tap SEQ
+wait 30
+tap SEQ
+wait 30
+tap SEQ
+wait 30
+expect step_mode 0
+expect page 20
+expect chr.9 1
+# a sound keeps it: saved in slot 1, another sound, back on it
+press SAVE
+wait 400
+key 0 down 100 0
+wait 30
+key 0 up
+release SAVE
+wait 300
+expect preset 4
+turn K3 -1
+wait 30
+said TYPE HP
+expect chr.9 0
+turn PRESET -4
+wait 30
+expect chr.9 0
+expect flt.2 0
+turn PRESET 4
+wait 30
+expect preset 4
+expect chr.9 1
+expect flt.2 0
+expect param2 3
+wait 3200
+# the settings keep it (SAVE); saved before 0.71: the SVF
+tap SAVE
+wait 300
+reboot
+wait 600
+expect chr.9 1
+expect flt.2 0
+save070
+reboot
+wait 600
+expect chr.9 0
+expect flt.2 0

@@ -450,8 +450,9 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
             }
             const float cutf = manual_filter(&cutoff[t], lockedf(t, SEQ_LK_CUTOFF, o ? o->flt[PRESET_FLT_CUTOFF] : tf[PRESET_FLT_CUTOFF]),
                                              n, glide && !(locks & (1u << SEQ_LK_CUTOFF)));
-            const int32_t type = locked(t, SEQ_LK_FLT_TYPE, o ? o->flt[PRESET_FLT_TYPE] : tf[PRESET_FLT_TYPE]);   /* (0.53:
-                                                                                       * all of it locked too) */
+            const int32_t type = locked(t, SEQ_LK_FLT_TYPE, o ? flt_knob(o->flt[PRESET_FLT_TYPE], o->chr[PRESET_CHR_MODEL]) :
+                                        flt_knob(tf[PRESET_FLT_TYPE], trk_chr[t][PRESET_CHR_MODEL]));   /* (0.53: all
+                                              * of it locked too; 0.72 with the models: TYPE as its knob has it) */
             const int32_t env = locked(t, SEQ_LK_ENV_AMT, o ? o->flt[PRESET_FLT_ENV] : tf[PRESET_FLT_ENV]) - 50;
             const int32_t key = locked(t, SEQ_LK_KEY_TRACK, o ? o->flt[PRESET_FLT_KEY] : tf[PRESET_FLT_KEY]);
             const float res = manual_filter(&resonance[t], lockedf(t, SEQ_LK_RESONANCE,
@@ -460,7 +461,9 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
             const float vel = lockedf(t, SEQ_LK_VEL, o ? o->vel : trk_vel[t]);   /* (0.62) VEL */
             const int lfo_on = lfo_dest == LFO_DEST_CUTOFF && lfo_depth > 0;
             if (type != 0 || cutf < 100.0f || env || key || lfo_on || vel > 0.0f) {
-                sound[t].flt = (uint8_t)(GRAV_FLT_LP + clamp(type, 0, (int32_t)PRESET_FLT_TYPES - 1));
+                const int32_t k = clamp(type, 0, (int32_t)FLT_KNOB_TYPES - 1);
+                sound[t].flt = (uint8_t)(k < (int32_t)PRESET_FLT_TYPES ? GRAV_FLT_LP + k :
+                                         GRAV_FLT_LADDER + k - (int32_t)PRESET_FLT_TYPES);
                 /* CUTOFF 0..100: 15..135 on the notes' scale (20 Hz .. 19.9 kHz), the LFO +-4 octaves at its depth;
                  * ENV AMT +-50: +-8 octaves at the envelope's top; RESONANCE 0..100: Q 0.5 .. 32 */
                 /* (0.62) VEL 0..100: the cutoff down by up to 4 octaves, a hard note's velocity lifting it back */

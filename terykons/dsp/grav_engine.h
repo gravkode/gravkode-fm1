@@ -54,9 +54,10 @@ typedef struct {
                                           * sound's (the effect's send stays mono). Every track at 0: as before,
                                           * sample for sample */
     /* (0.52) a synth track's filter: after its engine, before its envelope, each voice its own (a state-variable
-     * filter, 12 dB an octave). flt GRAV_FLT_OFF: not run (as before, sample for sample); cutoff in semitones on the
-     * MIDI notes' scale (69: 440 Hz), flt_env the envelope's share at its top (semitones, either way), flt_key the
-     * note's (0..1, from C4), damp its damping (2: none .. small: ringing) */
+     * filter, 12 dB an octave; 0.72 or one of its models, GRAV_FLT_LADDER ..). flt GRAV_FLT_OFF: not run (as before,
+     * sample for sample); cutoff in semitones on the MIDI notes' scale (69: 440 Hz), flt_env the envelope's share at
+     * its top (semitones, either way), flt_key the note's (0..1, from C4), damp its damping (2: none .. small:
+     * ringing; a model's resonance from it) */
     uint8_t flt;
     float cutoff, flt_env, flt_key, damp;
     float flt_vel;                       /* (0.62) the note's velocity's share (semitones at velocity 127: up) */
@@ -81,7 +82,8 @@ typedef struct {
      * the track's PAN (the ends at -spread, +spread, 0..1), each at 1 / sqrt(the stack's voices) */
     float detune, spread;
 } grav_sound_t;
-enum { GRAV_FLT_OFF, GRAV_FLT_LP, GRAV_FLT_BP, GRAV_FLT_HP };
+enum { GRAV_FLT_OFF, GRAV_FLT_LP, GRAV_FLT_BP, GRAV_FLT_HP,
+       GRAV_FLT_LADDER, GRAV_FLT_ACID, GRAV_FLT_DIRTY };   /* (0.72) a synth track's filter's models, each an LP */
 enum { GRAV_DRIVE_WARM, GRAV_DRIVE_TUBE, GRAV_DRIVE_TAPE, GRAV_DRIVE_DIRTY };
 enum { GRAV_SUB_SINE, GRAV_SUB_TRIANGLE, GRAV_SUB_SQUARE };
 

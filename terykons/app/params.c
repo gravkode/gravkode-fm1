@@ -191,6 +191,10 @@ static int32_t param_value(uint32_t page, uint32_t index)
     const step_sound_t *o = sound_shown();   /* a step's held: its sound's */
     if (page == PAGE_FLT_MOD && index == 2u)   /* (0.62: its K3 VEL; 0.52..0.61 none) */
         return SYNTH_IS_DRUM(track_sel) ? -1 : o ? o->vel : trk_vel[track_sel];
+    if (page == PAGE_FILTER && index == 2u)   /* (0.72) TYPE: with the models */
+        return SYNTH_IS_DRUM(track_sel) ? -1 :
+               o ? flt_knob(o->flt[PRESET_FLT_TYPE], o->chr[PRESET_CHR_MODEL]) :
+                   flt_knob(trk_flt[track_sel][PRESET_FLT_TYPE], trk_chr[track_sel][PRESET_CHR_MODEL]);
     if (o && (page == PAGE_FILTER || page == PAGE_FLT_MOD))
         return o->flt[(page == PAGE_FILTER ? 0u : 3u) + index % 3u];
     if (o && (page == PAGE_CHARACTER || page == PAGE_SUB || page == PAGE_UNISON))   /* (0.71; 0.72 UNISON) */
@@ -484,7 +488,7 @@ static void param_text(uint32_t page, uint32_t index, int32_t value, char *t)
     }
     if (page == PAGE_FILTER && index == 2u) {   /* TYPE */
         t[0] = 0;
-        text_cat(t, FLT_TYPE_NAME[clamp(value, 0, (int32_t)PRESET_FLT_TYPES - 1)]);
+        text_cat(t, FLT_TYPE_NAME[clamp(value, 0, (int32_t)FLT_KNOB_TYPES - 1)]);
         return;
     }
     if (page == PAGE_CHARACTER && index == 1u) {   /* (0.71) its TYPE */

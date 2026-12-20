@@ -124,6 +124,13 @@ static inline __attribute__((always_inline)) void voice_tone(uint32_t v, float *
 
 static svf_t flt_state[SYNTH_VOICES_MAX];
 static svf_t mix_state[SYNTH_VOICES_MAX];   /* (the mixer's filter's, each voice's: its track's bus) */
+/* (0.72) a synth voice's LADDER or ACID: its four stages, the coefficients it reached (g as svf_t's, k its
+ * feedback) and the model it ran last (0: none: from rest; DIRTY's is flt_state's) */
+typedef struct {
+    float s[4], g, k;
+    uint8_t type;
+} ladder_t;
+static ladder_t ladder_state[SYNTH_POLY_VOICES];
 
 /* (0.62) WIDTH: each synth track's sound into a line, read back 4.5 .. 9.5 ms later (its delay moving slowly, each
  * track at its own pace), added to the left and taken from the right, each side at the track's PAN (a track at a
@@ -207,13 +214,135 @@ static PLAT_RAM_CODE __attribute__((noinline)) void svf_run(svf_t *f, uint32_t t
     f->d = d;
 }
 
+/* (0.72) the filter models' soft clip: x near 0, its slope 0 at +-1.5 and +-1 beyond (x - 4/27 x^3) */
+static inline __attribute__((always_inline)) float flt_sat(float x)
+{
+    x = x > 1.5f ? 1.5f : x < -1.5f ? -1.5f : x;
+    return x - 0.14814815f * x * x * x;
+}
+
+/* (0.72) LADDER and ACID: four one-pole stages (TPT, as svf_run's) in a ring, the last fed back k times, solved
+ * without a sample's delay, the stages' input through flt_sat at its headroom: however hard it is pushed, never above
+ * it (each stage an average of the one before). LADDER: 24 dB an octave, its headroom 2 (warm only when loud), its
+ * input raised (1 + 0.8 k) times: most of the bass the resonance takes given back (1.5 dB short). ACID: heard after its
+ * third stage (18 dB: brighter), its headroom 0.8 (its ring saturating soon: a squelch), less of the bass given back
+ * (1 + 0.6 k, 3 dB short: thinner as it resonates). Coefficients moving as svf_run's */
+static PLAT_RAM_CODE __attribute__((noinline)) void ladder_run(ladder_t *f, float g, float k, float *x, uint32_t count)
+{
+    const int acid = f->type == GRAV_FLT_ACID;
+    const float room = acid ? 1.0f : 2.0f, comp = acid ? 0.6f : 0.8f, out = acid ? 1.12f : 1.0f;
+    float s1 = f->s[0], s2 = f->s[1], s3 = f->s[2], s4 = f->s[3], gg = f->g, kk = f->k;
+    if (gg <= 0.0f) {
+        gg = g;
+        kk = k;
+    }
+    const uint32_t steps = (count + FLT_STEP - 1u) / FLT_STEP;
+    const float dg = (g - gg) / (float)steps, dk = (k - kk) / (float)steps;
+    for (uint32_t j = 0; j < count;) {
+        gg += dg;
+        kk += dk;
+        const float G = gg / (1.0f + gg), b = 1.0f - G, G2 = G * G, G3 = G2 * G, G4 = G2 * G2;
+        const float h = 1.0f / ((1.0f + kk * G4) * room), in = 1.0f + comp * kk, kb = kk * b;
+        const uint32_t end = j + FLT_STEP < count ? j + FLT_STEP : count;
+        for (; j < end; ++j) {
+            /* the feedback as it will be: the stages' states through the ring */
+            const float u = room * flt_sat((in * x[j] - kb * (G3 * s1 + G2 * s2 + G * s3 + s4)) * h);
+            float t = (u - s1) * G;
+            const float y1 = t + s1;
+            s1 = y1 + t;
+            t = (y1 - s2) * G;
+            const float y2 = t + s2;
+            s2 = y2 + t;
+            t = (y2 - s3) * G;
+            const float y3 = t + s3;
+            s3 = y3 + t;
+            t = (y3 - s4) * G;
+            const float y4 = t + s4;
+            s4 = y4 + t;
+            x[j] = (acid ? y3 : y4) * out;
+        }
+    }
+    f->s[0] = fm_fabsf(s1) < 1e-20f ? 0.0f : s1;   /* (no denormals as it dies away) */
+    f->s[1] = fm_fabsf(s2) < 1e-20f ? 0.0f : s2;
+    f->s[2] = fm_fabsf(s3) < 1e-20f ? 0.0f : s3;
+    f->s[3] = fm_fabsf(s4) < 1e-20f ? 0.0f : s4;
+    f->g = g;
+    f->k = k;
+}
+
+/* (0.72) DIRTY: svf_run's LP (12 dB), its input pushed 1.5 times into flt_sat and its band's integrator through it
+ * (its swing 1.5 at most): the more resonance, the harder its ring is clipped, a growl that keeps its own level; 1.2
+ * dB up (what the clipping takes from a loud sound) */
+static PLAT_RAM_CODE __attribute__((noinline)) void dirty_run(svf_t *f, float g, float d, float *x, uint32_t count)
+{
+    float s1 = f->s1, s2 = f->s2, gg = f->g, dd = f->d;
+    if (!f->on) {
+        gg = g;
+        dd = d;
+        f->on = 1;
+    }
+    const uint32_t steps = (count + FLT_STEP - 1u) / FLT_STEP;
+    const float dg = (g - gg) / (float)steps, ddd = (d - dd) / (float)steps;
+    for (uint32_t j = 0; j < count;) {
+        gg += dg;
+        dd += ddd;
+        const float h = 1.0f / (1.0f + dd * gg + gg * gg), dg2 = dd + gg;
+        const uint32_t end = j + FLT_STEP < count ? j + FLT_STEP : count;
+        for (; j < end; ++j) {
+            const float hp = (flt_sat(1.5f * x[j]) * (1.0f / 1.5f) - dg2 * s1 - s2) * h;
+            const float bp = gg * hp + s1;
+            s1 = 1.5f * flt_sat((gg * hp + bp) * (1.0f / 1.5f));
+            const float lp = gg * bp + s2;
+            s2 = gg * bp + lp;
+            x[j] = lp * 1.15f;
+        }
+    }
+    f->s1 = fm_fabsf(s1) < 1e-20f ? 0.0f : s1;
+    f->s2 = fm_fabsf(s2) < 1e-20f ? 0.0f : s2;
+    f->g = g;
+    f->d = d;
+}
+
 /* a chunk of voice v through its filter: the cutoff from its track's, the envelope's level at the chunk's start and
  * the note */
 static inline __attribute__((always_inline)) void voice_filter(uint32_t v, const synth_voice_t *voice, float *x, uint32_t count)
 {
-    const float semis = work.cut[v] + work.fenv[v] * voice->env.level + work.fkey[v] * (work.p[v].note - 60.0f) +
-                        work.fvel[v] * voice->velocity;   /* (0.62: VEL) */
-    svf_run(&flt_state[v], work.flt[v], svf_g(semis), work.damp[v], x, count);
+    float semis = work.cut[v] + work.fenv[v] * voice->env.level + work.fkey[v] * (work.p[v].note - 60.0f) +
+                  work.fvel[v] * voice->velocity;   /* (0.62: VEL) */
+    const uint32_t type = work.flt[v];
+    const int ladder = type == GRAV_FLT_LADDER || type == GRAV_FLT_ACID;   /* (0.72) the models: their own states,
+                                              * from rest when another ran before */
+    float d = work.damp[v], k = 0.0f;
+    if (ladder) {
+        ladder_t *f = &ladder_state[v];
+        if (f->type != type) {
+            f->s[0] = f->s[1] = f->s[2] = f->s[3] = f->g = f->k = 0.0f;   /* (by hand: no memcpy, RAM code) */
+            f->type = (uint8_t)type;
+        }
+        /* RESONANCE's damping (2 .. 1/32) as the ring's feedback: LADDER's peak over its pass band as the SVF's at
+         * the same RESONANCE (k 0 .. 3.95); ACID's more of it sooner (2.6 at 25, 3.5 at 50, 3.9 at the top) */
+        k = type == GRAV_FLT_ACID ? 3.98f * (1.0f - 0.5f * d) :
+                                    fm_maxf(0.0f, ((4.0f - d) / (1.0f + d) - 0.6666667f) * 1.24f);
+        /* its stages above the cutoff by as much as its pass band is narrower than the SVF's (-3 dB at 0.43 of a
+         * stage's frequency after four, 0.51 after three, the SVF's at 0.64): 6.8 and 4 semitones, none as the ring
+         * comes to resonate (its peak at the cutoff, as the SVF's) */
+        semis += (type == GRAV_FLT_ACID ? 4.0f : 6.8f) * (1.0f - 0.25f * k);
+    } else if (v < SYNTH_POLY_VOICES && ladder_state[v].type) {   /* (from a model: the SVF from rest) */
+        ladder_state[v].type = 0;
+        flt_state[v].s1 = flt_state[v].s2 = 0.0f;
+        flt_state[v].on = 0;
+    }
+    const float g = svf_g(semis);            /* (once: its exp2 and tan inline) */
+    if (ladder) {
+        ladder_run(&ladder_state[v], g, k, x, count);
+        return;
+    }
+    if (type == GRAV_FLT_DIRTY) {            /* (as the SVF's at RESONANCE 0, twice the resonance by 50, four times
+                                              * at the top) */
+        dirty_run(&flt_state[v], g, d * (0.5f + 0.25f * d), x, count);
+        return;
+    }
+    svf_run(&flt_state[v], type, g, d, x, count);
     /* A continuous soft knee on resonant peaks, outside the feedback loop.
      * Unity slope through the knee. The mixer's filter stays linear. */
     if (work.damp[v] < 0.5f && work.flt[v] != GRAV_FLT_BP) {
@@ -678,6 +807,7 @@ static void render_chunk(uint32_t core, uint32_t c)
                 if (v < SYNTH_POLY_VOICES) chr_state[v] = (__typeof__(chr_state[0])){0};
                 flt_state[v].s1 = flt_state[v].s2 = 0.0f;
                 mix_state[v].s1 = mix_state[v].s2 = 0.0f;
+                if (v < SYNTH_POLY_VOICES) ladder_state[v].type = 0;   /* (0.72) */
             }
         }
         const uint32_t t = plat_ticks24() - start;
@@ -903,6 +1033,7 @@ void grav_engine_init(grav_engine_t *e)
     memset(join_state, 0, sizeof join_state);
     memset(tone, 0, sizeof tone);
     memset(flt_state, 0, sizeof flt_state);
+    memset(ladder_state, 0, sizeof ladder_state);
     memset(mix_state, 0, sizeof mix_state);
     memset(width_buf, 0, sizeof width_buf);  /* (0.62) WIDTH's lines, from the start */
     memset(width_ph, 0, sizeof width_ph);
@@ -1051,6 +1182,7 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
         if (!work.flt[v] || (strike && e->asleep[v])) {   /* (off, or waking: from silence) */
             flt_state[v].s1 = flt_state[v].s2 = 0.0f;
             flt_state[v].on = 0;
+            if (v < SYNTH_POLY_VOICES) ladder_state[v].type = 0;   /* (0.72: LADDER's, ACID's too) */
         }
         work.mix_flt[v] = track < SYNTH_TRACKS ? snd->mix_flt : (uint8_t)GRAV_FLT_OFF;   /* (0.52) the mixer's */
         if (!work.mix_flt[v] || (strike && e->asleep[v])) {

@@ -356,14 +356,14 @@ SAVE and a preset keep all of it: the extra controls, the operator edits and OUT
 
 Each synth track (S1 to S4) has a filter of its own after its engine: each voice goes through it, before the track's
 envelope (ENV) shapes its level. It is a state-variable filter, 12 dB an octave, as in Mutable Instruments' modules
-(stmlib's): clean, its resonance up to a near ring. EDIT reaches its two pages after the engine's own and before
-OUTPUT:
+(stmlib's): clean, its resonance up to a near ring; or one of three low-pass models of other characters (LADDER, ACID,
+DIRTY, below). EDIT reaches its two pages after the engine's own and before OUTPUT:
 
 | Page | Knob | Parameter | Range |
 | --- | --- | --- | --- |
 | FILTER | K1 | CUTOFF | 20 Hz to 19.9 kHz, shown in Hz (as it sounds on C4, the envelope and the LFO aside) |
 | FILTER | K2 | RESONANCE | 0 (none) to 100 (ringing) |
-| FILTER | K3 | TYPE | LP (low-pass), BP (band-pass), HP (high-pass) |
+| FILTER | K3 | TYPE | LP (low-pass), BP (band-pass), HP (high-pass), then the models LADDER, ACID, DIRTY (each a low-pass) |
 | FLT MOD | K1 | ENV AMT | -50 to +50: the envelope's share of the cutoff, up to 8 octaves either way at the envelope's top (0: none) |
 | FLT MOD | K2 | KEY TRACK | 0 to 100 %: the cutoff following the note from C4 (100: a note an octave up, the cutoff an octave up) |
 | FLT MOD | K3 | VEL | 0 to 100 %: the note's velocity on the cutoff (100: a note at velocity 0 four octaves darker, one at 127 at CUTOFF itself; 0: none) |
@@ -372,7 +372,7 @@ OUTPUT:
 
 - **Open, it is not there.** As it comes, LP with CUTOFF at the top, no ENV AMT, KEY TRACK or VEL, the LFO elsewhere,
   the filter is not run at all: the sound passes untouched, sample for sample, and it costs nothing. A turn of any of
-  them (or TYPE BP or HP) brings it in.
+  them (or a TYPE other than LP) brings it in.
 - **The envelope** is the track's own (ENV): ENV AMT up, each note opens the filter as it begins and closes it as it
   decays and is let go (a pluck, an acid line); down, the other way. It closes down to ENV 2's SUSTAIN: at 0 all the
   way while the key is still held, with CURVE EXP quickly at first.
@@ -388,6 +388,22 @@ OUTPUT:
   open. A step's own sound (section 5) plays with its own filter. A Terykons before 0.62 does not load a sound saved
   with VEL.
 - **A drum track has none** here: its filter is the mixer's (FILTER on SEL, below), as every track's.
+
+**The models.** Past HP, TYPE has three low-pass filters of other characters. CUTOFF is where each one's resonance
+peaks, as the LP's, and each is about as loud as the LP (within a few dB, more with a lot of sound above the cutoff,
+which the steeper ones take away):
+
+| TYPE | Character |
+| --- | --- |
+| LADDER | Four stages, 24 dB an octave, as a transistor ladder: rounder and darker than the LP, its resonance a deep, smooth ring that never quite whistles. It gives back most of the bass its resonance takes, and grows warm only when pushed loud |
+| ACID | Three stages heard, 18 dB an octave: brighter. Its resonance comes in sooner and saturates soon, a squelch, and thins the bass as it rises: for acid lines (ENV AMT up, a short DECAY, accents through VEL) |
+| DIRTY | The state-variable filter with its ring clipped: the more resonance, the more it growls and breaks up, keeping its level; near the top it almost sings by itself |
+
+- **A step's lock** holds any of the six (LOCK TYPE ACID).
+- **On the FM-1** four voices through LADDER or ACID cost about 2 % more of the CPU than through the LP, through DIRTY
+  1 %.
+- **Kept as an LP and its model:** a sound saved with one plays on a Terykons 0.71 as the LP (one before 0.71 does not
+  load it, as with CHARACTER), and its settings keep the filter an LP there.
 
 ### CHARACTER, SUB (EDIT)
 
@@ -455,7 +471,8 @@ thick, wide sound of a classic unison. EDIT reaches the page after SUB and befor
   widens the track as a whole, and DRIFT has each voice of a stack wander its own way.
 - **No locks** on this page; a step's own sound (section 5) plays with its own UNISON.
 - **Part of the track's sound:** SAVE keeps each track's, a user preset holds it. A sound or settings from before 0.72
-  have UNISON OFF. UNISON OFF leaves the sound as it was, sample for sample.
+  have UNISON OFF, and a Terykons 0.71 plays a sound saved with UNISON without it. UNISON OFF leaves the sound as it
+  was, sample for sample.
 - **A drum track has none.**
 
 ### DRUM, SHAPE, CLICK (EDIT, on a drum track)

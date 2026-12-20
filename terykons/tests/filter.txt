@@ -51,7 +51,7 @@ expect peak >200
 shot filter-page.png
 key 7 up
 wait 600
-# TYPE: BP, HP (not past it), back to LP
+# TYPE: BP, HP (0.72: the models past it, flt_models.txt), back to LP
 turn K3 1
 wait 30
 said TYPE BP
@@ -59,7 +59,7 @@ key 7 down 100 0
 wait 200
 expect flt_running 2
 key 7 up
-turn K3 5
+turn K3 1
 wait 30
 said TYPE HP
 expect flt.2 2

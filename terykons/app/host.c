@@ -421,7 +421,8 @@ int app_expect(const char *what, int *got)
         *got = set.mix_flt[track_sel];
     else if (!strcmp(what, "mix_res"))
         *got = set.mix_res[track_sel];
-    else if (!strcmp(what, "flt_running"))   /* as the render last ran it: 0 open (not run), 1 LP, 2 BP, 3 HP */
+    else if (!strcmp(what, "flt_running"))   /* as the render last ran it: 0 open (not run), 1 LP, 2 BP, 3 HP; 0.72
+                                              * 4 LADDER, 5 ACID, 6 DIRTY */
         *got = flt_running[track_sel];
     else if (!strcmp(what, "peak"))          /* the selected track's loudest sample in the last block, x 1000 */
         *got = (int)(grav_track_peak[track_sel] * 1000.0f);

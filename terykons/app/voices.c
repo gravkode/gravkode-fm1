@@ -69,7 +69,18 @@ static int chr_ok(const uint8_t *c)          /* a CHARACTER and SUB as a sound k
            c[PRESET_CHR_MODEL] < PRESET_FLT_MODELS;   /* (0.72) */
 }
 static const uint8_t FLT_DEFAULT[PRESET_FLT_N] = PRESET_FLT_DEFAULT;   /* (open: no filter, as before) */
-static const char *const FLT_TYPE_NAME[PRESET_FLT_TYPES] = {"LP", "BP", "HP"};
+/* (0.72) FILTER's TYPE as its knob and a step's lock have it: the SVF's LP, BP, HP, then the models LADDER, ACID, DIRTY
+ * (each an LP: kept as TYPE LP and the sound's chr[] MODEL, as a Terykons before reads a filter) */
+static const char *const FLT_TYPE_NAME[FLT_KNOB_TYPES] = {"LP", "BP", "HP", "LADDER", "ACID", "DIRTY"};
+static int32_t flt_knob(int32_t type, int32_t model)
+{
+    return model > 0 ? (int32_t)PRESET_FLT_TYPES - 1 + model : type;
+}
+static void flt_knob_set(uint32_t s, int32_t k)   /* synth track s's TYPE and MODEL from the knob's k */
+{
+    trk_flt[s][PRESET_FLT_TYPE] = k < (int32_t)PRESET_FLT_TYPES ? k : 0;
+    trk_chr[s][PRESET_CHR_MODEL] = k < (int32_t)PRESET_FLT_TYPES ? 0 : k - ((int32_t)PRESET_FLT_TYPES - 1);
+}
 static const uint8_t MOD_DEFAULT[3] = PRESET_LFO_DEFAULT, ENV_DEFAULT[PRESET_ENV_N] = PRESET_ENV_DEFAULT;
 static const char *const CURVE_NAME[PRESET_CURVES] = {"LIN", "EXP"};
 static const char *const RANGE_NAME[PRESET_RANGES] = {"LONG", "SHORT"};   /* (0.59) */
@@ -291,9 +302,10 @@ static uint32_t lock_flt_field(uint32_t p)  /* a filter's lock (RESONANCE .. KEY
            p == SEQ_LK_ENV_AMT ? PRESET_FLT_ENV : PRESET_FLT_KEY;
 }
 
-static int32_t lock_top(uint32_t p)          /* a lock's top: 100, the filter's TYPE 2, CURVE and RANGE 1 */
+static int32_t lock_top(uint32_t p)          /* a lock's top: 100, the filter's TYPE 5 (0.72; 2 before), CURVE and
+                                             * RANGE 1 */
 {
-    return p == SEQ_LK_FLT_TYPE ? (int32_t)PRESET_FLT_TYPES - 1 : p == SEQ_LK_CURVE ? (int32_t)PRESET_CURVES - 1 :
+    return p == SEQ_LK_FLT_TYPE ? (int32_t)FLT_KNOB_TYPES - 1 : p == SEQ_LK_CURVE ? (int32_t)PRESET_CURVES - 1 :
            p == SEQ_LK_RANGE ? (int32_t)PRESET_RANGES - 1 : 100;
 }
 
@@ -317,6 +329,7 @@ static int32_t own_of(uint32_t t, uint32_t p, uint32_t h)   /* a lockable knob's
         if (lock_env_field(p) < PRESET_ENV_N) return mod ? o->env[lock_env_field(p)] : trk_env[s][lock_env_field(p)];
         if (p == SEQ_LK_LFO_RATE || p == SEQ_LK_LFO_DEPTH) return mod ? o->lfo[p - SEQ_LK_LFO_RATE] : trk_mod[s][p - SEQ_LK_LFO_RATE];
         if (p == SEQ_LK_CUTOFF) return o->flt[PRESET_FLT_CUTOFF];
+        if (p == SEQ_LK_FLT_TYPE) return flt_knob(o->flt[PRESET_FLT_TYPE], o->chr[PRESET_CHR_MODEL]);   /* (0.72) */
         if (p >= SEQ_LK_RESONANCE && p <= SEQ_LK_KEY_TRACK) return o->flt[lock_flt_field(p)];
         if (p == SEQ_LK_CLICK || p == SEQ_LK_COLOR) return p == SEQ_LK_CLICK ? o->controls.aux : o->controls.tune;
         if (p == SEQ_LK_VEL) return o->vel;
@@ -327,6 +340,8 @@ static int32_t own_of(uint32_t t, uint32_t p, uint32_t h)   /* a lockable knob's
         return p == SEQ_LK_CLICK ? set.controls[t].aux : set.controls[t].tune;
     if (p == SEQ_LK_CUTOFF)
         return trk_flt[s][PRESET_FLT_CUTOFF];
+    if (p == SEQ_LK_FLT_TYPE)                /* (0.72) with its model */
+        return flt_knob(trk_flt[s][PRESET_FLT_TYPE], trk_chr[s][PRESET_CHR_MODEL]);
     if (p >= SEQ_LK_RESONANCE && p <= SEQ_LK_KEY_TRACK)   /* the rest of its filter */
         return trk_flt[s][lock_flt_field(p)];
     if (lock_env_field(p) < PRESET_ENV_N)    /* (0.37) a synth track's ENV; 0.58 ENV 2's */

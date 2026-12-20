@@ -86,9 +86,19 @@ static void page_knob_turn(uint32_t page, uint32_t index, int32_t e)
     char t[12];
     if (value == &no_param)                  /* (0.52: FLT MOD's K3) */
         return;
+    if (page == PAGE_FILTER && index == 2u) {   /* (0.72) TYPE: LP, BP, HP, then the models, each kept as an LP and
+                                              * its MODEL */
+        const int32_t was = param_value(page, index), now = clamp(was + e, 0, (int32_t)FLT_KNOB_TYPES - 1);
+        if (now != was) {
+            flt_knob_set(track_sel, now);
+            set_dirty = 1;
+            ui.preset_edited |= (uint8_t)(1u << track_sel);
+        }
+        param_text(page, index, now, t);
+        app_say(param_name(page, index), t);
+        return;
+    }
     *value = page == PAGE_FX_ECHO && index == 1u ? clamp(previous + e, 0, GRAV_ECHO_TIMES - 1)
-           : page == PAGE_FILTER && index == 2u ? clamp(previous + e, 0, (int32_t)PRESET_FLT_TYPES - 1)   /*
-                                                                                                     * TYPE */
            : page == PAGE_ENV_2 && index == 1u ? clamp(previous + e, 0, (int32_t)PRESET_CURVES - 1)   /* CURVE */
            : page == PAGE_ENV_2 && index == 2u ? clamp(previous + e, 0, (int32_t)PRESET_RANGES - 1)   /* RANGE */
            : page == PAGE_CHARACTER && index == 1u ? clamp(previous + e, 0, (int32_t)PRESET_CHR_TYPES - 1)   /* (0.71)

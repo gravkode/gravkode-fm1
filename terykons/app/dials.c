@@ -64,7 +64,7 @@ static int32_t param_frac(uint32_t page, uint32_t i, int32_t v)   /* a page's kn
         grav_control_info_t info;
         if (knob_info(engine_shown(), sound_page_shown() - 1u, i, &info)) max = info.max;
     } else if (page == PAGE_MOD && i == 2) { v = (int32_t)lfo_destination(v); max = 3; }
-    else if (page == PAGE_FILTER && i == 2) max = PRESET_FLT_TYPES - 1;   /* TYPE */
+    else if (page == PAGE_FILTER && i == 2) max = FLT_KNOB_TYPES - 1;   /* TYPE (0.72: with the models) */
     else if (page == PAGE_CHARACTER && i == 1) max = PRESET_CHR_TYPES - 1;   /* (0.71) TYPE */
     else if (page == PAGE_SUB && i) max = i == 1 ? PRESET_SUB_WAVES - 1 : PRESET_SUB_OCTS - 1;   /* WAVE, OCTAVE */
     else if (page == PAGE_UNISON && i == 0) max = PRESET_UNISONS - 1;   /* (0.72) UNISON */

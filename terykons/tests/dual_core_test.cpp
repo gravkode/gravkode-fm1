@@ -55,6 +55,8 @@ static float g_drive, g_sub, g_drift;    // (0.71) the synth tracks' CHARACTER a
 static uint8_t g_type, g_wave, g_oct;
 static uint8_t g_unison = 1;             // (0.72) S1's UNISON, DETUNE, SPREAD, for every render
 static float g_detune, g_spread;
+static unsigned g_model;                 // (0.72) the filters' models: 0 the SVF's types, else each track another model
+static float g_damp = 0.35f;             // (its resonance's damping)
 static std::vector<int32_t> render(unsigned engine, unsigned voices, bool fx_on,
                                  bool dual, bool reject, bool offline, bool toggle, bool drums = false, bool extended = false,
                                  float send = 1.0f, bool filter = false, bool mix = false, float drive = 0.0f, float blend = 0.0f, unsigned sc = 0) {
@@ -121,13 +123,14 @@ static std::vector<int32_t> render(unsigned engine, unsigned voices, bool fx_on,
                 sound[t].harmonics = drum ? 0.45f : 0.75f;
                 sound[t].pitch = drum ? float(t) - 5.5f : 0.0f;   // (a drum's TUNE)
                 if (filter && !drum) {       // (0.52) a synth track's filter: LP, BP, HP; the envelope, the keys on it,
-                    sound[t].flt = uint8_t(GRAV_FLT_LP + t % 3);   // its cutoff moved mid-way (the coefficients glide)
+                    sound[t].flt = uint8_t(g_model ? GRAV_FLT_LADDER + (t + g_model - 1u) % 3u :   // (0.72) or a model
+                                                     GRAV_FLT_LP + t % 3);   // its cutoff moved mid-way (the coefficients glide)
                     sound[t].cutoff = 62.0f + 9.0f * float(t) + (b >= 12 ? 14.0f : 0.0f);
                     sound[t].flt_env = 30.0f;
                     sound[t].flt_key = 0.5f;
                     sound[t].flt_vel = g_vel;
                     sound[t].cutoff -= g_vel;
-                    sound[t].damp = 0.35f;
+                    sound[t].damp = g_damp;
                 }
                 if (!drum)
                     sound[t].width = g_width;
@@ -924,6 +927,29 @@ int main() {
             return 1;
         }
     }
+    // (0.72) the filters' models, LADDER, ACID, DIRTY, each track another, their resonance some and at its top: the
+    // same on one core or two, and none the SVF's
+    for (unsigned m = 1; m <= 3; ++m) {
+        const unsigned e = 1 + 7 * m;
+        g_damp = m == 2 ? 0.03125f : 0.35f;
+        const auto svf = render(e, 4, m == 3, false, false, false, false, true, false, 1.0f, true);
+        g_model = m;
+        const auto reference = render(e, 4, m == 3, false, false, false, false, true, false, 1.0f, true);
+        for (unsigned mode = 0; mode < 4; ++mode) {
+            const auto actual = render(e, 4, m == 3, true, mode == 1, mode == 2, mode == 3, true, false, 1.0f, true);
+            if (actual != reference) {
+                std::fprintf(stderr, "filter model dual-core mismatch m=%u mode=%u\n", m, mode);
+                return 1;
+            }
+            ++comparisons;
+        }
+        g_model = 0;
+        g_damp = 0.35f;
+        if (reference == svf) {
+            std::fprintf(stderr, "filter models change nothing: m=%u\n", m);
+            return 1;
+        }
+    }
     for (bool fx : {false, true}) {
         const auto dry = render(2, 4, fx, false, false, false, false, true);
         for (float drive : {0.0f, 0.3f, 1.0f})
@@ -936,6 +962,6 @@ int main() {
             }
     }
     assert(dispatched > 0 && overlaps > 0);
-    std::printf("PASS: %u bit-exact comparisons (960 stock + 48 extended controls and drum clicks + 10 track sends + 64 filters + 48 mixer filters + 40 VEL and WIDTH + 16 CHARACTER and SUB + 12 UNISON + 18 master) across 24 engines, 1..4 voices and 4 + 4 drums, FX off/on; send 0 bypasses the effect; WIDTH apart, none alike; "
+    std::printf("PASS: %u bit-exact comparisons (960 stock + 48 extended controls and drum clicks + 10 track sends + 64 filters + 48 mixer filters + 40 VEL and WIDTH + 16 CHARACTER and SUB + 12 UNISON + 12 filter models + 18 master) across 24 engines, 1..4 voices and 4 + 4 drums, FX off/on; send 0 bypasses the effect; WIDTH apart, none alike; "
                 "%u real worker jobs, %u overlap observations\n", comparisons, dispatched, overlaps.load());
 }
