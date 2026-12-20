@@ -100,7 +100,7 @@ static void draw_bt_page(void)
     cv_text(8, 130, &FONT_XS, "SAVE KEEPS IT FOR THE NEXT START", C_GRAY);
 }
 
-/* GLO's DEMOS (0.57): the four, each with what it shows and its pattern: where it is (untouched), or where K1 would
+/* GLO's DEMOS (0.57): the five (0.75), each with what it shows and its pattern: where it is (untouched), or where K1 would
  * put it */
 static void draw_demos_page(void)
 {
@@ -114,7 +114,7 @@ static void draw_demos_page(void)
     x += 10 + 6;
     cv_text(8, 30, &FONT_XS, "K1: LOAD INTO FREE SLOTS ONLY", C_GRAY);
     for (uint32_t d = 0; d < DEMOS; d++) {
-        const int32_t y = 48 + (int32_t)d * 22;
+        const int32_t y = 45 + (int32_t)d * 20;   /* (0.75: five rows, 20 apart, above the knobs' strip) */
         cv_text(10, y, &FONT_S, DEMO_NAME[d], C_WHITE);
         t[0] = 0;
         text_cat(t, demo_at[d] >= 0 ? "IN " : to[d] >= 0 ? "INTO " : "NO ROOM");

@@ -1,13 +1,13 @@
 /* SPDX-License-Identifier: MPL-2.0
  * Copyright (C) 2026 Charles Vestal */
-/* Four arrangements. The pattern owns its sounds and sends. MASTER stays global. */
-#define DEMOS 4u
+/* Five arrangements (0.75: ACID TECHNO the fifth). The pattern owns its sounds and sends. MASTER stays global. */
+#define DEMOS 5u
 _Static_assert(DEMOS <= 8u, "demo_want is a byte");
 static const char *const DEMO_NAME[DEMOS] = {
-    "CLUB", "AMBIENT", "ELECTRO", "HARD TECHNO"
+    "CLUB", "AMBIENT", "ELECTRO", "HARD TECHNO", "ACID TECHNO"
 };
 static const char *const DEMO_SHOWS[DEMOS] = {
-    "UPDRAFT", "FIRST LIGHT", "RELAY", "REDLINE"
+    "UPDRAFT", "FIRST LIGHT", "RELAY", "REDLINE", "BLACK GOLD"
 };
 
 #if defined(PLAT_HOST) && !defined(PLAT_WEB)
@@ -241,7 +241,7 @@ static void demo_build(uint32_t d, seq_pattern_t *p)
         demo_fx(p, 13, 26, 9, 27);
         demo_lane(p, TS1, GRAV_ENGINE_CHORDS, I_BANK, 77, 27, 56, 41, 112,
                   "...0..0....1..0." "...0..0..7...6.." "...0..0....1..0." "...0..0.........");
-        demo_lane(p, TS2, GRAV_ENGINE_VA_VCF, I_BANK, 93, 0, 50, 29, 118,
+        demo_lane(p, TS2, GRAV_ENGINE_VA_VCF, I_BANK, 100, 0, 50, 29, 118,   /* (0.75: 93 before ACID) */
                   ".00..0C..00..01." ".00..0C..00..76." ".00..0C..00..01." ".00..0C..76..1..");
         demo_lane(p, TS3, GRAV_ENGINE_WAVESHAPING, I_BANK, 68, 30, 33, 53, 104,
                   "................" "..C..C..D..C..76" "................" "..C..D..I..J....");
@@ -261,6 +261,40 @@ static void demo_build(uint32_t d, seq_pattern_t *p)
         demo_whole(p, TS2, SEQ_LK_RESONANCE, 55);
         demo_ramp(p, TD2, SEQ_LK_TUNE, 9, 99, 46, 62);
         demo_one(p, TS3, 0, SEQ_LK_COND, COND_2_2);
+    } else if (d == 4u) {   /* (0.75) Black Gold: A Phrygian, dark and hypnotic. A 303-style line through ACID on one
+                             * note, its flat second and tritone, an accent every third note against the four, its cutoff
+                             * opening slowly over three bars and closing in the fourth; a drone under it, a bare fifth
+                             * stabbing into the echo, noise rising into the turn */
+        demo_tempo(p, 134);
+        p->swing = 50;
+        demo_fx(p, 22, 55, 20, 50);
+        demo_lane(p, TS1, GRAV_ENGINE_VA_VCF, I_BANK, 100, 8, 50, 33, 110,
+                  "00.0.10.0.0.3.0." "00.0.10.0.0.6.0." "00.0.10.0.0.3.0." "00.0.10.0.C.1.0.");
+        demo_lane(p, TS2, GRAV_ENGINE_CHORDS, I_BANK, 84, 60, 60, 45, 110,
+                  "................" "..........0....." "................" "......0...1.....");
+        demo_lane(p, TS3, GRAV_ENGINE_SWARM, W_BANK, 52, 45, 50, 45, 96,
+                  "0---------------" "----------------" "----------------" "----------------");
+        demo_lane(p, TS4, GRAV_ENGINE_NOISE, I_BANK, 58, 45, 58, 64, 96,
+                  "................" "................" "................" "0-0-0-0-0-0-0-0-");
+        demo_lane(p, TD1, GRAV_ENGINE_BASS_DRUM, I_BANK, 88, 0, 50, 0, 0,
+                  "X...X...X...X..." "X...X...X...X..." "X...X...X...X..." "X...X...X...X.o.");
+        demo_lane(p, TD2, GRAV_ENGINE_SYN_SNARE, C_BANK, 80, 26, 52, 0, 0,
+                  "....X.......X..." "....X.......X..." "....X.......X..." "....X.......X..o");
+        demo_lane(p, TD3, GRAV_ENGINE_HI_HAT, W_BANK, 66, 6, 40, 0, 0,
+                  "xoxoxoxoxoxoxoxo");
+        demo_lane(p, TD4, GRAV_ENGINE_HI_HAT, W_BANK + 3, 56, 16, 62, 0, 0,
+                  "..X...X...X...X.");
+        demo_vel(p, TS1, "KDDKDDKDDKDDKDDKDDKDDKDDKDDKDDKDDKDD");
+        demo_whole(p, TS1, SEQ_LK_RESONANCE, 72);
+        demo_ramp(p, TS1, SEQ_LK_CUTOFF, 0, 26, 16, 56);
+        demo_ramp(p, TS1, SEQ_LK_CUTOFF, 27, 99, 56, 22);
+        demo_whole(p, TS2, SEQ_LK_OSC2, 13);                  /* (its chord: a bare fifth) */
+        demo_whole(p, TS2, SEQ_LK_SUSTAIN, 10);
+        demo_whole(p, TS2, SEQ_LK_DECAY, 50);
+        demo_whole(p, TS3, SEQ_LK_CUTOFF, 34);
+        demo_ramp(p, TS4, SEQ_LK_CUTOFF, 0, 7, 16, 62);
+        demo_whole(p, TD3, SEQ_LK_OSC1, 14);                  /* (the hats short: DECAY) */
+        demo_whole(p, TD4, SEQ_LK_OSC1, 42);
     }
 }
 

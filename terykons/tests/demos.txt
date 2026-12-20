@@ -1,4 +1,4 @@
-# Four factory demos on first boot and on GLO → DEMOS.
+# Five factory demos (0.75: ACID TECHNO the fifth) on first boot and on GLO → DEMOS.
 # effect of its own (HALL and ECHO), the song's as it comes in, turned while it plays its own too. GLO's DEMOS (after SCREEN) shows each with its pattern; K1 puts
 # those missing into the empty patterns, one after another as a save goes, the sound going on: none overwritten (one
 # with a step on; the one playing only as it is saved), none twice (one there untouched, by its sum). The simulator
@@ -9,7 +9,7 @@ flash_dump out:new.bin
 listen
 expect patterns_used 0
 expect demo_at.1 -1
-# GLO six times: DEMOS, each demo where K1 would put it (1..4: the one playing is empty and saved)
+# GLO six times: DEMOS, each demo where K1 would put it (1..5: the one playing is empty and saved)
 tap GLO
 wait 30
 tap GLO
@@ -25,19 +25,21 @@ wait 100
 expect page 23
 said PAGE DEMOS, 6 OF 7
 shot demos-empty.png
-# K1: all four, into 1..4; the one playing (1) is CLUB at once, as saved, its tempo the song's; the undo kept is
+# K1: all five, into 1..5; the one playing (1) is CLUB at once, as saved, its tempo the song's; the undo kept is
 # gone (its room)
 turn K1 1
 wait 30
 said DEMOS LOADING
 wait 1500
-said DEMOS IN 1 2 3 4
+said DEMOS IN 1 2 3 4 5
 expect demos_loading 0
 expect demo_at.1 0
 expect demo_at.2 1
 expect demo_at.3 2
 expect demo_at.4 3
-expect patterns_used 15
+expect demo_at.5 4
+expect demo_at.5 4
+expect patterns_used 31
 expect pattern 0
 expect pattern_dirty 0
 expect locks 48
@@ -51,10 +53,10 @@ shot demos-loaded.png
 # again: all there, nothing written
 turn K1 1
 wait 30
-said DEMOS IN 1 2 3 4
+said DEMOS IN 1 2 3 4 5
 wait 500
-expect bank_live 4
-# AMBIENT (2) cleared, not saved yet: missing, its pattern not empty as saved: K1 puts it into 5, playing
+expect bank_live 5
+# AMBIENT (2) cleared, not saved yet: missing, its pattern not empty as saved: K1 puts it into 6, playing
 press HOME
 turn K4 1
 release HOME
@@ -79,12 +81,12 @@ tap PLAY
 wait 200
 turn K1 1
 wait 1500
-said DEMOS IN 1 5 3 4
-expect demo_at.2 4
+said DEMOS IN 1 6 3 4 5
+expect demo_at.2 5
 expect seq_playing 1
 expect pattern 1
 expect pattern_dirty 1
-expect patterns_used 29
+expect patterns_used 61
 expect bpm 82
 tap PLAY
 wait 300
@@ -95,26 +97,28 @@ wait 300
 expect pattern 2
 expect bpm 126
 expect fx0 18
-# a power-on: the demos stay, no new FM-1 (settings saved): 2 cleared (saved as it was left), 5 AMBIENT
+# a power-on: the demos stay, no new FM-1 (settings saved): 2 cleared (saved as it was left), 6 AMBIENT
 power
 wait 500
-expect patterns_used 29
+expect patterns_used 61
 expect demo_at.1 0
-expect demo_at.2 4
+expect demo_at.2 5
 expect demo_at.3 2
 expect demo_at.4 3
+expect demo_at.5 4
 # a new FM-1 as it comes (the flash as this test began): the demos at the power-on, the settings saved with them,
 # CLUB playing, at 120; a power-on again: nothing new
 demos_new 1
 flash_load out:new.bin
 power
 wait 500
-expect patterns_used 15
+expect patterns_used 31
 expect demo_at.1 0
 expect demo_at.2 1
 expect demo_at.3 2
 expect demo_at.4 3
-expect bank_live 4
+expect demo_at.5 4
+expect bank_live 5
 expect pattern 0
 expect pattern_dirty 0
 expect bpm 120
@@ -123,8 +127,8 @@ expect fx5 17
 shot demos-new.png
 power
 wait 500
-expect bank_live 4
-expect patterns_used 15
+expect bank_live 5
+expect patterns_used 31
 # CLUB playing, AMBIENT queued: both demos' sounds ready (8 + 4), so
 # that its first notes are its own from the start (0.57: room for 16); it comes in at its tempo
 tap PLAY
@@ -145,7 +149,7 @@ expect snd 20
 tap PLAY
 wait 300
 # HALL turned while AMBIENT is the pattern: its own too (the pattern changed); CLUB brings its own
-# again, AMBIENT the one turned; an empty pattern (5) plays with the effect the last one left
+# again, AMBIENT the one turned; an empty pattern (6) plays with the effect the last one left
 tap FX
 wait 30
 turn K1 -28
@@ -168,16 +172,16 @@ expect pattern 1
 expect fx0 20
 press HOME
 wait 30
-key 7 down 100 0
+key 9 down 100 0
 wait 30
-key 7 up
+key 9 up
 release HOME
 wait 1500
-expect pattern 4
+expect pattern 5
 expect fx0 20
 expect fx5 23
 # (0.58.1) UNDO of a paste brings the song's tempo and effect back with the pattern. Stopped: AMBIENT copied;
-# pattern 5 (its own none) at TEMPO 100 with HALL off; AMBIENT pasted into it: 82, its HALL (20, as turned);
+# pattern 6 (its own none) at TEMPO 100 with HALL off; AMBIENT pasted into it: 82, its HALL (20, as turned);
 # UNDO: 100 and HALL off again; REDO: 82 and 20
 expect seq_playing 0
 press HOME
@@ -198,12 +202,12 @@ wait 30
 said COPY PATTERN 2
 press HOME
 wait 30
-key 7 down 100 0
+key 9 down 100 0
 wait 30
-key 7 up
+key 9 up
 release HOME
 wait 300
-expect pattern 4
+expect pattern 5
 expect page 8
 tap HOME
 wait 30
@@ -233,7 +237,7 @@ tap SEQ
 wait 30
 release HOME
 wait 30
-said UNDO PATTERN 5
+said UNDO PATTERN 6
 expect bpm 100
 expect fx0 0
 press HOME
@@ -242,7 +246,7 @@ tap SEQ
 wait 30
 release HOME
 wait 30
-said REDO PATTERN 5
+said REDO PATTERN 6
 expect bpm 82
 expect fx0 20
 # a demo pasted over a demo: CLUB (120, HALL 21) under AMBIENT (82); UNDO: CLUB's own again

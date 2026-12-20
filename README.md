@@ -15,7 +15,9 @@ reverb, all on the FM-1's own panel and screen.
 
 ---
 
-Current version **0.74.0**. Ready for firmware catalogs: Terykons has an identity of its own (FM-1_879), one no other firmware uses, and its repository carries the card the hubs read. The sound is unchanged, and the computer still sees the same FM-1. [0.74.0](terykons/docs/RELEASE_0.74.0.md)
+Current version **0.75.0**. The factory banks gain character, and there is a fifth demo. Club, Warm and Industrial sounds now bring their own drive, drift, sub, unison and filter model. ACID TECHNO, Black Gold, is in pattern 5: a dark acid line at 134 BPM. On an FM-1 that ran Terykons before, GLO → DEMOS → K1 puts it into an empty pattern. [0.75.0](terykons/docs/RELEASE_0.75.0.md)
+
+0.74.0. Ready for firmware catalogs: Terykons has an identity of its own (FM-1_879), one no other firmware uses, and its repository carries the card the hubs read. The sound is unchanged, and the computer still sees the same FM-1. [0.74.0](terykons/docs/RELEASE_0.74.0.md)
 
 0.73.0. Cleaner drive: DRIVE on CHARACTER and on MASTER now works at twice the sample rate, so high notes driven hard stay free of digital grit, at the same level. Turn DRIVE on EDIT → CHARACTER or on FX → MASTER. [0.73.0](terykons/docs/RELEASE_0.73.0.md)
 

@@ -36,8 +36,8 @@ FM-1's own panel and screen; the settings and the pattern stay across a power cy
 ![The FM-1's panel in Terykons: MASTER the volume, SELECT the track, PRESET the sounds, ALGO the engine; K1 to K3 the page's three knobs, HOME + K4 the pattern; OCT- and OCT+ the octave (in step mode the pages of steps); the buttons FX the effect, SEL the mixer, ENV the envelope, LFO the modulation, EDIT the sound, GLO the settings, HOME and its TEMPO, SAVE (held: the presets), ARP the arpeggio, SEQ the steps, PLAY start and stop, REC recording; the white keys numbered 1 to 16, the steps in step mode; the first eight black keys S1 to S4 and D1 to D4, the tracks in step mode](img/panel.png "The panel")
 
 1. **Install** Terykons from the site's installer page in Chrome or Edge, over USB (section 1). It starts on HOME:
-   the mine by night. A new FM-1 comes with four demos in patterns 1 to 4: PLAY plays the first, CLUB; hold
-   HOME and press white key 2 to 4 for AMBIENT, ELECTRO and HARD TECHNO (an FM-1 that ran
+   the mine by night. A new FM-1 comes with five demos in patterns 1 to 5: PLAY plays the first, CLUB; hold
+   HOME and press white key 2 to 5 for AMBIENT, ELECTRO, HARD TECHNO and ACID TECHNO (an FM-1 that ran
    Terykons before keeps its own: GLO's DEMOS page puts them into its empty patterns, section 4). A track's terricon
    rises once it has steps.
 2. **Play.** The keys play the selected track, S1 as it starts. SELECT picks the track: S1 to S4 are synths, D1 to
@@ -447,7 +447,8 @@ K4 on CHARACTER turns SUB's LEVEL, and K4 on SUB turns DRIVE.
   together. A SQUARE driven is a classic thick bass.
 - **No locks** on these pages: a step held and a knob turned says LOCK NOT ON THIS PAGE. A step's own sound (section 5)
   plays with its own CHARACTER and SUB.
-- **Part of the track's sound:** SAVE keeps each track's, a user preset holds it, a factory preset brings none. A sound
+- **Part of the track's sound:** SAVE keeps each track's, a user preset holds it, and a Club, Warm or Industrial factory
+  sound brings its own (each engine's four original sounds bring none: see Sound presets, section 4). A sound
   saved by a Terykons before 0.72 loads with none, and settings from before 0.72 have none on each track. A sound
   saved with them is one a Terykons before 0.72 does not load; one saved with all of them at 0 it still does.
 - **A drum track has none.**
@@ -480,7 +481,8 @@ thick, wide sound of a classic unison. EDIT reaches the page after SUB and befor
 - **SPREAD** places the stack about the track's PAN: a track panned to one side keeps its stack there. WIDTH still
   widens the track as a whole, and DRIFT has each voice of a stack wander its own way.
 - **No locks** on this page; a step's own sound (section 5) plays with its own UNISON.
-- **Part of the track's sound:** SAVE keeps each track's, a user preset holds it. A sound or settings from before 0.72
+- **Part of the track's sound:** SAVE keeps each track's, a user preset holds it, and some Club, Warm and Industrial
+  factory sounds bring theirs (most leads and synths: heard once the track has the VOICES). A sound or settings from before 0.72
   have UNISON OFF, and a Terykons before 0.72 does not load a sound saved with UNISON. UNISON OFF leaves the sound as
   it was, sample for sample.
 - **A drum track has none.**
@@ -812,6 +814,7 @@ Each demo has its own sounds, tempo, HALL and ECHO. These are the slots on a new
 | 2 | AMBIENT · First Light | 82 |
 | 3 | ELECTRO · Relay | 126 |
 | 4 | HARD TECHNO · Redline | 152 |
+| 5 | ACID TECHNO · Black Gold | 134 |
 
 They are ordinary patterns: play them, change them, clear them. GLO again after SCREEN opens DEMOS: each demo with
 its pattern, IN and its number where it is as it came, untouched; INTO and the pattern K1 would put it into
@@ -1412,6 +1415,17 @@ characters) and its kind: SYNTH, BASS, LEAD, PAD, PLUCK, KEYS, DRUM, FX, or USER
   saving the sound, clears it.
 - **A step held** in step mode and PRESET turned: the browser is for that step's own sound, not the track's
   (section 5, Parameter locks).
+
+**The factory banks' character.** The Club, Warm and Industrial sounds of the synth engines bring their own CHARACTER,
+SUB, UNISON and filter model (section 3), each bank its own way: Club clean and tight (a little WARM or TUBE drive on
+the basses, leads and synths, LADDER on most of them, a little DRIFT on the pads and keys); Warm analogue (TAPE drive on
+the basses, leads and synths, plenty of DRIFT, LADDER almost everywhere); Industrial hard (DIRTY drive and the DIRTY filter, ACID on its VA-VCF's
+acid line). Most leads and synths also carry a SUB an octave down, and a UNISON of two (CHORDS of Club and Warm too), heard
+once the track has two VOICES or more. Club's and Warm's pads, keys and plucks have no DRIVE: a
+driven voice takes the FM-1 about 2 % more of its time, a chord as many times that. Each sound is about as loud as
+it was without them. A sound of these banks kept on a
+track from before 0.75 now shows as CUSTOM: it plays as it did, and loading the preset again gives the new one. The
+demos, and patterns whose steps play these sounds, play the new ones.
 
 **Sound presets.** ALGO chooses the engine; each engine has seven factory sounds (ten on dedicated hats), and user presets are kept by
 the engine and the track kind they were saved on. A sound preset stores its main engine knobs, all additional controls
