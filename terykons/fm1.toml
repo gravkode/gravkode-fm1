@@ -86,11 +86,11 @@ site = "https://gravkode.github.io/gravkode-fm1/"
 install = "https://gravkode.github.io/gravkode-fm1/install/"
 site_language = "uk"           # the installer in English and Ukrainian (fm1-base: Japanese by default)
 install_app = "web/install_app.js"   # (0.70) the installer counts an install (Google Analytics, with a yes)
-author = "Kostiantyn Odynets"
+author = "GRAVCODE"
 description = "Terykons turns the M-VAVE FM-1 into a hybrid DSP synthesizer and groovebox: four synth tracks on Plaits' 24 engines and four drum tracks, a sequencer of 64 steps with parameter locks, chains, an arpeggiator, a reverb and an echo after Beads, a mixer with pans, and a show of terricons for the screen. Over USB it is a sound card with the mix and every track on an input of its own, for a multitrack in a DAW."
 tags = ["synth", "groovebox", "sequencer", "drum-machine", "fm", "midi"]
 screenshot = "docs/img/screen-playing.png"
 licence = "MPL-2.0"
-credits = "Firmware by Kostiantyn Odynets (GRAVCODE). Built on fm1-base. Sound engines: Mutable Instruments Plaits; reverb and tape from Mutable Instruments Beads; both by Émilie Gillet (MIT)."
+credits = "Firmware by GRAVCODE. Built on fm1-base. Sound engines: Mutable Instruments Plaits; reverb and tape from Mutable Instruments Beads; both by Émilie Gillet (MIT)."
 
 vendored = ["vendor/"]

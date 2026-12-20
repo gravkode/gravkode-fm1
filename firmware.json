@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "terykons",
   "name": "Terykons",
-  "author": "Kostiantyn Odynets",
+  "author": "GRAVCODE",
   "license": "MPL-2.0",
   "tagline": "Hybrid DSP synthesizer for M-VAVE FM-1",
   "description": "Terykons turns the M-VAVE FM-1 into a hybrid DSP synthesizer and groovebox: four synth tracks on Plaits' 24 engines and four drum tracks, a sequencer of 64 steps with parameter locks, chains, an arpeggiator, a reverb and an echo after Beads, a mixer with pans, and a show of terricons for the screen. Over USB it is a sound card with the mix and every track on an input of its own, for a multitrack in a DAW.",
