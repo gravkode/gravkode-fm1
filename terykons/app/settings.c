@@ -151,6 +151,10 @@ static void settings_capture(void)
     set.show_reserved[1] = 0x66u;
     set.bpm = seq.bpm;
     set.pattern = seq.pattern;
+    set.chain_n = chain.n >= 2u ? chain.n : 0u;   /* (0.77) the chain */
+    memset(set.chain_at, 0, sizeof set.chain_at);
+    memcpy(set.chain_at, chain.at, set.chain_n);
+    memset(set.chain_reserved, 0, sizeof set.chain_reserved);
 }
 
 /* the settings record's sizes, as each version saved it (an older one is brought up to date as it loads) */
@@ -159,13 +163,20 @@ static int set_size_known(int n)
     return n == SET_SIZE_012 || n == SET_SIZE_013 || n == SET_SIZE_016 || n == SET_SIZE_017 || n == SET_SIZE_018 ||
            n == SET_SIZE_021 || n == SET_SIZE_025 || n == SET_SIZE_026 || n == SET_SIZE_036 ||
            n == SET_SIZE_037 || n == SET_SIZE_042 || n == SET_SIZE_043 || n == SET_SIZE_051 || n == SET_SIZE_061 ||
-           n == SET_SIZE_070 || n == (int)sizeof(settings_t);
+           n == SET_SIZE_070 || n == SET_SIZE_076 || n == (int)sizeof(settings_t);
 }
 
 /* a record an older version saved (loaded: its size): what it lacks at its defaults */
 static void settings_upgrade(settings_t *s, int loaded)
 {
     if (loaded <= SET_SIZE_043) s->show_reserved[1] = 0;
+    {                                        /* (0.77) the chain: none before, none if not sound */
+        int ok = loaded > SET_SIZE_076 && s->chain_n >= 2u && s->chain_n <= CHAIN_MAX;
+        for (uint32_t i = 0; ok && i < s->chain_n; i++)
+            ok = s->chain_at[i] < BANK_PATTERNS;
+        if (!ok)
+            s->chain_n = 0;
+    }
     if (loaded <= SET_SIZE_021)              /* (before 0.22: no 6-op FM controls) */
         for (uint32_t t = 0; t < SYNTH_TRACKS; t++) grav_controls_init(&s->controls[t]);
     if (loaded == SET_SIZE_012)              /* (before 0.13, before the effect: its knobs at rest) */
@@ -374,6 +385,7 @@ void app_init(void)
     while (bank_tidy(&bank))
         ;
     copy_from = clip_from = -1;              /* (0.40: a copy kept, its number not) */
+    copy_track = clip_track = -1;
     undo_of = -1;                            /* nothing to undo, no engine's controls kept, at power-on */
     undo_done = 0;
     undo_sound = 0;
@@ -413,6 +425,17 @@ void app_init(void)
     used_seq = ~bank.seq;                    /* (patterns_used: read the bank afresh) */
     seq.pattern = set.pattern;               /* the pattern it was on */
     seq_load(&seq, bank_pattern(&bank, set.pattern));
+    memset(&chain, 0, sizeof chain);         /* (0.77) the chain saved, on the pattern it was on (not in it: the
+                                              * chain's first comes in when the pattern playing ends) */
+    if (set.chain_n >= 2u) {
+        chain.n = set.chain_n;
+        memcpy(chain.at, set.chain_at, chain.n);
+        chain.pos = -1;
+        for (uint32_t i = 0; i < chain.n; i++)
+            if (chain.at[i] == seq.pattern)
+                chain.pos = (int8_t)i;
+        chain.turns = seq.turns;
+    }
     set_stored_sum = set_sum_of(&set);
     set_stored_any = loaded == (int)sizeof set;   /* (an older record, or none: SAVE writes this one) */
     preset_store_init(&user_presets);

@@ -121,6 +121,11 @@ typedef struct {
     /* 0.71 (past what a Terykons before reads): each synth track's CHARACTER and SUB (presets.h PRESET_CHR_*; all 0:
      * none, as before) */
     uint8_t trk_chr[SYNTH_S_TRACKS][PRESET_CHR_N];
+    /* 0.77 (past what a Terykons before reads: it loads the rest as it was): the chain of patterns, chain_n of them in
+     * chain_at, in order (under two: none) */
+    uint8_t chain_n;
+    uint8_t chain_at[16];
+    uint8_t chain_reserved[3];
 } settings_t;
 #define SET_SIZE_012 20                  /* the record as 0.12 saved it: up to sky (a byte reserved then) */
 #define SET_SIZE_013 32                  /* as 0.13..0.15 saved it: up to fx_reserved[] (one sound) */
@@ -138,10 +143,12 @@ typedef struct {
 #define SET_SIZE_051 1476                /* as 0.44..0.51 saved it: up to the filters (each open, the mixer's off) */
 #define SET_SIZE_061 1512                /* as 0.52..0.61 saved it: up to VEL and WIDTH (none) */
 #define SET_SIZE_070 1520                /* as 0.62..0.70 saved it: up to CHARACTER and SUB (none) */
+#define SET_SIZE_076 1580                /* as 0.71..0.76 saved it: up to the chain (none) */
 #define MIX_FLT_OFF 50u                  /* the mixer's FILTER at its centre: off */
 #define MIX_RES_DEFAULT 30u
 #define MIX_FLT_REST 300u                /* ms: FILTER turned on to OFF rests there while turned on (a centre detent) */
-_Static_assert(sizeof(settings_t) == 1580 && SET_SIZE_070 == __builtin_offsetof(settings_t, trk_chr) &&
+_Static_assert(sizeof(settings_t) == 1600 && SET_SIZE_076 == __builtin_offsetof(settings_t, chain_n) &&
+               SET_SIZE_070 == __builtin_offsetof(settings_t, trk_chr) &&
                SET_SIZE_061 == __builtin_offsetof(settings_t, trk_vel) &&
                SET_SIZE_043 == __builtin_offsetof(settings_t, show) &&
                SET_SIZE_051 == __builtin_offsetof(settings_t, trk_flt) &&
@@ -193,6 +200,18 @@ static uint32_t copy_gen;                /* (0.63) the pattern's edits as its co
 static uint8_t copy_tries;               /* and the copies made again for a change under them */
 static int8_t copy_from = -1, clip_from = -1;   /* the pattern copied (being, and done); -1: none, or not
                                                 * known (since a restart, the copy kept but not its number) */
+static int8_t copy_track = -1, clip_track = -1;   /* (0.77) and the track copied with it (SEQ + OCT-); -1: the
+                                                * whole pattern (HOME + OCT-), or not known: SEQ + OCT+ pastes the
+                                                * copy's track of the selected one's name */
+#define CONFIRM_TRACK 0x80u                  /* (0.77) ui.confirm: SEQ held, OCT+ pressed once (a track's PASTE) */
+/* (0.77) a step copied (a step held, OCT-): its notes, its locks (COND and SLIDE among them), its sound's engine;
+ * pasted on the steps held (OCT+) */
+static struct {
+    uint8_t have, drum, engine;
+    seq_step_t step;
+    uint32_t mask;
+    uint8_t val[SEQ_LK_PARAMS];
+} step_clip;
 /* UNDO (HOME + SEQ): the pattern as it was before its last CLEAR, PASTE or a track's clear (SEQ + REC), while
  * that pattern plays; UNDO swaps it with the pattern, so again is REDO. In RAM */
 static seq_pattern_t undo_pat;

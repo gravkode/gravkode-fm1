@@ -56,17 +56,26 @@ expect seq_playing 1
 wait 2000
 expect pattern 1
 expect chain_pos 1
-# stopped (on 2): the chain over, pattern 2 stays, nothing queued
+# stopped (on 2): the chain stays (0.77; until 0.76 it was over), pattern 2 stays, nothing queued; PLAY again: on
+# from 2, 3 queued; stopped again, nothing queued
 listen
 tap PLAY
 wait 300
 expect seq_playing 0
-said CHAIN OFF
-expect chain_n 0
+expect chain_n 3
 expect pattern 1
 expect pattern_next -1
 wait 300
 expect pattern 1
+tap PLAY
+wait 100
+expect chain_pos 1
+expect pattern_next 2
+tap PLAY
+wait 300
+expect chain_n 3
+expect pattern 1
+expect pattern_next -1
 # one pattern by hand: the chain gone
 press HOME
 wait 30

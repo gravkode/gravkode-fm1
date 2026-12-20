@@ -243,6 +243,93 @@ void seq_lock_clear_all(seq_pattern_t *p, uint32_t track)
     }
 }
 
+/* (0.77) the run of one track's locks in one bank of keys: [*a, return) in p */
+static uint32_t lock_run(const seq_pattern_t *p, uint32_t bank, uint32_t track, uint32_t *a)
+{
+    const uint16_t lo = (uint16_t)(bank << 13 | track << 10);
+    uint32_t b = *a = lock_at(p, lo);
+    while (b < p->nlocks && (uint32_t)p->lock[b].key >> 10 == (uint32_t)lo >> 10)
+        b++;
+    return b;
+}
+
+/* (0.77) track st of src into track dt of p: its steps, LENGTH, SWING, SPEED and its locks (its ALL locks too), dt's
+ * own gone; dt's two bytes of the pattern's effect (fx) and the pattern's sidechain stay. src is another pattern
+ * (the copy's, in the flash). -1: its locks don't fit (p unchanged) */
+int seq_track_put(seq_pattern_t *p, uint32_t dt, const seq_pattern_t *src, uint32_t st)
+{
+    if (dt >= SEQ_TRACKS || st >= SEQ_TRACKS || src == p)
+        return -1;
+    uint32_t n = p->nlocks;
+    for (uint32_t bank = 0; bank < 8u; bank++) {   /* (each bank's runs: what the locks come to) */
+        uint32_t a, sa;
+        n = n - (lock_run(p, bank, dt, &a) - a) + (lock_run(src, bank, st, &sa) - sa);
+    }
+    if (n > SEQ_LOCKS)
+        return -1;
+    for (uint32_t bank = 0; bank < 8u; bank++) {   /* dt's run replaced by st's, in its place: a run's keys keep
+                                                    * their order with the track's bits changed */
+        uint32_t a, sa;
+        const uint32_t b = lock_run(p, bank, dt, &a), sb = lock_run(src, bank, st, &sa);
+        const uint32_t m = sb - sa;
+        memmove(&p->lock[a + m], &p->lock[b], (p->nlocks - b) * sizeof p->lock[0]);
+        p->nlocks = (uint16_t)(p->nlocks - (b - a) + m);
+        for (uint32_t i = 0; i < m; i++) {
+            p->lock[a + i] = src->lock[sa + i];
+            p->lock[a + i].key = (uint16_t)((p->lock[a + i].key & ~(7u << 10)) | dt << 10);
+        }
+    }
+    seq_track_t *d = &p->track[dt];
+    const seq_track_t *s = &src->track[st];
+    d->length = s->length;
+    d->swing = s->swing;
+    memcpy(d->step, s->step, sizeof d->step);
+    p->speed = (uint16_t)((p->speed & ~(3u << 2u * dt)) | (src->speed >> 2u * st & 3u) << 2u * dt);
+    return 0;
+}
+
+/* (0.77) track t's LENGTH doubled: its steps 1..LENGTH again after them, their locks with them (over what the steps
+ * past the length held); its ALL locks as they are. -1: longer than SEQ_STEPS, or its locks don't fit (p unchanged) */
+int seq_track_double(seq_pattern_t *p, uint32_t t)
+{
+    if (t >= SEQ_TRACKS)
+        return -1;
+    const uint32_t len = p->track[t].length;
+    if (!len || 2u * len > SEQ_STEPS)
+        return -1;
+    uint32_t n = p->nlocks;
+    for (uint32_t bank = 0; bank < SEQ_LK_ALL / 16u; bank++) {   /* (the steps' banks; not the ALL locks') */
+        uint32_t a;
+        const uint32_t b = lock_run(p, bank, t, &a);
+        for (uint32_t i = a; i < b; i++) {
+            const uint32_t s = (uint32_t)p->lock[i].key >> 4 & 63u;
+            n += s < len ? 1u : s < 2u * len ? (uint32_t)-1 : 0u;
+        }
+    }
+    if (n > SEQ_LOCKS)
+        return -1;
+    for (uint32_t bank = 0; bank < SEQ_LK_ALL / 16u; bank++) {
+        uint32_t a;
+        const uint32_t b = lock_run(p, bank, t, &a);
+        uint32_t k = a, c = a;                   /* [a, k) the steps before len; [k, c) those len..2 len - 1 */
+        while (k < b && ((uint32_t)p->lock[k].key >> 4 & 63u) < len)
+            k++;
+        c = k;
+        while (c < b && ((uint32_t)p->lock[c].key >> 4 & 63u) < 2u * len)
+            c++;
+        const uint32_t m = k - a;                /* their copies take [k, k + m) */
+        memmove(&p->lock[k + m], &p->lock[c], (p->nlocks - c) * sizeof p->lock[0]);
+        p->nlocks = (uint16_t)(p->nlocks - (c - k) + m);
+        for (uint32_t i = 0; i < m; i++) {
+            p->lock[k + i] = p->lock[a + i];
+            p->lock[k + i].key = (uint16_t)(p->lock[k + i].key + (len << 4));
+        }
+    }
+    memcpy(&p->track[t].step[len], &p->track[t].step[0], len * sizeof p->track[t].step[0]);
+    p->track[t].length = (uint8_t)(2u * len);
+    return 0;
+}
+
 /* (0.62) the conditions: A:B's pairs in order (SEQ_COND_RATIO ..) */
 static const uint8_t COND_A[SEQ_COND_RATIOS] = {1, 2, 1, 2, 3, 1, 2, 3, 4, 1, 2, 3, 4, 5, 6, 7, 8};
 static const uint8_t COND_B[SEQ_COND_RATIOS] = {2, 2, 3, 3, 3, 4, 4, 4, 4, 8, 8, 8, 8, 8, 8, 8, 8};

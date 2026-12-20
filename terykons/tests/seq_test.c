@@ -827,10 +827,65 @@ int main(void)
         CHECK(off != ~0u && off + 48u >= want && off <= want + 48u, "its first note's end at %u, not %u", off, want);
     }
 
+    /* (0.77) a track pasted from another pattern: its steps, length, swing, speed and locks (its ALL locks too) in
+     * the other track's place, that track's own gone, the other tracks' untouched; and a track doubled */
+    {
+        static seq_pattern_t a, b;
+        seq_defaults(&a);
+        seq_defaults(&b);
+        a.track[1].length = 12;
+        a.track[1].swing = 60;
+        a.track[1].step[3].on = 1;
+        a.track[1].step[3].note[0] = 64;
+        a.speed = 2u << 2;
+        seq_lock_set(&a, 1, 3, SEQ_LK_OSC1, 40);
+        seq_lock_set(&a, 1, 5, SEQ_LK_CUTOFF, 70);   /* (bank 0 and bank 1) */
+        seq_lock_set(&a, 1, SEQ_STEP_ALL, SEQ_LK_PAN, 20);
+        seq_lock_set_sound(&a, 1, 7, 9, 4);
+        seq_lock_set(&a, 0, 2, SEQ_LK_OSC0, 11);     /* (another track's: not taken) */
+        seq_lock_set(&b, 2, 1, SEQ_LK_OSC2, 90);     /* (the track pasted over: its own gone) */
+        seq_lock_set(&b, 2, SEQ_STEP_ALL, SEQ_LK_VOL, 30);
+        seq_lock_set(&b, 0, 4, SEQ_LK_OSC0, 55);     /* (the others' stay) */
+        seq_lock_set(&b, 3, 4, SEQ_LK_RESONANCE, 66);
+        b.track[2].fx[0] = 9;                        /* (the pattern's effect, kept in the track: stays) */
+        CHECK(seq_track_put(&b, 2, &a, 1) == 0, "a track pasted");
+        uint32_t e = 0;
+        CHECK(b.track[2].length == 12 && b.track[2].swing == 60 && b.track[2].step[3].on && b.track[2].step[3].note[0] == 64 &&
+              (b.speed >> 4 & 3u) == 2u && b.track[2].fx[0] == 9, "its steps, length, swing, speed; the effect's byte kept");
+        CHECK(seq_lock_get(&b, 2, 3, SEQ_LK_OSC1) == 40 && seq_lock_get(&b, 2, 5, SEQ_LK_CUTOFF) == 70 &&
+              seq_lock_get(&b, 2, SEQ_STEP_ALL, SEQ_LK_PAN) == 20 && seq_lock_sound(&b, 2, 7, &e) == 4 && e == 9,
+              "its locks, ALL and the sound's");
+        CHECK(seq_lock_get(&b, 2, 1, SEQ_LK_OSC2) == -1 && seq_lock_get(&b, 2, SEQ_STEP_ALL, SEQ_LK_VOL) == -1 &&
+              seq_lock_get(&b, 2, 2, SEQ_LK_OSC0) == -1, "the track's own gone, the source's other track not taken");
+        CHECK(seq_lock_get(&b, 0, 4, SEQ_LK_OSC0) == 55 && seq_lock_get(&b, 3, 4, SEQ_LK_RESONANCE) == 66 &&
+              b.nlocks == 6 && seq_locks_valid(&b), "the other tracks' kept, %u locks, sorted", b.nlocks);
+        CHECK(seq_track_put(&b, 2, &b, 2) == -1, "not from itself");
+        b.nlocks = 0;
+        for (uint32_t i = 0; i < SEQ_LOCKS - 2u; i++)
+            seq_lock_set(&b, 5, i % 64u, i / 64u, 1);
+        const uint32_t before = b.nlocks;
+        CHECK(seq_track_put(&b, 2, &a, 1) == -1 && b.nlocks == before && b.track[2].step[3].on,
+              "no room: refused, nothing changed (%u)", b.nlocks);
+        /* doubled: 12 -> 24, steps 0..11 again at 12..23 with their locks, over the locks past the length; ALL as
+         * it was; 33 or more: refused */
+        seq_lock_set(&a, 1, 14, SEQ_LK_OSC0, 77);    /* (past the length: written over) */
+        seq_lock_set(&a, 1, 30, SEQ_LK_OSC0, 88);    /* (past twice the length: kept) */
+        CHECK(seq_track_double(&a, 1) == 0 && a.track[1].length == 24, "doubled to %u", a.track[1].length);
+        CHECK(a.track[1].step[15].on && a.track[1].step[15].note[0] == 64 && seq_lock_get(&a, 1, 15, SEQ_LK_OSC1) == 40 &&
+              seq_lock_get(&a, 1, 17, SEQ_LK_CUTOFF) == 70 && seq_lock_sound(&a, 1, 19, &e) == 4 && e == 9 &&
+              seq_lock_get(&a, 1, 3, SEQ_LK_OSC1) == 40, "the steps and their locks again, a length later");
+        CHECK(seq_lock_get(&a, 1, 14, SEQ_LK_OSC0) == -1 && seq_lock_get(&a, 1, 30, SEQ_LK_OSC0) == 88 &&
+              seq_lock_get(&a, 1, SEQ_STEP_ALL, SEQ_LK_PAN) == 20 && seq_lock_get(&a, 0, 2, SEQ_LK_OSC0) == 11 &&
+              seq_locks_valid(&a), "written over past the length, kept past twice it, ALL and the others' as they were");
+        CHECK(seq_track_double(&a, 1) == 0 && a.track[1].length == 48 && seq_track_double(&a, 1) == -1 &&
+              a.track[1].length == 48 && seq_lock_get(&a, 1, 39, SEQ_LK_OSC1) == 40 && seq_locks_valid(&a),
+              "48, then no more");
+    }
+
     if (fails) {                         /* (0.62: the checks after the count-in's too) */
         printf("%d failures\n", fails);
         return 1;
     }
-    printf("PASS: sequencer timing (straight, swing, length, chords, stop, clock out and in, 8 tracks, records, patterns, live quantizing, skip, beats, a track's swing, count-in, the arp, locks, conditions, speed, every step's locks, a long slow note, swing after an odd pattern, a queued pattern's tempo)\n");
+    printf("PASS: sequencer timing (straight, swing, length, chords, stop, clock out and in, 8 tracks, records, patterns, live quantizing, skip, beats, a track's swing, count-in, the arp, locks, conditions, speed, every step's locks, a long slow note, swing after an odd pattern, a queued pattern's tempo, a track pasted and doubled)\n");
     return 0;
 }

@@ -22,6 +22,7 @@ void app_frame(void)
         ui.fps_at = now;
     }
     patterns();
+    settings_autosave(now);                  /* (0.77) stopped a moment: the settings kept */
     step_sounds_update();                    /* the steps' sounds ready, the one held heard */
     sound_hear();
     if (pb.open && pb.step) {                /* (the steps let go: their browser closes) */

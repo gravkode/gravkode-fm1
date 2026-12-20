@@ -25,7 +25,7 @@ wait 300
 expect hint 0
 wait 150
 expect hint 1
-said SEQ HELD: KEY LENGTH, REC CLEAR S1, K2 SWING, ALL TRACKS; LET GO: STEP MODE
+said SEQ HELD: KEY LENGTH, REC CLEAR S1, OCT-/+ COPY, PASTE TRACK, K2 SWING, ALL TRACKS, K3 LENGTH X2, /2; LET GO: STEP MODE
 release SEQ
 wait 30
 expect hint 0
@@ -51,7 +51,7 @@ wait 30
 expect page 0
 press SEQ
 wait 450
-said SEQ HELD: KEY LENGTH, REC CLEAR S1; LET GO: THE GRID
+said SEQ HELD: KEY LENGTH, REC CLEAR S1, OCT-/+ COPY, PASTE TRACK; LET GO: THE GRID
 release SEQ
 wait 30
 expect page 8

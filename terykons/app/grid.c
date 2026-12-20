@@ -373,10 +373,14 @@ static void draw_patterns(void)
     cv_rect(4, 20, 232, 123, C_LINE);
     cv_rect(5, 21, 230, 121, C_BLACK);
     cv_text(12, 24, &FONT_XS, "PATTERN", C_GRAY);
-    if (clip_from >= 0 || ui.copy_req || ui.bank_copy) {   /* the copy, and the buttons for it */
+    if (clip_from >= 0 || ui.copy_req || ui.bank_copy) {   /* the copy, and the buttons for it (0.77: a track's,
+                                                             * its name after the number) */
+        const int busy = ui.copy_req || ui.bank_copy, tr = busy ? copy_track : clip_track;
         cv_text(80, 24, &FONT_XS, "COPY", C_GRAY);
-        int_text((ui.copy_req || ui.bank_copy ? copy_from : clip_from) + 1, t);
+        int_text((busy ? copy_from : clip_from) + 1, t);
         cv_text(110, 24, &FONT_XS, t, C_WHITE);
+        if (tr >= 0)
+            cv_text(110 + text_w(&FONT_XS, t) + 6, 24, &FONT_XS, TRACK_NAME[tr], C_WHITE);
     }
     if (chain.bn || chain.n) {               /* the chain (being made: the keys so far), the one playing lit */
         const uint32_t n = chain.bn ? chain.bn : chain.n;
@@ -396,16 +400,16 @@ static void draw_patterns(void)
             x += text_w(&FONT_XS, t) + gap;
         }
     } else {
-        /* and SEQ UNDO (REDO once undone), lit while there is one; PASTE or CLEAR lit while it asks */
-        const char *const what[4] = {"OCT- COPY", "OCT+ PASTE", "REC CLEAR", undo_done ? "SEQ REDO" : "SEQ UNDO"};
-        const uint16_t hue[4] = {C_DIM, ui.confirm == B_OCTUP ? C_HI : C_DIM, ui.confirm == B_REC ? C_HI : C_DIM,
-                                 undo_of >= 0 || undo_sound ? C_GRAY : C_DIM};
-        int32_t w = 0;
-        for (uint32_t i = 0; i < 4; i++)
-            w += text_w(&FONT_T, what[i]);
-        const int32_t gap = (216 - w) / 3;
-        for (int32_t i = 0, x = 12; i < 4; x += text_w(&FONT_T, what[i]) + gap, i++)
-            cv_text(i == 3 ? 228 - text_w(&FONT_T, what[3]) : x, 130, &FONT_T, what[i], hue[i]);
+        /* and SEQ UNDO (REDO once undone), lit while there is one; PASTE, CLEAR or RELOAD lit while it asks. (0.77)
+         * two rows, RELOAD's room */
+        const char *const what[6] = {"OCT- COPY", "OCT+ PASTE", "REC CLEAR", "EDIT RELOAD", "",
+                                     undo_done ? "SEQ REDO" : "SEQ UNDO"};
+        const uint16_t hue[6] = {C_DIM, ui.confirm == B_OCTUP ? C_HI : C_DIM, ui.confirm == B_REC ? C_HI : C_DIM,
+                                 ui.confirm == B_EDIT ? C_HI : C_DIM, C_DIM, undo_of >= 0 || undo_sound ? C_GRAY : C_DIM};
+        for (uint32_t i = 0; i < 6; i++) {   /* (left, centre, right of each row) */
+            const int32_t w = text_w(&FONT_T, what[i]), x = i % 3u == 0u ? 12 : i % 3u == 1u ? 120 - w / 2 : 228 - w;
+            cv_text(x, i < 3u ? 121 : 132, &FONT_T, what[i], hue[i]);
+        }
     }
     if (seq.next != SEQ_NO_PATTERN) {
         cv_text(150, 24, &FONT_XS, "NEXT", C_GRAY);
@@ -413,20 +417,21 @@ static void draw_patterns(void)
         cv_text(184, 24, &FONT_XS, t, C_HI);
     }
     for (uint32_t n = 0; n < BANK_PATTERNS; n++) {
-        const int32_t x = 9 + (int32_t)(n % 4u) * 57, y = 39 + (int32_t)(n / 4u) * 22;   /* (0.40: room for the copy's
-                                                                                    * buttons under them) */
+        const int32_t x = 9 + (int32_t)(n % 4u) * 57, y = 37 + (int32_t)(n / 4u) * 20;   /* (0.40: room for the copy's
+                                                                                    * buttons under them; 0.77 two
+                                                                                    * rows of them) */
         const int cur = n == seq.pattern, nxt = n == seq.next;
         if (cur)
-            cv_rect(x, y, 53, 20, C_HI);
+            cv_rect(x, y, 53, 18, C_HI);
         else if (nxt && blink)
-            cv_rect(x, y, 53, 20, C_WHITE);
+            cv_rect(x, y, 53, 18, C_WHITE);
         else if (nxt) {
-            cv_rect(x, y, 53, 20, C_WHITE);
-            cv_rect(x + 1, y + 1, 51, 18, C_BLACK);
+            cv_rect(x, y, 53, 18, C_WHITE);
+            cv_rect(x + 1, y + 1, 51, 16, C_BLACK);
         } else
-            cv_rect(x, y + 18, 53, 2, used & 1u << n ? C_LINE : C_BLACK);
+            cv_rect(x, y + 16, 53, 2, used & 1u << n ? C_LINE : C_BLACK);
         int_text((int32_t)n + 1, t);
-        cv_text(x + 26 - text_w(&FONT_S, t) / 2, y + 2, &FONT_S, t,
+        cv_text(x + 26 - text_w(&FONT_S, t) / 2, y + 1, &FONT_S, t,
                 cur || (nxt && blink) ? C_BLACK : used & 1u << n || nxt ? C_WHITE : C_DIM);
     }
 }

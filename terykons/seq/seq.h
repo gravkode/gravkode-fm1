@@ -293,6 +293,8 @@ uint32_t seq_lock_mask(const seq_pattern_t *p, uint32_t track, uint32_t step, ui
 /* (0.62) a track's locks on every step (SEQ_STEP_ALL's), a bit each, their values into val; and gone, all of them */
 uint32_t seq_lock_mask_all(const seq_pattern_t *p, uint32_t track, uint8_t *val);
 void seq_lock_clear_all(seq_pattern_t *p, uint32_t track);
+int seq_track_put(seq_pattern_t *p, uint32_t dt, const seq_pattern_t *src, uint32_t st);   /* (0.77) a track pasted */
+int seq_track_double(seq_pattern_t *p, uint32_t t);   /* (0.77) its LENGTH doubled, its steps and locks repeated */
 /* (0.62) a step's condition met this round (SEQ_COND_*; 0, none: always); its words ("50%", "1:4", "1ST") */
 int seq_cond_pass(seq_t *s, uint32_t track, uint32_t cond);
 void seq_cond_text(uint32_t cond, char *t);

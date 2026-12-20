@@ -291,6 +291,140 @@ static void step_lock_turn(uint32_t p, int32_t e)
     }
 }
 
+/* (0.77) a step held, OCT-: it copied, its notes, locks, condition, SLIDE and sound (the first held, of several).
+ * On the grid a step off goes on as it is pressed: copied, it is off again, as it was */
+static void step_copy(void)
+{
+    uint8_t st[SEQ_PAGE];
+    char t[8];
+    if (!steps_own(st))
+        return;
+    const uint32_t s = st[0];
+    if (ui.step_held == (int8_t)s && !ui.step_was_on && TRK.step[s].on) {
+        seq_step_t off = TRK.step[s];
+        off.on = 0;
+        step_write(s, &off);
+        ui.step_was_on = 1;                  /* (let go: no tap taking it off) */
+    }
+    step_clip.step = TRK.step[s];
+    step_clip.mask = seq_lock_mask(&seq.pat, track_sel, s, step_clip.val);
+    uint32_t e = 0;
+    step_clip.engine = seq_lock_sound(&seq.pat, track_sel, s, &e) >= 0 ? (uint8_t)e : 0u;
+    step_clip.drum = (uint8_t)SYNTH_IS_DRUM(track_sel);
+    step_clip.have = 1;
+    ui.lock_touched |= ui.lock_held;         /* (let go, not a tap) */
+    ui.step_edited = 1;
+    int_text((int32_t)s + 1, t);
+    app_say("COPY STEP", t);
+}
+
+/* (0.77) steps held, OCT+: the step copied on each of them, their own notes and locks gone (HOME + SEQ undoes it);
+ * the same kind of track only */
+static void step_paste(void)
+{
+    uint8_t st[SEQ_PAGE];
+    char t[16], n[8];
+    const uint32_t c = steps_own(st), tr = track_sel;
+    if (!c)
+        return;
+    if (!step_clip.have) {
+        app_say("PASTE", "NOTHING COPIED");
+        return;
+    }
+    if (step_clip.drum != SYNTH_IS_DRUM(tr)) {
+        app_say("PASTE STEP", step_clip.drum ? "DRUM TRACKS ONLY" : "SYNTH TRACKS ONLY");
+        return;
+    }
+    int32_t more = 0;                        /* (the locks it takes, less those it replaces) */
+    for (uint32_t k = 0; k < c; k++)
+        more += __builtin_popcount(step_clip.mask) - __builtin_popcount(seq_lock_mask(&seq.pat, tr, st[k], 0));
+    if ((int32_t)seq.pat.nlocks + more > (int32_t)SEQ_LOCKS) {
+        app_say("LOCKS FULL", "");
+        return;
+    }
+    if ((step_clip.mask >> SEQ_LK_SOUND & 1u) &&
+        sounds_named(tr, st, c, step_clip.engine, step_clip.val[SEQ_LK_SOUND]) > STEP_SOUNDS) {
+        app_say("16 SOUNDS A PATTERN", "NO MORE");
+        return;
+    }
+    seq_step_t s1 = step_clip.step;
+    if (SYNTH_IS_DRUM(tr))                   /* (a drum's steps: its own note) */
+        for (uint32_t k = 0; k < SEQ_NOTES; k++)
+            s1.note[k] = DRUM_NOTE[tr - SYNTH_S_TRACKS];
+    uint32_t f = plat_lock();
+    if (ui.step_held >= 0 && !ui.step_was_on)   /* (the grid's step put on by its press: kept for UNDO as it was) */
+        TRK.step[ui.step_held].on = 0;
+    undo_keep();
+    for (uint32_t k = 0; k < c; k++) {
+        TRK.step[st[k]] = s1;
+        seq_lock_clear(&seq.pat, tr, st[k]);
+        for (uint32_t q = 0; q < SEQ_LK_PARAMS; q++)
+            if (step_clip.mask >> q & 1u) {
+                if (q == SEQ_LK_SOUND)
+                    seq_lock_set_sound(&seq.pat, tr, st[k], step_clip.engine, step_clip.val[q]);
+                else
+                    seq_lock_set(&seq.pat, tr, st[k], q, step_clip.val[q]);
+            }
+    }
+    seq.edits++;
+    plat_unlock(f);
+    if (ui.step_held >= 0)
+        ui.step_was_on = 1;                  /* (the grid's step: let go, no tap taking it off) */
+    ui.lock_touched |= ui.lock_held;
+    ui.step_edited = 1;
+    lock_hear();
+    ui.redraw = 1;
+    t[0] = 0;
+    if (c > 1u) {
+        int_text((int32_t)c, n);
+        text_cat(t, n);
+        text_cat(t, " STEPS");
+    } else {
+        text_cat(t, "STEP ");
+        int_text((int32_t)st[0] + 1, n);
+        text_cat(t, n);
+    }
+    app_say("PASTE", t);
+}
+
+/* (0.77) SEQ held, K3 (where LENGTH is): the selected track's LENGTH doubled, its steps and locks again after them
+ * (right), or halved, the steps past it kept, not played (left); a detent each. HOME + SEQ undoes them, from the
+ * first of a hold */
+static void length_double(int32_t e)
+{
+    char t[8];
+    ui.seq_used = 1;                         /* (SEQ let go: no step mode) */
+    for (int32_t i = 0; i < (e < 0 ? -e : e); i++) {
+        const uint32_t len = TRK.length;
+        if (e > 0 && 2u * len > SEQ_STEPS) {
+            app_say("LENGTH", len == SEQ_STEPS ? "64, THE MOST" : "NO DOUBLE PAST 64");
+            return;
+        }
+        if (e < 0 && len < 2u) {
+            app_say("LENGTH", "1, THE LEAST");
+            return;
+        }
+        int r = 0;
+        uint32_t f = plat_lock();
+        if (!ui.len_kept)
+            undo_keep();
+        ui.len_kept = 1;
+        if (e > 0)
+            r = seq_track_double(&seq.pat, track_sel);
+        else
+            TRK.length = (uint8_t)(len / 2u);
+        seq.edits++;
+        plat_unlock(f);
+        if (r) {
+            app_say("LOCKS FULL", "");
+            return;
+        }
+        int_text(TRK.length, t);
+        app_say(e > 0 ? "DOUBLE" : "HALF", t);
+    }
+    ui.redraw = 1;
+}
+
 /* (0.62) the selected track's SPEED (SEQ held, K3 on SEQ's page): its step a 16th, an 8th, a quarter, a half */
 static const char *const SPEED_NAME[4] = {"1/16", "1/8", "1/4", "1/2"};
 static void speed_turn(int32_t e)
@@ -459,8 +593,9 @@ static void seq_turn(uint32_t index, int32_t e)
         int_text((int32_t)seq_track_swing(&seq.pat, track_sel), t);
         text_cat(t, "%");
         app_say(all ? "SWING ALL" : "SWING", t);
-    } else if (ui.seq_down)                  /* (0.62) SEQ held: the track's SPEED */
-        speed_turn(e);
+    } else if (ui.seq_down)                  /* (0.77) SEQ held: the track doubled or halved (0.62..0.76: its SPEED,
+                                              * K4's since 0.70) */
+        length_double(e);
     else {
         length_set((int32_t)TRK.length + e);
         int_text(TRK.length, t);

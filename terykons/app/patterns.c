@@ -46,6 +46,7 @@ static void pattern_copy(void)
     char t[16];
     ui.copy_req = 1;
     copy_from = (int8_t)seq.pattern;
+    copy_track = -1;
     pattern_text(seq.pattern, t);
     app_say("COPY", t);
     ui.redraw = 1;
@@ -250,6 +251,139 @@ static void pattern_clear(int ask)
     app_say("CLEAR", t);
 }
 
+/* (0.77) SEQ + OCT-: the selected track copied. The copy is the pattern's, into the same slot as HOME + OCT-'s (kept
+ * across a restart), and the track it is from */
+static void track_copy(void)
+{
+    ui.copy_req = 1;
+    copy_from = (int8_t)seq.pattern;
+    copy_track = (int8_t)track_sel;
+    app_say("COPY", TRACK_NAME[track_sel]);
+    ui.redraw = 1;
+}
+
+/* (0.77) the sounds the locks of p name, each once, added to seen (from n, STEP_SOUNDS + 1 at most): track's alone
+ * (only), or every track's but track's */
+static uint32_t sounds_add(uint16_t *seen, uint32_t n, const seq_pattern_t *p, uint32_t track, int only)
+{
+    for (uint32_t i = 0; i < p->nlocks && n <= STEP_SOUNDS; i++) {
+        const seq_lock_t *l = &p->lock[i];
+        if ((SEQ_LOCK_PARAM(l->key) & ~SEQ_LK_ALL) != SEQ_LK_SOUND || (SEQ_LOCK_TRACK(l->key) == track) != only)
+            continue;
+        const uint16_t k = (uint16_t)((uint32_t)SYNTH_IS_DRUM(SEQ_LOCK_TRACK(l->key)) << 15 | (uint32_t)l->rsv << 7 |
+                                      l->value);
+        uint32_t j = 0;
+        while (j < n && seen[j] != k)
+            j++;
+        if (j == n)
+            seen[n++] = k;
+    }
+    return n;
+}
+
+static void track_heard_none(uint32_t t)     /* a track's steps replaced: the locks heard so far none */
+{
+    lock_seq[t].mask = lock_pat[t].mask = 0;
+    snd_seq[t] = snd_pat[t] = 0;
+    slide[t].mask = 0;
+}
+
+/* (0.77) SEQ + OCT+: the copy's track into the selected one, asked first (ask); the same kind only (a synth track's
+ * notes and knobs are not a drum's). The track copied (SEQ + OCT-), or after HOME + OCT- (or a restart) the copy's
+ * track of the selected one's name. A drum's steps take the drum's own note. HOME + SEQ undoes it */
+static void track_paste(int ask)
+{
+    char t[24];
+    const uint32_t dt = track_sel;
+    if (ui.copy_req || ui.bank_copy) {
+        app_say("PASTE", "WAIT");
+        return;
+    }
+    const seq_pattern_t *src = bank_pattern(&bank, BANK_CLIP);
+    if (!src) {
+        app_say("PASTE", "NOTHING COPIED");
+        return;
+    }
+    const uint32_t st = clip_track >= 0 ? (uint32_t)clip_track : dt;
+    t[0] = 0;
+    text_cat(t, "PASTE ");
+    text_cat(t, TRACK_NAME[st]);
+    if (SYNTH_IS_DRUM(st) != SYNTH_IS_DRUM(dt)) {
+        app_say(t, SYNTH_IS_DRUM(st) ? "DRUM TRACKS ONLY" : "SYNTH TRACKS ONLY");
+        return;
+    }
+    if (ask) {
+        text_cat(t, " INTO ");
+        text_cat(t, TRACK_NAME[dt]);
+        text_cat(t, "?");
+        ui.confirm = CONFIRM_TRACK;
+        app_say(t, "OCT+ AGAIN");
+        return;
+    }
+    {
+        uint16_t seen[STEP_SOUNDS + 1u];
+        if (sounds_add(seen, sounds_add(seen, 0, &seq.pat, dt, 0), src, st, 1) > STEP_SOUNDS) {
+            app_say("16 SOUNDS A PATTERN", "NO MORE");
+            return;
+        }
+    }
+    uint32_t f = plat_lock();
+    undo_keep();
+    const int r = seq_track_put(&seq.pat, dt, src, st);
+    if (!r) {
+        if (SYNTH_IS_DRUM(dt))
+            for (uint32_t s = 0; s < SEQ_STEPS; s++)
+                for (uint32_t k = 0; k < SEQ_NOTES; k++)
+                    seq.pat.track[dt].step[s].note[k] = DRUM_NOTE[dt - SYNTH_S_TRACKS];
+        track_heard_none(dt);
+        seq.edits++;
+    }
+    plat_unlock(f);
+    if (r) {
+        app_say("LOCKS FULL", "");
+        return;
+    }
+    ui.step_held = -1;
+    lock_hear();
+    ui.redraw = 1;
+    text_cat(t, " INTO ");
+    text_cat(t, TRACK_NAME[dt]);
+    app_say(t, "");
+}
+
+/* (0.77) HOME + EDIT: the pattern playing as it was last saved (when it was left, or on SAVE), asked first (ask);
+ * nothing saved, an empty one. HOME + SEQ undoes it */
+static void pattern_reload(int ask)
+{
+    char t[24], p[16];
+    pattern_text(seq.pattern, p);
+    if (seq.edits == seq.saved) {
+        app_say("RELOAD", "NOTHING CHANGED");
+        return;
+    }
+    if (bank_busy(&bank) || ui.copy_req) {   /* (a save or a copy on its way into the flash: a moment) */
+        app_say("RELOAD", "WAIT");
+        return;
+    }
+    if (ask) {
+        t[0] = 0;
+        text_cat(t, "RELOAD ");
+        text_cat(t, p);
+        text_cat(t, "?");
+        ui.confirm = B_EDIT;
+        ui.redraw = 1;
+        app_say(t, "EDIT AGAIN");
+        return;
+    }
+    uint32_t f = plat_lock();
+    undo_keep();
+    seq_replace(&seq, bank_pattern(&bank, seq.pattern));
+    pattern_replaced();
+    seq.saved = seq.edits;                   /* (as saved: SAVE no longer lit for it) */
+    plat_unlock(f);
+    app_say("RELOAD", p);
+}
+
 /* HOME let go after two or more white keys: the chain, from the first (picked as the keys went: stopped, in
  * at once; playing, queued) */
 static void chain_start(void)
@@ -274,7 +408,8 @@ static void chain_start(void)
 }
 
 /* each frame: at each pattern's end the chain's next one has come in; the one after it queued while playing;
- * stopped, the chain over (0.41.1; before, back to its first): the pattern it was on stays, nothing queued */
+ * stopped, the chain stays on the pattern it was on, nothing queued, and goes on from it at PLAY (0.77; 0.41.1..0.76
+ * the chain was over; before, back to its first) */
 static void chain_update(void)
 {
     uint32_t f = plat_lock();
@@ -285,11 +420,9 @@ static void chain_update(void)
         chain.playing = (uint8_t)playing;
         return;
     }
-    if (chain.playing && !playing) {         /* stopped: the chain over */
-        chain.n = 0;
+    if (chain.playing && !playing) {         /* stopped: the chain kept */
         chain.playing = 0;
         pattern_queue(seq.pattern);          /* (its next one no longer queued) */
-        app_say("CHAIN", "OFF");
         ui.redraw = 1;
         return;
     }
@@ -502,6 +635,7 @@ static void patterns(void)
             ui.bank_copy = 0;
             copy_tries = 0;
             clip_from = copy_from;
+            clip_track = copy_track;
             ui.redraw = 1;
         } else if (r > 0) {
             seq.saved = ui.save_gen;

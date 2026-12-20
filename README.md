@@ -15,7 +15,9 @@ reverb, all on the FM-1's own panel and screen.
 
 ---
 
-Current version **0.76.0**. MIDI controllers in: a controller or a DAW turns the FM-1's knobs (CC 74 CUTOFF, 71 RESONANCE, 1 LFO DEPTH and more), and recording live writes them into the pattern as locks. Pitch bend bends by up to 2 semitones, the sustain pedal holds notes, and pressure (aftertouch, or the FM-1's own keys pressed harder) opens the filter. 3.9 KB more RAM is free for what comes next. [0.76.0](terykons/docs/RELEASE_0.76.0.md)
+Current version **0.77.0**. The sequencer at hand: copy a step (hold it, OCT-) and paste it on others (OCT+), copy a whole track to another (SEQ + OCT-, then OCT+ twice), double a track with its steps and locks (SEQ + K3), and reload a pattern as it was last saved (HOME + EDIT twice). Stopped, the settings save themselves; a chain of patterns survives stopping and a restart, and REC stays on a page whose knobs it records. [0.77.0](terykons/docs/RELEASE_0.77.0.md)
+
+0.76.0. MIDI controllers in: a controller or a DAW turns the FM-1's knobs (CC 74 CUTOFF, 71 RESONANCE, 1 LFO DEPTH and more), and recording live writes them into the pattern as locks. Pitch bend bends by up to 2 semitones, the sustain pedal holds notes, and pressure (aftertouch, or the FM-1's own keys pressed harder) opens the filter. 3.9 KB more RAM is free for what comes next. [0.76.0](terykons/docs/RELEASE_0.76.0.md)
 
 0.75.0. The factory banks gain character, and there is a fifth demo. Club, Warm and Industrial sounds now bring their own drive, drift, sub, unison and filter model. ACID TECHNO, Black Gold, is in pattern 5: a dark acid line at 134 BPM. On an FM-1 that ran Terykons before, GLO → DEMOS → K1 puts it into an empty pattern. [0.75.0](terykons/docs/RELEASE_0.75.0.md)
 

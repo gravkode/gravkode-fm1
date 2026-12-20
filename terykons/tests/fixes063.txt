@@ -31,8 +31,8 @@ key 2 up
 wait 40
 expect step0 0
 expect step1 0
-# a step held, OCT+ (the steps' next page): it is let go there. K1 after it is not the step's note (the step stayed
-# held with no key down: its note went with K1, its length with K3)
+# a step held, OCT+ (0.77: the step copied pasted on it, nothing copied yet; 0.63..0.76 the steps' next page, the
+# step let go there): the page as it was, the step still held, K1 its note, K3 its length; back as it was
 key 0 down 100 0
 wait 40
 expect step0 1
@@ -40,16 +40,20 @@ expect stepnote0 60
 expect steplen0 1
 tap OCT+
 wait 30
-expect seq_page 1
-expect lock_held 0
+expect seq_page 0
+expect lock_held 1
 turn K1 3
 turn K3 2
 wait 30
+expect stepnote0 63
+expect steplen0 3
+turn K1 -3
+turn K3 -2
+wait 30
 key 0 up
 wait 30
-tap OCT-
-wait 30
 expect seq_page 0
+expect lock_held 0
 expect step0 1
 expect stepnote0 60
 expect steplen0 1

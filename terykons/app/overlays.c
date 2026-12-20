@@ -5,9 +5,12 @@
  * (A part of app.c, included there in its order: one unit with the parts before it.) */
 
 /* SEQ's or EDIT's hint: its title, what letting go does ("": nothing), and its rows, a control and what it does
- * with the button held. SEQ: a white key the LENGTH, REC the track cleared, K2 (where TEMPO, SWING, LENGTH are) every
- * track's swing; EDIT: a white key its step's locks cleared, SELECT the sound's pages, and where the locks are */
-static uint32_t hint_rows(const char **title, const char **go, const char *key[3], const char *what[3], char *clr)
+ * with the button held. SEQ: a white key the LENGTH, REC the track cleared, OCT-/+ the track copied and pasted
+ * (0.77), K2 (where TEMPO, SWING, LENGTH are) every track's swing and K3 the track doubled or halved (0.77); EDIT: a
+ * white key its step's locks cleared, SELECT the sound's pages, and where the locks are */
+#define HINT_ROWS 5u
+static uint32_t hint_rows(const char **title, const char **go, const char *key[HINT_ROWS], const char *what[HINT_ROWS],
+                          char *clr)
 {
     uint32_t n = 0;
     if (ui.hint == HINT_SEQ) {
@@ -19,8 +22,11 @@ static uint32_t hint_rows(const char **title, const char **go, const char *key[3
         text_cat(clr, TRACK_NAME[track_sel]);
         key[n] = "KEY", what[n++] = "LENGTH";
         key[n] = "REC", what[n++] = clr;
-        if (active_page == PAGE_HOME || active_page == PAGE_TEMPO)
+        key[n] = "OCT-/+", what[n++] = "COPY, PASTE TRACK";
+        if (active_page == PAGE_HOME || active_page == PAGE_TEMPO) {
             key[n] = "K2", what[n++] = "SWING, ALL TRACKS";
+            key[n] = "K3", what[n++] = "LENGTH X2, /2";
+        }
     } else {
         *title = "EDIT HELD";
         *go = "";
@@ -38,8 +44,8 @@ static uint32_t hint_rows(const char **title, const char **go, const char *key[3
 
 static void hint_say(void)                   /* (to a screen reader: SEQ HELD: KEY LENGTH, REC CLEAR S1 ...) */
 {
-    const char *title, *go, *key[3], *what[3];
-    char clr[12], t[120];
+    const char *title, *go, *key[HINT_ROWS], *what[HINT_ROWS];
+    char clr[12], t[200];
     const uint32_t n = hint_rows(&title, &go, key, what, clr);
     t[0] = 0;
     text_cat(t, title);
@@ -59,22 +65,28 @@ static void hint_say(void)                   /* (to a screen reader: SEQ HELD: K
 
 static void draw_hint(void)                  /* (over the page's foot: the title, LET GO and what; the rows) */
 {
-    const char *title, *go, *key[3], *what[3];
+    const char *title, *go, *key[HINT_ROWS], *what[HINT_ROWS];
     char clr[12];
     const uint32_t n = hint_rows(&title, &go, key, what, clr);
-    const int32_t h = 10 + 17 * ((int32_t)n + 1), y = 140 - h;
+    int32_t h = 10 + 17 * ((int32_t)n + 1), y = 140 - h;
+    if (y < 30) {                            /* (five rows: from under the tabs, as the other frames, so no line of the
+                                              * page is cut at its top; the rows in the middle) */
+        h += y - 20;
+        y = 20;
+    }
+    const int32_t o = (h - 10 - 17 * ((int32_t)n + 1)) / 2;
     cv_rect(4, y, 232, h, C_LINE);
     cv_rect(5, y + 1, 230, h - 2, C_BLACK);
-    cv_text(12, y + 5, &FONT_XS, title, C_HI);
+    cv_text(12, y + o + 5, &FONT_XS, title, C_HI);
     if (*go) {
         const int32_t wg = text_w(&FONT_XS, go);
-        cv_text(228 - wg, y + 5, &FONT_XS, go, C_WHITE);
-        cv_text(228 - wg - 6 - text_w(&FONT_XS, "LET GO"), y + 5, &FONT_XS, "LET GO", C_GRAY);
+        cv_text(228 - wg, y + o + 5, &FONT_XS, go, C_WHITE);
+        cv_text(228 - wg - 6 - text_w(&FONT_XS, "LET GO"), y + o + 5, &FONT_XS, "LET GO", C_GRAY);
     }
-    cv_rect(12, y + 22, 216, 1, C_LINE);
+    cv_rect(12, y + o + 22, 216, 1, C_LINE);
     for (uint32_t i = 0; i < n; i++) {
-        cv_text(12, y + 27 + 17 * (int32_t)i, &FONT_XS, key[i], C_GRAY);
-        cv_text(66, y + 27 + 17 * (int32_t)i, &FONT_XS, what[i], C_WHITE);
+        cv_text(12, y + o + 27 + 17 * (int32_t)i, &FONT_XS, key[i], C_GRAY);
+        cv_text(66, y + o + 27 + 17 * (int32_t)i, &FONT_XS, what[i], C_WHITE);
     }
 }
 

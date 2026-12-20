@@ -403,6 +403,14 @@ int app_expect(const char *what, int *got)
         *got = undo_sound;
     else if (!strcmp(what, "confirm"))       /* PASTE or CLEAR asking: the button's (plat.h), 0 none */
         *got = ui.confirm;
+    else if (!strcmp(what, "clip_track"))    /* (0.77) the track copied with the copy, -1 the whole pattern */
+        *got = clip_track;
+    else if (!strcmp(what, "step_clip"))     /* (0.77) a step copied: its locks' count, -1 none */
+        *got = step_clip.have ? __builtin_popcount(step_clip.mask) : -1;
+    else if (!strcmp(what, "set_dirty"))     /* (0.77) the settings changed, not saved */
+        *got = set_dirty;
+    else if (!strcmp(what, "autosaves"))     /* (0.77) the settings saved by themselves since power-on */
+        *got = (int)autosaves;
     else if (!strncmp(what, "sound_lock.", 11)) {   /* step N's sound (from 1): its id, -1 none */
         *got = seq_lock_sound(&seq.pat, track_sel, (uint32_t)atoi(what + 11) - 1u, 0);
     } else if (!strncmp(what, "sound_lock_engine.", 18)) {

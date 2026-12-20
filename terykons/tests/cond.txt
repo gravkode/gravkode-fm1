@@ -105,19 +105,19 @@ said COND ALWAYS
 expect lk1_29 -1
 key 0 up
 wait 30
-# SEQ held, K3: the track's SPEED; each step an 8th, twice as long
+# SEQ held, K4: the track's SPEED; each step an 8th, twice as long (0.62..0.76 K3 too; 0.77 K3 doubles the track)
 expect page 8
 press SEQ
 wait 30
-turn K3 1
+turn K4 1
 wait 30
 said SPEED 1/8
 expect speed 2
-turn K3 5
+turn K4 5
 wait 30
 said SPEED 1/2
 expect speed 8
-turn K3 -2
+turn K4 -2
 wait 30
 expect speed 2
 release SEQ
@@ -137,7 +137,7 @@ tap PLAY
 wait 300
 press SEQ
 wait 30
-turn K3 -1
+turn K4 -1
 wait 30
 said SPEED 1/16
 expect speed 1

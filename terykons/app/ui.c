@@ -38,6 +38,8 @@ static struct {
     uint16_t grid_keys, grid_was_on;     /* (0.63) the keys pressed on the grid, and those whose step was on then:
                                           * a step's key let go after another's went down is still the grid's */
     uint8_t seq_down, seq_used;          /* SEQ held; and a white key pressed meanwhile (the length: no mode change) */
+    uint8_t len_kept;                    /* (0.77) SEQ held, K3 doubled or halved the track: the pattern kept for
+                                          * UNDO (once a hold) */
     uint8_t erasing;                     /* SEQ held while recording live: erasing */
     uint8_t hint;                        /* SEQ or EDIT held a while, nothing done: what it does, over the page
                                           * (HINT_SEQ, HINT_EDIT; 0 none) */
@@ -112,7 +114,8 @@ static struct {
     uint8_t copy_req, bank_copy;         /* HOME + OCT-: the pattern to copy (into BANK_CLIP); its copy being
                                           * written */
     uint8_t confirm;                     /* HOME held: the button pressed once, asking (B_REC: CLEAR, B_OCTUP:
-                                          * PASTE); again, it acts. 0: none */
+                                          * PASTE, 0.77 B_EDIT: RELOAD; SEQ held, CONFIRM_TRACK: a track's PASTE);
+                                          * again, it acts. 0: none */
     uint8_t shown_pattern;               /* the pattern announced, + 1 (0: none yet) */
     uint32_t save_gen;                   /* the edits the save under way holds */
     uint32_t quiet_at, tidy_at, blink_at;   /* the last sound (stale copies erased 3 s after), an erase, a blink */

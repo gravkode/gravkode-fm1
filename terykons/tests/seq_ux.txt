@@ -1,0 +1,297 @@
+# (0.77) the sequencer's copies, LENGTH x2 and /2, RELOAD, the settings kept when stopped, REC staying on a page whose
+# knobs lock, the chain kept. tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/seq_ux.txt terykons/build/host
+wait 600
+listen
+# S1's steps 1 and 3 on, step 3 with TIMBRE and MORPH locked (OSC's K1, K2)
+tap SEQ
+wait 30
+key 0 down 100 0
+wait 30
+key 0 up
+key 4 down 100 0
+wait 30
+key 4 up
+wait 30
+tap EDIT
+wait 30
+expect page 0
+key 4 down 100 0
+wait 30
+turn K1 -20
+turn K2 15
+wait 30
+key 4 up
+wait 30
+expect locks 2
+expect lk3_0 >-1
+# --- a step copied (step 3 held, OCT-) and pasted on steps 5 and 6 held (OCT+): its note and its two locks
+key 4 down 100 0
+wait 30
+tap OCT-
+wait 30
+said COPY STEP 3
+expect step_clip 2
+key 4 up
+wait 30
+expect step2 1
+key 7 down 100 0
+key 9 down 100 0
+wait 30
+tap OCT+
+wait 30
+said PASTE 2 STEPS
+key 7 up
+key 9 up
+wait 30
+expect step4 1
+expect step5 1
+expect locks 6
+expect lk5_0 >-1
+expect lk6_1 >-1
+# let go, still on (no tap): and on the grid, step 8 (off) pasted
+tap HOME
+wait 30
+tap SEQ
+wait 30
+expect page 8
+key 12 down 100 0
+wait 30
+tap OCT+
+wait 30
+key 12 up
+wait 30
+expect step7 1
+expect locks 8
+# HOME + SEQ: the paste undone
+press HOME
+tap SEQ
+release HOME
+wait 30
+said UNDO PATTERN 1
+expect step7 0
+expect locks 6
+# OCT- / OCT+ with no step held: the pages, as before
+tap OCT+
+wait 30
+said PAGE 2
+tap OCT-
+wait 30
+said PAGE 1
+tap SEQ
+wait 30
+tap SEQ
+wait 30
+expect step_mode 0
+# --- the track copied (SEQ + OCT-) and pasted into S2 (SEQ + OCT+, asked, then done)
+press SEQ
+tap OCT-
+release SEQ
+wait 200
+said COPY S1
+expect clip_track 0
+turn SELECT 1
+wait 1600
+expect track 1
+expect step2 0
+press SEQ
+tap OCT+
+wait 30
+said PASTE S1 INTO S2?
+expect confirm 128
+tap OCT+
+release SEQ
+wait 30
+said PASTE S1 INTO S2
+expect step0 1
+expect step2 1
+expect step4 1
+expect lk3_0 >-1
+expect locks 12
+# SEQ let go between: not done
+press SEQ
+tap OCT+
+release SEQ
+wait 30
+expect confirm 0
+# a drum track: refused
+turn SELECT 4
+wait 1600
+expect track 5
+press SEQ
+tap OCT+
+release SEQ
+wait 30
+said PASTE S1 SYNTH TRACKS ONLY
+turn SELECT -4
+wait 1600
+expect track 1
+# HOME + SEQ undoes the paste
+press HOME
+wait 30
+tap SEQ
+release HOME
+wait 30
+said UNDO PATTERN 1
+expect step4 0
+expect lk3_0 -1
+expect locks 6
+# --- LENGTH x2 and /2 (SEQ + K3 on HOME): S1 16 -> 32, its steps and locks again from step 17; /2 back to 16
+turn SELECT -1
+wait 1600
+expect track 0
+expect page 8
+expect seq_length 16
+press SEQ
+turn K3 1
+release SEQ
+wait 30
+said DOUBLE 32
+expect seq_length 32
+expect step18 1
+expect lk19_0 >-1
+expect locks 12
+expect step_mode 0
+press SEQ
+turn K3 -1
+release SEQ
+wait 30
+said HALF 16
+expect seq_length 16
+expect step18 1
+# x2 three times: 64, then no more
+press SEQ
+turn K3 1
+turn K3 1
+turn K3 1
+release SEQ
+wait 30
+expect seq_length 64
+said LENGTH 64, THE MOST
+# HOME + SEQ: back to 16 (the first of the hold)
+press HOME
+tap SEQ
+release HOME
+wait 30
+expect seq_length 16
+# K4 is still SPEED
+turn K4 1
+wait 30
+said SPEED 1/8
+turn K4 -1
+wait 30
+# --- RELOAD (HOME + EDIT, asked): the pattern as last saved. Saved now (SAVE), then a step taken off
+tap SAVE
+wait 600
+expect dirty 0
+tap SEQ
+wait 30
+expect step_mode 1
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+said STEP 1 OFF
+expect step0 0
+press HOME
+wait 30
+tap EDIT
+wait 30
+said RELOAD PATTERN 1?
+expect confirm 4
+tap EDIT
+release HOME
+wait 30
+said RELOAD PATTERN 1
+expect step0 1
+expect dirty 0
+expect page 8
+tap SEQ
+wait 30
+tap SEQ
+wait 30
+expect step_mode 0
+press HOME
+wait 30
+tap EDIT
+release HOME
+wait 30
+said RELOAD NOTHING CHANGED
+# --- the settings kept when stopped: a knob turned, 2 s untouched (and 3 s with nothing heard), then saved once;
+# playing, not
+expect autosaves 0
+tap EDIT
+wait 30
+turn K1 5
+wait 300
+expect set_dirty 1
+wait 2500
+expect set_dirty 0
+expect autosaves 1
+wait 3000
+expect autosaves 1
+tap PLAY
+wait 100
+turn K1 5
+wait 3000
+expect set_dirty 1
+expect autosaves 1
+# --- REC while playing on OSC (its knobs lock): it stays there; on GLO it goes HOME as before
+tap REC
+wait 30
+said REC LIVE
+expect page 0
+tap REC
+wait 30
+said REC OFF
+tap GLO
+wait 30
+tap REC
+wait 30
+expect page 8
+tap REC
+wait 30
+tap PLAY
+wait 9000
+expect autosaves 2
+expect set_dirty 0
+# --- the chain kept: 1 2 3, played and stopped, still there; after a restart too
+press HOME
+wait 30
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+key 2 down 100 0
+wait 30
+key 2 up
+wait 30
+key 4 down 100 0
+wait 30
+key 4 up
+wait 30
+release HOME
+wait 30
+said CHAIN 1 2 3
+expect chain_n 3
+tap PLAY
+wait 600
+tap PLAY
+wait 100
+expect chain_n 3
+wait 9000
+expect autosaves 3
+reboot
+wait 600
+expect chain_n 3
+expect chain_pos 0
+# one pattern picked by hand ends it
+press HOME
+wait 30
+key 2 down 100 0
+wait 30
+key 2 up
+wait 30
+release HOME
+wait 30
+expect chain_n 0

@@ -3,6 +3,19 @@
 /* The buttons: REC, PLAY, OCT-/+, a button pressed and let go (SAVE, SEQ, SEL), DEBUG's knobs.
  * (A part of app.c, included there in its order: one unit with the parts before it.) */
 
+/* (0.77) the active page has a knob that locks (OSC, ENV, the filter's, the mixer's ...) */
+static int page_locks(uint32_t pg)
+{
+    (void)pg;
+    for (uint32_t i = 0; i < 4u; i++) {
+        uint32_t page, slot;
+        knob_address(i, &page, &slot);
+        if (lock_param(page, slot) >= 0)
+            return 1;
+    }
+    return 0;
+}
+
 /* REC: stopped, step recording (the keys' notes and chords one step each); playing, live recording; SEQ held, the
  * track cleared */
 static void rec_press(void)
@@ -23,7 +36,9 @@ static void rec_press(void)
     if (!ui.rec)
         app_say("REC", "OFF");
     else if (seq.playing) {
-        show_home();
+        if (ui.step_mode || !page_locks(active_page))   /* (0.77) on a page whose knobs lock, there: hold REC and
+                                                         * turn them (until 0.76 HOME, the page to open again) */
+            show_home();
         app_say("REC", "LIVE");
     } else {
         show_home();
@@ -46,12 +61,18 @@ static void play_press(void)
     }
 }
 
-/* OCT- and OCT+: SAVE held, the preset slots' page; step mode, the steps' page; else the octave */
+/* OCT- and OCT+: SAVE held, the preset slots' page; step mode, a step held: it copied (OCT-), pasted on the steps
+ * held (OCT+), 0.77; step mode, the steps' page; else the octave */
 static void octave_press(int32_t e)
 {
     if (ui.preset_down) {
         ui.preset_page = (uint8_t)clamp((int32_t)ui.preset_page + e, 0, 3);
         ui.preset_used = ui.preset_shown = ui.redraw = 1;
+    } else if (ui.step_mode && (ui.lock_held || ui.step_held >= 0)) {
+        if (e < 0)
+            step_copy();
+        else
+            step_paste();
     } else if (ui.step_mode) {
         char t[4];
         ui.view_page = (uint8_t)clamp((int32_t)ui.view_page + e, 0, SEQ_PAGES - 1);
@@ -72,10 +93,10 @@ static void octave_press(int32_t e)
  * and the knobs) */
 static void button_press(uint32_t k)
 {
-    if (ui.home_down && (k == B_OCTDN || k == B_OCTUP || k == B_REC || k == B_SEQ)) {   /* HOME held: the
-                                                                         * pattern's COPY, PASTE, CLEAR (no page change
-                                                                         * after); 0.49: PASTE and CLEAR asked first,
-                                                                         * SEQ UNDO */
+    if (ui.home_down && (k == B_OCTDN || k == B_OCTUP || k == B_REC || k == B_SEQ || k == B_EDIT)) {   /* HOME held:
+                                                                         * the pattern's COPY, PASTE, CLEAR (no page
+                                                                         * change after); 0.49: PASTE and CLEAR asked
+                                                                         * first, SEQ UNDO; 0.77: EDIT RELOAD, asked */
         const int asked = ui.confirm == k;
         ui.home_used = 1;
         ui.confirm = 0;
@@ -85,8 +106,21 @@ static void button_press(uint32_t k)
             pattern_undo();
         else if (k == B_OCTUP)
             pattern_paste(!asked);
+        else if (k == B_EDIT)
+            pattern_reload(!asked);
         else
             pattern_clear(!asked);
+        ui.redraw = 1;
+        return;
+    }
+    if (ui.seq_down && (k == B_OCTDN || k == B_OCTUP)) {   /* (0.77) SEQ held: the track's COPY, PASTE (asked) */
+        const int asked = ui.confirm == CONFIRM_TRACK;
+        ui.seq_used = 1;
+        ui.confirm = 0;
+        if (k == B_OCTDN)
+            track_copy();
+        else
+            track_paste(!asked);
         ui.redraw = 1;
         return;
     }
@@ -131,7 +165,8 @@ static void button_press(uint32_t k)
         break;
     case B_SEQ:                              /* (let go: step mode on or off; held, a white key the length) */
         ui.seq_down = 1;
-        ui.seq_used = 0;
+        ui.seq_used = ui.len_kept = 0;
+        ui.confirm = 0;
         ui.seq_at = plat_ms();
         break;
     case B_EDIT:                             /* let go: tapped, the sound's next page; held, LOCK mode on or off
@@ -187,10 +222,54 @@ static void save_let_go(void)
     ui.preset_shown = 0;
 }
 
+/* (0.77) stopped, nothing touched for AUTOSAVE_MS and nothing heard for QUIET_MS: the settings saved, if they changed
+ * and have stayed as they are for a check (not while a computer's stream of controllers changes them): every track's
+ * sound, the mixer, the tempo, the pattern and the chain. Not with a button, a key or a knob in use, the presets'
+ * browser open, the computer's settings in (a restart soon), or the flash busy with a pattern. (A save stops the
+ * sound for a block, as SAVE's does: when nothing sounds, as the bank's erases) */
+#define AUTOSAVE_MS 2000u
+#define QUIET_MS 3000u
+static uint32_t autosaves;                   /* (the settings saved by themselves since power-on: for the tests) */
+static void settings_autosave(uint32_t now)
+{
+    static uint32_t at, sum_seen;
+    if (seq.playing || ui.btn || ui.keys || pb.open || files_restart || bank_busy(&bank) || ui.copy_req ||
+        now - ui.idle_at < AUTOSAVE_MS || now - ui.quiet_at < QUIET_MS) {
+        at = 0;
+        return;
+    }
+    if (at && now - at < 500u)
+        return;
+    const int first = !at;
+    at = now | 1u;
+    settings_capture();
+    const uint32_t sum = set_sum_of(&set);
+    if (set_stored_any && sum == set_stored_sum) {
+        set_dirty = 0;                       /* (turned and back: nothing to save) */
+        return;
+    }
+    if (first || sum != sum_seen) {          /* (changed since the last check: once more, a moment later) */
+        sum_seen = sum;
+        return;
+    }
+    if (plat_store_save(OBJ_SETTINGS, &set, sizeof set) != 0) {
+        app_say("SAVE", "FAILED");
+        at = now + 60000u;                   /* (a minute before trying again) */
+        return;
+    }
+    set_stored_sum = sum;
+    set_stored_any = 1;
+    set_dirty = 0;
+    autosaves++;
+    ui.redraw = 1;
+}
+
 /* SEQ let go, unless it set the length: step mode (every track, the white keys the steps), or back where it was */
 static void seq_let_go(void)
 {
     ui.seq_down = 0;
+    if (ui.confirm == CONFIRM_TRACK)         /* (0.77: a track's PASTE asked, SEQ let go: not done) */
+        ui.confirm = 0;
     if (ui.seq_used) {
         lock_hear();                         /* (0.62: the pattern's locks no longer heard alone) */
         return;
