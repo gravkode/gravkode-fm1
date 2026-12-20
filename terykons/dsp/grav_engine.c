@@ -44,6 +44,7 @@ static struct {
     uint32_t n, masks[2], live;          /* the voices each core renders; live: both (the mix) */
     grav_plaits_params_t p[SYNTH_VOICES_MAX];
     float body[SYNTH_VOICES_MAX], soften[SYNTH_VOICES_MAX];
+    uint32_t usb_mask[SYNTH_TRACKS];
     float peak[SYNTH_VOICES_MAX];
     int own_envelope[SYNTH_VOICES_MAX];
     uint32_t fade[SYNTH_VOICES_MAX];     /* a voice fading out (shed): its fade's samples left at the block's start */
@@ -79,6 +80,14 @@ typedef struct {
  * writer while rendering. No filter state is shared by notes on a track. */
 typedef struct { float bass, treble; } tone_t;
 static tone_t tone[SYNTH_VOICES_MAX];
+
+/* Join a ringing synth voice to its next attack over 48 samples.
+ * One state per voice, carried across chunks and split render spans. */
+#define JOIN_SAMPLES 48u
+static struct {
+    float last, from;
+    uint8_t left, revision;
+} join_state[SYNTH_POLY_VOICES];
 
 static inline __attribute__((always_inline)) void voice_tone(uint32_t v, float *x, uint32_t n)
 {
@@ -242,6 +251,18 @@ static PLAT_RAM_CODE __attribute__((noinline)) void finish_voice(uint32_t v, uin
     }
     if (work.mix_flt[v])             /* (0.52) the mixer's filter: as on its track's bus */
         svf_run(&mix_state[v], work.mix_flt[v], work.mix_g[v], work.mix_d[v], row, count);
+    if (v < SYNTH_POLY_VOICES) {
+        uint32_t left = join_state[v].left;
+        if (left) {
+            const float from = join_state[v].from;
+            for (uint32_t j = 0; j < count && left; ++j, --left) {
+                const float u = (float)left * (1.0f / JOIN_SAMPLES);
+                row[j] += (from - row[j]) * (u * u * (3.0f - 2.0f * u));
+            }
+            join_state[v].left = (uint8_t)left;
+        }
+        join_state[v].last = row[count - 1];
+    }
     for (uint32_t j = 0; j < count; ++j) {
         const float a = fm_fabsf(row[j]);
         if (a > peak) peak = a;
@@ -256,7 +277,7 @@ static PLAT_RAM_CODE __attribute__((noinline)) void finish_voice(uint32_t v, uin
 /* chunk c of the voices one core renders (mask index core) */
 static void render_chunk(uint32_t core, uint32_t c)
 {
-    float out[GRAV_PLAITS_BLOCK], aux[GRAV_PLAITS_BLOCK];
+    float out[GRAV_PLAITS_BLOCK];
     const uint32_t base = c * GRAV_PLAITS_BLOCK;
     uint32_t count = work.n - base;
     if (count > GRAV_PLAITS_BLOCK) count = GRAV_PLAITS_BLOCK;
@@ -269,7 +290,7 @@ static void render_chunk(uint32_t core, uint32_t c)
         if (fade && base >= fade) {      /* faded out: silence, and no engine to run */
             memset(row, 0, count * sizeof *row);
         } else {
-            work.own_envelope[v] = grav_plaits_render(v, &work.p[v], out, aux, count);
+            work.own_envelope[v] = grav_plaits_render(v, &work.p[v], out, NULL, count);
             work.p[v].strike = 0;
             PLAT_FAR(finish_voice)(v, base, count, out);
             if (!(row[count - 1] - row[count - 1] == 0.0f)) {   /* (0.63) no number, or none finite: an engine's
@@ -279,6 +300,7 @@ static void render_chunk(uint32_t core, uint32_t c)
                                               * whole mix silent, and HALL's loop until it was turned off */
                 memset(row, 0, count * sizeof *row);
                 grav_plaits_reset_voice(v);
+                if (v < SYNTH_POLY_VOICES) join_state[v].last = join_state[v].left = 0;
                 tone[v] = (tone_t){0};
                 flt_state[v].s1 = flt_state[v].s2 = 0.0f;
                 mix_state[v].s1 = mix_state[v].s2 = 0.0f;
@@ -359,9 +381,8 @@ static PLAT_RAM_CODE __attribute__((noinline)) void usb_chunk(uint32_t base, uin
     for (uint32_t t = 0; t < SYNTH_TRACKS; ++t) {
         float sum[GRAV_PLAITS_BLOCK];
         const float *src = 0;
-        for (uint32_t bits = work.live; bits; bits &= bits - 1u) {
+        for (uint32_t bits = work.usb_mask[t]; bits; bits &= bits - 1u) {
             const uint32_t v = (uint32_t)__builtin_ctz(bits);
-            if (work.synth->voice_track[v] != t) continue;
             const float *row = &work.out[v][base];
             if (!src) {
                 src = row;
@@ -505,6 +526,7 @@ void grav_engine_init(grav_engine_t *e)
 {
     sc_reset();
     memset(&work, 0, sizeof work);
+    memset(join_state, 0, sizeof join_state);
     memset(tone, 0, sizeof tone);
     memset(flt_state, 0, sizeof flt_state);
     memset(mix_state, 0, sizeof mix_state);
@@ -570,6 +592,7 @@ void grav_engine_render(
         sound[t].send = 1.0f;                /* (every voice through the effect, at its full level) */
         sound[t].gain = 1.0f;
         sound[t].sc = (sidechain_t)SC_DEFAULT;
+        sound[t].sound_revision = 0;
         sound[t].manual_gain = 0;
         sound[t].click[0] = sound[t].click[1] = 0.0f;
         sound[t].pan = 0.0f;
@@ -632,6 +655,15 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
         six_op[v] = (uint8_t)is_six_op(grav_plaits_voice_engine_id(v));
         int strike = voice->strikes != e->strikes_seen[v];   /* a note began on it since the last block */
         e->strikes_seen[v] = voice->strikes;
+        if (v < SYNTH_POLY_VOICES) {
+            if (e->asleep[v] || track == SYNTH_NO_TRACK || voice->shed) {
+                join_state[v].left = 0;
+            } else if (strike || e->engine[v] != snd->engine || join_state[v].revision != snd->sound_revision) {
+                join_state[v].from = join_state[v].last;
+                join_state[v].left = JOIN_SAMPLES;
+            }
+            join_state[v].revision = snd->sound_revision;
+        }
         work.flt[v] = track < SYNTH_S_TRACKS ? snd->flt : (uint8_t)GRAV_FLT_OFF;   /* (0.52) a synth track's filter */
         if (!work.flt[v] || (strike && e->asleep[v])) {   /* (off, or waking: from silence) */
             flt_state[v].s1 = flt_state[v].s2 = 0.0f;
@@ -749,6 +781,13 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
         load[core] += e->cost[v];
     }
     work.live = work.masks[0] | work.masks[1];
+    if (grav_usb_out) {
+        memset(work.usb_mask, 0, sizeof work.usb_mask);
+        for (uint32_t bits = work.live; bits; bits &= bits - 1u) {
+            const uint32_t v = (uint32_t)__builtin_ctz(bits), t = synth->voice_track[v];
+            if (t < SYNTH_TRACKS) work.usb_mask[t] |= 1u << v;
+        }
+    }
     work.split = work.panned = work.widened = 0;
     for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {   /* (0.62) WIDTH: its line clear as it comes on */
         const float wd = fm_clampf(sound[t].width, 0.0f, 1.0f) * 0.7f;

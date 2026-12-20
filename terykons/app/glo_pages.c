@@ -183,7 +183,7 @@ static void draw_debug(void)
     bad = plat_cpu2_bad();
     stack = plat_cpu2_stack();
 #endif
-    debug_number(8, 24, "CORES", grav_dual_core && on ? 2 : 1, 0);
+    debug_number(8, 24, "FPS", ui.fps, 0);
     cv_text(126, 24, &FONT_T, "CPU1", C_GRAY);
     cv_text(172, 24, &FONT_T, on ? (grav_dual_core ? "ON" : "IDLE") : "OFF", on ? C_HI : C_RED);
     debug_number(8, 36, "AVG", ui.cpu, 1);

@@ -128,7 +128,7 @@ constexpr size_t LargestAlign() { return Larger(alignof(T), LargestAlign<U, Rest
   plaits::BassDrumEngine, plaits::SnareDrumEngine, plaits::HiHatEngine, plaits::VirtualAnalogVCFEngine, \
   plaits::PhaseDistortionEngine, plaits::SixOpEngine, plaits::WaveTerrainEngine, plaits::StringMachineEngine, \
   plaits::ChiptuneEngine
-const size_t kSlotSize = LargestSize<GRAV_ENGINE_TYPES>();    // the 6-op FM's, 4.3 KB on the FM-1
+const size_t kSlotSize = LargestSize<GRAV_ENGINE_TYPES>();
 const size_t kSlotAlign = LargestAlign<GRAV_ENGINE_TYPES>();
 
 // Each voice's RAM for its engine's Init, as much as Plaits gives its own: Particle takes it all (its diffuser's
@@ -170,7 +170,7 @@ struct Voice {
   grav::Drum* drum;                  // a drum voice's drum (its SHAPE knobs set before each block), or none
 };
 
-// The voices (plain data: nothing to construct); the synth voices' slots and RAM in the FM-1's pool (4 x 20.4 KB),
+// The voices (plain data, no constructors), with the synth slots and scratch in the pool,
 // the drum voices' in the RAM (4 x 1 KB)
 Voice voices[GRAV_VOICES];
 alignas(kSlotAlign) unsigned char voice_slot[GRAV_BIG_VOICES][kSlotSize] GRAV_POOL;
@@ -252,10 +252,10 @@ void choose(uint32_t i, uint32_t engine) {
   // Init does not clear every engine's scratch memory (notably the staggered 6-op FM buffers).
   // A newly selected engine must not consume samples/state left by a previous engine.
   std::memset(v.slot, 0, v.slot_size);
-  std::memset(v.ram, 0, v.ram_size);
   v.drum = drum_voice ? BuildDrum(engine, v.slot) : nullptr;
   v.engine = drum_voice ? static_cast<plaits::Engine*>(v.drum) : Build(engine, v.slot);
   stmlib::BufferAllocator allocator(v.ram, v.ram_size);
+  allocator.ClearOnAllocate();
   v.engine->Init(&allocator);
   v.ram_used = v.ram_size - allocator.free();
   v.engine->LoadUserData(info[engine].user_data);
@@ -284,6 +284,7 @@ void choose(uint32_t i, uint32_t engine) {
 }  // namespace
 
 extern "C" void grav_plaits_init(void) {
+  plaits::SixOpEngine::PrepareAlgorithms();
   for (uint32_t i = 0; i < GRAV_VOICES; ++i) {   // each voice its storage (no static constructors: set here)
     Voice& v = voices[i];
     const bool drum = i >= GRAV_BIG_VOICES;
@@ -390,12 +391,15 @@ static int render_fifo(uint32_t voice, const grav_plaits_params_t* in, float* ou
     }
     const uint32_t k = v.fifo_read;
     const uint32_t n = std::min(size - i, uint32_t(plaits::kBlockSize) - k);
-    for (uint32_t j = 0; j < n; ++j) {
+    if (!aux && !mix) {
+      for (uint32_t j = 0; j < n; ++j)
+        out[i + j] = v.fifo_out[k + j] * e.gain * level;
+    } else for (uint32_t j = 0; j < n; ++j) {
       float x = v.fifo_out[k + j] * e.gain;
       const float y = v.fifo_aux[k + j] * e.gain;
       if (mix) x += (y - x) * mix;
       out[i + j] = x * level;
-      aux[i + j] = y * level;
+      if (aux) aux[i + j] = y * level;
     }
     i += n;
     v.fifo_read = k + n;
@@ -427,7 +431,7 @@ extern "C" int grav_plaits_render(uint32_t voice, const grav_plaits_params_t* in
     const uint32_t first = std::min(size, left + uint32_t(plaits::kBlockSize));
     const int own = render_fifo(voice, &v.attack, out, aux, first);
     if (size == first) return own;
-    return render_fifo(voice, in, out + first, aux + first, size - first);
+    return render_fifo(voice, in, out + first, aux ? aux + first : nullptr, size - first);
   }
   return render_fifo(voice, in, out, aux, size);
 }

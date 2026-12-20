@@ -33,6 +33,10 @@
 // Terykons: the sound editor's independent controls in Render (engine.h GravExtra, GravFlag): each 255, AUTO,
 // keeps Plaits' own value, so a sound left alone renders as on Plaits.
 
+extern "C" {
+#include "plat.h"
+}
+
 namespace plaits {
 
 using namespace std;
@@ -49,6 +53,13 @@ void GrainEngine::Init(BufferAllocator* allocator) {
 
 void GrainEngine::Reset() {
 
+}
+
+// Both formants use the same hot oscillator loop. Keep one copy in SRAM.
+static PLAT_RAM_CODE __attribute__((noinline)) void RenderFormant(
+    GrainletOscillator* oscillator, float f0, float f1, float shape,
+    float bleed, float* out, size_t size) {
+  oscillator->Render(f0, f1, shape, bleed, out, size);
 }
 
 void GrainEngine::Render(
@@ -69,11 +80,12 @@ void GrainEngine::Render(
   const float carrier_shape = 0.33f + (parameters.morph - 0.33f) * \
       max(1.0f - f0 * 24.0f, 0.0f);
 
-  grainlet_[0].Render(f0, f1, carrier_shape, carrier_bleed_fixed, out, size);
-  grainlet_[1].Render(f0, f1 * SemitonesToRatio(-24.0f + 48.0f * GravExtra(parameters, 1, parameters.harmonics)), carrier_shape, carrier_bleed_fixed, aux, size);
+  PLAT_FAR(RenderFormant)(&grainlet_[0], f0, f1, carrier_shape, carrier_bleed_fixed, out, size);
+  PLAT_FAR(RenderFormant)(&grainlet_[1], f0, f1 * SemitonesToRatio(-24.0f + 48.0f * GravExtra(parameters, 1, parameters.harmonics)), carrier_shape, carrier_bleed_fixed, aux, size);
   dc_blocker_[0].set_f<FREQUENCY_DIRTY>(0.3f * f0);
+  const float balance = 2.0f * GravExtra(parameters, 2, 0.5f);
   for (size_t i = 0; i < size; ++i) {
-    out[i] = dc_blocker_[0].Process<FILTER_MODE_HIGH_PASS>(out[i] * (2.0f - 2.0f * GravExtra(parameters, 2, 0.5f)) + aux[i] * (2.0f * GravExtra(parameters, 2, 0.5f)));
+    out[i] = dc_blocker_[0].Process<FILTER_MODE_HIGH_PASS>(out[i] * (2.0f - balance) + aux[i] * balance);
   }
 
   const float cutoff = NoteToFrequency(root + 96.0f * GravExtra(parameters, 3, parameters.timbre));

@@ -1,0 +1,42 @@
+# Queued pattern stays visible once the chooser closes.
+wait 800
+tap PLAY
+wait 60
+press HOME
+wait 50
+key 2 down 100 0
+wait 40
+key 2 up
+release HOME
+wait 1530
+expect pattern_next 1
+shot queued.png
+wait 600
+expect pattern 1
+tap PLAY
+wait 160
+tap ENV
+wait 160
+turn K1 3
+wait 50
+expect dial_frames >0
+shot env-turn.png
+tap HOME
+wait 100
+tap GLO
+wait 50
+tap GLO
+wait 50
+tap GLO
+wait 50
+tap GLO
+wait 50
+tap GLO
+wait 50
+tap GLO
+wait 50
+tap GLO
+wait 50
+wait 1100
+expect page 7
+shot debug.png

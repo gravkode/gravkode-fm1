@@ -270,6 +270,10 @@ static void encoder_turn(uint32_t k, int32_t e)
     const uint8_t redraw_before = ui.redraw;
     ui.turns[k] += e;
     ui.turned_at[k] = plat_ms();
+    if (k >= EN_K1 && active_page != PAGE_DEBUG && !ui.turn_pending) {
+        ui.turn_at = ui.turned_at[k];
+        ui.turn_pending = 1;
+    }
     ui.redraw = 1;
     uint32_t page, slot;
     knob_address(index, &page, &slot);
@@ -356,6 +360,17 @@ static void encoder_turn(uint32_t k, int32_t e)
     else if (k == EN_ALGO)
         algo_turn(e);
 
+    /* Sound, filter and envelope controls have independent tiles. A
+     * changed routing, patch or operator can relabel the whole row. */
+    if (param && !ui.step_mode && !ui.btn && !ui.splash_until && !ui.tracks_until &&
+        !ui.patterns_until && !pb.open && !ui.show && !ui.logo && !ui.hint &&
+        (active_page == PAGE_FILTER || active_page == PAGE_FLT_MOD ||
+         (active_page == PAGE_OSC && !grav_controls_fm(*track_engine(track_sel))) ||
+         (active_page == PAGE_ENV && !SYNTH_IS_DRUM(track_sel)))) {
+        ui.redraw = redraw_before;
+        ui.redraw_band = 1;
+        ui.urgent |= (uint8_t)(1u << index);
+    }
     /* A manual mixer/FX turn changes the bottom controls. The scene or
      * meter strip refreshes independently. Never discard a pending redraw. */
     if ((knob || (k == EN_K4 && !ui.home_down && !ui.edit_down)) && (IS_MIXER_PAGE(active_page) || IS_FX_PAGE(active_page)) &&

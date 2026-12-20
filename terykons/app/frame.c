@@ -15,6 +15,12 @@ void app_frame(void)
         ui.redraw = 1;
     }
     input();
+    if (now - ui.fps_at >= 1000u) {
+        const uint32_t dt = now - ui.fps_at;
+        ui.fps = (ui.frames * 1000u + dt / 2u) / dt;
+        ui.frames = 0;
+        ui.fps_at = now;
+    }
     patterns();
     step_sounds_update();                    /* the steps' sounds ready, the one held heard */
     sound_hear();
@@ -72,6 +78,7 @@ void app_frame(void)
         if (now - sh.frame_at >= frame_ms()) {
             sh.frame_at = now;
             draw_show_frame(now);
+            ui.frames++;
         }
         return;
     }
@@ -82,8 +89,11 @@ void app_frame(void)
         ui.redraw_grid = 0;
         ui.redraw_band = 0;
         ui.grid_at = ui.drawn_at = now;
+        ui.urgent = 0;
         draw();
         ui.live_at = now;
+    } else if (ui.urgent && animate_dials(now)) {
+        /* A fresh value takes priority over its caption and background. */
     } else if (ui.redraw_band) {
         ui.redraw_band = 0;
         ui.band_frames++;
@@ -101,6 +111,12 @@ void app_frame(void)
         ui.live_at = now;                    /* (the icon alive: its area alone) */
         ui.live_frames++;
         draw_live();
+    } else return;
+    ui.frames++;
+    if (ui.turn_pending && !ui.urgent) {
+        ui.turn_ms = plat_ms() - ui.turn_at;
+        if (ui.turn_ms > ui.turn_max) ui.turn_max = ui.turn_ms;
+        ui.turn_pending = 0;
     }
 }
 
@@ -108,7 +124,7 @@ void app_frame(void)
  * Read-only companion to DEBUG, so automated hardware checks need no framebuffer allocation. */
 int app_sysex(const uint8_t *p, uint32_t n)
 {
-    if (n != 3 || p[0] != 0x7d || p[1] != 0x47 || p[2] != 0x44)
+    if (n != 3 || p[0] != 0x7d || p[1] != 0x47 || (p[2] != 0x44 && p[2] != 0x55))
         return 0;
     grav_debug_t d;
     plat_audio_debug_t a;
@@ -130,11 +146,15 @@ int app_sysex(const uint8_t *p, uint32_t n)
         d.jobs, d.steals, d.shed, synth_queue_overflows, bad, stack
     };
     uint8_t frame[6 + sizeof(values) / sizeof(values[0]) * 5];
+    /* GU is separate so GD clients keep their original wire format. */
+    const uint32_t screen[] = {ui.fps, ui.turn_ms, ui.turn_max, ui.dial_frames, ui.grid_frames};
+    const uint32_t *src = p[2] == 0x55 ? screen : values;
+    const uint32_t words = (p[2] == 0x55 ? sizeof screen : sizeof values) / sizeof *src;
     uint32_t k = 0;
-    frame[k++] = 0xf0; frame[k++] = 0x7d; frame[k++] = 0x47; frame[k++] = 0x44; frame[k++] = 1;
-    for (uint32_t i = 0; i < sizeof(values) / sizeof(values[0]); ++i)
+    frame[k++] = 0xf0; frame[k++] = 0x7d; frame[k++] = 0x47; frame[k++] = p[2]; frame[k++] = 1;
+    for (uint32_t i = 0; i < words; ++i)
         for (uint32_t shift = 0; shift < 35; shift += 7)
-            frame[k++] = (uint8_t)((values[i] >> shift) & 0x7f);
+            frame[k++] = (uint8_t)((src[i] >> shift) & 0x7f);
     frame[k++] = 0xf7;
     plat_sysex_send(frame, k);
     return 1;

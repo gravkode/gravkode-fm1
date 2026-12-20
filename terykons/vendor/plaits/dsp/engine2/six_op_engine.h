@@ -90,6 +90,7 @@ class FMVoice {
 
 class SixOpEngine : public Engine {
  public:
+  static void PrepareAlgorithms();
   SixOpEngine() { }
   ~SixOpEngine() { }
   
@@ -106,8 +107,10 @@ class SixOpEngine : public Engine {
   
  private:
   stmlib::HysteresisQuantizer2 patch_index_quantizer_;
-  fm::Algorithms<6> algorithms_;
+  static fm::Algorithms<6>* algorithms_;
   fm::Patch* patches_;
+  const uint8_t* bank_;
+  uint32_t loaded_;
   fm::Patch custom_patch_;
   bool custom_valid_;
   FMVoice voice_[kNumSixOpVoices];

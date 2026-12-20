@@ -31,23 +31,14 @@ void app_ui_init(void)
     if (preset_import_failed) app_say("PRESET IMPORT FAILED", "REBOOT TO RETRY");
 }
 
-/* what the header, the bottom band and the lists show, changed (a knob's light going out, DEBUG's numbers, the tempo,
+/* what the header, the bottom band and the lists show, changed (DEBUG's numbers, the tempo,
  * PLAY or STOP) or gone (the presets' browser 3 s after its last turn, the tracks' list): all of it redrawn; the
  * load, MIDI in, the volume, a message over: the bottom band alone */
 static void frame_changes(uint32_t now, uint32_t pct)
 {
-    static uint32_t last_pct, lit_until, last_midi;
+    static uint32_t last_pct, last_midi;
     static uint8_t seen;
-    for (uint32_t i = 0; i < NE; i++)        /* an encoder's light goes out: once, 300 ms after its turn (0.63:
-                                              * armed again, already due, on every frame until 400 ms after it:
-                                              * the whole screen drawn again each frame for a tenth of a second) */
-        if (ui.turned_at[i] && (int32_t)(now - ui.turned_at[i]) < 300 && now > lit_until)   /* (0.70: signed, as
-                                              * show_due: turned after the frame's now) */
-            lit_until = ui.turned_at[i] + 300u;
-    if (lit_until && now >= lit_until) {
-        lit_until = 0;
-        ui.redraw = 1;
-    }
+    /* Dial tiles handle their own highlight expiry in animate_dials. */
     if (now - ui.cpu_at >= 500u) {           /* the load, twice a second */
         ui.cpu_at = now;
         plat_audio_debug_t audio;

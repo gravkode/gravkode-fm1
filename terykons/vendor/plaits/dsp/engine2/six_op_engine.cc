@@ -30,6 +30,7 @@
 
 #include <algorithm>
 #include <cstring>
+#include <new>
 
 #include "plaits/resources.h"
 
@@ -73,12 +74,25 @@ void FMVoice::LoadPatch(const fm::Patch* patch) {
 
 const int kNumPatchesPerBank = 32;
 
+// Routing programs never change after compilation. Build one table
+// before the audio thread starts. The FM-1 has no static constructors.
+fm::Algorithms<6>* SixOpEngine::algorithms_ = nullptr;
+
+void SixOpEngine::PrepareAlgorithms() {
+  using Table = fm::Algorithms<6>;
+  alignas(Table) static unsigned char storage[sizeof(Table)];
+  if (!algorithms_) {
+    algorithms_ = new (storage) Table();
+    algorithms_->Init();
+  }
+}
+
 void SixOpEngine::Init(BufferAllocator* allocator) {
   patch_index_quantizer_.Init(32, 0.005f, false);
 
-  algorithms_.Init();
+  PrepareAlgorithms();
   for (int i = 0; i < kNumSixOpVoices; ++i) {
-    voice_[i].Init(&algorithms_, kCorrectedSampleRate);
+    voice_[i].Init(algorithms_, kCorrectedSampleRate);
   }
   temp_buffer_ = allocator->Allocate<float>(kMaxBlockSize * 4);
   acc_buffer_ = allocator->Allocate<float>(kMaxBlockSize * kNumSixOpVoices);
@@ -93,7 +107,7 @@ void SixOpEngine::Reset() {
   // Terykons: after the outer ENV reaches zero, discard the held DX gates and staggered tail.
   // Keep the allocated patch bank; restarting a silent voice must not unpack all 32 patches again.
   for (int i = 0; i < kNumSixOpVoices; ++i) {
-    voice_[i].Init(&algorithms_, kCorrectedSampleRate);
+    voice_[i].Init(algorithms_, kCorrectedSampleRate);
   }
   fill(temp_buffer_, temp_buffer_ + kMaxBlockSize * 4, 0.0f);
   fill(acc_buffer_, acc_buffer_ + kMaxBlockSize * kNumSixOpVoices, 0.0f);
@@ -102,9 +116,10 @@ void SixOpEngine::Reset() {
 }
 
 void SixOpEngine::LoadUserData(const uint8_t* user_data) {
-  for (int i = 0; i < kNumPatchesPerBank; ++i) {
-    patches_[i].Unpack(user_data + i * fm::Patch::SYX_SIZE);
-  }
+  // Terykons banks are immutable ROM. Decode only the requested patches
+  // and keep their addresses stable for the other internal voice's tail.
+  bank_ = user_data;
+  loaded_ = 0;
   for (int i = 0; i < kNumSixOpVoices; ++i) {
     voice_[i].UnloadPatch();
   }
@@ -125,6 +140,10 @@ void SixOpEngine::Render(
     custom_valid_ = true;
     for (int i = 0; i < kNumSixOpVoices; ++i)
       if (voice_[i].patch() == &custom_patch_) voice_[i].RefreshPatch();
+  }
+  if (!parameters.fm_patch && !(loaded_ & (1u << patch_index))) {
+    patches_[patch_index].Unpack(bank_ + patch_index * fm::Patch::SYX_SIZE);
+    loaded_ |= 1u << patch_index;
   }
   const fm::Patch* selected_patch = parameters.fm_patch ? &custom_patch_ : &patches_[patch_index];
   

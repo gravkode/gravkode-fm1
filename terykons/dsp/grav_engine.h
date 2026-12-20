@@ -48,6 +48,7 @@ typedef struct {
     float send;                          /* (0.26) its share through the effect, 0..1; the rest goes past it, dry. 1
                                           * (every track): the whole mix through it, as before */
     float gain;                          /* (0.27) the mixer's fader on it, 0..1 (1: as before, sample for sample) */
+    uint8_t sound_revision;              /* manual sound replacement, independent of step locks */
     uint8_t manual_gain;                 /* glide manual edits only, never sequencer locks */
     float pan;                           /* (0.43) its place in the stereo, -1 left .. 0 centre .. 1 right: its dry
                                           * sound's (the effect's send stays mono). Every track at 0: as before,

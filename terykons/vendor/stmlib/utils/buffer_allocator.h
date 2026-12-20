@@ -30,6 +30,7 @@
 #define STMLIB_UTILS_BUFFER_ALLOCATOR_H_
 
 #include "stmlib/stmlib.h"
+#include <cstring>
 
 namespace stmlib {
 
@@ -43,10 +44,15 @@ class BufferAllocator {
   }
   
   inline void Init(void* buffer, size_t size) {
+    clear_ = false;
     buffer_ = static_cast<uint8_t*>(buffer);
     size_ = size;
     Free();
   }
+
+  // Terykons switches engines on the audio thread. Zero only the slices
+  // an engine requests, before its Init reads or writes any of them.
+  inline void ClearOnAllocate() { clear_ = true; }
 
   template<typename T>
   inline T* Allocate() {
@@ -58,6 +64,7 @@ class BufferAllocator {
     size_t size_bytes = sizeof(T) * size;
     if (size_bytes <= free_) {
       T* start = static_cast<T*>(static_cast<void*>(next_));
+      if (clear_) std::memset(next_, 0, size_bytes);
       next_ += size_bytes;
       free_ -= size_bytes;
       return start;
@@ -74,6 +81,7 @@ class BufferAllocator {
   inline size_t free() const { return free_; }
 
  private:
+  bool clear_;
   uint8_t* next_;
   uint8_t* buffer_;
   size_t free_;

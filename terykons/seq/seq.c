@@ -595,6 +595,8 @@ static void fire(seq_t *s, int32_t at_q8, seq_event_t *ev, uint32_t *ne, uint32_
         s->pat_steps = 0;
         s->turns++;
         if (s->next_ready && s->next != SEQ_NO_PATTERN && s->edits == s->saved) {
+            const uint32_t sample = (uint32_t)(at_q8 < 0 ? 0 : at_q8) >> 8;
+            s->change_at = (uint16_t)(sample / SEQ_GRID * SEQ_GRID);
             seq_load(s, s->next_src);
             s->pattern = s->next;
             s->next = SEQ_NO_PATTERN;
@@ -1022,6 +1024,7 @@ static void sort(seq_event_t *ev, uint32_t ne)
 uint32_t seq_block(seq_t *s, uint32_t n, seq_event_t *ev, uint32_t max)
 {
     const int32_t span = (int32_t)(n << 8);
+    s->change_at = UINT16_MAX;
     uint32_t ne = 0;
     const uint8_t want = s->want;
     if (s->all_off) {                    /* (MIDI start: what was sounding ends) */

@@ -1272,7 +1272,7 @@ voice free. GLO shows each track's voices and those free above the knobs. A trac
 still go out on MIDI); HOME's bottom band says NO VOICE in red while it is selected. Each drum track has a voice of
 its own besides (VOICES shows DRUM): a new hit strikes it afresh.
 
-- **POLY:** each note takes one of the track's voices: a free one first, else the one let go longest ago, else the
+- **POLY:** each note takes one of the track's voices: a free one first, then the quietest released envelope weighted by velocity, then the
   oldest held. The same note played again takes its own voice back.
 - **MONO:** one voice, the last note wins; let go of it and the voice goes back to the note still held, without a
   new attack (legato); let go of the last one and it releases.
@@ -1467,6 +1467,10 @@ the second core, a 24-sample chunk behind the voices, while the first renders th
 has room. Nothing is added to the latency, and the sound is the same on one core or two. GLO seven times opens DEBUG
 (after GLO, MIDI, USB, BT, SCREEN and DEMOS), where K1 selects one/two-core processing and K2 resets peaks and counters. These two
 choices are temporary.
+
+**0.71** shows the queued pattern under the current number. Its effects and sidechain change on the first step.
+On DEBUG, FPS counts screen updates in the last second, including partial redraws. KNOB and MAX MS show the
+latest and longest times from a K1–K4 input read to drawing its update, in milliseconds. K2 resets the maximum.
 
 **396 MHz.** DEBUG's K3 picks the CPU's clock for the next start: 360 MHz (the FM-1's own, as it comes) or 396 MHz, a
 tenth more time for the sound. SAVE keeps it, as GLO's settings; switch the FM-1 off and on and DEBUG shows MHZ 396

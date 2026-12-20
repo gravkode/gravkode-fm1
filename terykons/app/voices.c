@@ -34,6 +34,7 @@ static uint8_t seq_midi_ch[SYNTH_TRACKS] = {0, 1, 2, 3, 4, 5, 6, 7};   /* the ch
 static uint32_t seq_midi_owed;
 
 /* the effect (0.32: HALL, TAPE, ECHO): its knobs (FX_*) and QUALITY; the audio interrupt reads them */
+static volatile uint8_t sound_revision[SYNTH_TRACKS];
 static volatile int32_t fx_params[FX_N];
 static volatile int32_t master_color[3]; /* drive, warmth, parallel mix */
 static volatile int32_t fx_quality;      /* GRAV_FX_* */

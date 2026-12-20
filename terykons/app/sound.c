@@ -83,6 +83,7 @@ static void track_sound_set(uint32_t t, uint32_t engine, const grav_controls_t *
     const uint32_t f = plat_lock();
     *track_engine(t) = (uint8_t)engine;
     set.controls[t] = *controls;
+    sound_revision[t]++;
     for (uint32_t i = 0; i < 3; i++) osc_params[t][i] = osc[i];
     if (shape && SYNTH_IS_DRUM(t)) {
         const uint32_t d = t - SYNTH_S_TRACKS;

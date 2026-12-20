@@ -70,7 +70,7 @@ static void voice_start(synth_t *s, synth_voice_t *v, int32_t note, uint32_t vel
 }
 
 /* POLY: the track's voice for a new note: the one already on it, else a free one (quiet), else the one let go
- * longest ago, else the oldest held */
+ * with the quietest tail, else the oldest held */
 static synth_voice_t *voice_for(synth_t *s, const synth_track_t *k, int32_t note)
 {
     synth_voice_t *free_v = 0, *released = 0, *oldest = 0;
@@ -82,7 +82,11 @@ static synth_voice_t *voice_for(synth_t *s, const synth_track_t *k, int32_t note
             if (!free_v || v->age < free_v->age)
                 free_v = v;
         } else if (!v->gate) {
-            if (!released || v->age < released->age)
+            /* Compare envelope amplitudes before starting the replacement.
+             * Age breaks ties, including two silent releases. */
+            const float level = v->env.level * v->velocity;
+            if (!released || level < released->env.level * released->velocity ||
+                (level == released->env.level * released->velocity && v->age < released->age))
                 released = v;
         }
         if (!oldest || v->age < oldest->age)

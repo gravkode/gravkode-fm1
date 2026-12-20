@@ -26,7 +26,7 @@ typedef struct {
 /* A track: its voices (first..first + count - 1; none: it is silent), and the notes held on it. One voice: MONO
  * (the last note wins; letting go of it goes back to the note held before, without a new attack, and only the last
  * one lets the envelope release). More: POLY (each note a voice of the track's, a free one first, else the one let
- * go longest ago, else the oldest held). */
+ * go with the quietest envelope, else the oldest held). */
 typedef struct {
     uint8_t first, count;
     uint8_t held[SYNTH_HELD_MAX];        /* the notes held, oldest first */

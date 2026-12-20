@@ -203,10 +203,18 @@ static void sc_terricon(float cx, int32_t base, float hw, float h, uint16_t col5
 {
     const sc_rgb col = muted ? sc_c(110, 110, 118) : sc_from(col565);
     const sc_rgb fogc = sc_mix(sc_c(188, 204, 216), sc_c(24, 36, 82), n);
-    const int32_t N = hw * 0.55f > 8.0f ? (int32_t)(hw * 0.55f + 0.5f) : 8;
+    const int32_t N = clamp((int32_t)(hw * 0.55f + 0.5f), 8, 53);
     const float rimw = sel ? 2.2f : 1.2f, fs = (float)seed;
     if (muted)
         glow = 0.0f;
+    /* Rock colour depends on stripe and seed alone. Reuse it across
+     * scanlines. The widest HOME cone spans 50 stripes plus wobble. */
+    sc_rgb palette[56];
+    for (int32_t k = -1; k <= N + 1; ++k) {
+        const uint32_t hsh = ic_hash((uint32_t)(k + 64) * 977u + seed * 7919u);
+        const uint8_t *a = SC_ROCK[hsh % 7u], *b = SC_ROCK[(hsh >> 8) % 7u];
+        palette[k + 1] = sc_mix(sc_c(a[0], a[1], a[2]), sc_c(b[0], b[1], b[2]), 0.4f * (float)((hsh >> 16) & 255u) / 255.0f);
+    }
     for (int32_t y = (int32_t)fm_floorf((float)base - h); y <= base; y++) {
         if (!sc_row(y))
             continue;
@@ -215,10 +223,11 @@ static void sc_terricon(float cx, int32_t base, float hw, float h, uint16_t col5
         if (ww < 0.6f)
             continue;
         const float fade = fm_clampf((0.82f - t) / 0.25f, 0.0f, 1.0f), dark = fm_maxf(0.0f, (t - 0.7f) / 0.3f) * 0.85f;
-        int32_t last = -1000000, last_k = -1000000;
-        sc_rgb rock = sc_c(0, 0, 0);
+        int32_t last_k = -1000000;
         float wob = 0.0f;                    /* (the gullies' wobble: one sine a stripe a row) */
-        for (int32_t x = (int32_t)fm_floorf(cx - ww); x <= (int32_t)(cx + ww) + 1; x++) {
+        const int32_t x0 = clamp((int32_t)fm_floorf(cx - ww), 0, (int32_t)cv_w);
+        const int32_t x1 = clamp((int32_t)(cx + ww) + 2, 0, (int32_t)cv_w);
+        for (int32_t x = x0; x < x1; x++) {
             const float u = ((float)x + 0.5f - cx) / ww;
             if (u < -1.0f || u > 1.0f)
                 continue;
@@ -229,12 +238,7 @@ static void sc_terricon(float cx, int32_t base, float hw, float h, uint16_t col5
             }
             const float s = (u + wob + 1.0f) * (float)N * 0.5f, kf = fm_floorf(s), f = s - kf;
             const int32_t kk = (int32_t)kf;
-            if (kk != last) {                /* (a stripe's rock: two of the seven, mixed) */
-                const uint32_t hsh = ic_hash((uint32_t)(kk + 64) * 977u + seed * 7919u);
-                const uint8_t *a = SC_ROCK[hsh % 7u], *b = SC_ROCK[(hsh >> 8) % 7u];
-                rock = sc_mix(sc_c(a[0], a[1], a[2]), sc_c(b[0], b[1], b[2]), 0.4f * (float)((hsh >> 16) & 255u) / 255.0f);
-                last = kk;
-            }
+            const sc_rgb rock = palette[clamp(kk + 1, 0, N + 2)];
             float shade = 0.78f - 0.38f * u;
             if (f < 0.3f)
                 shade *= 1.0f - 0.42f * fade;
@@ -315,10 +319,13 @@ static void scene_home(int32_t dy, uint32_t now)
     const float n = set.sky == SKY_DAY ? 0.0f : 1.0f;
     if (dy == 0)                             /* (once a frame: its first canvas) */
         sc_turn_follow(now);
-    draw_sky(SC_GROUND + 1 + dy, dy, now);   /* (down to the horizon's row) */
-    if (n > 0.0f)
-        sc_ribbon(1.0f, now, (ui.level[0] + ui.level[1] + ui.level[2] + ui.level[3]) * 0.25f);
-    sc_works(n, now);
+    /* The lower canvas starts at row 144, below all skyline artwork. */
+    if (dy == 0) {
+        draw_sky(SC_GROUND + 1, 0, now);
+        if (n > 0.0f)
+            sc_ribbon(1.0f, now, (ui.level[0] + ui.level[1] + ui.level[2] + ui.level[3]) * 0.25f);
+        sc_works(n, now);
+    }
     {                                        /* the horizon, flaring at each kick; the plain */
         const float kick = sky_flare(LOOK_KICK, now, 120.0f);
         const uint16_t hz = n > 0.0f ? RGB(255, 46, 147) : RGB(255, 200, 150);

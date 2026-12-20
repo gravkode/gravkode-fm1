@@ -580,6 +580,8 @@ static void draw_knobs(void)
 static uint32_t frame_ms(void)
 {
     const uint32_t load = plat_cpu_pct();
+    /* Reserve time for input while a knob is moving. */
+    if (load >= 65u && plat_ms() - ui.idle_at < 160u) return 78u;
     return load <= 55u ? 30u : load >= 95u ? 78u : 30u + (load - 55u) * 6u / 5u;
 }
 
@@ -600,8 +602,10 @@ static int animate_dials(uint32_t now)
     if ((active_page == PAGE_MOD || IS_ENV_PAGE(active_page)) && SYNTH_IS_DRUM(track_sel))
         return 0;                            /* (0.58: a drum track's, no knobs: their tiles would wipe its line) */
     const uint32_t dt = now - ui.dial_at;
-    if (dt < 30u) return 0;
+    if (dt < 30u && !ui.urgent) return 0;
     const uint32_t count = dial_count(), width = count == 4 ? 60 : 80;
+    ui.urgent &= (uint8_t)((1u << count) - 1u);
+    ui.dial_dirty |= ui.urgent;
     uint32_t hot = 0;
     for (uint32_t i = 0; i < count; i++) {
         hot |= (knob_since(i) < 450u) << i;
@@ -621,7 +625,7 @@ static int animate_dials(uint32_t now)
         ui.dial_dirty = 0;
     if (!ui.dial_dirty) return 0;
     /* One tile per frame even when a preset changes all values at once. */
-    uint32_t dial = ui.dial_next;
+    uint32_t dial = ui.urgent ? (uint32_t)__builtin_ctz(ui.urgent) : ui.dial_next % count;
     for (uint32_t n = 0; n < count; n++, dial = (dial + 1u) % count)
         if (ui.dial_dirty & 1u << dial) break;
     ui.dial_next = (uint8_t)((dial + 1u) % count);
@@ -640,6 +644,7 @@ static int animate_dials(uint32_t now)
         draw_dials(0, 1u << dial, (int32_t)dial * width);
         cv_blit(dial * width, 36u + (uint32_t)top);
     }
+    ui.urgent &= (uint8_t)~(1u << dial);
     ui.dial_frames++;
     return 1;
 }

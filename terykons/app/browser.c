@@ -267,20 +267,22 @@ static void step_sounds_update(void)
 {
     static uint32_t edits = 0xFFFFFFFFu, gen = 0xFFFFFFFFu;
     static uint8_t pattern = 0xFFu;
-    static const seq_pattern_t *queued;
+    static uint8_t queued = SEQ_NO_PATTERN;
     uint8_t we[STEP_SOUND_SLOTS], wd[STEP_SOUND_SLOTS];
     int8_t wid[STEP_SOUND_SLOTS];
     uint32_t n = 0;
     const seq_pattern_t *next = seq.next != SEQ_NO_PATTERN && seq.next_ready ? seq.next_src : 0;
     if (next && !seq_locks_valid(next))      /* (one saved before its locks: none) */
         next = 0;
-    if (seq.edits == edits && seq.pattern == pattern && sound_gen == gen && next == queued)
+    /* The staging buffer address is shared by all queued patterns. */
+    const uint8_t slot = next ? seq.next : SEQ_NO_PATTERN;
+    if (seq.edits == edits && seq.pattern == pattern && sound_gen == gen && slot == queued)
         return;
     const int fresh = sound_gen != gen;
     edits = seq.edits;
     pattern = seq.pattern;
     gen = sound_gen;
-    queued = next;
+    queued = slot;
     uint32_t f = plat_lock();                /* (the pattern as the interrupt has it) */
     sounds_collect(&seq.pat, we, wid, wd, &n);   /* the one playing's, then the next one's */
     if (next)

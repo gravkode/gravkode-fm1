@@ -20,6 +20,8 @@ static struct {
     uint32_t turned_at[NE];              /* when each was last turned: it shows lit for a moment */
     uint32_t cpu, xruns, cpu_at;         /* the render's load (% of its time) and late renders, as last shown */
     uint32_t peak_pct, shed;
+    uint32_t fps_at, frames, fps, turn_at, turn_ms, turn_max;
+    uint8_t turn_pending, urgent, queued;
     uint8_t redraw;
     uint8_t redraw_band;                 /* the bottom band alone: the load, the volume, MIDI in, a message
                                           * over (until 0.54 the whole screen) */

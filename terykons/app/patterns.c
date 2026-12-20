@@ -551,15 +551,24 @@ static void patterns(void)
             uint32_t f = plat_lock();
             seq_load(&seq, bank_pattern(&bank, seq.next));
             seq.pattern = seq.next;
+            pattern_fx_in();
             seq.next = SEQ_NO_PATTERN;
             seq.next_ready = 0;
             plat_unlock(f);
         } else if (seq.next != SEQ_NO_PATTERN && !seq.next_ready) {   /* playing: in at the pattern's end */
-            seq.next_src = bank_pattern(&bank, seq.next);
+            /* Keep flash reads out of the audio interrupt at the loop boundary.
+             * The interrupt only consumes this buffer while next_ready is set. */
+            static seq_pattern_t staged;
+            const seq_pattern_t *src = bank_pattern(&bank, seq.next);
+            if (src) memcpy(&staged, src, sizeof staged);
+            uint32_t f = plat_lock();
+            seq.next_src = src ? &staged : 0;
             seq.next_ready = 1;
+            plat_unlock(f);
         }
     }
     if (seq.pattern + 1u != ui.shown_pattern) {   /* switched: said, shown */
+        if (!ui.shown_pattern) pattern_fx_in();
         if (ui.shown_pattern) {
             int_text(seq.pattern + 1, t);
             app_say("PATTERN", t);
@@ -567,12 +576,17 @@ static void patterns(void)
         ui.shown_pattern = (uint8_t)(seq.pattern + 1u);
         ui.step_held = -1;
         ui.redraw = 1;
-        pattern_fx_in();
     }
     pattern_fx_keep();
-    if (seq.next != SEQ_NO_PATTERN && now - ui.blink_at >= 250u) {   /* the next one blinks */
-        ui.blink_at = now;
+    const uint8_t queued = seq.next == SEQ_NO_PATTERN ? 0 : seq.next + 1u;
+    if (ui.queued != queued) {
+        ui.queued = queued;
         ui.redraw = 1;
+    }
+    if (queued && now - ui.blink_at >= 250u) {
+        ui.blink_at = now;
+        if (ui.patterns_until || ui.home_shown) ui.redraw = 1;
+        else if (active_page == PAGE_HOME && ui.step_mode) ui.redraw_band = 1;
     }
     if (ui.patterns_until && now >= ui.patterns_until) {
         ui.patterns_until = 0;

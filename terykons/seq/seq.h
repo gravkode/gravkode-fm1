@@ -204,7 +204,7 @@ enum { SEQ_WANT_NONE, SEQ_WANT_PLAY, SEQ_WANT_STOP };
 
 /* The patterns (0.18): pat is the one playing and edited; another is queued (next), and once the one playing is saved
  * (edits == saved: the UI counts its edits under plat_lock, and the saves that caught up with them) and the main
- * loop has found the next one's steps (next_src, in the flash; 0: an empty pattern) and set next_ready, the audio
+ * loop has found the next one's steps (next_src, staged in RAM; 0: an empty pattern) and set next_ready, the audio
  * interrupt copies it in at the pattern's end: when its longest track (of those with a step on) comes round. */
 typedef struct {
     seq_pattern_t pat;
@@ -214,6 +214,7 @@ typedef struct {
     volatile uint8_t next;               /* the one queued, SEQ_NO_PATTERN: none */
     const seq_pattern_t *volatile next_src;
     volatile uint8_t next_ready;
+    uint16_t change_at;                   /* queued change on the event grid, UINT16_MAX otherwise */
     volatile uint32_t edits, saved;
     uint32_t pat_steps;                  /* steps since the pattern began */
     volatile uint32_t turns;             /* (0.41) the patterns' ends so far (each a loop, or the next one in): the

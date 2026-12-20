@@ -20,7 +20,12 @@ static void run(seq_t *s, uint32_t blocks)
 {
     seq_event_t ev[SEQ_EVENTS];
     for (uint32_t b = 0; b < blocks; b++) {
+        const uint8_t before = s->pattern;
         uint32_t n = seq_block(s, BLOCK, ev, SEQ_EVENTS);
+        if (s->pattern != before)
+            CHECK(s->change_at < BLOCK && s->change_at % SEQ_GRID == 0, "change at %u", s->change_at);
+        else
+            CHECK(s->change_at == UINT16_MAX, "unexpected change at %u", s->change_at);
         for (uint32_t i = 0; i < n && nlog < 4096; i++) {
             CHECK(ev[i].at < BLOCK && ev[i].at % SEQ_GRID == 0, "event at %u", ev[i].at);
             CHECK(i == 0 || ev[i - 1].at <= ev[i].at, "events out of order");

@@ -341,6 +341,7 @@ static void debug_turn(uint32_t index, int32_t e)
         grav_debug_reset = 1;
         plat_audio_debug_reset();
         ui.debug_xruns_base = plat_xruns();
+        ui.turn_max = ui.turn_ms = 0;
         app_say("DEBUG", "RESET");
     } else if (index == 2u) {                /* the CPU's clock from the next start (SAVE keeps it, as GLO's) */
         const uint8_t v = e > 0;

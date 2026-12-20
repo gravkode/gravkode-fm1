@@ -31,7 +31,7 @@ Engine construction clears the slot and its scratch RAM, including the six-op FM
 
 ## Controls
 
-- **GLO twice** opens DEBUG (since 0.15; REC opened it before, and now records); GLO again returns to GLO. HOME,
+- **GLO seven times** opens DEBUG from HOME after boot; GLO again returns to GLO. HOME,
   ENV, LFO and FX keep their usual actions.
 - **K1 left** selects one-core processing; **K1 right** selects two-core processing.
   CPU1 remains booted and idle in one-core mode, so it can be used again without restarting.
@@ -42,11 +42,12 @@ Engine construction clears the slot and its scratch RAM, including the six-op FM
 
 ## Display
 
-All times are **microseconds**. An audio block is 256 frames at 44.1 kHz, with a deadline of about 5805 us.
+Audio times are **microseconds**. Read the UI counters separately with `python3 tools/grav_debug.py --ui`. An audio block is 256 frames at 44.1 kHz, with a deadline of about 5805 us.
 
 | Field | Meaning |
 | --- | --- |
-| CORES / CPU1 | Requested processing mode and worker availability; IDLE means one-core mode with the worker still booted |
+| FPS / CPU1 | Screen updates per second, including tiles. CPU1 IDLE means one-core mode with the worker still booted |
+| KNOB / MAX MS | Last and worst time in ms from reading a knob outside DEBUG to drawing the update. Excludes physical input scanning and panel response. K2 resets both |
 | AVG | Existing smoothed **whole audio render deadline usage**, not summed CPU utilization |
 | PEAK | Maximum whole-render deadline usage since boot/reset; includes engine changes, USB and nested timer work |
 | SYN0 / SYN1 | Most recent voice rendering duration on CPU0 / CPU1; the two spans overlap |
@@ -105,7 +106,7 @@ Device output: `terykons/build/terykons-0.14.1.fwsc`. The original hardware comp
 
 ## Check on the FM-1
 
-1. Open DEBUG with GLO twice. Confirm CORES 2 and CPU1 ON. Hold four notes with the effect off: VOICES should
+1. Open DEBUG with GLO seven times after boot. Confirm CPU1 ON. Hold four notes with the effect off: VOICES should
    reach 4, MASK0 / MASK1 normally show 5 / 10, SYN1 becomes nonzero and JOBS increases. Turn REVERB up:
    FX1 shows Beads on CPU1, JOBS climbs about 12 a block, and the voices settle where there is room.
 2. Select the engine, envelope/release and reverb settings that produced the clicks.
