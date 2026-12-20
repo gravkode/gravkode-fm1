@@ -15,7 +15,9 @@ reverb, all on the FM-1's own panel and screen.
 
 ---
 
-Current version **0.70.0**. Fuller bass and kicks, smoother FM highs and less low-end buildup in Hall. Turn K4 on HOME for SPEED or on MASTER for HALL. [0.70.0](terykons/docs/RELEASE_0.70.0.md)
+Current version **0.72.0**. Drive, drift and a sub-oscillator on every synth track, unison of up to four voices and three new filter models: LADDER, ACID and DIRTY. Find them on EDIT after FLT MOD and on FILTER's TYPE. [0.72.0](terykons/docs/RELEASE_0.72.0.md)
+
+0.70.0. Fuller bass and kicks, smoother FM highs and less low-end buildup in Hall. Turn K4 on HOME for SPEED or on MASTER for HALL. [0.70.0](terykons/docs/RELEASE_0.70.0.md)
 
 0.69.0. Per-track sidechain compression, six-page QUICK editing for 6-OP FM and four controls per page where available. Hold HOME and turn K4 to switch patterns. [0.69.0](terykons/docs/RELEASE_0.69.0.md)
 
@@ -96,12 +98,16 @@ hold HOME and turn SELECT to jump.
   the knobs' moves recorded live (REC held); a step's own sound, any preset of any engine (a step held, PRESET).
 - **An arpeggiator** on each synth track (ARP): six modes, a note value in time, 1–4 octaves, GATE and HOLD; the keys,
   MIDI in and the sequencer's chords through it, its notes out over MIDI; saved with the sound.
-- **Polyphony:** up to four voices (POLY), or one with legato (MONO).
+- **Polyphony:** up to four voices (POLY), or one with legato (MONO); UNISON plays each note on 2 to 4 of a track's
+  voices, detuned and spread across the stereo.
+- **Character** on each synth track: a drive (WARM, TUBE, TAPE, DIRTY) that keeps the level, an analogue drift, and a
+  sub-oscillator one or two octaves down.
 - **Velocity** from the FM-1's keys (or a fixed one), pressure sent as polyphonic aftertouch.
 - **An envelope** (attack, decay, release) and **an LFO** to TIMBRE, MORPH, pitch or the filter on each synth track,
   saved with its sound, lockable on the steps.
-- **Filters:** each synth track's own, a state-variable filter (LP, BP, HP; its cutoff moved by the envelope, the LFO,
-  the note, locked on a step), and a DJ-style filter on every track in the mixer (low-pass to high-pass on one knob).
+- **Filters:** each synth track's own, a state-variable filter (LP, BP, HP) or one of three low-pass models (LADDER,
+  ACID, DIRTY), its cutoff moved by the envelope, the LFO, the note, locked on a step; and a DJ-style filter on every
+  track in the mixer (low-pass to high-pass on one knob).
 - **Settings that stay** across a power cycle and a firmware update, and **a backup** of everything over USB: the
   patterns, the user sounds and the settings as files (the site's companion page: all in one zip, or one at a time).
 - **MIDI** in over USB and TRS, out over USB, each track on a channel of its choosing (GLO's MIDI page), and both ways

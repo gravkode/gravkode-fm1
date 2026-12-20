@@ -402,8 +402,8 @@ which the steeper ones take away):
 - **A step's lock** holds any of the six (LOCK TYPE ACID).
 - **On the FM-1** four voices through LADDER or ACID cost about 2 % more of the CPU than through the LP, through DIRTY
   1 %.
-- **Kept as an LP and its model:** a sound saved with one plays on a Terykons 0.71 as the LP (one before 0.71 does not
-  load it, as with CHARACTER), and its settings keep the filter an LP there.
+- **Kept as an LP and its model:** a Terykons before 0.72 does not load a sound saved with one (as with CHARACTER), and
+  reads such a track in its settings as an LP; a step locked to a model plays HP there.
 
 ### CHARACTER, SUB (EDIT)
 
@@ -426,8 +426,8 @@ K4 on CHARACTER turns SUB's LEVEL, and K4 on SUB turns DRIVE.
 
 ![SUB: LEVEL 60, WAVE TRIANGLE, OCTAVE -1, DRIVE 40 on K4](img/screen-sub.png "SUB")
 
-- **At 0, they are not there.** DRIVE, DRIFT and SUB's LEVEL at 0 leave the sound as it was before 0.71, sample for
-  sample, and cost nothing.
+- **At 0, they are not there.** DRIVE, DRIFT and SUB's LEVEL at 0 leave the sound as it was, sample for sample, and
+  cost nothing.
 - **DRIVE keeps the level.** A sound driven harder grows denser and rounder, neither louder nor quieter: its peaks come
   down as its body fills out. Each track's sound is measured as it plays and DRIVE's is brought to its loudness, loud
   sounds and quiet ones alike, so turning DRIVE changes the colour, not the volume, and you can compare it with the
@@ -438,8 +438,8 @@ K4 on CHARACTER turns SUB's LEVEL, and K4 on SUB turns DRIVE.
 - **No locks** on these pages: a step held and a knob turned says LOCK NOT ON THIS PAGE. A step's own sound (section 5)
   plays with its own CHARACTER and SUB.
 - **Part of the track's sound:** SAVE keeps each track's, a user preset holds it, a factory preset brings none. A sound
-  saved by a Terykons before 0.71 loads with none, and settings from before 0.71 have none on each track. A sound
-  saved with them is one a Terykons before 0.71 does not load; one saved with all of them at 0 it still does.
+  saved by a Terykons before 0.72 loads with none, and settings from before 0.72 have none on each track. A sound
+  saved with them is one a Terykons before 0.72 does not load; one saved with all of them at 0 it still does.
 - **A drum track has none.**
 
 ### UNISON (EDIT)
@@ -471,8 +471,8 @@ thick, wide sound of a classic unison. EDIT reaches the page after SUB and befor
   widens the track as a whole, and DRIFT has each voice of a stack wander its own way.
 - **No locks** on this page; a step's own sound (section 5) plays with its own UNISON.
 - **Part of the track's sound:** SAVE keeps each track's, a user preset holds it. A sound or settings from before 0.72
-  have UNISON OFF, and a Terykons 0.71 plays a sound saved with UNISON without it. UNISON OFF leaves the sound as it
-  was, sample for sample.
+  have UNISON OFF, and a Terykons before 0.72 does not load a sound saved with UNISON. UNISON OFF leaves the sound as
+  it was, sample for sample.
 - **A drum track has none.**
 
 ### DRUM, SHAPE, CLICK (EDIT, on a drum track)
@@ -1558,7 +1558,7 @@ has room. Nothing is added to the latency, and the sound is the same on one core
 (after GLO, MIDI, USB, BT, SCREEN and DEMOS), where K1 selects one/two-core processing and K2 resets peaks and counters. These two
 choices are temporary.
 
-**0.71** shows the queued pattern under the current number. Its effects and sidechain change on the first step.
+**A queued pattern** shows under the current number. Its effects and sidechain change on the first step.
 On DEBUG, FPS counts screen updates in the last second, including partial redraws. KNOB and MAX MS show the
 latest and longest times from a K1–K4 input read to drawing its update, in milliseconds. K2 resets the maximum.
 
