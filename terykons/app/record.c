@@ -21,8 +21,8 @@ static void track_select(uint32_t t)
             const uint32_t n = sound_pages(), own = n - (SYNTH_IS_DRUM(t) ? 1u : 1u + FLT_PAGES);   /* (past the
                                                                      * engine's own pages) */
             uint32_t page = previous_page == PAGE_OUTPUT ? n - 1u :
-                            previous_page == PAGE_FILTER || previous_page == PAGE_FLT_MOD ?   /* (0.52; a drum: OSC) */
-                                (SYNTH_IS_DRUM(t) ? 0u : n - (previous_page == PAGE_FILTER ? 3u : 2u)) :
+                            TAIL_BACK(previous_page) ?   /* (0.52 FILTER, FLT MOD; 0.71 CHARACTER, SUB; a drum: OSC) */
+                                (SYNTH_IS_DRUM(t) ? 0u : n - TAIL_BACK(previous_page)) :
                             previous_page == PAGE_OSC || (!SYNTH_IS_DRUM(t) && (previous_page == PAGE_SHAPE ||
                                                                                 previous_page == PAGE_CLICK)) ? 0u :
                             SYNTH_IS_DRUM(t) && previous_page != PAGE_CLICK ? 1u :   /* (a drum: SHAPE; 0.60 CLICK

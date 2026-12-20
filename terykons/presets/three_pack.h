@@ -11,7 +11,9 @@
 #include "presets.h"
 
 #define THREE_VALUES offsetof(preset_t, controls.value)                     /* the bytes before the values */
-#define THREE_TAIL (sizeof(preset_t) - THREE_VALUES - GRAV_CONTROL_BYTES)  /* those after them */
+#define THREE_END PRESET_SIZE_070        /* (0.71) a factory sound's bytes: up to its CHARACTER and SUB (none: all 0,
+                                          * as three.h leaves them) */
+#define THREE_TAIL (THREE_END - THREE_VALUES - GRAV_CONTROL_BYTES)        /* those after the values */
 
 static inline uint32_t three_size(const uint8_t *s)    /* a packed sound's bytes */
 {
@@ -26,4 +28,5 @@ static inline void three_unpack(const uint8_t *s, preset_t *p)
     memcpy(d + THREE_VALUES, s + THREE_VALUES + 1u, n);
     memset(d + THREE_VALUES + n, 0xFF, GRAV_CONTROL_BYTES - n);   /* GRAV_AUTO */
     memcpy(d + THREE_VALUES + GRAV_CONTROL_BYTES, s + THREE_VALUES + 1u + n, THREE_TAIL);
+    memset(d + THREE_END, 0, sizeof *p - THREE_END);   /* (0.71) */
 }

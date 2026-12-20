@@ -60,6 +60,9 @@ static struct {
     float cut[SYNTH_VOICES_MAX], fenv[SYNTH_VOICES_MAX], fkey[SYNTH_VOICES_MAX], damp[SYNTH_VOICES_MAX];
     float fvel[SYNTH_VOICES_MAX];        /* (0.62) the velocity's share */
     float width[SYNTH_S_TRACKS];         /* (0.62) each synth track's WIDTH's gain (0: none) */
+    float drive[SYNTH_POLY_VOICES], sub[SYNTH_POLY_VOICES], sub_inc[SYNTH_POLY_VOICES];   /* (0.71) CHARACTER, SUB */
+    uint8_t drive_type[SYNTH_POLY_VOICES], sub_wave[SYNTH_POLY_VOICES];
+    uint32_t chr_on;                     /* the voices with either on, or still gliding to 0 (a bit each) */
     uint32_t widened;                    /* some live voice's track wide */
     uint8_t mix_flt[SYNTH_VOICES_MAX];   /* (0.52) and the mixer's filter on its track (GRAV_FLT_*): its coefficients */
     float mix_g[SYNTH_VOICES_MAX], mix_d[SYNTH_VOICES_MAX];
@@ -219,6 +222,167 @@ static inline __attribute__((always_inline)) void voice_filter(uint32_t v, const
     }
 }
 
+/* (0.71) DRIFT: each synth voice's own slow wandering, as an analogue's: its pitch (up to +-6 cents, and up to 3 more
+ * apart from the other voices, drawn at each note), its timbre (+-0.02) and its filter's cutoff (+-1.5 semitones),
+ * each towards a new random place every quarter to three quarters of a second, gliding there (0.3 s). Worked out
+ * with the block, before the voices render: the same on one core or two. DRIFT 0: none, and its wandering from rest */
+static struct {
+    float pitch, timbre, cut;            /* where each has got to, -1 .. 1 */
+    float pitch_to, timbre_to, cut_to;
+    float apart;                         /* the voice's own, this note's, -1 .. 1 */
+    int32_t left;                        /* samples to the next places */
+    uint32_t rng;
+} drift_state[SYNTH_POLY_VOICES];
+
+static float drift_rand(uint32_t v)          /* -1 .. 1 */
+{
+    uint32_t r = drift_state[v].rng ? drift_state[v].rng : 0x9E3779B9u * (v + 1u);
+    r ^= r << 13;
+    r ^= r >> 17;
+    r ^= r << 5;
+    drift_state[v].rng = r;
+    return (float)(r >> 8) * (2.0f / 16777216.0f) - 1.0f;
+}
+
+static void drift_run(uint32_t v, float amount, int strike, uint32_t n, float *note, float *timbre, float *cut)
+{
+    if (amount <= 0.0f) {
+        const uint32_t rng = drift_state[v].rng;
+        drift_state[v] = (__typeof__(drift_state[0])){0};
+        drift_state[v].rng = rng;
+        return;
+    }
+    if (strike)
+        drift_state[v].apart = drift_rand(v);
+    drift_state[v].left -= (int32_t)n;
+    if (drift_state[v].left <= 0) {
+        drift_state[v].pitch_to = drift_rand(v);
+        drift_state[v].timbre_to = drift_rand(v);
+        drift_state[v].cut_to = drift_rand(v);
+        drift_state[v].left = 11025 + (int32_t)((drift_rand(v) + 1.0f) * 11025.0f);
+    }
+    const float k = fm_minf(1.0f, (float)n * (1.0f / 13230.0f));
+    drift_state[v].pitch += k * (drift_state[v].pitch_to - drift_state[v].pitch);
+    drift_state[v].timbre += k * (drift_state[v].timbre_to - drift_state[v].timbre);
+    drift_state[v].cut += k * (drift_state[v].cut_to - drift_state[v].cut);
+    *note += amount * (0.06f * drift_state[v].pitch + 0.03f * drift_state[v].apart);
+    *timbre = fm_clampf(*timbre + amount * 0.02f * drift_state[v].timbre, 0.0f, 1.0f);
+    *cut += amount * 1.5f * drift_state[v].cut;
+}
+
+/* (0.71) CHARACTER and SUB: each synth voice's sub-oscillator added to its engine's sound, then its drive, before
+ * its filter. Each voice's state only the core rendering it touches; the targets come with the block (work.*), the
+ * values glide to them over each chunk (no zipper as a knob turns). XIP code: cheap beside an engine, and only a voice
+ * with either on runs it. A target of 0 reached: the voice as before, sample for sample */
+static struct {
+    float drive, sub;                    /* where DRIVE and SUB's LEVEL have got to */
+    float phase;                         /* the sub-oscillator's, 0..1 */
+    float dc_x, dc_y, lp;                /* TUBE's and DIRTY's DC blocker, TAPE's low-pass */
+    uint8_t type;
+} chr_state[SYNTH_POLY_VOICES];
+
+/* a soft clip (tanh's Pade approximant, exact 1 at 3) */
+static inline __attribute__((always_inline)) float chr_sat(float x)
+{
+    if (x > 3.0f) return 1.0f;
+    if (x < -3.0f) return -1.0f;
+    const float x2 = x * x;
+    return x * (27.0f + x2) / (27.0f + 9.0f * x2);
+}
+
+/* DRIVE d (0..1) of TYPE: the gain into the curve, and the level after it (louder sounds stay about as loud, quieter
+ * ones come up, as a drive does) */
+static inline __attribute__((always_inline)) float chr_gain(uint32_t type, float d)
+{
+    return 1.0f + (type == GRAV_DRIVE_DIRTY ? 15.0f : type == GRAV_DRIVE_TAPE ? 5.0f : 7.0f) * d * d;
+}
+static inline __attribute__((always_inline)) float chr_makeup(uint32_t type, float g)
+{
+    return fm_exp2f(-(type == GRAV_DRIVE_DIRTY ? 0.30f : type == GRAV_DRIVE_TAPE ? 0.45f : 0.40f) * fm_log2f(g));
+}
+
+static void voice_character(uint32_t v, float *x, uint32_t count)
+{
+    if (v >= SYNTH_POLY_VOICES)
+        return;
+    const float drive_to = work.drive[v], sub_to = work.sub[v];
+    const uint32_t type = work.drive_type[v];
+    if (chr_state[v].type != type) {        /* (another TYPE: its filters from rest) */
+        chr_state[v].type = (uint8_t)type;
+        chr_state[v].dc_x = chr_state[v].dc_y = chr_state[v].lp = 0.0f;
+    }
+    if (sub_to > 0.0f || chr_state[v].sub > 0.0f) {   /* SUB: one or two octaves under the note */
+        const float s0 = chr_state[v].sub, ds = (sub_to - s0) / (float)count, inc = work.sub_inc[v];
+        const uint32_t wave = work.sub_wave[v];
+        float ph = chr_state[v].phase;
+        for (uint32_t j = 0; j < count; ++j) {
+            const float level = s0 + ds * (float)(j + 1u);
+            const float amp = level * level;   /* (100 %: as loud as a full engine) */
+            float y;
+            if (wave == GRAV_SUB_SQUARE) {   /* (its edges band-limited: a polyBLEP each) */
+                y = ph < 0.5f ? 1.0f : -1.0f;
+                float t = ph;
+                if (t < inc) { t /= inc; y += t + t - t * t - 1.0f; }
+                else if (t > 1.0f - inc) { t = (t - 1.0f) / inc; y += t * t + t + t + 1.0f; }
+                t = ph - 0.5f;
+                if (t < 0.0f) t += 1.0f;
+                if (t < inc) { t /= inc; y -= t + t - t * t - 1.0f; }
+                else if (t > 1.0f - inc) { t = (t - 1.0f) / inc; y -= t * t + t + t + 1.0f; }
+                y *= 0.7071f;                /* (as loud as the sine) */
+            } else if (wave == GRAV_SUB_TRIANGLE) {
+                y = 1.2247f * (4.0f * fm_fabsf(ph - 0.5f) - 1.0f);
+            } else {                         /* (a sine within 0.1 %) */
+                const float p = ph < 0.5f ? 4.0f * ph : 4.0f * ph - 4.0f;   /* -2 .. 2 */
+                const float q = p * (2.0f - fm_fabsf(p));   /* -1 .. 1 */
+                y = 0.225f * (q * fm_fabsf(q) - q) + q;
+            }
+            x[j] += amp * y;
+            ph += inc;
+            if (ph >= 1.0f) ph -= 1.0f;
+        }
+        chr_state[v].phase = ph;
+        chr_state[v].sub = sub_to;
+    }
+    if (drive_to > 0.0f || chr_state[v].drive > 0.0f) {   /* DRIVE */
+        const float d0 = chr_state[v].drive, d1 = drive_to;
+        const float g0 = chr_gain(type, d0), g1 = chr_gain(type, d1);
+        const float m0 = chr_makeup(type, g0), m1 = chr_makeup(type, g1);
+        const float dg = (g1 - g0) / (float)count, dm = (m1 - m0) / (float)count;
+        const float bias = type == GRAV_DRIVE_TUBE ? 0.35f * d1 : 0.0f, off = chr_sat(bias);
+        const float a = type == GRAV_DRIVE_TAPE ? 1.0f - fm_expf(-6.2831853f * (18000.0f - 10000.0f * d1) / 44100.0f)
+                                                : 0.0f;
+        float dc_x = chr_state[v].dc_x, dc_y = chr_state[v].dc_y, lp = chr_state[v].lp;
+        for (uint32_t j = 0; j < count; ++j) {
+            const float g = g0 + dg * (float)(j + 1u), m = m0 + dm * (float)(j + 1u);
+            const float in = x[j];
+            float y;
+            if (type == GRAV_DRIVE_DIRTY)
+                y = fm_clampf(g * in, -1.0f, 1.0f);
+            else if (type == GRAV_DRIVE_TUBE)
+                y = chr_sat(g * in + bias) - off;
+            else
+                y = chr_sat(g * in);
+            if (type == GRAV_DRIVE_TAPE) {   /* (its highs rounded off, the more the harder it is driven) */
+                lp += a * (y - lp);
+                y = lp;
+            } else if (type == GRAV_DRIVE_TUBE) {   /* (its DC, the curve's asymmetry, taken away: 3.5 Hz) */
+                const float h = y - dc_x + 0.9995f * dc_y;
+                dc_x = y;
+                dc_y = h;
+                y = h;
+            }
+            y *= m;
+            /* the dry sound back as DRIVE nears 0: at 0, exactly it */
+            const float d = d0 + (d1 - d0) * (float)(j + 1u) / (float)count;
+            x[j] = d >= 0.05f ? y : in + (y - in) * (d * 20.0f);
+        }
+        chr_state[v].dc_x = fm_flush(dc_x);
+        chr_state[v].dc_y = fm_flush(dc_y);
+        chr_state[v].lp = fm_flush(lp);
+        chr_state[v].drive = d1;
+    }
+}
+
 /* Keep the common post-oscillator loop in SRAM. Both cores run it on
  * every active voice, concurrently with oscillator fetches from flash. */
 static PLAT_RAM_CODE __attribute__((noinline)) void finish_voice(uint32_t v, uint32_t base, uint32_t count, float *out)
@@ -292,6 +456,8 @@ static void render_chunk(uint32_t core, uint32_t c)
         } else {
             work.own_envelope[v] = grav_plaits_render(v, &work.p[v], out, NULL, count);
             work.p[v].strike = 0;
+            if (v < SYNTH_POLY_VOICES && (work.chr_on >> v & 1u))   /* (0.71) SUB, DRIVE */
+                voice_character(v, out, count);
             PLAT_FAR(finish_voice)(v, base, count, out);
             if (!(row[count - 1] - row[count - 1] == 0.0f)) {   /* (0.63) no number, or none finite: an engine's
                                               * state gone wrong, and it stays so (one test a chunk: its end shows
@@ -302,6 +468,7 @@ static void render_chunk(uint32_t core, uint32_t c)
                 grav_plaits_reset_voice(v);
                 if (v < SYNTH_POLY_VOICES) join_state[v].last = join_state[v].left = 0;
                 tone[v] = (tone_t){0};
+                if (v < SYNTH_POLY_VOICES) chr_state[v] = (__typeof__(chr_state[0])){0};
                 flt_state[v].s1 = flt_state[v].s2 = 0.0f;
                 mix_state[v].s1 = mix_state[v].s2 = 0.0f;
             }
@@ -533,6 +700,9 @@ void grav_engine_init(grav_engine_t *e)
     memset(width_buf, 0, sizeof width_buf);  /* (0.62) WIDTH's lines, from the start */
     memset(width_ph, 0, sizeof width_ph);
     memset(width_was, 0, sizeof width_was);
+    memset(chr_state, 0, sizeof chr_state);   /* (0.71) CHARACTER, SUB and DRIFT from rest (DRIFT's random from its
+                                              * seed: the same each time) */
+    memset(drift_state, 0, sizeof drift_state);
     width_w = 0;
     memset(&grav_debug, 0, sizeof grav_debug);
     grav_dual_core = 1;
@@ -602,6 +772,8 @@ void grav_engine_render(
         sound[t].mix_flt = GRAV_FLT_OFF;
         sound[t].mix_cut = 0.0f;
         sound[t].mix_damp = 2.0f;
+        sound[t].drive = sound[t].sub = sound[t].drift = 0.0f;   /* (0.71: no CHARACTER, no SUB) */
+        sound[t].drive_type = sound[t].sub_wave = sound[t].sub_oct = 0;
         grav_drum_shape(engine, harmonics, sound[t].shape);   /* (a drum's, as Plaits folds them on HARMONICS) */
     }
     grav_engine_render_tracks(e, lr, n, synth, master_q12, sound, pitch_offset, fx);
@@ -654,6 +826,9 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
             grav_plaits_voice_engine(v, snd->engine);
         six_op[v] = (uint8_t)is_six_op(grav_plaits_voice_engine_id(v));
         int strike = voice->strikes != e->strikes_seen[v];   /* a note began on it since the last block */
+        if (v < SYNTH_POLY_VOICES && strike && e->asleep[v])   /* (0.71: waking, from silence: the sub from its start,
+                                              * the drive's filters from rest) */
+            chr_state[v] = (__typeof__(chr_state[0])){0};
         e->strikes_seen[v] = voice->strikes;
         if (v < SYNTH_POLY_VOICES) {
             if (e->asleep[v] || track == SYNTH_NO_TRACK || voice->shed) {
@@ -741,6 +916,21 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
         }
         if (snd->controls && track < SYNTH_S_TRACKS)
             work.p[v].note += ((int32_t)snd->controls->tune - 50) * 0.5f;
+        if (v < SYNTH_POLY_VOICES) {         /* (0.71) CHARACTER and SUB: a synth track's */
+            const int synth_track = track < SYNTH_S_TRACKS;
+            drift_run(v, synth_track ? fm_clampf(snd->drift, 0.0f, 1.0f) : 0.0f, strike, n, &work.p[v].note,
+                      &work.p[v].timbre, &work.cut[v]);
+            work.drive[v] = synth_track ? fm_clampf(snd->drive, 0.0f, 1.0f) : 0.0f;
+            work.drive_type[v] = synth_track && snd->drive_type <= GRAV_DRIVE_DIRTY ? snd->drive_type : 0u;
+            work.sub[v] = synth_track ? fm_clampf(snd->sub, 0.0f, 1.0f) : 0.0f;
+            work.sub_wave[v] = synth_track && snd->sub_wave <= GRAV_SUB_SQUARE ? snd->sub_wave : 0u;
+            work.sub_inc[v] = fm_minf(0.25f, 440.0f / 44100.0f *
+                                      fm_exp2f((work.p[v].note - 69.0f) * (1.0f / 12.0f) - (synth_track && snd->sub_oct ? 2.0f : 1.0f)));
+            if (track == SYNTH_NO_TRACK || (!work.sub[v] && !work.drive[v] && !chr_state[v].sub && !chr_state[v].drive))
+                work.chr_on &= ~(1u << v);
+            else
+                work.chr_on |= 1u << v;
+        }
         const uint32_t engine = snd->engine;
         if (strike || e->asleep[v] || e->engine[v] != engine) tone[v] = (tone_t){0};
         const int kick = engine == GRAV_ENGINE_BASS_DRUM || engine == GRAV_ENGINE_SYN_KICK;

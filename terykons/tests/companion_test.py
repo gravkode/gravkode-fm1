@@ -100,7 +100,7 @@ def main(out):
     c.delete(P(6))
     snd1 = c.read(U(1))
     sets = c.read(S)
-    check("the settings read (1520 bytes)", len(sets) == 1520, len(sets))
+    check("the settings read (1580 bytes)", len(sets) == 1580, len(sets))
 
     # a librarian: pattern 1 as pattern 5, sound 1 as sound 10
     c.write(P(5), pat1)

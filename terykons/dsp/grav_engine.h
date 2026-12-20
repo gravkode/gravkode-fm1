@@ -69,8 +69,17 @@ typedef struct {
     uint8_t mix_flt;
     float mix_cut, mix_damp;
     sidechain_t sc;
+    /* (0.71) a synth track's CHARACTER and SUB: after its engine, before its filter, each voice its own (all 0, and
+     * a drum track's: none, the sound as before, sample for sample) */
+    float drive;                         /* CHARACTER's DRIVE, 0..1 */
+    uint8_t drive_type;                  /* and its TYPE, GRAV_DRIVE_* */
+    uint8_t sub_wave, sub_oct;           /* SUB's WAVE (GRAV_SUB_*), OCTAVE (0: one down, 1: two) */
+    float sub;                           /* SUB's LEVEL, 0..1 */
+    float drift;                         /* CHARACTER's DRIFT, 0..1: each voice's pitch, timbre and cutoff wandering */
 } grav_sound_t;
 enum { GRAV_FLT_OFF, GRAV_FLT_LP, GRAV_FLT_BP, GRAV_FLT_HP };
+enum { GRAV_DRIVE_WARM, GRAV_DRIVE_TUBE, GRAV_DRIVE_TAPE, GRAV_DRIVE_DIRTY };
+enum { GRAV_SUB_SINE, GRAV_SUB_TRIANGLE, GRAV_SUB_SQUARE };
 
 void grav_engine_init(grav_engine_t *e);
 /* n stereo frames, 24-bit: the synth's voices (their notes, velocities, strikes and envelopes), each on its track's

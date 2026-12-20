@@ -6,7 +6,8 @@ presets/three.h: python3 terykons/tools/pack_three.py after every change to thre
 
 The packing is done by a small C program compiled with the computer's compiler (CC, or cc) against the app's own
 headers, so three.h is read as the firmware reads it. The program unpacks every sound again with three_pack.h's
-three_unpack and stops unless all 200 bytes of each are the same as three.h's.
+three_unpack and stops unless all its bytes are the same as three.h's (0.71: its CHARACTER and SUB none, 0, as
+three.h leaves them, and not kept).
 --check: write nothing; exit 1 unless the file is what three.h gives now (tests/three_pack_test.py)."""
 import os
 import subprocess
@@ -19,6 +20,7 @@ OUT = APP / "presets" / "three_packed.h"
 PROG = r'''
 #include <stdio.h>
 #include "three_pack.h"
+#pragma GCC diagnostic ignored "-Wmissing-field-initializers"   /* (0.71: three.h's sounds without CHARACTER, SUB) */
 #include "three.h"
 #define BANKS (sizeof three / sizeof three[0])
 #define SOUNDS (sizeof three[0] / sizeof three[0][0])

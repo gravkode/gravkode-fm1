@@ -136,6 +136,11 @@ int app_host_cmd(const char *cmd, const char *a, const char *b, const char *c, c
         plat_store_save(OBJ_SETTINGS, &s, sizeof s);
         return 1;
     }
+    if (!strcmp(cmd, "save070")) {           /* (0.71) the settings as 0.62..0.70 saved them: no CHARACTER, no SUB */
+        settings_capture();
+        plat_store_save(OBJ_SETTINGS, &set, SET_SIZE_070);
+        return 1;
+    }
     if (!strcmp(cmd, "save051")) {           /* the settings as 0.44..0.51 saved them: no filters */
         settings_capture();
         plat_store_save(OBJ_SETTINGS, &set, SET_SIZE_051);
@@ -406,6 +411,8 @@ int app_expect(const char *what, int *got)
         *got = pb.open && pb.step;
     else if (!strncmp(what, "flt.", 4))      /* the selected synth track's filter's knob N (PRESET_FLT_*) */
         *got = SYNTH_IS_DRUM(track_sel) ? -1 : (int)trk_flt[track_sel][(uint32_t)atoi(what + 4) % PRESET_FLT_N];
+    else if (!strncmp(what, "chr.", 4))      /* (0.71) its CHARACTER's and SUB's knob N (PRESET_CHR_*) */
+        *got = SYNTH_IS_DRUM(track_sel) ? -1 : (int)trk_chr[track_sel][(uint32_t)atoi(what + 4) % PRESET_CHR_N];
     else if (!strncmp(what, "sc_", 3) && what[3] >= '0' && what[3] <= '5')
         *got = seq.pat.sc[track_sel].knob[what[3] - '0'];
     else if (!strcmp(what, "reduction"))

@@ -118,6 +118,9 @@ typedef struct {
      * (FLT MOD's K3: velocity on its cutoff, 0 none) and its WIDTH (the mixer's PAN page, K2: 0 none) */
     uint8_t trk_vel[SYNTH_S_TRACKS];
     uint8_t width[SYNTH_S_TRACKS];
+    /* 0.71 (past what a Terykons before reads): each synth track's CHARACTER and SUB (presets.h PRESET_CHR_*; all 0:
+     * none, as before) */
+    uint8_t trk_chr[SYNTH_S_TRACKS][PRESET_CHR_N];
 } settings_t;
 #define SET_SIZE_012 20                  /* the record as 0.12 saved it: up to sky (a byte reserved then) */
 #define SET_SIZE_013 32                  /* as 0.13..0.15 saved it: up to fx_reserved[] (one sound) */
@@ -134,10 +137,12 @@ typedef struct {
 #define SET_SIZE_043 1472                /* as 0.43 saved it: up to SHOW (30 S) */
 #define SET_SIZE_051 1476                /* as 0.44..0.51 saved it: up to the filters (each open, the mixer's off) */
 #define SET_SIZE_061 1512                /* as 0.52..0.61 saved it: up to VEL and WIDTH (none) */
+#define SET_SIZE_070 1520                /* as 0.62..0.70 saved it: up to CHARACTER and SUB (none) */
 #define MIX_FLT_OFF 50u                  /* the mixer's FILTER at its centre: off */
 #define MIX_RES_DEFAULT 30u
 #define MIX_FLT_REST 300u                /* ms: FILTER turned on to OFF rests there while turned on (a centre detent) */
-_Static_assert(sizeof(settings_t) == 1520 && SET_SIZE_061 == __builtin_offsetof(settings_t, trk_vel) &&
+_Static_assert(sizeof(settings_t) == 1580 && SET_SIZE_070 == __builtin_offsetof(settings_t, trk_chr) &&
+               SET_SIZE_061 == __builtin_offsetof(settings_t, trk_vel) &&
                SET_SIZE_043 == __builtin_offsetof(settings_t, show) &&
                SET_SIZE_051 == __builtin_offsetof(settings_t, trk_flt) &&
                SET_SIZE_042 == __builtin_offsetof(settings_t, pan) &&
@@ -257,6 +262,8 @@ enum {
     PAGE_BLE,                            /* (0.63) GLO again, after USB: Bluetooth MIDI on or off, its link */
     PAGE_MASTER,                         /* master saturation after HALL and ECHO */
     PAGE_SC, PAGE_SC_TIME,              /* SEL 4 and 5: routing, then dynamics */
+    PAGE_CHARACTER,                      /* (0.71) a synth track's sound after FLT MOD: DRIVE, TYPE, DRIFT */
+    PAGE_SUB,                            /* (0.71) and its sub-oscillator's LEVEL, WAVE, OCTAVE (before OUTPUT) */
     PAGE_N
 };
 #define IS_FX_PAGE(p) (((p) >= PAGE_FX_HALL && (p) <= PAGE_FX_ECHO) || (p) == PAGE_MASTER)
@@ -266,7 +273,8 @@ enum {
 #define IS_MIXER_PAGE(p) ((p) == PAGE_MIXER || (p) == PAGE_PAN || (p) == PAGE_MIX_FLT || IS_SC_PAGE(p))   /* SEL's: the keys mute
                                                                                      * and solo on each */
 #define IS_SOUND_PAGE(p) ((p) == PAGE_OSC || (p) == PAGE_SHAPE || (p) == PAGE_SOUND || (p) == PAGE_OUTPUT || \
-                          (p) == PAGE_FILTER || (p) == PAGE_FLT_MOD || (p) == PAGE_CLICK)
+                          (p) == PAGE_FILTER || (p) == PAGE_FLT_MOD || (p) == PAGE_CLICK || \
+                          (p) == PAGE_CHARACTER || (p) == PAGE_SUB)
 
 static uint8_t active_page = PAGE_HOME;
 static uint8_t fx_page = PAGE_FX_HALL;   /* the FX page shown last: FX goes back to it (0.32: HALL first) */
@@ -278,7 +286,7 @@ static const char *const PAGE_NAME[PAGE_N] = {"OSC", "MOD", "ENV", "GLO", "HALL"
                                               "HOME", "SHAPE", "DETAIL", "OUTPUT", "SCREEN", "MIXER", "ARP",
                                               "ARP 2", "TEMPO", "MIDI", "USB", "PAN", "FILTER",
                                               "FLT MOD", "FILTER", "DEMOS", "ENV 2", "CLICK", "BT", "MASTER",
-                                              "SIDECHAIN", "SC TIME"};
+                                              "SIDECHAIN", "SC TIME", "CHARACTER", "SUB"};
 static const char *page_name(uint32_t page);
 static uint32_t engine_shown(void);          /* (sound.c) */
 static const char *drum_k3(uint32_t engine)   /* (0.61) a drum's CLICK page's K3, its third OSC byte: a snare's BODY,

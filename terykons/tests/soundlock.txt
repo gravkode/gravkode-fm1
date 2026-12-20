@@ -105,7 +105,7 @@ expect engine 0
 tap EDIT
 wait 60
 expect engine_shown 0
-expect tabs 5
+expect tabs 7
 expect shown.0 65
 tap SEQ
 wait 30
@@ -116,7 +116,7 @@ expect page 0
 key 4 down 100 0
 wait 60
 expect engine_shown 1
-expect tabs 5
+expect tabs 7
 expect tab 0
 expect shown.0 25
 expect shown.1 10
@@ -130,7 +130,7 @@ shot soundlock-knobs.png
 key 4 up
 wait 30
 expect engine_shown 0
-expect tabs 5
+expect tabs 7
 expect shown.0 65
 # EDIT on through the track's own pages (its SHAPE, FILTER, FLT MOD, OUTPUT), the step's sound's shown by their place
 # (held longer than a tap: looked at, the step as it was, 0.53)
@@ -139,7 +139,7 @@ wait 30
 key 4 down 100 0
 wait 450
 expect tab 1
-expect tabs 5
+expect tabs 7
 key 4 up
 wait 30
 expect step2 1
@@ -156,14 +156,18 @@ tap EDIT
 wait 30
 tap EDIT
 wait 30
+tap EDIT
+wait 30
+tap EDIT
+wait 30
 key 4 down 100 0
 wait 450
-expect tab 4
+expect tab 6
 expect shown.1 100
 key 4 up
 wait 30
-expect tab 4
-expect sound_page 4
+expect tab 6
+expect sound_page 6
 tap HOME
 wait 30
 expect step_mode 0

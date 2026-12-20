@@ -1,4 +1,4 @@
-/* Written by tools/pack_three.py from three.h (5994 bytes, 19200 as preset_t): do not edit. Edit three.h, then
+/* Written by tools/pack_three.py from three.h (5994 bytes, 20736 as preset_t): do not edit. Edit three.h, then
  * run python3 terykons/tools/pack_three.py. The format: three_pack.h */
 static const uint8_t THREE_BLOB[5994] = {
     2,37,44,50,50,0,0,0,67,32,68,79,78,83,75,69,0,0,0,0,50,100,0,0,100,0,0,0,5,72,0,81,

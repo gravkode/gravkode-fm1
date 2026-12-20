@@ -51,6 +51,8 @@ extern "C" int plat_cpu2_run(void (*fn)(uint32_t), uint32_t arg) {
 extern "C" int plat_cpu2_wait(void) { worker.join(); return 0; }
 
 static float g_vel, g_width;             // (0.62) the filters' VEL, the synth tracks' WIDTH, for every render
+static float g_drive, g_sub, g_drift;    // (0.71) the synth tracks' CHARACTER and SUB, for every render
+static uint8_t g_type, g_wave, g_oct;
 static std::vector<int32_t> render(unsigned engine, unsigned voices, bool fx_on,
                                  bool dual, bool reject, bool offline, bool toggle, bool drums = false, bool extended = false,
                                  float send = 1.0f, bool filter = false, bool mix = false, float drive = 0.0f, float blend = 0.0f, unsigned sc = 0) {
@@ -126,6 +128,14 @@ static std::vector<int32_t> render(unsigned engine, unsigned voices, bool fx_on,
                 }
                 if (!drum)
                     sound[t].width = g_width;
+                if (!drum) {                 // (0.71) CHARACTER and SUB
+                    sound[t].drive = g_drive;
+                    sound[t].drive_type = g_type;
+                    sound[t].sub = g_sub;
+                    sound[t].sub_wave = g_wave;
+                    sound[t].sub_oct = uint8_t((g_oct + t) & 1u);
+                    sound[t].drift = g_drift;
+                }
                 if (mix) {                   // (0.52) the mixer's filter on every track, LP and HP in turn, moved
                     sound[t].mix_flt = uint8_t(t & 1u ? GRAV_FLT_HP : GRAV_FLT_LP);
                     sound[t].mix_cut = (t & 1u ? 40.0f : 95.0f) + 3.0f * float(t) + (b >= 20 ? 10.0f : 0.0f);
@@ -860,6 +870,32 @@ int main() {
             return 1;
         }
     }
+    // (0.71) CHARACTER (each TYPE) and SUB (each WAVE), with DRIFT: the same on one core or two, and heard
+    for (unsigned type = 0; type < 4; ++type) {
+        const unsigned e = 1 + 6 * type;
+        const auto plain = render(e, 4, type & 1u, false, false, false, false, true, false, 1.0f, type >= 2);
+        g_drive = 0.25f + 0.25f * float(type);
+        g_type = uint8_t(type);
+        g_sub = type == 3 ? 0.0f : 0.8f;
+        g_wave = uint8_t(type % 3);
+        g_oct = uint8_t(type);
+        g_drift = type & 1u ? 1.0f : 0.0f;
+        const auto reference = render(e, 4, type & 1u, false, false, false, false, true, false, 1.0f, type >= 2);
+        for (unsigned mode = 0; mode < 4; ++mode) {
+            const auto actual = render(e, 4, type & 1u, true, mode == 1, mode == 2, mode == 3, true, false, 1.0f, type >= 2);
+            if (actual != reference) {
+                std::fprintf(stderr, "CHARACTER dual-core mismatch type=%u mode=%u\n", type, mode);
+                return 1;
+            }
+            ++comparisons;
+        }
+        g_drive = g_sub = g_drift = 0.0f;
+        g_type = g_wave = g_oct = 0;
+        if (reference == plain) {
+            std::fprintf(stderr, "CHARACTER changes nothing: type=%u\n", type);
+            return 1;
+        }
+    }
     for (bool fx : {false, true}) {
         const auto dry = render(2, 4, fx, false, false, false, false, true);
         for (float drive : {0.0f, 0.3f, 1.0f})
@@ -872,6 +908,6 @@ int main() {
             }
     }
     assert(dispatched > 0 && overlaps > 0);
-    std::printf("PASS: %u bit-exact comparisons (960 stock + 48 extended controls and drum clicks + 10 track sends + 64 filters + 48 mixer filters + 40 VEL and WIDTH + 18 master) across 24 engines, 1..4 voices and 4 + 4 drums, FX off/on; send 0 bypasses the effect; WIDTH apart, none alike; "
+    std::printf("PASS: %u bit-exact comparisons (960 stock + 48 extended controls and drum clicks + 10 track sends + 64 filters + 48 mixer filters + 40 VEL and WIDTH + 16 CHARACTER and SUB + 18 master) across 24 engines, 1..4 voices and 4 + 4 drums, FX off/on; send 0 bypasses the effect; WIDTH apart, none alike; "
                 "%u real worker jobs, %u overlap observations\n", comparisons, dispatched, overlaps.load());
 }

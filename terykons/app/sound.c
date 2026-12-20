@@ -38,8 +38,9 @@ static uint32_t sound_page_shown(void)
     if (!sound_shown())
         return p;
     const uint32_t n = pages_shown(), own = n - (SYNTH_IS_DRUM(track_sel) ? 1u : 1u + FLT_PAGES);
-    return p == 0u ? 0u : active_page == PAGE_OUTPUT ? n - 1u : active_page == PAGE_FILTER ? n - 3u :
-           active_page == PAGE_FLT_MOD ? n - 2u : p < own ? p : n;   /* (0.52: its FILTER, FLT MOD by theirs) */
+    return p == 0u ? 0u : TAIL_BACK(active_page) ? n - TAIL_BACK(active_page) :   /* (0.52: its FILTER, FLT MOD
+                                              * by theirs; 0.71 CHARACTER, SUB) */
+           p < own ? p : n;
 }
 
 static const char *preset_label(uint32_t t)  /* a track's sound's name (0.27: whole, and * once it is changed) */
@@ -77,6 +78,14 @@ static void track_flt_set(uint32_t t, const uint8_t *flt, uint32_t vel)   /* a s
     trk_vel[t] = (int32_t)vel;
 }
 
+static void track_chr_set(uint32_t t, const uint8_t *chr)   /* (0.71) a synth track's CHARACTER and SUB */
+{
+    if (SYNTH_IS_DRUM(t))
+        return;
+    for (uint32_t i = 0; i < PRESET_CHR_N; i++)
+        trk_chr[t][i] = chr[i];
+}
+
 static void track_sound_set(uint32_t t, uint32_t engine, const grav_controls_t *controls, const uint8_t *osc,
                             uint8_t tune, const uint8_t *shape)
 {
@@ -108,8 +117,11 @@ static void preset_apply(uint32_t t, uint32_t engine, int id)
         preset_env(&p, env);
         track_mod_set(t, p.lfo, env);
     }
-    if (!p.drum)                             /* its filter (one saved before: open, as it was made) */
+    if (!p.drum) {                           /* its filter (one saved before: open, as it was made); (0.71) its
+                                              * CHARACTER and SUB (one saved before: none) */
         track_flt_set(t, preset_filter(&p), preset_vel(&p));
+        track_chr_set(t, preset_chr(&p));
+    }
     preset_id[t] = (int8_t)id;
     ui.preset_edited &= (uint8_t)~(1u << t);
     set_dirty = 1;
@@ -122,7 +134,7 @@ static void preset_apply(uint32_t t, uint32_t engine, int id)
  * it opened (OCT-), and the one a preset replaced (HOME + SEQ) */
 typedef struct {
     uint8_t track, engine, edited, osc[3], tune, shape[3], lfo[3], env[PRESET_ENV_N];
-    uint8_t flt[PRESET_FLT_N], vel;
+    uint8_t flt[PRESET_FLT_N], vel, chr[PRESET_CHR_N];
     int8_t id;
     grav_controls_t controls;
 } track_sound_t;
@@ -144,6 +156,8 @@ static void sound_keep(uint32_t t, track_sound_t *k)
     for (uint32_t i = 0; i < PRESET_FLT_N && !drum; i++)
         k->flt[i] = (uint8_t)trk_flt[t][i];
     k->vel = drum ? 0u : (uint8_t)trk_vel[t];
+    for (uint32_t i = 0; i < PRESET_CHR_N && !drum; i++)   /* (0.71) */
+        k->chr[i] = (uint8_t)trk_chr[t][i];
     if (drum) {
         k->tune = drum_tune[t - SYNTH_S_TRACKS];
         for (uint32_t i = 0; i < 3; i++) k->shape[i] = drum_shape[t - SYNTH_S_TRACKS][i];
@@ -156,6 +170,7 @@ static void sound_put(const track_sound_t *k)
     track_sound_set(t, k->engine, &k->controls, k->osc, k->tune, k->shape);
     track_mod_set(t, k->lfo, k->env);
     track_flt_set(t, k->flt, k->vel);
+    track_chr_set(t, k->chr);
     preset_id[t] = k->id;
     ui.preset_edited = (uint8_t)((ui.preset_edited & ~(1u << t)) | (uint32_t)k->edited << t);
 }

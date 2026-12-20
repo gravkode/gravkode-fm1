@@ -94,7 +94,7 @@ tap EDIT
 wait 30
 expect page 0
 expect tab 0
-expect tabs 5
+expect tabs 7
 expect led.EDIT 2
 shot nav-osc.png
 # step mode past its grid (0.53; LOCK mode's EDIT until 0.52): SEQ blinks, lit and half lit in turn; on its grid
@@ -128,7 +128,7 @@ expect led.SEQ 0
 # A quick FM view and the full DX controls on demand.
 turn ALGO 18
 wait 1700
-expect sound_pages 6
+expect sound_pages 8
 tap EDIT
 wait 30
 press EDIT
@@ -140,20 +140,20 @@ wait 80
 expect param3 2
 expect fm_custom 0
 expect tab 2
-expect tabs 6
+expect tabs 8
 shot nav-fm.png
-said PAGE OP 2 OSC, 3 OF 6
+said PAGE OP 2 OSC, 3 OF 8
 press EDIT
 turn K4 1
 release EDIT
 wait 80
-expect sound_pages 15
+expect sound_pages 17
 expect sound_page 2
 press EDIT
 turn SELECT 7
 release EDIT
 wait 80
-said PAGE OP 2 LEVELS, 10 OF 15
+said PAGE OP 2 LEVELS, 10 OF 17
 turn K4 -100
 turn K4 53
 wait 500
@@ -164,6 +164,6 @@ press EDIT
 turn K4 -1
 release EDIT
 wait 80
-expect sound_pages 6
+expect sound_pages 8
 expect sound_page 0
 expect pattern 0

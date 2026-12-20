@@ -55,6 +55,18 @@ static volatile int32_t trk_flt[SYNTH_S_TRACKS][PRESET_FLT_N];   /* each synth t
                                                                  * CUTOFF, RESONANCE, TYPE; FLT MOD's ENV AMT, KEY
                                                                  * TRACK (presets.h's PRESET_FLT_*) */
 static volatile int32_t trk_vel[SYNTH_S_TRACKS];   /* (0.62) its FLT MOD's VEL: velocity on its cutoff (0 none) */
+static volatile int32_t trk_chr[SYNTH_S_TRACKS][PRESET_CHR_N];   /* (0.71) its CHARACTER's DRIVE, TYPE, DRIFT and
+                                                                 * SUB's LEVEL, WAVE, OCTAVE (PRESET_CHR_*; 0: none) */
+static const char *const CHR_TYPE_NAME[PRESET_CHR_TYPES] = {"WARM", "TUBE", "TAPE", "DIRTY"};
+static const char *const SUB_WAVE_NAME[PRESET_SUB_WAVES] = {"SINE", "TRIANGLE", "SQUARE"};
+static const char *const SUB_OCT_NAME[PRESET_SUB_OCTS] = {"-1", "-2"};
+static int chr_ok(const uint8_t *c)          /* a CHARACTER and SUB as a sound keeps them, each in its range */
+{
+    for (uint32_t i = 0; i < PRESET_CHR_N; i++)
+        if (c[i] > 100u) return 0;
+    return c[PRESET_CHR_TYPE] < PRESET_CHR_TYPES && c[PRESET_CHR_WAVE] < PRESET_SUB_WAVES &&
+           c[PRESET_CHR_OCT] < PRESET_SUB_OCTS;
+}
 static const uint8_t FLT_DEFAULT[PRESET_FLT_N] = PRESET_FLT_DEFAULT;   /* (open: no filter, as before) */
 static const char *const FLT_TYPE_NAME[PRESET_FLT_TYPES] = {"LP", "BP", "HP"};
 static const uint8_t MOD_DEFAULT[3] = PRESET_LFO_DEFAULT, ENV_DEFAULT[PRESET_ENV_N] = PRESET_ENV_DEFAULT;
@@ -103,6 +115,9 @@ static void preset_capture(uint32_t t, preset_t *p)
         for (uint32_t i = 0; i < PRESET_FLT_N; i++)
             p->flt[i] = (uint8_t)trk_flt[t][i];
         preset_vel_put(p, (uint32_t)trk_vel[t]);
+        p->chr_set = PRESET_CHR;             /* (0.71) and its CHARACTER and SUB */
+        for (uint32_t i = 0; i < PRESET_CHR_N; i++)
+            p->chr[i] = (uint8_t)trk_chr[t][i];
     }
 }
 
@@ -133,6 +148,8 @@ static const char *const PARAM_NAME[PAGE_N][4] = {
     [PAGE_PAN] = {"PAN", "WIDTH", ""},
     [PAGE_FILTER] = {"CUTOFF", "RESONANCE", "TYPE"},
     [PAGE_FLT_MOD] = {"ENV AMT", "KEY TRACK", "VEL"},
+    [PAGE_CHARACTER] = {"DRIVE", "TYPE", "DRIFT"},   /* (0.71) */
+    [PAGE_SUB] = {"LEVEL", "WAVE", "OCTAVE"},
     [PAGE_MIX_FLT] = {"FILTER", "RESONANCE", ""},
     [PAGE_DEMOS] = {"LOAD", "", ""},
     [PAGE_ENV_2] = {"SUSTAIN", "CURVE", "RANGE"},
@@ -205,6 +222,7 @@ typedef struct {
     uint8_t osc[3], tune, shape[3], lfo[3], env[PRESET_ENV_N];   /* (0.58: SUSTAIN, CURVE; one saved before: 70, LIN) */
     uint8_t flt[PRESET_FLT_N];               /* its filter (one saved before: open) */
     uint8_t vel;                             /* (0.62) its filter's VEL */
+    uint8_t chr[PRESET_CHR_N];               /* (0.71) its CHARACTER and SUB (one saved before: none) */
     grav_controls_t controls;
 } step_sound_t;
 static step_sound_t step_sound[STEP_SOUND_SLOTS];

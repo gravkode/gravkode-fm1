@@ -24,7 +24,8 @@ static int committed(uint32_t r)
     const log_head_t *h = head(r);
     return h && h->magic == LOG_MAGIC && h->slot < PRESET_USERS &&
            /* (0.37: or saved before, its LFO and envelope none; 0.52: its filter none: the record's rest erased) */
-           (h->size == sizeof(preset_t) || h->size == PRESET_SIZE_051 || h->size == PRESET_SIZE_036) &&
+           (h->size == sizeof(preset_t) || h->size == PRESET_SIZE_070 || h->size == PRESET_SIZE_051 ||
+            h->size == PRESET_SIZE_036) &&   /* (0.71: or as 0.52..0.70 saved it: no CHARACTER) */
            h->hcrc == bank_crc32(h, offsetof(log_head_t, hcrc), 0) &&
            h->crc == bank_crc32(sound(r), h->size, 0) && preset_valid(sound(r));
 }
@@ -74,6 +75,17 @@ static uint32_t free_count(const preset_bank_t *b)
     for (uint32_t r = 0; r < PRESET_LOG_RECORDS; r++) n += b->state[r] == PRESET_FREE;
     return n;
 }
+/* (0.71) a sound without CHARACTER and SUB (all 0, or none) saved as 0.52..0.70 saved it, its first 200 bytes (the
+ * record's rest erased: none, as it reads): a Terykons before reads it too, rolled back to; one with them, whole (one
+ * before passes it by) */
+static uint16_t record_size(const preset_t *p)
+{
+    const uint8_t *c = preset_chr(p);
+    for (uint32_t i = 0; i < PRESET_CHR_N; i++)
+        if (c[i]) return (uint16_t)sizeof *p;
+    return PRESET_SIZE_070;
+}
+
 static int append(preset_bank_t *b, uint32_t slot, const preset_t *p, int excluded_sector)
 {
     uint32_t r, n;
@@ -83,10 +95,11 @@ static int append(preset_bank_t *b, uint32_t slot, const preset_t *p, int exclud
     }
     if (n == PRESET_LOG_RECORDS) return -1;
     b->next = (r + 1u) % PRESET_LOG_RECORDS;
-    log_head_t h = {LOG_MAGIC, (uint16_t)slot, sizeof *p, ++b->seq, bank_crc32(p, sizeof *p, 0), 0};
+    const uint16_t size = record_size(p);
+    log_head_t h = {LOG_MAGIC, (uint16_t)slot, size, ++b->seq, bank_crc32(p, size, 0), 0};
     h.hcrc = bank_crc32(&h, offsetof(log_head_t, hcrc), 0);
     b->state[r] = PRESET_STALE;             /* a failed/cut-short record is never reused without erasing */
-    if (plat_data_write(off(r) + sizeof h, p, sizeof *p) || plat_data_write(off(r), &h, sizeof h) || !committed(r))
+    if (plat_data_write(off(r) + sizeof h, p, size) || plat_data_write(off(r), &h, sizeof h) || !committed(r))
         return -1;
     if (b->live[slot] >= 0) b->state[(uint32_t)b->live[slot]] = PRESET_STALE;
     b->live[slot] = (int16_t)r;

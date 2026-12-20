@@ -456,6 +456,20 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
             }
         }
         flt_running[t] = sound[t].flt;
+        sound[t].drive = sound[t].sub = sound[t].drift = 0.0f;   /* (0.71) a synth track's CHARACTER and SUB (a step's
+                                              * sound's its own; a drum track: none) */
+        sound[t].drive_type = sound[t].sub_wave = sound[t].sub_oct = 0;
+        if (!drum) {
+            uint8_t c[PRESET_CHR_USED];
+            for (uint32_t i = 0; i < PRESET_CHR_USED; i++)
+                c[i] = o ? o->chr[i] : (uint8_t)trk_chr[t][i];
+            sound[t].drive = (float)c[PRESET_CHR_DRIVE] * 0.01f;
+            sound[t].drive_type = c[PRESET_CHR_TYPE];
+            sound[t].drift = (float)c[PRESET_CHR_DRIFT] * 0.01f;
+            sound[t].sub = (float)c[PRESET_CHR_SUB] * 0.01f;
+            sound[t].sub_wave = c[PRESET_CHR_WAVE];
+            sound[t].sub_oct = c[PRESET_CHR_OCT];
+        }
     }
 
     grav_engine_render_tracks(&grav_engine, lr, n, &synth, master_q12, sound, 0.0f, fx);

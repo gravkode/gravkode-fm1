@@ -85,6 +85,7 @@ static void settings_defaults(void)
         set.trk_sus[t] = 0;                  /* (0.58: SUSTAIN 70, LIN) */
         set.trk_curve[t] = 0;
         memcpy(set.trk_flt[t], FLT_DEFAULT, PRESET_FLT_N);
+        memset(set.trk_chr[t], 0, PRESET_CHR_N);   /* (0.71: no CHARACTER, no SUB) */
     }
     set.trk_range = 0;                       /* (0.59: LONG) */
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {
@@ -135,6 +136,8 @@ static void settings_capture(void)
         for (uint32_t i = 0; i < PRESET_FLT_N; i++)
             set.trk_flt[t][i] = (uint8_t)trk_flt[t][i];
         set.trk_vel[t] = (uint8_t)trk_vel[t];   /* (0.62) */
+        for (uint32_t i = 0; i < PRESET_CHR_N; i++)   /* (0.71) */
+            set.trk_chr[t][i] = (uint8_t)trk_chr[t][i];
     }
     memcpy(set.mod, set.trk_mod[0], 3);
     memcpy(set.env, set.trk_env[0], 3);
@@ -156,7 +159,7 @@ static int set_size_known(int n)
     return n == SET_SIZE_012 || n == SET_SIZE_013 || n == SET_SIZE_016 || n == SET_SIZE_017 || n == SET_SIZE_018 ||
            n == SET_SIZE_021 || n == SET_SIZE_025 || n == SET_SIZE_026 || n == SET_SIZE_036 ||
            n == SET_SIZE_037 || n == SET_SIZE_042 || n == SET_SIZE_043 || n == SET_SIZE_051 || n == SET_SIZE_061 ||
-           n == (int)sizeof(settings_t);
+           n == SET_SIZE_070 || n == (int)sizeof(settings_t);
 }
 
 /* a record an older version saved (loaded: its size): what it lacks at its defaults */
@@ -242,6 +245,8 @@ static void settings_upgrade(settings_t *s, int loaded)
             s->trk_vel[t] = 0;
         if (loaded <= SET_SIZE_061 || s->width[t] > 100u)
             s->width[t] = 0;
+        if (loaded <= SET_SIZE_070 || !chr_ok(s->trk_chr[t]))   /* (0.71: before, no CHARACTER, no SUB) */
+            memset(s->trk_chr[t], 0, PRESET_CHR_N);
     }
     if (s->theme > NPALETTES)                /* (a byte reserved before 0.25.1) */
         s->theme = 0;
@@ -348,6 +353,8 @@ void app_init(void)
         for (uint32_t i = 0; i < PRESET_FLT_N; i++)   /* and its filter */
             trk_flt[t][i] = set.trk_flt[t][i];
         trk_vel[t] = set.trk_vel[t];         /* (0.62) */
+        for (uint32_t i = 0; i < PRESET_CHR_N; i++)   /* (0.71) its CHARACTER and SUB */
+            trk_chr[t][i] = set.trk_chr[t][i];
         lfo_init(&trk_lfo[t], 44100.0f);
     }
     for (int i = 0; i < FX_N; ++i)

@@ -65,6 +65,8 @@ static int32_t param_frac(uint32_t page, uint32_t i, int32_t v)   /* a page's kn
         if (knob_info(engine_shown(), sound_page_shown() - 1u, i, &info)) max = info.max;
     } else if (page == PAGE_MOD && i == 2) { v = (int32_t)lfo_destination(v); max = 3; }
     else if (page == PAGE_FILTER && i == 2) max = PRESET_FLT_TYPES - 1;   /* TYPE */
+    else if (page == PAGE_CHARACTER && i == 1) max = PRESET_CHR_TYPES - 1;   /* (0.71) TYPE */
+    else if (page == PAGE_SUB && i) max = i == 1 ? PRESET_SUB_WAVES - 1 : PRESET_SUB_OCTS - 1;   /* WAVE, OCTAVE */
     else if (page == PAGE_ENV_2 && i == 1) max = PRESET_CURVES - 1;   /* (0.58) CURVE */
     else if (page == PAGE_ENV_2 && i == 2) max = PRESET_RANGES - 1;   /* (0.59) RANGE */
     else if (page == PAGE_FX_TAPE && i == 0) { v = fx_quality; max = GRAV_FX_QUALITIES - 1; }
@@ -97,6 +99,10 @@ static const char *dial_hint(uint32_t page, uint32_t i)
         return i == 1 ? "Hz" : "%";
     if (page == PAGE_FLT_MOD)
         return i ? "%" : "";
+    if (page == PAGE_CHARACTER)       /* (0.71) DRIVE, DRIFT in %; TYPE as it is */
+        return i == 1 ? "" : "%";
+    if (page == PAGE_SUB)             /* LEVEL in %, OCTAVE in octaves; WAVE as it is */
+        return i == 0 ? "%" : i == 2 ? "oct" : "";
     if (page == PAGE_ENV)             /* (0.59) ATTACK, DECAY, RELEASE in ms */
         return "ms";
     if (page == PAGE_ENV_2)           /* (0.58) SUSTAIN, CURVE; 0.59 RANGE */
@@ -375,6 +381,8 @@ static void knob_get(uint32_t i, knob_t *k)
     knob_page(page, slot, k);
     if (i == 3u && (active_page == PAGE_FX_TAPE || active_page == PAGE_FX_ECHO || active_page == PAGE_MASTER))
         k->name = "HALL";
+    if (i == 3u && active_page == PAGE_CHARACTER)   /* (0.71) SUB's LEVEL */
+        k->name = "SUB";
     k->locked = 0;
     const int p = lock_param(page, slot);
     if (p < 0 || k->frac < 0)

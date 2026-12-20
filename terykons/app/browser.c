@@ -325,6 +325,7 @@ static void step_sounds_update(void)
         preset_env(&p, ss.env);                  /* (0.58: SUSTAIN, CURVE too) */
         memcpy(ss.flt, preset_filter(&p), PRESET_FLT_N);
         ss.vel = (uint8_t)preset_vel(&p);        /* (0.62) */
+        memcpy(ss.chr, preset_chr(&p), PRESET_CHR_N);   /* (0.71) */
         ss.controls = p.controls;
         f = plat_lock();
         step_sound[i] = ss;

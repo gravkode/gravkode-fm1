@@ -3,14 +3,22 @@
 #include "../dsp/grav_plaits.h"
 #include <string.h>
 
-_Static_assert(sizeof(preset_t) == 200 && __builtin_offsetof(preset_t, mod_set) == PRESET_SIZE_036 &&
-               __builtin_offsetof(preset_t, flt_set) == PRESET_SIZE_051,
-               "expanded preset record layout (0.37: its LFO and envelope after 0.22's; 0.52: its filter)");
+_Static_assert(sizeof(preset_t) == 216 && __builtin_offsetof(preset_t, mod_set) == PRESET_SIZE_036 &&
+               __builtin_offsetof(preset_t, flt_set) == PRESET_SIZE_051 &&
+               __builtin_offsetof(preset_t, chr_set) == PRESET_SIZE_070,
+               "expanded preset record layout (0.37: its LFO and envelope after 0.22's; 0.52: its filter; 0.71 its "
+               "CHARACTER and SUB)");
 
 const uint8_t *preset_filter(const preset_t *p)
 {
     static const uint8_t open[PRESET_FLT_N] = PRESET_FLT_DEFAULT;
     return p->flt_set == PRESET_FLT ? p->flt : open;
+}
+
+const uint8_t *preset_chr(const preset_t *p)
+{
+    static const uint8_t none[PRESET_CHR_N];
+    return p->chr_set == PRESET_CHR && !p->drum ? p->chr : none;
 }
 
 typedef struct { char name[PRESET_TITLE]; uint8_t osc[3], bass; } factory_t;   /* (0.27: names up to 16, the
@@ -84,6 +92,14 @@ int preset_valid(const preset_t *p)
         if (p->drum || p->flt[PRESET_FLT_TYPE] >= PRESET_FLT_TYPES) return 0;
         for (uint32_t i = 0; i < PRESET_FLT_N; i++)
             if (p->flt[i] > 100) return 0;
+    }
+    if (p->chr_set == PRESET_CHR) {          /* (0.71) its CHARACTER and SUB (any other byte there: none, a sound
+                                              * saved before, its record's erased rest) */
+        if (p->drum || p->chr[PRESET_CHR_TYPE] >= PRESET_CHR_TYPES || p->chr[PRESET_CHR_WAVE] >= PRESET_SUB_WAVES ||
+            p->chr[PRESET_CHR_OCT] >= PRESET_SUB_OCTS)
+            return 0;
+        for (uint32_t i = 0; i < PRESET_CHR_N; i++)
+            if (p->chr[i] > 100) return 0;
     }
     for (uint32_t i = 0; i < sizeof p->name; i++) {
         if (!p->name[i]) return i != 0;
@@ -294,7 +310,8 @@ int preset_match(const preset_bank_t *b, const preset_t *p)
             (p->mod_set != PRESET_MOD || q.mod_set != PRESET_MOD ||   /* (0.37: one saved before: any LFO, envelope) */
              (!memcmp(p->lfo, q.lfo, 3) && preset_env_same(p, &q) && preset_vel(p) == preset_vel(&q))) &&   /* (0.58:
                                                                       * SUSTAIN, CURVE too; 0.62 VEL) */
-            !memcmp(preset_filter(p), preset_filter(&q), PRESET_FLT_N)) return id;   /* (0.52) */
+            !memcmp(preset_filter(p), preset_filter(&q), PRESET_FLT_N) &&   /* (0.52) */
+            !memcmp(preset_chr(p), preset_chr(&q), PRESET_CHR_N)) return id;   /* (0.71) */
     }
     return PRESET_CUSTOM;
 }

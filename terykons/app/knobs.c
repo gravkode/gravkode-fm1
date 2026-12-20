@@ -91,6 +91,10 @@ static void page_knob_turn(uint32_t page, uint32_t index, int32_t e)
                                                                                                      * TYPE */
            : page == PAGE_ENV_2 && index == 1u ? clamp(previous + e, 0, (int32_t)PRESET_CURVES - 1)   /* CURVE */
            : page == PAGE_ENV_2 && index == 2u ? clamp(previous + e, 0, (int32_t)PRESET_RANGES - 1)   /* RANGE */
+           : page == PAGE_CHARACTER && index == 1u ? clamp(previous + e, 0, (int32_t)PRESET_CHR_TYPES - 1)   /* (0.71)
+                                                                                                    * TYPE */
+           : page == PAGE_SUB && index == 1u ? clamp(previous + e, 0, (int32_t)PRESET_SUB_WAVES - 1)   /* WAVE */
+           : page == PAGE_SUB && index == 2u ? clamp(previous + e, 0, (int32_t)PRESET_SUB_OCTS - 1)   /* OCTAVE */
            : page == PAGE_FLT_MOD && index == 2u ? clamp(previous / 2 * 2 + 2 * e, 0, (int32_t)PRESET_VEL_MAX)
                                                                                      /* (0.62) VEL, 2 a detent: a
                                                                                       * sound keeps it halved */
@@ -98,14 +102,16 @@ static void page_knob_turn(uint32_t page, uint32_t index, int32_t e)
     if (*value != previous) {
         set_dirty = 1;
         if (page == PAGE_OSC || page == PAGE_SHAPE || page == PAGE_MOD ||
-            IS_ENV_PAGE(page) || page == PAGE_FILTER || page == PAGE_FLT_MOD)
-                                             /* (0.37: the LFO and the envelope the sound's too; 0.52: the filter) */
+            IS_ENV_PAGE(page) || page == PAGE_FILTER || page == PAGE_FLT_MOD || page == PAGE_CHARACTER ||
+            page == PAGE_SUB)                /* (0.37: the LFO and the envelope the sound's too; 0.52: the filter;
+                                              * 0.71 CHARACTER, SUB) */
             ui.preset_edited |= (uint8_t)(1u << track_sel);
         if (page == PAGE_OSC && index == 2 && grav_controls_fm(*track_engine(track_sel)))
             controls_auto(track_sel);
     }
     param_text(page, index, *value, t);
-    app_say(page == PAGE_FX_HALL && active_page != page ? "HALL" : param_name(page, index), t);
+    app_say(page == PAGE_FX_HALL && active_page != page ? "HALL" :
+            page == PAGE_SUB && active_page != page && !index ? "SUB" : param_name(page, index), t);
 }
 
 /* ALGO: the engines a track left, their extra controls (and the preset they were), two a track, the latest
@@ -364,7 +370,8 @@ static void encoder_turn(uint32_t k, int32_t e)
      * changed routing, patch or operator can relabel the whole row. */
     if (param && !ui.step_mode && !ui.btn && !ui.splash_until && !ui.tracks_until &&
         !ui.patterns_until && !pb.open && !ui.show && !ui.logo && !ui.hint &&
-        (active_page == PAGE_FILTER || active_page == PAGE_FLT_MOD ||
+        (active_page == PAGE_FILTER || active_page == PAGE_FLT_MOD || active_page == PAGE_CHARACTER ||
+         active_page == PAGE_SUB ||
          (active_page == PAGE_OSC && !grav_controls_fm(*track_engine(track_sel))) ||
          (active_page == PAGE_ENV && !SYNTH_IS_DRUM(track_sel)))) {
         ui.redraw = redraw_before;

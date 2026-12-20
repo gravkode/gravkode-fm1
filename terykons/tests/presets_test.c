@@ -35,11 +35,16 @@ static void save(preset_bank_t *b, unsigned slot, const preset_t *p) {
     assert(preset_put(b, slot, p));
     assert(preset_store_flush(b) == 1);
 }
+/* the same sound: its bytes up to its CHARACTER and SUB, and those (0.71: one without them saved in 200 bytes, the
+ * record's rest erased: none, as all 0 is) */
+static int same(const preset_t *a, const preset_t *b) {
+    return !memcmp(a, b, PRESET_SIZE_070) && !memcmp(preset_chr(a), preset_chr(b), PRESET_CHR_N);
+}
 static void check_slots(preset_bank_t *b, const preset_t expected[64]) {
     assert(presets_valid(b));
     for (unsigned s = 0; s < 64; s++) {
         const preset_t *p = preset_user(b, s);
-        assert(p && !memcmp(p, &expected[s], sizeof *p));
+        assert(p && same(p, &expected[s]));
     }
 }
 int main(void) {
@@ -160,7 +165,7 @@ int main(void) {
         for (unsigned s = 0; s < 64; s++) {
             const preset_t *loaded = preset_user(&b, s);
             assert(loaded);
-            assert(!memcmp(loaded, rc == 1 && s == 0 ? &p : &expected[s], sizeof p));
+            assert(same(loaded, rc == 1 && s == 0 ? &p : &expected[s]));
         }
     }
     /* Legacy bank import survives interruption, retains all 64 slots and never replaces newer sounds. */
@@ -186,6 +191,47 @@ int main(void) {
     q = p; memset(q.name, 'A', 11); assert(!preset_valid(&q));
     q = p; q.name[0] = 1; assert(!preset_valid(&q));
     assert(!preset_get(&b, 0, 0, INT_MIN, &q));
+    /* (0.71) a synth sound's CHARACTER and SUB: saved whole (216 bytes) with any of them on, read back so; all 0,
+     * saved as 0.52..0.70 saved a sound (200 bytes, the record's rest erased), which a Terykons before reads too,
+     * read back as none; a sound 0.70 saved, read, none; out of range, or a drum's, refused; the factory's none */
+    memset(flash, 255, sizeof flash);
+    {
+        typedef struct { uint32_t magic; uint16_t slot, size; uint32_t seq, crc, hcrc; } head_t;
+        preset_t s;
+        preset_store_init(&b);
+        assert(preset_get(&b, 0, 0, 1, &s) && s.mod_set == PRESET_MOD && s.chr_set != PRESET_CHR);
+        for (unsigned i = 0; i < PRESET_CHR_N; i++) assert(preset_chr(&s)[i] == 0);
+        assert(preset_match(&b, &s) == 1);
+        s.chr_set = PRESET_CHR;
+        memset(s.chr, 0, sizeof s.chr);
+        assert(preset_valid(&s) && preset_match(&b, &s) == 1);   /* (all 0: the factory sound still) */
+        s.chr[PRESET_CHR_DRIVE] = 40;
+        s.chr[PRESET_CHR_TYPE] = 3;
+        s.chr[PRESET_CHR_DRIFT] = 100;
+        s.chr[PRESET_CHR_SUB] = 70;
+        s.chr[PRESET_CHR_WAVE] = 2;
+        s.chr[PRESET_CHR_OCT] = 1;
+        assert(preset_valid(&s) && preset_match(&b, &s) != 1);
+        save(&b, 3, &s);
+        p = s;
+        memset(p.chr, 0, sizeof p.chr);
+        save(&b, 4, &p);
+        const head_t *h3 = (const head_t *)flash, *h4 = (const head_t *)(flash + 256);
+        assert(h3->slot == 3 && h3->size == sizeof(preset_t) && h4->slot == 4 && h4->size == PRESET_SIZE_070);
+        for (unsigned i = sizeof(head_t) + PRESET_SIZE_070; i < 256; i++) assert(flash[256 + i] == 255);
+        preset_store_init(&b);
+        assert(presets_valid(&b));
+        assert(!memcmp(preset_user(&b, 3), &s, sizeof s));
+        assert(preset_user(&b, 4)->chr_set != PRESET_CHR);
+        assert(same(preset_user(&b, 4), &p));
+        q = s; q.chr[PRESET_CHR_TYPE] = PRESET_CHR_TYPES; assert(!preset_valid(&q));
+        q = s; q.chr[PRESET_CHR_WAVE] = PRESET_SUB_WAVES; assert(!preset_valid(&q));
+        q = s; q.chr[PRESET_CHR_OCT] = PRESET_SUB_OCTS; assert(!preset_valid(&q));
+        q = s; q.chr[PRESET_CHR_N - 1] = 101; assert(!preset_valid(&q));
+        q = s; q.chr_set = 0x3C; q.chr[PRESET_CHR_TYPE] = 200; assert(preset_valid(&q) && preset_chr(&q)[1] == 0);
+        assert(preset_get(&b, GRAV_ENGINE_BASS_DRUM, 1, 0, &q) && q.drum && preset_valid(&q));
+        q.chr_set = PRESET_CHR; memset(q.chr, 0, sizeof q.chr); assert(!preset_valid(&q));
+    }
     /* (0.63) a synth sound 0.37..0.51 saved (its 192 bytes: its LFO and envelope, no filter, the record's rest
      * erased) is read and valid, its SUSTAIN, CURVE, RANGE and VEL as they were then; so is the copy 0.52..0.57 made
      * of it tidying the log (200 bytes, the erased ones with it). 0.58..0.62 refused both for those erased bytes:
@@ -291,6 +337,6 @@ int main(void) {
         q.env_curve = (uint8_t)(51u << 2); assert(!preset_valid(&q));
         q = p; q.mod_set = 0; q.env_curve = 8; assert(preset_vel(&q) == 0u);   /* (one with no envelope: none) */
     }
-    puts("PASS: 216 factory sounds, 64 expanded slots, queue bounds, record cuts, compaction, wear, legacy import, LFO and envelope (SUSTAIN, CURVE, RANGE), VEL");
+    puts("PASS: 216 factory sounds, 64 expanded slots, queue bounds, record cuts, compaction, wear, legacy import, LFO and envelope (SUSTAIN, CURVE, RANGE), VEL, CHARACTER and SUB (200 bytes without them)");
     return 0;
 }

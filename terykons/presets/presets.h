@@ -16,6 +16,16 @@ enum { PRESET_CAT_SYNTH, PRESET_CAT_BASS, PRESET_CAT_LEAD, PRESET_CAT_PAD, PRESE
                                           * WORD BANK 6). Past the users' slots, so that no id moves; a step's sound
                                           * alone (the ELECTRO demo's), not in the browser, nor a track's preset */
 
+/* (0.71) a synth sound's CHARACTER and SUB pages (chr[]): DRIVE (0..100, 0: none), TYPE (PRESET_CHR_TYPES: WARM,
+ * TUBE, TAPE, DIRTY), DRIFT (0..100); SUB's LEVEL (0..100, 0: none), WAVE (SINE, TRIANGLE, SQUARE), OCTAVE (0: one
+ * down, 1: two). The rest reserved: 0 (each 0..100). All 0: the sound as it was, sample for sample */
+enum { PRESET_CHR_DRIVE, PRESET_CHR_TYPE, PRESET_CHR_DRIFT, PRESET_CHR_SUB, PRESET_CHR_WAVE, PRESET_CHR_OCT,
+       PRESET_CHR_USED };
+#define PRESET_CHR_N 15u
+#define PRESET_CHR_TYPES 4u
+#define PRESET_SUB_WAVES 3u
+#define PRESET_SUB_OCTS 2u
+
 /* A sound, independent of track/voice allocation, FX and patterns; since 0.37 with its LFO and envelope (a synth
  * track's MOD and ENV pages: mod_set PRESET_MOD; a sound saved before has none, and leaves the track's as they are). Drum and synth versions of an
  * engine have different controls: keep their presets separate. Names are at most ten ASCII characters (0.48: a
@@ -41,11 +51,16 @@ typedef struct {
                                           * its RANGE: 0 LONG, as before; 1 SHORT (0.58 refuses the sound). (0.62)
                                           * Bits 2..7 its filter's VEL / 2 (0..50: VEL 0..100, 0 as before; 0.61
                                           * refuses a sound with one) */
+    uint8_t chr_set;                     /* (0.71) PRESET_CHR: chr[] is its (a sound saved before, or a drum's: not;
+                                          * none, as it was made). A record saved before ends here: erased flash */
+    uint8_t chr[PRESET_CHR_N];
 } preset_t;
 #define PRESET_MOD 0xA5u
 #define PRESET_FLT 0x5Au
 #define PRESET_SIZE_036 184u             /* a sound as 0.22..0.36 saved it: up to mod_set (no LFO, no envelope) */
 #define PRESET_SIZE_051 192u             /* as 0.37..0.51 saved it: up to flt_set (no filter) */
+#define PRESET_CHR 0xC4u
+#define PRESET_SIZE_070 200u             /* as 0.52..0.70 saved it: up to chr_set (no CHARACTER, no SUB) */
 #define PRESET_LFO_DEFAULT {50, 0, 0}
 /* (0.58) a synth sound's envelope, whole: ATTACK, DECAY, RELEASE (env[]), SUSTAIN (0..100), CURVE (0 LIN, 1 EXP);
  * (0.59) RANGE: 0 LONG, the times as before (ATTACK, DECAY 20 ms a step, RELEASE 40), 1 SHORT (a tenth: 2, 4) */
@@ -90,6 +105,7 @@ const char *preset_place(uint32_t i);
 extern const char *const PRESET_CATEGORY[PRESET_CATEGORIES];
 int preset_match(const preset_bank_t *b, const preset_t *p);
 const uint8_t *preset_filter(const preset_t *p);   /* (0.52) its filter: its own, or open (one saved before) */
+const uint8_t *preset_chr(const preset_t *p);      /* (0.71) its CHARACTER and SUB: its own, or none (all 0) */
 void preset_env(const preset_t *p, uint8_t *env);  /* (0.58) its envelope's PRESET_ENV_N (one saved before: SUSTAIN
                                                     * 70, LIN) */
 void preset_env_put(preset_t *p, const uint8_t *env);
