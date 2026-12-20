@@ -1,0 +1,43 @@
+wait 700
+listen
+tap FX
+tap FX
+tap FX
+tap FX
+wait 240
+expect page 27
+expect param0 0
+expect param1 40
+expect param2 75
+shot bypass.png
+turn K1 35
+wait 240
+expect param0 35
+shot warm.png
+turn K1 65
+turn K2 -25
+turn K3 25
+wait 1500
+expect param0 100
+expect param1 15
+expect param2 100
+shot dirt.png
+tap SAVE
+wait 1600
+power
+wait 800
+tap FX
+tap FX
+tap FX
+tap FX
+wait 180
+expect page 27
+expect param0 100
+expect param1 15
+expect param2 100
+turn K4 1
+wait 450
+expect param0 100
+turn K1 -100
+wait 160
+expect param0 0

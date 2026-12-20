@@ -35,6 +35,7 @@ static uint32_t seq_midi_owed;
 
 /* the effect (0.32: HALL, TAPE, ECHO): its knobs (FX_*) and QUALITY; the audio interrupt reads them */
 static volatile int32_t fx_params[FX_N];
+static volatile int32_t master_color[3]; /* drive, warmth, parallel mix */
 static volatile int32_t fx_quality;      /* GRAV_FX_* */
 static const char *const QUALITY_NAME[GRAV_FX_QUALITIES] = {"DIGITAL", "VINTAGE", "CLEAN TAPE", "DIRTY TAPE"};
 
@@ -135,7 +136,8 @@ static const char *const PARAM_NAME[PAGE_N][3] = {
     [PAGE_DEMOS] = {"LOAD", "", ""},
     [PAGE_ENV_2] = {"SUSTAIN", "CURVE", "RANGE"},
     [PAGE_CLICK] = {"CLICK", "COLOR", ""},
-    [PAGE_BLE] = {"BLUETOOTH", "", ""}
+    [PAGE_BLE] = {"BLUETOOTH", "", ""},
+    [PAGE_MASTER] = {"DRIVE", "WARMTH", "MIX"}
 };
 static const char *const MIDI_IN_NAME[2] = {"SELECTED", "CHANNELS"};
 static const char *const CLOCK_NAME[4] = {"OFF", "IN", "OUT", "IN+OUT"};

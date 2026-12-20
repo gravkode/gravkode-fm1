@@ -69,6 +69,7 @@ static volatile int32_t *param_of(uint32_t page, uint32_t index)
     if (page == PAGE_FILTER || page == PAGE_FLT_MOD)   /* a synth track's filter */
         return SYNTH_IS_DRUM(track_sel) ? &no_param :
                &trk_flt[track_sel][(page == PAGE_FILTER ? 0u : 3u) + index % 3u];
+    if (page == PAGE_MASTER) return &master_color[index % 3u];
     static const uint8_t FX_SLOT[3][3] = {{FX_HALL, FX_HALL_TIME, FX_TONE}, {FX_N, FX_DIFFUSE, FX_MOD},
                                           {FX_ECHO, FX_ECHO_TIME, FX_FEEDBACK}};
     const uint32_t slot = FX_SLOT[(page - PAGE_FX_HALL) % 3u][index % 3u];
@@ -191,7 +192,7 @@ static const uint8_t TABS_GLO[] = {PAGE_GLO, PAGE_MIDI, PAGE_USB,
                                    PAGE_BLE,     /* (0.63; a build without Bluetooth: no page) */
 #endif
                                    PAGE_SCREEN, PAGE_DEMOS, PAGE_DEBUG};
-static const uint8_t TABS_FX[] = {PAGE_FX_HALL, PAGE_FX_TAPE, PAGE_FX_ECHO};
+static const uint8_t TABS_FX[] = {PAGE_FX_HALL, PAGE_FX_TAPE, PAGE_FX_ECHO, PAGE_MASTER};
 static const uint8_t TABS_ARP[] = {PAGE_ARP, PAGE_ARP_2};
 static const uint8_t TABS_SEL[] = {PAGE_MIXER, PAGE_PAN, PAGE_MIX_FLT};
 static const uint8_t TABS_HOME[] = {PAGE_HOME, PAGE_TEMPO};
@@ -575,5 +576,5 @@ static void quality_turn(int32_t e)
 
 static int fx_wanted(void)               /* the effect on: HALL's AMOUNT or ECHO's up */
 {
-    return fx_params[FX_HALL] > 0 || fx_params[FX_ECHO] > 0;
+    return fx_params[FX_HALL] > 0 || fx_params[FX_ECHO] > 0 || (master_color[0] && master_color[2]);
 }

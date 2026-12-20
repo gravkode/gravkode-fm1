@@ -19,6 +19,7 @@ typedef struct {
     float echo, feedback;                /* ECHO: AMOUNT (its send), FEEDBACK, 0..1 */
     uint8_t echo_time;                   /* ECHO: TIME, 0..GRAV_ECHO_TIMES - 1 */
     uint8_t quality;                     /* TAPE: QUALITY, GRAV_FX_* */
+    float drive, warmth, blend;          /* global master, 0..1 */
     float bpm;                           /* the tempo ECHO's TIME counts in */
 } grav_fx_params_t;
 

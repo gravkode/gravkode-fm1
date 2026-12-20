@@ -36,8 +36,8 @@ FM-1's own panel and screen; the settings and the pattern stay across a power cy
 ![The FM-1's panel in Terykons: MASTER the volume, SELECT the track, PRESET the sounds, ALGO the engine; K1 to K3 the page's three knobs, K4 the pattern; OCT- and OCT+ the octave (in step mode the pages of steps); the buttons FX the effect, SEL the mixer, ENV the envelope, LFO the modulation, EDIT the sound, GLO the settings, HOME and its TEMPO, SAVE (held: the presets), ARP the arpeggio, SEQ the steps, PLAY start and stop, REC recording; the white keys numbered 1 to 16, the steps in step mode; the first eight black keys S1 to S4 and D1 to D4, the tracks in step mode](img/panel.png "The panel")
 
 1. **Install** Terykons from the site's installer page in Chrome or Edge, over USB (section 1). It starts on HOME:
-   the mine by night. A new FM-1 comes with six demos in patterns 1 to 6: PLAY plays the first, DUB TECHNO; hold
-   HOME and press white key 2 to 6 for HYPNOTIC TECHNO, BREAKBEAT, ELECTRO, CLUB and AMBIENT (an FM-1 that ran
+   the mine by night. A new FM-1 comes with eight demos in patterns 1 to 8: PLAY plays the first, DUB TECHNO; hold
+   HOME and press white key 2 to 8 for HYPNOTIC TECHNO, BREAKBEAT, ELECTRO, CLUB, AMBIENT, INDUSTRIAL and HARD TECHNO (an FM-1 that ran
    Terykons before keeps its own: GLO's DEMOS page puts them into its empty patterns, section 4). A track's terricon
    rises once it has steps.
 2. **Play.** The keys play the selected track, S1 as it starts. SELECT picks the track: S1 to S4 are synths, D1 to
@@ -45,7 +45,7 @@ FM-1's own panel and screen; the settings and the pattern stay across a power cy
    OCT- and OCT+ change the octave.
 3. **Shape the sound.** EDIT opens the sound's pages (OSC first; EDIT again for the next). K1, K2 and K3 are the
    three knobs on the screen, on every page. ENV is the envelope, LFO the modulation, FX the effect (HALL, TAPE,
-   ECHO), SEL the mixer.
+   ECHO, MASTER), SEL the mixer.
 4. **Make a beat.** SEQ turns on step mode: every track's 16 steps on the screen, and the white keys are the
    selected track's steps. Tap a key to put its step on or off; the first eight black keys pick the track. PLAY
    starts and stops. Hold a step and turn K1, K2, K3 for its note, its velocity, how long it lasts.
@@ -128,7 +128,7 @@ From the top:
   on USB power. Terykons starts on HOME, the terricons (section 5).
 - **The tabs:** the pages of the open page's button, side by side, the one you are on filled in the theme's colour:
   EDIT's are the selected track's sound pages (OSC, the engine's own, a synth track's FILTER and FLT MOD, OUTPUT),
-  GLO's GLO, MIDI, USB, BT, SCREEN, DEMOS and DEBUG, FX's HALL, TAPE and ECHO, ARP's ARP and ARP 2, SEL's MIXER, PAN
+  GLO's GLO, MIDI, USB, BT, SCREEN, DEMOS and DEBUG, FX's HALL, TAPE, ECHO and MASTER, ARP's ARP and ARP 2, SEL's MIXER, PAN
   and FILTER, HOME's HOME and TEMPO (HOME's terricons have none: the whole screen is theirs), ENV's ENV and ENV 2;
   LFO's one. When the names do not fit in equal widths, each tab is as wide as its name. A 6-OP FM
   bank's 59 sound pages do not fit: a window of them round the one you are on, < and > at its ends, its place of how
@@ -169,7 +169,7 @@ From the top:
 | LFO | The MOD page: the selected synth track's LFO RATE, LFO DEPTH, LFO DEST |
 | ENV | The ENV page: the selected synth track's ATTACK, DECAY, RELEASE; again ENV 2: its SUSTAIN, CURVE, RANGE |
 | GLO | The GLO page: VOICES, VELOCITY, METRONOME; again MIDI (the tracks' channels, IN, CLOCK); again USB (the computer's inputs, the mix and each track on its own); again BT (Bluetooth MIDI, on or off); again SCREEN (THEME, the screen's colours; SKY; SHOW, the show, section 5); again DEMOS (the demos back into the empty patterns); again DEBUG (section 11). From another page it opens the one shown last. Hold GLO and turn SELECT to jump to any of them |
-| FX | The effect's pages, again for the next: HALL, TAPE, ECHO (section 7); held with SELECT, a jump. Half lit while the effect runs |
+| FX | The effect's pages, again for the next: HALL, TAPE, ECHO, MASTER (section 7); held with SELECT, a jump. Half lit while the effect runs |
 | ARP | The selected synth track's arpeggiator: ARP (MODE, RATE, OCTAVES), again ARP 2 (GATE, HOLD) (section 4); held with SELECT, a jump. Half lit while it is on |
 | EDIT | The sound: the selected track's sound pages, OSC → extra sound pages → FILTER → FLT MOD → OUTPUT and round, opening on the one last shown; a drum track's DRUM → SHAPE → CLICK → OUTPUT. Hold EDIT and turn SELECT to jump through them (a 6-OP FM bank has 59). Held with a white key: that step's locks cleared (section 5). In step mode the white keys stay the steps on these pages: a step held and a knob turned locks it. Held alone for 0.4 s: its hint (below); let go then, nothing |
 | SEL | The MIXER (section 4), from every page; SEL again: PAN (each track's place from left to right); again: FILTER (each track's filter, LP or HP); again: back to the page it was opened on (step mode as it was; from a sound page, the selected track's own, even if another track was chosen meanwhile). The keys mute and solo there in step mode too; a step held as SEL goes down: the mixer's knobs lock on it (section 5) |
@@ -688,26 +688,20 @@ settings are read.
 
 ### DEMOS (GLO again)
 
-![GLO's DEMOS page: DUB TECHNO, HYPNOTIC TECHNO, BREAKBEAT, ELECTRO, CLUB and AMBIENT, each with what it shows (STEP ECHOES, A RUMBLE, A DX BASS, ROBOT TALK, NEW SOUNDS, LONG NOTES) and the pattern K1 would put it into, INTO 1 to INTO 6](img/screen-demos.png "The DEMOS page")
+![DEMOS](img/screen-demos.png)
 
-Club, Warm and Industrial add 96 factory sounds. Turn PRESET and look for C, W and I after the original four sounds on each engine. CLUB replaces HOUSE in the demo list. On an existing instrument, turn K1 on GLO’s DEMOS page to load missing demos into unused slots. Saved patterns stay in place.
+Each demo has its own sounds, tempo, HALL and ECHO. These are the slots on a new FM-1. After an update, GLO → DEMOS → K1 adds missing demos to unused slots and preserves saved patterns.
 
-A new FM-1 (one with nothing saved yet) starts with six demos in patterns 1 to 6, each in another style, with a
-tempo and an effect of its own (HALL and ECHO, section 7): they become the song's as the demo comes in (turned while
-it plays, the demo keeps them). The first
-five give every note a sound of its own (a step's sound, section 5: a factory preset, its knobs locked over it), so
-they sound as made whatever sounds the tracks have, and their filter sweeps are a lock on each note, one a little
-further than the one before; AMBIENT plays the tracks' own sounds as a new FM-1 has them, three of its notes sounds
-of their own:
-
-| Pattern | Demo | What it shows |
+| Pattern | Demo | BPM |
 | --- | --- | --- |
-| 1 | DUB TECHNO, 120 | A Dm9 stab (CHORDS) off the beat and its echoes, written into the steps a dotted eighth apart, each quieter and darker (its velocity and CUTOFF); a sub (VA VCF), vinyl dust (PARTICLE), a grainy pad its LFO sways (GRAIN), a soft kick, a rim and hats, swung. Only the stab, the rim and the pad are sent to the effect: only they echo and ring |
-| 2 | HYPNOTIC TECHNO, 132 | Few sounds and the middle kept clear: a deep digital kick (SYN KICK) whose pitch falls from about 125 Hz to its body at 50 Hz, a rumble swelling after each (dark NOISE, its filter opening over the four bars), a vibraphone's motif of four notes every three steps against the four (6-OP: VIBE 1) through a band pass sweeping up; a blip once a bar and its echoes written into the steps, left and right (WAVESHAPING), wood in sevens (MODAL), a rim, clean hats on the off beats (the ring hat, more metal than noise), an open one once a bar |
-| 3 | BREAKBEAT, 120 | Electro breaks, deep and dark: a break (a deep kick off the grid, a snare with a body and its ghosts, dark hats on the off sixteenths, an open one every two bars), a plucked bass (6-OP: MORHOL TB1) whose riff answers itself in the second and fourth bars over a sub held under it (VA VCF), a brassy lead (WAVESHAPE) its resonant filter opening note by note over the four bars, a noise riser in the last bar |
-| 4 | ELECTRO, 124 | Two robots' words (SPEECH): a large one's UKRAINE ... WIN in the first bar of a pass and GRAVCODE DEVELOPMENT in that of the next (TERYKONS' words, a step's sound of their own, SHEVCHENKO), its ELECTRONIC on every pass, its MACHINE on one pass and a small one's SYNTHESIZER on the next (a condition on each, 1:2 and 2:2), DIGITAL after them; vowels stabbed through a band pass (SPEECH's formants, a vowel a note), an FM bass in octaves, a bell's bleeps and their echo, an 808-like kick off the beat, a snare, clean hats, a rim |
-| 5 | CLUB, 120 | Four bars on eight tracks. The kick and FM bass start together. CHORDS joins in bar two, then 6-OP FM and WAVESHAPE answer over closed and open hats. |
-| 6 | AMBIENT, 120 | Long notes, slow envelopes, no drums; S1 a STRING MACHINE's sound, three of the melody's notes glass and a bell |
+| 1 | DUB TECHNO · Afterglow | 120 |
+| 2 | HYPNOTIC TECHNO · Orbit | 132 |
+| 3 | BREAKBEAT · Splice | 120 |
+| 4 | ELECTRO · Relay | 126 |
+| 5 | CLUB · Updraft | 120 |
+| 6 | AMBIENT · First Light | 82 |
+| 7 | INDUSTRIAL · Foundry | 138 |
+| 8 | HARD TECHNO · Redline | 152 |
 
 They are ordinary patterns: play them, change them, clear them. GLO again after SCREEN opens DEMOS: each demo with
 its pattern, IN and its number where it is as it came, untouched; INTO and the pattern K1 would put it into
@@ -722,9 +716,11 @@ HALL and ECHO off).
 
 GLO once more opens DEBUG, the two cores' timings (section 11).
 
-### HALL, TAPE, ECHO (FX)
+### HALL, TAPE, ECHO, MASTER (FX)
 
-The effect's three pages, a lake under the terricons showing what it does: section 7.
+![MASTER](img/screen-master.png)
+
+The first three pages show the lake. The fourth FX page is **MASTER**. K1 DRIVE takes the stereo mix from soft saturation into heavy distortion above 65. K2 WARMTH softens the highs. K3 MIX blends in the processed sound. Zero DRIVE or MIX bypasses it. SAVE keeps these controls across patterns. Processing follows HALL and ECHO on the stereo output and USB 1–2. USB 3–10 stay dry. The miner’s expression follows DRIVE.
 
 ### ARP (ARP)
 
@@ -1179,7 +1175,7 @@ media: digital, vintage or tape. The tracks go into it by their SEND (the mixer,
 not send goes past it, dry. The echoes go on into the reverb; the reverb plays in stereo. A demo brings an effect of
 its own (section 4): turned while it plays, the demo keeps it.
 
-FX opens its pages; pressed again, the next: HALL, TAPE, ECHO, round (FX held, SELECT jumps among them). From another
+FX opens its pages; pressed again, the next: HALL, TAPE, ECHO, MASTER, round (FX held, SELECT jumps among them). From another
 page, FX goes back to the one shown last. Their tabs are over the lake, the selected track over its sky. Their three
 knobs are small, in the bottom band (as the mixer's); under them are ECHO's time as a note value and in milliseconds at
 the tempo, whether the effect is on, and CPU.

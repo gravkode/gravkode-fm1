@@ -30,6 +30,8 @@ wait 30
 expect page 6
 tap FX
 wait 30
+tap FX
+wait 30
 expect page 4
 tap FX
 wait 30
@@ -55,6 +57,8 @@ expect lake_drops 1
 expect lake_ripples 0
 expect lake_echoes 0
 # HALL: AMOUNT up: on; a note rings on after its release
+tap FX
+wait 30
 tap FX
 wait 30
 tap FX
@@ -140,6 +144,8 @@ tap FX
 wait 30
 tap FX
 wait 30
+tap FX
+wait 30
 expect page 5
 turn K1 2
 wait 30
@@ -156,6 +162,8 @@ turn K3 30
 wait 30
 said MOD 90
 # a tape plays too: HALL's AMOUNT up, a note, its tail
+tap FX
+wait 30
 tap FX
 wait 30
 tap FX
@@ -254,6 +262,8 @@ expect fx5 0
 expect fx_parts 3
 wait 3000
 expect fx_parts 2
+tap FX
+wait 30
 tap FX
 wait 30
 turn K1 -60

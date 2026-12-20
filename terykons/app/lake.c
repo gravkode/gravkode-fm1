@@ -170,8 +170,13 @@ static inline void lake_px(int32_t x, int32_t y, uint16_t c, uint16_t base, int3
 }
 
 /* the lake, its rows from LAKE_Y down to the page's foot (dy: the canvas's top row less the page's) */
+#include "miner.c"
 static void draw_lake(int32_t dy, uint32_t now)
 {
+    if (active_page == PAGE_MASTER) {
+        miner_draw(LAKE_Y + dy, now);
+        return;
+    }
     const float time = (float)(now % 600000u) * 0.001f;
     const float mod = (float)fx_params[FX_MOD] * 0.01f, tone = (float)fx_params[FX_TONE] * 0.01f;
     const float reach = 35.0f + 1.3f * (float)fx_params[FX_HALL_TIME];

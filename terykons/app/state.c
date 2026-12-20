@@ -255,9 +255,10 @@ enum {
     PAGE_ENV_2,                          /* (0.58) ENV again: the selected synth track's SUSTAIN, CURVE */
     PAGE_CLICK,                          /* (0.60) a drum track's: EDIT after SHAPE: CLICK, COLOR; 0.61 BODY, CLEAN */
     PAGE_BLE,                            /* (0.63) GLO again, after USB: Bluetooth MIDI on or off, its link */
+    PAGE_MASTER,                         /* master saturation after HALL and ECHO */
     PAGE_N
 };
-#define IS_FX_PAGE(p) ((p) >= PAGE_FX_HALL && (p) <= PAGE_FX_ECHO)
+#define IS_FX_PAGE(p) (((p) >= PAGE_FX_HALL && (p) <= PAGE_FX_ECHO) || (p) == PAGE_MASTER)
 #define IS_ARP_PAGE(p) ((p) == PAGE_ARP || (p) == PAGE_ARP_2)
 #define IS_ENV_PAGE(p) ((p) == PAGE_ENV || (p) == PAGE_ENV_2)
 #define IS_MIXER_PAGE(p) ((p) == PAGE_MIXER || (p) == PAGE_PAN || (p) == PAGE_MIX_FLT)   /* SEL's: the keys mute
@@ -274,7 +275,7 @@ static uint8_t env_page = PAGE_ENV;      /* (0.58) the ENV page shown last */
 static const char *const PAGE_NAME[PAGE_N] = {"OSC", "MOD", "ENV", "GLO", "HALL", "TAPE", "ECHO", "DEBUG",
                                               "HOME", "SHAPE", "DETAIL", "OUTPUT", "SCREEN", "MIXER", "ARP",
                                               "ARP 2", "TEMPO", "MIDI", "USB", "PAN", "FILTER",
-                                              "FLT MOD", "FILTER", "DEMOS", "ENV 2", "CLICK", "BT"};
+                                              "FLT MOD", "FILTER", "DEMOS", "ENV 2", "CLICK", "BT", "MASTER"};
 static const char *page_name(uint32_t page);
 static uint32_t engine_shown(void);          /* (sound.c) */
 static const char *drum_k3(uint32_t engine)   /* (0.61) a drum's CLICK page's K3, its third OSC byte: a snare's BODY,

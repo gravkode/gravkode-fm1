@@ -53,7 +53,7 @@ extern "C" int plat_cpu2_wait(void) { worker.join(); return 0; }
 static float g_vel, g_width;             // (0.62) the filters' VEL, the synth tracks' WIDTH, for every render
 static std::vector<int32_t> render(unsigned engine, unsigned voices, bool fx_on,
                                  bool dual, bool reject, bool offline, bool toggle, bool drums = false, bool extended = false,
-                                 float send = 1.0f, bool filter = false, bool mix = false) {
+                                 float send = 1.0f, bool filter = false, bool mix = false, float drive = 0.0f, float blend = 0.0f) {
     stmlib::Random::Seed(0x21);
     synth_t synth;
     grav_engine_t dsp;
@@ -68,6 +68,7 @@ static std::vector<int32_t> render(unsigned engine, unsigned voices, bool fx_on,
     fx.hall = fx_on ? 0.6f : 0.0f; fx.time = 0.5f; fx.tone = 0.55f; fx.diffuse = 0.7f; fx.mod = 0.6f;
     fx.echo = fx_on ? 0.5f : 0.0f; fx.feedback = 0.5f; fx.echo_time = 3; fx.bpm = 140.0f;
     fx.quality = engine % GRAV_FX_QUALITIES;
+    fx.drive = drive; fx.warmth = 0.4f; fx.blend = blend;
     std::vector<int32_t> result;
     for (unsigned b = 0; b < 40; ++b) {
         // Changes and steals occur while releases and reverb are still sounding.
@@ -774,7 +775,18 @@ int main() {
             return 1;
         }
     }
+    for (bool fx : {false, true}) {
+        const auto dry = render(2, 4, fx, false, false, false, false, true);
+        for (float drive : {0.0f, 0.3f, 1.0f})
+            for (float blend : {0.0f, 0.75f, 1.0f}) {
+                const auto single = render(2, 4, fx, false, false, false, false, true, false, 1, false, false, drive, blend);
+                const auto dual = render(2, 4, fx, true, false, false, true, true, false, 1, false, false, drive, blend);
+                assert(single == dual);
+                assert((single == dry) == (!drive || !blend));
+                ++comparisons;
+            }
+    }
     assert(dispatched > 0 && overlaps > 0);
-    std::printf("PASS: %u bit-exact comparisons (960 stock + 48 extended controls and drum clicks + 10 track sends + 64 filters + 48 mixer filters + 40 VEL and WIDTH) across 24 engines, 1..4 voices and 4 + 4 drums, FX off/on; send 0 bypasses the effect; WIDTH apart, none alike; "
+    std::printf("PASS: %u bit-exact comparisons (960 stock + 48 extended controls and drum clicks + 10 track sends + 64 filters + 48 mixer filters + 40 VEL and WIDTH + 18 master) across 24 engines, 1..4 voices and 4 + 4 drums, FX off/on; send 0 bypasses the effect; WIDTH apart, none alike; "
                 "%u real worker jobs, %u overlap observations\n", comparisons, dispatched, overlaps.load());
 }

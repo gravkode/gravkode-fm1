@@ -141,6 +141,11 @@ static void settings_capture(void)
     for (int i = 0; i < FX_N; ++i)
         set.fx[i] = (uint8_t)fx_params[i];
     set.fx_quality = (uint8_t)fx_quality;
+    /* Four reserved bytes keep the settings layout and the pattern FX independent. */
+    set.fx_reserved[0] = (uint8_t)master_color[0];
+    set.fx_reserved[1] = (uint8_t)master_color[1];
+    set.show_reserved[0] = (uint8_t)master_color[2];
+    set.show_reserved[1] = 0x66u;
     set.bpm = seq.bpm;
     set.pattern = seq.pattern;
 }
@@ -157,6 +162,7 @@ static int set_size_known(int n)
 /* a record an older version saved (loaded: its size): what it lacks at its defaults */
 static void settings_upgrade(settings_t *s, int loaded)
 {
+    if (loaded <= SET_SIZE_043) s->show_reserved[1] = 0;
     if (loaded <= SET_SIZE_021)              /* (before 0.22: no 6-op FM controls) */
         for (uint32_t t = 0; t < SYNTH_TRACKS; t++) grav_controls_init(&s->controls[t]);
     if (loaded == SET_SIZE_012)              /* (before 0.13, before the effect: its knobs at rest) */
@@ -347,6 +353,11 @@ void app_init(void)
     for (int i = 0; i < FX_N; ++i)
         fx_params[i] = set.fx[i];
     fx_quality = set.fx_quality;
+    const int color_saved = set.show_reserved[1] == 0x66u && percent_ok(set.fx_reserved, 2) &&
+                            set.show_reserved[0] <= 100u;
+    master_color[0] = color_saved ? set.fx_reserved[0] : 0;
+    master_color[1] = color_saved ? set.fx_reserved[1] : 40;
+    master_color[2] = color_saved ? set.show_reserved[0] : 75;
     synth_set_tracks(&synth, set.trk_voices);   /* (before the audio starts: no queue needed) */
 
     seq_init(&seq);
@@ -380,7 +391,7 @@ void app_init(void)
             set.pattern = 0;
             if (plat_store_save(OBJ_SETTINGS, &set, sizeof set) == 0)   /* (the tempo with it, at once) */
                 loaded = (int)sizeof set;
-        } else if (loaded <= 0 && demos_new) {   /* (0.57) a new FM-1, no settings saved yet: the demos in 1..6, and
+        } else if (loaded <= 0 && demos_new) {   /* (0.57) a new FM-1, no settings saved yet: the demos in 1..8, and
                                               * the settings saved (not new from now on, its patterns cleared or not) */
             for (uint32_t d = 0; d < DEMOS; d++) {
                 demo_build(d, &undo_pat);

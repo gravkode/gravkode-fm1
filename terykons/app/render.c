@@ -219,6 +219,8 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
         .tone = (float)fx_params[FX_TONE] * 0.01f, .diffuse = (float)fx_params[FX_DIFFUSE] * 0.01f,
         .mod = (float)fx_params[FX_MOD] * 0.01f, .echo = (float)fx_params[FX_ECHO] * 0.01f,
         .feedback = (float)fx_params[FX_FEEDBACK] * 0.01f, .echo_time = (uint8_t)fx_params[FX_ECHO_TIME],
+        .drive = (float)master_color[0] * 0.01f, .warmth = (float)master_color[1] * 0.01f,
+        .blend = (float)master_color[2] * 0.01f,
         .quality = (uint8_t)fx_quality, .bpm = (float)seq_bpm(&seq)
     };
 

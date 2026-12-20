@@ -1,5 +1,5 @@
-# The demos (0.57): a new FM-1 (nothing saved) starts with six patterns in 1..6, DUB TECHNO, HYPNOTIC TECHNO,
-# BREAKBEAT, ELECTRO, CLUB, AMBIENT, ordinary patterns, its settings saved with them; each with a tempo and an
+# The demos (0.57): a new FM-1 (nothing saved) starts with six patterns in 1..8, DUB TECHNO, HYPNOTIC TECHNO,
+# BREAKBEAT, ELECTRO, CLUB, AMBIENT, INDUSTRIAL, HARD TECHNO, ordinary patterns, its settings saved with them; each with a tempo and an
 # effect of its own (HALL and ECHO), the song's as it comes in, turned while it plays its own too. GLO's DEMOS (after SCREEN) shows each with its pattern; K1 puts
 # those missing into the empty patterns, one after another as a save goes, the sound going on: none overwritten (one
 # with a step on; the one playing only as it is saved), none twice (one there untouched, by its sum). The simulator
@@ -10,7 +10,7 @@ flash_dump out:new.bin
 listen
 expect patterns_used 0
 expect demo_at.1 -1
-# GLO six times: DEMOS, each demo where K1 would put it (1..6: the one playing is empty and saved)
+# GLO six times: DEMOS, each demo where K1 would put it (1..8: the one playing is empty and saved)
 tap GLO
 wait 30
 tap GLO
@@ -26,13 +26,13 @@ wait 100
 expect page 23
 said PAGE DEMOS, 6 OF 7
 shot demos-empty.png
-# K1: all six, into 1..6; the one playing (1) is DUB TECHNO at once, as saved, its tempo the song's; the undo kept is
+# K1: all eight, into 1..8; the one playing (1) is DUB TECHNO at once, as saved, its tempo the song's; the undo kept is
 # gone (its room)
 turn K1 1
 wait 30
 said DEMOS LOADING
 wait 1500
-said DEMOS IN 1 2 3 4 5 6
+said DEMOS IN 1 2 3 4 5 6 7 8
 expect demos_loading 0
 expect demo_at.1 0
 expect demo_at.2 1
@@ -40,10 +40,12 @@ expect demo_at.3 2
 expect demo_at.4 3
 expect demo_at.5 4
 expect demo_at.6 5
-expect patterns_used 63
+expect demo_at.7 6
+expect demo_at.8 7
+expect patterns_used 255
 expect pattern 0
 expect pattern_dirty 0
-expect locks 171
+expect locks 40
 expect bpm 120
 expect fx0 25
 expect fx1 50
@@ -54,10 +56,10 @@ shot demos-loaded.png
 # again: all there, nothing written
 turn K1 1
 wait 30
-said DEMOS IN 1 2 3 4 5 6
+said DEMOS IN 1 2 3 4 5 6 7 8
 wait 500
-expect bank_live 6
-# HYPNOTIC TECHNO (2) cleared, not saved yet: missing, its pattern not empty as saved: K1 puts it into 7, playing
+expect bank_live 8
+# HYPNOTIC TECHNO (2) cleared, not saved yet: missing, its pattern not empty as saved: K1 puts it into 9, playing
 turn K4 1
 wait 300
 expect pattern 1
@@ -80,12 +82,12 @@ tap PLAY
 wait 200
 turn K1 1
 wait 1500
-said DEMOS IN 1 7 3 4 5 6
-expect demo_at.2 6
+said DEMOS IN 1 9 3 4 5 6 7 8
+expect demo_at.2 8
 expect seq_playing 1
 expect pattern 1
 expect pattern_dirty 1
-expect patterns_used 125
+expect patterns_used 509
 expect bpm 132
 tap PLAY
 wait 300
@@ -94,30 +96,34 @@ wait 300
 expect pattern 2
 expect bpm 120
 expect fx0 30
-# a power-on: the demos stay, no new FM-1 (settings saved): 2 cleared (saved as it was left), 7 HYPNOTIC TECHNO
+# a power-on: the demos stay, no new FM-1 (settings saved): 2 cleared (saved as it was left), 9 HYPNOTIC TECHNO
 power
 wait 500
-expect patterns_used 125
+expect patterns_used 509
 expect demo_at.1 0
-expect demo_at.2 6
+expect demo_at.2 8
 expect demo_at.3 2
 expect demo_at.4 3
 expect demo_at.5 4
 expect demo_at.6 5
+expect demo_at.7 6
+expect demo_at.8 7
 # a new FM-1 as it comes (the flash as this test began): the demos at the power-on, the settings saved with them,
 # DUB TECHNO playing, at 120; a power-on again: nothing new
 demos_new 1
 flash_load out:new.bin
 power
 wait 500
-expect patterns_used 63
+expect patterns_used 255
 expect demo_at.1 0
 expect demo_at.2 1
 expect demo_at.3 2
 expect demo_at.4 3
 expect demo_at.5 4
 expect demo_at.6 5
-expect bank_live 6
+expect demo_at.7 6
+expect demo_at.8 7
+expect bank_live 8
 expect pattern 0
 expect pattern_dirty 0
 expect bpm 120
@@ -126,17 +132,17 @@ expect fx5 25
 shot demos-new.png
 power
 wait 500
-expect bank_live 6
-expect patterns_used 63
-# DUB TECHNO playing, HYPNOTIC TECHNO queued: both demos' sounds ready (14: the rim shared), so
+expect bank_live 8
+expect patterns_used 255
+# DUB TECHNO playing, HYPNOTIC TECHNO queued: both demos' sounds ready (15: the rim shared), so
 # that its first notes are its own from the start (0.57: room for 16); it comes in at its tempo
 tap PLAY
 wait 300
 expect seq_playing 1
-expect snd_ready 7
+expect snd_ready 8
 turn K4 1
 wait 300
-expect snd_ready 14
+expect snd_ready 15
 wait 8600
 expect pattern 1
 expect bpm 132
@@ -165,16 +171,16 @@ expect pattern 1
 expect fx0 20
 press HOME
 wait 30
-key 11 down 100 0
+key 14 down 100 0
 wait 30
-key 11 up
+key 14 up
 release HOME
 wait 1500
-expect pattern 6
+expect pattern 8
 expect fx0 20
 expect fx5 28
 # (0.58.1) UNDO of a paste brings the song's tempo and effect back with the pattern. Stopped: HYPNOTIC TECHNO copied;
-# pattern 7 (its own none) at TEMPO 100 with HALL off; HYPNOTIC TECHNO pasted into it: 132, its HALL (20, as turned);
+# pattern 9 (its own none) at TEMPO 100 with HALL off; HYPNOTIC TECHNO pasted into it: 132, its HALL (20, as turned);
 # UNDO: 100 and HALL off again; REDO: 132 and 20
 expect seq_playing 0
 press HOME
@@ -195,12 +201,12 @@ wait 30
 said COPY PATTERN 2
 press HOME
 wait 30
-key 11 down 100 0
+key 14 down 100 0
 wait 30
-key 11 up
+key 14 up
 release HOME
 wait 300
-expect pattern 6
+expect pattern 8
 expect page 8
 tap HOME
 wait 30
@@ -230,7 +236,7 @@ tap SEQ
 wait 30
 release HOME
 wait 30
-said UNDO PATTERN 7
+said UNDO PATTERN 9
 expect bpm 100
 expect fx0 0
 press HOME
@@ -239,7 +245,7 @@ tap SEQ
 wait 30
 release HOME
 wait 30
-said REDO PATTERN 7
+said REDO PATTERN 9
 expect bpm 132
 expect fx0 20
 # a demo pasted over a demo: DUB TECHNO (120, HALL 25) under HYPNOTIC TECHNO (132); UNDO: DUB TECHNO's own again

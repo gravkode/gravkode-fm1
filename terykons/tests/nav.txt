@@ -1,5 +1,5 @@
 # (0.50) The pages' tabs: under the header the pages of the open page's button, the open one filled (EDIT's the sound's,
-# GLO's seven, FX's three, ARP's two, SEL's MIXER and PAN, HOME's HOME and TEMPO); its button lit steady (its blink's
+# GLO's seven, FX's four, ARP's two, SEL's MIXER and PAN, HOME's HOME and TEMPO); its button lit steady (its blink's
 # speed told the page until 0.49); GLO, FX, ARP tapped on their own pages the next (when let go), held with SELECT a
 # jump among them, as EDIT's; LOCK mode: EDIT blinking on every page (lit, and the page's blink over it, until 0.49);
 # FX's and ARP's on: half lit. A 6-op FM's 59 pages (0.52: with FILTER and FLT MOD): a window of tabs round the open one, its place of how many.
@@ -40,11 +40,11 @@ turn SELECT -5 64
 release GLO
 wait 30
 expect page 7
-# FX: HALL, held with SELECT to ECHO, again HALL (round)
+# FX: HALL, held with SELECT to ECHO, MASTER, then HALL (round)
 tap FX
 wait 30
 expect page 4
-expect tabs 3
+expect tabs 4
 expect led.FX 2
 expect led.GLO 0
 press FX
@@ -52,6 +52,9 @@ turn SELECT 2
 release FX
 wait 30
 expect page 6
+tap FX
+wait 30
+expect page 27
 tap FX
 wait 30
 expect page 4
@@ -101,7 +104,7 @@ wait 30
 expect led.SEQ 2
 expect page 8
 tap EDIT
-wait 340
+wait 240
 expect step_mode 1
 expect page 0
 expect led.EDIT 2

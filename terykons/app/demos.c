@@ -1,26 +1,14 @@
 /* SPDX-License-Identifier: MPL-2.0
  * Copyright (C) 2026 Charles Vestal */
-/* The demos (0.57): six patterns a new FM-1 starts with in 1..6, each another style and its own tempo (the song's as it
- * comes in, SEQ_PAT_TEMPO): DUB TECHNO a chord's stab and its echoes written into the steps, each quieter and darker,
- * dust, a sub, a pad the LFO moves (only the stab, the rim and the pad sent to the effect: ECHO turned up, they echo,
- * nothing else); HYPNOTIC TECHNO a kick swept down to its body, a rumble swelling after it, a vibraphone's motif in
- * threes through a band pass opening over the bars, a blip and its echoes, wood in sevens, the middle kept clear;
- * BREAKBEAT a break, a plucked DX bass over a held sub, a brassy lead its filter opening, a riser;
- * ELECTRO two robots' words changing with the rounds (their conditions; 0.64: Terykons' own among them, UKRAINE WIN,
- * GRAVCODE DEVELOPMENT), vowels stabbed, an FM bass, an 808-like kit;
- * CLUB the Three bank on all eight tracks; AMBIENT long notes and slow envelopes. The first five take none of
- * the tracks' own sounds: they sound as made whatever those are. The first three give every note a sound of its own
- * (a step's, a factory preset's, its knobs locked over it); ELECTRO and CLUB give a track a sound and its knobs for
- * the whole pattern, a lock each (SEQ_STEP_ALL). Their automation is a lock on each note, a line from one value to
- * another (demo_ramp). GLO's DEMOS puts those missing into the empty patterns (patterns.c). Each is built here into
- * a pattern from a few lines, a character a step. (A part of app.c, included there in its order: one unit with the
- * parts before it.) */
-
-#define DEMOS 6u
-static const char *const DEMO_NAME[DEMOS] = {"DUB TECHNO", "HYPNOTIC TECHNO", "BREAKBEAT", "ELECTRO", "CLUB",
-                                             "AMBIENT"};
-static const char *const DEMO_SHOWS[DEMOS] = {"STEP ECHOES", "A RUMBLE", "A DX BASS", "ROBOT TALK",
-                                              "NEW SOUNDS", "LONG NOTES"};
+/* Eight arrangements. The pattern owns its sounds and sends. MASTER stays global. */
+#define DEMOS 8u
+_Static_assert(DEMOS <= 8u, "demo_want is a byte");
+static const char *const DEMO_NAME[DEMOS] = {
+    "DUB TECHNO", "HYPNOTIC TECHNO", "BREAKBEAT", "ELECTRO", "CLUB", "AMBIENT", "INDUSTRIAL", "HARD TECHNO"
+};
+static const char *const DEMO_SHOWS[DEMOS] = {
+    "AFTERGLOW", "ORBIT", "SPLICE", "RELAY", "UPDRAFT", "FIRST LIGHT", "FOUNDRY", "REDLINE"
+};
 
 #if defined(PLAT_HOST) && !defined(PLAT_WEB)
 static uint8_t demos_new = 0;            /* the simulator: a new FM-1 without them (its tests start empty);
@@ -30,8 +18,7 @@ static uint8_t demos_new = 0;            /* the simulator: a new FM-1 without th
 #endif
 
 enum { TS1, TS2, TS3, TS4, TD1, TD2, TD3, TD4 };   /* the tracks */
-enum { COND_1_2 = SEQ_COND_RATIO, COND_2_2, COND_4_4 = SEQ_COND_RATIO + 8u };   /* a step's condition: the A-th
-                                                                                      * of every B rounds */
+enum { COND_2_2 = SEQ_COND_RATIO + 1u };   /* second of two passes */
 
 /* a line of notes: '.' none, '-' the note before held a step longer, else a note, '0'..'9' then 'A'..'Z' that many
  * semitones above root */
@@ -86,37 +73,6 @@ static void demo_locks(seq_pattern_t *p, uint32_t t, uint32_t param, const char 
     }
 }
 
-static void demo_envelope(seq_pattern_t *p, uint32_t t, const char *adr)   /* ATTACK, DECAY, RELEASE on every note */
-{
-    for (uint32_t i = 0; i < 3u; i++) {
-        const char v[2] = {adr[i], 0};
-        demo_locks(p, t, SEQ_LK_ATTACK + i, v);
-    }
-}
-
-/* the track's note-th note (from 0) its own sound, a factory one (engine's id 0..3) */
-static void demo_sound(seq_pattern_t *p, uint32_t t, uint32_t note, uint32_t engine, int32_t id)
-{
-    for (uint32_t i = 0; i < SEQ_STEPS; i++)
-        if (p->track[t].step[i].on && !note--) {
-            (void)seq_lock_set_sound(p, t, i, engine, id);
-            return;
-        }
-}
-
-/* every note of the track a sound of its own, a factory one; and a knob's lock, the same, on every note */
-static void demo_voice(seq_pattern_t *p, uint32_t t, uint32_t engine, int32_t id)
-{
-    for (uint32_t i = 0; i < SEQ_STEPS; i++)
-        if (p->track[t].step[i].on)
-            (void)seq_lock_set_sound(p, t, i, engine, id);
-}
-static void demo_all(seq_pattern_t *p, uint32_t t, uint32_t param, int32_t value)
-{
-    for (uint32_t i = 0; i < SEQ_STEPS; i++)
-        if (p->track[t].step[i].on)
-            (void)seq_lock_set(p, t, i, param, value);
-}
 static void demo_one(seq_pattern_t *p, uint32_t t, uint32_t note, uint32_t param, int32_t value)   /* one note's */
 {
     for (uint32_t i = 0; i < SEQ_STEPS; i++)
@@ -170,23 +126,6 @@ static void demo_whole(seq_pattern_t *p, uint32_t t, uint32_t param, int32_t val
     (void)seq_lock_set(p, t, SEQ_STEP_ALL, param, value);
 }
 
-/* (0.64) a word of Terykons' own (SPEECH's SHEVCHENKO, its WORD BANK 6: UKRAINE, WIN, GRAVCODE, DEVELOPMENT) at a step
- * of its own, held len steps, note semitones above root; on the rounds its condition says, the line's notes not
- * playing then (a step whose condition fails plays nothing, the note before held its own length) */
-static void demo_word(seq_pattern_t *p, uint32_t t, uint32_t step, uint32_t len, uint32_t note, uint32_t word,
-                      uint32_t cond)
-{
-    seq_step_t *st = &p->track[t].step[step];
-    st->on = 1;
-    st->n = 1;
-    st->note[0] = (uint8_t)note;
-    st->vel = 110;
-    st->len = (uint8_t)len;
-    (void)seq_lock_set_sound(p, t, step, GRAV_ENGINE_SPEECH, PRESET_WORDS);
-    (void)seq_lock_set(p, t, step, SEQ_LK_OSC1, (int32_t)(word * 25u + 10u));   /* (MORPH: the word, a quarter each) */
-    (void)seq_lock_set(p, t, step, SEQ_LK_COND, (int32_t)cond);
-}
-
 static void demo_tempo(seq_pattern_t *p, uint32_t bpm)   /* its own tempo, the song's when it comes in */
 {
     p->flags |= SEQ_PAT_TEMPO;
@@ -207,315 +146,215 @@ static void demo_fx(seq_pattern_t *p, uint32_t hall, uint32_t time, uint32_t ech
     seq_pat_fx(p, FX_N) = GRAV_FX_DIGITAL;
 }
 
+/* C, W and I are the Three banks. The second hat of each pair is open.
+ * Lines shorter than four bars loop independently. */
+enum { C_BANK = PRESET_CLUB, W_BANK, I_BANK };
+static void demo_lane(seq_pattern_t *p, uint32_t track, uint32_t engine, int bank,
+                      int level, int send, int pan, uint32_t root, uint32_t velocity, const char *line)
+{
+    uint32_t length = 0;
+    while (length < SEQ_STEPS && line[length]) length++;
+    if (track >= TD1)
+        demo_hits(p, track, length, line);
+    else
+        demo_notes(p, track, length, root, velocity, line);
+    demo_track(p, track, engine, bank);
+    demo_whole(p, track, SEQ_LK_VOL, level);
+    demo_whole(p, track, SEQ_LK_SEND, send);
+    demo_whole(p, track, SEQ_LK_PAN, pan);
+}
+
 static void demo_build(uint32_t d, seq_pattern_t *p)
 {
     seq_defaults(p);
-    if (d == 0u) {                           /* DUB TECHNO, 120, D minor, a little swung: Dm9 stabbed off the beat, its
-                                              * echoes written into the steps (a dotted eighth apart, each quieter,
-                                              * the filter closing), a sub, dust, a grainy pad the LFO moves; the
-                                              * stab, the rim and the pad sent to the effect, nothing else */
+    if (d == 0u) {   /* Afterglow: D minor, answered by a distant electric piano */
         demo_tempo(p, 120);
-        demo_fx(p, 25, 50, 25, 45);
         p->swing = 55;
-        demo_hits(p, TD1, 16, "x...x...x...x...");
-        demo_voice(p, TD1, GRAV_ENGINE_BASS_DRUM, 2);          /* (VUHLEHIRSK: deep; rounder, shorter) */
-        demo_all(p, TD1, SEQ_LK_OSC0, 35);
-        demo_all(p, TD1, SEQ_LK_OSC1, 50);
-        demo_all(p, TD1, SEQ_LK_SEND, 0);
-        demo_hits(p, TD2, 16, "....x.......x...");
-        demo_voice(p, TD2, GRAV_ENGINE_SYN_SNARE, 1);          /* (YAMPIL: tight, tuned up, a rim) */
-        demo_all(p, TD2, SEQ_LK_TUNE, 64);
-        demo_hits(p, TD3, 16, "oo.ooo.ooo.ooo.o");
-        demo_voice(p, TD3, GRAV_ENGINE_HI_HAT, 1);             /* (ZARICHNE: closed) */
-        demo_all(p, TD3, SEQ_LK_SEND, 0);
-        demo_hits(p, TD4, 16, "..x...x...x...x.");
-        demo_voice(p, TD4, GRAV_ENGINE_HI_HAT, 1);             /* (the same, opened) */
-        demo_all(p, TD4, SEQ_LK_OSC1, 55);
-        demo_all(p, TD4, SEQ_LK_SEND, 0);
-        demo_notes(p, TS1, 32, 50, 127, "..0..0..0..0..0.......0..0..0..0");
-        demo_vel(p, TS1, "KFB85KFB8");                         /* (the stab, then its echoes) */
-        demo_voice(p, TS1, GRAV_ENGINE_CHORDS, 2);             /* (MARINKA: minor) */
-        demo_all(p, TS1, SEQ_LK_OSC2, 50);                     /* (CHORD: m9) */
-        demo_locks(p, TS1, SEQ_LK_CUTOFF, "CBA98CBA9");
-        demo_all(p, TS1, SEQ_LK_RESONANCE, 45);
-        demo_all(p, TS1, SEQ_LK_ENV_AMT, 65);
-        demo_envelope(p, TS1, "033");
-        demo_notes(p, TS2, 32, 38, 100, "0-----....0--...0-----....5--.3.");
-        demo_voice(p, TS2, GRAV_ENGINE_VA_VCF, 1);             /* (SHAKHOVE: sub) */
-        demo_envelope(p, TS2, "1K2");
-        demo_all(p, TS2, SEQ_LK_SEND, 0);
-        demo_notes(p, TS3, 64, 84, 60, "0---------------------------------------------------------------");
-        demo_voice(p, TS3, GRAV_ENGINE_PARTICLE, 1);           /* (SOLEDAR: dust) */
-        demo_envelope(p, TS3, "4K4");
-        demo_all(p, TS3, SEQ_LK_SEND, 0);
-        demo_all(p, TS3, SEQ_LK_VOL, 40);                      /* (its clicks far back) */
-        demo_notes(p, TS4, 64, 50, 50, "0-------------------------------7-------------------------------");
-        demo_voice(p, TS4, GRAV_ENGINE_GRAIN, 1);              /* (HRANITNE: low grain) */
-        demo_envelope(p, TS4, "CKC");
-        demo_all(p, TS4, SEQ_LK_LFO_RATE, 2);                  /* (its TIMBRE swaying, slowly) */
-        demo_all(p, TS4, SEQ_LK_LFO_DEPTH, 25);
-    } else if (d == 1u) {                    /* HYPNOTIC TECHNO, 132, A minor, few sounds, the middle kept clear: a deep
-                                              * kick (its pitch swept from ~125 Hz down to ~50 Hz, its body held) and a
-                                              * rumble swelling after it (dark noise); a vibraphone's motif of four
-                                              * notes every three steps through a band pass sweeping up over the bars
-                                              * (a DX patch); a blip a bar and its echoes written into the steps, each
-                                              * quieter and darker, left and right; wood in sevens, a rim, clean hats
-                                              * on the off beats, an open one once a bar; the kick and the rumble dry */
+        demo_fx(p, 25, 50, 25, 45);
+        demo_lane(p, TS1, GRAV_ENGINE_CHORDS, W_BANK, 91, 86, 40, 50, 112,
+                  "...0-.....0....." "......0--......." "...5-.....5....." "..3-.....0-.....");
+        demo_lane(p, TS2, GRAV_ENGINE_VA_VCF, W_BANK, 96, 0, 50, 26, 116,
+                  "..0--.0....C..0-" "..0--.0..3...7.." "..5--.5....C..5-" "..3-..3...7..C..");
+        demo_lane(p, TS3, GRAV_ENGINE_SIX_OP_2, W_BANK, 78, 72, 65, 62, 96,
+                  ".........7..A---" ".............3.." ".......C--..A..." "....7--......0--");
+        demo_lane(p, TS4, GRAV_ENGINE_SWARM, W_BANK, 58, 53, 48, 50, 86,
+                  "0---------------" "----------------" "5---------------" "3---------------");
+        demo_lane(p, TD1, GRAV_ENGINE_BASS_DRUM, W_BANK, 98, 0, 50, 0, 0,
+                  "X...X...X...X..." "X...X...X...X..o");
+        demo_lane(p, TD2, GRAV_ENGINE_SYN_SNARE, W_BANK, 68, 67, 62, 0, 0,
+                  "....x.......x..." "....x....o..x...");
+        demo_lane(p, TD3, GRAV_ENGINE_HI_HAT, W_BANK, 79, 18, 35, 0, 0,
+                  "..x...x...x..o.x" "..x..ox...x...x.");
+        demo_lane(p, TD4, GRAV_ENGINE_HI_HAT, W_BANK + 3, 70, 45, 70, 0, 0,
+                  "..............x." "......x.........");
+        demo_vel(p, TS1, "K9HI9IK");
+        demo_ramp(p, TS1, SEQ_LK_CUTOFF, 0, 4, 49, 86);
+        demo_ramp(p, TS1, SEQ_LK_CUTOFF, 5, 6, 71, 46);
+        demo_one(p, TS3, 4, SEQ_LK_COND, COND_2_2);
+    } else if (d == 1u) {   /* Orbit: 15 against 16, a second pulse in sevens */
         demo_tempo(p, 132);
-        demo_fx(p, 30, 40, 28, 43);
         p->swing = 52;
-        demo_hits(p, TD1, 16, "X...X...X...X...");
-        demo_voice(p, TD1, GRAV_ENGINE_SYN_KICK, 2);           /* (UKRAINSK: the digital kick, deep) */
-        demo_all(p, TD1, SEQ_LK_OSC0, 50);                     /* (TONE) */
-        demo_all(p, TD1, SEQ_LK_OSC1, 68);                     /* (DECAY: its body held ~100 ms) */
-        demo_all(p, TD1, SEQ_LK_SHAPE0, 80);                   /* (PUNCH: its pitch from ~125 Hz) */
-        demo_all(p, TD1, SEQ_LK_SHAPE1, 70);                   /* (SWEEP: down to its body in ~80 ms) */
-        demo_all(p, TD1, SEQ_LK_SHAPE2, 30);                   /* (DRIVE) */
-        demo_all(p, TD1, SEQ_LK_TUNE, 40);                     /* (G1, ~50 Hz) */
-        demo_all(p, TD1, SEQ_LK_SEND, 0);
-        demo_notes(p, TS2, 64, 33, 80, ".0--.0--.0--.0--.0--.0--.0--.0--.0--.0--.0--.0--.0--.0--.0--.0--");
-        demo_voice(p, TS2, GRAV_ENGINE_NOISE, 1);              /* (VUHLEDAR: dark) */
-        demo_envelope(p, TS2, "1.1");                          /* (swelling after the kick) */
-        demo_ramp(p, TS2, SEQ_LK_CUTOFF, 0, 11, 26, 44);
-        demo_ramp(p, TS2, SEQ_LK_CUTOFF, 12, 15, 44, 30);
-        demo_all(p, TS2, SEQ_LK_VOL, 90);
-        demo_all(p, TS2, SEQ_LK_SEND, 0);
-        demo_notes(p, TS1, 64, 57, 115, "0..7..3..C..0..7..3..C..0..7..3..C..0..7..3..C..0..7..3..C..0..7");
-        demo_vel(p, TS1, "KDGD");
-        demo_voice(p, TS1, GRAV_ENGINE_SIX_OP_2, 1);           /* (a DX vibraphone: VIBE 1) */
-        demo_all(p, TS1, SEQ_LK_OSC2, 57);
-        demo_envelope(p, TS1, "0.2");
-        demo_all(p, TS1, SEQ_LK_FLT_TYPE, 1);                  /* (band pass: thin, the middle clear) */
-        demo_ramp(p, TS1, SEQ_LK_CUTOFF, 0, 15, 40, 70);
-        demo_ramp(p, TS1, SEQ_LK_CUTOFF, 16, 21, 70, 45);
-        demo_all(p, TS1, SEQ_LK_RESONANCE, 50);
-        demo_all(p, TS1, SEQ_LK_PAN, 40);
-        demo_notes(p, TS3, 64, 81, 110, "...7..7..7..7......3..3..3..3......7..7..7..7......A..A..A..A...");
-        demo_vel(p, TS3, "KD94KD94KD94KD94");                  /* (the blip, then its echoes a dotted eighth apart) */
-        demo_voice(p, TS3, GRAV_ENGINE_WAVESHAPING, 1);        /* (OLHYNKA: soft) */
-        demo_locks(p, TS3, SEQ_LK_CUTOFF, "C964C964C964C964");
-        demo_locks(p, TS3, SEQ_LK_PAN, "3G3G3G3G3G3G3G3G");    /* (left, right) */
-        demo_envelope(p, TS3, "0.1");
-        demo_notes(p, TS4, 7, 76, 80, "0..5..7");
-        demo_voice(p, TS4, GRAV_ENGINE_MODAL, 1);              /* (LYMAN: wood) */
-        demo_all(p, TS4, SEQ_LK_OSC0, 45);
-        demo_envelope(p, TS4, "0.2");
-        demo_all(p, TS4, SEQ_LK_PAN, 20);
-        demo_hits(p, TD2, 16, "......x..x......");
-        demo_voice(p, TD2, GRAV_ENGINE_SYN_SNARE, 1);          /* (YAMPIL: tight, a rim) */
-        demo_all(p, TD2, SEQ_LK_TUNE, 78);
-        demo_all(p, TD2, SEQ_LK_PAN, 76);
-        demo_hits(p, TD3, 16, "o.X.o.X.o.X.o.X.");
-        demo_voice(p, TD3, GRAV_ENGINE_RING_HAT, 1);           /* (ZHELANNE: closed, clean) */
-        demo_all(p, TD3, SEQ_LK_SHAPE0, 20);                   /* (NOISE: metal more than noise) */
-        demo_all(p, TD3, SEQ_LK_OSC0, 55);                     /* (TONE) */
-        demo_all(p, TD3, SEQ_LK_OSC1, 28);
-        demo_all(p, TD3, SEQ_LK_PAN, 66);
-        demo_hits(p, TD4, 32, "..............x...............x.");
-        demo_voice(p, TD4, GRAV_ENGINE_RING_HAT, 2);           /* (MANHUSH: open, once a bar) */
-        demo_all(p, TD4, SEQ_LK_SHAPE0, 25);
-        demo_all(p, TD4, SEQ_LK_OSC1, 40);
-        demo_all(p, TD4, SEQ_LK_MIX_FLT, 40);
-    } else if (d == 2u) {                    /* BREAKBEAT, 120, G minor, electro breaks: a break (a deep kick off the
-                                              * grid, a snare and its ghosts, hats on the off sixteenths, an open one
-                                              * every two bars); a plucked bass (a DX patch: MORHOL TB1) its riff
-                                              * answered in the second and fourth bars, a sub held under it; a brassy
-                                              * lead its filter opening over the four bars; a noise riser into the loop.
-                                              * The kick, the bass and the sub dry */
-        demo_tempo(p, 120);
         demo_fx(p, 30, 40, 28, 43);
-        p->swing = 54;
-        demo_hits(p, TD1, 32, "X.........X.X.....X.......X..x..");
-        demo_voice(p, TD1, GRAV_ENGINE_BASS_DRUM, 2);          /* (VUHLEHIRSK: deep) */
-        demo_all(p, TD1, SEQ_LK_OSC0, 60);                     /* (TONE) */
-        demo_all(p, TD1, SEQ_LK_OSC1, 42);                     /* (DECAY: short, the bass after it) */
-        demo_all(p, TD1, SEQ_LK_SHAPE0, 85);                   /* (PUNCH) */
-        demo_all(p, TD1, SEQ_LK_SHAPE1, 75);                   /* (SWEEP) */
-        demo_all(p, TD1, SEQ_LK_SHAPE2, 50);                   /* (DRIVE) */
-        demo_all(p, TD1, SEQ_LK_SEND, 0);
-        demo_hits(p, TD2, 32, "....X..o.o..X..o....X..o....X.o.");
-        demo_voice(p, TD2, GRAV_ENGINE_SNARE_DRUM, 1);         /* (TORETSK: tight) */
-        demo_all(p, TD2, SEQ_LK_OSC0, 30);                     /* (TONE: its body) */
-        demo_all(p, TD2, SEQ_LK_OSC1, 45);                     /* (DECAY) */
-        demo_all(p, TD2, SEQ_LK_SHAPE0, 45);                   /* (SNAPPY: less wire) */
-        demo_all(p, TD2, SEQ_LK_SHAPE1, 40);                   /* (DRIVE) */
-        demo_all(p, TD2, SEQ_LK_TUNE, 44);
-        demo_all(p, TD2, SEQ_LK_MIX_FLT, 43);
-        demo_all(p, TD2, SEQ_LK_SEND, 45);
-        demo_hits(p, TD3, 16, ".o.x.o.x.o.x.o.X");
-        demo_voice(p, TD3, GRAV_ENGINE_HI_HAT, 1);             /* (ZARICHNE: closed) */
-        demo_all(p, TD3, SEQ_LK_OSC1, 25);                     /* (DECAY: short) */
-        demo_all(p, TD3, SEQ_LK_MIX_FLT, 38);                  /* (dark) */
-        demo_all(p, TD3, SEQ_LK_VOL, 65);
-        demo_all(p, TD3, SEQ_LK_PAN, 76);
-        demo_hits(p, TD4, 32, "..............................x.");
-        demo_voice(p, TD4, GRAV_ENGINE_RING_HAT, 2);           /* (MANHUSH: open) */
-        demo_all(p, TD4, SEQ_LK_MIX_FLT, 42);
-        demo_all(p, TD4, SEQ_LK_PAN, 24);
-        demo_notes(p, TS2, 64, 31, 100, "0..0.C..0..3.5..0..0.C..0..A.7.50..0.C..0..3.5..0..0.C..3..5.7.A");
-        demo_voice(p, TS2, GRAV_ENGINE_SIX_OP_1, 1);           /* (a DX bass: MORHOL TB1) */
-        demo_all(p, TS2, SEQ_LK_OSC2, 11);
-        demo_envelope(p, TS2, "0.1");
-        demo_all(p, TS2, SEQ_LK_SEND, 0);
-        demo_notes(p, TS4, 64, 31, 127, "0---------------0---------------0---------------0---------------");
-        demo_voice(p, TS4, GRAV_ENGINE_VA_VCF, 1);             /* (SHAKHOVE: sub) */
-        demo_envelope(p, TS4, "1.1");
-        demo_all(p, TS4, SEQ_LK_SEND, 0);
-        demo_notes(p, TS1, 64, 55, 100, "..................7..7..A.7.5.3...................7..7..A.7.C-A-");
-        demo_voice(p, TS1, GRAV_ENGINE_WAVESHAPING, 2);        /* (KRAMATORSK: brass) */
-        demo_envelope(p, TS1, "0.1");
-        demo_ramp(p, TS1, SEQ_LK_CUTOFF, 0, 99, 25, 65);       /* (the filter opening over the bars) */
-        demo_all(p, TS1, SEQ_LK_RESONANCE, 45);
-        demo_all(p, TS1, SEQ_LK_PAN, 70);
-        demo_all(p, TS1, SEQ_LK_VOL, 85);
-        demo_notes(p, TS3, 64, 48, 100, "................................................0123456789ABCDEF");
-        demo_voice(p, TS3, GRAV_ENGINE_NOISE, 3);              /* (SNIZHNE: air) */
-        demo_envelope(p, TS3, "0.1");
-        demo_ramp(p, TS3, SEQ_LK_CUTOFF, 0, 15, 15, 60);
-        demo_ramp(p, TS3, SEQ_LK_VOL, 0, 15, 25, 65);
-        demo_all(p, TS3, SEQ_LK_PAN, 30);
-    } else if (d == 3u) {                    /* ELECTRO, 124, F sharp minor, straight: an 808's kick off the beat, the
-                                              * bar's first a boom, a snare on two and four, clean hats, a rim; an FM
-                                              * bass in octaves, dry; two robots' words (SPEECH): a low one's
-                                              * UKRAINE ... WIN in the first bar of a round, GRAVCODE DEVELOPMENT in
-                                              * the next's (0.64: Terykons' own), its ELECTRONIC every round, its
-                                              * MACHINE one round and a high one's SYNTHESIZER the other (their
-                                              * conditions), DIGITAL after them; vowels
-                                              * stabbed through a band pass, a bell's bleeps and their echo. A track's
-                                              * sound and its knobs: a lock each for the whole pattern (demo_track,
-                                              * demo_whole) */
-        demo_tempo(p, 124);
-        demo_fx(p, 22, 35, 32, 40);
-        p->swing = 50;
-        demo_hits(p, TD1, 32, "X.....X...X.....X.....X..X...x..");
-        demo_track(p, TD1, GRAV_ENGINE_BASS_DRUM, 2);          /* (VUHLEHIRSK: deep, an 808's) */
-        demo_whole(p, TD1, SEQ_LK_TUNE, 38);                   /* (F sharp, 46 Hz) */
-        demo_locks(p, TD1, SEQ_LK_OSC1, "FBBFBBB");            /* (DECAY: a boom on the bar's first, the rest short) */
-        demo_whole(p, TD1, SEQ_LK_SHAPE2, 20);                 /* (DRIVE) */
-        demo_whole(p, TD1, SEQ_LK_CLICK, 40);
-        demo_whole(p, TD1, SEQ_LK_COLOR, 50);
-        demo_whole(p, TD1, SEQ_LK_SEND, 0);
-        demo_hits(p, TD2, 32, "....X.......X.......X.......X..o");
-        demo_track(p, TD2, GRAV_ENGINE_SNARE_DRUM, 1);         /* (TORETSK: tight) */
-        demo_whole(p, TD2, SEQ_LK_OSC2, 50);                   /* (BODY) */
-        demo_whole(p, TD2, SEQ_LK_SEND, 35);
-        demo_hits(p, TD3, 16, "xoxoxoxoxoxoxoxo");
-        demo_track(p, TD3, GRAV_ENGINE_HI_HAT, 1);             /* (ZARICHNE: closed) */
-        demo_whole(p, TD3, SEQ_LK_OSC0, 85);                   /* (TONE) */
-        demo_whole(p, TD3, SEQ_LK_OSC1, 22);                   /* (DECAY: a tick) */
-        demo_whole(p, TD3, SEQ_LK_OSC2, 100);                  /* (CLEAN) */
-        demo_whole(p, TD3, SEQ_LK_PAN, 70);
-        demo_whole(p, TD3, SEQ_LK_SEND, 0);
-        demo_hits(p, TD4, 32, "...x...x......x....x.......x..x.");
-        demo_track(p, TD4, GRAV_ENGINE_SYN_SNARE, 1);          /* (YAMPIL, tuned up: a rim) */
-        demo_whole(p, TD4, SEQ_LK_TUNE, 66);
-        demo_whole(p, TD4, SEQ_LK_MIX_FLT, 44);                /* (its top off) */
-        demo_whole(p, TD4, SEQ_LK_VOL, 80);
-        demo_whole(p, TD4, SEQ_LK_PAN, 25);
-        demo_whole(p, TD4, SEQ_LK_SEND, 60);
-        demo_notes(p, TS2, 64, 30, 127, "..00.C.00..C.0AC..00.C.0..0C..A7..00.C.00..C.0AC..00.C.0..0C.357");
-        demo_track(p, TS2, GRAV_ENGINE_FM, 2);                 /* (SHAKHTARSK: an FM bass, round) */
-        demo_whole(p, TS2, SEQ_LK_ATTACK, 0);
-        demo_whole(p, TS2, SEQ_LK_RELEASE, 1);
-        demo_whole(p, TS2, SEQ_LK_SEND, 0);
-        demo_notes(p, TS1, 64, 42, 110, "................0---------..........7-----------0-------5-------");
-        demo_track(p, TS1, GRAV_ENGINE_SPEECH, 3);             /* (SLOVIANSK: words) */
-        demo_whole(p, TS1, SEQ_LK_OSC2, 100);                  /* (the bank: the synthesizer's words) */
-        demo_locks(p, TS1, SEQ_LK_OSC1, "5HA4");               /* (ELECTRONIC, SYNTHESIZER, MACHINE, DIGITAL) */
-        demo_whole(p, TS1, SEQ_LK_OSC0, 40);                   /* (SPECIES: a large robot) */
-        demo_one(p, TS1, 1, SEQ_LK_OSC0, 70);                  /* (and a small one, every other round) */
-        demo_one(p, TS1, 1, SEQ_LK_COND, COND_2_2);
-        demo_one(p, TS1, 2, SEQ_LK_COND, COND_1_2);
+        demo_lane(p, TS1, GRAV_ENGINE_SIX_OP_2, C_BANK, 80, 54, 57, 60, 101,
+                  "0..7..3..A..7..");
+        demo_lane(p, TS2, GRAV_ENGINE_PHASE_DISTORTION, C_BANK, 96, 0, 50, 24, 117,
+                  ".0-..00..0-..07." ".0-..03..0-..0A." ".0-..00..0-..07." ".0-..0A..07..03.");
+        demo_lane(p, TS3, GRAV_ENGINE_STRING, W_BANK, 70, 61, 25, 60, 97,
+                  "..C..7.");
+        demo_lane(p, TS4, GRAV_ENGINE_SWARM, C_BANK, 64, 57, 66, 48, 94,
+                  "......0---......" "..........3---.." "......7---......" "..A---....7---..");
+        demo_lane(p, TD1, GRAV_ENGINE_SYN_KICK, C_BANK, 99, 0, 50, 0, 0,
+                  "X...X...X...X...");
+        demo_lane(p, TD2, GRAV_ENGINE_SYN_SNARE, W_BANK, 66, 32, 55, 0, 0,
+                  "....x.......x..o");
+        demo_lane(p, TD3, GRAV_ENGINE_RING_HAT, C_BANK, 73, 15, 30, 0, 0,
+                  "x.ox..x.x.ox..x.");
+        demo_lane(p, TD4, GRAV_ENGINE_RING_HAT, W_BANK + 3, 72, 20, 72, 0, 0,
+                  "..x...x...x...x.");
+        demo_ramp(p, TS2, SEQ_LK_CUTOFF, 0, 16, 44, 83);
+        demo_ramp(p, TS2, SEQ_LK_CUTOFF, 17, 99, 83, 47);
+        demo_locks(p, TS1, SEQ_LK_PAN, "5F6E8");
+    } else if (d == 2u) {   /* Splice: broken kick and ghost snares, a bass pickup into bar four */
+        demo_tempo(p, 120);
+        p->swing = 57;
+        demo_fx(p, 30, 40, 28, 43);
+        demo_lane(p, TS1, GRAV_ENGINE_WAVESHAPING, C_BANK, 79, 31, 41, 53, 103,
+                  ".........3.5-7.." "..C---....7.5..." ".........3.5-A.." "..C--..F..CA75..");
+        demo_lane(p, TS2, GRAV_ENGINE_SIX_OP_1, C_BANK, 98, 0, 50, 29, 119,
+                  "0--...0.C..0..3." "..0.0--...7..A7." "0--...0.C..0...3" "..5..5..7.A..C..");
+        demo_lane(p, TS3, GRAV_ENGINE_CHORDS, C_BANK, 76, 57, 62, 53, 102,
+                  "..0-.........0.." ".......0........" "..0-.........3.." ".....5....7-....");
+        demo_lane(p, TS4, GRAV_ENGINE_PARTICLE, I_BANK, 54, 50, 28, 69, 87,
+                  "..............0." "...7.......0...." "..............0." "......7..7.0.0.C");
+        demo_lane(p, TD1, GRAV_ENGINE_BASS_DRUM, C_BANK, 99, 0, 50, 0, 0,
+                  "X.....X.X..x...." "..X..x....X..X.." "X.....X.X..x...x" "..X.....X.X..xx.");
+        demo_lane(p, TD2, GRAV_ENGINE_SNARE_DRUM, I_BANK, 89, 28, 50, 0, 0,
+                  "....X..o....X.o." ".o..X....o..X..o" "....X..o....X..." "....X..o...oX.xx");
+        demo_lane(p, TD3, GRAV_ENGINE_HI_HAT, C_BANK, 79, 12, 35, 0, 0,
+                  "x.oxx.oxx.oxx.xo" "xo.xx.oxxo.xx.oo");
+        demo_lane(p, TD4, GRAV_ENGINE_RING_HAT, C_BANK + 3, 64, 42, 69, 0, 0,
+                  "..x.......x....." "......x.......x.");
+        demo_locks(p, TD2, SEQ_LK_OSC1, "E6G5");
+        demo_ramp(p, TS1, SEQ_LK_CUTOFF, 6, 99, 45, 89);
+        demo_one(p, TS4, 0, SEQ_LK_COND, COND_2_2);
+    } else if (d == 3u) {   /* Relay: alternating robot phrases over a syncopated pulse */
+        demo_tempo(p, 126);
+        p->swing = 51;
+        demo_fx(p, 18, 34, 29, 38);
+        demo_lane(p, TS1, GRAV_ENGINE_SPEECH, C_BANK, 84, 44, 50, 42, 110,
+                  "0-----..7----..." "................" "0-----..5----..." "................");
+        demo_lane(p, TS2, GRAV_ENGINE_FM, C_BANK, 99, 0, 50, 30, 118,
+                  "0..0..C..03..7.." "..0C..0.7..A..3." "0..0..C..03..7.." "..0C..0.A.7.3.1.");
+        demo_lane(p, TS3, GRAV_ENGINE_CHIPTUNE, C_BANK, 72, 46, 69, 66, 96,
+                  "................" "..0.7.A.C...A7.." "................" "..3.7.A.F..CA7..");
+        demo_lane(p, TS4, GRAV_ENGINE_SIX_OP_3, C_BANK, 76, 38, 33, 54, 105,
+                  "......0......3.." ".....7....3....." "......0......7.." ".....A....7.....");
+        demo_lane(p, TD1, GRAV_ENGINE_SYN_KICK, W_BANK, 100, 0, 50, 0, 0,
+                  "X..x..X...X....." "X.....X..x...X..");
+        demo_lane(p, TD2, GRAV_ENGINE_SYN_SNARE, C_BANK, 96, 33, 52, 0, 0,
+                  "....X.......X..." "....X.......X..o");
+        demo_lane(p, TD3, GRAV_ENGINE_HI_HAT, C_BANK, 78, 11, 33, 0, 0,
+                  "xox.xx.oxox.xx.o");
+        demo_lane(p, TD4, GRAV_ENGINE_RING_HAT, I_BANK, 62, 55, 68, 0, 0,
+                  "...x...o..x...o." "...x......x..x..");
+        demo_whole(p, TS1, SEQ_LK_OSC2, 100);
+        demo_locks(p, TS1, SEQ_LK_OSC1, "27CH");
         demo_whole(p, TS1, SEQ_LK_ATTACK, 0);
-        demo_whole(p, TS1, SEQ_LK_RELEASE, 5);
-        demo_whole(p, TS1, SEQ_LK_CUTOFF, 78);
-        demo_whole(p, TS1, SEQ_LK_VOL, 75);
-        demo_whole(p, TS1, SEQ_LK_SEND, 45);
-        demo_word(p, TS1, 0, 8, 42, 0, COND_1_2);              /* (0.64) the first bar's, UKRAINE ... WIN on a */
-        demo_word(p, TS1, 12, 4, 49, 1, COND_1_2);             /* round, GRAVCODE DEVELOPMENT on the next */
-        demo_word(p, TS1, 2, 6, 47, 2, COND_2_2);
-        demo_word(p, TS1, 8, 8, 42, 3, COND_2_2);
-        demo_notes(p, TS4, 32, 54, 100, ".......7-.....5-.......A-..7-...");
-        demo_track(p, TS4, GRAV_ENGINE_SPEECH, 2);             /* (HORLIVKA: formants) */
-        demo_locks(p, TS4, SEQ_LK_OSC1, "28FC");               /* (a vowel a note) */
-        demo_whole(p, TS4, SEQ_LK_ATTACK, 0);
-        demo_whole(p, TS4, SEQ_LK_RELEASE, 2);
-        demo_whole(p, TS4, SEQ_LK_FLT_TYPE, 1);                /* (band pass) */
-        demo_whole(p, TS4, SEQ_LK_CUTOFF, 60);
-        demo_whole(p, TS4, SEQ_LK_RESONANCE, 15);
-        demo_whole(p, TS4, SEQ_LK_PAN, 28);
-        demo_whole(p, TS4, SEQ_LK_SEND, 50);
-        demo_notes(p, TS3, 64, 78, 127, "..........................0..7............................7..0..");
-        demo_track(p, TS3, GRAV_ENGINE_FM, 1);                 /* (SVIATOHIRSK: a sine bell) */
-        demo_whole(p, TS3, SEQ_LK_ATTACK, 0);
-        demo_whole(p, TS3, SEQ_LK_RANGE, 1);                   /* (SHORT) */
-        demo_whole(p, TS3, SEQ_LK_DECAY, 70);
-        demo_whole(p, TS3, SEQ_LK_SUSTAIN, 0);
-        demo_whole(p, TS3, SEQ_LK_CURVE, 1);
-        demo_whole(p, TS3, SEQ_LK_PAN, 74);
-        demo_whole(p, TS3, SEQ_LK_SEND, 70);
-    } else if (d == 4u) {                    /* CLUB, 120 BPM. Four bars, adding layers. */
+        demo_whole(p, TS1, SEQ_LK_RELEASE, 4);
+        demo_locks(p, TS3, SEQ_LK_PAN, "5F5F5F5F");
+    } else if (d == 4u) {   /* Updraft: F minor, a descending bass and an ascending answer */
         demo_tempo(p, 120);
-        demo_fx(p, 0, 40, 0, 35);
-        demo_notes(p, TS1, 64, 53, 118, "..................2-.2....2-.0....2-.2....5-.0....2-.2....2-.0..");
-        demo_track(p, TS1, GRAV_ENGINE_CHORDS, PRESET_CLUB);
-        demo_whole(p, TS1, SEQ_LK_VOL, 100);
-        demo_whole(p, TS1, SEQ_LK_SEND, 0);
-        demo_vel(p, TS1, "JFJFJFJFJFJF");
-        demo_notes(p, TS2, 64, 29, 115, ".2-2..E5.2-9..5-.2-2..E5.2-9..0-.2-2..E5.2-9..5-.2-2..E5.2-9..0-");
-        demo_track(p, TS2, GRAV_ENGINE_FM, PRESET_CLUB);
-        demo_whole(p, TS2, SEQ_LK_VOL, 100);
-        demo_whole(p, TS2, SEQ_LK_SEND, 0);
-        demo_vel(p, TS2, "IIGIIIGIIGIIIGIIGIIIGIIGIIIG");
-        demo_notes(p, TS3, 64, 65, 91, "...................................9...5.0....2....9...5.0....2.");
-        demo_track(p, TS3, GRAV_ENGINE_SIX_OP_2, PRESET_CLUB);
-        demo_whole(p, TS3, SEQ_LK_VOL, 82);
-        demo_whole(p, TS3, SEQ_LK_SEND, 0);
-        demo_notes(p, TS4, 64, 67, 85, "................................0-...3-.5-..7-..0-...3-.5-..0-..");
-        demo_track(p, TS4, GRAV_ENGINE_WAVESHAPING, PRESET_CLUB);
-        demo_whole(p, TS4, SEQ_LK_VOL, 86);
-        demo_whole(p, TS4, SEQ_LK_SEND, 0);
-        demo_notes(p, TD1, 64, 36, 116, "0...0...0...0...0...0...0...0...0...0...0...0...0...0...0...0...");
-        demo_track(p, TD1, GRAV_ENGINE_BASS_DRUM, PRESET_CLUB);
-        demo_whole(p, TD1, SEQ_LK_VOL, 97);
-        demo_whole(p, TD1, SEQ_LK_SEND, 0);
-        demo_vel(p, TD1, "IHHHIHHHIHHHIHHH");
-        demo_notes(p, TD2, 64, 55, 106, "....0.......0.......0.......0..0....0.......0.......0.......0..0");
-        demo_track(p, TD2, GRAV_ENGINE_SNARE_DRUM, PRESET_CLUB);
-        demo_whole(p, TD2, SEQ_LK_VOL, 94);
-        demo_whole(p, TD2, SEQ_LK_SEND, 0);
-        demo_vel(p, TD2, "HIHIAHIHIA");
-        demo_notes(p, TD3, 64, 60, 93, "0.00.0.00.00.0.00.00.0.00.00.0.00.00.0.00.00.0.00.00.0.00.00.0.0");
-        demo_track(p, TD3, GRAV_ENGINE_HI_HAT, PRESET_CLUB);
-        demo_whole(p, TD3, SEQ_LK_VOL, 96);
-        demo_whole(p, TD3, SEQ_LK_SEND, 0);
-        demo_vel(p, TD3, "FF999FF999FF999FF999FF999FF999FF999FF999");
-        demo_notes(p, TD4, 64, 60, 99, "......0-......0-......0-......0-......0-......0-......0-......0-");
-        demo_track(p, TD4, GRAV_ENGINE_HI_HAT, PRESET_OPEN);
-        demo_whole(p, TD4, SEQ_LK_VOL, 83);
-        demo_whole(p, TD4, SEQ_LK_SEND, 0);
-    } else {                                 /* AMBIENT, 120, D major, no drums: long notes, slow envelopes; the
-                                              * melody's
-                                              * notes on STRING, three of them a sound of their own (glass, a bell),
-                                              * S1 a STRING MACHINE's */
-        demo_tempo(p, 120);
-        demo_fx(p, 45, 70, 25, 50);
-        demo_notes(p, TS3, 64, 47, 110, "3-------------------------------0-------------------------------");
-        demo_locks(p, TS3, SEQ_LK_OSC2, "FA");                /* (M9, m9) */
-        demo_locks(p, TS3, SEQ_LK_OSC0, "8");
-        demo_locks(p, TS3, SEQ_LK_OSC1, "6");
-        demo_envelope(p, TS3, "CKA");
-        demo_notes(p, TS2, 64, 35, 80, "3-------------------------------0-------------------------------");
-        demo_locks(p, TS2, SEQ_LK_OSC0, "4");
-        demo_envelope(p, TS2, "8KA");
-        demo_notes(p, TS1, 64, 57, 110, "0---------------------------------------------------------------");
-        demo_sound(p, TS1, 0, GRAV_ENGINE_STRING_MACHINE, 1);  /* (SEREBRIANKA: soft) */
-        demo_envelope(p, TS1, "KKK");
-        demo_notes(p, TS4, 64, 62, 60, "4-....7-..2-....0---......9-..7.C-....9-..7-....4---....2-....0.");
-        demo_sound(p, TS4, 4, GRAV_ENGINE_MODAL, 3);           /* (KOSTIANTYNIVKA: glass) */
-        demo_sound(p, TS4, 6, GRAV_ENGINE_FM, 1);              /* (SVIATOHIRSK: a bell) */
-        demo_sound(p, TS4, 9, GRAV_ENGINE_MODAL, 3);
-        demo_envelope(p, TS4, "0AC");
+        p->swing = 54;
+        demo_fx(p, 21, 42, 17, 32);
+        demo_lane(p, TS1, GRAV_ENGINE_CHORDS, C_BANK, 94, 47, 43, 48, 116,
+                  "..5..5-....5..5." "..1..1-....1...." "..8..8-....8..8." "..3..3-...0..3..");
+        demo_lane(p, TS2, GRAV_ENGINE_VA_VCF, C_BANK, 99, 0, 50, 24, 119,
+                  ".5-.5..H.5-.5..8" ".1-.1..D.1-.1..3" ".8-.8..K.8-.8..A" ".3-.3..F.3..0.3.");
+        demo_lane(p, TS3, GRAV_ENGINE_SIX_OP_2, C_BANK, 82, 50, 63, 65, 101,
+                  ".......0..3..7.." ".......8..7..3.." ".......A..C..F.." "....C--.A.7..3..");
+        demo_lane(p, TS4, GRAV_ENGINE_STRING_MACHINE, W_BANK, 65, 42, 47, 48, 89,
+                  "5---------------" "1---------------" "8---------------" "3-------0-------");
+        demo_lane(p, TD1, GRAV_ENGINE_BASS_DRUM, C_BANK, 99, 0, 50, 0, 0,
+                  "X...X...X...X..." "X...X...X...X..o");
+        demo_lane(p, TD2, GRAV_ENGINE_SYN_SNARE, C_BANK, 92, 34, 50, 0, 0,
+                  "....X.......X..." "....X.......X.o.");
+        demo_lane(p, TD3, GRAV_ENGINE_HI_HAT, C_BANK, 85, 12, 32, 0, 0,
+                  ".o.x.o.x.o.xx..x" ".o.x.o.x.o.x.oox");
+        demo_lane(p, TD4, GRAV_ENGINE_HI_HAT, C_BANK + 3, 79, 24, 68, 0, 0,
+                  "..x...x...x...x.");
+        demo_vel(p, TS1, "KDGKJDFKDGKJDHJ");
+        demo_ramp(p, TS1, SEQ_LK_CUTOFF, 0, 9, 59, 88);
+        demo_ramp(p, TS1, SEQ_LK_CUTOFF, 10, 99, 85, 54);
+        demo_one(p, TD2, 4, SEQ_LK_COND, COND_2_2);
+    } else if (d == 5u) {   /* First Light: suspended fifths, glass and a slow choir */
+        demo_tempo(p, 82);
+        p->swing = 50;
+        demo_fx(p, 48, 78, 23, 48);
+        demo_lane(p, TS1, GRAV_ENGINE_SIX_OP_3, W_BANK, 91, 65, 44, 50, 99,
+                  "0---------------" "----------------" "5---------------" "3---------------");
+        demo_lane(p, TS2, GRAV_ENGINE_FM, W_BANK, 81, 14, 50, 26, 89,
+                  "0---------------" "7---------------" "5---------------" "3-------A-------");
+        demo_lane(p, TS3, GRAV_ENGINE_GRAIN, W_BANK, 77, 65, 64, 57, 94,
+                  "....0-----------" "--------3-------" "----5-----------" "--------0-------");
+        demo_lane(p, TS4, GRAV_ENGINE_MODAL, W_BANK, 87, 78, 32, 62, 89,
+                  "0---......7--..." "...C---.......A." "....F--..C--...." "..7---.....3--..");
+        demo_whole(p, TS2, SEQ_LK_SUSTAIN, 79);
+        demo_whole(p, TS2, SEQ_LK_ATTACK, 14);
+        demo_whole(p, TS2, SEQ_LK_RANGE, 0);
+        demo_whole(p, TS2, SEQ_LK_RELEASE, 18);
+        demo_locks(p, TS3, SEQ_LK_OSC0, "6D8B");
+        demo_locks(p, TS4, SEQ_LK_PAN, "5FG57G5C");
+        demo_one(p, TS4, 4, SEQ_LK_COND, COND_2_2);
+    } else if (d == 6u) {   /* Foundry: machine strikes in twelve over a half-time backbeat */
+        demo_tempo(p, 138);
+        p->swing = 53;
+        demo_fx(p, 23, 37, 20, 34);
+        demo_lane(p, TS1, GRAV_ENGINE_MODAL, I_BANK, 81, 55, 61, 51, 114,
+                  "0..0...1..7.");
+        demo_lane(p, TS2, GRAV_ENGINE_SIX_OP_1, I_BANK, 93, 0, 50, 27, 115,
+                  "0-..0..C..1..0-." "0..0..C..0..7.1." "0-..0..C..1..0-." "0..0..C..7..6.1.");
+        demo_lane(p, TS3, GRAV_ENGINE_GRAIN, I_BANK, 62, 46, 33, 51, 96,
+                  "............0---" "--------........" "............1---" "----7---........");
+        demo_lane(p, TS4, GRAV_ENGINE_PARTICLE, I_BANK, 68, 28, 70, 63, 103,
+                  "..0..7...1...C.." "..0..7...1..C.7.");
+        demo_lane(p, TD1, GRAV_ENGINE_SYN_KICK, I_BANK, 96, 0, 50, 0, 0,
+                  "X..x..X...X..X.." "X...X..x..X.X..x");
+        demo_lane(p, TD2, GRAV_ENGINE_SYN_SNARE, I_BANK, 94, 23, 50, 0, 0,
+                  "........X.....o." "....o...X....x..");
+        demo_lane(p, TD3, GRAV_ENGINE_RING_HAT, I_BANK, 72, 12, 34, 0, 0,
+                  "x.ox..xox.ox..xo");
+        demo_lane(p, TD4, GRAV_ENGINE_RING_HAT, I_BANK + 3, 60, 52, 71, 0, 0,
+                  "......x........x" "..........x.....");
+        demo_locks(p, TS1, SEQ_LK_PAN, "4F9C");
+        demo_vel(p, TS1, "KFHI");
+        demo_ramp(p, TS2, SEQ_LK_CUTOFF, 0, 99, 46, 89);
+        demo_locks(p, TD2, SEQ_LK_TUNE, "HE8FD");
+    } else if (d == 7u) {   /* Redline: short kicks, offbeat acid, a one-beat hole and a pickup roll */
+        demo_tempo(p, 152);
+        p->swing = 50;
+        demo_fx(p, 13, 26, 9, 27);
+        demo_lane(p, TS1, GRAV_ENGINE_CHORDS, I_BANK, 77, 27, 56, 41, 112,
+                  "...0..0....1..0." "...0..0..7...6.." "...0..0....1..0." "...0..0.........");
+        demo_lane(p, TS2, GRAV_ENGINE_VA_VCF, I_BANK, 93, 0, 50, 29, 118,
+                  ".00..0C..00..01." ".00..0C..00..76." ".00..0C..00..01." ".00..0C..76..1..");
+        demo_lane(p, TS3, GRAV_ENGINE_WAVESHAPING, I_BANK, 68, 30, 33, 53, 104,
+                  "................" "..C..C..D..C..76" "................" "..C..D..I..J....");
+        demo_lane(p, TS4, GRAV_ENGINE_NOISE, I_BANK, 53, 41, 63, 64, 100,
+                  "...............0" "................" "...............0" "........0-0-0---");
+        demo_lane(p, TD1, GRAV_ENGINE_BASS_DRUM, I_BANK, 100, 0, 50, 0, 0,
+                  "X...X...X...X..." "X...X...X...X..x" "X...X...X...X..." "X...X...X.....xx");
+        demo_lane(p, TD2, GRAV_ENGINE_SNARE_DRUM, I_BANK, 90, 21, 51, 0, 0,
+                  "....X.......X..." "....X.......X..o" "....X.......X..." "....X...o.x.xXXX");
+        demo_lane(p, TD3, GRAV_ENGINE_HI_HAT, I_BANK, 79, 7, 32, 0, 0,
+                  "xoxoxoxoxoxoxoxo" "xoxoxoxoxoxoxoxx");
+        demo_lane(p, TD4, GRAV_ENGINE_HI_HAT, I_BANK + 3, 69, 17, 68, 0, 0,
+                  "..x...x...x...x." "..x...x...x..x..");
+        demo_whole(p, TD1, SEQ_LK_OSC1, 36);
+        demo_ramp(p, TS2, SEQ_LK_CUTOFF, 0, 21, 40, 87);
+        demo_ramp(p, TS2, SEQ_LK_CUTOFF, 22, 99, 87, 47);
+        demo_whole(p, TS2, SEQ_LK_RESONANCE, 55);
+        demo_ramp(p, TD2, SEQ_LK_TUNE, 9, 99, 46, 62);
+        demo_one(p, TS3, 0, SEQ_LK_COND, COND_2_2);
     }
 }
 

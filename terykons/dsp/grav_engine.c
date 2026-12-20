@@ -239,6 +239,46 @@ static void finite_chunk(float *x, uint32_t count)
                 x[j] = 0.0f;
 }
 
+/* The effect worker owns these states. A soft knee with unity slope at
+ * zero, a small gain correction and a high shelf on the wet path only.
+ * Smooth the controls at 44.1 kHz. A zero drive or blend settles to exact bypass. */
+static struct { float drive, warmth, wet, low[2]; } color_bus;
+
+static float color_sample(float x, uint32_t ch, float drive, float warmth, float wet)
+{
+    /* Extra gain in the final third flattens transients into a hard grind. */
+    const float grit = fm_maxf(0.0f, (drive - 0.65f) * 2.857143f);
+    const float pre = 1.0f + 4.5f * drive + 12.0f * grit * grit;
+    const float z = fm_clampf(x * pre, -3.0f, 3.0f);
+    const float z2 = z * z;
+    const float sat = z * (27.0f + z2) / (27.0f + 9.0f * z2);
+    const float y = sat * ((1.0f + 0.58f * drive + 2.0f * grit * grit) / pre);
+    float low = color_bus.low[ch];
+    low += 0.31f * (y - low);
+    color_bus.low[ch] = low;
+    return x + wet * (y + warmth * 0.72f * (low - y) - x);
+}
+
+static void color_mix(uint32_t base, uint32_t count)
+{
+    const grav_fx_params_t *p = work.fx;
+    if (!p) return;
+    const float wet = p->blend * fm_minf(1.0f, p->drive * 3.0f);
+    if (wet == 0.0f && color_bus.wet < 0.00001f) {
+        color_bus.wet = color_bus.low[0] = color_bus.low[1] = 0.0f;
+        color_bus.drive = p->drive;
+        color_bus.warmth = p->warmth;
+        return;
+    }
+    for (uint32_t i = base; i < base + count; i++) {
+        color_bus.drive += 0.003f * (p->drive - color_bus.drive);
+        color_bus.warmth += 0.003f * (p->warmth - color_bus.warmth);
+        color_bus.wet += 0.003f * (wet - color_bus.wet);
+        work.fx_l[i] = color_sample(work.fx_l[i], 0, color_bus.drive, color_bus.warmth, color_bus.wet);
+        work.fx_r[i] = color_sample(work.fx_r[i], 1, color_bus.drive, color_bus.warmth, color_bus.wet);
+    }
+}
+
 /* chunk c of the mix (every voice rendered, in order) through the effect */
 static void effect_chunk(uint32_t c)
 {
@@ -307,6 +347,7 @@ static void effect_chunk(uint32_t c)
             work.fx_r[base + j] += past[j];
         }
 usb:
+    color_mix(base, count);
     if (grav_usb_out) {                  /* (0.42) USB audio MULTI: the mix as it is here (MASTER aside) and each
                                           * track's voices alone, 16-bit, at GRAV_USB_GAIN, the master's limiter on
                                           * each (here, on the core the effect has: the first core's render is not
@@ -395,6 +436,7 @@ void grav_engine_init(grav_engine_t *e)
     grav_debug_reset = 0;
     grav_plaits_init();
     grav_fx_init();
+    memset(&color_bus, 0, sizeof color_bus);
     e->gain = 0.0f;
     e->voice_cost = e->fx_cost = 0;
     for (uint32_t v = 0; v < SYNTH_VOICES_MAX; v++) {

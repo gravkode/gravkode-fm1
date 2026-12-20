@@ -378,7 +378,7 @@ static void demos_plan(int8_t *to)
 
 static void demos_said_where(void)           /* all in: where; else, no room for the rest */
 {
-    char t[24], k[4];
+    char t[32], k[4];
     demos_find();
     t[0] = 0;
     text_cat(t, "IN");
@@ -391,7 +391,9 @@ static void demos_said_where(void)           /* all in: where; else, no room for
         text_cat(t, " ");
         text_cat(t, k);
     }
-    app_say("DEMOS", t);
+    uint32_t len = 0;
+    while (t[len]) len++;
+    app_say("DEMOS", len > 23u ? "ALL LOADED" : t);
 }
 
 static void demos_turn(int32_t e)

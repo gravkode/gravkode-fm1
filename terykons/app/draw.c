@@ -150,6 +150,10 @@ static void fx_frame(uint32_t now)
 {
     if (now - ui.grid_at < frame_ms() || list_open() || ui.splash_until)
         return;
+    if (active_page == PAGE_MASTER) {
+        ui.redraw_grid = 1;
+        return;
+    }
     const int moving = levels_update(now) | lake_moving(now);
     if (moving || lake.shown)
         ui.redraw_grid = 1;
