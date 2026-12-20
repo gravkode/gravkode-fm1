@@ -15,7 +15,9 @@ reverb, all on the FM-1's own panel and screen.
 
 ---
 
-Current version: **0.66.0**. Four demos in patterns 1–4 (Club, Ambient, Electro, Hard Techno), stereo saturation on FX → MASTER and smoother terricon motion. [0.66.0](terykons/docs/RELEASE_0.66.0.md)
+Current version **0.67.0**. More headroom for eight tracks, smoother volume changes and a peak load indicator. [0.67.0](terykons/docs/RELEASE_0.67.0.md)
+
+0.66.0. Four demos in patterns 1–4 (Club, Ambient, Electro, Hard Techno), stereo saturation on FX → MASTER and smoother terricon motion. [0.66.0](terykons/docs/RELEASE_0.66.0.md)
 
 0.65.0. Club, Warm and Industrial add 96 factory sounds. Turn PRESET and look for C, W and I after the original four sounds on each engine. CLUB replaces HOUSE in the demo list. On an existing instrument, turn K1 on GLO’s DEMOS page to load missing demos into unused slots. Saved patterns stay in place. [0.65.0](terykons/docs/RELEASE_0.65.0.md)
 
