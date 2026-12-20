@@ -15,7 +15,9 @@ reverb, all on the FM-1's own panel and screen.
 
 ---
 
-Current version **0.72.0**. Drive, drift and a sub-oscillator on every synth track, unison of up to four voices and three new filter models: LADDER, ACID and DIRTY. Find them on EDIT after FLT MOD and on FILTER's TYPE. [0.72.0](terykons/docs/RELEASE_0.72.0.md)
+Current version **0.73.0**. Cleaner drive: DRIVE on CHARACTER and on MASTER now works at twice the sample rate, so high notes driven hard stay free of digital grit, at the same level. Turn DRIVE on EDIT → CHARACTER or on FX → MASTER. [0.73.0](terykons/docs/RELEASE_0.73.0.md)
+
+0.72.0. Drive, drift and a sub-oscillator on every synth track, unison of up to four voices and three new filter models: LADDER, ACID and DIRTY. Find them on EDIT after FLT MOD and on FILTER's TYPE. [0.72.0](terykons/docs/RELEASE_0.72.0.md)
 
 0.70.0. Fuller bass and kicks, smoother FM highs and less low-end buildup in Hall. Turn K4 on HOME for SPEED or on MASTER for HALL. [0.70.0](terykons/docs/RELEASE_0.70.0.md)
 
@@ -100,8 +102,8 @@ hold HOME and turn SELECT to jump.
   MIDI in and the sequencer's chords through it, its notes out over MIDI; saved with the sound.
 - **Polyphony:** up to four voices (POLY), or one with legato (MONO); UNISON plays each note on 2 to 4 of a track's
   voices, detuned and spread across the stereo.
-- **Character** on each synth track: a drive (WARM, TUBE, TAPE, DIRTY) that keeps the level, an analogue drift, and a
-  sub-oscillator one or two octaves down.
+- **Character** on each synth track: a drive (WARM, TUBE, TAPE, DIRTY) that keeps the level and stays clean on high
+  notes (it works at twice the sample rate), an analogue drift, and a sub-oscillator one or two octaves down.
 - **Velocity** from the FM-1's keys (or a fixed one), pressure sent as polyphonic aftertouch.
 - **An envelope** (attack, decay, release) and **an LFO** to TIMBRE, MORPH, pitch or the filter on each synth track,
   saved with its sound, lockable on the steps.
