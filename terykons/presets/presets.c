@@ -25,7 +25,7 @@ static const factory_t factory[GRAV_ENGINE_ALL][PRESET_FACTORY] = {
     {INIT,F("OLHYNKA",20,35,35),F("KRAMATORSK",55,30,60),F("MAKIIVKA",85,70,90)},          /* soft, brass, hard fold */
     {INIT,F("SVIATOHIRSK",25,10,35),FB("SHAKHTARSK",40,20,0),F("MARIUPOL",85,70,85)},       /* sine bell, FM bass, metal */
     {INIT,F("DRUZHKIVKA",0,65,20),F("DEBALTSEVE",75,0,15),F("SIVERSK",65,65,85)},           /* saw duo, square duo, detuned */
-    {INIT,F("LYMAN",25,35,10),F("YENAKIIEVE",60,70,70),F("KOSTIANTYNIVKA",85,85,95)},       /* wood, metal, glass */
+    {INIT,F("LYMAN",58,42,10),F("YENAKIIEVE",60,70,70),F("KOSTIANTYNIVKA",85,85,95)},       /* wood, metal, glass */
     {INIT,F("HRANITNE",20,30,20),F("VOLNOVAKHA",55,55,50),F("DOKUCHAIEVSK",85,75,85)},      /* low grain, vowel, high grain */
     {INIT,F("DOLYNA",20,20,25),F("KAMIANKA",50,70,50),F("SVITLODARSK",85,40,90)},           /* round, hollow, bright */
     {INIT,F("AMVROSIIVKA",20,20,0),F("BAKHMUT",50,60,35),F("CHASIV YAR",80,35,80)},         /* tables A, B, C */
@@ -33,8 +33,8 @@ static const factory_t factory[GRAV_ENGINE_ALL][PRESET_FACTORY] = {
     {INIT,F("YALTA",30,20,0),F("HORLIVKA",70,65,25),F("SLOVIANSK",50,50,85)},               /* vowel, formant, words */
     {INIT,F("TERNY",20,30,20),F("MYRNOHRAD",55,60,60),F("DONETSK",90,80,85)},               /* sparse, cluster, dense */
     {INIT,F("VUHLEDAR",35,20,20),F("NOVOAZOVSK",65,85,60),F("SNIZHNE",95,15,90)},           /* dark, whistle, air */
-    {INIT,F("SOLEDAR",20,30,35),F("VODIANE",65,65,65),F("ZUHRES",95,85,90)},                /* dust, rain, burst */
-    {INIT,F("SPIRNE",15,25,20),F("POKROVSK",35,55,50),F("MYKOLAIVKA",80,85,85)},            /* pluck, round, ring */
+    {INIT,F("SOLEDAR",55,54,35),F("VODIANE",65,65,65),F("ZUHRES",95,85,90)},                /* dust, rain, burst */
+    {INIT,F("SPIRNE",66,32,20),F("POKROVSK",65,55,50),F("MYKOLAIVKA",63,76,85)},            /* pluck, round, ring */
     {INIT,F("HIRNYK",35,20,35),F("VUHLEHIRSK",50,65,65),F("KALMIUSKE",85,45,95)},           /* short, deep, hard */
     {INIT,F("TORETSK",40,20,45),F("ZALIZNE",65,45,80),F("DOBROPILLIA",80,85,65)},           /* tight, wire, long */
     {INIT,F("ZARICHNE",45,10,40),F("PAVLOPIL",65,80,65),F("BLAHODATNE",90,40,90)},          /* closed, open, bright */
@@ -163,6 +163,19 @@ int preset_get(const preset_bank_t *b, uint32_t e, int drum, int id, preset_t *p
             preset_env_put(p, env);
             p->flt_set = PRESET_FLT;
             memcpy(p->flt, flt, PRESET_FLT_N);
+            /* Let the exciter through before the outer envelope masks its transient. */
+            if ((e == GRAV_ENGINE_STRING && id) || (e == GRAV_ENGINE_MODAL && id == 1) ||
+                (e == GRAV_ENGINE_PARTICLE && id == 1))
+                p->env[PRESET_ENV_ATTACK] = 1;
+            if (e == GRAV_ENGINE_FM && id == 2) {
+                static const uint8_t bass[PRESET_ENV_N] = {2, 85, 32, 79, 0, 1};
+                preset_env_put(p, bass);
+                p->controls.aux = 18;
+            }
+            if (e == GRAV_ENGINE_SIX_OP_2 && id != 1) {
+                p->env[PRESET_ENV_ATTACK] = 1;
+                p->osc[1] = 72;
+            }
         }
         if (drum) {
             /* Dedicated drums expose these controls independently (synth-track drums retain Plaits' fold). */
