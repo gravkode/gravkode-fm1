@@ -3,12 +3,12 @@ power
 wait 1900
 press HOME
 wait 50
-key 7 down 100 0
+key 0 down 100 0
 wait 50
-key 7 up
+key 0 up
 release HOME
 wait 350
-expect pattern 4
+expect pattern 0
 expect bpm 120
 expect snd_ready 8
 usbwav club.wav

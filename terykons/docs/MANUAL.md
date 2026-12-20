@@ -36,8 +36,8 @@ FM-1's own panel and screen; the settings and the pattern stay across a power cy
 ![The FM-1's panel in Terykons: MASTER the volume, SELECT the track, PRESET the sounds, ALGO the engine; K1 to K3 the page's three knobs, K4 the pattern; OCT- and OCT+ the octave (in step mode the pages of steps); the buttons FX the effect, SEL the mixer, ENV the envelope, LFO the modulation, EDIT the sound, GLO the settings, HOME and its TEMPO, SAVE (held: the presets), ARP the arpeggio, SEQ the steps, PLAY start and stop, REC recording; the white keys numbered 1 to 16, the steps in step mode; the first eight black keys S1 to S4 and D1 to D4, the tracks in step mode](img/panel.png "The panel")
 
 1. **Install** Terykons from the site's installer page in Chrome or Edge, over USB (section 1). It starts on HOME:
-   the mine by night. A new FM-1 comes with eight demos in patterns 1 to 8: PLAY plays the first, DUB TECHNO; hold
-   HOME and press white key 2 to 8 for HYPNOTIC TECHNO, BREAKBEAT, ELECTRO, CLUB, AMBIENT, INDUSTRIAL and HARD TECHNO (an FM-1 that ran
+   the mine by night. A new FM-1 comes with four demos in patterns 1 to 4: PLAY plays the first, CLUB; hold
+   HOME and press white key 2 to 4 for AMBIENT, ELECTRO and HARD TECHNO (an FM-1 that ran
    Terykons before keeps its own: GLO's DEMOS page puts them into its empty patterns, section 4). A track's terricon
    rises once it has steps.
 2. **Play.** The keys play the selected track, S1 as it starts. SELECT picks the track: S1 to S4 are synths, D1 to
@@ -694,20 +694,15 @@ Each demo has its own sounds, tempo, HALL and ECHO. These are the slots on a new
 
 | Pattern | Demo | BPM |
 | --- | --- | --- |
-| 1 | DUB TECHNO · Afterglow | 120 |
-| 2 | HYPNOTIC TECHNO · Orbit | 132 |
-| 3 | BREAKBEAT · Splice | 120 |
-| 4 | ELECTRO · Relay | 126 |
-| 5 | CLUB · Updraft | 120 |
-| 6 | AMBIENT · First Light | 82 |
-| 7 | INDUSTRIAL · Foundry | 138 |
-| 8 | HARD TECHNO · Redline | 152 |
+| 1 | CLUB · Updraft | 120 |
+| 2 | AMBIENT · First Light | 82 |
+| 3 | ELECTRO · Relay | 126 |
+| 4 | HARD TECHNO · Redline | 152 |
 
 They are ordinary patterns: play them, change them, clear them. GLO again after SCREEN opens DEMOS: each demo with
 its pattern, IN and its number where it is as it came, untouched; INTO and the pattern K1 would put it into
 otherwise. **K1** turned puts the demos missing into the empty patterns, one after another, the sound going on:
-DEMOS LOADING, then DEMOS IN and where each one is. A saved slot is always protected, even with only locks or hidden steps, nor the one playing
-while it has unsaved changes, nor the one queued; a demo there already, untouched, is not put in twice. No empty
+DEMOS LOADING, then DEMOS IN and where each one is. A saved slot is always protected, even with only locks or hidden steps. The FM-1 also skips the queued pattern and the playing pattern if it has unsaved changes. A demo there already, untouched, is not put in twice. No empty
 pattern left: DEMOS NO EMPTY PATTERN. Fewer empty patterns than demos missing: those that fit go in, DEMOS NO ROOM
 FOR ALL, and the page shows NO ROOM by the rest. Playing, with the flash's spare room used up: DEMOS STOP TO LOAD (stopped, room
 is made). Putting them in forgets HOME + SEQ's undo: its memory holds each demo as it is written. Your own patterns
@@ -782,7 +777,7 @@ note or a chord of up to four, its velocity and its length.
 
 A fresh FM-1's tracks are a lead (WAVESHAPE), a bass (VA VCF), chords (CHORDS) and a pluck (STRING), one voice each,
 and a kit: a kick (D1), a snare (D2), a closed hi-hat (D3) and an open one (D4), the hats bright and clean (TONE 85,
-CLEAN 100). AMBIENT, the demo in pattern 6, is written for these; the other demos bring sounds of their own.
+CLEAN 100).
 
 ### HOME: the terricons and the mine
 
@@ -1077,7 +1072,7 @@ Every track then starts from its first step. Picking the one playing again takes
 
 A pattern you leave is saved by itself, edits and all; while playing it is written into the flash a little at a
 time, without a gap in the sound, and the next one comes in once it is (a moment, at most a pattern later). An
-empty pattern starts with every track 16 steps long. A new FM-1's first six are the demos (section 4, DEMOS).
+empty pattern starts with every track 16 steps long. A new FM-1's first four are the demos (section 4, DEMOS).
 
 ### Timing and MIDI
 

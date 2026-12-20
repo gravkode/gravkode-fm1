@@ -111,7 +111,7 @@ wait 400
 tap GLO
 wait 920
 shot screen-theme.png
-# (0.57) DEMOS (GLO again): the six, each with what it shows and where K1 would put it
+# (0.57) DEMOS (GLO again): the four, each with what it shows and where K1 would put it
 tap GLO
 wait 400
 shot screen-demos.png
