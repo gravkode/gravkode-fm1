@@ -215,7 +215,11 @@ static void draw_show_frame(uint32_t now)    /* the whole screen, two canvases *
  * recording, no list or splash, no step or button held, not DEBUG */
 static int show_due(uint32_t now)
 {
-    return set.show != SHOW_OFF && set.show < SHOW_N && seq.playing && !ui.logo && now - ui.idle_at >= SHOW_MS[set.show] &&
+    /* (0.70: signed. The frame's now is taken before its input, and on the FM-1 the clock runs on through it: a knob
+     * read a millisecond later left idle_at after now, the unsigned difference huge, and the show began again in the
+     * frame that ended it, the knob turning under it) */
+    return set.show != SHOW_OFF && set.show < SHOW_N && seq.playing && !ui.logo &&
+           (int32_t)(now - ui.idle_at) >= (int32_t)SHOW_MS[set.show] &&
            !ui.step_mode && !ui.rec && !list_open() && !ui.splash_until && ui.step_held < 0 && !ui.btn &&
            active_page != PAGE_DEBUG;
 }

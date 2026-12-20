@@ -41,7 +41,8 @@ static void frame_changes(uint32_t now, uint32_t pct)
     for (uint32_t i = 0; i < NE; i++)        /* an encoder's light goes out: once, 300 ms after its turn (0.63:
                                               * armed again, already due, on every frame until 400 ms after it:
                                               * the whole screen drawn again each frame for a tenth of a second) */
-        if (ui.turned_at[i] && now - ui.turned_at[i] < 300u && now > lit_until)
+        if (ui.turned_at[i] && (int32_t)(now - ui.turned_at[i]) < 300 && now > lit_until)   /* (0.70: signed, as
+                                              * show_due: turned after the frame's now) */
             lit_until = ui.turned_at[i] + 300u;
     if (lit_until && now >= lit_until) {
         lit_until = 0;

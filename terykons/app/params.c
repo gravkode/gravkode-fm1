@@ -116,7 +116,12 @@ static int fourth_target(uint32_t page, uint32_t *dest, uint32_t *slot)
     case PAGE_ARP:
         if (SYNTH_IS_DRUM(track_sel)) return 0;
         *dest = PAGE_ARP_2; break;
+    case PAGE_ARP_2:                         /* (0.70) its RATE */
+        if (SYNTH_IS_DRUM(track_sel)) return 0;
+        *dest = PAGE_ARP; *slot = 1; break;
     case PAGE_MIXER: *dest = PAGE_PAN; break;
+    case PAGE_PAN: case PAGE_MIX_FLT: *dest = PAGE_MIXER; break;   /* (0.70) the track's VOL */
+    case PAGE_MASTER: *dest = PAGE_FX_HALL; break;   /* (0.70) HALL, as on TAPE and ECHO */
     default: return 0;
     }
     return 1;

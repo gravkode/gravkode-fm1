@@ -1,0 +1,27 @@
+# (0.70) EDIT + K4 with no step held, on a track without 6-OP's QUICK and DEEP: SLIDE's gesture begun the wrong way
+# round (the step first, then EDIT). Nothing changes: K4 turned the page's fourth knob (OSC: LEVEL) before, and EDIT
+# let go turned the page as a tap. Now it says SLIDE, HOLD A STEP FIRST and stays where it is.
+wait 800
+turn SELECT 1
+wait 300
+expect engine 16
+tap EDIT
+wait 300
+expect page 0
+expect param3 100
+press EDIT
+wait 100
+turn K4 -20
+wait 100
+release EDIT
+wait 300
+expect page 0
+expect param3 100
+wait 100
+shot edit-k4.png
+# K4 alone still turns LEVEL; EDIT tapped still turns the page
+turn K4 -20
+expect param3 80
+tap EDIT
+wait 300
+expect page 10

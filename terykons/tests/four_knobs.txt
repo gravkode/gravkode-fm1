@@ -1,8 +1,11 @@
-# K4 stays local. HOME is required to switch patterns.
+# K4 stays local. HOME is required to switch patterns. (0.70: K4 alone on HOME's terricons is SPEED, as on TEMPO)
 wait 800
 turn K4 1
 wait 300
 expect pattern 0
+expect speed 2
+turn K4 -1
+expect speed 1
 tap EDIT
 turn K4 -21
 expect param3 79

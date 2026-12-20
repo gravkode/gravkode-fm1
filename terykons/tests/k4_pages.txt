@@ -1,0 +1,54 @@
+# (0.70) K4 where it turned nothing before: HOME's terricons SPEED (their K1..K3 are TEMPO's), ARP 2 the arp's RATE,
+# the mixer's PAN and FILTER the track's VOL, MASTER HALL (as TAPE and ECHO), GLO's pages their tabs (GLO .. DEBUG,
+# no round). HOME + K4 still the patterns.
+wait 800
+expect page 8
+turn K4 1
+wait 100
+expect speed 2
+expect pattern 0
+turn K4 -1
+expect speed 1
+tap ARP
+tap ARP
+expect page 15
+expect arp_rate 2
+turn K4 1
+expect arp_rate 3
+tap SEL
+expect page 13
+tap SEL
+expect page 19
+turn K4 -10
+expect vol 90
+wait 400
+shot k4-pan.png
+tap SEL
+expect page 22
+turn K4 -10
+expect vol 80
+tap FX
+tap FX
+tap FX
+tap FX
+expect page 27
+expect fx0 0
+turn K4 7
+expect fx0 7
+wait 700
+shot k4-master.png
+tap GLO
+expect page 3
+turn K4 1
+expect page 17
+turn K4 20
+expect page 7
+turn K4 -1
+expect page 23
+turn K4 -30
+expect page 3
+press HOME
+turn K4 1
+release HOME
+wait 300
+expect pattern 1

@@ -373,7 +373,7 @@ static void knob_get(uint32_t i, knob_t *k)
         return;
     }
     knob_page(page, slot, k);
-    if (i == 3u && (active_page == PAGE_FX_TAPE || active_page == PAGE_FX_ECHO))
+    if (i == 3u && (active_page == PAGE_FX_TAPE || active_page == PAGE_FX_ECHO || active_page == PAGE_MASTER))
         k->name = "HALL";
     k->locked = 0;
     const int p = lock_param(page, slot);

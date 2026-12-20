@@ -212,6 +212,24 @@ static void algo_turn(int32_t e)
     app_say("ALGO", grav_engine_name(*engine));
 }
 
+/* (0.70) GLO's pages, none with a fourth knob: K4 walks their tabs, GLO to DEBUG (no round: an end is an end) */
+static int glo_tab_turn(int32_t e)
+{
+    uint32_t n, at;
+    const uint8_t *l = tab_list(active_page, &n);
+    if (l != TABS_GLO)
+        return 0;
+    tab_count(active_page, &at);
+    const uint8_t to = l[clamp((int32_t)at + e, 0, (int32_t)n - 1)];
+    if (to != active_page) {
+        active_page = glo_page = to;
+        ui.patterns_until = ui.tracks_until = ui.splash_until = 0;
+        page_said();
+        ui.redraw = 1;
+    }
+    return 1;
+}
+
 /* HOME + K4 is the only pattern shortcut on the encoders. */
 static void fourth_turn(int32_t e)
 {
@@ -225,7 +243,8 @@ static void fourth_turn(int32_t e)
         ui.fm_deep[track_sel] = e > 0;
         sound_page_fit(track_sel);
         app_say("FM", e > 0 ? "DEEP" : "QUICK");
-    } else if (active_page == PAGE_TEMPO || (active_page == PAGE_HOME && ui.step_mode)) {
+    } else if (active_page == PAGE_TEMPO || active_page == PAGE_HOME) {   /* (0.70: the terricons' HOME too, whose
+                                                                         * K1..K3 are TEMPO's) */
         speed_turn(e);
     } else if (op_selector()) {
         ui.fm_op[track_sel] = (uint8_t)clamp(ui.fm_op[track_sel] + e, 0, 5);
@@ -234,10 +253,12 @@ static void fourth_turn(int32_t e)
         sidechain_turn(3, e);
     } else if (active_page == PAGE_SOUND) {
         sound_param_turn(active_page, 3, e);
+    } else if (glo_tab_turn(e)) {
     } else if (fourth_target(active_page, &page, &slot)) {
         if (page == PAGE_OUTPUT || page == PAGE_CLICK) sound_param_turn(page, slot, e);
         else if (page == PAGE_PAN) pan_turn(slot, e);
-        else if (page == PAGE_ARP_2) arp_turn(page, slot, e);
+        else if (page == PAGE_MIXER) mixer_turn(slot, e);
+        else if (IS_ARP_PAGE(page)) arp_turn(page, slot, e);
         else if (!SYNTH_IS_DRUM(track_sel) || IS_FX_PAGE(page)) page_knob_turn(page, slot, e);
     }
 }
@@ -265,6 +286,12 @@ static void encoder_turn(uint32_t k, int32_t e)
         step_lock_turn(k == EN_ALGO ? SEQ_LK_COND : SEQ_LK_SLIDE, e);
     } else if (k == EN_K4 && ui.edit_down && grav_controls_fm(*track_engine(track_sel)))
         fourth_turn(e);
+    else if (k == EN_K4 && ui.edit_down) {   /* (0.70) EDIT + K4, no step held, no 6-OP views: SLIDE's gesture
+                                              * begun the wrong way round. Nothing changed (it turned the page's
+                                              * fourth knob before), and EDIT let go is no tap (the next page) */
+        ui.edit_used = 1;
+        app_say("SLIDE", "HOLD A STEP FIRST");
+    }
     else if (knob && ui.step_held >= 0 && active_page == PAGE_HOME)   /* (the grid's) */
         step_turn(index, e);
     else if (param && ((ui.step_mode && ui.lock_held) || (ui.rec && seq.playing && ui.rec_down)) &&
@@ -277,7 +304,7 @@ static void encoder_turn(uint32_t k, int32_t e)
              active_page != PAGE_TEMPO && lock >= 0)   /* (0.62) SEQ held: a lock on every
                                                                                  * step, the pattern's */
         lock_turn(page, (uint32_t)lock, slot, e);
-    else if (param && active_page == PAGE_DEBUG)
+    else if (knob && active_page == PAGE_DEBUG)   /* (K4: GLO's tabs, fourth_turn) */
         debug_turn(index, e);
     else if (knob && (active_page == PAGE_HOME || active_page == PAGE_TEMPO))
         seq_turn(index, e);
@@ -340,6 +367,14 @@ static void encoder_turn(uint32_t k, int32_t e)
     }
 }
 
+#ifdef PLAT_HOST
+static uint32_t input_late;                  /* (the tests' late N: the device's clock runs on through a frame, its input
+                                              * read some ms after the frame's now; the host's stands still in one) */
+#define INPUT_MS() (plat_ms() + input_late)
+#else
+#define INPUT_MS() plat_ms()
+#endif
+
 static void input(void)
 {
     const uint32_t btn = plat_buttons();
@@ -353,7 +388,7 @@ static void input(void)
     }
     int touched = (btn & ~ui.btn) != 0;      /* a button or a knob: the show ends (a key: it plays on) */
     if (touched || (keys & ~ui.keys))
-        ui.idle_at = plat_ms();
+        ui.idle_at = INPUT_MS();
     keys_input(keys);
     for (uint32_t k = 0; k < NB; k++)
         if ((btn & 1u << k) && !(ui.btn & 1u << k))
@@ -364,7 +399,7 @@ static void input(void)
         if (e) {
             encoder_turn(k, e);
             touched = 1;
-            ui.idle_at = plat_ms();
+            ui.idle_at = INPUT_MS();
         }
     }
     if (touched && ui.show)

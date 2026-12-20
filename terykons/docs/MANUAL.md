@@ -314,6 +314,7 @@ OFF: on, the drum sounds on while its key is held) instead, after its DRUM, SHAP
 **6-OP FM 1, 2 and 3.** QUICK shows OSC, ROUTING, OP OSC, FILTER, FLT MOD and OUTPUT.
 On OP OSC turn K4 to choose an operator without editing the sound. Each track remembers its operator and view until restart.
 Hold EDIT and turn K4 right for DEEP or left for QUICK. DEEP adds nine pages between OP OSC and FILTER.
+On other tracks EDIT + K4 with no step held changes nothing and reminds you: SLIDE, HOLD A STEP FIRST.
 All 151 DX controls remain available. The first DX edit makes an editable copy and reaches held notes.
 Changing PATCH on OSC resets the operator edits. DX envelopes use rates and levels. COARSE zero reads 0.5 in RATIO mode.
 
@@ -337,7 +338,8 @@ Changing PATCH on OSC resets the operator edits. DX envelopes use rates and leve
 
 **K4 shortcuts** include LEVEL on drum DRUM, SHAPE and CLICK, CLICK on drum OUTPUT,
 SUSTAIN on ENV, RELEASE on ENV 2, CUTOFF on LFO, PAN on MIXER, RELEASE on SIDECHAIN, DEPTH on SC TIME,
-DIFFUSE on HALL, HALL on TAPE and ECHO, GATE on ARP and SPEED on SEQ and TEMPO.
+DIFFUSE on HALL, HALL on TAPE, ECHO and MASTER, GATE on ARP, RATE on ARP 2, VOL on PAN and the mixer's FILTER,
+and SPEED on HOME, SEQ and TEMPO. On GLO's pages K4 steps through them, GLO to DEBUG.
 
 SAVE and a preset keep all of it: the extra controls, the operator edits and OUTPUT (section 9).
 
@@ -820,8 +822,8 @@ each its own height and shape; in each row the tallest stands behind the others.
 - **The bottom band:** TRK 03 and its engine, MUTE / SOLO, CPU; its sound's name (a * once changed after its
   preset). A moment's message (TEMPO 120, PATTERN ...) takes its place, and while counting in IN 4 .. 1.
 - **K1 TEMPO** (30 to 300 BPM, a step is a 16th; the song's), **K2 SWING** (the selected track's, 50 % straight to
-  75 %; with SEQ held, the pattern's, every track's), **K3 LENGTH** (the selected track's, 1 to 64 steps), HOME + K4 the
-  pattern (Patterns, below); their values show in the bottom band as they turn.
+  75 %; with SEQ held, the pattern's, every track's), **K3 LENGTH** (the selected track's, 1 to 64 steps), **K4 SPEED** (the
+  selected track's step, as on TEMPO), HOME + K4 the pattern (Patterns, below); their values show in the bottom band as they turn.
 
 The terricons redraw on their own while anything sounds, about 30 times a second (10 while the sound takes 75 % or
 more). The scene's drawings (the headframes, the winding house) are in the brand book, docs/brand.

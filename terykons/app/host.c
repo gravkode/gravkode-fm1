@@ -42,6 +42,7 @@ int app_host_cmd(const char *cmd, const char *a, const char *b, const char *c, c
     }
     if (!strcmp(cmd, "preset_fail")) { preset_store_test_fail(atoi(a)); return 1; }
     if (!strcmp(cmd, "soundpage")) { sound_activate((uint32_t)atoi(a)); return 1; }
+    if (!strcmp(cmd, "late")) { input_late = (uint32_t)atoi(a); return 1; }   /* (0.70) late N: input N ms into a frame */
     if (!strcmp(cmd, "redraw")) {            /* the whole screen drawn anew (a part drawn alone, compared) */
         ui.redraw = 1;
         return 1;
