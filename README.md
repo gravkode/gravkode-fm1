@@ -15,7 +15,9 @@ reverb, all on the FM-1's own panel and screen.
 
 ---
 
-Current version **0.69.0**. Per-track sidechain compression, six-page QUICK editing for 6-OP FM and four controls per page where available. Hold HOME and turn K4 to switch patterns. [0.69.0](terykons/docs/RELEASE_0.69.0.md)
+Current version **0.70.0**. Fuller bass and kicks, smoother FM highs and less low-end buildup in Hall. Turn K4 on HOME for SPEED or on MASTER for HALL. [0.70.0](terykons/docs/RELEASE_0.70.0.md)
+
+0.69.0. Per-track sidechain compression, six-page QUICK editing for 6-OP FM and four controls per page where available. Hold HOME and turn K4 to switch patterns. [0.69.0](terykons/docs/RELEASE_0.69.0.md)
 
 0.67.0. More headroom for eight tracks, smoother volume changes and a peak load indicator. [0.67.0](terykons/docs/RELEASE_0.67.0.md)
 
