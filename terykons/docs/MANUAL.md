@@ -111,10 +111,10 @@ screen's colours are washed out, without reds, or the screen stays blank. The fi
 
 ## 2. The screen
 
-![Terykons' splash at power-on: five terricons in ink on paper; TERYKONS and SYNTHESIZER FOR THE M-VAVE FM-1 under them](img/screen-logo.png "The splash")
+![Terykons' splash at power-on: five terricons in ink on paper; TERYKONS, SYNTHESIZER FOR THE M-VAVE FM-1, the version and DEVELOPED BY GRAVCODE under them](img/screen-logo.png "The splash")
 
-At power-on, the logo: five terricons in ink, the name and the version under them, for about two seconds while the
-FM-1 starts (a key, a button or a knob turned ends it at once; the FM-1 plays meanwhile).
+At power-on, the logo: five terricons in ink, the name, the version and DEVELOPED BY GRAVCODE under them, for about
+four seconds while the FM-1 starts (a key, a button or a knob turned ends it at once; the FM-1 plays meanwhile).
 
 ![The OSC page at rest: the engine (WAVESHAPE) and the tempo (120 BPM) at the top, the battery at the right; the tabs OSC, SHAPE, FILTER, FLT MOD, OUTPUT, OSC filled; S1 and WAVESHAPE under them, its icon, alive, at the right; FOLD 65, ASYMMETRY 50, CURVE 75 as knobs; the page's state, OCT +0, PRESET INIT, VOL 50%, CPU 0%](img/screen-osc.png "The OSC page")
 

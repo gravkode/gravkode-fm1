@@ -227,11 +227,13 @@ static int show_due(uint32_t now)
 #ifdef PLAT_HOST
 #define LOGO_MS 0u                           /* (the simulator: the page at once, the tests' times as they were) */
 #else
-#define LOGO_MS 2200u                        /* the logo held until then, ms since power-on */
+#define LOGO_MS 4000u                        /* the logo held until then, ms since power-on (0.70: 2200 before, the
+                                              * splash itself drawn only after the flash's start: it went by unread) */
 #endif
 
 /* the splash at power-on (plat.h APP_SPLASH): the logo, five terricons in ink on paper (0.43.1: the teal
- * sun behind them gone), TERYKONS under them, the version under those, kept until LOGO_MS (app_frame). It is drawn before the settings and the theme are read: its own colours. Two bands of the
+ * sun behind them gone), TERYKONS under them, the version under those (0.70: DEVELOPED BY GRAVCODE under it), kept
+ * until LOGO_MS (app_frame). It is drawn before the settings and the theme are read: its own colours. Two bands of the
  * canvas (144 rows at most each) */
 static void splash_heap(int16_t *px, int16_t *py, int32_t x, int32_t base, float h, int32_t half)
 {                                            /* a terricon's outline, still: HOME's ridge's until 0.45 */
@@ -271,12 +273,15 @@ static void splash_band(int32_t dy)          /* (dy: the band's top row less the
     }
     cv_rect(30, base, 180, 2, ink);
     cv_text(120 - text_w(&FONT_L, "TERYKONS") / 2, 146 + dy, &FONT_L, "TERYKONS", ink);
-    cv_text(120 - text_w(&FONT_XS, "SYNTHESIZER FOR THE M-VAVE FM-1") / 2, 184 + dy, &FONT_XS,
+    cv_text(120 - text_w(&FONT_XS, "SYNTHESIZER FOR THE M-VAVE FM-1") / 2, 182 + dy, &FONT_XS,
             "SYNTHESIZER FOR THE M-VAVE FM-1", RGB(150, 136, 118));
-    {                                        /* the version */
+    {                                        /* the version; (0.70) who made it under it */
         const int32_t x = 120 - (text_w(&FONT_XS, "VERSION ") + text_w(&FONT_XS, APP_VERSION)) / 2;
-        cv_text(x, 206 + dy, &FONT_XS, "VERSION", RGB(186, 172, 152));
-        cv_text(x + text_w(&FONT_XS, "VERSION "), 206 + dy, &FONT_XS, APP_VERSION, ink);
+        cv_text(x, 200 + dy, &FONT_XS, "VERSION", RGB(186, 172, 152));
+        cv_text(x + text_w(&FONT_XS, "VERSION "), 200 + dy, &FONT_XS, APP_VERSION, ink);
+        const int32_t d = 120 - (text_w(&FONT_XS, "DEVELOPED BY ") + text_w(&FONT_XS, "GRAVCODE")) / 2;
+        cv_text(d, 218 + dy, &FONT_XS, "DEVELOPED BY", RGB(186, 172, 152));
+        cv_text(d + text_w(&FONT_XS, "DEVELOPED BY "), 218 + dy, &FONT_XS, "GRAVCODE", ink);
     }
 }
 

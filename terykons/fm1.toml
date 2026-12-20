@@ -87,6 +87,6 @@ description = "Terykons turns the M-VAVE FM-1 into a hybrid DSP synthesizer and 
 tags = ["synth", "groovebox", "sequencer", "drum-machine", "fm", "midi"]
 screenshot = "docs/img/screen-playing.png"
 licence = "MPL-2.0"
-credits = "Built on fm1-base. Sound engines: Mutable Instruments Plaits; reverb and tape from Mutable Instruments Beads; both by Émilie Gillet (MIT)."
+credits = "Firmware by Kostiantyn Odynets (GRAVCODE). Built on fm1-base. Sound engines: Mutable Instruments Plaits; reverb and tape from Mutable Instruments Beads; both by Émilie Gillet (MIT)."
 
 vendored = ["vendor/"]
