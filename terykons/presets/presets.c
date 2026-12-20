@@ -118,17 +118,20 @@ int preset_put(preset_bank_t *b, uint32_t slot, const preset_t *p)
     b->pending[n] = *p;
     return 1;
 }
-#include "three.h"
+#include "three_pack.h"                    /* (0.70) the factory banks packed (three.h as tools/pack_three.py packs it) */
+#include "three_packed.h"
 
-/* Keep the original factory, user and speech IDs stable in saved locks. */
-static const preset_t *bank_sound(uint32_t e, int drum, int id)
+/* Keep the original factory, user and speech IDs stable in saved locks. A bank's sound, packed (three_unpack) */
+static const uint8_t *bank_sound(uint32_t e, int drum, int id)
 {
     if (id < PRESET_CLUB || id >= PRESET_END) return 0;
-    const preset_t *row = three[(id - PRESET_CLUB) % 3];
+    const uint16_t *row = THREE_AT[(id - PRESET_CLUB) % 3];
     const int first = id >= PRESET_OPEN ? 30 : drum ? 24 : 0;
     const int end = id >= PRESET_OPEN ? 32 : drum ? 30 : 24;
-    for (int i = first; i < end; i++)
-        if (row[i].engine == e && row[i].drum == !!drum) return &row[i];
+    for (int i = first; i < end; i++) {
+        const uint8_t *s = THREE_BLOB + row[i];
+        if (s[offsetof(preset_t, engine)] == e && s[offsetof(preset_t, drum)] == !!drum) return s;
+    }
     return 0;
 }
 
@@ -136,9 +139,9 @@ int preset_get(const preset_bank_t *b, uint32_t e, int drum, int id, preset_t *p
 {
     if (e >= GRAV_ENGINE_ALL || (drum ? !drum_engine(e) : e >= GRAV_ENGINE_COUNT) || id < 0) return 0;
     if (id >= PRESET_CLUB) {
-        const preset_t *sound = bank_sound(e, drum, id);
+        const uint8_t *sound = bank_sound(e, drum, id);
         if (!sound) return 0;
-        *p = *sound;
+        three_unpack(sound, p);
         return 1;
     }
     const int words = e == GRAV_ENGINE_SPEECH && !drum && id == (int)PRESET_WORDS;   /* (0.64) */
@@ -201,8 +204,8 @@ const char *preset_title(const preset_bank_t *b, uint32_t e, int drum, int id)
     preset_t p;
     if (!preset_get(b, e, drum, id, &p)) return 0;
     if (id >= PRESET_CLUB) {
-        const preset_t *sound = bank_sound(e, drum, id);
-        return sound ? sound->name : 0;
+        const uint8_t *sound = bank_sound(e, drum, id);
+        return sound ? (const char *)sound + offsetof(preset_t, name) : 0;
     }
     if (id < (int)PRESET_FACTORY) return factory[e][id].name;
     if (id == (int)PRESET_WORDS) return words_sound.name;   /* (0.64) */

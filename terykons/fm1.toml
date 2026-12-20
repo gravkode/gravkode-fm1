@@ -56,6 +56,10 @@ o2 = [
     "vendor/beads/dsp/mu_law.cc",               # Beads' reverb, tape and mu-law alone since 0.32 (vendor/beads)
 ]
 
+# (0.70) of those, the main loop's alone (the browser, SAVE, the patterns' and Bluetooth's flash) at -Os: smaller in
+# the flash, never on the sound's path (the host and the browser keep them at -O2)
+os = ["presets/presets.c", "presets/store.c", "seq/bank.c", "ble/rec.c"]
+
 # TEST: stmlib's portable code instead of its ARM assembly; M_PI: newlib leaves it out in strict C++;
 # _LIBCPP_DISABLE_EXTERN_TEMPLATE: no libc++ library is linked (none on the FM-1, and the host links C), so the
 # templates the engines use (std::sort) are made in their units, not taken from it; stmlib's STATIC_ASSERT is a
