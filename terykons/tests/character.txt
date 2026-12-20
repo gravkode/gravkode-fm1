@@ -35,14 +35,15 @@ wait 400
 expect peak >120
 key 7 up
 wait 600
-# DRIVE: rounded, as loud (its peaks lower)
+# DRIVE: rounded, as loud (its peaks no higher; 0.73: oversampled, its band-limited corners no longer flat at the
+# clip, 142 where 0.72's were under 110, the sound's own 144)
 turn K1 100
 wait 30
 said DRIVE 100
 expect chr.0 100
 key 7 down 100 0
 wait 400
-expect peak <110
+expect peak <150
 expect peak >50
 shot character-page.png
 key 7 up
@@ -60,7 +61,7 @@ said TYPE DIRTY
 expect chr.1 3
 key 7 down 100 0
 wait 400
-expect peak <110
+expect peak <150
 key 7 up
 wait 600
 # DRIVE 0: none again (as loud as before it)

@@ -405,6 +405,73 @@ static void drift_run(uint32_t v, float amount, int strike, uint32_t n, float *n
     *cut += amount * 1.5f * drift_state[v].cut;
 }
 
+/* (0.73) 2x oversampling for the curves (CHARACTER's DRIVE, MASTER's DRIVE): a half-band each way, Laurent de Soras'
+ * polyphase IIR (HIIR): two paths of two first-order allpasses, 4 coefficients (a transition of 0.0232 of the
+ * doubled rate: flat to 20 kHz). What a curve makes above 22 kHz is mostly taken away before it can fold back into
+ * the sound: WAVESHAPE at C5, WARM at DRIVE 100, from -22 to -40 dB of what is not the note's harmonics (2
+ * coefficients: -30, for about a quarter less of DRIVE's time). Up and down again, a sound comes out as it went in,
+ * about two samples later: what is mixed with it goes through them too, and a curve turned on or off crosses from the
+ * dry sound over a chunk */
+#define OS_BLOCK GRAV_PLAITS_BLOCK
+typedef struct { float x[2], y[4]; } os_half_t;   /* each path's last in, and its two stages' last out */
+typedef struct { os_half_t up, down; } os_t;
+#define OS_C0 0.175180456f
+#define OS_C1 0.510154932f
+#define OS_C2 0.772419248f
+#define OS_C3 0.935138253f
+
+/* n samples up to 2n: each stage y = c (x - y1) + x1 (C0 then C2 the first path, C1 then C3 the second), both
+ * paths taking the same sample */
+static PLAT_RAM_CODE __attribute__((noinline)) void os_up(os_half_t *h, const float *in, float *out, uint32_t n)
+{
+    float x = h->x[0], y0 = h->y[0], y1 = h->y[1], y2 = h->y[2], y3 = h->y[3];
+    for (uint32_t j = 0; j < n; ++j) {
+        const float v = in[j], a1 = y0, b1 = y1;
+        y0 = (v - y0) * OS_C0 + x;
+        y1 = (v - y1) * OS_C1 + x;
+        x = v;
+        y2 = (y0 - y2) * OS_C2 + a1;
+        y3 = (y1 - y3) * OS_C3 + b1;
+        out[2u * j] = y2;
+        out[2u * j + 1u] = y3;
+    }
+    h->x[0] = h->x[1] = x;
+    h->y[0] = y0;
+    h->y[1] = y1;
+    h->y[2] = y2;
+    h->y[3] = y3;
+}
+
+/* 2n samples down to n (out may be in: each read before it is written) */
+static PLAT_RAM_CODE __attribute__((noinline)) void os_down(os_half_t *h, const float *in, float *out, uint32_t n)
+{
+    float x0 = h->x[0], x1 = h->x[1], y0 = h->y[0], y1 = h->y[1], y2 = h->y[2], y3 = h->y[3];
+    for (uint32_t j = 0; j < n; ++j) {
+        const float va = in[2u * j + 1u], vb = in[2u * j], a1 = y0, b1 = y1;
+        y0 = (va - y0) * OS_C0 + x0;
+        y1 = (vb - y1) * OS_C1 + x1;
+        x0 = va;
+        x1 = vb;
+        y2 = (y0 - y2) * OS_C2 + a1;
+        y3 = (y1 - y3) * OS_C3 + b1;
+        out[j] = 0.5f * (y2 + y3);
+    }
+    h->x[0] = x0;
+    h->x[1] = x1;
+    h->y[0] = y0;
+    h->y[1] = y1;
+    h->y[2] = y2;
+    h->y[3] = y3;
+}
+
+/* its states as a steady v leaves them: a curve starting on a sound, from no transient */
+static inline __attribute__((always_inline)) void os_prime(os_t *s, float v)
+{
+    s->up.x[0] = s->up.x[1] = s->down.x[0] = s->down.x[1] = v;
+    for (uint32_t i = 0; i < 4u; ++i)
+        s->up.y[i] = s->down.y[i] = v;
+}
+
 /* (0.71) CHARACTER and SUB: each synth voice's sub-oscillator added to its engine's sound, then its drive, before
  * its filter. Each voice's state only the core rendering it touches; the targets come with the block (work.*), the
  * values glide to them over each chunk (no zipper as a knob turns). Only a voice with either on runs it. A target of 0
@@ -418,8 +485,10 @@ static struct {
     float dc_x, dc_y, lp;                /* TUBE's DC blocker, TAPE's low-pass */
     float at, at_l, g, m, a;             /* DRIVE at (the sound's level at_l), its gain, level after, TAPE's low-pass */
     uint32_t rng;                        /* (which chunks DRIVE's level measures: one in four, at random) */
+    float u1;                            /* (0.73) DIRTY's curve's last input, at the doubled rate */
     uint8_t type, known;
 } chr_state[SYNTH_POLY_VOICES];
+static os_t chr_os[SYNTH_POLY_VOICES];   /* (0.73) DRIVE's, each voice's (primed as it is turned on) */
 
 /* DRIVE keeps the level: each synth track's driven voices as loud as they are undriven. A curve takes a quiet sound
  * as it is and holds a loud one down, so its makeup (chr_makeup) follows the sound's level L as well as DRIVE: L, the
@@ -440,6 +509,19 @@ static inline __attribute__((always_inline)) float chr_sat(float x)
     if (x < -3.0f) return -1.0f;
     const float x2 = x * x;
     return x * (27.0f + x2) / (27.0f + 9.0f * x2);
+}
+
+/* (0.73) DIRTY's clip with its antiderivative (ADAA): the clip's mean between two samples, not its value at each,
+ * what still folds back after the oversampling taken down another 6 to 12 dB. Both inside: their mean; both out on
+ * one side: that side; across a corner: the antiderivative's difference over theirs (never 0) */
+static inline __attribute__((always_inline)) float clip_adaa(float u, float u1)
+{
+    if (u >= 1.0f && u1 >= 1.0f) return 1.0f;
+    if (u <= -1.0f && u1 <= -1.0f) return -1.0f;
+    const float au = fm_fabsf(u), au1 = fm_fabsf(u1);
+    if (au <= 1.0f && au1 <= 1.0f) return 0.5f * (u + u1);
+    const float f = au <= 1.0f ? 0.5f * u * u : au - 0.5f, f1 = au1 <= 1.0f ? 0.5f * u1 * u1 : au1 - 0.5f;
+    return (f - f1) / (u - u1);
 }
 
 /* DRIVE d (0..1) of TYPE: the gain into the curve, and the level after it for a sound of level l */
@@ -507,54 +589,69 @@ typedef struct {                         /* what voice_character worked out for 
     float s, ds, inc;                    /* SUB: its LEVEL, gliding by ds a sample; its phase's step */
     float g, m, bias, off, a;            /* DRIVE held: its gain, level after, TUBE's bias (and its curve's), TAPE's */
     float mc;                            /* and m with its track's correction */
-    float sx, sh;                        /* (back: the energy into DRIVE held, and out of its curve, before m) */
+    float sx, sh;                        /* (back: the energy into DRIVE held, and out of it, mc times its curve's) */
     uint8_t sub, wave, held, type;       /* (sub: SUB on; held: DRIVE on and held, its TYPE) */
     uint8_t measure;                     /* (and this chunk measured for its level) */
 } chr_job_t;
 
-/* DRIVE held, each TYPE its own loop; measuring for its level or not (MEAS, a constant: two copies) */
-static inline __attribute__((always_inline)) void chr_held(uint32_t v, float *x, uint32_t count, chr_job_t *job,
-                                                          const int MEAS)
+/* (0.73) the curve of DRIVE's TYPE on 2n samples at the doubled rate (gain g; TUBE's bias and its curve's there, off;
+ * DIRTY with its last input u1), its level mc there too: what the half-band down holds the same held or turned */
+static inline __attribute__((always_inline)) void chr_curve(uint32_t v, float *w, uint32_t n, uint32_t type, float g,
+                                                           float bias, float off, float mc)
 {
-    const float g = job->g, m = job->mc;
-    float dc_x = chr_state[v].dc_x, dc_y = chr_state[v].dc_y, lp = chr_state[v].lp, sx = 0.0f, sh = 0.0f;
-    if (job->type == GRAV_DRIVE_DIRTY) {
-        for (uint32_t j = 0; j < count; ++j) {
-            const float in = x[j], h = fm_clampf(g * in, -1.0f, 1.0f);
-            if (MEAS) sx += in * in;
-            if (MEAS) sh += h * h;
-            x[j] = h * m;
+    if (type == GRAV_DRIVE_DIRTY) {
+        float u1 = chr_state[v].u1;
+        for (uint32_t i = 0; i < n; ++i) {
+            const float u = g * w[i];
+            w[i] = clip_adaa(u, u1) * mc;
+            u1 = u;
         }
-    } else if (job->type == GRAV_DRIVE_TUBE) {   /* (its DC, the curve's asymmetry, taken away: 3.5 Hz) */
-        const float bias = job->bias, off = job->off;
+        chr_state[v].u1 = u1;
+    } else if (type == GRAV_DRIVE_TUBE) {
+        for (uint32_t i = 0; i < n; ++i)
+            w[i] = (chr_sat(g * w[i] + bias) - off) * mc;
+    } else {
+        for (uint32_t i = 0; i < n; ++i)
+            w[i] = chr_sat(g * w[i]) * mc;
+    }
+}
+
+/* DRIVE held: the curve and its level (m with its track's correction) at the doubled rate (0.73), then at the
+ * sound's rate TUBE's DC taken away (3.5 Hz) or TAPE's highs rounded off; the energy in measured (a chunk in four)
+ * and out (mc times what the curve made) */
+static inline __attribute__((always_inline)) void chr_held(uint32_t v, float *x, uint32_t count, chr_job_t *job)
+{
+    float w[2u * OS_BLOCK], sx = 0.0f, sh = 0.0f;   /* (count: a voice's chunk, OS_BLOCK at most) */
+    if (job->measure)
+        for (uint32_t j = 0; j < count; ++j)
+            sx += x[j] * x[j];
+    os_up(&chr_os[v].up, x, w, count);
+    chr_curve(v, w, 2u * count, job->type, job->g, job->bias, job->off, job->mc);
+    os_down(&chr_os[v].down, w, x, count);
+    if (job->type == GRAV_DRIVE_TUBE) {
+        float dc_x = chr_state[v].dc_x, dc_y = chr_state[v].dc_y;
         for (uint32_t j = 0; j < count; ++j) {
-            const float in = x[j], y = chr_sat(g * in + bias) - off, h = y - dc_x + 0.9995f * dc_y;
+            const float y = x[j], h = y - dc_x + 0.9995f * dc_y;
             dc_x = y;
             dc_y = h;
-            if (MEAS) sx += in * in;
-            if (MEAS) sh += h * h;
-            x[j] = h * m;
+            sh += h * h;
+            x[j] = h;
         }
+        chr_state[v].dc_x = fm_flush(dc_x);
+        chr_state[v].dc_y = fm_flush(dc_y);
     } else if (job->type == GRAV_DRIVE_TAPE) {
         const float a = job->a;
+        float lp = chr_state[v].lp;
         for (uint32_t j = 0; j < count; ++j) {
-            const float in = x[j];
-            lp += a * (chr_sat(g * in) - lp);
-            if (MEAS) sx += in * in;
-            if (MEAS) sh += lp * lp;
-            x[j] = lp * m;
+            lp += a * (x[j] - lp);
+            sh += lp * lp;
+            x[j] = lp;
         }
+        chr_state[v].lp = fm_flush(lp);
     } else {
-        for (uint32_t j = 0; j < count; ++j) {
-            const float in = x[j], h = chr_sat(g * in);
-            if (MEAS) sx += in * in;
-            if (MEAS) sh += h * h;
-            x[j] = h * m;
-        }
+        for (uint32_t j = 0; j < count; ++j)
+            sh += x[j] * x[j];
     }
-    chr_state[v].dc_x = fm_flush(dc_x);
-    chr_state[v].dc_y = fm_flush(dc_y);
-    chr_state[v].lp = fm_flush(lp);
     job->sx = sx;
     job->sh = sh;
 }
@@ -579,19 +676,16 @@ static PLAT_RAM_CODE __attribute__((noinline)) void chr_run(uint32_t v, float *x
             SUB_LOOP(sub_sine(ph))
         chr_state[v].phase = ph;
     }
-    if (job->held) {
-        if (job->measure)
-            chr_held(v, x, count, job, 1);
-        else
-            chr_held(v, x, count, job, 0);
-    }
+    if (job->held)
+        chr_held(v, x, count, job);
 }
 
 #undef SUB_LOOP
 
 /* a voice's CHARACTER and SUB for a chunk: what each comes to worked out here (DRIVE's gain and level once for each
- * DRIVE), the loops in chr_run; DRIVE turned (a chunk now and then), here */
-static void voice_character(uint32_t v, float *x, uint32_t count)
+ * DRIVE), the loops in chr_run; DRIVE turned (a chunk now and then), here (0.73: its own frame, its
+ * buffer on the stack only while it runs, not under the effect beside it) */
+static __attribute__((noinline)) void voice_character(uint32_t v, float *x, uint32_t count)
 {
     if (v >= SYNTH_POLY_VOICES)
         return;
@@ -639,26 +733,49 @@ static void voice_character(uint32_t v, float *x, uint32_t count)
     if (job.sub || job.held)
         PLAT_FAR(chr_run)(v, x, count, &job);
     if (job.held && job.measure) {
+        const float c = work.drive_c[v];
         work.chr_in[v] += job.sx;
-        work.chr_out[v] += job.sh * job.m * job.m;
+        work.chr_out[v] += job.sh / (c * c);
         work.chr_n[v] += (float)count;
-    } else if (drive && !job.held) {         /* turned: gliding there, the dry sound back as it nears 0 */
+    } else if (drive && !job.held) {         /* turned: gliding there, the dry sound back as it nears 0 (0.73: at the
+                                              * doubled rate, the dry sound through the same half-bands; turned on
+                                              * from 0 and back to it, the sound as it was crossed over the chunk) */
         const float k = 1.0f / (float)count, dg = (job.g - g0) * k, dm = (job.m - m0) * k, dd = (d1 - d0) * k;
         const float bias = job.bias, off = job.off, a = job.a, c = work.drive_c[v];
+        const int from = d0 == 0.0f, to = d1 == 0.0f, measure = d0 >= 0.05f && d1 >= 0.05f;
         float g = g0, m = m0, d = d0, sx = 0.0f, sw = 0.0f;
-        float dc_x = chr_state[v].dc_x, dc_y = chr_state[v].dc_y, lp = chr_state[v].lp;
+        float w[2u * OS_BLOCK];              /* (count: a voice's chunk, OS_BLOCK at most) */
+        if (from) {
+            os_prime(&chr_os[v], x[0]);
+            chr_state[v].u1 = g0 * x[0];
+        }
+        PLAT_FAR(os_up)(&chr_os[v].up, x, w, count);
+        float u1 = chr_state[v].u1;
         for (uint32_t j = 0; j < count; ++j) {
             g += dg;
             m += dm;
             d += dd;
-            const float in = x[j];
-            float y;
-            if (type == GRAV_DRIVE_DIRTY)
-                y = fm_clampf(g * in, -1.0f, 1.0f);
-            else if (type == GRAV_DRIVE_TUBE)
-                y = chr_sat(g * in + bias) - off;
-            else
-                y = chr_sat(g * in);
+            const float mc = m * c, mix = d >= 0.05f ? 1.0f : d * 20.0f;
+            for (uint32_t i = 2u * j; i < 2u * j + 2u; ++i) {
+                const float in = w[i];
+                float y;
+                if (type == GRAV_DRIVE_DIRTY) {
+                    const float u = g * in;
+                    y = clip_adaa(u, u1);
+                    u1 = u;
+                } else if (type == GRAV_DRIVE_TUBE)
+                    y = chr_sat(g * in + bias) - off;
+                else
+                    y = chr_sat(g * in);
+                w[i] = in + (y * mc - in) * mix;
+            }
+        }
+        chr_state[v].u1 = u1;
+        PLAT_FAR(os_down)(&chr_os[v].down, w, w, count);
+        float dc_x = chr_state[v].dc_x, dc_y = chr_state[v].dc_y, lp = chr_state[v].lp;
+        for (uint32_t j = 0; j < count; ++j) {
+            const float dry = x[j];
+            float y = w[j];
             if (type == GRAV_DRIVE_TAPE) {
                 lp += a * (y - lp);
                 y = lp;
@@ -668,18 +785,21 @@ static void voice_character(uint32_t v, float *x, uint32_t count)
                 dc_y = h;
                 y = h;
             }
-            y *= m;
-            sx += in * in;
-            sw += y * y;
-            y *= c;
-            x[j] = d >= 0.05f ? y : in + (y - in) * (d * 20.0f);   /* (at 0: exactly it) */
+            if (measure) {
+                sx += dry * dry;
+                sw += y * y;
+            }
+            const float t = (float)(j + 1u) * k;
+            x[j] = from ? dry + (y - dry) * t : to ? y + (dry - y) * t : y;   /* (at 0: exactly it) */
         }
         chr_state[v].dc_x = fm_flush(dc_x);
         chr_state[v].dc_y = fm_flush(dc_y);
         chr_state[v].lp = fm_flush(lp);
-        work.chr_in[v] += sx;
-        work.chr_out[v] += sw;
-        work.chr_n[v] += (float)count;
+        if (measure) {
+            work.chr_in[v] += sx;
+            work.chr_out[v] += sw / (c * c);
+            work.chr_n[v] += (float)count;
+        }
     }
     if (drive)
         chr_state[v].drive = d1;
@@ -831,22 +951,21 @@ static void finite_chunk(float *x, uint32_t count)
 
 /* The effect worker owns these states. A soft knee with unity slope at
  * zero, a small gain correction and a high shelf on the wet path only.
- * Smooth the controls at 44.1 kHz. A zero drive or blend settles to exact bypass. */
-static struct { float drive, warmth, wet, low[2]; } color_bus;
+ * Smooth the controls at 44.1 kHz. A zero drive or blend settles to exact bypass.
+ * (0.73) The knee at the doubled rate (os), the dry mix through the same half-bands and mixed there (BLEND: no
+ * comb); WARMTH's low-pass there too (its pole where it was). From bypass and back to it, the mix as it was crossed
+ * over a chunk. The controls glide a chunk at a time, each where 0.003 a sample would take it by the chunk's end, the
+ * knee's gains worked out at both ends and straight between them (on the FM-1, per sample they cost what the knee
+ * did) */
+static struct { float drive, warmth, wet, low[2]; os_t os[2]; uint8_t on; } color_bus;
 
-static inline __attribute__((always_inline)) float color_sample(float x, uint32_t ch, float drive, float warmth, float wet)
+/* the knee's gain in and its makeup out at a DRIVE: extra gain in the final third flattens transients into a hard
+ * grind */
+static inline __attribute__((always_inline)) void color_gains(float drive, float *pre, float *post)
 {
-    /* Extra gain in the final third flattens transients into a hard grind. */
     const float grit = fm_maxf(0.0f, (drive - 0.65f) * 2.857143f);
-    const float pre = 1.0f + 4.5f * drive + 12.0f * grit * grit;
-    const float z = fm_clampf(x * pre, -3.0f, 3.0f);
-    const float z2 = z * z;
-    const float sat = z * (27.0f + z2) / (27.0f + 9.0f * z2);
-    const float y = sat * ((1.0f + 0.58f * drive + 2.0f * grit * grit) / pre);
-    float low = color_bus.low[ch];
-    low += 0.31f * (y - low);
-    color_bus.low[ch] = low;
-    return x + wet * (y + warmth * 0.72f * (low - y) - x);
+    *pre = 1.0f + 4.5f * drive + 12.0f * grit * grit;
+    *post = (1.0f + 0.58f * drive + 2.0f * grit * grit) / *pre;
 }
 
 static PLAT_RAM_CODE __attribute__((noinline)) void color_mix(uint32_t base, uint32_t count)
@@ -855,18 +974,61 @@ static PLAT_RAM_CODE __attribute__((noinline)) void color_mix(uint32_t base, uin
     if (!p) return;
     const float amount = p->drive * 3.0f;
     const float wet = p->blend * (1.0f < amount ? 1.0f : amount);
-    if (wet == 0.0f && color_bus.wet < 0.00001f) {
+    const int off = wet == 0.0f && color_bus.wet < 0.00001f;
+    if (off && !color_bus.on) {
         color_bus.wet = color_bus.low[0] = color_bus.low[1] = 0.0f;
         color_bus.drive = p->drive;
         color_bus.warmth = p->warmth;
         return;
     }
-    for (uint32_t i = base; i < base + count; i++) {
-        color_bus.drive += 0.003f * (p->drive - color_bus.drive);
-        color_bus.warmth += 0.003f * (p->warmth - color_bus.warmth);
-        color_bus.wet += 0.003f * (wet - color_bus.wet);
-        work.fx_l[i] = color_sample(work.fx_l[i], 0, color_bus.drive, color_bus.warmth, color_bus.wet);
-        work.fx_r[i] = color_sample(work.fx_r[i], 1, color_bus.drive, color_bus.warmth, color_bus.wet);
+    const int from = !color_bus.on;      /* (turned on: from the dry mix; off: back to it, then bypassed) */
+    if (from) {
+        os_prime(&color_bus.os[0], work.fx_l[base]);
+        os_prime(&color_bus.os[1], work.fx_r[base]);
+        color_bus.on = 1;
+    }
+    /* the glide: (1 - 0.003)^count of the way left at the chunk's end */
+    const float left = fm_exp2f(-0.0043345f * (float)count), k = 1.0f / (float)count, k2 = 0.5f * k;
+    const float drive = p->drive + (color_bus.drive - p->drive) * left;
+    const float warmth = p->warmth + (color_bus.warmth - p->warmth) * left;
+    const float wt1 = wet + (color_bus.wet - wet) * left;
+    float pre0, post0, pre1, post1;
+    color_gains(color_bus.drive, &pre0, &post0);
+    color_gains(drive, &pre1, &post1);
+    const float dpre = (pre1 - pre0) * k2, dpost = (post1 - post0) * k2;
+    const float wm0 = color_bus.warmth * 0.72f, dwm = (warmth * 0.72f - wm0) * k2, dwt = (wt1 - color_bus.wet) * k2;
+    float w[2u * OS_BLOCK];              /* (count: a chunk, OS_BLOCK at most) */
+    for (uint32_t ch = 0; ch < 2u; ++ch) {
+        float *x = ch ? &work.fx_r[base] : &work.fx_l[base];
+        float low = color_bus.low[ch], pre = pre0, post = post0, wm = wm0, wt = color_bus.wet;
+        os_up(&color_bus.os[ch].up, x, w, count);
+        for (uint32_t i = 0; i < 2u * count; ++i) {
+            pre += dpre;
+            post += dpost;
+            wm += dwm;
+            wt += dwt;
+            const float in = w[i], z = fm_clampf(in * pre, -3.0f, 3.0f), z2 = z * z;
+            const float y = z * (27.0f + z2) / (27.0f + 9.0f * z2) * post;
+            low += 0.169338f * (y - low);    /* (1 - sqrt(1 - 0.31): 0.31 at the sound's rate) */
+            w[i] = in + wt * (y + wm * (low - y) - in);
+        }
+        color_bus.low[ch] = low;
+        os_down(&color_bus.os[ch].down, w, w, count);
+        if (from || off)
+            for (uint32_t j = 0; j < count; ++j) {
+                const float t = (float)(j + 1u) * k;
+                x[j] += (w[j] - x[j]) * (from ? t : 1.0f - t);
+            }
+        else
+            for (uint32_t j = 0; j < count; ++j)
+                x[j] = w[j];
+    }
+    color_bus.drive = drive;
+    color_bus.warmth = warmth;
+    color_bus.wet = wt1;
+    if (off) {
+        color_bus.on = 0;
+        color_bus.wet = color_bus.low[0] = color_bus.low[1] = 0.0f;
     }
 }
 

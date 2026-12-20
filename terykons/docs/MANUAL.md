@@ -428,11 +428,16 @@ K4 on CHARACTER turns SUB's LEVEL, and K4 on SUB turns DRIVE.
 
 - **At 0, they are not there.** DRIVE, DRIFT and SUB's LEVEL at 0 leave the sound as it was, sample for sample, and
   cost nothing.
-- **DRIVE keeps the level.** A sound driven harder grows denser and rounder, neither louder nor quieter: its peaks come
-  down as its body fills out. Each track's sound is measured as it plays and DRIVE's is brought to its loudness, loud
+- **DRIVE keeps the level.** A sound driven harder grows denser and rounder, neither louder nor quieter: its body
+  fills out, its peaks no higher than the sound's own. Each track's sound is measured as it plays and DRIVE's is brought to its loudness, loud
   sounds and quiet ones alike, so turning DRIVE changes the colour, not the volume, and you can compare it with the
   sound undriven. A plucked sound (STRING, MODAL) is held up by DRIVE as it dies away: its attack comes out a little
   softer.
+- **High notes stay clean.** DRIVE's curve works at twice the sound's rate: what it makes above the highest pitch the
+  FM-1 can play is taken away before it can fold back into the sound as tones that are not the note's (the grit of a
+  digital drive). On WAVESHAPE at C5 with DRIVE at 100, WARM leaves such tones at -40 dB where a curve at the sound's
+  own rate leaves them at -22, and DIRTY at -40 where it leaves them at -17. It costs the FM-1 time: a voice driven
+  takes about 2 to 3 % more of it.
 - **SUB before DRIVE and the FILTER**: the filter shapes it with the rest of the voice, and DRIVE colours the two
   together. A SQUARE driven is a classic thick bass.
 - **No locks** on these pages: a step held and a knob turned says LOCK NOT ON THIS PAGE. A step's own sound (section 5)
@@ -819,7 +824,7 @@ GLO once more opens DEBUG, the two cores' timings (section 11).
 
 ![MASTER](img/screen-master.png)
 
-The first three pages show the lake. The fourth FX page is **MASTER**. K1 DRIVE takes the stereo mix from soft saturation into heavy distortion above 65. K2 WARMTH softens the highs. K3 MIX blends in the processed sound. Zero DRIVE or MIX bypasses it. SAVE keeps these controls across patterns. Processing follows HALL and ECHO on the stereo output and USB 1–2. USB 3–10 stay dry. The miner’s expression follows DRIVE.
+The first three pages show the lake. The fourth FX page is **MASTER**. K1 DRIVE takes the stereo mix from soft saturation into heavy distortion above 65. K2 WARMTH softens the highs. K3 MIX blends in the processed sound. Like a track's DRIVE, its curve works at twice the sound's rate, so high notes stay clean. Zero DRIVE or MIX bypasses it. SAVE keeps these controls across patterns. Processing follows HALL and ECHO on the stereo output and USB 1–2. USB 3–10 stay dry. The miner’s expression follows DRIVE.
 
 ### ARP (ARP)
 
