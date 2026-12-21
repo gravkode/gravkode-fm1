@@ -208,6 +208,26 @@ static void button_press(uint32_t k)
     }
 }
 
+/* SAVE's settings, then the pattern. (1.3) Each frame until done: not while a pattern's own sounds go into the flash (its
+ * save: a few frames; settings_rec needs their room) */
+static void settings_save(void)
+{
+    if (!ui.set_req || pown_saving())
+        return;
+    ui.set_req = 0;
+    const settings_t *const s = settings_rec();
+    const uint32_t sum = set_sum_of(s);
+    if ((!set_stored_any || sum != set_stored_sum) && plat_store_save(OBJ_SETTINGS, s, sizeof *s) != 0) {
+        app_say("SAVE", "FAILED");
+        return;
+    }
+    set_stored_sum = sum;
+    set_stored_any = 1;
+    set_dirty = 0;
+    ui.save_req = 1;
+    ui.sweep_at = plat_ms() | 1u;            /* the white keys light first to last */
+}
+
 /* SAVE let go: a tap saves the settings (and the presets waiting), and so does a hold that only showed the preset
  * slots; held to save a sound, its slot saved it (a page or a name chosen and no slot: PRESET NOT SAVED) */
 static void save_let_go(void)
@@ -219,17 +239,8 @@ static void save_let_go(void)
     else if (!ui.preset_used && files_restart)   /* (the computer's settings kept) */
         app_say("SETTINGS IN", "RESTARTING");
     else if (!ui.preset_used) {
-        settings_capture();
-        const uint32_t sum = set_sum_of(&set);
-        if ((!set_stored_any || sum != set_stored_sum) && plat_store_save(OBJ_SETTINGS, &set, sizeof set) != 0) {
-            app_say("SAVE", "FAILED");
-        } else {
-            set_stored_sum = sum;
-            set_stored_any = 1;
-            set_dirty = 0;
-            ui.save_req = 1;
-            ui.sweep_at = plat_ms() | 1u;    /* the white keys light first to last */
-        }
+        ui.set_req = 1;
+        settings_save();
         if (preset_dirty) preset_write_req = 1;
     }
     ui.preset_shown = 0;
@@ -257,8 +268,8 @@ static void settings_autosave(uint32_t now)
         return;
     const int first = !at;
     at = now | 1u;
-    settings_capture();
-    const uint32_t sum = set_sum_of(&set);
+    const settings_t *const s = settings_rec();
+    const uint32_t sum = set_sum_of(s);
     if (set_stored_any && sum == set_stored_sum) {
         set_dirty = 0;                       /* (turned and back: nothing to save) */
         return;
@@ -267,7 +278,7 @@ static void settings_autosave(uint32_t now)
         sum_seen = sum;
         return;
     }
-    if (plat_store_save(OBJ_SETTINGS, &set, sizeof set) != 0) {
+    if (plat_store_save(OBJ_SETTINGS, s, sizeof *s) != 0) {
         app_say("SAVE", "FAILED");
         at = now + 60000u;                   /* (a minute before trying again) */
         return;

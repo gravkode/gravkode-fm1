@@ -14,6 +14,7 @@ void app_frame(void)
         last_batt = batt;
         ui.redraw = 1;
     }
+    pown_names();                             /* (1.3: a pattern's own sounds just in: their names and pages) */
     input();
     if (now - ui.fps_at >= 1000u) {
         const uint32_t dt = now - ui.fps_at;
@@ -22,6 +23,7 @@ void app_frame(void)
         ui.fps_at = now;
     }
     patterns();
+    settings_save();                         /* (1.3: SAVE's, if they had to wait) */
     settings_autosave(now);                  /* (0.77) stopped a moment: the settings kept */
     step_sounds_update();                    /* the steps' sounds ready, the one held heard */
     sound_hear();

@@ -182,7 +182,12 @@ static const char *const ARP_MODE_NAME[SEQ_ARP_MODES] = {"OFF", "UP", "DOWN", "U
                                                          "CHORD"};
 static const uint8_t ARP_TICKS[GRAV_ECHO_TIMES] = {3, 4, 6, 8, 9, 12, 16, 18, 24, 32, 36, 48};   /* (24 a quarter) */
 #define ARP_RATE_16TH 2u
-static uint32_t arp_mode(uint32_t t) { return SYNTH_IS_DRUM(t) ? SEQ_ARP_OFF : set.controls[t].arp[0] & 7u; }
+static uint32_t arp_c_mode(const grav_controls_t *c) { return c->arp[0] & 7u; }
+static uint32_t arp_c_octaves(const grav_controls_t *c) { return 1u + (c->arp[0] >> 3 & 3u); }
+static uint32_t arp_c_hold(const grav_controls_t *c) { return c->arp[0] >> 5 & 1u; }
+static uint32_t arp_c_rate(const grav_controls_t *c) { return c->arp[1] ? c->arp[1] - 1u : ARP_RATE_16TH; }
+static uint32_t arp_c_gate(const grav_controls_t *c) { return c->arp[2] ? c->arp[2] : 50u; }
+static uint32_t arp_mode(uint32_t t) { return SYNTH_IS_DRUM(t) ? SEQ_ARP_OFF : arp_c_mode(&set.controls[t]); }
 /* the track's arpeggiator; a drum track has none (seq.arp is the synth tracks'): one at rest. (Until 0.63 the ARP
  * pages read past the sequencer's end for a drum track: whatever lay there counted as its notes, the page drawn again
  * as that changed) */
@@ -191,10 +196,10 @@ static const seq_arp_t *arp_of(uint32_t t)
     static const seq_arp_t none;
     return SYNTH_IS_DRUM(t) ? &none : &seq.arp[t];
 }
-static uint32_t arp_octaves(uint32_t t) { return 1u + (set.controls[t].arp[0] >> 3 & 3u); }
-static uint32_t arp_hold(uint32_t t) { return set.controls[t].arp[0] >> 5 & 1u; }
-static uint32_t arp_rate(uint32_t t) { return set.controls[t].arp[1] ? set.controls[t].arp[1] - 1u : ARP_RATE_16TH; }
-static uint32_t arp_gate(uint32_t t) { return set.controls[t].arp[2] ? set.controls[t].arp[2] : 50u; }
+static uint32_t arp_octaves(uint32_t t) { return arp_c_octaves(&set.controls[t]); }
+static uint32_t arp_hold(uint32_t t) { return arp_c_hold(&set.controls[t]); }
+static uint32_t arp_rate(uint32_t t) { return arp_c_rate(&set.controls[t]); }
+static uint32_t arp_gate(uint32_t t) { return arp_c_gate(&set.controls[t]); }
 
 /* parameter locks: each track's knobs as its steps lock them (SEQ_EV_LOCK, in the audio interrupt: the step's
  * locks, or none, until the track's next), and as the steps held in step mode have them (the main loop: heard while

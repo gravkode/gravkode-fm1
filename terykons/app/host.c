@@ -28,6 +28,9 @@ static settings_t legacy_harmonics(void)   /* the settings captured, the drums' 
     return s;
 }
 
+/* (1.3) the selected track's part is not the song's now: the pattern's, or a tail still has the one's before */
+static int pown_kept(uint32_t part) { return ((pown.on | (pown.due >> track_sel & 1u ? pown.apply : 0u)) & part) != 0; }
+
 int app_host_cmd(const char *cmd, const char *a, const char *b, const char *c, const char *d)
 {
     (void)a; (void)b; (void)c; (void)d;
@@ -341,6 +344,23 @@ int app_expect(const char *what, int *got)
     else if (!strcmp(what, "locks"))         /* the pattern's locks; the steps held; a step's lock
                                               * (lk<step>_<param>, -1 none); a knob heard locked (lkon<param>, -1) */
         *got = (int)seq.pat.nlocks;
+    else if (!strcmp(what, "own_parts"))     /* (1.3) what the pattern playing has of its own: 1 SOUND, 2 MIXER,
+                                              * 4 EFFECT, 8 TEMPO */
+        *got = (int)parts_own();
+    else if (!strcmp(what, "own_due"))       /* the tracks still to take theirs (a tail), a bit each */
+        *got = pown.due;
+    else if (!strcmp(what, "patterns_own"))  /* the patterns with something of their own, a bit each */
+        *got = (int)patterns_own();
+    else if (!strcmp(what, "song_engine"))   /* the song's: the selected track's engine, VOL, VOICES; the tempo, HALL */
+        *got = pown_kept(OWN_SOUND) ? pown.song.snd[track_sel].engine : *track_engine(track_sel);
+    else if (!strcmp(what, "song_vol"))
+        *got = pown_kept(OWN_MIX) ? pown.song.vol[track_sel] : set.vol[track_sel];
+    else if (!strcmp(what, "song_voices"))
+        *got = SYNTH_IS_DRUM(track_sel) ? 1 : pown_kept(OWN_SOUND) ? pown.song.voices[track_sel] : set.trk_voices[track_sel];
+    else if (!strcmp(what, "song_bpm"))
+        *got = (int)seq_song_bpm(&seq);
+    else if (!strcmp(what, "song_hall"))
+        *got = pown.fx_on ? pown.fx[0] : fx_params[0];
     else if (!strcmp(what, "bpm"))           /* (0.57) the song's tempo */
         *got = (int)seq.bpm;
     else if (!strcmp(what, "lock_held"))

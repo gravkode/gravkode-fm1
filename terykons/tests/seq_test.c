@@ -277,7 +277,7 @@ int main(void)
         run(&s, 100);
         CHECK(find(SEQ_EV_ON, 1) == grid(2.0 * step), "the song's tempo, not the pattern's: %u", find(SEQ_EV_ON, 1));
         /* 0.57: one with a tempo of its own (a demo's) sets the song's as it comes in, loaded or queued; one
-         * without leaves it */
+         * without: (1.3) the song's again */
         {
             static seq_pattern_t own;
             seq_defaults(&own);
@@ -289,17 +289,52 @@ int main(void)
             s.bpm = 90;
             seq_load(&s, &own);
             CHECK(s.bpm == 172, "loaded: its tempo, the song's: %u", s.bpm);
+            CHECK(seq_song_bpm(&s) == 90, "the song's kept: %u", seq_song_bpm(&s));
             seq_load(&s, 0);
-            CHECK(s.bpm == 172, "an empty one loaded: the song's kept: %u", s.bpm);
+            CHECK(s.bpm == 90 && seq_song_bpm(&s) == 90, "(1.3) one without loaded: the song's again: %u", s.bpm);
             own.bpm = 140;
             s.next = 2;
             s.next_src = &own;
             s.next_ready = 1;
             s.want = SEQ_WANT_PLAY;
-            run(&s, 300);                /* (an empty pattern's 16 steps at 172, then in) */
+            run(&s, 600);                /* (an empty pattern's 16 steps at 90, then in) */
             CHECK(s.pattern == 2 && s.bpm == 140, "queued: its tempo as it comes in: pattern %u, %u", s.pattern, s.bpm);
             seq_replace(&s, 0);
-            CHECK(s.bpm == 140 && !(s.pat.flags & SEQ_PAT_TEMPO), "cleared: the song's kept, no tempo of its own");
+            CHECK(s.bpm == 90 && !(s.pat.flags & SEQ_PAT_TEMPO), "(1.3) cleared: the song's again, no tempo of its own");
+            own.bpm = 150;                   /* (1.3) from one with its own to another: the song's kept through both */
+            seq_load(&s, &own);
+            own.bpm = 160;
+            seq_load(&s, &own);
+            CHECK(s.bpm == 160 && seq_song_bpm(&s) == 90, "two with their own: %u, the song's %u", s.bpm, seq_song_bpm(&s));
+            /* (1.3) the arps of the sounds that come in with a queued pattern: theirs from its first step on */
+            static seq_pattern_t arped;
+            seq_defaults(&arped);
+            arped.track[0].length = 16;
+            arped.track[0].step[0].on = 1;
+            arped.track[0].step[0].n = 3;
+            arped.track[0].step[0].len = 4;
+            arped.track[0].step[0].note[0] = 60, arped.track[0].step[0].note[1] = 64, arped.track[0].step[0].note[2] = 67;
+            for (uint32_t with = 0; with < 2u; with++) {
+                fresh(&s);
+                seq_load(&s, 0);
+                s.bpm = 120;
+                s.next = 3;
+                s.next_src = &arped;
+                s.next_arps = (uint8_t)with;
+                s.next_arp[0].mode = SEQ_ARP_UP, s.next_arp[0].rate = 6, s.next_arp[0].octaves = 1, s.next_arp[0].gate = 50;
+                s.next_ready = 1;
+                s.want = SEQ_WANT_PLAY;
+                uint32_t at_once = 0;
+                for (uint32_t i = 0; i < 2000u && s.pattern != 3u; i++) {
+                    seq_event_t e[SEQ_EVENTS];
+                    const uint32_t k = seq_block(&s, 128, e, SEQ_EVENTS);
+                    at_once = 0;             /* (the block it comes in with alone) */
+                    for (uint32_t j = 0; j < k; j++)
+                        at_once += e[j].type == SEQ_EV_ON;
+                }
+                CHECK(s.pattern == 3u && at_once == (with ? 1u : 3u), "its first step: %u notes at once, arps %u", at_once, with);
+                CHECK(s.arp[0].mode == (with ? SEQ_ARP_UP : SEQ_ARP_OFF) && !s.next_arps, "its arp");
+            }
         }
     }
 

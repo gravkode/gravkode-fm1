@@ -214,10 +214,71 @@ int main(void)
         CHECK(!s.pat.track[2].step[5].on && s.pat.track[0].length == SEQ_PAGE, "cleared");
     }
 
+    {   /* (1.3) what the app keeps with a pattern, after it in its slot: saved and found with it, a page at a time; a
+         * save without: none; damaged: the pattern whole, without it; cut short: the older copy with its own */
+        static uint8_t own[BANK_OWN_MAX], more[BANK_OWN_MAX + 1u];
+        uint32_t n = 0;
+        const uint8_t *o;
+        for (uint32_t i = 0; i < sizeof own; i++)
+            own[i] = (uint8_t)(i * 7u + 3u);
+        tidy(&b);
+        CHECK(bank_own(&b, 4, &n) == 0 && n == 0, "a pattern saved without: nothing");
+        seq_defaults(&p);
+        p.track[1].step[2].on = 1;
+        static const uint32_t SIZE[] = {1u, 159u, 160u, 161u, 1624u, BANK_OWN_MAX};
+        for (uint32_t k = 0; k < sizeof SIZE / sizeof SIZE[0]; k++) {
+            tidy(&b);
+            CHECK(bank_begin(&b, 6) == 0, "a slot");
+            bank_with(&b, own, SIZE[k]);
+            int r;
+            while ((r = bank_step(&b, &p, 1u)) == 0)
+                ;
+            CHECK(r == 1, "saved with %u bytes", SIZE[k]);
+            for (uint32_t again = 0; again < 2u; again++, bank_init(&b)) {
+                o = bank_own(&b, 6, &n);
+                CHECK(o && n == SIZE[k] && !memcmp(o, own, n), "%u bytes back", SIZE[k]);
+                CHECK(!memcmp(bank_pattern(&b, 6), &p, sizeof p), "and the pattern");
+                CHECK(bank_size(&b, 6) == sizeof p + SIZE[k], "its size");
+            }
+            const bank_head_t *h = (const bank_head_t *)plat_data(BANK_LO + (uint32_t)b.live[6] * BANK_SLOT);
+            CHECK(h->size == sizeof p && h->crc == bank_crc32(&p, sizeof p, 0), "the header a Terykons before reads");
+        }
+        CHECK(bank_begin(&b, 6) == 0, "a slot");   /* cut short in what goes with it */
+        bank_with(&b, more, BANK_OWN_MAX);
+        CHECK(bank_step(&b, &p, sizeof p / BANK_PAGE + 3u) == 0, "part of it written");
+        bank_init(&b);
+        o = bank_own(&b, 6, &n);
+        CHECK(o && n == BANK_OWN_MAX && !memcmp(o, own, n), "the older copy, with its own");
+        tidy(&b);
+        flash[BANK_LO - PLAT_DATA_LO + (uint32_t)b.live[6] * BANK_SLOT + BANK_DATA + sizeof p + 40u] ^= 0x10u;
+        bank_init(&b);
+        CHECK(bank_own(&b, 6, &n) == 0 && bank_size(&b, 6) == sizeof p, "damaged: without it");
+        CHECK(bank_pattern(&b, 6) && !memcmp(bank_pattern(&b, 6), &p, sizeof p), "the pattern whole");
+        CHECK(bank_begin(&b, 6) == 0, "a slot");   /* too much: none of it */
+        bank_with(&b, more, BANK_OWN_MAX + 1u);
+        while (bank_step(&b, &p, 9u) == 0)
+            ;
+        CHECK(bank_own(&b, 6, &n) == 0 && bank_pattern(&b, 6), "too much: the pattern alone");
+        static uint8_t file[sizeof(seq_pattern_t) + BANK_OWN_MAX];   /* a computer's: both in one */
+        memcpy(file, &p, sizeof p);
+        memcpy(file + sizeof p, own, 1624u);
+        const uint32_t fn = sizeof p + 1624u;
+        CHECK(bank_ext_begin(&b, 7, fn) == 0, "begun");
+        for (uint32_t at = 0; at < fn; at += 100u)
+            CHECK(bank_ext_write(&b, at, file + at, fn - at < 100u ? fn - at : 100u) == 0, "written");
+        CHECK(bank_ext_commit(&b, bank_crc32(file, fn, 0)) == 0, "in");
+        bank_init(&b);
+        o = bank_own(&b, 7, &n);
+        CHECK(o && n == 1624u && !memcmp(o, own, n) && !memcmp(bank_pattern(&b, 7), &p, sizeof p), "both back");
+        CHECK(bank_ext_begin(&b, 7, sizeof file + 1u) == -1 && bank_ext_begin(&b, 7, sizeof p - 1u) == -1, "no such sizes");
+        CHECK(bank_ext_begin(&b, 7, sizeof p) == 0 && bank_ext_write(&b, 0, file, sizeof p) == 0 &&
+              bank_ext_commit(&b, bank_crc32(file, sizeof p, 0)) == 0 && bank_own(&b, 7, &n) == 0, "one without: none");
+    }
+
     if (fails) {
         printf("%d failures\n", fails);
         return 1;
     }
-    printf("PASS: the patterns' bank (saves, newest copy, cut short, failed write, damage, wear, full, locks, 0.34's patterns, the copy)\n");
+    printf("PASS: the patterns' bank (saves, newest copy, cut short, failed write, damage, wear, full, locks, 0.34's patterns, the copy, what goes with a pattern)\n");
     return 0;
 }

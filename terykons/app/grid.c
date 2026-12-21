@@ -394,10 +394,10 @@ static uint32_t meter_of(float peak)         /* a track's loudest sample (0..~1)
 }
 
 /* HOME held, K4 turned: the 16 patterns for a moment, over the page: the one playing lit, the next one framed
- * (blinking), one with steps white, an empty one dim */
+ * (blinking), one with steps white, an empty one dim; (1.3) one with something of its own (PATTERN) marked */
 static void draw_patterns(void)
 {
-    const uint32_t used = patterns_used(), blink = (plat_ms() / 250u) & 1u;
+    const uint32_t used = patterns_used(), its = patterns_own(), blink = (plat_ms() / 250u) & 1u;
     char t[8];
     cv_rect(4, 20, 232, 123, C_LINE);
     cv_rect(5, 21, 230, 121, C_BLACK);
@@ -462,6 +462,8 @@ static void draw_patterns(void)
         int_text((int32_t)n + 1, t);
         cv_text(x + 26 - text_w(&FONT_S, t) / 2, y + 1, &FONT_S, t,
                 cur || (nxt && blink) ? C_BLACK : used & 1u << n || nxt ? C_WHITE : C_DIM);
+        if (its >> n & 1u)                   /* (1.3) a sound, mixer, effect or tempo of its own: a mark */
+            cv_rect(x + 45, y + 4, 4, 4, cur || (nxt && blink) ? C_BLACK : C_HI);
     }
 }
 

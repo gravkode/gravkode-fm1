@@ -285,6 +285,8 @@ static void fourth_turn(int32_t e)
         sound_param_turn(active_page, 3, e);
     } else if (active_page == PAGE_RANDOM) {
         random_turn(3, e);
+    } else if (active_page == PAGE_PATTERN) {
+        part_turn(PART_TEMPO, e);
     } else if (glo_tab_turn(e)) {
     } else if (fourth_target(active_page, &page, &slot)) {
         if (page == PAGE_OUTPUT || page == PAGE_CLICK) sound_param_turn(page, slot, e);
@@ -301,6 +303,7 @@ static void encoder_turn(uint32_t k, int32_t e)
     const int knob = k >= EN_K1 && k <= EN_K3;
     const uint32_t index = k - EN_K1;
     const uint8_t redraw_before = ui.redraw;
+    pown_now();                               /* (1.3: a knob turns what it shows: the pattern's, if tails kept it back) */
     ui.turns[k] += e;
     ui.turned_at[k] = plat_ms();
     if (k >= EN_K1 && active_page != PAGE_DEBUG && !ui.turn_pending) {
@@ -387,6 +390,8 @@ static void encoder_turn(uint32_t k, int32_t e)
         quality_turn(e);
     else if (knob && active_page == PAGE_RANDOM)
         random_turn(index, e);
+    else if (knob && active_page == PAGE_PATTERN)
+        part_turn(index, e);
     else if (knob && IS_ARP_PAGE(active_page))
         arp_turn(active_page, index, e);
     else if (k == EN_K3 && active_page == PAGE_MOD)
@@ -451,8 +456,10 @@ static void input(void)
         ui.idle_at = INPUT_MS();
     keys_input(keys);
     for (uint32_t k = 0; k < NB; k++)
-        if ((btn & 1u << k) && !(ui.btn & 1u << k))
+        if ((btn & 1u << k) && !(ui.btn & 1u << k)) {
+            pown_now();
             button_press(k);
+        }
     buttons_let_go(btn);
     fill_follow();
     for (uint32_t k = 0; k < NE; k++) {

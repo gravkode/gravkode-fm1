@@ -1,0 +1,58 @@
+# (1.3) MIDI in's controllers on a pattern with its own SOUND and MIXER: they turn what is heard, so the pattern's, and
+# the song's stay; on a pattern without, the song's, and the first pattern's stay.
+#   terykons/build/host/terykons_host terykons/tests/own_cc.txt terykons/build/host
+wait 600
+expect pattern 0
+expect track 0
+midi B0 07 50
+wait 30
+expect vol 63
+midi B0 4A 40
+wait 30
+expect flt.0 50
+tap HOME
+wait 30
+tap HOME
+wait 30
+expect tab 2
+turn K1 1
+turn K2 1
+wait 60
+expect own_parts 3
+# the pattern's own turned: VOL, CUTOFF
+midi B0 07 20
+wait 30
+expect vol 25
+expect song_vol 63
+midi B0 4A 7F
+wait 30
+expect flt.0 100
+# a pattern without: the song's as they were, turned there
+press HOME
+key 2 down 100 0
+wait 30
+key 2 up
+release HOME
+wait 800
+expect pattern 1
+expect own_parts 0
+expect vol 63
+expect flt.0 50
+midi B0 07 7F
+wait 30
+expect vol 100
+midi B0 4A 00
+wait 30
+expect flt.0 0
+# and back: the first one's own, the song's kept as turned
+press HOME
+key 0 down 100 0
+wait 30
+key 0 up
+release HOME
+wait 800
+expect pattern 0
+expect own_parts 3
+expect vol 25
+expect flt.0 100
+expect song_vol 100

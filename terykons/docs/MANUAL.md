@@ -157,14 +157,14 @@ four seconds while the FM-1 starts (a key, a button or a knob turned ends it at 
 From the top:
 
 - **The header:** the selected track's engine, as SELECT and ALGO change it; in the middle the tempo, the whole song's,
-  in BPM (in the theme's colour while a MIDI clock coming in leads, section 5); the pattern playing (P01) and a
-  triangle while it plays, a square stopped, a red dot recording; four squares, one of them grey, while step mode is
+  in BPM (in the theme's colour while a MIDI clock coming in leads, section 5); the pattern playing (P01), a small
+  square by its number while it has something of its own (PATTERN, section 4), and a triangle while it plays, a square stopped, a red dot recording; four squares, one of them grey, while step mode is
   on, on every page; the battery: three bars, green when full, yellow, then red; a lightning bolt while the FM-1 runs
   on USB power. Terykons starts on HOME, the terricons (section 5).
 - **The tabs:** the pages of the open page's button, side by side, the one you are on filled in the theme's colour:
   EDIT's are the selected track's sound pages (OSC, the engine's own, a synth track's FILTER, FLT MOD, CHARACTER, SUB and UNISON, OUTPUT),
   GLO's GLO, MIDI, USB, BT, SCREEN, DEMOS and DEBUG, FX's HALL, TAPE, ECHO and MASTER, ARP's ARP, ARP 2 and RANDOM, SEL's MIXER, PAN,
-  FILTER, SIDECHAIN and SC TIME, HOME's HOME and TEMPO (HOME's terricons have none: the whole screen is theirs), ENV's ENV and ENV 2;
+  FILTER, SIDECHAIN and SC TIME, HOME's HOME, TEMPO and PATTERN (HOME's terricons have none: the whole screen is theirs), ENV's ENV and ENV 2;
   LFO's one. When the names do not fit in equal widths, each tab is as wide as its name. A 6-OP FM
   bank's 18 DEEP pages do not fit: a window of them round the one you are on, < and > at its ends, its place of how
   many at the right (10/18).
@@ -201,7 +201,7 @@ From the top:
 | SELECT (knob) | The track: S1 to S4, then D1 to D4, on every page (the keys, MIDI in, PRESET, OSC, VOICES and the steps are for it); while step recording, the step |
 | K1, K2, K3 | The page's three parameters (the GLO page: its settings) |
 | K4 | Fourth parameter. HOME + K4 changes patterns. Hold a step first, then EDIT: K1 to K4 are the step's MICRO, RATCHET, COND and SLIDE (section 5) |
-| HOME | Home: from every page HOME's terricons (every track); on them, TEMPO (TEMPO, SWING, LENGTH); on TEMPO, the terricons again. From step mode, on any page: the terricons, step mode off. Hold HOME and a white key: choose a pattern (several one after another: a chain); with OCT-, OCT+, REC: copy, paste, clear it (paste and clear pressed twice); with EDIT: reload it, as last saved (pressed twice); with SEQ: undo (section 5) |
+| HOME | Home: from every page HOME's terricons (every track); on them, TEMPO (TEMPO, SWING, LENGTH); again PATTERN (what this pattern has of its own); again the terricons. From step mode, on any page: the terricons, step mode off. Hold HOME and a white key: choose a pattern (several one after another: a chain); with OCT-, OCT+, REC: copy, paste, clear it (paste and clear pressed twice); with EDIT: reload it, as last saved (pressed twice); with SEQ: undo (section 5) |
 | LFO | The MOD page: the selected synth track's LFO RATE, LFO DEPTH, LFO DEST |
 | ENV | The ENV page: the selected synth track's ATTACK, DECAY, RELEASE; again ENV 2: its SUSTAIN, CURVE, RANGE |
 | GLO | The GLO page: VOICES, VELOCITY, METRONOME; again MIDI (the tracks' channels, IN, CLOCK); again USB (the computer's inputs, the mix and each track on its own); again BT (Bluetooth MIDI, on or off); again SCREEN (THEME, the screen's colours; SKY; SHOW, the show, section 5); again DEMOS (the demos back into the empty patterns); again DEBUG (section 11). From another page it opens the one shown last. Hold GLO and turn SELECT to jump to any of them |
@@ -246,12 +246,12 @@ HOME's terricons, Terykons' main page, the song at a glance: section 5. In step 
 
 ### TEMPO (HOME again)
 
-![The TEMPO page tapped: TEMPO 123 lit, SWING 58%, LENGTH 16 as knobs; HOME BACK and ANY KEY TAP TEMPO in the bottom band, TAP TEMPO 123 under them](img/screen-tempo.png "TEMPO, tapped")
+![The TEMPO page tapped: TEMPO 123 lit, SWING 58%, LENGTH 16 as knobs; HOME NEXT TAB and ANY KEY TAP TEMPO in the bottom band, TAP TEMPO 123 under them](img/screen-tempo.png "TEMPO, tapped")
 
-From HOME's terricons, HOME again shows the song's time as knobs: **TEMPO** (K1, 30 to 300 BPM, the whole song's;
-a demo brings its own, section 4), **SWING** (K2, the selected track's, grey while it is the pattern's) and **LENGTH**
+From HOME's terricons, HOME again shows the song's time as knobs: **TEMPO** (K1, 30 to 300 BPM, the whole song's,
+or this pattern's alone: PATTERN'S under the knob, below), **SWING** (K2, the selected track's, grey while it is the pattern's) and **LENGTH**
 (K3, the selected track's steps, 1 to 64). They are the knobs HOME's terricons and step mode have too (section 5),
-shown here. HOME again goes back to the terricons.
+shown here. HOME again opens PATTERN.
 
 **SPEED.** Turn K4 here (or on HOME or the grid): the selected track's step is a 16th (as it comes), an 8th, a
 quarter or a half (SPEED 1/8). A slower track plays each step for longer, its notes as long with it. A
@@ -272,6 +272,37 @@ alone. A pause longer than 2.5 s starts a new count. The tempo stays within 30 t
 song follows it at once. SAVE keeps it, as it keeps TEMPO turned. A key held from another page still lets its note go;
 HOME held with a white key still picks a pattern. While Terykons follows a MIDI clock in, the clock leads: a tap says
 TEMPO MIDI CLOCK and changes nothing.
+
+### PATTERN (HOME a third time)
+
+![The PATTERN page: the tabs HOME, TEMPO, PATTERN, the last open; PATTERN 2; four knobs: SOUND OWN, MIXER SONG in grey, EFFECT OWN, TEMPO OWN; under them SONG EVERY PATTERN'S and OWN THIS PATTERN'S ALONE; HOME BACK and HOME + SEQ UNDO in the bottom band; a small square by P02 in the header](img/screen-pattern.png "PATTERN")
+
+Every pattern plays with the song's sounds, mixer, effect and tempo until you give it its own. Each knob here gives
+the pattern playing one part. Turn it right for OWN, left for SONG.
+
+| Knob | Part | What it holds |
+| --- | --- | --- |
+| K1 | SOUND | All eight tracks' sounds: engine and sound pages, filter, LFO, ENV; and VOICES |
+| K2 | MIXER | Each track's VOL, SEND, PAN, WIDTH, FILTER and RESONANCE |
+| K3 | EFFECT | HALL, TAPE and ECHO |
+| K4 | TEMPO | The BPM |
+
+**OWN** begins as what you hear, so nothing jumps. From then on the usual pages, presets and MIDI controllers change
+that part in this pattern alone. **SONG** gives the part back to the song at once. Turned left by mistake? Turn the knob right
+again before you change anything else, and the pattern's own returns as it was. HOME + SEQ undoes a turn either way.
+
+The pattern's own comes in on its first step. The song's returns with the next pattern that has none, on that one's
+first step. A note still ringing then keeps its sound until it ends or its track plays again.
+
+A small square marks such a pattern: by its number in the header, and in the list while HOME is held. Copy, paste,
+reload, undo and the computer's backup take its own parts along with the steps. Clearing the pattern gives them all
+back to the song. The demos come with an EFFECT and a TEMPO of their own.
+
+Mutes, the arps and MASTER (DRIVE, WARMTH, MIX) are always the song's. SWING, LENGTH, SPEED, locks and SIDECHAIN are
+always the pattern's.
+
+Terykons 1.1.1 and 1.2.0 open a pattern with its own SOUND or MIXER with every step and lock, and play it with the song's.
+Its own parts are still there back in 1.3, unless you saved the pattern again in the older version.
 
 ### OSC (EDIT)
 
@@ -866,9 +897,9 @@ otherwise. **K1** turned puts the demos missing into the empty patterns, one aft
 DEMOS LOADING, then DEMOS IN and where each one is. A saved slot is always protected, even with only locks or hidden steps. The FM-1 also skips the queued pattern and the playing pattern if it has unsaved changes. A demo there already, untouched, is not put in twice. No empty
 pattern left: DEMOS NO EMPTY PATTERN. Fewer empty patterns than demos missing: those that fit go in, DEMOS NO ROOM
 FOR ALL, and the page shows NO ROOM by the rest. Playing, with the flash's spare room used up: DEMOS STOP TO LOAD (stopped, room
-is made). Putting them in forgets HOME + SEQ's undo: its memory holds each demo as it is written. Your own patterns
-play at the song's tempo and through its effect, whichever demo set them last (a new FM-1 without the demos starts with
-HALL and ECHO off).
+is made). Putting them in forgets HOME + SEQ's undo: its memory holds each demo as it is written. A demo's tempo and
+effect are its own (PATTERN, above). Your own patterns play at the song's, which a demo leaves as they were: on a new FM-1
+120 BPM, HALL and ECHO off.
 
 GLO once more opens DEBUG, the two cores' timings (section 11).
 
@@ -1242,11 +1273,12 @@ it): a swung hi-hat over a straight kick, say.
 ![HOME held: the sixteen patterns, pattern 1 playing (lit), pattern 2 next (blinking), pattern 3 with steps (underlined), the others empty (dim); under them OCT- COPY, OCT+ PASTE, REC CLEAR, EDIT RELOAD, SEQ UNDO](img/screen-patterns.png "The patterns")
 
 There are sixteen patterns. Each has its own steps and, for each track, its LENGTH, SWING, SPEED and locks, and the
-mixer's compressors (SIDECHAIN). The sound of the tracks (their engines, knobs and voices), the effect and the TEMPO
-are the song's: the same whichever pattern plays; only a demo brings its own tempo and effect (section 4, DEMOS).
+mixer's compressors (SIDECHAIN). The sound of the tracks (their engines, knobs and voices), the mixer, the effect and
+the TEMPO are the song's, the same whichever pattern plays, unless a pattern has its own (section 4, PATTERN).
 
 - **HOME held** shows the sixteen for as long as it is held, and the white keys light them: the one playing lit,
-  the next one blinking, one with steps mid, an empty one dim. A white key picks that pattern. (HOME tapped changes
+  the next one blinking, one with steps mid, an empty one dim; a small square marks one with something of its own (PATTERN).
+  A white key picks that pattern. (HOME tapped changes
   the page, on its release.)
 - **HOME + K4** picks the pattern after the one playing (or the one queued), or before it, and shows the sixteen for a
   moment.
@@ -1260,7 +1292,8 @@ are the song's: the same whichever pattern plays; only a demo brings its own tem
   kept with the settings, across a restart.
 - **Copy, paste, clear**, as on Elektron's machines, with HOME held: **OCT-** copies the pattern playing (COPY and its
   number at the grid's top), **OCT+** pastes the copy into the pattern playing, **REC** clears it (every step, lock,
-  LENGTH, SWING, SPEED and compressor as an empty pattern's). To copy one pattern into another: copy it, pick the other, paste.
+  LENGTH, SWING, SPEED and compressor as an empty pattern's, its own parts the song's again). The copy takes the
+  pattern's own sounds, mixer, effect and tempo with it. To copy one pattern into another: copy it, pick the other, paste.
   **Paste and clear ask first:** the first press says PASTE INTO 2? OCT+ AGAIN or CLEAR PATTERN 1? REC AGAIN (its
   hint lit at the grid's foot), the second, HOME still held, does it; HOME let go or a pattern picked, nothing is
   done. A paste or a clear is heard at once, playing or not (the tracks go on from where they are), and is saved as
@@ -1279,8 +1312,8 @@ are the song's: the same whichever pattern plays; only a demo brings its own tem
   paste, a clear, a reload, a track's clear (SEQ held, REC) or paste, its ALL locks cleared (SEQ held, EDIT), a track doubled or halved, a step turned off,
   pasted or its locks cleared, a take recorded (all of it, from its first note), an erase while recording, the steps'
   sounds PRESET chose: UNDO PATTERN 1. Again, it is done
-  again (REDO), and so on. A demo's tempo and effect go and come back with it: a demo pasted and undone, the tempo and
-  the effect are again as they were before the paste. If a preset replaced a track's sound since (PRESET turned, the
+  again (REDO), and so on. What the pattern has of its own (PATTERN) goes and comes back with it, a demo's tempo and
+  effect too. If a preset replaced a track's sound since (PRESET turned, the
   browser closed), that sound comes back instead: UNDO S1 SOUND. SEQ UNDO at the grid's foot is lit while there is
   something to undo. A pattern's lasts while that pattern plays: another pattern picked (or a chain moving on), and UNDO
   NOTHING. It is kept in RAM, not across a restart.
@@ -1288,7 +1321,7 @@ are the song's: the same whichever pattern plays; only a demo brings its own tem
 Stopped, the pattern changes at once. Playing, the one picked is queued (NEXT, blinking) and comes in at the end
 of the pattern playing: when its longest track with steps (in time: LENGTH times SPEED) comes round (a pattern with no steps: every 16 steps).
 Every track then starts from its first step. Picking the one playing again takes the queued one back. The queued one shows in the header under the current number (>2);
-a demo's effect and the compressors come in on its first step.
+what it has of its own (PATTERN) and the compressors come in on its first step.
 
 A pattern you leave is saved by itself, edits and all; while playing it is written into the flash a little at a
 time, without a gap in the sound, and the next one comes in once it is (a moment, at most a pattern later). An
@@ -1585,8 +1618,8 @@ the settings are saved by themselves if they changed: every track's sound, the m
 the pattern you are on and the chain. Nothing is shown; SAVE goes out if nothing else is waiting. A computer playing
 or recording through the FM-1 over USB is not interrupted. They are not saved while a stream of MIDI controllers keeps
 changing them, until it stops. A pattern you changed is saved when you leave it or on SAVE, not by itself, so RELOAD
-can bring it back. A pattern with its own effect (a demo) leaves its effect as the song's, so that effect is the one
-kept.
+can bring it back. While a pattern plays with its own sounds, mixer, effect or tempo, the settings keep the song's;
+the pattern's own are saved with the pattern.
 
 Settings saved by older versions load as follows: saved before 0.61, with every drum's BODY and CLEAN at 0 (the hats as
 they were); saved before 0.16, S1 gets their sound and the other tracks start fresh, one voice each; saved by 0.16, the
@@ -1605,7 +1638,8 @@ tempo, the pattern it was on and the chain). In Chrome or Edge, open the site's 
   already has as they are are skipped. A pattern empty in the backup is emptied. Only while stopped (PLAY): playing,
   the page says so and nothing is written.
 - **One file at a time:** download one pattern or sound, or replace it with another, also from another FM-1: a
-  pattern copied to another number, a sound passed on. Delete empties a pattern.
+  pattern copied to another number, a sound passed on. Delete empties a pattern. A pattern's file holds its own sounds and
+  mixer too (PATTERN); an FM-1 with Terykons 1.2 or older refuses such a file.
 
 What goes over is what is saved (by SAVE, by leaving a pattern, or the settings by themselves): edits not yet saved are not in a backup. A pattern or a sound written from the
 computer is written whole or not at all (a cable pulled leaves the old one); the pattern on screen is loaded again,
@@ -1784,10 +1818,13 @@ Started but out of reach over USB: hold REC while switching on (update mode), th
 
 **The keys play no notes:** step mode is on (SEQ lit, or blinking on another page): HOME, or SEQ until it goes out.
 
-**HOME doesn't reach the sound pages:** EDIT opens them; HOME is home (the terricons, TEMPO).
+**HOME doesn't reach the sound pages:** EDIT opens them; HOME is home (the terricons, TEMPO, PATTERN).
 
 **Where is LOCK?** There is none: locks are made in step mode. SEQ, then the knob's page (EDIT, LFO, ENV, SEL), hold
 a step, turn the knob. EDIT held for 0.4 s says so too.
+
+**A knob changes one pattern only, or a pattern sounds unlike the rest?** The small square by its number: it has its own
+SOUND, MIXER, EFFECT or TEMPO. HOME until PATTERN, and turn that knob left for the song's.
 
 **What does a button do held?** Hold it: SEQ, EDIT, HOME and SAVE show their keys after a moment.
 

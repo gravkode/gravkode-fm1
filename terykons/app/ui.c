@@ -31,6 +31,7 @@ static struct {
                                           * 1 every track, 2 (SEQ again, 0.31) the selected track alone */
     uint8_t roll_lo;                     /* the piano roll's lowest note (0xFF: found again) */
     uint32_t sweep_at;                   /* SAVE tapped, when: the white keys light first to last */
+    uint8_t set_req;                     /* (1.3) SAVE tapped: the settings to write (settings_save), then the pattern */
     uint8_t seq_from, seq_from_home;     /* the page SEQ was pressed on (and HOME's): SEQ again goes back to it */
     uint8_t view_page;                   /* the page of 16 steps shown and edited */
     int8_t step_held;                    /* the step a white key holds (K1..K3 edit it); -1: none */

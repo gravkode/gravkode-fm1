@@ -74,6 +74,7 @@ static void seq_apply(const seq_event_t *e)
         const int note = e->vel != 0;
         const uint32_t sl = full >> SEQ_LK_SLIDE & 1u ? v[SEQ_LK_SLIDE] : 0u;
         lock_stale &= (uint8_t)~(1u << track);
+        pown_due(track);                      /* (1.3) and the pattern's own sound and mixer */
         pattern_locks(track);
         if (sl && (m & LK_GLIDES)) {
             const uint32_t len = sl * seq_track_div(&seq.pat, track) * ((uint32_t)seq_step_q8(&seq) >> 8);
@@ -197,6 +198,10 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
             track_unlock(t);
             lock_stale &= (uint8_t)~(1u << t);
         }
+    synth_moved(&synth);                     /* (1.3) the voices moved with a pattern, their tails out */
+    for (uint32_t t = 0; t < SYNTH_TRACKS && pown_waiting(); t++)   /* (1.3) and its own sound and mixer */
+        if ((pown_waiting() >> t & 1u) && !track_ringing(t))
+            pown_due(t);
     for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {   /* the arps, as the tracks' sounds have them */
         seq_arp_t *a = &seq.arp[t];
         a->rate = ARP_TICKS[arp_rate(t) % GRAV_ECHO_TIMES];
@@ -215,6 +220,7 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
             synth_audio_mute = 0u;
             if (!seq.playing && event.track < SYNTH_TRACKS)   /* (0.62: a step's tail over: the key its own sound) */
                 track_unlock(event.track);
+            pown_due(event.track % SYNTH_TRACKS);   /* (1.3: the pattern's, if a tail kept the one before) */
             if (!seq_arp_note(&seq, event.track, (uint8_t)clamp(event.note, 0, 127), (uint8_t)event.velocity)) {
                 unison_sync(event.track % SYNTH_TRACKS);   /* (0.72: its own sound's, if a step's just let go) */
                 synth_track_note_on(&synth, event.track, event.note, event.velocity);
@@ -231,7 +237,8 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
         case SYNTH_EVENT_VOICES: {           /* GLO: the tracks' voices (every voice let go) */
             uint8_t counts[SYNTH_S_TRACKS];
             for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++)
-                counts[t] = (uint8_t)((uint32_t)event.note >> (4u * t) & 15u);
+                counts[t] = set.trk_voices[t];   /* (1.3: as they are now: a pattern with its own may have come
+                                              * in since the event) */
             synth_set_tracks(&synth, counts);
             break;
         }
@@ -285,6 +292,7 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
          * even if the UI is busy. Keep the previous mix until that point. */
         if (pos == seq.change_at) {
             pattern_fx_in();
+            pown_change();                    /* (1.3: its own sounds and mixer, or the song's again) */
             perf_follow();                   /* (a LIVE scene keeps its own over the new pattern's effect) */
             fx = current_fx();
         }

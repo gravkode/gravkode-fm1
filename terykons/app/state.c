@@ -234,9 +234,6 @@ static int8_t undo_of = -1;                     /* its pattern; -1: none (anothe
 static uint8_t undo_done;                       /* 1: undone (HOME + SEQ again: REDO) */
 static uint8_t undo_sound;                      /* 1: HOME + SEQ swaps a track's sound back (undo_snd: a preset chosen
                                                  * since the pattern was last kept); 0: the pattern */
-static uint16_t undo_bpm;                       /* (0.58.1) the song's tempo and effect (FX_N, QUALITY) on the other
-                                                 * side of UNDO: back when a pattern of its own (a demo) goes */
-static uint8_t undo_fx[FX_N + 1u];
 /* ALGO: the extra controls of the engines a track left (algo_keep), two a track, the latest first. In RAM:
  * power-off forgets them */
 #define ALGO_KEPT 2u
@@ -301,10 +298,12 @@ enum {
     PAGE_UNISON,                         /* (0.72) and its UNISON, DETUNE, SPREAD (before OUTPUT) */
     PAGE_LIVE, PAGE_MAP,
     PAGE_RANDOM,                         /* (1.2) ARP a third time: the track's steps varied by chance (random.c) */
+    PAGE_PATTERN,                        /* (1.3) HOME a third time: what of its sound is the pattern's own */
     PAGE_N
 };
 #define IS_PERF(p) ((p) == PAGE_LIVE || (p) == PAGE_MAP)
 #define IS_FX_PAGE(p) (((p) >= PAGE_FX_HALL && (p) <= PAGE_FX_ECHO) || (p) == PAGE_MASTER)
+#define IS_HOME_PAGE(p) ((p) == PAGE_HOME || (p) == PAGE_TEMPO || (p) == PAGE_PATTERN)   /* HOME's button's */
 #define IS_ARP_PAGE(p) ((p) == PAGE_ARP || (p) == PAGE_ARP_2 || (p) == PAGE_RANDOM)   /* ARP's button's */
 #define IS_ENV_PAGE(p) ((p) == PAGE_ENV || (p) == PAGE_ENV_2)
 #define IS_SC_PAGE(p) ((p) == PAGE_SC || (p) == PAGE_SC_TIME)
@@ -324,7 +323,7 @@ static const char *const PAGE_NAME[PAGE_N] = {"OSC", "MOD", "ENV", "GLO", "HALL"
                                               "HOME", "SHAPE", "DETAIL", "OUTPUT", "SCREEN", "MIXER", "ARP",
                                               "ARP 2", "TEMPO", "MIDI", "USB", "PAN", "FILTER",
                                               "FLT MOD", "FILTER", "DEMOS", "ENV 2", "CLICK", "BT", "MASTER",
-                                              "SIDECHAIN", "SC TIME", "CHARACTER", "SUB", "UNISON", "LIVE", "MAP", "RANDOM"};
+                                              "SIDECHAIN", "SC TIME", "CHARACTER", "SUB", "UNISON", "LIVE", "MAP", "RANDOM", "PATTERN"};
 static const char *page_name(uint32_t page);
 static uint32_t engine_shown(void);          /* (sound.c) */
 static const char *drum_k3(uint32_t engine)   /* (0.61) a drum's CLICK page's K3, its third OSC byte: a snare's BODY,

@@ -77,7 +77,7 @@ def main(out):
           names == [f"pattern{n:02}" for n in range(1, 17)] + [f"preset{n:02}" for n in range(1, 65)] + ["settings"],
           names[:3] + names[-3:])
     check("kinds and room", (fs[0]["kind"], fs[0]["room"], fs[16]["kind"], fs[80]["kind"]) ==
-          ("pattern", 6240, "preset", "settings"), (fs[0], fs[16], fs[80]))
+          ("pattern", 7936, "preset", "settings"), (fs[0], fs[16], fs[80]))
     check("a first start: no pattern, no sound saved", all(f["size"] == 0 for f in fs[:80]))
     P = lambda n: n - 1                      # (the files' indices)
     U = lambda n: 15 + n
@@ -114,6 +114,30 @@ def main(out):
            "expect step2 1", "expect pattern_dirty 1")
     c.write(P(1), c.read(P(5)))
     script(link, "expect step2 0", "expect step0 1", "expect pattern_dirty 0")
+
+    # (1.3) a pattern with its own sounds and mixer: they are in its file, after the pattern, and go where it goes
+    script(link, "tap HOME", "wait 30", "tap HOME", "wait 30", "expect tab 2", "turn K1 1", "turn K2 1", "wait 30",
+           "turn ALGO 3", "wait 30", "tap SEL", "wait 30", "turn K1 -40", "wait 30", "expect vol 60",
+           "expect song_vol 100", "tap SAVE", "wait 700", "expect pattern_dirty 0", "expect own_parts 3")
+    own = c.read(P(1))
+    check("its file is longer by its own part", 6240 < len(own) <= 7936, len(own))
+    check("its sum is of the whole file", c.sum(P(1)) == (len(own), zlib.crc32(own)))
+    check("the settings are the song's", c.read(S)[:4] == sets[:4])
+    c.write(P(7), own)
+    check("pattern07 written, read back whole", c.read(P(7)) == own)
+    script(link, "press HOME", "wait 30", "key 11 down 100 0", "wait 30", "key 11 up", "release HOME", "wait 400",
+           "expect pattern 6", "expect own_parts 3", "expect vol 60", "expect song_vol 100", "expect engine 5")
+    torn = bytearray(own)
+    torn[6240 + 40] = 250                    # (a value past its range: the pattern plays, with the song's)
+    c.write(P(7), bytes(torn))
+    script(link, "wait 60", "expect own_parts 0", "expect vol 100", "expect engine 0", "expect step0 1")
+    check("one longer than the room refused", refused(lambda: c.write(P(8), own + bytes(7937 - len(own))), "too-big") or
+          c.files()[P(8)]["size"] == 0)
+    script(link, "press HOME", "wait 30", "key 0 down 100 0", "wait 30", "key 0 up", "release HOME", "wait 400",
+           "expect pattern 0", "expect own_parts 3", "expect vol 60")
+    c.write(P(1), pat1)                      # (one without, on the one on screen: the song's again)
+    script(link, "wait 60", "expect own_parts 0", "expect vol 100", "expect engine 0", "expect pattern_dirty 0")
+    c.delete(P(7))
 
     # refused: a wrong CRC-32, a damaged pattern (its magic), a sound out of range, too big; the old ones kept
     st, _ = c.file_op(C.OP_BEGIN, P(5), struct.pack("<II", 6240, 0x12345678))

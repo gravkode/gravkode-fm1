@@ -27,7 +27,7 @@ static void track_clear(void)
 
 static uint32_t page_button(uint32_t page)   /* the button that opens a page */
 {
-    return IS_PERF(page) || page == PAGE_HOME || page == PAGE_TEMPO ? B_HOME : IS_SOUND_PAGE(page) ? B_EDIT : page == PAGE_MOD ? B_LFO :
+    return IS_PERF(page) || IS_HOME_PAGE(page) ? B_HOME : IS_SOUND_PAGE(page) ? B_EDIT : page == PAGE_MOD ? B_LFO :
            IS_ENV_PAGE(page) ? B_ENV :
            page == PAGE_GLO || page == PAGE_MIDI || page == PAGE_USB || page == PAGE_SCREEN || page == PAGE_DEMOS ||
            page == PAGE_DEBUG || page == PAGE_BLE ? B_GLO :
@@ -303,9 +303,10 @@ static void page_open(uint32_t k)            /* a page's button: its page (HOME,
         return;
     }
     if (k == B_HOME) {                       /* HOME is home: from every page the terricons; on them TEMPO, on
-                                              * TEMPO the terricons again. (0.36.2..0.45: the sound's pages too, round:
-                                              * EDIT's now) */
-        active_page = home_page = active_page == PAGE_HOME ? PAGE_TEMPO : PAGE_HOME;
+                                              * TEMPO PATTERN (1.3), on that the terricons again. (0.36.2..0.45: the
+                                              * sound's pages too, round: EDIT's now) */
+        active_page = home_page = active_page == PAGE_HOME ? PAGE_TEMPO : active_page == PAGE_TEMPO ? PAGE_PATTERN :
+                                  PAGE_HOME;
         page_said();
         ui.redraw = 1;
         return;

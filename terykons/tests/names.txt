@@ -65,6 +65,9 @@ wait 30
 said PAGE TEMPO
 tap HOME
 wait 30
+said PAGE PATTERN
+tap HOME
+wait 30
 said PAGE HOME
 # A held step's K3: DURATION
 tap SEQ

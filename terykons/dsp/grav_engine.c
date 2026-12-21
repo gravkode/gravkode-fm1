@@ -1359,7 +1359,8 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
             chr_state[v] = (__typeof__(chr_state[0])){0};
         e->strikes_seen[v] = voice->strikes;
         if (v < SYNTH_POLY_VOICES) {
-            if (e->asleep[v] || track == SYNTH_NO_TRACK || voice->shed) {
+            if (e->asleep[v] || track == SYNTH_NO_TRACK) {   /* (1.3: one fading out joins too: its track's sound may
+                                              * change as it does, at a pattern's change) */
                 join_state[v].left = 0;
             } else if (strike || e->engine[v] != snd->engine || join_state[v].revision != snd->sound_revision) {
                 join_state[v].from = join_state[v].last;

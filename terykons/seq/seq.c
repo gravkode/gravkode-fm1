@@ -633,10 +633,18 @@ uint32_t seq_length(const seq_pattern_t *p)   /* (0.62: in the song's 16ths, a s
     return n ? n : SEQ_PAGE;
 }
 
-static void own_tempo(seq_t *s)          /* (0.57) a pattern with its own tempo: the song's now */
+void seq_tempo(seq_t *s)                 /* (0.57) a pattern with its own tempo: it plays at it; (1.3) the song's kept,
+                                          * and back with the first pattern without (until 1.2 it stayed) */
 {
-    if (s->pat.flags & SEQ_PAT_TEMPO)
+    if (s->pat.flags & SEQ_PAT_TEMPO) {
+        if (!s->tempo_own)
+            s->song_bpm = s->bpm;
+        s->tempo_own = 1;
         s->bpm = s->pat.bpm;
+    } else if (s->tempo_own) {
+        s->tempo_own = 0;
+        s->bpm = s->song_bpm;
+    }
 }
 
 void seq_load(seq_t *s, const seq_pattern_t *src)
@@ -653,7 +661,7 @@ void seq_load(seq_t *s, const seq_pattern_t *src)
         s->pat.nlocks = 0;
         s->pat.speed = 0;
     }
-    own_tempo(s);
+    seq_tempo(s);
     steps_reset(s);
 }
 
@@ -673,7 +681,7 @@ void seq_replace(seq_t *s, const seq_pattern_t *src)
         s->pat.nlocks = 0;
         s->pat.speed = 0;
     }
-    own_tempo(s);
+    seq_tempo(s);
 }
 
 /* a track's step: its notes start at at_q8 (one already sounding on the track is ended first), and end gate later;
@@ -870,6 +878,15 @@ static void fire(seq_t *s, int32_t at_q8, seq_event_t *ev, uint32_t *ne, uint32_
             const uint32_t sample = (uint32_t)(at_q8 < 0 ? 0 : at_q8) >> 8;
             s->change_at = (uint16_t)(sample / SEQ_GRID * SEQ_GRID);
             seq_load(s, s->next_src);
+            for (uint32_t k = 0; k < SEQ_S_TRACKS && s->next_arps; k++) {   /* (1.3: other sounds with it: its first
+                                          * step to their arps) */
+                s->arp[k].mode = s->next_arp[k].mode;
+                s->arp[k].rate = s->next_arp[k].rate;
+                s->arp[k].octaves = s->next_arp[k].octaves;
+                s->arp[k].gate = s->next_arp[k].gate;
+                s->arp[k].hold = s->next_arp[k].hold;
+            }
+            s->next_arps = 0;
             s->pattern = s->next;
             s->next = SEQ_NO_PATTERN;
             s->next_ready = 0;

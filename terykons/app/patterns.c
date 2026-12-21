@@ -52,20 +52,36 @@ static void pattern_copy(void)
     ui.redraw = 1;
 }
 
-/* (0.57) a pattern with an effect of its own (the demos, SEQ_PAT_FX): its effect the song's as it comes in (loaded,
- * queued, pasted, undone): its knobs (FX_N) and TAPE's QUALITY after them; values out of range leave the song's */
+/* (0.57) a pattern with an effect of its own (the demos, SEQ_PAT_FX; 1.3 PATTERN's EFFECT): it plays as it comes in
+ * (loaded, queued, pasted, undone): its knobs (FX_N) and TAPE's QUALITY after them; values out of range leave the
+ * song's. (1.3) The song's kept (pown.fx), and back with the first pattern without (until 1.2 the effect stayed) */
 _Static_assert(FX_N + 1u <= SEQ_PAT_FX_MAX, "the effect's values in a pattern's tracks");
+static void fx_put(const uint8_t *v)         /* the effect's knobs, QUALITY after them */
+{
+    for (uint32_t i = 0; i < FX_N; i++)
+        fx_params[i] = v[i];
+    fx_quality = v[FX_N];
+}
+
 static void pattern_fx_in(void)
 {
-    if (!(seq.pat.flags & SEQ_PAT_FX))
-        return;
-    for (uint32_t i = 0; i < FX_N; i++)
-        if (seq_pat_fx(&seq.pat, i) > (i == FX_ECHO_TIME ? GRAV_ECHO_TIMES - 1u : 100u) ||
-            seq_pat_fx(&seq.pat, FX_N) >= GRAV_FX_QUALITIES)
-            return;
-    for (uint32_t i = 0; i < FX_N; i++)
-        fx_params[i] = seq_pat_fx(&seq.pat, i);
-    fx_quality = seq_pat_fx(&seq.pat, FX_N);
+    uint8_t v[FX_N + 1u];
+    int its = (seq.pat.flags & SEQ_PAT_FX) != 0;
+    for (uint32_t i = 0; i <= FX_N; i++) {
+        v[i] = seq_pat_fx(&seq.pat, i);
+        its &= v[i] < (i == FX_ECHO_TIME ? GRAV_ECHO_TIMES : i == FX_N ? (uint32_t)GRAV_FX_QUALITIES : 101u);
+    }
+    if (its && !pown.fx_on) {
+        for (uint32_t i = 0; i <= FX_N; i++)
+            pown.fx[i] = (uint8_t)(i < FX_N ? fx_params[i] : fx_quality);
+        pown.fx_on = 1;
+    }
+    if (its) {
+        fx_put(v);
+    } else if (pown.fx_on) {
+        pown.fx_on = 0;
+        fx_put(pown.fx);
+    }
 }
 
 static void pattern_fx_keep(void)            /* each frame: the effect turned while such a pattern plays, its own too */
@@ -76,6 +92,10 @@ static void pattern_fx_keep(void)            /* each frame: the effect turned wh
     if (seq.pattern + 1u == ui.shown_pattern && (seq.pat.flags & SEQ_PAT_FX)) {   /* (not one just come in, its
                                                        * effect not yet the song's) */
         int changed = 0;
+        if (!pown.fx_on)                      /* (1.3: one whose values were out of range: its own from here) */
+            for (uint32_t i = 0; i <= FX_N; i++)
+                pown.fx[i] = (uint8_t)(i < FX_N ? fx_params[i] : fx_quality);
+        pown.fx_on = 1;
         for (uint32_t i = 0; i <= FX_N; i++) {
             const uint8_t v = (uint8_t)(i < FX_N ? fx_params[i] : fx_quality);
             if (seq_pat_fx(&seq.pat, i) != v) {
@@ -89,7 +109,9 @@ static void pattern_fx_keep(void)            /* each frame: the effect turned wh
     plat_unlock(f);
 }
 
-static void pattern_replaced(void)           /* (the tracks' locks heard so far: none, the new steps bring theirs) */
+/* seq.pat another's now (under the lock): its effect; (1.3) its own sounds and mixer, already in (pown_in, pown_swap); the
+ * tracks' locks heard so far none, the new steps bring theirs */
+static void pattern_replaced(void)
 {
     pattern_fx_in();
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {
@@ -104,8 +126,9 @@ static void pattern_replaced(void)           /* (the tracks' locks heard so far:
 }
 
 static uint8_t demo_writing;                 /* GLO's DEMOS: the bank writing one (into demo_to), from undo_pat */
-static void undo_keep(void)                  /* under the lock: the pattern as it is, for UNDO; the song's tempo and
-                                              * effect with it (0.58.1) */
+static void undo_keep(void)                  /* under the lock: the pattern as it is, for UNDO; (1.3) its own sounds and
+                                              * mixer with it (0.58.1..1.2: the song's tempo and effect: own.c keeps
+                                              * them now) */
 {
     if (demo_writing)                        /* (0.63: a demo on its way into the flash is in undo_pat, page by page
                                               * over a few frames: a step, lock or take changed meanwhile wrote the
@@ -116,34 +139,22 @@ static void undo_keep(void)                  /* under the lock: the pattern as i
     undo_of = (int8_t)seq.pattern;
     undo_done = 0;
     undo_sound = 0;
-    undo_bpm = seq.bpm;
-    for (uint32_t i = 0; i < FX_N; i++)
-        undo_fx[i] = (uint8_t)fx_params[i];
-    undo_fx[FX_N] = (uint8_t)fx_quality;
+    pown_settle();
+    undo_own.parts = pown.on;
+    pown_take(&undo_own, pown.on);
 }
 
-/* (0.58.1) under the lock, the patterns swapped by UNDO: the song's tempo and effect swapped with them. The pattern
- * come back with its own (a demo's): its own (the effect: pattern_replaced). The one gone with its own, the one come
- * back without: the song's from before it came. Neither with its own: the song's as they are (a setting, not the
- * take's) */
-static void undo_song(void)
+static void undo_swap(void)                  /* under the lock: the pattern and the one kept, each with its own */
 {
-    const uint16_t bpm = seq.bpm;
-    uint8_t fx[FX_N + 1u];
-    for (uint32_t i = 0; i < FX_N; i++)
-        fx[i] = (uint8_t)fx_params[i];
-    fx[FX_N] = (uint8_t)fx_quality;
-    if (seq.pat.flags & SEQ_PAT_TEMPO)
-        seq.bpm = seq.pat.bpm;
-    else if (undo_pat.flags & SEQ_PAT_TEMPO)
-        seq.bpm = undo_bpm;
-    if (!(seq.pat.flags & SEQ_PAT_FX) && (undo_pat.flags & SEQ_PAT_FX)) {
-        for (uint32_t i = 0; i < FX_N; i++)
-            fx_params[i] = undo_fx[i];
-        fx_quality = undo_fx[FX_N];
+    uint32_t *a = (uint32_t *)(void *)&seq.pat, *b = (uint32_t *)(void *)&undo_pat;
+    for (uint32_t i = 0; i < sizeof undo_pat / 4u; i++) {
+        const uint32_t x = a[i];
+        a[i] = b[i];
+        b[i] = x;
     }
-    undo_bpm = bpm;
-    memcpy(undo_fx, fx, sizeof undo_fx);
+    seq_tempo(&seq);
+    pown_swap(&undo_own);
+    pattern_replaced();
 }
 
 static void rec_keep(void)                   /* under the lock: a take's first change, the pattern kept before it */
@@ -177,18 +188,25 @@ static void pattern_undo(void)
         return;
     }
     uint32_t f = plat_lock();
-    uint32_t *a = (uint32_t *)(void *)&seq.pat, *b = (uint32_t *)(void *)&undo_pat;
-    for (uint32_t i = 0; i < sizeof undo_pat / 4u; i++) {
-        const uint32_t x = a[i];
-        a[i] = b[i];
-        b[i] = x;
-    }
-    undo_song();
-    pattern_replaced();
+    undo_swap();
     plat_unlock(f);
     undo_done ^= 1u;
     pattern_text(seq.pattern, t);
     app_say(undo_done ? "UNDO" : "REDO", t);
+}
+
+/* the pattern playing replaced (a paste, a clear: src 0, a reload), kept for UNDO; (1.3) r: what the new one has of its
+ * own (0: none) */
+static void pattern_put(const seq_pattern_t *src, const own_rec_t *r)
+{
+    const uint32_t sum = r ? pown_sum(r, r->parts) : 0u;
+    uint32_t f = plat_lock();
+    undo_keep();
+    seq_replace(&seq, src);
+    pown_in(r, 0);
+    pown.sum = sum;
+    pattern_replaced();
+    plat_unlock(f);
 }
 
 /* HOME + OCT+: the copy into the pattern playing (0.49: asked first, ask; HOME + SEQ undoes it) */
@@ -215,11 +233,7 @@ static void pattern_paste(int ask)
         app_say(t, "OCT+ AGAIN");
         return;
     }
-    uint32_t f = plat_lock();
-    undo_keep();
-    seq_replace(&seq, src);
-    pattern_replaced();
-    plat_unlock(f);
+    pattern_put(src, pown_saved(BANK_CLIP));
     pattern_text(clip_from, t);
     app_say("PASTE", t);
 }
@@ -242,11 +256,7 @@ static void pattern_clear(int ask)
         app_say(t, "REC AGAIN");
         return;
     }
-    uint32_t f = plat_lock();
-    undo_keep();
-    seq_replace(&seq, 0);
-    pattern_replaced();
-    plat_unlock(f);
+    pattern_put(0, 0);
     pattern_text(seq.pattern, t);
     app_say("CLEAR", t);
 }
@@ -375,12 +385,8 @@ static void pattern_reload(int ask)
         app_say(t, "EDIT AGAIN");
         return;
     }
-    uint32_t f = plat_lock();
-    undo_keep();
-    seq_replace(&seq, bank_pattern(&bank, seq.pattern));
-    pattern_replaced();
+    pattern_put(bank_pattern(&bank, seq.pattern), pown_saved(seq.pattern));
     seq.saved = seq.edits;                   /* (as saved: SAVE no longer lit for it) */
-    plat_unlock(f);
     app_say("RELOAD", p);
 }
 
@@ -595,6 +601,7 @@ static void demo_written(int ok)             /* (patterns: the bank done) the on
     if (demo_to == seq.pattern && seq.edits == seq.saved) {
         uint32_t f = plat_lock();
         seq_replace(&seq, &undo_pat);
+        pown_in(0, 0);                        /* (1.3: a demo has no sounds or mixer of its own, but its steps') */
         pattern_replaced();
         seq.saved = seq.edits;
         plat_unlock(f);
@@ -657,6 +664,7 @@ static void patterns(void)
             seq.next_ready = 0;              /* (0.63: a queued pattern waits for the copy: in at the pattern's end
                                               * meanwhile, the copy was part this pattern, part that one. Made ready
                                               * again below, once the bank is idle) */
+            pown_save();
         } else if (!seq.playing) {
             bank_tidy(&bank);                /* stopped: room made now */
         } else if (!ui.full_said) {
@@ -667,6 +675,7 @@ static void patterns(void)
         if (bank_begin(&bank, seq.pattern) == 0) {
             ui.save_gen = seq.edits;
             ui.full_said = 0;
+            pown_save();
         } else if (!seq.playing) {
             bank_tidy(&bank);                /* stopped: room made now */
         } else if (!ui.full_said) {
@@ -682,21 +691,26 @@ static void patterns(void)
         }
         if (seq.next != SEQ_NO_PATTERN && !seq.playing && !(chain.n && chain.playing)) {   /* stopped: the next one in
                                                        * now (a chain's: not before it has seen the stop, 0.41.1) */
+            pown.next = pown_load(seq.next);
             uint32_t f = plat_lock();
             seq_load(&seq, bank_pattern(&bank, seq.next));
             seq.pattern = seq.next;
             pattern_fx_in();
+            pown_change();
             seq.next = SEQ_NO_PATTERN;
-            seq.next_ready = 0;
             plat_unlock(f);
-        } else if (seq.next != SEQ_NO_PATTERN && !seq.next_ready) {   /* playing: in at the pattern's end */
+        } else if (seq.next != SEQ_NO_PATTERN && !seq.next_ready && !pown_tails()) {   /* playing: in at the pattern's
+                                              * end */
             /* Keep flash reads out of the audio interrupt at the loop boundary.
              * The interrupt only consumes this buffer while next_ready is set. */
             static seq_pattern_t staged;
             const seq_pattern_t *src = bank_pattern(&bank, seq.next);
             if (src) memcpy(&staged, src, sizeof staged);
+            const own_rec_t *const its = pown_load(seq.next);
             uint32_t f = plat_lock();
             seq.next_src = src ? &staged : 0;
+            pown.next = its;                  /* (1.3: its own sounds and mixer, its arps) */
+            pown_arps(its);
             seq.next_ready = 1;
             plat_unlock(f);
         }
@@ -712,6 +726,7 @@ static void patterns(void)
         ui.redraw = 1;
     }
     pattern_fx_keep();
+    pown_keep();
     const uint8_t queued = seq.next == SEQ_NO_PATTERN ? 0 : seq.next + 1u;
     if (ui.queued != queued) {
         ui.queued = queued;

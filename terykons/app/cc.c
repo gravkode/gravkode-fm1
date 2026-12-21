@@ -80,6 +80,7 @@ static void midi_cc(void)
                     app_say("LOCKS", "FULL");
                 continue;
             }
+            pown_now();                       /* (1.3) */
             if (!cc_own_set(t, (uint32_t)p, v))
                 continue;
             set_dirty = 1;

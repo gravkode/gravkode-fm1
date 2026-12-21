@@ -226,12 +226,18 @@ enum { SEQ_WANT_NONE, SEQ_WANT_PLAY, SEQ_WANT_STOP };
  * interrupt copies it in at the pattern's end: when its longest track (of those with a step on) comes round. */
 typedef struct {
     seq_pattern_t pat;
-    uint16_t bpm;                        /* the song's tempo: SEQ_BPM_MIN..SEQ_BPM_MAX, quarter notes a minute; a
-                                          * step is a 16th */
+    uint16_t bpm;                        /* the tempo now: SEQ_BPM_MIN..SEQ_BPM_MAX, quarter notes a minute; a step is
+                                          * a 16th */
+    uint16_t song_bpm;                   /* (1.3) the song's, kept while a pattern with its own plays (tempo_own: 1):
+                                          * back once one without comes in (seq_tempo) */
+    uint8_t tempo_own;
     volatile uint8_t pattern;            /* the pattern playing: 0..15 */
     volatile uint8_t next;               /* the one queued, SEQ_NO_PATTERN: none */
     const seq_pattern_t *volatile next_src;
     volatile uint8_t next_ready;
+    uint8_t next_arps;                   /* (1.3) 1: the tracks' arps change with it (the sounds do): next_arp, theirs
+                                          * from its first step on */
+    struct { uint8_t mode, rate, octaves, gate, hold; } next_arp[SEQ_S_TRACKS];
     uint16_t change_at;                   /* queued change on the event grid, UINT16_MAX otherwise */
     volatile uint32_t edits, saved;
     uint32_t pat_steps;                  /* steps since the pattern began */
@@ -299,6 +305,8 @@ int seq_has_steps(const seq_pattern_t *p);
 /* a pattern copied in to play (src: 0, an empty one), from its first step (the audio interrupt at a pattern's end;
  * the main loop, under plat_lock, while stopped) */
 void seq_load(seq_t *s, const seq_pattern_t *src);
+void seq_tempo(seq_t *s);                /* (1.3) the tempo the pattern's own (SEQ_PAT_TEMPO), else the song's again */
+static inline uint32_t seq_song_bpm(const seq_t *s) { return s->tempo_own ? s->song_bpm : s->bpm; }
 void seq_replace(seq_t *s, const seq_pattern_t *src);   /* (0.40) a paste (src) or a clear (0): the tracks go on */
 int seq_valid(const seq_pattern_t *p);   /* a loaded record that can be played (its steps: as 0.18 saved it) */
 int seq_locks_valid(const seq_pattern_t *p);   /* (0.35) its locks: sorted, each where a step can be */

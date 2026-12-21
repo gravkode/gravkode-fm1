@@ -307,8 +307,11 @@ static void draw_status(int32_t y)
     if (active_page == PAGE_DEBUG) {
         debug_number(8, y, "KNOB", ui.turn_ms, 0);
         debug_number(126, y, "MAX MS", ui.turn_max, 0);
-    } else if (active_page == PAGE_TEMPO) {         /* (0.38: its keys tap) */
+    } else if (active_page == PAGE_PATTERN) {       /* (1.3) */
         cv_text(8, y + 2, &FONT_T, "HOME  BACK", C_GRAY);
+        cv_text(232 - text_w(&FONT_T, "HOME + SEQ  UNDO"), y + 2, &FONT_T, "HOME + SEQ  UNDO", C_GRAY);
+    } else if (active_page == PAGE_TEMPO) {         /* (0.38: its keys tap) */
+        cv_text(8, y + 2, &FONT_T, "HOME  NEXT TAB", C_GRAY);
         cv_text(232 - text_w(&FONT_T, "ANY KEY  TAP TEMPO"), y + 2, &FONT_T, "ANY KEY  TAP TEMPO", C_GRAY);
     } else if (IS_SOUND_PAGE(active_page)) {   /* (0.50: as GLO's, FX's, ARP's) */
         cv_text(8, y + 2, &FONT_T, "EDIT  NEXT TAB", C_GRAY);
@@ -418,6 +421,8 @@ static void draw_header(void)
     t[3] = 0;
     if (perf.on && !IS_PERF(active_page)) cv_text(6, 21, &FONT_T, "LIVE", C_HI);
     cv_text(150, 8, &FONT_XS, t, C_WHITE);
+    if (parts_own())                         /* (1.3) something of its own: what a knob turns may be the pattern's */
+        cv_rect(152 + text_w(&FONT_XS, t), 9, 4, 4, C_HI);
     if (seq.next != SEQ_NO_PATTERN) {
         t[0] = '>';
         int_text(seq.next + 1, t + 1);
@@ -468,6 +473,8 @@ static void draw_page(void)
         draw_screen_page();
     else if (active_page == PAGE_DEBUG)
         draw_debug();
+    else if (active_page == PAGE_PATTERN)
+        draw_pattern_page();
     else if (active_page == PAGE_HOME)
         draw_seq();
     else if (IS_SC_PAGE(active_page))

@@ -21,12 +21,20 @@
 #include "app/state.c"
 #include "app/voices.c"
 static void track_unlock(uint32_t t);
+static int track_ringing(uint32_t t);
+static void pown_due(uint32_t t);         /* (own.c, 1.3) a pattern's own sounds and mixer, as the audio interrupt takes */
+static void pown_change(void);            /* them in: a track's still to come, the pattern queued come in, the tracks */
+static uint32_t pown_waiting(void);       /* still waiting (a bit each) */
+static void pown_now(void);               /* (pattern_own.c) */
+static void pown_names(void);
+enum { PART_SOUND, PART_MIXER, PART_EFFECT, PART_TEMPO, PARTS };   /* what a pattern can have of its own, PATTERN's K1..K4 */
 #include "app/midi.c"
 #include "app/performance.c"
 #include "app/render.c"
 #include "app/demos.c"
-#include "app/settings.c"
 #include "app/ui.c"
+#include "app/own.c"                     /* (1.3) a pattern's own sounds and mixer */
+#include "app/settings.c"
 #include "app/sound.c"
 #include "app/browser.c"
 #include "ui/icons.c"
@@ -37,6 +45,7 @@ static void track_unlock(uint32_t t);
 #include "app/params.c"
 #include "app/steps.c"
 #include "app/patterns.c"
+#include "app/pattern_own.c"             /* (1.3) which parts are the pattern's own, and turned so */
 #include "app/random.c"                  /* (1.2) RANDOM: a track's steps varied by chance */
 #include "app/record.c"
 #include "app/cc.c"                      /* (0.76) MIDI in's control changes */
@@ -53,6 +62,7 @@ static void track_unlock(uint32_t t);
 #include "app/grid.c"
 #include "app/overlays.c"
 #include "app/glo_pages.c"
+#include "app/pattern_page.c"            /* (1.3) HOME's PATTERN */
 #include "app/bands.c"
 #include "app/draw.c"
 #include "files.c"                       /* the patterns, sounds and settings as files for a computer */

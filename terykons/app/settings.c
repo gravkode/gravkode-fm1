@@ -105,57 +105,84 @@ static void settings_defaults(void)
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++) grav_controls_init(&set.controls[t]);
 }
 
-/* the knobs' parameters as they are now, into the settings record (SAVE writes the record) */
+/* a track's sound into a settings record; S1's where older readers look too */
+static void settings_sound(settings_t *s, uint32_t t, const own_snd_t *k)
+{
+    s->controls[t] = k->controls;
+    if (SYNTH_IS_DRUM(t)) {
+        const uint32_t d = t - SYNTH_S_TRACKS;
+        s->drum_engine[d] = k->engine;
+        memcpy(s->drum_osc[d], k->osc, 3);
+        s->drum_tune[d] = k->lfo[0];
+        memcpy(s->drum_shape[d], k->env, 3);
+        return;
+    }
+    s->trk_engine[t] = k->engine;
+    memcpy(s->trk_osc[t], k->osc, 3);
+    memcpy(s->trk_mod[t], k->lfo, 3);
+    memcpy(s->trk_env[t], k->env, 3);
+    s->trk_sus[t] = (uint8_t)(k->env[PRESET_ENV_SUSTAIN] + 1u);   /* (0.58) */
+    s->trk_curve[t] = k->env[PRESET_ENV_CURVE];
+    s->trk_range = (uint8_t)((s->trk_range & ~(1u << t)) | (k->env[PRESET_ENV_RANGE] ? 1u << t : 0u));   /* (0.59) */
+    memcpy(s->trk_flt[t], k->flt, PRESET_FLT_N);
+    s->trk_vel[t] = k->vel;                  /* (0.62) */
+    memcpy(s->trk_chr[t], k->chr, PRESET_CHR_N);   /* (0.71) */
+    if (t)
+        return;
+    s->engine_id = k->engine;
+    memcpy(s->osc, k->osc, 3);
+    memcpy(s->mod, k->lfo, 3);
+    memcpy(s->env, k->env, 3);
+}
+
+/* the knobs' parameters as they are now, into the settings record; the effect and the tempo the song's (1.3) */
 static void settings_capture(void)
 {
-    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++)
-        for (uint32_t i = 0; i < 3; i++)
-            set.trk_osc[t][i] = (uint8_t)osc_params[t][i];
-    for (uint32_t d = 0; d < SYNTH_D_TRACKS; d++) {
-        for (uint32_t i = 0; i < 3; i++) {
-            set.drum_osc[d][i] = (uint8_t)osc_params[SYNTH_S_TRACKS + d][i];
-            set.drum_shape[d][i] = (uint8_t)drum_shape[d][i];
-        }
-        set.drum_tune[d] = (uint8_t)drum_tune[d];
+    set.trk_range &= (uint8_t)((1u << SYNTH_S_TRACKS) - 1u);
+    for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {
+        own_snd_t k;
+        pown_snd_get(t, &k);
+        settings_sound(&set, t, &k);
     }
-    set.engine_id = set.trk_engine[0];       /* (S1's, where older readers look) */
-    for (uint32_t i = 0; i < 3; i++)
-        set.osc[i] = set.trk_osc[0][i];
-    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {   /* each track's; S1's where older readers look */
-        for (uint32_t i = 0; i < 3; i++) {
-            set.trk_mod[t][i] = (uint8_t)trk_mod[t][i];
-            set.trk_env[t][i] = (uint8_t)trk_env[t][i];
-        }
-        set.trk_sus[t] = (uint8_t)(trk_env[t][PRESET_ENV_SUSTAIN] + 1);   /* (0.58) */
-        set.trk_curve[t] = (uint8_t)trk_env[t][PRESET_ENV_CURVE];
-    }
-    set.trk_range = 0;                       /* (0.59) */
-    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++)
-        if (trk_env[t][PRESET_ENV_RANGE])
-            set.trk_range |= (uint8_t)(1u << t);
-    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {
-        for (uint32_t i = 0; i < PRESET_FLT_N; i++)
-            set.trk_flt[t][i] = (uint8_t)trk_flt[t][i];
-        set.trk_vel[t] = (uint8_t)trk_vel[t];   /* (0.62) */
-        for (uint32_t i = 0; i < PRESET_CHR_N; i++)   /* (0.71) */
-            set.trk_chr[t][i] = (uint8_t)trk_chr[t][i];
-    }
-    memcpy(set.mod, set.trk_mod[0], 3);
-    memcpy(set.env, set.trk_env[0], 3);
     for (int i = 0; i < FX_N; ++i)
-        set.fx[i] = (uint8_t)fx_params[i];
-    set.fx_quality = (uint8_t)fx_quality;
+        set.fx[i] = (uint8_t)(pown.fx_on ? pown.fx[i] : fx_params[i]);
+    set.fx_quality = (uint8_t)(pown.fx_on ? pown.fx[FX_N] : fx_quality);
     /* Four reserved bytes keep the settings layout and the pattern FX independent. */
     set.fx_reserved[0] = (uint8_t)master_color[0];
     set.fx_reserved[1] = (uint8_t)master_color[1];
     set.show_reserved[0] = (uint8_t)master_color[2];
     set.show_reserved[1] = 0x66u;
-    set.bpm = seq.bpm;
+    set.bpm = (uint16_t)seq_song_bpm(&seq);
     set.pattern = seq.pattern;
     set.chain_n = chain.n >= 2u ? chain.n : 0u;   /* (0.77) the chain */
     memset(set.chain_at, 0, sizeof set.chain_at);
     memcpy(set.chain_at, chain.at, set.chain_n);
     memset(set.chain_reserved, 0, sizeof set.chain_reserved);
+}
+
+/* (1.3) the record to save: set, or, while the pattern playing has sounds or a mixer of its own, a copy of it (in
+ * pown.buf: not while that goes into the flash, pown_saving) with the song's */
+static const settings_t *settings_rec(void)
+{
+    settings_t *const s = &pown.buf.s;
+    if (pown.on || pown.due) {                 /* (a tail may still hold the pattern's before: not the song's) */
+        pown_buf_take();
+        uint32_t f = plat_lock();
+        pown_settle();
+        plat_unlock(f);
+    }
+    settings_capture();
+    if (!pown.on)
+        return &set;
+    *s = set;
+    if (pown.on & OWN_SOUND) {
+        memcpy(s->trk_voices, pown.song.voices, sizeof s->trk_voices);
+        for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
+            settings_sound(s, t, &pown.song.snd[t]);
+    }
+    for (uint32_t t = 0; t < SYNTH_TRACKS && (pown.on & OWN_MIX); t++)
+        pown_mix_put(s, &pown.song, t);
+    return s;
 }
 
 /* the settings record's sizes, as each version saved it (an older one is brought up to date as it loads) */
@@ -344,6 +371,8 @@ void app_init(void)
 {
     memset(&perf, 0, sizeof perf);
     perf.knob[1] = 50;
+    memset(&pown, 0, sizeof pown);
+    undo_own.parts = 0;
     synth_init(&synth);
     synth_event_queue_init(&synth_queue);
     grav_engine_init(&grav_engine);
@@ -455,6 +484,11 @@ void app_init(void)
         preset_t p;
         preset_capture(t, &p);
         preset_id[t] = (int8_t)preset_match(&user_presets, &p);
+    }
+    {                                        /* (1.3) the pattern it was on: its own sounds and mixer over the song's */
+        const own_rec_t *const r = pown_load(seq.pattern);
+        pown_in(r, 0);
+        pown.sum = pown.next_sum;
     }
 #if FM1B_CPU2
     plat_cpu2_set(1);                     /* boot only, before audio/timers start */

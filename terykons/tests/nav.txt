@@ -1,5 +1,5 @@
 # (0.50) The pages' tabs: under the header the pages of the open page's button, the open one filled (EDIT's the sound's,
-# GLO's seven, FX's four, ARP's two, SEL's MIXER and PAN, HOME's HOME and TEMPO); its button lit steady (its blink's
+# GLO's seven, FX's four, ARP's two, SEL's MIXER and PAN, HOME's HOME, TEMPO and, 1.3, PATTERN); its button lit steady (its blink's
 # speed told the page until 0.49); GLO, FX, ARP tapped on their own pages the next (when let go), held with SELECT a
 # jump among them, as EDIT's; LOCK mode: EDIT blinking on every page (lit, and the page's blink over it, until 0.49);
 # FX's and ARP's on: half lit. A 6-op FM's QUICK and DEEP views: a window of tabs round the open one, its place of how many.
@@ -86,7 +86,7 @@ wait 226
 expect page 15
 # the open page's button lit (the effect on, away from FX: FX half lit, as ARP's arp on)
 expect led.ARP 2
-# SEL: MIXER, PAN, FILTER; HOME: TEMPO
+# SEL: MIXER, PAN, FILTER; HOME: TEMPO (1.3: and PATTERN: own.txt)
 tap SEL
 wait 30
 expect page 13
@@ -99,6 +99,7 @@ tap HOME
 wait 30
 expect page 16
 expect tab 1
+expect tabs 3
 expect led.HOME 2
 # EDIT: the sound's pages, OSC first
 tap EDIT

@@ -177,6 +177,8 @@ static void knob_page(uint32_t page, uint32_t i, knob_t *k)
                 int_text(bpm, k->value);
                 k->frac = clamp(bpm - (int32_t)SEQ_BPM_MIN, 0, SEQ_BPM_MAX - SEQ_BPM_MIN) * 25600 /
                           (int32_t)(SEQ_BPM_MAX - SEQ_BPM_MIN);
+                if (part_own(PART_TEMPO))    /* (1.3: a demo's, or PATTERN's TEMPO) */
+                    k->hint = "PATTERN'S";
             } else if (i == 1u) {            /* the selected track's (grey: the pattern's) */
                 const int32_t sw = (int32_t)seq_track_swing(&seq.pat, track_sel);
                 int_text(sw, k->value);
@@ -412,6 +414,12 @@ static void knob_get(uint32_t i, knob_t *k)
         step_own_knob(i, k);
         return;
     }
+    if (active_page == PAGE_PATTERN) {       /* (1.3) */
+        const int its = part_own(i);
+        *k = (knob_t){.name = PART_NAME[i], .frac = its ? 25600 : 0, .inherit = (uint8_t)!its, .hint = ""};
+        text_cat(k->value, its ? "OWN" : "SONG");
+        return;
+    }
     if (active_page == PAGE_RANDOM) {        /* (1.2) */
         *k = (knob_t){.name = random_name(i), .hint = ""};
         int_text(i == 3u ? rnd.roll : (int32_t)random_amount(i), k->value);
@@ -475,7 +483,7 @@ static int32_t dial_target(uint32_t i)
 static uint32_t dial_count(void)
 {
     uint32_t page, slot;
-    if (step_own_down() || active_page == PAGE_RANDOM)
+    if (step_own_down() || active_page == PAGE_RANDOM || active_page == PAGE_PATTERN)
         return 4u;
     if (active_page == PAGE_SOUND) {
         grav_control_info_t info;
@@ -507,7 +515,7 @@ static int32_t knob_row(int32_t *h, int32_t *r)
 {
     if (curve_page()) { *h = 56; *r = 10; return 88; }
     *h = active_page == PAGE_GLO || active_page == PAGE_MIDI || active_page == PAGE_USB || active_page == PAGE_SCREEN ||
-         active_page == PAGE_DEMOS || active_page == PAGE_BLE ? 84 : 96;
+         active_page == PAGE_DEMOS || active_page == PAGE_BLE || active_page == PAGE_PATTERN ? 84 : 96;
     *r = 17;
     return 46;
 }
@@ -595,7 +603,8 @@ static void draw_dials(int32_t y0, uint32_t mask, int32_t xoffset)
             text_cat(k.value, k.hint);
         const felucca_font_t *font = text_w(&FONT_S, k.value) <= width - 4 ? &FONT_S :
                                      text_w(&FONT_XS, k.value) <= width - 2 ? &FONT_XS : &FONT_T;
-        cv_text(x - text_w(font, k.value) / 2, y + r + (r == 10 ? 2 : 6), font, k.value, k.locked ? C_HI : k.frac >= 0 ? C_WHITE : C_GRAY);
+        cv_text(x - text_w(font, k.value) / 2, y + r + (r == 10 ? 2 : 6), font, k.value,
+                k.locked ? C_HI : k.frac < 0 || (k.inherit && active_page == PAGE_PATTERN) ? C_GRAY : C_WHITE);
         if (r != 10 && k.hint[0])
             cv_text(x - text_w(&FONT_T, k.hint) / 2, y + r + 24, &FONT_T, k.hint, C_DIM);
     }
@@ -677,8 +686,8 @@ static int list_open(void)
 static int animate_dials(uint32_t now)
 {
     if (!(IS_SOUND_PAGE(active_page) || active_page == PAGE_MOD || IS_ENV_PAGE(active_page) || IS_FX_PAGE(active_page) ||
-          IS_ARP_PAGE(active_page) || active_page == PAGE_TEMPO ||
-          active_page == PAGE_HOME || active_page == PAGE_GLO || active_page == PAGE_MIDI || active_page == PAGE_USB ||
+          IS_ARP_PAGE(active_page) || IS_HOME_PAGE(active_page) ||
+          active_page == PAGE_GLO || active_page == PAGE_MIDI || active_page == PAGE_USB ||
           active_page == PAGE_SCREEN || active_page == PAGE_DEMOS || active_page == PAGE_BLE ||
           IS_MIXER_PAGE(active_page)) ||
         ui.splash_until || list_open()) return 0;

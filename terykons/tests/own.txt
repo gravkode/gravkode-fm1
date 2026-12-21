@@ -1,0 +1,322 @@
+# (1.3) A pattern's own sounds, mixer, effect and tempo: HOME a third time, PATTERN: K1 SOUND, K2 MIXER, K3 EFFECT, K4
+# TEMPO, each SONG (every pattern's, as until 1.2) or OWN (this pattern's alone: begun as what is heard; the knobs turn
+# it from then on). They come in at the pattern's first step, the song's back with the first pattern without; saved with
+# the pattern; UNDO, COPY, PASTE, CLEAR and RELOAD take them along. A track still ringing keeps its sound until quiet.
+#   terykons/build/host/terykons_host terykons/tests/own.txt terykons/build/host
+wait 600
+listen
+expect page 8
+expect own_parts 0
+expect patterns_own 0
+tap HOME
+wait 30
+expect page 16
+tap HOME
+wait 30
+said PAGE PATTERN, 3 OF 3
+expect tab 2
+expect tabs 3
+expect led.HOME 2
+wait 60
+shot own-song.png
+# left: the song's already, nothing changed
+turn K1 -1
+wait 30
+said SOUND THE SONG'S
+expect own_parts 0
+expect pattern_dirty 0
+# the four, each its own
+turn K1 1
+wait 30
+said SOUND THIS PATTERN'S
+expect own_parts 1
+expect pattern_dirty 1
+turn K2 1
+wait 30
+said MIXER THIS PATTERN'S
+turn K3 1
+wait 30
+said EFFECT THIS PATTERN'S
+turn K4 1
+wait 30
+said TEMPO THIS PATTERN'S
+expect own_parts 15
+wait 600
+shot own-own.png
+# nothing heard of it: as the song was
+expect engine 0
+expect vol 100
+expect bpm 120
+# turned: the pattern's; the song's as it was
+turn ALGO 3
+tap SEL
+wait 30
+turn K1 -40
+tap FX
+wait 30
+turn K1 25
+tap HOME
+wait 30
+tap HOME
+wait 30
+expect page 16
+turn K1 -30
+wait 30
+expect engine 5
+expect song_engine 0
+expect vol 60
+expect song_vol 100
+expect fx0 25
+expect song_hall 0
+expect bpm 90
+expect song_bpm 120
+# the next pattern: the song's again, all of it; back: the pattern's
+press HOME
+key 2 down 100 0
+wait 30
+key 2 up
+release HOME
+wait 300
+expect pattern 1
+expect own_parts 0
+expect patterns_own 1
+expect engine 0
+expect vol 100
+expect fx0 0
+expect bpm 120
+# the song's turned here
+turn ALGO 1
+tap SEL
+wait 30
+turn K1 -10
+wait 30
+expect engine 1
+expect vol 90
+press HOME
+key 0 down 100 0
+wait 30
+key 0 up
+release HOME
+wait 300
+expect pattern 0
+expect own_parts 15
+expect engine 5
+expect vol 60
+expect fx0 25
+expect bpm 90
+expect song_engine 1
+expect song_vol 90
+# SAVE on it: the settings the song's; a power-on: it plays its own, the song's under it
+tap SAVE
+wait 1500
+expect pattern_dirty 0
+expect set_dirty 0
+power
+wait 600
+expect pattern 0
+expect own_parts 15
+expect patterns_own 1
+expect engine 5
+expect vol 60
+expect fx0 25
+expect bpm 90
+expect song_engine 1
+expect song_vol 90
+expect song_hall 0
+expect song_bpm 120
+expect pattern_dirty 0
+press HOME
+key 2 down 100 0
+wait 30
+key 2 up
+release HOME
+wait 300
+expect engine 1
+expect vol 90
+expect fx0 0
+expect bpm 120
+expect pattern_dirty 0
+press HOME
+key 0 down 100 0
+wait 30
+key 0 up
+release HOME
+wait 300
+expect engine 5
+# a detent too far: SOUND the song's; right again, its own back as it was
+tap HOME
+wait 30
+tap HOME
+wait 30
+expect tab 2
+turn K1 -1
+wait 30
+expect own_parts 14
+expect engine 1
+turn K1 1
+wait 30
+expect own_parts 15
+expect engine 5
+expect song_engine 1
+turn K2 -1
+wait 30
+expect vol 90
+turn K2 1
+wait 30
+expect vol 60
+turn K3 -1
+wait 30
+expect fx0 0
+turn K3 1
+wait 30
+expect fx0 25
+turn K4 -1
+wait 30
+expect bpm 120
+turn K4 1
+wait 30
+expect bpm 90
+expect own_parts 15
+# UNDO, REDO: what goes with the pattern goes too
+turn K1 -1
+wait 30
+expect engine 1
+press HOME
+wait 30
+tap SEQ
+wait 30
+release HOME
+wait 30
+expect engine 5
+expect own_parts 15
+press HOME
+wait 30
+tap SEQ
+wait 30
+release HOME
+wait 30
+expect engine 1
+expect own_parts 14
+press HOME
+wait 30
+tap SEQ
+wait 30
+release HOME
+wait 30
+expect own_parts 15
+# COPY; PASTE into 3: as 1, and its own from then on
+press HOME
+wait 400
+tap OCT-
+wait 100
+release HOME
+wait 600
+expect clip 1
+press HOME
+key 4 down 100 0
+wait 30
+key 4 up
+release HOME
+wait 300
+expect pattern 2
+expect engine 1
+press HOME
+wait 30
+tap OCT+
+wait 30
+tap OCT+
+wait 30
+release HOME
+wait 100
+expect own_parts 15
+expect engine 5
+expect vol 60
+expect bpm 90
+expect fx0 25
+turn ALGO 1
+wait 30
+expect engine 6
+# RELOAD: 3 as saved: nothing yet of its own
+wait 100
+tap SAVE
+wait 1500
+expect patterns_own 5
+turn ALGO 1
+wait 30
+expect engine 7
+press HOME
+wait 30
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+release HOME
+wait 100
+expect engine 6
+expect own_parts 15
+expect pattern_dirty 0
+# CLEAR: the song's; UNDO: its own again
+press HOME
+wait 30
+tap REC
+wait 30
+tap REC
+wait 30
+release HOME
+wait 100
+expect own_parts 0
+expect engine 1
+expect vol 90
+expect bpm 120
+expect fx0 0
+press HOME
+wait 30
+tap SEQ
+wait 30
+release HOME
+wait 100
+expect own_parts 15
+expect engine 6
+expect vol 60
+expect bpm 90
+expect fx0 25
+expect song_engine 1
+# VOICES are the sound's: the pattern's S4 OFF, S1 POLY 2; 2 has the song's
+press HOME
+key 0 down 100 0
+wait 30
+key 0 up
+release HOME
+wait 600
+tap GLO
+wait 30
+expect voices 1
+turn SELECT 3
+wait 30
+turn K1 -1
+wait 30
+expect voices 0
+expect song_voices 1
+turn SELECT -3
+wait 30
+turn K1 1
+wait 60
+expect voices 2
+expect song_voices 1
+press HOME
+key 2 down 100 0
+wait 30
+key 2 up
+release HOME
+wait 600
+expect own_parts 0
+expect voices 1
+expect trk_voices3 1
+press HOME
+key 0 down 100 0
+wait 30
+key 0 up
+release HOME
+wait 600
+expect voices 2
+expect trk_voices3 0

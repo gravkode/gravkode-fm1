@@ -86,13 +86,17 @@ static uint32_t track_unison(const synth_track_t *k)
 static synth_voice_t *voice_for(synth_t *s, const synth_track_t *k, int32_t note, uint32_t u)
 {
     synth_voice_t *free_v = 0, *released = 0, *oldest = 0;
+    int free_idle = 0;
     for (uint32_t i = k->first; i + u <= (uint32_t)k->first + k->count; i += u) {
         synth_voice_t *v = &s->voice[i];
         if (v->note == note && (v->gate || v->env.stage != ENV_IDLE))
             return v;
         if (!v->gate && (v->env.stage == ENV_IDLE || v->shed)) {
-            if (!free_v || v->age < free_v->age)
+            const int idle = v->env.stage == ENV_IDLE;   /* (1.3: a quiet one before one still fading out) */
+            if (!free_v || idle > free_idle || (idle == free_idle && v->age < free_v->age)) {
                 free_v = v;
+                free_idle = idle;
+            }
         } else if (!v->gate) {
             /* Compare envelope amplitudes before starting the replacement.
              * Age breaks ties, including two silent releases. */
@@ -120,8 +124,10 @@ void synth_track_note_on(synth_t *s, uint32_t track, int32_t note, uint32_t velo
     s->note = note;
     const uint32_t u = track_unison(k);
     synth_voice_t *v = k->count / u > 1u ? voice_for(s, k, note, u) : &s->voice[k->first];
-    for (uint32_t i = 0; i < u; i++)         /* (0.72: its UNISON stack, the voices in a row) */
+    for (uint32_t i = 0; i < u; i++) {       /* (0.72: its UNISON stack, the voices in a row) */
+        s->voice_track[(uint32_t)(v - s->voice) + i] = (uint8_t)track;   /* (1.3: one moved to it, its tail not out yet) */
         voice_start(s, v + i, note, velocity, i, u);
+    }
 }
 
 void synth_track_note_off(synth_t *s, uint32_t track, int32_t note)
@@ -193,6 +199,52 @@ void synth_set_tracks(synth_t *s, const uint8_t counts[SYNTH_S_TRACKS])
     for (uint32_t i = first; i < SYNTH_POLY_VOICES; i++)   /* (the drums' voices stay theirs) */
         s->voice_track[i] = SYNTH_NO_TRACK;
     s->voices = total;
+}
+
+void synth_move_tracks(synth_t *s, const uint8_t counts[SYNTH_S_TRACKS])
+{
+    uint32_t total = 0, first = 0;
+    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++)
+        total += counts[t];
+    if (total > SYNTH_POLY_VOICES)
+        return;
+    for (uint32_t t = 0; t <= SYNTH_S_TRACKS; t++) {   /* (the last: the voices no track has) */
+        const uint32_t n = t < SYNTH_S_TRACKS ? counts[t] : SYNTH_POLY_VOICES - first;
+        synth_track_t *k = t < SYNTH_S_TRACKS ? &s->track[t] : 0;
+        if (k && k->first == first && k->count == n) {
+            first += n;                      /* (its voices where they were: they sound on) */
+            continue;
+        }
+        if (k) {
+            k->first = (uint8_t)first;
+            k->count = (uint8_t)n;
+            k->held_n = 0;
+        }
+        for (uint32_t i = first; i < first + n; i++) {
+            const uint8_t to = k ? (uint8_t)t : SYNTH_NO_TRACK;
+            if (s->voice[i].env.stage == ENV_IDLE || s->voice_track[i] == to) {
+                s->voice_track[i] = to;
+                s->voice[i].gate = 0;
+                envelope_note_off(&s->voice[i].env);
+            } else {
+                s->voice[i].gate = 0;        /* (a tail: out in 3 ms, still its old track's: synth_moved) */
+                s->voice[i].shed = 1;
+            }
+        }
+        first += n;
+    }
+    s->voices = total;
+}
+
+void synth_moved(synth_t *s)
+{
+    uint32_t i = 0;
+    for (uint32_t t = 0; t <= SYNTH_S_TRACKS; t++) {   /* (the last: the voices no track has) */
+        const uint32_t end = t < SYNTH_S_TRACKS ? (uint32_t)s->track[t].first + s->track[t].count : SYNTH_POLY_VOICES;
+        for (; i < end; i++)
+            if (s->voice[i].env.stage == ENV_IDLE)
+                s->voice_track[i] = t < SYNTH_S_TRACKS ? (uint8_t)t : SYNTH_NO_TRACK;
+    }
 }
 
 void synth_set_voices(synth_t *s, uint32_t voices)

@@ -166,6 +166,7 @@ static void midi_in(void)                    /* audio interrupt: the packets tha
             for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
                 if (to >> t & 1u) {
                     if (!seq.playing) track_unlock(t);
+                    pown_due(t);              /* (1.3: the pattern's own sound, if a tail kept the one before) */
                     if (!seq_arp_note(&seq, t, (uint8_t)d1, (uint8_t)d2))
                         synth_track_note_on(&synth, t, (int32_t)d1, d2);
                 }
