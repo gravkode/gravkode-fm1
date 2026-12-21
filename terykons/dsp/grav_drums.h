@@ -160,7 +160,7 @@ class Hat : public Drum {
     metal_.Init();
     ring_.Init();
     overdrive_.Init();
-    temp_ = allocator->Allocate<float>(plaits::kMaxBlockSize * 2);
+    temp_ = allocator->Allocate<float>(plaits::kBlockSize * 2);
   }
   virtual PLAT_RAM_CODE void Render(const plaits::EngineParameters& p, float* out, float* aux, size_t size,
                       bool* already_enveloped) {

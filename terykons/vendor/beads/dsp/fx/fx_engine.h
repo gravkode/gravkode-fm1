@@ -174,9 +174,9 @@ class FxEngine {
       peak_ = std::max(peak_, __builtin_fabsf(accumulator_));
       T w = DataType<format>::Compress(accumulator_);
       if (offset == -1) {
-        buffer_[(write_ptr_ + D::base + D::length - 1) & MASK] = w;
+        buffer_[Wrap(write_ptr_ + D::base + D::length - 1)] = w;
       } else {
-        buffer_[(write_ptr_ + D::base + offset) & MASK] = w;
+        buffer_[Wrap(write_ptr_ + D::base + offset)] = w;
       }
       accumulator_ *= scale;
     }
@@ -202,9 +202,9 @@ class FxEngine {
       STATIC_ASSERT(D::base + D::length <= size, delay_memory_full);
       T r;
       if (offset == -1) {
-        r = buffer_[(write_ptr_ + D::base + D::length - 1) & MASK];
+        r = buffer_[Wrap(write_ptr_ + D::base + D::length - 1)];
       } else {
-        r = buffer_[(write_ptr_ + D::base + offset) & MASK];
+        r = buffer_[Wrap(write_ptr_ + D::base + offset)];
       }
       float r_f = DataType<format>::Decompress(r);
       previous_read_ = r_f;
@@ -231,9 +231,9 @@ class FxEngine {
       STATIC_ASSERT(D::base + D::length <= size, delay_memory_full);
       MAKE_INTEGRAL_FRACTIONAL(offset);
       float a = DataType<format>::Decompress(
-          buffer_[(write_ptr_ + offset_integral + D::base) & MASK]);
+          buffer_[Wrap(write_ptr_ + offset_integral + D::base)]);
       float b = DataType<format>::Decompress(
-          buffer_[(write_ptr_ + offset_integral + D::base + 1) & MASK]);
+          buffer_[Wrap(write_ptr_ + offset_integral + D::base + 1)]);
       float x = a + (b - a) * offset_fractional;
       previous_read_ = x;
       accumulator_ += x * scale;
@@ -246,9 +246,9 @@ class FxEngine {
       offset += amplitude * lfo_value_[index];
       MAKE_INTEGRAL_FRACTIONAL(offset);
       float a = DataType<format>::Decompress(
-          buffer_[(write_ptr_ + offset_integral + D::base) & MASK]);
+          buffer_[Wrap(write_ptr_ + offset_integral + D::base)]);
       float b = DataType<format>::Decompress(
-          buffer_[(write_ptr_ + offset_integral + D::base + 1) & MASK]);
+          buffer_[Wrap(write_ptr_ + offset_integral + D::base + 1)]);
       float x = a + (b - a) * offset_fractional;
       previous_read_ = x;
       accumulator_ += x * scale;
@@ -257,6 +257,13 @@ class FxEngine {
     inline float peak() const { return peak_; }
     
    private:
+    // Terykons HALL uses a non-power-of-two ring. Every valid tap is
+    // within one ring of the write head, including the interpolation guard.
+    static inline uint32_t Wrap(uint32_t i) {
+      return (size & (size - 1)) == 0 ? i & (size - 1) :
+          (i >= size ? i - size : i);
+    }
+
     float accumulator_;
     float previous_read_;
     float lfo_value_[2];
@@ -292,10 +299,6 @@ class FxEngine {
   }
   
  private:
-  enum {
-    MASK = size - 1
-  };
-  
   int32_t write_ptr_;
   T* buffer_;
   stmlib::CosineOscillator lfo_[2];

@@ -80,9 +80,11 @@ class Algorithms {
   
   struct RenderCall {
     RenderFn render_fn;
-    int n;
-    int input_index;
-    int output_index;
+    // The chain is at most six operators. Both buffer selectors are two bits.
+    static_assert(num_operators <= 255, "FM chain length must fit a byte");
+    uint8_t n;
+    uint8_t input_index;
+    uint8_t output_index;
   };
   
   inline void Init() {

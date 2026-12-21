@@ -41,6 +41,10 @@ namespace grav {
 
 class Reverb {
  public:
+  // 21,626 samples including separators. Keep guard space after the
+  // interpolated tail and preserve the 32-sample LFO clock across wraps.
+  static constexpr size_t kSamples = 21760;
+  static_assert(kSamples % 32 == 0, "HALL LFO cadence");
   Reverb() { }
   ~Reverb() { }
 
@@ -88,6 +92,8 @@ class Reverb {
     E::DelayLine<Memory, 7> dap2a;
     E::DelayLine<Memory, 8> dap2b;
     E::DelayLine<Memory, 9> del2;
+    static_assert(decltype(del2)::base + decltype(del2)::length < kSamples,
+                  "HALL needs an extra interpolation sample");
     E::Context c;
 
     const float kap = diffusion_;
@@ -168,7 +174,7 @@ class Reverb {
   }
   float sub_;
   bool fresh_;
-  typedef beads::FxEngine<32768, beads::FORMAT_16_BIT> E;
+  typedef beads::FxEngine<kSamples, beads::FORMAT_16_BIT> E;
   E engine_;
 
   float send_;

@@ -136,11 +136,11 @@ const size_t kSlotAlign = LargestAlign<GRAV_ENGINE_TYPES>();
 // string machine 4; tests/engines.txt checks every engine's share. (20 KB until 0.63: 4 KB a voice nothing took.)
 const size_t kVoiceRam = 16 * 1024;
 
-// A drum voice's: Terykons' drums (a few hundred bytes each; the hi-hat's Init takes 192 bytes of RAM)
+// A drum voice's: Terykons' drums (a few hundred bytes each; the hi-hat Init takes 96 bytes of RAM)
 #define GRAV_DRUM_TYPES grav::Kick, grav::Snare, grav::Hat
 const size_t kDrumSlotSize = LargestSize<GRAV_DRUM_TYPES>();
 const size_t kDrumSlotAlign = LargestAlign<GRAV_DRUM_TYPES>();
-const size_t kDrumRam = 512;
+const size_t kDrumRam = 2 * plaits::kBlockSize * sizeof(float);  // Hat::Init, Kick and Snare use none
 const uint32_t kDrumVoices = GRAV_VOICES - GRAV_BIG_VOICES;
 
 // A voice's engine. The FM-1 runs no C++ static constructors (its link keeps no .init_array), so an engine can't
@@ -172,7 +172,7 @@ struct Voice {
 };
 
 // The voices (plain data, no constructors), with the synth slots and scratch in the pool,
-// the drum voices' in the RAM (4 x 1 KB)
+// the drum voices' in the RAM (separate scratch per drum)
 Voice voices[GRAV_VOICES];
 alignas(kSlotAlign) unsigned char voice_slot[GRAV_BIG_VOICES][kSlotSize] GRAV_POOL;
 char voice_ram[GRAV_BIG_VOICES][kVoiceRam] __attribute__((aligned(8))) GRAV_POOL;

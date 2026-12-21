@@ -49,7 +49,9 @@ static struct {
     int own_envelope[SYNTH_VOICES_MAX];
     uint32_t fade[SYNTH_VOICES_MAX];     /* a voice fading out (shed): its fade's samples left at the block's start */
     float out[SYNTH_VOICES_MAX][GRAV_RENDER_FRAMES];
-    float mix[GRAV_RENDER_FRAMES], fx_l[GRAV_RENDER_FRAMES], fx_r[GRAV_RENDER_FRAMES];
+    /* The serial effects chain consumes its mono send inside each chunk.
+     * Only stereo output survives until the full block reaches the limiter. */
+    float mix[GRAV_PLAITS_BLOCK], fx_l[GRAV_RENDER_FRAMES], fx_r[GRAV_RENDER_FRAMES];
     float send[SYNTH_VOICES_MAX];        /* (0.26) each voice's track's share through the effect */
     float gain_before[SYNTH_VOICES_MAX], gain_step[SYNTH_VOICES_MAX];
     uint32_t ramp[SYNTH_VOICES_MAX];
@@ -1084,7 +1086,7 @@ static void effect_chunk(uint32_t c)
         float gl[SYNTH_S_TRACKS] = {1.0f, 1.0f, 1.0f, 1.0f}, gr[SYNTH_S_TRACKS] = {1.0f, 1.0f, 1.0f, 1.0f};
         if (work.widened)
             memset(ts, 0, sizeof ts);
-        float *mix = &work.mix[base];
+        float *mix = work.mix;
         for (uint32_t j = 0; j < count; ++j)
             mix[j] = dl[j] = dr[j] = 0.0f;
         for (uint32_t bits = work.live; bits; bits &= bits - 1u) {
@@ -1106,11 +1108,11 @@ static void effect_chunk(uint32_t c)
         }
         if (work.widened)
             width_run(ts, gl, gr, dl, dr, count);
-        finite_chunk(&work.mix[base], count);
-        grav_fx_process(work.fx, &work.mix[base], &work.fx_l[base], &work.fx_r[base], count);
+        finite_chunk(work.mix, count);
+        grav_fx_process(work.fx, work.mix, &work.fx_l[base], &work.fx_r[base], count);
         for (uint32_t j = 0; j < count; ++j) {
-            work.fx_l[base + j] = dl[j] + (work.fx_l[base + j] - work.mix[base + j]);
-            work.fx_r[base + j] = dr[j] + (work.fx_r[base + j] - work.mix[base + j]);
+            work.fx_l[base + j] = dl[j] + (work.fx_l[base + j] - work.mix[j]);
+            work.fx_r[base + j] = dr[j] + (work.fx_r[base + j] - work.mix[j]);
         }
         goto usb;
     }
@@ -1125,11 +1127,11 @@ static void effect_chunk(uint32_t c)
                 } else
                     sample += x;         /* (every track sent whole: the sum as before, sample for sample) */
             }
-        work.mix[base + j] = sample;
+        work.mix[j] = sample;
         past[j] = dry;
     }
-    finite_chunk(&work.mix[base], count);
-    grav_fx_process(work.fx, &work.mix[base], &work.fx_l[base], &work.fx_r[base], count);
+    finite_chunk(work.mix, count);
+    grav_fx_process(work.fx, work.mix, &work.fx_l[base], &work.fx_r[base], count);
     if (work.split)
         for (uint32_t j = 0; j < count; ++j) {
             work.fx_l[base + j] += past[j];

@@ -37,13 +37,12 @@ namespace {
 
 const float kSampleRate = 44100.0f;
 const size_t kChunk = 12;                 // samples to a step of the wow and flutter
-const size_t kReverbSize = 32768;         // grav_reverb.h's FxEngine<32768, FORMAT_16_BIT>
 const int32_t kEchoSize = 49152;          // ECHO's line: 96 KiB of 16-bit samples, 1.11 s
 const float kEchoScale = 16384.0f;        // a sample of 1 in the line (headroom: 2 before it clips)
 const float kQuietPeak = 1.0e-5f;         // the tails under this...
 const uint32_t kQuietSamples = 22050;     // ...for half a second: off
 
-uint16_t reverb_buffer[kReverbSize] GRAV_POOL;
+uint16_t reverb_buffer[grav::Reverb::kSamples] GRAV_POOL;
 int16_t echo_buffer[kEchoSize] GRAV_POOL;
 
 // built in place: the FM-1 runs no C++ static constructors
