@@ -37,6 +37,7 @@ static void track_unlock(uint32_t t);
 #include "app/params.c"
 #include "app/steps.c"
 #include "app/patterns.c"
+#include "app/random.c"                  /* (1.2) RANDOM: a track's steps varied by chance */
 #include "app/record.c"
 #include "app/cc.c"                      /* (0.76) MIDI in's control changes */
 #include "app/mixer.c"

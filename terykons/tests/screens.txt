@@ -794,6 +794,74 @@ wait 30
 expect ble_on 0
 tap HOME
 wait 30
+# (1.2) the demos into the empty patterns, CLUB's; S2, ARP's third page, RANDOM: its notes varied by half, where they
+# were dim behind them
+tap GLO
+wait 30
+press GLO
+turn SELECT 2
+release GLO
+wait 30
+expect page 23
+turn K1 1
+wait 1800
+expect demos_loading 0
+press HOME
+turn K4 1
+release HOME
+wait 1500
+turn SELECT 1
+wait 1500
+tap ARP
+wait 30
+tap ARP
+wait 30
+tap ARP
+wait 30
+expect page 35
+turn K1 50
+turn K2 60
+turn K3 30
+wait 1500
+shot screen-random.png
+press HOME
+tap SEQ
+release HOME
+wait 100
+# and D4 on the grid: a step held, then EDIT: its MICRO, RATCHET, COND, SLIDE; three more steps with theirs
+turn SELECT 6
+wait 1500
+tap SEQ
+wait 100
+expect page 8
+key 26 down 100 0
+wait 30
+press EDIT
+turn K2 2
+release EDIT
+key 26 up
+wait 30
+key 11 down 100 0
+wait 30
+press EDIT
+turn K1 -30
+release EDIT
+key 11 up
+wait 30
+key 14 down 100 0
+wait 30
+press EDIT
+wait 100
+turn K1 25
+turn K2 3
+turn K3 1
+wait 1500
+shot screen-micro.png
+release EDIT
+key 14 up
+wait 30
+tap HOME
+wait 30
 # (0.36) the splash at power-on: the logo, as the FM-1 draws it
 splash
 shot screen-logo.png

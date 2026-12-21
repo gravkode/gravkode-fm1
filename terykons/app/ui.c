@@ -98,6 +98,8 @@ static struct {
     uint8_t mixer_from;                  /* the page SEL opened the mixer on (SEL again: back to it; 0.48..0.52 and
                                           * step mode as it was there: it stays on now) */
     uint8_t sel_down;                    /* SEL held (let go: the mixer) */
+    uint8_t sel_fill;                    /* (1.2) and long enough, while playing, for a fill (let go: the fill's end) */
+    uint32_t sel_at;                     /* when it went down */
     uint32_t lit_btn, mid_btn;           /* the buttons lit, half lit, as lights() left them (the tests') */
     uint8_t page_down, page_moved;       /* GLO, FX or ARP held (its button + 1; 0 none); its page opened as it
                                           * went down or SELECT turned meanwhile (let go: no next page) */

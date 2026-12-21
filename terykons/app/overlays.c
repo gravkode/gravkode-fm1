@@ -7,7 +7,8 @@
 /* SEQ's or EDIT's hint: its title, what letting go does ("": nothing), and its rows, a control and what it does
  * with the button held. SEQ: a white key the LENGTH, REC the track cleared, OCT-/+ the track copied and pasted
  * (0.77), K2 (where TEMPO, SWING, LENGTH are) every track's swing and K3 the track doubled or halved (0.77); EDIT: a
- * white key its step's locks cleared, SELECT the sound's pages, and where the locks are */
+ * white key its step's locks cleared, SELECT the sound's pages, and where the locks are; (1.2) a step held first, then
+ * EDIT: the knobs' (HINT_STEP) */
 #define HINT_ROWS 5u
 static uint32_t hint_rows(const char **title, const char **go, const char *key[HINT_ROWS], const char *what[HINT_ROWS],
                           char *clr)
@@ -27,17 +28,24 @@ static uint32_t hint_rows(const char **title, const char **go, const char *key[H
             key[n] = "K2", what[n++] = "SWING, ALL TRACKS";
             key[n] = "K3", what[n++] = "LENGTH X2, /2";
         }
+    } else if (ui.hint == HINT_STEP) {
+        *title = "STEP AND EDIT HELD";
+        *go = "";
+        key[n] = "K1", what[n++] = "MICRO";
+        key[n] = "K2", what[n++] = "RATCHET";
+        key[n] = "K3", what[n++] = "COND";
+        key[n] = "K4", what[n++] = "SLIDE";
     } else {
         *title = "EDIT HELD";
         *go = "";
         key[n] = "KEY", what[n++] = "CLEAR ITS LOCKS";
         key[n] = "SELECT", what[n++] = "THE SOUND'S PAGES";
-        if (ui.lock_held || ui.step_held >= 0)
-            key[n] = "K4", what[n++] = "SLIDE";
-        else if (grav_controls_fm(*track_engine(track_sel)))
+        if (grav_controls_fm(*track_engine(track_sel)))
             key[n] = "K4", what[n++] = "QUICK / DEEP";
         else
             key[n] = "LOCKS", what[n++] = ui.step_mode ? "HOLD A STEP, TURN" : "SEQ, HOLD A STEP";
+        if (ui.step_mode)                    /* (1.2: the step first, EDIT after it: MICRO, RATCHET, COND, SLIDE) */
+            key[n] = "STEP", what[n++] = "HELD FIRST: MICRO, RATCHET";
     }
     return n;
 }
@@ -290,7 +298,10 @@ static void draw_seq_grid(void)
         cv_blit(0, 36 + LAKE_Y);
     } else if (IS_ARP_PAGE(active_page)) {   /* the arp's ladder */
         cv_begin(240, 144u - ARP_Y, C_BLACK);
-        draw_arp_ladder(-ARP_Y, plat_ms());
+        if (active_page == PAGE_RANDOM)
+            draw_random(-ARP_Y, plat_ms());
+        else
+            draw_arp_ladder(-ARP_Y, plat_ms());
         cv_blit(0, 36 + ARP_Y);
     } else {                                 /* (step mode: under its knobs, and on into the page's foot) */
         cv_begin(240, 144u - SEQ_STRIP_Y, C_BLACK);

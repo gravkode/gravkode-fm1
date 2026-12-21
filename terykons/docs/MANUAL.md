@@ -163,7 +163,7 @@ From the top:
   on USB power. Terykons starts on HOME, the terricons (section 5).
 - **The tabs:** the pages of the open page's button, side by side, the one you are on filled in the theme's colour:
   EDIT's are the selected track's sound pages (OSC, the engine's own, a synth track's FILTER, FLT MOD, CHARACTER, SUB and UNISON, OUTPUT),
-  GLO's GLO, MIDI, USB, BT, SCREEN, DEMOS and DEBUG, FX's HALL, TAPE, ECHO and MASTER, ARP's ARP and ARP 2, SEL's MIXER, PAN,
+  GLO's GLO, MIDI, USB, BT, SCREEN, DEMOS and DEBUG, FX's HALL, TAPE, ECHO and MASTER, ARP's ARP, ARP 2 and RANDOM, SEL's MIXER, PAN,
   FILTER, SIDECHAIN and SC TIME, HOME's HOME and TEMPO (HOME's terricons have none: the whole screen is theirs), ENV's ENV and ENV 2;
   LFO's one. When the names do not fit in equal widths, each tab is as wide as its name. A 6-OP FM
   bank's 18 DEEP pages do not fit: a window of them round the one you are on, < and > at its ends, its place of how
@@ -200,15 +200,15 @@ From the top:
 | PRESET (knob) | The presets' browser (section 9): every sound the track can play, engine after engine; each chosen plays at once, the engine changing with it. OCT+ its engine's alone, OCT- back as it was; it closes 3 s after the last turn. A sound changed after its preset reads its name with a *. With a step held in step mode: that step's own sound (section 5) |
 | SELECT (knob) | The track: S1 to S4, then D1 to D4, on every page (the keys, MIDI in, PRESET, OSC, VOICES and the steps are for it); while step recording, the step |
 | K1, K2, K3 | The page's three parameters (the GLO page: its settings) |
-| K4 | Fourth parameter. HOME + K4 changes patterns. For SLIDE hold the step first, then hold EDIT and turn K4 |
+| K4 | Fourth parameter. HOME + K4 changes patterns. Hold a step first, then EDIT: K1 to K4 are the step's MICRO, RATCHET, COND and SLIDE (section 5) |
 | HOME | Home: from every page HOME's terricons (every track); on them, TEMPO (TEMPO, SWING, LENGTH); on TEMPO, the terricons again. From step mode, on any page: the terricons, step mode off. Hold HOME and a white key: choose a pattern (several one after another: a chain); with OCT-, OCT+, REC: copy, paste, clear it (paste and clear pressed twice); with EDIT: reload it, as last saved (pressed twice); with SEQ: undo (section 5) |
 | LFO | The MOD page: the selected synth track's LFO RATE, LFO DEPTH, LFO DEST |
 | ENV | The ENV page: the selected synth track's ATTACK, DECAY, RELEASE; again ENV 2: its SUSTAIN, CURVE, RANGE |
 | GLO | The GLO page: VOICES, VELOCITY, METRONOME; again MIDI (the tracks' channels, IN, CLOCK); again USB (the computer's inputs, the mix and each track on its own); again BT (Bluetooth MIDI, on or off); again SCREEN (THEME, the screen's colours; SKY; SHOW, the show, section 5); again DEMOS (the demos back into the empty patterns); again DEBUG (section 11). From another page it opens the one shown last. Hold GLO and turn SELECT to jump to any of them |
 | FX | The effect's pages, again for the next: HALL, TAPE, ECHO, MASTER (section 7); held with SELECT, a jump. Half lit while the effect runs |
-| ARP | The selected synth track's arpeggiator: ARP (MODE, RATE, OCTAVES), again ARP 2 (GATE, HOLD) (section 4); held with SELECT, a jump. Half lit while it is on |
+| ARP | The selected synth track's arpeggiator: ARP (MODE, RATE, OCTAVES), again ARP 2 (GATE, HOLD), again RANDOM: the track's steps varied by chance (section 4); on a drum track RANDOM at once. Held with SELECT, a jump. Half lit while the arp is on |
 | EDIT | The sound: the selected track's sound pages, OSC → extra sound pages → FILTER → FLT MOD → CHARACTER → SUB → UNISON → OUTPUT and round, opening on the one last shown; a drum track's DRUM → SHAPE → CLICK → OUTPUT. Hold EDIT and turn SELECT to jump through them (a 6-OP FM bank has 9 or 18). Held with a white key: that step's locks cleared (section 5). In step mode the white keys stay the steps on these pages: a step held and a knob turned locks it. Held alone for 0.4 s: its hint (below); let go then, nothing |
-| SEL | The MIXER (section 4), from every page; SEL again: PAN (each track's place from left to right); again: FILTER (each track's filter, LP or HP), then SIDECHAIN and SC TIME, then back to the page it was opened on (step mode as it was; from a sound page, the selected track's own, even if another track was chosen meanwhile). The keys mute and solo there in step mode too; a step held as SEL goes down: the mixer's knobs lock on it (section 5) |
+| SEL | The MIXER (section 4), from every page; SEL again: PAN (each track's place from left to right); again: FILTER (each track's filter, LP or HP), then SIDECHAIN and SC TIME, then back to the page it was opened on (step mode as it was; from a sound page, the selected track's own, even if another track was chosen meanwhile). The keys mute and solo there in step mode too; a step held as SEL goes down: the mixer's knobs lock on it (section 5). Held while the song plays: a FILL, until it is let go, and no page changes (section 5) |
 | SEQ | Step mode: every track on the screen, the white keys their steps (section 5). Lit while on. SEQ again: the selected track alone, a synth track's notes as a piano roll, a drum track's 64 steps; a third time: back to the page it was pressed on. Step mode stays on other pages: SEQ blinks there, and SEQ goes back to the grid. Held and a white key: the LENGTH, on every page; held and OCT- / OCT+: the track copied, pasted (pressed twice); held and K3 where LENGTH is: the track doubled or halved; held and a knob turned on a page that locks: an ALL lock, on every step; held and PRESET: the track's sound for the whole pattern; held and EDIT: its ALL locks cleared (section 5); held 0.4 s, its hint (below) |
 | PLAY | The sequencer: start, stop. Green on each beat while it plays; red while recording |
 | REC | Stopped: step recording; playing: live recording (section 5). Held while recording and a knob turned: a lock on the step playing; recording goes on. Held SEQ, then REC: the selected track cleared (HOME + SEQ undoes it) |
@@ -229,7 +229,8 @@ the page's foot (and says it to a screen reader), until it is used or let go; a 
 the LENGTH, REC the track cleared, OCT-/+ the track copied and pasted, K2 every track's swing and K3 the track doubled
 or halved (where TEMPO, SWING and LENGTH are: HOME, the grid, TEMPO), and what letting go does (STEP MODE, THE TRACK, STEP MODE OFF, THE GRID); none while recording live, where SEQ held
 erases. EDIT: a white key its step's locks cleared, SELECT the sound's pages, and where the locks are (SEQ, HOLD A
-STEP; in step mode HOLD A STEP, TURN; with a step held K4 SLIDE in their place, on a 6-OP FM bank K4 QUICK / DEEP). HOME held shows the patterns with its own (OCT- COPY, OCT+ PASTE, REC CLEAR,
+STEP; in step mode HOLD A STEP, TURN, and STEP HELD FIRST: MICRO, RATCHET; on a 6-OP FM bank K4 QUICK / DEEP in their place). With a step held first, EDIT
+shows the step's own four on the knobs instead. HOME held shows the patterns with its own (OCT- COPY, OCT+ PASTE, REC CLEAR,
 EDIT RELOAD, SEQ UNDO), SAVE held the slots with its (SELECT NAME, OCT-/+ PAGE, KEY SAVE).
 
 **At power-on:** OCT- and OCT+ held is the panel's setup (the knobs' and keys' calibration); REC held starts the
@@ -879,17 +880,18 @@ The first three pages show the lake. The fourth FX page is **MASTER**. K1 DRIVE 
 
 ### ARP (ARP)
 
-![The ARP page, ARP filled in its tabs (ARP, ARP 2), S1 CHORDS under them: S1's arp, UP-DOWN over two octaves, C E G held; its ladder from C4 up to G5 and back, the note playing white with a line down from it; MODE UP-DOWN, RATE 1/16, OCTAVES 2, small, in the bottom band; S1 HELD 3](img/screen-arp.png "ARP") ![The ladder as the arp plays, in the simulator](img/arp-ladder.gif "ARP playing")
+![The ARP page, ARP filled in its tabs (ARP, ARP 2, RANDOM), S1 CHORDS under them: S1's arp, UP-DOWN over two octaves, C E G held; its ladder from C4 up to G5 and back, the note playing white with a line down from it; MODE UP-DOWN, RATE 1/16, OCTAVES 2, small, in the bottom band; S1 HELD 3](img/screen-arp.png "ARP") ![The ladder as the arp plays, in the simulator](img/arp-ladder.gif "ARP playing")
 
 The selected synth track's arpeggiator: the notes held (the keys, MIDI in, and the track's own steps) played one after
-another, in time. ARP shows its page, ARP again its second; with ARP held, SELECT turns to either. ARP is half lit
+another, in time. ARP shows its page, ARP again its second, once more RANDOM (below); with ARP held, SELECT turns to any. ARP is half lit
 while the selected track's arp is on. The knobs are small, in the bottom band; under them the track and the notes its
 arp holds (HOLD while it keeps them).
 
-| Page | K1 | K2 | K3 |
-| --- | --- | --- | --- |
-| ARP | MODE | RATE | OCTAVES |
-| ARP 2 | GATE | HOLD | — |
+| Page | K1 | K2 | K3 | K4 |
+| --- | --- | --- | --- | --- |
+| ARP | MODE | RATE | OCTAVES | GATE |
+| ARP 2 | GATE | HOLD | — | RATE |
+| RANDOM | NOTES (a drum track: HITS) | VELOCITY | SOUND | ROLL |
 
 - **MODE:** OFF; UP, low to high; DOWN; UP-DOWN, up and back, the ends once; RANDOM (not the same note twice running,
   while there is another); AS PLAYED, in the order the keys went down; CHORD, all its notes together each time.
@@ -913,6 +915,25 @@ not while it is on.
 
 **Saved with the sound.** The arp is part of the track's sound: SAVE keeps it, a user preset holds it, and ALGO keeps
 it when it changes the engine; a factory preset, and a sound saved before 0.34, has it OFF. A drum track has none.
+
+### RANDOM (ARP a third time)
+
+![RANDOM on S2: its notes across, the varied ones in the track's colour, where they were dim behind them; under them their velocities as bars, and a mark at each step with locks; NOTES 50%, VELOCITY 60%, SOUND 30%, ROLL 1; HOME + SEQ: UNDO in the bottom band](img/screen-random.png "RANDOM")
+
+Varies the selected track's steps by chance, starting from what is there. Each knob says how much, 0 to 100 %, and
+turning it back to 0 gives the steps back exactly as they were. It works stopped or playing; you hear every turn.
+
+- **K1 NOTES** (a synth track): that share of the steps take the notes of another step of the track, some an octave
+  up or down. The rhythm stays, and so do the notes you chose.
+- **K1 HITS** (a drum track): soft hits on empty steps, up to about two in five of them. The hits already there stay.
+- **K2 VELOCITY:** each step harder or softer, by up to 64 at 100 %.
+- **K3 SOUND:** each step gets its own TIMBRE, MORPH and CUTOFF (a drum: TONE and DECAY), up to 50 away from where
+  they were. They are locks like any other, so they show under the steps and can be turned or cleared one by one.
+- **K4 ROLL:** another throw with the same amounts, 1 to 99. Turned back, it is the throw you had.
+
+HOME + SEQ undoes everything RANDOM did to the track. The result is ordinary steps: edit them, copy them, save the
+pattern. Changing anything else in the pattern keeps the result and starts the amounts at 0 again, from the steps as
+they now are; so does choosing another track.
 
 ---
 
@@ -1016,7 +1037,7 @@ engine is in the header, the bottom band one line of state). There are eight row
 screen's foot: S1 to S4 then D1 to D4, named at the left, each in its track's colour (its terricon's on HOME), the
 selected one on a ground of its colour. Across them run the 16 steps of the page shown (the white keys), in beats of
 four. A step on is lit in its track's colour, brighter the harder it plays (the selected track's brightest); a notch
-at its corner marks a chord, a mark at its foot its locks; past a track's LENGTH, a dot. Each track's step playing
+at its corner marks a chord, a mark at its foot its locks, a mark at its top MICRO (left of the middle sooner, right later), dark cuts RATCHET; past a track's LENGTH, a dot. Each track's step playing
 lights (tracks of different lengths drift apart), a note flashing white as it begins. A held step is framed in white.
 The pages are under the rows, as on HOME.
 
@@ -1027,7 +1048,10 @@ The pages are under the rows, as on HOME.
 | Hold a white key, turn K2 / K3 | Its VELOCITY / its DURATION, how many steps its notes last (1 to 64) |
 | The first eight black keys | Track S1, S2, S3, S4, D1, D2, D3, D4 |
 | OCT- / OCT+ | The page before / after |
-| Hold a white key, OCT- | That step copied (COPY STEP 3): its notes, locks, condition, SLIDE and sound |
+| Hold a white key, then EDIT, turn K1 | MICRO: that step sooner or later (Parameter locks, below) |
+| Hold a white key, then EDIT, turn K2 | RATCHET: its notes repeated, 2, 3, 4, 6 or 8 times |
+| Hold a white key, then EDIT, turn K3 / K4 | Its condition (as ALGO) / its SLIDE |
+| Hold a white key, OCT- | That step copied (COPY STEP 3): its notes, locks, condition, SLIDE, MICRO, RATCHET and sound |
 | Hold white keys, OCT+ | The step copied, pasted on each of them (PASTE 2 STEPS) |
 | Hold SEQ, tap a white key | That step is the last: the LENGTH (on every page; step mode stays as it is) |
 
@@ -1151,33 +1175,46 @@ died away.
   arrives or the track's next step plays (that step's locks, or the track's knobs, come at once); a step that locks
   without a note takes over only the knobs it locks, and one with a SLIDE of its own glides on from where the last
   got to. SLIDE is the step's own, as a lock is (SLIDE 4, SLIDE OFF).
-- **A condition** (ALGO, a step held): whether the step plays this time through the track. Turn ALGO left for a
+- **MICRO** (hold the step first, then hold EDIT and turn K1): the step plays sooner or later than its place, -50 % to
+  +50 % of a 16th, whatever the track's SPEED. A few percent late on a snare lays it back, a hat a little early
+  pushes. SWING comes on top. The step's locks move with it. Only the first step after PLAY cannot be early.
+- **RATCHET** (hold the step first, then hold EDIT and turn K2): the step's notes are played 2, 3, 4, 6 or 8 times,
+  evenly over its DURATION. X4 on one step is a roll of 64ths, X3 on a step two long a triplet. The next step that
+  plays ends the rest. A track whose arp is on plays its step once: the arp repeats it already.
+
+![The grid, D4's step held and then EDIT: MICRO +25%, RATCHET X4, COND 1:2 and SLIDE OFF on the knobs; the step's cell cut in four with a mark right of its middle, a step before it marked left of its middle, the last one cut in three](img/screen-micro.png "A step's own: MICRO, RATCHET, COND, SLIDE")
+
+- **A condition** (ALGO, a step held; or EDIT too and K3): whether the step plays this time through the track. Turn ALGO left for a
   chance, 95 % down to 5 %, drawn each time. Turn it right for a ratio from 1:2 to 8:8, where A:B plays on the A-th
   of every B passes (1:2 the first of every two, 3:4 the third of four); further right come 1ST (only the first pass
-  after PLAY, or after the pattern comes in; A:B counts from there too) and NOT 1ST (every pass but the first). In the middle it is ALWAYS, as it comes. A step that doesn't
+  after PLAY, or after the pattern comes in; A:B counts from there too), NOT 1ST (every pass but the first), FILL and NOT FILL (below). In the middle it is ALWAYS, as it comes. A step that doesn't
   play this time leaves its locks too. The screen says COND 50%. A 16-step track with a 1:8 on a fill plays a bar
   that comes back every eight.
 
 ![Step mode on CHORDS' FILTER page, step 1 held, ALGO turned: COND 50% in the bottom band](img/screen-cond.png "A step's condition")
 
+- **FILL:** hold SEL while the song plays, longer than a tap. As long as you hold it, the steps with the condition FILL
+  play and those with NOT FILL don't; let go, it is the other way round again (FILL ON, FILL OFF). Put a roll on FILL
+  and the plain beat it replaces on NOT FILL, and SEL brings the break in at any moment, on every track at once. The
+  page stays as it is; a tap of SEL is still the mixer.
 - **ALL locks: every step at once.** Hold SEQ on a page that locks (step mode or not) and turn a knob: the lock is on
   every step of the selected track, the whole pattern's (ALL FOLD 45). It is one lock, however long the track. A
   step's own lock of that knob goes over it; past that step, the ALL lock again, not the track's own knob. While SEQ
   is held the page shows the ALL locks. Hold SEQ and turn PRESET for the whole pattern's sound of the track (ALL
   STEPS at the browser's top): every step plays it, a step's own sound over it. SEQ held, then EDIT: the track's
-  ALL locks cleared (ALL LOCKS CLEARED). A condition and a SLIDE are a step's alone. Letting SEQ go after any of
+  ALL locks cleared (ALL LOCKS CLEARED). A condition, SLIDE, MICRO and RATCHET are a step's alone. Letting SEQ go after any of
   these leaves step mode as it was.
 - **Recording the knobs:** recording live (REC while playing: on a page whose knobs lock, it stays there, out of step mode; in step
   mode or elsewhere it shows HOME, so open the knob's page), hold REC and
   turn a knob: it locks the step playing, heard at once; a move over several steps locks each of them. Let REC go
   after and recording goes on; a tap on REC still stops it. A knob turned without REC held only changes the sound.
   A controller coming in over MIDI locks the step the same way, without REC held (section 10).
-- **Copying a step:** hold a step and press OCT-: it is copied (COPY STEP 3), its notes, locks, condition, SLIDE and
-  sound. Hold one step or several, on any page of step mode or on the grid, and press OCT+: each becomes the copy
+- **Copying a step:** hold a step and press OCT-: it is copied (COPY STEP 3), its notes, locks, condition, SLIDE,
+  MICRO, RATCHET and sound. Hold one step or several, on any page of step mode or on the grid, and press OCT+: each becomes the copy
   (PASTE STEP 5, PASTE 3 STEPS), its own notes and locks gone. HOME + SEQ undoes it. A synth track's step goes to a
   synth track, a drum's to a drum track (which plays its own drum's note). OCT- and OCT+ with no step held change the
   page.
-- **Clearing:** hold EDIT and press a step's white key: its locks go, its sound, condition and SLIDE with them. A
+- **Clearing:** hold EDIT and press a step's white key: its locks go, its sound, condition, SLIDE, MICRO and RATCHET with them. A
   step tapped off loses its locks too; clearing a track (SEQ held, REC) clears its locks, ALL locks too. HOME + SEQ
   undoes each.
 
@@ -1185,11 +1222,12 @@ died away.
 ![The step held again: the page shows its sound, SPEECH (in the header lit, under the tabs, its icon), its tabs, OSC first; SPECIES 35 and BANK 97 locked over it (marked), PHONEME its own 20; STEP YALTA, STEP 3 LOCKS 3 YALTA in the bottom band](img/screen-step-knobs.png "Its knobs")
 
 In step mode a step with locks has a white mark at its foot. A pattern holds up to 512 locks, saved with it (a step's
-sound is one; an ALL lock is one for every step). Patterns saved before 0.35 load as they were, with no locks. An older Terykons loads a pattern without
+sound is one; an ALL lock is one for every step; MICRO and RATCHET take one each). Patterns saved before 0.35 load as they were, with no locks. An older Terykons loads a pattern without
 any of its locks if the pattern has a step's sound (Terykons before 0.51), a CUTOFF lock (before 0.52), or a lock on
 RESONANCE, TYPE, ENV AMT, KEY TRACK, PAN, or the mixer's FILTER or RESONANCE (before 0.53), a drum's CLICK or
 COLOR (before 0.60), or a VEL lock, a condition, a SLIDE or an ALL lock (before 0.62); before 0.62 every track also
-plays at 1/16, whatever its SPEED.
+plays at 1/16, whatever its SPEED. Terykons 0.62 to 1.1.1 plays a step with a MICRO or a RATCHET on its place and once,
+and one with FILL or NOT FILL every time; saved there, the pattern still has them for 1.2.
 
 ### Playing (PLAY)
 

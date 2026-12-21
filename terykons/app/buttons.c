@@ -193,6 +193,8 @@ static void button_press(uint32_t k)
         break;
     case B_SEL:                              /* (let go: the mixer, from every page, 0.26.2) */
         ui.sel_down = 1;
+        ui.sel_fill = 0;
+        ui.sel_at = plat_ms();
         break;
     case B_OCTDN:
     case B_OCTUP:
@@ -330,13 +332,30 @@ static void seq_let_go(void)
     ui.redraw = 1;
 }
 
+/* (1.2) SEL held while the song plays: a fill, from FILL_MS on until it is let go. The steps whose COND is FILL play,
+ * those with NOT FILL don't. A tap is the mixer's, as ever, and no fill */
+#define FILL_MS 200u
+static void fill_follow(void)
+{
+    const uint8_t on = ui.sel_down && seq.playing && (ui.sel_fill || plat_ms() - ui.sel_at >= FILL_MS);
+    if (on)
+        ui.sel_fill = 1;
+    if (on != seq.fill) {
+        seq.fill = on;
+        app_say("FILL", on ? "ON" : "OFF");
+    } else if (on && !memcmp(ui.msg[0], "FILL", 5))
+        ui.msg_until = plat_ms() + 300u;     /* (said as long as it lasts) */
+}
+
 /* SEL let go: the mixer, again PAN, again back to the page it was opened on. (Held on an FX page until 0.31:
  * SEED, the grains by hand) */
 static void sel_follow(uint32_t btn)
 {
     if (ui.sel_down && !(btn & 1u << B_SEL)) {
         ui.sel_down = 0;
-        if (active_page == PAGE_MIXER)
+        if (ui.sel_fill)
+            ;                                /* (it was a fill) */
+        else if (active_page == PAGE_MIXER)
             active_page = PAGE_PAN;
         else if (active_page == PAGE_PAN)
             active_page = PAGE_MIX_FLT;
@@ -353,7 +372,8 @@ static void sel_follow(uint32_t btn)
             ui.mixer_from = active_page;
             active_page = PAGE_MIXER;
         }
-        page_said();
+        if (!ui.sel_fill)
+            page_said();
         ui.redraw = 1;
     }
 }

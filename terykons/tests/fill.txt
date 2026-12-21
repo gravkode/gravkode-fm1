@@ -1,0 +1,107 @@
+# FILL (1.2): SEL held while the song plays, longer than a tap: the steps whose COND is FILL play, those with NOT FILL
+# don't, until it is let go. A tap of SEL is the mixer, as ever; stopped, held or not, too. HOME + SEL (LIVE): no fill.
+# tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/fill.txt terykons/build/host
+wait 600
+listen
+tap SEQ
+wait 30
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+press SEQ
+wait 30
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+release SEQ
+wait 30
+expect seq_length 1
+# step 1: FILL (NOT FILL the last, FILL one before)
+key 0 down 100 0
+wait 30
+turn ALGO 30
+turn ALGO -1
+wait 30
+said COND FILL
+expect lk1_29 39
+key 0 up
+wait 30
+# stopped: SEL held is the mixer's, no fill
+press SEL
+wait 400
+expect fill 0
+release SEL
+wait 30
+expect page 13
+tap HOME
+wait 30
+expect page 8
+# playing: silent; a fill: heard; let go: silent, the page as it was
+tap PLAY
+wait 400
+expect seq_hits 0
+press SEL
+wait 100
+expect fill 0
+wait 150
+expect fill 1
+said FILL ON
+expect led.SEL 2
+wait 300
+shot fill.png
+wait 700
+expect page 8
+expect seq_hits 8
+release SEL
+wait 30
+expect fill 0
+said FILL OFF
+expect page 8
+wait 400
+expect seq_hits 8
+# a tap while playing: the mixer, no fill
+unsaid FILL
+tap SEL
+wait 30
+expect page 13
+expect fill 0
+tap SEQ
+wait 30
+expect page 8
+expect step_mode 1
+# NOT FILL: the other way round
+key 0 down 100 0
+wait 30
+turn ALGO 1
+wait 30
+said COND NOT FILL
+expect lk1_29 40
+key 0 up
+wait 30
+# stopped while held: the fill's end; SEL let go: no mixer
+press SEL
+wait 300
+expect fill 1
+tap PLAY
+wait 100
+expect fill 0
+release SEL
+wait 30
+expect page 8
+# HOME held, SEL: LIVE, no fill, however long
+tap PLAY
+wait 100
+press HOME
+wait 30
+press SEL
+wait 400
+expect fill 0
+release SEL
+release HOME
+wait 30
+expect page 33
+tap PLAY
+wait 100

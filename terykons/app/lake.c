@@ -336,9 +336,63 @@ static void draw_arp_ladder(int32_t dy, uint32_t now)
     }
 }
 
+/* RANDOM (1.2): the selected track's steps of its LENGTH, side by side: a synth track's notes by their pitch, where
+ * they were (RANDOM's start) dim behind them, over their velocities as bars; a drum track's velocities alone, the hits
+ * it had not dimmer. The one playing lit; a mark at the foot of a step with locks */
+static void draw_random(int32_t dy, uint32_t now)
+{
+    const uint32_t t = track_sel, drum = SYNTH_IS_DRUM(t);
+    const int32_t len = (int32_t)TRK.length;
+    const seq_step_t *was = random_on() ? undo_pat.track[t].step : TRK.step;
+    const int32_t top = ARP_Y + 4 + dy, foot = ARP_Y + 96 + dy, bars = drum ? 88 : 24, w = 224 / len > 14 ? 14 : 224 / len,
+                  x0 = 8 + (224 - w * len) / 2;
+    const int32_t at = seq.playing ? seq.step[t] : -1, hit = flash256(now - ui.hit_at[t], 200u);
+    const uint16_t hue = seq.mute >> t & 1u ? C_GRAY : TRACK_HUE[t];
+    int32_t lo = 127, hi = 0, any = 0;
+    for (int32_t i = 0; i < len; i++)
+        for (uint32_t b = 0; b < 2u; b++) {
+            const seq_step_t *s = b ? &was[i] : &TRK.step[i];
+            any |= s->on;
+            for (uint32_t k = 0; s->on && k < s->n; k++) {
+                lo = s->note[k] < lo ? s->note[k] : lo;
+                hi = s->note[k] > hi ? s->note[k] : hi;
+            }
+        }
+    if (!any && !drum) {
+        cv_text(120 - text_w(&FONT_XS, "NO STEPS TO VARY YET") / 2, ARP_Y + 40 + dy, &FONT_XS, "NO STEPS TO VARY YET", C_GRAY);
+        return;
+    }
+    const int32_t range = hi - lo < 12 ? 12 : hi - lo, tall = foot - bars - 8 - top;
+    for (int32_t i = 0; i < len; i++) {
+        const seq_step_t *s = &TRK.step[i], *o = &was[i];
+        const int32_t x = x0 + i * w, bw = w > 3 ? w - 1 : w > 1 ? 2 : 1;
+        const uint16_t c = at == i ? mix565(hue, C_WHITE, 90 + hit * 160 / 256) : hue;
+        cv_rect(x, foot + 1, bw, i % 4 ? 1 : 2, at == i ? C_WHITE : C_LINE);
+        if (!drum)
+            for (uint32_t b = 0; b < 2u; b++) {   /* (where they were, then where they are) */
+                const seq_step_t *n = b ? s : o;
+                const int32_t to = i + n->len > len ? len : i + n->len, nw = (to - i - 1) * w + bw;
+                for (uint32_t k = 0; n->on && k < n->n; k++)
+                    cv_rect(x, top + tall - ((int32_t)n->note[k] - lo) * tall / range, nw, 3, b ? c : RGB(52, 52, 62));
+            }
+        if (s->on) {
+            const int32_t h = 1 + (int32_t)s->vel * (bars - 1) / 127, h0 = o->on ? 1 + (int32_t)o->vel * (bars - 1) / 127 : 0;
+            if (h0 > h)                      /* (as loud as it was) */
+                cv_rect(x, foot - h0, bw, h0 - h, RGB(40, 40, 48));
+            cv_rect(x, foot - h, bw, h, o->on ? mix565(C_BLACK, c, 170) : mix565(C_BLACK, c, 110));
+        }
+        if (seq_lock_mask(&seq.pat, t, (uint32_t)i, 0))
+            cv_rect(x, foot + 4, bw, 2, C_HI);
+    }
+}
+
 static void draw_arp_page(void)
 {
     draw_track_line(24);                     /* (0.50: the page's name until 0.49) */
+    if (active_page == PAGE_RANDOM) {
+        draw_random(0, plat_ms());
+        return;
+    }
     if (!SYNTH_IS_DRUM(track_sel) && arp_hold(track_sel))
         cv_text(232 - text_w(&FONT_XS, "HOLD"), 24, &FONT_XS, "HOLD", arp_of(track_sel)->latched ? C_HI : C_DIM);
     draw_arp_ladder(0, plat_ms());

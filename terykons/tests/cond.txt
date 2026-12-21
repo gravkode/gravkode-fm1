@@ -1,6 +1,6 @@
 # STEPS (0.62): a step's condition, its slide, a track's speed, the locks on every step. A step held (the grid's, or
 # step mode's past it): ALGO its COND (left of ALWAYS its chances, 95 % .. 5 %; right the rounds 1:2 .. 8:8, 1ST,
-# NOT 1ST), EDIT + K4 its SLIDE (OFF, 1..64 steps: its locks reached gliding). SEQ held: K3 the track's SPEED (1/16, 1/8,
+# NOT 1ST, 1.2 FILL, NOT FILL), EDIT + K4 its SLIDE (OFF, 1..64 steps: its locks reached gliding). SEQ held: K3 the track's SPEED (1/16, 1/8,
 # 1/4, 1/2), a knob that locks a lock on every step (ALL), EDIT those cleared. A step without a note brings its locks
 # over the note's. tools/build.py terykons --host, then
 #   terykons/build/host/terykons_host terykons/tests/cond.txt terykons/build/host
@@ -84,7 +84,15 @@ wait 30
 turn ALGO 1
 wait 30
 said COND NOT 1ST
+# (1.2) after it FILL, NOT FILL (fill.txt), the last
+turn ALGO 1
+wait 30
+said COND FILL
 turn ALGO 5
+wait 30
+said COND NOT FILL
+expect lk1_29 40
+turn ALGO -2
 wait 30
 expect lk1_29 38
 key 0 up

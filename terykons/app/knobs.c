@@ -283,6 +283,8 @@ static void fourth_turn(int32_t e)
         sidechain_turn(3, e);
     } else if (active_page == PAGE_SOUND) {
         sound_param_turn(active_page, 3, e);
+    } else if (active_page == PAGE_RANDOM) {
+        random_turn(3, e);
     } else if (glo_tab_turn(e)) {
     } else if (fourth_target(active_page, &page, &slot)) {
         if (page == PAGE_OUTPUT || page == PAGE_CLICK) sound_param_turn(page, slot, e);
@@ -320,9 +322,12 @@ static void encoder_turn(uint32_t k, int32_t e)
         ui.lock_touched |= ui.lock_held;
     if (k == EN_K4 && ui.home_down)
         fourth_turn(e);
-    else if (held && (k == EN_ALGO || (k == EN_K4 && ui.edit_down))) {
-        if (k == EN_K4) ui.edit_used = 1;
-        step_lock_turn(k == EN_ALGO ? SEQ_LK_COND : SEQ_LK_SLIDE, e);
+    else if (held && (k == EN_ALGO || (param && ui.edit_down))) {   /* (1.2: with EDIT, all four the step's own) */
+        if (param) ui.edit_used = 1;
+        if (k == EN_K1 || k == EN_K2)
+            step_time_turn(k == EN_K2, e);
+        else
+            step_lock_turn(k == EN_K4 ? SEQ_LK_SLIDE : SEQ_LK_COND, e);
     } else if (k == EN_K4 && ui.edit_down && grav_controls_fm(*track_engine(track_sel)))
         fourth_turn(e);
     else if (k == EN_K4 && ui.edit_down) {   /* (0.70) EDIT + K4, no step held, no 6-OP views: SLIDE's gesture
@@ -380,6 +385,8 @@ static void encoder_turn(uint32_t k, int32_t e)
     }
     else if (k == EN_K1 && active_page == PAGE_FX_TAPE)
         quality_turn(e);
+    else if (knob && active_page == PAGE_RANDOM)
+        random_turn(index, e);
     else if (knob && IS_ARP_PAGE(active_page))
         arp_turn(active_page, index, e);
     else if (k == EN_K3 && active_page == PAGE_MOD)
@@ -447,6 +454,7 @@ static void input(void)
         if ((btn & 1u << k) && !(ui.btn & 1u << k))
             button_press(k);
     buttons_let_go(btn);
+    fill_follow();
     for (uint32_t k = 0; k < NE; k++) {
         const int32_t e = plat_enc((int)k);
         if (e) {

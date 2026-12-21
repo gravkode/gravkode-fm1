@@ -734,7 +734,8 @@ static void patterns(void)
                                               * recording live: SEQ erases) */
         const uint8_t h = ui.home_down || ui.preset_down ? 0u :
                           ui.seq_down && !ui.seq_used && !(ui.rec && seq.playing) && now - ui.seq_at >= HINT_MS ?
-                          HINT_SEQ : ui.edit_down && !ui.edit_used && now - ui.edit_at >= HINT_MS ? HINT_EDIT : 0u;
+                          HINT_SEQ : ui.edit_down && !ui.edit_used && now - ui.edit_at >= HINT_MS ?
+                          (step_own_down() ? HINT_STEP : HINT_EDIT) : 0u;
         if (h != ui.hint) {
             ui.hint = h;
             ui.redraw = 1;

@@ -184,7 +184,9 @@ static void arp_frame(uint32_t now)
     uint32_t sig = a->played * 977u + a->n * 31u + a->pos + arp_mode(track_sel) * 7919u;
     for (uint32_t i = 0; i < a->n && i < SEQ_ARP_NOTES; i++)
         sig = sig * 131u + a->note[i];
-    const uint8_t band = (uint8_t)(a->n | a->latched << 4);
+    if (active_page == PAGE_RANDOM)          /* (1.2: its steps, as they play and change) */
+        sig = (uint32_t)(seq.playing ? seq.step[track_sel] : -1) * 131u + seq.hits[track_sel] * 977u + seq.edits;
+    const uint8_t band = active_page == PAGE_RANDOM ? (uint8_t)random_on() : (uint8_t)(a->n | a->latched << 4);
     if (band != ui.arp_band) {
         ui.arp_band = band;
         ui.redraw = 1;

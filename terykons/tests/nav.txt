@@ -62,17 +62,28 @@ expect page 4
 tap GLO
 wait 30
 expect page 7
-# ARP: its two, the jump
+# ARP: its three, the jump
 tap ARP
 wait 30
 expect page 14
-expect tabs 2
+expect tabs 3
 press ARP
 turn SELECT 1
 release ARP
 wait 30
 expect page 15
-said PAGE ARP 2, 2 OF 2
+said PAGE ARP 2, 2 OF 3
+# (1.2) again: RANDOM; again ARP; and back to ARP 2
+tap ARP
+wait 30
+expect page 35
+said PAGE RANDOM, 3 OF 3
+press ARP
+turn SELECT 2
+release ARP
+# (whole blinks of SEQ's light, half a second each, for what follows)
+wait 226
+expect page 15
 # the open page's button lit (the effect on, away from FX: FX half lit, as ARP's arp on)
 expect led.ARP 2
 # SEL: MIXER, PAN, FILTER; HOME: TEMPO

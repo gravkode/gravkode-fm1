@@ -69,14 +69,13 @@ _Static_assert(SEQ_PATTERN_V018 == 4140u, "the pattern before its locks, as 0.18
 
 _Static_assert(SEQ_LK_PARAMS <= 32, "a step's locks a bit each in seq_lock_mask's 32");
 
-static int lock_param_ok(uint32_t key)   /* a step's knob, or (0.62) a pattern's on step 0, neither a condition nor
-                                          * a slide */
+static int lock_param_ok(uint32_t key)   /* a step's knob, or (0.62) a pattern's on step 0, no step's own */
 {
     const uint32_t q = SEQ_LOCK_PARAM(key);
     if (q < SEQ_LK_PARAMS)
         return 1;
-    return q >= SEQ_LK_ALL && q - SEQ_LK_ALL < SEQ_LK_PARAMS && q - SEQ_LK_ALL != SEQ_LK_COND &&
-           q - SEQ_LK_ALL != SEQ_LK_SLIDE && (key >> 4 & 63u) == 0u;
+    return q >= SEQ_LK_ALL && q - SEQ_LK_ALL < SEQ_LK_PARAMS && !SEQ_LK_OWN(q - SEQ_LK_ALL) &&
+           (key >> 4 & 63u) == 0u;
 }
 
 int seq_locks_valid(const seq_pattern_t *p)
@@ -98,7 +97,7 @@ static int lock_where(uint32_t *step, uint32_t *param)
     if (*param >= SEQ_LK_PARAMS)
         return 0;
     if (*step == SEQ_STEP_ALL) {
-        if (*param == SEQ_LK_COND || *param == SEQ_LK_SLIDE)
+        if (SEQ_LK_OWN(*param))
             return 0;
         *step = 0;
         *param += SEQ_LK_ALL;
@@ -126,7 +125,22 @@ int seq_lock_get(const seq_pattern_t *p, uint32_t track, uint32_t step, uint32_t
         return -1;
     const uint16_t key = SEQ_LOCK_KEY(track, step, param);
     const uint32_t i = lock_at(p, key);
-    return i < p->nlocks && p->lock[i].key == key ? (int)p->lock[i].value : -1;
+    if (i >= p->nlocks || p->lock[i].key != key || (SEQ_LK_OWN(param) && !p->lock[i].value))
+        return -1;                       /* (1.2: a COND or SLIDE there for its second byte alone) */
+    return (int)p->lock[i].value;
+}
+
+static void lock_insert(seq_pattern_t *p, uint32_t i, uint16_t key)   /* (there is room) at i, its value and rsv 0 */
+{
+    memmove(&p->lock[i + 1u], &p->lock[i], (p->nlocks - i) * sizeof p->lock[0]);
+    p->nlocks++;
+    p->lock[i] = (seq_lock_t){.key = key};
+}
+
+static void lock_remove(seq_pattern_t *p, uint32_t i)
+{
+    memmove(&p->lock[i], &p->lock[i + 1u], (p->nlocks - i - 1u) * sizeof p->lock[0]);
+    p->nlocks--;
 }
 
 int seq_lock_set(seq_pattern_t *p, uint32_t track, uint32_t step, uint32_t param, int32_t value)
@@ -136,20 +150,17 @@ int seq_lock_set(seq_pattern_t *p, uint32_t track, uint32_t step, uint32_t param
     const uint16_t key = SEQ_LOCK_KEY(track, step, param);
     const uint32_t i = lock_at(p, key);
     const int here = i < p->nlocks && p->lock[i].key == key;
-    if (value < 0) {                     /* removed */
-        if (here) {
-            memmove(&p->lock[i], &p->lock[i + 1u], (p->nlocks - i - 1u) * sizeof p->lock[0]);
-            p->nlocks--;
-        }
+    if (value < 0 || (!value && SEQ_LK_OWN(param))) {   /* removed */
+        if (here && SEQ_LK_OWN(param) && p->lock[i].rsv)
+            p->lock[i].value = 0;        /* (1.2: its second byte, the step's MICRO or RATCHET, stays) */
+        else if (here)
+            lock_remove(p, i);
         return 0;
     }
     if (!here) {
         if (p->nlocks >= SEQ_LOCKS)
             return -1;
-        memmove(&p->lock[i + 1u], &p->lock[i], (p->nlocks - i) * sizeof p->lock[0]);
-        p->nlocks++;
-        p->lock[i].key = key;
-        p->lock[i].rsv = 0;
+        lock_insert(p, i, key);
     }
     p->lock[i].value = (uint8_t)(value > 100 ? 100 : value);
     return 0;
@@ -179,6 +190,53 @@ int seq_lock_sound(const seq_pattern_t *p, uint32_t track, uint32_t step, uint32
     if (engine)
         *engine = p->lock[i].rsv;
     return p->lock[i].value;
+}
+
+/* (1.2) one half of a step's timing: the second byte of its lock param (COND's: MICRO, SLIDE's: RATCHET) */
+static uint32_t half_get(const seq_pattern_t *p, uint32_t track, uint32_t step, uint32_t param)
+{
+    const uint16_t key = SEQ_LOCK_KEY(track, step, param);
+    const uint32_t i = step < SEQ_STEPS ? lock_at(p, key) : p->nlocks;
+    return i < p->nlocks && p->lock[i].key == key ? p->lock[i].rsv : 0u;
+}
+
+static void half_set(seq_pattern_t *p, uint32_t track, uint32_t step, uint32_t param, uint32_t v)   /* (there is room) */
+{
+    const uint16_t key = SEQ_LOCK_KEY(track, step, param);
+    uint32_t i = lock_at(p, key);
+    if (i >= p->nlocks || p->lock[i].key != key) {
+        if (!v)
+            return;
+        lock_insert(p, i, key);
+    }
+    p->lock[i].rsv = (uint8_t)v;
+    if (!v && !p->lock[i].value)
+        lock_remove(p, i);
+}
+
+int seq_lock_set_time(seq_pattern_t *p, uint32_t track, uint32_t step, int32_t micro, uint32_t ratchet)
+{
+    if (track >= SEQ_TRACKS || step >= SEQ_STEPS || micro < -SEQ_MICRO_MAX || micro > SEQ_MICRO_MAX ||
+        ratchet > SEQ_RATCHET_MAX)
+        return -1;
+    const uint32_t m = micro ? (uint32_t)(micro + SEQ_MICRO_MAX + 1) : 0u, r = ratchet < 2u ? 0u : ratchet;
+    const uint32_t mask = seq_lock_mask(p, track, step, 0);
+    const uint32_t more = (m && !(mask >> SEQ_LK_COND & 1u)) + (r && !(mask >> SEQ_LK_SLIDE & 1u));
+    if (p->nlocks + more > SEQ_LOCKS)
+        return -1;
+    half_set(p, track, step, SEQ_LK_COND, m);
+    half_set(p, track, step, SEQ_LK_SLIDE, r);
+    return 0;
+}
+
+int32_t seq_lock_time(const seq_pattern_t *p, uint32_t track, uint32_t step, uint32_t *ratchet)
+{
+    if (ratchet) {
+        const uint32_t n = half_get(p, track, step, SEQ_LK_SLIDE);
+        *ratchet = n < 2u ? 1u : n > SEQ_RATCHET_MAX ? SEQ_RATCHET_MAX : n;
+    }
+    const uint32_t m = half_get(p, track, step, SEQ_LK_COND);
+    return m && m <= 2u * SEQ_MICRO_MAX + 1u ? (int32_t)m - SEQ_MICRO_MAX - 1 : 0;
 }
 
 void seq_lock_clear(seq_pattern_t *p, uint32_t track, int32_t step)
@@ -346,6 +404,8 @@ int seq_cond_pass(seq_t *s, uint32_t track, uint32_t cond)
         s->rnd = x;
         return x % 100u < cond * 5u;
     }
+    if (cond >= SEQ_COND_FILL)           /* (1.2) */
+        return (s->fill != 0u) == (cond == SEQ_COND_FILL);
     if (cond >= SEQ_COND_FIRST)
         return (s->rounds[track] == 0u) == (cond == SEQ_COND_FIRST);
     const uint32_t r = cond - SEQ_COND_RATIO;
@@ -357,6 +417,10 @@ void seq_cond_text(uint32_t cond, char *t)
     uint32_t n = 0;
     if (cond == 0u || cond > SEQ_COND_MAX) {
         memcpy(t, "ALWAYS", 7);
+        return;
+    }
+    if (cond >= SEQ_COND_FILL) {
+        memcpy(t, cond == SEQ_COND_FILL ? "FILL" : "NOT FILL", cond == SEQ_COND_FILL ? 5u : 9u);
         return;
     }
     if (cond >= SEQ_COND_FIRST) {
@@ -433,7 +497,8 @@ void seq_init(seq_t *s)
     s->next = SEQ_NO_PATTERN;
     for (uint32_t k = 0; k < SEQ_TRACKS; k++) {
         s->step[k] = -1;
-        s->pend_q8[k] = SEQ_FAR;
+        s->pend[k][0].at_q8 = s->pend[k][1].at_q8 = SEQ_FAR;
+        s->early[k] = 0;
     }
     s->due_q8 = SEQ_FAR;
     s->ext_step_q8 = (int32_t)(SEQ_STEP_Q8_BPM / 120u);
@@ -514,8 +579,17 @@ static void put(seq_event_t *ev, uint32_t *ne, uint32_t max, int32_t at_q8, uint
     (*ne)++;
 }
 
+static void arp_remove(seq_arp_t *a, uint32_t i);
+
 static void all_off(seq_t *s, seq_event_t *ev, uint32_t *ne, uint32_t max)
 {
+    for (uint32_t k = 0; k < SEQ_S_TRACKS; k++)   /* (1.2) the steps' notes the arps hold: let go too (an arp played on
+                                              * after STOP to the end of a long step's length); the keys' stay */
+        for (uint32_t i = 0; i < s->arp[k].n;)
+            if (s->arp[k].rel_q8[i] != SEQ_FAR)
+                arp_remove(&s->arp[k], i);
+            else
+                i++;
     for (uint32_t i = 0; i < s->nsounding; i++)
         put(ev, ne, max, 0, SEQ_EV_OFF, s->sounding[i].note, 0, s->sounding[i].track);
     s->nsounding = 0;
@@ -526,7 +600,8 @@ static void steps_reset(seq_t *s)
     for (uint32_t k = 0; k < SEQ_TRACKS; k++) {
         s->step[k] = -1;
         s->skip[k] = 0;
-        s->pend_q8[k] = SEQ_FAR;
+        s->pend[k][0].at_q8 = s->pend[k][1].at_q8 = SEQ_FAR;
+        s->early[k] = 0;
         s->sub[k] = 0;
         s->rounds[k] = 0;
     }
@@ -601,12 +676,19 @@ void seq_replace(seq_t *s, const seq_pattern_t *src)
     own_tempo(s);
 }
 
-/* a track's step: its notes start at at_q8 (one already sounding on the track is ended first), and end gate later */
-static void play_step(seq_t *s, uint32_t track, uint32_t step, int32_t at_q8, int32_t gate, seq_event_t *ev,
+/* a track's step: its notes start at at_q8 (one already sounding on the track is ended first), and end gate later;
+ * (1.2) rep: a ratchet's repeat, its notes again, its locks as they are. A step with a note ends the repeats of the one
+ * before it */
+static void play_step(seq_t *s, uint32_t track, uint32_t step, int32_t at_q8, int32_t gate, int rep, seq_event_t *ev,
                       uint32_t *ne, uint32_t max)
 {
     const seq_step_t *t = &s->pat.track[track].step[step];
-    put(ev, ne, max, at_q8, SEQ_EV_LOCK, (uint8_t)step, t->on, (uint8_t)track);   /* (0.35) its locks, or none:
+    if (!rep && t->on)
+        for (uint32_t i = 0; i < 2u; i++)
+            if (s->pend[track][i].rep)
+                s->pend[track][i].at_q8 = SEQ_FAR;
+    if (!rep)
+        put(ev, ne, max, at_q8, SEQ_EV_LOCK, (uint8_t)step, t->on, (uint8_t)track);   /* (0.35) its locks, or none:
                                                                               * the track's own knobs again; 0.62 a
                                                                               * step without a note: its own alone */
     if (!t->on)
@@ -641,15 +723,117 @@ static void play_step(seq_t *s, uint32_t track, uint32_t step, int32_t at_q8, in
     }
 }
 
-/* the steps swung later that come before limit_q8 */
+/* the steps waiting (swung or moved later, the next one early, a ratchet's repeats) that come before limit_q8 */
 static void flush_pending(seq_t *s, int32_t limit_q8, seq_event_t *ev, uint32_t *ne, uint32_t max)
 {
     for (uint32_t track = 0; track < SEQ_TRACKS; track++)
-        if (s->pend_q8[track] < limit_q8) {
-            if (!(s->mute & (1u << track)))
-                play_step(s, track, s->pend_step[track], s->pend_q8[track], s->pend_gate[track], ev, ne, max);
-            s->pend_q8[track] = SEQ_FAR;
+        for (;;) {
+            seq_pend_t *d = &s->pend[track][s->pend[track][1].at_q8 < s->pend[track][0].at_q8];   /* (the sooner) */
+            if (d->at_q8 >= limit_q8)
+                break;
+            const seq_pend_t now = *d;
+            d->rep = 1;
+            d->at_q8 = SEQ_FAR;
+            if (s->mute & (1u << track))
+                continue;
+            if (now.rep) {               /* (a repeat where the next step begins: that step's, not its) */
+                const seq_pend_t *o = &s->pend[track][d == &s->pend[track][0]];
+                const int32_t near = now.at_q8 + (int32_t)(SEQ_GRID << 8);
+                if (!o->rep && o->at_q8 < near)
+                    continue;
+                if (s->due_q8 != SEQ_FAR && s->due_q8 >= now.at_q8 && s->due_q8 < near) {
+                    *d = now;            /* (on the 16th: after its steps, unless this track's ends it) */
+                    d->at_q8 = s->due_q8 + 1;
+                    continue;
+                }
+            }
+            if (!now.rep && s->early[track] == now.step + 1u && s->skip[track] == now.step + 1u)
+                continue;                /* (1.2: early, and recorded live meanwhile: heard already) */
+            play_step(s, track, now.step, now.at_q8, now.gate_q8, now.rep, ev, ne, max);
+            if (now.left && s->pat.track[track].step[now.step].on) {
+                d->left = (uint8_t)(now.left - 1u);
+                d->at_q8 = now.at_q8 + now.gap_q8;
+            }
         }
+}
+
+/* a track's step whose 16th (the pattern's own, pair) is at at_q8: as late as its swing puts it, moved by its MICRO,
+ * but no sooner than from_q8, its ratchet's repeats over its length. Played now if that is when (from_q8), else when
+ * its time comes */
+static void step_put(seq_t *s, uint32_t track, uint32_t step, uint32_t pair, int32_t at_q8, int32_t from_q8, int32_t st,
+                     seq_event_t *ev, uint32_t *ne, uint32_t max)
+{
+    const seq_step_t *t = &s->pat.track[track].step[step];
+    const uint32_t span = t->len * seq_track_div(&s->pat, track);   /* (its length in the song's 16ths) */
+    const int32_t late = swing_q8(s, track, pair);
+    uint32_t n;
+    int32_t at = at_q8 + late + seq_lock_time(&s->pat, track, step, &n) * (st / 100);
+    if (at < from_q8)
+        at = from_q8;
+    if (seq_arp_on(s, track))            /* (an arp has its own repeats) */
+        n = 1;
+    /* (0.63: no further than 32 bits hold. A long step of a slow track at a slow tempo, 48 steps at 1/2 and
+     * 30 BPM, went past them: a length below nothing, the note's end put before its start, and the note never
+     * ended, here or over MIDI) */
+    const int64_t whole = (int64_t)span * st + swing_q8(s, track, pair + span) - late - (n > 1u ? 0 : st / 8);
+    int32_t gate = whole > 0x70000000 ? 0x70000000 : (int32_t)whole, gap = 0;
+    if (n > 1u) {
+        gap = gate / (int32_t)n;
+        gate = gap - gap / 8;
+    }
+    seq_pend_t *d = &s->pend[track][0];
+    if (at > from_q8) {                  /* later: when its time comes */
+        if (d->at_q8 != SEQ_FAR && (d[1].at_q8 == SEQ_FAR || d[1].rep > d->rep))
+            d++;                         /* (both taken: a ratchet's repeats go) */
+        *d = (seq_pend_t){at, gate, gap, (uint8_t)step, (uint8_t)(n - 1u), 0};
+        return;
+    }
+    play_step(s, track, step, at, gate, 0, ev, ne, max);
+    if (n > 1u && t->on) {               /* (its own repeats: those before it ended by it) */
+        if (d->at_q8 != SEQ_FAR)
+            d++;
+        *d = (seq_pend_t){at + gap, gate, gap, (uint8_t)step, (uint8_t)(n - 2u), 1};
+    }
+}
+
+/* a step's condition met (0.62), in the round of its track it comes in */
+static int step_met(seq_t *s, uint32_t track, uint32_t step, uint32_t round)
+{
+    const int cond = seq_lock_get(&s->pat, track, step, SEQ_LK_COND);
+    if (cond <= 0)
+        return 1;
+    const uint32_t was = s->rounds[track];
+    s->rounds[track] = round;
+    const int met = seq_cond_pass(s, track, (uint32_t)cond);
+    s->rounds[track] = was;
+    return met;
+}
+
+/* (1.2) the tracks' next steps that MICRO puts before their 16th, which is a step (st) after at_q8: seen to now, their
+ * condition too. Not over the pattern's end while another waits: its own first step is not known yet, and plays on
+ * its beat at the soonest */
+static void look_ahead(seq_t *s, int32_t at_q8, int32_t st, seq_event_t *ev, uint32_t *ne, uint32_t max)
+{
+    const int over = s->pat_steps >= seq_length(&s->pat);
+    if (over && s->next != SEQ_NO_PATTERN)
+        return;
+    const uint32_t pair = over ? 0u : s->pat_steps;
+    for (uint32_t track = 0; track < SEQ_TRACKS; track++) {
+        const seq_track_t *tr = &s->pat.track[track];
+        if (s->sub[track])               /* (a slower track, between its steps) */
+            continue;
+        uint32_t step = (uint32_t)(s->step[track] + 1), round = s->rounds[track];
+        if (step >= tr->length) {
+            step = 0;
+            round++;
+        }
+        const int32_t micro = tr->step[step].on ? seq_lock_time(&s->pat, track, step, 0) : 0;
+        if (micro >= 0 || swing_q8(s, track, pair) + micro * (st / 100) >= 0)
+            continue;
+        s->early[track] = (uint8_t)(step + 1u);
+        if (step_met(s, track, step, round))
+            step_put(s, track, step, pair, at_q8 + st, at_q8, st, ev, ne, max);
+    }
 }
 
 /* the next step of every track, at at_q8 (each round its own length): its notes start then, or (the second of a pair)
@@ -717,34 +901,33 @@ static void fire(seq_t *s, int32_t at_q8, seq_event_t *ev, uint32_t *ne, uint32_
         if (s->skip[track]) {            /* a note recorded live just ahead of this step: heard already, once */
             const int here = s->skip[track] == (uint8_t)(step + 1);
             s->skip[track] = 0;
-            if (here)
+            if (here) {
+                s->early[track] = 0;
                 continue;
+            }
+        }
+        if (s->early[track]) {           /* (1.2) seen to already, early; not played yet (the clock in's came
+                                          * sooner than it promised): now */
+            const int here = s->early[track] == (uint8_t)(step + 1);
+            s->early[track] = 0;
+            if (here) {
+                for (uint32_t i = 0; i < 2u; i++)
+                    if (s->pend[track][i].at_q8 != SEQ_FAR && s->pend[track][i].at_q8 > at_q8 && !s->pend[track][i].rep &&
+                        s->pend[track][i].step == (uint32_t)step)
+                        s->pend[track][i].at_q8 = at_q8;
+                continue;
+            }
         }
         if ((!t->on && !seq_lock_mask(&s->pat, track, (uint32_t)step, 0)) || (s->mute & (1u << track)))
             continue;                    /* (muted: no note; 0.35: a step off with locks: its locks alone) */
-        {                                /* (0.62) its condition not met: neither its note nor its locks */
-            const int cond = seq_lock_get(&s->pat, track, (uint32_t)step, SEQ_LK_COND);
-            if (cond > 0 && !seq_cond_pass(s, track, (uint32_t)cond))
-                continue;
-        }
+        if (!step_met(s, track, (uint32_t)step, s->rounds[track]))
+            continue;                    /* (0.62) its condition not met: neither its note nor its locks */
         /* (0.63) the pair by the pattern's own 16ths, not the song's since PLAY: the same while every pattern
          * played is an even number of them long; after one of an odd length the swing was the other way round, the
          * first of each pair late, in every pattern after it (and in its own every second time round) */
-        const uint32_t pair = s->pat_steps - 1u;
-        const int32_t late = swing_q8(s, track, pair);
-        const uint32_t span = t->len * div;   /* (its length in the song's 16ths) */
-        /* (0.63: no further than 32 bits hold. A long step of a slow track at a slow tempo, 48 steps at 1/2 and
-         * 30 BPM, went past them: a length below nothing, the note's end put before its start, and the note never
-         * ended, here or over MIDI) */
-        const int64_t whole = (int64_t)span * st + swing_q8(s, track, pair + span) - late - st / 8;
-        const int32_t gate = whole > 0x70000000 ? 0x70000000 : (int32_t)whole;
-        if (late > 0) {                  /* swung: when its time comes (before the next step) */
-            s->pend_q8[track] = at_q8 + late;
-            s->pend_gate[track] = gate;
-            s->pend_step[track] = (uint8_t)step;
-        } else
-            play_step(s, track, (uint32_t)step, at_q8, gate, ev, ne, max);
+        step_put(s, track, (uint32_t)step, s->pat_steps - 1u, at_q8, at_q8, st, ev, ne, max);
     }
+    look_ahead(s, at_q8, st, ev, ne, max);
 }
 
 static void start(seq_t *s, int ext, int cont, seq_event_t *ev, uint32_t *ne, uint32_t max)
@@ -1163,10 +1346,11 @@ uint32_t seq_block(seq_t *s, uint32_t n, seq_event_t *ev, uint32_t max)
             }
             s->due_q8 = at + straight_q8(s);
         }
-        flush_pending(s, span, ev, &ne, max);   /* the swung steps due in this block; the others nearer */
+        flush_pending(s, span, ev, &ne, max);   /* the waiting steps due in this block; the others nearer */
         for (uint32_t track = 0; track < SEQ_TRACKS; track++)
-            if (s->pend_q8[track] != SEQ_FAR)
-                s->pend_q8[track] -= span;
+            for (uint32_t i = 0; i < 2u; i++)
+                if (s->pend[track][i].at_q8 != SEQ_FAR)
+                    s->pend[track][i].at_q8 -= span;
         song_ticks(s, span, tk_at, tk_no, &ntk);
         if (s->tick_left)
             s->tick_q8 -= span;

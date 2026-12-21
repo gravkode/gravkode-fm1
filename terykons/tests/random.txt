@@ -1,0 +1,142 @@
+# RANDOM (1.2): ARP's third page (a drum track's ARP at once): the selected track's steps varied by chance from as they
+# were: K1 NOTES (a drum's HITS), K2 VELOCITY, K3 SOUND (locks), K4 ROLL, another throw. At 0 the track as it was;
+# HOME + SEQ undoes the whole. tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/random.txt terykons/build/host
+wait 600
+listen
+tap ARP
+wait 30
+tap ARP
+wait 30
+tap ARP
+wait 30
+expect page 35
+said PAGE RANDOM, 3 OF 3
+shot random-empty.png
+# nothing to vary: nothing changed
+turn K1 20
+wait 30
+said S1 NO STEPS YET
+expect random0 0
+expect pattern_dirty 0
+expect undo -1
+expect step0 0
+expect locks 0
+# the demo CLUB in pattern 1: S2's part
+tap GLO
+wait 30
+press GLO
+turn SELECT 5
+release GLO
+wait 30
+expect page 23
+turn K1 1
+wait 1800
+expect demos_loading 0
+expect locks 48
+# S2, RANDOM: its amounts at 0, and turned back to 0 the track is as it was
+turn SELECT 1
+wait 1500
+tap ARP
+wait 30
+expect page 35
+expect random0 0
+expect random3 1
+expect track_sum 1979625527
+shot random-0.png
+turn K1 60
+wait 30
+said NOTES 60%
+expect track_sum 350094038
+shot random-notes.png
+turn K1 -60
+wait 30
+expect random0 0
+expect track_sum 1979625527
+turn K2 100
+wait 30
+said VELOCITY 100%
+expect track_sum 782396523
+turn K2 -100
+wait 30
+expect track_sum 1979625527
+turn K3 50
+wait 30
+said SOUND 50%
+expect track_sum 303764935
+wait 1500
+shot random-sound.png
+turn K3 -50
+wait 30
+expect track_sum 1979625527
+expect locks 48
+# all three; ROLL: another throw, and back to the one before
+turn K1 50
+turn K2 40
+turn K3 30
+wait 30
+expect track_sum 972254663
+turn K4 1
+wait 30
+said ROLL 2
+expect track_sum 1226482730
+turn K4 -1
+wait 30
+said ROLL 1
+expect track_sum 972254663
+wait 1500
+shot random-all.png
+# HOME + SEQ: undone; the amounts at 0 again; again: redone
+press HOME
+tap SEQ
+release HOME
+wait 100
+said UNDO
+expect track_sum 1979625527
+expect random0 0
+press HOME
+tap SEQ
+release HOME
+wait 100
+said REDO
+expect track_sum 972254663
+expect random0 0
+# from here on: 0 is as it is now
+turn K2 20
+turn K2 -20
+wait 30
+expect track_sum 972254663
+# playing: it goes on
+tap PLAY
+wait 500
+turn K1 30
+wait 500
+expect random0 30
+tap PLAY
+wait 200
+# a drum track: ARP opens RANDOM at once; HITS on its empty steps, none of its own lost
+tap HOME
+wait 30
+turn SELECT 5
+wait 1500
+tap ARP
+wait 30
+expect page 35
+expect track_sum 1080147484
+shot random-drum0.png
+turn K1 50
+wait 30
+said HITS 50%
+expect track_sum 85870876
+wait 1500
+shot random-drum.png
+turn K1 -50
+wait 30
+expect track_sum 1080147484
+# another track, then this one: the amounts at 0
+turn K1 10
+wait 30
+expect random0 10
+turn SELECT -1
+wait 30
+expect random0 0

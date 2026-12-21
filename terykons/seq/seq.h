@@ -70,15 +70,25 @@ enum { SEQ_LK_OSC0, SEQ_LK_OSC1, SEQ_LK_OSC2,   /* OSC's (a drum's DRUM page: TO
        SEQ_LK_SLIDE,                             /* its locks reached gliding, over its value in steps (1..64); as
                                                   * with those */
        SEQ_LK_PARAMS };
+/* a step's own locks, no knob's: none on every step. (1.2) Their second byte (rsv) is the step's timing: COND's its
+ * MICRO + 51 (1..101; 0 none), SLIDE's its RATCHET (2..8; 0 none), the lock's value 0 where it has no condition, no
+ * slide (seq_lock_get: -1, none). A Terykons from 0.62 on, before 1.2, reads such a pattern whole, plays the step on
+ * its place, once, and keeps the bytes: a key it doesn't know would have cost the pattern (seq_locks_valid) */
+#define SEQ_LK_OWN(q) ((q) == SEQ_LK_COND || (q) == SEQ_LK_SLIDE)
+#define SEQ_MICRO_MAX 50                 /* half a 16th either way */
+#define SEQ_RATCHET_MAX 8u
 /* (0.62) a step's condition (SEQ_LK_COND's value): 1..19 it plays 5 % .. 95 % of the times it comes; then A:B, on
  * the A-th of every B rounds of its track (1:2, 2:2, 1:3 .. 3:3, 1:4 .. 4:4, 1:8 .. 8:8); 1ST on the track's first
- * round only, NOT 1ST on all but it. A step that does not play leaves its locks too */
+ * round only, NOT 1ST on all but it; (1.2) FILL while seq_t.fill is set, NOT FILL while it is not (a Terykons before
+ * plays such a step always). A step that does not play leaves its locks too */
 #define SEQ_COND_PROB 19u                /* 1..19: 5 % .. 95 % */
 #define SEQ_COND_RATIO 20u               /* 20..36: the ratios, in order */
 #define SEQ_COND_RATIOS 17u
 #define SEQ_COND_FIRST 37u
 #define SEQ_COND_NOT_FIRST 38u
-#define SEQ_COND_MAX 38u
+#define SEQ_COND_FILL 39u
+#define SEQ_COND_NOT_FILL 40u
+#define SEQ_COND_MAX 40u
 #define SEQ_SLIDE_MAX 64u
 /* (0.62) a lock on every step of a track, the pattern's own value of its knob (a step's lock over it until the
  * track's next step that plays): its key is SEQ_LOCK_KEY(track, 0, SEQ_LK_ALL + param), after every step's. The
@@ -107,7 +117,8 @@ _Static_assert(SEQ_LK_PARAMS <= SEQ_LK_ALL, "a lock's parameter in its key's low
 typedef struct {
     uint16_t key;                        /* SEQ_LOCK_KEY */
     uint8_t value;                       /* 0..100 */
-    uint8_t rsv;                         /* (0.51) SEQ_LK_SOUND's: the sound's engine; else 0 */
+    uint8_t rsv;                         /* (0.51) SEQ_LK_SOUND's: the sound's engine; (1.2) SEQ_LK_COND's,
+                                          * SEQ_LK_SLIDE's: MICRO, RATCHET; else 0 */
 } seq_lock_t;
 
 typedef struct {
@@ -198,6 +209,13 @@ typedef struct {
     struct { uint8_t note, vel; int32_t at_q8, rel_q8; } in[SEQ_ARP_NOTES];
 } seq_arp_t;
 
+/* (1.2) a step waiting for its time */
+typedef struct {
+    int32_t at_q8;                       /* when (SEQ_FAR in seq.c: none), */
+    int32_t gate_q8, gap_q8;             /* its notes' length, from one repeat to the next */
+    uint8_t step, left, rep;             /* which step, its repeats after this one, 1: this one is a repeat */
+} seq_pend_t;
+
 /* the UI's requests (and MIDI in's stop), taken by the audio interrupt at its next block */
 enum { SEQ_WANT_NONE, SEQ_WANT_PLAY, SEQ_WANT_STOP };
 #define SEQ_NO_PATTERN 0xFFu
@@ -234,9 +252,10 @@ typedef struct {
     volatile uint8_t count_in;           /* (0.25) steps of a count-in still to come before the first (set with
                                           * want = SEQ_WANT_PLAY): only the beats sound, the tracks wait */
     uint8_t start_due;                   /* the count-in over: MIDI start with the next step */
-    int32_t pend_q8[SEQ_TRACKS];         /* (0.25) a track's step swung later, still to play: when (SEQ_FAR: none), */
-    int32_t pend_gate[SEQ_TRACKS];       /* its notes' length, */
-    uint8_t pend_step[SEQ_TRACKS];       /* which step */
+    seq_pend_t pend[SEQ_TRACKS][2];      /* (0.25) a track's steps still to play: the one its swing (1.2: or MICRO)
+                                          * puts later, or its ratchet's repeats, and the next one, played early */
+    uint8_t early[SEQ_TRACKS];           /* (1.2) the next step + 1, already seen to before its 16th; 0: not */
+    volatile uint8_t fill;               /* (1.2) a fill on (the app's): the FILL steps play, the NOT FILL ones don't */
     int32_t due_q8;                      /* samples x 256 from this block's start to the next step (SEQ_FAR: none) */
     int32_t clock_q8;                    /* to the next MIDI clock out (24 a quarter note, straight) */
     uint32_t ext_ticks;                  /* MIDI clocks in since the start: every 6th is a step */
@@ -302,6 +321,11 @@ void seq_cond_text(uint32_t cond, char *t);
  * -1 none; *engine its engine) */
 int seq_lock_set_sound(seq_pattern_t *p, uint32_t track, uint32_t step, uint32_t engine, int32_t id);
 int seq_lock_sound(const seq_pattern_t *p, uint32_t track, uint32_t step, uint32_t *engine);
+/* (1.2) a step's timing (its COND's and SLIDE's second bytes): micro -50..50, in hundredths of a 16th sooner (below 0)
+ * or later; ratchet: its notes played that many times over its length (2..8; 0 or 1: once). Set (0 and once: none, no
+ * lock left for it; -1 the pool full, nothing set), and read (micro; *ratchet 1 with none) */
+int seq_lock_set_time(seq_pattern_t *p, uint32_t track, uint32_t step, int32_t micro, uint32_t ratchet);
+int32_t seq_lock_time(const seq_pattern_t *p, uint32_t track, uint32_t step, uint32_t *ratchet);
 /* 0.15's record, read into S1 of a pattern (the others empty); 0 if it is no such record */
 int seq_from_v1(const seq_pattern_v1_t *v1, seq_pattern_t *p);
 /* a pattern's two records, where they lie in it: OBJ_SEQ's (a seq_record_t) and OBJ_DRUMS' (a seq_drum_record_t) */

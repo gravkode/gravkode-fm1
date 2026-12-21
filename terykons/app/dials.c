@@ -364,11 +364,62 @@ static int32_t mix_shown(uint32_t t, uint32_t p, int32_t own)
     return v >= 0 ? v : own;
 }
 
+/* (1.2) a step held and EDIT: the step's own, MICRO, RATCHET, COND, SLIDE */
+static void step_own_knob(uint32_t i, knob_t *k)
+{
+    const uint32_t s = ui.step_held >= 0 ? (uint32_t)ui.step_held : lock_first();
+    uint32_t n;
+    const int32_t micro = seq_lock_time(&seq.pat, track_sel, s, &n);
+    *k = (knob_t){.hint = ""};
+    if (i == 0u) {
+        k->name = "MICRO";
+        k->centred = 1;
+        k->locked = micro != 0;
+        micro_text(micro, k->value);
+        k->frac = (micro + SEQ_MICRO_MAX) * 25600 / (2 * SEQ_MICRO_MAX);
+    } else if (i == 1u) {
+        k->name = "RATCHET";
+        k->locked = n > 1u;
+        ratchet_text(n, k->value);
+        k->frac = (int32_t)ratchet_index(n) * 25600 / ((int32_t)sizeof RATCHETS - 1);
+    } else if (i == 2u) {
+        const int c = seq_lock_get(&seq.pat, track_sel, s, SEQ_LK_COND);
+        k->name = "COND";
+        k->centred = 1;
+        k->locked = c > 0;
+        seq_cond_text(c > 0 ? (uint32_t)c : 0u, k->value);
+        const int32_t at = cond_index(c);
+        k->frac = 12800 + (at < 0 ? at * 12800 / (int32_t)SEQ_COND_PROB :
+                                    at * 12800 / (int32_t)(SEQ_COND_MAX - SEQ_COND_PROB));
+    } else {
+        const int v = seq_lock_get(&seq.pat, track_sel, s, SEQ_LK_SLIDE);
+        k->name = "SLIDE";
+        k->locked = v > 0;
+        if (v > 0)
+            int_text(v, k->value);
+        else
+            text_cat(k->value, "OFF");
+        k->frac = v > 0 ? v * 25600 / (int32_t)SEQ_SLIDE_MAX : 0;
+    }
+}
+
 /* a knob as the page shows it: its own value; a step held that can lock (0.53: step mode; LOCK mode until 0.52), the
  * step's lock of it (marked locked) */
 static void knob_get(uint32_t i, knob_t *k)
 {
     uint32_t page, slot;
+    if (step_own_down()) {
+        step_own_knob(i, k);
+        return;
+    }
+    if (active_page == PAGE_RANDOM) {        /* (1.2) */
+        *k = (knob_t){.name = random_name(i), .hint = ""};
+        int_text(i == 3u ? rnd.roll : (int32_t)random_amount(i), k->value);
+        if (i < 3u)
+            text_cat(k->value, "%");
+        k->frac = i == 3u ? (rnd.roll - 1) * 25600 / 98 : (int32_t)random_amount(i) * 256;
+        return;
+    }
     knob_address(i, &page, &slot);
     if (i == 3u && (page == PAGE_TEMPO || page == PAGE_HOME)) {
         const uint32_t speed = seq.pat.speed >> (2u * track_sel) & 3u;
@@ -424,6 +475,8 @@ static int32_t dial_target(uint32_t i)
 static uint32_t dial_count(void)
 {
     uint32_t page, slot;
+    if (step_own_down() || active_page == PAGE_RANDOM)
+        return 4u;
     if (active_page == PAGE_SOUND) {
         grav_control_info_t info;
         return op_selector() || knob_info(engine_shown(), sound_page_shown() - 1u, 3, &info) ? 4u : 3u;
@@ -437,7 +490,8 @@ static void dials_sync(void)
 {
     const uint32_t count = dial_count();
     const uint32_t id = 1u + ((count - 3u) << 31) + ((uint32_t)active_page << 24) + ((uint32_t)track_sel << 16) +
-                        ((uint32_t)sound_page_shown() << 8) + engine_shown() + ((uint32_t)!!sound_shown() << 7);
+                        ((uint32_t)sound_page_shown() << 8) + engine_shown() + ((uint32_t)!!sound_shown() << 7) +
+                        ((uint32_t)step_own_down() << 23);
     if (ui.dial_id == id) return;
     ui.dial_id = id;
     ui.dial_dirty = ui.dial_hot = ui.dial_next = 0;
@@ -616,7 +670,8 @@ static uint32_t frame_ms(void)
 /* a list over the page (the tracks, the patterns, the preset slots, the presets' browser): what is under it stays */
 static int list_open(void)
 {
-    return ui.tracks_until || ui.patterns_until || ui.home_shown || ui.preset_shown || pb.open || ui.hint;
+    return ui.tracks_until || ui.patterns_until || ui.home_shown || ui.preset_shown || pb.open ||
+           (ui.hint && ui.hint != HINT_STEP);
 }
 
 static int animate_dials(uint32_t now)

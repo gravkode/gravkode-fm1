@@ -248,7 +248,79 @@ static int32_t cond_value(int32_t i)       /* (-1: none, ALWAYS) */
     return i < 0 ? (int32_t)SEQ_COND_RATIO + i : i > 0 ? (int32_t)SEQ_COND_PROB + i : -1;
 }
 
-/* (0.62) a step's own lock turned on the steps held: its COND (ALGO), its SLIDE (EDIT + K4) */
+/* (1.2) a step held and EDIT with it: K1..K4 the step's own, whatever the page: MICRO, RATCHET, COND, SLIDE */
+static int step_own_down(void)
+{
+    return ui.edit_down && !IS_PERF(active_page) && (ui.step_held >= 0 || (ui.step_mode && ui.lock_held));
+}
+
+static const uint8_t RATCHETS[6] = {1, 2, 3, 4, 6, 8};
+
+static uint32_t ratchet_index(uint32_t n)
+{
+    uint32_t i = 0;
+    while (i + 1u < sizeof RATCHETS && RATCHETS[i + 1u] <= n)
+        i++;
+    return i;
+}
+
+static void micro_text(int32_t v, char *b)   /* "+12%", "0", "-50%" */
+{
+    b[0] = 0;
+    if (v > 0)
+        text_cat(b, "+");
+    int_text(v, b + (v > 0));
+    if (v)
+        text_cat(b, "%");
+}
+
+static void ratchet_text(uint32_t n, char *b)   /* "X3", "OFF" */
+{
+    b[0] = 0;
+    text_cat(b, n > 1u ? "X" : "OFF");
+    if (n > 1u)
+        int_text((int32_t)n, b + 1);
+}
+
+/* (1.2) the steps held played sooner or later (MICRO: a 16th's hundredths, EDIT + K1), and their notes repeated over
+ * their length (RATCHET, EDIT + K2) */
+static void step_time_turn(int ratchet, int32_t e)
+{
+    uint8_t st[SEQ_PAGE];
+    char b[12];
+    const uint32_t c = steps_own(st);
+    if (!c)
+        return;
+    uint32_t n;
+    int32_t micro = seq_lock_time(&seq.pat, track_sel, st[0], &n);
+    if (ratchet)
+        n = RATCHETS[clamp((int32_t)ratchet_index(n) + e, 0, (int32_t)sizeof RATCHETS - 1)];
+    else
+        micro = clamp(micro + e, -SEQ_MICRO_MAX, SEQ_MICRO_MAX);
+    int full = 0;
+    uint32_t f = plat_lock();
+    for (uint32_t k = 0; k < c; k++) {       /* (the others' other half as it is) */
+        uint32_t rk;
+        const int32_t mk = seq_lock_time(&seq.pat, track_sel, st[k], &rk);
+        full |= seq_lock_set_time(&seq.pat, track_sel, st[k], ratchet ? mk : micro, ratchet ? n : rk) < 0;
+    }
+    seq.edits++;
+    plat_unlock(f);
+    ui.lock_touched |= ui.lock_held;         /* (let go, not a tap) */
+    ui.step_edited = 1;
+    ui.redraw = 1;
+    if (full) {
+        app_say("LOCKS", "FULL");
+        return;
+    }
+    if (ratchet)
+        ratchet_text(n, b);
+    else
+        micro_text(micro, b);
+    app_say(ratchet ? "RATCHET" : "MICRO", b);
+}
+
+/* (0.62) a step's own lock turned on the steps held: its COND (ALGO, or EDIT + K3), its SLIDE (EDIT + K4) */
 static void step_lock_turn(uint32_t p, int32_t e)
 {
     uint8_t st[SEQ_PAGE];
@@ -310,6 +382,8 @@ static void step_copy(void)
     step_clip.mask = seq_lock_mask(&seq.pat, track_sel, s, step_clip.val);
     uint32_t e = 0;
     step_clip.engine = seq_lock_sound(&seq.pat, track_sel, s, &e) >= 0 ? (uint8_t)e : 0u;
+    step_clip.micro = (int8_t)seq_lock_time(&seq.pat, track_sel, s, &e);
+    step_clip.ratchet = (uint8_t)e;
     step_clip.drum = (uint8_t)SYNTH_IS_DRUM(track_sel);
     step_clip.have = 1;
     ui.lock_touched |= ui.lock_held;         /* (let go, not a tap) */
@@ -365,6 +439,7 @@ static void step_paste(void)
                 else
                     seq_lock_set(&seq.pat, tr, st[k], q, step_clip.val[q]);
             }
+        seq_lock_set_time(&seq.pat, tr, st[k], step_clip.micro, step_clip.ratchet);
     }
     seq.edits++;
     plat_unlock(f);
@@ -476,7 +551,8 @@ static void step_take_off(uint32_t s)        /* a step off, its locks with it (0
 #define STEP_TAP_MS 400u
 #define HINT_MS 400u                         /* SEQ or EDIT held this long, nothing done: its hint (EDIT let go
                                               * then: no page; 0.35..0.52 LOCK mode, 0.53 a word on the locks) */
-enum { HINT_SEQ = 1, HINT_EDIT };
+enum { HINT_SEQ = 1, HINT_EDIT, HINT_STEP };   /* (1.2: EDIT with a step held, said and not drawn: the knobs'
+                                              * tiles show it) */
 static void hint_say(void);
 static void step_key(uint32_t i, int down)
 {

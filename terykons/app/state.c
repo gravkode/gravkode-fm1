@@ -217,10 +217,12 @@ static int8_t copy_track = -1, clip_track = -1;   /* (0.77) and the track copied
                                                 * whole pattern (HOME + OCT-), or not known: SEQ + OCT+ pastes the
                                                 * copy's track of the selected one's name */
 #define CONFIRM_TRACK 0x80u                  /* (0.77) ui.confirm: SEQ held, OCT+ pressed once (a track's PASTE) */
-/* (0.77) a step copied (a step held, OCT-): its notes, its locks (COND and SLIDE among them), its sound's engine;
+/* (0.77) a step copied (a step held, OCT-): its notes, its locks (COND, SLIDE, MICRO among them), its sound's engine;
  * pasted on the steps held (OCT+) */
 static struct {
     uint8_t have, drum, engine;
+    int8_t micro;                            /* (1.2) */
+    uint8_t ratchet;
     seq_step_t step;
     uint32_t mask;
     uint8_t val[SEQ_LK_PARAMS];
@@ -298,11 +300,12 @@ enum {
     PAGE_SUB,                            /* (0.71) and its sub-oscillator's LEVEL, WAVE, OCTAVE */
     PAGE_UNISON,                         /* (0.72) and its UNISON, DETUNE, SPREAD (before OUTPUT) */
     PAGE_LIVE, PAGE_MAP,
+    PAGE_RANDOM,                         /* (1.2) ARP a third time: the track's steps varied by chance (random.c) */
     PAGE_N
 };
 #define IS_PERF(p) ((p) == PAGE_LIVE || (p) == PAGE_MAP)
 #define IS_FX_PAGE(p) (((p) >= PAGE_FX_HALL && (p) <= PAGE_FX_ECHO) || (p) == PAGE_MASTER)
-#define IS_ARP_PAGE(p) ((p) == PAGE_ARP || (p) == PAGE_ARP_2)
+#define IS_ARP_PAGE(p) ((p) == PAGE_ARP || (p) == PAGE_ARP_2 || (p) == PAGE_RANDOM)   /* ARP's button's */
 #define IS_ENV_PAGE(p) ((p) == PAGE_ENV || (p) == PAGE_ENV_2)
 #define IS_SC_PAGE(p) ((p) == PAGE_SC || (p) == PAGE_SC_TIME)
 #define IS_MIXER_PAGE(p) ((p) == PAGE_MIXER || (p) == PAGE_PAN || (p) == PAGE_MIX_FLT || IS_SC_PAGE(p))   /* SEL's: the keys mute
@@ -321,7 +324,7 @@ static const char *const PAGE_NAME[PAGE_N] = {"OSC", "MOD", "ENV", "GLO", "HALL"
                                               "HOME", "SHAPE", "DETAIL", "OUTPUT", "SCREEN", "MIXER", "ARP",
                                               "ARP 2", "TEMPO", "MIDI", "USB", "PAN", "FILTER",
                                               "FLT MOD", "FILTER", "DEMOS", "ENV 2", "CLICK", "BT", "MASTER",
-                                              "SIDECHAIN", "SC TIME", "CHARACTER", "SUB", "UNISON", "LIVE", "MAP"};
+                                              "SIDECHAIN", "SC TIME", "CHARACTER", "SUB", "UNISON", "LIVE", "MAP", "RANDOM"};
 static const char *page_name(uint32_t page);
 static uint32_t engine_shown(void);          /* (sound.c) */
 static const char *drum_k3(uint32_t engine)   /* (0.61) a drum's CLICK page's K3, its third OSC byte: a snare's BODY,

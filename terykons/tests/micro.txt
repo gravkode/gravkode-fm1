@@ -1,0 +1,176 @@
+# MICRO, RATCHET (1.2): a step held and EDIT with it: K1..K4 the step's own, on every page: MICRO (sooner or later, up to
+# half a 16th), RATCHET (its notes 2, 3, 4, 6 or 8 times over their length), COND, SLIDE. Copied and pasted with the
+# step, cleared with its locks. tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/micro.txt terykons/build/host
+wait 600
+listen
+tap SEQ
+wait 30
+expect step_mode 1
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+expect step0 1
+# step 1 held, EDIT: what the knobs are, said after a while; nothing changed by it
+key 0 down 100 0
+wait 30
+press EDIT
+wait 450
+said STEP AND EDIT HELD: K1 MICRO, K2 RATCHET, K3 COND, K4 SLIDE
+shot micro-off.png
+turn K1 12
+wait 30
+said MICRO +12%
+expect micro1 12
+expect ratchet1 1
+expect locks 1
+# to its ends and back through 0
+turn K1 60
+wait 30
+said MICRO +50%
+expect micro1 50
+turn K1 -125
+wait 30
+said MICRO -50%
+expect micro1 -50
+turn K1 35
+wait 30
+expect micro1 -15
+# RATCHET: 2, 3, 4, 6, 8, no more; the MICRO as it was
+turn K2 1
+wait 30
+said RATCHET X2
+expect ratchet1 2
+turn K2 2
+wait 30
+said RATCHET X4
+turn K2 1
+wait 30
+said RATCHET X6
+turn K2 5
+wait 30
+said RATCHET X8
+expect ratchet1 8
+expect micro1 -15
+expect locks 2
+expect lk1_29 -1
+expect lk1_30 -1
+turn K2 -4
+wait 30
+said RATCHET X2
+turn K2 1
+wait 30
+# COND and SLIDE beside them, by K3 and K4
+turn K3 1
+wait 30
+said COND 1:2
+expect lk1_29 20
+turn K4 3
+wait 30
+said SLIDE 3
+expect lk1_30 3
+wait 200
+shot micro-on.png
+turn K3 -1
+turn K4 -3
+wait 30
+expect lk1_29 -1
+expect lk1_30 -1
+expect micro1 -15
+expect ratchet1 3
+expect locks 2
+release EDIT
+wait 30
+# EDIT let go: the page as it was, the step's held still
+expect page 8
+expect step_mode 1
+shot micro-grid.png
+key 0 up
+wait 30
+expect step0 1
+# copied to step 5 (held, OCT-; held, OCT+)
+key 0 down 100 0
+wait 30
+tap OCT-
+wait 30
+key 0 up
+wait 30
+key 7 down 100 0
+wait 30
+tap OCT+
+wait 30
+key 7 up
+wait 30
+expect step4 1
+expect micro5 -15
+expect ratchet5 3
+expect locks 4
+# two steps held: both turned, each its own other half
+key 0 down 100 0
+key 7 down 100 0
+wait 30
+press EDIT
+turn K1 5
+release EDIT
+wait 30
+expect micro1 -10
+expect micro5 -10
+expect ratchet5 3
+key 0 up
+key 7 up
+wait 30
+expect step0 1
+expect step4 1
+# back to none: no lock left
+key 7 down 100 0
+wait 30
+press EDIT
+turn K1 10
+turn K2 -3
+release EDIT
+wait 30
+said RATCHET OFF
+expect micro5 0
+expect ratchet5 1
+expect locks 2
+key 7 up
+wait 30
+# playing, step 1 X3: a track of 16, its three hits in the first 16th's (125 ms at 120)
+tap PLAY
+wait 150
+expect seq_hits 3
+wait 200
+expect seq_hits 3
+tap PLAY
+wait 300
+# EDIT and its key, no knob: the step's locks cleared, these two among them
+press EDIT
+wait 30
+key 0 down 100 0
+wait 30
+key 0 up
+release EDIT
+wait 30
+expect locks 0
+expect micro1 0
+expect ratchet1 1
+# a drum track, the same
+turn SELECT 4
+wait 1500
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+expect step0 1
+key 0 down 100 0
+wait 30
+press EDIT
+turn K1 -20
+turn K2 3
+wait 30
+release EDIT
+key 0 up
+wait 30
+expect micro1 -20
+expect ratchet1 4

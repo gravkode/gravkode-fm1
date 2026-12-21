@@ -15,7 +15,9 @@ reverb, all on the FM-1's own panel and screen.
 
 ---
 
-Current version **1.1.1**, two fixes. A LIVE scene now keeps its values when the pattern, a preset or a fader changes under it. Saving settings or a pattern no longer interrupts a computer that plays or records through the FM-1. [1.1.1](terykons/docs/RELEASE_1.1.1.md)
+Current version **1.2.0**, for steps that breathe. **MICRO** moves a step sooner or later, **RATCHET** repeats its notes 2 to 8 times. **FILL**: put a break on steps of its own and hold SEL to bring it in. **RANDOM**, ARP's new third page, varies a track's notes, velocities and sound by as much as you turn, and gives them back at 0. [How](terykons/docs/MANUAL.md#parameter-locks) · [1.2.0](terykons/docs/RELEASE_1.2.0.md)
+
+1.1.1, two fixes. A LIVE scene now keeps its values when the pattern, a preset or a fader changes under it. Saving settings or a pattern no longer interrupts a computer that plays or records through the FM-1. [1.1.1](terykons/docs/RELEASE_1.1.1.md)
 
 1.1.0: open LIVE with **HOME + SEL**. Capture two scenes and turn K1 to morph between them. Shape the mix with four assignable macros and recall four mute groups from the keys. Back up settings before upgrading. [LIVE guide](terykons/docs/MANUAL.md#live) · [1.1.0](terykons/docs/RELEASE_1.1.0.md)
 
@@ -113,7 +115,8 @@ hold HOME and turn SELECT to jump.
   (polymeters), notes and chords with their velocity and length; sixteen patterns, switched at the pattern's end, chained, copied and pasted (HOME + SEQ undoes a clear, a paste, a step off, a take, an erase or the sound a preset replaced);
   the song's tempo (tap it on the TEMPO page's keys), each pattern's swing; step recording, MIDI clock out and in (it follows one); each track's notes
   on its MIDI channel (1–8); parameter locks on the steps (in step mode, on the knob's page), with or without a note,
-  the knobs' moves recorded live (REC held); a step's own sound, any preset of any engine (a step held, PRESET).
+  the knobs' moves recorded live (REC held); a step's own sound, any preset of any engine (a step held, PRESET);
+  a step's own condition, micro-timing, ratchet and slide; fills while SEL is held; a track varied by chance (RANDOM).
 - **An arpeggiator** on each synth track (ARP): six modes, a note value in time, 1–4 octaves, GATE and HOLD; the keys,
   MIDI in and the sequencer's chords through it, its notes out over MIDI; saved with the sound.
 - **Polyphony:** up to four voices (POLY), or one with legato (MONO); UNISON plays each note on 2 to 4 of a track's
@@ -161,7 +164,8 @@ hold HOME and turn SELECT to jump.
 | FX again | TAPE | QUALITY (DIGITAL, VINTAGE, CLEAN TAPE, DIRTY TAPE) | DIFFUSE | MOD (the tail's movement) | HALL |
 | FX again | ECHO | AMOUNT (into the echo) | TIME (1/32 to 1/2, triplets and dotted, at the tempo) | FEEDBACK | HALL |
 | ARP | ARP | MODE (OFF, UP, DOWN, UP-DOWN, RANDOM, AS PLAYED, CHORD) | RATE (1/32 to 1/2, at the tempo) | OCTAVES (1 to 4) | GATE |
-| ARP again | ARP 2 | GATE (5 to 100 %) | HOLD (OFF, ON) | — | — |
+| ARP again | ARP 2 | GATE (5 to 100 %) | HOLD (OFF, ON) | — | RATE |
+| ARP again | RANDOM (a drum track's ARP at once) | NOTES (a drum's HITS) | VELOCITY | SOUND (TIMBRE, MORPH, CUTOFF as locks) | ROLL (another throw) |
 | GLO again | DEBUG | one/two cores | reset peaks/counters | MHZ: the CPU from the next start (360, 396; SAVE) | — |
 | SEL | MIXER | VOL (the selected track's fader) | SEND (its share through the effect) | RETURN (HALL's AMOUNT); white keys 1–8 mute the tracks, black keys 1–8 solo them | PAN |
 | SEL again | PAN | PAN: the selected track's place (L50 to C to R50) | — | —; the keys mute and solo, as on the mixer | — |
@@ -169,9 +173,10 @@ hold HOME and turn SELECT to jump.
 | SEL | SIDECHAIN | SOURCE | DEPTH | THRESH | RELEASE |
 | SEL | SC TIME | ATTACK | RELEASE | RATIO | DEPTH |
 | SEQ | SEQ | TEMPO | SWING | LENGTH | SPEED |
+| SEQ, a step held, then EDIT | the step's own | MICRO (-50 to +50 % of a 16th) | RATCHET (OFF, X2, X3, X4, X6, X8) | COND | SLIDE |
 | EDIT | 6-OP FM • OP | LEVEL | COARSE | FINE | OP 1–6 |
 
-**6-OP FM** opens in QUICK (6 pages). Hold EDIT and turn K4 right for DEEP (15 pages) or left for QUICK. For SLIDE hold the step first, then hold EDIT and turn K4.
+**6-OP FM** opens in QUICK (6 pages). Hold EDIT and turn K4 right for DEEP (15 pages) or left for QUICK.
 
 SELECT picks the track (S1–S4, D1–D4) the keys, ALGO, PRESET, OSC, VOICES and the steps are for; ALGO picks its
 engine (on a drum track: bass drum, snare, hi-hat), OCT- and OCT+ the octave (-2 to +2), MASTER the volume, SAVE

@@ -901,10 +901,207 @@ int main(void)
               "48, then no more");
     }
 
+    /* (1.2) MICRO and RATCHET, the second bytes of a step's COND and SLIDE: set, read, removed when there is neither,
+     * refused past their ends and when the pool is full; the condition and the slide beside them each on its own; what a
+     * Terykons before 1.2 (0.62 on) checks a pattern by still met, or it would take the pattern for a broken one */
+    {
+        static seq_pattern_t p;
+        uint32_t n = 9;
+        seq_defaults(&p);
+        CHECK(seq_lock_time(&p, 1, 4, &n) == 0 && n == 1, "none: on its 16th, once (%u)", n);
+        CHECK(seq_lock_set_time(&p, 1, 4, -30, 3) == 0 && seq_lock_time(&p, 1, 4, &n) == -30 && n == 3 && p.nlocks == 2,
+              "set: %d, %u", (int)seq_lock_time(&p, 1, 4, 0), n);
+        CHECK(seq_lock_set_time(&p, 1, 4, 0, 8) == 0 && seq_lock_time(&p, 1, 4, &n) == 0 && n == 8 && p.nlocks == 1 &&
+              seq_locks_valid(&p), "its ratchet alone");
+        CHECK(seq_lock_set_time(&p, 1, 4, 51, 1) == -1 && seq_lock_set_time(&p, 1, 4, 0, 9) == -1, "past their ends");
+        CHECK(seq_lock_set_time(&p, 1, 4, 0, 1) == 0 && p.nlocks == 0, "neither: no lock");
+        CHECK(seq_lock_set_time(&p, 1, SEQ_STEPS, 5, 1) == -1 && seq_lock_set_time(&p, 1, SEQ_STEP_ALL, 5, 1) == -1 &&
+              p.nlocks == 0, "not on every step");
+        seq_lock_set_time(&p, 1, 4, 50, 2);
+        CHECK(seq_lock_get(&p, 1, 4, SEQ_LK_COND) == -1 && seq_lock_get(&p, 1, 4, SEQ_LK_SLIDE) == -1, "no COND, no SLIDE");
+        seq_lock_set(&p, 1, 4, SEQ_LK_COND, 25);
+        seq_lock_set(&p, 1, 4, SEQ_LK_SLIDE, 7);
+        CHECK(seq_lock_get(&p, 1, 4, SEQ_LK_COND) == 25 && seq_lock_get(&p, 1, 4, SEQ_LK_SLIDE) == 7 && p.nlocks == 2 &&
+              seq_lock_time(&p, 1, 4, &n) == 50 && n == 2, "beside them");
+        seq_lock_set_time(&p, 1, 4, 0, 1);
+        CHECK(seq_lock_get(&p, 1, 4, SEQ_LK_COND) == 25 && seq_lock_get(&p, 1, 4, SEQ_LK_SLIDE) == 7 && p.nlocks == 2,
+              "the timing gone, they stay");
+        seq_lock_set_time(&p, 1, 4, -50, 6);
+        seq_lock_set(&p, 1, 4, SEQ_LK_COND, -1);
+        seq_lock_set(&p, 1, 4, SEQ_LK_SLIDE, -1);
+        CHECK(p.nlocks == 2 && seq_lock_time(&p, 1, 4, &n) == -50 && n == 6 && seq_lock_get(&p, 1, 4, SEQ_LK_COND) == -1 &&
+              seq_lock_get(&p, 1, 4, SEQ_LK_SLIDE) == -1, "they gone, the timing stays");
+        for (uint32_t i = 0; i < p.nlocks; i++)
+            CHECK(SEQ_LOCK_PARAM(p.lock[i].key) <= 30u && p.lock[i].value <= 100u, "read by 0.62 .. 1.1.1 (%04X %u)",
+                  p.lock[i].key, p.lock[i].value);
+        seq_lock_clear(&p, 1, 4);
+        CHECK(p.nlocks == 0 && seq_lock_time(&p, 1, 4, &n) == 0 && n == 1, "cleared with the step's locks");
+        for (uint32_t i = 0; p.nlocks < SEQ_LOCKS - 1u; i++)
+            seq_lock_set(&p, i / 640u, i / 10u % 64u, i % 10u, 50);
+        CHECK(seq_lock_set_time(&p, 7, 0, 5, 2) == -1 && p.nlocks == SEQ_LOCKS - 1u && seq_lock_set_time(&p, 7, 0, 5, 1) == 0 &&
+              p.nlocks == SEQ_LOCKS && seq_lock_time(&p, 7, 0, 0) == 5, "room for one of the two: neither; for one: it");
+        CHECK(seq_lock_set_time(&p, 7, 0, 0, 3) == -1 && seq_lock_time(&p, 7, 0, 0) == 5 && seq_locks_valid(&p), "full");
+    }
+    /* a step moved: +25 a quarter of a 16th later, -25 sooner, its end with it; each played once a round. The first
+     * step of all on the start; from the second round on early, before the loop's end */
+    {
+        static const struct { uint8_t at; int8_t micro; uint8_t swing; double t[3]; } M[] = {
+            {2, 25, 50, {2.25, 6.25, 10.25}}, {2, -25, 50, {1.75, 5.75, 9.75}}, {2, -50, 50, {1.5, 5.5, 9.5}},
+            {0, -25, 50, {0.0, 3.75, 7.75}},  {0, 50, 50, {0.5, 4.5, 8.5}},     {1, 50, 75, {2.0, 6.0, 10.0}},
+            {1, -25, 75, {1.25, 5.25, 9.25}}, {1, -50, 60, {0.7, 4.7, 8.7}},
+        };
+        for (uint32_t m = 0; m < sizeof M / sizeof M[0]; m++) {
+            fresh(&s);
+            for (uint32_t i = 0; i < SEQ_PAGE; i++)
+                s.pat.track[0].step[i].on = i == M[m].at;
+            s.pat.track[0].length = 4;
+            s.pat.swing = M[m].swing;
+            seq_lock_set_time(&s.pat, 0, M[m].at, M[m].micro, 1);
+            s.want = SEQ_WANT_PLAY;
+            run(&s, 250);                    /* 11.6 steps: three rounds, less a little */
+            CHECK(count(SEQ_EV_ON) == (M[m].at == 0 ? 3u + (M[m].micro < 0) * (M[m].t[2] + 4.0 < 11.6) : 3u),
+                  "micro %d on step %u: %u notes", M[m].micro, M[m].at, count(SEQ_EV_ON));
+            for (uint32_t k = 0; k < 3; k++) {
+                const uint32_t on = find(SEQ_EV_ON, k), want = grid(M[m].t[k] * step);
+                CHECK(on + 24u >= want && on <= want + 24u, "micro %d on step %u, round %u: at %u, not %u", M[m].micro,
+                      M[m].at, k, on, want);
+            }
+        }
+        /* its condition is for the round it comes in: NOT 1ST early from the first round's end on */
+        fresh(&s);
+        for (uint32_t i = 1; i < SEQ_PAGE; i++)
+            s.pat.track[0].step[i].on = 0;
+        s.pat.track[0].length = 4;
+        seq_lock_set_time(&s.pat, 0, 0, -25, 1);
+        seq_lock_set(&s.pat, 0, 0, SEQ_LK_COND, SEQ_COND_NOT_FIRST);
+        s.want = SEQ_WANT_PLAY;
+        run(&s, 200);
+        CHECK(count(SEQ_EV_ON) == 2 && find(SEQ_EV_ON, 0) + 24u >= grid(3.75 * step) &&
+              find(SEQ_EV_ON, 0) <= grid(3.75 * step) + 24u, "early, not the first round: %u notes, at %u",
+              count(SEQ_EV_ON), find(SEQ_EV_ON, 0));
+        /* recorded live just ahead of an early step: not played again */
+        fresh(&s);
+        for (uint32_t i = 0; i < SEQ_PAGE; i++)
+            s.pat.track[0].step[i].on = i == 2u;
+        seq_lock_set_time(&s.pat, 0, 2, -10, 1);
+        s.want = SEQ_WANT_PLAY;
+        run(&s, 36);                         /* 1.67 steps: seen to, not yet played */
+        s.skip[0] = 3;
+        run(&s, 60);
+        CHECK(count(SEQ_EV_ON) == 0, "recorded ahead of an early step: heard already (%u)", count(SEQ_EV_ON));
+        /* another pattern waiting: the one playing does not begin again early, and the next begins on its beat */
+        static seq_pattern_t next;
+        seq_defaults(&next);
+        next.track[0].step[0].on = 1;
+        next.track[0].step[0].note[0] = 72;
+        seq_lock_set_time(&next, 0, 0, -40, 1);
+        fresh(&s);
+        for (uint32_t i = 1; i < SEQ_PAGE; i++)
+            s.pat.track[0].step[i].on = 0;
+        s.pat.track[0].length = 4;
+        seq_lock_set_time(&s.pat, 0, 0, -40, 1);
+        s.next = 3;
+        s.next_src = &next;
+        s.next_ready = 1;
+        s.saved = s.edits;
+        s.want = SEQ_WANT_PLAY;
+        run(&s, 120);
+        CHECK(s.pattern == 3 && count(SEQ_EV_ON) == 2 && find(SEQ_EV_ON, 1) == grid(4.0 * step),
+              "the next pattern in on its beat: %u notes, the second at %u", count(SEQ_EV_ON), find(SEQ_EV_ON, 1));
+        /* following a clock a little uneven: every step once, early ones too */
+        fresh(&s);
+        for (uint32_t i = 0; i < SEQ_PAGE; i++)
+            seq_lock_set_time(&s.pat, 0, i, i % 3u == 0u ? -8 : i % 3u == 1u ? -45 : 20, 1);
+        seq_midi_start(&s, 0);
+        for (uint32_t c = 0; c < 6u * 64u; c++) {
+            seq_midi_clock(&s);
+            run(&s, 3u + (c * 7u % 5u == 0u));
+        }
+        CHECK(count(SEQ_EV_ON) >= 63 && count(SEQ_EV_ON) <= 65, "64 steps on a clock in: %u notes", count(SEQ_EV_ON));
+    }
+    /* a ratchet: its notes that many times over its length, each let go before the next, one lock event; the track's
+     * next step ends it; moved by MICRO as a whole */
+    {
+        static const struct { uint8_t n, len, next; int8_t micro; uint8_t ons; double t[8]; } R[] = {
+            {4, 1, 0, 0, 4, {0, .25, .5, .75}},  {2, 1, 0, 0, 2, {0, .5}},  {3, 2, 0, 0, 3, {0, 2. / 3, 4. / 3}},
+            {8, 1, 0, 0, 8, {0, .125, .25, .375, .5, .625, .75, .875}},     {3, 2, 1, 0, 3, {0, 2. / 3, 1.}},
+            {2, 1, 0, 50, 2, {.5, 1.}},          {4, 1, 1, 50, 3, {.5, .75, 1.}},
+        };
+        for (uint32_t m = 0; m < sizeof R / sizeof R[0]; m++) {
+            fresh(&s);
+            for (uint32_t i = 0; i < SEQ_PAGE; i++)
+                s.pat.track[0].step[i].on = i == 0u || (i == 1u && R[m].next);
+            s.pat.track[0].step[0].len = R[m].len;
+            seq_lock_set_time(&s.pat, 0, 0, R[m].micro, R[m].n);
+            s.want = SEQ_WANT_PLAY;
+            run(&s, 80);                     /* 3.7 steps */
+            CHECK(count(SEQ_EV_ON) == R[m].ons && count(SEQ_EV_OFF) == R[m].ons, "ratchet %u over %u: %u notes, %u ends",
+                  R[m].n, R[m].len, count(SEQ_EV_ON), count(SEQ_EV_OFF));
+            CHECK(count(SEQ_EV_LOCK) == 1u + R[m].next, "its locks once (%u)", count(SEQ_EV_LOCK));
+            for (uint32_t k = 0; k < R[m].ons; k++) {
+                const uint32_t on = find(SEQ_EV_ON, k), off = find(SEQ_EV_OFF, k), want = grid(R[m].t[k] * step);
+                CHECK(on + 24u >= want && on <= want + 24u, "ratchet %u, note %u: at %u, not %u", R[m].n, k, on, want);
+                CHECK(off > on && (k + 1u == R[m].ons || off <= find(SEQ_EV_ON, k + 1u)), "note %u let go at %u", k, off);
+            }
+        }
+        /* a track muted half way through: no more of it */
+        fresh(&s);
+        for (uint32_t i = 1; i < SEQ_PAGE; i++)
+            s.pat.track[0].step[i].on = 0;
+        s.pat.track[0].step[0].len = 4;
+        seq_lock_set_time(&s.pat, 0, 0, 0, 8);
+        s.want = SEQ_WANT_PLAY;
+        run(&s, 30);                         /* 1.4 steps: three of the eight */
+        s.mute = 1;
+        run(&s, 60);
+        CHECK(count(SEQ_EV_ON) == 3 && s.nsounding == 0, "muted: %u notes", count(SEQ_EV_ON));
+    }
+    /* an arp on a long step: STOP ends it (it went on to the step's end); a key held keeps it */
+    for (uint32_t key = 0; key < 2; key++) {
+        fresh(&s);
+        for (uint32_t i = 1; i < SEQ_PAGE; i++)
+            s.pat.track[0].step[i].on = 0;
+        s.pat.track[0].step[0].len = 16;
+        s.arp[0].mode = SEQ_ARP_UP;
+        s.arp[0].rate = 6;
+        s.arp[0].octaves = 1;
+        s.arp[0].gate = 50;
+        s.want = SEQ_WANT_PLAY;
+        run(&s, 50);
+        if (key)
+            seq_arp_note(&s, 0, 48, 90);
+        CHECK(count(SEQ_EV_ON) == 3, "the arp on its step: %u notes", count(SEQ_EV_ON));
+        s.want = SEQ_WANT_STOP;
+        nlog = 0;
+        run(&s, 100);
+        CHECK((count(SEQ_EV_ON) > 0) == key && (key || s.nsounding == 0), "stopped, a key %u: %u notes", key,
+              count(SEQ_EV_ON));
+    }
+    /* FILL and NOT FILL: while a fill is on, and while none is */
+    {
+        char t[12];
+        seq_cond_text(SEQ_COND_FILL, t);
+        CHECK(!strcmp(t, "FILL"), "FILL: %s", t);
+        seq_cond_text(SEQ_COND_NOT_FILL, t);
+        CHECK(!strcmp(t, "NOT FILL"), "NOT FILL: %s", t);
+        fresh(&s);
+        for (uint32_t i = 0; i < SEQ_PAGE; i++)
+            seq_lock_set(&s.pat, 0, i, SEQ_LK_COND, i & 1u ? SEQ_COND_FILL : SEQ_COND_NOT_FILL);
+        s.want = SEQ_WANT_PLAY;
+        run(&s, 170);                        /* 7.9 steps: 4 even */
+        CHECK(count(SEQ_EV_ON) == 4 && find(SEQ_EV_ON, 1) == grid(2.0 * step), "no fill: the NOT FILL steps, %u",
+              count(SEQ_EV_ON));
+        s.fill = 1;
+        nlog = 0;
+        run(&s, 172);                        /* to 15.9: 4 odd */
+        CHECK(count(SEQ_EV_ON) == 4 && find(SEQ_EV_ON, 0) == grid(9.0 * step), "a fill: the FILL steps, %u, from %u",
+              count(SEQ_EV_ON), find(SEQ_EV_ON, 0));
+    }
+
     if (fails) {                         /* (0.62: the checks after the count-in's too) */
         printf("%d failures\n", fails);
         return 1;
     }
-    printf("PASS: sequencer timing (straight, swing, length, chords, stop, clock out and in, 8 tracks, records, patterns, live quantizing, skip, beats, a track's swing, count-in, the arp, locks, conditions, speed, every step's locks, a long slow note, swing after an odd pattern, a queued pattern's tempo, a track pasted and doubled)\n");
+    printf("PASS: sequencer timing (straight, swing, length, chords, stop, clock out and in, 8 tracks, records, patterns, live quantizing, skip, beats, a track's swing, count-in, the arp, locks, conditions, speed, every step's locks, a long slow note, swing after an odd pattern, a queued pattern's tempo, a track pasted and doubled, steps moved, ratchets, fills, an arp stopped)\n");
     return 0;
 }

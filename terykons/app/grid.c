@@ -4,6 +4,19 @@
  * patterns' grid.
  * (A part of app.c, included there in its order: one unit with the parts before it.) */
 
+/* (1.2) a step's RATCHET, its cell cut in that many (six at most), and its MICRO, a mark over it that much to a side */
+static void draw_step_time(int32_t x, int32_t y, int32_t h, uint32_t t, uint32_t s)
+{
+    uint32_t n;
+    const int32_t micro = seq_lock_time(&seq.pat, t, s, &n);
+    for (uint32_t k = 1; k < n && k < 6u; k++)
+        cv_rect(x + (int32_t)(k * 12u / (n < 6u ? n : 6u)), y, 1, h, C_BLACK);
+    if (micro) {
+        const int32_t mx = x + 5 + micro * 5 / SEQ_MICRO_MAX;
+        cv_rect(mx, y, 2, 4, C_WHITE);
+    }
+}
+
 /* SEQ (step mode): every track's steps of the page shown, a row each, in the track's colour (its terricon's, 0.28):
  * a step on brighter the harder; the selected track's row on a ground of its colour, its steps at their brightest */
 static void draw_grid(int32_t dy, uint32_t now)
@@ -34,6 +47,8 @@ static void draw_grid(int32_t dy, uint32_t now)
             cv_rect(x, y, 12, CELL_H, c);
             if (st->on && st->n > 1u)        /* a chord: a notch */
                 cv_rect(x + 9, y, 3, 3, sel ? sel_lo : RGB(20, 20, 25));
+            if (st->on)                      /* (1.2) a ratchet: cut as often; MICRO: a mark to its left or right */
+                draw_step_time(x, y, CELL_H, t, s);
             if (seq_lock_mask(&seq.pat, t, s, 0))   /* its locks: a mark at its foot */
                 cv_rect(x + 1, y + CELL_H - 3, 4, 2, sel ? C_WHITE : C_GRAY);
             if (sel && (ui.step_held == (int8_t)s || (ui.lock_held >> i & 1u))) {   /* held: framed */
@@ -153,8 +168,13 @@ static void draw_roll(int32_t dy, uint32_t now)
             else {
                 const int32_t y = y0 + r * ROLL_DY;
                 cv_rect(x0, y, x1 - x0, ROLL_DY - 1, c);
-                if (s >= p0)                 /* its start */
+                if (s >= p0) {               /* its start; (1.2) its RATCHET's repeats, over its length */
+                    uint32_t n;
+                    seq_lock_time(&seq.pat, track_sel, s, &n);
                     cv_rect(x0, y, 2, ROLL_DY - 1, mix565(c, C_WHITE, 140));
+                    for (uint32_t q = 1; q < n; q++)
+                        cv_rect(x0 + (int32_t)q * (x1 - x0) / (int32_t)n, y, 1, ROLL_DY - 1, C_BLACK);
+                }
             }
         }
     }
@@ -198,6 +218,7 @@ static void draw_drum_steps(int32_t dy, uint32_t now)
                 if (at == (int32_t)s)
                     b = mix565(b, C_WHITE, 64 + hit * 192 / 256);
                 cv_rect(x, y + DRUM_H - h, 12, h, b);
+                draw_step_time(x, y, DRUM_H, track_sel, s);
             }
             if (ui.step_held == (int8_t)s)
                 step_frame(x, y, DRUM_H);

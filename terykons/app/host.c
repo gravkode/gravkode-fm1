@@ -366,6 +366,26 @@ int app_expect(const char *what, int *got)
         *got = (int)locked(track_sel, (uint32_t)atoi(what + 4) % SEQ_LK_PARAMS, -1);
     else if (!strncmp(what, "lk", 2) && strchr(what, '_'))
         *got = seq_lock_get(&seq.pat, track_sel, (uint32_t)atoi(what + 2) - 1u, (uint32_t)atoi(strchr(what, '_') + 1));
+    else if (!strncmp(what, "micro", 5))     /* (1.2) the selected track's step N's (from 1) MICRO; its RATCHET */
+        *got = seq_lock_time(&seq.pat, track_sel, (uint32_t)atoi(what + 5) - 1u, 0);
+    else if (!strncmp(what, "ratchet", 7)) {
+        uint32_t n;
+        seq_lock_time(&seq.pat, track_sel, (uint32_t)atoi(what + 7) - 1u, &n);
+        *got = (int)n;
+    } else if (!strcmp(what, "fill"))        /* (1.2) a fill on */
+        *got = seq.fill;
+    else if (!strncmp(what, "random", 6))    /* (1.2) RANDOM's amounts 0..2, 3 its ROLL */
+        *got = what[6] == '3' ? (int)rnd.roll : (int)random_amount((uint32_t)atoi(what + 6));
+    else if (!strcmp(what, "track_sum")) {   /* (1.2) the selected track's steps and locks, summed */
+        uint32_t h = 2166136261u;
+        const uint8_t *p = (const uint8_t *)TRK.step;
+        for (uint32_t i = 0; i < sizeof TRK.step; i++)
+            h = (h ^ p[i]) * 16777619u;
+        for (uint32_t i = 0; i < seq.pat.nlocks; i++)
+            if (SEQ_LOCK_TRACK(seq.pat.lock[i].key) == track_sel)
+                h = (h ^ seq.pat.lock[i].key ^ (uint32_t)seq.pat.lock[i].value << 16) * 16777619u;
+        *got = (int)(h & 0x7FFFFFFFu);
+    }
     else if (!strncmp(what, "arp_", 4)) {    /* the selected track's arp: its settings, notes held, played */
         const char *w = what + 4;
         *got = !strcmp(w, "mode") ? (int)arp_mode(track_sel) : !strcmp(w, "rate") ? (int)arp_rate(track_sel) :
