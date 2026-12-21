@@ -21,9 +21,11 @@ wait 30
 tap GLO
 wait 30
 tap GLO
+wait 30
+tap GLO
 wait 100
 expect page 23
-said PAGE DEMOS, 6 OF 7
+said PAGE DEMOS, 7 OF 8
 shot demos-empty.png
 # K1: all five, into 1..5; the one playing (1) is CLUB at once, as saved, its tempo the song's; the undo kept is
 # gone (its room)

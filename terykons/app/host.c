@@ -44,6 +44,13 @@ int app_host_cmd(const char *cmd, const char *a, const char *b, const char *c, c
         return 1;
     }
     if (!strcmp(cmd, "preset_fail")) { preset_store_test_fail(atoi(a)); return 1; }
+    if (!strcmp(cmd, "link_set")) {          /* (1.6) link_set ON OVER: GLO's LINK, its knobs' choices at once */
+        link.r.on = (uint8_t)atoi(a);
+        link.r.net = (uint8_t)atoi(b);
+        link.dirty = 1;
+        link_apply();
+        return 1;
+    }
     if (!strcmp(cmd, "soundpage")) { sound_activate((uint32_t)atoi(a)); return 1; }
     if (!strcmp(cmd, "late")) { input_late = (uint32_t)atoi(a); return 1; }   /* (0.70) late N: input N ms into a frame */
     if (!strcmp(cmd, "redraw")) {            /* the whole screen drawn anew (a part drawn alone, compared) */
@@ -553,6 +560,22 @@ int app_expect(const char *what, int *got)
         *got = (int)seq.count;
     else if (!strcmp(what, "seq_bpm"))       /* the tempo playing (the clock in's when following one) */
         *got = (int)seq_bpm(&seq);
+    else if (!strcmp(what, "abl"))            /* (1.6) Link: leads; ON, OVER; a start waits; the last bar's first step */
+        *got = seq.lk;                       /* against the session's bar, us (its size); the record not saved yet */
+    else if (!strcmp(what, "abl_on"))
+        *got = link.r.on;
+    else if (!strcmp(what, "abl_over"))
+        *got = link.r.net;
+    else if (!strcmp(what, "abl_armed"))
+        *got = link.armed;
+    else if (!strcmp(what, "abl_bar_us"))
+        *got = lks.bar_us < 0 ? -lks.bar_us : lks.bar_us;
+    else if (!strcmp(what, "abl_clk_us")) {   /* MIDI clock out against the steps, us: its ticks a sixth of a step apart */
+        const int32_t tick = seq.lk_step_q8 / 6, d = (seq.due_q8 - seq.clock_q8) % (tick ? tick : 1);
+        const int32_t off = d < 0 ? -d : d;
+        *got = (int)((float)(off < tick - off ? off : tick - off) * (1.0f / 11.2896f));
+    } else if (!strcmp(what, "abl_dirty"))
+        *got = link.dirty;
     else if (!strcmp(what, "seq_swing"))
         *got = (int)seq_track_swing(&seq.pat, track_sel);   /* (0.25: the selected track's) */
     else if (!strcmp(what, "seq_length"))

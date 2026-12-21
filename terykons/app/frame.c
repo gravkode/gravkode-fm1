@@ -14,6 +14,7 @@ void app_frame(void)
         last_batt = batt;
         ui.redraw = 1;
     }
+    link_poll(now);                           /* (1.6) */
     pown_names();                             /* (1.3: a pattern's own sounds just in: their names and pages) */
     input();
     if (now - ui.fps_at >= 1000u) {
@@ -43,6 +44,7 @@ void app_frame(void)
     files_poll(now);
     speak();
     bt_changes();                              /* (0.63: Bluetooth's link as it changes) */
+    link_changes();                            /* (1.6: Ableton Link's) */
     frame_changes(now, pct);
     lake_listen(now);                        /* (0.33: the effect's levels, every frame) */
     if (active_page == PAGE_HOME)

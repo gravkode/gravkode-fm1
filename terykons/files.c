@@ -112,7 +112,7 @@ int app_file_read(uint32_t i, uint32_t off, uint8_t *dst, uint32_t n)
 
 int app_file_busy(void)
 {
-    return seq.playing || seq.want == SEQ_WANT_PLAY || bank_busy(&bank);
+    return seq.playing || seq_starting() || bank_busy(&bank);
 }
 
 int app_file_begin(uint32_t i, uint32_t size)

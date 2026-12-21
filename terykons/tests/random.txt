@@ -26,7 +26,7 @@ expect locks 0
 tap GLO
 wait 30
 press GLO
-turn SELECT 5
+turn SELECT 6
 release GLO
 wait 30
 expect page 23

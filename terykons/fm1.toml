@@ -81,9 +81,19 @@ words = "words.tsv"
 font_trim = true
 # (0.63) Bluetooth MIDI with a computer or a phone, on fm1-base's own stack: nothing of JieLi's radio libraries is
 # linked (the build checks). Off until GLO's BT turns it on (app/ble.c). No pairing, no devices, no audio: each asks
-# for more of the RAM and the interrupts' stack. No WiFi
+# for more of the RAM and the interrupts' stack
 ble = true
 ble_stack = "own"
+wifi = true                    # (1.6) Wi-Fi on fm1-base's own stack, beside Bluetooth (wifi/): Ableton Link on a network
+wifi_stack = "own"             #   joined (the networks given from the site over USB), its record app/link.c's
+link = true                    # (1.6) Ableton Link (base/link/, GPL-3.0-only: so is the firmware as a whole)
+wifi_ap = true                 # (1.6) the FM-1 as an access point (a phone with Ableton Note, no router)
+usb_net = true                 # (1.6) Link over the USB cable: the computer sees a network adapter
+boot_pack = true               # (1.6) .ram_text and .data LZMA-packed: flash back for the Wi-Fi
+unity_opt = "z"                # (1.6) the app and the platform for size: 40 KB back (the DSP is its own objects, -O2)
+pool_spare = 6144              # (1.6) RAM left over, knowingly less than the 8192 a build asks for by default: the
+                               #   Wi-Fi and Link are static, nothing is allocated from it while it runs
+app_end = 0x97000              # (1.6) the app slot up to the pattern bank: [0x93000, 0x97000) was never used
 # the site (tools/make_site.py, tools/publish_site.sh)
 tagline = "Hybrid DSP synthesizer for M-VAVE FM-1"
 repo = "https://github.com/gravkode/gravkode-fm1"
@@ -91,12 +101,14 @@ site = "https://gravkode.github.io/gravkode-fm1/"
 # firmware.json, for firmware hubs (fm1-base docs/FIRMWARE-JSON.md)
 install = "https://gravkode.github.io/gravkode-fm1/install/"
 site_language = "uk"           # the installer in English and Ukrainian (fm1-base: Japanese by default)
+wifi_note = "Joining here also turns on Ableton Link over Wi-Fi: on the FM-1 it is GLO, the LINK page. No router? Turn K2 there to OWN WI-FI and join the FM-1's own network from your phone; its name and password are on the FM-1's screen. With a computer the USB cable is enough: USB CABLE needs no network."
+wifi_note_uk = "Разом із мережею вмикається Ableton Link через Wi-Fi: на FM-1 це GLO, сторінка LINK. Немає роутера? Поверніть там K2 на OWN WI-FI і під'єднайте телефон до власної мережі FM-1: її назва й пароль на екрані FM-1. Для комп'ютера досить USB-кабелю: USB CABLE не потребує мережі."
 install_app = "web/install_app.js"   # (0.70) the installer counts an install (Google Analytics, with a yes)
 author = "GRAVCODE"
-description = "Terykons turns the M-VAVE FM-1 into a hybrid DSP synthesizer and groovebox: four synth tracks on Plaits' 24 engines and four drum tracks, a sequencer of 64 steps with parameter locks, chains, an arpeggiator, a reverb and an echo after Beads, a mixer with pans, and a show of terricons for the screen. Over USB it is a sound card with the mix and every track on an input of its own, for a multitrack in a DAW."
+description = "Terykons turns the M-VAVE FM-1 into a hybrid DSP synthesizer and groovebox: four synth tracks on Plaits' 24 engines and four drum tracks, a sequencer of 64 steps with parameter locks, chains, an arpeggiator, a reverb and an echo after Beads, a mixer with pans, and a show of terricons for the screen. Over USB it is a sound card with the mix and every track on an input of its own, for a multitrack in a DAW, and it plays in time with Ableton Live and other apps by Ableton Link, over the USB cable or Wi-Fi."
 tags = ["synth", "groovebox", "sequencer", "drum-machine", "fm", "midi"]
 screenshot = "terykons/docs/img/card.png"   # (0.74) from the repository's root, as hubs fetch it: HOME at night (tests/screens.txt)
-licence = "MPL-2.0"
-credits = "Firmware by GRAVCODE. Built on fm1-base. Sound engines: Mutable Instruments Plaits; reverb and tape from Mutable Instruments Beads; both by Émilie Gillet (MIT)."
+licence = "GPL-3.0-only"        # (1.6) Ableton Link is GPL-3.0-only; Terykons' files stay MPL-2.0 each
+credits = "Firmware by GRAVCODE. Built on fm1-base. Sound engines: Mutable Instruments Plaits; reverb and tape from Mutable Instruments Beads; both by Émilie Gillet (MIT). Wi-Fi and Ableton Link by Henri David (GPL-3.0-only)."
 
 vendored = ["vendor/"]

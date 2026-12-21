@@ -28,6 +28,8 @@ wait 30
 tap GLO
 wait 30
 tap GLO
+wait 30
+tap GLO
 wait 100
 expect page 23
 turn K1 1

@@ -199,7 +199,7 @@ static void midi_in(void)                    /* audio interrupt: the packets tha
         }
         else if (st == 0xF8u || st == 0xFAu || st == 0xFBu || st == 0xFCu) {   /* clock, start, continue, stop: the
                                                                               * sequencer follows them (CLOCK IN) */
-            if (!clock_in())
+            if (!clock_in() || seq.lk)       /* (1.6: Link leads) */
                 continue;
             if (st == 0xF8u)
                 seq_midi_clock(&seq);

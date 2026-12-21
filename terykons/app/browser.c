@@ -446,7 +446,7 @@ static void presets_poll(void)
         ui.preset_shown = 1;
         ui.redraw = 1;
     }
-    if (!preset_write_req || seq.playing || seq.want == SEQ_WANT_PLAY || ui.keys ||
+    if (!preset_write_req || seq.playing || seq_starting() || ui.keys ||
         !synth_quiet(&synth) || grav_debug.active || bank_busy(&bank)) return;
     /* One sound per idle frame: recheck transport/voices before the next queued record. */
     if (preset_store_flush(&user_presets) < 0) {

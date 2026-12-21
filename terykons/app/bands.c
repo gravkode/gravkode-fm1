@@ -201,8 +201,8 @@ static void draw_seq_band(void)
             cv_text(48 + text_w(&FONT_XS, "S1") + 4, y + 2, &FONT_T, SYNTH_IS_DRUM(track_sel) ? "STEPS" : "NOTES", C_HI);
         } else if (ui.step_mode)
             cv_text(48, y, &FONT_XS, "STEP", C_HI);
-        else if (seq.ext)
-            cv_text(48, y, &FONT_XS, "CLOCK", C_WHITE);
+        else if (seq.ext || seq.lk)
+            cv_text(48, y, &FONT_XS, seq.lk ? "LINK" : "CLOCK", C_WHITE);
         t[0] = 'P';                          /* the pattern; the next one, blinking */
         int_text(seq.pattern + 1, t + 1);
         cv_text(104, y, &FONT_XS, t, C_WHITE);
@@ -479,6 +479,8 @@ static void draw_page(void)
         draw_usb_page();
     else if (active_page == PAGE_BLE)
         draw_bt_page();
+    else if (active_page == PAGE_LINK)
+        draw_link_page();
     else if (active_page == PAGE_DEMOS)
         draw_demos_page();
     else if (active_page == PAGE_SCREEN)

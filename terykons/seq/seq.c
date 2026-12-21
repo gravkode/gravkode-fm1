@@ -5,7 +5,6 @@
 #define SEQ_STEP_Q8_BPM (SEQ_RATE * 60u / 4u * 256u)   /* a 16th at 1 BPM, in samples x 256: 169344000 */
 #define SEQ_FAR 0x7FFFFFFF
 #define SEQ_EXT_TIMEOUT (SEQ_RATE / 2u)                /* no clock in for half a second: the tempo is ours again */
-#define SEQ_CLOCKS_PER_STEP 6u                         /* MIDI clock: 24 a quarter note */
 
 static void step_defaults(seq_step_t *t)
 {
@@ -512,7 +511,7 @@ void seq_init(seq_t *s)
 /* a straight step, by the song's tempo or the clock in's */
 static int32_t straight_q8(const seq_t *s)
 {
-    return s->ext ? s->ext_step_q8 : (int32_t)(SEQ_STEP_Q8_BPM / s->bpm);
+    return s->lk ? s->lk_step_q8 : s->ext ? s->ext_step_q8 : (int32_t)(SEQ_STEP_Q8_BPM / s->bpm);
 }
 
 /* (0.25) the steps come on a straight grid; a track's swing puts the second of each pair later: by (2 x swing - 100)
@@ -978,11 +977,11 @@ static void start(seq_t *s, int ext, int cont, seq_event_t *ev, uint32_t *ne, ui
         s->ext_ticks = 0;
         s->due_q8 = SEQ_FAR;
     } else {
-        s->due_q8 = 0;
-        s->clock_q8 = 0;
+        s->due_q8 = s->clock_q8 = s->start_q8;   /* (1.6: Link's start, inside the block) */
         if (!s->count_in)                /* (counting in: MIDI start with the first step) */
-            put(ev, ne, max, 0, SEQ_EV_START, 0, 0, 0);
+            put(ev, ne, max, s->start_q8, SEQ_EV_START, 0, 0, 0);
     }
+    s->start_q8 = 0;
 }
 
 static void stop(seq_t *s, seq_event_t *ev, uint32_t *ne, uint32_t max)
@@ -1403,7 +1402,7 @@ uint32_t seq_block(seq_t *s, uint32_t n, seq_event_t *ev, uint32_t max)
         if (!s->ext) {
             const int32_t tick = straight_q8(s) / (int32_t)SEQ_CLOCKS_PER_STEP;
             while (s->clock_q8 < span) {
-                put(ev, &ne, max, s->clock_q8, SEQ_EV_CLOCK, 0, 0, 0);
+                put(ev, &ne, max, s->clock_q8 > 0 ? s->clock_q8 : 0, SEQ_EV_CLOCK, 0, 0, 0);
                 s->clock_q8 += tick;
             }
             s->clock_q8 -= span;

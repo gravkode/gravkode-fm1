@@ -57,13 +57,15 @@ static void play_press(void)
     if (seq.playing) {
         seq.want = SEQ_WANT_STOP;
         app_say("STOP", "");
+    } else if (link_play_press()) {          /* (1.6: it waited for Link's bar) */
+        ;
     } else {
-        const int count = ui.rec && set.metro == METRO_COUNT && !seq.ext;
+        const int count = ui.rec && set.metro == METRO_COUNT && !seq.ext && !seq.lk;
         seq.count_in = count ? 16u : 0u;
         if (song_go())
             return;
-        seq.want = SEQ_WANT_PLAY;
         app_say(ui.rec ? "REC" : "PLAY", ui.rec ? (count ? "COUNT IN" : "LIVE") : seq.ext ? "MIDI CLOCK" : "");
+        seq_play();
     }
 }
 
@@ -235,6 +237,7 @@ static void settings_save(void)
     set_stored_any = 1;
     set_dirty = 0;
     song_keep();                             /* (1.5) */
+    link_keep();                             /* (1.6) */
     ui.save_req = 1;
     ui.sweep_at = plat_ms() | 1u;            /* the white keys light first to last */
 }
@@ -270,7 +273,7 @@ static void settings_autosave(uint32_t now)
     static uint32_t at, sum_seen;
     /* Keep the saved settings stable across a companion backup or restore. */
     if ((files_at && now - files_at < FILES_QUIET_MS) ||
-        seq.playing || ui.btn || ui.keys || pb.open || files_restart || bank_busy(&bank) || ui.copy_req ||
+        seq.playing || seq_starting() || ui.btn || ui.keys || pb.open || files_restart || bank_busy(&bank) || ui.copy_req ||
         now - ui.idle_at < AUTOSAVE_MS || now - ui.quiet_at < QUIET_MS) {
         at = 0;
         return;
@@ -283,6 +286,8 @@ static void settings_autosave(uint32_t now)
     if (song_dirty() && song_seen == song.edits && !first)   /* (1.5) the song, as the settings */
         song_keep();
     song_seen = song.edits;
+    if (!first)                              /* (1.6) and Link's */
+        link_keep();
     const settings_t *const s = settings_rec();
     const uint32_t sum = set_sum_of(s);
     if (set_stored_any && sum == set_stored_sum) {

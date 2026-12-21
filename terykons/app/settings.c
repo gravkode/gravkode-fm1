@@ -489,6 +489,7 @@ void app_init(void)
     set_stored_any = loaded == 1600 || loaded == (int)sizeof set;   /* (an older record, or none: SAVE writes this one) */
     preset_store_init(&user_presets);
     song_init();                             /* (1.5) */
+    link_init();                             /* (1.6) */
     {   /* 0.21 bank remains intact; interrupted imports resume at the next boot, before audio starts. */
         uint8_t legacy[1296] __attribute__((aligned(4)));
         const int size = plat_store_load(OBJ_PRESETS, legacy, sizeof legacy);

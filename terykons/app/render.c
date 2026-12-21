@@ -276,7 +276,15 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
     seq_event_t ev[SEQ_EVENTS];
     sidechain_t previous_sc[SYNTH_TRACKS];
     if (seq.next_ready) memcpy(previous_sc, seq.pat.sc, sizeof previous_sc);
+    link_block(n);                           /* (1.6: Ableton Link leads) */
+#ifdef PLAT_HOST
+    const uint32_t count0 = seq.playing ? seq.count : 0u;
+    const int32_t due0 = seq.playing ? seq.due_q8 : seq.start_q8;
+#endif
     const uint32_t ne = seq_block(&seq, n, ev, SEQ_EVENTS);
+#ifdef PLAT_HOST
+    link_bar_check(count0, due0);
+#endif
     uint32_t pos = 0, k = 0;
     {                                        /* (0.63) another pattern came in (a queued one, in this block): the
                                               * locks and sound each track has are the old one's. A track with a

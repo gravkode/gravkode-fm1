@@ -324,7 +324,9 @@ static void scene_home(int32_t dy, uint32_t now)
         draw_sky(SC_GROUND + 1, 0, now);
         if (n > 0.0f)
             sc_ribbon(1.0f, now, (ui.level[0] + ui.level[1] + ui.level[2] + ui.level[3]) * 0.25f);
+        link_yield();                        /* (1.6: Link's packets meanwhile) */
         sc_works(n, now);
+        link_yield();
     }
     {                                        /* the horizon, flaring at each kick; the plain */
         const float kick = sky_flare(LOOK_KICK, now, 120.0f);
@@ -356,6 +358,7 @@ static void scene_home(int32_t dy, uint32_t now)
             if (!track_used(t))
                 continue;
             const int muted = seq.mute >> t & 1u;
+            link_yield();
             if (row)
                 sc_terricon(FX[t], SC_FRONT, hgt[t] * 1.1f + 6.0f, hgt[t], TRACK_HUE[t], 11u + t, amp[t], n, 0.0f,
                             muted, t == track_sel);
@@ -486,7 +489,9 @@ static void scene_lake(int32_t top, int32_t shore, int32_t foot, int32_t dy, uin
         }
     }
     sc_turn_follow(now);
+    link_yield();                            /* (1.6: Link's packets meanwhile) */
     sc_far_mine(hz, 54, 138, base, n);
+    link_yield();
     sc_motion(now);
     for (int32_t y = hz; y < shore; y++)     /* the far bank */
         if (sc_row(y)) {
@@ -502,6 +507,7 @@ static void scene_lake(int32_t top, int32_t shore, int32_t foot, int32_t dy, uin
     }
     for (uint32_t row = 0; row < 2u; row++) {
         for (uint32_t i = 0; i < 4u; i++) {
+            link_yield();
             const uint32_t t = SC_ORDER[row][i];
             if (!track_used(t))
                 continue;
@@ -524,6 +530,7 @@ static void scene_lake(int32_t top, int32_t shore, int32_t foot, int32_t dy, uin
     {                                        /* the water: all of it mirrored */
         const uint16_t water = n > 0.0f ? RGB(3, 7, 20) : RGB(50, 82, 118);
         for (int32_t y = shore; y < foot; y++) {
+            link_yield();
             if (!sc_row(y))
                 continue;
             const int32_t k = y - shore + 1, src = shore - k;

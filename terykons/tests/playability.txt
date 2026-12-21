@@ -37,6 +37,8 @@ tap GLO
 wait 50
 tap GLO
 wait 50
+tap GLO
+wait 50
 wait 1100
 expect page 7
 shot debug.png

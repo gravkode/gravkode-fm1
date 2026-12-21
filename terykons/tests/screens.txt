@@ -104,9 +104,11 @@ wait 1400
 shot screen-usb.png
 turn K1 -1
 # (0.63) BT (GLO again): Bluetooth MIDI, off as it comes (its picture is the last but one, switched on: taken here it
-# would move every later picture's moment)
+# would move every later picture's moment), and LINK (1.6)
 tap GLO
-wait 400
+wait 200
+tap GLO
+wait 180
 # SCREEN (GLO again, 0.25.1): THEME, every palette's swatch under it, the one shown framed
 tap GLO
 wait 920
@@ -834,7 +836,7 @@ wait 30
 tap GLO
 wait 30
 press GLO
-turn SELECT 2
+turn SELECT 3
 release GLO
 wait 30
 expect page 23
@@ -956,6 +958,29 @@ tap PLAY
 wait 200
 tap HOME
 wait 30
+# (1.6) LINK, after the others (its seconds on the cable would move every later picture's moment): GLO, round to it, K1 right: over the
+# USB cable, the computer's end up; off again after the picture
+tap HOME
+wait 60
+turn SELECT -7
+wait 60
+tap GLO
+wait 30
+press GLO
+turn SELECT -7
+turn SELECT 5
+release GLO
+wait 60
+expect page 40
+turn K1 1
+wait 700
+usbnet 1
+wait 8000
+expect abl 1
+shot screen-link.png
+turn K1 -1
+wait 700
+expect abl_on 0
 # (0.36) the splash at power-on: the logo, as the FM-1 draws it
 splash
 shot screen-logo.png

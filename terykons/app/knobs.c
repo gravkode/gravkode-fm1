@@ -390,6 +390,8 @@ static void encoder_turn(uint32_t k, int32_t e)
         if (index == 0u)                     /* (K1 alone) */
             bt_turn(e);
     }
+    else if (knob && active_page == PAGE_LINK)
+        link_turn(index, e);
     else if (knob && active_page == PAGE_DEMOS) {
         if (index == 0u)                     /* (K1 alone) */
             demos_turn(e);

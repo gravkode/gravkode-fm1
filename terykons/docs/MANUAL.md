@@ -82,6 +82,7 @@ FM-1's own panel and screen; the settings and the pattern stay across a power cy
 - **Record every track into a computer:** over USB the FM-1 is a sound card of ten inputs: the mix and each track on
   its own (section 10).
 - **Back up everything:** the site's companion page, over USB (section 9).
+- **Play in time with Ableton Live or a phone:** GLO until LINK, K1 to the right (section 4, LINK).
 - **Follow a MIDI clock:** GLO to its MIDI page, K3 CLOCK to IN (section 4).
 - **Play it from a computer or a phone without a cable:** GLO until BT, K1 to the right; then pick Terykons and its
   four digits (Terykons 1899, say) among the computer's or the phone's Bluetooth MIDI devices (section 10).
@@ -206,7 +207,7 @@ From the top:
 | HOME | Home: from every page HOME's terricons (every track); on them, TEMPO (TEMPO, SWING, LENGTH); again PATTERN (what this pattern has of its own); again SONG (the patterns in order); again the terricons. From step mode, on any page: the terricons, step mode off. Hold HOME and a white key: choose a pattern (several one after another: a chain); with OCT-, OCT+, REC: copy, paste, clear it (paste and clear pressed twice); with EDIT: reload it, as last saved (pressed twice); with SEQ: undo (section 5) |
 | LFO | The MOD page: the selected synth track's LFO RATE, LFO DEPTH, LFO DEST |
 | ENV | The ENV page: the selected synth track's ATTACK, DECAY, RELEASE; again ENV 2: its SUSTAIN, CURVE, RANGE |
-| GLO | The GLO page: VOICES, VELOCITY, METRONOME; again MIDI (the tracks' channels, IN, CLOCK); again USB (the computer's inputs, the mix and each track on its own); again BT (Bluetooth MIDI, on or off); again SCREEN (THEME, the screen's colours; SKY; SHOW, the show, section 5); again DEMOS (the demos back into the empty patterns); again DEBUG (section 11). From another page it opens the one shown last. Hold GLO and turn SELECT to jump to any of them |
+| GLO | The GLO page: VOICES, VELOCITY, METRONOME; again MIDI (the tracks' channels, IN, CLOCK); again USB (the computer's inputs, the mix and each track on its own); again BT (Bluetooth MIDI, on or off); again LINK (Ableton Link: one tempo and beat with Live and other apps); again SCREEN (THEME, the screen's colours; SKY; SHOW, the show, section 5); again DEMOS (the demos back into the empty patterns); again DEBUG (section 11). From another page it opens the one shown last. Hold GLO and turn SELECT to jump to any of them |
 | FX | The effect's pages, again for the next: HALL, TAPE, ECHO, MASTER (section 7), GLUE, EQ (section 4); held with SELECT, a jump. Half lit while the effect runs |
 | ARP | The selected synth track's arpeggiator: ARP (MODE, RATE, OCTAVES), again ARP 2 (GATE, HOLD), again RANDOM: the track's steps varied by chance (section 4); on a drum track RANDOM at once. Held with SELECT, a jump. Half lit while the arp is on |
 | EDIT | The sound: the selected track's sound pages, OSC → extra sound pages → FILTER → FLT MOD → CHARACTER → SUB → UNISON → OUTPUT and round, opening on the one last shown; a drum track's DRUM → SHAPE → CLICK → OUTPUT. Hold EDIT and turn SELECT to jump through them (a 6-OP FM bank has 9 or 18). Held with a white key: that step's locks cleared (section 5). In step mode the white keys stay the steps on these pages: a step held and a knob turned locks it. Held alone for 0.4 s: its hint (below); let go then, nothing |
@@ -852,7 +853,7 @@ Back up before downgrading. Firmware 0.67 cannot read patterns saved by 0.68.
 
 ### GLO (GLO)
 
-![The GLO page: its tabs GLO, MIDI, USB, BT, SCREEN, DEMOS, DEBUG, GLO filled; the voices of S1..S4 and those free, S1's VOICES MONO, VELOCITY ON, METRONOME REC; under them ID and VER, the package's identity and the firmware's version](img/screen-glo.png "The GLO page")
+![The GLO page: its tabs GLO, MIDI, USB, BT, LINK and on, GLO filled; the voices of S1..S4 and those free, S1's VOICES MONO, VELOCITY ON, METRONOME REC; under them ID and VER, the package's identity and the firmware's version](img/screen-glo.png "The GLO page")
 
 The firmware and its global settings:
 
@@ -911,6 +912,49 @@ the next start, with the settings. Beside ON, the link in a word; under the NAME
 
 BLUETOOTH CONNECTED and BLUETOOTH DISCONNECTED are said as the link comes and goes. One computer or phone at a
 time. The page has one knob, K1.
+
+### LINK (GLO again)
+
+![GLO's LINK page, LINK filled in the tabs: ON, ALONE; USB CABLE, CONNECTED and the FM-1's address; under it what to switch on in Live](img/screen-link.png "The LINK page")
+
+GLO again opens LINK, **Ableton Link**: the FM-1, Ableton Live, music apps and other FM-1s share one tempo and one beat,
+and start and stop together. There is no master and nothing to set up between them: whoever turns the tempo turns it for
+all.
+
+| Knob | Setting | Values |
+| --- | --- | --- |
+| K1 | LINK | OFF (left, as it comes), ON |
+| K2 | OVER | What the FM-1 reaches the others over: USB CABLE (as it comes), WI-FI (your router's), OWN WI-FI (the FM-1's own network) |
+
+What the knobs were left at is done half a second later. Beside ON, the page says CONNECTING, then ALONE or how many
+others there are (1 PEER, 2 PEERS), and AT THE BAR or PLAYING. Both settings are kept by themselves when the FM-1 is
+stopped, or with SAVE.
+
+**With a computer, over the cable (USB CABLE).** Turn K1 to ON: the computer sees a network adapter beside the FM-1's
+sound and MIDI. USB comes back anew for it, about a second, so turn LINK on before you record. The first link takes 10
+to 20 seconds: the computer gives the adapter an address. On a Mac nothing has to be installed; other computers are not
+tested yet. In Ableton Live: Preferences, Link Tempo MIDI: Show Link Toggle on, Start Stop Sync on; then press **Link** at
+the top left. If the computer's firewall asks about Live, allow it.
+
+**Over your Wi-Fi (WI-FI).** The FM-1 has no letters to type a password with, so it gets the network from the computer
+once: connect it by USB, open the site's [Wi-Fi page](https://gravkode.github.io/gravkode-fm1/wifi/) in Chrome or Edge, pick
+the network and type its password there. From then on it joins by itself. It hears 2.4 GHz networks only. The FM-1 keeps
+up to four networks, and a key made from each password, not the password.
+
+**Without a router (OWN WI-FI).** The FM-1 makes a network of its own, FM1- and four characters; its name and password are on
+the page. Join it from the phone or the computer, and switch Link on in the app. This network has no Internet.
+
+With LINK on:
+
+- **PLAY** alone starts at once. With others in the session it waits for the next bar (PLAY AT THE BAR) and starts them
+  too; PLAY again before the bar calls it off. When another starts, the FM-1 comes in at the same bar. STOP stops
+  everyone. An app whose start and stop sync is off shares the tempo and the beat only.
+- **The tempo:** TEMPO on the FM-1 turns everyone's, by whole BPM. A session at 125.5 plays at 125.5 here too; the screen
+  shows 126. The FM-1 takes the tempo of a session it joins.
+- **MIDI clock:** one coming in is not followed while LINK leads; the clock going out goes on, in time with the session.
+- **The network lost:** the FM-1 plays on at the tempo it had, and joins again when the network is back.
+
+### SCREEN (GLO again)
 
 GLO again opens **SCREEN**: K1 THEME picks the screen's colours, at once, from eleven palettes: AMBER MONO (as it
 comes), TEAL, AMBER, CYAN, ICE, GREEN, LIME, VIOLET, PINK, RED and MONO, each shown under the knobs as a swatch of its
@@ -1830,7 +1874,8 @@ an FM-1 and macOS, every frame, the output playing); computers other than a Mac 
 ten inputs read alike through CoreAudio's audio unit, a raw HAL IOProc and a stereo client, in Ableton Live 11 (its
 Mic Mode Standard) and in iZotope RX.
 
-Terykons has no Bluetooth audio and no WiFi.
+**Ableton Link** (section 4, LINK) needs no MIDI: the tempo, the beat and start and stop go over the network, the USB
+cable's or a Wi-Fi. Terykons has no Bluetooth audio, and no sound over Wi-Fi.
 
 ---
 
@@ -1925,6 +1970,10 @@ Bluetooth MIDI devices (a Mac's Audio MIDI Setup, a MIDI app's own list on a pho
 Bluetooth devices. CONNECTED already: something else has it, and it takes one at a time. FAILED: K1 left and right,
 or switch the FM-1 off and on.
 
+**LINK stays ALONE, or CONNECTING:** over the cable give the computer 20 seconds, then look at Live: Link on at the top left,
+Start Stop Sync on in its Preferences, the computer's firewall letting Live through. Over Wi-Fi the computer or the phone
+must be in the same network as the FM-1; guest networks often keep their devices apart. "not found": a 5 GHz network, or too far away.
+
 **The knobs or keys read wrong:** hold OCT- and OCT+ while switching on, for the panel's setup.
 
 ---
@@ -1932,10 +1981,14 @@ or switch the FM-1 off and on.
 ## 13. Credits and licences
 
 - Terykons is built on **fm1-base** (Charles Vestal) and **felucca-bsp** (Leo Kuroshita, Hügelton Instruments),
-  MPL-2.0.
+  MPL-2.0. Its Wi-Fi and its Link are by Henri David,
+  Link after the source of Ableton's own library (Copyright 2016 Ableton AG).
+- **The firmware as a whole is under the GNU General Public License, version 3 (GPL-3.0-only),** because its Link is.
+  Terykons' own files stay under MPL-2.0, each as its first line says. The source: the site's front page links to it.
 - Its sound engines are **Mutable Instruments Plaits**, its reverb and tape colours **Mutable Instruments Beads**, and their library
   **stmlib**, by Émilie Gillet, under the MIT License; the notices are in the source
   (`terykons/vendor/plaits/LICENSE`, `terykons/vendor/beads/LICENSE`) and on the site's front page.
 - The fonts are Barlow (SIL Open Font License).
 
-M-VAVE and FM-1 are trademarks of their owners. Terykons is not affiliated with M-VAVE or Mutable Instruments.
+M-VAVE and FM-1 are trademarks of their owners, Ableton and Link of Ableton AG. Terykons is not affiliated with M-VAVE,
+Mutable Instruments or Ableton.

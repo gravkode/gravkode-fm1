@@ -302,8 +302,8 @@ static void knob_page(uint32_t page, uint32_t i, knob_t *k)
         k->frac = (int32_t)theme_at() * 25600 / (int32_t)(THEMES - 1u);
         return;
     }
-    if (page == PAGE_USB || page == PAGE_DEMOS || page == PAGE_BLE) {   /* (0.42; 0.45: no knob;
-                                              * DEMOS' K1, BT's: no dial) */
+    if (page == PAGE_USB || page == PAGE_DEMOS || page == PAGE_BLE || page == PAGE_LINK) {   /* (0.42; 0.45: no
+                                              * knob; DEMOS' K1, BT's, LINK's: no dial) */
         k->name = PARAM_NAME[page][i];
         k->frac = KNOB_NONE;
         return;
@@ -546,7 +546,7 @@ static int32_t knob_row(int32_t *h, int32_t *r)
 {
     if (curve_page()) { *h = 56; *r = 10; return 88; }
     *h = active_page == PAGE_GLO || active_page == PAGE_MIDI || active_page == PAGE_USB || active_page == PAGE_SCREEN ||
-         active_page == PAGE_DEMOS || active_page == PAGE_BLE || active_page == PAGE_PATTERN ? 84 : 96;
+         active_page == PAGE_DEMOS || active_page == PAGE_BLE || active_page == PAGE_LINK || active_page == PAGE_PATTERN ? 84 : 96;
     *r = 17;
     return 46;
 }
@@ -724,7 +724,7 @@ static int animate_dials(uint32_t now)
     if (!(IS_SOUND_PAGE(active_page) || active_page == PAGE_MOD || IS_ENV_PAGE(active_page) || IS_FX_PAGE(active_page) ||
           IS_ARP_PAGE(active_page) || IS_HOME_PAGE(active_page) ||
           active_page == PAGE_GLO || active_page == PAGE_MIDI || active_page == PAGE_USB ||
-          active_page == PAGE_SCREEN || active_page == PAGE_DEMOS || active_page == PAGE_BLE ||
+          active_page == PAGE_SCREEN || active_page == PAGE_DEMOS || active_page == PAGE_BLE || active_page == PAGE_LINK ||
           IS_MIXER_PAGE(active_page)) ||
         ui.splash_until || list_open()) return 0;
     if ((active_page == PAGE_MOD || IS_ENV_PAGE(active_page)) && SYNTH_IS_DRUM(track_sel))
@@ -749,7 +749,7 @@ static int animate_dials(uint32_t now)
         } else ui.dial_q8[i] = target;
     }
     ui.dial_at = now;
-    if (active_page == PAGE_USB || active_page == PAGE_DEMOS || active_page == PAGE_BLE)   /* (0.45: none) */
+    if (active_page == PAGE_USB || active_page == PAGE_DEMOS || active_page == PAGE_BLE || active_page == PAGE_LINK)   /* (0.45: none) */
         ui.dial_dirty = 0;
     if (!ui.dial_dirty) return 0;
     /* One tile per frame even when a preset changes all values at once. */

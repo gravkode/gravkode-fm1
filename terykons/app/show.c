@@ -167,6 +167,7 @@ static void draw_show(int32_t dy, uint32_t now)
         for (uint32_t t = 0; t < SEQ_TRACKS; t++)
             lv[t] = (float)sh.lv[i][t] * (1.0f / 200.0f);
         show_row(dy, (float)(now - sh.at[i]) / step, lv, ground, day);
+        link_yield();                        /* (1.6: Link's packets meanwhile) */
     }
     {
         float lv[SEQ_TRACKS];

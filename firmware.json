@@ -3,9 +3,9 @@
   "id": "terykons",
   "name": "Terykons",
   "author": "GRAVCODE",
-  "license": "MPL-2.0",
+  "license": "GPL-3.0-only",
   "tagline": "Hybrid DSP synthesizer for M-VAVE FM-1",
-  "description": "Terykons turns the M-VAVE FM-1 into a hybrid DSP synthesizer and groovebox: four synth tracks on Plaits' 24 engines and four drum tracks, a sequencer of 64 steps with parameter locks, chains, an arpeggiator, a reverb and an echo after Beads, a mixer with pans, and a show of terricons for the screen. Over USB it is a sound card with the mix and every track on an input of its own, for a multitrack in a DAW.",
+  "description": "Terykons turns the M-VAVE FM-1 into a hybrid DSP synthesizer and groovebox: four synth tracks on Plaits' 24 engines and four drum tracks, a sequencer of 64 steps with parameter locks, chains, an arpeggiator, a reverb and an echo after Beads, a mixer with pans, and a show of terricons for the screen. Over USB it is a sound card with the mix and every track on an input of its own, for a multitrack in a DAW, and it plays in time with Ableton Live and other apps by Ableton Link, over the USB cable or Wi-Fi.",
   "tags": ["synth", "groovebox", "sequencer", "drum-machine", "fm", "midi"],
   "install": "https://gravkode.github.io/gravkode-fm1/install/",
   "site": "https://gravkode.github.io/gravkode-fm1/",
@@ -14,7 +14,7 @@
   "hardware": {
     "models": ["FM-1"],
     "flash": ["856014", "B36014"],
-    "features": ["bluetooth-midi", "usb-audio-in", "usb-audio-out", "second-core", "velocity", "pressure", "screen-reader", "companion"]
+    "features": ["bluetooth-midi", "usb-audio-in", "usb-audio-out", "wifi", "second-core", "velocity", "pressure", "screen-reader", "companion"]
   },
-  "credits": "Firmware by GRAVCODE. Built on fm1-base. Sound engines: Mutable Instruments Plaits; reverb and tape from Mutable Instruments Beads; both by Émilie Gillet (MIT)."
+  "credits": "Firmware by GRAVCODE. Built on fm1-base. Sound engines: Mutable Instruments Plaits; reverb and tape from Mutable Instruments Beads; both by Émilie Gillet (MIT). Wi-Fi and Ableton Link by Henri David (GPL-3.0-only)."
 }

@@ -288,6 +288,7 @@ static const uint8_t TABS_GLO[] = {PAGE_GLO, PAGE_MIDI, PAGE_USB,
 #if FM1B_BLE
                                    PAGE_BLE,     /* (0.63; a build without Bluetooth: no page) */
 #endif
+                                   PAGE_LINK,    /* (1.6) */
                                    PAGE_SCREEN, PAGE_DEMOS, PAGE_DEBUG};
 static const uint8_t TABS_FX[] = {PAGE_FX_HALL, PAGE_FX_TAPE, PAGE_FX_ECHO, PAGE_MASTER, PAGE_GLUE, PAGE_EQ};
 static const uint8_t TABS_ARP[] = {PAGE_ARP, PAGE_ARP_2, PAGE_RANDOM};

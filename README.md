@@ -15,7 +15,9 @@ reverb, all on the FM-1's own panel and screen.
 
 ---
 
-Current version **1.5.0**: songs. HOME a fourth time opens **SONG**, a list of up to 64 rows: a pattern, how many times it plays and the tracks muted in it. Press white keys to add patterns in order, PLAY plays them from the row you choose, and REC records a song as you play it live. It is saved by itself and goes into the computer's backup. [How](terykons/docs/MANUAL.md#song-home-a-fourth-time) · [1.5.0](terykons/docs/RELEASE_1.5.0.md)
+Current version **1.6.0**: Ableton Link. The FM-1 shares one tempo, one beat and start and stop with Ableton Live, music apps on a phone and other FM-1s: over the USB cable, your Wi-Fi or a network of its own. Turn it on in GLO, on the new **LINK** page. It is off until you do, and everything plays as before. The firmware as a whole is under the GPL-3.0 from this version. [How](terykons/docs/MANUAL.md#link-glo-again) · [1.6.0](terykons/docs/RELEASE_1.6.0.md)
+
+1.5.0: songs. HOME a fourth time opens **SONG**, a list of up to 64 rows: a pattern, how many times it plays and the tracks muted in it. Press white keys to add patterns in order, PLAY plays them from the row you choose, and REC records a song as you play it live. It is saved by itself and goes into the computer's backup. [How](terykons/docs/MANUAL.md#song-home-a-fourth-time) · [1.5.0](terykons/docs/RELEASE_1.5.0.md)
 
 1.4.0: the whole mix, finished on the FM-1. FX has two new pages. **GLUE** is a compressor that makes drums, bass and synths sit together and keeps the loudness; **EQ** has LOW, MID and HIGH, with the curve on the screen. Until you turn them, everything sounds as before. [How](terykons/docs/MANUAL.md#glue-eq-fx) · [1.4.0](terykons/docs/RELEASE_1.4.0.md)
 
@@ -298,6 +300,10 @@ The tests (`terykons/tests/`): `basic.txt` (keys, octave, saving, MIDI), `engine
   Émilie Gillet, MIT License ([terykons/vendor/plaits/LICENSE](terykons/vendor/plaits/LICENSE),
   [terykons/vendor/beads/LICENSE](terykons/vendor/beads/LICENSE)); what else is vendored and under which licence:
   [terykons/vendor/README.md](terykons/vendor/README.md).
-- Terykons' own code: MPL-2.0.
+- Wi-Fi and **Ableton Link** in fm1-base are by Henri David; Link follows the source of Ableton's own library
+  (Copyright 2016 Ableton AG) and is GPL-3.0-only.
+- **The firmware as a whole: GPL-3.0-only** ([LICENSE](LICENSE)), because its Link is. Terykons' own files stay under
+  MPL-2.0, each as its first line says ([LICENSES/MPL-2.0.txt](LICENSES/MPL-2.0.txt)).
 
-M-VAVE and FM-1 are trademarks of their owners. Terykons is not affiliated with M-VAVE or Mutable Instruments.
+M-VAVE and FM-1 are trademarks of their owners, Ableton and Link of Ableton AG. Terykons is not affiliated with M-VAVE,
+Mutable Instruments or Ableton.

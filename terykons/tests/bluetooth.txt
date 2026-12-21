@@ -18,7 +18,7 @@ wait 30
 expect_out USB 90 35 64
 expect_no_out BLE 90 35 64
 expect room_ble 0
-# GLO four times: BT, the fourth of GLO's seven
+# GLO four times: BT, the fourth of GLO's eight
 tap GLO
 wait 30
 tap GLO
@@ -29,8 +29,8 @@ tap GLO
 wait 30
 expect page 26
 expect tab 3
-expect tabs 7
-said PAGE BT, 4 OF 7
+expect tabs 8
+said PAGE BT, 4 OF 8
 shot bt-off.png
 # K2, K3: nothing; K1 left: off as it is
 turn K2 1

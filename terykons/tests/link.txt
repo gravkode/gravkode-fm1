@@ -1,0 +1,275 @@
+# Ableton Link (1.6): GLO's LINK, after BT. Off as it comes (and after an update); K1 LINK, K2 OVER: the USB cable, a
+# router's Wi-Fi, the FM-1's own. The tempo, the beat and start and stop shared with the others in the session, both ways;
+# PLAY waits for their bar, and starts at once alone. Its record is its own (no settings byte), kept when stopped a while
+# or with SAVE. The network is the simulator's (host/wifi_air.c): its clock counts whole ms, hence the bars' tolerance.
+#   terykons/build/host/terykons_host terykons/tests/link.txt terykons/build/host
+wifi_net HOSTNET password1 6
+link_peer 133
+wait 600
+listen
+expect abl 0
+expect abl_on 0
+expect wifi_mode 0
+expect usbnet 1
+# GLO five times: LINK
+tap GLO
+wait 30
+tap GLO
+wait 30
+tap GLO
+wait 30
+tap GLO
+wait 30
+tap GLO
+wait 60
+expect page 40
+expect tab 4
+said PAGE LINK, 5 OF 8
+shot link-off.png
+# K1 right: ON, over the cable as it comes: the adapter shown once the knob rests, not before; K3 nothing
+turn K1 1
+wait 60
+said LINK ON
+expect abl_on 1
+expect usbnet 1
+wait 700
+expect usbnet 2
+expect abl 0
+turn K3 1
+wait 60
+shot link-cable-waiting.png
+# the computer's end up, nobody there: Link leads alone, at the FM-1's tempo; PLAY starts at once, on the session's bar
+usbnet 1
+wait 8000
+expect usbnet 3
+expect usbnet_ip_first 169
+expect abl 1
+expect link_peers 0
+expect seq_bpm 120
+expect link_bpm_x10 1200
+shot link-cable.png
+tap PLAY
+wait 60
+expect seq_playing 1
+expect link_playing 1
+wait 6300
+expect abl_bar_us <1100
+expect abl_clk_us <30
+tap PLAY
+wait 60
+expect seq_playing 0
+expect link_playing 0
+# the tempo turned: the session's too
+tap HOME
+wait 30
+tap HOME
+wait 30
+expect page 16
+turn K1 5
+wait 100
+expect seq_bpm 125
+expect link_bpm_x10 1250
+# K1 left: off, the adapter gone, the tempo stays
+tap GLO
+wait 60
+expect page 40
+turn K1 -1
+wait 800
+expect abl 0
+expect usbnet 1
+expect seq_bpm 125
+# OVER: WI-FI; ON: the radio starts, no network kept yet
+turn K2 1
+wait 60
+said OVER WI-FI
+turn K1 1
+wait 4000
+expect abl_over 1
+expect wifi_mode 1
+expect usbnet 1
+expect abl 0
+shot link-wifi-none.png
+# the network given over USB: joined, the peer's session taken: its tempo, 133
+wifi scan
+wait 2500
+wifi join HOSTNET password1
+wait 9000
+expect wifi_state 5
+expect abl 1
+expect link_peers 1
+expect peer_peers 1
+expect seq_bpm 133
+said LINK 1 PEER
+shot link-wifi.png
+# PLAY with a peer: at the next bar; PLAY again cancels
+wait 400
+tap PLAY
+expect abl_armed 1
+expect seq_playing 0
+said PLAY AT THE BAR
+tap PLAY
+expect abl_armed 0
+said PLAY CANCELLED
+wait 2500
+expect seq_playing 0
+expect peer_playing 0
+tap PLAY
+wait 60
+shot link-armed.png
+wait 2000
+expect seq_playing 1
+expect peer_playing 1
+wait 6000
+expect abl_bar_us <1100
+expect abl_clk_us <30
+# the peer's tempo, while it plays: the steps stay on the bar
+link_peer tempo 100
+wait 8000
+expect seq_bpm 100
+expect link_bpm_x10 1000
+expect abl_bar_us <1100
+expect abl_clk_us <30
+# the FM-1's: the peer's too
+tap HOME
+wait 30
+turn K1 10
+wait 1000
+expect peer_bpm_x10 1100
+wait 6000
+expect abl_bar_us <1100
+expect abl_clk_us <30
+# PLAY: stopped, the peer too; the peer starts and stops it, at its bar
+tap PLAY
+wait 300
+expect seq_playing 0
+expect peer_playing 0
+link_peer play 1
+wait 100
+expect seq_playing 0
+wait 3000
+expect seq_playing 1
+said PLAY LINK
+wait 3000
+expect abl_bar_us <1100
+expect abl_clk_us <30
+link_peer play 0
+wait 300
+expect seq_playing 0
+said STOP LINK
+# MIDI clock in does not lead while Link does
+link_peer tempo 120
+wait 500
+clock 24 30
+wait 100
+expect seq_ext 0
+expect seq_bpm 120
+# REC with the metronome's count: Link's bar is the count
+tap REC
+wait 560
+tap PLAY
+expect abl_armed 1
+wait 2300
+expect seq_playing 1
+expect rec_live 1
+tap PLAY
+wait 200
+tap REC
+wait 60
+tap REC
+wait 60
+expect rec 0
+# the song: PLAY on its page starts it at the bar too
+tap HOME
+wait 30
+tap HOME
+wait 30
+tap HOME
+wait 60
+expect page 39
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+turn SELECT -1
+wait 300
+tap PLAY
+wait 60
+expect abl_armed 1
+expect seq_playing 0
+wait 2300
+expect seq_playing 1
+expect song_on 1
+expect abl_bar_us <1100
+expect abl_clk_us <30
+tap PLAY
+wait 300
+expect seq_playing 0
+expect peer_playing 0
+# kept: stopped and quiet a while, in its record; a restart joins the network kept
+wait 9000
+expect abl_dirty 0
+link_peer play 1
+wait 20
+reboot
+wait 14000
+expect abl_on 1
+expect abl_over 1
+expect wifi_state 5
+expect abl 1
+expect link_peers 1
+# a session that plays already: the FM-1 waits for PLAY, which joins at the bar; PLAY again gives it up, the peer plays on
+expect peer_playing 1
+expect link_playing 1
+expect seq_playing 0
+tap PLAY
+expect abl_armed 1
+tap PLAY
+expect abl_armed 0
+wait 2500
+expect seq_playing 0
+expect peer_playing 1
+# the network gone while it plays: on with the tempo it has, the peers gone; back: Link leads again, no jump, no stop
+tap PLAY
+wait 4000
+expect seq_playing 1
+wifi_net off
+wait 10000
+expect abl 0
+expect link_peers 0
+expect seq_playing 1
+expect seq_bpm 120
+wifi_net HOSTNET password1 6
+link_peer 90
+wait 30000
+expect abl 1
+expect seq_bpm 90
+expect seq_playing 1
+wait 6000
+expect abl_bar_us <1100
+expect abl_clk_us <30
+tap PLAY
+wait 100
+expect seq_playing 0
+# OVER: the FM-1's own network, for a phone; its name and password shown
+tap GLO
+wait 30
+tap GLO
+wait 30
+tap GLO
+wait 30
+tap GLO
+wait 30
+tap GLO
+wait 30
+expect page 40
+turn K2 1
+wait 4000
+expect abl_over 2
+expect wifi_mode 3
+expect usbnet 1
+shot link-own.png
+# off over USB (the site's page): LINK off too
+wifi mode OFF
+wait 200
+expect abl_on 0
+expect abl 0

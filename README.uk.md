@@ -15,7 +15,9 @@
 
 ---
 
-Поточна версія **1.5.0**: пісні. HOME учетверте відкриває **SONG** — список до 64 рядків: патерн, скільки разів він грає, і доріжки, заглушені в ньому. Натискай білі клавіші, щоб додати патерни по порядку; PLAY грає їх із вибраного рядка, а REC записує пісню, поки ти граєш наживо. Вона зберігається сама й потрапляє в резервну копію на комп'ютері. [Як це працює](terykons/docs/MANUAL.uk.md#song-home-учетверте) · [1.5.0](terykons/docs/RELEASE_1.5.0.md)
+Поточна версія **1.6.0**: Ableton Link. FM-1 має спільні темп, долю, старт і стоп з Ableton Live, музичними програмами на телефоні й іншими FM-1: через USB-кабель, твій Wi-Fi або власну мережу. Вмикається в GLO, на новій сторінці **LINK**. Доки не ввімкнеш, усе грає, як раніше. Від цієї версії прошивка загалом поширюється за GPL-3.0. [Як це працює](terykons/docs/MANUAL.uk.md#link-glo-ще-раз) · [1.6.0](terykons/docs/RELEASE_1.6.0.md)
+
+1.5.0: пісні. HOME учетверте відкриває **SONG** — список до 64 рядків: патерн, скільки разів він грає, і доріжки, заглушені в ньому. Натискай білі клавіші, щоб додати патерни по порядку; PLAY грає їх із вибраного рядка, а REC записує пісню, поки ти граєш наживо. Вона зберігається сама й потрапляє в резервну копію на комп'ютері. [Як це працює](terykons/docs/MANUAL.uk.md#song-home-учетверте) · [1.5.0](terykons/docs/RELEASE_1.5.0.md)
 
 1.4.0: увесь мікс доводиться до ладу просто на FM-1. У FX дві нові сторінки. **GLUE** — компресор, який збирає барабани, бас і синти докупи й тримає гучність; **EQ** має LOW, MID і HIGH, а криву видно на екрані. Поки їх не повернеш, усе звучить, як раніше. [Як це працює](terykons/docs/MANUAL.uk.md#glue-eq-fx) · [1.4.0](terykons/docs/RELEASE_1.4.0.md)
 
@@ -307,6 +309,10 @@ python3 base/tools/build.py terykons --web              # емулятор у б
   **stmlib**; авторка — Émilie Gillet, ліцензія MIT ([terykons/vendor/plaits/LICENSE](terykons/vendor/plaits/LICENSE),
   [terykons/vendor/beads/LICENSE](terykons/vendor/beads/LICENSE)); що ще взято зі сторони й під якими
   ліцензіями — [terykons/vendor/README.md](terykons/vendor/README.md).
-- Власний код Terykons — MPL-2.0.
+- Wi-Fi і **Ableton Link** у fm1-base написав Henri David; Link повторює вихідний код бібліотеки Ableton
+  (Copyright 2016 Ableton AG) і поширюється за GPL-3.0-only.
+- **Прошивка загалом — GPL-3.0-only** ([LICENSE](LICENSE)), бо такий її Link. Власні файли Terykons лишаються під MPL-2.0, як
+  сказано в першому рядку кожного ([LICENSES/MPL-2.0.txt](LICENSES/MPL-2.0.txt)).
 
-M-VAVE і FM-1 — товарні знаки їхніх власників. Terykons не пов'язаний із M-VAVE і Mutable Instruments.
+M-VAVE і FM-1 — товарні знаки їхніх власників, Ableton і Link — Ableton AG. Terykons не пов'язаний із M-VAVE,
+Mutable Instruments та Ableton.

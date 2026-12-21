@@ -57,6 +57,13 @@ int app_sysex(const uint8_t *p, uint32_t n);
 #define APP_BLE_AT_BOOT (app_ble_on())
 int app_ble_on(void);
 
+/* (1.6) Wi-Fi and Ableton Link (fm1.toml wifi, link, wifi_ap, usb_net): the networks kept and the mode are app/link.c's
+ * record, in two sectors of its own (LINK_REC_LO), not a store object (none left) */
+#define APP_WIFI_STORE
+#define APP_BLIT_GAP                     /* (1.6) app_blit_gap: Link's packets between a frame's strips (app/link.c) */
+uint8_t *app_wifi_store(void);
+void app_wifi_store_dirty(void);
+
 /* Object 2 holds the old 0.21 preset bank, retained for resumable migration. New expanded presets use their own
  * log E5000..ED000 (presets/store.c). Settings, panel calibration, legacy SEQ/DRUMS and the pattern bank keep
  * their addresses. No OBJ_BLE (0.10..0.62: no radio; 0.63: Bluetooth's record is ble/rec.c's sector, 0xD7000). */

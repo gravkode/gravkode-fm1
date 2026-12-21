@@ -736,7 +736,7 @@ static void patterns(void)
     }
     if (song.go && !seq.playing && seq.row_ready && (seq.next == SEQ_NO_PATTERN || seq.next_ready)) {   /* (1.5) */
         song.go = 0;
-        seq.want = SEQ_WANT_PLAY;
+        seq_play();
     }
     if (seq.pattern + 1u != ui.shown_pattern) {   /* switched: said, shown */
         if (!ui.shown_pattern) pattern_fx_in();

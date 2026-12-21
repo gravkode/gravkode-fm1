@@ -9,6 +9,7 @@
 #include "../dsp/sidechain.h"
 
 #define SEQ_STEPS 64u
+#define SEQ_CLOCKS_PER_STEP 6u                         /* MIDI clock: 24 a quarter note */
 #define SEQ_PAGE 16u                     /* steps on a page: the white keys */
 #define SEQ_PAGES (SEQ_STEPS / SEQ_PAGE)
 #define SEQ_NOTES 4u                     /* a step's chord, at most */
@@ -251,6 +252,10 @@ typedef struct {
                                           * app's chains follow them */
     volatile uint8_t want;               /* SEQ_WANT_* */
     volatile uint8_t playing;
+    volatile uint8_t lk;                 /* (1.6) Ableton Link leads: the steps on the session's beat (app/link.c moves
+                                          * due_q8 there each block), a step lk_step_q8 long */
+    volatile int32_t lk_step_q8;
+    int32_t start_q8;                    /* (1.6) a start inside the next block: from its start, samples x 256 */
     volatile uint8_t ext;                /* following MIDI clock in (one came in the last half second) */
     uint8_t all_off;                     /* a MIDI start: the notes sounding end at the next block */
     volatile int32_t step[SEQ_TRACKS];   /* each track's step playing, 0..its length - 1; -1: none yet */
