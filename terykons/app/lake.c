@@ -171,10 +171,15 @@ static inline void lake_px(int32_t x, int32_t y, uint16_t c, uint16_t base, int3
 
 /* the lake, its rows from LAKE_Y down to the page's foot (dy: the canvas's top row less the page's) */
 #include "miner.c"
+#include "bus_page.c"
 static void draw_lake(int32_t dy, uint32_t now)
 {
     if (active_page == PAGE_MASTER) {
         miner_draw(LAKE_Y + dy, now);
+        return;
+    }
+    if (IS_BUS_PAGE(active_page)) {          /* (1.4) */
+        bus_draw(LAKE_Y + dy);
         return;
     }
     const float time = (float)(now % 600000u) * 0.001f;

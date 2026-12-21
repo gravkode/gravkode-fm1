@@ -14,7 +14,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 APP = HERE.parents[1]
 ROOT = APP.parent
-TAGS = ['v0.45.0', 'v0.52.0', 'v0.58.1', 'v0.62.0', 'v0.67.0', 'v0.70.0', 'v0.72.0', 'v0.75.0', 'v0.76.0', 'v0.77.0']
+TAGS = ['v0.45.0', 'v0.52.0', 'v0.58.1', 'v0.62.0', 'v0.67.0', 'v0.70.0', 'v0.72.0', 'v0.75.0', 'v0.76.0', 'v0.77.0', 'v1.3.0']
 # differences that are as meant: (the key, a predicate on the tag's version) -> why
 KNOWN = {'P1.D1.osc2': (lambda v: v < (0, 61), "a drum's third OSC knob was HARMONICS, unread since 0.19; 0.61 made it "
                                                 "BODY/CLEAN, 0 for settings saved before (the manual, Saving)")}

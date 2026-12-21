@@ -294,9 +294,12 @@ static void lights(uint32_t btn, uint32_t keys)
 
 static void page_open(uint32_t k)            /* a page's button: its page (HOME, GLO, FX again: the next one) */
 {
-    if (k == B_FX && IS_FX_PAGE(active_page))   /* FX again: the next of its pages */
-        fx_page = active_page == PAGE_FX_HALL ? PAGE_FX_TAPE : active_page == PAGE_FX_TAPE ? PAGE_FX_ECHO :
-                  active_page == PAGE_FX_ECHO ? PAGE_MASTER : PAGE_FX_HALL;
+    if (k == B_FX)                           /* FX again: the next of its pages, and round */
+        for (uint32_t i = 0; i < sizeof TABS_FX; i++)
+            if (TABS_FX[i] == active_page) {
+                fx_page = TABS_FX[(i + 1u) % sizeof TABS_FX];
+                break;
+            }
     if (k == B_HOME && ui.step_mode) {       /* from step mode (every track): HOME's own view, the one track */
         show_home();
         app_say("HOME", TRACK_NAME[track_sel]);

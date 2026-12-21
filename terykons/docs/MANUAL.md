@@ -44,7 +44,7 @@ FM-1's own panel and screen; the settings and the pattern stay across a power cy
    D4 drums. ALGO picks the track's engine; PRESET goes through its sounds, every engine's, each heard as you turn.
    OCT- and OCT+ change the octave.
 3. **Shape the sound.** EDIT opens the sound's pages (OSC first; EDIT again for the next). K1–K4 follow the labels on screen. ENV is the envelope, LFO the modulation, FX the effect (HALL, TAPE,
-   ECHO, MASTER), SEL the mixer.
+   ECHO) and the whole mix (MASTER, GLUE, EQ), SEL the mixer.
 4. **Make a beat.** SEQ turns on step mode: every track's 16 steps on the screen, and the white keys are the
    selected track's steps. Tap a key to put its step on or off; the first eight black keys pick the track. PLAY
    starts and stops. Hold a step and turn K1, K2, K3 for its note, its velocity, how long it lasts.
@@ -67,6 +67,7 @@ FM-1's own panel and screen; the settings and the pattern stay across a power cy
   step. REC again to finish (section 5).
 - **Set a track's length:** hold SEQ and press the white key of its last step (in step mode, OCT+ first for steps 17
   to 64), or turn K3 LENGTH on HOME, TEMPO or the grid.
+- **Make the mix sit together:** FX until GLUE, K1 until the needle moves 2 to 4 DB on the loud hits (section 4).
 - **Swing:** K2 on HOME, TEMPO or the grid swings the selected track; with SEQ held, every track.
 - **Tap the tempo:** HOME, then HOME again: TEMPO. Tap any key on the beat.
 - **Chain patterns:** hold HOME and press several white keys one after another; they play in turn (section 5).
@@ -163,7 +164,7 @@ From the top:
   on USB power. Terykons starts on HOME, the terricons (section 5).
 - **The tabs:** the pages of the open page's button, side by side, the one you are on filled in the theme's colour:
   EDIT's are the selected track's sound pages (OSC, the engine's own, a synth track's FILTER, FLT MOD, CHARACTER, SUB and UNISON, OUTPUT),
-  GLO's GLO, MIDI, USB, BT, SCREEN, DEMOS and DEBUG, FX's HALL, TAPE, ECHO and MASTER, ARP's ARP, ARP 2 and RANDOM, SEL's MIXER, PAN,
+  GLO's GLO, MIDI, USB, BT, SCREEN, DEMOS and DEBUG, FX's HALL, TAPE, ECHO, MASTER, GLUE and EQ, ARP's ARP, ARP 2 and RANDOM, SEL's MIXER, PAN,
   FILTER, SIDECHAIN and SC TIME, HOME's HOME, TEMPO and PATTERN (HOME's terricons have none: the whole screen is theirs), ENV's ENV and ENV 2;
   LFO's one. When the names do not fit in equal widths, each tab is as wide as its name. A 6-OP FM
   bank's 18 DEEP pages do not fit: a window of them round the one you are on, < and > at its ends, its place of how
@@ -205,7 +206,7 @@ From the top:
 | LFO | The MOD page: the selected synth track's LFO RATE, LFO DEPTH, LFO DEST |
 | ENV | The ENV page: the selected synth track's ATTACK, DECAY, RELEASE; again ENV 2: its SUSTAIN, CURVE, RANGE |
 | GLO | The GLO page: VOICES, VELOCITY, METRONOME; again MIDI (the tracks' channels, IN, CLOCK); again USB (the computer's inputs, the mix and each track on its own); again BT (Bluetooth MIDI, on or off); again SCREEN (THEME, the screen's colours; SKY; SHOW, the show, section 5); again DEMOS (the demos back into the empty patterns); again DEBUG (section 11). From another page it opens the one shown last. Hold GLO and turn SELECT to jump to any of them |
-| FX | The effect's pages, again for the next: HALL, TAPE, ECHO, MASTER (section 7); held with SELECT, a jump. Half lit while the effect runs |
+| FX | The effect's pages, again for the next: HALL, TAPE, ECHO, MASTER (section 7), GLUE, EQ (section 4); held with SELECT, a jump. Half lit while the effect runs |
 | ARP | The selected synth track's arpeggiator: ARP (MODE, RATE, OCTAVES), again ARP 2 (GATE, HOLD), again RANDOM: the track's steps varied by chance (section 4); on a drum track RANDOM at once. Held with SELECT, a jump. Half lit while the arp is on |
 | EDIT | The sound: the selected track's sound pages, OSC → extra sound pages → FILTER → FLT MOD → CHARACTER → SUB → UNISON → OUTPUT and round, opening on the one last shown; a drum track's DRUM → SHAPE → CLICK → OUTPUT. Hold EDIT and turn SELECT to jump through them (a 6-OP FM bank has 9 or 18). Held with a white key: that step's locks cleared (section 5). In step mode the white keys stay the steps on these pages: a step held and a knob turned locks it. Held alone for 0.4 s: its hint (below); let go then, nothing |
 | SEL | The MIXER (section 4), from every page; SEL again: PAN (each track's place from left to right); again: FILTER (each track's filter, LP or HP), then SIDECHAIN and SC TIME, then back to the page it was opened on (step mode as it was; from a sound page, the selected track's own, even if another track was chosen meanwhile). The keys mute and solo there in step mode too; a step held as SEL goes down: the mixer's knobs lock on it (section 5). Held while the song plays: a FILL, until it is let go, and no page changes (section 5) |
@@ -298,7 +299,7 @@ A small square marks such a pattern: by its number in the header, and in the lis
 reload, undo and the computer's backup take its own parts along with the steps. Clearing the pattern gives them all
 back to the song. The demos come with an EFFECT and a TEMPO of their own.
 
-Mutes, the arps and MASTER (DRIVE, WARMTH, MIX) are always the song's. SWING, LENGTH, SPEED, locks and SIDECHAIN are
+Mutes, the arps, MASTER (DRIVE, WARMTH, MIX), GLUE and EQ are always the song's. SWING, LENGTH, SPEED, locks and SIDECHAIN are
 always the pattern's.
 
 Terykons 1.1.1 and 1.2.0 open a pattern with its own SOUND or MIXER with every step and lock, and play it with the song's.
@@ -909,6 +910,37 @@ GLO once more opens DEBUG, the two cores' timings (section 11).
 
 The first three pages show the lake. The fourth FX page is **MASTER**. K1 DRIVE takes the stereo mix from soft saturation into heavy distortion above 65. K2 WARMTH softens the highs. K3 MIX blends in the processed sound. Like a track's DRIVE, its curve works at twice the sound's rate, so high notes stay clean. Zero DRIVE or MIX bypasses it. SAVE keeps these controls across patterns. Processing follows HALL and ECHO on the stereo output and USB 1–2. USB 3–10 stay dry. The miner’s expression follows DRIVE.
 
+### GLUE, EQ (FX)
+
+![The GLUE page: the gauge's needle at 3.2 DB, beside it the seam pressed between two layers of rock; GLUE 60, ATTACK 10 MS, RELEASE AUTO, MIX 100%](img/screen-glue.png "GLUE") ![The EQ page: the curve over the frequencies, a dot on it for each band; LOW +3.5 DB, MID -4 DB, HIGH +3 DB, MID FREQ 680 HZ](img/screen-eq.png "EQ")
+
+FX's last two pages finish the whole mix, after MASTER. Like MASTER they belong to the song, and SAVE keeps them. You hear them on
+the FM-1 and on USB 1–2; USB 3–10 stay dry. With GLUE at OFF and the bands at 0 DB the sound passes untouched.
+
+**GLUE** is a compressor on the whole mix. It holds the loud moments down, so drums, bass and synths move as one.
+
+| Knob | Parameter | What it does |
+| --- | --- | --- |
+| K1 | GLUE | How hard it holds: OFF, then 1 to 100. The loudness stays about the same |
+| K2 | ATTACK | How soon it takes hold, 0.1 to 30 MS. Longer lets the hits through, shorter rounds them off |
+| K3 | RELEASE | How soon it lets go, 0.1 to 1.2 S. AUTO, at the right end, follows the music: quick after a hit, slow after a loud passage |
+| K4 | MIX | How much of the held sound you hear. At 50% the hits come through whole over a dense sound |
+
+The gauge shows how many decibels it takes off now, and the coal seam beside it is squeezed as much. Start with 2 to 4
+DB on the loudest hits. The lowest bass counts for less, so a kick does not pull the rest down with it.
+
+**EQ** has three bands, each from -12 to +12 DB, half a decibel a step. Turning past 0 DB, a band stops there for a moment.
+
+| Knob | Parameter | What it does |
+| --- | --- | --- |
+| K1 | LOW | Everything below about 120 HZ: the kick and the bass |
+| K2 | MID | A wide band around MID FREQ |
+| K3 | HIGH | Everything above about 7 KHZ: the hats and the air |
+| K4 | MID FREQ | Where MID is, 200 HZ to 5 KHZ |
+
+The curve shows what the bands do together, low notes on the left. These two pages have no parameter locks and no MIDI
+CC, and LIVE's scenes and macros leave them alone.
+
 ### ARP (ARP)
 
 ![The ARP page, ARP filled in its tabs (ARP, ARP 2, RANDOM), S1 CHORDS under them: S1's arp, UP-DOWN over two octaves, C E G held; its ladder from C4 up to G5 and back, the note playing white with a line down from it; MODE UP-DOWN, RATE 1/16, OCTAVES 2, small, in the bottom band; S1 HELD 3](img/screen-arp.png "ARP") ![The ladder as the arp plays, in the simulator](img/arp-ladder.gif "ARP playing")
@@ -1421,15 +1453,15 @@ TIMBRE (its exciter thins to a sparse crackle below the default), the 6-OP FM pa
 
 ## 7. The effect (FX)
 
-![The HALL page while the pattern plays: its tabs HALL, TAPE, ECHO, MASTER; S1 CHORDS over the sky; the terricons and the mine across the pond, mirrored in it; a note's white ring in the middle, the tail's rings around it; AMOUNT 40, TIME 60, TONE 45, DIFFUSE 70, small, in the bottom band; ECHO 1/8. 375 MS, FX ON](img/screen-fx-hall.png "HALL") ![The TAPE page: the rings on every other row (VINTAGE); QUALITY VINTAGE, DIFFUSE 70, MOD 60, HALL 40](img/screen-fx-tape.png "TAPE") ![The ECHO page: the echoes' thicker rings, an eighth dotted apart; AMOUNT 30, TIME 1/8., FEEDBACK 45](img/screen-fx-echo.png "ECHO")
+![The HALL page while the pattern plays: its tabs HALL, TAPE, ECHO, MASTER, GLUE, EQ; S1 CHORDS over the sky; the terricons and the mine across the pond, mirrored in it; a note's white ring in the middle, the tail's rings around it; AMOUNT 40, TIME 60, TONE 45, DIFFUSE 70, small, in the bottom band; ECHO 1/8. 375 MS, FX ON](img/screen-fx-hall.png "HALL") ![The TAPE page: the rings on every other row (VINTAGE); QUALITY VINTAGE, DIFFUSE 70, MOD 60, HALL 40](img/screen-fx-tape.png "TAPE") ![The ECHO page: the echoes' thicker rings, an eighth dotted apart; AMOUNT 30, TIME 1/8., FEEDBACK 45](img/screen-fx-echo.png "ECHO")
 
 Terykons' effect is an echo in time with the tempo and the reverb of Mutable Instruments Beads, both coloured by Beads'
 media: digital, vintage or tape. The tracks go into it by their SEND (the mixer, section 4), in mono; what each does
 not send goes past it, dry. The echoes go on into the reverb; the reverb plays in stereo. A demo brings an effect of
 its own (section 4): turned while it plays, the demo keeps it.
 
-FX opens its pages; pressed again, the next: HALL, TAPE, ECHO, MASTER, round (FX held, SELECT jumps among them). From another
-page, FX goes back to the one shown last. Their tabs are over the lake, the selected track over its sky. Their four
+FX opens its pages; pressed again, the next: HALL, TAPE, ECHO, MASTER, GLUE, EQ, round (FX held, SELECT jumps among them). From another
+page, FX goes back to the one shown last. The first three pages show the lake, their tabs over it, the selected track over its sky; MASTER, GLUE and EQ are in section 4. Their four
 knobs are small, in the bottom band (as the mixer's; K4 is DIFFUSE on HALL, HALL's AMOUNT on the others); under them are ECHO's time as a note value and in milliseconds at
 the tempo, whether the effect is on, and CPU.
 
@@ -1604,7 +1636,7 @@ track's sound is kept for the next start by SAVE, or by the settings' own save o
 
 SAVE stores the octave, each track's engine (a drum track's drum) and OSC values (a drum's DRUM, SHAPE and CLICK), the
 synth tracks' VOICES, the MOD and ENV values, the filters, CHARACTER, SUB and UNISON, the arps, VELOCITY and METRONOME,
-the effect's eight knobs, QUALITY and MASTER's three, the mixer (VOL, SEND, PAN and WIDTH, the mixer's FILTER, the
+the effect's eight knobs, QUALITY, MASTER's three, GLUE's and EQ's, the mixer (VOL, SEND, PAN and WIDTH, the mixer's FILTER, the
 mutes), GLO's MIDI, BT and SCREEN settings and DEBUG's MHz, the TEMPO, the pattern you are on and the chain, and that
 pattern's steps; Terykons starts with them at the next power-on. SAVE is lit while something has changed
 and isn't stored yet. Writing the settings stops the sound for a moment, so SAVE writes them only when they changed:
@@ -1624,7 +1656,9 @@ the pattern's own are saved with the pattern.
 Settings saved by older versions load as follows: saved before 0.61, with every drum's BODY and CLEAN at 0 (the hats as
 they were); saved before 0.16, S1 gets their sound and the other tracks start fresh, one voice each; saved by 0.16, the
 kit as it comes; by 0.18, with TUNE at the note and SHAPE as Plaits made the drum sound from its HARMONICS; by 0.31 or
-before, with their REVERB as HALL's AMOUNT and the effect's other knobs at rest; by 0.12, with the effect at rest.
+before, with their REVERB as HALL's AMOUNT and the effect's other knobs at rest; by 0.12, with the effect at rest; before
+1.4, with GLUE OFF and EQ flat. Terykons 1.1 to 1.3 load settings saved by 1.4 without GLUE and EQ; both are gone once
+you save the settings there.
 
 ### Backup and the librarian
 

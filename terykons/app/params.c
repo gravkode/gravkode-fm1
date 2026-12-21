@@ -74,6 +74,14 @@ static uint32_t chr_base(uint32_t page)
     return page == PAGE_CHARACTER ? PRESET_CHR_DRIVE : page == PAGE_SUB ? PRESET_CHR_SUB : PRESET_CHR_UNISON;
 }
 
+/* (1.4) the master bus's knob (BUS_*) under K1..K4 on GLUE and EQ */
+static uint32_t bus_index(uint32_t page, uint32_t i) { return (page == PAGE_EQ ? (uint32_t)BUS_LOW : 0u) + i % 4u; }
+
+static int bus_eq_on(void)                   /* a band up or down */
+{
+    return bus_knob[BUS_LOW] != BUS_FLAT || bus_knob[BUS_MID] != BUS_FLAT || bus_knob[BUS_HIGH] != BUS_FLAT;
+}
+
 /* a page's knob: K1..K3 (index 0..2) on OSC, MOD, ENV, the FX pages and a drum's SHAPE (not GLO's, nor MIX's
  * QUALITY). A drum track's OSC is its DRUM page: TUNE, DECAY (MORPH), TONE (TIMBRE) */
 static volatile int32_t *param_of(uint32_t page, uint32_t index)
@@ -158,6 +166,7 @@ static int op_selector(void)
 static int32_t param_value(uint32_t page, uint32_t index)
 {
     uint32_t dest, slot;
+    if (IS_BUS_PAGE(page)) return bus_knob[bus_index(page, index)];
     if (index == 3u && fourth_target(page, &dest, &slot)) { page = dest; index = slot; }
     if (index == 3u && op_selector()) return ui.fm_op[track_sel] + 1;
     if (index == 3u && page != PAGE_SOUND) return -1;
@@ -282,7 +291,7 @@ static const uint8_t TABS_GLO[] = {PAGE_GLO, PAGE_MIDI, PAGE_USB,
                                    PAGE_BLE,     /* (0.63; a build without Bluetooth: no page) */
 #endif
                                    PAGE_SCREEN, PAGE_DEMOS, PAGE_DEBUG};
-static const uint8_t TABS_FX[] = {PAGE_FX_HALL, PAGE_FX_TAPE, PAGE_FX_ECHO, PAGE_MASTER};
+static const uint8_t TABS_FX[] = {PAGE_FX_HALL, PAGE_FX_TAPE, PAGE_FX_ECHO, PAGE_MASTER, PAGE_GLUE, PAGE_EQ};
 static const uint8_t TABS_ARP[] = {PAGE_ARP, PAGE_ARP_2, PAGE_RANDOM};
 static const uint8_t TABS_SEL[] = {PAGE_MIXER, PAGE_PAN, PAGE_MIX_FLT, PAGE_SC, PAGE_SC_TIME};
 static const uint8_t TABS_PERF[] = {PAGE_LIVE, PAGE_MAP};
@@ -685,5 +694,6 @@ static void quality_turn(int32_t e)
 
 static int fx_wanted(void)               /* the effect on: HALL's AMOUNT or ECHO's up */
 {
-    return fx_params[FX_HALL] > 0 || fx_params[FX_ECHO] > 0 || (master_color[0] && master_color[2]);
+    return fx_params[FX_HALL] > 0 || fx_params[FX_ECHO] > 0 || (master_color[0] && master_color[2]) ||
+           (bus_knob[BUS_GLUE] && bus_knob[BUS_MIX]) || bus_eq_on();
 }

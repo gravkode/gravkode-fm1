@@ -168,6 +168,18 @@ static void track_unlock(uint32_t t)         /* its steps' locks and sound gone:
 
 static void pattern_fx_in(void);
 
+/* (1.4) the master bus as the engine takes it */
+static grav_bus_t current_bus(void)
+{
+    const grav_bus_t bus = {
+        .glue = bus_knob[BUS_GLUE], .attack = bus_knob[BUS_ATTACK], .release = bus_knob[BUS_RELEASE],
+        .mix = bus_knob[BUS_MIX], .freq = bus_knob[BUS_FREQ],
+        .band = {(int8_t)(bus_knob[BUS_LOW] - BUS_FLAT), (int8_t)(bus_knob[BUS_MID] - BUS_FLAT),
+                 (int8_t)(bus_knob[BUS_HIGH] - BUS_FLAT)}
+    };
+    return bus;
+}
+
 static grav_fx_params_t current_fx(void)
 {
     const grav_fx_params_t fx = {
@@ -177,7 +189,7 @@ static grav_fx_params_t current_fx(void)
         .feedback = perf_value(PF_FB, fx_params[FX_FEEDBACK]) * 0.01f, .echo_time = (uint8_t)fx_params[FX_ECHO_TIME],
         .drive = perf_value(PF_MASTER, master_color[0]) * 0.01f, .warmth = perf_value(PF_WARM, master_color[1]) * 0.01f,
         .blend = perf_value(PF_BLEND, master_color[2]) * 0.01f,
-        .dj = fm_clampf(perf.delta[PF_DJ], -100.0f, 100.0f),
+        .bus = current_bus(), .dj = fm_clampf(perf.delta[PF_DJ], -100.0f, 100.0f),
         .quality = (uint8_t)fx_quality, .bpm = (float)seq_bpm(&seq)
     };
 

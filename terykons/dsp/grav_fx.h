@@ -2,6 +2,7 @@
  * Instruments Beads' reverb, both coloured by TAPE's QUALITY (Beads' media); the dry round them (grav_fx.cpp) */
 #pragma once
 #include <stdint.h>
+#include "bus.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -20,6 +21,7 @@ typedef struct {
     uint8_t echo_time;                   /* ECHO: TIME, 0..GRAV_ECHO_TIMES - 1 */
     uint8_t quality;                     /* TAPE: QUALITY, GRAV_FX_* */
     float drive, warmth, blend;          /* global master, 0..1 */
+    grav_bus_t bus;                      /* (1.4) and after it GLUE, EQ */
     float dj;                           /* -100 LP ... 0 dry ... +100 HP */
     float bpm;                           /* the tempo ECHO's TIME counts in */
 } grav_fx_params_t;

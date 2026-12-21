@@ -15,7 +15,9 @@ reverb, all on the FM-1's own panel and screen.
 
 ---
 
-Current version **1.3.0**: patterns with sounds of their own. HOME a third time opens **PATTERN**, where four knobs give the pattern playing its own **SOUND**, **MIXER**, **EFFECT** and **TEMPO**. It starts as what you hear, comes in on the pattern's first step and is saved, copied and undone with it. The song's sounds return with the next pattern. [How](terykons/docs/MANUAL.md#pattern-home-a-third-time) · [1.3.0](terykons/docs/RELEASE_1.3.0.md)
+Current version **1.4.0**: the whole mix, finished on the FM-1. FX has two new pages. **GLUE** is a compressor that makes drums, bass and synths sit together and keeps the loudness; **EQ** has LOW, MID and HIGH, with the curve on the screen. Until you turn them, everything sounds as before. [How](terykons/docs/MANUAL.md#glue-eq-fx) · [1.4.0](terykons/docs/RELEASE_1.4.0.md)
+
+1.3.0: patterns with sounds of their own. HOME a third time opens **PATTERN**, where four knobs give the pattern playing its own **SOUND**, **MIXER**, **EFFECT** and **TEMPO**. It starts as what you hear, comes in on the pattern's first step and is saved, copied and undone with it. The song's sounds return with the next pattern. [How](terykons/docs/MANUAL.md#pattern-home-a-third-time) · [1.3.0](terykons/docs/RELEASE_1.3.0.md)
 
 1.2.0, for steps that breathe. **MICRO** moves a step sooner or later, **RATCHET** repeats its notes 2 to 8 times. **FILL**: put a break on steps of its own and hold SEL to bring it in. **RANDOM**, ARP's new third page, varies a track's notes, velocities and sound by as much as you turn, and gives them back at 0. [How](terykons/docs/MANUAL.md#parameter-locks) · [1.2.0](terykons/docs/RELEASE_1.2.0.md)
 
@@ -109,6 +111,8 @@ hold HOME and turn SELECT to jump.
 - **An effect:** HALL, Beads' reverb (AMOUNT, TIME, TONE, DIFFUSE, MOD); ECHO, a delay in time with the tempo
   (AMOUNT, a note value from 1/32 to 1/2, FEEDBACK); both coloured by Beads' four media (digital to dirty tape). Its
   pages show it as rings on a lake under the terricons.
+- **The whole mix finished:** saturation (MASTER), a compressor that keeps the loudness (GLUE) and a three-band EQ,
+  with a pressure gauge and the curve on the screen.
 - **A show** for the screen: left playing untouched, the whole screen becomes a picture of the music, a row of
   terricons a step going back to the horizon under HOME's sky.
 - **A sequencer of eight tracks:** four synth tracks (S1–S4), each its own engine and sound, voices (the four shared
@@ -166,6 +170,9 @@ hold HOME and turn SELECT to jump.
 | FX | HALL | AMOUNT (into the reverb) | TIME (the tail) | TONE (dark to bright) | DIFFUSE |
 | FX again | TAPE | QUALITY (DIGITAL, VINTAGE, CLEAN TAPE, DIRTY TAPE) | DIFFUSE | MOD (the tail's movement) | HALL |
 | FX again | ECHO | AMOUNT (into the echo) | TIME (1/32 to 1/2, triplets and dotted, at the tempo) | FEEDBACK | HALL |
+| FX again | MASTER | DRIVE | WARMTH | MIX | HALL |
+| FX again | GLUE | GLUE (how hard the compressor holds) | ATTACK (0.1 to 30 ms) | RELEASE (0.1 to 1.2 s, AUTO) | MIX |
+| FX again | EQ | LOW (120 Hz) | MID | HIGH (7 kHz), each ±12 dB | MID FREQ (200 Hz to 5 kHz) |
 | ARP | ARP | MODE (OFF, UP, DOWN, UP-DOWN, RANDOM, AS PLAYED, CHORD) | RATE (1/32 to 1/2, at the tempo) | OCTAVES (1 to 4) | GATE |
 | ARP again | ARP 2 | GATE (5 to 100 %) | HOLD (OFF, ON) | — | RATE |
 | ARP again | RANDOM (a drum track's ARP at once) | NOTES (a drum's HITS) | VELOCITY | SOUND (TIMBRE, MORPH, CUTOFF as locks) | ROLL (another throw) |

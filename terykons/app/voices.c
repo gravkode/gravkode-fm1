@@ -37,6 +37,7 @@ static uint32_t seq_midi_owed;
 static volatile uint8_t sound_revision[SYNTH_TRACKS];
 static volatile int32_t fx_params[FX_N];
 static volatile int32_t master_color[3]; /* drive, warmth, parallel mix */
+static volatile uint8_t bus_knob[BUS_COUNT];   /* (1.4) GLUE's and EQ's (dsp/bus.h) */
 static volatile int32_t fx_quality;      /* GRAV_FX_* */
 static const char *const QUALITY_NAME[GRAV_FX_QUALITIES] = {"DIGITAL", "VINTAGE", "CLEAN TAPE", "DIRTY TAPE"};
 
@@ -170,7 +171,9 @@ static const char *const PARAM_NAME[PAGE_N][4] = {
     [PAGE_BLE] = {"BLUETOOTH", "", ""},
     [PAGE_SC] = {"SOURCE", "DEPTH", "THRESH", "RELEASE"},
     [PAGE_SC_TIME] = {"ATTACK", "RELEASE", "RATIO", "DEPTH"},
-    [PAGE_MASTER] = {"DRIVE", "WARMTH", "MIX"}
+    [PAGE_MASTER] = {"DRIVE", "WARMTH", "MIX"},
+    [PAGE_GLUE] = {"GLUE", "ATTACK", "RELEASE", "MIX"},   /* (1.4) */
+    [PAGE_EQ] = {"LOW", "MID", "HIGH", "MID FREQ"}
 };
 static const char *const MIDI_IN_NAME[2] = {"SELECTED", "CHANNELS"};
 static const char *const CLOCK_NAME[4] = {"OFF", "IN", "OUT", "IN+OUT"};

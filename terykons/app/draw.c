@@ -168,6 +168,10 @@ static void fx_frame(uint32_t now)
         ui.redraw_grid = 1;
         return;
     }
+    if (IS_BUS_PAGE(active_page)) {          /* (1.4) */
+        ui.redraw_grid |= bus_moving(now);
+        return;
+    }
     const int moving = levels_update(now) | lake_moving(now);
     if (moving || lake.shown)
         ui.redraw_grid = 1;

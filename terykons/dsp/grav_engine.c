@@ -1039,6 +1039,7 @@ static PLAT_RAM_CODE __attribute__((noinline)) void color_mix(uint32_t base, uin
 }
 
 #include "sidechain.inc"
+#include "bus.inc"
 
 /* Split stems directly into the interleaved USB buffer. A single voice
  * needs no temporary mix. Preserve sum order for polyphonic tracks. */
@@ -1140,6 +1141,8 @@ static void effect_chunk(uint32_t c)
         }
 usb:
     PLAT_FAR(color_mix)(base, count);
+    if (work.fx)
+        bus_run(&work.fx->bus, &work.fx_l[base], &work.fx_r[base], count);   /* (1.4) GLUE, EQ */
     /* Post-FX stereo DJ sweep. Crossfade through dry around the centre.
      * The individual USB stems remain available before the master. */
     const float dj = work.fx ? work.fx->dj : 0.0f;
@@ -1212,6 +1215,7 @@ _Static_assert(GRAV_CHUNKS(GRAV_RENDER_FRAMES) <= 0xFFu, "a chunk's index fits a
 void grav_engine_init(grav_engine_t *e)
 {
     sc_reset();
+    bus_reset();
     memset(&work, 0, sizeof work);
     memset(join_state, 0, sizeof join_state);
     memset(tone, 0, sizeof tone);

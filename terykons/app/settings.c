@@ -105,7 +105,14 @@ static void settings_defaults(void)
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++) grav_controls_init(&set.controls[t]);
 }
 
-/* a track's sound into a settings record; S1's where older readers look too */
+/* (1.4) where the settings record keeps the master bus's knob i (state.c) */
+static uint8_t *bus_place(settings_t *s, uint32_t i)
+{
+    return i < 3u ? &s->osc[i] : i < 6u ? &s->mod[i - 3u] : &s->env[i - 6u];
+}
+_Static_assert(BUS_COUNT <= 9, "the master bus fits osc[], mod[] and env[]");
+
+/* a track's sound into a settings record; S1's engine where older readers look too */
 static void settings_sound(settings_t *s, uint32_t t, const own_snd_t *k)
 {
     s->controls[t] = k->controls;
@@ -129,10 +136,7 @@ static void settings_sound(settings_t *s, uint32_t t, const own_snd_t *k)
     memcpy(s->trk_chr[t], k->chr, PRESET_CHR_N);   /* (0.71) */
     if (t)
         return;
-    s->engine_id = k->engine;
-    memcpy(s->osc, k->osc, 3);
-    memcpy(s->mod, k->lfo, 3);
-    memcpy(s->env, k->env, 3);
+    s->engine_id = k->engine;                /* (and its knobs, LFO, envelope until 1.3: the master bus's place now) */
 }
 
 /* the knobs' parameters as they are now, into the settings record; the effect and the tempo the song's (1.3) */
@@ -158,6 +162,10 @@ static void settings_capture(void)
     memset(set.chain_at, 0, sizeof set.chain_at);
     memcpy(set.chain_at, chain.at, set.chain_n);
     memset(set.chain_reserved, 0, sizeof set.chain_reserved);
+    set.env[2] = 0;
+    for (uint32_t i = 0; i < BUS_COUNT; i++)   /* (1.4) the master bus */
+        *bus_place(&set, i) = bus_knob[i];
+    set.chain_reserved[0] = BUS_SAVED;
 }
 
 /* (1.3) the record to save: set, or, while the pattern playing has sounds or a mixer of its own, a copy of it (in
@@ -410,6 +418,13 @@ void app_init(void)
     master_color[0] = color_saved ? set.fx_reserved[0] : 0;
     master_color[1] = color_saved ? set.fx_reserved[1] : 40;
     master_color[2] = color_saved ? set.show_reserved[0] : 75;
+    static const uint8_t BUS_REST[BUS_COUNT] = BUS_DEFAULT;   /* (1.4: none saved before, off and flat) */
+    uint8_t bus[BUS_COUNT];
+    for (uint32_t i = 0; i < BUS_COUNT; i++)
+        bus[i] = *bus_place(&set, i);
+    const int bus_saved = set.chain_reserved[0] == BUS_SAVED && bus_valid(bus);
+    for (uint32_t i = 0; i < BUS_COUNT; i++)
+        bus_knob[i] = bus_saved ? bus[i] : BUS_REST[i];
     synth_set_tracks(&synth, set.trk_voices);   /* (before the audio starts: no queue needed) */
 
     seq_init(&seq);

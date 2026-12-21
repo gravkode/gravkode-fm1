@@ -63,9 +63,9 @@ typedef struct {
                                           * off") */
     uint8_t theme;                       /* GLO's SCREEN: the palette + 1 (device/gfx.c PALETTES); 0 (as saved
                                           * before): the app's, APP_PALETTE */
-    uint8_t osc[3];
-    uint8_t mod[3];
-    uint8_t env[3];
+    uint8_t osc[3];                      /* (1.4) the master bus (BUS_KNOBS), chain_reserved[0] BUS_SAVED. Until 1.3 */
+    uint8_t mod[3];                      /* S1's sound, for what read a record before 0.37: none of those takes one of */
+    uint8_t env[3];                      /* this size, and 1.1..1.3 read past these: they load the rest as it is */
     uint8_t voices;                      /* 1 MONO, 2..4 POLY (GLO); 0, in a record saved before 0.12: the default */
     uint8_t velocity_off;                /* the FM-1's keys play at a fixed velocity (GLO); MIDI in keeps its own */
     uint8_t sky;                         /* GLO's SCREEN, K2: HOME's sky, SKY_*: NIGHT (1; 0 as saved before),
@@ -75,7 +75,7 @@ typedef struct {
     uint8_t fx_layout;                   /* FX_LAYOUT; 0 (as saved before): Beads' knobs */
     uint8_t fx_reserved[2];
     /* 0.16: the synth tracks' sounds (S1..S4): engine, OSC's three knobs, voices (0..4, together 4 at most). engine_id
-     * and osc[] above keep S1's, for the record's older readers */
+     * keeps S1's; osc[] did until 1.3 */
     uint8_t trk_engine[SYNTH_S_TRACKS];
     uint8_t trk_osc[SYNTH_S_TRACKS][3];
     uint8_t trk_voices[SYNTH_S_TRACKS];
@@ -105,7 +105,7 @@ typedef struct {
     uint8_t mix_reserved;
     /* 0.27: the mixer's fader on each track (VOL, 0..100; its sound's own LEVEL, OUTPUT's, goes with its preset) */
     uint8_t vol[SYNTH_TRACKS];
-    /* 0.37: each synth track's LFO and envelope (mod[] and env[] above keep S1's, for the record's older readers) */
+    /* 0.37: each synth track's LFO and envelope (mod[] and env[] above were S1's, until 1.3) */
     uint8_t trk_mod[SYNTH_S_TRACKS][3];
     uint8_t trk_env[SYNTH_S_TRACKS][3];
     /* 0.39: MIDI (GLO's MIDI page): each track's channel (1..16; 0 OFF: no MIDI out, none in by channel), IN
@@ -136,9 +136,10 @@ typedef struct {
      * chain_at, in order (under two: none) */
     uint8_t chain_n;
     uint8_t chain_at[16];
-    uint8_t chain_reserved[3];
+    uint8_t chain_reserved[3];           /* (1.4) [0]: BUS_SAVED, osc[], mod[], env[] above the master bus's */
     perf_bank_t performance;
 } settings_t;
+#define BUS_SAVED 0x14u
 #define SET_SIZE_012 20                  /* the record as 0.12 saved it: up to sky (a byte reserved then) */
 #define SET_SIZE_013 32                  /* as 0.13..0.15 saved it: up to fx_reserved[] (one sound) */
 #define SET_SIZE_016 56                  /* as 0.16 saved it: up to trk_reserved[] (no drums) */
@@ -299,10 +300,12 @@ enum {
     PAGE_LIVE, PAGE_MAP,
     PAGE_RANDOM,                         /* (1.2) ARP a third time: the track's steps varied by chance (random.c) */
     PAGE_PATTERN,                        /* (1.3) HOME a third time: what of its sound is the pattern's own */
+    PAGE_GLUE, PAGE_EQ,                  /* (1.4) FX 5 and 6: the master bus, a compressor and three bands */
     PAGE_N
 };
 #define IS_PERF(p) ((p) == PAGE_LIVE || (p) == PAGE_MAP)
-#define IS_FX_PAGE(p) (((p) >= PAGE_FX_HALL && (p) <= PAGE_FX_ECHO) || (p) == PAGE_MASTER)
+#define IS_BUS_PAGE(p) ((p) == PAGE_GLUE || (p) == PAGE_EQ)
+#define IS_FX_PAGE(p) (((p) >= PAGE_FX_HALL && (p) <= PAGE_FX_ECHO) || (p) == PAGE_MASTER || IS_BUS_PAGE(p))
 #define IS_HOME_PAGE(p) ((p) == PAGE_HOME || (p) == PAGE_TEMPO || (p) == PAGE_PATTERN)   /* HOME's button's */
 #define IS_ARP_PAGE(p) ((p) == PAGE_ARP || (p) == PAGE_ARP_2 || (p) == PAGE_RANDOM)   /* ARP's button's */
 #define IS_ENV_PAGE(p) ((p) == PAGE_ENV || (p) == PAGE_ENV_2)
@@ -323,7 +326,8 @@ static const char *const PAGE_NAME[PAGE_N] = {"OSC", "MOD", "ENV", "GLO", "HALL"
                                               "HOME", "SHAPE", "DETAIL", "OUTPUT", "SCREEN", "MIXER", "ARP",
                                               "ARP 2", "TEMPO", "MIDI", "USB", "PAN", "FILTER",
                                               "FLT MOD", "FILTER", "DEMOS", "ENV 2", "CLICK", "BT", "MASTER",
-                                              "SIDECHAIN", "SC TIME", "CHARACTER", "SUB", "UNISON", "LIVE", "MAP", "RANDOM", "PATTERN"};
+                                              "SIDECHAIN", "SC TIME", "CHARACTER", "SUB", "UNISON", "LIVE", "MAP", "RANDOM", "PATTERN",
+                                              "GLUE", "EQ"};
 static const char *page_name(uint32_t page);
 static uint32_t engine_shown(void);          /* (sound.c) */
 static const char *drum_k3(uint32_t engine)   /* (0.61) a drum's CLICK page's K3, its third OSC byte: a snare's BODY,

@@ -233,6 +233,14 @@ static void knob_page(uint32_t page, uint32_t i, knob_t *k)
         k->frac = (v - lo) * 25600 / ((int)sc_max(q) - lo);
         return;
     }
+    if (IS_BUS_PAGE(page)) {          /* (1.4) */
+        const uint32_t q = bus_index(page, i), v = bus_knob[q];
+        k->name = PARAM_NAME[page][i];
+        bus_text(q, v, k->value);
+        k->frac = (int32_t)(v * 25600u / bus_max(q));
+        k->centred = q >= BUS_LOW && q <= BUS_HIGH;
+        return;
+    }
     if (page == PAGE_MIXER) {         /* the selected track's VOL and SEND, the effect's RETURN */
         const int32_t v = i == 0u ? set.vol[track_sel] : i == 1u ? set.send[track_sel] : fx_params[FX_HALL];
         k->name = PARAM_NAME[PAGE_MIXER][i];
@@ -491,7 +499,7 @@ static uint32_t dial_count(void)
     }
     if (active_page == PAGE_TEMPO || (active_page == PAGE_HOME && ui.step_mode))
         return ui.step_held < 0 ? 4u : 3u;
-    return IS_SC_PAGE(active_page) || fourth_target(active_page, &page, &slot) ? 4u : 3u;
+    return IS_SC_PAGE(active_page) || IS_BUS_PAGE(active_page) || fourth_target(active_page, &page, &slot) ? 4u : 3u;
 }
 
 static void dials_sync(void)
@@ -637,7 +645,12 @@ static void draw_chips(int32_t y0, uint32_t mask, int32_t xoffset)
             cv_text(x - text_w(&FONT_T, k.name) / 2, y0 + 1, &FONT_T, k.name, hot || k.locked ? C_HI : C_GRAY);
             cv_text(x - text_w(font, k.value) / 2, y0 + 14, font, k.value, k.locked ? C_HI : C_WHITE);
             cv_rect(x - 24, y0 + 34, 48, 2, C_DIM);
-            cv_rect(x - 24, y0 + 34, clamp(ui.dial_q8[i], 0, 25600) * 48 / 25600, 2, hot ? C_HI : C_GRAY);
+            const int32_t at = clamp(ui.dial_q8[i], 0, 25600) * 48 / 25600;
+            if (k.centred && IS_BUS_PAGE(active_page)) {   /* (1.4) EQ's bands from 0 DB */
+                cv_rect(x + (at < 24 ? at - 24 : 0), y0 + 34, at < 24 ? 24 - at : at - 24, 2, hot ? C_HI : C_GRAY);
+                cv_rect(x, y0 + 33, 1, 4, C_GRAY);
+            } else
+                cv_rect(x - 24, y0 + 34, at, 2, hot ? C_HI : C_GRAY);
             continue;
         }
         dial_face(x, y, 10 + knob_grow(i, 2), &k, i, hot, 2, 4);

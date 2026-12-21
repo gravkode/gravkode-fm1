@@ -332,6 +332,9 @@ static void draw_fx_band(void)
         cv_text(8, y + 2, &FONT_T, t, preset_import_failed ? C_HI : C_GRAY);
     else if (active_page == PAGE_MASTER)
         cv_text(8, y, &FONT_XS, master_color[0] && master_color[2] ? "MASTER SAT" : "MASTER BYPASS", C_WHITE);
+    else if (IS_BUS_PAGE(active_page))       /* (1.4) */
+        cv_text(8, y, &FONT_XS, active_page == PAGE_EQ ? (bus_eq_on() ? "MASTER EQ" : "EQ FLAT") :
+                bus_knob[BUS_GLUE] && bus_knob[BUS_MIX] ? "MASTER GLUE" : "GLUE BYPASS", C_WHITE);
     else {
         const uint32_t i = (uint32_t)fx_params[FX_ECHO_TIME];
         cv_text(8, y, &FONT_XS, "ECHO", C_GRAY);

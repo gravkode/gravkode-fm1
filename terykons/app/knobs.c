@@ -281,6 +281,8 @@ static void fourth_turn(int32_t e)
         page_said();
     } else if (IS_SC_PAGE(active_page)) {
         sidechain_turn(3, e);
+    } else if (IS_BUS_PAGE(active_page)) {
+        bus_turn(3, e);
     } else if (active_page == PAGE_SOUND) {
         sound_param_turn(active_page, 3, e);
     } else if (active_page == PAGE_RANDOM) {
@@ -359,6 +361,8 @@ static void encoder_turn(uint32_t k, int32_t e)
         select_turn(e);
     else if (knob && IS_SC_PAGE(active_page))
         sidechain_turn(index, e);
+    else if (knob && IS_BUS_PAGE(active_page))
+        bus_turn(index, e);
     else if (knob && active_page == PAGE_MIXER)
         mixer_turn(index, e);
     else if (knob && active_page == PAGE_PAN)
