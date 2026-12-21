@@ -12,6 +12,7 @@
 #define SEQ_PAGE 16u                     /* steps on a page: the white keys */
 #define SEQ_PAGES (SEQ_STEPS / SEQ_PAGE)
 #define SEQ_NOTES 4u                     /* a step's chord, at most */
+enum { SEQ_ROW_NONE, SEQ_ROW_IN, SEQ_ROW_STOP };   /* (1.5) seq_t.row_ready */
 #define SEQ_BPM_MIN 30u
 #define SEQ_BPM_MAX 300u
 #define SEQ_SWING_MIN 50u                /* straight */
@@ -235,6 +236,11 @@ typedef struct {
     volatile uint8_t next;               /* the one queued, SEQ_NO_PATTERN: none */
     const seq_pattern_t *volatile next_src;
     volatile uint8_t next_ready;
+    volatile uint8_t row_ready;          /* (1.5) the song's next row waits (SEQ_ROW_*): in at the pattern's end, or with
+                                          * the first step of a start, together with the pattern queued if there is one:
+                                          * row_mute is mute from there; or the end of the song: it stops */
+    volatile uint8_t row_mute;
+    uint8_t fresh;                       /* (1.5) started, the first step still to play */
     uint8_t next_arps;                   /* (1.3) 1: the tracks' arps change with it (the sounds do): next_arp, theirs
                                           * from its first step on */
     struct { uint8_t mode, rate, octaves, gate, hold; } next_arp[SEQ_S_TRACKS];

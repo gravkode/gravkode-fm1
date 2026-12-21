@@ -132,19 +132,14 @@ static void draw_preset_browser(void)
     cv_rect(5, 21, 230, 120, C_BLACK);
     if (pb.step) {                           /* a step's sound: STEP 3 (+ the others held) */
         uint8_t st[SEQ_PAGE];
-        char n[8];
         const uint32_t h = steps_held(st);
         t[0] = 0;
         if (h && st[0] == SEQ_STEP_ALL)      /* (0.63: SEQ held, the pattern's sound of the track; "STEP 256") */
             text_cat(t, "ALL STEPS");
         else {
-            text_cat(t, "STEP ");
-            int_text(h ? st[0] + 1 : 0, n);
-            text_cat(t, n);
+            text_num(t, "STEP ", h ? st[0] + 1 : 0);
             if (h > 1u) {
-                text_cat(t, " +");
-                int_text((int32_t)h - 1, n);
-                text_cat(t, n);
+                text_num(t, " +", (int32_t)h - 1);
             }
         }
         text_cat(t, " SOUND");
@@ -165,11 +160,8 @@ static void draw_preset_browser(void)
             shown++;
         }
     if (!pb.step) {
-        char n[8];
         int_text(at+1, t);
-        text_cat(t, "/");
-        int_text(shown, n);
-        text_cat(t, n);
+        text_num(t, "/", shown);
         cv_text(12, 24, &FONT_XS, t, C_HI);
     }
     cv_rect(9, 38, 222, 1, C_LINE);
@@ -243,12 +235,10 @@ static void draw_splash(void)
     cv_rect(5, 21, 230, 116, C_BLACK);
     live_area(50, 24, 140, 60);
     {                                        /* its place in ALGO's order: 3 / 24 */
-        char t[12], n[6];
+        char t[12];
         const int drum = SYNTH_IS_DRUM(track_sel);
         int_text((int32_t)grav_engine_rank(drum, e) + 1, t);
-        text_cat(t, " / ");
-        int_text(drum ? 6 : GRAV_ENGINE_COUNT, n);
-        text_cat(t, n);
+        text_num(t, " / ", drum ? 6 : GRAV_ENGINE_COUNT);
         cv_text(228 - text_w(&FONT_XS, t), 24, &FONT_XS, t, C_GRAY);
     }
     {                                        /* (0.62) its cost, five bars: a guide to how heavy it is. (0.63: left

@@ -25,6 +25,8 @@ void app_frame(void)
     patterns();
     settings_save();                         /* (1.3: SAVE's, if they had to wait) */
     settings_autosave(now);                  /* (0.77) stopped a moment: the settings kept */
+    if (song_cued())                         /* (1.5: they used the room of the song's row waiting) */
+        pattern_stage();
     step_sounds_update();                    /* the steps' sounds ready, the one held heard */
     sound_hear();
     if (pb.open && pb.step) {                /* (the steps let go: their browser closes) */

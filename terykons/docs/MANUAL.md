@@ -71,6 +71,7 @@ FM-1's own panel and screen; the settings and the pattern stay across a power cy
 - **Swing:** K2 on HOME, TEMPO or the grid swings the selected track; with SEQ held, every track.
 - **Tap the tempo:** HOME, then HOME again: TEMPO. Tap any key on the beat.
 - **Chain patterns:** hold HOME and press several white keys one after another; they play in turn (section 5).
+- **Arrange a song:** HOME four times: SONG. White keys add the patterns in order, PLAY plays them (section 4, SONG).
 - **Copy a pattern into another:** hold HOME and press OCT- (copy); pick the other pattern (HOME and its key); hold
   HOME and press OCT+ twice (paste).
 - **Undo a clear or a paste:** hold HOME and press SEQ.
@@ -165,7 +166,7 @@ From the top:
 - **The tabs:** the pages of the open page's button, side by side, the one you are on filled in the theme's colour:
   EDIT's are the selected track's sound pages (OSC, the engine's own, a synth track's FILTER, FLT MOD, CHARACTER, SUB and UNISON, OUTPUT),
   GLO's GLO, MIDI, USB, BT, SCREEN, DEMOS and DEBUG, FX's HALL, TAPE, ECHO, MASTER, GLUE and EQ, ARP's ARP, ARP 2 and RANDOM, SEL's MIXER, PAN,
-  FILTER, SIDECHAIN and SC TIME, HOME's HOME, TEMPO and PATTERN (HOME's terricons have none: the whole screen is theirs), ENV's ENV and ENV 2;
+  FILTER, SIDECHAIN and SC TIME, HOME's HOME, TEMPO, PATTERN and SONG (HOME's terricons have none: the whole screen is theirs), ENV's ENV and ENV 2;
   LFO's one. When the names do not fit in equal widths, each tab is as wide as its name. A 6-OP FM
   bank's 18 DEEP pages do not fit: a window of them round the one you are on, < and > at its ends, its place of how
   many at the right (10/18).
@@ -202,7 +203,7 @@ From the top:
 | SELECT (knob) | The track: S1 to S4, then D1 to D4, on every page (the keys, MIDI in, PRESET, OSC, VOICES and the steps are for it); while step recording, the step |
 | K1, K2, K3 | The page's three parameters (the GLO page: its settings) |
 | K4 | Fourth parameter. HOME + K4 changes patterns. Hold a step first, then EDIT: K1 to K4 are the step's MICRO, RATCHET, COND and SLIDE (section 5) |
-| HOME | Home: from every page HOME's terricons (every track); on them, TEMPO (TEMPO, SWING, LENGTH); again PATTERN (what this pattern has of its own); again the terricons. From step mode, on any page: the terricons, step mode off. Hold HOME and a white key: choose a pattern (several one after another: a chain); with OCT-, OCT+, REC: copy, paste, clear it (paste and clear pressed twice); with EDIT: reload it, as last saved (pressed twice); with SEQ: undo (section 5) |
+| HOME | Home: from every page HOME's terricons (every track); on them, TEMPO (TEMPO, SWING, LENGTH); again PATTERN (what this pattern has of its own); again SONG (the patterns in order); again the terricons. From step mode, on any page: the terricons, step mode off. Hold HOME and a white key: choose a pattern (several one after another: a chain); with OCT-, OCT+, REC: copy, paste, clear it (paste and clear pressed twice); with EDIT: reload it, as last saved (pressed twice); with SEQ: undo (section 5) |
 | LFO | The MOD page: the selected synth track's LFO RATE, LFO DEPTH, LFO DEST |
 | ENV | The ENV page: the selected synth track's ATTACK, DECAY, RELEASE; again ENV 2: its SUSTAIN, CURVE, RANGE |
 | GLO | The GLO page: VOICES, VELOCITY, METRONOME; again MIDI (the tracks' channels, IN, CLOCK); again USB (the computer's inputs, the mix and each track on its own); again BT (Bluetooth MIDI, on or off); again SCREEN (THEME, the screen's colours; SKY; SHOW, the show, section 5); again DEMOS (the demos back into the empty patterns); again DEBUG (section 11). From another page it opens the one shown last. Hold GLO and turn SELECT to jump to any of them |
@@ -211,8 +212,8 @@ From the top:
 | EDIT | The sound: the selected track's sound pages, OSC → extra sound pages → FILTER → FLT MOD → CHARACTER → SUB → UNISON → OUTPUT and round, opening on the one last shown; a drum track's DRUM → SHAPE → CLICK → OUTPUT. Hold EDIT and turn SELECT to jump through them (a 6-OP FM bank has 9 or 18). Held with a white key: that step's locks cleared (section 5). In step mode the white keys stay the steps on these pages: a step held and a knob turned locks it. Held alone for 0.4 s: its hint (below); let go then, nothing |
 | SEL | The MIXER (section 4), from every page; SEL again: PAN (each track's place from left to right); again: FILTER (each track's filter, LP or HP), then SIDECHAIN and SC TIME, then back to the page it was opened on (step mode as it was; from a sound page, the selected track's own, even if another track was chosen meanwhile). The keys mute and solo there in step mode too; a step held as SEL goes down: the mixer's knobs lock on it (section 5). Held while the song plays: a FILL, until it is let go, and no page changes (section 5) |
 | SEQ | Step mode: every track on the screen, the white keys their steps (section 5). Lit while on. SEQ again: the selected track alone, a synth track's notes as a piano roll, a drum track's 64 steps; a third time: back to the page it was pressed on. Step mode stays on other pages: SEQ blinks there, and SEQ goes back to the grid. Held and a white key: the LENGTH, on every page; held and OCT- / OCT+: the track copied, pasted (pressed twice); held and K3 where LENGTH is: the track doubled or halved; held and a knob turned on a page that locks: an ALL lock, on every step; held and PRESET: the track's sound for the whole pattern; held and EDIT: its ALL locks cleared (section 5); held 0.4 s, its hint (below) |
-| PLAY | The sequencer: start, stop. Green on each beat while it plays; red while recording |
-| REC | Stopped: step recording; playing: live recording (section 5). Held while recording and a knob turned: a lock on the step playing; recording goes on. Held SEQ, then REC: the selected track cleared (HOME + SEQ undoes it) |
+| PLAY | The sequencer: start, stop; on SONG, the song from the row chosen (section 4). Green on each beat while it plays; red while recording |
+| REC | Stopped: step recording; playing: live recording (section 5); on SONG, a song recorded as you play (section 4). Held while recording and a knob turned: a lock on the step playing; recording goes on. Held SEQ, then REC: the selected track cleared (HOME + SEQ undoes it) |
 | MASTER | The volume, glided: no step in the sound |
 | SAVE | Tap: stores settings and pattern, the white keys lighting one after another, first to last (stopped, the settings also keep themselves, section 9). Hold: user preset slots; SELECT the sound's name, a place of Donetsk oblast; OCT-/+ changes page; once the slots show, a white key saves or replaces a slot (a key pressed before that only shows them); let go with nothing chosen, the settings as a tap. Lit while changes remain unsaved (section 9) |
 
@@ -276,7 +277,7 @@ TEMPO MIDI CLOCK and changes nothing.
 
 ### PATTERN (HOME a third time)
 
-![The PATTERN page: the tabs HOME, TEMPO, PATTERN, the last open; PATTERN 2; four knobs: SOUND OWN, MIXER SONG in grey, EFFECT OWN, TEMPO OWN; under them SONG EVERY PATTERN'S and OWN THIS PATTERN'S ALONE; HOME BACK and HOME + SEQ UNDO in the bottom band; a small square by P02 in the header](img/screen-pattern.png "PATTERN")
+![The PATTERN page: the tabs HOME, TEMPO, PATTERN, SONG, PATTERN open; PATTERN 2; four knobs: SOUND OWN, MIXER SONG in grey, EFFECT OWN, TEMPO OWN; under them SONG EVERY PATTERN'S and OWN THIS PATTERN'S ALONE; HOME NEXT TAB and HOME + SEQ UNDO in the bottom band; a small square by P02 in the header](img/screen-pattern.png "PATTERN")
 
 Every pattern plays with the song's sounds, mixer, effect and tempo until you give it its own. Each knob here gives
 the pattern playing one part. Turn it right for OWN, left for SONG.
@@ -304,6 +305,56 @@ always the pattern's.
 
 Terykons 1.1.1 and 1.2.0 open a pattern with its own SOUND or MIXER with every step and lock, and play it with the song's.
 Its own parts are still there back in 1.3, unless you saved the pattern again in the older version.
+
+### SONG (HOME a fourth time)
+
+![The SONG page: the tabs HOME, TEMPO, PATTERN, SONG, the last open; four rows: 1 P1 playing (a triangle, 1/2), framed; 2 P2 X1 with D1 to D4 hollow (muted); 3 P3 X1; 4 P4 X1; then END LOOP and WHITE KEYS ADD A ROW; the knobs PATTERN 1, REPEAT X2, AT END LOOP, MOVE ROW 1; BLACK 1-8 MUTE OCT+ ADD OCT- DEL in the bottom band](img/screen-song.png "SONG")
+
+A song is a list of up to 64 rows. Each row is a pattern, how many times it plays (1 to 32) and the tracks muted
+while it plays. The rows play from the top down; after the last, the first again (LOOP), or the FM-1 stops (STOP).
+
+**Making one.** The cursor (the frame) starts on END. A white key there adds a row with that pattern, and the cursor
+stays on END for the next one: press 1, 1, 2, 3 and there are four rows. SELECT moves the cursor. On a row:
+
+| Control | What it does |
+| --- | --- |
+| A white key | The row's pattern |
+| Black keys 1–8 | S1 to S4, D1 to D4 muted in this row, or on again (a hollow square: muted) |
+| K1 PATTERN | The row's pattern, 1 to 16 |
+| K2 REPEAT | How many times it plays, X1 to X32 |
+| K3 AT END | LOOP (the first row again) or STOP |
+| K4 MOVE | The row up or down |
+| OCT+ | A copy of the row after it |
+| OCT- | The row deleted; held 1 s, every row |
+| HOME + SEQ | The last delete, clear or take undone; again, done again |
+
+**Playing.** PLAY on SONG plays the song from the cursor's row (from END: from the first). The row's pattern and its
+mutes come in on the very first step. Each pattern plays to its end, as a queued one does, and the next row follows.
+The row playing has a triangle and counts its times (2/4); the list follows it while nothing is touched. The song goes
+on whatever page you open, and rows can be changed as it plays: the mutes of the row playing at once, its pattern the
+next time it comes, the other rows when they come. PLAY stops; PLAY on SONG again starts from the cursor. A MIDI
+Start from a computer while SONG is open starts the song too.
+
+PLAY on any other page plays the pattern or the chain, as before. A pattern picked by hand (HOME and a white key,
+HOME + K4, a program change) ends the song, and that pattern plays on.
+
+While the song plays, the mixer's mutes and solos are put aside: each row says what is muted. MIXER's mutes still
+work on top of the row's; when the song stops, the mixer is as it was before it.
+
+Stopped on SONG, the cursor's row waits ready: its pattern in the header after > (>3). Nothing you hear changes
+before PLAY.
+
+**Recording a song live.** On SONG press REC (the header's dot red), then PLAY: the pattern or the chain plays, the
+white keys pick patterns and the black keys 1–8 mute tracks, as on stage. Each time a pattern has played, it becomes a
+row (the same pattern with the same mutes again: one more time). A mute pressed in the first half of a pattern counts
+for that pattern, in the second half for the next one; REC pressed while a pattern plays, the same. The rows are
+written from the cursor on; those below it are replaced once the first is written. PLAY or REC ends the take (SONG REC
+5 ROWS), the cursor back on its first row. HOME + SEQ undoes it.
+
+**Saving.** The song is one per FM-1, kept in a place of its own in the flash. SAVE keeps it, and it is saved by
+itself, as the settings are, once the FM-1 is stopped and left alone; SAVE is lit while it has changes not saved. The
+computer's backup (section 9) has it as `song`. Terykons 1.4 and older know no song and leave it alone: back on 1.5,
+it is there.
 
 ### OSC (EDIT)
 
@@ -1294,7 +1345,7 @@ and one with FILL or NOT FILL every time; saved there, the pattern still has the
 
 ### Playing (PLAY)
 
-PLAY starts from step 1; PLAY again stops, and every note it holds ends. PLAY's green LED flashes on each beat,
+PLAY starts from step 1 (on SONG, the song: section 4); PLAY again stops, and every note it holds ends. PLAY's green LED flashes on each beat,
 longer on the first of each bar. A step's note lasts its length in steps, ending an eighth of a step before the
 next. SWING delays every second step: 50 % is straight, about 67 % a triplet feel, 75 % the most. Each track has its
 own (K2 on the selected one), or follows the pattern's (SEQ held and K2 sets that one and makes every track follow
@@ -1320,7 +1371,7 @@ the TEMPO are the song's, the same whichever pattern plays, unless a pattern has
   still just that pattern. Stopped, the chain starts from its first at once; playing, its first is queued. The
   grid's bottom line shows CHAIN and its patterns, the one playing lit. **Stopping keeps it:** the pattern it was on
   stays, and PLAY goes on with the chain from there. One pattern picked by hand (HOME and one key, HOME + K4, a
-  program change) ends it; to end it and keep playing as you are, HOME and the key of the pattern playing. The chain is
+  program change) ends it, and a song playing too; to end it and keep playing as you are, HOME and the key of the pattern playing. The chain is
   kept with the settings, across a restart.
 - **Copy, paste, clear**, as on Elektron's machines, with HOME held: **OCT-** copies the pattern playing (COPY and its
   number at the grid's top), **OCT+** pastes the copy into the pattern playing, **REC** clears it (every step, lock,
@@ -1663,7 +1714,7 @@ you save the settings there.
 ### Backup and the librarian
 
 Over the USB cable a computer can keep Terykons' work as files: the sixteen patterns (pattern01 to pattern16), the 64
-user sounds (preset01 to preset64) and the settings (settings: GLO's, the mixer, the effect, the tracks' sounds, the
+user sounds (preset01 to preset64), the song (song) and the settings (settings: GLO's, the mixer, the effect, the tracks' sounds, the
 tempo, the pattern it was on and the chain). In Chrome or Edge, open the site's companion page
 (https://gravkode.github.io/gravkode-fm1/companion/), connect the FM-1 and allow MIDI:
 
@@ -1672,7 +1723,7 @@ tempo, the pattern it was on and the chain). In Chrome or Edge, open the site's 
   already has as they are are skipped. A pattern empty in the backup is emptied. Only while stopped (PLAY): playing,
   the page says so and nothing is written.
 - **One file at a time:** download one pattern or sound, or replace it with another, also from another FM-1: a
-  pattern copied to another number, a sound passed on. Delete empties a pattern. A pattern's file holds its own sounds and
+  pattern copied to another number, a sound passed on. Delete empties a pattern, or the song (an FM-1 with 1.4 or older has none: a backup's song is skipped there). A pattern's file holds its own sounds and
   mixer too (PATTERN); an FM-1 with Terykons 1.2 or older refuses such a file.
 
 What goes over is what is saved (by SAVE, by leaving a pattern, or the settings by themselves): edits not yet saved are not in a backup. A pattern or a sound written from the
@@ -1852,7 +1903,7 @@ Started but out of reach over USB: hold REC while switching on (update mode), th
 
 **The keys play no notes:** step mode is on (SEQ lit, or blinking on another page): HOME, or SEQ until it goes out.
 
-**HOME doesn't reach the sound pages:** EDIT opens them; HOME is home (the terricons, TEMPO, PATTERN).
+**HOME doesn't reach the sound pages:** EDIT opens them; HOME is home (the terricons, TEMPO, PATTERN, SONG).
 
 **Where is LOCK?** There is none: locks are made in step mode. SEQ, then the knob's page (EDIT, LFO, ENV, SEL), hold
 a step, turn the knob. EDIT held for 0.4 s says so too.

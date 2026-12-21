@@ -25,6 +25,10 @@ static void rec_press(void)
         track_clear();
         return;
     }
+    if (active_page == PAGE_SONG) {          /* (1.5) */
+        song_rec_press();
+        return;
+    }
     ui.rec_down = 1;                         /* held recording live, a knob turned locks the step playing */
     ui.rec_used = 0;
     if (ui.rec && seq.playing) {             /* recording live: it stops when let go, unless a knob locked */
@@ -56,6 +60,8 @@ static void play_press(void)
     } else {
         const int count = ui.rec && set.metro == METRO_COUNT && !seq.ext;
         seq.count_in = count ? 16u : 0u;
+        if (song_go())
+            return;
         seq.want = SEQ_WANT_PLAY;
         app_say(ui.rec ? "REC" : "PLAY", ui.rec ? (count ? "COUNT IN" : "LIVE") : seq.ext ? "MIDI CLOCK" : "");
     }
@@ -68,6 +74,8 @@ static void octave_press(int32_t e)
     if (ui.preset_down) {
         ui.preset_page = (uint8_t)clamp((int32_t)ui.preset_page + e, 0, 3);
         ui.preset_used = ui.preset_shown = ui.redraw = 1;
+    } else if (active_page == PAGE_SONG) {   /* (1.5) */
+        song_row_press(e > 0);
     } else if (ui.step_mode && (ui.lock_held || ui.step_held >= 0)) {
         if (e < 0)
             step_copy();
@@ -111,8 +119,10 @@ static void button_press(uint32_t k)
         ui.confirm = 0;
         if (k == B_OCTDN)
             pattern_copy();
-        else if (k == B_SEQ)
-            pattern_undo();
+        else if (k == B_SEQ) {
+            if (!song_undo())                /* (1.5: on SONG, the song's) */
+                pattern_undo();
+        }
         else if (k == B_OCTUP)
             pattern_paste(!asked);
         else if (k == B_EDIT)
@@ -224,6 +234,7 @@ static void settings_save(void)
     set_stored_sum = sum;
     set_stored_any = 1;
     set_dirty = 0;
+    song_keep();                             /* (1.5) */
     ui.save_req = 1;
     ui.sweep_at = plat_ms() | 1u;            /* the white keys light first to last */
 }
@@ -267,7 +278,11 @@ static void settings_autosave(uint32_t now)
     if (at && now - at < 500u)
         return;
     const int first = !at;
+    static uint32_t song_seen;
     at = now | 1u;
+    if (song_dirty() && song_seen == song.edits && !first)   /* (1.5) the song, as the settings */
+        song_keep();
+    song_seen = song.edits;
     const settings_t *const s = settings_rec();
     const uint32_t sum = set_sum_of(s);
     if (set_stored_any && sum == set_stored_sum) {

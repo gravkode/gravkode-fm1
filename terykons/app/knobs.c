@@ -34,6 +34,8 @@ static void select_turn(int32_t e)
             else glo_page = (uint8_t)active_page;
             page_said();
         }
+    } else if (active_page == PAGE_SONG) {   /* (1.5) */
+        song_select(e);
     } else if (ui.rec && !seq.playing) {
         const int32_t n = (int32_t)TRK.length;
         char t[8];
@@ -289,6 +291,8 @@ static void fourth_turn(int32_t e)
         random_turn(3, e);
     } else if (active_page == PAGE_PATTERN) {
         part_turn(PART_TEMPO, e);
+    } else if (active_page == PAGE_SONG) {
+        song_turn(3, e);
     } else if (glo_tab_turn(e)) {
     } else if (fourth_target(active_page, &page, &slot)) {
         if (page == PAGE_OUTPUT || page == PAGE_CLICK) sound_param_turn(page, slot, e);
@@ -396,6 +400,8 @@ static void encoder_turn(uint32_t k, int32_t e)
         random_turn(index, e);
     else if (knob && active_page == PAGE_PATTERN)
         part_turn(index, e);
+    else if (knob && active_page == PAGE_SONG)
+        song_turn(index, e);
     else if (knob && IS_ARP_PAGE(active_page))
         arp_turn(active_page, index, e);
     else if (k == EN_K3 && active_page == PAGE_MOD)

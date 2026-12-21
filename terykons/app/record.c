@@ -59,11 +59,9 @@ static void show_home(void)
 
 static void rec_step_say(void)               /* step recording: the step the next chord goes to */
 {
-    char a[16], b[8];
+    char a[16];
     a[0] = 0;
-    text_cat(a, "REC STEP ");
-    int_text(ui.rec_pos + 1, b);
-    text_cat(a, b);
+    text_num(a, "REC STEP ", ui.rec_pos + 1);
     app_say(a, "");
 }
 

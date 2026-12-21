@@ -44,6 +44,14 @@ static void text_cat(char *d, const char *s)
     *d = 0;
 }
 
+static void text_num(char *d, const char *before, int32_t v)   /* (1.5) and a number after it */
+{
+    char n[12];
+    int_text(v, n);
+    text_cat(d, before);
+    text_cat(d, n);
+}
+
 static void int_text(int32_t v, char *b)     /* signed, no padding */
 {
     char t[12];
@@ -110,7 +118,7 @@ static void octave_text(char *t)
 /* a screen reader that has just started listening (or asks) hears the whole screen */
 static void speak(void)
 {
-    char t[160], o[4], o2[8];
+    char t[160], o[4];
     if (ann_on() && ann_where()) {
         octave_text(o);
         t[0] = 0;
@@ -120,9 +128,7 @@ static void speak(void)
         text_cat(t, grav_engine_name(*track_engine(track_sel)));
         text_cat(t, ". TRACK ");
         text_cat(t, TRACK_NAME[track_sel]);
-        int_text((int32_t)seq_bpm(&seq), o2);
-        text_cat(t, ". TEMPO ");
-        text_cat(t, o2);
+        text_num(t, ". TEMPO ", (int32_t)seq_bpm(&seq));
         text_cat(t, ". PAGE ");
         text_cat(t, page_name(active_page));
         text_cat(t, ". PRESET ");
@@ -143,11 +149,9 @@ static void speak(void)
 static void note_name(int32_t note, char *b)
 {
     static const char *const N[] = {"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"};
-    char o[12];
     b[0] = 0;
     text_cat(b, N[note % 12]);
-    int_text(note / 12 - 1, o);
-    text_cat(b, o);
+    text_num(b, "", note / 12 - 1);
 }
 
 static void octave_step(int32_t d)

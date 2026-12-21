@@ -199,6 +199,21 @@ static void pattern_lights(key_lights_t *l, uint32_t now)   /* HOME held: the pl
     }
 }
 
+static void song_lights(key_lights_t *l, uint32_t now)   /* (1.5) SONG: the row's pattern lit, as HOME held; black 1..8 its
+                                                           * tracks, one muted dim. Recording: the pattern playing's */
+{
+    const int row = song.rec != 2u && song.at < song.s.n;
+    const uint32_t mute = row ? song.s.row[song.at].mute : song.rec == 2u ? seq.mute : 0xFFu;
+    pattern_lights(l, now);
+    for (uint32_t i = 0; song.rec != 2u && i < BANK_PATTERNS; i++)
+        if (l->lit >> WHITE_KEYS[i] & 1u)
+            l->lit ^= 1u << WHITE_KEYS[i], l->mid |= 1u << WHITE_KEYS[i];
+    if (row)
+        l->lit |= 1u << WHITE_KEYS[song.s.row[song.at].pattern];
+    for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
+        *(mute >> t & 1u ? &l->dim : &l->lit) |= 1u << BLACK_KEYS[t];
+}
+
 static void slot_lights(key_lights_t *l)   /* SAVE held: the page's preset slots, a saved one mid, the key just
                                             * pressed lit */
 {
@@ -217,7 +232,7 @@ static void lights(uint32_t btn, uint32_t keys)
     const uint32_t now = plat_ms(), play = 1u << B_PLAY;
     rec_follow(now);
     seq_follow(now);
-    uint32_t lit = (btn & ~play) | (set_dirty || preset_dirty || seq.edits != seq.saved ? 1u << B_SAVE : 0u) |
+    uint32_t lit = (btn & ~play) | (set_dirty || preset_dirty || seq.edits != seq.saved || song_dirty() ? 1u << B_SAVE : 0u) |
                    (ui.step_mode ? 1u << B_SEQ : 0u), mid = 0;
     if (grav_fx_on())                        /* (0.50: half lit, the open page's button lit; full until 0.49) */
         mid |= 1u << B_FX;
@@ -233,7 +248,7 @@ static void lights(uint32_t btn, uint32_t keys)
         else
             mid |= 1u << B_SEQ;
     }
-    if (ui.rec) {                            /* PLAY red; REC lit on each beat recording live, else blinking */
+    if (ui.rec || song.rec) {                /* PLAY red; REC lit on each beat recording live, else blinking */
         const int on = seq.playing ? now - ui.beat_at < (ui.beat_bar ? 120u : 60u) : (now / 125u) & 1u;
         lit |= play;
         if (on)
@@ -243,7 +258,8 @@ static void lights(uint32_t btn, uint32_t keys)
     } else if (seq.playing && now - ui.beat_at < (ui.beat_bar ? 120u : 60u))
         lit |= LED_PLAY_GREEN;               /* PLAY green on each beat, longer on the bar's first */
     key_lights_t k = {keys, 0, 0};
-    if (ui.preset_down || ui.home_down || ui.step_mode || IS_MIXER_PAGE(active_page) || IS_PERF(active_page)) {
+    if (ui.preset_down || ui.home_down || ui.step_mode || IS_MIXER_PAGE(active_page) || IS_PERF(active_page) ||
+        active_page == PAGE_SONG) {
         k.lit = k.mid = 0;
         if (ui.preset_down)
             slot_lights(&k);
@@ -259,6 +275,8 @@ static void lights(uint32_t btn, uint32_t keys)
                 else k.dim |= bit;
             }
         }
+        else if (active_page == PAGE_SONG)
+            song_lights(&k, now);
         else if (IS_MIXER_PAGE(active_page))   /* (0.53: in step mode too) */
             mixer_lights(&k, now);
         else if (active_page == PAGE_HOME)
@@ -306,10 +324,10 @@ static void page_open(uint32_t k)            /* a page's button: its page (HOME,
         return;
     }
     if (k == B_HOME) {                       /* HOME is home: from every page the terricons; on them TEMPO, on
-                                              * TEMPO PATTERN (1.3), on that the terricons again. (0.36.2..0.45: the
+                                              * TEMPO PATTERN (1.3), on that SONG (1.5), then the terricons again. (0.36.2..0.45: the
                                               * sound's pages too, round: EDIT's now) */
         active_page = home_page = active_page == PAGE_HOME ? PAGE_TEMPO : active_page == PAGE_TEMPO ? PAGE_PATTERN :
-                                  PAGE_HOME;
+                                  active_page == PAGE_PATTERN ? PAGE_SONG : PAGE_HOME;
         page_said();
         ui.redraw = 1;
         return;
@@ -440,6 +458,9 @@ static void key_down(uint32_t k)
         ui.key_lock |= bit;
         ui.edit_used = 1;
         lock_clear_step(held_page() * SEQ_PAGE + (uint32_t)w);
+    } else if (active_page == PAGE_SONG) {   /* (1.5: in step mode too, as the mixer's) */
+        ui.key_mix |= bit;
+        song_key(w, b);
     } else if (IS_MIXER_PAGE(active_page)) {   /* (the other keys silent; 0.53 in step mode too: a step held as SEL
                                                 * went down stays held) */
         ui.key_mix |= bit;

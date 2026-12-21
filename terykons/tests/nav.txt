@@ -93,7 +93,7 @@ wait 226
 expect page 15
 # the open page's button lit (the effect on, away from FX: FX half lit, as ARP's arp on)
 expect led.ARP 2
-# SEL: MIXER, PAN, FILTER; HOME: TEMPO (1.3: and PATTERN: own.txt)
+# SEL: MIXER, PAN, FILTER; HOME: TEMPO (1.3: and PATTERN: own.txt; 1.5: SONG: song.txt)
 tap SEL
 wait 30
 expect page 13
@@ -106,7 +106,7 @@ tap HOME
 wait 30
 expect page 16
 expect tab 1
-expect tabs 3
+expect tabs 4
 expect led.HOME 2
 # EDIT: the sound's pages, OSC first
 tap EDIT

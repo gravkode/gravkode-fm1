@@ -145,6 +145,7 @@ static struct {
 } ui;
 
 static void text_cat(char *d, const char *s);
+static void text_num(char *d, const char *before, int32_t v);
 static uint32_t sound_pages(void);
 static uint32_t pages_shown(void);
 static void sound_page_fit(uint32_t t);

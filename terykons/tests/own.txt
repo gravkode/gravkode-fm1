@@ -13,9 +13,9 @@ wait 30
 expect page 16
 tap HOME
 wait 30
-said PAGE PATTERN, 3 OF 3
+said PAGE PATTERN, 3 OF 4
 expect tab 2
-expect tabs 3
+expect tabs 4
 expect led.HOME 2
 wait 60
 shot own-song.png

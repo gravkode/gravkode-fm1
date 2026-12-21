@@ -4,6 +4,10 @@
  * patterns in use, and patterns(): the next one in at the pattern's end.
  * (A part of app.c, included there in its order: one unit with the parts before it.) */
 
+static void song_update(void);               /* (1.5: song.c) */
+static void song_off(void);
+static int song_cued(void);
+
 /* HOME held and a white key, K4, MIDI program change: the pattern to play next (stopped: at once, patterns()); the
  * one playing again: the queue undone */
 static void pattern_queue(uint32_t n)        /* the next one (the one playing: none) */
@@ -19,6 +23,7 @@ static void pattern_pick(int32_t n)
     char t[8];
     n = clamp(n, 0, (int32_t)BANK_PATTERNS - 1);
     chain.n = 0;                             /* (0.41: one pattern picked by hand, the chain gone) */
+    song_off();                              /* (1.5: the song too) */
     pattern_queue((uint32_t)n);
     ui.patterns_until = plat_ms() + 1500u;
     ui.redraw = 1;
@@ -31,13 +36,10 @@ static void pattern_pick(int32_t n)
  * OCT+ pastes the copy into it, REC clears it. A paste or a clear is heard at once, and saved as any edit */
 static void pattern_text(int32_t n, char *t)    /* "PATTERN 3" (n < 0: "PATTERN") */
 {
-    char k[8];
     t[0] = 0;
     text_cat(t, "PATTERN");
     if (n >= 0) {
-        int_text(n + 1, k);
-        text_cat(t, " ");
-        text_cat(t, k);
+        text_num(t, " ", n + 1);
     }
 }
 
@@ -212,7 +214,7 @@ static void pattern_put(const seq_pattern_t *src, const own_rec_t *r)
 /* HOME + OCT+: the copy into the pattern playing (0.49: asked first, ask; HOME + SEQ undoes it) */
 static void pattern_paste(int ask)
 {
-    char t[24], k[4];
+    char t[24];
     if (ui.copy_req || ui.bank_copy) {       /* (the copy still on its way into the flash: a moment) */
         app_say("PASTE", "WAIT");
         return;
@@ -224,9 +226,7 @@ static void pattern_paste(int ask)
     }
     if (ask) {
         t[0] = 0;
-        text_cat(t, "PASTE INTO ");
-        int_text(seq.pattern + 1, k);
-        text_cat(t, k);
+        text_num(t, "PASTE INTO ", seq.pattern + 1);
         text_cat(t, "?");
         ui.confirm = B_OCTUP;
         ui.redraw = 1;
@@ -439,11 +439,19 @@ static void chain_update(void)
         chain.turns = turns;
         ui.redraw = 1;
     }
-    if (playing && chain.pos >= 0) {
+    if (playing) {                           /* (1.5: pos -1 too, its first: until 1.4 the first time round without it) */
         const uint32_t want = chain.at[((uint32_t)chain.pos + 1u) % chain.n];
         if (want != next && !(want == seq.pattern && next == SEQ_NO_PATTERN))
             pattern_queue(want);
     }
+}
+
+static void chain_find(void)                 /* (1.5) the song over: the chain from the pattern it left */
+{
+    chain.pos = -1;
+    for (uint32_t i = 0; i < chain.n; i++)
+        if (chain.at[i] == seq.pattern)
+            chain.pos = (int8_t)i;
 }
 
 static uint32_t patterns_used(void)          /* a bit for each pattern with a step on (the one playing: as it is) */
@@ -517,7 +525,7 @@ static void demos_plan(int8_t *to)
 
 static void demos_said_where(void)           /* all in: where; else, no room for the rest */
 {
-    char t[32], k[4];
+    char t[32];
     demos_find();
     t[0] = 0;
     text_cat(t, "IN");
@@ -526,9 +534,7 @@ static void demos_said_where(void)           /* all in: where; else, no room for
             app_say("DEMOS", "NO ROOM FOR ALL");
             return;
         }
-        int_text(demo_at[d] + 1, k);
-        text_cat(t, " ");
-        text_cat(t, k);
+        text_num(t, " ", demo_at[d] + 1);
     }
     uint32_t len = 0;
     while (t[len]) len++;
@@ -611,6 +617,26 @@ static void demo_written(int ok)             /* (patterns: the bank done) the on
     ui.redraw = 1;
 }
 
+/* the pattern queued readied for the audio interrupt: in at the pattern's end; (1.5) stopped, the song's row chosen: in
+ * with PLAY */
+static void pattern_stage(void)
+{
+    if (seq.next == SEQ_NO_PATTERN || seq.next_ready || seq.edits != seq.saved || pown_tails())
+        return;
+    /* Keep flash reads out of the audio interrupt at the loop boundary.
+     * The interrupt only consumes this buffer while next_ready is set. */
+    static seq_pattern_t staged;
+    const seq_pattern_t *src = bank_pattern(&bank, seq.next);
+    if (src) memcpy(&staged, src, sizeof staged);
+    const own_rec_t *const its = pown_load(seq.next);
+    uint32_t f = plat_lock();
+    seq.next_src = src ? &staged : 0;
+    pown.next = its;                          /* (1.3: its own sounds and mixer, its arps) */
+    pown_arps(its);
+    seq.next_ready = 1;
+    plat_unlock(f);
+}
+
 /* the patterns, each frame: the one playing saved when it is left (or on SAVE), a few pages a frame (the sound goes
  * on); the next one readied for the audio interrupt (stopped: in at once); the stale copies erased once nothing has
  * sounded for 3 s (an erase stops the sound for a moment) */
@@ -619,7 +645,13 @@ static void patterns(void)
     const uint32_t now = plat_ms();
     const int dirty = seq.edits != seq.saved;
     char t[8];
-    chain_update();
+    song_update();
+    if (song.on || song.armed) {             /* (1.5: the song leads) */
+        chain.turns = seq.turns;
+        chain.playing = 0;
+        chain_find();
+    } else
+        chain_update();
     if (midi_program) {                      /* a program change in: 1..16 the patterns */
         const uint32_t program = midi_program - 1u;
         midi_program = 0;
@@ -671,7 +703,7 @@ static void patterns(void)
             ui.full_said = 1;
             app_say("COPY", "STOP TO COPY");
         }
-    } else if (dirty && (ui.save_req || seq.next != SEQ_NO_PATTERN)) {
+    } else if (dirty && (ui.save_req || (seq.next != SEQ_NO_PATTERN && (!song_cued() || song.go)))) {
         if (bank_begin(&bank, seq.pattern) == 0) {
             ui.save_gen = seq.edits;
             ui.full_said = 0;
@@ -689,7 +721,7 @@ static void patterns(void)
             ui.save_req = 0;
             app_say("SAVED", "");
         }
-        if (seq.next != SEQ_NO_PATTERN && !seq.playing && !(chain.n && chain.playing)) {   /* stopped: the next one in
+        if (seq.next != SEQ_NO_PATTERN && !seq.playing && !(chain.n && chain.playing) && !song_cued()) {   /* stopped: the next one in
                                                        * now (a chain's: not before it has seen the stop, 0.41.1) */
             pown.next = pown_load(seq.next);
             uint32_t f = plat_lock();
@@ -699,21 +731,12 @@ static void patterns(void)
             pown_change();
             seq.next = SEQ_NO_PATTERN;
             plat_unlock(f);
-        } else if (seq.next != SEQ_NO_PATTERN && !seq.next_ready && !pown_tails()) {   /* playing: in at the pattern's
-                                              * end */
-            /* Keep flash reads out of the audio interrupt at the loop boundary.
-             * The interrupt only consumes this buffer while next_ready is set. */
-            static seq_pattern_t staged;
-            const seq_pattern_t *src = bank_pattern(&bank, seq.next);
-            if (src) memcpy(&staged, src, sizeof staged);
-            const own_rec_t *const its = pown_load(seq.next);
-            uint32_t f = plat_lock();
-            seq.next_src = src ? &staged : 0;
-            pown.next = its;                  /* (1.3: its own sounds and mixer, its arps) */
-            pown_arps(its);
-            seq.next_ready = 1;
-            plat_unlock(f);
-        }
+        } else
+            pattern_stage();
+    }
+    if (song.go && !seq.playing && seq.row_ready && (seq.next == SEQ_NO_PATTERN || seq.next_ready)) {   /* (1.5) */
+        song.go = 0;
+        seq.want = SEQ_WANT_PLAY;
     }
     if (seq.pattern + 1u != ui.shown_pattern) {   /* switched: said, shown */
         if (!ui.shown_pattern) pattern_fx_in();

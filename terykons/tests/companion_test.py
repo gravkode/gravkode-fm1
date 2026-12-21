@@ -73,15 +73,15 @@ def main(out):
     check("name, and the site among the tags", h["name"] == "TERYKONS" and "site" in h["extras"], (h["name"], h["extras"]))
     fs = c.files()
     names = [f["name"] for f in fs]
-    check("81 files: pattern01..16, preset01..64, settings last",
-          names == [f"pattern{n:02}" for n in range(1, 17)] + [f"preset{n:02}" for n in range(1, 65)] + ["settings"],
+    check("82 files: pattern01..16, preset01..64, song, settings last",
+          names == [f"pattern{n:02}" for n in range(1, 17)] + [f"preset{n:02}" for n in range(1, 65)] + ["song", "settings"],
           names[:3] + names[-3:])
-    check("kinds and room", (fs[0]["kind"], fs[0]["room"], fs[16]["kind"], fs[80]["kind"]) ==
-          ("pattern", 7936, "preset", "settings"), (fs[0], fs[16], fs[80]))
-    check("a first start: no pattern, no sound saved", all(f["size"] == 0 for f in fs[:80]))
+    check("kinds and room", (fs[0]["kind"], fs[0]["room"], fs[16]["kind"], fs[80]["kind"], fs[80]["room"], fs[81]["kind"]) ==
+          ("pattern", 7936, "preset", "project", 200, "settings"), (fs[0], fs[16], fs[80], fs[81]))
+    check("a first start: no pattern, no sound, no song saved", all(f["size"] == 0 for f in fs[:81]))
     P = lambda n: n - 1                      # (the files' indices)
     U = lambda n: 15 + n
-    S = 80
+    SONG, S = 80, 81
 
     # pattern 1: steps 1 and 5, saved; a sound saved into user slot 1 (SAVE held, the first white key)
     script(link, "tap SEQ", "wait 30", "key 0 down 100 0", "wait 30", "key 0 up", "key 7 down 100 0", "wait 30",
@@ -167,10 +167,27 @@ def main(out):
     check("pattern05 deleted: empty", c.files()[P(5)]["size"] == 0 and c.read(P(5)) == b"")
     script(link, "expect patterns_used 1")
 
+    # (1.5) the song: read as saved, a damaged one refused, written back (a restart keeps it), deleted
+    song = bytearray(struct.pack("<4sBB2x", b"SNG1", 2, 1) + bytes((0, 4, 0, 8, 2, 0x81)) + bytes(186))
+    c.write(SONG, bytes(song))
+    check("the song written, read back", c.read(SONG) == bytes(song) and c.files()[SONG]["size"] == 200)
+    script(link, "expect song_n 2", "expect song_stop 1", "expect song_pat1 8", "expect song_reps1 2",
+           "expect song_mute1 129", "expect song_dirty 0")
+    for at, v in ((4, 65), (5, 2), (8, 16), (9, 0), (9, 33), (0, 0)):
+        bad = bytearray(song)
+        bad[at] = v
+        check(f"a song with byte {at} = {v} refused", refused(lambda: c.write(SONG, bytes(bad)), "failed"))
+    check("the old song still", c.read(SONG) == bytes(song))
+    c.delete(SONG)
+    check("the song deleted: none", c.read(SONG) == b"")
+    script(link, "expect song_n 0")
+    c.write(SONG, bytes(song))
+
     # the whole backup, then everything changed, then the backup put back (as the page does: only what changed)
     backup = {i: c.read(i) for i, f in enumerate(c.files()) if f["size"]}
     c.write(P(9), pat1)
     c.delete(P(1))
+    c.write(SONG, bytes(song[:4]) + b"\x01" + bytes(song[5:]))
     snd2 = bytearray(snd1)
     snd2[1] = (snd2[1] + 10) % 100           # (OSC's first knob)
     c.write(U(1), bytes(snd2))
@@ -199,6 +216,7 @@ def main(out):
     check("after the restart: pattern05 still empty", fs[P(5)]["size"] == 0, fs[P(5)])
     diff = [fs[i]["name"] for i, d in backup.items() if i != S and c.read(i) != d]
     check("after the restart: the patterns and sounds as put back", not diff, diff)
+    script(link, "expect song_n 2", "expect song_pat1 8")
     link.close()
     print(f"companion_test: {'all ok' if not fails else f'{fails} FAILED'}")
     return 1 if fails else 0

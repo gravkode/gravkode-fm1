@@ -50,6 +50,7 @@ enum { PART_SOUND, PART_MIXER, PART_EFFECT, PART_TEMPO, PARTS };   /* what a pat
 #include "app/record.c"
 #include "app/cc.c"                      /* (0.76) MIDI in's control changes */
 #include "app/mixer.c"
+#include "app/song.c"                    /* (1.5) the song: rows of patterns */
 #include "app/bus.c"                     /* (1.4) FX's GLUE and EQ */
 #include "app/live_controls.c"
 #include "app/keys.c"

@@ -413,6 +413,24 @@ static void step_own_knob(uint32_t i, knob_t *k)
     }
 }
 
+static void song_knob(uint32_t i, knob_t *k)   /* (1.5) SONG's: the row's under the cursor; at END, none but AT END */
+{
+    const int row = song.at < song.s.n;
+    const song_row_t *r = &song.s.row[song.at % SONG_ROWS];
+    *k = (knob_t){.name = PARAM_NAME[PAGE_SONG][i], .hint = ""};
+    if (i == 2u) {
+        text_cat(k->value, song.s.stop ? "STOP" : "LOOP");
+        k->frac = song.s.stop ? 25600 : 0;
+    } else if (!row)
+        text_cat(k->value, i == 3u ? "END" : "--");
+    else {
+        const int32_t v = i == 0u ? r->pattern : i == 1u ? r->reps - 1 : song.at;
+        const int32_t top = i == 0u ? (int32_t)BANK_PATTERNS - 1 : i == 1u ? (int32_t)SONG_REPS - 1 : song.s.n - 1;
+        text_num(k->value, i == 1u ? "X" : i == 3u ? "ROW " : "", v + 1);
+        k->frac = top ? v * 25600 / top : 0;
+    }
+}
+
 /* a knob as the page shows it: its own value; a step held that can lock (0.53: step mode; LOCK mode until 0.52), the
  * step's lock of it (marked locked) */
 static void knob_get(uint32_t i, knob_t *k)
@@ -426,6 +444,10 @@ static void knob_get(uint32_t i, knob_t *k)
         const int its = part_own(i);
         *k = (knob_t){.name = PART_NAME[i], .frac = its ? 25600 : 0, .inherit = (uint8_t)!its, .hint = ""};
         text_cat(k->value, its ? "OWN" : "SONG");
+        return;
+    }
+    if (active_page == PAGE_SONG) {          /* (1.5) */
+        song_knob(i, k);
         return;
     }
     if (active_page == PAGE_RANDOM) {        /* (1.2) */
@@ -491,7 +513,8 @@ static int32_t dial_target(uint32_t i)
 static uint32_t dial_count(void)
 {
     uint32_t page, slot;
-    if (step_own_down() || active_page == PAGE_RANDOM || active_page == PAGE_PATTERN)
+    if (step_own_down() || active_page == PAGE_RANDOM || active_page == PAGE_PATTERN ||
+        active_page == PAGE_SONG)
         return 4u;
     if (active_page == PAGE_SOUND) {
         grav_control_info_t info;
@@ -736,7 +759,7 @@ static int animate_dials(uint32_t now)
     ui.dial_next = (uint8_t)((dial + 1u) % count);
     if (active_page == PAGE_HOME && !ui.step_mode)   /* (HOME's terricons: no knobs drawn) */
         return 0;
-    if (active_page == PAGE_HOME || IS_MIXER_PAGE(active_page) || IS_FX_PAGE(active_page) || IS_ARP_PAGE(active_page)) {   /* (small: SEQ's at the
+    if (active_page == PAGE_HOME || active_page == PAGE_SONG || IS_MIXER_PAGE(active_page) || IS_FX_PAGE(active_page) || IS_ARP_PAGE(active_page)) {   /* (small: SEQ's at the
                                                                    * page's top, 0.28; the mixer's and, 0.33, the
                                                                    * effect's in the bottom band) */
         cv_begin(width, CHIP_H, C_BLACK);

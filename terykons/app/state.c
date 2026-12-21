@@ -257,6 +257,33 @@ static struct {
     uint32_t turns;
     uint8_t bn, build[CHAIN_MAX];
 } chain;
+/* (1.5) the song (song.c): its rows, each a pattern, how many times it plays, the tracks muted in it; after the last
+ * from the first again, or stopped */
+#define SONG_LO 0xED000u                 /* its two sectors, past the presets' log */
+#define SONG_ROWS 64u
+#define SONG_REPS 32u
+#define SONG_SHOWN 7u                    /* rows on its page */
+#define SONG_MAGIC 0x31474E53u           /* "SNG1" */
+typedef struct { uint8_t pattern, reps, mute; } song_row_t;
+typedef struct {
+    uint32_t magic;
+    uint8_t n, stop, reserved[2];
+    song_row_t row[SONG_ROWS];
+} song_t;
+static struct {
+    song_t s, undo;                      /* undo: before a row deleted, the song cleared or recorded over */
+    uint32_t edits, saved, turns, touched, del_at, seq;
+    uint8_t undo_ok;                     /* 1 an undo, 2 a redo */
+    uint8_t at, top;                     /* the cursor, a row or END (s.n); the first row shown */
+    uint8_t playing, on;                 /* the sequencer plays (as seen last); the song does */
+    int8_t row;                          /* the row playing; gone: no longer in the song, or still to come after it */
+    uint8_t gone, rep, now, lifted;      /* its times played, its mutes; the mixer's mutes and solos (mute, solo) put by */
+    uint8_t mute, solo;
+    uint8_t armed, cued, go;             /* the row to come + 1, its pattern + 1; PLAY pressed */
+    uint8_t rec, rec_from, rec_n, rec_pat, rec_mute, rec_half;   /* recording: 1 armed, 2 on; from row, rows so far */
+    uint8_t last;                        /* its newest record's page + 1 */
+} song;
+static void song_init(void);
 static uint32_t used_mask, used_seq;     /* the bank's patterns with a step on, as of its save used_seq (patterns_used) */
 
 /* Parameter pages: UI state only, independent of DSP. */
@@ -301,12 +328,14 @@ enum {
     PAGE_RANDOM,                         /* (1.2) ARP a third time: the track's steps varied by chance (random.c) */
     PAGE_PATTERN,                        /* (1.3) HOME a third time: what of its sound is the pattern's own */
     PAGE_GLUE, PAGE_EQ,                  /* (1.4) FX 5 and 6: the master bus, a compressor and three bands */
+    PAGE_SONG,                           /* (1.5) HOME a fourth time: the song's rows (song.c) */
     PAGE_N
 };
 #define IS_PERF(p) ((p) == PAGE_LIVE || (p) == PAGE_MAP)
 #define IS_BUS_PAGE(p) ((p) == PAGE_GLUE || (p) == PAGE_EQ)
 #define IS_FX_PAGE(p) (((p) >= PAGE_FX_HALL && (p) <= PAGE_FX_ECHO) || (p) == PAGE_MASTER || IS_BUS_PAGE(p))
-#define IS_HOME_PAGE(p) ((p) == PAGE_HOME || (p) == PAGE_TEMPO || (p) == PAGE_PATTERN)   /* HOME's button's */
+#define IS_HOME_PAGE(p) ((p) == PAGE_HOME || (p) == PAGE_TEMPO || (p) == PAGE_PATTERN || \
+                         (p) == PAGE_SONG)   /* HOME's button's */
 #define IS_ARP_PAGE(p) ((p) == PAGE_ARP || (p) == PAGE_ARP_2 || (p) == PAGE_RANDOM)   /* ARP's button's */
 #define IS_ENV_PAGE(p) ((p) == PAGE_ENV || (p) == PAGE_ENV_2)
 #define IS_SC_PAGE(p) ((p) == PAGE_SC || (p) == PAGE_SC_TIME)
@@ -327,7 +356,7 @@ static const char *const PAGE_NAME[PAGE_N] = {"OSC", "MOD", "ENV", "GLO", "HALL"
                                               "ARP 2", "TEMPO", "MIDI", "USB", "PAN", "FILTER",
                                               "FLT MOD", "FILTER", "DEMOS", "ENV 2", "CLICK", "BT", "MASTER",
                                               "SIDECHAIN", "SC TIME", "CHARACTER", "SUB", "UNISON", "LIVE", "MAP", "RANDOM", "PATTERN",
-                                              "GLUE", "EQ"};
+                                              "GLUE", "EQ", "SONG"};
 static const char *page_name(uint32_t page);
 static uint32_t engine_shown(void);          /* (sound.c) */
 static const char *drum_k3(uint32_t engine)   /* (0.61) a drum's CLICK page's K3, its third OSC byte: a snare's BODY,

@@ -823,7 +823,7 @@ static int step_met(seq_t *s, uint32_t track, uint32_t step, uint32_t round)
 static void look_ahead(seq_t *s, int32_t at_q8, int32_t st, seq_event_t *ev, uint32_t *ne, uint32_t max)
 {
     const int over = s->pat_steps >= seq_length(&s->pat);
-    if (over && s->next != SEQ_NO_PATTERN)
+    if (over && (s->next != SEQ_NO_PATTERN || s->row_ready))   /* (1.5: or the song's next row) */
         return;
     const uint32_t pair = over ? 0u : s->pat_steps;
     for (uint32_t track = 0; track < SEQ_TRACKS; track++) {
@@ -871,10 +871,26 @@ static void fire(seq_t *s, int32_t at_q8, seq_event_t *ev, uint32_t *ne, uint32_
     s->tick_no = count * SEQ_CLOCKS_PER_STEP;   /* (the clock in's: a tick each, seq_midi_clock) */
     s->tick_q8 = at_q8;
     s->tick_left = s->ext ? 0u : (uint8_t)SEQ_CLOCKS_PER_STEP;
-    if (s->pat_steps >= seq_length(&s->pat)) {   /* the pattern's end: the next one in, if it is ready */
+    const int over = s->pat_steps >= seq_length(&s->pat);
+    const int row = s->row_ready && (over || s->fresh);   /* (1.5) the song's row, at a start too */
+    s->fresh = 0;
+    if (over) {
         s->pat_steps = 0;
         s->turns++;
-        if (s->next_ready && s->next != SEQ_NO_PATTERN && s->edits == s->saved) {
+    }
+    if (over || row) {                   /* the pattern's end: the next one in, if it is ready */
+        const int in = s->next_ready && s->next != SEQ_NO_PATTERN && s->edits == s->saved;
+        if (row && (in || s->next == SEQ_NO_PATTERN)) {
+            const uint8_t is = s->row_ready;
+            s->row_ready = SEQ_ROW_NONE;
+            if (is == SEQ_ROW_STOP) {    /* the song is over: nothing of this step (the next block stops) */
+                s->want = SEQ_WANT_STOP;
+                s->tick_left = 0;
+                return;
+            }
+            s->mute = s->row_mute;
+        }
+        if (in) {
             const uint32_t sample = (uint32_t)(at_q8 < 0 ? 0 : at_q8) >> 8;
             s->change_at = (uint16_t)(sample / SEQ_GRID * SEQ_GRID);
             seq_load(s, s->next_src);
@@ -956,6 +972,7 @@ static void start(seq_t *s, int ext, int cont, seq_event_t *ev, uint32_t *ne, ui
     if (!cont) {
         steps_reset(s);
         s->count = 0;
+        s->fresh = 1;
     }
     if (ext) {                           /* the first step on the next clock in */
         s->ext_ticks = 0;
@@ -974,6 +991,7 @@ static void stop(seq_t *s, seq_event_t *ev, uint32_t *ne, uint32_t max)
     if (!s->ext)
         put(ev, ne, max, 0, SEQ_EV_STOP, 0, 0, 0);
     s->playing = 0;
+    s->fresh = 0;
     s->count_in = 0;
     s->start_due = 0;
     steps_reset(s);
@@ -1023,6 +1041,7 @@ void seq_midi_start(seq_t *s, int cont)
     if (!cont) {
         steps_reset(s);
         s->count = 0;
+        s->fresh = 1;
     }
     s->ext_ticks = 0;
     s->due_q8 = SEQ_FAR;

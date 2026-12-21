@@ -1,0 +1,395 @@
+# The song (1.5): HOME's fourth page, rows of a pattern, its repeats and the tracks muted in it. PLAY there plays it from
+# the row chosen, its patterns and mutes in on the first step; AT END LOOP or STOP; OCT+ and OCT- a row more, less; HOME +
+# SEQ undoes; REC records patterns and mutes as they are played; kept by SAVE and across a restart. (Empty patterns: 16
+# steps, 2 s at 120 BPM.)
+#   terykons/build/host/terykons_host terykons/tests/song.txt terykons/build/host
+wait 600
+listen
+expect song_n 0
+tap HOME
+tap HOME
+tap HOME
+wait 60
+said PAGE SONG, 4 OF 4
+expect page 39
+shot song-empty.png
+# a white key at END adds a row, the cursor stays there: P1, P3, P2
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+said ROW 1 P1 X1
+key 4 down 100 0
+wait 30
+key 4 up
+wait 30
+key 2 down 100 0
+wait 30
+key 2 up
+wait 60
+said ROW 3 P2 X1
+expect song_n 3
+expect song_at 3
+expect song_pat0 0
+expect song_pat1 2
+expect song_pat2 1
+expect song_dirty 1
+# the first row twice (K2), its S1 and D1 muted (black 1 and 5); nothing loaded meanwhile: still pattern 1
+turn SELECT -3
+wait 60
+expect song_at 0
+turn K2 1
+wait 60
+said ROW 1 P1 X2
+expect song_reps0 2
+key 1 down 100 0
+wait 30
+key 1 up
+wait 60
+expect song_mute0 1
+said S1 MUTE
+shot song-rows.png
+expect pattern 0
+# PLAY: row 1 twice (0..4 s), P3 (4..6 s), P2 (6..8 s), and round
+tap PLAY
+said PLAY SONG
+wait 1000
+expect song_on 1
+expect song_row 0
+expect song_rep 0
+expect seq_mute 1
+expect pattern 0
+wait 2000
+expect song_row 0
+expect song_rep 1
+expect pattern_next 2
+shot song-playing.png
+wait 2000
+expect song_row 1
+expect pattern 2
+expect seq_mute 0
+# it goes on on another page
+tap HOME
+wait 60
+expect page 8
+wait 1940
+expect song_row 2
+expect pattern 1
+wait 2000
+expect song_row 0
+expect song_rep 0
+expect pattern 0
+expect seq_mute 1
+tap PLAY
+wait 200
+expect seq_playing 0
+expect song_on 0
+expect seq_mute 0
+expect pattern 0
+expect pattern_next -1
+# PLAY on another page: the pattern, no song
+tap PLAY
+wait 2500
+expect song_on 0
+expect pattern 0
+expect seq_mute 0
+tap PLAY
+wait 200
+# AT END STOP (K3): from the last row (P2), once, then stopped, exactly at its end
+tap HOME
+tap HOME
+tap HOME
+wait 60
+expect page 39
+turn SELECT 2
+wait 60
+expect song_at 2
+expect pattern 0
+expect pattern_next 1
+turn K3 1
+wait 60
+said AT END STOP
+expect song_stop 1
+tap PLAY
+wait 1000
+expect song_on 1
+expect song_row 2
+expect pattern 1
+wait 900
+expect seq_playing 1
+wait 300
+expect seq_playing 0
+expect song_on 0
+expect pattern_next -1
+# a row again after itself (OCT+), moved up (K4), deleted (OCT-), and all back (HOME + SEQ), and again
+tap OCT+
+wait 60
+expect song_n 4
+expect song_at 3
+expect song_pat3 1
+turn K4 -1
+turn K4 -1
+wait 60
+expect song_at 1
+expect song_pat1 1
+expect song_pat2 2
+expect song_pat3 1
+tap OCT-
+wait 60
+expect song_n 3
+expect song_pat1 2
+press HOME
+wait 60
+tap SEQ
+wait 30
+release HOME
+wait 60
+said UNDO SONG
+expect song_n 4
+expect song_pat1 1
+press HOME
+wait 60
+tap SEQ
+wait 30
+release HOME
+wait 60
+said REDO SONG
+expect song_n 3
+# OCT- held: every row out; HOME + SEQ: as before it
+press OCT-
+wait 1200
+release OCT-
+wait 60
+said SONG CLEARED HOME+SEQ UNDO
+expect song_n 0
+press HOME
+wait 60
+tap SEQ
+wait 30
+release HOME
+wait 60
+expect song_n 3
+expect song_mute0 1
+expect song_reps0 2
+expect song_stop 1
+# kept: SAVE, a restart
+tap SAVE
+wait 1500
+expect song_dirty 0
+reboot
+wait 600
+expect song_n 3
+expect song_pat0 0
+expect song_reps0 2
+expect song_mute0 1
+expect song_pat1 2
+expect song_pat2 1
+expect song_stop 1
+expect song_dirty 0
+# and by itself, stopped and left alone
+tap HOME
+tap HOME
+tap HOME
+wait 60
+turn K3 -1
+wait 60
+expect song_stop 0
+expect song_dirty 1
+wait 6000
+expect song_dirty 0
+# recorded live: REC, PLAY; P2 (the pattern it is on) once with S2 muted from its first half, again (the mute off in its first half), P4 twice
+# and more than half of a third time; the rows from the cursor (row 2) on replaced
+turn SELECT 1
+wait 60
+expect song_at 1
+tap REC
+wait 60
+said SONG REC PLAY STARTS
+expect song_rec 1
+expect pattern_next -1
+tap PLAY
+wait 300
+expect song_rec 2
+expect song_on 0
+key 3 down 100 0
+wait 30
+key 3 up
+wait 60
+said S2 MUTE
+expect seq_mute 2
+shot song-recording.png
+wait 1900
+key 3 down 100 0
+wait 30
+key 3 up
+wait 60
+expect seq_mute 0
+expect song_n 2
+key 6 down 100 0
+wait 30
+key 6 up
+wait 60
+expect pattern_next 3
+wait 7200
+expect pattern 3
+tap PLAY
+wait 200
+expect song_rec 0
+said SONG REC 3 ROWS
+expect song_n 4
+expect song_at 1
+expect song_pat0 0
+expect song_pat1 1
+expect song_mute1 2
+expect song_reps1 1
+expect song_pat2 1
+expect song_mute2 0
+expect song_reps2 1
+expect song_pat3 3
+expect song_reps3 3
+# played back from there, the mixer's mutes put by; its own come back after it; the mixer's over the song's while it plays
+press SEL
+wait 60
+release SEL
+wait 60
+key 12 down 100 0
+wait 30
+key 12 up
+wait 60
+expect seq_mute 128
+tap HOME
+tap HOME
+tap HOME
+tap HOME
+wait 60
+expect page 39
+expect song_at 1
+tap PLAY
+wait 1000
+expect song_row 1
+expect seq_mute 2
+tap SEL
+wait 60
+key 0 down 100 0
+wait 30
+key 0 up
+wait 60
+expect seq_mute 3
+wait 1200
+expect song_row 2
+expect seq_mute 1
+# a pattern picked by hand: the song over, the pattern on, the mixer's mutes as before it with its end
+press HOME
+wait 60
+key 14 down 100 0
+wait 30
+key 14 up
+wait 30
+release HOME
+wait 60
+expect song_on 0
+expect seq_mute 1
+expect pattern_next 8
+wait 2000
+expect pattern 8
+expect seq_mute 128
+expect seq_playing 1
+tap PLAY
+wait 300
+# a MIDI start on the page: the row chosen from the first step on, its pattern and mutes; the clock leads
+expect page 13
+tap HOME
+tap HOME
+tap HOME
+tap HOME
+wait 60
+turn SELECT 2
+wait 60
+expect song_at 3
+expect pattern 8
+expect pattern_next 3
+midi FA
+midi F8
+wait 40
+expect song_on 1
+expect song_row 3
+expect pattern 3
+midi FC
+wait 100
+expect song_on 0
+expect pattern 3
+# rows changed while it plays: the one playing deleted, the next one comes in with the pattern's end; MOVE keeps the place
+wait 900
+turn SELECT -3
+wait 60
+expect song_at 0
+tap PLAY
+wait 500
+expect song_row 0
+tap OCT-
+wait 60
+expect song_n 3
+expect song_row -1
+wait 1700
+expect song_row 0
+expect pattern 1
+expect seq_mute 2
+tap PLAY
+wait 200
+# PLAY on another page: the chain, as before the song
+press HOME
+wait 400
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+key 2 down 100 0
+wait 30
+key 2 up
+wait 60
+release HOME
+wait 60
+said CHAIN 1 2
+expect chain_n 2
+expect song_n 3
+tap HOME
+wait 60
+expect page 8
+tap PLAY
+wait 1000
+expect song_on 0
+expect pattern 0
+wait 2000
+expect pattern 1
+expect chain_pos 1
+tap PLAY
+wait 300
+# the song, the chain kept beneath it; PLAY on HOME again: the chain, its first when the pattern left is not in it
+tap HOME
+tap HOME
+tap HOME
+wait 60
+turn SELECT 5
+turn SELECT -1
+wait 60
+expect song_at 2
+expect song_pat2 3
+tap PLAY
+wait 1000
+expect song_on 1
+expect pattern 3
+expect chain_n 2
+tap PLAY
+wait 300
+tap HOME
+wait 60
+tap PLAY
+wait 1000
+expect song_on 0
+expect pattern 3
+expect pattern_next 0
+wait 1500
+expect pattern 0
+expect chain_pos 0
+tap PLAY
+wait 200

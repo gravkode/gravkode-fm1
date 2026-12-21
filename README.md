@@ -15,7 +15,9 @@ reverb, all on the FM-1's own panel and screen.
 
 ---
 
-Current version **1.4.0**: the whole mix, finished on the FM-1. FX has two new pages. **GLUE** is a compressor that makes drums, bass and synths sit together and keeps the loudness; **EQ** has LOW, MID and HIGH, with the curve on the screen. Until you turn them, everything sounds as before. [How](terykons/docs/MANUAL.md#glue-eq-fx) · [1.4.0](terykons/docs/RELEASE_1.4.0.md)
+Current version **1.5.0**: songs. HOME a fourth time opens **SONG**, a list of up to 64 rows: a pattern, how many times it plays and the tracks muted in it. Press white keys to add patterns in order, PLAY plays them from the row you choose, and REC records a song as you play it live. It is saved by itself and goes into the computer's backup. [How](terykons/docs/MANUAL.md#song-home-a-fourth-time) · [1.5.0](terykons/docs/RELEASE_1.5.0.md)
+
+1.4.0: the whole mix, finished on the FM-1. FX has two new pages. **GLUE** is a compressor that makes drums, bass and synths sit together and keeps the loudness; **EQ** has LOW, MID and HIGH, with the curve on the screen. Until you turn them, everything sounds as before. [How](terykons/docs/MANUAL.md#glue-eq-fx) · [1.4.0](terykons/docs/RELEASE_1.4.0.md)
 
 1.3.0: patterns with sounds of their own. HOME a third time opens **PATTERN**, where four knobs give the pattern playing its own **SOUND**, **MIXER**, **EFFECT** and **TEMPO**. It starts as what you hear, comes in on the pattern's first step and is saved, copied and undone with it. The song's sounds return with the next pattern. [How](terykons/docs/MANUAL.md#pattern-home-a-third-time) · [1.3.0](terykons/docs/RELEASE_1.3.0.md)
 
@@ -118,7 +120,7 @@ hold HOME and turn SELECT to jump.
 - **A sequencer of eight tracks:** four synth tracks (S1–S4), each its own engine and sound, voices (the four shared
   out: MONO, POLY or none), and four drum tracks (D1–D4), each a kick, snare or hi-hat of Plaits' (two models each)
   with six knobs (TUNE, DECAY, TONE; the kick's PUNCH, SWEEP, DRIVE), in a voice of its own. Each its steps: 64 in four pages of 16, played on the white keys like a TR, a length of 1 to 64 each
-  (polymeters), notes and chords with their velocity and length; sixteen patterns, switched at the pattern's end, chained, copied and pasted, each with the song's sounds, mixer, effect and tempo or its own (HOME + SEQ undoes a clear, a paste, a step off, a take, an erase or the sound a preset replaced);
+  (polymeters), notes and chords with their velocity and length; sixteen patterns, switched at the pattern's end, chained, arranged into a song of up to 64 rows (each its repeats and mutes, recorded live too), copied and pasted, each with the song's sounds, mixer, effect and tempo or its own (HOME + SEQ undoes a clear, a paste, a step off, a take, an erase or the sound a preset replaced);
   the song's tempo (tap it on the TEMPO page's keys), each pattern's swing; step recording, MIDI clock out and in (it follows one); each track's notes
   on its MIDI channel (1–8); parameter locks on the steps (in step mode, on the knob's page), with or without a note,
   the knobs' moves recorded live (REC held); a step's own sound, any preset of any engine (a step held, PRESET);
@@ -157,7 +159,8 @@ hold HOME and turn SELECT to jump.
 | --- | --- | --- | --- | --- | --- |
 | HOME | HOME (the terricons) | TEMPO (30 to 300 BPM) | SWING (50 to 75 %) | LENGTH (1 to 64 steps) | — |
 | HOME again | TEMPO (its knobs shown; any key taps the tempo) | TEMPO | SWING | LENGTH | SPEED |
-| HOME again | PATTERN: this pattern's own, or the song's (OWN, SONG); HOME again: back | SOUND | MIXER | EFFECT | TEMPO |
+| HOME again | PATTERN: this pattern's own, or the song's (OWN, SONG) | SOUND | MIXER | EFFECT | TEMPO |
+| HOME again | SONG: the patterns in order, each row its repeats and mutes; PLAY there plays it, REC records it; HOME again: back | PATTERN | REPEAT | AT END (LOOP, STOP) | MOVE |
 | EDIT | OSC, then the sound's other pages, FILTER, FLT MOD and OUTPUT (EDIT again; held with SELECT: a jump) | TIMBRE | MORPH | HARMONICS | LEVEL |
 | EDIT on | FILTER (a synth track's, 0.52) | CUTOFF (20 Hz to 19.9 kHz) | RESONANCE | TYPE (LP, BP, HP) | ENV AMT |
 | EDIT on | FLT MOD | ENV AMT (-50 to +50: the envelope on the cutoff) | KEY TRACK (0 to 100 %) | VEL | CUTOFF |

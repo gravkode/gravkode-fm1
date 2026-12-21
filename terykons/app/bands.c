@@ -101,7 +101,7 @@ static void draw_tab(int32_t x, int32_t y, int32_t w, const char *t, int on)
  * one, its place of how many at the right */
 static void draw_tabs(int32_t y)
 {
-    char t[24], k[8];
+    char t[24];
     uint32_t at;
     const uint32_t n = tab_count(active_page, &at);
     const int32_t eq = 232 / (int32_t)(n < 3u ? 3u : n);
@@ -139,9 +139,7 @@ static void draw_tabs(int32_t y)
     if (at >= n)
         at = n - 1u;
     int_text(lit < n ? at + 1u : 0u, t);     /* the window's: 12/57 at the right */
-    text_cat(t, "/");
-    int_text(n, k);
-    text_cat(t, k);
+    text_num(t, "/", n);
     const int32_t right = 232 - text_w(&FONT_T, t) - 6;
     cv_text(236 - text_w(&FONT_T, t), y + 3, &FONT_T, t, C_GRAY);
 #define TAB_W(i) (tab_name(active_page, (i), t), text_w(&FONT_XS, t) + 12)
@@ -226,9 +224,7 @@ static void draw_home_band(void)
     char t[48], n[24];
     const uint32_t tr = track_sel;
     t[0] = 0;
-    text_cat(t, "TRK 0");
-    int_text((int32_t)tr + 1, n);
-    text_cat(t, n);
+    text_num(t, "TRK 0", (int32_t)tr + 1);
     cv_text(8, 1, &FONT_XS, t, C_GRAY);
     cv_text(60, 3, &FONT_T, grav_engine_name(*track_engine(tr)), C_DIM);
     const int silent = !SYNTH_IS_DRUM(tr) && !set.trk_voices[tr];   /* VOICES OFF: it cannot sound */
@@ -301,6 +297,19 @@ static void draw_mixer_band(void)
     draw_cpu(178, y);
 }
 
+/* (1.5) SONG's bottom band: its knobs, small; what the buttons do, or a moment's message; the load */
+static void draw_song_band(void)
+{
+    char t[48];
+    draw_chips(CHIP_Y, 15u, 0);
+    if (!band_message(t, 160)) {
+        t[0] = 0;
+        text_cat(t, "BLACK 1-8 MUTE  OCT+ ADD  OCT- DEL");
+    }
+    cv_text(8, 45, &FONT_T, t, C_GRAY);
+    draw_cpu(178, 43);
+}
+
 /* the page's state, in the bottom band's first line: a sound page's EDIT (0.46; HOME before), TEMPO's HOME */
 static void draw_status(int32_t y)
 {
@@ -308,7 +317,7 @@ static void draw_status(int32_t y)
         debug_number(8, y, "KNOB", ui.turn_ms, 0);
         debug_number(126, y, "MAX MS", ui.turn_max, 0);
     } else if (active_page == PAGE_PATTERN) {       /* (1.3) */
-        cv_text(8, y + 2, &FONT_T, "HOME  BACK", C_GRAY);
+        cv_text(8, y + 2, &FONT_T, "HOME  NEXT TAB", C_GRAY);
         cv_text(232 - text_w(&FONT_T, "HOME + SEQ  UNDO"), y + 2, &FONT_T, "HOME + SEQ  UNDO", C_GRAY);
     } else if (active_page == PAGE_TEMPO) {         /* (0.38: its keys tap) */
         cv_text(8, y + 2, &FONT_T, "HOME  NEXT TAB", C_GRAY);
@@ -431,7 +440,7 @@ static void draw_header(void)
         int_text(seq.next + 1, t + 1);
         cv_text(150, 21, &FONT_T, t, C_HI);
     }
-    if (ui.rec) {
+    if (ui.rec || song.rec) {
         for (int32_t r = 0; r < 9; r++) {
             const int32_t h = r < 2 || r > 6 ? (r == 0 || r == 8 ? 3 : 7) : 9;
             cv_rect(180 + r, 15 - h / 2, 1, h, C_RED);
@@ -478,6 +487,8 @@ static void draw_page(void)
         draw_debug();
     else if (active_page == PAGE_PATTERN)
         draw_pattern_page();
+    else if (active_page == PAGE_SONG)
+        draw_song_page();
     else if (active_page == PAGE_HOME)
         draw_seq();
     else if (IS_SC_PAGE(active_page))
@@ -557,6 +568,8 @@ static void draw_bottom(void)
         draw_fx_band();
     else if (IS_ARP_PAGE(active_page))
         draw_arp_band();
+    else if (active_page == PAGE_SONG)
+        draw_song_band();
     else {
         if (ui.step_mode) {                  /* the steps for the keys, in the page's state's place (0.53: step
                                               * mode's; LOCK mode's until 0.52) */

@@ -2,11 +2,8 @@
  * (1.4) The master bus's knobs (dsp/bus.h), FX's GLUE and EQ: the song's, as MASTER's. Their pages: bus_page.c */
 static void tenths_text(int32_t v, char *t)
 {
-    char n[8];
     int_text(v / 10, t);
-    text_cat(t, ".");
-    int_text(v % 10, n);
-    text_cat(t, n);
+    text_num(t, ".", v % 10);
 }
 
 /* (1.4) a master bus knob's value, as the screen gives it */

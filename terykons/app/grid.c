@@ -411,7 +411,13 @@ static void draw_patterns(void)
         if (tr >= 0)
             cv_text(110 + text_w(&FONT_XS, t) + 6, 24, &FONT_XS, TRACK_NAME[tr], C_WHITE);
     }
-    if (chain.bn || chain.n) {               /* the chain (being made: the keys so far), the one playing lit */
+    if (song.on && !chain.bn) {              /* (1.5) the song: the row playing of how many */
+        cv_text(12, 129, &FONT_XS, "SONG", C_GRAY);
+        t[0] = 0;
+        text_num(t, "", clamp(song.row + 1, 1, SONG_ROWS));
+        text_num(t, "/", song.s.n);
+        cv_text(46, 129, &FONT_XS, t, C_HI);
+    } else if (chain.bn || chain.n) {        /* the chain (being made: the keys so far), the one playing lit */
         const uint32_t n = chain.bn ? chain.bn : chain.n;
         const uint8_t *at = chain.bn ? chain.build : chain.at;
         int32_t w = 0, x = 46;

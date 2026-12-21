@@ -35,12 +35,9 @@ static void length_set(int32_t length)       /* the selected track's LENGTH */
 
 static void chord_text(const seq_step_t *t, char *b)   /* "C4", or "C4+2" for a chord of three */
 {
-    char n[8];
     note_name(t->note[0], b);
     if (t->n > 1u) {
-        text_cat(b, "+");
-        int_text((int32_t)t->n - 1, n);
-        text_cat(b, n);
+        text_num(b, "+", (int32_t)t->n - 1);
     }
 }
 
@@ -48,9 +45,7 @@ static void step_say(uint32_t s)
 {
     char a[16], b[16];
     a[0] = 0;
-    text_cat(a, "STEP ");
-    int_text((int32_t)s + 1, b);
-    text_cat(a, b);
+    text_num(a, "STEP ", (int32_t)s + 1);
     if (TRK.step[s].on)
         chord_text(&TRK.step[s], b);
     else
@@ -119,10 +114,7 @@ static void held_say(uint32_t s)             /* a step held past the grid: STEP 
         int_text((int32_t)s + 1, t);
         const uint32_t m = seq_lock_mask(&seq.pat, track_sel, s, 0);
         if (m) {
-            char n[4];
-            int_text(__builtin_popcount(m), n);
-            text_cat(t, " LOCKS ");
-            text_cat(t, n);
+            text_num(t, " LOCKS ", __builtin_popcount(m));
         }
         {                                    /* its sound, by its name */
             uint32_t e = 0;
@@ -397,7 +389,7 @@ static void step_copy(void)
 static void step_paste(void)
 {
     uint8_t st[SEQ_PAGE];
-    char t[16], n[8];
+    char t[16];
     const uint32_t c = steps_own(st), tr = track_sel;
     if (!c)
         return;
@@ -451,13 +443,10 @@ static void step_paste(void)
     ui.redraw = 1;
     t[0] = 0;
     if (c > 1u) {
-        int_text((int32_t)c, n);
-        text_cat(t, n);
+        text_num(t, "", (int32_t)c);
         text_cat(t, " STEPS");
     } else {
-        text_cat(t, "STEP ");
-        int_text((int32_t)st[0] + 1, n);
-        text_cat(t, n);
+        text_num(t, "STEP ", (int32_t)st[0] + 1);
     }
     app_say("PASTE", t);
 }

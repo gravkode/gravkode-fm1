@@ -107,7 +107,7 @@ static void sound_hear(void);
 static void step_sound_set(int32_t i)        /* the steps held: sound i of the browser's (PB_OWN: none) */
 {
     uint8_t st[SEQ_PAGE];
-    char a[24], b[8];
+    char a[24];
     const uint32_t n = steps_held(st), t = pb.track;
     const int own = pb.list[i] == PB_OWN;
     ui.lock_touched |= ui.lock_held;
@@ -138,9 +138,7 @@ static void step_sound_set(int32_t i)        /* the steps held: sound i of the b
         if (n && st[0] == SEQ_STEP_ALL)      /* (0.62: the pattern's sound of the track) */
             text_cat(a, "ALL STEPS");
         else {
-            text_cat(a, "STEP ");
-            int_text(n ? st[0] + 1 : 0, b);
-            text_cat(a, b);
+            text_num(a, "STEP ", n ? st[0] + 1 : 0);
         }
         app_say(a, own ? "OWN SOUND" : preset_title(&user_presets, pb_engine(i), SYNTH_IS_DRUM(t), pb_id(i)));
     }

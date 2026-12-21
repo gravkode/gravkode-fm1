@@ -277,9 +277,7 @@ static void sound_tab_name(uint32_t i, char *title)
     else {
         const uint32_t cp = control_page(e, i - 1u);
         if (grav_controls_fm(e) && cp >= FM_GLOBALS) {
-            char op[8];
-            text_cat(title, "OP "); int_text(ui.fm_op[track_sel] + 1u, op);
-            text_cat(title, op); text_cat(title, " ");
+            text_cat(title, "OP "); text_num(title, "", ui.fm_op[track_sel] + 1u); text_cat(title, " ");
         }
         text_cat(title, grav_control_page(e, cp));
     }
@@ -295,7 +293,7 @@ static const uint8_t TABS_FX[] = {PAGE_FX_HALL, PAGE_FX_TAPE, PAGE_FX_ECHO, PAGE
 static const uint8_t TABS_ARP[] = {PAGE_ARP, PAGE_ARP_2, PAGE_RANDOM};
 static const uint8_t TABS_SEL[] = {PAGE_MIXER, PAGE_PAN, PAGE_MIX_FLT, PAGE_SC, PAGE_SC_TIME};
 static const uint8_t TABS_PERF[] = {PAGE_LIVE, PAGE_MAP};
-static const uint8_t TABS_HOME[] = {PAGE_HOME, PAGE_TEMPO, PAGE_PATTERN};
+static const uint8_t TABS_HOME[] = {PAGE_HOME, PAGE_TEMPO, PAGE_PATTERN, PAGE_SONG};
 static const uint8_t TABS_MOD[] = {PAGE_MOD};
 static const uint8_t TABS_ENV[] = {PAGE_ENV, PAGE_ENV_2};
 
@@ -357,7 +355,7 @@ static const char *page_name(uint32_t page)   /* a drum track's OSC: DRUM */
  * band said PAGE MIDI until 0.49) */
 static void page_said(void)
 {
-    char t[48], n[8];
+    char t[48];
     uint32_t at;
     const uint32_t c = tab_count(active_page, &at);
     ui.redraw = 1;
@@ -367,12 +365,8 @@ static void page_said(void)
     text_cat(t, "PAGE ");
     text_cat(t, page_name(active_page));
     if (c > 1u) {
-        text_cat(t, ", ");
-        int_text(at + 1u, n);
-        text_cat(t, n);
-        text_cat(t, " OF ");
-        int_text(c, n);
-        text_cat(t, n);
+        text_num(t, ", ", at + 1u);
+        text_num(t, " OF ", c);
     }
     ann_say(t, 0, ANN_NOW);
 }
@@ -386,11 +380,8 @@ static void hz_text(float hz, char *t)       /* a frequency: 20 .. 990, then 1.0
         return;
     }
     const int32_t d = (int32_t)(hz * 0.01f + 0.5f);   /* (tenths of a kHz) */
-    char n[8];
     int_text(d / 10, t);
-    text_cat(t, ".");
-    int_text(d % 10, n);
-    text_cat(t, n);
+    text_num(t, ".", d % 10);
     text_cat(t, "K");
 }
 

@@ -104,7 +104,7 @@ static void draw_bt_page(void)
  * put it */
 static void draw_demos_page(void)
 {
-    char t[12], k[4];
+    char t[12];
     int8_t to[DEMOS];
     demos_plan(to);
     int32_t x = 0;                           /* (what each shows: after the widest name) */
@@ -119,8 +119,7 @@ static void draw_demos_page(void)
         t[0] = 0;
         text_cat(t, demo_at[d] >= 0 ? "IN " : to[d] >= 0 ? "INTO " : "NO ROOM");
         if (demo_at[d] >= 0 || to[d] >= 0) {
-            int_text((demo_at[d] >= 0 ? demo_at[d] : to[d]) + 1, k);
-            text_cat(t, k);
+            text_num(t, "", (demo_at[d] >= 0 ? demo_at[d] : to[d]) + 1);
         }
         const int32_t at = 230 - text_w(&FONT_XS, t);
         if (x + text_w(&FONT_XS, DEMO_SHOWS[d]) <= at - 4)   /* (what it shows, if it fits before where it goes) */

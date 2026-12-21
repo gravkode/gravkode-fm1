@@ -3,10 +3,20 @@
 /* The mixer: mutes and solos, the faders, PAN, FILTER and RESONANCE turned.
  * (A part of app.c, included there in its order: one unit with the parts before it.) */
 
+static uint8_t mixer_mutes(void) { return ui.solo ? (uint8_t)~ui.solo : set.mute; }
+
 /* the mixer: a track muted (its steps start no notes, the ones sounding end), or on again */
 static void mutes_apply(void)               /* the tracks the sequencer silences: all but the soloed, or the muted */
 {
-    seq.mute = ui.solo ? (uint8_t)~ui.solo : set.mute;
+    const uint8_t m = mixer_mutes();
+    uint32_t f = plat_lock();
+    if (!song.on || !song.lifted) {
+        seq.mute = m;
+        if (!song.armed)
+            seq.row_mute = m;                /* (the song just left: with the pattern's end) */
+    } else if (seq.turns == song.turns)      /* (1.5) the song's row's, and the mixer's over them */
+        seq.mute = m | song.now;
+    plat_unlock(f);
 }
 
 static void mute_toggle(uint32_t t)

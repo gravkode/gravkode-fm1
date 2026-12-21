@@ -218,6 +218,36 @@ int app_expect(const char *what, int *got)
         *got = chain.n;
     else if (!strcmp(what, "chain_pos"))
         *got = chain.pos;
+    else if (!strcmp(what, "song_n"))        /* (1.5) the song: its rows, the cursor, playing, the row (-1: still to come) */
+        *got = song.s.n;
+    else if (!strcmp(what, "song_at"))
+        *got = song.at;
+    else if (!strcmp(what, "song_on"))
+        *got = song.on;
+    else if (!strcmp(what, "song_row"))
+        *got = song.gone ? -1 : song.row;
+    else if (!strcmp(what, "song_index"))    /* the row playing, or before the one to come; the row readied + 1 */
+        *got = song.row;
+    else if (!strcmp(what, "song_armed"))
+        *got = song.armed;
+    else if (!strcmp(what, "row_ready"))
+        *got = seq.row_ready;
+    else if (!strcmp(what, "song_rep"))
+        *got = song.rep;
+    else if (!strcmp(what, "song_stop"))
+        *got = song.s.stop;
+    else if (!strcmp(what, "song_rec"))
+        *got = song.rec;
+    else if (!strcmp(what, "song_dirty"))
+        *got = song_dirty();
+    else if (!strncmp(what, "song_pat", 8))  /* song_pat3: row 3's pattern; song_reps3, song_mute3 (rows from 0) */
+        *got = song.s.row[atoi(what + 8) % (int)SONG_ROWS].pattern;
+    else if (!strncmp(what, "song_reps", 9))
+        *got = song.s.row[atoi(what + 9) % (int)SONG_ROWS].reps;
+    else if (!strncmp(what, "song_mute", 9))
+        *got = song.s.row[atoi(what + 9) % (int)SONG_ROWS].mute;
+    else if (!strcmp(what, "seq_mute"))
+        *got = seq.mute;
     else if (!strcmp(what, "clip"))          /* a copy to paste (1), its pattern (clip_from, -1 not known) */
         *got = bank_pattern(&bank, BANK_CLIP) != 0;
     else if (!strcmp(what, "ble_on"))        /* (0.63) GLO's BT: Bluetooth MIDI switched on */

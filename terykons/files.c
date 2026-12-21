@@ -10,6 +10,7 @@
  *   preset01..64   each user sound as saved (presets.h's preset_t), from the log; written to it whole at the end
  *                  (presets/store.c preset_store_write). An empty one sent leaves the slot as it is (the log has no
  *                  way to empty one).
+ *   song           (1.5) the song's rows as saved (song_t), from its own two sectors; deleted: none.
  *   settings       GLO's and the mixer's settings, the song's tempo, the pattern it was on (settings_t), from the
  *                  store; written whole, checked as at power-on. The FM-1 restarts with them once the computer has
  *                  been quiet FILES_QUIET_MS (it is the list's last file, so a restore sends it last).
@@ -19,7 +20,8 @@
 
 #define FILES_PATTERNS BANK_PATTERNS
 #define FILES_PRESETS PRESET_USERS
-#define FILES_SETTINGS (FILES_PATTERNS + FILES_PRESETS)
+#define FILES_SONG (FILES_PATTERNS + FILES_PRESETS)
+#define FILES_SETTINGS (FILES_SONG + 1u)
 #define FILES_N (FILES_SETTINGS + 1u)
 
 
@@ -27,6 +29,7 @@ static char files_name[12];
 static union {                               /* a preset or the settings on their way in (whole at the commit) */
     uint8_t b[sizeof(settings_t)];
     preset_t p;
+    song_t song;
     settings_t s;
 } files_in __attribute__((aligned(4)));
 
@@ -54,12 +57,19 @@ int app_file(uint32_t i, plat_file_info_t *f)
         f->flags = PLAT_FF_READ | PLAT_FF_WRITE | PLAT_FF_DELETE;
         f->size = bank_size(&bank, i);
         f->room = sizeof(seq_pattern_t) + BANK_OWN_MAX;
-    } else if (i < FILES_SETTINGS) {
+    } else if (i < FILES_SONG) {
         files_named("preset", i - FILES_PATTERNS + 1u);
         f->kind = PLAT_FK_PRESET;
         f->flags = PLAT_FF_READ | PLAT_FF_WRITE;
         f->size = preset_store_saved(&user_presets, i - FILES_PATTERNS) ? sizeof(preset_t) : 0u;
         f->room = sizeof(preset_t);
+    } else if (i == FILES_SONG) {
+        const song_t *s = song_stored();
+        files_named("song", 0);
+        f->kind = PLAT_FK_PROJECT;
+        f->flags = PLAT_FF_READ | PLAT_FF_WRITE | PLAT_FF_DELETE;
+        f->size = s && s->n ? sizeof *s : 0u;
+        f->room = sizeof *s;
     } else {
         const int n = plat_store_size(OBJ_SETTINGS);
         files_named("settings", 0);
@@ -81,9 +91,10 @@ int app_file_read(uint32_t i, uint32_t off, uint8_t *dst, uint32_t n)
         memcpy(dst, (const uint8_t *)p + off, n);
         return 0;
     }
-    if (i < FILES_SETTINGS) {
-        const preset_t *p = preset_store_saved(&user_presets, i - FILES_PATTERNS);
-        if (!p || off + n > sizeof *p)
+    if (i <= FILES_SONG) {
+        const void *p = i == FILES_SONG ? (const void *)song_stored() :
+                                          (const void *)preset_store_saved(&user_presets, i - FILES_PATTERNS);
+        if (!p || off + n > (i == FILES_SONG ? sizeof(song_t) : sizeof(preset_t)))
             return -1;
         memcpy(dst, (const uint8_t *)p + off, n);
         return 0;
@@ -109,7 +120,9 @@ int app_file_begin(uint32_t i, uint32_t size)
     files_at = plat_ms();
     if (i < FILES_PATTERNS)
         return bank_ext_begin(&bank, i, size);
-    if (i < FILES_SETTINGS) {
+    if (i == FILES_SONG)
+        return size == sizeof(song_t) ? 0 : -1;
+    if (i < FILES_SONG) {
         memset(&files_in, 0xFF, sizeof files_in);   /* (a sound saved before 0.37: no LFO, no envelope; 0.52: no
                                                      * filter) */
         return size == sizeof(preset_t) || size == PRESET_SIZE_070 || size == PRESET_SIZE_051 ||
@@ -142,6 +155,15 @@ static void files_said(const char *what, uint32_t n)
     app_say("USB", t);
 }
 
+static int files_song_in(void)               /* (1.5) the song from a computer, or none: kept at once */
+{
+    song.at = song.undo_ok = 0;
+    song.edits++;
+    ui.redraw = 1;
+    files_said("SONG", 0);
+    return song_save();
+}
+
 /* pattern n changed under the app: the one on screen loaded again (as saved), the patterns' dots afresh */
 static void files_pattern_changed(uint32_t n)
 {
@@ -171,7 +193,13 @@ int app_file_commit(uint32_t i, uint32_t size, uint32_t crc)
         files_said("PATTERN ", i + 1u);
         return 0;
     }
-    if (i < FILES_SETTINGS) {
+    if (i == FILES_SONG) {
+        if (size != sizeof(song_t) || !song_valid(&files_in.song))
+            return -1;
+        song.s = files_in.song;
+        return files_song_in();
+    }
+    if (i < FILES_SONG) {
         if (!size)                           /* (an empty one: the slot as it is) */
             return 0;
         if (preset_store_write(&user_presets, i - FILES_PATTERNS, &files_in.p))
@@ -205,6 +233,10 @@ int app_file_commit(uint32_t i, uint32_t size, uint32_t crc)
 int app_file_delete(uint32_t i)
 {
     files_at = plat_ms();
+    if (i == FILES_SONG) {
+        song.s.n = song.s.stop = 0;
+        return files_song_in();
+    }
     if (i >= FILES_PATTERNS || bank_remove(&bank, i))
         return -1;
     files_pattern_changed(i);
