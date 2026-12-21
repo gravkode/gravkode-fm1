@@ -94,6 +94,8 @@ Press **HOME + SEL**. Hold **EDIT** and press white key **1** to capture A. Chan
 return to LIVE and use **EDIT + 2** for B. Each capture takes the underlying controls and resets the live offsets.
 White keys **1 / 2** recall either end once both scenes exist. Only settings that differ move with the cart.
 Step locks still play. The scenes share one bank across patterns.
+While a scene plays, it holds the controls that differ between A and B at its own values: another pattern, a preset or
+a fader does not move them. What you turn on the usual pages is kept and heard once LIVE is bypassed or reset.
 
 - **K1** morphs A to B. **K2** filters the stereo master, low-pass to the left and high-pass to the right.
   Centre is dry. **K3** raises HALL and ECHO. **K4** adds DRIVE and WARMTH at the current master BLEND.
@@ -1542,11 +1544,11 @@ lights none. A firmware update keeps the saved settings.
 
 **The settings keep themselves.** With the sequencer stopped, nothing touched for 2 seconds and nothing heard for 3,
 the settings are saved by themselves if they changed: every track's sound, the mixer, the effect, GLO's, the tempo,
-the pattern you are on and the chain. Nothing is shown; SAVE goes out if nothing else is waiting. Writing them holds the
-FM-1 for up to half a second: a computer playing through it over USB breaks off for that long. They are not saved
-while a stream of MIDI controllers keeps changing them, until it stops. A pattern you changed is saved when you
-leave it or on SAVE, not by itself, so RELOAD can bring it back. A pattern with its own effect (a demo) leaves its effect as the
-song's, so that effect is the one kept.
+the pattern you are on and the chain. Nothing is shown; SAVE goes out if nothing else is waiting. A computer playing
+or recording through the FM-1 over USB is not interrupted. They are not saved while a stream of MIDI controllers keeps
+changing them, until it stops. A pattern you changed is saved when you leave it or on SAVE, not by itself, so RELOAD
+can bring it back. A pattern with its own effect (a demo) leaves its effect as the song's, so that effect is the one
+kept.
 
 Settings saved by older versions load as follows: saved before 0.61, with every drum's BODY and CLEAN at 0 (the hats as
 they were); saved before 0.16, S1 gets their sound and the other tracks start fresh, one voice each; saved by 0.16, the

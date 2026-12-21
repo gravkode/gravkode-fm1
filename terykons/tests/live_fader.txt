@@ -1,0 +1,62 @@
+# (1.1.1) A fader under a LIVE scene: the scene holds the volume, and the next turn of K1 goes on from there (1.1.0:
+# the fader was heard, then one detent of K1 jumped from 80 to 41). Bypass gives the fader back.
+wait 800
+press HOME
+wait 60
+tap SEL
+release HOME
+wait 180
+press EDIT
+wait 40
+key 0 down 100 0
+wait 100
+key 0 up
+release EDIT
+wait 80
+tap SEL
+wait 80
+turn K1 -60
+wait 80
+press HOME
+wait 50
+tap SEL
+release HOME
+wait 100
+press EDIT
+wait 50
+key 2 down 100 0
+wait 100
+key 2 up
+release EDIT
+wait 60
+expect live_scenes 3
+key 0 down 100 0
+wait 100
+key 0 up
+wait 700
+expect live_volume 100
+key 2 down 100 0
+wait 100
+key 2 up
+wait 700
+expect live_volume 40
+tap SEL
+wait 80
+turn K1 40
+wait 700
+expect vol 80
+expect live_volume 40
+press HOME
+wait 50
+tap SEL
+release HOME
+wait 100
+turn K1 -1
+wait 700
+expect live_volume 41
+key 4 down 100 0
+wait 100
+key 4 up
+wait 700
+expect live_on 0
+expect live_volume 80

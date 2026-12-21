@@ -15,7 +15,9 @@ reverb, all on the FM-1's own panel and screen.
 
 ---
 
-Current version **1.1.0**. Open LIVE with **HOME + SEL**. Capture two scenes and turn K1 to morph between them. Shape the mix with four assignable macros and recall four mute groups from the keys. Back up settings before upgrading. [LIVE guide](terykons/docs/MANUAL.md#live) · [1.1.0](terykons/docs/RELEASE_1.1.0.md)
+Current version **1.1.1**, two fixes. A LIVE scene now keeps its values when the pattern, a preset or a fader changes under it. Saving settings or a pattern no longer interrupts a computer that plays or records through the FM-1. [1.1.1](terykons/docs/RELEASE_1.1.1.md)
+
+1.1.0: open LIVE with **HOME + SEL**. Capture two scenes and turn K1 to morph between them. Shape the mix with four assignable macros and recall four mute groups from the keys. Back up settings before upgrading. [LIVE guide](terykons/docs/MANUAL.md#live) · [1.1.0](terykons/docs/RELEASE_1.1.0.md)
 
 1.0.0, the first full release. Recording the tracks over USB no longer freezes on dense patterns, and they keep their voices: one is taken only when the FM-1 really falls behind. The tempo of a MIDI clock coming in is right (128 no longer shows as 127), and ECHO keeps to it. For the first two the sound is made one block ahead, 5.8 ms more from a key to its sound. Patterns, sounds and settings are saved as in 0.90. The mixer shows levels and peak holds. ENV and FILTER preview the sound as you turn a knob. Hold EDIT and turn PRESET to jump between engines. The firmware now has 33,936 bytes of free SRAM. [1.0.0](terykons/docs/RELEASE_1.0.0.md)
 

@@ -39,6 +39,10 @@ int app_file_busy(void);
 uint32_t app_file_count(void);
 #define APP_BLOCK 256u                   /* frames per audio block: 5.8 ms at 44.1 kHz */
 #define APP_TOUCH                        /* velocity and pressure from the keys (lib/touch.h) */
+#define FM1B_ERASE_SLICED 1              /* (1.1.1) the flash erased in windows of 1 ms, the sound and USB on between them;
+                                          * 0.5 ms, between USB audio's packets, while a computer is connected to it
+                                          * (base/device/usb_window.c). One window of 17 ms until then: a Mac lost its
+                                          * packets and took 0.3-0.5 s to recover its stream. 2.9 KB of RAM */
 #define APP_OVERLOAD                     /* app_overload: the renders fell behind, a voice falls silent */
 void app_overload(void);
 #define APP_SYSEX                        /* read-only dual-core debug snapshot over USB-MIDI */

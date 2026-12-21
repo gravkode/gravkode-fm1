@@ -3,9 +3,12 @@
  * The UI publishes a target bank. Only the audio callback touches the ramps. */
 static struct {
     uint8_t knob[4], on, scene_on, macro, slot;
-    volatile float target[PERF_N];
-    float delta[PERF_N];
-    volatile uint8_t moving;
+    volatile float target[PERF_N];       /* the macros' offsets asked for */
+    volatile float hold[PF_DJ];          /* the scenes' value for a control, 0..100; under 0: not the scenes' */
+    float turned[PERF_N], held[PF_DJ], share[PF_DJ];   /* as the audio reached them (share: 0 the song's value, 1 the
+                                          * scene's) */
+    float delta[PERF_N];                 /* what perf_value adds */
+    volatile uint8_t moving, holding;
     uint32_t at;
     int32_t cart;
 } perf;
@@ -56,12 +59,13 @@ static int perf_base(unsigned i)
 static void perf_publish(void)
 {
     const perf_bank_t *p = &set.performance;
-    float target[PERF_N] = {0};
+    float target[PERF_N] = {0}, hold[PF_DJ];
+    for (unsigned i = 0; i < PF_DJ; ++i) hold[i] = -1.0f;
     if (perf.on) {
         if (perf.scene_on && p->saved == 3)
             for (unsigned i = 0; i < PF_DJ; ++i) {
                 int a = p->scene[0][i], b = p->scene[1][i];
-                if (a != b) target[i] = (a - perf_base(i)) + (b-a) * perf.knob[0] * 0.01f;
+                if (a != b) hold[i] = a + (b-a) * perf.knob[0] * 0.01f;
             }
         for (unsigned k = 0; k < 4; ++k)
             for (unsigned j = 0; j < 4; ++j) {
@@ -72,28 +76,56 @@ static void perf_publish(void)
     }
     const uint32_t f = plat_lock();
     for (unsigned i = 0; i < PERF_N; ++i) perf.target[i] = target[i];
+    for (unsigned i = 0; i < PF_DJ; ++i) perf.hold[i] = hold[i];
     perf.moving = 1;
     plat_unlock(f);
 }
 
+static void perf_ease(float *x, float target, float amount, float close)
+{
+    const float d = target - *x;
+    if (fm_fabsf(d) < close) *x = target;
+    else {
+        *x += d * amount;
+        perf.moving = 1;
+    }
+}
+
+/* What the scenes and macros add to the values now under them. A scene holds its own value: a pattern's effect, a
+ * preset or a fader that changes the one under it changes the offset with it, in the same block. */
+static void perf_follow(void)
+{
+    if (!perf.holding) return;
+    for (unsigned i = 0; i < PF_DJ; ++i)
+        perf.delta[i] = perf.turned[i] + (perf.share[i] ? perf.share[i] * (perf.held[i] - perf_base(i)) : 0.0f);
+}
+
 static void perf_ramp(uint32_t n)
 {
-    if (!perf.moving) return;
-    const float amount = (float)n / (n + 360.0f);
-    perf.moving = 0;
-    for (unsigned i = 0; i < PERF_N; ++i) {
-        float target = perf.target[i];
-        if (i == PF_DJ && target * perf.delta[i] < 0) {
-            target = 0;  /* cross the dry point before switching LP/HP */
-            perf.moving = 1;
+    if (perf.moving) {
+        const float amount = (float)n / (n + 360.0f);
+        uint8_t holding = 0;
+        perf.moving = 0;
+        for (unsigned i = 0; i < PERF_N; ++i) {
+            float target = perf.target[i];
+            if (i == PF_DJ && target * perf.turned[i] < 0) {
+                target = 0;  /* cross the dry point before switching LP/HP */
+                perf.moving = 1;
+            }
+            perf_ease(&perf.turned[i], target, amount, 0.01f);
+            perf.delta[i] = perf.turned[i];
+            if (i == PF_DJ) break;
+            const float hold = perf.hold[i];
+            if (hold >= 0.0f) {
+                if (!perf.share[i]) perf.held[i] = hold;
+                perf_ease(&perf.held[i], hold, amount, 0.01f);
+            }
+            perf_ease(&perf.share[i], hold >= 0.0f ? 1.0f : 0.0f, amount, 0.0001f);
+            holding |= perf.share[i] != 0.0f;
         }
-        float d = target - perf.delta[i];
-        if (fm_fabsf(d) < 0.01f) perf.delta[i] = target;
-        else {
-            perf.delta[i] += d * amount;
-            perf.moving = 1;
-        }
+        perf.holding = holding;
     }
+    perf_follow();
 }
 
 static inline float perf_value(unsigned i, float base)

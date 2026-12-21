@@ -285,6 +285,7 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
          * even if the UI is busy. Keep the previous mix until that point. */
         if (pos == seq.change_at) {
             pattern_fx_in();
+            perf_follow();                   /* (a LIVE scene keeps its own over the new pattern's effect) */
             fx = current_fx();
         }
         while (k < ne && ev[k].at <= pos)
