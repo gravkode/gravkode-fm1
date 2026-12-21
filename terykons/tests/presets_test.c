@@ -111,7 +111,7 @@ int main(void) {
     assert(preset_get(&b, GRAV_ENGINE_SPEECH, 0, (int)PRESET_WORDS, &p) && preset_valid(&p));
     assert(p.controls.value[3] == 6 && p.osc[2] > 33);
     assert(!strcmp(preset_title(&b, GRAV_ENGINE_SPEECH, 0, (int)PRESET_WORDS), "SHEVCHENKO"));
-    assert(preset_category(GRAV_ENGINE_SPEECH, (int)PRESET_WORDS, p.name) == PRESET_CAT_FX);
+    assert(preset_category(GRAV_ENGINE_SPEECH, (int)PRESET_WORDS) == PRESET_CAT_FX);
     assert(preset_match(&b, &p) == PRESET_CUSTOM);
     assert(!preset_get(&b, GRAV_ENGINE_FM, 0, (int)PRESET_WORDS, &q));
     assert(!preset_title(&b, GRAV_ENGINE_FM, 0, (int)PRESET_WORDS));

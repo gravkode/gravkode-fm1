@@ -112,8 +112,10 @@ def main(out):
     # the one on screen replaced: its unsaved edits gone, the steps as sent
     script(link, "tap SEQ", "wait 30", "key 4 down 100 0", "wait 30", "key 4 up", "wait 30", "tap SEQ", "wait 30",
            "expect step2 1", "expect pattern_dirty 1")
+    script(link, "press HOME", "wait 60", "tap REC", "wait 30", "tap REC", "wait 30", "release HOME", "wait 30",
+           "expect step2 0", "expect undo 0")   # (emptied: UNDO would bring its steps back)
     c.write(P(1), c.read(P(5)))
-    script(link, "expect step2 0", "expect step0 1", "expect pattern_dirty 0")
+    script(link, "expect step2 0", "expect step0 1", "expect pattern_dirty 0", "expect undo -1")   # (1.6.1: not over it)
 
     # (1.3) a pattern with its own sounds and mixer: they are in its file, after the pattern, and go where it goes
     script(link, "tap HOME", "wait 30", "tap HOME", "wait 30", "expect tab 2", "turn K1 1", "turn K2 1", "wait 30",

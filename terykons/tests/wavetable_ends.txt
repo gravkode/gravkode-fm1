@@ -1,0 +1,27 @@
+# (1.6.1) WAVETABLE with its knobs at their ends, STEPPED and SLEW 100: a wave past the table's last was read (with the
+# address sanitizer it stops here)
+wait 600
+listen
+audition 0 6 0
+wait 100
+tap EDIT
+wait 30
+expect page 0
+turn K1 100
+wait 30
+turn K2 100
+wait 30
+turn K3 -100
+wait 30
+turn K3 50
+wait 30
+tap EDIT
+wait 30
+turn K1 101
+wait 30
+turn K2 101
+wait 30
+midi 90 3C 64
+wait 1000
+midi 80 3C 00
+wait 500

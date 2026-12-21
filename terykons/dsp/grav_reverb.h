@@ -43,7 +43,7 @@ class Reverb {
  public:
   // 21,626 samples including separators. Keep guard space after the
   // interpolated tail and preserve the 32-sample LFO clock across wraps.
-  static constexpr size_t kSamples = 21760;
+  static constexpr size_t kSamples = 21632;
   static_assert(kSamples % 32 == 0, "HALL LFO cadence");
   Reverb() { }
   ~Reverb() { }

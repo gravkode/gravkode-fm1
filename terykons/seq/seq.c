@@ -4,6 +4,7 @@
 #define SEQ_RATE 44100u
 #define SEQ_STEP_Q8_BPM (SEQ_RATE * 60u / 4u * 256u)   /* a 16th at 1 BPM, in samples x 256: 169344000 */
 #define SEQ_FAR 0x7FFFFFFF
+#define ARP_KEPT (SEQ_FAR - 1)              /* rel_q8: a key's note, the key let go, kept by HOLD */
 #define SEQ_EXT_TIMEOUT (SEQ_RATE / 2u)                /* no clock in for half a second: the tempo is ours again */
 
 static void step_defaults(seq_step_t *t)
@@ -238,18 +239,21 @@ int32_t seq_lock_time(const seq_pattern_t *p, uint32_t track, uint32_t step, uin
     return m && m <= 2u * SEQ_MICRO_MAX + 1u ? (int32_t)m - SEQ_MICRO_MAX - 1 : 0;
 }
 
+static void lock_cut(seq_pattern_t *p, uint32_t lo, uint32_t hi)   /* the locks with keys lo..hi out */
+{
+    const uint32_t a = lock_at(p, (uint16_t)lo);
+    uint32_t b = a;
+    while (b < p->nlocks && p->lock[b].key <= hi)
+        b++;
+    memmove(&p->lock[a], &p->lock[b], (p->nlocks - b) * sizeof p->lock[0]);
+    p->nlocks = (uint16_t)(p->nlocks - (b - a));
+}
+
 void seq_lock_clear(seq_pattern_t *p, uint32_t track, int32_t step)
 {
-    for (uint32_t bank = 0; bank < SEQ_LOCK_BANKS; bank++) {   /* (0.53: each bank's run) */
-        const uint16_t lo = SEQ_LOCK_KEY(track, step < 0 ? 0 : step, bank * 16u);
-        const uint32_t hi = SEQ_LOCK_KEY(track, step < 0 ? SEQ_STEPS - 1u : (uint32_t)step, bank * 16u + 15u) + 1u;
-        const uint32_t a = lock_at(p, lo);
-        uint32_t b = a;
-        while (b < p->nlocks && p->lock[b].key < hi)
-            b++;
-        memmove(&p->lock[a], &p->lock[b], (p->nlocks - b) * sizeof p->lock[0]);
-        p->nlocks = (uint16_t)(p->nlocks - (b - a));
-    }
+    for (uint32_t bank = 0; bank < SEQ_LOCK_BANKS; bank++)   /* (0.53: each bank's run) */
+        lock_cut(p, SEQ_LOCK_KEY(track, step < 0 ? 0 : step, bank * 16u),
+                 SEQ_LOCK_KEY(track, step < 0 ? SEQ_STEPS - 1u : (uint32_t)step, bank * 16u + 15u));
 }
 
 uint32_t seq_lock_mask(const seq_pattern_t *p, uint32_t track, uint32_t step, uint8_t *val)
@@ -288,16 +292,8 @@ uint32_t seq_lock_mask_all(const seq_pattern_t *p, uint32_t track, uint8_t *val)
 
 void seq_lock_clear_all(seq_pattern_t *p, uint32_t track)
 {
-    for (uint32_t bank = SEQ_LK_ALL / 16u; bank < (SEQ_LK_ALL + SEQ_LK_PARAMS + 15u) / 16u; bank++) {
-        const uint16_t lo = SEQ_LOCK_KEY(track, 0u, bank * 16u);
-        const uint32_t hi = SEQ_LOCK_KEY(track, 0u, bank * 16u + 15u) + 1u;
-        const uint32_t a = lock_at(p, lo);
-        uint32_t b = a;
-        while (b < p->nlocks && p->lock[b].key < hi)
-            b++;
-        memmove(&p->lock[a], &p->lock[b], (p->nlocks - b) * sizeof p->lock[0]);
-        p->nlocks = (uint16_t)(p->nlocks - (b - a));
-    }
+    for (uint32_t bank = SEQ_LK_ALL / 16u; bank < (SEQ_LK_ALL + SEQ_LK_PARAMS + 15u) / 16u; bank++)
+        lock_cut(p, SEQ_LOCK_KEY(track, 0u, bank * 16u), SEQ_LOCK_KEY(track, 0u, bank * 16u + 15u));
 }
 
 /* (0.77) the run of one track's locks in one bank of keys: [*a, return) in p */
@@ -324,13 +320,16 @@ int seq_track_put(seq_pattern_t *p, uint32_t dt, const seq_pattern_t *src, uint3
     }
     if (n > SEQ_LOCKS)
         return -1;
-    for (uint32_t bank = 0; bank < 8u; bank++) {   /* dt's run replaced by st's, in its place: a run's keys keep
-                                                    * their order with the track's bits changed */
-        uint32_t a, sa;
-        const uint32_t b = lock_run(p, bank, dt, &a), sb = lock_run(src, bank, st, &sa);
-        const uint32_t m = sb - sa;
-        memmove(&p->lock[a + m], &p->lock[b], (p->nlocks - b) * sizeof p->lock[0]);
-        p->nlocks = (uint16_t)(p->nlocks - (b - a) + m);
+    /* dt's runs out first, in every bank: put in bank by bank over them, a bank that grew before a later one shrank
+     * went past SEQ_LOCKS, over what lies after the locks (0.77 to 1.6.0) */
+    for (uint32_t bank = 0; bank < 8u; bank++)
+        lock_cut(p, bank << 13 | dt << 10, bank << 13 | dt << 10 | 0x3FFu);
+    for (uint32_t bank = 0; bank < 8u; bank++) {   /* st's in: a run's keys keep their order with the track's bits changed */
+        const uint32_t a = lock_at(p, (uint16_t)(bank << 13 | dt << 10));
+        uint32_t sa;
+        const uint32_t m = lock_run(src, bank, st, &sa) - sa;
+        memmove(&p->lock[a + m], &p->lock[a], (p->nlocks - a) * sizeof p->lock[0]);
+        p->nlocks = (uint16_t)(p->nlocks + m);
         for (uint32_t i = 0; i < m; i++) {
             p->lock[a + i] = src->lock[sa + i];
             p->lock[a + i].key = (uint16_t)((p->lock[a + i].key & ~(7u << 10)) | dt << 10);
@@ -365,18 +364,17 @@ int seq_track_double(seq_pattern_t *p, uint32_t t)
     }
     if (n > SEQ_LOCKS)
         return -1;
+    for (uint32_t bank = 0; bank < SEQ_LK_ALL / 16u; bank++)   /* (first those they go over, in every bank: seq_track_put) */
+        lock_cut(p, bank << 13 | t << 10 | len << 4, bank << 13 | t << 10 | (2u * len - 1u) << 4 | 15u);
     for (uint32_t bank = 0; bank < SEQ_LK_ALL / 16u; bank++) {
         uint32_t a;
         const uint32_t b = lock_run(p, bank, t, &a);
-        uint32_t k = a, c = a;                   /* [a, k) the steps before len; [k, c) those len..2 len - 1 */
+        uint32_t k = a;                          /* [a, k): the steps before len; their copies take [k, k + m) */
         while (k < b && ((uint32_t)p->lock[k].key >> 4 & 63u) < len)
             k++;
-        c = k;
-        while (c < b && ((uint32_t)p->lock[c].key >> 4 & 63u) < 2u * len)
-            c++;
-        const uint32_t m = k - a;                /* their copies take [k, k + m) */
-        memmove(&p->lock[k + m], &p->lock[c], (p->nlocks - c) * sizeof p->lock[0]);
-        p->nlocks = (uint16_t)(p->nlocks - (c - k) + m);
+        const uint32_t m = k - a;
+        memmove(&p->lock[k + m], &p->lock[k], (p->nlocks - k) * sizeof p->lock[0]);
+        p->nlocks = (uint16_t)(p->nlocks + m);
         for (uint32_t i = 0; i < m; i++) {
             p->lock[k + i] = p->lock[a + i];
             p->lock[k + i].key = (uint16_t)(p->lock[k + i].key + (len << 4));
@@ -585,7 +583,7 @@ static void all_off(seq_t *s, seq_event_t *ev, uint32_t *ne, uint32_t max)
     for (uint32_t k = 0; k < SEQ_S_TRACKS; k++)   /* (1.2) the steps' notes the arps hold: let go too (an arp played on
                                               * after STOP to the end of a long step's length); the keys' stay */
         for (uint32_t i = 0; i < s->arp[k].n;)
-            if (s->arp[k].rel_q8[i] != SEQ_FAR)
+            if (s->arp[k].rel_q8[i] < ARP_KEPT)
                 arp_remove(&s->arp[k], i);
             else
                 i++;
@@ -646,8 +644,16 @@ void seq_tempo(seq_t *s)                 /* (0.57) a pattern with its own tempo:
     }
 }
 
-void seq_load(seq_t *s, const seq_pattern_t *src)
+void seq_speeds(seq_t *s, uint32_t was)
 {
+    for (uint32_t k = 0; k < SEQ_TRACKS; k++)
+        if ((was ^ s->pat.speed) >> 2u * k & 3u)
+            s->sub[k] = (uint8_t)(s->pat_steps % seq_track_div(&s->pat, k));
+}
+
+void seq_replace(seq_t *s, const seq_pattern_t *src)
+{
+    const uint32_t speed = s->pat.speed;
     if (src)
         memcpy(&s->pat, src, sizeof s->pat);
     else
@@ -661,26 +667,13 @@ void seq_load(seq_t *s, const seq_pattern_t *src)
         s->pat.speed = 0;
     }
     seq_tempo(s);
-    steps_reset(s);
+    seq_speeds(s, speed);
 }
 
-/* (0.40) the pattern replaced while it may play (a paste; src 0: a clear): its steps, lengths, swing and locks. The
- * tracks go on from where they are (a step past a new length wraps, as LENGTH turned); the notes sounding end as
- * they would */
-void seq_replace(seq_t *s, const seq_pattern_t *src)
+void seq_load(seq_t *s, const seq_pattern_t *src)
 {
-    if (src)
-        memcpy(&s->pat, src, sizeof s->pat);
-    else
-        seq_defaults(&s->pat);
-    /* Old bank slots have erased bytes beyond the saved record. */
-    for (unsigned t = 0; t < SEQ_TRACKS; ++t)
-        if (!sc_valid(&s->pat.sc[t])) s->pat.sc[t] = (sidechain_t)SC_DEFAULT;
-    if (!seq_locks_valid(&s->pat)) {
-        s->pat.nlocks = 0;
-        s->pat.speed = 0;
-    }
-    seq_tempo(s);
+    seq_replace(s, src);
+    steps_reset(s);
 }
 
 /* a track's step: its notes start at at_q8 (one already sounding on the track is ended first), and end gate later;
@@ -962,17 +955,15 @@ static void fire(seq_t *s, int32_t at_q8, seq_event_t *ev, uint32_t *ne, uint32_
     look_ahead(s, at_q8, st, ev, ne, max);
 }
 
-static void start(seq_t *s, int ext, int cont, seq_event_t *ev, uint32_t *ne, uint32_t max)
+static void start(seq_t *s, int ext, seq_event_t *ev, uint32_t *ne, uint32_t max)
 {
     s->playing = 1;
     s->ticking = 0;
     s->tick_left = 0;
     s->ext_ticks_n = 0;
-    if (!cont) {
-        steps_reset(s);
-        s->count = 0;
-        s->fresh = 1;
-    }
+    steps_reset(s);
+    s->count = 0;
+    s->fresh = 1;
     if (ext) {                           /* the first step on the next clock in */
         s->ext_ticks = 0;
         s->due_q8 = SEQ_FAR;
@@ -1070,7 +1061,7 @@ static void arp_remove(seq_arp_t *a, uint32_t i)   /* (the others kept in the or
         a->pos = 0;
 }
 
-/* a note held: a key's (rel_q8 SEQ_FAR) until let go, a step's until rel_q8; held already, its velocity anew and the
+/* a note held: a key's (rel_q8 SEQ_FAR) until let go (HOLD: ARP_KEPT then), a step's until rel_q8; held already, its velocity anew and the
  * later let-go; full, the oldest goes */
 static void arp_add(seq_arp_t *a, uint8_t note, uint8_t vel, int32_t rel_q8)
 {
@@ -1089,34 +1080,36 @@ static void arp_add(seq_arp_t *a, uint8_t note, uint8_t vel, int32_t rel_q8)
     a->n++;
 }
 
+static void arp_kept_go(seq_arp_t *a)        /* the notes HOLD kept, gone */
+{
+    for (uint32_t i = 0; i < a->n;)
+        if (a->rel_q8[i] == ARP_KEPT)
+            arp_remove(a, i);
+        else
+            i++;
+    a->latched = 0;
+}
+
 int seq_arp_note(seq_t *s, uint32_t track, uint8_t note, uint8_t vel)
 {
     if (!seq_arp_on(s, track))
         return 0;
     seq_arp_t *a = &s->arp[track];
-    const int i = arp_find(a, note);
     if (vel) {
-        if (a->latched) {                /* HOLD: keys again after all were let go: the notes kept go */
-            for (uint32_t k = 0; k < a->n;)
-                if (a->rel_q8[k] == SEQ_FAR)
-                    arp_remove(a, k);
-                else
-                    k++;
-            a->latched = 0;
-            a->keys = 0;
-        }
-        if (arp_find(a, note) < 0 || a->rel_q8[arp_find(a, note)] != SEQ_FAR)
-            a->keys++;
+        if (a->latched)                  /* HOLD: keys again after all were let go: the notes kept go */
+            arp_kept_go(a);
         arp_add(a, note, vel, SEQ_FAR);
         return 1;
     }
+    const int i = arp_find(a, note);
     if (i < 0 || a->rel_q8[i] != SEQ_FAR)  /* not a key's: a step's, let go by its step; none: the synth's own */
         return i >= 0;
-    if (a->keys)
-        a->keys--;
     if (a->hold) {                       /* HOLD: kept; once every key is let go, until the next */
-        if (!a->keys)
-            a->latched = 1;
+        a->rel_q8[i] = ARP_KEPT;
+        a->latched = 1;
+        for (uint32_t k = 0; k < a->n; k++)
+            if (a->rel_q8[k] == SEQ_FAR)
+                a->latched = 0;
     } else
         arp_remove(a, (uint32_t)i);
     return 1;
@@ -1250,20 +1243,14 @@ static void arps_block(seq_t *s, int32_t span, const int32_t *tk_at, const uint3
                     } else
                         i++;
             }
-            a->n = a->keys = a->latched = a->pos = 0;
+            a->n = a->latched = a->pos = 0;
             a->in_n = 0;
             a->free_q8 = SEQ_FAR;
             a->was = 0;
             continue;
         }
-        if ((a->was & 2u) && !a->hold && a->latched) {   /* HOLD off: the notes kept go */
-            for (uint32_t i = 0; i < a->n;)
-                if (a->rel_q8[i] == SEQ_FAR)
-                    arp_remove(a, i);
-                else
-                    i++;
-            a->latched = 0;
-        }
+        if ((a->was & 2u) && !a->hold)   /* HOLD off: the notes kept go (1.6.1: other keys still down too) */
+            arp_kept_go(a);
         a->was = (uint8_t)(1u | (a->hold ? 2u : 0u));
         if (!s->ticking && a->n && a->free_q8 == SEQ_FAR) {   /* stopped, a first note: its own ticks, from now */
             a->free_q8 = 0;
@@ -1309,7 +1296,7 @@ static void arps_block(seq_t *s, int32_t span, const int32_t *tk_at, const uint3
         }
         a->in_n = 0;
         for (uint32_t i = 0; i < a->n; i++)
-            if (a->rel_q8[i] != SEQ_FAR)
+            if (a->rel_q8[i] < ARP_KEPT)
                 a->rel_q8[i] -= span;
         if (a->free_q8 != SEQ_FAR)
             a->free_q8 -= span;
@@ -1353,7 +1340,7 @@ uint32_t seq_block(seq_t *s, uint32_t n, seq_event_t *ev, uint32_t max)
             if (s->playing)
                 stop(s, ev, &ne, max);
         } else if (!s->playing) {
-            start(s, s->ext, 0, ev, &ne, max);
+            start(s, s->ext, ev, &ne, max);
         }
     }
     if (s->ext) {

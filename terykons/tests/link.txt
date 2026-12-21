@@ -242,6 +242,9 @@ wifi_net HOSTNET password1 6
 link_peer 90
 wait 30000
 expect abl 1
+# (which of the two sessions the other joins depends on their ages; then a tempo turned on the peer)
+link_peer tempo 90
+wait 1000
 expect seq_bpm 90
 expect seq_playing 1
 wait 6000

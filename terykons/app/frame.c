@@ -44,6 +44,7 @@ void app_frame(void)
     files_poll(now);
     speak();
     bt_changes();                              /* (0.63: Bluetooth's link as it changes) */
+    midi_ports();                              /* (1.6.1: a computer gone: its notes let go) */
     link_changes();                            /* (1.6: Ableton Link's) */
     frame_changes(now, pct);
     lake_listen(now);                        /* (0.33: the effect's levels, every frame) */
@@ -116,6 +117,8 @@ void app_frame(void)
         cv_begin(240, 76, C_BLACK);
         perf_landscape(0);
         cv_blit(0, 56);
+        if (perf_hot != perf_turned())
+            ui.redraw = 1;
     } else if (ui.dial_dirty && now - ui.grid_at < 80u && animate_dials(now)) {
         /* Give a moving knob a turn before the next decorative frame. */
     } else if (ui.redraw_grid) {

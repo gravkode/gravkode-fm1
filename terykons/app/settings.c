@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MPL-2.0
  * Copyright (C) 2026 Charles Vestal */
+#define APART __attribute__((noinline))      /* its own frame: not in its caller's all the while the caller runs */
 /* The settings: the defaults, the record captured from the tracks and put back, older records brought up to
  * date, checked and loaded; and app_init, the app's start.
  * (A part of app.c, included there in its order: one unit with the parts before it.) */
@@ -169,20 +170,23 @@ static void settings_capture(void)
 }
 
 /* (1.3) the record to save: set, or, while the pattern playing has sounds or a mixer of its own, a copy of it (in
- * pown.buf: not while that goes into the flash, pown_saving) with the song's */
+ * pown.buf: not while that goes into the flash, pown_saving) with the song's; (1.6.1) while a song plays, its mutes over
+ * the mixer's, a copy with the mixer's */
 static const settings_t *settings_rec(void)
 {
     settings_t *const s = &pown.buf.s;
-    if (pown.on || pown.due) {                 /* (a tail may still hold the pattern's before: not the song's) */
+    if (pown.on || pown.due || song.on) {      /* (a tail may still hold the pattern's before: not the song's) */
         pown_buf_take();
         uint32_t f = plat_lock();
         pown_settle();
         plat_unlock(f);
     }
     settings_capture();
-    if (!pown.on)
+    if (!pown.on && !song.on)
         return &set;
     *s = set;
+    if (song.on)
+        s->mute = song.mute;
     if (pown.on & OWN_SOUND) {
         memcpy(s->trk_voices, pown.song.voices, sizeof s->trk_voices);
         for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
@@ -350,7 +354,7 @@ static int settings_valid(const settings_t *s, int loaded)
 
 /* the settings saved (loaded: the record's size, 0 if none), into set if they are sound; 0.11's and 0.12's first
  * records: their octave and engine. 1 if the tempo is still the pattern's (before 0.18) */
-static int settings_load(int *loaded)
+static APART int settings_load(int *loaded)
 {
     settings_t s = {0};
     *loaded = plat_store_load(OBJ_SETTINGS, &s, sizeof s);
@@ -373,6 +377,52 @@ static int settings_load(int *loaded)
         set_dirty = 1;
     }
     return 1;
+}
+
+/* The older formats' readers, each a function of its own: inlined, their buffers were all on the stack at once under
+ * app_init, 5.4 KB, the main loop's deepest path by 2.9 KB */
+static APART int pattern_import(int tempo_old, int loaded)   /* no pattern in the bank; what is loaded then */
+{
+    if (bank_count(&bank, BANK_LIVE) == (bank_pattern(&bank, BANK_CLIP) ? 1u : 0u)) {   /* (the copy is no pattern) */ /* none yet: 0.17's pattern and before (OBJ_SEQ, OBJ_DRUMS) is pattern 1 */
+        union { seq_record_t r; seq_pattern_v1_t v1; seq_drum_record_t d; } rec;
+        const int n = plat_store_load(OBJ_SEQ, &rec, sizeof rec);
+        int found = 0;
+        if (n == (int)sizeof rec.r)
+            found = seq_from_record(&rec.r, &seq.pat);
+        else if (n == (int)sizeof rec.v1)
+            found = seq_from_v1(&rec.v1, &seq.pat);
+        if (plat_store_load(OBJ_DRUMS, &rec, sizeof rec) == (int)sizeof rec.d)
+            found |= seq_from_drum_record(&rec.d, &seq.pat);
+        if (found) {
+            if (tempo_old)
+                seq.bpm = set.bpm = seq.pat.bpm;
+            if (bank_begin(&bank, 0) == 0)
+                while (bank_step(&bank, &seq.pat, BANK_SLOT / BANK_PAGE) == 0)
+                    ;
+            set.pattern = 0;
+            if (plat_store_save(OBJ_SETTINGS, &set, sizeof set) == 0)   /* (the tempo with it, at once) */
+                loaded = (int)sizeof set;
+        } else if (loaded <= 0 && demos_new) {   /* (0.57) a new FM-1, no settings saved yet: the demos in 1..4, and
+                                              * the settings saved (not new from now on, its patterns cleared or not) */
+            for (uint32_t d = 0; d < DEMOS; d++) {
+                demo_build(d, &undo_pat);
+                if (bank_begin(&bank, d) == 0)   /* (every stale slot erased above: room for them) */
+                    while (bank_step(&bank, &undo_pat, BANK_SLOT / BANK_PAGE) == 0)
+                        ;
+            }
+            if (plat_store_save(OBJ_SETTINGS, &set, sizeof set) == 0)
+                loaded = (int)sizeof set;
+        }
+    }
+    return loaded;
+}
+
+static APART void presets_import(void)   /* 0.21 bank remains intact; interrupted imports resume at the next boot, before
+                                          * audio starts. */
+{
+    uint8_t legacy[1296] __attribute__((aligned(4)));
+    const int size = plat_store_load(OBJ_PRESETS, legacy, sizeof legacy);
+    preset_import_failed = size > 0 && preset_store_import_021(&user_presets, legacy, (uint32_t)size) < 0;
 }
 
 void app_init(void)
@@ -440,37 +490,7 @@ void app_init(void)
     undo_sound = 0;
     memset(algo_kept, 0, sizeof algo_kept);
     demos_init();
-    if (bank_count(&bank, BANK_LIVE) == (bank_pattern(&bank, BANK_CLIP) ? 1u : 0u)) {   /* (the copy is no pattern) */ /* none yet: 0.17's pattern and before (OBJ_SEQ, OBJ_DRUMS) is pattern 1 */
-        union { seq_record_t r; seq_pattern_v1_t v1; seq_drum_record_t d; } rec;
-        const int n = plat_store_load(OBJ_SEQ, &rec, sizeof rec);
-        int found = 0;
-        if (n == (int)sizeof rec.r)
-            found = seq_from_record(&rec.r, &seq.pat);
-        else if (n == (int)sizeof rec.v1)
-            found = seq_from_v1(&rec.v1, &seq.pat);
-        if (plat_store_load(OBJ_DRUMS, &rec, sizeof rec) == (int)sizeof rec.d)
-            found |= seq_from_drum_record(&rec.d, &seq.pat);
-        if (found) {
-            if (tempo_old)
-                seq.bpm = set.bpm = seq.pat.bpm;
-            if (bank_begin(&bank, 0) == 0)
-                while (bank_step(&bank, &seq.pat, BANK_SLOT / BANK_PAGE) == 0)
-                    ;
-            set.pattern = 0;
-            if (plat_store_save(OBJ_SETTINGS, &set, sizeof set) == 0)   /* (the tempo with it, at once) */
-                loaded = (int)sizeof set;
-        } else if (loaded <= 0 && demos_new) {   /* (0.57) a new FM-1, no settings saved yet: the demos in 1..4, and
-                                              * the settings saved (not new from now on, its patterns cleared or not) */
-            for (uint32_t d = 0; d < DEMOS; d++) {
-                demo_build(d, &undo_pat);
-                if (bank_begin(&bank, d) == 0)   /* (every stale slot erased above: room for them) */
-                    while (bank_step(&bank, &undo_pat, BANK_SLOT / BANK_PAGE) == 0)
-                        ;
-            }
-            if (plat_store_save(OBJ_SETTINGS, &set, sizeof set) == 0)
-                loaded = (int)sizeof set;
-        }
-    }
+    loaded = pattern_import(tempo_old, loaded);
     used_seq = ~bank.seq;                    /* (patterns_used: read the bank afresh) */
     seq.pattern = set.pattern;               /* the pattern it was on */
     seq_load(&seq, bank_pattern(&bank, set.pattern));
@@ -490,11 +510,7 @@ void app_init(void)
     preset_store_init(&user_presets);
     song_init();                             /* (1.5) */
     link_init();                             /* (1.6) */
-    {   /* 0.21 bank remains intact; interrupted imports resume at the next boot, before audio starts. */
-        uint8_t legacy[1296] __attribute__((aligned(4)));
-        const int size = plat_store_load(OBJ_PRESETS, legacy, sizeof legacy);
-        preset_import_failed = size > 0 && preset_store_import_021(&user_presets, legacy, (uint32_t)size) < 0;
-    }
+    presets_import();
     preset_dirty = user_presets.n_pending != 0;
     preset_write_req = 0;
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {

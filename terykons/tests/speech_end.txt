@@ -1,0 +1,14 @@
+# (1.6.1) SPEECH's own words (WORD BANK 6) fall silent at their end: they droned on
+wait 600
+audition 0 8 68
+wait 200
+expect engine 8
+midi 90 3C 64
+wait 1500
+midi 80 3C 00
+wait 8000
+peakreset
+wait 2000
+expect peak_db_max -80
+expect voices_held 0
+expect render_voices 0

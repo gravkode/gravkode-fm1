@@ -89,6 +89,14 @@ void StringMachineEngine::ComputeRegistration(
   }
 }
 
+// The lowest Q at which NaiveSvf stays stable at f (Terykons 1.6.1): its step
+// is, for f_^2 + 2 f_ / Q < 4. RESONANCE's lowest (Q 0.5) blew up from 0.13 of
+// the sample rate on.
+__attribute__((always_inline)) static inline float StableQ(float f) {
+  const float w = 6.2831853f * min(f, 0.158f);
+  return 2.1f * w / (4.0f - w * w);
+}
+
 PLAT_RAM_CODE void StringMachineEngine::Render(
     const EngineParameters& parameters,
     float* out,
@@ -124,8 +132,9 @@ PLAT_RAM_CODE void StringMachineEngine::Render(
   // Pass through VCF.
   const float cutoff = 2.2f * f0 * SemitonesToRatio(120.0f * GravExtra(parameters, 0, parameters.timbre));
   const float q = parameters.extra && parameters.extra[3] != 255 ? 0.5f + 7.5f * GravExtra(parameters, 3, 0.0f) : 1.0f;
-  svf_[0].set_f_q<FREQUENCY_DIRTY>(cutoff, q);
-  svf_[1].set_f_q<FREQUENCY_DIRTY>(cutoff * (0.5f + 2.5f * GravExtra(parameters, 4, 0.4f)), q);
+  const float cutoff_2 = cutoff * (0.5f + 2.5f * GravExtra(parameters, 4, 0.4f));
+  svf_[0].set_f_q<FREQUENCY_DIRTY>(cutoff, max(q, StableQ(cutoff)));
+  svf_[1].set_f_q<FREQUENCY_DIRTY>(cutoff_2, max(q, StableQ(cutoff_2)));
 
   // Mixdown.
   for (size_t i = 0; i < size; ++i) {

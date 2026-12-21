@@ -47,7 +47,7 @@ int app_host_cmd(const char *cmd, const char *a, const char *b, const char *c, c
     if (!strcmp(cmd, "link_set")) {          /* (1.6) link_set ON OVER: GLO's LINK, its knobs' choices at once */
         link.r.on = (uint8_t)atoi(a);
         link.r.net = (uint8_t)atoi(b);
-        link.dirty = 1;
+        link_changed();
         link_apply();
         return 1;
     }

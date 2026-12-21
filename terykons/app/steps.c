@@ -496,10 +496,9 @@ static void speed_turn(int32_t e)
     const uint32_t sh = 2u * track_sel;
     const int32_t v = clamp((int32_t)(seq.pat.speed >> sh & 3u) + e, 0, 3);
     uint32_t f = plat_lock();
-    seq.pat.speed = (uint16_t)((seq.pat.speed & ~(3u << sh)) | (uint32_t)v << sh);
-    seq.sub[track_sel] = (uint8_t)(seq.pat_steps % (1u << v));   /* (0.63) its steps on the pattern's own: turned
-                                              * while playing it stepped from the 16th it was turned on, between the
-                                              * other tracks' (at 1/8 on the odd 16ths, each one swung), until STOP */
+    const uint32_t was = seq.pat.speed;
+    seq.pat.speed = (uint16_t)((was & ~(3u << sh)) | (uint32_t)v << sh);
+    seq_speeds(&seq, was);
     seq.edits++;
     plat_unlock(f);
     if (ui.seq_down) ui.seq_used = 1;

@@ -12,17 +12,17 @@ static uint8_t band_wide;                /* a message too long for its band's ro
 static int band_message(char *m, int32_t w)
 {
     m[0] = 0;
-    band_wide = 0;
     if (preset_import_failed) text_cat(m, "PRESET IMPORT: REBOOT TO RETRY");
     else if (ui.msg_until && plat_ms() < ui.msg_until) {
         text_cat(m, ui.msg[0]);
         if (ui.msg[1][0]) { text_cat(m, " "); text_cat(m, ui.msg[1]); }
-        if (text_w(&FONT_T, m) > w) {    /* (the second half is mostly what to do: STOP TO SAVE, TO ERASE) */
-            if (text_w(&FONT_T, m) <= BAND_ROOM) band_wide = 1;
-            else { m[0] = 0; text_cat(m, ui.msg[0]); }
+        if (text_w(&FONT_T, m) > BAND_ROOM) {   /* (the second half is mostly what to do: STOP TO SAVE, TO ERASE) */
+            m[0] = 0;
+            text_cat(m, ui.msg[0]);
         }
     } else if (preset_dirty)
         text_cat(m, preset_write_req ? "PRESET PENDING: STOP / RELEASE" : "PRESET UNSAVED: TAP SAVE");
+    band_wide = text_w(&FONT_T, m) > w;
     return m[0] != 0;
 }
 
@@ -247,11 +247,17 @@ static void draw_home_band(void)
     }
     if (band_message(t, 186)) {              /* a moment's message: its first word small, the rest a little larger */
         band_wide = 0;                       /* (two lines' fonts here, its own room) */
-        if (ui.msg_until && plat_ms() < ui.msg_until && ui.msg[1][0]) {
+        const int two = !preset_import_failed && ui.msg_until && plat_ms() < ui.msg_until && ui.msg[1][0];
+        const int32_t x = two ? 14 + text_w(&FONT_XS, ui.msg[0]) : 8;
+        if (two && x + text_w(&FONT_XS, ui.msg[1]) > 186) {   /* (1.6.1: too long for one line: it ran into the level) */
+            cv_text(8, 14, &FONT_T, ui.msg[0], C_GRAY);
+            cv_text(8, 23, &FONT_T, ui.msg[1], C_HI);
+        } else if (two) {
+            const int small = x + text_w(&FONT_S, ui.msg[1]) > 186;
             cv_text(8, 17, &FONT_XS, ui.msg[0], C_GRAY);
-            cv_text(8 + text_w(&FONT_XS, ui.msg[0]) + 6, 16, &FONT_S, ui.msg[1], C_HI);
+            cv_text(x, small ? 17 : 16, small ? &FONT_XS : &FONT_S, ui.msg[1], C_HI);
         } else
-            cv_text(8, 17, &FONT_XS, t, C_HI);
+            cv_text(8, 17, text_w(&FONT_XS, t) <= 178 ? &FONT_XS : &FONT_T, t, C_HI);
         return;
     }
     n[0] = 0;                                /* its sound: the preset's name, * once changed (0.29.2: smaller) */
@@ -560,10 +566,6 @@ static void draw_bottom(void)
     cv_rect(8, 0, 224, 1, C_LINE);
     if (IS_PERF(active_page))
         perf_footer();
-    else if (active_page == PAGE_HOME && !ui.step_mode)
-        draw_home_band();
-    else if (active_page == PAGE_HOME)
-        draw_seq_band();
     else if (IS_MIXER_PAGE(active_page))
         draw_mixer_band();
     else if (IS_FX_PAGE(active_page))

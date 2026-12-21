@@ -60,6 +60,8 @@ class SpeechEngine : public Engine {
     speed_ = speed;
   }
 
+  bool speaking() const { return lpc_speech_synth_controller_.speaking(); }
+
  private:
   stmlib::HysteresisQuantizer2 word_bank_quantizer_;
   

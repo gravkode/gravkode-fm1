@@ -102,6 +102,9 @@ static void chord_done(void)
 static void live_note(uint32_t slot, int32_t note, uint32_t vel)
 {
     const uint32_t now = plat_ms(), t = track_sel;
+    if (ui.live_pattern != seq.pattern)      /* (1.6.1: another pattern's, still held: their steps are not here. Let go
+                                              * after this note, they made its steps longer) */
+        memset(ui.live_held, 0, sizeof ui.live_held);
     const uint8_t n8 = (uint8_t)(SYNTH_IS_DRUM(t) ? DRUM_NOTE[t - SYNTH_S_TRACKS] : clamp(note, 0, 127));
     const int chord = ui.rec_at && now - ui.rec_at < LIVE_CHORD_MS && ui.live_track == t &&
                       ui.live_pattern == seq.pattern;

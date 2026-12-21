@@ -186,6 +186,12 @@ void WavetableEngine::Render(
       int y1 = y_integral + 1;
       int z0 = z_integral;
       int z1 = z_integral + 1;
+
+      // The knobs' ends quantized are exactly 7: the next wave is none (its
+      // share is 0), and its pointer lay past the map (Terykons 1.6.1).
+      if (x1 > 7) x1 = 7;
+      if (y1 > 7) y1 = 7;
+      if (z1 > 7) z1 = 7;
       
       if (z0 >= 4) {
         z0 = 7 - z0;

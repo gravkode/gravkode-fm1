@@ -1,0 +1,47 @@
+# (1.6.1) a word is spoken whole though its key is let go at once: it was cut at its first silent frame
+wait 600
+listen
+audition 0 8 68
+wait 200
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+expect sound_page 1
+turn K4 -2
+wait 30
+said WORD BANK 4
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+tap EDIT
+wait 30
+expect page 0
+expect sound_page 0
+turn K2 -100
+wait 30
+turn K2 17
+wait 30
+said PHONEME ECHO
+tap HOME
+wait 200
+midi 90 3C 64
+wait 100
+midi 80 3C 00
+wait 110
+peakreset
+wait 200
+expect peak_db_min -30
+wait 2000
+peakreset
+wait 100
+expect peak_db_max -80

@@ -33,6 +33,7 @@ _Static_assert(LINK_REC_LO >= SONG_LO + 0x2000u && LINK_REC_LO + 0x2000u <= PLAT
 static struct {
     link_rec_t r;                            /* what fm1-base reads and writes (app_wifi_store) */
     uint8_t dirty, last;                     /* changed, not saved yet; the newest slot + 1 (0: none) */
+    uint8_t failed;                          /* not saved: not tried again by itself, till a change or SAVE */
     uint8_t lead;                            /* Link leads the sequencer now */
     uint8_t applied;                         /* ON and OVER given to fm1-base since power-on */
     uint8_t sess, was;                       /* the session's start / stop, the sequencer's playing, last pass */
@@ -71,7 +72,8 @@ static void link_yield(void)
 void app_blit_gap(void) { link_yield(); }
 
 uint8_t *app_wifi_store(void) { return link.r.wifi; }
-void app_wifi_store_dirty(void) { link.dirty = 1; }
+static void link_changed(void) { link.dirty = 1; link.failed = 0; }
+void app_wifi_store_dirty(void) { link_changed(); }
 
 /* ---- kept: LINK_REC_LO's two sectors, a record a slot, one after another; the newest whole one counts (as the song) */
 static uint32_t link_place(uint32_t i) { return LINK_REC_LO + i / LINK_SLOTS * 0x1000u + i % LINK_SLOTS * LINK_SLOT; }
@@ -119,10 +121,10 @@ static int link_save(void)
     return 0;
 }
 
-static void link_keep(void)                  /* SAVE's, or stopped a while (settings_autosave) */
+static void link_keep(int asked)             /* SAVE's (asked), or stopped a while (settings_autosave) */
 {
-    if (link.dirty && link_save()) {
-        link.dirty = 0;                      /* (said once; again with the next change or SAVE) */
+    if (link.dirty && (asked || !link.failed) && link_save()) {
+        link.failed = 1;                     /* (said once; again with the next change or SAVE: 1.6.0 forgot it) */
         app_say("LINK", "SAVE FAILED");
     }
 }
@@ -163,7 +165,7 @@ static void link_follow(void)                /* the Wi-Fi turned on or off over 
     link.r.on = m != WIFI_MODE_OFF;
     if (link.r.on)
         link.r.net = own ? NET_OWN : NET_ROUTER;
-    link.dirty = 1;
+    link_changed();
     link_apply();
     ui.redraw = 1;
 }
@@ -436,7 +438,7 @@ static void link_turn(uint32_t i, int32_t e)
         link.r.on = e > 0;
     else
         link.r.net = (uint8_t)clamp((int32_t)link.r.net + (e > 0 ? 1 : -1), NET_CABLE, NET_OWN);
-    link.dirty = 1;
+    link_changed();
     link.turned_at = plat_ms() | 1u;
     app_say(i ? "OVER" : "LINK", i ? NET[link.r.net] : link.r.on ? "ON" : "OFF");
     ui.redraw = 1;

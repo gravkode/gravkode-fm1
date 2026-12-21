@@ -173,6 +173,9 @@ class LPCSpeechSynthController {
       float* excitation,
       float* output,
       size_t size);
+
+  // A word (or a consonant) not at its end yet (Terykons 1.6.1).
+  bool speaking() const { return playback_frame_ != -1 && playback_frame_ < last_playback_frame_; }
   
  private:
   float clock_phase_;

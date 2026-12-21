@@ -1,0 +1,35 @@
+# (1.6.1) S2 muted on the mixer, then a song played and SAVE tapped: the mixer's mute is kept (the song's row was saved
+# in its place)
+wait 600
+tap SEL
+wait 30
+key 2 down 100 0
+wait 30
+key 2 up
+wait 30
+expect mute 514
+tap HOME
+tap HOME
+tap HOME
+tap HOME
+wait 60
+expect page 39
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+key 2 down 100 0
+wait 30
+key 2 up
+wait 60
+expect song_n 2
+turn SELECT -2
+tap PLAY
+wait 700
+expect song_on 1
+tap SAVE
+wait 500
+reboot
+wait 600
+expect song_n 2
+expect mute 514

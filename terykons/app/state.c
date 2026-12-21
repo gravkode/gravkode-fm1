@@ -42,7 +42,7 @@ enum { MIDI_IN_SELECTED, MIDI_IN_CHANNELS };   /* GLO's MIDI, IN: any channel th
 enum { CLOCK_OFF, CLOCK_IN, CLOCK_OUT, CLOCK_BOTH };   /* and CLOCK (with Start, Continue, Stop): in the knob's order */
 /* GLO's SCREEN, K2 SKY: HOME's sky. DAY a blue one, its sun flaring at each kick, clouds drifting at the
  * tempo; NIGHT (as it comes) a moon, stars twinkling at each hi-hat. (0.46: OFF, black, gone; as saved, NIGHT) */
-enum { SKY_NIGHT = 1, SKY_OFF = 2, SKY_DAY = 3 };   /* (0.30.2: NIGHT as it comes; 0, as saved before, is NIGHT) */
+enum { SKY_NIGHT = 1, SKY_DAY = 3 };         /* (0.30.2: NIGHT as it comes; 0 and 2, as saved before, are NIGHT) */
 static const char *const SKY_NAME[4] = {"NIGHT", "NIGHT", "NIGHT", "DAY"};
 /* GLO's SCREEN, K3 SHOW: how long playing with nothing touched before the show (OFF: never) */
 enum { SHOW_OFF, SHOW_10, SHOW_30, SHOW_60, SHOW_120, SHOW_N };
@@ -285,7 +285,7 @@ static struct {
 } song;
 static void song_init(void);
 static void link_init(void);             /* (link.c, 1.6) Ableton Link: its record in at power-on, and kept */
-static void link_keep(void);
+static void link_keep(int asked);
 static void link_block(uint32_t n);      /* the steps put on the session's beat (the audio interrupt) */
 #ifdef PLAT_HOST
 static void link_bar_check(uint32_t count0, int32_t due0);

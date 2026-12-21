@@ -66,7 +66,7 @@ static void draw_usb_page(void)
     }
     cv_text(10, 112, &FONT_B, "1-2", C_WHITE);
     cv_text(10 + text_w(&FONT_B, "1-2") + 5, 114, &FONT_XS, "THE MIX", C_GRAY);
-    cv_text(8, 130, &FONT_XS, "EACH TRACK DRY; THE COMPUTER PLAYS HERE TOO", C_GRAY);
+    cv_text(8, 130, &FONT_XS, "TRACKS DRY; THE COMPUTER PLAYS HERE TOO", C_GRAY);
 }
 
 /* GLO's BT (0.63): Bluetooth MIDI on or off (K1), the link in a word, the name a computer or a phone finds it by

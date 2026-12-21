@@ -176,6 +176,7 @@ static void files_pattern_changed(uint32_t n)
         pown.sum = sum;
         pattern_fx_in();
         seq.saved = seq.edits;               /* (as saved: nothing to save) */
+        undo_of = -1;                        /* (1.6.1: what UNDO kept was of the pattern it replaced) */
         plat_unlock(f);
         ui.step_held = -1;
     }

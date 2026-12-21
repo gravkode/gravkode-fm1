@@ -266,6 +266,7 @@ static void step_sounds_update(void)
     static uint32_t edits = 0xFFFFFFFFu, gen = 0xFFFFFFFFu;
     static uint8_t pattern = 0xFFu;
     static uint8_t queued = SEQ_NO_PATTERN;
+    static uint8_t waits, stale;             /* (1.6.1) a sound kept for a note of the pattern before; whose then */
     uint8_t we[STEP_SOUND_SLOTS], wd[STEP_SOUND_SLOTS];
     int8_t wid[STEP_SOUND_SLOTS];
     uint32_t n = 0;
@@ -274,7 +275,8 @@ static void step_sounds_update(void)
         next = 0;
     /* The staging buffer address is shared by all queued patterns. */
     const uint8_t slot = next ? seq.next : SEQ_NO_PATTERN;
-    if (seq.edits == edits && seq.pattern == pattern && sound_gen == gen && slot == queued)
+    if (seq.edits == edits && seq.pattern == pattern && sound_gen == gen && slot == queued &&
+        !(waits && lock_stale != stale))
         return;
     const int fresh = sound_gen != gen;
     edits = seq.edits;
@@ -282,6 +284,8 @@ static void step_sounds_update(void)
     gen = sound_gen;
     queued = slot;
     uint32_t f = plat_lock();                /* (the pattern as the interrupt has it) */
+    waits = 0;
+    stale = lock_stale;
     sounds_collect(&seq.pat, we, wid, wd, &n);   /* the one playing's, then the next one's */
     if (next)
         sounds_collect(next, we, wid, wd, &n);
@@ -289,6 +293,12 @@ static void step_sounds_update(void)
         uint32_t j = 0;
         while (j < n && !(we[j] == step_sound[i].engine && wid[j] == step_sound[i].id && wd[j] == step_sound[i].drum))
             j++;
+        for (uint32_t t = 0; t < SYNTH_TRACKS && j == n && !fresh; t++)   /* (1.6.1: but one a note of the pattern
+                                              * before still sounds with: it changed to the track's own) */
+            if ((stale >> t & 1u) && step_sound[i].used && (snd_seq[t] == i + 1u || snd_pat[t] == i + 1u)) {
+                waits = 1;
+                j = STEP_SOUND_SLOTS + 1u;
+            }
         if (step_sound[i].used && (j == n || fresh)) {
             step_sound[i].used = 0;
             for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {

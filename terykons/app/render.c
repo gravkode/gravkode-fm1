@@ -151,10 +151,11 @@ static void click_mix(int32_t *lr, uint32_t from, uint32_t to, uint32_t master_q
     }
 }
 
-static int track_ringing(uint32_t t)        /* (0.62) a voice of the track still sounding: held, or its envelope going */
+static int track_ringing(uint32_t t)        /* (0.62) a voice of the track still sounding: held, or its envelope going;
+                                              * (1.6.1) or rendered still: a drum with its own decay outlives it */
 {
     for (uint32_t v = 0; v < SYNTH_VOICES_MAX; v++)
-        if (synth.voice_track[v] == t && synth.voice[v].env.stage != ENV_IDLE)
+        if (synth.voice_track[v] == t && (synth.voice[v].env.stage != ENV_IDLE || !grav_engine.asleep[v]))
             return 1;
     return 0;
 }
@@ -246,7 +247,7 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
             synth_audio_mute = 1u;
             synth_panic(&synth);
             break;
-        case SYNTH_EVENT_VOICES: {           /* GLO: the tracks' voices (every voice let go) */
+        case SYNTH_EVENT_VOICES: {           /* GLO: the tracks' voices */
             uint8_t counts[SYNTH_S_TRACKS];
             for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++)
                 counts[t] = set.trk_voices[t];   /* (1.3: as they are now: a pattern with its own may have come

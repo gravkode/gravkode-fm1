@@ -199,7 +199,7 @@ static void pown_go(uint32_t apply, int tails)
         return;
     if (apply & OWN_SOUND) {
         memcpy(set.trk_voices, pown.on & OWN_SOUND ? pown.src->voices : pown.song.voices, sizeof set.trk_voices);
-        synth_move_tracks(&synth, set.trk_voices);
+        synth_set_tracks(&synth, set.trk_voices);
     }
     pown.due = 0xFFu;
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
@@ -246,7 +246,7 @@ static void pown_swap(own_rec_t *u)           /* UNDO: what goes with the patter
         memcpy(set.trk_voices, b & OWN_SOUND ? u->voices : pown.song.voices, sizeof v);
         if (a & OWN_SOUND)
             memcpy(u->voices, v, sizeof v);
-        synth_move_tracks(&synth, set.trk_voices);
+        synth_set_tracks(&synth, set.trk_voices);
     }
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {
         if ((a | b) & OWN_SOUND) {

@@ -4,9 +4,8 @@
  * (A part of app.c, included there in its order: one unit with the parts before it.) */
 
 /* (0.77) the active page has a knob that locks (OSC, ENV, the filter's, the mixer's ...) */
-static int page_locks(uint32_t pg)
+static int page_locks(void)
 {
-    (void)pg;
     for (uint32_t i = 0; i < 4u; i++) {
         uint32_t page, slot;
         knob_address(i, &page, &slot);
@@ -40,7 +39,7 @@ static void rec_press(void)
     if (!ui.rec)
         app_say("REC", "OFF");
     else if (seq.playing) {
-        if (ui.step_mode || !page_locks(active_page))   /* (0.77) on a page whose knobs lock, there: hold REC and
+        if (ui.step_mode || !page_locks())   /* (0.77) on a page whose knobs lock, there: hold REC and
                                                          * turn them (until 0.76 HOME, the page to open again) */
             show_home();
         app_say("REC", "LIVE");
@@ -237,7 +236,7 @@ static void settings_save(void)
     set_stored_any = 1;
     set_dirty = 0;
     song_keep();                             /* (1.5) */
-    link_keep();                             /* (1.6) */
+    link_keep(1);                            /* (1.6) */
     ui.save_req = 1;
     ui.sweep_at = plat_ms() | 1u;            /* the white keys light first to last */
 }
@@ -278,7 +277,7 @@ static void settings_autosave(uint32_t now)
         at = 0;
         return;
     }
-    if (at && now - at < 500u)
+    if (at && (int32_t)(now - at) < 500)     /* (1.6.1: signed: after a failed one `at` lies ahead) */
         return;
     const int first = !at;
     static uint32_t song_seen;
@@ -287,7 +286,7 @@ static void settings_autosave(uint32_t now)
         song_keep();
     song_seen = song.edits;
     if (!first)                              /* (1.6) and Link's */
-        link_keep();
+        link_keep(0);
     const settings_t *const s = settings_rec();
     const uint32_t sum = set_sum_of(s);
     if (set_stored_any && sum == set_stored_sum) {

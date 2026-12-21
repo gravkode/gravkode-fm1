@@ -57,6 +57,28 @@ static volatile uint16_t midi_prs_voice[SYNTH_POLY_VOICES];   /* each synth voic
                                                                * (MIDI's polyphonic, or the FM-1's keys') */
 static uint16_t midi_sus_ch;             /* the channels whose sustain pedal is down, a bit each */
 static uint32_t midi_sel_was;            /* IN SELECTED: the track selected; another selected takes its bend, pressure */
+/* (1.6.1) where bend and pressure came from: each track's channel + 1 (0: none), and each port's channels that sent
+ * them or a pedal, a bit each; the ports whose computer has gone, for the audio interrupt (midi_ports) */
+static uint8_t midi_ctl_from[SYNTH_TRACKS];
+static uint16_t midi_ctl_ch[NPORTS];
+static volatile uint32_t midi_lost;
+
+/* a bend, a pressure or a pedal in on channel ch: the tracks it goes to. One it went to before and does not now (another
+ * track selected, IN or a channel turned meanwhile) is let go: it stayed bent (audio interrupt) */
+static uint32_t midi_ctl_tracks(uint32_t ch, uint32_t port)
+{
+    const uint32_t to = midi_in_tracks(ch);
+    midi_ctl_ch[port % NPORTS] |= (uint16_t)(1u << ch);
+    for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
+        if (to >> t & 1u)
+            midi_ctl_from[t] = (uint8_t)(ch + 1u);
+        else if (midi_ctl_from[t] == ch + 1u) {
+            midi_ctl_from[t] = 0;
+            midi_bend[t] = 0.0f;
+            midi_prs[t] = 0;
+        }
+    return to;
+}
 
 /* a note's pressure (0..127) on track t: the voices playing it (audio interrupt, or the main loop for the keys) */
 static void midi_poly_prs(uint32_t t, uint32_t note, uint32_t v)
@@ -84,27 +106,28 @@ static float midi_pressure(uint32_t t)
 
 /* the notes in held (audio interrupt): where each went, so its note-off goes there too, whatever IN, a channel or the
  * track selected became meanwhile; bit 8 of to (MIDI_HELD_REC): recorded (into the track selected then); (0.76) bit
- * 9 (MIDI_HELD_SUS): let go, the sustain pedal holding it */
+ * 9 (MIDI_HELD_SUS): let go, the sustain pedal holding it; (1.6.1) midi_held_ch: the channel | the port it came by << 4 */
 #define MIDI_HELD_N 32u
 #define MIDI_HELD_REC (1u << SYNTH_TRACKS)
 #define MIDI_HELD_SUS (2u << SYNTH_TRACKS)
 static uint8_t midi_held_ch[MIDI_HELD_N], midi_held_note[MIDI_HELD_N];
 static uint16_t midi_held_to[MIDI_HELD_N];
 
-static void midi_held_put(uint32_t ch, uint32_t note, uint32_t to)
+static void midi_held_put(uint32_t ch, uint32_t port, uint32_t note, uint32_t to)
 {
     uint32_t free = MIDI_HELD_N;
     for (uint32_t i = 0; i < MIDI_HELD_N; i++) {
-        if (midi_held_to[i] && midi_held_ch[i] == ch && midi_held_note[i] == note) {   /* (again: one note-off for both;
+        if (midi_held_to[i] && (midi_held_ch[i] & 15u) == ch && midi_held_note[i] == note) {   /* (again: one note-off for both;
                                               * 0.76 one the pedal held, held again) */
             midi_held_to[i] = (uint16_t)((midi_held_to[i] & ~MIDI_HELD_SUS) | to);
+            midi_held_ch[i] = (uint8_t)(ch | port << 4);
             return;
         }
         if (!midi_held_to[i] && free == MIDI_HELD_N)
             free = i;
     }
     if (free < MIDI_HELD_N) {                /* (full: its note-off goes as a note would go then) */
-        midi_held_ch[free] = (uint8_t)ch;
+        midi_held_ch[free] = (uint8_t)(ch | port << 4);
         midi_held_note[free] = (uint8_t)note;
         midi_held_to[free] = (uint16_t)to;
     }
@@ -113,7 +136,7 @@ static void midi_held_put(uint32_t ch, uint32_t note, uint32_t to)
 static uint32_t midi_held_take(uint32_t ch, uint32_t note)
 {
     for (uint32_t i = 0; i < MIDI_HELD_N; i++)
-        if (midi_held_to[i] && midi_held_ch[i] == ch && midi_held_note[i] == note) {
+        if (midi_held_to[i] && (midi_held_ch[i] & 15u) == ch && midi_held_note[i] == note) {
             const uint32_t to = midi_held_to[i];
             midi_held_to[i] = 0;
             return to;
@@ -122,19 +145,61 @@ static uint32_t midi_held_take(uint32_t ch, uint32_t note)
     return to | (to >> track_sel & 1u ? MIDI_HELD_REC : 0u);
 }
 
+static void midi_let_go(uint32_t i)          /* the note held at i (audio interrupt) */
+{
+    const uint32_t to = midi_held_to[i], note = midi_held_note[i];
+    midi_held_to[i] = 0;
+    for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
+        if (to >> t & 1u && !seq_arp_note(&seq, t, (uint8_t)note, 0))
+            synth_track_note_off(&synth, t, (int32_t)note);
+    if (to & MIDI_HELD_REC)
+        rec_midi_put(note, 0);
+}
+
 /* (0.76) channel ch's notes held let go (audio interrupt): those the sustain pedal holds, or (all) every one */
 static void midi_release(uint32_t ch, int all)
 {
+    midi_sus_ch &= (uint16_t)~(1u << ch);
     for (uint32_t i = 0; i < MIDI_HELD_N; i++)
-        if (midi_held_to[i] && midi_held_ch[i] == ch && (all || (midi_held_to[i] & MIDI_HELD_SUS))) {
-            const uint32_t to = midi_held_to[i], note = midi_held_note[i];
-            midi_held_to[i] = 0;
-            for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
-                if (to >> t & 1u && !seq_arp_note(&seq, t, (uint8_t)note, 0))
-                    synth_track_note_off(&synth, t, (int32_t)note);
-            if (to & MIDI_HELD_REC)
-                rec_midi_put(note, 0);
+        if (midi_held_to[i] && (midi_held_ch[i] & 15u) == ch && (all || (midi_held_to[i] & MIDI_HELD_SUS)))
+            midi_let_go(i);
+}
+
+static void midi_reset(uint32_t ch, uint32_t port)   /* channel ch's controllers at rest: bend, pressure, the pedal */
+{
+    const uint32_t to = midi_ctl_tracks(ch, port);
+    for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
+        if (to >> t & 1u) {
+            midi_bend[t] = 0.0f;
+            midi_prs[t] = 0;
         }
+    if (midi_sus_ch >> ch & 1u)
+        midi_release(ch, 0);
+}
+
+/* (1.6.1) a port's computer gone (the cable out, Bluetooth dropped), its note-offs never to come: its notes held let
+ * go, the controllers of its channels at rest (audio interrupt) */
+static void midi_port_off(uint32_t port)
+{
+    for (uint32_t ch = 0; ch < 16u; ch++)
+        if (midi_ctl_ch[port] >> ch & 1u)
+            midi_reset(ch, port);
+    midi_ctl_ch[port] = 0;
+    for (uint32_t i = 0; i < MIDI_HELD_N; i++)
+        if (midi_held_to[i] && midi_held_ch[i] >> 4 == port)
+            midi_let_go(i);
+}
+
+static void midi_ports(void)                 /* the main loop: the computers there, over USB and Bluetooth */
+{
+    static uint32_t was;
+    const uint32_t is = (plat_usb_alive() ? 1u << PORT_USB : 0u) | (plat_ble_connected() ? 1u << PORT_BLE : 0u);
+    if (was & ~is) {
+        const uint32_t f = plat_lock();
+        midi_lost |= was & ~is;
+        plat_unlock(f);
+    }
+    was = is;
 }
 
 static void midi_in(void)                    /* audio interrupt: the packets that came in */
@@ -144,11 +209,14 @@ static void midi_in(void)                    /* audio interrupt: the packets tha
     if (track_sel != midi_sel_was) {         /* (0.76) IN SELECTED: the track selected now bent and pressed as the
                                               * one before was, that one let go */
         const uint32_t w = midi_sel_was % SYNTH_TRACKS;
-        if (set.midi_in == MIDI_IN_SELECTED) {
+        if (set.midi_in == MIDI_IN_SELECTED ||   /* (1.6.1: CHANNELS too, from a channel that is no track's) */
+            (midi_ctl_from[w] && midi_ctl_from[w] != set.midi_ch[w])) {
             midi_bend[track_sel] = midi_bend[w];
             midi_prs[track_sel] = midi_prs[w];
+            midi_ctl_from[track_sel] = midi_ctl_from[w];
             midi_bend[w] = 0.0f;
             midi_prs[w] = 0;
+            midi_ctl_from[w] = 0;
         }
         midi_sel_was = track_sel;
     }
@@ -170,13 +238,13 @@ static void midi_in(void)                    /* audio interrupt: the packets tha
                     if (!seq_arp_note(&seq, t, (uint8_t)d1, (uint8_t)d2))
                         synth_track_note_on(&synth, t, (int32_t)d1, d2);
                 }
-            midi_held_put(ch, d1, to | (rec ? MIDI_HELD_REC : 0u));
+            midi_held_put(ch, (uint32_t)port, d1, to | (rec ? MIDI_HELD_REC : 0u));
             if (rec)
                 rec_midi_put(d1, d2);
         }
         else if (((st & 0xF0u) == 0x80u || (st & 0xF0u) == 0x90u) && (midi_sus_ch >> ch & 1u)) {
             uint32_t i = 0;                  /* (0.76) the sustain pedal down: held on, its let-go recorded now */
-            while (i < MIDI_HELD_N && !(midi_held_to[i] && midi_held_ch[i] == ch && midi_held_note[i] == d1))
+            while (i < MIDI_HELD_N && !(midi_held_to[i] && (midi_held_ch[i] & 15u) == ch && midi_held_note[i] == d1))
                 i++;
             if (i < MIDI_HELD_N) {
                 if (midi_held_to[i] & MIDI_HELD_REC)
@@ -213,27 +281,16 @@ static void midi_in(void)                    /* audio interrupt: the packets tha
         else if ((st & 0xF0u) == 0xB0u) {    /* (0.76) a control change */
             const uint32_t v = d2 & 0x7Fu;
             if (d1 == 64u) {                 /* the sustain pedal: down at 64 and over */
-                if (v >= 64u)
+                if (v >= 64u) {
                     midi_sus_ch |= (uint16_t)(1u << ch);
-                else if (midi_sus_ch >> ch & 1u) {
-                    midi_sus_ch &= (uint16_t)~(1u << ch);
+                    midi_ctl_ch[port] |= (uint16_t)(1u << ch);
+                } else if (midi_sus_ch >> ch & 1u)
                     midi_release(ch, 0);
-                }
-            } else if (d1 == 120u || d1 == 123u) {   /* all sound off, all notes off: the channel's notes let go */
-                midi_sus_ch &= (uint16_t)~(1u << ch);
+            } else if (d1 == 120u || d1 == 123u)     /* all sound off, all notes off: the channel's notes let go */
                 midi_release(ch, 1);
-            } else if (d1 == 121u) {         /* reset all controllers: bend, pressure, the pedal */
-                const uint32_t to = midi_in_tracks(ch);
-                for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
-                    if (to >> t & 1u) {
-                        midi_bend[t] = 0.0f;
-                        midi_prs[t] = 0;
-                    }
-                if (midi_sus_ch >> ch & 1u) {
-                    midi_sus_ch &= (uint16_t)~(1u << ch);
-                    midi_release(ch, 0);
-                }
-            } else {
+            else if (d1 == 121u)             /* reset all controllers */
+                midi_reset(ch, (uint32_t)port);
+            else {
                 uint32_t i = 0;
                 while (i < MIDI_CC_SLOTS && MIDI_CC_NUM[i] != d1)
                     i++;
@@ -249,13 +306,13 @@ static void midi_in(void)                    /* audio interrupt: the packets tha
         }
         else if ((st & 0xF0u) == 0xE0u) {    /* (0.76) pitch bend, 14 bits (8192 the middle) */
             const float b = (float)((int32_t)(d1 | (d2 & 0x7Fu) << 7) - 8192) * (MIDI_BEND / 8192.0f);
-            const uint32_t to = midi_in_tracks(ch);
+            const uint32_t to = midi_ctl_tracks(ch, (uint32_t)port);
             for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
                 if (to >> t & 1u)
                     midi_bend[t] = b;
         }
         else if ((st & 0xF0u) == 0xD0u) {    /* (0.76) channel pressure */
-            const uint32_t to = midi_in_tracks(ch);
+            const uint32_t to = midi_ctl_tracks(ch, (uint32_t)port);
             for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
                 if (to >> t & 1u)
                     midi_prs[t] = (uint8_t)d1;
@@ -266,6 +323,14 @@ static void midi_in(void)                    /* audio interrupt: the packets tha
                 if (to >> t & 1u)
                     midi_poly_prs(t, d1, d2 & 0x7Fu);
         }
+    }
+    if (midi_lost) {                         /* (1.6.1: after what came before it went) */
+        const uint32_t f = plat_lock(), lost = midi_lost;
+        midi_lost = 0;
+        plat_unlock(f);
+        for (uint32_t p = 0; p < NPORTS; p++)
+            if (lost >> p & 1u)
+                midi_port_off(p);
     }
 }
 

@@ -1,0 +1,31 @@
+# (1.6.1) the arp's HOLD turned off with keys still down: letting them go ends their notes
+wait 600
+tap ARP
+wait 30
+turn K1 1
+wait 30
+tap ARP
+wait 30
+turn K2 1
+wait 30
+expect arp_hold 1
+# HOLD on; three keys down, one let go (kept, as the others are still held); HOLD off; the other two let go
+key 7 down 100 0
+key 11 down 100 0
+key 14 down 100 0
+wait 100
+key 14 up
+wait 50
+expect arp_held 3
+turn K2 -1
+wait 50
+expect arp_hold 0
+key 7 up
+key 11 up
+wait 100
+expect arp_held 0
+wait 1000
+expect voices_held 0
+wait 4000
+expect arp_held 0
+expect voices_held 0

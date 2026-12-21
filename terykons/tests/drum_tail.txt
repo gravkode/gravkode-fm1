@@ -1,0 +1,32 @@
+# (1.6.1) D1's step with DECAY locked at 100 (its own 55), played once and stopped: the tail rings on as it was struck
+wait 600
+listen
+turn SELECT 4
+wait 30
+tap SEQ
+wait 30
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+tap EDIT
+wait 30
+expect page 0
+key 0 down 100 0
+wait 60
+turn K2 45
+wait 60
+key 0 up
+wait 30
+expect locks 1
+tap SEQ
+wait 30
+tap HOME
+wait 4000
+tap PLAY
+wait 250
+tap PLAY
+wait 2500
+peakreset
+wait 300
+expect peak_db_min -50

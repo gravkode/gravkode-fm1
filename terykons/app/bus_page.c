@@ -10,9 +10,8 @@ static struct {
 } bus_ui;
 
 /* the pages' frame: 1 to draw it again */
-static int bus_moving(uint32_t now)
+static int bus_moving(void)
 {
-    (void)now;
     if (active_page == PAGE_EQ) {        /* (its curve as a knob goes, fourth and all, and once it is let be) */
         uint8_t hot = 0;
         for (uint32_t i = 0; i < 4u; i++)
@@ -102,14 +101,14 @@ static void eq_draw(int32_t y)
     const uint16_t ink = RGB(10, 12, 17), coal = RGB(26, 27, 33), grid = RGB(36, 37, 44);
     const grav_bus_t bus = current_bus();
     const int32_t zero = eq_y(0.0f, y), foot = y + 104;
+    uint8_t ridge[108];                      /* (its height at each 2 px, worked out once: the fill, then the line) */
     cv_rect(0, y, 240, 120, ink);
-    int32_t was = 0;
     for (int32_t x = 12; x <= 227; x += 2) {   /* the ridge, and what it adds or takes against 0 dB */
         const int32_t h = eq_y(grav_bus_response(&bus, 20.0f * fm_exp2f((float)(x - 12) * 0.04635104f)), y);
+        ridge[(x - 12) / 2] = (uint8_t)(h - y);
         const int32_t w = x == 227 ? 1 : 2, a = h < zero ? h : zero, b = h < zero ? zero : h;
         cv_rect(x, h, w, foot - h, coal);
         cv_rect(x, a, w, b - a, mix565(ink, h < zero ? C_AMB : C_GRAY, 70));
-        (void)was;
     }
     for (uint32_t i = 0; i < sizeof MARK / sizeof *MARK; i++) {
         const int32_t x = eq_x((float)MARK[i].hz);
@@ -120,13 +119,10 @@ static void eq_draw(int32_t y)
     }
     for (int32_t db = -12; db <= 12; db += 6)
         cv_rect(12, eq_y((float)db, y), 216, 1, db ? grid : C_DIM);
-    for (int32_t x = 12; x <= 227; x += 2) {   /* its line, over the grid */
-        const int32_t h = eq_y(grav_bus_response(&bus, 20.0f * fm_exp2f((float)(x - 12) * 0.04635104f)), y);
-        if (x > 12) {
-            cv_line(x - 2, was, x, h, C_HI);
-            cv_line(x - 2, was + 1, x, h + 1, C_HI);
-        }
-        was = h;
+    for (int32_t x = 14; x <= 227; x += 2) { /* its line, over the grid */
+        const int32_t was = y + ridge[(x - 14) / 2], h = y + ridge[(x - 12) / 2];
+        cv_line(x - 2, was, x, h, C_HI);
+        cv_line(x - 2, was + 1, x, h + 1, C_HI);
     }
     const float hz[3] = {EQ_LOW_HZ, grav_bus_freq(bus.freq), EQ_HIGH_HZ};
     for (uint32_t k = 0; k < 3u; k++) {  /* the bands; the one turned larger */

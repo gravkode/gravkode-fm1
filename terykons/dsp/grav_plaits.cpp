@@ -458,7 +458,11 @@ extern "C" int grav_plaits_render(uint32_t voice, const grav_plaits_params_t* in
 }
 
 extern "C" int grav_plaits_pending(uint32_t voice) {
-  return voice < GRAV_VOICES && voices[voice].pending;
+  if (voice >= GRAV_VOICES) return 0;
+  const Voice& v = voices[voice];
+  // (1.6.1) a word being spoken, its key let go: it fell asleep at the word's first silent frame
+  return v.pending || (v.id == GRAV_ENGINE_SPEECH && v.fifo_enveloped &&
+                       static_cast<const plaits::SpeechEngine*>(v.engine)->speaking());
 }
 
 extern "C" int grav_engine_is_drum(uint32_t engine) {

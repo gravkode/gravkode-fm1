@@ -69,6 +69,15 @@ static void perf_landscape(int y)
     }
 }
 
+static uint8_t perf_hot;                     /* the knobs whose names were drawn lit (1.6.1: the page again as they go out) */
+
+static uint8_t perf_turned(void)
+{
+    uint8_t m=0;
+    for (uint32_t i=0;i<4u;i++) m|=(uint8_t)((knob_since(i)<500u)<<i);
+    return m;
+}
+
 static void perf_draw(void)
 {
     char v[24];
@@ -101,9 +110,10 @@ static void perf_draw(void)
         return;
     }
     perf_landscape(20);
+    perf_hot=perf_turned();
     for (int i=0;i<4;i++) {
         int x=30+i*60, n=perf.knob[i];
-        int hot=knob_since(i)<500;
+        int hot=perf_hot>>i&1u;
         cv_text(x-text_w(&FONT_T,perf_names[i])/2,99,&FONT_T,perf_names[i],hot ? C_HI : C_GRAY);
         int_text(i==1 ? n-50 : n,v);
         cv_text(x-text_w(&FONT_S,v)/2,113,&FONT_S,v,perf.on ? C_WHITE : C_DIM);

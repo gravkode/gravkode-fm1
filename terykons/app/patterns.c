@@ -149,12 +149,14 @@ static void undo_keep(void)                  /* under the lock: the pattern as i
 static void undo_swap(void)                  /* under the lock: the pattern and the one kept, each with its own */
 {
     uint32_t *a = (uint32_t *)(void *)&seq.pat, *b = (uint32_t *)(void *)&undo_pat;
+    const uint32_t speed = seq.pat.speed;
     for (uint32_t i = 0; i < sizeof undo_pat / 4u; i++) {
         const uint32_t x = a[i];
         a[i] = b[i];
         b[i] = x;
     }
     seq_tempo(&seq);
+    seq_speeds(&seq, speed);
     pown_swap(&undo_own);
     pattern_replaced();
 }
@@ -291,13 +293,6 @@ static uint32_t sounds_add(uint16_t *seen, uint32_t n, const seq_pattern_t *p, u
     return n;
 }
 
-static void track_heard_none(uint32_t t)     /* a track's steps replaced: the locks heard so far none */
-{
-    lock_seq[t].mask = lock_pat[t].mask = 0;
-    snd_seq[t] = snd_pat[t] = 0;
-    slide[t].mask = 0;
-}
-
 /* (0.77) SEQ + OCT+: the copy's track into the selected one, asked first (ask); the same kind only (a synth track's
  * notes and knobs are not a drum's). The track copied (SEQ + OCT-), or after HOME + OCT- (or a restart) the copy's
  * track of the selected one's name. A drum's steps take the drum's own note. HOME + SEQ undoes it */
@@ -339,13 +334,15 @@ static void track_paste(int ask)
     }
     uint32_t f = plat_lock();
     undo_keep();
+    const uint32_t speed = seq.pat.speed;
     const int r = seq_track_put(&seq.pat, dt, src, st);
     if (!r) {
+        seq_speeds(&seq, speed);
         if (SYNTH_IS_DRUM(dt))
             for (uint32_t s = 0; s < SEQ_STEPS; s++)
                 for (uint32_t k = 0; k < SEQ_NOTES; k++)
                     seq.pat.track[dt].step[s].note[k] = DRUM_NOTE[dt - SYNTH_S_TRACKS];
-        track_heard_none(dt);
+        track_unlock(dt);
         seq.edits++;
     }
     plat_unlock(f);
@@ -541,11 +538,10 @@ static void demos_said_where(void)           /* all in: where; else, no room for
     app_say("DEMOS", len > 23u ? "ALL LOADED" : t);
 }
 
-static void demos_turn(int32_t e)
+static void demos_turn(void)
 {
     int8_t to[DEMOS];
     uint32_t want = 0;
-    (void)e;
     if (demo_want || demo_writing) {
         app_say("DEMOS", "LOADING");
         return;
@@ -637,13 +633,42 @@ static void pattern_stage(void)
     plat_unlock(f);
 }
 
+/* (1.6.1) playing, another pattern waiting, this one changed: saved near its end, once its changes pause, or in its last
+ * moments at once (a save and the next one's reading are up to half a second on HOME), a few times a round at most. At
+ * every change until 1.6.0: a take or a knob turned in a chain filled the flash's free slots in seconds, and the chain
+ * stood still until STOP; and RELOAD had nothing to go back to */
+#define SAVE_AHEAD_MS 1200u
+#define SAVE_LAST_MS 700u
+#define SAVE_LAST_N 5u
+static int save_due(uint32_t now)
+{
+    static uint32_t edits, at, turns;
+    static uint8_t busy, n;
+    if (edits != seq.edits) {
+        edits = seq.edits;
+        at = now;
+    }
+    if (turns != seq.turns) {
+        turns = seq.turns;
+        n = 0;
+    }
+    const uint8_t is = (uint8_t)bank_busy(&bank);
+    n = (uint8_t)(n + (is && !busy));        /* (the saves begun this round) */
+    busy = is;
+    if (!seq.playing)
+        return 1;
+    const uint32_t len = seq_length(&seq.pat), step = seq.pat_steps;
+    const uint32_t left = step < len ? (len - step) * ((uint32_t)seq_step_q8(&seq) / 11290u) : 0u;   /* (ms: 44.1 x 256) */
+    return left < SAVE_AHEAD_MS && (now - at >= 300u || (left < SAVE_LAST_MS && n < SAVE_LAST_N));
+}
+
 /* the patterns, each frame: the one playing saved when it is left (or on SAVE), a few pages a frame (the sound goes
  * on); the next one readied for the audio interrupt (stopped: in at once); the stale copies erased once nothing has
  * sounded for 3 s (an erase stops the sound for a moment) */
 static void patterns(void)
 {
     const uint32_t now = plat_ms();
-    const int dirty = seq.edits != seq.saved;
+    const int dirty = seq.edits != seq.saved, due = save_due(now);
     char t[8];
     song_update();
     if (song.on || song.armed) {             /* (1.5: the song leads) */
@@ -703,7 +728,7 @@ static void patterns(void)
             ui.full_said = 1;
             app_say("COPY", "STOP TO COPY");
         }
-    } else if (dirty && (ui.save_req || (seq.next != SEQ_NO_PATTERN && (!song_cued() || song.go)))) {
+    } else if (dirty && (ui.save_req || (seq.next != SEQ_NO_PATTERN && (!song_cued() || song.go) && due))) {
         if (bank_begin(&bank, seq.pattern) == 0) {
             ui.save_gen = seq.edits;
             ui.full_said = 0;

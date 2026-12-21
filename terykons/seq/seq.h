@@ -198,7 +198,6 @@ typedef struct {
     volatile uint8_t note[SEQ_ARP_NOTES];
     uint8_t vel[SEQ_ARP_NOTES];
     int32_t rel_q8[SEQ_ARP_NOTES];       /* a step's note: when it is let go; SEQ_FAR (seq.c): a key's */
-    uint8_t keys;                        /* keys (and MIDI in's notes) held now */
     uint8_t latched;                     /* HOLD: every key let go, their notes kept until the next */
     uint8_t pos;                         /* where it is in its order */
     uint8_t was;                         /* at the last block: 1 on, 2 HOLD (to see them go) */
@@ -319,6 +318,10 @@ void seq_load(seq_t *s, const seq_pattern_t *src);
 void seq_tempo(seq_t *s);                /* (1.3) the tempo the pattern's own (SEQ_PAT_TEMPO), else the song's again */
 static inline uint32_t seq_song_bpm(const seq_t *s) { return s->tempo_own ? s->song_bpm : s->bpm; }
 void seq_replace(seq_t *s, const seq_pattern_t *src);   /* (0.40) a paste (src) or a clear (0): the tracks go on */
+/* the pattern's SPEEDs changed (was: as they were): the tracks turned step on the pattern's own 16ths. Between the other
+ * tracks' (at 1/8 on the odd 16ths) until STOP, for a SPEED turned until 0.62, for a pattern or a track replaced while
+ * playing (paste, UNDO, clear) until 1.6.0 */
+void seq_speeds(seq_t *s, uint32_t was);
 int seq_valid(const seq_pattern_t *p);   /* a loaded record that can be played (its steps: as 0.18 saved it) */
 int seq_locks_valid(const seq_pattern_t *p);   /* (0.35) its locks: sorted, each where a step can be */
 /* (0.35) the main loop, under plat_lock: a step's lock of param, its value (-1: none); set (value -1: removed; -1

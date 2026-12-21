@@ -178,31 +178,6 @@ void synth_panic(synth_t *s)
 
 void synth_set_tracks(synth_t *s, const uint8_t counts[SYNTH_S_TRACKS])
 {
-    uint32_t total = 0, changed = 0;
-    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++)
-        total += counts[t];
-    if (total > SYNTH_POLY_VOICES)
-        return;
-    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++)
-        changed |= s->track[t].count != counts[t];
-    if (!changed && s->voices == total)
-        return;
-    synth_panic(s);
-    uint32_t first = 0;
-    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {
-        s->track[t].first = (uint8_t)first;
-        s->track[t].count = counts[t];
-        for (uint32_t i = 0; i < counts[t]; i++)
-            s->voice_track[first + i] = (uint8_t)t;
-        first += counts[t];
-    }
-    for (uint32_t i = first; i < SYNTH_POLY_VOICES; i++)   /* (the drums' voices stay theirs) */
-        s->voice_track[i] = SYNTH_NO_TRACK;
-    s->voices = total;
-}
-
-void synth_move_tracks(synth_t *s, const uint8_t counts[SYNTH_S_TRACKS])
-{
     uint32_t total = 0, first = 0;
     for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++)
         total += counts[t];

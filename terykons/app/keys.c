@@ -232,7 +232,8 @@ static void lights(uint32_t btn, uint32_t keys)
     const uint32_t now = plat_ms(), play = 1u << B_PLAY;
     rec_follow(now);
     seq_follow(now);
-    uint32_t lit = (btn & ~play) | (set_dirty || preset_dirty || seq.edits != seq.saved || song_dirty() ? 1u << B_SAVE : 0u) |
+    uint32_t lit = (btn & ~play) | (set_dirty || preset_dirty || seq.edits != seq.saved || song_dirty() ||
+                          link.dirty ? 1u << B_SAVE : 0u) |
                    (ui.step_mode ? 1u << B_SEQ : 0u), mid = 0;
     if (grav_fx_on())                        /* (0.50: half lit, the open page's button lit; full until 0.49) */
         mid |= 1u << B_FX;

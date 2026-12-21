@@ -52,11 +52,11 @@ typedef struct {
 } synth_t;
 
 void synth_init(synth_t *s);
-/* the voices each synth track has (together at most SYNTH_POLY_VOICES): every voice let go at once when it changes */
+/* the voices each synth track has (together at most SYNTH_POLY_VOICES): only the voices of the tracks whose change are let
+ * go, a tail on one faded out as its old track's (3 ms); synth_moved, each block: those quiet by now are their new
+ * track's. (1.3 for a pattern with its own; 1.6.1 for GLO's VOICES too: every track's notes were cut, and a voice taken
+ * while it rang never counted as quiet again: no autosave) */
 void synth_set_tracks(synth_t *s, const uint8_t counts[SYNTH_S_TRACKS]);
-/* (1.3) the same as a pattern with its own comes in: only the voices of the tracks whose change are let go, a tail on one
- * faded out as its old track's (3 ms); synth_moved, each block: those quiet by now are their new track's */
-void synth_move_tracks(synth_t *s, const uint8_t counts[SYNTH_S_TRACKS]);
 void synth_moved(synth_t *s);
 void synth_track_note_on(synth_t *s, uint32_t track, int32_t note, uint32_t velocity);
 void synth_track_note_off(synth_t *s, uint32_t track, int32_t note);

@@ -108,7 +108,7 @@ int preset_get(const preset_bank_t *b, uint32_t engine, int drum, int id, preset
 /* (0.27) a sound's whole name (a factory one's up to 16), 0 if there is none; its kind, for the browser (a user's:
  * USER), and the kinds' names */
 const char *preset_title(const preset_bank_t *b, uint32_t engine, int drum, int id);
-uint32_t preset_category(uint32_t engine, int id, const char *name);
+uint32_t preset_category(uint32_t engine, int id);
 uint32_t preset_places(void);              /* (0.48) the places a sound can be named after (places.h), A to Z */
 const char *preset_place(uint32_t i);
 extern const char *const PRESET_CATEGORY[PRESET_CATEGORIES];

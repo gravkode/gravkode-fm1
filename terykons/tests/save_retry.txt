@@ -1,0 +1,8 @@
+# (1.6.1) the settings cannot be saved: tried again a minute later (it was at every pass of the main loop)
+wait 8000
+flash_fail 1
+tap EDIT
+turn K1 5
+wait 3000
+wait 11000
+expect store_tries <4

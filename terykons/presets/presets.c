@@ -233,11 +233,10 @@ const char *preset_title(const preset_bank_t *b, uint32_t e, int drum, int id)
 const char *const PRESET_CATEGORY[PRESET_CATEGORIES] = {"SYNTH", "BASS", "LEAD", "PAD", "PLUCK", "KEYS", "DRUM", "FX",
                                                         "USER"};
 
-uint32_t preset_category(uint32_t e, int id, const char *name)
+uint32_t preset_category(uint32_t e, int id)
 {
     if (id >= (int)PRESET_FACTORY && id < (int)PRESET_WORDS) return PRESET_CAT_USER;
     if (id >= PRESET_CLUB && e == GRAV_ENGINE_FM) return PRESET_CAT_BASS;
-    (void)name;
     /* a bass first (0.48: the table says, its name a place's now) */
     if (e < GRAV_ENGINE_ALL && id >= 0 && id < (int)PRESET_FACTORY && factory[e][id].bass)
         return PRESET_CAT_BASS;

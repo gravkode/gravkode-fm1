@@ -155,6 +155,12 @@ size_t LPCSpeechSynthWordBank::LoadNextWord(const uint8_t* data) {
       frame.energy = 0;
     } else if (energy == 0xf) {
       bitstream.Flush();
+      // A word is held at its last frame once spoken: the banks' own end in
+      // silence, Terykons' words sounded on (Terykons 1.6.1: silence added).
+      if (frame.energy && num_frames_ < kLPCSpeechSynthMaxFrames) {
+        frame.energy = 0;
+        frames_[num_frames_++] = frame;
+      }
       break;
     } else {
       frame.energy = energy_lut_[energy];
@@ -249,6 +255,11 @@ void LPCSpeechSynthController::Render(
       playback_frame_ = -1;
       last_playback_frame_ = -1;
     }
+  } else if (playback_frame_ >= kLPCSpeechSynthNumPhonemes) {
+    // From a word to the vowels while it is spoken: its frame lies past the
+    // phonemes' table (Terykons 1.6.1).
+    playback_frame_ = -1;
+    last_playback_frame_ = -1;
   }
   
   const int num_frames = bank == -1

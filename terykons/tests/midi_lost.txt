@@ -1,0 +1,84 @@
+# (1.6.1) a computer gone with a note held: the cable out, Bluetooth dropped. Its note-off never comes: the note is let
+# go, with the pedal, the bend and the pressure of its channel; another port's notes play on. A bend from a channel that is
+# no track's follows the track selected, IN CHANNELS too
+wait 600
+midi 90 40 64
+wait 100
+midi TRS 91 43 64
+wait 100
+expect vgate0 1
+usb unplug
+wait 300
+expect held_tracks 1
+midi TRS 81 43 00
+wait 60
+expect held_tracks 0
+usb plug
+wait 300
+midi B0 40 7F
+midi E0 7F 7F
+wait 30
+midi 90 40 64
+wait 60
+midi 80 40 00
+wait 60
+expect sustain 1
+expect bend 200
+expect held_tracks 1
+usb unplug
+wait 300
+expect held_tracks 0
+expect sustain 0
+expect bend 0
+usb plug
+wait 200
+# Bluetooth
+tap GLO
+wait 30
+tap GLO
+wait 30
+turn K2 1
+wait 60
+expect midi_in 1
+midi EF 7F 7F
+wait 30
+expect bend 200
+turn SELECT 1
+wait 60
+expect bend 200
+midi EF 00 40
+wait 60
+expect bend 0
+turn SELECT -1
+wait 60
+expect bend 0
+# a track's own channel: its bend stays its own, and goes with the channel turned away
+midi E0 7F 7F
+wait 60
+expect bend 200
+turn SELECT 1
+wait 60
+expect bend 0
+turn SELECT -1
+wait 60
+expect bend 200
+midi E0 00 40
+wait 60
+expect bend 0
+turn K2 -1
+wait 60
+tap GLO
+wait 30
+tap GLO
+wait 30
+turn K1 1
+wait 1300
+ble connect
+wait 60
+midi BLE 90 40 64
+wait 200
+expect held_tracks 1
+ble disconnect
+wait 300
+expect held_tracks 0
+expect vgate0 0

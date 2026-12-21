@@ -1,0 +1,28 @@
+# (1.6.1) VOICES OFF while S1's note rings, then MONO: the voice is quiet again (it stayed in its release for good, and
+# nothing was saved by itself any more)
+wait 600
+turn SELECT 3
+wait 30
+tap GLO
+wait 30
+midi 90 3C 64
+wait 200
+midi 80 3C 00
+wait 100
+turn K1 -1
+wait 200
+expect voices 0
+turn K1 1
+wait 200
+expect voices 1
+wait 12000
+expect terricons_sounding 0
+expect set_dirty 0
+expect autosaves 1
+# a note played: freed
+midi 90 3C 64
+wait 200
+midi 80 3C 00
+wait 12000
+expect terricons_sounding 0
+expect set_dirty 0

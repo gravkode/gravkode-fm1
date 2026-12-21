@@ -935,6 +935,114 @@ int main(void)
               a.track[1].length == 48 && seq_lock_get(&a, 1, 39, SEQ_LK_OSC1) == 40 && seq_locks_valid(&a),
               "48, then no more");
     }
+    {   /* (1.6.1) many locks, some banks growing before others shrink: never past the array on the way there (until
+         * 1.6.0 over the sidechain and the sequencer's own fields) */
+        static struct { seq_pattern_t p; uint8_t after[2048]; } g;
+        static seq_pattern_t a, was;
+        for (uint32_t twice = 0; twice < 2u; twice++) {
+            seq_pattern_t *const p = &g.p;
+            const uint32_t len = twice ? 32u : 64u;
+            seq_defaults(p);
+            seq_defaults(&a);
+            memset(g.after, 0xA5, sizeof g.after);
+            for (uint32_t t = 1; t < 4u; t++)
+                for (uint32_t i = 0; i < 64u; i++) {
+                    seq_lock_set(p, t, i, SEQ_LK_OSC0, 10);
+                    seq_lock_set(p, t, i, SEQ_LK_OSC1, 20);
+                }
+            for (uint32_t i = 0; i < 64u; i++) {     /* S1: all in bank 1 (doubled: past its length), then in bank 0 */
+                if (!twice || i >= 32u) {
+                    seq_lock_set(p, 0, i, SEQ_LK_RESONANCE, 30);
+                    seq_lock_set(p, 0, i, SEQ_LK_PAN, 40);
+                } else {
+                    seq_lock_set(p, 0, i, SEQ_LK_OSC0, 50);
+                    seq_lock_set(p, 0, i, SEQ_LK_OSC1, 60);
+                }
+                seq_lock_set(&a, 0, i, SEQ_LK_OSC0, 50);
+                seq_lock_set(&a, 0, i, SEQ_LK_OSC1, 60);
+            }
+            p->track[0].length = (uint8_t)len;
+            memcpy(&was, p, sizeof was);
+            CHECK(p->nlocks == SEQ_LOCKS, "full: %u", p->nlocks);
+            CHECK((twice ? seq_track_double(p, 0) : seq_track_put(p, 0, &a, 0)) == 0 && p->nlocks == SEQ_LOCKS &&
+                  seq_locks_valid(p), "%s: %u locks, in order", twice ? "doubled" : "pasted", p->nlocks);
+            uint32_t bad = 0;
+            for (uint32_t i = 0; i < 64u; i++)
+                bad += seq_lock_get(p, 0, i, SEQ_LK_OSC0) != 50 || seq_lock_get(p, 0, i, SEQ_LK_OSC1) != 60 ||
+                       seq_lock_get(p, 0, i, SEQ_LK_PAN) != -1 || seq_lock_get(p, 3, i, SEQ_LK_OSC1) != 20;
+            for (uint32_t i = 0; i < sizeof g.after; i++)
+                bad += g.after[i] != 0xA5;
+            CHECK(!bad && !memcmp(p->sc, was.sc, sizeof was.sc), "every lock, nothing past them touched (%u)", bad);
+        }
+    }
+    {   /* (1.6.1) a pattern replaced while playing: its slower tracks on the pattern's own 16ths, whenever it came */
+        static seq_t s;
+        static seq_pattern_t p;
+        seq_event_t ev[128];
+        for (uint32_t when = 2; when < 4u; when++) {
+            uint32_t t = 0, odd = 0, ons = 0;
+            int put = 0;
+            seq_init(&s);
+            seq_defaults(&p);
+            p.speed = 1u;                    /* S1 at 1/8 */
+            for (uint32_t i = 0; i < 16u; i++) {
+                p.track[0].step[i].on = 1;
+                p.track[0].step[i].n = 1;
+            }
+            s.want = SEQ_WANT_PLAY;
+            for (uint32_t k = 0; k < 400u; k++, t += 256u) {
+                if (!put && t >= 5513u * when + 500u) {
+                    seq_replace(&s, &p);
+                    put = 1;
+                }
+                const uint32_t n = seq_block(&s, 256u, ev, 128u);
+                for (uint32_t i = 0; i < n; i++)
+                    if (ev[i].type == SEQ_EV_ON && put) {
+                        ons++;
+                        odd += ((t + ev[i].at + 100u) * 2u / 11025u) & 1u;
+                    }
+            }
+            CHECK(ons > 4u && !odd, "replaced in 16th %u: %u notes, %u on an odd 16th", when, ons, odd);
+        }
+        /* back to 1/16: no phase left over (MICRO's early steps were passed by) */
+        seq_defaults(&p);
+        s.sub[0] = 1;
+        seq_replace(&s, &p);
+        CHECK(!s.sub[0], "1/16 again: phase %u", s.sub[0]);
+    }
+    {   /* (1.6.1) the arp's HOLD: turned off with a key still down, the notes let go before go; nine keys and more:
+         * the next key after they were let go starts anew */
+        static seq_t s;
+        seq_event_t ev[128];
+        seq_init(&s);
+        s.arp[0].mode = SEQ_ARP_UP;
+        s.arp[0].rate = 2;
+        s.arp[0].octaves = 1;
+        s.arp[0].gate = 50;
+        s.arp[0].hold = 1;
+        seq_block(&s, 256u, ev, 128u);
+        for (uint32_t k = 0; k < 3u; k++)
+            seq_arp_note(&s, 0, (uint8_t)(60u + k), 100);
+        seq_arp_note(&s, 0, 61, 0);
+        seq_block(&s, 256u, ev, 128u);
+        CHECK(s.arp[0].n == 3u && !s.arp[0].latched, "one let go of three: %u kept", s.arp[0].n);
+        s.arp[0].hold = 0;
+        seq_block(&s, 256u, ev, 128u);
+        CHECK(s.arp[0].n == 2u, "HOLD off: the two keys down, %u", s.arp[0].n);
+        seq_arp_note(&s, 0, 60, 0);
+        seq_arp_note(&s, 0, 62, 0);
+        seq_block(&s, 256u, ev, 128u);
+        CHECK(!s.arp[0].n, "all let go: %u held", s.arp[0].n);
+        s.arp[0].hold = 1;
+        seq_block(&s, 256u, ev, 128u);
+        for (uint32_t k = 0; k < 10u; k++)
+            seq_arp_note(&s, 0, (uint8_t)(50u + k), 100);
+        for (uint32_t k = 0; k < 10u; k++)
+            seq_arp_note(&s, 0, (uint8_t)(50u + k), 0);
+        CHECK(s.arp[0].n == SEQ_ARP_NOTES && s.arp[0].latched, "ten keys: %u kept, latched %u", s.arp[0].n, s.arp[0].latched);
+        seq_arp_note(&s, 0, 70, 100);
+        CHECK(s.arp[0].n == 1u && s.arp[0].note[0] == 70u && !s.arp[0].latched, "the next key alone: %u", s.arp[0].n);
+    }
 
     /* (1.2) MICRO and RATCHET, the second bytes of a step's COND and SLIDE: set, read, removed when there is neither,
      * refused past their ends and when the pool is full; the condition and the slide beside them each on its own; what a
