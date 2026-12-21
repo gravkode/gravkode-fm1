@@ -13,7 +13,7 @@ FM-1's own panel and screen; the settings and the pattern stay across a power cy
 
 ## Contents
 
-[Quick start](#quick-start) · [Common tasks](#common-tasks)
+[Quick start](#quick-start) · [Common tasks](#common-tasks) · [LIVE](#live)
 
 1. Install
 2. The screen
@@ -83,6 +83,27 @@ FM-1's own panel and screen; the settings and the pattern stay across a power cy
 - **Follow a MIDI clock:** GLO to its MIDI page, K3 CLOCK to IN (section 4).
 - **Play it from a computer or a phone without a cable:** GLO until BT, K1 to the right; then pick Terykons and its
   four digits (Terykons 1899, say) among the computer's or the phone's Bluetooth MIDI devices (section 10).
+
+---
+
+## LIVE
+
+![The mine cart halfway between A and B](img/screen-live.png)
+
+Press **HOME + SEL**. Hold **EDIT** and press white key **1** to capture A. Change the mix on the usual pages,
+return to LIVE and use **EDIT + 2** for B. Each capture takes the underlying controls and resets the live offsets.
+White keys **1 / 2** recall either end once both scenes exist. Only settings that differ move with the cart.
+Step locks still play. The scenes share one bank across patterns.
+
+- **K1** morphs A to B. **K2** filters the stereo master, low-pass to the left and high-pass to the right.
+  Centre is dry. **K3** raises HALL and ECHO. **K4** adds DRIVE and WARMTH at the current master BLEND.
+- **3** bypasses or resumes the macros. **EDIT + 3** resets their positions. Leaving LIVE keeps them active.
+- **4** opens or closes MAP. Select a knob with K1, one of four assignments with K2, the target with K3 and
+  depth from −100 to +100 with K4. Zero disables the assignment. K1 assignments add to the scene morph.
+- **9–16** mute tracks. **EDIT + 5–8** store four mute groups. **5–8** recall them independently of bypass.
+
+Stop and SAVE to keep scenes, mappings and groups. On boot LIVE starts bypassed. Keep a settings backup from
+1.0 before upgrading if you plan to go back.
 
 ---
 

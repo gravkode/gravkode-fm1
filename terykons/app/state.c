@@ -23,6 +23,17 @@ static const uint8_t FX_DEFAULT[FX_N] = {0, 40, 55, 70, 60, 0, 7, 35};   /* (bot
 #define FX_LAYOUT 1u                         /* fx_layout: the knobs as 0.32 has them */
 #define FX_OLD_REVERB 7u                     /* (Beads' REVERB, as saved before: HALL's AMOUNT now) */
 
+/* The first 1600 bytes stay identical to the 1.0 settings layout. */
+enum { PF_VOL, PF_SEND=8, PF_PAN=16, PF_TONE=24, PF_DECAY=32, PF_DRIVE=40,
+       PF_CUT=48, PF_RES=52, PF_HALL=56, PF_TIME, PF_ECHO, PF_FB, PF_MASTER,
+       PF_WARM, PF_BLEND, PF_DJ, PERF_N };
+typedef struct { uint8_t dest; int8_t depth; } perf_route_t;
+typedef struct {
+    uint8_t scene[2][PF_DJ];
+    uint8_t saved, groups, mute[4];
+    perf_route_t route[4][4];
+} perf_bank_t;
+
 #define SET_MAGIC 0x47525639u
 /* GLO's METRONOME: clicks while recording live; OFF; COUNT: and a bar's count-in when recording starts from a stop */
 enum { METRO_REC, METRO_OFF, METRO_COUNT };
@@ -126,6 +137,7 @@ typedef struct {
     uint8_t chain_n;
     uint8_t chain_at[16];
     uint8_t chain_reserved[3];
+    perf_bank_t performance;
 } settings_t;
 #define SET_SIZE_012 20                  /* the record as 0.12 saved it: up to sky (a byte reserved then) */
 #define SET_SIZE_013 32                  /* as 0.13..0.15 saved it: up to fx_reserved[] (one sound) */
@@ -147,7 +159,7 @@ typedef struct {
 #define MIX_FLT_OFF 50u                  /* the mixer's FILTER at its centre: off */
 #define MIX_RES_DEFAULT 30u
 #define MIX_FLT_REST 300u                /* ms: FILTER turned on to OFF rests there while turned on (a centre detent) */
-_Static_assert(sizeof(settings_t) == 1600 && SET_SIZE_076 == __builtin_offsetof(settings_t, chain_n) &&
+_Static_assert(__builtin_offsetof(settings_t, performance) == 1600 && SET_SIZE_076 == __builtin_offsetof(settings_t, chain_n) &&
                SET_SIZE_070 == __builtin_offsetof(settings_t, trk_chr) &&
                SET_SIZE_061 == __builtin_offsetof(settings_t, trk_vel) &&
                SET_SIZE_043 == __builtin_offsetof(settings_t, show) &&
@@ -285,8 +297,10 @@ enum {
     PAGE_CHARACTER,                      /* (0.71) a synth track's sound after FLT MOD: DRIVE, TYPE, DRIFT */
     PAGE_SUB,                            /* (0.71) and its sub-oscillator's LEVEL, WAVE, OCTAVE */
     PAGE_UNISON,                         /* (0.72) and its UNISON, DETUNE, SPREAD (before OUTPUT) */
+    PAGE_LIVE, PAGE_MAP,
     PAGE_N
 };
+#define IS_PERF(p) ((p) == PAGE_LIVE || (p) == PAGE_MAP)
 #define IS_FX_PAGE(p) (((p) >= PAGE_FX_HALL && (p) <= PAGE_FX_ECHO) || (p) == PAGE_MASTER)
 #define IS_ARP_PAGE(p) ((p) == PAGE_ARP || (p) == PAGE_ARP_2)
 #define IS_ENV_PAGE(p) ((p) == PAGE_ENV || (p) == PAGE_ENV_2)
@@ -307,7 +321,7 @@ static const char *const PAGE_NAME[PAGE_N] = {"OSC", "MOD", "ENV", "GLO", "HALL"
                                               "HOME", "SHAPE", "DETAIL", "OUTPUT", "SCREEN", "MIXER", "ARP",
                                               "ARP 2", "TEMPO", "MIDI", "USB", "PAN", "FILTER",
                                               "FLT MOD", "FILTER", "DEMOS", "ENV 2", "CLICK", "BT", "MASTER",
-                                              "SIDECHAIN", "SC TIME", "CHARACTER", "SUB", "UNISON"};
+                                              "SIDECHAIN", "SC TIME", "CHARACTER", "SUB", "UNISON", "LIVE", "MAP"};
 static const char *page_name(uint32_t page);
 static uint32_t engine_shown(void);          /* (sound.c) */
 static const char *drum_k3(uint32_t engine)   /* (0.61) a drum's CLICK page's K3, its third OSC byte: a snare's BODY,

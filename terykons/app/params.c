@@ -285,6 +285,7 @@ static const uint8_t TABS_GLO[] = {PAGE_GLO, PAGE_MIDI, PAGE_USB,
 static const uint8_t TABS_FX[] = {PAGE_FX_HALL, PAGE_FX_TAPE, PAGE_FX_ECHO, PAGE_MASTER};
 static const uint8_t TABS_ARP[] = {PAGE_ARP, PAGE_ARP_2};
 static const uint8_t TABS_SEL[] = {PAGE_MIXER, PAGE_PAN, PAGE_MIX_FLT, PAGE_SC, PAGE_SC_TIME};
+static const uint8_t TABS_PERF[] = {PAGE_LIVE, PAGE_MAP};
 static const uint8_t TABS_HOME[] = {PAGE_HOME, PAGE_TEMPO};
 static const uint8_t TABS_MOD[] = {PAGE_MOD};
 static const uint8_t TABS_ENV[] = {PAGE_ENV, PAGE_ENV_2};
@@ -294,6 +295,7 @@ static const uint8_t *tab_list(uint32_t page, uint32_t *n)   /* 0: EDIT's (sound
 #define TABS(a) (*n = sizeof a / sizeof a[0], a)
     for (uint32_t i = 0; i < sizeof TABS_GLO; i++)
         if (TABS_GLO[i] == page) return TABS(TABS_GLO);
+    if (IS_PERF(page)) return TABS(TABS_PERF);
     if (IS_FX_PAGE(page)) return TABS(TABS_FX);
     if (IS_ARP_PAGE(page)) return TABS(TABS_ARP);
     if (IS_MIXER_PAGE(page)) return TABS(TABS_SEL);

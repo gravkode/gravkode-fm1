@@ -29,10 +29,10 @@ ram_layout = "packed"          # (0.46) the RAM code, .data/.bss and the pool on
 companion = true               # (0.46) the patterns, sounds and settings as files (files.c; the site's companion/)
 stack_check = true             # (0.63) the stacks' static worst checked against their sizes (base/tools/stack_depth.py)
 ir_pass = "tools/ir_same.py"   # (0.67) inline local Plaits RAM helpers: the check needs the optimised IR
-# (0.63) the main loop's stack: 6,340 B at its static worst (a page written to the flash), 24,320 B by default.
+# (0.63) the main loop's stack: 6,648 B at its static worst (a page written to the flash), 24,320 B by default.
 # The rest is the SRAM's now. The interrupts' (6,216 B of 7,936, the radio's among them) and the second core's stay
 # as they were
-main_stack = 8192
+main_stack = 8448
 
 o2 = [
     "dsp/grav_engine.c",

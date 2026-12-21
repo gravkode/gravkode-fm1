@@ -306,6 +306,10 @@ static void encoder_turn(uint32_t k, int32_t e)
         ui.turn_pending = 1;
     }
     ui.redraw = 1;
+    if (IS_PERF(active_page) && k >= EN_K1 && k <= EN_K4 && !ui.home_down && !ui.preset_down) {
+        perf_turn(index, e);
+        return;
+    }
     uint32_t page, slot;
     knob_address(index, &page, &slot);
     const int param = knob || k == EN_K4;

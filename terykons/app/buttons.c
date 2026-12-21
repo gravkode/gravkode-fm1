@@ -93,6 +93,15 @@ static void octave_press(int32_t e)
  * and the knobs) */
 static void button_press(uint32_t k)
 {
+    if ((ui.home_down && k == B_SEL) || (ui.sel_down && k == B_HOME)) {
+        ui.home_used = 1;
+        ui.sel_down = ui.home_shown = 0;
+        ui.patterns_until = ui.tracks_until = ui.splash_until = 0;
+        pb_close();
+        active_page = IS_PERF(active_page) ? PAGE_HOME : PAGE_LIVE;
+        page_said();
+        return;
+    }
     if (ui.home_down && (k == B_OCTDN || k == B_OCTUP || k == B_REC || k == B_SEQ || k == B_EDIT)) {   /* HOME held:
                                                                          * the pattern's COPY, PASTE, CLEAR (no page
                                                                          * change after); 0.49: PASTE and CLEAR asked

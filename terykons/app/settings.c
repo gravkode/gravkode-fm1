@@ -60,6 +60,7 @@ static void midi_defaults(settings_t *s)    /* as before: S1..S4 on 1..4, D1..D4
 
 static void settings_defaults(void)
 {
+    perf_defaults(&set.performance);
     set.magic = SET_MAGIC;
     midi_defaults(&set);
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {   /* the mixer: every track through the effect at its full
@@ -163,12 +164,13 @@ static int set_size_known(int n)
     return n == SET_SIZE_012 || n == SET_SIZE_013 || n == SET_SIZE_016 || n == SET_SIZE_017 || n == SET_SIZE_018 ||
            n == SET_SIZE_021 || n == SET_SIZE_025 || n == SET_SIZE_026 || n == SET_SIZE_036 ||
            n == SET_SIZE_037 || n == SET_SIZE_042 || n == SET_SIZE_043 || n == SET_SIZE_051 || n == SET_SIZE_061 ||
-           n == SET_SIZE_070 || n == SET_SIZE_076 || n == (int)sizeof(settings_t);
+           n == SET_SIZE_070 || n == SET_SIZE_076 || n == 1600 || n == (int)sizeof(settings_t);
 }
 
 /* a record an older version saved (loaded: its size): what it lacks at its defaults */
 static void settings_upgrade(settings_t *s, int loaded)
 {
+    if (loaded <= 1600) perf_defaults(&s->performance);
     if (loaded <= SET_SIZE_043) s->show_reserved[1] = 0;
     {                                        /* (0.77) the chain: none before, none if not sound */
         int ok = loaded > SET_SIZE_076 && s->chain_n >= 2u && s->chain_n <= CHAIN_MAX;
@@ -279,6 +281,7 @@ static int percent_ok(const uint8_t *v, uint32_t n)   /* every one 0..100 */
 /* every value of a record (brought up to date) in its range: else none of it is taken */
 static int settings_valid(const settings_t *s, int loaded)
 {
+    if (!perf_valid(&s->performance)) return 0;
     uint32_t voices = 0;
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {
         const uint32_t engine = t < SYNTH_S_TRACKS ? s->trk_engine[t] : s->drum_engine[t - SYNTH_S_TRACKS];
@@ -339,6 +342,8 @@ static int settings_load(int *loaded)
 
 void app_init(void)
 {
+    memset(&perf, 0, sizeof perf);
+    perf.knob[1] = 50;
     synth_init(&synth);
     synth_event_queue_init(&synth_queue);
     grav_engine_init(&grav_engine);
@@ -437,7 +442,7 @@ void app_init(void)
         chain.turns = seq.turns;
     }
     set_stored_sum = set_sum_of(&set);
-    set_stored_any = loaded == (int)sizeof set;   /* (an older record, or none: SAVE writes this one) */
+    set_stored_any = loaded == 1600 || loaded == (int)sizeof set;   /* (an older record, or none: SAVE writes this one) */
     preset_store_init(&user_presets);
     {   /* 0.21 bank remains intact; interrupted imports resume at the next boot, before audio starts. */
         uint8_t legacy[1296] __attribute__((aligned(4)));

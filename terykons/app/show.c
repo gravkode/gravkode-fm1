@@ -221,7 +221,7 @@ static int show_due(uint32_t now)
     return set.show != SHOW_OFF && set.show < SHOW_N && seq.playing && !ui.logo &&
            (int32_t)(now - ui.idle_at) >= (int32_t)SHOW_MS[set.show] &&
            !ui.step_mode && !ui.rec && !list_open() && !ui.splash_until && ui.step_held < 0 && !ui.btn &&
-           active_page != PAGE_DEBUG;
+           active_page != PAGE_DEBUG && !IS_PERF(active_page);
 }
 
 #ifdef PLAT_HOST

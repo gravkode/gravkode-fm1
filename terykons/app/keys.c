@@ -27,7 +27,7 @@ static void track_clear(void)
 
 static uint32_t page_button(uint32_t page)   /* the button that opens a page */
 {
-    return page == PAGE_HOME || page == PAGE_TEMPO ? B_HOME : IS_SOUND_PAGE(page) ? B_EDIT : page == PAGE_MOD ? B_LFO :
+    return IS_PERF(page) || page == PAGE_HOME || page == PAGE_TEMPO ? B_HOME : IS_SOUND_PAGE(page) ? B_EDIT : page == PAGE_MOD ? B_LFO :
            IS_ENV_PAGE(page) ? B_ENV :
            page == PAGE_GLO || page == PAGE_MIDI || page == PAGE_USB || page == PAGE_SCREEN || page == PAGE_DEMOS ||
            page == PAGE_DEBUG || page == PAGE_BLE ? B_GLO :
@@ -243,12 +243,22 @@ static void lights(uint32_t btn, uint32_t keys)
     } else if (seq.playing && now - ui.beat_at < (ui.beat_bar ? 120u : 60u))
         lit |= LED_PLAY_GREEN;               /* PLAY green on each beat, longer on the bar's first */
     key_lights_t k = {keys, 0, 0};
-    if (ui.preset_down || ui.home_down || ui.step_mode || IS_MIXER_PAGE(active_page)) {
+    if (ui.preset_down || ui.home_down || ui.step_mode || IS_MIXER_PAGE(active_page) || IS_PERF(active_page)) {
         k.lit = k.mid = 0;
         if (ui.preset_down)
             slot_lights(&k);
         else if (ui.home_down)
             pattern_lights(&k, now);
+        else if (IS_PERF(active_page)) {
+            for (unsigned i = 0; i < 16; ++i) {
+                uint32_t bit = 1u << WHITE_KEYS[i];
+                int on = i < 2 ? set.performance.saved & (1u << i) : i == 2 ? perf.on :
+                    i == 3 ? active_page == PAGE_MAP : i < 8 ? set.performance.groups & (1u << (i-4)) :
+                    !(seq.mute & (1u << (i-8)));
+                if (on || (keys & bit)) k.lit |= bit;
+                else k.dim |= bit;
+            }
+        }
         else if (IS_MIXER_PAGE(active_page))   /* (0.53: in step mode too) */
             mixer_lights(&k, now);
         else if (active_page == PAGE_HOME)
@@ -417,6 +427,9 @@ static void key_down(uint32_t k)
         length_set((int32_t)s + 1);
         int_text((int32_t)s + 1, t);
         app_say("LENGTH", t);
+    } else if (IS_PERF(active_page) && w >= 0) {
+        ui.key_mix |= bit;
+        perf_key((unsigned)w);
     } else if (ui.edit_down && w >= 0) {     /* EDIT held, a white key: that step's locks cleared */
         ui.key_lock |= bit;
         ui.edit_used = 1;

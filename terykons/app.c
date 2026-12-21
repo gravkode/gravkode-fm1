@@ -22,6 +22,7 @@
 #include "app/voices.c"
 static void track_unlock(uint32_t t);
 #include "app/midi.c"
+#include "app/performance.c"
 #include "app/render.c"
 #include "app/demos.c"
 #include "app/settings.c"
@@ -39,6 +40,7 @@ static void track_unlock(uint32_t t);
 #include "app/record.c"
 #include "app/cc.c"                      /* (0.76) MIDI in's control changes */
 #include "app/mixer.c"
+#include "app/live_controls.c"
 #include "app/keys.c"
 #include "app/buttons.c"
 #include "app/knobs.c"

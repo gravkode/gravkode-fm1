@@ -412,6 +412,7 @@ static void draw_header(void)
     t[1] = (char)('0' + (seq.pattern + 1u) / 10u);
     t[2] = (char)('0' + (seq.pattern + 1u) % 10u);
     t[3] = 0;
+    if (perf.on && !IS_PERF(active_page)) cv_text(6, 21, &FONT_T, "LIVE", C_HI);
     cv_text(150, 8, &FONT_XS, t, C_WHITE);
     if (seq.next != SEQ_NO_PATTERN) {
         t[0] = '>';
@@ -439,13 +440,17 @@ static void draw_header(void)
 
 /* the page: the track and its engine above it (HOME's terricons name it in the bottom band), FREEZE and MUTE or SOLO on
  * every page; then the page's own, and a splash or a list over it */
+#include "live_view.c"
+
 static void draw_page(void)
 {
     cv_begin(240, 144, C_BLACK);
     ui.live_w = 0;                           /* (none, unless a page draws one) */
     if (active_page != PAGE_HOME)             /* (HOME's terricons: named in the bottom band; step mode too, 0.28) */
         draw_tabs(2);                        /* (0.50; the track's line until 0.49: under them now, on the knobs' pages) */
-    if (active_page == PAGE_GLO)
+    if (IS_PERF(active_page))
+        perf_draw();
+    else if (active_page == PAGE_GLO)
         draw_glo();
     else if (active_page == PAGE_MIDI)
         draw_midi_page();
@@ -526,7 +531,9 @@ static void draw_bottom(void)
     }
     cv_begin(240, 60, C_BLACK);
     cv_rect(8, 0, 224, 1, C_LINE);
-    if (active_page == PAGE_HOME && !ui.step_mode)
+    if (IS_PERF(active_page))
+        perf_footer();
+    else if (active_page == PAGE_HOME && !ui.step_mode)
         draw_home_band();
     else if (active_page == PAGE_HOME)
         draw_seq_band();

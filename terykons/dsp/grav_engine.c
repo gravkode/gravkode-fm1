@@ -125,6 +125,7 @@ static inline __attribute__((always_inline)) void voice_tone(uint32_t v, float *
 }
 
 static svf_t flt_state[SYNTH_VOICES_MAX];
+static svf_t dj_state[2];
 static svf_t mix_state[SYNTH_VOICES_MAX];   /* (the mixer's filter's, each voice's: its track's bus) */
 /* (0.72) a synth voice's LADDER or ACID: its four stages, the coefficients it reached (g as svf_t's, k its
  * feedback) and the model it ran last (0: none: from rest; DIRTY's is flt_state's) */
@@ -1139,6 +1140,21 @@ static void effect_chunk(uint32_t c)
         }
 usb:
     PLAT_FAR(color_mix)(base, count);
+    /* Post-FX stereo DJ sweep. Crossfade through dry around the centre.
+     * The individual USB stems remain available before the master. */
+    const float dj = work.fx ? work.fx->dj : 0.0f;
+    if (dj != 0.0f) {
+        const float g = svf_g(dj < 0 ? 135.0f + dj * 1.05f : 15.0f + dj * 1.05f);
+        const float wet = fm_minf(fm_fabsf(dj) * 0.1f, 1.0f);
+        for (unsigned ch = 0; ch < 2; ++ch) {
+            float *x = (ch ? work.fx_r : work.fx_l) + base;
+            float dry[GRAV_PLAITS_BLOCK];
+            if (wet < 1.0f) memcpy(dry, x, count * sizeof(float));
+            PLAT_FAR(svf_run)(&dj_state[ch], dj < 0 ? GRAV_FLT_LP : GRAV_FLT_HP, g, 1.4142f, x, count);
+            if (wet < 1.0f)
+                for (unsigned j = 0; j < count; ++j) x[j] = dry[j] + wet * (x[j] - dry[j]);
+        }
+    } else if (dj_state[0].on) memset(dj_state, 0, sizeof dj_state);
     if (grav_usb_out) {                  /* (0.42) USB audio MULTI: the mix as it is here (MASTER aside) and each
                                           * track's voices alone, 16-bit, at GRAV_USB_GAIN, the master's limiter on
                                           * each (here, on the core the effect has: the first core's render is not
@@ -1201,6 +1217,7 @@ void grav_engine_init(grav_engine_t *e)
     memset(tone, 0, sizeof tone);
     memset(flt_state, 0, sizeof flt_state);
     memset(ladder_state, 0, sizeof ladder_state);
+    memset(dj_state, 0, sizeof dj_state);
     memset(mix_state, 0, sizeof mix_state);
     memset(width_buf, 0, sizeof width_buf);  /* (0.62) WIDTH's lines, from the start */
     memset(width_ph, 0, sizeof width_ph);

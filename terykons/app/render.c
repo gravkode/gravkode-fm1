@@ -170,12 +170,13 @@ static void pattern_fx_in(void);
 static grav_fx_params_t current_fx(void)
 {
     const grav_fx_params_t fx = {
-        .hall = (float)fx_params[FX_HALL] * 0.01f, .time = (float)fx_params[FX_HALL_TIME] * 0.01f,
+        .hall = perf_value(PF_HALL, fx_params[FX_HALL]) * 0.01f, .time = perf_value(PF_TIME, fx_params[FX_HALL_TIME]) * 0.01f,
         .tone = (float)fx_params[FX_TONE] * 0.01f, .diffuse = (float)fx_params[FX_DIFFUSE] * 0.01f,
-        .mod = (float)fx_params[FX_MOD] * 0.01f, .echo = (float)fx_params[FX_ECHO] * 0.01f,
-        .feedback = (float)fx_params[FX_FEEDBACK] * 0.01f, .echo_time = (uint8_t)fx_params[FX_ECHO_TIME],
-        .drive = (float)master_color[0] * 0.01f, .warmth = (float)master_color[1] * 0.01f,
-        .blend = (float)master_color[2] * 0.01f,
+        .mod = (float)fx_params[FX_MOD] * 0.01f, .echo = perf_value(PF_ECHO, fx_params[FX_ECHO]) * 0.01f,
+        .feedback = perf_value(PF_FB, fx_params[FX_FEEDBACK]) * 0.01f, .echo_time = (uint8_t)fx_params[FX_ECHO_TIME],
+        .drive = perf_value(PF_MASTER, master_color[0]) * 0.01f, .warmth = perf_value(PF_WARM, master_color[1]) * 0.01f,
+        .blend = perf_value(PF_BLEND, master_color[2]) * 0.01f,
+        .dj = fm_clampf(perf.delta[PF_DJ], -100.0f, 100.0f),
         .quality = (uint8_t)fx_quality, .bpm = (float)seq_bpm(&seq)
     };
 
@@ -248,6 +249,7 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
 
     midi_in();
 
+    perf_ramp(n);
     grav_fx_params_t fx = current_fx();
 
     /* the sequencer's events in this block: the sound rendered in spans between them, each applied where it falls
@@ -390,8 +392,8 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
         } else                               /* (a drum's voice: its outer envelope as one came before) */
             synth_track_envelopes(&synth, t, (float)ENV_DEFAULT[0] * 0.02f, (float)ENV_DEFAULT[1] * 0.02f, 0.7f,
                                   (float)ENV_DEFAULT[2] * 0.04f, 0, 44100.0f);
-        float timbre = lockedf(t, SEQ_LK_OSC0, osc0) * 0.01f;   /* (0.62: as it glides) */
-        float morph = lockedf(t, SEQ_LK_OSC1, osc1) * 0.01f;
+        float timbre = perf_value(PF_TONE + t, lockedf(t, SEQ_LK_OSC0, osc0)) * 0.01f;   /* (0.62: as it glides) */
+        float morph = perf_value(PF_DECAY + t, lockedf(t, SEQ_LK_OSC1, osc1)) * 0.01f;
         if (lfo_dest == 0 && !drum)
             timbre += lfo_value * 0.5f;
         else if (lfo_dest == 1 && !drum)
@@ -408,8 +410,8 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
         sound[t].timbre = timbre;            /* (a drum: TONE) */
         sound[t].morph = morph;              /* (a drum: DECAY) */
         sound[t].harmonics = lockedf(t, SEQ_LK_OSC2, osc2) / 100.0f;
-        sound[t].send = lockedf(t, SEQ_LK_SEND, set.send[t]) * 0.01f;   /* the mixer's SEND */
-        sound[t].pan = (lockedf(t, SEQ_LK_PAN, set.pan[t]) - 50.0f) * 0.02f;   /* its PAN, -1 .. 1 */
+        sound[t].send = perf_value(PF_SEND + t, lockedf(t, SEQ_LK_SEND, set.send[t])) * 0.01f;   /* the mixer's SEND */
+        sound[t].pan = (perf_value(PF_PAN + t, lockedf(t, SEQ_LK_PAN, set.pan[t])) - 50.0f) * 0.02f;   /* its PAN, -1 .. 1 */
         sound[t].width = t < SYNTH_S_TRACKS ? (float)set.width[t] * 0.01f : 0.0f;   /* (0.62) its WIDTH */
         {
             const uint32_t f = (uint32_t)locked(t, SEQ_LK_MIX_FLT, set.mix_flt[t]);   /* the mixer's FILTER
@@ -420,7 +422,7 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
                                                                                        * 0.5 .. 8) */
         }
         {
-            const float vol = lockedf(t, SEQ_LK_VOL, set.vol[t]);
+            const float vol = perf_value(PF_VOL + t, lockedf(t, SEQ_LK_VOL, set.vol[t]));
             sound[t].manual_gain = !((lock_heard[t].mask | lock_seq[t].mask | lock_pat[t].mask) &
                                      (1u << SEQ_LK_VOL));
             sound[t].gain = vol * vol * 0.0001f;   /* its fader, squared (100: 1, exactly) */
@@ -431,6 +433,10 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
         sound[t].click[0] = drum ? lockedf(t, SEQ_LK_CLICK, sound[t].controls->aux) * 0.01f : 0.0f;   /* (0.60:
                                        * a drum's CLICK and COLOR, kept in its controls' AUX and TUNE: unused before) */
         sound[t].click[1] = drum ? lockedf(t, SEQ_LK_COLOR, sound[t].controls->tune) * 0.01f : 0.0f;
+        if (drum && perf.delta[PF_DRIVE + t] != 0.0f) {
+            const unsigned i = grav_drum_kind(sound[t].engine) == 0 ? 2 : 1;
+            sound[t].shape[i] = perf_value(PF_DRIVE+t, sound[t].shape[i]*100.0f)*0.01f;
+        }
         sound[t].flt_vel = 0.0f;
         sound[t].flt = GRAV_FLT_OFF;         /* a synth track's filter (a step's sound's its own), CUTOFF as its
                                               * steps lock it, the LFO on it; open (LP at the top, no envelope, no
@@ -448,16 +454,16 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
                 }
                 glide |= synth.voice[i].env.stage != ENV_IDLE;
             }
-            const float cutf = manual_filter(&cutoff[t], lockedf(t, SEQ_LK_CUTOFF, o ? o->flt[PRESET_FLT_CUTOFF] : tf[PRESET_FLT_CUTOFF]),
-                                             n, glide && !(locks & (1u << SEQ_LK_CUTOFF)));
+            const float cutf = perf_value(PF_CUT+t, manual_filter(&cutoff[t], lockedf(t, SEQ_LK_CUTOFF, o ? o->flt[PRESET_FLT_CUTOFF] : tf[PRESET_FLT_CUTOFF]),
+                                             n, glide && !(locks & (1u << SEQ_LK_CUTOFF))));
             const int32_t type = locked(t, SEQ_LK_FLT_TYPE, o ? flt_knob(o->flt[PRESET_FLT_TYPE], o->chr[PRESET_CHR_MODEL]) :
                                         flt_knob(tf[PRESET_FLT_TYPE], trk_chr[t][PRESET_CHR_MODEL]));   /* (0.53: all
                                               * of it locked too; 0.72 with the models: TYPE as its knob has it) */
             const int32_t env = locked(t, SEQ_LK_ENV_AMT, o ? o->flt[PRESET_FLT_ENV] : tf[PRESET_FLT_ENV]) - 50;
             const int32_t key = locked(t, SEQ_LK_KEY_TRACK, o ? o->flt[PRESET_FLT_KEY] : tf[PRESET_FLT_KEY]);
-            const float res = manual_filter(&resonance[t], lockedf(t, SEQ_LK_RESONANCE,
+            const float res = perf_value(PF_RES+t, manual_filter(&resonance[t], lockedf(t, SEQ_LK_RESONANCE,
                                             o ? o->flt[PRESET_FLT_RES] : tf[PRESET_FLT_RES]),
-                                            n, glide && !(locks & (1u << SEQ_LK_RESONANCE)));
+                                            n, glide && !(locks & (1u << SEQ_LK_RESONANCE))));
             const float vel = lockedf(t, SEQ_LK_VEL, o ? o->vel : trk_vel[t]);   /* (0.62) VEL */
             const int lfo_on = lfo_dest == LFO_DEST_CUTOFF && lfo_depth > 0;
             if (type != 0 || cutf < 100.0f || env || key || lfo_on || vel > 0.0f) {
@@ -485,7 +491,7 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
             uint8_t c[PRESET_CHR_USED];
             for (uint32_t i = 0; i < PRESET_CHR_USED; i++)
                 c[i] = o ? o->chr[i] : (uint8_t)trk_chr[t][i];
-            sound[t].drive = (float)c[PRESET_CHR_DRIVE] * 0.01f;
+            sound[t].drive = perf_value(PF_DRIVE + t, (float)c[PRESET_CHR_DRIVE]) * 0.01f;
             sound[t].drive_type = c[PRESET_CHR_TYPE];
             sound[t].drift = (float)c[PRESET_CHR_DRIFT] * 0.01f;
             sound[t].sub = (float)c[PRESET_CHR_SUB] * 0.01f;

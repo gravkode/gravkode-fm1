@@ -105,6 +105,11 @@ void app_frame(void)
         ui.redraw_band = 0;
         ui.band_frames++;
         draw_bottom();
+    } else if (active_page == PAGE_LIVE && !list_open() && !ui.splash_until &&
+               (int32_t)(now - perf.at) >= (int32_t)frame_ms() && (seq.playing || perf.cart != perf.knob[0] * 2 || now - ui.idle_at < 550u)) {
+        cv_begin(240, 76, C_BLACK);
+        perf_landscape(0);
+        cv_blit(0, 56);
     } else if (ui.dial_dirty && now - ui.grid_at < 80u && animate_dials(now)) {
         /* Give a moving knob a turn before the next decorative frame. */
     } else if (ui.redraw_grid) {
