@@ -1,0 +1,18 @@
+{
+ "tip": {"en": "Tip", "uk": "Порада", "ru": "Совет", "es": "Consejo"},
+ "note": {"en": "Note", "uk": "Зверни увагу", "ru": "Обрати внимание", "es": "Nota"},
+ "warning": {"en": "Careful", "uk": "Обережно", "ru": "Осторожно", "es": "Cuidado"},
+ "example": {"en": "Try it", "uk": "Спробуй", "ru": "Попробуй", "es": "Pruébalo"},
+ "steps": {"en": "Step by step", "uk": "Крок за кроком", "ru": "Шаг за шагом", "es": "Paso a paso"},
+ "limits": {"en": "Limits", "uk": "Обмеження", "ru": "Ограничения", "es": "Límites"},
+ "contents": {"en": "Contents", "uk": "Зміст", "ru": "Содержание", "es": "Índice"},
+ "part": {"en": "Part", "uk": "Частина", "ru": "Часть", "es": "Parte"},
+ "firmware": {"en": "Firmware", "uk": "Прошивка", "ru": "Прошивка", "es": "Firmware"},
+ "manual": {"en": "User manual", "uk": "Посібник користувача", "ru": "Руководство пользователя", "es": "Manual de usuario"},
+ "quick": {"en": "Quick start", "uk": "Швидкий старт", "ru": "Быстрый старт", "es": "Inicio rápido"},
+ "cheat": {"en": "Cheat sheet", "uk": "Шпаргалка", "ru": "Шпаргалка", "es": "Chuleta"},
+ "parameter": {"en": "Parameter", "uk": "Параметр", "ru": "Параметр", "es": "Parámetro"},
+ "range": {"en": "Range", "uk": "Діапазон", "ru": "Диапазон", "es": "Rango"},
+ "default": {"en": "Default", "uk": "Типово", "ru": "По умолчанию", "es": "Inicial"},
+ "for": {"en": "Open firmware for the M-VAVE FM-1", "uk": "Відкрита прошивка для M-VAVE FM-1", "ru": "Открытая прошивка для M-VAVE FM-1", "es": "Firmware abierto para el M-VAVE FM-1"}
+}

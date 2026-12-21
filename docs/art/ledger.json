@@ -1,0 +1,38 @@
+[
+ {
+  "set": "concept",
+  "name": "a-nightshift",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "concept-a-nightshift-nano-banana-pro-1797896998.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "A cinematic painted nocturne of an industrial mining landscape in eastern Ukraine: a row of huge steep spoil heaps (terricons), broad dark cones with narrow rounded tops and fine erosion gullies, their left flanks rimmed with cool moonlight. In front of them a steel lattice mine headframe with two spoked sheave wheels, a brick winding house with warm lit windows and a tall brick chimney. A low moon, many small stars, a thin veil of amber steam near the ground. At the very bottom a narrow gauge track with one small mine cart full of glowing ember-orange coal. Rich brushwork, matte gouache and oil texture, great depth, quiet and monumental. Palette strictly: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. Premium printed cover of a high-end electronic music instrument's manual. The upper third is calm and dark enough for a title to be set over it later. No text, no letters, no numbers, no logos, no watermark, no brand names, no realistic faces."
+ },
+ {
+  "set": "concept",
+  "name": "b-blueprint",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "concept-b-blueprint-nano-banana-pro-1797897027.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "A masterful engineering plate, half technical drawing, half engraving, on deep navy paper with fine cream-white ink lines and sparse amber and orange fills: the front elevation and cut-away of a mine headframe with its two sheave wheels, a terricon spoil heap drawn as contour lines like a waveform mountain, a row of eight steel pistons, a mine cart on a rail, a coil and capacitors, copper traces of a circuit board flowing out of the rails. Precise hairlines, construction circles, hatching, faint grid, subtle paper fibre and folds. Balanced asymmetrical composition with generous empty space, like a museum-quality patent drawing. Palette strictly: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. Premium printed cover of a high-end electronic music instrument's manual. The upper third is calm and dark enough for a title to be set over it later. No text, no letters, no numbers, no logos, no watermark, no brand names, no realistic faces."
+ },
+ {
+  "set": "concept",
+  "name": "c-section",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "concept-c-section-nano-banana-pro-1797897053.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "A tall vertical cross-section of a mine under a night sky, seen as one continuous machine for sound, highly detailed graphic illustration with crisp shapes and thin light outlines: at the top a small headframe and eight terricon spoil heaps under stars and a moon; below ground, stacked chambers joined by shafts, ladders, rails and glowing cables: a chamber with a red-hot furnace, a gallery with a row of heavy steel pistons, a tunnel with a small mine cart rolling on rails, a vast cavern with a still dark underground lake reflecting light, a room of big gears and vacuum tubes. Warm amber light inside the chambers, coal-black rock with layered strata between them. Flat but richly textured, screen-print feeling, isometric hints, no people except one tiny miner silhouette with a head lamp. Palette strictly: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. Premium printed cover of a high-end electronic music instrument's manual. The upper third is calm and dark enough for a title to be set over it later. No text, no letters, no numbers, no logos, no watermark, no brand names, no realistic faces."
+ },
+ {
+  "set": "concept",
+  "name": "d-pixel",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "concept-d-pixel-nano-banana-pro-1797897078.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "Exquisite modern pixel art, large visible square pixels on a strict grid, limited palette, the look of a tiny 240 pixel synthesizer screen grown into a poster: night, a steel lattice mine headframe with spoked wheels, a brick building with lit amber windows, a tall chimney with a wisp of smoke, and eight terricon spoil heaps in a row whose edges glow in different colours like the tracks of a groovebox; in the foreground rails with a mine cart carrying glowing coal and a small pixel miner silhouette with a head lamp whose beam draws a sound wave. Dithering in the sky, a shimmering moon, sparks. Atmospheric, elegant, not cute, not cartoonish. Palette strictly: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. Premium printed cover of a high-end electronic music instrument's manual. The upper third is calm and dark enough for a title to be set over it later. No text, no letters, no numbers, no logos, no watermark, no brand names, no realistic faces."
+ }
+]

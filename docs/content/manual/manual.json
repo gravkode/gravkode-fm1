@@ -1,0 +1,166 @@
+{
+ "parts": [
+  {
+   "title": {
+    "en": "Getting to know it",
+    "uk": "Знайомство з інструментом",
+    "ru": "Знакомство с инструментом"
+   },
+   "chapters": [
+    "01-welcome",
+    "02-the-instrument",
+    "03-install",
+    "04-first-steps",
+    "05-controls",
+    "06-data"
+   ]
+  },
+  {
+   "title": {
+    "en": "The sound engine",
+    "uk": "Звуковий рушій",
+    "ru": "Звуковой движок"
+   },
+   "chapters": [
+    "07-sound-path",
+    "08-voices",
+    "09-engines",
+    "10-synthesis-basics",
+    "11-six-op-fm",
+    "12-drums",
+    "13-envelopes-lfo",
+    "14-filter",
+    "15-character"
+   ]
+  },
+  {
+   "title": {
+    "en": "Presets",
+    "uk": "Пресети",
+    "ru": "Пресеты"
+   },
+   "chapters": [
+    "16-presets"
+   ]
+  },
+  {
+   "title": {
+    "en": "The sequencer",
+    "uk": "Секвенсор",
+    "ru": "Секвенсор"
+   },
+   "chapters": [
+    "17-steps",
+    "18-recording",
+    "19-timing",
+    "20-chance",
+    "21-locks",
+    "22-editing",
+    "23-arp",
+    "24-groove"
+   ]
+  },
+  {
+   "title": {
+    "en": "Patterns and songs",
+    "uk": "Патерни й пісні",
+    "ru": "Паттерны и песни"
+   },
+   "chapters": [
+    "25-patterns",
+    "26-own-sounds",
+    "27-song",
+    "28-arranging"
+   ]
+  },
+  {
+   "title": {
+    "en": "Mixer",
+    "uk": "Мікшер",
+    "ru": "Микшер"
+   },
+   "chapters": [
+    "29-mixer",
+    "30-sidechain",
+    "31-balance"
+   ]
+  },
+  {
+   "title": {
+    "en": "Effects and mastering",
+    "uk": "Ефекти й мастеринг",
+    "ru": "Эффекты и мастеринг"
+   },
+   "chapters": [
+    "32-effects",
+    "33-master",
+    "34-mastering"
+   ]
+  },
+  {
+   "title": {
+    "en": "LIVE",
+    "uk": "LIVE",
+    "ru": "LIVE"
+   },
+   "chapters": [
+    "35-live",
+    "36-performing"
+   ]
+  },
+  {
+   "title": {
+    "en": "MIDI and USB",
+    "uk": "MIDI і USB",
+    "ru": "MIDI и USB"
+   },
+   "chapters": [
+    "37-midi",
+    "38-bluetooth",
+    "39-usb-audio",
+    "40-daw"
+   ]
+  },
+  {
+   "title": {
+    "en": "Ableton Link and the network",
+    "uk": "Ableton Link і мережа",
+    "ru": "Ableton Link и сеть"
+   },
+   "chapters": [
+    "41-link",
+    "42-link-connections",
+    "43-jamming"
+   ]
+  },
+  {
+   "title": {
+    "en": "The system",
+    "uk": "Система",
+    "ru": "Система"
+   },
+   "chapters": [
+    "44-settings",
+    "45-cpu",
+    "46-storage",
+    "47-web-tools"
+   ]
+  },
+  {
+   "title": {
+    "en": "Reference",
+    "uk": "Довідник",
+    "ru": "Справочник"
+   },
+   "chapters": [
+    "48-troubleshooting",
+    "49-shortcuts",
+    "50-parameters",
+    "51-midi-table",
+    "52-specifications",
+    "53-glossary",
+    "54-licences"
+   ]
+  }
+ ]
+}
