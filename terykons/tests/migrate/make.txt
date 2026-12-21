@@ -1,0 +1,172 @@
+# What an older Terykons saves for tests/run_migrate_test.py (made by tests/migrate/make_images.py on each tag): pattern 1
+# with S1 steps 1 3 5 8 (step 3 a note up, step 5 four steps long), S2 steps 2 4, D1 steps 1 5, S1's engine turned;
+# pattern 2 with S1 step 2; a user preset in slot 1; SAVE. Then, where the version has them: the tempo and the swing
+# (TEMPO), a lock on step 1 and a condition on step 3 (EDIT's page in step mode), an ALL lock (SEQ held, K2), the mixer
+# and the effect turned, a chain 1 2, SAVE. A version without one of these does something else with the same buttons:
+# whatever it saved is read back by it and by today's, and the two must agree.
+wait 4500
+turn ALGO 2
+wait 100
+tap SEQ
+wait 50
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+key 4 down 100 0
+wait 30
+turn K1 2
+wait 30
+key 4 up
+wait 30
+key 7 down 100 0
+wait 30
+turn K3 3
+wait 30
+key 7 up
+wait 30
+key 12 down 90 0
+wait 30
+key 12 up
+wait 30
+key 3 down 100 0
+wait 30
+key 3 up
+wait 30
+key 2 down 100 0
+wait 30
+key 2 up
+wait 30
+key 6 down 100 0
+wait 30
+key 6 up
+wait 30
+key 10 down 100 0
+wait 30
+key 10 up
+wait 30
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+key 7 down 100 0
+wait 30
+key 7 up
+wait 30
+key 1 down 100 0
+wait 30
+key 1 up
+wait 30
+tap SEQ
+wait 50
+tap SEQ
+wait 50
+tap SEQ
+wait 50
+tap SAVE
+wait 1500
+press HOME
+wait 400
+key 2 down 100 0
+wait 30
+key 2 up
+wait 30
+release HOME
+wait 1500
+tap SEQ
+wait 50
+key 2 down 100 0
+wait 30
+key 2 up
+wait 30
+tap SEQ
+wait 50
+tap SEQ
+wait 50
+tap SEQ
+wait 50
+press SAVE
+wait 900
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+release SAVE
+wait 1500
+tap SAVE
+wait 1500
+press HOME
+wait 400
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+release HOME
+wait 2500
+press HOME
+wait 30
+release HOME
+wait 300
+press HOME
+wait 30
+release HOME
+wait 300
+turn K1 5
+wait 30
+turn K2 3
+wait 300
+tap SEQ
+wait 100
+tap EDIT
+wait 300
+key 0 down 100 0
+wait 30
+turn K1 -10
+wait 30
+key 0 up
+wait 30
+key 4 down 100 0
+wait 30
+turn ALGO 2
+wait 30
+key 4 up
+wait 30
+press SEQ
+wait 30
+turn K2 7
+wait 30
+release SEQ
+wait 300
+press HOME
+wait 30
+release HOME
+wait 300
+tap SEL
+wait 300
+turn K1 -20
+turn K2 15
+turn K3 5
+wait 300
+tap FX
+wait 300
+turn K1 10
+turn K2 -10
+wait 300
+press HOME
+wait 30
+release HOME
+wait 300
+press HOME
+wait 400
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+key 2 down 100 0
+wait 30
+key 2 up
+wait 30
+release HOME
+wait 600
+tap SAVE
+wait 2500

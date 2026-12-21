@@ -397,10 +397,13 @@ tap SEL
 wait 30
 expect show 0
 # (0.33; 0.47 the pond in HOME's town) the effect's pages, still playing: the lake under the terricons, the pattern dropping into it, the echoes
-# following, the tail rippling. FX: ECHO (the page shown last), again HALL, again TAPE; then HOME
+# following, the tail rippling. FX: ECHO (the page shown last), again MASTER (0.66: after ECHO), again HALL, again
+# TAPE; then HOME
 tap FX
 wait 1400
 shot screen-fx-echo.png
+tap FX
+wait 300
 tap FX
 wait 1400
 shot screen-fx-hall.png

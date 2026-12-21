@@ -342,7 +342,7 @@ static const char *page_name(uint32_t page)   /* a drum track's OSC: DRUM */
     return page == PAGE_OSC && SYNTH_IS_DRUM(track_sel) ? "DRUM" : PAGE_NAME[page];
 }
 
-/* another page: its tabs show it; a screen reader hears it and its place, "PAGE MIDI, 2 OF 5" (the bottom
+/* another page: its tabs show it; a screen reader hears it and its place, "PAGE MIDI, 2 OF 7" (the bottom
  * band said PAGE MIDI until 0.49) */
 static void page_said(void)
 {

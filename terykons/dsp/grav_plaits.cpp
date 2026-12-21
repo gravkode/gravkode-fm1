@@ -162,6 +162,7 @@ struct Voice {
   uint32_t fifo_read;                // kBlockSize: all read, the next sample wants a new block
   bool fifo_enveloped;
   bool pending;
+  bool due;                          // (0.90) asleep, its track's engine changed meanwhile: built afresh as it wakes
   grav_plaits_params_t attack;
   grav_controls_t attack_controls;
   uint32_t random_state;             // voice-local stream: independent of scheduling and of Beads
@@ -278,7 +279,20 @@ void choose(uint32_t i, uint32_t engine) {
   v.fifo_enveloped = info[engine].own_envelope;
   v.random_state = stmlib::Random::state();
   v.id = engine;
+  v.due = false;
   stmlib::Random::Seed(previous_random);
+}
+
+// The engine a voice may be given (as grav_plaits_voice_engine has it): a drum voice's a drum, a synth voice's a
+// synth engine
+uint32_t voice_engine(uint32_t voice, uint32_t engine) {
+  if (engine >= GRAV_ENGINE_ALL || (voice < GRAV_BIG_VOICES && engine >= GRAV_ENGINE_COUNT)) {
+    engine = GRAV_ENGINE_WAVESHAPING; // (as choose builds it: not built anew at every block)
+  }
+  if (voice >= GRAV_BIG_VOICES && !is_drum(engine)) {
+    engine = GRAV_ENGINE_BASS_DRUM;
+  }
+  return engine;
 }
 
 }  // namespace
@@ -304,14 +318,21 @@ extern "C" void grav_plaits_voice_engine(uint32_t voice, uint32_t engine) {
   if (voice >= GRAV_VOICES) {
     return;
   }
-  if (engine >= GRAV_ENGINE_ALL || (voice < GRAV_BIG_VOICES && engine >= GRAV_ENGINE_COUNT)) {
-    engine = GRAV_ENGINE_WAVESHAPING; // (as choose builds it: not built anew at every block)
-  }
-  if (voice >= GRAV_BIG_VOICES && !is_drum(engine)) {
-    engine = GRAV_ENGINE_BASS_DRUM;
-  }
-  if (engine != voices[voice].id) {
+  engine = voice_engine(voice, engine);
+  if (engine != voices[voice].id || voices[voice].due) {
     choose(voice, engine);
+  }
+}
+
+// (0.90) an asleep voice: not built now (all of a track's voices in the one block its engine changed went over the
+// budget, at a pattern's change, and the overload protection took a voice), but as it wakes, from the same start
+// (its build depends on nothing else: its own random seed). Back to the engine it has: built afresh all the same
+extern "C" void grav_plaits_voice_engine_later(uint32_t voice, uint32_t engine) {
+  if (!initialized || voice >= GRAV_VOICES) {
+    return;
+  }
+  if (voice_engine(voice, engine) != voices[voice].id) {
+    voices[voice].due = true;
   }
 }
 

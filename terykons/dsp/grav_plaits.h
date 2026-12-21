@@ -63,6 +63,8 @@ void grav_plaits_init(void);
  * switches to afresh. Each voice its own (a track's engine in its voices) */
 void grav_plaits_voice_engine(uint32_t voice, uint32_t engine);
 uint32_t grav_plaits_voice_engine_id(uint32_t voice);   /* the engine built in it (GRAV_ENGINE_ALL: none) */
+/* (0.90) an asleep voice's engine: built as it wakes (its next grav_plaits_voice_engine), as if built now */
+void grav_plaits_voice_engine_later(uint32_t voice, uint32_t engine);
 /* At zero outer amplitude, discard a six-op voice's held gate/FIFO before it sleeps. Joined worker only. */
 void grav_plaits_reset_voice(uint32_t voice);
 int grav_plaits_pending(uint32_t voice);

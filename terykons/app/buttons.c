@@ -113,7 +113,9 @@ static void button_press(uint32_t k)
         ui.redraw = 1;
         return;
     }
-    if (ui.seq_down && (k == B_OCTDN || k == B_OCTUP)) {   /* (0.77) SEQ held: the track's COPY, PASTE (asked) */
+    if (ui.seq_down && !pb.open && (k == B_OCTDN || k == B_OCTUP)) {   /* (0.77) SEQ held: the track's COPY, PASTE
+                                             * (asked); not in the presets' browser SEQ and PRESET opened, whose
+                                             * OCT- puts the sounds back and OCT+ shows every engine's */
         const int asked = ui.confirm == CONFIRM_TRACK;
         ui.seq_used = 1;
         ui.confirm = 0;

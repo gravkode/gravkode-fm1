@@ -1325,11 +1325,16 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
         synth_voice_t *voice = &synth->voice[v];
         const uint32_t track = synth->voice_track[v];
         const grav_sound_t *snd = &sound[track < SYNTH_TRACKS ? track : 0];
-        /* a track's engine changed: built anew in its voices, only with the previous block's worker joined */
-        if (track < SYNTH_TRACKS)
-            grav_plaits_voice_engine(v, snd->engine);
-        six_op[v] = (uint8_t)is_six_op(grav_plaits_voice_engine_id(v));
         int strike = voice->strikes != e->strikes_seen[v];   /* a note began on it since the last block */
+        /* a track's engine changed: built anew in its voices, only with the previous block's worker joined; (0.90)
+         * an asleep one's as it wakes (all of them in one block, at a pattern's change, went over the budget) */
+        if (track < SYNTH_TRACKS) {
+            if (strike || !e->asleep[v])
+                grav_plaits_voice_engine(v, snd->engine);
+            else
+                grav_plaits_voice_engine_later(v, snd->engine);
+        }
+        six_op[v] = (uint8_t)is_six_op(grav_plaits_voice_engine_id(v));
         if (v < SYNTH_POLY_VOICES && strike && e->asleep[v])   /* (0.71: waking, from silence: the sub from its start,
                                               * the drive's filters from rest) */
             chr_state[v] = (__typeof__(chr_state[0])){0};

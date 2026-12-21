@@ -435,6 +435,54 @@ static bool shed_fade() {
     return true;
 }
 
+// (0.90) a track's engine changed: its voices sounding built anew at once, an asleep one as it wakes (all of them in
+// the one block, at a pattern's change, went over the FM-1's budget); one back to its engine while asleep is built
+// afresh all the same. (That the sound is the same as built at once: the chain of demos recorded, bit for bit.)
+static bool engine_later() {
+    stmlib::Random::Seed(0x21);
+    synth_t synth;
+    grav_engine_t dsp;
+    synth_init(&synth);
+    synth_set_voices(&synth, 4);
+    synth_envelopes(&synth, 0.0f, 0.0f, 0.7f, 0.05f, 44100.0f);
+    grav_engine_init(&dsp);
+    grav_dual_core = 0;
+    grav_fx_params_t fx = {};
+    int32_t out[512];
+    auto block = [&](unsigned engine) {
+        grav_engine_render(&dsp, out, 256, &synth, engine, 3200, 0.5f, 0.5f, 0.5f, 0.0f, &fx);
+    };
+    auto built = [](unsigned engine) {
+        unsigned n = 0;
+        for (unsigned v = 0; v < 4; ++v) n += grav_plaits_voice_engine_id(v) == engine;
+        return n;
+    };
+    block(GRAV_ENGINE_WAVESHAPING);
+    synth_note_on(&synth, 60, 100);
+    block(GRAV_ENGINE_VIRTUAL_ANALOG);               // one note: its voice VA, the three asleep as they were
+    if (built(GRAV_ENGINE_VIRTUAL_ANALOG) != 1 || built(GRAV_ENGINE_WAVESHAPING) != 3) {
+        std::fprintf(stderr, "Engine change built %u asleep voices at once\n", 4 - built(GRAV_ENGINE_WAVESHAPING) - 1);
+        return false;
+    }
+    synth_note_on(&synth, 64, 100);
+    block(GRAV_ENGINE_VIRTUAL_ANALOG);               // a second note: its voice built as it wakes
+    if (built(GRAV_ENGINE_VIRTUAL_ANALOG) != 2) {
+        std::fprintf(stderr, "A waking voice kept its old engine\n");
+        return false;
+    }
+    synth_note_on(&synth, 67, 100);
+    block(GRAV_ENGINE_FM);                           // the sounding two and the new one FM, the last asleep
+    block(GRAV_ENGINE_WAVESHAPING);                  // back to its own while asleep: built afresh as it wakes
+    synth_note_on(&synth, 71, 100);
+    block(GRAV_ENGINE_WAVESHAPING);
+    if (built(GRAV_ENGINE_WAVESHAPING) != 4) {
+        std::fprintf(stderr, "Voices not all WAVESHAPING after the change back\n");
+        return false;
+    }
+    std::puts("PASS: an engine change builds the voices sounding at once, an asleep one as it wakes");
+    return true;
+}
+
 static bool preset_audio() {
     preset_bank_t bank;
     presets_init(&bank);
@@ -747,6 +795,7 @@ int main() {
     if (!preset_audio()) return 1;
     if (!start_clicks()) return 1;
     if (!shed_fade()) return 1;
+    if (!engine_later()) return 1;
     if (!drum_k3()) return 1;
     // Retrigger a still-audible envelope, then shorten a release which is already in progress.
     envelope_t envelope;

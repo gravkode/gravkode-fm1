@@ -295,3 +295,24 @@ wait 30
 release HOME
 wait 30
 expect chain_n 0
+# --- SEQ held and PRESET: the browser for every step; OCT+ and OCT- are the browser's there, not the track's copy
+tap EDIT
+wait 300
+listen
+press SEQ
+wait 30
+turn PRESET 1
+wait 100
+expect browser 1
+expect browser_all 1
+tap OCT+
+wait 30
+expect browser_all 0
+expect confirm 0
+tap OCT-
+wait 30
+said STEP SOUND CANCEL
+expect browser 0
+expect confirm 0
+release SEQ
+wait 30
