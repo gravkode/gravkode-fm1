@@ -1230,6 +1230,10 @@ it: Start, Continue and Stop start and stop it, its tempo shows on HOME (MIDI CL
 second without a clock, the sequencer's own TEMPO takes over again. This is as it comes: GLO's MIDI page sets each
 track's channel (or OFF), and its CLOCK whether the clock goes out and whether one coming in leads (section 4).
 
+From a key, or a MIDI note coming in, to its sound takes about 12 to 17 ms: two blocks, and what is left of the one it
+came in. The notes and the clock the FM-1 sends leave about 12 ms before its own sound of the same step; if another
+instrument sounds early beside it, delay that one's track in the DAW.
+
 SAVE keeps the pattern playing too, its locks with it (section 9). A pattern saved by 0.17 or earlier loads as
 pattern 1, with its tempo (0.15's single track as S1; 0.16's with the drum tracks empty).
 
@@ -1503,7 +1507,8 @@ lights none. A firmware update keeps the saved settings.
 
 **The settings keep themselves.** With the sequencer stopped, nothing touched for 2 seconds and nothing heard for 3,
 the settings are saved by themselves if they changed: every track's sound, the mixer, the effect, GLO's, the tempo,
-the pattern you are on and the chain. Nothing is shown; SAVE goes out if nothing else is waiting. They are not saved
+the pattern you are on and the chain. Nothing is shown; SAVE goes out if nothing else is waiting. Writing them holds the
+FM-1 for up to half a second: a computer playing through it over USB breaks off for that long. They are not saved
 while a stream of MIDI controllers keeps changing them, until it stops. A pattern you changed is saved when you
 leave it or on SAVE, not by itself, so RELOAD can bring it back. A pattern with its own effect (a demo) leaves its effect as the
 song's, so that effect is the one kept.
@@ -1598,8 +1603,8 @@ itself connect to a Bluetooth keyboard or controller. Windows and Android are no
   voices after its fader (VOL) and the mixer's FILTER, as it plays in the mix, mono, without the effect (that is on
   1-2 alone) and without its PAN (the mix on 1-2 has it; in the DAW a track is placed again on its own). All ten come
   at a fixed level whatever MASTER says: 6 dB under what a full MASTER gives the speaker, so a hot drum stays clean.
-  They run on the computer's clock (below), about 7 ms after the FM-1's own output. They carry the FM-1 alone: the
-  computer's own playback through the FM-1 and the metronome's click are heard but not sent (a DAW monitoring its
+  They run on the computer's clock (below) and leave at about the same time as the FM-1's own output. They carry the
+  FM-1 alone: the computer's own playback through the FM-1 and the metronome's click are heard but not sent (a DAW monitoring its
   inputs feeds nothing back).
 - The computer plays its own sound through the FM-1's speaker and headphones, at MASTER.
 
@@ -1622,8 +1627,9 @@ Settings, Privacy & Security, Microphone).
 In Ableton Live, say: Preferences, Audio: Input Device Terykons FM-1, Output Device the one to hear it through
 (Terykons FM-1 too, or the Mac's), Sample Rate 44100; in Input Config the inputs 1/2 as a stereo pair and 3 to 10 as
 mono; then an audio track for each, its input the track's (3 for S1 and so on), armed. Monitoring the FM-1's inputs in
-the DAW while hearing the FM-1 itself plays them twice: leave monitoring off, or MASTER down. Recording costs the FM-1
-nothing it can hear: the work for the computer runs on its second core, after each block's sound is done.
+the DAW while hearing the FM-1 itself plays them twice: leave monitoring off, or MASTER down. Recording takes a little
+of the second core's time, after each block's sound is done; the sound is made a block ahead (section 11), so a dense
+pattern keeps its voices and the recording its frames.
 
 Ten channels and the output at 44.1 kHz fill most of the full-speed USB the FM-1 has: they come in whole (checked on
 an FM-1 and macOS, every frame, the output playing); computers other than a Mac are not tested yet. Checked too: the
@@ -1639,7 +1645,7 @@ Terykons has no Bluetooth audio and no WiFi.
 CPU (bottom right) is the smoothed share of each audio block's time used by rendering. Terykons uses both of the
 FM-1's cores. With the effect off, the sounding Plaits voices are split between them. With the effect on, it runs on
 the second core, a 24-sample chunk behind the voices, while the first renders them; the voices go to whichever core
-has room. Nothing is added to the latency, and the sound is the same on one core or two. GLO seven times opens DEBUG
+has room. The second core adds nothing to the latency, and the sound is the same on one core or two. GLO seven times opens DEBUG
 (after GLO, MIDI, USB, BT, SCREEN and DEMOS), where K1 selects one/two-core processing and K2 resets peaks and counters. These two
 choices are temporary.
 
@@ -1662,13 +1668,17 @@ is silent or its share too small to show. ALGO's splash shows each engine's weig
 each costs a few multiplications a sample, a few percent of a core with all of them on. Open (EDIT's) or OFF (the
 mixer's), a filter is not run and costs nothing.
 
-Off (both AMOUNTs at 0, its tails died away), the effect is bypassed and costs nothing. If a block takes over 90% of
-its time, Terykons takes a voice: a synth track's before a drum's; one let go first, else the oldest. It fades out over
-3 ms, so there is no click, and the last voice sounding is never taken. The average CPU display
-can stay below 90% even when short peaks trigger protection. A released voice that is silent costs nothing.
+**A block ahead.** The sound is made one block (5.8 ms) before it plays. So a block that takes longer than its time, a
+chord with drums on one step, say, still plays whole, and the lighter ones after it catch up.
+
+Off (both AMOUNTs at 0, its tails died away), the effect is bypassed and costs nothing. When the blocks fall behind and
+do not catch up, or their average stays over 90% of the time, Terykons takes a voice: a synth track's before a drum's;
+one let go first, else the oldest. It fades out over 3 ms, so there is no click, and the last voice sounding is never
+taken. One heavy block, even a third longer than its time, takes none. A released voice that is silent costs nothing.
 
 DEBUG's PEAK, OVER, SHED and XRUN distinguish peaks, protection cuts and missed audio deadlines. The footer shows
-the peak from 90% (PK), a protective cut (SH) or a missed deadline (XR) until DEBUG K2 or restart.
+the peak from 90% (PK: the heaviest block so far, nothing lost by itself), a protective cut (SH) or a missed deadline
+(XR) until DEBUG K2 or restart.
 Fewer VOICES, a lighter engine, or the effect off can reduce
 load. Two cores increase capacity but do not guarantee four voices and four drums at every FX setting.
 

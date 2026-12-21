@@ -227,8 +227,9 @@ static void save_let_go(void)
 /* (0.77) stopped, nothing touched for AUTOSAVE_MS and nothing heard for QUIET_MS: the settings saved, if they changed
  * and have stayed as they are for a check (not while a computer's stream of controllers changes them): every track's
  * sound, the mixer, the tempo, the pattern and the chain. Not with a button, a key or a knob in use, the presets'
- * browser open, the computer's settings in (a restart soon), or the flash busy with a pattern. (A save stops the
- * sound for a block, as SAVE's does: when nothing sounds, as the bank's erases) */
+ * browser open, the computer's settings in (a restart soon), or the flash busy with a pattern. (A save holds the
+ * sound and USB for 0.3-0.5 s, as SAVE's does, measured by a USB recording: when nothing sounds, as the bank's erases.
+ * Not with FM1B_ERASE_SLICED, which takes 1.6 KB of SRAM) */
 #define AUTOSAVE_MS 2000u
 #define QUIET_MS 3000u
 static uint32_t autosaves;                   /* (the settings saved by themselves since power-on: for the tests) */

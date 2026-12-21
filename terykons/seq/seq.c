@@ -463,7 +463,8 @@ int32_t seq_step_q8(const seq_t *s) { return straight_q8(s); }
 
 uint32_t seq_bpm(const seq_t *s)
 {
-    return SEQ_STEP_Q8_BPM / (uint32_t)straight_q8(s);
+    const uint32_t q8 = (uint32_t)straight_q8(s);
+    return (SEQ_STEP_Q8_BPM + q8 / 2u) / q8;     /* (1.0: to the nearest. A clock of 128 measured 127.94, was 127) */
 }
 
 int32_t seq_quantize(const seq_t *s, uint32_t track, int *ahead)
@@ -795,8 +796,10 @@ void seq_midi_clock(seq_t *s)
     }
     s->ext_quiet = 0;
     if (++s->win_ticks == 24u) {         /* a beat (4 steps): the tempo, smoothed */
-        const int32_t measured = (int32_t)(s->win_samples * 64u);   /* x 256 / 4 */
-        s->ext_step_q8 += (measured - s->ext_step_q8) / 2;
+        const int32_t by = (int32_t)(s->win_samples * 64u) - s->ext_step_q8;   /* x 256 / 4 */
+        /* (1.0) the clocks are seen a block at a time, so a steady tempo measures up to ~1 % off, beat by beat: under
+         * 1/32 off, an eighth of the way (it stays put: the tempo shown, ECHO's time); a real change, half */
+        s->ext_step_q8 += by / (by < s->ext_step_q8 / 32 && -by < s->ext_step_q8 / 32 ? 8 : 2);
         s->win_samples = s->win_ticks = 0;
     }
     if (s->playing) {

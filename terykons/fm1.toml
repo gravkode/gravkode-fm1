@@ -16,6 +16,9 @@ include = ["vendor"]
 # second core after the render); the computer's sound plays through the FM-1 too
 usb_audio_channels = 10
 usb_audio_in_host_clock = true
+# (1.0) a block rendered ahead: a heavy block plays whole while the next ones catch up, so no voice is taken for it and
+# USB audio never runs dry. 5.8 ms more from a key to its sound, 2.1 KB of SRAM
+audio_ahead = true
 cpu2 = true
 # A failure of the second core (some FM-1s' CPU1 misreads shared RAM now and then) gives it up: that block is
 # silent (dsp/grav_engine.c: the dropped job is never replayed), the render goes on on one core until power-off.

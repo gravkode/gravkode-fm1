@@ -568,6 +568,25 @@ int main(void)
     }
     CHECK(count(SEQ_EV_ON) == 4, "arp on the clock in: 4 notes in 24 clocks, got %u", count(SEQ_EV_ON));
 
+    /* (1.0) the tempo of a clock in is the nearest one: a computer's clock measures ~0.05 % slow (the FM-1's own runs
+     * that much fast), and each clock is seen at a block's start: right within 30 beats (from 120), and it stays */
+    for (uint32_t bpm = 60; bpm <= 180; bpm++) {
+        const double tick = 44100.0 * 1.0005 * 60 / 24 / bpm;
+        double next = 0;
+        uint32_t wrong = 0;
+        seq_event_t ev[SEQ_EVENTS];
+        fresh(&s);
+        seq_midi_start(&s, 0);
+        for (uint32_t t = 0; t < 44100u * 40u; t += BLOCK) {
+            for (; next < t + BLOCK; next += tick)
+                seq_midi_clock(&s);
+            seq_block(&s, BLOCK, ev, SEQ_EVENTS);
+            if (t > 44100u * 60u * 30u / bpm && seq_bpm(&s) != bpm)
+                wrong = seq_bpm(&s);
+        }
+        CHECK(!wrong, "a clock in of %u BPM shown as %u", bpm, wrong);
+    }
+
     /* (0.35) locks: set, read, kept sorted, a step's cleared, a track's cleared; the pool full */
     {
         static seq_pattern_t p;

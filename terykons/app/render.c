@@ -513,7 +513,7 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
         }
 }
 
-/* the render took over 90 % of its time (device/main_fm1.c, APP_OVERLOAD): the oldest voice sounding falls silent
+/* the renders fell behind (device/audio_over.c, APP_OVERLOAD): the oldest voice sounding falls silent
  * rather than the sound breaking up; in the audio interrupt, after the render */
 void app_overload(void)
 {

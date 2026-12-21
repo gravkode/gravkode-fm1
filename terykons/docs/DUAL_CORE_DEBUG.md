@@ -22,7 +22,7 @@ give a 3 + 1 split with four voices. The mix order is unchanged. Synthesis, wait
 effect times include all spans in the block. See [0.67 measurements](PERFORMANCE_0.67.md).
 
 CPU0 joins CPU1 before mixing into the output, returning from the audio interrupt, changing engines or writing
-flash. No extra audio block of latency is introduced.
+flash. The second core adds no latency. Since 1.0 the whole render runs a block ahead (`audio_ahead`, 5.8 ms).
 
 Plaits has a random stream per voice and stmlib has a separate random context per executing core.
 Beads keeps a random stream of its own too, whichever core runs it. This prevents random state races and keeps the output identical
@@ -56,7 +56,7 @@ Audio times are **microseconds**. Read the UI counters separately with `python3 
 | XRUN | Audio DMA deadlines missed since the last debug reset |
 | SHED | Voices taken by overload protection since reset; each fades out over 128 samples (2.9 ms), and the last voice sounding is never taken |
 | STEAL | Audible voices reassigned to a different note since reset; distinct from overload cuts |
-| OVER | Audio blocks exceeding the 90% protection threshold since reset; may rise without XRUN |
+| OVER | Times the protection asked for a voice since reset (1.0: the blocks over 1.35 blocks behind and not catching up, or their smoothed load over 90%; until 0.90 every block over 90%); may rise without XRUN |
 | VOICES | Number of voices rendered in the most recent block, including releases |
 | JOBS | Completed CPU1 jobs since reset: one a block with the effect off (none when CPU1 has no voices), about 12 a block with it on |
 | MASK0 / MASK1 | Decimal voice bitmasks: bits 1, 2, 4, 8 represent voices 1, 2, 3, 4. With the effect off, normally 5 / 10 with four voices; with it on, by the cores' load |

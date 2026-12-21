@@ -39,7 +39,7 @@ int app_file_busy(void);
 uint32_t app_file_count(void);
 #define APP_BLOCK 256u                   /* frames per audio block: 5.8 ms at 44.1 kHz */
 #define APP_TOUCH                        /* velocity and pressure from the keys (lib/touch.h) */
-#define APP_OVERLOAD                     /* app_overload: the render ran long, a voice falls silent */
+#define APP_OVERLOAD                     /* app_overload: the renders fell behind, a voice falls silent */
 void app_overload(void);
 #define APP_SYSEX                        /* read-only dual-core debug snapshot over USB-MIDI */
 int app_sysex(const uint8_t *p, uint32_t n);
