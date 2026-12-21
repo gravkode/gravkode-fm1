@@ -15,7 +15,9 @@ reverb, all on the FM-1's own panel and screen.
 
 ---
 
-Current version **1.6.0**: Ableton Link. The FM-1 shares one tempo, one beat and start and stop with Ableton Live, music apps on a phone and other FM-1s: over the USB cable, your Wi-Fi or a network of its own. Turn it on in GLO, on the new **LINK** page. It is off until you do, and everything plays as before. The firmware as a whole is under the GPL-3.0 from this version. [How](terykons/docs/MANUAL.md#link-glo-again) · [1.6.0](terykons/docs/RELEASE_1.6.0.md)
+Current version **1.6.1**: fixes from a review of the whole firmware, in patterns, MIDI, sounds and saving. Everything you saved loads as before. [What was fixed](terykons/docs/RELEASE_1.6.1.md)
+
+New in 1.6: Ableton Link. The FM-1 shares one tempo, one beat and start and stop with Ableton Live, music apps on a phone and other FM-1s: over the USB cable, your Wi-Fi or a network of its own. Turn it on in GLO, on the **LINK** page; it is off until you do. The firmware as a whole is under the GPL-3.0 since 1.6. [How](terykons/docs/MANUAL.md#link-glo-again) · [1.6.0](terykons/docs/RELEASE_1.6.0.md)
 
 What every version brought: [the releases](https://github.com/gravkode/gravkode-fm1/releases), and the notes
 `RELEASE_*.md` in [terykons/docs](terykons/docs).
