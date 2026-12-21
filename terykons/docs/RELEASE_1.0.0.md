@@ -3,6 +3,13 @@
 The first full release. Dense patterns keep their voices, recording the tracks over USB no longer freezes, and the
 tempo of a MIDI clock is right. Patterns, sounds and settings are saved as in 0.90.
 
+## Playing and editing
+
+- The mixer shows numerical levels and holds recent peaks on all eight tracks.
+- ENV shows the envelope and FILTER previews the response and envelope sweep. Nonlinear models show an approximation.
+- Hold EDIT and turn PRESET to jump between engines. OCT+ changes the scope and OCT- restores the original sound.
+- Settings autosave waits until companion file transfers are quiet.
+
 ## Fixed
 
 - **USB recording froze for a few milliseconds on dense patterns.** An hour of a nine-pattern chain recorded on 0.90
@@ -27,7 +34,7 @@ tempo of a MIDI clock is right. Patterns, sounds and settings are saved as in 0.
 
 ## Checked
 
-On one FM-1, with a user's chain of nine dense patterns. No block was missed in any of it.
+Earlier 1.0 development builds were tested on one FM-1 with a chain of nine dense patterns.
 
 - **An hour of recording over USB,** ten channels, a test signal on the tracks checked frame by frame. No frame was
   repeated or wrong. Two gaps of about 0.04 seconds came when the Mac restarted its own audio.
@@ -47,18 +54,15 @@ On one FM-1, with a user's chain of nine dense patterns. No block was missed in 
 
 - **A pause of up to half a second a few seconds after stopping.** Since 0.77 changed settings save themselves once the
   FM-1 is stopped and quiet; writing them holds the whole FM-1 for 0.3 to 0.5 seconds. Nothing of its own sounds then,
-  but a computer playing through the FM-1 breaks off for that long. Saving without the pause needs memory that is not
-  free yet.
+  but a computer playing through the FM-1 breaks off for that long. This release still pauses during that write.
 - **Newer FM-1s** (the M-VAVE logo under the screen) are supported in the code; 1.0 has been tried on a first FM-1
   only.
 
 ## Performance and memory
 
-- The sound itself is the same as in 0.90.
-- **SRAM free: 8,272 bytes** (12,240 in 0.90): the block ahead and a deeper USB buffer.
+- Free SRAM is **33,936 bytes**, including the 8,192-byte reserve. The smaller HALL buffer keeps all ten delay lengths and 16-bit precision. Compact FM routing, drum scratch and mixer buffers contribute to the 25,728 bytes saved since the UI test build.
+- All 14 ten-channel simulator recordings matched the UI build byte for byte across five demos, three FM banks, both hi-hats and four effects quality settings.
+- Stable build **5DC83DE3** passed 70 simulator scripts, migration from ten older versions and 1,228 single/dual-core comparisons. The USB audio and overload tests passed with and without rendering ahead.
+- On the development FM-1 with HALL amount and time at 100, the peak block took 4,290 of 5,804 µs. The 39-second ten-channel USB capture had no host gaps. No blocks were missed or voices shed. All nine patterns and settings matched the pre-install backup.
 
 [Web installer](https://gravkode.github.io/gravkode-fm1/install/) · [Manual](https://gravkode.github.io/gravkode-fm1/manual/)
-
-Stable build **5EE28C1F** passed 67 simulator scripts, the migration check from ten older versions, 1,228 dual-core
-comparisons and the platform's own tests. The hours on the FM-1 ran on test builds of this code: the recording before
-the clock's tempo was corrected, Bluetooth after.
