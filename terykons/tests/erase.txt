@@ -1,3 +1,4 @@
+# SEQ held while recording live erases the track as it plays; HOME + SEQ brings the step back
 wait 600
 listen
 tap SEQ

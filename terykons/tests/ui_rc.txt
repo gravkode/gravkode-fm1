@@ -1,3 +1,4 @@
+# the pictures in ENV, FILTER and MIXER: the envelope's curves, the filter's, the peaks held
 wait 800
 tap ENV
 turn K1 25

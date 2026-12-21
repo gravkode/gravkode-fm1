@@ -65,4 +65,4 @@ Package SHA-256: `2ddacb3671c7a552a5ccf81988f7da3a467eea67327ddd71151b83ca8bfdbc
 Not installed on the FM-1 in this change. Listening, physical encoder feel and real CPU/XRUN measurements during
 editing with eight tracks and FX still require hardware validation. The GIF is a simulator capture.
 
-Full reference: [SOUND_CONTROLS.md](SOUND_CONTROLS.md).
+Full reference: [the manual](MANUAL.md#advanced-sound-pages).

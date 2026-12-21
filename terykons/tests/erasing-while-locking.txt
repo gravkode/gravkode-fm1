@@ -1,3 +1,4 @@
+# SEQ held and a knob while recording live: a whole-track lock, nothing erased
 wait 600
 listen
 tap SEQ

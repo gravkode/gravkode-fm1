@@ -166,7 +166,7 @@ From the top:
   on USB power. Terykons starts on HOME, the terricons (section 5).
 - **The tabs:** the pages of the open page's button, side by side, the one you are on filled in the theme's colour:
   EDIT's are the selected track's sound pages (OSC, the engine's own, a synth track's FILTER, FLT MOD, CHARACTER, SUB and UNISON, OUTPUT),
-  GLO's GLO, MIDI, USB, BT, SCREEN, DEMOS and DEBUG, FX's HALL, TAPE, ECHO, MASTER, GLUE and EQ, ARP's ARP, ARP 2 and RANDOM, SEL's MIXER, PAN,
+  GLO's GLO, MIDI, USB, BT, LINK, SCREEN, DEMOS and DEBUG, FX's HALL, TAPE, ECHO, MASTER, GLUE and EQ, ARP's ARP, ARP 2 and RANDOM, SEL's MIXER, PAN,
   FILTER, SIDECHAIN and SC TIME, HOME's HOME, TEMPO, PATTERN and SONG (HOME's terricons have none: the whole screen is theirs), ENV's ENV and ENV 2;
   LFO's one. When the names do not fit in equal widths, each tab is as wide as its name. A 6-OP FM
   bank's 18 DEEP pages do not fit: a window of them round the one you are on, < and > at its ends, its place of how
@@ -223,7 +223,7 @@ button works alike: from another page it opens its own (EDIT, GLO, FX, ARP and E
 opens the next, round; EDIT, GLO, FX or ARP held, SELECT jumps through them either way, and letting go stays there. Blinking means
 something is going on: SEQ while step mode is on another page, REC while recording. FX and ARP are half lit while the
 effect or the selected track's arp is on, so the open page's button is never mistaken for them. A screen reader hears
-the page and its place: PAGE MIDI, 2 OF 7.
+the page and its place: PAGE MIDI, 2 OF 8.
 
 ![SEQ held on TEMPO: its hint over the page's foot, SEQ HELD, LET GO STEP MODE; KEY LENGTH, REC CLEAR S1, OCT-/+ COPY, PASTE TRACK, K2 SWING, ALL TRACKS, K3 LENGTH X2, /2](img/screen-hint-seq.png "SEQ held") ![EDIT held on CHORDS' FILTER page: EDIT HELD; KEY CLEAR ITS LOCKS, SELECT THE SOUND'S PAGES, LOCKS SEQ, HOLD A STEP](img/screen-hint-edit.png "EDIT held")
 
@@ -950,7 +950,8 @@ With LINK on:
   too; PLAY again before the bar calls it off. When another starts, the FM-1 comes in at the same bar. STOP stops
   everyone. An app whose start and stop sync is off shares the tempo and the beat only.
 - **The tempo:** TEMPO on the FM-1 turns everyone's, by whole BPM. A session at 125.5 plays at 125.5 here too; the screen
-  shows 126. The FM-1 takes the tempo of a session it joins.
+  shows 126. The FM-1 takes the tempo of a session it joins. A pattern with a TEMPO of its own (PATTERN) sets everyone's as
+  it comes in; the next one without brings the song's back.
 - **MIDI clock:** one coming in is not followed while LINK leads; the clock going out goes on, in time with the session.
 - **The network lost:** the FM-1 plays on at the tempo it had, and joins again when the network is back.
 
@@ -1884,8 +1885,8 @@ cable's or a Wi-Fi. Terykons has no Bluetooth audio, and no sound over Wi-Fi.
 CPU (bottom right) is the smoothed share of each audio block's time used by rendering. Terykons uses both of the
 FM-1's cores. With the effect off, the sounding Plaits voices are split between them. With the effect on, it runs on
 the second core, a 24-sample chunk behind the voices, while the first renders them; the voices go to whichever core
-has room. The second core adds nothing to the latency, and the sound is the same on one core or two. GLO seven times opens DEBUG
-(after GLO, MIDI, USB, BT, SCREEN and DEMOS), where K1 selects one/two-core processing and K2 resets peaks and counters. These two
+has room. The second core adds nothing to the latency, and the sound is the same on one core or two. GLO eight times opens DEBUG
+(after GLO, MIDI, USB, BT, LINK, SCREEN and DEMOS), where K1 selects one/two-core processing and K2 resets peaks and counters. These two
 choices are temporary.
 
 On DEBUG, FPS counts screen updates in the last second, including partial redraws. KNOB and MAX MS show the

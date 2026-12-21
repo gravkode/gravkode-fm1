@@ -1,20 +1,38 @@
 #!/usr/bin/env python3
-"""The README's pictures from the simulator's screenshots (tests/screens.txt): the screenshots compressed, the
-playing screen twice its size (pixels kept sharp), and eight pages in a grid, two across. Needs Pillow."""
+"""The README's pictures from the simulator's screenshots (tests/screens.txt): every picture here stored
+smaller, the playing screen twice its size (pixels kept sharp), and eight pages in a grid, two across. Needs Pillow."""
+import io
 from pathlib import Path
 
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
-SHOTS = ["screen-osc", "screen-playing", "screen-mod", "screen-env", "screen-glo", "screen-fx-hall",
-         "screen-fx-tape", "screen-fx-echo", "screen-debug", "screen-seq", "screen-tracks", "screen-patterns",
-         "screen-drum", "screen-shape", "screen-splash", "screen-night", "screen-day", "screen-seq-notes",
-         "screen-seq-drum", "screen-arp", "screen-lock", "screen-logo", "screen-tempo"]
 GAP, BACK = 8, (24, 24, 24)
 
-for name in SHOTS:                       # the simulator writes them uncompressed
-    p = HERE / f"{name}.png"
-    Image.open(p).convert("RGB").save(p, optimize=True)
+
+def pack(p):
+    """A picture stored smaller, its pixels the same: 256 colours or fewer as a palette."""
+    raw = p.read_bytes()
+    im = Image.open(io.BytesIO(raw))
+    im.load()
+    if im.mode not in ("RGB", "P") or "transparency" in im.info:
+        return
+    rgb = im.convert("RGB")
+    tries, few = [rgb], rgb.getcolors(256)
+    if few:
+        index = {c: i for i, (_, c) in enumerate(few)}
+        px = rgb.load()
+        q = Image.new("P", rgb.size)
+        q.putpalette([v for _, c in few for v in c])
+        q.putdata([index[px[x, y]] for y in range(rgb.height) for x in range(rgb.width)])
+        tries.append(q)
+    for t in tries:
+        out = io.BytesIO()
+        t.save(out, "PNG", optimize=True)
+        if len(out.getvalue()) < len(raw):
+            raw = out.getvalue()
+    p.write_bytes(raw)
+
 
 hero = Image.open(HERE / "screen-playing.png")
 hero.resize((hero.width * 2, hero.height * 2), Image.NEAREST).save(HERE / "readme-playing.png", optimize=True)
@@ -40,3 +58,6 @@ if icons:
     for p in icons:
         p.unlink()
     print("readme-icons.png")
+
+for p in sorted(HERE.glob("*.png")):     # the simulator writes them uncompressed
+    pack(p)

@@ -1,3 +1,4 @@
+# a pattern with nothing but a whole-track lock, saved: GLO's DEMOS never takes its slot
 wait 600
 listen
 tap EDIT

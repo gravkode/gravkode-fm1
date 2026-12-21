@@ -1,3 +1,4 @@
+# a drum with its third knob at its end still sounds
 wait 600
 turn SELECT 4
 wait 40

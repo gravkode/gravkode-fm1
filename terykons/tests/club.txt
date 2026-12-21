@@ -1,3 +1,4 @@
+# CLUB, the first demo, played and recorded with every track on its own USB input
 demos_new 1
 power
 wait 1900

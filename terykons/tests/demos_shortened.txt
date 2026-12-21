@@ -1,3 +1,4 @@
+# a pattern saved with its only step past its LENGTH: GLO's DEMOS never takes its slot
 wait 600
 listen
 tap SEQ

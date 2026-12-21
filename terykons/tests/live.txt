@@ -1,3 +1,4 @@
+# LIVE and MAP: the scenes A and B, the four macros and their routes, groups, BYPASS, saved and after a restart
 wait 800
 press HOME
 wait 60

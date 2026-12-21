@@ -1,3 +1,4 @@
+# seventeen steps with a sound of their own: sixteen kept, the last refused, nothing lost
 wait 600
 turn K3 2
 wait 30

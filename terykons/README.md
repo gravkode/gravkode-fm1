@@ -26,13 +26,13 @@ the manual, [docs/MANUAL.md](docs/MANUAL.md) (in Ukrainian [docs/MANUAL.uk.md](d
 | `vendor/` | Plaits, Beads' reverb engine and tape, stmlib, libc++ and newlib headers: [vendor/README.md](vendor/README.md) |
 | `fm1.toml` | Build and site settings: name, identity, the DSP units, their flags, the fonts trimmed (0.55: `font_trim`), the site's tagline and credits |
 | `words.tsv` | The screen reader's words |
-| `tests/` | The simulator's scripts: `basic.txt`, `engines.txt`, `voices.txt`, `fx.txt`, `arp.txt`, `locks.txt`, `envlfo.txt`, `tap.txt`, `midi.txt`, `usb.txt`, `copy.txt`, `chain.txt`, `dual_core.txt`, `six_op_controls.txt`, `seq.txt`, `rec.txt`, `theme.txt`, `mixer.txt`, `pan.txt`, `show.txt`, `browser.txt`, `playback.txt`, `tracks.txt`, `drums.txt`, `patterns.txt`, `icons.txt`, `presets.txt`, `sound_pages.txt`, `names.txt` (0.48: the places' names, SEQ while recording, a step's DURATION, SEL back), `safety.txt` (0.49: ALGO back, SAVE's slots first, paste and clear asked, undo, the step mode's squares in the header (0.53; LOCK's padlock until 0.52)), `nav.txt` (0.50: the tabs, a page button held with SELECT, the buttons' lights, SEQ's blink in step mode (0.53; LOCK's until 0.52)), `soundlock.txt` (0.51: a step's own sound, chosen with PRESET, heard, played, put back, taken off, saved, the next pattern's ready, its knobs shown), `character.txt` (0.71: a synth track's CHARACTER and SUB pages, DRIVE's types, SUB's waves and octaves, K4 between them, no locks, a preset, the settings and those before), `unison.txt` (0.72: the UNISON page, stacks from the track's VOICES, K4 its VOICES, DETUNE on as it comes on, SPREAD in stereo, a preset, the settings), `flt_models.txt` (0.72: FILTER's TYPE past HP, LADDER, ACID, DIRTY, each run and about as loud, kept as LP and its model, a step's lock, a preset, the settings), `filter.txt` and `mix_filter.txt` (0.52: a synth track's filter, its pages, envelope, key tracking, LFO, CUTOFF lock, preset; the mixer's FILTER on each track, its centre, RESONANCE, saving; older settings), `hints.txt` (0.54: SEQ's and EDIT's hints, where they show and not, gone when used; SEQ's length on every page), `undo.txt` (0.55: HOME + SEQ after a step turned off, a take recorded step by step and live, an erase, the sound a preset replaced; SEQ held briefly while recording erases nothing), `demos.txt` (0.57: a new FM-1's demos in 1..4, each its tempo and its effect as it comes in, the effect turned kept, GLO's DEMOS putting those missing into the empty patterns, none overwritten, none twice; `demos_new 1` and a power-on: a new FM-1, the simulator starting without them; the queued demo's sounds ready from its first step, 16 kept; 0.58.1: a demo pasted and undone, the song's tempo and effect back as they were, REDO the demo's again), `env.txt` (0.58: ENV 2, SUSTAIN and CURVE heard (the track's peak), kept in a preset and the settings, locked on a step; 0.59: RANGE SHORT heard, ENV's times in ms, RANGE kept and locked too), `click.txt` (0.60: a drum's CLICK page heard, its COLOR in Hz, kept in a preset and the settings, locked on a step; a synth track without it), `body.txt` and `clean.txt` (0.61: a snare's BODY, HI HAT's CLEAN and the kit's hats: the K3 where it is and not, kept in a preset and the settings, locked on a step, 0 in settings as 0.60 saved them; heard in `dual_core_test.cpp`), `cond.txt` (0.62: a step's conditions, chance and ratios counted over passes, 1ST and NOT 1ST, 1.2 FILL and NOT FILL, a track's SPEED, an ALL lock under a step's, a lock without a note merged, a SLIDE between them, the locks after STOP, SEQ + EDIT), `micro.txt` (1.2: a step held and EDIT, its MICRO, RATCHET, COND and SLIDE on K1 to K4, two steps at once, copied, cleared), `fill.txt` (1.2: SEL held while playing, FILL and NOT FILL steps; a tap still the mixer), `random.txt` (1.2: RANDOM's amounts, back to 0 the track as it was, ROLL and back, undone and redone, a drum track's HITS), `own.txt` (1.3: PATTERN's parts on and off, a detent too far, copied, pasted, reloaded, undone, after a restart), `link.txt` (1.6: LINK off, over the cable, the router's Wi-Fi and the FM-1's own; the tempo both ways, starts at the bar and called off, a peer's start and stop, joining a session that plays, the network lost and back, MIDI clock out on the steps), `song.txt` (1.5: SONG's rows made, repeats, mutes, LOOP and STOP, the row waiting, a MIDI start, rows changed and deleted as it plays, undo and redo, OCT- held, saved and after a restart, recorded live, the mixer's mutes put by and back, a pattern picked by hand, the chain after it), `song_store.txt` (1.5: the song's record through both sectors, the newest damaged, both erased), `own_play.txt` (1.3: the same as a chain plays), `own_cc.txt` (1.3: MIDI's controllers turn the pattern's own, the song's stay), `vel.txt` (0.62: VEL on the filter, soft and hard notes, its lock, WIDTH apart on USB's two sides, saved; 6-OP patches and SPEECH's banks and words by name; a track's load), and `screens.txt` and `icon_sheet.txt` (the manual's and the README's pictures); `seq_test.c` (the sequencer's timing) and `bank_test.c` (the patterns' bank on a flash of its own: a save cut short, damage, wear), `run_seq_test.py`; `presets_test.c` (`run_presets_test.py`); `dual_core_test.cpp` (`run_dual_core_test.py`; 0.52: the filters too; 0.61: a snare's BODY and HI HAT's CLEAN heard; 0.62: VEL and WIDTH the same on one core or two, WIDTH's sides apart); `companion_test.py` (0.46: the companion's files against `terykons_host --serve`: a backup and its restore, the librarian, refusals); 0.63: `bluetooth.txt` (GLO's BT, off as it comes, K1 on and off, the radio starting, a computer connected: the keys', the sequencer's and the clock's messages out to USB and Bluetooth alike, MIDI in from Bluetooth; SAVE keeps it over a power-on), `fixes063.txt` (two steps pressed with fingers overlapping both stay on; a step is not left held after OCT+; a track cleared while playing loses its locks), `bus.txt` and `bus_test.c` (`run_bus_test.py`; 1.4: GLUE and EQ, their pages, saving, the song's in every pattern; EQ against its curve, GLUE's levels and times, no steps as knobs turn, at rest bit for bit, random knobs), `migrate/` (`run_migrate_test.py`, 0.90: flash images that 0.45.0 .. 0.77.0 and 1.3.0 wrote, each made by `make.txt` in that tag's own simulator, and what each read back, so today's must read the same; `make_images.py` makes them again from the tags), `ble_rec_test.c` (`run_ble_test.py`: Bluetooth's record: none, kept, the newest, one unchanged not written, a write cut short, the sector full, something else's in it, a failed erase, damage), the sequencer test's long slow note, swing after an odd-length pattern and a queued pattern's own tempo, the dual-core test's 6-OP voice after a rest |
+| `tests/` | `run_all.py` runs everything that needs no FM-1. The simulator's scripts (`*.txt`): what each checks is in its first lines; `screens.txt` and `icon_sheet.txt` make the manual's and the README's pictures. `seq_test.c` (the sequencer) and `bank_test.c` (the patterns' bank on a flash of its own: a save cut short, damage, wear), `presets_test.c`, `bus_test.c` (GLUE and EQ), `ble_rec_test.c` (Bluetooth's record), `dual_core_test.cpp` (the sound the same to the bit on one core and on two), each with its `run_*_test.py`; `companion_test.py` (the companion's files against `terykons_host --serve`); `migrate/` (`run_migrate_test.py`: flash images that 0.45.0 to 1.3.0 wrote, read as they read them; `make_images.py` makes them again from the tags). `live_audio.py`: LIVE's DJ filter on the mix and not on the tracks' inputs. By hand: `ram_audio.py`, `tone_check.py` and `transitions.py` (two builds compared), `sound_audit.py` (the factory sounds' levels); on the FM-1 `hardware_dual_core.py`, `hardware_env.py` |
 | `docs/` | The manual, in English and Ukrainian (MANUAL.md, MANUAL.uk.md; the site shows both, manual/ and manual/uk/), and its pictures (`docs/img/compose.py` makes the README's from them; `docs/img/panel.py` draws the labelled panel, panel.png and panel.uk.png) |
 | `site/index.html` | The site's front page, as it is (`make_site.py` takes it over `site/landing.md`, the Markdown one): the logo the FM-1's power-on, the hero HOME's scene drawn live in AMBER MONO (snowing from the 10th of December to the 15th of January; `?snow=1` / `?snow=0` to see it or not), its sprites put in by `site/gen_site_sprites.py` from `ui/scene_sprites.h` |
 
 ## Build, test, install
 
-Version 0.14 renders on both cores, with the DEBUG page (GLO seven times since 0.63: GLO, MIDI, USB, BT, SCREEN, DEMOS, DEBUG); since 0.14.1 the effect runs on the second core,
+Version 0.14 renders on both cores, with the DEBUG page (GLO eight times since 1.6: GLO, MIDI, USB, BT, LINK, SCREEN, DEMOS, DEBUG); since 0.14.1 the effect runs on the second core,
 a chunk behind the voices.
 K1 switches one/two-core processing; K2 clears peaks and counters. See
 [the debug guide](docs/DUAL_CORE_DEBUG.md) for measurements, automated tests and the device checklist.
@@ -41,40 +41,8 @@ From the repository's root (cloned with its submodules: `git clone --recursive`)
 
     export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/fw-AC79_AIoT_SDK"
     python3 base/tools/build.py terykons                     # terykons/build/terykons.fwsc (Bluetooth MIDI, Wi-Fi and Ableton Link on fm1-base's own stacks)
-    python3 base/tools/build.py terykons --host              # the simulator, then each script:
-    terykons/build/host/terykons_host terykons/tests/basic.txt terykons/build/host
-    terykons/build/host/terykons_host terykons/tests/engines.txt terykons/build/host
-    terykons/build/host/terykons_host terykons/tests/voices.txt terykons/build/host
-    terykons/build/host/terykons_host terykons/tests/fx.txt terykons/build/host
-    terykons/build/host/terykons_host terykons/tests/seq.txt terykons/build/host
-    terykons/build/host/terykons_host terykons/tests/rec.txt terykons/build/host
-    terykons/build/host/terykons_host terykons/tests/theme.txt terykons/build/host
-    terykons/build/host/terykons_host terykons/tests/mixer.txt terykons/build/host
-    terykons/build/host/terykons_host terykons/tests/browser.txt terykons/build/host
-    terykons/build/host/terykons_host terykons/tests/playback.txt terykons/build/host
-    terykons/build/host/terykons_host terykons/tests/tracks.txt terykons/build/host
-    terykons/build/host/terykons_host terykons/tests/drums.txt terykons/build/host
-    terykons/build/host/terykons_host terykons/tests/patterns.txt terykons/build/host
-    terykons/build/host/terykons_host terykons/tests/icons.txt terykons/build/host
-    terykons/build/host/terykons_host terykons/tests/presets.txt terykons/build/host
-    terykons/build/host/terykons_host terykons/tests/sound_pages.txt terykons/build/host
-    terykons/build/host/terykons_host terykons/tests/names.txt terykons/build/host
-    terykons/build/host/terykons_host terykons/tests/safety.txt terykons/build/host
-    terykons/build/host/terykons_host terykons/tests/nav.txt terykons/build/host
-    terykons/build/host/terykons_host terykons/tests/soundlock.txt terykons/build/host
-    terykons/build/host/terykons_host terykons/tests/filter.txt terykons/build/host
-    terykons/build/host/terykons_host terykons/tests/mix_filter.txt terykons/build/host
-    terykons/build/host/terykons_host terykons/tests/character.txt terykons/build/host
-    terykons/build/host/terykons_host terykons/tests/unison.txt terykons/build/host
-    terykons/build/host/terykons_host terykons/tests/flt_models.txt terykons/build/host
-    terykons/build/host/terykons_host terykons/tests/hints.txt terykons/build/host
-    terykons/build/host/terykons_host terykons/tests/undo.txt terykons/build/host
-    python3 terykons/tests/run_presets_test.py
-    python3 terykons/tests/run_dual_core_test.py
-    python3 terykons/tests/run_seq_test.py
-    python3 terykons/tests/run_ble_test.py
-    python3 terykons/tests/run_migrate_test.py               # what 0.45..0.77 saved, read by today's (the host first)
-    python3 terykons/tests/three_pack_test.py                # the packed factory banks are three.h's
+    python3 base/tools/build.py terykons --host              # the simulator
+    python3 terykons/tests/run_all.py                        # every test that needs no FM-1, about half a minute
     python3 base/tools/build.py terykons --web               # the browser emulator: terykons/build/emu/
     python3 base/tools/fm1_install.py terykons/build/terykons.fwsc
 
@@ -142,10 +110,10 @@ on a Mac, every frame is checked (lost, repeated or changed on the way):
   older versions never read it. The main loop reads and answers its packets, so a long frame gives it turns
   (`link_yield`: between a frame's strips and HOME's terricons; without them HOME answered a ping after 2 s, not 10 ms).
 - Expanded user presets (0.22) use a 32 KiB log at `0xE5000..0xED000`, indexed in place.
-  A sound is 184 bytes; each 256-byte record commits its CRC header last. Fifteen records per sector leave the
+  A sound is 216 bytes (184 until 0.71); each 256-byte record commits its CRC header last. Fifteen records per sector leave the
   final page erased for loader compatibility. Eight RAM pending slots; compaction evacuates before erasing.
   The old object 2 bank at `0xDE000/DF000` stays intact for resumable import. Settings append eight control
-  blocks to the compatible 92-byte prefix (1404 bytes total). The controls themselves: the manual's
+  blocks to the compatible 92-byte prefix (1,764 bytes in all by now). The controls themselves: the manual's
   [Advanced sound pages](docs/MANUAL.md#advanced-sound-pages).
 - The patterns (0.18) are in the flash's data area, 0x97000..0xD7000 (`seq/bank.c`), read in place: the audio
   interrupt copies the next one in at the pattern's end, so RAM holds only the one playing. A save writes a page

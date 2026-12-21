@@ -1,3 +1,4 @@
+# a lock heard by the sequencer, then STOP: a note from MIDI plays with the track's own knobs
 wait 600
 tap SEQ
 wait 30

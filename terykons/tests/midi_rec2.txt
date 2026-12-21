@@ -1,3 +1,4 @@
+# MIDI notes recorded live and step by step, their lengths
 wait 600
 listen
 tap PLAY

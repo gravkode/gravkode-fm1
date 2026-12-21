@@ -31,7 +31,7 @@ Engine construction clears the slot and its scratch RAM, including the six-op FM
 
 ## Controls
 
-- **GLO seven times** opens DEBUG from HOME after boot; GLO again returns to GLO. HOME,
+- **GLO eight times** opens DEBUG from HOME after boot; GLO again returns to GLO. HOME,
   ENV, LFO and FX keep their usual actions.
 - **K1 left** selects one-core processing; **K1 right** selects two-core processing.
   CPU1 remains booted and idle in one-core mode, so it can be used again without restarting.
@@ -106,7 +106,7 @@ Device output: `terykons/build/terykons-0.14.1.fwsc`. The original hardware comp
 
 ## Check on the FM-1
 
-1. Open DEBUG with GLO seven times after boot. Confirm CPU1 ON. Hold four notes with the effect off: VOICES should
+1. Open DEBUG with GLO eight times after boot. Confirm CPU1 ON. Hold four notes with the effect off: VOICES should
    reach 4, MASK0 / MASK1 normally show 5 / 10, SYN1 becomes nonzero and JOBS increases. Turn REVERB up:
    FX1 shows Beads on CPU1, JOBS climbs about 12 a block, and the voices settle where there is room.
 2. Select the engine, envelope/release and reverb settings that produced the clicks.

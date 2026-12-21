@@ -1,3 +1,4 @@
+# a SLIDE between two locks, a step's and a whole track's
 wait 600
 tap SEQ
 wait 30
