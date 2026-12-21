@@ -104,6 +104,12 @@ Step locks still play. The scenes share one bank across patterns.
 
 Stop and SAVE to keep scenes, mappings and groups. On boot LIVE starts bypassed. Keep a settings backup from
 1.0 before upgrading if you plan to go back.
+![Macro assignments on MAP](img/screen-live-map.png)
+
+**Try a fade.** On MAP, select K1 and an empty slot. Choose S1 VOL and set depth to −25.
+Press 4 to return to LIVE. As the cart approaches B, the macro takes up to another 25 points off the S1 volume.
+Set the depth back to zero to remove this assignment.
+
 
 ---
 
