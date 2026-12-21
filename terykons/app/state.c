@@ -194,6 +194,7 @@ static uint32_t set_sum_of(const settings_t *s)
 }
 static uint8_t set_dirty;                /* changed since the last save: SAVE is lit (or the pattern unsaved) */
 static uint8_t files_restart;            /* (0.46, files.c) settings from a computer: the restart soon, no SAVE before */
+#define FILES_QUIET_MS 3000u
 static uint32_t files_at;                /* (files.c) the computer's last request about the files */
 static bank_t bank;                      /* the patterns in the flash (seq/bank.h) */
 static uint32_t copy_gen;                /* (0.63) the pattern's edits as its copy began, */

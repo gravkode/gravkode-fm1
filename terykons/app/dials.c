@@ -445,10 +445,13 @@ static void dials_sync(void)
     ui.dial_at = plat_ms();
 }
 
+#include "curves.c"
+
 /* the knobs' row on this page: its top, its height (a knob redraws alone in its tile) and the knobs'
  * radius. (SEQ's are small, in the bottom band: draw_chips) */
 static int32_t knob_row(int32_t *h, int32_t *r)
 {
+    if (curve_page()) { *h = 56; *r = 10; return 88; }
     *h = active_page == PAGE_GLO || active_page == PAGE_MIDI || active_page == PAGE_USB || active_page == PAGE_SCREEN ||
          active_page == PAGE_DEMOS || active_page == PAGE_BLE ? 84 : 96;
     *r = 17;
@@ -480,7 +483,15 @@ static void dial_face(int32_t x, int32_t y, int32_t rr, const knob_t *k, uint32_
         cv_line(x + DIAL_POINT[j][0] * r0 / 127, y + DIAL_POINT[j][1] * r0 / 127,
                 x + DIAL_POINT[j][0] * r1 / 127, y + DIAL_POINT[j][1] * r1 / 127, lit ? C_GRAY : C_LINE);
     }
-    dial_ring(x, y, rr, hot ? C_GRAY : C_DIM);
+    dial_ring(x, y, rr, hot ? C_HI : C_DIM);
+    if (set_v) {
+        const int start = k->centred && at > 24 ? 24 : k->centred ? (int)at : 0;
+        const int end = k->centred && at < 24 ? 24 : (int)at;
+        for (int j = start; j < end; ++j)
+            cv_line(x + DIAL_POINT[j][0] * rr / 127, y + DIAL_POINT[j][1] * rr / 127,
+                    x + DIAL_POINT[j+1][0] * rr / 127, y + DIAL_POINT[j+1][1] * rr / 127,
+                    hot || k->locked ? C_HI : C_AMB);
+    }
     if (set_v) {                         /* the pointer, where the value has eased to; two pixels wide */
         const uint32_t next = at < 48 ? at + 1 : at;
         const int32_t dx = (DIAL_POINT[at][0] * (int32_t)(25600u - fraction) +
@@ -504,7 +515,7 @@ static void draw_dials(int32_t y0, uint32_t mask, int32_t xoffset)
 {
     int32_t h, r;
     knob_row(&h, &r);
-    const int32_t full = 3, cy0 = 17 + r + 5 + full;   /* (room above for a grown knob's ticks) */
+    const int32_t full = r == 10 ? 1 : 3, cy0 = r == 10 ? 26 : 17 + r + 5 + full;   /* (room above for a grown knob's ticks) */
     (void)h;
     dials_sync();
     ui.dial_hot &= (uint8_t)~mask;
@@ -525,11 +536,13 @@ static void draw_dials(int32_t y0, uint32_t mask, int32_t xoffset)
         cv_text(x - text_w(label, k.name) / 2, y0, label, k.name, hot || k.locked ? C_HI : C_GRAY);
         if (k.locked)                        /* locked: a mark before its name */
             cv_rect(x - text_w(label, k.name) / 2 - 5, y0 + 5, 3, 3, C_HI);
-        dial_face(x, y, r + knob_grow(i, full), &k, i, hot, 3, 5);
+        dial_face(x, y, r + knob_grow(i, full), &k, i, hot, full, full + 2);
+        if (r == 10 && k.hint[0])   /* ENV and FILTER: up to five digits plus ms or Hz */
+            text_cat(k.value, k.hint);
         const felucca_font_t *font = text_w(&FONT_S, k.value) <= width - 4 ? &FONT_S :
                                      text_w(&FONT_XS, k.value) <= width - 2 ? &FONT_XS : &FONT_T;
-        cv_text(x - text_w(font, k.value) / 2, y + r + 6, font, k.value, k.locked ? C_HI : k.frac >= 0 ? C_WHITE : C_GRAY);
-        if (k.hint[0])
+        cv_text(x - text_w(font, k.value) / 2, y + r + (r == 10 ? 2 : 6), font, k.value, k.locked ? C_HI : k.frac >= 0 ? C_WHITE : C_GRAY);
+        if (r != 10 && k.hint[0])
             cv_text(x - text_w(&FONT_T, k.hint) / 2, y + r + 24, &FONT_T, k.hint, C_DIM);
     }
 }
@@ -586,6 +599,7 @@ static void draw_knobs(void)
         cv_text(120 - text_w(&FONT_XS, m) / 2, 80, &FONT_XS, m, C_DIM);
         return;
     }
+    if (curve_page()) draw_curve(43);
     draw_dials(knob_row(&h, &r), 15u, 0);
 }
 

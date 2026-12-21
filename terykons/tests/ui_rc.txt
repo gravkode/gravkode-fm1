@@ -1,0 +1,64 @@
+wait 800
+tap ENV
+turn K1 25
+wait 520
+shot env.png
+tap ENV
+turn K2 1
+wait 520
+shot exp.png
+tap EDIT
+tap EDIT
+tap EDIT
+wait 160
+expect page 20
+turn K1 -55
+turn K2 50
+turn K4 20
+wait 520
+shot filter.png
+turn K3 1
+wait 520
+shot band.png
+tap SEL
+turn K1 -24
+key 2 down 100 0
+wait 120
+key 2 up
+wait 80
+shot mixer.png
+turn PRESET 1
+wait 150
+shot browser.png
+press EDIT
+turn PRESET 1
+release EDIT
+wait 100
+expect browser 1
+expect preset 0
+expect engine 1
+shot jump.png
+press EDIT
+turn PRESET -1
+release EDIT
+wait 100
+expect wave 0
+tap OCT-
+wait 120
+expect browser 0
+expect wave 0
+expect env0 35
+turn PRESET 1
+tap OCT+
+wait 100
+expect browser_all 0
+press EDIT
+turn PRESET -1
+turn PRESET 1
+release EDIT
+wait 100
+expect engine 0
+expect browser_all 0
+tap OCT-
+wait 120
+expect env0 35

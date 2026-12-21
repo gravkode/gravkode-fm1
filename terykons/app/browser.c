@@ -375,6 +375,30 @@ static void preset_turn(int32_t e)           /* PRESET: the browser, and the nex
     }
     if (pb.open && pb.step)
         pb_close();
+    /* EDIT + PRESET skips whole engine groups. Audition just the final
+     * item and preserve the original sound for OCT- across jumps. */
+    if (ui.edit_down && !ui.home_down) {
+        ui.edit_used = 1;
+        if (!pb.open || pb.track != track_sel) pb_open();
+        if (!pb.open) return;
+        int i = pb.sel;
+        while (e) {
+            if (e > 0) {
+                const uint32_t engine = pb_engine(i);
+                do i = (i+1) % pb.n; while (i && pb_engine(i) == engine);
+                --e;
+            } else {
+                while (i && pb_engine(i-1) == pb_engine(i)) --i;
+                i = i ? i-1 : pb.n-1;
+                while (i && pb_engine(i-1) == pb_engine(i)) --i;
+                ++e;
+            }
+        }
+        pb.sel = (int16_t)i;
+        pb.until = plat_ms() + 3000u;
+        pb_apply(i);
+        return;
+    }
     if (!pb.open || pb.track != track_sel) {
         pb_open();
         if (pb.open && pb_id(pb.sel) != preset_id[track_sel]) {   /* (a sound of no preset: the first step lands

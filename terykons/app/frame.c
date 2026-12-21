@@ -90,11 +90,17 @@ void app_frame(void)
         ui.redraw_grid = 0;
         ui.redraw_band = 0;
         ui.grid_at = ui.drawn_at = now;
+        ui.curve_dirty = 0;
         ui.urgent = 0;
         draw();
         ui.live_at = now;
     } else if (ui.urgent && animate_dials(now)) {
         /* A fresh value takes priority over its caption and background. */
+    } else if (ui.curve_dirty && curve_page() && !list_open() && !ui.splash_until) {
+        ui.curve_dirty = 0;
+        cv_begin(240, 43, C_BLACK);
+        draw_curve(0);
+        cv_blit(0, 79);
     } else if (ui.redraw_band) {
         ui.redraw_band = 0;
         ui.band_frames++;

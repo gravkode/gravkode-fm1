@@ -141,12 +141,14 @@ static void draw_preset_browser(void)
         }
         text_cat(t, " SOUND");
         cv_text(12, 24, &FONT_XS, t, C_HI);
-    } else
-        cv_text(12, 24, &FONT_XS, "PRESETS", C_HI);
+    }
     t[0] = 0;
-    text_cat(t, pb.all || pb.list[pb.sel] == PB_OWN ? "ALL ENGINES" : "ENGINE: ");
-    if (!pb.all && pb.list[pb.sel] != PB_OWN)
+    if (pb.step)
+        text_cat(t, pb.all || pb.list[pb.sel] == PB_OWN ? "ALL" : "ENGINE");
+    else {
+        text_cat(t, pb.all ? "ALL  " : "ONLY  ");
         text_cat(t, grav_engine_name(pb_engine(pb.sel)));
+    }
     cv_text(228 - text_w(&FONT_T, t), 26, &FONT_T, t, C_GRAY);
     for (int32_t i = 0; i < pb.n; i++)       /* the one playing's place among those shown */
         if (pb_shown(i)) {
@@ -154,6 +156,16 @@ static void draw_preset_browser(void)
                 at = shown;
             shown++;
         }
+    if (!pb.step) {
+        char n[8];
+        int_text(at+1, t);
+        text_cat(t, "/");
+        int_text(shown, n);
+        text_cat(t, n);
+        cv_text(12, 24, &FONT_XS, t, C_HI);
+    }
+    cv_rect(9, 38, 222, 1, C_LINE);
+    cv_rect(9 + at * 214 / (shown > 1 ? shown-1 : 1), 37, 8, 2, C_HI);
     top = clamp(at - (int32_t)PB_ROWS / 2, 0, shown > (int32_t)PB_ROWS ? shown - (int32_t)PB_ROWS : 0);
     for (int32_t i = 0, k = 0; i < pb.n && k < top + (int32_t)PB_ROWS; i++) {
         if (!pb_shown(i))
@@ -167,7 +179,7 @@ static void draw_preset_browser(void)
         icon_t ic;
         if (sel) {
             cv_rect(8, y - 1, 224, 17, C_HI);
-            cv_rect(9, y, 222, 15, C_BLACK);
+            cv_rect(11, y, 220, 15, mix565(C_BLACK, C_HI, 36));
         }
         memset(&ic, 0, sizeof ic);           /* its engine's icon, small and still */
         ic.x = 12; ic.y = y + 2; ic.w = 18; ic.h = 11; ic.small = 1;
@@ -180,7 +192,8 @@ static void draw_preset_browser(void)
                                                                      * track's own: its preset) */
         cv_text(226 - text_w(&FONT_T, cat), y + 2, &FONT_T, cat, sel ? C_HI : C_DIM);
     }
-    cv_text(12, 128, &FONT_T, "OCT+ ALL / ENGINE    OCT- CANCEL", C_DIM);
+    cv_text(12, 128, &FONT_T, pb.step ? "OCT+ ALL / ENGINE    OCT- CANCEL" :
+            "EDIT+PRESET JUMP   OCT+ MODE   OCT- BACK", C_GRAY);
 }
 
 /* SELECT turned: the four tracks for a moment, over the page; the selected one lit */

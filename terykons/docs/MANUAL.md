@@ -367,6 +367,8 @@ SAVE and a preset keep all of it: the extra controls, the operator edits and OUT
 
 ![CHORDS' FILTER page: CUTOFF 880 Hz, RESONANCE 60, TYPE LP; its tabs SHAPE, DETAIL, FILTER, FLT MOD, 4/9](img/screen-filter.png "FILTER")
 
+The graph previews the filter at C4 and full velocity. The vertical line marks cutoff. The horizontal marker shows the sweep from ENV AMT. Nonlinear models are approximate.
+
 Each synth track (S1 to S4) has a filter of its own after its engine: each voice goes through it, before the track's
 envelope (ENV) shapes its level. It is a state-variable filter, 12 dB an octave, as in Mutable Instruments' modules
 (stmlib's): clean, its resonance up to a near ring; or one of three low-pass models of other characters (LADDER, ACID,
@@ -569,6 +571,8 @@ decayed. TIMBRE and PITCH are the useful destinations for continuous brightness 
 
 ![The ENV page: ATTACK 200 ms, DECAY 1000 ms, RELEASE 1200 ms](img/screen-env.png "The ENV page")
 
+The graph follows both ENV pages, including the values locked on a held step. The plateau marks the held note. The time axis is compressed so short stages remain visible.
+
 Each synth track has its own envelope, which shapes the level of its voices (and, with FLT MOD's ENV AMT, its
 filter). ENV shows the selected track's, its knobs the times in ms; ENV again, ENV 2:
 
@@ -617,6 +621,8 @@ extending RELEASE cannot restore a carrier that has already gone silent.
 ### MIXER (SEL)
 
 ![The mixer playing: the eight tracks a strip each, S1 selected; each with its fader, its meter moving, its send bar, its M and S; VOL, SEND, RETURN below](img/screen-mixer.png "The mixer")
+
+Each fader has a numeric VOL readout. A thin line holds the recent peak for about half a second. The highlighted strip follows SELECT on MIXER, PAN and the mixer filter.
 
 SEL opens the mixer, from every page; SEL again opens PAN (below), then FILTER, SIDECHAIN and SC TIME, then goes back to the
 page the mixer was opened on. Each track is a strip, S1 to S4 then D1 to D4:
@@ -1431,7 +1437,9 @@ octaves (section 10).
 
 ### The presets' browser (PRESET)
 
-![The presets' browser over HOME: PRESETS, ALL ENGINES; five rows, each its engine's icon, its name and its kind (SYNTH, PAD ...): WAVETABLE's W BERDYCHI and I BERDYCHI, then CHORDS' INIT framed, OLEKSANDRIVKA, MARINKA; OCT+ ALL / ENGINE, OCT- CANCEL at its foot](img/screen-browser.png "The presets' browser")
+![Preset list with position, engine and shortcuts](img/screen-browser.png)
+
+Hold EDIT and turn PRESET to jump to the first sound of another engine. The counter shows your position in the current list. OCT+ switches between all sounds and one engine. OCT- restores the sound you had when you opened the list. A held step still uses PRESET for its own sound.
 
 Turning PRESET opens the browser over the page, on the sound playing. It lists every sound the selected track can
 play, engine after engine in ALGO's order: the four original sounds, Club, Warm and Industrial (extra OPEN versions on both dedicated hat models), then the user's saved on it (a drum

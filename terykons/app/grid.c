@@ -234,8 +234,8 @@ static void draw_seq(void)
  * selected, dim while the track is silent */
 static void strip_name(int32_t x, int32_t dy, uint32_t t, int32_t sel, int muted)
 {
-    if (sel)
-        cv_rect(x, 22 + dy, 26, 15, C_HI);
+    cv_rect(x, 22 + dy, 26, 114, sel ? mix565(C_BLACK, C_HI, 30) : RGB(12, 12, 17));
+    if (sel) cv_rect(x, 22 + dy, 26, 15, C_HI);
     cv_text(x + 13 - text_w(&FONT_XS, TRACK_NAME[t]) / 2, 22 + dy, &FONT_XS, TRACK_NAME[t],
             sel ? C_BLACK : muted ? C_DIM : C_WHITE);
 }
@@ -273,18 +273,26 @@ static void strip_mute_solo(int32_t x, int32_t dy, uint32_t t)
  * silent track's strip dim). While it sounds, the strip under the track's line redraws alone, as SEQ's does */
 static void draw_mixer_body(int32_t dy)
 {
-    const int32_t H = 64;
+    const int32_t H = 52;
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {
         const int32_t x = 8 + (int32_t)t * 28, top = 40 + dy, sel = t == track_sel;
         const int muted = seq.mute >> t & 1u;   /* (silent: muted, or another soloed) */
-        const int32_t lv = mix_shown(t, SEQ_LK_VOL, set.vol[t]) * H / 100, m = (int32_t)ui.meter[t] * H / 256;
+        const int32_t vol = mix_shown(t, SEQ_LK_VOL, set.vol[t]);
+        const int32_t lv = vol * H / 100, m = (int32_t)ui.meter[t] * H / 256;
+        const int32_t peak = (int32_t)ui.peak_hold[t] * H / 256;
+        char number[8];
+        int_text(vol, number);
         strip_name(x, dy, t, sel, muted);
+        cv_text(x + 13 - text_w(&FONT_XS, number) / 2, 94 + dy, &FONT_XS, number,
+                muted ? C_DIM : sel ? C_HI : C_WHITE);
+        for (int i = 1; i < 4; ++i) cv_rect(x + 10, top + i * 13, 3, 1, C_DIM);
         cv_rect(x + 5, top, 4, H, RGB(24, 24, 30));   /* the fader: its slot, filled to the level, its cap */
         cv_rect(x + 5, top + H - lv, 4, lv, muted ? C_DIM : sel ? C_HI : C_GRAY);
         cv_rect(x + 1, top + H - lv - 1, 12, 3, muted ? C_DIM : C_WHITE);
         cv_rect(x + 16, top, 6, H, RGB(18, 18, 23));   /* the meter, a segment every other row */
         for (int32_t r = 0; r < m; r += 2)
-            cv_rect(x + 16, top + H - 1 - r, 6, 1, r >= H * 7 / 8 ? C_WHITE : r >= H / 2 ? C_HI : C_AMB);
+            cv_rect(x + 16, top + H - 1 - r, 6, 1, muted ? C_DIM : r >= H * 7 / 8 ? C_WHITE : r >= H / 2 ? C_HI : C_AMB);
+        if (!muted && peak) cv_rect(x + 15, top + H - peak, 8, 1, C_WHITE);
         cv_rect(x + 1, 110 + dy, 22, 4, RGB(24, 24, 30));   /* the send */
         cv_rect(x + 1, 110 + dy, mix_shown(t, SEQ_LK_SEND, set.send[t]) * 22 / 100, 4, muted ? C_DIM : sel ? C_HI : C_GRAY);
         strip_mute_solo(x, dy, t);

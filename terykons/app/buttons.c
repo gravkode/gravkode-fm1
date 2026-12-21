@@ -126,7 +126,7 @@ static void button_press(uint32_t k)
         ui.redraw = 1;
         return;
     }
-    if (pb.open) {
+    if (pb.open && !(k == B_EDIT && !pb.step)) {
         if (k == B_OCTUP) {
             pb.all = !pb.all;
             pb.until = plat_ms() + 3000u;
@@ -236,7 +236,9 @@ static uint32_t autosaves;                   /* (the settings saved by themselve
 static void settings_autosave(uint32_t now)
 {
     static uint32_t at, sum_seen;
-    if (seq.playing || ui.btn || ui.keys || pb.open || files_restart || bank_busy(&bank) || ui.copy_req ||
+    /* Keep the saved settings stable across a companion backup or restore. */
+    if ((files_at && now - files_at < FILES_QUIET_MS) ||
+        seq.playing || ui.btn || ui.keys || pb.open || files_restart || bank_busy(&bank) || ui.copy_req ||
         now - ui.idle_at < AUTOSAVE_MS || now - ui.quiet_at < QUIET_MS) {
         at = 0;
         return;
@@ -383,8 +385,10 @@ static void buttons_let_go(uint32_t btn)
         else if (plat_ms() - ui.edit_at >= HINT_MS)
             ;                                /* (0.54: held, its hint shown: let go, nothing; 0.53 LOCKS: SEQ, HOLD A
                                               * STEP said here, LOCK mode on or off until 0.52) */
-        else
+        else {
+            pb_close();
             sound_next();
+        }
     }
     if (ui.rec_down && !(btn & 1u << B_REC)) {   /* REC let go: pressed recording live, untouched, it stops */
         ui.rec_down = 0;

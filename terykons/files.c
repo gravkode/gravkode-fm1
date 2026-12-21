@@ -20,7 +20,7 @@
 #define FILES_PRESETS PRESET_USERS
 #define FILES_SETTINGS (FILES_PATTERNS + FILES_PRESETS)
 #define FILES_N (FILES_SETTINGS + 1u)
-#define FILES_QUIET_MS 3000u                 /* settings in: the restart once no request came so long */
+
 
 static char files_name[12];
 static union {                               /* a preset or the settings on their way in (whole at the commit) */

@@ -402,6 +402,8 @@ static void encoder_turn(uint32_t k, int32_t e)
         ui.redraw = redraw_before;
         ui.redraw_band = 1;
         ui.urgent |= (uint8_t)(1u << index);
+        if (active_page == PAGE_FILTER || active_page == PAGE_FLT_MOD || IS_ENV_PAGE(active_page))
+            ui.curve_dirty = 1;
     }
     /* A manual mixer/FX turn changes the bottom controls. The scene or
      * meter strip refreshes independently. Never discard a pending redraw. */

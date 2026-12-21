@@ -136,6 +136,14 @@ static void mixer_frame(uint32_t now)
             m = target;
         moving |= m != ui.meter[t] || m;
         ui.meter[t] = (uint16_t)m;
+        if (target >= ui.peak_hold[t]) {
+            ui.peak_hold[t] = (uint16_t)target;
+            ui.peak_at[t] = now;
+        } else if (now - ui.peak_at[t] >= 550u) {
+            const uint32_t peak = ui.peak_hold[t];
+            ui.peak_hold[t] = peak > m + fall ? (uint16_t)(peak - fall) : (uint16_t)m;
+            moving |= peak != ui.peak_hold[t];
+        }
     }
     if (IS_SC_PAGE(active_page)) {
         static uint8_t shown[SYNTH_TRACKS];

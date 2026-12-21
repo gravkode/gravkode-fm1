@@ -101,6 +101,9 @@ static struct {
     uint32_t lit_btn, mid_btn;           /* the buttons lit, half lit, as lights() left them (the tests') */
     uint8_t page_down, page_moved;       /* GLO, FX or ARP held (its button + 1; 0 none); its page opened as it
                                           * went down or SELECT turned meanwhile (let go: no next page) */
+    uint8_t curve_dirty;
+    uint16_t peak_hold[SYNTH_TRACKS];
+    uint32_t peak_at[SYNTH_TRACKS];
     uint16_t meter[SYNTH_TRACKS];        /* the mixer's meters, 0..256, falling back */
     float level[SYNTH_TRACKS];           /* each track's level, followed: HOME's terricons (0.28; rings before) */
     uint8_t level_heard;                 /* the tracks that sounded since a test last asked (a bit each) */
