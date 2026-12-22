@@ -12,6 +12,7 @@ import argparse
 import html
 import json
 import pathlib
+import re
 import sys
 
 DOCS = pathlib.Path(__file__).resolve().parent
@@ -54,6 +55,18 @@ def running(name, left):
             f'@bottom-right {{ content:counter(page); font:700 9.5pt "Barlow Semi Condensed"; color:#14181f; }} }}\n')
 
 
+def once(text, lang):
+    """the book prints each table of combinations once, in the chapter that has them all: elsewhere the way there (the
+    site's chapters keep theirs)"""
+    names = dict(reversed(m) for m in re.findall(r'^## (.+?) \{#(keys-[a-z-]+)\}$', next(
+        (DOCS / 'content' / 'manual' / lang).glob('*-shortcuts.md')).read_text(), re.M))
+
+    def there(m):
+        ids = [re.sub(r'[^a-z]+', '-', t.lower()) for t in re.findall(r'\{\{shortcuts (.+?)\}\}', m.group(0))]
+        return word('all_keys', lang) + ' ' + ', '.join(f'[{names["keys-" + i]}](#keys-{i})' for i in ids) + '.\n'
+    return re.sub(r'(?:^\{\{shortcuts .+?\}\}\s*)+', there, text, flags=re.M)
+
+
 def manual(lang, version, only, check):
     plan = json.loads((DOCS / 'content' / 'manual' / 'manual.json').read_text())
     src = DOCS / 'content' / 'manual' / lang
@@ -73,7 +86,7 @@ def manual(lang, version, only, check):
                     blocks.missing.append(f'chapter {lang}/{name}')
                     continue
                 d = Doc(blocks, pages)
-                h = d.convert(f.read_text())
+                h = d.convert(f.read_text() if name.endswith('-shortcuts') else once(f.read_text(), lang))
                 broken += [f'{name}: {b}' for b in d.broken]
                 level, ident, head = d.heads[0]
                 h = h.replace(f'<h1 id="{ident}">', f'<h1 id="{ident}"><span class="n">{n}</span>', 1)

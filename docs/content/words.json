@@ -18,6 +18,7 @@
  "does": {"en": "What it does", "uk": "Що робить", "ru": "Что делает", "es": "Qué hace"},
  "locks": {"en": "can be locked on a step", "uk": "можна залочити на кроці", "ru": "можно залочить на шаге", "es": "se puede bloquear en un paso"},
  "press": {"en": "Press", "uk": "Натисни", "ru": "Нажми", "es": "Pulsa"},
+ "all_keys": {"en": "Every combination of this topic:", "uk": "Усі комбінації цієї теми:", "ru": "Все комбинации этой темы:", "es": "Todas las combinaciones de este tema:"},
  "happens": {"en": "What happens", "uk": "Що станеться", "ru": "Что произойдёт", "es": "Qué ocurre"},
  "where": {"en": "Where", "uk": "Де", "ru": "Где", "es": "Dónde"},
  "load": {"en": "CPU", "uk": "CPU", "ru": "CPU", "es": "CPU"},
