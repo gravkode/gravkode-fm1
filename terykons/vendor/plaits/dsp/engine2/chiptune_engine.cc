@@ -82,7 +82,9 @@ void ChiptuneEngine::Render(
   float root_transposition = 1.0f;
   if (parameters.grav_strike) envelope_state_ = 1.0f;
   
-  *already_enveloped = clocked;
+  // (1.7: only with an envelope that ends. With ENVELOPE at AUTO, or at its middle, nothing of the engine's own ends a
+  // note: it went on for good after its key)
+  *already_enveloped = clocked && envelope_shape_ != NO_ENVELOPE && envelope_shape_ != 0.0f;
   
   if (clocked) {
     if (parameters.grav_strike || (parameters.trigger & TRIGGER_RISING_EDGE)) {

@@ -126,7 +126,8 @@ void SpeechEngine::Render(
     const bool replay_prosody = GravFlag(parameters, 2, word_bank >= 0 && \
         !(parameters.trigger & TRIGGER_UNPATCHED));
     
-    *already_enveloped = replay_prosody;
+    // (1.7: a word ends by itself, a vowel does not: REPLAY ON with WORD BANK at VOWEL never ended)
+    *already_enveloped = replay_prosody && word_bank >= 0;
     
     lpc_speech_synth_controller_.Render(
         parameters.trigger & TRIGGER_UNPATCHED,

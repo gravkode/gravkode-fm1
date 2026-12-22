@@ -1,0 +1,64 @@
+# (1.7) A note let go ends, whatever the engine's own knobs say. Until 1.6.1 CHIPTUNE with CLOCK ON and ENVELOPE at AUTO, and
+# SPEECH with REPLAY ON and WORD BANK at VOWEL, went on for good: the engine said that it ended its notes itself.
+wait 600
+audition 0 23 0
+wait 200
+expect engine 23
+tap EDIT
+wait 60
+tap EDIT
+wait 60
+listen
+turn K1 1
+wait 60
+said CLOCK ON
+midi 90 3C 64
+wait 700
+peakreset
+wait 300
+expect peak_db_min -40
+midi 80 3C 00
+wait 6000
+peakreset
+wait 1000
+expect peak_db_max -80
+expect render_voices 0
+# with an ENVELOPE of its own it ends by that, as before
+turn K2 40
+wait 60
+midi 90 3C 64
+wait 100
+peakreset
+wait 100
+expect peak_db_min -50
+wait 8000
+peakreset
+wait 1000
+expect peak_db_max -80
+midi 80 3C 00
+# SPEECH
+audition 0 8 0
+wait 200
+expect engine 8
+tap HOME
+tap EDIT
+wait 60
+expect page 10
+turn K4 1
+wait 60
+said WORD BANK VOWEL
+turn K3 1
+wait 60
+said REPLAY ON
+midi 90 3C 64
+wait 700
+peakreset
+wait 300
+expect peak_db_min -50
+midi 80 3C 00
+wait 6000
+peakreset
+wait 1000
+expect peak_db_max -80
+expect voices_held 0
+expect render_voices 0
