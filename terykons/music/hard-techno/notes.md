@@ -20,7 +20,7 @@ D1, D2: four bars broken with the snare on 3, four bars straight. D3, D4 hats.
 broken kicks 89, drop 97, alarm 105, floor 113, steel and drone 121 to the end. STOP. Eight patterns, one set of sounds; 5 has its own effect.
 FILL (SEL held) has a break in A, B and C; tried in the simulator: the kick leaves, rolls come in, TP stays under -3.3.
 
-**B and C mixed again** (2026-12-23, for the pack GROOVES). The user chose A's first, dirty mix, so these keep more of it: MASTER DRIVE 44 (62 and 58 before), GLUE 44.
+**B and C mixed again** (2026-12-23, for the pack GROOVES; the user took them). The user chose A's first, dirty mix, so these keep more of it: MASTER DRIVE 44 (62 and 58 before), GLUE 44.
 KICK through its own mixer filter (62 and 61, RESONANCE 58 and 55): a ring over its note is the body at 90 to 180 Hz, its DRIVE stays. EQ 0, GAIN 7.5. On an FM-1: B 81.2 % at most, C 87.4, no voice released.
 
 **Recommended: A** for the demo. It is the plainest reading of the style, its rumble and kick are the most even, and the song grows from it. C is the

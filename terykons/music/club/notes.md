@@ -1,6 +1,6 @@
 # CLUB, UPDRAFT: notes
 
-Written from figures, stems and spectrograms; nobody has listened to the second mix. Load is studio.py's guess; measured on an FM-1: B 81.7 % at most, C 80.3, SONG 75.4,
+Written from figures, stems and spectrograms; the user took the second mixes of B, C and SONG on 2026-12-23. Load is studio.py's guess; measured on an FM-1: B 81.7 % at most, C 80.3, SONG 75.4,
 no voice released. B, C and SONG are for the packs (`packs.py`) and were mixed again on 2026-12-23; A keeps the first, overloaded mix and is used by nothing.
 
 | Piece | Key, tempo, swing | Length | LUFS | TP | Crest | LRA | Corr. all / low | Load | Locks |

@@ -1,7 +1,7 @@
 # AMBIENT, FIRST LIGHT
 
 **The user chose B** and likes its arrangement and instruments; they heard overload and too little readable bass. B is remixed, `song_b.py` grows from it.
-A, C and `song.py` (grown from A) are for the packs FIRST LIGHT, IN E and GROOVES; mixed again on 2026-12-23 towards B's balance.
+A, C and `song.py` (grown from A) are for the packs FIRST LIGHT, IN E and GROOVES; mixed again on 2026-12-23 towards B's balance; the user took them.
 Nobody has listened to the remix or the song: they were made from figures, stems, the notes that sound together and spectrograms.
 
 | | key, tempo | length | LUFS | TP | crest | LRA | corr, lows | load guess | locks |

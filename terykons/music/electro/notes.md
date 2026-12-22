@@ -2,7 +2,7 @@
 
 Figures from the simulator's USB mix (firmware built from the 1.7.0 work tree). Nobody has listened to the second mix. Load is studio.py's
 guess, not a measurement on an FM-1. A and SONG were mixed again after the user had listened to the first round and chosen the SONG:
-its arrangement and instruments were liked, the mix was overloaded. B and C, for the pack GROOVES, were mixed again on 2026-12-23. The song needs the 1.7.0 simulator: with 1.6.1's, studio.py stops at `expect page 39`.
+its arrangement and instruments were liked, the mix was overloaded. B and C, for the pack GROOVES, were mixed again on 2026-12-23, and the user took them. The song needs the 1.7.0 simulator: with 1.6.1's, studio.py stops at `expect page 39`.
 
 | | BPM, swing, key | Length | LUFS | TP | Crest | LRA | Corr. all / low | Load | Locks |
 |---|---|---|---|---|---|---|---|---|---|
