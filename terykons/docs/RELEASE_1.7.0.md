@@ -16,6 +16,8 @@
 
 **The manual.** A book of 54 chapters, a Quick Start and a cheat sheet on one sheet, as PDF in Ukrainian, English and Russian.
 
+**The Academy.** Sixty lessons on the site, from the first beat to a whole song and a live set, in Ukrainian, English, Russian and Spanish. An emulator beside the text shows which control to touch and waits until the FM-1 has really done it.
+
 ## Fixed
 
 - The mix together with loud sound from the computer could wrap round into a loud crackle.
@@ -26,6 +28,7 @@
 - The second LEVEL on the SHAPE page of SNARE and HI-HAT is now called DRIVE OUT, which is what it does.
 - PASTE names both patterns. ARP on a drum track opens RANDOM, the one page that works there.
 - The emulator in the browser keeps its patterns after a reload.
+- The last line of a GLO page no longer shows half through the list of tracks.
 
 ## Compatibility
 
@@ -33,6 +36,6 @@ Patterns, songs, sounds, LIVE and settings load as before, and an update changes
 
 ## Verification
 
-The image is 589,644 bytes of the 597,948 the app has; 12,896 bytes of SRAM are free including the 6,144-byte reserve. The simulator passed 117 scripts, and 381 checks of the control map. *On an FM-1: not run yet.*
+The image is 589,684 bytes of the 597,948 the app has; 12,896 bytes of SRAM are free including the 6,144-byte reserve. The simulator passed 117 scripts, and 381 checks of the control map. *On an FM-1: not run yet.*
 
 Still not tested: Ableton Live in one Link session, joining a router's Wi-Fi, a phone on the FM-1's own network, and the cable on Windows and Linux.
