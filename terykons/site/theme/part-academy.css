@@ -37,6 +37,9 @@
 .lstep .do .to { margin: 0 8px; color: var(--dim); } .lstep .do .cl { color: var(--dim); font-size: 16px; }
 .lstep .tip { padding: 10px 16px; border-left: 3px solid var(--amber); font-size: 17px; }
 
+.lstep .pc { padding: 12px 18px; border-radius: 10px; border: 2px solid #4a434d; } .lstep .pc > p { margin: 0 0 4px; font: 600 17px/1.4 var(--head); color: var(--amber); } .lstep .pc ol { margin: 0; padding-left: 24px; display: grid; gap: 6px; } .lstep .pc li::marker { color: var(--dim); }
+.need > p { margin: 0 0 8px; } .pno { margin: 22px 0 10px; } .lsong td { vertical-align: middle; }
+
 #lab.on > .wrap { max-width: 1640px; }
 #lab.on .labgrid { grid-template-columns: minmax(300px, 420px) minmax(600px, 1fr); gap: 32px clamp(24px, 2.5vw, 56px); }      /* (narrower than 600 the drawn FM-1 is cut off at the right: its own least is 560) */
 #lab.on :is(.start, .lstep:not(.now), .labtext > h2) { display: none; } #lab.on .lstep { padding-left: 0; } #lab.on .lstep::before { content: none; }

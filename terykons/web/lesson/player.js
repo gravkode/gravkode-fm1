@@ -153,7 +153,7 @@ export class Player {
       let to = this.met(rows[this.row]) ? this.row : -1;
       for (let j = this.row; to < 0 && j + 1 < rows.length && this.way(rows[j]); j++) if (rows[j + 1].until.heard && rows[j + 1].until.page && this.met(rows[j + 1])) to = j + 1;
       if (to < 0) break;
-      this.row = to + 1;
+      for (; this.row <= to; this.row++) if (rows[this.row].now) this.grid = Object.fromEntries(Object.entries(rows[this.row].now).map(([t, on]) => [t, new Set(on)]));   // (another pattern, a paste)
       this.newRow();
     }
     this.looking = false;

@@ -33,6 +33,8 @@ LANGS = ("uk", "en", "ru", "es")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from patternfile import FlashImage, note_name          # noqa: E402
 
+USERS, SONG_FILE = range(7, 17), 80                    # the patterns that are the visitor's (1..6: the demos); the song among the FM-1's files (terykons/files.c)
+
 KNOBS = ("K1", "K2", "K3", "K4", "SELECT", "PRESET", "ALGORITHM")
 BUTTONS = ("FX", "SEL", "ENV", "LFO", "EDIT", "GLO", "HOME", "SAVE", "ARP", "SEQ", "PLAY", "REC", "OCT-", "OCT+")
 TRACKS = ("S1", "S2", "S3", "S4", "D1", "D2", "D3", "D4")
@@ -153,7 +155,7 @@ class Tool:
     def _run(self, x):
         bpm = x.data["bpm"]
         head, flash = self.start(x)
-        ask = ["where", "wait 40"] + [f"expect {k} -999" for k in ASK]
+        ask = ["where", "wait 40", "grid"] + [f"expect {k} -999" for k in ASK]
         s = head + ["listen", "wait 60", "leds"] + ask
         acts = []
         for i, step in enumerate(x.steps):
@@ -215,6 +217,8 @@ class Tool:
     def read(text):
         said = [m for m in re.findall(r"^said!?: (.*)$", text, flags=re.M)]
         state = {k: int(v) for k, v in re.findall(r"^FAIL expect (\w+) == -999, got (-?\d+)$", text, flags=re.M)}
+        for n, t in re.findall(r"^  grid: P(\d+) (.*)$", text, flags=re.M):
+            state.update(pattern=int(n), grid={k: [int(i) for i in v.split(",")] for k, v in (x.split("=") for x in t.split()) if v})
         for t in said:
             m = re.match(r"TERYKONS\. OCTAVE \S+ WAVE (.+?)\. TRACK (\w\d)\. TEMPO (\d+)\. PAGE (.+?)\. PRESET (.+?)(?:\. MIDI IN.*)?$", t)
             if m:
@@ -229,7 +233,8 @@ class Tool:
         rows = [[] for _ in x.steps]
         before, vals = x.first, {}
         for i, a, said, st in x.done:
-            rows[i].append({"until": self.until(a, said, before, st), "said": said[-1] if said else "", "page": st["page_name"], "track": st["trk"]})
+            rows[i].append({"until": self.until(a, said, before, st), "said": said[-1] if said else "", "page": st["page_name"], "track": st["trk"],
+                            **({"now": st["grid"]} if st["grid"] != before["grid"] else {})})
             if a.kind == "turn" and said and a.knob[0] == "K" and not any(k[0] in "WB" for k in a.held):
                 u, page = named(said), {"HOME": "TEMPO", "SEQ": "TEMPO"}.get(st["page_name"], st["page_name"])
                 name, _, trk = u["heard"].rpartition(" ")
@@ -244,13 +249,22 @@ class Tool:
             before = st
         out["acts"] = rows
         out["values"] = [[t, p, n, v] for (t, p, n), v in vals.items()]
-        out["tracks"] = grid(img)
+        main = x.data.get("pattern", 7)
+        out["first"], out["tracks"] = x.first["grid"], grid(img, main)
+        more = {n: g for n in USERS if n != main and (g := grid(img, n))}
+        song = img.song()
         n = x.data.get("from")
         if n is not None:
             y = self.run(self.all[n])
             was = FlashImage.load(y.flash)
-            out["before"] = grid(was)
-            out["state"] = state(was)
+            out["before"] = grid(was, main)
+            out["state"] = state(was, y.done[-1][3]["pattern"], x.data.get("demos"))
+            more = {n: g for n, g in more.items() if g != grid(was, n)}
+            song = song if song and (not was.song() or was.song().to_bytes() != song.to_bytes()) else None
+        if more:
+            out["more"] = {str(n): g for n, g in more.items()}
+        if song and song.rows:
+            out["song"] = [[r.pattern, r.repeats, r.mute] for r in song.rows]
         out["sounds"] = dict(sorted(out["sounds"].items(), key=lambda t: TRACKS.index(t[0])))
         return out
 
@@ -310,7 +324,7 @@ def x_track(page):
 
 
 def grid(img, n=7):
-    """pattern 7 as rows: {track: {length, steps: [[step, notes or "", velocity, length, marks], ..]}}"""
+    """a pattern as rows: {track: {length, steps: [[step, notes or "", velocity, length, marks], ..]}}"""
     p = img.patterns().get(n)
     out = {}
     for t in p.tracks if p else ():
@@ -325,11 +339,16 @@ def grid(img, n=7):
     return out
 
 
-def state(img, n=7):
-    """what the emulator needs to stand where a lesson begins: the settings, the pattern, the user's sounds, packed"""
+def state(img, on, demos=False):
+    """what the emulator needs to stand where a lesson begins: the settings, the patterns (the demos too, if the lesson plays them), the
+    user's sounds, the song, packed; the pattern on the screen"""
     pack = lambda b: base64.b64encode(zlib.compress(b, 9)).decode()
-    out = {"settings": pack(settings(img.b)), "files": {}}
-    out["files"][str(n - 1)] = pack(img.pattern_bytes(n))
+    out = {"settings": pack(settings(img.b)), "pattern": on, "files": {}}
+    for n in range(1 if demos else USERS[0], 17):
+        if d := img.pattern_bytes(n):
+            out["files"][str(n - 1)] = pack(d)
+    if img.song():
+        out["files"][str(SONG_FILE)] = pack(img.song().to_bytes())
     for slot, d in presets(img.b).items():
         out["files"][str(16 + slot)] = pack(d)
     return out
@@ -502,10 +521,16 @@ def words_of(x, tool):
             out.append(f"{x.slug} {l}: steps {list(t.get('steps', {}))}, not {ids}")
         for i, s in t.get("steps", {}).items():
             out += [f"{x.slug} {l}: step {i}: no {k}" for k in ("h", "t") if not s.get(k)]
+            if not s.get("pc") and not next((q["acts"] for q in x.steps if q["id"] == i), True):
+                out.append(f"{x.slug} {l}: step {i}: nothing to do on the FM-1 and no pc")
+            if base and len(s.get("pc", [])) != len(base["steps"].get(i, {}).get("pc", [])):
+                out.append(f"{x.slug} {l}: step {i}: pc: another number of lines than in uk")
             if base and bool(s.get("tip")) != bool(base["steps"].get(i, {}).get("tip")):
                 out.append(f"{x.slug} {l}: step {i}: a tip in one language only")
         if set(t.get("takes", {})) != set(takes(x)):
             out.append(f"{x.slug} {l}: takes {sorted(t.get('takes', {}))}, not {sorted(takes(x))}")
+        if base and len(t.get("need", [])) != len(base.get("need", [])):
+            out.append(f"{x.slug} {l}: need: another number of lines than in uk")
         for k in ("mistakes", "more"):
             if base and len(t.get(k, [])) != len(base[k]):
                 out.append(f"{x.slug} {l}: {len(t.get(k, []))} {k}, {len(base[k])} in uk")
@@ -550,8 +575,11 @@ def show(x, tool):
         out.append(f"   {a.text:44} -> {tail[-90:]:90} {st.get('trk')} {st.get('page_name')} {st.get('engine')} {st.get('preset')} o{st['octave']:+d}{' step' if st['step_mode'] else ''}{' rec' if st['rec'] else ''}{' play' if st['seq_playing'] else ''}")
     out += [f"   tried  {a.text:37} -> {' | '.join(said)[-90:]}" for a, said in x.trial]
     out += [f"  WRONG {w}" for w in x.wrong]
-    for k, g in grid(FlashImage.load(x.flash)).items():
-        out.append(f"   {k} {g['length']}: " + " ".join(f"{s}{'' if not n else ':' + '+'.join(n)}{'' if v == 100 else f'/{v}'}{'' if ln == 1 else f'-{ln}'}{''.join(m)}" for s, n, v, ln, m in g["steps"]))
+    img = FlashImage.load(x.flash)
+    if img.song():
+        out.append("   " + img.song().describe().replace("\n", "\n   "))
+    for n, k, g in ((n, k, g) for n in USERS for k, g in grid(img, n).items()):
+        out.append(f"   P{n} {k} {g['length']}: " + " ".join(f"{s}{'' if not n else ':' + '+'.join(n)}{'' if v == 100 else f'/{v}'}{'' if ln == 1 else f'-{ln}'}{''.join(m)}" for s, n, v, ln, m in g["steps"]))
     return out
 
 

@@ -6,7 +6,7 @@
   <dl class="lfacts">{{#facts}}<div><dt>{{k}}</dt><dd>{{&v}}</dd></div>{{/facts}}</dl>
 </div></section>
 <section class="sec tight" id="about"><div class="wrap lintro" data-player='{{&say}}'>
-  <div class="stack"><p class="lead">{{lead}}</p><p><b>{{w.goal_h}}.</b> {{goal}}</p></div>
+  <div class="stack"><p class="lead">{{lead}}</p><p><b>{{w.goal_h}}.</b> {{goal}}</p>{{#needs}}<div class="need"><p><b>{{w.need_h}}</b></p><ul class="ticks">{{#list}}<li>{{.}}</li>{{/list}}</ul></div>{{/needs}}</div>
   {{#main_take}}<div class="ltake"><h2 class="h3">{{w.listen_h}}</h2><div class="deck" data-src="{{&src}}" data-secs="{{&secs}}" data-title="{{&tt}}"><audio controls preload="none" src="{{&src}}"></audio><div class="wave line" hidden><span></span><input type="range" min="0" max="1000" value="0" aria-label="{{&tt}}"></div></div><p>{{result}}</p></div>{{/main_take}}
 </div></section>
 <section class="sec tight seam" id="lab" data-lab='{{&lab}}'><div class="wrap">
@@ -17,6 +17,7 @@
       <ol class="lsteps">{{#steps}}<li class="lstep" id="step-{{&id}}"><h3 tabindex="-1">{{h}}</h3>
         <p>{{t}}</p>
         <ol class="do">{{#do}}<li><span class="tx">{{&t}}{{&shows}}</span>{{#clicks}}<span class="cl">{{&clicks}}</span>{{/clicks}}</li>{{/do}}</ol>
+        {{#pc}}<div class="pc"><p>{{h}}</p><ol>{{#list}}<li>{{.}}</li>{{/list}}</ol></div>{{/pc}}
         {{#tip}}<p class="tip"><b>{{w.tip}}.</b> {{tip}}</p>{{/tip}}
         {{#img}}<span class="lcd mini"><img src="{{&img}}" width="240" height="240" alt="{{&alt}}" loading="lazy" decoding="async"></span>{{/img}}
       </li>{{/steps}}</ol>
@@ -28,6 +29,7 @@
   {{#pairs}}<div class="versuses">{{#list}}<div class="versus"><h2 class="h3">{{w.compare_h}}</h2><ul class="sides">{{#list}}<li data-src="{{&src}}" data-secs="{{&secs}}"><span class="sn">{{n}}</span><audio controls preload="none" src="{{&src}}"></audio></li>{{/list}}</ul></div>{{/list}}</div>{{/pairs}}
   {{#others}}<div><h2 class="h3">{{w.others_h}}</h2><div class="otakes">{{#list}}<div><p class="pn">{{n}}</p><div class="deck" data-src="{{&src}}" data-secs="{{&secs}}" data-title="{{&tt}}"><audio controls preload="none" src="{{&src}}"></audio><div class="wave line" hidden><span></span><input type="range" min="0" max="1000" value="0" aria-label="{{&tt}}"></div></div></div>{{/list}}</div></div>{{/others}}
   {{#after}}<div><h2 class="h3">{{w.after_h}}</h2>{{&after}}<p class="dim small">{{w.grid_note}}</p></div>{{/after}}
+  {{#song}}<div class="lsong"><h2 class="h3">{{w.song_h}}</h2><div class="tablebox" tabindex="0" role="group" aria-label="{{@w.song_h}}"><table><thead><tr>{{#w.song_th}}<th>{{.}}</th>{{/w.song_th}}</tr></thead><tbody>{{&song}}</tbody></table></div></div>{{/song}}
   {{#before}}<details><summary>{{w.before_h}}</summary><div class="wide">{{&grid}}</div></details>{{/before}}
   <div class="ltables">
   {{#sounds}}<div><h2 class="h3">{{w.sounds_h}}</h2><div class="tablebox" tabindex="0" role="group" aria-label="{{@w.sounds_h}}"><table><thead><tr><th>{{!lth 0}}</th><th>{{!lth 4}}</th><th>{{!lth 5}}</th></tr></thead><tbody>{{&sounds}}</tbody></table></div></div>{{/sounds}}

@@ -33,10 +33,9 @@ def plural(n, forms):
 # ---- a step's actions as rows: what one hand does in one go
 def rows(x, made):
     """[[row, ..] a step]: {acts, held, ops, wait, times, until, said}; the same button several times running is one row"""
-    out, have = [], {t: {s[0] for s in g['steps']} for t, g in made['before'].items()}
-    start = []
+    out, start, have = [], [], made['first']
     for step, done in zip(x.steps, made['acts']):
-        start.append({t: sorted(v) for t, v in have.items() if v})
+        start.append(have)
         mine = []
         for a, d in zip([a for a in step['acts'] if not isinstance(a, str)], done):
             act = {'held': a.held, 'ops': [[o[1], o[2]] if o[0] == 'turn' else [o[1]] for o in a.ops]}
@@ -45,15 +44,15 @@ def rows(x, made):
             last = mine[-1] if mine else None
             if last and not a.held and not a.wait and act == last['acts'][-1] and len(a.ops) == 1 and a.keys and a.keys[0] in tool.BUTTONS and a.keys[0] not in ('PLAY', 'REC', 'SAVE'):
                 last['acts'].append(act)
-                last.update(until=d['until'], said=d['said'])
+                last.update(until=d['until'], said=d['said'], **({'now': d['now']} if 'now' in d else {}))
+                have = d.get('now', have)
                 continue
             row = {'acts': [act], 'until': d['until'], 'said': d['said'], 'a': a}
+            have = d.get('now', have)             # (the steps on after it, every track's: what another pattern, a paste, x2 change at once)
             if 'grid' in d['until']:
-                on = have.setdefault(d['until']['track'], set())
-                on.update(d['until']['grid'])
-                row['all'] = sorted(on)
-            for s in d['until'].get('rec', {}):
-                have.setdefault(d['track'], set()).add(int(s))
+                row['all'] = have.get(d['until']['track'], [])
+            elif 'now' in d:
+                row['now'] = have
             mine.append(row)
         out.append(mine)
     return out, start
@@ -138,7 +137,8 @@ def plan(site):
         while (k := y['x'].data.get('from')) is not None:           # (a track's sound is as an earlier lesson left it)
             y = site.lessons[k]
             l['sounds'] = {**y['made']['sounds'], **l['sounds']}
-        grid = lambda t: l['made']['tracks'].get(t) != l['made']['before'].get(t)
+        was, more = l['made']['before'], l['made'].get('more', {})
+        grid = lambda t: l['made']['tracks'].get(t) != was.get(t) or any(g.get(t) and g[t] != was.get(t) for g in more.values())
         l['tracks'] = [t for t in TRACKS if grid(t) or t in l['made']['sounds'] or any(v[0] == t for v in l['made']['values'])]
 
 
@@ -149,7 +149,7 @@ def number(site, l):
     l['rows'] = steps
     unpack = lambda t: base64.b64encode(zlib.decompress(base64.b64decode(t))).decode()
     st = made.get('state')
-    d = {'n': x.n, 'slug': l['name'], 'from': {'settings': unpack(st['settings']), 'files': {k: unpack(v) for k, v in st['files'].items()}} if st else None,
+    d = {'n': x.n, 'slug': l['name'], 'from': {'settings': unpack(st['settings']), 'files': {k: unpack(v) for k, v in st['files'].items()}, 'pattern': st['pattern']} if st else None,
          'steps': [{'id': s['id'], 'grid': g, 'rows': [{**{k: v for k, v in r.items() if k not in ('a', 'said')}, 'held': r['acts'][0]['held'], 'ops': r['acts'][0]['ops'], **({'wait': r['acts'][0]['wait']} if 'wait' in r['acts'][0] else {})} for r in rs]}
                    for s, g, rs in zip(x.steps, start, steps)]}
     site.write(f'assets/academy/{l["name"]}.json', json.dumps(d, separators=(',', ':')))
@@ -201,7 +201,7 @@ def lessons(site, put):
                     a, shows, clicks = told(w, r)
                     do.append({'t': line(a), 'shows': f'<span class="to" aria-hidden="true">→</span><span class="sr">: </span><span class="scr">{html.escape(shows)}</span>' if shows else '', 'clicks': html.escape(clicks)})
                 shot = shots.get(s['id'])
-                steps.append({'id': s['id'], 'h': q['h'], 't': q['t'], 'tip': q.get('tip'), 'do': do, 'img': up + site.asset(shot, 'screens') if shot else '', 'alt': html.escape(w['shot'].replace('{h}', plain(q['h'])), quote=True)})
+                steps.append({'id': s['id'], 'h': q['h'], 't': q['t'], 'pc': {'h': w['pc_h'], 'list': q['pc']} if q.get('pc') else None, 'tip': q.get('tip'), 'do': do, 'img': up + site.asset(shot, 'screens') if shot else '', 'alt': html.escape(w['shot'].replace('{h}', plain(q['h'])), quote=True)})
             all_, pairs = takes(site, l, lang, here, w)
             keep = {k for p in x.data.get('compare') or [] for k in p}
             src = x.data.get('from')
@@ -209,11 +209,15 @@ def lessons(site, put):
             facts = [(w['f']['minutes'], w['f']['min'].replace('{n}', str(x.data['minutes']))), (w['f']['hard'], w['f']['hards'][x.data['hard'] - 1]), (w['f']['bpm'], f'{x.data["bpm"]} BPM')]
             if x.data['key']:
                 facts.append((w['f']['key'], w['f']['keys'][x.data['key']]))
-            facts = [{'k': k, 'v': html.escape(v)} for k, v in facts] + [{'k': w['f']['tracks'], 'v': ' '.join(trk(q) for q in l['tracks'])}]
+            facts = [{'k': k, 'v': html.escape(v)} for k, v in facts] + ([{'k': w['f']['tracks'], 'v': ' '.join(trk(q) for q in l['tracks'])}] if l['tracks'] else [])
             near = lambda k: {'to': site.up(here) + prefix + site.lessons[k]['path'], 'h': f'{k}. {plain(site.lessons[k]["x"].data["text"][lang]["title"])}'} if k is not None else None
             values = ''.join(f'<tr><td>{trk(a) or html.escape(w["all_t"])}</td><td><span class="scr">{html.escape("HOME" if b == "TEMPO" else b)}</span></td><td><span class="scr">{html.escape(c)}</span></td><td><span class="scr">{html.escape(v)}</span></td></tr>' for a, b, c, v in made['values'])
             sounds = ''.join(f'<tr><td>{trk(q)}</td><td><span class="scr">{html.escape(l["sounds"][q]["engine"])}</span></td><td><span class="scr">{html.escape(l["sounds"][q]["preset"])}</span></td></tr>' for q in l['tracks'] if q in l['sounds'])
-            changed = made['tracks'] != made['before']
+            after = grids(site, lang, here, made['tracks']) if made['tracks'] != made['before'] else ''
+            more = {str(x.data.get('pattern', 7)): after, **{p: grids(site, lang, here, g) for p, g in made.get('more', {}).items()}} if made.get('more') else {}
+            if more:                              # (several patterns: each under its number)
+                after = ''.join(f'<h3 class="pno"><span class="scr">PATTERN {p}</span></h3>{g}' for p, g in sorted(more.items(), key=lambda q: int(q[0])) if g)
+            song = ''.join(f'<tr><td>{i + 1}</td><td><span class="scr">PATTERN {p}</span></td><td>{k}</td><td>{" ".join(trk(q) for q in m)}</td></tr>' for i, (p, k, m) in enumerate(made.get('song', [])))
             ctx.update(t=t, w=w, n=n, title=t['title'], short=t['short'], goal=t['goal'], lead=t['lead'], result=t['result'], mistakes=t['mistakes'], more=t['more'], steps=steps, facts=facts,
                        level=w['level'].replace('{n}', str(x.data['level'])) + ': ' + level['h'], lesson=w['lesson'].replace('{n}', str(n)),
                        crumbs_=[{'to': site.to(p, lang, here), 't': site.s(lang, 'nav.' + p)} for p in ('home', 'academy')],
@@ -221,7 +225,7 @@ def lessons(site, put):
                        others={'list': [{**v, 'tt': html.escape(f'{plain(t["title"])}: {v["n"]}', quote=True)} for k, v in all_.items() if k != 'result' and k not in keep]} if any(k != 'result' and k not in keep for k in all_) else None,
                        pairs={'list': pairs} if pairs else None,
                        before={'t': w['from_n'].replace('{n}', str(src)).replace('{to}', f'file:{prefix}{site.lessons[src]["path"]}'), 'grid': grids(site, lang, here, made['before'])} if src is not None else None, empty=src is None,
-                       after=grids(site, lang, here, made['tracks']) if changed else '', values=values, sounds=sounds, prev=near(order[i - 1] if i else None), next=near(order[i + 1] if i + 1 < len(order) else None),
+                       after=after, song=song, needs={'list': t['need']} if t.get('need') else None, values=values, sounds=sounds, prev=near(order[i - 1] if i else None), next=near(order[i + 1] if i + 1 < len(order) else None),
                        overview=site.to('academy', lang, here), say=json.dumps({'play': site.s(lang, 'ui.play'), 'stop': site.s(lang, 'ui.stop'), 'fail': w['fail']}, ensure_ascii=False).replace("'", '&#39;'),
                        lab=json.dumps({'name': x.slug, 'data': f'{up}assets/academy/{l["name"]}.json', 'player': f'{up}lesson/player.js', 'compare': src is not None, 'w': w['lab']}, ensure_ascii=False).replace('&', '&amp;').replace("'", '&#39;'))
             langs = {k: site.langs[k]['lang']['prefix'] + l['path'] for k in site.langs if site.exists('academy', k)}

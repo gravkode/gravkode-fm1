@@ -121,7 +121,30 @@
   "bpm": "Tempo",
   "key": "Tonalidad",
   "keys": {
-   "A minor": "la menor"
+   "C minor": "do menor",
+   "C sharp minor": "do sostenido menor",
+   "D minor": "re menor",
+   "E flat minor": "mi bemol menor",
+   "E minor": "mi menor",
+   "F minor": "fa menor",
+   "F sharp minor": "fa sostenido menor",
+   "G minor": "sol menor",
+   "G sharp minor": "sol sostenido menor",
+   "A minor": "la menor",
+   "B flat minor": "si bemol menor",
+   "B minor": "si menor",
+   "C major": "do mayor",
+   "C sharp major": "do sostenido mayor",
+   "D major": "re mayor",
+   "E flat major": "mi bemol mayor",
+   "E major": "mi mayor",
+   "F major": "fa mayor",
+   "F sharp major": "fa sostenido mayor",
+   "G major": "sol mayor",
+   "G sharp major": "sol sostenido mayor",
+   "A major": "la mayor",
+   "B flat major": "si bemol mayor",
+   "B major": "si mayor"
   },
   "tracks": "Pistas"
  },
@@ -207,10 +230,20 @@
   "rest": "Escucha",
   "silent": "No suena nada: pulsa PLAY.",
   "hold": "Ese botón ya está sujeto. Haz lo otro.",
-  "fail": "El emulador no se ha encendido. Recarga la página o ábrela en otro navegador: Chrome, Edge, Firefox o Safari."
+  "fail": "El emulador no se ha encendido. Recarga la página o ábrela en otro navegador: Chrome, Edge, Firefox o Safari.",
+  "pc": "Esto no lo puede hacer el emulador: hazlo con una FM-1 de verdad. Léelo y sigue."
  },
  "prog": {
   "done": "Hecha",
   "at": "Paso {n} de {m}"
- }
+ },
+ "need_h": "Qué necesitas",
+ "pc_h": "Fuera de la FM-1",
+ "song_h": "La canción",
+ "song_th": [
+  "Fila",
+  "Patrón",
+  "Repeticiones",
+  "En silencio"
+ ]
 }

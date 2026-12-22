@@ -43,6 +43,17 @@ int app_host_cmd(const char *cmd, const char *a, const char *b, const char *c, c
         preset_apply(t, engine, id);
         return 1;
     }
+    if (!strcmp(cmd, "grid")) {              /* (1.7) the pattern on the screen, each track's steps on (docs/tools/lesson.py) */
+        printf("  grid: P%u", seq.pattern + 1u);
+        for (uint32_t t = 0; t < SEQ_TRACKS; t++) {
+            printf(" %s=", TRACK_NAME[t]);
+            for (uint32_t i = 0, n = 0; i < seq.pat.track[t].length; i++)
+                if (seq.pat.track[t].step[i].on)
+                    printf(n++ ? ",%u" : "%u", i + 1u);
+        }
+        printf("\n");
+        return 1;
+    }
     if (!strcmp(cmd, "preset_fail")) { preset_store_test_fail(atoi(a)); return 1; }
     if (!strcmp(cmd, "link_set")) {          /* (1.6) link_set ON OVER: GLO's LINK, its knobs' choices at once */
         link.r.on = (uint8_t)atoi(a);

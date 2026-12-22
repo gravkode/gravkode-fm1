@@ -11,7 +11,7 @@
  *   await fm1.loadPattern(bytes, 1); await fm1.reset(); fm1.mute(true); fm1.close();
  *   await fm1.keep("a"); await fm1.back("a");  // the whole FM-1 as it was, sound and all (lesson_worklet.js)
  *   await fm1.run([[0, "enc", 0, 3], [400]]);  // input played at once and unheard, by the FM-1's own clock
- *   const fm1 = new Lesson(iframe, { from: { settings, files } });   // an FM-1 that has something in it already
+ *   const fm1 = new Lesson(iframe, { from: { settings, files, pattern } });   // an FM-1 that has something in it already
  *   fm1.stick(["HOME"]);                       // one click holds these down, another lets go (for one hand and a mouse)
  *   const off = fm1.on("said", ({ text }) => ...);      // events: said, state, frame, ready, input
  *
@@ -147,8 +147,9 @@ export class Lesson {
     if (this.from && this.from.files && !this.filled) {            // (the pattern on the screen would be saved over its file: another first)
       this.filled = true;
       this.hush(true);
-      const files = Object.entries(this.from.files), pattern = files.map(([i]) => +i).find((i) => i < 16);
-      if (pattern !== undefined) await this.choosePattern(pattern === 15 ? 1 : pattern + 2);
+      const files = Object.entries(this.from.files), taken = files.map(([i]) => +i).filter((i) => i < 16), pattern = this.from.pattern ? this.from.pattern - 1 : taken[0];
+      const free = [...Array(16).keys()].reverse().find((i) => i !== pattern && !taken.includes(i));
+      if (pattern !== undefined && free !== undefined) await this.choosePattern(free + 1);
       for (const [i, bytes] of files) await this.files.write(+i, bytes);
       if (pattern !== undefined) await this.choosePattern(pattern + 1);
       await sleep(300);

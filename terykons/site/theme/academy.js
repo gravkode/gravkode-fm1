@@ -152,16 +152,16 @@
       ui.hint.textContent = ''; ui.hint.className = 'hint line'; ui.hint.style.setProperty('--p', Math.min(100, 100 * h.rest / h.of).toFixed(0) + '%');
     } else { ui.hint.className = 'hint'; ui.hint.textContent = t; }
     if (now && (t || h && h.of)) { if (ui.hint.parentNode !== now) now.append(ui.hint); } else ui.hint.remove();
-    ui.act.innerHTML = now ? now.innerHTML : ''; if (!now) ui.act.textContent = v.busy ? W.busy : W.done;
-    ui.act.className = now ? 'act' : 'act good'; ui.on.hidden = !v.done || v.busy || v.before || !!ui.end; ui.on.textContent = v.last ? W.finish : W.next;
-    var said = v.before ? W.was_t : v.busy ? W.busy : v.done ? W.done : h && (h.extra || h.wrong || h.stray || h.silent) ? t : '';
+    ui.act.innerHTML = now ? now.innerHTML : ''; if (!now) ui.act.textContent = v.busy ? W.busy : v.rows ? W.done : W.pc;
+    ui.act.className = now || !v.rows ? 'act' : 'act good'; ui.on.hidden = !v.done || v.busy || v.before || !!ui.end; ui.on.textContent = v.last ? W.finish : W.next;
+    var said = v.before ? W.was_t : v.busy ? W.busy : v.done ? v.rows ? W.done : W.pc : h && (h.extra || h.wrong || h.stray || h.silent) ? t : '';
     if (ui.say.textContent !== said) ui.say.textContent = said;
-    ui.say.classList.toggle('good', v.done && !v.busy && !v.before);
+    ui.say.classList.toggle('good', v.done && !!v.rows && !v.busy && !v.before);
     ui.next.textContent = v.done ? v.last ? W.finish : W.next : W.skip;
     ui.next.classList.toggle('go', v.done);
     ui.prev.disabled = v.busy || v.before || v.step === 0;
     ui.next.disabled = ui.again.disabled = v.busy || v.before;
-    ui.show.disabled = v.busy && !v.showing || v.before;
+    ui.show.disabled = v.busy && !v.showing || v.before || !v.rows;
     ui.show.textContent = v.showing ? W.enough : W.show;
     if (ui.ab) { ui.was.disabled = ui.now.disabled = v.busy || v.showing; ui.was.setAttribute('aria-pressed', String(v.before)); ui.now.setAttribute('aria-pressed', String(!v.before)); }
     if (!v.busy && !v.before && (last.step !== v.step || last.done !== v.done)) {

@@ -55,8 +55,12 @@ A lesson is **one file**, `docs/content/academy/NN-slug.json`. Its page in four 
 | `takes` | recordings. `after`: a step's `id` or `"start"`; `do`: actions before `PLAY`, not part of the lesson; `play`: actions while it plays, with `wait N bars` between; `bars`. One named `result` is needed: it stands at the top of the page |
 | `compare` | pairs of takes to switch between while they play: they are recorded once more as seamless loops |
 | `tries` | what the text claims beside the steps (a mistake, an experiment), done after a step and forgotten. **A claim about the FM-1 without one is a guess** |
+| `pattern` | the pattern the lesson is about, 7 if not told. Its grid is on the page; the others of 7 to 16 a lesson fills are shown too, each under its number, and so is the song, if the lesson writes one |
+| `demos` | `true` if a lesson with `from` plays the demos (patterns 1 to 6): the emulator then gets them too. A new FM-1 has them anyway |
 | `unsaved` | `true` if the lesson does not end with `SAVE` |
 | `text` | per language: `title`, `short`, `goal`, `lead`, `result`, `steps` (`{"id": {"h", "t", "tip"}}`, `tip` if any), `mistakes`, `more`, `takes` (their names). Marks as in a chapter: `` `CUTOFF` ``, `[[K1]]`, `**bold**` |
+| `text`, `need` | if anything beside the FM-1 is needed (a computer, a cable, a program): a list, shown under the goal |
+| `text`, a step's `pc` | what is done away from the FM-1, on a computer or a phone: a list of lines, a program's words in **bold**. Such a step may have an empty `do`; the interactive lesson then says so and goes on. Facts about other programs come from their own documentation, never from memory |
 
 **An action** is what a hand does in one go, then ` = ` and what the FM-1 says at its end, word for word (its screen reader's words):
 

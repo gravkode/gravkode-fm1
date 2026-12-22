@@ -121,7 +121,30 @@
   "bpm": "Tempo",
   "key": "Key",
   "keys": {
-   "A minor": "A minor"
+   "C minor": "C minor",
+   "C sharp minor": "C sharp minor",
+   "D minor": "D minor",
+   "E flat minor": "E flat minor",
+   "E minor": "E minor",
+   "F minor": "F minor",
+   "F sharp minor": "F sharp minor",
+   "G minor": "G minor",
+   "G sharp minor": "G sharp minor",
+   "A minor": "A minor",
+   "B flat minor": "B flat minor",
+   "B minor": "B minor",
+   "C major": "C major",
+   "C sharp major": "C sharp major",
+   "D major": "D major",
+   "E flat major": "E flat major",
+   "E major": "E major",
+   "F major": "F major",
+   "F sharp major": "F sharp major",
+   "G major": "G major",
+   "G sharp major": "G sharp major",
+   "A major": "A major",
+   "B flat major": "B flat major",
+   "B major": "B major"
   },
   "tracks": "Tracks"
  },
@@ -207,10 +230,20 @@
   "rest": "Listen",
   "silent": "It is quiet: press PLAY.",
   "hold": "That button is held for you. Do the other part.",
-  "fail": "The emulator did not start. Reload the page, or open it in another browser: Chrome, Edge, Firefox or Safari."
+  "fail": "The emulator did not start. Reload the page, or open it in another browser: Chrome, Edge, Firefox or Safari.",
+  "pc": "The emulator cannot do this one: do it with a real FM-1. Read it and go on."
  },
  "prog": {
   "done": "Done",
   "at": "Step {n} of {m}"
- }
+ },
+ "need_h": "What you need",
+ "pc_h": "Away from the FM-1",
+ "song_h": "The song",
+ "song_th": [
+  "Row",
+  "Pattern",
+  "Repeats",
+  "Muted"
+ ]
 }
