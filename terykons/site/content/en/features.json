@@ -1,0 +1,175 @@
+{
+ "title": "What an FM-1 can do with Terykons",
+ "description": "What Terykons gives the FM-1: {n_synth} synth engines, a sequencer with locks, songs, a mixer, effects, LIVE, USB audio, MIDI and Ableton Link.",
+ "lead": "Everything here runs on the instrument itself. The ranges and names come from the firmware.",
+ "groups": [
+  {
+   "id": "sound",
+   "to": "engines",
+   "s": "osc",
+   "h": "Sound",
+   "t": "Four synth tracks and four drum tracks, each with an engine, a tone and a character of its own.",
+   "b": "All the engines",
+   "list": [
+    {
+     "h": "{n_engines} Plaits engines",
+     "t": "{n_synth} to choose from on a synth track, {n_drum} on a drum track. Analogue, FM, wavetables, physical models, grains, speech."
+    },
+    {
+     "h": "A filter of six types",
+     "t": "`LP`, `BP`, `HP`, `LADDER`, `ACID` and `DIRTY`, opened by the envelope, the keyboard and velocity."
+    },
+    {
+     "h": "Drive and drift",
+     "t": "`WARM`, `TUBE`, `TAPE`, `DIRTY`, and `DRIFT` for the small unsteadiness of old hardware."
+    },
+    {
+     "h": "Sub and unison",
+     "t": "A sub oscillator one or two octaves down, up to four voices in unison spread across the stereo field."
+    },
+    {
+     "h": "{n_sounds} factory sounds",
+     "t": "Four banks: Factory, Club, Warm, Industrial. And 64 places for your own."
+    },
+    {
+     "h": "Keys that feel your hand",
+     "t": "How hard you strike sets the level; pressing a held note opens its filter."
+    }
+   ]
+  },
+  {
+   "id": "sequencer",
+   "to": "sequencer",
+   "s": "seq-steps",
+   "h": "Sequencer",
+   "t": "A step remembers more than a note: it can have its own knobs, its own sound and its own sense of time.",
+   "b": "How a step plays",
+   "list": [
+    {
+     "h": "Up to 64 steps a track",
+     "t": "Every track has a length, a speed from 1/16 to 1/2 and a swing of 50–75% of its own."
+    },
+    {
+     "h": "Parameter locks",
+     "t": "Hold a step, turn a knob. Up to 512 locks a pattern; `SLIDE` glides from one to the next."
+    },
+    {
+     "h": "Time your way",
+     "t": "`MICRO` moves a step by up to half a sixteenth, `RATCHET` plays it 2, 3, 4, 6 or 8 times."
+    },
+    {
+     "h": "Conditions and chance",
+     "t": "A step can play every other time, only in a fill, or with a chance of 5 to 95%."
+    },
+    {
+     "h": "Live and step recording",
+     "t": "Play to the metronome or enter notes one at a time. Knob moves are recorded with the notes."
+    },
+    {
+     "h": "Variations and undo",
+     "t": "`RANDOM` changes notes, velocity and sound by as much as you turn. [[HOME+SEQ]] brings it back."
+    }
+   ]
+  },
+  {
+   "id": "song",
+   "to": "song",
+   "s": "song",
+   "h": "Patterns and songs",
+   "t": "From a two-bar loop to a whole song without leaving the instrument.",
+   "b": "How to build a song",
+   "list": [
+    {
+     "h": "16 patterns",
+     "t": "The next one comes in when the longest track has come round, so the change is always in time."
+    },
+    {
+     "h": "A pattern with its own sounds",
+     "t": "A pattern can own its sounds, mixer, effects, master and tempo, and give the song its own back afterwards."
+    },
+    {
+     "h": "A chain in a second",
+     "t": "Hold [[HOME]] and press patterns in the order you want: they go round."
+    },
+    {
+     "h": "Song Mode",
+     "t": "Up to 64 rows: a pattern, 1 to 32 repeats and the tracks that rest."
+    }
+   ]
+  },
+  {
+   "id": "mix",
+   "to": "signal",
+   "s": "mixer",
+   "h": "Mix and master",
+   "t": "The full road from a track to the speaker, with room for the lows and for the air.",
+   "b": "The signal path, drawn",
+   "list": [
+    {
+     "h": "An eight-track mixer",
+     "t": "Level, send, pan, width and a DJ filter on each. Levels and peaks are on the screen."
+    },
+    {
+     "h": "Sidechain on each track",
+     "t": "Any track can duck any other: depth, threshold, attack, release, from 1:1 to 20:1."
+    },
+    {
+     "h": "`HALL`, `TAPE` and `ECHO`",
+     "t": "A reverb with tape colours and an echo locked to the tempo."
+    },
+    {
+     "h": "`MASTER`, `GLUE`, `EQ`",
+     "t": "Saturation, a compressor for the whole mix and three bands of tone, with a soft limiter at the end."
+    }
+   ]
+  },
+  {
+   "id": "live",
+   "to": "live",
+   "s": "live",
+   "h": "LIVE",
+   "t": "A page for playing to people: what matters is under four knobs.",
+   "b": "Open LIVE",
+   "list": [
+    {
+     "h": "Two scenes and a morph",
+     "t": "`MORPH` takes the mix, the sounds and the effects from scene A to scene B."
+    },
+    {
+     "h": "Four macros",
+     "t": "Each knob drives up to four parameters, each with its own depth."
+    },
+    {
+     "h": "Mute groups",
+     "t": "Four sets of tracks on keys 5–8: a break or a drop with one touch."
+    }
+   ]
+  },
+  {
+   "id": "connect",
+   "to": "usb",
+   "s": "usb",
+   "h": "Connections",
+   "t": "The FM-1 plays alone and keeps time with the others.",
+   "b": "USB audio",
+   "list": [
+    {
+     "h": "USB audio: 10 and 2",
+     "t": "Ten channels to the computer: the mix and the eight tracks. Two back, to the FM-1's speaker."
+    },
+    {
+     "h": "MIDI",
+     "t": "USB and Bluetooth both ways, a TRS jack for input. CCs turn the knobs and are recorded into the pattern."
+    },
+    {
+     "h": "Ableton Link",
+     "t": "A shared tempo, beat and start with Live, apps on a phone and other FM-1s."
+    },
+    {
+     "h": "Files in the browser",
+     "t": "The Companion keeps patterns, sounds, the song and settings in one archive and puts them back."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{{>top}}
+<section class="sec tight"><div class="wrap"><nav aria-label="{{!s ui.on_page}}"><ul class="jump">{{#groups}}<li><a href="#{{&id}}">{{h}}</a></li>{{/groups}}</ul></nav></div></section>
+{{#groups}}<section class="sec{{#seam}} seam{{/seam}}" id="{{&id}}"><div class="wrap"><div class="chapter">
+  <div class="stack at"><h2>{{h}}</h2><p class="lead">{{t}}</p><div>{{!screen $s}}</div><p class="acts"><a class="btn" {{!href $to}}>{{b}}</a></p></div>
+  <dl class="facts">{{#list}}<div><dt>{{h}}</dt><dd>{{t}}</dd></div>{{/list}}</dl>
+</div></div></section>
+{{/groups}}

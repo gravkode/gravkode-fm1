@@ -1,0 +1,12 @@
+{{>top}}
+<section class="sec tight fire" id="map"><div class="wrap">
+  <nav class="mine-path" aria-label="{{@title}}">{{#blocks}}<div class="room r{{&_n}}"><h2>{{g}}</h2><ol>{{#list}}<li><a href="#{{&id}}" data-b="{{&id}}">{{n}}</a></li>{{/list}}</ol></div>{{/blocks}}</nav>
+</div></section>
+<section class="sec tight"><div class="wrap">
+  <div class="oneby" data-w="oneby" data-all="{{@all}}" data-one="{{@one}}">
+  {{#blocks}}{{#list}}<article class="blkinfo" id="{{&id}}"><div><p class="tagline"><span class="scr">{{n}}</span> {{go}}</p><h2>{{h}}</h2><p>{{t}}</p><div class="box tip"><p class="bt">{{try_h}}</p><p>{{try}}</p></div>
+    <p class="acts">{{&links}}</p></div><div>{{&table}}</div></article>{{/list}}{{/blocks}}
+  </div>
+</div></section>
+<section class="sec seam" id="order"><div class="wrap"><div class="intro"><h2>{{order_h}}</h2></div><div class="split top"><ul class="ticks">{{#order}}<li>{{.}}</li>{{/order}}</ul><div class="stack"><p>{{drums}}</p></div></div>
+  <div class="parts below">{{!dg 02-signal-flow}}</div></div></section>

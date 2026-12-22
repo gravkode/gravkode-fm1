@@ -1,0 +1,169 @@
+{
+ "title": "Control map",
+ "description": "An interactive M-VAVE FM-1 panel with Terykons: what every button, knob and key does when tapped, held or combined.",
+ "lead": "Press any button or knob to see what it is for, and what a tap, a hold and a combination do.",
+ "mode": "What the keys do",
+ "enter": "How to get there",
+ "pick": "Choose a control",
+ "all": "Show everything as a list",
+ "one": "Show one at a time",
+ "g": {
+  "tap": "Tap",
+  "hold": "Hold",
+  "combo": "With another control",
+  "turn": "Turn",
+  "key": "Press a key",
+  "pages": "On each page"
+ },
+ "th": {
+  "do": "Action",
+  "res": "What happens",
+  "where": "Where"
+ },
+ "more": "In the manual",
+ "book": "All the combinations by theme",
+ "white": "White keys",
+ "black": "Black keys",
+ "modes": [
+  {
+   "id": "play",
+   "n": "Notes",
+   "enter": "This is how the FM-1 starts. [[HOME]] brings you back from the steps.",
+   "t": "The keys play the chosen track, from F3 up. [[OCT-]] and [[OCT+]] shift by an octave."
+  },
+  {
+   "id": "steps",
+   "n": "Steps",
+   "enter": "[[SEQ]]",
+   "t": "White keys set steps 1–16, black keys 1–8 choose the track. [[OCT+]] goes to the next sixteen."
+  },
+  {
+   "id": "patterns",
+   "n": "Patterns",
+   "enter": "Hold [[HOME]]",
+   "t": "White keys choose pattern 1–16. Several in a row make a chain."
+  },
+  {
+   "id": "mixer",
+   "n": "Mixer",
+   "enter": "[[SEL]]",
+   "t": "White keys 1–8 mute the tracks, black keys 1–8 solo them."
+  },
+  {
+   "id": "live",
+   "n": "LIVE",
+   "enter": "[[HOME+SEL]]",
+   "t": "1 and 2 are scenes, 3 switches LIVE, 4 opens `MAP`, 5–8 are mute groups, 9–16 mutes. The black keys play notes."
+  },
+  {
+   "id": "song",
+   "n": "Song",
+   "enter": "[[HOME]] four times",
+   "t": "White keys give the row its pattern, black keys 1–8 mute tracks in it."
+  },
+  {
+   "id": "save",
+   "n": "Places for sounds",
+   "enter": "Hold [[SAVE]]",
+   "t": "A white key keeps the track's sound in one of 64 places, 16 a page. [[OCT+]] turns the page."
+  }
+ ],
+ "c": {
+  "HOME": {
+   "doc": "patterns",
+   "t": "Home: the terricons, tempo, pattern and song; held, everything about patterns."
+  },
+  "SEL": {
+   "doc": "mixer",
+   "t": "The mixer, five pages. Held while playing it gives a fill; with [[HOME]] it opens LIVE."
+  },
+  "ENV": {
+   "doc": "envelopes-lfo",
+   "t": "The synth's envelope: how a note begins, lives and dies away."
+  },
+  "LFO": {
+   "doc": "envelopes-lfo",
+   "t": "The slow motion of one of the synth's settings."
+  },
+  "EDIT": {
+   "doc": "sound-path",
+   "t": "The chosen track's sound pages. Held, it opens a step's own settings and clears locks."
+  },
+  "GLO": {
+   "doc": "settings",
+   "t": "Settings: voices, MIDI, USB, Bluetooth, Link, screen, demos, diagnosis."
+  },
+  "FX": {
+   "doc": "effects",
+   "t": "Space and master: reverb, echo, drive, `GLUE`, `EQ`."
+  },
+  "SAVE": {
+   "doc": "data",
+   "t": "Saves everything. Held, it shows 64 places for your sounds."
+  },
+  "ARP": {
+   "doc": "arp",
+   "t": "The track's arpeggiator, and `RANDOM`."
+  },
+  "SEQ": {
+   "doc": "steps",
+   "t": "Steps. Held, it sets the length, copies the track and locks a knob on every step."
+  },
+  "PLAY": {
+   "doc": "first-steps",
+   "t": "Start and stop. On `SONG` it plays the song."
+  },
+  "REC": {
+   "doc": "recording",
+   "t": "Recording: step by step while stopped, live while playing, and a song on the `SONG` page."
+  },
+  "OCT-": {
+   "doc": "controls",
+   "t": "An octave down. In the steps the page before; with [[HOME]] or [[SEQ]] it copies."
+  },
+  "OCT+": {
+   "doc": "controls",
+   "t": "An octave up. In the steps the next page; with [[HOME]] or [[SEQ]] it pastes."
+  },
+  "K1": {
+   "doc": "controls",
+   "t": "The page's first knob. Its name is always at the bottom of the screen."
+  },
+  "K2": {
+   "doc": "controls",
+   "t": "The page's second knob."
+  },
+  "K3": {
+   "doc": "controls",
+   "t": "The page's third knob."
+  },
+  "K4": {
+   "doc": "controls",
+   "t": "The page's fourth knob. With [[HOME]] held it goes through the patterns."
+  },
+  "SELECT": {
+   "doc": "controls",
+   "t": "Chooses the track. On `SONG` it chooses the row, and with a button held it goes through that button's pages."
+  },
+  "PRESET": {
+   "doc": "presets",
+   "t": "The list of sounds, each heard at once. With a step held it gives that step a sound of its own."
+  },
+  "ALGORITHM": {
+   "doc": "engines",
+   "t": "The track's engine. With a step held it changes the step's condition."
+  },
+  "MASTER": {
+   "doc": "controls",
+   "t": "The volume of the speaker and headphones. It does not touch USB recording."
+  },
+  "white_keys": {
+   "doc": "controls",
+   "t": "Sixteen keys: notes, steps, patterns, mutes or scenes, by mode."
+  },
+  "black_keys": {
+   "doc": "controls",
+   "t": "Eleven keys: notes, and the first eight are always the tracks S1–S4, D1–D4."
+  }
+ }
+}

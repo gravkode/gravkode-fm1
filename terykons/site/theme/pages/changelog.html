@@ -1,0 +1,6 @@
+{{>top}}
+<section class="sec tight"><div class="wrap">
+  <ol class="log wide">{{#items}}<li id="v{{&v}}"{{#big}} class="big"{{/big}}><b class="v">{{&v}}</b><div><h2>{{h}}</h2><p>{{t}}</p>
+    <p class="lk">{{#to}}<a {{!href $to}}>{{see}}</a>{{/to}}<a href="{{!repo /releases/tag/v}}{{&v}}">{{full}}</a><time datetime="{{&date}}">{{&date}}</time></p></div></li>{{/items}}</ol>
+  <div class="cell quiet older"><h2>{{older}}</h2><p>{{older_t}}</p><p class="acts"><a class="btn" href="{{!repo /releases}}">{{!icon github}}GitHub</a></p></div>
+</div></section>

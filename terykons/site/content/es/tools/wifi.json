@@ -1,0 +1,30 @@
+{
+ "title": "Wi-Fi para el FM-1", "description": "Dale tu red Wi-Fi al FM-1 por el cable USB. La contraseña va solo al FM-1.",
+ "t": {
+  "title": "Dale tu red al FM-1",
+  "intro": "Conecta el FM-1 por USB y elige aquí la red. El FM-1 la recordará y desde entonces se conectará solo.",
+  "safe": "La contraseña va al FM-1 por el cable. No se envía a ningún servidor y esta página no la guarda.",
+  "connect": "Conectar con el FM-1", "connecting": "Buscando el FM-1…",
+  "nomidi": "Este navegador no tiene Web MIDI. Abre la página en Chrome o Edge, en un ordenador.",
+  "denied": "El navegador no permitió el MIDI. Permítelo para este sitio (el icono junto a la dirección) y pulsa «Conectar» otra vez.",
+  "nofm1": "No se encuentra el FM-1. Comprueba el cable USB, cierra otros programas que usen el FM-1 y pulsa «Conectar» otra vez.",
+  "nowifi": "El firmware de este FM-1 no tiene Wi-Fi. Instala antes la versión más nueva.",
+  "lost": "El FM-1 ha desaparecido. Conecta el cable USB y pulsa «Conectar».",
+  "nowh": "Ahora", "turnon": "Encender el Wi-Fi", "turnoff": "Apagar el Wi-Fi",
+  "st_off": "El Wi-Fi está apagado", "st_starting": "El Wi-Fi se está encendiendo…", "st_on": "El Wi-Fi está encendido, sin red todavía", "st_joining": "Conectando con {n}…",
+  "st_address": "Conectado a {n}, esperando una dirección…", "st_connected": "Conectado a {n}", "st_failed": "Sin conexión",
+  "address": "Dirección {ip}, señal {s}", "good": "buena", "fair": "media", "weak": "débil",
+  "why_radio": "La radio no se encendió. Apaga el FM-1 y enciéndelo.", "why_notfound": "No se encontró la red. Acércate al router y busca otra vez.",
+  "why_noanswer": "El router no respondió. Prueba otra vez.", "why_notlet": "El router no dejó entrar al FM-1.",
+  "why_handshake": "El router cortó la conexión. Comprueba la contraseña y prueba otra vez.", "why_wrong": "Parece que la contraseña no es correcta. Escríbela otra vez.",
+  "why_lost": "Se perdió la red. El FM-1 lo sigue intentando.", "why_noaddress": "El router no dio ninguna dirección.",
+  "netsh": "Redes cercanas", "scan": "Buscar otra vez", "scanning": "Buscando redes…", "none": "No se encontraron redes.",
+  "band": "El FM-1 solo oye redes de 2,4 GHz. Si falta la tuya, activa los 2,4 GHz en el router.",
+  "open": "sin contraseña", "signal": "señal {s}", "hidden_": "Otra red…", "ssid": "Nombre de la red", "pass": "Contraseña", "show": "Mostrar la contraseña",
+  "join": "Conectar", "cancel": "Cancelar", "e_name": "Escribe el nombre de la red.", "e_pass": "Una contraseña Wi-Fi tiene de 8 a 63 caracteres.",
+  "refused": "El FM-1 no oyó {n}. Comprueba el nombre, acércate al router y busca otra vez.",
+  "kepth": "Redes que recuerda", "keptwhy": "El FM-1 se conecta a la que oiga de estas.", "use": "Conectar", "forget": "Olvidar", "forgetn": "Olvidar {n}", "joinn": "Conectar con {n}",
+  "note": "Al conectar se enciende también Ableton Link por Wi-Fi: en el FM-1 es GLO, la página LINK. ¿Sin router? Gira allí K2 hasta OWN WI-FI y conecta el móvil a la red propia del FM-1; su nombre y su contraseña están en la pantalla. Con un ordenador basta el cable: USB CABLE no necesita ninguna red.",
+  "back": "Ir al inicio de Terykons"
+ }
+}

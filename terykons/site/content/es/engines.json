@@ -1,0 +1,130 @@
+{
+ "title": "Motores de sonido",
+ "description": "Los {n_engines} motores de Mutable Instruments Plaits en el FM-1: cómo suena cada uno, para qué sirve, sus mandos y sus sonidos de fábrica.",
+ "lead": "{n_synth} motores para las pistas de sinte y {n_drum} para las de batería. Gira [[ALGORITHM]] y la pista pasa a ser otra cosa.",
+ "filter": "Mostrar motores",
+ "f_all": "Todos",
+ "f_synth": "Sinte S1–S4",
+ "f_drum": "Batería D1–D4",
+ "count": "Motores mostrados:",
+ "load": "Carga",
+ "load_of": "{n} de 5",
+ "inside": "Mandos, esquema, sonidos",
+ "sounds": "Sonidos de fábrica",
+ "how": "Cómo funciona",
+ "use": "Para qué sirve",
+ "try": "Pruébalo",
+ "dg": "Esquema del motor",
+ "load_h": "Lo que le cuesta al procesador",
+ "load_t": "Las barras comparan el peso de cada motor con los demás. Las pistas de sinte comparten cuatro voces, que se reparten como quieras en [[GLO]] `VOICES`. Si `CPU` en la pantalla sube mucho, elige un motor más ligero o baja `UNISON`.",
+ "e": {
+  "WAVESHAPE": {
+   "kind": "Una onda plegada",
+   "t": "Un triángulo pasa por un conformador y un plegador. `FOLD` suma armónicos capa a capa. Para leads que deben abrirse paso."
+  },
+  "FM 2-OP": {
+   "kind": "FM de dos operadores",
+   "t": "Un oscilador dobla el tono de otro. `INDEX` da brillo, `RATIO` armonía y `FEEDBACK` aspereza. Bajos elásticos y teclas cortas."
+  },
+  "ANALOG": {
+   "kind": "El sinte clásico",
+   "t": "Un pulso con hard sync y una sierra de forma variable, desafinados entre sí. El punto de partida cuando quieres un sinte sin más."
+  },
+  "MODAL": {
+   "kind": "Campanas, barras y placas",
+   "t": "Un banco de resonadores golpeados o excitados con ruido. `MATERIAL` va de la madera al metal. Toca una nota y resuena sola."
+  },
+  "GRAIN": {
+   "kind": "Granos con formantes",
+   "t": "Senos cortos que se reinician en cada ciclo de la nota y forman una vocal que nadie dijo. Texturas raras y efectos."
+  },
+  "ADDITIVE": {
+   "kind": "Sonido hecho de armónicos",
+   "t": "24 armónicos, más ocho de órgano en AUX. `PEAK` decide dónde se juntan y `BUMPS` cuántas cimas hay. Órganos y teclas de cristal."
+  },
+  "WAVETABLE": {
+   "kind": "Tablas de ondas",
+   "t": "Ocho bancos de 8 × 8 ondas y paso suave entre ellas. Un LFO lento en `ROW` da vida a una sola nota larga."
+  },
+  "CHORDS": {
+   "kind": "Un acorde con una tecla",
+   "t": "Cuatro notas de un acorde con la que pulsas. `CHORD` lo elige, `INVERSION` lo da la vuelta. Bloquéalos en los pasos y la pista toca una progresión."
+  },
+  "SPEECH": {
+   "kind": "Voz y palabras",
+   "t": "Vocales, la voz de los ordenadores viejos y palabras enteras. El más ligero de los motores de sinte."
+  },
+  "SWARM": {
+   "kind": "Un enjambre de osciladores",
+   "t": "Ocho sierras y senos, cada uno con su respiración. De un unísono compacto a una nube de granos. Pads anchos."
+  },
+  "NOISE": {
+   "kind": "Ruido con notas",
+   "t": "Ruido con reloj por dos filtros resonantes. Viento, vapor, olas y, con `RESONANCE` alto, hasta una melodía."
+  },
+  "PARTICLE": {
+   "kind": "Gotas y polvo",
+   "t": "Impulsos al azar golpean resonadores y se deshacen en un difusor. Lluvia en la mina, crujido de vinilo, un fondo vivo."
+  },
+  "STRING": {
+   "kind": "Una cuerda",
+   "t": "Modelo de cuerda pulsada o frotada. `DECAY` es cuánto resuena; `MATERIAL` la hace de nailon o de alambre."
+  },
+  "KICK": {
+   "kind": "Bombo analógico",
+   "t": "Modelo del circuito de las cajas de ritmos clásicas: un resonador golpeado. Grave suave y cola larga. En una pista de sinte hace de bajo."
+  },
+  "SNARE": {
+   "kind": "Caja analógica",
+   "t": "Unos resonadores y el ruido de la bordonera. `SNAPPY` mueve el equilibrio entre cuerpo y ruido."
+  },
+  "HI-HAT": {
+   "kind": "Charles metálico",
+   "t": "Seis ondas cuadradas y ruido filtrados. Con `DECAY` corto es un charles cerrado; con largo, abierto: bloquéalo en los pasos."
+  },
+  "VA VCF": {
+   "kind": "Analógico con su propio filtro",
+   "t": "Un oscilador con sub entra directo en el filtro resonante del motor, antes de la página `FILTER`. Bajos cálidos y líneas ácidas casi sin tocar nada."
+  },
+  "PHASE DIST": {
+   "kind": "Distorsión de fase",
+   "t": "Un seno leído a paso desigual. El sonido de los sintes japoneses de los ochenta: afilado, con resonancia sin filtro."
+  },
+  "6-OP FM 1": {
+   "kind": "Seis operadores, banco uno",
+   "t": "FM como la de un DX7, con 32 patches en `PATCH`. Nueve páginas rápidas para lo principal y, después, cada operador por separado."
+  },
+  "6-OP FM 2": {
+   "kind": "Seis operadores, banco dos",
+   "t": "Otros 32 patches de la misma FM. `BRIGHTNESS` abre los agudos; `ENVELOPE` estira o encoge todas las envolventes a la vez."
+  },
+  "6-OP FM 3": {
+   "kind": "Seis operadores, banco tres",
+   "t": "Los últimos 32 patches, 96 en total. El algoritmo, la realimentación y los niveles se pueden cambiar y guardar como sonido propio."
+  },
+  "TERRAIN": {
+   "kind": "Un paseo por un relieve",
+   "t": "Un punto recorre en elipse un paisaje y la altura se vuelve sonido. `RADIUS` ensancha la vuelta y el timbre crece como un monte. Pads que se mueven."
+  },
+  "STRING MCH": {
+   "kind": "Máquina de cuerdas",
+   "t": "Un acorde, un filtro y un ensemble en estéreo, como los teclados de los setenta. Una tecla y la sala respira."
+  },
+  "CHIPTUNE": {
+   "kind": "Consola de juegos",
+   "t": "Ondas cuadradas en acorde o en arpegio rápido, y un bajo triangular en AUX. `ARPEGGIO` decide cómo corren las notas."
+  },
+  "SYN KICK": {
+   "kind": "Bombo sintético",
+   "t": "Un seno que cae, con saturación. Más corto y duro que `KICK`; sostiene bien el techno."
+  },
+  "SYN SNARE": {
+   "kind": "Caja sintética",
+   "t": "Dos senos y ruido agudo. Un golpe directo y seco para electro y breakbeat."
+  },
+  "RING HAT": {
+   "kind": "Charles de anillo",
+   "t": "Ondas multiplicadas entre sí: un tintineo frío. `TONE` lo sube o lo baja."
+  }
+ }
+}

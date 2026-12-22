@@ -1,0 +1,71 @@
+{
+ "title": "Terykons — el M-VAVE FM-1 convertido en groovebox",
+ "description": "Firmware libre y gratuito para el M-VAVE FM-1: {n_synth} motores de síntesis y {n_drum} de percusión, ocho pistas, secuenciador con parameter locks, LIVE, Song Mode, diez canales de audio USB y Ableton Link.",
+ "h1": "Una groovebox dentro de tu FM-1",
+ "lead": "Terykons es un firmware libre y gratuito para el M-VAVE FM-1. Ocho pistas, secuenciador, efectos y canciones enteras en el propio instrumento, sin ordenador.",
+ "install_b": "Instalar", "try_b": "Probar en el navegador",
+ "listen": {"h": "Escucha", "t": "Cinco demos que ya vienen en el firmware.", "more": "Cómo están hechas"},
+ "sound": {
+  "h": "{n_synth} motores para sintes, {n_drum} para percusión",
+  "t": "Desde una onda analógica limpia hasta FM al estilo DX, cuerdas, granos y una voz que dice palabras. Son los motores de Mutable Instruments Plaits en un aparato de bolsillo.",
+  "t2": "Alrededor de cada uno: envolvente, LFO, filtro de seis tipos, drive, sub y unísono. Empieza con {n_sounds} sonidos de fábrica; hay 64 huecos para los tuyos.",
+  "b": "Todos los motores", "b2": "El recorrido del sonido", "alt": "Los nombres de los motores, de síntesis y de percusión"
+ },
+ "seq": {
+  "h": "Cada paso, con su propio carácter",
+  "t": "Mantén un paso, gira un mando y el sonido cambia solo en ese paso.",
+  "list": ["Parameter locks: hasta 512 por patrón, con deslizamientos de uno a otro", "Microtiming, ratchets de hasta ocho golpes, condiciones y probabilidad", "Hasta 64 pasos, con longitud, velocidad y swing propios en cada pista", "16 patrones, grabación en vivo, cadenas y deshacer"],
+  "b": "Cómo suena un paso", "a1": "La rejilla de pasos de ocho pistas en la pantalla del FM-1", "a2": "Un paso con valores propios en la página OSC"
+ },
+ "live": {
+  "h": "LIVE: toda la mezcla en cuatro mandos",
+  "t": "Captura las escenas A y B, y la vagoneta lleva el sonido de una a otra.",
+  "t2": "Al lado: filtro, espacio y calor, hasta cuatro asignaciones tuyas en cada mando y cuatro grupos de mute en las teclas.",
+  "b": "Abrir LIVE"
+ },
+ "song": {
+  "h": "Los patrones se vuelven canción",
+  "t": "Song Mode tiene hasta 64 filas. Cada una es un patrón, las veces que suena y las pistas que callan en él.",
+  "t2": "Escribe las filas con las teclas blancas, o pulsa REC y toca el arreglo en vivo: el FM-1 lo apunta.",
+  "b": "Cómo montar una canción", "a1": "La página SONG: cuatro filas con patrones, repeticiones y mutes"
+ },
+ "out": {
+  "h": "Toca solo. Y toca con todos.",
+  "t": "Un solo cable USB lleva el sonido, el MIDI y el tempo común.",
+  "cells": [
+   {"to": "usb", "h": "Diez canales hacia el DAW", "t": "La mezcla terminada y las ocho pistas por separado, a la vez y sin controladores en un Mac. El sonido del ordenador vuelve por el FM-1.", "b": "Audio USB"},
+   {"to": "midi", "h": "MIDI por tres vías", "t": "USB y Bluetooth en ambos sentidos, y la entrada TRS. Un controlador gira los mandos y la grabación los escribe en el patrón.", "b": "La tabla MIDI"},
+   {"to": "link", "h": "Ableton Link", "t": "Un tempo y un arranque comunes con Live, apps del móvil y otros FM-1: por cable, por tu router o en la red propia del FM-1.", "b": "Conectar Link"}
+  ]
+ },
+ "screens": {
+  "h": "Una pantalla donde se ve el sonido",
+  "t": "Imágenes reales del FM-1, píxel a píxel.",
+  "list": [
+   {"s": "seq", "t": "HOME: la mina, y sus montículos crecen con las notas de las pistas"}, {"s": "filter", "t": "El filtro dibuja su curva"}, {"s": "mixer", "t": "El mezclador muestra niveles y picos"}, {"s": "glue", "t": "GLUE: un compresor para toda la mezcla"},
+   {"s": "eq", "t": "EQ de tres bandas"}, {"s": "fx-hall", "t": "HALL es un lago subterráneo"}, {"s": "browser", "t": "El buscador de sonidos"}, {"s": "seq-notes", "t": "Las notas de una pista"},
+   {"s": "master", "t": "MASTER: el minero y su lámpara"}, {"s": "random", "t": "RANDOM varía las notas tanto como lo gires"}, {"s": "show", "t": "Un espectáculo que sigue la música"}, {"s": "theme", "t": "El color de la pantalla, a tu gusto"}
+  ]
+ },
+ "inst": {
+  "h": "Se instala desde el navegador",
+  "t": "Nada que descargar, nada que abrir. Si no te convence, puedes volver al firmware original de M-VAVE.",
+  "steps": ["Conecta el FM-1 al ordenador con un cable USB que lleve datos, no solo corriente.", "Abre la página de instalación en Chrome o Edge y permite el MIDI.", "Pulsa Instalar y no quites el cable hasta que el FM-1 se haya reiniciado."],
+  "b2": "¿Ya usas Terykons? Haz antes una copia"
+ },
+ "learn": {
+  "h": "Fácil de aprender",
+  "cells": [
+   {"to": "docs", "h": "Documentación", "t": "El manual, el inicio rápido y la chuleta: léelos aquí o llévate los PDF."},
+   {"to": "panel", "h": "Mapa de controles", "t": "Toca un botón o un mando y verás todo lo que hace."},
+   {"to": "emu", "h": "Emulador", "t": "El mismo firmware en una pestaña, con sonido y todos los botones."},
+   {"to": "faq", "h": "Preguntas frecuentes", "t": "Si es seguro, si se puede volver atrás, qué pasa con tus sonidos y patrones."}
+  ]
+ },
+ "news": {"h": "Novedades", "t": "Terykons crece deprisa. Cada versión lee los patrones, sonidos y ajustes de las anteriores.", "b": "Todos los cambios", "b2": "Escribir al autor"},
+ "credits": {
+  "h": "Créditos y licencias",
+  "list": ["Terykons es obra de **GRAVCODE**. Instagram: [@gravcode_](https://www.instagram.com/gravcode_).", "Los motores de sonido son de Mutable Instruments Plaits; la reverb y los colores de cinta, de Mutable Instruments Beads; su biblioteca, stmlib. Todo de Émilie Gillet, con licencia MIT. [Su código](https://github.com/pichenettes/eurorack).", "Construido sobre fm1-base, de Charles Vestal, y felucca-bsp, a partir de Felucca, de Leo Kuroshita (Hügelton Instruments), MPL-2.0. Las tipografías son Barlow y, para el cirílico, Fira Sans (SIL OFL 1.1).", "El Wi-Fi y Ableton Link son de Henri David; Link sigue el código de la biblioteca de Ableton (Copyright 2016 Ableton AG), GPL-3.0-only.", "El firmware en conjunto: GPL-3.0-only; los archivos propios de Terykons: MPL-2.0. [Todo el código en GitHub](https://github.com/gravkode/gravkode-fm1)."],
+  "mit": "Licencia MIT de Plaits, Beads y stmlib"
+ }
+}

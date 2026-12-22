@@ -1,0 +1,160 @@
+{
+ "title": "Preguntas y respuestas",
+ "description": "¿Es seguro instalar Terykons? ¿Se puede volver al firmware de fábrica? Qué hace falta, cuántas voces y si hay samples.",
+ "lead": "Respuestas cortas a lo que más se pregunta.",
+ "jump": true,
+ "sections": [
+  {
+   "id": "before",
+   "short": "Antes de instalar",
+   "h": "Antes de instalar",
+   "b": [
+    {
+     "qa": [
+      {
+       "id": "free",
+       "q": "¿Cuánto cuesta?",
+       "a": [
+        "Nada. El firmware es abierto, con licencia GPL-3.0, y el código está en GitHub."
+       ]
+      },
+      {
+       "id": "risk",
+       "q": "¿Puedo estropear el FM-1?",
+       "a": [
+        "El firmware no oficial va siempre por tu cuenta y riesgo; el fabricante no responde por él. El gestor de arranque del FM-1 se queda en su sitio, así que una actualización interrumpida se puede repetir. No quites la corriente ni el cable mientras escribe."
+       ]
+      },
+      {
+       "id": "stock",
+       "q": "¿Puedo volver al firmware de fábrica?",
+       "a": [
+        "Sí, desde la misma [página de instalación](install). Antes guarda tus patrones con [Companion](companion): el firmware de fábrica no los lee."
+       ]
+      },
+      {
+       "id": "need",
+       "q": "¿Qué necesito para instalarlo?",
+       "a": [
+        "Un ordenador, Chrome o Edge y un cable USB que lleve datos, no solo carga."
+       ]
+      },
+      {
+       "id": "newer",
+       "q": "El mío es un FM-1 más nuevo. ¿Sirve?",
+       "a": [
+        "Sí, desde la versión 0.44.1. Las anteriores no guardaban ajustes en las unidades nuevas y mostraban colores pálidos."
+       ]
+      },
+      {
+       "id": "update",
+       "q": "¿Una actualización borra mis patrones?",
+       "a": [
+        "No, al actualizar Terykons se quedan. Aun así, una copia nunca sobra: [Companion](companion) lo mete todo en un archivo."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "playing",
+   "look": "plain",
+   "short": "Al tocar",
+   "h": "Al tocar",
+   "b": [
+    {
+     "qa": [
+      {
+       "id": "computer",
+       "q": "¿Hace falta un ordenador para tocar?",
+       "a": [
+        "No. Es para instalar, hacer copias y grabar en un DAW."
+       ]
+      },
+      {
+       "id": "voices",
+       "q": "¿Cuántas notas suenan a la vez?",
+       "a": [
+        "Cuatro voces entre S1–S4 y una para cada una de las cuatro percusiones. La página [[GLO]] las reparte."
+       ]
+      },
+      {
+       "id": "samples",
+       "q": "¿Reproduce samples?",
+       "a": [
+        "No. Todos los sonidos, también la percusión, se generan al momento. No se puede cargar un WAV propio."
+       ]
+      },
+      {
+       "id": "patterns",
+       "q": "¿Puedo tener más de 16 patrones?",
+       "a": [
+        "En la memoria del FM-1, no. Guarda los demás como archivos con [Companion](companion) y recupéralos cuando quieras."
+       ]
+      },
+      {
+       "id": "names",
+       "q": "¿Por qué los sonidos llevan nombres de ciudades?",
+       "a": [
+        "Son ciudades y pueblos de la región de Donetsk. Terykons viene de allí, como los terricones de su pantalla."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "connecting",
+   "short": "Conexiones",
+   "h": "Conexiones",
+   "b": [
+    {
+     "qa": [
+      {
+       "id": "keyboard",
+       "q": "¿Puedo conectar un teclado USB directamente?",
+       "a": [
+        "No. Conecta el teclado a la entrada MIDI IN o a través de un ordenador."
+       ]
+      },
+      {
+       "id": "bluetooth",
+       "q": "¿Sale sonido por auriculares Bluetooth?",
+       "a": [
+        "No, el Bluetooth solo lleva MIDI: notas, reloj y control. El sonido sale por el altavoz, los auriculares y el USB."
+       ]
+      },
+      {
+       "id": "midiout",
+       "q": "¿Hay salida MIDI?",
+       "a": [
+        "Por USB y Bluetooth, sí. La toma de la carcasa es solo de entrada."
+       ]
+      },
+      {
+       "id": "windows",
+       "q": "¿Funciona con Windows?",
+       "a": [
+        "El audio USB, el MIDI y Link siguen estándares comunes, pero solo se han probado en un Mac."
+       ]
+      }
+     ]
+    },
+    {
+     "go": [
+      {
+       "to": "trouble",
+       "b": "Solución de problemas",
+       "main": true
+      },
+      {
+       "to": "docs",
+       "b": "Toda la documentación"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

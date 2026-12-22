@@ -1,0 +1,15 @@
+{{>top}}
+<section class="sec tight" id="map"><div class="wrap">
+  <p class="wl" id="mode-l">{{mode}}</p>
+  <div class="jump modes" role="group" aria-labelledby="mode-l">{{#modes}}<button type="button" data-m="{{&id}}" aria-pressed="{{&on}}">{{n}}</button>{{/modes}}</div>
+  <div class="mapbox" tabindex="0" role="group" aria-label="FM-1"><div class="mapin">{{#modes}}<div class="mv" data-m="{{&id}}"{{^now}} hidden{{/now}}>{{&svg}}</div>{{/modes}}{{&hits}}</div></div>
+  <div class="modesay" aria-live="polite">{{#modes}}<p data-m="{{&id}}"{{^now}} hidden{{/now}}><b>{{n}}.</b> {{t}} <span class="dim how">{{enter_l}}: {{enter}}</span></p>{{/modes}}</div>
+</div></section>
+<section class="sec tight seam" id="controls"><div class="wrap">
+  <p class="wl" id="pick-l">{{pick}}</p>
+  <div class="jump picks" role="group" aria-labelledby="pick-l">{{#controls}}<a href="#{{&id}}" data-b="{{&id}}">{{&label}}</a>{{/controls}}</div>
+  <div class="oneby" data-w="oneby" data-all="{{@all}}" data-one="{{@one}}">
+  {{#controls}}<article class="ctlinfo" id="{{&id}}"><h2>{{&label}}</h2><p class="lead">{{t}}</p>{{&tables}}<p class="acts"><a class="btn small" {{!href $doc}}>{{more}}</a></p></article>{{/controls}}
+  </div>
+  <p class="acts one"><a class="btn" {{!href docs:shortcuts}}>{{book}}</a></p>
+</div></section>

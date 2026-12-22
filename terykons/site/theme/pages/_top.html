@@ -1,0 +1,9 @@
+<section class="phead{{#long}} long{{/long}}">
+  <div class="wrap">
+    {{!crumbs}}
+    <h1>{{title}}</h1>
+    <p class="lead">{{lead}}</p>
+    {{#head_acts}}<p class="acts">{{#list}}<a class="btn{{#go}} go{{/go}}" {{!href $to}}>{{b}}</a>{{/list}}</p>{{/head_acts}}
+  </div>
+  {{!ridge}}
+</section>

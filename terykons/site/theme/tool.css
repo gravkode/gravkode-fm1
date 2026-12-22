@@ -1,0 +1,7 @@
+/* the tool pages in the site's colours: put after each page's own style (three :root win over its dark one's two) */
+:root:root:root { --bg: #0b0a0c; --fg: #ddd3c1; --dim: #aaa091; --rule: #3d363b; --card: #131116; --accent: #ffab2e; --on-accent: #1c1206; --good: #63d08c; --bad: #ff8f80; --focus: #ffab2e; --teal: #ffab2e;
+  --ground: #0b0a0c; --ink: #ddd3c1; --muted: #aaa091; color-scheme: dark; }
+html { -webkit-text-size-adjust: 100%; }
+#tk-foot { display: block; margin-top: 64px; }
+.tk-framed #tk-head, .tk-framed #tk-foot { display: none; }
+#tk-head, #tk-foot { font-size: 16px; }

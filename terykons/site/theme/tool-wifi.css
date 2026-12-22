@@ -1,0 +1,6 @@
+.lang { display: none; }
+input[type=text], input[type=password] { background: #0b0a0c; border-color: #8d8389; border-radius: 12px; min-height: 48px; }
+.card { border-radius: 18px; padding: 20px 22px; }
+.check { min-height: 44px; }
+.net { font: 400 18px/1.4 'Barlow', 'Body Meter', 'Fira Sans', sans-serif; border-radius: 0; }
+button.text { min-width: 44px; }

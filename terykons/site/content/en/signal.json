@@ -1,0 +1,245 @@
+{
+ "title": "The signal path",
+ "description": "An interactive map of Terykons: from the engine through filter, mixer, sidechain, effects and master to the output, with each block's real parameters and ranges.",
+ "lead": "Sound travels the mine from left to right. Press a block to see what it does, its real knobs and an example to repeat.",
+ "groups": [
+  "The track, each its own",
+  "The mixer",
+  "Shared by all",
+  "Out and in"
+ ],
+ "all": "Show every block",
+ "one": "Show one at a time",
+ "try": "Try it",
+ "knobs": "Knobs",
+ "more": "More in the manual",
+ "where": "Where",
+ "cards": "Cards of all the engines",
+ "order_h": "Why the order matters",
+ "order": [
+  "`DRIVE` comes before the filter, so `CUTOFF` also tames the dirt the drive has added.",
+  "The send is taken after `VOL` and the sidechain: when the bass ducks, less of it reaches the reverb.",
+  "The separate tracks on USB 3–10 leave before pan and effects; the mix on 1–2 has the master and the DJ filter in it."
+ ],
+ "drums": "Drums D1–D4 take a shorter way: no `ENV`, `LFO`, `FILTER`, `CHARACTER` or `SUB`, but `SHAPE` and `CLICK` instead. From the mixer on, the path is the same.",
+ "blocks": [
+  [
+   {
+    "id": "osc",
+    "n": "OSC",
+    "go": "[[EDIT]] · `OSC`",
+    "h": "The engine",
+    "t": "The raw tone is born here. The [[ALGORITHM]] knob changes the engine: {n_synth} for synths, {n_drum} for drums. The page's first three knobs are each engine's own, with names of their own.",
+    "try": "`ANALOG`: `SQUARE` 65, `SAW` 50, `DETUNE` 63. The two waves part by a fifth, and one note already sounds like a phrase.",
+    "pages": [
+     "OSC ANALOG",
+     "OUTPUT synth"
+    ],
+    "doc": "engines"
+   },
+   {
+    "id": "fm",
+    "n": "FM",
+    "go": "[[EDIT]] · `6-OP FM`",
+    "h": "FM: a wave shakes a wave",
+    "t": "One oscillator shakes another's frequency very fast and new overtones appear. `FM 2-OP` has two operators, the `6-OP FM` engines six, with 32 algorithms. The modulator's level is the brightness.",
+    "try": "`FM 2-OP`, `INDEX` 0: a pure sine, a ready sub. Raise `INDEX` to 40 and the bass grows teeth.",
+    "pages": [
+     "OSC FM 2-OP"
+    ],
+    "doc": "six-op-fm"
+   },
+   {
+    "id": "sub",
+    "n": "SUB",
+    "go": "[[EDIT]] · `SUB`",
+    "h": "An octave down",
+    "t": "One more oscillator, an octave or two under the note. It comes before the drive, so much sub with much `DRIVE` growl together.",
+    "try": "A thin lead needs only `LEVEL` 30. For a bass around C3 use 40–60 and `SINE`; `SQUARE` is heard even on a phone.",
+    "pages": [
+     "SUB"
+    ],
+    "doc": "sub"
+   },
+   {
+    "id": "drive",
+    "n": "DRIVE",
+    "go": "[[EDIT]] · `CHARACTER`",
+    "h": "Drive",
+    "t": "Presses the wave's peaks and adds harmonics. It evens the level by itself, so turn it boldly. Four characters: `WARM`, `TUBE`, `TAPE`, `DIRTY`.",
+    "try": "A bass: `TUBE`, `DRIVE` 35. Too sharp? Close `CUTOFF` a little and leave the drive.",
+    "pages": [
+     "CHARACTER"
+    ],
+    "doc": "drive"
+   },
+   {
+    "id": "character",
+    "n": "CHARACTER",
+    "go": "[[EDIT]] · `CHARACTER`, `UNISON`",
+    "h": "Character: drift and unison",
+    "t": "`DRIFT` slowly moves each voice's pitch, tone and cutoff, like an old circuit warming up. `UNISON` plays one note on several voices, slightly detuned.",
+    "try": "A pad: `DRIFT` 30. A lead: `VOICES` 2 in [[GLO]], `UNISON` 2, `DETUNE` 40.",
+    "pages": [
+     "UNISON"
+    ],
+    "doc": "character"
+   },
+   {
+    "id": "filter",
+    "n": "FILTER",
+    "go": "[[EDIT]] · `FILTER`, `FLT MOD`",
+    "h": "The filter",
+    "t": "Takes away and gives motion. `CUTOFF` decides where to cut, `RESONANCE` underlines the place. Six models, from a clean `LP` to `LADDER` and `ACID`.",
+    "try": "Acid: `ACID`, `CUTOFF` 156 Hz, `RESONANCE` 75, `ENV AMT` +30, and in [[ENV]] `DECAY` 240 ms with `SUSTAIN` 0.",
+    "pages": [
+     "FILTER synth",
+     "FLT MOD"
+    ],
+    "doc": "filter"
+   },
+   {
+    "id": "env",
+    "n": "ENV",
+    "go": "[[ENV]]",
+    "h": "The envelope",
+    "t": "Decides how a note begins, how long it lives and how it dies away. Through `ENV AMT` the same envelope opens the filter. The strength of the touch multiplies the level.",
+    "try": "A pluck: `ATTACK` 0, `DECAY` 300 ms, `SUSTAIN` 0. A pad: `ATTACK` 800 ms, `SUSTAIN` 80.",
+    "pages": [
+     "ENV",
+     "ENV 2"
+    ],
+    "doc": "envelope"
+   },
+   {
+    "id": "lfo",
+    "n": "LFO",
+    "go": "[[LFO]]",
+    "h": "The LFO",
+    "t": "A slow wave you never hear by itself: it rocks something else. Four places: `TIMBRE`, `MORPH`, `PITCH`, `CUTOFF`.",
+    "try": "Vibrato: `LFO RATE` 28, `LFO DEPTH` 6, `PITCH`. A breathing pad: `RATE` 1, `DEPTH` 20, `CUTOFF`.",
+    "pages": [
+     "MOD"
+    ],
+    "doc": "lfo"
+   }
+  ],
+  [
+   {
+    "id": "mixer",
+    "n": "MIXER",
+    "go": "[[SEL]]",
+    "h": "The mixer",
+    "t": "Eight columns: level, send, pan, width and a simple LP/HP filter on every track. White keys 1–8 mute, the black ones solo.",
+    "try": "Kick and bass: `SEND` 0, `PAN` in the centre. Give the pad `WIDTH` 50: in mono that width vanishes without a trace.",
+    "pages": [
+     "MIXER",
+     "PAN",
+     "MIXER FILTER"
+    ],
+    "doc": "mixer"
+   },
+   {
+    "id": "sidechain",
+    "n": "SIDECHAIN",
+    "go": "[[SEL]] · `SIDECHAIN`, `SC TIME`",
+    "h": "Sidechain",
+    "t": "A compressor led by another track. The kick hits, the bass ducks, and the two stop pushing each other. Every one of the eight tracks has it, and any can be its source.",
+    "try": "On S2: `SOURCE` D1, `DEPTH` 100%, `THRESH` −36 dB, then `ATTACK` 1 ms, `RELEASE` 120 ms.",
+    "pages": [
+     "SIDECHAIN",
+     "SC TIME"
+    ],
+    "doc": "sidechain"
+   }
+  ],
+  [
+   {
+    "id": "fx",
+    "n": "FX",
+    "go": "[[FX]] · `HALL`, `TAPE`, `ECHO`",
+    "h": "Reverb and echo",
+    "t": "One space for everyone: a track enters it by its `SEND` while its dry sound stays whole. `ECHO` comes first, and `HALL` hears its repeats too.",
+    "try": "Dub: `HALL` 25, `TIME` 40, `QUALITY` `DIRTY`; `ECHO` 55, `TIME` 1/8., `FEEDBACK` 65.",
+    "pages": [
+     "HALL",
+     "TAPE",
+     "ECHO"
+    ],
+    "doc": "effects"
+   },
+   {
+    "id": "master",
+    "n": "MASTER",
+    "go": "[[FX]] · `MASTER`",
+    "h": "Master saturation",
+    "t": "Warms the finished mix and smooths its peaks, keeping the level itself. This is the page; the [[MASTER]] knob on the case only sets the speaker and headphone volume.",
+    "try": "`DRIVE` 35: the peaks drop by about a decibel and a half and the mix gets no quieter. Leave `WARMTH` at 40.",
+    "pages": [
+     "MASTER"
+    ],
+    "doc": "master-drive"
+   },
+   {
+    "id": "glue",
+    "n": "GLUE",
+    "go": "[[FX]] · `GLUE`",
+    "h": "A compressor on the whole mix",
+    "t": "Holds the tracks together as if one instrument played them. [[K1]] moves threshold and ratio at once. It listens less to the lows, so that the kick does not tug the whole mix.",
+    "try": "`GLUE` 60, `ATTACK` 10 ms, `RELEASE` `AUTO`: the needle shows 1–3 dB, and that is enough.",
+    "pages": [
+     "GLUE"
+    ],
+    "doc": "glue"
+   },
+   {
+    "id": "eq",
+    "n": "EQ",
+    "go": "[[FX]] · `EQ`",
+    "h": "The master equalizer",
+    "t": "Three bands: lows under 120 Hz, highs over 7 kHz, and a middle you place yourself.",
+    "try": "Hunt for mud: `MID` +12, turn `MID FREQ` slowly, and when you hear the place bring `MID` down to −3.",
+    "pages": [
+     "EQ"
+    ],
+    "doc": "eq"
+   }
+  ],
+  [
+   {
+    "id": "usb",
+    "n": "USB",
+    "go": "[[GLO]] · `USB`",
+    "h": "USB audio",
+    "t": "Ten channels to the computer: the mix on 1–2, tracks S1–S4 and D1–D4 on 3–10. The computer's sound comes back into the FM-1.",
+    "try": "Record [eight tracks into Live](usb#live) in one pass.",
+    "pages": [],
+    "doc": "usb-audio"
+   },
+   {
+    "id": "midi",
+    "n": "MIDI",
+    "go": "[[GLO]] · `MIDI`",
+    "h": "MIDI",
+    "t": "Notes, clock, CC and pattern changes over USB, Bluetooth and the MIDI IN jack. Every track has its channel.",
+    "try": "A controller's knob on CC 74 opens the filter. While recording, its moves become locks. [The whole table](midi#cc).",
+    "pages": [
+     "MIDI"
+    ],
+    "doc": "midi"
+   },
+   {
+    "id": "link",
+    "n": "LINK",
+    "go": "[[GLO]] · `LINK`",
+    "h": "Ableton Link",
+    "t": "A common tempo, beat, start and stop with Live, phone apps and other FM-1s. Link carries no sound.",
+    "try": "One cable and [five steps](link#quick) to play in time with Live.",
+    "pages": [
+     "LINK"
+    ],
+    "doc": "link"
+   }
+  ]
+ ]
+}

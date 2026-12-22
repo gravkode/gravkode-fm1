@@ -1,0 +1,100 @@
+{
+ "title": "Cómo suena un paso",
+ "description": "El secuenciador del FM-1 paso a paso: reloj, condición, locks, ratchet, microtiempo, arpegio y salida MIDI.",
+ "lead": "Un paso parece solo una luz, pero responde a cinco preguntas. Pulsa cualquiera y mira cómo.",
+ "jump": true,
+ "sections": [
+  {
+   "id": "step",
+   "short": "El paso",
+   "h": "Cinco preguntas a un paso",
+   "b": [
+    {
+     "w": "stepflow"
+    }
+   ]
+  },
+  {
+   "id": "hands",
+   "look": "plain",
+   "short": "Con las manos",
+   "h": "Cómo hacerlo en el FM-1",
+   "t": "Entra en los pasos con [[SEQ]]. Desde ahí una mano sujeta el paso y la otra gira.",
+   "b": [
+    {
+     "rows": [
+      [
+       "Quiero",
+       "Hago"
+      ],
+      [
+       "Otro sonido solo aquí",
+       "Mantén el paso y gira cualquier mando de una página de sonido: eso es un lock"
+      ],
+      [
+       "Un poco antes o después",
+       "Mantén el paso y [[EDIT]], gira [[K1]] `MICRO`"
+      ],
+      [
+       "Un redoble",
+       "Igual, [[K2]] `RATCHET`: X2, X3, X4, X6, X8"
+      ],
+      [
+       "Que no suene siempre",
+       "Igual, [[K3]] `COND`: un porcentaje, `1:2`, `1ST`, `FILL` y más"
+      ],
+      [
+       "Un deslizamiento",
+       "Igual, [[K4]] `SLIDE`: en cuántos pasos llega el mando al valor fijado"
+      ],
+      [
+       "Un valor para todo el patrón",
+       "Mantén [[SEQ]] y gira el mando: un lock en todos los pasos"
+      ]
+     ]
+    },
+    {
+     "pan": "sequencer"
+    }
+   ]
+  },
+  {
+   "id": "clock",
+   "short": "El reloj",
+   "h": "De dónde sale el pulso",
+   "t": "Siempre manda uno solo. El FM-1 pregunta por orden y toma el primero que haya.",
+   "b": [
+    {
+     "steps": [
+      "`LINK`, si está activo: el tempo de la sesión.",
+      "MIDI clock, si `CLOCK` está en `IN` o `IN+OUT` y llega un reloj.",
+      "Su propio `TEMPO`, de 30 a 300 BPM."
+     ]
+    },
+    {
+     "say": "Después el pulso va a cada pista por separado: cada una tiene su longitud (1–64 pasos), velocidad y swing. La nota pasa por el arpegiador si está activo, suena y sale por MIDI en el canal de la pista. Los locks no salen como CC."
+    },
+    {
+     "draw": "20-sequencer-midi"
+    },
+    {
+     "go": [
+      {
+       "to": "docs:steps",
+       "b": "El secuenciador en el manual (en inglés)",
+       "main": true
+      },
+      {
+       "to": "docs:locks",
+       "b": "Más sobre los locks (en inglés)"
+      },
+      {
+       "to": "song",
+       "b": "Siguiente: la canción"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "lang": {"order": 2, "code": "en", "name": "English", "short": "EN", "prefix": "en/", "og": "en_US", "comma": ".", "faces": ["BarlowSemiCondensed-700", "Barlow-400"]},
+ "nav": {
+  "instrument": "Instrument", "listen": "Music", "learn": "Learn", "tools": "Apps",
+  "home": "Home", "features": "Features", "engines": "Engines", "live": "LIVE", "song": "Song Mode", "link": "Ableton Link", "usb": "USB audio",
+  "music": "Demos", "packs": "Factory packs",
+  "docs": "Documentation", "guide": "Interactive guide", "academy": "Academy", "changelog": "Changelog",
+  "install": "Install", "emu": "Emulator", "companion": "Companion", "wifi": "Wi-Fi",
+  "midi": "MIDI table", "faq": "FAQ", "trouble": "Troubleshooting", "panel": "Control map", "signal": "Signal path", "sequencer": "How a step runs"
+ },
+ "navs": {
+  "features": "What an FM-1 does with Terykons", "engines": "{n_synth} for synths, {n_drum} for drums", "live": "Morphing, macros, mute groups", "song": "A song out of patterns", "link": "One tempo with Live and a phone", "usb": "Ten channels into a DAW",
+  "music": "Five demos from the instrument", "packs": "{n_sounds} sounds in four banks",
+  "docs": "Manuals, PDFs, search", "guide": "Panel, sound, sequencer", "academy": "Lessons on the emulator", "changelog": "Every version in brief",
+  "install": "Straight from the browser", "emu": "An FM-1 in a tab", "companion": "Back up patterns and sounds", "wifi": "Give the FM-1 a network"
+ },
+ "ui": {
+  "skip": "Skip to the content", "menu": "Menu", "close": "Close", "language": "Language", "soon": "soon", "install": "Install", "github": "Source on GitHub",
+  "also": "This page is also in English.", "also_open": "Read it in English", "also_stay": "Stay here",
+  "nolang": "This page is not in English yet.",
+  "crumbs": "You are here", "on_page": "On this page", "more": "Read more", "open": "Open", "play": "Play", "pause": "Pause", "listen": "Listen", "stop": "Stop",
+  "tap": "Tap", "hold": "Hold", "combo": "Together", "turn": "Turn", "screen": "On the screen", "where": "Where", "all": "All", "list": "As a list",
+  "page": "Page", "knob": "Knob", "parameter": "Parameter", "range": "Range", "default": "As it comes", "test": "Test data", "copy_link": "Link to this section",
+  "error404": "Nothing but rock here", "error404_t": "There is no such page: the address is mistyped, or the page has been buried. This is the way back.", "error404_b": "To the front page"
+ },
+ "foot": {
+  "line": "Open firmware for the M-VAVE FM-1", "by": "By", "source": "Source", "contact": "E-mail", "analytics": "Analytics", "manual": "The manual on one page", "licence": "Licences and credits",
+  "marks": "M-VAVE and FM-1 belong to their owners. Ableton and Link are trademarks of Ableton AG. Terykons is not affiliated with M-VAVE, Mutable Instruments or Ableton."
+ },
+ "consent": {
+  "text": "May this site count visits and installs with Google Analytics? It uses cookies; nothing is sent unless you allow it.",
+  "yes": "Allow", "no": "No, thanks"
+ }
+}

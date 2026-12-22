@@ -1,0 +1,104 @@
+{
+ "title": "Documentación",
+ "description": "El manual de Terykons en el navegador y en PDF: búsqueda, capítulos, tabla MIDI y solución de problemas.",
+ "lead": "Todo sobre el instrumento en un solo sitio: pregunta, hojea los capítulos o llévate el PDF.",
+ "search_l": "¿Qué buscas?",
+ "search": "sidechain, MICRO, guardar…",
+ "find": "Buscar",
+ "search_t": "Busca dentro del navegador. Escribe las palabras de la pantalla tal cual: `GLUE`, `RATCHET`, `BASE ABS`.",
+ "found": "Encontrados: {n}",
+ "none": "No hay resultados. Prueba con una palabra más corta o un nombre de la pantalla.",
+ "pdf_h": "PDF para llevar",
+ "pdf_t": "Para imprimir y para donde no haya Internet. Los enlaces de dentro funcionan.",
+ "pdf_none": "Los PDF de esta versión aún se están preparando. Los capítulos de abajo ya se pueden leer.",
+ "pdf": {
+  "manual": [
+   "Manual de usuario",
+   "El libro entero, de la instalación al máster, con cada página, mando y combinación."
+  ],
+  "quick": [
+   "Inicio rápido",
+   "La primera media hora: instalar, tocar y grabar un patrón."
+  ],
+  "cheat": [
+   "Chuleta",
+   "Todas las combinaciones en dos páginas. Imprímela y tenla junto al FM-1."
+  ]
+ },
+ "facts": "versión {v} · {n} páginas · {mb} MB",
+ "view": "Abrir",
+ "save": "Descargar",
+ "topics_h": "Por temas",
+ "topics": [
+  {
+   "to": "guide",
+   "h": "Guía interactiva",
+   "t": "El panel, la señal y el secuenciador, para pulsar"
+  },
+  {
+   "to": "signal",
+   "h": "Flujo de señal",
+   "t": "Del motor al altavoz, bloque a bloque"
+  },
+  {
+   "to": "engines",
+   "h": "Motores de síntesis",
+   "t": "Una ficha por cada uno de los {n_engines} motores"
+  },
+  {
+   "to": "live",
+   "h": "LIVE",
+   "t": "Escenas, macros y grupos de mute"
+  },
+  {
+   "to": "song",
+   "h": "Song Mode",
+   "t": "Filas, repeticiones y tomas en vivo"
+  },
+  {
+   "to": "usb",
+   "h": "Audio USB",
+   "t": "Diez canales al DAW"
+  },
+  {
+   "to": "link",
+   "h": "Ableton Link y la red",
+   "t": "Cable, router y red propia"
+  },
+  {
+   "to": "midi",
+   "h": "Implementación MIDI",
+   "t": "Puertos, canales, CC y mensajes"
+  },
+  {
+   "to": "trouble",
+   "h": "Solución de problemas",
+   "t": "Del silencio a los cuelgues"
+  },
+  {
+   "to": "faq",
+   "h": "Preguntas frecuentes",
+   "t": "Lo que se pregunta antes de instalar"
+  }
+ ],
+ "book_h": "El manual por capítulos",
+ "book_t": "El mismo texto que el PDF. Los capítulos están en inglés; el resto del sitio, en español.",
+ "one": "Todo el manual en una página (en inglés)",
+ "contents": "Contenido",
+ "prev": "Capítulo anterior",
+ "next": "Capítulo siguiente",
+ "parts": [
+  "Conocer el instrumento",
+  "El motor de sonido",
+  "Presets",
+  "El secuenciador",
+  "Patrones y canciones",
+  "Mezclador",
+  "Efectos y máster",
+  "LIVE",
+  "MIDI y USB",
+  "Ableton Link y la red",
+  "El sistema",
+  "Referencia"
+ ]
+}

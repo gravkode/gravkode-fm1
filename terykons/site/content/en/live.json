@@ -1,0 +1,152 @@
+{
+ "title": "LIVE: the whole mix in your hands",
+ "description": "LIVE on the FM-1: two scenes with a morph, macros, four mute groups and a DJ filter. How to set it up and how to play it.",
+ "lead": "[[HOME+SEL]] opens a page where one knob carries the mix from scene to scene and the keys take tracks out and bring them back.",
+ "jump": true,
+ "sections": [
+  {
+   "id": "morph",
+   "look": "fire",
+   "short": "Scenes",
+   "h": "Two scenes, one mine cart",
+   "t": "A scene remembers level, send, pan, tone, filters, drive, effects and master. `MORPH` takes all of it from A to B with one knob. Move it and see.",
+   "b": [
+    {
+     "w": "morph"
+    },
+    {
+     "left": {
+      "sub": "Capture your own",
+      "steps": [
+       "Set the mix the way it should begin. Press [[HOME+SEL]].",
+       "Hold [[EDIT]] and press white key 1. That is scene A.",
+       "Go to the usual pages and make the mix what it should become.",
+       "Come back to LIVE, hold [[EDIT]] and press key 2. Now turn [[K1]]."
+      ]
+     },
+     "right": {
+      "shot": "live | The LIVE page: the mine cart between scenes A and B",
+      "say": "Only what differs between the scenes moves. Step locks keep playing, and the scenes are shared by all the patterns."
+     }
+    }
+   ]
+  },
+  {
+   "id": "macros",
+   "look": "plain",
+   "short": "Macros",
+   "h": "Macros: one knob, several moves",
+   "t": "`FILTER`, `SPACE` and `HEAT` work from the start. Turn them to see where they go.",
+   "b": [
+    {
+     "w": "macros"
+    },
+    {
+     "left": {
+      "sub": "Try it: fade the bass into a break",
+      "steps": [
+       "In LIVE press white key 4: `MAP` opens.",
+       "[[K1]] picks the knob, [[K2]] an empty slot.",
+       "Set [[K3]] to `S1 VOL` and [[K4]] to −25.",
+       "Key 4 brings LIVE back. The knob now takes up to 25 off the first track's level."
+      ]
+     },
+     "right": {
+      "shot": "live-map | The MAP page: a macro's targets",
+      "say": "Targets are each track's level, send, pan, tone, `MORPH`, drive, cutoff and resonance, plus the effects and the master. A depth of 0 removes one."
+     }
+    }
+   ]
+  },
+  {
+   "id": "mutes",
+   "short": "Mutes",
+   "h": "Mutes: a break with one touch",
+   "t": "Keys 9–16 take tracks out and bring them back one by one. Four groups do it together.",
+   "b": [
+    {
+     "left": {
+      "steps": [
+       "With keys 9–16 mute what should fall silent, say the kick and the bass.",
+       "Hold [[EDIT]] and press key 5. The first group is stored.",
+       "Bring every track back and store that on key 6.",
+       "Now 5 is the break and 6 the drop."
+      ]
+     },
+     "right": {
+      "rows": [
+       [
+        "White key",
+        "What it does"
+       ],
+       [
+        "1, 2",
+        "Scene A, scene B"
+       ],
+       [
+        "3",
+        "LIVE on or bypassed"
+       ],
+       [
+        "4",
+        "Opens and closes `MAP`"
+       ],
+       [
+        "5–8",
+        "Mute groups 1–4"
+       ],
+       [
+        "9–16",
+        "Mutes tracks S1–S4, D1–D4"
+       ],
+       [
+        "[[EDIT]] + 1, 2",
+        "Capture scene A or B"
+       ],
+       [
+        "[[EDIT]] + 3",
+        "LIVE bypassed, knobs back at rest"
+       ],
+       [
+        "[[EDIT]] + 5–8",
+        "Store a mute group"
+       ]
+      ]
+     }
+    },
+    {
+     "pan": "live"
+    }
+   ]
+  },
+  {
+   "id": "stage",
+   "look": "plain",
+   "short": "On stage",
+   "h": "Worth knowing before you go on",
+   "b": [
+    {
+     "ticks": [
+      "Leave LIVE and it goes on working. To get the mix back press 3 (bypass) or [[EDIT]] + 3 (knobs at rest).",
+      "While a scene plays it holds its values: a preset, a fader or another pattern will not move them. What you turn is heard once LIVE is bypassed.",
+      "The DJ filter comes last, after `GLUE` and `EQ`. It is on the output and in the USB 1–2 mix; the separate tracks 3–10 leave without it.",
+      "Scenes, targets and groups are kept by [[SAVE]] while stopped. After power-on LIVE is bypassed."
+     ]
+    },
+    {
+     "go": [
+      {
+       "to": "emu",
+       "b": "Try it in the browser",
+       "main": true
+      },
+      {
+       "to": "manual:#live",
+       "b": "LIVE in the manual"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

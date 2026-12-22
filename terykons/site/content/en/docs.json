@@ -1,0 +1,104 @@
+{
+ "title": "Documentation",
+ "description": "The Terykons manual in the browser and as PDF: search, chapters, the MIDI table and troubleshooting.",
+ "lead": "Everything about the instrument in one place: ask, leaf through the chapters, or take the PDF along.",
+ "search_l": "What are you looking for?",
+ "search": "sidechain, MICRO, saving…",
+ "find": "Find",
+ "search_t": "It searches inside your browser. Type the FM-1's screen words as they stand there: `GLUE`, `RATCHET`, `BASE ABS`.",
+ "found": "Found: {n}",
+ "none": "Nothing found. Try a shorter word or a name from the screen.",
+ "pdf_h": "PDFs to take along",
+ "pdf_t": "For printing and for places without the Internet. The links inside work.",
+ "pdf_none": "The PDFs of this version are still being made. The chapters below can be read already.",
+ "pdf": {
+  "manual": [
+   "User Manual",
+   "The whole book, from installing to mastering, with every page, knob and combination."
+  ],
+  "quick": [
+   "Quick Start",
+   "The first half hour: install, play, record a pattern."
+  ],
+  "cheat": [
+   "Cheat Sheet",
+   "All the combinations on two pages. Print it and keep it by the FM-1."
+  ]
+ },
+ "facts": "version {v} · {n} pages · {mb} MB",
+ "view": "Open",
+ "save": "Download",
+ "topics_h": "By topic",
+ "topics": [
+  {
+   "to": "guide",
+   "h": "Interactive guide",
+   "t": "The panel, the signal path and the sequencer, all to be pressed"
+  },
+  {
+   "to": "signal",
+   "h": "Signal flow",
+   "t": "From the engine to the speaker, block by block"
+  },
+  {
+   "to": "engines",
+   "h": "Synth engines",
+   "t": "A card for each of the {n_engines} engines"
+  },
+  {
+   "to": "live",
+   "h": "LIVE",
+   "t": "Scenes, macros, mute groups"
+  },
+  {
+   "to": "song",
+   "h": "Song Mode",
+   "t": "Rows, repeats, live takes"
+  },
+  {
+   "to": "usb",
+   "h": "USB audio",
+   "t": "Ten channels into a DAW"
+  },
+  {
+   "to": "link",
+   "h": "Ableton Link and networks",
+   "t": "Cable, router, own network"
+  },
+  {
+   "to": "midi",
+   "h": "MIDI implementation",
+   "t": "Ports, channels, CC and messages"
+  },
+  {
+   "to": "trouble",
+   "h": "Troubleshooting",
+   "t": "From silence to a freeze"
+  },
+  {
+   "to": "faq",
+   "h": "FAQ",
+   "t": "What people ask before they install"
+  }
+ ],
+ "book_h": "The manual, chapter by chapter",
+ "book_t": "The same text as the PDF, with a link to every heading.",
+ "one": "The manual on one page",
+ "contents": "Contents",
+ "prev": "Previous chapter",
+ "next": "Next chapter",
+ "parts": [
+  "Getting to know it",
+  "The sound engine",
+  "Presets",
+  "The sequencer",
+  "Patterns and songs",
+  "Mixer",
+  "Effects and mastering",
+  "LIVE",
+  "MIDI and USB",
+  "Ableton Link and the network",
+  "The system",
+  "Reference"
+ ]
+}

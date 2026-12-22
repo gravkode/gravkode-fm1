@@ -1,0 +1,179 @@
+{
+ "title": "Solución de problemas",
+ "description": "Sin sonido, chasquidos, no guarda, el ordenador no ve el FM-1, Link no conecta: causas y remedios.",
+ "lead": "Primero mira tres cosas: qué pista está elegida, si los pasos están activos ([[SEQ]] encendido) y si algo está a cero.",
+ "jump": true,
+ "sections": [
+  {
+   "id": "sound",
+   "short": "Sonido",
+   "h": "Sonido",
+   "b": [
+    {
+     "rows": [
+      [
+       "Qué ocurre",
+       "Por qué y qué hacer"
+      ],
+      [
+       "Silencio total",
+       "[[MASTER]] está a cero o hay algo en la toma de auriculares: la clavija apaga el altavoz."
+      ],
+      [
+       "Una pista no suena",
+       "Un mute o el solo de otra: pulsa [[SEL]] y mira su columna. O `VOL` a 0, o `VOICES` en `OFF` en [[GLO]]."
+      ],
+      [
+       "Un acorde da una sola nota",
+       "La pista tiene una voz. [[GLO]], [[K1]] `VOICES`: 2, 3 o 4. Los cuatro sintes comparten cuatro voces."
+      ],
+      [
+       "No se oye un efecto",
+       "El `AMOUNT` del efecto o el `SEND` de la pista está a 0. Hacen falta los dos."
+      ],
+      [
+       "El sonido sigue al soltar",
+       "Es la cola: `TIME` en `HALL`, `FEEDBACK` en `ECHO` o un `RELEASE` largo."
+      ],
+      [
+       "Las teclas no tocan notas",
+       "Están activos los pasos o una página donde las teclas hacen otra cosa. Pulsa [[HOME]]."
+      ],
+      [
+       "Chasquidos, `SH` o `XR` abajo en la pantalla",
+       "El procesador no llega. Menos voces, un motor más ligero o un efecto menos."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "patterns",
+   "look": "plain",
+   "short": "Patrones",
+   "h": "Patrones y guardado",
+   "b": [
+    {
+     "rows": [
+      [
+       "Qué ocurre",
+       "Por qué y qué hacer"
+      ],
+      [
+       "El secuenciador no arranca",
+       "`CLOCK` recibe un reloj externo y manda él. Arranca desde allí o elige `OUT` u `OFF` en la página `MIDI`. Con Link, el inicio espera al compás."
+      ],
+      [
+       "Hay pasos pero no suenan",
+       "Quedan más allá de `LENGTH` o el paso tiene una condición."
+      ],
+      [
+       "Un patrón suena distinto",
+       "Tiene `SOUND`, `MIXER`, `EFFECT` o `TEMPO` propios. Página `PATTERN`, mando a la izquierda."
+      ],
+      [
+       "Borrado sin querer",
+       "[[HOME+SEQ]] enseguida, antes del siguiente cambio."
+      ],
+      [
+       "`STOP TO SAVE`",
+       "No había sitio mientras sonaba. Para y pulsa [[SAVE]] otra vez."
+      ],
+      [
+       "No guarda nada al apagar y los colores son pálidos",
+       "Un FM-1 nuevo con una versión anterior a la 0.44.1. [Instala la actual](install)."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "computer",
+   "short": "Ordenador",
+   "h": "Ordenador, MIDI y red",
+   "b": [
+    {
+     "rows": [
+      [
+       "Qué ocurre",
+       "Por qué y qué hacer"
+      ],
+      [
+       "El instalador no encuentra el FM-1",
+       "Usa un cable que lleve datos, abre la página en Chrome o Edge y cierra el DAW y otros programas MIDI."
+      ],
+      [
+       "La actualización se cortó",
+       "Apaga el FM-1, mantén [[REC]] y enciéndelo: queda en modo de actualización. Instala otra vez."
+      ],
+      [
+       "El Mac muestra el nombre antiguo del puerto",
+       "Desconecta el FM-1, abre Audio MIDI Setup, Window, MIDI Studio, borra el dispositivo gris y vuelve a conectar."
+      ],
+      [
+       "El DAW se queja de la frecuencia",
+       "El FM-1 trabaja a 44,1 kHz. Pon 44100 en el proyecto y en la salida."
+      ],
+      [
+       "En un Mac la mezcla se graba a trozos y las pistas bien",
+       "El Mic Mode del programa debe ser Standard: [cómo hacerlo](usb#mac)."
+      ],
+      [
+       "Las notas llegan a otra pista",
+       "Con `IN` en `SELECTED` toca la pista elegida. Para un canal por pista, pon `CHANNELS`."
+      ],
+      [
+       "Bluetooth: el FM-1 no aparece",
+       "Búscalo entre los dispositivos MIDI de la app de música, no en los ajustes del sistema. El FM-1 admite una conexión."
+      ],
+      [
+       "Link: `ALONE` o `CONNECTING`",
+       "Mira el [diagnóstico de Link](link#trouble)."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hardware",
+   "look": "plain",
+   "short": "Aparato",
+   "h": "El propio aparato",
+   "b": [
+    {
+     "rows": [
+      [
+       "Qué ocurre",
+       "Por qué y qué hacer"
+      ],
+      [
+       "Los mandos o las teclas se leen mal",
+       "Apaga el FM-1, mantén [[OCT-]] y [[OCT+]] y enciéndelo: se abre la calibración del panel."
+      ],
+      [
+       "`TERYKONS SAFE MODE`",
+       "El firmware no arrancó dos veces. [Instálalo de nuevo](install)."
+      ],
+      [
+       "Se colgó o se reinició solo",
+       "No lo apagues: la [página de instalación](install) puede leer el registro del fallo."
+      ]
+     ]
+    },
+    {
+     "go": [
+      {
+       "to": "faq",
+       "b": "Preguntas y respuestas"
+      },
+      {
+       "to": "docs",
+       "b": "Buscar en la documentación",
+       "main": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

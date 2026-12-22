@@ -1,0 +1,187 @@
+{
+ "title": "Sound demos",
+ "description": "Music played by the FM-1 with Terykons itself: five demos and a song, with their engines, sequencer and processing laid open. Effects compared at the same loudness.",
+ "lead": "Everything here is one FM-1 playing: eight tracks, one pattern or a song. No computer, no plug-ins, no mixing afterwards.",
+ "test": "The music is still being finished. What you hear now are working versions out of the firmware's simulator.",
+ "pieces_h": "The pieces",
+ "cmp_h": "Hear the difference",
+ "cmp_t": "All versions are brought to the same loudness, so that louder does not pass for better. Switch while it plays.",
+ "play": "Play",
+ "stop": "Stop",
+ "seek": "Position in the piece",
+ "none": "No recording yet",
+ "fail": "The file did not load. Check the connection and press again.",
+ "how": "How it is made",
+ "engines_h": "Engines",
+ "seq_h": "Sequencer",
+ "proc_h": "Processing",
+ "tech_h": "Techniques",
+ "bars": "bars",
+ "demo": "Demo",
+ "song": "Song",
+ "learn": "Learn this",
+ "set_l": "Download the set",
+ "n": {
+  "locks": "Locks",
+  "cond": "Steps with a condition",
+  "fill": "Of them for the fill",
+  "micro": "Steps off the grid",
+  "ratchet": "Ratcheted steps",
+  "slide": "Slides",
+  "sounds": "Other sounds on steps",
+  "patterns": "Patterns",
+  "swing": "Swing"
+ },
+ "duck": "Sidechain from",
+ "after": "Want to do the same? Start with [the chapter on balance](docs:balance), or take apart [a finished song](song#timeline). The demos are in the FM-1 already: turn and break them, the `DEMOS` page brings them back.",
+ "pieces": {
+  "club-a": {
+   "key": "G minor",
+   "t": "Deep tech house. Short open chords carry a tune of their own over four bars and a round bass answers between the kicks.",
+   "doc": "kick-bass-sidechain",
+   "tech": [
+    "A chord on one voice: the `CHORDS` engine, its shape locked on every step",
+    "The bass plays an octave up, and `SUB` puts the bottom under it",
+    "The pad breathes with the kick"
+   ]
+  },
+  "ambient-a": {
+   "key": "E major",
+   "t": "The sun over the mine. Twenty-four bars under one arch: the pad sets out from A and does not come home to E before the seventeenth.",
+   "doc": "spaces",
+   "tech": [
+    "Steps half a bar long: 48 of them cover 24 bars",
+    "The bells are a `SNARE` without its noise: a sine remains",
+    "The wind is a hat with `RATCHET` X8 and its volume on `SLIDE`"
+   ]
+  },
+  "electro-a": {
+   "key": "A minor",
+   "t": "Detroit electro. The kick leaves the third beat, the bass picks it up, and a cold ninth chord answers into the echo.",
+   "doc": "echo",
+   "tech": [
+    "The lead steps in 1/8: eight bars out of one track",
+    "Vibrato from the `LFO` on `PITCH`",
+    "The cowbell is a `HI-HAT` brought down to its metal"
+   ]
+  },
+  "hard-techno-a": {
+   "key": "G sharp Phrygian",
+   "t": "A warehouse at 148 BPM. A rumble breathes between the kicks, an FM stab goes in threes against the four, and an alarm comes nearer.",
+   "doc": "chance-fill",
+   "tech": [
+    "The rumble sits on the three sixteenths between the beats and ducks under the kick",
+    "A hole in the kick every eight bars, by `COND` 1:2",
+    "The struck steel is `MODAL`"
+   ]
+  },
+  "acid-techno-a": {
+   "key": "G sharp minor",
+   "t": "One acid line over a kick and a sub. It opens for three bars and closes in the fourth.",
+   "doc": "filter-recipes",
+   "tech": [
+    "Accents: on the loud notes the filter goes from `ACID` to `DIRTY`",
+    "Cutoff, resonance and decay locked on every note",
+    "The chord goes round in three bars against the line's four"
+   ]
+  },
+  "club-song": {
+   "key": "G minor",
+   "t": "The club demo grown into a song: an entry, a breakdown on the electric piano, a build, the drop, a second theme and a slow leaving.",
+   "doc": "arranging",
+   "tech": [
+    "Eight patterns and 12 rows on the `SONG` page",
+    "The same pattern sounds different: a row mutes some tracks",
+    "In the build, noise that opens its filter"
+   ]
+  }
+ },
+ "cmp": {
+  "wet": {
+   "h": "Dry and wet",
+   "t": "Electro without `HALL` and `ECHO`, then with them. Listen for where the chord stands.",
+   "to": "signal#fx",
+   "sides": {
+    "dry": "Dry",
+    "wet": "Wet"
+   }
+  },
+  "sidechain": {
+   "h": "Sidechain",
+   "t": "Bass, chords and pad duck under the kick. Without it the low end is muddy.",
+   "to": "signal#sidechain",
+   "sides": {
+    "off": "Off",
+    "on": "On"
+   }
+  },
+  "glue": {
+   "h": "GLUE",
+   "t": "A compressor on the whole mix, `GLUE` 60. The difference is small: hear how the tracks hold together.",
+   "to": "signal#glue",
+   "sides": {
+    "off": "Off",
+    "on": "`GLUE` 60"
+   }
+  },
+  "eq": {
+   "h": "Equalizer",
+   "t": "`LOW` +2, `MID` −4 near 400 Hz, `HIGH` +2: the mud goes, the lows and the air stay.",
+   "to": "signal#eq",
+   "sides": {
+    "before": "Before",
+    "after": "After"
+   }
+  },
+  "drive": {
+   "h": "Saturation",
+   "t": "The same acid line: clean, with `TUBE` at 60, with `DIRTY` at 80.",
+   "to": "signal#drive",
+   "sides": {
+    "clean": "Clean",
+    "tube": "`TUBE`",
+    "dirty": "`DIRTY`"
+   }
+  },
+  "filter": {
+   "h": "Filter models",
+   "t": "One line, the same `CUTOFF` and `RESONANCE`, four characters.",
+   "to": "signal#filter",
+   "sides": {
+    "lp": "`LP`",
+    "ladder": "`LADDER`",
+    "acid": "`ACID`",
+    "dirty": "`DIRTY`"
+   }
+  },
+  "fm": {
+   "h": "FM",
+   "t": "`FM 2-OP`, only the `INDEX` changes. At zero it is a pure sine.",
+   "to": "signal#fm",
+   "sides": {
+    "i0": "`INDEX` 0",
+    "i40": "`INDEX` 40",
+    "i80": "`INDEX` 80"
+   }
+  },
+  "morph": {
+   "h": "LIVE's morph",
+   "t": "Scene A, scene B, and eight bars of the way between them. One knob moves.",
+   "to": "live#morph",
+   "sides": {
+    "a": "Scene A",
+    "b": "Scene B",
+    "ride": "The ride A → B"
+   }
+  },
+  "song": {
+   "h": "Song Mode",
+   "t": "A pattern going round, and an excerpt of the song made of the same sounds.",
+   "to": "song",
+   "sides": {
+    "loop": "The pattern",
+    "song": "The song"
+   }
+  }
+ }
+}

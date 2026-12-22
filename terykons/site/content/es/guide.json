@@ -1,0 +1,66 @@
+{
+ "title": "Guía interactiva",
+ "description": "Esquemas de Terykons para pulsar: el panel del FM-1, la señal, el secuenciador, el morph, la canción, USB y Link.",
+ "lead": "Aquí se viene a pulsar. Cada esquema funciona con el dedo, el ratón o el teclado.",
+ "sections": [
+  {
+   "id": "all",
+   "look": "plain",
+   "h": "Elige un esquema",
+   "b": [
+    {
+     "cells": [
+      {
+       "to": "panel",
+       "h": "El panel del FM-1",
+       "t": "Cada botón y mando: pulsar, mantener, combinar. Con las teclas en cada modo.",
+       "b": "Abrir"
+      },
+      {
+       "to": "signal",
+       "h": "El camino del sonido",
+       "t": "Diecisiete bloques del motor al USB, con mandos, rangos y ejemplos.",
+       "b": "Abrir"
+      },
+      {
+       "to": "sequencer",
+       "h": "Cómo suena un paso",
+       "t": "Condición, locks, ratchet y microtiempo en una pista de bajo.",
+       "b": "Abrir"
+      },
+      {
+       "to": "song#timeline",
+       "h": "La línea de tiempo",
+       "t": "Seis filas, tres patrones y quién calla en cada momento.",
+       "b": "Abrir"
+      },
+      {
+       "to": "live#morph",
+       "h": "El morph de LIVE",
+       "t": "La vagoneta va de la escena A a la B y los parámetros la siguen.",
+       "b": "Abrir"
+      },
+      {
+       "to": "live#macros",
+       "h": "Macros",
+       "t": "Un mando, varios parámetros, cada uno con su profundidad.",
+       "b": "Abrir"
+      },
+      {
+       "to": "usb#channels",
+       "h": "Rutas USB",
+       "t": "Qué lleva cada uno de los diez canales y qué vuelve.",
+       "b": "Abrir"
+      },
+      {
+       "to": "link#ways",
+       "h": "La red de Link",
+       "t": "Cable, router o red propia: tres formas de llevar el mismo pulso.",
+       "b": "Abrir"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

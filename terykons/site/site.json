@@ -1,0 +1,34 @@
+{
+ "url": "https://gravkode.github.io/gravkode-fm1/",
+ "default": "uk",
+ "x_default": "en",
+ "repo": "https://github.com/gravkode/gravkode-fm1",
+ "menu": [
+  {"id": "instrument", "items": ["features", "engines", "live", "song", "link", "usb"]},
+  {"id": "listen", "items": ["music", "packs"]},
+  {"id": "learn", "items": ["docs", "guide", "academy", "changelog"]},
+  {"id": "tools", "items": ["install", "emu", "companion", "wifi"]}
+ ],
+ "pages": [
+  {"id": "home", "path": ""},
+  {"id": "features", "path": "features/"},
+  {"id": "engines", "path": "engines/"},
+  {"id": "live", "path": "live/"},
+  {"id": "song", "path": "song/"},
+  {"id": "link", "path": "link/"},
+  {"id": "usb", "path": "usb/"},
+  {"id": "music", "path": "music/"},
+  {"id": "packs", "path": "packs/"},
+  {"id": "docs", "path": "docs/"},
+  {"id": "midi", "path": "docs/midi/", "under": "docs"},
+  {"id": "faq", "path": "docs/faq/", "under": "docs"},
+  {"id": "trouble", "path": "docs/troubleshooting/", "under": "docs"},
+  {"id": "guide", "path": "guide/"},
+  {"id": "panel", "path": "guide/panel/", "under": "guide"},
+  {"id": "signal", "path": "guide/signal/", "under": "guide"},
+  {"id": "sequencer", "path": "guide/sequencer/", "under": "guide"},
+  {"id": "changelog", "path": "changelog/"}
+ ],
+ "later": ["academy"],
+ "tools": {"install": "install/", "emu": "emu/", "companion": "companion/", "wifi": "wifi/"}
+}

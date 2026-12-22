@@ -1,0 +1,19 @@
+{{>top}}
+<section class="sec tight"><div class="wrap">
+  <form class="find big" role="search" data-index="{{&index}}" data-top="{{&top_}}" data-said="{{@found}}" data-none="{{@none}}"><label for="q">{{search_l}}</label><div><input id="q" name="q" type="search" placeholder="{{@search}}" autocomplete="off" spellcheck="false"><button type="submit" class="btn go">{{!icon search}}{{find}}</button></div>
+  <p class="small dim">{{search_t}}</p></form>
+  <p class="said" role="status" id="said"></p><ol class="hits" id="hits"></ol>
+</div></section>
+<section class="sec seam" id="pdf"><div class="wrap"><div class="intro"><h2>{{pdf_h}}</h2><p class="lead">{{pdf_t}}</p></div>
+  <div class="pdfs">{{#cards}}<article class="pdf"><div class="cov {{&kind}}">{{#img}}<img src="{{&img}}" alt="" loading="lazy" decoding="async">{{/img}}<span aria-hidden="true"><b>TERYKONS</b>{{name}}</span></div><div><h3>{{name}}</h3><p>{{t}}</p>
+    {{#first}}<div class="file"><p><b lang="{{&lc}}">{{l}}</b> <span>{{facts}}</span></p><p class="acts"><a class="btn small go" href="{{&href}}" target="_blank" rel="noopener" aria-label="{{@view}}: {{@name}}, {{@l}}">{{view}}</a><a class="btn small" href="{{&href}}" download="{{&file}}" aria-label="{{@save}}: {{@name}}, {{@l}}">{{!icon install}}{{save}}</a></p></div>{{/first}}
+    {{#more}}<p class="others">{{#list}}<a href="{{&href}}" lang="{{&lc}}" hreflang="{{&lc}}" target="_blank" rel="noopener" title="{{@facts}}">{{l}}</a>{{/list}}</p>{{/more}}</div></article>{{/cards}}
+    {{^cards}}<p>{{pdf_none}}</p>{{/cards}}</div>
+</div></section>
+<section class="sec" id="topics"><div class="wrap"><div class="intro"><h2>{{topics_h}}</h2></div>
+  <div class="cells four">{{#topics}}<article class="cell quiet"><h3><a {{!href $to}}>{{h}}</a></h3><p>{{t}}</p></article>{{/topics}}</div>
+</div></section>
+<section class="sec seam" id="manual"><div class="wrap"><div class="intro"><h2>{{book_h}}</h2><p class="lead">{{book_t}}</p></div>
+  <div class="bookcols">{{&book}}</div>
+  <p class="acts one"><a class="btn" {{!href manual:}}>{{one}}</a></p>
+</div></section>

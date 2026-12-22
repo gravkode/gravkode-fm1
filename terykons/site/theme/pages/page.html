@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<html lang="{{@_lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{@_title}}</title>
+<meta name="description" content="{{@_description}}">
+<meta name="author" content="GRAVCODE">
+<meta name="theme-color" content="#0b0a0c">
+{{&_meta}}
+<link rel="icon" href="{{&_up}}assets/icon.svg" type="image/svg+xml">
+{{&_faces}}{{&_preload}}
+<link rel="stylesheet" href="{{&_up}}fonts/fonts.css">
+<link rel="stylesheet" href="{{&_css}}">
+{{&_fontcss}}
+</head>
+<body class="p-{{@_page}}">
+{{>head}}
+<div id="tk-also" class="also" hidden></div>
+<script>{{&_also}}</script>
+<main id="main">
+{{&_main}}
+</main>
+{{>foot}}
+<script src="{{&_js}}" defer></script>
+{{&_scripts}}
+</body>
+</html>

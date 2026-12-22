@@ -1,0 +1,148 @@
+{
+ "title": "Song Mode: una canción hecha de patrones",
+ "description": "Song Mode en el FM-1: hasta 64 filas, repeticiones, mutes en cada fila y arreglos grabados en vivo.",
+ "lead": "Un patrón guarda una idea; una canción la lleva de la intro al final. Hasta 64 filas, y cada una sabe qué suena, cuántas veces y quién calla.",
+ "jump": true,
+ "sections": [
+  {
+   "id": "timeline",
+   "short": "Línea de tiempo",
+   "h": "Una canción en su línea de tiempo",
+   "t": "Tres patrones se vuelven canción cuando cambias quién toca. Recorre los compases.",
+   "b": [
+    {
+     "w": "song"
+    }
+   ]
+  },
+  {
+   "id": "make",
+   "look": "plain",
+   "short": "Montar",
+   "h": "Montarla fila a fila",
+   "b": [
+    {
+     "left": {
+      "steps": [
+       "Pulsa [[HOME]] cuatro veces. Arriba se enciende `SONG` y el marco está en `END`.",
+       "Pulsa teclas blancas: 1, 1, 2, 3. Cada una añade una fila con su patrón.",
+       "[[SELECT]] lleva el marco a una fila. [[K2]] marca las repeticiones y las teclas negras 1–8 silencian pistas.",
+       "[[PLAY]] en esta página toca la canción desde la fila elegida."
+      ]
+     },
+     "right": {
+      "shot": "song | La página SONG: cuatro filas; en la segunda calla la batería",
+      "say": "Un cuadrado hueco en la fila es una pista que calla. El triángulo marca la fila que suena y cuenta sus vueltas."
+     }
+    }
+   ]
+  },
+  {
+   "id": "record",
+   "short": "Grabar",
+   "h": "O tocar el arreglo en vivo",
+   "t": "Cambia de patrón y silencia pistas como en directo. El FM-1 lo apunta en filas.",
+   "b": [
+    {
+     "steps": [
+      "Para el FM-1 y abre la página `SONG`.",
+      "Pulsa [[REC]] y después [[PLAY]].",
+      "Las teclas blancas eligen el siguiente patrón; las negras 1–8 silencian pistas.",
+      "[[REC]] otra vez termina la toma; [[PLAY]] la termina y para."
+     ],
+     "tip": {
+      "h": "Cuándo pulsar un mute",
+      "t": "Un mute pulsado en la primera mitad del patrón cuenta para ese; en la segunda, para el siguiente. ¿No salió? [[HOME+SEQ]] deshace toda la toma."
+     }
+    }
+   ]
+  },
+  {
+   "id": "keys",
+   "look": "plain",
+   "short": "Controles",
+   "h": "Lo que tienes a mano en SONG",
+   "b": [
+    {
+     "rows": [
+      [
+       "Control",
+       "Qué hace"
+      ],
+      [
+       "Tecla blanca 1–16",
+       "En `END` añade una fila; en una fila cambia su patrón"
+      ],
+      [
+       "Tecla negra 1–8",
+       "La pista calla en esa fila o vuelve a sonar"
+      ],
+      [
+       "[[SELECT]]",
+       "El marco, arriba y abajo"
+      ],
+      [
+       "[[K1]] `PATTERN`",
+       "El patrón de la fila, 1–16"
+      ],
+      [
+       "[[K2]] `REPEAT`",
+       "Cuántas veces, X1–X32"
+      ],
+      [
+       "[[K3]] `AT END`",
+       "`LOOP` vuelve a empezar, `STOP` para"
+      ],
+      [
+       "[[K4]] `MOVE`",
+       "La fila, más arriba o más abajo"
+      ],
+      [
+       "[[OCT+]]",
+       "Copia de la fila"
+      ],
+      [
+       "[[OCT-]]",
+       "Borra la fila. Mantenla un segundo y se van todas"
+      ],
+      [
+       "[[HOME+SEQ]]",
+       "Deshace un borrado, un vaciado o una toma"
+      ]
+     ]
+    },
+    {
+     "pan": "song"
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "short": "Detalles",
+   "h": "Detalles que salvan el día",
+   "b": [
+    {
+     "ticks": [
+      "Hay una canción por FM-1. [[SAVE]] la guarda y, parado y sin tocarlo, se guarda sola.",
+      "[[PLAY]] en otras páginas toca el patrón o la cadena, como siempre. Un patrón elegido a mano termina la canción y sigue sonando.",
+      "Las filas se pueden cambiar sobre la marcha: los mutes se oyen al momento; el patrón nuevo, cuando le toque.",
+      "Un patrón puede tener sonidos, mezcla, efectos y tempo propios, y así cada parte suena distinta. Es la página `PATTERN`, la tercera pulsación de [[HOME]]."
+     ]
+    },
+    {
+     "go": [
+      {
+       "to": "emu",
+       "b": "Probarlo en el navegador",
+       "main": true
+      },
+      {
+       "to": "sequencer",
+       "b": "Cómo suena un paso"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

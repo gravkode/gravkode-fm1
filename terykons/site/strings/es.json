@@ -1,0 +1,34 @@
+{
+ "lang": {"order": 4, "code": "es", "name": "Español", "short": "ES", "prefix": "es/", "og": "es_ES", "comma": ",", "faces": ["BarlowSemiCondensed-700", "Barlow-400"]},
+ "nav": {
+  "instrument": "Instrumento", "listen": "Música", "learn": "Aprender", "tools": "Aplicaciones",
+  "home": "Inicio", "features": "Funciones", "engines": "Motores", "live": "LIVE", "song": "Song Mode", "link": "Ableton Link", "usb": "Audio USB",
+  "music": "Demos", "packs": "Bancos de fábrica",
+  "docs": "Documentación", "guide": "Guía interactiva", "academy": "Academia", "changelog": "Cambios",
+  "install": "Instalación", "emu": "Emulador", "companion": "Companion", "wifi": "Wi-Fi",
+  "midi": "Tabla MIDI", "faq": "Preguntas frecuentes", "trouble": "Si algo falla", "panel": "Mapa de controles", "signal": "Recorrido del sonido", "sequencer": "Cómo suena un paso"
+ },
+ "navs": {
+  "features": "Lo que hace un FM-1 con Terykons", "engines": "{n_synth} para sintes, {n_drum} para percusión", "live": "Morphing, macros, grupos de mute", "song": "Una canción hecha de patrones", "link": "Un mismo tempo con Live y el móvil", "usb": "Diez canales hacia el DAW",
+  "music": "Cinco demos del instrumento", "packs": "{n_sounds} sonidos en cuatro bancos",
+  "docs": "Manuales, PDF, búsqueda", "guide": "Panel, sonido, secuenciador", "academy": "Lecciones en el emulador", "changelog": "Todas las versiones en breve",
+  "install": "Desde el navegador", "emu": "Un FM-1 en una pestaña", "companion": "Copia de patrones y sonidos", "wifi": "Dale una red al FM-1"
+ },
+ "ui": {
+  "skip": "Ir al contenido", "menu": "Menú", "close": "Cerrar", "language": "Idioma", "soon": "pronto", "install": "Instalar", "github": "Código en GitHub",
+  "also": "Esta página también está en español.", "also_open": "Leer en español", "also_stay": "Seguir aquí",
+  "nolang": "Esta página aún no está en español.",
+  "crumbs": "Dónde estás", "on_page": "En esta página", "more": "Más", "open": "Abrir", "play": "Reproducir", "pause": "Pausa", "listen": "Escuchar", "stop": "Parar",
+  "tap": "Pulsar", "hold": "Mantener", "combo": "Juntos", "turn": "Girar", "screen": "En la pantalla", "where": "Dónde", "all": "Todos", "list": "En lista",
+  "page": "Página", "knob": "Mando", "parameter": "Parámetro", "range": "Rango", "default": "De fábrica", "test": "Datos de prueba", "copy_link": "Enlace a esta sección",
+  "error404": "Aquí solo hay roca", "error404_t": "Esta página no existe: la dirección tiene un error o la página quedó enterrada. Este es el camino de vuelta.", "error404_b": "Ir al inicio"
+ },
+ "foot": {
+  "line": "Firmware abierto para el M-VAVE FM-1", "by": "Autor:", "source": "Código", "contact": "Correo", "analytics": "Analítica", "manual": "El manual en una página (en inglés)", "licence": "Licencias y autores",
+  "marks": "M-VAVE y FM-1 pertenecen a sus propietarios. Ableton y Link son marcas de Ableton AG. Terykons no tiene relación con M-VAVE, Mutable Instruments ni Ableton."
+ },
+ "consent": {
+  "text": "¿Permites que este sitio cuente visitas e instalaciones con Google Analytics? Usa cookies; no se envía nada sin tu permiso.",
+  "yes": "Permitir", "no": "No, gracias"
+ }
+}

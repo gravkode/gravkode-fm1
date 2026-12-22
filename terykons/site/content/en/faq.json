@@ -1,0 +1,160 @@
+{
+ "title": "Questions and answers",
+ "description": "Is Terykons safe to install, can the factory firmware come back, what installing needs, how many voices, are there samples.",
+ "lead": "Short answers to what people ask most.",
+ "jump": true,
+ "sections": [
+  {
+   "id": "before",
+   "short": "Before installing",
+   "h": "Before you install",
+   "b": [
+    {
+     "qa": [
+      {
+       "id": "free",
+       "q": "What does it cost?",
+       "a": [
+        "Nothing. The firmware is open under GPL-3.0 and its source is on GitHub."
+       ]
+      },
+      {
+       "id": "risk",
+       "q": "Can this break my FM-1?",
+       "a": [
+        "Unofficial firmware is always at your own risk and the maker does not answer for it. The FM-1's boot loader stays in place, so an update cut short can be done again. Keep the power and the cable in while it writes."
+       ]
+      },
+      {
+       "id": "stock",
+       "q": "Can I go back to the factory firmware?",
+       "a": [
+        "Yes, from the same [install page](install). Back your patterns up with [Companion](companion) first: the factory firmware does not read them."
+       ]
+      },
+      {
+       "id": "need",
+       "q": "What do I need to install it?",
+       "a": [
+        "A computer, Chrome or Edge, and a USB cable that carries data as well as power."
+       ]
+      },
+      {
+       "id": "newer",
+       "q": "Mine is a newer FM-1. Will it work?",
+       "a": [
+        "Yes, from version 0.44.1 on. Older versions kept no settings on newer units and showed pale colours."
+       ]
+      },
+      {
+       "id": "update",
+       "q": "Will an update erase my patterns?",
+       "a": [
+        "No, updating Terykons keeps them. A copy still does no harm: [Companion](companion) puts everything in one file."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "playing",
+   "look": "plain",
+   "short": "Playing",
+   "h": "Playing it",
+   "b": [
+    {
+     "qa": [
+      {
+       "id": "computer",
+       "q": "Do I need a computer to play?",
+       "a": [
+        "No. It is for installing, backups and recording into a DAW."
+       ]
+      },
+      {
+       "id": "voices",
+       "q": "How many notes sound at once?",
+       "a": [
+        "Four voices shared by S1–S4 and one for each of the four drums. The [[GLO]] page deals the voices out."
+       ]
+      },
+      {
+       "id": "samples",
+       "q": "Does it play samples?",
+       "a": [
+        "No. Every sound, drums included, is made as it plays. You cannot load a WAV of your own."
+       ]
+      },
+      {
+       "id": "patterns",
+       "q": "Can I have more than 16 patterns?",
+       "a": [
+        "Not in the FM-1's memory. Keep the others as files with [Companion](companion) and bring them back when you need them."
+       ]
+      },
+      {
+       "id": "names",
+       "q": "Why are the sounds named after towns?",
+       "a": [
+        "They are towns and villages of the Donetsk region. Terykons comes from there, like the spoil tips on its screen."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "connecting",
+   "short": "Connecting",
+   "h": "Connecting",
+   "b": [
+    {
+     "qa": [
+      {
+       "id": "keyboard",
+       "q": "Can I plug a USB keyboard straight in?",
+       "a": [
+        "No. Connect a keyboard to the MIDI IN jack or through a computer."
+       ]
+      },
+      {
+       "id": "bluetooth",
+       "q": "Does sound go to Bluetooth headphones?",
+       "a": [
+        "No, Bluetooth carries MIDI alone: notes, clock and control. Sound leaves by the speaker, the headphone jack and USB."
+       ]
+      },
+      {
+       "id": "midiout",
+       "q": "Is there a MIDI output?",
+       "a": [
+        "Over USB and Bluetooth, yes. The jack on the case is an input only."
+       ]
+      },
+      {
+       "id": "windows",
+       "q": "Does it work with Windows?",
+       "a": [
+        "USB audio, MIDI and Link follow common standards, but only a Mac has been tested."
+       ]
+      }
+     ]
+    },
+    {
+     "go": [
+      {
+       "to": "trouble",
+       "b": "Troubleshooting",
+       "main": true
+      },
+      {
+       "to": "docs",
+       "b": "All the documentation"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

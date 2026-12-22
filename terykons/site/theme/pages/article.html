@@ -1,0 +1,6 @@
+{{>top}}
+{{#jump}}<section class="sec tight"><div class="wrap"><nav aria-label="{{!s ui.on_page}}"><ul class="jump">{{#sections}}<li><a href="#{{&id}}">{{short}}</a></li>{{/sections}}</ul></nav></div></section>{{/jump}}
+{{#sections}}<section class="sec{{#look}} {{&look}}{{/look}}" id="{{&id}}"><div class="wrap">
+<div class="intro"><h2>{{h}}</h2>{{#t}}<p class="lead">{{t}}</p>{{/t}}</div>
+{{&body}}</div></section>
+{{/sections}}

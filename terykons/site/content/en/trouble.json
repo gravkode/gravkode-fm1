@@ -1,0 +1,179 @@
+{
+ "title": "Troubleshooting",
+ "description": "No sound, crackling, nothing saved, the computer does not see the FM-1, Link will not connect: the reasons and the cures.",
+ "lead": "First check three things: which track is chosen, whether steps are on ([[SEQ]] is lit), and whether something stands at zero.",
+ "jump": true,
+ "sections": [
+  {
+   "id": "sound",
+   "short": "Sound",
+   "h": "Sound",
+   "b": [
+    {
+     "rows": [
+      [
+       "What happens",
+       "Why, and what to do"
+      ],
+      [
+       "Silence everywhere",
+       "[[MASTER]] is at zero, or something is in the headphone jack: a plug switches the speaker off."
+      ],
+      [
+       "One track is silent",
+       "A mute or another's solo: press [[SEL]] and look at its column. Or `VOL` is 0, or `VOICES` is `OFF` in [[GLO]]."
+      ],
+      [
+       "A chord gives one note",
+       "The track has one voice. [[GLO]], [[K1]] `VOICES`: 2, 3 or 4. The four synths share four voices."
+      ],
+      [
+       "An effect is not heard",
+       "The effect's `AMOUNT` or the track's `SEND` is 0. It takes both."
+      ],
+      [
+       "The sound goes on after the key",
+       "That is a tail: `TIME` in `HALL`, `FEEDBACK` in `ECHO`, or a long `RELEASE`."
+      ],
+      [
+       "Keys play no notes",
+       "Steps are on, or a page where the keys do something else. Press [[HOME]]."
+      ],
+      [
+       "Crackling, `SH` or `XR` at the bottom of the screen",
+       "The processor falls behind. Fewer voices, a lighter engine or one effect less."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "patterns",
+   "look": "plain",
+   "short": "Patterns",
+   "h": "Patterns and saving",
+   "b": [
+    {
+     "rows": [
+      [
+       "What happens",
+       "Why, and what to do"
+      ],
+      [
+       "The sequencer does not run",
+       "`CLOCK` takes an outside clock, and that one leads. Start from there, or set `OUT` or `OFF` on the `MIDI` page. With Link the start waits for the bar."
+      ],
+      [
+       "Steps are there and do not sound",
+       "They lie past `LENGTH`, or the step has a condition."
+      ],
+      [
+       "One pattern sounds different",
+       "It has a `SOUND`, `MIXER`, `EFFECT` or `TEMPO` of its own. The `PATTERN` page, the knob to the left."
+      ],
+      [
+       "Erased by accident",
+       "[[HOME+SEQ]] at once, before the next change."
+      ],
+      [
+       "`STOP TO SAVE`",
+       "There was no room while playing. Stop and press [[SAVE]] again."
+      ],
+      [
+       "Nothing is kept after power-off, colours are pale",
+       "A newer FM-1 with a version before 0.44.1. [Install the current one](install)."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "computer",
+   "short": "Computer",
+   "h": "Computer, MIDI, network",
+   "b": [
+    {
+     "rows": [
+      [
+       "What happens",
+       "Why, and what to do"
+      ],
+      [
+       "The installer does not find the FM-1",
+       "Use a cable that carries data, open the page in Chrome or Edge, close the DAW and other MIDI programs."
+      ],
+      [
+       "The update was cut short",
+       "Switch the FM-1 off, hold [[REC]] and switch it on: it waits in update mode. Install again."
+      ],
+      [
+       "A Mac shows the port's old name",
+       "Unplug the FM-1, open Audio MIDI Setup, Window, MIDI Studio, delete the grey device and plug in again."
+      ],
+      [
+       "The DAW complains about the sample rate",
+       "The FM-1 runs at 44.1 kHz. Set 44100 in the project and on the output device."
+      ],
+      [
+       "On a Mac the mix records in tatters, the tracks are clean",
+       "The program's Mic Mode must be Standard: [how to](usb#mac)."
+      ],
+      [
+       "Notes arrive on the wrong track",
+       "With `IN` at `SELECTED` the chosen track plays. For a channel per track set `CHANNELS`."
+      ],
+      [
+       "Bluetooth: the FM-1 is not in the list",
+       "Look among the music app's MIDI devices, not in the system settings. The FM-1 holds one connection."
+      ],
+      [
+       "Link: `ALONE` or `CONNECTING`",
+       "See [diagnosis for Link](link#trouble)."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hardware",
+   "look": "plain",
+   "short": "Hardware",
+   "h": "The instrument itself",
+   "b": [
+    {
+     "rows": [
+      [
+       "What happens",
+       "Why, and what to do"
+      ],
+      [
+       "Knobs or keys read wrong",
+       "Switch the FM-1 off, hold [[OCT-]] and [[OCT+]] and switch it on: the panel's calibration opens."
+      ],
+      [
+       "`TERYKONS SAFE MODE`",
+       "The firmware failed to start twice. [Install it again](install)."
+      ],
+      [
+       "It froze or restarted by itself",
+       "Leave it on: the [install page](install) can read the record of the crash."
+      ]
+     ]
+    },
+    {
+     "go": [
+      {
+       "to": "faq",
+       "b": "Questions and answers"
+      },
+      {
+       "to": "docs",
+       "b": "Search the documentation",
+       "main": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

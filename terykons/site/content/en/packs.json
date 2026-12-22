@@ -1,0 +1,54 @@
+{
+ "title": "Factory packs",
+ "description": "The {n_sounds} factory sounds of the FM-1 with Terykons in four banks, listed by category and engine. Five demos, a song and packs to download.",
+ "lead": "{n_sounds} sounds, five demos and a song are inside the FM-1 already. The sounds are named after the towns of the Donetsk region.",
+ "banks_h": "Four banks",
+ "sounds": "sounds",
+ "banks": [
+  {
+   "id": "Factory",
+   "h": "Factory",
+   "t": "The engines as they are: the main knobs set, the other pages clean. Good to learn from."
+  },
+  {
+   "id": "Club",
+   "h": "Club",
+   "t": "Names with a `C`. `TUBE`, `LADDER`, short envelopes: they sit in a mix at once."
+  },
+  {
+   "id": "Warm",
+   "h": "Warm",
+   "t": "Names with a `W`. `TAPE`, `DRIFT`, a soft top."
+  },
+  {
+   "id": "Industrial",
+   "h": "Industrial",
+   "t": "Names with an `I`. `DIRTY` in both the drive and the filter."
+  }
+ ],
+ "list_h": "All the sounds",
+ "list_t": "In small type, the engine. On the FM-1 choose the engine with [[ALGORITHM]], then the sound with [[PRESET]].",
+ "filter": "Show a bank",
+ "every": "All",
+ "cats": {
+  "SYNTH": "Synths",
+  "LEAD": "Leads",
+  "KEYS": "Keys",
+  "BASS": "Basses",
+  "FX": "Effects",
+  "PAD": "Pads",
+  "PLUCK": "Plucks",
+  "DRUM": "Drums"
+ },
+ "demos_h": "The demos in memory",
+ "demos_t": "The `DEMOS` page on the [[GLO]] button brings the factory music back. It never touches a saved pattern.",
+ "demos": [
+  "[[K1]] `LOAD` puts missing demos into empty patterns.",
+  "[[K2]] `SONG` loads the factory song, if the `SONG` page is empty.",
+  "[[K3]] `UPDATE` replaces old demos with new ones, but only those left unchanged."
+ ],
+ "demos_b": "Hear the demos",
+ "dl_h": "Packs to download",
+ "dl_none": "There are no separate packs yet. When there are, they will be here and [Companion](companion) will bring them to the FM-1. Your own patterns, sounds and song can go into an archive today, with the same Companion.",
+ "dl_b": "Download"
+}

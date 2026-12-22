@@ -1,0 +1,152 @@
+{
+ "title": "LIVE: toda la mezcla en tus manos",
+ "description": "LIVE en el FM-1: dos escenas con morph, macros, cuatro grupos de mute y un filtro DJ. Cómo prepararlo y cómo tocarlo.",
+ "lead": "[[HOME+SEL]] abre una página donde un mando lleva la mezcla de una escena a otra y las teclas quitan y devuelven pistas.",
+ "jump": true,
+ "sections": [
+  {
+   "id": "morph",
+   "look": "fire",
+   "short": "Escenas",
+   "h": "Dos escenas, una vagoneta",
+   "t": "Una escena recuerda nivel, envío, panorama, timbre, filtros, saturación, efectos y máster. `MORPH` lo lleva todo de A a B con un mando. Muévelo y mira.",
+   "b": [
+    {
+     "w": "morph"
+    },
+    {
+     "left": {
+      "sub": "Captura las tuyas",
+      "steps": [
+       "Deja la mezcla como debe empezar. Pulsa [[HOME+SEL]].",
+       "Mantén [[EDIT]] y pulsa la tecla blanca 1. Ya tienes la escena A.",
+       "Ve a las páginas de siempre y deja la mezcla como debe terminar.",
+       "Vuelve a LIVE, mantén [[EDIT]] y pulsa la tecla 2. Ahora gira [[K1]]."
+      ]
+     },
+     "right": {
+      "shot": "live | La página LIVE: la vagoneta entre las escenas A y B",
+      "say": "Solo se mueve lo que cambia entre las escenas. Los locks de los pasos siguen sonando y las escenas valen para todos los patrones."
+     }
+    }
+   ]
+  },
+  {
+   "id": "macros",
+   "look": "plain",
+   "short": "Macros",
+   "h": "Macros: un mando, varios movimientos",
+   "t": "`FILTER`, `SPACE` y `HEAT` funcionan desde el principio. Gíralos para ver adónde van.",
+   "b": [
+    {
+     "w": "macros"
+    },
+    {
+     "left": {
+      "sub": "Pruébalo: quita el bajo hacia un corte",
+      "steps": [
+       "En LIVE pulsa la tecla blanca 4: se abre `MAP`.",
+       "[[K1]] elige el mando y [[K2]] un hueco libre.",
+       "Pon [[K3]] en `S1 VOL` y [[K4]] en −25.",
+       "La tecla 4 vuelve a LIVE. El mando quita hasta 25 puntos al nivel de la primera pista."
+      ]
+     },
+     "right": {
+      "shot": "live-map | La página MAP: los destinos de un macro",
+      "say": "Se puede asignar nivel, envío, panorama, timbre, `MORPH`, saturación, corte y resonancia de cada pista, además de los efectos y el máster. Con profundidad 0 se quita."
+     }
+    }
+   ]
+  },
+  {
+   "id": "mutes",
+   "short": "Mutes",
+   "h": "Mutes: un corte con un toque",
+   "t": "Las teclas 9–16 quitan y devuelven las pistas una a una. Cuatro grupos lo hacen de golpe.",
+   "b": [
+    {
+     "left": {
+      "steps": [
+       "Con las teclas 9–16 silencia lo que debe callar, por ejemplo el bombo y el bajo.",
+       "Mantén [[EDIT]] y pulsa la tecla 5. Primer grupo guardado.",
+       "Devuelve todas las pistas y guárdalo en la tecla 6.",
+       "Ahora la 5 es el corte y la 6, el drop."
+      ]
+     },
+     "right": {
+      "rows": [
+       [
+        "Tecla blanca",
+        "Qué hace"
+       ],
+       [
+        "1, 2",
+        "Escena A, escena B"
+       ],
+       [
+        "3",
+        "LIVE activo o en bypass"
+       ],
+       [
+        "4",
+        "Abre y cierra `MAP`"
+       ],
+       [
+        "5–8",
+        "Grupos de mute 1–4"
+       ],
+       [
+        "9–16",
+        "Silencia las pistas S1–S4, D1–D4"
+       ],
+       [
+        "[[EDIT]] + 1, 2",
+        "Captura la escena A o B"
+       ],
+       [
+        "[[EDIT]] + 3",
+        "LIVE en bypass y los mandos en reposo"
+       ],
+       [
+        "[[EDIT]] + 5–8",
+        "Guarda un grupo de mute"
+       ]
+      ]
+     }
+    },
+    {
+     "pan": "live"
+    }
+   ]
+  },
+  {
+   "id": "stage",
+   "look": "plain",
+   "short": "En directo",
+   "h": "Lo que conviene saber antes de salir",
+   "b": [
+    {
+     "ticks": [
+      "Sales de LIVE y sigue actuando. Para recuperar la mezcla pulsa 3 (bypass) o [[EDIT]] + 3 (mandos en reposo).",
+      "Mientras suena una escena, mantiene sus valores: ni un preset, ni un fader, ni otro patrón los mueven. Lo que gires se oirá al salir del bypass.",
+      "El filtro DJ va el último, tras `GLUE` y `EQ`. Se oye en la salida y en la mezcla USB 1–2; las pistas sueltas 3–10 salen sin él.",
+      "[[SAVE]] guarda escenas, destinos y grupos con el FM-1 parado. Al encender, LIVE está en bypass."
+     ]
+    },
+    {
+     "go": [
+      {
+       "to": "emu",
+       "b": "Probarlo en el navegador",
+       "main": true
+      },
+      {
+       "to": "manual:#live",
+       "b": "LIVE en el manual (en inglés)"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

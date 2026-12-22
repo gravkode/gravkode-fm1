@@ -1,0 +1,8 @@
+main { max-width: 860px; }
+.status { border-radius: 0 14px 14px 0; padding: 14px 18px; } .status p { margin: 0; }
+.card { border-radius: 18px; padding: 20px 22px; }
+.opt { align-items: flex-start; }
+.param input[type=number], .param select { min-height: 44px; border-color: #8d8389; }
+.param input[type=range] { min-height: 44px; }
+td { padding: 10px 4px; }
+.lede { font-size: 19px; }

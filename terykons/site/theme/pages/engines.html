@@ -1,0 +1,18 @@
+{{>top}}
+<section class="sec tight" id="list"><div class="wrap">
+  <div class="jump filter" role="group" aria-label="{{@filter}}" hidden>{{#filters}}<button type="button" data-f="{{&id}}" aria-pressed="{{&on}}">{{&name}}</button>{{/filters}}</div>
+  <p class="sr" role="status" data-count="{{@count}}"></p>
+  <div class="engs">{{#engines}}<article class="eng {{&tracks}}" id="{{&slug}}" data-t="{{&marks}}">
+    <h2>{{&name}}</h2><p class="kind">{{kind}}</p><p>{{t}}</p>
+    <p class="meta">{{#tr}}<kbd class="trk {{&c}}">{{&n}}</kbd>{{/tr}}<span class="load"><span>{{load}}</span> <i role="img" aria-label="{{&said}}">{{&bars}}</i></span></p>
+    <details><summary>{{inside}}</summary><div>
+      {{#how_t}}<h3>{{how}}</h3><p>{{how_t}}</p>{{/how_t}}
+      <div class="dgbox lazy" data-src="{{&dg}}" data-name="{{@dg_name}}"></div>
+      {{&table}}
+      {{#use_t}}<h3>{{use}}</h3><p>{{use_t}}</p>{{/use_t}}
+      {{#try_t}}<h3>{{try}}</h3><p>{{try_t}}</p>{{/try_t}}
+      <h3>{{sounds}}</h3><ul class="chips scrs">{{&presets}}</ul>
+    </div></details>
+  </article>{{/engines}}</div>
+</div></section>
+<section class="sec seam"><div class="wrap"><div class="prose"><h2>{{load_h}}</h2><p>{{load_t}}</p></div></div></section>

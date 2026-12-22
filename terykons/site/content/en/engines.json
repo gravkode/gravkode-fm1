@@ -1,0 +1,130 @@
+{
+ "title": "Sound engines",
+ "description": "The {n_engines} Mutable Instruments Plaits engines on the FM-1: what each sounds like, what it is good for, its knobs and factory sounds.",
+ "lead": "{n_synth} engines for the synth tracks and {n_drum} for the drum tracks. Turn [[ALGORITHM]] and a track becomes something else.",
+ "filter": "Show the engines",
+ "f_all": "All",
+ "f_synth": "Synth S1–S4",
+ "f_drum": "Drums D1–D4",
+ "count": "Engines shown:",
+ "load": "Load",
+ "load_of": "{n} of 5",
+ "inside": "Knobs, drawing, sounds",
+ "sounds": "Factory sounds",
+ "how": "How it works",
+ "use": "Good for",
+ "try": "Try it",
+ "dg": "The engine, drawn",
+ "load_h": "What it costs the processor",
+ "load_t": "The bars show how heavy an engine is next to the others. The synth tracks share four voices, and [[GLO]] `VOICES` divides them as you like. When `CPU` on the screen runs high, take a lighter engine or less `UNISON`.",
+ "e": {
+  "WAVESHAPE": {
+   "kind": "A folded wave",
+   "t": "A triangle goes through a shaper and a folder. `FOLD` adds overtones layer by layer. Good for leads that must cut through."
+  },
+  "FM 2-OP": {
+   "kind": "Two-operator FM",
+   "t": "One oscillator bends the pitch of another. `INDEX` is brightness, `RATIO` harmony, `FEEDBACK` grit. Rubbery basses and short keys."
+  },
+  "ANALOG": {
+   "kind": "The classic synth",
+   "t": "A pulse with hard sync and a saw of variable shape, detuned against each other. The place to start when you want plain synth."
+  },
+  "MODAL": {
+   "kind": "Bells, bars and plates",
+   "t": "A bank of resonators, struck or excited by noise. `MATERIAL` goes from wood to metal. Hit a note and it rings by itself."
+  },
+  "GRAIN": {
+   "kind": "Grains with formants",
+   "t": "Short sines restart with every cycle of the note and make a vowel nobody ever said. Odd textures and effects."
+  },
+  "ADDITIVE": {
+   "kind": "Sound built of harmonics",
+   "t": "24 harmonics, and eight organ ones on AUX. `PEAK` sets where they gather, `BUMPS` how many hills there are. Organs and glassy keys."
+  },
+  "WAVETABLE": {
+   "kind": "Wavetables",
+   "t": "Eight banks of 8 × 8 waves, with smooth travel between them. A slow LFO on `ROW` keeps even one long note alive."
+  },
+  "CHORDS": {
+   "kind": "A chord from one key",
+   "t": "Four notes of a chord from the one you press. `CHORD` picks it, `INVERSION` turns it over. Lock them on steps and a track plays a progression."
+  },
+  "SPEECH": {
+   "kind": "A voice and words",
+   "t": "Vowels, an old computer voice and whole words. The lightest of the synth engines on the processor."
+  },
+  "SWARM": {
+   "kind": "A swarm of oscillators",
+   "t": "Eight saws and sines, each breathing on its own. From a tight unison to a cloud of separate grains. Wide pads."
+  },
+  "NOISE": {
+   "kind": "Noise that plays notes",
+   "t": "Clocked noise through two resonant filters. Wind, steam, surf, and with `RESONANCE` up even a tune."
+  },
+  "PARTICLE": {
+   "kind": "Drops and dust",
+   "t": "Random impulses hit resonators and melt in a diffuser. Rain in a mine, vinyl crackle, a living bed."
+  },
+  "STRING": {
+   "kind": "A string",
+   "t": "A model of a plucked or bowed string. `DECAY` is how long it rings, `MATERIAL` makes it nylon or wire."
+  },
+  "KICK": {
+   "kind": "Analogue bass drum",
+   "t": "A model of the circuit in classic drum machines: a resonator given a knock. Soft lows and a long tail. On a synth track it becomes a bass."
+  },
+  "SNARE": {
+   "kind": "Analogue snare",
+   "t": "A few resonators and the noise of the wires. `SNAPPY` moves the balance between body and noise."
+  },
+  "HI-HAT": {
+   "kind": "Metallic hi-hat",
+   "t": "Six square waves and noise through filters. A short `DECAY` is a closed hat, a long one open: lock it on steps."
+  },
+  "VA VCF": {
+   "kind": "Analogue with its own filter",
+   "t": "An oscillator with a sub goes straight into the engine's own resonant filter, before the `FILTER` page. Warm basses and acid lines with hardly any work."
+  },
+  "PHASE DIST": {
+   "kind": "Phase distortion",
+   "t": "A sine read at an uneven pace. The sound of Japanese synths of the eighties: sharp, with resonance and no filter."
+  },
+  "6-OP FM 1": {
+   "kind": "Six operators, bank one",
+   "t": "FM like a DX7's, 32 patches under `PATCH`. Nine quick pages for what matters, and past them every operator on its own."
+  },
+  "6-OP FM 2": {
+   "kind": "Six operators, bank two",
+   "t": "Another 32 patches of the same FM. `BRIGHTNESS` opens the top, `ENVELOPE` stretches or tightens all the patch's envelopes at once."
+  },
+  "6-OP FM 3": {
+   "kind": "Six operators, bank three",
+   "t": "The last 32 patches, 96 in all. Algorithm, feedback and operator levels can be changed and kept as a sound of yours."
+  },
+  "TERRAIN": {
+   "kind": "A walk over a surface",
+   "t": "A point walks an ellipse over a landscape and its height becomes sound. `RADIUS` widens the round and the tone grows like a hill. Pads that move."
+  },
+  "STRING MCH": {
+   "kind": "String machine",
+   "t": "A chord, a filter and a stereo ensemble, as in the keyboards of the seventies. One key and the room breathes."
+  },
+  "CHIPTUNE": {
+   "kind": "Game console",
+   "t": "Square waves as a chord or a fast arpeggio, and a triangle bass on AUX. `ARPEGGIO` decides how the notes run."
+  },
+  "SYN KICK": {
+   "kind": "Synthetic bass drum",
+   "t": "A sine falling in pitch, with drive. Shorter and harder than `KICK`, at home in techno."
+  },
+  "SYN SNARE": {
+   "kind": "Synthetic snare",
+   "t": "Two sines and high noise. A straight, dry hit for electro and breaks."
+  },
+  "RING HAT": {
+   "kind": "Ring-modulated hat",
+   "t": "Waves multiplied by one another into a cold clank. `TONE` moves it higher or lower."
+  }
+ }
+}

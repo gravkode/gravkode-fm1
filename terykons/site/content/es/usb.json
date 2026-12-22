@@ -1,0 +1,97 @@
+{
+ "title": "Audio USB: diez canales",
+ "description": "El FM-1 como tarjeta de sonido: la mezcla y ocho pistas sueltas en el DAW y el sonido del ordenador de vuelta. Ajustes en Ableton Live y macOS.",
+ "lead": "Conecta el FM-1 con un solo cable y el DAW verá una tarjeta de diez entradas: la mezcla terminada y cada pista por separado.",
+ "jump": true,
+ "sections": [
+  {
+   "id": "channels",
+   "short": "Canales",
+   "h": "Lo que va por el cable",
+   "t": "Pulsa un canal para ver qué sonido lleva exactamente.",
+   "b": [
+    {
+     "w": "usbmap"
+    }
+   ]
+  },
+  {
+   "id": "live",
+   "look": "plain",
+   "short": "Ableton Live",
+   "h": "Grabar ocho pistas en Live",
+   "t": "En otros DAW es igual: dispositivo de entrada, frecuencia y entradas.",
+   "b": [
+    {
+     "left": {
+      "steps": [
+       "Conecta el FM-1 con un cable USB y abre los ajustes de Live, sección Audio.",
+       "Input Device: Terykons FM-1. Sample Rate: 44100.",
+       "El Output Device puede ser cualquiera, también a 44,1 kHz.",
+       "En Input Config activa 1/2 como par estéreo y 3–10 en mono.",
+       "Crea una pista de audio por entrada, ármalas y pulsa grabar."
+      ]
+     },
+     "right": {
+      "shot": "usb | La página USB: las entradas 1–10 del ordenador y sus pistas",
+      "say": "En el FM-1 no hay que activar nada: siempre envía diez canales. La página [[GLO]] `USB` recuerda cuál es cuál."
+     }
+    },
+    {
+     "tip": {
+      "h": "Para no oírlo dos veces",
+      "t": "¿Escuchas el propio FM-1? Quita la monitorización en el DAW o baja [[MASTER]]. [[MASTER]] no afecta al nivel de grabación."
+     }
+    }
+   ]
+  },
+  {
+   "id": "mac",
+   "short": "Mac",
+   "h": "En un Mac: Mic Mode debe estar en Standard",
+   "t": "Si las entradas 1–2 casi no suenan y las 3–10 graban bien, el cable no tiene la culpa: macOS ha tomado el sinte por ruido de micrófono.",
+   "b": [
+    {
+     "steps": [
+      "Empieza a grabar en el DAW para que aparezca el micrófono naranja en la barra de menús.",
+      "Abre Control Center, Mic Mode.",
+      "Elige Standard. Si no basta, reinicia el DAW."
+     ]
+    },
+    {
+     "say": "El DAW también necesita permiso de micrófono: System Settings, Privacy & Security, Microphone."
+    }
+   ]
+  },
+  {
+   "id": "numbers",
+   "look": "plain",
+   "short": "Cifras",
+   "h": "Cifras y límites",
+   "b": [
+    {
+     "ticks": [
+      "16 bits, 44,1 kHz, sin controlador. El FM-1 no tiene otra frecuencia: si Live se queja del sample rate, pon la salida a 44,1 kHz.",
+      "Los canales 3–10 son mono, sin panorama ni efectos: material limpio para mezclar.",
+      "El metrónomo y el sonido del propio ordenador se oyen en los auriculares, pero no se graban.",
+      "El sonido del ordenador se suma después del limitador del FM-1. Si los dos van fuertes, baja un poco la salida del DAW.",
+      "Comprobado en un Mac, con Ableton Live 11 e iZotope RX. Windows y Linux aún no se han probado."
+     ]
+    },
+    {
+     "go": [
+      {
+       "to": "link",
+       "b": "Tempo común: Ableton Link",
+       "main": true
+      },
+      {
+       "to": "midi",
+       "b": "Tabla MIDI"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

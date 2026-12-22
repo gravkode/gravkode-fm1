@@ -1,0 +1,54 @@
+{
+ "title": "Packs de fábrica",
+ "description": "Los {n_sounds} sonidos de fábrica del FM-1 con Terykons en cuatro bancos, por categoría y motor. Cinco demos, una canción y packs para descargar.",
+ "lead": "{n_sounds} sonidos, cinco demos y una canción ya están dentro del FM-1. Los sonidos llevan nombres de pueblos y ciudades de la región de Donetsk.",
+ "banks_h": "Cuatro bancos",
+ "sounds": "sonidos",
+ "banks": [
+  {
+   "id": "Factory",
+   "h": "Factory",
+   "t": "Los motores tal cual: los mandos principales y el resto de páginas limpio. Bueno para aprender."
+  },
+  {
+   "id": "Club",
+   "h": "Club",
+   "t": "Nombres con `C`. `TUBE`, `LADDER`, envolventes cortas: entran en la mezcla a la primera."
+  },
+  {
+   "id": "Warm",
+   "h": "Warm",
+   "t": "Nombres con `W`. `TAPE`, `DRIFT` y agudos suaves."
+  },
+  {
+   "id": "Industrial",
+   "h": "Industrial",
+   "t": "Nombres con `I`. `DIRTY` en la saturación y en el filtro."
+  }
+ ],
+ "list_h": "Todos los sonidos",
+ "list_t": "En letra pequeña, el motor. En el FM-1 elige el motor con [[ALGORITHM]] y luego el sonido con [[PRESET]].",
+ "filter": "Mostrar un banco",
+ "every": "Todos",
+ "cats": {
+  "SYNTH": "Sintes",
+  "LEAD": "Leads",
+  "KEYS": "Teclados",
+  "BASS": "Bajos",
+  "FX": "Efectos",
+  "PAD": "Pads",
+  "PLUCK": "Plucks",
+  "DRUM": "Percusión"
+ },
+ "demos_h": "Las demos en memoria",
+ "demos_t": "La página `DEMOS` del botón [[GLO]] recupera la música de fábrica. Nunca toca un patrón guardado.",
+ "demos": [
+  "[[K1]] `LOAD` pone las demos que faltan en patrones vacíos.",
+  "[[K2]] `SONG` carga la canción de fábrica si la página `SONG` está vacía.",
+  "[[K3]] `UPDATE` cambia las demos antiguas por las nuevas, solo si no se han tocado."
+ ],
+ "demos_b": "Oír las demos",
+ "dl_h": "Packs para descargar",
+ "dl_none": "Aún no hay packs sueltos. Cuando los haya, estarán aquí y [Companion](companion) los pasará al FM-1. Tus patrones, sonidos y canción ya puedes guardarlos en un archivo con el mismo Companion.",
+ "dl_b": "Descargar"
+}

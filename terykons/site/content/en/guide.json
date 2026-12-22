@@ -1,0 +1,66 @@
+{
+ "title": "Interactive guide",
+ "description": "Drawings of Terykons to be pressed: the FM-1's panel, the signal path, the sequencer, morphing, the song, USB and Link.",
+ "lead": "A place to press rather than to read. Every drawing works with a finger, a mouse or the keyboard.",
+ "sections": [
+  {
+   "id": "all",
+   "look": "plain",
+   "h": "Choose a drawing",
+   "b": [
+    {
+     "cells": [
+      {
+       "to": "panel",
+       "h": "The FM-1's panel",
+       "t": "Every button and knob: tap, hold, combine. With the keys in each mode.",
+       "b": "Open"
+      },
+      {
+       "to": "signal",
+       "h": "The signal path",
+       "t": "Seventeen blocks from the engine to USB, with knobs, ranges and examples.",
+       "b": "Open"
+      },
+      {
+       "to": "sequencer",
+       "h": "How a step plays",
+       "t": "Condition, locks, ratchet and microtiming on a bass track.",
+       "b": "Open"
+      },
+      {
+       "to": "song#timeline",
+       "h": "The song's time line",
+       "t": "Six rows, three patterns and who rests when.",
+       "b": "Open"
+      },
+      {
+       "to": "live#morph",
+       "h": "LIVE's morph",
+       "t": "The mine cart rides from scene A to B and the parameters follow.",
+       "b": "Open"
+      },
+      {
+       "to": "live#macros",
+       "h": "Macros",
+       "t": "One knob, several parameters, each with its depth.",
+       "b": "Open"
+      },
+      {
+       "to": "usb#channels",
+       "h": "USB routing",
+       "t": "What each of the ten channels carries and what comes back.",
+       "b": "Open"
+      },
+      {
+       "to": "link#ways",
+       "h": "Link's network",
+       "t": "Cable, router or own network: three ways to keep a common beat.",
+       "b": "Open"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

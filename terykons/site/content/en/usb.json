@@ -1,0 +1,97 @@
+{
+ "title": "USB audio: ten channels",
+ "description": "The FM-1 as a sound card: the mix and eight separate tracks into a DAW, the computer's sound back. Setting up Ableton Live and macOS.",
+ "lead": "Plug the FM-1 in with one cable and the DAW sees a sound card of ten inputs: the finished mix and every track on its own.",
+ "jump": true,
+ "sections": [
+  {
+   "id": "channels",
+   "short": "Channels",
+   "h": "What goes down the cable",
+   "t": "Press a channel to see exactly which sound it carries.",
+   "b": [
+    {
+     "w": "usbmap"
+    }
+   ]
+  },
+  {
+   "id": "live",
+   "look": "plain",
+   "short": "Ableton Live",
+   "h": "Record eight tracks into Live",
+   "t": "Other DAWs work the same way: input device, sample rate, inputs.",
+   "b": [
+    {
+     "left": {
+      "steps": [
+       "Connect the FM-1 with a USB cable and open Live's settings, Audio.",
+       "Input Device: Terykons FM-1. Sample Rate: 44100.",
+       "The Output Device can be any, also at 44.1 kHz.",
+       "In Input Config switch on 1/2 as a stereo pair and 3–10 as mono.",
+       "Make an audio track for each input, arm them and press record."
+      ]
+     },
+     "right": {
+      "shot": "usb | The USB page: the computer's inputs 1–10 and the tracks on them",
+      "say": "There is nothing to switch on: the FM-1 always sends ten channels. The [[GLO]] `USB` page reminds you which is which."
+     }
+    },
+    {
+     "tip": {
+      "h": "So that you do not hear it twice",
+      "t": "Listening to the FM-1 itself? Turn input monitoring off in the DAW or [[MASTER]] down. [[MASTER]] does not touch the recording level."
+     }
+    }
+   ]
+  },
+  {
+   "id": "mac",
+   "short": "Mac",
+   "h": "On a Mac: Mic Mode must be Standard",
+   "t": "If inputs 1–2 are almost silent while 3–10 record cleanly, the cable is fine. macOS has taken the synth for noise in a microphone.",
+   "b": [
+    {
+     "steps": [
+      "Start recording in the DAW, so that the orange microphone shows in the menu bar.",
+      "Open Control Center, Mic Mode.",
+      "Choose Standard. If that does not help, restart the DAW."
+     ]
+    },
+    {
+     "say": "The DAW needs the microphone permission too: System Settings, Privacy & Security, Microphone."
+    }
+   ]
+  },
+  {
+   "id": "numbers",
+   "look": "plain",
+   "short": "Numbers",
+   "h": "Numbers and limits",
+   "b": [
+    {
+     "ticks": [
+      "16-bit, 44.1 kHz, no driver. The FM-1 has no other rate: if Live complains about the sample rate, set the output device to 44.1 kHz.",
+      "Channels 3–10 are mono, without pan or effects: clean material for a mix.",
+      "The metronome and the computer's own sound are heard in the headphones and never recorded.",
+      "The computer's sound is added after the FM-1's limiter. With both loud, bring the DAW's output down a little.",
+      "Checked on a Mac, in Ableton Live 11 and iZotope RX. Windows and Linux are not tested yet."
+     ]
+    },
+    {
+     "go": [
+      {
+       "to": "link",
+       "b": "A common tempo: Ableton Link",
+       "main": true
+      },
+      {
+       "to": "midi",
+       "b": "The MIDI table"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

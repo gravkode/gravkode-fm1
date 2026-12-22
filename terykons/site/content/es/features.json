@@ -1,0 +1,175 @@
+{
+ "title": "Lo que hace un FM-1 con Terykons",
+ "description": "Lo que Terykons añade al FM-1: {n_synth} motores de síntesis, secuenciador con locks, canciones, mezclador, efectos, LIVE, audio USB, MIDI y Ableton Link.",
+ "lead": "Todo lo que ves aquí funciona en el propio instrumento. Los rangos y los nombres salen del firmware.",
+ "groups": [
+  {
+   "id": "sound",
+   "to": "engines",
+   "s": "osc",
+   "h": "Sonido",
+   "t": "Cuatro pistas de sinte y cuatro de batería, cada una con su motor, su timbre y su carácter.",
+   "b": "Todos los motores",
+   "list": [
+    {
+     "h": "{n_engines} motores Plaits",
+     "t": "{n_synth} para las pistas de sinte y {n_drum} para las de batería. Analógico, FM, tablas de ondas, modelado físico, granos y voz."
+    },
+    {
+     "h": "Filtro de seis tipos",
+     "t": "`LP`, `BP`, `HP`, `LADDER`, `ACID` y `DIRTY`, abierto por la envolvente, el teclado y la velocidad."
+    },
+    {
+     "h": "Saturación y deriva",
+     "t": "`WARM`, `TUBE`, `TAPE`, `DIRTY` y `DRIFT`, la pequeña inestabilidad de los aparatos antiguos."
+    },
+    {
+     "h": "Sub y unísono",
+     "t": "Un suboscilador una o dos octavas por debajo y hasta cuatro voces al unísono abiertas en estéreo."
+    },
+    {
+     "h": "{n_sounds} sonidos de fábrica",
+     "t": "Cuatro bancos: Factory, Club, Warm e Industrial. Y 64 huecos para los tuyos."
+    },
+    {
+     "h": "Teclas que sienten la mano",
+     "t": "La fuerza del golpe marca el nivel y apretar una nota ya tocada abre su filtro."
+    }
+   ]
+  },
+  {
+   "id": "sequencer",
+   "to": "sequencer",
+   "s": "seq-steps",
+   "h": "Secuenciador",
+   "t": "Un paso recuerda más que una nota: puede tener sus propios mandos, su sonido y su sentido del tiempo.",
+   "b": "Cómo suena un paso",
+   "list": [
+    {
+     "h": "Hasta 64 pasos por pista",
+     "t": "Cada pista tiene su longitud, su velocidad de 1/16 a 1/2 y su swing del 50 al 75 %."
+    },
+    {
+     "h": "Parameter locks",
+     "t": "Mantén un paso y gira un mando. Hasta 512 locks por patrón; `SLIDE` pasa de uno a otro sin saltos."
+    },
+    {
+     "h": "El tiempo a tu manera",
+     "t": "`MICRO` mueve un paso hasta media semicorchea; `RATCHET` lo repite 2, 3, 4, 6 u 8 veces."
+    },
+    {
+     "h": "Condiciones y azar",
+     "t": "Un paso puede sonar una vez de cada dos, solo en un fill o con una probabilidad del 5 al 95 %."
+    },
+    {
+     "h": "Grabación en vivo y por pasos",
+     "t": "Toca con el metrónomo o entra las notas una a una. Los giros de los mandos se graban con ellas."
+    },
+    {
+     "h": "Variaciones y deshacer",
+     "t": "`RANDOM` cambia notas, fuerza y sonido tanto como gires. [[HOME+SEQ]] lo deja como estaba."
+    }
+   ]
+  },
+  {
+   "id": "song",
+   "to": "song",
+   "s": "song",
+   "h": "Patrones y canciones",
+   "t": "De un bucle de dos compases a una canción entera sin salir del instrumento.",
+   "b": "Cómo montar una canción",
+   "list": [
+    {
+     "h": "16 patrones",
+     "t": "El siguiente entra cuando la pista más larga completa su vuelta: el cambio siempre cae a tiempo."
+    },
+    {
+     "h": "Un patrón con sonidos propios",
+     "t": "Un patrón puede tener sus sonidos, su mezcla, sus efectos, su máster y su tempo, y después devolver los de la canción."
+    },
+    {
+     "h": "Una cadena en un segundo",
+     "t": "Mantén [[HOME]] y pulsa patrones en el orden que quieras: sonarán en rueda."
+    },
+    {
+     "h": "Song Mode",
+     "t": "Hasta 64 filas: un patrón, de 1 a 32 repeticiones y las pistas que callan."
+    }
+   ]
+  },
+  {
+   "id": "mix",
+   "to": "signal",
+   "s": "mixer",
+   "h": "Mezcla y máster",
+   "t": "El camino completo de la pista al altavoz, con sitio para los graves y para el aire.",
+   "b": "El camino del sonido, dibujado",
+   "list": [
+    {
+     "h": "Mezclador de ocho pistas",
+     "t": "Nivel, envío, panorama, anchura y filtro DJ en cada una. Los niveles y los picos se ven."
+    },
+    {
+     "h": "Sidechain en cada pista",
+     "t": "Cualquier pista puede agachar a otra: profundidad, umbral, ataque, relajación y de 1:1 a 20:1."
+    },
+    {
+     "h": "`HALL`, `TAPE` y `ECHO`",
+     "t": "Una reverb con colores de cinta y un eco sujeto al tempo."
+    },
+    {
+     "h": "`MASTER`, `GLUE`, `EQ`",
+     "t": "Saturación, un compresor para toda la mezcla y tres bandas de tono, con un limitador suave al final."
+    }
+   ]
+  },
+  {
+   "id": "live",
+   "to": "live",
+   "s": "live",
+   "h": "LIVE",
+   "t": "Una página para tocar en directo: lo importante, bajo cuatro mandos.",
+   "b": "Abrir LIVE",
+   "list": [
+    {
+     "h": "Dos escenas y un morph",
+     "t": "`MORPH` lleva la mezcla, los sonidos y los efectos de la escena A a la B."
+    },
+    {
+     "h": "Cuatro macros",
+     "t": "Cada mando mueve hasta cuatro parámetros, cada uno con su profundidad."
+    },
+    {
+     "h": "Grupos de mute",
+     "t": "Cuatro conjuntos de pistas en las teclas 5–8: un corte o un drop con un toque."
+    }
+   ]
+  },
+  {
+   "id": "connect",
+   "to": "usb",
+   "s": "usb",
+   "h": "Conexiones",
+   "t": "El FM-1 toca solo y, junto a otros, comparte el tempo.",
+   "b": "Audio USB",
+   "list": [
+    {
+     "h": "Audio USB: 10 y 2",
+     "t": "Diez canales hacia el ordenador: la mezcla y las ocho pistas. Dos de vuelta, al altavoz del FM-1."
+    },
+    {
+     "h": "MIDI",
+     "t": "USB y Bluetooth en los dos sentidos y una entrada TRS. Los CC giran los mandos y se graban en el patrón."
+    },
+    {
+     "h": "Ableton Link",
+     "t": "Tempo, pulso y arranque compartidos con Live, apps del móvil y otros FM-1."
+    },
+    {
+     "h": "Archivos en el navegador",
+     "t": "Companion guarda patrones, sonidos, canción y ajustes en un solo archivo y los devuelve."
+    }
+   ]
+  }
+ ]
+}

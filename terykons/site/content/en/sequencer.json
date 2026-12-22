@@ -1,0 +1,100 @@
+{
+ "title": "How a step plays",
+ "description": "The FM-1's sequencer step by step: clock, condition, locks, ratchet, microtiming, arpeggio and MIDI out.",
+ "lead": "A step looks like a mere light, yet it answers five questions. Press any and see how.",
+ "jump": true,
+ "sections": [
+  {
+   "id": "step",
+   "short": "The step",
+   "h": "Five questions to a step",
+   "b": [
+    {
+     "w": "stepflow"
+    }
+   ]
+  },
+  {
+   "id": "hands",
+   "look": "plain",
+   "short": "By hand",
+   "h": "How to do it on the FM-1",
+   "t": "Enter the steps with [[SEQ]]. From there one hand holds a step and the other turns.",
+   "b": [
+    {
+     "rows": [
+      [
+       "I want",
+       "I do"
+      ],
+      [
+       "Another sound just here",
+       "Hold the step and turn any knob of a sound page: that is a lock"
+      ],
+      [
+       "A little early or late",
+       "Hold the step and [[EDIT]], turn [[K1]] `MICRO`"
+      ],
+      [
+       "A roll",
+       "The same, [[K2]] `RATCHET`: X2, X3, X4, X6, X8"
+      ],
+      [
+       "Not every time",
+       "The same, [[K3]] `COND`: a percentage, `1:2`, `1ST`, `FILL` and more"
+      ],
+      [
+       "A glide",
+       "The same, [[K4]] `SLIDE`: in how many steps the knob reaches the locked value"
+      ],
+      [
+       "One value for the whole pattern",
+       "Hold [[SEQ]] and turn the knob: a lock on all the steps"
+      ]
+     ]
+    },
+    {
+     "pan": "sequencer"
+    }
+   ]
+  },
+  {
+   "id": "clock",
+   "short": "The clock",
+   "h": "Where the beat comes from",
+   "t": "Only one leads at a time. The FM-1 asks in turn and takes the first there is.",
+   "b": [
+    {
+     "steps": [
+      "`LINK`, if it is on: the session's tempo.",
+      "MIDI clock, if `CLOCK` is at `IN` or `IN+OUT` and a clock arrives.",
+      "Its own `TEMPO`, from 30 to 300 BPM."
+     ]
+    },
+    {
+     "say": "From there the beat goes to each track separately: it has its own length (1–64 steps), speed and swing. A note passes the arpeggiator if that is on, sounds, and leaves by MIDI on the track's channel. Locks are not sent out as CC."
+    },
+    {
+     "draw": "20-sequencer-midi"
+    },
+    {
+     "go": [
+      {
+       "to": "docs:steps",
+       "b": "The sequencer in the manual",
+       "main": true
+      },
+      {
+       "to": "docs:locks",
+       "b": "More about locks"
+      },
+      {
+       "to": "song",
+       "b": "Next: the song"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

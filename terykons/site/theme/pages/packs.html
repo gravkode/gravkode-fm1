@@ -1,0 +1,12 @@
+{{>top}}
+<section class="sec tight" id="banks"><div class="wrap"><div class="intro"><h2>{{banks_h}}</h2></div>
+  <div class="cells four">{{#banks}}<article class="cell bank {{&low}}"><p class="big">{{n}}</p><h3>{{h}}</h3><p>{{t}}</p></article>{{/banks}}</div></div></section>
+<section class="sec seam" id="sounds"><div class="wrap"><div class="intro"><h2>{{list_h}}</h2><p class="lead">{{list_t}}</p></div>
+  <div class="jump bankpick" role="group" aria-label="{{@filter}}" hidden><button type="button" data-bank="" aria-pressed="true">{{every}}</button>{{#banks}}<button type="button" data-bank="{{&low}}" aria-pressed="false">{{h}}</button>{{/banks}}</div>
+  {{#cats_list}}<h3 class="cat" id="{{&id}}">{{h}} <small>{{n}}</small></h3><ul class="sounds">{{#list}}<li class="{{&b}}"><b>{{n}}</b> {{e}}</li>{{/list}}</ul>{{/cats_list}}
+</div></section>
+<section class="sec" id="demos"><div class="wrap"><div class="intro"><h2>{{demos_h}}</h2><p class="lead">{{demos_t}}</p></div>
+  <div class="split"><ul class="ticks">{{#demos}}<li>{{.}}</li>{{/demos}}</ul><div>{{&demos_shot}}</div></div><p class="acts"><a class="btn go" {{!href music}}>{{demos_b}}</a></p></div></section>
+<section class="sec seam" id="download"><div class="wrap"><div class="intro"><h2>{{dl_h}}</h2></div>
+  {{#dl}}<article class="cell"><h3>{{title}}</h3><p>{{t}}</p><p class="acts"><a class="btn small" href="{{&href}}" download>{{dl_b}}</a></p></article>{{/dl}}{{^dl}}<p class="lead">{{dl_none}}</p>{{/dl}}
+</div></section>

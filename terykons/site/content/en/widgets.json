@@ -1,0 +1,136 @@
+{
+ "morph": {
+  "label": "MORPH: from scene A to scene B",
+  "note": "An example of two scenes. Only what differs between them moves; the rest of the mix stays under your hands as usual."
+ },
+ "macros": {
+  "label": "LIVE macros: three knobs and what they drive",
+  "depth": "depth {n}",
+  "note": "This is how a new FM-1 comes. On the `MAP` page each knob takes up to four parameters, each with a depth from −100 to +100. [[K1]] has four places too, on top of the morph."
+ },
+ "song": {
+  "label": "Bar of the song",
+  "play": "Run",
+  "stop": "Stop",
+  "said": "Row {r}: {p}, time {i} of {n}. {m}",
+  "muted": "Resting: {t}.",
+  "all": "Everything plays.",
+  "row": "Row",
+  "pattern": "Pattern",
+  "times": "Repeats",
+  "mutes": "Resting",
+  "part": "Part",
+  "none": "none",
+  "parts": [
+   "Intro",
+   "Build",
+   "Main part",
+   "Break",
+   "Drop",
+   "Outro"
+  ],
+  "note": "An example song of six rows and three patterns. A dark lane is a track that rests in that row.",
+  "list": "The same song as a list"
+ },
+ "step": {
+  "label": "Choose a step",
+  "step": "Step",
+  "run": "Walk through all",
+  "stop": "Stop",
+  "names": {
+   "time": "When",
+   "cond": "Whether",
+   "sound": "With what sound",
+   "rat": "How many times",
+   "note": "What plays"
+  },
+  "plain": {
+   "time": "on the grid",
+   "cond": "always",
+   "sound": "the track's sound",
+   "rat": "once"
+  },
+  "off": "An empty step: the track just walks on.",
+  "s": {
+   "1": {
+    "note": "C2, full force"
+   },
+   "4": {
+    "note": "C2, softer",
+    "cond": "`50%`: every other time, on average"
+   },
+   "7": {
+    "note": "E♭2",
+    "sound": "a lock: `CUTOFF` 72, the rest is the track's"
+   },
+   "9": {
+    "note": "C2",
+    "time": "`MICRO` +20%: a little after the grid"
+   },
+   "11": {
+    "note": "G2",
+    "rat": "`RATCHET` X3: three hits in the room of one"
+   },
+   "13": {
+    "note": "no note, and the lock still works",
+    "sound": "a lock: `RESONANCE` 40, the tail of the last note changes"
+   },
+   "15": {
+    "note": "B♭1, long",
+    "sound": "`SLIDE`: `CUTOFF` glides to 30",
+    "cond": "`FILL`: only while you hold [[SEL]]"
+   }
+  },
+  "note": "An example bass track of 16 steps. When the condition says no, the step leaves out its note and its locks too.",
+  "list": "All the steps as a list"
+ },
+ "usb": {
+  "label": "Choose a channel",
+  "fm1": "FM-1",
+  "daw": "Computer",
+  "mix": "Mix",
+  "back": "Back",
+  "in": "Input {n}",
+  "out": "Output 1–2",
+  "spk": "Speaker",
+  "d_mix": "Stereo. The whole mix as it leaves the FM-1: pan, effects, `MASTER`, `GLUE`, `EQ` and LIVE's DJ filter. The level does not follow the [[MASTER]] knob.",
+  "d_trk": "Mono. Track {t} alone: after `VOL`, the mixer's filter and the sidechain, without pan, effects or master.",
+  "d_back": "Stereo. The computer's sound plays through the FM-1's speaker and headphones at the [[MASTER]] volume. It does not come back into the recording.",
+  "ch": "Channel",
+  "what": "What it carries",
+  "list": "All the channels as a list"
+ },
+ "net": {
+  "label": "Three ways to connect",
+  "beat": "The shared beat",
+  "stop": "Stop the motion",
+  "go": "Start the motion",
+  "link_l": "Link: tempo, beat, start and stop",
+  "usb_l": "USB: sound, 10 channels",
+  "pc": "Computer",
+  "phone": "Phone",
+  "router": "Router",
+  "fm2": "Another FM-1",
+  "own": "the FM-1's own network",
+  "s": [
+   {
+    "n": "Cable",
+    "h": "An FM-1 and a computer, one USB cable",
+    "t": "Two different things share the cable. Link keeps the common tempo; USB audio carries the sound. No network is needed.",
+    "k": "[[GLO]] → `LINK`: [[K1]] `ON`, [[K2]] `USB CABLE`"
+   },
+   {
+    "n": "Home Wi-Fi",
+    "h": "An FM-1, a computer and a phone in one network",
+    "t": "Everyone joins one router and they find each other. Only the rhythm travels through the air: each plays its own sound.",
+    "k": "[[GLO]] → `LINK`: [[K1]] `ON`, [[K2]] `WI-FI`"
+   },
+   {
+    "n": "The FM-1's network",
+    "h": "Several devices, no router",
+    "t": "The FM-1 makes the network itself: in a field, a club or a rehearsal room. Up to four devices can join. There is no Internet in it, and none is needed.",
+    "k": "[[GLO]] → `LINK`: [[K1]] `ON`, [[K2]] `OWN WI-FI`"
+   }
+  ]
+ }
+}

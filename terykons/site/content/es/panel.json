@@ -1,0 +1,169 @@
+{
+ "title": "Mapa de controles",
+ "description": "Panel interactivo del M-VAVE FM-1 con Terykons: qué hace cada botón, mando y tecla al pulsar, mantener o combinar.",
+ "lead": "Pulsa cualquier botón o mando: verás para qué sirve y qué pasa al pulsarlo, mantenerlo o combinarlo.",
+ "mode": "Qué hacen las teclas",
+ "enter": "Cómo entrar",
+ "pick": "Elige un control",
+ "all": "Mostrarlo todo en lista",
+ "one": "Mostrar de uno en uno",
+ "g": {
+  "tap": "Pulsar",
+  "hold": "Mantener",
+  "combo": "Con otro control",
+  "turn": "Girar",
+  "key": "Pulsar una tecla",
+  "pages": "En cada página"
+ },
+ "th": {
+  "do": "Acción",
+  "res": "Qué pasa",
+  "where": "Dónde"
+ },
+ "more": "En el manual (en inglés)",
+ "book": "Todas las combinaciones por temas (en inglés)",
+ "white": "Teclas blancas",
+ "black": "Teclas negras",
+ "modes": [
+  {
+   "id": "play",
+   "n": "Notas",
+   "enter": "Así arranca el FM-1. [[HOME]] te devuelve desde los pasos.",
+   "t": "Las teclas tocan la pista elegida, desde F3. [[OCT-]] y [[OCT+]] cambian de octava."
+  },
+  {
+   "id": "steps",
+   "n": "Pasos",
+   "enter": "[[SEQ]]",
+   "t": "Las blancas ponen los pasos 1–16 y las negras 1–8 eligen la pista. [[OCT+]] pasa a los dieciséis siguientes."
+  },
+  {
+   "id": "patterns",
+   "n": "Patrones",
+   "enter": "Mantén [[HOME]]",
+   "t": "Las blancas eligen el patrón 1–16. Varias seguidas forman una cadena."
+  },
+  {
+   "id": "mixer",
+   "n": "Mezclador",
+   "enter": "[[SEL]]",
+   "t": "Las blancas 1–8 silencian las pistas; las negras 1–8 hacen solo."
+  },
+  {
+   "id": "live",
+   "n": "LIVE",
+   "enter": "[[HOME+SEL]]",
+   "t": "1 y 2 son escenas, 3 activa LIVE, 4 abre `MAP`, 5–8 son grupos de mute y 9–16, mutes. Las negras tocan notas."
+  },
+  {
+   "id": "song",
+   "n": "Canción",
+   "enter": "[[HOME]] cuatro veces",
+   "t": "Las blancas dan su patrón a la fila; las negras 1–8 silencian pistas en ella."
+  },
+  {
+   "id": "save",
+   "n": "Huecos de sonidos",
+   "enter": "Mantén [[SAVE]]",
+   "t": "Una tecla blanca guarda el sonido de la pista en uno de los 64 huecos, 16 por página. [[OCT+]] pasa de página."
+  }
+ ],
+ "c": {
+  "HOME": {
+   "doc": "patterns",
+   "t": "Inicio: los terricones, el tempo, el patrón y la canción; mantenido, todo sobre patrones."
+  },
+  "SEL": {
+   "doc": "mixer",
+   "t": "El mezclador, cinco páginas. Mantenido mientras suena hace un fill; con [[HOME]] abre LIVE."
+  },
+  "ENV": {
+   "doc": "envelopes-lfo",
+   "t": "La envolvente del sinte: cómo empieza, vive y se apaga una nota."
+  },
+  "LFO": {
+   "doc": "envelopes-lfo",
+   "t": "El movimiento lento de un parámetro del sinte."
+  },
+  "EDIT": {
+   "doc": "sound-path",
+   "t": "Las páginas de sonido de la pista elegida. Mantenido, abre los ajustes propios del paso y borra locks."
+  },
+  "GLO": {
+   "doc": "settings",
+   "t": "Ajustes: voces, MIDI, USB, Bluetooth, Link, pantalla, demos y diagnóstico."
+  },
+  "FX": {
+   "doc": "effects",
+   "t": "Espacio y máster: reverb, eco, saturación, `GLUE` y `EQ`."
+  },
+  "SAVE": {
+   "doc": "data",
+   "t": "Guarda todo. Mantenido, muestra 64 huecos para tus sonidos."
+  },
+  "ARP": {
+   "doc": "arp",
+   "t": "El arpegiador de la pista y el azar de `RANDOM`."
+  },
+  "SEQ": {
+   "doc": "steps",
+   "t": "Pasos. Mantenido, cambia la longitud, copia la pista y fija un mando en todos los pasos."
+  },
+  "PLAY": {
+   "doc": "first-steps",
+   "t": "Inicio y parada. En `SONG` toca la canción."
+  },
+  "REC": {
+   "doc": "recording",
+   "t": "Grabación: por pasos en parada, en vivo mientras suena, y una canción en la página `SONG`."
+  },
+  "OCT-": {
+   "doc": "controls",
+   "t": "Una octava abajo. En los pasos, la página anterior; con [[HOME]] o [[SEQ]], copia."
+  },
+  "OCT+": {
+   "doc": "controls",
+   "t": "Una octava arriba. En los pasos, la página siguiente; con [[HOME]] o [[SEQ]], pega."
+  },
+  "K1": {
+   "doc": "controls",
+   "t": "El primer mando de la página. Su nombre está siempre abajo en la pantalla."
+  },
+  "K2": {
+   "doc": "controls",
+   "t": "El segundo mando de la página."
+  },
+  "K3": {
+   "doc": "controls",
+   "t": "El tercer mando de la página."
+  },
+  "K4": {
+   "doc": "controls",
+   "t": "El cuarto mando de la página. Con [[HOME]] mantenido recorre los patrones."
+  },
+  "SELECT": {
+   "doc": "controls",
+   "t": "Elige la pista. En `SONG`, la fila; con un botón mantenido, recorre sus páginas."
+  },
+  "PRESET": {
+   "doc": "presets",
+   "t": "La lista de sonidos, que se oyen al momento. Con un paso mantenido, da a ese paso su propio sonido."
+  },
+  "ALGORITHM": {
+   "doc": "engines",
+   "t": "El motor de la pista. Con un paso mantenido, cambia su condición."
+  },
+  "MASTER": {
+   "doc": "controls",
+   "t": "El volumen del altavoz y los auriculares. No afecta a la grabación por USB."
+  },
+  "white_keys": {
+   "doc": "controls",
+   "t": "Dieciséis teclas: notas, pasos, patrones, mutes o escenas, según el modo."
+  },
+  "black_keys": {
+   "doc": "controls",
+   "t": "Once teclas: notas, y las ocho primeras son siempre las pistas S1–S4 y D1–D4."
+  }
+ }
+}

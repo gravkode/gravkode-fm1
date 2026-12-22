@@ -1,0 +1,71 @@
+{
+ "title": "Terykons — the M-VAVE FM-1 as a groovebox",
+ "description": "Free, open firmware for the M-VAVE FM-1: {n_synth} synth engines and {n_drum} for drums, eight tracks, a sequencer with parameter locks, LIVE, Song Mode, ten channels of USB audio and Ableton Link.",
+ "h1": "A groovebox inside your FM-1",
+ "lead": "Terykons is free, open firmware for the M-VAVE FM-1. Eight tracks, a sequencer, effects and whole songs on the instrument itself, no computer needed.",
+ "install_b": "Install it", "try_b": "Try it in the browser",
+ "listen": {"h": "Listen", "t": "Five demos, already inside the firmware.", "more": "How they are made"},
+ "sound": {
+  "h": "{n_synth} engines for synths, {n_drum} for drums",
+  "t": "From a plain analog wave to DX-style FM, strings, grains and a voice that says words. These are the engines of Mutable Instruments Plaits, running on pocket hardware.",
+  "t2": "Around each one: an envelope, an LFO, a filter of six types, drive, a sub and unison. Start from {n_sounds} factory sounds; there are 64 places for your own.",
+  "b": "All the engines", "b2": "The sound's path, drawn", "alt": "The engines' names, synths and drums"
+ },
+ "seq": {
+  "h": "Every step can be its own thing",
+  "t": "Hold a step, turn a knob, and the sound changes on that step alone.",
+  "list": ["Parameter locks: up to 512 a pattern, and slides from one to the next", "Microtiming, ratchets of up to eight hits, conditions and chance", "Up to 64 steps, with a length, speed and swing for each track", "16 patterns, live recording, chains and undo"],
+  "b": "How a step runs", "a1": "The step grid of eight tracks on the FM-1's screen", "a2": "A step with knob values of its own on the OSC page"
+ },
+ "live": {
+  "h": "LIVE: the whole mix under four knobs",
+  "t": "Capture scenes A and B, and the mine cart carries the sound from one to the other.",
+  "t2": "Beside it: filter, space and heat, up to four assignments of your own on each knob, and four mute groups on the keys.",
+  "b": "Open LIVE"
+ },
+ "song": {
+  "h": "Patterns become a song",
+  "t": "Song Mode has up to 64 rows. Each one is a pattern, how many times it plays and the tracks that stay silent in it.",
+  "t2": "Enter the rows on the white keys, or press REC and play the arrangement live: the FM-1 writes it down.",
+  "b": "How to build a song", "a1": "The SONG page: four rows with patterns, repeats and mutes"
+ },
+ "out": {
+  "h": "Plays alone. Plays with others.",
+  "t": "One USB cable carries the sound, the MIDI and the common tempo.",
+  "cells": [
+   {"to": "usb", "h": "Ten channels into a DAW", "t": "The finished mix and all eight tracks by themselves, at the same time, with no driver on a Mac. The computer's sound comes back through the FM-1.", "b": "USB audio"},
+   {"to": "midi", "h": "MIDI, three ways", "t": "USB and Bluetooth both ways, the TRS jack in. A controller turns the knobs, and recording writes them into the pattern.", "b": "The MIDI table"},
+   {"to": "link", "h": "Ableton Link", "t": "One tempo and one start with Live, apps on a phone and other FM-1s: over the cable, your router or the FM-1's own network.", "b": "Connect Link"}
+  ]
+ },
+ "screens": {
+  "h": "A screen that shows the sound",
+  "t": "Real pictures from the FM-1, pixel for pixel.",
+  "list": [
+   {"s": "seq", "t": "HOME: the mine, its heaps growing with the tracks' notes"}, {"s": "filter", "t": "The filter draws its curve"}, {"s": "mixer", "t": "The mixer shows levels and peaks"}, {"s": "glue", "t": "GLUE: a compressor over the whole mix"},
+   {"s": "eq", "t": "EQ with three bands"}, {"s": "fx-hall", "t": "HALL is a lake underground"}, {"s": "browser", "t": "The sound browser"}, {"s": "seq-notes", "t": "A track's notes"},
+   {"s": "master", "t": "MASTER: the miner and his lamp"}, {"s": "random", "t": "RANDOM varies the notes as far as you turn it"}, {"s": "show", "t": "A show that follows the music"}, {"s": "theme", "t": "The screen's colour is yours"}
+  ]
+ },
+ "inst": {
+  "h": "Installed from the browser",
+  "t": "Nothing to download, nothing to open up. If it is not for you, M-VAVE's own firmware can go back on.",
+  "steps": ["Connect the FM-1 to a computer with a USB cable that carries data, not only power.", "Open the install page in Chrome or Edge and allow MIDI.", "Press Install and leave the cable in until the FM-1 has restarted."],
+  "b2": "Already on Terykons? Back up first"
+ },
+ "learn": {
+  "h": "Easy to find your way",
+  "cells": [
+   {"to": "docs", "h": "Documentation", "t": "The manual, a quick start and a cheat sheet: read them here or take the PDFs."},
+   {"to": "panel", "h": "Control map", "t": "Touch a button or a knob and see everything it does."},
+   {"to": "emu", "h": "Emulator", "t": "The same firmware in a browser tab, with sound and every button."},
+   {"to": "faq", "h": "FAQ", "t": "Is it safe, can you go back, what happens to your sounds and patterns."}
+  ]
+ },
+ "news": {"h": "What's new", "t": "Terykons grows quickly. Every version reads the patterns, sounds and settings of the ones before.", "b": "All changes", "b2": "Write to the author"},
+ "credits": {
+  "h": "Credits and licences",
+  "list": ["Terykons is written by **GRAVCODE**. Instagram: [@gravcode_](https://www.instagram.com/gravcode_).", "The sound engines are Mutable Instruments Plaits', the reverb and the tape colours Mutable Instruments Beads', their library stmlib, all by Émilie Gillet, under the MIT License. [The source](https://github.com/pichenettes/eurorack).", "Built on fm1-base by Charles Vestal and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments), MPL-2.0. The fonts are Barlow and, for Cyrillic, Fira Sans (SIL OFL 1.1).", "Wi-Fi and Ableton Link are by Henri David, Link after the source of Ableton's own library (Copyright 2016 Ableton AG), GPL-3.0-only.", "The firmware as a whole: GPL-3.0-only; Terykons' own files: MPL-2.0. [All of the source on GitHub](https://github.com/gravkode/gravkode-fm1)."],
+  "mit": "The MIT License of Plaits, Beads and stmlib"
+ }
+}

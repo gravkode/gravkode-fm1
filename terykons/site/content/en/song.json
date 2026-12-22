@@ -1,0 +1,148 @@
+{
+ "title": "Song Mode: a song made of patterns",
+ "description": "Song Mode on the FM-1: up to 64 rows, repeats, mutes in every row and arranging live with REC.",
+ "lead": "A pattern holds an idea; a song takes it from the intro to the last bar. Up to 64 rows, each knowing what plays, how many times and who rests.",
+ "jump": true,
+ "sections": [
+  {
+   "id": "timeline",
+   "short": "Time line",
+   "h": "A song along its time line",
+   "t": "Three patterns become a song when you change who plays. Drag through the bars.",
+   "b": [
+    {
+     "w": "song"
+    }
+   ]
+  },
+  {
+   "id": "make",
+   "look": "plain",
+   "short": "Build",
+   "h": "Build it row by row",
+   "b": [
+    {
+     "left": {
+      "steps": [
+       "Press [[HOME]] four times. `SONG` lights at the top and the frame stands on `END`.",
+       "Press white keys: 1, 1, 2, 3. Each adds a row with its pattern.",
+       "[[SELECT]] moves the frame to a row. [[K2]] sets the repeats, black keys 1–8 mute tracks.",
+       "[[PLAY]] on this page plays the song from the chosen row."
+      ]
+     },
+     "right": {
+      "shot": "song | The SONG page: four rows, the drums resting in the second",
+      "say": "A hollow square in a row is a track that rests. The triangle is the row playing, counting its repeats."
+     }
+    }
+   ]
+  },
+  {
+   "id": "record",
+   "short": "Record",
+   "h": "Or play the arrangement live",
+   "t": "Switch patterns and mute tracks as you would on stage. The FM-1 writes it down in rows.",
+   "b": [
+    {
+     "steps": [
+      "Stop the FM-1 and open the `SONG` page.",
+      "Press [[REC]], then [[PLAY]].",
+      "White keys choose the next pattern, black keys 1–8 mute tracks.",
+      "[[REC]] again ends the take; [[PLAY]] ends it and stops."
+     ],
+     "tip": {
+      "h": "When to press a mute",
+      "t": "A mute pressed in the first half of a pattern counts for that pattern, in the second half for the next one. Not your best? [[HOME+SEQ]] undoes the whole take."
+     }
+    }
+   ]
+  },
+  {
+   "id": "keys",
+   "look": "plain",
+   "short": "Controls",
+   "h": "What is under your hands on SONG",
+   "b": [
+    {
+     "rows": [
+      [
+       "Control",
+       "What it does"
+      ],
+      [
+       "White key 1–16",
+       "On `END` adds a row, on a row changes its pattern"
+      ],
+      [
+       "Black key 1–8",
+       "The track rests in this row, or plays again"
+      ],
+      [
+       "[[SELECT]]",
+       "The frame up and down"
+      ],
+      [
+       "[[K1]] `PATTERN`",
+       "The row's pattern, 1–16"
+      ],
+      [
+       "[[K2]] `REPEAT`",
+       "How many times, X1–X32"
+      ],
+      [
+       "[[K3]] `AT END`",
+       "`LOOP` starts again, `STOP` stops"
+      ],
+      [
+       "[[K4]] `MOVE`",
+       "The row up or down"
+      ],
+      [
+       "[[OCT+]]",
+       "A copy of the row"
+      ],
+      [
+       "[[OCT-]]",
+       "Deletes the row. Hold it a second and all of them go"
+      ],
+      [
+       "[[HOME+SEQ]]",
+       "Undoes a delete, a clear or a take"
+      ]
+     ]
+    },
+    {
+     "pan": "song"
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "short": "Good to know",
+   "h": "Small things that save the day",
+   "b": [
+    {
+     "ticks": [
+      "There is one song on an FM-1. [[SAVE]] keeps it, and once stopped and left alone it saves itself.",
+      "[[PLAY]] on other pages plays the pattern or the chain as before. A pattern picked by hand ends the song and plays on.",
+      "Rows can be changed as it plays: mutes are heard at once, a new pattern when its turn comes.",
+      "A pattern can have its own sounds, mixer, effects and tempo, so parts of a song sound different. That is the `PATTERN` page, the third press of [[HOME]]."
+     ]
+    },
+    {
+     "go": [
+      {
+       "to": "emu",
+       "b": "Try it in the browser",
+       "main": true
+      },
+      {
+       "to": "sequencer",
+       "b": "How a step plays"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

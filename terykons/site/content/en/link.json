@@ -1,0 +1,236 @@
+{
+ "title": "Ableton Link on the FM-1",
+ "description": "One tempo, beat and start for the FM-1, Ableton Live, phone apps and other FM-1s: over the cable, a router or the FM-1's own network.",
+ "lead": "Link keeps everyone in one rhythm: tempo, beat, start and stop. Nobody is the master and anyone may turn the tempo. Link carries no sound; each plays its own.",
+ "jump": true,
+ "sections": [
+  {
+   "id": "ways",
+   "short": "Three ways",
+   "h": "Choose your way",
+   "b": [
+    {
+     "w": "net"
+    }
+   ]
+  },
+  {
+   "id": "quick",
+   "look": "plain",
+   "short": "Quick start",
+   "h": "Quick start: a cable and Live",
+   "t": "Five minutes, no network and no passwords.",
+   "b": [
+    {
+     "left": {
+      "steps": [
+       "Connect the FM-1 to the computer with a USB cable.",
+       "Press [[GLO]] until `LINK` lights at the top. [[K1]] right: `ON`. Leave [[K2]] at `USB CABLE`.",
+       "Wait 10 to 20 seconds: the first time, the computer gives the FM-1 an address.",
+       "In Live press **Link** at the top left. `ALONE` on the FM-1 becomes `1 PEER`.",
+       "Press [[PLAY]]. The FM-1 waits for the bar and starts everyone."
+      ]
+     },
+     "right": {
+      "shot": "link | The LINK page: Link on, over the cable",
+      "tip": {
+       "h": "Switch it on before you record",
+       "t": "When Link over the cable goes on or off, USB reconnects for about a second. Do it before you press record in the DAW."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "live",
+   "short": "Ableton Live",
+   "h": "Set up Ableton Live",
+   "b": [
+    {
+     "steps": [
+      "Open the settings, Link, Tempo & MIDI (Link/MIDI in older versions).",
+      "Switch on **Show Link Toggle**: the Link button appears by the tempo.",
+      "Switch on **Start Stop Sync** to share start and stop. Without it only the tempo and the beat are common.",
+      "If the computer's firewall asks about Live, allow it."
+     ]
+    },
+    {
+     "say": "The tempo turns from either side: `TEMPO` on the FM-1, or Live. The FM-1 moves by whole numbers; a fractional tempo from Live plays exactly, though the screen rounds it."
+    }
+   ]
+  },
+  {
+   "id": "cable",
+   "look": "plain",
+   "short": "Cable",
+   "h": "Over the cable: USB CABLE",
+   "t": "The simplest and steadiest for one computer.",
+   "b": [
+    {
+     "ticks": [
+      "Beside the sound and MIDI the computer sees a network adapter. Nothing to install on a Mac; other systems are not tested yet.",
+      "USB audio runs down the same cable: ten channels into the DAW."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "router",
+   "short": "Router",
+   "h": "Through a router: WI-FI",
+   "t": "For a phone, a tablet and several computers at home. The FM-1 needs to be given the network once.",
+   "b": [
+    {
+     "steps": [
+      "Connect the FM-1 to a computer and open the [Wi-Fi page](wifi) in Chrome or Edge.",
+      "Choose your network and type its password. It goes down the cable to the FM-1 alone.",
+      "On the `LINK` page turn [[K2]] to `WI-FI`. The cable is no longer needed.",
+      "Switch Link on in the phone's app or in Live."
+     ]
+    },
+    {
+     "say": "The FM-1 hears 2.4 GHz networks only and remembers up to four. It keeps a key made from the password, not the password."
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "look": "plain",
+   "short": "Own network",
+   "h": "Without a router: OWN WI-FI",
+   "t": "The FM-1 becomes the access point. Just the thing outdoors or in a club.",
+   "b": [
+    {
+     "left": {
+      "steps": [
+       "On the `LINK` page turn [[K2]] to `OWN WI-FI`.",
+       "The screen shows the network's name, FM1- and four characters, and its password.",
+       "Join it from the phone, the computer or a second FM-1.",
+       "Switch Link on in the apps."
+      ]
+     },
+     "right": {
+      "shot": "link-own | The LINK page with the FM-1's own network",
+      "say": "Up to four devices. The network has no Internet and a phone may warn you about it: stay connected."
+     }
+    }
+   ]
+  },
+  {
+   "id": "several",
+   "short": "Several FM-1s",
+   "h": "Several FM-1s together",
+   "b": [
+    {
+     "ticks": [
+      "With a router: give each the same network on the Wi-Fi page and they find each other.",
+      "Without one: one makes `OWN WI-FI`; give its network to the others on the Wi-Fi page. From then on they join by themselves.",
+      "The screen counts the others: `1 PEER`, `2 PEERS`, up to eight."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "audio",
+   "look": "plain",
+   "short": "With USB audio",
+   "h": "Link and USB audio together",
+   "t": "Two different things that make a studio together: Link puts the patterns on Live's grid, USB audio records them onto tracks.",
+   "b": [
+    {
+     "steps": [
+      "Switch `LINK` on over `USB CABLE` and wait for `1 PEER`.",
+      "In Live choose the Terykons FM-1 input as the [USB audio](usb#live) page says.",
+      "Start recording in Live: the FM-1 comes in with it, on the bar."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "faq",
+   "short": "Questions",
+   "h": "Questions people ask",
+   "b": [
+    {
+     "qa": [
+      {
+       "id": "faq-sound",
+       "q": "Does Link carry sound?",
+       "a": "No. Link carries tempo, beat, start and stop. The FM-1's sound reaches a computer over the USB cable; no sound goes over Wi-Fi or Bluetooth."
+      },
+      {
+       "id": "faq-wait",
+       "q": "Why does PLAY not start at once?",
+       "a": "With others in the session the FM-1 waits for the bar and says `PLAY AT THE BAR`. Alone it starts at once. A second press before the bar calls it off."
+      },
+      {
+       "id": "faq-clock",
+       "q": "What about MIDI clock?",
+       "a": "While Link is on, an incoming clock does not lead the FM-1. The outgoing one goes on at the session's tempo, so the FM-1 can bring older gear along."
+      },
+      {
+       "id": "faq-bt",
+       "q": "Does Link work over Bluetooth?",
+       "a": "No, Bluetooth on the FM-1 carries MIDI alone. For Link there is the cable, a router's Wi-Fi and the FM-1's own network."
+      },
+      {
+       "id": "faq-lost",
+       "q": "What if the network drops in the middle of a set?",
+       "a": "The FM-1 plays on at the tempo it had and rejoins when the network is back."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trouble",
+   "look": "plain",
+   "short": "Diagnosis",
+   "h": "If it does not connect",
+   "b": [
+    {
+     "rows": [
+      [
+       "On the screen",
+       "What it means",
+       "What to do"
+      ],
+      [
+       "`CONNECTING`",
+       "The network is still coming up",
+       "Over the cable wait up to 20 seconds. Over Wi-Fi check the password on the [Wi-Fi page](wifi)."
+      ],
+      [
+       "`ALONE`",
+       "The network is there and nobody else is seen",
+       "Switch Link on in Live or the app, let Live through the firewall, join everyone to one network. Guest networks often keep devices apart."
+      ],
+      [
+       "the network is not found",
+       "It is a 5 GHz network, or too far away",
+       "Switch on 2.4 GHz in the router or come closer."
+      ],
+      [
+       "`1 PEER`",
+       "Connected, but start is not shared",
+       "Switch on Start Stop Sync in Live or the app."
+      ]
+     ]
+    },
+    {
+     "go": [
+      {
+       "to": "wifi",
+       "b": "The Wi-Fi page",
+       "main": true
+      },
+      {
+       "to": "trouble",
+       "b": "Other troubles"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

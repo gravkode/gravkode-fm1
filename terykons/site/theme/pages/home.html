@@ -1,0 +1,124 @@
+<section class="hero" id="top">
+  <canvas id="ridge" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>{{h1}}</h1>
+    <p class="lead">{{lead}}</p>
+    <p class="acts"><a class="btn go" {{!href install}}>{{!icon install}}{{install_b}}</a> <a class="btn" {{!href emu}}>{{!icon play}}{{try_b}}</a></p>
+  </div>
+</section>
+
+<section class="sec seam tight" aria-labelledby="h-listen">
+  <div class="wrap">
+    <div class="listen">
+      <div><h2 id="h-listen">{{listen.h}}</h2><p class="dim">{{listen.t}} <a {{!href music}}>{{listen.more}}</a></p></div>
+      <ul class="tapes">{{#demos}}<li><button type="button" data-audio="{{&_up}}{{&file}}" aria-pressed="false"><i aria-hidden="true"></i><b>{{name}}</b><span>{{style}} · {{bpm}} BPM</span></button></li>{{/demos}}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="inside">
+  <div class="wrap">
+    <div class="split">
+      <div class="stack">
+        <h2>{{sound.h}}</h2>
+        <p class="lead">{{sound.t}}</p>
+        <p>{{sound.t2}}</p>
+        <p class="acts"><a class="btn" {{!href engines}}>{{sound.b}}</a> <a class="more" {{!href signal}}>{{sound.b2}}</a></p>
+      </div>
+      <div class="vein" role="img" aria-label="{{@sound.alt}}">{{#engines}}<span class="{{&kind}}">{{&name}}</span>{{/engines}}</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec seam">
+  <div class="wrap">
+    <div class="split flip">
+      <div class="stack">
+        <h2>{{seq.h}}</h2>
+        <p class="lead">{{seq.t}}</p>
+        <ul class="ticks">{{#seq.list}}<li>{{.}}</li>{{/seq.list}}</ul>
+        <p class="acts"><a class="btn" {{!href sequencer}}>{{seq.b}}</a></p>
+      </div>
+      <div class="shots">{{!screen seq-steps now | $seq.a1}}{{!screen lock now | $seq.a2}}</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec fire">
+  <div class="wrap">
+    <div class="split">
+      <div class="stack">
+        <h2>{{live.h}}</h2>
+        <p class="lead">{{live.t}}</p>
+        <p>{{live.t2}}</p>
+        <p class="acts"><a class="btn go" {{!href live}}>{{live.b}}</a></p>
+      </div>
+      <div>{{!morph small}}</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="split flip">
+      <div class="stack">
+        <h2>{{song.h}}</h2>
+        <p class="lead">{{song.t}}</p>
+        <p>{{song.t2}}</p>
+        <p class="acts"><a class="btn" {{!href song}}>{{song.b}}</a></p>
+      </div>
+      <div class="shots">{{!screen song big | $song.a1}}</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec seam" id="usb">
+  <div class="wrap">
+    <div class="intro"><h2>{{out.h}}</h2><p class="lead">{{out.t}}</p></div>
+    <div class="cells">{{#out.cells}}<article class="cell"><h3>{{h}}</h3><p>{{t}}</p><a {{!href $to}}>{{b}}</a></article>{{/out.cells}}</div>
+  </div>
+</section>
+
+<section class="sec" id="screens">
+  <div class="wrap">
+    <div class="intro"><h2>{{screens.h}}</h2><p class="lead">{{screens.t}}</p></div>
+    <div class="wall">{{#screens.list}}<figure>{{!screen $s | $t}}<figcaption>{{t}}</figcaption></figure>{{/screens.list}}</div>
+  </div>
+</section>
+
+<section class="sec rock" id="install">
+  <div class="wrap">
+    <div class="split">
+      <div class="stack">
+        <h2>{{inst.h}}</h2>
+        <p class="lead">{{inst.t}}</p>
+        <p class="acts"><a class="btn go" {{!href install}}>{{!icon install}}{{install_b}}</a> <a class="more" {{!href companion}}>{{inst.b2}}</a></p>
+      </div>
+      <ol class="steps">{{#inst.steps}}<li>{{.}}</li>{{/inst.steps}}</ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec seam">
+  <div class="wrap">
+    <div class="intro"><h2>{{learn.h}}</h2></div>
+    <div class="cells four">{{#learn.cells}}<article class="cell quiet"><h3><a {{!href $to}}>{{h}}</a></h3><p>{{t}}</p></article>{{/learn.cells}}</div>
+  </div>
+</section>
+
+<section class="sec" id="news">
+  <div class="wrap">
+    <div class="split top">
+      <div class="stack"><h2>{{news.h}}</h2><p>{{news.t}}</p><p class="acts"><a class="btn" {{!href changelog}}>{{news.b}}</a> <a class="btn" href="{{!repo /issues}}">{{news.b2}}</a></p></div>
+      <ol class="log">{{#latest}}<li><b class="v">{{&v}}</b><div><h3>{{h}}</h3><p>{{t}}</p></div></li>{{/latest}}</ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec seam tight" id="credits">
+  <div class="wrap">
+    <div class="intro"><h2>{{credits.h}}</h2></div>
+    <div class="cred">{{#credits.list}}<p>{{.}}</p>{{/credits.list}}</div>
+    <details class="mit"><summary>{{credits.mit}}</summary><div><pre lang="en">{{&mit}}</pre></div></details>
+  </div>
+</section>

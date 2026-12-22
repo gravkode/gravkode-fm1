@@ -1,0 +1,28 @@
+{
+ "title": "Changelog", "description": "Terykons, version by version: Ableton Link, Song Mode, GLUE and EQ, patterns with their own sounds, LIVE and what came before.",
+ "lead": "The main thing in each version. The full notes, compatibility included, are on GitHub.",
+ "full": "Release notes", "see": "How it works", "older": "Older versions and firmware files", "older_t": "Everything before 0.62 is on the releases page.",
+ "items": {
+  "1.6.1": ["The whole firmware checked", "Recording works while a chain plays. No notes hang when the computer goes. STRING MCH, SPEECH and drum tails sound as they should."],
+  "1.6.0": ["In time with Live", "Ableton Link: a common tempo, beat, start and stop, over the cable, Wi-Fi or a network of the FM-1's own."],
+  "1.5.0": ["Songs", "The SONG page: up to 64 rows of patterns, repeats and mutes. REC writes down an arrangement as you play it."],
+  "1.4.0": ["The mix, finished", "GLUE pulls the mix together, a three-band EQ sets its tone. Until you turn them, everything sounds as before."],
+  "1.3.0": ["Patterns with their own sound", "A pattern can keep its own SOUND, MIXER, EFFECT and TEMPO. They come in on its first step; the next pattern goes back to the song's."],
+  "1.2.0": ["Steps that breathe", "MICRO moves a step, RATCHET splits it into up to eight hits, FILL plays a break while SEL is held, RANDOM varies a track."],
+  "1.1.1": ["Two fixes", "A LIVE scene keeps its values, and saving no longer interrupts USB sound."],
+  "1.1.0": ["LIVE", "Two scenes with a morph between them, a stereo filter, four macros and four mute groups."],
+  "1.0.0": ["The first full release", "Levels and peaks in the mixer, ENV and FILTER drawn as you turn, the tracks recorded over USB without a gap."],
+  "0.90.0": ["The candidate for 1.0", "Reliability only: what ten older versions saved loads as they read it."],
+  "0.77.0": ["The sequencer at hand", "Copy steps and tracks, double a length, reload a saved pattern, and let the settings save themselves when stopped."],
+  "0.76.0": ["Controllers", "CCs turn the FM-1's knobs and are recorded into the pattern. Pitch bend, sustain, and pressure that opens the filter."],
+  "0.75.0": ["Banks with character", "Club, Warm and Industrial sounds bring their own drive, drift, sub, unison and filter. A fifth demo, ACID TECHNO."],
+  "0.73.0": ["Cleaner drive", "DRIVE runs at twice the sample rate: high notes free of digital grit."],
+  "0.72.0": ["Drive, drift, sub, unison", "The pages CHARACTER, SUB and UNISON, and the filters LADDER, ACID and DIRTY."],
+  "0.70.0": ["A fuller low end", "Fuller bass and kicks, smoother FM highs, less boom in HALL."],
+  "0.69.0": ["Sidechain on every track", "Source, depth, threshold and times for each of the eight tracks. Six quick pages for 6-OP FM."],
+  "0.66.0": ["New demos", "CLUB, AMBIENT, ELECTRO and HARD TECHNO, and a master DRIVE that goes from warmth to full distortion."],
+  "0.65.0": ["Club, Warm, Industrial", "96 new factory sounds: synths, FM patches and drum kits."],
+  "0.63.0": ["Bluetooth MIDI", "A computer or a phone plays the FM-1 without a cable."],
+  "0.62.0": ["Conditions and slides", "Chance and conditions on a step, SLIDE between locks, a track's SPEED, 16 step sounds."]
+ }
+}

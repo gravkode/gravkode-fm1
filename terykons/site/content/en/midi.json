@@ -1,0 +1,183 @@
+{
+ "title": "MIDI implementation",
+ "description": "MIDI on the FM-1 with Terykons: ports, channels, every control change, messages in and out, clock.",
+ "lead": "What the FM-1 takes and what it sends. The tables are made from the firmware's own data.",
+ "jump": true,
+ "sections": [
+  {
+   "id": "ports",
+   "short": "Ports",
+   "h": "Ports",
+   "b": [
+    {
+     "rows": [
+      [
+       "Port",
+       "In",
+       "Out",
+       ""
+      ],
+      [
+       "USB",
+       "yes",
+       "yes",
+       "Terykons FM-1, beside the sound"
+      ],
+      [
+       "Bluetooth",
+       "yes",
+       "yes",
+       "Off as it comes: [[GLO]], `BT`, `BLUETOOTH` `ON`. One connection"
+      ],
+      [
+       "MIDI IN jack, TRS",
+       "yes",
+       "no",
+       "Takes no SysEx"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "channels",
+   "look": "plain",
+   "short": "Channels",
+   "h": "Channels",
+   "t": "A channel for every track. `CHANNEL` on the `MIDI` page changes it.",
+   "b": [
+    {
+     "rows": [
+      [
+       "[[S1]]",
+       "[[S2]]",
+       "[[S3]]",
+       "[[S4]]",
+       "[[D1]]",
+       "[[D2]]",
+       "[[D3]]",
+       "[[D4]]"
+      ],
+      [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8"
+      ]
+     ]
+    },
+    {
+     "ticks": [
+      "`IN` `SELECTED`: any channel plays the chosen track. This is how a new FM-1 comes.",
+      "`IN` `CHANNELS`: a channel plays every track set to it; a channel nobody has goes to the chosen track."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cc",
+   "short": "Control Change",
+   "h": "Control Change",
+   "t": "Values 0–127 land on the knob's 0–100: 64 gives 50. The numbers are fixed. While recording live, a CC on the chosen track becomes a lock on the step.",
+   "b": [
+    {
+     "w": "cctable"
+    }
+   ]
+  },
+  {
+   "id": "messages",
+   "look": "plain",
+   "short": "Messages",
+   "h": "Messages",
+   "b": [
+    {
+     "rows": [
+      [
+       "Message",
+       "Bytes",
+       "Takes",
+       "Sends"
+      ],
+      [
+       "Note On, Note Off",
+       "9n, 8n",
+       "Plays with velocity; recorded while recording",
+       "Keys, sequencer, arpeggio"
+      ],
+      [
+       "Polyphonic Pressure",
+       "An",
+       "Opens that note's filter, up to 2 octaves, S1–S4",
+       "Pressure on a held key"
+      ],
+      [
+       "Channel Pressure",
+       "Dn",
+       "Opens the track's filter, up to 2 octaves, S1–S4",
+       "no"
+      ],
+      [
+       "Pitch Bend",
+       "En",
+       "±2 semitones",
+       "no"
+      ],
+      [
+       "Program Change",
+       "Cn",
+       "0–15: pattern 1–16, on any channel",
+       "no"
+      ],
+      [
+       "Control Change",
+       "Bn",
+       "The table above",
+       "no"
+      ],
+      [
+       "Clock, Start, Stop",
+       "F8, FA, FC",
+       "`CLOCK` `IN` or `IN+OUT`",
+       "`CLOCK` `OUT` or `IN+OUT`, 24 a quarter note"
+      ],
+      [
+       "Continue",
+       "FB",
+       "like Start",
+       "no"
+      ],
+      [
+       "Song Position",
+       "F2",
+       "no",
+       "no"
+      ]
+     ]
+    },
+    {
+     "say": "A new FM-1 has `CLOCK` at `IN+OUT`. While Ableton Link leads, an incoming clock is ignored and the outgoing one goes on."
+    },
+    {
+     "draw": "37-midi-routing"
+    },
+    {
+     "go": [
+      {
+       "to": "docs:midi",
+       "b": "How to use MIDI"
+      },
+      {
+       "to": "docs:midi-table",
+       "b": "The full table, with SysEx"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

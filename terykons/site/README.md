@@ -1,0 +1,37 @@
+# The site of Terykons
+
+`index.html` here is the front page of 1.0 to 1.6, built by `base/tools/publish_site.sh`; it still works. Everything else makes
+the new site.
+
+    python3 terykons/site/build.py --out DIR --pkg PACKAGE.fwsc --version X.Y.Z --check
+    python3 terykons/site/serve.py DIR            # http://127.0.0.1:8000/
+
+`DIR` is any folder outside the work tree (or in `terykons/build/`). Python's standard library is enough. `--check` fails on a link
+or an anchor that leads nowhere, an address of the old site that is gone, a word missing in a language. `publish.sh` builds, checks
+and, only with the word `YES` at the end, publishes.
+
+| | |
+| --- | --- |
+| `site.json` | the pages, their addresses, the menu |
+| `strings/LANG.json` | the header, the footer, the consent bar, short words used everywhere |
+| `content/LANG/PAGE.json` | the words of a page; `tools/` those of the installer, Wi-Fi, the emulator, Companion |
+| `content/changelog.json`, `content/pieces.json` | versions and dates; the music: made by `pieces.py`, see its head |
+| `theme/` | templates (`pages/`), one style (`site.css` and `part-*.css`), the scripts |
+| `gen/` | the builder: `site.py` (addresses, marks in the words), `tpl.py` (templates), `pages.py`, `docs.py` (chapters, PDFs, search), `tools.py` (base's pages), `check.py` |
+| `audio/` | the sounds of the demos page, made by `pieces.py` |
+
+From outside: `docs/data` (engines, knobs, combinations, sounds, MIDI), `docs/content/manual` (the chapters), `docs/content/words`,
+`docs/diagrams`, `docs/panels`, `docs/screens`, `docs/dist` (the PDFs), `docs/art/pick` (covers).
+Numbers in the words are never typed: `{n_engines}`, `{n_sounds}` are counted from `docs/data`.
+
+**Words** use the marks of the manual's chapters: `[[HOME]]` a button, `` `CUTOFF` `` a word of the screen, `**bold**`, `[text](page#place)`
+where a page is its id in `site.json`, `docs:ID` a heading of a chapter, `manual:#ID` the one-page manual. Tone and terms: `docs/content/STYLE.md`.
+
+**A new language**: copy `strings/en.json` and `content/en/` to the new code, translate, and give `lang` in the strings its name, its
+order and, if the letters are not in Barlow Condensed or Fira Sans Condensed, a style file with its fonts (`fonts`). Nothing in the code names a language.
+Until a chapter of the manual is translated its English is offered, and said to be English.
+
+**A page that is told by its words alone** needs no template: `sections` in its JSON, blocks as in `gen/article.py`.
+
+**base's pages** (installer, Wi-Fi, emulator, Companion) are not edited: `gen/tools.py` changes them after the build, each string it looks for
+must be there exactly once, otherwise the build stops and names it.

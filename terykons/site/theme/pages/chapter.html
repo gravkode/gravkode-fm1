@@ -1,0 +1,9 @@
+<div class="wrap bookpage">
+<aside class="book"><details><summary>{{contents}}</summary><nav aria-label="{{@contents}}"><form class="find" role="search" action="{{&docs}}"><label class="sr" for="q">{{search}}</label><input id="q" name="q" type="search" placeholder="{{@search}}" autocomplete="off"><button type="submit" class="btn small" aria-label="{{@find}}">{{!icon search}}</button></form>{{&list}}</nav></details></aside>
+<article class="prose booktext">
+<nav aria-label="{{!s ui.crumbs}}"><ul class="crumbs"><li><a href="{{&home}}">{{home_t}}</a></li><li><a href="{{&docs}}">{{docs_t}}</a></li><li><span>{{part}}</span></li></ul></nav>
+<h1 id="{{&ident}}">{{title}}</h1>
+{{&body}}
+<nav class="near" aria-label="{{@contents}}">{{#prev}}<a href="{{&to}}" rel="prev"><small>{{prev_t}}</small><b>{{h}}</b></a>{{/prev}}{{#next}}<a class="nx" href="{{&to}}" rel="next"><small>{{next_t}}</small><b>{{h}}</b></a>{{/next}}</nav>
+</article>
+</div>

@@ -1,0 +1,187 @@
+{
+ "title": "Demos",
+ "description": "Música que toca el propio FM-1 con Terykons: cinco demos y una canción, con sus motores, secuencia y proceso al descubierto. Efectos comparados al mismo volumen.",
+ "lead": "Todo lo que suena aquí es un solo FM-1: ocho pistas, un patrón o una canción. Sin ordenador, sin plugins y sin mezcla posterior.",
+ "test": "La música aún se está terminando. Lo que oyes ahora son versiones de trabajo del simulador del firmware.",
+ "pieces_h": "Las piezas",
+ "cmp_h": "Oye la diferencia",
+ "cmp_t": "Todas las versiones van al mismo volumen, para que lo más fuerte no parezca mejor. Cambia mientras suena.",
+ "play": "Reproducir",
+ "stop": "Parar",
+ "seek": "Posición en la pieza",
+ "none": "Aún no hay grabación",
+ "fail": "El archivo no se cargó. Revisa la conexión y pulsa otra vez.",
+ "how": "Cómo está hecho",
+ "engines_h": "Motores",
+ "seq_h": "Secuenciador",
+ "proc_h": "Proceso",
+ "tech_h": "Técnicas",
+ "bars": "compases",
+ "demo": "Demo",
+ "song": "Canción",
+ "learn": "Aprender esto (en inglés)",
+ "set_l": "Descargar el set",
+ "n": {
+  "locks": "Locks",
+  "cond": "Pasos con condición",
+  "fill": "De ellos, para el fill",
+  "micro": "Pasos fuera de la rejilla",
+  "ratchet": "Pasos con ratchet",
+  "slide": "Slides",
+  "sounds": "Otros sonidos en pasos",
+  "patterns": "Patrones",
+  "swing": "Swing"
+ },
+ "duck": "Sidechain de",
+ "after": "¿Quieres hacer lo mismo? Empieza por [el capítulo del balance](docs:balance) (en inglés) o desmonta [una canción terminada](song#timeline). Las demos ya están en el FM-1: tócalas y estropéalas, la página `DEMOS` las devuelve.",
+ "pieces": {
+  "club-a": {
+   "key": "sol menor",
+   "t": "Deep tech house. Unos acordes cortos y abiertos llevan su propia melodía durante cuatro compases y un bajo redondo responde entre los bombos.",
+   "doc": "kick-bass-sidechain",
+   "tech": [
+    "Un acorde con una sola voz: el motor `CHORDS`, con la forma fijada en cada paso",
+    "El bajo toca una octava arriba y `SUB` pone el fondo",
+    "El pad respira con el bombo"
+   ]
+  },
+  "ambient-a": {
+   "key": "mi mayor",
+   "t": "El sol sobre la mina. Veinticuatro compases en un solo arco: el pad sale de la y no vuelve a casa, a mi, hasta el diecisiete.",
+   "doc": "spaces",
+   "tech": [
+    "Pasos de medio compás: 48 bastan para 24 compases",
+    "Las campanas son un `SNARE` sin ruido: queda un seno",
+    "El viento es un hi-hat con `RATCHET` X8 y el volumen en `SLIDE`"
+   ]
+  },
+  "electro-a": {
+   "key": "la menor",
+   "t": "Electro de Detroit. El bombo suelta el tercer tiempo, lo recoge el bajo y un acorde frío de novena responde dentro del eco.",
+   "doc": "echo",
+   "tech": [
+    "El solo va en pasos de 1/8: ocho compases con una pista",
+    "Vibrato del `LFO` en `PITCH`",
+    "El cencerro es un `HI-HAT` bajado hasta su metal"
+   ]
+  },
+  "hard-techno-a": {
+   "key": "sol sostenido frigio",
+   "t": "Un almacén a 148 BPM. Un rumble respira entre los bombos, un stab de FM va de tres en tres contra el cuatro y una alarma se acerca.",
+   "doc": "chance-fill",
+   "tech": [
+    "El rumble ocupa las tres semicorcheas entre tiempos y se agacha bajo el bombo",
+    "Un hueco en el bombo cada ocho compases, con `COND` 1:2",
+    "El acero golpeado es `MODAL`"
+   ]
+  },
+  "acid-techno-a": {
+   "key": "sol sostenido menor",
+   "t": "Una línea ácida sobre bombo y sub. Se abre durante tres compases y se cierra en el cuarto.",
+   "doc": "filter-recipes",
+   "tech": [
+    "Acentos: en las notas fuertes el filtro pasa de `ACID` a `DIRTY`",
+    "Corte, resonancia y caída fijados en cada nota",
+    "El acorde gira en tres compases contra los cuatro de la línea"
+   ]
+  },
+  "club-song": {
+   "key": "sol menor",
+   "t": "La demo de club convertida en canción: entrada, breakdown de piano eléctrico, subida, drop, segundo tema y una salida lenta.",
+   "doc": "arranging",
+   "tech": [
+    "Ocho patrones y 12 filas en la página `SONG`",
+    "El mismo patrón suena distinto: la fila silencia parte de las pistas",
+    "En la subida, un ruido que abre su filtro"
+   ]
+  }
+ },
+ "cmp": {
+  "wet": {
+   "h": "Seco y con efecto",
+   "t": "Electro sin `HALL` ni `ECHO` y luego con ellos. Fíjate en dónde queda el acorde.",
+   "to": "signal#fx",
+   "sides": {
+    "dry": "Seco",
+    "wet": "Con efecto"
+   }
+  },
+  "sidechain": {
+   "h": "Sidechain",
+   "t": "Bajo, acordes y pad se agachan bajo el bombo. Sin eso, los graves se enturbian.",
+   "to": "signal#sidechain",
+   "sides": {
+    "off": "Apagado",
+    "on": "Encendido"
+   }
+  },
+  "glue": {
+   "h": "GLUE",
+   "t": "Un compresor en toda la mezcla, `GLUE` 60. La diferencia es sutil: oye cómo se sujetan las pistas.",
+   "to": "signal#glue",
+   "sides": {
+    "off": "Apagado",
+    "on": "`GLUE` 60"
+   }
+  },
+  "eq": {
+   "h": "Ecualizador",
+   "t": "`LOW` +2, `MID` −4 cerca de 400 Hz, `HIGH` +2: se va el barro y quedan los graves y el aire.",
+   "to": "signal#eq",
+   "sides": {
+    "before": "Antes",
+    "after": "Después"
+   }
+  },
+  "drive": {
+   "h": "Saturación",
+   "t": "La misma línea ácida: limpia, con `TUBE` a 60 y con `DIRTY` a 80.",
+   "to": "signal#drive",
+   "sides": {
+    "clean": "Limpio",
+    "tube": "`TUBE`",
+    "dirty": "`DIRTY`"
+   }
+  },
+  "filter": {
+   "h": "Modelos de filtro",
+   "t": "Una línea, el mismo `CUTOFF` y `RESONANCE`, cuatro caracteres.",
+   "to": "signal#filter",
+   "sides": {
+    "lp": "`LP`",
+    "ladder": "`LADDER`",
+    "acid": "`ACID`",
+    "dirty": "`DIRTY`"
+   }
+  },
+  "fm": {
+   "h": "FM",
+   "t": "`FM 2-OP`; solo cambia `INDEX`. A cero es un seno puro.",
+   "to": "signal#fm",
+   "sides": {
+    "i0": "`INDEX` 0",
+    "i40": "`INDEX` 40",
+    "i80": "`INDEX` 80"
+   }
+  },
+  "morph": {
+   "h": "El morph de LIVE",
+   "t": "Escena A, escena B y ocho compases del camino entre ellas. Se mueve un solo mando.",
+   "to": "live#morph",
+   "sides": {
+    "a": "Escena A",
+    "b": "Escena B",
+    "ride": "El viaje A → B"
+   }
+  },
+  "song": {
+   "h": "Song Mode",
+   "t": "Un patrón en bucle y un fragmento de la canción hecha con los mismos sonidos.",
+   "to": "song",
+   "sides": {
+    "loop": "El patrón",
+    "song": "La canción"
+   }
+  }
+ }
+}

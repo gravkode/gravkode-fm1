@@ -1,0 +1,16 @@
+/* the installer, Wi-Fi and the companion: text pages */
+body { margin: 0; padding: 0; font: 400 18px/1.62 'Barlow', 'Body Meter', 'Fira Sans', system-ui, sans-serif; overflow-wrap: break-word; }
+main { max-width: 720px; padding: clamp(28px, 5vw, 60px) clamp(18px, 4vw, 40px) 0; }
+h1, h2, h3 { font-family: 'Barlow Semi Condensed', 'Head Meter', 'Fira Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 700; color: #f8edd6; line-height: 1.12; }
+h1 { font-size: clamp(34px, 5.4vw, 54px); margin: 0 0 18px; }
+h2 { font-size: 27px; margin: 0 0 12px; }
+h3 { font-size: 18px; text-transform: none; letter-spacing: 0; }
+.small, .small button { font-size: 16px; }
+a { color: var(--accent); text-underline-offset: .2em; }
+button, label.pick { font: 700 18px/1.2 'Barlow Semi Condensed', 'Head Meter', 'Fira Sans Condensed', sans-serif; border-radius: 14px; min-height: 48px; padding: 10px 24px; }
+button.small, label.pick.small { min-height: 44px; font-size: 16px; padding: 8px 16px; display: inline-flex; align-items: center; }
+label.pick { display: inline-flex; align-items: center; }
+button.plain, label.pick { border: 1px solid #8d8389; color: #f8edd6; }
+input[type=checkbox] { width: 22px; height: 22px; flex: none; margin: 3px 0 0 !important; accent-color: var(--accent); }
+input[type=file] { font-size: 16px; min-height: 44px; }
+input[type=file]::file-selector-button { font: 600 16px/1.2 'Barlow', 'Body Meter', 'Fira Sans', sans-serif; min-height: 44px; padding: 8px 16px; margin-right: 12px; border-radius: 12px; border: 1px solid #8d8389; background: #26222a; color: #f8edd6; cursor: pointer; }
