@@ -89,7 +89,7 @@ def manual(lang, version, only, check):
             toc.append(f'<section><h2>{ROMAN[k]} · {html.escape(title)}</h2>' + ''.join(
                 f'<a href="#{i}"><span class="t">{c}. {html.escape(t)}</span><span class="d"></span><span class="p">{pages.get(i, "")}</span></a>' for c, i, t in items) + '</section>')
         whole = (cover('manual', lang, version, 'cover-manual') + f'<nav class="toc"><h1 id="contents">{word("contents", lang)}</h1><div class="cols">{"".join(toc)}</div></nav>' + ''.join(body))
-        DIST.mkdir(exist_ok=True)
+        DIST.mkdir(parents=True, exist_ok=True)
         f = DIST / f'manual-{lang}.html'
         f.write_text(page(f'Terykons {version} · {word("manual", lang)}', lang, css, whole))
         pdf.make(f, out)
@@ -114,7 +114,7 @@ def single(kind, name, lang, version, check, css=''):
         own = DOCS / 'theme' / f'{kind}.css'
         look = running('q', word(kind, lang)) + '.chapter{page:q}' + (own.read_text() if own.exists() else '') + css
         body = (cover(kind, lang, version, f'cover-{kind}') if kind == 'quick' else '') + f'<section class="chapter {kind}">{h}</section>'
-        DIST.mkdir(exist_ok=True)
+        DIST.mkdir(parents=True, exist_ok=True)
         p = DIST / f'{kind}-{lang}.html'
         p.write_text(page(f'Terykons {version} · {word(kind, lang)}', lang, look, body))
         pdf.make(p, out)
@@ -141,26 +141,29 @@ def diagrams(langs):
         for lang in langs:
             s = diagram.svg(n, lang)
             (d / f'{n}.{lang}.svg').write_text(s.replace('<defs>', f'<style>{diagram.STYLE}</style><defs>', 1))
-    print(f'{len(names)} drawings x {len(langs)} languages in {d.relative_to(ROOT)}')
+    print(f'{len(names)} drawings x {len(langs)} languages in {d}')
     d = DIST / 'panels'
     d.mkdir(parents=True, exist_ok=True)
     for n in panel.variants():
         for lang in langs:
             for theme in ('line', 'dark'):
                 (d / f'{n}.{lang}.{theme}.svg').write_text(panel.svg(n, lang, standalone=True, theme=theme))
-    print(f'{len(panel.variants())} views of the FM-1 x {len(langs)} languages x 2 in {d.relative_to(ROOT)}')
+    print(f'{len(panel.variants())} views of the FM-1 x {len(langs)} languages x 2 in {d}')
     for w in sorted(set(diagram.warnings)):
         print('  !', w)
 
 
 def main():
+    global DIST
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('parts', nargs='*', default=[])
     a.add_argument('--lang', default='uk,en,ru')
     a.add_argument('--only', default='')
     a.add_argument('--version', default=(DOCS / 'content' / 'version.txt').read_text().strip())
+    a.add_argument('--dist', help='another folder for the result (several builds at once)')
     a.add_argument('--check', action='store_true')
     o = a.parse_args()
+    DIST = pathlib.Path(o.dist).resolve() if o.dist else DIST
     parts, langs = o.parts or ['diagrams', 'manual', 'quick', 'cheat'], o.lang.split(',')
     if 'diagrams' in parts:
         diagrams(langs)
