@@ -41,8 +41,8 @@
 - **Шоу** на екрані: коли FM-1 грає й нічого не чіпати, увесь екран стає картиною музики: за кожен крок ряд
   териконів, що відпливає до горизонту під небом HOME.
 - **Секвенсор на вісім доріжок:** чотири синтові (S1–S4), у кожної свій рушій і звук, голоси (чотири на всіх:
-  MONO, POLY або жодного), і чотири барабанні (D1–D4): кік, малий або хай-хет Plaits (по дві моделі) з шістьма
-  ручками (TUNE, DECAY, TONE; у кіка PUNCH, SWEEP, DRIVE), у кожної свій голос. У кожної доріжки свої кроки — 64,
+  MONO, POLY або жодного), і чотири барабанні (D1–D4): кік, малий або хай-хет Plaits (по дві моделі) з чотирма
+  сторінками ручок (TUNE, DECAY, TONE; у кіка PUNCH, SWEEP, DRIVE; CLICK і COLOR; LEVEL, ACCENT, HOLD), у кожної свій голос. У кожної доріжки свої кроки — 64,
   чотири сторінки по 16 на білих клавішах, як у TR; своя довжина від 1 до 64 (поліметрія); ноти й акорди зі своєю
   силою та довжиною; шістнадцять патернів, зміна в кінці патерну, ланцюжки, пісня до 64 рядків (у кожного свої повтори й м'юти, і запис наживо), копіювання й вставка, зі звуками, мікшером, ефектом і темпом пісні або власними (HOME + SEQ скасовує очищення, вставку, вимкнений крок, дубль, стирання чи звук, який замінив пресет); спільний темп (його можна відстукати клавішами на сторінці TEMPO), свій свінг у кожної доріжки;
   покроковий і живий запис; MIDI clock на вихід і вхід; ноти кожної доріжки на своєму MIDI-каналі (1–8);
@@ -50,23 +50,25 @@
   (затиснутий REC); власний звук кроку —
   будь-який пресет будь-якого рушія (затиснутий крок, PRESET); власні умова, мікрозсув, повтори й ковзання кроку;
   філи, поки затиснутий SEL; доріжка, змінена навмання (RANDOM).
+- **LIVE** (HOME + SEL) для сцени: дві сцени, A і B, та одна ручка, що плавно веде між ними; DJ-фільтр, ручка простору й
+  ручка жару; чотири власні макроси, до чотирьох призначень у кожного; чотири групи м'ютів на клавішах.
 - **Арпеджіатор** на кожній синтовій доріжці (ARP): шість режимів, тривалість ноти в темп, 1–4 октави, GATE і HOLD;
   через нього грають клавіші, MIDI-вхід і акорди секвенсора, його ноти йдуть по MIDI; зберігається разом зі звуком.
-- **Поліфонія:** до чотирьох голосів (POLY) або один із легато (MONO); UNISON грає кожну ноту на 2–4 голосах
+- **Поліфонія:** до чотирьох голосів (POLY) або один, остання нота (MONO); UNISON грає кожну ноту на 2–4 голосах
   доріжки, розстроєних і розставлених у стерео.
 - **Характер** на кожній синтовій доріжці: перевантаження (WARM, TUBE, TAPE, DIRTY), що тримає рівень і лишається
   чистим на високих нотах (працює на подвійній частоті дискретизації), аналоговий дрейф і суб-осцилятор на одну чи
   дві октави нижче.
 - **Velocity** з клавіш FM-1 (або фіксована); тиск клавіш відкриває фільтр і йде по MIDI як поліфонічний
   післядотик.
-- **Обвідна** (атака, спад, затухання) і **LFO** на TIMBRE, MORPH, висоту тону або фільтр — свої в кожної синтової
+- **Обвідна** (атака, спад, рівень утримання, затухання, рівний чи вигнутий спад) і **LFO** на TIMBRE, MORPH, висоту тону або фільтр — свої в кожної синтової
   доріжки, зберігаються з її звуком, локаються на кроках.
 - **Фільтри:** власний у кожної синтової доріжки — фільтр змінного стану (LP, BP, HP) або одна з трьох
   низькочастотних моделей (LADDER, ACID, DIRTY), зріз рухають обвідна, LFO, нота, лок на кроці; і DJ-фільтр на кожній
   доріжці мікшера (від низькочастотного до високочастотного однією ручкою).
 - **Налаштування зберігаються** після вимкнення й оновлення прошивки, а **резервна копія** всього — по USB:
-  патерни, звуки користувача й налаштування файлами (сторінка companion на сайті: усе одним zip або по одному).
-- **MIDI:** вхід по USB і TRS, вихід по USB, у кожної доріжки свій канал на вибір (сторінка MIDI на GLO); вхідні
+  патерни, пісня, звуки користувача й налаштування файлами (сторінка companion на сайті: усе одним zip або по одному).
+- **MIDI:** вхід по USB, TRS і Bluetooth, вихід по USB і Bluetooth, у кожної доріжки свій канал на вибір (сторінка MIDI на GLO); вхідні
   контролери (CUTOFF, RESONANCE, обвідна, LFO, ручки OSC, VOL, PAN, SEND), pitch bend, тиск і педаль сустейну,
   контролери під час живого запису пишуться локами; і в обидва
   боки по **Bluetooth** з комп'ютером чи телефоном (сторінка BT на GLO, із коробки вимкнено); FM-1 працює
@@ -78,7 +80,7 @@
 
 ## Екран і сторінки
 
-<p align="center"><img src="terykons/docs/img/readme-pages.png" width="488" alt="Вісім сторінок, кожна, крім HOME, під вкладками своєї кнопки, відкрита залита: HOME (терикони й шахта вночі), OSC (FOLD, ASYMMETRY, CURVE; вкладки OSC, SHAPE, FILTER, FLT MOD, OUTPUT), MOD (швидкість, глибина й призначення LFO), ENV (атака, спад, затухання), HALL (AMOUNT, TIME, TONE), ECHO (AMOUNT, TIME як тривалість ноти, FEEDBACK), GLO (голоси, velocity, метроном, ідентифікатор; вкладки GLO, MIDI, USB, SCREEN, DEBUG) і ARP (драбинка арпеджіатора, MODE, RATE, OCTAVES)"></p>
+<p align="center"><img src="terykons/docs/img/readme-pages.png" width="488" alt="Вісім сторінок, кожна, крім HOME, під вкладками своєї кнопки, відкрита залита: HOME (терикони й шахта вночі), OSC (FOLD, ASYMMETRY, CURVE, LEVEL; перші чотири з восьми вкладок: OSC, SHAPE, FILTER, FLT MOD), MOD (швидкість, глибина й призначення LFO, CUTOFF), ENV (крива; атака, спад, затухання, SUSTAIN), HALL (AMOUNT, TIME, TONE, DIFFUSE), ECHO (AMOUNT, TIME як тривалість ноти, FEEDBACK, HALL), GLO (голоси, velocity, метроном, ідентифікатор; перші з восьми вкладок: GLO, MIDI, USB, BT, LINK) і ARP (драбинка арпеджіатора, MODE, RATE, OCTAVES, GATE)"></p>
 
 <p align="center"><img src="terykons/docs/img/readme-icons.png" width="560" alt="Постер рушіїв: неонова іконка кожного рушія у своєму кольорі, з назвою"></p>
 
@@ -86,33 +88,44 @@
 | --- | --- | --- | --- | --- | --- |
 | HOME | HOME (терикони) | TEMPO (30–300 BPM) | SWING (50–75 %) | LENGTH (1–64 кроки) | SPEED |
 | HOME ще раз | TEMPO (ці ручки на екрані; будь-яка клавіша відстукує темп) | TEMPO | SWING | LENGTH | SPEED |
-| HOME ще раз | PATTERN: власне цього патерну чи пісні (OWN, SONG) | SOUND | MIXER | EFFECT | TEMPO |
+| HOME ще раз | PATTERN: власне цього патерну чи пісні (OWN, SONG) | SOUND | MIXER | EFFECT (+MASTER: ще й MASTER, GLUE та EQ) | TEMPO |
 | HOME ще раз | SONG: патерни по порядку, у кожного рядка свої повтори й м'юти; PLAY там її грає, REC записує; HOME ще раз — назад | PATTERN | REPEAT | AT END (LOOP, STOP) | MOVE |
-| EDIT | OSC, далі інші сторінки звуку, FILTER, FLT MOD і OUTPUT (EDIT ще раз; затиснутий із SELECT — стрибок) | TIMBRE | MORPH | HARMONICS | LEVEL |
-| EDIT далі | FILTER (синтової доріжки, 0.52) | CUTOFF (20 Гц – 19,9 кГц) | RESONANCE (резонанс) | TYPE (LP, BP, HP) | ENV AMT |
+| HOME + SEL | LIVE: білі клавіші 1, 2 — сцени, 3 — вимкнути, 5–8 — групи м'ютів, 9–16 — м'юти; із затиснутим EDIT: 1, 2, 5–8 — записати їх, 9–14 — готовий набір для кожного демо, 16 — повернути свій | MORPH (від A до B) | DJ FILTER | SPACE (HALL і ECHO) | HEAT (DRIVE і WARMTH) |
+| LIVE, біла клавіша 4 | MAP: що крутить кожна з чотирьох ручок LIVE | макрос | його призначення, 1–4 | параметр | глибина (від -100 до +100) |
+| EDIT | OSC, далі інші сторінки звуку: власні сторінки рушія, потім ті, що нижче (EDIT ще раз; затиснутий із SELECT — стрибок) | TIMBRE | MORPH | HARMONICS | LEVEL |
+| EDIT далі | FILTER (синтової доріжки) | CUTOFF (19 Гц – 19,9 кГц) | RESONANCE (резонанс) | TYPE (LP, BP, HP, LADDER, ACID, DIRTY) | ENV AMT |
 | EDIT далі | FLT MOD | ENV AMT (від -50 до +50: обвідна на зрізі) | KEY TRACK (0–100 %: за нотою) | VEL | CUTOFF |
+| EDIT далі | CHARACTER | DRIVE | TYPE (WARM, TUBE, TAPE, DIRTY) | DRIFT | SUB |
+| EDIT далі | SUB | LEVEL | WAVE (SINE, TRIANGLE, SQUARE) | OCTAVE (-1, -2) | DRIVE |
+| EDIT далі | UNISON | UNISON (OFF, 2, 3, 4) | DETUNE | SPREAD | VOICES |
+| EDIT далі | OUTPUT | TUNE (25 півтонів у будь-який бік) | LEVEL | AUX MIX | CUTOFF |
+| EDIT, барабанна доріжка | DRUM | TUNE | DECAY | TONE | LEVEL |
+| EDIT далі | SHAPE: бочка; малий; хай-хет | PUNCH; SNAPPY; NOISE | SWEEP; DRIVE; DRIVE | DRIVE; DRIVE OUT; DRIVE OUT | LEVEL |
+| EDIT далі | CLICK | CLICK | COLOR (400 Гц – 10 кГц) | BODY (малі), CLEAN (HI-HAT) | LEVEL |
+| EDIT далі | OUTPUT | LEVEL | ACCENT | HOLD (OFF, ON) | CLICK |
 | LFO | MOD (синтової доріжки) | LFO RATE (0,05–20 Гц) | LFO DEPTH (глибина) | LFO DEST (TIMBRE, MORPH, PITCH, CUTOFF) | CUTOFF |
-| ENV | ENV (синтової доріжки) | ATTACK (0–2 с) | DECAY (0–2 с, до 70 %) | RELEASE (0–4 с) | SUSTAIN |
-| GLO | GLO | VOICES доріжки (OFF, MONO, 2, 3, 4; усього чотири) | VELOCITY (ON, OFF) | METRONOME (OFF, REC, COUNT) | — |
-| GLO ще раз | MIDI | CHANNEL: канал доріжки (OFF, 1–16) | IN (SELECTED, CHANNELS) | CLOCK (OFF, IN, OUT, IN+OUT) | — |
-| GLO ще раз | USB | Входи комп'ютера: мікс на 1-2, кожна доріжка на своєму, 3–10 (без ручок) | — | — | — |
-| GLO ще раз | BT | Bluetooth MIDI (OFF, ON) | — | — | — |
-| GLO ще раз | LINK | Ableton Link (OFF, ON) | OVER: USB CABLE, WI-FI, OWN WI-FI | — | — |
-| GLO ще раз | SCREEN | THEME: кольори екрана (AMBER MONO, як приходить, TEAL, AMBER, CYAN, ICE, GREEN, LIME, VIOLET, PINK, RED, MONO) | SKY: небо HOME, FX і шоу (DAY, NIGHT) | SHOW: шоу, коли стільки грає без дотику (OFF, 10 S, 30 S, 1 MIN, 2 MIN) | — |
-| GLO ще раз | DEMOS | Демо, яких немає, — у порожні патерни | — | — | — |
+| ENV | ENV (синтової доріжки) | ATTACK (0–2 с) | DECAY (0–2 с, до SUSTAIN) | RELEASE (0–4 с) | SUSTAIN |
+| ENV ще раз | ENV 2 | SUSTAIN (0–100 %) | CURVE (LIN, EXP) | RANGE (LONG, SHORT: десята частина) | RELEASE |
+| GLO | GLO | VOICES доріжки (OFF, MONO, 2, 3, 4; усього чотири) | VELOCITY (ON, OFF) | METRONOME (OFF, REC, COUNT) | наступна сторінка |
+| GLO ще раз | MIDI | CHANNEL: канал доріжки (OFF, 1–16) | IN (SELECTED, CHANNELS) | CLOCK (OFF, IN, OUT, IN+OUT) | наступна сторінка |
+| GLO ще раз | USB | Входи комп'ютера: мікс на 1-2, кожна доріжка на своєму, 3–10 (без ручок) | — | — | наступна сторінка |
+| GLO ще раз | BT | Bluetooth MIDI (OFF, ON) | — | — | наступна сторінка |
+| GLO ще раз | LINK | Ableton Link (OFF, ON) | OVER: USB CABLE, WI-FI, OWN WI-FI | — | наступна сторінка |
+| GLO ще раз | SCREEN | THEME: кольори екрана (AMBER MONO, як приходить, TEAL, AMBER, CYAN, ICE, GREEN, LIME, VIOLET, PINK, RED, MONO) | SKY: небо HOME, FX і шоу (DAY, NIGHT) | SHOW: шоу, коли стільки грає без дотику (OFF, 10 S, 30 S, 1 MIN, 2 MIN) | наступна сторінка |
+| GLO ще раз | DEMOS | LOAD: вибране ручкою K2 — у порожні патерни | PICK: усі демо або одна пісня (у порожню SONG) | UPDATE: нові демо замість давніх незмінених | наступна сторінка |
+| GLO ще раз | DEBUG | одне/два ядра | скидання піків і лічильників | MHZ: процесор із наступного ввімкнення (360, 396; SAVE) | остання: ліворуч назад |
 | FX | HALL | AMOUNT (скільки йде в реверб) | TIME (довжина хвоста) | TONE (від темного до яскравого) | DIFFUSE |
 | FX ще раз | TAPE | QUALITY (DIGITAL, VINTAGE, CLEAN TAPE, DIRTY TAPE) | DIFFUSE | MOD (рух хвоста) | HALL |
 | FX ще раз | ECHO | AMOUNT (скільки йде в луну) | TIME (від 1/32 до 1/2, тріолі й з крапкою, у темп) | FEEDBACK (повтори) | HALL |
-| FX ще раз | MASTER | DRIVE | WARMTH | MIX | HALL |
+| FX ще раз | MASTER | DRIVE | WARMTH | MIX | GAIN |
 | FX ще раз | GLUE | GLUE (наскільки сильно притримує компресор) | ATTACK (від 0,1 до 30 мс) | RELEASE (від 0,1 до 1,2 с, AUTO) | MIX |
 | FX ще раз | EQ | LOW (120 Гц) | MID | HIGH (7 кГц), кожна ±12 дБ | MID FREQ (від 200 Гц до 5 кГц) |
 | ARP | ARP | MODE (OFF, UP, DOWN, UP-DOWN, RANDOM, AS PLAYED, CHORD) | RATE (від 1/32 до 1/2, у темп) | OCTAVES (1–4) | GATE |
 | ARP ще раз | ARP 2 | GATE (5–100 %) | HOLD (OFF, ON) | — | RATE |
 | ARP ще раз | RANDOM (на барабанній доріжці — одразу) | NOTES (у барабана HITS) | VELOCITY | SOUND (TIMBRE, MORPH, CUTOFF як локи) | ROLL (інший кидок) |
-| GLO ще раз | DEBUG | одне/два ядра | скидання піків і лічильників | MHZ: процесор із наступного ввімкнення (360, 396; SAVE) | — |
-| SEL | MIXER | VOL (фейдер вибраної доріжки) | SEND (частка в ефект) | RETURN (AMOUNT ревербу HALL); білі клавіші 1–8 — м'ют доріжок, чорні 1–8 — соло | PAN |
-| SEL ще раз | PAN | PAN: місце вибраної доріжки (від L50 через C до R50) | — | —; клавіші — м'ют і соло, як у мікшері | — |
-| SEL ще раз | FILTER (0.52) | FILTER вибраної доріжки (по центру OFF; ліворуч LP, зріз униз; праворуч HP, угору) | RESONANCE | —; клавіші — м'ют і соло, як у мікшері | — |
+| SEL | MIXER | VOL (фейдер вибраної доріжки) | SEND (скільки її йде в ефект) | RETURN (AMOUNT ревербу HALL); білі клавіші 1–8 — м'ют доріжок, чорні 1–8 — соло | PAN |
+| SEL ще раз | PAN | PAN: місце вибраної доріжки (від L50 через C до R50) | WIDTH (синтової доріжки) | —; клавіші — м'ют і соло, як у мікшері | VOL |
+| SEL ще раз | FILTER | FILTER вибраної доріжки (по центру OFF; ліворуч LP, зріз униз; праворуч HP, угору) | RESONANCE | —; клавіші — м'ют і соло, як у мікшері | VOL |
 | SEL ще раз | SIDECHAIN | SOURCE | DEPTH | THRESH | RELEASE |
 | SEL ще раз | SC TIME | ATTACK | RELEASE | RATIO | DEPTH |
 | SEQ | SEQ | TEMPO | SWING | LENGTH | SPEED |
@@ -121,7 +134,7 @@
 
 **6-OP FM** відкривається у QUICK (9 сторінок). Затисни EDIT і поверни K4 вправо для DEEP (18 сторінок) або вліво для QUICK.
 
-SELECT вибирає доріжку (S1–S4, D1–D4), для неї працюють клавіші, ALGO, PRESET, OSC, VOICES і кроки; назва її
+SELECT вибирає доріжку (S1–S4, D1–D4; на SONG — рядок), для неї працюють клавіші, ALGO, PRESET, OSC, VOICES і кроки; назва її
 рушія — у шапці. Ручка ALGO вибирає її рушій (на барабанній доріжці: бочка, малий барабан, хай-хет), OCT- і OCT+ —
 октаву (від -2 до +2), MASTER — гучність, короткий SAVE зберігає налаштування й патерн, EDIT відкриває сторінки звуку. PRESET відкриває браузер
 усіх звуків доріжки за рушіями: кожен звучить одразу (OCT+ — лише цього рушія, OCT- — повернути, як було); із затиснутим
@@ -163,17 +176,17 @@ K1 — TIMBRE, K2 — MORPH, K3 — HARMONICS (на екрані — свої н
 | 11 | PARTICLE | Щільність частинок | Реверб → резонансний смуговий | Розкид частот |
 | 12 | STRING | Яскравість збудження | Затухання | Матеріал |
 | 13 | MODAL | Яскравість збудження | Затухання | Матеріал |
-| 14 | BASS DRUM | Яскравість | Затухання | Атака й перевантаження |
+| 14 | KICK | Яскравість | Затухання | Атака й перевантаження |
 | 15 | SNARE | Баланс мод барабана | Затухання | Тон проти шуму |
 | 16 | HI-HAT | Зріз ФВЧ | Затухання | Метал проти шуму |
 | 17 | VA VCF | Зріз фільтра | Форма хвилі й саб | Резонанс |
 | 18 | PHASE DIST | Глибина спотворення | Асиметрія | Частота спотворення |
-| 19 | 6-OP FM 1 | Яскравість | Розтягування обвідних | Патч: баси, синти |
-| 20 | 6-OP FM 2 | Яскравість | Розтягування обвідних | Патч: клавішні, щипкові, перкусія |
-| 21 | 6-OP FM 3 | Яскравість | Розтягування обвідних | Патч: органи, педи, струнні, мідь |
+| 19 | 6-OP FM 1 | Яскравість | Час обвідних | Патч: баси, синти |
+| 20 | 6-OP FM 2 | Яскравість | Час обвідних | Патч: клавішні, щипкові, перкусія |
+| 21 | 6-OP FM 3 | Яскравість | Час обвідних | Патч: органи, педи, струнні, мідь |
 | 22 | TERRAIN | Радіус шляху | Зсув шляху | Ландшафт |
 | 23 | STRING MCH | Хорус і фільтр | Форма хвилі | Акорд |
-| 24 | CHIPTUNE | Арпеджіо | Ширина імпульсу, синхронізація | Акорд |
+| 24 | CHIPTUNE | Обернення або арпеджіо | Ширина імпульсу, синхронізація | Акорд |
 
 Нота працює як тригер Plaits. Більшість рушіїв звучать, поки нота затиснута. STRING і MODAL отримують удар і
 звучать далі, поки тримаєш клавішу. Ударні, банки 6-OP FM, слова SPEECH і PARTICLE сприймають ноту як гейт.
@@ -184,7 +197,7 @@ K1 — TIMBRE, K2 — MORPH, K3 — HARMONICS (на екрані — свої н
 У Chrome або Edge відкрийте [https://gravkode.github.io/gravkode-fm1/install/](https://gravkode.github.io/gravkode-fm1/install/), підключіть FM-1 по USB (кабель
 для даних) і натисніть Install. На сайті також посібник і Terykons у браузері: грати мишею чи клавіатурою.
 
-З власної збірки: `python3 base/tools/make_site.py terykons terykons/build/terykons-0.52.0.fwsc 0.52.0
+З власної збірки: `python3 base/tools/make_site.py terykons terykons/build/terykons-1.6.1.fwsc 1.6.1
 terykons/build/site`, потім `python3 -m http.server 8080 --directory terykons/build/site` і
 `http://localhost:8080/install/`.
 
@@ -203,7 +216,7 @@ Terykons — застосунок на fm1-base (`base/`, git-підмодуль
 ```bash
 git clone --recursive https://github.com/gravkode/gravkode-fm1
 export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/fw-AC79_AIoT_SDK"
-python3 base/tools/build.py terykons --release 0.52.0   # terykons/build/terykons-0.52.0.fwsc
+python3 base/tools/build.py terykons --release 1.6.1   # terykons/build/terykons-1.6.1.fwsc
 python3 base/tools/build.py terykons --host             # симулятор для тестів:
 python3 terykons/tests/run_all.py                       # усі тести, яким не потрібен FM-1
 python3 base/tools/build.py terykons --web              # емулятор у браузері (Emscripten)

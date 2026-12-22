@@ -47,7 +47,7 @@ Lost somewhere later on? [[HOME]] always leads back here.
 ## Listen to a demo {#qs-demo}
 1. [[PLAY]]. Pattern 1 begins.
 2. Hold [[HOME]] and press white key 2: `NEXT PATTERN 2`. It comes in when the first has played out.
-3. Listen to 3, 4 and 5 the same way.
+3. Listen to 3, 4, 5 and 6 the same way.
 4. [[PLAY]] again: stop.
 :::
 
@@ -57,7 +57,7 @@ Lost somewhere later on? [[HOME]] always leads back here.
 ![The page buttons and the four knobs](press:EDIT+SEL+FX+GLO+K1+K2+K3+K4)
 
 ## Take a clean sheet {#qs-empty}
-Hold [[HOME]] and press white 6: `PATTERN 6`. Patterns from six up are empty.
+Hold [[HOME]] and press white 7: `PATTERN 7`. Patterns from seven up are empty.
 
 Turn [[K1]] to `TEMPO 122`.
 
@@ -271,13 +271,13 @@ Do it each time you like something. The pattern you are standing on will not sav
 :::
 
 ::: go
-![The copy of pattern 6 has gone into 7](screen:q-p7)
+![The copy of pattern 7 has gone into 8](screen:q-p7)
 
 ![Hold HOME, press OCT-](press:HOME+OCT-)
 
 ## Make a second pattern {#qs-second}
-1. [[PLAY]] to stop. Hold [[HOME]], press [[OCT-]]: `COPY PATTERN 6`.
-2. Hold [[HOME]], white 7. Then with [[HOME]], [[OCT+]] twice: the copy is in place.
+1. [[PLAY]] to stop. Hold [[HOME]], press [[OCT-]]: `COPY PATTERN 7`.
+2. Hold [[HOME]], white 8. Then with [[HOME]], [[OCT+]] twice: the copy is in place.
 3. [[SELECT]] to [[D1]]. Hold [[SEQ]] and press [[REC]]: `CLEAR D1`. The same for [[D2]].
 4. [[SAVE]].
 
@@ -288,7 +288,7 @@ That makes a breakdown: the same music without the kick.
 ![Three rows: a song of 40 seconds](screen:q-song)
 
 ## Put a song together {#qs-compose}
-1. [[HOME]] until `SONG` opens. White **6, 7, 6**: three rows.
+1. [[HOME]] until `SONG` opens. White **7, 8, 7**: three rows.
 2. [[SELECT]] walks the rows, [[K2]] sets repeats: `X4`, `X2`, `X4`.
 3. On the first row, black 4: `S4 MUTE`. The tune will come in later.
 4. [[K3]] right: `AT END STOP`. On the first row, [[PLAY]].
@@ -306,7 +306,7 @@ A groove without the tune, a breakdown, a groove with it. That is a form already
 ## Keep two scenes {#qs-scenes}
 A scene remembers how all the music sounds right now.
 
-1. [[HOME]] + white 6. Hold [[HOME]] and press [[SEL]]: the `LIVE` page.
+1. [[HOME]] + white 7. Hold [[HOME]] and press [[SEL]]: the `LIVE` page.
 2. Hold [[EDIT]], white 1: `SCENE A CAPTURED`.
 3. Change three knobs: `HALL` `AMOUNT` 60, `CUTOFF` on [[S3]] `6.1K`, the level of [[D1]] 0.
 4. `LIVE` again. [[EDIT]] + white 2: `SCENE B CAPTURED`.

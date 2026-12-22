@@ -42,28 +42,30 @@ What every version brought: [the releases](https://github.com/gravkode/gravkode-
   terricons a step going back to the horizon under HOME's sky.
 - **A sequencer of eight tracks:** four synth tracks (S1–S4), each its own engine and sound, voices (the four shared
   out: MONO, POLY or none), and four drum tracks (D1–D4), each a kick, snare or hi-hat of Plaits' (two models each)
-  with six knobs (TUNE, DECAY, TONE; the kick's PUNCH, SWEEP, DRIVE), in a voice of its own. Each its steps: 64 in four pages of 16, played on the white keys like a TR, a length of 1 to 64 each
+  with four pages of knobs (TUNE, DECAY, TONE; the kick's PUNCH, SWEEP, DRIVE; CLICK and COLOR; LEVEL, ACCENT, HOLD), in a voice of its own. Each its steps: 64 in four pages of 16, played on the white keys like a TR, a length of 1 to 64 each
   (polymeters), notes and chords with their velocity and length; sixteen patterns, switched at the pattern's end, chained, arranged into a song of up to 64 rows (each its repeats and mutes, recorded live too), copied and pasted, each with the song's sounds, mixer, effect and tempo or its own (HOME + SEQ undoes a clear, a paste, a step off, a take, an erase or the sound a preset replaced);
-  the song's tempo (tap it on the TEMPO page's keys), each pattern's swing; step recording, MIDI clock out and in (it follows one); each track's notes
+  the song's tempo (tap it on the TEMPO page's keys), each track's swing; step recording, MIDI clock out and in (it follows one); each track's notes
   on its MIDI channel (1–8); parameter locks on the steps (in step mode, on the knob's page), with or without a note,
   the knobs' moves recorded live (REC held); a step's own sound, any preset of any engine (a step held, PRESET);
   a step's own condition, micro-timing, ratchet and slide; fills while SEL is held; a track varied by chance (RANDOM).
+- **LIVE** (HOME + SEL), for the stage: two scenes, A and B, and one knob that glides between them; a DJ filter, a knob
+  for space and one for heat; four macros of your own, up to four targets each; four mute groups on the keys.
 - **An arpeggiator** on each synth track (ARP): six modes, a note value in time, 1–4 octaves, GATE and HOLD; the keys,
   MIDI in and the sequencer's chords through it, its notes out over MIDI; saved with the sound.
-- **Polyphony:** up to four voices (POLY), or one with legato (MONO); UNISON plays each note on 2 to 4 of a track's
+- **Polyphony:** up to four voices (POLY), or one, the last note (MONO); UNISON plays each note on 2 to 4 of a track's
   voices, detuned and spread across the stereo.
 - **Character** on each synth track: a drive (WARM, TUBE, TAPE, DIRTY) that keeps the level and stays clean on high
   notes (it works at twice the sample rate), an analogue drift, and a sub-oscillator one or two octaves down.
 - **Velocity** from the FM-1's keys (or a fixed one); their pressure opens the filter and goes out as polyphonic
   aftertouch.
-- **An envelope** (attack, decay, release) and **an LFO** to TIMBRE, MORPH, pitch or the filter on each synth track,
+- **An envelope** (attack, decay, sustain, release, a straight or a curved fall) and **an LFO** to TIMBRE, MORPH, pitch or the filter on each synth track,
   saved with its sound, lockable on the steps.
 - **Filters:** each synth track's own, a state-variable filter (LP, BP, HP) or one of three low-pass models (LADDER,
   ACID, DIRTY), its cutoff moved by the envelope, the LFO, the note, locked on a step; and a DJ-style filter on every
   track in the mixer (low-pass to high-pass on one knob).
 - **Settings that stay** across a power cycle and a firmware update, and **a backup** of everything over USB: the
-  patterns, the user sounds and the settings as files (the site's companion page: all in one zip, or one at a time).
-- **MIDI** in over USB and TRS, out over USB, each track on a channel of its choosing (GLO's MIDI page); controllers in
+  patterns, the song, the user sounds and the settings as files (the site's companion page: all in one zip, or one at a time).
+- **MIDI** in over USB, TRS and Bluetooth, out over USB and Bluetooth, each track on a channel of its choosing (GLO's MIDI page); controllers in
   (CUTOFF, RESONANCE, the envelope, the LFO, the OSC knobs, VOL, PAN, SEND), pitch bend, pressure and the sustain
   pedal, controllers recorded as locks while recording live; and both ways
   over **Bluetooth** with a computer or a phone (GLO's BT page, off as it comes); the FM-1 is
@@ -74,7 +76,7 @@ What every version brought: [the releases](https://github.com/gravkode/gravkode-
 
 ## The screen and its pages
 
-<p align="center"><img src="terykons/docs/img/readme-pages.png" width="488" alt="Eight pages, each but HOME under its button's tabs, the open one filled: HOME (the terricons and the mine at night), OSC (FOLD, ASYMMETRY, CURVE; tabs OSC, SHAPE, FILTER, FLT MOD, OUTPUT), MOD (LFO RATE, DEPTH, DEST), ENV (ATTACK, DECAY, RELEASE), HALL (AMOUNT, TIME, TONE), ECHO (AMOUNT, TIME as a note value, FEEDBACK), GLO (VOICES, VELOCITY, METRONOME, the identity; tabs GLO, MIDI, USB, SCREEN, DEBUG) and ARP (the arp's ladder, MODE, RATE, OCTAVES)"></p>
+<p align="center"><img src="terykons/docs/img/readme-pages.png" width="488" alt="Eight pages, each but HOME under its button's tabs, the open one filled: HOME (the terricons and the mine at night), OSC (FOLD, ASYMMETRY, CURVE, LEVEL; the first four of its eight tabs: OSC, SHAPE, FILTER, FLT MOD), MOD (LFO RATE, DEPTH, DEST, CUTOFF), ENV (its curve; ATTACK, DECAY, RELEASE, SUSTAIN), HALL (AMOUNT, TIME, TONE, DIFFUSE), ECHO (AMOUNT, TIME as a note value, FEEDBACK, HALL), GLO (VOICES, VELOCITY, METRONOME, the identity; the first of its eight tabs: GLO, MIDI, USB, BT, LINK) and ARP (the arp's ladder, MODE, RATE, OCTAVES, GATE)"></p>
 
 <p align="center"><img src="terykons/docs/img/readme-icons.png" width="560" alt="The engines' poster: each engine's neon icon in its own colour, with its name"></p>
 
@@ -82,33 +84,44 @@ What every version brought: [the releases](https://github.com/gravkode/gravkode-
 | --- | --- | --- | --- | --- | --- |
 | HOME | HOME (the terricons) | TEMPO (30 to 300 BPM) | SWING (50 to 75 %) | LENGTH (1 to 64 steps) | SPEED |
 | HOME again | TEMPO (its knobs shown; any key taps the tempo) | TEMPO | SWING | LENGTH | SPEED |
-| HOME again | PATTERN: this pattern's own, or the song's (OWN, SONG) | SOUND | MIXER | EFFECT | TEMPO |
+| HOME again | PATTERN: this pattern's own, or the song's (OWN, SONG) | SOUND | MIXER | EFFECT (+MASTER: MASTER, GLUE and EQ too) | TEMPO |
 | HOME again | SONG: the patterns in order, each row its repeats and mutes; PLAY there plays it, REC records it; HOME again: back | PATTERN | REPEAT | AT END (LOOP, STOP) | MOVE |
-| EDIT | OSC, then the sound's other pages, FILTER, FLT MOD and OUTPUT (EDIT again; held with SELECT: a jump) | TIMBRE | MORPH | HARMONICS | LEVEL |
-| EDIT on | FILTER (a synth track's, 0.52) | CUTOFF (20 Hz to 19.9 kHz) | RESONANCE | TYPE (LP, BP, HP) | ENV AMT |
+| HOME + SEL | LIVE: white keys 1, 2 the scenes, 3 bypass, 5–8 mute groups, 9–16 mutes; EDIT held: 1, 2, 5–8 capture them, 9–14 a ready set for each demo, 16 back to yours | MORPH (A to B) | DJ FILTER | SPACE (HALL and ECHO) | HEAT (DRIVE and WARMTH) |
+| LIVE, white key 4 | MAP: what each of LIVE's four knobs turns | the macro | its assignment, 1 to 4 | the target | the depth (-100 to +100) |
+| EDIT | OSC, then the sound's other pages: the engine's own, then those below (EDIT again; held with SELECT: a jump) | TIMBRE | MORPH | HARMONICS | LEVEL |
+| EDIT on | FILTER (a synth track's) | CUTOFF (19 Hz to 19.9 kHz) | RESONANCE | TYPE (LP, BP, HP, LADDER, ACID, DIRTY) | ENV AMT |
 | EDIT on | FLT MOD | ENV AMT (-50 to +50: the envelope on the cutoff) | KEY TRACK (0 to 100 %) | VEL | CUTOFF |
+| EDIT on | CHARACTER | DRIVE | TYPE (WARM, TUBE, TAPE, DIRTY) | DRIFT | SUB |
+| EDIT on | SUB | LEVEL | WAVE (SINE, TRIANGLE, SQUARE) | OCTAVE (-1, -2) | DRIVE |
+| EDIT on | UNISON | UNISON (OFF, 2, 3, 4) | DETUNE | SPREAD | VOICES |
+| EDIT on | OUTPUT | TUNE (25 semitones either way) | LEVEL | AUX MIX | CUTOFF |
+| EDIT, a drum track | DRUM | TUNE | DECAY | TONE | LEVEL |
+| EDIT on | SHAPE: a kick; a snare; a hi-hat | PUNCH; SNAPPY; NOISE | SWEEP; DRIVE; DRIVE | DRIVE; DRIVE OUT; DRIVE OUT | LEVEL |
+| EDIT on | CLICK | CLICK | COLOR (400 Hz to 10 kHz) | BODY (snares), CLEAN (HI-HAT) | LEVEL |
+| EDIT on | OUTPUT | LEVEL | ACCENT | HOLD (OFF, ON) | CLICK |
 | LFO | MOD (the synth track's) | LFO RATE (0.05 to 20 Hz) | LFO DEPTH | LFO DEST (TIMBRE, MORPH, PITCH, CUTOFF) | CUTOFF |
-| ENV | ENV (the synth track's) | ATTACK (0 to 2 s) | DECAY (0 to 2 s, to 70 %) | RELEASE (0 to 4 s) | SUSTAIN |
-| GLO | GLO | VOICES, the track's (OFF, MONO, 2, 3, 4; four in all) | VELOCITY (ON, OFF) | METRONOME (OFF, REC, COUNT) | — |
-| GLO again | MIDI | CHANNEL: the track's (OFF, 1 to 16) | IN (SELECTED, CHANNELS) | CLOCK (OFF, IN, OUT, IN+OUT) | — |
-| GLO again | USB | The computer's inputs: the mix on 1-2, each track on its own, 3 to 10 (no knob) | — | — | — |
-| GLO again | BT | Bluetooth MIDI (OFF, ON) | — | — | — |
-| GLO again | LINK | Ableton Link (OFF, ON) | OVER: USB CABLE, WI-FI, OWN WI-FI | — | — |
-| GLO again | SCREEN | THEME: the screen's colours (AMBER MONO as it comes, TEAL, AMBER, CYAN, ICE, GREEN, LIME, VIOLET, PINK, RED, MONO) | SKY: the sky of HOME, FX and the show (DAY, NIGHT) | SHOW: the show after so long playing untouched (OFF, 10 S, 30 S, 1 MIN, 2 MIN) | — |
-| GLO again | DEMOS | The demos missing, into empty patterns | — | — | — |
+| ENV | ENV (the synth track's) | ATTACK (0 to 2 s) | DECAY (0 to 2 s, to SUSTAIN) | RELEASE (0 to 4 s) | SUSTAIN |
+| ENV again | ENV 2 | SUSTAIN (0 to 100 %) | CURVE (LIN, EXP) | RANGE (LONG, SHORT: a tenth) | RELEASE |
+| GLO | GLO | VOICES, the track's (OFF, MONO, 2, 3, 4; four in all) | VELOCITY (ON, OFF) | METRONOME (OFF, REC, COUNT) | next page |
+| GLO again | MIDI | CHANNEL: the track's (OFF, 1 to 16) | IN (SELECTED, CHANNELS) | CLOCK (OFF, IN, OUT, IN+OUT) | next page |
+| GLO again | USB | The computer's inputs: the mix on 1-2, each track on its own, 3 to 10 (no knob) | — | — | next page |
+| GLO again | BT | Bluetooth MIDI (OFF, ON) | — | — | next page |
+| GLO again | LINK | Ableton Link (OFF, ON) | OVER: USB CABLE, WI-FI, OWN WI-FI | — | next page |
+| GLO again | SCREEN | THEME: the screen's colours (AMBER MONO as it comes, TEAL, AMBER, CYAN, ICE, GREEN, LIME, VIOLET, PINK, RED, MONO) | SKY: the sky of HOME, FX and the show (DAY, NIGHT) | SHOW: the show after so long playing untouched (OFF, 10 S, 30 S, 1 MIN, 2 MIN) | next page |
+| GLO again | DEMOS | LOAD: what K2 has picked, into empty patterns | PICK: all the demos, or one song (into an empty SONG) | UPDATE: new demos for old ones left as they came | next page |
+| GLO again | DEBUG | one/two cores | reset peaks/counters | MHZ: the CPU from the next start (360, 396; SAVE) | the last: back to the left |
 | FX | HALL | AMOUNT (into the reverb) | TIME (the tail) | TONE (dark to bright) | DIFFUSE |
 | FX again | TAPE | QUALITY (DIGITAL, VINTAGE, CLEAN TAPE, DIRTY TAPE) | DIFFUSE | MOD (the tail's movement) | HALL |
 | FX again | ECHO | AMOUNT (into the echo) | TIME (1/32 to 1/2, triplets and dotted, at the tempo) | FEEDBACK | HALL |
-| FX again | MASTER | DRIVE | WARMTH | MIX | HALL |
+| FX again | MASTER | DRIVE | WARMTH | MIX | GAIN |
 | FX again | GLUE | GLUE (how hard the compressor holds) | ATTACK (0.1 to 30 ms) | RELEASE (0.1 to 1.2 s, AUTO) | MIX |
 | FX again | EQ | LOW (120 Hz) | MID | HIGH (7 kHz), each ±12 dB | MID FREQ (200 Hz to 5 kHz) |
 | ARP | ARP | MODE (OFF, UP, DOWN, UP-DOWN, RANDOM, AS PLAYED, CHORD) | RATE (1/32 to 1/2, at the tempo) | OCTAVES (1 to 4) | GATE |
 | ARP again | ARP 2 | GATE (5 to 100 %) | HOLD (OFF, ON) | — | RATE |
 | ARP again | RANDOM (a drum track's ARP at once) | NOTES (a drum's HITS) | VELOCITY | SOUND (TIMBRE, MORPH, CUTOFF as locks) | ROLL (another throw) |
-| GLO again | DEBUG | one/two cores | reset peaks/counters | MHZ: the CPU from the next start (360, 396; SAVE) | — |
-| SEL | MIXER | VOL (the selected track's fader) | SEND (its share through the effect) | RETURN (HALL's AMOUNT); white keys 1–8 mute the tracks, black keys 1–8 solo them | PAN |
-| SEL again | PAN | PAN: the selected track's place (L50 to C to R50) | — | —; the keys mute and solo, as on the mixer | — |
-| SEL again | FILTER (0.52) | FILTER: the selected track's (centre OFF; left LP, its cutoff down; right HP, up) | RESONANCE | —; the keys mute and solo, as on the mixer | — |
+| SEL | MIXER | VOL (the selected track's fader) | SEND (how much of it goes into the effect) | RETURN (HALL's AMOUNT); white keys 1–8 mute the tracks, black keys 1–8 solo them | PAN |
+| SEL again | PAN | PAN: the selected track's place (L50 to C to R50) | WIDTH (a synth track's) | —; the keys mute and solo, as on the mixer | VOL |
+| SEL again | FILTER | FILTER: the selected track's (centre OFF; left LP, its cutoff down; right HP, up) | RESONANCE | —; the keys mute and solo, as on the mixer | VOL |
 | SEL again | SIDECHAIN | SOURCE | DEPTH | THRESH | RELEASE |
 | SEL again | SC TIME | ATTACK | RELEASE | RATIO | DEPTH |
 | SEQ | SEQ | TEMPO | SWING | LENGTH | SPEED |
@@ -117,7 +130,7 @@ What every version brought: [the releases](https://github.com/gravkode/gravkode-
 
 **6-OP FM** opens in QUICK (9 pages). Hold EDIT and turn K4 right for DEEP (18 pages) or left for QUICK.
 
-SELECT picks the track (S1–S4, D1–D4) the keys, ALGO, PRESET, OSC, VOICES and the steps are for; ALGO picks its
+SELECT picks the track (S1–S4, D1–D4; on SONG, the row) the keys, ALGO, PRESET, OSC, VOICES and the steps are for; ALGO picks its
 engine (on a drum track: bass drum, snare, hi-hat), OCT- and OCT+ the octave (-2 to +2), MASTER the volume, SAVE
 stores the settings and pattern, EDIT opens the sound's pages. Sound pages include the engine's extra controls and OUTPUT (tune, level, AUX mix);
 PRESET browses the factory banks and the user presets for this engine; with a step held, the step's own sound.
@@ -155,17 +168,17 @@ K1 TIMBRE, K2 MORPH, K3 HARMONICS (shown with engine-specific names); in ALGO's 
 | 11 | PARTICLE | Density | Reverb to band-pass | Randomness |
 | 12 | STRING | Excitation | Decay | Material |
 | 13 | MODAL | Excitation | Decay | Material |
-| 14 | BASS DRUM | Brightness | Decay | Attack, overdrive |
+| 14 | KICK | Brightness | Decay | Attack, overdrive |
 | 15 | SNARE | Drum modes | Decay | Tone against noise |
 | 16 | HI-HAT | High-pass | Decay | Metal against noise |
 | 17 | VA VCF | Cutoff | Waveform, sub | Resonance |
 | 18 | PHASE DIST | Amount | Asymmetry | Frequency |
-| 19 | 6-OP FM 1 | Brightness | Envelope stretch | Patch: basses, synths |
-| 20 | 6-OP FM 2 | Brightness | Envelope stretch | Patch: keys, plucks, percussion |
-| 21 | 6-OP FM 3 | Brightness | Envelope stretch | Patch: organs, pads, strings, brass |
+| 19 | 6-OP FM 1 | Brightness | Envelope times | Patch: basses, synths |
+| 20 | 6-OP FM 2 | Brightness | Envelope times | Patch: keys, plucks, percussion |
+| 21 | 6-OP FM 3 | Brightness | Envelope times | Patch: organs, pads, strings, brass |
 | 22 | TERRAIN | Path radius | Path offset | Terrain |
 | 23 | STRING MCH | Chorus, filter | Waveform | Chord |
-| 24 | CHIPTUNE | Arpeggio | Pulse width, sync | Chord |
+| 24 | CHIPTUNE | Inversion, or an arpeggio | Pulse width, sync | Chord |
 
 A note plays an engine as Plaits' trigger would: most engines sound while the note is held; STRING and MODAL are
 struck, then keep sounding; the drums, the 6-OP FM banks, SPEECH's words and PARTICLE take each note as a gate. The
@@ -176,7 +189,7 @@ manual has the details: [terykons/docs/MANUAL.md](terykons/docs/MANUAL.md).
 In Chrome or Edge, open [https://gravkode.github.io/gravkode-fm1/install/](https://gravkode.github.io/gravkode-fm1/install/), connect the FM-1 by USB (a data cable)
 and press Install. The site also has the manual and Terykons in the browser, played with the mouse or the keyboard.
 
-From a build of your own: `python3 base/tools/make_site.py terykons terykons/build/terykons-0.52.0.fwsc 0.52.0
+From a build of your own: `python3 base/tools/make_site.py terykons terykons/build/terykons-1.6.1.fwsc 1.6.1
 terykons/build/site`, then `python3 -m http.server 8080 --directory terykons/build/site` and
 `http://localhost:8080/install/`.
 
@@ -195,7 +208,7 @@ Docker), JieLi's AC79 SDK and Python with Pillow.
 ```bash
 git clone --recursive https://github.com/gravkode/gravkode-fm1
 export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/fw-AC79_AIoT_SDK"
-python3 base/tools/build.py terykons --release 0.52.0   # terykons/build/terykons-0.52.0.fwsc
+python3 base/tools/build.py terykons --release 1.6.1   # terykons/build/terykons-1.6.1.fwsc
 python3 base/tools/build.py terykons --host             # the simulator, for the tests:
 python3 terykons/tests/run_all.py                       # every test that needs no FM-1
 python3 base/tools/build.py terykons --web              # the browser emulator (Emscripten)

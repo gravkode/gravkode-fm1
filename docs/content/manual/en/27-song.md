@@ -12,7 +12,7 @@ A chain goes round in circles. A song has a beginning, a middle and an end. Song
 
 ![Four rows, four presses](screen:seq-song-rows)
 
-Press white keys 7, 6, 8, 6 and the song has four rows. As long as the cursor stands on `END`, every key adds a row. [[SELECT]] walks the cursor up.
+Press white keys 8, 7, 9, 7 and the song has four rows. As long as the cursor stands on `END`, every key adds a row. [[SELECT]] walks the cursor up.
 
 {{params SONG}}
 

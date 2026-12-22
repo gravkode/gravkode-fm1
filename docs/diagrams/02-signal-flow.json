@@ -23,14 +23,15 @@
   {"id": "ech", "x": 420, "y": 438, "w": 120, "h": 58, "kind": "fx", "label": "ECHO", "sub": {"en": "repeats", "uk": "повтори", "ru": "повторы"}},
   {"id": "hal", "x": 620, "y": 438, "w": 120, "h": 58, "kind": "fx", "label": "HALL", "sub": {"en": "reverb", "uk": "реверберація", "ru": "реверберация"}},
   {"id": "wet", "x": 868, "y": 447, "w": 40, "h": 40, "kind": "fx", "label": "+", "shape": "sum", "size": 22},
-  {"id": "m1", "x": 30, "y": 600, "w": 108, "h": 66, "kind": "master", "label": "MASTER", "sub": {"en": "saturation", "uk": "сатурація", "ru": "сатурация"}},
-  {"id": "m2", "x": 166, "y": 600, "w": 74, "h": 66, "kind": "dyn", "label": "GLUE"},
-  {"id": "m3", "x": 268, "y": 600, "w": 64, "h": 66, "kind": "master", "label": "EQ"},
-  {"id": "m4", "x": 360, "y": 600, "w": 118, "h": 66, "kind": "master", "label": "LIVE", "sub": {"en": "DJ filter", "uk": "DJ-фільтр", "ru": "DJ-фильтр"}},
-  {"id": "m5", "x": 520, "y": 600, "w": 124, "h": 66, "kind": "master", "label": "MASTER", "sub": {"en": "the knob", "uk": "ручка", "ru": "ручка"}, "shape": "pill"},
-  {"id": "m6", "x": 674, "y": 600, "w": 122, "h": 66, "kind": "dyn", "label": {"en": "Limiter", "uk": "Лімітер", "ru": "Лимитер"}},
-  {"id": "m7", "x": 826, "y": 600, "w": 148, "h": 66, "kind": "audio", "label": {"en": "Speaker, headphones", "uk": "Динамік, навушники", "ru": "Динамик, наушники"}, "solid": true, "size": 17},
-  {"id": "u1", "x": 520, "y": 680, "w": 124, "h": 40, "kind": "audio", "label": "USB 1–2", "solid": true}
+  {"id": "m1", "x": 30, "y": 600, "w": 100, "h": 66, "kind": "master", "label": "MASTER", "sub": {"en": "saturation", "uk": "сатурація", "ru": "сатурация"}},
+  {"id": "m2", "x": 156, "y": 600, "w": 70, "h": 66, "kind": "dyn", "label": "GLUE"},
+  {"id": "m3", "x": 252, "y": 600, "w": 56, "h": 66, "kind": "master", "label": "EQ"},
+  {"id": "mg", "x": 334, "y": 600, "w": 70, "h": 66, "kind": "master", "label": "GAIN"},
+  {"id": "m4", "x": 430, "y": 600, "w": 104, "h": 66, "kind": "master", "label": "LIVE", "sub": {"en": "DJ filter", "uk": "DJ-фільтр", "ru": "DJ-фильтр"}},
+  {"id": "m5", "x": 560, "y": 600, "w": 112, "h": 66, "kind": "master", "label": "MASTER", "sub": {"en": "the knob", "uk": "ручка", "ru": "ручка"}, "shape": "pill"},
+  {"id": "m6", "x": 698, "y": 600, "w": 104, "h": 66, "kind": "dyn", "label": {"en": "Limiter", "uk": "Лімітер", "ru": "Лимитер"}},
+  {"id": "m7", "x": 828, "y": 600, "w": 146, "h": 66, "kind": "audio", "label": {"en": "Speaker, headphones", "uk": "Динамік, навушники", "ru": "Динамик, наушники"}, "solid": true, "size": 17},
+  {"id": "u1", "x": 560, "y": 680, "w": 112, "h": 40, "kind": "audio", "label": "USB 1–2", "solid": true}
  ],
  "edges": [
   {"from": "eng", "to": "sub", "kind": "audio"},
@@ -52,12 +53,13 @@
   {"from": "wet.t", "to": "mix.b", "kind": "fx"},
   {"from": "m1", "to": "m2", "kind": "audio"},
   {"from": "m2", "to": "m3", "kind": "audio"},
-  {"from": "m3", "to": "m4", "kind": "audio"},
+  {"from": "m3", "to": "mg", "kind": "audio"},
+  {"from": "mg", "to": "m4", "kind": "audio"},
   {"from": "m4", "to": "m5", "kind": "audio"},
   {"from": "m5", "to": "m6", "kind": "audio"},
   {"from": "m6", "to": "m7", "kind": "audio"},
   {"from": "m4.b", "to": "u1.l", "kind": "audio"},
-  {"from": "mix.r", "to": "m1.t", "kind": "audio", "via": [[974, 259], [974, 550], [84, 550]]}
+  {"from": "mix.r", "to": "m1.t", "kind": "audio", "via": [[974, 259], [974, 550], [80, 550]]}
  ],
  "legend": true
 }

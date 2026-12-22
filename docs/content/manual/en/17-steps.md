@@ -22,7 +22,7 @@ From the grid you can walk to any other page, the filter for example. Step mode 
 
 ## A first beat {#steps-first}
 
-Take an empty pattern: hold [[HOME]] and press white key 6. On a new FM-1 the patterns from six up are free.
+Take an empty pattern: hold [[HOME]] and press white key 7. On a new FM-1 the patterns from seven up are free.
 
 ![Four tracks, one bar](screen:seq-first-2)
 

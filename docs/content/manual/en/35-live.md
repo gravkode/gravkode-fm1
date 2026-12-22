@@ -125,13 +125,13 @@ A group switches at once, without waiting for the end of the bar: press a touch 
 
 ![Over scenes of your own the FM-1 asks first](screen:live-ask)
 
-The FM-1 has a ready set for each of the five demos: scenes A and B, the slots of the knobs and four groups.
+The FM-1 has a ready set for each demo: scenes A and B, the slots of the knobs and four groups.
 
 ::: steps Playing a demo by hand
-1. Pick a demo: [[HOME]] + white 1–5. Open `LIVE`: [[HOME]] + [[SEL]].
-2. Hold [[EDIT]] and press white 9 for the first demo, 10 for the second, and so on to 13 for the fifth. The screen says `LIVE SET` and the name.
+1. Pick a demo: [[HOME]] + white 1–6. Open `LIVE`: [[HOME]] + [[SEL]].
+2. Hold [[EDIT]] and press white 9 for the first demo, 10 for the second, and so on to 14 for the sixth. The screen says `LIVE SET` and the name.
 3. The sound is still the same: `LIVE` is in `BYPASS` and the knobs are at rest. [[PLAY]], white 1, and take [[K1]] from A to B.
-4. The groups follow one plan in all five. White 5 is drums alone, 6 bass and drums, 7 a break without bass and kick, 8 everything.
+4. The groups follow one plan in every set. White 5 is drums alone, 6 bass and drums, 7 a break without bass and kick, 8 everything.
 :::
 
 The scenes of a set are counted from what the pages say at the moment of the press, so it suits a demo you have changed as well. Hence the order: first the pattern, then the set.

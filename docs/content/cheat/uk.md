@@ -162,7 +162,7 @@ Terykons 1.7. Посібник, звуки й емулятор: **gravkode.githu
 | `HALL` | `AMOUNT` | `TIME` | `TONE` | `DIFFUSE` |
 | `TAPE` | `QUALITY` | `DIFFUSE` | `MOD` | `HALL` |
 | `ECHO` | `AMOUNT` | `TIME` | `FEEDBACK` | `HALL` |
-| `MASTER` | `DRIVE` | `WARMTH` | `MIX` | `HALL` |
+| `MASTER` | `DRIVE` | `WARMTH` | `MIX` | `GAIN` |
 | `GLUE` | `GLUE` | `ATTACK` | `RELEASE` | `MIX` |
 | `EQ` | `LOW` | `MID` | `HIGH` | `MID FREQ` |
 | [[ENV]] | | | | |
@@ -182,7 +182,7 @@ Terykons 1.7. Посібник, звуки й емулятор: **gravkode.githu
 | `GLO` | `VOICES` | `VELOCITY` | `METRONOME` |  |
 | `MIDI` | `CHANNEL` | `IN` | `CLOCK` |  |
 | `SCREEN` | `THEME` | `SKY` | `SHOW` |  |
-| `DEMOS` | `LOAD` | `SONG` | `UPDATE` |  |
+| `DEMOS` | `LOAD` | `PICK` | `UPDATE` |  |
 :::
 :::
 ::: row
@@ -198,6 +198,8 @@ Terykons 1.7. Посібник, звуки й емулятор: **gravkode.githu
 | біла 4 | `MAP`: що рухає ручка |
 | [[EDIT]] + 5–8 | записати групу м'ютів |
 | біла 5–8 | увімкнути групу |
+| [[EDIT]] + 9–14 | готовий набір для демо 1–6 |
+| [[EDIT]] + 16 | повернути те, що було |
 | [[HOME+SEL]] | вийти; усе звучить далі |
 :::
 ::: c-song Пісня: `SONG`
@@ -214,7 +216,7 @@ Terykons 1.7. Посібник, звуки й емулятор: **gravkode.githu
 | [[PLAY]] | грати від курсора |
 | [[REC]] [[PLAY]] | записати пісню руками |
 
-Готова музика на `DEMOS`: [[K1]] демо в порожні патерни, [[K2]] ціла пісня, [[K3]] нові демо замість старих, яких ніхто не міняв.
+Готова музика на `DEMOS`: [[K2]] вибирає всі демо або одну пісню, [[K1]] кладе в порожні патерни, [[K3]] ставить нові демо замість старих, яких ніхто не міняв.
 :::
 ::: c-midi MIDI та USB
 | | |

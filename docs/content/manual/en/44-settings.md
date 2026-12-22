@@ -57,9 +57,9 @@ The picture never takes time from the sound. When the processor is busy, the scr
 
 ## DEMOS {#settings-demos}
 
-![Five demos and the patterns they will go into](screen:demos)
+![The demos and the patterns they will go into](screen:demos)
 
-[[K2]] `PICK` chooses what to load: the five demos, as the page opens, or one of the five factory songs. [[K1]] `LOAD` puts it into empty patterns. It leaves your saved patterns alone, and what is already there is not added twice. [[K3]] `UPDATE` replaces old demos nobody has changed with the new ones.
+[[K2]] `PICK` chooses what to load: all the demos, as the page opens, or one factory song. [[K1]] `LOAD` puts it into empty patterns. It leaves your saved patterns alone, and what is already there is not added twice. [[K3]] `UPDATE` replaces old demos nobody has changed with the new ones.
 
 If nothing is empty, the screen says so: `NO EMPTY PATTERN`, or for a song `NEEDS` and how many are missing. While playing it may ask you to stop: `STOP TO LOAD`. All about them is in [The demos and the factory songs](#data-demos).
 

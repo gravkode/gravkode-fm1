@@ -162,7 +162,7 @@ Terykons 1.7. Manual, sounds and emulator: **gravkode.github.io/gravkode-fm1**
 | `HALL` | `AMOUNT` | `TIME` | `TONE` | `DIFFUSE` |
 | `TAPE` | `QUALITY` | `DIFFUSE` | `MOD` | `HALL` |
 | `ECHO` | `AMOUNT` | `TIME` | `FEEDBACK` | `HALL` |
-| `MASTER` | `DRIVE` | `WARMTH` | `MIX` | `HALL` |
+| `MASTER` | `DRIVE` | `WARMTH` | `MIX` | `GAIN` |
 | `GLUE` | `GLUE` | `ATTACK` | `RELEASE` | `MIX` |
 | `EQ` | `LOW` | `MID` | `HIGH` | `MID FREQ` |
 | [[ENV]] | | | | |
@@ -182,7 +182,7 @@ Terykons 1.7. Manual, sounds and emulator: **gravkode.github.io/gravkode-fm1**
 | `GLO` | `VOICES` | `VELOCITY` | `METRONOME` |  |
 | `MIDI` | `CHANNEL` | `IN` | `CLOCK` |  |
 | `SCREEN` | `THEME` | `SKY` | `SHOW` |  |
-| `DEMOS` | `LOAD` | `SONG` | `UPDATE` |  |
+| `DEMOS` | `LOAD` | `PICK` | `UPDATE` |  |
 :::
 :::
 ::: row
@@ -198,6 +198,8 @@ Terykons 1.7. Manual, sounds and emulator: **gravkode.github.io/gravkode-fm1**
 | white 4 | `MAP`: what each knob moves |
 | [[EDIT]] + 5–8 | store a group of mutes |
 | white 5–8 | call the group up |
+| [[EDIT]] + 9–14 | a ready set for demo 1–6 |
+| [[EDIT]] + 16 | back to what was there |
 | [[HOME+SEL]] | out; it all sounds on |
 :::
 ::: c-song Song: `SONG`
@@ -214,7 +216,7 @@ Terykons 1.7. Manual, sounds and emulator: **gravkode.github.io/gravkode-fm1**
 | [[PLAY]] | play from the cursor |
 | [[REC]] [[PLAY]] | record the song by hand |
 
-Music to start from, on `DEMOS`: [[K1]] demos into empty patterns, [[K2]] a whole song, [[K3]] new demos in place of old ones nobody has changed.
+Music to start from, on `DEMOS`: [[K2]] picks all the demos or one song, [[K1]] loads it into empty patterns, [[K3]] puts new demos in place of old ones nobody has changed.
 :::
 ::: c-midi MIDI and USB
 | | |

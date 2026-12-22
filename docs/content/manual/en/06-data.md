@@ -67,15 +67,15 @@ A place in use can be replaced by another sound but not emptied. A saved sound i
 
 ## The demos and the factory songs {#data-demos}
 
-![DEMOS: four demos in their places, the fifth would go into pattern 6](screen:data-demos)
+![DEMOS: where each demo is, or where it would go](screen:data-demos)
 
-There are five styles: `DUB TECHNO`, `AMBIENT`, `ELECTRO`, `HARD TECHNO`, `ACID TECHNO`. Each has a demo, which is one pattern, and a whole song of three to four minutes in six to eight patterns. The demo is the main pattern of its song, so a song adds five to seven more.
+The styles are `TECHNO`, `AMBIENT`, `ELECTRO`, `HARD TECHNO`, `ACID TECHNO` and `DUB TECHNO`. Each has a demo, which is one pattern, and a whole song of three to four minutes in six to eight patterns. The demo is the main pattern of its song, so a song adds five to seven more.
 
-A demo is an ordinary pattern. Everything in it is its own: sounds, mixer, effect, master and tempo, so it leaves the shared ones alone. Change demos and clear them as you like. The `DEMOS` page, the seventh of [[GLO]], brings them back.
+On a new FM-1 the demos are in patterns 1 to 6, in this order. A demo is an ordinary pattern. Everything in it is its own: sounds, mixer, effect, master and tempo, so it leaves the shared ones alone. Change demos and clear them as you like. The `DEMOS` page, the seventh of [[GLO]], brings them back.
 
-- [[K2]] `PICK` chooses what to load: `THE FIVE DEMOS`, as the page opens, or a song, from `DUB TECHNO SONG` to `ACID TECHNO SONG`.
+- [[K2]] `PICK` chooses what to load: `ALL DEMOS`, as the page opens, or a song, from `TECHNO SONG` to `DUB TECHNO SONG`.
 - [[K1]] `LOAD` puts what you picked into empty patterns. It never writes over a saved pattern, and what is there already is not put in twice. A song also gets its rows on the `SONG` page.
-- [[K3]] `UPDATE` puts a new demo in the place of an old one. It works only on those that are exactly as they came and that no song or chain plays. The sequencer has to be stopped.
+- [[K3]] `UPDATE` puts a new demo in the place of an old one. It works only on those that are exactly as they came and that no song or chain plays. The sequencer has to be stopped. `DUB TECHNO` had no old demo, so [[K1]] brings that one.
 
 A song wants the `SONG` page empty, otherwise the screen says `SONG NOT EMPTY: CLEAR IT`. When there is not enough room, it says how many more empty patterns are needed: `NEEDS 3 MORE EMPTY`. To hear another song, press [[HOME+SEQ]] on the `SONG` page: the rows go (`UNDO SONG`), the patterns stay. Clear them too if the next song needs the room.
 

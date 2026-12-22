@@ -4,7 +4,7 @@ Terykons turns the M-VAVE FM-1 into a polyphonic synthesizer on all 24 sound eng
 Plaits, through an echo in time with the tempo and the reverb of Mutable Instruments' Beads: up to four voices, each its
 own engine, played from the keys with velocity or over MIDI, shaped by an envelope and moved by an LFO, and a
 sequencer of eight tracks of 64 steps, four synth tracks (each its own engine) and four drum tracks (Plaits' bass
-drums, snares and hi-hats, each with six knobs), in sixteen patterns, with swing and MIDI clock. Everything is on the
+drums, snares and hi-hats, each with four pages of knobs), in sixteen patterns, with swing and MIDI clock. Everything is on the
 FM-1's own panel and screen; the settings and the pattern stay across a power cycle. Until 0.36 it was called GRAV CODE.
 
 ![Terykons playing a chord on CHORDS: its sound page, its icon alive, INVERSION, WAVE and CHORD as knobs, CHORD just turned (grown, lit)](img/screen-playing.png "A chord on CHORDS")
@@ -33,11 +33,11 @@ FM-1's own panel and screen; the settings and the pattern stay across a power cy
 
 ## Quick start
 
-![The FM-1's panel in Terykons: MASTER the volume, SELECT the track, PRESET the sounds, ALGO the engine; K1 to K3 the page's three knobs, HOME + K4 the pattern; OCT- and OCT+ the octave (in step mode the pages of steps); the buttons FX the effect, SEL the mixer, ENV the envelope, LFO the modulation, EDIT the sound, GLO the settings, HOME and its TEMPO, SAVE (held: the presets), ARP the arpeggio, SEQ the steps, PLAY start and stop, REC recording; the white keys numbered 1 to 16, the steps in step mode; the first eight black keys S1 to S4 and D1 to D4, the tracks in step mode](img/panel.png "The panel")
+![The FM-1's panel in Terykons: MASTER the volume, SELECT the track, PRESET the sounds, ALGO the engine; K1 to K4 the page's four knobs, HOME + K4 the pattern; OCT- and OCT+ the octave (in step mode the pages of steps); the buttons FX the effect, SEL the mixer, ENV the envelope, LFO the modulation, EDIT the sound, GLO the settings, HOME the main page, SAVE (held: the presets), ARP the arpeggio, SEQ the steps, PLAY start and stop, REC recording; the white keys numbered 1 to 16, the steps in step mode; the first eight black keys S1 to S4 and D1 to D4, the tracks in step mode](img/panel.png "The panel")
 
 1. **Install** Terykons from the site's installer page in Chrome or Edge, over USB (section 1). It starts on HOME:
-   the mine by night. A new FM-1 comes with five demos in patterns 1 to 5: PLAY plays the first, CLUB; hold
-   HOME and press white key 2 to 5 for AMBIENT, ELECTRO, HARD TECHNO and ACID TECHNO (an FM-1 that ran
+   the mine by night. A new FM-1 comes with six demos in patterns 1 to 6: PLAY plays the first, TECHNO; hold HOME
+   and press white key 2 to 6 for AMBIENT, ELECTRO, HARD TECHNO, ACID TECHNO and DUB TECHNO (an FM-1 that ran
    Terykons before keeps its own: GLO's DEMOS page puts them into its empty patterns, section 4). A track's terricon
    rises once it has steps.
 2. **Play.** The keys play the selected track, S1 as it starts. SELECT picks the track: S1 to S4 are synths, D1 to
@@ -59,8 +59,8 @@ FM-1's own panel and screen; the settings and the pattern stay across a power cy
 
 ## Common tasks
 
-- **Get the demos back:** GLO until DEMOS, turn K1: those missing go into the empty patterns, none overwritten
-  (section 4).
+- **Get the demos back:** GLO until DEMOS, turn K1: those missing go into the empty patterns, none overwritten; K2
+  picks a whole song instead, K3 puts new demos for old ones left as they came (section 4).
 - **Pick a sound for a track:** SELECT the track, turn PRESET (OCT+ shows the engine's sounds alone, OCT- puts the
   one you had back; once the list has closed, HOME held and SEQ). For another engine, turn ALGO.
 - **Write a melody step by step:** stop, then REC. Play notes or chords: each fills the next step. SELECT skips a
@@ -85,7 +85,7 @@ FM-1's own panel and screen; the settings and the pattern stay across a power cy
 - **Play in time with Ableton Live or a phone:** GLO until LINK, K1 to the right (section 4, LINK).
 - **Follow a MIDI clock:** GLO to its MIDI page, K3 CLOCK to IN (section 4).
 - **Play it from a computer or a phone without a cable:** GLO until BT, K1 to the right; then pick Terykons and its
-  four digits (Terykons 1899, say) among the computer's or the phone's Bluetooth MIDI devices (section 10).
+  four characters (Terykons 1A9F, say) among the computer's or the phone's Bluetooth MIDI devices (section 10).
 
 ---
 
@@ -101,11 +101,17 @@ While a scene plays, it holds the controls that differ between A and B at its ow
 a fader does not move them. What you turn on the usual pages is kept and heard once LIVE is bypassed or reset.
 
 - **K1** morphs A to B. **K2** filters the stereo master, low-pass to the left and high-pass to the right.
-  Centre is dry. **K3** raises HALL and ECHO. **K4** adds DRIVE and WARMTH at the current master BLEND.
-- **3** bypasses or resumes the macros. **EDIT + 3** resets their positions. Leaving LIVE keeps them active.
+  Centre is dry. It comes last, after GLUE and EQ: on the FM-1's output and on USB 1-2, not on USB 3-10. **K3** raises
+  HALL and ECHO. **K4** adds DRIVE and WARMTH at the MIX of FX's MASTER page.
+- **3** bypasses or resumes the macros. **EDIT + 3** resets their positions (LIVE RESET). Leaving LIVE keeps them active.
 - **4** opens or closes MAP. Select a knob with K1, one of four assignments with K2, the target with K3 and
   depth from −100 to +100 with K4. Zero disables the assignment. K1 assignments add to the scene morph.
 - **9–16** mute tracks. **EDIT + 5–8** store four mute groups. **5–8** recall them independently of bypass.
+- **EDIT + 9–14** take a ready set for the demos 1 to 6: both scenes, MAP's assignments and four mute groups (LIVE SET
+  TECHNO). Pick the pattern first, then the set: its scenes start from the controls as they are. It comes in bypassed,
+  the sound unchanged; press 1 and turn K1. Over scenes of your own the FM-1 asks first, OVER YOUR SCENES? KEY AGAIN: keep
+  EDIT held and press the key once more. **EDIT + 16** brings back what was there before (LIVE SET AS BEFORE), until the
+  power goes off.
 
 Stop and SAVE to keep scenes, mappings and groups. On boot LIVE starts bypassed. Keep a settings backup from
 1.0 before upgrading if you plan to go back.
@@ -141,7 +147,7 @@ files (section 9).
 
 **Newer FM-1s** (sold since autumn 2026, the FM-1 / M-VAVE logo under the screen, a UC25HQ80 flash chip) need
 Terykons 0.44.1 or later. With an older version on them, SAVE keeps nothing past a power-off, the patterns cannot be
-written, an update cannot start from Terykons (the chip's update mode, REC held at power-on, still works), and the
+written, an update cannot start from Terykons (the way out: section 12, The installer can't reach it at all), and the
 screen's colours are washed out, without reds, or the screen stays blank. The first FM-1s are not affected.
 Terykons knows the newer chip and screen from fm1-base, but it has been tried on a first FM-1 only: on a newer one,
 back up with the companion page first, and if something is off, write to the address at the foot of the site.
@@ -168,20 +174,20 @@ From the top:
   EDIT's are the selected track's sound pages (OSC, the engine's own, a synth track's FILTER, FLT MOD, CHARACTER, SUB and UNISON, OUTPUT),
   GLO's GLO, MIDI, USB, BT, LINK, SCREEN, DEMOS and DEBUG, FX's HALL, TAPE, ECHO, MASTER, GLUE and EQ, ARP's ARP, ARP 2 and RANDOM, SEL's MIXER, PAN,
   FILTER, SIDECHAIN and SC TIME, HOME's HOME, TEMPO, PATTERN and SONG (HOME's terricons have none: the whole screen is theirs), ENV's ENV and ENV 2;
-  LFO's one. When the names do not fit in equal widths, each tab is as wide as its name. A 6-OP FM
+  LFO's one; HOME + SEL's LIVE and MAP (BYPASS beside them is a sign, not a page). When the names do not fit in equal widths, each tab is as wide as its name. A 6-OP FM
   bank's 18 DEEP pages do not fit: a window of them round the one you are on, < and > at its ends, its place of how
   many at the right (10/18).
 - **The track selected** (S1 to S4, D1 to D4) and its engine, by its name, small, under the tabs (on the effect's
   pages over the sky; GLO's, the mixer's and PAN show every track themselves). Turning SELECT shows the eight tracks
   for a moment, the selected one lit, each with its engine, its icon (small) and its voices.
 - **The page’s parameters** as knobs, K1 to K4, on every page: a thin ring, ticks over its travel lit up to
-  the value, a pointer easing to it; the name above, the value under. A knob that starts from the middle (DENSITY,
-  PITCH, TUNE) has a longer tick there. The knob being turned grows a little and takes the theme's colour, then
+  the value, a pointer easing to it; the name above, the value under. A knob that starts from the middle (TUNE,
+  ENV AMT, PAN) has a longer tick there. The knob being turned grows a little and takes the theme's colour, then
   settles back. In step mode (SEQ) its knobs are small, at the page's top, above the tracks' steps (section 5); on
   the mixer's pages (MIXER, PAN, FILTER, SIDECHAIN, SC TIME), the effect's and the arp's small too, in the bottom band.
 - **The bottom band:** the page's state (a sound page: EDIT NEXT TAB, EDIT + SELECT JUMP; a 6-OP FM bank's: EDIT + K4 DEEP or
   QUICK); OCT (the octave), PRESET (the selected sound, a * after it once edited; CUSTOM when it is no preset), VOL (MASTER); a message, or the last MIDI message in and where from
-  (USB or TRS). CPU shows average audio load. From 90% the display shows the peak (PK, yellow).
+  (USB, BLE for Bluetooth, or TRS). CPU shows average audio load. From 90% the display shows the peak (PK, yellow).
   SH (orange) means a voice was dropped to stay on time. XR (red) means an audio block ran late.
   Turn K2 on DEBUG to clear the counters and peak. In step mode one line: PLAY or STOP, REC or STEP (the track alone: its name and
   NOTES, a drum's STEPS), the pattern, UNSAVED, and CPU (the engine is in the header). In step mode on another page,
@@ -193,25 +199,25 @@ From the top:
 
 ## 3. Controls
 
-![The FM-1's panel with what each control does in Terykons: the knobs MASTER (volume), SELECT (track), PRESET (sounds), ALGO (engine), K1 to K3 (the page's knobs), HOME + K4 (pattern); OCT- and OCT+; the buttons FX, SEL, ENV, LFO, EDIT, GLO, HOME, SAVE, ARP, SEQ, PLAY, REC; the white keys 1 to 16, the steps; the black keys S1 to D4, the tracks](img/panel.png "The panel")
+![The FM-1's panel with what each control does in Terykons: the knobs MASTER (volume), SELECT (track), PRESET (sounds), ALGO (engine), K1 to K4 (the page's knobs), HOME + K4 (pattern); OCT- and OCT+; the buttons FX, SEL, ENV, LFO, EDIT, GLO, HOME, SAVE, ARP, SEQ, PLAY, REC; the white keys 1 to 16, the steps; the black keys S1 to D4, the tracks](img/panel.png "The panel")
 
 | Control | What it does |
 | --- | --- |
-| Keys | Play, with velocity (or a fixed one: GLO). 27 keys, F3 to G5 at OCT +0. On the TEMPO page: tap the tempo |
-| OCT- / OCT+ | The octave, -2 to +2. Keys held keep their notes until they are let go. In step mode: the pages; with a step held, copy it (OCT-) and paste it on the steps held (OCT+) |
+| Keys | Play, with velocity (or a fixed one: GLO). 27 keys, F3 to G5 at OCT +0. On the TEMPO page: tap the tempo. On the mixer's pages: mute and solo. On SONG: the rows' patterns and mutes. On LIVE: scenes, bypass, MAP, mutes |
+| OCT- / OCT+ | The octave, -2 to +2. Keys held keep their notes until they are let go. In step mode: the pages; with a step held, copy it (OCT-) and paste it on the steps held (OCT+). On SONG: a row deleted (OCT-), copied (OCT+); the octave stays |
 | ALGO (knob) | The selected track's engine: all 24 in Plaits' order, round from the last to the first; a drum track's: its drum, one of six (section 6). Each turn shows the engine's splash for a moment. An engine left with its extra controls turned or a preset on comes back as it was left (section 6). With a step held in step mode: that step's condition, COND (section 5) |
 | PRESET (knob) | The presets' browser (section 9): every sound the track can play, engine after engine; each chosen plays at once, the engine changing with it. OCT+ its engine's alone, OCT- back as it was; it closes 3 s after the last turn. A sound changed after its preset reads its name with a *. With a step held in step mode: that step's own sound (section 5) |
-| SELECT (knob) | The track: S1 to S4, then D1 to D4, on every page (the keys, MIDI in, PRESET, OSC, VOICES and the steps are for it); while step recording, the step |
-| K1, K2, K3 | The page's three parameters (the GLO page: its settings) |
-| K4 | Fourth parameter. HOME + K4 changes patterns. Hold a step first, then EDIT: K1 to K4 are the step's MICRO, RATCHET, COND and SLIDE (section 5) |
-| HOME | Home: from every page HOME's terricons (every track); on them, TEMPO (TEMPO, SWING, LENGTH); again PATTERN (what this pattern has of its own); again SONG (the patterns in order); again the terricons. From step mode, on any page: the terricons, step mode off. Hold HOME and a white key: choose a pattern (several one after another: a chain); with OCT-, OCT+, REC: copy, paste, clear it (paste and clear pressed twice); with EDIT: reload it, as last saved (pressed twice); with SEQ: undo (section 5) |
+| SELECT (knob) | The track: S1 to S4, then D1 to D4, on every page but SONG, where it moves the cursor (the keys, MIDI in, PRESET, OSC, VOICES and the steps are for it); while step recording, the step |
+| K1, K2, K3 | The page's first three parameters (the GLO page: its settings) |
+| K4 | The page's fourth parameter (on GLO's pages: the next page). HOME + K4 changes patterns. Hold a step first, then EDIT: K1 to K4 are the step's MICRO, RATCHET, COND and SLIDE (section 5) |
+| HOME | Home: from every page HOME's terricons (every track); on them, TEMPO (TEMPO, SWING, LENGTH); again PATTERN (what this pattern has of its own); again SONG (the patterns in order); again the terricons. From step mode, on any page: the terricons, step mode off. Hold HOME and a white key: choose a pattern (several one after another: a chain); with OCT-, OCT+, REC: copy, paste, clear it (paste and clear pressed twice); with EDIT: reload it, as last saved (pressed twice); with SEQ: undo (section 5); with SEL: LIVE, and back to HOME |
 | LFO | The MOD page: the selected synth track's LFO RATE, LFO DEPTH, LFO DEST |
 | ENV | The ENV page: the selected synth track's ATTACK, DECAY, RELEASE; again ENV 2: its SUSTAIN, CURVE, RANGE |
-| GLO | The GLO page: VOICES, VELOCITY, METRONOME; again MIDI (the tracks' channels, IN, CLOCK); again USB (the computer's inputs, the mix and each track on its own); again BT (Bluetooth MIDI, on or off); again LINK (Ableton Link: one tempo and beat with Live and other apps); again SCREEN (THEME, the screen's colours; SKY; SHOW, the show, section 5); again DEMOS (the demos back into the empty patterns); again DEBUG (section 11). From another page it opens the one shown last. Hold GLO and turn SELECT to jump to any of them |
+| GLO | The GLO page: VOICES, VELOCITY, METRONOME; again MIDI (the tracks' channels, IN, CLOCK); again USB (the computer's inputs, the mix and each track on its own); again BT (Bluetooth MIDI, on or off); again LINK (Ableton Link: one tempo and beat with Live and other apps); again SCREEN (THEME, the screen's colours; SKY; SHOW, the show, section 5); again DEMOS (the demos, or a factory song, into the empty patterns); again DEBUG (section 11). From another page it opens the one shown last. Hold GLO and turn SELECT to jump to any of them |
 | FX | The effect's pages, again for the next: HALL, TAPE, ECHO, MASTER (section 7), GLUE, EQ (section 4); held with SELECT, a jump. Half lit while the effect runs |
 | ARP | The selected synth track's arpeggiator: ARP (MODE, RATE, OCTAVES), again ARP 2 (GATE, HOLD), again RANDOM: the track's steps varied by chance (section 4); on a drum track RANDOM at once. Held with SELECT, a jump. Half lit while the arp is on |
 | EDIT | The sound: the selected track's sound pages, OSC → extra sound pages → FILTER → FLT MOD → CHARACTER → SUB → UNISON → OUTPUT and round, opening on the one last shown; a drum track's DRUM → SHAPE → CLICK → OUTPUT. Hold EDIT and turn SELECT to jump through them (a 6-OP FM bank has 9 or 18). Held with a white key: that step's locks cleared (section 5). In step mode the white keys stay the steps on these pages: a step held and a knob turned locks it. Held alone for 0.4 s: its hint (below); let go then, nothing |
-| SEL | The MIXER (section 4), from every page; SEL again: PAN (each track's place from left to right); again: FILTER (each track's filter, LP or HP), then SIDECHAIN and SC TIME, then back to the page it was opened on (step mode as it was; from a sound page, the selected track's own, even if another track was chosen meanwhile). The keys mute and solo there in step mode too; a step held as SEL goes down: the mixer's knobs lock on it (section 5). Held while the song plays: a FILL, until it is let go, and no page changes (section 5) |
+| SEL | The MIXER (section 4), from every page; SEL again: PAN (each track's place from left to right); again: FILTER (each track's filter, LP or HP), then SIDECHAIN and SC TIME, then back to the page it was opened on (step mode as it was; from a sound page, the selected track's own, even if another track was chosen meanwhile). The keys mute and solo there in step mode too; a step held as SEL goes down: the mixer's knobs lock on it (section 5). Held while the song plays: a FILL, until it is let go, and no page changes (section 5). With HOME: LIVE |
 | SEQ | Step mode: every track on the screen, the white keys their steps (section 5). Lit while on. SEQ again: the selected track alone, a synth track's notes as a piano roll, a drum track's 64 steps; a third time: back to the page it was pressed on. Step mode stays on other pages: SEQ blinks there, and SEQ goes back to the grid. Held and a white key: the LENGTH, on every page; held and OCT- / OCT+: the track copied, pasted (pressed twice); held and K3 where LENGTH is: the track doubled or halved; held and a knob turned on a page that locks: an ALL lock, on every step; held and PRESET: the track's sound for the whole pattern; held and EDIT: its ALL locks cleared (section 5); held 0.4 s, its hint (below) |
 | PLAY | The sequencer: start, stop; on SONG, the song from the row chosen (section 4). Green on each beat while it plays; red while recording |
 | REC | Stopped: step recording; playing: live recording (section 5); on SONG, a song recorded as you play (section 4). Held while recording and a knob turned: a lock on the step playing; recording goes on. Held SEQ, then REC: the selected track cleared (HOME + SEQ undoes it) |
@@ -237,7 +243,8 @@ shows the step's own four on the knobs instead. HOME held shows the patterns wit
 EDIT RELOAD, SEQ UNDO), SAVE held the slots with its (SELECT NAME, OCT-/+ PAGE, KEY SAVE).
 
 **At power-on:** OCT- and OCT+ held is the panel's setup (the knobs' and keys' calibration); REC held starts the
-chip's update mode, a way to install when Terykons starts but its USB can't be reached.
+chip's own update mode, the last way in when Terykons starts but its USB can't be reached. The browser's installer does
+not see an FM-1 there, a rescue script does (section 12).
 
 ---
 
@@ -299,9 +306,9 @@ first step. A note still ringing then keeps its sound until it ends or its track
 
 A small square marks such a pattern: by its number in the header, and in the list while HOME is held. Copy, paste,
 reload, undo and the computer's backup take its own parts along with the steps. Clearing the pattern gives them all
-back to the song. The demos come with an EFFECT and a TEMPO of their own.
+back to the song. The demos come with all four parts, +MASTER too, of their own.
 
-K3 has three places: SONG, OWN and **+MASTER**. At +MASTER the pattern keeps MASTER's DRIVE, WARMTH and MIX, GLUE's four
+K3 has three places: SONG, OWN and **+MASTER**. At +MASTER the pattern keeps MASTER's DRIVE, WARMTH, MIX and GAIN, GLUE's four
 knobs and EQ's four knobs as well, so one pattern can be pressed hard while the next one stays open.
 
 Mutes and the MASTER knob on the panel are always the song's. SWING, LENGTH, SPEED, locks and SIDECHAIN are
@@ -330,7 +337,7 @@ stays on END for the next one: press 1, 1, 2, 3 and there are four rows. SELECT 
 | K3 AT END | LOOP (the first row again) or STOP |
 | K4 MOVE | The row up or down |
 | OCT+ | A copy of the row after it |
-| OCT- | The row deleted; held 1 s, every row |
+| OCT- | The row deleted; held for about a second, every row |
 | HOME + SEQ | The last delete, clear or take undone; again, done again |
 
 **Playing.** PLAY on SONG plays the song from the cursor's row (from END: from the first). The row's pattern and its
@@ -386,7 +393,8 @@ five-bar engine with the effect on may not all fit (section 11).
 
 ![SPEECH's OSC page: SPECIES 65, PHONEME HOTEL, BANK NATO](img/screen-speech.png "Values by name")
 
-**Values by name.** Where a knob picks one of a list, the screen shows what it picks, not a number. On a 6-OP FM
+**Values by name.** Where a knob picks one of a list, the screen shows what it picks, not a number (CHORD, FM 2-OP's
+RATIO, WAVETABLE's BANK and TERRAIN's terrain are still 0 to 100). On a 6-OP FM
 bank, HARMONICS is PATCH and shows the patch's name (SOLID BASS, CS 80) until its own pages are changed (then a
 number, the patch CUSTOM). On SPEECH, HARMONICS shows the bank: VOWELS, SAM and LPC (sung vowels and phonemes), then
 the word banks COLORS, NUMBERS, LETTERS, NATO and SYNTH (and, WORD BANK at 6, TERYKONS: its own UKRAINE, WIN,
@@ -402,7 +410,7 @@ do not fit, with the page's place out of all of them (out of 9 or 18 on a six-op
 
 **AUTO.** Every extra control starts at **AUTO**: it follows the engine's main knobs (Plaits' macros), so the engine
 sounds as it does on Plaits. A turn gives the control a value of its own, which replaces its part of the macro (a 0 to
-100 or centred control leaves AUTO at its middle). Turn it left past its lowest value to restore AUTO. An AUTO knob
+100 or centred control leaves AUTO at its middle). Turn it left past its lowest value to restore AUTO; there it stays. An AUTO knob
 shows its ring alone, no pointer, and AUTO as its value. Most extra controls go from 0 to 100; a centred one (± below)
 from -50 to +50; a few are switches (ON or OFF) or steps. They come up to four to a page, on SHAPE, DETAIL and MIX in that
 order:
@@ -473,7 +481,7 @@ Changing PATCH on OSC resets the operator edits. DX envelopes use rates and leve
 
 **K4 shortcuts** include LEVEL on drum DRUM, SHAPE and CLICK, CLICK on drum OUTPUT,
 SUSTAIN on ENV, RELEASE on ENV 2, CUTOFF on LFO, PAN on MIXER, RELEASE on SIDECHAIN, DEPTH on SC TIME,
-DIFFUSE on HALL, HALL on TAPE, ECHO and MASTER, GATE on ARP, RATE on ARP 2, VOL on PAN and the mixer's FILTER,
+DIFFUSE on HALL, HALL on TAPE and ECHO, GAIN on MASTER, GATE on ARP, RATE on ARP 2, VOL on PAN and the mixer's FILTER,
 and SPEED on HOME, SEQ and TEMPO. On GLO's pages K4 steps through them, GLO to DEBUG.
 
 SAVE and a preset keep all of it: the extra controls, the operator edits and OUTPUT (section 9).
@@ -494,7 +502,7 @@ DIRTY, below). EDIT reaches its two pages after the engine's own and before OUTP
 
 | Page | Knob | Parameter | Range |
 | --- | --- | --- | --- |
-| FILTER | K1 | CUTOFF | 20 Hz to 19.9 kHz, shown in Hz (as it sounds on C4, the envelope and the LFO aside) |
+| FILTER | K1 | CUTOFF | 19 Hz to 19.9 kHz, shown in Hz (as it sounds on C4, the envelope and the LFO aside) |
 | FILTER | K2 | RESONANCE | 0 (none) to 100 (ringing) |
 | FILTER | K3 | TYPE | LP (low-pass), BP (band-pass), HP (high-pass), then the models LADDER, ACID, DIRTY (each a low-pass) |
 | FLT MOD | K1 | ENV AMT | -50 to +50: the envelope's share of the cutoff, up to 8 octaves either way at the envelope's top (0: none) |
@@ -516,8 +524,8 @@ DIRTY, below). EDIT reaches its two pages after the engine's own and before OUTP
   octaves either way.
 - **Locked on a step** (section 5): CUTOFF, in Hz as it locks (LOCK CUTOFF 1.2K), RESONANCE, TYPE, and FLT MOD's ENV
   AMT, KEY TRACK and VEL.
-- **Part of the track's sound:** SAVE keeps each track's, a user preset holds it, a factory preset brings it open. A
-  sound saved by a Terykons before 0.52 loads with the filter open, and settings from before 0.52 have each track's
+- **Part of the track's sound:** SAVE keeps each track's, a user preset holds it, a factory preset brings its own (open in the four
+  original sounds of each engine). A sound saved by a Terykons before 0.52 loads with the filter open, and settings from before 0.52 have each track's
   open. A step's own sound (section 5) plays with its own filter. A Terykons before 0.62 does not load a sound saved
   with VEL.
 - **A drum track has none** here: its filter is the mixer's (FILTER on SEL, below), as every track's.
@@ -551,7 +559,7 @@ DRIVE, then the FILTER, then the envelope (ENV). EDIT reaches the two pages afte
 | CHARACTER | K1 | DRIVE | 0 (none) to 100 %: how hard the voice is pushed into the TYPE's curve |
 | CHARACTER | K2 | TYPE | WARM (a soft, even clip), TUBE (uneven: it adds the second harmonic, round and full), TAPE (soft, its highs rounded off the harder it is driven), DIRTY (a hard clip: buzzing, edgy) |
 | CHARACTER | K3 | DRIFT | 0 (none) to 100 %: each voice's pitch (up to about 6 cents, and each note up to 3 more apart from the others), timbre and cutoff wandering slowly, each voice its own way |
-| SUB | K1 | LEVEL | 0 (none) to 100 % (as loud as the engine at full) |
+| SUB | K1 | LEVEL | 0 (none) to 100 % (as loud as the engine at full; 50: a quarter of that). OUTPUT's LEVEL does not turn it down |
 | SUB | K2 | WAVE | SINE (a clean low end), TRIANGLE (a little brighter), SQUARE (hollow and strong) |
 | SUB | K3 | OCTAVE | -1 or -2: one or two octaves under the note |
 
@@ -628,7 +636,7 @@ thick, wide sound of a classic unison. EDIT reaches the page after SUB and befor
 On a drum track EDIT opens three pages of the drum's own knobs instead of OSC, then OUTPUT (its tabs DRUM, SHAPE,
 CLICK, OUTPUT):
 
-- **DRUM:** **TUNE** (K1, from the middle: a half semitone a detent, up to two octaves either way, on every note the
+- **DRUM:** **TUNE** (K1, from the middle: a half semitone a detent, up to 25 semitones either way, on every note the
   track plays), **DECAY** (K2), **TONE** (K3).
 - **SHAPE:** a kick's **PUNCH** (the pitch's jump at the attack), **SWEEP** (the body's pitch bending with its own
   level; on SYN KICK the sweep's time) and **DRIVE** (overdrive; on SYN KICK its dirt); a snare's **SNAPPY** (the
@@ -649,10 +657,10 @@ CLICK, OUTPUT):
 - **CLEAN** (K3 on CLICK, HI HAT's): its VCA linear. HI HAT is the 808's, with a VCA that overdrives one half of the
   wave and all but silences the other, which puts a fizz over the whole top. At CLEAN 100 the fizz is gone (above 8
   kHz a third of what it was) and the hat as loud; at 0 it is the 808's. RING HAT's VCA is linear already.
-  - **A hi-hat's TONE** moves its band from 150 Hz to 10.8 kHz, so a hat lives in the top quarter (TONE 75 to 100); at
+  - **A hi-hat's TONE** moves its band from 150 Hz to 9.6 kHz, so a hat lives in the top quarter (TONE 75 to 100); at
     70 its band is at 2.7 kHz and it clangs. The kit's hats (D3, D4) come at TONE 85 and CLEAN 100.
-- CLICK, COLOR, BODY and CLEAN are part of the drum's sound: kept by SAVE, held by a user preset (a factory preset has
-  none of them), and locked on a step. Sounds and settings saved before 0.60 load with no click, and before 0.61 with
+- CLICK, COLOR, BODY and CLEAN are part of the drum's sound: kept by SAVE, held by a user preset and by the Club, Warm and Industrial
+  drums (the four original sounds have none of them), and locked on a step. Sounds and settings saved before 0.60 load with no click, and before 0.61 with
   BODY and CLEAN at 0, sounding as they did; a Terykons before 0.60 plays a drum saved with a click without it, and one
   before 0.61 without its BODY or CLEAN.
 
@@ -668,13 +676,14 @@ track's:
 | K1 | LFO RATE | 0.05 Hz to 20 Hz (50: 10 Hz) |
 | K2 | LFO DEPTH | 0 (off) to 100 |
 | K3 | LFO DEST | TIMBRE, MORPH, PITCH or CUTOFF (the track's filter); one step selects the next destination |
+| K4 | CUTOFF | the track's filter, as on FILTER |
 
 DEST selects what the LFO changes; DEPTH sets how much. At full depth it sweeps TIMBRE or MORPH by half their range
 either side of the knob, the pitch by 2 semitones either side, or the filter's cutoff by four octaves either side (on
 CUTOFF with some DEPTH the filter runs, even open). It starts at RATE 50, DEPTH 0 (off).
 
-**Part of the track's sound.** SAVE keeps each track's, a user preset holds it, and a factory preset brings it as it
-starts (RATE 50, DEPTH 0). LFO RATE and LFO DEPTH can be locked on a step (section 5), DEST not. A drum track has
+**Part of the track's sound.** SAVE keeps each track's, a user preset holds it, and a factory preset brings its
+own (RATE 50, DEPTH 0 in most). LFO RATE and LFO DEPTH can be locked on a step (section 5), DEST not. A drum track has
 none: its MOD page reads THE LFO IS S1-S4'S, and a knob turned there says LFO S1-S4 ONLY.
 
 **Older files.** A preset saved by a Terykons before 0.37 leaves the track's LFO as it is; settings from before 0.37,
@@ -682,7 +691,7 @@ with one LFO for all the voices, give it to each synth track. Settings saved whe
 its meaning: 0–33 TIMBRE, 34–67 MORPH, 68–100 PITCH (CUTOFF is stored past them, as 101). A Terykons before 0.52
 does not know CUTOFF: it does not read settings saved with it there, and starts as it comes.
 
-On 6-OP FM, MORPH changes the DX patch's envelope timing, which may be subtle or inaudible once a patch has settled or
+On 6-OP FM, MORPH (ENVELOPE) changes the DX patch's envelope timing, which may be subtle or inaudible once a patch has settled or
 decayed. TIMBRE and PITCH are the useful destinations for continuous brightness or pitch modulation.
 
 ### ENV (ENV)
@@ -715,7 +724,7 @@ sounded.
 - **An organ:** SUSTAIN 100. A held note stays at its full level; DECAY does nothing.
 - **SUSTAIN turned while a note holds** takes its level there in about 10 ms, without a click.
 
-Like the LFO it is part of the track's sound (SAVE, a user preset; a factory preset brings it as it starts), and all six
+Like the LFO it is part of the track's sound (SAVE, a user preset; a factory preset brings its own), and all six
 can be locked on a step: a step's lock reaches the notes playing too, a long ATTACK on one step, a short RELEASE,
 SUSTAIN 0 or RANGE SHORT on another. A drum track has none: its drums decay by their own DECAY; its ENV and ENV 2 pages
 read A DRUM ENVELOPES ITSELF, and a knob turned there says ENV S1-S4 ONLY.
@@ -729,7 +738,7 @@ the old level before a nonzero attack. Changing RELEASE during a release updates
 level jump.
 
 > The engines with an envelope of their own play through it, as Plaits' low-pass gate lets them: KICK, SNARE,
-> HI-HAT and SPEECH while it speaks a word. The three 6-OP FM banks keep their DX operator envelopes, with the app's ENV
+> HI-HAT, SPEECH while it speaks a word, and CHIPTUNE with CLOCK ON and its own ENVELOPE turned from the middle. The three 6-OP FM banks keep their DX operator envelopes, with the app's ENV
 > applied to their final volume. ENV cannot extend a patch that has already decayed to silence.
 
 On 6-OP FM the DX gate stays high while the app's release fades the output. The voice is reset at zero amplitude before
@@ -748,24 +757,27 @@ page the mixer was opened on. Each track is a strip, S1 to S4 then D1 to D4:
 - **its name**, the selected track's in the theme's colour;
 - **its VOL** as a fader: the mixer's own, which a preset never changes (its sound's OUTPUT LEVEL is another, kept
   with the preset);
-- **a meter** of its sound beside it, moving as it plays and falling back over 0.6 s;
-- **its SEND** as a bar under them: how much of it goes through the effect; the rest goes past it, dry;
+- **a meter** of its sound beside it, moving as it plays and falling back over 0.6 s; it is taken before SIDECHAIN, so a
+  ducked track's meter does not dip;
+- **its SEND** as a bar under them: how much of it goes into the echo and the reverb; the track itself is always heard
+  whole;
 - **M**, lit red while it is muted; **S**, lit in the theme's colour while it is soloed. A track silent (muted, or
   another soloed) has its strip dim.
 
 | Control | What it does |
 | --- | --- |
 | K1 VOL | the selected track's fader, 0 to 100 (100 as it comes) |
-| K2 SEND | its share through the effect, 0 to 100 % (100 %, as it comes: all of it; 0: none, it stays dry) |
-| K3 RETURN | how much goes into the reverb: HALL's AMOUNT, the same knob |
+| K2 SEND | how much of it goes into the effect, 0 to 100 % (100 % as it comes; 0: none, the track dry). The track's own sound stays as loud |
+| K3 RETURN | how much goes into the reverb: HALL's AMOUNT, the same knob. The echoes are ECHO's AMOUNT: RETURN at 0 leaves them |
+| K4 PAN | the selected track's place, as on PAN |
 | White keys 1–8 | mute a track (S1 to D4): its steps start no notes and its notes sounding end; again: on. The keys are lit while their track plays, dim while it is muted |
 | Black keys 1–8 | solo a track (again: not); several at once. While any track is soloed, only the soloed ones sound, whatever their mutes; the mutes come back as they were once no track is. The keys are lit while their track is soloed. Solos are not saved |
-| SELECT | pick the track K1 and K2 are for |
+| SELECT | pick the track K1, K2 and K4 are for |
 
 The other keys do not play on the mixer, and the keys mute and solo here in step mode too. A step held on another page
 as SEL goes down stays held here: K1 and K2 lock VOL and SEND on it, and its locks show on the selected track's strip
 (section 5, Parameter locks). A silent track (muted, or another soloed) shows MUTE at the top of every page and its
-row red in step mode; a soloed one shows SOLO. The keys still play a silent track. Live recording goes on while
+row red in step mode; a soloed one shows SOLO. The keys still play a silent track (not through its arpeggiator: with ARP on it stays silent). Live recording goes on while
 muted. VOL, SEND and the mutes are saved with the settings (SAVE); settings from before 0.26 have every track sent
 whole and none muted.
 
@@ -787,11 +799,12 @@ then goes back to the page the mixer was opened on. Each track is a strip, as on
 | --- | --- |
 | K1 PAN | the selected track's place, L50 to C to R50 (C as it comes) |
 | K2 WIDTH | a synth track's width: OFF (as it comes), 1 to 100 %; a drum track has none |
+| K4 VOL | the selected track's fader, as on the mixer |
 | White keys 1–8, black keys 1–8 | mute and solo, as on the mixer |
-| SELECT | pick the track K1 is for |
+| SELECT | pick the track K1, K2 and K4 are for |
 
-PAN places a track's own sound. What it sends through the effect (SEND) goes in unpanned, in the middle, and the
-reverb's and the echo's tails spread over both sides. The pan is constant power: a track at a side is 3 dB louder on
+PAN places a track's own sound. What it sends through the effect (SEND) goes in unpanned, in the middle; the
+echoes come back in the middle, and the reverb's tail spreads over both sides. The pan is constant power: a track at a side is 3 dB louder on
 that side than on either in the centre, and silent on the other, so it sounds as loud moved as it did in the middle.
 In the centre a track is untouched, sample for sample. PAN can be locked on a step (section 5: a step held, then
 SEL). Saved with the settings (SAVE); settings from before 0.43 have every track in the centre. In USB audio
@@ -804,7 +817,7 @@ the left and taken from the right. That delay drifts slowly, each track at its o
 in a single spot: a pad or a lead spreads like a stereo chorus. Summed to mono, the copy cancels and the track sounds
 as it did. A track panned to one side widens on that side alone. WIDTH OFF leaves the track as it was, sample for
 sample. WIDTH is saved with the settings (settings from before 0.62 have it OFF) and isn't locked on a step. The
-effect's own width (HALL, TAPE, ECHO) is apart from it.
+reverb's own width is apart from it.
 
 ### FILTER (SEL a third time)
 
@@ -825,8 +838,9 @@ again opens SIDECHAIN. Each track is a strip:
 | --- | --- |
 | K1 FILTER | the selected track's filter: OFF in the centre; left LP, from 17.6 kHz down to 46 Hz; right HP, from 22 Hz up to 8.4 kHz |
 | K2 RESONANCE | its resonance, 0 (none) to 100 (a sharp peak at the cutoff); 30 as it comes |
+| K4 VOL | the selected track's fader, as on the mixer |
 | White keys 1–8, black keys 1–8 | mute and solo, as on the mixer |
-| SELECT | pick the track K1 and K2 are for |
+| SELECT | pick the track K1, K2 and K4 are for |
 
 The filter is on the track as on a channel of a mixing desk: after its envelope and its fader (VOL), before its PAN
 and what it sends to the effect. Turned from LP to HP or back, K1 stops at OFF for a moment (turned again after a
@@ -841,10 +855,10 @@ Choose the track to turn down with SELECT. Press SEL four times from HOME. For a
 that dips with each kick, select D1 as its source. Each piston moves down as gain falls.
 The label below it shows the source on SIDECHAIN and the gain change in dB on SC TIME.
 
-| Page | K1 | K2 | K3 |
-| --- | --- | --- | --- |
-| SIDECHAIN | SOURCE — OFF, S1–S4, D1–D4 | DEPTH 0–100% | THRESH −60 to 0 dB |
-| SC TIME | ATTACK 1–100 ms | RELEASE 10–1000 ms | RATIO 1:1 to 20:1 |
+| Page | K1 | K2 | K3 | K4 |
+| --- | --- | --- | --- | --- |
+| SIDECHAIN | SOURCE — OFF, S1–S4, D1–D4 | DEPTH 0–100% | THRESH −60 to 0 dB | RELEASE |
+| SC TIME | ATTACK 1–100 ms | RELEASE 10–1000 ms | RATIO 1:1 to 20:1 | DEPTH |
 
 Try DEPTH 90%, THRESH −36 dB, ATTACK 3 ms, RELEASE 160 ms and RATIO 6:1.
 Select the same track as its own source for ordinary compression. Detection follows VOL
@@ -899,7 +913,7 @@ is always these ten channels. A Mac sees one device, Terykons FM-1 with 10 input
 
 ### BT (GLO again)
 
-![GLO's BT page, BT filled in the tabs: BLUETOOTH MIDI ON, WAITING; the NAME a computer or a phone finds the FM-1 by, Terykons and four digits; under it what to do next, and that SAVE keeps it](img/screen-bt.png "The BT page")
+![GLO's BT page, BT filled in the tabs: BLUETOOTH MIDI ON, WAITING; the NAME a computer or a phone finds the FM-1 by, Terykons and four characters; under it what to do next, and that SAVE keeps it](img/screen-bt.png "The BT page")
 
 GLO again opens BT, Bluetooth MIDI (section 10): a computer or a phone plays the FM-1 without a cable, and gets its
 notes and its clock. **K1** to the right turns it on, to the left off. It is off as it comes, and SAVE keeps it for
@@ -909,7 +923,7 @@ the next start, with the settings. Beside ON, the link in a word; under the NAME
 | --- | --- |
 | OFF | The radio is off: nothing is sent, nothing can connect |
 | ON, STARTING | The radio is starting: a moment |
-| ON, WAITING | The FM-1 can be found: pick it among the computer's or the phone's Bluetooth MIDI devices by its NAME, Terykons and four digits (this FM-1's own: Terykons 1899, say) |
+| ON, WAITING | The FM-1 can be found: pick it among the computer's or the phone's Bluetooth MIDI devices by its NAME, Terykons and four characters, 0 to 9 and A to F (this FM-1's own: Terykons 1A9F, say) |
 | ON, CONNECTING | A computer or a phone has linked and is opening MIDI |
 | ON, CONNECTED | MIDI goes both ways, as over USB |
 | ON, FAILED | The radio did not start: K1 left and right, or switch the FM-1 off and on |
@@ -931,7 +945,7 @@ all.
 | K2 | OVER | What the FM-1 reaches the others over: USB CABLE (as it comes), WI-FI (your router's), OWN WI-FI (the FM-1's own network) |
 
 What the knobs were left at is done half a second later. Beside ON, the page says CONNECTING, then ALONE or how many
-others there are (1 PEER, 2 PEERS), and AT THE BAR or PLAYING. Both settings are kept by themselves when the FM-1 is
+others there are (1 PEER, 2 PEERS; it counts up to eight), and AT THE BAR or PLAYING. Both settings are kept by themselves when the FM-1 is
 stopped, or with SAVE.
 
 **With a computer, over the cable (USB CABLE).** Turn K1 to ON: the computer sees a network adapter beside the FM-1's
@@ -946,7 +960,8 @@ the network and type its password there. From then on it joins by itself. It hea
 up to four networks, and a key made from each password, not the password.
 
 **Without a router (OWN WI-FI).** The FM-1 makes a network of its own, FM1- and four characters; its name and password are on
-the page. Join it from the phone or the computer, and switch Link on in the app. This network has no Internet.
+the page. Join it from the phone or the computer, and switch Link on in the app. This network has no Internet, and room for four
+devices.
 
 With LINK on:
 
@@ -982,25 +997,44 @@ settings are read.
 
 ![DEMOS](img/screen-demos.png)
 
-Each demo has its own sounds, tempo, HALL and ECHO. These are the slots on a new FM-1. After an update, GLO → DEMOS → K1 adds missing demos to unused slots and preserves saved patterns.
+Six styles, a demo and a song of each. A demo is a pattern with everything its own: sounds, mixer, HALL and ECHO, MASTER,
+tempo. A song is a whole track of about three to four minutes, six to eight patterns in the SONG page's rows; the demo is its main
+pattern, so a song adds five to seven more. These are the demos' patterns on a new FM-1:
 
-| Pattern | Demo | BPM |
-| --- | --- | --- |
-| 1 | CLUB · Updraft | 120 |
-| 2 | AMBIENT · First Light | 82 |
-| 3 | ELECTRO · Relay | 126 |
-| 4 | HARD TECHNO · Redline | 152 |
-| 5 | ACID TECHNO · Black Gold | 134 |
+| Pattern | Demo |
+| --- | --- |
+| 1 | TECHNO |
+| 2 | AMBIENT |
+| 3 | ELECTRO |
+| 4 | HARD TECHNO |
+| 5 | ACID TECHNO |
+| 6 | DUB TECHNO |
 
-They are ordinary patterns: play them, change them, clear them. GLO again after SCREEN opens DEMOS: each demo with
-its pattern, IN and its number where it is as it came, untouched; INTO and the pattern K1 would put it into
-otherwise. **K1** turned puts the demos missing into the empty patterns, one after another, the sound going on:
-DEMOS LOADING, then DEMOS IN and where each one is. A saved slot is always protected, even with only locks or hidden steps. The FM-1 also skips the queued pattern and the playing pattern if it has unsaved changes. A demo there already, untouched, is not put in twice. No empty
-pattern left: DEMOS NO EMPTY PATTERN. Fewer empty patterns than demos missing: those that fit go in, DEMOS NO ROOM
-FOR ALL, and the page shows NO ROOM by the rest. Playing, with the flash's spare room used up: DEMOS STOP TO LOAD (stopped, room
-is made). Putting them in forgets HOME + SEQ's undo: its memory holds each demo as it is written. A demo's tempo and
-effect are its own (PATTERN, above). Your own patterns play at the song's, which a demo leaves as they were: on a new FM-1
-120 BPM, HALL and ECHO off.
+They are ordinary patterns: play them, change them, clear them. The page shows by each demo where it is: IN and its pattern
+where it is as it came, untouched; OLD IN for one of an earlier Terykons, untouched; INTO and the pattern K1 would put it into;
+NO ROOM when no pattern is empty. A bar at the left marks what K2 has picked: all the demos, or the style whose song it is. The last
+line says what K1 would load, ALL DEMOS or ITS SONG, and how many patterns that puts in or how many more must be empty.
+
+**K2, PICK,** chooses what K1 loads: ALL DEMOS, as the page opens, then TECHNO SONG to DUB TECHNO SONG.
+
+**K1, LOAD,** with the demos picked, puts those missing into the empty patterns, one after another, the sound going on: DEMOS
+LOADING, then DEMOS IN and where each one is. A saved pattern is always protected, even with only locks or hidden steps. The FM-1 also
+skips the queued pattern and the playing pattern if it has unsaved changes. A demo there already, untouched, is not put in
+twice. No empty pattern left: DEMOS NO EMPTY PATTERN. Fewer empty patterns than demos missing: those that fit go in, DEMOS
+NO ROOM FOR ALL. Playing, with the flash's spare room used up: DEMOS STOP TO LOAD (stopped, room is made).
+
+With a song picked, **K1** puts its patterns into empty ones and its rows into the SONG page. SONG LOADING, then SONG IN: SEE
+HOME, SONG: press HOME until SONG, then PLAY. It never writes over a song: with rows there it says SONG NOT EMPTY: CLEAR IT
+(hold OCT- on SONG); with too few empty patterns, SONG NEEDS 3 MORE EMPTY, say, and nothing goes in. HOME + SEQ on the SONG
+page takes the song's rows out again (UNDO SONG), for another one; its patterns stay.
+
+**K3, UPDATE,** replaces a demo of an earlier Terykons by the present one, in the same pattern. Only a demo that is still
+exactly as it came, OLD IN on the page, is replaced; one that you changed, or that the song or the chain plays, is left alone.
+It works with the sequencer stopped (DEMOS STOP TO UPDATE); with nothing to replace it says DEMOS NOTHING TO UPDATE. DUB TECHNO
+has no earlier one: K1 loads it. An update of the firmware does none of this by itself.
+
+Putting demos or a song in forgets HOME + SEQ's undo of the pattern: its memory holds each pattern as it is written. Your own patterns play
+with the song's sounds, effect and tempo, which a demo leaves as they were: on a new FM-1 120 BPM, HALL and ECHO off.
 
 GLO once more opens DEBUG, the two cores' timings (section 11).
 
@@ -1008,7 +1042,7 @@ GLO once more opens DEBUG, the two cores' timings (section 11).
 
 ![MASTER](img/screen-master.png)
 
-The first three pages show the lake. The fourth FX page is **MASTER**. K1 DRIVE takes the stereo mix from soft saturation into heavy distortion above 65. K2 WARMTH softens the highs. K3 MIX blends in the processed sound. Like a track's DRIVE, its curve works at twice the sound's rate, so high notes stay clean. Zero DRIVE or MIX bypasses it. SAVE keeps these controls across patterns. Processing follows HALL and ECHO on the stereo output and USB 1–2. USB 3–10 stay dry. The miner’s expression follows DRIVE.
+The first three pages show the lake. The fourth FX page is **MASTER** (not the MASTER knob on the panel, which is the volume, after everything else). The whole mix goes through MASTER, then GLUE, then EQ, then GAIN, then LIVE's DJ filter. K1 DRIVE takes the stereo mix from soft saturation into heavy distortion above 65. K2 WARMTH softens the highs. K3 MIX blends in the processed sound. K4 GAIN lifts the finished mix by up to 12 dB, clean, into the limiter; at 0 DB it does nothing. Like a track's DRIVE, its curve works at twice the sound's rate, so high notes stay clean. Zero DRIVE or MIX bypasses it. SAVE keeps these controls across patterns. Processing follows HALL and ECHO on the stereo output and USB 1–2. USB 3–10 stay dry. The miner’s expression follows DRIVE.
 
 ### GLUE, EQ (FX)
 
@@ -1027,7 +1061,8 @@ the FM-1 and on USB 1–2; USB 3–10 stay dry. With GLUE at OFF and the bands a
 | K4 | MIX | How much of the held sound you hear. At 50% the hits come through whole over a dense sound |
 
 The gauge shows how many decibels it takes off now, and the coal seam beside it is squeezed as much. Start with 2 to 4
-DB on the loudest hits. The lowest bass counts for less, so a kick does not pull the rest down with it.
+DB on the loudest hits. Inside, turning GLUE up lowers its threshold from about -11 to -26 dB and raises its ratio from 2:1 to
+3:1, with a soft knee of 10 dB. The lowest bass counts for less, so a kick does not pull the rest down with it.
 
 **EQ** has three bands, each from -12 to +12 DB, half a decibel a step. Turning past 0 DB, a band stops there for a moment.
 
@@ -1112,8 +1147,8 @@ they now are; so does choosing another track.
 
 Eight tracks play together. The four synth tracks, S1 to S4, each have their own engine, OSC knobs and voices
 (sections 6 and 8). The four drum tracks, D1 to D4, each play a drum of Plaits' (a kick, a snare or a hi-hat, in two
-models each) with six knobs of their own (section 4), in a voice of their own: they never take the synth tracks'
-four. Every track has its own steps and LENGTH, all at one TEMPO and SWING, through the one effect; each synth track
+models each) with four pages of knobs of their own (section 4), in a voice of their own: they never take the synth tracks'
+four. Every track has its own steps, LENGTH and SWING, all at one TEMPO, through the one effect; each synth track
 has its own envelope and LFO (a drum decays on its own, by its DECAY). SELECT picks the track the page, the keys and
 step mode are for; the keys play along with the sequencer. A track has 64 steps in four pages of 16, as many as its
 LENGTH (1 to 64): tracks of different lengths drift against each other and meet again (a polymeter). A step holds a
@@ -1269,7 +1304,7 @@ but a note in the last half step, which goes to the first).
 - **A step's first note replaces** what the step held; every other step stays as it was. Play over a loop to change
   some notes and keep the rest.
 - **On a drum track** any key records the drum's hit.
-- **MIDI in's notes** (a keyboard over USB or TRS) are recorded the same way, with their own velocity and length.
+- **MIDI in's notes** (a keyboard over USB, TRS or Bluetooth) are recorded the same way, with their own velocity and length.
 - **Hold SEQ while recording to erase:** after 300 ms the selected track's steps are switched off as the sequencer
   passes them (ERASE in the bottom band), for as long as SEQ is held. Letting SEQ go then does not switch step mode.
 - **Undo a take:** HOME held and SEQ brings the pattern back as it was before the take's first note (or lock), or
@@ -1310,8 +1345,9 @@ died away.
 - **What can lock:** OSC's three knobs; a synth track's ENV (ATTACK, DECAY, RELEASE), ENV 2 (SUSTAIN, CURVE, RANGE) and
   MOD's LFO RATE and LFO DEPTH; its FILTER, CUTOFF, RESONANCE and TYPE, and FLT MOD's ENV AMT, KEY TRACK and VEL; a drum
   track's DRUM page (TUNE and its two knobs), SHAPE and CLICK (CLICK, COLOR, BODY, CLEAN); the mixer's VOL and SEND
-  (SEND locked on a step throws it into the effect), PAN (not WIDTH), FILTER and RESONANCE. Elsewhere (LFO DEST, the effect, the
-  arp, GLO, the sound's other pages) the screen says LOCK NOT ON THIS PAGE: those are not locked.
+  (SEND locked on a step throws it into the effect), PAN (not WIDTH), FILTER and RESONANCE. K4 locks wherever it stands for one of
+  these: OUTPUT's K4 is CUTOFF (a drum's CLICK), so it locks there too. Elsewhere (LFO DEST, the effect, the
+  arp, GLO, the sound's other pages and knobs) the screen says LOCK NOT ON THIS PAGE: those are not locked.
 - **The mixer's:** its keys mute and solo in step mode too, so hold the step on another page and press SEL (again
   for PAN, again for FILTER) with it held: its locks show on the selected track's strip and the knobs lock it (LOCK
   PAN L20, LOCK FILTER LP 4.6K). Let go, the strip shows the track's own.
@@ -1340,7 +1376,8 @@ died away.
   got to. SLIDE is the step's own, as a lock is (SLIDE 4, SLIDE OFF).
 - **MICRO** (hold the step first, then hold EDIT and turn K1): the step plays sooner or later than its place, -50 % to
   +50 % of a 16th, whatever the track's SPEED. A few percent late on a snare lays it back, a hat a little early
-  pushes. SWING comes on top. The step's locks move with it. Only the first step after PLAY cannot be early.
+  pushes. SWING comes on top. The step's locks move with it. The first step after PLAY, and of a pattern that comes in after
+  another, cannot be early.
 - **RATCHET** (hold the step first, then hold EDIT and turn K2): the step's notes are played 2, 3, 4, 6 or 8 times,
   evenly over its DURATION. X4 on one step is a roll of 64ths, X3 on a step two long a triplet. The next step that
   plays ends the rest. A track whose arp is on plays its step once: the arp repeats it already.
@@ -1414,7 +1451,7 @@ the TEMPO are the song's, the same whichever pattern plays, unless a pattern has
   the page, on its release.)
 - **HOME + K4** picks the pattern after the one playing (or the one queued), or before it, and shows the sixteen for a
   moment.
-- **A MIDI program change** 0 to 15 (any channel, USB or TRS) picks pattern 1 to 16.
+- **A MIDI program change** 0 to 15 (any channel, over USB, TRS or Bluetooth) picks pattern 1 to 16.
 - **A chain:** HOME held, white keys one after another: those patterns in that order, round, each coming in at the
   end of the one before. Each pattern goes in once: a key pressed again is not added, so a pattern picked twice is
   still just that pattern. Stopped, the chain starts from its first at once; playing, its first is queued. The
@@ -1457,19 +1494,19 @@ what it has of its own (PATTERN) and the compressors come in on its first step.
 
 A pattern you leave is saved by itself, edits and all; while playing it is written into the flash a little at a
 time, without a gap in the sound, and the next one comes in once it is (a moment, at most a pattern later). An
-empty pattern starts with every track 16 steps long. A new FM-1's first five are the demos (section 4, DEMOS).
+empty pattern starts with every track 16 steps long. A new FM-1's first six are the demos (section 4, DEMOS).
 
 ### Timing and MIDI
 
 The sequencer's notes land within half a millisecond (a 24-sample grid), not on the 5.8 ms audio blocks. Over USB
-MIDI it sends each track's notes on its channel (S1 to S4 on 1 to 4, D1 to D4 on 5 to 8, as the keys of the track
-selected) and, while it plays, Start, 24 clocks a quarter note and Stop. A MIDI clock coming in (USB or TRS) leads
+MIDI, and Bluetooth when it is on, it sends each track's notes on its channel (S1 to S4 on 1 to 4, D1 to D4 on 5 to 8, as the keys of the track
+selected) and, while it plays, Start, 24 clocks a quarter note and Stop. A MIDI clock coming in (USB, TRS or Bluetooth) leads
 it: Start, Continue and Stop start and stop it, its tempo shows on HOME (MIDI CLOCK), swing still applies; half a
 second without a clock, the sequencer's own TEMPO takes over again. This is as it comes: GLO's MIDI page sets each
 track's channel (or OFF), and its CLOCK whether the clock goes out and whether one coming in leads (section 4).
 
 From a key, or a MIDI note coming in, to its sound takes about 12 to 17 ms: two blocks, and what is left of the one it
-came in. The notes and the clock the FM-1 sends leave about 12 ms before its own sound of the same step; if another
+came in. The notes and the clock the FM-1 sends leave 6 to 17 ms before its own sound of the same step; if another
 instrument sounds early beside it, delay that one's track in the DAW.
 
 SAVE keeps the pattern playing too, its locks with it (section 9). A pattern saved by 0.17 or earlier loads as
@@ -1488,7 +1525,8 @@ then the eight its firmware 1.2 added. K1 is TIMBRE, K2 MORPH, K3 HARMONICS; the
 **ALGO remembers:** an engine left with its extra controls turned (EDIT's pages after OSC) or a preset on keeps them,
 two engines a track, the latest. ALGO back on it brings them back, and its preset's name (marked * if the sound was
 edited). Engines turned through on the way, left as they came, are not kept, so they push nothing out. An engine not
-kept comes fresh: its extra controls AUTO, the preset CUSTOM. The memory is in RAM: a restart clears it.
+kept comes fresh: its extra controls AUTO, the preset CUSTOM. A drum track keeps SHAPE for each of its six drums. The
+memory is in RAM: a restart clears it.
 
 On a drum track ALGO steps among six drums alone, each with its DRUM and SHAPE knobs (section 4):
 
@@ -1521,12 +1559,14 @@ On a drum track ALGO steps among six drums alone, each with its DRUM and SHAPE k
 | 16 | HI-HAT | High-pass cutoff | Decay | Metal against noise |
 | 17 | VA VCF | Filter cutoff | Waveform and sub level | Resonance and character, smooth to harsh |
 | 18 | PHASE DIST | Amount of distortion | Its asymmetry | Its frequency |
-| 19 | 6-OP FM 1 | Brightness (the modulators' level) | Envelopes and modulation, stretched | One of 32 patches: basses and synths |
-| 20 | 6-OP FM 2 | Brightness | Envelopes and modulation, stretched | One of 32 patches: keys, plucks, percussion |
-| 21 | 6-OP FM 3 | Brightness | Envelopes and modulation, stretched | One of 32 patches: organs, pads, strings, brass |
+| 19 | 6-OP FM 1 | Brightness (the modulators' level) | The envelopes' times: faster to the left, slower to the right | One of 32 patches: basses and synths |
+| 20 | 6-OP FM 2 | Brightness | The envelopes' times | One of 32 patches: keys, plucks, percussion |
+| 21 | 6-OP FM 3 | Brightness | The envelopes' times | One of 32 patches: organs, pads, strings, brass |
 | 22 | TERRAIN | Radius of the path | Offset of the path | One of eight terrains, blended |
 | 23 | STRING MCH | Chorus and filter | Waveform | Chord |
-| 24 | CHIPTUNE | Arpeggio, or the chord's inversion | Pulse width and sync | Chord |
+| 24 | CHIPTUNE | The chord's inversion; with CLOCK ON a note of the arpeggio for each note played, in no tempo | Pulse width and sync | Chord |
+
+The chords of CHORDS, STRING MCH and CHIPTUNE, as K3 goes from 0 to 100: octaves, 5, sus4, m, m7, m9, m11, 69, M9, M7, M.
 
 ### How a note plays each engine
 
@@ -1539,7 +1579,8 @@ Plaits has a trigger input; in Terykons a note is the trigger, in three ways:
   patch's envelopes, which release when the key is let go; SPEECH speaks a word with each note when HARMONICS is among
   the word banks; PARTICLE starts afresh with each note.
 
-The velocity is also Plaits' accent: the engines that strike strike harder and brighter. On a synth track Plaits'
+The velocity is also Plaits' accent: the engines that strike strike harder and brighter. On a drum it acts twice, on the hit
+(ACCENT) and on the level. On a synth track Plaits'
 second output (AUX) is heard only as far as OUTPUT's AUX MIX blends it in (section 4); at 0 it is not used. The
 engines run as on Plaits, 12 samples at a time, at the FM-1's 44.1 kHz.
 
@@ -1556,13 +1597,14 @@ TIMBRE (its exciter thins to a sparse crackle below the default), the 6-OP FM pa
 ![The HALL page while the pattern plays: its tabs HALL, TAPE, ECHO, MASTER, GLUE, EQ; S1 CHORDS over the sky; the terricons and the mine across the pond, mirrored in it; a note's white ring in the middle, the tail's rings around it; AMOUNT 40, TIME 60, TONE 45, DIFFUSE 70, small, in the bottom band; ECHO 1/8. 375 MS, FX ON](img/screen-fx-hall.png "HALL") ![The TAPE page: the rings on every other row (VINTAGE); QUALITY VINTAGE, DIFFUSE 70, MOD 60, HALL 40](img/screen-fx-tape.png "TAPE") ![The ECHO page: the echoes' thicker rings, an eighth dotted apart; AMOUNT 30, TIME 1/8., FEEDBACK 45](img/screen-fx-echo.png "ECHO")
 
 Terykons' effect is an echo in time with the tempo and the reverb of Mutable Instruments Beads, both coloured by Beads'
-media: digital, vintage or tape. The tracks go into it by their SEND (the mixer, section 4), in mono; what each does
-not send goes past it, dry. The echoes go on into the reverb; the reverb plays in stereo. A demo brings an effect of
+media: digital, vintage or tape. The tracks go into it by their SEND (the mixer, section 4), in mono; each track's
+own sound is always heard whole beside it. The echoes go on into the reverb; the echoes are the same on both sides, the
+reverb is in stereo. A demo brings an effect of
 its own (section 4): turned while it plays, the demo keeps it.
 
 FX opens its pages; pressed again, the next: HALL, TAPE, ECHO, MASTER, GLUE, EQ, round (FX held, SELECT jumps among them). From another
 page, FX goes back to the one shown last. The first three pages show the lake, their tabs over it, the selected track over its sky; MASTER, GLUE and EQ are in section 4. Their four
-knobs are small, in the bottom band (as the mixer's; K4 is DIFFUSE on HALL, HALL's AMOUNT on the others); under them are ECHO's time as a note value and in milliseconds at
+knobs are small, in the bottom band (as the mixer's; K4 is DIFFUSE on HALL, HALL's AMOUNT on TAPE and ECHO, GAIN on MASTER, MIX on GLUE, MID FREQ on EQ); under them are ECHO's time as a note value and in milliseconds at
 the tempo, whether the effect is on, and CPU.
 
 **On and off:** each AMOUNT is a send: how much goes into the reverb, or into the echo. With one at 0 nothing goes
@@ -1600,6 +1642,7 @@ darker than the bright water. With nothing going in the water is still, and noth
 | K1 | AMOUNT | How much goes into the reverb (Beads' REVERB curve); the mixer's RETURN is the same knob |
 | K2 | TIME | How long the tail lasts: a small room at 0, a long hall at 100 |
 | K3 | TONE | The tail's colour: dark at 0, bright at 100 |
+| K4 | DIFFUSE | As on TAPE |
 
 ### TAPE
 
@@ -1608,6 +1651,7 @@ darker than the bright water. With nothing going in the water is still, and noth
 | K1 | QUALITY | The echo's and the reverb's medium (below) |
 | K2 | DIFFUSE | How the reflections blur: distinct at 0, a smooth wash at 100 |
 | K3 | MOD | The tail's slow movement: still at 0, Beads' shimmer around 60, a chorus-like drift at 100 |
+| K4 | HALL | HALL's AMOUNT |
 
 | QUALITY | The sound |
 | --- | --- |
@@ -1625,6 +1669,7 @@ QUALITY colours only the effect: the dry sound stays clean. Off DIGITAL the reve
 | K1 | AMOUNT | How much goes into the echo |
 | K2 | TIME | The echo's time as a note value at the tempo: 1/32, 1/16T, 1/16, 1/8T, 1/16., 1/8, 1/4T, 1/8., 1/4, 1/2T, 1/4., 1/2 (T a triplet, . dotted) |
 | K3 | FEEDBACK | How many repeats: one at 0, on and on near 100 (on the tapes a little over: the saturation holds them) |
+| K4 | HALL | HALL's AMOUNT |
 
 The echo follows the tempo (a MIDI clock in too). Its line holds 1.1 s: a time longer than that, at a slow tempo, is
 halved until it fits, still in time. Turning TIME glides to the new time, as a tape does, its pitch bending on the way.
@@ -1650,10 +1695,10 @@ its own besides (VOICES shows DRUM): a new hit strikes it afresh.
 
 - **POLY:** each note takes one of the track's voices: a free one first, then the quietest released envelope weighted by velocity, then the
   oldest held. The same note played again takes its own voice back.
-- **MONO:** one voice, the last note wins; let go of it and the voice goes back to the note still held, without a
-  new attack (legato); let go of the last one and it releases.
+- **MONO:** one voice, the last note wins, each new note with an attack of its own; let go of it and the voice goes back
+  to the note still held, without a new attack; let go of the last one and it releases.
 
-Changing VOICES lets go of every note. All the voices add up through a soft limiter, so a loud chord bends rather
+Changing VOICES lets go of the notes of the tracks whose voices it moves; the others play on. All the voices add up through a soft limiter, so a loud chord bends rather
 than clips.
 
 **VELOCITY** (GLO, K2): ON, the keys play as they land; OFF, every key plays at 100, and sends 100 over MIDI too.
@@ -1693,9 +1738,9 @@ characters) and its kind: SYNTH, BASS, LEAD, PAD, PLUCK, KEYS, DRUM, FX, or USER
   (section 5, Parameter locks).
 
 **The factory banks' character.** The Club, Warm and Industrial sounds of the synth engines bring their own CHARACTER,
-SUB, UNISON and filter model (section 4), each bank its own way: Club clean and tight (a little WARM or TUBE drive on
+SUB, UNISON and filter model (section 4), each bank its own way: Club clean and tight (a little TUBE drive on
 the basses, leads and synths, LADDER on most of them, a little DRIFT on the pads and keys); Warm analogue (TAPE drive on
-the basses, leads and synths, plenty of DRIFT, LADDER almost everywhere); Industrial hard (DIRTY drive and the DIRTY filter, ACID on its VA-VCF's
+the basses, leads and synths, plenty of DRIFT, LADDER on most); Industrial hard (DIRTY drive and the DIRTY filter, ACID on its VA-VCF's
 acid line). Most leads and synths also carry a SUB an octave down, and a UNISON of two (CHORDS of Club and Warm too), heard
 once the track has two VOICES or more. Club's and Warm's pads, keys and plucks have no DRIVE: a
 driven voice takes the FM-1 about 2 % more of its time, a chord as many times that. Each sound is about as loud as
@@ -1824,7 +1869,7 @@ own tempo, MIDI Start, clock (24 a quarter note) and Stop (CLOCK OUT). No MIDI t
 **MIDI clock in** (USB, TRS or Bluetooth, CLOCK IN) leads the sequencer: section 5.
 
 **Bluetooth MIDI:** with GLO's BT page ON (section 4), a computer or a phone connects to the FM-1 by its name,
-Terykons and four digits, and MIDI goes over the air as it does over the cable. Every message out goes to USB and to
+Terykons and four characters, and MIDI goes over the air as it does over the cable. Every message out goes to USB and to
 Bluetooth at once; a message in is taken from either, and from the TRS jack. The page says WAITING until something
 connects, then CONNECTED.
 
@@ -1835,7 +1880,8 @@ connects, then CONNECTED.
 
 One computer or phone at a time. The FM-1 does not pair: there is no code to enter. macOS and iOS connect without
 pairing; a device that insists on pairing first (some Windows and Android ones) does not connect. Over Bluetooth messages arrive in small bursts, some milliseconds apart: fine for playing,
-and for a clock a DAW smooths; the cable is tighter. Bluetooth carries MIDI alone: no sound, and the FM-1 does not
+and for a clock a DAW smooths; the cable is tighter. A clock coming in over Bluetooth is held back, up to 120 ms, so that it
+runs evenly. Bluetooth carries MIDI alone: no sound, and the FM-1 does not
 itself connect to a Bluetooth keyboard or controller. Windows and Android are not tested.
 
 **USB audio:** the FM-1 is also a USB sound card, 16-bit at 44.1 kHz, no driver needed: ten inputs and two outputs
@@ -1845,13 +1891,15 @@ itself connect to a Bluetooth keyboard or controller. Windows and Android are no
   S2 on 4, S3 on 5, S4 on 6, D1 on 7, D2 on 8, D3 on 9, D4 on 10 (a multitrack in a DAW). A track's input is its
   voices after its fader (VOL) and the mixer's FILTER, as it plays in the mix, mono, without the effect (that is on
   1-2 alone) and without its PAN (the mix on 1-2 has it; in the DAW a track is placed again on its own). All ten come
-  at a fixed level whatever MASTER says: 6 dB under what a full MASTER gives the speaker, so a hot drum stays clean.
+  at a fixed level whatever MASTER says: 6 dB under what a full MASTER gives the speaker, so a hot drum stays clean (each
+  input has a soft limiter of its own for what still goes over).
   They run on the computer's clock (below) and leave at about the same time as the FM-1's own output. They carry the
   FM-1 alone: the computer's own playback through the FM-1 and the metronome's click are heard but not sent (a DAW monitoring its
   inputs feeds nothing back).
-- The computer plays its own sound through the FM-1's speaker and headphones, at MASTER.
+- The computer plays its own sound through the FM-1's speaker and headphones, at MASTER. It is added after the FM-1's
+  limiter: with both loud, turn the DAW's output down a little.
 
-**Recording into a DAW.** The FM-1's sound runs on its own clock, about 44,120 Hz by a Mac's (0.045 % fast). Sent as
+**Recording into a DAW.** The FM-1's sound runs on its own clock, 44,117.6 Hz by design (0.04 % fast). Sent as
 it is, it would drift from a DAW that records from the FM-1 and plays through another device, and break the recording
 every few seconds (clicks, gaps). So the FM-1 converts it to the computer's own clock, exactly 44,100 frames a second
 by the cable, and the DAW can play through any device: the Mac's speakers, headphones, or the FM-1 (its output runs on
@@ -1889,8 +1937,8 @@ cable's or a Wi-Fi. Terykons has no Bluetooth audio, and no sound over Wi-Fi.
 CPU (bottom right) is the smoothed share of each audio block's time used by rendering. Terykons uses both of the
 FM-1's cores. With the effect off, the sounding Plaits voices are split between them. With the effect on, it runs on
 the second core, a 24-sample chunk behind the voices, while the first renders them; the voices go to whichever core
-has room. The second core adds nothing to the latency, and the sound is the same on one core or two. GLO eight times opens DEBUG
-(after GLO, MIDI, USB, BT, LINK, SCREEN and DEMOS), where K1 selects one/two-core processing and K2 resets peaks and counters. These two
+has room. The second core adds nothing to the latency, and the sound is the same on one core or two. GLO, then K4 to the right
+as far as it goes, opens DEBUG (the last, after GLO, MIDI, USB, BT, LINK, SCREEN and DEMOS), where K1 selects one/two-core processing and K2 resets peaks and counters. These two
 choices are temporary.
 
 On DEBUG, FPS counts screen updates in the last second, including partial redraws. KNOB and MAX MS show the
@@ -1940,8 +1988,7 @@ PARTICLE thin); a drum or a 6-OP FM patch may simply have decayed.
 **A crackle:** see section 11.
 
 **SAVE keeps nothing, or the colours are pale and there is no red:** a newer FM-1 on a Terykons before 0.44.1
-(section 1). Install the latest; if Terykons can't start the update, hold REC while switching on (the chip's update
-mode) and install from the browser.
+(section 1). Install the latest; if Terykons can't start the update, see The installer can't reach it at all, below.
 
 **The sound goes on after the keys are let go:** the effect: a long HALL TIME, or ECHO's FEEDBACK high. Both
 AMOUNTs at 0 stop anything new going in; what is in rings out.
@@ -1949,7 +1996,11 @@ AMOUNTs at 0 stop anything new going in; what is in rings out.
 **The effect does nothing:** both AMOUNTs at 0, or the track's SEND at 0 (the mixer, section 4).
 
 **The installer doesn't find the FM-1:** a data cable, other MIDI apps and browser tabs closed, Chrome or Edge.
-Started but out of reach over USB: hold REC while switching on (update mode), then install.
+
+**The installer can't reach it at all,** though the cable and the browser are right: hold REC while switching on. The
+screen says UPDATE MODE: this is the chip's own, and the browser's installer, which speaks MIDI, doesn't see it. A script
+for a Mac or Linux, fm1_rescue, writes M-VAVE's own firmware back through it (the installer's page has the link:
+recovering an FM-1 that won't start). Then install Terykons from the browser as usual.
 
 **The keys play no notes:** step mode is on (SEQ lit, or blinking on another page): HOME, or SEQ until it goes out.
 
@@ -1970,7 +2021,7 @@ leads it (MIDI CLOCK on HOME): start it from there.
 name it first saw. Unplug the FM-1; in Audio MIDI Setup (Window, Show MIDI Studio) select the grey device of that name
 and delete it; plug the FM-1 in again: Terykons FM-1.
 
-**Bluetooth: the FM-1 is not in the list:** GLO's BT page must say ON, WAITING (K1 to the right). Look among
+**Bluetooth: the FM-1 is not in the list:** GLO's BT page must say ON, WAITING (K1 to the right). Look for Terykons and four characters among
 Bluetooth MIDI devices (a Mac's Audio MIDI Setup, a MIDI app's own list on a phone), not among the system's ordinary
 Bluetooth devices. CONNECTED already: something else has it, and it takes one at a time. FAILED: K1 left and right,
 or switch the FM-1 off and on.

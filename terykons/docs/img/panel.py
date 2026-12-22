@@ -21,20 +21,20 @@ FOOT = 96                                # the band under the panel: what the ke
 WORDS = {
     "en": {
         "MASTER": "VOLUME", "SELECT": "TRACK", "PRESETS": "SOUNDS", "ALGORITHM": "ENGINE",
-        "KNOBS": "THE PAGE'S THREE KNOBS", "KNOB4": "PATTERN",
+        "KNOBS": "THE PAGE'S FOUR KNOBS · HOME + K4: PATTERN",
         "FX": "EFFECT", "SEL": "MIXER", "ENV": "ENVELOPE", "LFO": "MODULATION", "EDIT": "SOUND", "GLO": "SETTINGS",
-        "HOME": "TEMPO", "SAVE": "PRESETS", "ARP": "ARPEGGIO", "SEQ": "STEPS", "PLAY": "START/STOP", "REC": "RECORD",
+        "HOME": "MAIN", "SAVE": "PRESETS", "ARP": "ARPEGGIO", "SEQ": "STEPS", "PLAY": "START/STOP", "REC": "RECORD",
         "OCT": "OCTAVE · STEP PAGES",
-        "foot1": "WHITE KEYS: NOTES · IN STEP MODE (SEQ) THE 16 STEPS: TAP ON / OFF, HOLD + KNOB: A LOCK",
+        "foot1": "WHITE KEYS: NOTES · IN STEP MODE (SEQ) THE 16 STEPS: TAP ON / OFF, HOLD + KNOB: ITS OWN VALUE",
         "foot2": "BLACK KEYS 1–8 IN STEP MODE: THE TRACKS S1–S4, D1–D4 · HOLD HOME, SEQ, EDIT OR SAVE: ITS KEYS SHOWN",
     },
     "uk": {
         "MASTER": "ГУЧНІСТЬ", "SELECT": "ДОРІЖКА", "PRESETS": "ЗВУКИ", "ALGORITHM": "РУШІЙ",
-        "KNOBS": "ТРИ РУЧКИ СТОРІНКИ", "KNOB4": "ПАТЕРН",
+        "KNOBS": "ЧОТИРИ РУЧКИ СТОРІНКИ · HOME + K4: ПАТЕРН",
         "FX": "ЕФЕКТ", "SEL": "МІКШЕР", "ENV": "ОБВІДНА", "LFO": "МОДУЛЯЦІЯ", "EDIT": "ЗВУК", "GLO": "НАЛАШТУВ.",
-        "HOME": "ТЕМП", "SAVE": "ПРЕСЕТИ", "ARP": "АРПЕДЖІО", "SEQ": "КРОКИ", "PLAY": "СТАРТ/СТОП", "REC": "ЗАПИС",
+        "HOME": "ГОЛОВНА", "SAVE": "ПРЕСЕТИ", "ARP": "АРПЕДЖІО", "SEQ": "КРОКИ", "PLAY": "СТАРТ/СТОП", "REC": "ЗАПИС",
         "OCT": "ОКТАВА · СТОРІНКИ КРОКІВ",
-        "foot1": "БІЛІ КЛАВІШІ: НОТИ · У ПОКРОКОВОМУ РЕЖИМІ (SEQ) 16 КРОКІВ: НАТИСК — УВІМК./ВИМК., ЗАТИСНУТИЙ + РУЧКА — ЛОК",
+        "foot1": "БІЛІ КЛАВІШІ: НОТИ · У ПОКРОКОВОМУ РЕЖИМІ (SEQ) 16 КРОКІВ: НАТИСНИ — Є ЧИ НЕМА, ТРИМАЙ + РУЧКА — СВОЄ ЗНАЧЕННЯ",
         "foot2": "ЧОРНІ 1–8 У ПОКРОКОВОМУ РЕЖИМІ: ДОРІЖКИ S1–S4, D1–D4 · ЗАТИСНИ HOME, SEQ, EDIT ЧИ SAVE: ЇХНІ КЛАВІШІ НА ЕКРАНІ",
     },
 }
@@ -90,7 +90,7 @@ def draw(lang):
     knob(215, 205, 24, "ALGORITHM", "ALGO")
     for i in range(4):
         knob(610 + i * 104, 100, 22, f"KNOB{i + 1}", f"K{i + 1}")
-    text(714, 139, w["KNOBS"], role_f, AMBER)
+    text(766, 139, w["KNOBS"], role_f, AMBER)
 
     rr(58, 258, 210, 58, 14, TRAY)
     for x, lab in ((72, "OCT-"), (170, "OCT+")):

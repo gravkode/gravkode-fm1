@@ -27,7 +27,7 @@ The song below fits in five patterns; its intro and outro are made with mutes. W
 ## Sounds, tempo, mix {#arranging-sounds}
 
 ::: steps Laying the ground
-1. [[HOME]] + white key 6. Patterns 6–10 should be empty, and so should the song.
+1. [[HOME]] + white key 7. Patterns 7–11 should be empty, and so should the song.
 2. [[K1]]: `TEMPO` 124. [[SEQ]] + [[K2]]: `SWING ALL 56%`.
 3. [[S1]]: [[ALGORITHM]] right to `NOISE`, then [[PRESET]] to `SNIZHNE`. This is noise for splashes and the riser.
 4. [[S2]] `C MAIORSK`, [[S3]] `C LUHANSKE`, [[S4]] `C TORSKE`.
@@ -49,7 +49,7 @@ The mixer is best set now, while things are simple. Kick and bass dry, chords an
 - [[FX]]: `HALL` `AMOUNT` 30, `ECHO` `AMOUNT` 40.
 - `MASTER` `DRIVE` 35, `GLUE` 50. On `EQ`: `LOW` +3, `MID` +5, `HIGH` +6 dB.
 
-## The groove: pattern 6 {#arranging-groove}
+## The groove: pattern 7 {#arranging-groove}
 
 A groove has to stand up without a tune. If it is dull now, a tune will only hide that.
 
@@ -87,11 +87,11 @@ S3 . . E3 - . . . . . E3 - . . . . .
 
 The preset stands on a minor ninth, `CHORD` 50. The F needs a major one: on page three hold steps 3 and 10 and turn [[K3]] on `OSC` to 76. On page four the same to 40, a minor seventh. That makes A minor, A minor, F major, E minor. [[SAVE]].
 
-## The theme: pattern 7 {#arranging-theme}
+## The theme: pattern 8 {#arranging-theme}
 
 ![A four-bar tune, its first page](screen:arr-hook)
 
-Copy pattern 6 into 7. The tune lives on [[S4]], octave 0, `LENGTH` 64. It has few notes, and each phrase ends in a rest where the echo gets to speak.
+Copy pattern 7 into 8. The tune lives on [[S4]], octave 0, `LENGTH` 64. It has few notes, and each phrase ends in a rest where the echo gets to speak.
 
 ```grid
 S4 . . E4 . . G4 . . A4 - . . G4 . . .
@@ -104,14 +104,14 @@ The first two bars ask, the other two answer: the same beginning, a higher end. 
 
 Add a splash: [[S1]], play `C4`, step 1, condition `1ST`. It sounds only when the pattern comes in. [[SAVE]].
 
-## The breakdown: pattern 8 {#arranging-breakdown}
+## The breakdown: pattern 9 {#arranging-breakdown}
 
 A breakdown takes away what the feet stood on. The kick first, then the low end of the bass. Leave one thing they know, here the tune and the hat, or the thread will snap.
 
 ![This pattern's sound, mixer and effect are its own](screen:arr-own)
 
 ::: steps The same thing in fog
-1. Copy pattern 7 into 8. [[SEQ+REC]] on [[D1]], [[D2]], [[D4]], [[S1]], [[S2]] and [[S3]].
+1. Copy pattern 8 into 9. [[SEQ+REC]] on [[D1]], [[D2]], [[D4]], [[S1]], [[S2]] and [[S3]].
 2. The `PATTERN` page: `SOUND`, `MIXER` and `EFFECT` to `OWN`. From here on nothing touches the groove.
 3. Mixer: [[S2]] `VOL` 65, [[S3]] `VOL` 80.
 4. [[S3]]: [[PRESET]] left to `OLEKSANDRIVKA`. The same engine, but the chord swells in. On `OSC` turn `CHORD` to 50.
@@ -132,13 +132,13 @@ S2 E2 - - - - - - - - - - - - - - -
 
 By measurement this breakdown is 3 dB quieter than the drop and has about 10 dB less low end. The force of the return lies in that difference.
 
-## The build-up: pattern 9 {#arranging-buildup}
+## The build-up: pattern 10 {#arranging-buildup}
 
 A build-up makes a promise. It works when one thing gets faster, another gets brighter, and at the very end everything stops for a moment.
 
 ![Quarters, eighths, sixteenths, a roll, silence](screen:arr-roll)
 
-Copy pattern 8 into 9. Give the kick ([[D1]], `LENGTH` 64) quarters for the first three bars. Give the snare, `LENGTH` 64 too, a roll that thickens:
+Copy pattern 9 into 10. Give the kick ([[D1]], `LENGTH` 64) quarters for the first three bars. Give the snare, `LENGTH` 64 too, a roll that thickens:
 
 | Page | Steps on [[D2]] | `VELOCITY` |
 | --- | --- | --- |
@@ -157,17 +157,17 @@ Now the noise. [[S1]], `LENGTH` 64, `C4` on step 1, `DURATION` 60. On `FILTER` h
 
 The last beat stays nearly empty: no kick, no roll, no noise. One beat of silence before the blow weighs more than any effect.
 
-## The drop and a variation: patterns 7 and 10 {#arranging-drop}
+## The drop and a variation: patterns 8 and 11 {#arranging-drop}
 
-The drop adds nothing here: it is pattern 7. Kick and bass are back, the reverb is small again, the chords are short, and the `1ST` splash marks the moment. After the breakdown the same groove sounds twice its size.
+The drop adds nothing here: it is pattern 8. Kick and bass are back, the reverb is small again, the chords are short, and the `1ST` splash marks the moment. After the breakdown the same groove sounds twice its size.
 
 ![RANDOM shuffles the tune](screen:arr-rnd)
 
-Go round and round without a change and it will sag within sixteen bars. Make a variation for the second half: copy 7 into 10, open `RANDOM` on [[S4]], `NOTES` 40 %, `VELOCITY` 30 %. If you do not like the first throw, turn [[K4]]. The notes are the same, the order is new. On [[D4]] step 15 gets `RATCHET` `X2`. [[SAVE]].
+Go round and round without a change and it will sag within sixteen bars. Make a variation for the second half: copy 8 into 11, open `RANDOM` on [[S4]], `NOTES` 40 %, `VELOCITY` 30 %. If you do not like the first throw, turn [[K4]]. The notes are the same, the order is new. On [[D4]] step 15 gets `RATCHET` `X2`. [[SAVE]].
 
 ## Intro and outro with mutes {#arranging-intro}
 
-An intro adds one thing at a time, an outro takes one away. Both are made of pattern 6.
+An intro adds one thing at a time, an outro takes one away. Both are made of pattern 7.
 
 - **The first eight bars:** kick and closed hat. No tune, no promises, the DJ is matching tempos.
 - **The second eight:** chords and open hat. The harmony is here already, with nothing under it.
@@ -176,22 +176,22 @@ An intro adds one thing at a time, an outro takes one away. Both are made of pat
 
 ## Putting the song together {#arranging-rows}
 
-[[HOME]] to the `SONG` page. Press white keys 6, 6, 6, 7, 8, 9, 7, 10, 6, 6. The rows are there. Now walk through them with [[SELECT]]: [[K2]] sets repeats, black keys mute.
+[[HOME]] to the `SONG` page. Press white keys 7, 7, 7, 8, 9, 10, 8, 11, 7, 7. The rows are there. Now walk through them with [[SELECT]]: [[K2]] sets repeats, black keys mute.
 
 ![The first seven rows of ten](screen:arr-rows2)
 
 | Row | Pattern | `REPEAT` | Silent | Part | Starts at |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 6 | `X2` | [[S2]] [[S3]] [[D2]] [[D4]] | intro | 0:00 |
-| 2 | 6 | `X2` | [[S2]] [[D2]] | intro | 0:15 |
-| 3 | 6 | `X2` | | groove | 0:31 |
-| 4 | 7 | `X4` | | theme | 0:46 |
-| 5 | 8 | `X3` | | breakdown | 1:17 |
-| 6 | 9 | `X1` | | build-up | 1:41 |
-| 7 | 7 | `X4` | | drop | 1:48 |
-| 8 | 10 | `X3` | | variation | 2:19 |
-| 9 | 6 | `X1` | | groove | 2:43 |
-| 10 | 6 | `X2` | [[S2]] [[S3]] | outro | 2:50 |
+| 1 | 7 | `X2` | [[S2]] [[S3]] [[D2]] [[D4]] | intro | 0:00 |
+| 2 | 7 | `X2` | [[S2]] [[D2]] | intro | 0:15 |
+| 3 | 7 | `X2` | | groove | 0:31 |
+| 4 | 8 | `X4` | | theme | 0:46 |
+| 5 | 9 | `X3` | | breakdown | 1:17 |
+| 6 | 10 | `X1` | | build-up | 1:41 |
+| 7 | 8 | `X4` | | drop | 1:48 |
+| 8 | 11 | `X3` | | variation | 2:19 |
+| 9 | 7 | `X1` | | groove | 2:43 |
+| 10 | 7 | `X2` | [[S2]] [[S3]] | outro | 2:50 |
 
 [[K3]] right: `AT END STOP`. Cursor to the first row, [[SAVE]], [[PLAY]]. 96 bars, 3 minutes 6 seconds.
 

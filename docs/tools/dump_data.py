@@ -732,8 +732,8 @@ def params(rec):
         {"how": "SEQ held + K2", "does": "SWING ALL: every track's swing", "source": at(APP + "steps.c", r'"SWING ALL"')},
         {"how": "SEQ held + K3", "does": "the track doubled (its steps copied) or halved, 1..64", "source": at(APP + "steps.c", r"^static \w+ seq_turn")},
         {"how": "EDIT held + K4, a 6-OP FM engine", "does": "right DEEP (18 pages), left QUICK (9)", "source": at(APP + "knobs.c", r"ui\.fm_deep\[track_sel\] = ")},
-        {"how": "DEMOS, K1 LOAD", "does": "the demos into the empty patterns", "source": at(v, r"\[PAGE_DEMOS\] = ")},
-        {"how": "DEMOS, K2 SONG", "does": "the factory song", "source": at(v, r"\[PAGE_DEMOS\] = ")},
+        {"how": "DEMOS, K1 LOAD", "does": "what PICK chose, the demos or a style's song, into the empty patterns", "source": at(v, r"\[PAGE_DEMOS\] = ")},
+        {"how": "DEMOS, K2 PICK", "does": "what LOAD loads: all the demos, or one style's song", "source": at(v, r"\[PAGE_DEMOS\] = ")},
         {"how": "DEMOS, K3 UPDATE", "does": "the new demos over the old, untouched ones", "source": at(v, r"\[PAGE_DEMOS\] = ")},
         {"how": "DEBUG, K2", "does": "the page's counts reset", "source": at(APP + "buttons.c", r'app_say\("DEBUG", "RESET"\)')},
     ]

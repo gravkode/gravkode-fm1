@@ -8,11 +8,11 @@ Set [[MASTER]] about half way. Headphones are better: the small speaker hardly c
 
 ![A new FM-1: the mine at night and pattern 1](screen:home-night)
 
-Switch the FM-1 on. After the splash comes HOME: the mine and the terricons, each of them a track. On a new FM-1 patterns 1 to 5 hold five demos.
+Switch the FM-1 on. After the splash comes HOME: the mine and the terricons, each of them a track. On a new FM-1 patterns 1 to 6 hold the demos.
 
 1. Press [[PLAY]]. Pattern 1 plays.
 2. Hold [[HOME]] and press the second white key. The screen says `NEXT PATTERN 2`: the new pattern comes in when the present one has finished.
-3. Listen to all five like this. While something plays, turn [[SELECT]] and watch which hill belongs to which sound.
+3. Listen to them all like this. While something plays, turn [[SELECT]] and watch which hill belongs to which sound.
 4. Press [[PLAY]] again to stop.
 
 ::: note No demos?
@@ -21,7 +21,7 @@ That happens if an earlier version was on this FM-1 before. Press [[GLO]] until 
 
 ## Find a sound {#first-sound}
 
-You need an empty pattern now. Hold [[HOME]] and press the sixth white key: `PATTERN 6`.
+You need an empty pattern now. Hold [[HOME]] and press the seventh white key: `PATTERN 7`.
 
 ![The list of sounds opens as soon as you turn PRESET](screen:first-preset)
 
@@ -136,8 +136,8 @@ Press [[HOME]], stop with [[PLAY]] and press [[SAVE]]. The screen says `SAVED`. 
 
 ## Where next {#first-next}
 
-- Pattern 7 and another beat. Hold [[HOME]] and press white 6 and 7: they will play in turn.
-- Hear a whole track. On the `DEMOS` page [[K2]] picks one of the five songs and [[K1]] loads it: into empty patterns and onto the `SONG` page. Press [[HOME]] until `SONG`, then [[PLAY]].
+- Pattern 8 and another beat. Hold [[HOME]] and press white 7 and 8: they will play in turn.
+- Hear a whole track. On the `DEMOS` page [[K2]] picks a song and [[K1]] loads it: into empty patterns and onto the `SONG` page. Press [[HOME]] until `SONG`, then [[PLAY]].
 - While playing, press [[REC]] and play the keys: the notes find their steps by themselves.
 - Open [Buttons and knobs](#controls) when you want to understand how the pages are laid out.
 - Open [How things are kept](#data) before you make a second track.

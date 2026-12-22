@@ -24,8 +24,8 @@ The FM-1 stands in the middle: patterns, scenes, groups and the filter under you
 
 All the transitions below were played on the [club recipe](#recipe-club) in pattern 8, with its copy as a break in pattern 7, two [scenes](#scenes) and four [groups](#mute-groups). The tempo is 124, a bar is 1.9 s. Loudness here is a bar's average level at USB 1–2. The mix alone: −16.3. Press a little before the beat, on the last sixteenth.
 
-::: example A first set in a minute: any of the five demos
-1. [[HOME]] + white 1, [[HOME]] + [[SEL]], [[EDIT]] + white 9 (10–13 for the other demos). White 5, [[PLAY]]: drums alone.
+::: example A first set in a minute: any of the demos
+1. [[HOME]] + white 1, [[HOME]] + [[SEL]], [[EDIT]] + white 9 (10–14 for the other demos). White 5, [[PLAY]]: drums alone.
 2. After 4 bars white 6: the bass comes in. After 4 more white 8: everything.
 3. White 1. Over 4 bars [[K1]] to 100: scene B.
 4. White 7, and [[K3]] slowly to 60: a break that melts into the hall.

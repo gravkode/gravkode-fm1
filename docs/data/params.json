@@ -115,12 +115,12 @@
   },
   {
    "how": "DEMOS, K1 LOAD",
-   "does": "the demos into the empty patterns",
+   "does": "what PICK chose, the demos or a style's song, into the empty patterns",
    "source": "terykons/app/voices.c:168"
   },
   {
-   "how": "DEMOS, K2 SONG",
-   "does": "the factory song",
+   "how": "DEMOS, K2 PICK",
+   "does": "what LOAD loads: all the demos, or one style's song",
    "source": "terykons/app/voices.c:168"
   },
   {
@@ -3477,7 +3477,7 @@
    "midi_cc": null,
    "live_target": null,
    "belongs_to": "live",
-   "source": "terykons/app/live_controls.c:154"
+   "source": "terykons/app/live_controls.c:158"
   },
   {
    "id": "live-filter",
@@ -3502,7 +3502,7 @@
    "midi_cc": null,
    "live_target": null,
    "belongs_to": "live",
-   "source": "terykons/app/live_controls.c:154"
+   "source": "terykons/app/live_controls.c:158"
   },
   {
    "id": "live-space",
@@ -3527,7 +3527,7 @@
    "midi_cc": null,
    "live_target": null,
    "belongs_to": "live",
-   "source": "terykons/app/live_controls.c:154"
+   "source": "terykons/app/live_controls.c:158"
   },
   {
    "id": "live-heat",
@@ -3552,7 +3552,7 @@
    "midi_cc": null,
    "live_target": null,
    "belongs_to": "live",
-   "source": "terykons/app/live_controls.c:154"
+   "source": "terykons/app/live_controls.c:158"
   },
   {
    "id": "map-macro",
@@ -3572,7 +3572,7 @@
    "midi_cc": null,
    "live_target": null,
    "belongs_to": "cursor",
-   "source": "terykons/app/live_controls.c:154"
+   "source": "terykons/app/live_controls.c:158"
   },
   {
    "id": "map-slot",
@@ -3592,7 +3592,7 @@
    "midi_cc": null,
    "live_target": null,
    "belongs_to": "cursor",
-   "source": "terykons/app/live_controls.c:154"
+   "source": "terykons/app/live_controls.c:158"
   },
   {
    "id": "map-target",
@@ -3617,7 +3617,7 @@
    "midi_cc": null,
    "live_target": null,
    "belongs_to": "live_map",
-   "source": "terykons/app/live_controls.c:154"
+   "source": "terykons/app/live_controls.c:158"
   },
   {
    "id": "map-depth",
@@ -3642,7 +3642,7 @@
    "midi_cc": null,
    "live_target": null,
    "belongs_to": "live_map",
-   "source": "terykons/app/live_controls.c:154"
+   "source": "terykons/app/live_controls.c:158"
   },
   {
    "id": "step-note",

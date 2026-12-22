@@ -162,7 +162,7 @@ Terykons 1.7. Руководство, звуки и эмулятор: **gravkode
 | `HALL` | `AMOUNT` | `TIME` | `TONE` | `DIFFUSE` |
 | `TAPE` | `QUALITY` | `DIFFUSE` | `MOD` | `HALL` |
 | `ECHO` | `AMOUNT` | `TIME` | `FEEDBACK` | `HALL` |
-| `MASTER` | `DRIVE` | `WARMTH` | `MIX` | `HALL` |
+| `MASTER` | `DRIVE` | `WARMTH` | `MIX` | `GAIN` |
 | `GLUE` | `GLUE` | `ATTACK` | `RELEASE` | `MIX` |
 | `EQ` | `LOW` | `MID` | `HIGH` | `MID FREQ` |
 | [[ENV]] | | | | |
@@ -182,7 +182,7 @@ Terykons 1.7. Руководство, звуки и эмулятор: **gravkode
 | `GLO` | `VOICES` | `VELOCITY` | `METRONOME` |  |
 | `MIDI` | `CHANNEL` | `IN` | `CLOCK` |  |
 | `SCREEN` | `THEME` | `SKY` | `SHOW` |  |
-| `DEMOS` | `LOAD` | `SONG` | `UPDATE` |  |
+| `DEMOS` | `LOAD` | `PICK` | `UPDATE` |  |
 :::
 :::
 ::: row
@@ -198,6 +198,8 @@ Terykons 1.7. Руководство, звуки и эмулятор: **gravkode
 | белая 4 | `MAP`: что двигает ручка |
 | [[EDIT]] + 5–8 | записать группу мьютов |
 | белая 5–8 | включить группу |
+| [[EDIT]] + 9–14 | готовый набор для демо 1–6 |
+| [[EDIT]] + 16 | вернуть то, что было |
 | [[HOME+SEL]] | выйти; всё звучит дальше |
 :::
 ::: c-song Песня: `SONG`
@@ -214,7 +216,7 @@ Terykons 1.7. Руководство, звуки и эмулятор: **gravkode
 | [[PLAY]] | играть от курсора |
 | [[REC]] [[PLAY]] | записать песню руками |
 
-Готовая музыка на `DEMOS`: [[K1]] демо в пустые паттерны, [[K2]] целая песня, [[K3]] новые демо вместо старых, которых никто не менял.
+Готовая музыка на `DEMOS`: [[K2]] выбирает все демо или одну песню, [[K1]] кладёт в пустые паттерны, [[K3]] ставит новые демо вместо старых, которые никто не менял.
 :::
 ::: c-midi MIDI и USB
 | | |
