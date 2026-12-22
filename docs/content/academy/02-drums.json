@@ -1,10 +1,142 @@
-{"n":2,"level":1,"minutes":12,"hard":1,"bpm":132,"key":null,"from":1,
-"steps":[
-{"id":"flat","do":["SEQ = STEP ON","B7","W1 W5 W9 W13","shot","PLAY = PLAY"]},
-{"id":"accents","do":["[W2 W6 W10 W14] K2 -60 = VELOCITY 40","[W1 W5 W9 W13] K2 -30 = VELOCITY 70","shot"]},
-{"id":"ghosts","do":["B6","W8 W10","[W8 W10] K2 -65 = VELOCITY 35","shot"]},
-{"id":"second","do":["B5","[SEQ] K3 +1 = DOUBLE 32","OCT+","W15","[W15] K2 -20","shot","OCT-"]},
-{"id":"save","do":["PLAY = STOP","SAVE = SAVED"]}
-],
-"takes":{"flat":{"after":"flat","bars":2},"result":{"after":"save","bars":4}},
-"text":{}}
+{
+ "n": 2,
+ "level": 1,
+ "minutes": 12,
+ "hard": 1,
+ "bpm": 132,
+ "key": null,
+ "from": 1,
+ "steps": [
+  {"id": "flat", "do": ["SEQ = STEP ON", "B7 = D3 RING HAT", "W1 W5 W9 W13 = STEP 13 C4", "PLAY = PLAY"]},
+  {"id": "accents", "do": ["[W2] K2 -60 = VELOCITY 40", "[W6] K2 -60 = VELOCITY 40", "[W10] K2 -60 = VELOCITY 40", "[W14] K2 -60 = VELOCITY 40", "shot"]},
+  {"id": "ghosts", "do": ["B6 = D2 SNARE", "W8 W10 = STEP 10 G3", "[W8] K2 -65 = VELOCITY 35", "[W10] K2 -65 = VELOCITY 35", "shot"]},
+  {
+   "id": "second",
+   "do": ["B5 = D1 SYN KICK", "[SEQ] K3 +1 = DOUBLE 32", "OCT+ = PAGE 2", "W15 = STEP 31 C2", "[W15] K2 -20 = VELOCITY 80", "shot", "OCT- = PAGE 1"]
+  },
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {"flat": {"after": "flat", "bars": 2}, "result": {"after": "save", "bars": 4}},
+ "compare": [["flat", "result"]],
+ "tries": [
+  {"after": "accents", "do": ["[SEQ] K2 +5 = SWING ALL 55%"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Основи програмування ударних",
+   "short": "Акценти, тихі удари й другий такт з несподіванкою: як біт з машини стає грувом.",
+   "goal": "Оживити біт силою удару, тихими нотами малого й бочкою, що раз на два такти збивається.",
+   "lead": "Біт з першого уроку рівний, наче його вибив автомат: кожен удар однаковий. Барабанщик так не грає. Він б'є то сильніше, то слабше, і саме з цієї різниці виходить грув. Ноти додаси дві-три, решту зробить сила удару.",
+   "result": "Хети дихають, малий бурмоче між своїми ударами, а наприкінці другого такту бочка підбиває початок наступного кола. Нот майже стільки ж, а слухати можна довше.",
+   "steps": {
+    "flat": {
+     "h": "Рівна доріжка хетів",
+     "t": "Додай закритий хет на долі. Тепер він грає скрізь, крім кроків відкритого, і всі удари однакової сили. Послухай хвилину: вухо втомлюється, бо чіплятися нема за що."
+    },
+    "accents": {
+     "h": "Сила удару",
+     "t": "Затисни крок і крути [[K2]]: це `VELOCITY`, сила удару. Чотири кроки одразу після бочок стають тихими, 40. Після них кожен наступний хет чути як крок угору, і біт починає хитатися."
+    },
+    "ghosts": {
+     "h": "Тихі удари малого",
+     "t": "Два удари на кроках 8 і 10 із силою 35. Окремо їх майже не помічаєш, але прибери, і біт порожніє. Барабанщики звуть їх примарними."
+    },
+    "second": {
+     "h": "Другий такт інший",
+     "t": "`DOUBLE` робить із шістнадцяти кроків тридцять два: другий такт копіює перший. На другій сторінці додай бочку на передостанній крок, трохи тихішу. Вона штовхне коло на початок."
+    },
+    "save": {"h": "Збережи", "t": "Зупини, збережи. Далі буде бас."}
+   },
+   "mistakes": ["Крутиш [[K2]], а міняється не те: крок треба тримати, доки крутиш.", "Примарний удар чути нарівні зі звичайним. Опусти його до 25–35, йому місце під бітом.", "Після `DOUBLE` клавіші показують другий такт. [[OCT-]] повертає на перший."],
+   "more": ["Перенеси примарні удари з 8 і 10 на 4 і 15 і порівняй, куди тепер тягне біт.", "Затисни [[SEQ]] і поверни [[K2]]: свінг 54–56 зрушить парні кроки, і техно запахне хаусом.", "Прибери відкритий хет з кроку 15. Тиша перед першою долею теж акцент."],
+   "takes": {"flat": "Усі удари однакові", "result": "З акцентами й другим тактом"}
+  },
+  "en": {
+   "title": "Drum programming basics",
+   "short": "Accents, quiet hits and a second bar with a surprise: how a machine's beat becomes a groove.",
+   "goal": "Bring the beat to life with velocity, ghost notes on the snare and a kick that stumbles once in two bars.",
+   "lead": "The beat from lesson one is as even as a stamping press: every hit is the same. A drummer doesn't play like that. Some hits are harder, some softer, and the groove comes out of that difference. You will add two or three notes; velocity does the rest.",
+   "result": "The hats breathe, the snare mutters between its hits, and at the end of the second bar the kick knocks the loop back to its start. Hardly more notes than before, and you can listen to it far longer.",
+   "steps": {
+    "flat": {
+     "h": "Hats in a straight line",
+     "t": "Add the closed hat on the beats. Now it plays everywhere but on the open one's steps, every hit equally hard. Listen for a minute: the ear gets tired, there is nothing to hold on to."
+    },
+    "accents": {
+     "h": "How hard a hit is",
+     "t": "Hold a step and turn [[K2]]: that is `VELOCITY`, how hard the hit is. The four steps right after the kicks go quiet, 40. After them every next hat sounds like a step up, and the beat starts to rock."
+    },
+    "ghosts": {
+     "h": "Quiet snares",
+     "t": "Two hits on steps 8 and 10 at 35. You hardly notice them by themselves, but take them away and the beat goes hollow. Drummers call them ghost notes."
+    },
+    "second": {
+     "h": "A second bar of its own",
+     "t": "`DOUBLE` turns sixteen steps into thirty-two, the second bar a copy of the first. On page two, add a kick on the last step but one, a little softer. It kicks the loop back to the top."
+    },
+    "save": {"h": "Save it", "t": "Stop, save. The bass comes next."}
+   },
+   "mistakes": ["You turn [[K2]] and something else changes: the step has to be held while you turn.", "The ghost notes are as loud as the real ones. Take them down to 25–35, they belong under the beat.", "After `DOUBLE` the keys show the second bar. [[OCT-]] takes you back to the first."],
+   "more": ["Move the ghost notes from 8 and 10 to 4 and 15 and hear where the beat pulls now.", "Hold [[SEQ]] and turn [[K2]]: a swing of 54–56 shifts the even steps, and techno starts to smell of house.", "Take the open hat off step 15. Silence before the first beat is an accent too."],
+   "takes": {"flat": "Every hit the same", "result": "With accents and a second bar"}
+  },
+  "ru": {
+   "title": "Основы программирования ударных",
+   "short": "Акценты, тихие удары и второй такт с сюрпризом: как бит из машины становится грувом.",
+   "goal": "Оживить бит силой удара, тихими нотами малого и бочкой, которая раз в два такта сбивается.",
+   "lead": "Бит из первого урока ровный, будто его выбил станок: все удары одинаковые. Барабанщик так не играет. Он бьёт то сильнее, то слабее, и грув получается как раз из этой разницы. Нот добавишь две-три, остальное сделает сила удара.",
+   "result": "Хэты дышат, малый бормочет между своими ударами, а в конце второго такта бочка подбивает начало следующего круга. Нот почти столько же, а слушать можно дольше.",
+   "steps": {
+    "flat": {
+     "h": "Ровная дорожка хэтов",
+     "t": "Добавь закрытый хэт на доли. Теперь он играет везде, кроме шагов открытого, и все удары одной силы. Послушай минуту: ухо устаёт, зацепиться не за что."
+    },
+    "accents": {
+     "h": "Сила удара",
+     "t": "Зажми шаг и крути [[K2]]: это `VELOCITY`, сила удара. Четыре шага сразу после бочек становятся тихими, 40. После них каждый следующий хэт слышен как шаг вверх, и бит начинает качаться."
+    },
+    "ghosts": {
+     "h": "Тихие удары малого",
+     "t": "Два удара на шагах 8 и 10 с силой 35. По отдельности их почти не замечаешь, но убери, и бит пустеет. Барабанщики называют их призрачными."
+    },
+    "second": {
+     "h": "Второй такт другой",
+     "t": "`DOUBLE` делает из шестнадцати шагов тридцать два: второй такт копирует первый. На второй странице добавь бочку на предпоследний шаг, чуть тише. Она толкнёт круг к началу."
+    },
+    "save": {"h": "Сохрани", "t": "Останови, сохрани. Дальше будет бас."}
+   },
+   "mistakes": ["Крутишь [[K2]], а меняется не то: шаг нужно держать, пока крутишь.", "Призрачный удар слышно наравне с обычным. Опусти его до 25–35, его место под битом.", "После `DOUBLE` клавиши показывают второй такт. [[OCT-]] возвращает на первый."],
+   "more": ["Перенеси призрачные удары с 8 и 10 на 4 и 15 и сравни, куда теперь тянет бит.", "Зажми [[SEQ]] и поверни [[K2]]: свинг 54–56 сдвинет чётные шаги, и техно запахнет хаусом.", "Убери открытый хэт с шага 15. Тишина перед первой долей тоже акцент."],
+   "takes": {"flat": "Все удары одинаковые", "result": "С акцентами и вторым тактом"}
+  },
+  "es": {
+   "title": "Fundamentos de la programación de batería",
+   "short": "Acentos, golpes suaves y un segundo compás con sorpresa: cómo un ritmo de máquina coge groove.",
+   "goal": "Dar vida al ritmo con la fuerza de los golpes, notas fantasma en la caja y un bombo que tropieza cada dos compases.",
+   "lead": "El ritmo de la primera lección es tan regular como una prensa: todos los golpes son iguales. Un batería no toca así. Unos golpes van más fuertes, otros más flojos, y de esa diferencia sale el groove. Añadirás dos o tres notas; lo demás lo hace la fuerza.",
+   "result": "Los charles respiran, la caja murmura entre sus golpes y al final del segundo compás el bombo empuja la vuelta hacia el principio. Casi las mismas notas, y se puede escuchar mucho más rato.",
+   "steps": {
+    "flat": {
+     "h": "Charles en línea recta",
+     "t": "Añade el charles cerrado en los tiempos. Ahora suena en todas partes menos en los pasos del abierto, siempre con la misma fuerza. Escucha un minuto: el oído se cansa, no tiene dónde agarrarse."
+    },
+    "accents": {
+     "h": "La fuerza del golpe",
+     "t": "Mantén un paso y gira [[K2]]: es `VELOCITY`, la fuerza del golpe. Los cuatro pasos justo después de los bombos quedan flojos, a 40. Tras ellos cada charles suena como un escalón hacia arriba, y el ritmo empieza a mecerse."
+    },
+    "ghosts": {
+     "h": "Cajas flojas",
+     "t": "Dos golpes en los pasos 8 y 10, a 35. Por separado casi no los notas, pero quítalos y el ritmo queda hueco. Los baterías las llaman notas fantasma."
+    },
+    "second": {
+     "h": "Un segundo compás distinto",
+     "t": "`DOUBLE` convierte dieciséis pasos en treinta y dos: el segundo compás copia el primero. En la segunda página añade un bombo en el penúltimo paso, un poco más flojo. Empuja la vuelta hacia el principio."
+    },
+    "save": {"h": "Guárdalo", "t": "Para y guarda. Después viene el bajo."}
+   },
+   "mistakes": ["Giras [[K2]] y cambia otra cosa: hay que mantener el paso mientras giras.", "Las notas fantasma suenan tanto como las normales. Bájalas a 25–35, su sitio está debajo del ritmo.", "Después de `DOUBLE` las teclas muestran el segundo compás. [[OCT-]] vuelve al primero."],
+   "more": ["Mueve las notas fantasma de 8 y 10 a 4 y 15 y oye hacia dónde tira ahora el ritmo.", "Mantén [[SEQ]] y gira [[K2]]: un swing de 54–56 desplaza los pasos pares y el techno empieza a oler a house.", "Quita el charles abierto del paso 15. El silencio antes del primer tiempo también es un acento."],
+   "takes": {"flat": "Todos los golpes iguales", "result": "Con acentos y segundo compás"}
+  }
+ }
+}

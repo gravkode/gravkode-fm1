@@ -4,7 +4,7 @@ import html
 import json
 import re
 
-from . import docs, extra
+from . import academy, docs, extra
 from .site import APP, CONTENT, DOCS, THEME, diagram, load, panel
 
 
@@ -65,7 +65,7 @@ def put(site, path, lang, langs, page, title, description, main, more=None, robo
 
 
 SCRIPTS = {'home': ['hero.js', 'widgets.js'], 'music': ['player.js'], 'packs': ['player.js'], 'docs': ['search.js'], 'faq': [], 'link': ['widgets.js'], 'live': ['widgets.js'], 'song': ['widgets.js'], 'usb': ['widgets.js'],
-           'signal': ['widgets.js'], 'panel': ['widgets.js'], 'sequencer': ['widgets.js'], 'engines': ['engines.js'], 'features': [], 'guide': []}
+           'signal': ['widgets.js'], 'panel': ['widgets.js'], 'sequencer': ['widgets.js'], 'engines': ['engines.js'], 'features': [], 'guide': [], 'academy': ['academy.js']}
 
 
 def make(site):
@@ -78,6 +78,7 @@ def make(site):
     site.theme_file('icon.svg')
     site.theme_file('consent.js', consent(site))
     docs.plan(site)
+    academy.plan(site)
     extra.register(site)
     for p in site.conf['pages']:
         for lang in site.langs:
@@ -95,6 +96,7 @@ def make(site):
             full = title if p['id'] == 'home' else f'{title} · Terykons'
             put(site, path, lang, langs, p['id'], full, html.unescape(re.sub(r'<[^>]+>', '', site.line(ctx, w['description']))), main, {'scripts': SCRIPTS.get(p['id'], [])})
     docs.chapters(site, put)
+    academy.lessons(site, put)
     for lang in site.langs:                       # 404: GitHub Pages serves the one at the top; each language's own beside it
         here = site.langs[lang]['lang']['prefix']
         main = site.render('404', {'_lang': lang, '_here': here, '_page': '404', '_what': '404', '_up': site.up(here)})

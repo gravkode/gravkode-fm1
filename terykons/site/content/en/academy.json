@@ -1,0 +1,216 @@
+{
+ "title": "Academy",
+ "description": "Terykons Academy: hands-on lessons in electronic music on the FM-1. Six levels, from a first beat to a live set. Every lesson can be played right in the browser.",
+ "lead": "Lessons that leave you with music. Every step has been checked on the Terykons firmware: what to press, what the screen shows, what you hear. Follow them on your own FM-1 or right here on the emulator.",
+ "how_h": "How it works",
+ "how": [
+  "Each lesson has a goal, exact values and a recording of the result. Listen first to hear where you are going.",
+  "Press **Start the lesson**: an FM-1 comes on beside the text and a ring shows what to touch. A step counts when the FM-1 has really done it.",
+  "Level 1 builds one pattern: a beat, a bass, a melody, a chord. Take it in order."
+ ],
+ "begin": "Start with lesson one",
+ "level": "Level {n}",
+ "lesson": "Lesson {n}",
+ "levels": [
+  {
+   "h": "Beginner",
+   "t": "A first beat, a bass, a melody and a chord. At the end you have a pattern worth playing to someone.",
+   "list": [
+    "Your first beat in 10 minutes",
+    "Drum programming basics",
+    "Your first bass line",
+    "Making a melody",
+    "Your first chord",
+    "Working with presets",
+    "Filter basics",
+    "Envelope basics",
+    "LFO basics",
+    "Your first finished pattern"
+   ]
+  },
+  {
+   "h": "Sound design",
+   "t": "Sounds from nothing: kick, bass, pads, metal. At the end you have a preset of your own.",
+   "list": [
+    "A heavy analog kick",
+    "Deep sub bass",
+    "Fat FM bass",
+    "Classic acid bass",
+    "An ambient pad full of air",
+    "A dark industrial drone",
+    "Musical house chords",
+    "Metallic FM percussion",
+    "A wide stereo synth",
+    "Your own preset from scratch"
+   ]
+  },
+  {
+   "h": "Rhythm and the sequencer",
+   "t": "Swing, ratchets, conditions, locks: how sixteen steps stop being a grid.",
+   "list": [
+    "Swing and velocity",
+    "Microtiming and a human groove",
+    "Ratchets and drum rolls",
+    "Fills and live transitions",
+    "Random and generative music",
+    "Parameter locks",
+    "Step sounds",
+    "Chance and conditions",
+    "A broken electro beat",
+    "Hypnotic techno sequences"
+   ]
+  },
+  {
+   "h": "Mixing",
+   "t": "A place for every sound: the low end, depth, compression, level.",
+   "list": [
+    "Kick and bass that get along",
+    "Setting up a sidechain",
+    "The low end in order",
+    "Depth and stereo",
+    "Reverb without the mud",
+    "Dub echo",
+    "Saturation and warmth",
+    "The GLUE compressor",
+    "EQ on the master",
+    "Mixing a track inside the FM-1"
+   ]
+  },
+  {
+   "h": "Making music",
+   "t": "Seven styles, from an empty pattern to a song.",
+   "list": [
+    "Club house from start to finish",
+    "Hypnotic techno",
+    "Ambient and drone",
+    "Detroit electro",
+    "Acid techno",
+    "Hard techno",
+    "Industrial and schranz",
+    "Intro and breakdown",
+    "Build-up and drop",
+    "A whole piece in Song Mode"
+   ]
+  },
+  {
+   "h": "Live and connections",
+   "t": "Scenes, macros, mute groups, a computer and friends beside you.",
+   "list": [
+    "Two scenes",
+    "Musical morphing",
+    "Your own macros",
+    "Playing with mute groups",
+    "Preparing a live set",
+    "Eight tracks into a DAW",
+    "In sync with Ableton Live",
+    "Ableton Link over USB",
+    "Ableton Link over Wi-Fi",
+    "A jam with several devices"
+   ]
+  }
+ ],
+ "f": {
+  "minutes": "Time",
+  "min": "{n} min",
+  "hard": "Difficulty",
+  "hards": [
+   "easy",
+   "moderate",
+   "takes some work"
+  ],
+  "bpm": "Tempo",
+  "key": "Key",
+  "keys": {
+   "A minor": "A minor"
+  },
+  "tracks": "Tracks"
+ },
+ "goal_h": "Goal",
+ "listen_h": "What you get",
+ "compare_h": "Hear the difference",
+ "others_h": "More to hear",
+ "steps_h": "Step by step",
+ "legend": "[[W1]]–[[W16]] are the white keys from left to right, [[B1]]–[[B11]] the black ones. [[K1]]–[[K4]] are the knobs KNOB1–KNOB4.",
+ "from_n": "This lesson starts where [lesson {n}]({to}) ended: that pattern should be in your FM-1. The emulator on this page already has it.",
+ "from_0": "This lesson starts on a new FM-1. On yours, take pattern 7: it is empty, and the demos stay whole.",
+ "before_h": "Already in the pattern",
+ "after_h": "The pattern after the lesson",
+ "grid_note": "A bright cell is loud, a darker one softer. The numbers above the grid are steps.",
+ "values_h": "Exact values",
+ "sounds_h": "Engines and sounds",
+ "th": [
+  "Track",
+  "Page",
+  "Parameter",
+  "Value",
+  "Engine",
+  "Preset"
+ ],
+ "all_t": "all",
+ "mistakes_h": "Common mistakes",
+ "more_h": "Try next",
+ "prev": "Previous lesson",
+ "next": "Next lesson",
+ "all": "All lessons",
+ "tip": "Tip",
+ "shot": "The FM-1 screen at the step “{h}”",
+ "fail": "The file did not load. Check the connection and press again.",
+ "emu_h": "An FM-1 right here",
+ "emu_t": "The real Terykons firmware in your browser. Sound comes on with the lesson. Your own saved emulator stays as it was.",
+ "emu_name": "FM-1 emulator",
+ "do": {
+  "press": "press {c}",
+  "play": "Start it: {c}",
+  "stop": "Stop it: {c}",
+  "play_notes": "play {c}",
+  "turn_r": "turn {c} right",
+  "turn_l": "turn {c} left",
+  "to": "to {v}",
+  "hold": "hold {c}",
+  "and": " and ",
+  "hold_for": "Hold {c} for about {s} s",
+  "listen": "Listen for {n}",
+  "listen_ms": "Listen",
+  "rest": "A rest: turn {c} by {n}",
+  "clicks": "click|clicks",
+  "bars": "bar|bars",
+  "times": "time|times"
+ },
+ "lab": {
+  "start": "Start the lesson",
+  "cont": "Go on from step {n}",
+  "over": "Start from the beginning",
+  "loading": "Switching the FM-1 on",
+  "busy": "One moment",
+  "stepof": "Step {n} of {m}",
+  "back": "Back",
+  "next": "Next",
+  "skip": "Skip the step",
+  "tap": "The browser waits for a touch. Press here and the FM-1 will sound.",
+  "again": "Step again",
+  "show": "Show me",
+  "enough": "Enough",
+  "restart": "Lesson from the start",
+  "close": "Close the emulator",
+  "finish": "Finish",
+  "done": "Step done",
+  "end": "Lesson done",
+  "end_t": "The FM-1 stays here: keep turning, or take the next lesson.",
+  "was": "Before",
+  "now": "Now",
+  "ab": "Compare",
+  "was_t": "This is how the pattern sounded when the lesson began. What you turn now is not kept. Go back with the button “Now”.",
+  "value": "Now {v}",
+  "extra": "One step too many: {n}. Press its key again and it goes out.",
+  "wrong": "Step {n} has another note. Turn SELECT back to it and play {k}.",
+  "stray": "Step {n} has a note it should not have. Press Step again and record once more.",
+  "rest": "Listen",
+  "silent": "It is quiet: press PLAY.",
+  "hold": "That button is held for you. Do the other part.",
+  "fail": "The emulator did not start. Reload the page, or open it in another browser: Chrome, Edge, Firefox or Safari."
+ },
+ "prog": {
+  "done": "Done",
+  "at": "Step {n} of {m}"
+ }
+}

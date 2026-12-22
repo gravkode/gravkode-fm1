@@ -1,0 +1,11 @@
+{{>top}}
+<section class="sec tight" id="how"><div class="wrap split howto">
+  <div><h2>{{how_h}}</h2></div>
+  <div><ol class="steps">{{#how}}<li>{{.}}</li>{{/how}}</ol><p class="acts"><a class="btn go" href="{{&first}}">{{begin}}</a></p></div>
+</div></section>
+<div id="academy" data-say='{{&say_}}'>
+{{#levels_}}<section class="sec tight{{#seam}} seam{{/seam}}" id="level-{{_n}}"><div class="wrap level">
+  <div class="lvhead"><p class="tagline">{{level}}</p><h2>{{h}}</h2><p>{{t}}</p></div>
+  <ol class="lessons">{{#rows}}<li{{#on}} class="on" data-lesson="{{&slug}}" data-steps="{{&steps}}"{{/on}}><span class="no">{{n}}</span>{{#on}}<div><h3><a href="{{&to}}">{{title}}</a></h3><p>{{short}}</p></div><span class="min">{{min}}</span>{{/on}}{{^on}}<div><h3>{{title}}</h3></div><span class="min later">{{soon}}</span>{{/on}}</li>{{/rows}}</ol>
+</div></section>
+{{/levels_}}</div>

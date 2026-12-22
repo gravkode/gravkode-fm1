@@ -1,0 +1,41 @@
+<section class="phead long lhead"><div class="wrap">
+  <nav aria-label="{{!s ui.crumbs}}"><ul class="crumbs">{{#crumbs_}}<li><a href="{{&to}}">{{t}}</a></li>{{/crumbs_}}<li><span>{{level}}</span></li></ul></nav>
+  <p class="tagline">{{lesson}}</p>
+  <h1>{{title}}</h1>
+  <p class="lead">{{short}}</p>
+  <dl class="lfacts">{{#facts}}<div><dt>{{k}}</dt><dd>{{&v}}</dd></div>{{/facts}}</dl>
+</div></section>
+<section class="sec tight" id="about"><div class="wrap lintro" data-player='{{&say}}'>
+  <div class="stack"><p class="lead">{{lead}}</p><p><b>{{w.goal_h}}.</b> {{goal}}</p></div>
+  {{#main_take}}<div class="ltake"><h2 class="h3">{{w.listen_h}}</h2><div class="deck" data-src="{{&src}}" data-secs="{{&secs}}" data-title="{{&tt}}"><audio controls preload="none" src="{{&src}}"></audio><div class="wave line" hidden><span></span><input type="range" min="0" max="1000" value="0" aria-label="{{&tt}}"></div></div><p>{{result}}</p></div>{{/main_take}}
+</div></section>
+<section class="sec tight seam" id="lab" data-lab='{{&lab}}'><div class="wrap">
+  <div class="labgrid">
+    <div class="labtext">
+      <h2>{{w.steps_h}}</h2>
+      <div class="start">{{#before}}<p>{{t}}</p>{{/before}}{{#empty}}<p>{{w.from_0}}</p>{{/empty}}<p class="dim small">{{w.legend}}</p></div>
+      <ol class="lsteps">{{#steps}}<li class="lstep" id="step-{{&id}}"><h3 tabindex="-1">{{h}}</h3>
+        <p>{{t}}</p>
+        <ol class="do">{{#do}}<li><span class="tx">{{&t}}{{&shows}}</span>{{#clicks}}<span class="cl">{{&clicks}}</span>{{/clicks}}</li>{{/do}}</ol>
+        {{#tip}}<p class="tip"><b>{{w.tip}}.</b> {{tip}}</p>{{/tip}}
+        {{#img}}<span class="lcd mini"><img src="{{&img}}" width="240" height="240" alt="{{&alt}}" loading="lazy" decoding="async"></span>{{/img}}
+      </li>{{/steps}}</ol>
+    </div>
+    <div class="labfm1"><div class="poster"><h3>{{w.emu_h}}</h3><p>{{w.emu_t}}</p></div></div>
+  </div>
+</div></section>
+<section class="sec tight" id="result"><div class="wrap lres">
+  {{#pairs}}<div class="versuses">{{#list}}<div class="versus"><h2 class="h3">{{w.compare_h}}</h2><ul class="sides">{{#list}}<li data-src="{{&src}}" data-secs="{{&secs}}"><span class="sn">{{n}}</span><audio controls preload="none" src="{{&src}}"></audio></li>{{/list}}</ul></div>{{/list}}</div>{{/pairs}}
+  {{#others}}<div><h2 class="h3">{{w.others_h}}</h2><div class="otakes">{{#list}}<div><p class="pn">{{n}}</p><div class="deck" data-src="{{&src}}" data-secs="{{&secs}}" data-title="{{&tt}}"><audio controls preload="none" src="{{&src}}"></audio><div class="wave line" hidden><span></span><input type="range" min="0" max="1000" value="0" aria-label="{{&tt}}"></div></div></div>{{/list}}</div></div>{{/others}}
+  {{#after}}<div><h2 class="h3">{{w.after_h}}</h2>{{&after}}<p class="dim small">{{w.grid_note}}</p></div>{{/after}}
+  {{#before}}<details><summary>{{w.before_h}}</summary><div class="wide">{{&grid}}</div></details>{{/before}}
+  <div class="ltables">
+  {{#sounds}}<div><h2 class="h3">{{w.sounds_h}}</h2><div class="tablebox" tabindex="0" role="group" aria-label="{{@w.sounds_h}}"><table><thead><tr><th>{{!lth 0}}</th><th>{{!lth 4}}</th><th>{{!lth 5}}</th></tr></thead><tbody>{{&sounds}}</tbody></table></div></div>{{/sounds}}
+  {{#values}}<div><h2 class="h3">{{w.values_h}}</h2><div class="tablebox" tabindex="0" role="group" aria-label="{{@w.values_h}}"><table><thead><tr><th>{{!lth 0}}</th><th>{{!lth 1}}</th><th>{{!lth 2}}</th><th>{{!lth 3}}</th></tr></thead><tbody>{{&values}}</tbody></table></div></div>{{/values}}
+  </div>
+</div></section>
+<section class="sec tight rock"><div class="wrap lmore">
+  <div class="stack"><h2 class="h3">{{w.mistakes_h}}</h2><ul class="ticks">{{#mistakes}}<li>{{.}}</li>{{/mistakes}}</ul></div>
+  <div class="stack"><h2 class="h3">{{w.more_h}}</h2><ul class="ticks">{{#more}}<li>{{.}}</li>{{/more}}</ul></div>
+</div></section>
+<section class="sec tight"><div class="wrap"><nav class="near" aria-label="{{@w.all}}">{{#prev}}<a href="{{&to}}" rel="prev"><small>{{w.prev}}</small><b>{{h}}</b></a>{{/prev}}{{#next}}<a class="nx" href="{{&to}}" rel="next"><small>{{w.next}}</small><b>{{h}}</b></a>{{/next}}</nav><p class="acts"><a class="btn small" href="{{&overview}}">{{w.all}}</a></p></div></section>

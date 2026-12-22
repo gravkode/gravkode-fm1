@@ -1,0 +1,115 @@
+{
+ "n": 9,
+ "level": 1,
+ "minutes": 10,
+ "hard": 2,
+ "bpm": 132,
+ "key": "A minor",
+ "from": 8,
+ "steps": [
+  {"id": "page", "do": ["PLAY = PLAY", "SELECT +3 = S4 PHASE DIST", "LFO = PAGE MOD", "shot 1500"]},
+  {"id": "pitch", "do": ["K3 +2 = LFO DEST PITCH", "K1 +10 = LFO RATE 16", "K2 +30 = LFO DEPTH 43", "wait 2 bars"]},
+  {"id": "cutoff", "do": ["K3 +1 = LFO DEST CUTOFF", "K1 -15 = LFO RATE 1", "K2 -10 = LFO DEPTH 33", "wait 4 bars", "shot"]},
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "still": {"after": "cutoff", "do": ["K2 -40", "SEL", "B4"], "bars": 4},
+  "moving": {"after": "cutoff", "do": ["SEL", "B4"], "bars": 4},
+  "result": {"after": "save", "bars": 4}
+ },
+ "compare": [["still", "moving"]],
+ "tries": [
+  {"after": "cutoff", "do": ["SELECT -1 = S3 CHORDS", "K3 +0", "K1 -10 = LFO RATE 0"]},
+  {"after": "pitch", "do": ["K1 +12 = LFO RATE 28", "K2 -38 = LFO DEPTH 5", "SELECT -2 = S2 VA VCF", "K3 +3 = LFO DEST CUTOFF", "K1 +6 = LFO RATE 10"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Основи LFO",
+   "short": "Повільна хвиля, яка крутить ручку замість тебе: спершу сирена, потім дихання.",
+   "goal": "Почути LFO на висоті ноти, а тоді лишити його повільно водити фільтр мелодії.",
+   "lead": "LFO це дуже повільна хвиля. Її не чути, зате вона рухає іншу ручку, туди й назад, без упину. Три питання: що рухати, як швидко і наскільки. Решта це смак.",
+   "result": "Мелодія то темнішає, то яснішає, по колу приблизно за чотири секунди. Коло не збігається з тактом, тому чотири такти вже не однакові.",
+   "steps": {
+    "page": {"h": "Сторінка LFO", "t": "Вибери мелодію й натисни [[LFO]]. Три ручки: швидкість, глибина, ціль."},
+    "pitch": {
+     "h": "Щоб почути: сирена",
+     "t": "`PITCH` це висота. Швидкість 16, глибина 43, і мелодія завиває майже на півтон угору і вниз. Для музики забагато, для розуміння саме те."
+    },
+    "cutoff": {
+     "h": "Щоб лишити: дихання",
+     "t": "Ціль `CUTOFF`, швидкість 1, глибина 33. Фільтр повільно відкривається й закривається сам. Не слухай рух, слухай, як мелодія підходить і відступає."
+    },
+    "save": {"h": "Збережи", "t": "Зупини й збережи."}
+   },
+   "mistakes": ["Рух не потрапляє в такт. Так і має бути: LFO не знає темпу. Для точного руху є локи.", "Нічого не чути: глибина 0, або ціль це ручка, якої цей звук не слухає.", "Усе пливе. Два LFO на двох доріжках це вже багато, лишай один."],
+   "more": ["Швидкість 10 на басі з ціллю `CUTOFF` дає вобл.", "Ціль `TIMBRE` на акорді зі швидкістю 0: колір міняється раз на двадцять секунд.", "Для вібрато постав `PITCH`, швидкість 28, глибину 5."],
+   "takes": {"still": "Без LFO", "moving": "З LFO", "result": "У міксі"}
+  },
+  "en": {
+   "title": "LFO basics",
+   "short": "A slow wave that turns a knob for you: a siren first, then breathing.",
+   "goal": "Hear an LFO on the pitch, then leave it slowly leading the melody's filter.",
+   "lead": "An LFO is a very slow wave. You don't hear it, but it moves some other knob, there and back, without a rest. Three questions: what to move, how fast and how far. The rest is taste.",
+   "result": "The melody goes dark and bright again, once in about four seconds. The circle doesn't match the bar, so four bars are no longer the same.",
+   "steps": {
+    "page": {"h": "The LFO's page", "t": "Pick the melody and press [[LFO]]. Three knobs: rate, depth, destination."},
+    "pitch": {
+     "h": "To hear it: a siren",
+     "t": "`PITCH` is how high the note is. Rate 16, depth 43, and the melody wails nearly a semitone up and down. Too much for music and right for understanding."
+    },
+    "cutoff": {
+     "h": "To keep it: breathing",
+     "t": "Destination `CUTOFF`, rate 1, depth 33. The filter opens and closes slowly by itself. Don't listen for the movement, listen to the melody stepping up and stepping back."
+    },
+    "save": {"h": "Save it", "t": "Stop and save."}
+   },
+   "mistakes": ["The movement misses the bar. It is meant to: the LFO doesn't know the tempo. For movement in strict time there are locks.", "Nothing to hear: the depth is 0, or the destination is a knob this sound doesn't listen to.", "Everything is seasick. Two LFOs on two tracks are a lot already, keep one."],
+   "more": ["Rate 10 on the bass with `CUTOFF` as the destination gives you a wobble.", "`TIMBRE` on the chord at rate 0: the colour changes once in twenty seconds.", "For vibrato set `PITCH`, rate 28, depth 5."],
+   "takes": {"still": "Without the LFO", "moving": "With the LFO", "result": "In the mix"}
+  },
+  "ru": {
+   "title": "Основы LFO",
+   "short": "Медленная волна, которая крутит ручку вместо тебя: сначала сирена, потом дыхание.",
+   "goal": "Услышать LFO на высоте ноты, а потом оставить его медленно водить фильтр мелодии.",
+   "lead": "LFO это очень медленная волна. Её не слышно, зато она двигает другую ручку, туда и обратно, без остановки. Три вопроса: что двигать, как быстро и насколько. Остальное дело вкуса.",
+   "result": "Мелодия то темнеет, то светлеет, круг примерно за четыре секунды. Круг не совпадает с тактом, поэтому четыре такта уже не одинаковы.",
+   "steps": {
+    "page": {"h": "Страница LFO", "t": "Выбери мелодию и нажми [[LFO]]. Три ручки: скорость, глубина, цель."},
+    "pitch": {
+     "h": "Чтобы услышать: сирена",
+     "t": "`PITCH` это высота. Скорость 16, глубина 43, и мелодия завывает почти на полтона вверх и вниз. Для музыки многовато, для понимания в самый раз."
+    },
+    "cutoff": {
+     "h": "Чтобы оставить: дыхание",
+     "t": "Цель `CUTOFF`, скорость 1, глубина 33. Фильтр медленно открывается и закрывается сам. Слушай не движение, а то, как мелодия подходит и отступает."
+    },
+    "save": {"h": "Сохрани", "t": "Останови и сохрани."}
+   },
+   "mistakes": ["Движение не попадает в такт. Так и должно быть: LFO не знает темпа. Для точного движения есть локи.", "Ничего не слышно: глубина 0, или цель это ручка, которую этот звук не слушает.", "Всё плывёт. Два LFO на двух дорожках это уже много, оставь один."],
+   "more": ["Скорость 10 на басу с целью `CUTOFF` даёт вобл.", "Цель `TIMBRE` на аккорде со скоростью 0: цвет меняется раз в двадцать секунд.", "Для вибрато поставь `PITCH`, скорость 28, глубину 5."],
+   "takes": {"still": "Без LFO", "moving": "С LFO", "result": "В миксе"}
+  },
+  "es": {
+   "title": "Fundamentos del LFO",
+   "short": "Una onda lenta que gira un mando por ti: primero una sirena, luego una respiración.",
+   "goal": "Oír un LFO en la altura de la nota y dejarlo después llevando despacio el filtro de la melodía.",
+   "lead": "Un LFO es una onda muy lenta. No se oye, pero mueve otro mando, ida y vuelta, sin descanso. Tres preguntas: qué mover, a qué velocidad y cuánto. Lo demás es gusto.",
+   "result": "La melodía se oscurece y se aclara, una vuelta cada cuatro segundos más o menos. La vuelta no coincide con el compás, así que cuatro compases ya no son iguales.",
+   "steps": {
+    "page": {"h": "La página del LFO", "t": "Elige la melodía y pulsa [[LFO]]. Tres mandos: velocidad, profundidad y destino."},
+    "pitch": {
+     "h": "Para oírlo: una sirena",
+     "t": "`PITCH` es la altura. Velocidad 16, profundidad 43, y la melodía aúlla casi medio tono arriba y abajo. Demasiado para la música, perfecto para entenderlo."
+    },
+    "cutoff": {
+     "h": "Para quedárselo: respirar",
+     "t": "Destino `CUTOFF`, velocidad 1, profundidad 33. El filtro se abre y se cierra despacio, solo. No escuches el movimiento; escucha cómo la melodía se acerca y se aleja."
+    },
+    "save": {"h": "Guárdalo", "t": "Para y guarda."}
+   },
+   "mistakes": ["El movimiento no cae en el compás. Así debe ser: el LFO no conoce el tempo. Para un movimiento exacto están los bloqueos por paso.", "No se oye nada: la profundidad está a 0, o el destino es un mando que este sonido no escucha.", "Todo se marea. Dos LFO en dos pistas ya son muchos, quédate con uno."],
+   "more": ["Velocidad 10 en el bajo con destino `CUTOFF`: un wobble.", "`TIMBRE` en el acorde a velocidad 0: el color cambia una vez cada veinte segundos.", "Para un vibrato pon `PITCH`, velocidad 28, profundidad 5."],
+   "takes": {"still": "Sin LFO", "moving": "Con LFO", "result": "En la mezcla"}
+  }
+ }
+}

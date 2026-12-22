@@ -1,0 +1,167 @@
+{
+ "n": 7,
+ "level": 1,
+ "minutes": 12,
+ "hard": 2,
+ "bpm": 132,
+ "key": "A minor",
+ "from": 6,
+ "steps": [
+  {
+   "id": "page",
+   "do": ["PLAY = PLAY", "SELECT +1 = S2 VA VCF", "EDIT = PAGE OSC, 1 OF 9", "EDIT = PAGE SHAPE, 2 OF 9", "EDIT = PAGE DETAIL, 3 OF 9", "EDIT = PAGE FILTER, 4 OF 9", "shot"]
+  },
+  {"id": "cutoff", "do": ["K1 -17 = CUTOFF 78", "wait 2 bars", "K1 +45 = CUTOFF 1.8K", "wait 2 bars", "K1 -22 = CUTOFF 383"]},
+  {"id": "resonance", "do": ["K2 -51 = RESONANCE 0", "wait 2 bars", "K2 +80 = RESONANCE 80", "wait 2 bars", "K2 -19 = RESONANCE 61"]},
+  {"id": "type", "do": ["K3 -4 = TYPE LP", "wait 2 bars", "K3 +3 = TYPE LADDER", "wait 1 bars", "K3 +1 = TYPE ACID", "shot"]},
+  {"id": "env", "do": ["K4 -29 = ENV AMT 0", "wait 2 bars", "K4 +33 = ENV AMT +33", "wait 1 bars"]},
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "closed": {"after": "save", "do": ["K1 -26"], "bars": 2},
+  "result": {"after": "save", "bars": 2},
+  "sweep": {
+   "after": "save",
+   "do": ["K1 -26"],
+   "bars": 8,
+   "play": ["wait 1 bars", "K1 +5", "wait 1 bars", "K1 +5", "wait 1 bars", "K1 +6", "wait 1 bars", "K1 +6", "wait 1 bars", "K1 +6", "wait 1 bars", "K1 +8", "wait 2 bars"]
+  }
+ },
+ "compare": [["closed", "result"]],
+ "tries": [
+  {"after": "env", "do": ["K4 -53 = ENV AMT -20", "K3 -4 = TYPE LP"]},
+  {"after": "page", "do": ["SELECT +1 = S3 CHORDS", "K3 -2 = TYPE LADDER"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Основи фільтрації",
+   "short": "Одна ручка, що відкриває й закриває звук, резонанс, шість типів і рух на кожну ноту.",
+   "goal": "Почути, що роблять частота зрізу, резонанс, тип фільтра й `ENV AMT`, і настроїти бас під свій біт.",
+   "lead": "Фільтр прибирає зі звуку частину частот. Закрий його, і бас чути ніби з-за стіни, відкрий, і він стоїть перед обличчям. Половина напруги в техно це один бас, який повільно відкривають вісім тактів.",
+   "result": "Бас став відкритішим і гострішим: кожна нота починається з короткого «вау» й одразу темніє. Частоту зрізу тепер можна крутити руками, і це вже виступ.",
+   "steps": {
+    "page": {"h": "Знайди фільтр", "t": "Увімкни патерн, вибери бас і гортай [[EDIT]] до `FILTER`. Крива на екрані показує, що пройде, а що ні."},
+    "cutoff": {
+     "h": "Частота зрізу",
+     "t": "`CUTOFF` 78 Гц: від баса лишився самий саб. Поверни праворуч до 1,8 кГц, і він вилазить уперед із усім своїм хрипом. Зупинись на 383: тіло є, шипіння немає."
+    },
+    "resonance": {
+     "h": "Резонанс",
+     "t": "`RESONANCE` підсилює вузьку смугу біля самого зрізу. На 0 фільтр м'який і непомітний, на 80 починає вищати. 61 дає характер і не ріже вухо."
+    },
+    "type": {
+     "h": "Тип",
+     "t": "`LP` прозорий, `LADDER` круглий і густий, `ACID` кусається й перевантажується раніше за інших. Для цього баса лишай `ACID`.",
+     "tip": "`HP` і `BP`, які ти проскочив, прибирають низ. Для баса це пастка, для хета знахідка."
+    },
+    "env": {
+     "h": "Рух на кожній ноті",
+     "t": "`ENV AMT` прив'язує фільтр до обвідної. На 0 усі ноти рівні. На +33 фільтр на мить відкривається з кожним ударом, і бас ніби вимовляє склад."
+    },
+    "save": {"h": "Збережи", "t": "Зупини й збережи."}
+   },
+   "mistakes": ["Басу раптом немає: `CUTOFF` закрито, а тип `HP`, або навпаки. Поверни `TYPE` на `ACID` і відкрий зріз.", "Свист на високому резонансі гучніший за бочку. Зменшуй резонанс, а не гучність.", "`ENV AMT` крутиш, а нічого не міняється: зріз уже відкритий, далі нема куди. Прикрий `CUTOFF`."],
+   "more": ["Зіграй розкриття: почни з 78 Гц і за вісім тактів дійди до 1,2 кГц. Так зроблено останній запис.", "Перенеси те саме на акорд `S3` з типом `LADDER`.", "Постав `ENV AMT` на −20: ноти розкриваються із запізненням."],
+   "takes": {"closed": "Фільтр закритий", "result": "Після уроку", "sweep": "Розкриття на вісім тактів"}
+  },
+  "en": {
+   "title": "Filter basics",
+   "short": "One knob that opens and closes a sound, resonance, six types and a movement on every note.",
+   "goal": "Hear what cutoff, resonance, the filter type and `ENV AMT` do, and set the bass for your beat.",
+   "lead": "A filter takes some of the frequencies out of a sound. Close it and the bass is behind a wall, open it and it stands in your face. Half the tension in techno is one bass that someone opens slowly for eight bars.",
+   "result": "The bass is more open and has an edge: every note starts with a short wah and goes dark at once. You can now ride the cutoff by hand, and that is a performance already.",
+   "steps": {
+    "page": {
+     "h": "Find the filter",
+     "t": "Start the pattern, pick the bass and press [[EDIT]] through to `FILTER`. The curve on the screen shows what gets through."
+    },
+    "cutoff": {
+     "h": "Cutoff",
+     "t": "`CUTOFF` at 78 Hz: nothing left of the bass but the sub. Turn right to 1.8 kHz and it climbs out with all its rasp. Settle at 383: there is a body and no hiss."
+    },
+    "resonance": {
+     "h": "Resonance",
+     "t": "`RESONANCE` lifts a narrow strip right at the cutoff. At 0 the filter is soft and hard to notice, at 80 it starts to squeal. 61 has character and leaves your ears alone."
+    },
+    "type": {
+     "h": "Type",
+     "t": "`LP` is transparent, `LADDER` round and thick, `ACID` bites and overdrives before the others do. Keep `ACID` for this bass.",
+     "tip": "`HP` and `BP`, which you ran past, take the low end away. For a bass that is a trap, for a hat a find."
+    },
+    "env": {
+     "h": "A movement on every note",
+     "t": "`ENV AMT` ties the filter to the envelope. At 0 all the notes are level. At +33 the filter opens for a moment on each hit, and the bass seems to say a syllable."
+    },
+    "save": {"h": "Save it", "t": "Stop and save."}
+   },
+   "mistakes": ["The bass has vanished: the cutoff is low and the type is `HP`, or the other way round. Turn `TYPE` to `ACID` and open the cutoff.", "The whistle of a high resonance is louder than the kick. Take off resonance, not volume.", "You turn `ENV AMT` and nothing changes: the filter is open and has nowhere to go. Bring `CUTOFF` down."],
+   "more": ["Play an opening: start at 78 Hz and reach 1.2 kHz in eight bars. The last recording is made like that.", "Do the same to the chord on `S3` with the `LADDER` type.", "Set `ENV AMT` to −20: the notes open late."],
+   "takes": {"closed": "The filter closed", "result": "After the lesson", "sweep": "Opening for eight bars"}
+  },
+  "ru": {
+   "title": "Основы фильтрации",
+   "short": "Одна ручка, которая открывает и закрывает звук, резонанс, шесть типов и движение на каждую ноту.",
+   "goal": "Услышать, что делают частота среза, резонанс, тип фильтра и `ENV AMT`, и настроить бас под свой бит.",
+   "lead": "Фильтр убирает из звука часть частот. Закрой его, и бас слышно будто из-за стены, открой, и он стоит перед лицом. Половина напряжения в техно это один бас, который медленно открывают восемь тактов.",
+   "result": "Бас стал открытее и острее: каждая нота начинается с короткого «вау» и сразу темнеет. Частоту среза теперь можно крутить руками, и это уже выступление.",
+   "steps": {
+    "page": {"h": "Найди фильтр", "t": "Включи паттерн, выбери бас и листай [[EDIT]] до `FILTER`. Кривая на экране показывает, что пройдёт, а что нет."},
+    "cutoff": {
+     "h": "Частота среза",
+     "t": "`CUTOFF` 78 Гц: от баса остался один саб. Поверни вправо до 1,8 кГц, и он вылезает вперёд со всем своим хрипом. Остановись на 383: тело есть, шипения нет."
+    },
+    "resonance": {
+     "h": "Резонанс",
+     "t": "`RESONANCE` усиливает узкую полосу у самого среза. На 0 фильтр мягкий и незаметный, на 80 начинает визжать. 61 даёт характер и не режет ухо."
+    },
+    "type": {
+     "h": "Тип",
+     "t": "`LP` прозрачный, `LADDER` круглый и густой, `ACID` кусается и перегружается раньше других. Для этого баса оставь `ACID`.",
+     "tip": "`HP` и `BP`, которые ты проскочил, убирают низ. Для баса это ловушка, для хэта находка."
+    },
+    "env": {
+     "h": "Движение на каждой ноте",
+     "t": "`ENV AMT` привязывает фильтр к огибающей. На 0 все ноты ровные. На +33 фильтр на миг открывается с каждым ударом, и бас будто произносит слог."
+    },
+    "save": {"h": "Сохрани", "t": "Останови и сохрани."}
+   },
+   "mistakes": ["Баса вдруг нет: `CUTOFF` закрыт, а тип `HP`, или наоборот. Поверни `TYPE` на `ACID` и открой срез.", "Свист на высоком резонансе громче бочки. Убавляй резонанс, а не громкость.", "Крутишь `ENV AMT`, а ничего не меняется: срез уже открыт, дальше некуда. Прикрой `CUTOFF`."],
+   "more": ["Сыграй раскрытие: начни с 78 Гц и за восемь тактов дойди до 1,2 кГц. Так сделана последняя запись.", "Сделай то же с аккордом `S3` и типом `LADDER`.", "Поставь `ENV AMT` на −20: ноты раскрываются с опозданием."],
+   "takes": {"closed": "Фильтр закрыт", "result": "После урока", "sweep": "Раскрытие на восемь тактов"}
+  },
+  "es": {
+   "title": "Fundamentos del filtro",
+   "short": "Un mando que abre y cierra el sonido, la resonancia, seis tipos y un movimiento en cada nota.",
+   "goal": "Oír qué hacen el corte, la resonancia, el tipo de filtro y `ENV AMT`, y ajustar el bajo a tu ritmo.",
+   "lead": "Un filtro quita parte de las frecuencias de un sonido. Ciérralo y el bajo suena detrás de una pared; ábrelo y lo tienes en la cara. La mitad de la tensión del techno es un bajo que alguien abre despacio durante ocho compases.",
+   "result": "El bajo está más abierto y tiene filo: cada nota empieza con un wah corto y se oscurece enseguida. Ahora puedes llevar el corte con la mano, y eso ya es actuar.",
+   "steps": {
+    "page": {
+     "h": "Encuentra el filtro",
+     "t": "Pon en marcha el patrón, elige el bajo y pasa con [[EDIT]] hasta `FILTER`. La curva de la pantalla muestra lo que pasa y lo que no."
+    },
+    "cutoff": {
+     "h": "El corte",
+     "t": "`CUTOFF` a 78 Hz: del bajo solo queda el subgrave. Gira a la derecha hasta 1,8 kHz y asoma con toda su aspereza. Quédate en 383: hay cuerpo y no hay siseo."
+    },
+    "resonance": {
+     "h": "La resonancia",
+     "t": "`RESONANCE` realza una franja estrecha justo en el corte. A 0 el filtro es suave y apenas se nota; a 80 empieza a chillar. 61 tiene carácter y respeta tus oídos."
+    },
+    "type": {
+     "h": "El tipo",
+     "t": "`LP` es transparente, `LADDER` redondo y espeso, `ACID` muerde y satura antes que los demás. Para este bajo quédate con `ACID`.",
+     "tip": "`HP` y `BP`, que has pasado de largo, quitan los graves. Para un bajo es una trampa; para un charles, un hallazgo."
+    },
+    "env": {
+     "h": "Un movimiento en cada nota",
+     "t": "`ENV AMT` ata el filtro a la envolvente. A 0 todas las notas son iguales. A +33 el filtro se abre un instante en cada golpe, y el bajo parece decir una sílaba."
+    },
+    "save": {"h": "Guárdalo", "t": "Para y guarda."}
+   },
+   "mistakes": ["El bajo ha desaparecido: el corte está bajo y el tipo es `HP`, o al revés. Pon `TYPE` en `ACID` y abre el corte.", "El silbido de una resonancia alta suena más que el bombo. Baja la resonancia, no el volumen.", "Giras `ENV AMT` y no cambia nada: el filtro ya está abierto y no tiene adónde ir. Baja `CUTOFF`."],
+   "more": ["Toca una apertura: empieza en 78 Hz y llega a 1,2 kHz en ocho compases. Así está hecha la última grabación.", "Haz lo mismo con el acorde de `S3` y el tipo `LADDER`.", "Pon `ENV AMT` a −20: las notas se abren tarde."],
+   "takes": {"closed": "El filtro cerrado", "result": "Después de la lección", "sweep": "Ocho compases de apertura"}
+  }
+ }
+}

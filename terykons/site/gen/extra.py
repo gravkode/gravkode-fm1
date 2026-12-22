@@ -4,8 +4,9 @@ import html
 import json
 import re
 
-from . import article, docs, widgets
+from . import academy, article, docs, widgets
 from . import site as base
+from .academy import page_academy
 from .music import page_music, page_packs
 from .parts import tidy
 from .site import CONTENT, DOCS, HERE, diagram, load
@@ -19,7 +20,7 @@ def crumbs(site, ctx, *_):
 
 
 def register(site):
-    site.functions.update(crumbs=crumbs)
+    site.functions.update(crumbs=crumbs, lth=lambda st, c, a, x: html.escape(st.words(c['_lang'], 'academy')['th'][int(a)]))
     widgets.register(site)
 
 

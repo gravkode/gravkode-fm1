@@ -1,0 +1,159 @@
+{
+ "n": 8,
+ "level": 1,
+ "minutes": 12,
+ "hard": 2,
+ "bpm": 132,
+ "key": "A minor",
+ "from": 7,
+ "steps": [
+  {"id": "page", "do": ["SELECT +2 = S3 CHORDS", "ENV = PAGE ENV, 1 OF 2", "shot 1500", "[W3] wait 1000"]},
+  {"id": "pluck", "do": ["K2 -50 = DECAY 60", "K4 -30 = SUSTAIN 0", "[W3] wait 1000"]},
+  {
+   "id": "pad",
+   "do": ["ENV = PAGE ENV 2, 2 OF 2", "K3 -1 = RANGE LONG", "ENV = PAGE ENV, 1 OF 2", "K1 +19 = ATTACK 400", "K4 +80 = SUSTAIN 80", "K3 +2 = RELEASE 1400", "[W3] wait 2000", "shot"]
+  },
+  {
+   "id": "stab",
+   "do": ["ENV = PAGE ENV 2, 2 OF 2", "K3 +1 = RANGE SHORT", "ENV = PAGE ENV, 1 OF 2", "K1 -19 = ATTACK 2", "K2 +70 = DECAY 200", "K4 -80 = SUSTAIN 0", "K3 +15 = RELEASE 200", "[W3] wait 1000", "shot"]
+  },
+  {"id": "listen", "do": ["PLAY = PLAY", "wait 4 bars"]},
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "pluck": {"after": "pluck", "do": ["SEL", "B3"], "bars": 2},
+  "pad": {"after": "pad", "do": ["SEL", "B3"], "bars": 2},
+  "result": {"after": "save", "bars": 2}
+ },
+ "compare": [["pluck", "pad"]],
+ "tries": [
+  {
+   "after": "stab",
+   "do": ["K3 +50 = RELEASE 400", "ENV = PAGE ENV 2, 2 OF 2", "K2 -1 = CURVE LIN", "SELECT -1 = S2 VA VCF", "ENV = PAGE ENV, 1 OF 2", "K2 -35 = DECAY 60"]
+  },
+  {
+   "after": "listen",
+   "do": ["SELECT +2 = D1 SYN KICK", "K1 +5 = ENV S1-S4 ONLY", "K2 +5 = ENV S1-S4 ONLY", "SELECT -2 = S3 CHORDS", "SEQ = STEP ON", "[W4] K3 +4 = DURATION 5"]
+  }
+ ],
+ "text": {
+  "uk": {
+   "title": "Основи обвідних",
+   "short": "Той самий акорд як клацання, як хмара і як удар: чотири ручки, що вирішують, скільки живе нота.",
+   "goal": "Зрозуміти `ATTACK`, `DECAY`, `SUSTAIN` і `RELEASE` на слух і зробити з акорду пружний удар.",
+   "lead": "Обвідна описує гучність ноти від натискання до тиші. Атака це шлях угору, спад веде до рівня утримання, відпускання це хвіст. Три з них час, четверта рівень. Поміняй їх, і той самий тембр стає іншим інструментом.",
+   "result": "Акорд б'є різко, а потім опадає за 200 мс і лишає хвіст залу. Він став довшим за клацання й коротшим за пад: саме стільки, щоб качати.",
+   "steps": {
+    "page": {
+     "h": "Сторінка обвідної",
+     "t": "Вибери акорд і відкрий [[ENV]]. Крива на екрані рухається разом із ручками. Затисни третю клавішу на секунду: удар і коротке тіло."
+    },
+    "pluck": {"h": "Щипок", "t": "`DECAY` 60 мс, `SUSTAIN` 0. Скільки не тримай клавішу, звук клацне й зникне. Так роблять плаки та дрібну перкусію з синтів."},
+    "pad": {
+     "h": "Хмара",
+     "t": "На другій сторінці `RANGE` `LONG` розтягує всі часи вдесятеро. Атака 400 мс, утримання 80, відпускання 1,4 с. Затисни клавішу на дві секунди: акорд підіймається, стоїть і довго відходить.",
+     "tip": "У патерні цей пад ледве чути: крок коротший за атаку, і звук не встигає розкритися."
+    },
+    "stab": {
+     "h": "Удар",
+     "t": "Повернись на `SHORT`: атака 2 мс, спад 200, утримання 0, відпускання 200. Різкий початок, м'який кінець. Це стеб, на якому стоїть половина техно."
+    },
+    "listen": {"h": "У міксі", "t": "Послухай чотири такти. Акорд тепер дихає між бочками, а не сидить на них."},
+    "save": {"h": "Збережи", "t": "Зупини й збережи."}
+   },
+   "mistakes": ["Клацання на початку низького звука: атака 0 мс. Постав 4–10 мс.", "Пад у патерні не чути. Довга атака хоче довгих нот: затисни крок і поверни [[K3]], `DURATION`.", "Ручки нічого не роблять на барабанах: обвідна є тільки в синтів."],
+   "more": ["Постав `RELEASE` 400 і послухай, як акорд накриває наступну бочку.", "Зміни `CURVE` на `LIN`: той самий час, а звук ніби довший.", "Зроби басу спад 60 мс. Лінія стане суха, як перкусія."],
+   "takes": {"pluck": "Щипок", "pad": "Хмара", "result": "Удар у міксі"}
+  },
+  "en": {
+   "title": "Envelope basics",
+   "short": "The same chord as a click, as a cloud and as a hit: four knobs that decide how long a note lives.",
+   "goal": "Get `ATTACK`, `DECAY`, `SUSTAIN` and `RELEASE` by ear and turn the chord into a springy hit.",
+   "lead": "An envelope describes how loud a note is from the press to silence. The attack is the way up, the decay leads down to the sustain level, the release is the tail. Three of them are times, the fourth is a level. Change them and the same tone is another instrument.",
+   "result": "The chord hits hard, falls away in 200 ms and leaves the hall's tail behind. It is longer than a click and shorter than a pad: exactly enough to swing.",
+   "steps": {
+    "page": {
+     "h": "The envelope's page",
+     "t": "Pick the chord and open [[ENV]]. The curve on the screen moves with the knobs. Hold the third key for a second: a hit and a short body."
+    },
+    "pluck": {
+     "h": "A pluck",
+     "t": "`DECAY` 60 ms, `SUSTAIN` 0. However long you hold the key, the sound clicks and is gone. Plucks and small percussion out of synths are made like this."
+    },
+    "pad": {
+     "h": "A cloud",
+     "t": "On the second page `RANGE` `LONG` stretches all the times tenfold. Attack 400 ms, sustain 80, release 1.4 s. Hold the key for two seconds: the chord rises, stands and takes its time to leave.",
+     "tip": "In the pattern you can hardly hear this pad: a step is shorter than the attack, and the sound has no time to open."
+    },
+    "stab": {
+     "h": "A stab",
+     "t": "Back to `SHORT`: attack 2 ms, decay 200, sustain 0, release 200. A sharp start and a soft end. Half of techno stands on this stab."
+    },
+    "listen": {"h": "In the mix", "t": "Listen for four bars. The chord breathes between the kicks now instead of sitting on them."},
+    "save": {"h": "Save it", "t": "Stop and save."}
+   },
+   "mistakes": ["A click at the start of a low sound: the attack is 0 ms. Set 4–10 ms.", "The pad can't be heard in the pattern. A long attack wants long notes: hold the step and turn [[K3]], `DURATION`.", "The knobs do nothing on the drums: only synths have an envelope."],
+   "more": ["Set `RELEASE` to 400 and hear the chord cover the next kick.", "Change `CURVE` to `LIN`: the same time, and the sound seems longer.", "Give the bass a decay of 60 ms. The line turns dry as percussion."],
+   "takes": {"pluck": "A pluck", "pad": "A cloud", "result": "The stab in the mix"}
+  },
+  "ru": {
+   "title": "Основы огибающих",
+   "short": "Один и тот же аккорд как щелчок, как облако и как удар: четыре ручки, которые решают, сколько живёт нота.",
+   "goal": "Понять `ATTACK`, `DECAY`, `SUSTAIN` и `RELEASE` на слух и сделать из аккорда упругий удар.",
+   "lead": "Огибающая описывает громкость ноты от нажатия до тишины. Атака это путь вверх, спад ведёт к уровню удержания, отпускание это хвост. Три из них время, четвёртая уровень. Измени их, и тот же тембр становится другим инструментом.",
+   "result": "Аккорд бьёт резко, опадает за 200 мс и оставляет хвост зала. Он длиннее щелчка и короче пэда: ровно столько, чтобы качать.",
+   "steps": {
+    "page": {
+     "h": "Страница огибающей",
+     "t": "Выбери аккорд и открой [[ENV]]. Кривая на экране движется вместе с ручками. Зажми третью клавишу на секунду: удар и короткое тело."
+    },
+    "pluck": {"h": "Щипок", "t": "`DECAY` 60 мс, `SUSTAIN` 0. Сколько ни держи клавишу, звук щёлкнет и исчезнет. Так делают плаки и мелкую перкуссию из синтов."},
+    "pad": {
+     "h": "Облако",
+     "t": "На второй странице `RANGE` `LONG` растягивает все времена в десять раз. Атака 400 мс, удержание 80, отпускание 1,4 с. Зажми клавишу на две секунды: аккорд поднимается, стоит и долго уходит.",
+     "tip": "В паттерне этот пэд едва слышно: шаг короче атаки, и звук не успевает раскрыться."
+    },
+    "stab": {
+     "h": "Удар",
+     "t": "Вернись на `SHORT`: атака 2 мс, спад 200, удержание 0, отпускание 200. Резкое начало, мягкий конец. На таком стэбе стоит половина техно."
+    },
+    "listen": {"h": "В миксе", "t": "Послушай четыре такта. Аккорд теперь дышит между бочками, а не сидит на них."},
+    "save": {"h": "Сохрани", "t": "Останови и сохрани."}
+   },
+   "mistakes": ["Щелчок в начале низкого звука: атака 0 мс. Поставь 4–10 мс.", "Пэд в паттерне не слышно. Длинная атака хочет длинных нот: зажми шаг и поверни [[K3]], `DURATION`.", "Ручки ничего не делают на барабанах: огибающая есть только у синтов."],
+   "more": ["Поставь `RELEASE` 400 и послушай, как аккорд накрывает следующую бочку.", "Смени `CURVE` на `LIN`: время то же, а звук будто длиннее.", "Сделай басу спад 60 мс. Линия станет сухой, как перкуссия."],
+   "takes": {"pluck": "Щипок", "pad": "Облако", "result": "Удар в миксе"}
+  },
+  "es": {
+   "title": "Fundamentos de las envolventes",
+   "short": "El mismo acorde como chasquido, como nube y como golpe: cuatro mandos que deciden cuánto vive una nota.",
+   "goal": "Entender de oído `ATTACK`, `DECAY`, `SUSTAIN` y `RELEASE`, y convertir el acorde en un golpe elástico.",
+   "lead": "Una envolvente describe el volumen de una nota desde que la pulsas hasta el silencio. El ataque es la subida, la caída lleva al nivel de sostenido, la liberación es la cola. Tres son tiempos y uno es un nivel. Cámbialos y el mismo timbre es otro instrumento.",
+   "result": "El acorde pega fuerte, cae en 200 ms y deja la cola de la sala. Es más largo que un chasquido y más corto que un pad: justo lo que hace falta para mover el cuerpo.",
+   "steps": {
+    "page": {
+     "h": "La página de la envolvente",
+     "t": "Elige el acorde y abre [[ENV]]. La curva de la pantalla se mueve con los mandos. Mantén la tercera tecla un segundo: un golpe y un cuerpo corto."
+    },
+    "pluck": {
+     "h": "Un punteo",
+     "t": "`DECAY` 60 ms, `SUSTAIN` 0. Por mucho que mantengas la tecla, el sonido chasquea y se va. Así se hacen los plucks y la percusión menuda con un sinte."
+    },
+    "pad": {
+     "h": "Una nube",
+     "t": "En la segunda página, `RANGE` `LONG` estira todos los tiempos por diez. Ataque 400 ms, sostenido 80, liberación 1,4 s. Mantén la tecla dos segundos: el acorde sube, se queda y tarda en irse.",
+     "tip": "En el patrón este pad apenas se oye: un paso dura menos que el ataque y el sonido no llega a abrirse."
+    },
+    "stab": {
+     "h": "Un golpe",
+     "t": "Vuelve a `SHORT`: ataque 2 ms, caída 200, sostenido 0, liberación 200. Principio afilado, final suave. Medio techno se apoya en este stab."
+    },
+    "listen": {"h": "En la mezcla", "t": "Escucha cuatro compases. Ahora el acorde respira entre los bombos y no se sienta encima."},
+    "save": {"h": "Guárdalo", "t": "Para y guarda."}
+   },
+   "mistakes": ["Un chasquido al principio de un sonido grave: el ataque está a 0 ms. Pon 4–10 ms.", "El pad no se oye en el patrón. Un ataque largo pide notas largas: mantén el paso y gira [[K3]], `DURATION`.", "Los mandos no hacen nada en las percusiones: solo los sintes tienen envolvente."],
+   "more": ["Pon `RELEASE` a 400 y oye cómo el acorde tapa el siguiente bombo.", "Cambia `CURVE` a `LIN`: el mismo tiempo, y el sonido parece más largo.", "Dale al bajo una caída de 60 ms. La línea se queda seca como una percusión."],
+   "takes": {"pluck": "Un punteo", "pad": "Una nube", "result": "El golpe en la mezcla"}
+  }
+ }
+}

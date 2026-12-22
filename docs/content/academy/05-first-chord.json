@@ -1,1 +1,129 @@
-{"n": 5, "level": 1, "minutes": 12, "hard": 2, "bpm": 132, "key": "A minor", "from": 4, "steps": [{"id": "sound", "do": ["SELECT +2 = S3 CHORDS", "PRESET +6", "W3", "EDIT", "K3 +5", "shot"]}, {"id": "stab", "do": ["SEQ", "W4 W11", "PLAY"]}, {"id": "mix", "do": ["SEL", "K1 -30", "K2 +20", "shot"]}, {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}], "takes": {"result": {"after": "save", "bars": 4}}, "text": {}}
+{
+ "n": 5,
+ "level": 1,
+ "minutes": 12,
+ "hard": 2,
+ "bpm": 132,
+ "key": "A minor",
+ "from": 4,
+ "steps": [
+  {"id": "sound", "do": ["SELECT +2 = S3 CHORDS", "PRESET +6 = PRESET I LUHANSKE", "[W3] wait 1000"]},
+  {
+   "id": "chord",
+   "do": ["EDIT = PAGE OSC, 1 OF 9", "K3 -8 = CHORD 32", "[W3] wait 1000", "K3 +63 = CHORD 95", "[W3] wait 1000", "K3 -55 = CHORD 40", "[W3] wait 1000", "shot"]
+  },
+  {"id": "stab", "do": ["SEQ = STEP ON", "W4 W11 = STEP 11 A2", "shot", "PLAY = PLAY"]},
+  {"id": "hall", "do": ["FX = PAGE HALL, 1 OF 6", "K1 +25 = AMOUNT 25", "shot"]},
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {"dry": {"after": "stab", "bars": 2}, "result": {"after": "save", "bars": 4}},
+ "compare": [["dry", "result"]],
+ "tries": [
+  {"after": "stab", "do": ["[W4] K1 +1 = NOTE A#2", "[W4] K1 -1 = NOTE A2"]},
+  {"after": "chord", "do": ["K3 +10 = CHORD 50", "K1 +10 = INVERSION 52"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Створення першого акорду",
+   "short": "Акорд з однієї клавіші, два удари на такт і зал за ними.",
+   "goal": "Почути, чим мінор відрізняється від мажору, вибрати акорд і поставити його коротким ударом туди, де в біті порожньо.",
+   "lead": "Акорд це кілька нот разом, і саме він каже, сумно тут чи весело. Рушій `CHORDS` будує акорд сам: ти натискаєш одну ноту, а ручка `CHORD` вирішує, що навколо неї. У техно акорд рідко тягнуть. Його кидають коротко, а простір робить решту.",
+   "result": "Темний короткий акорд двічі на такт падає між бочками і лишає за собою зал. Біт нарешті має гармонію, а не лише рух.",
+   "steps": {
+    "sound": {"h": "Акорд під пальцем", "t": "`I LUHANSKE` це різкий акорд із перевантаженням. Затисни третю білу клавішу на секунду: одна клавіша, чотири ноти."},
+    "chord": {
+     "h": "Мінор, мажор, септакорд",
+     "t": "`CHORD` 32 це мінор, 95 мажор: між ними міняється одна нота, а настрій протилежний. 40 це мінорний септакорд, ля, до, мі і соль. Він м'якший за чистий мінор і має всі ноти твоєї мелодії. На ньому й зупинись.",
+     "tip": "Мажор тут сперечається з до в мелодії. Послухай під біт і почуєш."
+    },
+    "stab": {
+     "h": "Два удари",
+     "t": "Новий крок бере останню зіграну ноту, тому просто відкрий сітку й натисни 4 та 11. Обидва кроки стоять повз бочку, і від цього акорд тягне вперед."
+    },
+    "hall": {"h": "Зал за акордом", "t": "`HALL` це велика реверберація. 25 вистачить: чути, що звук пролунав у просторі, але біт ще сухий."},
+    "save": {"h": "Збережи", "t": "Зупини й збережи. У патерні тепер є все: біт, бас, акорд і мелодія."}
+   },
+   "mistakes": ["Акорд звучить низько й брудно: октава має бути −1, а не −2.", "Кроки 4 і 11 взяли іншу ноту: перед сіткою ти зіграв щось іще. Затисни крок і поверни [[K1]] до `NOTE A2`.", "Зал проковтнув біт. Перевір, що `SEND` у бочки й баса 0."],
+   "more": ["Перенеси другий удар з 11 на 12, потім на 10. Шукай місце, де голова кивне сама.", "Поверни `INVERSION` на [[K1]]: ті самі ноти, інша зверху.", "Спробуй `CHORD` 50, це нонакорд, ближче до дип-хаусу."],
+   "takes": {"dry": "Акорд без залу", "result": "Акорд із залом"}
+  },
+  "en": {
+   "title": "Your first chord",
+   "short": "A chord from one key, two hits a bar and a hall behind them.",
+   "goal": "Hear how minor differs from major, choose a chord and place it as a short hit where the beat has room.",
+   "lead": "A chord is several notes at once, and it is the chord that says whether things are sad or merry. The `CHORDS` engine builds it for you: you press one note, and the `CHORD` knob decides what goes round it. Techno seldom lets a chord ring. It throws it in, short, and leaves the rest to the space.",
+   "result": "A dark, short chord lands between the kicks twice a bar and leaves a hall behind it. The beat has harmony now, and not only movement.",
+   "steps": {
+    "sound": {"h": "A chord under one finger", "t": "`I LUHANSKE` is a sharp, overdriven chord. Hold the third white key for a second: one key, four notes."},
+    "chord": {
+     "h": "Minor, major, seventh",
+     "t": "`CHORD` 32 is minor, 95 is major: one note changes and the mood turns round. 40 is a minor seventh, A, C, E and G. It is softer than plain minor and holds every note of your melody. Stop there.",
+     "tip": "Major quarrels with the C in the melody. Play it over the beat and you will hear it."
+    },
+    "stab": {
+     "h": "Two hits",
+     "t": "A new step takes the last note you played, so open the grid and press 4 and 11. Both are off the kick, and that is what makes the chord pull forward."
+    },
+    "hall": {"h": "A hall behind the chord", "t": "`HALL` is a big reverb. 25 is enough: you hear that the sound happened in a space, and the beat is still dry."},
+    "save": {"h": "Save it", "t": "Stop and save. The pattern has everything now: a beat, a bass, a chord and a melody."}
+   },
+   "mistakes": ["The chord sounds low and muddy: the octave should be −1, not −2.", "Steps 4 and 11 took another note: you played something else before opening the grid. Hold the step and turn [[K1]] to `NOTE A2`.", "The hall swallowed the beat. Check that `SEND` is 0 on the kick and the bass."],
+   "more": ["Move the second hit from 11 to 12, then to 10. Look for the place where your head nods by itself.", "Turn `INVERSION` on [[K1]]: the same notes, a different one on top.", "Try `CHORD` 50, a ninth, closer to deep house."],
+   "takes": {"dry": "The chord without the hall", "result": "The chord with the hall"}
+  },
+  "ru": {
+   "title": "Создание первого аккорда",
+   "short": "Аккорд с одной клавиши, два удара на такт и зал за ними.",
+   "goal": "Услышать, чем минор отличается от мажора, выбрать аккорд и поставить его коротким ударом туда, где в бите пусто.",
+   "lead": "Аккорд это несколько нот вместе, и именно он говорит, грустно тут или весело. Движок `CHORDS` строит аккорд сам: ты нажимаешь одну ноту, а ручка `CHORD` решает, что будет вокруг неё. В техно аккорд редко тянут. Его бросают коротко, остальное делает пространство.",
+   "result": "Тёмный короткий аккорд дважды за такт падает между бочками и оставляет за собой зал. У бита наконец есть гармония, а не только движение.",
+   "steps": {
+    "sound": {"h": "Аккорд под пальцем", "t": "`I LUHANSKE` это резкий аккорд с перегрузом. Зажми третью белую клавишу на секунду: одна клавиша, четыре ноты."},
+    "chord": {
+     "h": "Минор, мажор, септаккорд",
+     "t": "`CHORD` 32 это минор, 95 мажор: меняется одна нота, а настроение противоположное. 40 это минорный септаккорд, ля, до, ми и соль. Он мягче чистого минора и содержит все ноты твоей мелодии. На нём и остановись.",
+     "tip": "Мажор здесь спорит с до в мелодии. Послушай под бит и услышишь."
+    },
+    "stab": {
+     "h": "Два удара",
+     "t": "Новый шаг берёт последнюю сыгранную ноту, поэтому открой сетку и нажми 4 и 11. Оба шага стоят мимо бочки, и от этого аккорд тянет вперёд."
+    },
+    "hall": {"h": "Зал за аккордом", "t": "`HALL` это большая реверберация. 25 хватит: слышно, что звук прозвучал в пространстве, но бит ещё сухой."},
+    "save": {"h": "Сохрани", "t": "Останови и сохрани. Теперь в паттерне есть всё: бит, бас, аккорд и мелодия."}
+   },
+   "mistakes": ["Аккорд звучит низко и грязно: октава должна быть −1, а не −2.", "Шаги 4 и 11 взяли другую ноту: перед сеткой ты сыграл что-то ещё. Зажми шаг и поверни [[K1]] до `NOTE A2`.", "Зал проглотил бит. Проверь, что `SEND` у бочки и баса 0."],
+   "more": ["Перенеси второй удар с 11 на 12, потом на 10. Ищи место, где голова кивнёт сама.", "Поверни `INVERSION` на [[K1]]: те же ноты, сверху другая.", "Попробуй `CHORD` 50, это нонаккорд, ближе к дип-хаусу."],
+   "takes": {"dry": "Аккорд без зала", "result": "Аккорд с залом"}
+  },
+  "es": {
+   "title": "Tu primer acorde",
+   "short": "Un acorde con una sola tecla, dos golpes por compás y una sala detrás.",
+   "goal": "Oír en qué se diferencian menor y mayor, elegir un acorde y ponerlo como un golpe corto donde el ritmo deja sitio.",
+   "lead": "Un acorde son varias notas a la vez, y es él quien dice si la cosa es triste o alegre. El motor `CHORDS` lo construye por ti: pulsas una nota y el mando `CHORD` decide qué va alrededor. El techno casi nunca deja sonar un acorde largo. Lo lanza corto, y el espacio hace lo demás.",
+   "result": "Un acorde oscuro y corto cae dos veces por compás entre los bombos y deja una sala detrás. El ritmo ya tiene armonía y no solo movimiento.",
+   "steps": {
+    "sound": {
+     "h": "Un acorde bajo un dedo",
+     "t": "`I LUHANSKE` es un acorde cortante y saturado. Mantén la tercera tecla blanca un segundo: una tecla, cuatro notas."
+    },
+    "chord": {
+     "h": "Menor, mayor, séptima",
+     "t": "`CHORD` 32 es menor, 95 es mayor: cambia una sola nota y el ánimo se da la vuelta. 40 es un menor con séptima: la, do, mi y sol. Es más suave que el menor a secas y tiene todas las notas de tu melodía. Quédate ahí.",
+     "tip": "El mayor se pelea con el do de la melodía. Tócalo sobre el ritmo y lo oirás."
+    },
+    "stab": {
+     "h": "Dos golpes",
+     "t": "Un paso nuevo toma la última nota que has tocado, así que abre la rejilla y pulsa 4 y 11. Los dos caen fuera del bombo, y por eso el acorde tira hacia delante."
+    },
+    "hall": {
+     "h": "Una sala detrás del acorde",
+     "t": "`HALL` es una reverberación grande. Con 25 basta: se oye que el sonido ha ocurrido en un espacio y el ritmo sigue seco."
+    },
+    "save": {"h": "Guárdalo", "t": "Para y guarda. El patrón ya lo tiene todo: ritmo, bajo, acorde y melodía."}
+   },
+   "mistakes": ["El acorde suena grave y turbio: la octava tiene que ser −1, no −2.", "Los pasos 4 y 11 han cogido otra nota: tocaste algo más antes de abrir la rejilla. Mantén el paso y gira [[K1]] hasta `NOTE A2`.", "La sala se ha tragado el ritmo. Comprueba que el `SEND` del bombo y del bajo está a 0."],
+   "more": ["Mueve el segundo golpe del 11 al 12 y luego al 10. Busca el sitio en que la cabeza se mueve sola.", "Gira `INVERSION` en [[K1]]: las mismas notas, con otra arriba.", "Prueba `CHORD` 50, un acorde de novena, más cerca del deep house."],
+   "takes": {"dry": "El acorde sin sala", "result": "El acorde con sala"}
+  }
+ }
+}

@@ -1,0 +1,216 @@
+{
+ "title": "Academia",
+ "description": "Academia Terykons: lecciones prácticas de música electrónica en la FM-1. Seis niveles, del primer ritmo a un directo. Cada lección se puede tocar en el navegador.",
+ "lead": "Lecciones que te dejan música hecha. Cada paso está comprobado en el firmware Terykons: qué pulsar, qué muestra la pantalla, qué se oye. Síguelas en tu FM-1 o aquí mismo, en el emulador.",
+ "how_h": "Cómo funciona",
+ "how": [
+  "Cada lección tiene un objetivo, valores exactos y una grabación del resultado. Escucha primero adónde vas.",
+  "Pulsa **Empezar la lección**: se enciende una FM-1 junto al texto y un anillo señala qué tocar. El paso cuenta cuando la FM-1 lo ha hecho de verdad.",
+  "El nivel 1 construye un solo patrón: ritmo, bajo, melodía y acorde. Hazlo en orden."
+ ],
+ "begin": "Empezar por la primera",
+ "level": "Nivel {n}",
+ "lesson": "Lección {n}",
+ "levels": [
+  {
+   "h": "Principiante",
+   "t": "Un primer ritmo, un bajo, una melodía y un acorde. Al final tienes un patrón que da gusto enseñar.",
+   "list": [
+    "Tu primer ritmo en 10 minutos",
+    "Fundamentos de la programación de batería",
+    "Tu primera línea de bajo",
+    "Crear una melodía",
+    "Tu primer acorde",
+    "Trabajar con presets",
+    "Fundamentos del filtro",
+    "Fundamentos de las envolventes",
+    "Fundamentos del LFO",
+    "Tu primer patrón terminado"
+   ]
+  },
+  {
+   "h": "Diseño de sonido",
+   "t": "Sonidos desde cero: bombo, bajo, pads, metal. Al final tienes un preset propio.",
+   "list": [
+    "Un bombo analógico con peso",
+    "Subgrave profundo",
+    "Un bajo FM bien gordo",
+    "El bajo acid clásico",
+    "Un pad ambient con aire",
+    "Un drone industrial oscuro",
+    "Acordes house con música",
+    "Percusión FM metálica",
+    "Un sinte estéreo muy ancho",
+    "Tu propio preset desde cero"
+   ]
+  },
+  {
+   "h": "Ritmo y secuenciador",
+   "t": "Swing, ratchets, condiciones, bloqueos: cuando dieciséis pasos dejan de ser una rejilla.",
+   "list": [
+    "Swing y velocidad",
+    "Microtiempo y groove humano",
+    "Ratchets y redobles",
+    "Fills y transiciones en vivo",
+    "Azar y música generativa",
+    "Bloqueos de parámetros",
+    "Otros sonidos en cada paso",
+    "Probabilidad y condiciones",
+    "Un ritmo electro quebrado",
+    "Secuencias de techno hipnótico"
+   ]
+  },
+  {
+   "h": "Mezcla",
+   "t": "Un sitio para cada sonido: graves, profundidad, compresión, volumen.",
+   "list": [
+    "Bombo y bajo en paz",
+    "Configurar el sidechain",
+    "Los graves en orden",
+    "Profundidad y estéreo",
+    "Reverb sin barro",
+    "Eco dub",
+    "Saturación y calidez",
+    "El compresor GLUE",
+    "EQ en el máster",
+    "Mezclar un tema dentro de la FM-1"
+   ]
+  },
+  {
+   "h": "Hacer música",
+   "t": "Siete estilos, de un patrón vacío a una canción.",
+   "list": [
+    "Club house de principio a fin",
+    "Techno hipnótico",
+    "Ambient y drone",
+    "Electro de Detroit",
+    "Acid techno",
+    "Hard techno",
+    "Industrial y schranz",
+    "Intro y breakdown",
+    "Subida y drop",
+    "Una pieza entera en Song Mode"
+   ]
+  },
+  {
+   "h": "Directo y conexiones",
+   "t": "Escenas, macros, grupos de mute, un ordenador y amigos al lado.",
+   "list": [
+    "Dos escenas",
+    "Morphing con música",
+    "Tus propias macros",
+    "Tocar con grupos de mute",
+    "Preparar un directo",
+    "Ocho pistas en el DAW",
+    "En sincronía con Ableton Live",
+    "Ableton Link por USB",
+    "Ableton Link por Wi-Fi",
+    "Una jam con varios aparatos"
+   ]
+  }
+ ],
+ "f": {
+  "minutes": "Tiempo",
+  "min": "{n} min",
+  "hard": "Dificultad",
+  "hards": [
+   "fácil",
+   "asequible",
+   "pide trabajo"
+  ],
+  "bpm": "Tempo",
+  "key": "Tonalidad",
+  "keys": {
+   "A minor": "la menor"
+  },
+  "tracks": "Pistas"
+ },
+ "goal_h": "Objetivo",
+ "listen_h": "Qué vas a conseguir",
+ "compare_h": "Oye la diferencia",
+ "others_h": "Más para escuchar",
+ "steps_h": "Paso a paso",
+ "legend": "[[W1]]–[[W16]] son las teclas blancas de izquierda a derecha, [[B1]]–[[B11]] las negras. [[K1]]–[[K4]] son los mandos KNOB1–KNOB4.",
+ "from_n": "Esta lección empieza donde acabó la [lección {n}]({to}): ese patrón debe estar en tu FM-1. El emulador de esta página ya lo tiene.",
+ "from_0": "Esta lección empieza en una FM-1 nueva. En la tuya, usa el patrón 7: está vacío y las demos siguen intactas.",
+ "before_h": "Lo que ya hay en el patrón",
+ "after_h": "El patrón después de la lección",
+ "grid_note": "Una casilla viva suena fuerte, una más oscura suena suave. Los números de arriba son los pasos.",
+ "values_h": "Valores exactos",
+ "sounds_h": "Motores y sonidos",
+ "th": [
+  "Pista",
+  "Página",
+  "Parámetro",
+  "Valor",
+  "Motor",
+  "Preset"
+ ],
+ "all_t": "todas",
+ "mistakes_h": "Errores típicos",
+ "more_h": "Sigue probando",
+ "prev": "Lección anterior",
+ "next": "Lección siguiente",
+ "all": "Todas las lecciones",
+ "tip": "Consejo",
+ "shot": "La pantalla de la FM-1 en el paso «{h}»",
+ "fail": "El archivo no se ha cargado. Revisa la conexión y pulsa otra vez.",
+ "emu_h": "Una FM-1 aquí mismo",
+ "emu_t": "El firmware Terykons de verdad en tu navegador. El sonido se enciende con la lección. Tu emulador guardado se queda como estaba.",
+ "emu_name": "Emulador de la FM-1",
+ "do": {
+  "press": "pulsa {c}",
+  "play": "Ponlo en marcha: {c}",
+  "stop": "Páralo: {c}",
+  "play_notes": "toca {c}",
+  "turn_r": "gira {c} a la derecha",
+  "turn_l": "gira {c} a la izquierda",
+  "to": "hasta {v}",
+  "hold": "mantén {c}",
+  "and": " y ",
+  "hold_for": "Mantén {c} unos {s} s",
+  "listen": "Escucha {n}",
+  "listen_ms": "Escucha",
+  "rest": "Silencio: gira {c} {n}",
+  "clicks": "clic|clics",
+  "bars": "compás|compases",
+  "times": "vez|veces"
+ },
+ "lab": {
+  "start": "Empezar la lección",
+  "cont": "Seguir desde el paso {n}",
+  "over": "Empezar de nuevo",
+  "loading": "Encendiendo la FM-1",
+  "busy": "Un momento",
+  "stepof": "Paso {n} de {m}",
+  "back": "Atrás",
+  "next": "Siguiente",
+  "skip": "Saltar el paso",
+  "tap": "El navegador espera un toque. Pulsa aquí y la FM-1 sonará.",
+  "again": "Repetir el paso",
+  "show": "Enséñame",
+  "enough": "Basta",
+  "restart": "Lección desde el principio",
+  "close": "Cerrar el emulador",
+  "finish": "Terminar",
+  "done": "Paso hecho",
+  "end": "Lección terminada",
+  "end_t": "La FM-1 se queda aquí: sigue tocando o pasa a la siguiente lección.",
+  "was": "Antes",
+  "now": "Ahora",
+  "ab": "Compara",
+  "was_t": "Así sonaba el patrón al empezar la lección. Lo que gires ahora no se guarda. Vuelve con el botón «Ahora».",
+  "value": "Ahora {v}",
+  "extra": "Sobra un paso: {n}. Pulsa su tecla otra vez y se apaga.",
+  "wrong": "En el paso {n} hay otra nota. Gira SELECT hasta ese paso y toca {k}.",
+  "stray": "En el paso {n} sobra una nota. Pulsa «Repetir el paso» y grábalo otra vez.",
+  "rest": "Escucha",
+  "silent": "No suena nada: pulsa PLAY.",
+  "hold": "Ese botón ya está sujeto. Haz lo otro.",
+  "fail": "El emulador no se ha encendido. Recarga la página o ábrela en otro navegador: Chrome, Edge, Firefox o Safari."
+ },
+ "prog": {
+  "done": "Hecha",
+  "at": "Paso {n} de {m}"
+ }
+}

@@ -9,7 +9,11 @@
  *   await fm1.waitFor({ playing: true });      // the FM-1 plays: whoever pressed PLAY
  *   await fm1.press("SEQ"); await fm1.turn("KNOB1", -5); await fm1.press("W1", 200);
  *   await fm1.loadPattern(bytes, 1); await fm1.reset(); fm1.mute(true); fm1.close();
- *   const off = fm1.on("said", ({ text }) => ...);      // events: said, state, frame, ready
+ *   await fm1.keep("a"); await fm1.back("a");  // the whole FM-1 as it was, sound and all (lesson_worklet.js)
+ *   await fm1.run([[0, "enc", 0, 3], [400]]);  // input played at once and unheard, by the FM-1's own clock
+ *   const fm1 = new Lesson(iframe, { from: { settings, files } });   // an FM-1 that has something in it already
+ *   fm1.stick(["HOME"]);                       // one click holds these down, another lets go (for one hand and a mouse)
+ *   const off = fm1.on("said", ({ text }) => ...);      // events: said, state, frame, ready, input
  *
  * CONTROLS  FX SEL ENV LFO EDIT GLO HOME SAVE ARP SEQ PLAY REC OCT- OCT+, MASTER SELECT PRESETS ALGORITHM KNOB1..KNOB4,
  *           the white keys W1..W16 and the black B1..B11, from the left.
@@ -18,7 +22,7 @@
  *           knob's value, PLAY, STOP). Saved patterns are read and written as files (companion/companion.js).
  * CONDITIONS (waitFor) all of the fields given:
  *   playing: true|false   page: "MIXER"   track: "D1"   stepMode: true|false   recording: true|false
- *   steps: [1, 5, 9, 13]  the steps on, of the 16 on the keys (step mode on HOME), exactly these
+ *   steps: [1, 5, 9, 13]  the steps on, of the 16 on the keys (step mode, its grid on the screen), exactly these
  *   light: "SAVE", is: "lit"|"blinking"|"off"
  *   said: "STEP ON"       heard since waitFor began; match: "^TEMPO 1[34]" a regular expression
  *   any: [cond, cond]     or a function (state, event) => boolean
@@ -39,7 +43,8 @@ const CSS = `
 @media (prefers-reduced-motion: no-preference) { .hit.lesson { animation: lesson 1.1s ease-in-out infinite alternate; } }
 @keyframes lesson { to { box-shadow: 0 0 0 7px #ffd23f, 0 0 30px 14px rgba(255, 210, 63, .35); } }
 body { padding: 0 !important; background: none !important; }
-body > header, .speak, .turn, #session, #session + .sr, #reset, .midi, .cpu { display: none !important; }`;
+body > header, #tk-head, #tk-foot, .speak, .turn, #session, #session + .sr, #reset, .midi, .cpu { display: none !important; }`;
+const ROLE = { SELECT: 0, ALGORITHM: 1, PRESETS: 2, KNOB1: 3, KNOB2: 4, KNOB3: 5, KNOB4: 6 };   // the worklet's encoders
 let count = 0;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -53,10 +58,27 @@ function where(control) {                  // a control's name -> the group of t
   throw new Error(`no control ${control}`);
 }
 
+/* controls held -> the masks the worklet takes */
+export function masks(controls) {
+  let buttons = 0, keys = 0;
+  for (const c of controls) { const w = where(c); if (w.btn !== undefined) buttons |= 1 << w.btn; else keys |= 1 << w.key; }
+  return { buttons, keys };
+}
+export const role = (knob) => ROLE[knob];
+export function named(mask, kind) {         // a mask -> the controls' names
+  if (kind === "buttons") return Object.keys(BIT).filter((n) => mask >>> BIT[n] & 1);
+  return [...WHITE.map((k, i) => (mask >>> k & 1 ? `W${i + 1}` : "")), ...BLACK.map((k, i) => (mask >>> k & 1 ? `B${i + 1}` : ""))].filter(Boolean);
+}
+
 export class Lesson {
-  constructor(frame, { url = EMU } = {}) {
+  constructor(frame, { url = EMU, from = null } = {}) {
     this.frame = frame;
     this.url = url;
+    this.from = from;                      // { settings: bytes, files: { index: bytes } }: what the FM-1 has in it when it starts
+    this.ops = new Map();
+    this.seq = 0;
+    this.held = new Set();                 // the controls down now, whoever holds them
+    this.sticky = new Set();
     this.id = ++count;
     this.handlers = new Map();
     this.node = this.ac = null;
@@ -67,6 +89,8 @@ export class Lesson {
   load() {
     this.state = { on: false, playing: false, recording: false, stepMode: false, page: "", track: "", steps: null, said: "" };
     this.lit = {};                         // a light: { on, at (last lit), changes }
+    this.kept = new Map();                 // what keep() kept: the state read then
+    this.shown = null;
     this.quiet = 0;
     return new Promise((resolve, reject) => {
       this.frame.addEventListener("load", () => {
@@ -81,7 +105,8 @@ export class Lesson {
     const w = this.win, me = this;
     for (const f of ["switchOn", "holdDown", "letGo", "turn", "send", "loadStore", "saveStore"])
       if (typeof w[f] !== "function") throw new Error(`not the emulator's page as this bridge knows it: no ${f}()`);
-    w.loadStore = () => ({});              // a fresh FM-1 each time; the visitor's own saved one stays as it is
+    const first = this.from && this.from.settings;       // a fresh FM-1 each time, or from: the visitor's own stays as it is
+    w.loadStore = () => (first ? { 0: first.slice().buffer } : {});
     w.saveStore = () => {};
     const db = w.IDBFactory.prototype, open = db.open, own = `lesson${this.id}-`;    // the same for the patterns, which
     db.open = function (name, ...v) { return open.call(this, own + name, ...v); };   // the emulator's part "data" keeps
@@ -90,9 +115,23 @@ export class Lesson {
     w.AudioContext = class extends Context {      // (resumed at once, still inside the click: Safari asks for that)
       constructor(...a) { super(...a); me.ac = this; this.resume().catch(() => {}); }
     };
-    w.AudioWorkletNode = class extends Node {
-      constructor(...a) { super(...a); me.node = this; this.port.addEventListener("message", (e) => me.message(e.data)); }
+    const port = w.AudioWorklet.prototype, add = port.addModule;       // the worklet's side of this file, after the emulator's parts
+    port.addModule = function (url, ...more) {
+      const p = add.call(this, url, ...more);
+      return /(^|\/)app_worklet\.js/.test(url) ? p.then(() => add.call(this, new URL("lesson_worklet.js", import.meta.url).href)) : p;
     };
+    w.AudioWorkletNode = class extends Node {
+      constructor(...a) {
+        super(...a);
+        me.node = this;
+        me.out = this.context.createGain();
+        this.port.addEventListener("message", (e) => me.message(e.data));
+        const post = this.port.postMessage.bind(this.port);
+        this.port.postMessage = (m, ...more) => { me.input(m); post(m, ...more); };
+      }
+      connect(to, ...more) { super.connect(me.out); return me.out.connect(to, ...more); }     // (a gain of its own, for run)
+    };
+    for (const type of ["pointerdown", "keydown", "click"]) this.doc.addEventListener(type, (e) => this.grab(e), true);
     this.doc.head.append(Object.assign(this.doc.createElement("style"), { textContent: CSS }));
     const fit = () => { this.frame.style.height = `${this.doc.body.scrollHeight}px`; };
     new w.ResizeObserver(fit).observe(this.doc.body);
@@ -105,11 +144,89 @@ export class Lesson {
       this.win.switchOn();
     }
     await this.waitFor((s) => s.on, { timeout: 20000 });
+    if (this.from && this.from.files && !this.filled) {            // (the pattern on the screen would be saved over its file: another first)
+      this.filled = true;
+      this.hush(true);
+      const files = Object.entries(this.from.files), pattern = files.map(([i]) => +i).find((i) => i < 16);
+      if (pattern !== undefined) await this.choosePattern(pattern === 15 ? 1 : pattern + 2);
+      for (const [i, bytes] of files) await this.files.write(+i, bytes);
+      if (pattern !== undefined) await this.choosePattern(pattern + 1);
+      await sleep(300);
+      this.hush(false);
+    }
   }
   send(m) { this.node.port.postMessage(m); }
+  /* what goes to the FM-1 from the panel, the keyboard or this file: event "input", { down, up, knob, n } */
+  input(m) {
+    if (m.type === "enc") { this.emit("input", { knob: Object.keys(ROLE).find((k) => ROLE[k] === m.role), n: m.n }); return; }
+    if (m.type !== "buttons" && m.type !== "keys") return;
+    const now = named(m.mask, m.type), mine = (c) => (m.type === "buttons") === (c in BIT);
+    const down = now.filter((c) => !this.held.has(c)), up = [...this.held].filter((c) => mine(c) && !now.includes(c));
+    for (const c of up) this.held.delete(c);
+    for (const c of down) this.held.add(c);
+    if (down.length || up.length) this.emit("input", { down, up });
+  }
+  /* sticky controls: held by one click (or Enter), let go by the next */
+  stick(controls = []) {
+    for (const c of this.sticky) if (!controls.includes(c)) this.up(c);
+    this.sticky = new Set(controls);
+  }
+  grab(e) {
+    if (!this.sticky.size || e.type === "keydown" && ![" ", "Enter"].includes(e.key)) return;
+    for (const c of this.sticky) {
+      if (!this.target(c).hit.contains(e.target)) continue;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const now = performance.now(), after = e.type === "click" && now - (this.grabbed || -1e9) < 1000;
+      if (e.type !== "click") this.grabbed = now;                // (a click with no pointer before it is a screen reader's)
+      if (e.repeat || after) return;
+      if (this.held.has(c)) this.up(c); else this.down(c);
+      return;
+    }
+  }
+  release() {                              // everything let go
+    this.stick();
+    this.win.letGoKeys();
+    for (const c of [...this.held]) this.up(c);
+  }
+
+  /* ---- the whole FM-1 kept, put back; input played at once (lesson_worklet.js) */
+  op(m) {
+    const seq = ++this.seq;
+    return new Promise((resolve, reject) => { this.ops.set(seq, resolve); this.gone = reject; this.send({ type: "app", part: "lesson", seq, ...m }); });
+  }
+  async keep(id) { await this.op({ op: "keep", id }); this.kept.set(id, { ...this.state }); }
+  drop(id) { if (id === undefined) this.kept.clear(); else this.kept.delete(id); return this.op({ op: "drop", id }); }
+  async back(id) {
+    if (!this.kept.has(id)) throw new Error(`nothing kept as ${id}`);
+    this.release();
+    await sleep(60);
+    await this.op({ op: "back", id });
+    this.win.syncButtons();
+    this.lit = {};
+    this.stopped = 0;
+    this.set({ ...this.kept.get(id), on: true });
+    const knob = this.target("MASTER").hit;                         // (MASTER is where the visitor's is)
+    this.send({ type: "master", value: Math.round(+knob.getAttribute("aria-valuenow") * 40.96) });
+    this.ask();
+  }
+  async run(events) {
+    this.release();
+    this.hush(true);
+    this.running = true;
+    try { await this.op({ op: "run", events, hello: HELLO }); } finally { this.running = false; this.hush(false); }
+    this.ask();
+  }
+  hush(on) { if (this.out) this.out.gain.setTargetAtTime(on ? 0 : 1, this.ac.currentTime, on ? .003 : .02); }
 
   /* ---- what the FM-1 shows and says */
   message(m) {
+    if (m.type === "app" && m.part === "lesson") {
+      const f = this.ops.get(m.done);
+      this.ops.delete(m.done);
+      if (f) f(m.ok);
+      return;
+    }
     if (m.type === "app" && m.part === "midi") {
       for (const msg of m.msgs || []) for (const f of this.midi || []) f({ data: msg });
       return;
@@ -138,11 +255,11 @@ export class Lesson {
     if (m.said) this.hear(m);
     this.emit("frame", m);
   }
-  /* step mode on HOME: a lit white key is a step on, but the one playing, which is the other way round: a set of
+  /* step mode on its own page (SEQ; HOME before 1.6): a lit white key is a step on, but the one playing, which is the other way round: a set of
    * lights seen twice in a row at rest, or the steps lit most of the time while it plays */
   steps(keys, now) {
     const s = this.state;
-    if (!s.stepMode || s.page !== "HOME") { this.seen = []; if (s.steps) this.set({ steps: null }); return; }
+    if (!s.stepMode || !/^(HOME|SEQ)$/.test(s.page)) { this.seen = []; if (s.steps) this.set({ steps: null }); return; }
     const span = s.playing ? 1500 : 120;
     this.seen = [...(this.seen || []).filter((x) => now - x.at < span), { at: now, keys }];
     if (now - this.seen[0].at < span * 0.6) return;
@@ -163,13 +280,13 @@ export class Lesson {
       else keep.push(...whole);
       this.said(text);
     }
-    m.said = Uint8Array.from(keep);
+    m.said = Uint8Array.from(this.running ? [] : keep);
   }
   said(text) {
     const s = this.state, all = /\. TRACK (\w\d)\. TEMPO (\d+)\. PAGE (.+?)\. PRESET (.+?)(?:\. MIDI IN|$)/.exec(text);
     let m;
     if (all) this.set({ track: all[1], tempo: +all[2], page: all[3], preset: all[4] });
-    else if ((m = /^PAGE (.+?)(?:, \d+ OF \d+)?$/.exec(text))) this.set({ page: m[1] });
+    else if ((m = /^PAGE (.*?[A-Z].*?)(?:, \d+ OF \d+)?$/.exec(text))) this.set({ page: m[1] });     // (PAGE 2 is the steps 17 to 32)
     else if ((m = /^HOME (\w\d)$/.exec(text))) this.set({ page: "HOME", track: m[1] });
     else if ((m = /^TEMPO (\d+)$/.exec(text))) this.set({ tempo: +m[1] });
     else if (/^PLAY( LINK| MIDI CLOCK)?$/.test(text)) { this.stopped = 0; this.set({ playing: true }); }
@@ -229,9 +346,11 @@ export class Lesson {
     return { ...c, hit: this.doc.querySelectorAll("#controls > [role=group]")[c.group].children[c.i] };
   }
   highlight(...controls) {
+    const were = String(this.shown || "");
     for (const h of this.doc.querySelectorAll(".hit.lesson")) h.classList.remove("lesson");
     for (const c of controls) this.target(c).hit.classList.add("lesson");
-    if (!controls.length) return;          // on a phone the panel is wider than the page: scrolled to the first
+    this.shown = controls;
+    if (!controls.length || String(controls) === were) return;     // on a phone the panel is wider than the page: scrolled to the first
     const box = this.doc.querySelector(".devicebox"), hit = this.target(controls[0]).hit;
     box.scrollTo({ left: hit.offsetLeft + hit.offsetWidth / 2 - box.clientWidth / 2,
                    behavior: this.win.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
@@ -300,8 +419,11 @@ export class Lesson {
   }
   close() {
     clearInterval(this.hello);
+    this.ops.clear();
+    this.filled = false;
+    if (this.gone) { this.gone(new Error("closed")); this.gone = null; }
     if (this.ac) this.ac.close().catch(() => {});
-    this.node = this.ac = this.companion = this.midi = null;
+    this.node = this.ac = this.out = this.companion = this.midi = null;
     this.state.on = false;
   }
 }

@@ -1,1 +1,185 @@
-{"n": 4, "level": 1, "minutes": 15, "hard": 2, "bpm": 132, "key": "A minor", "from": 3, "steps": [{"id": "sound", "do": ["SELECT +3 = S4 STRING", "ALGORITHM +6", "PRESET +7", "W3 W5 W6 W7 W9"]}, {"id": "line", "do": ["K3 +16", "REC = REC STEP 1", "SELECT +2", "W10", "SELECT +2", "W10", "SELECT +2", "W12", "SELECT +2", "W10", "SELECT +2", "W9", "SELECT +3", "W10", "SELECT +2", "W10", "SELECT +2", "W12", "SELECT +2", "W14", "REC = REC OFF", "PLAY", "shot"]}, {"id": "echo", "do": ["SEL", "K1 -40", "FX", "FX", "FX", "K1 +20"]}, {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}], "takes": {"result": {"after": "save", "bars": 4}}, "text": {}}
+{
+ "n": 4,
+ "level": 1,
+ "minutes": 15,
+ "hard": 2,
+ "bpm": 132,
+ "key": "A minor",
+ "from": 3,
+ "steps": [
+  {"id": "sound", "do": ["SELECT +3 = S4 STRING", "ALGORITHM +6 = ALGO PHASE DIST", "PRESET +7 = PRESET I SYDOROVE", "W3 W5 W6 W7 W9"]},
+  {"id": "length", "do": ["K3 +16 = LENGTH 32"]},
+  {
+   "id": "question",
+   "do": ["REC = REC STEP 1", "SELECT +2 = REC STEP 3", "W10 = REC STEP 4", "SELECT +2 = REC STEP 6", "W10 = REC STEP 7", "SELECT +2 = REC STEP 9", "W12 = REC STEP 10", "SELECT +2 = REC STEP 12", "W10 = REC STEP 13", "SELECT +2 = REC STEP 15", "W9 = REC STEP 16"]
+  },
+  {
+   "id": "answer",
+   "do": ["SELECT +3 = REC STEP 19", "W10 = REC STEP 20", "SELECT +2 = REC STEP 22", "W10 = REC STEP 23", "SELECT +2 = REC STEP 25", "W12 = REC STEP 26", "SELECT +2 = REC STEP 28", "W14 = REC STEP 29", "REC = REC OFF"]
+  },
+  {"id": "listen", "do": ["PLAY = PLAY", "SEQ = STEP ON", "SEQ = S4 NOTES", "OCT- = PAGE 1", "shot", "OCT+ = PAGE 2", "wait 2 bars"]},
+  {"id": "mix", "do": ["SEL = PAGE MIXER, 1 OF 5", "K1 -30 = VOL S4 70"]},
+  {"id": "dry", "do": ["SELECT -2 = S2 VA VCF", "K2 -100 = SEND S2 0%", "SELECT +3 = D1 SYN KICK", "K2 -100 = SEND D1 0%"]},
+  {"id": "echo", "do": ["FX = PAGE HALL, 1 OF 6", "FX = PAGE TAPE, 2 OF 6", "FX = PAGE ECHO, 3 OF 6", "K1 +40 = AMOUNT 40", "shot"]},
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {"dry": {"after": "mix", "bars": 4}, "result": {"after": "save", "bars": 4}},
+ "compare": [["dry", "result"]],
+ "tries": [
+  {"after": "echo", "do": ["K3 +20 = FEEDBACK 55"]},
+  {"after": "listen", "do": ["[W12] K2 -41 = VELOCITY 60", "[W12] K1 -2 = NOTE D4"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Створення мелодії",
+   "short": "Питання на такт, відповідь на такт, п'ять нот і луна, що грає третю партію.",
+   "goal": "Вигадати двотактову мелодію в ля мінорі, записати її і дати їй луну, не зачепивши низ.",
+   "lead": "Для техно мелодія це кілька нот, які повертаються. Тут їх чотири: ля, до, соль і мі. Перший такт ставить питання й опускається, другий починається так само, але підіймається. Через це два такти чути як одну фразу.",
+   "result": "Коротка різка фраза стрибає між ударами бочки, луна повторює її з запізненням і заповнює паузи. Бас і бочка лишаються сухими.",
+   "steps": {
+    "sound": {
+     "h": "Голос для мелодії",
+     "t": "На `S4` стоїть струна, а тут потрібне щось зліше. `PHASE DIST` це рушій у дусі цифрових синтів вісімдесятих, `I SYDOROVE` на ньому ріже мікс, як пилка. Зіграй білі 3, 5, 6, 7, 9: ля, до, ре, мі, соль. З цих п'яти нот фальшива мелодія не вийде.",
+     "tip": "Октава вже −1: FM-1 пам'ятає її з уроку про бас."
+    },
+    "length": {"h": "Два такти", "t": "На головній сторінці [[K3]] це довжина доріжки. З 32 кроків вийдуть питання й відповідь."},
+    "question": {"h": "Питання", "t": "Ноти стоять через дві паузи, і мелодія щоразу зсувається відносно бочки. Ля, ля, до, ля, соль: лінія підіймається й падає."},
+    "answer": {"h": "Відповідь", "t": "Початок той самий, а кінець інший: до, потім мі, найвища нота. Після неї до кінця такту тиша, у неї впаде луна."},
+    "listen": {
+     "h": "Подивись на фразу",
+     "t": "Друге натискання [[SEQ]] малює ноти за висотою, [[OCT-]] і [[OCT+]] гортають такти. Перша хвиля падає, друга злітає."
+    },
+    "mix": {"h": "Гучність", "t": "Мелодія має сидіти в біті, а не стояти попереду: `VOL` 70."},
+    "dry": {
+     "h": "Низ лишається сухим",
+     "t": "`SEND` вирішує, скільки доріжки йде в луну й реверберацію. З коробки в усіх 100 %. Луна на бочці й басі робить із низу кашу, тому в них 0. Хети й малий лишай: їхні повтори тільки додадуть руху."
+    },
+    "echo": {
+     "h": "Луна",
+     "t": "`ECHO` повторює звук у темпі. `1/8.` це три шістнадцяті, стільки ж, скільки між нотами мелодії. Тому повтори лягають точно між ударами."
+    },
+    "save": {"h": "Збережи", "t": "Зупини й збережи."}
+   },
+   "mistakes": ["Запис пішов з першого кроку, а не з третього: спершу два клацання [[SELECT]], тоді нота.", "Мелодія звучить на октаву вище або нижче: глянь, що каже [[OCT-]]. Має бути −1.", "Після луни все попливло. Перевір `SEND` у `S2` та `D1`: там мають бути нулі."],
+   "more": ["Заміни останню мі на ре. Фраза закінчиться питанням замість відповіді.", "На сторінці `ECHO` постав `FEEDBACK` 55: повторів стане більше, і це вже дорога до дабу.", "Затисни крок із мі й поверни [[K2]] до 60. Тиха вершина звучить дивніше за гучну."],
+   "takes": {"dry": "Мелодія без луни", "result": "З луною, низ сухий"}
+  },
+  "en": {
+   "title": "Making a melody",
+   "short": "A bar that asks, a bar that answers, a handful of notes and an echo that plays the third part.",
+   "goal": "Come up with a two-bar melody in A minor, record it and give it an echo without touching the low end.",
+   "lead": "In techno a melody is a few notes that keep coming back. Here there are four: A, C, G and E. The first bar asks and sinks, the second starts the same way and climbs instead. That is what makes the ear take two bars for one phrase.",
+   "result": "A short, sharp phrase jumps between the kicks, and the echo repeats it late and fills the gaps. The bass and the kick stay dry.",
+   "steps": {
+    "sound": {
+     "h": "A voice for the melody",
+     "t": "`S4` holds a string, and this wants something meaner. `PHASE DIST` is an engine in the manner of digital synths of the eighties, and `I SYDOROVE` on it cuts through a mix like a saw. Play white 3, 5, 6, 7, 9: A, C, D, E, G. You can't make a wrong melody out of these five.",
+     "tip": "The octave is −1 already: the FM-1 remembers it from the bass lesson."
+    },
+    "length": {"h": "Two bars", "t": "On the home page [[K3]] is the length of the track. In 32 steps there is room for a question and an answer."},
+    "question": {
+     "h": "The question",
+     "t": "There are two rests between the notes, so each one lands in a new place against the kick. A, A, C, A, G: the line goes up and falls."
+    },
+    "answer": {
+     "h": "The answer",
+     "t": "It begins the same and ends differently: C, then E, the highest note. After it there is silence to the end of the bar, for the echo to fall into."
+    },
+    "listen": {
+     "h": "Look at the phrase",
+     "t": "A second press of [[SEQ]] draws the notes by pitch, [[OCT-]] and [[OCT+]] turn the bars. The first wave falls, the second takes off."
+    },
+    "mix": {"h": "The level", "t": "A melody should sit inside the beat, not stand in front of it: `VOL` 70."},
+    "dry": {
+     "h": "The low end stays dry",
+     "t": "`SEND` says how much of a track goes to the echo and the reverb. Out of the box it is 100% for all. An echo on the kick and the bass turns the low end to porridge, so they get 0. Leave the hats and the snare: their repeats only add movement."
+    },
+    "echo": {
+     "h": "The echo",
+     "t": "`ECHO` repeats the sound in tempo. `1/8.` is three sixteenths, the same distance as between the notes of the melody, so the repeats fall exactly between the hits."
+    },
+    "save": {"h": "Save it", "t": "Stop and save."}
+   },
+   "mistakes": ["The recording began on step one instead of step three: first two clicks of [[SELECT]], then the note.", "The melody sounds an octave off: see what [[OCT-]] says. It should be −1.", "Everything went swimming after the echo. Check `SEND` on `S2` and `D1`: both should be zero."],
+   "more": ["Swap the last E for D. The phrase ends with a question instead of an answer.", "On the `ECHO` page set `FEEDBACK` to 55: more repeats, and you are on the road to dub.", "Hold the step with the E and turn [[K2]] down to 60. A quiet peak is stranger than a loud one."],
+   "takes": {"dry": "The melody without the echo", "result": "With the echo, the low end dry"}
+  },
+  "ru": {
+   "title": "Создание мелодии",
+   "short": "Вопрос на такт, ответ на такт, несколько нот и эхо, которое играет третью партию.",
+   "goal": "Придумать двухтактовую мелодию в ля миноре, записать её и дать ей эхо, не задев низ.",
+   "lead": "Для техно мелодия это несколько нот, которые возвращаются. Здесь их четыре: ля, до, соль и ми. Первый такт спрашивает и опускается, второй начинается так же, но поднимается. Поэтому два такта слышны как одна фраза.",
+   "result": "Короткая резкая фраза прыгает между ударами бочки, эхо повторяет её с опозданием и заполняет паузы. Бас и бочка остаются сухими.",
+   "steps": {
+    "sound": {
+     "h": "Голос для мелодии",
+     "t": "На `S4` стоит струна, а тут нужно что-то злее. `PHASE DIST` это движок в духе цифровых синтов восьмидесятых, `I SYDOROVE` на нём режет микс, как пила. Сыграй белые 3, 5, 6, 7, 9: ля, до, ре, ми, соль. Из этих пяти нот фальшивой мелодии не выйдет.",
+     "tip": "Октава уже −1: FM-1 помнит её с урока про бас."
+    },
+    "length": {"h": "Два такта", "t": "На главной странице [[K3]] это длина дорожки. В 32 шага помещаются вопрос и ответ."},
+    "question": {
+     "h": "Вопрос",
+     "t": "Между нотами по две паузы, и мелодия каждый раз сдвигается относительно бочки. Ля, ля, до, ля, соль: линия поднимается и падает."
+    },
+    "answer": {"h": "Ответ", "t": "Начало то же, а конец другой: до, потом ми, самая высокая нота. После неё до конца такта тишина, в неё упадёт эхо."},
+    "listen": {
+     "h": "Посмотри на фразу",
+     "t": "Второе нажатие [[SEQ]] рисует ноты по высоте, [[OCT-]] и [[OCT+]] листают такты. Первая волна падает, вторая взлетает."
+    },
+    "mix": {"h": "Громкость", "t": "Мелодия должна сидеть в бите, а не стоять впереди: `VOL` 70."},
+    "dry": {
+     "h": "Низ остаётся сухим",
+     "t": "`SEND` решает, сколько дорожки уходит в эхо и реверберацию. Из коробки у всех 100 %. Эхо на бочке и басу делает из низа кашу, поэтому у них 0. Хэты и малый оставь: их повторы только добавят движения."
+    },
+    "echo": {
+     "h": "Эхо",
+     "t": "`ECHO` повторяет звук в темпе. `1/8.` это три шестнадцатых, столько же, сколько между нотами мелодии. Поэтому повторы ложатся точно между ударами."
+    },
+    "save": {"h": "Сохрани", "t": "Останови и сохрани."}
+   },
+   "mistakes": ["Запись пошла с первого шага, а не с третьего: сначала два щелчка [[SELECT]], потом нота.", "Мелодия звучит на октаву выше или ниже: посмотри, что говорит [[OCT-]]. Должно быть −1.", "После эха всё поплыло. Проверь `SEND` у `S2` и `D1`: там должны быть нули."],
+   "more": ["Замени последнюю ми на ре. Фраза закончится вопросом вместо ответа.", "На странице `ECHO` поставь `FEEDBACK` 55: повторов станет больше, и это уже дорога к дабу.", "Зажми шаг с ми и поверни [[K2]] до 60. Тихая вершина звучит страннее громкой."],
+   "takes": {"dry": "Мелодия без эха", "result": "С эхом, низ сухой"}
+  },
+  "es": {
+   "title": "Crear una melodía",
+   "short": "Un compás que pregunta, otro que responde, pocas notas y un eco que toca la tercera parte.",
+   "goal": "Inventar una melodía de dos compases en la menor, grabarla y darle eco sin tocar los graves.",
+   "lead": "En el techno una melodía son unas pocas notas que vuelven. Aquí hay cuatro: la, do, sol y mi. El primer compás pregunta y baja; el segundo empieza igual, pero sube. Por eso el oído toma los dos compases por una sola frase.",
+   "result": "Una frase corta y afilada salta entre los bombos, y el eco la repite tarde y llena los huecos. El bajo y el bombo siguen secos.",
+   "steps": {
+    "sound": {
+     "h": "Una voz para la melodía",
+     "t": "En `S4` hay una cuerda, y esto pide algo con más mala leche. `PHASE DIST` es un motor al estilo de los sintes digitales de los ochenta, e `I SYDOROVE` corta la mezcla como una sierra. Toca las blancas 3, 5, 6, 7, 9: la, do, re, mi, sol. Con estas cinco notas no sale una melodía mala.",
+     "tip": "La octava ya es −1: el FM-1 la recuerda de la lección del bajo."
+    },
+    "length": {"h": "Dos compases", "t": "En la página principal [[K3]] es la longitud de la pista. En 32 pasos caben una pregunta y una respuesta."},
+    "question": {
+     "h": "La pregunta",
+     "t": "Entre nota y nota hay dos silencios, así que cada una cae en un sitio distinto respecto al bombo. La, la, do, la, sol: la línea sube y cae."
+    },
+    "answer": {
+     "h": "La respuesta",
+     "t": "Empieza igual y acaba distinto: do y luego mi, la nota más alta. Después, silencio hasta el final del compás, para que caiga ahí el eco."
+    },
+    "listen": {
+     "h": "Mira la frase",
+     "t": "La segunda pulsación de [[SEQ]] dibuja las notas por altura; [[OCT-]] y [[OCT+]] pasan de compás. La primera ola cae, la segunda despega."
+    },
+    "mix": {"h": "El nivel", "t": "La melodía va dentro del ritmo, no delante: `VOL` 70."},
+    "dry": {
+     "h": "Los graves, secos",
+     "t": "`SEND` decide cuánto de una pista va al eco y a la reverberación. De fábrica todas tienen 100 %. Un eco en el bombo y el bajo convierte los graves en papilla, así que ahí va 0. Deja los charles y la caja: sus repeticiones solo añaden movimiento."
+    },
+    "echo": {
+     "h": "El eco",
+     "t": "`ECHO` repite el sonido a tempo. `1/8.` son tres semicorcheas, la misma distancia que hay entre las notas de la melodía, y las repeticiones caen justo entre los golpes."
+    },
+    "save": {"h": "Guárdalo", "t": "Para y guarda."}
+   },
+   "mistakes": ["La grabación empezó en el paso uno y no en el tres: primero dos clics de [[SELECT]], luego la nota.", "La melodía suena una octava fuera: mira qué dice [[OCT-]]. Tiene que ser −1.", "Con el eco todo se ha emborronado. Revisa el `SEND` de `S2` y `D1`: los dos a cero."],
+   "more": ["Cambia el último mi por re. La frase acaba en pregunta y no en respuesta.", "En la página `ECHO` pon `FEEDBACK` a 55: más repeticiones, y ya vas camino del dub.", "Mantén el paso del mi y baja [[K2]] a 60. Una cima floja suena más rara que una fuerte."],
+   "takes": {"dry": "La melodía sin eco", "result": "Con eco y graves secos"}
+  }
+ }
+}

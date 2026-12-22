@@ -1,0 +1,155 @@
+{
+ "n": 32,
+ "level": 4,
+ "minutes": 12,
+ "hard": 2,
+ "bpm": 132,
+ "key": "A minor",
+ "from": 10,
+ "steps": [
+  {
+   "id": "page",
+   "do": ["PLAY = PLAY", "SELECT +1 = S2 VA VCF", "SEL = PAGE MIXER, 1 OF 5", "SEL = PAGE PAN, 2 OF 5", "SEL = PAGE FILTER, 3 OF 5", "SEL = PAGE SIDECHAIN, 4 OF 5"]
+  },
+  {"id": "source", "do": ["K1 +5 = SOURCE D1", "K2 +25 = DEPTH 100%", "K3 -6 = THRESH -36 DB", "wait 2 bars", "shot"]},
+  {"id": "time", "do": ["SEL = PAGE SC TIME, 5 OF 5", "K1 -4 = ATTACK 1 MS", "K2 -8 = RELEASE 120 MS", "K3 +2 = RATIO 6:1", "wait 2 bars", "shot"]},
+  {"id": "taste", "do": ["K4 -40 = DEPTH 60%", "wait 2 bars", "K4 +20 = DEPTH 80%"]},
+  {
+   "id": "melody",
+   "do": ["SEL = PAGE HOME, 1 OF 4", "SEL = PAGE MIXER, 1 OF 5", "SEL = PAGE PAN, 2 OF 5", "SEL = PAGE FILTER, 3 OF 5", "SEL = PAGE SIDECHAIN, 4 OF 5", "SELECT +2 = S4 PHASE DIST", "K1 +5 = SOURCE D1", "K4 +10 = RELEASE 300 MS", "wait 4 bars"]
+  },
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {"before": {"after": "page", "bars": 4}, "result": {"after": "save", "bars": 4}},
+ "compare": [["before", "result"]],
+ "tries": [
+  {"after": "melody", "do": ["SELECT -1 = S3 CHORDS", "K1 +6 = SOURCE D2"]},
+  {"after": "time", "do": ["K2 +18 = RELEASE 300 MS"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Налаштування Sidechain",
+   "short": "Бас відступає перед бочкою і встигає повернутися: чотири числа, від яких починає качати.",
+   "goal": "Поставити на бас сайдчейн від бочки, підібрати швидкість повернення під темп і дати легкий рух мелодії.",
+   "lead": "Сайдчейн це компресор, яким керує інша доріжка. Б'є бочка, бас присідає, бочка стихла, бас випростався. У нашому патерні бас і так мовчить на самій бочці, зате наступна його нота падає просто на її хвіст. Там вони й штовхаються.",
+   "result": "Кожна бочка стоїть окремо, а бас за нею наростає хвилею до наступного удару. Трохи тихіше загалом, і в цю тишу можна додати гучності.",
+   "steps": {
+    "page": {"h": "Знайди сторінку", "t": "Увімкни патерн, вибери бас. Четверте натискання [[SEL]] відкриває `SIDECHAIN`. Послухай, як низ гуде суцільно."},
+    "source": {
+     "h": "Хто керує",
+     "t": "`SOURCE` `D1`: бас слухає бочку. `DEPTH` 100 %, щоб почути все одразу. `THRESH` −36 дБ: усе, що в бочці гучніше за цей рівень, притискає бас. Поршень на екрані падає з кожним ударом."
+    },
+    "time": {
+     "h": "Скільки часу він лежить",
+     "t": "`ATTACK` 1 мс: бас відскакує одразу. `RELEASE` 120 мс: до четвертої шістнадцятої він уже на ногах. На 132 BPM шістнадцята триває 114 мс, від цього й рахуй. `RATIO` 6:1 тримає міцно."
+    },
+    "taste": {
+     "h": "Тепер на смак",
+     "t": "На 60 % бас ледь кланяється, на 100 % провалюється. Зупинись на 80: чути хвилю, а лінія не рветься.",
+     "tip": "Спершу настрой решту на 100 %, а тоді відступай цією ручкою."
+    },
+    "melody": {"h": "І мелодії трохи", "t": "Той самий `D1` на мелодії, повернення 300 мс. Вона підпливає між бочками, і весь верх починає дихати разом із низом."},
+    "save": {"h": "Збережи", "t": "Зупини й збережи. Сайдчейн живе в патерні: скопіюєш патерн, і він піде за ним."}
+   },
+   "mistakes": ["Поршень не рухається: поріг вищий за бочку. Опусти `THRESH`. Те саме буде, якщо прибрати бочку в мікшері.", "Бас не повертається до наступної бочки: `RELEASE` задовгий для цього темпу.", "Сайдчейн від доріжки, яка мовчить, нічого не робить. Перевір `SOURCE`."],
+   "more": ["Постав `RELEASE` 300 мс на басі. Він наростатиме до самої бочки: це вже хаусова помпа.", "Дай акорду сайдчейн від малого барабана, `D2`.", "Знизь `VOL` бочки на 20 і подивись, як сайдчейн слабне: поріг рахується від її рівня."],
+   "takes": {"before": "Без сайдчейну", "result": "Із сайдчейном"}
+  },
+  "en": {
+   "title": "Setting up a sidechain",
+   "short": "The bass steps back for the kick and is up again in time: four numbers that make it pump.",
+   "goal": "Put a sidechain from the kick on the bass, match its return to the tempo and give the melody a slight movement too.",
+   "lead": "A sidechain is a compressor steered by another track. The kick hits, the bass ducks; the kick is gone, the bass stands up. In our pattern the bass is silent on the kick itself, but its next note falls right on the kick's tail. That is where they push each other.",
+   "result": "Every kick stands by itself, and the bass swells behind it until the next one. A little quieter overall, and that leaves room to turn it up.",
+   "steps": {
+    "page": {
+     "h": "Find the page",
+     "t": "Start the pattern and pick the bass. The fourth press of [[SEL]] opens `SIDECHAIN`. Hear how the low end drones on without a gap."
+    },
+    "source": {
+     "h": "Who steers",
+     "t": "`SOURCE` `D1`: the bass listens to the kick. `DEPTH` 100%, to hear all of it at once. `THRESH` −36 dB: whatever in the kick is louder than that presses the bass down. The piston on the screen drops with every hit."
+    },
+    "time": {
+     "h": "How long it stays down",
+     "t": "`ATTACK` 1 ms: the bass jumps aside at once. `RELEASE` 120 ms: by the fourth sixteenth it is on its feet. At 132 BPM a sixteenth lasts 114 ms, count from that. `RATIO` 6:1 holds firmly."
+    },
+    "taste": {
+     "h": "Now to taste",
+     "t": "At 60% the bass barely bows, at 100% it falls through. Stop at 80: you hear a wave and the line doesn't tear.",
+     "tip": "Set up the rest at 100% first, then back off with this knob."
+    },
+    "melody": {
+     "h": "A little for the melody",
+     "t": "The same `D1` on the melody, with a return of 300 ms. It floats up between the kicks, and the whole top begins to breathe with the low end."
+    },
+    "save": {"h": "Save it", "t": "Stop and save. A sidechain lives in the pattern: copy the pattern and it comes along."}
+   },
+   "mistakes": ["The piston doesn't move: the threshold is above the kick. Bring `THRESH` down. The same happens if you turn the kick down on the mixer.", "The bass isn't back before the next kick: `RELEASE` is too long for this tempo.", "A sidechain from a silent track does nothing. Check `SOURCE`."],
+   "more": ["Set `RELEASE` to 300 ms on the bass. It will swell right up to the kick: that is a house pump.", "Give the chord a sidechain from the snare, `D2`.", "Take 20 off the kick's `VOL` and watch the sidechain weaken: the threshold is counted from its level."],
+   "takes": {"before": "Without the sidechain", "result": "With the sidechain"}
+  },
+  "ru": {
+   "title": "Настройка Sidechain",
+   "short": "Бас отступает перед бочкой и успевает вернуться: четыре числа, от которых начинает качать.",
+   "goal": "Поставить на бас сайдчейн от бочки, подобрать скорость возврата под темп и дать лёгкое движение мелодии.",
+   "lead": "Сайдчейн это компрессор, которым управляет другая дорожка. Бьёт бочка, бас приседает, бочка стихла, бас выпрямился. В нашем паттерне бас и так молчит на самой бочке, зато следующая его нота падает прямо на её хвост. Там они и толкаются.",
+   "result": "Каждая бочка стоит отдельно, а бас за ней нарастает волной до следующего удара. В целом чуть тише, и в эту тишину можно добавить громкости.",
+   "steps": {
+    "page": {"h": "Найди страницу", "t": "Включи паттерн, выбери бас. Четвёртое нажатие [[SEL]] открывает `SIDECHAIN`. Послушай, как низ гудит сплошной полосой."},
+    "source": {
+     "h": "Кто управляет",
+     "t": "`SOURCE` `D1`: бас слушает бочку. `DEPTH` 100 %, чтобы услышать всё сразу. `THRESH` −36 дБ: всё, что в бочке громче этого уровня, прижимает бас. Поршень на экране падает с каждым ударом."
+    },
+    "time": {
+     "h": "Сколько он лежит",
+     "t": "`ATTACK` 1 мс: бас отскакивает сразу. `RELEASE` 120 мс: к четвёртой шестнадцатой он уже на ногах. На 132 BPM шестнадцатая длится 114 мс, от этого и считай. `RATIO` 6:1 держит крепко."
+    },
+    "taste": {
+     "h": "Теперь на вкус",
+     "t": "На 60 % бас едва кланяется, на 100 % проваливается. Остановись на 80: волну слышно, а линия не рвётся.",
+     "tip": "Сначала настрой остальное на 100 %, а потом отступай этой ручкой."
+    },
+    "melody": {"h": "И мелодии немного", "t": "Тот же `D1` на мелодии, возврат 300 мс. Она всплывает между бочками, и весь верх начинает дышать вместе с низом."},
+    "save": {"h": "Сохрани", "t": "Останови и сохрани. Сайдчейн живёт в паттерне: скопируешь паттерн, и он пойдёт за ним."}
+   },
+   "mistakes": ["Поршень не двигается: порог выше бочки. Опусти `THRESH`. То же будет, если убрать бочку в микшере.", "Бас не возвращается к следующей бочке: `RELEASE` слишком длинный для этого темпа.", "Сайдчейн от дорожки, которая молчит, ничего не делает. Проверь `SOURCE`."],
+   "more": ["Поставь `RELEASE` 300 мс на басу. Он будет нарастать до самой бочки: это уже хаусовая помпа.", "Дай аккорду сайдчейн от малого барабана, `D2`.", "Убавь `VOL` бочки на 20 и посмотри, как сайдчейн слабеет: порог считается от её уровня."],
+   "takes": {"before": "Без сайдчейна", "result": "С сайдчейном"}
+  },
+  "es": {
+   "title": "Configurar el sidechain",
+   "short": "El bajo se aparta para el bombo y vuelve a tiempo: cuatro números que lo hacen bombear.",
+   "goal": "Poner en el bajo un sidechain desde el bombo, ajustar la vuelta al tempo y darle también a la melodía un movimiento ligero.",
+   "lead": "Un sidechain es un compresor que dirige otra pista. Pega el bombo y el bajo se agacha; se va el bombo y el bajo se levanta. En nuestro patrón el bajo ya calla en el propio bombo, pero su nota siguiente cae justo sobre la cola. Ahí es donde se empujan.",
+   "result": "Cada bombo queda separado y el bajo crece detrás como una ola hasta el siguiente. Suena algo más bajo en conjunto, y en ese hueco cabe más volumen.",
+   "steps": {
+    "page": {
+     "h": "Encuentra la página",
+     "t": "Pon en marcha el patrón y elige el bajo. La cuarta pulsación de [[SEL]] abre `SIDECHAIN`. Oye cómo los graves zumban sin un hueco."
+    },
+    "source": {
+     "h": "Quién manda",
+     "t": "`SOURCE` `D1`: el bajo escucha al bombo. `DEPTH` 100 %, para oírlo todo de golpe. `THRESH` −36 dB: lo que en el bombo pase de ese nivel aprieta el bajo. El pistón de la pantalla cae con cada golpe."
+    },
+    "time": {
+     "h": "Cuánto tiempo se queda abajo",
+     "t": "`ATTACK` 1 ms: el bajo se aparta al instante. `RELEASE` 120 ms: en la cuarta semicorchea ya está de pie. A 132 BPM una semicorchea dura 114 ms, cuenta desde ahí. `RATIO` 6:1 sujeta con firmeza."
+    },
+    "taste": {
+     "h": "Ahora, a tu gusto",
+     "t": "Al 60 % el bajo apenas saluda; al 100 % se hunde. Quédate en 80: se oye la ola y la línea no se rompe.",
+     "tip": "Primero ajusta lo demás al 100 % y luego retrocede con este mando."
+    },
+    "melody": {
+     "h": "Un poco para la melodía",
+     "t": "El mismo `D1` en la melodía, con una vuelta de 300 ms. Emerge entre los bombos, y todo lo de arriba empieza a respirar con los graves."
+    },
+    "save": {"h": "Guárdalo", "t": "Para y guarda. El sidechain vive en el patrón: si lo copias, va con él."}
+   },
+   "mistakes": ["El pistón no se mueve: el umbral está por encima del bombo. Baja `THRESH`. Pasa lo mismo si bajas el bombo en el mezclador.", "El bajo no vuelve antes del siguiente bombo: `RELEASE` es demasiado largo para este tempo.", "Un sidechain desde una pista callada no hace nada. Comprueba `SOURCE`."],
+   "more": ["Pon `RELEASE` a 300 ms en el bajo. Crecerá hasta el mismo bombo: eso ya es el bombeo del house.", "Dale al acorde un sidechain desde la caja, `D2`.", "Quita 20 al `VOL` del bombo y mira cómo se debilita el sidechain: el umbral se cuenta desde su nivel."],
+   "takes": {"before": "Sin sidechain", "result": "Con sidechain"}
+  }
+ }
+}

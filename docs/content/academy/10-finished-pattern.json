@@ -1,0 +1,171 @@
+{
+ "n": 10,
+ "level": 1,
+ "minutes": 20,
+ "hard": 2,
+ "bpm": 132,
+ "key": "A minor",
+ "from": 9,
+ "steps": [
+  {"id": "listen", "do": ["PLAY = PLAY", "wait 4 bars"]},
+  {
+   "id": "pan",
+   "do": ["SEL = PAGE MIXER, 1 OF 5", "SELECT +6 = D3 RING HAT", "K4 -20 = PAN D3 L20", "SELECT +1 = D4 RING HAT", "K4 +20 = PAN D4 R20", "SELECT -4 = S4 PHASE DIST", "K4 +15 = PAN S4 R15", "shot 1500"]
+  },
+  {
+   "id": "glue",
+   "do": ["FX = PAGE HALL, 1 OF 6", "FX = PAGE TAPE, 2 OF 6", "FX = PAGE ECHO, 3 OF 6", "FX = PAGE MASTER, 4 OF 6", "FX = PAGE GLUE, 5 OF 6", "K1 +30 = GLUE 30", "shot"]
+  },
+  {"id": "eq", "do": ["FX = PAGE EQ, 6 OF 6", "K1 +2 = LOW +1 DB", "K3 -2 = HIGH -1 DB"]},
+  {
+   "id": "loud",
+   "do": ["FX = PAGE HALL, 1 OF 6", "FX = PAGE TAPE, 2 OF 6", "FX = PAGE ECHO, 3 OF 6", "FX = PAGE MASTER, 4 OF 6", "K4 +6 = GAIN +11 DB", "shot"]
+  },
+  {"id": "mutes", "do": ["SEL = PAGE MIXER, 1 OF 5", "W5 W2 = S2 MUTE", "wait 2 bars", "W5 W2 = S2 ON", "wait 2 bars"]},
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "before": {"after": "listen", "bars": 4},
+  "result": {"after": "save", "bars": 4},
+  "arrangement": {
+   "after": "save",
+   "bars": 16,
+   "do": ["SEL", "W2 W3 W4 W6 W8"],
+   "play": ["wait 2 bars", "W8 W6", "wait 2 bars", "W2", "wait 4 bars", "W3 W4", "wait 3 bars", "W5 W2", "wait 1 bars", "W5 W2", "wait 4 bars"]
+  }
+ },
+ "compare": [["before", "result"]],
+ "tries": [
+  {"after": "save", "do": ["[HOME] OCT- = COPY PATTERN 7", "[HOME] W8 = PATTERN 8", "[HOME] OCT+ OCT+ = PASTE P7 INTO P8"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Створення першого закінченого патерна",
+   "short": "Панорама, компресор, гучність і м'юти: сім доріжок стають музикою, яку можна ввімкнути гостям.",
+   "goal": "Звести все, що ти зібрав за дев'ять уроків, і зіграти з одного патерна хвилину музики самими м'ютами.",
+   "lead": "Ноти вже є. Лишилося розставити їх у просторі, стиснути докупи й підняти до клубної гучності. А тоді найприємніше: вимикати й повертати доріжки так, щоб два такти стали треком.",
+   "result": "Щільний техно-патерн приблизно на 3 дБ гучніший, ніж на початку уроку, і в ньому чути кожну доріжку. М'юти роблять із нього вступ, спад і повернення бочки.",
+   "steps": {
+    "listen": {"h": "Послухай, що є", "t": "Увімкни й не чіпай нічого чотири такти. Усе стоїть посередині, і від цього тісно."},
+    "pan": {
+     "h": "Розсунь",
+     "t": "Закритий хет ліворуч на 20, відкритий праворуч на 20, мелодія праворуч на 15. Бочка, бас і малий лишаються по центру: їм тримати танцпол."
+    },
+    "glue": {"h": "Склей", "t": "`GLUE` це компресор на весь мікс. На 30 він ледь притискає все разом, коли б'є бочка, і доріжки починають дихати в один такт."},
+    "eq": {
+     "h": "Два клацання еквалайзера",
+     "t": "`LOW` +1 дБ, `HIGH` −1 дБ. Трохи більше ваги, трохи менше піску в хетах. Якщо хочеться крутити ще, краще повернись у мікшер."
+    },
+    "loud": {"h": "Гучність", "t": "`GAIN` +11 дБ підіймає мікс до клубного рівня. Лімітер наприкінці тримає піки. Якщо чуєш, що бочка пласка, прибери 2 дБ."},
+    "mutes": {
+     "h": "Зіграй аранжування",
+     "t": "У мікшері білі клавіші 1–8 вимикають доріжки. Прибери бочку й бас на два такти, а потім поверни обидві на першу долю. Оце повернення і є дроп.",
+     "tip": "Прибираєш заздалегідь, повертаєш рівно на першу долю. Рахуй до чотирьох."
+    },
+    "save": {"h": "Збережи", "t": "Зупини й збережи. Це твій перший закінчений патерн."}
+   },
+   "mistakes": ["Гучніше стало, а качає менше: `GAIN` завеликий, лімітер з'їв удар бочки.", "Бочка збоку. Низ розведений по боках у клубі пропадає: бочку й бас тримай посередині.", "Після м'ютів щось мовчить. Глянь у мікшері, котра доріжка перекреслена."],
+   "more": ["Скопіюй патерн у восьмий ([[HOME+OCT-]], тоді [[HOME+OCT+]] двічі), прибери там бас і став їх по черзі.", "Запиши п'ять хвилин м'ютів у комп'ютер через USB: оце вже трек.", "Почни з самих хетів і додавай по доріжці раз на чотири такти."],
+   "takes": {"before": "До зведення", "result": "Після", "arrangement": "Шістнадцять тактів самими м'ютами"}
+  },
+  "en": {
+   "title": "Your first finished pattern",
+   "short": "Panning, a compressor, level and mutes: seven tracks become music you can put on for guests.",
+   "goal": "Mix everything you have gathered in nine lessons and play a stretch of music out of one pattern with mutes alone.",
+   "lead": "The notes are there. What is left is to spread them out, press them together and lift them to club level. Then comes the best part: switching tracks off and on so that two bars turn into a track.",
+   "result": "A dense techno pattern, about 3 dB louder than at the start of the lesson, with every track audible in it. Mutes make it an intro, a breakdown and a kick that returns.",
+   "steps": {
+    "listen": {"h": "Hear what you have", "t": "Start it and touch nothing for four bars. Everything stands in the middle, and it is crowded there."},
+    "pan": {
+     "h": "Spread it out",
+     "t": "The closed hat 20 to the left, the open one 20 to the right, the melody 15 to the right. Kick, bass and snare stay in the centre: they hold the floor."
+    },
+    "glue": {
+     "h": "Glue it",
+     "t": "`GLUE` is a compressor over the whole mix. At 30 it presses everything together a touch when the kick hits, and the tracks begin to breathe in one time."
+    },
+    "eq": {
+     "h": "Two clicks of EQ",
+     "t": "`LOW` +1 dB, `HIGH` −1 dB. A little more weight, a little less sand in the hats. If you feel like turning further, better go back to the mixer."
+    },
+    "loud": {"h": "Level", "t": "`GAIN` at +11 dB lifts the mix to club level. The limiter at the end holds the peaks. If the kick sounds flat, take off 2 dB."},
+    "mutes": {
+     "h": "Play an arrangement",
+     "t": "On the mixer white keys 1–8 switch tracks off. Take the kick and the bass out for two bars, then bring both back on the first beat. That return is the drop.",
+     "tip": "Take them out early, bring them back exactly on the one. Count to four."
+    },
+    "save": {"h": "Save it", "t": "Stop and save. This is your first finished pattern."}
+   },
+   "mistakes": ["It is louder and swings less: too much `GAIN`, the limiter has eaten the kick's punch.", "The kick is off to one side. In a club a low end spread sideways gets lost: keep the kick and the bass in the middle.", "Something is silent after the mutes. See in the mixer which track is crossed out."],
+   "more": ["Copy the pattern into the eighth ([[HOME+OCT-]], then [[HOME+OCT+]] twice), take the bass out there and play the two in turn.", "Record five minutes of mutes to a computer over USB: that is a track already.", "Start with the hats alone and add a track every four bars."],
+   "takes": {"before": "Before the mix", "result": "After", "arrangement": "Sixteen bars with mutes alone"}
+  },
+  "ru": {
+   "title": "Создание первого законченного паттерна",
+   "short": "Панорама, компрессор, громкость и мьюты: семь дорожек становятся музыкой, которую можно включить гостям.",
+   "goal": "Свести всё, что ты собрал за девять уроков, и сыграть из одного паттерна кусок музыки одними мьютами.",
+   "lead": "Ноты уже есть. Осталось расставить их в пространстве, сжать вместе и поднять до клубной громкости. А потом самое приятное: выключать и возвращать дорожки так, чтобы два такта стали треком.",
+   "result": "Плотный техно-паттерн примерно на 3 дБ громче, чем в начале урока, и в нём слышно каждую дорожку. Мьюты делают из него вступление, спад и возвращение бочки.",
+   "steps": {
+    "listen": {"h": "Послушай, что есть", "t": "Включи и ничего не трогай четыре такта. Всё стоит посередине, и от этого тесно."},
+    "pan": {
+     "h": "Раздвинь",
+     "t": "Закрытый хэт влево на 20, открытый вправо на 20, мелодия вправо на 15. Бочка, бас и малый остаются в центре: им держать танцпол."
+    },
+    "glue": {
+     "h": "Склей",
+     "t": "`GLUE` это компрессор на весь микс. На 30 он чуть прижимает всё вместе, когда бьёт бочка, и дорожки начинают дышать в один такт."
+    },
+    "eq": {
+     "h": "Два щелчка эквалайзера",
+     "t": "`LOW` +1 дБ, `HIGH` −1 дБ. Чуть больше веса, чуть меньше песка в хэтах. Если хочется крутить ещё, лучше вернись в микшер."
+    },
+    "loud": {"h": "Громкость", "t": "`GAIN` +11 дБ поднимает микс до клубного уровня. Лимитер в конце держит пики. Если слышишь, что бочка плоская, убери 2 дБ."},
+    "mutes": {
+     "h": "Сыграй аранжировку",
+     "t": "В микшере белые клавиши 1–8 выключают дорожки. Убери бочку и бас на два такта, а потом верни обе на первую долю. Вот это возвращение и есть дроп.",
+     "tip": "Убираешь заранее, возвращаешь ровно на первую долю. Считай до четырёх."
+    },
+    "save": {"h": "Сохрани", "t": "Останови и сохрани. Это твой первый законченный паттерн."}
+   },
+   "mistakes": ["Стало громче, а качает меньше: `GAIN` слишком большой, лимитер съел удар бочки.", "Бочка сбоку. Низ, разведённый по сторонам, в клубе пропадает: бочку и бас держи посередине.", "После мьютов что-то молчит. Посмотри в микшере, какая дорожка перечёркнута."],
+   "more": ["Скопируй паттерн в восьмой ([[HOME+OCT-]], потом [[HOME+OCT+]] дважды), убери там бас и ставь их по очереди.", "Запиши пять минут мьютов в компьютер по USB: это уже трек.", "Начни с одних хэтов и добавляй по дорожке раз в четыре такта."],
+   "takes": {"before": "До сведения", "result": "После", "arrangement": "Шестнадцать тактов одними мьютами"}
+  },
+  "es": {
+   "title": "Tu primer patrón terminado",
+   "short": "Panorama, compresor, nivel y silencios: siete pistas se convierten en música que puedes poner a tus invitados.",
+   "goal": "Mezclar todo lo que has reunido en nueve lecciones y tocar un buen rato de música con un solo patrón y los silencios de pista.",
+   "lead": "Las notas ya están. Falta repartirlas en el espacio, apretarlas y subirlas al nivel de un club. Y luego lo mejor: quitar y devolver pistas hasta que dos compases se conviertan en un tema.",
+   "result": "Un patrón de techno denso, unos 3 dB más fuerte que al empezar la lección, en el que se oye cada pista. Los silencios le dan una entrada, una bajada y el regreso del bombo.",
+   "steps": {
+    "listen": {"h": "Escucha lo que tienes", "t": "Ponlo en marcha y no toques nada durante cuatro compases. Todo está en el centro, y se nota apretado."},
+    "pan": {
+     "h": "Ábrelo",
+     "t": "El charles cerrado 20 a la izquierda, el abierto 20 a la derecha, la melodía 15 a la derecha. Bombo, bajo y caja se quedan en el centro: ellos aguantan la pista de baile."
+    },
+    "glue": {
+     "h": "Pégalo",
+     "t": "`GLUE` es un compresor para toda la mezcla. A 30 aprieta un poco todo cuando pega el bombo, y las pistas empiezan a respirar a la vez."
+    },
+    "eq": {
+     "h": "Dos clics de ecualizador",
+     "t": "`LOW` +1 dB, `HIGH` −1 dB. Algo más de peso, algo menos de arena en los charles. Si te apetece girar más, mejor vuelve al mezclador."
+    },
+    "loud": {
+     "h": "El nivel",
+     "t": "`GAIN` a +11 dB sube la mezcla al nivel de un club. El limitador del final sujeta los picos. Si el bombo suena plano, quita 2 dB."
+    },
+    "mutes": {
+     "h": "Toca un arreglo",
+     "t": "En el mezclador las teclas blancas 1–8 apagan pistas. Quita el bombo y el bajo dos compases y devuelve los dos en el primer tiempo. Ese regreso es el drop.",
+     "tip": "Quítalos con tiempo, devuélvelos justo en el uno. Cuenta hasta cuatro."
+    },
+    "save": {"h": "Guárdalo", "t": "Para y guarda. Este es tu primer patrón terminado."}
+   },
+   "mistakes": ["Suena más fuerte y mueve menos: demasiado `GAIN`, el limitador se ha comido la pegada del bombo.", "El bombo está a un lado. En un club los graves abiertos se pierden: bombo y bajo, en el centro.", "Algo calla después de los silencios. Mira en el mezclador qué pista está tachada."],
+   "more": ["Copia el patrón en el octavo ([[HOME+OCT-]] y luego [[HOME+OCT+]] dos veces), quítale el bajo y alterna los dos.", "Graba cinco minutos de silencios en el ordenador por USB: eso ya es un tema.", "Empieza solo con los charles y añade una pista cada cuatro compases."],
+   "takes": {"before": "Antes de mezclar", "result": "Después", "arrangement": "Dieciséis compases solo con silencios"}
+  }
+ }
+}

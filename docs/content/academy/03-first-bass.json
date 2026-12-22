@@ -1,11 +1,151 @@
-{"n":3,"level":1,"minutes":15,"hard":1,"bpm":132,"key":"A minor","from":2,
-"steps":[
-{"id":"sound","do":["SELECT +1 = S2 VA VCF","PRESET +6 = PRESET I MAIORSK","wait 3300","OCT- = OCTAVE -1","W3 W3"]},
-{"id":"line","do":["REC = REC STEP 1","SELECT +1","W3 W3 W3","SELECT +1","W3 W3 W3","SELECT +1","W3 W3 W3","SELECT +1","W3 W2 B3","REC = REC OFF","PLAY","shot"]},
-{"id":"sub","do":["EDIT","EDIT","EDIT","EDIT","EDIT","EDIT","EDIT","K1 +70","shot"]},
-{"id":"kick","do":["HOME","SELECT +3","EDIT","K1 +4"]},
-{"id":"mix","do":["SEL","SELECT -3","K1 -20"]},
-{"id":"save","do":["PLAY = STOP","SAVE = SAVED"]}
-],
-"takes":{"result":{"after":"save","bars":4}},
-"text":{}}
+{
+ "n": 3,
+ "level": 1,
+ "minutes": 15,
+ "hard": 1,
+ "bpm": 132,
+ "key": "A minor",
+ "from": 2,
+ "steps": [
+  {"id": "sound", "do": ["OCT- = OCTAVE -1", "SELECT +1 = S2 VA VCF", "PRESET +6 = PRESET I MAIORSK", "W3 W3"]},
+  {
+   "id": "line",
+   "do": ["REC = REC STEP 1", "SELECT +1 = REC STEP 2", "W3 W3 W3 = REC STEP 5", "SELECT +1 = REC STEP 6", "W3 W3 W3 = REC STEP 9", "SELECT +1 = REC STEP 10", "W3 W3 W3 = REC STEP 13", "SELECT +1 = REC STEP 14", "W3 W2 B3 = REC STEP 1", "REC = REC OFF"]
+  },
+  {"id": "listen", "do": ["PLAY = PLAY", "SEQ = STEP ON", "SEQ = S2 NOTES", "shot"]},
+  {
+   "id": "sub",
+   "do": ["EDIT = PAGE OSC, 1 OF 9", "EDIT = PAGE SHAPE, 2 OF 9", "EDIT = PAGE DETAIL, 3 OF 9", "EDIT = PAGE FILTER, 4 OF 9", "EDIT = PAGE FLT MOD, 5 OF 9", "EDIT = PAGE CHARACTER, 6 OF 9", "EDIT = PAGE SUB, 7 OF 9", "K1 +70 = LEVEL 70", "shot"]
+  },
+  {"id": "tune", "do": ["SELECT +3 = D1 SYN KICK", "K1 +4 = TUNE -3", "shot 1500"]},
+  {"id": "mix", "do": ["SEL = PAGE MIXER, 1 OF 5", "SELECT -3 = S2 VA VCF", "K1 -15 = VOL S2 85"]},
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {"line": {"after": "listen", "bars": 2}, "result": {"after": "save", "bars": 4}},
+ "tries": [
+  {"after": "sound", "do": ["PRESET -1 = PRESET W MAIORSK", "OCT- = PRESET CANCEL"]},
+  {"after": "sound", "do": ["REC = REC STEP 1", "SELECT +1 = REC STEP 2", "W3 = REC STEP 3", "SELECT -1 = REC STEP 2"]},
+  {"after": "listen", "do": ["[W2] K1 +1 = NOTE A#2"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Створення першої басової лінії",
+   "short": "Бас, що гарчить між ударами бочки, саб під ним і бочка, настроєна в тон.",
+   "goal": "Записати крок за кроком бас у ля мінорі, дати йому саб і настроїти під нього бочку.",
+   "lead": "Бочка й бас ділять один поверх, найнижчий. Найпростіший спосіб їх помирити старий, як техно: бас мовчить, коли б'є бочка, і грає всі інші шістнадцяті. Виходить суцільний гул, у якому бочка пробиває діри.",
+   "result": "Одна нота ля, повторена десять разів, котиться між ударами, а два останні кроки, соль і сі-бемоль, стягують усе назад до ля. Бочка стоїть у тій самій ноті, і низ звучить як один інструмент.",
+   "steps": {
+    "sound": {
+     "h": "Бас, який чути",
+     "t": "[[OCT-]] опускає клавіші на октаву. `I MAIORSK` на рушії `VA VCF` хрипкий і різкий: його серединку чути навіть там, де низу немає. Третя біла клавіша це ля."
+    },
+    "line": {
+     "h": "Лінія по кроках",
+     "t": "[[REC]] у тиші записує крок за кроком: клавіша ставить ноту, клацання [[SELECT]] лишає паузу. На кожну бочку припадає пауза, далі три ля. Наприкінці соль і сі-бемоль. Сі-бемоль на півтон вище ля, і від цього робиться трохи тривожно.",
+     "tip": "Помилився? Поверни [[SELECT]] назад на той крок і зіграй ще раз."
+    },
+    "listen": {"h": "Подивись, що вийшло", "t": "Друге натискання [[SEQ]] показує ноти за висотою. Ряд однакових сходинок і маленький вигин наприкінці."},
+    "sub": {
+     "h": "Саб під ним",
+     "t": "[[EDIT]] гортає вкладки звуку. `SUB` додає чистий тон на октаву нижче, 55 Гц: там, де в самого баса майже нічого немає. Бас стає вагою, а не тільки гарчанням."
+    },
+    "tune": {"h": "Бочка в тон", "t": "Бочка теж має ноту. Зараз це соль, на тон нижче за бас. Чотири клацання `TUNE`, і вона стає ля."},
+    "mix": {"h": "Місце для бочки", "t": "Бас трохи тихіший за бочку: `VOL` 85. Якщо бочка губиться, прибери ще."},
+    "save": {"h": "Збережи", "t": "Зупини й збережи."}
+   },
+   "mistakes": ["Пауза не там: рахуй кроки за екраном, він каже, де ти: `REC STEP 6`.", "Ноти звучать високо: октава не −1. Подивись, що каже [[OCT-]].", "[[OCT-]] відразу після [[PRESET]] скасовує вибір звуку, доки список відкритий. Тому тут спершу октава, потім пресет."],
+   "more": ["Заміни сі-бемоль на до, п'яту білу клавішу: лінія стане добрішою.", "Вибери `W MAIORSK`: той самий рисунок, але теплий і круглий.", "Прибери ноти з кроків 6 і 14. Менше нот, більше ваги."],
+   "takes": {"line": "Бас без саба", "result": "Із сабом і настроєною бочкою"}
+  },
+  "en": {
+   "title": "Your first bass line",
+   "short": "A bass that growls between the kicks, a sub under it and a kick tuned to its note.",
+   "goal": "Record a bass line in A minor step by step, put a sub under it and tune the kick to it.",
+   "lead": "The kick and the bass share one floor, the lowest. The simplest way to make peace is as old as techno: the bass keeps quiet when the kick hits and plays every other sixteenth. You get one long rumble that the kick punches holes in.",
+   "result": "One note, A, repeated ten times, rolls between the kicks, and the last two steps, G and B flat, pull everything back to A. The kick sits on the same note, and the low end sounds like one instrument.",
+   "steps": {
+    "sound": {
+     "h": "A bass you can hear",
+     "t": "[[OCT-]] takes the keys down an octave. `I MAIORSK` on the `VA VCF` engine is hoarse and sharp: its middle is there even on speakers with no low end. The third white key is A."
+    },
+    "line": {
+     "h": "The line, step by step",
+     "t": "[[REC]] while stopped records one step at a time: a key puts a note, a click of [[SELECT]] leaves a rest. Every kick gets a rest, then come three As. At the end, G and B flat. B flat is a semitone above A, and that makes it a little uneasy.",
+     "tip": "Made a mistake? Turn [[SELECT]] back to that step and play it again."
+    },
+    "listen": {"h": "See what you made", "t": "A second press of [[SEQ]] shows the notes by pitch: a row of equal stairs with a small bend at the end."},
+    "sub": {
+     "h": "A sub under it",
+     "t": "[[EDIT]] walks through the tabs of a sound. `SUB` adds a pure tone an octave lower, at 55 Hz, where the bass itself has almost nothing. Now it has weight and not only a growl."
+    },
+    "tune": {"h": "The kick in tune", "t": "A kick has a note too. Right now it is G, a tone below the bass. Four clicks of `TUNE` and it is A."},
+    "mix": {"h": "Room for the kick", "t": "The bass sits a little under the kick: `VOL` 85. If the kick gets lost, take off some more."},
+    "save": {"h": "Save it", "t": "Stop and save."}
+   },
+   "mistakes": ["A rest in the wrong place: count on the screen, it says where you are: `REC STEP 6`.", "The notes sound high: the octave is not −1. See what [[OCT-]] says.", "[[OCT-]] right after [[PRESET]] cancels the choice of sound while the list is open. That is why the octave comes first here, then the preset."],
+   "more": ["Swap the B flat for C, the fifth white key: the line turns kinder.", "Pick `W MAIORSK`: the same figure, warm and round.", "Take the notes off steps 6 and 14. Fewer notes, more weight."],
+   "takes": {"line": "The bass without a sub", "result": "With the sub and a tuned kick"}
+  },
+  "ru": {
+   "title": "Создание первой басовой линии",
+   "short": "Бас, который рычит между ударами бочки, саб под ним и бочка, настроенная в тон.",
+   "goal": "Записать шаг за шагом бас в ля миноре, дать ему саб и настроить под него бочку.",
+   "lead": "Бочка и бас делят один этаж, самый нижний. Простейший способ их помирить стар, как само техно: бас молчит, когда бьёт бочка, и играет все остальные шестнадцатые. Получается сплошной гул, в котором бочка пробивает дыры.",
+   "result": "Одна нота ля, повторённая десять раз, катится между ударами, а два последних шага, соль и си-бемоль, стягивают всё обратно к ля. Бочка стоит на той же ноте, и низ звучит как один инструмент.",
+   "steps": {
+    "sound": {
+     "h": "Бас, который слышно",
+     "t": "[[OCT-]] опускает клавиши на октаву. `I MAIORSK` на движке `VA VCF` хриплый и резкий: его середину слышно даже там, где низа нет. Третья белая клавиша это ля."
+    },
+    "line": {
+     "h": "Линия по шагам",
+     "t": "[[REC]] в тишине записывает шаг за шагом: клавиша ставит ноту, щелчок [[SELECT]] оставляет паузу. На каждую бочку приходится пауза, дальше три ля. В конце соль и си-бемоль. Си-бемоль на полтона выше ля, и от этого становится немного тревожно.",
+     "tip": "Ошибся? Поверни [[SELECT]] назад на тот шаг и сыграй ещё раз."
+    },
+    "listen": {"h": "Посмотри, что вышло", "t": "Второе нажатие [[SEQ]] показывает ноты по высоте: ряд одинаковых ступенек и маленький изгиб в конце."},
+    "sub": {
+     "h": "Саб под ним",
+     "t": "[[EDIT]] листает вкладки звука. `SUB` добавляет чистый тон на октаву ниже, 55 Гц: там, где у самого баса почти ничего нет. У баса появляется вес, а не только рык."
+    },
+    "tune": {"h": "Бочка в тон", "t": "У бочки тоже есть нота. Сейчас это соль, на тон ниже баса. Четыре щелчка `TUNE`, и она становится ля."},
+    "mix": {"h": "Место для бочки", "t": "Бас чуть тише бочки: `VOL` 85. Если бочка теряется, убери ещё."},
+    "save": {"h": "Сохрани", "t": "Останови и сохрани."}
+   },
+   "mistakes": ["Пауза не там: считай шаги по экрану, он говорит, где ты: `REC STEP 6`.", "Ноты звучат высоко: октава не −1. Посмотри, что говорит [[OCT-]].", "[[OCT-]] сразу после [[PRESET]] отменяет выбор звука, пока список открыт. Поэтому здесь сначала октава, потом пресет."],
+   "more": ["Замени си-бемоль на до, пятую белую клавишу: линия станет добрее.", "Выбери `W MAIORSK`: тот же рисунок, но тёплый и круглый.", "Убери ноты с шагов 6 и 14. Меньше нот, больше веса."],
+   "takes": {"line": "Бас без саба", "result": "С сабом и настроенной бочкой"}
+  },
+  "es": {
+   "title": "Tu primera línea de bajo",
+   "short": "Un bajo que gruñe entre los bombos, un subgrave debajo y un bombo afinado a su nota.",
+   "goal": "Grabar paso a paso un bajo en la menor, ponerle un subgrave y afinar el bombo con él.",
+   "lead": "El bombo y el bajo comparten piso, el más bajo. La forma más sencilla de que se lleven bien es tan vieja como el techno: el bajo calla cuando pega el bombo y toca todas las demás semicorcheas. Sale un rumor continuo en el que el bombo abre agujeros.",
+   "result": "Una sola nota, la, repetida diez veces, rueda entre los bombos, y los dos últimos pasos, sol y si bemol, tiran de todo hacia el la. El bombo está en la misma nota y los graves suenan como un solo instrumento.",
+   "steps": {
+    "sound": {
+     "h": "Un bajo que se oye",
+     "t": "[[OCT-]] baja las teclas una octava. `I MAIORSK`, en el motor `VA VCF`, es ronco y cortante: sus medios se oyen incluso donde no hay graves. La tercera tecla blanca es la."
+    },
+    "line": {
+     "h": "La línea, paso a paso",
+     "t": "[[REC]] en parado graba paso a paso: una tecla pone una nota, un clic de [[SELECT]] deja un silencio. A cada bombo le toca un silencio y luego tres la. Al final, sol y si bemol. El si bemol está medio tono por encima del la, y eso inquieta un poco.",
+     "tip": "¿Te has equivocado? Vuelve con [[SELECT]] a ese paso y toca otra vez."
+    },
+    "listen": {
+     "h": "Mira lo que has hecho",
+     "t": "La segunda pulsación de [[SEQ]] muestra las notas por altura: una fila de escalones iguales y una pequeña curva al final."
+    },
+    "sub": {
+     "h": "Un subgrave debajo",
+     "t": "[[EDIT]] recorre las pestañas del sonido. `SUB` añade un tono puro una octava más abajo, a 55 Hz, donde el bajo casi no tiene nada. Ahora tiene peso y no solo gruñido."
+    },
+    "tune": {"h": "El bombo, afinado", "t": "El bombo también tiene una nota. Ahora es sol, un tono por debajo del bajo. Cuatro clics de `TUNE` y es la."},
+    "mix": {"h": "Sitio para el bombo", "t": "El bajo, un poco por debajo del bombo: `VOL` 85. Si el bombo se pierde, baja más."},
+    "save": {"h": "Guárdalo", "t": "Para y guarda."}
+   },
+   "mistakes": ["Un silencio fuera de sitio: cuenta los pasos en la pantalla, te dice dónde estás: `REC STEP 6`.", "Las notas suenan agudas: la octava no es −1. Mira qué dice [[OCT-]].", "[[OCT-]] justo después de [[PRESET]] cancela el sonido elegido mientras la lista está abierta. Por eso aquí va primero la octava y luego el preset."],
+   "more": ["Cambia el si bemol por do, la quinta tecla blanca: la línea se vuelve más amable.", "Elige `W MAIORSK`: el mismo dibujo, cálido y redondo.", "Quita las notas de los pasos 6 y 14. Menos notas, más peso."],
+   "takes": {"line": "El bajo sin subgrave", "result": "Con subgrave y bombo afinado"}
+  }
+ }
+}

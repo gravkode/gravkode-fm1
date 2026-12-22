@@ -13,6 +13,10 @@ V="$1"
 PKG="$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"
 [ -f "$PKG" ] || { echo "publish.sh: no package $2"; exit 1; }
 case "$V" in *[!0-9.]*|"") echo "publish.sh: $V is no version"; exit 1;; esac
+EMU="$APP/build/emu/app.wasm"              # (the site takes it as it lies there: one of an older firmware would go out unseen)
+[ -f "$EMU" ] && [ -z "$(find "$APP" "$APP/../base/device" "$APP/../base/lib" "$APP/../base/include" "$APP/../base/host" "$APP/../base/web/emu" \( -name build -o -name tests -o -name site \) -prune -o \
+    \( -name '*.[ch]' -o -name '*.cc' -o -name '*.js' -o -name fm1.toml \) -newer "$EMU" -print | head -1)" ] ||
+    { echo "publish.sh: the emulator is older than the firmware's sources: python3 base/tools/build.py terykons --web"; exit 1; }
 OUT="$APP/build/site-new"
 python3 "$HERE/build.py" --out "$OUT" --pkg "$PKG" --version "$V" --check
 if [ "${3:-}" != "YES" ]; then

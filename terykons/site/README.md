@@ -20,6 +20,7 @@ and, only with the word `YES` at the end, publishes.
 | `theme/` | templates (`pages/`), one style (`site.css` and `part-*.css`), the scripts |
 | `gen/` | the builder: `site.py` (addresses, marks in the words), `tpl.py` (templates), `pages.py`, `docs.py` (chapters, PDFs, search), `tools.py` (base's pages), `check.py` |
 | `audio/` | the sounds of the demos page, made by `pieces.py` |
+| `audio/academy/`, `gen/academy.py`, `theme/academy.js`, `content/*/academy.json` | the Academy: recordings, the pages out of `docs/content/academy/*.json`, the interactive lesson, its words. How a lesson is written: `docs/DOCUMENTATION_PIPELINE.md` |
 
 From outside: `docs/data` (engines, knobs, combinations, sounds, MIDI), `docs/content/manual` (the chapters), `docs/content/words`,
 `docs/diagrams`, `docs/panels`, `docs/screens`, `docs/dist` (the PDFs), `docs/art/pick` (covers).

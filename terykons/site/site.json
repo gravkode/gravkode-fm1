@@ -27,8 +27,9 @@
   {"id": "panel", "path": "guide/panel/", "under": "guide"},
   {"id": "signal", "path": "guide/signal/", "under": "guide"},
   {"id": "sequencer", "path": "guide/sequencer/", "under": "guide"},
+  {"id": "academy", "path": "academy/"},
   {"id": "changelog", "path": "changelog/"}
  ],
- "later": ["academy"],
+ "later": [],
  "tools": {"install": "install/", "emu": "emu/", "companion": "companion/", "wifi": "wifi/"}
 }

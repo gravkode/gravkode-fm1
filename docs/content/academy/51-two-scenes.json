@@ -1,0 +1,180 @@
+{
+ "n": 51,
+ "level": 6,
+ "minutes": 12,
+ "hard": 2,
+ "bpm": 132,
+ "key": "A minor",
+ "from": 10,
+ "steps": [
+  {"id": "copy", "do": ["[HOME] OCT- = COPY PATTERN 7", "[HOME] W8 = PATTERN 8", "[HOME] OCT+ OCT+ = PASTE P7 INTO P8"]},
+  {
+   "id": "own",
+   "do": ["HOME = PAGE TEMPO, 2 OF 4", "HOME = PAGE PATTERN, 3 OF 4", "K2 +1 = MIXER THIS PATTERN'S", "K3 +1 = EFFECT THIS PATTERN'S", "shot"]
+  },
+  {
+   "id": "quiet",
+   "do": ["PLAY = PLAY", "SEL = PAGE MIXER, 1 OF 5", "SELECT +4 = D1 SYN KICK", "K1 -100 = VOL D1 0", "SELECT -3 = S2 VA VCF", "K1 -45 = VOL S2 40", "shot"]
+  },
+  {
+   "id": "space",
+   "do": ["FX = PAGE HALL, 1 OF 6", "K1 +35 = AMOUNT 60", "K2 +30 = TIME 70", "FX = PAGE TAPE, 2 OF 6", "FX = PAGE ECHO, 3 OF 6", "K3 +20 = FEEDBACK 55"]
+  },
+  {"id": "b", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "[EDIT] W2 = SCENE B CAPTURED", "PLAY = STOP"]},
+  {"id": "a", "do": ["[HOME] W7 = PATTERN 7", "[EDIT] W1 = SCENE A CAPTURED", "shot 2500"]},
+  {"id": "morph", "do": ["PLAY = PLAY", "K1 +50 = MORPH 50", "wait 2 bars", "K1 +50 = MORPH 100", "wait 2 bars", "shot", "W1 = SCENE A"]},
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "a": {"after": "save", "bars": 2},
+  "b": {"after": "save", "do": ["W2"], "bars": 2},
+  "morph": {
+   "after": "save",
+   "bars": 10,
+   "play": ["wait 2 bars", "K1 +20", "wait 1 bars", "K1 +20", "wait 1 bars", "K1 +20", "wait 1 bars", "K1 +20", "wait 1 bars", "K1 +20", "wait 2 bars", "W1", "wait 2 bars"]
+  }
+ },
+ "compare": [["a", "b"]],
+ "tries": [
+  {"after": "b", "do": ["K1 +5 = EDIT + 1/2 CAPTURE BOTH"]},
+  {"after": "a", "do": ["K3 +5 = SPACE 5", "K4 +5 = HEAT 5"]},
+  {"after": "morph", "do": ["W3 = LIVE BYPASS", "W3 = LIVE ON"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Створення двох сцен",
+   "short": "Грув і брейк на одній ручці: дві сцени й дорога між ними.",
+   "goal": "Зробити зі свого патерна два стани міксу, запам'ятати їх як сцени A і B і пройти між ними морфом.",
+   "lead": "Сцена це знімок міксу: гучності, посили, панорама, простір, фільтри. Дві сцени й одна ручка дають тобі брейк, який не треба програмувати: ти в нього в'їжджаєш і з нього повертаєшся одним рухом. Ноти при цьому ті самі.",
+   "result": "Ручка [[K1]] плавно забирає бочку й заливає все залом, а біла клавіша 1 повертає грув на першу долю. Два такти стали вступом, брейком і дропом.",
+   "steps": {
+    "copy": {
+     "h": "Копія для брейку",
+     "t": "Сьомий патерн це грув, його не чіпай. [[HOME+OCT-]] копіює його, [[HOME]] і біла 8 відкриває восьмий, [[HOME+OCT+]] двічі вставляє. Перше натискання питає, друге робить."
+    },
+    "own": {"h": "Власний мікшер", "t": "Мікшер та ефекти спільні для всіх патернів. На сторінці `PATTERN` дай восьмому власні, інакше зміниться і грув."},
+    "quiet": {"h": "Прибери низ", "t": "Бочку на 0, бас на 40. Низ зникає, і музика зависає в повітрі."},
+    "space": {"h": "Відкрий простір", "t": "Зал 60 і довший, луна з більшим поверненням. Акорди й мелодія розтягуються в хмару: це брейк."},
+    "b": {"h": "Сцена B", "t": "[[HOME+SEL]] відкриває `LIVE`. Затисни [[EDIT]] і натисни білу 2: FM-1 запам'ятав те, що чуєш, як сцену B. Зупини патерн."},
+    "a": {
+     "h": "Сцена A",
+     "t": "Повернись у сьомий патерн і так само запиши грув білою 1. Пара готова.",
+     "tip": "Патерн, вибраний під час гри, вступає аж наприкінці такту. Тому тут спершу стоп: інакше сцена запише не той мікс."
+    },
+    "morph": {
+     "h": "Дорога між ними",
+     "t": "[[K1]] веде від A до B. На 50 бочка ще б'є, але далеко, на 100 її немає. Два такти тиші без бочки, а тоді біла 1 рівно на першу долю."
+    },
+    "save": {"h": "Збережи", "t": "Зупини й збережи. Сцени лишаться разом із патернами."}
+   },
+   "mistakes": ["A і B звучать однаково: у восьмого патерна мікшер спільний, а не власний, і ти записав двічі те саме.", "Крутиш `VOL`, а нічого не міняється: поки `LIVE` працює, сцена сильніша. Біла 3 вимикає її дію.", "`CAPTURE BOTH`: одна зі сцен іще порожня."],
+   "more": ["Перепиши сцену B: лиши бочку, але закрий фільтри. Вийде не брейк, а напруга.", "Їдь морфом вісім тактів, а повертайся за один удар.", "Подивись на `SPACE` і `HEAT`, [[K3]] та [[K4]]: вони працюють і без сцен."],
+   "takes": {"a": "Сцена A", "b": "Сцена B", "morph": "Морф і повернення"}
+  },
+  "en": {
+   "title": "Two scenes",
+   "short": "A groove and a break on one knob: two scenes and the road between them.",
+   "goal": "Make two states of the mix out of your pattern, keep them as scenes A and B and travel between them with a morph.",
+   "lead": "A scene is a snapshot of the mix: levels, sends, panning, space, filters. Two scenes and one knob give you a break you don't have to program: you drive into it and come back with one move. The notes stay the same.",
+   "result": "[[K1]] takes the kick away by degrees and floods everything with the hall, and white key 1 brings the groove back on the first beat. Two bars have become an intro, a break and a drop.",
+   "steps": {
+    "copy": {
+     "h": "A copy for the break",
+     "t": "Pattern seven is the groove, leave it alone. [[HOME+OCT-]] copies it, [[HOME]] and white 8 opens the eighth, [[HOME+OCT+]] twice pastes. The first press asks, the second does it."
+    },
+    "own": {
+     "h": "A mixer of its own",
+     "t": "All patterns share the mixer and the effects. On the `PATTERN` page give the eighth its own, or the groove will change too."
+    },
+    "quiet": {"h": "Take the low end out", "t": "The kick to 0, the bass to 40. The floor goes, and the music hangs in the air."},
+    "space": {"h": "Open the space", "t": "The hall at 60 and longer, the echo with more feedback. Chords and melody stretch into a cloud: this is the break."},
+    "b": {"h": "Scene B", "t": "[[HOME+SEL]] opens `LIVE`. Hold [[EDIT]] and press white 2: the FM-1 has kept what you hear as scene B. Stop the pattern."},
+    "a": {
+     "h": "Scene A",
+     "t": "Go back to pattern seven and record the groove the same way, with white 1. The pair is ready.",
+     "tip": "A pattern chosen while another plays comes in only at the end of the bar. That is why you stop first here: otherwise the scene takes down the wrong mix."
+    },
+    "morph": {
+     "h": "The road between them",
+     "t": "[[K1]] leads from A to B. At 50 the kick still hits, far away; at 100 it is gone. Two bars without a kick, then white 1 exactly on the first beat."
+    },
+    "save": {"h": "Save it", "t": "Stop and save. The scenes stay together with the patterns."}
+   },
+   "mistakes": ["A and B sound the same: pattern eight shares the mixer instead of having its own, and you captured the same thing twice.", "You turn `VOL` and nothing changes: while `LIVE` is at work the scene is stronger. White 3 lifts its effect.", "`CAPTURE BOTH`: one of the scenes is still empty."],
+   "more": ["Capture B anew: keep the kick, close the filters. That gives you tension instead of a break.", "Take eight bars to morph and one hit to return.", "Look at `SPACE` and `HEAT`, [[K3]] and [[K4]]: they work without scenes too."],
+   "takes": {"a": "Scene A", "b": "Scene B", "morph": "The morph and the return"}
+  },
+  "ru": {
+   "title": "Создание двух сцен",
+   "short": "Грув и брейк на одной ручке: две сцены и дорога между ними.",
+   "goal": "Сделать из своего паттерна два состояния микса, запомнить их как сцены A и B и пройти между ними морфом.",
+   "lead": "Сцена это снимок микса: громкости, посылы, панорама, пространство, фильтры. Две сцены и одна ручка дают тебе брейк, который не нужно программировать: ты в него въезжаешь и из него возвращаешься одним движением. Ноты при этом те же.",
+   "result": "Ручка [[K1]] плавно забирает бочку и заливает всё залом, а белая клавиша 1 возвращает грув на первую долю. Два такта стали вступлением, брейком и дропом.",
+   "steps": {
+    "copy": {
+     "h": "Копия для брейка",
+     "t": "Седьмой паттерн это грув, его не трогай. [[HOME+OCT-]] копирует его, [[HOME]] и белая 8 открывает восьмой, [[HOME+OCT+]] дважды вставляет. Первое нажатие спрашивает, второе делает."
+    },
+    "own": {"h": "Свой микшер", "t": "Микшер и эффекты общие для всех паттернов. На странице `PATTERN` дай восьмому собственные, иначе изменится и грув."},
+    "quiet": {"h": "Убери низ", "t": "Бочку на 0, бас на 40. Низ уходит, и музыка повисает в воздухе."},
+    "space": {"h": "Открой пространство", "t": "Зал 60 и длиннее, эхо с большей обратной связью. Аккорды и мелодия растягиваются в облако: это брейк."},
+    "b": {
+     "h": "Сцена B",
+     "t": "[[HOME+SEL]] открывает `LIVE`. Зажми [[EDIT]] и нажми белую 2: FM-1 запомнил то, что ты слышишь, как сцену B. Останови паттерн."
+    },
+    "a": {
+     "h": "Сцена A",
+     "t": "Вернись в седьмой паттерн и так же запиши грув белой 1. Пара готова.",
+     "tip": "Паттерн, выбранный во время игры, вступает только в конце такта. Поэтому здесь сначала стоп: иначе сцена запишет не тот микс."
+    },
+    "morph": {
+     "h": "Дорога между ними",
+     "t": "[[K1]] ведёт от A к B. На 50 бочка ещё бьёт, но далеко, на 100 её нет. Два такта без бочки, а потом белая 1 ровно на первую долю."
+    },
+    "save": {"h": "Сохрани", "t": "Останови и сохрани. Сцены останутся вместе с паттернами."}
+   },
+   "mistakes": ["A и B звучат одинаково: у восьмого паттерна микшер общий, а не свой, и ты записал дважды одно и то же.", "Крутишь `VOL`, а ничего не меняется: пока `LIVE` работает, сцена сильнее. Белая 3 снимает её действие.", "`CAPTURE BOTH`: одна из сцен ещё пустая."],
+   "more": ["Перезапиши сцену B: оставь бочку, но закрой фильтры. Получится не брейк, а напряжение.", "Веди морф восемь тактов, а возвращайся за один удар.", "Посмотри на `SPACE` и `HEAT`, [[K3]] и [[K4]]: они работают и без сцен."],
+   "takes": {"a": "Сцена A", "b": "Сцена B", "morph": "Морф и возвращение"}
+  },
+  "es": {
+   "title": "Dos escenas",
+   "short": "Un groove y un break en un solo mando: dos escenas y el camino entre ellas.",
+   "goal": "Sacar de tu patrón dos estados de la mezcla, guardarlos como escenas A y B y viajar entre ellos con un morph.",
+   "lead": "Una escena es una foto de la mezcla: niveles, envíos, panorama, espacio, filtros. Dos escenas y un mando te dan un break que no hay que programar: entras en él y vuelves con un solo gesto. Las notas son las mismas.",
+   "result": "[[K1]] se lleva el bombo poco a poco y lo inunda todo de sala, y la tecla blanca 1 devuelve el groove en el primer tiempo. Dos compases se han convertido en entrada, break y drop.",
+   "steps": {
+    "copy": {
+     "h": "Una copia para el break",
+     "t": "El patrón siete es el groove, no lo toques. [[HOME+OCT-]] lo copia, [[HOME]] y la blanca 8 abre el octavo, [[HOME+OCT+]] dos veces lo pega. La primera pulsación pregunta, la segunda lo hace."
+    },
+    "own": {
+     "h": "Un mezclador propio",
+     "t": "Todos los patrones comparten mezclador y efectos. En la página `PATTERN` dale al octavo los suyos, o cambiará también el groove."
+    },
+    "quiet": {"h": "Quita los graves", "t": "El bombo a 0, el bajo a 40. Desaparece el suelo y la música queda en el aire."},
+    "space": {
+     "h": "Abre el espacio",
+     "t": "La sala a 60 y más larga, el eco con más realimentación. Los acordes y la melodía se estiran como una nube: esto es el break."
+    },
+    "b": {
+     "h": "La escena B",
+     "t": "[[HOME+SEL]] abre `LIVE`. Mantén [[EDIT]] y pulsa la blanca 2: el FM-1 ha guardado lo que oyes como escena B. Para el patrón."
+    },
+    "a": {
+     "h": "La escena A",
+     "t": "Vuelve al patrón siete y graba el groove igual, con la blanca 1. La pareja está lista.",
+     "tip": "Un patrón elegido mientras suena otro no entra hasta el final del compás. Por eso aquí primero se para: si no, la escena guarda la mezcla equivocada."
+    },
+    "morph": {
+     "h": "El camino entre las dos",
+     "t": "[[K1]] lleva de A a B. A 50 el bombo todavía pega, lejos; a 100 ya no está. Dos compases sin bombo y luego la blanca 1 justo en el primer tiempo."
+    },
+    "save": {"h": "Guárdalo", "t": "Para y guarda. Las escenas se quedan con los patrones."}
+   },
+   "mistakes": ["A y B suenan igual: el patrón ocho comparte el mezclador en vez de tener el suyo, y has capturado dos veces lo mismo.", "Giras `VOL` y no cambia nada: mientras `LIVE` actúa, la escena manda. La blanca 3 quita su efecto.", "`CAPTURE BOTH`: una de las escenas sigue vacía."],
+   "more": ["Captura B de nuevo: deja el bombo y cierra los filtros. Sale tensión en vez de un break.", "Tarda ocho compases en el morph y vuelve en un solo golpe.", "Mira `SPACE` y `HEAT`, [[K3]] y [[K4]]: funcionan también sin escenas."],
+   "takes": {"a": "La escena A", "b": "La escena B", "morph": "El morph y la vuelta"}
+  }
+ }
+}

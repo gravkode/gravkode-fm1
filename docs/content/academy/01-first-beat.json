@@ -1,14 +1,202 @@
-{"n":1,"level":1,"minutes":10,"hard":1,"bpm":132,"key":null,"from":null,
-"steps":[
-{"id":"empty","do":["[HOME] W7 = PATTERN 7","K1 +12 = TEMPO 132"]},
-{"id":"sound","do":["SELECT +4 = D1 KICK","ALGORITHM +1 = ALGO SYN KICK","PRESET +7 = PRESET I LYMAN","W1"]},
-{"id":"kick","do":["SEQ = STEP ON","W1 W5 W9 W13","shot","PLAY = PLAY"]},
-{"id":"shot","do":["B6 = D2 SNARE","PRESET +7 = PRESET I YALTA","W5 W13"]},
-{"id":"open","do":["B8 = D4 HI-HAT","ALGORITHM +1","PRESET +10","W3 W7 W11 W15"]},
-{"id":"hats","do":["B7 = D3 HI-HAT","ALGORITHM +1","PRESET +7","W2 W4 W6 W8 W10 W12 W14 W16"]},
-{"id":"mix","do":["SEL","K1 -50","SELECT +1","K1 -50","SELECT -2","K1 -28"]},
-{"id":"dirt","do":["FX","FX","FX","FX","K1 +30","K4 +18"]},
-{"id":"save","do":["PLAY = STOP","SAVE = SAVED"]}
-],
-"takes":{"result":{"after":"save","bars":4}},
-"text":{}}
+{
+ "n": 1,
+ "level": 1,
+ "minutes": 10,
+ "hard": 1,
+ "bpm": 132,
+ "key": null,
+ "from": null,
+ "steps": [
+  {"id": "empty", "do": ["[HOME] W7 = PATTERN 7", "K1 +12 = TEMPO 132"]},
+  {"id": "sound", "do": ["SELECT +4 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +7 = PRESET I LYMAN", "W1"]},
+  {"id": "kick", "do": ["SEQ = STEP ON", "W1 W5 W9 W13 = STEP 13 C2", "shot", "PLAY = PLAY"]},
+  {"id": "snare", "do": ["B6 = D2 SNARE", "PRESET +7 = PRESET I YALTA", "W5 W13 = STEP 13 G3"]},
+  {"id": "open", "do": ["B8 = D4 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +10 = PRESET I KAMIANKA", "W3 W7 W11 W15 = STEP 15 C4"]},
+  {
+   "id": "hats",
+   "do": ["B7 = D3 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +7 = PRESET I SOLEDAR", "W2 W4 W6 W8 W10 W12 W14 W16 = STEP 16 C4", "shot 3200"]
+  },
+  {
+   "id": "mix",
+   "do": ["SEL = PAGE MIXER, 1 OF 5", "K1 -58 = VOL D3 42", "SELECT +1 = D4 RING HAT", "K1 -52 = VOL D4 48", "SELECT -2 = D2 SNARE", "K1 -40 = VOL D2 60", "shot"]
+  },
+  {
+   "id": "master",
+   "do": ["FX = PAGE HALL, 1 OF 6", "FX = PAGE TAPE, 2 OF 6", "FX = PAGE ECHO, 3 OF 6", "FX = PAGE MASTER, 4 OF 6", "K1 +30 = DRIVE 30", "K4 +16 = GAIN +8 DB", "shot"]
+  },
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {"kick": {"after": "kick", "bars": 2}, "result": {"after": "save", "bars": 4}},
+ "tries": [
+  {"after": "open", "do": ["PRESET -2 = PRESET C KAMIANKA"]},
+  {"after": "kick", "do": ["SEQ = D1 STEPS", "SEQ = STEP OFF", "B8"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Перший біт за 10 хвилин",
+   "short": "Чотири барабани, шістнадцять кроків і жорстка бочка: перший техно-біт з порожнього патерна.",
+   "goal": "Скласти техно-біт із бочки, малого барабана й двох хетів, звести його і зберегти.",
+   "lead": "Техно тримається на бочці, що б'є рівно на кожну долю. Решта барабанів стає в проміжки між її ударами й штовхає вперед. Сьогодні ти розставиш їх руками, клавіша за клавішею, і почуєш, що робить кожен.",
+   "result": "Бочка з тілом на кожній долі, сухий малий на другій і четвертій, між ними металеві хети, що женуть біт далі. Наступні уроки ростуть із цього патерна, тож збережи його.",
+   "steps": {
+    "empty": {"h": "Чистий патерн", "t": "Патерни від сьомого порожні, там і працюватимеш. Темп 132 BPM: на ньому техно вже біжить, але ще не поспішає."},
+    "sound": {
+     "h": "Бочка, що штовхає",
+     "t": "Рушій `SYN KICK` будує бочку з тону, який падає вниз, і хрипить, коли його перевантажити. `I LYMAN` з індустріального банку має і низ, і тіло на 90–180 Гц, тому її чути й на малих колонках. Натисни клавішу й послухай один удар."
+    },
+    "kick": {
+     "h": "Чотири на підлогу",
+     "t": "Білі клавіші тепер стали шістнадцятьма кроками такту. Кроки 1, 5, 9 і 13 це чотири долі. Увімкни відтворення й кивай головою.",
+     "tip": "Натиснув не ту клавішу? Натисни її ще раз, і крок згасне. Грати він може весь час, зупиняти не треба."
+    },
+    "snare": {
+     "h": "Малий на другу й четверту",
+     "t": "Чорні клавіші 1–8 вибирають доріжку, шоста це малий барабан. Він відповідає бочці на кроках 5 і 13, і такт одразу має перед і зад."
+    },
+    "open": {
+     "h": "Відкритий хет між долями",
+     "t": "Тс між ударами бочки дає техно його гойдалку. `RING HAT` дзвенить металом, а `I KAMIANKA` у ньому відкрита: довгий хвіст, що заповнює проміжок."
+    },
+    "hats": {
+     "h": "Дрібний метал",
+     "t": "Закритий хет на парних кроках заповнює решту сітки. Тепер у кожному проміжку щось рухається, і біт перестає стояти на місці."
+    },
+    "mix": {"h": "Бочка зверху", "t": "Усе грає на повну, і хети заступають бочку. Опусти їх і малий: бочка має бути найгучнішою, решта стоїть за нею."},
+    "master": {"h": "Трохи бруду", "t": "`DRIVE` майстра склеює барабани й додає їм зерна, `GAIN` підіймає все разом. Слухай, як малий стає щільнішим."},
+    "save": {"h": "Збережи", "t": "Зупини й натисни [[SAVE]]. Патерн і звуки лишаться у FM-1 і після вимкнення."}
+   },
+   "mistakes": ["Чорна клавіша не перемикає доріжку: сітка не відкрита. Натисни [[SEQ]], доки не побачиш `STEP ON`.", "Хети заглушили все. Їхня гучність близько 40–50, коли в бочки 100, це нормально, а не замало.", "Замість `I LYMAN` стоїть сусідній звук. Крути [[PRESET]] по одному клацанню й дивись на назву."],
+   "more": ["Прибери бочку з кроку 13 і послухай, як такт спіткнеться.", "Постав темп 126, потім 140. Той самий ритм, інша музика.", "Заміни `I KAMIANKA` на `C KAMIANKA`: м'якший метал, ближче до хаусу."],
+   "takes": {"kick": "Сама бочка", "result": "Готовий біт"}
+  },
+  "en": {
+   "title": "Your first beat in 10 minutes",
+   "short": "Four drums, sixteen steps and a hard kick: a first techno beat out of an empty pattern.",
+   "goal": "Put together a techno beat from a kick, a snare and two hats, balance it and save it.",
+   "lead": "Techno stands on a kick that lands on every beat, dead even. The other drums live in the gaps between its hits and push it along. Today you place them by hand, key by key, and hear what each one does.",
+   "result": "A kick with a body on every beat, a dry snare on two and four, metal hats in between that keep the thing moving. The next lessons grow out of this pattern, so save it.",
+   "steps": {
+    "empty": {
+     "h": "A clean pattern",
+     "t": "Patterns from the seventh up are empty, so that is where you work. The tempo is 132 BPM: techno is already running there, and not yet in a hurry."
+    },
+    "sound": {
+     "h": "A kick that pushes",
+     "t": "The `SYN KICK` engine makes a kick out of a tone that drops, and it growls when you overdrive it. `I LYMAN` from the industrial bank has the low end and a body at 90–180 Hz as well, so small speakers play it too. Press a key and hear one hit."
+    },
+    "kick": {
+     "h": "Four on the floor",
+     "t": "The white keys have become the sixteen steps of a bar. Steps 1, 5, 9 and 13 are the four beats. Start it and nod along.",
+     "tip": "Pressed the wrong key? Press it again and the step goes out. No need to stop: you can do all this while it plays."
+    },
+    "snare": {
+     "h": "Snare on two and four",
+     "t": "Black keys 1–8 pick the track, and the sixth is the snare. It answers the kick on steps 5 and 13, and at once the bar has a front and a back."
+    },
+    "open": {
+     "h": "An open hat between the beats",
+     "t": "That tss between the kicks is what makes techno rock. `RING HAT` rings like metal, and `I KAMIANKA` is an open one: its long tail fills the gap."
+    },
+    "hats": {
+     "h": "Fine metal",
+     "t": "A closed hat on the even steps fills the rest of the grid. Now something moves in every gap, and the beat stops standing still."
+    },
+    "mix": {
+     "h": "The kick on top",
+     "t": "Everything plays flat out and the hats stand in front of the kick. Bring them and the snare down: the kick is the loudest, the rest stands behind it."
+    },
+    "master": {
+     "h": "A little dirt",
+     "t": "`DRIVE` on the master glues the drums together and gives them grain, `GAIN` lifts it all. Listen to the snare getting denser."
+    },
+    "save": {"h": "Save it", "t": "Stop and press [[SAVE]]. The pattern and the sounds stay in the FM-1 after you switch it off."}
+   },
+   "mistakes": ["A black key does not change the track: the grid is not open. Press [[SEQ]] until you see `STEP ON`.", "The hats drown everything. A level of 40–50 against a kick at 100 is normal, not too little.", "The sound next to `I LYMAN` is on. Turn [[PRESET]] one click at a time and watch the name."],
+   "more": ["Take the kick off step 13 and hear the bar trip.", "Set the tempo to 126, then to 140. The same rhythm, different music.", "Swap `I KAMIANKA` for `C KAMIANKA`: softer metal, closer to house."],
+   "takes": {"kick": "The kick alone", "result": "The finished beat"}
+  },
+  "ru": {
+   "title": "Первый бит за 10 минут",
+   "short": "Четыре барабана, шестнадцать шагов и жёсткая бочка: первый техно-бит из пустого паттерна.",
+   "goal": "Собрать техно-бит из бочки, малого барабана и двух хэтов, свести его и сохранить.",
+   "lead": "Техно держится на бочке, которая бьёт ровно в каждую долю. Остальные барабаны живут в промежутках между её ударами и толкают вперёд. Сегодня ты расставишь их руками, клавиша за клавишей, и услышишь, что делает каждый.",
+   "result": "Бочка с телом на каждой доле, сухой малый на второй и четвёртой, между ними металлические хэты, которые гонят бит дальше. Следующие уроки растут из этого паттерна, поэтому сохрани его.",
+   "steps": {
+    "empty": {"h": "Чистый паттерн", "t": "Паттерны начиная с седьмого пусты, там и будешь работать. Темп 132 BPM: на нём техно уже бежит, но ещё не торопится."},
+    "sound": {
+     "h": "Бочка, которая толкает",
+     "t": "Движок `SYN KICK` строит бочку из падающего вниз тона и хрипит, если его перегрузить. У `I LYMAN` из индустриального банка есть и низ, и тело на 90–180 Гц, поэтому её слышно и на маленьких колонках. Нажми клавишу и послушай один удар."
+    },
+    "kick": {
+     "h": "Четыре в пол",
+     "t": "Белые клавиши стали шестнадцатью шагами такта. Шаги 1, 5, 9 и 13 это четыре доли. Включи воспроизведение и кивай головой.",
+     "tip": "Нажал не ту клавишу? Нажми её ещё раз, и шаг погаснет. Останавливать не нужно: всё это делается на ходу."
+    },
+    "snare": {
+     "h": "Малый на вторую и четвёртую",
+     "t": "Чёрные клавиши 1–8 выбирают дорожку, шестая это малый барабан. Он отвечает бочке на шагах 5 и 13, и у такта сразу появляются перед и зад."
+    },
+    "open": {
+     "h": "Открытый хэт между долями",
+     "t": "Тс между ударами бочки и раскачивает техно. `RING HAT` звенит металлом, а `I KAMIANKA` в нём открытая: длинный хвост, который заполняет промежуток."
+    },
+    "hats": {
+     "h": "Мелкий металл",
+     "t": "Закрытый хэт на чётных шагах заполняет остаток сетки. Теперь в каждом промежутке что-то движется, и бит перестаёт стоять на месте."
+    },
+    "mix": {"h": "Бочка сверху", "t": "Всё играет на полную, и хэты заслоняют бочку. Опусти их и малый: бочка громче всех, остальные стоят за ней."},
+    "master": {"h": "Немного грязи", "t": "`DRIVE` мастера склеивает барабаны и даёт им зерно, `GAIN` поднимает всё вместе. Слушай, как малый становится плотнее."},
+    "save": {"h": "Сохрани", "t": "Останови и нажми [[SAVE]]. Паттерн и звуки останутся в FM-1 и после выключения."}
+   },
+   "mistakes": ["Чёрная клавиша не переключает дорожку: сетка не открыта. Нажимай [[SEQ]], пока не увидишь `STEP ON`.", "Хэты заглушили всё. Громкость 40–50 при бочке на 100 это нормально, а не мало.", "Вместо `I LYMAN` стоит соседний звук. Крути [[PRESET]] по одному щелчку и смотри на название."],
+   "more": ["Убери бочку с шага 13 и послушай, как такт споткнётся.", "Поставь темп 126, потом 140. Тот же ритм, другая музыка.", "Замени `I KAMIANKA` на `C KAMIANKA`: металл мягче, ближе к хаусу."],
+   "takes": {"kick": "Одна бочка", "result": "Готовый бит"}
+  },
+  "es": {
+   "title": "Tu primer ritmo en 10 minutos",
+   "short": "Cuatro percusiones, dieciséis pasos y un bombo duro: un primer ritmo de techno desde un patrón vacío.",
+   "goal": "Montar un ritmo de techno con bombo, caja y dos charles, equilibrarlo y guardarlo.",
+   "lead": "El techno se apoya en un bombo que cae exacto en cada tiempo. Las demás percusiones viven en los huecos entre sus golpes y lo empujan. Hoy las colocas a mano, tecla a tecla, y oyes qué hace cada una.",
+   "result": "Un bombo con cuerpo en cada tiempo, una caja seca en el dos y el cuatro, y entre ellos charles metálicos que tiran hacia delante. Las próximas lecciones salen de este patrón, así que guárdalo.",
+   "steps": {
+    "empty": {
+     "h": "Un patrón limpio",
+     "t": "A partir del séptimo los patrones están vacíos, y ahí vas a trabajar. El tempo es 132 BPM: el techno ya corre, pero todavía sin prisa."
+    },
+    "sound": {
+     "h": "Un bombo que empuja",
+     "t": "El motor `SYN KICK` hace el bombo con un tono que cae, y gruñe cuando lo saturas. `I LYMAN`, del banco industrial, tiene graves y también cuerpo entre 90 y 180 Hz, por eso se oye en altavoces pequeños. Pulsa una tecla y escucha un golpe."
+    },
+    "kick": {
+     "h": "Cuatro por cuatro",
+     "t": "Las teclas blancas son ahora los dieciséis pasos del compás. Los pasos 1, 5, 9 y 13 son los cuatro tiempos. Dale al play y mueve la cabeza.",
+     "tip": "¿Tecla equivocada? Púlsala otra vez y el paso se apaga. No hace falta parar: todo esto se hace mientras suena."
+    },
+    "snare": {
+     "h": "La caja en el dos y el cuatro",
+     "t": "Las teclas negras 1–8 eligen la pista, y la sexta es la caja. Responde al bombo en los pasos 5 y 13, y de golpe el compás tiene ida y vuelta."
+    },
+    "open": {
+     "h": "Un charles abierto entre los tiempos",
+     "t": "Ese tss entre bombos es lo que balancea el techno. `RING HAT` suena a metal, y `I KAMIANKA` está abierto: su cola larga llena el hueco."
+    },
+    "hats": {
+     "h": "Metal fino",
+     "t": "Un charles cerrado en los pasos pares llena el resto de la rejilla. Ahora algo se mueve en cada hueco y el ritmo deja de estar quieto."
+    },
+    "mix": {
+     "h": "El bombo, delante",
+     "t": "Todo suena al máximo y los charles tapan el bombo. Bájalos, y la caja también: el bombo es lo más fuerte, lo demás va detrás."
+    },
+    "master": {
+     "h": "Un poco de suciedad",
+     "t": "El `DRIVE` del máster pega las percusiones y les da grano; `GAIN` lo sube todo junto. Escucha cómo la caja se vuelve más densa."
+    },
+    "save": {"h": "Guárdalo", "t": "Para y pulsa [[SAVE]]. El patrón y los sonidos se quedan en el FM-1 aunque lo apagues."}
+   },
+   "mistakes": ["Una tecla negra no cambia de pista: la rejilla no está abierta. Pulsa [[SEQ]] hasta ver `STEP ON`.", "Los charles lo tapan todo. Un nivel de 40–50 con el bombo a 100 es normal, no es poco.", "Suena el vecino de `I LYMAN`. Gira [[PRESET]] clic a clic y mira el nombre."],
+   "more": ["Quita el bombo del paso 13 y oye cómo tropieza el compás.", "Pon el tempo a 126 y luego a 140. El mismo ritmo, otra música.", "Cambia `I KAMIANKA` por `C KAMIANKA`: un metal más suave, más cerca del house."],
+   "takes": {"kick": "Solo el bombo", "result": "El ritmo terminado"}
+  }
+ }
+}
