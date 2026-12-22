@@ -17,14 +17,14 @@ LINE = ("0! . 0, 12! >0 . 3 . | 0! . 0, 10 >12 . 0, 1! |"
 def sounds():
     return {
         "S1": synth("ANALOG", timbre=14, morph=62, harm=50, extra={0: 100, 3: 100}, attack=0, decay=38, sustain=30, exp=1, release=4, cutoff=26,
-                    res=36, ftype="ACID", env=84, key=20, vel=26, drive=60, dtype=TUBE, drift=8, lfo="cutoff", lfo_rate=0, lfo_depth=10),
-        "S2": synth("ANALOG", timbre=0, morph=30, harm=50, extra={3: 100, 4: 0}, attack=0, decay=20, sustain=70, release=3, cutoff=46, res=8,
-                    ftype="LADDER", env=56, vel=16, drive=70, dtype=TUBE, sub=100),
+                    res=36, ftype="ACID", env=84, key=20, vel=26, drive=72, dtype=TUBE, drift=8, lfo="cutoff", lfo_rate=0, lfo_depth=10),
+        "S2": synth("ANALOG", timbre=0, morph=60, harm=50, extra={3: 100, 4: 0}, attack=0, decay=20, sustain=70, release=3, cutoff=48, res=8,
+                    ftype="LADDER", env=56, vel=16, drive=70, dtype=TUBE, sub=76),
         "S3": synth("CHORDS", auto=1, chord="m7", timbre=40, morph=34, attack=0, decay=24, sustain=20, release=12, cutoff=56, res=34,
                     ftype="LADDER", env=66, vel=30, drive=52, dtype=TAPE, drift=30, lfo="cutoff", lfo_rate=1, lfo_depth=12),
         "S4": synth("STRING MCH", "WARM", auto=1, chord="5", timbre=60, morph=30, attack=60, decay=80, sustain=100, release=50, cutoff=52, res=20,
                     lfo="cutoff", lfo_rate=2, lfo_depth=16, drift=50, drive=50, dtype=TAPE),
-        "D1": drum("KICK", "CLUB", tune=42, tone=66, decay=39, punch=82, sweep=60, drive=88, click=78, color=52),
+        "D1": drum("SYN KICK", "CLUB", tune=42, tone=80, decay=62, punch=72, sweep=50, drive=0, click=64, color=56, level=100),
         "D2": drum("SYN SNARE", "CLUB", tune=52, decay=36, tone=56, snappy=82, sdrive=40, click=36, color=56, body=40),
         "D3": drum("HI-HAT", "CLUB", tone=91, decay=16, clean=70, noise=74, sdrive=10, click=16, color=86),
         "D4": drum("HI-HAT", "CLUB OPEN", tone=88, decay=48, clean=70, noise=76, sdrive=16)}
@@ -57,14 +57,15 @@ def drums(p):
     o = p["D4"]
     o.hits("..X...X...X...X." * 4, loud=100)
     for i in range(0, 64, 4):
-        o.hit(i, 84 if i % 8 else 70, sound=("RING HAT", "CLUB OPEN"), cond="2:2", decay=40, vol=70)
+        o.hit(i, 84 if i % 8 else 70, sound=("RING HAT", "CLUB OPEN"), cond="2:2", decay=40, vol=38)
 
 
 def piece():
     p = Pattern(bpm=134, swing=53, fx=Fx(hall=30, hall_time=52, tone=46, diffuse=78, mod=40, echo=34, echo_time="1/8.", feedback=48))
-    own(p, sounds(), {"S1": (100, 14, 50), "S2": (64, 0, 50), "S3": (92, 44, 36, 70), "S4": (52, 44, 50, 100),
-                      "D1": (45, 0, 50), "D2": (80, 26, 52), "D3": (100, 6, 40), "D4": (92, 12, 62)})
+    own(p, sounds(), {"S1": (94, 14, 50), "S2": (90, 0, 50), "S3": (80, 44, 36, 70), "S4": (48, 44, 50, 100),
+                      "D1": (100, 0, 50), "D2": (58, 26, 52), "D3": (54, 6, 40), "D4": (48, 12, 62)})
     p.own.mixer[0].filter = 56
+    p.own.mixer[4].filter = 51                                      # (SYN KICK leaves an offset: 22 Hz, high-pass)
     p.own.mixer[3].filter = 58
 
     a = p["S1"]
@@ -98,10 +99,10 @@ def piece():
     d.speed, d.length = "1/4", 64
     for i, n, ln in ((0, "G#2", 16), (16, "G#2", 16), (32, "E3", 8), (40, "G#2", 12), (52, "C#3", 8)):
         d.play(i, n, 96, ln)
-    d.play(60, "F#4", 104, 4, sound=("NOISE", "CLUB"), attack=80, sustain=100, timbre=20, cutoff=24, flt_type="LP", resonance=40, vol=90)
+    d.play(60, "F#4", 104, 4, sound=("NOISE", "CLUB"), attack=80, sustain=100, timbre=20, cutoff=24, flt_type="LP", resonance=40, vol=60)
     d.lock(61, timbre=86, cutoff=88, slide=3)
     d.sidechain = {"source": "D1", "depth": 80, "threshold": 32, "attack": 2, "release": 14, "ratio": 6}
 
     drums(p)
-    return Piece("ACID TECHNO", "A", "BLACK GOLD", {1: p}, Master(drive=92, warmth=16, blend=90, glue=0, low=9, mid=12, high=8, freq=55),
+    return Piece("ACID TECHNO", "A", "BLACK GOLD", {1: p}, Master(drive=26, warmth=20, blend=90, glue=0, low=1, mid=2.5, freq=66, gain=8),
                  bars=24, about=__doc__)
