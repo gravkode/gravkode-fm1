@@ -1,0 +1,42 @@
+{
+ "title": {
+  "en": "USB: one cable",
+  "uk": "USB: один кабель",
+  "ru": "USB: один кабель"
+ },
+ "alt": {
+  "en": "What goes over USB",
+  "uk": "Що йде через USB",
+  "ru": "Что идёт через USB"
+ },
+ "screen": "usb",
+ "light": [
+  "GLO"
+ ],
+ "ports": [
+  {
+   "icon": "usb",
+   "text": {
+    "en": "10 audio channels to the computer: the mix and the eight tracks; 2 back",
+    "uk": "10 каналів звуку до комп’ютера: мікс і вісім доріжок; 2 назад",
+    "ru": "10 каналов звука в компьютер: микс и восемь дорожек; 2 обратно"
+   }
+  },
+  {
+   "icon": "midi",
+   "text": {
+    "en": "MIDI both ways: notes, clock, controllers in",
+    "uk": "MIDI в обидва боки: ноти, clock, вхідні контролери",
+    "ru": "MIDI в обе стороны: ноты, clock, входящие контроллеры"
+   }
+  },
+  {
+   "icon": "wifi",
+   "text": {
+    "en": "Ableton Link over the cable; the installer and the companion page",
+    "uk": "Ableton Link кабелем; встановлювач і сторінка-компаньйон",
+    "ru": "Ableton Link по кабелю; установщик и страница-компаньон"
+   }
+  }
+ ]
+}

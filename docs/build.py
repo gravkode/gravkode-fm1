@@ -16,7 +16,7 @@ import sys
 
 DOCS = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(DOCS))
-from lib import diagram, pdf                      # noqa: E402
+from lib import diagram, panel, pdf                      # noqa: E402
 from lib.blocks import WORDS, Blocks              # noqa: E402
 from lib.md import Doc                            # noqa: E402
 
@@ -36,7 +36,7 @@ def word(k, lang):
 
 def page(title, lang, css, body):
     return (f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>{html.escape(title)}</title><meta name="author" content="GRAVCODE">'
-            f'<style>{fonts()}\n{(DOCS / "theme" / "print.css").read_text()}\n{diagram.STYLE}\n{css}</style></head><body>{body}</body></html>')
+            f'<style>{fonts()}\n{(DOCS / "theme" / "print.css").read_text()}\n{diagram.STYLE}\n{panel.STYLE}\n{css}</style></head><body>{body}</body></html>')
 
 
 def cover(kind, lang, version, art):
@@ -142,6 +142,13 @@ def diagrams(langs):
             s = diagram.svg(n, lang)
             (d / f'{n}.{lang}.svg').write_text(s.replace('<defs>', f'<style>{diagram.STYLE}</style><defs>', 1))
     print(f'{len(names)} drawings x {len(langs)} languages in {d.relative_to(ROOT)}')
+    d = DIST / 'panels'
+    d.mkdir(parents=True, exist_ok=True)
+    for n in panel.variants():
+        for lang in langs:
+            for theme in ('line', 'dark'):
+                (d / f'{n}.{lang}.{theme}.svg').write_text(panel.svg(n, lang, standalone=True, theme=theme))
+    print(f'{len(panel.variants())} views of the FM-1 x {len(langs)} languages x 2 in {d.relative_to(ROOT)}')
     for w in sorted(set(diagram.warnings)):
         print('  !', w)
 

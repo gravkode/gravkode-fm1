@@ -5,7 +5,7 @@ import json
 import pathlib
 import struct
 
-from . import diagram, qr
+from . import diagram, panel, qr
 
 DOCS = pathlib.Path(__file__).resolve().parent.parent
 ROOT = DOCS.parent
@@ -27,7 +27,7 @@ class Blocks(dict):
     def __init__(self, lang, base=''):
         super().__init__()
         self.lang, self.base, self.missing, self.used = lang, base, [], set()
-        for k in ('screen', 'diagram', 'art', 'img', 'word', 'qr', 'params', 'shortcuts', 'grid', 'icon', 'engine'):
+        for k in ('screen', 'diagram', 'art', 'img', 'word', 'qr', 'params', 'shortcuts', 'grid', 'icon', 'engine', 'panel', 'press'):
             self[k] = getattr(self, 'b_' + k)
 
     def __missing__(self, k):
@@ -61,6 +61,19 @@ class Blocks(dict):
             return f'<figure class="wide"><div class="gap">{html.escape(name)}</div></figure>'
         cap = f'<figcaption>{html.escape(text)}</figcaption>' if text else ''
         return f'<figure class="wide drawing {mode}">{diagram.svg(name, self.lang)}{cap}</figure>'
+
+    def b_panel(self, name, text='', mode=''):
+        """the FM-1 as docs/panels/NAME.json has it"""
+        if name not in panel.variants():
+            self.missing.append('panel ' + name)
+            return f'<figure class="wide"><div class="gap">{html.escape(name)}</div></figure>'
+        cap = f'<figcaption>{html.escape(text)}</figcaption>' if text else ''
+        return f'<figure class="wide drawing {mode}">{panel.svg(name, self.lang, self.missing)}{cap}</figure>'
+
+    def b_press(self, what, text='', mode=''):
+        """the little FM-1 beside a step: ![Hold HOME, tap SEL](press:HOME+SEL)"""
+        cap = f'<figcaption>{html.escape(text)}</figcaption>' if text else ''
+        return f'<figure class="press {mode}">{panel.press(what, self.lang)}{cap}</figure>'
 
     def picture(self, d, name, text, mode):
         for e in ('.jpg', '.png', '.webp', '.svg'):

@@ -1,0 +1,80 @@
+{
+ "title": {
+  "en": "The mixer",
+  "uk": "Мікшер",
+  "ru": "Микшер"
+ },
+ "alt": {
+  "en": "SEL open: white keys 1 to 8 mute the tracks, black keys solo them",
+  "uk": "SEL відкрито: білі клавіші 1–8 глушать доріжки, чорні соло",
+  "ru": "SEL открыт: белые клавиши 1–8 глушат дорожки, чёрные соло"
+ },
+ "screen": "mixer",
+ "light": [
+  "SEL",
+  "SELECT",
+  "K1",
+  "K2",
+  "K3",
+  "K4",
+  "step 1",
+  "step 2",
+  "step 3",
+  "step 4",
+  "step 5",
+  "step 6",
+  "step 7",
+  "step 8",
+  "key 1",
+  "key 3",
+  "key 5",
+  "key 8",
+  "key 10",
+  "key 13",
+  "key 15",
+  "key 17"
+ ],
+ "roles": {
+  "SELECT": {
+   "en": "track",
+   "uk": "доріжка",
+   "ru": "дорожка"
+  },
+  "K1,K2,K3,K4": {
+   "en": "the mixer page",
+   "uk": "сторінка мікшера",
+   "ru": "страница микшера"
+  }
+ },
+ "white": [
+  "MUTE\nS1",
+  "MUTE\nS2",
+  "MUTE\nS3",
+  "MUTE\nS4",
+  "MUTE\nD1",
+  "MUTE\nD2",
+  "MUTE\nD3",
+  "MUTE\nD4",
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "black": [
+  "SOLO\nS1",
+  "SOLO\nS2",
+  "SOLO\nS3",
+  "SOLO\nS4",
+  "SOLO\nD1",
+  "SOLO\nD2",
+  "SOLO\nD3",
+  "SOLO\nD4",
+  null,
+  null,
+  null
+ ]
+}

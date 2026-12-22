@@ -1,0 +1,41 @@
+{
+ "title": {
+  "en": "Hearing it",
+  "uk": "Де звук",
+  "ru": "Где звук"
+ },
+ "alt": {
+  "en": "The speaker, the headphones and USB",
+  "uk": "Динамік, навушники та USB",
+  "ru": "Динамик, наушники и USB"
+ },
+ "screen": "mixer",
+ "light": [
+  "MASTER"
+ ],
+ "roles": {
+  "MASTER": {
+   "en": "volume",
+   "uk": "гучність",
+   "ru": "громкость"
+  }
+ },
+ "ports": [
+  {
+   "icon": "phones",
+   "text": {
+    "en": "Headphones: at MASTER; a plug mutes the speaker",
+    "uk": "Навушники: з MASTER; штекер вимикає динамік",
+    "ru": "Наушники: с MASTER; штекер выключает динамик"
+   }
+  },
+  {
+   "icon": "usb",
+   "text": {
+    "en": "USB: the mix and each track apart, MASTER does not touch them",
+    "uk": "USB: мікс і кожна доріжка окремо, MASTER на них не діє",
+    "ru": "USB: микс и каждая дорожка отдельно, MASTER на них не действует"
+   }
+  }
+ ]
+}

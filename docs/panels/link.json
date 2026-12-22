@@ -1,0 +1,42 @@
+{
+ "title": {
+  "en": "Ableton Link: three ways",
+  "uk": "Ableton Link: три шляхи",
+  "ru": "Ableton Link: три пути"
+ },
+ "alt": {
+  "en": "Link over USB, through a router, or with its own Wi-Fi",
+  "uk": "Link через USB, через роутер або власний Wi-Fi",
+  "ru": "Link через USB, через роутер или собственный Wi-Fi"
+ },
+ "screen": "link",
+ "light": [
+  "GLO"
+ ],
+ "ports": [
+  {
+   "icon": "usb",
+   "text": {
+    "en": "USB CABLE: one computer",
+    "uk": "USB CABLE: один комп’ютер",
+    "ru": "USB CABLE: один компьютер"
+   }
+  },
+  {
+   "icon": "wifi",
+   "text": {
+    "en": "WI-FI: your router, everybody in the room",
+    "uk": "WI-FI: твій роутер, усі в кімнаті",
+    "ru": "WI-FI: твой роутер, все в комнате"
+   }
+  },
+  {
+   "icon": "wifi",
+   "text": {
+    "en": "OWN WI-FI: no router, the FM-1 makes the network",
+    "uk": "OWN WI-FI: без роутера, мережу створює FM-1",
+    "ru": "OWN WI-FI: без роутера, сеть создаёт FM-1"
+   }
+  }
+ ]
+}

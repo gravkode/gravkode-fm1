@@ -1,0 +1,57 @@
+{
+ "title": {
+  "en": "The knobs",
+  "uk": "Ручки",
+  "ru": "Ручки"
+ },
+ "alt": {
+  "en": "Eight knobs with their work",
+  "uk": "Вісім ручок та їхня робота",
+  "ru": "Восемь ручек и их работа"
+ },
+ "crop": [
+  40,
+  36,
+  930,
+  250
+ ],
+ "screen": "playing",
+ "light": [],
+ "roles": {
+  "MASTER": {
+   "en": "volume",
+   "uk": "гучність",
+   "ru": "громкость"
+  },
+  "SELECT": {
+   "en": "track",
+   "uk": "доріжка",
+   "ru": "дорожка"
+  },
+  "PRESET": {
+   "en": "sounds",
+   "uk": "звуки",
+   "ru": "звуки"
+  },
+  "ALGORITHM": {
+   "en": "engine",
+   "uk": "рушій",
+   "ru": "движок"
+  },
+  "K1,K2,K3,K4": {
+   "en": "the page's four knobs",
+   "uk": "чотири ручки сторінки",
+   "ru": "четыре ручки страницы"
+  }
+ },
+ "only": [
+  "MASTER",
+  "SELECT",
+  "PRESET",
+  "ALGORITHM",
+  "K1",
+  "K2",
+  "K3",
+  "K4"
+ ]
+}

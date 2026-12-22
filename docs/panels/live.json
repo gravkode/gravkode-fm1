@@ -1,0 +1,47 @@
+{
+ "title": {
+  "en": "LIVE",
+  "uk": "LIVE",
+  "ru": "LIVE"
+ },
+ "alt": {
+  "en": "HOME held and SEL: the knobs are macros, the white keys scenes, mute groups and mutes",
+  "uk": "HOME затиснуто й SEL: ручки — макроси, білі клавіші — сцени, групи й м’юти",
+  "ru": "HOME удержана и SEL: ручки — макросы, белые клавиши — сцены, группы и мьюты"
+ },
+ "screen": "live",
+ "light": [
+  "HOME",
+  "SEL",
+  "K1",
+  "K2",
+  "K3",
+  "K4",
+  "whites"
+ ],
+ "roles": {
+  "K1,K2,K3,K4": {
+   "en": "macros K1 to K4",
+   "uk": "макроси K1–K4",
+   "ru": "макросы K1–K4"
+  }
+ },
+ "white": [
+  "A",
+  "B",
+  "ON",
+  "MAP",
+  "GRP\n1",
+  "GRP\n2",
+  "GRP\n3",
+  "GRP\n4",
+  "MUTE\nS1",
+  "MUTE\nS2",
+  "MUTE\nS3",
+  "MUTE\nS4",
+  "MUTE\nD1",
+  "MUTE\nD2",
+  "MUTE\nD3",
+  "MUTE\nD4"
+ ]
+}

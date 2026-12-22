@@ -1,0 +1,96 @@
+{
+ "title": {
+  "en": "What is what",
+  "uk": "Що є що",
+  "ru": "Что есть что"
+ },
+ "alt": {
+  "en": "The panel with nine numbers and what each is",
+  "uk": "Панель із дев’ятьма номерами та поясненнями",
+  "ru": "Панель с девятью номерами и пояснениями"
+ },
+ "screen": "playing",
+ "marks": [
+  {
+   "at": "MASTER",
+   "n": 1,
+   "text": {
+    "en": "MASTER: the volume of the speaker and the headphones. USB does not follow it.",
+    "uk": "MASTER: гучність динаміка й навушників. На USB не діє.",
+    "ru": "MASTER: громкость динамика и наушников. На USB не действует."
+   }
+  },
+  {
+   "at": "SELECT",
+   "n": 2,
+   "text": {
+    "en": "SELECT: the track you hear and edit, S1 to S4 and D1 to D4.",
+    "uk": "SELECT: доріжка, яку граєш і змінюєш, S1–S4 і D1–D4.",
+    "ru": "SELECT: дорожка, которую играешь и меняешь, S1–S4 и D1–D4."
+   }
+  },
+  {
+   "at": "PRESET",
+   "n": 3,
+   "text": {
+    "en": "PRESET: the browser of sounds.",
+    "uk": "PRESET: перегляд звуків.",
+    "ru": "PRESET: просмотр звуков."
+   }
+  },
+  {
+   "at": "ALGORITHM",
+   "n": 4,
+   "text": {
+    "en": "ALGORITHM: the track's sound engine.",
+    "uk": "ALGORITHM: звуковий рушій доріжки.",
+    "ru": "ALGORITHM: звуковой движок дорожки."
+   }
+  },
+  {
+   "at": "screen",
+   "n": 5,
+   "text": {
+    "en": "The screen: 240 by 240 dots. Its page names the four knobs.",
+    "uk": "Екран: 240 на 240 точок. Сторінка підписує чотири ручки.",
+    "ru": "Экран: 240 на 240 точек. Страница подписывает четыре ручки."
+   }
+  },
+  {
+   "at": "K1",
+   "n": 6,
+   "text": {
+    "en": "K1 to K4: what the page shows. They turn without end and do not press.",
+    "uk": "K1–K4: те, що показує сторінка. Крутяться без кінця, не натискаються.",
+    "ru": "K1–K4: то, что показывает страница. Крутятся без конца, не нажимаются."
+   }
+  },
+  {
+   "at": "FX",
+   "n": 7,
+   "text": {
+    "en": "Twelve buttons: a tap opens a page and the next one; held, it changes what the keys and knobs do.",
+    "uk": "Дванадцять кнопок: дотик відкриває сторінку й наступну; затиснута змінює роботу клавіш і ручок.",
+    "ru": "Двенадцать кнопок: касание открывает страницу и следующую; удержанная меняет работу клавиш и ручек."
+   }
+  },
+  {
+   "at": "OCT-",
+   "n": 8,
+   "text": {
+    "en": "OCT- and OCT+: the octave; in step mode the page of steps.",
+    "uk": "OCT- і OCT+: октава; у покроковому режимі сторінка кроків.",
+    "ru": "OCT- и OCT+: октава; в пошаговом режиме страница шагов."
+   }
+  },
+  {
+   "at": "whites",
+   "n": 9,
+   "text": {
+    "en": "27 keys, F3 to G5: notes, steps, patterns, mutes. They feel how hard you play.",
+    "uk": "27 клавіш, від F3 до G5: ноти, кроки, патерни, м’юти. Відчувають силу натиску.",
+    "ru": "27 клавиш, от F3 до G5: ноты, шаги, паттерны, мьюты. Чувствуют силу нажатия."
+   }
+  }
+ ]
+}

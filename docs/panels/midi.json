@@ -1,0 +1,42 @@
+{
+ "title": {
+  "en": "Three ways for MIDI",
+  "uk": "Три шляхи для MIDI",
+  "ru": "Три пути для MIDI"
+ },
+ "alt": {
+  "en": "MIDI over USB, the MIDI IN jack and Bluetooth",
+  "uk": "MIDI через USB, вхід MIDI IN та Bluetooth",
+  "ru": "MIDI через USB, вход MIDI IN и Bluetooth"
+ },
+ "screen": "midi",
+ "light": [
+  "GLO"
+ ],
+ "ports": [
+  {
+   "icon": "usb",
+   "text": {
+    "en": "USB: in and out",
+    "uk": "USB: вхід і вихід",
+    "ru": "USB: вход и выход"
+   }
+  },
+  {
+   "icon": "midi",
+   "text": {
+    "en": "MIDI IN, a TRS jack: in only",
+    "uk": "MIDI IN, гніздо TRS: тільки вхід",
+    "ru": "MIDI IN, гнездо TRS: только вход"
+   }
+  },
+  {
+   "icon": "bt",
+   "text": {
+    "en": "Bluetooth: in and out",
+    "uk": "Bluetooth: вхід і вихід",
+    "ru": "Bluetooth: вход и выход"
+   }
+  }
+ ]
+}

@@ -70,3 +70,7 @@ td { vertical-align:top; border-bottom:.2mm solid var(--line); padding:1.15mm 2.
 .qrbox { display:flex; gap:4mm; align-items:center; } .qrbox .qr { width:23mm; height:23mm; flex:none; } .qrbox figcaption { margin:0; font-size:8.6pt; }
 .gap { border:.4mm dashed #c0392b; color:#c0392b; padding:6mm; text-align:center; font:600 9pt var(--head); } mark { background:#ffd9d3; }
 hr { border:0; border-top:.25mm solid var(--line); margin:5mm 0; } pre { font:400 8pt/1.4 ui-monospace,Menlo,monospace; background:#f4f5f7; padding:3mm; border-radius:1mm; white-space:pre-wrap; }
+
+/* the little FM-1 beside a step: what to press */
+figure.press{float:right;width:62mm;margin:0 0 4mm 6mm;break-inside:avoid}figure.press svg{width:100%;height:auto;display:block}figure.press figcaption{font-size:8.5pt;margin-top:1mm}
+figure.drawing svg.fm1{width:100%;height:auto;display:block}

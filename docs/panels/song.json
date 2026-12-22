@@ -1,0 +1,70 @@
+{
+ "title": {
+  "en": "SONG",
+  "uk": "SONG",
+  "ru": "SONG"
+ },
+ "alt": {
+  "en": "The fourth page of HOME: white keys put a pattern in the row, black keys mute a track in it",
+  "uk": "Четверта сторінка HOME: білі клавіші ставлять патерн у рядок, чорні глушать доріжку",
+  "ru": "Четвёртая страница HOME: белые клавиши ставят паттерн в строку, чёрные глушат дорожку"
+ },
+ "screen": "song",
+ "light": [
+  "HOME",
+  "SELECT",
+  "K1",
+  "K2",
+  "K3",
+  "K4",
+  "PLAY",
+  "REC",
+  "whites",
+  "key 1",
+  "key 3",
+  "key 5",
+  "key 8",
+  "key 10",
+  "key 13",
+  "key 15",
+  "key 17"
+ ],
+ "roles": {
+  "SELECT": {
+   "en": "row",
+   "uk": "рядок",
+   "ru": "строка"
+  }
+ },
+ "white": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5",
+  "P6",
+  "P7",
+  "P8",
+  "P9",
+  "P10",
+  "P11",
+  "P12",
+  "P13",
+  "P14",
+  "P15",
+  "P16"
+ ],
+ "black": [
+  "MUTE\nS1",
+  "MUTE\nS2",
+  "MUTE\nS3",
+  "MUTE\nS4",
+  "MUTE\nD1",
+  "MUTE\nD2",
+  "MUTE\nD3",
+  "MUTE\nD4",
+  null,
+  null,
+  null
+ ]
+}

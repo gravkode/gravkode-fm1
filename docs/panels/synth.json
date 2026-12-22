@@ -1,0 +1,79 @@
+{
+ "title": {
+  "en": "Playing: the sound of a track",
+  "uk": "Гра: звук доріжки",
+  "ru": "Игра: звук дорожки"
+ },
+ "alt": {
+  "en": "EDIT open: the four knobs shape the sound, the keys play it",
+  "uk": "EDIT відкрито: ручки формують звук, клавіші грають",
+  "ru": "EDIT открыт: ручки формируют звук, клавиши играют"
+ },
+ "screen": "osc",
+ "light": [
+  "EDIT",
+  "K1",
+  "K2",
+  "K3",
+  "K4",
+  "SELECT",
+  "PRESET",
+  "ALGORITHM",
+  "whites",
+  "blacks"
+ ],
+ "roles": {
+  "SELECT": {
+   "en": "track",
+   "uk": "доріжка",
+   "ru": "дорожка"
+  },
+  "PRESET": {
+   "en": "sounds",
+   "uk": "звуки",
+   "ru": "звуки"
+  },
+  "ALGORITHM": {
+   "en": "engine",
+   "uk": "рушій",
+   "ru": "движок"
+  },
+  "K1,K2,K3,K4": {
+   "en": "the sound",
+   "uk": "звук",
+   "ru": "звук"
+  }
+ },
+ "white": [
+  "F3",
+  "G3",
+  "A3",
+  "B3",
+  "C4",
+  "D4",
+  "E4",
+  "F4",
+  "G4",
+  "A4",
+  "B4",
+  "C5",
+  "D5",
+  "E5",
+  "F5",
+  "G5"
+ ],
+ "black": [
+  "F#3",
+  "G#3",
+  "A#3",
+  "C#4",
+  "D#4",
+  "F#4",
+  "G#4",
+  "A#4",
+  "C#5",
+  "D#5",
+  "F#5"
+ ],
+ "colors": false
+}
