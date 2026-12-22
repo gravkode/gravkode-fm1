@@ -1,0 +1,14 @@
+{"n":1,"level":1,"minutes":10,"hard":1,"bpm":132,"key":null,"from":null,
+"steps":[
+{"id":"empty","do":["[HOME] W7 = PATTERN 7","K1 +12 = TEMPO 132"]},
+{"id":"sound","do":["SELECT +4 = D1 KICK","ALGORITHM +1 = ALGO SYN KICK","PRESET +7 = PRESET I LYMAN","W1"]},
+{"id":"kick","do":["SEQ = STEP ON","W1 W5 W9 W13","shot","PLAY = PLAY"]},
+{"id":"shot","do":["B6 = D2 SNARE","PRESET +7 = PRESET I YALTA","W5 W13"]},
+{"id":"open","do":["B8 = D4 HI-HAT","ALGORITHM +1","PRESET +10","W3 W7 W11 W15"]},
+{"id":"hats","do":["B7 = D3 HI-HAT","ALGORITHM +1","PRESET +7","W2 W4 W6 W8 W10 W12 W14 W16"]},
+{"id":"mix","do":["SEL","K1 -50","SELECT +1","K1 -50","SELECT -2","K1 -28"]},
+{"id":"dirt","do":["FX","FX","FX","FX","K1 +30","K4 +18"]},
+{"id":"save","do":["PLAY = STOP","SAVE = SAVED"]}
+],
+"takes":{"result":{"after":"save","bars":4}},
+"text":{}}

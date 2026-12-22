@@ -2,6 +2,7 @@
 # brings back what was there
 #   terykons/build/host/terykons_host terykons/tests/live_sets.txt terykons/build/host
 wait 600
+flash_dump out:new.bin
 demos_new 1
 power
 wait 9000
@@ -115,3 +116,89 @@ wait 80
 turn K3 100
 wait 700
 expect live_hall 62
+# (a new FM-1) scenes of the user's own, a ready set over them, that one changed by hand, another over it: it asks, and
+# EDIT + 16 still brings the user's own: HALL 50 in A, 30 in B
+demos_new 1
+flash_load out:new.bin
+power
+wait 9000
+press HOME
+wait 60
+tap SEL
+release HOME
+wait 200
+expect page 33
+expect live_scenes 0
+press EDIT
+wait 50
+key 0 down 100 0
+wait 80
+key 0 up
+wait 60
+said SCENE A CAPTURED
+release EDIT
+wait 50
+tap FX
+wait 60
+turn K1 -20
+wait 300
+expect fx0 30
+press HOME
+wait 60
+tap SEL
+release HOME
+wait 200
+expect page 33
+press EDIT
+wait 50
+key 2 down 100 0
+wait 80
+key 2 up
+wait 60
+said SCENE B CAPTURED
+key 14 down 100 0
+wait 80
+key 14 up
+wait 60
+said OVER YOUR SCENES? KEY AGAIN
+key 14 down 100 0
+wait 80
+key 14 up
+wait 60
+said LIVE SET TECHNO
+key 2 down 100 0
+wait 80
+key 2 up
+wait 60
+said SCENE B CAPTURED
+key 16 down 100 0
+wait 80
+key 16 up
+wait 60
+said OVER YOUR SCENES? KEY AGAIN
+key 16 down 100 0
+wait 80
+key 16 up
+wait 60
+said LIVE SET AMBIENT
+key 18 down 100 0
+wait 80
+key 18 up
+wait 60
+said LIVE SET ELECTRO
+key 26 down 100 0
+wait 80
+key 26 up
+wait 60
+said LIVE SET AS BEFORE
+release EDIT
+wait 80
+expect live_groups 0
+expect live_scenes 3
+expect live_hall 30
+key 0 down 100 0
+wait 80
+key 0 up
+wait 700
+said SCENE A
+expect live_hall 50

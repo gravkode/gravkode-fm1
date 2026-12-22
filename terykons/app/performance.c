@@ -13,6 +13,10 @@ static struct {
     int32_t cart;
 } perf;
 
+/* LIVE's ready sets (live_controls.c), from the power-on */
+static uint8_t perf_kept_on;                 /* a set to bring back */
+static uint8_t perf_ready, perf_kept_ready;  /* the one in use, the one kept: a factory one, turned by hand or not */
+
 static void perf_defaults(perf_bank_t *p)
 {
     memset(p, 0, sizeof *p);

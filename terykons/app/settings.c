@@ -442,6 +442,7 @@ void app_init(void)
     synth_event_queue_init(&synth_queue);
     grav_engine_init(&grav_engine);
     int loaded;
+    perf_kept_on = perf_ready = 0;
     const int tempo_old = settings_load(&loaded);
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
         for (uint32_t i = 0; i < 3; i++)

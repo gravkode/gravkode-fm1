@@ -133,6 +133,6 @@ static void perf_footer(void)
     for(int i=0;i<4;i++)
         cv_rect(190+i*11,24,8,6,set.performance.groups & (1u<<i) ? C_HI : C_LINE);
     if (band_message(m,164)) cv_text(7,42,&FONT_T,m,C_HI);
-    else cv_text(7,42,&FONT_T,active_page==PAGE_MAP ? "4 RETURN TO LIVE" : "EDIT + 3 RESET, 9-13 READY SETS",C_DIM);
+    else cv_text(7,42,&FONT_T,active_page==PAGE_MAP ? "4 RETURN TO LIVE" : "EDIT + 3 RESET, 9-14 READY SETS",C_DIM);
     draw_cpu(178,41);
 }

@@ -1,0 +1,10 @@
+{"n":2,"level":1,"minutes":12,"hard":1,"bpm":132,"key":null,"from":1,
+"steps":[
+{"id":"flat","do":["SEQ = STEP ON","B7","W1 W5 W9 W13","shot","PLAY = PLAY"]},
+{"id":"accents","do":["[W2 W6 W10 W14] K2 -60 = VELOCITY 40","[W1 W5 W9 W13] K2 -30 = VELOCITY 70","shot"]},
+{"id":"ghosts","do":["B6","W8 W10","[W8 W10] K2 -65 = VELOCITY 35","shot"]},
+{"id":"second","do":["B5","[SEQ] K3 +1 = DOUBLE 32","OCT+","W15","[W15] K2 -20","shot","OCT-"]},
+{"id":"save","do":["PLAY = STOP","SAVE = SAVED"]}
+],
+"takes":{"flat":{"after":"flat","bars":2},"result":{"after":"save","bars":4}},
+"text":{}}

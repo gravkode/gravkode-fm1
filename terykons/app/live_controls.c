@@ -19,8 +19,7 @@ static void perf_label(unsigned dest, char *s)
  * a demo that was changed too. The user's own scenes and macros are never replaced at the first press: it asks; and
  * EDIT + white key 16 brings back what was there, until the power goes off. */
 #define CONFIRM_LIVE 0x90u                   /* ui.confirm: a set asked for, + which */
-static perf_bank_t perf_kept;
-static uint8_t perf_kept_on;                 /* a set to bring back */
+static perf_bank_t perf_kept;                /* (perf_kept_on: performance.c) */
 static uint32_t perf_is;                     /* the sum of the factory set loaded last: while the one in use has it, nobody
                                               * touched it, whichever way it came (EDIT + 16 twice, settings brought in) */
 
@@ -67,11 +66,15 @@ static void perf_set_key(uint32_t d)
         return;
     }
     ui.confirm = 0;
-    if (!perf_factory()) {
+    /* (a factory set turned by hand, asked about just now, never takes the place of the user's own kept) */
+    const int own_kept = perf_kept_on && !perf_kept_ready && memcmp(&fresh, &perf_kept, sizeof fresh) != 0;
+    if (!perf_factory() && !(perf_ready && own_kept)) {
         perf_kept = set.performance;
         perf_kept_on = 1;
+        perf_kept_ready = perf_ready;
     }
     perf_set_load(d);
+    perf_ready = 1;
     perf_is = bank_crc32(&set.performance, sizeof set.performance, 0);
     set_dirty = 1;
     perf_reset();
@@ -88,6 +91,9 @@ static void perf_set_back(void)
     const perf_bank_t p = set.performance;
     set.performance = perf_kept;
     perf_kept = p;
+    const uint8_t ready = perf_ready;
+    perf_ready = perf_kept_ready;
+    perf_kept_ready = ready;
     set_dirty = 1;
     perf_reset();
     app_say("LIVE SET", "AS BEFORE");

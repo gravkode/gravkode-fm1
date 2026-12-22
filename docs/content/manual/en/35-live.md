@@ -136,7 +136,7 @@ The FM-1 has a ready set for each demo: scenes A and B, the slots of the knobs a
 
 The scenes of a set are counted from what the pages say at the moment of the press, so it suits a demo you have changed as well. Hence the order: first the pattern, then the set.
 
-If `LIVE` already holds something of yours, the FM-1 asks: `OVER YOUR SCENES? KEY AGAIN`. Keep [[EDIT]] down and press the same key once more. Let go, or press another one, and nothing has changed. [[EDIT]] + white 16 brings yours back (`LIVE SET AS BEFORE`) until the power goes off. It remembers one step: go through the ready sets one after another as you like, but if you have altered one, bring yours back first.
+If `LIVE` already holds something of yours, the FM-1 asks: `OVER YOUR SCENES? KEY AGAIN`. Keep [[EDIT]] down and press the same key once more. Let go, or press another one, and nothing has changed. [[EDIT]] + white 16 brings yours back (`LIVE SET AS BEFORE`) until the power goes off. Go through the ready sets one after another as you like: yours are still the ones that come back. A ready set you have altered is asked about too before it is replaced. 16 still brings back the scenes you made yourself; if there were none, the altered set.
 
 ## LIVE, patterns and the song {#live-song}
 

@@ -1,0 +1,11 @@
+{"n":3,"level":1,"minutes":15,"hard":1,"bpm":132,"key":"A minor","from":2,
+"steps":[
+{"id":"sound","do":["SELECT +1 = S2 VA VCF","PRESET +6 = PRESET I MAIORSK","wait 3300","OCT- = OCTAVE -1","W3 W3"]},
+{"id":"line","do":["REC = REC STEP 1","SELECT +1","W3 W3 W3","SELECT +1","W3 W3 W3","SELECT +1","W3 W3 W3","SELECT +1","W3 W2 B3","REC = REC OFF","PLAY","shot"]},
+{"id":"sub","do":["EDIT","EDIT","EDIT","EDIT","EDIT","EDIT","EDIT","K1 +70","shot"]},
+{"id":"kick","do":["HOME","SELECT +3","EDIT","K1 +4"]},
+{"id":"mix","do":["SEL","SELECT -3","K1 -20"]},
+{"id":"save","do":["PLAY = STOP","SAVE = SAVED"]}
+],
+"takes":{"result":{"after":"save","bars":4}},
+"text":{}}
