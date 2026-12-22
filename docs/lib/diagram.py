@@ -580,7 +580,7 @@ class Sheet:
             car = o in out
             s += (f'<rect class="dg-paper" x="{a - b / 2:.1f}" y="{q}" width="{b}" height="{b}" rx="4"/>'
                   f'<rect x="{a - b / 2:.1f}" y="{q}" width="{b}" height="{b}" rx="4" ' + (f'fill="{deep}" stroke="{deep}"' if car else f'fill="{c}" fill-opacity=".12" stroke="{c}"') + ' stroke-width="1.8"/>'
-                  + self.say(a, q + b / 2, str(o), 16, 'dg-nt' + (' dg-on' if car else '')))
+                  + self.say(a, q + b / 2, str(o), 16, 'dg-nt' + (' dg-on' if car else ''), own='*'))      # (own='*': a drawing in a box is meant to be there)
         if e.get('n'):
             s += self.say(x + 2, y + 9, str(e['n']), 20, 'dg-nt', 'start')
         return s
@@ -598,7 +598,7 @@ class Sheet:
                 if hit(a, b):
                     self.warn(f'"{a[4]}" over "{b[4]}"')
             for q in self.boxes:
-                if a[5] != q[4] and hit(a, q[:4], 2):
+                if a[5] != q[4] and hit(a, q[:4], 2) and not (a[5] == '*' and a[0] >= q[0] and a[1] >= q[1] and a[2] <= q[2] and a[3] <= q[3]):
                     self.warn(f'"{a[4]}" over the box {q[4]}')
         for i, a in enumerate(self.boxes):
             for b in self.boxes[i + 1:]:
