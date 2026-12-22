@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MPL-2.0
 """HTML -> PDF by the Chrome that is installed ($CHROME, else the usual places), and what the PDF says of itself."""
+import html.parser
 import os
 import pathlib
 import re
@@ -48,9 +49,65 @@ def drawing(o, body):
     return o[:o.index(b'obj') + 3] + b'\n' + re.sub(rb'/Length \d+', b'/Length %d' % len(z), head) + b'stream\n' + z + b'\nendstream\nendobj'
 
 
-def squeeze(path):
+class Heads(html.parser.HTMLParser):
+    """the headings of a page, each as its pieces of text"""
+    def __init__(self, text):
+        super().__init__()
+        self.all, self.now = [], None
+        self.feed(text)
+
+    def handle_starttag(self, tag, at):
+        if re.fullmatch(r'h[1-6]', tag):
+            self.now = []
+        elif self.now and tag == 'br':
+            self.now.append(' ')
+        elif self.now is not None and dict(at).get('class') == 'n':
+            self.now.append(None)                   # (the chapter's number: a space goes after it)
+
+    def handle_endtag(self, tag):
+        if re.fullmatch(r'h[1-6]', tag) and self.now is not None:
+            self.all.append(self.now)
+            self.now = None
+
+    def handle_data(self, text):
+        if self.now is not None:
+            self.now.append(text)
+
+
+def bookmarks(page):
+    """{a bookmark's name as Chrome writes it, without spaces: the heading's own}. Chrome drops the space where a heading's line
+    is broken and says a chapter's heading twice ("33Master..Master.."), each piece after itself"""
+    out, bare = {}, lambda t: re.sub(r'\s+', '', t)
+    for h in Heads(page).all:
+        text = [t for t in h if t]
+        name = ' '.join(''.join(t + ' ' if i and h[i - 1] is None else t for i, t in enumerate(h) if t).split())
+        out[bare(name)] = out[bare(''.join(t * 2 for t in text))] = name
+    return out
+
+
+def renamed(body, names, odd):
+    """an outline's object with its heading's own name; odd: the names no heading has"""
+    m = re.search(rb'/Title\s*(\((?:\\.|[^\\)])*\)|<[0-9A-Fa-f\s]+>)', body, re.S)
+    if not m or b'/Parent' not in body:
+        return body
+    raw = m.group(1)
+    if raw[:1] == b'<':
+        raw = bytes.fromhex(raw[1:-1].decode())
+    else:
+        raw = re.sub(rb'\\([0-7]{1,3}|.)', lambda x: bytes([int(x.group(1), 8)]) if x.group(1).isdigit() else {b'n': b'\n', b'r': b'\r', b't': b'\t', b'b': b'\b', b'f': b'\f'}.get(x.group(1), x.group(1)), raw[1:-1], flags=re.S)
+    was = raw[2:].decode('utf-16-be', 'replace') if raw[:2] == b'\xfe\xff' else raw.decode('latin1')
+    name = names.get(re.sub(r'\s+', '', was))
+    if name is None:
+        odd.append(was)
+        return body
+    return body[:m.start(1)] + b'<FEFF' + name.encode('utf-16-be').hex().upper().encode() + b'>' + body[m.end(1):]
+
+
+def squeeze(path, page='', odd=None):
     """the same PDF, smaller: the small objects (the tags of a screen reader, links, bookmarks: tens of thousands) packed in
-    object streams (PDF 1.5), the drawings with shorter numbers; pictures and fonts as they were. After facts(), which reads them plain."""
+    object streams (PDF 1.5), the drawings with shorter numbers; pictures and fonts as they were. After facts(), which reads them plain.
+    page: its HTML, whose headings give the bookmarks their names; odd: a list for the names that fit none"""
+    names, odd = bookmarks(page), [] if odd is None else odd
     d = pathlib.Path(path).read_bytes()
     x = int(d[d.rindex(b'startxref') + 9:].split()[0])
     first, n = map(int, d[x + 4:x + 40].split()[:2])
@@ -67,7 +124,7 @@ def squeeze(path):
             where[k] = (1, len(out), 0)
             out += (drawing(o, body) if b'/Filter /FlateDecode' in body[:200] and b'/Type' not in body[:200] else o).rstrip() + b'\n'
         else:
-            small.append((k, body))
+            small.append((k, renamed(body, names, odd) if names and b'/Title' in body else body))
     size = max(at) + 1
     for i in range(0, len(small), 200):
         part, head, text = small[i:i + 200], [], b''

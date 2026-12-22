@@ -151,7 +151,8 @@ def single(kind, name, lang, version, check, css=''):
 
 def finish(out, facts, kind, lang, version):
     """the finished PDF made smaller, its first page as a picture, and its line in dist/pdf.json (the site's page of documents)"""
-    facts['bytes'] = pdf.squeeze(out)
+    facts['odd'] = []
+    facts['bytes'] = pdf.squeeze(out, (DIST / f'{kind}-{lang}.html').read_text(), facts['odd'])
     cover = DIST / 'covers' / f'{kind}-{lang}.jpg'
     cover.parent.mkdir(exist_ok=True)
     cover.unlink(missing_ok=True)
@@ -169,8 +170,9 @@ def finish(out, facts, kind, lang, version):
 def report(out, facts, blocks, broken, check):
     miss = sorted(set(blocks.missing))
     print(f'{out.name}: {facts["pages"]} pages, {facts["bytes"] / 1e6:.1f} MB, {facts["marks"]} bookmarks, {len(facts["fonts"])} fonts inside'
+          + (f'; ODD BOOKMARKS: {facts["odd"][:6]}' if facts.get('odd') else '')
           + (f'; MISSING {len(miss)}: {", ".join(miss[:12])}' if miss else '') + (f'; BROKEN LINKS: {", ".join(sorted(set(broken))[:12])}' if broken else ''))
-    if check and (miss or broken):
+    if check and (miss or broken or facts.get('odd')):
         sys.exit(1)
 
 
