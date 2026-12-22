@@ -58,4 +58,4 @@ When you change `VOICES`, only the tracks whose voices moved go quiet. The rest 
 
 ## When the processor struggles {#voices-load}
 
-Engines weigh different amounts: the bar on each card in [chapter 9](#engines) shows how much. When the FM-1 can't keep up, it quietly takes a voice away: from synths before drums, released notes before held ones, then the oldest. The music doesn't stop, but a tail may end early. The cure is easy: fewer voices on the track with the heavy engine, `UNISON` off, or a lighter engine in the background. The load is at the bottom of every page, next to `CPU`.
+Engines weigh different amounts: the bar on each card in [chapter 9](#engines) shows how much. When the FM-1 can't keep up, it quietly takes a voice away: from synths before drums, released notes before held ones, the quietest tail first, then the oldest held. The music doesn't stop, but a tail may end early. The cure is easy: fewer voices on the track with the heavy engine, `UNISON` off, or a lighter engine in the background. The load is at the bottom of every page, next to `CPU`.

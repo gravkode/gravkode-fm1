@@ -86,7 +86,7 @@ The figures come from the firmware's code and from measurements on a first-batch
 - It does not take USB devices: to a computer it is a device itself.
 - It carries no audio over Bluetooth or Wi-Fi.
 - It does not join 5 GHz networks.
-- It does not promise every voice at the heaviest settings: when the processor falls behind, the oldest note fades early.
+- It does not promise every voice at the heaviest settings: when the processor falls behind, the tail of a released note fades early, or the oldest note if there is no tail.
 - It does not empty a place with a sound of yours: you can only replace it.
 :::
 

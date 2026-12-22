@@ -27,7 +27,7 @@ The screen, the buttons and saving are done in the time left over. So the pictur
 
 ## How the FM-1 saves itself {#cpu-shed}
 
-When the average load goes over 90 %, or the blocks fall behind, the FM-1 takes a voice away. A synth voice first, a drum last. One whose key is already up first, then the oldest. It fades in 3 ms without a click, and the last voice sounding is never taken. To the ear it is a shorter tail of a pad, somewhere deep in the mix.
+When the average load goes over 90 %, or the blocks fall behind, the FM-1 takes a voice away. A synth voice first, a drum last. One whose key is already up first, the quietest of them; then the oldest of the held. It fades in 3 ms without a click, and the last voice sounding is never taken. To the ear it is a shorter tail of a pad, somewhere deep in the mix.
 
 ## What costs how much {#cpu-cost}
 
