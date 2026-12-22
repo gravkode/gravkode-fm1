@@ -13,6 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pack
 import studio
 from studio import FlashImage, measure, simulate
 
@@ -125,7 +126,9 @@ def main():
     o = a.parse_args()
     out = Path(o.out)
     out.mkdir(parents=True, exist_ok=True)
-    files = [(f, studio.load(studio.HERE / f)) for f in json.loads((studio.HERE / "factory.json").read_text())["demos"]]
+    files = []
+    for name, title, song, demo in pack.factory():       # (the demo alone, out of its song)
+        files.append((name, studio.Piece(name, "LIVE", title, {1: song.patterns[demo]}, song.master)))
     (check if o.what == "check" else play)(files, out)
 
 

@@ -2,32 +2,32 @@
  "about": "The LIVE sets that go with the pieces (LIVE, EDIT + white keys 9..13): what the scenes A and B change, the four macros, the mute groups. A number is an offset from what the piece plays, \"=34\" a value to reach there. for the demo of each style in factory.json (pack.py); the FM-1 adds the offsets to what is under the hands, so that a set suits a demo that was changed too. Macros: up to four targets each. Groups: the tracks MUTED.",
  "DUB TECHNO": {
   "A": {},
-  "B": {"S1 CUTOFF": 14, "S1 RES": 8, "S1 SEND": 20, "S2 CUTOFF": 9, "S3 VOL": 14, "S3 SEND": 12, "D4 VOL": 14, "HALL": 11, "ECHO": 10, "FEEDBACK": 12, "MASTER": 6},
-  "FILTER": {"DJ": 100}, "SPACE": {"HALL": 45, "ECHO": 35}, "HEAT": {"MASTER": 40, "WARMTH": 35},
-  "DRUMS": "S1 S2 S3 S4", "BASS": "S1 S3 S4", "BREAK": "S2 D1 D2 D4", "FULL": ""
+  "B": {"S1 CUTOFF": 12, "S1 RES": 6, "S1 VOL": -14, "S3 VOL": 6, "S3 CUTOFF": 8, "D2 SEND": 10, "HALL": 6, "TIME": 8, "FEEDBACK": 4},
+  "FILTER": {"DJ": 100}, "SPACE": {"HALL": 22, "TIME": 14, "FEEDBACK": 8, "D2 SEND": 20}, "HEAT": {"MASTER": 25, "WARMTH": 30, "S1 DRIVE": 25},
+  "DRUMS": "S1 S2 S3 S4", "BASS": "S1 S3 S4", "BREAK": "S2 D1 D3 D4", "FULL": ""
  },
  "AMBIENT": {
   "A": {},
-  "B": {"S1 VOL": -30, "S1 CUTOFF": -16, "S3 VOL": -35, "S3 SEND": 28, "S2 TIMBRE": 12, "D1 VOL": -24, "HALL": 16, "TIME": 8, "ECHO": 20},
-  "FILTER": {"DJ": 70}, "SPACE": {"HALL": 24, "TIME": 8, "ECHO": 40, "FEEDBACK": 25}, "HEAT": {"MASTER": 30, "WARMTH": 40, "S2 DRIVE": 30, "S1 DRIVE": 25},
-  "DRUMS": "S1 S2 S3 S4", "BASS": "S1 S3 S4 D2 D4", "BREAK": "S2 D1 D3", "FULL": ""
+  "B": {"D1 VOL": -34, "S2 VOL": -12, "S3 VOL": -12, "S3 SEND": 20, "D2 SEND": 16, "D4 VOL": -20, "HALL": 6, "ECHO": 14, "FEEDBACK": 8},
+  "FILTER": {"DJ": 70}, "SPACE": {"HALL": 12, "ECHO": 30, "FEEDBACK": 14, "D2 SEND": 16}, "HEAT": {"MASTER": 20, "WARMTH": 20, "S1 DRIVE": 24, "S1 CUTOFF": 6},
+  "DRUMS": "S1 S2 S3 S4", "BASS": "S2 S3 S4 D2 D4", "BREAK": "S1 D1 D4", "FULL": ""
  },
  "ELECTRO": {
   "A": {},
-  "B": {"S1 CUTOFF": 10, "S1 RES": 10, "S1 SEND": 20, "S2 CUTOFF": 8, "S2 TIMBRE": 5, "S2 RES": 8, "S3 VOL": 6, "S3 SEND": 14, "D4 VOL": 14, "D4 SEND": 14, "HALL": 4, "ECHO": 8, "FEEDBACK": 6},
-  "FILTER": {"DJ": 100}, "SPACE": {"HALL": 35, "ECHO": 25, "S3 SEND": 20, "D2 SEND": 25}, "HEAT": {"MASTER": 30, "WARMTH": 30},
+  "B": {"S1 CUTOFF": 10, "S1 RES": 10, "S1 SEND": 20, "S2 CUTOFF": 4, "S2 TIMBRE": 5, "S2 RES": 8, "S3 SEND": 14, "D4 VOL": 8, "D4 SEND": 14, "HALL": 4, "ECHO": 8, "FEEDBACK": 6},
+  "FILTER": {"DJ": 100}, "SPACE": {"HALL": 35, "ECHO": 25, "S3 SEND": 20, "D2 SEND": 25}, "HEAT": {"MASTER": 14, "WARMTH": 20},
   "DRUMS": "S1 S2 S3 S4", "BASS": "S1 S3 S4", "BREAK": "S2 D1 D2", "FULL": ""
  },
  "HARD TECHNO": {
-  "A": {"S1 VOL": "=70", "S1 TIMBRE": "=36", "S1 MORPH": "=14", "S2 CUTOFF": "=46", "S3 SEND": "=40", "S4 VOL": "=60", "D1 MORPH": "=43", "D3 VOL": "=60", "HALL": "=20", "ECHO": "=16"},
-  "B": {"S1 VOL": "=100", "S1 TIMBRE": "=66", "S1 MORPH": "=34", "S2 CUTOFF": "=62", "S3 SEND": "=80", "S4 VOL": "=92", "D1 MORPH": "=46", "D3 VOL": "=80", "HALL": "=34", "ECHO": "=36", "FEEDBACK": "=56"},
-  "FILTER": {"DJ": 100}, "SPACE": {"HALL": 45, "ECHO": 30, "FEEDBACK": 15}, "HEAT": {"MASTER": 35, "WARMTH": 25},
+  "A": {},
+  "B": {"S1 VOL": 8, "S1 TIMBRE": 12, "S1 SEND": 14, "S2 CUTOFF": 5, "S3 VOL": 8, "S3 SEND": 20, "S4 SEND": 20, "S4 VOL": 6, "D3 VOL": 8, "HALL": 10, "ECHO": 14, "FEEDBACK": 8},
+  "FILTER": {"DJ": 100}, "SPACE": {"HALL": 40, "ECHO": 30, "FEEDBACK": 12}, "HEAT": {"MASTER": 16, "WARMTH": 20},
   "DRUMS": "S1 S2 S3 S4", "BASS": "S1 S3 S4 D2", "BREAK": "S2 D1 D2 D3 D4", "FULL": ""
  },
  "ACID TECHNO": {
   "A": {},
-  "B": {"S1 CUTOFF": 18, "S1 RES": 10, "S1 SEND": "=34", "S3 CUTOFF": 10, "S4 CUTOFF": 20, "D2 SEND": "=40", "D4 VOL": "=100", "HALL": "=44", "ECHO": "=44"},
-  "FILTER": {"DJ": 100}, "SPACE": {"HALL": 45, "ECHO": 45, "S3 SEND": 30}, "HEAT": {"S1 DRIVE": 30, "WARMTH": 40, "S1 RES": 10},
+  "B": {"S1 CUTOFF": 12, "S1 RES": 6, "S1 SEND": 20, "S3 CUTOFF": 10, "S4 CUTOFF": 20, "D2 SEND": 14, "D4 VOL": 6, "HALL": 14, "ECHO": 10},
+  "FILTER": {"DJ": 100}, "SPACE": {"HALL": 45, "ECHO": 45, "S3 SEND": 30}, "HEAT": {"S1 DRIVE": 28, "WARMTH": 30, "MASTER": 12},
   "DRUMS": "S1 S2 S3 S4", "BASS": "S3 S4 D2 D4", "BREAK": "S2 D1 D2", "FULL": ""
  }
 }

@@ -27,7 +27,7 @@ wait 100
 expect page 23
 said PAGE DEMOS, 7 OF 8
 shot demos-empty.png
-# K1: all five, into 1..5; the one playing (1) is CLUB at once, as saved, its tempo the song's; the undo kept is
+# K1: all five, into 1..5; the one playing (1) is DUB TECHNO at once, as saved, its tempo the song's; the undo kept is
 # gone (its room)
 turn K1 1
 wait 30
@@ -44,12 +44,12 @@ expect demo_at.5 4
 expect patterns_used 31
 expect pattern 0
 expect pattern_dirty 0
-expect locks 357
-expect bpm 126
-expect fx0 27
-expect fx1 44
-expect fx5 44
-expect fx7 44
+expect locks 210
+expect bpm 122
+expect fx0 40
+expect fx1 74
+expect fx5 78
+expect fx7 70
 expect undo -1
 shot demos-loaded.png
 # again: all there, nothing written
@@ -65,10 +65,10 @@ turn K4 1
 release HOME
 wait 300
 expect pattern 1
-expect bpm 72
-expect fx0 76
-expect fx5 28
-expect fx7 46
+expect bpm 66
+expect fx0 80
+expect fx5 30
+expect fx7 50
 press HOME
 wait 30
 tap REC
@@ -110,7 +110,7 @@ expect demo_at.3 2
 expect demo_at.4 3
 expect demo_at.5 4
 # a new FM-1 as it comes (the flash as this test began): the demos at the power-on, the settings saved with them,
-# CLUB playing, at 120; a power-on again: nothing new
+# DUB TECHNO playing, at 120; a power-on again: nothing new
 demos_new 1
 flash_load out:new.bin
 power
@@ -124,15 +124,15 @@ expect demo_at.5 4
 expect bank_live 5
 expect pattern 0
 expect pattern_dirty 0
-expect bpm 126
-expect fx0 27
-expect fx5 44
+expect bpm 122
+expect fx0 40
+expect fx5 78
 shot demos-new.png
 power
 wait 500
 expect bank_live 5
 expect patterns_used 31
-# CLUB playing, AMBIENT queued: in at CLUB's end (16 bars), at its own tempo and effect
+# DUB TECHNO playing, AMBIENT queued: in at DUB TECHNO's end (16 bars), at its own tempo and effect
 tap PLAY
 wait 300
 expect seq_playing 1
@@ -141,19 +141,19 @@ turn K4 1
 release HOME
 wait 30600
 expect pattern 1
-expect bpm 72
-expect fx0 76
-expect fx5 28
+expect bpm 66
+expect fx0 80
+expect fx5 30
 tap PLAY
 wait 300
-# HALL turned while AMBIENT is the pattern: its own too (the pattern changed); CLUB brings its own
+# HALL turned while AMBIENT is the pattern: its own too (the pattern changed); DUB TECHNO brings its own
 # again, AMBIENT the one turned; an empty pattern (6) the song's effect and tempo again (1.3: until 1.2 with those the
 # last one left)
 tap FX
 wait 30
 turn K1 -28
 wait 300
-expect fx0 48
+expect fx0 52
 expect pattern_dirty 1
 tap HOME
 wait 30
@@ -162,13 +162,13 @@ turn K4 -1
 release HOME
 wait 1500
 expect pattern 0
-expect fx0 27
+expect fx0 40
 press HOME
 turn K4 1
 release HOME
 wait 1500
 expect pattern 1
-expect fx0 48
+expect fx0 52
 press HOME
 wait 30
 key 9 down 100 0
@@ -192,7 +192,7 @@ key 2 up
 release HOME
 wait 300
 expect pattern 1
-expect bpm 72
+expect bpm 66
 press HOME
 wait 400
 tap OCT-
@@ -229,8 +229,8 @@ wait 30
 release HOME
 wait 30
 said PASTE P2 INTO P
-expect bpm 72
-expect fx0 48
+expect bpm 66
+expect fx0 52
 press HOME
 wait 30
 tap SEQ
@@ -247,9 +247,9 @@ wait 30
 release HOME
 wait 30
 said REDO PATTERN 6
-expect bpm 72
-expect fx0 48
-# a demo pasted over a demo: CLUB (120, HALL 21) under AMBIENT (82); UNDO: CLUB's own again
+expect bpm 66
+expect fx0 52
+# a demo pasted over a demo: DUB TECHNO (120, HALL 21) under AMBIENT (82); UNDO: DUB TECHNO's own again
 press HOME
 wait 30
 key 0 down 100 0
@@ -258,8 +258,8 @@ key 0 up
 release HOME
 wait 300
 expect pattern 0
-expect bpm 126
-expect fx0 27
+expect bpm 122
+expect fx0 40
 press HOME
 wait 30
 tap OCT+
@@ -268,8 +268,8 @@ tap OCT+
 wait 30
 release HOME
 wait 30
-expect bpm 72
-expect fx0 48
+expect bpm 66
+expect fx0 52
 press HOME
 wait 30
 tap SEQ
@@ -277,5 +277,5 @@ wait 30
 release HOME
 wait 30
 said UNDO PATTERN 1
-expect bpm 126
-expect fx0 27
+expect bpm 122
+expect fx0 40

@@ -481,6 +481,8 @@ int app_expect(const char *what, int *got)
         *got = demo_at[(uint32_t)(atoi(what + 8) - 1) % FACTORY_N];
     } else if (!strcmp(what, "demos_loading"))   /* those still to put, a bit each, and one being written (65536) */
         *got = demo_want | demo_writing << 16;
+    else if (!strcmp(what, "demo_pick"))     /* (1.7) what DEMOS' K1 loads: 0..4 a style's song, 5 the demos */
+        *got = demo_pick;
     else if (!strncmp(what, "demo_old.", 9)) {   /* (1.7) the old demo N's pattern, untouched; -1 none */
         demos_find();
         *got = demo_old[(uint32_t)(atoi(what + 9) - 1) % DEMOS];

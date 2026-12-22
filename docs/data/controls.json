@@ -754,16 +754,28 @@
      "script": {"setup": ["press HOME", "tap SEL", "release HOME"], "do": ["press EDIT", "tapkey 7 100", "release EDIT"], "says": ["CAPTURE GROUP 1"], "expect": ["live_groups 1"]}
     },
     {
-     "id": "live.edit_mute",
+     "id": "live.set",
      "context": "LIVE or MAP",
-     "gesture": ["hold EDIT", "press white key 9 to 16"],
+     "gesture": ["hold EDIT", "press white key 9 to 13"],
      "kind": "hold + key",
-     "result": "Nothing.",
-     "screen": [],
-     "source": ["terykons/app/live_controls.c:69"],
+     "result": "The ready LIVE set of demo 1 to 5: its scenes, macros and mute groups. Scenes of your own: it asks, the key again.",
+     "screen": ["LIVE SET ELECTRO", "OVER YOUR SCENES? KEY AGAIN"],
+     "source": ["terykons/app/live_controls.c:52"],
      "checked": true,
-     "checked_by": ["state"],
-     "script": {"setup": ["press HOME", "tap SEL", "release HOME"], "do": ["press EDIT", "tapkey 16 100", "release EDIT"], "says": [], "expect": ["mute 0", "page 33"]}
+     "checked_by": ["words", "state"],
+     "script": {"setup": ["press HOME", "tap SEL", "release HOME"], "do": ["press EDIT", "tapkey 18 100", "release EDIT"], "says": ["LIVE SET ELECTRO"], "expect": ["live_groups 15", "page 33"]}
+    },
+    {
+     "id": "live.set_back",
+     "context": "LIVE or MAP",
+     "gesture": ["hold EDIT", "press white key 16"],
+     "kind": "hold + key",
+     "result": "The scenes, macros and groups from before the ready set, until the power goes off.",
+     "screen": ["LIVE SET AS BEFORE", "LIVE SET NONE BEFORE"],
+     "source": ["terykons/app/live_controls.c:76"],
+     "checked": true,
+     "checked_by": ["words", "state"],
+     "script": {"setup": ["press HOME", "tap SEL", "release HOME", "press EDIT", "tapkey 18 100"], "do": ["tapkey 26 100", "release EDIT"], "says": ["LIVE SET AS BEFORE"], "expect": ["live_groups 0", "page 33"]}
     },
     {
      "id": "preset.engine",
@@ -906,7 +918,7 @@
     {
      "id": "preset.other",
      "context": "the browser open",
-     "gesture": ["tap any button but OCT-", "OCT+ and EDIT"],
+     "gesture": ["tap any button but OCT-, OCT+ and EDIT"],
      "kind": "tap, then tap",
      "result": "Closes the browser, keeps the sound, and the button does what it always does (EDIT closes it when let go).",
      "screen": ["HALL"],
@@ -1925,7 +1937,7 @@
     {
      "id": "song.end_knob",
      "context": "SONG, the cursor on END",
-     "gesture": ["turn K1", "K2 or K4"],
+     "gesture": ["turn K1, K2 or K4"],
      "kind": "turn",
      "result": "Changes nothing: END has no pattern.",
      "screen": ["END WHITE KEY ADDS"],
@@ -2024,7 +2036,7 @@
     {
      "id": "midi.knobs",
      "context": "MIDI",
-     "gesture": ["turn K1", "K2 or K3"],
+     "gesture": ["turn K1, K2 or K3"],
      "kind": "turn",
      "result": "The track's CHANNEL (OFF, 1 to 16), IN (SELECTED, CHANNELS) and CLOCK (OFF, IN, OUT, IN+OUT).",
      "screen": ["S1 CHANNEL 2", "MIDI IN CHANNELS", "CLOCK OUT"],
@@ -2060,7 +2072,7 @@
     {
      "id": "screen.knobs",
      "context": "SCREEN",
-     "gesture": ["turn K1", "K2 or K3"],
+     "gesture": ["turn K1, K2 or K3"],
      "kind": "turn",
      "result": "THEME, one of eleven palettes; SKY, left DAY, right NIGHT; SHOW, when the show starts.",
      "screen": ["THEME TEAL", "SKY DAY", "SHOW 1 MIN"],
@@ -2079,15 +2091,15 @@
      "context": "DEMOS",
      "gesture": ["turn K1"],
      "kind": "turn",
-     "result": "Puts the demos missing into the empty patterns.",
-     "screen": ["DEMOS LOADING", "DEMOS IN 1 2 3 4 5"],
-     "source": ["terykons/app/patterns.c:541"],
+     "result": "Loads what K2 picked: the demos missing, or a style's song, into the empty patterns; the song's rows into an empty song.",
+     "screen": ["DEMOS LOADING", "DEMOS IN 1 2 3 4 5", "SONG IN: SEE HOME, SONG", "SONG NOT EMPTY: CLEAR IT"],
+     "source": ["terykons/app/patterns.c:635"],
      "checked": true,
      "checked_by": ["words"],
      "script": {
       "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
-      "do": ["turn K1 1", "wait 1500"],
-      "says": ["DEMOS LOADING", "DEMOS IN 1 2 3 4 5"],
+      "do": ["turn K1 1", "wait 1500", "turn K2 3", "turn K1 1", "wait 3500", "turn K1 1"],
+      "says": ["DEMOS LOADING", "DEMOS IN 1 2 3 4 5", "PICK ELECTRO SONG", "SONG LOADING", "SONG IN: SEE HOME, SONG", "SONG NOT EMPTY: CLEAR IT"],
       "expect": []
      }
     },
@@ -2096,16 +2108,16 @@
      "context": "DEMOS",
      "gesture": ["turn K2"],
      "kind": "turn",
-     "result": "The factory song: its patterns into the empty ones, its rows into an empty song.",
-     "screen": ["SONG LOADING", "SONG IN: SEE HOME, SONG", "SONG NOT EMPTY: CLEAR IT"],
-     "source": ["terykons/app/patterns.c:600"],
+     "result": "Picks what K1 loads: the five demos, or the song of one style.",
+     "screen": ["PICK ELECTRO SONG", "PICK THE FIVE DEMOS"],
+     "source": ["terykons/app/patterns.c:635"],
      "checked": true,
-     "checked_by": ["words"],
+     "checked_by": ["words", "state"],
      "script": {
       "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
-      "do": ["turn K2 1", "wait 3500", "turn K2 1"],
-      "says": ["SONG LOADING", "SONG IN: SEE HOME, SONG", "SONG NOT EMPTY: CLEAR IT"],
-      "expect": []
+      "do": ["turn K2 3", "turn K2 -9"],
+      "says": ["PICK ELECTRO SONG", "PICK THE FIVE DEMOS"],
+      "expect": ["demo_pick 5"]
      }
     },
     {
@@ -2115,7 +2127,7 @@
      "kind": "turn",
      "result": "The new demos over those of 0.75 to 1.6 still as they came. Stopped only.",
      "screen": ["DEMOS LOADING", "DEMOS UPDATED", "DEMOS NOTHING TO UPDATE"],
-     "source": ["terykons/app/patterns.c:600"],
+     "source": ["terykons/app/patterns.c:660"],
      "checked": true,
      "checked_by": ["words"],
      "script": {
@@ -2740,12 +2752,12 @@
      "context": "PATTERN page",
      "gesture": ["turn K3"],
      "kind": "turn",
-     "result": "Right: this pattern has its own EFFECT; left: it follows the song's.",
-     "screen": ["EFFECT THIS PATTERN'S", "EFFECT THE SONG'S"],
+     "result": "Right: this pattern has its own EFFECT; once more: MASTER, GLUE and EQ too. Left: it follows the song's.",
+     "screen": ["EFFECT THIS PATTERN'S", "MASTER THIS PATTERN'S", "MASTER THE SONG'S", "EFFECT THE SONG'S"],
      "source": ["terykons/app/pattern_own.c:45"],
      "checked": true,
      "checked_by": ["words"],
-     "script": {"setup": ["tap HOME", "tap HOME"], "do": ["turn K3 1", "turn K3 -1"], "says": ["EFFECT THIS PATTERN'S", "EFFECT THE SONG'S"], "expect": []}
+     "script": {"setup": ["tap HOME", "tap HOME"], "do": ["turn K3 1", "turn K3 1", "turn K3 -1", "turn K3 -1"], "says": ["EFFECT THIS PATTERN'S", "MASTER THIS PATTERN'S", "MASTER THE SONG'S", "EFFECT THE SONG'S"], "expect": []}
     },
     {
      "id": "song.k3",
@@ -3230,12 +3242,12 @@
      "context": "MASTER (FX)",
      "gesture": ["turn K4"],
      "kind": "turn",
-     "result": "HALL: HALL's AMOUNT.",
-     "screen": ["HALL 5"],
-     "source": ["terykons/app/knobs.c:266", "terykons/app/params.c:117"],
+     "result": "GAIN: the whole mix louder, 0 to 12 dB, clean, after GLUE and EQ.",
+     "screen": ["GAIN +2.5 DB"],
+     "source": ["terykons/app/knobs.c:266", "terykons/app/bus.c:46"],
      "checked": true,
      "checked_by": ["words"],
-     "script": {"setup": ["tap FX", "tap FX", "tap FX", "tap FX"], "do": ["turn K4 5"], "says": ["HALL 5"], "expect": []}
+     "script": {"setup": ["tap FX", "tap FX", "tap FX", "tap FX"], "do": ["turn K4 5"], "says": ["GAIN +2.5 DB"], "expect": []}
     },
     {
      "id": "glue.k4",
@@ -4058,7 +4070,8 @@
     "live.capture",
     "live.reset",
     "live.group_store",
-    "live.edit_mute",
+    "live.set",
+    "live.set_back",
     "save.preset",
     "save.key_early",
     "save.playing",
@@ -5492,8 +5505,8 @@
    "theme": "patterns",
    "gesture": ["turn K3"],
    "context": "PATTERN page",
-   "result": "Right: this pattern has its own EFFECT; left: it follows the song's.",
-   "screen": ["EFFECT THIS PATTERN'S", "EFFECT THE SONG'S"],
+   "result": "Right: this pattern has its own EFFECT; once more: MASTER, GLUE and EQ too. Left: it follows the song's.",
+   "screen": ["EFFECT THIS PATTERN'S", "MASTER THIS PATTERN'S", "MASTER THE SONG'S", "EFFECT THE SONG'S"],
    "checked": true,
    "entry": "pattern.effect"
   },
@@ -5625,7 +5638,7 @@
   },
   {
    "theme": "song",
-   "gesture": ["turn K1", "K2 or K4"],
+   "gesture": ["turn K1, K2 or K4"],
    "context": "SONG, the cursor on END",
    "result": "Changes nothing: END has no pattern.",
    "screen": ["END WHITE KEY ADDS"],
@@ -5952,13 +5965,22 @@
    "entry": "live.mute"
   },
   {
-   "theme": "MUTE groups",
-   "gesture": ["hold EDIT", "press white key 9 to 16"],
+   "theme": "LIVE",
+   "gesture": ["hold EDIT", "press white key 9 to 13"],
    "context": "LIVE or MAP",
-   "result": "Nothing.",
-   "screen": [],
+   "result": "The ready LIVE set of demo 1 to 5: its scenes, macros and mute groups. Scenes of your own: it asks, the key again.",
+   "screen": ["LIVE SET ELECTRO"],
    "checked": true,
-   "entry": "live.edit_mute"
+   "entry": "live.set"
+  },
+  {
+   "theme": "LIVE",
+   "gesture": ["hold EDIT", "press white key 16"],
+   "context": "LIVE or MAP",
+   "result": "The scenes, macros and groups from before the ready set, until the power goes off.",
+   "screen": ["LIVE SET AS BEFORE"],
+   "checked": true,
+   "entry": "live.set_back"
   },
   {
    "theme": "presets",
@@ -6007,7 +6029,7 @@
   },
   {
    "theme": "presets",
-   "gesture": ["tap any button but OCT-", "OCT+ and EDIT"],
+   "gesture": ["tap any button but OCT-, OCT+ and EDIT"],
    "context": "the browser open",
    "result": "Closes the browser, keeps the sound, and the button does what it always does (EDIT closes it when let go).",
    "screen": ["HALL"],
@@ -6205,7 +6227,7 @@
   },
   {
    "theme": "system",
-   "gesture": ["turn K1", "K2 or K3"],
+   "gesture": ["turn K1, K2 or K3"],
    "context": "MIDI",
    "result": "The track's CHANNEL (OFF, 1 to 16), IN (SELECTED, CHANNELS) and CLOCK (OFF, IN, OUT, IN+OUT).",
    "screen": ["S1 CHANNEL 2", "MIDI IN CHANNELS", "CLOCK OUT"],
@@ -6241,7 +6263,7 @@
   },
   {
    "theme": "system",
-   "gesture": ["turn K1", "K2 or K3"],
+   "gesture": ["turn K1, K2 or K3"],
    "context": "SCREEN",
    "result": "THEME, one of eleven palettes; SKY, left DAY, right NIGHT; SHOW, when the show starts.",
    "screen": ["THEME TEAL", "SKY DAY", "SHOW 1 MIN"],
@@ -6252,7 +6274,7 @@
    "theme": "system",
    "gesture": ["turn K1"],
    "context": "DEMOS",
-   "result": "Puts the demos missing into the empty patterns.",
+   "result": "Loads what K2 picked: the demos missing, or a style's song, into the empty patterns; the song's rows into an empty song.",
    "screen": ["DEMOS LOADING", "DEMOS IN 1 2 3 4 5"],
    "checked": true,
    "entry": "demos.k1"
@@ -6261,8 +6283,8 @@
    "theme": "system",
    "gesture": ["turn K2"],
    "context": "DEMOS",
-   "result": "The factory song: its patterns into the empty ones, its rows into an empty song.",
-   "screen": ["SONG LOADING", "SONG IN: SEE HOME, SONG"],
+   "result": "Picks what K1 loads: the five demos, or the song of one style.",
+   "screen": ["PICK ELECTRO SONG"],
    "checked": true,
    "entry": "demos.k2"
   },
@@ -6644,13 +6666,13 @@
     {"knob": "K1", "name": "DRIVE", "locks": false},
     {"knob": "K2", "name": "WARMTH", "locks": false},
     {"knob": "K3", "name": "MIX", "locks": false},
-    {"knob": "K4", "name": "HALL", "same_as": "HALL's K1, AMOUNT", "locks": false}
+    {"knob": "K4", "name": "GAIN", "locks": false}
    ],
    "keys": "Notes on the selected track; in step mode the white keys are its steps and black keys 1 to 8 select the track.",
    "note": "The page, not the MASTER knob.",
    "source": ["terykons/app/state.c:331"],
    "checked": true,
-   "script": {"setup": ["tap FX", "tap FX", "tap FX", "tap FX"], "page": "PAGE MASTER, 4 OF 6", "turns": [1, -1, -1, 1], "says": ["DRIVE", "WARMTH", "MIX", "HALL"]},
+   "script": {"setup": ["tap FX", "tap FX", "tap FX", "tap FX"], "page": "PAGE MASTER, 4 OF 6", "turns": [1, -1, -1, 1], "says": ["DRIVE", "WARMTH", "MIX", "GAIN"]},
    "lock_setup": ["tap SEQ", "tapkey 0 100", "tap FX", "tap FX", "tap FX", "tap FX", "key 0 down 100 0"]
   },
   {
@@ -6961,7 +6983,7 @@
    "name": "DEMOS",
    "said": "PAGE DEMOS, 7 OF 8",
    "tracks": "all",
-   "knobs": [{"knob": "K1", "name": "LOAD"}, {"knob": "K2", "name": "SONG"}, {"knob": "K3", "name": "UPDATE"}, {"knob": "K4", "name": "PAGE"}],
+   "knobs": [{"knob": "K1", "name": "LOAD"}, {"knob": "K2", "name": "PICK"}, {"knob": "K3", "name": "UPDATE"}, {"knob": "K4", "name": "PAGE"}],
    "keys": "Notes on the selected track; in step mode the white keys are its steps and black keys 1 to 8 select the track.",
    "note": "",
    "source": ["terykons/app/state.c:326"],
@@ -6970,7 +6992,7 @@
     "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
     "page": "PAGE DEMOS, 7 OF 8",
     "turns": [1, -1, -1, 1],
-    "says": ["DEMOS", "SONG", "DEMOS", "PAGE DEBUG"]
+    "says": ["DEMOS", "PICK", "DEMOS", "PAGE DEBUG"]
    }
   },
   {

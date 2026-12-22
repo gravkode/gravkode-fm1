@@ -13,19 +13,18 @@ def piece():
     own(p, {
         "S1": synth("FM 2-OP", auto=1, timbre=50, morph=60, harm=28, attack=0, decay=20, sustain=14, release=8, cutoff=70, res=30,
                     ftype="LADDER", env=68, vel=34, drive=72, dtype=DIRTY, drift=14, lfo="timbre", lfo_rate=1, lfo_depth=24),
-        "S2": synth("SYN-BASS 2", timbre=46, morph=60, attack=0, decay=26, sustain=78, release=3, cutoff=49, res=16,
+        "S2": synth("SYN-BASS 2", timbre=46, morph=60, attack=0, decay=26, sustain=78, release=3, cutoff=53, res=20,
                     ftype="LADDER", env=58, vel=34, drive=80, dtype=TUBE),
         "S3": synth("MODAL", auto=1, timbre=72, morph=58, harm=88, attack=0, decay=26, sustain=4, release=16),
         "S4": synth("SWARM", auto=1, timbre=52, morph=88, harm=14, attack=2, decay=60, sustain=92, release=8, cutoff=44, res=34,
                     ftype="DIRTY", env=50, drive=0, drift=30),
-        "D1": drum("SYN KICK", "INDUSTRIAL", tune=45, tone=80, decay=66, punch=70, sweep=48, drive=0, click=62, color=60, accent=100, level=100),
+        "D1": drum("KICK", "INDUSTRIAL", tune=41, tone=92, decay=43, punch=100, sweep=80, drive=95, click=94, color=60, level=100),
         "D2": drum("SYN SNARE", "INDUSTRIAL", tune=50, decay=32, level=64),
         "D3": drum("HI-HAT", "INDUSTRIAL", tone=88, decay=18, noise=62, sdrive=50, level=100),
         "D4": drum("RING HAT", "INDUSTRIAL OPEN", tone=88, decay=46, level=100),
-    }, {"S1": (56, 42, 46, 50), "S2": (94, 10, 50), "S3": (42, 56, 62, 40), "S4": (56, 36, 50, 90),
-        "D1": (100, 0, 50), "D2": (58, 26, 50), "D3": (40, 6, 40), "D4": (50, 10, 58)})
+    }, {"S1": (100, 40, 46, 50), "S2": (100, 10, 50), "S3": (60, 56, 62, 40), "S4": (84, 34, 50, 90),
+        "D1": (60, 0, 50), "D2": (96, 26, 50), "D3": (74, 6, 40), "D4": (100, 10, 58)})
 
-    p.own.mixer[4].filter = 51                                      # (SYN KICK leaves an offset: 22 Hz takes it)
     p.own.mixer[0].filter, p.own.mixer[1].filter = 64, 54           # (the stab and the rumble without what is under them)
     b = p["S2"]                                                     # the rumble: up through each beat, the flat second into the turn
     b.line(".000.000.000.000" ".000.000.000.001" ".000.000.000.000" ".000.000.033.331", root="G#1", vel=108)
@@ -93,8 +92,8 @@ def piece():
     h.step[31].ratchet, h.step[47].ratchet = 2, 3
     o = p["D4"]
     o.hits("..X...X...X...X." "..X...X...X...X." "..X...X...X...X." "..X...X...X..xX.", loud=116, soft=96)
-    o.hit(0, 112, cond="3:4", decay=92, tone=80, send=60, pan=50, vol=46)   # (a crash as the alarm comes)
+    o.hit(0, 112, cond="3:4", decay=92, tone=80, send=60, pan=50, vol=84)   # (a crash as the alarm comes)
     for t, d in (("D3", 40), ("D4", 30)):
         p[t].sidechain = {"source": "D1", "depth": d, "threshold": 42, "attack": 0, "release": 6, "ratio": 4}
-    return Piece("HARD TECHNO", "A", "REDLINE", {1: p}, Master(drive=24, warmth=24, blend=90, glue=30, attack=44, release=100, low=1.5, gain=7.5),
+    return Piece("HARD TECHNO", "A", "REDLINE", {1: p}, Master(drive=60, warmth=24, blend=90, glue=62, attack=18, release=100, low=8, mid=11.5, high=11, freq=44),
                  bars=16, about=__doc__)

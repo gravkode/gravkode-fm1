@@ -469,13 +469,13 @@ static uint32_t patterns_used(void)          /* a bit for each pattern with a st
 }
 
 /* GLO's DEMOS (0.57). K1 puts the demos missing into the empty patterns, one after another as a save goes (the sound
- * on), each unpacked into undo_pat and undo_own (the undo kept lost: its room); none overwritten, none twice. (1.7) K4 picks
- * a style, K2 its song: its patterns likewise (the demo is one of them), then its rows, into an empty song only. K3 puts a
+ * on), each unpacked into undo_pat and undo_own (the undo kept lost: its room); none overwritten, none twice. (1.7) K2 picks
+ * a style's song instead: its patterns likewise (the demo is one of them), then its rows, into an empty song only. K3 puts a
  * new demo in the place of the old one (0.75 .. 1.6) still as it came, that no song's row and no chain plays */
 static uint8_t demo_load = DEMOS;            /* what is loaded: a style's song, or DEMOS the demos */
 static uint16_t demo_want;                   /* of it those still to put, a bit each (load_piece) */
 static uint8_t demo_over;                    /* of the demos, those going into the old one's place */
-static uint8_t demo_pick;                    /* K4: the style whose song K2 loads */
+static uint8_t demo_pick = DEMOS;            /* K2: what K1 loads, as demo_load */
 static uint8_t demo_said;                    /* "STOP TO LOAD" said (demo_writing: above, with undo_keep) */
 static uint8_t demo_to;
 static int8_t demo_at[FACTORY_N];            /* where each is (its sum's pattern), -1 none: demos_find's */
@@ -615,7 +615,7 @@ static int demo_old_free(uint32_t d)         /* the old demo d, untouched, playe
     return 1;
 }
 
-static void demos_turn(uint32_t knob, int32_t e)
+static void demos_turn(uint32_t knob, int32_t e)   /* (K4: GLO's tabs) */
 {
     int8_t to[LOAD_MAX];
     uint32_t want = 0;
@@ -623,15 +623,19 @@ static void demos_turn(uint32_t knob, int32_t e)
         app_say("DEMOS", "LOADING");
         return;
     }
-    if (knob == 3u) {                        /* K4: whose song */
-        const int32_t d = (int32_t)demo_pick + (e > 0 ? 1 : -1);
-        demo_pick = (uint8_t)(d < 0 ? 0 : d >= (int32_t)DEMOS ? (int32_t)DEMOS - 1 : d);
-        ui.redraw = 1;
+    if (knob == 1u) {                        /* K2: the demos, then each style's song */
+        const int32_t d = (demo_pick == DEMOS ? 0 : (int32_t)demo_pick + 1) + e, n = d < 0 ? 0 : d > (int32_t)DEMOS ? (int32_t)DEMOS : d;
+        demo_pick = (uint8_t)(n ? n - 1 : (int32_t)DEMOS);
+        char t[24];
+        t[0] = 0;
+        text_cat(t, n ? DEMO_NAME[n - 1] : "THE FIVE DEMOS");
+        text_cat(t, n ? " SONG" : "");
+        app_say("PICK", t);
         return;
     }
     demo_over = 0;
     demo_load = DEMOS;
-    if (knob == 1u) {                        /* K2: the song */
+    if (knob == 0u && demo_pick < DEMOS) {   /* K1: the song */
         const uint32_t need = demo_song_room(demo_pick, 0);
         if (song.s.n || song.rec) {
             app_say("SONG", "NOT EMPTY: CLEAR IT");

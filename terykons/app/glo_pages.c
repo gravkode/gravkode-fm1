@@ -101,7 +101,8 @@ static void draw_bt_page(void)
 }
 
 /* GLO's DEMOS (0.57): the five (0.75), each with what it shows and its pattern: where it is (untouched), or where K1 would
- * put it; or (1.7) where the one of before 1.7 is, untouched: K3's. The one K4 picked marked; under them its song, K2's */
+ * put it; or (1.7) where the one of before 1.7 is, untouched: K3's. Marked what K2 picked: them all, or one's song; under
+ * them what K1 loads */
 static void draw_demos_page(void)
 {
     char t[24];
@@ -112,11 +113,11 @@ static void draw_demos_page(void)
         if (text_w(&FONT_S, DEMO_NAME[d]) > x)
             x = text_w(&FONT_S, DEMO_NAME[d]);
     x += 10 + 6;
-    cv_text(8, 28, &FONT_XS, "K1 LOAD   K4 PICK   K2 ITS SONG   K3 UPDATE", C_GRAY);
+    cv_text(8, 28, &FONT_XS, "K1 LOAD    K2 PICK    K3 UPDATE THE OLD", C_GRAY);
     for (uint32_t d = 0; d < DEMOS; d++) {
         const int32_t y = 43 + (int32_t)d * 16;   /* (0.75: five rows; 1.7: 16 apart, the song under them) */
         const int old = demo_at[d] < 0 && demo_old[d] >= 0;
-        if (d == demo_pick)
+        if (d == demo_pick || demo_pick == DEMOS)
             cv_rect(4, y - 1, 2, 13, C_HI);
         cv_text(10, y, &FONT_S, DEMO_NAME[d], C_WHITE);
         t[0] = 0;
@@ -128,24 +129,26 @@ static void draw_demos_page(void)
             cv_text(x, y + 2, &FONT_XS, DEMO_SHOWS[d], C_GRAY);
         cv_text(at, y + 2, &FONT_XS, t, demo_at[d] >= 0 ? C_HI : old || to[d] >= 0 ? C_WHITE : C_DIM);
     }
-    const uint32_t s = FACTORY_SONG[demo_pick].seconds;
+    const int all = demo_pick == DEMOS;
     uint32_t missing;
     const uint32_t need = demo_song_room(demo_pick, &missing);
-    cv_rect(4, 123, 2, 13, C_HI);
-    cv_text(10, 124, &FONT_S, "ITS SONG", C_WHITE);
+    cv_text(10, 124, &FONT_S, all ? "THE FIVE DEMOS" : "ITS SONG", C_WHITE);
     t[0] = 0;
-    text_num(t, "", s / 60u);
-    text_num(t, s % 60u < 10u ? ":0" : ":", s % 60u);
-    cv_text(x, 126, &FONT_XS, t, C_GRAY);
-    t[0] = 0;
-    if (song.s.n)
+    if (!all) {
+        const uint32_t s = FACTORY_SONG[demo_pick].seconds;
+        text_num(t, "", s / 60u);
+        text_num(t, s % 60u < 10u ? ":0" : ":", s % 60u);
+        cv_text(x, 126, &FONT_XS, t, C_GRAY);
+        t[0] = 0;
+    }
+    if (!all && song.s.n)
         text_cat(t, "SONG IN USE");
     else if (need || missing) {
         text_num(t, "", need ? need : missing);
         text_cat(t, need ? " MORE EMPTY" : missing == 1u ? " PATTERN" : " PATTERNS");
     } else
-        text_cat(t, "PATTERNS IN");
-    cv_text(230 - text_w(&FONT_XS, t), 126, &FONT_XS, t, song.s.n || need ? C_DIM : missing ? C_WHITE : C_HI);
+        text_cat(t, all ? "ALL IN" : "PATTERNS IN");
+    cv_text(230 - text_w(&FONT_XS, t), 126, &FONT_XS, t, (!all && song.s.n) || need ? C_DIM : missing ? C_WHITE : C_HI);
 }
 
 /* GLO's SCREEN: K1 THEME, K2 SKY, K3 SHOW; under the knobs every palette's swatch in THEME's order, the one shown

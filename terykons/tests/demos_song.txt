@@ -1,4 +1,5 @@
-# (1.7) GLO's DEMOS, K2 SONG: the factory song, its patterns into the empty ones, its rows into an empty song
+# (1.7) GLO's DEMOS, K2 picks a style's song, K1 loads it, its patterns into the empty ones (the demo is one of them), its rows
+# into an empty song
 #   terykons/build/host/terykons_host terykons/tests/demos_song.txt terykons/build/host
 wait 600
 listen
@@ -13,18 +14,32 @@ turn SELECT 6
 release GLO
 wait 100
 expect page 23
-turn K2 1
+expect demo_pick 5
+turn K2 9
+wait 60
+said PICK ACID TECHNO SONG
+expect demo_pick 4
+turn K2 -9
+wait 60
+said PICK THE FIVE DEMOS
+expect demo_pick 5
+turn K2 3
+wait 60
+said PICK ELECTRO SONG
+expect demo_pick 2
+shot demos-pick.png
+turn K1 1
 wait 60
 said SONG LOADING
 wait 3000
 said SONG IN: SEE HOME, SONG
 expect demos_loading 0
-expect patterns_used 8191
-expect song_n 12
+expect patterns_used 4095
+expect song_n 13
 expect song_pat0 5
 shot demos-song.png
 # again: the song is not empty now
-turn K2 1
+turn K1 1
 wait 60
 said SONG NOT EMPTY: CLEAR IT
 # it plays: the first row
@@ -57,12 +72,12 @@ expect song_n 0
 tap GLO
 wait 60
 expect page 23
-turn K2 1
+turn K1 1
 wait 200
 said SONG IN: SEE HOME, SONG
-expect patterns_used 8191
-expect song_n 12
+expect patterns_used 4095
+expect song_n 13
 power
 wait 600
-expect song_n 12
-expect patterns_used 8191
+expect song_n 13
+expect patterns_used 4095
