@@ -293,13 +293,13 @@
    "id": "F0 7D 4C 43",
    "port": "USB",
    "does": "remote control: buttons, keys and knobs from the computer",
-   "source": "base/device/main_fm1.c:1058"
+   "source": "base/device/main_fm1.c:1064"
   },
   {
    "id": "F0 7D 4C 57",
    "port": "USB",
    "does": "Wi-Fi networks given from the site",
-   "source": "base/device/main_fm1.c:1098"
+   "source": "base/device/main_fm1.c:1104"
   },
   {
    "id": "the update's own frames, commands 60..6F",

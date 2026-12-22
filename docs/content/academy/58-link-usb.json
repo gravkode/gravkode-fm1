@@ -88,7 +88,7 @@
      "h": "Поклич Live",
      "t": "Лічильник сусідів на екрані FM-1 тут найчесніший прилад. Поки він не зміниться, шукай причину в мережі, а музику не чіпай.",
      "pc": ["Відкрий Settings, вкладку Link. Увімкни Show Link Toggle і Start Stop Sync.", "Натисни Link угорі ліворуч. FM-1 скаже `LINK 1 PEER`."],
-     "tip": "Проєкт пробував Link по кабелю на Mac з іншою програмою: темп, старт і стоп ішли в обидва боки. Саму Live із FM-1 у сесії ще не пробували."
+     "tip": "Проєкт пробував це по кабелю на Mac з Ableton Live 11: темп, старт і стоп ішли в обидва боки. Щоб старт був спільним, у Live має бути ввімкнено Start Stop Sync."
     },
     "room": {"h": "Залиш місце", "t": "Два інструменти в повному складі тиснуться в середині. Заглуши стеб на [[S1]] і шум на [[S4]]: FM-1 тримає бочку, бас і хети, а акорди й голос лишаються для Live."},
     "start": {"h": "Старт разом", "t": "Сам у сесії FM-1 рушає одразу. Із сусідом він чекає початку такту: `PLAY AT THE BAR`. Ще один натиск, поки він чекає, скасовує старт."},
@@ -129,7 +129,7 @@
      "h": "Call Live in",
      "t": "The number of peers on the FM-1's screen is the most honest gauge here. Until it changes, look for the trouble in the network and leave the music alone.",
      "pc": ["Open Settings, the Link tab. Switch on Show Link Toggle and Start Stop Sync.", "Click Link at the top left. The FM-1 says `LINK 1 PEER`."],
-     "tip": "The project has tried Link over the cable on a Mac with another program: tempo, start and stop went both ways. Live itself in a session with the FM-1 has not been tried yet."
+     "tip": "The project has tried this over the cable on a Mac with Ableton Live 11: tempo, start and stop went both ways. For a shared start, Start Stop Sync has to be on in Live."
     },
     "room": {
      "h": "Leave some room",
@@ -173,7 +173,7 @@
      "h": "Позови Live",
      "t": "Счётчик соседей на экране FM-1 здесь самый честный прибор. Пока он не изменился, ищи причину в сети, а музыку не трогай.",
      "pc": ["Открой Settings, вкладку Link. Включи Show Link Toggle и Start Stop Sync.", "Нажми Link вверху слева. FM-1 скажет `LINK 1 PEER`."],
-     "tip": "Проект пробовал Link по кабелю на Mac с другой программой: темп, старт и стоп шли в обе стороны. Саму Live с FM-1 в сессии ещё не пробовали."
+     "tip": "Проект пробовал это по кабелю на Mac с Ableton Live 11: темп, старт и стоп шли в обе стороны. Чтобы старт был общим, в Live должен быть включён Start Stop Sync."
     },
     "room": {"h": "Оставь место", "t": "Два инструмента в полном составе толкаются в середине. Заглуши стеб на [[S1]] и шум на [[S4]]: FM-1 держит бочку, бас и хэты, а аккорды и голос остаются для Live."},
     "start": {"h": "Старт вместе", "t": "Один в сессии FM-1 трогается сразу. С соседом он ждёт начала такта: `PLAY AT THE BAR`. Ещё одно нажатие, пока он ждёт, отменяет старт."},
@@ -214,7 +214,7 @@
      "h": "Llama a Live",
      "t": "El número de vecinos en la pantalla de la FM-1 es aquí el indicador más sincero. Mientras no cambie, busca el problema en la red y deja la música en paz.",
      "pc": ["Abre Settings, la pestaña Link. Activa Show Link Toggle y Start Stop Sync.", "Haz clic en Link, arriba a la izquierda. La FM-1 dice `LINK 1 PEER`."],
-     "tip": "El proyecto ha probado Link por cable en un Mac con otro programa: tempo, arranque y parada iban en los dos sentidos. Live en una sesión con la FM-1 aún no se ha probado."
+     "tip": "El proyecto lo ha probado por cable en un Mac con Ableton Live 11: tempo, arranque y parada iban en los dos sentidos. Para arrancar a la vez, Live debe tener activado Start Stop Sync."
     },
     "room": {
      "h": "Deja sitio",

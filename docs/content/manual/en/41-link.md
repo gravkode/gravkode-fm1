@@ -98,5 +98,5 @@ The network disappears in mid-song? The FM-1 plays on at the same tempo and join
 **How many people fit?** The FM-1 counts up to eight neighbours. Its own network has room for four devices.
 
 ::: note What has been tried
-An FM-1 with a Mac over the cable and a program that speaks Link: tempo, start and stop both ways. Ableton Live itself in a session with the FM-1, Wi-Fi through a router, a phone on the FM-1's own network, Windows and Linux have not been tried by the project on real gear yet. In the simulator the router and the FM-1's own network work: tempo, start, stop, coming back after a break.
+An FM-1 with a Mac over the cable: Ableton Live 11 and a test program that speaks Link. Tempo, start and stop went both ways, and through a minute of the busiest demo the clocks of Live and the FM-1 stayed within a fifth of a millisecond. Wi-Fi through a router, a phone on the FM-1's own network, Windows and Linux have not been tried by the project on real gear yet. In the simulator the router and the FM-1's own network work: tempo, start, stop, coming back after a break.
 :::
