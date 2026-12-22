@@ -15,9 +15,9 @@ reverb, all on the FM-1's own panel and screen.
 
 ---
 
-Current version **1.6.1**: fixes from a review of the whole firmware, in patterns, MIDI, sounds and saving. Everything you saved loads as before. [What was fixed](terykons/docs/RELEASE_1.6.1.md)
+Current version **1.7.0**: new music in six styles, a demo and a whole song in each; `GAIN` on the MASTER page and a master of its own for a pattern; a faster sound engine, screen and `PLAY`. On [the site](https://gravkode.github.io/gravkode-fm1/en/): a manual as a PDF, the Academy with sixty lessons, four packs of music. Everything you saved loads as before. [What is new](terykons/docs/RELEASE_1.7.0.md)
 
-New in 1.6: Ableton Link. The FM-1 shares one tempo, one beat and start and stop with Ableton Live, music apps on a phone and other FM-1s: over the USB cable, your Wi-Fi or a network of its own. Turn it on in GLO, on the **LINK** page; it is off until you do. The firmware as a whole is under the GPL-3.0 since 1.6. [How](terykons/docs/MANUAL.md#link-glo-again) · [1.6.0](terykons/docs/RELEASE_1.6.0.md)
+Since 1.6: Ableton Link. The FM-1 shares one tempo, one beat and start and stop with Ableton Live, music apps on a phone and other FM-1s: over the USB cable, your Wi-Fi or a network of its own. Turn it on in GLO, on the **LINK** page; it is off until you do. The firmware as a whole is under the GPL-3.0 since 1.6. [How](terykons/docs/MANUAL.md#link-glo-again) · [1.6.0](terykons/docs/RELEASE_1.6.0.md)
 
 What every version brought: [the releases](https://github.com/gravkode/gravkode-fm1/releases), and the notes
 `RELEASE_*.md` in [terykons/docs](terykons/docs).
@@ -189,9 +189,9 @@ manual has the details: [terykons/docs/MANUAL.md](terykons/docs/MANUAL.md).
 In Chrome or Edge, open [https://gravkode.github.io/gravkode-fm1/install/](https://gravkode.github.io/gravkode-fm1/install/), connect the FM-1 by USB (a data cable)
 and press Install. The site also has the manual and Terykons in the browser, played with the mouse or the keyboard.
 
-From a build of your own: `python3 base/tools/make_site.py terykons terykons/build/terykons-1.6.1.fwsc 1.6.1
-terykons/build/site`, then `python3 -m http.server 8080 --directory terykons/build/site` and
-`http://localhost:8080/install/`.
+From a build of your own: `python3 terykons/site/build.py --out terykons/build/site --pkg
+terykons/build/terykons-1.7.0.fwsc --version 1.7.0`, then `python3 -m http.server 8080 --directory terykons/build/site`
+and `http://localhost:8080/install/`.
 
 The same page writes M-VAVE's stock firmware back. Installing is at your own risk.
 
@@ -208,7 +208,7 @@ Docker), JieLi's AC79 SDK and Python with Pillow.
 ```bash
 git clone --recursive https://github.com/gravkode/gravkode-fm1
 export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/fw-AC79_AIoT_SDK"
-python3 base/tools/build.py terykons --release 1.6.1   # terykons/build/terykons-1.6.1.fwsc
+python3 base/tools/build.py terykons --release 1.7.0   # terykons/build/terykons-1.7.0.fwsc
 python3 base/tools/build.py terykons --host             # the simulator, for the tests:
 python3 terykons/tests/run_all.py                       # every test that needs no FM-1
 python3 base/tools/build.py terykons --web              # the browser emulator (Emscripten)

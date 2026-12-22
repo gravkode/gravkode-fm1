@@ -1,7 +1,5 @@
 # Terykons 1.7.0 — six styles, whole songs, a real manual
 
-> Draft. Not released: the date and the final build number are still to come.
-
 ## New
 
 **Factory music.** All of it is new. Six styles: TECHNO, AMBIENT, ELECTRO, HARD TECHNO, ACID TECHNO and DUB TECHNO. Each has a demo and a whole song of three to four minutes, played by the FM-1's own engines.
@@ -33,7 +31,6 @@
 - Ableton Live could not join the FM-1's Link session over the USB cable. The two heard each other, but Live, like any program built with Link's library of October 2023 to March 2026, takes messages only from addresses that share its own first three numbers. The FM-1 now takes an address next to the computer's.
 - Over the cable, Link's clocks were compared with an error of up to 16 ms while a busy pattern played, and jumped when they were compared again. Now they stay within 0.2 ms.
 - Over Bluetooth, MIDI clock and notes waited for the whole screen to be drawn when LINK was off. In a busy pattern the clock came up to 193 ms late; now 82 ms at most.
-
 - The mix together with loud sound from the computer could wrap round into a loud crackle.
 - CHIPTUNE with CLOCK ON, and SPEECH with REPLAY ON, could hold a note for ever.
 - The mixer's FILTER page said OFF while a lock on every step (`SEQ` + knob) was filtering the track; VOL, SEND and PAN hid such a lock too. While the pattern plays the strips now show what sounds, the lock marked with a small square, and the knob below keeps the track's own value in grey.
@@ -52,7 +49,7 @@ Patterns, songs, sounds, LIVE and settings load as before, and an update changes
 
 ## Verification
 
-The image is 587,716 bytes of the 597,948 the app has; 4,496 bytes of SRAM are free including the 4,096-byte reserve. The simulator passed 119 scripts, and 381 checks of the control map.
+Build **A5FE8335**. The image is 587,704 bytes of the 597,948 the app has; 4,496 bytes of SRAM are free including the 4,096-byte reserve. The simulator passed 119 scripts, and 381 checks of the control map.
 
 On an FM-1: all six demos alone and with ten USB channels recorded; the songs of HARD TECHNO and AMBIENT from start to end while recorded, the other four row by row; LIVE sets, macros and mutes; patterns changed and written while playing, with sound going both ways over USB. No audio was lost and the recordings have no gaps. The one place where voices were dropped: LIVE on HARD TECHNO and ELECTRO with every macro turned all the way while recording (11 and 1 quiet tails in 40 seconds).
 
@@ -60,4 +57,8 @@ Ableton Link over the USB cable with Ableton Live 11 on a Mac: tempo, start and 
 
 The packs page was tested against the simulator, faults and a pulled cable included, and the packs' heaviest patterns on an FM-1: no voice dropped.
 
-Still not tested: putting a pack from the page into a real FM-1 (song files written over USB by a program, the same way, were), joining a router's Wi-Fi, a phone on the FM-1's own network, and the cable on Windows and Linux.
+Nobody has judged the Academy's sixty lessons by ear yet: their steps were run in the simulator and their recordings measured.
+
+Still not tested: pressing `SAVE` while the FM-1 plays (patterns that save themselves while it plays were), putting a pack from the page into a real FM-1 (song files written over USB by a program, the same way, were), joining a router's Wi-Fi, a phone on the FM-1's own network, and the cable on Windows and Linux.
+
+[Install](https://gravkode.github.io/gravkode-fm1/install/) · [Manual, Quick Start and cheat sheet](https://gravkode.github.io/gravkode-fm1/en/docs/) · [Academy](https://gravkode.github.io/gravkode-fm1/en/academy/) · [Packs](https://gravkode.github.io/gravkode-fm1/en/packs/) · [Посібник українською](https://gravkode.github.io/gravkode-fm1/docs/) · [1.6.1](https://github.com/gravkode/gravkode-fm1/releases/tag/v1.6.1)
