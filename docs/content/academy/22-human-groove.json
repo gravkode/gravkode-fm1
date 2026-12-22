@@ -1,0 +1,237 @@
+{
+ "n": 22,
+ "level": 3,
+ "minutes": 15,
+ "hard": 2,
+ "bpm": 84,
+ "key": "C minor",
+ "from": null,
+ "steps": [
+  {
+   "id": "drums",
+   "do": [
+    "[HOME] W7 = PATTERN 7",
+    "K1 -36 = TEMPO 84",
+    "SELECT +4 = D1 KICK",
+    "ALGORITHM +1 = ALGO SYN KICK",
+    "PRESET +3 = PRESET UKRAINSK",
+    "SEQ = STEP ON",
+    "W1 W7 W11 = STEP 11 C2",
+    "B6 = D2 SNARE",
+    "PRESET +7 = PRESET I YALTA",
+    "W5 W13 = STEP 13 G3",
+    "B7 = D3 HI-HAT",
+    "PRESET +6 = PRESET W SPIRNE",
+    "W1 W3 W5 W7 W9 W11 W13 W15 = STEP 15 C4"
+   ]
+  },
+  {
+   "id": "bass",
+   "do": ["HOME = HOME D3", "OCT- = OCTAVE -1", "OCT- = OCTAVE -2", "SELECT -4 = S3 CHORDS", "PRESET +4 = PRESET C LUHANSKE", "W5", "SEQ = STEP ON", "W1 = STEP 1 C2", "[W1] K1 +12 = NOTE C3", "B2 = S2 VA VCF", "PRESET +6 = PRESET I MAIORSK", "W1 W4 W11 W14 W16 = STEP 16 C2", "[W14] K1 +3 = NOTE D#2", "[W16] K1 -2 = NOTE A#1"]
+  },
+  {
+   "id": "mix",
+   "do": ["SEL = PAGE MIXER, 1 OF 5", "SELECT +4 = D2 SNARE", "K1 -35 = VOL D2 65", "SELECT +1 = D3 HI-HAT", "K1 -45 = VOL D3 55", "FX = PAGE HALL, 1 OF 6", "FX = PAGE TAPE, 2 OF 6", "FX = PAGE ECHO, 3 OF 6", "FX = PAGE MASTER, 4 OF 6", "K1 +40 = DRIVE 40", "K4 +20 = GAIN +10 DB", "PLAY = PLAY"]
+  },
+  {"id": "late", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B6 = D2 SNARE", "[W5 EDIT] K1 +12 = MICRO +12%", "[W13 EDIT] K1 +12 = MICRO +12%", "shot", "wait 2 bars"]},
+  {"id": "hats", "do": ["B7 = D3 HI-HAT", "[W3] K2 -45 = VELOCITY 55", "[W3 EDIT] K1 +8 = MICRO +8%", "[W3] OCT- = COPY STEP 3", "[W7 W11 W15] OCT+ = PASTE 3 STEPS"]},
+  {
+   "id": "ghosts",
+   "do": ["B6 = D2 SNARE", "W8 W10 = STEP 10 G3", "[W8] K2 -65 = VELOCITY 35", "[W10] K2 -65 = VELOCITY 35", "[W8 EDIT] K1 -10 = MICRO -10%", "[W10 EDIT] K1 -10 = MICRO -10%", "shot"]
+  },
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "result": {"after": "save", "bars": 2},
+  "grid": {
+   "after": "save",
+   "bars": 2,
+   "do": ["[W5 EDIT] K1 -12", "[W13 EDIT] K1 -12", "[W8 EDIT] K1 +10", "[W10 EDIT] K1 +10", "B7", "[W3 EDIT] K1 -8", "[W3] OCT-", "[W7 W11 W15] OCT+"]
+  }
+ },
+ "compare": [["grid", "result"]],
+ "tries": [
+  {"after": "mix", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B6 = D2 SNARE", "[W5] K1 +12 = NOTE G4"]},
+  {"after": "late", "do": ["[EDIT] W5 = LOCKS CLEARED 5"]},
+  {"after": "save", "do": ["[W5 EDIT] K1 -18 = MICRO -6%", "[W13 EDIT] K1 -18 = MICRO -6%"]},
+  {"after": "save", "do": ["W12 = STEP 12 G3", "[W12] K2 -55 = VELOCITY 45", "[W12 EDIT] K1 +50 = MICRO +50%", "[W13 EDIT] K1 -32 = MICRO -20%"]},
+  {"after": "save", "do": ["[SEQ] K2 +6 = SWING ALL 56%"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Мікрозсуви й живий грув",
+   "short": "Повільний біт, у якому малий лінується, хети тягнуться за ним, а тихі удари поспішають. Різниця в двадцяти мілісекундах.",
+   "goal": "Зрушити окремі кроки з сітки ручкою `MICRO` і почути, як той самий такт відкидається на спинку крісла.",
+   "lead": "Барабанщик не грає по сітці. Він ставить малий на волосину пізніше, хет ще трохи відпускає, а дрібні удари кидає зарання. У нього це в руках, у тебе буде в числах. Свінг тут не поможе: він рухає лише парні кроки, всі однаково і тільки назад.",
+   "result": "Темний повільний біт у до мінорі, 84 BPM. Бочка, бас і акорд стоять на сітці. Малий спізнюється на 21 мс, слабкі хети на 14, а тихі удари малого забігають на 18 наперед. Тому такт і лінивий, і не спить.",
+   "steps": {
+    "drums": {
+     "h": "Повільний кістяк",
+     "t": "84 BPM: один крок триває 179 мс, місця для зсувів багато. Бочка `UKRAINSK` на 1, 7 і 11, жорсткий малий `I YALTA` на 5 і 13, теплий хет на всіх непарних."
+    },
+    "bass": {
+     "h": "Акорд і бас",
+     "t": "Дві октави вниз, п'ята біла: до. Нонакорд на перший крок підійми на октаву, `C3`, щоб не бруднив низ. Потім чорна 2, бас: він бере ту саму ноту. Кроки 1, 4, 11, 14 і 16, а в кінці `D#2` і `A#1`, вони обходять до зверху і знизу."
+    },
+    "mix": {"h": "Рівні", "t": "Малий 65, хети 55. `DRIVE` 40, `GAIN` +10 дБ. Послухай, як усе стоїть точно на лінії: зіграно правильно, і тільки."},
+    "late": {
+     "h": "Малий лінується",
+     "t": "Спершу затисни крок, потім [[EDIT]], і крути [[K1]]: `MICRO` +12 %, це 21 мс. Зроби так на 5 і на 13. Темп той самий, а такт осів.",
+     "tip": "Бочку не чіпай. Запізнення чути лише тоді, коли є від чого спізнюватись."
+    },
+    "hats": {
+     "h": "Хети тягнуться",
+     "t": "Крок 3: сила 55, `MICRO` +8 %. Скопіюй його і встав на 7, 11 і 15: копія несе і силу, і зсув. Хети на долях стоять, слабкі між ними ледь відстають."
+    },
+    "ghosts": {
+     "h": "Тихі удари поспішають",
+     "t": "Малий на 8 і 10 із силою 35, `MICRO` −10 %: на 18 мс раніше. Вони біжать, головний удар чекає. Саме з такої суперечки і складається людина за барабанами."
+    },
+    "save": {"h": "Збережи", "t": "Зупини й збережи. А потім перемкни внизу записи: ноти й сила в них однакові, різниться лише час."}
+   },
+   "mistakes": [
+    "Екран каже `NOTE`, а не `MICRO`: ти не затиснув [[EDIT]], і [[K1]] крутить висоту.",
+    "`LOCKS CLEARED 5`: [[EDIT]] натиснуто раніше за крок, і це стирає в кроці все, крім ноти. Порядок такий: крок, [[EDIT]], ручка.",
+    "Зсунуто все, і не чути нічого: якщо бочка теж спізнюється, це пізніший такт. Одна доріжка має стояти."
+   ],
+   "more": [
+    "Малий на −6 %: темп не змінився, а біт раптом поспішає.",
+    "Форшлаг: крок 12 із силою 45 і `MICRO` +50 %, крок 13 на −20 %. Між ними 54 мс, і вухо чує один удар із розбігом.",
+    "Додай поверх `SWING ALL 56%`. Зсунуться лише тихі удари, бо інших парних кроків у барабанів немає."
+   ],
+   "takes": {"grid": "Усе на сітці", "result": "Зі зсувами"}
+  },
+  "en": {
+   "title": "Microtiming and a human groove",
+   "short": "A slow beat where the snare is lazy, the hats drag behind it and the quiet hits hurry. The difference is twenty milliseconds.",
+   "goal": "Move single steps off the grid with `MICRO` and hear the same bar lean back in its chair.",
+   "lead": "A drummer does not play to a grid. The snare lands a hair late, the hat is let go a little later still, the small hits come too soon. A drummer has it in the hands, you will have it in numbers. Swing is no help here: it moves the even steps only, all alike, and only back.",
+   "result": "A dark slow beat in C minor at 84 BPM. Kick, bass and chord stand on the grid. The snare is 21 ms late, the weak hats 14, and the quiet snare hits run 18 ms ahead. So the bar is lazy and yet wide awake.",
+   "steps": {
+    "drums": {
+     "h": "A slow skeleton",
+     "t": "84 BPM: a step lasts 179 ms, plenty of room for shifts. The kick `UKRAINSK` on 1, 7 and 11, the hard snare `I YALTA` on 5 and 13, a warm hat on all the odd steps."
+    },
+    "bass": {
+     "h": "A chord and a bass",
+     "t": "Two octaves down, fifth white key: C. Lift the ninth chord on step one by an octave, to `C3`, so that it keeps the low end clean. Then black 2, the bass: it takes the same note. Steps 1, 4, 11, 14 and 16, with `D#2` and `A#1` at the end, which walk round the C from above and below."
+    },
+    "mix": {
+     "h": "Levels",
+     "t": "Snare 65, hats 55. `DRIVE` 40, `GAIN` +10 dB. Listen to everything standing exactly on the line: it is played correctly, and that is all one can say."
+    },
+    "late": {
+     "h": "The snare is lazy",
+     "t": "Hold the step first, then [[EDIT]], and turn [[K1]]: `MICRO` +12 %, which is 21 ms. Do it on 5 and on 13. The tempo is the same, the bar has sat down.",
+     "tip": "Leave the kick alone. Late is only heard when there is something to be late for."
+    },
+    "hats": {
+     "h": "The hats drag",
+     "t": "Step 3: strength 55, `MICRO` +8 %. Copy it and paste it on 7, 11 and 15: the copy carries strength and shift alike. The hats on the beat stand, the weak ones between them trail a little."
+    },
+    "ghosts": {
+     "h": "The quiet hits hurry",
+     "t": "Snare on 8 and 10 at 35, `MICRO` −10 %: 18 ms early. They run, the main hit waits. A person at the drums is made of this kind of argument."
+    },
+    "save": {"h": "Save it", "t": "Stop and save. Then switch between the recordings below: notes and strength are the same in both, only the time differs."}
+   },
+   "mistakes": [
+    "The screen says `NOTE` and not `MICRO`: you are not holding [[EDIT]], so [[K1]] turns the pitch.",
+    "`LOCKS CLEARED 5`: [[EDIT]] went down before the step, and that wipes everything off the step but its note. The order is step, [[EDIT]], knob.",
+    "Everything is shifted and nothing is heard: if the kick is late too, you have a later bar and no more. One track has to stand."
+   ],
+   "more": [
+    "The snare at −6 %: the tempo has not changed, and the beat is suddenly in a hurry.",
+    "A flam: step 12 at strength 45 with `MICRO` +50 %, step 13 at −20 %. That leaves 54 ms between them, and the ear hears one hit with a run-up.",
+    "Put `SWING ALL 56%` on top. Of the drums only the quiet hits move, since they are the only ones on even steps."
+   ],
+   "takes": {"grid": "All on the grid", "result": "With the shifts"}
+  },
+  "ru": {
+   "title": "Микросдвиги и живой грув",
+   "short": "Медленный бит, в котором малый ленится, хэты тянутся за ним, а тихие удары спешат. Разница в двадцати миллисекундах.",
+   "goal": "Сдвинуть отдельные шаги с сетки ручкой `MICRO` и услышать, как тот же такт откидывается на спинку кресла.",
+   "lead": "Барабанщик не играет по сетке. Малый он ставит на волосок позже, хэт отпускает ещё чуть-чуть, а мелкие удары бросает раньше времени. У него это в руках, у тебя будет в числах. Свинг тут не поможет: он двигает только чётные шаги, все одинаково и только назад.",
+   "result": "Тёмный медленный бит в до миноре, 84 BPM. Бочка, бас и аккорд стоят на сетке. Малый опаздывает на 21 мс, слабые хэты на 14, а тихие удары малого забегают на 18 вперёд. Поэтому такт и ленивый, и не спит.",
+   "steps": {
+    "drums": {
+     "h": "Медленный скелет",
+     "t": "84 BPM: один шаг длится 179 мс, места для сдвигов много. Бочка `UKRAINSK` на 1, 7 и 11, жёсткий малый `I YALTA` на 5 и 13, тёплый хэт на всех нечётных."
+    },
+    "bass": {
+     "h": "Аккорд и бас",
+     "t": "Две октавы вниз, пятая белая: до. Нонаккорд на первом шаге подними на октаву, `C3`, чтобы не пачкал низ. Потом чёрная 2, бас: он берёт ту же ноту. Шаги 1, 4, 11, 14 и 16, а в конце `D#2` и `A#1`, они обходят до сверху и снизу."
+    },
+    "mix": {"h": "Уровни", "t": "Малый 65, хэты 55. `DRIVE` 40, `GAIN` +10 дБ. Послушай, как всё стоит точно на линии: сыграно правильно, и только."},
+    "late": {
+     "h": "Малый ленится",
+     "t": "Сначала зажми шаг, потом [[EDIT]], и крути [[K1]]: `MICRO` +12 %, это 21 мс. Сделай так на 5 и на 13. Темп тот же, а такт осел.",
+     "tip": "Бочку не трогай. Опоздание слышно только тогда, когда есть куда опаздывать."
+    },
+    "hats": {
+     "h": "Хэты тянутся",
+     "t": "Шаг 3: сила 55, `MICRO` +8 %. Скопируй его и вставь на 7, 11 и 15: копия несёт и силу, и сдвиг. Хэты на долях стоят, слабые между ними чуть отстают."
+    },
+    "ghosts": {
+     "h": "Тихие удары спешат",
+     "t": "Малый на 8 и 10 с силой 35, `MICRO` −10 %: на 18 мс раньше. Они бегут, главный удар ждёт. Из такого спора и состоит человек за барабанами."
+    },
+    "save": {"h": "Сохрани", "t": "Останови и сохрани. А потом переключи внизу записи: ноты и сила в них одинаковые, отличается только время."}
+   },
+   "mistakes": [
+    "Экран говорит `NOTE`, а не `MICRO`: ты не зажал [[EDIT]], и [[K1]] крутит высоту.",
+    "`LOCKS CLEARED 5`: [[EDIT]] нажата раньше шага, и это стирает в шаге всё, кроме ноты. Порядок такой: шаг, [[EDIT]], ручка.",
+    "Сдвинуто всё, и не слышно ничего: если бочка тоже опаздывает, это более поздний такт. Одна дорожка должна стоять."
+   ],
+   "more": [
+    "Малый на −6 %: темп не изменился, а бит вдруг спешит.",
+    "Форшлаг: шаг 12 с силой 45 и `MICRO` +50 %, шаг 13 на −20 %. Между ними 54 мс, и ухо слышит один удар с разбегом.",
+    "Добавь сверху `SWING ALL 56%`. Из барабанов сдвинутся только тихие удары: других чётных шагов у них нет."
+   ],
+   "takes": {"grid": "Всё на сетке", "result": "Со сдвигами"}
+  },
+  "es": {
+   "title": "Microtiempo y groove humano",
+   "short": "Un ritmo lento en el que la caja es perezosa, los charles van a rastras y los golpes flojos tienen prisa. La diferencia son veinte milisegundos.",
+   "goal": "Sacar pasos sueltos de la cuadrícula con `MICRO` y oír cómo el mismo compás se recuesta en la silla.",
+   "lead": "Un batería no toca con cuadrícula. La caja le cae un pelo tarde, el charles un poco también, y los golpes pequeños se le adelantan. Lo lleva en las manos; tú lo tendrás en números. El swing aquí no sirve: solo mueve los pasos pares, todos por igual y siempre hacia atrás.",
+   "result": "Un ritmo lento y oscuro en do menor, a 84 BPM. Bombo, bajo y acorde siguen en la cuadrícula. La caja llega 21 ms tarde, los charles débiles 14, y los golpes flojos de la caja se adelantan 18. Por eso el compás es perezoso y a la vez está despierto.",
+   "steps": {
+    "drums": {
+     "h": "Un esqueleto lento",
+     "t": "84 BPM: un paso dura 179 ms, hay sitio de sobra para mover cosas. El bombo `UKRAINSK` en 1, 7 y 11, la caja dura `I YALTA` en 5 y 13, un charles cálido en todos los impares."
+    },
+    "bass": {
+     "h": "Un acorde y un bajo",
+     "t": "Dos octavas abajo, quinta tecla blanca: do. Sube una octava el acorde de novena del paso uno, a `C3`, para que no ensucie los graves. Luego la negra 2, el bajo: toma la misma nota. Pasos 1, 4, 11, 14 y 16, y al final `D#2` y `A#1`, que rodean el do por arriba y por abajo."
+    },
+    "mix": {"h": "Niveles", "t": "Caja a 65, charles a 55. `DRIVE` 40, `GAIN` +10 dB. Escucha cómo todo cae justo en la línea: está bien tocado, y nada más."},
+    "late": {
+     "h": "La caja, perezosa",
+     "t": "Primero mantén el paso, luego [[EDIT]], y gira [[K1]]: `MICRO` +12 %, que son 21 ms. Hazlo en el 5 y en el 13. El tempo es el mismo, pero el compás se ha sentado.",
+     "tip": "No toques el bombo. Solo se oye que algo llega tarde si hay algo que llega a su hora."
+    },
+    "hats": {
+     "h": "Los charles, a rastras",
+     "t": "Paso 3: fuerza 55, `MICRO` +8 %. Cópialo y pégalo en 7, 11 y 15: la copia se lleva la fuerza y el desplazamiento. Los charles de los tiempos no se mueven; los débiles van un poco por detrás."
+    },
+    "ghosts": {
+     "h": "Los golpes flojos tienen prisa",
+     "t": "Caja en 8 y 10 a 35, `MICRO` −10 %: 18 ms antes. Ellos corren, el golpe principal espera. De esa discusión está hecha una persona a la batería."
+    },
+    "save": {"h": "Guárdalo", "t": "Para y guarda. Después alterna las grabaciones de abajo: las notas y la fuerza son las mismas, solo cambia el tiempo."}
+   },
+   "mistakes": [
+    "La pantalla dice `NOTE` y no `MICRO`: no tienes [[EDIT]] pulsado y [[K1]] está cambiando la altura.",
+    "`LOCKS CLEARED 5`: has pulsado [[EDIT]] antes que el paso, y eso borra del paso todo menos la nota. El orden es paso, [[EDIT]], mando.",
+    "Lo has movido todo y no se oye nada: si el bombo también llega tarde, solo tienes un compás más tardío. Una pista tiene que quedarse quieta."
+   ],
+   "more": [
+    "La caja a −6 %: el tempo no ha cambiado y de pronto el ritmo tiene prisa.",
+    "Un flam: paso 12 con fuerza 45 y `MICRO` +50 %, paso 13 a −20 %. Entre los dos quedan 54 ms, y el oído oye un solo golpe con carrerilla.",
+    "Pon encima `SWING ALL 56%`. De la batería solo se mueven los golpes flojos: no hay otros en pasos pares."
+   ],
+   "takes": {"grid": "Todo en la cuadrícula", "result": "Con los desplazamientos"}
+  }
+ }
+}

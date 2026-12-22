@@ -1,0 +1,254 @@
+{
+ "n": 30,
+ "level": 3,
+ "minutes": 18,
+ "hard": 3,
+ "bpm": 130,
+ "key": "C sharp minor",
+ "from": null,
+ "steps": [
+  {
+   "id": "pulse",
+   "do": ["[HOME] W7 = PATTERN 7", "K1 +10 = TEMPO 130", "SELECT +4 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +3 = PRESET UKRAINSK", "EDIT = PAGE DRUM, 1 OF 4", "K1 +2 = TUNE +1", "SEQ = STEP ON", "W1 W5 W9 W13 = STEP 13 C2", "B7 = D3 HI-HAT", "PRESET +7 = PRESET I SPIRNE", "W3 W7 W11 W15 = STEP 15 C4", "PLAY = PLAY"]
+  },
+  {
+   "id": "low",
+   "do": ["HOME SELECT -5 = S2 VA VCF", "OCT- OCT- = OCTAVE -2", "PRESET +6 = PRESET I MAIORSK", "B4", "SEQ = STEP ON", "W3 W4 W7 W8 W11 W12 W15 W16 = STEP 16 C#2", "wait 2 bars"]
+  },
+  {
+   "id": "five",
+   "do": ["HOME SELECT +2 = S4 STRING", "OCT+ OCT+ = OCTAVE +0", "ALGORITHM +7 = ALGO 6-OP FM 1", "PRESET +7 = PRESET I HRODIVKA", "B4", "SEQ = STEP ON", "W1 W3 W4 = STEP 4 C#4", "[W3] K1 +3 = NOTE E4", "[W4] K1 -2 = NOTE B3", "[SEQ] W5 = LENGTH 5", "shot 1500", "wait 5 bars"]
+  },
+  {"id": "twelve", "do": ["B3 = S3 CHORDS", "PRESET +6 = PRESET I LUHANSKE", "W4 W7 = STEP 7 C#4", "[SEQ] W12 = LENGTH 12", "wait 3 bars"]},
+  {"id": "cond", "do": ["B4 = S4 6-OP FM 1", "[W4] ALGORITHM +2 = COND 2:2", "B2 = S2 VA VCF", "[W16] K1 +12 = NOTE C#3", "[W16] ALGORITHM +9 = COND 4:4", "wait 4 bars"]},
+  {
+   "id": "slow",
+   "do": [
+    "HOME SELECT -1 = S1 WAVESHAPE",
+    "OCT- = OCTAVE -1",
+    "ALGORITHM +7 = ALGO SWARM",
+    "PRESET +6 = PRESET W BILENKE",
+    "B4",
+    "SEQ = STEP ON",
+    "W1 = STEP 1 C#3",
+    "K4 +3 = SPEED 1/2",
+    "[W1] K3 +15 = DURATION 16",
+    "[EDIT] SELECT +2 = PAGE FILTER, 3 OF 8",
+    "K1 -20 = CUTOFF 205",
+    "[W2] K1 +40 = LOCK CUTOFF 3.3K",
+    "[W2 EDIT] K4 +13 = SLIDE 13",
+    "shot 1500",
+    "wait 8 bars"
+   ]
+  },
+  {
+   "id": "mix",
+   "do": ["SEL = PAGE MIXER, 1 OF 5", "K1 -40 = VOL S1 60", "SELECT +2 = S3 CHORDS", "K1 -35 = VOL S3 65", "SELECT +1 = S4 6-OP FM 1", "K1 -35 = VOL S4 65", "SELECT +3 = D3 HI-HAT", "K1 -30 = VOL D3 70", "FX = PAGE HALL, 1 OF 6", "K1 +20 = AMOUNT 20", "[FX] SELECT +3 = PAGE MASTER, 4 OF 6", "K1 +40 = DRIVE 40", "K4 +20 = GAIN +10 DB"]
+  },
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "result": {"after": "save", "bars": 8},
+  "same": {"after": "save", "bars": 8, "do": ["SEQ", "B4", "[SEQ] W16", "B3", "[SEQ] W16"]}
+ },
+ "compare": [["same", "result"]],
+ "tries": [
+  {"after": "five", "do": ["K3 +2 = LENGTH 7"]},
+  {"after": "cond", "do": ["B3 = S3 CHORDS", "[W7] ALGORITHM -8 = COND 60%"]},
+  {"after": "slow", "do": ["[W2] K1 -20 = LOCK CUTOFF 821"]},
+  {"after": "mix", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B7 = D3 HI-HAT", "[SEQ] W7 = LENGTH 7"]},
+  {"after": "save", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B3 = S3 CHORDS", "K4 +1 = SPEED 1/8"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Гіпнотичні техно-послідовності",
+   "short": "Коло на п'ять кроків, коло на дванадцять і гул, що відчиняється вісім тактів: нічого не змінюється, і відірватися не можна.",
+   "goal": "Зібрати техно з коротких кіл різної довжини, двох умов і одного повільного лока, яке повторюється лише раз на 120 тактів.",
+   "lead": "Гіпноз починається там, де ти вже не чекаєш змін, але вухо все одно щось ловить. Мелодій для цього не треба. Треба кілька коротких фігур, які відмовляються закінчуватися разом.",
+   "result": "Бочка й бас стоять стіною. Над ними FM ходить колом із п'яти кроків, акорд колом із дванадцяти, а роєм гуде дрон, який вісім тактів поволі відчиняє фільтр. Поруч ті самі ноти, де всі доріжки по 16: через два такти їх уже можна не слухати.",
+   "steps": {
+    "pulse": {
+     "h": "Стіна",
+     "t": "130 ударів, `UKRAINSK` на кожну долю, піднятий до до-дієза, хет `I SPIRNE` між бочками. Це єдине, що сьогодні буде рівним, тож хай буде рівним по-справжньому."
+    },
+    "low": {"h": "Бас під ногами", "t": "Одна нота, до-дієз другої октави, по два кроки між бочками. Не мелодія, а підлога, яка трохи вібрує."},
+    "five": {
+     "h": "Коло на п'ять",
+     "t": "FM, пресет `I HRODIVKA`, три ноти: до-дієз, мі, сі. Затисни [[SEQ]] і натисни білу 5: `LENGTH 5`. Тепер фігура починається щоразу з іншого місця такту й повертається на першу долю через п'ять тактів. Послухай усі п'ять, це і є фокус."
+    },
+    "twelve": {
+     "h": "Коло на дванадцять",
+     "t": "Акорд `I LUHANSKE` на 4 і 7, довжина 12. Він зустрічається з бочкою кожні три такти, з п'ятіркою ще рідше. Усі троє сходяться на початку раз на п'ятнадцять тактів. Ти їх не порахуєш, і добре."
+    },
+    "cond": {
+     "h": "Дві умови",
+     "t": "Ноті сі на кроці 4 постав `2:2`: коло на п'ять стає десяткою, у якій раз є відповідь, а раз тиша. Останній крок баса підніми на октаву й постав `4:4`. Один стрибок на чотири такти, більше стіні не треба."
+    },
+    "slow": {
+     "h": "Дуже повільний лок",
+     "t": "На [[S1]] рій `W BILENKE`, одна нота. `SPEED 1/2` робить кожен крок довжиною в пів такту, тож шістнадцять кроків тривають вісім тактів. Фільтр униз, до `CUTOFF` 205. На кроці 2, де ноти немає, лок `3.3K` і `SLIDE 13`: ручка їхатиме туди шість із половиною тактів. Дочекайся кінця."
+    },
+    "mix": {
+     "h": "Рівновага",
+     "t": "Дрон 60, акорд і FM по 65, хети 70: усе, що ходить колами, стоїть позаду бочки. `HALL` 20 дає кімнату з бетону, `DRIVE` 40 і `GAIN` +10 притискають усе до стіни."
+    },
+    "save": {"h": "Збережи", "t": "Збережи, запусти й нічого не чіпай три хвилини. Повний збіг усіх кіл настане на 121-му такті."}
+   },
+   "mistakes": [
+    "Коло не зсувається. `LENGTH` змінилася не на тій доріжці: дивись, яка назва вгорі, перш ніж тримати [[SEQ]].",
+    "Дрон відчиняється ривком, а не їде. Без `SLIDE` лок перемикає ручку вмить. Затисни крок 2 разом з [[EDIT]] і поверни [[K4]].",
+    "Забагато кіл, і все стало кашею. Двох різних довжин вистачає, третя має бути дуже повільною, як тут дрон."
+   ],
+   "more": [
+    "Зміни п'ять на сім: [[K3]] на два клацання, `LENGTH 7`. Та сама фігура, інший транс.",
+    "Дай другому акорду, на кроці 7, імовірність `60%`. Коло почне губити зуби.",
+    "Затисни [[SEQ]] і на хетах натисни білу 7. Рівним лишиться тільки бочка з басом, і тримати їх стане важче."
+   ],
+   "takes": {"result": "Кола різної довжини", "same": "Ті самі ноти, усі доріжки по 16"}
+  },
+  "en": {
+   "title": "Hypnotic techno sequences",
+   "short": "A loop of five steps, a loop of twelve and a drone that opens for eight bars: nothing changes, and you cannot tear yourself away.",
+   "goal": "Build techno out of short loops of different lengths, two conditions and one slow lock, so that it repeats only once in 120 bars.",
+   "lead": "Hypnosis starts where you no longer expect a change, yet the ear keeps catching something. It takes no melodies. It takes a few short figures that refuse to end together.",
+   "result": "The kick and the bass stand like a wall. Above them an FM voice walks in a circle of five steps, a chord in a circle of twelve, and a swarm of a drone spends eight bars slowly opening its filter. Beside it are the same notes with every track 16 long: after two bars you can stop listening.",
+   "steps": {
+    "pulse": {
+     "h": "The wall",
+     "t": "130 BPM, `UKRAINSK` on every beat, raised to C sharp, the hat `I SPIRNE` between the kicks. This is the only even thing today, so let it be truly even."
+    },
+    "low": {
+     "h": "Bass underfoot",
+     "t": "One note, C sharp in octave two, two steps at a time between the kicks. It is less a melody than a floor that trembles a little."
+    },
+    "five": {
+     "h": "A circle of five",
+     "t": "FM, the preset `I HRODIVKA`, three notes: C sharp, E, B. Hold [[SEQ]] and press white 5: `LENGTH 5`. The figure now starts from a different place in every bar and comes back to beat one after five bars. Listen to all five, that is the trick."
+    },
+    "twelve": {
+     "h": "A circle of twelve",
+     "t": "The chord `I LUHANSKE` on 4 and 7, length 12. It meets the kick every three bars, and the five more rarely still. All three come together at the start once in fifteen bars. You will not keep count, and that is good."
+    },
+    "cond": {
+     "h": "Two conditions",
+     "t": "Give the B on step 4 `2:2`: the circle of five becomes a ten, with an answer one time and silence the next. Raise the last step of the bass by an octave and set it to `4:4`. One jump in four bars, a wall needs no more."
+    },
+    "slow": {
+     "h": "A very slow lock",
+     "t": "On [[S1]] the swarm `W BILENKE`, one note. `SPEED 1/2` makes every step half a bar long, so sixteen steps last eight bars. Filter down, to `CUTOFF` 205. On step 2, where there is no note, a lock at `3.3K` and `SLIDE 13`: the knob will travel there for six and a half bars. Wait for the end of it."
+    },
+    "mix": {
+     "h": "Balance",
+     "t": "Drone 60, chord and FM 65 each, hats 70: everything that walks in circles stands behind the kick. `HALL` 20 gives a concrete room, `DRIVE` 40 and `GAIN` +10 press it all against the wall."
+    },
+    "save": {"h": "Save it", "t": "Save, press play and touch nothing for three minutes. All the circles meet again in bar 121."}
+   },
+   "mistakes": [
+    "The circle does not drift. `LENGTH` changed on the wrong track: look at the name at the top before you hold [[SEQ]].",
+    "The drone opens with a jerk where it should glide. Without `SLIDE` a lock switches the knob at once. Hold step 2 together with [[EDIT]] and turn [[K4]].",
+    "There are too many circles and it has turned to porridge. Two different lengths are enough, and a third should be very slow, like the drone here."
+   ],
+   "more": [
+    "Change five to seven: two clicks of [[K3]], `LENGTH 7`. The same figure, another trance.",
+    "Give the second chord, on step 7, a chance of `60%`. The circle starts to lose teeth.",
+    "On the hats hold [[SEQ]] and press white 7. Only the kick and the bass stay even now, and they have more to hold."
+   ],
+   "takes": {"result": "Circles of different lengths", "same": "The same notes, every track 16 long"}
+  },
+  "ru": {
+   "title": "Гипнотические техно-последовательности",
+   "short": "Круг на пять шагов, круг на двенадцать и гул, который открывается восемь тактов: ничего не меняется, и оторваться нельзя.",
+   "goal": "Собрать из коротких кругов разной длины, двух условий и одного медленного лока техно, которое повторяется лишь раз в 120 тактов.",
+   "lead": "Гипноз начинается там, где ты уже не ждёшь перемен, но ухо всё равно что-то ловит. Мелодий для этого не нужно. Нужно несколько коротких фигур, которые отказываются заканчиваться вместе.",
+   "result": "Бочка и бас стоят стеной. Над ними FM ходит кругом из пяти шагов, аккорд кругом из двенадцати, а роем гудит дрон, который восемь тактов медленно открывает фильтр. Рядом те же ноты, где все дорожки по 16: через два такта их уже можно не слушать.",
+   "steps": {
+    "pulse": {
+     "h": "Стена",
+     "t": "130 ударов, `UKRAINSK` на каждую долю, поднятый до до-диеза, хэт `I SPIRNE` между бочками. Это единственное, что сегодня будет ровным, так пусть будет ровным по-настоящему."
+    },
+    "low": {"h": "Бас под ногами", "t": "Одна нота, до-диез второй октавы, по два шага между бочками. Скорее пол, который немного дрожит, чем мелодия."},
+    "five": {
+     "h": "Круг на пять",
+     "t": "FM, пресет `I HRODIVKA`, три ноты: до-диез, ми, си. Зажми [[SEQ]] и нажми белую 5: `LENGTH 5`. Теперь фигура каждый раз начинается с другого места такта и возвращается на первую долю через пять тактов. Послушай все пять, в этом и фокус."
+    },
+    "twelve": {
+     "h": "Круг на двенадцать",
+     "t": "Аккорд `I LUHANSKE` на 4 и 7, длина 12. Он встречается с бочкой каждые три такта, с пятёркой ещё реже. Все трое сходятся в начале раз в пятнадцать тактов. Ты их не сосчитаешь, и хорошо."
+    },
+    "cond": {
+     "h": "Два условия",
+     "t": "Ноте си на шаге 4 поставь `2:2`: круг на пять становится десяткой, в которой раз есть ответ, а раз тишина. Последний шаг баса подними на октаву и поставь `4:4`. Один прыжок на четыре такта, больше стене не нужно."
+    },
+    "slow": {
+     "h": "Очень медленный лок",
+     "t": "На [[S1]] рой `W BILENKE`, одна нота. `SPEED 1/2` делает каждый шаг длиной в полтакта, так что шестнадцать шагов длятся восемь тактов. Фильтр вниз, до `CUTOFF` 205. На шаге 2, где ноты нет, лок `3.3K` и `SLIDE 13`: ручка будет ехать туда шесть с половиной тактов. Дождись конца."
+    },
+    "mix": {
+     "h": "Равновесие",
+     "t": "Дрон 60, аккорд и FM по 65, хэты 70: всё, что ходит кругами, стоит позади бочки. `HALL` 20 даёт комнату из бетона, `DRIVE` 40 и `GAIN` +10 прижимают всё к стене."
+    },
+    "save": {"h": "Сохрани", "t": "Сохрани, запусти и ничего не трогай три минуты. Полное совпадение всех кругов наступит на 121-м такте."}
+   },
+   "mistakes": [
+    "Круг не сдвигается. `LENGTH` изменилась не на той дорожке: смотри, какое название вверху, прежде чем держать [[SEQ]].",
+    "Дрон открывается рывком, а не едет. Без `SLIDE` лок переключает ручку мгновенно. Зажми шаг 2 вместе с [[EDIT]] и поверни [[K4]].",
+    "Слишком много кругов, и всё стало кашей. Двух разных длин хватает, третья должна быть очень медленной, как здесь дрон."
+   ],
+   "more": [
+    "Смени пять на семь: [[K3]] на два щелчка, `LENGTH 7`. Та же фигура, другой транс.",
+    "Дай второму аккорду, на шаге 7, вероятность `60%`. Круг начнёт терять зубы.",
+    "Зажми [[SEQ]] и на хэтах нажми белую 7. Ровными останутся только бочка с басом, и держать им станет больше."
+   ],
+   "takes": {"result": "Круги разной длины", "same": "Те же ноты, все дорожки по 16"}
+  },
+  "es": {
+   "title": "Secuencias de techno hipnótico",
+   "short": "Una vuelta de cinco pasos, otra de doce y un zumbido que tarda ocho compases en abrirse: no cambia nada y no hay quien se despegue.",
+   "goal": "Montar un techno con vueltas cortas de distinta longitud, dos condiciones y un bloqueo lento, que solo se repite cada 120 compases.",
+   "lead": "La hipnosis empieza cuando ya no esperas ningún cambio y, aun así, el oído sigue cazando algo. No hacen falta melodías. Hacen falta unas pocas figuras cortas que se niegan a terminar juntas.",
+   "result": "El bombo y el bajo son una pared. Encima, una voz FM camina en un círculo de cinco pasos, un acorde en uno de doce, y un zumbido de enjambre pasa ocho compases abriendo despacio el filtro. Al lado están las mismas notas con todas las pistas a 16: a los dos compases ya puedes dejar de escuchar.",
+   "steps": {
+    "pulse": {
+     "h": "La pared",
+     "t": "130 BPM, `UKRAINSK` en cada tiempo, subido hasta do sostenido, y el charles `I SPIRNE` entre los bombos. Hoy es lo único regular, así que lo será de verdad."
+    },
+    "low": {
+     "h": "El bajo, bajo los pies",
+     "t": "Una nota, do sostenido de la octava dos, de dos en dos pasos entre los bombos. Es más un suelo que tiembla un poco que una melodía."
+    },
+    "five": {
+     "h": "Un círculo de cinco",
+     "t": "FM, el preset `I HRODIVKA`, tres notas: do sostenido, mi, si. Mantén [[SEQ]] y pulsa la blanca 5: `LENGTH 5`. Ahora la figura empieza cada vez en otro sitio del compás y vuelve al primer tiempo a los cinco compases. Escucha los cinco: ahí está el truco."
+    },
+    "twelve": {
+     "h": "Un círculo de doce",
+     "t": "El acorde `I LUHANSKE` en 4 y 7, longitud 12. Se encuentra con el bombo cada tres compases, y con el cinco más de tarde en tarde. Los tres coinciden al principio una vez cada quince. No vas a llevar la cuenta, y mejor así."
+    },
+    "cond": {
+     "h": "Dos condiciones",
+     "t": "Al si del paso 4 ponle `2:2`: el círculo de cinco se vuelve de diez, una vez con respuesta y otra con silencio. Sube una octava el último paso del bajo y dale `4:4`. Un salto cada cuatro compases: una pared no necesita más."
+    },
+    "slow": {
+     "h": "Un bloqueo muy lento",
+     "t": "En [[S1]], el enjambre `W BILENKE`, una sola nota. `SPEED 1/2` hace que cada paso dure medio compás, así que dieciséis pasos son ocho compases. Baja el filtro, hasta `CUTOFF` 205. En el paso 2, donde no hay nota, un bloqueo a `3.3K` y `SLIDE 13`: el mando tardará seis compases y medio en llegar. Espera hasta el final."
+    },
+    "mix": {
+     "h": "Equilibrio",
+     "t": "El zumbido a 60, el acorde y la FM a 65, los charles a 70: todo lo que da vueltas se queda detrás del bombo. `HALL` 20 pone una habitación de hormigón; `DRIVE` 40 y `GAIN` +10 lo aprietan todo contra la pared."
+    },
+    "save": {"h": "Guárdalo", "t": "Guarda, dale a play y no toques nada en tres minutos. Todos los círculos vuelven a coincidir en el compás 121."}
+   },
+   "mistakes": [
+    "El círculo no se desplaza. `LENGTH` ha cambiado en otra pista: mira el nombre de arriba antes de mantener [[SEQ]].",
+    "El zumbido se abre de un tirón en vez de deslizarse. Sin `SLIDE`, un bloqueo cambia el mando de golpe. Mantén el paso 2 junto con [[EDIT]] y gira [[K4]].",
+    "Hay demasiados círculos y se ha hecho un puré. Con dos longitudes distintas basta, y una tercera debe ser muy lenta, como aquí el zumbido."
+   ],
+   "more": [
+    "Cambia el cinco por el siete: dos clics de [[K3]], `LENGTH 7`. La misma figura, otro trance.",
+    "Dale al segundo acorde, el del paso 7, una probabilidad de `60%`. Al círculo empiezan a faltarle dientes.",
+    "En los charles mantén [[SEQ]] y pulsa la blanca 7. Solo el bombo y el bajo siguen regulares, y ahora tienen más que sostener."
+   ],
+   "takes": {"result": "Círculos de distinta longitud", "same": "Las mismas notas, todas las pistas a 16"}
+  }
+ }
+}

@@ -1,0 +1,265 @@
+{
+ "n": 25,
+ "level": 3,
+ "minutes": 18,
+ "hard": 2,
+ "bpm": 110,
+ "key": "C minor",
+ "from": null,
+ "steps": [
+  {
+   "id": "ground",
+   "do": ["[HOME] W7 = PATTERN 7", "K1 -10 = TEMPO 110", "SELECT +4 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +3 = PRESET UKRAINSK", "SEQ = STEP ON", "W1 W5 W9 W13 = STEP 13 C2", "B7 = D3 HI-HAT", "PRESET +7 = PRESET I SPIRNE", "W3 W7 W11 W15 = STEP 15 C4"]
+  },
+  {
+   "id": "seed",
+   "do": ["HOME = HOME D3", "SELECT -3 = S4 STRING", "PRESET +6 = PRESET I TORSKE", "W5", "SEQ = STEP ON", "W1 W4 W7 W10 W12 = STEP 12 C4", "[W4] K1 +3 = NOTE D#4", "[W7] K1 +7 = NOTE G4", "[W10] K1 +5 = NOTE F4", "[W12] K1 +10 = NOTE A#4"]
+  },
+  {"id": "bass", "do": ["B2 = S2 VA VCF", "PRESET +5 = PRESET W MAIORSK", "W1 = STEP 1 C4", "[W1] K1 -24 = NOTE C2", "[W1] K3 +15 = DURATION 16"]},
+  {
+   "id": "space",
+   "do": [
+    "SEL = PAGE MIXER, 1 OF 5",
+    "SELECT +2 = S4 STRING",
+    "K1 -45 = VOL S4 55",
+    "SELECT +1 = D1 SYN KICK",
+    "K2 -100 = SEND D1 0%",
+    "SELECT +2 = D3 HI-HAT",
+    "K1 -45 = VOL D3 55",
+    "FX = PAGE HALL, 1 OF 6",
+    "K1 +30 = AMOUNT 30",
+    "FX = PAGE TAPE, 2 OF 6",
+    "FX = PAGE ECHO, 3 OF 6",
+    "K1 +50 = AMOUNT 50",
+    "FX = PAGE MASTER, 4 OF 6",
+    "K1 +40 = DRIVE 40",
+    "K4 +20 = GAIN +10 DB",
+    "PLAY = PLAY",
+    "wait 2 bars"
+   ]
+  },
+  {
+   "id": "roll",
+   "do": ["SELECT -3 = S4 STRING", "ARP = PAGE ARP, 1 OF 3", "ARP = PAGE ARP 2, 2 OF 3", "ARP = PAGE RANDOM, 3 OF 3", "K1 +70 = NOTES 70%", "wait 2 bars", "K4 +1 = ROLL 2", "wait 2 bars", "K4 +5 = ROLL 7", "K2 +40 = VELOCITY 40%", "shot 1500"]
+  },
+  {"id": "hits", "do": ["SELECT +3 = D3 HI-HAT", "K1 +60 = HITS 60%", "K2 +25 = VELOCITY 25%"]},
+  {"id": "lengths", "do": ["SEQ = PAGE SEQ, 1 OF 4", "K3 -5 = LENGTH 11", "B4 = S4 STRING", "K3 -3 = LENGTH 13"]},
+  {"id": "chance", "do": ["[W4] ALGORITHM -10 = COND 50%", "[W10] ALGORITHM -10 = COND 50%", "shot 1500"]},
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {"result": {"after": "save", "bars": 8}, "seed": {"after": "space", "bars": 4}},
+ "compare": [["seed", "result"]],
+ "tries": [
+  {"after": "space", "do": ["SELECT -4 = S3 CHORDS", "ARP = PAGE ARP, 1 OF 3", "ARP = PAGE ARP 2, 2 OF 3", "ARP = PAGE RANDOM, 3 OF 3", "K1 +10 = S3 NO STEPS YET"]},
+  {"after": "roll", "do": ["[HOME] SEQ = UNDO PATTERN 7", "[HOME] SEQ = REDO PATTERN 7"]},
+  {"after": "hits", "do": ["SELECT -1 = D2 SNARE", "K1 +20 = HITS 20%"]},
+  {"after": "roll", "do": ["K3 +30 = SOUND 30%"]},
+  {"after": "roll", "do": ["K4 +6 = ROLL 13", "K4 -6 = ROLL 7"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Випадковість і генеративна музика",
+   "short": "Кубик, який кидає твої ж ноти, хети, що обростають привидами, і кола різної довжини, які розходяться на п'ять хвилин.",
+   "goal": "Написати коротке зерно, кинути на ньому `RANDOM`, розвести довжини доріжок і дістати музику, яка довго не повторюється, а звучить цілою.",
+   "lead": "Генеративна музика не означає, що машина вигадує за тебе. Ти пишеш правила: які ноти дозволено, що стоїть на місці, що може зрушити. Кубик лише вибирає з дозволеного. Погані правила дають кашу, хороші дають темну кімнату, у якій щось ворушиться саме.",
+   "result": "Бочка й гул стоять на місці. Над ними ходить струна на 13 кроків, хети ходять на 11, і дві ноти щоразу вирішують, чи їм бути. Запис це один кидок кубика: у тебе ті самі ноти, але мовчатимуть вони в інших місцях.",
+   "steps": {
+    "ground": {
+     "h": "Те, що не рухається",
+     "t": "110 ударів, `UKRAINSK` на кожну долю, хет `I SPIRNE` між ними. Випадковість чути лише проти чогось певного. Це і є певне."
+    },
+    "seed": {
+     "h": "Зерно",
+     "t": "Струна `I TORSKE`, п'ять нот: до, мі-бемоль, соль, фа, сі-бемоль. Мінор без жодної солодкої ноти. `RANDOM` братиме тільки з них, тому тут ти вирішуєш, як звучатиме все далі."
+    },
+    "bass": {"h": "Гул", "t": "Одна нота, до на дві октави нижче, на весь такт. Коли верх почне блукати, вухо триматиметься за неї."},
+    "space": {
+     "h": "Гучність і луна",
+     "t": "Струну й хети прибери до 55, бочці `SEND` 0, щоб не гуділа в луні. `HALL` 30, `ECHO` 50: повтори заповнять дірки, які зробить кубик. Послухай, як воно зараз. Гарно, і вже за чотири такти знаєш усе напам'ять."
+    },
+    "roll": {
+     "h": "Кинь кубик",
+     "t": "[[ARP]] тричі, третя вкладка це `RANDOM`. `NOTES` 70 %: більшість кроків бере чужу ноту з того самого зерна або стрибає на октаву. `ROLL` це номер кидка. Другий, сьомий; зупинися на тому, який можна наспівати. Сьомий на твоєму FM-1 дає ті самі ноти, що й на моєму: 7 це кидок, а не настрій. `VELOCITY` 40 % робить з нот фразу.",
+     "tip": "Вліво [[K4]] повертає попередній кидок. Загубити вдалий неможливо, якщо пам'ятаєш його номер."
+    },
+    "hits": {
+     "h": "Хети обростають",
+     "t": "На барабанах перша ручка зветься `HITS`: вона кладе тихі удари на порожні кроки. 60 %, і біля чотирьох твердих хетів з'являються привиди. Твої власні удари лишаються на місці."
+    },
+    "lengths": {
+     "h": "Різні кола",
+     "t": "Хетам `LENGTH` 11, струні 13, бочка й бас лишаються на 16. Кожен новий такт доріжки збігаються інакше. Усі три кола зустрінуться знову через 143 такти, це трохи більше ніж п'ять хвилин."
+    },
+    "chance": {
+     "h": "Ноти, що вирішують самі",
+     "t": "Крокам 4 і 10 струни постав `COND` 50 %. `RANDOM` кинув кубик один раз і записав. `COND` кидає щоразу, поки грає музика. Разом вони дають лінію, яку впізнаєш і не можеш передбачити."
+    },
+    "save": {"h": "Збережи", "t": "Усе, що накидав `RANDOM`, це тепер звичайні кроки. Збережи й залиш грати, поки робиш чай."}
+   },
+   "mistakes": [
+    "`S3 NO STEPS YET`: доріжка порожня. Синтезатору `RANDOM` потрібне зерно, з нічого він нот не вигадає.",
+    "Вийшла каша. Рухається все одразу. Залиш бочку й бас без випадковості, хай ходить щось одне.",
+    "Ти змінив доріжку руками, і ручки `RANDOM` знову на нулі. Так і має бути: тепер він відштовхується від того, що вийшло."
+   ],
+   "more": [
+    "[[HOME+SEQ]] одразу після кидка вертає зерно: `UNDO PATTERN 7`. Ще раз, і кидок знову тут: `REDO PATTERN 7`. Так порівнюють.",
+    "Поверни `SOUND` до 30 %. Кожна нота дістане трохи інший тембр і фільтр, уже локами.",
+    "Кинь ще шість разів, до `ROLL 13`, і повернися. Запиши номери, які зачепили: це чернетки для наступних патернів."
+   ],
+   "takes": {"result": "Зерно, яке розрослося", "seed": "Саме зерно"}
+  },
+  "en": {
+   "title": "Random and generative music",
+   "short": "Dice that throw your own notes, hats that grow ghosts, and loops of different lengths that drift apart for five minutes.",
+   "goal": "Write a short seed, throw `RANDOM` at it, give the tracks different lengths, and get music that does not repeat for a long time and still sounds like one piece.",
+   "lead": "Generative music does not mean the machine makes things up for you. You write the rules: which notes are allowed, what stands still, what may move. The dice only choose from what is allowed. Bad rules make porridge. Good ones make a dark room where something stirs by itself.",
+   "result": "The kick and the drone stand still. Above them a string walks in 13 steps, the hats walk in 11, and two notes decide each time whether to turn up. The recording is one throw of the dice: you get the same notes, but they will fall silent in other places.",
+   "steps": {
+    "ground": {
+     "h": "What does not move",
+     "t": "110 BPM, `UKRAINSK` on every beat, the hat `I SPIRNE` in between. Chance is only heard against something certain. This is the certain part."
+    },
+    "seed": {
+     "h": "The seed",
+     "t": "The string `I TORSKE` and five notes: C, E flat, G, F, B flat. Minor, without one sweet note. `RANDOM` will take from these only, so this is where you decide how everything after it sounds."
+    },
+    "bass": {"h": "The drone", "t": "One note, C two octaves down, for the whole bar. When the top starts to wander, the ear holds on to this."},
+    "space": {
+     "h": "Levels and echo",
+     "t": "Bring the string and the hats down to 55, and give the kick `SEND` 0, so it does not boom in the echo. `HALL` 30, `ECHO` 50: the repeats will fill the holes the dice are going to make. Listen to it as it is now. It is good, and after four bars you know it by heart."
+    },
+    "roll": {
+     "h": "Throw the dice",
+     "t": "[[ARP]] three times, the third tab is `RANDOM`. `NOTES` 70 %: most steps take another note from the same seed or jump an octave. `ROLL` is the number of the throw. The second, the seventh; stop at one you could hum. Seven on your FM-1 gives the same notes as on mine: 7 is a throw, not a mood. `VELOCITY` 40 % turns the notes into a phrase.",
+     "tip": "[[K4]] to the left brings the previous throw back. You cannot lose a good one if you remember its number."
+    },
+    "hits": {
+     "h": "The hats grow",
+     "t": "On drums the first knob is called `HITS`: it puts soft hits on empty steps. 60 %, and ghosts appear around the four solid hats. The hits you wrote stay where they are."
+    },
+    "lengths": {
+     "h": "Different loops",
+     "t": "`LENGTH` 11 for the hats, 13 for the string; kick and bass stay at 16. In every new bar the tracks line up differently. The three loops meet again after 143 bars, a little over five minutes."
+    },
+    "chance": {
+     "h": "Notes that decide for themselves",
+     "t": "Give steps 4 and 10 of the string `COND` 50 %. `RANDOM` threw the dice once and wrote the result down. `COND` throws every time, while the music plays. Together they make a line that you recognise and cannot predict."
+    },
+    "save": {"h": "Save it", "t": "Everything `RANDOM` threw is ordinary steps now. Save, and leave it playing while you make tea."}
+   },
+   "mistakes": [
+    "`S3 NO STEPS YET`: the track is empty. On a synth `RANDOM` needs a seed, it does not invent notes out of nothing.",
+    "It turned to porridge. Everything is moving at once. Keep chance away from the kick and the bass and let one thing wander.",
+    "You changed the track by hand and the `RANDOM` knobs are back at zero. That is right: it now starts from what came out."
+   ],
+   "more": [
+    "[[HOME+SEQ]] right after a throw brings the seed back: `UNDO PATTERN 7`. Again, and the throw is back: `REDO PATTERN 7`. A quick way to compare.",
+    "Turn `SOUND` to 30 %. Every note gets a slightly different timbre and filter, written as locks.",
+    "Throw six more times, up to `ROLL 13`, and come back. Write down the numbers that caught you: they are sketches for your next patterns."
+   ],
+   "takes": {"result": "The seed, grown", "seed": "The seed alone"}
+  },
+  "ru": {
+   "title": "Случайность и генеративная музыка",
+   "short": "Кубик, который бросает твои же ноты, хэты, что обрастают призраками, и круги разной длины, которые расходятся на пять минут.",
+   "goal": "Написать короткое зерно, бросить на нём `RANDOM`, развести длины дорожек и получить музыку, которая долго не повторяется и при этом звучит цельной.",
+   "lead": "Генеративная музыка не значит, что машина сочиняет за тебя. Ты пишешь правила: какие ноты разрешены, что стоит на месте, что может сдвинуться. Кубик лишь выбирает из разрешённого. Плохие правила дают кашу, хорошие дают тёмную комнату, в которой что-то шевелится само.",
+   "result": "Бочка и гул стоят на месте. Над ними ходит струна на 13 шагов, хэты ходят на 11, и две ноты каждый раз решают, быть ли им. Запись это один бросок кубика: у тебя те же ноты, но молчать они будут в других местах.",
+   "steps": {
+    "ground": {
+     "h": "То, что не движется",
+     "t": "110 ударов, `UKRAINSK` на каждую долю, хэт `I SPIRNE` между ними. Случайность слышна только на фоне чего-то определённого. Вот оно."
+    },
+    "seed": {
+     "h": "Зерно",
+     "t": "Струна `I TORSKE`, пять нот: до, ми-бемоль, соль, фа, си-бемоль. Минор без единой сладкой ноты. `RANDOM` будет брать только из них, поэтому здесь ты решаешь, как прозвучит всё дальше."
+    },
+    "bass": {"h": "Гул", "t": "Одна нота, до на две октавы ниже, на весь такт. Когда верх начнёт блуждать, ухо будет держаться за неё."},
+    "space": {
+     "h": "Громкость и эхо",
+     "t": "Струну и хэты убери до 55, бочке `SEND` 0, чтобы не гудела в эхе. `HALL` 30, `ECHO` 50: повторы заполнят дыры, которые проделает кубик. Послушай, как оно сейчас. Хорошо, и уже через четыре такта знаешь всё наизусть."
+    },
+    "roll": {
+     "h": "Брось кубик",
+     "t": "[[ARP]] трижды, третья вкладка это `RANDOM`. `NOTES` 70 %: большинство шагов берёт чужую ноту из того же зерна или прыгает на октаву. `ROLL` это номер броска. Второй, седьмой; остановись на том, который можно напеть. Седьмой на твоём FM-1 даёт те же ноты, что и на моём: 7 это бросок, а не настроение. `VELOCITY` 40 % делает из нот фразу.",
+     "tip": "Влево [[K4]] возвращает прошлый бросок. Потерять удачный невозможно, если помнишь его номер."
+    },
+    "hits": {
+     "h": "Хэты обрастают",
+     "t": "На барабанах первая ручка называется `HITS`: она кладёт тихие удары на пустые шаги. 60 %, и возле четырёх твёрдых хэтов появляются призраки. Твои собственные удары остаются на месте."
+    },
+    "lengths": {
+     "h": "Разные круги",
+     "t": "Хэтам `LENGTH` 11, струне 13, бочка и бас остаются на 16. В каждом новом такте дорожки совпадают иначе. Все три круга встретятся снова через 143 такта, это чуть больше пяти минут."
+    },
+    "chance": {
+     "h": "Ноты, которые решают сами",
+     "t": "Шагам 4 и 10 струны поставь `COND` 50 %. `RANDOM` бросил кубик один раз и записал. `COND` бросает каждый раз, пока играет музыка. Вместе они дают линию, которую узнаёшь и не можешь предсказать."
+    },
+    "save": {"h": "Сохрани", "t": "Всё, что набросал `RANDOM`, теперь обычные шаги. Сохрани и оставь играть, пока делаешь чай."}
+   },
+   "mistakes": [
+    "`S3 NO STEPS YET`: дорожка пуста. Синтезатору `RANDOM` нужно зерно, из ничего он нот не придумает.",
+    "Вышла каша. Движется всё сразу. Оставь бочку и бас без случайности, пусть ходит что-то одно.",
+    "Ты изменил дорожку руками, и ручки `RANDOM` снова на нуле. Так и должно быть: теперь он отталкивается от того, что получилось."
+   ],
+   "more": [
+    "[[HOME+SEQ]] сразу после броска возвращает зерно: `UNDO PATTERN 7`. Ещё раз, и бросок снова здесь: `REDO PATTERN 7`. Так сравнивают.",
+    "Поверни `SOUND` до 30 %. Каждая нота получит чуть другой тембр и фильтр, уже локами.",
+    "Брось ещё шесть раз, до `ROLL 13`, и вернись. Запиши номера, которые зацепили: это черновики для следующих паттернов."
+   ],
+   "takes": {"result": "Зерно, которое разрослось", "seed": "Само зерно"}
+  },
+  "es": {
+   "title": "Azar y música generativa",
+   "short": "Dados que lanzan tus propias notas, charles que crían fantasmas y vueltas de distinta longitud que se separan durante cinco minutos.",
+   "goal": "Escribir una semilla corta, lanzarle `RANDOM`, dar a las pistas longitudes distintas y conseguir una música que tarda mucho en repetirse y aun así suena entera.",
+   "lead": "Música generativa no quiere decir que la máquina invente por ti. Tú escribes las reglas: qué notas valen, qué se queda quieto, qué puede moverse. Los dados solo eligen entre lo permitido. Con malas reglas sale un puré. Con buenas, un cuarto oscuro donde algo se mueve solo.",
+   "result": "El bombo y el zumbido no se mueven. Encima camina una cuerda de 13 pasos, los charles van a 11, y dos notas deciden cada vez si aparecen. La grabación es una sola tirada: tú tendrás las mismas notas, pero callarán en otros sitios.",
+   "steps": {
+    "ground": {
+     "h": "Lo que no se mueve",
+     "t": "110 BPM, `UKRAINSK` en cada tiempo, el charles `I SPIRNE` en medio. El azar solo se oye contra algo seguro. Esto es lo seguro."
+    },
+    "seed": {
+     "h": "La semilla",
+     "t": "La cuerda `I TORSKE` y cinco notas: do, mi bemol, sol, fa, si bemol. Menor, sin una sola nota dulce. `RANDOM` tomará solo de estas, así que aquí decides cómo sonará todo lo demás."
+    },
+    "bass": {"h": "El zumbido", "t": "Una nota, un do dos octavas más abajo, todo el compás. Cuando lo de arriba empiece a vagar, el oído se agarrará a ella."},
+    "space": {
+     "h": "Volumen y eco",
+     "t": "Baja la cuerda y los charles a 55 y pon `SEND` 0 al bombo, para que no retumbe en el eco. `HALL` 30, `ECHO` 50: las repeticiones llenarán los huecos que van a dejar los dados. Escucha cómo está ahora. Está bien, y a los cuatro compases ya te lo sabes de memoria."
+    },
+    "roll": {
+     "h": "Tira los dados",
+     "t": "[[ARP]] tres veces: la tercera pestaña es `RANDOM`. `NOTES` 70 %: la mayoría de los pasos toma otra nota de la misma semilla o salta una octava. `ROLL` es el número de la tirada. La segunda, la séptima; quédate con una que puedas tararear. La 7 da en tu FM-1 las mismas notas que en la mía: es una tirada, no un estado de ánimo. `VELOCITY` 40 % convierte las notas en una frase.",
+     "tip": "[[K4]] a la izquierda devuelve la tirada anterior. No puedes perder una buena si recuerdas su número."
+    },
+    "hits": {
+     "h": "Los charles crecen",
+     "t": "En la batería el primer mando se llama `HITS`: pone golpes suaves en los pasos vacíos. 60 %, y alrededor de los cuatro charles firmes aparecen fantasmas. Los golpes que escribiste tú no se mueven."
+    },
+    "lengths": {
+     "h": "Vueltas distintas",
+     "t": "`LENGTH` 11 para los charles y 13 para la cuerda; el bombo y el bajo siguen en 16. En cada compás las pistas coinciden de otra manera. Las tres vueltas se encuentran de nuevo a los 143 compases, algo más de cinco minutos."
+    },
+    "chance": {
+     "h": "Notas que deciden solas",
+     "t": "Pon `COND` 50 % a los pasos 4 y 10 de la cuerda. `RANDOM` tiró los dados una vez y lo dejó escrito. `COND` los tira cada vez, mientras suena la música. Juntos dan una línea que reconoces y no puedes prever."
+    },
+    "save": {"h": "Guárdalo", "t": "Todo lo que ha tirado `RANDOM` son ya pasos normales. Guarda y déjalo sonar mientras haces té."}
+   },
+   "mistakes": [
+    "`S3 NO STEPS YET`: la pista está vacía. En un sintetizador `RANDOM` necesita una semilla; de la nada no inventa notas.",
+    "Ha salido un puré. Se mueve todo a la vez. Deja el bombo y el bajo sin azar y que vague una sola cosa.",
+    "Has cambiado la pista a mano y los mandos de `RANDOM` vuelven a cero. Es lo correcto: ahora parte de lo que ha salido."
+   ],
+   "more": [
+    "[[HOME+SEQ]] justo después de una tirada devuelve la semilla: `UNDO PATTERN 7`. Otra vez, y vuelve la tirada: `REDO PATTERN 7`. Así se compara.",
+    "Gira `SOUND` hasta 30 %. Cada nota recibe un timbre y un filtro algo distintos, escritos como bloqueos.",
+    "Tira seis veces más, hasta `ROLL 13`, y vuelve. Apunta los números que te atrapen: son bocetos para los próximos patrones."
+   ],
+   "takes": {"result": "La semilla, crecida", "seed": "La semilla sola"}
+  }
+ }
+}

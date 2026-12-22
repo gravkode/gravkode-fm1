@@ -1,0 +1,224 @@
+{
+ "n": 28,
+ "level": 3,
+ "minutes": 12,
+ "hard": 2,
+ "bpm": 150,
+ "key": "F minor",
+ "from": 27,
+ "steps": [
+  {"id": "loop", "do": ["PLAY = PLAY", "wait 4 bars"]},
+  {"id": "pair", "do": ["SEQ = STEP ON", "B2 = S2 VA VCF", "[W6] ALGORITHM +1 = COND 1:2", "[W14] ALGORITHM +2 = COND 2:2", "wait 4 bars"]},
+  {"id": "kick", "do": ["B5 = D1 SYN KICK", "[W12] ALGORITHM +2 = COND 2:2", "W14 = STEP 14 C2", "[W14] ALGORITHM +1 = COND 1:2", "wait 2 bars"]},
+  {
+   "id": "chance",
+   "do": ["[W9] ALGORITHM -8 = COND 60%", "[W8] ALGORITHM -10 = COND 50%", "[W10] ALGORITHM -10 = COND 50%", "[W16] ALGORITHM -8 = COND 60%", "shot 1500", "wait 4 bars"]
+  },
+  {
+   "id": "turn",
+   "do": ["B6 = D2 SNARE", "PRESET +5 = PRESET C YALTA", "W15 W16 = STEP 16 G3", "[W15] ALGORITHM +9 = COND 4:4", "[W16] ALGORITHM +9 = COND 4:4", "SEL = PAGE MIXER, 1 OF 5", "K1 -45 = VOL D2 55", "wait 4 bars"]
+  },
+  {
+   "id": "first",
+   "do": ["SEQ = PAGE SEQ, 1 OF 4", "B8 = D4 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +10 = PRESET I KAMIANKA", "W1 = STEP 1 C4", "[W1] ALGORITHM +18 = COND 1ST", "EDIT = PAGE DRUM, 1 OF 4", "K2 +30 = DECAY 95", "PLAY = STOP", "PLAY = PLAY", "wait 4 bars"]
+  },
+  {"id": "eight", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B2 = S2 VA VCF", "W16 = STEP 16 C4", "[W16] K1 -18 = NOTE F#2", "[W16] ALGORITHM +17 = COND 8:8", "shot 1500", "wait 1 bars"]},
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {"result": {"after": "save", "bars": 8}, "loop": {"after": "loop", "bars": 4}},
+ "compare": [["loop", "result"]],
+ "tries": [
+  {"after": "chance", "do": ["[W9] ALGORITHM +8 = COND ALWAYS"]},
+  {"after": "pair", "do": ["[W11] ALGORITHM +8 = COND 3:4"]},
+  {"after": "chance", "do": ["[W15] ALGORITHM -14 = COND 30%"]},
+  {"after": "turn", "do": ["SEQ = PAGE SEQ, 1 OF 4", "[W16 EDIT] K2 +2 = RATCHET X3"]},
+  {"after": "save", "do": ["[EDIT] W16 = LOCKS CLEARED 16"]},
+  {"after": "first", "do": ["SEQ = PAGE SEQ, 1 OF 4", "[W1] ALGORITHM -9 = COND 4:4"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Імовірності й умови",
+   "short": "Один такт, який живе як вісім: кроки рахують кола, кидають монету або грають лише раз.",
+   "goal": "Взяти однотактовий брейк і без жодного нового такту дістати з нього фразу на вісім тактів.",
+   "lead": "Чотири такти поспіль однакові, і вухо виходить із кімнати. Можна написати вісім різних. А можна сказати кожному кроку, коли йому грати: через раз, на четвертий, на восьмий, як випаде. Правити все одно доведеться один такт.",
+   "result": "Брейк із минулого уроку, тільки тепер він пам'ятає, де перебуває. FM питає в першому такті й відповідає в другому, малий закриває кожну четверту, а раз на вісім тактів бас спотикається об чужий півтон. Привиди на записі випали так один раз. У тебе вони випадуть інакше.",
+   "steps": {
+    "loop": {"h": "Чотири однакові такти", "t": "Запусти й дослухай усі чотири. Це той самий такт, і десь на третьому ти перестаєш слухати."},
+    "pair": {
+     "h": "Питання й відповідь",
+     "t": "На басовій доріжці FM стоїть на 6 і 14. Затисни крок і поверни [[ALGORITHM]] праворуч: там рахунок. Шостому `1:2`, чотирнадцятому `2:2`. Перше число каже, на котрому колі грати, друге, скільки кіл рахувати. Тепер голос озивається то спереду, то ззаду."
+    },
+    "kick": {
+     "h": "Бочка на два такти",
+     "t": "Так само з бочками. Дванадцятій `2:2`, а нову постав на 14 з умовою `1:2`. У непарних тактах вона штовхає під кінець, у парних подвоюється в середині."
+    },
+    "chance": {
+     "h": "Монета",
+     "t": "Ліворуч лежить імовірність. Хет на 9 і привид на 16 хай грають у `60%` випадків, привиди на 8 і 10 у `50%`. Монету кидають щоразу наново. Малий і бочку не чіпай: що тихе, те може й не прийти, а гучного чекають."
+    },
+    "turn": {
+     "h": "Кома в кінці фрази",
+     "t": "На порожню [[D2]] постав `C YALTA`, два удари на 15 і 16, обидва `4:4`. Три такти їх немає, у четвертому вони кажуть: далі нове речення. `VOL` 55, щоб не перекричали головний малий."
+    },
+    "first": {
+     "h": "Один раз на вхід",
+     "t": "Тарілка `I KAMIANKA` на [[D4]], крок 1, `DECAY` 95 і умова `1ST`. Вона б'є, коли патерн починається, і більше не заважає. Щоб почути, зупини й запусти знову."
+    },
+    "eight": {
+     "h": "Раз на вісім",
+     "t": "Останній крок баса: соль-бемоль, `8:8`. Півтон над тонікою, у фа мінорі йому не місце, і саме тому він тягне назад на перший крок. Дочекатися його довго, зате він щоразу дивує."
+    },
+    "save": {"h": "Збережи", "t": "Умови записані в кроках. Довжина патерна досі 16."}
+   },
+   "mistakes": [
+    "Усе грає через раз, і біт розвалився. Умови люблять опору: бочка на 1, 3 і 11 та малий на 5 і 13 мають звучати завжди.",
+    "Ти зняв умову кнопкою [[EDIT]] з білою, і разом з нею зник звук кроку: `LOCKS CLEARED` забирає все. На [[D1]] крути [[ALGORITHM]] назад до `ALWAYS`.",
+    "`4:4` не чути. Зачекай до четвертого такту. Рахунок починається від запуску патерна, а не від миті, коли ти повернув ручку."
+   ],
+   "more": [
+    "Затисни крок 16 на [[D2]] разом з [[EDIT]] і поверни [[K2]] до `RATCHET X3`. Кома перетвориться на дріб.",
+    "Опусти хет на 15 до `30%`. Рідкий звук помітніший за частий.",
+    "Переведи тарілку з `1ST` на `4:4` або `1:8` і послухай, як змінюється довжина фрази, хоча ноти ті самі."
+   ],
+   "takes": {"result": "Один такт, що рахує до восьми", "loop": "Той самий такт без умов"}
+  },
+  "en": {
+   "title": "Chance and conditions",
+   "short": "One bar that lives like eight: steps count the rounds, toss a coin, or play only once.",
+   "goal": "Take a one-bar break and get an eight-bar phrase out of it without writing a single new bar.",
+   "lead": "Four identical bars in a row, and the ear leaves the room. You could write eight different ones. Or you could tell each step when to play: every other time, on the fourth, on the eighth, if the coin says so. There is still only one bar to edit.",
+   "result": "The break from the last lesson, only now it remembers where it is. The FM voice asks in the first bar and answers in the second, a snare closes every fourth, and once in eight bars the bass trips over a foreign semitone. The ghosts in the recording fell that way once. Yours will fall differently.",
+   "steps": {
+    "loop": {"h": "Four identical bars", "t": "Press play and listen to all four. It is the same bar, and somewhere in the third you stop listening."},
+    "pair": {
+     "h": "Question and answer",
+     "t": "On the bass track the FM voice stands on 6 and 14. Hold the step and turn [[ALGORITHM]] to the right: counting lives there. Step six gets `1:2`, step fourteen `2:2`. The first number says on which round to play, the second how many rounds to count. Now the voice calls from the front of one bar and the back of the next."
+    },
+    "kick": {
+     "h": "A two-bar kick",
+     "t": "The same with the kicks. Step twelve gets `2:2`, and a new one goes on 14 with `1:2`. In odd bars it pushes near the end, in even bars it doubles in the middle."
+    },
+    "chance": {
+     "h": "The coin",
+     "t": "To the left lies chance. Let the hat on 9 and the ghost on 16 play `60%` of the time, and the ghosts on 8 and 10 `50%`. The coin is tossed anew every time. Leave the snare and the kick alone: a quiet hit may fail to come, a loud one is expected."
+    },
+    "turn": {
+     "h": "A comma at the end of the phrase",
+     "t": "[[D2]] is empty. Put `C YALTA` there, two hits on 15 and 16, both `4:4`. For three bars they are not there, and in the fourth they say: new sentence next. `VOL` 55, so they do not shout down the main snare."
+    },
+    "first": {
+     "h": "Once, on the way in",
+     "t": "The cymbal `I KAMIANKA` on [[D4]], step 1, `DECAY` 95 and the condition `1ST`. It strikes when the pattern begins and then keeps out of the way. To hear it, stop and start again."
+    },
+    "eight": {
+     "h": "Once in eight",
+     "t": "The last step of the bass: G flat, `8:8`. A semitone above the root, it has no place in F minor, and that is why it pulls you back to step one. It is a long wait, and it comes as a surprise every time."
+    },
+    "save": {"h": "Save it", "t": "The conditions are written in the steps. The pattern is still 16 long."}
+   },
+   "mistakes": [
+    "Everything plays every other time and the beat has fallen apart. Conditions need something to lean on: the kick on 1, 3 and 11 and the snare on 5 and 13 should always sound.",
+    "You took a condition off with [[EDIT]] and a white key, and the step's sound went with it: `LOCKS CLEARED` takes everything. On [[D1]] turn [[ALGORITHM]] back to `ALWAYS` instead.",
+    "You cannot hear `4:4`. Wait for the fourth bar. The count starts when the pattern does, not when you turned the knob."
+   ],
+   "more": [
+    "Hold step 16 on [[D2]] together with [[EDIT]] and turn [[K2]] to `RATCHET X3`. The comma turns into a roll.",
+    "Bring the hat on 15 down to `30%`. A rare sound gets noticed more than a frequent one.",
+    "Move the cymbal from `1ST` to `4:4` or `1:8` and hear the length of the phrase change, though the notes are the same."
+   ],
+   "takes": {"result": "One bar that counts to eight", "loop": "The same bar without conditions"}
+  },
+  "ru": {
+   "title": "Вероятности и условия",
+   "short": "Один такт, который живёт как восемь: шаги считают круги, бросают монету или играют только раз.",
+   "goal": "Взять однотактовый брейк и без единого нового такта получить из него фразу на восемь тактов.",
+   "lead": "Четыре такта подряд одинаковы, и ухо выходит из комнаты. Можно написать восемь разных. А можно сказать каждому шагу, когда ему играть: через раз, на четвёртый, на восьмой, как выпадет. Править всё равно придётся один такт.",
+   "result": "Брейк из прошлого урока, только теперь он помнит, где находится. FM спрашивает в первом такте и отвечает во втором, малый закрывает каждый четвёртый, а раз в восемь тактов бас спотыкается о чужой полутон. Призраки на записи выпали так один раз. У тебя они выпадут иначе.",
+   "steps": {
+    "loop": {"h": "Четыре одинаковых такта", "t": "Запусти и дослушай все четыре. Это один и тот же такт, и где-то на третьем ты перестаёшь слушать."},
+    "pair": {
+     "h": "Вопрос и ответ",
+     "t": "На басовой дорожке FM стоит на 6 и 14. Зажми шаг и поверни [[ALGORITHM]] вправо: там счёт. Шестому `1:2`, четырнадцатому `2:2`. Первое число говорит, на каком круге играть, второе, сколько кругов считать. Теперь голос отзывается то спереди, то сзади."
+    },
+    "kick": {
+     "h": "Бочка на два такта",
+     "t": "Так же с бочками. Двенадцатой `2:2`, а новую поставь на 14 с условием `1:2`. В нечётных тактах она толкает под конец, в чётных удваивается в середине."
+    },
+    "chance": {
+     "h": "Монета",
+     "t": "Слева лежит вероятность. Хэт на 9 и призрак на 16 пусть играют в `60%` случаев, призраки на 8 и 10 в `50%`. Монету бросают каждый раз заново. Малый и бочку не трогай: тихое может и не прийти, а громкого ждут."
+    },
+    "turn": {
+     "h": "Запятая в конце фразы",
+     "t": "На пустую [[D2]] поставь `C YALTA`, два удара на 15 и 16, оба `4:4`. Три такта их нет, в четвёртом они говорят: дальше новое предложение. `VOL` 55, чтобы не перекричали главный малый."
+    },
+    "first": {
+     "h": "Один раз на входе",
+     "t": "Тарелка `I KAMIANKA` на [[D4]], шаг 1, `DECAY` 95 и условие `1ST`. Она бьёт, когда паттерн начинается, и больше не мешает. Чтобы услышать, останови и запусти снова."
+    },
+    "eight": {
+     "h": "Раз в восемь",
+     "t": "Последний шаг баса: соль-бемоль, `8:8`. Полутон над тоникой, в фа миноре ему не место, и именно поэтому он тянет назад на первый шаг. Ждать его долго, зато он каждый раз удивляет."
+    },
+    "save": {"h": "Сохрани", "t": "Условия записаны в шагах. Длина паттерна по-прежнему 16."}
+   },
+   "mistakes": [
+    "Всё играет через раз, и бит развалился. Условиям нужна опора: бочка на 1, 3 и 11 и малый на 5 и 13 должны звучать всегда.",
+    "Ты снял условие кнопкой [[EDIT]] с белой, и вместе с ним исчез звук шага: `LOCKS CLEARED` забирает всё. На [[D1]] крути [[ALGORITHM]] назад до `ALWAYS`.",
+    "`4:4` не слышно. Подожди до четвёртого такта. Счёт начинается с запуска паттерна, а не с момента, когда ты повернул ручку."
+   ],
+   "more": [
+    "Зажми шаг 16 на [[D2]] вместе с [[EDIT]] и поверни [[K2]] до `RATCHET X3`. Запятая превратится в дробь.",
+    "Опусти хэт на 15 до `30%`. Редкий звук заметнее частого.",
+    "Переведи тарелку с `1ST` на `4:4` или `1:8` и послушай, как меняется длина фразы, хотя ноты те же."
+   ],
+   "takes": {"result": "Один такт, который считает до восьми", "loop": "Тот же такт без условий"}
+  },
+  "es": {
+   "title": "Probabilidad y condiciones",
+   "short": "Un compás que vive como ocho: los pasos cuentan vueltas, tiran una moneda o suenan una sola vez.",
+   "goal": "Tomar un break de un compás y sacarle una frase de ocho sin escribir ni un compás nuevo.",
+   "lead": "Cuatro compases iguales seguidos y el oído se va de la habitación. Podrías escribir ocho distintos. O decirle a cada paso cuándo tocar: una vez sí y otra no, a la cuarta, a la octava, según caiga la moneda. Para editar sigue habiendo un solo compás.",
+   "result": "El break de la lección anterior, solo que ahora recuerda dónde está. La voz FM pregunta en el primer compás y responde en el segundo, una caja cierra cada cuarto y, una vez cada ocho, el bajo tropieza con un semitono ajeno. Los fantasmas de la grabación cayeron así una vez. Los tuyos caerán de otra manera.",
+   "steps": {
+    "loop": {"h": "Cuatro compases iguales", "t": "Dale a play y escucha los cuatro. Es el mismo compás, y hacia el tercero dejas de escuchar."},
+    "pair": {
+     "h": "Pregunta y respuesta",
+     "t": "En la pista del bajo la voz FM está en 6 y 14. Mantén el paso y gira [[ALGORITHM]] a la derecha: ahí se cuenta. Al seis dale `1:2` y al catorce `2:2`. El primer número dice en qué vuelta tocar; el segundo, cuántas vueltas contar. Ahora la voz llama desde el principio de un compás y desde el final del siguiente."
+    },
+    "kick": {
+     "h": "Un bombo de dos compases",
+     "t": "Lo mismo con los bombos. Al doce, `2:2`, y uno nuevo en el 14 con `1:2`. En los compases impares empuja hacia el final y en los pares se dobla en el centro."
+    },
+    "chance": {
+     "h": "La moneda",
+     "t": "A la izquierda está la probabilidad. Que el charles del 9 y el fantasma del 16 suenen el `60%` de las veces, y los fantasmas del 8 y del 10, el `50%`. La moneda se tira de nuevo cada vez. No toques la caja ni el bombo: un golpe suave puede no venir, uno fuerte se espera."
+    },
+    "turn": {
+     "h": "Una coma al final de la frase",
+     "t": "[[D2]] está vacía. Pon ahí `C YALTA`, dos golpes en 15 y 16, los dos con `4:4`. Durante tres compases no están, y en el cuarto dicen: ahora viene otra frase. `VOL` 55, para que no tapen la caja principal."
+    },
+    "first": {
+     "h": "Una vez, al entrar",
+     "t": "El plato `I KAMIANKA` en [[D4]], paso 1, `DECAY` 95 y la condición `1ST`. Suena cuando empieza el patrón y luego no molesta más. Para oírlo, para y vuelve a arrancar."
+    },
+    "eight": {
+     "h": "Una de cada ocho",
+     "t": "El último paso del bajo: sol bemol, `8:8`. Está un semitono por encima de la tónica, en fa menor no pinta nada, y por eso mismo tira de vuelta al paso uno. Hay que esperarlo mucho, y sorprende cada vez."
+    },
+    "save": {"h": "Guárdalo", "t": "Las condiciones están escritas en los pasos. El patrón sigue midiendo 16."}
+   },
+   "mistakes": [
+    "Todo suena una vez sí y otra no, y el ritmo se ha deshecho. Las condiciones necesitan un apoyo: el bombo en 1, 3 y 11 y la caja en 5 y 13 tienen que sonar siempre.",
+    "Has quitado una condición con [[EDIT]] y una tecla blanca, y con ella se ha ido el sonido del paso: `LOCKS CLEARED` se lleva todo. En [[D1]] gira [[ALGORITHM]] de vuelta hasta `ALWAYS`.",
+    "No oyes el `4:4`. Espera al cuarto compás. La cuenta empieza cuando arranca el patrón, no cuando has girado el mando."
+   ],
+   "more": [
+    "Mantén el paso 16 de [[D2]] junto con [[EDIT]] y gira [[K2]] hasta `RATCHET X3`. La coma se convierte en redoble.",
+    "Baja el charles del 15 a `30%`. Un sonido raro se nota más que uno frecuente.",
+    "Pasa el plato de `1ST` a `4:4` o a `1:8` y oye cómo cambia la longitud de la frase, aunque las notas sean las mismas."
+   ],
+   "takes": {"result": "Un compás que cuenta hasta ocho", "loop": "El mismo compás sin condiciones"}
+  }
+ }
+}

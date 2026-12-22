@@ -1,0 +1,248 @@
+{
+ "n": 29,
+ "level": 3,
+ "minutes": 15,
+ "hard": 2,
+ "bpm": 128,
+ "key": "B minor",
+ "from": null,
+ "steps": [
+  {
+   "id": "straight",
+   "do": [
+    "[HOME] W7 = PATTERN 7",
+    "K1 +8 = TEMPO 128",
+    "SELECT +4 = D1 KICK",
+    "ALGORITHM +1 = ALGO SYN KICK",
+    "PRESET +3 = PRESET UKRAINSK",
+    "EDIT = PAGE DRUM, 1 OF 4",
+    "K1 -2 = TUNE -1",
+    "SEQ = STEP ON",
+    "W1 W5 W9 W13 = STEP 13 C2",
+    "B6 = D2 SNARE",
+    "PRESET +7 = PRESET I YALTA",
+    "W5 W13 = STEP 13 G3",
+    "PLAY = PLAY",
+    "wait 2 bars"
+   ]
+  },
+  {
+   "id": "break",
+   "do": ["B5 = D1 SYN KICK", "W5 W9 W13 = STEP 13 OFF", "wait 1 bars", "W7 W11 = STEP 11 C2", "wait 2 bars", "W14 = STEP 14 C2", "[W14] ALGORITHM +2 = COND 2:2", "wait 2 bars"]
+  },
+  {"id": "hats", "do": ["B7 = D3 HI-HAT", "PRESET +7 = PRESET I SPIRNE", "W1 W3 W4 W6 W7 W9 W11 W12 W14 W15 = STEP 15 C4", "shot 1500", "wait 2 bars"]},
+  {"id": "bell", "do": ["B8 = D4 HI-HAT", "W3 W8 W16 = STEP 16 C4", "EDIT = PAGE DRUM, 1 OF 4", "K3 -20 = TONE 65", "EDIT = PAGE SHAPE, 2 OF 4", "K1 -100 = NOISE 0", "wait 2 bars"]},
+  {
+   "id": "bass",
+   "do": [
+    "HOME SELECT -6 = S2 VA VCF",
+    "OCT- = OCTAVE -1",
+    "PRESET +6 = PRESET I MAIORSK",
+    "W4",
+    "[EDIT] SELECT +6 = PAGE SUB, 7 OF 9",
+    "K1 +70 = LEVEL 70",
+    "SEQ = STEP ON",
+    "W3 W4 W6 W9 W10 W12 W15 W16 = STEP 16 B2",
+    "[W4] K1 +12 = NOTE B3",
+    "[W10] K1 +12 = NOTE B3",
+    "[W15] K1 +3 = NOTE D3",
+    "[W16] K1 -2 = NOTE A2",
+    "shot 1500",
+    "wait 2 bars"
+   ]
+  },
+  {
+   "id": "mix",
+   "do": ["SEL = PAGE MIXER, 1 OF 5", "SELECT +4 = D2 SNARE", "K1 -35 = VOL D2 65", "SELECT +1 = D3 HI-HAT", "K1 -45 = VOL D3 55", "SELECT +1 = D4 HI-HAT", "K1 -60 = VOL D4 40", "[FX] SELECT +3 = PAGE MASTER, 4 OF 6", "K1 +45 = DRIVE 45", "K4 +20 = GAIN +10 DB"]
+  },
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "result": {"after": "save", "bars": 4},
+  "straight": {"after": "save", "bars": 4, "do": ["SEQ = PAGE SEQ, 1 OF 4", "B5 = D1 SYN KICK", "W7 W11 W14 = STEP 14 OFF", "W5 W9 W13 = STEP 13 C2"]}
+ },
+ "compare": [["straight", "result"]],
+ "tries": [
+  {"after": "save", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B5", "W7 W11 W14", "W5 W9 W13"]},
+  {"after": "mix", "do": ["SEQ", "[SEQ] K2 +4 = SWING ALL 54%"]},
+  {"after": "hats", "do": ["[W15 EDIT] K2 +2 = RATCHET X3"]},
+  {"after": "bell", "do": ["EDIT = PAGE CLICK, 3 OF 4", "EDIT = PAGE OUTPUT, 4 OF 4", "EDIT = PAGE DRUM, 1 OF 4", "K2 +20 = DECAY 90"]},
+  {"after": "bass", "do": ["B5 = D1 SYN KICK", "W16 = STEP 16 C2", "[W16] ALGORITHM +9 = COND 4:4"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Ламаний електро-біт",
+   "short": "Рівна бочка, з якої вийняли третю долю, залізо по три кроки й бас, що стрибає в дірки.",
+   "goal": "Почати з чотирьох рівних бочок, зламати їх і побудувати електро, у якому головне діється там, де бочки немає.",
+   "lead": "Рівна бочка каже: іди. Ламана каже: обережно, сходинка. Електро тримається на одному простому обмані. Малий стоїть на місці, як у всіх, а бочка тікає з третьої долі, і тіло весь час її шукає.",
+   "result": "128 ударів, сухо й точно. Малий на 5 і 13, бочка обходить третю долю, хети йдуть своїм колом, бляшаний дзвін вставляє слово, а бас наступає рівно туди, де щойно була порожнеча. Поруч та сама музика з рівною бочкою: порівняй.",
+   "steps": {
+    "straight": {"h": "Спершу рівно", "t": "Чотири бочки `UKRAINSK`, опущені до сі, малий `I YALTA` на 5 і 13. Послухай два такти. Це хаус, поки що без електрики."},
+    "break": {
+     "h": "Ламай",
+     "t": "Зніми бочки з 5, 9 і 13. Такт провалився, на першій долі стоїть один самотній удар. Тепер постав на 7 і 11: одна перед третьою долею, друга після неї, а на самій долі тиша. Остання на 14 з умовою `2:2`: вона приходить у кожному другому такті й штовхає наступний."
+    },
+    "hats": {
+     "h": "Хети по три",
+     "t": "`I SPIRNE` на 1, 3, 4, 6, 7, 9 і далі так само. Тут немає рівних восьмих: удари збираються парами й чіпляються за бочку то спереду, то ззаду. Сила в усіх однакова, свінгу немає. Машина не вибачається."
+    },
+    "bell": {
+     "h": "Бляшаний дзвін",
+     "t": "Звичайний хет на [[D4]], з якого вийняли шум. `TONE` 65, `NOISE` 0, і лишається голий метал: коров'ячий дзвіночок, якого вдарили викруткою. Три удари, на 3, 8 і 16."
+    },
+    "bass": {
+     "h": "Бас у дірки",
+     "t": "`I MAIORSK` із `SUB` 70, вісім кроків, і жоден не збігається з бочкою. На 4 і 10 підніми ноту на октаву: стрибок угору й одразу назад, за цим жестом і впізнають електро. Крок 9, де всі чекали бочку, бере він. Кінець такту ре й ля, і знову сі."
+    },
+    "mix": {
+     "h": "Сухий мікс",
+     "t": "Малий 65, хети 55, дзвін 40. `DRIVE` 45 і `GAIN` +10. Залу й луни тут немає навмисно: ламаний ритм читається, поки між ударами чути тишу."
+    },
+    "save": {"h": "Збережи", "t": "Зупини й збережи. А потім спробуй постукати цей ритм долонею по столу."}
+   },
+   "mistakes": [
+    "Ритм знову рівний, бо на 9 лишилася бочка. Натисни крок ще раз, і він зникне: `STEP 9 OFF`. Уся інтрига в цій порожнечі.",
+    "Бас грає разом із бочкою, і обоє стали тоншими. Дай їм різні кроки, тоді кожен важить повністю.",
+    "Додано зал, і все попливло. Прибери його. Якщо хочеться простору, подовж дзвін."
+   ],
+   "more": [
+    "Затисни крок 15 на хетах з [[EDIT]] і поверни [[K2]] до `RATCHET X3`. Залізо зашурхотить перед новим тактом.",
+    "Свінг 54 % на всіх доріжках, `SWING ALL 54%`, зробить біт м'якшим. Послухай, чи він цього хоче.",
+    "Постав ще одну бочку на 16 з умовою `4:4`. Раз на чотири такти вона спіткнеться об перший крок."
+   ],
+   "takes": {"result": "Ламаний", "straight": "Те саме з рівною бочкою"}
+  },
+  "en": {
+   "title": "A broken electro beat",
+   "short": "A straight kick with its third beat taken out, metal in threes, and a bass that jumps into the holes.",
+   "goal": "Start with four even kicks, break them, and build an electro beat where the main thing happens where the kick is not.",
+   "lead": "A straight kick says: walk. A broken one says: mind the step. Electro rests on one plain trick. The snare stays where everyone has it, the kick runs away from beat three, and the body keeps looking for it.",
+   "result": "128 BPM, dry and exact. Snare on 5 and 13, the kick walks around beat three, the hats go round in a circle of their own, a tin bell gets a word in, and the bass steps right where there was nothing a moment ago. Beside it is the same music with a straight kick: compare.",
+   "steps": {
+    "straight": {
+     "h": "Straight first",
+     "t": "Four kicks, `UKRAINSK` lowered to B, and the snare `I YALTA` on 5 and 13. Listen for two bars. This is house, with no electricity in it yet."
+    },
+    "break": {
+     "h": "Break it",
+     "t": "Take the kicks off 5, 9 and 13. The bar caves in, with one lonely hit left on the first beat. Now put kicks on 7 and 11: one before beat three, one after it, and on the beat itself silence. The last goes on 14 with the condition `2:2`: it comes in every second bar and pushes the next one."
+    },
+    "hats": {
+     "h": "Hats in threes",
+     "t": "`I SPIRNE` on 1, 3, 4, 6, 7, 9 and on in the same way. There are no even eighths here: the hits gather in pairs and catch on the kick, now in front of it, now behind. They all have the same velocity and there is no swing. The machine makes no apologies."
+    },
+    "bell": {
+     "h": "A tin bell",
+     "t": "An ordinary hat on [[D4]] with the noise taken out. `TONE` 65, `NOISE` 0, and bare metal is left: a cowbell hit with a screwdriver. Three hits, on 3, 8 and 16."
+    },
+    "bass": {
+     "h": "Bass in the holes",
+     "t": "`I MAIORSK` with `SUB` at 70, eight steps, and not one of them meets the kick. On 4 and 10 raise the note by an octave: a jump up and straight back is the gesture people know electro by. Step 9, where everyone expected the kick, belongs to the bass. The bar ends on D and A, then B again."
+    },
+    "mix": {
+     "h": "A dry mix",
+     "t": "Snare 65, hats 55, bell 40. `DRIVE` 45 and `GAIN` +10. There is no hall and no echo here, on purpose: a broken rhythm can be read for as long as you hear silence between the hits."
+    },
+    "save": {"h": "Save it", "t": "Stop and save. Then try tapping this rhythm on the table with your palm."}
+   },
+   "mistakes": [
+    "The rhythm is straight again because a kick is left on 9. Press the step once more and it goes: `STEP 9 OFF`. The whole intrigue is in that gap.",
+    "The bass plays together with the kick and both have got thinner. Give them different steps, and each carries its full weight.",
+    "A hall was added and everything went soft. Take it out. If you want space, make the bell longer."
+   ],
+   "more": [
+    "Hold step 15 of the hats with [[EDIT]] and turn [[K2]] to `RATCHET X3`. The metal rustles before the new bar.",
+    "A swing of 54 % on all tracks, `SWING ALL 54%`, makes the beat softer. Listen whether it wants that.",
+    "Put one more kick on 16 with the condition `4:4`. Once in four bars it trips over step one."
+   ],
+   "takes": {"result": "Broken", "straight": "The same with a straight kick"}
+  },
+  "ru": {
+   "title": "Ломаный электро-бит",
+   "short": "Ровная бочка, из которой вынули третью долю, железо по три шага и бас, который прыгает в дыры.",
+   "goal": "Начать с четырёх ровных бочек, сломать их и построить электро, в котором главное происходит там, где бочки нет.",
+   "lead": "Ровная бочка говорит: иди. Ломаная говорит: осторожно, ступенька. Электро держится на одном простом обмане. Малый стоит на месте, как у всех, а бочка сбегает с третьей доли, и тело всё время её ищет.",
+   "result": "128 ударов, сухо и точно. Малый на 5 и 13, бочка обходит третью долю, хэты идут своим кругом, жестяной звон вставляет слово, а бас наступает ровно туда, где только что была пустота. Рядом та же музыка с ровной бочкой: сравни.",
+   "steps": {
+    "straight": {"h": "Сначала ровно", "t": "Четыре бочки `UKRAINSK`, опущенные до си, малый `I YALTA` на 5 и 13. Послушай два такта. Это хаус, пока без электричества."},
+    "break": {
+     "h": "Ломай",
+     "t": "Сними бочки с 5, 9 и 13. Такт провалился, на первой доле стоит один одинокий удар. Теперь поставь на 7 и 11: одна перед третьей долей, другая после неё, а на самой доле тишина. Последняя на 14 с условием `2:2`: она приходит в каждом втором такте и толкает следующий."
+    },
+    "hats": {
+     "h": "Хэты по три",
+     "t": "`I SPIRNE` на 1, 3, 4, 6, 7, 9 и дальше так же. Ровных восьмых тут нет: удары собираются парами и цепляются за бочку то спереди, то сзади. Сила у всех одинаковая, свинга нет. Машина не извиняется."
+    },
+    "bell": {
+     "h": "Жестяной звон",
+     "t": "Обычный хэт на [[D4]], из которого вынули шум. `TONE` 65, `NOISE` 0, и остаётся голый металл: коровий колокольчик, по которому ударили отвёрткой. Три удара, на 3, 8 и 16."
+    },
+    "bass": {
+     "h": "Бас в дыры",
+     "t": "`I MAIORSK` с `SUB` 70, восемь шагов, и ни один не совпадает с бочкой. На 4 и 10 подними ноту на октаву: прыжок вверх и сразу назад, по этому жесту и узнают электро. Шаг 9, где все ждали бочку, берёт он. Конец такта ре и ля, и снова си."
+    },
+    "mix": {
+     "h": "Сухой микс",
+     "t": "Малый 65, хэты 55, звон 40. `DRIVE` 45 и `GAIN` +10. Зала и эха здесь нет намеренно: ломаный ритм читается, пока между ударами слышна тишина."
+    },
+    "save": {"h": "Сохрани", "t": "Останови и сохрани. А потом попробуй простучать этот ритм ладонью по столу."}
+   },
+   "mistakes": [
+    "Ритм снова ровный, потому что на 9 осталась бочка. Нажми шаг ещё раз, и она исчезнет: `STEP 9 OFF`. Вся интрига в этой пустоте.",
+    "Бас играет вместе с бочкой, и оба стали тоньше. Дай им разные шаги, тогда каждый весит полностью.",
+    "Добавлен зал, и всё поплыло. Убери его. Если хочется пространства, удлини звон."
+   ],
+   "more": [
+    "Зажми шаг 15 на хэтах с [[EDIT]] и поверни [[K2]] до `RATCHET X3`. Железо зашуршит перед новым тактом.",
+    "Свинг 54 % на всех дорожках, `SWING ALL 54%`, сделает бит мягче. Послушай, хочет ли он этого.",
+    "Поставь ещё одну бочку на 16 с условием `4:4`. Раз в четыре такта она споткнётся о первый шаг."
+   ],
+   "takes": {"result": "Ломаный", "straight": "То же с ровной бочкой"}
+  },
+  "es": {
+   "title": "Un ritmo electro quebrado",
+   "short": "Un bombo recto al que le quitan el tercer tiempo, metal de tres en tres y un bajo que salta a los huecos.",
+   "goal": "Empezar con cuatro bombos iguales, romperlos y construir un electro en el que lo importante pasa donde no hay bombo.",
+   "lead": "Un bombo recto dice: anda. Uno quebrado dice: cuidado con el escalón. El electro se apoya en un engaño sencillo. La caja se queda donde la tiene todo el mundo, el bombo se escapa del tercer tiempo y el cuerpo no deja de buscarlo.",
+   "result": "128 BPM, seco y exacto. Caja en 5 y 13, el bombo rodea el tercer tiempo, los charles dan su propia vuelta, una campana de lata mete baza y el bajo pisa justo donde hace un momento no había nada. Al lado está la misma música con el bombo recto: compara.",
+   "steps": {
+    "straight": {
+     "h": "Primero, recto",
+     "t": "Cuatro bombos `UKRAINSK`, bajados hasta si, y la caja `I YALTA` en 5 y 13. Escucha dos compases. Esto es house, todavía sin electricidad."
+    },
+    "break": {
+     "h": "Rómpelo",
+     "t": "Quita los bombos del 5, del 9 y del 13. El compás se hunde y queda un golpe solitario en el primer tiempo. Ahora ponlos en 7 y 11: uno antes del tercer tiempo, otro después, y en el tiempo mismo, silencio. El último va en el 14 con la condición `2:2`: llega un compás sí y otro no, y empuja el siguiente."
+    },
+    "hats": {
+     "h": "Charles de tres en tres",
+     "t": "`I SPIRNE` en 1, 3, 4, 6, 7, 9 y así hasta el final. Aquí no hay corcheas iguales: los golpes se juntan por parejas y se enganchan al bombo, unas veces por delante y otras por detrás. Todos tienen la misma fuerza y no hay swing. La máquina no pide perdón."
+    },
+    "bell": {
+     "h": "Una campana de lata",
+     "t": "Un charles normal en [[D4]] al que le quitas el ruido. `TONE` 65, `NOISE` 0, y queda el metal desnudo: un cencerro golpeado con un destornillador. Tres golpes, en 3, 8 y 16."
+    },
+    "bass": {
+     "h": "El bajo, a los huecos",
+     "t": "`I MAIORSK` con `SUB` a 70, ocho pasos, y ninguno coincide con el bombo. En 4 y 10 sube la nota una octava: el salto arriba y vuelta enseguida es el gesto por el que se reconoce el electro. El paso 9, donde todos esperaban el bombo, se lo queda el bajo. El compás termina en re y la, y otra vez si."
+    },
+    "mix": {
+     "h": "Una mezcla seca",
+     "t": "Caja 65, charles 55, campana 40. `DRIVE` 45 y `GAIN` +10. Aquí no hay sala ni eco, a propósito: un ritmo quebrado se entiende mientras se oye el silencio entre los golpes."
+    },
+    "save": {"h": "Guárdalo", "t": "Para y guarda. Y luego intenta marcar este ritmo en la mesa con la palma de la mano."}
+   },
+   "mistakes": [
+    "El ritmo vuelve a ser recto porque ha quedado un bombo en el 9. Pulsa otra vez el paso y desaparece: `STEP 9 OFF`. Toda la intriga está en ese hueco.",
+    "El bajo toca a la vez que el bombo y los dos han adelgazado. Dales pasos distintos y cada uno pesará entero.",
+    "Has añadido una sala y todo se ha ablandado. Quítala. Si quieres espacio, alarga la campana."
+   ],
+   "more": [
+    "Mantén el paso 15 de los charles con [[EDIT]] y gira [[K2]] hasta `RATCHET X3`. El metal cruje antes del compás nuevo.",
+    "Un swing del 54 % en todas las pistas, `SWING ALL 54%`, ablanda el ritmo. Escucha si te lo pide.",
+    "Pon un bombo más en el 16 con la condición `4:4`. Una vez cada cuatro compases tropieza con el paso uno."
+   ],
+   "takes": {"result": "Quebrado", "straight": "Lo mismo con el bombo recto"}
+  }
+ }
+}

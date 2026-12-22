@@ -1,0 +1,232 @@
+{
+ "n": 26,
+ "level": 3,
+ "minutes": 15,
+ "hard": 2,
+ "bpm": 132,
+ "key": "G minor",
+ "from": 1,
+ "steps": [
+  {
+   "id": "one",
+   "do": ["OCT- = OCTAVE -1", "SELECT +1 = S2 VA VCF", "PRESET +6 = PRESET I MAIORSK", "W2", "SEQ = STEP ON", "W2 W3 W4 W6 W7 W8 W10 W11 W12 W14 W15 W16 = STEP 16 G2", "SEL = PAGE MIXER, 1 OF 5", "K1 -18 = VOL S2 82", "K2 -100 = SEND S2 0%", "PLAY = PLAY", "wait 2 bars"]
+  },
+  {
+   "id": "cutoff",
+   "do": ["EDIT = PAGE OSC, 1 OF 9", "EDIT = PAGE SHAPE, 2 OF 9", "EDIT = PAGE DETAIL, 3 OF 9", "EDIT = PAGE FILTER, 4 OF 9", "K4 -29 = ENV AMT 0", "wait 2 bars", "[W4 W7 W12] K1 +20 = LOCK CUTOFF 1.0K", "wait 2 bars", "[W10 W15] K1 +36 = LOCK CUTOFF 3.1K", "shot 1500", "wait 2 bars"]
+  },
+  {"id": "hats", "do": ["B7 = D3 RING HAT", "[W8 W16] K2 +40 = LOCK DECAY 69", "wait 2 bars"]},
+  {
+   "id": "empty",
+   "do": [
+    "B3 = S3 CHORDS",
+    "PRESET +5 = PRESET W LUHANSKE",
+    "SEQ = PAGE SEQ, 1 OF 4",
+    "W1 = STEP 1 G2",
+    "[W1] K1 +12 = NOTE G3",
+    "[W1] K3 +15 = DURATION 16",
+    "EDIT = PAGE OSC, 1 OF 9",
+    "EDIT = PAGE SHAPE, 2 OF 9",
+    "EDIT = PAGE DETAIL, 3 OF 9",
+    "EDIT = PAGE FILTER, 4 OF 9",
+    "K1 -15 = CUTOFF 290",
+    "[W5] K1 +15 = LOCK CUTOFF 821",
+    "[W9] K1 +30 = LOCK CUTOFF 2.3K",
+    "[W13] K1 +45 = LOCK CUTOFF 6.6K",
+    "wait 2 bars"
+   ]
+  },
+  {
+   "id": "throw",
+   "do": ["SEL = PAGE MIXER, 1 OF 5", "SELECT +2 = D1 SYN KICK", "K2 -100 = SEND D1 0%", "SELECT +1 = D2 SNARE", "K2 -100 = SEND D2 0%", "FX = PAGE HALL, 1 OF 6", "K1 +35 = AMOUNT 35", "EDIT = PAGE DRUM, 1 OF 4", "[W13] SEL K2 +80 = LOCK SEND 80%", "SEQ = PAGE SEQ, 1 OF 4", "shot 1500", "wait 2 bars"]
+  },
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "result": {"after": "save", "bars": 2},
+  "flat": {
+   "after": "save",
+   "bars": 2,
+   "do": ["SEQ = D2 STEPS", "B2 = S2 VA VCF", "[EDIT] W4 W7 W10 W12 W15 = LOCKS CLEARED 15", "B7", "[EDIT] W8 W16", "B3", "[EDIT] W5 W9 W13", "B6", "[EDIT] W13"]
+  }
+ },
+ "compare": [["flat", "result"]],
+ "tries": [
+  {"after": "save", "do": ["SEQ", "B2", "[EDIT] W4 W7 W10 W12 W15"]},
+  {"after": "save", "do": ["FX = PAGE HALL, 1 OF 6", "[W4] K1 +5 = LOCK NOT ON THIS PAGE"]},
+  {"after": "cutoff", "do": ["K1 +5 = CUTOFF 357"]},
+  {"after": "empty", "do": ["[W13 EDIT] K4 +4 = SLIDE 4"]},
+  {"after": "cutoff", "do": ["[W15] K2 +20 = LOCK RESONANCE 71"]},
+  {"after": "hats", "do": ["[SEQ] K2 -5 = ALL DECAY 24"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Локи параметрів",
+   "short": "Одна нота на весь такт, а мелодію співає фільтр: кожен крок тримає свою ручку.",
+   "goal": "Залочити `CUTOFF`, `DECAY` і `SEND` на окремих кроках, поставити лок без ноти й почути, скільки може одна нота.",
+   "lead": "Зазвичай ручка одна на всю доріжку: повернув, і змінилося все. Лок прив'язує її положення до одного кроку. Бас грає ту саму соль, а на четвертому кроці раптом відкриває рота. Ніхто не помітить, що нот у тебе всього дві.",
+   "result": "Бас гуде на одній ноті, і в ньому чути вигук на 4, 7 і 12 та свист на 10 і 15. Хети клацають, а двічі на такт шиплять, акорд яснішає, поки згасає, а останній малий відлітає в зал.",
+   "steps": {
+    "one": {
+     "h": "Одна нота",
+     "t": "До біта з першого уроку додай бас `I MAIORSK`. Одна соль на всіх кроках, де немає бочки. Гучність 82, `SEND` 0: низу в залі робити нічого. Послухай: рівно, важко й за два такти нудно. Нот у баса більше не буде."
+    },
+    "cutoff": {
+     "h": "Мелодія з фільтра",
+     "t": "Сторінка `FILTER`. Спершу `ENV AMT` на 0: інакше обвідна сама відчиняє кожну ноту, і локів не чути. Бас став глухим. Тепер затисни 4, 7 і 12 разом і поверни [[K1]] до `LOCK CUTOFF 1.0K`. Послухай два такти. Потім 10 і 15 до `3.1K`. Вухо чує три різні голоси, хоча нота та сама."
+    },
+    "hats": {
+     "h": "Два хети з восьми",
+     "t": "На [[D3]] затисни 8 і 16 і поверни [[K2]] до `LOCK DECAY 69`. Шість хетів клацають, два шиплять довго й підштовхують наступну бочку. Доріжка та сама."
+    },
+    "empty": {
+     "h": "Лок без ноти",
+     "t": "Акорд соль мінор на весь такт, і фільтр опущений до `CUTOFF` 290. На кроках 5, 9 і 13 нот немає, але лок там стояти може: 821, 2.3K, 6.6K. Акорд згасає і водночас яснішає, ніби двері відчиняють трьома поштовхами."
+    },
+    "throw": {
+     "h": "Кидок у зал",
+     "t": "Прибери `SEND` ще й бочці та малому, а `HALL` підніми до 35. У залі лишилися акорд і хети. А тепер затисни 13 малого і, не відпускаючи, натисни [[SEL]] та поверни [[K2]] до 80. Один малий на такт летить у зал, другий лишається під носом.",
+     "tip": "Затискай крок зі сторінки звуку. У мікшері білі клавіші глушать доріжки."
+    },
+    "save": {"h": "Збережи", "t": "Локи живуть у патерні. Скопіюєш його, поїдуть з ним."}
+   },
+   "mistakes": [
+    "Змінився весь бас, і на екрані `CUTOFF` без слова `LOCK`. Ти відпустив крок раніше, ніж повернув ручку.",
+    "`LOCK NOT ON THIS PAGE`: ручки `HALL`, `MASTER` та інших ефектів спільні для всіх, їх не залочити. Лочиться `SEND` доріжки.",
+    "Локів забагато, і мелодії знову не чути. [[EDIT]] з білою клавішею знімає їх із кроку: `LOCKS CLEARED 4`. П'ять акцентів на такт це вже багато."
+   ],
+   "more": [
+    "Затисни крок 13 акорду разом з [[EDIT]] і поверни [[K4]] до `SLIDE 4`. Замість поштовху фільтр поїде плавно.",
+    "Поверни на кроці 15 баса ще й `RESONANCE`, до 71. Свист стане нахабним.",
+    "Затисни [[SEQ]] і поверни `DECAY` хета до `ALL DECAY 24`. Закриті хети стануть сухіші, а відкриті лишаться: лок на кроці сильніший за лок на всіх."
+   ],
+   "takes": {"result": "З локами", "flat": "Ті самі ноти без локів"}
+  },
+  "en": {
+   "title": "Parameter locks",
+   "short": "One note for the whole bar, and the filter sings the tune: every step holds a knob of its own.",
+   "goal": "Lock `CUTOFF`, `DECAY` and `SEND` on single steps, put a lock where there is no note, and hear how much one note can do.",
+   "lead": "Usually a track has one knob for everything: turn it and all of it changes. A lock ties the knob's position to one step. The bass plays the same G, and on step four it suddenly opens its mouth. Nobody will notice that you have only two notes.",
+   "result": "The bass hums on one note, and in it you hear a shout on 4, 7 and 12 and a whistle on 10 and 15. The hats click and twice a bar they hiss, the chord grows brighter while it fades, and the last snare flies off into the hall.",
+   "steps": {
+    "one": {
+     "h": "One note",
+     "t": "Add the bass `I MAIORSK` to the beat from lesson one. A single G, on every step without a kick. Volume 82, `SEND` 0: the low end has no business in the hall. Listen: steady, heavy, and dull after two bars. The bass gets no more notes."
+    },
+    "cutoff": {
+     "h": "A tune out of the filter",
+     "t": "The `FILTER` page. First bring `ENV AMT` to 0, otherwise the envelope opens every note by itself and hides the locks. The bass goes dull. Now hold 4, 7 and 12 together and turn [[K1]] to `LOCK CUTOFF 1.0K`. Listen for two bars. Then 10 and 15, to `3.1K`. The ear hears three different voices, though the note is the same."
+    },
+    "hats": {
+     "h": "Two hats of eight",
+     "t": "On [[D3]] hold 8 and 16 and turn [[K2]] to `LOCK DECAY 69`. Six hats click, two hiss on and push the next kick along. It is still one track."
+    },
+    "empty": {
+     "h": "A lock without a note",
+     "t": "A G minor chord for the whole bar, with the filter down at `CUTOFF` 290. There are no notes on steps 5, 9 and 13, but a lock can stand there: 821, 2.3K, 6.6K. The chord fades and grows brighter at once, like a door pushed open in three shoves."
+    },
+    "throw": {
+     "h": "A throw into the hall",
+     "t": "Take `SEND` off the kick and the snare as well, and bring `HALL` up to 35. The chord and the hats are left in the hall. Now hold the snare's step 13, press [[SEL]] without letting go and turn [[K2]] to 80. One snare a bar flies into the hall, and the other stays right in front of you.",
+     "tip": "Take hold of the step from a page of the sound. In the mixer the white keys mute tracks."
+    },
+    "save": {"h": "Save it", "t": "Locks live in the pattern. Copy the pattern and they go along."}
+   },
+   "mistakes": [
+    "The whole bass changed, and the screen says `CUTOFF` without the word `LOCK`. You let go of the step before you turned the knob.",
+    "`LOCK NOT ON THIS PAGE`: the knobs of `HALL`, `MASTER` and the other effects are shared by everyone and cannot be locked. What you can lock is the track's `SEND`.",
+    "There are too many locks and the tune is gone again. [[EDIT]] with a white key takes them off a step: `LOCKS CLEARED 4`. Five accents in a bar are plenty."
+   ],
+   "more": [
+    "Hold step 13 of the chord together with [[EDIT]] and turn [[K4]] to `SLIDE 4`. The filter glides there instead of being shoved.",
+    "On step 15 of the bass turn `RESONANCE` too, up to 71. The whistle gets cheeky.",
+    "Hold [[SEQ]] and turn the hat's `DECAY` to `ALL DECAY 24`. The closed hats get drier and the open ones stay: a lock on a step beats a lock on all of them."
+   ],
+   "takes": {"result": "With locks", "flat": "The same notes without locks"}
+  },
+  "ru": {
+   "title": "Локи параметров",
+   "short": "Одна нота на весь такт, а мелодию поёт фильтр: каждый шаг держит свою ручку.",
+   "goal": "Залочить `CUTOFF`, `DECAY` и `SEND` на отдельных шагах, поставить лок без ноты и услышать, сколько может одна нота.",
+   "lead": "Обычно ручка одна на всю дорожку: повернул, и изменилось всё. Лок привязывает её положение к одному шагу. Бас играет ту же соль, а на четвёртом шаге вдруг открывает рот. Никто не заметит, что нот у тебя всего две.",
+   "result": "Бас гудит на одной ноте, и в нём слышен выкрик на 4, 7 и 12 и свист на 10 и 15. Хэты щёлкают, а дважды за такт шипят, аккорд светлеет, пока затухает, а последний малый улетает в зал.",
+   "steps": {
+    "one": {
+     "h": "Одна нота",
+     "t": "К биту из первого урока добавь бас `I MAIORSK`. Одна соль на всех шагах, где нет бочки. Громкость 82, `SEND` 0: низу в зале делать нечего. Послушай: ровно, тяжело и через два такта скучно. Нот у баса больше не будет."
+    },
+    "cutoff": {
+     "h": "Мелодия из фильтра",
+     "t": "Страница `FILTER`. Сначала `ENV AMT` на 0: иначе огибающая сама открывает каждую ноту, и локов не слышно. Бас стал глухим. Теперь зажми 4, 7 и 12 вместе и поверни [[K1]] до `LOCK CUTOFF 1.0K`. Послушай два такта. Потом 10 и 15 до `3.1K`. Ухо слышит три разных голоса, хотя нота та же."
+    },
+    "hats": {
+     "h": "Два хэта из восьми",
+     "t": "На [[D3]] зажми 8 и 16 и поверни [[K2]] до `LOCK DECAY 69`. Шесть хэтов щёлкают, два долго шипят и подталкивают следующую бочку. Дорожка та же."
+    },
+    "empty": {
+     "h": "Лок без ноты",
+     "t": "Аккорд соль минор на весь такт, и фильтр опущен до `CUTOFF` 290. На шагах 5, 9 и 13 нот нет, но лок там стоять может: 821, 2.3K, 6.6K. Аккорд затухает и одновременно светлеет, будто дверь открывают тремя толчками."
+    },
+    "throw": {
+     "h": "Бросок в зал",
+     "t": "Убери `SEND` ещё и бочке с малым, а `HALL` подними до 35. В зале остались аккорд и хэты. А теперь зажми 13 малого и, не отпуская, нажми [[SEL]] и поверни [[K2]] до 80. Один малый на такт летит в зал, второй остаётся под носом.",
+     "tip": "Зажимай шаг со страницы звука. В микшере белые клавиши глушат дорожки."
+    },
+    "save": {"h": "Сохрани", "t": "Локи живут в паттерне. Скопируешь его, поедут с ним."}
+   },
+   "mistakes": [
+    "Изменился весь бас, и на экране `CUTOFF` без слова `LOCK`. Ты отпустил шаг раньше, чем повернул ручку.",
+    "`LOCK NOT ON THIS PAGE`: ручки `HALL`, `MASTER` и других эффектов общие для всех, их не залочить. Лочится `SEND` дорожки.",
+    "Локов слишком много, и мелодии снова не слышно. [[EDIT]] с белой клавишей снимает их с шага: `LOCKS CLEARED 4`. Пять акцентов на такт это уже много."
+   ],
+   "more": [
+    "Зажми шаг 13 аккорда вместе с [[EDIT]] и поверни [[K4]] до `SLIDE 4`. Вместо толчка фильтр поедет плавно.",
+    "Поверни на шаге 15 баса ещё и `RESONANCE`, до 71. Свист станет наглым.",
+    "Зажми [[SEQ]] и поверни `DECAY` хэта до `ALL DECAY 24`. Закрытые хэты станут суше, а открытые останутся: лок на шаге сильнее лока на всех."
+   ],
+   "takes": {"result": "С локами", "flat": "Те же ноты без локов"}
+  },
+  "es": {
+   "title": "Bloqueos de parámetros",
+   "short": "Una sola nota en todo el compás y la melodía la canta el filtro: cada paso sujeta su propio mando.",
+   "goal": "Bloquear `CUTOFF`, `DECAY` y `SEND` en pasos sueltos, poner un bloqueo donde no hay nota y oír cuánto da de sí una sola nota.",
+   "lead": "Lo normal es que un mando valga para toda la pista: lo giras y cambia todo. Un bloqueo ata su posición a un paso. El bajo toca el mismo sol y en el cuarto paso, de pronto, abre la boca. Nadie notará que solo tienes dos notas.",
+   "result": "El bajo zumba en una nota, y dentro se oye un grito en 4, 7 y 12 y un silbido en 10 y 15. Los charles hacen clic y dos veces por compás sisean, el acorde se aclara mientras se apaga, y la última caja sale volando hacia la sala.",
+   "steps": {
+    "one": {
+     "h": "Una nota",
+     "t": "Al ritmo de la primera lección añádele el bajo `I MAIORSK`. Un solo sol, en todos los pasos sin bombo. Volumen 82 y `SEND` 0: los graves no pintan nada en la sala. Escucha: firme, pesado y, a los dos compases, aburrido. El bajo no tendrá más notas."
+    },
+    "cutoff": {
+     "h": "Una melodía del filtro",
+     "t": "La página `FILTER`. Primero pon `ENV AMT` a 0: si no, la envolvente abre cada nota por su cuenta y tapa los bloqueos. El bajo se vuelve sordo. Ahora mantén 4, 7 y 12 a la vez y gira [[K1]] hasta `LOCK CUTOFF 1.0K`. Escucha dos compases. Luego 10 y 15, hasta `3.1K`. El oído oye tres voces distintas, aunque la nota es la misma."
+    },
+    "hats": {
+     "h": "Dos charles de ocho",
+     "t": "En [[D3]] mantén 8 y 16 y gira [[K2]] hasta `LOCK DECAY 69`. Seis charles hacen clic y dos sisean largo y empujan el bombo siguiente. La pista es la misma."
+    },
+    "empty": {
+     "h": "Un bloqueo sin nota",
+     "t": "Un acorde de sol menor para todo el compás, con el filtro bajado a `CUTOFF` 290. En los pasos 5, 9 y 13 no hay notas, pero un bloqueo sí puede estar ahí: 821, 2.3K, 6.6K. El acorde se apaga y a la vez se aclara, como una puerta que se abre a tres empujones."
+    },
+    "throw": {
+     "h": "Un lanzamiento a la sala",
+     "t": "Quita `SEND` también al bombo y a la caja, y sube `HALL` a 35. En la sala quedan el acorde y los charles. Ahora mantén el paso 13 de la caja, pulsa [[SEL]] sin soltarlo y gira [[K2]] hasta 80. Una caja por compás vuela a la sala y la otra se queda delante de ti.",
+     "tip": "Sujeta el paso desde una página del sonido. En el mezclador las teclas blancas silencian pistas."
+    },
+    "save": {"h": "Guárdalo", "t": "Los bloqueos viven en el patrón. Si lo copias, van con él."}
+   },
+   "mistakes": [
+    "Ha cambiado todo el bajo y en la pantalla pone `CUTOFF` sin la palabra `LOCK`. Has soltado el paso antes de girar el mando.",
+    "`LOCK NOT ON THIS PAGE`: los mandos de `HALL`, `MASTER` y los demás efectos son comunes y no se bloquean. Lo que se bloquea es el `SEND` de la pista.",
+    "Hay demasiados bloqueos y la melodía vuelve a perderse. [[EDIT]] con una tecla blanca se los quita a un paso: `LOCKS CLEARED 4`. Cinco acentos por compás ya son muchos."
+   ],
+   "more": [
+    "Mantén el paso 13 del acorde junto con [[EDIT]] y gira [[K4]] hasta `SLIDE 4`. En lugar de un empujón, el filtro se desliza.",
+    "En el paso 15 del bajo gira también `RESONANCE`, hasta 71. El silbido se vuelve descarado.",
+    "Mantén [[SEQ]] y gira el `DECAY` del charles hasta `ALL DECAY 24`. Los cerrados quedan más secos y los abiertos siguen igual: el bloqueo de un paso manda sobre el de todos."
+   ],
+   "takes": {"result": "Con bloqueos", "flat": "Las mismas notas sin bloqueos"}
+  }
+ }
+}

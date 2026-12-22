@@ -1,0 +1,244 @@
+{
+ "n": 21,
+ "level": 3,
+ "minutes": 15,
+ "hard": 1,
+ "bpm": 132,
+ "key": "G minor",
+ "from": null,
+ "steps": [
+  {
+   "id": "drums",
+   "do": ["[HOME] W7 = PATTERN 7", "K1 +12 = TEMPO 132", "SELECT +4 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +7 = PRESET I LYMAN", "SEQ = STEP ON", "W1 W11 = STEP 11 C2", "B6 = D2 SNARE", "PRESET +5 = PRESET C YALTA", "W5 W13 = STEP 13 G3"]
+  },
+  {
+   "id": "hats",
+   "do": ["B7 = D3 HI-HAT", "PRESET +5 = PRESET C SPIRNE", "W1 W2 W3 W4 W5 W6 W7 W8 W9 W10 W11 W12 W13 W14 W15 W16 = STEP 16 C4", "PLAY = PLAY", "wait 2 bars"]
+  },
+  {
+   "id": "bass",
+   "do": ["HOME = HOME D3", "OCT- = OCTAVE -1", "SELECT -5 = S2 VA VCF", "PRESET +6 = PRESET I MAIORSK", "W2", "SEQ = STEP ON", "W1 W4 W7 W11 W14 W16 = STEP 16 G2", "[W7] K1 +3 = NOTE A#2", "[W14] K1 -2 = NOTE F2", "[W16] K1 -1 = NOTE F#2"]
+  },
+  {
+   "id": "mix",
+   "do": ["SEL = PAGE MIXER, 1 OF 5", "SELECT +4 = D2 SNARE", "K1 -40 = VOL D2 60", "SELECT +1 = D3 HI-HAT", "K1 -50 = VOL D3 50", "FX = PAGE HALL, 1 OF 6", "FX = PAGE TAPE, 2 OF 6", "FX = PAGE ECHO, 3 OF 6", "FX = PAGE MASTER, 4 OF 6", "K1 +40 = DRIVE 40", "K4 +22 = GAIN +11 DB"]
+  },
+  {
+   "id": "velocity",
+   "do": ["SEQ = PAGE SEQ, 1 OF 4", "[W1] K2 -30 = VELOCITY 70", "[W1] OCT- = COPY STEP 1", "[W5 W9 W13] OCT+ = PASTE 3 STEPS", "[W2] K2 -62 = VELOCITY 38", "[W2] OCT- = COPY STEP 2", "[W4 W6 W8 W10 W12 W14 W16] OCT+ = PASTE 7 STEPS", "shot 1500"]
+  },
+  {"id": "swing", "do": ["[SEQ] K2 +6 = SWING ALL 56%", "wait 2 bars", "[SEQ] K2 +10 = SWING ALL 66%", "wait 2 bars", "[SEQ] K2 -6 = SWING ALL 60%"]},
+  {"id": "own", "do": ["K2 +3 = SWING 63%", "shot"]},
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "result": {"after": "save", "bars": 4},
+  "even": {"after": "save", "bars": 4, "do": ["[SEQ] K2 -10"]},
+  "flat": {"after": "mix", "bars": 4, "do": []}
+ },
+ "tries": [
+  {"after": "velocity", "do": ["K2 +6 = SWING 56%"]},
+  {"after": "velocity", "do": ["[W3 W7] OCT+ = PASTE 2 STEPS", "[HOME] SEQ = UNDO PATTERN 7"]},
+  {"after": "swing", "do": ["B6 = D2 SNARE", "W8 W16 = STEP 16 G3", "[W8] K2 -65 = VELOCITY 35", "[W16] K2 -65 = VELOCITY 35"]},
+  {"after": "save", "do": ["B5 = D1 SYN KICK", "W11 = STEP 11 OFF", "W5 W9 W13 = STEP 13 C2"]},
+  {"after": "save", "do": ["[SEQ] K2 -10 = SWING ALL 50%"]},
+  {"after": "save", "do": ["[SEQ] K2 -6 = SWING ALL 54%"]}
+ ],
+ "compare": [["flat", "result"], ["even", "result"]],
+ "text": {
+  "uk": {
+   "title": "Свінг і сила удару",
+   "short": "Той самий такт тричі: під лінійку, з акцентами, зі свінгом. На третій раз він уже танцює.",
+   "goal": "Розставити гучні й тихі удари, затримати парні кроки й почути, що в цьому груві зробили ноти, а що час.",
+   "lead": "Гараж тримається на дрібниці: бочка й малий стоять рівно, а все між ними трохи спізнюється. Спершу ти збереш ламаний біт із басом, рівний, як креслення. Потім не додаси жодної ноти, а він зміниться так, ніби за нього сів хтось інший.",
+   "result": "Темний гараж у соль мінорі: бочка на 1 і 11, бас, що спотикається між ними, хети трьох рівнів сили. Бас на парних кроках спізнюється на 23 мс, хети на 30. Ноти ті самі, що й на початку, такт інший.",
+   "steps": {
+    "drums": {
+     "h": "Кістяк",
+     "t": "132 BPM, бочка `I LYMAN` на 1 і 11, малий на 5 і 13. Друга бочка стоїть за два кроки до малого й підштовхує його, тому такт кульгає вже сам. Усі ці кроки непарні. Запам'ятай, це ще вистрелить."
+    },
+    "hats": {"h": "Хети під лінійку", "t": "Шістнадцять однакових ударів. Послухай два такти: усе на місці, а нога стоїть. Вуху нема за що вчепитися."},
+    "bass": {
+     "h": "Бас повз сітку",
+     "t": "Друга біла клавіша в октаві −1 це соль, `G2`. Новий крок бере останню зіграну ноту, тож спочатку зіграй її, потім постав 1, 4, 7, 11, 14 і 16. Три ноти підправ: сьомий крок угору на `A#2`, а наприкінці `F2` і `F#2`, які півтонами повзуть назад до соль."
+    },
+    "mix": {
+     "h": "Рівні",
+     "t": "Малий 60, хети 50, бочка лишається на 100 і веде. `DRIVE` 40 ущільнює, `GAIN` +11 дБ підіймає. Зробимо це зараз, щоб далі слухати тільки ритм."
+    },
+    "velocity": {
+     "h": "Три рівні сили",
+     "t": "Хети між долями, на 3, 7, 11 і 15, лишаються на 100. На долях постав 70, на парних 38. Крутити шістнадцять кроків не треба: зроби один, скопіюй ([[OCT-]]) і встав на решту, затиснувши їх разом ([[OCT+]]).",
+     "tip": "За вимірами парні хети тепер на 13 дБ тихіші за найгучніші. Їх радше відчуваєш, ніж чуєш, і саме вони зараз поїдуть."
+    },
+    "swing": {
+     "h": "Свінг",
+     "t": "[[SEQ]] + [[K2]] затримує парні кроки всіх доріжок. 56 %: на 14 мс, такт уже гойдає. 66 %: на 36 мс, майже тріолі, він підстрибує. Зупинись на 60, це 23 мс. Бочка й малий на непарних кроках, свінг їх не чіпає, і тому чути, як решта їх наздоганяє."
+    },
+    "own": {
+     "h": "Хетам трохи більше",
+     "t": "Без [[SEQ]] та сама [[K2]] міняє лише вибрану доріжку. Хетам 63 %: вони відстають від баса ще на 7 мс. Помилкою це не звучить, звучить барабанщиком."
+    },
+    "save": {"h": "Збережи", "t": "Зупини й збережи. Свінг і сила лишаються в патерні, у кожного патерна свої."}
+   },
+   "mistakes": [
+    "Крутиш свінг, а нічого не міняється: на доріжці звучать самі непарні кроки. Постав щось на 2, 4 чи 6.",
+    "Екран каже `SWING 56%`, а не `SWING ALL 56%`: [[SEQ]] не затиснута, і поїхала одна доріжка.",
+    "Тихий крок потрапив не туди, скажімо на 3 і 7. [[HOME+SEQ]] забирає вставлене назад."
+   ],
+   "more": [
+    "Малий ще й на 8 і 16 із силою 35. Обидва кроки парні, тож свінг підхопить і їх: це вже справжній гаражний малий.",
+    "Вимкни бочку на 11, постав на 5, 9 і 13. Решти не чіпай: вийде хаус.",
+    "Постав усім 54 %. Різницю майже не чутно, але поверни 50 і зрозумієш, що її забракло."
+   ],
+   "takes": {"flat": "Під лінійку", "even": "З акцентами, без свінгу", "result": "Після уроку"}
+  },
+  "en": {
+   "title": "Swing and velocity",
+   "short": "The same bar three times: ruled, with accents, with swing. The third time it dances.",
+   "goal": "Place loud and soft hits, hold back the even steps, and hear how much of the groove is notes and how much is time.",
+   "lead": "Garage hangs on a small thing: the kick and the snare stand still, and everything between them is slightly late. First you build a broken beat with a bass, straight as a drawing. Then you add no notes at all, and it changes as if somebody else had sat down to play it.",
+   "result": "Dark garage in G minor: a kick on 1 and 11, a bass that stumbles between them, hats at three strengths. On the even steps the bass is 23 ms late and the hats 30. The notes are the ones you began with, the bar is another one.",
+   "steps": {
+    "drums": {
+     "h": "The skeleton",
+     "t": "132 BPM, the kick `I LYMAN` on 1 and 11, the snare on 5 and 13. The second kick comes two steps before a snare and shoves it, so the bar limps by itself. All these steps are odd. Remember that, it will matter."
+    },
+    "hats": {
+     "h": "Hats along a ruler",
+     "t": "Sixteen hits, all alike. Listen for two bars: everything is in place and your foot stays where it is. The ear has nothing to catch on."
+    },
+    "bass": {
+     "h": "A bass beside the grid",
+     "t": "The second white key in octave −1 is a G, `G2`. A new step takes the last note played, so play it first, then set 1, 4, 7, 11, 14 and 16. Correct three of them: step seven up to `A#2`, and at the end `F2` and `F#2`, which creep back to G by semitones."
+    },
+    "mix": {
+     "h": "Levels",
+     "t": "Snare 60, hats 50, the kick stays at 100 and leads. `DRIVE` 40 thickens, `GAIN` +11 dB lifts. We do it now so that from here on you listen to rhythm only."
+    },
+    "velocity": {
+     "h": "Three strengths",
+     "t": "The hats between the beats, on 3, 7, 11 and 15, stay at 100. Those on the beat go to 70, the even ones to 38. No need to turn sixteen steps: make one, copy it ([[OCT-]]) and paste it on the others, held down together ([[OCT+]]).",
+     "tip": "By measurement the even hats are now 13 dB below the loudest ones. You feel them more than you hear them, and they are the ones about to move."
+    },
+    "swing": {
+     "h": "Swing",
+     "t": "[[SEQ]] + [[K2]] holds back the even steps of every track. 56 %: by 14 ms, and the bar rocks. 66 %: by 36 ms, nearly triplets, and it hops. Settle at 60, which is 23 ms. Kick and snare are on odd steps, swing leaves them alone, and that is why you can hear the rest catching up with them."
+    },
+    "own": {
+     "h": "A little more for the hats",
+     "t": "Without [[SEQ]] the same [[K2]] changes the picked track only. Hats at 63 %: they trail the bass by another 7 ms. It does not sound like a mistake. It sounds like a drummer."
+    },
+    "save": {"h": "Save it", "t": "Stop and save. Swing and strength stay with the pattern, each pattern has its own."}
+   },
+   "mistakes": [
+    "You turn the swing and nothing changes: the track plays odd steps only. Put something on 2, 4 or 6.",
+    "The screen says `SWING 56%` and not `SWING ALL 56%`: [[SEQ]] is not held, and one track has moved alone.",
+    "The soft step went to the wrong place, 3 and 7 for instance. [[HOME+SEQ]] takes the paste back."
+   ],
+   "more": [
+    "The snare on 8 and 16 as well, at 35. Both steps are even, so swing picks them up: now it is a real garage snare.",
+    "Take the kick off 11, put it on 5, 9 and 13. Leave the rest: that is house.",
+    "Give everything 54 %. You can hardly hear it, but go back to 50 and you will miss it."
+   ],
+   "takes": {"flat": "Along the ruler", "even": "With accents, no swing", "result": "After the lesson"}
+  },
+  "ru": {
+   "title": "Свинг и сила удара",
+   "short": "Один и тот же такт трижды: под линейку, с акцентами, со свингом. На третий раз он уже танцует.",
+   "goal": "Расставить громкие и тихие удары, задержать чётные шаги и услышать, что в этом груве сделали ноты, а что время.",
+   "lead": "Гараж держится на мелочи: бочка и малый стоят ровно, а всё между ними чуть опаздывает. Сначала ты соберёшь ломаный бит с басом, ровный, как чертёж. Потом не добавишь ни одной ноты, а он изменится так, будто за него сел кто-то другой.",
+   "result": "Тёмный гараж в соль миноре: бочка на 1 и 11, бас, который спотыкается между ними, хэты трёх уровней силы. Бас на чётных шагах опаздывает на 23 мс, хэты на 30. Ноты те же, что и в начале, такт другой.",
+   "steps": {
+    "drums": {
+     "h": "Скелет",
+     "t": "132 BPM, бочка `I LYMAN` на 1 и 11, малый на 5 и 13. Вторая бочка стоит за два шага до малого и подталкивает его, поэтому такт хромает уже сам. Все эти шаги нечётные. Запомни, это ещё пригодится."
+    },
+    "hats": {"h": "Хэты под линейку", "t": "Шестнадцать одинаковых ударов. Послушай два такта: всё на месте, а нога стоит. Уху не за что зацепиться."},
+    "bass": {
+     "h": "Бас мимо сетки",
+     "t": "Вторая белая клавиша в октаве −1 это соль, `G2`. Новый шаг берёт последнюю сыгранную ноту, поэтому сначала сыграй её, потом поставь 1, 4, 7, 11, 14 и 16. Три ноты поправь: седьмой шаг вверх на `A#2`, а в конце `F2` и `F#2`, которые полутонами ползут обратно к соль."
+    },
+    "mix": {
+     "h": "Уровни",
+     "t": "Малый 60, хэты 50, бочка остаётся на 100 и ведёт. `DRIVE` 40 уплотняет, `GAIN` +11 дБ поднимает. Сделаем это сейчас, чтобы дальше слушать только ритм."
+    },
+    "velocity": {
+     "h": "Три уровня силы",
+     "t": "Хэты между долями, на 3, 7, 11 и 15, остаются на 100. На долях поставь 70, на чётных 38. Крутить шестнадцать шагов не нужно: сделай один, скопируй ([[OCT-]]) и вставь на остальные, зажав их вместе ([[OCT+]]).",
+     "tip": "По замерам чётные хэты теперь на 13 дБ тише самых громких. Их скорее чувствуешь, чем слышишь, и именно они сейчас поедут."
+    },
+    "swing": {
+     "h": "Свинг",
+     "t": "[[SEQ]] + [[K2]] задерживает чётные шаги всех дорожек. 56 %: на 14 мс, такт уже качает. 66 %: на 36 мс, почти триоли, он подпрыгивает. Остановись на 60, это 23 мс. Бочка и малый на нечётных шагах, свинг их не трогает, поэтому и слышно, как остальное их догоняет."
+    },
+    "own": {
+     "h": "Хэтам чуть больше",
+     "t": "Без [[SEQ]] та же [[K2]] меняет только выбранную дорожку. Хэтам 63 %: они отстают от баса ещё на 7 мс. Ошибкой это не звучит, звучит барабанщиком."
+    },
+    "save": {"h": "Сохрани", "t": "Останови и сохрани. Свинг и сила остаются в паттерне, у каждого паттерна свои."}
+   },
+   "mistakes": [
+    "Крутишь свинг, а ничего не меняется: на дорожке звучат одни нечётные шаги. Поставь что-нибудь на 2, 4 или 6.",
+    "Экран говорит `SWING 56%`, а не `SWING ALL 56%`: [[SEQ]] не зажата, и поехала одна дорожка.",
+    "Тихий шаг попал не туда, скажем на 3 и 7. [[HOME+SEQ]] забирает вставленное назад."
+   ],
+   "more": [
+    "Малый ещё и на 8 и 16 с силой 35. Оба шага чётные, так что свинг подхватит и их: это уже настоящий гаражный малый.",
+    "Выключи бочку на 11, поставь на 5, 9 и 13. Остальное не трогай: получится хаус.",
+    "Поставь всем 54 %. Разницу почти не слышно, но верни 50 и поймёшь, что её не хватает."
+   ],
+   "takes": {"flat": "Под линейку", "even": "С акцентами, без свинга", "result": "После урока"}
+  },
+  "es": {
+   "title": "Swing y velocidad",
+   "short": "El mismo compás tres veces: con regla, con acentos, con swing. A la tercera ya baila.",
+   "goal": "Repartir golpes fuertes y flojos, retrasar los pasos pares y oír qué parte del groove hacen las notas y cuál hace el tiempo.",
+   "lead": "El garage se sostiene en un detalle: bombo y caja no se mueven, y todo lo que hay entre ellos llega un poco tarde. Primero montas un ritmo quebrado con bajo, recto como un plano. Después no añades ni una nota, y cambia como si se hubiera sentado a tocarlo otra persona.",
+   "result": "Garage oscuro en sol menor: bombo en 1 y 11, un bajo que tropieza entre los dos, charles con tres fuerzas. En los pasos pares el bajo llega 23 ms tarde y los charles 30. Las notas son las del principio; el compás es otro.",
+   "steps": {
+    "drums": {
+     "h": "El esqueleto",
+     "t": "132 BPM, el bombo `I LYMAN` en 1 y 11, la caja en 5 y 13. El segundo bombo cae dos pasos antes de la caja y la empuja, así que el compás ya cojea solo. Todos esos pasos son impares. Recuérdalo, hará falta."
+    },
+    "hats": {
+     "h": "Charles con regla",
+     "t": "Dieciséis golpes iguales. Escucha dos compases: todo está en su sitio y el pie no se mueve. El oído no tiene dónde agarrarse."
+    },
+    "bass": {
+     "h": "Un bajo fuera de la cuadrícula",
+     "t": "La segunda tecla blanca en la octava −1 es un sol, `G2`. Un paso nuevo toma la última nota tocada, así que tócala primero y luego pon 1, 4, 7, 11, 14 y 16. Corrige tres: el paso siete sube a `A#2`, y al final `F2` y `F#2` vuelven al sol por semitonos."
+    },
+    "mix": {
+     "h": "Niveles",
+     "t": "Caja a 60, charles a 50; el bombo sigue a 100 y manda. `DRIVE` 40 espesa, `GAIN` +11 dB levanta. Lo hacemos ahora para que a partir de aquí escuches solo el ritmo."
+    },
+    "velocity": {
+     "h": "Tres fuerzas",
+     "t": "Los charles entre tiempos, en 3, 7, 11 y 15, se quedan a 100. Los de los tiempos, a 70; los pares, a 38. No hace falta girar dieciséis pasos: haz uno, cópialo ([[OCT-]]) y pégalo en los demás, pulsados a la vez ([[OCT+]]).",
+     "tip": "Medido, los charles pares están ahora 13 dB por debajo de los más fuertes. Más que oírlos los notas, y son ellos los que se van a mover."
+    },
+    "swing": {
+     "h": "El swing",
+     "t": "[[SEQ]] + [[K2]] retrasa los pasos pares de todas las pistas. 56 %: 14 ms, y el compás ya se mece. 66 %: 36 ms, casi tresillos, y da saltos. Quédate en 60, que son 23 ms. Bombo y caja están en pasos impares y el swing no los toca; por eso se oye cómo el resto va detrás de ellos."
+    },
+    "own": {
+     "h": "Un poco más para los charles",
+     "t": "Sin [[SEQ]], el mismo [[K2]] cambia solo la pista elegida. Charles al 63 %: van otros 7 ms por detrás del bajo. No suena a error, suena a batería de carne y hueso."
+    },
+    "save": {"h": "Guárdalo", "t": "Para y guarda. El swing y la fuerza se quedan en el patrón, cada patrón tiene los suyos."}
+   },
+   "mistakes": [
+    "Giras el swing y no cambia nada: en la pista solo suenan pasos impares. Pon algo en el 2, el 4 o el 6.",
+    "La pantalla dice `SWING 56%` y no `SWING ALL 56%`: no tienes [[SEQ]] pulsado y se ha movido una sola pista.",
+    "El paso flojo ha ido a parar donde no era, por ejemplo al 3 y al 7. [[HOME+SEQ]] deshace lo pegado."
+   ],
+   "more": [
+    "La caja también en 8 y 16, a 35. Los dos pasos son pares, así que el swing los arrastra: eso ya es una caja de garage.",
+    "Quita el bombo del 11 y ponlo en 5, 9 y 13. No toques lo demás: sale house.",
+    "Pon todo al 54 %. Apenas se oye la diferencia, pero vuelve a 50 y la echarás de menos."
+   ],
+   "takes": {"flat": "Con regla", "even": "Con acentos, sin swing", "result": "Después de la lección"}
+  }
+ }
+}

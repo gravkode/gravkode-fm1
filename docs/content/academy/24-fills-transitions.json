@@ -1,0 +1,237 @@
+{
+ "n": 24,
+ "level": 3,
+ "minutes": 15,
+ "hard": 2,
+ "bpm": 140,
+ "key": "G minor",
+ "from": 23,
+ "steps": [
+  {
+   "id": "tom",
+   "do": ["SEQ = STEP ON", "B8 = D4 HI-HAT", "ALGORITHM +3 = ALGO SYN KICK", "PRESET +5 = PRESET C LYMAN", "W10 W12 W13 W15 W16 = STEP 16 C4", "EDIT = PAGE DRUM, 1 OF 4", "[W13 W15 W16] K1 -10 = LOCK TUNE -10", "SEL = PAGE MIXER, 1 OF 5", "K1 -35 = VOL D4 65", "PLAY = PLAY", "wait 2 bars"]
+  },
+  {
+   "id": "fill",
+   "do": ["SEQ = PAGE SEQ, 1 OF 4", "[W10] ALGORITHM +20 = COND FILL", "[W12] ALGORITHM +20 = COND FILL", "[W13] ALGORITHM +20 = COND FILL", "[W15] ALGORITHM +20 = COND FILL", "[W16] ALGORITHM +20 = COND FILL", "shot 1500"]
+  },
+  {"id": "aside", "do": ["B5 = D1 SYN KICK", "[W4] ALGORITHM +21 = COND NOT FILL", "[W11] ALGORITHM +21 = COND NOT FILL", "wait 1 bars", "[SEL] wait 1700 = FILL OFF"]},
+  {"id": "copy", "do": ["PLAY = STOP", "[HOME] OCT- = COPY PATTERN 7", "[HOME] W8 = PATTERN 8", "[HOME] OCT+ OCT+ = PASTE P7 INTO P8"]},
+  {
+   "id": "break",
+   "do": ["[SEQ] REC = CLEAR D1", "B6 = D2 SNARE", "W1 W5 = STEP 5 G3", "shot 1500", "B2 = S2 6-OP FM 1", "SEL = PAGE MIXER, 1 OF 5", "SEL = PAGE PAN, 2 OF 5", "SEL = PAGE FILTER, 3 OF 5", "[SEQ] K1 +20 = ALL FILTER HP 220", "PLAY = PLAY", "wait 4 bars"]
+  },
+  {
+   "id": "change",
+   "do": ["[HOME] W7 = NEXT PATTERN 7", "wait 2 bars = PATTERN 7", "[HOME] W8 = NEXT PATTERN 8", "[SEL] wait 1100 = FILL OFF", "wait 3 bars", "[HOME] W7 = NEXT PATTERN 7", "[SEL] wait 1100 = FILL OFF", "wait 2 bars"]
+  },
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "result": {
+   "after": "save",
+   "bars": 8,
+   "play": ["wait 1 bars", "[HOME] W8", "[SEL] wait 1100", "wait 4 bars", "[HOME] W7", "[SEL] wait 1100", "wait 3 bars"]
+  },
+  "cut": {"after": "save", "bars": 8, "play": ["wait 1 bars", "[HOME] W8", "wait 4 bars", "[HOME] W7", "wait 3 bars"]},
+  "groove": {"after": "save", "bars": 2},
+  "break": {"after": "save", "bars": 2, "do": ["[HOME] W8"]}
+ },
+ "compare": [["groove", "break"]],
+ "tries": [
+  {"after": "aside", "do": ["SEL = PAGE MIXER, 1 OF 5"]},
+  {"after": "aside", "do": ["PLAY = STOP", "[HOME] OCT- = COPY PATTERN 7", "[HOME] W8 = PATTERN 8", "[HOME] OCT+ = PASTE INTO 8? OCT+ AGAIN"]},
+  {"after": "save", "do": ["[HOME] W7 W8 = CHAIN 7 8"]},
+  {"after": "save", "do": ["[HOME] W8 = PATTERN 8", "SEQ = PAGE SEQ, 1 OF 4", "B5 = D1 SYN KICK", "W15 W16 = STEP 16 C2", "[W15] ALGORITHM +9 = COND 4:4", "[W16] ALGORITHM +9 = COND 4:4"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Філи й живі переходи",
+   "short": "Збивка, що чекає під однією кнопкою, другий патерн для спаду і зміна, яка завжди потрапляє на першу долю.",
+   "goal": "Сховати в патерні філ і викликати його кнопкою [[SEL]], зробити поруч патерн без низу й пройти туди й назад, не зупиняючи музики.",
+   "lead": "Готовий біт ще не виступ. Виступ починається там, де щось зникає і повертається, а перед поверненням хтось попереджає: зараз. Сьогодні попереджаєш ти. Збивка вже лежить у патерні, її не чути, доки не затиснеш кнопку.",
+   "result": "Два такти груву, томи, чотири такти без бочки, де бас втратив дно, малий розганяється, томи ще раз, і все падає назад. Вісім тактів, дві кнопки, жодного пострілу мимо сітки.",
+   "steps": {
+    "tom": {
+     "h": "Томи для збивки",
+     "t": "На [[D4]] досі нічого не було. `C LYMAN` це бочка, але [[D4]] грає її на дві октави вище, і виходить круглий том. П'ять ударів на 10, 12, 13, 15 і 16. Три останні затисни разом і опусти `TUNE` до −10: томи підуть униз. Поки що вони грають щотакту, і це забагато."
+    },
+    "fill": {
+     "h": "Сховай їх",
+     "t": "Затисни крок і поверни [[ALGORITHM]] майже до кінця, до `FILL`. Так із кожним із п'яти. Після останнього томи замовкають: тепер вони чекають на тебе."
+    },
+    "aside": {
+     "h": "Бочка відступає",
+     "t": "Філ не чути, якщо під ним усе гуркоче. Бочкам на 4 і 11 постав `NOT FILL`: вони мовчать, поки звучить філ. Затисни [[SEL]] приблизно на такт. `FILL ON`, томи котяться на вільному місці. Відпусти, і все як було."
+    },
+    "copy": {
+     "h": "Копія для спаду",
+     "t": "[[HOME+OCT-]] копіює сьомий патерн, біла 8 відкриває восьмий, [[HOME+OCT+]] двічі вставляє. Перше натискання питає, друге робить. Філ і збивка малого поїхали в копію теж."
+    },
+    "break": {
+     "h": "Забери дно",
+     "t": "[[SEQ+REC]] стирає бочку. Малий ставимо ще на 1 і 5: замість кроку вдвічі повільніше він тепер марширує. А басові зріж низ: [[SEQ]] + [[K1]] на сторінці `FILTER` мікшера, до `HP 220`. Це лок на всі кроки, і живе він лише в цьому патерні. Послухай чотири такти: на четвертому прийде розгін з минулого уроку.",
+     "tip": "Ручка на екрані лишиться на `OFF`. Так і треба: зрізає лок, а мікшер для всіх інших патернів не змінився."
+    },
+    "change": {
+     "h": "Туди й назад",
+     "t": "Поки один патерн грає, [[HOME]] з білою клавішею ставить інший у чергу. `NEXT PATTERN 7`, і зміна прийде рівно на початку такту, тож квапитися нема куди. Порядок такий: спершу черга, тоді [[SEL]] до кінця такту. Пройди з сьомого у восьмий, почекай три такти й повернись.",
+     "tip": "Томи стоять на другій половині такту. Встигнеш затиснути [[SEL]] до третьої долі, почуєш усі п'ять."
+    },
+    "save": {"h": "Збережи", "t": "Зупини й збережи. Восьмий патерн FM-1 записав сам, коли ти з нього пішов."}
+   },
+   "mistakes": [
+    "Замість філу відкрився мікшер: `PAGE MIXER` з'являється від короткого натискання. Тримай [[SEL]] довше за 0,2 секунди.",
+    "Восьмий патерн порожній: ти натиснув [[OCT+]] один раз і відпустив [[HOME]]. Екран питав `PASTE INTO 8? OCT+ AGAIN` і не дочекався відповіді.",
+    "Повернення нікого не вразило. Спад має бути довшим за один такт, інакше бочки ніхто не встигне захотіти."
+   ],
+   "more": [
+    "Затисни [[HOME]] і натисни білі 7 та 8: `CHAIN 7 8`. Патерни ходитимуть по колу самі, а руки лишаться для [[SEL]].",
+    "У восьмому постав бочку на 15 і 16 з умовою `4:4`. Вона постукає у двері за мить до повернення.",
+    "Спробуй пройти назад без філу. Послухай обидва записи внизу: зміна та сама, а шов чути лише в одному."
+   ],
+   "takes": {"result": "Вісім тактів із філами", "cut": "Ті самі зміни без філів", "groove": "Сьомий: грув", "break": "Восьмий: спад"}
+  },
+  "en": {
+   "title": "Fills and live transitions",
+   "short": "A fill that waits under one button, a second pattern for the break, and a change that always lands on the one.",
+   "goal": "Hide a fill in the pattern and call it with [[SEL]], make a pattern without a low end beside it, and go there and back without stopping the music.",
+   "lead": "A finished beat is not a performance yet. That begins where something goes away and comes back, and somebody gives a warning right before: now. Today the warning is yours. The fill lies in the pattern already. Nobody hears it until you hold a button.",
+   "result": "Two bars of groove, toms, four bars with no kick and a bass that has lost its floor, the snare speeds up, toms again, and everything drops back in. Eight bars, two buttons, not one hit off the grid.",
+   "steps": {
+    "tom": {
+     "h": "Toms for the fill",
+     "t": "[[D4]] has been silent so far. `C LYMAN` is a kick, but [[D4]] plays it two octaves up, and that makes a round tom. Five hits, on 10, 12, 13, 15 and 16. Hold the last three together and bring `TUNE` down to −10: the toms walk downhill. For now they play in every bar, and that is too much."
+    },
+    "fill": {
+     "h": "Hide them",
+     "t": "Hold a step and turn [[ALGORITHM]] almost to its end, to `FILL`. The same for each of the five. After the last one the toms fall silent: from now on they wait for you."
+    },
+    "aside": {
+     "h": "The kick steps aside",
+     "t": "A fill cannot be heard when everything rumbles on beneath it. Give the kicks on 4 and 11 `NOT FILL`: they keep quiet while the fill sounds. Hold [[SEL]] for about a bar. `FILL ON`, and the toms roll through free space. Let go and all is as before."
+    },
+    "copy": {
+     "h": "A copy for the break",
+     "t": "[[HOME+OCT-]] copies pattern seven, white key 8 opens the eighth, [[HOME+OCT+]] twice pastes. The first press asks, the second does it. The fill and the snare roll went along with the copy."
+    },
+    "break": {
+     "h": "Take the floor away",
+     "t": "[[SEQ+REC]] clears the kick. The snare gets steps 1 and 5 as well: it used to walk at half speed, now it marches. Then cut the bottom off the bass: [[SEQ]] + [[K1]] on the mixer's `FILTER` page, up to `HP 220`. That is a lock on every step, and it lives in this pattern only. Listen for four bars: on the fourth comes the roll from the last lesson.",
+     "tip": "The knob on the screen stays at `OFF`. That is right: the lock does the cutting, and the mixer has not changed for the other patterns."
+    },
+    "change": {
+     "h": "There and back",
+     "t": "While one pattern plays, [[HOME]] and a white key put another in the queue. `NEXT PATTERN 7`, and the change comes exactly at the start of a bar, so there is no need to rush. The order is: queue first, then [[SEL]] to the end of the bar. Go from seven to eight, wait three bars and come back.",
+     "tip": "The toms sit in the second half of the bar. Hold [[SEL]] before the third beat and you get all five."
+    },
+    "save": {"h": "Save it", "t": "Stop and save. Pattern eight was written by the FM-1 itself when you left it."}
+   },
+   "mistakes": [
+    "The mixer opened in place of the fill: `PAGE MIXER` comes from a short press. Hold [[SEL]] for longer than 0.2 seconds.",
+    "Pattern eight is empty: you pressed [[OCT+]] once and let go of [[HOME]]. The screen asked `PASTE INTO 8? OCT+ AGAIN` and never got its answer.",
+    "The return impressed nobody. A break has to be longer than one bar, or people have no time to want the kick back."
+   ],
+   "more": [
+    "Hold [[HOME]] and press white 7 and 8: `CHAIN 7 8`. The patterns go round by themselves and your hands are free for [[SEL]].",
+    "In pattern eight put the kick on 15 and 16 with the condition `4:4`. It knocks on the door a moment before the return.",
+    "Try coming back without a fill. Listen to the two recordings below: the change is the same, and you hear the seam in one only."
+   ],
+   "takes": {"result": "Eight bars with fills", "cut": "The same changes, no fills", "groove": "Seven: the groove", "break": "Eight: the break"}
+  },
+  "ru": {
+   "title": "Филлы и живые переходы",
+   "short": "Сбивка, которая ждёт под одной кнопкой, второй паттерн для спада и смена, которая всегда попадает на первую долю.",
+   "goal": "Спрятать в паттерне филл и вызывать его кнопкой [[SEL]], сделать рядом паттерн без низа и пройти туда и обратно, не останавливая музыку.",
+   "lead": "Готовый бит ещё не выступление. Выступление начинается там, где что-то исчезает и возвращается, а перед возвращением кто-то предупреждает: сейчас. Сегодня предупреждаешь ты. Сбивка уже лежит в паттерне, её не слышно, пока не зажмёшь кнопку.",
+   "result": "Два такта грува, томы, четыре такта без бочки, где бас потерял дно, малый разгоняется, томы ещё раз, и всё падает обратно. Восемь тактов, две кнопки, ни одного удара мимо сетки.",
+   "steps": {
+    "tom": {
+     "h": "Томы для сбивки",
+     "t": "На [[D4]] до сих пор ничего не было. `C LYMAN` это бочка, но [[D4]] играет её на две октавы выше, и получается круглый том. Пять ударов на 10, 12, 13, 15 и 16. Три последних зажми вместе и опусти `TUNE` до −10: томы пойдут вниз. Пока они играют в каждом такте, и это слишком."
+    },
+    "fill": {
+     "h": "Спрячь их",
+     "t": "Зажми шаг и поверни [[ALGORITHM]] почти до конца, до `FILL`. Так с каждым из пяти. После последнего томы замолкают: теперь они ждут тебя."
+    },
+    "aside": {
+     "h": "Бочка уступает место",
+     "t": "Филл не слышно, если под ним всё грохочет. Бочкам на 4 и 11 поставь `NOT FILL`: они молчат, пока звучит филл. Зажми [[SEL]] примерно на такт. `FILL ON`, томы катятся по свободному месту. Отпусти, и всё как было."
+    },
+    "copy": {
+     "h": "Копия для спада",
+     "t": "[[HOME+OCT-]] копирует седьмой паттерн, белая 8 открывает восьмой, [[HOME+OCT+]] дважды вставляет. Первое нажатие спрашивает, второе делает. Филл и сбивка малого уехали в копию тоже."
+    },
+    "break": {
+     "h": "Забери дно",
+     "t": "[[SEQ+REC]] стирает бочку. Малый ставим ещё на 1 и 5: раньше он шёл вдвое медленнее, теперь марширует. А басу срежь низ: [[SEQ]] + [[K1]] на странице `FILTER` микшера, до `HP 220`. Это лок на все шаги, и живёт он только в этом паттерне. Послушай четыре такта: на четвёртом придёт разгон из прошлого урока.",
+     "tip": "Ручка на экране останется на `OFF`. Так и нужно: срезает лок, а микшер для остальных паттернов не изменился."
+    },
+    "change": {
+     "h": "Туда и обратно",
+     "t": "Пока один паттерн играет, [[HOME]] с белой клавишей ставит другой в очередь. `NEXT PATTERN 7`, и смена придёт ровно в начале такта, так что спешить некуда. Порядок такой: сначала очередь, потом [[SEL]] до конца такта. Пройди из седьмого в восьмой, подожди три такта и вернись.",
+     "tip": "Томы стоят во второй половине такта. Успеешь зажать [[SEL]] до третьей доли, услышишь все пять."
+    },
+    "save": {"h": "Сохрани", "t": "Останови и сохрани. Восьмой паттерн FM-1 записал сам, когда ты из него ушёл."}
+   },
+   "mistakes": [
+    "Вместо филла открылся микшер: `PAGE MIXER` появляется от короткого нажатия. Держи [[SEL]] дольше 0,2 секунды.",
+    "Восьмой паттерн пуст: ты нажал [[OCT+]] один раз и отпустил [[HOME]]. Экран спрашивал `PASTE INTO 8? OCT+ AGAIN` и не дождался ответа.",
+    "Возвращение никого не впечатлило. Спад должен быть длиннее одного такта, иначе бочку никто не успеет захотеть."
+   ],
+   "more": [
+    "Зажми [[HOME]] и нажми белые 7 и 8: `CHAIN 7 8`. Паттерны пойдут по кругу сами, а руки останутся для [[SEL]].",
+    "В восьмом поставь бочку на 15 и 16 с условием `4:4`. Она постучит в дверь за миг до возвращения.",
+    "Попробуй вернуться без филла. Послушай обе записи внизу: смена та же, а шов слышно только в одной."
+   ],
+   "takes": {"result": "Восемь тактов с филлами", "cut": "Те же смены без филлов", "groove": "Седьмой: грув", "break": "Восьмой: спад"}
+  },
+  "es": {
+   "title": "Fills y transiciones en vivo",
+   "short": "Un fill que espera bajo un botón, un segundo patrón para el break y un cambio que siempre cae en el uno.",
+   "goal": "Esconder un fill en el patrón y llamarlo con [[SEL]], hacer al lado un patrón sin graves e ir y volver sin parar la música.",
+   "lead": "Un ritmo terminado todavía no es una actuación. Eso empieza cuando algo se va y vuelve, y justo antes alguien avisa: ahora. Hoy avisas tú. El fill ya está en el patrón; nadie lo oye hasta que mantienes un botón.",
+   "result": "Dos compases de groove, toms, cuatro compases sin bombo en los que el bajo se queda sin suelo, la caja acelera, otra vez los toms, y todo vuelve a caer. Ocho compases, dos botones, ni un golpe fuera de la cuadrícula.",
+   "steps": {
+    "tom": {
+     "h": "Toms para el fill",
+     "t": "[[D4]] callaba hasta ahora. `C LYMAN` es un bombo, pero [[D4]] lo toca dos octavas más arriba y sale un tom redondo. Cinco golpes, en 10, 12, 13, 15 y 16. Mantén los tres últimos a la vez y baja `TUNE` a −10: los toms van cuesta abajo. De momento suenan en todos los compases, y es demasiado."
+    },
+    "fill": {
+     "h": "Escóndelos",
+     "t": "Mantén un paso y gira [[ALGORITHM]] casi hasta el final, a `FILL`. Lo mismo con los cinco. Tras el último, los toms se callan: ahora te esperan a ti."
+    },
+    "aside": {
+     "h": "El bombo se aparta",
+     "t": "Un fill no se oye si debajo retumba todo. Pon `NOT FILL` a los bombos del 4 y del 11: callan mientras suena el fill. Mantén [[SEL]] más o menos un compás. `FILL ON`, y los toms ruedan por el hueco. Suelta y todo sigue como antes."
+    },
+    "copy": {
+     "h": "Una copia para el break",
+     "t": "[[HOME+OCT-]] copia el patrón siete, la blanca 8 abre el octavo, [[HOME+OCT+]] dos veces lo pega. La primera pulsación pregunta, la segunda lo hace. El fill y el redoble de la caja han ido con la copia."
+    },
+    "break": {
+     "h": "Quita el suelo",
+     "t": "[[SEQ+REC]] borra el bombo. La caja recibe también los pasos 1 y 5: antes caminaba a la mitad, ahora desfila. Y al bajo córtale los graves: [[SEQ]] + [[K1]] en la página `FILTER` del mezclador, hasta `HP 220`. Es un bloqueo en todos los pasos y vive solo en este patrón. Escucha cuatro compases: en el cuarto llega el redoble de la lección anterior.",
+     "tip": "El mando de la pantalla se queda en `OFF`. Es lo correcto: corta el bloqueo, y el mezclador no ha cambiado para los demás patrones."
+    },
+    "change": {
+     "h": "Ida y vuelta",
+     "t": "Mientras suena un patrón, [[HOME]] y una tecla blanca ponen otro en la cola. `NEXT PATTERN 7`, y el cambio llega justo al empezar un compás, así que no hay prisa. El orden es: primero la cola, luego [[SEL]] hasta el final del compás. Pasa del siete al ocho, espera tres compases y vuelve.",
+     "tip": "Los toms están en la segunda mitad del compás. Si mantienes [[SEL]] antes del tercer tiempo, oirás los cinco."
+    },
+    "save": {"h": "Guárdalo", "t": "Para y guarda. El patrón ocho lo ha guardado la propia FM-1 cuando saliste de él."}
+   },
+   "mistakes": [
+    "En lugar del fill se ha abierto el mezclador: `PAGE MIXER` sale con una pulsación corta. Mantén [[SEL]] más de 0,2 segundos.",
+    "El patrón ocho está vacío: has pulsado [[OCT+]] una vez y has soltado [[HOME]]. La pantalla preguntaba `PASTE INTO 8? OCT+ AGAIN` y se quedó sin respuesta.",
+    "El regreso no ha impresionado a nadie. Un break tiene que durar más de un compás; si no, a nadie le da tiempo a echar de menos el bombo."
+   ],
+   "more": [
+    "Mantén [[HOME]] y pulsa las blancas 7 y 8: `CHAIN 7 8`. Los patrones dan vueltas solos y te quedan las manos libres para [[SEL]].",
+    "En el patrón ocho pon el bombo en 15 y 16 con la condición `4:4`. Llama a la puerta un momento antes del regreso.",
+    "Prueba a volver sin fill. Escucha las dos grabaciones de abajo: el cambio es el mismo y la costura se oye solo en una."
+   ],
+   "takes": {"result": "Ocho compases con fills", "cut": "Los mismos cambios sin fills", "groove": "El siete: el groove", "break": "El ocho: el break"}
+  }
+ }
+}

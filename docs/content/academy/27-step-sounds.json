@@ -1,0 +1,227 @@
+{
+ "n": 27,
+ "level": 3,
+ "minutes": 15,
+ "hard": 2,
+ "bpm": 150,
+ "key": "F minor",
+ "from": null,
+ "steps": [
+  {
+   "id": "gun",
+   "do": ["[HOME] W7 = PATTERN 7", "K1 +30 = TEMPO 150", "SELECT +4 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +3 = PRESET UKRAINSK", "SEQ = STEP ON", "W1 W3 W5 W7 W8 W9 W10 W11 W12 W13 W15 W16 = STEP 16 C2", "PLAY = PLAY", "wait 2 bars"]
+  },
+  {"id": "snare", "do": ["[W5] PRESET +11 = STEP 5 I YALTA", "[W13] PRESET +11 = STEP 13 I YALTA", "shot 1500", "wait 1 bars"]},
+  {"id": "hats", "do": ["[W7] PRESET -11 = STEP 7 I KAMIANKA", "[W7] OCT- = COPY STEP 7", "[W9 W15] OCT+ = PASTE 2 STEPS", "wait 1 bars"]},
+  {"id": "ghosts", "do": ["[W8] PRESET +17 = STEP 8 W MARINKA", "[W8] K2 -50 = VELOCITY 50", "[W8] OCT- = COPY STEP 8", "[W10 W16] OCT+ = PASTE 2 STEPS", "wait 2 bars"]},
+  {"id": "mix", "do": ["FX = PAGE HALL, 1 OF 6", "FX = PAGE TAPE, 2 OF 6", "FX = PAGE ECHO, 3 OF 6", "FX = PAGE MASTER, 4 OF 6", "K1 +40 = DRIVE 40", "K4 +20 = GAIN +10 DB"]},
+  {
+   "id": "bass",
+   "do": ["HOME = HOME D1", "OCT- = OCTAVE -1", "SELECT -3 = S2 VA VCF", "PRESET +6 = PRESET I MAIORSK", "W1", "SEQ = STEP ON", "W1 W3 W8 W11 = STEP 11 F2", "[W8] K1 +3 = NOTE G#2", "[W11] K1 -2 = NOTE D#2", "wait 2 bars"]
+  },
+  {
+   "id": "stab",
+   "do": ["W6 W14 = STEP 14 F2", "[W6] K1 +19 = NOTE C4", "[W6] K2 -20 = VELOCITY 80", "[W6] PRESET +14 = STEP 6 I HRODIVKA", "[W6] OCT- = COPY STEP 6", "[W14] OCT+ = PASTE STEP 14", "shot 1500", "wait 2 bars"]
+  },
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "result": {"after": "save", "bars": 4},
+  "one": {"after": "save", "bars": 4, "do": ["SEQ", "[EDIT] W6 W14", "B5", "[EDIT] W5 W7 W8 W9 W10 W13 W15 W16"]}
+ },
+ "compare": [["one", "result"]],
+ "tries": [
+  {"after": "snare", "do": ["[EDIT] W5 = LOCKS CLEARED 5"]},
+  {"after": "snare", "do": ["PRESET +3 = PRESET W LYMAN"]},
+  {"after": "ghosts", "do": ["[W13] PRESET +5 = STEP 13 C MARINKA"]},
+  {"after": "stab", "do": ["B5 = D1 SYN KICK", "PRESET +4 = PRESET I LYMAN"]},
+  {"after": "stab", "do": ["[EDIT] W14 = LOCKS CLEARED 14"]},
+  {"after": "ghosts", "do": ["[SEQ] PRESET +4 = ALL STEPS I LYMAN"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Інші звуки на кроках",
+   "short": "Уся ударна установка на одній доріжці, а на басовій раптом скрегоче FM: у кроку може бути свій пресет.",
+   "goal": "Зібрати ламаний біт із бочки, малого, хетів і привидів на одній [[D1]], а потім вставити чужий звук посеред баса.",
+   "lead": "Старі семплери різали барабанний брейк на шматки й грали їх одним голосом, тож кожен удар обривав попередній. Звідси той нервовий, порізаний звук. Тут можна так само: одна доріжка, один голос, а пресет міняється на кожному кроці.",
+   "result": "150 ударів, одна барабанна доріжка й одна басова. Чути установку з чотирьох інструментів і бас, який двічі на такт говорить чужим голосом. Шість доріжок досі порожні.",
+   "steps": {
+    "gun": {
+     "h": "Дванадцять бочок",
+     "t": "Постав `UKRAINSK` на дванадцять кроків із шістнадцяти, без 2, 4, 6 і 14. Звучить як відбійний молоток. Не лякайся: важливі тут не бочки, а місця, де вони стоять. Зараз ми їх переодягнемо."
+    },
+    "snare": {
+     "h": "Малий замість бочки",
+     "t": "Затисни крок 5 і поверни [[PRESET]]. Відкриється список усіх барабанних пресетів, і вибране дістанеться лише цьому кроку. `I YALTA` на 5, те саме на 13. Молоток уже схожий на біт."
+    },
+    "hats": {
+     "h": "Метал",
+     "t": "У другий бік список теж крутиться, через `OWN SOUND`, тобто власний звук доріжки. Одинадцять клацань ліворуч, і на кроці 7 сидить `I KAMIANKA`. Скопіюй крок і встав на 9 та 15: звук їде разом із ним."
+    },
+    "ghosts": {
+     "h": "Привиди",
+     "t": "На 8 постав `W MARINKA`, інший малий, і прибери силу до 50. Копію на 10 і 16. Тепер на доріжці чотири звуки, і кожен новий удар обриває хвіст попереднього, бо голос один. Це і робить брейк брейком."
+    },
+    "mix": {"h": "Вага", "t": "`DRIVE` 40, `GAIN` +10. Перевантаження склеює різні пресети так, ніби їх зняли з однієї платівки."},
+    "bass": {
+     "h": "Бас між ударами",
+     "t": "`I MAIORSK`, фа на 1 і 3, ля-бемоль на 8, мі-бемоль на 11. Після одинадцятого лишається дірка до кінця такту. Її ми зараз і займемо."
+    },
+    "stab": {
+     "h": "Чужий голос",
+     "t": "На 6 і 14, одразу після малого, постав до другої октави вище. Силу зменш до 80 і дай цьому кроку `I HRODIVKA`: це вже інший двигун, FM замість аналогової моделі. Доріжка одна, а здається, що до баса хтось прийшов."
+    },
+    "save": {"h": "Збережи", "t": "Звуки кроків записані в патерні, поряд із нотами."}
+   },
+   "mistakes": [
+    "Змінилися всі бочки разом: ти крутив [[PRESET]], не тримаючи кроку. Екран писав `PRESET W LYMAN`, а мав би `STEP 5` і назву.",
+    "Крок зіпсовано, і незрозуміло, який пресет там був. [[EDIT]] з білою клавішею повертає йому звук доріжки: `LOCKS CLEARED 5`.",
+    "Хвости обрізані, а тобі потрібна довга тарілка. На цій доріжці її не буде: постав тарілку на [[D4]], там свій голос."
+   ],
+   "more": [
+    "Нічого не тримаючи, поверни [[PRESET]] на [[D1]] до `I LYMAN`. Бочки зміняться, а малий, хети й привиди лишаться собою.",
+    "Дай тринадцятому інший малий: ще п'ять клацань праворуч, `C MARINKA`. Дві долі, два малі, і такт перестає бути квадратним.",
+    "Рахуй: на патерн вистачить 16 різних звуків. Однаковий пресет на трьох кроках займає одне місце."
+   ],
+   "takes": {"result": "Кожному кроку свій звук", "one": "Ті самі кроки, один звук"}
+  },
+  "en": {
+   "title": "Step sounds",
+   "short": "A whole drum kit on one track, and FM grinding in the middle of the bass line: a step can have a preset of its own.",
+   "goal": "Build a chopped break of kick, snare, hats and ghosts on [[D1]] alone, then put somebody else's sound in the middle of the bass.",
+   "lead": "Old samplers chopped a drum break into slices and played them with one voice, so every hit cut the last one short. That is where the nervous, chopped sound comes from. You can do the same here: one track, one voice, and a preset that changes on every step.",
+   "result": "150 BPM, one drum track and one bass track. You hear a kit of four instruments and a bass that speaks in a stranger's voice twice a bar. Six tracks are still empty.",
+   "steps": {
+    "gun": {
+     "h": "Twelve kicks",
+     "t": "Put `UKRAINSK` on twelve steps of sixteen, all but 2, 4, 6 and 14. It sounds like a jackhammer. Do not worry: what matters is not the kicks, it is the places they stand in. We are about to dress them up."
+    },
+    "snare": {
+     "h": "A snare for a kick",
+     "t": "Hold step 5 and turn [[PRESET]]. A list of all the drum presets opens, and what you pick goes to this step alone. `I YALTA` on 5, the same on 13. The hammer already looks like a beat."
+    },
+    "hats": {
+     "h": "Metal",
+     "t": "The list turns the other way too, past `OWN SOUND`, which is the track's own. Eleven clicks to the left, and `I KAMIANKA` sits on step 7. Copy the step and paste it on 9 and 15: the sound travels with it."
+    },
+    "ghosts": {
+     "h": "Ghosts",
+     "t": "On 8 put `W MARINKA`, a different snare, and bring its velocity down to 50. Copies go to 10 and 16. The track holds four sounds now, and every new hit cuts off the tail of the last, because there is one voice. That is what makes a break a break."
+    },
+    "mix": {"h": "Weight", "t": "`DRIVE` 40, `GAIN` +10. The overdrive glues different presets together as if they came off the same record."},
+    "bass": {
+     "h": "Bass between the hits",
+     "t": "`I MAIORSK`, F on 1 and 3, A flat on 8, E flat on 11. After the eleventh there is a hole to the end of the bar. We are going to move into it."
+    },
+    "stab": {
+     "h": "A stranger's voice",
+     "t": "On 6 and 14, right after the snare, put a C more than an octave higher. Bring its velocity down to 80 and give the step `I HRODIVKA`: another engine altogether, FM in place of the analogue model. It is one track, and it sounds as if somebody had walked in on the bass."
+    },
+    "save": {"h": "Save it", "t": "The steps' sounds are written in the pattern, next to the notes."}
+   },
+   "mistakes": [
+    "All the kicks changed at once: you turned [[PRESET]] without holding a step. The screen said `PRESET W LYMAN` where it should have said `STEP 5` and a name.",
+    "A step is spoiled and you cannot tell which preset was there. [[EDIT]] with a white key gives it the track's sound back: `LOCKS CLEARED 5`.",
+    "The tails are cut and you want a long cymbal. It will not happen on this track: put the cymbal on [[D4]], which has a voice of its own."
+   ],
+   "more": [
+    "Holding nothing, turn [[PRESET]] on [[D1]] to `I LYMAN`. The kicks change, and the snare, hats and ghosts stay themselves.",
+    "Give step thirteen another snare: five more clicks to the right, `C MARINKA`. Two backbeats, two snares, and the bar stops being square.",
+    "Keep count: a pattern has room for 16 different sounds. The same preset on three steps takes one place."
+   ],
+   "takes": {"result": "A sound for every step", "one": "The same steps, one sound"}
+  },
+  "ru": {
+   "title": "Другие звуки на шагах",
+   "short": "Вся ударная установка на одной дорожке, а на басовой вдруг скрежещет FM: у шага может быть свой пресет.",
+   "goal": "Собрать ломаный бит из бочки, малого, хэтов и призраков на одной [[D1]], а потом вставить чужой звук посреди баса.",
+   "lead": "Старые сэмплеры резали барабанный брейк на куски и играли их одним голосом, так что каждый удар обрывал предыдущий. Отсюда тот нервный, порезанный звук. Здесь можно так же: одна дорожка, один голос, а пресет меняется на каждом шаге.",
+   "result": "150 ударов, одна барабанная дорожка и одна басовая. Слышна установка из четырёх инструментов и бас, который дважды за такт говорит чужим голосом. Шесть дорожек до сих пор пусты.",
+   "steps": {
+    "gun": {
+     "h": "Двенадцать бочек",
+     "t": "Поставь `UKRAINSK` на двенадцать шагов из шестнадцати, без 2, 4, 6 и 14. Звучит как отбойный молоток. Не пугайся: важны тут не бочки, а места, где они стоят. Сейчас мы их переоденем."
+    },
+    "snare": {
+     "h": "Малый вместо бочки",
+     "t": "Зажми шаг 5 и поверни [[PRESET]]. Откроется список всех барабанных пресетов, и выбранное достанется только этому шагу. `I YALTA` на 5, то же на 13. Молоток уже похож на бит."
+    },
+    "hats": {
+     "h": "Металл",
+     "t": "В другую сторону список тоже крутится, через `OWN SOUND`, то есть собственный звук дорожки. Одиннадцать щелчков влево, и на шаге 7 сидит `I KAMIANKA`. Скопируй шаг и вставь на 9 и 15: звук едет вместе с ним."
+    },
+    "ghosts": {
+     "h": "Призраки",
+     "t": "На 8 поставь `W MARINKA`, другой малый, и убери силу до 50. Копии на 10 и 16. Теперь на дорожке четыре звука, и каждый новый удар обрывает хвост предыдущего, потому что голос один. Это и делает брейк брейком."
+    },
+    "mix": {"h": "Вес", "t": "`DRIVE` 40, `GAIN` +10. Перегруз склеивает разные пресеты так, будто их сняли с одной пластинки."},
+    "bass": {
+     "h": "Бас между ударами",
+     "t": "`I MAIORSK`, фа на 1 и 3, ля-бемоль на 8, ми-бемоль на 11. После одиннадцатого остаётся дыра до конца такта. Её мы сейчас и займём."
+    },
+    "stab": {
+     "h": "Чужой голос",
+     "t": "На 6 и 14, сразу после малого, поставь до больше чем на октаву выше. Силу убавь до 80 и дай этому шагу `I HRODIVKA`: это уже другой движок, FM вместо аналоговой модели. Дорожка одна, а кажется, что к басу кто-то пришёл."
+    },
+    "save": {"h": "Сохрани", "t": "Звуки шагов записаны в паттерне, рядом с нотами."}
+   },
+   "mistakes": [
+    "Изменились все бочки сразу: ты крутил [[PRESET]], не держа шага. Экран писал `PRESET W LYMAN`, а должен был `STEP 5` и название.",
+    "Шаг испорчен, и непонятно, какой пресет там был. [[EDIT]] с белой клавишей возвращает ему звук дорожки: `LOCKS CLEARED 5`.",
+    "Хвосты обрезаны, а тебе нужна длинная тарелка. На этой дорожке её не будет: поставь тарелку на [[D4]], там свой голос."
+   ],
+   "more": [
+    "Ничего не держа, поверни [[PRESET]] на [[D1]] до `I LYMAN`. Бочки изменятся, а малый, хэты и призраки останутся собой.",
+    "Дай тринадцатому другой малый: ещё пять щелчков вправо, `C MARINKA`. Две доли, два малых, и такт перестаёт быть квадратным.",
+    "Считай: на паттерн хватит 16 разных звуков. Одинаковый пресет на трёх шагах занимает одно место."
+   ],
+   "takes": {"result": "Каждому шагу свой звук", "one": "Те же шаги, один звук"}
+  },
+  "es": {
+   "title": "Otros sonidos en cada paso",
+   "short": "Una batería entera en una sola pista y, en medio del bajo, un chirrido de FM: un paso puede tener su propio preset.",
+   "goal": "Montar un break cortado con bombo, caja, charles y fantasmas solo en [[D1]], y luego meter un sonido ajeno en mitad del bajo.",
+   "lead": "Los samplers antiguos troceaban un break y tocaban los pedazos con una sola voz, así que cada golpe cortaba el anterior. De ahí viene ese sonido nervioso, a tijeretazos. Aquí puedes hacer lo mismo: una pista, una voz y un preset que cambia en cada paso.",
+   "result": "150 BPM, una pista de batería y una de bajo. Se oye una batería de cuatro instrumentos y un bajo que dos veces por compás habla con voz ajena. Seis pistas siguen vacías.",
+   "steps": {
+    "gun": {
+     "h": "Doce bombos",
+     "t": "Pon `UKRAINSK` en doce de los dieciséis pasos, todos menos 2, 4, 6 y 14. Suena a martillo neumático. No te asustes: aquí no importan los bombos, importan los sitios donde están. Ahora los vamos a disfrazar."
+    },
+    "snare": {
+     "h": "Una caja en vez de un bombo",
+     "t": "Mantén el paso 5 y gira [[PRESET]]. Se abre una lista con todos los presets de batería, y lo que elijas será solo para ese paso. `I YALTA` en el 5 y lo mismo en el 13. El martillo ya se parece a un ritmo."
+    },
+    "hats": {
+     "h": "Metal",
+     "t": "La lista también gira hacia el otro lado, pasando por `OWN SOUND`, que es el sonido propio de la pista. Once clics a la izquierda y en el paso 7 queda `I KAMIANKA`. Copia el paso y pégalo en 9 y 15: el sonido viaja con él."
+    },
+    "ghosts": {
+     "h": "Fantasmas",
+     "t": "En el 8 pon `W MARINKA`, otra caja, y baja su fuerza a 50. Las copias, en 10 y 16. Ahora la pista tiene cuatro sonidos, y cada golpe nuevo corta la cola del anterior, porque solo hay una voz. Eso es lo que hace que un break sea un break."
+    },
+    "mix": {"h": "Peso", "t": "`DRIVE` 40, `GAIN` +10. La saturación pega los distintos presets como si salieran del mismo disco."},
+    "bass": {
+     "h": "El bajo entre los golpes",
+     "t": "`I MAIORSK`, fa en 1 y 3, la bemol en 8, mi bemol en 11. Después del once queda un hueco hasta el final del compás. Ahí nos vamos a meter."
+    },
+    "stab": {
+     "h": "Una voz ajena",
+     "t": "En 6 y 14, justo después de la caja, pon un do más de una octava por encima. Baja su fuerza a 80 y dale a ese paso `I HRODIVKA`: es otro motor, FM en lugar del modelo analógico. La pista es una sola, y parece que alguien ha entrado a hablar con el bajo."
+    },
+    "save": {"h": "Guárdalo", "t": "Los sonidos de los pasos quedan escritos en el patrón, al lado de las notas."}
+   },
+   "mistakes": [
+    "Han cambiado todos los bombos a la vez: has girado [[PRESET]] sin mantener ningún paso. La pantalla decía `PRESET W LYMAN` cuando debía decir `STEP 5` y un nombre.",
+    "Has estropeado un paso y no sabes qué preset tenía. [[EDIT]] con una tecla blanca le devuelve el sonido de la pista: `LOCKS CLEARED 5`.",
+    "Las colas salen cortadas y tú quieres un plato largo. En esta pista no va a poder ser: pon el plato en [[D4]], que tiene su propia voz."
+   ],
+   "more": [
+    "Sin mantener nada, gira [[PRESET]] en [[D1]] hasta `I LYMAN`. Cambian los bombos, y la caja, los charles y los fantasmas siguen siendo los mismos.",
+    "Dale otra caja al paso trece: cinco clics más a la derecha, `C MARINKA`. Dos golpes, dos cajas, y el compás deja de ser cuadrado.",
+    "Lleva la cuenta: en un patrón caben 16 sonidos distintos. El mismo preset en tres pasos ocupa un solo sitio."
+   ],
+   "takes": {"result": "Un sonido para cada paso", "one": "Los mismos pasos, un solo sonido"}
+  }
+ }
+}
