@@ -44,7 +44,7 @@ The screen says `BLUETOOTH CONNECTED`, and every message from the phone shows at
 
 Notes fly in small bursts a few milliseconds apart. Playing by hand you will not notice; for dense drum rolls the cable is tighter.
 
-Tempo is more interesting. The radio brings the clock's ticks in clumps, and the FM-1 lays them out evenly again. To do that it holds them back, by 120 ms at most. The tempo comes out steady but late. To play hit for hit with a DAW, use the cable or [Link](#link).
+Tempo is more interesting. The radio brings the clock's ticks in clumps, and the FM-1 lays them out evenly again. To do that it holds them back, by 120 ms at most. The tempo comes out much steadier than it arrived, but late, and single hits still wander by about 10 ms (2 ms over the cable). To play hit for hit with a DAW, use the cable or [Link](#link).
 
 ## When it does not connect {#bluetooth-trouble}
 

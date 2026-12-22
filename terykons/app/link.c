@@ -59,14 +59,15 @@ static volatile struct {                     /* for the audio interrupt (link_bl
 
 /* Link's packets are read and answered in the main loop, and a frame of HOME takes it 100 ms and more: with LINK on, the
  * network has its turn between a frame's strips and its terricons too, once a ms at most (a ping answered late puts the
- * others' idea of our clock off by half as much) */
+ * others' idea of our clock off by half as much). (1.7) And with Bluetooth on: its clock was seen up to 190 ms late, more
+ * than ble_clock.c can even out, and notes as late */
 static void input_urgent(void);              /* (1.7; app/knobs.c) */
 static void link_yield(void)
 {
     input_urgent();                          /* PLAY and the keys, between a frame's strips and its terricons */
     static uint32_t at;
     const uint32_t now = plat_ms();
-    if (!link.r.on || now == at)
+    if (!(link.r.on || app_ble_on()) || now == at)
         return;
     at = now;
     plat_yield();

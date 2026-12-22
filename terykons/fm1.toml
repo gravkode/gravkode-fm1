@@ -35,6 +35,10 @@ ir_pass = "tools/ir_same.py"   # (0.67) inline local Plaits RAM helpers: the che
 # of 7,936, the radio's among them) and the second core's stay as they were. (1.7) 5,272 B at its worst: the effects,
 # should the second core stop answering; a quarter over that kept
 main_stack = 6656
+# (1.7) functions that call themselves, by their sources: an operator envelope's level at the release asks for its level at
+# the gate's end, once; std::sort of a chord's 4 notes never splits (5 or fewer are sorted in place)
+stack_bounds = ["_ZN6plaits2fm8EnvelopeILi4ELb0EE14RenderAtSampleEff=2", "_ZN6plaits2fm8EnvelopeILi4ELb1EE14RenderAtSampleEff=2",
+                "_ZNSt3__16__sortIRNS_6__lessIffEEPfEEvT0_S5_T_=1"]
 
 o2 = [
     "dsp/grav_engine.c",
