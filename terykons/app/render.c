@@ -176,7 +176,8 @@ static grav_bus_t current_bus(void)
         .glue = bus_knob[BUS_GLUE], .attack = bus_knob[BUS_ATTACK], .release = bus_knob[BUS_RELEASE],
         .mix = bus_knob[BUS_MIX], .freq = bus_knob[BUS_FREQ],
         .band = {(int8_t)(bus_knob[BUS_LOW] - BUS_FLAT), (int8_t)(bus_knob[BUS_MID] - BUS_FLAT),
-                 (int8_t)(bus_knob[BUS_HIGH] - BUS_FLAT)}
+                 (int8_t)(bus_knob[BUS_HIGH] - BUS_FLAT)},
+        .gain = bus_knob[BUS_GAIN]
     };
     return bus;
 }

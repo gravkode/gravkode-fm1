@@ -113,7 +113,7 @@ MAGIC, DRUM_MAGIC, SONG_MAGIC = 0x53455132, 0x44524D31, 0x31474E53
 TRACK_BYTES = 4 + STEPS * 8
 AT_TRACKS, AT_DRUM_MAGIC, AT_NLOCKS, AT_LOCKS, AT_SC = 8, 4136, 4140, 4144, 6192
 SIZE_V018, SIZE_V067, SIZE = 4140, 6192, 6240
-OWN_MAX, OWN_SIZE, SND_BYTES, MASTER_BYTES = 1696, 1645, 198, 11
+OWN_MAX, OWN_SIZE, SND_BYTES, MASTER_BYTES = 1696, 1645, 198, 12
 FLAG_TEMPO, FLAG_FX = 1, 2
 
 
@@ -790,7 +790,7 @@ class Mix:
 class Master:
     """(1.7) FX's MASTER, GLUE and EQ pages. attack, release, freq as the knobs' 0..100 (release 100: AUTO); low, mid, high
     in dB, -12..+12 by halves. As it comes: off and flat."""
-    REST = dict(drive=0, warmth=40, blend=75, glue=0, attack=81, release=100, mix=100, low=0.0, mid=0.0, high=0.0, freq=50)
+    REST = dict(drive=0, warmth=40, blend=75, glue=0, attack=81, release=100, mix=100, low=0.0, mid=0.0, high=0.0, freq=50, gain=0.0)
 
     def __init__(self, **k):
         if set(k) - set(self.REST):
@@ -800,10 +800,11 @@ class Master:
     @classmethod
     def parse(cls, d):
         k = dict(zip(cls.REST, d))
-        return cls(**{**k, **{b: k[b] / 2 - 12 for b in ("low", "mid", "high")}})
+        return cls(**{**k, **{b: k[b] / 2 - 12 for b in ("low", "mid", "high")}, "gain": k["gain"] / 2})
 
     def to_bytes(self):
-        return bytes(round((getattr(self, k) + 12) * 2) if k in ("low", "mid", "high") else getattr(self, k) for k in self.REST)
+        return bytes(round((getattr(self, k) + 12) * 2) if k in ("low", "mid", "high") else round(2 * self.gain) if k == "gain" else getattr(self, k)
+                     for k in self.REST)
 
     def check(self):
         for k in self.REST:
@@ -811,6 +812,9 @@ class Master:
             if k in ("low", "mid", "high"):
                 if not -12 <= v <= 12 or v * 2 % 1:
                     raise FormatError(f"master {k} {v}: -12..+12 dB by halves")
+            elif k == "gain":
+                if not 0 <= v <= 12 or v * 2 % 1:
+                    raise FormatError(f"master gain {v}: 0..+12 dB by halves")
             else:
                 _range(v, 0, 100, f"master {k}")
 
@@ -820,7 +824,7 @@ class Master:
 
 class Own:
     """a pattern's own sounds and mixer (HOME's PATTERN page: SOUND, MIXER THIS PATTERN'S), 1645 bytes more in its file;
-    (1.7) its own MASTER, GLUE and EQ (EFFECT's +MASTER), 11 more, which 1.3 .. 1.6 leave alone.
+    (1.7) its own MASTER, GLUE and EQ (EFFECT's +MASTER), 12 more, which 1.3 .. 1.6 leave alone.
     Own(sounds=[8 Sound], voices=[1, 1, 1, 1]), Own(mixer=[8 Mix]), Own(master=Master(...)), one or more of them. Read back:
     None where not its own.
     preset, edited: the names its sounds are shown with (-1: CUSTOM)."""

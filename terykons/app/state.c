@@ -136,10 +136,12 @@ typedef struct {
      * chain_at, in order (under two: none) */
     uint8_t chain_n;
     uint8_t chain_at[16];
-    uint8_t chain_reserved[3];           /* (1.4) [0]: BUS_SAVED, osc[], mod[], env[] above the master bus's */
+    uint8_t chain_reserved[3];           /* (1.4) [0]: BUS_SAVED, osc[], mod[], env[] above the master bus's;
+                                          * (1.7) [1]: BUS_GAIN_SAVED, env[2] its GAIN (until 1.6 whatever was there) */
     perf_bank_t performance;
 } settings_t;
 #define BUS_SAVED 0x14u
+#define BUS_GAIN_SAVED 0x17u
 #define SET_SIZE_012 20                  /* the record as 0.12 saved it: up to sky (a byte reserved then) */
 #define SET_SIZE_013 32                  /* as 0.13..0.15 saved it: up to fx_reserved[] (one sound) */
 #define SET_SIZE_016 56                  /* as 0.16 saved it: up to trk_reserved[] (no drums) */
@@ -343,6 +345,7 @@ enum {
 };
 #define IS_PERF(p) ((p) == PAGE_LIVE || (p) == PAGE_MAP)
 #define IS_BUS_PAGE(p) ((p) == PAGE_GLUE || (p) == PAGE_EQ)
+#define IS_BUS_KNOB(p, i) (IS_BUS_PAGE(p) || ((p) == PAGE_MASTER && (i) == 3u))   /* (1.7) MASTER's K4, GAIN */
 #define IS_FX_PAGE(p) (((p) >= PAGE_FX_HALL && (p) <= PAGE_FX_ECHO) || (p) == PAGE_MASTER || IS_BUS_PAGE(p))
 #define IS_HOME_PAGE(p) ((p) == PAGE_HOME || (p) == PAGE_TEMPO || (p) == PAGE_PATTERN || \
                          (p) == PAGE_SONG)   /* HOME's button's */

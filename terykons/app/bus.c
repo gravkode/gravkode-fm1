@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MPL-2.0
- * (1.4) The master bus's knobs (dsp/bus.h), FX's GLUE and EQ: the song's, as MASTER's. Their pages: bus_page.c */
+ * (1.4) The master bus's knobs (dsp/bus.h), FX's GLUE and EQ, (1.7) MASTER's GAIN: the song's, as MASTER's. Their pages: bus_page.c */
 static void tenths_text(int32_t v, char *t)
 {
     int_text(v / 10, t);
@@ -24,8 +24,8 @@ static void bus_text(uint32_t k, uint32_t v, char *t)
         else
             tenths_text((hz + 50) / 100, t);
         text_cat(t, hz < 995 ? " HZ" : " KHZ");
-    } else if (k >= BUS_LOW) {               /* -12 .. +12 DB, a half each */
-        const int32_t half = (int32_t)v - (int32_t)BUS_FLAT, a = half < 0 ? -half : half;
+    } else if (k >= BUS_LOW) {               /* -12 .. +12 DB, a half each; GAIN from 0 */
+        const int32_t half = (int32_t)v - (k == BUS_GAIN ? 0 : (int32_t)BUS_FLAT), a = half < 0 ? -half : half;
         if (half) text_cat(t, half < 0 ? "-" : "+");
         int_text(a / 2, t + (half ? 1 : 0));
         if (a & 1) text_cat(t, ".5");

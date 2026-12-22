@@ -26,27 +26,40 @@ bank fixes MORPH).
 ## Loudness, where it comes from
 
 - VOL is a square: 100 is 0 dB, 80 -3.9, 60 -8.9, 40 -16. Nothing goes over 100, so the balance is made by turning the loud ones down.
-- A synth voice peaks at -23 .. -16 dB, a kick at -10. **Turn the kick down (VOL 60 to 70), the synths stay near 100.**
-- A kick's DRIVE is the main source of weight: 0 -> 60 -> 90 is -28, -19, -15.5 LUFS at the same peak or so. DECAY 60 with DRIVE 60: -16.6.
+- A synth voice peaks at -23 .. -16 dB, KICK at -10, SYN KICK at -13.
+- KICK's DRIVE adds loudness, no body (see the low end): 0 -> 60 -> 90 is -28, -19, -15.5 LUFS at the same peak or so.
 - FM basses are 5 to 8 dB louder than the analogue engines: LEADERTAPE, MOOGER LOW, SYN-BASS 2, S.BAS 27.7, MORHOL TB1; E.PIANO 1 and
   WINTRHODES too. VA VCF, ANALOG are quieter: help them with SUB (100 adds 1.5 dB and all the bottom).
 - A track's DRIVE keeps its level (it fills the sound, no louder). MASTER's DRIVE does too: at 35 to 40 (MIX 80 to 100) it takes 4 to 5 dB off
   the peaks at the same loudness.
 - GLUE keeps the level on an open mix only. On one already dense it takes 2 to 3 dB of loudness away and lets the attacks through (a higher crest)
   with a slow ATTACK (46 to 60); with a fast one (10 to 28) it gains a little and lowers the peaks. Measure with it at 0 first.
-- So the gain is made last, by **EQ: all three bands up together** (LOW +6, MID +8, HIGH +8), after DRIVE and GLUE made the room.
-  The bands do not meet: LOW is a shelf under 120 Hz, HIGH one over 7 kHz, MID a bell narrower than one expects; put MID FREQ where the mix lacks
-  (66 is 1.7 kHz, 38 about 680 Hz). 50 is about 1 kHz.
 - The output bends softly over -6 dB (a limiter with a knee), so it never clips hard; still keep the true peak at -3 or lower.
 
-Aim (the 1.6 demos were all at -22 .. -23 LUFS): club -15 to -16, electro -15, hard techno -13 to -14, acid -14 to -15, ambient -19 to -21.
+**The gain is made last and clean: MASTER's GAIN** (`Master(gain=7.5)`, 0 to +12 dB, after GLUE and EQ). The first round of 1.7.0 made it by EQ,
+all three bands up by 8 to 12 dB, and by DRIVE 40 to 92. The user heard it at once: an overloaded top and middle, no body in the kick and the
+bass. The three bands do not meet: LOW is a shelf under 120 Hz, HIGH one over 7 kHz, MID a narrow bell, so 120 to 500 Hz stayed behind. So:
+
+- **EQ is for colour, +-3 dB at most.** MASTER's DRIVE 15 to 30, GLUE 0 to 35 with a slow ATTACK (40 to 60): the crest stays at 10 to 13.
+- GAIN 6 to 10 then gives club -14 to -15, electro and acid -14 to -15, hard techno -13.5 to -14.5, ambient -19 to -21 LUFS.
+- LUFS is not the aim, the balance is. If it takes DRIVE to get there, stay quieter.
+
+## The low end, first of all
+
+- **KICK is nearly a sine at its note**: 90 to 180 Hz stay 12 dB under 45 to 90 whatever its knobs do (DRIVE 95, PUNCH 100: the same). One
+  hears it on a subwoofer only. **SYN KICK has a body**: at TUNE 45, TONE 80, DECAY 60 to 70, PUNCH 70, SWEEP 48, CLICK 62 the two bands are
+  -2 and -5 dB. DECAY longer: more bottom (80: -1, -8.5), PUNCH and SWEEP up: more body. Its DRIVE does nothing but leave an offset: 0.
+- SYN KICK peaks at -13 dB, 26 LUFS under: VOL 100, and everything else comes down around it (synths 55 to 70, hats 40 to 50, claps 55 to 60).
+- The bass has to be heard at 90 to 250 Hz too, not only felt: SUB for the bottom, DRIVE TUBE, a CUTOFF that lets the second to fifth harmonics by;
+  one that lets 350 to 1400 by is in the way of everything.
+- Ducking makes room for the kick; without the 90 to 250 of either there is nothing to make room for.
 
 ## Balance
 
-Bands (dB of all the energy, from 20, 45, 90, 180, 350, 700, 1.4k, 2.8k, 5.6k, 11k Hz) a full club mix has, about:
-`-11 -3 -8 -11 -13 -14 -16 -19 -20 -27`. The simulator's usual faults: too little at 90 to 350 (give the bass harmonics: DRIVE TUBE or DIRTY, a
-higher filter; a chord's root at C3 to G3), a hole at 1.4 to 5 k (the clap's body, a chord's filter, noise), too much at 350 to 1.4k (pads).
-Ambient is darker: more 45 to 350, soft over 5 k.
+`studio.py render` prints the balance against nine records the user goes by (`off`, a `!` where it is too far). Dance pieces must have none
+from 45 Hz to 11 kHz in their main parts; a breakdown, an intro may. dB of all the energy from 20, 45, 90, 180, 350, 700, 1.4k, 2.8k, 5.6k, 11k Hz:
+`-9 -3 -8 -12 -15 -16.5 -16.5 -18.5 -19.5 -27`. (Under 45 Hz the records differ by 14 dB, by their key: a kick on G#1 has nothing there.)
+Ambient is darker and has more at 90 to 700; soft over 5 k. The first round had 5 to 7 dB too much at 350 to 1.4k, 5 to 8 over 5k, 4 too little at 90.
 
 Kick and bass share one key. A drum's TUNE is half a semitone a step: KICK CLUB at TUNE 40 is G1 +35 cents, SYN KICK CLUB at 40 G1 +10,
 KICK INDUSTRIAL at 42 A1 -40; two steps a semitone. Low end mono (WIDTH, SPREAD on the bass 0); width on chords, pads, leads, hats by PAN.
@@ -84,3 +97,9 @@ Light: SPEECH, SYN KICK 1; ANALOG, NOISE, VA VCF, CHIPTUNE 2. Each voice with DR
 - A hat's SDRIVE 40 to 60 adds about 5 dB and air (as a step's lock it is called `sweep`).
 - There is no portamento: SLIDE glides locks only. A 303's slide: on ANALOG, a step without a note under a held one, with a DETUNE lock and SLIDE 1
   (acid-techno/acid303.py does it), or a long note held under a short one.
+
+## More that was found (ELECTRO)
+
+`p.fx` returns a copy: change it and assign it back. STRING MCH sounds two octaves above its note. SEND goes in mono. KICK INDUSTRIAL has LEVEL 41 in its
+bank. SPEECH peaks near -10 dB. HI-HAT with TONE 40, NOISE 0, CLEAN 100 is a cowbell one can tune. NOISE INIT through BP with a CUTOFF SLIDE is a good
+riser. TERRAIN with SLIDE on TIMBRE is a growl bass.

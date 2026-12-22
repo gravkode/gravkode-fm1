@@ -233,7 +233,7 @@ static void knob_page(uint32_t page, uint32_t i, knob_t *k)
         k->frac = (v - lo) * 25600 / ((int)sc_max(q) - lo);
         return;
     }
-    if (IS_BUS_PAGE(page)) {          /* (1.4) */
+    if (IS_BUS_KNOB(page, i)) {       /* (1.4) */
         const uint32_t q = bus_index(page, i), v = bus_knob[q];
         k->name = PARAM_NAME[page][i];
         bus_text(q, v, k->value);
@@ -471,7 +471,7 @@ static void knob_get(uint32_t i, knob_t *k)
         return;
     }
     knob_page(page, slot, k);
-    if (i == 3u && (active_page == PAGE_FX_TAPE || active_page == PAGE_FX_ECHO || active_page == PAGE_MASTER))
+    if (i == 3u && (active_page == PAGE_FX_TAPE || active_page == PAGE_FX_ECHO))
         k->name = "HALL";
     if (i == 3u && active_page == PAGE_CHARACTER)   /* (0.71) SUB's LEVEL */
         k->name = "SUB";
@@ -522,7 +522,7 @@ static uint32_t dial_count(void)
     }
     if (active_page == PAGE_TEMPO || (active_page == PAGE_HOME && ui.step_mode))
         return ui.step_held < 0 ? 4u : 3u;
-    return IS_SC_PAGE(active_page) || IS_BUS_PAGE(active_page) || fourth_target(active_page, &page, &slot) ? 4u : 3u;
+    return IS_SC_PAGE(active_page) || IS_BUS_KNOB(active_page, 3u) || fourth_target(active_page, &page, &slot) ? 4u : 3u;
 }
 
 static void dials_sync(void)

@@ -69,7 +69,7 @@ def piece():
 
     alarm = groove.copy()                                           # 4: the alarm, eight bars
     s = alarm["S4"]
-    alarm.own.mixer[3].vol = 76
+    alarm.own.mixer[3].vol = 52
     s.clear()
     s.speed, s.length = "1/4", 32
     for k, n in enumerate("D#5 E5 D#5 E5 D#5 E5 F#5 E5 D#5 E5 F#5 E5".split()):
@@ -80,7 +80,7 @@ def piece():
     down = groove.copy()                                            # 5: the breakdown, eight bars: the melody whole, its roots held
     for t in ("S1", "S2", "S3", "D1", "D2", "D3", "D4"):
         down[t].clear()
-    for t, v in ((0, 66), (1, 70), (3, 54)):                        # (it steps back, so that the drop is the louder)
+    for t, v in ((0, 54), (1, 84), (3, 45)):                        # (it steps back, so that the drop is the louder)
         down.own.mixer[t].vol = v
     down.fx = Fx(hall=36, hall_time=68, tone=48, diffuse=80, mod=50, echo=30, echo_time="1/8.", feedback=50, quality="VINTAGE")
     s = down["S4"]
@@ -122,13 +122,13 @@ def piece():
         bar = i // 8
         if bar < 2 and i % 2 or bar == 7 and i % 8 > 3:
             continue
-        q.hit(i, 80 + i * 45 // 60, tune=44 + i // 3, decay=34 - i // 5, vol=66,
+        q.hit(i, 80 + i * 45 // 60, tune=44 + i // 3, decay=34 - i // 5, vol=50,
               ratchet=1 if bar < 4 else 2 if bar < 6 else 4 if bar < 7 else 6)
     k = build["D1"]
     k.speed, k.length = "1/8", 64
     for i in range(0, 48):
         if i % 2 == 0 or i >= 32:
-            k.hit(i, 100 + i // 2, tone=min(92, 40 + i), decay=30, vol=54)
+            k.hit(i, 100 + i // 2, tone=min(92, 40 + i), decay=40, vol=92)
     h = build["D3"]
     h.clear()
     h.length = 1
@@ -137,15 +137,15 @@ def piece():
     s.speed, s.length = "1/4", 32
     s.lock_all(attack=0, sustain=80, release=10, send=50)
     for k_, n in enumerate("D#5 E5 D#5 E5 F#5 E5 D#5 E5 D#5 E5 F#5 A5".split()):
-        s.play(2 * k_ if k_ < 8 else 8 + k_, n, 100 + 2 * k_, 2 if k_ < 8 else 1, cutoff=52 + 3 * k_, vol=56 + 2 * k_)
-    s.play(20, "G#4", 100, 10, sound=("NOISE", "INIT"), timbre=100, morph=14, harmonics=85, attack=60, sustain=100, release=2, cutoff=44, vol=58)
+        s.play(2 * k_ if k_ < 8 else 8 + k_, n, 100 + 2 * k_, 2 if k_ < 8 else 1, cutoff=52 + 3 * k_, vol=44 + 2 * k_)
+    s.play(20, "G#4", 100, 10, sound=("NOISE", "INIT"), timbre=100, morph=14, harmonics=85, attack=60, sustain=100, release=2, cutoff=44, vol=44)
     s.lock(21, cutoff=100, slide=8)
     b = build["S2"]
     b.clear()
     b.speed, b.length = "1/4", 32
     b.lock_all(attack=2, decay=80, sustain=88, release=4)
     for i, n, ln, c in ((0, "C#2", 8, 46), (8, "C#2", 8, 52), (16, "A1", 8, 58), (24, "A1", 6, 66)):
-        b.play(i, n, 104, ln, cutoff=c, vol=72 + i // 2)
+        b.play(i, n, 104, ln, cutoff=c, vol=78 + i // 2)
     f = build["S1"]
     f.clear()
     f.speed, f.length = "1/16", 64
@@ -157,7 +157,7 @@ def piece():
 
     drop = groove.copy()                                            # 7: the drop: the melody as a stab, the rumble on its roots
     s = drop["S4"]
-    drop.own.mixer[3].vol = 98
+    drop.own.mixer[3].vol = 63
     theme(s)
     s.step[58].cond = s.step[61].cond = "1:2"                       # (its end: down, then up)
     s.play(57, "F#5", 116, 2, cutoff=76, cond="2:2")
@@ -193,5 +193,4 @@ def piece():
     song = Song([Row(1, 1, "S2 S4 D2 D4"), Row(1, 1, "S4 D4"), Row(1, 2), Row(2, 2, "S4"), Row(2, 1), Row(3, 1), Row(4, 2),
                  Row(5, 1, "D2 D3"), Row(5, 1), Row(6, 1), Row(7, 4), Row(8, 2), Row(7, 2), Row(4, 1), Row(1, 2), Row(1, 1, "S2 D1 D3 D4")], at_end="STOP")
     master = a.piece().master
-    master.attack = 14
     return Piece("HARD TECHNO", "SONG", "REDLINE", pats, master, song=song, about=__doc__, tail=5.0)

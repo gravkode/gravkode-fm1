@@ -64,7 +64,7 @@ class Files(unittest.TestCase):
         for own in (Own(master=m), Own(sounds=p.own.sounds, mixer=p.own.mixer, master=m)):
             p.own = own
             self.same(p.to_bytes())
-            self.assertEqual(len(p.to_bytes()), 7896)
+            self.assertEqual(len(p.to_bytes()), 7897)
             self.assertEqual(Pattern.parse(p.to_bytes()).own.master.__dict__, m.__dict__)
 
     def test_every_byte_kept(self):
@@ -173,7 +173,7 @@ class Simulator(unittest.TestCase):
         return text
 
     def test_the_firmwares_own(self):
-        """patterns the firmware wrote (its five demos; one with all four parts of its own; a song) come back the same"""
+        """patterns the firmware wrote (its five demos, everything of their own; a song) come back the same"""
         with tempfile.TemporaryDirectory() as t:
             self.run_sim(FlashImage(), "demos_new 1\npower\nwait 1500\nexpect bank_live 5\nflash_dump out:demos.bin\n", t)
             img = FlashImage.load(Path(t) / "demos.bin")
@@ -181,17 +181,18 @@ class Simulator(unittest.TestCase):
             for n, p in img.patterns().items():
                 self.assertEqual(p.to_bytes(), img.pattern_bytes(n))
                 self.assertTrue(p.own_tempo and p.fx)
-            self.run_sim(img, "wait 600\ntap HOME\ntap HOME\nwait 60\nturn K1 1\nturn K2 1\nwait 60\nexpect own_parts 15\n"
+            self.run_sim(img, "wait 600\ntap HOME\ntap HOME\nwait 60\nturn K1 1\nturn K2 1\nwait 60\nexpect own_parts 31\n"
                               "tap SAVE\nwait 1500\n" + pf.SONG_PAGE.replace("tap HOME\ntap HOME\ntap HOME", "tap HOME") +
                          "key 4 down 100 0\nwait 30\nkey 4 up\nwait 30\nkey 0 down 100 0\nwait 30\nkey 0 up\nwait 30\n"
                          "tap SAVE\nwait 300\nflash_dump out:own.bin\n", t)
             img = FlashImage.load(Path(t) / "own.bin")
             d = img.pattern_bytes(1)
-            self.assertEqual(len(d), 7896)               # (1.7: MASTER's place, empty here)
+            self.assertEqual(len(d), 7897)               # (1.7: a demo has everything of its own, MASTER too)
             p = Pattern.parse(d)
             self.assertEqual(p.to_bytes(), d)
-            self.assertEqual([pf.ENGINE_NAMES[s.engine] for s in p.own.sounds[4:]], ["KICK", "SNARE", "HI-HAT", "HI-HAT"])
-            self.assertEqual(p.own.voices, [1, 1, 1, 1])
+            was = FlashImage.load(Path(t) / "demos.bin").patterns()[1]
+            self.assertEqual([s.engine for s in p.own.sounds], [s.engine for s in was.own.sounds])
+            self.assertEqual(p.own.master.to_bytes(), was.own.master.to_bytes())
             self.assertEqual([r.pattern for r in img.song().rows], [3, 1])
 
     def test_composed_plays(self):

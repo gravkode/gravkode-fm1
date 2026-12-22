@@ -6,7 +6,7 @@
     pack.py write                 the pieces named in factory.json into ../app/factory_packed.h
     pack.py check                 that file is what they give, and unpacks to them
 
-A pattern as it is saved (6,240 bytes) and what it owns after it (its sounds, mixer, MASTER: 1,656) are put in another
+A pattern as it is saved (6,240 bytes) and what it owns after it (its sounds, mixer, MASTER: 1,657) are put in another
 order first, like by like: each track's steps a column at a time (all its ONs, all its notes ..), the locks' four bytes
 likewise and only as many as there are. Then what came before is told by where and how long, the rest byte by byte.
 
@@ -26,7 +26,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "app" / "factory_packed.h"
-PAT, OWN, LOCKS_AT, SC_AT, TRACK = 6240, 1656, 8 + 8 * 516 + 8, 6240 - 48, 516
+PAT, OWN, LOCKS_AT, SC_AT, TRACK = 6240, 1657, 8 + 8 * 516 + 8, 6240 - 48, 516
 
 
 def columns(raw):

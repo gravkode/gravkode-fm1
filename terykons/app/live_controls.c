@@ -4,7 +4,7 @@ static const char *const perf_names[] = {"MORPH", "FILTER", "SPACE", "HEAT"};
 static void perf_label(unsigned dest, char *s)
 {
     static const char *const tr[] = {"VOL", "SEND", "PAN", "TIMBRE", "MORPH", "DRIVE"};
-    static const char *const fx[] = {"HALL", "TIME", "ECHO", "FEEDBACK", "DRIVE", "WARMTH", "BLEND", "DJ FILTER"};
+    static const char *const fx[] = {"HALL", "TIME", "ECHO", "FEEDBACK", "DRIVE", "WARMTH", "MIX", "DJ FILTER"};
     s[0] = 0;
     if (dest >= PF_HALL) { text_cat(s, fx[dest-PF_HALL]); return; }
     unsigned t = dest < PF_CUT ? dest % 8 : dest % 4;
@@ -122,7 +122,7 @@ static void perf_key(unsigned w)
             perf.on ^= 1;
             perf_publish();
         }
-        app_say("LIVE", perf.on ? "ON" : "BYPASS");
+        app_say("LIVE", store ? "RESET" : perf.on ? "ON" : "BYPASS");
     } else if (w == 3) {
         active_page = active_page == PAGE_LIVE ? PAGE_MAP : PAGE_LIVE;
         page_said();

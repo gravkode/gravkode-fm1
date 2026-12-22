@@ -1,6 +1,7 @@
 # (0.70) K4 where it turned nothing before: HOME's terricons SPEED (their K1..K3 are TEMPO's), ARP 2 the arp's RATE,
 # the mixer's PAN and FILTER the track's VOL, MASTER HALL (as TAPE and ECHO), GLO's pages their tabs (GLO .. DEBUG,
 # no round). HOME + K4 still the patterns.
+listen
 wait 800
 expect page 8
 turn K4 1
@@ -32,9 +33,20 @@ tap FX
 tap FX
 tap FX
 expect page 27
+# (1.7: MASTER's K4 is GAIN, half a dB a step; HALL until 1.6)
 expect fx0 0
+expect master.11 0
 turn K4 7
-expect fx0 7
+expect fx0 0
+expect master.11 7
+said GAIN +3.5 DB
+turn K4 30
+expect master.11 24
+said GAIN +12 DB
+turn K4 -30
+expect master.11 0
+said GAIN 0 DB
+turn K4 7
 wait 700
 shot k4-master.png
 tap GLO

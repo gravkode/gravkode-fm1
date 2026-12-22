@@ -9,7 +9,7 @@ float grav_bus_freq(uint32_t v) { return 200.0f * fm_exp2f(0.04643856f * (float)
 
 /* GLUE. One gain for both sides, from the louder of them: a peak every GLUE_STEP samples with the lows held back (a
  * kick does not duck the whole mix), a soft knee, the level followed up by ATTACK and down by RELEASE in decibels,
- * the gain straight between the steps. GLUE lowers the threshold, steepens the ratio (2:1 to 4:1) and makes up what a
+ * the gain straight between the steps. GLUE lowers the threshold, steepens the ratio (2:1 to 3:1) and makes up what a
  * mix at GLUE_LEVEL loses: about as loud all the way round */
 #define GLUE_STEP 8u
 #define GLUE_KNEE 10.0f
@@ -176,8 +176,23 @@ static PLAT_RAM_CODE __attribute__((noinline)) void eq_run(uint32_t k, float *l,
     eq[k].s[1][1] = fm_fabsf(b2) < 1e-20f ? 0.0f : b2;
 }
 
+/* (1.7) GAIN: gliding in about 11 ms, straight inside a chunk; at 0 dB gone by */
+static float bus_gain = 1.0f;
+static PLAT_RAM_CODE __attribute__((noinline)) void gain_run(float to, float *l, float *r, uint32_t count)
+{
+    float g = bus_gain;
+    const float next = fm_fabsf(to - g) < 0.0005f ? to : g + (to - g) * 0.05f, dg = (next - g) / (float)count;
+    for (uint32_t j = 0; j < count; ++j) {
+        g += dg;
+        l[j] *= g;
+        r[j] *= g;
+    }
+    bus_gain = next;
+}
+
 static void bus_reset(void)
 {
+    bus_gain = 1.0f;
     memset(eq, 0, sizeof eq);
     glue_off();
 }
@@ -222,4 +237,6 @@ static void bus_run(const grav_bus_t *b, float *l, float *r, uint32_t count)
         }
         PLAT_FAR(eq_run)(k, l, r, count);
     }
+    if (b->gain || bus_gain != 1.0f)
+        PLAT_FAR(gain_run)(b->gain ? fm_db2lin(0.5f * (float)b->gain) : 1.0f, l, r, count);
 }

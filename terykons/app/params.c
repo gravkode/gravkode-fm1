@@ -75,7 +75,10 @@ static uint32_t chr_base(uint32_t page)
 }
 
 /* (1.4) the master bus's knob (BUS_*) under K1..K4 on GLUE and EQ */
-static uint32_t bus_index(uint32_t page, uint32_t i) { return (page == PAGE_EQ ? (uint32_t)BUS_LOW : 0u) + i % 4u; }
+static uint32_t bus_index(uint32_t page, uint32_t i)
+{
+    return page == PAGE_MASTER ? (uint32_t)BUS_GAIN : (page == PAGE_EQ ? (uint32_t)BUS_LOW : 0u) + i % 4u;
+}
 
 static int bus_eq_on(void)                   /* a band up or down */
 {
@@ -145,7 +148,6 @@ static int fourth_target(uint32_t page, uint32_t *dest, uint32_t *slot)
         *dest = PAGE_ARP; *slot = 1; break;
     case PAGE_MIXER: *dest = PAGE_PAN; break;
     case PAGE_PAN: case PAGE_MIX_FLT: *dest = PAGE_MIXER; break;   /* (0.70) the track's VOL */
-    case PAGE_MASTER: *dest = PAGE_FX_HALL; break;   /* (0.70) HALL, as on TAPE and ECHO */
     default: return 0;
     }
     return 1;
@@ -166,7 +168,7 @@ static int op_selector(void)
 static int32_t param_value(uint32_t page, uint32_t index)
 {
     uint32_t dest, slot;
-    if (IS_BUS_PAGE(page)) return bus_knob[bus_index(page, index)];
+    if (IS_BUS_KNOB(page, index)) return bus_knob[bus_index(page, index)];
     if (index == 3u && fourth_target(page, &dest, &slot)) { page = dest; index = slot; }
     if (index == 3u && op_selector()) return ui.fm_op[track_sel] + 1;
     if (index == 3u && page != PAGE_SOUND) return -1;

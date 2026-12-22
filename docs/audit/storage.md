@@ -93,7 +93,7 @@ different step sounds are heard in a pattern (voices.c:239).
 send, pan, filter, resonance, width, eight sounds of 198 bytes, the presets their names came from. The place has 1,696 bytes
 for it (bank.h, `BANK_OWN_MAX`): **51 left**. A record with a value out of range is ignored whole (own.c:306-345).
 
-*1.7.0:* the record has 11 bytes more, MASTER's, GLUE's and EQ's knobs, told of by bit 2 of its third byte (`more`): 1,656
+*1.7.0:* the record has 12 bytes more, MASTER's (GAIN the last), GLUE's and EQ's knobs, told of by bit 2 of its third byte (`more`): 1,657
 bytes, **40 left**. 1.3 to 1.6.1 read such a pattern, play its other parts and leave these; saving it there drops them.
 
 **Song**, 200 bytes (state.c:266-272): "SNG1", rows used, at end (0 LOOP, 1 STOP), two reserved bytes, 64 rows of pattern
@@ -387,7 +387,7 @@ sidechain and the effect. It is what the 1.6 demos do.
 
 **Recommendation: way 1**, a flag (4) `SEQ_PAT_MASTER` and the seven values in effect values 9 to 15. GLUE's ATTACK, RELEASE and
 MIX and EQ's MID FREQ stay the instrument's: they are the settings of the tool, the seven are the sound. If all 11 must be the
-pattern's, only way 2 holds them, at the price of losing them in an older version and of 1,656 more bytes a file.
+pattern's, only way 2 holds them, at the price of losing them in an older version and of 1,657 more bytes a file.
 
 **On the screen.** HOME's PATTERN page has four knobs, all taken: SOUND, MIXER, EFFECT, TEMPO (pattern_own.c:7). Do not add a page
 for one switch. Let K3 EFFECT have a third place: SONG, OWN, and one further right OWN + MASTER; said "EFFECT AND MASTER THIS

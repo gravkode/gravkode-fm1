@@ -122,7 +122,7 @@ def own(p, sounds, mixer, voices=(1, 1, 1, 1)):
     return p
 
 
-MASTER_REST = dict(drive=0, warmth=40, blend=75, glue=0, attack=81, release=100, mix=100, low=0.0, mid=0.0, high=0.0, freq=50)
+MASTER_REST = dict(drive=0, warmth=40, blend=75, glue=0, attack=81, release=100, mix=100, low=0.0, mid=0.0, high=0.0, freq=50, gain=0.0)
 
 
 class Master:
@@ -139,7 +139,7 @@ class Master:
     def script(self):
         """the FX pages' knobs turned from where a new FM-1 has them, each read back"""
         out = ["tap FX", "wait 60", "tap FX", "wait 60", "tap FX", "wait 60", "tap FX", "wait 60", "expect page 27"]
-        pages = [("drive", "warmth", "blend"), ("glue", "attack", "release", "mix"), ("low", "mid", "high", "freq")]
+        pages = [("drive", "warmth", "blend", "gain"), ("glue", "attack", "release", "mix"), ("low", "mid", "high", "freq")]
         for n, names in enumerate(pages):
             if n:
                 out += ["tap FX", "wait 240", f"expect page {36 + n}"]
@@ -147,6 +147,8 @@ class Master:
                 a, b = MASTER_REST[k], getattr(self, k)
                 if k in ("low", "mid", "high"):
                     a, b = 24, 24 + round(b * 2)
+                if k == "gain":
+                    b = round(b * 2)
                 if a != b:
                     out += [f"turn K{i + 1} {b - a}", "wait 60"]
                 out.append(f"expect param{i} {b}")
@@ -267,6 +269,9 @@ def render(piece, out, fast=False):
 
 
 BANDS = ("20", "45", "90", "180", "350", "700", "1k4", "2k8", "5k6", "11k")
+# what nine records the user goes by have there, a middle one of them (Hawtin, Casper, Shadow Dancer, Posthuman, VonStroke ..), and how far is far
+RECORDS = (-9, -3, -8, -12, -15, -16.5, -16.5, -18.5, -19.5, -27)
+FAR = (6, 2, 2.5, 3, 3, 3, 3, 3.5, 4, 5)
 
 
 def show(i):
@@ -276,6 +281,8 @@ def show(i):
           f"  corr {m['correlation']:.2f} low {m['correlation_low']:.2f}  bal {m['balance_db']:+.1f}  centroid {m['centroid_hz']:.0f}  clip {m['clipped']}  jumps {m['jumps']}  dc {max(abs(m["dc_l"]), abs(m["dc_r"])):.4f}")
     print("   band " + " ".join(f"{b:>6}" for b in BANDS))
     print("   mix  " + " ".join(f"{b:6.1f}" for b in m["bands"].values()))
+    off = [b - r for b, r in zip(m["bands"].values(), RECORDS)]
+    print("   off  " + " ".join(f"{d:+5.1f}{'!' if abs(d) > f else ' '}" for d, f in zip(off, FAR)) + "  (against records: ! too far)")
     for k, s in i["stems"].items():
         if s["peak_db"] > -90:
             print(f"   {k}   " + " ".join(f"{b:6.1f}" for b in s["bands"].values()) + f"   LUFS {s['lufs_i']:6.1f} pk {s['peak_db']:5.1f} cr {s['crest_db']:4.1f}  {', '.join(i['engines'].get(k, []))}")
@@ -301,7 +308,7 @@ def page(folder):
         if not mp3.exists() or mp3.stat().st_mtime < wav.stat().st_mtime:
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-c:a", "libmp3lame", "-b:a", "256k", str(mp3)], check=True)
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-lavfi",
-                            "showspectrumpic=s=1000x320:scale=log:fscale=log:start=25:stop=16000:legend=0:color=magma", str(png)], check=True)
+                            "showspectrumpic=s=1000x320:scale=log:fscale=log:start=25:stop=16000:legend=0:color=magma:drange=70:limit=-12", str(png)], check=True)
         m = d["mix"]
         m["wave"] = [round(v, 3) for v in m["wave"]]
         all_.append({k: d.get(k) for k in ("style", "variant", "title", "about", "bpm", "seconds", "engines", "load", "master")} |

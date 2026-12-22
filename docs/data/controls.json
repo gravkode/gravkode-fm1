@@ -730,14 +730,14 @@
      "gesture": ["hold EDIT", "press white key 3"],
      "kind": "hold + key",
      "result": "LIVE bypassed and its four knobs back at rest.",
-     "screen": ["LIVE BYPASS"],
+     "screen": ["LIVE RESET"],
      "source": ["terykons/app/live_controls.c:45"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
       "setup": ["press HOME", "tap SEL", "release HOME", "turn K4 30"],
       "do": ["press EDIT", "tapkey 4 100", "release EDIT"],
-      "says": ["LIVE BYPASS"],
+      "says": ["LIVE RESET"],
       "expect": ["live_on 0", "page 33"]
      }
     },
@@ -5855,7 +5855,7 @@
    "gesture": ["hold EDIT", "press white key 3"],
    "context": "LIVE or MAP",
    "result": "LIVE bypassed and its four knobs back at rest.",
-   "screen": ["LIVE BYPASS"],
+   "screen": ["LIVE RESET"],
    "checked": true,
    "entry": "live.reset"
   },

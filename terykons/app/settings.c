@@ -171,6 +171,7 @@ static void settings_capture(void)
     for (uint32_t i = 0; i < BUS_COUNT; i++)   /* (1.4) the master bus */
         *bus_place(&set, i) = master[3u + i];
     set.chain_reserved[0] = BUS_SAVED;
+    set.chain_reserved[1] = BUS_GAIN_SAVED;
 }
 
 /* (1.3) the record to save: set, or, while the pattern playing has sounds or a mixer of its own, a copy of it (in
@@ -478,6 +479,8 @@ void app_init(void)
     uint8_t bus[BUS_COUNT];
     for (uint32_t i = 0; i < BUS_COUNT; i++)
         bus[i] = *bus_place(&set, i);
+    if (set.chain_reserved[1] != BUS_GAIN_SAVED)   /* (1.4 .. 1.6: none) */
+        bus[BUS_GAIN] = 0;
     const int bus_saved = set.chain_reserved[0] == BUS_SAVED && bus_valid(bus);
     for (uint32_t i = 0; i < BUS_COUNT; i++)
         bus_knob[i] = bus_saved ? bus[i] : BUS_REST[i];

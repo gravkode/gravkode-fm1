@@ -283,7 +283,7 @@ static void fourth_turn(int32_t e)
         page_said();
     } else if (IS_SC_PAGE(active_page)) {
         sidechain_turn(3, e);
-    } else if (IS_BUS_PAGE(active_page)) {
+    } else if (IS_BUS_KNOB(active_page, 3u)) {
         bus_turn(3, e);
     } else if (active_page == PAGE_SOUND) {
         sound_param_turn(active_page, 3, e);

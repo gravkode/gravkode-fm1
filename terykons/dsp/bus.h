@@ -1,4 +1,5 @@
-/* (1.4) The master bus after MASTER's saturation: GLUE, a compressor on both sides at once, then EQ, three bands */
+/* (1.4) The master bus after MASTER's saturation: GLUE, a compressor on both sides at once, then EQ, three bands; (1.7)
+ * then GAIN, the whole mix up, clean, to the limiter */
 #pragma once
 #include <stdint.h>
 
@@ -6,14 +7,16 @@
 extern "C" {
 #endif
 
-/* The knobs as they are kept, FX's GLUE then EQ, K1..K4 each: LOW, MID and HIGH in half decibels from BUS_FLAT */
-enum { BUS_GLUE, BUS_ATTACK, BUS_RELEASE, BUS_MIX, BUS_LOW, BUS_MID, BUS_HIGH, BUS_FREQ, BUS_COUNT };
+/* The knobs as they are kept, FX's GLUE then EQ, K1..K4 each: LOW, MID and HIGH in half decibels from BUS_FLAT; then
+ * MASTER's K4, GAIN, in half decibels from 0 */
+enum { BUS_GLUE, BUS_ATTACK, BUS_RELEASE, BUS_MIX, BUS_LOW, BUS_MID, BUS_HIGH, BUS_FREQ, BUS_GAIN, BUS_COUNT };
 #define BUS_FLAT 24u                     /* 0 dB; 0 and 48: -12 and +12 */
 #define BUS_AUTO 100u                    /* RELEASE at its end: as the music goes */
-#define BUS_DEFAULT {0, 81, BUS_AUTO, 100, BUS_FLAT, BUS_FLAT, BUS_FLAT, 50}   /* off and flat; 10 MS, 1 KHZ */
+#define BUS_DEFAULT {0, 81, BUS_AUTO, 100, BUS_FLAT, BUS_FLAT, BUS_FLAT, 50, 0}   /* off and flat; 10 MS, 1 KHZ */
+#define BUS_GAIN_MAX 24u                 /* +12 dB */
 #define EQ_LOW_HZ 120.0f                 /* the shelves' */
 #define EQ_HIGH_HZ 7000.0f
-static inline uint32_t bus_max(uint32_t k) { return k >= BUS_LOW && k <= BUS_HIGH ? 2u * BUS_FLAT : 100u; }
+static inline uint32_t bus_max(uint32_t k) { return k >= BUS_LOW && k <= BUS_HIGH ? 2u * BUS_FLAT : k == BUS_GAIN ? BUS_GAIN_MAX : 100u; }
 static inline int bus_valid(const uint8_t *knob)
 {
     for (uint32_t i = 0; i < BUS_COUNT; i++)
@@ -27,6 +30,7 @@ typedef struct {
     uint8_t glue, attack, release, mix;  /* 0..100 */
     int8_t band[3];                      /* LOW, MID, HIGH: half decibels, -24..24 */
     uint8_t freq;                        /* MID's, 0..100 */
+    uint8_t gain;                        /* (1.7) half decibels, 0..24 */
 } grav_bus_t;
 
 float grav_bus_attack(uint32_t v);       /* ATTACK in ms: 0.1..30 */
