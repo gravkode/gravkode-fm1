@@ -1,0 +1,40 @@
+// SPDX-License-Identifier: MPL-2.0
+/* Every page of a built site opened in headless Chrome (macOS), at 1280, 768 and 360 px: nothing wider than the window, no error on the console, no
+ * request that fails or goes to another host, a name for every button, link, field and picture, ids once, headings in order, contrast of text
+ * on a plain ground (4.5, large 3), buttons at least 32 px high on a phone.
+ *   python3 terykons/site/serve.py SITEDIR 8000   and in another terminal, a language at a time:
+ *   node terykons/site/crawl.mjs http://localhost:8000 SITEDIR uk|en|ru|es                      (PAR=4 tabs; about 30 s a language) */
+import { spawn } from 'node:child_process'; import { mkdtempSync, rmSync, readdirSync, statSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path';
+const [base, dir, lang] = process.argv.slice(2);
+const pages = []; const walk = (d, p) => { for (const f of readdirSync(d)) { const q = join(d, f); if (statSync(q).isDirectory()) { if (p === '' && ['en','ru','es'].includes(f) && lang === 'uk') continue; walk(q, p + f + '/'); } else if (f === 'index.html') pages.push(p); } };
+walk(lang === 'uk' ? dir : join(dir, lang), lang === 'uk' ? '' : lang + '/');
+const tmp = mkdtempSync(tmpdir() + '/tkcrawl-');
+const ch = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new','--remote-debugging-port=0','--user-data-dir='+tmp,'--no-first-run','--mute-audio','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1','--lang='+lang,'about:blank'],{stdio:['ignore','ignore','pipe']});
+const ws = await new Promise((ok,no)=>{let s='';ch.stderr.on('data',d=>{s+=d;const m=/ws:\/\/\S+/.exec(s);if(m)ok(m[0]);});setTimeout(()=>no(new Error('no chrome')),15000);});
+const sock = new WebSocket(ws); await new Promise(r=>sock.onopen=r); let id=0; const wait=new Map(), on=new Map();
+sock.onmessage=m=>{const d=JSON.parse(m.data); if(d.id){const w=wait.get(d.id);wait.delete(d.id);d.error?w[1](new Error(d.error.message)):w[0](d.result);} else on.get(d.sessionId)?.(d);};
+const send=(method,params={},sessionId)=>new Promise((a,b)=>{const i=++id;wait.set(i,[a,b]);sock.send(JSON.stringify({id:i,method,params,sessionId}));}); const sleep=t=>new Promise(r=>setTimeout(r,t));
+const CHECK=`(()=>{const out=[],W=innerWidth,seen=e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.visibility!=='hidden'&&s.display!=='none'&&r.width>0&&r.height>0};
+if(document.documentElement.scrollWidth>W+1){const w=[...document.body.querySelectorAll('*')].filter(e=>seen(e)&&e.getBoundingClientRect().right>W+2&&!e.closest('.tablebox,.wide,.grid,[tabindex="0"],.devicebox')).slice(0,3).map(e=>e.tagName+'.'+String(e.className.baseVal??e.className).slice(0,30));out.push('overflow '+document.documentElement.scrollWidth+' '+w)}
+const ids={};document.querySelectorAll('[id]').forEach(e=>{ids[e.id]=(ids[e.id]||0)+1});const dup=Object.keys(ids).filter(k=>ids[k]>1);if(dup.length)out.push('ids twice '+dup.slice(0,4));
+const name=e=>(e.getAttribute('aria-label')||e.innerText||e.textContent||e.title||[...e.querySelectorAll('img')].map(i=>i.alt).join('')||(e.getAttribute('aria-labelledby')&&'x')||'').trim();
+const no=[...document.querySelectorAll('a[href],button')].filter(e=>seen(e)&&!e.closest('[aria-hidden=true]')&&!name(e));if(no.length)out.push('no name '+no.slice(0,3).map(e=>e.outerHTML.slice(0,90)));
+const im=[...document.images].filter(i=>!i.hasAttribute('alt'));if(im.length)out.push('img without alt '+im.length);
+const lab=[...document.querySelectorAll('input:not([type=hidden]),select,textarea')].filter(e=>seen(e)&&!(e.labels&&e.labels.length)&&!e.getAttribute('aria-label')&&!e.getAttribute('aria-labelledby')&&!e.title);if(lab.length)out.push('field without label '+lab.slice(0,2).map(e=>e.outerHTML.slice(0,80)));
+const h=[...document.querySelectorAll('h1,h2,h3,h4,h5')].filter(seen).map(e=>+e.tagName[1]);if(h.filter(x=>x===1).length!==1)out.push('h1 x'+h.filter(x=>x===1).length);for(let i=1;i<h.length;i++)if(h[i]>h[i-1]+1){out.push('heading '+h[i-1]+'->'+h[i]);break}
+if(W<500){const s=[...document.querySelectorAll('button,.btn,select,summary')].filter(e=>seen(e)&&!e.closest('[aria-hidden=true]')).filter(e=>e.getBoundingClientRect().height<32);if(s.length)out.push('small '+s.length+' '+s.slice(0,2).map(e=>e.className+' '+Math.round(e.getBoundingClientRect().height)))}
+const rgb=t=>{const m=t.match(/[\\d.]+/g).map(Number);return m.length<4?[...m,1]:m},lum=c=>{const f=c.slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*f[0]+.7152*f[1]+.0722*f[2]};
+const back=e=>{for(;e;e=e.parentElement){const s=getComputedStyle(e);if(s.backgroundImage!=='none')return null;const c=rgb(s.backgroundColor);if(c[3]>=.98)return c;if(c[3]>0)return null}return [255,255,255,1]};
+const low=new Map(),tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(tw.nextNode()){const e=tw.currentNode.parentElement;if(!tw.currentNode.data.trim()||!e||low.has(e)||!seen(e)||e.closest('svg,[aria-hidden=true],[disabled],.sr'))continue;const s=getComputedStyle(e),b=back(e),c=rgb(s.color);if(!b||c[3]<1||s.webkitTextFillColor==='rgba(0, 0, 0, 0)')continue;let o=1;for(let q=e;q;q=q.parentElement)o*=+getComputedStyle(q).opacity;if(o<1)continue;
+const x=lum(c),y=lum(b),k=(Math.max(x,y)+.05)/(Math.min(x,y)+.05),z=parseFloat(s.fontSize),big=z>=24||z>=18.6&&+s.fontWeight>=700;if(k<(big?3:4.5))low.set(e,k.toFixed(1)+' '+e.tagName+'.'+String(e.className).slice(0,20)+' '+s.color+' on '+b.slice(0,3))}
+const lows=[...new Set(low.values())];if(lows.length)out.push('contrast '+lows.slice(0,3).join(' ; '));
+if(!document.documentElement.lang)out.push('no lang');if(!document.querySelector('meta[name=description]'))out.push('no description');return out})()`;
+const found=new Map(); let n=0; const add=(p,w,x)=>{const k=x;if(!found.has(k))found.set(k,[]);found.get(k).push(p+'@'+w);};
+async function tab(){const {targetId}=await send('Target.createTarget',{url:'about:blank'});const {sessionId:s}=await send('Target.attachToTarget',{targetId,flatten:true});let ev=[],load=()=>{};on.set(s,d=>{ev.push(d);if(d.method==='Page.loadEventFired')load();});
+ for(const d of ['Page','Runtime','Network','Log'])await send(d+'.enable',{},s);
+ while(pages.length){const p=pages.shift();ev=[];await send('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false},s);const done=new Promise(r=>load=r);await send('Page.navigate',{url:base+'/'+p},s);await Promise.race([done,sleep(12000)]);await sleep(150);
+  for(const w of [1280,768,360]){await send('Emulation.setDeviceMetricsOverride',{width:w,height:900,deviceScaleFactor:1,mobile:w<500},s);await sleep(90);const r=await send('Runtime.evaluate',{expression:CHECK,returnByValue:true},s);if(r.exceptionDetails)add(p,w,'check failed '+(r.exceptionDetails.exception?.description||'').slice(0,120));for(const x of r.result.value||[])add(p,w,x);n++;}
+  for(const e of ev){if(e.method==='Runtime.exceptionThrown')add(p,0,'exception '+(e.params.exceptionDetails.exception?.description||e.params.exceptionDetails.text).slice(0,160));if(e.method==='Runtime.consoleAPICalled'&&e.params.type==='error')add(p,0,'console '+e.params.args.map(a=>a.value||a.description).join(' ').slice(0,160));if(e.method==='Network.responseReceived'&&e.params.response.status>=400)add(p,0,e.params.response.status+' '+e.params.response.url.replace(base,''));if(e.method==='Network.requestWillBeSent'&&!/^(data|blob|about):/.test(e.params.request.url)&&!e.params.request.url.startsWith(base))add(p,0,'outside '+e.params.request.url.slice(0,80));}}}
+const total=pages.length; await Promise.all(Array.from({length:+(process.env.PAR||4)},tab));
+console.log(lang,total,'pages,',n,'looks;',found.size,'kinds of finding');for(const [k,v] of [...found].sort((a,b)=>b[1].length-a[1].length).slice(0,30))console.log('  ',v.length,k,'|',v.slice(0,3).join(' '));
+ch.on('exit',()=>{try{rmSync(tmp,{recursive:true,force:true,maxRetries:5})}catch{}process.exit(0)});ch.kill();setTimeout(()=>process.exit(0),4000);

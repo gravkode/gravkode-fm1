@@ -5,6 +5,7 @@ the new site.
 
     python3 terykons/site/build.py --out DIR --pkg PACKAGE.fwsc --version X.Y.Z --check
     python3 terykons/site/serve.py DIR            # http://127.0.0.1:8000/
+    node terykons/site/crawl.mjs http://localhost:8000 DIR uk      # every page of a language in a browser, three widths
 
 `DIR` is any folder outside the work tree (or in `terykons/build/`). Python's standard library is enough. `--check` fails on a link
 or an anchor that leads nowhere, an address of the old site that is gone, a word missing in a language. `publish.sh` builds, checks
