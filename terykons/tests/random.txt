@@ -22,17 +22,10 @@ expect pattern_dirty 0
 expect undo -1
 expect step0 0
 expect locks 0
-# the demo CLUB in pattern 1: S2's part
-tap GLO
-wait 30
-press GLO
-turn SELECT 6
-release GLO
-wait 30
-expect page 23
-turn K1 1
-wait 1800
-expect demos_loading 0
+# 1.6's demo CLUB in pattern 1: S2's part
+data terykons/tests/demos16.bin 0x97000
+power
+wait 1000
 expect locks 48
 # S2, RANDOM: its amounts at 0, and turned back to 0 the track is as it was
 turn SELECT 1

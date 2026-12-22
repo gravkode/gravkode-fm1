@@ -478,9 +478,13 @@ int app_expect(const char *what, int *got)
             if (set.controls[track_sel].value[i] != GRAV_AUTO) *got = 0;
     } else if (!strncmp(what, "demo_at.", 8)) {   /* (0.57) demo N's (from 1) pattern, untouched, 0..15; -1 none */
         demos_find();
-        *got = demo_at[(uint32_t)(atoi(what + 8) - 1) % DEMOS];
-    } else if (!strcmp(what, "demos_loading"))   /* those still to put, a bit each, and one being written (16) */
-        *got = demo_want | demo_writing << 4;
+        *got = demo_at[(uint32_t)(atoi(what + 8) - 1) % FACTORY_N];
+    } else if (!strcmp(what, "demos_loading"))   /* those still to put, a bit each, and one being written (65536) */
+        *got = demo_want | demo_writing << 16;
+    else if (!strncmp(what, "demo_old.", 9)) {   /* (1.7) the old demo N's pattern, untouched; -1 none */
+        demos_find();
+        *got = demo_old[(uint32_t)(atoi(what + 9) - 1) % DEMOS];
+    }
     else if (!strcmp(what, "undo"))          /* a pattern to undo to (its number), -1 none */
         *got = undo_of;
     else if (!strcmp(what, "undo_sound"))    /* (a preset chosen last: HOME + SEQ swaps the sound it replaced) */

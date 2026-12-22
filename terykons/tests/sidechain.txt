@@ -1,6 +1,7 @@
 # SEL pages 4 and 5. Use the factory kick as a real audio source.
-demos_new 1
-reboot
+# (1.7: the demos of 0.75 .. 1.6, as an FM-1 keeps them: demos16.bin)
+data terykons/tests/demos16.bin 0x97000
+power
 wait 900
 listen
 tap SEL

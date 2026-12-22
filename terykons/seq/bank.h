@@ -76,6 +76,7 @@ int bank_step(bank_t *b, const seq_pattern_t *p, uint32_t pages);
 void bank_with(bank_t *b, const void *own, uint32_t n);
 const uint8_t *bank_own(const bank_t *b, uint32_t n, uint32_t *size);   /* (1.3) what was saved with pattern n (or
                                                                   * BANK_CLIP), in the flash, and its size; 0: nothing */
+int bank_is(const bank_t *b, uint32_t n, uint32_t crc);   /* (1.7) pattern n saved with this CRC, and nothing with it */
 static inline int bank_busy(const bank_t *b) { return b->w_slot >= 0; }
 int bank_tidy(bank_t *b);                /* a stale sector erased: 1, or 0 (none to) */
 /* (0.46) a pattern from a computer (the companion's files, files.c), apart from the app's own save (w_slot): its bytes

@@ -1,0 +1,98 @@
+# (1.7) GLO's DEMOS, K3 UPDATE: a demo of 0.75 .. 1.6 still as it came gives its place to the new one; one that was changed, or that
+# the song plays, stays. Nothing by itself.
+#   terykons/build/host/terykons_host terykons/tests/demos_update.txt terykons/build/host
+wait 600
+listen
+data terykons/tests/demos16.bin 0x97000
+power
+wait 500
+expect patterns_used 31
+expect demo_old.1 0
+expect demo_old.2 1
+expect demo_old.3 2
+expect demo_old.4 3
+expect demo_old.5 4
+expect demo_at.1 -1
+expect fx0 21
+# ELECTRO (3) changed: a step off. The song plays HARD TECHNO (4)
+press HOME
+wait 60
+key 4 down 100 0
+wait 60
+key 4 up
+release HOME
+wait 300
+expect pattern 2
+tap SEQ
+wait 60
+key 0 down 100 0
+wait 40
+key 0 up
+wait 60
+tap SEQ
+wait 60
+tap SAVE
+wait 700
+expect pattern_dirty 0
+expect demo_old.3 -1
+expect demo_old.4 3
+tap HOME
+wait 60
+tap HOME
+wait 60
+tap HOME
+wait 60
+tap HOME
+wait 60
+expect page 39
+wait 60
+key 6 down 100 0
+wait 60
+key 6 up
+wait 200
+expect song_n 1
+expect song_pat0 3
+tap GLO
+wait 60
+press GLO
+turn SELECT 6
+release GLO
+wait 100
+expect page 23
+shot demos-old.png
+# playing: not now
+tap PLAY
+wait 300
+turn K3 1
+wait 60
+said DEMOS STOP TO UPDATE
+tap PLAY
+wait 300
+turn K3 1
+wait 60
+said DEMOS LOADING
+wait 2500
+said DEMOS UPDATED
+expect demos_loading 0
+expect demo_at.1 0
+expect demo_at.2 1
+expect demo_at.3 -1
+expect demo_at.4 -1
+expect demo_at.5 4
+expect demo_old.4 3
+expect patterns_used 31
+expect song_pat0 3
+turn K3 1
+wait 60
+said DEMOS NOTHING TO UPDATE
+shot demos-updated.png
+# K1: the two others into the next empty ones
+turn K1 1
+wait 2000
+said DEMOS IN 1 2 6 7 5
+expect patterns_used 127
+power
+wait 600
+expect patterns_used 127
+expect demo_at.1 0
+expect demo_at.3 5

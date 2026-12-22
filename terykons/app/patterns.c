@@ -143,6 +143,7 @@ static void undo_keep(void)                  /* under the lock: the pattern as i
     undo_sound = 0;
     pown_settle();
     undo_own.parts = pown.on;
+    undo_own.more = 0;
     pown_take(&undo_own, pown.on);
 }
 
@@ -467,12 +468,17 @@ static uint32_t patterns_used(void)          /* a bit for each pattern with a st
     return (used_mask & ~(1u << seq.pattern)) | (seq_has_steps(&seq.pat) ? 1u << seq.pattern : 0u);
 }
 
-/* GLO's DEMOS (0.57): K1 puts the demos missing into the empty patterns, one after another as a save goes (the sound
- * on), each built in undo_pat (the undo kept lost: its room); none overwritten, none twice */
-static uint8_t demo_want;                    /* those still to put, a bit each */
+/* GLO's DEMOS (0.57). K1 puts the demos missing into the empty patterns, one after another as a save goes (the sound
+ * on), each unpacked into undo_pat and undo_own (the undo kept lost: its room); none overwritten, none twice. (1.7) K2 the
+ * factory song: its patterns likewise, then its rows, into an empty song only. K3 puts a new demo in the place of the
+ * old one (0.75 .. 1.6) still as it came, that no song's row and no chain plays */
+static uint16_t demo_want;                   /* those still to put, a bit each (the pieces: demos.c) */
+static uint8_t demo_over;                    /* of them, those going into the old one's place */
+static uint8_t demo_song;                    /* the song's rows to put once its patterns are in */
 static uint8_t demo_said;                    /* "STOP TO LOAD" said (demo_writing: above, with undo_keep) */
 static uint8_t demo_to;
-static int8_t demo_at[DEMOS];                /* where each is (its sum's pattern), -1 none: demos_find's */
+static int8_t demo_at[FACTORY_N];            /* where each is (its sum's pattern), -1 none: demos_find's */
+static int8_t demo_old[DEMOS];               /* and the old ones untouched */
 
 /* Reserve every saved slot, including automation-only patterns, short loops with
  * hidden steps and settings-only edits. A never-written slot has no bank record. */
@@ -482,7 +488,7 @@ static int demo_room(uint32_t n, uint32_t used)
            (n != seq.pattern || seq.edits == seq.saved);
 }
 
-static void demos_find(void)                 /* demo_at, afresh once the patterns have changed */
+static void demos_find(void)                 /* demo_at, demo_old, afresh once the patterns have changed */
 {
     static uint32_t seen = 0xFFFFFFFFu, edits, pattern;
     if (seen == bank.seq && edits == seq.edits && pattern == seq.pattern)
@@ -490,31 +496,38 @@ static void demos_find(void)                 /* demo_at, afresh once the pattern
     seen = bank.seq;
     edits = seq.edits;
     pattern = seq.pattern;
-    for (uint32_t d = 0; d < DEMOS; d++)
-        demo_at[d] = -1;
+    memset(demo_at, -1, sizeof demo_at);
+    memset(demo_old, -1, sizeof demo_old);
     for (uint32_t n = 0; n < BANK_PATTERNS; n++) {
         const seq_pattern_t *p = n == seq.pattern ? &seq.pat : bank_pattern(&bank, n);
         if (!p || !seq_has_steps(p))
             continue;
         const uint32_t h = demo_sum_of(p);
-        for (uint32_t d = 0; d < DEMOS; d++)
-            if (demo_at[d] < 0 && h == demo_sum[d]) {
+        for (uint32_t d = 0; d < FACTORY_N; d++)
+            if (demo_at[d] < 0 && h == FACTORY[d].sum) {
                 demo_at[d] = (int8_t)n;
                 break;
             }
+        for (uint32_t d = 0; d < DEMOS && (n != seq.pattern || seq.edits == seq.saved); d++)
+            if (demo_old[d] < 0 && bank_is(&bank, n, DEMO_OLD[d]))
+                demo_old[d] = (int8_t)n;
     }
 }
 
-/* where the demos missing would go: each its pattern, -1 none (no room left) */
-static void demos_plan(int8_t *to)
+/* where the pieces from..to - 1 that are missing would go: each its pattern, -1 none (no room left) */
+static void demos_plan(int8_t *to, uint32_t from, uint32_t end)
 {
     const uint32_t used = patterns_used();
     uint32_t n = 0;
     demos_find();
-    for (uint32_t d = 0; d < DEMOS; d++) {
+    for (uint32_t d = from; d < end; d++) {
         to[d] = -1;
         if (demo_at[d] >= 0)
             continue;
+        if (d < DEMOS && demo_over >> d & 1u) {
+            to[d] = demo_old[d];
+            continue;
+        }
         while (n < BANK_PATTERNS && !demo_room(n, used))
             n++;
         if (n < BANK_PATTERNS)
@@ -540,51 +553,164 @@ static void demos_said_where(void)           /* all in: where; else, no room for
     app_say("DEMOS", len > 23u ? "ALL LOADED" : t);
 }
 
-static void demos_turn(void)
+static void demos_song_in(void)              /* its patterns are in: its rows, over none (HOME + SEQ on SONG undoes it) */
 {
-    int8_t to[DEMOS];
+    demo_song = 0;
+    demos_find();
+    for (uint32_t d = DEMOS; d < FACTORY_N; d++)
+        if (demo_at[d] < 0) {
+            app_say("SONG", "NOT ALL ROOM");
+            return;
+        }
+    song.undo = song.s;
+    song.undo_ok = 1;
+    song.s.n = sizeof FACTORY_SONG / sizeof FACTORY_SONG[0];
+    song.s.stop = FACTORY_SONG_STOP;
+    for (uint32_t i = 0; i < song.s.n; i++) {
+        song.s.row[i] = FACTORY_SONG[i];
+        song.s.row[i].pattern = (uint8_t)demo_at[DEMOS + FACTORY_SONG[i].pattern];
+    }
+    song.at = 0;
+    song.edits++;
+    app_say("SONG", "IN: SEE HOME, SONG");
+}
+
+static uint32_t demo_song_room(void)         /* the empty patterns the song still needs */
+{
+    int8_t to[FACTORY_N];
+    uint32_t need = 0;
+    demos_plan(to, DEMOS, FACTORY_N);
+    for (uint32_t d = DEMOS; d < FACTORY_N; d++)
+        need += demo_at[d] < 0 && to[d] < 0;
+    return need;
+}
+
+static int demo_old_free(uint32_t d)         /* the old demo d, untouched, played by no row and no chain: K3's */
+{
+    if (demo_old[d] < 0 || demo_at[d] >= 0)
+        return 0;
+    for (uint32_t i = 0; i < song.s.n; i++)
+        if (song.s.row[i].pattern == (uint8_t)demo_old[d])
+            return 0;
+    for (uint32_t i = 0; i < chain.n; i++)
+        if (chain.at[i] == (uint8_t)demo_old[d])
+            return 0;
+    return 1;
+}
+
+static void demos_turn(uint32_t knob)
+{
+    int8_t to[FACTORY_N];
     uint32_t want = 0;
+    if (knob > 2u)
+        return;
     if (demo_want || demo_writing) {
         app_say("DEMOS", "LOADING");
         return;
     }
-    demos_plan(to);
-    for (uint32_t d = 0; d < DEMOS; d++)
-        if (demo_at[d] < 0 && to[d] >= 0)
-            want |= 1u << d;
-    if (want) {
-        demo_want = (uint8_t)want;
-        demo_said = 0;
-        app_say("DEMOS", "LOADING");
-    } else {                                 /* (0.63: every one of them; the first four, as when there were four) */
-        uint32_t in = 0;
+    demo_over = 0;
+    if (knob == 1u) {                        /* K2: the song */
+        const uint32_t need = demo_song_room();
+        if (song.s.n || song.rec) {
+            app_say("SONG", "NOT EMPTY: CLEAR IT");
+            return;
+        }
+        if (need) {
+            char t[24];
+            t[0] = 0;
+            text_num(t, "NEEDS ", (int32_t)need);
+            text_cat(t, " MORE EMPTY");
+            app_say("SONG", t);
+            return;
+        }
+        for (uint32_t d = DEMOS; d < FACTORY_N; d++)
+            want |= (uint32_t)(demo_at[d] < 0) << d;
+        if (!want) {
+            demos_song_in();
+            return;
+        }
+        demo_song = 1;
+    } else if (knob == 2u) {                 /* K3: the new ones over the old */
+        demos_find();
         for (uint32_t d = 0; d < DEMOS; d++)
-            in += demo_at[d] >= 0;
-        if (in == DEMOS)
-            demos_said_where();
-        else
-            app_say("DEMOS", "NO EMPTY PATTERN");
+            want |= (uint32_t)demo_old_free(d) << d;
+        if (!want || seq.playing) {
+            app_say("DEMOS", want ? "STOP TO UPDATE" : "NOTHING TO UPDATE");
+            return;
+        }
+        demo_over = (uint8_t)want;
+    } else {
+        demos_plan(to, 0, DEMOS);
+        for (uint32_t d = 0; d < DEMOS; d++)
+            if (demo_at[d] < 0 && to[d] >= 0)
+                want |= 1u << d;
+        if (!want) {
+            uint32_t in = 0;
+            for (uint32_t d = 0; d < DEMOS; d++)
+                in += demo_at[d] >= 0;
+            if (in == DEMOS)
+                demos_said_where();
+            else
+                app_say("DEMOS", "NO EMPTY PATTERN");
+            return;
+        }
     }
+    demo_want = (uint16_t)want;
+    demo_said = 0;
+    app_say(demo_song ? "SONG" : "DEMOS", "LOADING");
+}
+
+static void demos_done(void)                 /* nothing more to put */
+{
+    demo_want = 0;
+    if (demo_song)
+        demos_song_in();
+    else if (demo_over) {
+        demo_over = 0;
+        app_say("DEMOS", "UPDATED");
+    } else
+        demos_said_where();
+}
+
+static int demo_ready(uint32_t d)            /* piece d in undo_pat and undo_own */
+{
+    const int32_t after = FACTORY[d].after;
+    const seq_pattern_t *p = 0;
+    const uint8_t *own = 0;
+    uint32_t n;
+    undo_of = -1;                            /* (its room taken) */
+    undo_done = 0;
+    if (after >= 0) {
+        demos_find();
+        if (demo_at[after] < 0 || !(p = bank_pattern(&bank, (uint32_t)demo_at[after])) ||
+            !(own = bank_own(&bank, (uint32_t)demo_at[after], &n)) || n != sizeof undo_own)
+            return 0;
+    }
+    return factory_unpack(d, &undo_pat, (uint8_t *)&undo_own, sizeof undo_own, p, own);
 }
 
 static void demos_next(void)                 /* (patterns: the bank idle, nothing queued) the next one, into the first
                                               * pattern with room */
 {
-    int8_t to[DEMOS];
+    int8_t to[FACTORY_N];
     uint32_t d = 0;
-    demos_plan(to);
-    while (d < DEMOS && !(demo_want >> d & 1u && to[d] >= 0))
+    demos_plan(to, demo_song ? DEMOS : 0u, demo_song ? FACTORY_N : DEMOS);
+    while (d < FACTORY_N && !(demo_want >> d & 1u && to[d] >= 0))
         d++;
-    if (d == DEMOS) {                        /* (no room left, or each there by now) */
-        demo_want = 0;
-        demos_said_where();
-    } else if (bank_begin(&bank, (uint32_t)to[d]) == 0) {
-        undo_of = -1;                        /* (its room taken) */
-        undo_done = 0;
-        demo_build(d, &undo_pat);
+    if (d == FACTORY_N)                      /* (no room left, or each there by now) */
+        demos_done();
+    else if (bank_begin(&bank, (uint32_t)to[d]) == 0) {
+        if (!demo_ready(d)) {
+            bank.w_slot = -1;                /* (its slot left to erase) */
+            demo_want = 0;
+            demo_song = demo_over = 0;
+            app_say("DEMOS", "FAILED");
+            return;
+        }
+        bank_with(&bank, &undo_own, sizeof undo_own);
         demo_to = (uint8_t)to[d];
         demo_writing = 1;
-        demo_want &= (uint8_t)~(1u << d);
+        demo_want &= (uint16_t)~(1u << d);
     } else if (!seq.playing) {
         bank_tidy(&bank);                    /* stopped: room made now */
     } else if (!demo_said) {
@@ -597,21 +723,25 @@ static void demo_written(int ok)             /* (patterns: the bank done) the on
                                               * saved */
 {
     demo_writing = 0;
+    undo_own.parts = undo_own.more = 0;
     if (!ok) {
         demo_want = 0;
+        demo_song = demo_over = 0;
         app_say("DEMOS", "FAILED");
         return;
     }
     if (demo_to == seq.pattern && seq.edits == seq.saved) {
+        const own_rec_t *const its = pown_load(demo_to);   /* (1.7: its own sounds, mixer, MASTER) */
         uint32_t f = plat_lock();
         seq_replace(&seq, &undo_pat);
-        pown_in(0, 0);                        /* (1.3: a demo has no sounds or mixer of its own, but its steps') */
+        pown_in(its, 0);
+        pown.sum = its ? pown.next_sum : 0u;
         pattern_replaced();
         seq.saved = seq.edits;
         plat_unlock(f);
     }
     if (!demo_want)
-        demos_said_where();
+        demos_done();
     ui.redraw = 1;
 }
 

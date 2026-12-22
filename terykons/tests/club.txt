@@ -1,5 +1,6 @@
-# CLUB, the first demo, played and recorded with every track on its own USB input
-demos_new 1
+# CLUB, the first demo of 1.6, played and recorded with every track on its own USB input
+# (1.7: the demos of 0.75 .. 1.6, as an FM-1 keeps them: demos16.bin)
+data terykons/tests/demos16.bin 0x97000
 power
 wait 1900
 press HOME

@@ -1,0 +1,368 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
+"""The factory music for the firmware's image: pieces (studio.py) packed small, unpacked by app/unpack.c.
+
+    pack.py size FILE.py ..       what each would take
+    pack.py write                 the pieces named in factory.json into ../app/factory_packed.h
+    pack.py check                 that file is what they give, and unpacks to them
+
+A pattern as it is saved (6,240 bytes) and what it owns after it (its sounds, mixer, MASTER: 1,656) are put in another
+order first, like by like: each track's steps a column at a time (all its ONs, all its notes ..), the locks' four bytes
+likewise and only as many as there are. Then what came before is told by where and how long, the rest byte by byte.
+
+The bits, from the top of each byte; a number n > 0 as (its bits - 1) zeros and then its bits (Elias' gamma):
+    first, and after a match with a 0:    a number, that many bytes as they are
+    after those: 0 a match from as far back as the last one; 1 a match from a new place
+    after a match: 0 bytes as they are; 1 a match from a new place
+    a match: (a new place: a number h, then 7 bits l: (h - 1) * 128 + l + 1 back), its length - 1 (a new place), its length (the last)
+"Back" goes on into the pattern unpacked before (a song's: its reference), after its last byte. Until all is there."""
+import argparse
+import json
+import multiprocessing
+import re
+import sys
+import zlib
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE.parent / "app" / "factory_packed.h"
+PAT, OWN, LOCKS_AT, SC_AT, TRACK = 6240, 1656, 8 + 8 * 516 + 8, 6240 - 48, 516
+
+
+def columns(raw):
+    """a pattern's bytes (and its own) in the order they are packed in"""
+    assert len(raw) in (PAT, PAT + OWN), len(raw)
+    out = bytearray(raw[:8])
+    for t in range(8):
+        k = raw[8 + t * TRACK:8 + (t + 1) * TRACK]
+        out += k[:4]
+        for c in range(8):
+            out += k[4 + c::8]
+    out += raw[LOCKS_AT - 8:LOCKS_AT]
+    n = raw[LOCKS_AT - 4] | raw[LOCKS_AT - 3] << 8
+    lk = raw[LOCKS_AT:LOCKS_AT + 4 * n]
+    assert not any(raw[LOCKS_AT + 4 * n:SC_AT]), "locks past their number"
+    for c in range(4):
+        out += lk[c::4]
+    out += raw[SC_AT:]
+    return bytes(out)
+
+
+def restore(col):
+    n = col[LOCKS_AT - 4] | col[LOCKS_AT - 3] << 8
+    raw = bytearray(PAT)
+    raw[:8] = col[:8]
+    for t in range(8):
+        k = col[8 + t * TRACK:8 + (t + 1) * TRACK]
+        raw[8 + t * TRACK:12 + t * TRACK] = k[:4]
+        for c in range(8):
+            raw[12 + t * TRACK + c:8 + (t + 1) * TRACK:8] = k[4 + 64 * c:68 + 64 * c]
+    raw[LOCKS_AT - 8:LOCKS_AT] = col[LOCKS_AT - 8:LOCKS_AT]
+    for c in range(4):
+        raw[LOCKS_AT + c:LOCKS_AT + 4 * n:4] = col[LOCKS_AT + c * n:LOCKS_AT + (c + 1) * n]
+    rest = col[LOCKS_AT + 4 * n:]
+    raw[SC_AT:] = rest
+    return bytes(raw)
+
+
+def gamma(n):
+    return 2 * n.bit_length() - 1
+
+
+def crunch(data, ref=b"", tries=48):
+    """the bits; the cheapest way through data, one way kept for each place and kind (after bytes, after a match)"""
+    buf, base, end = ref + data, len(ref), len(ref) + len(data)
+    heads, prev = {}, [0] * len(buf)
+    INF = 1 << 30
+    # state: cost, last distance, how it was reached (from, kind, distance, length)
+    lit = [(INF, 0, None)] * (end + 1)
+    mat = [(INF, 0, None)] * (end + 1)
+    mat[base] = (0, 0, None)                 # (begins as after a match, but its first flag is not written: a 0 is known)
+    for i in range(len(buf) - 1):
+        k = buf[i:i + 2]
+        prev[i] = heads.get(k, -1)
+        heads[k] = i
+    for i in range(base, end):
+        cm, dm, _ = mat[i]
+        # bytes as they are: from a match, any number of them
+        if cm < INF:
+            c0 = cm + (1 if i > base else 0)
+            for n in range(1, min(end - i, 400) + 1):
+                c = c0 + gamma(n) + 8 * n
+                if c < lit[i + n][0]:
+                    lit[i + n] = (c, dm, (i, "L", 0, n))
+                if n > 40 and c > lit[i + n][0] + 24:
+                    break
+        cl, dl, _ = lit[i]
+        for cost, last, kind in ((cl, dl, "l"), (cm, dm, "m")):
+            if cost >= INF:
+                continue
+            if kind == "l" and last and i - last >= 0:          # from as far back as the last
+                n = 0
+                while i + n < end and buf[i + n] == buf[i + n - last]:
+                    n += 1
+                for m in _lengths(n):
+                    c = cost + 1 + gamma(m)
+                    if c < mat[i + m][0]:
+                        mat[i + m] = (c, last, (i, "R", last, m))
+        cost, src = min((cl, "l"), (cm, "m"))
+        if i == base or cost >= INF:
+            if i == base:
+                cost = INF
+            if cost >= INF:
+                continue
+        # from a new place
+        j, k, best = prev[i] if i < len(buf) - 1 else -1, 0, 1
+        while j >= 0 and k < tries:
+            n = 2
+            while i + n < end and buf[i + n] == buf[j + n]:
+                n += 1
+            if n > best:
+                d = i - j
+                head = cost + 1 + gamma((d - 1) // 128 + 1) + 7
+                for m in _lengths(n):
+                    if m < 2:
+                        continue
+                    c = head + gamma(m - 1)
+                    if c < mat[i + m][0]:
+                        mat[i + m] = (c, d, (i, "N", d, m, src))
+                best = n
+            j = prev[j]
+            k += 1
+    return lit, mat, base, end, buf
+
+
+def _lengths(n):
+    if n <= 24:
+        return range(1, n + 1)
+    s = set(range(1, 17)) | {n, n - 1, n - 2, n - 3}
+    k = 16
+    while k <= n:
+        s |= {k - 1, k, k + 1}
+        k *= 2
+    return sorted(m for m in s if 0 < m <= n)
+
+
+class Bits:
+    def __init__(self):
+        self.out, self.acc, self.n = bytearray(), 0, 0
+
+    def put(self, v, n):
+        for i in range(n - 1, -1, -1):
+            self.acc = self.acc << 1 | v >> i & 1
+            self.n += 1
+            if self.n == 8:
+                self.out.append(self.acc)
+                self.acc = self.n = 0
+
+    def number(self, v):
+        self.put(v, 2 * v.bit_length() - 1)
+
+    def bytes(self):
+        if self.n:
+            self.put(0, 8 - self.n)
+        return bytes(self.out)
+
+
+def pack(data, ref=b""):
+    lit, mat, base, end, buf = crunch(data, ref)
+    steps, at, kind = [], end, "l" if lit[end][0] < mat[end][0] else "m"
+    while at > base:
+        how = (lit if kind == "l" else mat)[at][2]
+        steps.append(how)
+        at = how[0]
+        kind = "m" if how[1] == "L" else "l" if how[1] == "R" else how[4]
+    b, after = Bits(), None
+    for how in reversed(steps):
+        i, k, d, n = how[:4]
+        if k == "L":
+            if after is not None:
+                b.put(0, 1)
+            b.number(n)
+            for x in buf[i:i + n]:
+                b.put(x, 8)
+        elif k == "R":
+            b.put(0, 1)
+            b.number(n)
+        else:
+            b.put(1, 1)
+            b.number((d - 1) // 128 + 1)
+            b.put((d - 1) % 128, 7)
+            b.number(n - 1)
+        after = k
+    out = b.bytes()
+    assert unpack(out, len(data), ref) == data
+    return out
+
+
+def unpack(z, size, ref=b""):
+    at = 0
+
+    def bit():
+        nonlocal at
+        v = z[at >> 3] >> (7 - (at & 7)) & 1
+        at += 1
+        return v
+
+    def bits(n):
+        v = 0
+        for _ in range(n):
+            v = v << 1 | bit()
+        return v
+
+    def number():
+        n = 0
+        while not bit():
+            n += 1
+        return 1 << n | bits(n)
+    out, last, raw = bytearray(ref), 0, True
+    while len(out) < len(ref) + size:
+        if raw:
+            for _ in range(number()):
+                out.append(bits(8))
+            raw = False
+            if len(out) >= len(ref) + size:
+                break
+            new = bit()
+        else:
+            new = bit()
+            if not new:
+                raw = True
+                continue
+        if new:
+            last = (number() - 1) * 128 + bits(7) + 1
+        n = number() + new
+        for _ in range(n):
+            out.append(out[-last])
+    return bytes(out[len(ref):])
+
+
+def pieces(files):
+    sys.path.insert(0, str(HERE))
+    import studio
+    import patternfile
+    for f in files:
+        p = studio.load(HERE / f if not Path(f).exists() else f)
+        for q in p.patterns.values():        # (its MASTER, which studio.py turns up by hand, the pattern's own)
+            q.own.master = patternfile.Master(**{k: getattr(p.master, k) for k in patternfile.Master.REST})
+        yield f, p
+
+
+def guess(data, ref):
+    """about what pack() would make of it (only to choose the pattern it goes after)"""
+    c = zlib.compressobj(9, 8, -15, 9, zdict=ref) if ref else zlib.compressobj(9, 8, -15)
+    return len(c.compress(data) + c.flush())
+
+
+def plan(patterns):
+    """[(bytes, reference: -1 none)]: a song's patterns, each after the earlier one it is most like"""
+    out = []
+    for i, d in enumerate(patterns):
+        k = min(range(-1, i), key=lambda k: guess(d, patterns[k] if k >= 0 else b"") + (60 if k < 0 else 0))
+        out.append((d, k))
+    return out
+
+
+def _pack(job):
+    return pack(*job)
+
+
+def packed(jobs):
+    with multiprocessing.get_context("fork").Pool(min(6, len(jobs))) as pool:
+        return pool.map(_pack, jobs)
+
+
+def fnv(raw):
+    """app/demos.c's demo_sum_of: swing, steps and locks, whatever the tempo"""
+    n = raw[LOCKS_AT - 4] | raw[LOCKS_AT - 3] << 8
+    h = 2166136261 ^ raw[6]
+    for b in raw[8:8 + 8 * TRACK] + raw[LOCKS_AT:LOCKS_AT + 4 * n]:
+        h = (h ^ b) * 16777619 & 0xFFFFFFFF
+    return h ^ n
+
+
+def make():
+    """the header's text"""
+    want = json.loads((HERE / "factory.json").read_text())
+    names, raws, refs = [], [], []
+    for f, p in pieces(want["demos"]):
+        assert len(p.patterns) == 1, f
+        names.append(f"{p.style} {p.variant}, {p.title}")
+        raws.append(next(iter(p.patterns.values())).to_bytes())
+        refs.append(-1)
+    demos, rows, stop = len(raws), [], 0
+    if want.get("song"):
+        (f, p), = pieces([want["song"]])
+        numbers = sorted(p.patterns)
+        its = [p.patterns[n].to_bytes() for n in numbers]
+        for n, (d, k) in zip(numbers, plan([columns(r) for r in its])):
+            names.append(f"{p.style} SONG, {p.title}, its pattern {n}")
+            refs.append(k + demos if k >= 0 else -1)
+        raws += its
+        rows = [(numbers.index(r.pattern), r.repeats, r._mute) for r in p.song.rows]
+        stop = int(p.song.at_end == "STOP")
+        title, seconds = f"{p.style}", round(p.song.seconds(p.patterns))
+    assert all(len(r) == PAT + OWN for r in raws) and len(set(map(fnv, raws))) == len(raws)
+    cols = [columns(r) for r in raws]
+    jobs = [(c, cols[k] if k >= 0 else b"") for c, k in zip(cols, refs)]
+    z = packed(jobs)
+    out = ["/* Made by terykons/music/pack.py from the pieces in terykons/music/factory.json: do not edit, compose. */",
+           f"#define FACTORY_N {len(raws)}u", f"#define FACTORY_SONG_N {len(raws) - demos}u              /* a song's patterns, after the {demos} demos */",
+           "typedef struct {", "    uint16_t at;                         /* its bits in FACTORY_BITS */",
+           "    int8_t after;                        /* the one it is told from (in the flash by then), -1 none */",
+           "    uint32_t sum, crc;                   /* demo_sum_of it; all its bytes' CRC-32 */", "} factory_t;",
+           f"static const factory_t FACTORY[FACTORY_N] = {{"]
+    at = 0
+    for n, r, k, b in zip(names, raws, refs, z):
+        out.append(f"    {{{at}u, {k}, 0x{fnv(r):08X}u, 0x{zlib.crc32(r):08X}u}},   /* {n}: {len(b)} bytes */")
+        at += len(b)
+    assert at < 65536
+    out += ["};", f"static const uint8_t FACTORY_BITS[{at}] = {{"]
+    all_ = b"".join(z)
+    out += ["    " + ",".join(map(str, all_[i:i + 32])) + "," for i in range(0, at, 32)] + ["};"]
+    if rows:
+        out += [f"#define FACTORY_SONG_NAME \"{title}\"", f"#define FACTORY_SONG_S {seconds}u", f"#define FACTORY_SONG_STOP {stop}u",
+                f"static const song_row_t FACTORY_SONG[{len(rows)}] = {{   /* (pattern: which of the song's) */",
+                "    " + ", ".join(f"{{{a}, {b}, 0x{c:02X}}}" for a, b, c in rows), "};"]
+    return "\n".join(out) + "\n", at
+
+
+def check():
+    """factory_packed.h unpacked against the pieces (the packing itself may change: what comes out may not)"""
+    text = OUT.read_text()
+    its = [(int(a), int(k), int(s, 16), int(c, 16)) for a, k, s, c in
+           re.findall(r"^    \{(\d+)u, (-?\d+), 0x(\w+)u, 0x(\w+)u\},", text, re.M)]
+    bits = bytes(map(int, re.search(r"FACTORY_BITS\[\d+\] = \{([^}]*)\}", text).group(1).replace("\n", "").strip().strip(",").split(",")))
+    want = json.loads((HERE / "factory.json").read_text())
+    raws = [q.to_bytes() for _, p in pieces(want["demos"] + ([want["song"]] if want.get("song") else [])) for _, q in sorted(p.patterns.items())]
+    cols = [columns(r) for r in raws]
+    if len(its) != len(raws):
+        raise SystemExit(f"{OUT.name}: {len(its)} patterns, the pieces have {len(raws)}")
+    for i, ((at, after, s, c), raw, col) in enumerate(zip(its, raws, cols)):
+        if unpack(bits[at:], len(col), cols[after] if after >= 0 else b"") != col or restore(col) != raw or s != fnv(raw) or c != zlib.crc32(raw):
+            raise SystemExit(f"{OUT.name}: pattern {i} is not what its piece gives: python3 terykons/music/pack.py write")
+    print(f"{OUT.name}: {len(raws)} patterns, each what its piece gives")
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument("what", choices=("size", "write", "check"))
+    a.add_argument("files", nargs="*")
+    o = a.parse_args()
+    if o.what == "size":
+        for f, p in pieces(o.files):
+            cols = [columns(p.patterns[n].to_bytes()) for n in sorted(p.patterns)]
+            its = plan(cols)
+            z = packed([(d, cols[k] if k >= 0 else b"") for d, k in its])
+            print(f"{f}: {sum(map(len, z))} bytes: " + ", ".join(f"{len(b)}" + (f" (after {k + 1})" if k >= 0 else "") for b, (_, k) in zip(z, its)))
+        return
+    if o.what == "write":
+        text, n = make()
+        OUT.write_text(text)
+        print(f"{OUT.name}: {n} bytes of music")
+    else:
+        check()
+
+
+if __name__ == "__main__":
+    main()

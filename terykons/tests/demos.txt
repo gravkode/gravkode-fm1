@@ -44,12 +44,12 @@ expect demo_at.5 4
 expect patterns_used 31
 expect pattern 0
 expect pattern_dirty 0
-expect locks 48
-expect bpm 120
-expect fx0 21
-expect fx1 42
-expect fx5 17
-expect fx7 32
+expect locks 357
+expect bpm 126
+expect fx0 27
+expect fx1 44
+expect fx5 44
+expect fx7 44
 expect undo -1
 shot demos-loaded.png
 # again: all there, nothing written
@@ -65,10 +65,10 @@ turn K4 1
 release HOME
 wait 300
 expect pattern 1
-expect bpm 82
-expect fx0 48
-expect fx5 23
-expect fx7 48
+expect bpm 72
+expect fx0 76
+expect fx5 28
+expect fx7 46
 press HOME
 wait 30
 tap REC
@@ -98,8 +98,8 @@ turn K4 1
 release HOME
 wait 300
 expect pattern 2
-expect bpm 126
-expect fx0 18
+expect bpm 130
+expect fx0 50
 # a power-on: the demos stay, no new FM-1 (settings saved): 2 cleared (saved as it was left), 6 AMBIENT
 power
 wait 500
@@ -124,31 +124,26 @@ expect demo_at.5 4
 expect bank_live 5
 expect pattern 0
 expect pattern_dirty 0
-expect bpm 120
-expect fx0 21
-expect fx5 17
+expect bpm 126
+expect fx0 27
+expect fx5 44
 shot demos-new.png
 power
 wait 500
 expect bank_live 5
 expect patterns_used 31
-# CLUB playing, AMBIENT queued: both demos' sounds ready (8 + 4), so
-# that its first notes are its own from the start (0.57: room for 16); it comes in at its tempo
+# CLUB playing, AMBIENT queued: in at CLUB's end (16 bars), at its own tempo and effect
 tap PLAY
 wait 300
 expect seq_playing 1
-expect snd_ready 8
 press HOME
 turn K4 1
 release HOME
-wait 300
-expect snd_ready 12
-wait 8600
+wait 30600
 expect pattern 1
-expect bpm 82
-expect fx0 48
-expect fx5 23
-expect snd 20
+expect bpm 72
+expect fx0 76
+expect fx5 28
 tap PLAY
 wait 300
 # HALL turned while AMBIENT is the pattern: its own too (the pattern changed); CLUB brings its own
@@ -158,7 +153,7 @@ tap FX
 wait 30
 turn K1 -28
 wait 300
-expect fx0 20
+expect fx0 48
 expect pattern_dirty 1
 tap HOME
 wait 30
@@ -167,13 +162,13 @@ turn K4 -1
 release HOME
 wait 1500
 expect pattern 0
-expect fx0 21
+expect fx0 27
 press HOME
 turn K4 1
 release HOME
 wait 1500
 expect pattern 1
-expect fx0 20
+expect fx0 48
 press HOME
 wait 30
 key 9 down 100 0
@@ -197,7 +192,7 @@ key 2 up
 release HOME
 wait 300
 expect pattern 1
-expect bpm 82
+expect bpm 72
 press HOME
 wait 400
 tap OCT-
@@ -234,8 +229,8 @@ wait 30
 release HOME
 wait 30
 said PASTE P2 INTO P
-expect bpm 82
-expect fx0 20
+expect bpm 72
+expect fx0 48
 press HOME
 wait 30
 tap SEQ
@@ -252,8 +247,8 @@ wait 30
 release HOME
 wait 30
 said REDO PATTERN 6
-expect bpm 82
-expect fx0 20
+expect bpm 72
+expect fx0 48
 # a demo pasted over a demo: CLUB (120, HALL 21) under AMBIENT (82); UNDO: CLUB's own again
 press HOME
 wait 30
@@ -263,8 +258,8 @@ key 0 up
 release HOME
 wait 300
 expect pattern 0
-expect bpm 120
-expect fx0 21
+expect bpm 126
+expect fx0 27
 press HOME
 wait 30
 tap OCT+
@@ -273,8 +268,8 @@ tap OCT+
 wait 30
 release HOME
 wait 30
-expect bpm 82
-expect fx0 20
+expect bpm 72
+expect fx0 48
 press HOME
 wait 30
 tap SEQ
@@ -282,5 +277,5 @@ wait 30
 release HOME
 wait 30
 said UNDO PATTERN 1
-expect bpm 120
-expect fx0 21
+expect bpm 126
+expect fx0 27

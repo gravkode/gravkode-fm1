@@ -1,6 +1,7 @@
 # (1.1.1) A LIVE scene holds its values when the ones under it change. Two demo patterns with an effect of their own
 # (HALL 21 and 48): A captured on the first, B on the second.
-demos_new 1
+# (1.7: the demos of 0.75 .. 1.6, as an FM-1 keeps them: demos16.bin)
+data terykons/tests/demos16.bin 0x97000
 power
 wait 1900
 press HOME

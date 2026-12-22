@@ -17,7 +17,7 @@ static void miner_draw(int y, uint32_t now)
     const uint16_t ink = RGB(10,12,17), coal = RGB(47,45,49), rust = RGB(143,66,34);
     const uint16_t skin = RGB(247,170,101), shade = RGB(191,104,55), gold = RGB(255,184,25);
     const uint16_t lamp = mix565(RGB(255,239,153), RGB(255,58,15), d * 2);
-    const int pulse = seq.playing && now - ui.hit_at[TD1] < 84u;
+    const int pulse = seq.playing && now - ui.hit_at[SYNTH_S_TRACKS] < 84u;
     const int x = 120 + (d > 86 && pulse ? (int)(now / 40u % 3u) - 1 : 0);
     const int h = y + 8 + (pulse ? 2 : 0);
     cv_rect(0, y, 240, 120, ink);

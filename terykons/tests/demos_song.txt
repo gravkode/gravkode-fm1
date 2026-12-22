@@ -1,0 +1,68 @@
+# (1.7) GLO's DEMOS, K2 SONG: the factory song, its patterns into the empty ones, its rows into an empty song
+#   terykons/build/host/terykons_host terykons/tests/demos_song.txt terykons/build/host
+wait 600
+listen
+demos_new 1
+power
+wait 600
+expect patterns_used 31
+tap GLO
+wait 60
+press GLO
+turn SELECT 6
+release GLO
+wait 100
+expect page 23
+turn K2 1
+wait 60
+said SONG LOADING
+wait 3000
+said SONG IN: SEE HOME, SONG
+expect demos_loading 0
+expect patterns_used 8191
+expect song_n 12
+expect song_pat0 5
+shot demos-song.png
+# again: the song is not empty now
+turn K2 1
+wait 60
+said SONG NOT EMPTY: CLEAR IT
+# it plays: the first row
+tap HOME
+wait 60
+tap HOME
+wait 60
+tap HOME
+wait 60
+tap HOME
+wait 60
+expect page 39
+shot song-factory.png
+tap PLAY
+wait 3000
+expect seq_playing 1
+expect pattern 5
+expect song_row 0
+tap PLAY
+wait 600
+# UNDO on its page: none again
+press HOME
+wait 30
+tap SEQ
+wait 30
+release HOME
+wait 200
+expect song_n 0
+# loaded again: its patterns are there already
+tap GLO
+wait 60
+expect page 23
+turn K2 1
+wait 200
+said SONG IN: SEE HOME, SONG
+expect patterns_used 8191
+expect song_n 12
+power
+wait 600
+expect song_n 12
+expect patterns_used 8191

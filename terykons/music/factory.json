@@ -1,0 +1,4 @@
+{
+ "demos": ["club/a.py", "ambient/a.py", "electro/a.py", "hard-techno/a.py", "acid-techno/a.py"],
+ "song": "club/song.py"
+}

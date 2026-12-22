@@ -1,0 +1,39 @@
+# (0.57) a pattern's step sounds are read before it comes in, so that its first notes are its own
+#   terykons/build/host/terykons_host terykons/tests/step_sounds_next.txt terykons/build/host
+wait 600
+listen
+data terykons/tests/demos16.bin 0x97000
+power
+wait 600
+# (the simulator's power-off keeps what was looked at last: another pattern, and back)
+press HOME
+key 2 down 100 0
+wait 60
+key 2 up
+release HOME
+wait 300
+press HOME
+key 0 down 100 0
+wait 60
+key 0 up
+release HOME
+wait 600
+# CLUB playing, AMBIENT queued: both demos' sounds ready (8 + 4), so
+# that its first notes are its own from the start (0.57: room for 16); it comes in at its tempo
+tap PLAY
+wait 300
+expect seq_playing 1
+expect snd_ready 8
+press HOME
+turn K4 1
+release HOME
+wait 300
+expect snd_ready 12
+wait 8600
+expect pattern 1
+expect bpm 82
+expect fx0 48
+expect fx5 23
+expect snd 20
+tap PLAY
+wait 300

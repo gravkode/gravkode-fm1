@@ -107,6 +107,15 @@ const uint8_t *bank_own(const bank_t *b, uint32_t n, uint32_t *size)
     return b->ok && n <= BANK_CLIP && b->live[n] >= 0 ? own_in_slot((uint32_t)b->live[n], size) : 0;
 }
 
+int bank_is(const bank_t *b, uint32_t n, uint32_t crc)
+{
+    uint32_t own;
+    if (!bank_pattern(b, n) || bank_own(b, n, &own))
+        return 0;
+    const bank_head_t *const h = head((uint32_t)b->live[n]);
+    return h->size == sizeof(seq_pattern_t) && h->crc == crc;
+}
+
 uint32_t bank_count(const bank_t *b, uint32_t state)
 {
     uint32_t k = 0;
