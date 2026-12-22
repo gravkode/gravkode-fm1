@@ -67,7 +67,7 @@ A compressor needs something to squeeze. On the [club mix](#recipe-club) `GLUE` 
 
 ![The curve on the screen is the curve you hear](screen:master-eq)
 
-Three bands, from −12 to +12 dB in steps of 0.5. `LOW` is a shelf under 120 Hz, `HIGH` a shelf over 7 kHz. `MID` is a bell, narrower than you might think: it touches some two octaves, and `MID FREQ` sets where.
+Three bands, from −12 to +12 dB in steps of 0.5. `LOW` is a shelf under 120 Hz, `HIGH` a shelf over 7 kHz. `MID` is a bell, narrower than you might think: it touches some two octaves, and `MID FREQ` sets where. Each band has a stop at 0 dB: turn through it and the knob rests there until you make a short pause. You can go back to a flat line without looking.
 
 | `MID FREQ`, the knob | 0 | 20 | 40 | 50 | 60 | 70 | 80 | 100 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
