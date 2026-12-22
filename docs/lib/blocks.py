@@ -118,8 +118,10 @@ class Blocks(dict):
 
     def b_qr(self, args, *_):
         to, _, text = args.partition(' ')
-        url = to if to.startswith('http') else SITE + to.lstrip('/')
-        return f'<figure class="qrbox">{qr.svg(url)}<figcaption>{html.escape(text)}<br><a href="{html.escape(url)}">{html.escape(url.replace("https://", ""))}</a></figcaption></figure>'
+        at = url = to if to.startswith('http') else SITE + to.lstrip('/')
+        if at.startswith(SITE):                   # (the code opens the page in the book's language; what is printed to be typed stays short)
+            url = f'{at}?lang={self.lang}' if at != SITE else at if self.lang == 'uk' else f'{at}{self.lang}/'
+        return f'<figure class="qrbox">{qr.svg(url)}<figcaption>{html.escape(text)}<br><a href="{html.escape(url)}">{html.escape(at.replace("https://", ""))}</a></figcaption></figure>'
 
     def b_grid(self, args, body):
         """a step grid: a line a track, "D1 X...X...X...X...": X loud, x softer, o a ghost, . none, - longer; or notes with
