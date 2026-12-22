@@ -13,18 +13,19 @@ def piece():
     own(p, {
         "S1": synth("CHORDS", auto=1, chord="sus4", timbre=44, morph=52, attack=0, decay=22, sustain=30, release=8, cutoff=72, res=30,
                     ftype="DIRTY", env=64, vel=24, drive=64, dtype=TUBE, drift=30),
-        "S2": synth("TERRAIN", timbre=14, morph=50, harm=20, attack=0, decay=60, sustain=86, release=4, cutoff=57, res=26, ftype="LADDER",
+        "S2": synth("TERRAIN", timbre=14, morph=50, harm=20, attack=0, decay=60, sustain=86, release=4, cutoff=55, res=26, ftype="LADDER",
                     env=54, key=20, vel=16, drive=62, dtype=DIRTY, drift=10, sub=84, subwave=SINE, suboct=0),
         "S3": synth("CLAV 3", timbre=52, morph=44, attack=0, decay=16, sustain=10, release=5, exp=0, cutoff=52, res=44, ftype="LADDER",
                     env=78, vel=60, drive=44, dtype=TAPE, drift=16),
         "S4": synth("SPEECH", auto=1, timbre=38, morph=16, harm=100, attack=0, decay=60, sustain=100, release=10, cutoff=88, res=20, drive=50,
                     dtype=DIRTY, extra={0: 66}),                   # (its words a third faster)
-        "D1": drum("KICK", "CLUB", tune=50, tone=58, decay=34, punch=88, sweep=66, drive=66, click=84, color=48, accent=80),
+        "D1": drum("KICK", "CLUB", tune=51, tone=58, decay=34, punch=88, sweep=66, drive=66, click=84, color=48, accent=80),
         "D2": drum("SNARE", "CLUB", tune=58, decay=40, tone=52, snappy=66, sdrive=62, click=44, color=50, body=84),
         "D3": drum("HI-HAT", "INDUSTRIAL", tone=88, decay=18, clean=40, noise=50, click=20, color=78),
         "D4": drum("RING HAT", "CLUB", tone=84, decay=30, noise=40, click=0),
-    }, {"S1": (100, 30, 60, 100), "S2": (98, 0, 50), "S3": (84, 34, 32, 80), "S4": (62, 34, 50, 60),
-        "D1": (60, 6, 50), "D2": (82, 28, 50), "D3": (76, 14, 68), "D4": (74, 20, 28)})
+    }, {"S1": (53, 30, 60, 100), "S2": (62, 0, 50), "S3": (49, 34, 32, 80), "S4": (34, 34, 50, 60),
+        "D1": (57, 6, 50), "D2": (54, 28, 50), "D3": (42, 14, 68), "D4": (41, 20, 28)})
+    p.own.mixer[4].filter, p.own.mixer[4].resonance = 62, 60        # (the kick's body: a ring over its note, at 90 to 180 Hz)
 
     b = p["S2"]                                                     # (F sharp, F sharp, A, B, E; 0 is the low E)
     b.line("2-.2..2---..5.2." "2-.2..E---..C.9." "5-.5..5---..7.5." "7-.7..0---......", root="E2", vel=112)
@@ -66,7 +67,7 @@ def piece():
 
     s = p["S4"]
     s.length = 64
-    pad = dict(sound=("STRING MCH", "WARM"), attack=22, release=30, resonance=16, vol=88, send=60, timbre=66)
+    pad = dict(sound=("STRING MCH", "WARM"), attack=22, release=30, resonance=16, vol=48, send=60, timbre=66)
     for i, n, ch, x, ln in ((0, "F#1", "m7", 40, 16), (16, "F#1", "m11", 50, 16), (32, "A1", "sus4", 58, 16), (48, "B1", "sus4", 66, 6)):
         s.play(i, n, 84, ln, harmonics=CHORD[ch], cutoff=x, **pad)  # (a dark chord behind, on the voice the robot takes)
     s.play(56, "F#2", 112, 8, morph=WORDS["CONTROL"], cond="1:2")
@@ -98,5 +99,5 @@ def piece():
     h.hit(47, 92, ratchet=4, cond="4:4")
     r = p["D4"]
     r.hits(".o.o.o.x.o.o.o.x" ".o.o.o.x.o.o.oox" ".o.o.o.x.o.o.o.x" ".o.o.o.x.o......", loud=96, soft=70, ghost=46)
-    return Piece("ELECTRO", "B", "RELAY", {1: p}, Master(drive=48, warmth=24, blend=85, glue=56, attack=64, release=100, low=11, mid=10.5, high=10, freq=72),
+    return Piece("ELECTRO", "B", "RELAY", {1: p}, Master(drive=32, warmth=20, blend=90, glue=30, attack=44, release=100, gain=9),
                  bars=16, about=__doc__)

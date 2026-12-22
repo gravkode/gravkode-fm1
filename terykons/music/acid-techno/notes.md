@@ -5,12 +5,12 @@ Figures from the simulator's USB mix (`studio.py render`); written and balanced 
 | | Key, BPM | LUFS | TP | Crest | LRA | Corr. | Load guess |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | A | G# minor, flat second, 134 | -14.6 | -3.3 | 12.1 | 0.7 | 0.98 | 75 % |
-| B | A minor, 130, swing 58 | -14.3 | -4.1 | 10.9 | 0.3 | 0.93 | 81 % |
-| C | A# Phrygian, 138 | -14.0 | -5.2 | 10.3 | 0.7 | 0.98 | 81 % |
+| B | A minor, 130, swing 58 | -15.1 | -4.4 | 11.7 | 0.3 | 0.97 | 81 % |
+| C | A# Phrygian, 138 | -15.4 | -5.1 | 11.6 | 0.4 | 0.99 | 81 % |
 | SONG | G# minor, 134, 112 bars, 3:21 | -15.7 | -3.3 | 13.1 | 4.4 | 0.98 | 75 % |
 | its pattern 6 alone | the drop | -14.5 | -3.3 | 11.8 | | | 75 % |
 
-A and SONG were mixed again (SYN KICK, MASTER DRIVE 26, GAIN 8, EQ within 2.5 dB, S2 with more saw and less SUB); B and C keep the first mix, with MASTER DRIVE 84 and 100.
+A and SONG were mixed again (SYN KICK, MASTER DRIVE 26, GAIN 8, EQ within 2.5 dB, S2 with more saw and less SUB); B and C, for the pack GROOVES, on 2026-12-23: KICK through its own mixer filter (61 and 63, RESONANCE 55 and 60): a ring over its note is the body at 90 to 180 Hz, its DRIVE stays. MASTER DRIVE 84 and 100 became 32, EQ 0, GAIN 8.5; the 303s have kept their own DRIVE. On an FM-1: B 83.0 % at most, C 88.7, no voice released.
 
 - **A, hypnotic.** S1 the 303 line (ANALOG through ACID, slides of the pitch, accents in DIRTY), opening for three bars and closing in the fourth, more notes each pass over 16 bars; S2 the rolling sub; S3 minor stabs, three bars against four; S4 a drone over 16 bars (G#, E, G#, C#) and a noise riser; D1 kick, out for the last two beats of every eighth bar; D2 clap, tuned toms, roll; D3, D4 hats, a ride every other pass.
 - **B, acid house.** S1 is the bass (VA VCF square and SUB, legato by held notes); S2 organ stabs (Am7) in its rests; S3 strings Am9, Fmaj9, Dm9, Gsus4, four bars each; S4 a vibraphone phrase of eight bars; D2 clap, tuned congas, rim.
@@ -23,7 +23,7 @@ The user chose SONG. As the one-pattern demo: its **pattern 6**, the drop: the t
 
 ## LIVE
 
-Offsets of CUTOFF and RESONANCE add to the step locks (`perf_value` in render.c), so a scene moves the whole automation. Everything for A and the song's pattern 6 is an offset, tried as pattern settings on pattern 6, not on the LIVE page: scene B LUFS -14.5, TP -3.3; with HEAT full -14.3, -4.3, crest 10.6. B's and C's were tried on the first mix.
+Offsets of CUTOFF and RESONANCE add to the step locks (`perf_value` in render.c), so a scene moves the whole automation. Everything for A and the song's pattern 6 is an offset, tried as pattern settings on pattern 6, not on the LIVE page: scene B LUFS -14.5, TP -3.3; with HEAT full -14.3, -4.3, crest 10.6. B's and C's were tried on the first mix: their VOLs are too high for the second.
 
 | | Scene A | Scene B |
 | --- | --- | --- |

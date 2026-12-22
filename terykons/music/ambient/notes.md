@@ -1,13 +1,19 @@
 # AMBIENT, FIRST LIGHT
 
 **The user chose B** and likes its arrangement and instruments; they heard overload and too little readable bass. B is remixed, `song_b.py` grows from it.
-A, C and `song.py` (grown from A) are the first round, with its loud EQ: not remixed, not to be used as they are.
+A, C and `song.py` (grown from A) are for the packs FIRST LIGHT, IN E and GROOVES; mixed again on 2026-12-23 towards B's balance.
 Nobody has listened to the remix or the song: they were made from figures, stems, the notes that sound together and spectrograms.
 
 | | key, tempo | length | LUFS | TP | crest | LRA | corr, lows | load guess | locks |
 |---|---|---|---|---|---|---|---|---|---|
 | B | F Phrygian, 66 | 24 bars, 87 s | -20.2 | -5.5 | 16.6 | 6.9 | 0.86, 0.98 | 78 % | 409 |
 | SONG | F minor, 66 | 64 bars, 3:53 | -20.7 | -5.5 | 17.0 | 10.7 | 0.84, 0.98 | 78 % | 409 at most |
+| A | E, 72 | 24 bars, 80 s | -19.9 | -5.7 | 16.1 | 7.1 | 0.84, 0.99 | 78 % | 351 |
+| C | D flat, 90 | 32 bars, 85 s | -19.0 | -4.7 | 15.3 | 5.3 | 0.80, 0.97 | 76 % | 333 |
+| `song.py` | E, 72 | 70 bars, 3:53 | -19.9 | -3.6 | 18.1 | 7.9 | 0.85, 0.98 | 78 % | 176 at most |
+
+**A, C and `song.py`, the second mix.** The bass opened (CUTOFF +14 and +24) so that 90 to 180 Hz speaks, the heart through its mixer filter at 61 with RESONANCE 60, keys, pads
+and bells 3 to 7 dB down, EQ +2 / -3 / +2 for +3.5 / +1 / +7. 700 Hz to 1.4 kHz stays 7 dB over the records: the tune's own notes, E5 to C6, are there. On an FM-1: `song.py` 89.7 % at most (the hymn), C 58.9, no voice released.
 
 **B, the shaft.** An F drone under Fm9, D flat, G flat, B flat minor, F and C. S1 bowed string (the drone), S2 chords, S3 horn call with six answers,
 S4 vowels, D1 winding engine in five eighths, D2 tuned pipes and a signal bell, D3 wind, D4 chains. SEL held (FILL): the engine stops, the chains run.

@@ -14,14 +14,14 @@ def piece():
                     env=62, key=30, vel=24, drive=60, dtype=TUBE, drift=8, sub=88, subwave=SINE, suboct=0),
         "S3": synth("STRING MCH", "WARM", auto=1, chord="m9", timbre=54, morph=14, attack=10, decay=90, sustain=88, release=26, cutoff=50, res=12,
                     ftype="LADDER", env=56, lfo="cutoff", lfo_rate=1, lfo_depth=10, drift=40),
-        "D1": drum("SYN KICK", "WARM", tune=44, tone=50, decay=60, punch=80, sweep=70, drive=30, click=46, color=34, accent=100),
+        "D1": drum("SYN KICK", "WARM", tune=44, tone=80, decay=60, punch=74, sweep=50, drive=0, click=62, color=34, accent=100),
         "D2": drum("SNARE", "CLUB", tune=33, decay=46, tone=58, snappy=100, sdrive=56, click=44, color=50, body=0),
         "D3": drum("RING HAT", "WARM", tone=80, decay=26, noise=86, sdrive=36, click=8, color=84),
         "D4": drum("HI-HAT", "WARM OPEN", tone=85, decay=40, clean=100, noise=84, sdrive=44),
-    }, {"S1": (78, 46, 52, 70), "S2": (100, 0, 50), "S3": (96, 30, 50, 100),
-        "D1": (100, 0, 50), "D2": (76, 34, 50), "D3": (90, 10, 40), "D4": (74, 14, 62)}, voices=(2, 1, 1, 0))
+    }, {"S1": (46, 46, 52, 70), "S2": (78, 0, 50), "S3": (54, 30, 50, 100),
+        "D1": (100, 0, 50), "D2": (48, 34, 50), "D3": (56, 10, 40), "D4": (47, 14, 62)}, voices=(2, 1, 1, 0))
     p.own.mixer[2].filter = 56
-    p.own.mixer[4].filter = 51                                      # (SYN KICK's DRIVE leaves an offset: 22 Hz takes it)
+    p.own.mixer[4].filter = 51                                      # (SYN KICK leaves an offset: 22 Hz takes it)
 
     # the call: three thirds down, on the "and", the "e" and the "a"; the fourth bar turns it upwards
     e = p["S1"]
@@ -56,7 +56,7 @@ def piece():
     for k in (56, 60):                                              # (SEL held: the kick lets go, the clap and the congas run into the turn)
         p["D1"].step[k].cond = "NOT FILL"
     q = p["D2"]
-    conga = lambda i, n, v, **k: q.play(i, n, v, 1, sound=("KICK", "WARM"), tune=39, decay=24, tone=62, punch=20, sweep=8, drive=20, click=34, color=30, vol=100, send=26, **k)
+    conga = lambda i, n, v, **k: q.play(i, n, v, 1, sound=("KICK", "WARM"), tune=39, decay=24, tone=62, punch=20, sweep=8, drive=20, click=34, color=30, vol=63, send=26, **k)
     for bar in range(4):
         q.hit(16 * bar + 4, 112, micro=4)
         q.hit(16 * bar + 12, 118, micro=4)
@@ -79,5 +79,5 @@ def piece():
     h.length = 32
     o = p["D4"]
     o.hits("..X...X...X...X." "..X...X...X..xX.", loud=106, soft=70)
-    return Piece("CLUB", "B", "UPDRAFT", {1: p}, Master(drive=40, warmth=22, blend=90, glue=36, attack=72, release=100, low=11.5, mid=11.5, high=9.5, freq=60),
+    return Piece("CLUB", "B", "UPDRAFT", {1: p}, Master(drive=32, warmth=20, blend=90, glue=30, attack=44, release=100, gain=10),
                  bars=16, about=__doc__)

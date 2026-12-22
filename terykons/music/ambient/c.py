@@ -17,17 +17,17 @@ def piece():
     p = Pattern(bpm=90, fx=Fx(hall=74, hall_time=88, tone=78, diffuse=76, mod=60, echo=42, echo_time="1/8.", feedback=56, quality="VINTAGE"))
     ring = dict(snappy=0, body=100, sdrive=0, click=0)
     own(p, {
-        "S1": synth("ETHERIAL5A", timbre=46, morph=66, attack=74, decay=60, sustain=100, release=92, cutoff=74, res=6, drift=36),
-        "S2": synth("VA VCF", auto=1, timbre=50, morph=34, harm=10, attack=56, decay=60, sustain=92, release=74, cutoff=60, res=10, ftype="LADDER",
-                    drive=48, dtype=TUBE, drift=20, sub=56, subwave=SINE, suboct=0, lfo="cutoff", lfo_rate=1, lfo_depth=8),
+        "S1": synth("ETHERIAL5A", timbre=46, morph=66, attack=74, decay=60, sustain=100, release=92, cutoff=82, res=6, drift=36),
+        "S2": synth("VA VCF", auto=1, timbre=50, morph=34, harm=10, attack=56, decay=60, sustain=92, release=74, cutoff=84, res=10, ftype="LADDER",
+                    drive=60, dtype=TUBE, drift=20, sub=48, subwave=SINE, suboct=0, lfo="cutoff", lfo_rate=1, lfo_depth=8),
         "S3": synth("VIBE 1", timbre=52, morph=72, attack=0, decay=100, sustain=100, release=80, vel=30, cutoff=94, drift=14),
-        "S4": synth("WINEGLASS", timbre=38, morph=84, attack=24, decay=100, sustain=100, release=90, vel=36, cutoff=78, res=6, drift=24),
+        "S4": synth("WINEGLASS", timbre=38, morph=84, attack=24, decay=100, sustain=100, release=90, vel=36, cutoff=86, res=6, drift=24),
         "D1": drum("SNARE", "WARM", tone=10, decay=86, **ring),
         "D2": drum("SNARE", "WARM", tone=36, decay=82, **ring),
         "D3": drum("SNARE", "WARM", tone=52, decay=74, **ring),
         "D4": drum("RING HAT", "WARM", tone=86, decay=14, noise=80, click=0),
-    }, {"S1": (100, 60, 50, 70), "S2": (100, 0, 50), "S3": (92, 64, 38, 50), "S4": (74, 78, 62, 76),
-        "D1": (90, 34, 50), "D2": (70, 74, 26), "D3": (96, 78, 60), "D4": (100, 60, 62)})
+    }, {"S1": (52, 60, 50, 70), "S2": (100, 0, 50), "S3": (48, 64, 38, 50), "S4": (42, 78, 62, 76),
+        "D1": (100, 34, 50), "D2": (42, 74, 26), "D3": (56, 78, 60), "D4": (88, 60, 62)})
 
     p.own.mixer[0].filter = 66                                      # (the pad leaves the lows to the bass)
 
@@ -38,10 +38,10 @@ def piece():
     for i, (low, air, v, cut) in enumerate((("F#2", "C#4", 72, 70), ("F2", "G#3", 76, 72), ("D#2", "F#3", 82, 74), ("A#2", "C#4", 88, 78),
                                             ("F#2", "G#3", 96, 82), ("B2", "F#3", 112, 88), ("G#2", "C#4", 100, 82), ("C#2", "G#3", 104, 76))):
         if i:
-            b.play(8 * i, low, 78 + 5 * min(i, 5), 8, cutoff=56 + 2 * min(i, 5))
-        a.play(8 * i, air, v, 8, cutoff=cut - 8, morph=60)
-        a.lock(8 * i + 1, cutoff=cut + 10, morph=80, slide=4)         # (each opens for two bars and closes again)
-        a.lock(8 * i + 5, cutoff=cut - 8, morph=60, slide=3)
+            b.play(8 * i, low, 78 + 5 * min(i, 5), 8, cutoff=80 + 2 * min(i, 5))
+        a.play(8 * i, air, v, 8, cutoff=cut, morph=60)
+        a.lock(8 * i + 1, cutoff=min(100, cut + 18), morph=80, slide=4)         # (each opens for two bars and closes again)
+        a.lock(8 * i + 5, cutoff=cut, morph=60, slide=3)
 
     # the figure one remembers: thirteen eighths, F E flat D flat, A flat
     f = p["S3"]
@@ -89,5 +89,5 @@ def piece():
     for i, n, v, ln in ((9, "G#4", 70, 4), (13, "A#4", 72, 3), (18, "C#5", 82, 5), (24, "F5", 88, 4), (28, "D#5", 82, 3), (33, "D#5", 90, 3), (36, "F5", 98, 3),
                         (40, "A#5", 116, 6), (46, "G#5", 100, 3), (50, "D#5", 90, 5), (56, "F5", 104, 7)):
         s.play(i, n, v, ln)
-    return Piece("AMBIENT", "C", "FIRST LIGHT", {1: p}, Master(drive=12, warmth=20, blend=60, low=5, mid=3, high=7, freq=64),
+    return Piece("AMBIENT", "C", "FIRST LIGHT", {1: p}, Master(drive=14, warmth=20, blend=60, low=2, mid=-3, high=2, freq=20, gain=10),
                  bars=32, about=__doc__, tail=6)

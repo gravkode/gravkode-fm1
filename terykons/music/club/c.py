@@ -10,18 +10,18 @@ def piece():
     own(p, {
         "S1": synth("FM 2-OP", "CLUB", auto=1, timbre=42, morph=50, harm=24, attack=0, decay=40, exp=1, short=0, sustain=0, release=26, cutoff=74, res=24,
                     ftype="DIRTY", env=64, vel=44, drive=34, dtype=TUBE, drift=16, lfo="timbre", lfo_rate=0, lfo_depth=60),
-        "S2": synth("ANALOG", "WARM", timbre=40, morph=50, harm=50, attack=0, decay=60, exp=1, short=0, sustain=50, release=9, cutoff=50, res=22, ftype="LADDER",
+        "S2": synth("ANALOG", "WARM", timbre=40, morph=50, harm=50, attack=0, decay=60, exp=1, short=0, sustain=50, release=9, cutoff=58, res=22, ftype="LADDER",
                     env=64, key=20, vel=20, drive=66, dtype=TUBE, drift=8, sub=62, subwave=SINE, suboct=0, unison=1),
         "S3": synth("CHORDS", "WARM", auto=1, chord="m9", timbre=40, morph=34, attack=0, decay=88, exp=1, sustain=0, release=64, cutoff=48, res=50, ftype="LP",
                     env=74, vel=20, drive=50, dtype=TAPE, drift=36, lfo="cutoff", lfo_rate=2, lfo_depth=16, unison=1),
         "S4": synth("NOISE", "WARM", auto=1, timbre=94, morph=6, harm=100, attack=90, decay=90, sustain=100, release=30, cutoff=30, res=34, ftype="LP", drift=20),
-        "D1": drum("SYN KICK", "WARM", tune=38, tone=50, decay=62, punch=80, sweep=70, drive=34, click=52, color=36, accent=100),
+        "D1": drum("SYN KICK", "WARM", tune=38, tone=80, decay=60, punch=74, sweep=50, drive=0, click=62, color=36, accent=100),
         "D2": drum("SNARE", "WARM", tune=60, decay=24, tone=60, snappy=92, sdrive=40, click=40, color=50, body=30),
         "D3": drum("HI-HAT", "WARM", tone=88, decay=22, noise=84, sdrive=40, click=8, color=88),
         "D4": drum("RING HAT", "WARM", tone=70, decay=26, noise=60, sdrive=40, click=20, color=60),
-    }, {"S1": (92, 44, 46, 40), "S2": (100, 0, 50), "S3": (100, 78, 56, 90), "S4": (46, 40, 50, 100),
-        "D1": (100, 0, 50), "D2": (90, 30, 50), "D3": (78, 8, 56), "D4": (84, 36, 34)})
-    p.own.mixer[4].filter = 51                                      # (SYN KICK's DRIVE leaves an offset: 22 Hz takes it)
+    }, {"S1": (71, 44, 46, 40), "S2": (81, 0, 50), "S3": (71, 78, 56, 90), "S4": (30, 40, 50, 100),
+        "D1": (100, 0, 50), "D2": (58, 30, 50), "D3": (49, 8, 56), "D4": (51, 36, 34)})
+    p.own.mixer[4].filter = 51                                      # (SYN KICK leaves an offset: 22 Hz takes it)
 
     f = p["S1"]                                                     # (three beats: 3 2 3 2 2; the last note changes every fourth time)
     for k in range(4):
@@ -73,5 +73,5 @@ def piece():
         else:
             t.play(i, "C#3" if i == 6 else "F#3", v, 1, sound=("KICK", "WARM"), tune=39, decay=30, tone=56, punch=24, sweep=10, drive=20, click=20, color=30, pan=62)
     t.length = 20
-    return Piece("CLUB", "C", "UPDRAFT", {1: p}, Master(drive=42, warmth=30, blend=90, glue=40, attack=66, release=100, low=11.5, mid=12, high=9.5, freq=53),
+    return Piece("CLUB", "C", "UPDRAFT", {1: p}, Master(drive=32, warmth=20, blend=90, glue=30, attack=44, release=100, gain=10),
                  bars=24, about=__doc__)

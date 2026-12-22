@@ -19,13 +19,14 @@ def piece():
         "S3": synth("SYNDM 25.8", timbre=62, morph=44, attack=0, decay=10, sustain=0, release=8, drive=60, dtype=DIRTY),
         "S4": synth("NOISE", auto=1, timbre=100, morph=12, harm=85, attack=6, decay=40, sustain=100, release=6, cutoff=40, res=44,
                     ftype="LP", env=50),
-        "D1": drum("KICK", "INDUSTRIAL", tune=43, tone=96, decay=36, punch=100, sweep=86, drive=96, click=100, color=66, level=100),
+        "D1": drum("KICK", "INDUSTRIAL", tune=43, tone=96, decay=36, punch=100, sweep=86, drive=90, click=100, color=66, level=100),
         "D2": drum("SNARE", "INDUSTRIAL", tune=54, decay=30, level=84),
         "D3": drum("HI-HAT", "INDUSTRIAL", tone=90, decay=14, noise=62, sdrive=56, level=100),
         "D4": drum("HI-HAT", "INDUSTRIAL OPEN", tone=86, decay=44, level=100),
-    }, {"S1": (86, 26, 46, 60), "S2": (100, 0, 50), "S3": (100, 20, 56, 20), "S4": (74, 30, 50, 90),
-        "D1": (60, 0, 50), "D2": (100, 18, 50), "D3": (76, 0, 42), "D4": (100, 6, 58)})
+    }, {"S1": (61, 26, 46, 60), "S2": (100, 0, 50), "S3": (65, 20, 56, 20), "S4": (48, 30, 50, 90),
+        "D1": (58, 0, 50), "D2": (61, 18, 50), "D3": (49, 0, 42), "D4": (60, 6, 58)})
     p.own.mixer[1].filter, p.own.mixer[2].filter = 56, 63           # (the bass and the toms off the kick)
+    p.own.mixer[4].filter, p.own.mixer[4].resonance = 62, 58        # (the kick's body: a ring over its note, at 90 to 180 Hz)
 
     b = p["S2"]                                                     # the gallop
     b.line("..00..00..00..00" "..00..00..00..03" "..00..00..00..00" "..00..00..06..63", root="A1", vel=100)
@@ -88,5 +89,5 @@ def piece():
         p["D4"].hit(i, 100, cond="2:2", sound=("RING HAT", "INDUSTRIAL"), tone=62, decay=40, pan=64)
     for n, d in (("D2", 30), ("D3", 45), ("D4", 45)):
         p[n].sidechain = {"source": "D1", "depth": d, "threshold": 42, "attack": 0, "release": 5, "ratio": 4}
-    return Piece("HARD TECHNO", "B", "REDLINE", {1: p}, Master(drive=62, warmth=20, blend=90, glue=64, attack=14, release=100, low=8, mid=12, high=11, freq=40),
+    return Piece("HARD TECHNO", "B", "REDLINE", {1: p}, Master(drive=44, warmth=22, blend=90, glue=44, attack=26, release=100, gain=7.5),
                  bars=16, about=__doc__)

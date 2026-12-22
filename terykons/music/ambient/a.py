@@ -27,9 +27,9 @@ def wave(t, at, levels, tone=(60, 60), pan=(50, 50), cond=None):
 def piece():
     p = Pattern(bpm=72, fx=Fx(hall=76, hall_time=92, tone=70, diffuse=86, mod=44, echo=28, echo_time="1/8.", feedback=46, quality="CLEAN TAPE"))
     own(p, {
-        "S1": synth("STRING MCH", auto=1, chord="m7", timbre=34, morph=13, attack=62, decay=60, sustain=92, release=84, cutoff=50, res=8,
+        "S1": synth("STRING MCH", auto=1, chord="m7", timbre=34, morph=13, attack=62, decay=60, sustain=92, release=84, cutoff=56, res=8,
                     ftype="LADDER", drive=30, dtype=TAPE, drift=42, lfo="cutoff", lfo_rate=1, lfo_depth=8),
-        "S2": synth("WAVESHAPE", auto=1, timbre=16, morph=45, harm=20, attack=28, decay=60, sustain=90, release=52, cutoff=62, res=6,
+        "S2": synth("WAVESHAPE", auto=1, timbre=16, morph=45, harm=20, attack=28, decay=60, sustain=90, release=52, cutoff=76, res=6,
                     ftype="LADDER", drive=26, dtype=TUBE, drift=16, lfo="timbre", lfo_rate=1, lfo_depth=3),
         "S3": synth("E.PIANO 1", timbre=48, morph=66, attack=1, decay=80, sustain=90, release=54, cutoff=84, res=4, vel=34, drive=22, dtype=TAPE,
                     drift=24),
@@ -38,10 +38,11 @@ def piece():
         "D2": drum("SNARE", "WARM", tone=34, decay=82, snappy=0, body=100, sdrive=0, click=0),
         "D3": drum("HI-HAT", "WARM", tone=72, decay=92, noise=100, clean=100, click=0),
         "D4": drum("SNARE", "WARM", tone=22, decay=88, snappy=0, body=100, sdrive=0, click=0),
-    }, {"S1": (100, 58, 46, 60), "S2": (100, 0, 50), "S3": (80, 72, 55, 40), "S4": (100, 72, 56, 70),
-        "D1": (84, 8, 50), "D2": (50, 84, 26), "D3": (0, 70, 50), "D4": (62, 80, 74)})
+    }, {"S1": (72, 58, 46, 60), "S2": (96, 0, 50), "S3": (51, 72, 55, 40), "S4": (58, 72, 56, 70),
+        "D1": (94, 8, 50), "D2": (36, 84, 26), "D3": (0, 70, 50), "D4": (40, 80, 74)})
 
     p.own.mixer[0].filter = p.own.mixer[3].filter = 68              # (the pads leave the lows to the bass: those stay in the middle)
+    p.own.mixer[4].filter, p.own.mixer[4].resonance = 61, 60        # (the heart's body: a ring over its note, or it is only felt)
 
     # the harmony, two bars a chord: the strings' chord, the bass under it, the strings' velocity and cutoff, the bass' velocity
     arch = (("C#3", "m7", "A1", 62, 49, 60), ("B2", "M", "G#1", 64, 51, 62), ("A2", "M7", "F#1", 68, 53, 66), ("C#3", "m", "C#2", 72, 56, 70),
@@ -51,11 +52,11 @@ def piece():
     s.speed = b.speed = "1/2"                                       # (a half note a step: 24 bars)
     s.length = b.length = 48
     for i, (n, ch, low, v, cut, bv) in enumerate(arch):
-        s.play(4 * i, n, v, 4, harmonics=CHORD[ch], cutoff=cut)
+        s.play(4 * i, n, v, 4, harmonics=CHORD[ch], cutoff=cut + 6)
         b.play(4 * i, low, bv, 4)
     b.step[28].len = 3                                              # (the shadow: the bass leaves a breath before E)
     b.step[44].len = s.step[44].len = 2
-    s.play(46, "F#2", 72, 2, harmonics=CHORD["m7"], cutoff=52)
+    s.play(46, "F#2", 72, 2, harmonics=CHORD["m7"], cutoff=58)
     b.play(46, "B1", 84, 2)
 
     # the inner voice: a bar late, on what two chords share; an octave up by bar 16, down again after it
@@ -116,5 +117,5 @@ def piece():
     wave(h, 35, (28, 52, 34), (58, 74), (34, 62), "1:2")
     wave(h, 6, (16, 28, 42, 60, 82, 96, 66, 36), (52, 86), (40, 56), "2:2")
     wave(h, 34, (26, 44, 22), (66, 54), (64, 44), "2:2")
-    return Piece("AMBIENT", "A", "FIRST LIGHT", {1: p}, Master(drive=12, warmth=22, blend=60, low=3.5, mid=1, high=7, freq=54),
+    return Piece("AMBIENT", "A", "FIRST LIGHT", {1: p}, Master(drive=14, warmth=20, blend=60, low=2, mid=-3, high=2, freq=20, gain=5),
                  bars=24, about=__doc__, tail=5)

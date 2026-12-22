@@ -5,7 +5,7 @@ noise lands on the drop; a second theme climbs from E flat, the drop returns, an
 from studio import *
 
 FX = dict(hall=27, hall_time=44, tone=50, diffuse=78, mod=55, echo=44, echo_time="1/8.", feedback=44)
-MASTER = dict(drive=40, warmth=14, blend=90, glue=34, attack=72, release=100, low=12, mid=12, high=10, freq=56)
+MASTER = dict(drive=32, warmth=20, blend=90, glue=30, attack=44, release=100, gain=10)
 # the stabs' chords by what their top note sings over the bass
 G_A, G_C, G_D = ("G3", "m9"), ("G3", "m11"), ("A#3", "69")
 E_G, E_B = ("D#3", "69"), ("C4", "m7")
@@ -22,7 +22,7 @@ def sounds(**other):
         "S3": synth("WINTRHODES", "CLUB", timbre=60, morph=52, attack=0, decay=60, sustain=66, release=24, drift=26, drive=26, dtype=TAPE),
         "S4": synth("STRING MCH", "WARM", auto=1, chord="m7", timbre=50, morph=16, attack=20, decay=80, sustain=94, release=40, cutoff=52, res=10,
                     ftype="LADDER", env=54, lfo="cutoff", lfo_rate=1, lfo_depth=10, drift=40),
-        "D1": drum("SYN KICK", "CLUB", tune=40, tone=54, decay=62, punch=86, sweep=74, drive=34, click=60, color=46, accent=100),
+        "D1": drum("SYN KICK", "CLUB", tune=40, tone=80, decay=60, punch=74, sweep=50, drive=0, click=62, color=46, accent=100),
         "D2": drum("SNARE", "CLUB", tune=30, decay=40, tone=60, snappy=100, sdrive=56, click=46, color=56, body=0),
         "D3": drum("HI-HAT", "CLUB", tone=85, decay=26, clean=80, noise=86, sdrive=44, click=12, color=84),
         "D4": drum("HI-HAT", "CLUB OPEN", tone=86, decay=44, clean=90, noise=80, sdrive=44),
@@ -36,12 +36,12 @@ def start(fx=None, noise=False):
     p = Pattern(bpm=126, swing=57, fx=Fx(**{**FX, **(fx or {})}))
     pad, riser = sounds()["S4"], synth("NOISE", "WARM", auto=1, timbre=94, morph=6, harm=100, attack=60, decay=90, sustain=100, release=8, cutoff=30, res=34,
                                        ftype="LP", drift=20)
-    piano, strings = (76, 62, 62, 60), (100, 30, 50, 90)
+    piano, strings = (50, 62, 62, 60), (56, 30, 50, 90)
     own(p, sounds(**({"S3": pad, "S4": riser} if noise else {})),
-        {"S1": (100, 46, 50, 70), "S2": (100, 0, 50), "S3": strings if noise else piano, "S4": (58, 40, 50, 100) if noise else strings,
-         "D1": (100, 0, 50), "D2": (74, 24, 50), "D3": (82, 8, 38), "D4": (72, 14, 64)})
+        {"S1": (65, 46, 50, 70), "S2": (72, 0, 50), "S3": strings if noise else piano, "S4": (36, 40, 50, 100) if noise else strings,
+         "D1": (100, 0, 50), "D2": (48, 24, 50), "D3": (48, 8, 38), "D4": (44, 14, 64)})
     p.own.mixer[2 if noise else 3].filter = 56                      # (the pad out of the bass' way)
-    p.own.mixer[4].filter = 51                                      # (SYN KICK's DRIVE leaves an offset: 22 Hz takes it)
+    p.own.mixer[4].filter = 51                                      # (SYN KICK leaves an offset: 22 Hz takes it)
     p["S1"].sidechain = {"source": "D1", "depth": 46, "threshold": 38, "attack": 2, "release": 9, "ratio": 4}
     p["S2"].sidechain = {"source": "D1", "depth": 86, "threshold": 36, "attack": 1, "release": 10, "ratio": 6}
     p["S3" if noise else "S4"].sidechain = {"source": "D1", "depth": 80, "threshold": 37, "attack": 3, "release": 20, "ratio": 6}
@@ -143,14 +143,14 @@ def rim(q, i):
 
 
 def conga(q, i, n):
-    q.play(i, n, 96 if i % 2 else 84, 1, sound=("KICK", "WARM"), tune=39, decay=24, tone=62, punch=20, sweep=8, drive=20, click=34, color=30, vol=96,
+    q.play(i, n, 96 if i % 2 else 84, 1, sound=("KICK", "WARM"), tune=39, decay=24, tone=62, punch=20, sweep=8, drive=20, click=34, color=30, vol=62,
            send=28, pan=62 if i % 4 == 1 else 40)
     q.step[i].micro = 6
 
 
 def crash(p):
     """on the section's first beat; the open hat waits a bar for it to ring"""
-    p["D4"].hit(0, 112, cond="1ST", decay=96, tone=74, vol=80, send=50, pan=50)
+    p["D4"].hit(0, 112, cond="1ST", decay=96, tone=74, vol=49, send=50, pan=50)
     for i in (2, 6, 10):
         if p["D4"].step[i].on:
             p["D4"].step[i].cond = "NOT 1ST"
@@ -220,8 +220,8 @@ def build():
         c.play(i, root, min(127, 92 + k), 1, harmonics=CHORD[ch], cutoff=round(34 + 40 * i / 60), send=round(40 + 45 * i / 60))
     n = p["S4"]                                                     # (the noise opens over eight bars and stops a beat before the drop)
     n.speed, n.length = "1/8", 64
-    n.play(0, "C6", 110, 60, cutoff=24, vol=30)
-    n.lock(1, cutoff=88, vol=78, slide=58)
+    n.play(0, "C6", 110, 60, cutoff=24, vol=19)
+    n.lock(1, cutoff=88, vol=49, slide=58)
     pad(p, [(i, n, "69" if n == "D#3" else ch, ln, cut + 4) for i, n, ch, ln, cut in BREAK[:-1]] + [(60, "D3", "M", 3, 70)], 96, "S3")
     d, q = p["D1"], p["D2"]
     for i in range(0, 56, 4):
@@ -296,7 +296,7 @@ def last():
     p["S2"].play(0, "G2", 108, 24, cutoff=40, decay=100, sustain=0)
     p["S3"].play(0, "D5", 84, 24, decay=100, sustain=20)
     p["D1"].hit(0, 118)
-    p["D4"].hit(0, 100, decay=96, tone=74, vol=76, send=50, pan=50)
+    p["D4"].hit(0, 100, decay=96, tone=74, vol=46, send=50, pan=50)
     for t in ("S1", "S2", "S3", "D1", "D4"):
         p[t].length = 32
     return p

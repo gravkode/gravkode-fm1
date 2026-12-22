@@ -49,6 +49,8 @@ bass. The three bands do not meet: LOW is a shelf under 120 Hz, HIGH one over 7 
 - **KICK is nearly a sine at its note**: 90 to 180 Hz stay 12 dB under 45 to 90 whatever its knobs do (DRIVE 95, PUNCH 100: the same). One
   hears it on a subwoofer only. **SYN KICK has a body**: at TUNE 45, TONE 80, DECAY 60 to 70, PUNCH 70, SWEEP 48, CLICK 62 the two bands are
   -2 and -5 dB. DECAY longer: more bottom (80: -1, -8.5), PUNCH and SWEEP up: more body. Its DRIVE does nothing but leave an offset: 0.
+- **A driven KICK can have a body too**: its mixer FILTER at 61 to 63 (high-pass) with RESONANCE 50 to 60 rings over its note and brings 90 to 180 Hz up by 3 to 8 dB; the
+  dirt stays, and it is dense: next to it the bass can stand at VOL 80 to 100 with a crest of 11 to 12. At 58 it does nothing yet, at 65 the note itself goes. TUNE it to the key first.
 - SYN KICK peaks at -13 dB, 26 LUFS under: VOL 100, and everything else comes down around it (synths 55 to 70, hats 40 to 50, claps 55 to 60).
 - The bass has to be heard at 90 to 250 Hz too, not only felt: SUB for the bottom, DRIVE TUBE, a CUTOFF that lets the second to fifth harmonics by;
   one that lets 350 to 1400 by is in the way of everything.

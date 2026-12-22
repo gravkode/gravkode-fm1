@@ -18,7 +18,7 @@ def sounds():
         "S3": synth("STRING MCH", "WARM", auto=1, chord="m9", timbre=64, morph=34, attack=30, decay=80, sustain=96, release=44, cutoff=58, res=8,
                     lfo="cutoff", lfo_rate=1, lfo_depth=14, drift=44, drive=24, dtype=TAPE),
         "S4": synth("VIBE 1", timbre=62, morph=56, attack=0, decay=60, sustain=70, release=26, drift=20, drive=24, dtype=TAPE),
-        "D1": drum("KICK", "CLUB", tune=44, tone=60, decay=44, punch=78, sweep=56, drive=70, click=70, color=48),
+        "D1": drum("KICK", "CLUB", tune=43, tone=60, decay=44, punch=78, sweep=56, drive=70, click=70, color=48),
         "D2": drum("SYN SNARE", "WARM", tune=52, decay=40, tone=58, snappy=84, sdrive=26, click=30, color=54, body=36),
         "D3": drum("HI-HAT", "CLUB", tone=90, decay=16, clean=80, noise=72, sdrive=8, click=14, color=84),
         "D4": drum("HI-HAT", "CLUB OPEN", tone=87, decay=54, clean=76, noise=76, sdrive=14)}
@@ -46,9 +46,10 @@ def bass(t, root="A2"):
 
 def piece():
     p = Pattern(bpm=130, swing=58, fx=Fx(hall=28, hall_time=44, tone=58, diffuse=74, mod=45, echo=26, echo_time="1/8.", feedback=36))
-    own(p, sounds(), {"S1": (100, 8, 50), "S2": (100, 46, 38, 70), "S3": (62, 54, 50, 100), "S4": (66, 60, 62, 60),
-                      "D1": (48, 0, 50), "D2": (78, 28, 50), "D3": (100, 6, 40), "D4": (96, 12, 60)})
+    own(p, sounds(), {"S1": (96, 8, 50), "S2": (82, 46, 38, 70), "S3": (49, 54, 50, 100), "S4": (50, 60, 62, 60),
+                      "D1": (50, 0, 50), "D2": (69, 28, 50), "D3": (75, 6, 40), "D4": (75, 12, 60)})
     p.own.mixer[2].filter = 60
+    p.own.mixer[4].filter, p.own.mixer[4].resonance = 61, 55        # (the kick's body: a ring over its note, at 90 to 180 Hz)
 
     a = bass(p["S1"])
     for s in a.on():                                                # (two bars low, one open, one closing again)
@@ -103,5 +104,5 @@ def piece():
     o = p["D4"]
     o.hits("..X...X...X...X." * 4, loud=106)
     o.lock(62, decay=74)
-    return Piece("ACID TECHNO", "B", "BLACK GOLD", {1: p}, Master(drive=84, warmth=24, blend=88, glue=0, low=9, mid=12, high=9, freq=60),
+    return Piece("ACID TECHNO", "B", "BLACK GOLD", {1: p}, Master(drive=32, warmth=20, blend=90, glue=30, attack=44, release=100, gain=8.5),
                  bars=24, about=__doc__)

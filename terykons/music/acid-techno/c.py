@@ -28,7 +28,7 @@ def sounds():
                     ftype="LADDER", env=58, vel=16, drive=84, dtype=TUBE, sub=100),
         "S4": synth("RING DING", timbre=52, morph=40, attack=0, decay=24, sustain=20, exp=1, release=10, cutoff=70, res=20, ftype="BP", drive=50,
                     dtype=DIRTY, drift=10, lfo="cutoff", lfo_rate=2, lfo_depth=20),
-        "D1": drum("KICK", "CLUB", tune=46, tone=74, decay=40, punch=86, sweep=60, drive=96, click=84, color=54),
+        "D1": drum("KICK", "CLUB", tune=45, tone=74, decay=40, punch=86, sweep=60, drive=96, click=84, color=54),
         "D2": drum("SYN SNARE", "INDUSTRIAL", tune=52, decay=36, tone=58, snappy=82, sdrive=50, click=40, color=58, body=44),
         "D3": drum("HI-HAT", "INDUSTRIAL", tone=92, decay=16, clean=60, noise=76, sdrive=14, click=18, color=88),
         "D4": drum("RING HAT", "INDUSTRIAL OPEN", tone=90, decay=44, noise=70, sdrive=14)}
@@ -36,8 +36,9 @@ def sounds():
 
 def piece():
     p = Pattern(bpm=138, swing=50, fx=Fx(hall=24, hall_time=40, tone=44, diffuse=70, mod=30, echo=32, echo_time="1/8.", feedback=44, quality="DIRTY TAPE"))
-    own(p, sounds(), {"S1": (100, 8, 42), "S2": (100, 24, 60), "S3": (66, 0, 50), "S4": (96, 50, 34),
-                      "D1": (45, 0, 50), "D2": (80, 22, 50), "D3": (100, 5, 42), "D4": (88, 10, 58)})
+    own(p, sounds(), {"S1": (82, 8, 42), "S2": (79, 24, 60), "S3": (83, 0, 50), "S4": (72, 50, 34),
+                      "D1": (48, 0, 50), "D2": (59, 22, 50), "D3": (77, 5, 42), "D4": (70, 10, 58)})
+    p.own.mixer[4].filter, p.own.mixer[4].resonance = 63, 60        # (the kick's body: a ring over its note, at 90 to 180 Hz)
     p.own.mixer[0].filter = 58
     p.own.mixer[1].filter = 62
 
@@ -82,7 +83,7 @@ def piece():
     q.hits("....X.......X..." * 3 + "....X.......X.xx", loud=116, soft=84)
     for i, t, v in ((3, 78, 74), (7, 88, 92), (10, 78, 70), (19, 78, 74), (23, 88, 92), (25, 82, 66), (26, 78, 84), (35, 78, 74), (39, 88, 96),
                     (42, 78, 70), (47, 82, 84), (51, 78, 78), (55, 88, 100)):   # (struck metal between its beats)
-        q.hit(i, v, sound=("RING HAT", "INDUSTRIAL"), tune=t, decay=22, send=34, pan=38 if t < 80 else 64, micro=3, vol=84)
+        q.hit(i, v, sound=("RING HAT", "INDUSTRIAL"), tune=t, decay=22, send=34, pan=38 if t < 80 else 64, micro=3, vol=62)
     for i, v, r in ((57, 70, 1), (59, 82, 2), (61, 94, 2), (63, 112, 4)):
         q.hit(i, v, cond="2:2", ratchet=r)
     for bar in (0, 16, 32):
@@ -98,5 +99,5 @@ def piece():
     for s in o.on():
         o.lock(s.index, decay=34 + (s.index // 16) * 7)
     o.step[62].cond = "1:2"
-    return Piece("ACID TECHNO", "C", "BLACK GOLD", {1: p}, Master(drive=100, warmth=22, blend=92, glue=0, low=8, mid=12, high=8, freq=55),
+    return Piece("ACID TECHNO", "C", "BLACK GOLD", {1: p}, Master(drive=32, warmth=20, blend=90, glue=30, attack=44, release=100, gain=8.5),
                  bars=24, about=__doc__)

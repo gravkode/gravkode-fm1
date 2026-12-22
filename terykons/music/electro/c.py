@@ -19,14 +19,15 @@ def piece():
         "S3": synth("WOOD 6", timbre=62, morph=46, attack=0, decay=40, sustain=60, release=8, drive=34, dtype=DIRTY),
         "S4": synth("SPEECH", auto=1, timbre=30, morph=20, harm=100, attack=0, decay=60, sustain=100, release=5, cutoff=92, res=20, drive=60,
                     dtype=DIRTY, extra={0: 62}),
-        "D1": drum("KICK", "INDUSTRIAL", tune=48, level=86, tone=60, decay=38, punch=92, sweep=70, drive=70, click=86, color=46, accent=80),
+        "D1": drum("KICK", "INDUSTRIAL", tune=49, level=86, tone=60, decay=38, punch=92, sweep=70, drive=70, click=86, color=46, accent=80),
         "D2": drum("SNARE", "INDUSTRIAL", tune=54, decay=36, tone=56, snappy=78, sdrive=64, click=60, color=58, body=80, level=100),
         "D3": drum("RING HAT", "INDUSTRIAL", tone=92, decay=14, noise=40, sdrive=30, click=20, color=88),
         "D4": drum("HI-HAT", "INDUSTRIAL", tone=60, decay=12, clean=60, noise=10, tune=40, click=0),
-    }, {"S1": (92, 40, 64, 100), "S2": (100, 4, 50), "S3": (88, 34, 36), "S4": (52, 30, 50, 60),
-        "D1": (58, 4, 50), "D2": (76, 22, 50), "D3": (86, 10, 60), "D4": (56, 40, 32)})
+    }, {"S1": (47, 40, 64, 100), "S2": (51, 4, 50), "S3": (55, 34, 36), "S4": (27, 30, 50, 60),
+        "D1": (54, 4, 50), "D2": (35, 22, 50), "D3": (46, 10, 60), "D4": (30, 40, 32)})
 
     p.own.mixer[2].filter = 61                                      # (the kit of S3 leaves the low end to the kick and the bass)
+    p.own.mixer[4].filter, p.own.mixer[4].resonance = 62, 58        # (the kick's body: a ring over its note, at 90 to 180 Hz)
 
     b = p["S2"]                                                     # (short words, then nothing: C, its flat fifth, E flat, D flat)
     b.line("0-.0.0....C..A.." "0-.0..6-5......." "0-.0.0....C.F.3." "3-.3..1-0.......", root="C3", vel=104)
@@ -58,7 +59,7 @@ def piece():
     for i, v, n in ((56, 92, 1), (57, 96, 1), (58, 104, 1), (59, 96, 1)):
         s.play(i, "C2", v, n, cond="1:2", timbre=(30, 38, 46, 54)[i - 56])
     s.play(32, "C2", 96, 15, sound=("STRING MCH", "WARM"), harmonics=CHORD["m11"], timbre=70, attack=50, sustain=100, release=1, cutoff=26, resonance=30,
-           vol=100, send=70)                                        # (a cold swell, cut off as it opens)
+           vol=52, send=70)                                        # (a cold swell, cut off as it opens)
     s.lock(33, cutoff=88, slide=13)
 
     k = p["D1"]
@@ -81,6 +82,6 @@ def piece():
     for i, (t, u) in {1: (60, 40), 14: (52, 60), 25: (70, 30), 34: (46, 70), 41: (64, 52), 57: (56, 44)}.items():
         g.hit(i, 88, tone=t, tune=u, pan=20 + u, cond="60%")
     for i, t, n, c in ((30, 84, 1, None), (28, 74, 2, "2:2"), (59, 88, 1, "1:2"), (61, 70, 2, "2:2")):     # (the zaps: a kick's fall, far up)
-        g.hit(i, 112, sound=("SYN KICK", "CLUB"), tune=t, tone=76, decay=24, punch=100, sweep=70, vol=84, send=50, ratchet=n, cond=c)
-    return Piece("ELECTRO", "C", "RELAY", {1: p}, Master(drive=52, warmth=18, blend=85, glue=50, attack=60, release=100, low=11, mid=10, high=9, freq=55),
+        g.hit(i, 112, sound=("SYN KICK", "CLUB"), tune=t, tone=76, decay=24, punch=100, sweep=70, vol=45, send=50, ratchet=n, cond=c)
+    return Piece("ELECTRO", "C", "RELAY", {1: p}, Master(drive=32, warmth=20, blend=90, glue=30, attack=44, release=100, gain=9),
                  bars=20, about=__doc__)

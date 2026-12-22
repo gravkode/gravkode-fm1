@@ -71,7 +71,7 @@ def pads(p, half, *chords):
     """strings and bass: a chord every so many half notes: root, kind, bass, strings' velocity, cutoff, bass' velocity"""
     for i, (n, ch, low, v, cut_, bv) in enumerate(chords):
         if v:
-            p["S1"].play(half * i, n, v, half, harmonics=CHORD[ch], cutoff=cut_)
+            p["S1"].play(half * i, n, v, half, harmonics=CHORD[ch], cutoff=cut_ + 6)
         if bv:
             p["S2"].play(half * i, low, bv, half)
 
@@ -180,7 +180,7 @@ def piece():
 
     for q in (s, h):                                                # (the low theme and the full chords: a little drier and narrower)
         q.own.mixer[0].width, q.own.mixer[2].send, q.own.mixer[2].width = 50, 60, 24
-    h.own.mixer[1].vol, h.own.mixer[2].vol, h.own.mixer[3].vol = 94, 74, 90
+    h.own.mixer[1].vol, h.own.mixer[2].vol, h.own.mixer[3].vol = 90, 47, 52
     pats = dict(enumerate((n, theme, climb, light, s, b, h, c), 1))
     rows = [Row(1), Row(2), Row(3, mute="D1"), Row(4), Row(5), Row(6), Row(3), Row(7), Row(8)]
     m = load(Path(__file__).with_name("a.py")).master

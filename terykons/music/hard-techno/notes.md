@@ -5,8 +5,8 @@ Figures from the simulator's USB mix; nobody has listened to these. Load is stud
 | | BPM, key | length | LUFS | S-max | TP | crest | LRA | corr / low | load | locks |
 |---|---|---|---|---|---|---|---|---|---|---|
 | A | 148, G# Phrygian | 16 bars, 26 s | -13.5 | -13.0 | -3.8 | 10.7 | 0.8 | .92 / .98 | 84 | 180 |
-| B | 154, A minor | 16 bars, 25 s | -13.9 | -13.6 | -3.4 | 11.8 | 0.3 | .96 / 1.00 | 82 | 187 |
-| C | 145, G minor | 16 bars, 26 s | -13.5 | -13.2 | -3.5 | 11.3 | 0.4 | .87 / 1.00 | 81 | 142 |
+| B | 154, A minor | 16 bars, 25 s | -14.6 | -14.3 | -4.1 | 11.9 | 0.3 | .98 / 1.00 | 82 | 187 |
+| C | 145, G minor | 16 bars, 26 s | -14.3 | -14.0 | -4.6 | 10.7 | 0.4 | .96 / 1.00 | 81 | 142 |
 | SONG | 148, G# minor | 124 bars, 3:21 | -13.9 | -12.6 | -3.2 | 10.9 | 3.2 | .91 / .99 | 84 | 80 to 359 a pattern |
 
 **A, the warehouse.** S1 FM stab in threes, answers on the flat second. S2 rumble (SYN-BASS 2) on the three sixteenths after each kick, held by D1.
@@ -19,6 +19,9 @@ D1, D2: four bars broken with the snare on 3, four bars straight. D3, D4 hats.
 **SONG** (bars): floor 1, rumble 5, stab 17, turn 29, alarm 33, breakdown 49 (the melody whole, no kick), build 65, two beats of nothing, drop 73,
 broken kicks 89, drop 97, alarm 105, floor 113, steel and drone 121 to the end. STOP. Eight patterns, one set of sounds; 5 has its own effect.
 FILL (SEL held) has a break in A, B and C; tried in the simulator: the kick leaves, rolls come in, TP stays under -3.3.
+
+**B and C mixed again** (2026-12-23, for the pack GROOVES). The user chose A's first, dirty mix, so these keep more of it: MASTER DRIVE 44 (62 and 58 before), GLUE 44.
+KICK through its own mixer filter (62 and 61, RESONANCE 58 and 55): a ring over its note is the body at 90 to 180 Hz, its DRIVE stays. EQ 0, GAIN 7.5. On an FM-1: B 81.2 % at most, C 87.4, no voice released.
 
 **Recommended: A** for the demo. It is the plainest reading of the style, its rumble and kick are the most even, and the song grows from it. C is the
 one with a tune, if a second is wanted. B is the most static.

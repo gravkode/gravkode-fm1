@@ -2,13 +2,13 @@
 
 Figures from the simulator's USB mix (firmware built from the 1.7.0 work tree). Nobody has listened to the second mix. Load is studio.py's
 guess, not a measurement on an FM-1. A and SONG were mixed again after the user had listened to the first round and chosen the SONG:
-its arrangement and instruments were liked, the mix was overloaded. B and C are still the first round. The song needs the 1.7.0 simulator: with 1.6.1's, studio.py stops at `expect page 39`.
+its arrangement and instruments were liked, the mix was overloaded. B and C, for the pack GROOVES, were mixed again on 2026-12-23. The song needs the 1.7.0 simulator: with 1.6.1's, studio.py stops at `expect page 39`.
 
 | | BPM, swing, key | Length | LUFS | TP | Crest | LRA | Corr. all / low | Load | Locks |
 |---|---|---|---|---|---|---|---|---|---|
 | A | 130, 55, A minor | 16 bars, 30 s | -15.0 | -4.1 | 12.1 | 1.0 | 0.95 / 0.99 | 78 | 272 |
-| B | 134, 57, F# minor | 16 bars, 29 s | -15.2 | -4.3 | 12.1 | 0.4 | 0.95 / 0.99 | 84 | 180 |
-| C | 138, 51, C minor, flat fifth | 20 bars, 35 s | -15.1 | -5.3 | 12.0 | 0.6 | 0.93 / 0.98 | 84 | 135 |
+| B | 134, 57, F# minor | 16 bars, 29 s | -14.2 | -4.3 | 11.2 | 0.7 | 0.98 / 1.00 | 84 | 180 |
+| C | 138, 51, C minor, flat fifth | 20 bars, 35 s | -16.1 | -4.8 | 12.7 | 1.3 | 0.97 / 1.00 | 84 | 135 |
 | SONG | 130, 55, A minor | 96 bars, 2:57 | -15.3 | -3.9 | 12.6 | 3.6 | 0.94 / 0.99 | 80 | 142 to 357 a pattern |
 
 **A, deep Detroit.** S1 minor ninth stabs after the bass (4 bars). S2 FM bass on A, A, C, G; it takes the third beat the kick leaves. S3 lead, 8 bars.
@@ -24,6 +24,8 @@ SEL held: a snare roll and fewer kicks in A, B and C; run in the simulator, no c
 
 **The second mix.** Kick: SYN KICK for KICK (it has 90 to 180 Hz). Bass: a sine SUB, CUTOFF 36 for 55, so its 700 Hz to 1.4 kHz is the lead's.
 Everything else down round the kick, the stab's lowest part cut. EQ +11, +12, +11 dB became +2, +3, +0.5; DRIVE 48 became 16; GAIN 7 dB.
+B and C: KICK through its own mixer filter (62, RESONANCE 60 and 58): a ring over its note is the body at 90 to 180 Hz, its DRIVE stays. B's is tuned to C#, the key's fifth (TUNE 51), C's to C. EQ 0, MASTER's DRIVE 32, GAIN 9; the voices
+4 to 11 dB down, the bass least. On an FM-1: B 82.2 % at most, C 72.3, no voice released.
 **Chosen by the user: the SONG. The demo of one pattern: its pattern 7, the drop** (A's groove, a busier bass, the second lead, toms every turn).
 
 **To check by ear:** A: is the cowbell too loud or too plain, does the lead sit over the stabs, is the bass read on small

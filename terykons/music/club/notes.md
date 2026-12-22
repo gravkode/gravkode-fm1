@@ -1,13 +1,17 @@
 # CLUB, UPDRAFT: notes
 
-Written from figures, stems and spectrograms; nobody has listened yet. Load is studio.py's guess, not a measurement on an FM-1.
+Written from figures, stems and spectrograms; nobody has listened to the second mix. Load is studio.py's guess; measured on an FM-1: B 81.7 % at most, C 80.3, SONG 75.4,
+no voice released. B, C and SONG are for the packs (`packs.py`) and were mixed again on 2026-12-23; A keeps the first, overloaded mix and is used by nothing.
 
 | Piece | Key, tempo, swing | Length | LUFS | TP | Crest | LRA | Corr. all / low | Load | Locks |
 |---|---|---|---|---|---|---|---|---|---|
 | A | G minor, 126, 57 | 16 bars, 30 s | -15.3 | -4.5 | 12.0 | 0.5 | 0.93 / 0.99 | 80 | 357 |
-| B | A minor, 124, 60 | 16 bars, 31 s | -15.3 | -4.6 | 12.2 | 0.5 | 0.91 / 0.99 | 83 | 354 |
-| C | F sharp minor, 128, 54 | 24 bars, 45 s | -16.0 | -4.0 | 12.7 | 1.1 | 0.96 / 0.99 | 79 | 139 |
-| SONG | G minor, 126, 57 | 98 bars, 3:07 | -15.7 | -3.9 | 13.0 | 2.4 | 0.93 / 0.99 | 83 | 14 to 460 |
+| B | A minor, 124, 60 | 16 bars, 31 s | -15.4 | -4.2 | 12.6 | 0.4 | 0.97 / 1.00 | 83 | 354 |
+| C | F sharp minor, 128, 54 | 24 bars, 45 s | -16.0 | -3.3 | 13.6 | 0.6 | 0.97 / 0.99 | 79 | 139 |
+| SONG | G minor, 126, 57 | 98 bars, 3:07 | -16.2 | -3.6 | 13.9 | 2.9 | 0.95 / 0.99 | 83 | 14 to 460 |
+
+**The second mix.** SYN KICK with a body (TONE 80, SWEEP 50, DRIVE 0), everything else 4 to 8 dB down around it, the bass least of all (C's CUTOFF 58 for 50). EQ +12, +12, +10 dB
+became 0, MASTER's DRIVE 40 became 32, GAIN 10. Notes, instruments and arrangement as they were.
 
 **A, deep tech house.** S1 chord stabs whose top notes are the tune (4 bars). S2 bass between the kicks, walking into each change. S3 electric
 piano, question and answer over 8 bars. S4 string pad, 16 bars. D1 kick, D2 clap and rims, D3 hats and shaker, D4 open hats.

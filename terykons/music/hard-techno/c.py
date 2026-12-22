@@ -17,13 +17,14 @@ def piece():
         "S3": synth("MODAL", auto=1, timbre=78, morph=44, harm=74, attack=0, decay=22, sustain=6, release=14, drive=0),
         "S4": synth("STRING MCH", "WARM", auto=1, chord="m", timbre=60, morph=44, attack=16, decay=80, sustain=94, release=30, cutoff=64, res=10,
                     drive=0, drift=36),
-        "D1": drum("KICK", "INDUSTRIAL", tune=39, tone=94, decay=46, punch=100, sweep=84, drive=96, click=94, color=56, level=100),
+        "D1": drum("KICK", "INDUSTRIAL", tune=39, tone=94, decay=46, punch=100, sweep=84, drive=90, click=94, color=56, level=100),
         "D2": drum("SNARE", "INDUSTRIAL", tune=48, decay=44, level=100),
         "D3": drum("HI-HAT", "INDUSTRIAL", tone=88, decay=16, noise=60, sdrive=44, level=100),
         "D4": drum("RING HAT", "INDUSTRIAL OPEN", tone=86, decay=50, level=100),
-    }, {"S1": (82, 46, 50, 70), "S2": (100, 0, 50), "S3": (62, 50, 62, 40), "S4": (96, 40, 50, 100),
-        "D1": (60, 0, 50), "D2": (92, 34, 50), "D3": (76, 6, 40), "D4": (92, 12, 60)})
+    }, {"S1": (52, 46, 50, 70), "S2": (87, 0, 50), "S3": (35, 50, 62, 40), "S4": (50, 40, 50, 100),
+        "D1": (60, 0, 50), "D2": (55, 34, 50), "D3": (45, 6, 40), "D4": (52, 12, 60)})
     p.own.mixer[1].filter, p.own.mixer[3].filter = 56, 61
+    p.own.mixer[4].filter, p.own.mixer[4].resonance = 61, 55        # (the kick's body: a ring over its note, at 90 to 180 Hz)
 
     # i, VI, iv, V: the melody in threes, each bar's last note leaning on the next bar's first
     c = p["S1"]
@@ -91,5 +92,5 @@ def piece():
     o.hits("..X...X...X...X." * 4, loud=114)
     for n, d in (("D3", 40), ("D4", 35)):
         p[n].sidechain = {"source": "D1", "depth": d, "threshold": 42, "attack": 0, "release": 6, "ratio": 4}
-    return Piece("HARD TECHNO", "C", "REDLINE", {1: p}, Master(drive=58, warmth=24, blend=90, glue=60, attack=26, release=100, low=8, mid=11.5, high=11, freq=44),
+    return Piece("HARD TECHNO", "C", "REDLINE", {1: p}, Master(drive=44, warmth=22, blend=90, glue=44, attack=26, release=100, gain=7.5),
                  bars=16, about=__doc__)
