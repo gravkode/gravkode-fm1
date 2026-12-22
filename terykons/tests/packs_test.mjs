@@ -306,9 +306,10 @@ test("two packs, taken out in the order they came", "new", async (T, s, ok) => {
   ok("as before", u.song === "empty" && eq(await T.all(), before), u);
 });
 
-test("grooves chosen one by one, ten places for eleven", "new", async (T, s, ok) => {
+test("grooves chosen one by one, ten places", "new", async (T, s, ok) => {
   const g = PACK.grooves, before = await T.all();
-  ok("all eleven are one too many", (await T.plan(g)).short === 1);
+  ok("all nine have room", !(await T.plan(g)).short);
+  ok("eleven are one too many", (await T.plan({ ...g, id: "eleven", patterns: [...g.patterns, ...PACK.updraft.patterns.slice(0, 2)] })).short === 1);
   await T.plan(g, { ids: ["electro-b", "club-c"] });
   await T.install(g);
   await T.plan(g, { ids: ["ambient-c", "club-c"] });

@@ -43,7 +43,7 @@ PACKS = [                               # one line a pack
     dict(id='redline-second', title='REDLINE, SECOND MIX', style='HARD TECHNO', song='hard-techno/song_second.py'),
     dict(id='first-light-long', title='FIRST LIGHT, IN E', style='AMBIENT', song='ambient/song.py'),
     dict(id='grooves', title='GROOVES', style='', grooves=['club/b.py', 'club/c.py', 'electro/b.py', 'electro/c.py', 'acid-techno/b.py', 'acid-techno/c.py',
-                                                           'dub-techno/b.py', 'dub-techno/c.py', 'hard-techno/b.py', 'hard-techno/c.py', 'ambient/c.py']),
+                                                           'hard-techno/b.py', 'hard-techno/c.py', 'ambient/c.py']),
 ]
 # the demos an FM-1 comes with, by the CRC-32 of the pattern: 1.6's (1.7's are counted from factory.json)
 DEMOS_16 = ['1bce5c06', '03b9f3a6', '1652bf7a', '63fc92f4', 'ba764b9f']

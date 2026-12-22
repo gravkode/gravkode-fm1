@@ -10,7 +10,7 @@
 - Loading fills empty patterns only, and a song's rows go onto an empty SONG page only. UPDATE changes an old demo only if nobody has touched it.
 - Every style has a ready LIVE set: two scenes, macros and mute groups. On the LIVE page hold `EDIT` and press white 9 to 14; `EDIT` + white 16 brings your own scenes back until the power goes off.
 
-**Four packs of music on the site.** UPDRAFT, FIRST LIGHT, IN E and REDLINE, SECOND MIX are whole songs of eight patterns; GROOVES is eleven patterns, take any of them. The packs page puts them into empty patterns from the browser, never over yours, and takes them out again. They need 1.7.0.
+**Four packs of music on the site.** UPDRAFT, FIRST LIGHT, IN E and REDLINE, SECOND MIX are whole songs of eight patterns; GROOVES is nine patterns, take any of them. The packs page puts them into empty patterns from the browser, never over yours, and takes them out again. They need 1.7.0.
 
 **GAIN on the MASTER page.** K4, from 0 to +12 dB: clean loudness at the end of the mix, after GLUE and EQ, before the limiter. HALL's amount, which K4 mirrored there, stays on the HALL page.
 

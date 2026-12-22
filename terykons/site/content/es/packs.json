@@ -53,7 +53,7 @@
  "dl_b": "Descargar",
  "tag_patterns": "patrones: {n}",
  "tag_song": "filas de la canción: {n}",
- "mixed": "Seis estilos",
+ "mixed": "Cinco estilos",
  "packs": {
   "updraft": {
    "key": "sol menor",
@@ -69,7 +69,7 @@
   },
   "grooves": {
    "key": "",
-   "t": "Once patrones que no llegaron a canción: dos de club, dos de electro, dos de acid, dos de dub, dos de hard techno y uno de campanas. Cada uno se basta solo, con sus sonidos y su mezcla. Llévate los que te gusten."
+   "t": "Nueve patrones que no llegaron a canción: dos de club, dos de electro, dos de acid, dos de hard techno y uno de campanas. Cada uno se basta solo, con sus sonidos y su mezcla. Llévate los que te gusten."
   }
  },
  "rules_h": "Cómo entra un pack",
