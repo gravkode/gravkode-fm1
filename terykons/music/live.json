@@ -1,10 +1,16 @@
 {
  "about": "The LIVE sets that go with the pieces (LIVE, EDIT + white keys 9..13): what the scenes A and B change, the four macros, the mute groups. A number is an offset from what the piece plays, \"=34\" a value to reach there. for the demo of each style in factory.json (pack.py); the FM-1 adds the offsets to what is under the hands, so that a set suits a demo that was changed too. Macros: up to four targets each. Groups: the tracks MUTED.",
+ "TECHNO": {
+  "A": {},
+  "B": {"S1 CUTOFF": 14, "S1 RES": 8, "S2 CUTOFF": 7, "S4 VOL": 8, "D2 SEND": 18, "D4 VOL": 8, "HALL": 8, "ECHO": 6, "FEEDBACK": 6},
+  "FILTER": {"DJ": 100}, "SPACE": {"HALL": 28, "ECHO": 16, "FEEDBACK": 8, "D2 SEND": 30}, "HEAT": {"MASTER": 20, "WARMTH": 26, "S2 CUTOFF": 8},
+  "DRUMS": "S1 S2 S3 S4", "BASS": "S1 S3 S4 D2 D4", "BREAK": "S2 D1 D3", "FULL": ""
+ },
  "DUB TECHNO": {
   "A": {},
-  "B": {"S1 CUTOFF": 12, "S1 RES": 6, "S1 VOL": -14, "S3 VOL": 6, "S3 CUTOFF": 8, "D2 SEND": 10, "HALL": 6, "TIME": 8, "FEEDBACK": 4},
-  "FILTER": {"DJ": 100}, "SPACE": {"HALL": 22, "TIME": 14, "FEEDBACK": 8, "D2 SEND": 20}, "HEAT": {"MASTER": 25, "WARMTH": 30, "S1 DRIVE": 25},
-  "DRUMS": "S1 S2 S3 S4", "BASS": "S1 S3 S4", "BREAK": "S2 D1 D3 D4", "FULL": ""
+  "B": {"S1 CUTOFF": 12, "S1 RES": 8, "S2 TIMBRE": 12, "S2 CUTOFF": 6, "S3 VOL": 18, "D2 SEND": 20, "D3 VOL": 8, "HALL": 8, "FEEDBACK": 6},
+  "FILTER": {"DJ": 100}, "SPACE": {"HALL": 28, "ECHO": 14, "FEEDBACK": 8, "D2 SEND": 30}, "HEAT": {"MASTER": 20, "WARMTH": 26, "S2 CUTOFF": 8},
+  "DRUMS": "S1 S2 S3 S4", "BASS": "S1 S3 S4 D2 D4", "BREAK": "S2 D1 D3 D4", "FULL": ""
  },
  "AMBIENT": {
   "A": {},

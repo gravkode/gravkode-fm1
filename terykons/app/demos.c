@@ -1,16 +1,17 @@
 /* SPDX-License-Identifier: MPL-2.0
  * Copyright (C) 2026 Charles Vestal */
-/* The factory music (1.7): five styles, a song each and a demo, which is the song's main pattern; composed in
+/* The factory music (1.7): six styles, a song each and a demo, which is the song's main pattern; composed in
  * terykons/music/ and kept packed (factory_packed.h, made by its pack.py, which tells the packing). Each is a pattern with
  * everything of its own: sounds, mixer, MASTER, effect, tempo. Unpacked into RAM one at a time, then saved as a pattern is
  * (patterns.c). */
 #include "factory_packed.h"                  /* DEMOS, DEMO_NAME, DEMO_SHOWS, FACTORY .. */
-_Static_assert(DEMOS == 5u, "the page's rows, the LIVE sets' keys, DEMO_OLD");
+_Static_assert(DEMOS <= 6u, "the page's rows, the LIVE sets' keys");
+#define DEMOS_OLD 5u
 #define LOAD_MAX 16u                         /* the most patterns loaded at a time: a song's */
 
-/* The five of 0.75 .. 1.6 (the first of them CLUB): the CRC-32 their slots hold (bank_head_t). A pattern with it, and nothing of its own, is one
+/* The five of 0.75 .. 1.6 (the first of them CLUB), in the new ones' order: the CRC-32 their slots hold (bank_head_t). A pattern with it, and nothing of its own, is one
  * of them as it came: GLO's DEMOS offers to put the new one in its place, never by itself */
-static const uint32_t DEMO_OLD[DEMOS] = {0x1BCE5C06u, 0x03B9F3A6u, 0x1652BF7Au, 0x63FC92F4u, 0xBA764B9Fu};
+static const uint32_t DEMO_OLD[DEMOS_OLD] = {0x1BCE5C06u, 0x03B9F3A6u, 0x1652BF7Au, 0x63FC92F4u, 0xBA764B9Fu};
 
 #if defined(PLAT_HOST) && !defined(PLAT_WEB)
 static uint8_t demos_new = 0;            /* the simulator: a new FM-1 without them (its tests start empty);

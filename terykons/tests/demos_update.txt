@@ -86,13 +86,13 @@ turn K3 1
 wait 60
 said DEMOS NOTHING TO UPDATE
 shot demos-updated.png
-# K1: the two others into the next empty ones
+# K1: the two others and the one that had no old one (DUB TECHNO) into the next empty ones
 turn K1 1
 wait 2000
-said DEMOS IN 1 2 6 7 5
-expect patterns_used 127
+said DEMOS IN 1 2 6 7 5 8
+expect patterns_used 255
 power
 wait 600
-expect patterns_used 127
+expect patterns_used 255
 expect demo_at.1 0
 expect demo_at.3 5

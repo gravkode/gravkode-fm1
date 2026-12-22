@@ -911,7 +911,7 @@ wait 30
 expect tab 2
 turn K1 1
 wait 1500
-expect own_parts 13
+expect own_parts 31
 shot screen-pattern.png
 turn K1 -1
 wait 30

@@ -1,33 +1,39 @@
 # DUB TECHNO, SMOULDER: notes
 
-A terricon burns inside for years under a cold skin: hence the title. Written from figures, stems and spectrograms; nobody has listened yet.
-Load is studio.py's guess, not a measurement on an FM-1.
+A terricon burns inside for years under a cold skin: hence the title. Two rounds: the warm one (A, B, C, WARM) was too kind; E, raw and broken, was
+chosen by ear, and SONG grew from it. SONG is written from figures, stems and spectrograms: its author has not listened. Load is studio.py's guess.
 
 | Piece | Key, tempo, swing | Length | LUFS | TP | Crest | LRA | Corr. all / low | Load | Locks |
 |---|---|---|---|---|---|---|---|---|---|
+| E | F sharp minor, 128, 50 | 24 bars, 45 s | -13.5 | -4.0 | 10.6 | 0.4 | 0.96 / 1.00 | 80 | 154 |
+| SONG | the same | 116 bars, 3:38 | -13.9 | -3.3 | 11.4 | 2.5 | 0.95 / 0.99 | 82 | 62 to 233 |
 | A | B flat minor, 122, 54 | 24 bars, 47 s | -15.1 | -3.6 | 12.5 | 0.6 | 0.94 / 1.00 | 71 | 109 |
 | B | G sharp minor, 125, 57 | 24 bars, 46 s | -14.9 | -3.1 | 12.4 | 0.6 | 0.95 / 1.00 | 81 | 70 |
 | C | G minor, 118, 54 | 32 bars, 65 s | -15.8 | -3.2 | 12.9 | 1.1 | 0.95 / 1.00 | 74 | 58 |
-| SONG | B flat minor, 122, 54 | 120 bars, 3:56 | -15.8 | -3.8 | 13.4 | 5.5 | 0.93 / 1.00 | 76 | 9 to 239 |
+| WARM | B flat minor, 122, 54 | 120 bars, 3:56 | -15.8 | -3.8 | 13.4 | 5.5 | 0.93 / 1.00 | 76 | 9 to 239 |
 
-**A, the classic.** S1 a minor chord, eleven strokes in eight bars, CUTOFF 38 to 63 and DECAY 34 to 82 opening and closing over them, an LFO of ten
-bars across that; echo 1/8., feedback 70, clean tape. S2 a long bass, root, D flat, A flat, F. S3 dark strings, 16 bars. S4 hiss ducked by the kick.
-**B, cold and broken.** Kick on 1, 7, 11; the bass takes beat three. S1 chords of 2.5 bars, mostly without a third, echo 1/4., 12 bits. S3 one far
-note at a time, 12 bars. S4 needle crackle. D2 clap on two, a rim in the echo on four. D3 a metal tick of 7 sixteenths.
-**C, the deepest.** One chord every other bar over 16 bars, a bass of long notes over 8, a glass tone over 12, hiss that swells and goes over 16; dirty
-tape, echo 1/4., feedback 72. Four soft kicks.
-**SONG, from A.** 0:00 chord and crackle, 0:15 kick, 0:31 bass and hiss, 1:02 open chord and clap, 1:34 no kick, electric piano, from 1:50 the kick
-behind a wall, a swell of noise, 2:05 all of it with a ride, 2:37 G flat, A flat, B flat minor with the piano, 3:08 and 3:24 part after part goes,
-3:40 the last chord in its echo. STOP. Every sixteenth bar leaves its last beat to the echo.
-SEL held: every pattern with a kick loses it for one or two beats and the rim (B: the clap) runs into the echo. Run in the simulator: A, B, C, song 5, 6.
+**E.** D1 KICK INDUSTRIAL, never on the third beat. S2 the bass in front, TIMBRE sliding open on its long notes. S1 an FM cluster with a flat ninth, seven
+strokes in four bars, torn by feedback 74 in a dirty tape. S3 a transformer, eight bars. D2 the shot, a girder. D3 ring hats in sevens. D4 open hats.
+**SONG** (seven patterns; 2,294 bytes packed): 0:00 the kick behind a wall, transformer, rim (1), 0:15 ring hats, 0:30 the wall falls, the bass, no stab
+(2, S1 muted), 1:00 E as it is (2), 1:30 the bass nearly alone, one stab and one shot thrown into the tape (3), 1:45 the bass a semitone up and back, another
+stumble (4), 2:15 no floor: the transformer wails up two octaves over 16 bars, the shots close in, then one kick alone on the third beat (5), 2:45 on
+all four, a ride, the stab open (6), 3:15 without stab and open hats, 3:30 hall and tape off, the bass opens its throat, a shot, cut (7). STOP.
+SEL held: the kick drops a stroke, the shot rolls. Run in the simulator for E and every pattern but 5, TP -3.0 or lower.
+**The warm round:** A one minor chord, B cold and broken, C the deepest; WARM (song_warm.py) grew from A.
 
-**Best: A, and the song.** Alone, the song's pattern 6 stands best: eight bars, the harmony moves, the piano answers (-14.8 LUFS in its place, none of
-the bands from 45 Hz to 11 kHz too far). Pattern 5 is the purer groove if the demo should be only that.
+**The demo: pattern 2**, which is E.
 
-By ear: can the bass be sung on small speakers (it is 1 to 5 dB under the kick, its second harmonic at 116 Hz); is the echo long enough or too long
-(FEEDBACK 70); does the hiss breathe or hiss; is the rim too far; B: is the limp a groove; SONG: does the first half minute hold without a bass.
+By ear: does the bass growl or mumble; is the wail (2:15 to 2:43) an alarm or a nuisance; does the kick on all four feel like an arrival (it is only
+0.4 dB louder than E, 2.6 dB louder than the break); is the first half minute too bare.
 
-**LIVE** is in live.json here, in the form of ../live.json: one set for A, one for the song's patterns 5 and 6. Written into the values and rendered,
-scene B is -14.6 to -14.8 LUFS, SPACE full and HEAT full -14.4 to -14.8, all together -14.1 to -14.2, TP -5.0, with 350 to 700 Hz 5 to 7 dB over
-the records (the echo heaps up there).
-The bass keeps its place in all of them. FILTER is the DJ filter, 100. The LIVE page itself was not driven.
+**LIVE**, for pattern 2, in the form of ../live.json:
+
+    "DUB TECHNO": {
+     "A": {},
+     "B": {"S1 CUTOFF": 12, "S1 RES": 8, "S2 TIMBRE": 12, "S2 CUTOFF": 6, "S3 VOL": 18, "D2 SEND": 20, "D3 VOL": 8, "HALL": 8, "FEEDBACK": 6},
+     "FILTER": {"DJ": 100}, "SPACE": {"HALL": 28, "ECHO": 14, "FEEDBACK": 8, "D2 SEND": 30}, "HEAT": {"MASTER": 20, "WARMTH": 26, "S2 CUTOFF": 8},
+     "DRUMS": "S1 S2 S3 S4", "BASS": "S1 S3 S4 D2 D4", "BREAK": "S2 D1 D3 D4", "FULL": ""
+    }
+
+Written into the values and rendered: B -13.3 LUFS, SPACE full -13.5, HEAT full -13.6, all three -13.4, TP -3.8 or lower. FILTER, the mute groups and
+the LIVE page itself were not run.

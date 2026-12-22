@@ -6,7 +6,7 @@ listen
 demos_new 1
 power
 wait 600
-expect patterns_used 31
+expect patterns_used 63
 tap GLO
 wait 60
 press GLO
@@ -14,15 +14,15 @@ turn SELECT 6
 release GLO
 wait 100
 expect page 23
-expect demo_pick 5
+expect demo_pick 6
 turn K2 9
 wait 60
-said PICK ACID TECHNO SONG
-expect demo_pick 4
+said PICK DUB TECHNO SONG
+expect demo_pick 5
 turn K2 -9
 wait 60
-said PICK THE FIVE DEMOS
-expect demo_pick 5
+said PICK ALL DEMOS
+expect demo_pick 6
 turn K2 3
 wait 60
 said PICK ELECTRO SONG
@@ -34,9 +34,9 @@ said SONG LOADING
 wait 3000
 said SONG IN: SEE HOME, SONG
 expect demos_loading 0
-expect patterns_used 4095
+expect patterns_used 8191
 expect song_n 13
-expect song_pat0 5
+expect song_pat0 6
 shot demos-song.png
 # again: the song is not empty now
 turn K1 1
@@ -56,7 +56,7 @@ shot song-factory.png
 tap PLAY
 wait 3000
 expect seq_playing 1
-expect pattern 5
+expect pattern 6
 expect song_row 0
 tap PLAY
 wait 600
@@ -75,9 +75,9 @@ expect page 23
 turn K1 1
 wait 200
 said SONG IN: SEE HOME, SONG
-expect patterns_used 4095
+expect patterns_used 8191
 expect song_n 13
 power
 wait 600
 expect song_n 13
-expect patterns_used 4095
+expect patterns_used 8191

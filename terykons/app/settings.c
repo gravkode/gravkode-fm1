@@ -407,7 +407,7 @@ static APART int pattern_import(int tempo_old, int loaded)   /* no pattern in th
             set.pattern = 0;
             if (plat_store_save(OBJ_SETTINGS, &set, sizeof set) == 0)   /* (the tempo with it, at once) */
                 loaded = (int)sizeof set;
-        } else if (loaded <= 0 && demos_new) {   /* (0.57) a new FM-1, no settings saved yet: the demos in 1..4, and
+        } else if (loaded <= 0 && demos_new) {   /* (0.57) a new FM-1, no settings saved yet: the demos in 1..6, and
                                               * the settings saved (not new from now on, its patterns cleared or not) */
             for (uint32_t d = 0; d < DEMOS; d++) {
                 if (factory_unpack(d, &undo_pat, (uint8_t *)&undo_own, sizeof undo_own, 0, 0) &&

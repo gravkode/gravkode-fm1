@@ -191,4 +191,4 @@ def piece():
     patterns = {1: mist, 2: groove, 3: lit, 4: wall, 5: floor, 6: glow, 7: ash, 8: last}
     song = Song([Row(1, 1, mute="S2 D1 D2 D3 D4"), Row(1, 1, mute="S2"), Row(2, 1), Row(3, 1), Row(4, 1), Row(5, 1), Row(6, 2), Row(7, 1), Row(7, 1, mute="S2 D2 D4"),
                  Row(8, 1)], at_end="STOP")
-    return Piece("DUB TECHNO", "SONG", "SMOULDER", patterns, a.piece().master, song=song, about=__doc__, tail=5.0)
+    return Piece("DUB TECHNO", "WARM", "SMOULDER", patterns, a.piece().master, song=song, about=__doc__, tail=5.0)

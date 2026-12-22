@@ -15,7 +15,7 @@ static void perf_label(unsigned dest, char *s)
 }
 
 /* The factory LIVE sets (1.7): one for each demo, terykons/music/live.json: what the scenes A and B change, the macros,
- * the mute groups. EDIT + white keys 9..13. The scenes are offsets from what is under the hands, so that a set goes with
+ * the mute groups. EDIT + white keys 9..14. The scenes are offsets from what is under the hands, so that a set goes with
  * a demo that was changed too. The user's own scenes and macros are never replaced at the first press: it asks; and
  * EDIT + white key 16 brings back what was there, until the power goes off. */
 #define CONFIRM_LIVE 0x90u                   /* ui.confirm: a set asked for, + which */
@@ -55,7 +55,7 @@ static void perf_set_load(uint32_t d)
     p->groups = 15;
 }
 
-/* EDIT + white key 9..13: d, the demo's */
+/* EDIT + white key 9..14: d, the demo's */
 static void perf_set_key(uint32_t d)
 {
     perf_bank_t fresh;

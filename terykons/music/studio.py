@@ -300,7 +300,7 @@ def load(path):
     return m.piece()
 
 
-ORDER = ("DUB TECHNO", "AMBIENT", "ELECTRO", "HARD TECHNO", "ACID TECHNO")
+ORDER = ("TECHNO", "DUB TECHNO", "AMBIENT", "ELECTRO", "HARD TECHNO", "ACID TECHNO")
 
 
 def page(folder):
@@ -318,7 +318,7 @@ def page(folder):
         m["wave"] = [round(v, 3) for v in m["wave"]]
         all_.append({k: d.get(k) for k in ("style", "variant", "title", "about", "bpm", "seconds", "engines", "load", "master")} |
                     dict(mix=m, file=mp3.name, png=png.name, about=about.get(f.stem, d.get("about"))))
-    rank = {"BEFORE": 0, "ORIG": 0, "SONG": 1, "LOW": 2, "DEMO": 2, "LIVE": 9}
+    rank = {"BEFORE": 0, "ORIG": 0, "SONG": 1, "D": 1.5, "E": 1.6, "LOW": 2, "WARM": 8, "DEMO": 2, "LIVE": 9}
     all_.sort(key=lambda d: (ORDER.index(d["style"]) if d["style"] in ORDER else 9, rank.get(d["variant"], 3), d["variant"]))
     html = (HERE / "player.html").read_text().replace("/*DATA*/[]", json.dumps(all_, ensure_ascii=False).replace("</", "<\\/")).replace("/*RECORDS*/[]", str(list(RECORDS)))
     (out / "index.html").write_text(html)

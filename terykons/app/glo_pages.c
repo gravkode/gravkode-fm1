@@ -100,7 +100,7 @@ static void draw_bt_page(void)
     cv_text(8, 130, &FONT_XS, "SAVE KEEPS IT FOR THE NEXT START", C_GRAY);
 }
 
-/* GLO's DEMOS (0.57): the five (0.75), each with what it shows and its pattern: where it is (untouched), or where K1 would
+/* GLO's DEMOS (0.57): all of them, each with what it shows and its pattern: where it is (untouched), or where K1 would
  * put it; or (1.7) where the one of before 1.7 is, untouched: K3's. Marked what K2 picked: them all, or one's song; under
  * them what K1 loads */
 static void draw_demos_page(void)
@@ -115,10 +115,10 @@ static void draw_demos_page(void)
     x += 10 + 6;
     cv_text(8, 28, &FONT_XS, "K1 LOAD    K2 PICK    K3 UPDATE THE OLD", C_GRAY);
     for (uint32_t d = 0; d < DEMOS; d++) {
-        const int32_t y = 43 + (int32_t)d * 16;   /* (0.75: five rows; 1.7: 16 apart, the song under them) */
+        const int32_t y = 42 + (int32_t)d * 14;   /* (1.7: six rows, the song under them) */
         const int old = demo_at[d] < 0 && demo_old[d] >= 0;
         if (d == demo_pick || demo_pick == DEMOS)
-            cv_rect(4, y - 1, 2, 13, C_HI);
+            cv_rect(4, y - 1, 2, 12, C_HI);
         cv_text(10, y, &FONT_S, DEMO_NAME[d], C_WHITE);
         t[0] = 0;
         text_cat(t, demo_at[d] >= 0 ? "IN " : old ? "OLD IN " : to[d] >= 0 ? "INTO " : "NO ROOM");
@@ -132,13 +132,13 @@ static void draw_demos_page(void)
     const int all = demo_pick == DEMOS;
     uint32_t missing;
     const uint32_t need = demo_song_room(demo_pick, &missing);
-    cv_text(10, 124, &FONT_S, all ? "THE FIVE DEMOS" : "ITS SONG", C_WHITE);
+    cv_text(10, 129, &FONT_S, all ? "ALL DEMOS" : "ITS SONG", C_WHITE);
     t[0] = 0;
     if (!all) {
         const uint32_t s = FACTORY_SONG[demo_pick].seconds;
         text_num(t, "", s / 60u);
         text_num(t, s % 60u < 10u ? ":0" : ":", s % 60u);
-        cv_text(x, 126, &FONT_XS, t, C_GRAY);
+        cv_text(x, 131, &FONT_XS, t, C_GRAY);
         t[0] = 0;
     }
     if (!all && song.s.n)
@@ -148,7 +148,7 @@ static void draw_demos_page(void)
         text_cat(t, need ? " MORE EMPTY" : missing == 1u ? " PATTERN" : " PATTERNS");
     } else
         text_cat(t, all ? "ALL IN" : "PATTERNS IN");
-    cv_text(230 - text_w(&FONT_XS, t), 126, &FONT_XS, t, (!all && song.s.n) || need ? C_DIM : missing ? C_WHITE : C_HI);
+    cv_text(230 - text_w(&FONT_XS, t), 131, &FONT_XS, t, (!all && song.s.n) || need ? C_DIM : missing ? C_WHITE : C_HI);
 }
 
 /* GLO's SCREEN: K1 THEME, K2 SKY, K3 SHOW; under the knobs every palette's swatch in THEME's order, the one shown

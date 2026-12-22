@@ -519,7 +519,7 @@ static void demos_find(void)                 /* demo_at, demo_old, afresh once t
                 demo_at[d] = (int8_t)n;
                 break;
             }
-        for (uint32_t d = 0; d < DEMOS && (n != seq.pattern || seq.edits == seq.saved); d++)
+        for (uint32_t d = 0; d < DEMOS_OLD && (n != seq.pattern || seq.edits == seq.saved); d++)
             if (demo_old[d] < 0 && bank_is(&bank, n, DEMO_OLD[d]))
                 demo_old[d] = (int8_t)n;
     }
@@ -628,7 +628,7 @@ static void demos_turn(uint32_t knob, int32_t e)   /* (K4: GLO's tabs) */
         demo_pick = (uint8_t)(n ? n - 1 : (int32_t)DEMOS);
         char t[24];
         t[0] = 0;
-        text_cat(t, n ? DEMO_NAME[n - 1] : "THE FIVE DEMOS");
+        text_cat(t, n ? DEMO_NAME[n - 1] : "ALL DEMOS");
         text_cat(t, n ? " SONG" : "");
         app_say("PICK", t);
         return;
