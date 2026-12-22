@@ -1,0 +1,103 @@
+# (1.7) A lock on every step (SEQ held and a knob turned) on the mixer's pages: while the pattern plays, the strips show
+# what sounds, the lock, with a mark; before, FILTER said OFF under ALL FILTER once SEQ was let go. Any track's, not the
+# selected one's only. The knob under them keeps the track's own value, grey. Stopped: the strips show the own ones.
+#   tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/mixer_all_locks.txt terykons/build/host
+wait 600
+listen
+# S1's step 1 on, S2 selected and its step 1 on
+tap SEQ
+wait 30
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+turn SELECT 1
+wait 1600
+expect track 1
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+tap SEQ
+wait 30
+tap SEL
+wait 30
+expect page 13
+shot locks-vol-none.png
+# S2: VOL, SEND, PAN, FILTER, RESONANCE locked on every step
+press SEQ
+wait 30
+turn K1 -30
+wait 30
+turn K2 -60
+wait 30
+release SEQ
+wait 30
+tap SEL
+wait 30
+expect page 19
+press SEQ
+wait 30
+turn K1 -30
+wait 30
+said ALL PAN L30
+release SEQ
+wait 30
+tap SEL
+wait 30
+expect page 22
+press SEQ
+wait 30
+turn K1 20
+wait 30
+said ALL FILTER HP 220
+turn K2 40
+wait 30
+said ALL RESONANCE 70
+shot locks-filter-held.png
+release SEQ
+wait 30
+expect mix_flt 50
+expect mixlock.1.21 -1
+wait 900
+shot locks-filter-stopped.png
+# playing: the lock, and still with another track selected
+tap PLAY
+wait 200
+expect mix_flt 50
+expect mixlock.1.21 70
+expect mixlock.1.22 70
+expect mixlock.0.21 -1
+expect lkpat21 70
+wait 900
+shot locks-filter-playing.png
+turn SELECT -1
+wait 1600
+expect track 0
+expect mixlock.1.21 70
+shot locks-filter-other.png
+tap SEL
+wait 30
+tap SEL
+wait 30
+tap SEL
+wait 30
+expect page 8
+tap SEL
+wait 30
+expect page 13
+expect mixlock.1.7 >0
+expect mixlock.1.8 40
+wait 900
+shot locks-vol-playing.png
+tap SEL
+wait 900
+expect page 19
+expect mixlock.1.20 20
+shot locks-pan-playing.png
+# stopped: the tracks' own again
+tap PLAY
+wait 900
+expect mixlock.1.21 -1
+expect mixlock.1.20 -1

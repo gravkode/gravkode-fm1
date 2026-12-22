@@ -62,6 +62,8 @@ Terykons has no legato mode: every new note from a step starts the envelope afre
 
 Hold [[SEQ]] and turn a knob: `ALL DECAY 6`. The value holds on every step of the track, but only in this pattern. The hat gets short here and stays as it was next door. Locks on single steps are stronger: they lie on top.
 
+On the mixer's pages, while the pattern plays, a small square marks such a lock. The strip shows the value you hear, and the knob below keeps the track's own, in grey.
+
 [[SEQ+EDIT]] takes the lock off all steps. For bigger differences between patterns there are [settings of their own](#own-sounds).
 
 ## Another sound for one step {#locks-sound}

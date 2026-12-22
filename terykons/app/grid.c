@@ -298,12 +298,12 @@ static void draw_mixer_body(int32_t dy)
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {
         const int32_t x = 8 + (int32_t)t * 28, top = 40 + dy, sel = t == track_sel;
         const int muted = seq.mute >> t & 1u;   /* (silent: muted, or another soloed) */
-        const int32_t vol = mix_shown(t, SEQ_LK_VOL, set.vol[t]);
+        strip_name(x, dy, t, sel, muted);
+        const int32_t vol = mix_shown(t, SEQ_LK_VOL, set.vol[t], x + 1, 99 + dy);
         const int32_t lv = vol * H / 100, m = (int32_t)ui.meter[t] * H / 256;
         const int32_t peak = (int32_t)ui.peak_hold[t] * H / 256;
         char number[8];
         int_text(vol, number);
-        strip_name(x, dy, t, sel, muted);
         cv_text(x + 13 - text_w(&FONT_XS, number) / 2, 94 + dy, &FONT_XS, number,
                 muted ? C_DIM : sel ? C_HI : C_WHITE);
         for (int i = 1; i < 4; ++i) cv_rect(x + 10, top + i * 13, 3, 1, C_DIM);
@@ -315,7 +315,8 @@ static void draw_mixer_body(int32_t dy)
             cv_rect(x + 16, top + H - 1 - r, 6, 1, muted ? C_DIM : r >= H * 7 / 8 ? C_WHITE : r >= H / 2 ? C_HI : C_AMB);
         if (!muted && peak) cv_rect(x + 15, top + H - peak, 8, 1, C_WHITE);
         cv_rect(x + 1, 110 + dy, 22, 4, RGB(24, 24, 30));   /* the send */
-        cv_rect(x + 1, 110 + dy, mix_shown(t, SEQ_LK_SEND, set.send[t]) * 22 / 100, 4, muted ? C_DIM : sel ? C_HI : C_GRAY);
+        cv_rect(x + 1, 110 + dy, mix_shown(t, SEQ_LK_SEND, set.send[t], x + 1, 115 + dy) * 22 / 100, 4,
+                muted ? C_DIM : sel ? C_HI : C_GRAY);
         strip_mute_solo(x, dy, t);
     }
 }
@@ -331,10 +332,11 @@ static void draw_pan_body(int32_t dy)
     for (uint32_t tr = 0; tr < SYNTH_TRACKS; tr++) {
         const int32_t x = 8 + (int32_t)tr * 28, cx = x + 12, cy = 55 + dy, sel = tr == track_sel;
         const int muted = seq.mute >> tr & 1u;
-        const int32_t pan = mix_shown(tr, SEQ_LK_PAN, set.pan[tr]), m = (int32_t)ui.meter[tr] * H / 256;
+        strip_name(x, dy, tr, sel, muted);
+        const int32_t pan = mix_shown(tr, SEQ_LK_PAN, set.pan[tr], x + 1, 42 + dy);
+        const int32_t m = (int32_t)ui.meter[tr] * H / 256;
         const int32_t ml = m * (pan > 50 ? 100 - pan : 50) / 50, mr = m * (pan < 50 ? pan : 50) / 50;
         const uint16_t c = muted ? C_DIM : sel ? C_HI : C_WHITE;
-        strip_name(x, dy, tr, sel, muted);
         strip_dial(cx, cy, pan, sel, c);
         pan_text((uint32_t)pan, t);
         cv_text(x + 13 - text_w(&FONT_XS, t) / 2, 70 + dy, &FONT_XS, t, muted ? C_DIM : pan == 50 ? C_GRAY : c);
@@ -357,16 +359,16 @@ static void draw_mix_flt_body(int32_t dy)
     for (uint32_t tr = 0; tr < SYNTH_TRACKS; tr++) {
         const int32_t x = 8 + (int32_t)tr * 28, cx = x + 12, cy = 55 + dy, sel = tr == track_sel;
         const int muted = seq.mute >> tr & 1u;
-        const uint32_t f = (uint32_t)mix_shown(tr, SEQ_LK_MIX_FLT, set.mix_flt[tr]);
-        const uint16_t c = muted ? C_DIM : sel ? C_HI : C_WHITE;
         strip_name(x, dy, tr, sel, muted);
+        const uint32_t f = (uint32_t)mix_shown(tr, SEQ_LK_MIX_FLT, set.mix_flt[tr], x + 1, 42 + dy);
+        const uint16_t c = muted ? C_DIM : sel ? C_HI : C_WHITE;
         strip_dial(cx, cy, (int32_t)f, sel, c);   /* (the centre: off) */
         mix_flt_text(f, t, 0);
         cv_text(x + 13 - text_w(&FONT_XS, t) / 2, 70 + dy, &FONT_XS, t, muted ? C_DIM : f == MIX_FLT_OFF ? C_GRAY : c);
         {                                    /* its curve: |H| of the filter (r: f / cutoff, dd: the damping) */
             const int32_t top = 88 + dy, bx = x + 1;
-            const float fc = mix_cutoff(f), dd = 2.0f * fm_exp2f(-(float)mix_shown(tr, SEQ_LK_MIX_RES, set.mix_res[tr]) *
-                                                                0.04f);
+            const int32_t res = mix_shown(tr, SEQ_LK_MIX_RES, set.mix_res[tr], x + 1, 115 + dy);
+            const float fc = mix_cutoff(f), dd = 2.0f * fm_exp2f(-(float)res * 0.04f);
             const uint16_t bg = RGB(18, 18, 23);
             const uint16_t fill = muted ? RGB(40, 40, 48) : mix565(bg, C_AMB, 80 + (int32_t)ui.meter[tr] * 160 / 256);
             cv_rect(bx, top, W, H, bg);

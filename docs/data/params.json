@@ -40,7 +40,7 @@
   "cursor": "not a value: which one the page's other knobs are of",
   "none": "not kept"
  },
- "belongs_to_source": ["terykons/app/pattern_own.c:7", "terykons/app/dials.c:446", "terykons/app/own.c:18"],
+ "belongs_to_source": ["terykons/app/pattern_own.c:7", "terykons/app/dials.c:464", "terykons/app/own.c:18"],
  "live": {
   "targets": ["S1 VOL", "S2 VOL", "S3 VOL", "S4 VOL", "D1 VOL", "D2 VOL", "D3 VOL", "D4 VOL", "S1 SEND", "S2 SEND", "S3 SEND", "S4 SEND", "D1 SEND", "D2 SEND", "D3 SEND", "D4 SEND", "S1 PAN", "S2 PAN", "S3 PAN", "S4 PAN", "D1 PAN", "D2 PAN", "D3 PAN", "D4 PAN", "S1 TIMBRE", "S2 TIMBRE", "S3 TIMBRE", "S4 TIMBRE", "D1 TONE", "D2 TONE", "D3 TONE", "D4 TONE", "S1 MORPH", "S2 MORPH", "S3 MORPH", "S4 MORPH", "D1 DECAY", "D2 DECAY", "D3 DECAY", "D4 DECAY", "S1 DRIVE", "S2 DRIVE", "S3 DRIVE", "S4 DRIVE", "D1 DRIVE", "D2 DRIVE", "D3 DRIVE", "D4 DRIVE", "S1 CUTOFF", "S2 CUTOFF", "S3 CUTOFF", "S4 CUTOFF", "S1 RES", "S2 RES", "S3 RES", "S4 RES", "HALL", "TIME", "ECHO", "FEEDBACK", "DRIVE", "WARMTH", "MIX", "DJ FILTER"],
   "routes_of_a_new_fm1": [
@@ -8866,7 +8866,7 @@
    "midi_cc": null,
    "live_target": null,
    "belongs_to": "cursor",
-   "source": "terykons/app/dials.c:469"
+   "source": "terykons/app/dials.c:487"
   },
   {
    "id": "synth-6op-fm-lfo-lfo-rate",

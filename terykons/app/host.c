@@ -536,6 +536,9 @@ int app_expect(const char *what, int *got)
         *got = grav_reduction[track_sel];
     else if (!strcmp(what, "mix_flt"))       /* the mixer's FILTER on the selected track, its RESONANCE */
         *got = set.mix_flt[track_sel];
+    else if (!strncmp(what, "mixlock.", 8) && what[8] >= '0' && what[8] <= '7' && what[9] == '.')
+        *got = mix_lock((uint32_t)(what[8] - '0'), (uint32_t)atoi(what + 10) % SEQ_LK_PARAMS);   /* (1.7) the lock
+                                              * track T's strip shows of knob P (mixlock.T.P), -1 none */
     else if (!strcmp(what, "mix_res"))
         *got = set.mix_res[track_sel];
     else if (!strcmp(what, "flt_running"))   /* as the render last ran it: 0 open (not run), 1 LP, 2 BP, 3 HP; 0.72

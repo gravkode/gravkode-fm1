@@ -34,6 +34,8 @@
 
 - The mix together with loud sound from the computer could wrap round into a loud crackle.
 - CHIPTUNE with CLOCK ON, and SPEECH with REPLAY ON, could hold a note for ever.
+- The mixer's FILTER page said OFF while a lock on every step (`SEQ` + knob) was filtering the track; VOL, SEND and PAN hid such a lock too. While the pattern plays the strips now show what sounds, the lock marked with a small square, and the knob below keeps the track's own value in grey.
+- On the mixer's PAN and FILTER pages K4, the track's VOL, had no caption until it was turned.
 - HOME, SEQ or EDIT held for another button no longer count as a tap when let go.
 - A MIDI note after a step's own sound took that sound's UNISON.
 - A knob already at AUTO jumped to 49 when turned left.
@@ -48,7 +50,7 @@ Patterns, songs, sounds, LIVE and settings load as before, and an update changes
 
 ## Verification
 
-The image is 587,564 bytes of the 597,948 the app has; 4,496 bytes of SRAM are free including the 4,096-byte reserve. The simulator passed 118 scripts, and 381 checks of the control map.
+The image is 587,716 bytes of the 597,948 the app has; 4,496 bytes of SRAM are free including the 4,096-byte reserve. The simulator passed 119 scripts, and 381 checks of the control map.
 
 On an FM-1: all six demos alone and with ten USB channels recorded; the songs of HARD TECHNO and AMBIENT from start to end while recorded, the other four row by row; LIVE sets, macros and mutes; patterns changed and written while playing, with sound going both ways over USB. No audio was lost and the recordings have no gaps. The one place where voices were dropped: LIVE on HARD TECHNO and ELECTRO with every macro turned all the way while recording (11 and 1 quiet tails in 40 seconds).
 

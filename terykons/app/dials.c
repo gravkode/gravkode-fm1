@@ -143,7 +143,8 @@ typedef struct {
     char value[16];
     int32_t frac;
     uint8_t centred;
-    uint8_t inherit;                     /* (SEQ's SWING) the pattern's, not the track's own: its value grey */
+    uint8_t inherit;                     /* (SEQ's SWING) the pattern's, not the track's own: its value grey; (1.7) the
+                                          * mixer's: the track's own, a lock on every step over it */
     uint8_t locked;                      /* LOCK mode: the value the step held locks it to */
     const char *hint;
 } knob_t;
@@ -367,11 +368,28 @@ static int lock_shown(uint32_t t, uint32_t p)
     return v >= 0 ? v : seq_lock_get(&seq.pat, t, SEQ_STEP_ALL, p);
 }
 
-/* the mixer's pages: a track's own value, or the selected track's step held's lock of it */
-static int32_t mix_shown(uint32_t t, uint32_t p, int32_t own)
+/* (1.7) while the pattern plays, its lock of a track's knob on every step (over the track's own value); -1 none */
+static int lock_over(uint32_t t, uint32_t p)
+{
+    return seq.playing ? seq_lock_get(&seq.pat, t, SEQ_STEP_ALL, p) : -1;
+}
+
+/* the lock a mixer's strip shows: the selected track's step held's, or (1.7) any track's on every step while the
+ * pattern plays (FILTER said OFF under one); -1 none */
+static int mix_lock(uint32_t t, uint32_t p)
 {
     const int v = lock_shown(t, p);
-    return v >= 0 ? v : own;
+    return v >= 0 ? v : lock_over(t, p);
+}
+
+/* the mixer's strips: a track's own value, or the lock over it, with its mark at mx, my */
+static int32_t mix_shown(uint32_t t, uint32_t p, int32_t own, int32_t mx, int32_t my)
+{
+    const int v = mix_lock(t, p);
+    if (v < 0)
+        return own;
+    cv_rect(mx, my, 3, 3, C_HI);
+    return v;
 }
 
 /* (1.2) a step held and EDIT: the step's own, MICRO, RATCHET, COND, SLIDE */
@@ -483,8 +501,11 @@ static void knob_get(uint32_t i, knob_t *k)
     if (p < 0 || k->frac < 0)
         return;
     const int v = lock_shown(track_sel, (uint32_t)p);
-    if (v < 0)
+    if (v < 0) {
+        if (IS_MIXER_PAGE(active_page) && lock_over(track_sel, (uint32_t)p) >= 0)
+            k->inherit = 1;
         return;
+    }
     k->locked = 1;
     k->frac = p == SEQ_LK_FLT_TYPE || p == SEQ_LK_CURVE || p == SEQ_LK_RANGE ? v * 25600 / lock_top((uint32_t)p)
                                                                               : v * 256;
@@ -666,7 +687,8 @@ static void draw_chips(int32_t y0, uint32_t mask, int32_t xoffset)
             const felucca_font_t *font = text_w(&FONT_S, k.value) <= 56 ? &FONT_S :
                                          text_w(&FONT_XS, k.value) <= 58 ? &FONT_XS : &FONT_T;
             cv_text(x - text_w(&FONT_T, k.name) / 2, y0 + 1, &FONT_T, k.name, hot || k.locked ? C_HI : C_GRAY);
-            cv_text(x - text_w(font, k.value) / 2, y0 + 14, font, k.value, k.locked ? C_HI : C_WHITE);
+            cv_text(x - text_w(font, k.value) / 2, y0 + 14, font, k.value,
+                    k.locked ? C_HI : k.inherit && IS_MIXER_PAGE(active_page) ? C_GRAY : C_WHITE);
             cv_rect(x - 24, y0 + 34, 48, 2, C_DIM);
             const int32_t at = clamp(ui.dial_q8[i], 0, 25600) * 48 / 25600;
             if (k.centred && IS_BUS_PAGE(active_page)) {   /* (1.4) EQ's bands from 0 DB */
