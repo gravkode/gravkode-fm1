@@ -1,0 +1,6463 @@
+{
+ "format": 1,
+ "version": "1.6.1",
+ "source_commit": "21cec54",
+ "signal_kinds": [
+  "audio",
+  "clock",
+  "control",
+  "midi",
+  "modulation",
+  "network",
+  "storage"
+ ],
+ "node_kinds": [
+  "clock",
+  "control",
+  "core",
+  "decision",
+  "detector",
+  "external",
+  "input",
+  "memory",
+  "mixer",
+  "modulator",
+  "network",
+  "output",
+  "process",
+  "source",
+  "storage",
+  "transport"
+ ],
+ "diagrams": [
+  {
+   "id": "architecture",
+   "title": "Whole architecture",
+   "intro": "What runs where and what each part hands to the next. The sound is made in the audio interrupt of the first core, 256 frames at a time; the keys, the knobs, the screen, the saved data and the network run in the main loop.",
+   "nodes": [
+    {
+     "id": "panel",
+     "label": "Keys, buttons, knobs, encoders",
+     "kind": "input",
+     "channels": "",
+     "params": [],
+     "ref": "base/device/main_fm1.c:295, terykons/app/knobs.c:458, terykons/app/knobs.c:469",
+     "what": "Scanned at 10 kHz by TIMER5; the main loop turns the scan into presses, velocity and pressure."
+    },
+    {
+     "id": "ui",
+     "label": "Main loop: pages, screen, recording",
+     "kind": "process",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/knobs.c:492, terykons/app/frame.c:17, terykons/app/frame.c:47",
+     "what": "Draws the 240x240 screen, turns knobs into values, arms the next pattern or song row."
+    },
+    {
+     "id": "store",
+     "label": "Flash: settings, patterns, sounds, song, LINK record",
+     "kind": "storage",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/buttons.c:224, terykons/app/own.c:377, terykons/app/song.c:459, terykons/app/link.c:97",
+     "what": "Written from the main loop only."
+    },
+    {
+     "id": "evq",
+     "label": "Key event queue, 32 entries",
+     "kind": "process",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/synth/event_queue.h:4, terykons/app/render.c:230",
+     "what": "Carries the keys from the main loop to the audio interrupt. Full: every note is let go."
+    },
+    {
+     "id": "seq",
+     "label": "Sequencer and arpeggiators",
+     "kind": "process",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/render.c:285, terykons/seq/seq.c:1319",
+     "what": "Runs inside the audio interrupt; its events fall on a grid of 24 samples."
+    },
+    {
+     "id": "voices",
+     "label": "8 voices: 4 synth, 4 drum",
+     "kind": "source",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/synth/synth.h:7, terykons/synth/synth.h:11",
+     "what": ""
+    },
+    {
+     "id": "mix",
+     "label": "Mixer, effect, master bus",
+     "kind": "mixer",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1076",
+     "what": ""
+    },
+    {
+     "id": "cpu2",
+     "label": "Second core",
+     "kind": "core",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1171, base/device/cpu2.c:35, base/device/plat_fm1.c:509",
+     "what": "Renders part of the voices, runs the effect a chunk behind them, then resamples for USB audio."
+    },
+    {
+     "id": "out",
+     "label": "MASTER and soft limiter",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [
+      "MASTER"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1626",
+     "what": ""
+    },
+    {
+     "id": "dac",
+     "label": "I2S codec: speaker, headphones",
+     "kind": "output",
+     "channels": "stereo",
+     "params": [],
+     "ref": "base/bsp/boards/fm1/fm1_audio.h:54, base/device/main_fm1.c:203",
+     "what": "24-bit, 44,117.6 Hz."
+    },
+    {
+     "id": "usb",
+     "label": "USB: audio, MIDI, network adapter",
+     "kind": "transport",
+     "channels": "",
+     "params": [],
+     "ref": "base/bsp/chip/usb.c:1060, base/bsp/chip/usb.c:1033, terykons/app/link.c:140",
+     "what": ""
+    },
+    {
+     "id": "trs",
+     "label": "TRS MIDI jack (in only)",
+     "kind": "input",
+     "channels": "",
+     "params": [],
+     "ref": "base/device/midi_uart.c:34, base/include/plat.h:120",
+     "what": ""
+    },
+    {
+     "id": "ble",
+     "label": "Bluetooth MIDI",
+     "kind": "transport",
+     "channels": "",
+     "params": [
+      "BLUETOOTH"
+     ],
+     "ref": "terykons/app/ble.c:25, base/device/radio.c:465",
+     "what": "Off until GLO, BT turns it on."
+    },
+    {
+     "id": "wifi",
+     "label": "Wi-Fi: router or own access point",
+     "kind": "transport",
+     "channels": "",
+     "params": [
+      "OVER"
+     ],
+     "ref": "terykons/app/link.c:144",
+     "what": "For Ableton Link only."
+    },
+    {
+     "id": "link",
+     "label": "Ableton Link",
+     "kind": "clock",
+     "channels": "",
+     "params": [
+      "LINK",
+      "OVER"
+     ],
+     "ref": "terykons/app/link.c:278, terykons/app/link.c:372",
+     "what": ""
+    }
+   ],
+   "edges": [
+    {
+     "from": "panel",
+     "to": "ui",
+     "kind": "control",
+     "label": "keys, knobs",
+     "channels": "",
+     "ref": "terykons/app/knobs.c:458"
+    },
+    {
+     "from": "ui",
+     "to": "evq",
+     "kind": "control",
+     "label": "note on, note off, VOICES",
+     "channels": "",
+     "ref": "terykons/app/keys.c:489, terykons/app/text.c:228"
+    },
+    {
+     "from": "evq",
+     "to": "voices",
+     "kind": "control",
+     "label": "notes",
+     "channels": "",
+     "ref": "terykons/app/render.c:239"
+    },
+    {
+     "from": "ui",
+     "to": "seq",
+     "kind": "control",
+     "label": "steps, tempo, next pattern",
+     "channels": "",
+     "ref": "terykons/app/song.c:35"
+    },
+    {
+     "from": "ui",
+     "to": "mix",
+     "kind": "control",
+     "label": "knob values",
+     "channels": "",
+     "ref": "terykons/app/render.c:391, terykons/app/render.c:184"
+    },
+    {
+     "from": "seq",
+     "to": "voices",
+     "kind": "control",
+     "label": "notes, locks",
+     "channels": "",
+     "ref": "terykons/app/render.c:44, terykons/app/render.c:68"
+    },
+    {
+     "from": "voices",
+     "to": "mix",
+     "kind": "audio",
+     "label": "one row per voice",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:1097"
+    },
+    {
+     "from": "mix",
+     "to": "out",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1629"
+    },
+    {
+     "from": "out",
+     "to": "dac",
+     "kind": "audio",
+     "label": "24-bit",
+     "channels": "stereo",
+     "ref": "base/device/main_fm1.c:136, base/device/main_fm1.c:214"
+    },
+    {
+     "from": "mix",
+     "to": "usb",
+     "kind": "audio",
+     "label": "10 channels, 16-bit",
+     "channels": "10 mono",
+     "ref": "terykons/dsp/grav_engine.c:1165, base/device/plat_fm1.c:509"
+    },
+    {
+     "from": "usb",
+     "to": "dac",
+     "kind": "audio",
+     "label": "the computer's sound, at MASTER, added after the limiter",
+     "channels": "stereo",
+     "ref": "base/device/uac_mix.h:51, base/bsp/chip/usb.c:4053"
+    },
+    {
+     "from": "usb",
+     "to": "seq",
+     "kind": "midi",
+     "label": "MIDI in: notes, clock",
+     "channels": "",
+     "ref": "terykons/app/midi.c:223"
+    },
+    {
+     "from": "trs",
+     "to": "seq",
+     "kind": "midi",
+     "label": "MIDI in",
+     "channels": "",
+     "ref": "base/device/plat_fm1.c:598"
+    },
+    {
+     "from": "ble",
+     "to": "seq",
+     "kind": "midi",
+     "label": "MIDI in",
+     "channels": "",
+     "ref": "base/device/plat_fm1.c:602"
+    },
+    {
+     "from": "usb",
+     "to": "voices",
+     "kind": "midi",
+     "label": "notes in",
+     "channels": "",
+     "ref": "terykons/app/midi.c:239"
+    },
+    {
+     "from": "trs",
+     "to": "voices",
+     "kind": "midi",
+     "label": "notes in",
+     "channels": "",
+     "ref": "terykons/app/midi.c:239"
+    },
+    {
+     "from": "ble",
+     "to": "voices",
+     "kind": "midi",
+     "label": "notes in",
+     "channels": "",
+     "ref": "terykons/app/midi.c:239"
+    },
+    {
+     "from": "seq",
+     "to": "usb",
+     "kind": "midi",
+     "label": "notes, clock, start, stop",
+     "channels": "",
+     "ref": "terykons/app/render.c:53, terykons/app/render.c:107"
+    },
+    {
+     "from": "seq",
+     "to": "ble",
+     "kind": "midi",
+     "label": "the same",
+     "channels": "",
+     "ref": "terykons/app/state.c:54, base/device/plat_fm1.c:629"
+    },
+    {
+     "from": "ui",
+     "to": "usb",
+     "kind": "midi",
+     "label": "the keys' notes and pressure",
+     "channels": "",
+     "ref": "terykons/app/keys.c:495, terykons/app/keys.c:551"
+    },
+    {
+     "from": "ui",
+     "to": "ble",
+     "kind": "midi",
+     "label": "the same",
+     "channels": "",
+     "ref": "terykons/app/keys.c:495"
+    },
+    {
+     "from": "link",
+     "to": "seq",
+     "kind": "clock",
+     "label": "tempo, beat, start, stop",
+     "channels": "",
+     "ref": "terykons/app/link.c:372"
+    },
+    {
+     "from": "usb",
+     "to": "link",
+     "kind": "network",
+     "label": "network adapter",
+     "channels": "",
+     "ref": "terykons/app/link.c:155"
+    },
+    {
+     "from": "wifi",
+     "to": "link",
+     "kind": "network",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/link.c:156"
+    },
+    {
+     "from": "link",
+     "to": "usb",
+     "kind": "network",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/link.c:155"
+    },
+    {
+     "from": "link",
+     "to": "wifi",
+     "kind": "network",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/link.c:156"
+    },
+    {
+     "from": "ui",
+     "to": "store",
+     "kind": "storage",
+     "label": "save",
+     "channels": "",
+     "ref": "terykons/app/buttons.c:224"
+    },
+    {
+     "from": "store",
+     "to": "ui",
+     "kind": "storage",
+     "label": "load",
+     "channels": "",
+     "ref": "terykons/app/settings.c:478"
+    },
+    {
+     "from": "voices",
+     "to": "cpu2",
+     "kind": "control",
+     "label": "part of the voices",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:1577"
+    },
+    {
+     "from": "mix",
+     "to": "cpu2",
+     "kind": "control",
+     "label": "the effect, while it runs",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:1591"
+    }
+   ],
+   "notes": [
+    "The metronome click is made in the audio interrupt and added after MASTER and the limiter (terykons/app/render.c:354). It is not a block here; see master_chain.",
+    "There is no MIDI out jack (base/include/plat.h:120) and no MIDI thru: nothing received is sent on (measured: a note sent in over USB does not come back out)."
+   ]
+  },
+  {
+   "id": "signal_flow",
+   "title": "Full signal flow",
+   "intro": "Every audio block from a voice to the outputs, in the order the code runs them. A chunk is 24 samples (0.54 ms).",
+   "nodes": [
+    {
+     "id": "eng",
+     "label": "Plaits engine or drum model",
+     "kind": "source",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:919",
+     "what": "12 samples at a time, through a FIFO (up to 11 samples late)."
+    },
+    {
+     "id": "sub",
+     "label": "SUB",
+     "kind": "source",
+     "channels": "mono",
+     "params": [
+      "LEVEL",
+      "WAVE",
+      "OCTAVE"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:669",
+     "what": "Synth tracks only. Added to the engine."
+    },
+    {
+     "id": "drv",
+     "label": "CHARACTER DRIVE",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "DRIVE",
+      "TYPE"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:685, terykons/dsp/grav_engine.c:746",
+     "what": "Synth tracks only. Runs at twice the sample rate."
+    },
+    {
+     "id": "tone",
+     "label": "Fixed tone correction",
+     "kind": "process",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:822, terykons/dsp/grav_engine.c:103",
+     "what": "No knob: a low shelf for kicks and low notes of some engines, a softer top for FM."
+    },
+    {
+     "id": "flt",
+     "label": "FILTER",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "CUTOFF",
+      "RESONANCE",
+      "TYPE",
+      "ENV AMT",
+      "KEY TRACK",
+      "VEL"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:823",
+     "what": "Synth tracks only; not run while it is fully open."
+    },
+    {
+     "id": "amp",
+     "label": "ENV x velocity x VOL",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "ATTACK",
+      "DECAY",
+      "SUSTAIN",
+      "RELEASE",
+      "CURVE",
+      "RANGE",
+      "VOL"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:826",
+     "what": "Drums: velocity and VOL only."
+    },
+    {
+     "id": "mflt",
+     "label": "Mixer FILTER",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "FILTER",
+      "RESONANCE"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:844",
+     "what": ""
+    },
+    {
+     "id": "sc",
+     "label": "SIDECHAIN",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "SOURCE",
+      "DEPTH",
+      "THRESH",
+      "ATTACK",
+      "RELEASE",
+      "RATIO"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1082",
+     "what": ""
+    },
+    {
+     "id": "pan",
+     "label": "PAN, SPREAD",
+     "kind": "mixer",
+     "channels": "mono to stereo",
+     "params": [
+      "PAN",
+      "SPREAD"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1099",
+     "what": ""
+    },
+    {
+     "id": "wid",
+     "label": "WIDTH",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [
+      "WIDTH"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1111",
+     "what": "Synth tracks only."
+    },
+    {
+     "id": "send",
+     "label": "SEND",
+     "kind": "mixer",
+     "channels": "mono",
+     "params": [
+      "SEND"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1099, terykons/dsp/grav_engine.c:1127",
+     "what": "The sum of what every track sends."
+    },
+    {
+     "id": "fx",
+     "label": "ECHO, then HALL",
+     "kind": "process",
+     "channels": "mono to stereo",
+     "params": [
+      "HALL",
+      "TAPE and ECHO pages"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1114, terykons/dsp/grav_engine.c:1136",
+     "what": "The echoes are equal on both sides; the hall is stereo."
+    },
+    {
+     "id": "sum",
+     "label": "Dry + effect",
+     "kind": "mixer",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1115, terykons/dsp/grav_engine.c:1137",
+     "what": ""
+    },
+    {
+     "id": "mst",
+     "label": "MASTER saturation",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [
+      "DRIVE",
+      "WARMTH",
+      "MIX"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1143",
+     "what": ""
+    },
+    {
+     "id": "glue",
+     "label": "GLUE",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [
+      "GLUE",
+      "ATTACK",
+      "RELEASE",
+      "MIX"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1145, terykons/dsp/bus.inc:187",
+     "what": ""
+    },
+    {
+     "id": "eq",
+     "label": "EQ",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [
+      "LOW",
+      "MID",
+      "HIGH",
+      "MID FREQ"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1145, terykons/dsp/bus.inc:202",
+     "what": ""
+    },
+    {
+     "id": "dj",
+     "label": "LIVE DJ FILTER",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [
+      "FILTER (LIVE K2)"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1148",
+     "what": ""
+    },
+    {
+     "id": "lim",
+     "label": "MASTER volume and soft limiter",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [
+      "MASTER"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1626",
+     "what": "Linear up to -6 dB of full scale."
+    },
+    {
+     "id": "clk",
+     "label": "Metronome click",
+     "kind": "source",
+     "channels": "mono",
+     "params": [
+      "METRONOME"
+     ],
+     "ref": "terykons/app/render.c:138",
+     "what": "Added to both sides, clamped at full scale."
+    },
+    {
+     "id": "add",
+     "label": "Computer's audio added",
+     "kind": "mixer",
+     "channels": "stereo",
+     "params": [
+      "MASTER"
+     ],
+     "ref": "base/bsp/chip/usb.c:4053",
+     "what": "Not clamped."
+    },
+    {
+     "id": "dac",
+     "label": "Speaker, headphones",
+     "kind": "output",
+     "channels": "stereo",
+     "params": [],
+     "ref": "base/device/main_fm1.c:214",
+     "what": "24-bit."
+    },
+    {
+     "id": "u12",
+     "label": "USB inputs 1-2",
+     "kind": "output",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1051",
+     "what": "16-bit, 6 dB lower, own soft limiter, no MASTER."
+    },
+    {
+     "id": "u310",
+     "label": "USB inputs 3-10",
+     "kind": "output",
+     "channels": "8 mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1054",
+     "what": "One track each."
+    },
+    {
+     "id": "pc",
+     "label": "USB playback from the computer",
+     "kind": "input",
+     "channels": "stereo",
+     "params": [],
+     "ref": "base/bsp/chip/usb.c:4019",
+     "what": "16-bit."
+    }
+   ],
+   "edges": [
+    {
+     "from": "eng",
+     "to": "sub",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:919, terykons/dsp/grav_engine.c:922"
+    },
+    {
+     "from": "sub",
+     "to": "drv",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:669, terykons/dsp/grav_engine.c:685"
+    },
+    {
+     "from": "drv",
+     "to": "tone",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:922, terykons/dsp/grav_engine.c:923"
+    },
+    {
+     "from": "tone",
+     "to": "flt",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:822, terykons/dsp/grav_engine.c:824"
+    },
+    {
+     "from": "flt",
+     "to": "amp",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:824, terykons/dsp/grav_engine.c:828"
+    },
+    {
+     "from": "amp",
+     "to": "mflt",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:834, terykons/dsp/grav_engine.c:845"
+    },
+    {
+     "from": "mflt",
+     "to": "sc",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:1082"
+    },
+    {
+     "from": "sc",
+     "to": "pan",
+     "kind": "audio",
+     "label": "dry, whole",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:1099"
+    },
+    {
+     "from": "sc",
+     "to": "send",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:1099"
+    },
+    {
+     "from": "sc",
+     "to": "wid",
+     "kind": "audio",
+     "label": "the track summed",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:1104"
+    },
+    {
+     "from": "sc",
+     "to": "u310",
+     "kind": "audio",
+     "label": "the track's voices summed",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:1056"
+    },
+    {
+     "from": "pan",
+     "to": "sum",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1116"
+    },
+    {
+     "from": "wid",
+     "to": "sum",
+     "kind": "audio",
+     "label": "+ left, - right",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1112"
+    },
+    {
+     "from": "send",
+     "to": "fx",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:1114"
+    },
+    {
+     "from": "fx",
+     "to": "sum",
+     "kind": "audio",
+     "label": "wet only",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1116"
+    },
+    {
+     "from": "sum",
+     "to": "mst",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1143"
+    },
+    {
+     "from": "mst",
+     "to": "glue",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1145"
+    },
+    {
+     "from": "glue",
+     "to": "eq",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/bus.inc:198, terykons/dsp/bus.inc:223"
+    },
+    {
+     "from": "eq",
+     "to": "dj",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1149"
+    },
+    {
+     "from": "dj",
+     "to": "lim",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1629"
+    },
+    {
+     "from": "dj",
+     "to": "u12",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1051"
+    },
+    {
+     "from": "lim",
+     "to": "clk",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/app/render.c:354"
+    },
+    {
+     "from": "clk",
+     "to": "add",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "base/device/main_fm1.c:143"
+    },
+    {
+     "from": "add",
+     "to": "dac",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "base/device/main_fm1.c:214"
+    },
+    {
+     "from": "pc",
+     "to": "add",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "base/bsp/chip/usb.c:4053"
+    }
+   ],
+   "notes": [
+    "Order confirmed in the simulator: the EQ curve applied by hand to a recording of DRIVE alone, and of GLUE alone, equals a recording of DRIVE + EQ and of GLUE + EQ to -69 and -72 dB; GLUE on a saturated mix is a slow gain; the DJ filter applied by hand to the GLUE recording equals GLUE + DJ to -67 dB (measured).",
+    "USB inputs 1-2 at MASTER 4096 and at MASTER 1000 are sample for sample the same; the main output falls by 24.5 dB, (1000/4096) squared (measured).",
+    "A block whose sound is muted (PANIC, an update) is zeroed on the outputs and on USB (terykons/app/render.c:357)."
+   ]
+  },
+  {
+   "id": "synth_track",
+   "title": "Synth track, S1 to S4",
+   "intro": "One voice of a synth track and what its track does with it. A track has 0 to 4 voices; everything up to the mixer FILTER is done for each voice apart.",
+   "nodes": [
+    {
+     "id": "note",
+     "label": "Note",
+     "kind": "control",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1428",
+     "what": "The note + pitch bend + LFO on PITCH + OUTPUT TUNE + UNISON DETUNE + DRIFT."
+    },
+    {
+     "id": "eng",
+     "label": "ENGINE (24 of Plaits)",
+     "kind": "source",
+     "channels": "mono",
+     "params": [
+      "OSC K1",
+      "OSC K2",
+      "OSC K3"
+     ],
+     "ref": "terykons/dsp/grav_plaits.cpp:69, terykons/dsp/grav_plaits.cpp:407",
+     "what": "The three OSC knobs carry the names of the engine, FOLD, ASYMMETRY and CURVE for WAVESHAPE."
+    },
+    {
+     "id": "aux",
+     "label": "AUX mix",
+     "kind": "mixer",
+     "channels": "mono",
+     "params": [
+      "AUX"
+     ],
+     "ref": "terykons/dsp/grav_plaits.cpp:402, terykons/dsp/grav_plaits.cpp:421",
+     "what": "Crossfade from the engine's main to its second output."
+    },
+    {
+     "id": "lvl",
+     "label": "OUTPUT LEVEL",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "LEVEL"
+     ],
+     "ref": "terykons/dsp/grav_plaits.cpp:403, terykons/dsp/grav_plaits.cpp:417",
+     "what": ""
+    },
+    {
+     "id": "sub",
+     "label": "SUB",
+     "kind": "source",
+     "channels": "mono",
+     "params": [
+      "LEVEL",
+      "WAVE",
+      "OCTAVE"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:669, terykons/dsp/grav_engine.c:1484",
+     "what": "One or two octaves under the note; LEVEL is squared. OUTPUT LEVEL does not reach it."
+    },
+    {
+     "id": "drv",
+     "label": "DRIVE",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "DRIVE",
+      "TYPE"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:685",
+     "what": "WARM, TUBE, TAPE, DIRTY; keeps the level."
+    },
+    {
+     "id": "tone",
+     "label": "Fixed tone correction",
+     "kind": "process",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:103, terykons/dsp/grav_engine.c:1499",
+     "what": "FM 2-OP, 6-OP FM, ANALOG, WAVESHAPE, VA VCF, WAVETABLE, PHASE DIST only."
+    },
+    {
+     "id": "flt",
+     "label": "FILTER",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "CUTOFF",
+      "RESONANCE",
+      "TYPE"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:314",
+     "what": ""
+    },
+    {
+     "id": "env",
+     "label": "ENV",
+     "kind": "modulator",
+     "channels": "",
+     "params": [
+      "ATTACK",
+      "DECAY",
+      "SUSTAIN",
+      "RELEASE",
+      "CURVE",
+      "RANGE"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:827, terykons/app/render.c:415",
+     "what": ""
+    },
+    {
+     "id": "amp",
+     "label": "Amplifier",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "VOL"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:828",
+     "what": "x ENV x 0.25 x velocity x UNISON share x VOL squared."
+    },
+    {
+     "id": "mflt",
+     "label": "Mixer FILTER",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "FILTER",
+      "RESONANCE"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:845",
+     "what": "One for each voice, all at the same setting."
+    },
+    {
+     "id": "join",
+     "label": "Join",
+     "kind": "process",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:847",
+     "what": "48 samples from the old sound to the new on a retrigger or a change of sound."
+    },
+    {
+     "id": "lfo",
+     "label": "LFO",
+     "kind": "modulator",
+     "channels": "",
+     "params": [
+      "LFO RATE",
+      "LFO DEPTH",
+      "LFO DEST"
+     ],
+     "ref": "terykons/app/render.c:407",
+     "what": "One a track."
+    },
+    {
+     "id": "drift",
+     "label": "DRIFT",
+     "kind": "modulator",
+     "channels": "",
+     "params": [
+      "DRIFT"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1477",
+     "what": "Each voice its own."
+    },
+    {
+     "id": "mtr",
+     "label": "Meter",
+     "kind": "detector",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:858",
+     "what": "Read before the sidechain."
+    },
+    {
+     "id": "mix",
+     "label": "To the mixer",
+     "kind": "mixer",
+     "channels": "mono",
+     "params": [
+      "SEND",
+      "PAN",
+      "WIDTH"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1082",
+     "what": ""
+    }
+   ],
+   "edges": [
+    {
+     "from": "eng",
+     "to": "aux",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_plaits.cpp:421"
+    },
+    {
+     "from": "aux",
+     "to": "lvl",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_plaits.cpp:422"
+    },
+    {
+     "from": "lvl",
+     "to": "sub",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:589"
+    },
+    {
+     "from": "sub",
+     "to": "drv",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:685"
+    },
+    {
+     "from": "drv",
+     "to": "tone",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:923"
+    },
+    {
+     "from": "tone",
+     "to": "flt",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:824"
+    },
+    {
+     "from": "flt",
+     "to": "amp",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:828"
+    },
+    {
+     "from": "amp",
+     "to": "mflt",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:845"
+    },
+    {
+     "from": "mflt",
+     "to": "join",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:852"
+    },
+    {
+     "from": "join",
+     "to": "mtr",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:859"
+    },
+    {
+     "from": "join",
+     "to": "mix",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:1082"
+    },
+    {
+     "from": "note",
+     "to": "eng",
+     "kind": "control",
+     "label": "pitch",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:1428"
+    },
+    {
+     "from": "note",
+     "to": "sub",
+     "kind": "control",
+     "label": "pitch",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:1486"
+    },
+    {
+     "from": "note",
+     "to": "flt",
+     "kind": "control",
+     "label": "KEY TRACK",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:316"
+    },
+    {
+     "from": "env",
+     "to": "amp",
+     "kind": "modulation",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:828"
+    },
+    {
+     "from": "env",
+     "to": "flt",
+     "kind": "modulation",
+     "label": "ENV AMT",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:316"
+    },
+    {
+     "from": "lfo",
+     "to": "eng",
+     "kind": "modulation",
+     "label": "TIMBRE, MORPH",
+     "channels": "",
+     "ref": "terykons/app/render.c:427"
+    },
+    {
+     "from": "lfo",
+     "to": "note",
+     "kind": "modulation",
+     "label": "PITCH",
+     "channels": "",
+     "ref": "terykons/app/render.c:439"
+    },
+    {
+     "from": "lfo",
+     "to": "flt",
+     "kind": "modulation",
+     "label": "CUTOFF",
+     "channels": "",
+     "ref": "terykons/app/render.c:507"
+    },
+    {
+     "from": "drift",
+     "to": "note",
+     "kind": "modulation",
+     "label": "pitch",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:409"
+    },
+    {
+     "from": "drift",
+     "to": "eng",
+     "kind": "modulation",
+     "label": "timbre",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:410"
+    },
+    {
+     "from": "drift",
+     "to": "flt",
+     "kind": "modulation",
+     "label": "cutoff",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:411"
+    }
+   ],
+   "notes": [
+    "An engine that shapes its own level (SPEECH in its word modes) skips ENV on the amplifier (terykons/dsp/grav_plaits.cpp:406), (terykons/dsp/grav_engine.c:828); its filter still follows ENV.",
+    "A voice whose samples stop being numbers is silenced for the chunk and its engine built anew; the others play on (terykons/dsp/grav_engine.c:924)."
+   ]
+  },
+  {
+   "id": "drum_track",
+   "title": "Drum track, D1 to D4",
+   "intro": "Each drum track has one fixed voice of its own. No FILTER of the synth kind, CHARACTER, SUB, DRIFT, UNISON, WIDTH, LFO or ENV acts on it.",
+   "nodes": [
+    {
+     "id": "hit",
+     "label": "Hit: note, velocity",
+     "kind": "control",
+     "channels": "",
+     "params": [
+      "TUNE"
+     ],
+     "ref": "terykons/app/render.c:438, terykons/dsp/grav_engine.c:1437",
+     "what": "TUNE -25 to +25 semitones, 0.5 a detent."
+    },
+    {
+     "id": "model",
+     "label": "Drum model: KICK, SYN KICK, SNARE, SYN SNARE, HI-HAT, RING HAT",
+     "kind": "source",
+     "channels": "mono",
+     "params": [
+      "TONE",
+      "DECAY",
+      "PUNCH",
+      "SWEEP",
+      "SNAPPY",
+      "BODY",
+      "NOISE",
+      "CLEAN"
+     ],
+     "ref": "terykons/dsp/grav_drums.h:107, terykons/dsp/grav_drums.h:136, terykons/dsp/grav_drums.h:165",
+     "what": "Its own decay."
+    },
+    {
+     "id": "drive",
+     "label": "DRIVE",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "DRIVE"
+     ],
+     "ref": "terykons/dsp/grav_drums.h:113, terykons/dsp/grav_drums.h:146",
+     "what": ""
+    },
+    {
+     "id": "click",
+     "label": "CLICK",
+     "kind": "source",
+     "channels": "mono",
+     "params": [
+      "CLICK",
+      "COLOR"
+     ],
+     "ref": "terykons/dsp/grav_drums.h:64",
+     "what": "A 3 ms noise burst, band-passed at 400 Hz to 10 kHz."
+    },
+    {
+     "id": "level",
+     "label": "SHAPE LEVEL (snare, hat)",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "LEVEL"
+     ],
+     "ref": "terykons/dsp/grav_drums.h:146, terykons/dsp/grav_drums.h:177",
+     "what": ""
+    },
+    {
+     "id": "olvl",
+     "label": "OUTPUT LEVEL",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "LEVEL",
+      "ACCENT"
+     ],
+     "ref": "terykons/dsp/grav_plaits.cpp:395, terykons/dsp/grav_plaits.cpp:403",
+     "what": ""
+    },
+    {
+     "id": "tone",
+     "label": "Fixed tone correction (KICK, SYN KICK)",
+     "kind": "process",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1495, terykons/dsp/grav_engine.c:1499",
+     "what": "+1.1 dB low shelf near 155 Hz."
+    },
+    {
+     "id": "amp",
+     "label": "Velocity x VOL",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "VOL"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:828",
+     "what": ""
+    },
+    {
+     "id": "mflt",
+     "label": "Mixer FILTER",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "FILTER",
+      "RESONANCE"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:845",
+     "what": ""
+    },
+    {
+     "id": "mix",
+     "label": "To the mixer",
+     "kind": "mixer",
+     "channels": "mono",
+     "params": [
+      "SEND",
+      "PAN"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1082",
+     "what": ""
+    }
+   ],
+   "edges": [
+    {
+     "from": "hit",
+     "to": "model",
+     "kind": "control",
+     "label": "note, accent",
+     "channels": "",
+     "ref": "terykons/dsp/grav_plaits.cpp:386, terykons/dsp/grav_plaits.cpp:395"
+    },
+    {
+     "from": "hit",
+     "to": "click",
+     "kind": "control",
+     "label": "accent",
+     "channels": "",
+     "ref": "terykons/dsp/grav_drums.h:79"
+    },
+    {
+     "from": "hit",
+     "to": "amp",
+     "kind": "control",
+     "label": "velocity",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:829"
+    },
+    {
+     "from": "model",
+     "to": "drive",
+     "kind": "audio",
+     "label": "KICK: DRIVE before CLICK",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_drums.h:112, terykons/dsp/grav_drums.h:113"
+    },
+    {
+     "from": "drive",
+     "to": "click",
+     "kind": "audio",
+     "label": "KICK",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_drums.h:117"
+    },
+    {
+     "from": "model",
+     "to": "click",
+     "kind": "audio",
+     "label": "SYN KICK (its DRIVE is inside the model), snares, hats",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_drums.h:115, terykons/dsp/grav_drums.h:145, terykons/dsp/grav_drums.h:176"
+    },
+    {
+     "from": "click",
+     "to": "drive",
+     "kind": "audio",
+     "label": "snares, hats: CLICK before DRIVE",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_drums.h:145, terykons/dsp/grav_drums.h:146"
+    },
+    {
+     "from": "drive",
+     "to": "level",
+     "kind": "audio",
+     "label": "snares, hats",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_drums.h:146, terykons/dsp/grav_drums.h:177"
+    },
+    {
+     "from": "level",
+     "to": "olvl",
+     "kind": "audio",
+     "label": "snares, hats",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_plaits.cpp:417"
+    },
+    {
+     "from": "click",
+     "to": "olvl",
+     "kind": "audio",
+     "label": "kicks",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_plaits.cpp:417"
+    },
+    {
+     "from": "olvl",
+     "to": "tone",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:822"
+    },
+    {
+     "from": "tone",
+     "to": "amp",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:828"
+    },
+    {
+     "from": "amp",
+     "to": "mflt",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:845"
+    },
+    {
+     "from": "mflt",
+     "to": "mix",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:1082"
+    }
+   ],
+   "notes": [
+    "Velocity acts twice: as the accent the model hears (scaled by ACCENT) and as the level of the voice (terykons/dsp/grav_plaits.cpp:395), (terykons/dsp/grav_engine.c:829).",
+    "Draw two variants of the middle (kicks; snares and hats): the order of CLICK and DRIVE differs. A single loop would be wrong."
+   ]
+  },
+  {
+   "id": "voice_allocation",
+   "title": "Voice allocation",
+   "intro": "8 voices at most: 4 synth voices shared out among S1 to S4 (GLO, VOICES: 0 to 4 each, 4 together, 1 each as it comes) and one fixed voice for each of D1 to D4. A track takes voices only from its own share.",
+   "nodes": [
+    {
+     "id": "on",
+     "label": "Note on",
+     "kind": "control",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/synth/synth.c:114",
+     "what": ""
+    },
+    {
+     "id": "held",
+     "label": "Held notes, 32 a track",
+     "kind": "memory",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/synth/synth.c:123, terykons/synth/synth.h:6",
+     "what": "The oldest is dropped when full."
+    },
+    {
+     "id": "cnt",
+     "label": "VOICES / UNISON",
+     "kind": "decision",
+     "channels": "",
+     "params": [
+      "VOICES",
+      "UNISON"
+     ],
+     "ref": "terykons/synth/synth.c:125",
+     "what": "VOICES divided by UNISON over 1: POLY. Else MONO. 0: the track is silent."
+    },
+    {
+     "id": "mono",
+     "label": "MONO",
+     "kind": "process",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/synth/synth.c:126",
+     "what": "The last note wins; every new note starts a new attack."
+    },
+    {
+     "id": "same",
+     "label": "POLY 1: the voice already on this note",
+     "kind": "decision",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/synth/synth.c:92",
+     "what": ""
+    },
+    {
+     "id": "free",
+     "label": "POLY 2: a free voice",
+     "kind": "decision",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/synth/synth.c:94",
+     "what": "Idle before one still fading out, the oldest first."
+    },
+    {
+     "id": "rel",
+     "label": "POLY 3: the quietest released",
+     "kind": "decision",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/synth/synth.c:100",
+     "what": "By envelope level x velocity."
+    },
+    {
+     "id": "old",
+     "label": "POLY 4: the oldest held",
+     "kind": "decision",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/synth/synth.c:108",
+     "what": "Stolen; it does not come back when the new note ends."
+    },
+    {
+     "id": "voice",
+     "label": "Voice, or a stack of 1 to 4 (UNISON)",
+     "kind": "process",
+     "channels": "",
+     "params": [
+      "UNISON"
+     ],
+     "ref": "terykons/synth/synth.c:127",
+     "what": ""
+    },
+    {
+     "id": "off",
+     "label": "Note off",
+     "kind": "control",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/synth/synth.c:133",
+     "what": ""
+    },
+    {
+     "id": "back",
+     "label": "MONO: back to the note still held, no new attack",
+     "kind": "decision",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/synth/synth.c:155",
+     "what": ""
+    },
+    {
+     "id": "release",
+     "label": "RELEASE",
+     "kind": "process",
+     "channels": "",
+     "params": [
+      "RELEASE"
+     ],
+     "ref": "terykons/synth/synth.c:145, terykons/synth/synth.c:160",
+     "what": ""
+    },
+    {
+     "id": "over",
+     "label": "Overload",
+     "kind": "detector",
+     "channels": "",
+     "params": [],
+     "ref": "base/device/audio_over.c:33, base/device/audio_over.c:35",
+     "what": "A render that ends over 1.35 blocks after it was due and took over 90 % of its time, or the smoothed load over 90 %."
+    },
+    {
+     "id": "shed",
+     "label": "One voice faded out in 2.9 ms",
+     "kind": "process",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/synth/synth.c:252, terykons/dsp/grav_engine.c:1425",
+     "what": "Synth before drum; let go before held; then the oldest. Never the last one sounding."
+    }
+   ],
+   "edges": [
+    {
+     "from": "on",
+     "to": "held",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/synth/synth.c:123"
+    },
+    {
+     "from": "held",
+     "to": "cnt",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/synth/synth.c:125"
+    },
+    {
+     "from": "cnt",
+     "to": "mono",
+     "kind": "control",
+     "label": "1 note at a time",
+     "channels": "",
+     "ref": "terykons/synth/synth.c:126"
+    },
+    {
+     "from": "cnt",
+     "to": "same",
+     "kind": "control",
+     "label": "more",
+     "channels": "",
+     "ref": "terykons/synth/synth.c:126"
+    },
+    {
+     "from": "same",
+     "to": "free",
+     "kind": "control",
+     "label": "none",
+     "channels": "",
+     "ref": "terykons/synth/synth.c:94"
+    },
+    {
+     "from": "free",
+     "to": "rel",
+     "kind": "control",
+     "label": "none",
+     "channels": "",
+     "ref": "terykons/synth/synth.c:100"
+    },
+    {
+     "from": "rel",
+     "to": "old",
+     "kind": "control",
+     "label": "none",
+     "channels": "",
+     "ref": "terykons/synth/synth.c:108"
+    },
+    {
+     "from": "same",
+     "to": "voice",
+     "kind": "control",
+     "label": "found",
+     "channels": "",
+     "ref": "terykons/synth/synth.c:93"
+    },
+    {
+     "from": "free",
+     "to": "voice",
+     "kind": "control",
+     "label": "found",
+     "channels": "",
+     "ref": "terykons/synth/synth.c:111"
+    },
+    {
+     "from": "rel",
+     "to": "voice",
+     "kind": "control",
+     "label": "found",
+     "channels": "",
+     "ref": "terykons/synth/synth.c:111"
+    },
+    {
+     "from": "old",
+     "to": "voice",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/synth/synth.c:111"
+    },
+    {
+     "from": "mono",
+     "to": "voice",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/synth/synth.c:126"
+    },
+    {
+     "from": "off",
+     "to": "back",
+     "kind": "control",
+     "label": "MONO",
+     "channels": "",
+     "ref": "terykons/synth/synth.c:151"
+    },
+    {
+     "from": "off",
+     "to": "release",
+     "kind": "control",
+     "label": "POLY",
+     "channels": "",
+     "ref": "terykons/synth/synth.c:141"
+    },
+    {
+     "from": "back",
+     "to": "release",
+     "kind": "control",
+     "label": "no note held",
+     "channels": "",
+     "ref": "terykons/synth/synth.c:160"
+    },
+    {
+     "from": "back",
+     "to": "voice",
+     "kind": "control",
+     "label": "another held: pitch and velocity only",
+     "channels": "",
+     "ref": "terykons/synth/synth.c:156"
+    },
+    {
+     "from": "over",
+     "to": "shed",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/render.c:554"
+    }
+   ],
+   "notes": [
+    "There is no LEGATO mode: the word is nowhere in app, synth, dsp or seq. The only note that starts without an attack is the return to a held note in MONO (terykons/synth/synth.c:155).",
+    "Turning VOICES lets go only the tracks whose voices move (terykons/synth/synth.c:189); a note held on S1 stayed held while S2 went from 1 voice to 0 and S3 from 1 to 2; it was let go when S1 itself went from 1 to 2 (measured).",
+    "With no overload no voice is ever taken from another track. The overload check stands still for 32 blocks after acting on the load (base/device/audio_over.c:17).",
+    "The drums have priority: a synth voice is always shed before a drum (terykons/synth/synth.c:262)."
+   ]
+  },
+  {
+   "id": "envelopes",
+   "title": "Envelope routing",
+   "intro": "One envelope a voice, its settings a track. Synth tracks only; a drum decays inside its model.",
+   "nodes": [
+    {
+     "id": "gate",
+     "label": "Gate, velocity",
+     "kind": "control",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/synth/synth.c:62",
+     "what": ""
+    },
+    {
+     "id": "env",
+     "label": "ENV",
+     "kind": "modulator",
+     "channels": "",
+     "params": [
+      "ATTACK",
+      "DECAY",
+      "RELEASE",
+      "SUSTAIN",
+      "CURVE",
+      "RANGE"
+     ],
+     "ref": "terykons/app/render.c:415, terykons/synth/envelope.h:44",
+     "what": "ATTACK and DECAY 0 to 2 s, RELEASE 0 to 4 s; RANGE SHORT: a tenth. Attack is linear; CURVE EXP: decay and release to -60 dB in their time."
+    },
+    {
+     "id": "amp",
+     "label": "Amplifier",
+     "kind": "process",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:827",
+     "what": "Worked out for every sample."
+    },
+    {
+     "id": "amt",
+     "label": "ENV AMT",
+     "kind": "process",
+     "channels": "",
+     "params": [
+      "ENV AMT"
+     ],
+     "ref": "terykons/app/render.c:509",
+     "what": "-50 to +50: -8 to +8 octaves."
+    },
+    {
+     "id": "vel",
+     "label": "VEL",
+     "kind": "process",
+     "channels": "",
+     "params": [
+      "VEL"
+     ],
+     "ref": "terykons/app/render.c:511",
+     "what": "Up to 4 octaves."
+    },
+    {
+     "id": "cut",
+     "label": "Filter cutoff",
+     "kind": "control",
+     "channels": "",
+     "params": [
+      "CUTOFF"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:316",
+     "what": "Worked out every 24 samples, smoothed every 8."
+    },
+    {
+     "id": "retrig",
+     "label": "Retrigger fade",
+     "kind": "process",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/synth/envelope.c:74",
+     "what": "2 ms down to zero before a new attack, if the old note still sounds and ATTACK is over 0."
+    }
+   ],
+   "edges": [
+    {
+     "from": "gate",
+     "to": "retrig",
+     "kind": "control",
+     "label": "note on",
+     "channels": "",
+     "ref": "terykons/synth/synth.c:74"
+    },
+    {
+     "from": "retrig",
+     "to": "env",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/synth/envelope.c:80"
+    },
+    {
+     "from": "env",
+     "to": "amp",
+     "kind": "modulation",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:827"
+    },
+    {
+     "from": "gate",
+     "to": "amp",
+     "kind": "control",
+     "label": "velocity",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:829"
+    },
+    {
+     "from": "env",
+     "to": "amt",
+     "kind": "modulation",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:316"
+    },
+    {
+     "from": "amt",
+     "to": "cut",
+     "kind": "modulation",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:316"
+    },
+    {
+     "from": "gate",
+     "to": "vel",
+     "kind": "control",
+     "label": "velocity",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:317"
+    },
+    {
+     "from": "vel",
+     "to": "cut",
+     "kind": "modulation",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:317"
+    }
+   ],
+   "notes": [
+    "Locks and step sounds change an envelope at the step they are on (terykons/app/render.c:411).",
+    "MODAL and STRING ring by their own model too; ENV is still on top of them (terykons/dsp/grav_plaits.cpp:73)."
+   ]
+  },
+  {
+   "id": "lfo_mod",
+   "title": "LFO and modulation",
+   "intro": "One LFO a synth track: a sine, free-running, never restarted by a note, sent to one destination.",
+   "nodes": [
+    {
+     "id": "lfo",
+     "label": "LFO (sine)",
+     "kind": "modulator",
+     "channels": "",
+     "params": [
+      "LFO RATE",
+      "LFO DEPTH"
+     ],
+     "ref": "terykons/app/render.c:407, terykons/synth/lfo.c:24",
+     "what": "0.05 to 20 Hz."
+    },
+    {
+     "id": "dest",
+     "label": "LFO DEST",
+     "kind": "decision",
+     "channels": "",
+     "params": [
+      "LFO DEST"
+     ],
+     "ref": "terykons/app/render.c:410, terykons/app/voices.c:141",
+     "what": "One of four."
+    },
+    {
+     "id": "tim",
+     "label": "TIMBRE (OSC K1)",
+     "kind": "control",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/render.c:427",
+     "what": "+-0.5 of the knob."
+    },
+    {
+     "id": "mor",
+     "label": "MORPH (OSC K2)",
+     "kind": "control",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/render.c:429",
+     "what": "+-0.5 of the knob."
+    },
+    {
+     "id": "pit",
+     "label": "PITCH",
+     "kind": "control",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/render.c:439",
+     "what": "+-2 semitones."
+    },
+    {
+     "id": "cut",
+     "label": "CUTOFF",
+     "kind": "control",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/render.c:507",
+     "what": "+-4 octaves; turns the filter on."
+    },
+    {
+     "id": "bend",
+     "label": "Pitch bend (MIDI)",
+     "kind": "modulator",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/midi.c:307",
+     "what": "+-2 semitones, synth and drum tracks."
+    },
+    {
+     "id": "prs",
+     "label": "Pressure (keys, MIDI)",
+     "kind": "modulator",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/midi.c:95, terykons/app/keys.c:549",
+     "what": "Up to +2 octaves of cutoff."
+    },
+    {
+     "id": "drift",
+     "label": "DRIFT",
+     "kind": "modulator",
+     "channels": "",
+     "params": [
+      "DRIFT"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:388",
+     "what": "Pitch, timbre, cutoff; each voice its own."
+    },
+    {
+     "id": "vel",
+     "label": "Velocity",
+     "kind": "modulator",
+     "channels": "",
+     "params": [
+      "VEL"
+     ],
+     "ref": "terykons/app/render.c:511",
+     "what": ""
+    },
+    {
+     "id": "env",
+     "label": "ENV",
+     "kind": "modulator",
+     "channels": "",
+     "params": [
+      "ENV AMT"
+     ],
+     "ref": "terykons/app/render.c:509",
+     "what": ""
+    }
+   ],
+   "edges": [
+    {
+     "from": "lfo",
+     "to": "dest",
+     "kind": "modulation",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/render.c:409"
+    },
+    {
+     "from": "dest",
+     "to": "tim",
+     "kind": "modulation",
+     "label": "TIMBRE",
+     "channels": "",
+     "ref": "terykons/app/render.c:427"
+    },
+    {
+     "from": "dest",
+     "to": "mor",
+     "kind": "modulation",
+     "label": "MORPH",
+     "channels": "",
+     "ref": "terykons/app/render.c:429"
+    },
+    {
+     "from": "dest",
+     "to": "pit",
+     "kind": "modulation",
+     "label": "PITCH",
+     "channels": "",
+     "ref": "terykons/app/render.c:439"
+    },
+    {
+     "from": "dest",
+     "to": "cut",
+     "kind": "modulation",
+     "label": "CUTOFF",
+     "channels": "",
+     "ref": "terykons/app/render.c:507"
+    },
+    {
+     "from": "bend",
+     "to": "pit",
+     "kind": "modulation",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/render.c:439"
+    },
+    {
+     "from": "prs",
+     "to": "cut",
+     "kind": "modulation",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/render.c:508"
+    },
+    {
+     "from": "drift",
+     "to": "pit",
+     "kind": "modulation",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:409"
+    },
+    {
+     "from": "drift",
+     "to": "tim",
+     "kind": "modulation",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:410"
+    },
+    {
+     "from": "drift",
+     "to": "cut",
+     "kind": "modulation",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:411"
+    },
+    {
+     "from": "vel",
+     "to": "cut",
+     "kind": "modulation",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:317"
+    },
+    {
+     "from": "env",
+     "to": "cut",
+     "kind": "modulation",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:316"
+    }
+   ],
+   "notes": [
+    "The LFO is read once a span (a block, or the part of a block between two sequencer events), so its value moves in steps of up to 5.8 ms (terykons/app/render.c:409), (terykons/app/render.c:540) (derived).",
+    "A drum track has no LFO (terykons/app/render.c:404). Locks on LFO RATE and LFO DEPTH are heard (terykons/app/render.c:405); LFO DEST is not lockable, but comes with a step sound (terykons/app/render.c:410).",
+    "Pressure is heard only while the filter runs (terykons/app/render.c:499)."
+   ]
+  },
+  {
+   "id": "filter",
+   "title": "Synth filter",
+   "intro": "FILTER and FLT MOD pages. One filter a voice, after DRIVE. It is skipped while TYPE is LP, CUTOFF 100 and nothing moves it.",
+   "nodes": [
+    {
+     "id": "in",
+     "label": "From DRIVE and the tone correction",
+     "kind": "input",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:822",
+     "what": ""
+    },
+    {
+     "id": "on",
+     "label": "Runs?",
+     "kind": "decision",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/render.c:499",
+     "what": "TYPE not LP, or CUTOFF under 100, or ENV AMT, KEY TRACK, VEL or the LFO on CUTOFF."
+    },
+    {
+     "id": "cut",
+     "label": "Cutoff sum",
+     "kind": "control",
+     "channels": "",
+     "params": [
+      "CUTOFF",
+      "ENV AMT",
+      "KEY TRACK",
+      "VEL",
+      "LFO",
+      "pressure",
+      "DRIFT"
+     ],
+     "ref": "terykons/app/render.c:507, terykons/dsp/grav_engine.c:316",
+     "what": "20 Hz to 19.9 kHz on the knob; held between 16 Hz and 18 kHz."
+    },
+    {
+     "id": "res",
+     "label": "RESONANCE",
+     "kind": "control",
+     "channels": "",
+     "params": [
+      "RESONANCE"
+     ],
+     "ref": "terykons/app/render.c:512",
+     "what": "Q 0.5 to 32."
+    },
+    {
+     "id": "svf",
+     "label": "LP, BP, HP",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "TYPE"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:193",
+     "what": "12 dB an octave."
+    },
+    {
+     "id": "knee",
+     "label": "Soft knee on resonant peaks (LP, HP)",
+     "kind": "process",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:354",
+     "what": "Only when RESONANCE is high (Q over 2)."
+    },
+    {
+     "id": "lad",
+     "label": "LADDER",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "TYPE"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:236",
+     "what": "24 dB an octave, four stages in a ring."
+    },
+    {
+     "id": "acid",
+     "label": "ACID",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "TYPE"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:238, terykons/dsp/grav_engine.c:268",
+     "what": "18 dB: heard after the third of four stages, saturates sooner."
+    },
+    {
+     "id": "dirty",
+     "label": "DIRTY",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "TYPE"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:282",
+     "what": "12 dB low-pass, its input and its ring clipped softly."
+    },
+    {
+     "id": "out",
+     "label": "To the amplifier",
+     "kind": "output",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:828",
+     "what": ""
+    }
+   ],
+   "edges": [
+    {
+     "from": "in",
+     "to": "on",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/app/render.c:499"
+    },
+    {
+     "from": "on",
+     "to": "out",
+     "kind": "audio",
+     "label": "open: passed by",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:823"
+    },
+    {
+     "from": "on",
+     "to": "svf",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:351"
+    },
+    {
+     "from": "cut",
+     "to": "svf",
+     "kind": "modulation",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:341"
+    },
+    {
+     "from": "res",
+     "to": "svf",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:351"
+    },
+    {
+     "from": "on",
+     "to": "lad",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:343"
+    },
+    {
+     "from": "cut",
+     "to": "lad",
+     "kind": "modulation",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:341"
+    },
+    {
+     "from": "res",
+     "to": "lad",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:331"
+    },
+    {
+     "from": "on",
+     "to": "acid",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:343"
+    },
+    {
+     "from": "cut",
+     "to": "acid",
+     "kind": "modulation",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:341"
+    },
+    {
+     "from": "res",
+     "to": "acid",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:330"
+    },
+    {
+     "from": "on",
+     "to": "dirty",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:348"
+    },
+    {
+     "from": "cut",
+     "to": "dirty",
+     "kind": "modulation",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:341"
+    },
+    {
+     "from": "res",
+     "to": "dirty",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:348"
+    },
+    {
+     "from": "svf",
+     "to": "knee",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:354"
+    },
+    {
+     "from": "knee",
+     "to": "out",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:360"
+    },
+    {
+     "from": "lad",
+     "to": "out",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:344"
+    },
+    {
+     "from": "acid",
+     "to": "out",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:344"
+    },
+    {
+     "from": "dirty",
+     "to": "out",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:349"
+    }
+   ],
+   "notes": [
+    "KEY TRACK turns around C4 (note 60) (terykons/dsp/grav_engine.c:316). VEL lowers the cutoff by up to 4 octaves and the velocity lifts it back (terykons/app/render.c:507), (terykons/app/render.c:511).",
+    "The mixer FILTER is another filter: 12 dB, linear, after the amplifier, on synth and drum tracks alike (terykons/dsp/grav_engine.c:844)."
+   ]
+  },
+  {
+   "id": "character_unison_width",
+   "title": "CHARACTER, SUB, DRIFT, UNISON, WIDTH: where each acts",
+   "intro": "These controls sit at different places. DRIFT and DETUNE change the note before the engine; SUB and DRIVE act on each voice after it; SPREAD and WIDTH act in the mixer.",
+   "nodes": [
+    {
+     "id": "note",
+     "label": "Note of the voice",
+     "kind": "control",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1428",
+     "what": ""
+    },
+    {
+     "id": "uni",
+     "label": "UNISON 1 to 4",
+     "kind": "control",
+     "channels": "",
+     "params": [
+      "UNISON"
+     ],
+     "ref": "terykons/app/render.c:229, terykons/synth/synth.c:78",
+     "what": "Voices of the same track, each quieter: 1/sqrt(n)."
+    },
+    {
+     "id": "det",
+     "label": "DETUNE",
+     "kind": "control",
+     "channels": "",
+     "params": [
+      "DETUNE"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1474, terykons/app/render.c:532",
+     "what": "Up to +-50 cents at the ends of the stack."
+    },
+    {
+     "id": "drift",
+     "label": "DRIFT",
+     "kind": "modulator",
+     "channels": "",
+     "params": [
+      "DRIFT"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1477",
+     "what": "+-6 cents, up to 3 more a note; timbre; cutoff."
+    },
+    {
+     "id": "eng",
+     "label": "Engine",
+     "kind": "source",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:919",
+     "what": ""
+    },
+    {
+     "id": "sub",
+     "label": "SUB",
+     "kind": "source",
+     "channels": "mono",
+     "params": [
+      "LEVEL",
+      "WAVE",
+      "OCTAVE"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:669",
+     "what": "SINE, TRIANGLE, SQUARE; -1 or -2."
+    },
+    {
+     "id": "up",
+     "label": "x2 oversampling",
+     "kind": "process",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:431",
+     "what": ""
+    },
+    {
+     "id": "drv",
+     "label": "DRIVE curve",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "DRIVE",
+      "TYPE"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:534",
+     "what": "Gain up to 8 (WARM, TUBE), 6 (TAPE), 16 (DIRTY)."
+    },
+    {
+     "id": "down",
+     "label": "Back to 44.1 kHz",
+     "kind": "process",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:452",
+     "what": ""
+    },
+    {
+     "id": "post",
+     "label": "TUBE: DC blocker; TAPE: low-pass",
+     "kind": "process",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:785",
+     "what": "TAPE 18 to 8 kHz as DRIVE rises."
+    },
+    {
+     "id": "rest",
+     "label": "Filter, ENV, VOL, mixer FILTER, SIDECHAIN",
+     "kind": "process",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:816",
+     "what": ""
+    },
+    {
+     "id": "spr",
+     "label": "SPREAD",
+     "kind": "mixer",
+     "channels": "mono to stereo",
+     "params": [
+      "SPREAD"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1449",
+     "what": "Around the track PAN, one place a voice."
+    },
+    {
+     "id": "wid",
+     "label": "WIDTH",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [
+      "WIDTH"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:151",
+     "what": "A copy 4.5 to 9.5 ms late, + left, - right; mono sum unchanged."
+    },
+    {
+     "id": "mix",
+     "label": "Stereo mix",
+     "kind": "mixer",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1112",
+     "what": ""
+    }
+   ],
+   "edges": [
+    {
+     "from": "note",
+     "to": "eng",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:919"
+    },
+    {
+     "from": "uni",
+     "to": "det",
+     "kind": "control",
+     "label": "place in the stack",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:1444"
+    },
+    {
+     "from": "det",
+     "to": "note",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:1474"
+    },
+    {
+     "from": "drift",
+     "to": "note",
+     "kind": "modulation",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:409"
+    },
+    {
+     "from": "uni",
+     "to": "spr",
+     "kind": "control",
+     "label": "place in the stack",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:1449"
+    },
+    {
+     "from": "eng",
+     "to": "sub",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:589"
+    },
+    {
+     "from": "sub",
+     "to": "up",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:758"
+    },
+    {
+     "from": "up",
+     "to": "drv",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:765"
+    },
+    {
+     "from": "drv",
+     "to": "down",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:780"
+    },
+    {
+     "from": "down",
+     "to": "post",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:785"
+    },
+    {
+     "from": "post",
+     "to": "rest",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:923"
+    },
+    {
+     "from": "rest",
+     "to": "spr",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:1100"
+    },
+    {
+     "from": "rest",
+     "to": "wid",
+     "kind": "audio",
+     "label": "the track's voices summed",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:1106"
+    },
+    {
+     "from": "spr",
+     "to": "mix",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1100"
+    },
+    {
+     "from": "wid",
+     "to": "mix",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:178"
+    }
+   ],
+   "notes": [
+    "The level DRIVE keeps is measured a track at a time over about 200 ms (terykons/dsp/grav_engine.c:499), (terykons/dsp/grav_engine.c:871).",
+    "At 0 each of them is not run (terykons/dsp/grav_engine.c:1488), (terykons/dsp/grav_engine.c:390), (terykons/dsp/grav_engine.c:157)."
+   ]
+  },
+  {
+   "id": "mixer",
+   "title": "Mixer",
+   "intro": "The eight tracks into one stereo mix. Shown for one track; all eight are the same but WIDTH (synth tracks only).",
+   "nodes": [
+    {
+     "id": "v",
+     "label": "The track's voices",
+     "kind": "input",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:920",
+     "what": ""
+    },
+    {
+     "id": "vol",
+     "label": "VOL",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "VOL"
+     ],
+     "ref": "terykons/app/render.c:458",
+     "what": "Squared: 100 is 0 dB, 50 is -12 dB. A turn of the knob glides 2 ms."
+    },
+    {
+     "id": "flt",
+     "label": "FILTER",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "FILTER",
+      "RESONANCE"
+     ],
+     "ref": "terykons/app/render.c:447, terykons/dsp/grav_engine.c:845",
+     "what": "Left of the middle a low-pass (17.6 kHz to 46 Hz), right a high-pass (22 Hz to 8.4 kHz), OFF in the middle."
+    },
+    {
+     "id": "mtr",
+     "label": "Meter",
+     "kind": "detector",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1615",
+     "what": "Before the sidechain and PAN."
+    },
+    {
+     "id": "sc",
+     "label": "SIDECHAIN",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "SOURCE",
+      "DEPTH",
+      "THRESH",
+      "ATTACK",
+      "RELEASE",
+      "RATIO"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1082",
+     "what": ""
+    },
+    {
+     "id": "pan",
+     "label": "PAN",
+     "kind": "mixer",
+     "channels": "mono to stereo",
+     "params": [
+      "PAN"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1446",
+     "what": "Constant power, 0 dB in the centre, +3 dB at a side."
+    },
+    {
+     "id": "wid",
+     "label": "WIDTH",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [
+      "WIDTH"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1111",
+     "what": ""
+    },
+    {
+     "id": "send",
+     "label": "SEND",
+     "kind": "mixer",
+     "channels": "mono",
+     "params": [
+      "SEND"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1099",
+     "what": "After VOL; not touched by PAN."
+    },
+    {
+     "id": "usb",
+     "label": "USB input 3 to 10",
+     "kind": "output",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1054",
+     "what": ""
+    },
+    {
+     "id": "ret",
+     "label": "Effect",
+     "kind": "process",
+     "channels": "mono to stereo",
+     "params": [
+      "RETURN"
+     ],
+     "ref": "terykons/app/mixer.c:55",
+     "what": "RETURN is the AMOUNT of HALL, nothing else."
+    },
+    {
+     "id": "sum",
+     "label": "Stereo mix",
+     "kind": "mixer",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1115",
+     "what": ""
+    },
+    {
+     "id": "mute",
+     "label": "MUTE, SOLO",
+     "kind": "control",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/mixer.c:9, terykons/seq/seq.c:946",
+     "what": "They silence the sequencer and the arpeggio of the track, not its sound."
+    },
+    {
+     "id": "seq",
+     "label": "Sequencer",
+     "kind": "control",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/seq/seq.c:946",
+     "what": ""
+    }
+   ],
+   "edges": [
+    {
+     "from": "v",
+     "to": "vol",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:828"
+    },
+    {
+     "from": "vol",
+     "to": "flt",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:845"
+    },
+    {
+     "from": "flt",
+     "to": "mtr",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:859"
+    },
+    {
+     "from": "flt",
+     "to": "sc",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:1082"
+    },
+    {
+     "from": "sc",
+     "to": "pan",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:1100"
+    },
+    {
+     "from": "sc",
+     "to": "wid",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:1106"
+    },
+    {
+     "from": "sc",
+     "to": "send",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:1099"
+    },
+    {
+     "from": "sc",
+     "to": "usb",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:1056"
+    },
+    {
+     "from": "pan",
+     "to": "sum",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1116"
+    },
+    {
+     "from": "wid",
+     "to": "sum",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1112"
+    },
+    {
+     "from": "send",
+     "to": "ret",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:1114"
+    },
+    {
+     "from": "ret",
+     "to": "sum",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1116"
+    },
+    {
+     "from": "mute",
+     "to": "seq",
+     "kind": "control",
+     "label": "no new notes; those sounding end",
+     "channels": "",
+     "ref": "terykons/app/mixer.c:14, terykons/seq/seq.c:737, terykons/seq/seq.c:1186"
+    }
+   ],
+   "notes": [
+    "A muted track still plays from the keys and from MIDI in, as long as its arpeggiator is off (measured: a key and a MIDI note both sounded on a muted S1; with its arpeggiator on, a key gave nothing) (terykons/seq/seq.c:1186).",
+    "LIVE can move VOL, SEND and PAN of every track on top of the mixer (terykons/app/render.c:443), (terykons/app/render.c:455). Steps can lock VOL, SEND, PAN, FILTER and RESONANCE (terykons/app/render.c:443), (terykons/app/render.c:447); not WIDTH (terykons/app/render.c:445)."
+   ]
+  },
+  {
+   "id": "send_return",
+   "title": "SEND and RETURN",
+   "intro": "One effect for all tracks. SEND sets how much of a track goes in; the dry sound of the track is always whole.",
+   "nodes": [
+    {
+     "id": "t",
+     "label": "Track after the sidechain",
+     "kind": "input",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1097",
+     "what": ""
+    },
+    {
+     "id": "dry",
+     "label": "Dry, PAN and WIDTH",
+     "kind": "mixer",
+     "channels": "stereo",
+     "params": [
+      "PAN",
+      "WIDTH"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1100",
+     "what": "Not lowered by SEND."
+    },
+    {
+     "id": "send",
+     "label": "SEND of each track, summed",
+     "kind": "mixer",
+     "channels": "mono",
+     "params": [
+      "SEND"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1099",
+     "what": ""
+    },
+    {
+     "id": "echo",
+     "label": "ECHO",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "AMOUNT",
+      "TIME",
+      "FEEDBACK"
+     ],
+     "ref": "terykons/dsp/grav_fx.cpp:126",
+     "what": "Its own send: AMOUNT squared."
+    },
+    {
+     "id": "hall",
+     "label": "HALL",
+     "kind": "process",
+     "channels": "mono to stereo",
+     "params": [
+      "AMOUNT (= RETURN)",
+      "TIME",
+      "TONE"
+     ],
+     "ref": "terykons/dsp/grav_fx.cpp:245, terykons/dsp/grav_fx.cpp:288",
+     "what": "Hears the send and the echoes."
+    },
+    {
+     "id": "wet",
+     "label": "Wet",
+     "kind": "mixer",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/dsp/grav_fx.cpp:290",
+     "what": ""
+    },
+    {
+     "id": "mix",
+     "label": "Mix to MASTER",
+     "kind": "mixer",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1116",
+     "what": ""
+    }
+   ],
+   "edges": [
+    {
+     "from": "t",
+     "to": "dry",
+     "kind": "audio",
+     "label": "whole",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:1100"
+    },
+    {
+     "from": "t",
+     "to": "send",
+     "kind": "audio",
+     "label": "x SEND",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:1099"
+    },
+    {
+     "from": "send",
+     "to": "echo",
+     "kind": "audio",
+     "label": "x AMOUNT squared",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_fx.cpp:139"
+    },
+    {
+     "from": "send",
+     "to": "hall",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_fx.cpp:148"
+    },
+    {
+     "from": "echo",
+     "to": "hall",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_fx.cpp:148"
+    },
+    {
+     "from": "echo",
+     "to": "wet",
+     "kind": "audio",
+     "label": "equal left and right",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_fx.cpp:150"
+    },
+    {
+     "from": "hall",
+     "to": "wet",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_fx.cpp:290"
+    },
+    {
+     "from": "wet",
+     "to": "mix",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1116"
+    },
+    {
+     "from": "dry",
+     "to": "mix",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1116"
+    }
+   ],
+   "notes": [
+    "Measured: with SEND 0 the mix is the dry sound, sample for sample; with SEND 50 instead of 100 the echoes are 6.0 dB lower and the dry sound the same.",
+    "The code sends \"the rest past the effect\" in one of its two paths (terykons/dsp/grav_engine.c:1128), but the effect gives its input back whole (terykons/dsp/grav_fx.cpp:299), so the sum is the full dry sound in both.",
+    "Mixer RETURN and HALL AMOUNT are one value (terykons/app/mixer.c:55). RETURN 0 does not silence ECHO."
+   ]
+  },
+  {
+   "id": "sidechain",
+   "title": "Sidechain compressor",
+   "intro": "One a track, all in one place, before the mixer. Any track can be the source, itself too. The settings belong to the pattern.",
+   "nodes": [
+    {
+     "id": "src",
+     "label": "Source track, voices summed",
+     "kind": "input",
+     "channels": "mono",
+     "params": [
+      "SOURCE"
+     ],
+     "ref": "terykons/dsp/sidechain.inc:52",
+     "what": "After its VOL and mixer FILTER, before any reduction."
+    },
+    {
+     "id": "det",
+     "label": "Peak detector",
+     "kind": "detector",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/sidechain.inc:62",
+     "what": "The peak of each 24 samples."
+    },
+    {
+     "id": "over",
+     "label": "Over THRESH",
+     "kind": "control",
+     "channels": "",
+     "params": [
+      "THRESH"
+     ],
+     "ref": "terykons/dsp/sidechain.inc:77",
+     "what": "-60 to 0 dB; 0 dB is full scale at MASTER full, a kick at full velocity peaked at -7 dB (measured)."
+    },
+    {
+     "id": "ratio",
+     "label": "RATIO, DEPTH",
+     "kind": "control",
+     "channels": "",
+     "params": [
+      "RATIO",
+      "DEPTH"
+     ],
+     "ref": "terykons/dsp/sidechain.inc:35",
+     "what": "(1 - 1/ratio) x DEPTH of what is over."
+    },
+    {
+     "id": "time",
+     "label": "ATTACK, hold 10 ms, RELEASE",
+     "kind": "control",
+     "channels": "",
+     "params": [
+      "ATTACK",
+      "RELEASE"
+     ],
+     "ref": "terykons/dsp/sidechain.inc:78, terykons/dsp/sidechain.inc:84",
+     "what": "ATTACK 1 to 100 ms, RELEASE 10 to 1000 ms; the hold is fixed."
+    },
+    {
+     "id": "gain",
+     "label": "Gain on the target",
+     "kind": "process",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/sidechain.inc:91",
+     "what": "On every voice of the target track, ramped over the 24 samples."
+    },
+    {
+     "id": "tgt",
+     "label": "Target track",
+     "kind": "input",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/sidechain.inc:94",
+     "what": ""
+    },
+    {
+     "id": "dry",
+     "label": "Dry mix",
+     "kind": "output",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1100",
+     "what": ""
+    },
+    {
+     "id": "send",
+     "label": "SEND",
+     "kind": "output",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1099",
+     "what": ""
+    },
+    {
+     "id": "usb",
+     "label": "USB input of the target",
+     "kind": "output",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1056",
+     "what": ""
+    }
+   ],
+   "edges": [
+    {
+     "from": "src",
+     "to": "det",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/sidechain.inc:56"
+    },
+    {
+     "from": "det",
+     "to": "over",
+     "kind": "control",
+     "label": "dB",
+     "channels": "",
+     "ref": "terykons/dsp/sidechain.inc:63"
+    },
+    {
+     "from": "over",
+     "to": "ratio",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/sidechain.inc:77"
+    },
+    {
+     "from": "ratio",
+     "to": "time",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/sidechain.inc:85"
+    },
+    {
+     "from": "time",
+     "to": "gain",
+     "kind": "control",
+     "label": "dB to gain",
+     "channels": "",
+     "ref": "terykons/dsp/sidechain.inc:90"
+    },
+    {
+     "from": "tgt",
+     "to": "gain",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/sidechain.inc:98"
+    },
+    {
+     "from": "gain",
+     "to": "dry",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:1100"
+    },
+    {
+     "from": "gain",
+     "to": "send",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:1099"
+    },
+    {
+     "from": "gain",
+     "to": "usb",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:1056"
+    }
+   ],
+   "notes": [
+    "Defaults: SOURCE OFF, DEPTH 75 %, THRESH -30 dB, ATTACK 5 ms, RELEASE 200 ms, RATIO 4:1 (terykons/dsp/sidechain.h:7). Pages: SIDECHAIN K1 to K4 are SOURCE, DEPTH, THRESH, RELEASE; SC TIME K1 to K4 are ATTACK, RELEASE, RATIO, DEPTH (terykons/app/voices.c:172).",
+    "Measured on S1 with SOURCE D1, DEPTH 100, the rest as it comes: -3.4 dB 5 ms after the kick, -10.6 dB at 10 ms, -15.6 dB at 40 ms, -5.4 dB at 400 ms. With the VOL of D1 at 0 nothing is ducked.",
+    "A track with VOL 0, or whose steps are muted, gives no sidechain. There is no separate key input."
+   ]
+  },
+  {
+   "id": "hall_tape_echo",
+   "title": "HALL, TAPE, ECHO",
+   "intro": "Three pages, one effect. ECHO comes first and feeds HALL. TAPE is not a stage of its own: it holds QUALITY, which acts at three places, and two knobs of the hall.",
+   "nodes": [
+    {
+     "id": "in",
+     "label": "Send",
+     "kind": "input",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_fx.cpp:123",
+     "what": ""
+    },
+    {
+     "id": "es",
+     "label": "ECHO AMOUNT",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "AMOUNT"
+     ],
+     "ref": "terykons/dsp/grav_fx.cpp:255",
+     "what": "Squared."
+    },
+    {
+     "id": "w",
+     "label": "Media in the loop",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "QUALITY"
+     ],
+     "ref": "terykons/dsp/grav_fx.cpp:141, terykons/dsp/grav_fx.cpp:72",
+     "what": "VINTAGE: 12-bit. CLEAN TAPE: soft limit. DIRTY TAPE: soft limit and mu-law. DIGITAL: nothing."
+    },
+    {
+     "id": "line",
+     "label": "Echo line",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "TIME"
+     ],
+     "ref": "terykons/dsp/grav_fx.cpp:143, terykons/dsp/grav_fx.cpp:40",
+     "what": "16-bit, 49,152 samples: 1.11 s. A change of TIME glides about 0.1 s."
+    },
+    {
+     "id": "lp",
+     "label": "Loop low-pass, 60 Hz low cut",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "QUALITY"
+     ],
+     "ref": "terykons/dsp/grav_fx.cpp:137, terykons/dsp/grav_fx.cpp:257",
+     "what": "Darker from DIGITAL to DIRTY TAPE."
+    },
+    {
+     "id": "fb",
+     "label": "FEEDBACK",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "FEEDBACK"
+     ],
+     "ref": "terykons/dsp/grav_fx.cpp:256",
+     "what": "Up to 0.97; tapes up to 1.04."
+    },
+    {
+     "id": "hm",
+     "label": "Media before the hall",
+     "kind": "process",
+     "channels": "mono",
+     "params": [
+      "QUALITY"
+     ],
+     "ref": "terykons/dsp/grav_fx.cpp:148",
+     "what": ""
+    },
+    {
+     "id": "hall",
+     "label": "HALL (the reverb of Beads)",
+     "kind": "process",
+     "channels": "mono to stereo",
+     "params": [
+      "AMOUNT",
+      "TIME",
+      "TONE",
+      "DIFFUSE",
+      "MOD"
+     ],
+     "ref": "terykons/dsp/grav_fx.cpp:243, terykons/dsp/grav_fx.cpp:247",
+     "what": "43,264 bytes. Low cut at 78 Hz."
+    },
+    {
+     "id": "sum",
+     "label": "Echoes + hall",
+     "kind": "mixer",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/dsp/grav_fx.cpp:290",
+     "what": ""
+    },
+    {
+     "id": "wow",
+     "label": "Wow and flutter",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [
+      "QUALITY"
+     ],
+     "ref": "terykons/dsp/grav_fx.cpp:295",
+     "what": "CLEAN TAPE 0.35, DIRTY TAPE 1.0; else not run."
+    },
+    {
+     "id": "out",
+     "label": "Wet, to the mix",
+     "kind": "output",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/dsp/grav_fx.cpp:300",
+     "what": ""
+    }
+   ],
+   "edges": [
+    {
+     "from": "in",
+     "to": "es",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_fx.cpp:139"
+    },
+    {
+     "from": "es",
+     "to": "w",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_fx.cpp:141"
+    },
+    {
+     "from": "w",
+     "to": "line",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_fx.cpp:143"
+    },
+    {
+     "from": "line",
+     "to": "lp",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_fx.cpp:137"
+    },
+    {
+     "from": "lp",
+     "to": "fb",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_fx.cpp:139"
+    },
+    {
+     "from": "fb",
+     "to": "w",
+     "kind": "audio",
+     "label": "loop",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_fx.cpp:139"
+    },
+    {
+     "from": "in",
+     "to": "hm",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_fx.cpp:148"
+    },
+    {
+     "from": "line",
+     "to": "hm",
+     "kind": "audio",
+     "label": "echoes",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_fx.cpp:148"
+    },
+    {
+     "from": "hm",
+     "to": "hall",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_fx.cpp:288"
+    },
+    {
+     "from": "line",
+     "to": "sum",
+     "kind": "audio",
+     "label": "echoes, equal on both sides",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_fx.cpp:150"
+    },
+    {
+     "from": "hall",
+     "to": "sum",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_fx.cpp:290"
+    },
+    {
+     "from": "sum",
+     "to": "wow",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_fx.cpp:296"
+    },
+    {
+     "from": "wow",
+     "to": "out",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_fx.cpp:300"
+    }
+   ],
+   "notes": [
+    "ECHO TIME: 1/32, 1/16T, 1/16, 1/8T, 1/16., 1/8, 1/4T, 1/8., 1/4, 1/2T, 1/4., 1/2 of the tempo playing (terykons/dsp/grav_fx.cpp:66). A time longer than the line is halved until it fits (terykons/dsp/grav_fx.cpp:187); measured: 1/2 at 100 BPM (1.2 s) sounds after 0.60 s.",
+    "Measured: with ECHO alone, left and right of the wet sound are the same, sample for sample; with HALL they differ.",
+    "HALL and ECHO each stop by themselves once their tail has been under 1e-5 for half a second (terykons/dsp/grav_fx.cpp:42), (terykons/dsp/grav_fx.cpp:318). As it comes: HALL 0, ECHO 0 (terykons/app/state.c:22).",
+    "MOD on the TAPE page moves the delays of the hall, not the echoes (terykons/dsp/grav_fx.cpp:249)."
+   ]
+  },
+  {
+   "id": "master_saturation",
+   "title": "MASTER saturation (FX, MASTER page)",
+   "intro": "Distortion on the whole stereo mix, after HALL and ECHO, before GLUE. This is not the MASTER knob.",
+   "nodes": [
+    {
+     "id": "in",
+     "label": "Stereo mix",
+     "kind": "input",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1143",
+     "what": ""
+    },
+    {
+     "id": "up",
+     "label": "x2 oversampling",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1010",
+     "what": ""
+    },
+    {
+     "id": "drv",
+     "label": "DRIVE",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [
+      "DRIVE"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:970, terykons/dsp/grav_engine.c:1016",
+     "what": "Gain x1 to x5.5 up to 65 %, then up to x17.5; a soft knee; level made up."
+    },
+    {
+     "id": "warm",
+     "label": "WARMTH",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [
+      "WARMTH"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1018",
+     "what": "Blends in a low-passed copy of the driven sound, 72 % at most."
+    },
+    {
+     "id": "mix",
+     "label": "MIX",
+     "kind": "mixer",
+     "channels": "stereo",
+     "params": [
+      "MIX"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1019, terykons/dsp/grav_engine.c:982",
+     "what": "Dry and driven side by side, at the doubled rate."
+    },
+    {
+     "id": "down",
+     "label": "Back to 44.1 kHz",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1022",
+     "what": ""
+    },
+    {
+     "id": "out",
+     "label": "To GLUE",
+     "kind": "output",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1145",
+     "what": ""
+    }
+   ],
+   "edges": [
+    {
+     "from": "in",
+     "to": "up",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1010"
+    },
+    {
+     "from": "up",
+     "to": "drv",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1016"
+    },
+    {
+     "from": "drv",
+     "to": "warm",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1018"
+    },
+    {
+     "from": "warm",
+     "to": "mix",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1019"
+    },
+    {
+     "from": "up",
+     "to": "mix",
+     "kind": "audio",
+     "label": "dry",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1019"
+    },
+    {
+     "from": "mix",
+     "to": "down",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1022"
+    },
+    {
+     "from": "down",
+     "to": "out",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1030"
+    }
+   ],
+   "notes": [
+    "DRIVE 0 or MIX 0: passed by untouched (terykons/dsp/grav_engine.c:983). Below DRIVE 33 the wet share is also lowered, by 3 x DRIVE (terykons/dsp/grav_engine.c:981).",
+    "Same knob, two names: MIX on the MASTER page (terykons/app/voices.c:174), BLEND in the MAP of LIVE (terykons/app/live_controls.c:7). The song keeps DRIVE 0, WARMTH 40, MIX 75 as it comes (read in the simulator)."
+   ]
+  },
+  {
+   "id": "glue",
+   "title": "GLUE compressor",
+   "intro": "A compressor on the whole mix: one gain for both sides.",
+   "nodes": [
+    {
+     "id": "in",
+     "label": "From MASTER saturation",
+     "kind": "input",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/dsp/bus.inc:198",
+     "what": ""
+    },
+    {
+     "id": "hp",
+     "label": "Lows held back, 110 Hz",
+     "kind": "detector",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/dsp/bus.inc:67",
+     "what": "In the detector only."
+    },
+    {
+     "id": "pk",
+     "label": "Peak of the louder side, every 8 samples",
+     "kind": "detector",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/bus.inc:69",
+     "what": ""
+    },
+    {
+     "id": "time",
+     "label": "ATTACK, hold, RELEASE",
+     "kind": "control",
+     "channels": "",
+     "params": [
+      "ATTACK",
+      "RELEASE"
+     ],
+     "ref": "terykons/dsp/bus.inc:72",
+     "what": "ATTACK 0.1 to 30 ms, RELEASE 0.1 to 1.2 s; AUTO: 80 ms, held up by a slow level of 0.3 s and 1.2 s. The hold is about 10 ms."
+    },
+    {
+     "id": "curve",
+     "label": "Threshold, ratio, 10 dB knee",
+     "kind": "control",
+     "channels": "",
+     "params": [
+      "GLUE"
+     ],
+     "ref": "terykons/dsp/bus.inc:56, terykons/dsp/bus.inc:85",
+     "what": "GLUE 1 to 100: threshold -10.7 to -26.5 dB, ratio 2:1 to 3:1."
+    },
+    {
+     "id": "mk",
+     "label": "Make-up, automatic",
+     "kind": "control",
+     "channels": "",
+     "params": [
+      "GLUE",
+      "ATTACK"
+     ],
+     "ref": "terykons/dsp/bus.inc:59",
+     "what": ""
+    },
+    {
+     "id": "mix",
+     "label": "MIX",
+     "kind": "control",
+     "channels": "",
+     "params": [
+      "MIX"
+     ],
+     "ref": "terykons/dsp/bus.inc:87",
+     "what": "Mixed in the gain: 0 leaves the sound as it is."
+    },
+    {
+     "id": "vca",
+     "label": "One gain, both sides",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/dsp/bus.inc:89",
+     "what": ""
+    },
+    {
+     "id": "ga",
+     "label": "Gauge (dB taken off)",
+     "kind": "output",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/dsp/bus.inc:101",
+     "what": ""
+    },
+    {
+     "id": "out",
+     "label": "To EQ",
+     "kind": "output",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/dsp/bus.inc:202",
+     "what": ""
+    }
+   ],
+   "edges": [
+    {
+     "from": "in",
+     "to": "hp",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/bus.inc:67"
+    },
+    {
+     "from": "hp",
+     "to": "pk",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/bus.inc:69"
+    },
+    {
+     "from": "pk",
+     "to": "time",
+     "kind": "control",
+     "label": "dB",
+     "channels": "",
+     "ref": "terykons/dsp/bus.inc:71"
+    },
+    {
+     "from": "time",
+     "to": "curve",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/bus.inc:85"
+    },
+    {
+     "from": "curve",
+     "to": "mk",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/bus.inc:59"
+    },
+    {
+     "from": "mk",
+     "to": "mix",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/bus.inc:87"
+    },
+    {
+     "from": "curve",
+     "to": "ga",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/bus.inc:86"
+    },
+    {
+     "from": "mix",
+     "to": "vca",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/bus.inc:90"
+    },
+    {
+     "from": "in",
+     "to": "vca",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/bus.inc:91"
+    },
+    {
+     "from": "vca",
+     "to": "out",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/bus.inc:91"
+    }
+   ],
+   "notes": [
+    "The slope is 0.5 + 0.167 x GLUE (terykons/dsp/bus.inc:56), that is 2:1 rising to 3:1 (derived). The comment in the code says 2:1 to 4:1 (terykons/dsp/bus.inc:12); the comment is wrong.",
+    "As it comes: OFF, ATTACK 10 ms, RELEASE AUTO, MIX 100 % (terykons/dsp/bus.h:13). OFF is not run (terykons/dsp/bus.inc:187)."
+   ]
+  },
+  {
+   "id": "eq",
+   "title": "EQ",
+   "intro": "Three bands in a row, after GLUE.",
+   "nodes": [
+    {
+     "id": "in",
+     "label": "From GLUE",
+     "kind": "input",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/dsp/bus.inc:202",
+     "what": ""
+    },
+    {
+     "id": "low",
+     "label": "LOW",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [
+      "LOW"
+     ],
+     "ref": "terykons/dsp/bus.h:14, terykons/dsp/bus.inc:124",
+     "what": "Shelf at 120 Hz."
+    },
+    {
+     "id": "mid",
+     "label": "MID",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [
+      "MID",
+      "MID FREQ"
+     ],
+     "ref": "terykons/dsp/bus.inc:117, terykons/dsp/bus.inc:8",
+     "what": "Bell, Q 0.8, 200 Hz to 5 kHz, 1 kHz as it comes."
+    },
+    {
+     "id": "high",
+     "label": "HIGH",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [
+      "HIGH"
+     ],
+     "ref": "terykons/dsp/bus.h:15, terykons/dsp/bus.inc:124",
+     "what": "Shelf at 7 kHz."
+    },
+    {
+     "id": "out",
+     "label": "To the DJ filter",
+     "kind": "output",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1148",
+     "what": ""
+    }
+   ],
+   "edges": [
+    {
+     "from": "in",
+     "to": "low",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/bus.inc:223"
+    },
+    {
+     "from": "low",
+     "to": "mid",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/bus.inc:223"
+    },
+    {
+     "from": "mid",
+     "to": "high",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/bus.inc:223"
+    },
+    {
+     "from": "high",
+     "to": "out",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/bus.inc:223"
+    }
+   ],
+   "notes": [
+    "Each band -12 to +12 dB in steps of 0.5 dB (terykons/dsp/bus.h:11); at 0 dB it is not run (terykons/dsp/bus.inc:204). The shelves are 12 dB an octave with Q 0.71 (terykons/dsp/bus.inc:124). A turn glides: 12 dB in about 0.12 s (terykons/dsp/bus.inc:212)."
+   ]
+  },
+  {
+   "id": "master_chain",
+   "title": "Master chain",
+   "intro": "Everything after the mix, in order, and where each output leaves it.",
+   "nodes": [
+    {
+     "id": "mix",
+     "label": "Dry + effect",
+     "kind": "mixer",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1115",
+     "what": ""
+    },
+    {
+     "id": "sat",
+     "label": "MASTER saturation",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [
+      "DRIVE",
+      "WARMTH",
+      "MIX"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1143",
+     "what": ""
+    },
+    {
+     "id": "glue",
+     "label": "GLUE",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [
+      "GLUE",
+      "ATTACK",
+      "RELEASE",
+      "MIX"
+     ],
+     "ref": "terykons/dsp/bus.inc:187",
+     "what": ""
+    },
+    {
+     "id": "eq",
+     "label": "EQ",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [
+      "LOW",
+      "MID",
+      "HIGH",
+      "MID FREQ"
+     ],
+     "ref": "terykons/dsp/bus.inc:202",
+     "what": ""
+    },
+    {
+     "id": "dj",
+     "label": "LIVE DJ FILTER",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [
+      "FILTER"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1148",
+     "what": "Low-pass to 46 Hz, high-pass to 8.4 kHz, 12 dB; centre: not run."
+    },
+    {
+     "id": "ulim",
+     "label": "USB level and limiter",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1048",
+     "what": "-6 dB, then the same curve as the main limiter."
+    },
+    {
+     "id": "u12",
+     "label": "USB 1-2",
+     "kind": "output",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1051",
+     "what": ""
+    },
+    {
+     "id": "vol",
+     "label": "MASTER knob",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [
+      "MASTER"
+     ],
+     "ref": "base/device/main_fm1.c:108, terykons/dsp/grav_engine.c:1628",
+     "what": "Its position squared; glides."
+    },
+    {
+     "id": "lim",
+     "label": "Soft limiter",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1253",
+     "what": "Straight up to -6 dB, then bends toward full scale and never reaches it."
+    },
+    {
+     "id": "clk",
+     "label": "Metronome click",
+     "kind": "source",
+     "channels": "mono",
+     "params": [
+      "METRONOME"
+     ],
+     "ref": "terykons/app/render.c:118",
+     "what": "Louder on the first of the bar; at MASTER."
+    },
+    {
+     "id": "clamp",
+     "label": "Clamp at full scale",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/app/render.c:149",
+     "what": "Only while a click sounds."
+    },
+    {
+     "id": "mute",
+     "label": "Mute (PANIC, update)",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/app/render.c:357",
+     "what": ""
+    },
+    {
+     "id": "pc",
+     "label": "Computer's audio",
+     "kind": "input",
+     "channels": "stereo",
+     "params": [],
+     "ref": "base/bsp/chip/usb.c:4019",
+     "what": ""
+    },
+    {
+     "id": "pvol",
+     "label": "MASTER (squared)",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [
+      "MASTER"
+     ],
+     "ref": "base/device/uac_mix.h:51",
+     "what": ""
+    },
+    {
+     "id": "add",
+     "label": "Sum, no clamp",
+     "kind": "mixer",
+     "channels": "stereo",
+     "params": [],
+     "ref": "base/bsp/chip/usb.c:4053",
+     "what": ""
+    },
+    {
+     "id": "buf",
+     "label": "One block kept ahead",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [],
+     "ref": "base/device/main_fm1.c:214",
+     "what": "5.8 ms."
+    },
+    {
+     "id": "dac",
+     "label": "DAC",
+     "kind": "output",
+     "channels": "stereo",
+     "params": [],
+     "ref": "base/bsp/boards/fm1/fm1_audio.h:54",
+     "what": ""
+    }
+   ],
+   "edges": [
+    {
+     "from": "mix",
+     "to": "sat",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1143"
+    },
+    {
+     "from": "sat",
+     "to": "glue",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1145"
+    },
+    {
+     "from": "glue",
+     "to": "eq",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/bus.inc:223"
+    },
+    {
+     "from": "eq",
+     "to": "dj",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1149"
+    },
+    {
+     "from": "dj",
+     "to": "ulim",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1051"
+    },
+    {
+     "from": "ulim",
+     "to": "u12",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1051"
+    },
+    {
+     "from": "dj",
+     "to": "vol",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1629"
+    },
+    {
+     "from": "vol",
+     "to": "lim",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1629"
+    },
+    {
+     "from": "lim",
+     "to": "clamp",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/app/render.c:148"
+    },
+    {
+     "from": "clk",
+     "to": "clamp",
+     "kind": "audio",
+     "label": "",
+     "channels": "mono",
+     "ref": "terykons/app/render.c:148"
+    },
+    {
+     "from": "clamp",
+     "to": "mute",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/app/render.c:357"
+    },
+    {
+     "from": "mute",
+     "to": "add",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "base/device/main_fm1.c:143"
+    },
+    {
+     "from": "pc",
+     "to": "pvol",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "base/bsp/chip/usb.c:4019"
+    },
+    {
+     "from": "pvol",
+     "to": "add",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "base/bsp/chip/usb.c:4053"
+    },
+    {
+     "from": "add",
+     "to": "buf",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "base/device/main_fm1.c:215"
+    },
+    {
+     "from": "buf",
+     "to": "dac",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "base/device/audio_commit.c:18"
+    }
+   ],
+   "notes": [
+    "With MASTER full, a full-velocity voice is set to -12 dB (0.25 of full scale (terykons/dsp/grav_engine.c:10)) times the level of its engine; a kick peaked at -7 dB (measured). The limiter starts to bend at -6 dB (terykons/dsp/grav_engine.c:12).",
+    "The last sum has no limiter. In the simulator a chord at MASTER full with a near full-scale square wave from the computer reached +1.4 dB over full scale (measured); the computer alone gave -0.2 dB. What the FM-1 does with a value over 24 bits is not confirmed: the I2S takes the low 24 bits (base/bsp/boards/fm1/fm1_audio.h:5), so it may wrap round."
+   ]
+  },
+  {
+   "id": "usb_audio",
+   "title": "USB audio",
+   "intro": "There is one mode: always ten inputs to the computer and two outputs from it. 44,100 Hz, 16-bit, both ways.",
+   "nodes": [
+    {
+     "id": "m",
+     "label": "Mix after the DJ filter",
+     "kind": "input",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1051",
+     "what": ""
+    },
+    {
+     "id": "t",
+     "label": "Tracks after the sidechain, each summed",
+     "kind": "input",
+     "channels": "8 mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1054",
+     "what": ""
+    },
+    {
+     "id": "lim",
+     "label": "-6 dB and soft limiter, each channel",
+     "kind": "process",
+     "channels": "10 mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1048",
+     "what": ""
+    },
+    {
+     "id": "blk",
+     "label": "Block of 256 frames",
+     "kind": "memory",
+     "channels": "10 mono",
+     "params": [],
+     "ref": "base/bsp/chip/usb.c:3139",
+     "what": "Filled only while a computer records."
+    },
+    {
+     "id": "rs",
+     "label": "Resampler to the computer's clock",
+     "kind": "process",
+     "channels": "10 mono",
+     "params": [],
+     "ref": "base/device/plat_fm1.c:509, base/bsp/chip/usb.c:2957",
+     "what": "44,117.6 to 44,100 Hz, on the second core."
+    },
+    {
+     "id": "ring",
+     "label": "Ring, about 10 ms",
+     "kind": "memory",
+     "channels": "10 mono",
+     "params": [],
+     "ref": "base/bsp/chip/usb.c:455, base/bsp/chip/usb.c:2916",
+     "what": ""
+    },
+    {
+     "id": "ep",
+     "label": "USB, 44 or 45 frames a ms",
+     "kind": "transport",
+     "channels": "10 mono",
+     "params": [],
+     "ref": "base/bsp/chip/usb.c:968, base/bsp/chip/usb.c:416",
+     "what": ""
+    },
+    {
+     "id": "daw",
+     "label": "Computer: inputs 1 to 10",
+     "kind": "output",
+     "channels": "10 mono",
+     "params": [],
+     "ref": "base/bsp/chip/usb.c:1065",
+     "what": "1-2 the mix; 3 S1, 4 S2, 5 S3, 6 S4, 7 D1, 8 D2, 9 D3, 10 D4."
+    },
+    {
+     "id": "pc",
+     "label": "Computer: outputs 1-2",
+     "kind": "input",
+     "channels": "stereo",
+     "params": [],
+     "ref": "base/bsp/chip/usb.c:1037",
+     "what": ""
+    },
+    {
+     "id": "oring",
+     "label": "Ring, about 11.6 ms",
+     "kind": "memory",
+     "channels": "stereo",
+     "params": [],
+     "ref": "base/bsp/chip/usb.c:565",
+     "what": ""
+    },
+    {
+     "id": "ors",
+     "label": "Resampler to the FM-1's clock",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [],
+     "ref": "base/bsp/chip/usb.c:4039",
+     "what": ""
+    },
+    {
+     "id": "dac",
+     "label": "Speaker, headphones, at MASTER",
+     "kind": "output",
+     "channels": "stereo",
+     "params": [
+      "MASTER"
+     ],
+     "ref": "base/device/uac_mix.h:51",
+     "what": ""
+    }
+   ],
+   "edges": [
+    {
+     "from": "m",
+     "to": "lim",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1051"
+    },
+    {
+     "from": "t",
+     "to": "lim",
+     "kind": "audio",
+     "label": "",
+     "channels": "8 mono",
+     "ref": "terykons/dsp/grav_engine.c:1070"
+    },
+    {
+     "from": "lim",
+     "to": "blk",
+     "kind": "audio",
+     "label": "",
+     "channels": "10 mono",
+     "ref": "terykons/app/render.c:330"
+    },
+    {
+     "from": "blk",
+     "to": "rs",
+     "kind": "audio",
+     "label": "",
+     "channels": "10 mono",
+     "ref": "base/device/plat_fm1.c:515"
+    },
+    {
+     "from": "rs",
+     "to": "ring",
+     "kind": "audio",
+     "label": "",
+     "channels": "10 mono",
+     "ref": "base/bsp/chip/usb.c:3507"
+    },
+    {
+     "from": "ring",
+     "to": "ep",
+     "kind": "audio",
+     "label": "",
+     "channels": "10 mono",
+     "ref": "base/bsp/chip/usb.c:3863"
+    },
+    {
+     "from": "ep",
+     "to": "daw",
+     "kind": "audio",
+     "label": "",
+     "channels": "10 mono",
+     "ref": "base/bsp/chip/usb.c:1065"
+    },
+    {
+     "from": "pc",
+     "to": "oring",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "base/bsp/chip/usb.c:1038"
+    },
+    {
+     "from": "oring",
+     "to": "ors",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "base/bsp/chip/usb.c:4049"
+    },
+    {
+     "from": "ors",
+     "to": "dac",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "base/bsp/chip/usb.c:4053"
+    }
+   ],
+   "notes": [
+    "On the tracks' inputs: VOL, mixer FILTER and SIDECHAIN are in; PAN, SPREAD, WIDTH, the effect, MASTER saturation, GLUE, EQ, the DJ filter and the MASTER knob are not. Measured: DRIVE, GLUE, EQ and the DJ filter change 1-2 and leave 3-10 as they were.",
+    "Never on USB: the metronome (measured: silent on all ten while it clicks on the main output) and the sound the computer plays (base/bsp/chip/usb.c:3514).",
+    "The settings still hold a byte called usb_audio from the time there were two modes (terykons/app/state.c:116); nothing uses it. Older texts that speak of STEREO and MULTI are out of date."
+   ]
+  },
+  {
+   "id": "sequencer_out",
+   "title": "Sequencer to voices and MIDI out",
+   "intro": "Each block the sequencer writes a list of events, sorted by their place in the block. The render is cut at every note and lock, so the sound starts there. MIDI out is queued at the same moment but leaves in one go.",
+   "nodes": [
+    {
+     "id": "clk",
+     "label": "Step clock",
+     "kind": "clock",
+     "channels": "",
+     "params": [
+      "TEMPO"
+     ],
+     "ref": "terykons/seq/seq.c:510, terykons/seq/seq.c:1360",
+     "what": "Its own tempo, the MIDI clock in, or Link."
+    },
+    {
+     "id": "pat",
+     "label": "Pattern: steps, notes, locks",
+     "kind": "memory",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/seq/seq.c:842",
+     "what": ""
+    },
+    {
+     "id": "arp",
+     "label": "Arpeggiator (synth tracks)",
+     "kind": "process",
+     "channels": "",
+     "params": [
+      "MODE",
+      "RATE",
+      "OCTAVES",
+      "GATE",
+      "HOLD"
+     ],
+     "ref": "terykons/seq/seq.c:1181, terykons/seq/seq.c:1230",
+     "what": ""
+    },
+    {
+     "id": "ev",
+     "label": "Event list, 24-sample grid",
+     "kind": "process",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/seq/seq.c:1319, terykons/seq/seq.h:173",
+     "what": "OFF, STOP, START, CLOCK, LOCK, ON, BEAT at the same place."
+    },
+    {
+     "id": "span",
+     "label": "Render cut at each event",
+     "kind": "process",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/render.c:311",
+     "what": ""
+    },
+    {
+     "id": "lock",
+     "label": "Locks, step sound",
+     "kind": "control",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/render.c:68",
+     "what": ""
+    },
+    {
+     "id": "voice",
+     "label": "Voices",
+     "kind": "source",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/app/render.c:44",
+     "what": ""
+    },
+    {
+     "id": "chan",
+     "label": "CHANNEL of the track",
+     "kind": "decision",
+     "channels": "",
+     "params": [
+      "CHANNEL"
+     ],
+     "ref": "terykons/app/render.c:41",
+     "what": "OFF: no notes out."
+    },
+    {
+     "id": "clko",
+     "label": "CLOCK OUT or IN+OUT",
+     "kind": "decision",
+     "channels": "",
+     "params": [
+      "CLOCK"
+     ],
+     "ref": "terykons/app/render.c:105",
+     "what": ""
+    },
+    {
+     "id": "usb",
+     "label": "USB MIDI out",
+     "kind": "output",
+     "channels": "",
+     "params": [],
+     "ref": "base/device/plat_fm1.c:626",
+     "what": ""
+    },
+    {
+     "id": "ble",
+     "label": "Bluetooth MIDI out",
+     "kind": "output",
+     "channels": "",
+     "params": [],
+     "ref": "base/device/plat_fm1.c:630",
+     "what": ""
+    },
+    {
+     "id": "click",
+     "label": "Metronome",
+     "kind": "output",
+     "channels": "mono",
+     "params": [
+      "METRONOME"
+     ],
+     "ref": "terykons/app/render.c:349",
+     "what": ""
+    }
+   ],
+   "edges": [
+    {
+     "from": "clk",
+     "to": "pat",
+     "kind": "clock",
+     "label": "a 16th",
+     "channels": "",
+     "ref": "terykons/seq/seq.c:1364"
+    },
+    {
+     "from": "pat",
+     "to": "ev",
+     "kind": "control",
+     "label": "notes, locks",
+     "channels": "",
+     "ref": "terykons/seq/seq.c:691, terykons/seq/seq.c:718"
+    },
+    {
+     "from": "pat",
+     "to": "arp",
+     "kind": "control",
+     "label": "notes held for the step",
+     "channels": "",
+     "ref": "terykons/seq/seq.c:697"
+    },
+    {
+     "from": "clk",
+     "to": "arp",
+     "kind": "clock",
+     "label": "24 ticks a quarter",
+     "channels": "",
+     "ref": "terykons/seq/seq.c:1217"
+    },
+    {
+     "from": "arp",
+     "to": "ev",
+     "kind": "control",
+     "label": "notes",
+     "channels": "",
+     "ref": "terykons/seq/seq.c:1171"
+    },
+    {
+     "from": "ev",
+     "to": "span",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/render.c:320"
+    },
+    {
+     "from": "span",
+     "to": "lock",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/render.c:68"
+    },
+    {
+     "from": "span",
+     "to": "voice",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/render.c:44"
+    },
+    {
+     "from": "span",
+     "to": "chan",
+     "kind": "midi",
+     "label": "note on, off",
+     "channels": "",
+     "ref": "terykons/app/render.c:52"
+    },
+    {
+     "from": "chan",
+     "to": "usb",
+     "kind": "midi",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/render.c:53"
+    },
+    {
+     "from": "chan",
+     "to": "ble",
+     "kind": "midi",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/render.c:53"
+    },
+    {
+     "from": "ev",
+     "to": "clko",
+     "kind": "clock",
+     "label": "24 clocks a quarter, start, stop",
+     "channels": "",
+     "ref": "terykons/seq/seq.c:1392"
+    },
+    {
+     "from": "clko",
+     "to": "usb",
+     "kind": "clock",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/render.c:107"
+    },
+    {
+     "from": "clko",
+     "to": "ble",
+     "kind": "clock",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/render.c:107"
+    },
+    {
+     "from": "ev",
+     "to": "click",
+     "kind": "control",
+     "label": "a beat",
+     "channels": "",
+     "ref": "terykons/app/render.c:349"
+    }
+   ],
+   "notes": [
+    "MIDI out is polled only outside the render (base/device/main_fm1.c:363), so what one block holds goes out together: up to 5.8 ms of jitter, about 6 to 17 ms before the same step is heard from the FM-1 (derived).",
+    "While the FM-1 follows a MIDI clock in, it sends no clock, start or stop (terykons/seq/seq.c:973), (terykons/seq/seq.c:1389), (terykons/seq/seq.c:981).",
+    "A step sends its velocity and notes, never its locks: no control change goes out (terykons/app/render.c:52)."
+   ]
+  },
+  {
+   "id": "step_timing",
+   "title": "Step evaluation: SPEED, COND, MICRO, RATCHET",
+   "intro": "What happens to one step of one track, in the order the code asks.",
+   "nodes": [
+    {
+     "id": "pend",
+     "label": "Pattern end: next pattern or song row in",
+     "kind": "decision",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/seq/seq.c:873",
+     "what": "At the length of the pattern."
+    },
+    {
+     "id": "speed",
+     "label": "SPEED",
+     "kind": "decision",
+     "channels": "",
+     "params": [
+      "SPEED"
+     ],
+     "ref": "terykons/seq/seq.c:912",
+     "what": "A step every 1, 2, 4 or 8 sixteenths."
+    },
+    {
+     "id": "next",
+     "label": "Next step; round + 1 at the end",
+     "kind": "process",
+     "channels": "",
+     "params": [
+      "LENGTH"
+     ],
+     "ref": "terykons/seq/seq.c:918",
+     "what": ""
+    },
+    {
+     "id": "rec",
+     "label": "Just recorded live?",
+     "kind": "decision",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/seq/seq.c:926",
+     "what": "Heard already: skipped once."
+    },
+    {
+     "id": "early",
+     "label": "Played early by MICRO?",
+     "kind": "decision",
+     "channels": "",
+     "params": [
+      "MICRO"
+     ],
+     "ref": "terykons/seq/seq.c:934",
+     "what": ""
+    },
+    {
+     "id": "empty",
+     "label": "No note and no locks, or muted?",
+     "kind": "decision",
+     "channels": "",
+     "params": [
+      "MUTE"
+     ],
+     "ref": "terykons/seq/seq.c:946",
+     "what": "Nothing happens."
+    },
+    {
+     "id": "cond",
+     "label": "COND",
+     "kind": "decision",
+     "channels": "",
+     "params": [
+      "COND"
+     ],
+     "ref": "terykons/seq/seq.c:948, terykons/seq/seq.c:392",
+     "what": "5 to 95 %, A:B, 1ST, NOT 1ST, FILL, NOT FILL. Not met: neither note nor locks."
+    },
+    {
+     "id": "time",
+     "label": "Time = 16th + SWING + MICRO",
+     "kind": "process",
+     "channels": "",
+     "params": [
+      "SWING",
+      "MICRO"
+     ],
+     "ref": "terykons/seq/seq.c:770",
+     "what": ""
+    },
+    {
+     "id": "wait",
+     "label": "Wait until then",
+     "kind": "process",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/seq/seq.c:785, terykons/seq/seq.c:737",
+     "what": "MUTE is asked again."
+    },
+    {
+     "id": "lock",
+     "label": "Locks, step sound, SLIDE",
+     "kind": "process",
+     "channels": "",
+     "params": [
+      "SLIDE"
+     ],
+     "ref": "terykons/seq/seq.c:691",
+     "what": ""
+    },
+    {
+     "id": "arp",
+     "label": "Arpeggiator on?",
+     "kind": "decision",
+     "channels": "",
+     "params": [
+      "MODE"
+     ],
+     "ref": "terykons/seq/seq.c:696",
+     "what": "RATCHET is off then."
+    },
+    {
+     "id": "note",
+     "label": "Note on",
+     "kind": "process",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/seq/seq.c:718",
+     "what": ""
+    },
+    {
+     "id": "rat",
+     "label": "RATCHET repeats",
+     "kind": "process",
+     "channels": "",
+     "params": [
+      "RATCHET"
+     ],
+     "ref": "terykons/seq/seq.c:792, terykons/seq/seq.c:753",
+     "what": "2, 3, 4, 6 or 8 over the length; notes only, no locks again."
+    },
+    {
+     "id": "off",
+     "label": "Note off",
+     "kind": "process",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/seq/seq.c:778",
+     "what": "An eighth of a 16th before the end."
+    },
+    {
+     "id": "look",
+     "label": "Look ahead one step",
+     "kind": "process",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/seq/seq.c:955, terykons/seq/seq.c:815",
+     "what": "Finds steps that MICRO puts before their 16th."
+    }
+   ],
+   "edges": [
+    {
+     "from": "pend",
+     "to": "speed",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/seq/seq.c:908"
+    },
+    {
+     "from": "speed",
+     "to": "next",
+     "kind": "control",
+     "label": "due",
+     "channels": "",
+     "ref": "terykons/seq/seq.c:918"
+    },
+    {
+     "from": "next",
+     "to": "rec",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/seq/seq.c:926"
+    },
+    {
+     "from": "rec",
+     "to": "early",
+     "kind": "control",
+     "label": "no",
+     "channels": "",
+     "ref": "terykons/seq/seq.c:934"
+    },
+    {
+     "from": "early",
+     "to": "empty",
+     "kind": "control",
+     "label": "no",
+     "channels": "",
+     "ref": "terykons/seq/seq.c:946"
+    },
+    {
+     "from": "empty",
+     "to": "cond",
+     "kind": "control",
+     "label": "no",
+     "channels": "",
+     "ref": "terykons/seq/seq.c:948"
+    },
+    {
+     "from": "cond",
+     "to": "time",
+     "kind": "control",
+     "label": "met",
+     "channels": "",
+     "ref": "terykons/seq/seq.c:953"
+    },
+    {
+     "from": "time",
+     "to": "wait",
+     "kind": "control",
+     "label": "later",
+     "channels": "",
+     "ref": "terykons/seq/seq.c:785"
+    },
+    {
+     "from": "time",
+     "to": "lock",
+     "kind": "control",
+     "label": "now",
+     "channels": "",
+     "ref": "terykons/seq/seq.c:791"
+    },
+    {
+     "from": "wait",
+     "to": "lock",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/seq/seq.c:752"
+    },
+    {
+     "from": "lock",
+     "to": "arp",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/seq/seq.c:696"
+    },
+    {
+     "from": "arp",
+     "to": "note",
+     "kind": "control",
+     "label": "no",
+     "channels": "",
+     "ref": "terykons/seq/seq.c:708"
+    },
+    {
+     "from": "note",
+     "to": "rat",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/seq/seq.c:792"
+    },
+    {
+     "from": "rat",
+     "to": "note",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/seq/seq.c:752"
+    },
+    {
+     "from": "note",
+     "to": "off",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/seq/seq.c:721"
+    },
+    {
+     "from": "look",
+     "to": "cond",
+     "kind": "control",
+     "label": "next step, one 16th early",
+     "channels": "",
+     "ref": "terykons/seq/seq.c:834"
+    }
+   ],
+   "notes": [
+    "MICRO: -50 to +50 % of a 16th, on top of SWING. A step cannot be earlier than the 16th before it, and the first step after PLAY, or of a queued pattern, a chain or a song row, not before its beat (terykons/seq/seq.c:818).",
+    "A step with locks and no note changes the sound of the note ringing (terykons/seq/seq.c:691), (terykons/app/render.c:93).",
+    "RANDOM (the third page of ARP) is not a part of playing: turning it rewrites the notes, velocities, locks and ratchets of the pattern once (terykons/app/random.c:59). It must not stand in this chain."
+   ]
+  },
+  {
+   "id": "locks_and_sounds",
+   "title": "Parameter locks and step sounds",
+   "intro": "Where the value of a knob comes from, for each span of sound.",
+   "nodes": [
+    {
+     "id": "own",
+     "label": "The track's own knob",
+     "kind": "control",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/render.c:399",
+     "what": "What the page shows. The pattern may have its own (PATTERN: SOUND, MIXER)."
+    },
+    {
+     "id": "cc",
+     "label": "MIDI control change",
+     "kind": "control",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/cc.c:83",
+     "what": "Turns that knob; recording live on the selected track: a lock on the step playing."
+    },
+    {
+     "id": "snd",
+     "label": "Step sound",
+     "kind": "control",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/voices.c:264",
+     "what": "Replaces the track's sound: held step, then the step, then the whole-pattern sound."
+    },
+    {
+     "id": "all",
+     "label": "Whole-pattern lock (ALL)",
+     "kind": "control",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/voices.c:282",
+     "what": ""
+    },
+    {
+     "id": "step",
+     "label": "Step lock, SLIDE",
+     "kind": "control",
+     "channels": "",
+     "params": [
+      "SLIDE"
+     ],
+     "ref": "terykons/app/voices.c:276",
+     "what": "SLIDE glides from the value sounding."
+    },
+    {
+     "id": "held",
+     "label": "Lock of the step held under a finger",
+     "kind": "control",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/voices.c:290",
+     "what": ""
+    },
+    {
+     "id": "live",
+     "label": "LIVE: scenes and macros",
+     "kind": "modulator",
+     "channels": "",
+     "params": [
+      "MORPH",
+      "FILTER",
+      "SPACE",
+      "HEAT"
+     ],
+     "ref": "terykons/app/performance.c:131",
+     "what": "An offset; the result stays in 0 to 100."
+    },
+    {
+     "id": "mod",
+     "label": "LFO, ENV, DRIFT, bend, pressure",
+     "kind": "modulator",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/render.c:427",
+     "what": ""
+    },
+    {
+     "id": "dsp",
+     "label": "What the voice plays",
+     "kind": "output",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/render.c:537",
+     "what": ""
+    }
+   ],
+   "edges": [
+    {
+     "from": "cc",
+     "to": "own",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/cc.c:84"
+    },
+    {
+     "from": "cc",
+     "to": "step",
+     "kind": "control",
+     "label": "recording live",
+     "channels": "",
+     "ref": "terykons/app/cc.c:73"
+    },
+    {
+     "from": "own",
+     "to": "snd",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/render.c:399"
+    },
+    {
+     "from": "snd",
+     "to": "all",
+     "kind": "control",
+     "label": "replaced by",
+     "channels": "",
+     "ref": "terykons/app/voices.c:304"
+    },
+    {
+     "from": "all",
+     "to": "step",
+     "kind": "control",
+     "label": "replaced by",
+     "channels": "",
+     "ref": "terykons/app/voices.c:299"
+    },
+    {
+     "from": "step",
+     "to": "held",
+     "kind": "control",
+     "label": "replaced by",
+     "channels": "",
+     "ref": "terykons/app/voices.c:297"
+    },
+    {
+     "from": "held",
+     "to": "live",
+     "kind": "control",
+     "label": "+ offset",
+     "channels": "",
+     "ref": "terykons/app/performance.c:134"
+    },
+    {
+     "from": "live",
+     "to": "mod",
+     "kind": "modulation",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/render.c:425"
+    },
+    {
+     "from": "mod",
+     "to": "dsp",
+     "kind": "modulation",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/render.c:428"
+    }
+   ],
+   "notes": [
+    "Strongest last: own knob, step sound, ALL lock, step lock, the lock of the held step, LIVE, modulation.",
+    "LIVE reaches VOL, SEND, PAN, TIMBRE, MORPH and DRIVE of all tracks, CUTOFF and RES of S1 to S4, HALL, TIME, ECHO, FEEDBACK, DRIVE, WARMTH, BLEND and the DJ FILTER (terykons/app/live_controls.c:6); not GLUE, EQ, GLO.",
+    "A pattern holds 512 locks and 16 step sounds (terykons/app/voices.c:239). A step sound that is not ready in memory plays as the own sound (terykons/app/render.c:94).",
+    "After a step, its locks and sound stay until the next step of the track (terykons/app/voices.c:209); after STOP until the track has rung out (terykons/app/render.c:203)."
+   ]
+  },
+  {
+   "id": "dual_core",
+   "title": "The two cores",
+   "intro": "The first core renders in the audio interrupt. The second does nothing but the jobs it is given.",
+   "nodes": [
+    {
+     "id": "irq",
+     "label": "Audio interrupt, every 5.8 ms",
+     "kind": "core",
+     "channels": "",
+     "params": [],
+     "ref": "base/device/main_fm1.c:203",
+     "what": ""
+    },
+    {
+     "id": "copy",
+     "label": "1. Copy the last block to the DAC buffer",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [],
+     "ref": "base/device/main_fm1.c:214",
+     "what": ""
+    },
+    {
+     "id": "join0",
+     "label": "2. Wait for the USB job of the last block",
+     "kind": "process",
+     "channels": "",
+     "params": [],
+     "ref": "base/device/main_fm1.c:102, base/device/plat_fm1.c:522",
+     "what": ""
+    },
+    {
+     "id": "ctl",
+     "label": "3. Keys, MIDI in, Link, sequencer",
+     "kind": "process",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/render.c:200",
+     "what": ""
+    },
+    {
+     "id": "split",
+     "label": "4. Share out the voices by their measured cost",
+     "kind": "decision",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1525",
+     "what": "The dearest first, each to the core with less to do."
+    },
+    {
+     "id": "v0",
+     "label": "5. Voices, first core",
+     "kind": "source",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1594",
+     "what": ""
+    },
+    {
+     "id": "v1",
+     "label": "5. Voices, second core",
+     "kind": "source",
+     "channels": "mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1179",
+     "what": ""
+    },
+    {
+     "id": "fx1",
+     "label": "6. Mix and effect, second core, one chunk behind",
+     "kind": "mixer",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1586, terykons/dsp/grav_engine.c:1181",
+     "what": "While HALL or ECHO runs."
+    },
+    {
+     "id": "fx0",
+     "label": "6. Mix, first core, after all voices",
+     "kind": "mixer",
+     "channels": "stereo",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1576",
+     "what": "While neither runs."
+    },
+    {
+     "id": "mst",
+     "label": "7. MASTER and limiter, first core",
+     "kind": "process",
+     "channels": "stereo",
+     "params": [
+      "MASTER"
+     ],
+     "ref": "terykons/dsp/grav_engine.c:1626",
+     "what": ""
+    },
+    {
+     "id": "usb",
+     "label": "8. USB resampler, second core",
+     "kind": "process",
+     "channels": "10 mono",
+     "params": [],
+     "ref": "base/device/plat_fm1.c:515",
+     "what": ""
+    },
+    {
+     "id": "fail",
+     "label": "Second core fails",
+     "kind": "decision",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1598",
+     "what": "That block is silent; then one core until power-off."
+    }
+   ],
+   "edges": [
+    {
+     "from": "irq",
+     "to": "copy",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "base/device/main_fm1.c:214"
+    },
+    {
+     "from": "copy",
+     "to": "join0",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "base/device/main_fm1.c:215"
+    },
+    {
+     "from": "join0",
+     "to": "ctl",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "base/device/main_fm1.c:136"
+    },
+    {
+     "from": "ctl",
+     "to": "split",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/render.c:537"
+    },
+    {
+     "from": "split",
+     "to": "v0",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:1594"
+    },
+    {
+     "from": "split",
+     "to": "v1",
+     "kind": "control",
+     "label": "job",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:1577, terykons/dsp/grav_engine.c:1592"
+    },
+    {
+     "from": "v0",
+     "to": "fx1",
+     "kind": "audio",
+     "label": "one chunk of 24",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:1591"
+    },
+    {
+     "from": "v1",
+     "to": "fx1",
+     "kind": "audio",
+     "label": "one chunk of 24",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:1591"
+    },
+    {
+     "from": "v0",
+     "to": "fx0",
+     "kind": "audio",
+     "label": "whole block",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:1582"
+    },
+    {
+     "from": "v1",
+     "to": "fx0",
+     "kind": "audio",
+     "label": "whole block",
+     "channels": "mono",
+     "ref": "terykons/dsp/grav_engine.c:1580"
+    },
+    {
+     "from": "fx1",
+     "to": "mst",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1629"
+    },
+    {
+     "from": "fx0",
+     "to": "mst",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "terykons/dsp/grav_engine.c:1629"
+    },
+    {
+     "from": "mst",
+     "to": "usb",
+     "kind": "control",
+     "label": "job",
+     "channels": "",
+     "ref": "base/device/main_fm1.c:162"
+    },
+    {
+     "from": "v1",
+     "to": "fail",
+     "kind": "control",
+     "label": "no answer",
+     "channels": "",
+     "ref": "terykons/dsp/grav_engine.c:1595"
+    }
+   ],
+   "notes": [
+    "\"Mix\" is the whole of effect_chunk: sidechain, PAN, WIDTH, SEND, HALL and ECHO, MASTER saturation, GLUE, EQ, DJ filter and the ten USB channels (terykons/dsp/grav_engine.c:1076).",
+    "The second core starts only at power-on (base/device/cpu2.c:27), (terykons/app/settings.c:527). Without it everything runs on the first."
+   ]
+  },
+  {
+   "id": "midi_routing",
+   "title": "MIDI routing",
+   "intro": "In from three ports, out to two. Nothing that comes in goes out again.",
+   "nodes": [
+    {
+     "id": "usbi",
+     "label": "USB in",
+     "kind": "input",
+     "channels": "",
+     "params": [],
+     "ref": "base/device/plat_fm1.c:598",
+     "what": ""
+    },
+    {
+     "id": "trsi",
+     "label": "TRS in, 31,250 baud",
+     "kind": "input",
+     "channels": "",
+     "params": [],
+     "ref": "base/device/midi_uart.c:34",
+     "what": "SysEx is dropped."
+    },
+    {
+     "id": "blei",
+     "label": "Bluetooth in",
+     "kind": "input",
+     "channels": "",
+     "params": [],
+     "ref": "base/device/plat_fm1.c:602",
+     "what": ""
+    },
+    {
+     "id": "q",
+     "label": "Read at the start of each block",
+     "kind": "process",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/render.c:270, terykons/app/midi.c:223",
+     "what": "USB and TRS in the order they came, then Bluetooth."
+    },
+    {
+     "id": "in",
+     "label": "IN: SELECTED or CHANNELS",
+     "kind": "decision",
+     "channels": "",
+     "params": [
+      "IN"
+     ],
+     "ref": "terykons/app/midi.c:36",
+     "what": "CHANNELS: every track on that channel; none: the selected one."
+    },
+    {
+     "id": "arp",
+     "label": "Arpeggiator, if on",
+     "kind": "process",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/midi.c:238",
+     "what": ""
+    },
+    {
+     "id": "voice",
+     "label": "Voices",
+     "kind": "output",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/midi.c:239",
+     "what": ""
+    },
+    {
+     "id": "ctl",
+     "label": "Bend, pressure, sustain",
+     "kind": "control",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/midi.c:283, terykons/app/midi.c:307, terykons/app/midi.c:314",
+     "what": ""
+    },
+    {
+     "id": "cc",
+     "label": "13 control changes to knobs",
+     "kind": "control",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/midi.c:293, terykons/app/cc.c:12",
+     "what": ""
+    },
+    {
+     "id": "prog",
+     "label": "Program change 0 to 15: pattern",
+     "kind": "control",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/midi.c:279",
+     "what": "Any channel, any port."
+    },
+    {
+     "id": "ck",
+     "label": "CLOCK IN, and LINK not leading?",
+     "kind": "decision",
+     "channels": "",
+     "params": [
+      "CLOCK"
+     ],
+     "ref": "terykons/app/midi.c:270",
+     "what": ""
+    },
+    {
+     "id": "seq",
+     "label": "Sequencer: clock, start, continue, stop",
+     "kind": "clock",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/midi.c:272",
+     "what": ""
+    },
+    {
+     "id": "keys",
+     "label": "Keys",
+     "kind": "input",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/keys.c:481",
+     "what": ""
+    },
+    {
+     "id": "out",
+     "label": "CHANNEL of the track",
+     "kind": "decision",
+     "channels": "",
+     "params": [
+      "CHANNEL"
+     ],
+     "ref": "terykons/app/midi.c:25",
+     "what": ""
+    },
+    {
+     "id": "usbo",
+     "label": "USB out",
+     "kind": "output",
+     "channels": "",
+     "params": [],
+     "ref": "base/device/plat_fm1.c:626",
+     "what": ""
+    },
+    {
+     "id": "bleo",
+     "label": "Bluetooth out",
+     "kind": "output",
+     "channels": "",
+     "params": [],
+     "ref": "base/device/plat_fm1.c:630",
+     "what": ""
+    }
+   ],
+   "edges": [
+    {
+     "from": "usbi",
+     "to": "q",
+     "kind": "midi",
+     "label": "",
+     "channels": "",
+     "ref": "base/device/plat_fm1.c:589"
+    },
+    {
+     "from": "trsi",
+     "to": "q",
+     "kind": "midi",
+     "label": "",
+     "channels": "",
+     "ref": "base/device/plat_fm1.c:589"
+    },
+    {
+     "from": "blei",
+     "to": "q",
+     "kind": "midi",
+     "label": "",
+     "channels": "",
+     "ref": "base/device/plat_fm1.c:602"
+    },
+    {
+     "from": "q",
+     "to": "in",
+     "kind": "midi",
+     "label": "notes",
+     "channels": "",
+     "ref": "terykons/app/midi.c:232"
+    },
+    {
+     "from": "in",
+     "to": "arp",
+     "kind": "midi",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/midi.c:238"
+    },
+    {
+     "from": "arp",
+     "to": "voice",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/midi.c:239"
+    },
+    {
+     "from": "q",
+     "to": "ctl",
+     "kind": "midi",
+     "label": "by IN too",
+     "channels": "",
+     "ref": "terykons/app/midi.c:309"
+    },
+    {
+     "from": "ctl",
+     "to": "voice",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/render.c:439, terykons/app/render.c:508"
+    },
+    {
+     "from": "q",
+     "to": "cc",
+     "kind": "midi",
+     "label": "by IN too",
+     "channels": "",
+     "ref": "terykons/app/midi.c:298"
+    },
+    {
+     "from": "q",
+     "to": "prog",
+     "kind": "midi",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/midi.c:280"
+    },
+    {
+     "from": "q",
+     "to": "ck",
+     "kind": "clock",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/midi.c:268"
+    },
+    {
+     "from": "ck",
+     "to": "seq",
+     "kind": "clock",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/midi.c:273"
+    },
+    {
+     "from": "keys",
+     "to": "voice",
+     "kind": "control",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/keys.c:489"
+    },
+    {
+     "from": "keys",
+     "to": "out",
+     "kind": "midi",
+     "label": "notes, polyphonic pressure",
+     "channels": "",
+     "ref": "terykons/app/keys.c:495, terykons/app/keys.c:551"
+    },
+    {
+     "from": "seq",
+     "to": "out",
+     "kind": "midi",
+     "label": "notes, arpeggios",
+     "channels": "",
+     "ref": "terykons/app/render.c:52"
+    },
+    {
+     "from": "seq",
+     "to": "usbo",
+     "kind": "clock",
+     "label": "clock, start, stop",
+     "channels": "",
+     "ref": "terykons/app/render.c:107"
+    },
+    {
+     "from": "seq",
+     "to": "bleo",
+     "kind": "clock",
+     "label": "the same",
+     "channels": "",
+     "ref": "terykons/app/render.c:107"
+    },
+    {
+     "from": "out",
+     "to": "usbo",
+     "kind": "midi",
+     "label": "",
+     "channels": "",
+     "ref": "base/device/plat_fm1.c:626"
+    },
+    {
+     "from": "out",
+     "to": "bleo",
+     "kind": "midi",
+     "label": "",
+     "channels": "",
+     "ref": "base/device/plat_fm1.c:630"
+    }
+   ],
+   "notes": [
+    "Who leads the tempo: Link, if LINK is on and its network is up (terykons/app/midi.c:270), (terykons/app/link.c:244); else a MIDI clock in, if CLOCK is IN or IN+OUT; else the TEMPO of the song or the pattern (terykons/seq/seq.c:510). Half a second without a clock and the own tempo takes over (terykons/seq/seq.c:1349).",
+    "As it comes: S1 to S4 on channels 1 to 4, D1 to D4 on 5 to 8, IN SELECTED, CLOCK IN+OUT (terykons/app/settings.c:53). There is no choice of port: every port is always on (Bluetooth once BT is on).",
+    "Control changes in: 1 LFO DEPTH, 7 VOL, 10 PAN, 16 to 18 OSC K1 to K3 (drums TUNE, DECAY, TONE), 71 RESONANCE, 72 RELEASE, 73 ATTACK, 74 CUTOFF, 75 DECAY, 76 LFO RATE, 91 SEND (terykons/app/cc.c:12). None goes out.",
+    "A key goes out as it is pressed only while the arpeggiator of the track is off; else the notes of the arpeggio go out (terykons/app/keys.c:490)."
+   ]
+  },
+  {
+   "id": "bluetooth_midi",
+   "title": "Bluetooth MIDI",
+   "intro": "The FM-1 is the device; one computer or phone connects to it. The same messages as over USB, both ways. No sound goes over Bluetooth.",
+   "nodes": [
+    {
+     "id": "bt",
+     "label": "GLO, BT: BLUETOOTH",
+     "kind": "control",
+     "channels": "",
+     "params": [
+      "BLUETOOTH"
+     ],
+     "ref": "terykons/app/ble.c:24",
+     "what": "Off as it comes."
+    },
+    {
+     "id": "radio",
+     "label": "Radio",
+     "kind": "transport",
+     "channels": "",
+     "params": [],
+     "ref": "base/device/radio.c:465",
+     "what": ""
+    },
+    {
+     "id": "host",
+     "label": "Computer or phone",
+     "kind": "external",
+     "channels": "",
+     "params": [],
+     "ref": "base/include/plat.h:73",
+     "what": "One at a time."
+    },
+    {
+     "id": "q",
+     "label": "Notes, control changes: at once",
+     "kind": "process",
+     "channels": "",
+     "params": [],
+     "ref": "base/device/radio.c:541",
+     "what": ""
+    },
+    {
+     "id": "tq",
+     "label": "Clock, start, stop: held to the time they were sent",
+     "kind": "process",
+     "channels": "",
+     "params": [],
+     "ref": "base/device/radio.c:522, base/device/ble_clock.c:20",
+     "what": "Up to 120 ms, so that ticks bunched by the radio come evenly."
+    },
+    {
+     "id": "in",
+     "label": "MIDI in",
+     "kind": "process",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/midi.c:223",
+     "what": ""
+    },
+    {
+     "id": "out",
+     "label": "MIDI out",
+     "kind": "process",
+     "channels": "",
+     "params": [],
+     "ref": "base/device/plat_fm1.c:629",
+     "what": "Keys, sequencer, arpeggios, clock."
+    }
+   ],
+   "edges": [
+    {
+     "from": "bt",
+     "to": "radio",
+     "kind": "control",
+     "label": "on, off",
+     "channels": "",
+     "ref": "terykons/app/ble.c:31"
+    },
+    {
+     "from": "host",
+     "to": "radio",
+     "kind": "midi",
+     "label": "",
+     "channels": "",
+     "ref": "base/device/radio.c:533"
+    },
+    {
+     "from": "radio",
+     "to": "q",
+     "kind": "midi",
+     "label": "",
+     "channels": "",
+     "ref": "base/device/radio.c:542"
+    },
+    {
+     "from": "radio",
+     "to": "tq",
+     "kind": "clock",
+     "label": "",
+     "channels": "",
+     "ref": "base/device/radio.c:538"
+    },
+    {
+     "from": "q",
+     "to": "in",
+     "kind": "midi",
+     "label": "",
+     "channels": "",
+     "ref": "base/device/radio.c:556"
+    },
+    {
+     "from": "tq",
+     "to": "in",
+     "kind": "clock",
+     "label": "",
+     "channels": "",
+     "ref": "base/device/radio.c:550"
+    },
+    {
+     "from": "out",
+     "to": "radio",
+     "kind": "midi",
+     "label": "",
+     "channels": "",
+     "ref": "base/device/plat_fm1.c:630"
+    },
+    {
+     "from": "radio",
+     "to": "host",
+     "kind": "midi",
+     "label": "",
+     "channels": "",
+     "ref": "base/device/plat_fm1.c:540"
+    }
+   ],
+   "notes": [
+    "Name on the air: Terykons and four hexadecimal digits (base/device/radio.c:326). No pairing (terykons/app/ble.c:3).",
+    "A MIDI clock over Bluetooth is steady but later than over USB; for tempo use the cable or Link (derived from the hold (base/device/ble_clock.c:11)).",
+    "When the link drops, the notes it held are let go (terykons/app/midi.c:182)."
+   ]
+  },
+  {
+   "id": "link",
+   "title": "Ableton Link",
+   "intro": "Tempo, beat and start/stop shared on a network. No sound, no notes. OVER picks one of three networks; only one at a time.",
+   "nodes": [
+    {
+     "id": "live",
+     "label": "Ableton Live, apps",
+     "kind": "external",
+     "channels": "",
+     "params": [],
+     "ref": "base/link/link.h:4",
+     "what": ""
+    },
+    {
+     "id": "fm",
+     "label": "Other FM-1s",
+     "kind": "external",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/link.c:2",
+     "what": ""
+    },
+    {
+     "id": "cable",
+     "label": "USB CABLE: network adapter",
+     "kind": "network",
+     "channels": "",
+     "params": [
+      "OVER"
+     ],
+     "ref": "terykons/app/link.c:140, terykons/app/link.c:155",
+     "what": "The FM-1 and the computer it is plugged into."
+    },
+    {
+     "id": "router",
+     "label": "WI-FI: a router, 2.4 GHz",
+     "kind": "network",
+     "channels": "",
+     "params": [
+      "OVER"
+     ],
+     "ref": "terykons/app/link.c:146",
+     "what": "Up to four networks kept; given from the site over USB."
+    },
+    {
+     "id": "own",
+     "label": "OWN WI-FI: the FM-1's access point",
+     "kind": "network",
+     "channels": "",
+     "params": [
+      "OVER"
+     ],
+     "ref": "terykons/app/link.c:146, base/device/wifi_own_ap.c:26",
+     "what": "192.168.4.1; up to four others join; their Link messages are passed on to one another. No Internet."
+    },
+    {
+     "id": "sess",
+     "label": "Link session: tempo, beat, start/stop, peers",
+     "kind": "clock",
+     "channels": "",
+     "params": [
+      "LINK"
+     ],
+     "ref": "base/link/link.h:20, terykons/app/link.c:278",
+     "what": "Up to 8 others are counted."
+    },
+    {
+     "id": "tempo",
+     "label": "TEMPO",
+     "kind": "control",
+     "channels": "",
+     "params": [
+      "TEMPO"
+     ],
+     "ref": "terykons/app/link.c:297",
+     "what": "Both ways. The FM-1 shows and sets whole BPM, 30 to 300; it plays the exact tempo of the session."
+    },
+    {
+     "id": "phase",
+     "label": "Bar of 4 beats",
+     "kind": "clock",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/link.c:19, terykons/app/link.c:372",
+     "what": "Steps are eased onto the beat, 1/16 of the error a block; a jump if over 1/8 of a step off."
+    },
+    {
+     "id": "ss",
+     "label": "PLAY, STOP",
+     "kind": "control",
+     "channels": "",
+     "params": [
+      "PLAY"
+     ],
+     "ref": "terykons/app/link.c:191, terykons/app/link.c:309",
+     "what": "With others: at the next bar. Alone: at once."
+    },
+    {
+     "id": "seq",
+     "label": "Sequencer",
+     "kind": "process",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/seq/seq.c:512",
+     "what": ""
+    },
+    {
+     "id": "mo",
+     "label": "MIDI clock out",
+     "kind": "output",
+     "channels": "",
+     "params": [
+      "CLOCK"
+     ],
+     "ref": "terykons/app/link.c:411",
+     "what": "Goes on, on the time of the session."
+    }
+   ],
+   "edges": [
+    {
+     "from": "live",
+     "to": "cable",
+     "kind": "network",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/link.c:155"
+    },
+    {
+     "from": "live",
+     "to": "router",
+     "kind": "network",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/link.c:156"
+    },
+    {
+     "from": "live",
+     "to": "own",
+     "kind": "network",
+     "label": "",
+     "channels": "",
+     "ref": "base/device/wifi_own_ap.c:20"
+    },
+    {
+     "from": "fm",
+     "to": "router",
+     "kind": "network",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/link.c:156"
+    },
+    {
+     "from": "fm",
+     "to": "own",
+     "kind": "network",
+     "label": "",
+     "channels": "",
+     "ref": "base/device/wifi_own_ap.c:20"
+    },
+    {
+     "from": "cable",
+     "to": "sess",
+     "kind": "network",
+     "label": "UDP multicast 224.76.78.75:20808",
+     "channels": "",
+     "ref": "base/link/link.h:20"
+    },
+    {
+     "from": "router",
+     "to": "sess",
+     "kind": "network",
+     "label": "UDP multicast 224.76.78.75:20808",
+     "channels": "",
+     "ref": "base/link/link.h:20"
+    },
+    {
+     "from": "own",
+     "to": "sess",
+     "kind": "network",
+     "label": "UDP multicast 224.76.78.75:20808",
+     "channels": "",
+     "ref": "base/link/link.h:20"
+    },
+    {
+     "from": "sess",
+     "to": "tempo",
+     "kind": "clock",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/link.c:303"
+    },
+    {
+     "from": "tempo",
+     "to": "sess",
+     "kind": "clock",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/link.c:299"
+    },
+    {
+     "from": "sess",
+     "to": "phase",
+     "kind": "clock",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/link.c:256"
+    },
+    {
+     "from": "sess",
+     "to": "ss",
+     "kind": "clock",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/link.c:318"
+    },
+    {
+     "from": "ss",
+     "to": "sess",
+     "kind": "clock",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/link.c:203, terykons/app/link.c:336"
+    },
+    {
+     "from": "phase",
+     "to": "seq",
+     "kind": "clock",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/link.c:415"
+    },
+    {
+     "from": "ss",
+     "to": "seq",
+     "kind": "clock",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/link.c:384"
+    },
+    {
+     "from": "tempo",
+     "to": "seq",
+     "kind": "clock",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/app/link.c:272"
+    },
+    {
+     "from": "seq",
+     "to": "mo",
+     "kind": "clock",
+     "label": "",
+     "channels": "",
+     "ref": "terykons/seq/seq.c:1392"
+    }
+   ],
+   "notes": [
+    "The FM-1 places a step 11.6 ms ahead, the two blocks its sound takes, so that it is heard on the beat (terykons/app/link.c:20).",
+    "A MIDI clock coming in is not followed while Link leads (terykons/app/midi.c:270), (terykons/app/link.c:243).",
+    "Several FM-1s: all on one router, or one with OWN WI-FI and the others joining it as WI-FI. USB CABLE reaches only the computer (from the code; whether the computer passes Link on between two cables is not confirmed).",
+    "Only the simulator and the protocol were checked here. The notes of the project say Live itself, a router, a phone, Windows and Linux were still untested at 1.6.0."
+   ]
+  },
+  {
+   "id": "with_a_daw",
+   "title": "FM-1 with a DAW",
+   "intro": "One USB cable carries sound, MIDI and, with LINK over USB CABLE, the network for Link.",
+   "nodes": [
+    {
+     "id": "syn",
+     "label": "FM-1: tracks and mix",
+     "kind": "source",
+     "channels": "10 mono",
+     "params": [],
+     "ref": "terykons/dsp/grav_engine.c:1046",
+     "what": ""
+    },
+    {
+     "id": "seq",
+     "label": "FM-1: sequencer",
+     "kind": "process",
+     "channels": "",
+     "params": [],
+     "ref": "terykons/app/render.c:285",
+     "what": ""
+    },
+    {
+     "id": "spk",
+     "label": "FM-1: speaker, headphones",
+     "kind": "output",
+     "channels": "stereo",
+     "params": [
+      "MASTER"
+     ],
+     "ref": "base/device/uac_mix.h:51",
+     "what": ""
+    },
+    {
+     "id": "ain",
+     "label": "DAW: audio inputs 1 to 10",
+     "kind": "input",
+     "channels": "10 mono",
+     "params": [],
+     "ref": "base/bsp/chip/usb.c:1065",
+     "what": "1-2 mix, 3 to 6 S1 to S4, 7 to 10 D1 to D4."
+    },
+    {
+     "id": "aout",
+     "label": "DAW: audio outputs 1-2",
+     "kind": "output",
+     "channels": "stereo",
+     "params": [],
+     "ref": "base/bsp/chip/usb.c:1037",
+     "what": ""
+    },
+    {
+     "id": "mout",
+     "label": "DAW: MIDI to the FM-1",
+     "kind": "output",
+     "channels": "",
+     "params": [
+      "IN",
+      "CLOCK"
+     ],
+     "ref": "terykons/app/midi.c:223",
+     "what": "Notes, control changes, clock."
+    },
+    {
+     "id": "min",
+     "label": "DAW: MIDI from the FM-1",
+     "kind": "input",
+     "channels": "",
+     "params": [
+      "CHANNEL",
+      "CLOCK"
+     ],
+     "ref": "terykons/app/render.c:53",
+     "what": "Notes on 1 to 8, clock, start, stop."
+    },
+    {
+     "id": "lnk",
+     "label": "DAW: Link",
+     "kind": "clock",
+     "channels": "",
+     "params": [
+      "LINK"
+     ],
+     "ref": "terykons/app/link.c:155",
+     "what": ""
+    }
+   ],
+   "edges": [
+    {
+     "from": "syn",
+     "to": "ain",
+     "kind": "audio",
+     "label": "44.1 kHz, 16-bit",
+     "channels": "10 mono",
+     "ref": "base/bsp/chip/usb.c:1065"
+    },
+    {
+     "from": "aout",
+     "to": "spk",
+     "kind": "audio",
+     "label": "44.1 kHz, 16-bit",
+     "channels": "stereo",
+     "ref": "base/bsp/chip/usb.c:4053"
+    },
+    {
+     "from": "syn",
+     "to": "spk",
+     "kind": "audio",
+     "label": "",
+     "channels": "stereo",
+     "ref": "base/device/main_fm1.c:136"
+    },
+    {
+     "from": "seq",
+     "to": "min",
+     "kind": "midi",
+     "label": "notes",
+     "channels": "",
+     "ref": "terykons/app/render.c:53"
+    },
+    {
+     "from": "mout",
+     "to": "syn",
+     "kind": "midi",
+     "label": "notes, control changes",
+     "channels": "",
+     "ref": "terykons/app/midi.c:239, terykons/app/cc.c:55"
+    },
+    {
+     "from": "mout",
+     "to": "seq",
+     "kind": "clock",
+     "label": "MIDI clock, unless LINK leads",
+     "channels": "",
+     "ref": "terykons/app/midi.c:270"
+    },
+    {
+     "from": "seq",
+     "to": "min",
+     "kind": "clock",
+     "label": "MIDI clock",
+     "channels": "",
+     "ref": "terykons/app/render.c:107"
+    },
+    {
+     "from": "lnk",
+     "to": "seq",
+     "kind": "clock",
+     "label": "tempo, beat, start/stop, both ways",
+     "channels": "",
+     "ref": "terykons/app/link.c:278"
+    }
+   ],
+   "notes": [
+    "Pick one clock: Link, or the MIDI clock one way. With CLOCK at IN+OUT a DAW that sends clock leads and the FM-1 sends none back (terykons/seq/seq.c:1389).",
+    "If the DAW plays its FM-1 inputs back through the FM-1, that sound is not recorded again (base/bsp/chip/usb.c:3514)."
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "name": "Audio sample rate",
+   "value": "44,117.647 Hz: 24 MHz / 544. The code computes as if it were 44,100 Hz, so pitch is 0.7 cent and tempo 0.04 % high on the FM-1.",
+   "basis": "derived from base/bsp/boards/fm1/fm1_audio.h:54, base/bsp/boards/fm1/fm1_audio.h:55"
+  },
+  {
+   "name": "Sample format",
+   "value": "Signed 24-bit to the codec, stereo; 32-bit float inside; 16-bit on USB and in the lines of ECHO, HALL and WIDTH.",
+   "basis": "base/bsp/boards/fm1/fm1_audio.h:5, base/bsp/boards/fm1/fm1_audio.h:57, terykons/dsp/grav_engine.c:1629, terykons/dsp/grav_engine.c:1048, terykons/dsp/grav_fx.cpp:45, terykons/dsp/grav_engine.c:146"
+  },
+  {
+   "name": "Block",
+   "value": "256 frames, 5.80 ms.",
+   "basis": "terykons/app.h:40"
+  },
+  {
+   "name": "Chunk and event grid",
+   "value": "24 samples, 0.54 ms. The engines run 12 at a time.",
+   "basis": "terykons/dsp/grav_engine.c:18, terykons/seq/seq.c:5, terykons/dsp/grav_plaits.cpp:150"
+  },
+  {
+   "name": "Key or MIDI in to the DAC",
+   "value": "11.6 to 17.4 ms: the wait for the next block (0 to 5.8 ms), then two blocks. Add the codec; for a key, the scan and the turn of the main loop; for USB MIDI, up to 0.5 ms of polling.",
+   "basis": "derived from base/device/main_fm1.c:203, terykons/app/render.c:270, base/device/main_fm1.c:337; not measured here"
+  },
+  {
+   "name": "A sequencer step to the DAC",
+   "value": "Two blocks after its place in the block (11.6 ms), exact to 0.54 ms.",
+   "basis": "derived from base/device/main_fm1.c:214, terykons/app/render.c:311"
+  },
+  {
+   "name": "MIDI out against own sound",
+   "value": "6 to 17 ms ahead, up to 5.8 ms of jitter.",
+   "basis": "derived from base/device/main_fm1.c:363"
+  },
+  {
+   "name": "USB audio, FM-1 to computer",
+   "value": "A block is on the cable about 10 ms after its render began, about 1.5 ms before the same block is at the DAC. The buffer of the computer comes on top.",
+   "basis": "derived from base/bsp/chip/usb.c:2916"
+  },
+  {
+   "name": "USB audio, computer to FM-1",
+   "value": "About 23 ms: a ring of 11.6 ms and the two blocks.",
+   "basis": "derived from base/bsp/chip/usb.c:565, base/device/main_fm1.c:214"
+  },
+  {
+   "name": "Voices",
+   "value": "8: four synth voices for S1 to S4 together, one for each drum track.",
+   "basis": "terykons/synth/synth.h:7, terykons/synth/synth.h:11"
+  },
+  {
+   "name": "ECHO",
+   "value": "96 KiB, 1.11 s at most; a longer TIME is halved until it fits.",
+   "basis": "terykons/dsp/grav_fx.cpp:40, terykons/dsp/grav_fx.cpp:187; halving measured"
+  },
+  {
+   "name": "HALL",
+   "value": "43,264 bytes (21,632 samples of 16 bits).",
+   "basis": "terykons/dsp/grav_reverb.h:46"
+  },
+  {
+   "name": "WIDTH",
+   "value": "4 lines of 512 samples, 16-bit: 4 KiB.",
+   "basis": "terykons/dsp/grav_engine.c:146"
+  },
+  {
+   "name": "Headroom",
+   "value": "Float throughout, so nothing clips between the voice and the limiter. A full-velocity voice is set to 0.25 of full scale (-12 dB) before VOL, times the level of its engine (a kick peaked at -7 dB, measured); the limiter bends from -6 dB and never reaches full scale. Two loud voices reach it. USB is 6 dB lower into the same curve, so it bends only from a mix at full scale.",
+   "basis": "terykons/dsp/grav_engine.c:10, terykons/dsp/grav_engine.c:12, terykons/dsp/grav_engine.c:1253"
+  },
+  {
+   "name": "Where sound can clip or fold",
+   "value": "1. CHARACTER DRIVE and MASTER DRIVE, on purpose. 2. The lines of ECHO and WIDTH, at 2.0 (6 dB over full scale). 3. The metronome sum, clamped (terykons/app/render.c:149). 4. The computer's audio added after the limiter, not clamped (base/bsp/chip/usb.c:4053).",
+   "basis": "terykons/dsp/grav_fx.cpp:143, terykons/dsp/grav_engine.c:170"
+  },
+  {
+   "name": "Overload",
+   "value": "A voice is faded out in 2.9 ms. A block that comes too late is not put in at all: the DMA plays the old half again, whole (a crackle).",
+   "basis": "terykons/dsp/grav_engine.c:14, base/device/audio_commit.c:18, base/device/main_fm1.c:239"
+  }
+ ]
+}

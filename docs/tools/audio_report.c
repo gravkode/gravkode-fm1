@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MPL-2.0 */
 /* audio_report.c: what a rendered WAV measures, as JSON, for the demos' comparison page and the sound report.
  *   cc -O2 -o audio_report audio_report.c -lm
- *   audio_report FILE.wav [LEFT_CHANNEL]        (16 bit PCM, 2 or more channels; the pair at LEFT_CHANNEL, 0 first)
+ *   audio_report FILE.wav [LEFT_CHANNEL [RIGHT_CHANNEL]]   (16 bit PCM; channels from 0; the pair 0 and 1, or a mono one twice)
  *
  * Loudness after ITU-R BS.1770-4 / EBU R128 (K weighting worked out for the file's rate; gates at -70 LUFS and -10 LU;
  * short term 3 s, momentary 0.4 s, range EBU Tech 3342), true peak by 4 times oversampling (48 taps a phase), the
@@ -66,7 +66,7 @@ static uint32_t u32(const uint8_t *p) { return p[0] | p[1] << 8 | p[2] << 16 | (
 
 int main(int argc, char **argv)
 {
-    if (argc < 2) return fprintf(stderr, "audio_report FILE.wav [LEFT_CHANNEL]\n"), 2;
+    if (argc < 2) return fprintf(stderr, "audio_report FILE.wav [LEFT_CHANNEL [RIGHT_CHANNEL]]\n"), 2;
     FILE *f = fopen(argv[1], "rb");
     if (!f) return perror(argv[1]), 1;
     fseek(f, 0, SEEK_END); const long size = ftell(f); rewind(f);
@@ -84,9 +84,10 @@ int main(int argc, char **argv)
         at += 8 + (long)n + (n & 1u);
     }
     const uint32_t left = argc > 2 ? (uint32_t)atoi(argv[2]) : 0u;
-    if (!pcm || bits != 16u || channels < left + 2u || frames < 4096) return fprintf(stderr, "%s: no 16 bit pair\n", argv[1]), 1;
+    const uint32_t right = argc > 3 ? (uint32_t)atoi(argv[3]) : left + 1u;      /* (the same twice: a mono channel) */
+    if (!pcm || bits != 16u || channels <= left || channels <= right || frames < 4096) return fprintf(stderr, "%s: no 16 bit pair\n", argv[1]), 1;
     double *x[2]; for (int c = 0; c < 2; c++) x[c] = malloc((size_t)frames * sizeof(double));
-    for (long i = 0; i < frames; i++) for (int c = 0; c < 2; c++) x[c][i] = pcm[i * channels + left + (uint32_t)c] / 32768.;
+    for (long i = 0; i < frames; i++) for (int c = 0; c < 2; c++) x[c][i] = pcm[i * channels + (c ? right : left)] / 32768.;
 
     double peak = 0., sum = 0., dc[2] = {0, 0}, lr = 0., ll = 0., rr = 0.; long clipped = 0, jumps = 0; double jump = 0.;
     double low_lr = 0., low_ll = 0., low_rr = 0.;

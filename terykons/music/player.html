@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Terykons 1.7.0: сравнение демо</title>
+<style>
+:root{--bg:#090b10;--card:#11151d;--line:#232a36;--ink:#f3ead9;--mute:#9aa3b1;--amber:#ffa62b;--teal:#2fd3b8;--ember:#ff6a3d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Barlow","Avenir Next",system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 80px}h1{font-size:30px;line-height:1.1;margin:0 0 6px}p{margin:0 0 12px}.mute{color:var(--mute)}
+.styles{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 16px}button{font:600 15px/1 inherit;font-family:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px 16px;min-height:44px;cursor:pointer}
+button:hover{border-color:#46526a}button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#1b1204}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.vars button{min-width:92px}.vars button .fav{color:var(--ember);margin-left:6px}.big{background:var(--teal);color:#03211c;border-color:var(--teal);min-width:110px}
+canvas{display:block;width:100%;border-radius:8px;background:#0b0e14}#wave{height:120px;cursor:pointer;margin:16px 0 6px}#spec{height:170px}
+.time{font-variant-numeric:tabular-nums;color:var(--mute)}h2{font-size:22px;margin:0 0 4px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}@media(max-width:760px){.cols{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14.5px}th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}thead th{color:var(--mute);font-weight:600}td.on,th.on{color:var(--amber)}
+.eng{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.eng span{border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-size:13.5px}.eng b{margin-right:5px}
+label{display:flex;gap:8px;align-items:center;cursor:pointer}input[type=range]{width:120px}textarea{width:100%;min-height:70px;background:#0b0e14;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:14px/1.5 inherit}
+.spg img{width:100%;border-radius:8px;display:block}
+</style></head><body><main>
+<h1>Terykons 1.7.0: новые демо против прежних</h1>
+<p class="mute">Всё сыграно звуковым движком самой прошивки (USB 1–2, полный микс FM-1), без внешних плагинов и мастеринга. Клавиши: пробел — старт и стоп, 1–5 — вариант, стрелки — перемотка.</p>
+<div class="styles" id="styles" role="group" aria-label="Стиль"></div>
+<section class="panel"><h2 id="title"></h2><p class="mute" id="about"></p>
+<div class="row vars" id="vars" role="group" aria-label="Вариант"></div>
+<canvas id="wave" width="1040" height="120" aria-label="Форма волны, нажми для перемотки"></canvas>
+<div class="row"><button class="big" id="play">Старт</button><span class="time" id="time">0:00 / 0:00</span>
+<label><input type="checkbox" id="match" checked> выровнять громкость</label><label>Громкость <input type="range" id="vol" min="0" max="100" value="90"></label>
+<button id="fav">Выбрать этот вариант</button></div>
+<div class="eng" id="eng"></div></section>
+<div class="cols"><section class="panel"><h2>Спектр</h2><p class="mute">Жёлтая линия — текущий вариант, серая — прежнее демо. Уровни приведены к одной громкости.</p><canvas id="spec" width="500" height="170"></canvas></section>
+<section class="panel spg"><h2>Спектрограмма</h2><p class="mute">Время слева направо, частоты снизу вверх, 25 Гц — 16 кГц.</p><img id="spg" alt="Спектрограмма текущего варианта"></section></div>
+<section class="panel" style="margin-top:18px"><h2>Измерения</h2><div style="overflow-x:auto"><table id="tab"></table></div>
+<p class="mute" style="margin-top:10px">Нагрузка в таблице — оценка по прежним замерам на FM-1. Настоящую измерим на приборе, когда разрешишь.</p></section>
+<section class="panel" style="margin-top:18px"><h2>Твой выбор</h2><p class="mute">Нажимай «Выбрать этот вариант» в каждом стиле, потом скопируй строку и пришли мне.</p><textarea id="choice" readonly></textarea><div class="row" style="margin-top:8px"><button id="copy">Скопировать</button></div></section>
+</main><script>
+const D=/*DATA*/[];const $=i=>document.getElementById(i);const styles=[...new Set(D.map(d=>d.style))];let st=styles[0],cur=null,playing=false;
+let fav={};try{fav=JSON.parse(localStorage.getItem('tk17')||'{}')}catch(e){}
+const A=new Map();function audio(d){if(!A.has(d.file)){const a=new Audio();a.preload='auto';a.src=d.file;a.addEventListener('ended',()=>{if(a===audio(cur)){a.currentTime=0;a.play()}});A.set(d.file,a)}return A.get(d.file)}
+const of=s=>D.filter(d=>d.style===s);const name=v=>v==='ORIG'?'Прежнее':v==='SONG'?'Песня':'Вариант '+v;const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+function level(){const v=$('vol').value/100;const min=Math.min(...of(st).map(d=>d.mix.lufs_i));for(const d of of(st))audio(d).volume=Math.min(1,v*v*($('match').checked?Math.pow(10,(min-d.mix.lufs_i)/20):1))}
+function pick(d){const was=cur&&cur.style===d.style?audio(cur).currentTime:0;if(cur)audio(cur).pause();cur=d;const a=audio(d);level();const go=()=>{const m=a.duration||1;if(Math.abs(a.currentTime-was%m)>.03)a.currentTime=was%m;if(playing)a.play()};if(a.readyState>0)go();else a.addEventListener('loadedmetadata',go,{once:true});for(const x of of(st))audio(x);draw()}
+function style(s){st=s;const l=of(s);pick(l.find(d=>d.variant==='A')||l[0])}
+function draw(){$('styles').innerHTML='';for(const s of styles){const b=document.createElement('button');b.textContent=s+(fav[s]?' ✓':'');b.setAttribute('aria-pressed',s===st);b.onclick=()=>style(s);$('styles').append(b)}
+$('vars').innerHTML='';for(const d of of(st)){const b=document.createElement('button');b.innerHTML=name(d.variant)+(fav[st]===d.variant?'<span class="fav">♥</span>':'');b.setAttribute('aria-pressed',d===cur);b.onclick=()=>pick(d);$('vars').append(b)}
+$('title').textContent=`${cur.style} · ${cur.title} · ${name(cur.variant)}`;$('about').textContent=cur.about||'';$('fav').textContent=fav[st]===cur.variant?'Выбрано':'Выбрать этот вариант';
+$('eng').innerHTML=`<span><b>${cur.bpm}</b>BPM</span>`+Object.entries(cur.engines||{}).map(([t,e])=>`<span><b>${t}</b>${e.join(', ')}</span>`).join('');$('spg').src=cur.png;table();spec();wave();
+$('choice').value=styles.map(s=>`${s}: ${fav[s]?name(fav[s]):'—'}`).join('\n')}
+function table(){const l=of(st),R=[['Громкость, LUFS',d=>d.mix.lufs_i.toFixed(1)],['Громкость за 3 с, макс.',d=>d.mix.lufs_s_max.toFixed(1)],['Диапазон громкости, LU',d=>d.mix.lra.toFixed(1)],['True peak, dBTP',d=>d.mix.true_peak_db.toFixed(1)],['Пик, dBFS',d=>d.mix.peak_db.toFixed(1)],['RMS, dBFS',d=>d.mix.rms_db.toFixed(1)],['Крест-фактор, dB',d=>d.mix.crest_db.toFixed(1)],['Стереокорреляция',d=>d.mix.correlation.toFixed(2)],['Корреляция ниже 150 Гц',d=>d.mix.correlation_low.toFixed(2)],['Центр спектра, Гц',d=>d.mix.centroid_hz.toFixed(0)],['Клиппированные сэмплы',d=>d.mix.clipped],['DC, максимум',d=>Math.max(Math.abs(d.mix.dc_l),Math.abs(d.mix.dc_r)).toFixed(4)],['Нагрузка FM-1, оценка',d=>d.load?d.load+' %':'67 % (замер)']];
+$('tab').innerHTML='<thead><tr><th></th>'+l.map(d=>`<th class="${d===cur?'on':''}">${name(d.variant)}</th>`).join('')+'</tr></thead><tbody>'+R.map(([n,f])=>`<tr><td>${n}</td>${l.map(d=>`<td class="${d===cur?'on':''}">${f(d)}</td>`).join('')}</tr>`).join('')+'</tbody>'}
+function spec(){const c=$('spec'),x=c.getContext('2d'),W=c.width,H=c.height;x.clearRect(0,0,W,H);x.strokeStyle='#232a36';x.fillStyle='#77808f';x.font='12px sans-serif';for(const f of[50,100,200,500,1000,2000,5000,10000]){const p=Math.log(f/20)/Math.log(1000)*W;x.beginPath();x.moveTo(p,0);x.lineTo(p,H-16);x.stroke();x.fillText(f<1000?f:f/1000+'k',p-8,H-3)}
+const line=(d,col,w)=>{const s=d.mix.spectrum,m=Math.max(...s);x.strokeStyle=col;x.lineWidth=w;x.beginPath();s.forEach((v,i)=>{const X=(i+.5)/s.length*W,Y=Math.min(H-18,(m-v)/60*(H-18)+4);i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke();x.lineWidth=1};const o=of(st).find(d=>d.variant==='ORIG');if(o&&o!==cur)line(o,'#6b7483',1.5);line(cur,'#ffa62b',2.5)}
+function wave(){const c=$('wave'),x=c.getContext('2d'),W=c.width,H=c.height,w=cur.mix.wave,a=audio(cur),p=(a.currentTime||0)/(a.duration||cur.seconds||1);x.clearRect(0,0,W,H);const g=$('match').checked?Math.pow(10,(-20-cur.mix.lufs_i)/20):1,b=W/w.length;w.forEach((v,i)=>{const h=Math.max(2,Math.min(H,v*g*H));x.fillStyle=i/w.length<p?'#ffa62b':'#3b4558';x.fillRect(i*b,(H-h)/2,Math.max(1,b-1),h)});$('time').textContent=`${fmt(a.currentTime||0)} / ${fmt(a.duration||cur.seconds||0)}`}
+function toggle(){const a=audio(cur);playing=!playing;playing?a.play():a.pause();$('play').textContent=playing?'Стоп':'Старт'}
+$('play').onclick=toggle;$('match').onchange=()=>{level();wave()};$('vol').oninput=level;$('wave').onclick=e=>{const r=$('wave').getBoundingClientRect(),a=audio(cur);a.currentTime=(e.clientX-r.left)/r.width*(a.duration||0);wave()};
+$('fav').onclick=()=>{fav[st]=fav[st]===cur.variant?undefined:cur.variant;localStorage.setItem('tk17',JSON.stringify(fav));draw()};$('copy').onclick=()=>{navigator.clipboard?.writeText($('choice').value).then(()=>{$('copy').textContent='Скопировано'},()=>$('choice').select())||$('choice').select()};
+addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;const l=of(st);if(e.code==='Space'){e.preventDefault();if(e.target.tagName==='BUTTON')e.target.blur();toggle()}else if(/^[1-9]$/.test(e.key)&&l[e.key-1])pick(l[e.key-1]);else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){if(e.target.type==='range')return;const a=audio(cur);a.currentTime=Math.max(0,a.currentTime+(e.key==='ArrowRight'?5:-5))}});
+(function tick(){if(playing)wave();requestAnimationFrame(tick)})();style(st);
+</script></body></html>
