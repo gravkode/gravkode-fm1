@@ -1,0 +1,3851 @@
+{
+ "made_by": "docs/tools/dump_data.py",
+ "about": "Every sound engine, from the firmware's own tables. 'cost': 1 light .. 5 heavy, a guide ALGO's splash shows (measured on the simulator against WAVESHAPE's 3). 'gain': the level it is brought to the others with. 'ram_bytes_host': what its Init takes of a voice's 16384 bytes, counted in the simulator (8-byte pointers). 'pages': what EDIT shows, in order.",
+ "counts": {
+  "engines": 27,
+  "synth_tracks": 24,
+  "drum_tracks": 6,
+  "both": 3,
+  "fm_patches": 96
+ },
+ "polyphony": {
+  "synth_voices_shared_by_S1_S4": 4,
+  "voices_a_drum_track": 1,
+  "source": ["terykons/synth/synth.h:7", "terykons/synth/synth.h:9"]
+ },
+ "new_fm1_tracks": [
+  {
+   "track": "S1",
+   "engine": "WAVESHAPE",
+   "knobs": [65, 50, 75],
+   "voices": 1
+  },
+  {
+   "track": "S2",
+   "engine": "VA VCF",
+   "knobs": [65, 50, 75],
+   "voices": 1
+  },
+  {
+   "track": "S3",
+   "engine": "CHORDS",
+   "knobs": [65, 50, 75],
+   "voices": 1
+  },
+  {
+   "track": "S4",
+   "engine": "STRING",
+   "knobs": [65, 50, 75],
+   "voices": 1
+  },
+  {
+   "track": "D1",
+   "engine": "KICK",
+   "knobs": [40, 55, 0],
+   "tune": 50,
+   "shape": [100, 60, 0],
+   "note": 36
+  },
+  {
+   "track": "D2",
+   "engine": "SNARE",
+   "knobs": [50, 50, 0],
+   "tune": 50,
+   "shape": [50, 0, 100],
+   "note": 55
+  },
+  {
+   "track": "D3",
+   "engine": "HI-HAT",
+   "knobs": [85, 25, 100],
+   "tune": 50,
+   "shape": [50, 0, 100],
+   "note": 60
+  },
+  {
+   "track": "D4",
+   "engine": "HI-HAT",
+   "knobs": [85, 70, 100],
+   "tune": 50,
+   "shape": [50, 0, 100],
+   "note": 60
+  }
+ ],
+ "engines": [
+  {
+   "id": 0,
+   "enum": "GRAV_ENGINE_WAVESHAPING",
+   "name": "WAVESHAPE",
+   "tracks": "synth",
+   "algo_place": {
+    "synth": 2
+   },
+   "synthesis": "waveshaping: an asymmetric triangle through a waveshaper and a wavefolder",
+   "notes": {
+    "mode": "FREE",
+    "means": "sounds for as long as the note is held; ENV alone shapes it",
+    "own_envelope": false
+   },
+   "cost": 3,
+   "gain": 1.0,
+   "ram_bytes_host": 0,
+   "osc_knobs": {
+    "K1": "FOLD",
+    "K2": "ASYMMETRY",
+    "K3": "CURVE"
+   },
+   "osc_defaults": [65, 50, 75],
+   "own_controls": [
+    {
+     "page": "SHAPE",
+     "knob": "K1",
+     "name": "AUX FOLD",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K2",
+     "name": "BIAS",
+     "kind": "signed"
+    }
+   ],
+   "pages": [
+    {
+     "place": 1,
+     "name": "OSC",
+     "knobs": ["FOLD", "ASYMMETRY", "CURVE", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "SHAPE",
+     "knobs": ["AUX FOLD", "BIAS", "--"]
+    },
+    {
+     "place": 3,
+     "name": "FILTER",
+     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
+    },
+    {
+     "place": 4,
+     "name": "FLT MOD",
+     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
+    },
+    {
+     "place": 5,
+     "name": "CHARACTER",
+     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
+    },
+    {
+     "place": 6,
+     "name": "SUB",
+     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
+    },
+    {
+     "place": 7,
+     "name": "UNISON",
+     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
+    },
+    {
+     "place": 8,
+     "name": "OUTPUT",
+     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
+    }
+   ],
+   "factory_sounds": {
+    "synth": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "OLHYNKA", "KRAMATORSK", "MAKIIVKA"],
+      "Club": ["C BUNHE"],
+      "Warm": ["W BUNHE"],
+      "Industrial": ["I BUNHE"]
+     }
+    }
+   },
+   "source": {
+    "table": "terykons/dsp/grav_plaits.cpp:70",
+    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "dsp": "terykons/vendor/plaits/dsp/engine/waveshaping_engine.cc:67"
+   }
+  },
+  {
+   "id": 1,
+   "enum": "GRAV_ENGINE_FM",
+   "name": "FM 2-OP",
+   "tracks": "synth",
+   "algo_place": {
+    "synth": 3
+   },
+   "synthesis": "two-operator FM with feedback",
+   "notes": {
+    "mode": "FREE",
+    "means": "sounds for as long as the note is held; ENV alone shapes it",
+    "own_envelope": false
+   },
+   "cost": 5,
+   "gain": 1.0,
+   "ram_bytes_host": 0,
+   "osc_knobs": {
+    "K1": "INDEX",
+    "K2": "FEEDBACK",
+    "K3": "RATIO"
+   },
+   "osc_defaults": [65, 50, 75],
+   "own_controls": [
+    {
+     "page": "SHAPE",
+     "knob": "K1",
+     "name": "FINE",
+     "kind": "signed"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K2",
+     "name": "PHASE FB",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K3",
+     "name": "AMP FB",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K4",
+     "name": "SUB INDEX",
+     "kind": "auto"
+    }
+   ],
+   "pages": [
+    {
+     "place": 1,
+     "name": "OSC",
+     "knobs": ["INDEX", "FEEDBACK", "RATIO", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "SHAPE",
+     "knobs": ["FINE", "PHASE FB", "AMP FB", "SUB INDEX"]
+    },
+    {
+     "place": 3,
+     "name": "FILTER",
+     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
+    },
+    {
+     "place": 4,
+     "name": "FLT MOD",
+     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
+    },
+    {
+     "place": 5,
+     "name": "CHARACTER",
+     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
+    },
+    {
+     "place": 6,
+     "name": "SUB",
+     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
+    },
+    {
+     "place": 7,
+     "name": "UNISON",
+     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
+    },
+    {
+     "place": 8,
+     "name": "OUTPUT",
+     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
+    }
+   ],
+   "factory_sounds": {
+    "synth": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "SVIATOHIRSK", "SHAKHTARSK", "MARIUPOL"],
+      "Club": ["C PISKY"],
+      "Warm": ["W PISKY"],
+      "Industrial": ["I PISKY"]
+     }
+    }
+   },
+   "source": {
+    "table": "terykons/dsp/grav_plaits.cpp:71",
+    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "dsp": "terykons/vendor/plaits/dsp/engine/fm_engine.cc:63"
+   }
+  },
+  {
+   "id": 2,
+   "enum": "GRAV_ENGINE_VIRTUAL_ANALOG",
+   "name": "ANALOG",
+   "tracks": "synth",
+   "algo_place": {
+    "synth": 1
+   },
+   "synthesis": "virtual analog: a pulse with hard sync and a variable saw, detuned",
+   "notes": {
+    "mode": "FREE",
+    "means": "sounds for as long as the note is held; ENV alone shapes it",
+    "own_envelope": false
+   },
+   "cost": 2,
+   "gain": 1.0,
+   "ram_bytes_host": 96,
+   "osc_knobs": {
+    "K1": "SQUARE",
+    "K2": "SAW",
+    "K3": "DETUNE"
+   },
+   "osc_defaults": [65, 50, 75],
+   "own_controls": [
+    {
+     "page": "SHAPE",
+     "knob": "K1",
+     "name": "PULSE",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K2",
+     "name": "SYNC",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K3",
+     "name": "SAW SHAPE",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K4",
+     "name": "SAW LEVEL",
+     "kind": "auto"
+    },
+    {
+     "page": "DETAIL",
+     "knob": "K1",
+     "name": "SQR LEVEL",
+     "kind": "auto"
+    },
+    {
+     "page": "DETAIL",
+     "knob": "K2",
+     "name": "AUX SYNC",
+     "kind": "auto"
+    }
+   ],
+   "pages": [
+    {
+     "place": 1,
+     "name": "OSC",
+     "knobs": ["SQUARE", "SAW", "DETUNE", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "SHAPE",
+     "knobs": ["PULSE", "SYNC", "SAW SHAPE", "SAW LEVEL"]
+    },
+    {
+     "place": 3,
+     "name": "DETAIL",
+     "knobs": ["SQR LEVEL", "AUX SYNC", "--"]
+    },
+    {
+     "place": 4,
+     "name": "FILTER",
+     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
+    },
+    {
+     "place": 5,
+     "name": "FLT MOD",
+     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
+    },
+    {
+     "place": 6,
+     "name": "CHARACTER",
+     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
+    },
+    {
+     "place": 7,
+     "name": "SUB",
+     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
+    },
+    {
+     "place": 8,
+     "name": "UNISON",
+     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
+    },
+    {
+     "place": 9,
+     "name": "OUTPUT",
+     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
+    }
+   ],
+   "factory_sounds": {
+    "synth": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "DRUZHKIVKA", "DEBALTSEVE", "SIVERSK"],
+      "Club": ["C DONSKE"],
+      "Warm": ["W DONSKE"],
+      "Industrial": ["I DONSKE"]
+     }
+    }
+   },
+   "source": {
+    "table": "terykons/dsp/grav_plaits.cpp:72",
+    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "dsp": "terykons/vendor/plaits/dsp/engine/virtual_analog_engine.cc:81"
+   }
+  },
+  {
+   "id": 3,
+   "enum": "GRAV_ENGINE_MODAL",
+   "name": "MODAL",
+   "tracks": "synth",
+   "algo_place": {
+    "synth": 13
+   },
+   "synthesis": "physical model: a bank of resonators (bars, plates, bells) struck or excited by noise",
+   "notes": {
+    "mode": "BOWED",
+    "means": "struck by the note, then kept excited while it is held; rings on by itself once let go",
+    "own_envelope": false
+   },
+   "cost": 4,
+   "gain": 0.16,
+   "ram_bytes_host": 96,
+   "osc_knobs": {
+    "K1": "EXCITE",
+    "K2": "DECAY",
+    "K3": "MATERIAL"
+   },
+   "osc_defaults": [65, 50, 75],
+   "own_controls": [
+    {
+     "page": "SHAPE",
+     "knob": "K1",
+     "name": "DENSITY",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K2",
+     "name": "CUTOFF",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K3",
+     "name": "EXCITE Q",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K4",
+     "name": "ACCENT",
+     "kind": "auto"
+    }
+   ],
+   "pages": [
+    {
+     "place": 1,
+     "name": "OSC",
+     "knobs": ["EXCITE", "DECAY", "MATERIAL", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "SHAPE",
+     "knobs": ["DENSITY", "CUTOFF", "EXCITE Q", "ACCENT"]
+    },
+    {
+     "place": 3,
+     "name": "FILTER",
+     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
+    },
+    {
+     "place": 4,
+     "name": "FLT MOD",
+     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
+    },
+    {
+     "place": 5,
+     "name": "CHARACTER",
+     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
+    },
+    {
+     "place": 6,
+     "name": "SUB",
+     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
+    },
+    {
+     "place": 7,
+     "name": "UNISON",
+     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
+    },
+    {
+     "place": 8,
+     "name": "OUTPUT",
+     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
+    }
+   ],
+   "factory_sounds": {
+    "synth": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "LYMAN", "YENAKIIEVE", "KOSTIANTYNIVKA"],
+      "Club": ["C KARLIVKA"],
+      "Warm": ["W KARLIVKA"],
+      "Industrial": ["I KARLIVKA"]
+     }
+    }
+   },
+   "source": {
+    "table": "terykons/dsp/grav_plaits.cpp:73",
+    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "dsp": "terykons/vendor/plaits/dsp/engine/modal_engine.cc:51"
+   }
+  },
+  {
+   "id": 4,
+   "enum": "GRAV_ENGINE_GRAIN",
+   "name": "GRAIN",
+   "tracks": "synth",
+   "algo_place": {
+    "synth": 4
+   },
+   "synthesis": "granular formants: windowed sines restarted by the carrier (VOSIM, Pulsar, Z oscillator)",
+   "notes": {
+    "mode": "FREE",
+    "means": "sounds for as long as the note is held; ENV alone shapes it",
+    "own_envelope": false
+   },
+   "cost": 3,
+   "gain": 1.75,
+   "ram_bytes_host": 0,
+   "osc_knobs": {
+    "K1": "FORMANT",
+    "K2": "WIDTH",
+    "K3": "RATIO"
+   },
+   "osc_defaults": [65, 50, 75],
+   "own_controls": [
+    {
+     "page": "SHAPE",
+     "knob": "K1",
+     "name": "BLEED",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K2",
+     "name": "FORMANT 2",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K3",
+     "name": "BALANCE",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K4",
+     "name": "Z CUTOFF",
+     "kind": "auto"
+    },
+    {
+     "page": "DETAIL",
+     "knob": "K1",
+     "name": "Z SHAPE",
+     "kind": "auto"
+    },
+    {
+     "page": "DETAIL",
+     "knob": "K2",
+     "name": "Z FORMANT",
+     "kind": "auto"
+    }
+   ],
+   "pages": [
+    {
+     "place": 1,
+     "name": "OSC",
+     "knobs": ["FORMANT", "WIDTH", "RATIO", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "SHAPE",
+     "knobs": ["BLEED", "FORMANT 2", "BALANCE", "Z CUTOFF"]
+    },
+    {
+     "place": 3,
+     "name": "DETAIL",
+     "knobs": ["Z SHAPE", "Z FORMANT", "--"]
+    },
+    {
+     "place": 4,
+     "name": "FILTER",
+     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
+    },
+    {
+     "place": 5,
+     "name": "FLT MOD",
+     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
+    },
+    {
+     "place": 6,
+     "name": "CHARACTER",
+     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
+    },
+    {
+     "place": 7,
+     "name": "SUB",
+     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
+    },
+    {
+     "place": 8,
+     "name": "UNISON",
+     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
+    },
+    {
+     "place": 9,
+     "name": "OUTPUT",
+     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
+    }
+   ],
+   "factory_sounds": {
+    "synth": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "HRANITNE", "VOLNOVAKHA", "DOKUCHAIEVSK"],
+      "Club": ["C URZUF"],
+      "Warm": ["W URZUF"],
+      "Industrial": ["I URZUF"]
+     }
+    }
+   },
+   "source": {
+    "table": "terykons/dsp/grav_plaits.cpp:74",
+    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "dsp": "terykons/vendor/plaits/dsp/engine/grain_engine.cc:65"
+   }
+  },
+  {
+   "id": 5,
+   "enum": "GRAV_ENGINE_ADDITIVE",
+   "name": "ADDITIVE",
+   "tracks": "synth",
+   "algo_place": {
+    "synth": 5
+   },
+   "synthesis": "additive: 24 harmonics and, on AUX, 8 organ harmonics",
+   "notes": {
+    "mode": "FREE",
+    "means": "sounds for as long as the note is held; ENV alone shapes it",
+    "own_envelope": false
+   },
+   "cost": 4,
+   "gain": 1.55,
+   "ram_bytes_host": 144,
+   "osc_knobs": {
+    "K1": "PEAK",
+    "K2": "SHAPE",
+    "K3": "BUMPS"
+   },
+   "osc_defaults": [65, 50, 75],
+   "own_controls": [
+    {
+     "page": "SHAPE",
+     "knob": "K1",
+     "name": "SLOPE",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K2",
+     "name": "EVEN",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K3",
+     "name": "ODD",
+     "kind": "auto"
+    }
+   ],
+   "pages": [
+    {
+     "place": 1,
+     "name": "OSC",
+     "knobs": ["PEAK", "SHAPE", "BUMPS", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "SHAPE",
+     "knobs": ["SLOPE", "EVEN", "ODD"]
+    },
+    {
+     "place": 3,
+     "name": "FILTER",
+     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
+    },
+    {
+     "place": 4,
+     "name": "FLT MOD",
+     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
+    },
+    {
+     "place": 5,
+     "name": "CHARACTER",
+     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
+    },
+    {
+     "place": 6,
+     "name": "SUB",
+     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
+    },
+    {
+     "place": 7,
+     "name": "UNISON",
+     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
+    },
+    {
+     "place": 8,
+     "name": "OUTPUT",
+     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
+    }
+   ],
+   "factory_sounds": {
+    "synth": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "DOLYNA", "KAMIANKA", "SVITLODARSK"],
+      "Club": ["C KODEMA"],
+      "Warm": ["W KODEMA"],
+      "Industrial": ["I KODEMA"]
+     }
+    }
+   },
+   "source": {
+    "table": "terykons/dsp/grav_plaits.cpp:75",
+    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "dsp": "terykons/vendor/plaits/dsp/engine/additive_engine.cc:120"
+   }
+  },
+  {
+   "id": 6,
+   "enum": "GRAV_ENGINE_WAVETABLE",
+   "name": "WAVETABLE",
+   "tracks": "synth",
+   "algo_place": {
+    "synth": 6
+   },
+   "synthesis": "wavetable: 8 by 8 waves in 8 banks, crossfaded on three axes",
+   "notes": {
+    "mode": "FREE",
+    "means": "sounds for as long as the note is held; ENV alone shapes it",
+    "own_envelope": false
+   },
+   "cost": 3,
+   "gain": 1.7,
+   "ram_bytes_host": 512,
+   "osc_knobs": {
+    "K1": "ROW",
+    "K2": "COLUMN",
+    "K3": "BANK"
+   },
+   "osc_defaults": [65, 50, 75],
+   "own_controls": [
+    {
+     "page": "SHAPE",
+     "knob": "K1",
+     "name": "STEPPED",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K2",
+     "name": "SLEW",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K3",
+     "name": "PHASE",
+     "kind": "auto"
+    }
+   ],
+   "pages": [
+    {
+     "place": 1,
+     "name": "OSC",
+     "knobs": ["ROW", "COLUMN", "BANK", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "SHAPE",
+     "knobs": ["STEPPED", "SLEW", "PHASE"]
+    },
+    {
+     "place": 3,
+     "name": "FILTER",
+     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
+    },
+    {
+     "place": 4,
+     "name": "FLT MOD",
+     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
+    },
+    {
+     "place": 5,
+     "name": "CHARACTER",
+     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
+    },
+    {
+     "place": 6,
+     "name": "SUB",
+     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
+    },
+    {
+     "place": 7,
+     "name": "UNISON",
+     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
+    },
+    {
+     "place": 8,
+     "name": "OUTPUT",
+     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
+    }
+   ],
+   "factory_sounds": {
+    "synth": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "AMVROSIIVKA", "BAKHMUT", "CHASIV YAR"],
+      "Club": ["C BERDYCHI"],
+      "Warm": ["W BERDYCHI"],
+      "Industrial": ["I BERDYCHI"]
+     }
+    }
+   },
+   "source": {
+    "table": "terykons/dsp/grav_plaits.cpp:76",
+    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "dsp": "terykons/vendor/plaits/dsp/engine/wavetable_engine.cc:116"
+   }
+  },
+  {
+   "id": 7,
+   "enum": "GRAV_ENGINE_CHORDS",
+   "name": "CHORDS",
+   "tracks": "synth",
+   "algo_place": {
+    "synth": 7
+   },
+   "synthesis": "four-note chords from one note: divide-down organ to wavetable",
+   "notes": {
+    "mode": "FREE",
+    "means": "sounds for as long as the note is held; ENV alone shapes it",
+    "own_envelope": false
+   },
+   "cost": 3,
+   "gain": 1.0,
+   "ram_bytes_host": 236,
+   "osc_knobs": {
+    "K1": "INVERSION",
+    "K2": "WAVE",
+    "K3": "CHORD"
+   },
+   "osc_defaults": [65, 50, 75],
+   "own_controls": [
+    {
+     "page": "SHAPE",
+     "knob": "K1",
+     "name": "REGIST",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K2",
+     "name": "TABLE MIX",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K3",
+     "name": "VOICE 1",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K4",
+     "name": "VOICE 2",
+     "kind": "auto"
+    },
+    {
+     "page": "DETAIL",
+     "knob": "K1",
+     "name": "VOICE 3",
+     "kind": "auto"
+    },
+    {
+     "page": "DETAIL",
+     "knob": "K2",
+     "name": "VOICE 4",
+     "kind": "auto"
+    },
+    {
+     "page": "DETAIL",
+     "knob": "K3",
+     "name": "VOICE 5",
+     "kind": "auto"
+    }
+   ],
+   "pages": [
+    {
+     "place": 1,
+     "name": "OSC",
+     "knobs": ["INVERSION", "WAVE", "CHORD", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "SHAPE",
+     "knobs": ["REGIST", "TABLE MIX", "VOICE 1", "VOICE 2"]
+    },
+    {
+     "place": 3,
+     "name": "DETAIL",
+     "knobs": ["VOICE 3", "VOICE 4", "VOICE 5"]
+    },
+    {
+     "place": 4,
+     "name": "FILTER",
+     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
+    },
+    {
+     "place": 5,
+     "name": "FLT MOD",
+     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
+    },
+    {
+     "place": 6,
+     "name": "CHARACTER",
+     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
+    },
+    {
+     "place": 7,
+     "name": "SUB",
+     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
+    },
+    {
+     "place": 8,
+     "name": "UNISON",
+     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
+    },
+    {
+     "place": 9,
+     "name": "OUTPUT",
+     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
+    }
+   ],
+   "factory_sounds": {
+    "synth": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "OLEKSANDRIVKA", "MARINKA", "SHYROKYNE"],
+      "Club": ["C LUHANSKE"],
+      "Warm": ["W LUHANSKE"],
+      "Industrial": ["I LUHANSKE"]
+     }
+    }
+   },
+   "source": {
+    "table": "terykons/dsp/grav_plaits.cpp:77",
+    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "dsp": "terykons/vendor/plaits/dsp/engine/chord_engine.cc:111"
+   }
+  },
+  {
+   "id": 8,
+   "enum": "GRAV_ENGINE_SPEECH",
+   "name": "SPEECH",
+   "tracks": "synth",
+   "algo_place": {
+    "synth": 8
+   },
+   "synthesis": "speech: formant vowels, SAM, LPC phonemes and words",
+   "notes": {
+    "mode": "GATE",
+    "means": "struck by the note; its own envelope or its patch's ends it, ENV over it",
+    "own_envelope": false,
+    "remark": "a word (a word bank) has an envelope of its own: the voice ends with it"
+   },
+   "cost": 1,
+   "gain": 2.0,
+   "ram_bytes_host": 14656,
+   "osc_knobs": {
+    "K1": "SPECIES",
+    "K2": "PHONEME",
+    "K3": "BANK"
+   },
+   "osc_defaults": [65, 50, 75],
+   "own_controls": [
+    {
+     "page": "SHAPE",
+     "knob": "K1",
+     "name": "SPEED",
+     "kind": "signed"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K2",
+     "name": "PROSODY",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K3",
+     "name": "REPLAY",
+     "kind": "bool"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K4",
+     "name": "WORD BANK",
+     "kind": "step"
+    }
+   ],
+   "pages": [
+    {
+     "place": 1,
+     "name": "OSC",
+     "knobs": ["SPECIES", "PHONEME", "BANK", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "SHAPE",
+     "knobs": ["SPEED", "PROSODY", "REPLAY", "WORD BANK"]
+    },
+    {
+     "place": 3,
+     "name": "FILTER",
+     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
+    },
+    {
+     "place": 4,
+     "name": "FLT MOD",
+     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
+    },
+    {
+     "place": 5,
+     "name": "CHARACTER",
+     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
+    },
+    {
+     "place": 6,
+     "name": "SUB",
+     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
+    },
+    {
+     "place": 7,
+     "name": "UNISON",
+     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
+    },
+    {
+     "place": 8,
+     "name": "OUTPUT",
+     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
+    }
+   ],
+   "factory_sounds": {
+    "synth": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "YALTA", "HORLIVKA", "SLOVIANSK"],
+      "Club": ["C RAISKE"],
+      "Warm": ["W RAISKE"],
+      "Industrial": ["I RAISKE"]
+     },
+     "not_in_the_browser": ["SHEVCHENKO"]
+    }
+   },
+   "k3_banks": [
+    {
+     "name": "VOWELS",
+     "from_k3": 0,
+     "words": []
+    },
+    {
+     "name": "SAM",
+     "from_k3": 9,
+     "words": []
+    },
+    {
+     "name": "LPC",
+     "from_k3": 26,
+     "words": []
+    },
+    {
+     "name": "COLORS",
+     "from_k3": 44,
+     "words": ["RED", "ORANGE", "YELLOW", "GREEN", "BLUE", "INDIGO", "VIOLET"]
+    },
+    {
+     "name": "NUMBERS",
+     "from_k3": 54,
+     "words": ["ZERO", "ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE", "TEN"]
+    },
+    {
+     "name": "LETTERS",
+     "from_k3": 64,
+     "words": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"]
+    },
+    {
+     "name": "NATO",
+     "from_k3": 74,
+     "words": ["ALPHA", "BRAVO", "CHARLIE", "DELTA", "ECHO", "FOXTROT", "GOLF", "HOTEL", "INDIA", "JULIET", "KILO", "LIMA", "MIKE", "NOVEMBER", "OSCAR", "PAPA", "QUEBEC", "ROMEO", "SIERRA", "TANGO", "UNIFORM", "VICTOR", "WHISKEY", "XRAY", "YANKEE", "ZULU"]
+    },
+    {
+     "name": "SYNTH",
+     "from_k3": 84,
+     "words": ["ANALOG", "CIRCUIT", "CLOCK", "CONTROL", "DIGITAL", "ELECTRONIC", "FILTER", "FREQUENCY", "GENERATOR", "INSTRUMENT", "KNOB", "MACHINE", "MODULAR", "MODULATOR", "OPERATOR", "OSCILLATOR", "PATCH", "SEQUENCER", "SYNTHESIZER", "VCA", "VOLTAGE", "WAVEFORM"]
+    }
+   ],
+   "word_bank": [
+    {
+     "value": 0,
+     "name": "LPC",
+     "words": []
+    },
+    {
+     "value": 1,
+     "name": "COLORS",
+     "words": ["RED", "ORANGE", "YELLOW", "GREEN", "BLUE", "INDIGO", "VIOLET"]
+    },
+    {
+     "value": 2,
+     "name": "NUMBERS",
+     "words": ["ZERO", "ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE", "TEN"]
+    },
+    {
+     "value": 3,
+     "name": "LETTERS",
+     "words": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"]
+    },
+    {
+     "value": 4,
+     "name": "NATO",
+     "words": ["ALPHA", "BRAVO", "CHARLIE", "DELTA", "ECHO", "FOXTROT", "GOLF", "HOTEL", "INDIA", "JULIET", "KILO", "LIMA", "MIKE", "NOVEMBER", "OSCAR", "PAPA", "QUEBEC", "ROMEO", "SIERRA", "TANGO", "UNIFORM", "VICTOR", "WHISKEY", "XRAY", "YANKEE", "ZULU"]
+    },
+    {
+     "value": 5,
+     "name": "SYNTH",
+     "words": ["ANALOG", "CIRCUIT", "CLOCK", "CONTROL", "DIGITAL", "ELECTRONIC", "FILTER", "FREQUENCY", "GENERATOR", "INSTRUMENT", "KNOB", "MACHINE", "MODULAR", "MODULATOR", "OPERATOR", "OSCILLATOR", "PATCH", "SEQUENCER", "SYNTHESIZER", "VCA", "VOLTAGE", "WAVEFORM"]
+    },
+    {
+     "value": 6,
+     "name": "TERYKONS",
+     "words": ["UKRAINE", "WIN", "GRAVCODE", "DEVELOPMENT"]
+    }
+   ],
+   "source": {
+    "table": "terykons/dsp/grav_plaits.cpp:78",
+    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "dsp": "terykons/vendor/plaits/dsp/engine/speech_engine.cc:62"
+   }
+  },
+  {
+   "id": 9,
+   "enum": "GRAV_ENGINE_SWARM",
+   "name": "SWARM",
+   "tracks": "synth",
+   "algo_place": {
+    "synth": 9
+   },
+   "synthesis": "a swarm of eight enveloped saws and sines",
+   "notes": {
+    "mode": "FREE",
+    "means": "sounds for as long as the note is held; ENV alone shapes it",
+    "own_envelope": false
+   },
+   "cost": 3,
+   "gain": 4.5,
+   "ram_bytes_host": 512,
+   "osc_knobs": {
+    "K1": "DENSITY",
+    "K2": "LENGTH",
+    "K3": "RANDOM"
+   },
+   "osc_defaults": [65, 50, 75],
+   "own_controls": [
+    {
+     "page": "SHAPE",
+     "knob": "K1",
+     "name": "BURST",
+     "kind": "bool"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K2",
+     "name": "GRAIN TUNE",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K3",
+     "name": "LINEAR FM",
+     "kind": "auto"
+    }
+   ],
+   "pages": [
+    {
+     "place": 1,
+     "name": "OSC",
+     "knobs": ["DENSITY", "LENGTH", "RANDOM", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "SHAPE",
+     "knobs": ["BURST", "GRAIN TUNE", "LINEAR FM"]
+    },
+    {
+     "place": 3,
+     "name": "FILTER",
+     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
+    },
+    {
+     "place": 4,
+     "name": "FLT MOD",
+     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
+    },
+    {
+     "place": 5,
+     "name": "CHARACTER",
+     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
+    },
+    {
+     "place": 6,
+     "name": "SUB",
+     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
+    },
+    {
+     "place": 7,
+     "name": "UNISON",
+     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
+    },
+    {
+     "place": 8,
+     "name": "OUTPUT",
+     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
+    }
+   ],
+   "factory_sounds": {
+    "synth": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "TERNY", "MYRNOHRAD", "DONETSK"],
+      "Club": ["C BILENKE"],
+      "Warm": ["W BILENKE"],
+      "Industrial": ["I BILENKE"]
+     }
+    }
+   },
+   "source": {
+    "table": "terykons/dsp/grav_plaits.cpp:79",
+    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "dsp": "terykons/vendor/plaits/dsp/engine/swarm_engine.cc:53"
+   }
+  },
+  {
+   "id": 10,
+   "enum": "GRAV_ENGINE_NOISE",
+   "name": "NOISE",
+   "tracks": "synth",
+   "algo_place": {
+    "synth": 10
+   },
+   "synthesis": "clocked noise through two resonant filters",
+   "notes": {
+    "mode": "FREE",
+    "means": "sounds for as long as the note is held; ENV alone shapes it",
+    "own_envelope": false
+   },
+   "cost": 2,
+   "gain": 0.72,
+   "ram_bytes_host": 96,
+   "osc_knobs": {
+    "K1": "CLOCK",
+    "K2": "RESONANCE",
+    "K3": "FILTER"
+   },
+   "osc_defaults": [65, 50, 75],
+   "own_controls": [
+    {
+     "page": "SHAPE",
+     "knob": "K1",
+     "name": "FILTER",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K2",
+     "name": "CUTOFF",
+     "kind": "signed"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K3",
+     "name": "BAND 2",
+     "kind": "signed"
+    }
+   ],
+   "pages": [
+    {
+     "place": 1,
+     "name": "OSC",
+     "knobs": ["CLOCK", "RESONANCE", "FILTER", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "SHAPE",
+     "knobs": ["FILTER", "CUTOFF", "BAND 2"]
+    },
+    {
+     "place": 3,
+     "name": "FILTER",
+     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
+    },
+    {
+     "place": 4,
+     "name": "FLT MOD",
+     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
+    },
+    {
+     "place": 5,
+     "name": "CHARACTER",
+     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
+    },
+    {
+     "place": 6,
+     "name": "SUB",
+     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
+    },
+    {
+     "place": 7,
+     "name": "UNISON",
+     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
+    },
+    {
+     "place": 8,
+     "name": "OUTPUT",
+     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
+    }
+   ],
+   "factory_sounds": {
+    "synth": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "VUHLEDAR", "NOVOAZOVSK", "SNIZHNE"],
+      "Club": ["C DRONIVKA"],
+      "Warm": ["W DRONIVKA"],
+      "Industrial": ["I DRONIVKA"]
+     }
+    }
+   },
+   "source": {
+    "table": "terykons/dsp/grav_plaits.cpp:80",
+    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "dsp": "terykons/vendor/plaits/dsp/engine/noise_engine.cc:60"
+   }
+  },
+  {
+   "id": 11,
+   "enum": "GRAV_ENGINE_PARTICLE",
+   "name": "PARTICLE",
+   "tracks": "synth",
+   "algo_place": {
+    "synth": 11
+   },
+   "synthesis": "random impulses through resonators and a diffuser",
+   "notes": {
+    "mode": "GATE",
+    "means": "struck by the note; its own envelope or its patch's ends it, ENV over it",
+    "own_envelope": false
+   },
+   "cost": 5,
+   "gain": 3.0,
+   "ram_bytes_host": 16384,
+   "osc_knobs": {
+    "K1": "DENSITY",
+    "K2": "FILTER",
+    "K3": "RANDOM"
+   },
+   "osc_defaults": [65, 50, 75],
+   "own_controls": [
+    {
+     "page": "SHAPE",
+     "knob": "K1",
+     "name": "RESONANCE",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K2",
+     "name": "DIFFUSE",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K3",
+     "name": "SIZE",
+     "kind": "auto"
+    }
+   ],
+   "pages": [
+    {
+     "place": 1,
+     "name": "OSC",
+     "knobs": ["DENSITY", "FILTER", "RANDOM", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "SHAPE",
+     "knobs": ["RESONANCE", "DIFFUSE", "SIZE"]
+    },
+    {
+     "place": 3,
+     "name": "FILTER",
+     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
+    },
+    {
+     "place": 4,
+     "name": "FLT MOD",
+     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
+    },
+    {
+     "place": 5,
+     "name": "CHARACTER",
+     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
+    },
+    {
+     "place": 6,
+     "name": "SUB",
+     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
+    },
+    {
+     "place": 7,
+     "name": "UNISON",
+     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
+    },
+    {
+     "place": 8,
+     "name": "OUTPUT",
+     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
+    }
+   ],
+   "factory_sounds": {
+    "synth": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "SOLEDAR", "VODIANE", "ZUHRES"],
+      "Club": ["C OPYTNE"],
+      "Warm": ["W OPYTNE"],
+      "Industrial": ["I OPYTNE"]
+     }
+    }
+   },
+   "source": {
+    "table": "terykons/dsp/grav_plaits.cpp:81",
+    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "dsp": "terykons/vendor/plaits/dsp/engine/particle_engine.cc:53"
+   }
+  },
+  {
+   "id": 12,
+   "enum": "GRAV_ENGINE_STRING",
+   "name": "STRING",
+   "tracks": "synth",
+   "algo_place": {
+    "synth": 12
+   },
+   "synthesis": "physical model: a plucked or bowed string (extended Karplus-Strong)",
+   "notes": {
+    "mode": "BOWED",
+    "means": "struck by the note, then kept excited while it is held; rings on by itself once let go",
+    "own_envelope": false
+   },
+   "cost": 4,
+   "gain": 0.62,
+   "ram_bytes_host": 15520,
+   "osc_knobs": {
+    "K1": "EXCITE",
+    "K2": "DECAY",
+    "K3": "MATERIAL"
+   },
+   "osc_defaults": [65, 50, 75],
+   "own_controls": [
+    {
+     "page": "SHAPE",
+     "knob": "K1",
+     "name": "DENSITY",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K2",
+     "name": "CUTOFF",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K3",
+     "name": "EXCITE Q",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K4",
+     "name": "PLUCK",
+     "kind": "auto"
+    },
+    {
+     "page": "DETAIL",
+     "knob": "K1",
+     "name": "ACCENT",
+     "kind": "auto"
+    },
+    {
+     "page": "DETAIL",
+     "knob": "K2",
+     "name": "NONLINEAR",
+     "kind": "signed"
+    }
+   ],
+   "pages": [
+    {
+     "place": 1,
+     "name": "OSC",
+     "knobs": ["EXCITE", "DECAY", "MATERIAL", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "SHAPE",
+     "knobs": ["DENSITY", "CUTOFF", "EXCITE Q", "PLUCK"]
+    },
+    {
+     "place": 3,
+     "name": "DETAIL",
+     "knobs": ["ACCENT", "NONLINEAR", "--"]
+    },
+    {
+     "place": 4,
+     "name": "FILTER",
+     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
+    },
+    {
+     "place": 5,
+     "name": "FLT MOD",
+     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
+    },
+    {
+     "place": 6,
+     "name": "CHARACTER",
+     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
+    },
+    {
+     "place": 7,
+     "name": "SUB",
+     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
+    },
+    {
+     "place": 8,
+     "name": "UNISON",
+     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
+    },
+    {
+     "place": 9,
+     "name": "OUTPUT",
+     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
+    }
+   ],
+   "factory_sounds": {
+    "synth": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "SPIRNE", "POKROVSK", "MYKOLAIVKA"],
+      "Club": ["C TORSKE"],
+      "Warm": ["W TORSKE"],
+      "Industrial": ["I TORSKE"]
+     }
+    }
+   },
+   "source": {
+    "table": "terykons/dsp/grav_plaits.cpp:82",
+    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "dsp": "terykons/vendor/plaits/dsp/engine/string_engine.cc:58"
+   }
+  },
+  {
+   "id": 13,
+   "enum": "GRAV_ENGINE_BASS_DRUM",
+   "name": "KICK",
+   "tracks": "both",
+   "algo_place": {
+    "synth": 14,
+    "drum": 1
+   },
+   "synthesis": "analog bass drum model (bridged T), a second one on AUX",
+   "notes": {
+    "mode": "GATE",
+    "means": "struck by the note; its own envelope or its patch's ends it, ENV over it",
+    "own_envelope": true
+   },
+   "cost": 3,
+   "gain": 2.5,
+   "ram_bytes_host": 0,
+   "osc_knobs": {
+    "K1": "TONE",
+    "K2": "DECAY",
+    "K3": "PUNCH"
+   },
+   "osc_defaults": [65, 50, 75],
+   "own_controls": [
+    {
+     "page": "SHAPE",
+     "knob": "K1",
+     "name": "PUNCH",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K2",
+     "name": "SWEEP",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K3",
+     "name": "DRIVE",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K4",
+     "name": "ALT TONE",
+     "kind": "auto"
+    },
+    {
+     "page": "DETAIL",
+     "knob": "K1",
+     "name": "ALT DECAY",
+     "kind": "auto"
+    },
+    {
+     "page": "DETAIL",
+     "knob": "K2",
+     "name": "ALT DIRT",
+     "kind": "auto"
+    },
+    {
+     "page": "DETAIL",
+     "knob": "K3",
+     "name": "ALT PUNCH",
+     "kind": "auto"
+    },
+    {
+     "page": "DETAIL",
+     "knob": "K4",
+     "name": "ALT SWEEP",
+     "kind": "auto"
+    }
+   ],
+   "pages": [
+    {
+     "place": 1,
+     "name": "OSC",
+     "knobs": ["TONE", "DECAY", "PUNCH", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "SHAPE",
+     "knobs": ["PUNCH", "SWEEP", "DRIVE", "ALT TONE"]
+    },
+    {
+     "place": 3,
+     "name": "DETAIL",
+     "knobs": ["ALT DECAY", "ALT DIRT", "ALT PUNCH", "ALT SWEEP"]
+    },
+    {
+     "place": 4,
+     "name": "FILTER",
+     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
+    },
+    {
+     "place": 5,
+     "name": "FLT MOD",
+     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
+    },
+    {
+     "place": 6,
+     "name": "CHARACTER",
+     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
+    },
+    {
+     "place": 7,
+     "name": "SUB",
+     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
+    },
+    {
+     "place": 8,
+     "name": "UNISON",
+     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
+    },
+    {
+     "place": 9,
+     "name": "OUTPUT",
+     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
+    }
+   ],
+   "drum_kind": "kick",
+   "drum_pages": [
+    {
+     "place": 1,
+     "name": "DRUM",
+     "knobs": ["TUNE", "DECAY", "TONE", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "SHAPE",
+     "knobs": ["PUNCH", "SWEEP", "DRIVE", "LEVEL"]
+    },
+    {
+     "place": 3,
+     "name": "CLICK",
+     "knobs": ["CLICK", "COLOR", "", "LEVEL"]
+    },
+    {
+     "place": 4,
+     "name": "OUTPUT",
+     "knobs": ["LEVEL", "ACCENT", "HOLD", "CLICK"]
+    }
+   ],
+   "factory_sounds": {
+    "synth": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "HIRNYK", "VUHLEHIRSK", "KALMIUSKE"],
+      "Club": ["C PIKUZY"],
+      "Warm": ["W PIKUZY"],
+      "Industrial": ["I PIKUZY"]
+     }
+    },
+    "drum": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "HIRNYK", "VUHLEHIRSK", "KALMIUSKE"],
+      "Club": ["C HIRNYK"],
+      "Warm": ["W HIRNYK"],
+      "Industrial": ["I HIRNYK"]
+     }
+    }
+   },
+   "source": {
+    "table": "terykons/dsp/grav_plaits.cpp:83",
+    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "dsp": "terykons/vendor/plaits/dsp/engine/bass_drum_engine.cc:51",
+    "drum_track_dsp": "terykons/dsp/grav_drums.h:98"
+   }
+  },
+  {
+   "id": 14,
+   "enum": "GRAV_ENGINE_SNARE_DRUM",
+   "name": "SNARE",
+   "tracks": "both",
+   "algo_place": {
+    "synth": 15,
+    "drum": 3
+   },
+   "synthesis": "analog snare drum model, a second one on AUX",
+   "notes": {
+    "mode": "GATE",
+    "means": "struck by the note; its own envelope or its patch's ends it, ENV over it",
+    "own_envelope": true
+   },
+   "cost": 2,
+   "gain": 1.5,
+   "ram_bytes_host": 0,
+   "osc_knobs": {
+    "K1": "TONE",
+    "K2": "DECAY",
+    "K3": "SNAPPY"
+   },
+   "osc_defaults": [65, 50, 75],
+   "own_controls": [
+    {
+     "page": "SHAPE",
+     "knob": "K1",
+     "name": "ALT TONE",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K2",
+     "name": "ALT DECAY",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K3",
+     "name": "ALT SNAPPY",
+     "kind": "auto"
+    }
+   ],
+   "pages": [
+    {
+     "place": 1,
+     "name": "OSC",
+     "knobs": ["TONE", "DECAY", "SNAPPY", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "SHAPE",
+     "knobs": ["ALT TONE", "ALT DECAY", "ALT SNAPPY"]
+    },
+    {
+     "place": 3,
+     "name": "FILTER",
+     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
+    },
+    {
+     "place": 4,
+     "name": "FLT MOD",
+     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
+    },
+    {
+     "place": 5,
+     "name": "CHARACTER",
+     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
+    },
+    {
+     "place": 6,
+     "name": "SUB",
+     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
+    },
+    {
+     "place": 7,
+     "name": "UNISON",
+     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
+    },
+    {
+     "place": 8,
+     "name": "OUTPUT",
+     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
+    }
+   ],
+   "drum_kind": "snare",
+   "drum_pages": [
+    {
+     "place": 1,
+     "name": "DRUM",
+     "knobs": ["TUNE", "DECAY", "TONE", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "SHAPE",
+     "knobs": ["SNAPPY", "DRIVE", "DRIVE OUT", "LEVEL"]
+    },
+    {
+     "place": 3,
+     "name": "CLICK",
+     "knobs": ["CLICK", "COLOR", "BODY", "LEVEL"]
+    },
+    {
+     "place": 4,
+     "name": "OUTPUT",
+     "knobs": ["LEVEL", "ACCENT", "HOLD", "CLICK"]
+    }
+   ],
+   "factory_sounds": {
+    "synth": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "TORETSK", "ZALIZNE", "DOBROPILLIA"],
+      "Club": ["C SARTANA"],
+      "Warm": ["W SARTANA"],
+      "Industrial": ["I SARTANA"]
+     }
+    },
+    "drum": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "TORETSK", "ZALIZNE", "DOBROPILLIA"],
+      "Club": ["C YALTA"],
+      "Warm": ["W YALTA"],
+      "Industrial": ["I YALTA"]
+     }
+    }
+   },
+   "source": {
+    "table": "terykons/dsp/grav_plaits.cpp:84",
+    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "dsp": "terykons/vendor/plaits/dsp/engine/snare_drum_engine.cc:50",
+    "drum_track_dsp": "terykons/dsp/grav_drums.h:127"
+   }
+  },
+  {
+   "id": 15,
+   "enum": "GRAV_ENGINE_HI_HAT",
+   "name": "HI-HAT",
+   "tracks": "both",
+   "algo_place": {
+    "synth": 16,
+    "drum": 5
+   },
+   "synthesis": "metallic hi-hat: six squares and noise through filters, a ring-modulated one on AUX",
+   "notes": {
+    "mode": "GATE",
+    "means": "struck by the note; its own envelope or its patch's ends it, ENV over it",
+    "own_envelope": true
+   },
+   "cost": 2,
+   "gain": 2.2,
+   "ram_bytes_host": 192,
+   "osc_knobs": {
+    "K1": "TONE",
+    "K2": "DECAY",
+    "K3": "NOISE"
+   },
+   "osc_defaults": [65, 50, 75],
+   "own_controls": [
+    {
+     "page": "SHAPE",
+     "knob": "K1",
+     "name": "ALT TONE",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K2",
+     "name": "ALT DECAY",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K3",
+     "name": "ALT NOISE",
+     "kind": "auto"
+    }
+   ],
+   "pages": [
+    {
+     "place": 1,
+     "name": "OSC",
+     "knobs": ["TONE", "DECAY", "NOISE", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "SHAPE",
+     "knobs": ["ALT TONE", "ALT DECAY", "ALT NOISE"]
+    },
+    {
+     "place": 3,
+     "name": "FILTER",
+     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
+    },
+    {
+     "place": 4,
+     "name": "FLT MOD",
+     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
+    },
+    {
+     "place": 5,
+     "name": "CHARACTER",
+     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
+    },
+    {
+     "place": 6,
+     "name": "SUB",
+     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
+    },
+    {
+     "place": 7,
+     "name": "UNISON",
+     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
+    },
+    {
+     "place": 8,
+     "name": "OUTPUT",
+     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
+    }
+   ],
+   "drum_kind": "hat",
+   "drum_pages": [
+    {
+     "place": 1,
+     "name": "DRUM",
+     "knobs": ["TUNE", "DECAY", "TONE", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "SHAPE",
+     "knobs": ["NOISE", "DRIVE", "DRIVE OUT", "LEVEL"]
+    },
+    {
+     "place": 3,
+     "name": "CLICK",
+     "knobs": ["CLICK", "COLOR", "CLEAN", "LEVEL"]
+    },
+    {
+     "place": 4,
+     "name": "OUTPUT",
+     "knobs": ["LEVEL", "ACCENT", "HOLD", "CLICK"]
+    }
+   ],
+   "factory_sounds": {
+    "synth": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "ZARICHNE", "PAVLOPIL", "BLAHODATNE"],
+      "Club": ["C ZAITSEVE"],
+      "Warm": ["W ZAITSEVE"],
+      "Industrial": ["I ZAITSEVE"]
+     }
+    },
+    "drum": {
+     "count": 10,
+     "by_bank": {
+      "Factory": ["INIT", "ZARICHNE", "PAVLOPIL", "BLAHODATNE"],
+      "Club": ["C SPIRNE", "C SIVERSK"],
+      "Warm": ["W SPIRNE", "W SIVERSK"],
+      "Industrial": ["I SPIRNE", "I SIVERSK"]
+     }
+    }
+   },
+   "source": {
+    "table": "terykons/dsp/grav_plaits.cpp:85",
+    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "dsp": "terykons/vendor/plaits/dsp/engine/hi_hat_engine.cc:49",
+    "drum_track_dsp": "terykons/dsp/grav_drums.h:156"
+   }
+  },
+  {
+   "id": 16,
+   "enum": "GRAV_ENGINE_VA_VCF",
+   "name": "VA VCF",
+   "tracks": "synth",
+   "algo_place": {
+    "synth": 17
+   },
+   "synthesis": "virtual analog with a sub and its own resonant filter",
+   "notes": {
+    "mode": "FREE",
+    "means": "sounds for as long as the note is held; ENV alone shapes it",
+    "own_envelope": false
+   },
+   "cost": 2,
+   "gain": 0.85,
+   "ram_bytes_host": 0,
+   "osc_knobs": {
+    "K1": "CUTOFF",
+    "K2": "WAVE",
+    "K3": "RESONANCE"
+   },
+   "osc_defaults": [65, 50, 75],
+   "own_controls": [
+    {
+     "page": "SHAPE",
+     "knob": "K1",
+     "name": "PULSE",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K2",
+     "name": "SUB",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K3",
+     "name": "POLES",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K4",
+     "name": "DRIVE",
+     "kind": "auto"
+    },
+    {
+     "page": "DETAIL",
+     "knob": "K1",
+     "name": "WAVE",
+     "kind": "auto"
+    }
+   ],
+   "pages": [
+    {
+     "place": 1,
+     "name": "OSC",
+     "knobs": ["CUTOFF", "WAVE", "RESONANCE", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "SHAPE",
+     "knobs": ["PULSE", "SUB", "POLES", "DRIVE"]
+    },
+    {
+     "place": 3,
+     "name": "DETAIL",
+     "knobs": ["WAVE", "--", "--"]
+    },
+    {
+     "place": 4,
+     "name": "FILTER",
+     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
+    },
+    {
+     "place": 5,
+     "name": "FLT MOD",
+     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
+    },
+    {
+     "place": 6,
+     "name": "CHARACTER",
+     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
+    },
+    {
+     "place": 7,
+     "name": "SUB",
+     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
+    },
+    {
+     "place": 8,
+     "name": "UNISON",
+     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
+    },
+    {
+     "place": 9,
+     "name": "OUTPUT",
+     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
+    }
+   ],
+   "factory_sounds": {
+    "synth": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "SHAKHOVE", "AVDIIVKA", "OCHERETYNE"],
+      "Club": ["C MAIORSK"],
+      "Warm": ["W MAIORSK"],
+      "Industrial": ["I MAIORSK"]
+     }
+    }
+   },
+   "source": {
+    "table": "terykons/dsp/grav_plaits.cpp:86",
+    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "dsp": "terykons/vendor/plaits/dsp/engine2/virtual_analog_vcf_engine.cc:67"
+   }
+  },
+  {
+   "id": 17,
+   "enum": "GRAV_ENGINE_PHASE_DISTORTION",
+   "name": "PHASE DIST",
+   "tracks": "synth",
+   "algo_place": {
+    "synth": 18
+   },
+   "synthesis": "phase distortion and phase modulation, synced on OUT, free on AUX",
+   "notes": {
+    "mode": "FREE",
+    "means": "sounds for as long as the note is held; ENV alone shapes it",
+    "own_envelope": false
+   },
+   "cost": 3,
+   "gain": 0.73,
+   "ram_bytes_host": 384,
+   "osc_knobs": {
+    "K1": "AMOUNT",
+    "K2": "ASYMMETRY",
+    "K3": "FREQUENCY"
+   },
+   "osc_defaults": [65, 50, 75],
+   "own_controls": [
+    {
+     "page": "SHAPE",
+     "knob": "K1",
+     "name": "WAVE",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K2",
+     "name": "ALT AMOUNT",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K3",
+     "name": "ALT PULSE",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K4",
+     "name": "FINE",
+     "kind": "signed"
+    }
+   ],
+   "pages": [
+    {
+     "place": 1,
+     "name": "OSC",
+     "knobs": ["AMOUNT", "ASYMMETRY", "FREQUENCY", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "SHAPE",
+     "knobs": ["WAVE", "ALT AMOUNT", "ALT PULSE", "FINE"]
+    },
+    {
+     "place": 3,
+     "name": "FILTER",
+     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
+    },
+    {
+     "place": 4,
+     "name": "FLT MOD",
+     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
+    },
+    {
+     "place": 5,
+     "name": "CHARACTER",
+     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
+    },
+    {
+     "place": 6,
+     "name": "SUB",
+     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
+    },
+    {
+     "place": 7,
+     "name": "UNISON",
+     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
+    },
+    {
+     "place": 8,
+     "name": "OUTPUT",
+     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
+    }
+   ],
+   "factory_sounds": {
+    "synth": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "NOVOHRODIVKA", "KURAKHOVE", "KHARTSYZK"],
+      "Club": ["C SYDOROVE"],
+      "Warm": ["W SYDOROVE"],
+      "Industrial": ["I SYDOROVE"]
+     }
+    }
+   },
+   "source": {
+    "table": "terykons/dsp/grav_plaits.cpp:87",
+    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "dsp": "terykons/vendor/plaits/dsp/engine2/phase_distortion_engine.cc:57"
+   }
+  },
+  {
+   "id": 18,
+   "enum": "GRAV_ENGINE_SIX_OP_1",
+   "name": "6-OP FM 1",
+   "tracks": "synth",
+   "algo_place": {
+    "synth": 19
+   },
+   "synthesis": "six-operator FM, DX7 patches",
+   "notes": {
+    "mode": "GATE",
+    "means": "struck by the note; its own envelope or its patch's ends it, ENV over it",
+    "own_envelope": false
+   },
+   "cost": 4,
+   "gain": 1.8,
+   "ram_bytes_host": 5568,
+   "osc_knobs": {
+    "K1": "BRIGHTNESS",
+    "K2": "ENVELOPE",
+    "K3": "PATCH"
+   },
+   "osc_defaults": [65, 50, 75],
+   "own_controls": [],
+   "pages": [
+    {
+     "place": 1,
+     "name": "OSC",
+     "knobs": ["BRIGHTNESS", "ENVELOPE", "PATCH", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "ROUTING",
+     "knobs": ["ALGORITHM", "FEEDBACK", "KEY SYNC", "TRANSPOSE"]
+    },
+    {
+     "place": 3,
+     "name": "OP 1 OSC",
+     "knobs": ["LEVEL", "COARSE", "FINE", "OP"]
+    },
+    {
+     "place": 4,
+     "name": "FILTER",
+     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
+    },
+    {
+     "place": 5,
+     "name": "FLT MOD",
+     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
+    },
+    {
+     "place": 6,
+     "name": "CHARACTER",
+     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
+    },
+    {
+     "place": 7,
+     "name": "SUB",
+     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
+    },
+    {
+     "place": 8,
+     "name": "UNISON",
+     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
+    },
+    {
+     "place": 9,
+     "name": "OUTPUT",
+     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
+    }
+   ],
+   "pages_deep": [
+    {
+     "place": 1,
+     "name": "OSC",
+     "knobs": ["BRIGHTNESS", "ENVELOPE", "PATCH", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "ROUTING",
+     "knobs": ["ALGORITHM", "FEEDBACK", "KEY SYNC", "TRANSPOSE"]
+    },
+    {
+     "place": 3,
+     "name": "OP 1 OSC",
+     "knobs": ["LEVEL", "COARSE", "FINE", "OP"]
+    },
+    {
+     "place": 4,
+     "name": "FM LFO",
+     "knobs": ["LFO RATE", "LFO DELAY", "LFO WAVE", "LFO SYNC"]
+    },
+    {
+     "place": 5,
+     "name": "FM DEPTH",
+     "knobs": ["PITCH MOD", "AMP MOD", "PM SENSE"]
+    },
+    {
+     "place": 6,
+     "name": "PITCH RATE",
+     "knobs": ["RATE 1", "RATE 2", "RATE 3", "RATE 4"]
+    },
+    {
+     "place": 7,
+     "name": "PITCH LEVEL",
+     "knobs": ["LEVEL 1", "LEVEL 2", "LEVEL 3", "LEVEL 4"]
+    },
+    {
+     "place": 8,
+     "name": "OP 1 TUNE",
+     "knobs": ["MODE", "DETUNE", "ENABLE", "VEL SENSE"]
+    },
+    {
+     "place": 9,
+     "name": "OP 1 RATES",
+     "knobs": ["RATE 1", "RATE 2", "RATE 3", "RATE 4"]
+    },
+    {
+     "place": 10,
+     "name": "OP 1 LEVELS",
+     "knobs": ["LEVEL 1", "LEVEL 2", "LEVEL 3", "LEVEL 4"]
+    },
+    {
+     "place": 11,
+     "name": "OP 1 KEYS",
+     "knobs": ["BREAKPOINT", "L DEPTH", "R DEPTH", "RATE SCALE"]
+    },
+    {
+     "place": 12,
+     "name": "OP 1 CURVES",
+     "knobs": ["L CURVE", "R CURVE", "AM SENSE"]
+    },
+    {
+     "place": 13,
+     "name": "FILTER",
+     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
+    },
+    {
+     "place": 14,
+     "name": "FLT MOD",
+     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
+    },
+    {
+     "place": 15,
+     "name": "CHARACTER",
+     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
+    },
+    {
+     "place": 16,
+     "name": "SUB",
+     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
+    },
+    {
+     "place": 17,
+     "name": "UNISON",
+     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
+    },
+    {
+     "place": 18,
+     "name": "OUTPUT",
+     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
+    }
+   ],
+   "factory_sounds": {
+    "synth": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "SELYDOVE", "BILOZERSKE", "RODYNSKE"],
+      "Club": ["C HRODIVKA"],
+      "Warm": ["W HRODIVKA"],
+      "Industrial": ["I HRODIVKA"]
+     }
+    }
+   },
+   "patches": [
+    {
+     "patch": 1,
+     "name": "SOLID BASS",
+     "from_k3": 0,
+     "algorithm": 14,
+     "feedback": 7
+    },
+    {
+     "patch": 2,
+     "name": "MOOGER LOW",
+     "from_k3": 4,
+     "algorithm": 26,
+     "feedback": 6
+    },
+    {
+     "patch": 3,
+     "name": "LEADERTAPE",
+     "from_k3": 7,
+     "algorithm": 6,
+     "feedback": 0
+    },
+    {
+     "patch": 4,
+     "name": "MORHOL TB1",
+     "from_k3": 10,
+     "algorithm": 2,
+     "feedback": 5
+    },
+    {
+     "patch": 5,
+     "name": "BASS 3",
+     "from_k3": 13,
+     "algorithm": 17,
+     "feedback": 7
+    },
+    {
+     "patch": 6,
+     "name": "BILL BASS",
+     "from_k3": 16,
+     "algorithm": 16,
+     "feedback": 7
+    },
+    {
+     "patch": 7,
+     "name": "BASS 1",
+     "from_k3": 19,
+     "algorithm": 16,
+     "feedback": 7
+    },
+    {
+     "patch": 8,
+     "name": "ELEC BASS",
+     "from_k3": 22,
+     "algorithm": 17,
+     "feedback": 7
+    },
+    {
+     "patch": 9,
+     "name": "S.BAS 27.7",
+     "from_k3": 25,
+     "algorithm": 12,
+     "feedback": 5
+    },
+    {
+     "patch": 10,
+     "name": "RESONANCES",
+     "from_k3": 28,
+     "algorithm": 16,
+     "feedback": 6
+    },
+    {
+     "patch": 11,
+     "name": "SYN-BASS 2",
+     "from_k3": 31,
+     "algorithm": 9,
+     "feedback": 6
+    },
+    {
+     "patch": 12,
+     "name": "PRC SYNTH1",
+     "from_k3": 34,
+     "algorithm": 8,
+     "feedback": 5
+    },
+    {
+     "patch": 13,
+     "name": "CROMA 2",
+     "from_k3": 37,
+     "algorithm": 6,
+     "feedback": 3
+    },
+    {
+     "patch": 14,
+     "name": "ANALOG 4",
+     "from_k3": 40,
+     "algorithm": 12,
+     "feedback": 5
+    },
+    {
+     "patch": 15,
+     "name": "ANALOG A",
+     "from_k3": 43,
+     "algorithm": 9,
+     "feedback": 7
+    },
+    {
+     "patch": 16,
+     "name": "ANALOG 6",
+     "from_k3": 46,
+     "algorithm": 8,
+     "feedback": 5
+    },
+    {
+     "patch": 17,
+     "name": "CS 80",
+     "from_k3": 50,
+     "algorithm": 2,
+     "feedback": 3
+    },
+    {
+     "patch": 18,
+     "name": "INSERT 1",
+     "from_k3": 53,
+     "algorithm": 7,
+     "feedback": 7
+    },
+    {
+     "patch": 19,
+     "name": "SPIRAL",
+     "from_k3": 56,
+     "algorithm": 1,
+     "feedback": 7
+    },
+    {
+     "patch": 20,
+     "name": "DX-TROTT",
+     "from_k3": 59,
+     "algorithm": 6,
+     "feedback": 7
+    },
+    {
+     "patch": 21,
+     "name": "GASHAUS",
+     "from_k3": 62,
+     "algorithm": 28,
+     "feedback": 7
+    },
+    {
+     "patch": 22,
+     "name": "RING DING",
+     "from_k3": 65,
+     "algorithm": 11,
+     "feedback": 6
+    },
+    {
+     "patch": 23,
+     "name": "PAPAGAYO",
+     "from_k3": 68,
+     "algorithm": 3,
+     "feedback": 0
+    },
+    {
+     "patch": 24,
+     "name": "WINEGLASS",
+     "from_k3": 71,
+     "algorithm": 23,
+     "feedback": 5
+    },
+    {
+     "patch": 25,
+     "name": "AMYTAL",
+     "from_k3": 74,
+     "algorithm": 1,
+     "feedback": 4
+    },
+    {
+     "patch": 26,
+     "name": "FAIRLIGHT",
+     "from_k3": 77,
+     "algorithm": 18,
+     "feedback": 7
+    },
+    {
+     "patch": 27,
+     "name": "*PPG*VOL.1",
+     "from_k3": 80,
+     "algorithm": 4,
+     "feedback": 0
+    },
+    {
+     "patch": 28,
+     "name": "*PPG*VOL.2",
+     "from_k3": 83,
+     "algorithm": 3,
+     "feedback": 3
+    },
+    {
+     "patch": 29,
+     "name": "*FAIRL. 3",
+     "from_k3": 86,
+     "algorithm": 16,
+     "feedback": 7
+    },
+    {
+     "patch": 30,
+     "name": "*VOCODER 2",
+     "from_k3": 89,
+     "algorithm": 16,
+     "feedback": 7
+    },
+    {
+     "patch": 31,
+     "name": "*SEQUENCE",
+     "from_k3": 92,
+     "algorithm": 3,
+     "feedback": 2
+    },
+    {
+     "patch": 32,
+     "name": "BOUNCE 4",
+     "from_k3": 95,
+     "algorithm": 8,
+     "feedback": 6
+    }
+   ],
+   "source": {
+    "table": "terykons/dsp/grav_plaits.cpp:89",
+    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "dsp": "terykons/vendor/plaits/dsp/engine2/six_op_engine.cc:59"
+   }
+  },
+  {
+   "id": 19,
+   "enum": "GRAV_ENGINE_SIX_OP_2",
+   "name": "6-OP FM 2",
+   "tracks": "synth",
+   "algo_place": {
+    "synth": 20
+   },
+   "synthesis": "six-operator FM, DX7 patches",
+   "notes": {
+    "mode": "GATE",
+    "means": "struck by the note; its own envelope or its patch's ends it, ENV over it",
+    "own_envelope": false
+   },
+   "cost": 4,
+   "gain": 1.8,
+   "ram_bytes_host": 5568,
+   "osc_knobs": {
+    "K1": "BRIGHTNESS",
+    "K2": "ENVELOPE",
+    "K3": "PATCH"
+   },
+   "osc_defaults": [65, 50, 75],
+   "own_controls": [],
+   "pages": [
+    {
+     "place": 1,
+     "name": "OSC",
+     "knobs": ["BRIGHTNESS", "ENVELOPE", "PATCH", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "ROUTING",
+     "knobs": ["ALGORITHM", "FEEDBACK", "KEY SYNC", "TRANSPOSE"]
+    },
+    {
+     "place": 3,
+     "name": "OP 1 OSC",
+     "knobs": ["LEVEL", "COARSE", "FINE", "OP"]
+    },
+    {
+     "place": 4,
+     "name": "FILTER",
+     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
+    },
+    {
+     "place": 5,
+     "name": "FLT MOD",
+     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
+    },
+    {
+     "place": 6,
+     "name": "CHARACTER",
+     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
+    },
+    {
+     "place": 7,
+     "name": "SUB",
+     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
+    },
+    {
+     "place": 8,
+     "name": "UNISON",
+     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
+    },
+    {
+     "place": 9,
+     "name": "OUTPUT",
+     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
+    }
+   ],
+   "pages_deep": "as 6-OP FM 1's",
+   "factory_sounds": {
+    "synth": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "YASYNUVATA", "ILOVAISK", "ZHDANIVKA"],
+      "Club": ["C PAVLIVKA"],
+      "Warm": ["W PAVLIVKA"],
+      "Industrial": ["I PAVLIVKA"]
+     }
+    }
+   },
+   "patches": [
+    {
+     "patch": 1,
+     "name": "E.PIANO 1",
+     "from_k3": 0,
+     "algorithm": 5,
+     "feedback": 6
+    },
+    {
+     "patch": 2,
+     "name": "FENDER 1",
+     "from_k3": 4,
+     "algorithm": 5,
+     "feedback": 6
+    },
+    {
+     "patch": 3,
+     "name": "WINTRHODES",
+     "from_k3": 7,
+     "algorithm": 6,
+     "feedback": 6
+    },
+    {
+     "patch": 4,
+     "name": "RS-EP C",
+     "from_k3": 10,
+     "algorithm": 5,
+     "feedback": 6
+    },
+    {
+     "patch": 5,
+     "name": "*MARK III",
+     "from_k3": 13,
+     "algorithm": 10,
+     "feedback": 0
+    },
+    {
+     "patch": 6,
+     "name": "CLAV-E.PNO",
+     "from_k3": 16,
+     "algorithm": 9,
+     "feedback": 7
+    },
+    {
+     "patch": 7,
+     "name": "SYN-CLAV",
+     "from_k3": 19,
+     "algorithm": 17,
+     "feedback": 4
+    },
+    {
+     "patch": 8,
+     "name": "CLAVINET",
+     "from_k3": 22,
+     "algorithm": 3,
+     "feedback": 5
+    },
+    {
+     "patch": 9,
+     "name": "PIANO 5",
+     "from_k3": 25,
+     "algorithm": 3,
+     "feedback": 6
+    },
+    {
+     "patch": 10,
+     "name": "GRD PIANO1",
+     "from_k3": 28,
+     "algorithm": 11,
+     "feedback": 5
+    },
+    {
+     "patch": 11,
+     "name": "STEINWAY",
+     "from_k3": 31,
+     "algorithm": 3,
+     "feedback": 4
+    },
+    {
+     "patch": 12,
+     "name": "GUIT ACOUS",
+     "from_k3": 34,
+     "algorithm": 15,
+     "feedback": 5
+    },
+    {
+     "patch": 13,
+     "name": "SITAR",
+     "from_k3": 37,
+     "algorithm": 8,
+     "feedback": 0
+    },
+    {
+     "patch": 14,
+     "name": "KOTO",
+     "from_k3": 40,
+     "algorithm": 2,
+     "feedback": 7
+    },
+    {
+     "patch": 15,
+     "name": "HARPSICH 1",
+     "from_k3": 43,
+     "algorithm": 5,
+     "feedback": 1
+    },
+    {
+     "patch": 16,
+     "name": "CLAV 3",
+     "from_k3": 46,
+     "algorithm": 4,
+     "feedback": 0
+    },
+    {
+     "patch": 17,
+     "name": "XYLOPHONE",
+     "from_k3": 50,
+     "algorithm": 7,
+     "feedback": 0
+    },
+    {
+     "patch": 18,
+     "name": "MARIMBA",
+     "from_k3": 53,
+     "algorithm": 7,
+     "feedback": 7
+    },
+    {
+     "patch": 19,
+     "name": "VIBE 1",
+     "from_k3": 56,
+     "algorithm": 23,
+     "feedback": 5
+    },
+    {
+     "patch": 20,
+     "name": "GLOKENSPL",
+     "from_k3": 59,
+     "algorithm": 7,
+     "feedback": 7
+    },
+    {
+     "patch": 21,
+     "name": "BELL C",
+     "from_k3": 62,
+     "algorithm": 7,
+     "feedback": 7
+    },
+    {
+     "patch": 22,
+     "name": "BELLS",
+     "from_k3": 65,
+     "algorithm": 27,
+     "feedback": 5
+    },
+    {
+     "patch": 23,
+     "name": "TUB BELLS",
+     "from_k3": 68,
+     "algorithm": 5,
+     "feedback": 7
+    },
+    {
+     "patch": 24,
+     "name": "GONG 2",
+     "from_k3": 71,
+     "algorithm": 17,
+     "feedback": 7
+    },
+    {
+     "patch": 25,
+     "name": "KETTLE 6",
+     "from_k3": 74,
+     "algorithm": 16,
+     "feedback": 7
+    },
+    {
+     "patch": 26,
+     "name": "MID DRM 3",
+     "from_k3": 77,
+     "algorithm": 6,
+     "feedback": 3
+    },
+    {
+     "patch": 27,
+     "name": "ORI DRUM 1",
+     "from_k3": 80,
+     "algorithm": 4,
+     "feedback": 7
+    },
+    {
+     "patch": 28,
+     "name": "WOOD 6",
+     "from_k3": 83,
+     "algorithm": 6,
+     "feedback": 6
+    },
+    {
+     "patch": 29,
+     "name": "LATN DRM 4",
+     "from_k3": 86,
+     "algorithm": 7,
+     "feedback": 7
+    },
+    {
+     "patch": 30,
+     "name": "CIMBAL",
+     "from_k3": 89,
+     "algorithm": 3,
+     "feedback": 7
+    },
+    {
+     "patch": 31,
+     "name": "SYNDM 25.8",
+     "from_k3": 92,
+     "algorithm": 28,
+     "feedback": 7
+    },
+    {
+     "patch": 32,
+     "name": "B.DRM-SNAR",
+     "from_k3": 95,
+     "algorithm": 3,
+     "feedback": 7
+    }
+   ],
+   "source": {
+    "table": "terykons/dsp/grav_plaits.cpp:90",
+    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "dsp": "terykons/vendor/plaits/dsp/engine2/six_op_engine.cc:59"
+   }
+  },
+  {
+   "id": 20,
+   "enum": "GRAV_ENGINE_SIX_OP_3",
+   "name": "6-OP FM 3",
+   "tracks": "synth",
+   "algo_place": {
+    "synth": 21
+   },
+   "synthesis": "six-operator FM, DX7 patches",
+   "notes": {
+    "mode": "GATE",
+    "means": "struck by the note; its own envelope or its patch's ends it, ENV over it",
+    "own_envelope": false
+   },
+   "cost": 4,
+   "gain": 1.8,
+   "ram_bytes_host": 5568,
+   "osc_knobs": {
+    "K1": "BRIGHTNESS",
+    "K2": "ENVELOPE",
+    "K3": "PATCH"
+   },
+   "osc_defaults": [65, 50, 75],
+   "own_controls": [],
+   "pages": [
+    {
+     "place": 1,
+     "name": "OSC",
+     "knobs": ["BRIGHTNESS", "ENVELOPE", "PATCH", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "ROUTING",
+     "knobs": ["ALGORITHM", "FEEDBACK", "KEY SYNC", "TRANSPOSE"]
+    },
+    {
+     "place": 3,
+     "name": "OP 1 OSC",
+     "knobs": ["LEVEL", "COARSE", "FINE", "OP"]
+    },
+    {
+     "place": 4,
+     "name": "FILTER",
+     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
+    },
+    {
+     "place": 5,
+     "name": "FLT MOD",
+     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
+    },
+    {
+     "place": 6,
+     "name": "CHARACTER",
+     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
+    },
+    {
+     "place": 7,
+     "name": "SUB",
+     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
+    },
+    {
+     "place": 8,
+     "name": "UNISON",
+     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
+    },
+    {
+     "place": 9,
+     "name": "OUTPUT",
+     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
+    }
+   ],
+   "pages_deep": "as 6-OP FM 1's",
+   "factory_sounds": {
+    "synth": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "BOHORODYCHNE", "RAIHORODOK", "CHERKASKE"],
+      "Club": ["C UMANSKE"],
+      "Warm": ["W UMANSKE"],
+      "Industrial": ["I UMANSKE"]
+     }
+    }
+   },
+   "patches": [
+    {
+     "patch": 1,
+     "name": "CLICK 124",
+     "from_k3": 0,
+     "algorithm": 24,
+     "feedback": 0
+    },
+    {
+     "patch": 2,
+     "name": "*HAMMOND 1",
+     "from_k3": 4,
+     "algorithm": 30,
+     "feedback": 0
+    },
+    {
+     "patch": 3,
+     "name": "E.ORGAN 3",
+     "from_k3": 7,
+     "algorithm": 29,
+     "feedback": 0
+    },
+    {
+     "patch": 4,
+     "name": "60-S ORGAN",
+     "from_k3": 10,
+     "algorithm": 29,
+     "feedback": 6
+    },
+    {
+     "patch": 5,
+     "name": "OPTIC 28",
+     "from_k3": 13,
+     "algorithm": 28,
+     "feedback": 6
+    },
+    {
+     "patch": 6,
+     "name": "PIPES 1",
+     "from_k3": 16,
+     "algorithm": 19,
+     "feedback": 7
+    },
+    {
+     "patch": 7,
+     "name": "PIPES 3",
+     "from_k3": 19,
+     "algorithm": 25,
+     "feedback": 3
+    },
+    {
+     "patch": 8,
+     "name": "PIPES 2",
+     "from_k3": 22,
+     "algorithm": 25,
+     "feedback": 3
+    },
+    {
+     "patch": 9,
+     "name": "JX-33-P",
+     "from_k3": 25,
+     "algorithm": 1,
+     "feedback": 7
+    },
+    {
+     "patch": 10,
+     "name": "SOUNDTRACK",
+     "from_k3": 28,
+     "algorithm": 2,
+     "feedback": 7
+    },
+    {
+     "patch": 11,
+     "name": "ICE PAD 2",
+     "from_k3": 31,
+     "algorithm": 3,
+     "feedback": 6
+    },
+    {
+     "patch": 12,
+     "name": "M1 PADS",
+     "from_k3": 34,
+     "algorithm": 28,
+     "feedback": 2
+    },
+    {
+     "patch": 13,
+     "name": "CARLOS 2",
+     "from_k3": 37,
+     "algorithm": 3,
+     "feedback": 7
+    },
+    {
+     "patch": 14,
+     "name": "SOFT TOUCH",
+     "from_k3": 40,
+     "algorithm": 31,
+     "feedback": 5
+    },
+    {
+     "patch": 15,
+     "name": "*PLANETS",
+     "from_k3": 43,
+     "algorithm": 5,
+     "feedback": 4
+    },
+    {
+     "patch": 16,
+     "name": "CIRRUS",
+     "from_k3": 46,
+     "algorithm": 5,
+     "feedback": 0
+    },
+    {
+     "patch": 17,
+     "name": "ENTRIX",
+     "from_k3": 50,
+     "algorithm": 5,
+     "feedback": 4
+    },
+    {
+     "patch": 18,
+     "name": "MAL POLY",
+     "from_k3": 53,
+     "algorithm": 5,
+     "feedback": 5
+    },
+    {
+     "patch": 19,
+     "name": "TEXTURES 6",
+     "from_k3": 56,
+     "algorithm": 5,
+     "feedback": 3
+    },
+    {
+     "patch": 20,
+     "name": "ETHERIAL5A",
+     "from_k3": 59,
+     "algorithm": 5,
+     "feedback": 6
+    },
+    {
+     "patch": 21,
+     "name": "'AIRY'",
+     "from_k3": 62,
+     "algorithm": 16,
+     "feedback": 7
+    },
+    {
+     "patch": 22,
+     "name": "BORON A",
+     "from_k3": 65,
+     "algorithm": 21,
+     "feedback": 6
+    },
+    {
+     "patch": 23,
+     "name": "VANGELIS 1",
+     "from_k3": 68,
+     "algorithm": 5,
+     "feedback": 7
+    },
+    {
+     "patch": 24,
+     "name": "STRINGS C",
+     "from_k3": 71,
+     "algorithm": 9,
+     "feedback": 6
+    },
+    {
+     "patch": 25,
+     "name": "STRINGS 3",
+     "from_k3": 74,
+     "algorithm": 15,
+     "feedback": 7
+    },
+    {
+     "patch": 26,
+     "name": "STRINGS 2",
+     "from_k3": 77,
+     "algorithm": 2,
+     "feedback": 7
+    },
+    {
+     "patch": 27,
+     "name": "STRINGS 7",
+     "from_k3": 80,
+     "algorithm": 2,
+     "feedback": 7
+    },
+    {
+     "patch": 28,
+     "name": "FULL STRIN",
+     "from_k3": 83,
+     "algorithm": 2,
+     "feedback": 7
+    },
+    {
+     "patch": 29,
+     "name": "SYN-ORCH",
+     "from_k3": 86,
+     "algorithm": 2,
+     "feedback": 7
+    },
+    {
+     "patch": 30,
+     "name": "BRASS 1",
+     "from_k3": 89,
+     "algorithm": 22,
+     "feedback": 7
+    },
+    {
+     "patch": 31,
+     "name": "BRASS 6 BC",
+     "from_k3": 92,
+     "algorithm": 22,
+     "feedback": 7
+    },
+    {
+     "patch": 32,
+     "name": "BR TRUMPET",
+     "from_k3": 95,
+     "algorithm": 18,
+     "feedback": 7
+    }
+   ],
+   "source": {
+    "table": "terykons/dsp/grav_plaits.cpp:91",
+    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "dsp": "terykons/vendor/plaits/dsp/engine2/six_op_engine.cc:59"
+   }
+  },
+  {
+   "id": 21,
+   "enum": "GRAV_ENGINE_WAVE_TERRAIN",
+   "name": "TERRAIN",
+   "tracks": "synth",
+   "algo_place": {
+    "synth": 22
+   },
+   "synthesis": "wave terrain: an ellipse walked over a surface",
+   "notes": {
+    "mode": "FREE",
+    "means": "sounds for as long as the note is held; ENV alone shapes it",
+    "own_envelope": false
+   },
+   "cost": 3,
+   "gain": 1.65,
+   "ram_bytes_host": 384,
+   "osc_knobs": {
+    "K1": "RADIUS",
+    "K2": "OFFSET",
+    "K3": "TERRAIN"
+   },
+   "osc_defaults": [65, 50, 75],
+   "own_controls": [
+    {
+     "page": "SHAPE",
+     "knob": "K1",
+     "name": "Y OFFSET",
+     "kind": "signed"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K2",
+     "name": "ASPECT",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K3",
+     "name": "X SCALE",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K4",
+     "name": "ROTATE",
+     "kind": "auto"
+    }
+   ],
+   "pages": [
+    {
+     "place": 1,
+     "name": "OSC",
+     "knobs": ["RADIUS", "OFFSET", "TERRAIN", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "SHAPE",
+     "knobs": ["Y OFFSET", "ASPECT", "X SCALE", "ROTATE"]
+    },
+    {
+     "place": 3,
+     "name": "FILTER",
+     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
+    },
+    {
+     "place": 4,
+     "name": "FLT MOD",
+     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
+    },
+    {
+     "place": 5,
+     "name": "CHARACTER",
+     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
+    },
+    {
+     "place": 6,
+     "name": "SUB",
+     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
+    },
+    {
+     "place": 7,
+     "name": "UNISON",
+     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
+    },
+    {
+     "place": 8,
+     "name": "OUTPUT",
+     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
+    }
+   ],
+   "factory_sounds": {
+    "synth": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "TONENKE", "NIKOLSKE", "VELYKA NOVOSILKA"],
+      "Club": ["C UDACHNE"],
+      "Warm": ["W UDACHNE"],
+      "Industrial": ["I UDACHNE"]
+     }
+    }
+   },
+   "source": {
+    "table": "terykons/dsp/grav_plaits.cpp:92",
+    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "dsp": "terykons/vendor/plaits/dsp/engine2/wave_terrain_engine.cc:187"
+   }
+  },
+  {
+   "id": 22,
+   "enum": "GRAV_ENGINE_STRING_MACHINE",
+   "name": "STRING MCH",
+   "tracks": "synth",
+   "algo_place": {
+    "synth": 23
+   },
+   "synthesis": "string machine: divide-down chords, a filter and an ensemble, in stereo",
+   "notes": {
+    "mode": "FREE",
+    "means": "sounds for as long as the note is held; ENV alone shapes it",
+    "own_envelope": false
+   },
+   "cost": 3,
+   "gain": 3.3,
+   "ram_bytes_host": 4332,
+   "osc_knobs": {
+    "K1": "CHORUS",
+    "K2": "WAVE",
+    "K3": "CHORD"
+   },
+   "osc_defaults": [65, 50, 75],
+   "own_controls": [
+    {
+     "page": "SHAPE",
+     "knob": "K1",
+     "name": "CUTOFF",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K2",
+     "name": "ENSEMBLE",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K3",
+     "name": "DEPTH",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K4",
+     "name": "RESONANCE",
+     "kind": "auto"
+    },
+    {
+     "page": "DETAIL",
+     "knob": "K1",
+     "name": "SPREAD",
+     "kind": "auto"
+    },
+    {
+     "page": "DETAIL",
+     "knob": "K2",
+     "name": "VOICE 1",
+     "kind": "auto"
+    },
+    {
+     "page": "DETAIL",
+     "knob": "K3",
+     "name": "VOICE 2",
+     "kind": "auto"
+    },
+    {
+     "page": "DETAIL",
+     "knob": "K4",
+     "name": "VOICE 3",
+     "kind": "auto"
+    },
+    {
+     "page": "MIX",
+     "knob": "K1",
+     "name": "VOICE 4",
+     "kind": "auto"
+    }
+   ],
+   "pages": [
+    {
+     "place": 1,
+     "name": "OSC",
+     "knobs": ["CHORUS", "WAVE", "CHORD", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "SHAPE",
+     "knobs": ["CUTOFF", "ENSEMBLE", "DEPTH", "RESONANCE"]
+    },
+    {
+     "place": 3,
+     "name": "DETAIL",
+     "knobs": ["SPREAD", "VOICE 1", "VOICE 2", "VOICE 3"]
+    },
+    {
+     "place": 4,
+     "name": "MIX",
+     "knobs": ["VOICE 4", "--", "--"]
+    },
+    {
+     "place": 5,
+     "name": "FILTER",
+     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
+    },
+    {
+     "place": 6,
+     "name": "FLT MOD",
+     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
+    },
+    {
+     "place": 7,
+     "name": "CHARACTER",
+     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
+    },
+    {
+     "place": 8,
+     "name": "SUB",
+     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
+    },
+    {
+     "place": 9,
+     "name": "UNISON",
+     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
+    },
+    {
+     "place": 10,
+     "name": "OUTPUT",
+     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
+    }
+   ],
+   "factory_sounds": {
+    "synth": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "SEREBRIANKA", "NIU-YORK", "KRASNA HORA"],
+      "Club": ["C NEVELSKE"],
+      "Warm": ["W NEVELSKE"],
+      "Industrial": ["I NEVELSKE"]
+     }
+    }
+   },
+   "source": {
+    "table": "terykons/dsp/grav_plaits.cpp:93",
+    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "dsp": "terykons/vendor/plaits/dsp/engine2/string_machine_engine.cc:100"
+   }
+  },
+  {
+   "id": 23,
+   "enum": "GRAV_ENGINE_CHIPTUNE",
+   "name": "CHIPTUNE",
+   "tracks": "synth",
+   "algo_place": {
+    "synth": 24
+   },
+   "synthesis": "chip sounds: square waves in a chord or an arpeggio, a triangle bass on AUX",
+   "notes": {
+    "mode": "FREE",
+    "means": "sounds for as long as the note is held; ENV alone shapes it",
+    "own_envelope": false
+   },
+   "cost": 2,
+   "gain": 1.0,
+   "ram_bytes_host": 236,
+   "osc_knobs": {
+    "K1": "ARPEGGIO",
+    "K2": "PULSE",
+    "K3": "CHORD"
+   },
+   "osc_defaults": [65, 50, 75],
+   "own_controls": [
+    {
+     "page": "SHAPE",
+     "knob": "K1",
+     "name": "CLOCK",
+     "kind": "bool"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K2",
+     "name": "ENVELOPE",
+     "kind": "signed"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K3",
+     "name": "BASS ENV",
+     "kind": "auto"
+    },
+    {
+     "page": "SHAPE",
+     "knob": "K4",
+     "name": "ARP MODE",
+     "kind": "step"
+    },
+    {
+     "page": "DETAIL",
+     "knob": "K1",
+     "name": "ARP RANGE",
+     "kind": "step"
+    },
+    {
+     "page": "DETAIL",
+     "knob": "K2",
+     "name": "BASS TUNE",
+     "kind": "signed"
+    }
+   ],
+   "pages": [
+    {
+     "place": 1,
+     "name": "OSC",
+     "knobs": ["ARPEGGIO", "PULSE", "CHORD", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "SHAPE",
+     "knobs": ["CLOCK", "ENVELOPE", "BASS ENV", "ARP MODE"]
+    },
+    {
+     "place": 3,
+     "name": "DETAIL",
+     "knobs": ["ARP RANGE", "BASS TUNE", "--"]
+    },
+    {
+     "place": 4,
+     "name": "FILTER",
+     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
+    },
+    {
+     "place": 5,
+     "name": "FLT MOD",
+     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
+    },
+    {
+     "place": 6,
+     "name": "CHARACTER",
+     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
+    },
+    {
+     "place": 7,
+     "name": "SUB",
+     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
+    },
+    {
+     "place": 8,
+     "name": "UNISON",
+     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
+    },
+    {
+     "place": 9,
+     "name": "OUTPUT",
+     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
+    }
+   ],
+   "factory_sounds": {
+    "synth": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "PROHRES", "MYRONIVSKYI", "TALAKIVKA"],
+      "Club": ["C ZUHRES"],
+      "Warm": ["W ZUHRES"],
+      "Industrial": ["I ZUHRES"]
+     }
+    }
+   },
+   "source": {
+    "table": "terykons/dsp/grav_plaits.cpp:94",
+    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "dsp": "terykons/vendor/plaits/dsp/engine2/chiptune_engine.cc:72"
+   }
+  },
+  {
+   "id": 24,
+   "enum": "GRAV_ENGINE_SYN_KICK",
+   "name": "SYN KICK",
+   "tracks": "drum",
+   "algo_place": {
+    "drum": 2
+   },
+   "synthesis": "synthetic bass drum: a swept sine with drive (Plaits' second model)",
+   "notes": {
+    "mode": "GATE",
+    "means": "struck by the note; its own envelope or its patch's ends it, ENV over it",
+    "own_envelope": true
+   },
+   "cost": 1,
+   "gain": 1.62,
+   "drum_kind": "kick",
+   "drum_pages": [
+    {
+     "place": 1,
+     "name": "DRUM",
+     "knobs": ["TUNE", "DECAY", "TONE", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "SHAPE",
+     "knobs": ["PUNCH", "SWEEP", "DRIVE", "LEVEL"]
+    },
+    {
+     "place": 3,
+     "name": "CLICK",
+     "knobs": ["CLICK", "COLOR", "", "LEVEL"]
+    },
+    {
+     "place": 4,
+     "name": "OUTPUT",
+     "knobs": ["LEVEL", "ACCENT", "HOLD", "CLICK"]
+    }
+   ],
+   "factory_sounds": {
+    "drum": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "BILYTSKE", "UKRAINSK", "CHYSTIAKOVE"],
+      "Club": ["C LYMAN"],
+      "Warm": ["W LYMAN"],
+      "Industrial": ["I LYMAN"]
+     }
+    }
+   },
+   "source": {
+    "table": "terykons/dsp/grav_plaits.cpp:97",
+    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "dsp": "terykons/vendor/plaits/dsp/drums/synthetic_bass_drum.h:129",
+    "drum_track_dsp": "terykons/dsp/grav_drums.h:98"
+   }
+  },
+  {
+   "id": 25,
+   "enum": "GRAV_ENGINE_SYN_SNARE",
+   "name": "SYN SNARE",
+   "tracks": "drum",
+   "algo_place": {
+    "drum": 4
+   },
+   "synthesis": "synthetic snare: two sines and high-passed noise (Plaits' second model)",
+   "notes": {
+    "mode": "GATE",
+    "means": "struck by the note; its own envelope or its patch's ends it, ENV over it",
+    "own_envelope": true
+   },
+   "cost": 2,
+   "gain": 1.84,
+   "drum_kind": "snare",
+   "drum_pages": [
+    {
+     "place": 1,
+     "name": "DRUM",
+     "knobs": ["TUNE", "DECAY", "TONE", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "SHAPE",
+     "knobs": ["SNAPPY", "DRIVE", "DRIVE OUT", "LEVEL"]
+    },
+    {
+     "place": 3,
+     "name": "CLICK",
+     "knobs": ["CLICK", "COLOR", "BODY", "LEVEL"]
+    },
+    {
+     "place": 4,
+     "name": "OUTPUT",
+     "knobs": ["LEVEL", "ACCENT", "HOLD", "CLICK"]
+    }
+   ],
+   "factory_sounds": {
+    "drum": {
+     "count": 7,
+     "by_bank": {
+      "Factory": ["INIT", "YAMPIL", "KHRESTIVKA", "STAROBESHEVE"],
+      "Club": ["C MARINKA"],
+      "Warm": ["W MARINKA"],
+      "Industrial": ["I MARINKA"]
+     }
+    }
+   },
+   "source": {
+    "table": "terykons/dsp/grav_plaits.cpp:98",
+    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "dsp": "terykons/vendor/plaits/dsp/drums/synthetic_snare_drum.h:70",
+    "drum_track_dsp": "terykons/dsp/grav_drums.h:127"
+   }
+  },
+  {
+   "id": 26,
+   "enum": "GRAV_ENGINE_RING_HAT",
+   "name": "RING HAT",
+   "tracks": "drum",
+   "algo_place": {
+    "drum": 6
+   },
+   "synthesis": "ring-modulated hi-hat (Plaits' second model)",
+   "notes": {
+    "mode": "GATE",
+    "means": "struck by the note; its own envelope or its patch's ends it, ENV over it",
+    "own_envelope": true
+   },
+   "cost": 3,
+   "gain": 1.21,
+   "drum_kind": "hat",
+   "drum_pages": [
+    {
+     "place": 1,
+     "name": "DRUM",
+     "knobs": ["TUNE", "DECAY", "TONE", "LEVEL"]
+    },
+    {
+     "place": 2,
+     "name": "SHAPE",
+     "knobs": ["NOISE", "DRIVE", "DRIVE OUT", "LEVEL"]
+    },
+    {
+     "place": 3,
+     "name": "CLICK",
+     "knobs": ["CLICK", "COLOR", "", "LEVEL"]
+    },
+    {
+     "place": 4,
+     "name": "OUTPUT",
+     "knobs": ["LEVEL", "ACCENT", "HOLD", "CLICK"]
+    }
+   ],
+   "factory_sounds": {
+    "drum": {
+     "count": 10,
+     "by_bank": {
+      "Factory": ["INIT", "ZHELANNE", "MANHUSH", "MOSPYNE"],
+      "Club": ["C SOLEDAR", "C KAMIANKA"],
+      "Warm": ["W SOLEDAR", "W KAMIANKA"],
+      "Industrial": ["I SOLEDAR", "I KAMIANKA"]
+     }
+    }
+   },
+   "source": {
+    "table": "terykons/dsp/grav_plaits.cpp:99",
+    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "dsp": "terykons/vendor/plaits/dsp/drums/hi_hat.h:57",
+    "drum_track_dsp": "terykons/dsp/grav_drums.h:156"
+   }
+  }
+ ]
+}

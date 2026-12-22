@@ -1,0 +1,319 @@
+{
+ "made_by": "docs/tools/dump_data.py",
+ "about": "MIDI as the firmware takes and sends it. The CC map was tried through the simulator's MIDI input: 0, 64 and 127 set 0, 50 and 100.",
+ "ports": [
+  {
+   "port": "USB",
+   "in": true,
+   "out": true,
+   "sysex": true,
+   "source": "base/include/plat.h:125"
+  },
+  {
+   "port": "Bluetooth",
+   "in": true,
+   "out": true,
+   "when": "GLO, BT: BLUETOOTH ON (a new FM-1: OFF)",
+   "source": "terykons/app/ble.c:10"
+  },
+  {
+   "port": "TRS jack",
+   "in": true,
+   "out": false,
+   "remark": "MIDI in only: the FM-1 has no MIDI out jack; SysEx ignored",
+   "source": "base/device/midi_uart.c:4"
+  }
+ ],
+ "channels": {
+  "in": {
+   "SELECTED": "any channel plays the track selected (a new FM-1)",
+   "CHANNELS": "a channel plays every track set to it; one no track has plays the track selected"
+  },
+  "a_new_fm1": {
+   "S1": 1,
+   "S2": 2,
+   "S3": 3,
+   "S4": 4,
+   "D1": 5,
+   "D2": 6,
+   "D3": 7,
+   "D4": 8
+  },
+  "off": "a track can be OFF: it sends nothing",
+  "source": ["terykons/app/midi.c:36", "terykons/app/settings.c:56"]
+ },
+ "cc_in": {
+  "value": "0..127 to the knob's 0..100: (v * 100 + 63) / 127",
+  "remembered": "as a turn of the knob; recording live, on the track selected, as a lock on the step playing",
+  "source": ["terykons/app/midi.c:50", "terykons/app/cc.c:12"],
+  "map": [
+   {
+    "cc": 1,
+    "synth_tracks": {
+     "page": "MOD",
+     "name": "LFO DEPTH",
+     "param": "mod-lfo-depth"
+    },
+    "drum_tracks": null
+   },
+   {
+    "cc": 7,
+    "synth_tracks": {
+     "page": "MIXER",
+     "name": "VOL",
+     "param": "mixer-vol"
+    },
+    "drum_tracks": {
+     "page": "MIXER",
+     "name": "VOL",
+     "param": "mixer-vol"
+    }
+   },
+   {
+    "cc": 10,
+    "synth_tracks": {
+     "page": "PAN",
+     "name": "PAN",
+     "param": "pan-pan"
+    },
+    "drum_tracks": {
+     "page": "PAN",
+     "name": "PAN",
+     "param": "pan-pan"
+    }
+   },
+   {
+    "cc": 16,
+    "synth_tracks": {
+     "page": "OSC",
+     "name": "K1"
+    },
+    "drum_tracks": {
+     "page": "DRUM",
+     "name": "TUNE",
+     "param": "drum-drum-tune"
+    }
+   },
+   {
+    "cc": 17,
+    "synth_tracks": {
+     "page": "OSC",
+     "name": "K2"
+    },
+    "drum_tracks": {
+     "page": "DRUM",
+     "name": "DECAY",
+     "param": "drum-drum-decay"
+    }
+   },
+   {
+    "cc": 18,
+    "synth_tracks": {
+     "page": "OSC",
+     "name": "K3"
+    },
+    "drum_tracks": {
+     "page": "DRUM",
+     "name": "TONE",
+     "param": "drum-drum-tone"
+    }
+   },
+   {
+    "cc": 71,
+    "synth_tracks": {
+     "page": "FILTER",
+     "name": "RESONANCE",
+     "param": "filter-resonance"
+    },
+    "drum_tracks": null
+   },
+   {
+    "cc": 72,
+    "synth_tracks": {
+     "page": "ENV",
+     "name": "RELEASE",
+     "param": "env-release"
+    },
+    "drum_tracks": null
+   },
+   {
+    "cc": 73,
+    "synth_tracks": {
+     "page": "ENV",
+     "name": "ATTACK",
+     "param": "env-attack"
+    },
+    "drum_tracks": null
+   },
+   {
+    "cc": 74,
+    "synth_tracks": {
+     "page": "FILTER",
+     "name": "CUTOFF",
+     "param": "filter-cutoff"
+    },
+    "drum_tracks": null
+   },
+   {
+    "cc": 75,
+    "synth_tracks": {
+     "page": "ENV",
+     "name": "DECAY",
+     "param": "env-decay"
+    },
+    "drum_tracks": null
+   },
+   {
+    "cc": 76,
+    "synth_tracks": {
+     "page": "MOD",
+     "name": "LFO RATE",
+     "param": "mod-lfo-rate"
+    },
+    "drum_tracks": null
+   },
+   {
+    "cc": 91,
+    "synth_tracks": {
+     "page": "MIXER",
+     "name": "SEND",
+     "param": "mixer-send"
+    },
+    "drum_tracks": {
+     "page": "MIXER",
+     "name": "SEND",
+     "param": "mixer-send"
+    }
+   }
+  ]
+ },
+ "other_cc_in": [
+  {
+   "cc": 64,
+   "does": "sustain pedal: down at 64 and over, the notes let go under it held",
+   "source": "terykons/app/midi.c:285"
+  },
+  {
+   "cc": 120,
+   "does": "all sound off: the channel's notes let go",
+   "source": "terykons/app/midi.c:291"
+  },
+  {
+   "cc": 121,
+   "does": "reset all controllers: bend, pressure and pedal at rest",
+   "source": "terykons/app/midi.c:293"
+  },
+  {
+   "cc": 123,
+   "does": "all notes off: the channel's notes let go",
+   "source": "terykons/app/midi.c:291"
+  }
+ ],
+ "messages_in": [
+  {
+   "message": "note on, note off",
+   "bytes": "9n, 8n",
+   "does": "plays, with its velocity; recorded while REC is on and the pattern plays",
+   "source": "terykons/app/midi.c:230"
+  },
+  {
+   "message": "polyphonic pressure",
+   "bytes": "An",
+   "does": "opens that note's filter, up to 2 octaves (S1-S4)",
+   "source": "terykons/app/midi.c:322"
+  },
+  {
+   "message": "channel pressure",
+   "bytes": "Dn",
+   "does": "opens the track's filter, up to 2 octaves (S1-S4)",
+   "source": "terykons/app/midi.c:316"
+  },
+  {
+   "message": "pitch bend",
+   "bytes": "En",
+   "does": "+-2 semitones",
+   "source": "terykons/app/midi.c:309"
+  },
+  {
+   "message": "program change",
+   "bytes": "Cn",
+   "does": "0..15, any channel: pattern 1..16",
+   "source": "terykons/app/patterns.c:682"
+  },
+  {
+   "message": "clock, start, continue, stop",
+   "bytes": "F8, FA, FB, FC",
+   "does": "lead the sequencer with CLOCK IN or IN+OUT, unless Ableton Link leads",
+   "source": "terykons/app/midi.c:270"
+  }
+ ],
+ "messages_out": [
+  {
+   "message": "note on, note off",
+   "bytes": "9n, 8n",
+   "when": "the keys and the sequencer, on the track's channel; an arp's notes as it plays them",
+   "source": ["terykons/app/keys.c:495", "terykons/app/render.c:53"]
+  },
+  {
+   "message": "polyphonic pressure",
+   "bytes": "An",
+   "when": "a key held and pressed harder",
+   "source": "terykons/app/keys.c:551"
+  },
+  {
+   "message": "clock, start, stop",
+   "bytes": "F8, FA, FC",
+   "when": "CLOCK OUT or IN+OUT, while it plays; 24 clocks a quarter note",
+   "source": "terykons/app/render.c:106"
+  }
+ ],
+ "never_sent": ["control changes", "pitch bend", "program change", "channel pressure", "song position"],
+ "out_ports": {
+  "to": ["USB", "Bluetooth"],
+  "source": "terykons/app/state.c:54"
+ },
+ "settings": {
+  "CLOCK": ["OFF", "IN", "OUT", "IN+OUT"],
+  "default": "IN+OUT"
+ },
+ "sysex": [
+  {
+   "id": "F0 7D 47 44",
+   "port": "USB",
+   "does": "DEBUG's figures, read only",
+   "source": "terykons/app/frame.c:146"
+  },
+  {
+   "id": "F0 7D 53 52",
+   "port": "USB",
+   "does": "the screen reader: what the screen says, as text",
+   "source": "base/device/announce.c:13"
+  },
+  {
+   "id": "F0 7D 4C 43",
+   "port": "USB",
+   "does": "remote control: buttons, keys and knobs from the computer",
+   "source": "base/device/main_fm1.c:1058"
+  },
+  {
+   "id": "F0 7D 4C 57",
+   "port": "USB",
+   "does": "Wi-Fi networks given from the site",
+   "source": "base/device/main_fm1.c:1098"
+  },
+  {
+   "id": "the update's own frames, commands 60..6F",
+   "port": "USB",
+   "does": "the companion: patterns, sounds, the song and the settings as files",
+   "source": "base/device/companion.c:6"
+  }
+ ],
+ "not_midi": {
+  "usb_audio": {
+   "channels": 10,
+   "1-2": "the mix",
+   "3-10": "S1..S4, D1..D4",
+   "source": "terykons/fm1.toml:17"
+  }
+ }
+}

@@ -1,0 +1,597 @@
+{
+ "made_by": "docs/tools/dump_data.py",
+ "about": "The 32 algorithms of the 6-OP FM engines, as the firmware's Plaits code has them. 'modulation': pairs [from, to], operator 1..6 as the FM-1's OP pages number them. 'stacks' reads left to right into each carrier: (4+5)>6 is 4 and 5 both modulating 6, (6>5+4)>3 is 6 into 5, then 5 and 4 into 3. 'feedback': whose output goes back into whose phase (the same operator but in algorithms 4 and 6). 'patches': the factory patches that use it.",
+ "source": ["terykons/vendor/plaits/dsp/fm/algorithms.cc:111", "terykons/vendor/plaits/dsp/fm/algorithms.h:73"],
+ "algorithms": [
+  {
+   "algorithm": 1,
+   "carriers": [1, 3],
+   "modulators": [2, 4, 5, 6],
+   "modulation": [
+    [6, 5],
+    [5, 4],
+    [4, 3],
+    [2, 1]
+   ],
+   "feedback": {
+    "from": 6,
+    "to": 6
+   },
+   "stacks": ["2>1", "6>5>4>3"],
+   "opcodes_op6_to_op1": [113, 17, 17, 20, 1, 20],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": ["6-OP FM 1: SPIRAL", "6-OP FM 1: AMYTAL", "6-OP FM 3: JX-33-P"]
+  },
+  {
+   "algorithm": 2,
+   "carriers": [1, 3],
+   "modulators": [2, 4, 5, 6],
+   "modulation": [
+    [6, 5],
+    [5, 4],
+    [4, 3],
+    [2, 1]
+   ],
+   "feedback": {
+    "from": 2,
+    "to": 2
+   },
+   "stacks": ["2>1", "6>5>4>3"],
+   "opcodes_op6_to_op1": [1, 17, 17, 20, 113, 20],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": ["6-OP FM 1: MORHOL TB1", "6-OP FM 1: CS 80", "6-OP FM 2: KOTO", "6-OP FM 3: SOUNDTRACK", "6-OP FM 3: STRINGS 2", "6-OP FM 3: STRINGS 7", "6-OP FM 3: FULL STRIN", "6-OP FM 3: SYN-ORCH"]
+  },
+  {
+   "algorithm": 3,
+   "carriers": [1, 4],
+   "modulators": [2, 3, 5, 6],
+   "modulation": [
+    [6, 5],
+    [5, 4],
+    [3, 2],
+    [2, 1]
+   ],
+   "feedback": {
+    "from": 6,
+    "to": 6
+   },
+   "stacks": ["3>2>1", "6>5>4"],
+   "opcodes_op6_to_op1": [113, 17, 20, 1, 17, 20],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": ["6-OP FM 1: PAPAGAYO", "6-OP FM 1: *PPG*VOL.2", "6-OP FM 1: *SEQUENCE", "6-OP FM 2: CLAVINET", "6-OP FM 2: PIANO 5", "6-OP FM 2: STEINWAY", "6-OP FM 2: CIMBAL", "6-OP FM 2: B.DRM-SNAR", "6-OP FM 3: ICE PAD 2", "6-OP FM 3: CARLOS 2"]
+  },
+  {
+   "algorithm": 4,
+   "carriers": [1, 4],
+   "modulators": [2, 3, 5, 6],
+   "modulation": [
+    [6, 5],
+    [5, 4],
+    [3, 2],
+    [2, 1]
+   ],
+   "feedback": {
+    "from": 4,
+    "to": 6
+   },
+   "stacks": ["3>2>1", "6>5>4"],
+   "opcodes_op6_to_op1": [49, 17, 84, 1, 17, 20],
+   "renderers": [3, 1, 1, 1],
+   "patches": ["6-OP FM 1: *PPG*VOL.1", "6-OP FM 2: CLAV 3", "6-OP FM 2: ORI DRUM 1"]
+  },
+  {
+   "algorithm": 5,
+   "carriers": [1, 3, 5],
+   "modulators": [2, 4, 6],
+   "modulation": [
+    [6, 5],
+    [4, 3],
+    [2, 1]
+   ],
+   "feedback": {
+    "from": 6,
+    "to": 6
+   },
+   "stacks": ["2>1", "4>3", "6>5"],
+   "opcodes_op6_to_op1": [113, 20, 1, 20, 1, 20],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": ["6-OP FM 2: E.PIANO 1", "6-OP FM 2: FENDER 1", "6-OP FM 2: RS-EP C", "6-OP FM 2: HARPSICH 1", "6-OP FM 2: TUB BELLS", "6-OP FM 3: *PLANETS", "6-OP FM 3: CIRRUS", "6-OP FM 3: ENTRIX", "6-OP FM 3: MAL POLY", "6-OP FM 3: TEXTURES 6", "6-OP FM 3: ETHERIAL5A", "6-OP FM 3: VANGELIS 1"]
+  },
+  {
+   "algorithm": 6,
+   "carriers": [1, 3, 5],
+   "modulators": [2, 4, 6],
+   "modulation": [
+    [6, 5],
+    [4, 3],
+    [2, 1]
+   ],
+   "feedback": {
+    "from": 5,
+    "to": 6
+   },
+   "stacks": ["2>1", "4>3", "6>5"],
+   "opcodes_op6_to_op1": [49, 84, 1, 20, 1, 20],
+   "renderers": [2, 1, 1, 1, 1],
+   "patches": ["6-OP FM 1: LEADERTAPE", "6-OP FM 1: CROMA 2", "6-OP FM 1: DX-TROTT", "6-OP FM 2: WINTRHODES", "6-OP FM 2: MID DRM 3", "6-OP FM 2: WOOD 6"]
+  },
+  {
+   "algorithm": 7,
+   "carriers": [1, 3],
+   "modulators": [2, 4, 5, 6],
+   "modulation": [
+    [6, 5],
+    [5, 3],
+    [4, 3],
+    [2, 1]
+   ],
+   "feedback": {
+    "from": 6,
+    "to": 6
+   },
+   "stacks": ["2>1", "(6>5+4)>3"],
+   "opcodes_op6_to_op1": [113, 17, 5, 20, 1, 20],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": ["6-OP FM 1: INSERT 1", "6-OP FM 2: XYLOPHONE", "6-OP FM 2: MARIMBA", "6-OP FM 2: GLOKENSPL", "6-OP FM 2: BELL C", "6-OP FM 2: LATN DRM 4"]
+  },
+  {
+   "algorithm": 8,
+   "carriers": [1, 3],
+   "modulators": [2, 4, 5, 6],
+   "modulation": [
+    [6, 5],
+    [5, 3],
+    [4, 3],
+    [2, 1]
+   ],
+   "feedback": {
+    "from": 4,
+    "to": 4
+   },
+   "stacks": ["2>1", "(6>5+4)>3"],
+   "opcodes_op6_to_op1": [1, 17, 117, 20, 1, 20],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": ["6-OP FM 1: PRC SYNTH1", "6-OP FM 1: ANALOG 6", "6-OP FM 1: BOUNCE 4", "6-OP FM 2: SITAR"]
+  },
+  {
+   "algorithm": 9,
+   "carriers": [1, 3],
+   "modulators": [2, 4, 5, 6],
+   "modulation": [
+    [6, 5],
+    [5, 3],
+    [4, 3],
+    [2, 1]
+   ],
+   "feedback": {
+    "from": 2,
+    "to": 2
+   },
+   "stacks": ["2>1", "(6>5+4)>3"],
+   "opcodes_op6_to_op1": [1, 17, 5, 20, 113, 20],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": ["6-OP FM 1: SYN-BASS 2", "6-OP FM 1: ANALOG A", "6-OP FM 2: CLAV-E.PNO", "6-OP FM 3: STRINGS C"]
+  },
+  {
+   "algorithm": 10,
+   "carriers": [1, 4],
+   "modulators": [2, 3, 5, 6],
+   "modulation": [
+    [6, 4],
+    [5, 4],
+    [3, 2],
+    [2, 1]
+   ],
+   "feedback": {
+    "from": 3,
+    "to": 3
+   },
+   "stacks": ["3>2>1", "(6+5)>4"],
+   "opcodes_op6_to_op1": [1, 5, 20, 113, 17, 20],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": ["6-OP FM 2: *MARK III"]
+  },
+  {
+   "algorithm": 11,
+   "carriers": [1, 4],
+   "modulators": [2, 3, 5, 6],
+   "modulation": [
+    [6, 4],
+    [5, 4],
+    [3, 2],
+    [2, 1]
+   ],
+   "feedback": {
+    "from": 6,
+    "to": 6
+   },
+   "stacks": ["3>2>1", "(6+5)>4"],
+   "opcodes_op6_to_op1": [113, 5, 20, 1, 17, 20],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": ["6-OP FM 1: RING DING", "6-OP FM 2: GRD PIANO1"]
+  },
+  {
+   "algorithm": 12,
+   "carriers": [1, 3],
+   "modulators": [2, 4, 5, 6],
+   "modulation": [
+    [6, 3],
+    [5, 3],
+    [4, 3],
+    [2, 1]
+   ],
+   "feedback": {
+    "from": 2,
+    "to": 2
+   },
+   "stacks": ["2>1", "(6+5+4)>3"],
+   "opcodes_op6_to_op1": [1, 5, 5, 20, 113, 20],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": ["6-OP FM 1: S.BAS 27.7", "6-OP FM 1: ANALOG 4"]
+  },
+  {
+   "algorithm": 13,
+   "carriers": [1, 3],
+   "modulators": [2, 4, 5, 6],
+   "modulation": [
+    [6, 3],
+    [5, 3],
+    [4, 3],
+    [2, 1]
+   ],
+   "feedback": {
+    "from": 6,
+    "to": 6
+   },
+   "stacks": ["2>1", "(6+5+4)>3"],
+   "opcodes_op6_to_op1": [113, 5, 5, 20, 1, 20],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": []
+  },
+  {
+   "algorithm": 14,
+   "carriers": [1, 3],
+   "modulators": [2, 4, 5, 6],
+   "modulation": [
+    [6, 4],
+    [5, 4],
+    [4, 3],
+    [2, 1]
+   ],
+   "feedback": {
+    "from": 6,
+    "to": 6
+   },
+   "stacks": ["2>1", "(6+5)>4>3"],
+   "opcodes_op6_to_op1": [113, 5, 17, 20, 1, 20],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": ["6-OP FM 1: SOLID BASS"]
+  },
+  {
+   "algorithm": 15,
+   "carriers": [1, 3],
+   "modulators": [2, 4, 5, 6],
+   "modulation": [
+    [6, 4],
+    [5, 4],
+    [4, 3],
+    [2, 1]
+   ],
+   "feedback": {
+    "from": 2,
+    "to": 2
+   },
+   "stacks": ["2>1", "(6+5)>4>3"],
+   "opcodes_op6_to_op1": [1, 5, 17, 20, 113, 20],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": ["6-OP FM 2: GUIT ACOUS", "6-OP FM 3: STRINGS 3"]
+  },
+  {
+   "algorithm": 16,
+   "carriers": [1],
+   "modulators": [2, 3, 4, 5, 6],
+   "modulation": [
+    [6, 5],
+    [4, 3],
+    [5, 1],
+    [3, 1],
+    [2, 1]
+   ],
+   "feedback": {
+    "from": 6,
+    "to": 6
+   },
+   "stacks": ["(6>5+4>3+2)>1"],
+   "opcodes_op6_to_op1": [113, 17, 2, 37, 5, 20],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": ["6-OP FM 1: BILL BASS", "6-OP FM 1: BASS 1", "6-OP FM 1: RESONANCES", "6-OP FM 1: *FAIRL. 3", "6-OP FM 1: *VOCODER 2", "6-OP FM 2: KETTLE 6", "6-OP FM 3: 'AIRY'"]
+  },
+  {
+   "algorithm": 17,
+   "carriers": [1],
+   "modulators": [2, 3, 4, 5, 6],
+   "modulation": [
+    [6, 5],
+    [4, 3],
+    [5, 1],
+    [3, 1],
+    [2, 1]
+   ],
+   "feedback": {
+    "from": 2,
+    "to": 2
+   },
+   "stacks": ["(6>5+4>3+2)>1"],
+   "opcodes_op6_to_op1": [1, 17, 2, 37, 117, 20],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": ["6-OP FM 1: BASS 3", "6-OP FM 1: ELEC BASS", "6-OP FM 2: SYN-CLAV", "6-OP FM 2: GONG 2"]
+  },
+  {
+   "algorithm": 18,
+   "carriers": [1],
+   "modulators": [2, 3, 4, 5, 6],
+   "modulation": [
+    [6, 5],
+    [5, 4],
+    [4, 1],
+    [3, 1],
+    [2, 1]
+   ],
+   "feedback": {
+    "from": 3,
+    "to": 3
+   },
+   "stacks": ["(6>5>4+3+2)>1"],
+   "opcodes_op6_to_op1": [1, 17, 17, 117, 5, 20],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": ["6-OP FM 1: FAIRLIGHT", "6-OP FM 3: BR TRUMPET"]
+  },
+  {
+   "algorithm": 19,
+   "carriers": [1, 4, 5],
+   "modulators": [2, 3, 6],
+   "modulation": [
+    [6, 5],
+    [6, 4],
+    [3, 2],
+    [2, 1]
+   ],
+   "feedback": {
+    "from": 6,
+    "to": 6
+   },
+   "stacks": ["3>2>1", "6>4", "6>5"],
+   "opcodes_op6_to_op1": [113, 20, 20, 1, 17, 20],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": ["6-OP FM 3: PIPES 1"]
+  },
+  {
+   "algorithm": 20,
+   "carriers": [1, 2, 4],
+   "modulators": [3, 5, 6],
+   "modulation": [
+    [6, 4],
+    [5, 4],
+    [3, 2],
+    [3, 1]
+   ],
+   "feedback": {
+    "from": 3,
+    "to": 3
+   },
+   "stacks": ["3>1", "3>2", "(6+5)>4"],
+   "opcodes_op6_to_op1": [1, 5, 20, 113, 20, 20],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": []
+  },
+  {
+   "algorithm": 21,
+   "carriers": [1, 2, 4, 5],
+   "modulators": [3, 6],
+   "modulation": [
+    [6, 5],
+    [6, 4],
+    [3, 2],
+    [3, 1]
+   ],
+   "feedback": {
+    "from": 3,
+    "to": 3
+   },
+   "stacks": ["3>1", "3>2", "6>4", "6>5"],
+   "opcodes_op6_to_op1": [1, 20, 20, 113, 20, 20],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": ["6-OP FM 3: BORON A"]
+  },
+  {
+   "algorithm": 22,
+   "carriers": [1, 3, 4, 5],
+   "modulators": [2, 6],
+   "modulation": [
+    [6, 5],
+    [6, 4],
+    [6, 3],
+    [2, 1]
+   ],
+   "feedback": {
+    "from": 6,
+    "to": 6
+   },
+   "stacks": ["2>1", "6>3", "6>4", "6>5"],
+   "opcodes_op6_to_op1": [113, 20, 20, 20, 1, 20],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": ["6-OP FM 3: BRASS 1", "6-OP FM 3: BRASS 6 BC"]
+  },
+  {
+   "algorithm": 23,
+   "carriers": [1, 2, 4, 5],
+   "modulators": [3, 6],
+   "modulation": [
+    [6, 5],
+    [6, 4],
+    [3, 2]
+   ],
+   "feedback": {
+    "from": 6,
+    "to": 6
+   },
+   "stacks": ["1", "3>2", "6>4", "6>5"],
+   "opcodes_op6_to_op1": [113, 20, 20, 1, 20, 4],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": ["6-OP FM 1: WINEGLASS", "6-OP FM 2: VIBE 1"]
+  },
+  {
+   "algorithm": 24,
+   "carriers": [1, 2, 3, 4, 5],
+   "modulators": [6],
+   "modulation": [
+    [6, 5],
+    [6, 4],
+    [6, 3]
+   ],
+   "feedback": {
+    "from": 6,
+    "to": 6
+   },
+   "stacks": ["1", "2", "6>3", "6>4", "6>5"],
+   "opcodes_op6_to_op1": [113, 20, 20, 20, 4, 4],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": ["6-OP FM 3: CLICK 124"]
+  },
+  {
+   "algorithm": 25,
+   "carriers": [1, 2, 3, 4, 5],
+   "modulators": [6],
+   "modulation": [
+    [6, 5],
+    [6, 4]
+   ],
+   "feedback": {
+    "from": 6,
+    "to": 6
+   },
+   "stacks": ["1", "2", "3", "6>4", "6>5"],
+   "opcodes_op6_to_op1": [113, 20, 20, 4, 4, 4],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": ["6-OP FM 3: PIPES 3", "6-OP FM 3: PIPES 2"]
+  },
+  {
+   "algorithm": 26,
+   "carriers": [1, 2, 4],
+   "modulators": [3, 5, 6],
+   "modulation": [
+    [6, 4],
+    [5, 4],
+    [3, 2]
+   ],
+   "feedback": {
+    "from": 6,
+    "to": 6
+   },
+   "stacks": ["1", "3>2", "(6+5)>4"],
+   "opcodes_op6_to_op1": [113, 5, 20, 1, 20, 4],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": ["6-OP FM 1: MOOGER LOW"]
+  },
+  {
+   "algorithm": 27,
+   "carriers": [1, 2, 4],
+   "modulators": [3, 5, 6],
+   "modulation": [
+    [6, 4],
+    [5, 4],
+    [3, 2]
+   ],
+   "feedback": {
+    "from": 3,
+    "to": 3
+   },
+   "stacks": ["1", "3>2", "(6+5)>4"],
+   "opcodes_op6_to_op1": [1, 5, 20, 113, 20, 4],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": ["6-OP FM 2: BELLS"]
+  },
+  {
+   "algorithm": 28,
+   "carriers": [1, 3, 6],
+   "modulators": [2, 4, 5],
+   "modulation": [
+    [5, 4],
+    [4, 3],
+    [2, 1]
+   ],
+   "feedback": {
+    "from": 5,
+    "to": 5
+   },
+   "stacks": ["2>1", "5>4>3", "6"],
+   "opcodes_op6_to_op1": [4, 113, 17, 20, 1, 20],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": ["6-OP FM 1: GASHAUS", "6-OP FM 2: SYNDM 25.8", "6-OP FM 3: OPTIC 28", "6-OP FM 3: M1 PADS"]
+  },
+  {
+   "algorithm": 29,
+   "carriers": [1, 2, 3, 5],
+   "modulators": [4, 6],
+   "modulation": [
+    [6, 5],
+    [4, 3]
+   ],
+   "feedback": {
+    "from": 6,
+    "to": 6
+   },
+   "stacks": ["1", "2", "4>3", "6>5"],
+   "opcodes_op6_to_op1": [113, 20, 1, 20, 4, 4],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": ["6-OP FM 3: E.ORGAN 3", "6-OP FM 3: 60-S ORGAN"]
+  },
+  {
+   "algorithm": 30,
+   "carriers": [1, 2, 3, 6],
+   "modulators": [4, 5],
+   "modulation": [
+    [5, 4],
+    [4, 3]
+   ],
+   "feedback": {
+    "from": 5,
+    "to": 5
+   },
+   "stacks": ["1", "2", "5>4>3", "6"],
+   "opcodes_op6_to_op1": [4, 113, 17, 20, 4, 4],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": ["6-OP FM 3: *HAMMOND 1"]
+  },
+  {
+   "algorithm": 31,
+   "carriers": [1, 2, 3, 4, 5],
+   "modulators": [6],
+   "modulation": [
+    [6, 5]
+   ],
+   "feedback": {
+    "from": 6,
+    "to": 6
+   },
+   "stacks": ["1", "2", "3", "4", "6>5"],
+   "opcodes_op6_to_op1": [113, 20, 4, 4, 4, 4],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": ["6-OP FM 3: SOFT TOUCH"]
+  },
+  {
+   "algorithm": 32,
+   "carriers": [1, 2, 3, 4, 5, 6],
+   "modulators": [],
+   "modulation": [],
+   "feedback": {
+    "from": 6,
+    "to": 6
+   },
+   "stacks": ["1", "2", "3", "4", "5", "6"],
+   "opcodes_op6_to_op1": [116, 4, 4, 4, 4, 4],
+   "renderers": [1, 1, 1, 1, 1, 1],
+   "patches": []
+  }
+ ]
+}
