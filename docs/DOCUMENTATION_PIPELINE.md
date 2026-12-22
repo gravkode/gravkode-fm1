@@ -37,4 +37,4 @@ The first line is `# Title {#id}`. **Ids are English and the same in every langu
 1. `docs/content/version.txt`.
 2. `python3 docs/tools/dump_data.py` and `python3 docs/tools/check_controls.py --host HOST`: what changed in the firmware shows in the diff of `docs/data`.
 3. Change the chapters that name it, in every language; a new screen comes from the simulator.
-4. `python3 docs/build.py --check`, then look at every page that changed: `swiftc -O docs/tools/pdfpng.swift -o /tmp/pdfpng; /tmp/pdfpng FILE.pdf OUTDIR 1.5 FROM TO` makes pictures of the pages.
+4. `python3 docs/build.py --check` (a chapter that would leave a few lines on a page of their own is set tighter by itself: `tight` in `print.css`), then look at every page that changed: `swiftc -O docs/tools/pdfpng.swift -o /tmp/pdfpng; /tmp/pdfpng FILE.pdf OUTDIR 1.5 FROM TO` makes pictures of the pages.

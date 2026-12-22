@@ -67,12 +67,15 @@ def once(text, lang):
     return re.sub(r'(?:^\{\{shortcuts .+?\}\}\s*)+', there, text, flags=re.M)
 
 
+TAIL = 842 - 51 - 115                         # points: a chapter's last page with less than 40 mm on it
+
+
 def manual(lang, version, only, check):
     plan = json.loads((DOCS / 'content' / 'manual' / 'manual.json').read_text())
     src = DOCS / 'content' / 'manual' / lang
     out = DIST / f'Terykons_User_Manual_{CODE[lang]}.pdf'
-    pages, seen = {}, None
-    for turn in range(4):
+    pages, seen, tight = {}, None, {}         # tight: the chapters that would end in a few lines on a page of their own: 1, 2
+    for turn in range(7):
         blocks, css, body, toc, n = Blocks(lang), running('front', word('contents', lang)) + '.toc{page:front}', [], [], 0
         broken = []
         for k, part in enumerate(plan['parts'], 1):
@@ -91,7 +94,7 @@ def manual(lang, version, only, check):
                 level, ident, head = d.heads[0]
                 h = h.replace(f'<h1 id="{ident}">', f'<h1 id="{ident}"><span class="n">{n}</span>', 1)
                 css += running(f'c{n}', f'{ROMAN[k]} · {title} · {head}') + f'section.c{n}{{page:c{n}}}'
-                chapters.append(f'<section class="chapter c{n}">{h}</section>')
+                chapters.append(f'<section class="chapter c{n}{["", " tight", " tight more"][tight.get(n, 0)]}">{h}<i class="end" id="end-{n}"></i></section>')
                 items.append((n, ident, head))
             if not chapters:
                 continue
@@ -100,14 +103,16 @@ def manual(lang, version, only, check):
             body.append(f'<section class="plate">{img}<div class="in"><p class="num">{ROMAN[k]}</p><h1 id="part-{k}">{html.escape(title)}</h1><ol>'
                         + ''.join(f'<li><a href="#{i}"><span class="n">{c}</span>{html.escape(t)}</a></li>' for c, i, t in items) + '</ol></div></section>' + ''.join(chapters))
             toc.append(f'<section><h2>{ROMAN[k]} · {html.escape(title)}</h2>' + ''.join(
-                f'<a href="#{i}"><span class="t">{c}. {html.escape(t)}</span><span class="d"></span><span class="p">{pages.get(i, "")}</span></a>' for c, i, t in items) + '</section>')
+                f'<a href="#{i}"><span class="t">{c}. {html.escape(t)}</span><span class="d"></span><span class="p">{pages.get(i, "")}</span></a><a class="end" href="#end-{c}"></a>' for c, i, t in items) + '</section>')
         whole = (cover('manual', lang, version, 'cover-manual') + f'<nav class="toc"><h1 id="contents">{word("contents", lang)}</h1><div class="cols">{"".join(toc)}</div></nav>' + ''.join(body))
         DIST.mkdir(parents=True, exist_ok=True)
         f = DIST / f'manual-{lang}.html'
         f.write_text(page(f'Terykons {version} · {word("manual", lang)}', lang, css, whole))
         pdf.make(f, out)
         facts = pdf.facts(out)
-        if facts['dests'] == seen:                # (the numbers put in moved nothing: done)
+        tails = {int(i[4:]) for i, y in facts['tops'].items() if i.startswith('end-') and y > TAIL and tight.get(int(i[4:]), 0) < 2}
+        tight.update({c: tight.get(c, 0) + 1 for c in tails})
+        if facts['dests'] == seen and not tails:  # (the numbers put in moved nothing: done)
             break
         pages = seen = facts['dests']
     report(out, facts, blocks, broken, check)

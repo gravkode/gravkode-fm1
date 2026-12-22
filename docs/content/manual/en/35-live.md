@@ -93,14 +93,14 @@ White 4 opens `MAP` and takes you back. Each of the four knobs of `LIVE` has fou
 
 **Depth with a sign.** `DEPTH` +50 adds 50 clicks with the knob fully up, −50 takes 50 away. A knob moves all its slots at once, so one thing can grow while another falls. `FILTER` goes both ways: left of the centre its depths change sign. A scene and a macro on the same target add up.
 
+![Four slots of one knob](screen:live-map-space)
+
 ::: example A SPACE that clears the kick away
 1. `MAP` (white 4). [[K1]] to `3 SPACE`. [[K2]] to slot 3.
 2. [[K3]] 59 clicks right: `FEEDBACK`. [[K4]] `DEPTH 35`.
 3. [[K2]] to slot 4. [[K3]] 4 clicks right: `D1 VOL`. [[K4]] `DEPTH -100`.
 4. White 4. Turn [[K3]]: the space grows and the kick steps back.
 :::
-
-![Four slots of one knob](screen:live-map-space)
 
 At `SPACE` 100 the kick is gone, the hall and the echo are full, the repeats are long. The sidechain goes with the kick, so the bass is set free and gets a little louder. If you do not want that, set `D1 VOL` to −50: the kick steps back by 12 dB and stays.
 

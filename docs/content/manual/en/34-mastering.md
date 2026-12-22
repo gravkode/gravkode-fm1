@@ -5,7 +5,7 @@ Loud club, soft analogue, angry industrial: three recipes from the [training loo
 ::: steps How not to spoil the loop
 1. Copy the pattern: hold [[HOME]] and press [[OCT-]].
 2. Go to another: [[HOME]] and white 7. Paste: [[HOME]] and [[OCT+]] twice (the first press asks).
-3. The copy brings its sounds, mixer, effect and master along. You can keep the recipes side by side in patterns 5, 6 and 7.
+3. The copy brings its sounds, mixer, effect and master along. You can keep the recipes side by side in patterns 7, 8 and 9.
 :::
 
 ## What the FM-1 shows and what it does not {#master-meters}
