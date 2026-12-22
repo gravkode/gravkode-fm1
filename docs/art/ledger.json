@@ -286,5 +286,32 @@
   "price": 0.15,
   "date": "2026-12-22",
   "prompt": "Three mines that swing together: along the horizon at the upper right three small headframes under a navy night sky, joined by thin arcs of radio waves; under each headframe its own straight shaft leads to its own chamber, the three chambers deep below stand side by side in one row at the same height; in each chamber exactly one single big pendulum, one rod with one round weight, hangs from the middle of the ceiling, and all three are swung to the right by exactly the same angle; one thin straight glowing line runs through all three chambers. Composition for a book page: the upper left half of the picture is plain dark rock with faint strata, almost black, left empty for a title; the scene sits in the lower part and along the right side. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
+ },
+ {
+  "set": "series",
+  "name": "pack-updraft",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "series-pack-updraft-nano-banana-pro-1797930190.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "A wide round ventilation shaft of a mine seen in section, a big slow fan with four broad dark blades lies across its bottom; warm air climbs from it in three or four smooth broad bands of rose pink and amber, wider and calmer towards the top, and carries a few small glowing sparks out of the shaft into the navy night sky. No person, no letters. A square record cover, one strong simple image that still reads at the size of a thumbnail, generous dark space around it. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. One accent colour carries this picture: a warm rose pink in place of the red. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
+ },
+ {
+  "set": "series",
+  "name": "pack-grooves",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "series-pack-grooves-nano-banana-pro-1797930190.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "A sturdy wooden crate on a small flat mine cart, seen straight from the front, packed with upright vinyl records in plain sleeves; the thin upper edges of the sleeves glow each in its own colour: orange, violet-grey, pale blue, turquoise, red, acid green. One black record stands half pulled out above the others, its fine round grooves catching the warm light. Plain sleeves without any letters or pictures. A square record cover, one strong simple image that still reads at the size of a thumbnail, generous dark space around it. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. One accent colour carries this picture: warm cream and amber. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
+ },
+ {
+  "set": "series",
+  "name": "pack-grooves",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "series-pack-grooves-nano-banana-pro-1797930238.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "A chamber cut in the rock with one coal cart on a short straight rail, everything seen exactly from the side, flat, without perspective. Instead of coal the cart carries a row of vinyl records standing upright, seen edge-on: only thin vertical stripes of different heights, glowing orange, violet-grey, pale blue, turquoise, red and acid green. Above them, much bigger, one black record faces us like a dark sun, its fine round grooves catching warm light, its round centre plain amber. No sleeves, no pictures on anything, no faces, no people, no letters. A square record cover, one strong simple image that still reads at the size of a thumbnail, generous dark space around it. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. One accent colour carries this picture: warm cream and amber. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
  }
 ]

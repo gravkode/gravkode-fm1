@@ -33,6 +33,6 @@ Patterns, songs, sounds, LIVE and settings load as before, and an update changes
 
 ## Verification
 
-The image is 589,608 bytes of the 597,948 the app has; 12,896 bytes of SRAM are free including the 6,144-byte reserve. The simulator passed 116 scripts, and 381 checks of the control map. *On an FM-1: not run yet.*
+The image is 589,644 bytes of the 597,948 the app has; 12,896 bytes of SRAM are free including the 6,144-byte reserve. The simulator passed 117 scripts, and 381 checks of the control map. *On an FM-1: not run yet.*
 
 Still not tested: Ableton Live in one Link session, joining a router's Wi-Fi, a phone on the FM-1's own network, and the cable on Windows and Linux.

@@ -21,5 +21,7 @@
  "dub-techno": {"from": "series-dub-techno-nano-banana-pro-1797904892.png", "size": [720, 720], "inset": 0.03},
  "academy": {"from": "series-academy-nano-banana-pro-1797904893.png", "size": [1600, 900]},
  "packs": {"from": "series-packs-nano-banana-pro-1797904893.png", "size": [1600, 900]},
- "card": {"from": "series-card-nano-banana-pro-1797904894.png", "size": [1600, 900]}
+ "card": {"from": "series-card-nano-banana-pro-1797904894.png", "size": [1600, 900]},
+ "pack-updraft": {"from": "series-pack-updraft-nano-banana-pro-1797930190.png", "size": [720, 720]},
+ "pack-grooves": {"from": "series-pack-grooves-nano-banana-pro-1797930238.png", "size": [720, 720]}
 }

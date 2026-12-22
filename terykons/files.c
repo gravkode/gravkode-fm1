@@ -5,7 +5,8 @@
  *   pattern01..16  each pattern as saved (seq.h's seq_pattern_t; SEQ_PATTERN_V018 bytes if saved by 0.18..0.34 and
  *                  never since), read from the bank; written into a free slot of the bank as it comes, its header last
  *                  (seq/bank.c bank_ext_*): a cable pulled leaves the pattern as it was. Deleted: empty (every copy's
- *                  header erased). The one on screen is loaded again, its unsaved edits gone with it. (1.3) One with
+ *                  header erased). The one on screen is loaded again, its unsaved edits gone with it: the list marks it
+ *                  (1.7: PLAT_FF_OPEN), and the packs page (web/packs) leaves it alone. (1.3) One with
  *                  sounds or a mixer of its own (app/own.c own_rec_t) has them after its seq_pattern_t.
  *   preset01..64   each user sound as saved (presets.h's preset_t), from the log; written to it whole at the end
  *                  (presets/store.c preset_store_write). An empty one sent leaves the slot as it is (the log has no
@@ -54,7 +55,7 @@ int app_file(uint32_t i, plat_file_info_t *f)
     if (i < FILES_PATTERNS) {
         files_named("pattern", i + 1u);
         f->kind = PLAT_FK_PATTERN;
-        f->flags = PLAT_FF_READ | PLAT_FF_WRITE | PLAT_FF_DELETE;
+        f->flags = PLAT_FF_READ | PLAT_FF_WRITE | PLAT_FF_DELETE | (i == seq.pattern ? PLAT_FF_OPEN : 0u);   /* (1.7) */
         f->size = bank_size(&bank, i);
         f->room = sizeof(seq_pattern_t) + BANK_OWN_MAX;
     } else if (i < FILES_SONG) {

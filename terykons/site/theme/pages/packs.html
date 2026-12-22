@@ -1,12 +1,22 @@
 {{>top}}
-<section class="sec tight" id="banks"><div class="wrap"><div class="intro"><h2>{{banks_h}}</h2></div>
+<section class="sec tight" id="download"><div class="wrap"><div class="intro"><h2>{{dl_h}}</h2>{{^dl}}<p class="lead">{{dl_none}}</p>{{/dl}}</div>
+  <div class="records packs" data-player='{{@say.player}}'>{{#dl}}<article class="record" id="pack-{{&id}}" style="--hot:{{&hot}}" data-pack data-title="{{@title}}" data-file="{{&href}}">
+    <div class="face">{{&cover}}</div>
+    <div class="body"><p class="tagline">{{style}}</p><h3>{{title}}</h3><p class="tags">{{#tags}}<span>{{.}}</span>{{/tags}}</p><p>{{t}}</p></div>
+    <div class="decks">{{#src}}<div class="deck" data-src="{{&src}}" data-secs="{{&secs}}" data-title="{{@title}}"><audio controls preload="none" src="{{&src}}"></audio>
+      <div class="wave" hidden><svg viewBox="0 0 {{&n}} 100" preserveAspectRatio="none" aria-hidden="true"><path class="far" d="{{&shape}}"/><path class="near" d="{{&shape}}"/></svg><input type="range" min="0" max="1000" value="0" aria-label="{{@say.seek}}: {{@title}}"></div></div>{{/src}}{{^src}}<p class="dim deck">{{say.none}}</p>{{/src}}
+      {{#marks}}<ol class="marks">{{#list}}<li><span>{{at}}</span> <b>{{name}}</b> {{bpm}} BPM</li>{{/list}}</ol>{{/marks}}</div>
+    <p class="acts packacts"><button type="button" class="btn go" data-in hidden aria-label="{{@ins.go}}: {{@title}}"><span>{{ins.go}}</span></button><button type="button" class="btn" data-out="{{&id}}" hidden aria-label="{{@ins.out}}: {{@title}}"><span>{{ins.out}}</span></button><a class="btn" href="{{&href}}" download aria-label="{{@dl_b}}: {{@title}}">{{dl_b}}</a></p>
+  </article>{{/dl}}</div>
+  {{#dl_any}}<div class="split packnote"><div><h3>{{rules_h}}</h3><ul class="ticks">{{#rules}}<li>{{.}}</li>{{/rules}}</ul></div>
+    <div hidden><h3>{{file_h}}</h3><p>{{file_t}}</p><label class="btn pick">{{file_b}}<input type="file" id="packs-file" accept=".zip,application/zip"></label></div></div>
+  <script type="application/json" id="packs-words">{{&say.words}}</script><script type="module" src="{{&say.js}}"></script>{{/dl_any}}
+</div></section>
+<section class="sec seam" id="banks"><div class="wrap"><div class="intro"><h2>{{banks_h}}</h2></div>
   <div class="cells four">{{#banks}}<article class="cell bank {{&low}}"><p class="big">{{n}}</p><h3>{{h}}</h3><p>{{t}}</p></article>{{/banks}}</div></div></section>
-<section class="sec seam" id="sounds"><div class="wrap"><div class="intro"><h2>{{list_h}}</h2><p class="lead">{{list_t}}</p></div>
+<section class="sec" id="sounds"><div class="wrap"><div class="intro"><h2>{{list_h}}</h2><p class="lead">{{list_t}}</p></div>
   <div class="jump bankpick" role="group" aria-label="{{@filter}}" hidden><button type="button" data-bank="" aria-pressed="true">{{every}}</button>{{#banks}}<button type="button" data-bank="{{&low}}" aria-pressed="false">{{h}}</button>{{/banks}}</div>
   {{#cats_list}}<h3 class="cat" id="{{&id}}">{{h}} <small>{{n}}</small></h3><ul class="sounds">{{#list}}<li class="{{&b}}"><b>{{n}}</b> {{e}}</li>{{/list}}</ul>{{/cats_list}}
 </div></section>
-<section class="sec" id="demos"><div class="wrap"><div class="intro"><h2>{{demos_h}}</h2><p class="lead">{{demos_t}}</p></div>
+<section class="sec seam" id="demos"><div class="wrap"><div class="intro"><h2>{{demos_h}}</h2><p class="lead">{{demos_t}}</p></div>
   <div class="split"><ul class="ticks">{{#demos}}<li>{{.}}</li>{{/demos}}</ul><div>{{&demos_shot}}</div></div><p class="acts"><a class="btn go" {{!href music}}>{{demos_b}}</a></p></div></section>
-<section class="sec seam" id="download"><div class="wrap"><div class="intro"><h2>{{dl_h}}</h2></div>
-  {{#dl}}<article class="cell"><h3>{{title}}</h3><p>{{t}}</p><p class="acts"><a class="btn small" href="{{&href}}" download>{{dl_b}}</a></p></article>{{/dl}}{{^dl}}<p class="lead">{{dl_none}}</p>{{/dl}}
-</div></section>
