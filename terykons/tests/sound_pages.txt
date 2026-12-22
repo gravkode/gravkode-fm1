@@ -22,6 +22,16 @@ wait 30
 expect param0 51
 expect param1 49
 expect param2 -1
+# (1.7) left past 0 it is AUTO, and stays AUTO however far (a detent more made it 49)
+turn K1 -80
+wait 30
+expect param0 255
+turn K1 -3
+wait 30
+expect param0 255
+turn K1 1
+wait 30
+expect param0 51
 turn K3 20 1
 expect param2 -1
 shot sound-shape.png

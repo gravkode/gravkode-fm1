@@ -594,7 +594,9 @@ static void sound_param_turn(uint32_t page, uint32_t index, int32_t e)
         if (grav_controls_fm(*track_engine(track_sel)) && !(c.flags & GRAV_CUSTOM_FM))
             grav_fm_patch(*track_engine(track_sel), (uint32_t)osc_params[track_sel][2], c.value);
         int32_t old = grav_control_read(&c, &i);
-        if (old == GRAV_AUTO) old = i.kind == GC_BOOL ? (e > 0 ? 0 : 1) : i.kind == GC_STEP ? (e > 0 ? -1 : i.max + 1) : 50;
+        if (old == GRAV_AUTO) old = i.kind == GC_BOOL ? (e > 0 ? 0 : 1) : i.kind == GC_STEP ? (e > 0 ? -1 : i.max + 1) :
+                                    e > 0 || i.kind != GC_AUTO ? 50 : 0;   /* (1.7: left from AUTO it stays AUTO: a detent too many on the
+                                                               * way there made it 49. A +- one: AUTO is its middle) */
         int32_t value = clamp(old + e, i.kind < GC_FM ? -1 : 0, i.max);
         grav_control_write(&c, &i, value < 0 ? GRAV_AUTO : (uint32_t)value);
     } else if (page == PAGE_CLICK) {   /* (0.60) a drum's CLICK, COLOR; 0.61 a snare's BODY, HI HAT's CLEAN */
