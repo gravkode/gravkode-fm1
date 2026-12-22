@@ -178,7 +178,7 @@ What you do here lies on top of the mix and erases nothing in it.
 
 ## GLO: settings {#par-glo}
 
-On all these pages [[K4]] turns to the next one. The `USB` page has no knobs, it shows the connection. On `DEMOS` [[K1]] loads the demos, [[K2]] the song, [[K3]] updates old demos: [The demos and the factory song](#data-demos).
+On all these pages [[K4]] turns to the next one. The `USB` page has no knobs, it shows the connection. On `DEMOS` [[K1]] loads what [[K2]] has picked, the demos or a song, and [[K3]] updates old demos: [The demos and the factory songs](#data-demos).
 
 ### GLO
 

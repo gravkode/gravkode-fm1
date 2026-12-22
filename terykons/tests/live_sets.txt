@@ -53,11 +53,11 @@ wait 60
 said LIVE SET AMBIENT
 expect live_hall 40
 # now a scene of the user's: asked first; another key between, or EDIT let go: not done
-key 0 down 100 0
+key 2 down 100 0
 wait 80
-key 0 up
+key 2 up
 wait 60
-said SCENE A CAPTURED
+said SCENE B CAPTURED
 key 14 down 100 0
 wait 80
 key 14 up
@@ -80,6 +80,31 @@ key 14 up
 wait 60
 said LIVE SET DUB TECHNO
 # EDIT + 16: the user's back (AMBIENT's macros: SPACE 12 of HALL)
+key 26 down 100 0
+wait 80
+key 26 up
+wait 60
+said LIVE SET AS BEFORE
+release EDIT
+wait 80
+turn K3 100
+wait 700
+expect live_hall 52
+# back, the set, another set over it: the set untouched, so no question, and the user's stay the ones to come back
+turn K3 -100
+wait 700
+press EDIT
+wait 50
+key 26 down 100 0
+wait 80
+key 26 up
+wait 60
+said LIVE SET AS BEFORE
+key 16 down 100 0
+wait 80
+key 16 up
+wait 60
+said LIVE SET AMBIENT
 key 26 down 100 0
 wait 80
 key 26 up

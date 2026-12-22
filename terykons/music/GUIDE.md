@@ -87,7 +87,7 @@ Light: SPEECH, SYN KICK 1; ANALOG, NOISE, VA VCF, CHIPTUNE 2. Each voice with DR
 
 ## Found while composing the 1.7 demos
 
-- Write a bass at octave 2 with its SUB in the same octave: at octave 1 the SUB lands near 24 Hz, where nothing plays it.
+- Write a bass at octave 2 with its SUB at -1: at octave 1 the SUB lands near 24 Hz, where nothing plays it.
 - SYN KICK's DRIVE leaves an offset of about 0.03: the mixer's FILTER at 51 on that track (22 Hz, high-pass) takes it.
 - The CLUB bank's synths often have RANGE SHORT: `short=0` for an envelope that lasts. INDUSTRIAL and CLUB values stay unless you set them.
 - SWARM as a bass varies by some 10 dB from note to note. STRING with `auto` at level 100 peaks at -4.4 dB. CHORDS through BP with resonance is

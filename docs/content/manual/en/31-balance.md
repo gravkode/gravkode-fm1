@@ -69,7 +69,7 @@ Taking out notes costs nothing, and the groove is often better for it. The sidec
 
 - **Pitch.** Tune the kick to the bass: on the `DRUM` page `TUNE` moves by half a semitone. One shared note at the bottom is far tighter than two neighbours.
 - **Length.** A long, driven kick holds the bass down for most of the beat. Shorten its `DECAY` and the bass gets to have its say.
-- **Harmonics.** Small speakers do not play 50 Hz; there the bass lives between 90 and 250. `DRIVE` 50–70 of the `TUBE` type on the `CHARACTER` page and a slightly higher `CUTOFF` add overtones, and the ear fills in the bottom from them. Weight comes from `SUB` in the bass's own octave.
+- **Harmonics.** Small speakers do not play 50 Hz; there the bass lives between 90 and 250. `DRIVE` 50–70 of the `TUBE` type on the `CHARACTER` page and a slightly higher `CUTOFF` add overtones, and the ear fills in the bottom from them. Weight comes from `SUB` at `OCTAVE -1`, an octave below the note.
 - **The middle.** Bass and kick in the centre, `WIDTH OFF`, `SPREAD` 0. A stereo low end falls apart in mono and gives nothing in return.
 - **Neighbours.** The mixer filter at `HP 120` on the pad does not change the loudness of the mix (0.1 dB in the loop), but it clears the hum that gets in the bass's way.
 

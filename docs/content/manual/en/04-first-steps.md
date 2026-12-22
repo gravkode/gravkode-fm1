@@ -137,7 +137,7 @@ Press [[HOME]], stop with [[PLAY]] and press [[SAVE]]. The screen says `SAVED`. 
 ## Where next {#first-next}
 
 - Pattern 7 and another beat. Hold [[HOME]] and press white 6 and 7: they will play in turn.
-- Hear a whole track. On the `DEMOS` page turn [[K2]] right: the factory song goes into empty patterns and onto the `SONG` page. Press [[HOME]] until `SONG`, then [[PLAY]].
+- Hear a whole track. On the `DEMOS` page [[K2]] picks one of the five songs and [[K1]] loads it: into empty patterns and onto the `SONG` page. Press [[HOME]] until `SONG`, then [[PLAY]].
 - While playing, press [[REC]] and play the keys: the notes find their steps by themselves.
 - Open [Buttons and knobs](#controls) when you want to understand how the pages are laid out.
 - Open [How things are kept](#data) before you make a second track.

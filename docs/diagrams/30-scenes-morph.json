@@ -46,7 +46,7 @@
   {"x": 14, "y": 366, "text": {"en": "now = A + (B − A) × MORPH / 100", "uk": "зараз = A + (B − A) × MORPH / 100", "ru": "сейчас = A + (B − A) × MORPH / 100"}, "bold": true},
   {"x": 14, "y": 394, "text": {"en": "EDIT + white key 1 or 2: take all as it is now into A or B. The key alone: go there.", "uk": "EDIT + біла клавіша 1 або 2: взяти все, як є зараз, в A або B. Сама клавіша: перейти туди.", "ru": "EDIT + белая клавиша 1 или 2: взять всё, как есть сейчас, в A или B. Сама клавиша: перейти туда."}},
   {"x": 14, "y": 420, "text": {"en": "A scene has 63 values: VOL, SEND, PAN, TIMBRE, MORPH, DRIVE of 8 tracks, CUTOFF, RES of S1–S4,", "uk": "Сцена має 63 значення: VOL, SEND, PAN, TIMBRE, MORPH, DRIVE 8 доріжок, CUTOFF, RES S1–S4,", "ru": "В сцене 63 значения: VOL, SEND, PAN, TIMBRE, MORPH, DRIVE 8 дорожек, CUTOFF, RES S1–S4,"}},
-  {"x": 14, "y": 442, "text": {"en": "HALL, TIME, ECHO, FEEDBACK, and DRIVE, WARMTH, BLEND of MASTER.", "uk": "HALL, TIME, ECHO, FEEDBACK, а також DRIVE, WARMTH, BLEND сторінки MASTER.", "ru": "HALL, TIME, ECHO, FEEDBACK, а также DRIVE, WARMTH, BLEND страницы MASTER."}},
+  {"x": 14, "y": 442, "text": {"en": "HALL, TIME, ECHO, FEEDBACK, and DRIVE, WARMTH, MIX of MASTER.", "uk": "HALL, TIME, ECHO, FEEDBACK, а також DRIVE, WARMTH, MIX сторінки MASTER.", "ru": "HALL, TIME, ECHO, FEEDBACK, а также DRIVE, WARMTH, MIX страницы MASTER."}},
   {"x": 14, "y": 468, "text": {"en": "The song and its locks stay as they are: MORPH adds the difference on top.", "uk": "Пісня та її локи лишаються як є: MORPH додає різницю поверх.", "ru": "Песня и её локи остаются как есть: MORPH добавляет разницу поверх."}}
  ],
  "legend": false

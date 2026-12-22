@@ -47,7 +47,7 @@ Three things happen in a kick at the same time. The click says "now". The fallin
 | A long hip-hop sub | `DECAY` 70, `DRIVE` 0, `CLICK` 30 |
 | A tight techno kick | `DECAY` 30, `PUNCH` 80, `DRIVE` 60 |
 | A dull one, through a wall | `TONE` 20, `DECAY` 65, `CLICK` 60 so that the attack survives |
-| A toy, digital | the `SYN KICK` model, `DECAY` 60, `TONE` 30, `DRIVE` 40 |
+| A toy, digital | the `SYN KICK` model, `DECAY` 60, `TONE` 30 |
 
 `DRIVE` 100 makes almost a square wave of the kick, 14 dB denser than it began. Beautiful and frightening. Turn `LEVEL` down.
 

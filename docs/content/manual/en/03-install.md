@@ -44,7 +44,7 @@ The page has an optional box, "Also install m-bootloader". It is an open bootloa
 
 The same again: backup, page, "Install". Your patterns, song, sounds and settings stay where they are, and the new version reads them. The backup is for the day the cable falls out.
 
-An update does not touch the demos in your patterns. The new ones wait on the `DEMOS` page of [[GLO]]. There [[K3]] `UPDATE` replaces old demos, but only those you have not changed and that no song or chain plays. [[K1]] `LOAD` puts the missing ones into empty patterns.
+An update does not touch the demos in your patterns. The new ones wait on the `DEMOS` page of [[GLO]]. There [[K3]] `UPDATE` replaces old demos, but only those you have not changed and that no song or chain plays. [[K1]] `LOAD` puts the missing ones into empty patterns, and [[K2]] `PICK` picks a whole song instead of the demos.
 
 **Back to an older version** works the same way, and only with a backup. An older version cannot always read a newer one's settings: 1.0 does not read those saved by 1.1 and later, and starts from the defaults.
 

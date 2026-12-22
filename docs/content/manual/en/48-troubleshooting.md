@@ -30,8 +30,8 @@ It is nearly always one of three things: another track is selected, step mode is
 | The pattern does not change at once | While playing it waits for the longest track to finish |
 | One pattern sounds unlike the others | A square by its number: it has its own `SOUND`, `MIXER`, `EFFECT` or `TEMPO`. The `PATTERN` page, that knob left |
 | I changed a sound and it changed everywhere | That is how it is meant to be: the sound is shared. If you want one apart, set `SOUND` to `OWN` |
-| `SONG NOT EMPTY: CLEAR IT` on `DEMOS` | The factory song does not go over yours. Save yours with the Companion page, open `SONG` and hold [[OCT-]] for a second |
-| No room for the factory song | `NEEDS` says how many more empty patterns it wants. Clear those you do not need: [[HOME]] with [[REC]] twice |
+| `SONG NOT EMPTY: CLEAR IT` on `DEMOS` | A factory song does not go over yours. Save yours with the Companion page, open `SONG` and hold [[OCT-]] for a second |
+| No room for a factory song | `NEEDS` says how many more empty patterns it wants. Clear those you do not need: [[HOME]] with [[REC]] twice |
 | The demos sound as in the old version | An update does not change them by itself. `DEMOS`, [[K3]], with the sequencer stopped |
 | The chain is gone | One pattern picked by hand ends it |
 | Cleared by mistake | [[HOME+SEQ]] at once, before the next change |

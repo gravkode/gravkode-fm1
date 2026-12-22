@@ -10,7 +10,7 @@ Whatever concerns the whole instrument, and not a sound or a pattern, lives unde
 | `BT` | Bluetooth MIDI | [Bluetooth](#bluetooth) |
 | `LINK` | Ableton Link | [Link](#link) |
 | `SCREEN` | Colours, the sky, the show | below |
-| `DEMOS` | Bring the factory demos back | below |
+| `DEMOS` | The factory demos and songs | below |
 | `DEBUG` | The processor's load | [The processor](#cpu) |
 
 Each tap of [[GLO]] opens the next page, and after the eighth comes the first. There is a faster way: hold [[GLO]] and turn [[SELECT]]. On most pages [[K4]] turns them too. Come back to [[GLO]] later and it opens where you left it.
@@ -59,10 +59,12 @@ The picture never takes time from the sound. When the processor is busy, the scr
 
 ![Five demos and the patterns they will go into](screen:demos)
 
-[[K1]] puts the factory demos into empty patterns. It leaves your saved patterns alone, and a demo that is already there is not added twice. If nothing is empty, the screen says so: `NO EMPTY PATTERN`. While playing it may ask you to stop: `STOP TO LOAD`.
+[[K2]] `PICK` chooses what to load: the five demos, as the page opens, or one of the five factory songs. [[K1]] `LOAD` puts it into empty patterns. It leaves your saved patterns alone, and what is already there is not added twice. [[K3]] `UPDATE` replaces old demos nobody has changed with the new ones.
+
+If nothing is empty, the screen says so: `NO EMPTY PATTERN`, or for a song `NEEDS` and how many are missing. While playing it may ask you to stop: `STOP TO LOAD`. All about them is in [The demos and the factory songs](#data-demos).
 
 ::: warning HOME + SEQ will not help afterwards
-Loading the demos uses the undo's memory. If you have just erased something and want it back, do that before you turn [[K1]].
+Loading demos or a song uses the undo's memory. If you have just erased something and want it back, do that before you turn [[K1]].
 :::
 
 ## What the FM-1 remembers {#settings-keep}

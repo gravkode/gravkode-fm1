@@ -20,7 +20,14 @@ static void perf_label(unsigned dest, char *s)
  * EDIT + white key 16 brings back what was there, until the power goes off. */
 #define CONFIRM_LIVE 0x90u                   /* ui.confirm: a set asked for, + which */
 static perf_bank_t perf_kept;
-static uint8_t perf_kept_on, perf_factory;   /* a set to bring back; the one in use a factory one, not touched since */
+static uint8_t perf_kept_on;                 /* a set to bring back */
+static uint32_t perf_is;                     /* the sum of the factory set loaded last: while the one in use has it, nobody
+                                              * touched it, whichever way it came (EDIT + 16 twice, settings brought in) */
+
+static int perf_factory(void)
+{
+    return bank_crc32(&set.performance, sizeof set.performance, 0) == perf_is;
+}
 
 static void perf_reset(void);
 
@@ -53,19 +60,19 @@ static void perf_set_key(uint32_t d)
 {
     perf_bank_t fresh;
     perf_defaults(&fresh);
-    const int yours = !perf_factory && memcmp(&fresh, &set.performance, sizeof fresh) != 0;
+    const int yours = !perf_factory() && memcmp(&fresh, &set.performance, sizeof fresh) != 0;
     if (yours && ui.confirm != CONFIRM_LIVE + d) {
         ui.confirm = (uint8_t)(CONFIRM_LIVE + d);
         app_say("OVER YOUR SCENES?", "KEY AGAIN");
         return;
     }
     ui.confirm = 0;
-    if (!perf_factory) {
+    if (!perf_factory()) {
         perf_kept = set.performance;
         perf_kept_on = 1;
     }
     perf_set_load(d);
-    perf_factory = 1;
+    perf_is = bank_crc32(&set.performance, sizeof set.performance, 0);
     set_dirty = 1;
     perf_reset();
     app_say("LIVE SET", DEMO_NAME[d]);
@@ -81,7 +88,6 @@ static void perf_set_back(void)
     const perf_bank_t p = set.performance;
     set.performance = perf_kept;
     perf_kept = p;
-    perf_factory = 0;
     set_dirty = 1;
     perf_reset();
     app_say("LIVE SET", "AS BEFORE");
@@ -106,7 +112,6 @@ static void perf_key(unsigned w)
             for (unsigned i = 0; i < PF_DJ; ++i)
                 p->scene[w][i] = (uint8_t)clamp_percent(perf_base(i));
             p->saved |= 1u << w;
-            perf_factory = 0;
             set_dirty = 1;
             perf_reset();
             app_say(w ? "SCENE B" : "SCENE A", "CAPTURED");
@@ -133,7 +138,6 @@ static void perf_key(unsigned w)
         if (store) {
             p->mute[i] = (uint8_t)seq.mute;
             p->groups |= 1u << i;
-            perf_factory = 0;
             app_say("CAPTURE GROUP", n);
         } else if (p->groups & (1u << i)) {
             ui.solo = 0;
@@ -173,7 +177,6 @@ static void perf_turn(unsigned k, int e)
             if (k == 2) r->dest = (uint8_t)clamp(r->dest+e, 0, PERF_N-1);
             else r->depth = (int8_t)clamp(r->depth+e, -100, 100);
             perf_publish();
-            perf_factory = 0;
             set_dirty = 1;
         }
         if (k == 2) perf_label(r->dest, v);

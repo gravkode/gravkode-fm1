@@ -3720,7 +3720,7 @@
    ],
    "notes": [
     "DRIVE 0 or MIX 0: passed by untouched (terykons/dsp/grav_engine.c:983). Below DRIVE 33 the wet share is also lowered, by 3 x DRIVE (terykons/dsp/grav_engine.c:981).",
-    "Same knob, two names: MIX on the MASTER page (terykons/app/voices.c:174), BLEND in the MAP of LIVE (terykons/app/live_controls.c:7). The song keeps DRIVE 0, WARMTH 40, MIX 75 as it comes (read in the simulator)."
+    "MIX on the MASTER page and in the MAP of LIVE. The song keeps DRIVE 0, WARMTH 40, MIX 75 as it comes (read in the simulator)."
    ]
   },
   {
@@ -5254,7 +5254,7 @@
    ],
    "notes": [
     "Strongest last: own knob, step sound, ALL lock, step lock, the lock of the held step, LIVE, modulation.",
-    "LIVE reaches VOL, SEND, PAN, TIMBRE, MORPH and DRIVE of all tracks, CUTOFF and RES of S1 to S4, HALL, TIME, ECHO, FEEDBACK, DRIVE, WARMTH, BLEND and the DJ FILTER (terykons/app/live_controls.c:6); not GLUE, EQ, GLO.",
+    "LIVE reaches VOL, SEND, PAN, TIMBRE, MORPH and DRIVE of all tracks, CUTOFF and RES of S1 to S4, HALL, TIME, ECHO, FEEDBACK, DRIVE, WARMTH, MIX and the DJ FILTER (terykons/app/live_controls.c:6); not GLUE, EQ, GLO.",
     "A pattern holds 512 locks and 16 step sounds (terykons/app/voices.c:239). A step sound that is not ready in memory plays as the own sound (terykons/app/render.c:94).",
     "After a step, its locks and sound stay until the next step of the track (terykons/app/voices.c:209); after STOP until the track has rung out (terykons/app/render.c:203)."
    ]

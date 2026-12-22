@@ -60,11 +60,11 @@ Over 4 bars [[K4]] from 0 to 45, then [[EDIT]] + 3. The loudness grows by half a
 
 ### 6. Chords alone in the hall {#t-chords}
 
-Over 2 bars [[K3]] to 70. On the beat, white 7: only the chords are left, and the hall is already open. Four bars, and white 5 brings everything back. The mix falls by 9 dB and all the low end goes. Turn [[K3]] back to 0 before the return.
+Over 2 bars [[K3]] to 70. On the beat, white 7: only the chords are left, in an open hall. The mix falls by 9 dB, the low end is gone. Over 4 bars [[K3]] to 0, then white 5.
 
 ### 7. A new pattern without a jump {#t-pattern}
 
-White 2: scene B. During the break, [[HOME]] + white 7. The pattern comes in when the longest track has finished, and the mix does not stir, because the scene holds its values. Now over 4 bars [[K1]] to 0. The level rises evenly from −22.2 to −16.3. It joins two tracks with different notes.
+White 2: scene B. During the break, [[HOME]] + white 7. The pattern comes in when the longest track has finished, and the mix does not stir: the scene holds it. Now over 4 bars [[K1]] to 0. The level rises evenly from −22.2 to −16.3. A clean join of two tracks.
 
 ### 8. Stairs {#t-ladder}
 
@@ -72,13 +72,13 @@ White 13 (no kick), two bars later 10 (no bass), two more bars and 14 (no snare)
 
 ### 9. Stopping into the echo {#t-stop}
 
-Over 2 bars [[K3]] to 100, and [[PLAY]] on the beat. The drums fall silent and the tail goes on alone: in one bar it drops by 14 dB, in two it is all but gone. The hall's `TIME` at 80 makes it longer.
+Over 2 bars [[K3]] to 100, and [[PLAY]] on the beat. The drums stop and the tail goes on alone: in one bar it drops by 14 dB, in two it is nearly gone. A hall `TIME` of 80 stretches it.
 
 ### 10. One knob for the whole break {#t-map}
 
 ![The slots of SPACE](screen:live-map-space)
 
-With the slots from [MAP](#map): `FEEDBACK` +35 and `D1 VOL` −100 on [[K3]]. Over 4 bars up to 100. The kick dissolves in the hall, the repeats grow, and the bass, free of the sidechain, holds the bottom. On the beat, [[EDIT]] + 3. The mix loses little level: never under −17.9, against −16.3.
+With the slots from [MAP](#map): `FEEDBACK` +35 and `D1 VOL` −100 on [[K3]]. Over 4 bars up to 100. The kick dissolves in the hall, the repeats grow, and the bass, free of the sidechain, holds the bottom. On the beat, [[EDIT]] + 3. The mix stays above −18.
 
 ### 11. A fill on demand {#t-fill}
 
