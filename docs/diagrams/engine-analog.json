@@ -1,0 +1,176 @@
+{
+ "title": {
+  "en": "ANALOG: two waves side by side",
+  "uk": "ANALOG: дві хвилі поруч",
+  "ru": "ANALOG: две волны рядом",
+  "es": "ANALOG: dos ondas juntas"
+ },
+ "size": [
+  1000,
+  252
+ ],
+ "groups": [],
+ "items": [
+  {
+   "type": "wave",
+   "of": "square",
+   "n": 2,
+   "amp": 0.8,
+   "x": 292,
+   "y": 25,
+   "w": 176,
+   "h": 58,
+   "front": true
+  },
+  {
+   "type": "wave",
+   "of": "saw",
+   "n": 2,
+   "amp": 0.8,
+   "x": 292,
+   "y": 145,
+   "w": 176,
+   "h": 58,
+   "front": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "sq",
+   "x": 280,
+   "y": 16,
+   "w": 200,
+   "h": 104,
+   "kind": "audio"
+  },
+  {
+   "id": "sw",
+   "x": 280,
+   "y": 136,
+   "w": 200,
+   "h": 104,
+   "kind": "audio"
+  },
+  {
+   "id": "mix",
+   "x": 594,
+   "y": 102.0,
+   "w": 52,
+   "h": 52,
+   "kind": "audio",
+   "label": "+",
+   "shape": "sum"
+  },
+  {
+   "id": "out",
+   "x": 760,
+   "y": 76,
+   "w": 200,
+   "h": 104,
+   "kind": "audio",
+   "label": {
+    "en": "out",
+    "uk": "вихід",
+    "ru": "выход",
+    "es": "salida"
+   },
+   "size": 18
+  },
+  {
+   "id": "k1",
+   "x": 40,
+   "y": 22,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K1 SQUARE",
+   "size": 17
+  },
+  {
+   "id": "k3",
+   "x": 40,
+   "y": 108,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K3 DETUNE",
+   "size": 17
+  },
+  {
+   "id": "k2",
+   "x": 40,
+   "y": 190,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K2 SAW",
+   "size": 17
+  }
+ ],
+ "edges": [
+  {
+   "from": "k1.r",
+   "to": "sq.l25.000",
+   "kind": "mod"
+  },
+  {
+   "from": "k3.r",
+   "to": "sw.l25",
+   "kind": "mod"
+  },
+  {
+   "from": "k2.r",
+   "to": "sw.l71.154",
+   "kind": "mod"
+  },
+  {
+   "from": "sq.r",
+   "to": "mix.t",
+   "kind": "audio"
+  },
+  {
+   "from": "sw.r",
+   "to": "mix.b",
+   "kind": "audio"
+  },
+  {
+   "from": "mix.r",
+   "to": "out.l",
+   "kind": "audio"
+  }
+ ],
+ "texts": [
+  {
+   "x": 380,
+   "y": 107,
+   "text": {
+    "en": "square",
+    "uk": "квадрат",
+    "ru": "квадрат",
+    "es": "cuadrada"
+   },
+   "anchor": "middle",
+   "in": "sq",
+   "bold": true,
+   "size": 16
+  },
+  {
+   "x": 380,
+   "y": 227,
+   "text": {
+    "en": "triangle, saw",
+    "uk": "трикутник, пилка",
+    "ru": "треугольник, пила",
+    "es": "triángulo, sierra"
+   },
+   "anchor": "middle",
+   "in": "sw",
+   "bold": true,
+   "size": 16
+  }
+ ],
+ "legend": false
+}

@@ -1,0 +1,314 @@
+{
+ "title": {
+  "en": "HI-HAT: six squares cut to a band",
+  "uk": "HI-HAT: шість квадратів, обрізаних до смуги",
+  "ru": "HI-HAT: шесть квадратов, обрезанных до полосы",
+  "es": "HI-HAT: seis cuadradas en una banda"
+ },
+ "size": [
+  1000,
+  230
+ ],
+ "groups": [],
+ "items": [
+  {
+   "type": "wave",
+   "of": "square",
+   "n": 6,
+   "amp": 0.8,
+   "x": 52,
+   "y": 25,
+   "w": 128,
+   "h": 58,
+   "front": true
+  },
+  {
+   "type": "plot",
+   "xr": [
+    0,
+    1
+   ],
+   "yr": [
+    0,
+    1.05
+   ],
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       0.5,
+       0.12
+      ],
+      [
+       0.66,
+       1
+      ],
+      [
+       0.74,
+       1
+      ],
+      [
+       0.9,
+       0.2
+      ],
+      [
+       1,
+       0.1
+      ]
+     ],
+     "kind": "audio"
+    }
+   ],
+   "x": 244,
+   "y": 25,
+   "w": 128,
+   "h": 58,
+   "front": true
+  },
+  {
+   "type": "wave",
+   "of": "noise",
+   "n": 2,
+   "amp": 0.8,
+   "x": 436,
+   "y": 25,
+   "w": 128,
+   "h": 58,
+   "front": true
+  },
+  {
+   "type": "plot",
+   "xr": [
+    0,
+    1
+   ],
+   "yr": [
+    0,
+    1.05
+   ],
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       0.03,
+       1
+      ],
+      [
+       0.15,
+       0.62
+      ],
+      [
+       0.3,
+       0.36
+      ],
+      [
+       0.5,
+       0.17
+      ],
+      [
+       0.75,
+       0.06
+      ],
+      [
+       1,
+       0.02
+      ]
+     ],
+     "kind": "mod",
+     "fill": true
+    }
+   ],
+   "x": 628,
+   "y": 25,
+   "w": 128,
+   "h": 58,
+   "front": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "q",
+   "x": 40,
+   "y": 16,
+   "w": 152,
+   "h": 104,
+   "kind": "audio"
+  },
+  {
+   "id": "b",
+   "x": 232,
+   "y": 16,
+   "w": 152,
+   "h": 104,
+   "kind": "audio"
+  },
+  {
+   "id": "n",
+   "x": 424,
+   "y": 16,
+   "w": 152,
+   "h": 104,
+   "kind": "audio"
+  },
+  {
+   "id": "v",
+   "x": 616,
+   "y": 16,
+   "w": 152,
+   "h": 104,
+   "kind": "audio"
+  },
+  {
+   "id": "out",
+   "x": 808,
+   "y": 16,
+   "w": 152,
+   "h": 104,
+   "kind": "audio",
+   "label": {
+    "en": "out",
+    "uk": "вихід",
+    "ru": "выход",
+    "es": "salida"
+   },
+   "size": 18
+  },
+  {
+   "id": "k1",
+   "x": 232,
+   "y": 176,
+   "w": 152,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "TONE",
+   "size": 17
+  },
+  {
+   "id": "k3",
+   "x": 424,
+   "y": 176,
+   "w": 152,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "NOISE",
+   "size": 17
+  },
+  {
+   "id": "k2",
+   "x": 616,
+   "y": 176,
+   "w": 152,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "DECAY",
+   "size": 17
+  }
+ ],
+ "edges": [
+  {
+   "from": "k1.t",
+   "to": "b.b50.000",
+   "kind": "mod"
+  },
+  {
+   "from": "k3.t",
+   "to": "n.b50.000",
+   "kind": "mod"
+  },
+  {
+   "from": "k2.t",
+   "to": "v.b50.000",
+   "kind": "mod"
+  },
+  {
+   "from": "q.r",
+   "to": "b.l",
+   "kind": "audio"
+  },
+  {
+   "from": "b.r",
+   "to": "n.l",
+   "kind": "audio"
+  },
+  {
+   "from": "n.r",
+   "to": "v.l",
+   "kind": "audio"
+  },
+  {
+   "from": "v.r",
+   "to": "out.l",
+   "kind": "audio"
+  }
+ ],
+ "texts": [
+  {
+   "x": 116,
+   "y": 107,
+   "text": {
+    "en": "6 square waves",
+    "uk": "6 квадратів",
+    "ru": "6 квадратов",
+    "es": "6 cuadradas"
+   },
+   "anchor": "middle",
+   "in": "q",
+   "bold": true,
+   "size": 16
+  },
+  {
+   "x": 308,
+   "y": 107,
+   "text": {
+    "en": "band and high-pass",
+    "uk": "смуга й зріз низів",
+    "ru": "полоса и срез низа",
+    "es": "banda y paso alto"
+   },
+   "anchor": "middle",
+   "in": "b",
+   "bold": true,
+   "size": 16
+  },
+  {
+   "x": 500,
+   "y": 107,
+   "text": {
+    "en": "noise mixed in",
+    "uk": "домішок шуму",
+    "ru": "примесь шума",
+    "es": "mezcla de ruido"
+   },
+   "anchor": "middle",
+   "in": "n",
+   "bold": true,
+   "size": 16
+  },
+  {
+   "x": 692,
+   "y": 107,
+   "text": {
+    "en": "fades",
+    "uk": "згасає",
+    "ru": "затухает",
+    "es": "se apaga"
+   },
+   "anchor": "middle",
+   "in": "v",
+   "bold": true,
+   "size": 16
+  }
+ ],
+ "legend": false
+}

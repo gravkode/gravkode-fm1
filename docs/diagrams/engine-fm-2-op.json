@@ -1,0 +1,242 @@
+{
+ "title": {
+  "en": "FM 2-OP: one sine shakes another",
+  "uk": "FM 2-OP: один синус трусить другий",
+  "ru": "FM 2-OP: один синус трясёт другой",
+  "es": "FM 2-OP: una senoide agita a otra"
+ },
+ "size": [
+  1000,
+  258
+ ],
+ "groups": [],
+ "items": [
+  {
+   "type": "wave",
+   "of": "sine",
+   "n": 5,
+   "amp": 0.8,
+   "x": 52,
+   "y": 61,
+   "w": 176,
+   "h": 58,
+   "front": true
+  },
+  {
+   "type": "plot",
+   "xr": [
+    0,
+    1
+   ],
+   "yr": [
+    0,
+    1.05
+   ],
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       0.3,
+       0.09
+      ],
+      [
+       0.6,
+       0.36
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "kind": "mod"
+    }
+   ],
+   "x": 292,
+   "y": 61,
+   "w": 176,
+   "h": 58,
+   "front": true
+  },
+  {
+   "type": "wave",
+   "of": "sine",
+   "n": 2,
+   "amp": 0.8,
+   "fm": [
+    3,
+    1.4
+   ],
+   "x": 532,
+   "y": 61,
+   "w": 176,
+   "h": 58,
+   "front": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "m",
+   "x": 40,
+   "y": 52,
+   "w": 200,
+   "h": 104,
+   "kind": "audio"
+  },
+  {
+   "id": "i",
+   "x": 280,
+   "y": 52,
+   "w": 200,
+   "h": 104,
+   "kind": "mod"
+  },
+  {
+   "id": "c",
+   "x": 520,
+   "y": 52,
+   "w": 200,
+   "h": 104,
+   "kind": "audio"
+  },
+  {
+   "id": "out",
+   "x": 760,
+   "y": 52,
+   "w": 200,
+   "h": 104,
+   "kind": "audio",
+   "label": {
+    "en": "out",
+    "uk": "вихід",
+    "ru": "выход",
+    "es": "salida"
+   },
+   "size": 18
+  },
+  {
+   "id": "k3",
+   "x": 40,
+   "y": 204,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K3 RATIO",
+   "size": 17
+  },
+  {
+   "id": "k1",
+   "x": 280,
+   "y": 204,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K1 INDEX",
+   "size": 17
+  },
+  {
+   "id": "k2",
+   "x": 520,
+   "y": 204,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K2 FEEDBACK",
+   "size": 17
+  }
+ ],
+ "edges": [
+  {
+   "from": "k3.t",
+   "to": "m.b50.000",
+   "kind": "mod"
+  },
+  {
+   "from": "k1.t",
+   "to": "i.b50.000",
+   "kind": "mod"
+  },
+  {
+   "from": "k2.t",
+   "to": "c.b50.000",
+   "kind": "mod"
+  },
+  {
+   "from": "m.r",
+   "to": "i.l",
+   "kind": "mod"
+  },
+  {
+   "from": "i.r",
+   "to": "c.l",
+   "kind": "mod"
+  },
+  {
+   "from": "c.r",
+   "to": "out.l",
+   "kind": "audio"
+  },
+  {
+   "from": "c.t",
+   "to": "m.t",
+   "kind": "dyn",
+   "via": [
+    [
+     620,
+     24
+    ],
+    [
+     140,
+     24
+    ]
+   ],
+   "dash": ""
+  }
+ ],
+ "texts": [
+  {
+   "x": 140,
+   "y": 143,
+   "text": {
+    "en": "modulator",
+    "uk": "модулятор",
+    "ru": "модулятор",
+    "es": "moduladora"
+   },
+   "anchor": "middle",
+   "in": "m",
+   "bold": true,
+   "size": 16
+  },
+  {
+   "x": 380,
+   "y": 143,
+   "text": "INDEX",
+   "anchor": "middle",
+   "in": "i",
+   "bold": true,
+   "size": 16
+  },
+  {
+   "x": 620,
+   "y": 143,
+   "text": {
+    "en": "carrier",
+    "uk": "несуча",
+    "ru": "несущая",
+    "es": "portadora"
+   },
+   "anchor": "middle",
+   "in": "c",
+   "bold": true,
+   "size": 16
+  }
+ ],
+ "legend": false
+}

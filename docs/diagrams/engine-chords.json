@@ -1,0 +1,264 @@
+{
+ "title": {
+  "en": "CHORDS: a whole chord in one voice",
+  "uk": "CHORDS: цілий акорд в одному голосі",
+  "ru": "CHORDS: целый аккорд в одном голосе",
+  "es": "CHORDS: un acorde entero en una voz"
+ },
+ "size": [
+  1000,
+  230
+ ],
+ "groups": [],
+ "items": [
+  {
+   "type": "plot",
+   "xr": [
+    0,
+    1
+   ],
+   "yr": [
+    0,
+    1
+   ],
+   "curves": [
+    {
+     "pts": [
+      [
+       0.2,
+       0.18
+      ],
+      [
+       0.8,
+       0.18
+      ]
+     ],
+     "kind": "control",
+     "w": 5
+    },
+    {
+     "pts": [
+      [
+       0.2,
+       0.4
+      ],
+      [
+       0.8,
+       0.4
+      ]
+     ],
+     "kind": "control",
+     "w": 5
+    },
+    {
+     "pts": [
+      [
+       0.2,
+       0.64
+      ],
+      [
+       0.8,
+       0.64
+      ]
+     ],
+     "kind": "control",
+     "w": 5
+    },
+    {
+     "pts": [
+      [
+       0.2,
+       0.88
+      ],
+      [
+       0.8,
+       0.88
+      ]
+     ],
+     "kind": "control",
+     "w": 5
+    }
+   ],
+   "x": 244,
+   "y": 25,
+   "w": 128,
+   "h": 58,
+   "front": true
+  },
+  {
+   "type": "wave",
+   "of": "square",
+   "n": 3,
+   "amp": 0.8,
+   "x": 628,
+   "y": 25,
+   "w": 128,
+   "h": 58,
+   "front": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n",
+   "x": 40,
+   "y": 16,
+   "w": 152,
+   "h": 104,
+   "kind": "control",
+   "label": {
+    "en": "note",
+    "uk": "нота",
+    "ru": "нота",
+    "es": "nota"
+   },
+   "size": 18
+  },
+  {
+   "id": "c",
+   "x": 232,
+   "y": 16,
+   "w": 152,
+   "h": 104,
+   "kind": "control"
+  },
+  {
+   "id": "v",
+   "x": 424,
+   "y": 16,
+   "w": 152,
+   "h": 104,
+   "kind": "control",
+   "label": {
+    "en": "up or down",
+    "uk": "вище чи нижче",
+    "ru": "выше или ниже",
+    "es": "más arriba o abajo"
+   },
+   "size": 18
+  },
+  {
+   "id": "w",
+   "x": 616,
+   "y": 16,
+   "w": 152,
+   "h": 104,
+   "kind": "audio"
+  },
+  {
+   "id": "out",
+   "x": 808,
+   "y": 16,
+   "w": 152,
+   "h": 104,
+   "kind": "audio",
+   "label": {
+    "en": "out",
+    "uk": "вихід",
+    "ru": "выход",
+    "es": "salida"
+   },
+   "size": 18
+  },
+  {
+   "id": "k3",
+   "x": 232,
+   "y": 176,
+   "w": 152,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K3 CHORD",
+   "size": 17
+  },
+  {
+   "id": "k1",
+   "x": 424,
+   "y": 176,
+   "w": 152,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K1 INVERSION",
+   "size": 17
+  },
+  {
+   "id": "k2",
+   "x": 616,
+   "y": 176,
+   "w": 152,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K2 WAVE",
+   "size": 17
+  }
+ ],
+ "edges": [
+  {
+   "from": "k3.t",
+   "to": "c.b50.000",
+   "kind": "mod"
+  },
+  {
+   "from": "k1.t",
+   "to": "v.b50.000",
+   "kind": "mod"
+  },
+  {
+   "from": "k2.t",
+   "to": "w.b50.000",
+   "kind": "mod"
+  },
+  {
+   "from": "n.r",
+   "to": "c.l",
+   "kind": "control"
+  },
+  {
+   "from": "c.r",
+   "to": "v.l",
+   "kind": "control"
+  },
+  {
+   "from": "v.r",
+   "to": "w.l",
+   "kind": "control"
+  },
+  {
+   "from": "w.r",
+   "to": "out.l",
+   "kind": "audio"
+  }
+ ],
+ "texts": [
+  {
+   "x": 308,
+   "y": 107,
+   "text": {
+    "en": "chosen chord",
+    "uk": "обраний акорд",
+    "ru": "выбранный аккорд",
+    "es": "acorde elegido"
+   },
+   "anchor": "middle",
+   "in": "c",
+   "bold": true,
+   "size": 16
+  },
+  {
+   "x": 692,
+   "y": 107,
+   "text": {
+    "en": "organ, wavetable",
+    "uk": "орган, таблиця",
+    "ru": "орган, таблица",
+    "es": "órgano, tabla"
+   },
+   "anchor": "middle",
+   "in": "w",
+   "bold": true,
+   "size": 16
+  }
+ ],
+ "legend": false
+}

@@ -1,0 +1,26 @@
+{
+ "title": {"en": "Installing, and what to do if it stops", "uk": "Установлення і що робити, якщо воно стало", "ru": "Установка и что делать, если она встала"},
+ "size": [1000, 400],
+ "nodes": [
+  {"id": "copy", "x": 20, "y": 40, "w": 170, "h": 76, "kind": "store", "label": {"en": "Back up", "uk": "Копія", "ru": "Копия"}, "sub": "Companion", "badge": 1},
+  {"id": "go", "x": 282, "y": 40, "w": 170, "h": 76, "kind": "control", "label": {"en": "Install", "uk": "Встановити", "ru": "Установить"}, "sub": "Chrome, Edge", "badge": 2},
+  {"id": "write", "x": 544, "y": 40, "w": 170, "h": 76, "kind": "audio", "label": "UPDATING", "sub": {"en": "minutes, keep the cable", "uk": "хвилини, кабель на місці", "ru": "минуты, кабель на месте"}, "badge": 3},
+  {"id": "home", "x": 806, "y": 40, "w": 170, "h": 76, "kind": "seq", "label": "HOME", "sub": {"en": "done", "uk": "готово", "ru": "готово"}, "badge": 4},
+  {"id": "again", "x": 20, "y": 250, "w": 290, "h": 92, "kind": "control", "label": {"en": "It stopped halfway", "uk": "Стало на півдорозі", "ru": "Встало на полпути"}, "sub": {"en": "replug the cable, Install again", "uk": "кабель ще раз, «Встановити» ще раз", "ru": "кабель ещё раз, «Установить» ещё раз"}},
+  {"id": "safe", "x": 355, "y": 250, "w": 290, "h": 92, "kind": "dyn", "label": "SAFE MODE", "sub": {"en": "USB works: install again", "uk": "USB працює: встанови ще раз", "ru": "USB работает: установи ещё раз"}},
+  {"id": "rom", "x": 690, "y": 250, "w": 286, "h": 92, "kind": "net", "label": "UPDATE MODE", "sub": {"en": "the rescue script on a Mac", "uk": "рятувальний скрипт на Mac", "ru": "спасательный скрипт на Mac"}}
+ ],
+ "edges": [
+  {"from": "copy.r", "to": "go.l", "kind": "control"},
+  {"from": "go.r", "to": "write.l", "kind": "control"},
+  {"from": "write.r", "to": "home.l", "kind": "control"},
+  {"from": "write.b", "to": "again.t", "kind": "control", "dash": true, "via": [[629, 170], [165, 170]]},
+  {"from": "again.r", "to": "safe.l", "kind": "control", "dash": true},
+  {"from": "safe.r", "to": "rom.l", "kind": "control", "dash": true}
+ ],
+ "texts": [
+  {"x": 976, "y": 226, "text": {"en": "If something went wrong, from the easiest:", "uk": "Якщо щось пішло не так, від найпростішого:", "ru": "Если что-то пошло не так, от самого простого:"}, "size": 17, "anchor": "end", "bold": true},
+  {"x": 20, "y": 380, "text": {"en": "Each step is needed only if the one before it did not help.", "uk": "Кожен крок потрібен, лише якщо не допоміг попередній.", "ru": "Каждый шаг нужен, только если не помог предыдущий."}, "size": 16, "anchor": "start"}
+ ],
+ "legend": false
+}

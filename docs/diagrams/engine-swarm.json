@@ -1,0 +1,271 @@
+{
+ "title": {
+  "en": "SWARM: eight streams of short saws",
+  "uk": "SWARM: вісім потоків коротких пилок",
+  "ru": "SWARM: восемь потоков коротких пил",
+  "es": "SWARM: ocho flujos de sierras cortas"
+ },
+ "size": [
+  1000,
+  238
+ ],
+ "groups": [],
+ "items": [
+  {
+   "type": "plot",
+   "xr": [
+    0,
+    1
+   ],
+   "yr": [
+    0,
+    1
+   ],
+   "curves": [
+    {
+     "pts": [
+      [
+       0.02,
+       0.7
+      ],
+      [
+       0.18,
+       0.7
+      ]
+     ],
+     "kind": "audio",
+     "w": 6
+    },
+    {
+     "pts": [
+      [
+       0.1,
+       0.35
+      ],
+      [
+       0.30000000000000004,
+       0.35
+      ]
+     ],
+     "kind": "audio",
+     "w": 6
+    },
+    {
+     "pts": [
+      [
+       0.22,
+       0.85
+      ],
+      [
+       0.36,
+       0.85
+      ]
+     ],
+     "kind": "audio",
+     "w": 6
+    },
+    {
+     "pts": [
+      [
+       0.3,
+       0.55
+      ],
+      [
+       0.52,
+       0.55
+      ]
+     ],
+     "kind": "audio",
+     "w": 6
+    },
+    {
+     "pts": [
+      [
+       0.42,
+       0.2
+      ],
+      [
+       0.62,
+       0.2
+      ]
+     ],
+     "kind": "audio",
+     "w": 6
+    },
+    {
+     "pts": [
+      [
+       0.5,
+       0.75
+      ],
+      [
+       0.6799999999999999,
+       0.75
+      ]
+     ],
+     "kind": "audio",
+     "w": 6
+    },
+    {
+     "pts": [
+      [
+       0.62,
+       0.45
+      ],
+      [
+       0.8200000000000001,
+       0.45
+      ]
+     ],
+     "kind": "audio",
+     "w": 6
+    },
+    {
+     "pts": [
+      [
+       0.7,
+       0.9
+      ],
+      [
+       0.84,
+       0.9
+      ]
+     ],
+     "kind": "audio",
+     "w": 6
+    },
+    {
+     "pts": [
+      [
+       0.8,
+       0.3
+      ],
+      [
+       0.9700000000000001,
+       0.3
+      ]
+     ],
+     "kind": "audio",
+     "w": 6
+    }
+   ],
+   "x": 52,
+   "y": 25,
+   "w": 416,
+   "h": 72,
+   "front": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "s",
+   "x": 40,
+   "y": 16,
+   "w": 440,
+   "h": 118,
+   "kind": "audio"
+  },
+  {
+   "id": "mix",
+   "x": 594,
+   "y": 49.0,
+   "w": 52,
+   "h": 52,
+   "kind": "audio",
+   "label": "+",
+   "shape": "sum"
+  },
+  {
+   "id": "out",
+   "x": 760,
+   "y": 23,
+   "w": 200,
+   "h": 104,
+   "kind": "audio",
+   "label": {
+    "en": "out",
+    "uk": "вихід",
+    "ru": "выход",
+    "es": "salida"
+   },
+   "size": 18
+  },
+  {
+   "id": "k1",
+   "x": 40,
+   "y": 184,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K1 DENSITY",
+   "size": 17
+  },
+  {
+   "id": "k2",
+   "x": 280,
+   "y": 184,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K2 LENGTH",
+   "size": 17
+  },
+  {
+   "id": "k3",
+   "x": 520,
+   "y": 184,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K3 RANDOM",
+   "size": 17
+  }
+ ],
+ "edges": [
+  {
+   "from": "k1.t",
+   "to": "s.b22.727",
+   "kind": "mod"
+  },
+  {
+   "from": "k2.t",
+   "to": "s.b77.273",
+   "kind": "mod"
+  },
+  {
+   "from": "k3.t",
+   "to": "s.b95",
+   "kind": "mod"
+  },
+  {
+   "from": "s.r",
+   "to": "mix.l",
+   "kind": "audio"
+  },
+  {
+   "from": "mix.r",
+   "to": "out.l",
+   "kind": "audio"
+  }
+ ],
+ "texts": [
+  {
+   "x": 260,
+   "y": 121,
+   "text": {
+    "en": "8 streams of grains",
+    "uk": "8 потоків зерен",
+    "ru": "8 потоков зёрен",
+    "es": "8 flujos de granos"
+   },
+   "anchor": "middle",
+   "in": "s",
+   "bold": true,
+   "size": 16
+  }
+ ],
+ "legend": false
+}

@@ -1,0 +1,38 @@
+{
+ "title": {"en": "The master chain", "uk": "Майстер-шина", "ru": "Мастер-шина"},
+ "size": [1000, 470],
+ "groups": [
+  {"x": 10, "y": 8, "w": 980, "h": 146, "label": {"en": "THE PAGES OF FX, AND LIVE", "uk": "СТОРІНКИ FX І LIVE", "ru": "СТРАНИЦЫ FX И LIVE"}, "kind": "master"},
+  {"x": 10, "y": 212, "w": 790, "h": 252, "label": {"en": "TO THE EARS", "uk": "ДО ВУХ", "ru": "К УШАМ"}, "kind": "audio", "dx": 100}
+ ],
+ "nodes": [
+  {"id": "mix", "x": 28, "y": 56, "w": 104, "h": 76, "kind": "audio", "label": {"en": "Mix", "uk": "Мікс", "ru": "Микс"}, "sub": {"en": "8 tracks, effect", "uk": "8 доріжок, ефект", "ru": "8 дорожек, эффект"}},
+  {"id": "m1", "x": 166, "y": 56, "w": 134, "h": 76, "kind": "master", "label": "MASTER", "sub": "DRIVE, WARMTH, MIX", "badge": 1},
+  {"id": "m2", "x": 334, "y": 56, "w": 150, "h": 76, "kind": "dyn", "label": "GLUE", "sub": "GLUE, ATTACK, RELEASE, MIX", "badge": 2},
+  {"id": "m3", "x": 518, "y": 56, "w": 140, "h": 76, "kind": "master", "label": "EQ", "sub": "LOW, MID, HIGH, MID FREQ", "badge": 3},
+  {"id": "mg", "x": 692, "y": 56, "w": 100, "h": 76, "kind": "master", "label": "GAIN", "sub": "MASTER, K4", "badge": 4},
+  {"id": "m4", "x": 826, "y": 56, "w": 134, "h": 76, "kind": "master", "label": "DJ FILTER", "sub": "LIVE, FILTER", "badge": 5},
+  {"id": "usb", "x": 812, "y": 284, "w": 162, "h": 76, "kind": "audio", "label": "USB 1–2", "sub": {"en": "−6 dB, its own limiter", "uk": "−6 дБ, свій лімітер", "ru": "−6 дБ, свой лимитер"}, "solid": true},
+  {"id": "m5", "x": 28, "y": 260, "w": 126, "h": 76, "kind": "master", "label": "MASTER", "sub": {"en": "the knob", "uk": "ручка", "ru": "ручка"}, "shape": "pill", "badge": 6},
+  {"id": "m6", "x": 214, "y": 260, "w": 148, "h": 76, "kind": "dyn", "label": {"en": "Soft limiter", "uk": "М’який лімітер", "ru": "Мягкий лимитер"}, "sub": {"en": "from −6 dB", "uk": "від −6 дБ", "ru": "от −6 дБ"}, "badge": 7, "size": 18},
+  {"id": "p", "x": 424, "y": 270, "w": 56, "h": 56, "kind": "audio", "label": "+", "shape": "sum", "size": 26},
+  {"id": "out", "x": 560, "y": 260, "w": 220, "h": 76, "kind": "audio", "label": {"en": "Speaker, headphones", "uk": "Динамік, навушники", "ru": "Динамик, наушники"}, "solid": true},
+  {"id": "met", "x": 214, "y": 384, "w": 170, "h": 62, "kind": "control", "label": "METRONOME", "sub": "GLO"},
+  {"id": "pc", "x": 560, "y": 384, "w": 220, "h": 62, "kind": "audio", "label": {"en": "Sound of the computer", "uk": "Звук із комп’ютера", "ru": "Звук из компьютера"}, "sub": {"en": "USB, by the MASTER knob", "uk": "USB, за ручкою MASTER", "ru": "USB, по ручке MASTER"}, "size": 17}
+ ],
+ "edges": [
+  {"from": "mix", "to": "m1", "kind": "audio"},
+  {"from": "m1", "to": "m2", "kind": "audio"},
+  {"from": "m2", "to": "m3", "kind": "audio"},
+  {"from": "m3", "to": "mg", "kind": "audio"},
+  {"from": "mg", "to": "m4", "kind": "audio"},
+  {"from": "m4.b", "to": "usb.t50", "kind": "audio"},
+  {"from": "m4.b20", "to": "m5.t", "kind": "audio", "via": [[852.8, 184], [91, 184]]},
+  {"from": "m5", "to": "m6", "kind": "audio"},
+  {"from": "m6", "to": "p", "kind": "audio"},
+  {"from": "p", "to": "out", "kind": "audio"},
+  {"from": "met.r", "to": "p.b25", "kind": "audio"},
+  {"from": "pc.l", "to": "p.b75", "kind": "audio"}
+ ],
+ "legend": true
+}

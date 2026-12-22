@@ -1,0 +1,270 @@
+{
+ "title": {
+  "en": "SPEECH: a voice source and a mouth",
+  "uk": "SPEECH: джерело голосу і рот",
+  "ru": "SPEECH: источник голоса и рот",
+  "es": "SPEECH: una fuente de voz y una boca"
+ },
+ "size": [
+  1000,
+  230
+ ],
+ "groups": [],
+ "items": [
+  {
+   "type": "plot",
+   "xr": [
+    0,
+    1
+   ],
+   "yr": [
+    0,
+    1.05
+   ],
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       0.02,
+       1
+      ],
+      [
+       0.1,
+       0.1
+      ],
+      [
+       0.33,
+       0
+      ],
+      [
+       0.35,
+       1
+      ],
+      [
+       0.43,
+       0.1
+      ],
+      [
+       0.66,
+       0
+      ],
+      [
+       0.68,
+       1
+      ],
+      [
+       0.76,
+       0.1
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "kind": "audio"
+    }
+   ],
+   "x": 52,
+   "y": 25,
+   "w": 176,
+   "h": 58,
+   "front": true
+  },
+  {
+   "type": "plot",
+   "xr": [
+    0,
+    1
+   ],
+   "yr": [
+    0,
+    1.1
+   ],
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0.1
+      ],
+      [
+       0.08,
+       0.35
+      ],
+      [
+       0.14,
+       1
+      ],
+      [
+       0.2,
+       0.4
+      ],
+      [
+       0.3,
+       0.2
+      ],
+      [
+       0.38,
+       0.75
+      ],
+      [
+       0.45,
+       0.25
+      ],
+      [
+       0.58,
+       0.12
+      ],
+      [
+       0.66,
+       0.5
+      ],
+      [
+       0.74,
+       0.12
+      ],
+      [
+       1,
+       0.03
+      ]
+     ],
+     "kind": "audio",
+     "fill": true
+    }
+   ],
+   "x": 292,
+   "y": 25,
+   "w": 416,
+   "h": 58,
+   "front": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "s",
+   "x": 40,
+   "y": 16,
+   "w": 200,
+   "h": 104,
+   "kind": "audio"
+  },
+  {
+   "id": "f",
+   "x": 280,
+   "y": 16,
+   "w": 440,
+   "h": 104,
+   "kind": "audio"
+  },
+  {
+   "id": "out",
+   "x": 760,
+   "y": 16,
+   "w": 200,
+   "h": 104,
+   "kind": "audio",
+   "label": {
+    "en": "out",
+    "uk": "вихід",
+    "ru": "выход",
+    "es": "salida"
+   },
+   "size": 18
+  },
+  {
+   "id": "k3",
+   "x": 40,
+   "y": 176,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K3 BANK",
+   "size": 17
+  },
+  {
+   "id": "k2",
+   "x": 280,
+   "y": 176,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K2 PHONEME",
+   "size": 17
+  },
+  {
+   "id": "k1",
+   "x": 520,
+   "y": 176,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K1 SPECIES",
+   "size": 17
+  }
+ ],
+ "edges": [
+  {
+   "from": "k3.t",
+   "to": "f.b6",
+   "kind": "mod"
+  },
+  {
+   "from": "k2.t",
+   "to": "f.b22.727",
+   "kind": "mod"
+  },
+  {
+   "from": "k1.t",
+   "to": "f.b77.273",
+   "kind": "mod"
+  },
+  {
+   "from": "s.r",
+   "to": "f.l",
+   "kind": "audio"
+  },
+  {
+   "from": "f.r",
+   "to": "out.l",
+   "kind": "audio"
+  }
+ ],
+ "texts": [
+  {
+   "x": 140,
+   "y": 107,
+   "text": {
+    "en": "voice source",
+    "uk": "джерело голосу",
+    "ru": "источник голоса",
+    "es": "fuente de voz"
+   },
+   "anchor": "middle",
+   "in": "s",
+   "bold": true,
+   "size": 16
+  },
+  {
+   "x": 500,
+   "y": 107,
+   "text": {
+    "en": "mouth: vowels, SAM, LPC, words",
+    "uk": "рот: голосні, SAM, LPC, слова",
+    "ru": "рот: гласные, SAM, LPC, слова",
+    "es": "boca: vocales, SAM, LPC, palabras"
+   },
+   "anchor": "middle",
+   "in": "f",
+   "bold": true,
+   "size": 16
+  }
+ ],
+ "legend": false
+}

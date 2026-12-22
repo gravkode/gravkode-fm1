@@ -1,0 +1,328 @@
+{
+ "title": {
+  "en": "MODAL: a strike on something solid",
+  "uk": "MODAL: удар по твердому тілу",
+  "ru": "MODAL: удар по твёрдому телу",
+  "es": "MODAL: un golpe sobre un cuerpo sólido"
+ },
+ "size": [
+  1000,
+  238
+ ],
+ "groups": [],
+ "items": [
+  {
+   "type": "plot",
+   "xr": [
+    0,
+    1
+   ],
+   "yr": [
+    -1,
+    1
+   ],
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       0.05,
+       0.9
+      ],
+      [
+       0.12,
+       -0.7
+      ],
+      [
+       0.2,
+       0.5
+      ],
+      [
+       0.28,
+       -0.4
+      ],
+      [
+       0.36,
+       0.25
+      ],
+      [
+       0.45,
+       -0.12
+      ],
+      [
+       0.6,
+       0.04
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "kind": "audio"
+    }
+   ],
+   "x": 52,
+   "y": 25,
+   "w": 176,
+   "h": 72,
+   "front": true
+  },
+  {
+   "type": "plot",
+   "xr": [
+    0,
+    24
+   ],
+   "yr": [
+    0,
+    1.05
+   ],
+   "curves": [
+    {
+     "pts": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "kind": "audio",
+     "w": 4
+    },
+    {
+     "pts": [
+      [
+       2.8,
+       0
+      ],
+      [
+       2.8,
+       0.75
+      ]
+     ],
+     "kind": "audio",
+     "w": 4
+    },
+    {
+     "pts": [
+      [
+       5.3,
+       0
+      ],
+      [
+       5.3,
+       0.9
+      ]
+     ],
+     "kind": "audio",
+     "w": 4
+    },
+    {
+     "pts": [
+      [
+       8.2,
+       0
+      ],
+      [
+       8.2,
+       0.45
+      ]
+     ],
+     "kind": "audio",
+     "w": 4
+    },
+    {
+     "pts": [
+      [
+       11.7,
+       0
+      ],
+      [
+       11.7,
+       0.6
+      ]
+     ],
+     "kind": "audio",
+     "w": 4
+    },
+    {
+     "pts": [
+      [
+       15.4,
+       0
+      ],
+      [
+       15.4,
+       0.3
+      ]
+     ],
+     "kind": "audio",
+     "w": 4
+    },
+    {
+     "pts": [
+      [
+       19.5,
+       0
+      ],
+      [
+       19.5,
+       0.35
+      ]
+     ],
+     "kind": "audio",
+     "w": 4
+    },
+    {
+     "pts": [
+      [
+       23.2,
+       0
+      ],
+      [
+       23.2,
+       0.15
+      ]
+     ],
+     "kind": "audio",
+     "w": 4
+    }
+   ],
+   "x": 292,
+   "y": 25,
+   "w": 416,
+   "h": 72,
+   "front": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "e",
+   "x": 40,
+   "y": 16,
+   "w": 200,
+   "h": 118,
+   "kind": "audio"
+  },
+  {
+   "id": "r",
+   "x": 280,
+   "y": 16,
+   "w": 440,
+   "h": 118,
+   "kind": "audio"
+  },
+  {
+   "id": "out",
+   "x": 760,
+   "y": 23,
+   "w": 200,
+   "h": 104,
+   "kind": "audio",
+   "label": {
+    "en": "out",
+    "uk": "вихід",
+    "ru": "выход",
+    "es": "salida"
+   },
+   "size": 18
+  },
+  {
+   "id": "k1",
+   "x": 40,
+   "y": 184,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K1 EXCITE",
+   "size": 17
+  },
+  {
+   "id": "k2",
+   "x": 280,
+   "y": 184,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K2 DECAY",
+   "size": 17
+  },
+  {
+   "id": "k3",
+   "x": 520,
+   "y": 184,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K3 MATERIAL",
+   "size": 17
+  }
+ ],
+ "edges": [
+  {
+   "from": "k1.t",
+   "to": "e.b50.000",
+   "kind": "mod"
+  },
+  {
+   "from": "k2.t",
+   "to": "r.b22.727",
+   "kind": "mod"
+  },
+  {
+   "from": "k3.t",
+   "to": "r.b77.273",
+   "kind": "mod"
+  },
+  {
+   "from": "e.r",
+   "to": "r.l",
+   "kind": "audio"
+  },
+  {
+   "from": "r.r",
+   "to": "out.l",
+   "kind": "audio"
+  }
+ ],
+ "texts": [
+  {
+   "x": 140,
+   "y": 121,
+   "text": {
+    "en": "strike",
+    "uk": "удар",
+    "ru": "удар",
+    "es": "golpe"
+   },
+   "anchor": "middle",
+   "in": "e",
+   "bold": true,
+   "size": 16
+  },
+  {
+   "x": 500,
+   "y": 121,
+   "text": {
+    "en": "up to 24 ringing resonators",
+    "uk": "до 24 резонаторів, що дзвенять",
+    "ru": "до 24 звенящих резонаторов",
+    "es": "hasta 24 resonadores"
+   },
+   "anchor": "middle",
+   "in": "r",
+   "bold": true,
+   "size": 16
+  }
+ ],
+ "legend": false
+}

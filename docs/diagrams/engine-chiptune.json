@@ -1,0 +1,209 @@
+{
+ "title": {
+  "en": "CHIPTUNE: a sound chip playing a chord",
+  "uk": "CHIPTUNE: звуковий чип, що грає акорд",
+  "ru": "CHIPTUNE: звуковой чип, играющий аккорд",
+  "es": "CHIPTUNE: un chip de sonido que toca un acorde"
+ },
+ "size": [
+  1000,
+  264
+ ],
+ "groups": [],
+ "items": [
+  {
+   "type": "wave",
+   "of": "square",
+   "n": 4,
+   "amp": 0.8,
+   "x": 532,
+   "y": 25,
+   "w": 176,
+   "h": 58,
+   "front": true
+  },
+  {
+   "type": "plot",
+   "xr": [
+    0,
+    1
+   ],
+   "yr": [
+    -1,
+    1
+   ],
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       0.25,
+       1
+      ],
+      [
+       0.75,
+       -1
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "kind": "audio"
+    }
+   ],
+   "x": 532,
+   "y": 155,
+   "w": 176,
+   "h": 58,
+   "front": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "c",
+   "x": 280,
+   "y": 16,
+   "w": 200,
+   "h": 104,
+   "kind": "control",
+   "label": {
+    "en": "4 notes: chord or arpeggio",
+    "uk": "4 ноти: акорд чи арпеджіо",
+    "ru": "4 ноты: аккорд или арпеджио",
+    "es": "4 notas: acorde o arpegio"
+   },
+   "size": 18
+  },
+  {
+   "id": "w",
+   "x": 520,
+   "y": 16,
+   "w": 200,
+   "h": 104,
+   "kind": "audio"
+  },
+  {
+   "id": "out",
+   "x": 760,
+   "y": 16,
+   "w": 200,
+   "h": 104,
+   "kind": "audio",
+   "label": {
+    "en": "out",
+    "uk": "вихід",
+    "ru": "выход",
+    "es": "salida"
+   },
+   "size": 18
+  },
+  {
+   "id": "b",
+   "x": 520,
+   "y": 146,
+   "w": 200,
+   "h": 104,
+   "kind": "audio"
+  },
+  {
+   "id": "k3",
+   "x": 40,
+   "y": 20,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K3 CHORD",
+   "size": 17
+  },
+  {
+   "id": "k1",
+   "x": 40,
+   "y": 76,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K1 ARPEGGIO",
+   "size": 17
+  },
+  {
+   "id": "k2",
+   "x": 280,
+   "y": 176,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K2 PULSE",
+   "size": 17
+  }
+ ],
+ "edges": [
+  {
+   "from": "k3.r",
+   "to": "c.l23.077",
+   "kind": "mod"
+  },
+  {
+   "from": "k1.r",
+   "to": "c.l76.923",
+   "kind": "mod"
+  },
+  {
+   "from": "k2.r",
+   "to": "w.l75",
+   "kind": "mod"
+  },
+  {
+   "from": "c.r25",
+   "to": "w.l25",
+   "kind": "control"
+  },
+  {
+   "from": "w.r",
+   "to": "out.l",
+   "kind": "audio"
+  },
+  {
+   "from": "b.r",
+   "to": "out.b",
+   "kind": "audio"
+  }
+ ],
+ "texts": [
+  {
+   "x": 620,
+   "y": 107,
+   "text": {
+    "en": "pulse waves",
+    "uk": "імпульсні хвилі",
+    "ru": "импульсные волны",
+    "es": "ondas de pulso"
+   },
+   "anchor": "middle",
+   "in": "w",
+   "bold": true,
+   "size": 16
+  },
+  {
+   "x": 620,
+   "y": 237,
+   "text": {
+    "en": "triangle bass: AUX MIX",
+    "uk": "трикутний бас: AUX MIX",
+    "ru": "треугольный бас: AUX MIX",
+    "es": "bajo triangular: AUX MIX"
+   },
+   "anchor": "middle",
+   "in": "b",
+   "bold": true,
+   "size": 16
+  }
+ ],
+ "legend": false
+}

@@ -1,0 +1,281 @@
+{
+ "title": {
+  "en": "STRING: a strike runs round a string",
+  "uk": "STRING: удар бігає по струні",
+  "ru": "STRING: удар бежит по струне",
+  "es": "STRING: un golpe recorre la cuerda"
+ },
+ "size": [
+  1000,
+  258
+ ],
+ "groups": [],
+ "items": [
+  {
+   "type": "plot",
+   "xr": [
+    0,
+    1
+   ],
+   "yr": [
+    -1,
+    1
+   ],
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       0.05,
+       0.9
+      ],
+      [
+       0.12,
+       -0.7
+      ],
+      [
+       0.2,
+       0.5
+      ],
+      [
+       0.28,
+       -0.4
+      ],
+      [
+       0.36,
+       0.25
+      ],
+      [
+       0.45,
+       -0.12
+      ],
+      [
+       0.6,
+       0.04
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "kind": "audio"
+    }
+   ],
+   "x": 52,
+   "y": 61,
+   "w": 176,
+   "h": 58,
+   "front": true
+  },
+  {
+   "type": "plot",
+   "xr": [
+    0,
+    1
+   ],
+   "yr": [
+    0,
+    1.05
+   ],
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0.7
+      ],
+      [
+       0.4,
+       0.7
+      ],
+      [
+       0.5,
+       0.95
+      ],
+      [
+       0.57,
+       0.8
+      ],
+      [
+       0.8,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "kind": "audio"
+    }
+   ],
+   "x": 532,
+   "y": 61,
+   "w": 176,
+   "h": 58,
+   "front": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "e",
+   "x": 40,
+   "y": 52,
+   "w": 200,
+   "h": 104,
+   "kind": "audio"
+  },
+  {
+   "id": "d",
+   "x": 280,
+   "y": 52,
+   "w": 200,
+   "h": 104,
+   "kind": "audio",
+   "label": {
+    "en": "delay as long as the note",
+    "uk": "затримка завдовжки з ноту",
+    "ru": "задержка длиной в ноту",
+    "es": "retardo del largo de la nota"
+   },
+   "size": 18
+  },
+  {
+   "id": "m",
+   "x": 520,
+   "y": 52,
+   "w": 200,
+   "h": 104,
+   "kind": "audio"
+  },
+  {
+   "id": "out",
+   "x": 760,
+   "y": 52,
+   "w": 200,
+   "h": 104,
+   "kind": "audio",
+   "label": {
+    "en": "out",
+    "uk": "вихід",
+    "ru": "выход",
+    "es": "salida"
+   },
+   "size": 18
+  },
+  {
+   "id": "k1",
+   "x": 40,
+   "y": 204,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K1 EXCITE",
+   "size": 17
+  },
+  {
+   "id": "k2",
+   "x": 280,
+   "y": 204,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K2 DECAY",
+   "size": 17
+  },
+  {
+   "id": "k3",
+   "x": 520,
+   "y": 204,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K3 MATERIAL",
+   "size": 17
+  }
+ ],
+ "edges": [
+  {
+   "from": "k1.t",
+   "to": "e.b50.000",
+   "kind": "mod"
+  },
+  {
+   "from": "k2.t",
+   "to": "m.b25",
+   "kind": "mod"
+  },
+  {
+   "from": "k3.t",
+   "to": "m.b50.000",
+   "kind": "mod"
+  },
+  {
+   "from": "e.r",
+   "to": "d.l",
+   "kind": "audio"
+  },
+  {
+   "from": "d.r",
+   "to": "m.l",
+   "kind": "audio"
+  },
+  {
+   "from": "m.r",
+   "to": "out.l",
+   "kind": "audio"
+  },
+  {
+   "from": "m.t",
+   "to": "d.t",
+   "kind": "dyn",
+   "via": [
+    [
+     620,
+     24
+    ],
+    [
+     380,
+     24
+    ]
+   ],
+   "dash": ""
+  }
+ ],
+ "texts": [
+  {
+   "x": 140,
+   "y": 143,
+   "text": {
+    "en": "strike",
+    "uk": "удар",
+    "ru": "удар",
+    "es": "golpe"
+   },
+   "anchor": "middle",
+   "in": "e",
+   "bold": true,
+   "size": 16
+  },
+  {
+   "x": 620,
+   "y": 143,
+   "text": {
+    "en": "loses highs each lap",
+    "uk": "щоколо губить верхи",
+    "ru": "каждый круг теряет верха",
+    "es": "pierde agudos cada vuelta"
+   },
+   "anchor": "middle",
+   "in": "m",
+   "bold": true,
+   "size": 16
+  }
+ ],
+ "legend": false
+}

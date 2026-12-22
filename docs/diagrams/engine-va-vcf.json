@@ -1,0 +1,197 @@
+{
+ "title": {
+  "en": "VA VCF: a small synth inside the engine",
+  "uk": "VA VCF: малий синтезатор усередині рушія",
+  "ru": "VA VCF: малый синтезатор внутри движка",
+  "es": "VA VCF: un pequeño sintetizador dentro del motor"
+ },
+ "size": [
+  1000,
+  230
+ ],
+ "groups": [],
+ "items": [
+  {
+   "type": "wave",
+   "of": "saw",
+   "n": 2,
+   "amp": 0.8,
+   "x": 52,
+   "y": 25,
+   "w": 176,
+   "h": 58,
+   "front": true
+  },
+  {
+   "type": "plot",
+   "xr": [
+    0,
+    1
+   ],
+   "yr": [
+    0,
+    1.05
+   ],
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0.7
+      ],
+      [
+       0.4,
+       0.7
+      ],
+      [
+       0.5,
+       0.95
+      ],
+      [
+       0.57,
+       0.8
+      ],
+      [
+       0.8,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "kind": "audio"
+    }
+   ],
+   "x": 292,
+   "y": 25,
+   "w": 416,
+   "h": 58,
+   "front": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "o",
+   "x": 40,
+   "y": 16,
+   "w": 200,
+   "h": 104,
+   "kind": "audio"
+  },
+  {
+   "id": "f",
+   "x": 280,
+   "y": 16,
+   "w": 440,
+   "h": 104,
+   "kind": "audio"
+  },
+  {
+   "id": "out",
+   "x": 760,
+   "y": 16,
+   "w": 200,
+   "h": 104,
+   "kind": "audio",
+   "label": {
+    "en": "then FILTER",
+    "uk": "далі FILTER",
+    "ru": "дальше FILTER",
+    "es": "luego FILTER"
+   },
+   "size": 18
+  },
+  {
+   "id": "k2",
+   "x": 40,
+   "y": 176,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K2 WAVE",
+   "size": 17
+  },
+  {
+   "id": "k1",
+   "x": 280,
+   "y": 176,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K1 CUTOFF",
+   "size": 17
+  },
+  {
+   "id": "k3",
+   "x": 520,
+   "y": 176,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K3 RESONANCE",
+   "size": 17
+  }
+ ],
+ "edges": [
+  {
+   "from": "k2.t",
+   "to": "o.b50.000",
+   "kind": "mod"
+  },
+  {
+   "from": "k1.t",
+   "to": "f.b22.727",
+   "kind": "mod"
+  },
+  {
+   "from": "k3.t",
+   "to": "f.b77.273",
+   "kind": "mod"
+  },
+  {
+   "from": "o.r",
+   "to": "f.l",
+   "kind": "audio"
+  },
+  {
+   "from": "f.r",
+   "to": "out.l",
+   "kind": "audio"
+  }
+ ],
+ "texts": [
+  {
+   "x": 140,
+   "y": 107,
+   "text": {
+    "en": "saw, square, pulse",
+    "uk": "пилка, квадрат, імпульс",
+    "ru": "пила, квадрат, импульс",
+    "es": "sierra, cuadrada, pulso"
+   },
+   "anchor": "middle",
+   "in": "o",
+   "bold": true,
+   "size": 16
+  },
+  {
+   "x": 500,
+   "y": 107,
+   "text": {
+    "en": "its own low-pass",
+    "uk": "власний фільтр низів",
+    "ru": "собственный фильтр низа",
+    "es": "su propio paso bajo"
+   },
+   "anchor": "middle",
+   "in": "f",
+   "bold": true,
+   "size": 16
+  }
+ ],
+ "legend": false
+}

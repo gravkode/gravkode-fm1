@@ -1,0 +1,292 @@
+{
+ "title": {
+  "en": "STRING MCH: an organ of strings and its chorus",
+  "uk": "STRING MCH: струнний орган і його хорус",
+  "ru": "STRING MCH: струнный орган и его хорус",
+  "es": "STRING MCH: un órgano de cuerdas y su chorus"
+ },
+ "size": [
+  1000,
+  230
+ ],
+ "groups": [],
+ "items": [
+  {
+   "type": "wave",
+   "of": "saw",
+   "n": 4,
+   "amp": 0.8,
+   "x": 244,
+   "y": 25,
+   "w": 128,
+   "h": 58,
+   "front": true
+  },
+  {
+   "type": "plot",
+   "xr": [
+    0,
+    1
+   ],
+   "yr": [
+    0,
+    1.05
+   ],
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0.7
+      ],
+      [
+       0.4,
+       0.7
+      ],
+      [
+       0.5,
+       0.95
+      ],
+      [
+       0.57,
+       0.8
+      ],
+      [
+       0.8,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "kind": "audio"
+    }
+   ],
+   "x": 436,
+   "y": 25,
+   "w": 128,
+   "h": 58,
+   "front": true
+  },
+  {
+   "type": "plot",
+   "xr": [
+    0,
+    1
+   ],
+   "yr": [
+    0,
+    1
+   ],
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0.5
+      ],
+      [
+       0.25,
+       0.75
+      ],
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.75,
+       0.25
+      ],
+      [
+       1,
+       0.5
+      ]
+     ],
+     "kind": "mod"
+    }
+   ],
+   "x": 628,
+   "y": 25,
+   "w": 128,
+   "h": 58,
+   "front": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "c",
+   "x": 40,
+   "y": 16,
+   "w": 152,
+   "h": 104,
+   "kind": "control",
+   "label": {
+    "en": "4 notes of a chord",
+    "uk": "4 ноти акорду",
+    "ru": "4 ноты аккорда",
+    "es": "4 notas de un acorde"
+   },
+   "size": 18
+  },
+  {
+   "id": "w",
+   "x": 232,
+   "y": 16,
+   "w": 152,
+   "h": 104,
+   "kind": "audio"
+  },
+  {
+   "id": "f",
+   "x": 424,
+   "y": 16,
+   "w": 152,
+   "h": 104,
+   "kind": "audio"
+  },
+  {
+   "id": "h",
+   "x": 616,
+   "y": 16,
+   "w": 152,
+   "h": 104,
+   "kind": "fx"
+  },
+  {
+   "id": "out",
+   "x": 808,
+   "y": 16,
+   "w": 152,
+   "h": 104,
+   "kind": "audio",
+   "label": {
+    "en": "out",
+    "uk": "вихід",
+    "ru": "выход",
+    "es": "salida"
+   },
+   "size": 18
+  },
+  {
+   "id": "k3",
+   "x": 40,
+   "y": 176,
+   "w": 152,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K3 CHORD",
+   "size": 17
+  },
+  {
+   "id": "k2",
+   "x": 232,
+   "y": 176,
+   "w": 152,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K2 WAVE",
+   "size": 17
+  },
+  {
+   "id": "k1",
+   "x": 424,
+   "y": 176,
+   "w": 152,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K1 CHORUS",
+   "size": 17
+  }
+ ],
+ "edges": [
+  {
+   "from": "k3.t",
+   "to": "c.b50.000",
+   "kind": "mod"
+  },
+  {
+   "from": "k2.t",
+   "to": "w.b50.000",
+   "kind": "mod"
+  },
+  {
+   "from": "k1.t",
+   "to": "f.b50.000",
+   "kind": "mod"
+  },
+  {
+   "from": "c.r",
+   "to": "w.l",
+   "kind": "control"
+  },
+  {
+   "from": "w.r",
+   "to": "f.l",
+   "kind": "audio"
+  },
+  {
+   "from": "f.r",
+   "to": "h.l",
+   "kind": "audio"
+  },
+  {
+   "from": "h.r",
+   "to": "out.l",
+   "kind": "audio"
+  },
+  {
+   "from": "k1.r",
+   "to": "h.b",
+   "kind": "mod"
+  }
+ ],
+ "texts": [
+  {
+   "x": 308,
+   "y": 107,
+   "text": {
+    "en": "divided saws",
+    "uk": "поділені пилки",
+    "ru": "делёные пилы",
+    "es": "sierras divididas"
+   },
+   "anchor": "middle",
+   "in": "w",
+   "bold": true,
+   "size": 16
+  },
+  {
+   "x": 500,
+   "y": 107,
+   "text": {
+    "en": "low-pass",
+    "uk": "зріз верхів",
+    "ru": "срез верха",
+    "es": "paso bajo"
+   },
+   "anchor": "middle",
+   "in": "f",
+   "bold": true,
+   "size": 16
+  },
+  {
+   "x": 692,
+   "y": 107,
+   "text": {
+    "en": "chorus",
+    "uk": "хорус",
+    "ru": "хорус",
+    "es": "chorus"
+   },
+   "anchor": "middle",
+   "in": "h",
+   "bold": true,
+   "size": 16
+  }
+ ],
+ "legend": false
+}

@@ -1,0 +1,416 @@
+{
+ "title": {
+  "en": "Five shapes worth knowing",
+  "uk": "П’ять форм, які варто знати",
+  "ru": "Пять форм, которые стоит знать",
+  "es": "Cinco formas útiles"
+ },
+ "size": [
+  1000,
+  222
+ ],
+ "groups": [],
+ "items": [
+  {
+   "type": "plot",
+   "x": 14,
+   "y": 40,
+   "w": 180,
+   "h": 96,
+   "xr": [
+    0,
+    1
+   ],
+   "yr": [
+    0,
+    1.08
+   ],
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       0.01,
+       1
+      ],
+      [
+       0.3,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "kind": "mod",
+     "fill": true,
+     "dash": ""
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "x": 15,
+   "y": 142,
+   "w": 108,
+   "h": 10,
+   "kind": "control",
+   "fill": "solid",
+   "rx": 3
+  },
+  {
+   "type": "plot",
+   "x": 212,
+   "y": 40,
+   "w": 180,
+   "h": 96,
+   "xr": [
+    0,
+    1
+   ],
+   "yr": [
+    0,
+    1.08
+   ],
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       0.01,
+       1
+      ],
+      [
+       0.32,
+       0.4
+      ],
+      [
+       0.6,
+       0.4
+      ],
+      [
+       0.7,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "kind": "mod",
+     "fill": true,
+     "dash": ""
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "x": 213,
+   "y": 142,
+   "w": 108,
+   "h": 10,
+   "kind": "control",
+   "fill": "solid",
+   "rx": 3
+  },
+  {
+   "type": "plot",
+   "x": 410,
+   "y": 40,
+   "w": 180,
+   "h": 96,
+   "xr": [
+    0,
+    1
+   ],
+   "yr": [
+    0,
+    1.08
+   ],
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       0.01,
+       1
+      ],
+      [
+       0.6,
+       1
+      ],
+      [
+       0.66,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "kind": "mod",
+     "fill": true,
+     "dash": ""
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "x": 411,
+   "y": 142,
+   "w": 108,
+   "h": 10,
+   "kind": "control",
+   "fill": "solid",
+   "rx": 3
+  },
+  {
+   "type": "plot",
+   "x": 608,
+   "y": 40,
+   "w": 180,
+   "h": 96,
+   "xr": [
+    0,
+    1
+   ],
+   "yr": [
+    0,
+    1.08
+   ],
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       0.3,
+       1
+      ],
+      [
+       0.5,
+       0.8
+      ],
+      [
+       0.6,
+       0.8
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "kind": "mod",
+     "fill": true,
+     "dash": ""
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "x": 609,
+   "y": 142,
+   "w": 108,
+   "h": 10,
+   "kind": "control",
+   "fill": "solid",
+   "rx": 3
+  },
+  {
+   "type": "plot",
+   "x": 806,
+   "y": 40,
+   "w": 180,
+   "h": 96,
+   "xr": [
+    0,
+    1
+   ],
+   "yr": [
+    0,
+    1.08
+   ],
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       0.58,
+       1
+      ],
+      [
+       0.6,
+       1
+      ],
+      [
+       0.68,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "kind": "mod",
+     "fill": true,
+     "dash": ""
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "x": 807,
+   "y": 142,
+   "w": 108,
+   "h": 10,
+   "kind": "control",
+   "fill": "solid",
+   "rx": 3
+  }
+ ],
+ "nodes": [],
+ "edges": [],
+ "texts": [
+  {
+   "x": 104,
+   "y": 26,
+   "text": {
+    "en": "pluck",
+    "uk": "плак",
+    "ru": "плак",
+    "es": "pluck"
+   },
+   "size": 18,
+   "bold": true,
+   "anchor": "middle"
+  },
+  {
+   "x": 104,
+   "y": 180,
+   "text": "0 · 300 · 200 · 0",
+   "size": 17,
+   "bold": true,
+   "anchor": "middle"
+  },
+  {
+   "x": 302,
+   "y": 26,
+   "text": {
+    "en": "bass",
+    "uk": "бас",
+    "ru": "бас",
+    "es": "bajo"
+   },
+   "size": 18,
+   "bold": true,
+   "anchor": "middle"
+  },
+  {
+   "x": 302,
+   "y": 180,
+   "text": "0 · 400 · 120 · 40",
+   "size": 17,
+   "bold": true,
+   "anchor": "middle"
+  },
+  {
+   "x": 500,
+   "y": 26,
+   "text": {
+    "en": "organ",
+    "uk": "орган",
+    "ru": "орган",
+    "es": "órgano"
+   },
+   "size": 18,
+   "bold": true,
+   "anchor": "middle"
+  },
+  {
+   "x": 500,
+   "y": 180,
+   "text": "0 · 1000 · 80 · 100",
+   "size": 17,
+   "bold": true,
+   "anchor": "middle"
+  },
+  {
+   "x": 698,
+   "y": 26,
+   "text": {
+    "en": "pad",
+    "uk": "пад",
+    "ru": "пэд",
+    "es": "pad"
+   },
+   "size": 18,
+   "bold": true,
+   "anchor": "middle"
+  },
+  {
+   "x": 698,
+   "y": 180,
+   "text": "800 · 1000 · 2000 · 80",
+   "size": 17,
+   "bold": true,
+   "anchor": "middle"
+  },
+  {
+   "x": 896,
+   "y": 26,
+   "text": {
+    "en": "swell",
+    "uk": "наплив",
+    "ru": "наплыв",
+    "es": "swell"
+   },
+   "size": 18,
+   "bold": true,
+   "anchor": "middle"
+  },
+  {
+   "x": 896,
+   "y": 180,
+   "text": "2000 · 0 · 200 · 100",
+   "size": 17,
+   "bold": true,
+   "anchor": "middle"
+  },
+  {
+   "x": 14,
+   "y": 208,
+   "text": "ATTACK · DECAY · RELEASE (ms) · SUSTAIN",
+   "size": 16,
+   "bold": false,
+   "anchor": "start"
+  },
+  {
+   "x": 986,
+   "y": 208,
+   "text": {
+    "en": "bar: the key is held",
+    "uk": "смужка: клавішу натиснуто",
+    "ru": "полоска: клавиша нажата",
+    "es": "barra: tecla pulsada"
+   },
+   "size": 16,
+   "bold": false,
+   "anchor": "end"
+  }
+ ],
+ "legend": false
+}

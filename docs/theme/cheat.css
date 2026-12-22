@@ -1,0 +1,49 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+/* The cheat sheet: one A4 sheet on its side, two faces. The panel in the middle of the first, the white keys across the second. */
+@page q { size:A4 landscape; margin:8mm 10mm; @top-left { content:none } @top-right { content:none } @bottom-right { content:none } }
+.cheat { padding:0; font:400 8.9pt/1.3 var(--body); hyphens:manual; }
+.cheat .box { border:0; background:none; padding:0; margin:0; border-radius:0; break-inside:auto; }
+.cheat > h1 { break-before:auto; position:absolute; margin:0; padding:0; border:0; font:700 25pt/1 var(--head); }
+.cheat .side { height:193.5mm; display:flex; flex-direction:column; position:relative; overflow:hidden; }
+.cheat .side + .side { break-before:page; }
+.cheat p { margin:0; }
+.cheat kbd { font-size:7.6pt; padding:0 1mm; } .cheat kbd.knob { padding:0 1.4mm; }
+.cheat .scr { font-size:.95em; padding:0 .6mm; }
+/* OCT+ as one key: the reader of [[...]] splits it at its plus */
+.cheat kbd:has(+ .plus + kbd:empty) { border-right:0; border-radius:1mm 0 0 1mm; padding-right:0; }
+.cheat .plus:has(+ kbd:empty) { display:inline-block; font:600 7.6pt/1.28 var(--head); margin:0; padding-right:1mm; color:#1b2029; background:#f7f8fa; border:.28mm solid #4a525f; border-bottom-width:.6mm; border-left:0; border-radius:0 1mm 1mm 0; vertical-align:.06em; }
+.cheat kbd:empty { display:none; }
+/* the head: the name, the one rule, the tracks */
+.cheat .rule { margin:0 44mm 0 86mm; font-size:9pt; line-height:1.4; min-height:12mm; }
+.cheat .tracks { position:absolute; right:0; top:.4mm; display:grid; gap:1.1mm; font:600 8.6pt/1.3 var(--head); color:var(--mute); }
+/* the panel and what stands at its sides */
+.cheat .main { display:grid; grid-template-columns:68mm 1fr 70mm; gap:0 6mm; border-top:.9mm solid var(--ink); margin-top:2.2mm; padding-top:3mm; }
+.cheat .main > figure.drawing { border:0; padding:0; margin:0; }
+.cheat .stack { display:flex; flex-direction:column; gap:4.5mm; }
+.cheat .row { display:grid; grid-template-columns:repeat(4,1fr); gap:0 6mm; margin-top:auto; }
+.cheat .main + .row { grid-template-columns:1.2fr 1fr 1fr .95fr; }
+/* a card: a name over a rule, then keys and what they do */
+.cheat [class*=" c-"] > .bt { font:700 11.6pt/1.15 var(--head); color:var(--ink); margin:0 0 .6mm; padding-top:1.3mm; border-top:.6mm solid var(--amber); }
+.cheat [class*=" c-"] > p:not(.bt) { font-size:8.3pt; line-height:1.36; color:#465061; margin-top:1.2mm; }
+.cheat table { margin:0; font-size:8.9pt; line-height:1.3; }
+.cheat [class*=" c-"] td { padding:.66mm 0; border-bottom:.15mm solid var(--line); vertical-align:baseline; }
+.cheat [class*=" c-"] tr:last-child td { border-bottom:0; }
+.cheat [class*=" c-"] td:first-child { white-space:nowrap; padding-right:2.4mm; width:1%; font:600 8.9pt/1.3 var(--head); }
+.cheat .c-aid td:first-child { white-space:normal; width:34%; }
+.cheat .c-pages tr:nth-child(3) td { border-bottom:0; }
+/* the white keys */
+.cheat .side > h2 { font:700 16pt/1 var(--head); margin:0 0 2.6mm; padding:0; border:0; }
+.cheat table.c17 { table-layout:fixed; border-collapse:separate; border-spacing:.7mm 0; margin-left:-.7mm; width:calc(100% + 1.4mm); }
+.cheat table.c17 th, .cheat table.c17 td { text-align:center; padding:.8mm 0; border:.3mm solid var(--ink); border-width:0 .3mm; font:600 8pt/1.3 var(--head); height:5.6mm; vertical-align:middle; }
+.cheat table.c17 th { border-top-width:.3mm; border-radius:1mm 1mm 0 0; color:var(--ink); font:700 10pt/1.2 var(--head); }
+.cheat table.c17 tbody tr:last-child td { border-bottom-width:.3mm; border-radius:0 0 1.6mm 1.6mm; padding-bottom:1.4mm; }
+.cheat table.c17 th:first-child, .cheat table.c17 tr td:first-child { border:0; width:24mm; text-align:left; font-size:8.6pt; }
+.cheat .under { margin-top:2.4mm; }
+.cheat .site { position:absolute; right:0; top:1mm; font-size:8.6pt; color:#465061; }
+/* a page's four knobs */
+.cheat .map { display:grid; grid-template-columns:repeat(4,1fr); gap:0 6mm; margin-top:3.4mm; }
+.cheat .map > .bt { grid-column:1/-1; font:700 11.6pt/1.15 var(--head); color:var(--ink); margin:0 0 .8mm; padding-top:1.3mm; border-top:.6mm solid var(--amber); }
+.cheat .map table { font:500 7.9pt/1.25 var(--head); }
+.cheat .map th { border:0; padding:0 0 .6mm; } .cheat .map > .box { min-width:0; } .cheat .map td { padding:.72mm 1mm .72mm 0; border-bottom:.15mm solid var(--line); vertical-align:baseline; white-space:nowrap; }
+.cheat .map .scr { background:none; padding:0; font:inherit; letter-spacing:0; color:var(--ink); }
+.cheat .map td:first-child .scr { font-weight:700; color:#7a3d05; } .cheat .map td:last-child { padding-right:0; } .cheat .map td:first-child { width:19%; padding-right:1.8mm; font-weight:600; color:var(--mute); }

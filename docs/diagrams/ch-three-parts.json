@@ -1,0 +1,273 @@
+{
+ "title": {
+  "en": "Every sound asks three questions",
+  "uk": "Кожен звук ставить три питання",
+  "ru": "Каждый звук задаёт три вопроса",
+  "es": "Cada sonido hace tres preguntas"
+ },
+ "size": [
+  1000,
+  202
+ ],
+ "groups": [],
+ "items": [
+  {
+   "type": "wave",
+   "of": "saw",
+   "n": 4,
+   "amp": 0.8,
+   "x": 44,
+   "y": 58,
+   "w": 242,
+   "h": 72,
+   "front": true
+  },
+  {
+   "type": "plot",
+   "xr": [
+    0,
+    1
+   ],
+   "yr": [
+    0,
+    1.05
+   ],
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0.72
+      ],
+      [
+       0.42,
+       0.72
+      ],
+      [
+       0.52,
+       1
+      ],
+      [
+       0.58,
+       0.85
+      ],
+      [
+       0.8,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "kind": "audio"
+    }
+   ],
+   "x": 379,
+   "y": 58,
+   "w": 242,
+   "h": 72,
+   "front": true
+  },
+  {
+   "type": "plot",
+   "xr": [
+    0,
+    1
+   ],
+   "yr": [
+    0,
+    1.05
+   ],
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       0.03,
+       1
+      ],
+      [
+       0.3,
+       0.42
+      ],
+      [
+       0.7,
+       0.42
+      ],
+      [
+       0.82,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "kind": "mod",
+     "fill": true
+    }
+   ],
+   "x": 714,
+   "y": 58,
+   "w": 242,
+   "h": 72,
+   "front": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n0",
+   "x": 20,
+   "y": 20,
+   "w": 290,
+   "h": 168,
+   "kind": "audio"
+  },
+  {
+   "id": "n1",
+   "x": 355,
+   "y": 20,
+   "w": 290,
+   "h": 168,
+   "kind": "audio"
+  },
+  {
+   "id": "n2",
+   "x": 690,
+   "y": 20,
+   "w": 290,
+   "h": 168,
+   "kind": "mod"
+  }
+ ],
+ "edges": [
+  {
+   "from": "n0.r",
+   "to": "n1.l",
+   "kind": "audio"
+  },
+  {
+   "from": "n1.r",
+   "to": "n2.l",
+   "kind": "audio"
+  }
+ ],
+ "texts": [
+  {
+   "x": 165,
+   "y": 46,
+   "text": {
+    "en": "SOURCE",
+    "uk": "ДЖЕРЕЛО",
+    "ru": "ИСТОЧНИК",
+    "es": "FUENTE"
+   },
+   "size": 18,
+   "bold": true,
+   "anchor": "middle",
+   "in": "n0"
+  },
+  {
+   "x": 165,
+   "y": 152,
+   "text": {
+    "en": "what sounds",
+    "uk": "що звучить",
+    "ru": "что звучит",
+    "es": "qué suena"
+   },
+   "size": 17,
+   "bold": false,
+   "anchor": "middle",
+   "in": "n0"
+  },
+  {
+   "x": 165,
+   "y": 175,
+   "text": "OSC",
+   "size": 16,
+   "bold": true,
+   "anchor": "middle",
+   "in": "n0"
+  },
+  {
+   "x": 500,
+   "y": 46,
+   "text": {
+    "en": "FILTER",
+    "uk": "ФІЛЬТР",
+    "ru": "ФИЛЬТР",
+    "es": "FILTRO"
+   },
+   "size": 18,
+   "bold": true,
+   "anchor": "middle",
+   "in": "n1"
+  },
+  {
+   "x": 500,
+   "y": 152,
+   "text": {
+    "en": "how bright",
+    "uk": "наскільки яскраво",
+    "ru": "насколько ярко",
+    "es": "qué brillo"
+   },
+   "size": 17,
+   "bold": false,
+   "anchor": "middle",
+   "in": "n1"
+  },
+  {
+   "x": 500,
+   "y": 175,
+   "text": "FILTER",
+   "size": 16,
+   "bold": true,
+   "anchor": "middle",
+   "in": "n1"
+  },
+  {
+   "x": 835,
+   "y": 46,
+   "text": {
+    "en": "LOUDNESS",
+    "uk": "ГУЧНІСТЬ",
+    "ru": "ГРОМКОСТЬ",
+    "es": "VOLUMEN"
+   },
+   "size": 18,
+   "bold": true,
+   "anchor": "middle",
+   "in": "n2"
+  },
+  {
+   "x": 835,
+   "y": 152,
+   "text": {
+    "en": "for how long",
+    "uk": "як довго",
+    "ru": "как долго",
+    "es": "cuánto dura"
+   },
+   "size": 17,
+   "bold": false,
+   "anchor": "middle",
+   "in": "n2"
+  },
+  {
+   "x": 835,
+   "y": 175,
+   "text": "ENV",
+   "size": 16,
+   "bold": true,
+   "anchor": "middle",
+   "in": "n2"
+  }
+ ],
+ "legend": false
+}

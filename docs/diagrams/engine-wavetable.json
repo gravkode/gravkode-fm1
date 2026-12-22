@@ -1,0 +1,918 @@
+{
+ "title": {
+  "en": "WAVETABLE: a map of stored waves",
+  "uk": "WAVETABLE: карта записаних хвиль",
+  "ru": "WAVETABLE: карта записанных волн",
+  "es": "WAVETABLE: un mapa de ondas guardadas"
+ },
+ "size": [
+  1000,
+  178
+ ],
+ "groups": [],
+ "items": [
+  {
+   "type": "plot",
+   "xr": [
+    0,
+    1
+   ],
+   "yr": [
+    -1,
+    1
+   ],
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       0.08,
+       0.8
+      ],
+      [
+       0.16,
+       0.3
+      ],
+      [
+       0.25,
+       0.6
+      ],
+      [
+       0.33,
+       -0.2
+      ],
+      [
+       0.42,
+       -0.9
+      ],
+      [
+       0.5,
+       0
+      ],
+      [
+       0.58,
+       0.8
+      ],
+      [
+       0.66,
+       0.3
+      ],
+      [
+       0.75,
+       0.6
+      ],
+      [
+       0.83,
+       -0.2
+      ],
+      [
+       0.92,
+       -0.9
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "kind": "audio"
+    }
+   ],
+   "x": 532,
+   "y": 46,
+   "w": 176,
+   "h": 58,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 298,
+   "y": 28,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 298,
+   "y": 40,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 298,
+   "y": 52,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 298,
+   "y": 64,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 298,
+   "y": 76,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 298,
+   "y": 88,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 298,
+   "y": 100,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 298,
+   "y": 112,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 319,
+   "y": 28,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 319,
+   "y": 40,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 319,
+   "y": 52,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 319,
+   "y": 64,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 319,
+   "y": 76,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 319,
+   "y": 88,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 319,
+   "y": 100,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 319,
+   "y": 112,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 340,
+   "y": 28,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 340,
+   "y": 40,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 340,
+   "y": 52,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 340,
+   "y": 64,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 340,
+   "y": 76,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 340,
+   "y": 88,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 340,
+   "y": 100,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 340,
+   "y": 112,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 361,
+   "y": 28,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 361,
+   "y": 40,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 361,
+   "y": 52,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 361,
+   "y": 64,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 361,
+   "y": 76,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 361,
+   "y": 88,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 361,
+   "y": 100,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 361,
+   "y": 112,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 382,
+   "y": 28,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 382,
+   "y": 40,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 382,
+   "y": 52,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 382,
+   "y": 64,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 382,
+   "y": 76,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 382,
+   "y": 88,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 382,
+   "y": 100,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 382,
+   "y": 112,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 403,
+   "y": 28,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 403,
+   "y": 40,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 403,
+   "y": 52,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 403,
+   "y": 64,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "solid",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 403,
+   "y": 76,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 403,
+   "y": 88,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 403,
+   "y": 100,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 403,
+   "y": 112,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 424,
+   "y": 28,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 424,
+   "y": 40,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 424,
+   "y": 52,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 424,
+   "y": 64,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 424,
+   "y": 76,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 424,
+   "y": 88,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 424,
+   "y": 100,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 424,
+   "y": 112,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 445,
+   "y": 28,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 445,
+   "y": 40,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 445,
+   "y": 52,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 445,
+   "y": 64,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 445,
+   "y": 76,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 445,
+   "y": 88,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 445,
+   "y": 100,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  },
+  {
+   "type": "box",
+   "x": 445,
+   "y": 112,
+   "w": 17,
+   "h": 8,
+   "kind": "audio",
+   "fill": "tint",
+   "rx": 2,
+   "front": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "t",
+   "x": 280,
+   "y": 16,
+   "w": 200,
+   "h": 146,
+   "kind": "audio",
+   "size": 18
+  },
+  {
+   "id": "w",
+   "x": 520,
+   "y": 37,
+   "w": 200,
+   "h": 104,
+   "kind": "audio"
+  },
+  {
+   "id": "out",
+   "x": 760,
+   "y": 37,
+   "w": 200,
+   "h": 104,
+   "kind": "audio",
+   "label": {
+    "en": "out",
+    "uk": "вихід",
+    "ru": "выход",
+    "es": "salida"
+   },
+   "size": 18
+  },
+  {
+   "id": "k1",
+   "x": 40,
+   "y": 16,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K1 ROW",
+   "size": 17
+  },
+  {
+   "id": "k2",
+   "x": 40,
+   "y": 69,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K2 COLUMN",
+   "size": 17
+  },
+  {
+   "id": "k3",
+   "x": 40,
+   "y": 122,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K3 BANK",
+   "size": 17
+  }
+ ],
+ "edges": [
+  {
+   "from": "k1.r",
+   "to": "t.l13.699",
+   "kind": "mod"
+  },
+  {
+   "from": "k2.r",
+   "to": "t.l50.000",
+   "kind": "mod"
+  },
+  {
+   "from": "k3.r",
+   "to": "t.l86.301",
+   "kind": "mod"
+  },
+  {
+   "from": "t.r",
+   "to": "w.l",
+   "kind": "audio"
+  },
+  {
+   "from": "w.r",
+   "to": "out.l",
+   "kind": "audio"
+  }
+ ],
+ "texts": [
+  {
+   "x": 620,
+   "y": 128,
+   "text": {
+    "en": "the wave under the point",
+    "uk": "хвиля під точкою",
+    "ru": "волна под точкой",
+    "es": "la onda en ese punto"
+   },
+   "anchor": "middle",
+   "in": "w",
+   "bold": true,
+   "size": 16
+  },
+  {
+   "x": 380.0,
+   "y": 148,
+   "text": {
+    "en": "8 × 8 waves, 8 banks",
+    "uk": "8 × 8 хвиль, 8 банків",
+    "ru": "8 × 8 волн, 8 банков",
+    "es": "8 × 8 ondas, 8 bancos"
+   },
+   "anchor": "middle",
+   "in": "t",
+   "bold": true
+  }
+ ],
+ "legend": false
+}

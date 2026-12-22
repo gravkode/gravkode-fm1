@@ -1,0 +1,331 @@
+{
+ "title": {
+  "en": "WAVESHAPE: a wave bent and folded",
+  "uk": "WAVESHAPE: хвиля, яку гнуть і складають",
+  "ru": "WAVESHAPE: волна, которую гнут и складывают",
+  "es": "WAVESHAPE: una onda doblada y plegada"
+ },
+ "size": [
+  1000,
+  230
+ ],
+ "groups": [],
+ "items": [
+  {
+   "type": "plot",
+   "xr": [
+    0,
+    1
+   ],
+   "yr": [
+    -1.1,
+    1.1
+   ],
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       0.18,
+       1
+      ],
+      [
+       0.5,
+       -1
+      ],
+      [
+       0.68,
+       1
+      ],
+      [
+       1,
+       -1
+      ]
+     ],
+     "kind": "audio"
+    }
+   ],
+   "x": 52,
+   "y": 25,
+   "w": 176,
+   "h": 58,
+   "front": true
+  },
+  {
+   "type": "plot",
+   "xr": [
+    -1,
+    1
+   ],
+   "yr": [
+    -1,
+    1
+   ],
+   "curves": [
+    {
+     "pts": [
+      [
+       -1,
+       -0.9
+      ],
+      [
+       -0.5,
+       -0.8
+      ],
+      [
+       -0.2,
+       -0.3
+      ],
+      [
+       0.2,
+       0.3
+      ],
+      [
+       0.5,
+       0.8
+      ],
+      [
+       1,
+       0.9
+      ]
+     ],
+     "kind": "audio"
+    }
+   ],
+   "x": 292,
+   "y": 25,
+   "w": 176,
+   "h": 58,
+   "front": true
+  },
+  {
+   "type": "plot",
+   "xr": [
+    0,
+    1
+   ],
+   "yr": [
+    -1,
+    1
+   ],
+   "curves": [
+    {
+     "pts": [
+      [
+       0,
+       0
+      ],
+      [
+       0.09,
+       0.9
+      ],
+      [
+       0.15,
+       0.35
+      ],
+      [
+       0.21,
+       0.9
+      ],
+      [
+       0.33,
+       0
+      ],
+      [
+       0.42,
+       -0.9
+      ],
+      [
+       0.5,
+       -0.35
+      ],
+      [
+       0.58,
+       -0.9
+      ],
+      [
+       0.7,
+       0
+      ],
+      [
+       0.79,
+       0.9
+      ],
+      [
+       0.85,
+       0.35
+      ],
+      [
+       0.91,
+       0.9
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "kind": "audio"
+    }
+   ],
+   "x": 532,
+   "y": 25,
+   "w": 176,
+   "h": 58,
+   "front": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "o",
+   "x": 40,
+   "y": 16,
+   "w": 200,
+   "h": 104,
+   "kind": "audio"
+  },
+  {
+   "id": "s",
+   "x": 280,
+   "y": 16,
+   "w": 200,
+   "h": 104,
+   "kind": "audio"
+  },
+  {
+   "id": "f",
+   "x": 520,
+   "y": 16,
+   "w": 200,
+   "h": 104,
+   "kind": "audio"
+  },
+  {
+   "id": "out",
+   "x": 760,
+   "y": 16,
+   "w": 200,
+   "h": 104,
+   "kind": "audio",
+   "label": {
+    "en": "out",
+    "uk": "вихід",
+    "ru": "выход",
+    "es": "salida"
+   },
+   "size": 18
+  },
+  {
+   "id": "k2",
+   "x": 40,
+   "y": 176,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K2 ASYMMETRY",
+   "size": 17
+  },
+  {
+   "id": "k3",
+   "x": 280,
+   "y": 176,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K3 CURVE",
+   "size": 17
+  },
+  {
+   "id": "k1",
+   "x": 520,
+   "y": 176,
+   "w": 200,
+   "h": 40,
+   "kind": "mod",
+   "shape": "pill",
+   "label": "K1 FOLD",
+   "size": 17
+  }
+ ],
+ "edges": [
+  {
+   "from": "k2.t",
+   "to": "o.b50.000",
+   "kind": "mod"
+  },
+  {
+   "from": "k3.t",
+   "to": "s.b50.000",
+   "kind": "mod"
+  },
+  {
+   "from": "k1.t",
+   "to": "f.b50.000",
+   "kind": "mod"
+  },
+  {
+   "from": "o.r",
+   "to": "s.l",
+   "kind": "audio"
+  },
+  {
+   "from": "s.r",
+   "to": "f.l",
+   "kind": "audio"
+  },
+  {
+   "from": "f.r",
+   "to": "out.l",
+   "kind": "audio"
+  }
+ ],
+ "texts": [
+  {
+   "x": 140,
+   "y": 107,
+   "text": {
+    "en": "sloped triangle",
+    "uk": "скошений трикутник",
+    "ru": "скошенный треугольник",
+    "es": "triángulo inclinado"
+   },
+   "anchor": "middle",
+   "in": "o",
+   "bold": true,
+   "size": 16
+  },
+  {
+   "x": 380,
+   "y": 107,
+   "text": {
+    "en": "bends its curve",
+    "uk": "гне її форму",
+    "ru": "гнёт её форму",
+    "es": "curva su forma"
+   },
+   "anchor": "middle",
+   "in": "s",
+   "bold": true,
+   "size": 16
+  },
+  {
+   "x": 620,
+   "y": 107,
+   "text": {
+    "en": "folds the peaks back",
+    "uk": "складає піки назад",
+    "ru": "складывает пики назад",
+    "es": "pliega los picos"
+   },
+   "anchor": "middle",
+   "in": "f",
+   "bold": true,
+   "size": 16
+  }
+ ],
+ "legend": false
+}
