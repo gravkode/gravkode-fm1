@@ -1,6 +1,6 @@
 # Terykons 1.7.0 — six styles, whole songs, a real manual
 
-> Draft. Not released: the date, the build number and the measurements on an FM-1 are still to come.
+> Draft. Not released: the date and the final build number are still to come.
 
 ## New
 
@@ -18,7 +18,16 @@
 
 **The Academy.** Sixty lessons on the site, from the first beat to a whole song and a live set, in Ukrainian, English, Russian and Spanish. An emulator beside the text shows which control to touch and waits until the FM-1 has really done it.
 
+## Faster
+
+- The new music asks for more than any before it, so the sound engine was made to do the same work in less time. All six demos play with every voice, recorded over ten USB channels or not. The loads are in `docs/PERFORMANCE_1.7.0.md`.
+- HOME is drawn about twice as fast at rest and two to three times as fast under a heavy pattern.
+- `PLAY` and the keys no longer wait for the screen: under the heaviest demo a press was heard after 165 ms on average, now after 13.
+- When there is still no time left, the quietest released voice goes first, not the oldest.
+
 ## Fixed
+
+- A button or key pressed and let go while the screen was being drawn could be missed.
 
 - The mix together with loud sound from the computer could wrap round into a loud crackle.
 - CHIPTUNE with CLOCK ON, and SPEECH with REPLAY ON, could hold a note for ever.
@@ -36,6 +45,8 @@ Patterns, songs, sounds, LIVE and settings load as before, and an update changes
 
 ## Verification
 
-The image is 589,684 bytes of the 597,948 the app has; 12,896 bytes of SRAM are free including the 6,144-byte reserve. The simulator passed 117 scripts, and 381 checks of the control map. *On an FM-1: not run yet.*
+The image is 586,488 bytes of the 597,948 the app has; 4,624 bytes of SRAM are free including the 4,096-byte reserve. The simulator passed 118 scripts, and 381 checks of the control map.
 
-Still not tested: Ableton Live in one Link session, joining a router's Wi-Fi, a phone on the FM-1's own network, and the cable on Windows and Linux.
+On an FM-1: all six demos alone and with ten USB channels recorded; the songs of HARD TECHNO and AMBIENT from start to end while recorded, the other four row by row; LIVE sets, macros and mutes; patterns changed and written while playing, with sound going both ways over USB. No audio was lost and the recordings have no gaps. The one place where voices were dropped: LIVE on HARD TECHNO and ELECTRO with every macro turned all the way while recording (11 and 1 quiet tails in 40 seconds).
+
+Still not tested: Bluetooth MIDI and Link on this version, Ableton Live in one Link session, joining a router's Wi-Fi, a phone on the FM-1's own network, and the cable on Windows and Linux.

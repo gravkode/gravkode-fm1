@@ -3,7 +3,7 @@
  "lead": "Lo principal de cada versión. Las notas completas, con la compatibilidad, están en GitHub.",
  "soon": "Aún no ha salido", "full": "Notas de la versión", "see": "Cómo funciona", "older": "Versiones anteriores y archivos de firmware", "older_t": "Todo lo anterior a la 0.62 está en la página de versiones.",
  "items": {
-  "1.7.0": ["Seis estilos y GAIN", "Música nueva: seis demos y seis canciones enteras, y la página `DEMOS` carga tanto unas como otras. Cada demo tiene su set de LIVE preparado. `MASTER` estrena el mando `GAIN` y un patrón puede tener sus propios `MASTER`, `GLUE` y `EQ`. Las notas de CHIPTUNE y SPEECH ya no se quedan colgadas, y una mezcla fuerte junto con el sonido del ordenador no cruje."],
+  "1.7.0": ["Seis estilos y GAIN", "Música nueva: seis demos y seis canciones enteras, y la página `DEMOS` carga tanto unas como otras. Cada demo tiene su set de LIVE preparado. `MASTER` estrena el mando `GAIN` y un patrón puede tener sus propios `MASTER`, `GLUE` y `EQ`. Las notas de CHIPTUNE y SPEECH ya no se quedan colgadas, y una mezcla fuerte junto con el sonido del ordenador no cruje. La pantalla se dibuja más o menos el doble de rápido, y `PLAY` y las teclas responden al momento incluso con un patrón pesado."],
   "1.6.1": ["Todo el firmware revisado", "Se puede grabar mientras suena una cadena. Ninguna nota se queda colgada al irse el ordenador. STRING MCH, SPEECH y las colas de la percusión suenan como deben."],
   "1.6.0": ["A tempo con Live", "Ableton Link: tempo, pulso, arranque y parada comunes, por cable, por Wi-Fi o en la red propia del FM-1."],
   "1.5.0": ["Canciones", "La página SONG: hasta 64 filas de patrones, repeticiones y mutes. REC apunta el arreglo mientras lo tocas."],

@@ -3,7 +3,7 @@
  "lead": "The main thing in each version. The full notes, compatibility included, are on GitHub.",
  "soon": "Not released yet", "full": "Release notes", "see": "How it works", "older": "Older versions and firmware files", "older_t": "Everything before 0.62 is on the releases page.",
  "items": {
-  "1.7.0": ["Six styles and GAIN", "New music: six demos and six whole songs, and the `DEMOS` page loads either. Each demo has a ready LIVE set. `MASTER` gains a `GAIN` knob, and a pattern can have its own `MASTER`, `GLUE` and `EQ`. CHIPTUNE and SPEECH notes no longer hang, and a loud mix together with the computer's sound does not crackle."],
+  "1.7.0": ["Six styles and GAIN", "New music: six demos and six whole songs, and the `DEMOS` page loads either. Each demo has a ready LIVE set. `MASTER` gains a `GAIN` knob, and a pattern can have its own `MASTER`, `GLUE` and `EQ`. CHIPTUNE and SPEECH notes no longer hang, and a loud mix together with the computer's sound does not crackle. The screen is drawn about twice as fast, and `PLAY` and the keys answer at once even under a heavy pattern."],
   "1.6.1": ["The whole firmware checked", "Recording works while a chain plays. No notes hang when the computer goes. STRING MCH, SPEECH and drum tails sound as they should."],
   "1.6.0": ["In time with Live", "Ableton Link: a common tempo, beat, start and stop, over the cable, Wi-Fi or a network of the FM-1's own."],
   "1.5.0": ["Songs", "The SONG page: up to 64 rows of patterns, repeats and mutes. REC writes down an arrangement as you play it."],

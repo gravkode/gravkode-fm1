@@ -63,7 +63,7 @@ The FM-1 itself shows what each track takes: turn [[SELECT]] and there are perce
 5. If you can hardly hear the effect, switch it off altogether.
 :::
 
-For a sense of scale: in version 0.70 the factory demos took 45 to 71 % on average. Four PHASE DIST voices once took 63.5 % of one core; shared between two cores it came to 33 %.
+For a sense of scale: the factory demos take 58 to 76 % on average, and recording all ten USB channels adds about 4 %. Four PHASE DIST voices once took 63.5 % of one core; shared between two cores it came to 33 %.
 
 ## The DEBUG page {#cpu-debug}
 
