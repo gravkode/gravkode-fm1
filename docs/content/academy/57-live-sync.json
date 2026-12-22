@@ -1,0 +1,232 @@
+{
+ "n": 57,
+ "level": 6,
+ "minutes": 18,
+ "hard": 2,
+ "bpm": 132,
+ "key": "A minor",
+ "from": 10,
+ "steps": [
+  {"id": "copy", "do": ["[HOME] OCT- = COPY PATTERN 7", "[HOME] W8 = PATTERN 8", "[HOME] OCT+ OCT+ = PASTE P7 INTO P8"]},
+  {"id": "verse", "do": ["HOME = PAGE TEMPO, 2 OF 4", "HOME = PAGE PATTERN, 3 OF 4", "K2 +1 = MIXER THIS PATTERN'S", "SEL = PAGE MIXER, 1 OF 5", "SELECT +3 = S4 PHASE DIST", "K1 -100 = VOL S4 0", "SELECT +4 = D4 RING HAT", "K1 -100 = VOL D4 0", "SELECT -5 = S3 CHORDS", "K1 -20 = VOL S3 80", "SELECT -1 = S2 VA VCF", "K1 -15 = VOL S2 70"]},
+  {"id": "hand", "do": ["PLAY = PLAY", "wait 2 bars", "[HOME] W7 = NEXT PATTERN 7", "wait 4 bars = PATTERN 7", "PLAY = STOP", "[HOME] W8 = PATTERN 8"]},
+  {"id": "clock", "do": ["GLO = PAGE GLO, 1 OF 8", "GLO = PAGE MIDI, 2 OF 8", "K3 -2 = CLOCK IN", "shot"]},
+  {"id": "sync", "do": []},
+  {"id": "line", "do": []},
+  {"id": "save", "do": ["SAVE = SAVED"]}
+ ],
+ "takes": {"verse": {"after": "save", "bars": 4}, "chorus": {"after": "save", "do": ["[HOME] W7"], "bars": 4}, "result": {"after": "save", "bars": 8, "play": ["wait 3.75 bars", "[HOME] W7", "wait 4.25 bars"]}},
+ "compare": [["verse", "chorus"]],
+ "tries": [
+  {"after": "save", "do": ["sim midi FA, clock 288 19, midi C0 06, clock 12 19 = NEXT PATTERN 7", "sim clock 200 19 = PATTERN 7", "sim midi FC, wait 200"]},
+  {"after": "save", "shot": "sync", "do": ["sim midi FA, clock 200 20"]},
+  {"after": "save", "do": ["K3 +1 = CLOCK OUT", "K3 -2 = CLOCK OFF"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Синхронізація з Ableton Live",
+   "short": "Live веде, FM-1 грає: старт одною кнопкою, спільний темп, куплет і приспів за розкладом на таймлайні.",
+   "goal": "Запустити FM-1 із Live й перемикати з нього патерни рівно в такт.",
+   "lead": "Коли пісня росте в Live, FM-1 зручно мати за музиканта, який грає з нотного листа. MIDI-кліки дають йому темп і старт, а зміна програми каже, який патерн далі. Тут веде один: Live. Рівноправний зв'язок, де темп крутить будь-хто, це Link, і йому присвячено урок 58.",
+   "need": ["Комп'ютер з Ableton Live.", "USB-кабель, який передає дані."],
+   "result": "Чотири такти куплета, чотири такти приспіву. На записі патерн перемкнуто рукою на четвертій долі, у ту саму мить, коли це робить Live. Приспів додає 1,3 дБ, мелодію й відкритий хет.",
+   "steps": {
+    "copy": {"h": "Друга частина пісні", "t": "Патерн 7 з уроку 10 буде приспівом. Для куплета візьми його копію у восьмому."},
+    "verse": {
+     "h": "Куплет тримає щось у запасі",
+     "t": "Дай восьмому власний мікшер і прибери з нього мелодію та відкритий хет. Акорди відсунь до 80, бас до 70. Коли прийде приспів, вухо почує одразу чотири зміни, хоча всі ноти ті самі."
+    },
+    "hand": {"h": "Спершу рукою", "t": "Замов сьомий, поки грає восьмий. Він чекає, доки дограє найдовша доріжка, тут це два такти. Саме так FM-1 відповість і комп'ютеру, тому порахуй цю паузу зараз."},
+    "clock": {"h": "Хто веде", "t": "На сторінці `MIDI` постав `CLOCK` на `IN`. FM-1 слухає чужий темп і свого не шле, тож ролі ясні й нема кому сперечатися."},
+    "sync": {
+     "h": "Live дає темп",
+     "t": "Програма шле старт, стоп і 24 кліки на чверть. Поки вона веде, угорі на FM-1 стоїть її темп.",
+     "pc": [
+      "З'єднай FM-1 і комп'ютер кабелем.",
+      "У Live відкрий Settings, Tempo & MIDI. Знайди вихідний порт Terykons FM-1 і ввімкни в ньому Sync.",
+      "Постав у Live інший темп, наприклад 125, і натисни Play. FM-1 стартує сам і покаже 125."
+     ]
+    },
+    "line": {
+     "h": "Розклад на таймлайні",
+     "t": "Зміна програми з номером 7 викликає патерн 7. Став її на четверту долю останнього такту куплета: FM-1 скаже `NEXT PATTERN 7` і ввійде з першої долі.",
+     "pc": [
+      "Зроби MIDI-доріжку з виходом на Terykons FM-1. Канал тут байдужий.",
+      "На четвертій долі четвертого такту почни порожній кліп і в його полях банку й програми вибери програму 7. Live шле її, коли кліп запускається.",
+      "Через чотири такти, так само на четвертій долі, постав кліп із програмою 8.",
+      "Вибери на FM-1 патерн 8 і натисни Play у Live."
+     ],
+     "tip": "Дії в Live взято з її посібника. Сам проєкт із Live 11 на Mac пробував запис звуку, а керування патернами ще ні."
+    },
+    "save": {"h": "Збережи", "t": "Збережи й на FM-1, і в Live. Далі можна писати все десятьма входами, як в уроці 56."}
+   },
+   "mistakes": [
+    "Live грає, а FM-1 стоїть: `CLOCK` на `OUT` або `OFF`, чи в порту не ввімкнено Sync.",
+    "Приспів приходить на коло пізніше: команда стоїть на самій першій долі, а патерн уже пішов по новому колу. Посунь її на долю раніше.",
+    "FM-1 рівно, але чутно відстає. У налаштуваннях порту в Live є MIDI Clock Sync Delay: запусти там і там щось ударне й підкрути на слух."
+   ],
+   "more": [
+    "Поміняй ролі. `CLOCK` на `OUT`, у Live ввімкни Sync на вхідному порту Terykons FM-1 і перемикач External Sync угорі. Тепер Live іде за [[PLAY]] на FM-1.",
+    "Покрути темп у Live під час гри. Луна на FM-1 піде за ним.",
+    "Став зміну кожні два такти: куплет і приспів почнуть перегукуватись."
+   ],
+   "takes": {"verse": "Куплет, патерн 8", "chorus": "Приспів, патерн 7", "result": "FM-1: чотири такти куплета, чотири приспіву"}
+  },
+  "en": {
+   "title": "In sync with Ableton Live",
+   "short": "Live leads, the FM-1 plays: one button starts both, the tempo is shared, verse and chorus come in as the timeline says.",
+   "goal": "Start the FM-1 from Live and change its patterns from there, right on the bar.",
+   "lead": "When a song grows in Live, it helps to treat the FM-1 as a player who reads from a sheet. MIDI clock gives it the tempo and the start, and a program change says which pattern is next. One of them leads here, and that is Live. The bond of equals, where anyone can turn the tempo, is Link, and lesson 58 is about it.",
+   "need": ["A computer with Ableton Live.", "A USB cable that carries data."],
+   "result": "Four bars of verse, four bars of chorus. In the recording the pattern was changed by hand on beat four, at the very moment Live would do it. The chorus brings 1.3 dB more, the melody and the open hat.",
+   "steps": {
+    "copy": {"h": "The other half of the song", "t": "Pattern 7 of lesson 10 will be the chorus. For the verse take a copy of it in the eighth."},
+    "verse": {
+     "h": "A verse holds something back",
+     "t": "Give the eighth a mixer of its own and take the melody and the open hat out of it. Move the chords back to 80 and the bass to 70. When the chorus arrives the ear gets four changes at once, though all the notes are the same."
+    },
+    "hand": {
+     "h": "By hand first",
+     "t": "Order the seventh while the eighth is playing. It waits until the longest track has finished, which is two bars here. The FM-1 will answer a computer in the same way, so count that wait now."
+    },
+    "clock": {"h": "Who leads", "t": "On the `MIDI` page set `CLOCK` to `IN`. The FM-1 listens to somebody else's tempo and sends none of its own, so the roles are clear and there is nobody to argue."},
+    "sync": {
+     "h": "Live gives the tempo",
+     "t": "The program sends start, stop and 24 clocks a quarter note. While it leads, the tempo at the top of the FM-1's screen is the program's.",
+     "pc": [
+      "Connect the FM-1 to the computer.",
+      "In Live open Settings, Tempo & MIDI. Find the output port Terykons FM-1 and switch on its Sync.",
+      "Set another tempo in Live, 125 for instance, and press Play. The FM-1 starts by itself and shows 125."
+     ]
+    },
+    "line": {
+     "h": "The plan on the timeline",
+     "t": "Program change number 7 calls pattern 7. Put it on beat four of the last bar of the verse: the FM-1 says `NEXT PATTERN 7` and comes in with it on beat one.",
+     "pc": [
+      "Make a MIDI track with its output on Terykons FM-1. The channel does not matter here.",
+      "On beat four of bar four begin an empty clip, and in its bank and program choosers pick program 7. Live sends it when the clip starts.",
+      "Four bars later, on beat four again, put a clip with program 8.",
+      "Pick pattern 8 on the FM-1 and press Play in Live."
+     ],
+     "tip": "The moves in Live come from its manual. The project itself has tried recording with Live 11 on a Mac, and has not yet led the patterns from it."
+    },
+    "save": {"h": "Save it", "t": "Save on the FM-1 and in Live. From here you can record all of it over ten inputs, as in lesson 56."}
+   },
+   "mistakes": [
+    "Live plays and the FM-1 stands still: `CLOCK` is at `OUT` or `OFF`, or Sync is not on for the port.",
+    "The chorus comes a whole round late: the command sits right on beat one, when the pattern has already begun its next round. Move it a beat earlier.",
+    "The FM-1 is steady but audibly behind. The settings of the port in Live have MIDI Clock Sync Delay: play something percussive on both sides and adjust it by ear."
+   ],
+   "more": [
+    "Swap the roles. `CLOCK` to `OUT`; in Live switch on Sync for the input port Terykons FM-1 and the External Sync switch at the top. Now Live follows [[PLAY]] on the FM-1.",
+    "Turn the tempo in Live while it plays. The echo on the FM-1 will follow.",
+    "Put a change every two bars: verse and chorus begin to answer each other."
+   ],
+   "takes": {"verse": "The verse, pattern 8", "chorus": "The chorus, pattern 7", "result": "The FM-1: four bars of verse, four of chorus"}
+  },
+  "ru": {
+   "title": "Синхронизация с Ableton Live",
+   "short": "Live ведёт, FM-1 играет: старт одной кнопкой, общий темп, куплет и припев по расписанию на таймлайне.",
+   "goal": "Запустить FM-1 из Live и переключать из него паттерны ровно в такт.",
+   "lead": "Когда песня растёт в Live, FM-1 удобно считать музыкантом, который играет с листа. MIDI-клики дают ему темп и старт, а смена программы говорит, какой паттерн дальше. Здесь ведёт один: Live. Равноправная связь, где темп крутит кто угодно, это Link, и ему посвящён урок 58.",
+   "need": ["Компьютер с Ableton Live.", "USB-кабель, который передаёт данные."],
+   "result": "Четыре такта куплета, четыре такта припева. На записи паттерн переключён рукой на четвёртой доле, в тот самый миг, когда это делает Live. Припев добавляет 1,3 дБ, мелодию и открытый хэт.",
+   "steps": {
+    "copy": {"h": "Вторая часть песни", "t": "Паттерн 7 из урока 10 будет припевом. Для куплета возьми его копию в восьмом."},
+    "verse": {
+     "h": "Куплет что-то держит про запас",
+     "t": "Дай восьмому собственный микшер и убери из него мелодию и открытый хэт. Аккорды отодвинь до 80, бас до 70. Когда придёт припев, ухо услышит сразу четыре перемены, хотя все ноты те же."
+    },
+    "hand": {
+     "h": "Сначала рукой",
+     "t": "Закажи седьмой, пока играет восьмой. Он ждёт, когда доиграет самая длинная дорожка, здесь это два такта. Точно так же FM-1 ответит и компьютеру, поэтому сосчитай эту паузу сейчас."
+    },
+    "clock": {"h": "Кто ведёт", "t": "На странице `MIDI` поставь `CLOCK` на `IN`. FM-1 слушает чужой темп и своего не шлёт, так что роли ясны и спорить некому."},
+    "sync": {
+     "h": "Live даёт темп",
+     "t": "Программа шлёт старт, стоп и 24 клика на четверть. Пока она ведёт, вверху на FM-1 стоит её темп.",
+     "pc": [
+      "Соедини FM-1 и компьютер кабелем.",
+      "В Live открой Settings, Tempo & MIDI. Найди выходной порт Terykons FM-1 и включи в нём Sync.",
+      "Поставь в Live другой темп, например 125, и нажми Play. FM-1 стартует сам и покажет 125."
+     ]
+    },
+    "line": {
+     "h": "Расписание на таймлайне",
+     "t": "Смена программы с номером 7 вызывает паттерн 7. Ставь её на четвёртую долю последнего такта куплета: FM-1 скажет `NEXT PATTERN 7` и вступит с первой доли.",
+     "pc": [
+      "Сделай MIDI-дорожку с выходом на Terykons FM-1. Канал здесь не важен.",
+      "На четвёртой доле четвёртого такта начни пустой клип и в его полях банка и программы выбери программу 7. Live шлёт её, когда клип запускается.",
+      "Через четыре такта, так же на четвёртой доле, поставь клип с программой 8.",
+      "Выбери на FM-1 паттерн 8 и нажми Play в Live."
+     ],
+     "tip": "Действия в Live взяты из её руководства. Сам проект с Live 11 на Mac пробовал запись звука, а управление паттернами ещё нет."
+    },
+    "save": {"h": "Сохрани", "t": "Сохрани и на FM-1, и в Live. Дальше можно записать всё это десятью входами, как в уроке 56."}
+   },
+   "mistakes": [
+    "Live играет, а FM-1 стоит: `CLOCK` на `OUT` или `OFF`, либо в порту не включён Sync.",
+    "Припев приходит на круг позже: команда стоит на самой первой доле, а паттерн уже пошёл по новому кругу. Сдвинь её на долю раньше.",
+    "FM-1 идёт ровно, но слышно отстаёт. В настройках порта в Live есть MIDI Clock Sync Delay: запусти там и там что-нибудь ударное и подкрути на слух."
+   ],
+   "more": [
+    "Поменяй роли. `CLOCK` на `OUT`, в Live включи Sync на входном порту Terykons FM-1 и переключатель External Sync вверху. Теперь Live идёт за [[PLAY]] на FM-1.",
+    "Покрути темп в Live во время игры. Эхо на FM-1 пойдёт за ним.",
+    "Ставь смену каждые два такта: куплет и припев начнут перекликаться."
+   ],
+   "takes": {"verse": "Куплет, паттерн 8", "chorus": "Припев, паттерн 7", "result": "FM-1: четыре такта куплета, четыре припева"}
+  },
+  "es": {
+   "title": "En sincronía con Ableton Live",
+   "short": "Live dirige, la FM-1 toca: un botón arranca a los dos, el tempo es común, estrofa y estribillo entran cuando manda la línea de tiempo.",
+   "goal": "Arrancar la FM-1 desde Live y cambiar desde allí sus patrones justo en el compás.",
+   "lead": "Cuando una canción crece en Live, conviene ver a la FM-1 como un músico que lee partitura. El reloj MIDI le da el tempo y la salida, y un cambio de programa le dice qué patrón viene después. Aquí dirige uno solo: Live. La relación entre iguales, donde cualquiera gira el tempo, es Link, y de eso trata la lección 58.",
+   "need": ["Un ordenador con Ableton Live.", "Un cable USB que lleve datos."],
+   "result": "Cuatro compases de estrofa, cuatro de estribillo. En la grabación el patrón se cambió a mano en el cuarto tiempo, en el instante exacto en que lo haría Live. El estribillo trae 1,3 dB más, la melodía y el charles abierto.",
+   "steps": {
+    "copy": {"h": "La otra parte de la canción", "t": "El patrón 7 de la lección 10 será el estribillo. Para la estrofa, coge una copia en el ocho."},
+    "verse": {
+     "h": "La estrofa se guarda algo",
+     "t": "Dale al ocho un mezclador propio y quítale la melodía y el charles abierto. Lleva los acordes a 80 y el bajo a 70. Cuando llegue el estribillo, el oído recibirá cuatro cambios a la vez, aunque las notas sean las mismas."
+    },
+    "hand": {
+     "h": "Primero a mano",
+     "t": "Pide el siete mientras suena el ocho. Espera a que acabe la pista más larga, que aquí dura dos compases. La FM-1 responderá igual al ordenador, así que cuenta ahora esa espera."
+    },
+    "clock": {"h": "Quién dirige", "t": "En la página `MIDI` pon `CLOCK` en `IN`. La FM-1 escucha el tempo de otro y no envía el suyo: los papeles están claros y no hay con quién discutir."},
+    "sync": {
+     "h": "Live da el tempo",
+     "t": "El programa envía arranque, parada y 24 pulsos por negra. Mientras dirige, el tempo que se ve arriba en la FM-1 es el suyo.",
+     "pc": [
+      "Conecta la FM-1 al ordenador.",
+      "En Live abre Settings, Tempo & MIDI. Busca el puerto de salida Terykons FM-1 y activa su Sync.",
+      "Pon otro tempo en Live, por ejemplo 125, y pulsa Play. La FM-1 arranca sola y muestra 125."
+     ]
+    },
+    "line": {
+     "h": "El plan en la línea de tiempo",
+     "t": "El cambio de programa número 7 llama al patrón 7. Ponlo en el cuarto tiempo del último compás de la estrofa: la FM-1 dice `NEXT PATTERN 7` y entra en el primer tiempo.",
+     "pc": [
+      "Crea una pista MIDI con salida a Terykons FM-1. Aquí el canal da igual.",
+      "En el cuarto tiempo del compás cuatro empieza un clip vacío, y en sus selectores de banco y programa elige el programa 7. Live lo envía cuando arranca el clip.",
+      "Cuatro compases después, otra vez en el cuarto tiempo, pon un clip con el programa 8.",
+      "Elige el patrón 8 en la FM-1 y pulsa Play en Live."
+     ],
+     "tip": "Los pasos de Live salen de su manual. El proyecto ha probado la grabación con Live 11 en un Mac, pero todavía no el manejo de los patrones."
+    },
+    "save": {"h": "Guárdalo", "t": "Guarda en la FM-1 y en Live. A partir de aquí puedes grabarlo todo por diez entradas, como en la lección 56."}
+   },
+   "mistakes": [
+    "Live suena y la FM-1 sigue parada: `CLOCK` está en `OUT` o en `OFF`, o el puerto no tiene Sync activado.",
+    "El estribillo llega una vuelta tarde: la orden está justo en el primer tiempo, cuando el patrón ya ha empezado otra vuelta. Muévela un tiempo antes.",
+    "La FM-1 va estable, pero se oye por detrás. En los ajustes del puerto, Live tiene MIDI Clock Sync Delay: haz sonar algo percusivo en los dos lados y ajústalo de oído."
+   ],
+   "more": [
+    "Cambia los papeles. `CLOCK` en `OUT`; en Live activa Sync en el puerto de entrada Terykons FM-1 y el interruptor External Sync de arriba. Ahora Live sigue el [[PLAY]] de la FM-1.",
+    "Mueve el tempo en Live mientras suena. El eco de la FM-1 irá detrás.",
+    "Pon un cambio cada dos compases: estrofa y estribillo empezarán a responderse."
+   ],
+   "takes": {"verse": "La estrofa, patrón 8", "chorus": "El estribillo, patrón 7", "result": "La FM-1: cuatro compases de estrofa, cuatro de estribillo"}
+  }
+ }
+}

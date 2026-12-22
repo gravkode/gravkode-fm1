@@ -1,0 +1,230 @@
+{
+ "n": 52,
+ "level": 6,
+ "minutes": 14,
+ "hard": 2,
+ "bpm": 132,
+ "key": "A minor",
+ "from": 51,
+ "steps": [
+  {"id": "old", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "PLAY = PLAY", "W1 = SCENE A", "K1 +50 = MORPH 50", "wait 2 bars", "PLAY = STOP", "[EDIT] W3 = LIVE RESET"]},
+  {"id": "own", "do": ["[HOME] W8 = PATTERN 8", "HOME = PAGE HOME, 1 OF 4", "HOME = PAGE TEMPO, 2 OF 4", "HOME = PAGE PATTERN, 3 OF 4", "K1 +1 = SOUND THIS PATTERN'S"]},
+  {"id": "low", "do": ["SEL = PAGE MIXER, 1 OF 5", "SELECT +4 = D1 SYN KICK", "K1 +70 = VOL D1 70", "SELECT -3 = S2 VA VCF", "K1 +45 = VOL S2 85"]},
+  {"id": "open", "do": ["SELECT +6 = D4 RING HAT", "K1 +12 = VOL D4 60", "SELECT -4 = S4 PHASE DIST", "EDIT = PAGE OSC, 1 OF 8", "K1 +20 = AMOUNT 60", "shot"]},
+  {"id": "against", "do": ["SEL = PAGE MIXER, 1 OF 5", "SELECT -1 = S3 CHORDS", "K1 -30 = VOL S3 70", "FX = PAGE HALL, 1 OF 6", "K1 -20 = AMOUNT 40"]},
+  {"id": "pair", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "[EDIT] W2 = SCENE B CAPTURED", "[HOME] W7 = PATTERN 7", "[EDIT] W1 = SCENE A CAPTURED"]},
+  {"id": "road", "do": ["PLAY = PLAY", "W1 = SCENE A", "wait 1 bars", "K1 +50 = MORPH 50", "wait 2 bars", "shot", "K1 +50 = MORPH 100", "wait 2 bars", "W1 = SCENE A", "wait 2 bars"]},
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "old": {"after": "old", "do": ["W1", "K1 +50"], "bars": 2},
+  "half": {"after": "save", "do": ["W1", "K1 +50"], "bars": 2},
+  "result": {
+   "after": "save",
+   "do": ["W1"],
+   "bars": 8,
+   "play": [
+    "wait 1 bars",
+    "K1 +12",
+    "wait 0.5 bars",
+    "K1 +13",
+    "wait 0.5 bars",
+    "K1 +12",
+    "wait 0.5 bars",
+    "K1 +13",
+    "wait 0.5 bars",
+    "K1 +12",
+    "wait 0.5 bars",
+    "K1 +13",
+    "wait 0.5 bars",
+    "K1 +12",
+    "wait 0.5 bars",
+    "K1 +13",
+    "wait 0.5 bars",
+    "wait 1 bars",
+    "W1",
+    "wait 2 bars"
+   ]
+  }
+ },
+ "compare": [["old", "half"]],
+ "tries": [{"after": "pair", "do": ["W2 = SCENE B", "K1 -50 = MORPH 50"]}, {"after": "pair", "do": ["[EDIT] W2 = SCENE B CAPTURED", "K1 +50 = MORPH 50"]}, {"after": "pair", "do": ["W1 = SCENE A", "K1 +50 = MORPH 50", "K2 -20 = FILTER -20", "[EDIT] W3 = LIVE RESET"]}],
+ "text": {
+  "uk": {
+   "title": "Музичний морфінг",
+   "short": "Пара сцен, у якій звучить уся дорога: бочка тримається, мелодія гострішає, акорди відступають.",
+   "goal": "Переробити сцену B так, щоб чотири такти повороту [[K1]] піднімали напругу від початку до кінця.",
+   "lead": "Морф веде кожне значення по прямій від A до B. У парі з минулого уроку бочка йшла до нуля: на півдорозі її майже не лишалося, і друга половина ручки грала сама по собі. Музична пара тримається на трьох рішеннях: що стоїть, що росте і що тим часом відступає.",
+   "result": "Чотири такти мелодія гострішає, відкритий хет виходить уперед, акорди відступають, а бочка б'є до самого кінця, лише на 6 дБ тихіше. Біла 1 повертає її на повну одним ударом.",
+   "steps": {
+    "old": {
+     "h": "Почуй порожню половину",
+     "t": "Стара пара, `MORPH` 50. `VOL` бочки тут теж 50, і вона вже на 12 дБ тихіша: `VOL` рахується квадратом. Далі крутити майже нема чого. `LIVE RESET` ставить ручки в спокій, щоб сцена не заважала правити мікс."
+    },
+    "own": {"h": "Власний звук для B", "t": "Мікшер у восьмого вже свій, а звуки ще спільні з усіма патернами. На сторінці `PATTERN` дай йому власні, інакше разом із брейком зміниться й мелодія груву."},
+    "low": {"h": "Що стоїть", "t": "Бочку в B підніми до 70, бас до 85, як у груві. Бас тепер однаково гучний на всій дорозі. Бочка на половині втратить 3 дБ, у кінці 6, і ритм нікуди не дінеться."},
+    "open": {
+     "h": "Що росте",
+     "t": "Відкритий хет [[D4]] підніми до 60. Мелодії на [[S4]] дай `AMOUNT` 60: це глибина викривлення фази, і з нею в м'якому голосі з'являється метал. Середина й верх мелодії виростуть, а ноти лишаться ті самі."
+    },
+    "against": {"h": "Що відступає", "t": "Акорд [[S3]] прибери до 70: він звільняє середину для мелодії. Зал зменш до 40, бо на 60 він заливав ту саму середину."},
+    "pair": {
+     "h": "Запиши пару наново",
+     "t": "Спершу B у восьмому патерні, тоді A в сьомому. Патерн стоїть, тож новий вступає одразу.",
+     "tip": "Знімок бере те, що кажуть сторінки. Ручки `LIVE` і локи до нього не входять."
+    },
+    "road": {
+     "h": "Чотири такти дороги",
+     "t": "Такт у A, поворот до 100, такт у B, біла 1. Тут дорогу поділено навпіл, щоб ти почув середину: на 50 грає все, тільки гостріше. Потім зіграй її рівно, по шість клацань на чверть, як на записі."
+    },
+    "save": {"h": "Збережи", "t": "Зупини й збережи. Нова пара стала на місце старої."}
+   },
+   "mistakes": [
+    "Бочка знову зникає посеред дороги: у B лишився `VOL` 0. Для напруги вистачає 70, нуль лиши для брейку.",
+    "[[K1]] їде, а звук той самий: обидві сцени записано в одному патерні, різниці між ними нема.",
+    "Правиш мікс і не чуєш змін: `LIVE` ще тримає свої значення. [[EDIT]] і біла 3 його скидає."
+   ],
+   "more": [
+    "Почни з B: біла 2, а тоді [[K1]] назад до 0 за вісім тактів. Напруга спадає, грув збирається докупи, і це вже вступ.",
+    "В останньому такті дороги додай [[K2]], `FILTER` −20, а на першу долю [[EDIT]] і білу 3.",
+    "Лиши в парі один рух, наприклад саму мелодію. Послухай, чи бракує решти."
+   ],
+   "takes": {"old": "Половина дороги, пара з уроку 51", "half": "Половина дороги, нова пара", "result": "Такт у A, чотири такти дороги, повернення"}
+  },
+  "en": {
+   "title": "Musical morphing",
+   "short": "A pair of scenes where the whole road sounds: the kick stays, the melody grows teeth, the chords step back.",
+   "goal": "Rework scene B so that four bars of turning [[K1]] raise the tension from the first click to the last.",
+   "lead": "A morph takes every value along a straight line from A to B. In the pair of the last lesson the kick went to nothing: halfway there was little of it left, and the second half of the knob had nobody to play with. A musical pair rests on three decisions: what stays, what grows, and what steps back meanwhile.",
+   "result": "For four bars the melody sharpens, the open hat comes forward and the chords step back, while the kick keeps hitting to the very end, only 6 dB softer. White 1 brings it back in full with one stroke.",
+   "steps": {
+    "old": {
+     "h": "Hear the empty half",
+     "t": "The old pair, `MORPH` 50. The kick's `VOL` is at 50 here as well, and that is 12 dB down already: `VOL` follows a square. There is hardly anything left to turn. `LIVE RESET` puts the knobs at rest, so the scene keeps out of your mixing."
+    },
+    "own": {
+     "h": "A sound of its own for B",
+     "t": "The eighth has its own mixer already, but it still shares its sounds with every pattern. Give it its own on the `PATTERN` page, or the melody of the groove will change along with the break."
+    },
+    "low": {
+     "h": "What stays",
+     "t": "Bring the kick in B up to 70 and the bass to 85, as in the groove. The bass is now equally loud all the way. The kick loses 3 dB by the middle and 6 by the end, and the rhythm goes nowhere."
+    },
+    "open": {
+     "h": "What grows",
+     "t": "Lift the open hat [[D4]] to 60. Give the melody on [[S4]] an `AMOUNT` of 60: that is how far its phase is bent, and it puts metal into a soft voice. The melody gains middle and top, the notes stay the same."
+    },
+    "against": {"h": "What steps back", "t": "Take the chord on [[S3]] down to 70: it clears the middle for the melody. Bring the hall down to 40, because at 60 it flooded that same middle."},
+    "pair": {
+     "h": "Capture the pair anew",
+     "t": "First B in pattern eight, then A in pattern seven. The sequencer is stopped, so a pattern comes in at once.",
+     "tip": "A capture takes what the pages say. The knobs of `LIVE` and locks are not in it."
+    },
+    "road": {
+     "h": "Four bars of road",
+     "t": "A bar in A, the turn to 100, a bar in B, white 1. Here the road is cut in two so that you hear the middle: at 50 everything still plays, with more edge. Then play it evenly, six clicks to a beat, as in the recording."
+    },
+    "save": {"h": "Save it", "t": "Stop and save. The new pair has taken the place of the old one."}
+   },
+   "mistakes": [
+    "The kick goes missing in the middle again: `VOL` is still 0 in B. For tension 70 is enough, keep zero for a break.",
+    "[[K1]] travels and the sound is the same: both scenes were captured in one pattern, so nothing differs between them.",
+    "You change the mix and hear nothing: `LIVE` is still holding its values. [[EDIT]] with white 3 resets it."
+   ],
+   "more": [
+    "Start in B: white 2, then [[K1]] back to 0 over eight bars. The tension drains, the groove gathers, and that is an intro.",
+    "In the last bar of the road add [[K2]], `FILTER` −20, and on the first beat [[EDIT]] with white 3.",
+    "Leave a single movement in the pair, the melody alone for instance. Do you miss the rest?"
+   ],
+   "takes": {"old": "Halfway, the pair of lesson 51", "half": "Halfway, the new pair", "result": "A bar in A, four bars of road, the return"}
+  },
+  "ru": {
+   "title": "Музыкальный морфинг",
+   "short": "Пара сцен, в которой звучит вся дорога: бочка держится, мелодия становится острее, аккорды отступают.",
+   "goal": "Переделать сцену B так, чтобы четыре такта поворота [[K1]] поднимали напряжение от начала до конца.",
+   "lead": "Морф ведёт каждое значение по прямой от A к B. В паре из прошлого урока бочка уходила в ноль: на полпути от неё почти ничего не оставалось, и вторая половина ручки играла сама по себе. Музыкальная пара держится на трёх решениях: что стоит, что растёт и что тем временем отступает.",
+   "result": "Четыре такта мелодия становится острее, открытый хэт выходит вперёд, аккорды отступают, а бочка бьёт до самого конца, лишь на 6 дБ тише. Белая 1 возвращает её целиком одним ударом.",
+   "steps": {
+    "old": {
+     "h": "Услышь пустую половину",
+     "t": "Старая пара, `MORPH` 50. `VOL` бочки здесь тоже 50, и она уже на 12 дБ тише: `VOL` считается квадратом. Дальше крутить почти нечего. `LIVE RESET` ставит ручки в покой, чтобы сцена не мешала править микс."
+    },
+    "own": {"h": "Свой звук для B", "t": "Микшер у восьмого уже свой, а звуки ещё общие со всеми паттернами. На странице `PATTERN` дай ему собственные, иначе вместе с брейком изменится и мелодия грува."},
+    "low": {"h": "Что стоит", "t": "Бочку в B подними до 70, бас до 85, как в груве. Бас теперь одинаково громкий на всей дороге. Бочка к середине потеряет 3 дБ, к концу 6, и ритм никуда не денется."},
+    "open": {
+     "h": "Что растёт",
+     "t": "Открытый хэт [[D4]] подними до 60. Мелодии на [[S4]] дай `AMOUNT` 60: это глубина искажения фазы, и с ней в мягком голосе появляется металл. Середина и верх мелодии вырастут, а ноты останутся те же."
+    },
+    "against": {"h": "Что отступает", "t": "Аккорд [[S3]] убавь до 70: он освобождает середину для мелодии. Зал уменьши до 40, потому что на 60 он заливал ту же середину."},
+    "pair": {
+     "h": "Запиши пару заново",
+     "t": "Сначала B в восьмом паттерне, потом A в седьмом. Паттерн стоит, поэтому новый вступает сразу.",
+     "tip": "Снимок берёт то, что говорят страницы. Ручки `LIVE` и локи в него не входят."
+    },
+    "road": {
+     "h": "Четыре такта дороги",
+     "t": "Такт в A, поворот до 100, такт в B, белая 1. Здесь дорога поделена пополам, чтобы ты услышал середину: на 50 играет всё, только острее. Потом сыграй её ровно, по шесть щелчков на четверть, как на записи."
+    },
+    "save": {"h": "Сохрани", "t": "Останови и сохрани. Новая пара встала на место старой."}
+   },
+   "mistakes": [
+    "Бочка опять пропадает посреди дороги: в B остался `VOL` 0. Для напряжения хватает 70, ноль оставь для брейка.",
+    "[[K1]] едет, а звук тот же: обе сцены записаны в одном паттерне, разницы между ними нет.",
+    "Правишь микс и не слышишь перемен: `LIVE` ещё держит свои значения. [[EDIT]] и белая 3 его сбрасывает."
+   ],
+   "more": [
+    "Начни с B: белая 2, а потом [[K1]] назад до 0 за восемь тактов. Напряжение спадает, грув собирается, и это уже вступление.",
+    "В последнем такте дороги добавь [[K2]], `FILTER` −20, а на первую долю [[EDIT]] и белую 3.",
+    "Оставь в паре одно движение, например только мелодию. Послушай, не хватает ли остального."
+   ],
+   "takes": {"old": "Половина дороги, пара из урока 51", "half": "Половина дороги, новая пара", "result": "Такт в A, четыре такта дороги, возвращение"}
+  },
+  "es": {
+   "title": "Morphing musical",
+   "short": "Una pareja de escenas en la que suena todo el camino: el bombo aguanta, la melodía saca filo, los acordes ceden.",
+   "goal": "Rehacer la escena B para que cuatro compases girando [[K1]] suban la tensión del primer clic al último.",
+   "lead": "Un morph lleva cada valor en línea recta de A a B. En la pareja de la lección anterior el bombo iba a cero: a medio camino ya casi no quedaba, y la segunda mitad del mando no tenía con quién tocar. Una pareja musical se apoya en tres decisiones: qué se queda, qué crece y qué cede mientras tanto.",
+   "result": "Durante cuatro compases la melodía saca filo, el charles abierto se adelanta y los acordes ceden, y el bombo pega hasta el final, solo 6 dB más suave. La blanca 1 lo devuelve entero de un golpe.",
+   "steps": {
+    "old": {
+     "h": "Oye la mitad vacía",
+     "t": "La pareja vieja, `MORPH` 50. El `VOL` del bombo también está en 50, y eso ya son 12 dB menos: `VOL` va al cuadrado. Apenas queda nada que girar. `LIVE RESET` deja los mandos en reposo, para que la escena no estorbe al mezclar."
+    },
+    "own": {
+     "h": "Un sonido propio para B",
+     "t": "El octavo ya tiene su mezclador, pero todavía comparte los sonidos con todos los patrones. En la página `PATTERN` dale los suyos, o con el break cambiará también la melodía del groove."
+    },
+    "low": {
+     "h": "Qué se queda",
+     "t": "Sube el bombo de B a 70 y el bajo a 85, como en el groove. El bajo suena igual de fuerte todo el camino. El bombo pierde 3 dB a la mitad y 6 al final, y el ritmo no se va a ninguna parte."
+    },
+    "open": {
+     "h": "Qué crece",
+     "t": "Sube el charles abierto [[D4]] a 60. A la melodía de [[S4]] dale `AMOUNT` 60: es cuánto se deforma su fase, y mete metal en una voz suave. La melodía gana medios y agudos, las notas son las mismas."
+    },
+    "against": {"h": "Qué cede", "t": "Baja el acorde de [[S3]] a 70: deja libre el centro para la melodía. Deja la sala en 40, porque a 60 inundaba ese mismo centro."},
+    "pair": {
+     "h": "Captura la pareja de nuevo",
+     "t": "Primero B en el patrón ocho, luego A en el siete. El secuenciador está parado, así que el patrón entra al momento.",
+     "tip": "La captura toma lo que dicen las páginas. Los mandos de `LIVE` y los bloqueos no entran."
+    },
+    "road": {
+     "h": "Cuatro compases de camino",
+     "t": "Un compás en A, el giro hasta 100, un compás en B, blanca 1. Aquí el camino va partido en dos para que oigas la mitad: a 50 sigue sonando todo, con más filo. Después tócalo parejo, seis clics por tiempo, como en la grabación."
+    },
+    "save": {"h": "Guárdalo", "t": "Para y guarda. La pareja nueva ocupa el sitio de la vieja."}
+   },
+   "mistakes": [
+    "El bombo vuelve a perderse a medio camino: en B sigue el `VOL` a 0. Para la tensión basta con 70; el cero, para un break.",
+    "[[K1]] avanza y suena lo mismo: has capturado las dos escenas en un solo patrón y no hay diferencia entre ellas.",
+    "Cambias la mezcla y no oyes nada: `LIVE` todavía sujeta sus valores. [[EDIT]] con la blanca 3 lo pone a cero."
+   ],
+   "more": [
+    "Empieza en B: blanca 2, y luego [[K1]] de vuelta a 0 en ocho compases. La tensión baja, el groove se recompone, y eso ya es una entrada.",
+    "En el último compás del camino añade [[K2]], `FILTER` −20, y en el primer tiempo [[EDIT]] con la blanca 3.",
+    "Deja un solo movimiento en la pareja, por ejemplo la melodía. ¿Echas de menos lo demás?"
+   ],
+   "takes": {"old": "A medio camino, la pareja de la lección 51", "half": "A medio camino, la pareja nueva", "result": "Un compás en A, cuatro de camino, la vuelta"}
+  }
+ }
+}

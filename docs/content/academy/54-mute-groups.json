@@ -1,0 +1,195 @@
+{
+ "n": 54,
+ "level": 6,
+ "minutes": 14,
+ "hard": 2,
+ "bpm": 148,
+ "key": "G sharp minor",
+ "from": null,
+ "steps": [
+  {"id": "copy", "do": ["[HOME] W4 = PATTERN 4", "[HOME] OCT- = COPY PATTERN 4", "[HOME] W7 = PATTERN 7", "[HOME] OCT+ OCT+ = PASTE P4 INTO P7"]},
+  {"id": "all", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "PLAY = PLAY", "[EDIT] W8 = CAPTURE GROUP 4"]},
+  {"id": "drums", "do": ["W9 = S1 MUTE", "W10 = S2 MUTE", "W11 = S3 MUTE", "W12 = S4 MUTE", "[EDIT] W5 = CAPTURE GROUP 1"]},
+  {"id": "bass", "do": ["W10 = S2 ON", "[EDIT] W6 = CAPTURE GROUP 2", "wait 2 bars"]},
+  {"id": "break", "do": ["W8 = MUTE GROUP 4", "W10 = S2 MUTE", "W13 = D1 MUTE", "wait 2 bars", "W12 = S4 MUTE", "wait 2 bars", "[EDIT] W7 = CAPTURE GROUP 3", "shot"]},
+  {"id": "early", "do": ["W8 = MUTE GROUP 4", "wait 2 bars", "W7 = MUTE GROUP 3", "wait 2 bars", "W8 = MUTE GROUP 4"]},
+  {"id": "one", "do": ["W13 = D1 MUTE", "wait 1 bars", "W8 = MUTE GROUP 4"]},
+  {"id": "play", "do": ["W5 = MUTE GROUP 1", "wait 2 bars", "W6 = MUTE GROUP 2", "wait 2 bars", "W8 = MUTE GROUP 4", "wait 2 bars", "W7 = MUTE GROUP 3", "wait 2 bars", "W8 = MUTE GROUP 4", "wait 2 bars"]},
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "siren": {"after": "save", "do": ["W7", "W12"], "bars": 2},
+  "quiet": {"after": "save", "do": ["W7"], "bars": 2},
+  "late": {"after": "save", "do": ["W7"], "bars": 4, "play": ["wait 2.12 bars", "W8", "wait 1.88 bars"]},
+  "result": {"after": "save", "do": ["W5"], "bars": 8, "play": ["wait 0.94 bars", "W6 = EMPTY EDIT + 5-8", "wait 0.75 bars", "W13", "wait 0.25 bars", "W8", "wait 2 bars", "W7", "wait 2 bars", "W8", "wait 2.06 bars"]}
+ },
+ "compare": [["siren", "quiet"]],
+ "tries": [
+  {"after": "all", "do": ["W6"]},
+  {"after": "save", "do": ["[EDIT] W5 = CAPTURE GROUP 1", "W5 = MUTE GROUP 1"]},
+  {"after": "save", "do": ["W5 = MUTE GROUP 1", "W16 = D4 MUTE", "W5 = MUTE GROUP 1"]},
+  {"after": "save", "do": ["[HOME] W5 = PATTERN 5", "W6 = MUTE GROUP 2", "[HOME] W7 = PATTERN 7"]},
+  {"after": "save", "do": ["[EDIT] W12 W12 = LIVE SET HARD TECHNO", "[EDIT] W16 = LIVE SET AS BEFORE"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Гра MUTE-групами",
+   "short": "Чотири білі клавіші замість аранжування: барабани, бас, брейк без низу й дроп на повну.",
+   "goal": "Записати чотири групи й зіграти ними вісім тактів, у яких дроп влучає точно в першу долю.",
+   "lead": "Група це знімок м'ютів: які доріжки мовчать, а які грають. Одна клавіша міняє половину треку, і жодна нота при цьому не зникає. Складність тут у пальцях: група спрацьовує в ту саму мить, коли ти натиснув.",
+   "result": "Чотири клавіші, і петля з одного патерна має вступ, розвиток, брейк і дроп. Перед дропом бочка мовчить одну чверть, а повертається рівно на раз.",
+   "steps": {
+    "copy": {"h": "Візьми гучний матеріал", "t": "Демо `HARD TECHNO` стоїть у четвертому патерні, і в ньому зайняті всі вісім доріжок. Скопіюй його в сьомий."},
+    "all": {"h": "Спершу рятівна група", "t": "Нічого не заглушено: [[EDIT]] і біла 8 запам'ятовує повний склад. Починай із неї завжди. Коли заплутаєшся в м'ютах, біла 8 поверне все одним натиском."},
+    "drums": {"h": "Самі барабани", "t": "Білі 9–16 глушать доріжки по одній, від [[S1]] до [[D4]]. Прибери чотири синти й запиши це як групу на білій 5."},
+    "bass": {"h": "Плюс бас", "t": "Поверни [[S2]] і запиши на білу 6. Між цими двома групами різниця в одну доріжку, і в клубі це вже ціла подія."},
+    "break": {
+     "h": "Брейк, який тихіший за дроп",
+     "t": "Від повного складу прибери бас і бочку. Послухай: низу нема, а на слух стало навіть голосніше, десь на 1 дБ. Кричить сирена на [[S4]]. Заглуши і її, тоді брейк на 1,4 дБ тихіший за повний мікс, і дропу є куди вирости.",
+     "tip": "Група пам'ятає тільки м'юти. Гучності, звуки й ефекти вона не чіпає."
+    },
+    "early": {
+     "h": "Тисни трохи раніше",
+     "t": "На 148 BPM шістнадцята триває десяту частку секунди. Цілься в останню шістнадцяту перед тактом: бас устигне зіграти на ній свою ноту й заведе в раз. Спізнишся на пів чверті, і перший удар бочки пропаде."
+    },
+    "one": {"h": "Група й один палець", "t": "Поверх групи працюють і окремі м'юти. Прибери бочку на останню чверть такту, а тоді біла 8: група повертає її разом з усім."},
+    "play": {"h": "Зіграй форму", "t": "Барабани, бас, усе, брейк, усе. Тут по два такти на кожну групу, щоб рука звикла. На записі вступ коротший: такт барабанів, такт баса, далі по два."},
+    "save": {"h": "Збережи", "t": "Групи зберігаються разом із налаштуваннями. Вони одні на весь FM-1, тож той самий порядок клавіш працює в кожному патерні."}
+   },
+   "mistakes": [
+    "Замість виклику група записалась наново: ти ще тримав [[EDIT]]. Дивись на слово: `MUTE GROUP` кличе, `CAPTURE GROUP` пише.",
+    "Екран каже `EMPTY`: у цю клавішу ще нічого не записано.",
+    "Доріжка, яку ти заглушив рукою, раптом заграла: виклик групи ставить усі вісім м'ютів наново."
+   ],
+   "more": [
+    "Перейди на патерн 5 і натисни білу 6: там теж лишаться барабани й бас. Тримай ролі доріжок однаковими в усіх патернах, і групи підійдуть до всього сету.",
+    "Готовий сет до цього демо має той самий порядок груп: [[EDIT]] і двічі біла 12. [[EDIT]] і біла 16 повертає твої групи.",
+    "Зіграй брейк на чотири такти й веди в ньому [[K3]] до 50. [[EDIT]] і біла 3 перед самим дропом."
+   ],
+   "takes": {"siren": "Брейк із сиреною", "quiet": "Брейк без сирени", "late": "Дроп із запізненням на пів чверті", "result": "Вісім тактів чотирма групами"}
+  },
+  "en": {
+   "title": "Playing with MUTE groups",
+   "short": "Four white keys in place of an arrangement: drums, bass, a break with no low end, and the drop.",
+   "goal": "Store four groups and play eight bars with them, the drop landing exactly on the first beat.",
+   "lead": "A group is a snapshot of the mutes: which tracks are silent and which play. One key changes half the track, and no note is lost on the way. The hard part is in the fingers: a group acts at the very moment you press it.",
+   "result": "Four keys, and a loop of one pattern has an intro, a build, a break and a drop. Before the drop the kick is silent for one beat, and it comes back right on the one.",
+   "steps": {
+    "copy": {"h": "Take something loud", "t": "The demo `HARD TECHNO` sits in pattern four and keeps all eight tracks busy. Copy it into the seventh."},
+    "all": {
+     "h": "The rescue group first",
+     "t": "Nothing is muted: [[EDIT]] with white 8 remembers the full line-up. Always begin with this one. When you get lost in the mutes, white 8 brings everything back in one press."
+    },
+    "drums": {"h": "Drums alone", "t": "White 9–16 mute one track each, from [[S1]] to [[D4]]. Take out the four synths and store that as the group on white 5."},
+    "bass": {"h": "Plus the bass", "t": "Bring [[S2]] back and store it on white 6. These two groups differ by one track, and in a club that is already an event."},
+    "break": {
+     "h": "A break softer than the drop",
+     "t": "From the full line-up take away the bass and the kick. Listen: the low end is gone, yet to the ear it got louder, by about 1 dB. The siren on [[S4]] is doing the shouting. Mute it too, and the break is 1.4 dB softer than the full mix, so the drop has somewhere to rise.",
+     "tip": "A group remembers the mutes and nothing else. Levels, sounds and effects stay as they are."
+    },
+    "early": {
+     "h": "Press a little early",
+     "t": "At 148 BPM a sixteenth lasts a tenth of a second. Aim for the last sixteenth before the bar: the bass still gets its note there and leads into the one. Be half a beat late, and the first hit of the kick is lost."
+    },
+    "one": {"h": "A group and one finger", "t": "Single mutes work on top of a group. Take the kick out for the last beat of a bar, then white 8: the group returns it along with everything else."},
+    "play": {
+     "h": "Play the form",
+     "t": "Drums, bass, all, break, all. Here every group gets two bars, so that the hand learns the way. In the recording the intro is shorter: a bar of drums, a bar of bass, then two bars each."
+    },
+    "save": {"h": "Save it", "t": "Groups are saved with the settings. There is one set for the whole FM-1, so the same order of keys works in every pattern."}
+   },
+   "mistakes": [
+    "The group was stored again when you meant to call it: [[EDIT]] was still down. Watch the word: `MUTE GROUP` calls, `CAPTURE GROUP` writes.",
+    "The screen says `EMPTY`: nothing has been stored on this key yet.",
+    "A track you muted by hand suddenly plays: calling a group sets all eight mutes anew."
+   ],
+   "more": [
+    "Go to pattern 5 and press white 6: drums and bass are left there as well. Keep the same roles on the same tracks in every pattern, and the groups fit the whole set.",
+    "The ready set for this demo has the same order of groups: [[EDIT]] with white 12 twice. [[EDIT]] with white 16 brings your groups back.",
+    "Stretch the break to four bars and ride [[K3]] up to 50 in it. [[EDIT]] with white 3 right before the drop."
+   ],
+   "takes": {"siren": "The break with the siren", "quiet": "The break without the siren", "late": "The drop, half a beat late", "result": "Eight bars on four groups"}
+  },
+  "ru": {
+   "title": "Игра MUTE-группами",
+   "short": "Четыре белые клавиши вместо аранжировки: барабаны, бас, брейк без низа и дроп на полную.",
+   "goal": "Записать четыре группы и сыграть ими восемь тактов, в которых дроп попадает точно в первую долю.",
+   "lead": "Группа это снимок мьютов: какие дорожки молчат, а какие играют. Одна клавиша меняет половину трека, и ни одна нота при этом не пропадает. Трудность здесь в пальцах: группа срабатывает в тот самый миг, когда ты нажал.",
+   "result": "Четыре клавиши, и у петли из одного паттерна есть вступление, развитие, брейк и дроп. Перед дропом бочка молчит одну четверть, а возвращается ровно на раз.",
+   "steps": {
+    "copy": {"h": "Возьми громкий материал", "t": "Демо `HARD TECHNO` стоит в четвёртом паттерне, и в нём заняты все восемь дорожек. Скопируй его в седьмой."},
+    "all": {"h": "Сначала спасательная группа", "t": "Ничего не заглушено: [[EDIT]] и белая 8 запоминает полный состав. Начинай с неё всегда. Когда запутаешься в мьютах, белая 8 вернёт всё одним нажатием."},
+    "drums": {"h": "Одни барабаны", "t": "Белые 9–16 глушат дорожки по одной, от [[S1]] до [[D4]]. Убери четыре синта и запиши это как группу на белой 5."},
+    "bass": {"h": "Плюс бас", "t": "Верни [[S2]] и запиши на белую 6. Между этими двумя группами разница в одну дорожку, и в клубе это уже целое событие."},
+    "break": {
+     "h": "Брейк, который тише дропа",
+     "t": "От полного состава убери бас и бочку. Послушай: низа нет, а на слух стало даже громче, примерно на 1 дБ. Кричит сирена на [[S4]]. Заглуши и её, тогда брейк на 1,4 дБ тише полного микса, и дропу есть куда вырасти.",
+     "tip": "Группа помнит только мьюты. Громкости, звуки и эффекты она не трогает."
+    },
+    "early": {
+     "h": "Жми чуть раньше",
+     "t": "На 148 BPM шестнадцатая длится десятую долю секунды. Целься в последнюю шестнадцатую перед тактом: бас успеет сыграть на ней свою ноту и заведёт в раз. Опоздаешь на полчетверти, и первый удар бочки пропадёт."
+    },
+    "one": {"h": "Группа и один палец", "t": "Поверх группы работают и отдельные мьюты. Убери бочку на последнюю четверть такта, а потом белая 8: группа возвращает её вместе со всем."},
+    "play": {"h": "Сыграй форму", "t": "Барабаны, бас, всё, брейк, всё. Здесь по два такта на каждую группу, чтобы рука привыкла. На записи вступление короче: такт барабанов, такт баса, дальше по два."},
+    "save": {"h": "Сохрани", "t": "Группы сохраняются вместе с настройками. Они одни на весь FM-1, поэтому тот же порядок клавиш работает в каждом паттерне."}
+   },
+   "mistakes": [
+    "Вместо вызова группа записалась заново: ты ещё держал [[EDIT]]. Смотри на слово: `MUTE GROUP` вызывает, `CAPTURE GROUP` пишет.",
+    "Экран говорит `EMPTY`: на эту клавишу ещё ничего не записано.",
+    "Дорожка, которую ты заглушил рукой, вдруг заиграла: вызов группы ставит все восемь мьютов заново."
+   ],
+   "more": [
+    "Перейди на паттерн 5 и нажми белую 6: там тоже останутся барабаны и бас. Держи роли дорожек одинаковыми во всех паттернах, и группы подойдут ко всему сету.",
+    "У готового сета к этому демо тот же порядок групп: [[EDIT]] и дважды белая 12. [[EDIT]] и белая 16 возвращает твои группы.",
+    "Сыграй брейк на четыре такта и веди в нём [[K3]] до 50. [[EDIT]] и белая 3 перед самым дропом."
+   ],
+   "takes": {"siren": "Брейк с сиреной", "quiet": "Брейк без сирены", "late": "Дроп с опозданием на полчетверти", "result": "Восемь тактов четырьмя группами"}
+  },
+  "es": {
+   "title": "Tocar con grupos de MUTE",
+   "short": "Cuatro teclas blancas en lugar de un arreglo: batería, bajo, un corte sin graves y el drop.",
+   "goal": "Guardar cuatro grupos y tocar con ellos ocho compases en los que el drop caiga justo en el primer tiempo.",
+   "lead": "Un grupo es una foto de los mutes: qué pistas callan y cuáles suenan. Una tecla cambia medio tema, y por el camino no se pierde ninguna nota. Lo difícil está en los dedos: el grupo actúa en el instante mismo en que pulsas.",
+   "result": "Cuatro teclas, y el bucle de un solo patrón tiene intro, desarrollo, corte y drop. Antes del drop el bombo calla un tiempo y vuelve justo en el uno.",
+   "steps": {
+    "copy": {"h": "Coge algo fuerte", "t": "La demo `HARD TECHNO` está en el patrón cuatro y tiene ocupadas las ocho pistas. Cópiala en el siete."},
+    "all": {
+     "h": "Primero el grupo salvavidas",
+     "t": "No hay nada silenciado: [[EDIT]] con la blanca 8 recuerda la formación completa. Empieza siempre por ella. Cuando te pierdas entre mutes, la blanca 8 lo devuelve todo de una pulsación."
+    },
+    "drums": {"h": "Solo la batería", "t": "Las blancas 9–16 silencian una pista cada una, de [[S1]] a [[D4]]. Quita los cuatro sintes y guárdalo como grupo en la blanca 5."},
+    "bass": {"h": "Más el bajo", "t": "Devuelve [[S2]] y guárdalo en la blanca 6. Entre estos dos grupos hay una pista de diferencia, y en un club eso ya es un acontecimiento."},
+    "break": {
+     "h": "Un corte más suave que el drop",
+     "t": "De la formación completa quita el bajo y el bombo. Escucha: no hay graves y, aun así, al oído suena más fuerte, cerca de 1 dB. Quien grita es la sirena de [[S4]]. Silénciala también: el corte queda 1,4 dB por debajo de la mezcla completa, y el drop tiene hacia dónde crecer.",
+     "tip": "Un grupo solo recuerda los mutes. Volúmenes, sonidos y efectos se quedan como están."
+    },
+    "early": {
+     "h": "Pulsa un poco antes",
+     "t": "A 148 BPM una semicorchea dura una décima de segundo. Apunta a la última semicorchea antes del compás: el bajo aún toca ahí su nota y lleva hasta el uno. Si llegas medio tiempo tarde, se pierde el primer golpe del bombo."
+    },
+    "one": {
+     "h": "Un grupo y un dedo",
+     "t": "Los mutes sueltos funcionan por encima del grupo. Quita el bombo en el último tiempo de un compás y luego la blanca 8: el grupo lo devuelve junto con todo lo demás."
+    },
+    "play": {
+     "h": "Toca la forma",
+     "t": "Batería, bajo, todo, corte, todo. Aquí cada grupo dura dos compases, para que la mano aprenda el camino. En la grabación la intro es más corta: un compás de batería, uno de bajo y después dos cada vez."
+    },
+    "save": {"h": "Guárdalo", "t": "Los grupos se guardan con los ajustes. Hay un solo juego para toda la FM-1, así que el mismo orden de teclas sirve en todos los patrones."}
+   },
+   "mistakes": [
+    "El grupo se ha vuelto a grabar cuando querías llamarlo: aún tenías [[EDIT]] pulsado. Fíjate en la palabra: `MUTE GROUP` llama, `CAPTURE GROUP` escribe.",
+    "La pantalla dice `EMPTY`: en esa tecla todavía no hay nada guardado.",
+    "Una pista que silenciaste a mano suena de repente: al llamar a un grupo los ocho mutes se ponen de nuevo."
+   ],
+   "more": [
+    "Ve al patrón 5 y pulsa la blanca 6: también ahí quedan batería y bajo. Da a cada pista el mismo papel en todos los patrones, y los grupos servirán para todo el set.",
+    "El set preparado de esta demo tiene el mismo orden de grupos: [[EDIT]] con la blanca 12 dos veces. [[EDIT]] con la blanca 16 devuelve tus grupos.",
+    "Alarga el corte a cuatro compases y sube en él [[K3]] hasta 50. [[EDIT]] con la blanca 3 justo antes del drop."
+   ],
+   "takes": {"siren": "El corte con la sirena", "quiet": "El corte sin la sirena", "late": "El drop, medio tiempo tarde", "result": "Ocho compases con cuatro grupos"}
+  }
+ }
+}

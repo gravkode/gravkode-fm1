@@ -1,0 +1,246 @@
+{
+ "n": 58,
+ "level": 6,
+ "minutes": 14,
+ "hard": 1,
+ "bpm": 132,
+ "key": "A minor",
+ "from": null,
+ "screen_words": ["ALONE", "CONNECTING"],
+ "steps": [
+  {"id": "copy", "do": ["[HOME] W7 = PATTERN 7", "[HOME] W1 = PATTERN 1", "[HOME] OCT- = COPY PATTERN 1", "[HOME] W7 = PATTERN 7", "[HOME] OCT+ OCT+ = PASTE P1 INTO P7"]},
+  {"id": "on", "do": ["GLO = PAGE GLO, 1 OF 8", "GLO = PAGE MIDI, 2 OF 8", "GLO = PAGE USB, 3 OF 8", "GLO = PAGE BT, 4 OF 8", "GLO = PAGE LINK, 5 OF 8", "K1 +1 = LINK ON"]},
+  {"id": "meet", "do": []},
+  {"id": "live", "do": []},
+  {"id": "room", "do": ["SEL = PAGE MIXER, 1 OF 5", "W1 = S1 MUTE", "W4 = S4 MUTE"]},
+  {"id": "start", "do": ["PLAY = PLAY", "wait 4 bars"]},
+  {"id": "ride", "do": ["HOME = PAGE HOME, 1 OF 4", "K1 +8 = TEMPO 140", "wait 2 bars", "SEL = PAGE MIXER, 1 OF 5", "W1 = S1 ON", "W4 = S4 ON", "wait 2 bars"]},
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "part": {"after": "save", "do": ["W1", "W4"], "bars": 4},
+  "whole": {"after": "save", "bars": 4},
+  "result": {
+   "after": "save",
+   "do": ["HOME", "K1 -8", "SEL", "W1", "W4", "HOME", "HOME", "HOME", "HOME"],
+   "bars": 7.755,
+   "play": [
+    "wait 3276",
+    "K1 +1",
+    "wait 262",
+    "K1 +1",
+    "wait 256",
+    "K1 +1",
+    "wait 249",
+    "K1 +1",
+    "wait 242",
+    "K1 +1",
+    "wait 236",
+    "K1 +1",
+    "wait 230",
+    "K1 +1",
+    "wait 223",
+    "K1 +1",
+    "wait 187",
+    "SEL",
+    "W1",
+    "W4"
+   ]
+  }
+ },
+ "compare": [["part", "whole"]],
+ "tries": [
+  {"after": "on", "shot": "meet", "do": ["sim usbnet 1, wait 9000"]},
+  {
+   "after": "on",
+   "do": [
+    "K2 +1 = OVER WI-FI",
+    "sim wifi_net NETWORK PASSWORD 6, link_peer 126, wifi scan, wait 3000, wifi join NETWORK PASSWORD, wait 9000 = LINK 1 PEER",
+    "PLAY = PLAY AT THE BAR",
+    "PLAY = PLAY CANCELLED",
+    "PLAY = PLAY AT THE BAR",
+    "sim wait 2500",
+    "PLAY = STOP",
+    "sim link_peer play 1, wait 2500 = PLAY LINK",
+    "sim link_peer play 0, wait 2500 = STOP LINK"
+   ]
+  },
+  {"after": "save", "do": ["HOME = PAGE HOME, 1 OF 4", "HOME = PAGE TEMPO, 2 OF 4", "HOME = PAGE PATTERN, 3 OF 4", "K4 -1 = TEMPO THE SONG'S"]},
+  {"after": "copy", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "[EDIT] W9 = LIVE SET TECHNO"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Ableton Link через USB",
+   "short": "Один кабель, і в двох машин один темп, одна перша доля й один старт. Веде той, хто зараз крутить.",
+   "goal": "З'єднати FM-1 і програму через Link та разом підняти темп зі 132 до 140.",
+   "lead": "У MIDI-кліка є диригент. У Link диригента нема: хто повернув темп, за тим ідуть усі. Для дуету з Live кабель USB найнадійніша дорога, бо в ньому нічого налаштовувати. По тому самому проводу одночасно йдуть і звук, і MIDI.",
+   "need": ["Комп'ютер із програмою, яка знає Ableton Link, наприклад Ableton Live.", "USB-кабель, який передає дані."],
+   "result": "Партія FM-1 для дуету: два такти на 132, чотири такти розгону до 140, і повний склад на новій швидкості. Темп крутили на FM-1, програма по Link іде за ним.",
+   "steps": {
+    "copy": {"h": "Матеріал для дуету", "t": "Заглянь у сьомий патерн: він має бути порожній. Тоді вернись у перший, де стоїть демо `TECHNO`, 132 BPM, ля мінор, і скопіюй його туди."},
+    "on": {"h": "Увімкни Link", "t": "Сторінка `LINK` п'ята на [[GLO]]. [[K1]] праворуч, а [[K2]] лиши на `USB CABLE`. Роби це до запису: USB при цьому на секунду перезапускається."},
+    "meet": {
+     "h": "Зустріч по кабелю",
+     "t": "FM-1 показує комп'ютеру мережевий адаптер. Адреса з'являється не відразу, і це нормально.",
+     "pc": ["З'єднай FM-1 і комп'ютер кабелем.", "Почекай 10–20 секунд, поки `CONNECTING` стане `ALONE`: зв'язок є, але в сесії ще нікого."]
+    },
+    "live": {
+     "h": "Поклич Live",
+     "t": "Лічильник сусідів на екрані FM-1 тут найчесніший прилад. Поки він не зміниться, шукай причину в мережі, а музику не чіпай.",
+     "pc": ["Відкрий Settings, вкладку Link. Увімкни Show Link Toggle і Start Stop Sync.", "Натисни Link угорі ліворуч. FM-1 скаже `LINK 1 PEER`."],
+     "tip": "Проєкт пробував Link по кабелю на Mac з іншою програмою: темп, старт і стоп ішли в обидва боки. Саму Live із FM-1 у сесії ще не пробували."
+    },
+    "room": {"h": "Залиш місце", "t": "Два інструменти в повному складі тиснуться в середині. Заглуши стеб на [[S1]] і шум на [[S4]]: FM-1 тримає бочку, бас і хети, а акорди й голос лишаються для Live."},
+    "start": {"h": "Старт разом", "t": "Сам у сесії FM-1 рушає одразу. Із сусідом він чекає початку такту: `PLAY AT THE BAR`. Ще один натиск, поки він чекає, скасовує старт."},
+    "ride": {
+     "h": "Підніміть темп удвох",
+     "t": "[[K1]] на `HOME`, по одному BPM кожні пів такту, до 140. Дивись на темп у Live: він іде слідом. На новій швидкості поверни дві доріжки, і стане по-доброму тісно."
+    },
+    "save": {"h": "Збережи", "t": "FM-1 пам'ятає, що Link увімкнено, і дорогу `USB CABLE`. Наступного разу досить кабелю. Зважай, що [[PLAY]] тепер спиняє всіх."}
+   },
+   "mistakes": [
+    "`ALONE`, хоча в Live Link увімкнено: дозволь Live доступ до мережі, брандмауер має пропускати UDP-порт 20808.",
+    "Темп спільний, а старт ні: у програмі вимкнено Start Stop Sync.",
+    "Темп раптом стрибнув у всіх: патерн має власний `TEMPO` і потягнув сесію. На сторінці `PATTERN` поверни [[K4]] на темп пісні."
+   ],
+   "more": [
+    "Поміняйтеся: хай тепер Live зіграє розгін, а ти на FM-1 дивись на число.",
+    "Запиши дует десятьма входами, як в уроці 56, поверх своїх акордів у Live.",
+    "Постав `CLOCK` на `OUT`: стара драм-машина, яка знає лише MIDI-клік, піде за сесією через FM-1."
+   ],
+   "takes": {"part": "Партія для дуету: без S1 і S4", "whole": "Увесь патерн", "result": "FM-1: розгін зі 132 до 140 і повний склад"}
+  },
+  "en": {
+   "title": "Ableton Link over USB",
+   "short": "One cable, and two machines have one tempo, one beat one and one start. Whoever turns the knob is leading.",
+   "goal": "Join the FM-1 and a program through Link and raise the tempo together from 132 to 140.",
+   "lead": "MIDI clock has a conductor. Link has none: whoever turns the tempo, everyone goes along. For a duet with Live the USB cable is the most reliable road, because there is nothing to set up in it. The same wire carries sound and MIDI at the same time.",
+   "need": ["A computer with a program that speaks Ableton Link, Ableton Live for instance.", "A USB cable that carries data."],
+   "result": "The FM-1's part for a duet: two bars at 132, four bars of climbing to 140, then the full line-up at the new speed. The tempo was turned on the FM-1, and a program in Link goes along.",
+   "steps": {
+    "copy": {"h": "Something for a duet", "t": "Look into pattern seven: it should be empty. Then go back to the first, where the demo `TECHNO` sits, 132 BPM, A minor, and copy it over."},
+    "on": {"h": "Switch Link on", "t": "The `LINK` page is the fifth on [[GLO]]. [[K1]] to the right, and leave [[K2]] at `USB CABLE`. Do this before you record: USB restarts for a second."},
+    "meet": {
+     "h": "Meeting on the cable",
+     "t": "The FM-1 shows the computer a network adapter. The address takes a while to appear, and that is normal.",
+     "pc": ["Connect the FM-1 to the computer.", "Wait 10–20 seconds until `CONNECTING` turns into `ALONE`: the connection is there, but nobody else is in the session yet."]
+    },
+    "live": {
+     "h": "Call Live in",
+     "t": "The number of peers on the FM-1's screen is the most honest gauge here. Until it changes, look for the trouble in the network and leave the music alone.",
+     "pc": ["Open Settings, the Link tab. Switch on Show Link Toggle and Start Stop Sync.", "Click Link at the top left. The FM-1 says `LINK 1 PEER`."],
+     "tip": "The project has tried Link over the cable on a Mac with another program: tempo, start and stop went both ways. Live itself in a session with the FM-1 has not been tried yet."
+    },
+    "room": {
+     "h": "Leave some room",
+     "t": "Two instruments in full force crowd each other in the middle. Mute the stab on [[S1]] and the noise on [[S4]]: the FM-1 holds the kick, the bass and the hats, and the chords and the voice are left to Live."
+    },
+    "start": {"h": "Start together", "t": "Alone in the session, the FM-1 sets off at once. With a peer it waits for the bar to begin: `PLAY AT THE BAR`. Another press while it waits calls the start off."},
+    "ride": {
+     "h": "Raise the tempo as a pair",
+     "t": "[[K1]] on `HOME`, one BPM every half bar, up to 140. Watch the tempo in Live: it comes along. At the new speed bring the two tracks back, and the room gets crowded in a good way."
+    },
+    "save": {"h": "Save it", "t": "The FM-1 remembers that Link is on, and the road, `USB CABLE`. Next time the cable is enough. Mind that [[PLAY]] now stops everybody."}
+   },
+   "mistakes": [
+    "`ALONE`, though Link is on in Live: let Live use the network, the firewall must pass UDP port 20808.",
+    "The tempo is shared, the start is not: Start Stop Sync is off in the program.",
+    "The tempo jumps for everybody: a pattern has a `TEMPO` of its own and pulled the session along. On the `PATTERN` page turn [[K4]] back to the song's tempo."
+   ],
+   "more": [
+    "Trade places: let Live play the climb while you watch the figure on the FM-1.",
+    "Record the duet over ten inputs, as in lesson 56, on top of your own chords in Live.",
+    "Set `CLOCK` to `OUT`: an old drum machine that knows nothing but MIDI clock will follow the session through the FM-1."
+   ],
+   "takes": {"part": "The part for a duet: no S1, no S4", "whole": "The whole pattern", "result": "The FM-1: a climb from 132 to 140, then everything"}
+  },
+  "ru": {
+   "title": "Ableton Link через USB",
+   "short": "Один кабель, и у двух машин один темп, одна первая доля и один старт. Ведёт тот, кто сейчас крутит.",
+   "goal": "Соединить FM-1 и программу через Link и вместе поднять темп со 132 до 140.",
+   "lead": "У MIDI-клика есть дирижёр. У Link дирижёра нет: кто повернул темп, за тем идут все. Для дуэта с Live кабель USB самая надёжная дорога, потому что в нём нечего настраивать. По тому же проводу одновременно идут и звук, и MIDI.",
+   "need": ["Компьютер с программой, которая знает Ableton Link, например Ableton Live.", "USB-кабель, который передаёт данные."],
+   "result": "Партия FM-1 для дуэта: два такта на 132, четыре такта разгона до 140 и полный состав на новой скорости. Темп крутили на FM-1, программа по Link идёт за ним.",
+   "steps": {
+    "copy": {"h": "Материал для дуэта", "t": "Загляни в седьмой паттерн: он должен быть пустой. Потом вернись в первый, где стоит демо `TECHNO`, 132 BPM, ля минор, и скопируй его туда."},
+    "on": {"h": "Включи Link", "t": "Страница `LINK` пятая на [[GLO]]. [[K1]] вправо, а [[K2]] оставь на `USB CABLE`. Делай это до записи: USB при этом на секунду перезапускается."},
+    "meet": {
+     "h": "Встреча по кабелю",
+     "t": "FM-1 показывает компьютеру сетевой адаптер. Адрес появляется не сразу, и это нормально.",
+     "pc": ["Соедини FM-1 и компьютер кабелем.", "Подожди 10–20 секунд, пока `CONNECTING` станет `ALONE`: связь есть, но в сессии ещё никого."]
+    },
+    "live": {
+     "h": "Позови Live",
+     "t": "Счётчик соседей на экране FM-1 здесь самый честный прибор. Пока он не изменился, ищи причину в сети, а музыку не трогай.",
+     "pc": ["Открой Settings, вкладку Link. Включи Show Link Toggle и Start Stop Sync.", "Нажми Link вверху слева. FM-1 скажет `LINK 1 PEER`."],
+     "tip": "Проект пробовал Link по кабелю на Mac с другой программой: темп, старт и стоп шли в обе стороны. Саму Live с FM-1 в сессии ещё не пробовали."
+    },
+    "room": {"h": "Оставь место", "t": "Два инструмента в полном составе толкаются в середине. Заглуши стеб на [[S1]] и шум на [[S4]]: FM-1 держит бочку, бас и хэты, а аккорды и голос остаются для Live."},
+    "start": {"h": "Старт вместе", "t": "Один в сессии FM-1 трогается сразу. С соседом он ждёт начала такта: `PLAY AT THE BAR`. Ещё одно нажатие, пока он ждёт, отменяет старт."},
+    "ride": {
+     "h": "Поднимите темп вдвоём",
+     "t": "[[K1]] на `HOME`, по одному BPM каждые полтакта, до 140. Смотри на темп в Live: он идёт следом. На новой скорости верни две дорожки, и станет по-хорошему тесно."
+    },
+    "save": {"h": "Сохрани", "t": "FM-1 помнит, что Link включён, и дорогу `USB CABLE`. В следующий раз хватит кабеля. Учти, что [[PLAY]] теперь останавливает всех."}
+   },
+   "mistakes": [
+    "`ALONE`, хотя в Live Link включён: разреши Live доступ к сети, брандмауэр должен пропускать UDP-порт 20808.",
+    "Темп общий, а старт нет: в программе выключен Start Stop Sync.",
+    "Темп вдруг прыгнул у всех: у паттерна свой `TEMPO`, и он потянул сессию. На странице `PATTERN` верни [[K4]] на темп песни."
+   ],
+   "more": [
+    "Поменяйтесь: пусть теперь Live сыграет разгон, а ты на FM-1 смотри на число.",
+    "Запиши дуэт десятью входами, как в уроке 56, поверх своих аккордов в Live.",
+    "Поставь `CLOCK` на `OUT`: старая драм-машина, которая знает только MIDI-клик, пойдёт за сессией через FM-1."
+   ],
+   "takes": {"part": "Партия для дуэта: без S1 и S4", "whole": "Весь паттерн", "result": "FM-1: разгон со 132 до 140 и полный состав"}
+  },
+  "es": {
+   "title": "Ableton Link por USB",
+   "short": "Un cable, y dos máquinas tienen un solo tempo, un solo primer tiempo y un solo arranque. Dirige quien gira el mando.",
+   "goal": "Unir la FM-1 y un programa por Link y subir juntos el tempo de 132 a 140.",
+   "lead": "El reloj MIDI tiene director. Link no tiene: cuando alguien gira el tempo, todos lo siguen. Para un dúo con Live, el cable USB es el camino más fiable, porque en él no hay nada que configurar. Por el mismo cable van a la vez el sonido y el MIDI.",
+   "need": ["Un ordenador con un programa que hable Ableton Link, por ejemplo Ableton Live.", "Un cable USB que lleve datos."],
+   "result": "La parte de la FM-1 para un dúo: dos compases a 132, cuatro de subida hasta 140 y la formación completa a la nueva velocidad. El tempo se giró en la FM-1, y un programa con Link va detrás.",
+   "steps": {
+    "copy": {"h": "Material para un dúo", "t": "Asómate al patrón siete: debe estar vacío. Luego vuelve al uno, donde está la demo `TECHNO`, 132 BPM, la menor, y cópiala allí."},
+    "on": {"h": "Activa Link", "t": "La página `LINK` es la quinta de [[GLO]]. [[K1]] a la derecha, y deja [[K2]] en `USB CABLE`. Hazlo antes de grabar: el USB se reinicia durante un segundo."},
+    "meet": {
+     "h": "Encuentro por el cable",
+     "t": "La FM-1 le enseña al ordenador un adaptador de red. La dirección tarda un poco en aparecer, y es normal.",
+     "pc": ["Conecta la FM-1 al ordenador.", "Espera de 10 a 20 segundos hasta que `CONNECTING` pase a `ALONE`: hay conexión, pero en la sesión todavía no hay nadie más."]
+    },
+    "live": {
+     "h": "Llama a Live",
+     "t": "El número de vecinos en la pantalla de la FM-1 es aquí el indicador más sincero. Mientras no cambie, busca el problema en la red y deja la música en paz.",
+     "pc": ["Abre Settings, la pestaña Link. Activa Show Link Toggle y Start Stop Sync.", "Haz clic en Link, arriba a la izquierda. La FM-1 dice `LINK 1 PEER`."],
+     "tip": "El proyecto ha probado Link por cable en un Mac con otro programa: tempo, arranque y parada iban en los dos sentidos. Live en una sesión con la FM-1 aún no se ha probado."
+    },
+    "room": {
+     "h": "Deja sitio",
+     "t": "Dos instrumentos al completo se empujan en los medios. Silencia el stab de [[S1]] y el ruido de [[S4]]: la FM-1 lleva el bombo, el bajo y los charles, y los acordes y la voz quedan para Live."
+    },
+    "start": {
+     "h": "Arrancar juntos",
+     "t": "Sola en la sesión, la FM-1 sale al momento. Con un vecino espera a que empiece el compás: `PLAY AT THE BAR`. Si pulsas otra vez mientras espera, el arranque se cancela."
+    },
+    "ride": {
+     "h": "Subid el tempo entre dos",
+     "t": "[[K1]] en `HOME`, un BPM cada medio compás, hasta 140. Mira el tempo de Live: va detrás. A la nueva velocidad devuelve las dos pistas, y la sala se llena de golpe."
+    },
+    "save": {"h": "Guárdalo", "t": "La FM-1 recuerda que Link está activado y también el camino, `USB CABLE`. La próxima vez basta con el cable. Ten en cuenta que ahora [[PLAY]] para a todos."}
+   },
+   "mistakes": [
+    "`ALONE`, aunque Link está activado en Live: deja que Live use la red, el cortafuegos debe permitir el puerto UDP 20808.",
+    "El tempo es común, el arranque no: en el programa está apagado Start Stop Sync.",
+    "El tempo salta de repente para todos: un patrón tiene su propio `TEMPO` y ha arrastrado la sesión. En la página `PATTERN` devuelve [[K4]] al tempo de la canción."
+   ],
+   "more": [
+    "Cambiad los papeles: que Live toque la subida mientras tú miras la cifra en la FM-1.",
+    "Graba el dúo por diez entradas, como en la lección 56, encima de tus acordes en Live.",
+    "Pon `CLOCK` en `OUT`: una caja de ritmos antigua que solo entiende el reloj MIDI seguirá la sesión a través de la FM-1."
+   ],
+   "takes": {"part": "La parte para el dúo: sin S1 ni S4", "whole": "El patrón entero", "result": "La FM-1: subida de 132 a 140 y formación completa"}
+  }
+ }
+}

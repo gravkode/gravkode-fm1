@@ -1,0 +1,241 @@
+{
+ "n": 60,
+ "level": 6,
+ "minutes": 20,
+ "hard": 2,
+ "bpm": 132,
+ "key": "A minor",
+ "from": 10,
+ "screen_words": ["NAME", "PASSWORD", "ALONE"],
+ "steps": [
+  {"id": "agree", "do": []},
+  {"id": "all", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "[EDIT] W8 = CAPTURE GROUP 4"]},
+  {"id": "floor", "do": ["W9 = S1 MUTE", "W11 = S3 MUTE", "W12 = S4 MUTE", "[EDIT] W5 = CAPTURE GROUP 1"]},
+  {"id": "tune", "do": ["W8 = MUTE GROUP 4", "W10 = S2 MUTE", "W13 = D1 MUTE", "W14 = D2 MUTE", "W15 = D3 MUTE", "W16 = D4 MUTE", "[EDIT] W6 = CAPTURE GROUP 2", "shot"]},
+  {"id": "net", "do": ["GLO = PAGE GLO, 1 OF 8", "GLO = PAGE MIDI, 2 OF 8", "GLO = PAGE USB, 3 OF 8", "GLO = PAGE BT, 4 OF 8", "GLO = PAGE LINK, 5 OF 8", "K2 +2 = OVER OWN WI-FI", "K1 +1 = LINK ON"]},
+  {"id": "two", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "W5 = MUTE GROUP 1", "PLAY = PLAY", "wait 4 bars", "W6 = MUTE GROUP 2", "wait 4 bars"]},
+  {"id": "form", "do": ["W5 = MUTE GROUP 1", "wait 2 bars", "W8 = MUTE GROUP 4", "wait 2 bars", "W6 = MUTE GROUP 2", "K3 +40 = SPACE 40", "wait 1 bars", "[EDIT] W3 = LIVE RESET", "W8 = MUTE GROUP 4", "wait 2 bars"]},
+  {"id": "end", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "floor": {"after": "end", "do": ["W5"], "bars": 4},
+  "tune": {"after": "end", "do": ["W6"], "bars": 4},
+  "result": {
+   "after": "end",
+   "do": ["W5"],
+   "bars": 8,
+   "play": ["wait 1.94 bars", "W8", "wait 2 bars", "W6", "wait 0.26 bars", "K3 +20", "wait 0.7 bars", "K3 +20", "wait 0.72 bars", "[EDIT] W3", "wait 0.32 bars", "W8", "wait 2.06 bars"]
+  }
+ },
+ "compare": [["floor", "tune"]],
+ "tries": [
+  {
+   "after": "net",
+   "do": ["K2 -1 = OVER WI-FI", "sim wifi_net NETWORK PASSWORD 6, link_peer 132, wifi scan, wait 3000, wifi join NETWORK PASSWORD, wait 9000 = LINK 1 PEER", "PLAY = PLAY AT THE BAR", "sim wait 2500", "sim link_peer play 0, wait 2500 = STOP LINK"]
+  },
+  {"after": "end", "do": ["HOME = PAGE HOME, 1 OF 4", "HOME = PAGE TEMPO, 2 OF 4", "HOME = PAGE PATTERN, 3 OF 4", "K4 -1 = TEMPO THE SONG'S"]},
+  {"after": "end", "do": ["GLO = PAGE LINK, 5 OF 8", "K2 -1 = OVER WI-FI"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Спільний джем на кількох пристроях",
+   "short": "Одна пісня на двох: хто тримає бочку, хто мелодію, як помінятись ролями й закінчити разом.",
+   "goal": "Розкласти патерн на дві партії й зіграти його з кимось через Link, міняючись ролями однією клавішею.",
+   "lead": "Link робить спільним такт, а музику робить домовленість. Найгірший джем це той, де всі грають усе. Тут патерн з уроку 10 ділиться навпіл: низ і ритм в одних руках, акорди й мелодія в других. Кожна половина звучить сама, а разом вони складаються в пісню.",
+   "need": ["Другий пристрій із Link: ще один FM-1, ноутбук із Live або телефон.", "Невеликий мікшер або дві колонки: звук по Link не йде, кожен грає зі свого виходу."],
+   "result": "Вісім тактів на двох: ритм сам, удвох, мелодія сама в залі, знову удвох. На записі обидві партії грає один FM-1. У джемі так само чергуються два.",
+   "steps": {
+    "agree": {
+     "h": "Три домовленості",
+     "t": "Хвилина розмови рятує вечір. Дві бочки сперечаються навіть тоді, коли стоять рівно, тому низ завжди в одних руках.",
+     "pc": ["Хто тримає бочку й бас. Решта туди не лізе.", "Тональність: ля мінор.", "Темп: 132. Крутить його хтось один, хоча може будь-хто."]
+    },
+    "all": {"h": "Група «ми разом»", "t": "Нічого не заглушено, біла 8 запам'ятовує все. Порядок клавіш той самий, що й в уроках 54 і 55: вісімка завжди повертає повний склад."},
+    "floor": {"h": "Партія перша: підлога", "t": "Прибери акорди й мелодію. Лишились бочка, бас, снейр і хети. Це біла 5: на ній тримається решта."},
+    "tune": {
+     "h": "Партія друга: стіни",
+     "t": "Повний склад без баса й барабанів. Лишились акорди [[S3]] і мелодія [[S4]], це біла 6. Сама вона на 7 дБ тихіша. Кому випало її грати, той піднімає свою гучність на мікшері."
+    },
+    "net": {
+     "h": "Спільна мережа",
+     "t": "Без роутера мережу робить один FM-1: `OWN WI-FI`. Решта входить до нього. Коли роутер є, усі стають на `WI-FI`, як в уроці 59.",
+     "pc": [
+      "Другому FM-1 дай назву й пароль зі свого екрана через сторінку Wi-Fi цього сайту і постав його на `WI-FI`. Телефон чи ноутбук входить у цю мережу як у звичайну.",
+      "Чекай на `LINK 1 PEER` на екрані. На двох FM-1 його покажуть обидва."
+     ],
+     "tip": "Мережу від FM-1 проєкт перевірив у симуляторі, зі справжніми пристроями ще ні. Спробуйте її вдома, до зустрічі."
+    },
+    "two": {
+     "h": "Дві ролі",
+     "t": "Спробуй обидві партії сам. У джемі ти натискаєш білу 5, а друг на своєму FM-1 з тим самим патерном білу 6: два інструменти грають одну пісню. Старт спільний, екран каже `PLAY AT THE BAR`."
+    },
+    "form": {
+     "h": "Чотири картини",
+     "t": "Ритм, разом, мелодія, разом. На третій картині той, хто з мелодією, веде [[K3]] до 40, і без барабанів зал розкривається. [[EDIT]] і біла 3 його забирає. Потім усі натискають білу 8 перед тактом. Наступного кола поміняйтесь: п'ятірка стає шісткою."
+    },
+    "end": {"h": "Закінчіть разом", "t": "[[PLAY]] у сесії спиняє всіх, і це готова кінцівка. Домовтесь, хто натискає, і хай він кивне за такт. Тоді збережи."}
+   },
+   "mistakes": [
+    "Гуде й плаває низ: бочок або басів двоє. Один тримає підлогу, інший глушить свої [[S2]] і [[D1]].",
+    "Темп раптом стрибнув: у когось патерн із власним `TEMPO`. На сторінці `PATTERN` поверни [[K4]] на темп пісні.",
+    "Сусід чутно запізнюється, хоча такт спільний. Link нічого не знає про чужі колонки й буфери: затримку виправляють у його програмі."
+   ],
+   "more": [
+    "Грайте довше: по 16 тактів на картину. Нудьга на дванадцятому такті підкаже, що міняти далі.",
+    "Третій учасник бере шум і луну. Йому досить однієї доріжки й великого `SPACE`.",
+    "Хай ноутбук пише джем десятьма входами з одного FM-1, а другий іде у звичайний аудіовхід. Найкращі вісім тактів знайдуться завтра."
+   ],
+   "takes": {"floor": "Партія перша: ритм і бас", "tune": "Партія друга: акорди й мелодія", "result": "Чотири картини: ритм, разом, мелодія, разом"}
+  },
+  "en": {
+   "title": "A jam with several devices",
+   "short": "One song for two: who holds the kick, who has the tune, how to swap roles and how to end together.",
+   "goal": "Split a pattern into two parts and play it with somebody over Link, swapping roles with one key.",
+   "lead": "Link makes the bar common, and an agreement makes the music. The worst jam is the one where everybody plays everything. Here the pattern of lesson 10 is cut in half: the low end and the rhythm in one pair of hands, the chords and the melody in the other. Each half stands on its own, and together they make the song.",
+   "need": ["Another device with Link: a second FM-1, a laptop with Live or a phone.", "A small mixer or two speakers: no sound goes over Link, everyone plays from their own output."],
+   "result": "Eight bars for two: the rhythm alone, both, the melody alone in the hall, both again. In the recording one FM-1 plays both parts. In a jam two of them take turns the same way.",
+   "steps": {
+    "agree": {
+     "h": "Three agreements",
+     "t": "A minute of talk saves the evening. Two kicks argue even when they are perfectly in time, so the low end always stays in one pair of hands.",
+     "pc": ["Who holds the kick and the bass. The others keep out of there.", "The key: A minor.", "The tempo: 132. One person turns it, though anyone could."]
+    },
+    "all": {"h": "The group for both", "t": "Nothing is muted, and white 8 remembers everything. The order of the keys is the one of lessons 54 and 55: eight always brings the full line-up back."},
+    "floor": {"h": "Part one: the floor", "t": "Take out the chords and the melody. The kick, the bass, the snare and the hats are left. This is white 5, and everything else stands on it."},
+    "tune": {
+     "h": "Part two: the walls",
+     "t": "The full line-up without the bass and the drums. The chords on [[S3]] and the melody on [[S4]] remain, and that is white 6. Alone it is 7 dB softer. Whoever gets to play it brings their own level up on the mixer."
+    },
+    "net": {
+     "h": "A network for all",
+     "t": "Without a router one FM-1 makes the network: `OWN WI-FI`. The others join it. If there is a router, everyone goes to `WI-FI`, as in lesson 59.",
+     "pc": [
+      "Give a second FM-1 the name and the password from your screen through the Wi-Fi page of this site, and set it to `WI-FI`. A phone or a laptop joins the network like any other.",
+      "Wait for `LINK 1 PEER` on the screen. With two FM-1s both will show it."
+     ],
+     "tip": "The project has tried the FM-1's own network in the simulator, and not yet with real devices. Try it at home before you meet."
+    },
+    "two": {
+     "h": "Two roles",
+     "t": "Try both parts by yourself. In a jam you press white 5, and your friend, on an FM-1 with the same pattern, presses white 6: two instruments play one song. The start is common, and the screen says `PLAY AT THE BAR`."
+    },
+    "form": {
+     "h": "Four scenes",
+     "t": "Rhythm, both, melody, both. In the third one, whoever has the melody takes [[K3]] up to 40, and with no drums around the hall opens up. [[EDIT]] with white 3 takes it away. Then everybody presses white 8 before the bar. Swap on the next round: five becomes six."
+    },
+    "end": {"h": "End together", "t": "In a session [[PLAY]] stops everyone, and that is an ending ready to use. Agree on who presses it, and have them nod a bar ahead. Then save."}
+   },
+   "mistakes": [
+    "The low end hums and drifts: there are two kicks or two basses. One of you holds the floor, the other mutes their [[S2]] and [[D1]].",
+    "The tempo suddenly jumps: somebody has a pattern with a `TEMPO` of its own. On the `PATTERN` page turn [[K4]] back to the song's tempo.",
+    "Your neighbour is audibly late although the bar is shared. Link knows nothing of other people's speakers and buffers: the delay is made up for in their program."
+   ],
+   "more": [
+    "Play longer: 16 bars for each scene. Boredom in bar twelve will tell you what to change next.",
+    "A third player takes noise and echo. One track and a lot of `SPACE` are enough for them.",
+    "Let a laptop record the jam over ten inputs from one FM-1, with the other going into an audio input. The best eight bars will turn up tomorrow."
+   ],
+   "takes": {"floor": "Part one: rhythm and bass", "tune": "Part two: chords and melody", "result": "Four scenes: rhythm, both, melody, both"}
+  },
+  "ru": {
+   "title": "Общий джем на нескольких устройствах",
+   "short": "Одна песня на двоих: кто держит бочку, кто мелодию, как поменяться ролями и закончить вместе.",
+   "goal": "Разложить паттерн на две партии и сыграть его с кем-то через Link, меняясь ролями одной клавишей.",
+   "lead": "Link делает общим такт, а музыку делает договорённость. Худший джем это тот, где все играют всё. Здесь паттерн из урока 10 делится пополам: низ и ритм в одних руках, аккорды и мелодия в других. Каждая половина звучит сама, а вместе они складываются в песню.",
+   "need": ["Второе устройство с Link: ещё один FM-1, ноутбук с Live или телефон.", "Небольшой микшер или две колонки: звук по Link не идёт, каждый играет со своего выхода."],
+   "result": "Восемь тактов на двоих: ритм сам, вдвоём, мелодия одна в зале, снова вдвоём. На записи обе партии играет один FM-1. В джеме так же чередуются два.",
+   "steps": {
+    "agree": {
+     "h": "Три договорённости",
+     "t": "Минута разговора спасает вечер. Две бочки спорят даже тогда, когда стоят ровно, поэтому низ всегда в одних руках.",
+     "pc": ["Кто держит бочку и бас. Остальные туда не лезут.", "Тональность: ля минор.", "Темп: 132. Крутит его кто-то один, хотя может любой."]
+    },
+    "all": {"h": "Группа «мы вместе»", "t": "Ничего не заглушено, белая 8 запоминает всё. Порядок клавиш тот же, что и в уроках 54 и 55: восьмёрка всегда возвращает полный состав."},
+    "floor": {"h": "Партия первая: пол", "t": "Убери аккорды и мелодию. Остались бочка, бас, снейр и хэты. Это белая 5: на ней держится остальное."},
+    "tune": {
+     "h": "Партия вторая: стены",
+     "t": "Полный состав без баса и барабанов. Остались аккорды [[S3]] и мелодия [[S4]], это белая 6. Сама она на 7 дБ тише. Кому выпало её играть, тот поднимает свою громкость на микшере."
+    },
+    "net": {
+     "h": "Общая сеть",
+     "t": "Без роутера сеть делает один FM-1: `OWN WI-FI`. Остальные входят к нему. Когда роутер есть, все встают на `WI-FI`, как в уроке 59.",
+     "pc": [
+      "Второму FM-1 дай имя и пароль со своего экрана через страницу Wi-Fi этого сайта и поставь его на `WI-FI`. Телефон или ноутбук входит в эту сеть как в обычную.",
+      "Жди `LINK 1 PEER` на экране. На двух FM-1 его покажут оба."
+     ],
+     "tip": "Сеть от FM-1 проект проверил в симуляторе, с настоящими устройствами ещё нет. Попробуйте её дома, до встречи."
+    },
+    "two": {
+     "h": "Две роли",
+     "t": "Попробуй обе партии сам. В джеме ты нажимаешь белую 5, а друг на своём FM-1 с тем же паттерном белую 6: два инструмента играют одну песню. Старт общий, экран говорит `PLAY AT THE BAR`."
+    },
+    "form": {
+     "h": "Четыре картины",
+     "t": "Ритм, вместе, мелодия, вместе. На третьей картине тот, кто с мелодией, ведёт [[K3]] до 40, и без барабанов зал раскрывается. [[EDIT]] и белая 3 его убирает. Потом все нажимают белую 8 перед тактом. На следующем круге поменяйтесь: пятёрка становится шестёркой."
+    },
+    "end": {"h": "Закончите вместе", "t": "[[PLAY]] в сессии останавливает всех, и это готовая концовка. Договоритесь, кто нажимает, и пусть он кивнёт за такт. Потом сохрани."}
+   },
+   "mistakes": [
+    "Низ гудит и плавает: бочек или басов двое. Один держит пол, другой глушит свои [[S2]] и [[D1]].",
+    "Темп вдруг прыгнул: у кого-то паттерн со своим `TEMPO`. На странице `PATTERN` верни [[K4]] на темп песни.",
+    "Сосед слышно опаздывает, хотя такт общий. Link ничего не знает о чужих колонках и буферах: задержку исправляют в его программе."
+   ],
+   "more": [
+    "Играйте дольше: по 16 тактов на картину. Скука на двенадцатом такте подскажет, что менять дальше.",
+    "Третий участник берёт шум и эхо. Ему хватит одной дорожки и большого `SPACE`.",
+    "Пусть ноутбук пишет джем десятью входами с одного FM-1, а второй идёт в обычный аудиовход. Лучшие восемь тактов найдутся завтра."
+   ],
+   "takes": {"floor": "Партия первая: ритм и бас", "tune": "Партия вторая: аккорды и мелодия", "result": "Четыре картины: ритм, вместе, мелодия, вместе"}
+  },
+  "es": {
+   "title": "Una jam con varios aparatos",
+   "short": "Una canción para dos: quién lleva el bombo, quién la melodía, cómo cambiar de papel y cómo acabar juntos.",
+   "goal": "Partir un patrón en dos papeles y tocarlo con alguien por Link, cambiando de papel con una tecla.",
+   "lead": "Link pone en común el compás, y la música sale de un acuerdo. La peor jam es la que tiene a todos tocándolo todo. Aquí el patrón de la lección 10 se parte por la mitad: los graves y el ritmo en unas manos, los acordes y la melodía en otras. Cada mitad se sostiene sola, y juntas forman la canción.",
+   "need": ["Otro aparato con Link: una segunda FM-1, un portátil con Live o un teléfono.", "Un mezclador pequeño o dos altavoces: por Link no pasa sonido, cada uno toca por su salida."],
+   "result": "Ocho compases para dos: el ritmo solo, los dos, la melodía sola en la sala, otra vez los dos. En la grabación una sola FM-1 toca ambos papeles. En una jam se turnan dos de la misma manera.",
+   "steps": {
+    "agree": {
+     "h": "Tres acuerdos",
+     "t": "Un minuto de charla salva la noche. Dos bombos discuten aunque vayan perfectamente a tiempo, así que los graves están siempre en unas solas manos.",
+     "pc": ["Quién lleva el bombo y el bajo. Los demás no se meten ahí.", "La tonalidad: la menor.", "El tempo: 132. Lo gira una sola persona, aunque podría cualquiera."]
+    },
+    "all": {"h": "El grupo de los dos", "t": "No hay nada silenciado, y la blanca 8 lo recuerda todo. El orden de las teclas es el de las lecciones 54 y 55: la ocho siempre devuelve la formación completa."},
+    "floor": {"h": "Primer papel: el suelo", "t": "Quita los acordes y la melodía. Quedan el bombo, el bajo, la caja y los charles. Es la blanca 5, y sobre ella se apoya lo demás."},
+    "tune": {
+     "h": "Segundo papel: las paredes",
+     "t": "La formación completa sin el bajo ni la batería. Quedan los acordes de [[S3]] y la melodía de [[S4]], y eso es la blanca 6. Sola suena 7 dB más bajo. Quien la toque sube su propio volumen en el mezclador."
+    },
+    "net": {
+     "h": "Una red para todos",
+     "t": "Sin router, la red la crea una FM-1: `OWN WI-FI`. Los demás entran en ella. Si hay router, todos se ponen en `WI-FI`, como en la lección 59.",
+     "pc": [
+      "Dale a la segunda FM-1 el nombre y la contraseña de tu pantalla desde la página Wi-Fi de este sitio, y ponla en `WI-FI`. Un teléfono o un portátil entra en esa red como en cualquier otra.",
+      "Espera a ver `LINK 1 PEER` en la pantalla. Con dos FM-1 lo mostrarán las dos."
+     ],
+     "tip": "El proyecto ha probado la red propia de la FM-1 en el simulador, y todavía no con aparatos reales. Probadla en casa antes de quedar."
+    },
+    "two": {
+     "h": "Dos papeles",
+     "t": "Prueba tú solo los dos papeles. En una jam pulsas la blanca 5, y tu amigo, en una FM-1 con el mismo patrón, la blanca 6: dos instrumentos tocan una canción. El arranque es común, y la pantalla dice `PLAY AT THE BAR`."
+    },
+    "form": {
+     "h": "Cuatro cuadros",
+     "t": "Ritmo, los dos, melodía, los dos. En el tercero, quien lleva la melodía sube [[K3]] hasta 40, y sin batería la sala se abre. [[EDIT]] con la blanca 3 la quita. Después todos pulsan la blanca 8 antes del compás. En la vuelta siguiente cambiad: el cinco pasa a ser seis."
+    },
+    "end": {"h": "Acabad juntos", "t": "En una sesión [[PLAY]] para a todos, y ahí tenéis un final ya hecho. Acordad quién lo pulsa, y que avise con la cabeza un compás antes. Luego guarda."}
+   },
+   "mistakes": [
+    "Los graves zumban y bailan: hay dos bombos o dos bajos. Uno lleva el suelo, el otro silencia sus [[S2]] y [[D1]].",
+    "El tempo salta de repente: alguien tiene un patrón con su propio `TEMPO`. En la página `PATTERN` devuelve [[K4]] al tempo de la canción.",
+    "Tu vecino llega tarde al oído, aunque el compás sea común. Link no sabe nada de altavoces ni búferes ajenos: el retardo se corrige en su programa."
+   ],
+   "more": [
+    "Tocad más rato: 16 compases por cuadro. El aburrimiento del compás doce os dirá qué cambiar después.",
+    "Un tercer músico se queda con el ruido y el eco. Le basta una pista y mucho `SPACE`.",
+    "Que un portátil grabe la jam por diez entradas desde una FM-1, y la otra vaya a una entrada de audio. Los mejores ocho compases aparecerán mañana."
+   ],
+   "takes": {"floor": "Primer papel: ritmo y bajo", "tune": "Segundo papel: acordes y melodía", "result": "Cuatro cuadros: ritmo, los dos, melodía, los dos"}
+  }
+ }
+}

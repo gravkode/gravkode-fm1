@@ -1,0 +1,307 @@
+{
+ "n": 56,
+ "level": 6,
+ "minutes": 20,
+ "hard": 2,
+ "bpm": 148,
+ "key": "G sharp minor",
+ "from": 54,
+ "steps": [
+  {"id": "cable", "do": []},
+  {"id": "map", "do": ["GLO = PAGE GLO, 1 OF 8", "GLO = PAGE MIDI, 2 OF 8", "GLO = PAGE USB, 3 OF 8", "shot"]},
+  {"id": "check", "do": ["SEL = PAGE MIXER, 1 OF 5", "PLAY = PLAY", "W1 = S1 MUTE", "W2 = S2 MUTE", "W3 = S3 MUTE", "W4 = S4 MUTE", "W5 = D1 MUTE", "W6 = D2 MUTE", "W7 = D3 MUTE", "W8 = D4 MUTE", "PLAY = STOP"]},
+  {"id": "full", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "W8 = MUTE GROUP 4", "[EDIT] W3 = LIVE RESET", "PLAY = PLAY", "wait 4 bars", "PLAY = STOP"]},
+  {"id": "take", "do": ["PLAY = PLAY", "wait 2 bars", "W7 = MUTE GROUP 3", "K3 +60 = SPACE 60", "wait 1 bars", "[EDIT] W3 = LIVE RESET", "W8 = MUTE GROUP 4", "wait 2 bars", "W5 = MUTE GROUP 1", "wait 1 bars", "PLAY = STOP"]},
+  {"id": "grid", "do": []},
+  {"id": "room", "do": ["SAVE = SAVED"]}
+ ],
+ "takes": {
+  "wet": {"after": "room", "do": ["W5", "W9", "W13", "W14", "W15", "W16"], "bars": 4},
+  "dry": {"after": "room", "do": ["W5", "W9", "W13", "W14", "W15", "W16"], "bars": 4, "usb": "S1", "gain": 10},
+  "result": {
+   "after": "room",
+   "do": ["W8"],
+   "bars": 8,
+   "play": [
+    "wait 1.94 bars",
+    "W7",
+    "wait 0.3 bars",
+    "K3 +20",
+    "wait 0.5 bars",
+    "K3 +20",
+    "wait 0.5 bars",
+    "K3 +20",
+    "wait 0.4 bars",
+    "[EDIT] W3",
+    "wait 0.27 bars",
+    "W8",
+    "wait 2.03 bars",
+    "W5",
+    "wait 1 bars",
+    "PLAY",
+    "wait 1.06 bars"
+   ]
+  }
+ },
+ "compare": [["wet", "dry"]],
+ "tries": [{"after": "cable", "do": ["GLO = PAGE GLO, 1 OF 8", "GLO = PAGE MIDI, 2 OF 8", "K2 +1 = MIDI IN CHANNELS"]}, {"after": "cable", "do": ["GLO = PAGE GLO, 1 OF 8", "GLO = PAGE MIDI, 2 OF 8", "GLO = PAGE USB, 3 OF 8", "GLO = PAGE BT, 4 OF 8", "GLO = PAGE LINK, 5 OF 8", "K1 +1 = LINK ON"]}, {"after": "room", "do": ["PLAY = PLAY", "W7 = MUTE GROUP 3", "W8 = MUTE GROUP 4"]}],
+ "text": {
+  "uk": {
+   "title": "Запис восьми доріжок у DAW",
+   "short": "Один USB-кабель, десять входів: готовий мікс і кожна доріжка окремо, рівно по сітці.",
+   "goal": "Записати в DAW готовий мікс і вісім доріжок одним дублем, а потім звести їх як захочеш.",
+   "lead": "Для комп'ютера FM-1 це звукова карта. Входи 1 і 2 несуть готовий мікс з ефектами, входи з 3 по 10 несуть доріжки, кожну сухою. Пиши все одразу: мікс збереже настрій, а доріжки врятують, коли бас вийде надто гучним.",
+   "need": ["Комп'ютер і DAW, яка пише десять входів одразу.", "USB-кабель, який передає дані, а не лише заряджає."],
+   "result": "Виступ іде з ефектами на входах 1 і 2, а поруч лежать вісім сухих доріжок, у які не потрапив чужий звук. Кожну можна правити завтра.",
+   "steps": {
+    "cable": {
+     "h": "Кабель і проєкт",
+     "t": "Цей крок на комп'ютері, драйвер FM-1 не потрібен. Назви пунктів подано для Ableton Live, в інших програмах вони схожі.",
+     "pc": [
+      "З'єднай FM-1 і комп'ютер кабелем.",
+      "У Settings, Audio вибери Input Device: Terykons FM-1, Sample Rate: 44100. Іншої частоти FM-1 не має.",
+      "В Input Config увімкни стереопару 1/2 і моновходи 3–10.",
+      "Зроби дев'ять аудіодоріжок. Перша бере Ext. In 1/2, решта по одному входу з 3 до 10. Monitor скрізь Off: FM-1 ти чуєш напряму.",
+      "Постав темп проєкту 148."
+     ]
+    },
+    "map": {"h": "Хто на якому вході", "t": "Сторінка `USB` нагадує порядок. Крутити тут нічого: десять каналів є завжди. Назви доріжки в DAW так, як тут: завтра ти вже не згадаєш, хто сидить на сьомому."},
+    "check": {
+     "h": "Перевірка на десять секунд",
+     "t": "Запусти патерн і глуши доріжки одну за одною. Індикатори в DAW мають падати в тому самому порядку, від третього входу до десятого. Якщо впали два або не той, входи переплутано.",
+     "pc": ["Увімкни запис на всіх дев'яти доріжках і дивись на індикатори."]
+    },
+    "full": {
+     "h": "Дубль перший: усе без м'ютів",
+     "t": "М'ют на FM-1 пишеться як тиша: чого не зіграно, того потім не дістанеш. Тому спершу запиши повне коло, усі доріжки від початку до кінця. Із нього збереш будь-яке аранжування.",
+     "pc": ["Натисни запис у DAW, а тоді [[PLAY]] на FM-1."],
+     "tip": "Ручка [[MASTER]] на запис не впливає. Слухай так тихо, як хочеш."
+    },
+    "take": {
+     "h": "Дубль другий: виступ",
+     "t": "Тепер зіграй групами з уроку 54. Два такти всього, брейк із `SPACE`, два такти повного міксу, такт барабанів, стоп. Після стопу хай запис іде далі, поки не стихне хвіст.",
+     "pc": ["Пиши в нові кліпи або далі по часу, перший дубль не чіпай."]
+    },
+    "grid": {
+     "h": "Постав на сітку",
+     "t": "Звук доходить до комп'ютера приблизно за 10 мс, і ще трохи додає буфер програми. На 148 BPM це помітно: шістнадцята тут триває близько 100 мс.",
+     "pc": [
+      "Наблизь перший удар бочки на вході 7 і подивись, наскільки він відстав від такту.",
+      "Виділи всі дев'ять записів і посунь їх разом на цю відстань. Поодинці не рухай: між собою вони вже стоять рівно."
+     ]
+    },
+    "room": {
+     "h": "Зведи по-своєму",
+     "t": "Доріжки приходять сухі й у моно: `VOL`, фільтр мікшера й сайдчейн у них є, а панорами, залу й майстра нема. Послухай пару нижче, це один і той самий стеб. Наостанок збережи й на FM-1.",
+     "pc": ["Дай [[S1]] реверберацію й ширину в DAW, а бочку й бас лиши посередині й сухими.", "Порівняй свій мікс із входами 1 і 2. Там орієнтир, до якого завжди можна повернутись."]
+    }
+   },
+   "mistakes": [
+    "Усе звучить подвоєно й порожнисто: ти чуєш і FM-1, і його ж через DAW. Вимкни моніторинг.",
+    "На Mac входи 1 і 2 майже мовчать, а решта пишеться: увімкнено Voice Isolation. У меню мікрофона вгорі екрана вибери Standard.",
+    "Посеред запису зникла секунда: увімкнувся `LINK`, і USB перезапустився. Вмикай Link до запису."
+   ],
+   "more": [
+    "Грай FM-1 із Live: пристрій External Instrument шле ноти на порт Terykons FM-1 і забирає звук із вибраного входу. На сторінці `MIDI` постав `IN` на `CHANNELS`, тоді канал 3 це [[S3]].",
+    "Проведи `FILTER` у `LIVE` під час запису. Він буде тільки на входах 1 і 2, а доріжки лишаться чисті.",
+    "Збережи порожній проєкт як шаблон: наступного разу входи й назви вже стоятимуть на місці."
+   ],
+   "takes": {"wet": "Стеб S1 у міксі, входи 1 і 2", "dry": "Той самий стеб на вході 3: сухий, моно, гучніше на 10 дБ", "result": "Мікс із входів 1 і 2: виступ із кроку 5"}
+  },
+  "en": {
+   "title": "Recording eight tracks into a DAW",
+   "short": "One USB cable, ten inputs: the finished mix and every track by itself, right on the grid.",
+   "goal": "Record the finished mix and eight tracks into a DAW in one take, then mix them the way you like.",
+   "lead": "To a computer the FM-1 is a sound card. Inputs 1 and 2 carry the finished mix with its effects, inputs 3 to 10 carry the tracks, each one dry. Record them all at once: the mix keeps the mood, and the tracks save you when the bass turns out too loud.",
+   "need": ["A computer and a DAW that records ten inputs at once.", "A USB cable that carries data as well as power."],
+   "result": "The performance sits on inputs 1 and 2 with its effects, and beside it lie eight dry tracks with nothing else leaking into them. Any of them can be fixed tomorrow.",
+   "steps": {
+    "cable": {
+     "h": "The cable and the project",
+     "t": "This step is on the computer, and the FM-1 needs no driver. The names are those of Ableton Live; in other programs they are similar.",
+     "pc": [
+      "Connect the FM-1 to the computer.",
+      "In Settings, Audio choose Input Device: Terykons FM-1, Sample Rate: 44100. The FM-1 has no other rate.",
+      "In Input Config enable the stereo pair 1/2 and the mono inputs 3–10.",
+      "Make nine audio tracks. The first takes Ext. In 1/2, the others take one input each, from 3 to 10. Monitor is Off everywhere: you hear the FM-1 directly.",
+      "Set the tempo of the project to 148."
+     ]
+    },
+    "map": {
+     "h": "Who is on which input",
+     "t": "The `USB` page is a reminder of the order. There is nothing to turn: the ten channels are always there. Name the tracks in the DAW the same way, because tomorrow you will not remember who sits on number seven."
+    },
+    "check": {
+     "h": "A ten-second check",
+     "t": "Start the pattern and mute the tracks one after another. The meters in the DAW should drop in the same order, from input three to input ten. If two of them fall, or the wrong one, the inputs are mixed up.",
+     "pc": ["Arm all nine tracks and watch the meters."]
+    },
+    "full": {
+     "h": "Take one: no mutes at all",
+     "t": "A mute on the FM-1 is recorded as silence: what was not played cannot be brought back later. So first record a full round, every track from start to end. Any arrangement can be cut out of it.",
+     "pc": ["Press record in the DAW, then [[PLAY]] on the FM-1."],
+     "tip": "The [[MASTER]] knob does not touch the recording. Listen as quietly as you like."
+    },
+    "take": {
+     "h": "Take two: the performance",
+     "t": "Now play the groups of lesson 54. Two bars of everything, a break with `SPACE`, two bars of the full mix, a bar of drums, stop. After the stop let the recording run until the tail has died away.",
+     "pc": ["Record into new clips or further along the timeline, and leave take one alone."]
+    },
+    "grid": {
+     "h": "Put it on the grid",
+     "t": "Sound needs about 10 ms to reach the computer, and the program's buffer adds a little more. At 148 BPM you notice that: a sixteenth lasts about 100 ms here.",
+     "pc": [
+      "Zoom in on the first hit of the kick, input 7, and see how far behind the bar it lies.",
+      "Select all nine recordings and move them together by that distance. Never one alone: among themselves they are already in time."
+     ]
+    },
+    "room": {
+     "h": "Mix it your way",
+     "t": "The tracks arrive dry and mono: `VOL`, the mixer's filter and the sidechain are in them, while pan, the hall and the master are not. Listen to the pair below, it is one and the same stab. Last of all, save on the FM-1 too.",
+     "pc": ["Give [[S1]] some reverb and width in the DAW, and keep the kick and the bass dry and in the middle.", "Compare your mix with inputs 1 and 2. That is the reference you can always come back to."]
+    }
+   },
+   "mistakes": [
+    "Everything sounds doubled and hollow: you hear the FM-1 and the same FM-1 through the DAW. Turn monitoring off.",
+    "On a Mac inputs 1 and 2 are almost silent while the rest record: Voice Isolation is on. In the microphone menu at the top of the screen choose Standard.",
+    "A second is missing in the middle of the recording: `LINK` was switched on and USB restarted. Switch Link on before you record."
+   ],
+   "more": [
+    "Play the FM-1 from Live: the device External Instrument sends notes to the Terykons FM-1 port and takes the sound back from the input you choose. On the `MIDI` page set `IN` to `CHANNELS`, and channel 3 is [[S3]].",
+    "Ride `FILTER` in `LIVE` while you record. It will be on inputs 1 and 2 only, and the tracks stay clean.",
+    "Save the empty project as a template: next time the inputs and the names are already in place."
+   ],
+   "takes": {"wet": "The S1 stab in the mix, inputs 1 and 2", "dry": "The same stab on input 3: dry, mono, 10 dB louder", "result": "The mix from inputs 1 and 2: the performance of step 5"}
+  },
+  "ru": {
+   "title": "Запись восьми дорожек в DAW",
+   "short": "Один USB-кабель, десять входов: готовый микс и каждая дорожка отдельно, ровно по сетке.",
+   "goal": "Записать в DAW готовый микс и восемь дорожек одним дублем, а потом свести их как захочешь.",
+   "lead": "Для компьютера FM-1 это звуковая карта. Входы 1 и 2 несут готовый микс с эффектами, входы с 3 по 10 несут дорожки, каждую сухой. Пиши всё сразу: микс сохранит настроение, а дорожки спасут, когда бас выйдет слишком громким.",
+   "need": ["Компьютер и DAW, которая пишет десять входов сразу.", "USB-кабель, который передаёт данные, а не только заряжает."],
+   "result": "Выступление лежит на входах 1 и 2 с эффектами, а рядом восемь сухих дорожек, в которые не попал чужой звук. Каждую можно править завтра.",
+   "steps": {
+    "cable": {
+     "h": "Кабель и проект",
+     "t": "Этот шаг на компьютере, драйвер FM-1 не нужен. Названия пунктов даны для Ableton Live, в других программах они похожи.",
+     "pc": [
+      "Соедини FM-1 и компьютер кабелем.",
+      "В Settings, Audio выбери Input Device: Terykons FM-1, Sample Rate: 44100. Другой частоты у FM-1 нет.",
+      "В Input Config включи стереопару 1/2 и моновходы 3–10.",
+      "Сделай девять аудиодорожек. Первая берёт Ext. In 1/2, остальные по одному входу с 3 до 10. Monitor везде Off: FM-1 ты слышишь напрямую.",
+      "Поставь темп проекта 148."
+     ]
+    },
+    "map": {
+     "h": "Кто на каком входе",
+     "t": "Страница `USB` напоминает порядок. Крутить здесь нечего: десять каналов есть всегда. Назови дорожки в DAW так же, потому что завтра ты уже не вспомнишь, кто сидит на седьмом."
+    },
+    "check": {
+     "h": "Проверка на десять секунд",
+     "t": "Запусти паттерн и глуши дорожки одну за другой. Индикаторы в DAW должны падать в том же порядке, от третьего входа до десятого. Если упали два или не тот, входы перепутаны.",
+     "pc": ["Включи запись на всех девяти дорожках и смотри на индикаторы."]
+    },
+    "full": {
+     "h": "Дубль первый: всё без мьютов",
+     "t": "Мьют на FM-1 пишется как тишина: чего не сыграно, того потом не достанешь. Поэтому сначала запиши полный круг, все дорожки от начала до конца. Из него соберёшь любую аранжировку.",
+     "pc": ["Нажми запись в DAW, а потом [[PLAY]] на FM-1."],
+     "tip": "Ручка [[MASTER]] на запись не влияет. Слушай так тихо, как хочешь."
+    },
+    "take": {
+     "h": "Дубль второй: выступление",
+     "t": "Теперь сыграй группами из урока 54. Два такта всего, брейк со `SPACE`, два такта полного микса, такт барабанов, стоп. После стопа пусть запись идёт дальше, пока не стихнет хвост.",
+     "pc": ["Пиши в новые клипы или дальше по времени, первый дубль не трогай."]
+    },
+    "grid": {
+     "h": "Поставь на сетку",
+     "t": "Звук доходит до компьютера примерно за 10 мс, и ещё немного добавляет буфер программы. На 148 BPM это заметно: шестнадцатая здесь длится около 100 мс.",
+     "pc": [
+      "Приблизь первый удар бочки на входе 7 и посмотри, насколько он отстал от такта.",
+      "Выдели все девять записей и сдвинь их вместе на это расстояние. Поодиночке не двигай: между собой они уже стоят ровно."
+     ]
+    },
+    "room": {
+     "h": "Сведи по-своему",
+     "t": "Дорожки приходят сухие и в моно: `VOL`, фильтр микшера и сайдчейн в них есть, а панорамы, зала и мастера нет. Послушай пару ниже, это один и тот же стеб. Напоследок сохрани и на FM-1.",
+     "pc": ["Дай [[S1]] реверберацию и ширину в DAW, а бочку и бас оставь посередине и сухими.", "Сравни свой микс со входами 1 и 2. Там ориентир, к которому всегда можно вернуться."]
+    }
+   },
+   "mistakes": [
+    "Всё звучит удвоенно и пусто: ты слышишь и FM-1, и его же через DAW. Выключи мониторинг.",
+    "На Mac входы 1 и 2 почти молчат, а остальные пишутся: включён Voice Isolation. В меню микрофона вверху экрана выбери Standard.",
+    "Посреди записи пропала секунда: включился `LINK`, и USB перезапустился. Включай Link до записи."
+   ],
+   "more": [
+    "Играй на FM-1 из Live: устройство External Instrument шлёт ноты на порт Terykons FM-1 и забирает звук с выбранного входа. На странице `MIDI` поставь `IN` на `CHANNELS`, тогда канал 3 это [[S3]].",
+    "Проведи `FILTER` в `LIVE` во время записи. Он будет только на входах 1 и 2, а дорожки останутся чистыми.",
+    "Сохрани пустой проект как шаблон: в следующий раз входы и названия уже будут на месте."
+   ],
+   "takes": {"wet": "Стеб S1 в миксе, входы 1 и 2", "dry": "Тот же стеб на входе 3: сухой, моно, громче на 10 дБ", "result": "Микс со входов 1 и 2: выступление из шага 5"}
+  },
+  "es": {
+   "title": "Grabar ocho pistas en un DAW",
+   "short": "Un cable USB, diez entradas: la mezcla acabada y cada pista por separado, justo sobre la rejilla.",
+   "goal": "Grabar en el DAW la mezcla acabada y ocho pistas en una sola toma, y luego mezclarlas a tu manera.",
+   "lead": "Para el ordenador, la FM-1 es una tarjeta de sonido. Las entradas 1 y 2 llevan la mezcla acabada con sus efectos, las entradas 3 a 10 llevan las pistas, cada una seca. Grábalo todo a la vez: la mezcla guarda el ambiente, y las pistas te salvan cuando el bajo sale demasiado fuerte.",
+   "need": ["Un ordenador y un DAW que grabe diez entradas a la vez.", "Un cable USB que lleve datos además de corriente."],
+   "result": "La actuación queda en las entradas 1 y 2 con sus efectos, y al lado hay ocho pistas secas en las que no se cuela nada más. Mañana puedes arreglar cualquiera.",
+   "steps": {
+    "cable": {
+     "h": "El cable y el proyecto",
+     "t": "Este paso es en el ordenador, y la FM-1 no necesita driver. Los nombres son los de Ableton Live; en otros programas se parecen.",
+     "pc": [
+      "Conecta la FM-1 al ordenador.",
+      "En Settings, Audio elige Input Device: Terykons FM-1, Sample Rate: 44100. La FM-1 no tiene otra frecuencia.",
+      "En Input Config activa el par estéreo 1/2 y las entradas mono 3–10.",
+      "Crea nueve pistas de audio. La primera toma Ext. In 1/2, las demás una entrada cada una, de la 3 a la 10. Monitor en Off en todas: a la FM-1 la oyes directamente.",
+      "Pon el tempo del proyecto a 148."
+     ]
+    },
+    "map": {
+     "h": "Quién está en cada entrada",
+     "t": "La página `USB` recuerda el orden. No hay nada que girar: los diez canales están siempre. Pon los mismos nombres a las pistas del DAW, porque mañana no te acordarás de quién ocupa la siete."
+    },
+    "check": {
+     "h": "Una prueba de diez segundos",
+     "t": "Arranca el patrón y silencia las pistas una tras otra. Los medidores del DAW deben caer en el mismo orden, de la entrada tres a la diez. Si caen dos, o la que no toca, las entradas están cruzadas.",
+     "pc": ["Arma las nueve pistas y mira los medidores."]
+    },
+    "full": {
+     "h": "Primera toma: sin ningún mute",
+     "t": "Un mute en la FM-1 se graba como silencio: lo que no ha sonado no se puede recuperar después. Así que graba primero una vuelta completa, con todas las pistas de principio a fin. De ahí sale cualquier arreglo.",
+     "pc": ["Pulsa grabar en el DAW y luego [[PLAY]] en la FM-1."],
+     "tip": "El mando [[MASTER]] no afecta a la grabación. Escucha tan bajo como quieras."
+    },
+    "take": {
+     "h": "Segunda toma: la actuación",
+     "t": "Ahora toca los grupos de la lección 54. Dos compases de todo, un corte con `SPACE`, dos compases de mezcla completa, uno de batería y parada. Después de parar, deja correr la grabación hasta que se apague la cola.",
+     "pc": ["Graba en clips nuevos o más adelante en el tiempo, y no toques la primera toma."]
+    },
+    "grid": {
+     "h": "Ponlo sobre la rejilla",
+     "t": "El sonido tarda unos 10 ms en llegar al ordenador, y el búfer del programa añade un poco más. A 148 BPM se nota: aquí una semicorchea dura unos 100 ms.",
+     "pc": [
+      "Amplía el primer golpe del bombo, entrada 7, y mira cuánto se retrasa respecto al compás.",
+      "Selecciona las nueve grabaciones y muévelas juntas esa distancia. Nunca una sola: entre ellas ya están a tiempo."
+     ]
+    },
+    "room": {
+     "h": "Mézclalo a tu manera",
+     "t": "Las pistas llegan secas y en mono: llevan `VOL`, el filtro del mezclador y el sidechain, pero no el panorama, la sala ni el máster. Escucha la pareja de abajo, es el mismo stab. Por último, guarda también en la FM-1.",
+     "pc": ["Dale a [[S1]] reverb y anchura en el DAW, y deja el bombo y el bajo secos y en el centro.", "Compara tu mezcla con las entradas 1 y 2. Es la referencia a la que siempre puedes volver."]
+    }
+   },
+   "mistakes": [
+    "Todo suena doblado y hueco: oyes la FM-1 y otra vez la FM-1 a través del DAW. Apaga la monitorización.",
+    "En un Mac las entradas 1 y 2 casi no suenan y las demás sí se graban: está activado Voice Isolation. En el menú del micrófono, arriba en la pantalla, elige Standard.",
+    "Falta un segundo en mitad de la grabación: se activó `LINK` y el USB se reinició. Activa Link antes de grabar."
+   ],
+   "more": [
+    "Toca la FM-1 desde Live: el dispositivo External Instrument envía notas al puerto Terykons FM-1 y recoge el sonido de la entrada que elijas. En la página `MIDI` pon `IN` en `CHANNELS`, y el canal 3 es [[S3]].",
+    "Mueve `FILTER` en `LIVE` mientras grabas. Solo estará en las entradas 1 y 2, y las pistas quedarán limpias.",
+    "Guarda el proyecto vacío como plantilla: la próxima vez las entradas y los nombres ya estarán en su sitio."
+   ],
+   "takes": {"wet": "El stab de S1 en la mezcla, entradas 1 y 2", "dry": "El mismo stab en la entrada 3: seco, mono, 10 dB más fuerte", "result": "La mezcla de las entradas 1 y 2: la actuación del paso 5"}
+  }
+ }
+}

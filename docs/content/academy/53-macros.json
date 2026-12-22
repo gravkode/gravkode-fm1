@@ -1,0 +1,256 @@
+{
+ "n": 53,
+ "level": 6,
+ "minutes": 16,
+ "hard": 3,
+ "bpm": 134,
+ "key": "G sharp minor",
+ "from": null,
+ "steps": [
+  {"id": "copy", "do": ["[HOME] W5 = PATTERN 5", "[HOME] OCT- = COPY PATTERN 5", "[HOME] W7 = PATTERN 7", "[HOME] OCT+ OCT+ = PASTE P5 INTO P7"]},
+  {"id": "factory", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "PLAY = PLAY", "K4 +100 = HEAT 100", "wait 2 bars", "[EDIT] W3 = LIVE RESET"]},
+  {"id": "acid", "do": ["W4 = PAGE MAP, 2 OF 2", "K1 +3 = MACRO 4", "K4 -70 = DEPTH 15", "K2 +2 = SLOT 3", "K3 +52 = TARGET S1 RES", "K4 +45 = DEPTH 45", "shot"]},
+  {"id": "hat", "do": ["K2 +1 = SLOT 4", "K3 +7 = TARGET D4 VOL", "K4 +20 = DEPTH 20", "W4 = PAGE LIVE, 1 OF 2", "K4 +100 = HEAT 100", "wait 2 bars", "[EDIT] W3 = LIVE RESET"]},
+  {"id": "space", "do": ["W4 = PAGE MAP, 2 OF 2", "K1 -1 = MACRO 3", "K2 -3 = SLOT 1", "K4 -25 = DEPTH 40", "K2 +2 = SLOT 3", "K3 +8 = TARGET S1 SEND", "K4 +50 = DEPTH 50"]},
+  {"id": "kick", "do": ["K2 +1 = SLOT 4", "K3 +4 = TARGET D1 VOL", "K4 -40 = DEPTH -40", "shot", "W4 = PAGE LIVE, 1 OF 2"]},
+  {"id": "ride", "do": ["K4 +100 = HEAT 100", "wait 1 bars", "K3 +80 = SPACE 80", "wait 1 bars", "[EDIT] W3 = LIVE RESET", "wait 2 bars"]},
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "factory": {"after": "copy", "do": ["[HOME] SEL", "K4 +100"], "bars": 4},
+  "own": {"after": "save", "do": ["K4 +100"], "bars": 4},
+  "result": {
+   "after": "save",
+   "bars": 8,
+   "play": [
+    "wait 1 bars",
+    "K4 +17",
+    "wait 0.5 bars",
+    "K4 +17",
+    "wait 0.5 bars",
+    "K4 +16",
+    "wait 0.5 bars",
+    "K4 +17",
+    "wait 0.5 bars",
+    "K4 +17",
+    "wait 0.5 bars",
+    "K4 +16",
+    "wait 0.5 bars",
+    "K3 +20",
+    "wait 0.5 bars",
+    "K3 +20",
+    "wait 0.5 bars",
+    "K3 +20",
+    "wait 0.5 bars",
+    "K3 +20",
+    "wait 0.46 bars",
+    "[EDIT] W3",
+    "wait 2.04 bars"
+   ]
+  }
+ },
+ "compare": [["factory", "own"]],
+ "tries": [
+  {"after": "acid", "do": ["K2 +1 = SLOT 4", "K3 +1 = TARGET S2 VOL", "K3 -1 = TARGET S1 VOL"]},
+  {"after": "kick", "do": ["W4 = PAGE MAP, 2 OF 2", "K4 -60 = DEPTH -100"]},
+  {"after": "kick", "do": ["W4 = PAGE MAP, 2 OF 2", "K1 -1 = MACRO 2", "K2 -2 = SLOT 2", "K3 +56 = TARGET HALL", "K4 +30 = DEPTH 30"]},
+  {"after": "kick", "do": ["W4 = PAGE MAP, 2 OF 2", "K1 -2 = MACRO 1", "K2 -3 = SLOT 1", "K3 +38 = TARGET D3 DECAY", "K4 +40 = DEPTH 40", "W4 = PAGE LIVE, 1 OF 2", "K1 +100 = MORPH 100"]},
+  {"after": "kick", "do": ["[EDIT] W13 W13 = LIVE SET ACID TECHNO", "[EDIT] W16 = LIVE SET AS BEFORE"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Програмування макросів",
+   "short": "Дві ручки, зроблені під один трек: `HEAT` розпікає кислоту, `SPACE` кидає її в луну й відсуває бочку.",
+   "goal": "Перебудувати `HEAT` і `SPACE` під кислотний трек і зіграти ними вісім тактів.",
+   "lead": "Макрос це одна ручка, яка рухає кілька. У `LIVE` їх чотири, і в кожної чотири слоти: що рухати й наскільки. Заводські годяться всьому потроху. Свої знають, де в цьому треку кислота, а де бочка, яку чіпати не можна.",
+   "result": "`HEAT` на повну тепер додає крику кислотній лінії, а бочка зберігає удар. `SPACE` відправляє лінію в луну й тим часом прибирає бочку назад. Вісім тактів виступу тримаються на трьох рухах.",
+   "steps": {
+    "copy": {"h": "Візьми кислотний трек", "t": "Демо `ACID TECHNO` стоїть у п'ятому патерні. Скопіюй його в сьомий: звуки, мікшер, ефекти й темп 134 переїдуть разом із нотами, а п'ятий лишиться цілий."},
+    "factory": {
+     "h": "Почуй заводський HEAT",
+     "t": "[[HOME+SEL]] відкриває `LIVE`. Докрути [[K4]] до 100: мікс стає на півтора децибела гучніший, а піки падають на 5 дБ. Удару вже нема, є стіна. Заводський `HEAT` тисне тільки на майстер, тобто на все одразу. [[EDIT]] і біла 3 ставить ручки в спокій."
+    },
+    "acid": {
+     "h": "Жар для лінії",
+     "t": "Біла 4 відкриває `MAP`. [[K1]] вибирає макрос, [[K2]] слот, [[K3]] ціль, [[K4]] глибину. `DRIVE` майстра зменш до 15. У третій слот постав `S1 RES` з глибиною 45: тепер ця ручка піднімає резонанс самої лінії.",
+     "tip": "`TARGET` має 64 цілі. Спершу йдуть гучності всіх доріжок, тоді посили й панорами, далі звук, ефекти й майстер."
+    },
+    "hat": {
+     "h": "Хет у компанію",
+     "t": "Порожній слот вимкнений: на екрані `OFF`. Вибери `D4 VOL` і дай 20, хай відкритий хет росте разом із лінією. Перевір на 100: лінія вище 3 кГц гучніша на 6 дБ, а піки міксу впали лише на 1."
+    },
+    "space": {
+     "h": "Луна для лінії",
+     "t": "Третій макрос це `SPACE`. Зал у першому слоті зменш із 65 до 40: на 134 BPM довгий хвіст змазує ноти. `SPACE` тягне лише доріжки, у яких є `SEND`, а в лінії він 14. Тому третій слот: `S1 SEND`, глибина 50."
+    },
+    "kick": {
+     "h": "Бочка відступає",
+     "t": "Четвертий слот: `D1 VOL`, глибина −40. Мінус означає, що одне росте, а друге тим часом меншає. На 100 бочка тихіша на 9 дБ, її сайдчейн слабшає, і бас сам заповнює низ."
+    },
+    "ride": {
+     "h": "Зіграй",
+     "t": "`HEAT` до 100, `SPACE` до 80, і на першу долю [[EDIT]] з білою 3. Обидва макроси зникають разом, грув стає сухий і повний. На записі `HEAT` росте три такти, `SPACE` два, а повернення триває ще два."
+    },
+    "save": {"h": "Збережи", "t": "Зупини й збережи. Слоти спільні для всіх патернів, тож ці дві ручки вже твої всюди, де на [[S1]] грає щось гостре."}
+   },
+   "mistakes": [
+    "Крутиш `DEPTH`, а міняється гучність [[S1]]: новий слот стоїть на `S1 VOL`. Спершу ціль, тоді глибина.",
+    "На 100 бочка зникає зовсім: глибина в неї −100. На сцені ти точно докрутиш до краю, тому перевіряй там кожен макрос.",
+    "Макрос нічого не додає: ціль уже на 100, вище їй нікуди. Лиши в міксі місце, куди рости."
+   ],
+   "more": [
+    "Дай `FILTER` другий слот, `HALL` 30. Праворуч від середини зал росте, ліворуч меншає: там глибини міняють знак.",
+    "Поки сцен A і B не записано, `MORPH` це вільний четвертий макрос. Спробуй `D3 DECAY` 40, і хети довшатимуть.",
+    "До цього демо є готовий сет: [[EDIT]] і двічі біла 13. Подивись у `MAP`, які слоти вибрано там. [[EDIT]] і біла 16 повертає твої."
+   ],
+   "takes": {"factory": "HEAT на 100, заводський", "own": "HEAT на 100, твій", "result": "Вісім тактів: HEAT, SPACE, повернення"}
+  },
+  "en": {
+   "title": "Programming your macros",
+   "short": "Two knobs made for one track: `HEAT` sets the acid on fire, `SPACE` throws it into the echo and moves the kick back.",
+   "goal": "Rebuild `HEAT` and `SPACE` for an acid track and play eight bars with them.",
+   "lead": "A macro is one knob that moves several. `LIVE` has four, each with four slots: what to move and how far. The factory ones suit everything a little. Yours know where the acid is in this track, and where the kick is that nobody may touch.",
+   "result": "`HEAT` all the way up now makes the acid line scream while the kick keeps its punch. `SPACE` sends the line into the echo and takes the kick back meanwhile. Eight bars of performance rest on three moves.",
+   "steps": {
+    "copy": {
+     "h": "Take an acid track",
+     "t": "The demo `ACID TECHNO` sits in pattern five. Copy it into the seventh: sounds, mixer, effects and the tempo of 134 move along with the notes, and the fifth stays whole."
+    },
+    "factory": {
+     "h": "Hear the factory HEAT",
+     "t": "[[HOME+SEL]] opens `LIVE`. Turn [[K4]] up to 100: the mix gets a decibel and a half louder and its peaks fall by 5 dB. The punch is gone, what is left is a wall. The factory `HEAT` leans on the master alone, on everything at once. [[EDIT]] with white 3 puts the knobs at rest."
+    },
+    "acid": {
+     "h": "Heat for the line",
+     "t": "White 4 opens `MAP`. [[K1]] picks the macro, [[K2]] the slot, [[K3]] the target, [[K4]] the depth. Bring the master's `DRIVE` down to 15. Put `S1 RES` into slot three with a depth of 45: this knob now lifts the resonance of the line itself.",
+     "tip": "`TARGET` has 64 places. The levels of all tracks come first, then sends and pans, then the sound, the effects and the master."
+    },
+    "hat": {
+     "h": "A hat for company",
+     "t": "An empty slot is off: the screen says `OFF`. Choose `D4 VOL` and give it 20, so the open hat grows with the line. Check it at 100: above 3 kHz the line is 6 dB louder, and the peaks of the mix have dropped by only 1."
+    },
+    "space": {
+     "h": "Echo for the line",
+     "t": "The third macro is `SPACE`. Take the hall in slot one from 65 down to 40: at 134 BPM a long tail smears the notes. `SPACE` pulls only the tracks that have some `SEND`, and the line has 14. Hence slot three: `S1 SEND`, depth 50."
+    },
+    "kick": {
+     "h": "The kick steps back",
+     "t": "Slot four: `D1 VOL`, depth −40. Minus means that one thing grows while another shrinks. At 100 the kick is 9 dB softer, its sidechain lets go, and the bass fills the bottom by itself."
+    },
+    "ride": {
+     "h": "Play it",
+     "t": "`HEAT` to 100, `SPACE` to 80, and on the first beat [[EDIT]] with white 3. Both macros vanish together, and the groove is dry and full again. In the recording `HEAT` climbs for three bars, `SPACE` for two, and the return has two more."
+    },
+    "save": {"h": "Save it", "t": "Stop and save. All patterns share the slots, so these two knobs are yours wherever [[S1]] plays something sharp."}
+   },
+   "mistakes": [
+    "You turn `DEPTH` and the level of [[S1]] changes: a new slot stands on `S1 VOL`. First the target, then the depth.",
+    "At 100 the kick is gone altogether: its depth is −100. On stage you will certainly turn all the way, so test every macro there.",
+    "A macro adds nothing: its target is at 100 already and has nowhere to go. Leave room in the mix for growing."
+   ],
+   "more": [
+    "Give `FILTER` a second slot, `HALL` 30. Right of the centre the hall grows, left of it it shrinks: there the depths change sign.",
+    "As long as scenes A and B are not captured, `MORPH` is a free fourth macro. Try `D3 DECAY` 40, and the hats get longer.",
+    "This demo has a ready set: [[EDIT]] with white 13 twice. See in `MAP` which slots it uses. [[EDIT]] with white 16 brings yours back."
+   ],
+   "takes": {"factory": "HEAT at 100, the factory one", "own": "HEAT at 100, yours", "result": "Eight bars: HEAT, SPACE, the return"}
+  },
+  "ru": {
+   "title": "Программирование макросов",
+   "short": "Две ручки, сделанные под один трек: `HEAT` раскаляет кислоту, `SPACE` бросает её в эхо и отодвигает бочку.",
+   "goal": "Перестроить `HEAT` и `SPACE` под кислотный трек и сыграть ими восемь тактов.",
+   "lead": "Макрос это одна ручка, которая двигает несколько. В `LIVE` их четыре, и у каждой четыре слота: что двигать и насколько. Заводские подходят всему понемногу. Свои знают, где в этом треке кислота, а где бочка, которую трогать нельзя.",
+   "result": "`HEAT` на полную теперь добавляет крика кислотной линии, а бочка сохраняет удар. `SPACE` отправляет линию в эхо и тем временем убирает бочку назад. Восемь тактов выступления держатся на трёх движениях.",
+   "steps": {
+    "copy": {"h": "Возьми кислотный трек", "t": "Демо `ACID TECHNO` стоит в пятом паттерне. Скопируй его в седьмой: звуки, микшер, эффекты и темп 134 переедут вместе с нотами, а пятый останется цел."},
+    "factory": {
+     "h": "Услышь заводской HEAT",
+     "t": "[[HOME+SEL]] открывает `LIVE`. Доведи [[K4]] до 100: микс становится на полтора децибела громче, а пики падают на 5 дБ. Удара уже нет, есть стена. Заводской `HEAT` давит только на мастер, то есть на всё сразу. [[EDIT]] и белая 3 ставит ручки в покой."
+    },
+    "acid": {
+     "h": "Жар для линии",
+     "t": "Белая 4 открывает `MAP`. [[K1]] выбирает макрос, [[K2]] слот, [[K3]] цель, [[K4]] глубину. `DRIVE` мастера убавь до 15. В третий слот поставь `S1 RES` с глубиной 45: теперь эта ручка поднимает резонанс самой линии.",
+     "tip": "У `TARGET` 64 цели. Сначала идут громкости всех дорожек, затем посылы и панорамы, дальше звук, эффекты и мастер."
+    },
+    "hat": {
+     "h": "Хэт за компанию",
+     "t": "Пустой слот выключен: на экране `OFF`. Выбери `D4 VOL` и дай 20, пусть открытый хэт растёт вместе с линией. Проверь на 100: линия выше 3 кГц громче на 6 дБ, а пики микса упали только на 1."
+    },
+    "space": {
+     "h": "Эхо для линии",
+     "t": "Третий макрос это `SPACE`. Зал в первом слоте убавь с 65 до 40: на 134 BPM длинный хвост смазывает ноты. `SPACE` тянет только дорожки, у которых есть `SEND`, а у линии он 14. Поэтому третий слот: `S1 SEND`, глубина 50."
+    },
+    "kick": {
+     "h": "Бочка отступает",
+     "t": "Четвёртый слот: `D1 VOL`, глубина −40. Минус значит, что одно растёт, а другое тем временем убывает. На 100 бочка тише на 9 дБ, её сайдчейн слабеет, и бас сам заполняет низ."
+    },
+    "ride": {
+     "h": "Сыграй",
+     "t": "`HEAT` до 100, `SPACE` до 80, и на первую долю [[EDIT]] с белой 3. Оба макроса исчезают вместе, грув снова сухой и полный. На записи `HEAT` растёт три такта, `SPACE` два, и ещё два длится возвращение."
+    },
+    "save": {"h": "Сохрани", "t": "Останови и сохрани. Слоты общие для всех паттернов, так что эти две ручки твои везде, где на [[S1]] играет что-то острое."}
+   },
+   "mistakes": [
+    "Крутишь `DEPTH`, а меняется громкость [[S1]]: новый слот стоит на `S1 VOL`. Сначала цель, потом глубина.",
+    "На 100 бочка пропадает совсем: глубина у неё −100. На сцене ты точно докрутишь до края, поэтому проверяй там каждый макрос.",
+    "Макрос ничего не добавляет: цель уже на 100, выше ей некуда. Оставь в миксе место, куда расти."
+   ],
+   "more": [
+    "Дай `FILTER` второй слот, `HALL` 30. Вправо от середины зал растёт, влево убывает: там глубины меняют знак.",
+    "Пока сцены A и B не записаны, `MORPH` это свободный четвёртый макрос. Попробуй `D3 DECAY` 40, и хэты станут длиннее.",
+    "К этому демо есть готовый сет: [[EDIT]] и дважды белая 13. Посмотри в `MAP`, какие слоты выбраны там. [[EDIT]] и белая 16 возвращает твои."
+   ],
+   "takes": {"factory": "HEAT на 100, заводской", "own": "HEAT на 100, твой", "result": "Восемь тактов: HEAT, SPACE, возвращение"}
+  },
+  "es": {
+   "title": "Programar tus macros",
+   "short": "Dos mandos hechos para un solo tema: `HEAT` pone el ácido al rojo, `SPACE` lo lanza al eco y aparta el bombo.",
+   "goal": "Rehacer `HEAT` y `SPACE` para un tema ácido y tocar ocho compases con ellos.",
+   "lead": "Una macro es un mando que mueve varios. En `LIVE` hay cuatro, cada una con cuatro huecos: qué mover y cuánto. Las de fábrica le van un poco a todo. Las tuyas saben dónde está el ácido en este tema y dónde el bombo que nadie debe tocar.",
+   "result": "`HEAT` a tope hace gritar ahora a la línea ácida, y el bombo conserva la pegada. `SPACE` manda la línea al eco y mientras tanto echa el bombo atrás. Ocho compases de actuación se apoyan en tres gestos.",
+   "steps": {
+    "copy": {
+     "h": "Coge un tema ácido",
+     "t": "La demo `ACID TECHNO` está en el patrón cinco. Cópiala en el siete: los sonidos, el mezclador, los efectos y el tempo de 134 viajan con las notas, y el cinco sigue entero."
+    },
+    "factory": {
+     "h": "Oye el HEAT de fábrica",
+     "t": "[[HOME+SEL]] abre `LIVE`. Lleva [[K4]] a 100: la mezcla sube un decibelio y medio y sus picos caen 5 dB. Ya no hay pegada, hay un muro. El `HEAT` de fábrica aprieta solo el máster, es decir, todo a la vez. [[EDIT]] con la blanca 3 deja los mandos en reposo."
+    },
+    "acid": {
+     "h": "Calor para la línea",
+     "t": "La blanca 4 abre `MAP`. [[K1]] elige la macro, [[K2]] el hueco, [[K3]] el destino, [[K4]] la profundidad. Baja el `DRIVE` del máster a 15. En el hueco tres pon `S1 RES` con profundidad 45: ahora este mando sube la resonancia de la propia línea.",
+     "tip": "`TARGET` tiene 64 destinos. Primero van los volúmenes de todas las pistas, luego los envíos y el panorama, después el sonido, los efectos y el máster."
+    },
+    "hat": {
+     "h": "Un charles de compañía",
+     "t": "Un hueco vacío está apagado: la pantalla dice `OFF`. Elige `D4 VOL` y dale 20, para que el charles abierto crezca con la línea. Pruébalo a 100: por encima de 3 kHz la línea suena 6 dB más, y los picos de la mezcla solo han bajado 1."
+    },
+    "space": {
+     "h": "Eco para la línea",
+     "t": "La tercera macro es `SPACE`. Baja la sala del primer hueco de 65 a 40: a 134 BPM una cola larga emborrona las notas. `SPACE` solo tira de las pistas que tienen algo de `SEND`, y la línea tiene 14. De ahí el hueco tres: `S1 SEND`, profundidad 50."
+    },
+    "kick": {
+     "h": "El bombo se aparta",
+     "t": "Hueco cuatro: `D1 VOL`, profundidad −40. El menos significa que una cosa crece mientras otra mengua. A 100 el bombo suena 9 dB más bajo, su sidechain afloja y el bajo llena los graves por su cuenta."
+    },
+    "ride": {
+     "h": "Tócalo",
+     "t": "`HEAT` a 100, `SPACE` a 80, y en el primer tiempo [[EDIT]] con la blanca 3. Las dos macros desaparecen juntas y el groove vuelve seco y entero. En la grabación `HEAT` sube tres compases, `SPACE` dos, y la vuelta dura otros dos."
+    },
+    "save": {"h": "Guárdalo", "t": "Para y guarda. Los huecos son comunes a todos los patrones, así que estos dos mandos son tuyos dondequiera que [[S1]] toque algo afilado."}
+   },
+   "mistakes": [
+    "Giras `DEPTH` y cambia el volumen de [[S1]]: un hueco nuevo apunta a `S1 VOL`. Primero el destino, luego la profundidad.",
+    "A 100 el bombo desaparece del todo: su profundidad es −100. En el escenario girarás hasta el tope, seguro, así que prueba ahí cada macro.",
+    "Una macro no añade nada: su destino ya está a 100 y no tiene adónde ir. Deja en la mezcla sitio para crecer."
+   ],
+   "more": [
+    "Dale a `FILTER` un segundo hueco, `HALL` 30. A la derecha del centro la sala crece, a la izquierda mengua: ahí las profundidades cambian de signo.",
+    "Mientras no hayas capturado las escenas A y B, `MORPH` es una cuarta macro libre. Prueba `D3 DECAY` 40 y los charles se alargan.",
+    "Esta demo tiene un set preparado: [[EDIT]] con la blanca 13 dos veces. Mira en `MAP` qué huecos usa. [[EDIT]] con la blanca 16 devuelve los tuyos."
+   ],
+   "takes": {"factory": "HEAT a 100, el de fábrica", "own": "HEAT a 100, el tuyo", "result": "Ocho compases: HEAT, SPACE, la vuelta"}
+  }
+ }
+}

@@ -1,0 +1,263 @@
+{
+ "n": 55,
+ "level": 6,
+ "minutes": 17,
+ "hard": 3,
+ "bpm": 142,
+ "key": "G sharp minor",
+ "from": 54,
+ "demos": true,
+ "steps": [
+  {"id": "second", "do": ["[HOME] OCT- = COPY PATTERN 7", "[HOME] W9 = PATTERN 9", "[HOME] OCT+ OCT+ = PASTE P7 INTO P9"]},
+  {"id": "tempo", "do": ["HOME = PAGE TEMPO, 2 OF 4", "K1 -6 = TEMPO 142"]},
+  {"id": "first", "do": ["[HOME] W5 = PATTERN 5", "[HOME] OCT- = COPY PATTERN 5", "[HOME] W8 = PATTERN 8", "[HOME] OCT+ OCT+ = PASTE P5 INTO P8", "K1 +8 = TEMPO 142"]},
+  {"id": "level", "do": ["HOME = PAGE PATTERN, 3 OF 4", "K3 +1 = MASTER THIS PATTERN'S", "FX = PAGE HALL, 1 OF 6", "FX = PAGE TAPE, 2 OF 6", "FX = PAGE ECHO, 3 OF 6", "FX = PAGE MASTER, 4 OF 6", "K4 +2 = GAIN +9 DB", "shot"]},
+  {"id": "edge", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "PLAY = PLAY", "K4 +100 = HEAT 100", "wait 2 bars", "[EDIT] W3 = LIVE RESET", "W4 = PAGE MAP, 2 OF 2", "K1 +3 = MACRO 4", "K4 -55 = DEPTH 30", "W4 = PAGE LIVE, 1 OF 2", "PLAY = STOP"]},
+  {"id": "queue", "do": ["PLAY = PLAY", "[HOME] W9 = NEXT PATTERN 9", "shot 400", "wait 5 bars = PATTERN 9", "PLAY = STOP"]},
+  {"id": "join", "do": ["[HOME] W8 = PATTERN 8", "PLAY = PLAY", "wait 1 bars", "W6 = MUTE GROUP 2", "[HOME] W9 = NEXT PATTERN 9", "wait 800", "W5 = MUTE GROUP 1", "K2 +18 = FILTER 18", "wait 1 bars = PATTERN 9", "[EDIT] W3 = LIVE RESET", "wait 1 bars", "W6 = MUTE GROUP 2", "wait 1 bars", "W8 = MUTE GROUP 4", "wait 2 bars"]},
+  {"id": "save", "do": ["PLAY = STOP", "[HOME] W8 = PATTERN 8", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "acid": {"after": "save", "bars": 4},
+  "hard": {"after": "save", "do": ["[HOME] W9"], "bars": 4},
+  "result": {
+   "after": "save",
+   "bars": 8,
+   "play": [
+    "wait 0.9 bars",
+    "[HOME] W9",
+    "wait 1.04 bars",
+    "W6",
+    "wait 1 bars",
+    "W5",
+    "wait 0.3 bars",
+    "K2 +10",
+    "wait 0.33 bars",
+    "K2 +8",
+    "wait 0.31 bars",
+    "[EDIT] W3",
+    "wait 1.02 bars",
+    "W6",
+    "wait 1 bars",
+    "W8",
+    "wait 2.1 bars"
+   ]
+  }
+ },
+ "compare": [["acid", "hard"]],
+ "tries": [{"after": "save", "do": ["K2 +30 = FILTER 30", "W3 = LIVE BYPASS", "W3 = LIVE ON", "[EDIT] W3 = LIVE RESET"]}, {"after": "save", "do": ["PLAY = PLAY", "[HOME] W9 = NEXT PATTERN 9", "[HOME] W8 = PATTERN 8"]}, {"after": "save", "do": ["[EDIT] W13 W13 = LIVE SET ACID TECHNO", "[EDIT] W16 = LIVE SET AS BEFORE"]}],
+ "text": {
+  "uk": {
+   "title": "Підготовка живого сету",
+   "short": "Два треки в одній тональності, спільний темп, рівна гучність і перехід, який рука знає напам'ять.",
+   "goal": "Скласти сет із двох патернів і зіграти перехід між ними за вісім тактів.",
+   "lead": "На сцені нічого не налаштовують, там тільки грають. Тож усе, що можна вирішити вдома, вирішуємо зараз: порядок, темп, гучність і край кожної ручки. Візьмемо кислоту й хард-техно. Обидва треки в соль-дієз мінорі, і їм є як зустрітись.",
+   "need": ["Вільні патерни 8 і 9."],
+   "result": "Кислота звужується до самих барабанів, фільтр забирає низ, і на п'ятому такті вже б'є бочка другого треку. Бас і сирена приходять за нею. Усе це шість натисків і одна ручка.",
+   "steps": {
+    "second": {"h": "Місце для фіналу", "t": "Хард-техно з уроку 54 стоїть у сьомому патерні. Скопіюй його в дев'ятий: патерни сету хай ідуть підряд, у тому порядку, в якому граєш. Сьомий лишиться запасним."},
+    "tempo": {"h": "Один темп на двох", "t": "Між 134 і 148 прірва, яку чують усі. Зійдемось посередині: 142. Фінал віддає 6 ударів, кислота додасть 8, і жоден трек не втратить характеру."},
+    "first": {"h": "Кислота відкриває", "t": "Демо `ACID TECHNO` йде у восьмий, темп 142. Те, що спокійніше, ставимо першим."},
+    "level": {
+     "h": "Рівна гучність",
+     "t": "Зіграй обидва підряд: кислота на 1,4 дБ тихіша, і другий трек накрив би перший. На сторінці `PATTERN` дай восьмому власний майстер і додай `GAIN` 1 дБ. Лишається різниця в пів децибела, і до стелі ще 3 дБ запасу.",
+     "tip": "Різниця до 1 дБ на сцені не заважає. Більша звучить як помилка."
+    },
+    "edge": {
+     "h": "Перевір край ручки",
+     "t": "Докрути `HEAT` до 100, бо в запалі ти це точно зробиш. Бочка втрачає удар: піки падають на 4,5 дБ. У `MAP` зменш глибину `DRIVE` з 85 до 30. Тепер на краю удар лишається."
+    },
+    "queue": {
+     "h": "Зміна стає в чергу",
+     "t": "Під час гри патерн не рветься: екран каже `NEXT PATTERN`, а сама зміна приходить, коли дограє найдовша доріжка. Тут це чотири такти. Замов її заздалегідь і маєш час на все інше."
+    },
+    "join": {
+     "h": "Зіграй перехід",
+     "t": "Кислота грає повним складом. Тоді група на білій 6 і одразу замовлення дев'ятого. Біла 5 лишає барабани, [[K2]] до 18 забирає низ. На першу долю нового патерна [[EDIT]] і біла 3: низ повертається вже з іншою бочкою. Далі біла 6, біла 8."
+    },
+    "save": {
+     "h": "Репетиція з вимкненням",
+     "t": "Повернись на початок сету й збережи. Тоді перевір головне: чи все на місці після вимкнення.",
+     "pc": [
+      "Вимкни FM-1 і ввімкни знову.",
+      "Вибери патерн 8, відкрий `LIVE`, натисни білу 8 і [[PLAY]]. Ручки `LIVE` стоять у спокої, групи на місці.",
+      "Зіграй увесь сет від початку, не спиняючись на помилках. Так тричі."
+     ]
+    }
+   },
+   "mistakes": [
+    "Другий трек звучить із гучностями першого: їх тримає сцена, у якій ти лишився. Перед зміною патерна [[EDIT]] і біла 3.",
+    "Зміна ніяк не приходить: замовив її запізно, і патерн пішов на нове коло. Замовляй на такт раніше.",
+    "Загубився посеред сету. Три клавіші рятують: [[EDIT]] і біла 3 ставить ручки в спокій, біла 8 вмикає всі доріжки, біла 3 вимикає `LIVE` зовсім."
+   ],
+   "more": [
+    "Додай третій патерн: копію восьмого без мелодії. На ній можна чекати скільки треба, поки руки готують наступне.",
+    "Напиши порядок на папері: номер патерна, перша група, що крутиш. Один рядок на трек.",
+    "Спробуй зіграти перехід навпаки, з дев'ятого у восьмий. Де поставиш сирену?"
+   ],
+   "takes": {"acid": "Патерн 8: кислота", "hard": "Патерн 9: хард-техно", "result": "Вісім тактів: перехід між двома треками"}
+  },
+  "en": {
+   "title": "Preparing a live set",
+   "short": "Two tracks in one key, one tempo for both, matched levels, and a transition your hands know by heart.",
+   "goal": "Build a set of two patterns and play the way from one to the other in eight bars.",
+   "lead": "On stage nobody sets things up, people only play there. So whatever can be decided at home gets decided now: the order, the tempo, the level and the far end of every knob. We take the acid and the hard techno. Both are in G sharp minor, so they have a place to meet.",
+   "need": ["Patterns 8 and 9 free."],
+   "result": "The acid narrows down to its drums, the filter takes the low end away, and on bar five the kick of the second track is already hitting. The bass and the siren come after it. All of it is six presses and one knob.",
+   "steps": {
+    "second": {
+     "h": "Room for the finale",
+     "t": "The hard techno of lesson 54 sits in pattern seven. Copy it into the ninth: the patterns of a set should stand in a row, in the order you play them. The seventh stays as a spare."
+    },
+    "tempo": {
+     "h": "One tempo for two",
+     "t": "Between 134 and 148 there is a gap everyone hears. Let them meet in the middle, at 142. The finale gives up 6 beats, the acid gains 8, and neither track loses its character."
+    },
+    "first": {"h": "The acid opens", "t": "The demo `ACID TECHNO` goes into the eighth, tempo 142. The calmer one comes first."},
+    "level": {
+     "h": "Matched levels",
+     "t": "Play the two in a row: the acid is 1.4 dB softer, and the second track would bury the first. On the `PATTERN` page give the eighth a master of its own and add 1 dB of `GAIN`. Half a decibel of difference is left, with 3 dB of headroom still above.",
+     "tip": "On stage a difference of up to 1 dB does no harm. More than that sounds like a mistake."
+    },
+    "edge": {
+     "h": "Test the end of the knob",
+     "t": "Turn `HEAT` to 100, because in the heat of the moment you surely will. The kick loses its punch: the peaks fall by 4.5 dB. In `MAP` bring the depth of `DRIVE` from 85 down to 30. Now the punch survives at the far end."
+    },
+    "queue": {
+     "h": "A change stands in line",
+     "t": "While the FM-1 plays, a pattern is never cut off: the screen says `NEXT PATTERN`, and the change comes when the longest track has finished. Here that is four bars. Order it early and you have time for everything else."
+    },
+    "join": {
+     "h": "Play the transition",
+     "t": "The acid plays in full. Then the group on white 6, and right away the order for pattern nine. White 5 leaves the drums, [[K2]] up to 18 takes the low end. On the first beat of the new pattern [[EDIT]] with white 3: the low end returns, now with another kick. Then white 6, then white 8."
+    },
+    "save": {
+     "h": "Rehearse with the power off",
+     "t": "Go back to the start of the set and save. Then test what matters most: whether everything is in place after the power has been off.",
+     "pc": [
+      "Switch the FM-1 off and on again.",
+      "Pick pattern 8, open `LIVE`, press white 8 and [[PLAY]]. The knobs of `LIVE` are at rest, the groups are in place.",
+      "Play the whole set from the start without stopping at mistakes. Do that three times."
+     ]
+    }
+   },
+   "mistakes": [
+    "The second track plays with the levels of the first: a scene you stayed in is holding them. Before the pattern changes, [[EDIT]] with white 3.",
+    "The change will not come: you ordered it too late, and the pattern went round once more. Order it a bar earlier.",
+    "You are lost in the middle of the set. Three keys save you: [[EDIT]] with white 3 puts the knobs at rest, white 8 switches every track on, white 3 turns `LIVE` off altogether."
+   ],
+   "more": [
+    "Add a third pattern: a copy of the eighth without its melody. You can wait on it for as long as your hands need to prepare the next thing.",
+    "Write the order on paper: the number of the pattern, its first group, the knob you turn. One line for each track.",
+    "Try the transition the other way round, from nine to eight. Where would you put the siren?"
+   ],
+   "takes": {"acid": "Pattern 8: acid", "hard": "Pattern 9: hard techno", "result": "Eight bars: the way from one track to the other"}
+  },
+  "ru": {
+   "title": "Подготовка живого сета",
+   "short": "Два трека в одной тональности, общий темп, ровная громкость и переход, который рука знает наизусть.",
+   "goal": "Собрать сет из двух паттернов и сыграть переход между ними за восемь тактов.",
+   "lead": "На сцене ничего не настраивают, там только играют. Поэтому всё, что можно решить дома, решаем сейчас: порядок, темп, громкость и край каждой ручки. Возьмём кислоту и хард-техно. Оба трека в соль-диез миноре, и им есть где встретиться.",
+   "need": ["Свободные паттерны 8 и 9."],
+   "result": "Кислота сужается до одних барабанов, фильтр забирает низ, и на пятом такте уже бьёт бочка второго трека. Бас и сирена приходят за ней. Всё это шесть нажатий и одна ручка.",
+   "steps": {
+    "second": {
+     "h": "Место для финала",
+     "t": "Хард-техно из урока 54 стоит в седьмом паттерне. Скопируй его в девятый: паттерны сета пусть идут подряд, в том порядке, в каком играешь. Седьмой останется запасным."
+    },
+    "tempo": {"h": "Один темп на двоих", "t": "Между 134 и 148 пропасть, которую слышат все. Сойдёмся посередине: 142. Финал отдаёт 6 ударов, кислота прибавит 8, и ни один трек не потеряет характера."},
+    "first": {"h": "Кислота открывает", "t": "Демо `ACID TECHNO` идёт в восьмой, темп 142. То, что спокойнее, ставим первым."},
+    "level": {
+     "h": "Ровная громкость",
+     "t": "Сыграй оба подряд: кислота на 1,4 дБ тише, и второй трек накрыл бы первый. На странице `PATTERN` дай восьмому собственный мастер и прибавь `GAIN` на 1 дБ. Остаётся разница в полдецибела, и до потолка ещё 3 дБ запаса.",
+     "tip": "Разница до 1 дБ на сцене не мешает. Большая звучит как ошибка."
+    },
+    "edge": {
+     "h": "Проверь край ручки",
+     "t": "Доведи `HEAT` до 100, потому что в запале ты это точно сделаешь. Бочка теряет удар: пики падают на 4,5 дБ. В `MAP` убавь глубину `DRIVE` с 85 до 30. Теперь на краю удар остаётся."
+    },
+    "queue": {
+     "h": "Смена встаёт в очередь",
+     "t": "Во время игры паттерн не рвётся: экран говорит `NEXT PATTERN`, а сама смена приходит, когда доиграет самая длинная дорожка. Здесь это четыре такта. Закажи её заранее, и будет время на всё остальное."
+    },
+    "join": {
+     "h": "Сыграй переход",
+     "t": "Кислота играет полным составом. Потом группа на белой 6 и сразу заказ девятого. Белая 5 оставляет барабаны, [[K2]] до 18 забирает низ. На первую долю нового паттерна [[EDIT]] и белая 3: низ возвращается уже с другой бочкой. Дальше белая 6, белая 8."
+    },
+    "save": {
+     "h": "Репетиция с выключением",
+     "t": "Вернись в начало сета и сохрани. Потом проверь главное: всё ли на месте после выключения.",
+     "pc": [
+      "Выключи FM-1 и включи снова.",
+      "Выбери паттерн 8, открой `LIVE`, нажми белую 8 и [[PLAY]]. Ручки `LIVE` стоят в покое, группы на месте.",
+      "Сыграй весь сет с начала, не останавливаясь на ошибках. Так трижды."
+     ]
+    }
+   },
+   "mistakes": [
+    "Второй трек звучит с громкостями первого: их держит сцена, в которой ты остался. Перед сменой паттерна [[EDIT]] и белая 3.",
+    "Смена никак не приходит: заказал её поздно, и паттерн пошёл на новый круг. Заказывай на такт раньше.",
+    "Потерялся посреди сета. Спасают три клавиши: [[EDIT]] и белая 3 ставит ручки в покой, белая 8 включает все дорожки, белая 3 выключает `LIVE` совсем."
+   ],
+   "more": [
+    "Добавь третий паттерн: копию восьмого без мелодии. На ней можно ждать сколько нужно, пока руки готовят следующее.",
+    "Напиши порядок на бумаге: номер паттерна, первая группа, что крутишь. Одна строка на трек.",
+    "Попробуй сыграть переход наоборот, из девятого в восьмой. Куда поставишь сирену?"
+   ],
+   "takes": {"acid": "Паттерн 8: кислота", "hard": "Паттерн 9: хард-техно", "result": "Восемь тактов: переход между двумя треками"}
+  },
+  "es": {
+   "title": "Preparar un directo",
+   "short": "Dos temas en la misma tonalidad, un tempo común, niveles igualados y una transición que las manos saben de memoria.",
+   "goal": "Montar un set de dos patrones y tocar en ocho compases el paso de uno a otro.",
+   "lead": "En el escenario no se ajusta nada, allí solo se toca. Así que todo lo que se puede decidir en casa se decide ahora: el orden, el tempo, el volumen y el tope de cada mando. Cogemos el ácido y el hard techno. Los dos están en sol sostenido menor y tienen dónde encontrarse.",
+   "need": ["Los patrones 8 y 9 libres."],
+   "result": "El ácido se estrecha hasta quedar en la batería, el filtro se lleva los graves, y en el compás cinco ya golpea el bombo del segundo tema. El bajo y la sirena llegan detrás. Todo son seis pulsaciones y un mando.",
+   "steps": {
+    "second": {
+     "h": "Sitio para el final",
+     "t": "El hard techno de la lección 54 está en el patrón siete. Cópialo en el nueve: que los patrones de un set vayan seguidos, en el orden en que los tocas. El siete queda de reserva."
+    },
+    "tempo": {"h": "Un tempo para dos", "t": "Entre 134 y 148 hay un salto que oye todo el mundo. Que se encuentren a medio camino: 142. El final cede 6 pulsos, el ácido gana 8, y ninguno pierde el carácter."},
+    "first": {"h": "Abre el ácido", "t": "La demo `ACID TECHNO` va al patrón ocho, a 142. Lo más tranquilo va primero."},
+    "level": {
+     "h": "Niveles igualados",
+     "t": "Toca los dos seguidos: el ácido suena 1,4 dB más bajo, y el segundo tema taparía al primero. En la página `PATTERN` dale al ocho un máster propio y súbele 1 dB de `GAIN`. Queda medio decibelio de diferencia, y hasta el techo aún hay 3 dB de margen.",
+     "tip": "En el escenario, hasta 1 dB de diferencia no molesta. Más que eso suena a error."
+    },
+    "edge": {
+     "h": "Prueba el tope del mando",
+     "t": "Lleva `HEAT` a 100, porque en plena faena seguro que lo harás. El bombo pierde pegada: los picos caen 4,5 dB. En `MAP` baja la profundidad de `DRIVE` de 85 a 30. Ahora, en el tope, la pegada se mantiene."
+    },
+    "queue": {
+     "h": "El cambio hace cola",
+     "t": "Mientras suena, un patrón nunca se corta: la pantalla dice `NEXT PATTERN`, y el cambio llega cuando acaba la pista más larga. Aquí son cuatro compases. Pídelo con tiempo y te sobrarán manos para lo demás."
+    },
+    "join": {
+     "h": "Toca la transición",
+     "t": "El ácido suena entero. Luego el grupo de la blanca 6 y, enseguida, el pedido del patrón nueve. La blanca 5 deja la batería, [[K2]] hasta 18 se lleva los graves. En el primer tiempo del patrón nuevo, [[EDIT]] con la blanca 3: los graves vuelven, ya con otro bombo. Después la blanca 6 y la blanca 8."
+    },
+    "save": {
+     "h": "Ensayo con apagón",
+     "t": "Vuelve al principio del set y guarda. Luego comprueba lo más importante: si todo sigue en su sitio después de apagar.",
+     "pc": [
+      "Apaga la FM-1 y vuelve a encenderla.",
+      "Elige el patrón 8, abre `LIVE`, pulsa la blanca 8 y [[PLAY]]. Los mandos de `LIVE` están en reposo y los grupos en su sitio.",
+      "Toca el set entero desde el principio sin pararte en los errores. Hazlo tres veces."
+     ]
+    }
+   },
+   "mistakes": [
+    "El segundo tema suena con los volúmenes del primero: los sujeta una escena en la que te has quedado. Antes de cambiar de patrón, [[EDIT]] con la blanca 3.",
+    "El cambio no llega nunca: lo pediste tarde y el patrón ha dado otra vuelta. Pídelo un compás antes.",
+    "Te has perdido en mitad del set. Te salvan tres teclas: [[EDIT]] con la blanca 3 deja los mandos en reposo, la blanca 8 enciende todas las pistas, la blanca 3 apaga `LIVE` del todo."
+   ],
+   "more": [
+    "Añade un tercer patrón: una copia del ocho sin la melodía. Sobre él puedes esperar lo que haga falta mientras las manos preparan lo siguiente.",
+    "Escribe el orden en un papel: el número del patrón, su primer grupo, qué mando giras. Una línea por tema.",
+    "Prueba la transición al revés, del nueve al ocho. ¿Dónde pondrías la sirena?"
+   ],
+   "takes": {"acid": "Patrón 8: ácido", "hard": "Patrón 9: hard techno", "result": "Ocho compases: el paso de un tema al otro"}
+  }
+ }
+}
