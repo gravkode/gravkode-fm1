@@ -3,7 +3,7 @@
 """The factory music for the firmware's image: pieces (studio.py) packed small, unpacked by app/unpack.c.
 
     pack.py size FILE.py ..       what each would take
-    pack.py write                 the pieces named in factory.json into ../app/factory_packed.h
+    pack.py write                 the songs named in factory.json into ../app/factory_packed.h
     pack.py check                 that file is what they give, and unpacks to them
 
 A pattern as it is saved (6,240 bytes) and what it owns after it (its sounds, mixer, MASTER: 1,657) are put in another
@@ -248,6 +248,12 @@ def pieces(files):
         yield f, p
 
 
+def factory():
+    """[(style's name, its title, the song, the song's pattern that is the demo)], as factory.json has them"""
+    want = json.loads((HERE / "factory.json").read_text())["styles"]
+    return [(w["name"], w["title"], p, w["demo"]) for w, (_, p) in zip(want, pieces([w["song"] for w in want]))]
+
+
 def guess(data, ref):
     """about what pack() would make of it (only to choose the pattern it goes after)"""
     c = zlib.compressobj(9, 8, -15, 9, zdict=ref) if ref else zlib.compressobj(9, 8, -15)
@@ -332,48 +338,53 @@ def live_set(q, d):
     return [len(moved), *(v & 255 for m in moved for v in m), len(routes), *(v & 255 for r in routes for v in r), *mutes]
 
 
-def live_text(files):
+def live_text(styles):
     sets = json.loads((HERE / "live.json").read_text())
-    out = []
-    for f, p in pieces(files):
-        if f not in sets:
-            raise SystemExit(f"live.json: no set for {f}")
-        out.append((f, live_set(next(iter(p.patterns.values())), sets[f])))
+    out = [(name, live_set(p.patterns[demo], sets[name])) for name, _, p, demo in styles]
     rows = "".join(f"    {','.join(map(str, z))},   /* {f} */\n" for f, z in out)
     return f"static const uint8_t FACTORY_LIVE[{sum(len(z) for _, z in out)}] = {{   /* a LIVE set for each demo (live.json) */\n{rows}}};"
 
 
+def laid(styles):
+    """(names, bytes, what each goes after, songs): the demos first, then each song's other patterns; a song: the first of
+    those, how many, its rows by piece"""
+    names, raws, refs, songs = [], [], [], []
+    for name, title, p, demo in styles:
+        assert demo in p.patterns and p.song, name
+        names.append(f"{name}, {title}: the demo, its song's pattern {demo}")
+        raws.append(p.patterns[demo].to_bytes())
+        refs.append(-1)
+    for k, (name, title, p, demo) in enumerate(styles):
+        rest = [n for n in sorted(p.patterns) if n != demo]
+        first, at = len(raws), {demo: k} | {n: len(raws) + i for i, n in enumerate(rest)}
+        its = [raws[k]] + [p.patterns[n].to_bytes() for n in rest]
+        assert len(its) <= 16 and len(p.song.rows) <= 64, name
+        for n, (d, r) in list(zip([demo] + rest, plan([columns(b) for b in its])))[1:]:
+            names.append(f"{name}: its song's pattern {n}")
+            refs.append(k if r <= 0 else first + r - 1)
+        raws += its[1:]
+        songs.append((first, len(rest), [(at[r.pattern], r.repeats, r._mute) for r in p.song.rows],
+                      round(p.song.seconds(p.patterns)), int(p.song.at_end == "STOP")))
+    return names, raws, refs, songs
+
+
 def make():
     """the header's text"""
-    want = json.loads((HERE / "factory.json").read_text())
-    names, raws, refs = [], [], []
-    for f, p in pieces(want["demos"]):
-        assert len(p.patterns) == 1, f
-        names.append(f"{p.style} {p.variant}, {p.title}")
-        raws.append(next(iter(p.patterns.values())).to_bytes())
-        refs.append(-1)
-    demos, rows, stop = len(raws), [], 0
-    if want.get("song"):
-        (f, p), = pieces([want["song"]])
-        numbers = sorted(p.patterns)
-        its = [p.patterns[n].to_bytes() for n in numbers]
-        for n, (d, k) in zip(numbers, plan([columns(r) for r in its])):
-            names.append(f"{p.style} SONG, {p.title}, its pattern {n}")
-            refs.append(k + demos if k >= 0 else -1)
-        raws += its
-        rows = [(numbers.index(r.pattern), r.repeats, r._mute) for r in p.song.rows]
-        stop = int(p.song.at_end == "STOP")
-        title, seconds = f"{p.style}", round(p.song.seconds(p.patterns))
+    styles = factory()
+    names, raws, refs, songs = laid(styles)
+    demos = len(styles)
     assert all(len(r) == PAT + OWN for r in raws) and len(set(map(fnv, raws))) == len(raws)
     cols = [columns(r) for r in raws]
-    jobs = [(c, cols[k] if k >= 0 else b"") for c, k in zip(cols, refs)]
-    z = packed(jobs)
-    out = ["/* Made by terykons/music/pack.py from the pieces in terykons/music/factory.json: do not edit, compose. */",
-           f"#define FACTORY_N {len(raws)}u", f"#define FACTORY_SONG_N {len(raws) - demos}u              /* a song's patterns, after the {demos} demos */",
+    z = packed([(c, cols[k] if k >= 0 else b"") for c, k in zip(cols, refs)])
+    out = ["/* Made by terykons/music/pack.py from the songs in terykons/music/factory.json: do not edit, compose. */",
+           f"#define DEMOS {demos}u                             /* the styles: a demo each, and a song it is a pattern of */",
+           f"#define FACTORY_N {len(raws)}u                        /* the demos, then each song's other patterns */",
+           f"static const char *const DEMO_NAME[DEMOS] = {{{', '.join(json.dumps(n) for n, *_ in styles)}}};",
+           f"static const char *const DEMO_SHOWS[DEMOS] = {{{', '.join(json.dumps(t) for _, t, *_ in styles)}}};",
            "typedef struct {", "    uint16_t at;                         /* its bits in FACTORY_BITS */",
            "    int8_t after;                        /* the one it is told from (in the flash by then), -1 none */",
            "    uint32_t sum, crc;                   /* demo_sum_of it; all its bytes' CRC-32 */", "} factory_t;",
-           f"static const factory_t FACTORY[FACTORY_N] = {{"]
+           "static const factory_t FACTORY[FACTORY_N] = {"]
     at = 0
     for n, r, k, b in zip(names, raws, refs, z):
         out.append(f"    {{{at}u, {k}, 0x{fnv(r):08X}u, 0x{zlib.crc32(r):08X}u}},   /* {n}: {len(b)} bytes */")
@@ -382,11 +393,16 @@ def make():
     out += ["};", f"static const uint8_t FACTORY_BITS[{at}] = {{"]
     all_ = b"".join(z)
     out += ["    " + ",".join(map(str, all_[i:i + 32])) + "," for i in range(0, at, 32)] + ["};"]
-    if rows:
-        out += [f"#define FACTORY_SONG_NAME \"{title}\"", f"#define FACTORY_SONG_S {seconds}u", f"#define FACTORY_SONG_STOP {stop}u",
-                f"static const song_row_t FACTORY_SONG[{len(rows)}] = {{   /* (pattern: which of the song's) */",
-                "    " + ", ".join(f"{{{a}, {b}, 0x{c:02X}}}" for a, b, c in rows), "};"]
-    out.append(live_text(want["demos"]))
+    out += ["typedef struct {", "    uint8_t first, n;                    /* its patterns but the demo */",
+            "    uint8_t row, rows, stop;             /* in FACTORY_ROWS; at its end: stop */",
+            "    uint16_t seconds;", "} factory_song_t;", "static const factory_song_t FACTORY_SONG[DEMOS] = {"]
+    k = 0
+    for (first, n, rows, seconds, stop), (name, *_) in zip(songs, styles):
+        out.append(f"    {{{first}, {n}, {k}, {len(rows)}, {stop}, {seconds}}},   /* {name} */")
+        k += len(rows)
+    out += ["};", f"static const song_row_t FACTORY_ROWS[{k}] = {{   /* (pattern: the piece) */"]
+    out += ["    " + " ".join(f"{{{a}, {b}, 0x{c:02X}}}," for a, b, c in rows) for _, _, rows, _, _ in songs] + ["};"]
+    out.append(live_text(styles))
     return "\n".join(out) + "\n", at
 
 
@@ -396,17 +412,17 @@ def check():
     its = [(int(a), int(k), int(s, 16), int(c, 16)) for a, k, s, c in
            re.findall(r"^    \{(\d+)u, (-?\d+), 0x(\w+)u, 0x(\w+)u\},", text, re.M)]
     bits = bytes(map(int, re.search(r"FACTORY_BITS\[\d+\] = \{([^}]*)\}", text).group(1).replace("\n", "").strip().strip(",").split(",")))
-    want = json.loads((HERE / "factory.json").read_text())
-    raws = [q.to_bytes() for _, p in pieces(want["demos"] + ([want["song"]] if want.get("song") else [])) for _, q in sorted(p.patterns.items())]
+    styles = factory()
+    names, raws, _, songs = laid(styles)
     cols = [columns(r) for r in raws]
     if len(its) != len(raws):
-        raise SystemExit(f"{OUT.name}: {len(its)} patterns, the pieces have {len(raws)}")
-    for i, ((at, after, s, c), raw, col) in enumerate(zip(its, raws, cols)):
+        raise SystemExit(f"{OUT.name}: {len(its)} patterns, the songs have {len(raws)}")
+    for name, (at, after, s, c), raw, col in zip(names, its, raws, cols):
         if unpack(bits[at:], len(col), cols[after] if after >= 0 else b"") != col or restore(col) != raw or s != fnv(raw) or c != zlib.crc32(raw):
-            raise SystemExit(f"{OUT.name}: pattern {i} is not what its piece gives: python3 terykons/music/pack.py write")
-    if live_text(want["demos"]) not in text:
-        raise SystemExit(f"{OUT.name}: its LIVE sets are not live.json's: python3 terykons/music/pack.py write")
-    print(f"{OUT.name}: {len(raws)} patterns and {len(want['demos'])} LIVE sets, each what its piece gives")
+            raise SystemExit(f"{OUT.name}: {name} is not what its piece gives: python3 terykons/music/pack.py write")
+    if live_text(styles) not in text or any(" ".join(f"{{{a}, {b}, 0x{c:02X}}}," for a, b, c in s[2]) not in text for s in songs):
+        raise SystemExit(f"{OUT.name}: its LIVE sets or rows are not live.json's, the songs': python3 terykons/music/pack.py write")
+    print(f"{OUT.name}: {len(styles)} songs, {len(raws)} patterns, {len(styles)} LIVE sets, each what its piece gives")
 
 
 def main():

@@ -13,7 +13,7 @@
  "cheat": {"en": "Cheat sheet", "uk": "Шпаргалка", "ru": "Шпаргалка", "es": "Chuleta"},
  "parameter": {"en": "Parameter", "uk": "Параметр", "ru": "Параметр", "es": "Parámetro"},
  "range": {"en": "Range", "uk": "Діапазон", "ru": "Диапазон", "es": "Rango"},
- "default": {"en": "Default", "uk": "Типово", "ru": "По умолчанию", "es": "Inicial"},
+ "default": {"en": "Default", "uk": "Типово", "ru": "Исходно", "es": "Inicial"},
  "for": {"en": "Open firmware for the M-VAVE FM-1", "uk": "Відкрита прошивка для M-VAVE FM-1", "ru": "Открытая прошивка для M-VAVE FM-1", "es": "Firmware abierto para el M-VAVE FM-1"},
  "does": {"en": "What it does", "uk": "Що робить", "ru": "Что делает", "es": "Qué hace"},
  "locks": {"en": "can be locked on a step", "uk": "можна залочити на кроці", "ru": "можно залочить на шаге", "es": "se puede bloquear en un paso"},
@@ -29,5 +29,7 @@
  "idea_lfo": {"en": "LFO", "uk": "LFO", "ru": "LFO", "es": "LFO"},
  "idea_locks": {"en": "Locks", "uk": "Локи", "ru": "Локи", "es": "Bloqueos"},
  "idea_chain": {"en": "Processing", "uk": "Обробка", "ru": "Обработка", "es": "Procesado"},
- "idea_try": {"en": "Try it", "uk": "Спробуй", "ru": "Попробуй", "es": "Pruébalo"}
+ "idea_try": {"en": "Try it", "uk": "Спробуй", "ru": "Попробуй", "es": "Pruébalo"},
+ "patchs": {"en": "the patch's", "uk": "як у патчі", "ru": "как в патче", "es": "la del patch"},
+ "as_fm1": {"en": "Its other pages, from ROUTING to PITCH LEVEL and the operators, are 6-OP FM 1's, word for word.", "uk": "Решта сторінок, від ROUTING до PITCH LEVEL та операторів, точно такі, як у 6-OP FM 1.", "ru": "Остальные страницы, от ROUTING до PITCH LEVEL и операторов, точно такие же, как у 6-OP FM 1.", "es": "Sus otras páginas, de ROUTING a PITCH LEVEL y los operadores, son las de 6-OP FM 1."}
 }

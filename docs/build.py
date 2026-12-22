@@ -77,7 +77,7 @@ def manual(lang, version, only, check):
                 broken += [f'{name}: {b}' for b in d.broken]
                 level, ident, head = d.heads[0]
                 h = h.replace(f'<h1 id="{ident}">', f'<h1 id="{ident}"><span class="n">{n}</span>', 1)
-                css += running(f'c{n}', f'{ROMAN[k]} · {title} · {head}') + f'.c{n}{{page:c{n}}}'
+                css += running(f'c{n}', f'{ROMAN[k]} · {title} · {head}') + f'section.c{n}{{page:c{n}}}'
                 chapters.append(f'<section class="chapter c{n}">{h}</section>')
                 items.append((n, ident, head))
             if not chapters:
@@ -176,4 +176,5 @@ def main():
             single('cheat', 'Cheat_Sheet', lang, o.version, o.check)
 
 
-main()
+if __name__ == '__main__':
+    main()

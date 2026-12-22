@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: MPL-2.0
 """AMBIENT B, FIRST LIGHT: the shaft at night, an F drone at 66 BPM. One bowed cable note holds for twenty-four bars and only changes
 its colour; dark chords (F minor, D flat, G flat, B flat minor) and a low choir pass over it, never the bass. A horn calls F every
-four bars and gets another answer each time. The winding engine turns in
-five against four, tuned pipes and chains ring in the distance; FILL stops the engine and lets the chains run."""
+four bars and gets another answer each time. The winding engine turns in five against four, tuned pipes and chains ring in the
+distance; FILL stops the engine and lets the chains run."""
 from studio import *
 
 
@@ -20,9 +20,9 @@ def wave(t, at, levels, tone=(60, 60), pan=(50, 50), cond=None):
 def piece():
     p = Pattern(bpm=66, fx=Fx(hall=80, hall_time=95, tone=44, diffuse=80, mod=56, echo=30, echo_time="1/4", feedback=50, quality="DIRTY TAPE"))
     own(p, {
-        "S1": synth("STRING", auto=1, timbre=30, morph=90, harm=20, extra={0: 40}, attack=70, decay=60, sustain=100, release=90, cutoff=50, res=10,
+        "S1": synth("STRING", auto=1, timbre=30, morph=90, harm=20, extra={0: 40}, attack=70, decay=60, sustain=100, release=90, cutoff=38, res=10,
                     ftype="LADDER", drive=34, dtype=TUBE, drift=30, sub=62, subwave=SINE, suboct=0),
-        "S2": synth("CHORDS", auto=1, chord="m9", timbre=40, morph=34, attack=96, decay=60, sustain=100, release=92, cutoff=48, res=14,
+        "S2": synth("CHORDS", auto=1, chord="m9", timbre=40, morph=34, attack=96, decay=60, sustain=100, release=92, cutoff=62, res=14,
                     ftype="DIRTY", drive=36, dtype=TAPE, drift=50, lfo="cutoff", lfo_rate=1, lfo_depth=10),
         "S3": synth("CS 80", timbre=34, morph=60, attack=34, decay=70, sustain=84, release=66, cutoff=58, res=12, ftype="LADDER", vel=30,
                     drive=30, dtype=TAPE, drift=30),
@@ -32,18 +32,20 @@ def piece():
         "D2": drum("SYN SNARE", "INDUSTRIAL", tone=92, tune=44, decay=92, snappy=0, body=100, sdrive=10, click=0),
         "D3": drum("HI-HAT", "WARM", tone=50, decay=92, noise=100, clean=100, click=0),
         "D4": drum("HI-HAT", "INDUSTRIAL", tone=52, tune=36, decay=22, noise=10, clean=100, click=0),
-    }, {"S1": (64, 0, 50), "S2": (100, 64, 44, 56), "S3": (90, 66, 52, 24), "S4": (84, 84, 42, 70),
-        "D1": (92, 0, 50), "D2": (100, 84, 30), "D3": (0, 66, 50), "D4": (100, 80, 72)})
+    }, {"S1": (62, 0, 50), "S2": (88, 64, 44, 76), "S3": (74, 68, 52, 36), "S4": (74, 84, 42, 80),
+        "D1": (100, 0, 50), "D2": (94, 84, 30), "D3": (0, 66, 50), "D4": (100, 80, 72)})
 
     for t, hp in ((1, 68), (2, 62), (3, 70), (5, 60)):              # (only the cable and the engine have the lows, and those in the middle)
         p.own.mixer[t].filter = hp
+    p.own.mixer[4].filter, p.own.mixer[4].resonance = 62, 60        # (the engine's body: a ring over its note, or it is a bare 44 Hz)
 
-    # the cable: one note for all the pattern; what changes is its brightness, its material, how it is struck
+    # the cable: one note for all the pattern; what changes is its brightness, its material, how near it is
     c = p["S1"]
     c.speed, c.length = "1/2", 48
     c.play(0, "F2", 100, 48)
-    for at, over, cut, bright, stuff in ((2, 14, 56, 40, 20), (18, 10, 62, 52, 24), (28, 5, 70, 66, 33), (34, 3, 64, 50, 20), (38, 9, 46, 26, 20)):
-        c.lock(at, cutoff=cut, timbre=bright, harmonics=stuff, slide=over)
+    for at, over, cut, bright, stuff, vol in ((2, 14, 42, 40, 20, 70), (18, 10, 50, 52, 24, 74), (28, 5, 60, 66, 33, 80), (34, 3, 52, 50, 20, 74),
+                                              (38, 9, 34, 26, 20, 60)):
+        c.lock(at, cutoff=cut, timbre=bright, harmonics=stuff, vol=vol, slide=over)
 
     # the chords, two bars after each call; and the choir's slow line under them
     s, v = p["S2"], p["S4"]
@@ -52,7 +54,7 @@ def piece():
     for at, n, ch, vel, cut, inv, n2, vow, v2 in ((4, "F3", "m9", 84, 50, 40, "C3", 34, 96), (12, "C#3", "M7", 92, 54, 46, "G#2", 16, 82),
                                                   (20, "F#3", "M7", 104, 58, 38, "C#3", 34, 112), (28, "A#3", "m9", 116, 66, 44, "F3", 60, 88),
                                                   (36, "F3", "5", 88, 48, 36, "C3", 34, 96)):
-        s.play(at, n, vel, 7, harmonics=CHORD[ch], cutoff=cut, timbre=inv)
+        s.play(at, n, vel, 7, harmonics=CHORD[ch], cutoff=cut + 16, timbre=inv)
         s.lock(at + 3, timbre=inv + 14, slide=4)
         v.play(at + 1, n2, v2, 6, morph=vow)
         v.lock(at + 4, morph=vow + 8, slide=3)
@@ -104,7 +106,7 @@ def piece():
     wave(w, 33, (30, 56, 70, 50, 26), (40, 60), (30, 66), "1:2")
     wave(w, 0, (30, 50, 70, 86, 92, 64, 30), (38, 72), (60, 42), "2:2")
     wave(w, 28, (30, 52, 60, 40, 20), (54, 32), (40, 62), "2:2")
-    for t, depth in (("S1", 34), ("S2", 46), ("S4", 40)):
-        p[t].sidechain = {"source": "D1", "depth": depth, "threshold": 28, "attack": 12, "release": 70, "ratio": 4}
-    return Piece("AMBIENT", "B", "FIRST LIGHT", {1: p}, Master(drive=14, warmth=30, blend=60, low=2, mid=5, high=8, freq=44),
+    for t, depth in (("S1", 26), ("S2", 46), ("S4", 40)):
+        p[t].sidechain = {"source": "D1", "depth": depth, "threshold": 34, "attack": 12, "release": 70, "ratio": 4}
+    return Piece("AMBIENT", "B", "FIRST LIGHT", {1: p}, Master(drive=14, warmth=20, blend=60, low=2, mid=-3, high=2, freq=20, gain=2),
                  bars=24, about=__doc__, tail=6)

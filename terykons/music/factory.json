@@ -1,4 +1,10 @@
 {
- "demos": ["club/a.py", "ambient/a.py", "electro/a.py", "hard-techno/a.py", "acid-techno/a.py"],
- "song": "club/song.py"
+ "about": "The factory music, in the order of the FM-1's DEMOS page: each style a song; its demo is the song's pattern of that number (on a new FM-1 in the patterns 1 to 5). pack.py write puts them into the image.",
+ "styles": [
+  {"name": "DUB TECHNO", "title": "UPDRAFT", "song": "club/song.py", "demo": 4},
+  {"name": "AMBIENT", "title": "FIRST LIGHT", "song": "ambient/song.py", "demo": 2},
+  {"name": "ELECTRO", "title": "RELAY", "song": "electro/song.py", "demo": 3},
+  {"name": "HARD TECHNO", "title": "REDLINE", "song": "hard-techno/song.py", "demo": 7},
+  {"name": "ACID TECHNO", "title": "BLACK GOLD", "song": "acid-techno/song.py", "demo": 6}
+ ]
 }

@@ -11,19 +11,21 @@ def piece():
     own(p, {
         "S1": synth("CHORDS", auto=1, chord="m9", timbre=46, morph=50, attack=0, decay=30, sustain=36, release=14, cutoff=66, res=34,
                     ftype="LADDER", env=72, vel=26, drive=56, dtype=TAPE, drift=26),
-        "S2": synth("SYN-BASS 2", timbre=52, morph=46, attack=0, decay=38, sustain=60, release=4, cutoff=55, res=28, ftype="LADDER",
-                    env=66, key=30, vel=30, drive=52, dtype=TUBE, drift=8),
+        "S2": synth("SYN-BASS 2", timbre=52, morph=46, attack=0, decay=38, sustain=60, release=4, cutoff=36, res=9, ftype="LADDER",
+                    env=60, key=30, vel=30, drive=52, dtype=TUBE, drift=8, sub=80, subwave=SINE, suboct=0),
         "S3": synth("CS 80", timbre=50, morph=50, attack=2, decay=70, sustain=66, release=18, cutoff=72, res=14, ftype="LADDER", env=58,
                     lfo="pitch", lfo_rate=29, lfo_depth=5, drive=30, dtype=TAPE, drift=30),
         "S4": synth("STRING MCH", "WARM", auto=1, chord="m9", timbre=60, morph=46, attack=28, decay=80, sustain=92, release=40, cutoff=62,
                     res=12, lfo="cutoff", lfo_rate=1, lfo_depth=16, drift=40),
-        "D1": drum("KICK", "CLUB", tune=43, tone=52, decay=50, punch=80, sweep=62, drive=64, click=76, color=52, accent=80),
+        "D1": drum("SYN KICK", "CLUB", tune=44, tone=80, decay=74, punch=80, sweep=54, drive=0, click=62, color=52, accent=80),
         "D2": drum("SYN SNARE", "CLUB", tune=54, decay=42, tone=56, snappy=72, sdrive=44, click=46, color=56, body=64),
         "D3": drum("HI-HAT", "CLUB", tone=91, decay=14, clean=70, noise=64, click=14, color=86),
         "D4": drum("HI-HAT", "CLUB", tune=30, tone=40, decay=34, clean=100, noise=0, click=0),      # (the metal low: a cowbell)
-    }, {"S1": (100, 44, 40, 100), "S2": (94, 0, 50), "S3": (70, 56, 60, 80), "S4": (92, 36, 50, 80),
-        "D1": (55, 0, 50), "D2": (80, 26, 50), "D3": (92, 8, 38), "D4": (52, 34, 66)})
+    }, {"S1": (92, 44, 40, 100), "S2": (96, 0, 50), "S3": (51, 56, 60, 80), "S4": (52, 36, 50, 80),
+        "D1": (100, 0, 50), "D2": (64, 26, 50), "D3": (66, 8, 38), "D4": (40, 34, 66)})
+    p.own.mixer[0].filter = 76                                      # (the stab without what is under it)
     p.own.mixer[3].filter = 60                                      # (the strings out of the bass' way)
+    p.own.mixer[4].filter = 51                                      # (the kick's offset off)
 
     b = p["S2"]                                                     # (A, A, C, G; 0 is the low G)
     b.line("2..2.E..2-.C..E." "2..2..E.2-.5.7.9" "5..5.H..5-.C.H.." "0..0.C..0-....3.", root="G2", vel=108)
@@ -88,9 +90,9 @@ def piece():
     for i in (2, 5, 10, 18, 21, 26, 27, 34, 37, 42, 50, 53):
         z.lock(i, tune=26 if i < 32 else 32)
     for i, t in {59: 72, 60: 64, 61: 68, 62: 56}.items():
-        z.lock(i, sound=("SYN KICK", "CLUB"), tune=t, decay=42, punch=92, vol=84, send=44, pan=(70, 56, 44, 30)[i - 59])
+        z.lock(i, sound=("SYN KICK", "CLUB"), tune=t, decay=42, punch=92, vol=62, send=44, pan=(70, 56, 44, 30)[i - 59])
     for i in (2, 10, 18, 27, 42, 59, 60, 61, 62):
         z.step[i].cond = "2:2"
     z.step[62].ratchet = 2
-    return Piece("ELECTRO", "A", "RELAY", {1: p}, Master(drive=48, warmth=28, blend=85, glue=52, attack=70, release=100, low=10.5, mid=12, high=11, freq=69),
+    return Piece("ELECTRO", "A", "RELAY", {1: p}, Master(drive=16, warmth=26, blend=90, glue=24, attack=50, release=100, low=2, mid=3, high=0.5, freq=70, gain=7),
                  bars=16, about=__doc__)

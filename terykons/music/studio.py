@@ -295,7 +295,7 @@ def load(path):
     return m.piece()
 
 
-ORDER = ("CLUB", "AMBIENT", "ELECTRO", "HARD TECHNO", "ACID TECHNO")
+ORDER = ("DUB TECHNO", "AMBIENT", "ELECTRO", "HARD TECHNO", "ACID TECHNO")
 
 
 def page(folder):
@@ -313,9 +313,9 @@ def page(folder):
         m["wave"] = [round(v, 3) for v in m["wave"]]
         all_.append({k: d.get(k) for k in ("style", "variant", "title", "about", "bpm", "seconds", "engines", "load", "master")} |
                     dict(mix=m, file=mp3.name, png=png.name, about=about.get(f.stem, d.get("about"))))
-    rank = {"ORIG": 0, "LIVE": 8, "SONG": 9}
-    all_.sort(key=lambda d: (ORDER.index(d["style"]) if d["style"] in ORDER else 9, rank.get(d["variant"], 1), d["variant"]))
-    html = (HERE / "player.html").read_text().replace("/*DATA*/[]", json.dumps(all_, ensure_ascii=False).replace("</", "<\\/"))
+    rank = {"BEFORE": 0, "ORIG": 0, "SONG": 1, "DEMO": 2, "LIVE": 9}
+    all_.sort(key=lambda d: (ORDER.index(d["style"]) if d["style"] in ORDER else 9, rank.get(d["variant"], 3), d["variant"]))
+    html = (HERE / "player.html").read_text().replace("/*DATA*/[]", json.dumps(all_, ensure_ascii=False).replace("</", "<\\/")).replace("/*RECORDS*/[]", str(list(RECORDS)))
     (out / "index.html").write_text(html)
     print(f"{out / 'index.html'}: {len(all_)} pieces")
 

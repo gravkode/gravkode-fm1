@@ -238,7 +238,7 @@
    "message": "program change",
    "bytes": "Cn",
    "does": "0..15, any channel: pattern 1..16",
-   "source": "terykons/app/patterns.c:812"
+   "source": "terykons/app/patterns.c:835"
   },
   {
    "message": "clock, start, continue, stop",

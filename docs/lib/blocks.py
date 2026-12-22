@@ -118,7 +118,7 @@ class Blocks(dict):
 
     def b_qr(self, args, *_):
         to, _, text = args.partition(' ')
-        url = to if to.startswith('http') else SITE + to
+        url = to if to.startswith('http') else SITE + to.lstrip('/')
         return f'<figure class="qrbox">{qr.svg(url)}<figcaption>{html.escape(text)}<br><a href="{html.escape(url)}">{html.escape(url.replace("https://", ""))}</a></figcaption></figure>'
 
     def b_grid(self, args, body):
@@ -189,6 +189,7 @@ class Blocks(dict):
                 page = p['page']
                 tr += f'<tr class="page"><th colspan="6"><span class="scr">{html.escape(page)}</span></th></tr>'
             at = p.get('default_shown') or p.get('default')
+            at = self.w('patchs') if at == "the patch's" else at
             marks = (f'<i class="m lock" title="{self.w("locks")}">L</i>' if p.get('lock') else '') + \
                     (f'<i class="m live" title="LIVE">A/B</i>' if p.get('live_target') else '') + \
                     (f'<i class="m cc">CC {p["midi_cc"]}</i>' if p.get('midi_cc') is not None else '')
@@ -236,7 +237,13 @@ class Blocks(dict):
             self.missing.append('diagram ' + slug)
         out.append(f'<p><b>{self.w("sound")}.</b> {self.text(t["sound"])}</p><p><b>{self.w("good_for")}.</b> {self.text(t["use"])}</p>')
         d = [p for p in data('params')['params'] if name in p.get('engines', []) and not p['page'].startswith('OP ')]
+        order = list(dict.fromkeys(p['page'] for p in d))                 # (a page's knobs together)
+        d.sort(key=lambda p: order.index(p['page']))
+        if name in ('6-OP FM 2', '6-OP FM 3'):                            # (the rest is word for word the first one's)
+            d = [p for p in d if p['page'] == 'OSC']
         out.append(self.table(d, True))
+        if name in ('6-OP FM 2', '6-OP FM 3'):
+            out.append(f'<p>{self.text(self.w("as_fm1"))}</p>')
         ideas = [(k, t[k]) for k in ('lfo', 'locks', 'chain', 'try') if t.get(k)]
         out.append('<dl class="ideas">' + ''.join(f'<dt>{self.w("idea_" + k)}</dt><dd>{self.text(v)}</dd>' for k, v in ideas) + '</dl>')
         banks = {}

@@ -5,7 +5,7 @@ climbs, everything but the cowbell stops for one beat, and the theme returns wit
 from studio import *
 
 A = load(Path(__file__).with_name("a.py"))                          # (its sounds, mixer and effect are the whole song's)
-OPERATOR = dict(sound=("SPEECH", "WARM"), harmonics=100, morph=66, timbre=38, attack=0, sustain=100, release=8, vol=64, send=60)
+OPERATOR = dict(sound=("SPEECH", "WARM"), harmonics=100, morph=66, timbre=38, attack=0, sustain=100, release=8, vol=48, send=60)
 RISER = dict(sound=("NOISE", "INIT"), harmonics=100, timbre=100, morph=5, flt_type="BP", resonance=40, attack=0, sustain=100, release=2, send=60)
 
 
@@ -30,13 +30,13 @@ def pad(p, chords, cut, vel=88):
 def rise(p, a, n, top=86, cond=None):
     """noise from S3, which rests there: from its step a for n steps, opening"""
     k = p["S3"]
-    k.play(a, "C4", 110, n, cutoff=34, vol=62, **RISER, cond=cond)
-    k.lock(a + 1, cutoff=top, vol=100, slide=n - 2, cond=cond)
+    k.play(a, "C4", 110, n, cutoff=34, vol=44, **RISER, cond=cond)
+    k.lock(a + 1, cutoff=top, vol=72, slide=n - 2, cond=cond)
 
 
 def toms(p, steps, cond=None):
     for i, t, pan in steps:
-        p["D4"].hit(i, 100, sound=("SYN KICK", "CLUB"), tune=t, decay=42, punch=92, vol=84, send=48, pan=pan, cond=cond)
+        p["D4"].hit(i, 100, sound=("SYN KICK", "CLUB"), tune=t, decay=42, punch=92, vol=62, send=48, pan=pan, cond=cond)
 
 
 def bells(p, text, cond=(), high=()):
@@ -56,6 +56,7 @@ def roll(p, steps, cond=None):
 
 def intro():
     p = blank()
+    p.own.mixer[3].vol = 62
     p["D1"].hits("X.....X...X....." "X.....X...X...x." "X.....X...X....." "X.....X.........", loud=122, soft=100)
     p["D1"].lock_all(mix_filter=62)                                 # (the kick without its bottom: that comes with the groove)
     p["D2"].hits("............X..." "....X.......X..." "....X.......X..o" "....X....o..X...", loud=116, ghost=48)
@@ -68,7 +69,7 @@ def intro():
     pad(p, (("A1", "m7"), ("A1", "m11"), ("C2", "m9"), ("G1", "m9")), (24, 34, 44, 56), 84)
     b = p["S2"]
     b.line("2..2.E..2-.C..E." "2..2..E.2-.5.7.9" "5..5.H..5-.C.H.." "0..0.C..0-......", root="G2", vel=104)
-    b.ramp("cutoff", 22, 52).ramp("timbre", 40, 56)
+    b.ramp("cutoff", 18, 38).ramp("timbre", 40, 56)
     p["S1"].play(58, "G3", 112, 3, cutoff=70, morph=58, send=80, cond="2:2")
     p["S1"].length = 64
     p["S3"].speed, p["S3"].length = "1/8", 32
@@ -126,15 +127,16 @@ def lift():
 
 def breakdown():
     p = blank()
+    p.own.mixer[2].vol, p.own.mixer[3].vol = 47, 66                 # (no kick: the strings may be the room)
     pad(p, (("F1", "M9"), ("F1", "M7"), ("E1", "m9"), ("E1", "m7"), ("D2", "m9"), ("D2", "m11"), ("E1", "m7"), ("E1", "sus4")),
         (50, 60, 56, 66, 64, 74, 80, 90), 96)
     b = p["S2"]                                                     # (long notes that open and close: one a bar)
     b.speed, b.length = "1/8", 64
     for i, n, ln, a, z in ((0, "F2", 7, 24, 50), (11, "F2", 5, 28, 54), (16, "E2", 7, 24, 52), (27, "E2", 5, 30, 58), (32, "D3", 7, 26, 56),
                            (43, "D3", 5, 30, 62), (48, "E2", 7, 26, 64), (57, "E2", 1, 40, 40), (58, "E3", 1, 48, 48)):
-        b.play(i, n, 100, ln, timbre=a, cutoff=42, sustain=90, vol=80)
+        b.play(i, n, 100, ln, timbre=a, cutoff=34, sustain=90, vol=76)
         if ln > 1:
-            b.lock(i + 1, timbre=z, cutoff=62, slide=ln - 2)
+            b.lock(i + 1, timbre=z, cutoff=52, slide=ln - 2)
     c = p["S1"]
     c.speed, c.length = "1/8", 64
     for i, n, ch, x in ((3, "F3", "M9", 60), (10, "F3", "M9", 52), (19, "E3", "m9", 64), (26, "E3", "m9", 56), (35, "D4", "m9", 66), (42, "D4", "m9", 58),
@@ -164,11 +166,13 @@ def breakdown():
 
 def build():
     p = blank()
+    for t, v in ((1, 76), (4, 84), (5, 52), (6, 44)):               # (bass and drums: under the drop that follows)
+        p.own.mixer[t].vol = v
     b = p["S2"]                                                     # (an eighth a step, struck twice: sixteenths for eight bars, opening)
     b.speed, b.length = "1/8", 64
     for i in range(60):
         n, v = (("A2", 118), ("A2", 92), ("A3", 104), ("A2", 92), ("A2", 122), ("A3", 100), ("G2", 104), ("C3" if 32 <= i < 48 else "E3", 98))[i % 8]
-        b.play(i, n, v, 1, ratchet=2, cutoff=round(22 + 52 * i / 59), timbre=round(40 + 28 * i / 59))
+        b.play(i, n, v, 1, ratchet=2, cutoff=round(20 + 40 * i / 59), timbre=round(40 + 28 * i / 59))
     pad(p, (("A1", "m7"), ("A1", "m11"), ("A1", "m9"), ("A1", "m11"), ("F1", "M9"), ("F1", "M7"), ("E1", "m7"), ("E1", "sus4")),
         (34, 42, 50, 58, 66, 74, 84, 96))
     p["S4"].step[28].len = 3
@@ -208,6 +212,7 @@ def drop():
         b.play(i, n, 66, 1, timbre=48)
     b.step[62].vel = 104
     p["D1"].hits("X..x..X...X....." "X..x..X...X...x." "X..x..X...X....." "X..x...x..X...x.", loud=124, soft=100)
+    p["D1"].step[55].cond = p["D1"].step[58].cond = "NOT FILL"      # (SEL held, the snare's roll has the turn)
     c = p["S1"]
     for i, n, v, x in ((15, "A3", 80, 60), (31, "A3", 92, 66), (37, "C4", 84, 62)):
         c.play(i, n, v, 1, cutoff=x, morph=52)
@@ -230,7 +235,7 @@ def drop():
     for k in p["D4"].on():
         k.cond = None
     p["D4"].step[62].cond = "2:2"
-    p["D4"].hit(0, 112, sound=("RING HAT", "CLUB OPEN"), decay=92, vol=90, send=70, cond="1ST")
+    p["D4"].hit(0, 112, sound=("RING HAT", "CLUB OPEN"), decay=92, vol=64, send=70, cond="1ST")
     return p
 
 

@@ -396,7 +396,7 @@ static void encoder_turn(uint32_t k, int32_t e)
     else if (knob && active_page == PAGE_LINK)
         link_turn(index, e);
     else if (knob && active_page == PAGE_DEMOS)
-        demos_turn(index);
+        demos_turn(index, e);
     else if (k == EN_K1 && active_page == PAGE_FX_TAPE)
         quality_turn(e);
     else if (knob && active_page == PAGE_RANDOM)

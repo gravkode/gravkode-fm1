@@ -34,8 +34,8 @@ class Doc:
     # ---- in a line
     def cap(self, m):
         out = []
-        for part in m.group(1).split('+'):
-            t = part.strip()
+        for part in m.group(1).replace('OCT+', 'OCT\uff0b').split('+'):   # (the button's own plus stays)
+            t = part.strip().replace('\uff0b', '+')
             kind = 'knob' if KNOB.match(t) else 'trk ' + t.lower() if TRACK.match(t) else 'key'
             out.append(f'<kbd class="{kind}">{html.escape(t)}</kbd>')
         return '<span class="plus">+</span>'.join(out)

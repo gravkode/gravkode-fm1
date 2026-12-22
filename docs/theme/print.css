@@ -30,7 +30,7 @@ body { margin:0; font:400 9.7pt/1.5 var(--body); color:var(--ink); hyphens:auto;
 .toc h2 { font:700 11pt/1.25 var(--head); margin:0 0 1.2mm; padding-top:1.4mm; border-top:.7mm solid var(--amber); }
 .toc a { color:var(--ink); text-decoration:none; display:flex; font:400 9pt/1.5 var(--body); }
 .toc a .t { flex:0 1 auto; } .toc a .d { flex:1; border-bottom:.2mm dotted #aab1bc; margin:0 1.5mm 1.3mm; min-width:4mm; } .toc a .p { font-weight:600; }
-.chapter { padding-left:var(--hang); }
+.chapter { padding-left:var(--hang); } .chapter::after { content:""; display:block; clear:both; }
 .chapter > h1 { break-before:page; margin:0 0 7mm calc(-1*var(--hang)); font:700 27pt/1.05 var(--head); hyphens:none; border-bottom:.9mm solid var(--ink); padding-bottom:3.5mm; }
 .chapter > h1 .n { color:var(--amber); display:inline-block; min-width:var(--hang); }
 h2,h3,h4 { font-family:var(--head); hyphens:none; break-after:avoid; line-height:1.15; }
@@ -58,7 +58,8 @@ figure.half { margin-left:0; }
 .box .bt { font:700 9.6pt/1.2 var(--head); color:var(--c); margin:0 0 1.2mm; text-transform:none; letter-spacing:.01em; }
 .box.warning,.box.limits { --c:#c0392b; --b:#fdf0ee; } .box.note { --c:#2f6fb8; --b:#eff5fc; } .box.example { --c:#0f8f7b; --b:#edf8f5; } .box.steps { --c:#1b2029; --b:#f4f5f7; }
 table { border-collapse:collapse; width:100%; margin:2.5mm 0 4.5mm; font-size:8.9pt; line-height:1.38; }
-thead { display:table-header-group; } tr { break-inside:avoid; }
+thead { display:table-header-group; } tr { break-inside:avoid; } td:first-child { hyphens:manual; }
+tbody tr:first-child, tbody tr:nth-last-child(2) { break-after:avoid; }
 th { text-align:left; font:700 8.6pt/1.3 var(--head); color:var(--mute); border-bottom:.45mm solid var(--ink); padding:1mm 2.5mm 1mm 0; }
 td { vertical-align:top; border-bottom:.2mm solid var(--line); padding:1.15mm 2.5mm 1.15mm 0; } .right { text-align:right; } .center { text-align:center; }
 .chapter > table.c5,.chapter > table.c6,.chapter > table.c7,.chapter > table.c8 { margin-left:calc(-1*var(--hang)); width:calc(100% + var(--hang)); clear:both; }
