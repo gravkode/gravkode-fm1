@@ -513,6 +513,9 @@ static void draw_page(void)
         draw_arp_page();
     else
         draw_knobs();
+    uint32_t n;
+    if ((ui.splash_until || ui.tracks_until) && tab_list(active_page, &n) == TABS_GLO)
+        cv_rect(0, 138, 240, 6, C_BLACK);     /* (1.7: a GLO page's last line is half under the splash and the list of tracks: the other half too) */
     if (ui.splash_until)
         draw_splash();
     if (list_open())
