@@ -33,9 +33,10 @@ The easiest way is to make the scenes out of two patterns. Then nothing has to b
 ::: steps Two scenes from two patterns
 1. Take the [club recipe](#recipe-club) in pattern 8. [[HOME]] + [[OCT-]] copies it.
 2. [[HOME]] + white 7, then [[HOME]] and [[OCT+]] twice: pattern 7 is now a copy.
-3. Make a break in pattern 7: `VOL` D1 0 and S2 50, `SEND` S3 100. `HALL` 60, `TIME` 70. `FEEDBACK` 55.
-4. [[HOME]] + [[SEL]]. Hold [[EDIT]] and press white 2: `SCENE B CAPTURED`.
-5. [[HOME]] + white 8, [[EDIT]] + white 1: `SCENE A CAPTURED`.
+3. In pattern 7 press [[HOME]] to the `PATTERN` tab and set [[K2]] `MIXER` and [[K3]] `EFFECT` to `OWN`. Without that [volumes and effects are shared](#own-sounds), and the break would change both patterns.
+4. Make the break: `VOL` D1 0 and S2 50, `SEND` S3 100. `HALL` 60, `TIME` 70. `FEEDBACK` 55.
+5. [[HOME]] + [[SEL]]. Hold [[EDIT]] and press white 2: `SCENE B CAPTURED`.
+6. [[HOME]] + white 8, [[EDIT]] + white 1: `SCENE A CAPTURED`.
 :::
 
 ![Both scenes captured](screen:live-ready "row")

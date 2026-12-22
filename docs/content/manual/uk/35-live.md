@@ -33,9 +33,10 @@
 ::: steps Дві сцени з двох патернів
 1. Візьми [клубний рецепт](#recipe-club) у патерні 8. [[HOME]] + [[OCT-]] копіює його.
 2. [[HOME]] + біла 7, тоді [[HOME]] і двічі [[OCT+]]: патерн 7 став копією.
-3. У патерні 7 зроби брейк: `VOL` D1 0 і S2 50, `SEND` S3 100. `HALL` 60, `TIME` 70. `FEEDBACK` 55.
-4. [[HOME]] + [[SEL]]. Тримай [[EDIT]] і натисни білу 2: `SCENE B CAPTURED`.
-5. [[HOME]] + біла 8, [[EDIT]] + біла 1: `SCENE A CAPTURED`.
+3. У патерні 7 тисни [[HOME]] до вкладки `PATTERN` і постав [[K2]] `MIXER` та [[K3]] `EFFECT` на `OWN`. Без цього [гучності й ефекти спільні](#own-sounds), і брейк змінив би обидва патерни.
+4. Зроби брейк: `VOL` D1 0 і S2 50, `SEND` S3 100. `HALL` 60, `TIME` 70. `FEEDBACK` 55.
+5. [[HOME]] + [[SEL]]. Тримай [[EDIT]] і натисни білу 2: `SCENE B CAPTURED`.
+6. [[HOME]] + біла 8, [[EDIT]] + біла 1: `SCENE A CAPTURED`.
 :::
 
 ![Обидві сцени записано](screen:live-ready "row")
