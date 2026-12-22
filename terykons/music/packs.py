@@ -40,7 +40,6 @@ ROOM, SONG, FILES_CMD = 7936, 80, 0x61  # a pattern file at most; the song's ind
 
 PACKS = [                               # one line a pack
     dict(id='updraft', title='UPDRAFT', style='CLUB', song='club/song.py'),
-    dict(id='smoulder-warm', title='SMOULDER, WARM', style='DUB TECHNO', song='dub-techno/song_warm.py'),
     dict(id='redline-second', title='REDLINE, SECOND MIX', style='HARD TECHNO', song='hard-techno/song_second.py'),
     dict(id='first-light-long', title='FIRST LIGHT, IN E', style='AMBIENT', song='ambient/song.py'),
     dict(id='grooves', title='GROOVES', style='', grooves=['club/b.py', 'club/c.py', 'electro/b.py', 'electro/c.py', 'acid-techno/b.py', 'acid-techno/c.py',

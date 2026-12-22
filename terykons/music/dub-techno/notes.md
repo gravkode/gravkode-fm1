@@ -19,7 +19,7 @@ strokes in four bars, torn by feedback 74 in a dirty tape. S3 a transformer, eig
 stumble (4), 2:15 no floor: the transformer wails up two octaves over 16 bars, the shots close in, then one kick alone on the third beat (5), 2:45 on
 all four, a ride, the stab open (6), 3:15 without stab and open hats, 3:30 hall and tape off, the bass opens its throat, a shot, cut (7). STOP.
 SEL held: the kick drops a stroke, the shot rolls. Run in the simulator for E and every pattern but 5, TP -3.0 or lower.
-**The warm round:** A one minor chord, B cold and broken, C the deepest; WARM (song_warm.py) grew from A.
+**The warm round:** A one minor chord, B cold and broken, C the deepest; WARM (song_warm.py) grew from A. It was a pack till 2026-12-23, when the user took it out; nothing uses it now.
 
 **The demo: pattern 2**, which is E.
 

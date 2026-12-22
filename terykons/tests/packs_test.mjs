@@ -176,7 +176,7 @@ test("the song refused at the end: the patterns out, the owner's song as it was"
 });
 
 test("the cable out in the middle: the record stays, the install goes on, or undo takes it out", "new", async (T, s, ok) => {
-  const a = PACK["smoulder-warm"], before = await T.all();
+  const a = PACK["first-light-long"], before = await T.all();
   const pull = async (file, at) => {
     s.hook = (w) => { if (w.op === OP.data && w.file === file && w.at >= at) { s.cable = false; T.c.timeout = 30; } return 0; };
     ok("told", await refused(() => T.install(a), "lost") === true);
