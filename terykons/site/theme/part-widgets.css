@@ -127,5 +127,5 @@ figure > details { margin-top: 16px; }
 .how { display: block; margin-top: 4px; }
 .room ol { clip-path: inset(-6px -6px -6px -5px); }
 .blkinfo .tablebox table { min-width: 0; } .blkinfo td, .blkinfo th { padding-left: 9px; padding-right: 9px; } .blkinfo table { font-size: 17px; }
-@media (max-width: 640px) { .blkinfo .tablebox table { min-width: 520px; } }
+@media (max-width: 640px) { .blkinfo .tablebox table:not(.params) { min-width: 520px; } .blkinfo .params td { padding: 0; } }
 @media (max-width: 640px) { .pan text { font-size: 27px; } .pan .ln, .pan .ls { font-size: 26px; } }

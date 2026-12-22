@@ -22,7 +22,7 @@ def crumbs(site, ctx, *_):
 def page_lessons(site, ctx, *_):
     """{{!lessons}}: a page's own, under a heading"""
     a = lessons(site, ctx['_lang'], ctx['_here'], 'page', ctx['_page'])
-    return f'<section class="sec tight" id="lessons"><div class="wrap"><h2>{html.escape(site.words(ctx["_lang"], "academy")["here_h"])}</h2><p class="acts">{"".join(a)}</p></div></section>' if a else ''
+    return f'<section class="sec tight" id="lessons"><div class="wrap"><div class="intro"><h2>{html.escape(site.words(ctx["_lang"], "academy")["here_h"])}</h2></div><p class="acts">{"".join(a)}</p></div></section>' if a else ''
 
 
 def register(site):

@@ -1,8 +1,8 @@
 /* the packs to download, and the panel that puts one into the FM-1 (web/packs/page.js) */
 .packs .record p { overflow-wrap: anywhere; } .packin { grid-column: 1 / -1; } .packs .packacts { grid-column: 2; }
 .packs .btn { cursor: pointer; }
-.marks { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 20px; font-size: 16px; color: var(--dim); }
-.marks span { display: inline-block; min-width: 2.6em; font-variant-numeric: tabular-nums; } .marks b { font: 600 17px/1.4 var(--head); color: var(--cream); }
+ol.marks { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 20px; font-size: 16px; color: var(--dim); }
+ol.marks span { display: inline-block; min-width: 2.6em; font-variant-numeric: tabular-nums; } ol.marks b { font: 600 17px/1.4 var(--head); color: var(--cream); }
 .packin { margin-top: 4px; padding: clamp(16px, 2.4vw, 26px); border: 2px solid var(--amber); border-radius: 18px; background: #17120f; scroll-margin: 90px 0 24px; }
 .packin h4 { scroll-margin: 110px 0 260px; margin: 0; font-size: 25px; line-height: 1.2; } .packin h4:focus { outline: none; } .packin h4:focus-visible { outline: 3px solid var(--amber); outline-offset: 6px; border-radius: 4px; }
 .packin p { margin: 0; max-width: 72ch; } .packin .what { display: grid; gap: 12px; } .packin .say:not(:empty), .packin .what:not(:empty), .packin .acts:not(:empty), .packin progress { margin-top: 14px; }
@@ -17,4 +17,4 @@
 .packin .btn:disabled, .packs .btn:disabled { opacity: .45; cursor: default; }
 .packnote { margin-top: 44px; align-items: start; } .packnote h3 { margin-bottom: 14px; } .packnote > div > .pick { margin-top: 16px; }
 .pick { position: relative; cursor: pointer; } .pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; } .pick:has(input:focus-visible) { outline: 3px solid var(--amber); outline-offset: 3px; } .pick:has(input:disabled) { opacity: .45; }
-@media (max-width: 640px) { .packs .packacts { grid-column: 1 / -1; } .packs .packacts .btn, .packin .acts .btn { flex: 1 1 100%; } .marks { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .packs .packacts { grid-column: 1 / -1; } .packs .packacts .btn, .packin .acts .btn { flex: 1 1 100%; } ol.marks { grid-template-columns: minmax(0, 1fr); } }

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 /* Every page of a built site opened in headless Chrome (macOS), at 1280, 768 and 360 px: nothing wider than the window, no error on the console, no
- * request that fails or goes to another host, a name for every button, link, field and picture, ids once, headings in order, contrast of text
+ * request that fails or goes to another host, a name for every button, link, field and picture, ids once, headings in order, a table's cells cells, contrast of text
  * on a plain ground (4.5, large 3), buttons at least 32 px high on a phone.
  *   python3 terykons/site/serve.py SITEDIR 8000   and in another terminal, a language at a time:
  *   node terykons/site/crawl.mjs http://localhost:8000 SITEDIR uk|en|ru|es                      (PAR=4 tabs; about 30 s a language) */
@@ -22,6 +22,8 @@ const no=[...document.querySelectorAll('a[href],button')].filter(e=>seen(e)&&!e.
 const im=[...document.images].filter(i=>!i.hasAttribute('alt'));if(im.length)out.push('img without alt '+im.length);
 const lab=[...document.querySelectorAll('input:not([type=hidden]),select,textarea')].filter(e=>seen(e)&&!(e.labels&&e.labels.length)&&!e.getAttribute('aria-label')&&!e.getAttribute('aria-labelledby')&&!e.title);if(lab.length)out.push('field without label '+lab.slice(0,2).map(e=>e.outerHTML.slice(0,80)));
 const h=[...document.querySelectorAll('h1,h2,h3,h4,h5')].filter(seen).map(e=>+e.tagName[1]);if(h.filter(x=>x===1).length!==1)out.push('h1 x'+h.filter(x=>x===1).length);for(let i=1;i<h.length;i++)if(h[i]>h[i-1]+1){out.push('heading '+h[i-1]+'->'+h[i]);break}
+const cell=W<=700?[]:[...document.querySelectorAll('tr>td,tr>th')].filter(e=>getComputedStyle(e.parentElement).display==='table-row'&&getComputedStyle(e).display!=='table-cell');if(cell.length)out.push('not a cell '+cell.length+' '+cell[0].className);
+const thin=[...document.querySelectorAll('.scr,h1,h2,h3,h4')].filter(e=>{if(!seen(e))return false;const r=e.getBoundingClientRect(),f=parseFloat(getComputedStyle(e).fontSize);return r.width>2&&e.textContent.trim().length>3&&r.width<f*1.6});if(thin.length)out.push('a word in a column of letters: '+thin.slice(0,2).map(e=>e.textContent.trim().slice(0,20)));
 if(W<500){const s=[...document.querySelectorAll('button,.btn,select,summary')].filter(e=>seen(e)&&!e.closest('[aria-hidden=true]')).filter(e=>e.getBoundingClientRect().height<32);if(s.length)out.push('small '+s.length+' '+s.slice(0,2).map(e=>e.className+' '+Math.round(e.getBoundingClientRect().height)))}
 const rgb=t=>{const m=t.match(/[\\d.]+/g).map(Number);return m.length<4?[...m,1]:m},lum=c=>{const f=c.slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*f[0]+.7152*f[1]+.0722*f[2]};
 const back=e=>{for(;e;e=e.parentElement){const s=getComputedStyle(e);if(s.backgroundImage!=='none')return null;const c=rgb(s.backgroundColor);if(c[3]>=.98)return c;if(c[3]>0)return null}return [255,255,255,1]};

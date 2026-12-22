@@ -52,3 +52,11 @@ mark { background: rgba(255, 171, 46, .24); color: inherit; border-radius: 3px; 
 @media (max-width: 520px) { .near { grid-template-columns: minmax(0, 1fr); } .near .nx { grid-column: 1; } .ideas { grid-template-columns: minmax(0, 1fr); } .ideas dd { margin-bottom: 8px; } }
 .booktext .crumbs { padding: 0; } .booktext .crumbs li { margin: 0; }
 @media (pointer: coarse) { .book nav a { min-height: 44px; } }
+/* on a phone a knob is a card: its name and marks, its range and where it stands, what it does (a table this wide hides the last behind the edge) */
+@media (max-width: 640px) {
+  .tablebox .params { min-width: 0; display: block; } .params thead { display: none; } .params tbody { display: block; }
+  .params tr { display: grid; grid-template-columns: auto minmax(min-content, 1fr) fit-content(56%); gap: 6px 10px; align-items: center; padding: 13px 14px; border-bottom: 1px solid var(--line); } .params tr:last-child { border-bottom: 0; }
+  .params td { display: block; border: 0; padding: 0; } .params td:nth-child(2) { white-space: nowrap; } .params td:nth-child(3), .params td.at { grid-row: 2; font-size: 16px; color: var(--dim); } .params td:nth-child(3) { grid-column: 1 / 3; } .params td.at { text-align: right; }
+  .params td.at:not(:empty)::before { content: attr(data-h) ' '; } .params td:nth-child(5) { grid-row: 3; grid-column: 1 / -1; } .params td.marks { grid-row: 1; grid-column: 3; }
+  .params tr.page { display: block; padding: 0; } .params tr.page th { display: block; }
+}
