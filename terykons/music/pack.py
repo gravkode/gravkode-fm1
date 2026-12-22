@@ -281,6 +281,68 @@ def fnv(raw):
     return h ^ n
 
 
+# ---- the LIVE sets (live.json; app/live_controls.c reads them) ---
+TRACK8 = ("VOL", "SEND", "PAN", "TIMBRE", "MORPH", "DRIVE")          # (app/state.c's PF_*: eight tracks each)
+WHOLE = {"HALL": 56, "TIME": 57, "ECHO": 58, "FEEDBACK": 59, "MASTER": 60, "WARMTH": 61, "BLEND": 62, "DJ": 63}
+
+
+def live_place(name):
+    if name in WHOLE:
+        return WHOLE[name]
+    track, what = name.split()
+    t = ("S1", "S2", "S3", "S4", "D1", "D2", "D3", "D4").index(track)
+    if what in ("CUTOFF", "RES"):
+        assert t < 4, name
+        return {"CUTOFF": 48, "RES": 52}[what] + t
+    return TRACK8.index(what) * 8 + t
+
+
+def live_value(q, i):
+    """what the pattern plays there (app/performance.c, perf_base)"""
+    from patternfile import ENGINE_NAMES
+    t, o = i % 8, q.own
+    if i < 24:
+        return getattr(o.mixer[t], ("vol", "send", "pan")[i // 8])
+    if i < 40:
+        return o.sounds[t].osc[i // 8 - 3]
+    if i < 48:
+        return o.sounds[t].chr[0] if t < 4 else o.sounds[t].shape[2 if ENGINE_NAMES[o.sounds[t].engine].endswith("KICK") else 1]
+    if i < 56:
+        return o.sounds[i % 4].flt[i // 4 - 12]
+    return ((q.fx.hall, q.fx.hall_time, q.fx.echo, q.fx.feedback) + tuple(o.master.to_bytes()[:3]))[i - 56]
+
+
+def live_set(q, d):
+    """a set's bytes: how many controls the scenes move, each (control, A's offset, B's); how many macro targets, each
+    (macro << 6 | control, depth); the four groups' mutes"""
+    def offsets(k):
+        out = {}
+        for n, v in d[k].items():
+            i = live_place(n)
+            now = live_value(q, i)
+            out[i] = int(v[1:]) - now if isinstance(v, str) else v
+            assert 0 <= now + out[i] <= 100 or not isinstance(v, str), n
+            out[i] = max(-now, min(100 - now, out[i]))
+        return out
+    a, b = offsets("A"), offsets("B")
+    moved = [(i, a.get(i, 0), b.get(i, 0)) for i in sorted({*a, *b}) if a.get(i, 0) != b.get(i, 0)]
+    routes = [(k << 6 | live_place(n), v) for k, m in enumerate(("MORPH", "FILTER", "SPACE", "HEAT")) for n, v in d.get(m, {}).items()]
+    assert all(len(d.get(m, {})) <= 4 for m in ("MORPH", "FILTER", "SPACE", "HEAT"))
+    mutes = [sum(1 << ("S1", "S2", "S3", "S4", "D1", "D2", "D3", "D4").index(t) for t in d[g].split()) for g in ("DRUMS", "BASS", "BREAK", "FULL")]
+    return [len(moved), *(v & 255 for m in moved for v in m), len(routes), *(v & 255 for r in routes for v in r), *mutes]
+
+
+def live_text(files):
+    sets = json.loads((HERE / "live.json").read_text())
+    out = []
+    for f, p in pieces(files):
+        if f not in sets:
+            raise SystemExit(f"live.json: no set for {f}")
+        out.append((f, live_set(next(iter(p.patterns.values())), sets[f])))
+    rows = "".join(f"    {','.join(map(str, z))},   /* {f} */\n" for f, z in out)
+    return f"static const uint8_t FACTORY_LIVE[{sum(len(z) for _, z in out)}] = {{   /* a LIVE set for each demo (live.json) */\n{rows}}};"
+
+
 def make():
     """the header's text"""
     want = json.loads((HERE / "factory.json").read_text())
@@ -324,6 +386,7 @@ def make():
         out += [f"#define FACTORY_SONG_NAME \"{title}\"", f"#define FACTORY_SONG_S {seconds}u", f"#define FACTORY_SONG_STOP {stop}u",
                 f"static const song_row_t FACTORY_SONG[{len(rows)}] = {{   /* (pattern: which of the song's) */",
                 "    " + ", ".join(f"{{{a}, {b}, 0x{c:02X}}}" for a, b, c in rows), "};"]
+    out.append(live_text(want["demos"]))
     return "\n".join(out) + "\n", at
 
 
@@ -341,7 +404,9 @@ def check():
     for i, ((at, after, s, c), raw, col) in enumerate(zip(its, raws, cols)):
         if unpack(bits[at:], len(col), cols[after] if after >= 0 else b"") != col or restore(col) != raw or s != fnv(raw) or c != zlib.crc32(raw):
             raise SystemExit(f"{OUT.name}: pattern {i} is not what its piece gives: python3 terykons/music/pack.py write")
-    print(f"{OUT.name}: {len(raws)} patterns, each what its piece gives")
+    if live_text(want["demos"]) not in text:
+        raise SystemExit(f"{OUT.name}: its LIVE sets are not live.json's: python3 terykons/music/pack.py write")
+    print(f"{OUT.name}: {len(raws)} patterns and {len(want['demos'])} LIVE sets, each what its piece gives")
 
 
 def main():

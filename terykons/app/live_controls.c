@@ -14,6 +14,79 @@ static void perf_label(unsigned dest, char *s)
              t >= 4 && dest/8 == 3 ? "TONE" : t >= 4 && dest/8 == 4 ? "DECAY" : tr[dest/8]);
 }
 
+/* The factory LIVE sets (1.7): one for each demo, terykons/music/live.json: what the scenes A and B change, the macros,
+ * the mute groups. EDIT + white keys 9..13. The scenes are offsets from what is under the hands, so that a set goes with
+ * a demo that was changed too. The user's own scenes and macros are never replaced at the first press: it asks; and
+ * EDIT + white key 16 brings back what was there, until the power goes off. */
+#define CONFIRM_LIVE 0x90u                   /* ui.confirm: a set asked for, + which */
+static perf_bank_t perf_kept;
+static uint8_t perf_kept_on, perf_factory;   /* a set to bring back; the one in use a factory one, not touched since */
+
+static void perf_reset(void);
+
+static void perf_set_load(uint32_t d)
+{
+    const uint8_t *z = FACTORY_LIVE;
+    perf_bank_t *const p = &set.performance;
+    for (uint32_t i = 0; i < d; i++) {       /* (the sets before it) */
+        z += 1u + 3u * z[0];
+        z += 1u + 2u * z[0] + 4u;
+    }
+    memset(p, 0, sizeof *p);
+    for (unsigned i = 0; i < PF_DJ; ++i)
+        p->scene[0][i] = p->scene[1][i] = (uint8_t)clamp_percent(perf_base(i));
+    for (uint32_t n = *z++; n; n--, z += 3)
+        for (uint32_t s = 0; s < 2u; s++)
+            p->scene[s][z[0]] = (uint8_t)clamp_percent(p->scene[s][z[0]] + (int8_t)z[1u + s]);
+    uint8_t at[4] = {0};
+    for (uint32_t n = *z++; n; n--, z += 2) {
+        const uint32_t k = z[0] >> 6;
+        p->route[k][at[k]++ & 3u] = (perf_route_t){z[0] & 63u, (int8_t)z[1]};
+    }
+    memcpy(p->mute, z, 4);
+    p->saved = 3;
+    p->groups = 15;
+}
+
+/* EDIT + white key 9..13: d, the demo's */
+static void perf_set_key(uint32_t d)
+{
+    perf_bank_t fresh;
+    perf_defaults(&fresh);
+    const int yours = !perf_factory && memcmp(&fresh, &set.performance, sizeof fresh) != 0;
+    if (yours && ui.confirm != CONFIRM_LIVE + d) {
+        ui.confirm = (uint8_t)(CONFIRM_LIVE + d);
+        app_say("OVER YOUR SCENES?", "KEY AGAIN");
+        return;
+    }
+    ui.confirm = 0;
+    if (!perf_factory) {
+        perf_kept = set.performance;
+        perf_kept_on = 1;
+    }
+    perf_set_load(d);
+    perf_factory = 1;
+    set_dirty = 1;
+    perf_reset();
+    app_say("LIVE SET", DEMO_NAME[d]);
+}
+
+/* EDIT + white key 16: what a factory set took the place of, back; and again, the set */
+static void perf_set_back(void)
+{
+    if (!perf_kept_on) {
+        app_say("LIVE SET", "NONE BEFORE");
+        return;
+    }
+    const perf_bank_t p = set.performance;
+    set.performance = perf_kept;
+    perf_kept = p;
+    perf_factory = 0;
+    set_dirty = 1;
+    perf_reset();
+    app_say("LIVE SET", "AS BEFORE");
+}
+
 static void perf_reset(void)
 {
     perf.on = perf.scene_on = 0;
@@ -27,11 +100,13 @@ static void perf_key(unsigned w)
     perf_bank_t *p = &set.performance;
     int store = ui.edit_down;
     if (store) ui.edit_used = 1;
+    if (!store || w < 8) ui.confirm = 0;     /* (1.7: a set asked for, then another key: not done) */
     if (w < 2) {
         if (store) {
             for (unsigned i = 0; i < PF_DJ; ++i)
                 p->scene[w][i] = (uint8_t)clamp_percent(perf_base(i));
             p->saved |= 1u << w;
+            perf_factory = 0;
             set_dirty = 1;
             perf_reset();
             app_say(w ? "SCENE B" : "SCENE A", "CAPTURED");
@@ -58,6 +133,7 @@ static void perf_key(unsigned w)
         if (store) {
             p->mute[i] = (uint8_t)seq.mute;
             p->groups |= 1u << i;
+            perf_factory = 0;
             app_say("CAPTURE GROUP", n);
         } else if (p->groups & (1u << i)) {
             ui.solo = 0;
@@ -66,7 +142,10 @@ static void perf_key(unsigned w)
             app_say("MUTE GROUP", n);
         } else { app_say("EMPTY", "EDIT + 5-8"); return; }
         set_dirty = 1;
-    } else if (w < 16 && !store) {
+    } else if (store) {
+        if (w - 8 < DEMOS) perf_set_key(w - 8);
+        else if (w == 15) perf_set_back();
+    } else if (w < 16) {
         ui.solo = 0;
         mute_toggle(w-8);
     }
@@ -94,6 +173,7 @@ static void perf_turn(unsigned k, int e)
             if (k == 2) r->dest = (uint8_t)clamp(r->dest+e, 0, PERF_N-1);
             else r->depth = (int8_t)clamp(r->depth+e, -100, 100);
             perf_publish();
+            perf_factory = 0;
             set_dirty = 1;
         }
         if (k == 2) perf_label(r->dest, v);

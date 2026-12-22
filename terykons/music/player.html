@@ -34,7 +34,7 @@ label{display:flex;gap:8px;align-items:center;cursor:pointer}input[type=range]{w
 const D=/*DATA*/[];const $=i=>document.getElementById(i);const styles=[...new Set(D.map(d=>d.style))];let st=styles[0],cur=null,playing=false;
 let fav={};try{fav=JSON.parse(localStorage.getItem('tk17')||'{}')}catch(e){}
 const A=new Map();function audio(d){if(!A.has(d.file)){const a=new Audio();a.preload='auto';a.src=d.file;a.addEventListener('ended',()=>{if(a===audio(cur)){a.currentTime=0;a.play()}});A.set(d.file,a)}return A.get(d.file)}
-const of=s=>D.filter(d=>d.style===s);const name=v=>v==='ORIG'?'Прежнее':v==='SONG'?'Песня':'Вариант '+v;const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const of=s=>D.filter(d=>d.style===s);const name=v=>v==='ORIG'?'Прежнее':v==='SONG'?'Песня':v==='LIVE'?'LIVE':'Вариант '+v;const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 function level(){const v=$('vol').value/100;const min=Math.min(...of(st).map(d=>d.mix.lufs_i));for(const d of of(st))audio(d).volume=Math.min(1,v*v*($('match').checked?Math.pow(10,(min-d.mix.lufs_i)/20):1))}
 function pick(d){const was=cur&&cur.style===d.style?audio(cur).currentTime:0;if(cur)audio(cur).pause();cur=d;const a=audio(d);level();const go=()=>{const m=a.duration||1;if(Math.abs(a.currentTime-was%m)>.03)a.currentTime=was%m;if(playing)a.play()};if(a.readyState>0)go();else a.addEventListener('loadedmetadata',go,{once:true});for(const x of of(st))audio(x);draw()}
 function style(s){st=s;const l=of(s);pick(l.find(d=>d.variant==='A')||l[0])}

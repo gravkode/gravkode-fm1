@@ -1,0 +1,92 @@
+# (1.7) LIVE's ready sets: EDIT + white keys 9..13, one for each demo; never over the user's scenes at the first press; EDIT + 16
+# brings back what was there
+#   terykons/build/host/terykons_host terykons/tests/live_sets.txt terykons/build/host
+wait 600
+demos_new 1
+power
+wait 9000
+listen
+expect pattern 0
+expect bpm 126
+press HOME
+wait 60
+tap SEL
+release HOME
+wait 200
+expect page 33
+expect live_scenes 0
+expect live_groups 0
+# CLUB's: nothing of the user's yet, so it comes at once, bypassed
+press EDIT
+wait 50
+key 14 down 100 0
+wait 80
+key 14 up
+wait 60
+said LIVE SET CLUB
+release EDIT
+wait 100
+expect live_scenes 3
+expect live_groups 15
+expect live_on 0
+expect live_hall 27
+shot live-set.png
+# MORPH to B: HALL 27 to 38; SPACE up: 45 of 100 more
+turn K1 100
+wait 700
+expect live_on 1
+expect live_hall 38
+turn K3 100
+wait 700
+expect live_hall 83
+turn K3 -100
+turn K1 -100
+wait 700
+expect live_hall 27
+# another over it: a factory one untouched, no question
+press EDIT
+wait 50
+key 16 down 100 0
+wait 80
+key 16 up
+wait 60
+said LIVE SET AMBIENT
+expect live_hall 27
+# now a scene of the user's: asked first; another key between, or EDIT let go: not done
+key 0 down 100 0
+wait 80
+key 0 up
+wait 60
+said SCENE A CAPTURED
+key 14 down 100 0
+wait 80
+key 14 up
+wait 60
+said OVER YOUR SCENES? KEY AGAIN
+expect confirm 144
+release EDIT
+wait 80
+expect confirm 0
+press EDIT
+wait 50
+key 14 down 100 0
+wait 80
+key 14 up
+wait 60
+said OVER YOUR SCENES? KEY AGAIN
+key 14 down 100 0
+wait 80
+key 14 up
+wait 60
+said LIVE SET CLUB
+# EDIT + 16: the user's back (AMBIENT's macros: SPACE 24 of HALL)
+key 26 down 100 0
+wait 80
+key 26 up
+wait 60
+said LIVE SET AS BEFORE
+release EDIT
+wait 80
+turn K3 100
+wait 700
+expect live_hall 51

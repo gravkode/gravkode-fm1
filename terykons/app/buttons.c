@@ -441,6 +441,8 @@ static void buttons_let_go(uint32_t btn)
     if (ui.edit_down && !(btn & 1u << B_EDIT)) {   /* (0.35; 0.46: a tap the sound's pages, a hold LOCK mode,
                                                     * until 0.52; 0.53: held, a word on where the locks went) */
         ui.edit_down = 0;
+        if (ui.confirm >= CONFIRM_LIVE)      /* (1.7: a LIVE set asked for, EDIT let go: not done) */
+            ui.confirm = 0;
         if (ui.edit_used)
             ;
         else if (plat_ms() - ui.edit_at >= HINT_MS)
