@@ -86,6 +86,12 @@ After a change of the firmware: `lesson.py check` with no number. It names the s
 
 **What the FM-1 taught us**: after `PRESET`, `OCT-` within three seconds takes the choice back, so set the octave first. `SAVE` shows its slots after 0.3 s. Mixer and effects are one for all patterns until `MIXER` and `EFFECT` on the page `PATTERN` say `THIS PATTERN'S`; scenes of two patterns differ only then. With several steps held on the grid a knob changes the last one pressed: a turn for each step. `SEQ` goes on, then notes, then off. `HOME+SEQ` takes back a sound, not a knob's turn.
 
+## One page to look at everything
+
+`python3 docs/tools/preview.py`, after `docs/build.py`, makes `docs/dist/index.html` for the owner, in Russian: the books, the music, the
+lessons, the pictures, the drawings, the reports, and first of all what waits for their word (`docs/content/questions.json`). It never goes
+to the public site.
+
 ## A new version
 
 1. `docs/content/version.txt`.
