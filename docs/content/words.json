@@ -14,5 +14,20 @@
  "parameter": {"en": "Parameter", "uk": "Параметр", "ru": "Параметр", "es": "Parámetro"},
  "range": {"en": "Range", "uk": "Діапазон", "ru": "Диапазон", "es": "Rango"},
  "default": {"en": "Default", "uk": "Типово", "ru": "По умолчанию", "es": "Inicial"},
- "for": {"en": "Open firmware for the M-VAVE FM-1", "uk": "Відкрита прошивка для M-VAVE FM-1", "ru": "Открытая прошивка для M-VAVE FM-1", "es": "Firmware abierto para el M-VAVE FM-1"}
+ "for": {"en": "Open firmware for the M-VAVE FM-1", "uk": "Відкрита прошивка для M-VAVE FM-1", "ru": "Открытая прошивка для M-VAVE FM-1", "es": "Firmware abierto para el M-VAVE FM-1"},
+ "does": {"en": "What it does", "uk": "Що робить", "ru": "Что делает", "es": "Qué hace"},
+ "locks": {"en": "can be locked on a step", "uk": "можна залочити на кроці", "ru": "можно залочить на шаге", "es": "se puede bloquear en un paso"},
+ "press": {"en": "Press", "uk": "Натисни", "ru": "Нажми", "es": "Pulsa"},
+ "happens": {"en": "What happens", "uk": "Що станеться", "ru": "Что произойдёт", "es": "Qué ocurre"},
+ "where": {"en": "Where", "uk": "Де", "ru": "Где", "es": "Dónde"},
+ "load": {"en": "CPU", "uk": "CPU", "ru": "CPU", "es": "CPU"},
+ "rings_env": {"en": "shaped by ENV", "uk": "форму задає ENV", "ru": "форму задаёт ENV", "es": "lo modela ENV"},
+ "rings_alone": {"en": "rings by itself", "uk": "згасає сам", "ru": "затухает сам", "es": "se apaga solo"},
+ "sound": {"en": "Character", "uk": "Характер", "ru": "Характер", "es": "Carácter"},
+ "good_for": {"en": "Good for", "uk": "Для чого", "ru": "Для чего", "es": "Sirve para"},
+ "factory_sounds": {"en": "Factory sounds", "uk": "Заводські звуки", "ru": "Заводские звуки", "es": "Sonidos de fábrica"},
+ "idea_lfo": {"en": "LFO", "uk": "LFO", "ru": "LFO", "es": "LFO"},
+ "idea_locks": {"en": "Locks", "uk": "Локи", "ru": "Локи", "es": "Bloqueos"},
+ "idea_chain": {"en": "Processing", "uk": "Обробка", "ru": "Обработка", "es": "Procesado"},
+ "idea_try": {"en": "Try it", "uk": "Спробуй", "ru": "Попробуй", "es": "Pruébalo"}
 }

@@ -3,6 +3,7 @@
 import html
 import json
 import pathlib
+import re
 import struct
 
 from . import diagram, panel, qr
@@ -19,6 +20,28 @@ def data(name):
     return json.loads(f.read_text()) if f.exists() else None
 
 
+def words(book):
+    f = DOCS / 'content' / 'words' / f'{book}.json'
+    if f not in _BOOKS:
+        _BOOKS[f] = json.loads(f.read_text()) if f.exists() else {}
+    return _BOOKS[f]
+
+
+_BOOKS = {}
+
+
+def keys(k):
+    """a button, a knob, a track as the text shows it (as md.py's [[...]])"""
+    c = 'knob' if k[:1] == 'K' and k[1:].isdigit() else f'trk {k.lower()}' if k[:1] in 'SD' and k[1:].isdigit() else ''
+    return f'<kbd{f" class={chr(34)}{c}{chr(34)}" if c else ""}>{html.escape(k)}</kbd>'
+
+
+def shown(p):
+    """a knob's range as short as it can be"""
+    t = str(p.get('shown', '')).replace(' .. ', '–')
+    return html.escape(t)
+
+
 def png_size(f):
     return struct.unpack('>II', f.read_bytes()[16:24])
 
@@ -27,7 +50,7 @@ class Blocks(dict):
     def __init__(self, lang, base=''):
         super().__init__()
         self.lang, self.base, self.missing, self.used = lang, base, [], set()
-        for k in ('screen', 'diagram', 'art', 'img', 'word', 'qr', 'params', 'shortcuts', 'grid', 'icon', 'engine', 'panel', 'press'):
+        for k in ('screen', 'diagram', 'art', 'img', 'word', 'qr', 'params', 'shortcuts', 'grid', 'icon', 'engine', 'presets', 'cc', 'panel', 'press'):
             self[k] = getattr(self, 'b_' + k)
 
     def __missing__(self, k):
@@ -122,24 +145,116 @@ class Blocks(dict):
         foot = ''.join(f'<figcaption>{html.escape(t)}</figcaption>' for t in notes)
         return f'<figure class="grid n{n}"><table>{head}{"".join(rows)}</table>{foot}</figure>'
 
-    def b_params(self, page, *_):
-        d = data('params')
-        rows = [p for p in (d or {}).get('params', []) if p.get('page') == page]
+    # ---- what the firmware's own data says (docs/data), with the words of docs/content/words ----
+    def say(self, book, key, what=''):
+        """the words of docs/content/words/BOOK.json for key in this language; missing: noted, the English (or nothing) shown"""
+        t = words(book).get(key)
+        t = t.get(self.lang) if isinstance(t, dict) else t
+        if t is None:
+            self.missing.append(f'words {book}: {key[:60]}')
+            return what
+        return t
+
+    def text(self, t):
+        """a short line in the documentation's own marks (md.py's Doc gives itself: line)"""
+        return self.line(t) if self.line else html.escape(t)
+
+    line = None
+
+    def b_params(self, args, *_):
+        """{{params HALL}} a page's knobs; {{params OSC ANALOG}} an engine's page; {{params CLICK drum}} the drums' where both
+        kinds of tracks have a page of the name"""
+        d = data('params')['params']
+        page, tracks, engine = args, None, None
+        for e in sorted({n for p in d for n in p.get('engines', [])}, key=len, reverse=True):
+            if args.endswith(' ' + e):
+                page, engine = args[:-len(e) - 1], e
+                break
+        else:
+            for t in ('synth', 'drum'):
+                if args.endswith(' ' + t):
+                    page, tracks = args[:-len(t) - 1], t
+        rows = [p for p in d if p['page'] == page and (engine in p['engines'] if engine and 'engines' in p else not p.get('engines') or not engine and tracks)
+                and (not tracks or p['tracks'] in (tracks, 'both', None))]
         if not rows:
-            self.missing.append('params ' + page)
-            return f'<mark>?params {html.escape(page)}?</mark>'
-        tr = ''.join(f'<tr><td><kbd class="knob">{html.escape(str(p.get("knob", "")))}</kbd></td><td><span class="scr">{html.escape(p["name"])}</span></td>'
-                     f'<td>{html.escape(str(p.get("shown", "")))}</td><td>{html.escape(str(p.get("default_shown", p.get("default", ""))))}</td></tr>' for p in rows)
-        return (f'<table class="params"><thead><tr><th></th><th>{self.w("parameter")}</th><th>{self.w("range")}</th><th>{self.w("default")}</th></tr></thead>'
-                f'<tbody>{tr}</tbody></table>')
+            self.missing.append('params ' + args)
+            return f'<mark>?params {html.escape(args)}?</mark>'
+        return self.table(rows)
+
+    def table(self, rows, pages=False):
+        """rows of params.json; pages: with each page's name over its knobs"""
+        tr, page = '', None
+        for p in rows:
+            if pages and p['page'] != page:
+                page = p['page']
+                tr += f'<tr class="page"><th colspan="6"><span class="scr">{html.escape(page)}</span></th></tr>'
+            at = p.get('default_shown') or p.get('default')
+            marks = (f'<i class="m lock" title="{self.w("locks")}">L</i>' if p.get('lock') else '') + \
+                    (f'<i class="m live" title="LIVE">A/B</i>' if p.get('live_target') else '') + \
+                    (f'<i class="m cc">CC {p["midi_cc"]}</i>' if p.get('midi_cc') is not None else '')
+            tr += (f'<tr><td>{keys(p["knob"])}</td><td><span class="scr">{html.escape(p["name"])}</span></td><td>{shown(p)}</td>'
+                   f'<td>{html.escape("" if at is None else str(at) + (" " + p["unit"] if p.get("unit") else ""))}</td>'
+                   f'<td>{self.text(self.say("params", p["id"]))}</td>' + f'<td class="marks">{marks}</td>' + '</tr>')
+        return (f'<table class="params"><thead><tr><th></th><th>{self.w("parameter")}</th><th>{self.w("range")}</th><th>{self.w("default")}</th>'
+                f'<th>{self.w("does")}</th><th></th></tr></thead><tbody>{tr}</tbody></table>')
 
     def b_shortcuts(self, theme, *_):
-        d = data('controls')
-        rows = [s for s in (d or {}).get('shortcuts', []) if s.get('theme') == theme]
+        """{{shortcuts locks}} every combination of a theme out of docs/data/controls.json"""
+        rows = [s for s in data('controls')['shortcuts'] if s['theme'] == theme]
         if not rows:
             self.missing.append('shortcuts ' + theme)
-        return ''.join(f'<p>{html.escape(str(s))}</p>' for s in rows)
+        tr = ''
+        for s in rows:
+            do = ' <span class="then">→</span> '.join(self.gesture(g) for g in s['gesture'])
+            where = '' if s['context'] == 'any page' else self.say('shortcuts', s['context'], s['context'])
+            tr += f'<tr><td class="do">{do}</td><td>{self.text(self.say("shortcuts", s["result"], s["result"]))}</td><td class="where">{self.text(where)}</td></tr>'
+        return (f'<table class="shortcuts"><thead><tr><th>{self.w("press")}</th><th>{self.w("happens")}</th><th>{self.w("where")}</th></tr></thead><tbody>{tr}</tbody></table>')
+
+    def gesture(self, g):
+        t = self.say('shortcuts', g, g)
+        t = html.escape(t)
+        names = 'HOME|SEL|EDIT|SEQ|FX|GLO|ARP|ENV|LFO|SAVE|REC|PLAY|OCT[-+−]|K[1-4]|SELECT|PRESET|ALGORITHM|MASTER'
+        return re.sub(rf'(?<![\w-])({names})(?![\w])', lambda m: keys(m[1]), t)
 
     def b_engine(self, name, *_):
-        self.missing.append('engine ' + name)
-        return ''
+        """{{engine VA VCF}} an engine's whole card: what it is, how it works, its knobs, its sounds, what to try"""
+        e = next((e for e in data('engines')['engines'] if e['name'] == name), None)
+        t = words('engines').get(name, {}).get(self.lang)
+        if not e or not t:
+            self.missing.append('engine ' + name)
+            return f'<mark>?engine {html.escape(name)}?</mark>'
+        slug = 'engine-' + name.lower().replace(' ', '-')
+        cost = ''.join(f'<i class="{"on" if k < e["cost"] else ""}"></i>' for k in range(5))
+        track = {'synth': 'S1–S4', 'drum': 'D1–D4', 'both': 'S1–S4, D1–D4'}[e['tracks']]
+        chips = (f'<span>{track}</span><span>{self.w("load")} <b class="cost">{cost}</b></span>'
+                 f'<span>{self.w("rings_alone" if e["notes"].get("own_envelope") else "rings_env")}</span>')
+        out = [f'<div class="engine"><div class="head"><h3 id="{slug}">{html.escape(name)}</h3><p class="kind">{self.text(t["kind"])}</p><p class="chips">{chips}</p></div>',
+               f'<p>{self.text(t["how"])}</p>']
+        if (DOCS / 'diagrams' / f'{slug}.json').exists():
+            out.append(self.b_diagram(slug))
+        else:
+            self.missing.append('diagram ' + slug)
+        out.append(f'<p><b>{self.w("sound")}.</b> {self.text(t["sound"])}</p><p><b>{self.w("good_for")}.</b> {self.text(t["use"])}</p>')
+        d = [p for p in data('params')['params'] if name in p.get('engines', []) and not p['page'].startswith('OP ')]
+        out.append(self.table(d, True))
+        ideas = [(k, t[k]) for k in ('lfo', 'locks', 'chain', 'try') if t.get(k)]
+        out.append('<dl class="ideas">' + ''.join(f'<dt>{self.w("idea_" + k)}</dt><dd>{self.text(v)}</dd>' for k, v in ideas) + '</dl>')
+        banks = {}
+        for s in e.get('factory_sounds', {}).values():
+            for b, n in s['by_bank'].items():
+                banks.setdefault(b, []).extend(x for x in n if x not in banks.get(b, []))
+        out.append(f'<p class="bank"><b>{self.w("factory_sounds")}.</b> ' + ' · '.join(f'{b}: ' + ', '.join(f'<span class="scr">{html.escape(x)}</span>' for x in n) for b, n in banks.items()) + '</p></div>')
+        return ''.join(out)
+
+    def b_presets(self, category, *_):
+        """{{presets BASS}} the factory's sounds of a category: name, engine, bank"""
+        rows = [p for p in data('presets')['presets'] if p['category'] == category and p['in_browser']]
+        if not rows:
+            self.missing.append('presets ' + category)
+        return ('<p class="library">' + ' '.join(f'<span class="p {(p["bank"] or "").lower()}"><b>{html.escape(p["name"])}</b> {html.escape(p["engine"])}</span>' for p in rows) + '</p>')
+
+    def b_cc(self, *_):
+        """{{cc}} the control changes that come in, out of docs/data/midi.json"""
+        m = data('midi')
+        tr = ''.join(f'<tr><td><b>{c["cc"]}</b></td><td>{self.text(self.say("midi", "cc " + str(c["cc"])))}</td></tr>' for c in m['cc_in']['map'] + m['other_cc_in'])
+        return f'<table class="cc"><thead><tr><th>CC</th><th>{self.w("does")}</th></tr></thead><tbody>{tr}</tbody></table>'

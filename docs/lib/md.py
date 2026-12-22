@@ -25,6 +25,7 @@ def slug(text):
 class Doc:
     def __init__(self, blocks, links=None):
         self.blocks = blocks                      # name -> function(args, body) for {{...}} and pictures
+        blocks.line = self.line
         self.pages = links or {}                  # id -> page number (print's second pass)
         self.heads = []                           # (level, id, text)
         self.broken = []

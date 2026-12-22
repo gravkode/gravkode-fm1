@@ -74,3 +74,20 @@ hr { border:0; border-top:.25mm solid var(--line); margin:5mm 0; } pre { font:40
 /* the little FM-1 beside a step: what to press */
 figure.press{float:right;width:62mm;margin:0 0 4mm 6mm;break-inside:avoid}figure.press svg{width:100%;height:auto;display:block}figure.press figcaption{font-size:8.5pt;margin-top:1mm}
 figure.drawing svg.fm1{width:100%;height:auto;display:block}
+/* what the firmware's data makes (docs/lib/blocks.py): a page's knobs, combinations, an engine's card, the library */
+table.params { table-layout:fixed; } table.params th:nth-child(1) { width:9.5mm; } table.params th:nth-child(2) { width:24mm; } table.params th:nth-child(3) { width:22mm; } table.params th:nth-child(4) { width:16mm; } table.params th:nth-child(6) { width:23mm; }
+table.params tr.page th { width:auto; padding-top:2.6mm; border-bottom:.2mm solid var(--line); break-after:avoid; } table.params tr { break-inside:avoid; }
+table.params td:nth-child(3), table.params td:nth-child(4) { font:500 8.4pt/1.4 var(--head); } table.params .marks { white-space:nowrap; text-align:right; }
+.m { font:700 6.4pt/1 var(--head); font-style:normal; letter-spacing:.03em; border-radius:.7mm; padding:.35mm .8mm; margin-left:.6mm; background:#e8ebf0; color:#39424f; }
+.m.lock { background:#ffe3bf; color:#7a3d05; } .m.live { background:#d8eefb; color:#0d4a6b; }
+table.shortcuts td.do { width:43%; font:600 8.8pt/1.6 var(--head); } table.shortcuts td.where { width:20%; font-size:8.2pt; color:var(--mute); } .then { color:var(--amber); font-weight:700; }
+.engine { margin:0 0 7mm; } .engine .head { break-inside:avoid; border-top:.7mm solid var(--ink); padding-top:2.2mm; margin:0 0 2.4mm calc(-1*var(--hang)); }
+.engine .head h3 { font:700 19pt/1 var(--head); margin:0; color:var(--ink); } .engine .kind { font:600 10.5pt/1.3 var(--head); color:var(--amber); margin:.8mm 0 1.4mm; }
+.engine .chips { margin:0; } .engine .chips span { display:inline-block; font:600 8pt/1.5 var(--head); color:var(--mute); margin-right:5mm; }
+.engine .cost { display:inline-block; vertical-align:-.1mm; } .engine .cost i { display:inline-block; width:2.2mm; height:2.2mm; border-radius:.4mm; margin-right:.5mm; background:#dfe3ea; } .engine .cost i.on { background:var(--amber); }
+.engine h4 { margin:3mm 0 1mm; break-after:avoid; } .engine .ideas { margin:3mm 0; display:grid; grid-template-columns:23mm 1fr; gap:1mm 3mm; break-inside:avoid; background:#f5f6f8; border-radius:1.4mm; padding:2.4mm 3mm; }
+.engine .ideas dt { font:700 8.8pt/1.6 var(--head); color:var(--amber); } .engine .ideas dd { margin:0; font-size:9pt; } .engine .bank { font-size:8.6pt; color:#39424f; } .engine .bank .scr, .scr { white-space:nowrap; }
+.library { columns:2; column-gap:6mm; font-size:8.4pt; } .library .p { display:block; break-inside:avoid; color:var(--mute); } .library b { font-family:var(--head); color:var(--ink); letter-spacing:.02em; }
+.library .club b { color:#c2255c; } .library .warm b { color:#b8650a; } .library .industrial b { color:#3f6d8f; }
+table.params, table.shortcuts, table.cc { clear:both; margin-left:calc(-1*var(--hang)); width:calc(100% + var(--hang)); }
+.engine .ideas, .engine .bank { margin-left:calc(-1*var(--hang)); } .engine .ideas { grid-template-columns:calc(var(--hang) - 6mm) 1fr; }

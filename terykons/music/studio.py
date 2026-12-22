@@ -239,9 +239,10 @@ def render(piece, out, fast=False):
         image.put_song(piece.song)
     script = "wait 600\n" + f"expect patterns_used {sum(1 << n - 1 for n in piece.patterns)}\n" + piece.master.script() + "tap HOME\nwait 60\n"
     if piece.song:
-        script += "tap HOME\ntap HOME\nwait 60\nexpect page 39\n" + f"expect song_n {len(piece.song.rows)}\n"
+        script += "tap HOME\ntap HOME\ntap HOME\nwait 60\nexpect page 39\n" + f"expect song_n {len(piece.song.rows)}\n"
     raw = out / f"{piece.name}.10ch.wav"
-    script += (f"usbwav {raw.name}\ntap PLAY\nwait {int(piece.seconds() * 1000)}\ntap PLAY\nwait {int(piece.tail * 1000)}\nusbwavstop\n"
+    stops = piece.song and piece.song.at_end == "STOP"       # (it has stopped by itself then: PLAY would start it again)
+    script += (f"usbwav {raw.name}\ntap PLAY\nwait {int(piece.seconds() * 1000)}\n{'' if stops else 'tap PLAY'}\nwait {int(piece.tail * 1000)}\nusbwavstop\n"
                "expect seq_skip 0\n")
     rc, text = simulate(image, script, out)
     if rc:

@@ -1,0 +1,13 @@
+{
+ "synth-va-vcf-osc-cutoff": {"uk": "Відкриває фільтр рушія, рахуючи від ноти", "en": "Opens the engine's filter, counted from the note", "ru": "Открывает фильтр движка, считая от ноты"},
+ "synth-va-vcf-osc-wave": {"uk": "Пилка, квадрат, вузький імпульс; по краях додається саб", "en": "Saw, square, narrow pulse; at both ends a sub joins in", "ru": "Пила, квадрат, узкий импульс; по краям добавляется саб"},
+ "synth-va-vcf-osc-resonance": {"uk": "Резонанс: у середині немає, ліворуч крутий фільтр, праворуч м'який", "en": "Resonance: none in the middle, a steep filter to the left, a gentle one to the right", "ru": "Резонанс: в середине нет, слева крутой фильтр, справа мягкий"},
+ "synth-va-vcf-shape-pulse": {"uk": "Ширина імпульсу окремо від `WAVE`", "en": "The pulse's width, apart from `WAVE`", "ru": "Ширина импульса отдельно от `WAVE`"},
+ "synth-va-vcf-shape-sub": {"uk": "Рівень субосцилятора октавою нижче", "en": "Level of the sub-oscillator, an octave down", "ru": "Уровень субосциллятора октавой ниже"},
+ "synth-va-vcf-shape-poles": {"uk": "Крутизна фільтра", "en": "How steep the filter is", "ru": "Крутизна фильтра"},
+ "synth-va-vcf-shape-drive": {"uk": "Перевантаження на вході фільтра", "en": "Drive into the filter", "ru": "Перегруз на входе фильтра"},
+ "synth-va-vcf-detail-wave": {"uk": "Форма хвилі окремо від `WAVE` на `OSC`", "en": "The waveform, apart from `WAVE` on `OSC`", "ru": "Форма волны отдельно от `WAVE` на `OSC`"},
+ "hall-amount": {"uk": "Скільки реверберації повертається в мікс", "en": "How much reverb comes back into the mix", "ru": "Сколько реверберации возвращается в микс"},
+ "hall-time": {"uk": "Довжина хвоста", "en": "How long the tail is", "ru": "Длина хвоста"},
+ "hall-tone": {"uk": "Яскравість хвоста", "en": "How bright the tail is", "ru": "Яркость хвоста"}
+}
