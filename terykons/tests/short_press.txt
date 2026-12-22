@@ -1,0 +1,29 @@
+# (1.7) a button pressed and let go again before the frame looks (a long frame, a heavy pattern): its press counts,
+# once, and it is up again at the next look
+wait 600
+expect seq_playing 0
+blip PLAY
+wait 200
+expect seq_playing 1
+wait 300
+expect seq_playing 1
+blip PLAY
+wait 400
+expect seq_playing 0
+# (a page's button the same way: opened, not held)
+blip GLO
+wait 100
+expect page 3
+blip HOME
+wait 100
+expect page 8
+# (held long, as ever: once)
+press PLAY
+wait 400
+expect seq_playing 1
+release PLAY
+wait 100
+expect seq_playing 1
+tap PLAY
+wait 400
+expect seq_playing 0

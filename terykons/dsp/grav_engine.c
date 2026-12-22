@@ -31,10 +31,10 @@ static inline __attribute__((always_inline)) float soft_limit(float x);
 /* The render, on one core or two (CPU0: the audio interrupt; CPU1: the worker, one job at a time).
  *   The effect off: CPU1 renders its share of the voices for the whole block in one job while CPU0 renders the
  *   rest; then CPU0 mixes them and passes the mix through (Beads off is a copy).
- *   The effect on: CPU1 runs Beads, a chunk (24 samples) behind the voices: in job c it renders its voices' chunk
- *   c and takes chunk c-1 of the mix through Beads, while CPU0 renders its voices' chunk c. The voices go to the
- *   core with less to do (the last blocks' timings), so Beads (more than half a block's time on the FM-1) no
- *   longer comes on top of them.
+ *   The effect on: CPU1 has it, in one job a block (1.7): its own voices first, the whole block, then the mix through
+ *   the effect a chunk (24 samples) at a time, each once CPU0 says it has rendered its voices' (voices_done). The
+ *   voices go to the core with less to do (the last blocks' timings). Until 1.7 the cores met after every chunk, and
+ *   the slower one of each was waited for: 6..8 % of a block's time.
  * Each voice and Beads keep a random stream of their own, and every sum is made in the same order, so the sound
  * is the same, sample for sample, on one core or two and whatever the split. The workers own disjoint voices and
  * rows. No pointers in the uint32_t mailbox argument (also works on a 64-bit host). */
@@ -78,6 +78,9 @@ static struct {
     uint32_t split;                      /* some voice's share below 1: the rest of its sound goes past the effect */
     uint32_t ticks[2], fx_ticks, voice_ticks[SYNTH_VOICES_MAX];
 } work __attribute__((aligned(32)));
+
+/* a struct cleared from RAM code: the compiler's own memset would be a direct call into the flash */
+#define ZERO_FAR(x) ((void)PLAT_FAR(memset)(&(x), 0, sizeof(x)))
 
 /* (0.52) a filter (a TPT state-variable filter, as stmlib's Svf, 12 dB an octave), from block to block: its two
  * integrators, and the coefficients it reached (on: they are its, else the first chunk takes them as they are). Each
@@ -148,12 +151,14 @@ static float width_ph[SYNTH_S_TRACKS];
 static uint32_t width_w;
 static uint8_t width_was[SYNTH_S_TRACKS];
 
-static void width_run(float ts[SYNTH_S_TRACKS][GRAV_PLAITS_BLOCK], const float *gl, const float *gr, float *dl,
-                      float *dr, uint32_t count)
+/* (1.7: where it reads in whole numbers, 9 bits of the line's place over 23 of its fraction, going round by themselves;
+ * between two samples to 1/16384. In floats, a conversion or two a step, it cost twice as much) */
+static void width_run(const float *const ts[SYNTH_S_TRACKS], const float *gl, const float *gr, float *dl, float *dr,
+                      uint32_t count)
 {
     const uint32_t w = width_w;
     for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {
-        const float g = work.width[t];
+        const float g = work.width[t], *x = ts[t];
         if (g <= 0.0f)
             continue;
         int16_t *buf = width_buf[t];
@@ -164,19 +169,19 @@ static void width_run(float ts[SYNTH_S_TRACKS][GRAV_PLAITS_BLOCK], const float *
         width_ph[t] = ph1;
         const float d0 = WIDTH_D0 + WIDTH_DA * fm_sinf(6.2831853f * ph0);
         const float dd = (WIDTH_D0 + WIDTH_DA * fm_sinf(6.2831853f * ph1) - d0) / (float)count;
-        for (uint32_t j = 0; j < count; ++j) {
-            const uint32_t at = (w + j) & (WIDTH_LEN - 1u);
-            const float x = ts[t][j] * WIDTH_SCALE + (ts[t][j] < 0.0f ? -0.5f : 0.5f);   /* (rounded) */
-            buf[at] = (int16_t)(x > 32767.0f ? 32767.0f : x < -32768.0f ? -32768.0f : x);
-            float rp = (float)at - (d0 + dd * (float)j);
-            if (rp < 0.0f)
-                rp += (float)WIDTH_LEN;
-            const uint32_t i0 = (uint32_t)rp;
-            const float fr = rp - (float)i0;
-            const float a = buf[i0 & (WIDTH_LEN - 1u)], b = buf[(i0 + 1u) & (WIDTH_LEN - 1u)];
-            const float y = g * (1.0f / WIDTH_SCALE) * (a + (b - a) * fr);
-            dl[j] += y * gl[t];
-            dr[j] -= y * gr[t];
+        for (uint32_t j = 0; j < count; ++j) {   /* (all in before any is read: the shortest delay is 199) */
+            const float y = x ? x[j] * WIDTH_SCALE : 0.0f;
+            buf[(w + j) & (WIDTH_LEN - 1u)] = (int16_t)fm_clampf(y + (y < 0.0f ? -0.5f : 0.5f), -32768.0f, 32767.0f);
+        }
+        uint32_t at = (w << 23) - ((uint32_t)(int32_t)(d0 * 4194304.0f) << 1);
+        const uint32_t step = (1u << 23) - (uint32_t)((int32_t)(dd * 4194304.0f) * 2);
+        const float y = g * (1.0f / (WIDTH_SCALE * 16384.0f)), yl = y * gl[t], yr = y * gr[t];
+        for (uint32_t j = 0; j < count; ++j, at += step) {
+            const uint32_t i0 = at >> 23;
+            const int32_t a = buf[i0], b = buf[(i0 + 1u) & (WIDTH_LEN - 1u)];
+            const float z = (float)(a * 16384 + (b - a) * (int32_t)(at >> 9 & 16383u));
+            dl[j] += z * yl;
+            dr[j] -= z * yr;
         }
     }
     width_w = (w + count) & (WIDTH_LEN - 1u);
@@ -375,7 +380,7 @@ static struct {
     uint32_t rng;
 } drift_state[SYNTH_POLY_VOICES];
 
-static float drift_rand(uint32_t v)          /* -1 .. 1 */
+static inline __attribute__((always_inline)) float drift_rand(uint32_t v)          /* -1 .. 1 */
 {
     uint32_t r = drift_state[v].rng ? drift_state[v].rng : 0x9E3779B9u * (v + 1u);
     r ^= r << 13;
@@ -385,11 +390,11 @@ static float drift_rand(uint32_t v)          /* -1 .. 1 */
     return (float)(r >> 8) * (2.0f / 16777216.0f) - 1.0f;
 }
 
-static void drift_run(uint32_t v, float amount, int strike, uint32_t n, float *note, float *timbre, float *cut)
+static inline __attribute__((always_inline)) void drift_run(uint32_t v, float amount, int strike, uint32_t n, float *note, float *timbre, float *cut)
 {
     if (amount <= 0.0f) {
         const uint32_t rng = drift_state[v].rng;
-        drift_state[v] = (__typeof__(drift_state[0])){0};
+        ZERO_FAR(drift_state[v]);
         drift_state[v].rng = rng;
         return;
     }
@@ -508,14 +513,16 @@ static struct {
 } chr_level[SYNTH_S_TRACKS];
 #define CHR_LEVEL 0.5f                   /* a sound's L before it is known: an engine's usual (0.46 to 0.5) */
 
-/* a soft clip (tanh's Pade approximant, exact 1 at 3) */
-static inline __attribute__((always_inline)) float chr_sat(float x)
+/* a soft clip (tanh's Pade approximant, 1 at 3 and beyond), times m: x (27 + x^2) / (27 + 9 x^2), as (1.7)
+ * x (1 + 24 / (3 + x^2)) / 9: the same but for its last bit, two multiplications less, the level in its two constants */
+#define SAT_A (1.0f / 9.0f)
+#define SAT_B (24.0f / 9.0f)
+static inline __attribute__((always_inline)) float sat_by(float x, float a, float b)   /* (a, b: SAT_A, SAT_B times m) */
 {
-    if (x > 3.0f) return 1.0f;
-    if (x < -3.0f) return -1.0f;
-    const float x2 = x * x;
-    return x * (27.0f + x2) / (27.0f + 9.0f * x2);
+    x = fm_clampf(x, -3.0f, 3.0f);
+    return x * (a + b / (3.0f + x * x));
 }
+static inline __attribute__((always_inline)) float chr_sat(float x) { return sat_by(x, SAT_A, SAT_B); }
 
 /* (0.73) DIRTY's clip with its antiderivative (ADAA): the clip's mean between two samples, not its value at each,
  * what still folds back after the oversampling taken down another 6 to 12 dB. Both inside: their mean; both out on
@@ -614,11 +621,13 @@ static inline __attribute__((always_inline)) void chr_curve(uint32_t v, float *w
         }
         chr_state[v].u1 = u1;
     } else if (type == GRAV_DRIVE_TUBE) {
+        const float a = SAT_A * mc, b = SAT_B * mc, rest = off * mc;
         for (uint32_t i = 0; i < n; ++i)
-            w[i] = (chr_sat(g * w[i] + bias) - off) * mc;
+            w[i] = sat_by(g * w[i] + bias, a, b) - rest;
     } else {
+        const float a = SAT_A * mc, b = SAT_B * mc;
         for (uint32_t i = 0; i < n; ++i)
-            w[i] = chr_sat(g * w[i]) * mc;
+            w[i] = sat_by(g * w[i], a, b);
     }
 }
 
@@ -640,7 +649,6 @@ static inline __attribute__((always_inline)) void chr_held(uint32_t v, float *x,
             const float y = x[j], h = y - dc_x + 0.9995f * dc_y;
             dc_x = y;
             dc_y = h;
-            sh += h * h;
             x[j] = h;
         }
         chr_state[v].dc_x = fm_flush(dc_x);
@@ -650,14 +658,13 @@ static inline __attribute__((always_inline)) void chr_held(uint32_t v, float *x,
         float lp = chr_state[v].lp;
         for (uint32_t j = 0; j < count; ++j) {
             lp += a * (x[j] - lp);
-            sh += lp * lp;
             x[j] = lp;
         }
         chr_state[v].lp = fm_flush(lp);
-    } else {
+    }
+    if (job->measure)                    /* (1.7: only then, as what goes in) */
         for (uint32_t j = 0; j < count; ++j)
             sh += x[j] * x[j];
-    }
     job->sx = sx;
     job->sh = sh;
 }
@@ -823,16 +830,19 @@ static PLAT_RAM_CODE __attribute__((noinline)) void finish_voice(uint32_t v, uin
     if (work.flt[v])                 /* (0.52) */
         voice_filter(v, voice, out, count);
     const float gain = base < work.ramp[v] ? 1.0f : work.gain[v];
-    for (uint32_t j = 0; j < count; ++j) {
-        const float level = envelope_process(&voice->env);
-        float sample = out[j] * ((work.own_envelope[v] ? 1.0f : level) *
-                                 (GRAV_VOICE_GAIN * voice->velocity * work.uni[v])) * gain;   /* (x 1: exact) */
-        if (fade) {
+    const float loud = GRAV_VOICE_GAIN * voice->velocity * work.uni[v];
+    envelope_run(&voice->env, row, count);   /* (1.7: the chunk's at once, its levels where the sound then goes) */
+    if (work.own_envelope[v])
+        for (uint32_t j = 0; j < count; ++j)
+            row[j] = out[j] * loud * gain;
+    else
+        for (uint32_t j = 0; j < count; ++j)
+            row[j] = out[j] * (row[j] * loud) * gain;   /* (x 1: exact) */
+    if (fade)
+        for (uint32_t j = 0; j < count; ++j) {
             const uint32_t i = base + j;
-            sample *= i < fade ? (float)(fade - i) * (1.0f / (float)GRAV_SHED_FADE) : 0.0f;
+            row[j] *= i < fade ? (float)(fade - i) * (1.0f / (float)GRAV_SHED_FADE) : 0.0f;
         }
-        row[j] = sample;
-    }
     if (base < work.ramp[v]) {
         const uint32_t left = work.ramp[v] - base;
         const uint32_t stop = left < count ? left : count;
@@ -862,13 +872,44 @@ static PLAT_RAM_CODE __attribute__((noinline)) void finish_voice(uint32_t v, uin
     work.peak[v] = peak;
 }
 
-#define JOB_VOICES (1u << 8)             /* a job: its voices' chunk (bits 0..7), */
-#define JOB_EFFECT (1u << 16)            /* the effect's chunk (bits 24..31), */
-#define JOB_BLOCK (1u << 17)             /* or its voices' whole block */
+#define JOB_BLOCK 1u                     /* a job: its voices' whole block, */
+#define JOB_EFFECT 2u                    /* and the effect after them, a chunk at a time behind CPU0's voices */
+
+/* (1.7) how far CPU0 is with its voices: the block's number << 8 | its chunks rendered, and that inverted: some FM-1s'
+ * CPU1 misreads shared RAM now and then, and a chunk taken too soon would be heard. CPU0 alone writes them */
+static volatile uint32_t voices_block, voices_done[2];
+static inline void voices_say(uint32_t chunks)
+{
+#if FM1B_CPU2
+    plat_cpu2_sync();                    /* (the samples first) */
+#endif
+    voices_done[0] = voices_block << 8 | chunks;
+    voices_done[1] = ~(voices_block << 8 | chunks);
+#if FM1B_CPU2
+    plat_cpu2_sync();
+#endif
+}
+static void voices_wait(uint32_t chunks)     /* until CPU0 has rendered so many (it always does: it waits for nothing) */
+{
+    for (;;) {
+#if FM1B_CPU2
+        plat_cpu2_sync();
+#endif
+        const uint32_t a = voices_done[0], b = voices_done[1];
+        if (a == ~b && a >> 8 == (voices_block & 0xFFFFFFu) && (a & 0xFFu) >= chunks)
+            return;
+    }
+}
+#ifdef PLAT_HOST
+uint32_t grav_cpu2_async = 0;            /* the simulator runs a job at once, as it is handed over: CPU0's voices go first
+                                          * there; tests/dual_core_test.cpp has a second core in earnest, and sets it */
+#else
+#define grav_cpu2_async 1
+#endif
 
 /* chunk c of the voices one core renders (mask index core) */
 /* (0.71) chr_level from the last block's energies (n frames: about 200 ms; c itself glides, about 30 ms) */
-static void chr_level_update(uint32_t n)
+static inline __attribute__((always_inline)) void chr_level_update(uint32_t n)
 {
     float in[SYNTH_S_TRACKS] = {0}, out[SYNTH_S_TRACKS] = {0}, cnt[SYNTH_S_TRACKS] = {0};
     for (uint32_t v = 0; v < SYNTH_POLY_VOICES; v++) {
@@ -895,7 +936,7 @@ static void chr_level_update(uint32_t n)
 }
 
 /* a synth track's sound's level going into DRIVE (CHR_LEVEL until it is known), its makeup's what is left */
-static inline float chr_level_l(uint32_t t)
+static inline __attribute__((always_inline)) float chr_level_l(uint32_t t)
 {
     return chr_level[t].e_n > 0.0f && chr_level[t].e_in > 0.0f ?
            fm_clampf(fm_sqrtf(chr_level[t].e_in / chr_level[t].e_n), 0.001f, 4.0f) : CHR_LEVEL;
@@ -1008,6 +1049,15 @@ static PLAT_RAM_CODE __attribute__((noinline)) void color_mix(uint32_t base, uin
         float *x = ch ? &work.fx_r[base] : &work.fx_l[base];
         float low = color_bus.low[ch], pre = pre0, post = post0, wm = wm0, wt = color_bus.wet;
         os_up(&color_bus.os[ch].up, x, w, count);
+        if (dpre == 0.0f && dpost == 0.0f && dwm == 0.0f && dwt == 0.0f) {   /* (1.7) the controls at rest, as most of
+                                              * the time: the same with everything held worked out before the loop */
+            const float a = SAT_A * post, b = SAT_B * post, dry = 1.0f - wt, wy = wt * (1.0f - wm), wl = wt * wm;
+            for (uint32_t i = 0; i < 2u * count; ++i) {
+                const float in = w[i], y = sat_by(in * pre, a, b);
+                low += 0.169338f * (y - low);
+                w[i] = in * dry + y * wy + low * wl;
+            }
+        } else
         for (uint32_t i = 0; i < 2u * count; ++i) {
             pre += dpre;
             post += dpost;
@@ -1043,13 +1093,21 @@ static PLAT_RAM_CODE __attribute__((noinline)) void color_mix(uint32_t base, uin
 
 /* Split stems directly into the interleaved USB buffer. A single voice
  * needs no temporary mix. Preserve sum order for polyphonic tracks. */
+#define USB_SCALE (GRAV_USB_GAIN * GRAV_OUT_FULL / GRAV_FULL_SCALE)
+static inline __attribute__((always_inline)) int16_t usb16(float x)   /* (1.7: under the limiter's knee a multiply and no more:
+                                              * ten channels of it are 2% of a block) */
+{
+    const int32_t v = (int32_t)(x * (USB_SCALE * 32767.0f));
+    if (v < (int32_t)(GRAV_LIMIT_KNEE * 32767.0f) && v > -(int32_t)(GRAV_LIMIT_KNEE * 32767.0f))
+        return (int16_t)v;
+    return (int16_t)(soft_limit(x * USB_SCALE) * 32767.0f);
+}
 static PLAT_RAM_CODE __attribute__((noinline)) void usb_chunk(uint32_t base, uint32_t count)
 {
-#define USB16(x) ((int16_t)(soft_limit((x) * (GRAV_USB_GAIN * GRAV_OUT_FULL / GRAV_FULL_SCALE)) * 32767.0f))
     int16_t *o = grav_usb_out + GRAV_USB_CH * base;
     for (uint32_t j = 0; j < count; ++j) {
-        o[j * GRAV_USB_CH] = USB16(work.fx_l[base + j]);
-        o[j * GRAV_USB_CH + 1u] = USB16(work.fx_r[base + j]);
+        o[j * GRAV_USB_CH] = usb16(work.fx_l[base + j]);
+        o[j * GRAV_USB_CH + 1u] = usb16(work.fx_r[base + j]);
     }
     for (uint32_t t = 0; t < SYNTH_TRACKS; ++t) {
         float sum[GRAV_PLAITS_BLOCK];
@@ -1066,10 +1124,13 @@ static PLAT_RAM_CODE __attribute__((noinline)) void usb_chunk(uint32_t base, uin
             src = sum;
         }
         int16_t *dst = o + 2u + t;
-        for (uint32_t j = 0; j < count; ++j)
-            dst[j * GRAV_USB_CH] = src ? USB16(src[j]) : 0;
+        if (src)
+            for (uint32_t j = 0; j < count; ++j)
+                dst[j * GRAV_USB_CH] = usb16(src[j]);
+        else
+            for (uint32_t j = 0; j < count; ++j)
+                dst[j * GRAV_USB_CH] = 0;
     }
-#undef USB16
 }
 
 /* chunk c of the mix (every voice rendered, in order) through the effect */
@@ -1086,30 +1147,46 @@ static void effect_chunk(uint32_t c)
         float dl[GRAV_PLAITS_BLOCK], dr[GRAV_PLAITS_BLOCK];
         float ts[SYNTH_S_TRACKS][GRAV_PLAITS_BLOCK];   /* (0.62) the wide tracks' sound, for WIDTH, and their pans */
         float gl[SYNTH_S_TRACKS] = {1.0f, 1.0f, 1.0f, 1.0f}, gr[SYNTH_S_TRACKS] = {1.0f, 1.0f, 1.0f, 1.0f};
-        if (work.widened)
-            memset(ts, 0, sizeof ts);
+        const float *wide[SYNTH_S_TRACKS] = {0};   /* (1.7: a track's only voice as it lies, more of them summed) */
+        float centre[GRAV_PLAITS_BLOCK]; /* (1.7) the voices in the middle: into both sides at once */
         float *mix = work.mix;
         for (uint32_t j = 0; j < count; ++j)
-            mix[j] = dl[j] = dr[j] = 0.0f;
+            mix[j] = dl[j] = dr[j] = centre[j] = 0.0f;
         for (uint32_t bits = work.live; bits; bits &= bits - 1u) {
             const uint32_t v = (uint32_t)__builtin_ctz(bits);
             const float *row = &work.out[v][base];
             const float send = work.send[v], l = work.pan_l[v], r = work.pan_r[v];
-            for (uint32_t j = 0; j < count; ++j) {
-                mix[j] += row[j] * send;
-                dl[j] += row[j] * l;
-                dr[j] += row[j] * r;
-            }
-            const uint32_t t = work.synth->voice_track[v];
-            if (work.widened && t < SYNTH_S_TRACKS) {
+            if (send != 0.0f)            /* (1.7: a drum past the effect, as most, has nothing to add) */
                 for (uint32_t j = 0; j < count; ++j)
-                    ts[t][j] += row[j];
+                    mix[j] += row[j] * send;
+            if (l == r)
+                for (uint32_t j = 0; j < count; ++j)
+                    centre[j] += row[j] * l;
+            else
+                for (uint32_t j = 0; j < count; ++j) {
+                    dl[j] += row[j] * l;
+                    dr[j] += row[j] * r;
+                }
+            const uint32_t t = work.synth->voice_track[v];
+            if (work.widened && t < SYNTH_S_TRACKS && work.width[t] > 0.0f) {
+                if (!wide[t])
+                    wide[t] = row;
+                else {
+                    const float *had = wide[t];
+                    for (uint32_t j = 0; j < count; ++j)
+                        ts[t][j] = had[j] + row[j];
+                    wide[t] = ts[t];
+                }
                 gl[t] = work.tpan_l[v];          /* (0.72: the track's, its voices spread or not) */
                 gr[t] = work.tpan_r[v];
             }
         }
         if (work.widened)
-            width_run(ts, gl, gr, dl, dr, count);
+            width_run(wide, gl, gr, dl, dr, count);
+        for (uint32_t j = 0; j < count; ++j) {
+            dl[j] += centre[j];
+            dr[j] += centre[j];
+        }
         finite_chunk(work.mix, count);
         grav_fx_process(work.fx, work.mix, &work.fx_l[base], &work.fx_r[base], count);
         for (uint32_t j = 0; j < count; ++j) {
@@ -1170,26 +1247,31 @@ usb:
 /* CPU1's job (or CPU0's, when CPU1 cannot take it: the same work, in the same order) */
 static void worker(uint32_t job)
 {
-    if (job & JOB_BLOCK) {
-        for (uint32_t c = 0; c < GRAV_CHUNKS(work.n); ++c)
+    const uint32_t chunks = GRAV_CHUNKS(work.n);
+    if (job & JOB_BLOCK)
+        for (uint32_t c = 0; c < chunks; ++c)
             render_chunk(1, c);
-        return;
-    }
-    if (job & JOB_VOICES)
-        render_chunk(1, job & 0xFFu);
     if (job & JOB_EFFECT)
-        effect_chunk(job >> 24);
+        for (uint32_t c = 0; c < chunks; ++c) {
+            voices_wait(c + 1u);
+            effect_chunk(c);
+        }
 }
 
 /* hand a job to CPU1, or do it here: 1 handed over, 0 done here */
-static int dispatch(int dual, uint32_t job)
+static int hand_over(uint32_t job)
 {
 #if FM1B_CPU2
-    if (dual && plat_cpu2_run(worker, job))
-        return 1;
+    return plat_cpu2_run(worker, job);
 #else
-    (void)dual;
+    (void)job;
+    return 0;
 #endif
+}
+static int dispatch(int dual, uint32_t job)
+{
+    if (dual && hand_over(job))
+        return 1;
     worker(job);
     return 0;
 }
@@ -1210,7 +1292,7 @@ static int join(int dispatched)
 }
 
 _Static_assert(SYNTH_VOICES_MAX == GRAV_VOICES, "a Plaits engine for each of the synth's voices");
-_Static_assert(GRAV_CHUNKS(GRAV_RENDER_FRAMES) <= 0xFFu, "a chunk's index fits a job's byte");
+_Static_assert(GRAV_CHUNKS(GRAV_RENDER_FRAMES) <= 0xFFu, "the chunks rendered fit voices_done's byte");
 
 void grav_engine_init(grav_engine_t *e)
 {
@@ -1305,40 +1387,24 @@ void grav_engine_render(
     grav_engine_render_tracks(e, lr, n, synth, master_q12, sound, pitch_offset, fx);
 }
 
-static int is_six_op(uint32_t engine)
+static inline __attribute__((always_inline)) int is_six_op(uint32_t engine)
 {
     return engine >= GRAV_ENGINE_SIX_OP_1 && engine <= GRAV_ENGINE_SIX_OP_3;
 }
 
-void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_t *synth, uint32_t master_q12,
-                               const grav_sound_t sound[SYNTH_TRACKS], float pitch_offset,
-                               const grav_fx_params_t *fx)
-{
-    const float gain = (float)master_q12 / 4096.0f * GRAV_OUT_FULL;
-    uint8_t six_op[SYNTH_VOICES_MAX];
-    if (grav_debug_reset) {
-        memset(&grav_debug, 0, sizeof grav_debug);
-        synth->steals = synth->shed_count = 0;
-        grav_debug_reset = 0;
-    }
-    /* The platform calls with APP_BLOCK <= 256. Reject an invalid call before any buffer access. */
-    if (!n) return;
-    if (n > GRAV_RENDER_FRAMES) {
-        memset(lr, 0, 2u * n * sizeof *lr);
-        return;
-    }
-    work.synth = synth;
-    work.fx = fx;
-    work.n = n;
-    work.masks[0] = work.masks[1] = 0;
-    work.ticks[0] = work.ticks[1] = work.fx_ticks = 0;
-    grav_debug.wait_us = 0;
-    int dual = 0;
-#if FM1B_CPU2
-    dual = grav_dual_core && plat_cpu2_on();
+/* (1.7) What a render does once a block, before the voices and after them, from RAM and small (minsize): 12 KB of code
+ * that ran once a block came from the flash anew each time, the voices' code having taken its place in the cache: 8 %
+ * of a block's time, most of it waiting for the flash */
+#ifdef PLAT_HOST
+#define ONCE_A_BLOCK __attribute__((noinline))
+#else
+#define ONCE_A_BLOCK PLAT_RAM_CODE __attribute__((noinline, minsize))
 #endif
-    /* the effect on CPU1 while it runs (or fades); off, it is a copy: CPU0's */
-    const uint32_t fx_core = dual && grav_fx_busy(fx) ? 1u : 0u;
+
+/* every voice's sound for this block, and the cores' shares; the voices awake */
+static ONCE_A_BLOCK uint32_t voices_prepare(grav_engine_t *e, uint32_t n, synth_t *synth, const grav_sound_t *sound,
+                                            float pitch_offset, int dual, uint32_t fx_core, uint8_t *six_op)
+{
     /* the cores' work so far this block, by the last blocks' timings: the effect, then each voice to the core with
      * less (a tie: CPU0, CPU1 every other voice with the effect off) */
     uint8_t order[SYNTH_VOICES_MAX];
@@ -1353,14 +1419,14 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
          * an asleep one's as it wakes (all of them in one block, at a pattern's change, went over the budget) */
         if (track < SYNTH_TRACKS) {
             if (strike || !e->asleep[v])
-                grav_plaits_voice_engine(v, snd->engine);
+                PLAT_FAR(grav_plaits_voice_engine)(v, snd->engine);
             else
-                grav_plaits_voice_engine_later(v, snd->engine);
+                PLAT_FAR(grav_plaits_voice_engine_later)(v, snd->engine);
         }
-        six_op[v] = (uint8_t)is_six_op(grav_plaits_voice_engine_id(v));
+        six_op[v] = (uint8_t)is_six_op(PLAT_FAR(grav_plaits_voice_engine_id)(v));
         if (v < SYNTH_POLY_VOICES && strike && e->asleep[v])   /* (0.71: waking, from silence: the sub from its start,
                                               * the drive's filters from rest) */
-            chr_state[v] = (__typeof__(chr_state[0])){0};
+            ZERO_FAR(chr_state[v]);
         e->strikes_seen[v] = voice->strikes;
         if (v < SYNTH_POLY_VOICES) {
             if (e->asleep[v] || track == SYNTH_NO_TRACK) {   /* (1.3: one fading out joins too: its track's sound may
@@ -1419,7 +1485,7 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
         }
         if (track == SYNTH_NO_TRACK) {   /* (no track: VOICES left it free, every note let go) */
             if (six_op[v] && !e->asleep[v])
-                grav_plaits_reset_voice(v);
+                PLAT_FAR(grav_plaits_reset_voice)(v);
             e->asleep[v] = 1;
             e->fade_left[v] = 0;
         } else if (voice->shed && !e->asleep[v] && !e->fade_left[v]) {
@@ -1491,7 +1557,7 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
                 work.chr_on |= 1u << v;
         }
         const uint32_t engine = snd->engine;
-        if (strike || e->asleep[v] || e->engine[v] != engine) tone[v] = (tone_t){0};
+        if (strike || e->asleep[v] || e->engine[v] != engine) ZERO_FAR(tone[v]);
         const int kick = engine == GRAV_ENGINE_BASS_DRUM || engine == GRAV_ENGINE_SYN_KICK;
         const int pitched = engine == GRAV_ENGINE_FM || six_op[v] || engine == GRAV_ENGINE_VIRTUAL_ANALOG ||
                             engine == GRAV_ENGINE_WAVESHAPING || engine == GRAV_ENGINE_VA_VCF ||
@@ -1511,7 +1577,7 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
         if (!e->asleep[v]) {
             if (!e->cost[v] || e->engine[v] != snd->engine) {
                 e->engine[v] = (uint8_t)snd->engine;
-                e->cost[v] = 4800u * grav_engine_cost(snd->engine);
+                e->cost[v] = 4800u * PLAT_FAR(grav_engine_cost)(snd->engine);
             }
             /* Longest measured voice first. Preserve voice order in the mix. */
             uint32_t j = active++;
@@ -1522,7 +1588,8 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
             order[j] = (uint8_t)v;
         }
     }
-    uint32_t load[2] = {0, fx_core ? e->fx_cost : 0};
+    /* (the effect's last chunk comes after CPU0's last: its time goes to CPU0's side) */
+    uint32_t load[2] = {fx_core ? e->fx_cost / GRAV_CHUNKS(GRAV_RENDER_FRAMES) : 0u, fx_core ? e->fx_cost : 0u};
     for (uint32_t i = 0; i < active; ++i) {
         const uint32_t v = order[i];
         const uint32_t core = dual && load[1] < load[0];
@@ -1531,7 +1598,7 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
     }
     work.live = work.masks[0] | work.masks[1];
     if (grav_usb_out) {
-        memset(work.usb_mask, 0, sizeof work.usb_mask);
+        PLAT_FAR(memset)(work.usb_mask, 0, sizeof work.usb_mask);
         for (uint32_t bits = work.live; bits; bits &= bits - 1u) {
             const uint32_t v = (uint32_t)__builtin_ctz(bits), t = synth->voice_track[v];
             if (t < SYNTH_TRACKS) work.usb_mask[t] |= 1u << v;
@@ -1541,7 +1608,7 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
     for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {   /* (0.62) WIDTH: its line clear as it comes on */
         const float wd = fm_clampf(sound[t].width, 0.0f, 1.0f) * 0.7f;
         if (wd > 0.0f && !width_was[t]) {
-            memset(width_buf[t], 0, sizeof width_buf[t]);
+            PLAT_FAR(memset)(width_buf[t], 0, sizeof width_buf[t]);
             width_ph[t] = 0.25f * (float)t;
         }
         width_was[t] = wd > 0.0f;
@@ -1564,44 +1631,29 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
         if (work.widened)
             width_ran = 1;
         else if (width_ran) {
-            memset(width_buf, 0, sizeof width_buf);
+            PLAT_FAR(memset)(width_buf, 0, sizeof width_buf);
             width_ran = 0;
         }
     }
 
     sc_prepare(sound);
-    const uint32_t chunks = GRAV_CHUNKS(n);
-    int failed = 0;
-    if (!fx_core) {
-        /* CPU1 renders its voices' whole block; CPU0 its own, then the mix through the effect */
-        const int dispatched = work.masks[1] ? dispatch(dual, JOB_BLOCK) : 0;
-        for (uint32_t c = 0; c < chunks; ++c)
-            render_chunk(0, c);
-        failed = join(dispatched);
-        for (uint32_t c = 0; c < chunks && !failed; ++c)
-            effect_chunk(c);
-    } else {
-        /* CPU1 takes chunk c-1 through the effect (and renders its voices' chunk c) while CPU0 renders its voices'
-         * chunk c; a chunk joined before the next is handed over */
-        for (uint32_t c = 0; c <= chunks && !failed; ++c) {
-            uint32_t job = 0;
-            if (c < chunks && work.masks[1])
-                job |= JOB_VOICES | c;
-            if (c > 0)
-                job |= JOB_EFFECT | ((c - 1u) << 24);
-            const int dispatched = job ? dispatch(dual, job) : 0;
-            if (c < chunks)
-                render_chunk(0, c);
-            failed = join(dispatched);
-        }
-    }
-    if (failed) {                        /* CPU1 given up mid-job (cpu2_fallback): this block is lost, one core on */
-        memset(lr, 0, 2u * n * sizeof *lr);
-        if (grav_usb_out)
-            memset(grav_usb_out, 0, GRAV_USB_CH * n * sizeof *grav_usb_out);
-        return;
-    }
+    return active;
+}
 
+static PLAT_RAM_CODE __attribute__((noinline)) void out_limit(grav_engine_t *e, int32_t *lr, uint32_t n, float gain)
+{
+    /* MASTER and the limiter on each side */
+    for (uint32_t i = 0; i < n; i++) {
+        e->gain += (gain - e->gain) * 0.004f;   /* MASTER glides: no step in the sound */
+        lr[2 * i] = (int32_t)(soft_limit(work.fx_l[i] * e->gain / GRAV_FULL_SCALE) * GRAV_FULL_SCALE);
+        lr[2 * i + 1] = (int32_t)(soft_limit(work.fx_r[i] * e->gain / GRAV_FULL_SCALE) * GRAV_FULL_SCALE);
+    }
+}
+
+/* the block rendered: its timings, the meters, the voices that fall asleep */
+static ONCE_A_BLOCK void voices_finish(grav_engine_t *e, uint32_t n, synth_t *synth, uint32_t fx_core,
+                                       uint32_t active, const uint8_t *six_op)
+{
     grav_debug.voice_us[0] = work.ticks[0] / PLAT_TICKS_PER_US;
     grav_debug.voice_us[1] = work.ticks[1] / PLAT_TICKS_PER_US;
     grav_debug.fx_us = work.fx_ticks / PLAT_TICKS_PER_US;
@@ -1622,14 +1674,6 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
         for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
             grav_track_peak[t] = peak[t];
     }
-
-    /* MASTER and the limiter on each side */
-    for (uint32_t i = 0; i < n; i++) {
-        e->gain += (gain - e->gain) * 0.004f;   /* MASTER glides: no step in the sound */
-        lr[2 * i] = (int32_t)(soft_limit(work.fx_l[i] * e->gain / GRAV_FULL_SCALE) * GRAV_FULL_SCALE);
-        lr[2 * i + 1] = (int32_t)(soft_limit(work.fx_r[i] * e->gain / GRAV_FULL_SCALE) * GRAV_FULL_SCALE);
-    }
-
 
     {                                    /* (0.62) each track's share of the block's time, smoothed */
         uint32_t tk[SYNTH_TRACKS] = {0};
@@ -1663,19 +1707,19 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
             e->fade_left[v] = e->fade_left[v] > n ? e->fade_left[v] - n : 0;
             if (!e->fade_left[v]) {
                 if (six_op[v])
-                    grav_plaits_reset_voice(v);
-                envelope_init(&voice->env);
+                    PLAT_FAR(grav_plaits_reset_voice)(v);
+                PLAT_FAR(envelope_init)(&voice->env);
                 e->asleep[v] = 1;
             }
             continue;                    /* (or the rest of its fade next block) */
         }
         /* a voice let go falls asleep once it is silent: its envelope done, or (an engine with its own) its sound */
-        if (voice->gate || grav_plaits_pending(v))
+        if (voice->gate || PLAT_FAR(grav_plaits_pending)(v))
             continue;
         if (work.own_envelope[v] ? work.peak[v] < GRAV_ASLEEP_PEAK :
             (voice->env.stage == ENV_IDLE && (!work.mix_flt[v] || work.peak[v] < GRAV_ASLEEP_PEAK))) {
             if (six_op[v])
-                grav_plaits_reset_voice(v);   /* no deferred old DX release on the next note */
+                PLAT_FAR(grav_plaits_reset_voice)(v);   /* no deferred old DX release on the next note */
             /* A self-enveloped drum can finish before the outer release. Sleeping stops processing that
              * release too: finish it here, otherwise synth_quiet stays false forever and idle saves stall. */
             if (work.own_envelope[v]) {
@@ -1685,4 +1729,68 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
             e->asleep[v] = 1;
         }
     }
+}
+
+void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_t *synth, uint32_t master_q12,
+                               const grav_sound_t sound[SYNTH_TRACKS], float pitch_offset,
+                               const grav_fx_params_t *fx)
+{
+    const float gain = (float)master_q12 / 4096.0f * GRAV_OUT_FULL;
+    uint8_t six_op[SYNTH_VOICES_MAX];
+    if (grav_debug_reset) {
+        memset(&grav_debug, 0, sizeof grav_debug);
+        synth->steals = synth->shed_count = 0;
+        grav_debug_reset = 0;
+    }
+    /* The platform calls with APP_BLOCK <= 256. Reject an invalid call before any buffer access. */
+    if (!n) return;
+    if (n > GRAV_RENDER_FRAMES) {
+        memset(lr, 0, 2u * n * sizeof *lr);
+        return;
+    }
+    work.synth = synth;
+    work.fx = fx;
+    work.n = n;
+    work.masks[0] = work.masks[1] = 0;
+    work.ticks[0] = work.ticks[1] = work.fx_ticks = 0;
+    grav_debug.wait_us = 0;
+    int dual = 0;
+#if FM1B_CPU2
+    dual = grav_dual_core && plat_cpu2_on();
+#endif
+    /* the effect on CPU1 while it runs (or fades); off, it is a copy: CPU0's */
+    const uint32_t fx_core = dual && grav_fx_busy(fx) ? 1u : 0u;
+    const uint32_t active = PLAT_FAR(voices_prepare)(e, n, synth, sound, pitch_offset, dual, fx_core, six_op);
+    const uint32_t chunks = GRAV_CHUNKS(n);
+    int failed = 0;
+    if (!fx_core) {
+        /* CPU1 renders its voices' whole block; CPU0 its own, then the mix through the effect */
+        const int dispatched = work.masks[1] ? dispatch(dual, JOB_BLOCK) : 0;
+        for (uint32_t c = 0; c < chunks; ++c)
+            render_chunk(0, c);
+        failed = join(dispatched);
+        for (uint32_t c = 0; c < chunks && !failed; ++c)
+            effect_chunk(c);
+    } else {
+        /* CPU1 has the whole block's job at once: its voices, then the effect behind CPU0's voices */
+        const uint32_t job = JOB_EFFECT | (work.masks[1] ? JOB_BLOCK : 0u);
+        voices_block++;
+        voices_say(0);
+        int dispatched = grav_cpu2_async ? hand_over(job) : 0;
+        for (uint32_t c = 0; c < chunks; ++c) {
+            render_chunk(0, c);
+            voices_say(c + 1u);
+        }
+        if (!dispatched)                 /* (not taken: now, or here, its voices there already) */
+            dispatched = dispatch(dual, job);
+        failed = join(dispatched);
+    }
+    if (failed) {                        /* CPU1 given up mid-job (cpu2_fallback): this block is lost, one core on */
+        memset(lr, 0, 2u * n * sizeof *lr);
+        if (grav_usb_out)
+            memset(grav_usb_out, 0, GRAV_USB_CH * n * sizeof *grav_usb_out);
+        return;
+    }
+    PLAT_FAR(out_limit)(e, lr, n, gain);
+    PLAT_FAR(voices_finish)(e, n, synth, fx_core, active, six_op);
 }

@@ -5,7 +5,7 @@
 
 /* a frame: the input, the patterns, the presets, the screen reader; then whatever changed drawn, the least that
  * shows it: everything, SEQ's or the mixer's strip, a knob's tile, or a live icon's area */
-void app_frame(void)
+static void frame(void)
 {
     static int last_batt = -2;
     const uint32_t now = plat_ms(), pct = plat_master() * 100u / 4096u;
@@ -90,6 +90,7 @@ void app_frame(void)
         }
         return;
     }
+    ui.drawing = 1;                          /* (1.7: PLAY and the keys between its strips: input_urgent) */
     if (ui.redraw_band && (list_open() || ui.splash_until))   /* (a list or the splash over the band: the whole) */
         ui.redraw = 1;
     if (ui.redraw) {
@@ -139,6 +140,12 @@ void app_frame(void)
         if (ui.turn_ms > ui.turn_max) ui.turn_max = ui.turn_ms;
         ui.turn_pending = 0;
     }
+}
+
+void app_frame(void)
+{
+    frame();
+    ui.drawing = 0;
 }
 
 /* F0 7D 47 44 F7 ("GD"): version 1, then 22 unsigned words, five 7-bit bytes each.

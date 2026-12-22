@@ -107,3 +107,80 @@ static inline __attribute__((always_inline)) float envelope_process(envelope_t *
 
     return env->level;
 }
+
+/* (1.7) n samples of it at once into out, to the bit what envelope_process gives one by one: a stage's loop keeps its
+ * numbers in registers (asked for every sample, the stage and its fields were read from memory and written back each
+ * time: on the FM-1 as much as a voice's filter) */
+static inline __attribute__((always_inline)) void envelope_run(envelope_t *env, float *out, uint32_t n)
+{
+    float level = env->level;
+    const float sustain = env->sustain;
+    for (uint32_t j = 0; j < n;) {
+        const envelope_stage_t stage = env->stage;
+        if (stage == ENV_SUSTAIN) {
+            for (; j < n && !(fm_fabsf(sustain - level) < 1e-6f); ++j)
+                out[j] = level += (sustain - level) * ENV_GLIDE;
+            if (j < n)
+                level = sustain;
+            for (; j < n; ++j)
+                out[j] = level;
+        } else if (stage == ENV_DECAY && env->exp) {
+            const float k = env->decay_coef;
+            for (; j < n && env->stage == ENV_DECAY; ++j) {
+                level = sustain + (level - sustain) * k;
+                if (fm_fabsf(level - sustain) < ENV_FLOOR) {
+                    level = sustain;
+                    env->stage = ENV_SUSTAIN;
+                }
+                out[j] = level;
+            }
+        } else if (stage == ENV_DECAY) {
+            const float step = env->decay_step;
+            for (; j < n && env->stage == ENV_DECAY; ++j) {
+                const float was = level;
+                level -= step;
+                if (level <= sustain) {
+                    level = was < sustain ? was : sustain;
+                    env->stage = ENV_SUSTAIN;
+                }
+                out[j] = level;
+            }
+        } else if (stage == ENV_RELEASE) {
+            const float k = env->release_coef, step = env->release_step, end = env->exp ? ENV_FLOOR : 0.0f;
+            const int curve = env->exp;
+            for (; j < n && env->stage == ENV_RELEASE; ++j) {
+                level = curve ? level * k : level - step;
+                if (curve ? level < end : level <= end) {
+                    level = 0.0f;
+                    env->stage = ENV_IDLE;
+                }
+                out[j] = level;
+            }
+        } else if (stage == ENV_ATTACK) {
+            const float step = env->attack_step;
+            for (; j < n && env->stage == ENV_ATTACK; ++j) {
+                level += step;
+                if (level >= 1.0f) {
+                    level = 1.0f;
+                    env->stage = ENV_DECAY;
+                }
+                out[j] = level;
+            }
+        } else if (stage == ENV_RETRIGGER) {
+            const float step = env->retrigger_step;
+            for (; j < n && env->stage == ENV_RETRIGGER; ++j) {
+                level -= step;
+                if (level <= 0.0f) {
+                    level = 0.0f;
+                    env->stage = ENV_ATTACK;
+                }
+                out[j] = level;
+            }
+        } else {
+            level = 0.0f;
+            for (; j < n; ++j)
+                out[j] = 0.0f;
+        }
+    }
+    env->level = level;
+}

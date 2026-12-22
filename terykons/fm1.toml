@@ -32,8 +32,9 @@ stack_check = true             # (0.63) the stacks' static worst checked against
 ir_pass = "tools/ir_same.py"   # (0.67) inline local Plaits RAM helpers: the check needs the optimised IR
 # (0.63) the main loop's stack: 4,296 B at its static worst (Bluetooth started from a knob; until 1.6.1 7,156, the older
 # formats' buffers all in app_init's frame), 24,320 B by default. The rest is the SRAM's now. The interrupts' (5,864 B
-# of 7,936, the radio's among them) and the second core's stay as they were
-main_stack = 6144
+# of 7,936, the radio's among them) and the second core's stay as they were. (1.7) 5,272 B at its worst: the effects,
+# should the second core stop answering; a quarter over that kept
+main_stack = 6656
 
 o2 = [
     "dsp/grav_engine.c",
@@ -93,9 +94,12 @@ wifi_ap = true                 # (1.6) the FM-1 as an access point (a phone with
 usb_net = true                 # (1.6) Link over the USB cable: the computer sees a network adapter
 boot_pack = true               # (1.6) .ram_text and .data LZMA-packed: flash back for the Wi-Fi
 unity_opt = "z"                # (1.6) the app and the platform for size: 40 KB back (the DSP is its own objects, -O2)
-pool_spare = 6144              # (1.6) RAM left over, knowingly less than the 8192 a build asks for by default: the
-                               #   Wi-Fi and Link are static, nothing is allocated from it while it runs
+pool_spare = 4096              # (1.6) RAM left over, knowingly less than the 8192 a build asks for by default: the
+                               #   Wi-Fi and Link are static, nothing is allocated from it while it runs. (1.7: 6144
+                               #   until then; what a block runs once is in the RAM now, 5% of the time back)
 app_end = 0x97000              # (1.6) the app slot up to the pattern bank: [0x93000, 0x97000) was never used
+# (1.7) once a block from RAM: they call a voice's engine being built or put to rest, in the flash, through PLAT_FAR
+ram_code_allow = ["voices_prepare", "voices_finish"]
 # the site (tools/make_site.py, tools/publish_site.sh)
 tagline = "Hybrid DSP synthesizer for M-VAVE FM-1"
 repo = "https://github.com/gravkode/gravkode-fm1"

@@ -49,6 +49,8 @@ extern "C" int plat_cpu2_run(void (*fn)(uint32_t), uint32_t arg) {
     return 1;
 }
 extern "C" int plat_cpu2_wait(void) { worker.join(); return 0; }
+extern "C" void plat_cpu2_sync(void) { std::atomic_thread_fence(std::memory_order_seq_cst); }
+extern "C" uint32_t grav_cpu2_async;     // (1.7) 1: the job handed over first, the second core behind the first; as the FM-1
 
 static float g_vel, g_width;             // (0.62) the filters' VEL, the synth tracks' WIDTH, for every render
 static float g_drive, g_sub, g_drift;    // (0.71) the synth tracks' CHARACTER and SUB, for every render
@@ -70,6 +72,8 @@ static std::vector<int32_t> render(unsigned engine, unsigned voices, bool fx_on,
     grav_engine_init(&dsp);
     grav_dual_core = dual;
     enabled = !offline;
+    static unsigned calls;                // (the simulator's order one time in four: each mode meets both)
+    grav_cpu2_async = ++calls % 4u != 0;
     accept_job = !reject;
     grav_fx_params_t fx = {};            // (0.32) ECHO and HALL, each QUALITY in turn
     fx.hall = fx_on ? 0.6f : 0.0f; fx.time = 0.5f; fx.tone = 0.55f; fx.diffuse = 0.7f; fx.mod = 0.6f;
@@ -431,7 +435,26 @@ static bool shed_fade() {
             return false;
         }
     }
-    std::puts("PASS: overload protection keeps a lone voice and fades a voice it takes");
+    // of two voices let go, the quietest tail goes, though it is the younger; one held never before one let go
+    synth_t synth;
+    synth_init(&synth);
+    synth_set_voices(&synth, 3);
+    synth_envelopes(&synth, 0.0f, 0.0f, 0.7f, 2.0f, 44100.0f);
+    const int notes[3] = {60, 67, 72};
+    for (int note : notes) synth_note_on(&synth, note, 100);
+    synth_note_off(&synth, 60);
+    synth_note_off(&synth, 67);
+    for (synth_voice_t &v : synth.voice) v.env.level = v.note == 60 ? 0.5f : v.note == 67 ? 0.01f : 0.001f;
+    for (int note : {67, 60, 72}) {
+        if (note == 72) synth_note_on(&synth, 48, 100);   // (two held left: the older)
+        synth_shed(&synth);
+        for (const synth_voice_t &v : synth.voice)
+            if (v.note == note && !v.shed) {
+                std::fprintf(stderr, "Shed did not take note %d next\n", note);
+                return false;
+            }
+    }
+    std::puts("PASS: overload protection keeps a lone voice, fades a voice it takes, the quietest tail first");
     return true;
 }
 

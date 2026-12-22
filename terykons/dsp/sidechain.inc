@@ -18,7 +18,7 @@ static void sc_reset(void)
     }
 }
 
-static void sc_prepare(const grav_sound_t *sound)
+static inline __attribute__((always_inline)) void sc_prepare(const grav_sound_t *sound)
 {
     sc_targets = sc_sources = 0;
     for (unsigned t = 0; t < SYNTH_TRACKS; ++t) {
@@ -30,8 +30,10 @@ static void sc_prepare(const grav_sound_t *sound)
             }
             continue;
         }
-        if (memcmp(&compressor[t].settings, k, SC_COUNT)) {
-            compressor[t].settings = sound[t].sc;
+        unsigned same = 0;                   /* (no memcmp, no memset below: from RAM they would be far calls) */
+        while (same < SC_COUNT && compressor[t].settings.knob[same] == k[same]) same++;
+        if (same < SC_COUNT) {
+            PLAT_FAR(memcpy)(&compressor[t].settings, &sound[t].sc, sizeof compressor[t].settings);
             compressor[t].slope = (1.0f - 1.0f / k[SC_RATIO]) * (0.01f * k[SC_DEPTH]);
             compressor[t].threshold = (float)k[SC_THRESHOLD] - 60.0f;
             compressor[t].attack = 44.1f * (1 + k[SC_ATTACK]);
@@ -42,7 +44,7 @@ static void sc_prepare(const grav_sound_t *sound)
         sc_sources |= 1u << (k[SC_SOURCE] - 1u);
     }
     if (!sc_targets) return;
-    memset(sc_rows, 0, sizeof sc_rows);
+    PLAT_FAR(memset)(sc_rows, 0, sizeof sc_rows);
     for (unsigned v = 0; v < SYNTH_VOICES_MAX; ++v) {
         unsigned t = work.synth->voice_track[v];
         if (t < SYNTH_TRACKS) sc_rows[t] |= work.live & (1u << v);

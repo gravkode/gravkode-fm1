@@ -455,7 +455,10 @@ static uint32_t input_late;                  /* (the tests' late N: the device's
 
 static void input(void)
 {
-    const uint32_t btn = plat_buttons();
+    const uint32_t tapped = plat_buttons_pressed();
+    const uint32_t btn = plat_buttons() | (tapped & ~ui.btn);   /* (1.7: a button let go again within a long frame:
+                                              * down now, up at the next look) */
+    ui.drawing = 0;
     touch_poll();                            /* the sensed keys' presses, velocities and pressure */
     const uint32_t keys = touch_keys();
     if ((btn & 1u << B_SAVE) && !(ui.btn & 1u << B_SAVE)) {   /* (SAVE latched before the keys: a white key in the
@@ -496,3 +499,31 @@ static void input(void)
 }
 
 void app_input_only(void) { input(); }
+
+/* (1.7) what cannot wait for the frame's end, between its strips (app_blit_gap): PLAY, and the keys as notes. Under a
+ * heavy pattern a frame takes 100 to 300 ms: STOP and a key played came that late. The rest, and the keys with
+ * another meaning (a button held, step mode, a page of its own keys), as before: once a frame */
+static void input_urgent(void)
+{
+    if (!ui.drawing)
+        return;
+    ui.drawing = 0;                          /* (a page drawn from here: not again) */
+    const uint32_t btn = plat_buttons(), play = 1u << B_PLAY;
+    if ((btn & play) && !ui.btn) {
+        ui.btn |= play;
+        ui.idle_at = INPUT_MS();
+        play_press();
+        ui.redraw = 1;
+    }
+    if (!(ui.btn & ~play) && !ui.step_mode && !IS_PERF(active_page) && !IS_MIXER_PAGE(active_page) &&
+        active_page != PAGE_SONG && active_page != PAGE_TEMPO && !keys_taken()) {
+        touch_poll();
+        const uint32_t keys = touch_keys();
+        if (keys != ui.keys) {
+            ui.idle_at = INPUT_MS();
+            keys_input(keys);
+            ui.keys = keys;
+        }
+    }
+    ui.drawing = 1;
+}

@@ -23,6 +23,7 @@ static struct {
     uint32_t fps_at, frames, fps, turn_at, turn_ms, turn_max;
     uint8_t turn_pending, urgent, queued;
     uint8_t redraw;
+    uint8_t drawing;                     /* (1.7) a frame's strips going out: PLAY and the keys between them */
     uint8_t redraw_band;                 /* the bottom band alone: the load, the volume, MIDI in, a message
                                           * over (until 0.54 the whole screen) */
     uint32_t debug_at, debug_xruns_base;

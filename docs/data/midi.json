@@ -7,7 +7,7 @@
    "in": true,
    "out": true,
    "sysex": true,
-   "source": "base/include/plat.h:125"
+   "source": "base/include/plat.h:127"
   },
   {
    "port": "Bluetooth",
@@ -281,7 +281,7 @@
    "id": "F0 7D 47 44",
    "port": "USB",
    "does": "DEBUG's figures, read only",
-   "source": "terykons/app/frame.c:146"
+   "source": "terykons/app/frame.c:153"
   },
   {
    "id": "F0 7D 53 52",

@@ -249,25 +249,30 @@ void synth_track_envelopes(synth_t *s, uint32_t track, float attack, float decay
         }
 }
 
+/* the voice a cut is heard least on: a synth track's before a drum's (what lets the most go), one let go before one held;
+ * of those let go the quietest tail (1.7: the oldest until then, a long pad's still heard while a pluck's was silent
+ * already), of those held the oldest */
 void synth_shed(synth_t *s)
 {
-    synth_voice_t *oldest = 0;
+    synth_voice_t *take = 0;
     uint32_t sounding = 0;
     for (uint32_t i = 0; i < SYNTH_VOICES_MAX; i++) {
         synth_voice_t *v = &s->voice[i];
         if (s->voice_track[i] == SYNTH_NO_TRACK || v->shed || (!v->gate && v->env.stage == ENV_IDLE))
             continue;                        /* quiet already */
         sounding++;
-        const int drum = i >= SYNTH_POLY_VOICES, oldest_drum = oldest && oldest >= &s->voice[SYNTH_POLY_VOICES];
-        if (!oldest || (oldest_drum && !drum) ||
-            (drum == oldest_drum && ((!v->gate && oldest->gate) || (v->gate == oldest->gate && v->age < oldest->age))))
-            oldest = v;                      /* a synth track's first; one let go first, then the oldest */
+        const int drum = i >= SYNTH_POLY_VOICES, take_drum = take && take >= &s->voice[SYNTH_POLY_VOICES];
+        const float level = v->env.level * v->velocity, least = take ? take->env.level * take->velocity : 0.0f;
+        if (!take || (take_drum && !drum) ||
+            (drum == take_drum && ((!v->gate && take->gate) ||
+                                   (v->gate == take->gate && (v->gate || level == least ? v->age < take->age : level < least)))))
+            take = v;
     }
-    if (!oldest || sounding < 2)
+    if (!take || sounding < 2)
         return;                              /* the last one sounding stays: cutting it would only lose the note */
-    oldest->shed = 1;
+    take->shed = 1;
     s->shed_count++;
-    oldest->gate = 0;                        /* the render fades it out (dsp/grav_engine.c), then its envelope rests */
+    take->gate = 0;                          /* the render fades it out (dsp/grav_engine.c), then its envelope rests */
 }
 
 int synth_quiet(const synth_t *s)

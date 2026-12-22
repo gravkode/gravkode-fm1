@@ -60,8 +60,10 @@ static volatile struct {                     /* for the audio interrupt (link_bl
 /* Link's packets are read and answered in the main loop, and a frame of HOME takes it 100 ms and more: with LINK on, the
  * network has its turn between a frame's strips and its terricons too, once a ms at most (a ping answered late puts the
  * others' idea of our clock off by half as much) */
+static void input_urgent(void);              /* (1.7; app/knobs.c) */
 static void link_yield(void)
 {
+    input_urgent();                          /* PLAY and the keys, between a frame's strips and its terricons */
     static uint32_t at;
     const uint32_t now = plat_ms();
     if (!link.r.on || now == at)

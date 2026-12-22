@@ -88,6 +88,8 @@ class Voice {
     normalized_velocity_ = 10.0f;
     
     dirty_ = true;
+    scaled_ = false;
+    scaled_note_ = scaled_velocity_ = 0.0f;
   }
   
   inline void SetPatch(const Patch* patch) {
@@ -123,6 +125,7 @@ class Voice {
       ratios_[i] = sign * FrequencyRatio(op);
     }
     dirty_ = false;
+    scaled_ = false;
     return true;
   }
   
@@ -189,6 +192,21 @@ class Voice {
       normalized_velocity_ = NormalizeVelocity(parameters.velocity);
       note_ = parameters.note;
     }
+    // Terykons 1.7: what follows from the note, the velocity and the patch
+    // alone is worked out when one of them changes, not at every render: on
+    // the FM-1 it took a third as long as the operators themselves.
+    if (note_ != scaled_note_ || normalized_velocity_ != scaled_velocity_ ||
+        !scaled_) {
+      for (int i = 0; i < num_operators; ++i) {
+        const Patch::Operator& op = patch_->op[i];
+        rate_scaling_[i] = RateScaling(note_, op.rate_scaling);
+        level_scaling_[i] = KeyboardScaling(note_, op.keyboard_scaling) +
+            normalized_velocity_ * float(op.velocity_sensitivity);
+      }
+      scaled_note_ = note_;
+      scaled_velocity_ = normalized_velocity_;
+      scaled_ = true;
+    }
     
     // Reset operator phase if a note on is detected & if the patch requires it.
     if (note_on && patch_->reset_phase) {
@@ -200,28 +218,27 @@ class Voice {
     // Compute frequencies and amplitudes.
     float f[num_operators];
     float a[num_operators];
+    const float modulator_brightness = (parameters.brightness - 0.5f) * 32.0f;
+    // (an operator the LFO does not reach, as most)
+    const float level_mod_at_rest = 1.0f - Pow2Fast<2>(6.4f * -1.0f);
     for (int i = 0; i < num_operators; ++i) {
       const Patch::Operator& op = patch_->op[i];
       
       f[i] = ratios_[i] * (ratios_[i] < 0.0f ? -one_hz_ : f0);
 
-      const float rate_scaling = RateScaling(note_, op.rate_scaling);
       float level = parameters.sustain
           ? operator_envelope_[i].RenderAtSample(envelope_sample, gate_duration)
           : operator_envelope_[i].Render(
                 parameters.gate,
-                envelope_rate * rate_scaling,
+                envelope_rate * rate_scaling_[i],
                 ad_scale,
                 r_scale);
-      const float kb_scaling = KeyboardScaling(note_, op.keyboard_scaling);
-      const float velocity_scaling = normalized_velocity_ * \
-          float(op.velocity_sensitivity);
       const float brightness = algorithms_->is_modulator(patch_->algorithm, i)
-          ? (parameters.brightness - 0.5f) * 32.0f
+          ? modulator_brightness
           : 0.0f;
       
       level += 0.125f * std::min(
-          kb_scaling + velocity_scaling + brightness,
+          level_scaling_[i] + brightness,
           level_headroom_[i]);
       
       level_[i] = level;
@@ -231,8 +248,10 @@ class Voice {
       const float level_mod = 1.0f - sensitivity * parameters.amp_mod;
       a[i] = Pow2Fast<2>(-14.0f + level) * level_mod;
 #else
-      const float log_level_mod = sensitivity * parameters.amp_mod - 1.0f;
-      const float level_mod = 1.0f - Pow2Fast<2>(6.4f * log_level_mod);
+      const float amp_mod = sensitivity * parameters.amp_mod;
+      const float level_mod = amp_mod == 0.0f
+          ? level_mod_at_rest
+          : 1.0f - Pow2Fast<2>(6.4f * (amp_mod - 1.0f));
       a[i] = Pow2Fast<2>(-14.0f + level * level_mod);
 #endif  // FAST_LINEAR_AMPLITUDE_MODULATION
     }
@@ -271,12 +290,17 @@ class Voice {
   float ratios_[num_operators];
   float level_headroom_[num_operators];
   float level_[num_operators];
+  float rate_scaling_[num_operators];
+  float level_scaling_[num_operators];
+  float scaled_note_;
+  float scaled_velocity_;
   
   float feedback_state_[2];
   
   const Patch* patch_;
   
   bool dirty_;
+  bool scaled_;
   
   DISALLOW_COPY_AND_ASSIGN(Voice);
 };

@@ -198,15 +198,38 @@ static void sc_works(float n, uint32_t now)
  * colour on its rim, and in its gullies as it sounds (glow); fog: far away, into the haze */
 static const uint8_t SC_ROCK[7][3] = {{176, 88, 58}, {196, 119, 79}, {150, 82, 60}, {122, 112, 112},
                                       {92, 80, 86}, {168, 104, 72}, {74, 63, 69}};
-static void sc_terricon(float cx, int32_t base, float hw, float h, uint16_t col565, uint32_t seed, float glow,
-                        float n, float fog, int muted, int sel)
+/* a cone's half width on row y (0: none there): straight slopes to a narrow rounded top */
+typedef struct {
+    float cx, hw, h;
+    int32_t base;
+} sc_cone_t;
+static inline float sc_half(const sc_cone_t *c, int32_t y)
 {
+    const float t = ((float)c->base - (float)y) / c->h, lin = c->hw * (0.88f * (1.0f - t) + 0.12f);
+    if (t <= 0.9f)
+        return t < 0.0f ? 0.0f : lin;
+    const float tc = (t - 0.9f) / 0.1f;
+    return tc >= 1.0f ? 0.0f : lin * fm_sqrtf(1.0f - tc * tc);
+}
+
+/* (1.7) the n_over cones after this one in its list are drawn over it: what they hide is not worked out (half of all the
+ * pixels; the heaps were two thirds of HOME's frame, and a frame 200 to 450 ms under a full pattern). All that is the same
+ * along a row or a stripe is worked out once there: a pixel's colour is its rock x a shade + a constant */
+static void sc_terricon(const sc_cone_t *self, uint32_t n_over, uint16_t col565, uint32_t seed, float glow, float n,
+                        float fog, int muted, int sel)
+{
+    const sc_cone_t *const over = self + 1;
+    const float cx = self->cx, hw = self->hw, h = self->h;
+    const int32_t base = self->base;
     const sc_rgb col = muted ? sc_c(110, 110, 118) : sc_from(col565);
-    const sc_rgb fogc = sc_mix(sc_c(188, 204, 216), sc_c(24, 36, 82), n);
+    const sc_rgb haze = sc_mul(sc_mix(sc_c(188, 204, 216), sc_c(24, 36, 82), n), fog);
     const int32_t N = clamp((int32_t)(hw * 0.55f + 0.5f), 8, 53);
-    const float rimw = sel ? 2.2f : 1.2f, fs = (float)seed;
+    const float rimw = sel ? 2.2f : 1.2f, hn = (float)N * 0.5f, clear = 1.0f - fog;
+    const float lit = 1.08f + (0.72f * 0.86f - 1.08f) * n;   /* day .. night: how bright, and the night's blue over it */
+    const sc_rgb blue = sc_mul(sc_c(40, 60, 120), 0.14f * n);
     if (muted)
         glow = 0.0f;
+    const float rim = fm_minf(1.0f, 0.35f + 0.25f * n + 0.4f * glow);
     /* Rock colour depends on stripe and seed alone. Reuse it across
      * scanlines. The widest HOME cone spans 50 stripes plus wobble. */
     sc_rgb palette[56];
@@ -218,45 +241,78 @@ static void sc_terricon(float cx, int32_t base, float hw, float h, uint16_t col5
     for (int32_t y = (int32_t)fm_floorf((float)base - h); y <= base; y++) {
         if (!sc_row(y))
             continue;
-        const float t = ((float)base - (float)y) / h, lin = hw * (0.88f * (1.0f - t) + 0.12f), tc = (t - 0.9f) / 0.1f;
-        const float ww = t > 0.9f ? lin * fm_sqrtf(fm_maxf(0.0f, 1.0f - tc * tc)) : lin;
+        const float ww = sc_half(self, y);
         if (ww < 0.6f)
             continue;
+        const float t = ((float)base - (float)y) / h, du = 1.0f / ww;
         const float fade = fm_clampf((0.82f - t) / 0.25f, 0.0f, 1.0f), dark = fm_maxf(0.0f, (t - 0.7f) / 0.3f) * 0.85f;
-        int32_t last_k = -1000000;
-        float wob = 0.0f;                    /* (the gullies' wobble: one sine a stripe a row) */
-        const int32_t x0 = clamp((int32_t)fm_floorf(cx - ww), 0, (int32_t)cv_w);
+        const float gully = 1.0f - 0.42f * fade, ridge = 1.0f + 0.22f * fade, edge = 1.0f - rimw * du;
+        const float gl = glow > 0.0f ? fm_minf(1.0f, glow * (0.35f + 0.45f * t) * fade + glow * 0.2f) : 0.0f;
+        const float amp = 0.9f * (1.0f - t), ang = (t * 11.0f + (float)seed) * (256.0f / 6.2831853f) + 0.5f;
         const int32_t x1 = clamp((int32_t)(cx + ww) + 2, 0, (int32_t)cv_w);
-        for (int32_t x = x0; x < x1; x++) {
-            const float u = ((float)x + 0.5f - cx) / ww;
-            if (u < -1.0f || u > 1.0f)
+        int32_t lo[SEQ_TRACKS], hi[SEQ_TRACKS], last_k = -1000000, last_kk = -1000000;
+        uint32_t covers = 0;
+        for (uint32_t c = 0; c < n_over; c++) {   /* (a pixel less at each side: sure to be painted over) */
+            const float w = sc_half(over + c, y);
+            if (w < 3.0f || y > over[c].base)
                 continue;
-            const int32_t k = (int32_t)((u + 1.0f) * (float)N * 0.5f);
-            if (k != last_k) {
-                wob = 0.9f * fm_sinf(t * 11.0f + (float)k * 1.7f + fs) * (1.0f - t) / (float)N * 2.0f;
-                last_k = k;
+            lo[covers] = (int32_t)(over[c].cx - w + 1000.0f) - 1000 + 2;
+            hi[covers++] = (int32_t)(over[c].cx + w + 1000.0f) - 1000 - 2;
+        }
+        float stripe = 0.0f;                 /* where the stripes start on this row (the gullies' wobble: a sine a stripe) */
+        sc_rgb rock = palette[0];
+        for (int32_t x = clamp((int32_t)fm_floorf(cx - ww), 0, (int32_t)cv_w); x < x1;) {
+            int32_t end = x1;                /* the run seen from here: to the next cone in front */
+            for (uint32_t c = 0; c < covers; c++)
+                if (x >= lo[c] && x <= hi[c]) {
+                    x = hi[c] + 1;
+                    end = 0;
+                } else if (lo[c] > x && lo[c] < end)
+                    end = lo[c];
+            if (!end)
+                continue;
+            float u = ((float)x + 0.5f - cx) * du;
+            for (; x < end; x++, u += du) {
+                if (u < -1.0f)
+                    continue;
+                if (u > 1.0f)
+                    break;
+                const float at = u * hn;
+                const int32_t k = (int32_t)(at + hn);
+                if (k != last_k) {
+                    last_k = k;
+                    stripe = hn + amp * LAKE_SIN[(uint32_t)(int32_t)(ang + (float)k * (1.7f * 256.0f / 6.2831853f)) & 255u];
+                }
+                const float s = at + stripe;
+                const int32_t kk = (int32_t)(s + 1.0f) - 1;   /* (s over -1: the wobble is under a stripe) */
+                const float f = s - (float)kk;
+                if (kk != last_kk) {
+                    last_kk = kk;
+                    rock = palette[clamp(kk + 1, 0, N + 2)];
+                    if (dark > 0.0f)
+                        rock = sc_mix(rock, sc_c(70, 62, 70), dark);
+                }
+                float shade = (0.78f - 0.38f * u) * lit;
+                if (f < 0.3f)
+                    shade *= gully;
+                else if (f < 0.45f && u < 0.4f)
+                    shade *= ridge;
+                sc_rgb p = sc_c(rock.r * shade + blue.r, rock.g * shade + blue.g, rock.b * shade + blue.b);
+                if (muted) {                 /* silent: grey */
+                    const float l = (p.r * 0.299f + p.g * 0.587f + p.b * 0.114f) * 0.8f;
+                    p = sc_mix(p, sc_c(l, l, l), 0.8f);
+                }
+                if (gl > 0.0f && f < 0.3f)
+                    p = sc_mix(p, col, gl);
+                if (u > edge || u < -edge)
+                    p = sc_mix(p, col, rim);
+                if (fog > 0.0f)
+                    p = sc_c(p.r * clear + haze.r, p.g * clear + haze.g, p.b * clear + haze.b);
+                const int32_t r = (int32_t)p.r, g = (int32_t)p.g, b = (int32_t)p.b;   /* (none below 0) */
+                sc_set(x, y, RGB(r > 255 ? 255 : r, g > 255 ? 255 : g, b > 255 ? 255 : b));
             }
-            const float s = (u + wob + 1.0f) * (float)N * 0.5f, kf = fm_floorf(s), f = s - kf;
-            const int32_t kk = (int32_t)kf;
-            const sc_rgb rock = palette[clamp(kk + 1, 0, N + 2)];
-            float shade = 0.78f - 0.38f * u;
-            if (f < 0.3f)
-                shade *= 1.0f - 0.42f * fade;
-            else if (f < 0.45f && u < 0.4f)
-                shade *= 1.0f + 0.22f * fade;
-            sc_rgb p = sc_mul(sc_mix(rock, sc_c(70, 62, 70), dark), shade);
-            p = sc_mix(sc_mul(p, 1.08f), sc_mix(sc_mul(p, 0.72f), sc_c(40, 60, 120), 0.14f), n);
-            if (muted) {                     /* silent: grey */
-                const float l = (p.r * 0.299f + p.g * 0.587f + p.b * 0.114f) * 0.8f;
-                p = sc_mix(p, sc_c(l, l, l), 0.8f);
-            }
-            if (glow > 0.0f && f < 0.3f)
-                p = sc_mix(p, col, fm_minf(1.0f, glow * (0.35f + 0.45f * t) * fade + glow * 0.2f));
-            if (fm_fabsf(u) * ww > ww - rimw)
-                p = sc_mix(p, col, fm_minf(1.0f, 0.35f + 0.25f * n + 0.4f * glow));
-            if (fog > 0.0f)
-                p = sc_mix(p, fogc, fog);
-            sc_set(x, y, sc_565(p));
+            if (x < end)
+                break;                       /* (past its right edge) */
         }
     }
 }
@@ -303,6 +359,30 @@ static void sc_motion(uint32_t now)
 }
 
 static uint32_t scene_us;                    /* the last frame's scene, both its canvases: DEBUG's HOME */
+static void sc_heaps(const float *hgt, float foot, int32_t back, int32_t front, float n)   /* the tracks' terricons, each
+                                              * hgt high: the drums' on row back, the synths' in front of them */
+{
+    sc_cone_t cone[SEQ_TRACKS];
+    uint8_t of[SEQ_TRACKS];
+    uint32_t cones = 0;
+    for (uint32_t i = 0; i < SEQ_TRACKS; i++) {
+        const uint32_t t = SC_ORDER[i / 4u][i % 4u];
+        if (!track_used(t))
+            continue;
+        of[cones] = (uint8_t)t;
+        cone[cones].cx = t < 4u ? SC_FX[t] : SC_BX[t - 4u];
+        cone[cones].hw = hgt[t] * (t < 4u ? 1.1f : 1.15f) + foot;
+        cone[cones].h = hgt[t];
+        cone[cones++].base = t < 4u ? front : back;
+    }
+    for (uint32_t c = 0; c < cones; c++) {
+        const uint32_t t = of[c];
+        link_yield();                        /* (1.6: Link's packets meanwhile; 1.7: PLAY and the keys) */
+        sc_terricon(cone + c, cones - 1u - c, TRACK_HUE[t], 11u + t, sc_level[t], n, t < 4u ? 0.0f : 0.32f,
+                    seq.mute >> t & 1u, t == track_sel);
+    }
+}
+
 static void sc_turn_follow(uint32_t now)   /* the sheaves on, once a frame: an eighth of a turn a beat, playing */
 {
     static uint32_t turn_at;
@@ -352,21 +432,7 @@ static void scene_home(int32_t dy, uint32_t now)
         hgt[t] = (t < 4u ? 50.0f + 22.0f * fm_minf(1.0f, amp[t] * 1.3f) : 28.0f + 16.0f * fm_minf(1.0f, amp[t] * 1.3f)) +
                  (float)VAR[t];
     }
-    for (uint32_t row = 0; row < 2u; row++) {
-        for (uint32_t i = 0; i < 4u; i++) {
-            const uint32_t t = SC_ORDER[row][i];
-            if (!track_used(t))
-                continue;
-            const int muted = seq.mute >> t & 1u;
-            link_yield();
-            if (row)
-                sc_terricon(FX[t], SC_FRONT, hgt[t] * 1.1f + 6.0f, hgt[t], TRACK_HUE[t], 11u + t, amp[t], n, 0.0f,
-                            muted, t == track_sel);
-            else
-                sc_terricon(BX[t - 4u], SC_BACK, hgt[t] * 1.15f + 6.0f, hgt[t], TRACK_HUE[t], 11u + t, amp[t], n,
-                            0.32f, muted, t == track_sel);
-        }
-    }
+    sc_heaps(hgt, 6.0f, SC_BACK, SC_FRONT, n);
     if (track_used(track_sel)) {             /* the selected track's: over its peak a marker, its name */
         const int32_t tx = track_sel < 4u ? FX[track_sel] : BX[track_sel - 4u];
         const int32_t ty = (track_sel < 4u ? SC_FRONT : SC_BACK) - (int32_t)hgt[track_sel] + dy;
@@ -505,21 +571,7 @@ static void scene_lake(int32_t top, int32_t shore, int32_t foot, int32_t dy, uin
         hgt[t] = (t < 4u ? 0.68f * (50.0f + 22.0f * fm_minf(1.0f, amp[t] * 1.3f))   /* (HOME's, two thirds and more) */
                          : 0.72f * (28.0f + 16.0f * fm_minf(1.0f, amp[t] * 1.3f))) + 0.6f * (float)SC_VAR[t];
     }
-    for (uint32_t row = 0; row < 2u; row++) {
-        for (uint32_t i = 0; i < 4u; i++) {
-            link_yield();
-            const uint32_t t = SC_ORDER[row][i];
-            if (!track_used(t))
-                continue;
-            const int muted = seq.mute >> t & 1u;
-            if (row)
-                sc_terricon(SC_FX[t], shore, hgt[t] * 1.1f + 4.0f, hgt[t], TRACK_HUE[t], 11u + t, amp[t], n, 0.0f, muted,
-                            t == track_sel);
-            else
-                sc_terricon(SC_BX[t - 4u], hz + 3, hgt[t] * 1.15f + 4.0f, hgt[t], TRACK_HUE[t], 11u + t, amp[t], n,
-                            0.32f, muted, t == track_sel);
-        }
-    }
+    sc_heaps(hgt, 4.0f, hz + 3, shore, n);
     {                                        /* the horizon, flaring at each kick */
         const float kick = sky_flare(LOOK_KICK, now, 120.0f);
         const uint16_t glow = n > 0.0f ? RGB(255, 46, 147) : RGB(255, 200, 150);
