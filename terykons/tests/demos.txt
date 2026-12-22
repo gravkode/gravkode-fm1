@@ -233,7 +233,7 @@ tap OCT+
 wait 30
 release HOME
 wait 30
-said PASTE PATTERN 2
+said PASTE P2 INTO P
 expect bpm 82
 expect fx0 20
 press HOME

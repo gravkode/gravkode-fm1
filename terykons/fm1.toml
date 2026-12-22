@@ -26,6 +26,7 @@ cpu2 = true
 cpu2_fallback = true
 cpu2_stack = 8192              # nested Plaits engine calls; DEBUG shows the measured high water mark
 ram_layout = "packed"          # (0.46) the RAM code, .data/.bss and the pool one budget (base/device/app_packed.ld)
+emu = ["data"]                  # (1.7) the browser emulator keeps the patterns, presets and the song over a reload, as an FM-1
 companion = true               # (0.46) the patterns, sounds and settings as files (files.c; the site's companion/)
 stack_check = true             # (0.63) the stacks' static worst checked against their sizes (base/tools/stack_depth.py)
 ir_pass = "tools/ir_same.py"   # (0.67) inline local Plaits RAM helpers: the check needs the optimised IR

@@ -102,6 +102,9 @@ static void octave_press(int32_t e)
  * and the knobs) */
 static void button_press(uint32_t k)
 {
+    if (k != B_HOME) ui.home_used |= ui.home_down;   /* (1.7) another button while HOME, SEQ or EDIT is held: they are no */
+    if (k != B_SEQ) ui.seq_used |= ui.seq_down;      /* taps when let go (HOME + FX opened FX, then went to HOME; SEQ + */
+    if (k != B_EDIT) ui.edit_used |= ui.edit_down;   /* PLAY played, then turned step mode on) */
     if ((ui.home_down && k == B_SEL) || (ui.sel_down && k == B_HOME)) {
         ui.home_used = 1;
         ui.sel_down = ui.home_shown = 0;

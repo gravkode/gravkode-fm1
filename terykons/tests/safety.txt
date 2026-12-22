@@ -193,7 +193,7 @@ tap OCT+
 wait 30
 tap OCT+
 wait 30
-said PASTE PATTERN 1
+said PASTE P1 INTO P
 expect step0 1
 tap SEQ
 wait 30

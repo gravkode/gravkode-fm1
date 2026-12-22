@@ -235,8 +235,10 @@ static void midi_in(void)                    /* audio interrupt: the packets tha
                 if (to >> t & 1u) {
                     if (!seq.playing) track_unlock(t);
                     pown_due(t);              /* (1.3: the pattern's own sound, if a tail kept the one before) */
-                    if (!seq_arp_note(&seq, t, (uint8_t)d1, (uint8_t)d2))
+                    if (!seq_arp_note(&seq, t, (uint8_t)d1, (uint8_t)d2)) {
+                        unison_sync(t);       /* (1.7: its own UNISON, if a step's sound just let go: as a key's) */
                         synth_track_note_on(&synth, t, (int32_t)d1, d2);
+                    }
                 }
             midi_held_put(ch, (uint32_t)port, d1, to | (rec ? MIDI_HELD_REC : 0u));
             if (rec)

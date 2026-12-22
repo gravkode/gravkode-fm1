@@ -236,7 +236,9 @@ static void pattern_paste(int ask)
         return;
     }
     pattern_put(src, pown_saved(BANK_CLIP));
-    pattern_text(clip_from, t);
+    t[0] = 0;                                /* (1.7: both, as a track's) */
+    text_num(t, "P", clip_from + 1);
+    text_num(t, " INTO P", seq.pattern + 1);
     app_say("PASTE", t);
 }
 

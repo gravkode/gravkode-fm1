@@ -309,6 +309,9 @@ static void encoder_turn(uint32_t k, int32_t e)
     const int knob = k >= EN_K1 && k <= EN_K3;
     const uint32_t index = k - EN_K1;
     const uint8_t redraw_before = ui.redraw;
+    ui.home_used |= ui.home_down;             /* (1.7) a knob turned while HOME, SEQ or EDIT is held: no taps when let go */
+    ui.seq_used |= ui.seq_down;
+    ui.edit_used |= ui.edit_down;
     pown_now();                               /* (1.3: a knob turns what it shows: the pattern's, if tails kept it back) */
     ui.turns[k] += e;
     ui.turned_at[k] = plat_ms();

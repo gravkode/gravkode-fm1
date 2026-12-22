@@ -26,6 +26,7 @@ static void pown_due(uint32_t t);         /* (own.c, 1.3) a pattern's own sounds
 static void pown_change(void);            /* them in: a track's still to come, the pattern queued come in, the tracks */
 static uint32_t pown_waiting(void);       /* still waiting (a bit each) */
 static void pown_now(void);               /* (pattern_own.c) */
+static void unison_sync(uint32_t t);      /* (render.c: midi.c before it, 1.7) */
 static void pown_names(void);
 enum { PART_SOUND, PART_MIXER, PART_EFFECT, PART_TEMPO, PARTS };   /* what a pattern can have of its own, PATTERN's K1..K4 */
 #include "app/midi.c"

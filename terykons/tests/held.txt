@@ -1,0 +1,58 @@
+# (1.7) HOME, SEQ and EDIT held while another button is pressed or a knob turned: they did their part, so let go they
+# are no taps. Until 1.6.1 HOME + FX opened FX and then went to HOME, SEQ + PLAY played and then turned step mode on.
+wait 300
+tap EDIT
+press HOME
+tap FX
+release HOME
+wait 50
+expect page 4
+tap EDIT
+press HOME
+tap PLAY
+release HOME
+wait 50
+expect page 0
+tap PLAY
+press HOME
+turn SELECT 1
+release HOME
+wait 50
+expect page 0
+tap HOME
+press SEQ
+tap PLAY
+release SEQ
+wait 50
+expect step_mode 0
+tap PLAY
+press SEQ
+turn K1 1
+release SEQ
+wait 50
+expect step_mode 0
+tap EDIT
+press EDIT
+tap PLAY
+release EDIT
+wait 50
+expect page 0
+tap PLAY
+# a tap alone does what it always did
+tap SEQ
+wait 50
+expect step_mode 1
+tap SEQ
+tap SEQ
+wait 50
+expect step_mode 0
+tap HOME
+wait 50
+expect page 8
+# a drum track has no arpeggiator: ARP stays at RANDOM
+turn SELECT 4
+tap ARP
+wait 50
+tap ARP
+wait 50
+expect page 35

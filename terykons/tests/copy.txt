@@ -66,7 +66,7 @@ tap OCT+
 wait 30
 release HOME
 wait 30
-said PASTE PATTERN 1
+said PASTE P1 INTO P2
 expect step0 1
 expect step4 1
 expect pattern_dirty 1
@@ -140,5 +140,5 @@ tap OCT+
 wait 30
 release HOME
 wait 30
-said PASTE PATTERN
+said PASTE P
 expect step0 1

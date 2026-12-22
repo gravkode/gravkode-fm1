@@ -52,8 +52,8 @@ static const fm_item_t fm_operator[][4] = {
     {{"MODE",17,1,GC_FM_BOOL}, {"DETUNE",20,14,GC_FM_SIGNED}, {"ENABLE",155,1,GC_FM_BIT}, {"VEL SENSE",15,7,GC_FM}},
     {{"RATE 1",0,99,GC_FM}, {"RATE 2",1,99,GC_FM}, {"RATE 3",2,99,GC_FM}, {"RATE 4",3,99,GC_FM}},
     {{"LEVEL 1",4,99,GC_FM}, {"LEVEL 2",5,99,GC_FM}, {"LEVEL 3",6,99,GC_FM}, {"LEVEL 4",7,99,GC_FM}},
-    {{"BREAKPOINT",8,99,GC_FM}, {"LEFT DEPTH",9,99,GC_FM}, {"RIGHT DEP",10,99,GC_FM}, {"RATE SCALE",13,7,GC_FM}},
-    {{"LEFT CURVE",11,3,GC_FM}, {"RIGHT CURV",12,3,GC_FM}, {"AM SENSE",14,3,GC_FM}, {0,0,0,0}}
+    {{"BREAKPOINT",8,99,GC_FM}, {"L DEPTH",9,99,GC_FM}, {"R DEPTH",10,99,GC_FM}, {"RATE SCALE",13,7,GC_FM}},
+    {{"L CURVE",11,3,GC_FM}, {"R CURVE",12,3,GC_FM}, {"AM SENSE",14,3,GC_FM}, {0,0,0,0}}
 };
 
 int grav_controls_fm(uint32_t e) { return e >= GRAV_ENGINE_SIX_OP_1 && e <= GRAV_ENGINE_SIX_OP_3; }

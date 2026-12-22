@@ -342,14 +342,14 @@ static void page_open(uint32_t k)            /* a page's button: its page (HOME,
             }
     const int drum_arp = SYNTH_IS_DRUM(track_sel) && !IS_ARP_PAGE(active_page);   /* (1.2: a drum track has no
                                               * arpeggiator: RANDOM at once) */
-    if (k == B_ARP && IS_ARP_PAGE(active_page))   /* ARP again: ARP 2, RANDOM (1.2), and round */
+    if (k == B_ARP && IS_ARP_PAGE(active_page) && !SYNTH_IS_DRUM(track_sel))   /* ARP again: ARP 2, RANDOM (1.2), and round */
         arp_page = active_page == PAGE_ARP ? PAGE_ARP_2 : active_page == PAGE_ARP_2 ? PAGE_RANDOM : PAGE_ARP;
     if (k == B_ENV && IS_ENV_PAGE(active_page))   /* (0.58) ENV again: ENV 2 (SUSTAIN, CURVE) */
         env_page = active_page == PAGE_ENV ? PAGE_ENV_2 : PAGE_ENV;
     active_page = k == B_LFO  ? PAGE_MOD :
                   k == B_ENV  ? env_page :
                   k == B_GLO  ? glo_page :
-                  k == B_ARP  ? (drum_arp ? PAGE_RANDOM : arp_page) : fx_page;
+                  k == B_ARP  ? (drum_arp || (SYNTH_IS_DRUM(track_sel) && active_page == PAGE_RANDOM) ? PAGE_RANDOM : arp_page) : fx_page;
     page_said();
     ui.redraw = 1;
 }

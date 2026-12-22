@@ -242,8 +242,8 @@ static const char *param_name(uint32_t page, uint32_t index)
         return out[SYNTH_IS_DRUM(track_sel)][index];
     }
     static const char *const DRUM[3] = {"TUNE", "DECAY", "TONE"};
-    static const char *const SHAPE[3][3] = {{"PUNCH", "SWEEP", "DRIVE"}, {"SNAPPY", "DRIVE", "LEVEL"},
-                                            {"NOISE", "DRIVE", "LEVEL"}};
+    static const char *const SHAPE[3][3] = {{"PUNCH", "SWEEP", "DRIVE"}, {"SNAPPY", "DRIVE", "DRIVE OUT"},
+                                            {"NOISE", "DRIVE", "DRIVE OUT"}};   /* (1.7: LEVEL until then, as K4's own) */
     if (page == PAGE_OSC && SYNTH_IS_DRUM(track_sel))
         return DRUM[index % 3u];
     if (page == PAGE_CLICK && index == 2u && SYNTH_IS_DRUM(track_sel) && drum_k3(engine_shown()))
