@@ -3,7 +3,7 @@
 @page q { size:148mm 210mm; margin:15mm 11mm 13mm; }
 @page cover { size:148mm 210mm; margin:0; }
 .cover { width:148mm; height:210mm; }
-.cover .in { left:12mm; right:12mm; top:14mm; } .cover .mark { width:15mm; margin-bottom:4mm; } .cover h1 { font-size:41pt; } .cover .kind { font-size:16pt; margin-top:2.5mm; }
+.cover .in { left:12mm; right:12mm; top:9mm; } .cover .mark { width:12mm; margin-bottom:3mm; } .cover h1 { font-size:36pt; } .cover .kind { font-size:14pt; margin-top:2mm; }
 .cover .foot { left:12mm; right:12mm; bottom:10mm; font-size:8.6pt; }
 .quick { --hang:36mm; padding:0; counter-reset:step; font-size:8.9pt; line-height:1.42; }
 .quick > h1 { break-before:auto; break-after:avoid; margin:7mm 0 4.4mm; font-size:21pt; padding-bottom:2.2mm; border-bottom:.9mm solid var(--amber); }

@@ -10,16 +10,16 @@ body { margin:0; font:400 9.3pt/1.43 var(--body); color:var(--ink); hyphens:auto
 @page plate { margin:0; }
 .cover { page:cover; width:210mm; height:297mm; position:relative; overflow:hidden; background:var(--coal); outline:2px solid var(--coal); /* (the page is a hair wider than 210 mm) */ color:#fff; break-after:page; }
 .cover img.full, .plate img.full { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-.cover .in { position:absolute; left:17mm; right:17mm; top:20mm; }
-.cover .mark { width:21mm; display:block; margin-bottom:6mm; }
-.cover h1 { font:700 58pt/.92 var(--head); letter-spacing:.015em; margin:0; color:#fff; }
-.cover .kind { font:600 19pt/1.2 var(--head); margin:4mm 0 0; color:#ffb45c; }
+.cover .in { position:absolute; left:17mm; right:17mm; top:14mm; }
+.cover .mark { width:16mm; display:block; margin-bottom:4mm; }
+.cover h1 { font:700 50pt/.92 var(--head); letter-spacing:.015em; margin:0; color:#fff; }
+.cover .kind { font:600 17pt/1.2 var(--head); margin:2.5mm 0 0; color:#ffb45c; }
 .cover .foot { position:absolute; left:17mm; right:17mm; bottom:15mm; display:flex; justify-content:space-between; font:600 10.5pt/1.35 var(--head); color:#fff; }
-.cover .shade { position:absolute; inset:0; background:linear-gradient(#05070ce0,#05070c80 30%,#05070c00 46%,#05070c00 82%,#05070cd0); }
+.cover .shade { position:absolute; inset:0; background:linear-gradient(#05070c80,#05070c30 22%,#05070c00 34%,#05070c00 82%,#05070cd0); }
 .plate { page:plate; width:210mm; height:297mm; position:relative; overflow:hidden; background:var(--coal); color:#fff; break-before:page; break-after:page; }
-.plate .shade { position:absolute; inset:0; background:linear-gradient(90deg,#05070ce6,#05070c99 50%,#05070c33); }
-.plate .in { position:absolute; left:17mm; top:34mm; width:128mm; }
-.plate .num { font:700 92pt/.8 var(--head); color:#ffb45c; margin:0 0 8mm; }
+.plate .shade { position:absolute; inset:0; background:linear-gradient(158deg,#05070ce0 12%,#05070ca0 34%,#05070c00 56%); }
+.plate .in { position:absolute; left:17mm; top:25mm; width:128mm; }
+.plate .num { font:700 80pt/.8 var(--head); color:#ffb45c; margin:0 0 7mm; }
 .plate h1 { font:700 35pt/1.03 var(--head); margin:0 0 9mm; color:#fff; break-before:auto; hyphens:none; }
 .plate ol { list-style:none; margin:0; padding:0; font:600 11.5pt/1.75 var(--head); }
 .plate ol a { color:#fff; text-decoration:none; display:flex; gap:3mm; }
