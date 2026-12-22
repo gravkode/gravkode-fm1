@@ -114,6 +114,23 @@ def num(site, ctx, key, *_):
     return str(site.facts[key])
 
 
+# a page's picture in its head: the book's plate of the same subject, or a wide one of its own (docs/art/pick)
+ART = {'features': 'part-01', 'engines': 'part-02', 'signal': 'part-02', 'packs': 'packs', 'sequencer': 'part-04', 'song': 'part-05', 'live': 'part-08', 'usb': 'part-09', 'midi': 'part-09',
+       'link': 'part-10', 'docs': 'part-12', 'faq': 'part-12', 'trouble': 'part-11', 'guide': 'part-06', 'panel': 'part-03', 'academy': 'academy', 'changelog': 'card', 'music': 'part-07'}
+LOW = {'part-12': 88, 'part-07': 84, 'part-01': 82}     # where its scene lies, in % from the top, when not at the usual 74
+
+
+def headart(site, ctx, args='', *_):
+    f = DOCS / 'art' / 'pick' / f'{ART.get(ctx.get("_page"), "-")}.jpg'
+    if not f.exists():
+        return ''
+    if args == 'class':
+        return ' art'
+    wide = not f.stem.startswith('part-')
+    low = f' style="object-position:50% {LOW[f.stem]}%"' if f.stem in LOW else ''
+    return f'<img class="phart{" wide" if wide else ""}" src="{ctx["_up"]}{site.asset(f, "art")}" width="{1600 if wide else 1240}" height="{900 if wide else 1754}" alt="" decoding="async"{low}>'
+
+
 def ridge(site, ctx, *_):
     """a page's skyline: eight terricons, the tracks', of heights its name gives; one of them alight"""
     seed = hashlib.sha256(ctx.get('_page', 'x').encode()).digest()
@@ -187,6 +204,6 @@ def dg(site, ctx, name, *_):
 
 def register(site):
     site.functions.update(icon=icon, s=s, sa=sa, href=href, screen=screen, panel=drawing, press=press, md=md, heads=heads, num=num,
-                          ridge=ridge, langs=langs, nav=nav, mail=mail, dg=dg,
+                          ridge=ridge, headart=headart, langs=langs, nav=nav, mail=mail, dg=dg,
                           repo=lambda st, c, a, x: st.conf['repo'] + a, version=lambda st, c, a, x: st.version, pkg=lambda st, c, a, x: st.pkg)
     site.anchors = {}
