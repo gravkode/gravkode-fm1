@@ -104,7 +104,7 @@ Three things make a machine feel human, and all three are free.
 
 - **Strength.** Steps have a `VELOCITY` of their own. On a drum it works twice: on the volume and on the hit itself. `ACCENT` on `OUTPUT` decides how much the colour changes.
 - **Locks.** `TUNE`, `DECAY`, `TONE`, `SNAPPY`, `NOISE` and `CLICK` can be locked on every step. Two kicks at different pitches are already halfway to a bass line.
-- **Chance.** The track's `RANDOM` page scatters the hits a little each time round. It is in [chapter 20](#chance).
+- **Chance.** The track's `RANDOM` page moves and adds hits a little, once, and writes them into the steps. For a part that changes from round to round give the steps a `COND`. Both are in [chapter 20](#chance).
 
 ## All the knobs {#drums-knobs}
 
