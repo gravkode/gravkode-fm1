@@ -10,6 +10,8 @@
 - Loading fills empty patterns only, and a song's rows go onto an empty SONG page only. UPDATE changes an old demo only if nobody has touched it.
 - Every style has a ready LIVE set: two scenes, macros and mute groups. On the LIVE page hold `EDIT` and press white 9 to 14; `EDIT` + white 16 brings your own scenes back until the power goes off.
 
+**Five packs of music on the site.** UPDRAFT, SMOULDER, REDLINE and FIRST LIGHT, IN E are whole songs of eight patterns, other versions than the ones in the firmware; GROOVES is eleven patterns, take any of them. The packs page puts them into empty patterns from the browser, never over yours, and takes them out again. They need 1.7.0.
+
 **GAIN on the MASTER page.** K4, from 0 to +12 dB: clean loudness at the end of the mix, after GLUE and EQ, before the limiter. HALL's amount, which K4 mirrored there, stays on the HALL page.
 
 **A pattern's own master.** On the PATTERN page turn EFFECT once more, to `+MASTER`: the pattern keeps its own MASTER, GLUE and EQ besides its effect.
@@ -56,4 +58,6 @@ On an FM-1: all six demos alone and with ten USB channels recorded; the songs of
 
 Ableton Link over the USB cable with Ableton Live 11 on a Mac: tempo, start and stop both ways, and a minute of HARD TECHNO with the clocks within 0.2 ms and no voice dropped. With a test program: the same, up to five peers, and the heaviest demos recorded on ten channels with sound from the Mac going in meanwhile. In that last case HARD TECHNO and ELECTRO dropped one voice each in 7 seconds. Bluetooth MIDI with a Mac: notes, clock, start and stop both ways, and a held note let go when the connection drops. No audio was lost.
 
-Still not tested: joining a router's Wi-Fi, a phone on the FM-1's own network, and the cable on Windows and Linux.
+The packs page was tested against the simulator, faults and a pulled cable included, and the packs' heaviest patterns on an FM-1: no voice dropped.
+
+Still not tested: putting a pack from the page into a real FM-1 (song files written over USB by a program, the same way, were), joining a router's Wi-Fi, a phone on the FM-1's own network, and the cable on Windows and Linux.
