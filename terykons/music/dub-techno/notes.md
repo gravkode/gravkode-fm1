@@ -1,7 +1,7 @@
 # DUB TECHNO, SMOULDER: notes
 
 A terricon burns inside for years under a cold skin: hence the title. Two rounds: the warm one (A, B, C, WARM) was too kind; E, raw and broken, was
-chosen by ear, and SONG grew from it. SONG is written from figures, stems and spectrograms: its author has not listened. Load is studio.py's guess.
+chosen by ear, and SONG grew from it. SONG is written from figures, stems and spectrograms: its author has not listened; the user took it on 2026-12-23. Load is studio.py's guess.
 
 | Piece | Key, tempo, swing | Length | LUFS | TP | Crest | LRA | Corr. all / low | Load | Locks |
 |---|---|---|---|---|---|---|---|---|---|
