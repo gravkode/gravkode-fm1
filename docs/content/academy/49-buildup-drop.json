@@ -1,0 +1,212 @@
+{
+ "n": 49,
+ "level": 5,
+ "minutes": 20,
+ "hard": 3,
+ "bpm": 148,
+ "key": "G sharp minor",
+ "from": 48,
+ "steps": [
+  {"id": "copy", "do": ["[HOME] W8", "[HOME] OCT- = COPY PATTERN 8", "[HOME] W9 = PATTERN 9", "[HOME] OCT+ OCT+ = PASTE P8 INTO P9", "HOME = PAGE TEMPO, 2 OF 4", "HOME = PAGE PATTERN, 3 OF 4", "K1 +1 = SOUND THIS PATTERN'S"]},
+  {
+   "id": "roll",
+   "do": ["SEQ = STEP ON", "B7 = D3 HI-HAT", "[SEQ] REC = CLEAR D3", "B6 = D2 SNARE", "[SEQ] K4 +2 = SPEED 1/4", "W1 = STEP 1 G3", "[W1] K2 -55 = VELOCITY 45", "[W1] OCT- = COPY STEP 1", "[W2 W3 W4 W5 W6 W7 W8] OCT+ = PASTE 7 STEPS", "W9 = STEP 9 G3", "[W9 EDIT] K2 +1 = RATCHET X2", "[W9] K2 -25 = VELOCITY 75", "[W9] OCT- = COPY STEP 9", "[W10 W11 W12] OCT+ = PASTE 3 STEPS", "W13 = STEP 13 G3", "[W13 EDIT] K2 +3 = RATCHET X4", "[W13] OCT- = COPY STEP 13", "[W14 W15 W16] OCT+ = PASTE 3 STEPS", "PLAY = PLAY", "wait 4 bars", "shot"]
+  },
+  {
+   "id": "riser",
+   "do": ["HOME SELECT -5 = S1 STRING MCH", "ALGORITHM +11 = ALGO NOISE", "PRESET +1 = PRESET INIT", "SEQ = STEP ON", "W9 = STEP 9 OFF", "[W1] K3 +6 = DURATION 14", "EDIT = PAGE OSC, 1 OF 8", "[W1] K3 -60 = LOCK FILTER 15", "[W2] K3 +60 = LOCK FILTER 100", "[W2 EDIT] K4 +13 = SLIDE 13", "shot", "SEL = PAGE MIXER, 1 OF 5", "SELECT +5 = D2 SNARE", "K1 +15 = VOL D2 75", "wait 4 bars"]
+  },
+  {"id": "gap", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B6 = D2 SNARE", "W16 = STEP 16 OFF", "B4 = S4 FM 2-OP", "[SEQ] K4 +2 = SPEED 1/4", "wait 4 bars", "PLAY = STOP"]},
+  {"id": "crash", "do": ["[HOME] W7 = PATTERN 7", "B8 = D4 RING HAT", "W1 = STEP 1 C4", "[W1 EDIT] K3 +18 = COND 1ST", "[W1] K2 +27 = VELOCITY 127", "EDIT = PAGE DRUM, 1 OF 4", "[W1] K2 +40 = LOCK DECAY 100"]},
+  {"id": "fill", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B5 = D1 SYN KICK", "[W13 EDIT] K3 +21 = COND NOT FILL", "B6 = D2 SNARE", "W15 = STEP 15 G3", "[W15 EDIT] K3 +20 = COND FILL", "[W15 EDIT] K2 +3 = RATCHET X4", "[W15] K3 +1 = DURATION 2", "PLAY = PLAY", "wait 2 bars", "[SEL] wait 1000 = FILL OFF"]},
+  {
+   "id": "hand",
+   "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "[HOME] W8 = PATTERN 8", "wait 4 bars", "[HOME] W9 = NEXT PATTERN 9", "wait 4 bars = PATTERN 9", "K2 +12 = FILTER 12", "wait 1 bars", "K2 +12 = FILTER 24", "shot", "[HOME] W7 = NEXT PATTERN 7", "wait 1 bars = PATTERN 7", "K2 -24 = FILTER 0", "wait 4 bars", "PLAY = STOP", "SAVE = SAVED"]
+  }
+ ],
+ "takes": {
+  "full": {"after": "riser", "do": ["[HOME] W9 W7"], "bars": 5},
+  "gap": {"after": "crash", "do": ["[HOME] W9 W7"], "bars": 5},
+  "result": {
+   "after": "hand",
+   "do": ["[HOME] W8"],
+   "play": ["wait 3.3 bars", "[HOME] W9", "wait 2.7 bars", "K2 +24", "wait 0.6 bars", "[HOME] W7", "wait 0.9 bars", "K2 -24"],
+   "bars": 12
+  }
+ },
+ "compare": [["full", "gap"]],
+ "tries": [
+  {"after": "copy", "do": ["K1 -1 = SOUND THE SONG'S"]},
+  {"after": "fill", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "K2 +24 = FILTER 24"]},
+  {"after": "riser", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B1 = S1 NOISE", "EDIT = PAGE OSC, 1 OF 8", "[W2 EDIT] K4 -13 = SLIDE OFF"]},
+  {"after": "fill", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "K3 +40 = SPACE 40"]},
+  {"after": "riser", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B1 = S1 NOISE", "[W1] K1 +12 = NOTE G#4"]},
+  {"after": "gap", "do": ["SEQ = S4 NOTES", "B6 = D2 SNARE", "[W15 EDIT] K2 +2 = RATCHET X8"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Наростання й дроп",
+   "short": "Дріб, шум, порожня доля й удар: як повернути низ так, щоб його чекала вся зала.",
+   "goal": "Зібрати чотири такти наростання і навчитися кидати трек у дроп, не додаючи до груву майже нічого.",
+   "lead": "Брейкдаун з уроку 48 забрав низ. Тепер треба пообіцяти, що він повернеться. Наростання працює, коли щось пришвидшується, щось світлішає, а перед самим ударом усе на мить завмирає. Сам дроп це старий знайомий патерн 7: сильним його робить те, що було до нього.",
+   "result": "Дванадцять тактів: брейкдаун, наростання, дроп. За наростання мікс підростає, на останній долі провалюється, а потім бочка й гуркіт повертаються одним ударом.",
+   "need": ["Патерни 7 і 8 з уроків 46 і 48.", "Вільний патерн 9."],
+   "steps": {
+    "copy": {
+     "h": "Копія брейкдауну",
+     "t": "Наростання росте з брейкдауну, тож копіюємо 8 у 9. Разом приїздять довгий зал і власний мікшер. На сторінці PATTERN даємо копії ще й власний `SOUND`: зараз S1 стане шумом, а в патерні 8 має лишитися акордом."
+    },
+    "roll": {
+     "h": "Дріб на 16 кроків",
+     "t": "`SPEED` 1/4: один крок триває долю, тож шістнадцять кроків це всі чотири такти. Перші вісім по одному удару, тихо, 45. Далі чотири по два, `RATCHET` `X2`, 75. Останні чотири по чотири, на повну. Крок зроби раз, скопіюй [[OCT-]] і вклей у решту [[OCT+]]. Хет прибираємо, він плутав би рахунок."
+    },
+    "riser": {
+     "h": "Шум, який відчиняється",
+     "t": "Рушій NOISE, просто `INIT`. На першому кроці залоч `FILTER` на 15, на другому на 100, і розтягни перехід на 13 кроків через `SLIDE`. Шум повзе від глухого гулу до шипіння рівно стільки, скільки триває дріб."
+    },
+    "gap": {
+     "h": "Порожня доля",
+     "t": "Зітри останній крок дробу. Стебу теж дай `SPEED` 1/4: чотири великі удари на все наростання, останній, ля, за долю до кінця. І далі нічого, тільки хвіст залу. Одна доля тиші важить більше, ніж ще один дріб. Порівняй."
+    },
+    "crash": {
+     "h": "Знак на вході",
+     "t": "Патерн 7, відкритий хет, перший крок. Умова `1ST` спрацьовує лише тоді, коли патерн заходить, а `DECAY` 100 робить із хета тарілку. Дроп позначено, а грув не змінився."
+    },
+    "fill": {
+     "h": "Двері з груву",
+     "t": "Остання бочка такту з умовою `NOT FILL`, на п'ятнадцятому кроці малого дріб із умовою `FILL`. Поки тримаєш [[SEL]], бочка пропускає удар, а малий тріщить. Роби це в останньому такті перед брейкдауном."
+    },
+    "hand": {
+     "h": "Рукою",
+     "t": "Сторінка LIVE, ручка `FILTER`. Брейкдаун, наростання, і тут помалу вгору до 24: зникає все нижче приблизно від 350 Гц, мікс худне. З першою бочкою різко назад у нуль. Це той самий грув, що й був, але після такого він здається вдвічі більшим."
+    }
+   },
+   "mistakes": ["Брейкдаун зашумів замість співати: у патерна 9 `SOUND` спільний із піснею, і новий рушій приїхав скрізь.", "Дроп вийшов тонкий: `FILTER 24` лишився на сторінці LIVE. Повертай у нуль разом із першою бочкою.", "Шум не повзе, а стрибає: `SLIDE` стоїть на `OFF`."],
+   "more": ["На наростанні підкрути ще `SPACE` до 40, а на дропі поверни.", "Підніми ноту шуму на октаву, `NOTE G#4`: він почне вище й закінчить гостріше.", "Дай п'ятнадцятому кроку дробу `RATCHET` `X8`, і кінець стане зовсім нервовим."],
+   "takes": {"full": "Дріб до самого кінця", "gap": "Порожня доля й тарілка", "result": "Брейкдаун, наростання, дроп"}
+  },
+  "en": {
+   "title": "Build-up and drop",
+   "short": "A roll, a noise, one empty beat and the hit: how to bring the low end back so that the whole room waits for it.",
+   "goal": "Put together a build-up of four bars and learn to throw a track into the drop while adding next to nothing to the groove.",
+   "lead": "The breakdown of lesson 48 took the low end away. Now we have to promise that it comes back. A build-up works when one thing gets faster, another gets brighter, and right before the hit everything stands still for a moment. The drop itself is our old friend pattern 7: what makes it strong is what came before.",
+   "result": "Twelve bars: breakdown, build-up, drop. The mix swells through the build-up, falls away on its last beat, and then the kick and the rumble return in a single blow.",
+   "need": ["Patterns 7 and 8 from lessons 46 and 48.", "Pattern 9 free."],
+   "steps": {
+    "copy": {
+     "h": "A copy of the breakdown",
+     "t": "A build-up grows out of a breakdown, so copy 8 into 9. The long hall and the mixer of its own come along. On the PATTERN page give the copy its own `SOUND` as well: S1 is about to become noise, and in pattern 8 it has to stay a chord."
+    },
+    "roll": {
+     "h": "A roll in 16 steps",
+     "t": "`SPEED` 1/4: one step lasts a beat, so sixteen steps are all four bars. The first eight have one hit each, quiet, 45. The next four have two, `RATCHET` `X2`, 75. The last four have four, at full strength. Make a step once, copy it with [[OCT-]] and paste it into the others with [[OCT+]]. The hat goes out, it would only confuse the count."
+    },
+    "riser": {
+     "h": "Noise that opens",
+     "t": "The NOISE engine, plain `INIT`. Lock `FILTER` at 15 on the first step and at 100 on the second, then stretch the way between them over 13 steps with `SLIDE`. The noise creeps from a dull hum to a hiss for just as long as the roll lasts."
+    },
+    "gap": {
+     "h": "An empty beat",
+     "t": "Erase the last step of the roll. Give the stab `SPEED` 1/4 too: four big hits for the whole build-up, and the last one, the A, a beat before the end. After it nothing, only the tail of the hall. One beat of silence weighs more than one more roll. Compare them."
+    },
+    "crash": {
+     "h": "A sign at the entrance",
+     "t": "Pattern 7, the open hat, step one. The condition `1ST` fires only when the pattern comes in, and `DECAY` 100 turns the hat into a cymbal. The drop is marked and the groove has not changed."
+    },
+    "fill": {
+     "h": "A door out of the groove",
+     "t": "The bar's last kick gets the condition `NOT FILL`, and step fifteen of the snare gets a roll with the condition `FILL`. While you hold [[SEL]], the kick skips a hit and the snare rattles. Do it in the last bar before the breakdown."
+    },
+    "hand": {
+     "h": "By hand",
+     "t": "The LIVE page, the knob `FILTER`. Breakdown, build-up, and now slowly up to 24: all that lies below some 350 Hz fades, and the mix grows thin. With the first kick, back to zero at once. It is the same groove as before, but after that it seems twice the size."
+    }
+   },
+   "mistakes": ["The breakdown hisses where it should sing: pattern 9 shares its `SOUND` with the song, and the new engine has turned up everywhere.", "The drop came out thin: `FILTER 24` is still there on the LIVE page. Turn it to zero together with the first kick.", "The noise jumps and does not creep: `SLIDE` is `OFF`."],
+   "more": ["In the build-up turn `SPACE` up to 40 as well, and take it back on the drop.", "Raise the note of the noise an octave, `NOTE G#4`: it starts higher and ends sharper.", "Give step fifteen of the roll `RATCHET` `X8`, and the end gets thoroughly nervous."],
+   "takes": {"full": "The roll goes on to the end", "gap": "An empty beat and a cymbal", "result": "Breakdown, build-up, drop"}
+  },
+  "ru": {
+   "title": "Нарастание и дроп",
+   "short": "Дробь, шум, пустая доля и удар: как вернуть низ так, чтобы его ждал весь зал.",
+   "goal": "Собрать четыре такта нарастания и научиться бросать трек в дроп, не добавляя к груву почти ничего.",
+   "lead": "Брейкдаун из урока 48 забрал низ. Теперь надо пообещать, что он вернётся. Нарастание работает, когда что-то ускоряется, что-то светлеет, а перед самым ударом всё на миг замирает. Сам дроп это старый знакомый паттерн 7: сильным его делает то, что было до него.",
+   "result": "Двенадцать тактов: брейкдаун, нарастание, дроп. За нарастание микс подрастает, на последней доле проваливается, а потом бочка и гул возвращаются одним ударом.",
+   "need": ["Паттерны 7 и 8 из уроков 46 и 48.", "Свободный паттерн 9."],
+   "steps": {
+    "copy": {
+     "h": "Копия брейкдауна",
+     "t": "Нарастание растёт из брейкдауна, поэтому копируем 8 в 9. Вместе приезжают длинный зал и собственный микшер. На странице PATTERN даём копии ещё и собственный `SOUND`: сейчас S1 станет шумом, а в паттерне 8 должен остаться аккордом."
+    },
+    "roll": {
+     "h": "Дробь на 16 шагов",
+     "t": "`SPEED` 1/4: один шаг длится долю, поэтому шестнадцать шагов это все четыре такта. Первые восемь по одному удару, тихо, 45. Дальше четыре по два, `RATCHET` `X2`, 75. Последние четыре по четыре, в полную силу. Шаг сделай один раз, скопируй [[OCT-]] и вставь в остальные [[OCT+]]. Хэт убираем, он путал бы счёт."
+    },
+    "riser": {
+     "h": "Шум, который открывается",
+     "t": "Движок NOISE, просто `INIT`. На первом шаге залочь `FILTER` на 15, на втором на 100, и растяни переход на 13 шагов через `SLIDE`. Шум ползёт от глухого гула до шипения ровно столько, сколько длится дробь."
+    },
+    "gap": {
+     "h": "Пустая доля",
+     "t": "Сотри последний шаг дроби. Стэбу тоже дай `SPEED` 1/4: четыре больших удара на всё нарастание, последний, ля, за долю до конца. И дальше ничего, только хвост зала. Одна доля тишины весит больше, чем ещё одна дробь. Сравни."
+    },
+    "crash": {
+     "h": "Знак на входе",
+     "t": "Паттерн 7, открытый хэт, первый шаг. Условие `1ST` срабатывает только тогда, когда паттерн заходит, а `DECAY` 100 делает из хэта тарелку. Дроп отмечен, а грув не изменился."
+    },
+    "fill": {
+     "h": "Дверь из грува",
+     "t": "Последняя бочка такта с условием `NOT FILL`, на пятнадцатом шаге малого дробь с условием `FILL`. Пока держишь [[SEL]], бочка пропускает удар, а малый трещит. Делай это в последнем такте перед брейкдауном."
+    },
+    "hand": {
+     "h": "Рукой",
+     "t": "Страница LIVE, ручка `FILTER`. Брейкдаун, нарастание, и тут понемногу вверх до 24: уходит всё ниже примерно 350 Гц, микс худеет. С первой бочкой резко обратно в ноль. Это тот же грув, что и был, но после такого он кажется вдвое больше."
+    }
+   },
+   "mistakes": ["Брейкдаун зашумел вместо того, чтобы петь: у паттерна 9 `SOUND` общий с песней, и новый движок приехал везде.", "Дроп вышел тонкий: `FILTER 24` остался на странице LIVE. Возвращай в ноль вместе с первой бочкой.", "Шум не ползёт, а прыгает: `SLIDE` стоит на `OFF`."],
+   "more": ["На нарастании подкрути ещё `SPACE` до 40, а на дропе верни.", "Подними ноту шума на октаву, `NOTE G#4`: он начнёт выше и закончит острее.", "Дай пятнадцатому шагу дроби `RATCHET` `X8`, и конец станет совсем нервным."],
+   "takes": {"full": "Дробь до самого конца", "gap": "Пустая доля и тарелка", "result": "Брейкдаун, нарастание, дроп"}
+  },
+  "es": {
+   "title": "Subida y drop",
+   "short": "Un redoble, un ruido, un tiempo vacío y el golpe: cómo devolver los graves de modo que toda la sala los esté esperando.",
+   "goal": "Montar cuatro compases de subida y aprender a lanzar el tema al drop sin añadirle casi nada al groove.",
+   "lead": "El breakdown de la lección 48 se llevó los graves. Ahora hay que prometer que volverán. Una subida funciona cuando algo se acelera, algo se aclara y, justo antes del golpe, todo se queda quieto un instante. El drop en sí es un viejo conocido, el patrón 7: lo que le da fuerza es lo que ha sonado antes.",
+   "result": "Doce compases: breakdown, subida, drop. Durante la subida la mezcla crece, en el último tiempo se hunde, y entonces el bombo y el rugido vuelven de un solo golpe.",
+   "need": ["Los patrones 7 y 8 de las lecciones 46 y 48.", "El patrón 9 libre."],
+   "steps": {
+    "copy": {
+     "h": "Una copia del breakdown",
+     "t": "La subida nace del breakdown, así que copia el 8 en el 9. Con él vienen la sala larga y su propio mezclador. En la página PATTERN dale a la copia también un `SOUND` propio: la S1 está a punto de volverse ruido, y en el patrón 8 tiene que seguir siendo un acorde."
+    },
+    "roll": {
+     "h": "Un redoble en 16 pasos",
+     "t": "`SPEED` 1/4: un paso dura un tiempo, así que dieciséis pasos son los cuatro compases enteros. Los ocho primeros llevan un golpe cada uno, bajito, 45. Los cuatro siguientes llevan dos, `RATCHET` `X2`, 75. Los cuatro últimos, cuatro, a plena fuerza. Haz el paso una vez, cópialo con [[OCT-]] y pégalo en los demás con [[OCT+]]. El charles fuera: solo enredaría la cuenta."
+    },
+    "riser": {
+     "h": "Un ruido que se abre",
+     "t": "El motor NOISE, `INIT` sin más. Bloquea `FILTER` en 15 en el primer paso y en 100 en el segundo, y estira el camino entre ambos a lo largo de 13 pasos con `SLIDE`. El ruido repta de un zumbido sordo a un siseo justo lo que dura el redoble."
+    },
+    "gap": {
+     "h": "Un tiempo vacío",
+     "t": "Borra el último paso del redoble. Dale también al stab `SPEED` 1/4: cuatro golpes grandes para toda la subida, y el último, el la, un tiempo antes del final. Después nada, solo la cola de la sala. Un tiempo de silencio pesa más que otro redoble. Compáralos."
+    },
+    "crash": {
+     "h": "Una señal en la entrada",
+     "t": "Patrón 7, charles abierto, primer paso. La condición `1ST` solo salta cuando entra el patrón, y `DECAY` 100 convierte el charles en un plato. El drop queda marcado y el groove no ha cambiado."
+    },
+    "fill": {
+     "h": "Una puerta para salir del groove",
+     "t": "El último bombo del compás lleva la condición `NOT FILL`, y en el paso quince de la caja va un redoble con la condición `FILL`. Mientras mantienes [[SEL]], el bombo se salta un golpe y la caja traquetea. Hazlo en el último compás antes del breakdown."
+    },
+    "hand": {
+     "h": "A mano",
+     "t": "La página LIVE, la perilla `FILTER`. Breakdown, subida, y ahora poco a poco hasta 24: se va todo lo que queda por debajo de unos 350 Hz y la mezcla adelgaza. Con el primer bombo, de golpe a cero. Es el mismo groove de antes, pero después de esto parece el doble de grande."
+    }
+   },
+   "mistakes": ["El breakdown sisea en vez de cantar: el patrón 9 comparte su `SOUND` con la canción, y el motor nuevo ha aparecido en todas partes.", "El drop ha salido flaco: `FILTER 24` se ha quedado en la página LIVE. Ponlo a cero a la vez que el primer bombo.", "El ruido salta en lugar de reptar: `SLIDE` está en `OFF`."],
+   "more": ["En la subida gira también `SPACE` hasta 40 y devuélvelo en el drop.", "Sube una octava la nota del ruido, `NOTE G#4`: empezará más arriba y acabará más afilado.", "Dale al paso quince del redoble `RATCHET` `X8` y el final se pondrá nervioso de verdad."],
+   "takes": {"full": "El redoble hasta el final", "gap": "Un tiempo vacío y un plato", "result": "Breakdown, subida, drop"}
+  }
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "n": 43,
+ "level": 5,
+ "minutes": 20,
+ "hard": 2,
+ "bpm": 72,
+ "key": "D minor",
+ "from": null,
+ "steps": [
+  {
+   "id": "note",
+   "do": ["[HOME] W7 = PATTERN 7", "K1 -48 = TEMPO 72", "SELECT +1 = S2 VA VCF", "PRESET +6 = PRESET I MAIORSK", "ENV = PAGE ENV, 1 OF 2", "K1 +70 = ATTACK 142", "K4 +60 = SUSTAIN 86", "W6 SEQ = STEP ON", "W1 = STEP 1 D4", "[SEQ] K4 +3 = SPEED 1/2", "[W1] K1 -24 = NOTE D2", "[W1] K3 +15 = DURATION 16", "PLAY = PLAY", "wait 4 bars", "shot"]
+  },
+  {"id": "alive", "do": ["LFO = PAGE MOD", "K1 -4 = LFO RATE 0", "K2 +42 = LFO DEPTH 50", "[EDIT] SELECT +3 = PAGE FILTER, 4 OF 9", "K1 +25 = CUTOFF 1.4K", "[EDIT] SELECT +3 = PAGE SUB, 7 OF 9", "K1 +70 = LEVEL 70", "wait 6 bars"]},
+  {"id": "space", "do": ["FX = PAGE HALL, 1 OF 6", "K1 +70 = AMOUNT 70", "K2 +50 = TIME 90", "wait 4 bars"]},
+  {
+   "id": "chords",
+   "do": ["HOME SELECT +1 = S3 CHORDS", "PRESET +5 = PRESET W LUHANSKE", "ENV = PAGE ENV, 1 OF 2", "K1 +60 = ATTACK 1220", "K4 +30 = SUSTAIN 71", "W3 SEQ = STEP ON", "W3 W11 = STEP 11 A3", "[SEQ] K4 +3 = SPEED 1/2", "[W3] K1 -12 = NOTE A2", "[W11] K1 -14 = NOTE G2", "[W3] K3 +5 = DURATION 6", "[W11] K3 +4 = DURATION 5", "wait 8 bars"]
+  },
+  {
+   "id": "wind",
+   "do": ["HOME SELECT -2 = S1 WAVESHAPE", "ALGORITHM +8 = ALGO NOISE", "PRESET +5 = PRESET C DRONIVKA", "ENV = PAGE ENV, 1 OF 2", "K4 +60 = SUSTAIN 60", "W6 SEQ = STEP ON", "W1 = STEP 1 D4", "[SEQ] K4 +3 = SPEED 1/2", "[W1] K3 +15 = DURATION 16", "LFO = PAGE MOD", "K1 -50 = LFO RATE 0", "K2 +40 = LFO DEPTH 40", "wait 6 bars"]
+  },
+  {
+   "id": "bell",
+   "do": ["HOME SELECT +3 = S4 STRING", "ALGORITHM +8 = ALGO 6-OP FM 2", "PRESET +7 = PRESET I PAVLIVKA", "W3 SEQ = STEP ON", "W2 W5 W9 = STEP 9 A3", "[SEQ] K4 +2 = SPEED 1/4", "[SEQ] W11 = LENGTH 11", "[W5] K1 -4 = NOTE F3", "[W9 EDIT] K3 -10 = COND 50%", "[FX] SELECT +2 = PAGE ECHO, 3 OF 6", "K1 +40 = AMOUNT 40", "K2 +1 = TIME 1/4", "K3 +25 = FEEDBACK 60", "wait 4 bars"]
+  },
+  {"id": "mix", "do": ["SEL = PAGE MIXER, 1 OF 5", "K1 -30 = VOL S4 70", "SELECT -1 = S3 CHORDS", "K1 -20 = VOL S3 80", "SELECT -2 = S1 NOISE", "K1 -15 = VOL S1 85", "shot 1500", "[FX] SELECT +1 = PAGE MASTER, 4 OF 6", "K1 +20 = DRIVE 20", "K4 +6 = GAIN +3 DB", "PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {"still": {"after": "note", "bars": 2}, "alive": {"after": "space", "bars": 2}, "result": {"after": "mix", "bars": 8}},
+ "compare": [["still", "alive"]],
+ "tries": [
+  {"after": "note", "do": ["[W1] K3 -15 = DURATION 1"]},
+  {"after": "note", "do": ["ENV = PAGE ENV, 1 OF 2", "K4 -60 = SUSTAIN 26"]},
+  {"after": "alive", "do": ["LFO = PAGE MOD", "K1 +20 = LFO RATE 20"]},
+  {"after": "chords", "do": ["EDIT = PAGE OSC, 1 OF 9", "K3 +10 = CHORD 50"]},
+  {"after": "bell", "do": ["SEQ = PAGE SEQ, 1 OF 4", "[SEQ] W13 = LENGTH 13"]},
+  {"after": "mix", "do": ["HOME SELECT +4 = D1 KICK", "PRESET +6 = PRESET W HIRNYK", "EDIT = PAGE DRUM, 1 OF 4", "K1 +6 = TUNE -3", "SEQ = STEP ON", "W1 W4 = STEP 4 C2", "[SEQ] K4 +1 = SPEED 1/8"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Ембієнт і дрон",
+   "short": "Одна нота на вісім тактів, фільтр, що дихає двадцять секунд, вітер і далекий дзвін.",
+   "goal": "Побудувати простір, у якому майже нічого не відбувається, але слухати не набридає.",
+   "lead": "В ембієнті немає бочки, яка все виправить. Тримає його одна довга нота, дрон, і все, що ти робиш, це даєш їй життя: повільний фільтр, велику кімнату, акорди, які змінюють її сенс. Час тут рахують не ударами, а подихами.",
+   "result": "Вісім тактів, майже пів хвилини: гудіння на ре, два акорди над ним, вітер по краях і дзвін, що не повторюється в такт. Гучність −20 LUFS. Це тихо навмисно: ембієнту потрібне повітря, а не тиск.",
+   "steps": {
+    "note": {
+     "h": "Одна нота на пів хвилини",
+     "t": "72 BPM. `SPEED` 1/2 робить крок довжиною в пів такту, тож шістнадцять кроків це вісім тактів. Одна нота ре з `DURATION` 16 звучить усі вісім. `SUSTAIN` піднімаємо, бо пресет басовий і без цього згасне. Поки що це просто гудіння, рівне, як у трансформатора."
+    },
+    "alive": {
+     "h": "Нота починає дихати",
+     "t": "`LFO RATE` 0, одне коло за 20 секунд, і `LFO DEPTH` 50: фільтр то відкриває обертони, то ховає їх. `CUTOFF` піднімаємо, щоб їм було куди вийти. `SUB` 70 кладе під ноту ще одну октаву. Почекай шість тактів, це саме одне коло."
+    },
+    "space": {
+     "h": "Велика кімната",
+     "t": "`HALL` 70 з `TIME` 90: довгий зал, у якому звук розходиться по боках. Порівняй два записи. Нота та сама. У першому вона стоїть, у другому за два такти проходить від яскравого до темного."
+    },
+    "chords": {
+     "h": "Акорди, які змінюють дрон",
+     "t": "Мінорний септакорд `W LUHANSKE`, спершу від ля, потім цілим на тон нижче, від соль. `ATTACK` понад секунду: акорд виринає, а не б'є. Дрон увесь час тримає ре, але під другим акордом воно темніше, бо в ньому є сі-бемоль, мінорна секста."
+    },
+    "wind": {
+     "h": "Вітер",
+     "t": "Рушій NOISE і та сама довга нота. Пресет ударний, тому знов потрібен `SUSTAIN`. LFO на `TIMBRE` веде шум від глухого до світлого, теж із `LFO RATE` 0. Вітер займає верх, якого немає ні в дрона, ні в акордів."
+    },
+    "bell": {
+     "h": "Далекий дзвін",
+     "t": "`I PAVLIVKA`, труби з 6-OP FM: ля, фа, а третя нота грає через раз, бо має умову 50 %. `SPEED` 1/4 і `LENGTH` 11: коло дзвону не ділиться на такти, тож щоразу він озивається в іншому місці. Луна в чверть повторює його, поки не стихне."
+    },
+    "mix": {
+     "h": "Далеко й близько",
+     "t": "Дзвін 70, акорди 80, вітер 85, дрон лишається на 100: він і є підлога. Трохи `DRIVE` склеює все докупи. `GAIN` лише 3 дБ, і цього досить."
+    }
+   },
+   "mistakes": ["Дрон озивається на мить і замовкає: в нього `DURATION` 1. Затисни крок і доверни [[K3]] до 16.", "Нота починається голосно й тане: `SUSTAIN` лишився на 26, як у басового пресета.", "`LFO RATE` 20 замість 0. Фільтр тремтить кілька разів на секунду, і замість подиху виходить пропелер."],
+   "more": ["Додай серцебиття: `W HIRNYK` на D1, `TUNE` −3, кроки 1 і 4, `SPEED` 1/8. Це ля, квінта від ре.", "Поверни `CHORD` з 40 до 50: до кожного акорду додасться нона, і вони стануть холоднішими.", "Зміни дзвону `LENGTH` на 13. Коло стане довшим за три такти."],
+   "takes": {"still": "Нота стоїть", "alive": "Нота дихає", "result": "Готовий простір"}
+  },
+  "en": {
+   "title": "Ambient and drone",
+   "short": "One note for eight bars, a filter that breathes for twenty seconds, wind and a distant bell.",
+   "goal": "Build a space where almost nothing happens and you still want to stay.",
+   "lead": "Ambient has no kick to save it. One long note, the drone, holds it all, and your work is to give that note a life: a slow filter, a big room, chords that change its meaning. Time is counted here in breaths, not in beats.",
+   "result": "Eight bars, almost half a minute: a hum on D, two chords above it, wind at the edges and a bell that never falls into step. It measures −20 LUFS. That is quiet on purpose: ambient needs air, not pressure.",
+   "steps": {
+    "note": {
+     "h": "One note for half a minute",
+     "t": "72 BPM. A `SPEED` of 1/2 makes each step half a bar long, so sixteen steps are eight bars. A single D with `DURATION` 16 sounds for all eight. Raise `SUSTAIN`, because this is a bass preset and would fade away without it. So far it is only a hum, as level as a transformer's."
+    },
+    "alive": {
+     "h": "The note starts to breathe",
+     "t": "`LFO RATE` 0, one turn in 20 seconds, and `LFO DEPTH` 50: the filter uncovers the overtones and hides them again. `CUTOFF` goes up to let them out. `SUB` at 70 lays one more octave underneath. Wait for six bars, exactly one turn."
+    },
+    "space": {
+     "h": "A big room",
+     "t": "`HALL` 70 with a `TIME` of 90: a long hall that spreads the sound to the sides. Compare the two recordings. The note is the same. In the first it stands still, in the second it goes from bright to dark in two bars."
+    },
+    "chords": {
+     "h": "Chords that change the drone",
+     "t": "The minor seventh chord `W LUHANSKE`, first on A, then moved whole a tone down, to G. An `ATTACK` of over a second lets it surface and not strike. The drone keeps its D throughout, yet under the second chord it is darker: that one contains B flat, the minor sixth."
+    },
+    "wind": {
+     "h": "Wind",
+     "t": "The NOISE engine and the same long note. The preset is a percussive one, so `SUSTAIN` is needed again. An LFO on `TIMBRE` leads the noise from dull to light, also at `LFO RATE` 0. The wind takes the top, where neither the drone nor the chords have anything."
+    },
+    "bell": {
+     "h": "A distant bell",
+     "t": "`I PAVLIVKA`, tubes from the 6-OP FM engine: A, F, and a third note that plays every other time, since its condition is 50%. `SPEED` 1/4 and `LENGTH` 11: the bell's round does not divide into bars, so it answers from another place each time. A quarter-note echo repeats it until it fades."
+    },
+    "mix": {
+     "h": "Far and near",
+     "t": "Bell 70, chords 80, wind 85, and the drone stays at 100: it is the floor. A little `DRIVE` glues it together. `GAIN` is only 3 dB, and that is enough."
+    }
+   },
+   "mistakes": ["The drone speaks for a moment and falls silent: its `DURATION` is 1. Hold the step and turn [[K3]] to 16.", "The note starts loud and melts away: `SUSTAIN` was left at 26, where the bass preset has it.", "`LFO RATE` at 20 and not at 0. The filter shakes several times a second, and you get a propeller where a breath should be."],
+   "more": ["Add a heartbeat: `W HIRNYK` on D1, `TUNE` −3, steps 1 and 4, `SPEED` 1/8. That is an A, the fifth of D.", "Turn `CHORD` from 40 to 50: each chord gains a ninth and turns colder.", "Change the bell's `LENGTH` to 13. Its round becomes longer than three bars."],
+   "takes": {"still": "The note stands still", "alive": "The note breathes", "result": "The finished space"}
+  },
+  "ru": {
+   "title": "Эмбиент и дрон",
+   "short": "Одна нота на восемь тактов, фильтр, который дышит двадцать секунд, ветер и далёкий колокол.",
+   "goal": "Построить пространство, где почти ничего не происходит, а слушать не надоедает.",
+   "lead": "В эмбиенте нет бочки, которая всё исправит. Держит его одна длинная нота, дрон, и вся твоя работа в том, чтобы дать ей жизнь: медленный фильтр, большую комнату, аккорды, которые меняют её смысл. Время здесь считают не ударами, а вдохами.",
+   "result": "Восемь тактов, почти полминуты: гул на ре, два аккорда над ним, ветер по краям и колокол, который не попадает в такт. Громкость −20 LUFS. Это тихо нарочно: эмбиенту нужен воздух, а не давление.",
+   "steps": {
+    "note": {
+     "h": "Одна нота на полминуты",
+     "t": "72 BPM. `SPEED` 1/2 делает шаг длиной в полтакта, так что шестнадцать шагов это восемь тактов. Одна нота ре с `DURATION` 16 звучит все восемь. `SUSTAIN` поднимаем, потому что пресет басовый и без этого угаснет. Пока это просто гул, ровный, как у трансформатора."
+    },
+    "alive": {
+     "h": "Нота начинает дышать",
+     "t": "`LFO RATE` 0, один оборот за 20 секунд, и `LFO DEPTH` 50: фильтр то открывает обертоны, то прячет их. `CUTOFF` поднимаем, чтобы им было куда выйти. `SUB` 70 кладёт под ноту ещё одну октаву. Подожди шесть тактов, это ровно один оборот."
+    },
+    "space": {
+     "h": "Большая комната",
+     "t": "`HALL` 70 с `TIME` 90: длинный зал, в котором звук расходится по сторонам. Сравни две записи. Нота та же. В первой она стоит, во второй за два такта проходит от яркого к тёмному."
+    },
+    "chords": {
+     "h": "Аккорды, которые меняют дрон",
+     "t": "Минорный септаккорд `W LUHANSKE`, сначала от ля, потом целиком на тон ниже, от соль. `ATTACK` больше секунды: аккорд всплывает, а не бьёт. Дрон всё время держит ре, но под вторым аккордом он темнее, потому что в том есть си-бемоль, минорная секста."
+    },
+    "wind": {
+     "h": "Ветер",
+     "t": "Движок NOISE и та же длинная нота. Пресет ударный, поэтому снова нужен `SUSTAIN`. LFO на `TIMBRE` ведёт шум от глухого к светлому, тоже с `LFO RATE` 0. Ветер занимает верх, которого нет ни у дрона, ни у аккордов."
+    },
+    "bell": {
+     "h": "Далёкий колокол",
+     "t": "`I PAVLIVKA`, трубы из 6-OP FM: ля, фа, а третья нота играет через раз, потому что у неё условие 50 %. `SPEED` 1/4 и `LENGTH` 11: круг колокола не делится на такты, и каждый раз он отзывается в другом месте. Эхо в четверть повторяет его, пока не стихнет."
+    },
+    "mix": {
+     "h": "Далеко и близко",
+     "t": "Колокол 70, аккорды 80, ветер 85, дрон остаётся на 100: он и есть пол. Немного `DRIVE` склеивает всё вместе. `GAIN` всего 3 дБ, и этого хватает."
+    }
+   },
+   "mistakes": ["Дрон отзывается на мгновение и замолкает: у него `DURATION` 1. Зажми шаг и доверни [[K3]] до 16.", "Нота начинается громко и тает: `SUSTAIN` остался на 26, как у басового пресета.", "`LFO RATE` 20 вместо 0. Фильтр дрожит несколько раз в секунду, и вместо вдоха получается пропеллер."],
+   "more": ["Добавь сердцебиение: `W HIRNYK` на D1, `TUNE` −3, шаги 1 и 4, `SPEED` 1/8. Это ля, квинта от ре.", "Поверни `CHORD` с 40 до 50: к каждому аккорду прибавится нона, и они станут холоднее.", "Поменяй колоколу `LENGTH` на 13. Круг станет длиннее трёх тактов."],
+   "takes": {"still": "Нота стоит", "alive": "Нота дышит", "result": "Готовое пространство"}
+  },
+  "es": {
+   "title": "Ambient y drone",
+   "short": "Una nota de ocho compases, un filtro que respira durante veinte segundos, viento y una campana lejana.",
+   "goal": "Construir un espacio donde casi no pasa nada y aun así apetece quedarse.",
+   "lead": "En el ambient no hay un bombo que lo arregle todo. Lo sostiene una nota larga, el drone, y tu trabajo es darle vida: un filtro lento, una sala grande, acordes que le cambian el sentido. Aquí el tiempo se cuenta en respiraciones, no en golpes.",
+   "result": "Ocho compases, casi medio minuto: un zumbido en re, dos acordes por encima, viento en los bordes y una campana que nunca cae a compás. Mide −20 LUFS. Suena bajo a propósito: el ambient necesita aire, no presión.",
+   "steps": {
+    "note": {
+     "h": "Una nota para medio minuto",
+     "t": "72 BPM. Con `SPEED` 1/2 cada paso dura medio compás, así que dieciséis pasos son ocho compases. Un solo re con `DURATION` 16 suena los ocho. Sube `SUSTAIN`, porque el preset es de bajo y sin eso se apagaría. De momento es solo un zumbido, tan plano como el de un transformador."
+    },
+    "alive": {
+     "h": "La nota empieza a respirar",
+     "t": "`LFO RATE` 0, una vuelta en 20 segundos, y `LFO DEPTH` 50: el filtro destapa los armónicos y los vuelve a esconder. `CUTOFF` sube para dejarlos salir. `SUB` a 70 pone otra octava debajo. Espera seis compases, justo una vuelta."
+    },
+    "space": {
+     "h": "Una sala grande",
+     "t": "`HALL` 70 con `TIME` 90: una sala larga que abre el sonido hacia los lados. Compara las dos grabaciones. La nota es la misma. En la primera está quieta; en la segunda va de brillante a oscura en dos compases."
+    },
+    "chords": {
+     "h": "Acordes que cambian el drone",
+     "t": "El acorde menor con séptima `W LUHANSKE`, primero en la y luego entero un tono más abajo, en sol. Un `ATTACK` de más de un segundo hace que aflore en vez de golpear. El drone sigue en re todo el rato, pero bajo el segundo acorde es más oscuro: ahí hay un si bemol, la sexta menor."
+    },
+    "wind": {
+     "h": "Viento",
+     "t": "El motor NOISE y la misma nota larga. El preset es percusivo, así que otra vez hace falta `SUSTAIN`. Un LFO en `TIMBRE` lleva el ruido de sordo a claro, también con `LFO RATE` 0. El viento ocupa los agudos, donde ni el drone ni los acordes tienen nada."
+    },
+    "bell": {
+     "h": "Una campana lejana",
+     "t": "`I PAVLIVKA`, tubos del motor 6-OP FM: la, fa y una tercera nota que suena una de cada dos veces, porque su condición es 50%. `SPEED` 1/4 y `LENGTH` 11: la vuelta de la campana no cabe en compases enteros, y cada vez contesta desde otro sitio. Un eco de negra la repite hasta que se apaga."
+    },
+    "mix": {
+     "h": "Lejos y cerca",
+     "t": "Campana 70, acordes 80, viento 85, y el drone se queda en 100: él es el suelo. Un poco de `DRIVE` lo pega todo. `GAIN` son solo 3 dB, y basta."
+    }
+   },
+   "mistakes": ["El drone suena un instante y se calla: su `DURATION` es 1. Mantén el paso y lleva [[K3]] a 16.", "La nota empieza fuerte y se deshace: `SUSTAIN` se ha quedado en 26, como lo trae el preset de bajo.", "`LFO RATE` en 20 y no en 0. El filtro tiembla varias veces por segundo, y donde debía haber una respiración hay una hélice."],
+   "more": ["Añade un latido: `W HIRNYK` en D1, `TUNE` −3, pasos 1 y 4, `SPEED` 1/8. Es un la, la quinta de re.", "Gira `CHORD` de 40 a 50: cada acorde gana una novena y se enfría.", "Cambia el `LENGTH` de la campana a 13. Su vuelta pasa a durar más de tres compases."],
+   "takes": {"still": "La nota, quieta", "alive": "La nota respira", "result": "El espacio terminado"}
+  }
+ }
+}

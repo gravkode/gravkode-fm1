@@ -1,0 +1,200 @@
+{
+ "n": 50,
+ "level": 5,
+ "minutes": 20,
+ "hard": 3,
+ "bpm": 148,
+ "key": "G sharp minor",
+ "from": 49,
+ "pattern": 10,
+ "steps": [
+  {
+   "id": "variation",
+   "do": ["[HOME] W7", "[HOME] OCT- = COPY PATTERN 7", "[HOME] W10 = PATTERN 10", "[HOME] OCT+ OCT+ = PASTE P7 INTO P10", "[HOME] W8 = PATTERN 8", "SEQ = STEP ON", "B1 = S1 STRING MCH", "[SEQ] OCT- = COPY S1", "[HOME] W10 = PATTERN 10", "[SEQ] OCT+ OCT+ = PASTE S1 INTO S1", "PLAY = PLAY", "wait 4 bars"]
+  },
+  {"id": "duck", "do": ["SEL = PAGE MIXER, 1 OF 5", "K1 -20 = VOL S1 80", "SEL = PAGE PAN, 2 OF 5", "SEL = PAGE FILTER, 3 OF 5", "SEL = PAGE SIDECHAIN, 4 OF 5", "K1 +5 = SOURCE D1", "K2 +10 = DEPTH 85%", "wait 4 bars", "PLAY = STOP"]},
+  {"id": "rows", "do": ["HOME = HOME S1", "HOME = PAGE TEMPO, 2 OF 4", "HOME = PAGE PATTERN, 3 OF 4", "HOME = PAGE SONG, 4 OF 4", "W7 W7 W7 W8 W9 W10 W7 = ROW 7 P7 X1", "shot"]},
+  {
+   "id": "repeats",
+   "do": ["SELECT -7 = ROW 1 P7 X1", "K2 +3 = ROW 1 P7 X4", "SELECT +1 = ROW 2 P7 X1", "K2 +3 = ROW 2 P7 X4", "SELECT +1 = ROW 3 P7 X1", "K2 +3 = ROW 3 P7 X4", "SELECT +1 = ROW 4 P8 X1", "K2 +1 = ROW 4 P8 X2", "SELECT +2 = ROW 6 P10 X1", "K2 +1 = ROW 6 P10 X2", "SELECT +1 = ROW 7 P7 X1", "K2 +3 = ROW 7 P7 X4", "K3 +1 = AT END STOP", "shot"]
+  },
+  {"id": "mutes", "do": ["SELECT -6 = ROW 1 P7 X4", "B2 B3 B4 B6 B8 = D4 MUTE", "SELECT +1 = ROW 2 P7 X4", "B2 B4 = S4 MUTE", "SELECT +5 = ROW 7 P7 X4", "B2 B3 B4 = S4 MUTE", "shot"]},
+  {"id": "seams", "do": ["SELECT -2 = ROW 5 P9 X1", "PLAY = PATTERN 9", "wait 8 bars = PATTERN 10", "PLAY = STOP"]},
+  {"id": "play", "do": ["SELECT -9 = ROW 1 P7 X4", "SAVE = SAVED", "PLAY = PATTERN 7", "wait 14 bars = PATTERN 8", "shot", "wait 23 bars = PATTERN 7", "SAVE = SAVED"]}
+ ],
+ "takes": {"result": {"after": "play", "bars": 37}},
+ "tries": [
+  {"after": "repeats", "do": ["K3 -1 = AT END LOOP"]},
+  {"after": "mutes", "do": ["W8 = ROW 7 P8 X4"]},
+  {"after": "mutes", "do": ["PLAY = PATTERN 7"]},
+  {"after": "mutes", "do": ["SELECT -4 = ROW 3 P7 X4", "K2 +4 = ROW 3 P7 X8"]},
+  {"after": "mutes", "do": ["SELECT -4 = ROW 3 P7 X4", "OCT+ = ROW 4 P7 X4", "B4 = S4 MUTE"]},
+  {"after": "seams", "do": ["SELECT -9 = ROW 1 P7 X4", "PLAY = PATTERN 7", "[HOME] SEL = PAGE LIVE, 1 OF 2", "K2 -20 = FILTER -20"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Цілий трек у Song Mode",
+   "short": "Чотири патерни, сім рядків і одна кнопка: хвилина хард-техно, яка грає сама від вступу до кінця.",
+   "goal": "Скласти з патернів двох попередніх уроків закінчену п'єсу й відпустити руки.",
+   "lead": "У тебе є грув, брейкдаун і наростання. Досі ти перемикав їх пальцями й тримав порядок у голові. Сторінка SONG тримає його за тебе. Вона складається з рядків, і кожен каже три речі: який патерн, скільки разів, хто мовчить. Цього досить на цілу п'єсу.",
+   "result": "Тридцять шість тактів, 58 секунд, жодної руки на кнопках: вступ, залізо, грув, брейкдаун, наростання, дроп, кінцівка. У середньому −15 LUFS, бо вступ і брейкдаун тихіші: грув і дроп грають на −14.",
+   "need": ["Патерни 7, 8 і 9 з уроків 46, 48 і 49.", "Вільний патерн 10 і порожня сторінка SONG."],
+   "steps": {
+    "variation": {
+     "h": "Дроп, який пам'ятає",
+     "t": "Копіюємо грув у патерн 10. Потім беремо з брейкдауну одну доріжку: [[SEQ]] і [[OCT-]] копіюють S1, у десятому [[SEQ]] і [[OCT+]] двічі її вставляють. Тепер той довгий акорд, що лякав у тиші, стоїть над повним грувом. Слухач його впізнає, і дроп стає не повтором, а відповіддю."
+    },
+    "duck": {
+     "h": "Акорд за бочкою",
+     "t": "`VOL` 80 і сайдчейн від `D1` на 85 %. Акорд провалюється під кожним ударом і виринає між ними. Низ лишається чистим, а над ним щось дихає."
+    },
+    "rows": {
+     "h": "Сім рядків",
+     "t": "Четверта вкладка [[HOME]], сторінка SONG. Курсор стоїть на END, і кожна біла клавіша додає рядок. Натискаємо 7, 7, 7, 8, 9, 10, 7. Кістяк треку готовий, на це пішло сім натискань."
+    },
+    "repeats": {
+     "h": "Скільки разів",
+     "t": "[[SELECT]] ходить рядками, [[K2]] повторює. Патерни 7 і 10 тривають не однаково: у сьомого один такт, у десятого чотири, бо там повільний акорд. Тому сьомий беремо по чотири рази, а брейкдаун і дроп по два. Наростання одне: обіцянку не повторюють. [[K3]] праворуч, і в кінці буде `STOP`."
+    },
+    "mutes": {
+     "h": "Один патерн, чотири ролі",
+     "t": "Чорні клавіші вимикають доріжки тільки в цьому рядку. Перший рядок: лише бочка й хет. Другий: ще залізо, малий і відкритий хет. Третій: усі. Останній: самі барабани, щоб наступному треку було куди зайти. Нових патернів не знадобилося."
+    },
+    "seams": {
+     "h": "Послухай шов",
+     "t": "[[PLAY]] починає з рядка під курсором, тож не треба щоразу слухати від початку. Стань на п'ятий: наростання, порожня доля, дроп. Якщо тут не хочеться рухатися, решта не врятує."
+    },
+    "play": {
+     "h": "Відпусти руки",
+     "t": "Курсор на перший рядок, [[SAVE]], [[PLAY]]. Наступні 58 секунд твоя робота слухати. Помічай, де рука тягнеться щось зробити: там бракує зміни. Коли пісня зупиниться сама, збережи ще раз."
+    }
+   },
+   "mistakes": ["Трек почався з кінцівки: курсор стояв на `ROW 7`, а [[PLAY]] грає з рядка під ним. Відкрути [[SELECT]] до `ROW 1`.", "Хотілося вимкнути доріжку, а рядок узяв інший патерн, `ROW 7 P8 X4`: м'юти на чорних клавішах, білі вибирають патерн.", "Після останнього удару знову вступ: стоїть `AT END LOOP`."],
+   "more": ["Для справжнього сету розтягни грув: рядок 3 на `X8`, і так само решту. Фрази по вісім тактів ноги рахують самі.", "Стань на рядок 3 і натисни [[OCT+]]: він подвоїться. Вимкни в копії стеб, і грув почне розбиратися ще до брейкдауну.", "Запусти пісню і відкрий LIVE: `FILTER -20` на останніх тактах вступу робить вхід груву ще важчим."],
+   "takes": {"result": "Уся пісня, 58 секунд"}
+  },
+  "en": {
+   "title": "A whole piece in Song Mode",
+   "short": "Four patterns, seven rows and one key: a minute of hard techno that plays itself from the intro to the end.",
+   "goal": "Put a finished piece together from the patterns of the last two lessons, and take your hands away.",
+   "lead": "You have a groove, a breakdown and a build-up. So far you have switched them with your fingers and kept the order in your head. The SONG page keeps it for you. It is made of rows, and each says three things: which pattern, how many times, who keeps quiet. That is enough for a whole piece.",
+   "result": "Thirty-six bars, 58 seconds and not one hand on the keys: intro, iron, groove, breakdown, build-up, drop, ending. On average −15 LUFS, since the intro and the breakdown are quieter: the groove and the drop play at −14.",
+   "need": ["Patterns 7, 8 and 9 from lessons 46, 48 and 49.", "Pattern 10 free and an empty SONG page."],
+   "steps": {
+    "variation": {
+     "h": "A drop that remembers",
+     "t": "Copy the groove into pattern 10. Then take one track from the breakdown: [[SEQ]] and [[OCT-]] copy S1, and in pattern ten [[SEQ]] and [[OCT+]] twice paste it. Now the long chord that was frightening in the silence stands above the full groove. The listener knows it again, and the drop turns from a repeat into an answer."
+    },
+    "duck": {
+     "h": "The chord behind the kick",
+     "t": "`VOL` 80 and a sidechain from `D1` at 85%. The chord drops away under every hit and comes up between them. The low end stays clean, and something breathes above it."
+    },
+    "rows": {
+     "h": "Seven rows",
+     "t": "The fourth tab of [[HOME]], the SONG page. The cursor stands on END, and every white key adds a row. Press 7, 7, 7, 8, 9, 10, 7. The skeleton of the track is there, and it took seven presses."
+    },
+    "repeats": {
+     "h": "How many times",
+     "t": "[[SELECT]] walks along the rows, [[K2]] repeats. Patterns 7 and 10 are not equally long: seven lasts one bar, ten lasts four because of its slow chord. So take seven four times over, the breakdown and the drop twice. The build-up comes once: you don't repeat a promise. [[K3]] to the right, and the end will be `STOP`."
+    },
+    "mutes": {
+     "h": "One pattern, four parts",
+     "t": "The black keys switch tracks off in this row only. Row one: just the kick and the hat. Row two: the iron, the snare and the open hat as well. Row three: everybody. The last row: drums alone, so that the next track has a way in. No new pattern was needed."
+    },
+    "seams": {
+     "h": "Listen to the seam",
+     "t": "[[PLAY]] starts from the row under the cursor, so you needn't hear it all from the top each time. Stand on row five: build-up, empty beat, drop. If you don't feel like moving here, the rest won't save it."
+    },
+    "play": {
+     "h": "Hands off",
+     "t": "The cursor on row one, [[SAVE]], [[PLAY]]. For the next 58 seconds your job is to listen. Notice where your hand reaches out to do something: a change is missing there. When the song has stopped by itself, save once more."
+    }
+   },
+   "mistakes": ["The track began with its ending: the cursor was on `ROW 7`, and [[PLAY]] starts from the row under it. Turn [[SELECT]] back to `ROW 1`.", "You meant to mute a track and the row took another pattern, `ROW 7 P8 X4`: the mutes are on the black keys, the white ones choose the pattern.", "After the last hit the intro is back: it says `AT END LOOP`."],
+   "more": ["For a real set stretch the groove: row 3 to `X8`, and the others likewise. Feet count phrases of eight bars by themselves.", "Stand on row 3 and press [[OCT+]]: it doubles. Mute the stab in the copy, and the groove begins to come apart before the breakdown.", "Start the song and open LIVE: `FILTER -20` over the last bars of the intro makes the groove come in heavier still."],
+   "takes": {"result": "The whole song, 58 seconds"}
+  },
+  "ru": {
+   "title": "Целый трек в Song Mode",
+   "short": "Четыре паттерна, семь строк и одна кнопка: минута хард-техно, которая играет сама от вступления до конца.",
+   "goal": "Сложить из паттернов двух предыдущих уроков законченную пьесу и отпустить руки.",
+   "lead": "У тебя есть грув, брейкдаун и нарастание. До сих пор ты переключал их пальцами и держал порядок в голове. Страница SONG держит его за тебя. Она состоит из строк, и каждая говорит три вещи: какой паттерн, сколько раз, кто молчит. Этого хватает на целую пьесу.",
+   "result": "Тридцать шесть тактов, 58 секунд, ни одной руки на кнопках: вступление, железо, грув, брейкдаун, нарастание, дроп, концовка. В среднем −15 LUFS, потому что вступление и брейкдаун тише: грув и дроп играют на −14.",
+   "need": ["Паттерны 7, 8 и 9 из уроков 46, 48 и 49.", "Свободный паттерн 10 и пустая страница SONG."],
+   "steps": {
+    "variation": {
+     "h": "Дроп, который помнит",
+     "t": "Копируем грув в паттерн 10. Потом берём из брейкдауна одну дорожку: [[SEQ]] и [[OCT-]] копируют S1, в десятом [[SEQ]] и [[OCT+]] дважды её вставляют. Теперь тот долгий аккорд, что пугал в тишине, стоит над полным грувом. Слушатель его узнаёт, и дроп становится не повтором, а ответом."
+    },
+    "duck": {
+     "h": "Аккорд за бочкой",
+     "t": "`VOL` 80 и сайдчейн от `D1` на 85 %. Аккорд проваливается под каждым ударом и выныривает между ними. Низ остаётся чистым, а над ним что-то дышит."
+    },
+    "rows": {
+     "h": "Семь строк",
+     "t": "Четвёртая вкладка [[HOME]], страница SONG. Курсор стоит на END, и каждая белая клавиша добавляет строку. Нажимаем 7, 7, 7, 8, 9, 10, 7. Скелет трека готов, на это ушло семь нажатий."
+    },
+    "repeats": {
+     "h": "Сколько раз",
+     "t": "[[SELECT]] ходит по строкам, [[K2]] повторяет. Паттерны 7 и 10 длятся не одинаково: у седьмого один такт, у десятого четыре, потому что там медленный аккорд. Поэтому седьмой берём по четыре раза, а брейкдаун и дроп по два. Нарастание одно: обещание не повторяют. [[K3]] вправо, и в конце будет `STOP`."
+    },
+    "mutes": {
+     "h": "Один паттерн, четыре роли",
+     "t": "Чёрные клавиши выключают дорожки только в этой строке. Первая строка: только бочка и хэт. Вторая: ещё железо, малый и открытый хэт. Третья: все. Последняя: одни барабаны, чтобы следующему треку было куда войти. Новых паттернов не понадобилось."
+    },
+    "seams": {
+     "h": "Послушай шов",
+     "t": "[[PLAY]] начинает со строки под курсором, поэтому не нужно каждый раз слушать с начала. Встань на пятую: нарастание, пустая доля, дроп. Если здесь не хочется двигаться, остальное не спасёт."
+    },
+    "play": {
+     "h": "Отпусти руки",
+     "t": "Курсор на первую строку, [[SAVE]], [[PLAY]]. Следующие 58 секунд твоя работа слушать. Замечай, где рука тянется что-то сделать: там не хватает перемены. Когда песня остановится сама, сохрани ещё раз."
+    }
+   },
+   "mistakes": ["Трек начался с концовки: курсор стоял на `ROW 7`, а [[PLAY]] играет со строки под ним. Открути [[SELECT]] до `ROW 1`.", "Хотелось выключить дорожку, а строка взяла другой паттерн, `ROW 7 P8 X4`: мьюты на чёрных клавишах, белые выбирают паттерн.", "После последнего удара снова вступление: стоит `AT END LOOP`."],
+   "more": ["Для настоящего сета растяни грув: строка 3 на `X8`, и так же остальные. Фразы по восемь тактов ноги считают сами.", "Встань на строку 3 и нажми [[OCT+]]: она удвоится. Выключи в копии стэб, и грув начнёт разбираться ещё до брейкдауна.", "Запусти песню и открой LIVE: `FILTER -20` на последних тактах вступления делает вход грува ещё тяжелее."],
+   "takes": {"result": "Вся песня, 58 секунд"}
+  },
+  "es": {
+   "title": "Una pieza entera en Song Mode",
+   "short": "Cuatro patrones, siete filas y una tecla: un minuto de hard techno que se toca solo, de la intro al final.",
+   "goal": "Montar una pieza terminada con los patrones de las dos lecciones anteriores y soltar las manos.",
+   "lead": "Tienes un groove, un breakdown y una subida. Hasta ahora los cambiabas con los dedos y llevabas el orden en la cabeza. La página SONG lo lleva por ti. Está hecha de filas, y cada una dice tres cosas: qué patrón, cuántas veces, quién calla. Con eso basta para una pieza entera.",
+   "result": "Treinta y seis compases, 58 segundos y ni una mano en las teclas: intro, hierro, groove, breakdown, subida, drop, final. De media, −15 LUFS, porque la intro y el breakdown van más bajos: el groove y el drop suenan a −14.",
+   "need": ["Los patrones 7, 8 y 9 de las lecciones 46, 48 y 49.", "El patrón 10 libre y la página SONG vacía."],
+   "steps": {
+    "variation": {
+     "h": "Un drop con memoria",
+     "t": "Copia el groove en el patrón 10. Luego toma una pista del breakdown: [[SEQ]] y [[OCT-]] copian la S1, y en el diez [[SEQ]] y [[OCT+]], dos veces, la pegan. Ahora aquel acorde largo que daba miedo en el silencio está por encima del groove completo. El oyente lo reconoce, y el drop deja de ser una repetición y pasa a ser una respuesta."
+    },
+    "duck": {
+     "h": "El acorde, detrás del bombo",
+     "t": "`VOL` 80 y un sidechain desde `D1` al 85 %. El acorde se hunde bajo cada golpe y asoma entre uno y otro. Los graves quedan limpios y por encima algo respira."
+    },
+    "rows": {
+     "h": "Siete filas",
+     "t": "La cuarta pestaña de [[HOME]], la página SONG. El cursor está en END, y cada tecla blanca añade una fila. Pulsa 7, 7, 7, 8, 9, 10, 7. El esqueleto del tema está listo, y ha costado siete pulsaciones."
+    },
+    "repeats": {
+     "h": "Cuántas veces",
+     "t": "[[SELECT]] recorre las filas, [[K2]] las repite. Los patrones 7 y 10 no duran lo mismo: el siete dura un compás y el diez, cuatro, por su acorde lento. Por eso el siete va cuatro veces, y el breakdown y el drop, dos. La subida, una sola: una promesa no se repite. [[K3]] a la derecha, y al final habrá `STOP`."
+    },
+    "mutes": {
+     "h": "Un patrón, cuatro papeles",
+     "t": "Las teclas negras apagan pistas solo en esta fila. Fila uno: solo el bombo y el charles. Fila dos: también el hierro, la caja y el charles abierto. Fila tres: todos. La última: solo la batería, para que el tema siguiente tenga por dónde entrar. No ha hecho falta ningún patrón nuevo."
+    },
+    "seams": {
+     "h": "Escucha la costura",
+     "t": "[[PLAY]] arranca en la fila del cursor, así que no hay que oírlo todo desde el principio cada vez. Ponte en la quinta: subida, tiempo vacío, drop. Si aquí no te entran ganas de moverte, lo demás no lo salvará."
+    },
+    "play": {
+     "h": "Suelta las manos",
+     "t": "El cursor en la primera fila, [[SAVE]], [[PLAY]]. Durante los próximos 58 segundos tu trabajo es escuchar. Fíjate en dónde se te va la mano para hacer algo: ahí falta un cambio. Cuando la canción se pare sola, guarda otra vez."
+    }
+   },
+   "mistakes": ["El tema ha empezado por el final: el cursor estaba en `ROW 7`, y [[PLAY]] arranca en la fila que tiene debajo. Gira [[SELECT]] hasta `ROW 1`.", "Querías apagar una pista y la fila ha tomado otro patrón, `ROW 7 P8 X4`: los mutes están en las teclas negras; las blancas eligen el patrón.", "Tras el último golpe vuelve la intro: pone `AT END LOOP`."],
+   "more": ["Para un set de verdad, alarga el groove: la fila 3 a `X8`, y las demás igual. Las frases de ocho compases las cuentan los pies solos.", "Ponte en la fila 3 y pulsa [[OCT+]]: se duplica. Apaga el stab en la copia y el groove empezará a deshacerse antes del breakdown.", "Arranca la canción y abre LIVE: `FILTER -20` en los últimos compases de la intro hace que el groove entre todavía más pesado."],
+   "takes": {"result": "La canción entera, 58 segundos"}
+  }
+ }
+}

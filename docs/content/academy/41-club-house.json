@@ -1,0 +1,223 @@
+{
+ "n": 41,
+ "level": 5,
+ "minutes": 30,
+ "hard": 3,
+ "bpm": 125,
+ "key": "G minor",
+ "from": null,
+ "steps": [
+  {"id": "drums", "do": ["[HOME] W7 = PATTERN 7", "K1 +5 = TEMPO 125", "[SEQ] K2 +7 = SWING ALL 57%", "SELECT +4 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +5 = PRESET C LYMAN", "SEQ = STEP ON", "W1 W5 W9 W13 = STEP 13 C2", "PLAY = PLAY", "B6 = D2 SNARE", "PRESET +5 = PRESET C YALTA", "W5 W13 = STEP 13 G3"]},
+  {"id": "hats", "do": ["B8 = D4 HI-HAT", "PRESET +8 = PRESET C SIVERSK", "W3 W7 W11 W15 = STEP 15 C4", "B7 = D3 HI-HAT", "PRESET +5 = PRESET C SPIRNE", "W1 W2 W4 W6 W8 W9 W10 W12 W14 W16 = STEP 16 C4", "ARP = PAGE RANDOM, 3 OF 3", "K2 +60 = VELOCITY 60%", "wait 2 bars"]},
+  {
+   "id": "bass",
+   "do": ["HOME SELECT -5 = S2 VA VCF", "OCT- = OCTAVE -1", "ALGORITHM +2 = ALGO 6-OP FM 1", "PRESET +5 = PRESET C HRODIVKA", "W2 SEQ = STEP ON", "W3 W7 W8 W11 W14 W16 = STEP 16 G2", "[SEQ] K3 +1 = DOUBLE 32", "OCT+ = PAGE 2", "[W7] K1 +3 = NOTE A#2", "[W11] K1 +5 = NOTE C3", "shot"]
+  },
+  {"id": "weight", "do": ["[EDIT] SELECT +6 = PAGE SUB, 7 OF 9", "K1 +70 = LEVEL 70", "wait 2 bars", "SEL = PAGE MIXER, 1 OF 5", "SEL = PAGE PAN, 2 OF 5", "SEL = PAGE FILTER, 3 OF 5", "SEL = PAGE SIDECHAIN, 4 OF 5", "K1 +5 = SOURCE D1", "wait 2 bars", "shot"]},
+  {
+   "id": "chord",
+   "do": ["HOME SELECT +1 = S3 CHORDS", "OCT+ = OCTAVE +0", "PRESET +4 = PRESET C LUHANSKE", "W2 SEQ = STEP ON", "OCT- = PAGE 1", "W4 W7 W12 = STEP 12 G3", "[SEQ] K3 +1 = DOUBLE 32", "OCT+ = PAGE 2", "[W7] K1 +3 = NOTE A#3", "[W12] K1 -2 = NOTE F3", "ENV = PAGE ENV, 1 OF 2", "K4 +45 = SUSTAIN 67", "wait 2 bars"]
+  },
+  {"id": "riff", "do": ["HOME SELECT +1 = S4 STRING", "ALGORITHM -9 = ALGO FM 2-OP", "PRESET +7 = PRESET I PISKY", "W15 SEQ = STEP ON", "OCT- = PAGE 1", "W3 W10 W11 = STEP 11 F5", "[SEQ] W12 = LENGTH 12", "shot", "wait 3 bars"]},
+  {
+   "id": "mix",
+   "do": ["SEL = PAGE MIXER, 1 OF 5", "K1 -42 = VOL S4 58", "SELECT +4 = D4 HI-HAT", "K1 -36 = VOL D4 64", "SELECT -1 = D3 HI-HAT", "K1 -40 = VOL D3 60", "SELECT -1 = D2 SNARE", "K1 -30 = VOL D2 70", "SELECT -1 = D1 SYN KICK", "K2 -100 = SEND D1 0%", "SELECT -3 = S2 6-OP FM 1", "K2 -100 = SEND S2 0%", "shot 1500", "SELECT +1 = S3 CHORDS", "SEL = PAGE PAN, 2 OF 5", "K2 +70 = WIDTH S3 70%"]
+  },
+  {"id": "master", "do": ["FX = PAGE HALL, 1 OF 6", "K1 +25 = AMOUNT 25", "[FX] SELECT +2 = PAGE ECHO, 3 OF 6", "K1 +30 = AMOUNT 30", "[FX] SELECT +1 = PAGE MASTER, 4 OF 6", "K1 +35 = DRIVE 35", "K4 +20 = GAIN +10 DB", "PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "rough": {"after": "riff", "do": ["FX", "[FX] SELECT +3", "K4 +16"], "bars": 3},
+  "mixed": {"after": "master", "bars": 3},
+  "result": {"after": "master", "bars": 6}
+ },
+ "compare": [["rough", "mixed"]],
+ "tries": [
+  {"after": "drums", "do": ["K2 -7 = SWING 50%"]},
+  {"after": "bass", "do": ["OCT- = PAGE 1", "[W3] K1 +1 = NOTE G#2", "[W3] K1 -1 = NOTE G2"]},
+  {"after": "master", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B5 = D1 SYN KICK", "[W13 EDIT] K3 +40 = COND NOT FILL", "PLAY = PLAY", "[SEL] wait 1000 = FILL OFF"]},
+  {"after": "chord", "do": ["EDIT = PAGE OSC, 1 OF 9", "K3 +8 = CHORD 58"]},
+  {"after": "riff", "do": ["[SEQ] W14 = LENGTH 14"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Клубний хаус від початку до кінця",
+   "short": "Свінг, саб, один акорд, який переїжджає цілим, і риф на дванадцять кроків: клубний хаус із порожнього патерна.",
+   "goal": "Зібрати за пів години хаус, у якому низ тримають бочка й бас, а все інше стає навколо них.",
+   "lead": "Хаус легко зробити милим: досить м'яких акордів і рівного хета. Тут буде інший, з підвалу. Важить у ньому низ, гармонію робить один темний акорд, який пересувають цілим, а качає свінг. Іди по порядку: кожен крок закінчується тим, що вже можна слухати.",
+   "result": "Два такти груву, на які риф щоразу лягає інакше: однаково він не звучить жодного разу за три такти. Бочка й бас попереду, акорд широкий, хети на своєму місці. Гучність близько −15 LUFS, а піки не доходять до межі на 3 дБ.",
+   "steps": {
+    "drums": {
+     "h": "Бочка, малий і свінг",
+     "t": "125 BPM і свінг 57 %: кожна друга шістнадцята запізнюється на 17 мс, і хаус іде вперевалку, а не марширує. [[SEQ]] під пальцем дає свінг одразу всім доріжкам. Бочка `C LYMAN` уже настроєна на соль, тональність усього треку."
+    },
+    "hats": {
+     "h": "Хети живою рукою",
+     "t": "Відкритий хет стає рівно між бочками: це і є хаус. Закритий заповнює решту, але однаковою силою він строчить, як швейна машинка. `VELOCITY` 60 на сторінці `RANDOM` роздає крокам різну силу."
+    },
+    "bass": {
+     "h": "Бас повз бочку",
+     "t": "FM-бас `C HRODIVKA`, нота соль. Жоден крок не збігається з бочкою, тому чути обох. Подвій доріжку до 32 кроків і в другому такті підніми дві ноти: сі-бемоль на сьомому кроці сторінки, до на одинадцятому. Бас піднімається й падає назад, і петля має куди йти."
+    },
+    "weight": {
+     "h": "Саб і місце для бочки",
+     "t": "`SUB` 70 додає синус октавою нижче: ту частину баса, яку чують животом. Тепер бас лягає просто на хвіст бочки. `SOURCE` `D1` на четвертій сторінці [[SEL]] змушує його присідати після кожного удару."
+    },
+    "chord": {
+     "h": "Один акорд, три місця",
+     "t": "`C LUHANSKE` будує мінорний нонакорд від однієї ноти. У другому такті пересунь його цілим: сьомий крок на три півтони вгору, дванадцятий на два вниз. Так грали, коли в семплері був один акорд на весь трек. Мінорна терція переїжджає разом із ним, тому й темно.",
+     "tip": "`SUSTAIN` 67 робить удар довшим. Акорд тихіший за бас, і тут йому допомагає довжина."
+    },
+    "riff": {
+     "h": "Риф на дванадцять кроків",
+     "t": "Три ноти фа брудним FM. Фа пасує всюди: для соль це септима, для сі-бемоль квінта, для фа сам корінь. Доріжка на 12 кроків проти 16 у барабанів щотакту починається з іншого місця, а сходяться вони аж за три такти."
+    },
+    "mix": {
+     "h": "Усе навколо низу",
+     "t": "Бочку й бас лиши на 100 і опускай решту: риф 58, відкритий хет 64, закритий 60, малий 70. `SEND` бочки й баса на 0, бо в залі низ перетворюється на гул. Акорду дай `WIDTH` 70 %: він розійдеться по боках і звільнить середину."
+    },
+    "master": {
+     "h": "Простір і гучність",
+     "t": "Зал 25, луна 30: малий і акорд отримують кімнату. `DRIVE` 35 ущільнює мікс, `GAIN` піднімає його на 10 дБ. Гучність береться аж тепер, коли баланс готовий. Порівняй два записи: гучність у них однакова, а низ у другому на 3 дБ сильніший."
+    }
+   },
+   "mistakes": ["Качає лише одна доріжка: ти крутив [[K2]] без [[SEQ]], і змінився `SWING` тільки в неї.", "Кроки баса взяли чужу ноту: перед [[SEQ]] треба зіграти соль. Затисни крок і доверни [[K1]] до `NOTE G2`.", "Бас здається тонким, і рука тягнеться до `SUB`. Спершу опусти хети й риф: низ затуляють саме вони."],
+   "more": ["Дай бочці на тринадцятому кроці умову `NOT FILL`: поки тримаєш [[SEL]], вона пропускає останній удар такту.", "Поверни `CHORD` з 50 до 58. Це ундецимакорд, порожніший і холодніший.", "Зроби риф на 14 кроків замість 12: сходитиметься з барабанами раз на сім тактів замість трьох."],
+   "takes": {"rough": "До міксу, на тій самій гучності", "mixed": "Після міксу", "result": "Готовий хаус"}
+  },
+  "en": {
+   "title": "Club house from start to finish",
+   "short": "Swing, sub, one chord that moves house in one piece and a riff of twelve steps: club house out of an empty pattern.",
+   "goal": "Build a house track in half an hour, with the kick and the bass holding the floor and everything else arranged around them.",
+   "lead": "House turns sweet easily: soft chords and a level hat will do it. This one comes from the basement. The low end carries the weight, one dark chord shoved about whole makes the harmony, and swing makes it move. Go in order: every step ends with something worth hearing.",
+   "result": "Two bars of groove on which the riff lands in a new place each time: it takes three bars to come round. Kick and bass in front, a wide chord, hats where they belong. It measures about −15 LUFS, with 3 dB left above the peaks.",
+   "steps": {
+    "drums": {
+     "h": "Kick, snare and swing",
+     "t": "125 BPM and a swing of 57%: every second sixteenth comes 17 ms late, and house rolls along instead of marching. [[SEQ]] under your finger gives the swing to all the tracks at once. The `C LYMAN` kick is tuned to G as it comes, and G is our key."
+    },
+    "hats": {
+     "h": "Hats with a human hand",
+     "t": "The open hat stands exactly between the kicks: that is house already. The closed one fills the rest, but at one strength it stitches like a sewing machine. `VELOCITY` 60 on the `RANDOM` page gives each step a strength of its own."
+    },
+    "bass": {
+     "h": "A bass beside the kick",
+     "t": "The FM bass `C HRODIVKA`, on G. Not one step falls on a kick, so you hear both. Double the track to 32 steps and lift two notes in the second bar: B flat on the page's seventh step, C on its eleventh. The bass climbs, drops back, and the loop has somewhere to go."
+    },
+    "weight": {
+     "h": "Sub, and room for the kick",
+     "t": "`SUB` at 70 adds a sine an octave below, the part of a bass you hear with your stomach. Now the bass lies right on the kick's tail. `SOURCE` `D1` on the fourth page of [[SEL]] makes it duck after every hit."
+    },
+    "chord": {
+     "h": "One chord, three places",
+     "t": "`C LUHANSKE` builds a minor ninth from a single note. In the second bar move it whole: step seven up three semitones, step twelve down two. That is how it was played when a sampler held one chord for the entire track. Its minor third travels along, and that is where the dark comes from.",
+     "tip": "`SUSTAIN` at 67 makes the hit longer. The chord is quieter than the bass, and here length helps it."
+    },
+    "riff": {
+     "h": "A riff of twelve steps",
+     "t": "Three notes, all F, in dirty FM. F suits every chord: it is the seventh of G, the fifth of B flat and the root of F itself. A track of 12 steps against the drums' 16 starts each bar from another place, and they only meet again after three."
+    },
+    "mix": {
+     "h": "Everything around the low end",
+     "t": "Leave kick and bass at 100 and bring the rest down: riff 58, open hat 64, closed hat 60, snare 70. `SEND` to 0 on kick and bass, for a low end in a hall turns into a hum. Give the chord a `WIDTH` of 70%: it moves out to the sides and leaves the middle free."
+    },
+    "master": {
+     "h": "Space and level",
+     "t": "Hall 25, echo 30: the snare and the chord get a room. `DRIVE` at 35 packs the mix, `GAIN` lifts it by 10 dB. Loudness comes only now, once the balance is right. Compare the two recordings: they are equally loud, and in the second the low end is 3 dB stronger."
+    }
+   },
+   "mistakes": ["Only one track swings: you turned [[K2]] without [[SEQ]] and changed the `SWING` of that track alone.", "The bass steps took a strange note: play the G before you press [[SEQ]]. Hold the step and turn [[K1]] back to `NOTE G2`.", "The bass seems thin and your hand goes for `SUB`. Bring the hats and the riff down first: they are what covers it."],
+   "more": ["Give the kick on step thirteen the condition `NOT FILL`: while you hold [[SEL]] it leaves out the last beat of the bar.", "Turn `CHORD` from 50 to 58. That is an eleventh, emptier and colder.", "Make the riff 14 steps long instead of 12: it will meet the drums every seven bars instead of every three."],
+   "takes": {"rough": "Before the mix, just as loud", "mixed": "After the mix", "result": "The finished house"}
+  },
+  "ru": {
+   "title": "Клубный хаус от начала до конца",
+   "short": "Свинг, саб, один аккорд, который переезжает целиком, и рифф на двенадцать шагов: клубный хаус из пустого паттерна.",
+   "goal": "Собрать за полчаса хаус, в котором низ держат бочка и бас, а всё остальное встаёт вокруг них.",
+   "lead": "Хаус легко сделать милым: хватит мягких аккордов и ровного хэта. Здесь будет другой, из подвала. Вес в нём даёт низ, гармонию делает один тёмный аккорд, который двигают целиком, а качает свинг. Иди по порядку: каждый шаг кончается тем, что уже можно слушать.",
+   "result": "Два такта грува, на которые рифф каждый раз ложится по-новому: одинаково он не звучит ни разу за три такта. Бочка и бас впереди, аккорд широкий, хэты на своём месте. Громкость около −15 LUFS, а пики не доходят до предела на 3 дБ.",
+   "steps": {
+    "drums": {
+     "h": "Бочка, малый и свинг",
+     "t": "125 BPM и свинг 57 %: каждая вторая шестнадцатая опаздывает на 17 мс, и хаус идёт вразвалку, а не марширует. [[SEQ]] под пальцем даёт свинг сразу всем дорожкам. Бочка `C LYMAN` уже настроена на соль, тональность всего трека."
+    },
+    "hats": {
+     "h": "Хэты живой рукой",
+     "t": "Открытый хэт встаёт ровно между бочками: это и есть хаус. Закрытый заполняет остальное, но с одинаковой силой он строчит, как швейная машинка. `VELOCITY` 60 на странице `RANDOM` раздаёт шагам разную силу."
+    },
+    "bass": {
+     "h": "Бас мимо бочки",
+     "t": "FM-бас `C HRODIVKA`, нота соль. Ни один шаг не совпадает с бочкой, поэтому слышно обоих. Удвой дорожку до 32 шагов и во втором такте подними две ноты: си-бемоль на седьмом шаге страницы, до на одиннадцатом. Бас поднимается и падает обратно, и петле есть куда идти."
+    },
+    "weight": {
+     "h": "Саб и место для бочки",
+     "t": "`SUB` 70 добавляет синус октавой ниже: ту часть баса, которую слышат животом. Теперь бас ложится прямо на хвост бочки. `SOURCE` `D1` на четвёртой странице [[SEL]] заставляет его приседать после каждого удара."
+    },
+    "chord": {
+     "h": "Один аккорд, три места",
+     "t": "`C LUHANSKE` строит минорный нонаккорд от одной ноты. Во втором такте передвинь его целиком: седьмой шаг на три полутона вверх, двенадцатый на два вниз. Так играли, когда в сэмплере был один аккорд на весь трек. Минорная терция переезжает вместе с ним, поэтому и темно.",
+     "tip": "`SUSTAIN` 67 делает удар длиннее. Аккорд тише баса, и здесь ему помогает длина."
+    },
+    "riff": {
+     "h": "Рифф на двенадцать шагов",
+     "t": "Три ноты фа грязным FM. Фа подходит везде: для соль это септима, для си-бемоль квинта, для фа сам корень. Дорожка в 12 шагов против 16 у барабанов каждый такт начинается с другого места, а сходятся они только через три такта."
+    },
+    "mix": {
+     "h": "Всё вокруг низа",
+     "t": "Бочку и бас оставь на 100 и опускай остальное: рифф 58, открытый хэт 64, закрытый 60, малый 70. `SEND` бочки и баса на 0, потому что в зале низ превращается в гул. Аккорду дай `WIDTH` 70 %: он разойдётся по сторонам и освободит середину."
+    },
+    "master": {
+     "h": "Пространство и громкость",
+     "t": "Зал 25, эхо 30: малый и аккорд получают комнату. `DRIVE` 35 уплотняет микс, `GAIN` поднимает его на 10 дБ. Громкость берётся только теперь, когда баланс готов. Сравни две записи: громкость у них одинаковая, а низ во второй на 3 дБ сильнее."
+    }
+   },
+   "mistakes": ["Качает только одна дорожка: ты крутил [[K2]] без [[SEQ]], и `SWING` изменился лишь у неё.", "Шаги баса взяли чужую ноту: перед [[SEQ]] нужно сыграть соль. Зажми шаг и доверни [[K1]] до `NOTE G2`.", "Бас кажется тонким, и рука тянется к `SUB`. Сначала опусти хэты и рифф: низ заслоняют именно они."],
+   "more": ["Дай бочке на тринадцатом шаге условие `NOT FILL`: пока держишь [[SEL]], она пропускает последний удар такта.", "Поверни `CHORD` с 50 до 58. Это ундецимаккорд, он пустее и холоднее.", "Сделай рифф на 14 шагов вместо 12: он будет сходиться с барабанами раз в семь тактов вместо трёх."],
+   "takes": {"rough": "До сведения, на той же громкости", "mixed": "После сведения", "result": "Готовый хаус"}
+  },
+  "es": {
+   "title": "Club house de principio a fin",
+   "short": "Swing, subgrave, un acorde que se muda entero y un riff de doce pasos: club house a partir de un patrón vacío.",
+   "goal": "Montar en media hora un house en el que el bombo y el bajo sostienen la pista y todo lo demás se coloca alrededor.",
+   "lead": "Es fácil que el house salga dulce: bastan acordes blandos y un charles plano. Este viene del sótano. El peso está en los graves, la armonía la hace un solo acorde oscuro que se mueve entero, y el swing lo pone a andar. Ve en orden: cada paso termina con algo que ya se puede escuchar.",
+   "result": "Dos compases de groove en los que el riff cae cada vez en otro sitio: tarda tres compases en volver al mismo. Bombo y bajo delante, el acorde ancho, los charles en su lugar. Mide unos −15 LUFS y a los picos les quedan 3 dB.",
+   "steps": {
+    "drums": {
+     "h": "Bombo, caja y swing",
+     "t": "125 BPM y un swing del 57 %: una de cada dos semicorcheas llega 17 ms tarde, y el house se balancea en vez de desfilar. Con [[SEQ]] apretado, el swing va a todas las pistas a la vez. El bombo `C LYMAN` ya viene afinado en sol, nuestra tonalidad."
+    },
+    "hats": {
+     "h": "Charles con mano humana",
+     "t": "El charles abierto va justo entre los bombos: eso ya es house. El cerrado llena lo demás, pero con una sola fuerza cose como una máquina. `VELOCITY` 60 en la página `RANDOM` da a cada paso una fuerza distinta."
+    },
+    "bass": {
+     "h": "Un bajo que esquiva el bombo",
+     "t": "El bajo FM `C HRODIVKA`, en sol. Ningún paso cae sobre un bombo, así que se oyen los dos. Dobla la pista a 32 pasos y sube dos notas del segundo compás: si bemol en el séptimo paso de la página, do en el undécimo. El bajo sube, vuelve a caer, y el bucle tiene adónde ir."
+    },
+    "weight": {
+     "h": "Subgrave y sitio para el bombo",
+     "t": "`SUB` a 70 añade una senoide una octava más abajo: la parte del bajo que se oye con el estómago. Ahora el bajo se tumba justo sobre la cola del bombo. `SOURCE` `D1`, en la cuarta página de [[SEL]], lo obliga a agacharse tras cada golpe."
+    },
+    "chord": {
+     "h": "Un acorde, tres sitios",
+     "t": "`C LUHANSKE` construye un acorde menor con novena a partir de una nota. En el segundo compás muévelo entero: el paso siete, tres semitonos arriba; el doce, dos abajo. Así se tocaba cuando en el sampler cabía un acorde para todo el tema. Su tercera menor viaja con él, y de ahí sale la oscuridad.",
+     "tip": "`SUSTAIN` a 67 alarga el golpe. El acorde suena más flojo que el bajo, y aquí le ayuda la duración."
+    },
+    "riff": {
+     "h": "Un riff de doce pasos",
+     "t": "Tres notas, todas fa, en FM sucia. El fa va bien en todas partes: es la séptima de sol, la quinta de si bemol y la raíz de fa. Una pista de 12 pasos contra los 16 de la batería empieza cada compás en otro sitio, y no coinciden hasta el tercero."
+    },
+    "mix": {
+     "h": "Todo alrededor de los graves",
+     "t": "Deja bombo y bajo en 100 y baja lo demás: riff 58, charles abierto 64, cerrado 60, caja 70. `SEND` a 0 en bombo y bajo, porque los graves dentro de una sala se vuelven un zumbido. Dale al acorde un `WIDTH` del 70 %: se va a los lados y deja libre el centro."
+    },
+    "master": {
+     "h": "Espacio y nivel",
+     "t": "Sala 25, eco 30: la caja y el acorde ya tienen habitación. `DRIVE` a 35 aprieta la mezcla y `GAIN` la sube 10 dB. El volumen llega ahora, cuando el equilibrio está hecho. Compara las dos grabaciones: suenan igual de fuerte, y en la segunda los graves tienen 3 dB más."
+    }
+   },
+   "mistakes": ["Solo se balancea una pista: has girado [[K2]] sin [[SEQ]] y ha cambiado el `SWING` de esa pista nada más.", "Los pasos del bajo han cogido otra nota: hay que tocar el sol antes de pulsar [[SEQ]]. Mantén el paso y vuelve con [[K1]] a `NOTE G2`.", "El bajo parece flaco y la mano se va a `SUB`. Baja primero los charles y el riff: son ellos los que lo tapan."],
+   "more": ["Ponle al bombo del paso trece la condición `NOT FILL`: mientras mantienes [[SEL]], se salta el último golpe del compás.", "Gira `CHORD` de 50 a 58. Es un acorde con undécima, más vacío y más frío.", "Haz el riff de 14 pasos en vez de 12: coincidirá con la batería cada siete compases y no cada tres."],
+   "takes": {"rough": "Antes de mezclar, igual de fuerte", "mixed": "Después de mezclar", "result": "El house terminado"}
+  }
+ }
+}

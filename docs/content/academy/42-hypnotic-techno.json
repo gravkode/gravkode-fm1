@@ -1,0 +1,216 @@
+{
+ "n": 42,
+ "level": 5,
+ "minutes": 25,
+ "hard": 3,
+ "bpm": 133,
+ "key": "F sharp minor",
+ "from": null,
+ "steps": [
+  {"id": "engine", "do": ["[HOME] W7 = PATTERN 7", "K1 +13 = TEMPO 133", "SELECT +4 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +7 = PRESET I LYMAN", "SEQ = STEP ON", "W1 W5 W9 W13 = STEP 13 C2", "EDIT = PAGE DRUM, 1 OF 4", "K1 -2 = TUNE -6", "PLAY = PLAY"]},
+  {
+   "id": "roll",
+   "do": ["HOME SELECT -3 = S2 VA VCF", "OCT- = OCTAVE -1", "PRESET +6 = PRESET I MAIORSK", "B1 SEQ = STEP ON", "W2 W3 W4 W6 W7 W8 W10 W11 W12 W14 W15 W16 = STEP 16 F#2", "[EDIT] SELECT +6 = PAGE SUB, 7 OF 9", "K1 +100 = LEVEL 100", "wait 2 bars", "SEL = PAGE MIXER, 1 OF 5", "SEL = PAGE PAN, 2 OF 5", "SEL = PAGE FILTER, 3 OF 5", "SEL = PAGE SIDECHAIN, 4 OF 5", "K1 +5 = SOURCE D1", "K4 -12 = RELEASE 80 MS", "wait 2 bars", "shot"]
+  },
+  {
+   "id": "line",
+   "do": ["HOME SELECT +2 = S4 STRING", "OCT+ = OCTAVE +0", "ALGORITHM +10 = ALGO TERRAIN", "PRESET +7 = PRESET I UDACHNE", "B1 SEQ = STEP ON", "W1 W4 W6 W9 W12 = STEP 12 F#3", "[W6] K1 +3 = NOTE A3", "[W12] K1 +1 = NOTE G3", "[SEQ] W14 = LENGTH 14", "wait 7 bars", "shot"]
+  },
+  {"id": "stab", "do": ["HOME SELECT -1 = S3 CHORDS", "PRESET +6 = PRESET I LUHANSKE", "B1 SEQ = STEP ON", "W4 = STEP 4 F#3", "[SEQ] W7 = LENGTH 7", "[FX] SELECT +2 = PAGE ECHO, 3 OF 6", "K1 +45 = AMOUNT 45", "K3 +20 = FEEDBACK 55", "wait 2 bars"]},
+  {"id": "breath", "do": ["HOME SELECT +1 = S4 TERRAIN", "LFO = PAGE MOD", "K3 +2 = LFO DEST CUTOFF", "K1 -17 = LFO RATE 0", "K2 +25 = LFO DEPTH 39", "wait 6 bars", "shot"]},
+  {
+   "id": "tops",
+   "do": ["SEQ = STEP ON", "B8 = D4 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +10 = PRESET I KAMIANKA", "W3 W7 W11 W15 = STEP 15 C4", "B7 = D3 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +7 = PRESET I SOLEDAR", "W1 W2 W3 W4 W5 W6 W7 W8 W9 W10 W11 W12 W13 W14 W15 W16 = STEP 16 C4", "ARP = PAGE RANDOM, 3 OF 3", "K2 +80 = VELOCITY 80%", "wait 2 bars"]
+  },
+  {"id": "mix", "do": ["SEL = PAGE MIXER, 1 OF 5", "K1 -55 = VOL D3 45", "SELECT +1 = D4 RING HAT", "K1 -45 = VOL D4 55", "SELECT -4 = S4 TERRAIN", "K1 -20 = VOL S4 80", "SELECT +1 = D1 SYN KICK", "K2 -100 = SEND D1 0%", "SELECT -3 = S2 VA VCF", "K2 -100 = SEND S2 0%", "SELECT +1 = S3 CHORDS", "SEL = PAGE PAN, 2 OF 5", "K2 +80 = WIDTH S3 80%"]},
+  {"id": "master", "do": ["[FX] SELECT +1 = PAGE MASTER, 4 OF 6", "K1 +35 = DRIVE 35", "K4 +20 = GAIN +10 DB", "PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {"square": {"after": "master", "do": ["SEQ", "B4", "[SEQ] W16", "B3", "[SEQ] W16", "B4", "LFO", "K2 -40"], "bars": 4}, "result": {"after": "master", "bars": 7}},
+ "compare": [["square", "result"]],
+ "tries": [
+  {"after": "line", "do": ["W14 = STEP 14 F#3", "W14 = STEP 14 OFF"]},
+  {"after": "breath", "do": ["K2 +61 = LFO DEPTH 100"]},
+  {"after": "breath", "do": ["K1 +12 = LFO RATE 12"]},
+  {"after": "stab", "do": ["SEQ = PAGE SEQ, 1 OF 4", "[SEQ] W5 = LENGTH 5"]},
+  {"after": "tops", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B5 = D1 SYN KICK", "W15 = STEP 15 C2", "[W15 EDIT] K3 +9 = COND 4:4"]},
+  {"after": "breath", "do": ["HOME SELECT -1 = S3 CHORDS", "LFO = PAGE MOD", "K3 +2 = LFO DEST CUTOFF", "K1 -3 = LFO RATE 1", "K2 +16 = LFO DEPTH 25"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Гіпнотичне техно",
+   "short": "Петлі різної довжини, фільтр, що обертається за двадцять секунд, і бас, який котиться між ударами.",
+   "goal": "Зробити техно, яке тримає увагу без жодної зміни патерна.",
+   "lead": "Гіпноз у техно тримається на двох речах: повторенні й зсуві. Кожна петля проста, але довжина в них різна, тому разом вони щоразу складаються інакше. А над усім дуже повільно повертається фільтр. Ти нічого не перемикаєш, а музика рухається.",
+   "result": "Один патерн, і нічого не перемикається. Лінія й акорд сходяться з бочкою раз на сім тактів, саме стільки триває запис. Фільтр лінії за цей час проходить від глухого до яскравого, а повне коло робить тактів за одинадцять. Гучність −14 LUFS, найважчі смуги в мікса внизу, на бочці й басі.",
+   "steps": {
+    "engine": {
+     "h": "Двигун",
+     "t": "133 BPM і бочка `I LYMAN`, брудна, з важким тілом. Вона стоїть на соль. `TUNE` на пів тону нижче, до −6, і це фа-дієз, тональність треку. Чотири удари на такт, більше бочці робити нічого."
+    },
+    "roll": {
+     "h": "Бас, що котиться",
+     "t": "Три шістнадцяті після кожної бочки, одна нота. `SUB` 100 додає октаву знизу. Без сайдчейна це суцільна стіна. `SOURCE` `D1` і `RELEASE` 80 мс: шістнадцята тут триває 113 мс, тож до другої ноти бас уже повертається на повну. З цього й виходить кочення."
+    },
+    "line": {
+     "h": "Лінія на чотирнадцять кроків",
+     "t": "`I UDACHNE` на рушії TERRAIN, фа-дієз і дві чужинки: ля на шостому кроці й соль на дванадцятому. Соль лише на пів тону вище від основи, і вухо весь час чекає, що вона опуститься. `LENGTH` 14: лінія щотакту стартує на два кроки раніше. Слухай сім тактів, поки вона не зійдеться з бочкою."
+    },
+    "stab": {
+     "h": "Один удар на сім кроків",
+     "t": "Мінорний септакорд `I LUHANSKE` раз на сім кроків. Удар падає то на бочку, то поміж хетів, і передбачити його важко. Луна 45 із `FEEDBACK` 55 дописує хвіст: одна нота в сітці, а в кімнаті їх уже кілька."
+    },
+    "breath": {
+     "h": "Двадцять секунд на вдих",
+     "t": "LFO лінії перемикаємо на `CUTOFF`. `LFO RATE` 0 означає одне коло за 20 секунд, це близько одинадцяти тактів. Рух такий повільний, що самого руху не помічаєш: просто в якийсь момент лінія вже яскрава, а потім знову глуха."
+    },
+    "tops": {
+     "h": "Метал угорі",
+     "t": "Дві доріжки RING HAT: відкритий між бочками, закритий на кожному кроці. Рівні шістнадцяті потрібні саме тут, вони тримають час, поки решта зсувається. `VELOCITY` 80 на сторінці `RANDOM` робить їх нерівними за силою."
+    },
+    "mix": {
+     "h": "Низ попереду",
+     "t": "Закритий хет 45, відкритий 55, лінія 80. Бочка й бас лишаються на 100 і без `SEND`: ні луни, ні залу внизу. Акорду дай `WIDTH` 80 %, щоб він стояв по боках, а не на лінії."
+    },
+    "master": {
+     "h": "Тиск",
+     "t": "`DRIVE` 35 додає бруду всьому міксу, `GAIN` піднімає його на 10 дБ. Порівняй два записи. У першому всі петлі по 16 кроків, а фільтр стоїть: ті самі звуки, та сама гучність, але вже з другого такту ти знаєш усе, що буде далі."
+    }
+   },
+   "mistakes": ["Замість довжини з'явився зайвий крок: ти натиснув білу клавішу без [[SEQ]]. Натисни її ще раз, крок зникне.", "Лінія то реве, то пропадає: `LFO DEPTH` завеликий. На 100 фільтр ходить на чотири октави в кожен бік.", "`LFO RATE` 12 замість 0: лінія квакає по кілька разів на такт, і гіпнозу кінець."],
+   "more": ["Постав акорду `LENGTH` 5: з лінією на 14 він сходитиметься значно рідше.", "Додай бочці крок 15 з умовою `4:4`. Раз на чотири такти вона спіткнеться, і цього досить, щоб позначити фразу.", "Дай акорду свій LFO на `CUTOFF`: `LFO RATE` 1, `LFO DEPTH` 25. Два кола різної швидкості цікавіші за одне."],
+   "takes": {"square": "Усе по 16 кроків, фільтр стоїть", "result": "Петлі 14 і 7, фільтр рухається"}
+  },
+  "en": {
+   "title": "Hypnotic techno",
+   "short": "Loops of different lengths, a filter that takes twenty seconds to turn and a bass rolling between the hits.",
+   "goal": "Make techno that holds your attention without a single change of pattern.",
+   "lead": "Hypnosis in techno rests on two things: repetition and drift. Every loop is simple, but their lengths differ, so together they fall into place another way each time. Above them a filter turns, very slowly. You switch nothing, and the music moves.",
+   "result": "One pattern, and nothing is switched. The line and the chord meet the kick every seven bars, which is how long the recording lasts. In that time the line's filter goes from dull to bright; a full turn takes it about eleven bars. It measures −14 LUFS, and the heaviest bands of the mix are at the bottom, on the kick and the bass.",
+   "steps": {
+    "engine": {
+     "h": "The engine",
+     "t": "133 BPM and the kick `I LYMAN`, dirty, with a heavy body. It stands on G. `TUNE` down by a semitone, to −6, makes it F sharp, the key of the track. Four hits a bar, and that is all the kick has to do."
+    },
+    "roll": {
+     "h": "A bass that rolls",
+     "t": "Three sixteenths after every kick, all one note. `SUB` at 100 adds the octave below. Without a sidechain this is a solid wall. `SOURCE` `D1` and a `RELEASE` of 80 ms: a sixteenth lasts 113 ms here, so by the second note the bass is back at full level. That is where the rolling comes from."
+    },
+    "line": {
+     "h": "A line of fourteen steps",
+     "t": "`I UDACHNE` on the TERRAIN engine, F sharp and two strangers: A on step six and G on step twelve. G is only a semitone above the root, and the ear keeps waiting for it to come down. `LENGTH` 14: each bar the line starts two steps earlier. Listen for seven bars, until it meets the kick again."
+    },
+    "stab": {
+     "h": "One hit every seven steps",
+     "t": "`I LUHANSKE`, a minor seventh chord, once in seven steps. It lands now on a kick, now between the hats, and it is hard to guess where next. An echo of 45 with `FEEDBACK` 55 writes the tail: one note in the grid, several in the room."
+    },
+    "breath": {
+     "h": "Twenty seconds for a breath",
+     "t": "Point the line's LFO at `CUTOFF`. `LFO RATE` 0 means one turn in 20 seconds, about eleven bars. It is so slow that you miss the movement itself: at some point the line is simply bright, and later it is dull again."
+    },
+    "tops": {
+     "h": "Metal on top",
+     "t": "Two tracks of RING HAT: an open one between the kicks, a closed one on every step. This is the place for level sixteenths, since they keep the time while the rest drifts. `VELOCITY` 80 on the `RANDOM` page makes their strength uneven."
+    },
+    "mix": {
+     "h": "The low end in front",
+     "t": "Closed hat 45, open hat 55, line 80. The kick and the bass stay at 100 with no `SEND`: neither echo nor hall down there. Give the chord a `WIDTH` of 80%, so that it stands at the sides and not on top of the line."
+    },
+    "master": {
+     "h": "Pressure",
+     "t": "`DRIVE` at 35 dirties the whole mix, `GAIN` lifts it by 10 dB. Compare the two recordings. In the first all the loops are 16 steps long and the filter stands still: the same sounds, equally loud, but from the second bar on you know everything that is coming."
+    }
+   },
+   "mistakes": ["An extra step appeared where you wanted a length: you pressed the white key without [[SEQ]]. Press it again and the step is gone.", "The line roars and then vanishes: too much `LFO DEPTH`. At 100 the filter travels four octaves each way.", "`LFO RATE` at 12 and not at 0: the line quacks several times a bar, and the hypnosis is over."],
+   "more": ["Set the chord to `LENGTH` 5: against a line of 14 they will meet far less often.", "Add step 15 to the kick with the condition `4:4`. It stumbles once in four bars, which is enough to mark the phrase.", "Give the chord an LFO of its own on `CUTOFF`: `LFO RATE` 1, `LFO DEPTH` 25. Two turns at different speeds are more interesting than one."],
+   "takes": {"square": "All loops 16 steps, the filter still", "result": "Loops of 14 and 7, the filter turning"}
+  },
+  "ru": {
+   "title": "Гипнотическое техно",
+   "short": "Петли разной длины, фильтр, который оборачивается за двадцать секунд, и бас, который катится между ударами.",
+   "goal": "Сделать техно, которое держит внимание без единой смены паттерна.",
+   "lead": "Гипноз в техно держится на двух вещах: повторении и сдвиге. Каждая петля проста, но длина у них разная, поэтому вместе они каждый раз складываются по-новому. А над всем очень медленно поворачивается фильтр. Ты ничего не переключаешь, а музыка движется.",
+   "result": "Один паттерн, и ничего не переключается. Линия и аккорд сходятся с бочкой раз в семь тактов, ровно столько длится запись. Фильтр линии за это время проходит от глухого до яркого, а полный круг делает тактов за одиннадцать. Громкость −14 LUFS, самые тяжёлые полосы микса внизу, на бочке и басе.",
+   "steps": {
+    "engine": {
+     "h": "Двигатель",
+     "t": "133 BPM и бочка `I LYMAN`, грязная, с тяжёлым телом. Она стоит на соль. `TUNE` на полтона ниже, до −6, и это фа-диез, тональность трека. Четыре удара на такт, больше бочке делать нечего."
+    },
+    "roll": {
+     "h": "Бас, который катится",
+     "t": "Три шестнадцатые после каждой бочки, одна нота. `SUB` 100 добавляет октаву снизу. Без сайдчейна это сплошная стена. `SOURCE` `D1` и `RELEASE` 80 мс: шестнадцатая здесь длится 113 мс, так что ко второй ноте бас уже возвращается полностью. Отсюда и берётся качение."
+    },
+    "line": {
+     "h": "Линия на четырнадцать шагов",
+     "t": "`I UDACHNE` на движке TERRAIN, фа-диез и две чужие ноты: ля на шестом шаге и соль на двенадцатом. Соль всего на полтона выше основы, и ухо всё время ждёт, что она опустится. `LENGTH` 14: линия каждый такт стартует на два шага раньше. Слушай семь тактов, пока она не сойдётся с бочкой."
+    },
+    "stab": {
+     "h": "Один удар на семь шагов",
+     "t": "Минорный септаккорд `I LUHANSKE` раз в семь шагов. Удар падает то на бочку, то между хэтами, и угадать его трудно. Эхо 45 с `FEEDBACK` 55 дописывает хвост: в сетке одна нота, а в комнате их уже несколько."
+    },
+    "breath": {
+     "h": "Двадцать секунд на вдох",
+     "t": "LFO линии переключаем на `CUTOFF`. `LFO RATE` 0 означает один оборот за 20 секунд, это около одиннадцати тактов. Движение такое медленное, что самого движения не замечаешь: просто в какой-то момент линия уже яркая, а потом снова глухая."
+    },
+    "tops": {
+     "h": "Металл наверху",
+     "t": "Две дорожки RING HAT: открытый между бочками, закрытый на каждом шаге. Ровные шестнадцатые нужны именно здесь, они держат время, пока остальное сдвигается. `VELOCITY` 80 на странице `RANDOM` делает их неровными по силе."
+    },
+    "mix": {
+     "h": "Низ впереди",
+     "t": "Закрытый хэт 45, открытый 55, линия 80. Бочка и бас остаются на 100 и без `SEND`: ни эха, ни зала внизу. Аккорду дай `WIDTH` 80 %, чтобы он стоял по сторонам, а не на линии."
+    },
+    "master": {
+     "h": "Давление",
+     "t": "`DRIVE` 35 добавляет грязи всему миксу, `GAIN` поднимает его на 10 дБ. Сравни две записи. В первой все петли по 16 шагов, а фильтр стоит: те же звуки, та же громкость, но уже со второго такта ты знаешь всё, что будет дальше."
+    }
+   },
+   "mistakes": ["Вместо длины появился лишний шаг: ты нажал белую клавишу без [[SEQ]]. Нажми её ещё раз, и шаг исчезнет.", "Линия то ревёт, то пропадает: `LFO DEPTH` слишком большой. На 100 фильтр ходит на четыре октавы в каждую сторону.", "`LFO RATE` 12 вместо 0: линия квакает по несколько раз за такт, и гипнозу конец."],
+   "more": ["Поставь аккорду `LENGTH` 5: с линией на 14 он будет сходиться намного реже.", "Добавь бочке шаг 15 с условием `4:4`. Раз в четыре такта она споткнётся, и этого хватит, чтобы отметить фразу.", "Дай аккорду свой LFO на `CUTOFF`: `LFO RATE` 1, `LFO DEPTH` 25. Два круга с разной скоростью интереснее одного."],
+   "takes": {"square": "Всё по 16 шагов, фильтр стоит", "result": "Петли 14 и 7, фильтр движется"}
+  },
+  "es": {
+   "title": "Techno hipnótico",
+   "short": "Bucles de distinta longitud, un filtro que tarda veinte segundos en dar la vuelta y un bajo que rueda entre los golpes.",
+   "goal": "Hacer un techno que sostenga la atención sin cambiar de patrón ni una vez.",
+   "lead": "La hipnosis del techno se apoya en dos cosas: la repetición y el desfase. Cada bucle es sencillo, pero sus longitudes son distintas, y juntos encajan cada vez de otra manera. Por encima gira un filtro, muy despacio. Tú no cambias nada y la música se mueve.",
+   "result": "Un solo patrón, sin cambiar nada. La línea y el acorde coinciden con el bombo cada siete compases, justo lo que dura la grabación. En ese tiempo el filtro de la línea va de sordo a brillante; la vuelta entera le lleva unos once compases. Mide −14 LUFS, y las bandas más pesadas de la mezcla están abajo, en el bombo y el bajo.",
+   "steps": {
+    "engine": {
+     "h": "El motor",
+     "t": "133 BPM y el bombo `I LYMAN`, sucio y de cuerpo pesado. Viene en sol. Con `TUNE` un semitono más abajo, en −6, queda en fa sostenido, la tonalidad del tema. Cuatro golpes por compás: el bombo no tiene nada más que hacer."
+    },
+    "roll": {
+     "h": "Un bajo que rueda",
+     "t": "Tres semicorcheas detrás de cada bombo, siempre la misma nota. `SUB` a 100 añade la octava de abajo. Sin sidechain esto es una pared. `SOURCE` `D1` y un `RELEASE` de 80 ms: aquí una semicorchea dura 113 ms, así que en la segunda nota el bajo ya ha vuelto del todo. De ahí sale el rodar."
+    },
+    "line": {
+     "h": "Una línea de catorce pasos",
+     "t": "`I UDACHNE`, del motor TERRAIN: fa sostenido y dos notas extrañas, la en el paso seis y sol en el doce. El sol está a un semitono de la raíz, y el oído espera todo el rato que baje. `LENGTH` 14: en cada compás la línea empieza dos pasos antes. Escucha siete compases, hasta que vuelva a coincidir con el bombo."
+    },
+    "stab": {
+     "h": "Un golpe cada siete pasos",
+     "t": "`I LUHANSKE`, un acorde menor con séptima, una vez cada siete pasos. Cae ahora sobre un bombo, ahora entre los charles, y cuesta adivinar el siguiente. Un eco a 45 con `FEEDBACK` 55 le escribe la cola: una nota en la rejilla, varias en la sala."
+    },
+    "breath": {
+     "h": "Veinte segundos para respirar",
+     "t": "Lleva el LFO de la línea a `CUTOFF`. `LFO RATE` 0 es una vuelta en 20 segundos, unos once compases. Va tan despacio que el movimiento se te escapa: en algún momento la línea ya es brillante, y más tarde vuelve a ser sorda."
+    },
+    "tops": {
+     "h": "Metal arriba",
+     "t": "Dos pistas de RING HAT: uno abierto entre los bombos y uno cerrado en cada paso. Aquí sí hacen falta semicorcheas rectas, porque guardan el tiempo mientras lo demás se desplaza. `VELOCITY` 80 en la página `RANDOM` les da una fuerza desigual."
+    },
+    "mix": {
+     "h": "Los graves, delante",
+     "t": "Charles cerrado 45, abierto 55, línea 80. Bombo y bajo se quedan en 100 y sin `SEND`: ahí abajo, ni eco ni sala. Dale al acorde un `WIDTH` del 80 % para que esté a los lados y no encima de la línea."
+    },
+    "master": {
+     "h": "Presión",
+     "t": "`DRIVE` a 35 ensucia toda la mezcla y `GAIN` la sube 10 dB. Compara las dos grabaciones. En la primera todos los bucles tienen 16 pasos y el filtro está quieto: los mismos sonidos, igual de fuertes, pero desde el segundo compás ya sabes todo lo que viene."
+    }
+   },
+   "mistakes": ["En vez de cambiar la longitud ha salido un paso de más: has pulsado la tecla blanca sin [[SEQ]]. Púlsala otra vez y el paso desaparece.", "La línea ruge y luego se pierde: hay demasiado `LFO DEPTH`. A 100 el filtro recorre cuatro octavas hacia cada lado.", "`LFO RATE` en 12 y no en 0: la línea grazna varias veces por compás, y se acabó la hipnosis."],
+   "more": ["Ponle al acorde `LENGTH` 5: con una línea de 14 coincidirán mucho menos.", "Añade al bombo el paso 15 con la condición `4:4`. Tropieza una vez cada cuatro compases, y con eso basta para marcar la frase.", "Dale al acorde su propio LFO en `CUTOFF`: `LFO RATE` 1, `LFO DEPTH` 25. Dos vueltas a distinta velocidad dan más juego que una."],
+   "takes": {"square": "Todo a 16 pasos, filtro quieto", "result": "Bucles de 14 y 7, filtro en marcha"}
+  }
+ }
+}

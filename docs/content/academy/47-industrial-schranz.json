@@ -1,0 +1,234 @@
+{
+ "n": 47,
+ "level": 5,
+ "minutes": 28,
+ "hard": 3,
+ "bpm": 152,
+ "key": "A minor",
+ "from": null,
+ "steps": [
+  {
+   "id": "kick",
+   "do": ["[HOME] W7 = PATTERN 7", "K1 +32 = TEMPO 152", "SELECT +4 = D1 KICK", "PRESET +7 = PRESET I HIRNYK", "EDIT = PAGE DRUM, 1 OF 4", "K1 +1 = TUNE -3.5", "K2 -20 = DECAY 35", "[EDIT] SELECT +1 = PAGE SHAPE, 2 OF 4", "K3 +36 = DRIVE 100", "SEQ = STEP ON", "W1 W4 W7 W11 W14 = STEP 14 C2", "PLAY = PLAY", "wait 2 bars"]
+  },
+  {
+   "id": "iron",
+   "do": ["B6 = D2 SNARE", "ALGORITHM +1 = ALGO SYN SNARE", "PRESET +7 = PRESET I MARINKA", "W9 = STEP 9 G3", "B8 = D4 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +10 = PRESET I KAMIANKA", "W3 W6 W11 W15 = STEP 15 C4", "B7 = D3 HI-HAT", "PRESET +7 = PRESET I SPIRNE", "W1 W2 W3 W4 W5 W6 W7 W8 W9 W10 W11 W12 W13 W14 W15 W16 = STEP 16 C4", "ARP = PAGE RANDOM, 3 OF 3", "K2 +70 = VELOCITY 70%", "wait 2 bars"]
+  },
+  {
+   "id": "gallop",
+   "do": ["HOME SELECT -5 = S2 VA VCF", "OCT- = OCTAVE -1", "ALGORITHM +2 = ALGO 6-OP FM 1", "PRESET +7 = PRESET I HRODIVKA", "W3 SEQ = STEP ON", "W3 W4 W7 W8 W11 W12 W15 W16 = STEP 16 A2", "[EDIT] SELECT +6 = PAGE SUB, 7 OF 9", "K1 +40 = LEVEL 40", "[EDIT] SELECT -1 = PAGE CHARACTER, 6 OF 9", "K1 +60 = DRIVE 95", "wait 2 bars"]
+  },
+  {
+   "id": "chord",
+   "do": ["HOME SELECT +1 = S3 CHORDS", "OCT+ = OCTAVE +0", "ALGORITHM -8 = ALGO STRING MCH", "PRESET +7 = PRESET I NEVELSKE", "W3 SEQ = STEP ON", "W3 W6 W8 W11 W14 = STEP 14 A3", "[EDIT] SELECT +5 = PAGE FLT MOD, 6 OF 10", "K1 +60 = ENV AMT +50", "LFO = PAGE MOD", "K2 +30 = LFO DEPTH 38", "K3 +3 = LFO DEST CUTOFF", "wait 4 bars"]
+  },
+  {"id": "mix", "do": ["SEL = PAGE MIXER, 1 OF 5", "SELECT -1 = S2 6-OP FM 1", "K2 -100 = SEND S2 0%", "SELECT +3 = D1 KICK", "K2 -100 = SEND D1 0%", "K1 -10 = VOL D1 90", "SELECT +1 = D2 SYN SNARE", "K1 -20 = VOL D2 80", "SELECT +1 = D3 HI-HAT", "K1 -60 = VOL D3 40", "SELECT +1 = D4 RING HAT", "K1 -55 = VOL D4 45"]},
+  {"id": "pump", "do": ["SEL = PAGE PAN, 2 OF 5", "SEL = PAGE FILTER, 3 OF 5", "SEL = PAGE SIDECHAIN, 4 OF 5", "SELECT -5 = S3 STRING MCH", "K1 +5 = SOURCE D1", "K2 +10 = DEPTH 85%", "SELECT -1 = S2 6-OP FM 1", "K1 +5 = SOURCE D1", "K2 +13 = DEPTH 88%", "K4 -14 = RELEASE 60 MS", "wait 2 bars"]},
+  {"id": "master", "do": ["FX = PAGE HALL, 1 OF 6", "K1 +35 = AMOUNT 35", "[FX] SELECT +3 = PAGE MASTER, 4 OF 6", "K1 +50 = DRIVE 50", "K4 +18 = GAIN +9 DB", "[FX] SELECT +1 = PAGE GLUE, 5 OF 6", "K1 +50 = GLUE 50", "PLAY = STOP"]},
+  {"id": "straight", "do": ["[HOME] OCT- = COPY PATTERN 7", "[HOME] W8 = PATTERN 8", "[HOME] OCT+ OCT+ = PASTE P7 INTO P8", "SEQ = PAGE SEQ, 1 OF 4", "B5 = D1 KICK", "W4 W7 W11 W14 = STEP 14 OFF", "W5 W9 W13 = STEP 13 C2", "B6 = D2 SYN SNARE", "W9 = STEP 9 OFF", "W5 W13 = STEP 13 G3", "PLAY = PLAY", "wait 4 bars", "shot"]},
+  {"id": "switch", "do": ["[HOME] W7 = NEXT PATTERN 7", "wait 4 bars = PATTERN 7", "[HOME] W8 = NEXT PATTERN 8", "wait 4 bars = PATTERN 8", "PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "broken": {"after": "master", "bars": 2},
+  "straight": {"after": "straight", "bars": 2},
+  "result": {"after": "switch", "do": ["[HOME] W7"], "play": ["wait 3 bars", "[HOME] W8"], "bars": 8}
+ },
+ "compare": [["broken", "straight"]],
+ "tries": [
+  {"after": "master", "do": ["[HOME] OCT- = COPY PATTERN 7", "[HOME] W8 = PATTERN 8", "[HOME] OCT+ = PASTE INTO 8? OCT+ AGAIN"]},
+  {"after": "chord", "do": ["K3 -1 = LFO DEST PITCH"]},
+  {"after": "pump", "do": ["K1 -5 = SOURCE OFF"]},
+  {"after": "straight", "do": ["HOME SELECT -3 = S3 STRING MCH", "[SEQ] W12 = LENGTH 12"]},
+  {"after": "iron", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B6 = D2 SYN SNARE", "[W9 EDIT] K2 +3 = RATCHET X4"]},
+  {"after": "straight", "do": ["SEQ = D2 STEPS", "B5 = D1 KICK", "W15 = STEP 15 C2", "[W15 EDIT] K3 +9 = COND 4:4"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Індастріал і шранц",
+   "short": "Ті самі звуки двічі: спершу бочка спотикається, потім б'є рівно. Два стилі, між якими десять кнопок.",
+   "goal": "Зібрати важку машину з шести звуків і зробити з неї два патерни: ламаний індастріал і прямий шранц.",
+   "lead": "Індастріал і шранц збирають з того самого заліза: перевантажена бочка, брудний бас, нарубаний акорд. Різниця в тому, куди падають удари. В індастріалі машина кульгає. У шранці вона біжить, і біжить довго, бо все тримається на петлі, яка майже не змінюється.",
+   "result": "Вісім тактів: чотири ламані, потім чотири прямі. Звуки, бас і акорд не міняються ні на крок, переїхали тільки бочка й малий. Гучність −14 LUFS.",
+   "steps": {
+    "kick": {
+     "h": "Бочка, яка кульгає",
+     "t": "152 BPM. `I HIRNYK` майже на ля, `DECAY` 35, щоб удари не злипалися, `DRIVE` 100. П'ять ударів на такт із відстанями 3, 3, 4, 3, 3: долі порахувати важко, але візерунок щотакту той самий, і тіло його швидко вивчить."
+    },
+    "iron": {
+     "h": "Залізо",
+     "t": "Малий один на весь такт, на дев'ятому кроці: такт від цього здається вдвічі повільнішим. RING HAT б'є уривками, як ланцюг по рейці. Закритий хет цокає без перерви, `VELOCITY` 70 робить його живим."
+    },
+    "gallop": {
+     "h": "Галоп",
+     "t": "6-OP FM 1, `I HRODIVKA`, ля. Дві шістнадцяті перед кожною долею, вісім нот на такт: та-дам, та-дам. `DRIVE` 95 робить із баса скрегіт, `SUB` 40 лишає під ним вагу. Галоп прямий, а бочка ламана, і вони чіпляються одне за одного."
+    },
+    "chord": {
+     "h": "Нарубаний акорд",
+     "t": "STRING MCH, `I NEVELSKE`. У ньому акорд із квартою замість терції: ні мінор, ні мажор, просто напруга. П'ять коротких ударів. `ENV AMT` 50 відкриває фільтр на кожному, а LFO веде `CUTOFF`, тож шматки весь час різного кольору. Саме така петля й тримає шранц годинами."
+    },
+    "mix": {
+     "h": "Низ окремо",
+     "t": "Бас і бочка без `SEND`, бочка 90, малий 80. Хети вниз аж до 40 і 45: на цій швидкості вони й тихі дуже помітні, а гучні просто ріжуть."
+    },
+    "pump": {
+     "h": "Усе кланяється бочці",
+     "t": "Сайдчейн від `D1` на акорд, 85 %, і на бас, 88 %. Басу ще `RELEASE` 60 мс, бо крок тут триває 99 мс. Тепер петля дихає в ритмі бочки, хоч би яким він був. Запам'ятай це, за хвилину знадобиться."
+    },
+    "master": {"h": "Прес", "t": "Зал 35 для малого, акорду й заліза. `DRIVE` 50, `GAIN` 9 дБ і `GLUE` 50 тиснуть усе в одну брилу. Індастріал готовий. Зупинись."},
+    "straight": {
+     "h": "Той самий метал, прямо",
+     "t": "Копіюємо патерн 7 у 8: ноти й сайдчейн переїжджають, звуки та мікшер у них і так спільні. [[OCT+]] натискай двічі, перший раз FM-1 перепитує. Тепер прибери чотири зайві бочки, постав три на долі. Малий із дев'ятого кроку переїжджає на п'ятий і тринадцятий. Більше нічого. Галоп тепер штовхає кожен удар, сайдчейн качає рівно, і це шранц. Порівняй."
+    },
+    "switch": {
+     "h": "Перемикання",
+     "t": "Чотири такти ламаного, чотири прямого. Патерн чекає кінця такту, тож шва не чути. На танцполі це найдешевший дроп: люди губили долю, і ось вона знайшлася."
+    }
+   },
+   "mistakes": ["Патерн 8 лишився порожнім: `PASTE INTO 8? OCT+ AGAIN` це питання, і [[OCT+]] треба натиснути ще раз, не відпускаючи [[HOME]].", "Акорд виє і пливе повз ноту: LFO стоїть на `PITCH`, а не на `CUTOFF`.", "Петля стоїть стіною, і бочку не чути: на треку `SOURCE` `OFF`."],
+   "more": ["Дай акорду в патерні 8 `LENGTH` 12: він почне сходитися з бочкою раз на три такти.", "В індастріалі постав малому на дев'ятому кроці `RATCHET` `X4`.", "Додай у шранці бочку на крок 15 з умовою `4:4`: раз на чотири такти машина спіткнеться."],
+   "takes": {"broken": "Індастріал, ламано", "straight": "Шранц, прямо", "result": "Чотири такти одного, чотири другого"}
+  },
+  "en": {
+   "title": "Industrial and schranz",
+   "short": "The same sounds twice: first the kick stumbles, then it hits straight. Two styles with ten keys between them.",
+   "goal": "Assemble a heavy machine from six sounds and make two patterns of it: broken industrial and straight schranz.",
+   "lead": "Industrial and schranz are built from the same iron: an overdriven kick, a dirty bass, a chopped chord. What differs is where the hits fall. In industrial the machine limps. In schranz it runs, and runs for a long time, because everything hangs on a loop that hardly changes.",
+   "result": "Eight bars: four broken, then four straight. Sounds, bass and chord do not move by a single step, only the kick and the snare have changed places. It measures −14 LUFS.",
+   "steps": {
+    "kick": {
+     "h": "A kick with a limp",
+     "t": "152 BPM. `I HIRNYK` stands almost on A, `DECAY` 35 keeps the hits from sticking together, `DRIVE` 100. Five hits a bar at distances of 3, 3, 4, 3, 3: the beat is hard to count, but the figure is the same in every bar, and the body soon learns it."
+    },
+    "iron": {
+     "h": "Iron",
+     "t": "One snare in the whole bar, on step nine: it makes the bar seem twice as slow. The RING HAT strikes in scraps, like a chain against a rail. The closed hat ticks without a break, and `VELOCITY` 70 keeps it alive."
+    },
+    "gallop": {
+     "h": "The gallop",
+     "t": "6-OP FM 1, `I HRODIVKA`, on A. Two sixteenths before every beat, eight notes a bar: ta-dum, ta-dum. `DRIVE` 95 turns the bass into a grinding noise, `SUB` at 40 leaves some weight under it. The gallop is straight and the kick is broken, so they catch on each other."
+    },
+    "chord": {
+     "h": "A chopped chord",
+     "t": "STRING MCH, `I NEVELSKE`. Its chord has a fourth in place of the third: neither minor nor major, only tension. Five short stabs. `ENV AMT` 50 opens the filter on each of them, and the LFO moves `CUTOFF`, so the pieces keep changing colour. A loop like this is what carries schranz for hours."
+    },
+    "mix": {
+     "h": "The low end apart",
+     "t": "Bass and kick without `SEND`, kick 90, snare 80. The hats go right down to 40 and 45: at this speed you notice them even when they are quiet, and loud ones simply cut."
+    },
+    "pump": {
+     "h": "Everything bows to the kick",
+     "t": "A sidechain from `D1` on the chord, 85%, and on the bass, 88%. The bass also gets a `RELEASE` of 60 ms, since a step lasts 99 ms here. Now the loop breathes in the rhythm of the kick, whatever that rhythm is. Keep it in mind, it will matter in a minute."
+    },
+    "master": {
+     "h": "The press",
+     "t": "A hall of 35 for the snare, the chord and the iron. `DRIVE` 50, a `GAIN` of 9 dB and `GLUE` 50 press it all into one block. The industrial is ready. Stop."
+    },
+    "straight": {
+     "h": "The same metal, straight",
+     "t": "Copy pattern 7 into 8: the notes and the sidechain travel along, the sounds and the mixer are shared anyway. Press [[OCT+]] twice, the first time the FM-1 asks you. Now take out four stray kicks and put three on the beats. The snare moves from step nine to five and thirteen. Nothing else. Now the gallop pushes every hit, the sidechain pumps evenly, and this is schranz. Compare them."
+    },
+    "switch": {
+     "h": "Switching over",
+     "t": "Four bars broken, four bars straight. The pattern waits for the end of the bar, so no seam is heard. On a dance floor it is the cheapest drop there is: people had lost the beat, and here it is again."
+    }
+   },
+   "mistakes": ["Pattern 8 has stayed empty: `PASTE INTO 8? OCT+ AGAIN` is a question, and [[OCT+]] has to be pressed once more without letting go of [[HOME]].", "The chord howls and drifts off its note: the LFO is on `PITCH` and not on `CUTOFF`.", "The loop stands there like a wall and hides the kick: the track's `SOURCE` is `OFF`."],
+   "more": ["Give the chord in pattern 8 a `LENGTH` of 12: it will meet the kick once in three bars.", "In the industrial, set the snare on step nine to `RATCHET` `X4`.", "Add a kick on step 15 of the schranz with the condition `4:4`: once in four bars the machine trips."],
+   "takes": {"broken": "Industrial, broken", "straight": "Schranz, straight", "result": "Four bars of one, four of the other"}
+  },
+  "ru": {
+   "title": "Индастриал и шранц",
+   "short": "Те же звуки дважды: сначала бочка спотыкается, потом бьёт ровно. Два стиля, между которыми десять кнопок.",
+   "goal": "Собрать тяжёлую машину из шести звуков и сделать из неё два паттерна: ломаный индастриал и прямой шранц.",
+   "lead": "Индастриал и шранц собирают из одного железа: перегруженная бочка, грязный бас, нарубленный аккорд. Разница в том, куда падают удары. В индастриале машина хромает. В шранце она бежит, и бежит долго, потому что всё держится на петле, которая почти не меняется.",
+   "result": "Восемь тактов: четыре ломаных, потом четыре прямых. Звуки, бас и аккорд не сдвигаются ни на шаг, переехали только бочка и малый. Громкость −14 LUFS.",
+   "steps": {
+    "kick": {
+     "h": "Бочка, которая хромает",
+     "t": "152 BPM. `I HIRNYK` почти на ля, `DECAY` 35, чтобы удары не слипались, `DRIVE` 100. Пять ударов на такт с расстояниями 3, 3, 4, 3, 3: доли сосчитать трудно, но рисунок в каждом такте один и тот же, и тело его быстро выучит."
+    },
+    "iron": {
+     "h": "Железо",
+     "t": "Малый один на весь такт, на девятом шаге: такт от этого кажется вдвое медленнее. RING HAT бьёт урывками, как цепь по рельсу. Закрытый хэт цокает без перерыва, `VELOCITY` 70 делает его живым."
+    },
+    "gallop": {
+     "h": "Галоп",
+     "t": "6-OP FM 1, `I HRODIVKA`, ля. Две шестнадцатые перед каждой долей, восемь нот на такт: та-дам, та-дам. `DRIVE` 95 превращает бас в скрежет, `SUB` 40 оставляет под ним вес. Галоп прямой, а бочка ломаная, и они цепляются друг за друга."
+    },
+    "chord": {
+     "h": "Нарубленный аккорд",
+     "t": "STRING MCH, `I NEVELSKE`. В нём аккорд с квартой вместо терции: ни минор, ни мажор, просто напряжение. Пять коротких ударов. `ENV AMT` 50 открывает фильтр на каждом, а LFO ведёт `CUTOFF`, и куски всё время разного цвета. Именно такая петля и держит шранц часами."
+    },
+    "mix": {
+     "h": "Низ отдельно",
+     "t": "Бас и бочка без `SEND`, бочка 90, малый 80. Хэты вниз до самых 40 и 45: на этой скорости они и тихие очень заметны, а громкие просто режут."
+    },
+    "pump": {
+     "h": "Все кланяются бочке",
+     "t": "Сайдчейн от `D1` на аккорд, 85 %, и на бас, 88 %. Басу ещё `RELEASE` 60 мс, потому что шаг здесь длится 99 мс. Теперь петля дышит в ритме бочки, каким бы он ни был. Запомни это, через минуту пригодится."
+    },
+    "master": {"h": "Пресс", "t": "Зал 35 для малого, аккорда и железа. `DRIVE` 50, `GAIN` 9 дБ и `GLUE` 50 давят всё в одну глыбу. Индастриал готов. Остановись."},
+    "straight": {
+     "h": "Тот же металл, прямо",
+     "t": "Копируем паттерн 7 в 8: ноты и сайдчейн переезжают, звуки и микшер у них и так общие. [[OCT+]] нажимай дважды, первый раз FM-1 переспрашивает. Теперь убери четыре лишние бочки, поставь три на доли. Малый с девятого шага переезжает на пятый и тринадцатый. Больше ничего. Галоп теперь толкает каждый удар, сайдчейн качает ровно, и это шранц. Сравни."
+    },
+    "switch": {
+     "h": "Переключение",
+     "t": "Четыре такта ломаного, четыре прямого. Паттерн ждёт конца такта, поэтому шва не слышно. На танцполе это самый дешёвый дроп: люди потеряли долю, и вот она нашлась."
+    }
+   },
+   "mistakes": ["Паттерн 8 остался пустым: `PASTE INTO 8? OCT+ AGAIN` это вопрос, и [[OCT+]] надо нажать ещё раз, не отпуская [[HOME]].", "Аккорд воет и плывёт мимо ноты: LFO стоит на `PITCH`, а не на `CUTOFF`.", "Петля стоит стеной, и бочку не слышно: на треке `SOURCE` `OFF`."],
+   "more": ["Дай аккорду в паттерне 8 `LENGTH` 12: он начнёт сходиться с бочкой раз в три такта.", "В индастриале поставь малому на девятом шаге `RATCHET` `X4`.", "Добавь в шранце бочку на шаг 15 с условием `4:4`: раз в четыре такта машина споткнётся."],
+   "takes": {"broken": "Индастриал, ломано", "straight": "Шранц, прямо", "result": "Четыре такта одного, четыре другого"}
+  },
+  "es": {
+   "title": "Industrial y schranz",
+   "short": "Los mismos sonidos dos veces: primero el bombo tropieza, luego pega recto. Dos estilos separados por diez teclas.",
+   "goal": "Montar una máquina pesada con seis sonidos y sacar de ella dos patrones: industrial roto y schranz recto.",
+   "lead": "El industrial y el schranz se construyen con el mismo hierro: un bombo saturado, un bajo sucio, un acorde troceado. Lo que cambia es dónde caen los golpes. En el industrial la máquina cojea. En el schranz corre, y corre mucho rato, porque todo se sostiene en un bucle que apenas cambia.",
+   "result": "Ocho compases: cuatro rotos y cuatro rectos. Los sonidos, el bajo y el acorde no se mueven ni un paso; solo han cambiado de sitio el bombo y la caja. Mide −14 LUFS.",
+   "steps": {
+    "kick": {
+     "h": "Un bombo que cojea",
+     "t": "152 BPM. `I HIRNYK` queda casi en la, `DECAY` 35 para que los golpes no se peguen entre sí, `DRIVE` 100. Cinco golpes por compás a distancias de 3, 3, 4, 3 y 3: cuesta contar los tiempos, pero el dibujo es igual en cada compás y el cuerpo se lo aprende pronto."
+    },
+    "iron": {
+     "h": "Hierro",
+     "t": "Una sola caja en todo el compás, en el paso nueve: así el compás parece el doble de lento. El RING HAT golpea a retazos, como una cadena contra un raíl. El charles cerrado marca sin descanso, y `VELOCITY` 70 lo mantiene vivo."
+    },
+    "gallop": {
+     "h": "El galope",
+     "t": "6-OP FM 1, `I HRODIVKA`, en la. Dos semicorcheas antes de cada tiempo, ocho notas por compás: ta-dam, ta-dam. `DRIVE` 95 convierte el bajo en un chirrido, `SUB` a 40 deja algo de peso debajo. El galope va recto y el bombo va roto, así que se enganchan uno con otro."
+    },
+    "chord": {
+     "h": "Un acorde troceado",
+     "t": "STRING MCH, `I NEVELSKE`. Su acorde lleva una cuarta en lugar de la tercera: ni menor ni mayor, pura tensión. Cinco golpes cortos. `ENV AMT` 50 abre el filtro en cada uno y el LFO mueve `CUTOFF`, así que los trozos cambian de color todo el tiempo. Un bucle así es lo que sostiene el schranz durante horas."
+    },
+    "mix": {
+     "h": "Los graves, aparte",
+     "t": "Bajo y bombo sin `SEND`, bombo 90, caja 80. Los charles bajan hasta 40 y 45: a esta velocidad se notan aunque estén bajos, y si están altos simplemente cortan."
+    },
+    "pump": {
+     "h": "Todos se inclinan ante el bombo",
+     "t": "Sidechain desde `D1` en el acorde, 85 %, y en el bajo, 88 %. El bajo lleva además un `RELEASE` de 60 ms, porque aquí un paso dura 99 ms. Ahora el bucle respira al ritmo del bombo, sea cual sea ese ritmo. Recuérdalo, hará falta dentro de un minuto."
+    },
+    "master": {
+     "h": "La prensa",
+     "t": "Una sala a 35 para la caja, el acorde y el hierro. `DRIVE` 50, un `GAIN` de 9 dB y `GLUE` 50 lo prensan todo en un bloque. El industrial está listo. Para."
+    },
+    "straight": {
+     "h": "El mismo metal, recto",
+     "t": "Copia el patrón 7 en el 8: las notas y el sidechain viajan con él, los sonidos y el mezclador ya son comunes. Pulsa [[OCT+]] dos veces: la primera, la FM-1 te pregunta. Ahora quita cuatro bombos sueltos y pon tres en los tiempos. La caja pasa del paso nueve al cinco y al trece. Nada más. Ahora el galope empuja cada golpe, el sidechain bombea parejo, y esto es schranz. Compáralos."
+    },
+    "switch": {
+     "h": "El cambio",
+     "t": "Cuatro compases rotos, cuatro rectos. El patrón espera al final del compás, así que no se oye la costura. En una pista es el drop más barato que hay: la gente había perdido el tiempo fuerte, y aquí está otra vez."
+    }
+   },
+   "mistakes": ["El patrón 8 se ha quedado vacío: `PASTE INTO 8? OCT+ AGAIN` es una pregunta, y hay que pulsar [[OCT+]] otra vez sin soltar [[HOME]].", "El acorde aúlla y se sale de su nota: el LFO está en `PITCH` y no en `CUTOFF`.", "El bucle se planta como un muro y tapa el bombo: la pista tiene `SOURCE` en `OFF`."],
+   "more": ["Dale al acorde del patrón 8 un `LENGTH` de 12: coincidirá con el bombo una vez cada tres compases.", "En el industrial, pon la caja del paso nueve en `RATCHET` `X4`.", "Añade en el schranz un bombo en el paso 15 con la condición `4:4`: cada cuatro compases la máquina tropieza."],
+   "takes": {"broken": "Industrial, roto", "straight": "Schranz, recto", "result": "Cuatro compases de uno y cuatro del otro"}
+  }
+ }
+}

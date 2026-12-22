@@ -1,0 +1,231 @@
+{
+ "n": 44,
+ "level": 5,
+ "minutes": 25,
+ "hard": 3,
+ "bpm": 130,
+ "key": "A minor",
+ "from": null,
+ "steps": [
+  {
+   "id": "straight",
+   "do": ["[HOME] W7 = PATTERN 7", "K1 +10 = TEMPO 130", "SELECT +4 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +7 = PRESET I LYMAN", "EDIT = PAGE DRUM, 1 OF 4", "K1 +4 = TUNE -3", "K2 +15 = DECAY 72", "SEQ = STEP ON", "W1 W5 W9 W13 = STEP 13 C2", "PLAY = PLAY", "B6 = D2 SNARE", "PRESET +7 = PRESET I YALTA", "W5 W13 = STEP 13 G3"]
+  },
+  {"id": "broken", "do": ["B5 = D1 SYN KICK", "W5 W9 W13 = STEP 13 OFF", "W4 W11 = STEP 11 C2", "W8 = STEP 8 C2", "[W8 EDIT] K3 +2 = COND 2:2", "wait 4 bars", "shot"]},
+  {"id": "hats", "do": ["B7 = D3 HI-HAT", "PRESET +7 = PRESET I SPIRNE", "W1 W3 W5 W7 W8 W9 W11 W13 W15 W16 = STEP 16 C4", "ARP = PAGE RANDOM, 3 OF 3", "K2 +70 = VELOCITY 70%", "wait 2 bars"]},
+  {
+   "id": "bass",
+   "do": ["HOME SELECT -5 = S2 VA VCF", "OCT- = OCTAVE -1", "ALGORITHM +1 = ALGO PHASE DIST", "PRESET +5 = PRESET C SYDOROVE", "W3 SEQ = STEP ON", "W1 W3 W4 W7 W10 W11 W14 W16 = STEP 16 A2", "[W4] K1 +12 = NOTE A3", "[W14] K1 +12 = NOTE A3", "[W11] K1 +3 = NOTE C3", "[W16] K1 -2 = NOTE G2", "wait 2 bars", "shot"]
+  },
+  {"id": "weight", "do": ["[EDIT] SELECT +5 = PAGE SUB, 6 OF 8", "K1 +60 = LEVEL 100", "SEL = PAGE MIXER, 1 OF 5", "SEL = PAGE PAN, 2 OF 5", "SEL = PAGE FILTER, 3 OF 5", "SEL = PAGE SIDECHAIN, 4 OF 5", "K1 +5 = SOURCE D1", "K4 -10 = RELEASE 100 MS", "wait 2 bars"]},
+  {
+   "id": "strings",
+   "do": ["HOME SELECT +1 = S3 CHORDS", "ALGORITHM -8 = ALGO STRING MCH", "PRESET +5 = PRESET C NEVELSKE", "W3 SEQ = STEP ON", "W1 = STEP 1 A2", "[W1] K3 +14 = DURATION 15", "[SEQ] K3 +1 = DOUBLE 32", "OCT+ = PAGE 2", "[W1] K1 -4 = NOTE F2", "EDIT = PAGE OSC, 1 OF 10", "[W1] K3 +45 = LOCK CHORD 85", "wait 4 bars"]
+  },
+  {"id": "robot", "do": ["HOME SELECT +1 = S4 STRING", "ALGORITHM -4 = ALGO SPEECH", "PRESET +7 = PRESET I RAISKE", "EDIT = PAGE OSC, 1 OF 8", "K2 -55 = PHONEME UKRAINE", "W3 SEQ = STEP ON", "OCT- = PAGE 1", "W13 = STEP 13 A2", "[W13 EDIT] K3 +2 = COND 2:2", "wait 2 bars"]},
+  {"id": "mix", "do": ["SEL = PAGE MIXER, 1 OF 5", "SELECT +3 = D3 HI-HAT", "K1 -45 = VOL D3 55", "SELECT -1 = D2 SNARE", "K1 -25 = VOL D2 75", "SELECT -1 = D1 SYN KICK", "K2 -100 = SEND D1 0%", "SELECT -3 = S2 PHASE DIST", "K2 -100 = SEND S2 0%", "SELECT +1 = S3 STRING MCH", "K1 -35 = VOL S3 65", "shot 1500"]},
+  {"id": "master", "do": ["FX = PAGE HALL, 1 OF 6", "K1 +30 = AMOUNT 30", "K2 -15 = TIME 25", "[FX] SELECT +3 = PAGE MASTER, 4 OF 6", "K1 +45 = DRIVE 45", "K4 +18 = GAIN +9 DB", "PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {"four": {"after": "master", "do": ["SEQ", "B5", "W4 W8 W11", "W5 W9 W13"], "bars": 4}, "result": {"after": "master", "bars": 4}},
+ "compare": [["four", "result"]],
+ "tries": [
+  {"after": "broken", "do": ["W9 = STEP 9 C2", "W9 = STEP 9 OFF", "W14 = STEP 14 C2", "[W14 EDIT] K3 +9 = COND 4:4"]},
+  {"after": "robot", "do": ["EDIT = PAGE OSC, 1 OF 8", "K2 +100 = PHONEME DEVELOPMENT"]},
+  {"after": "robot", "do": ["PRESET +1 = PRESET INIT", "PRESET -1 = PRESET I RAISKE", "EDIT = PAGE OSC, 1 OF 8", "K2 -1 = PHONEME GRAVCODE", "K2 -54 = PHONEME UKRAINE"]},
+  {"after": "master", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B7 = D3 HI-HAT", "[W16 EDIT] K2 +3 = RATCHET X4"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Детройтське електро",
+   "short": "Зламана бочка, бас, що стрибає на октаву, холодні струнні й робот, який говорить.",
+   "goal": "Зібрати електро, де машини грають сухо й точно, а сум дають два акорди струнних.",
+   "lead": "Електро стоїть між фанком і заводом. Барабанів тут мало, але бочка ніколи не йде рівно, і саме ця дірка на третій долі змушує рухатися. Бас грає, як голос, струнні холодні, а десь у кутку озивається робот. Почнемо з рівного біту і зламаємо його власними руками.",
+   "result": "Два такти машинного фанку в ля мінорі. Бочка довга й настроєна на той самий тон, що й бас, малий тримає другу й четверту долі, струнні змінюють один звук в акорді, і від цього стає сумно. Гучність −14 LUFS.",
+   "steps": {
+    "straight": {
+     "h": "Спершу рівно",
+     "t": "130 BPM, бочка `I LYMAN` на кожну долю, малий `I YALTA` на другу й четверту. `TUNE` −3 ставить бочку на ля, `DECAY` на 15 довше дає їй хвіст, майже як у старої драм-машини. Поки це техно. Послухай і запам'ятай."
+    },
+    "broken": {
+     "h": "А тепер зламаємо",
+     "t": "Прибираємо бочки на п'ятому, дев'ятому й тринадцятому кроках і ставимо на четвертий та одинадцятий. Третя доля порожня, малий лишився сам, і тіло саме шукає, куди ступити. Крок 8 з умовою `2:2` додає спотикання в кожному другому такті."
+    },
+    "hats": {
+     "h": "Сухий годинник",
+     "t": "Короткий хет `I SPIRNE` вісімками, а перед третьою долею й перед новим тактом по одній зайвій шістнадцятій. `VELOCITY` 70 робить удари нерівними. Відкритого хета тут немає: електро сухе."
+    },
+    "bass": {
+     "h": "Бас, що говорить",
+     "t": "`C SYDOROVE` на рушії PHASE DIST, звук дешевих синтезаторів вісімдесятих. Ля внизу, на четвертому й чотирнадцятому кроках те саме ля октавою вище, і ще дві прохідні: до на одинадцятому, соль на шістнадцятому. Стрибок на октаву це і є електро."
+    },
+    "weight": {
+     "h": "Бруд і місце",
+     "t": "`DRIVE` 60 робить бас щільнішим. Саб у цьому пресеті вже є. `SOURCE` `D1` з `RELEASE` 100 мс: бочка й бас б'ють разом на першому, четвертому й одинадцятому кроках, і бас поступається їй на мить."
+    },
+    "strings": {
+     "h": "Холодні струнні",
+     "t": "Рушій STRING MCH, довгий септакорд ля мінор. Доріжку подвоюємо, і в другому такті основа сходить на фа, а `CHORD` 85 робить акорд великим мажорним. Три звуки з чотирьох лишилися на місці: змінилося тільки соль на фа. Так смуток робиться одним пальцем."
+    },
+    "robot": {
+     "h": "Робот",
+     "t": "Рушій SPEECH вміє слова, екран називає їх, поки крутиш [[K2]]. Наш робот каже `UKRAINE`, раз на два такти, на четвертій долі. Умова `2:2` стереже, щоб він не набрид."
+    },
+    "mix": {
+     "h": "Кожному своє місце",
+     "t": "Хет 55, малий 75, струнні 65, робот і низ на 100. `SEND` бочки й баса на 0, бо зал тут маленький і бруднити його низом не треба."
+    },
+    "master": {
+     "h": "Мала кімната",
+     "t": "`HALL` 30 з `TIME` 25: коротка бетонна кімната замість собору. `DRIVE` 45, це багато, але електро таке любить. Порівняй два записи: звуки ті самі, гучність та сама, інші лише три кроки бочки."
+    }
+   },
+   "mistakes": ["Біт однаково марширує: десь лишилася бочка на дев'ятому кроці. Третя доля в електро порожня.", "Струнні двічі грають один акорд: ти змінив крок 1, а не 17. На другу сторінку веде [[OCT+]].", "SPEECH раптом став іншим рушієм: одне клацання [[PRESET]] зайве, і список пішов далі. Поверни на одне назад до `I RAISKE` і вибери слово знову."],
+   "more": ["Крути [[K2]] робота далі: він знає ще `WIN`, `GRAVCODE` і `DEVELOPMENT`.", "Дай хету на кроці 16 `RATCHET` `X4`: чотири удари замість одного, як тріскачка.", "Постав бочку на крок 14 з умовою `4:4`: раз на чотири такти вона проб'є дріб перед новою фразою."],
+   "takes": {"four": "Бочка рівно", "result": "Бочка зламана"}
+  },
+  "en": {
+   "title": "Detroit electro",
+   "short": "A broken kick, a bass that jumps an octave, cold strings and a robot that speaks.",
+   "goal": "Build an electro track where the machines play dry and exact, and two chords of strings bring the sadness.",
+   "lead": "Electro stands between funk and the factory. There are few drums, but the kick never walks straight, and the hole it leaves on the third beat is what makes you move. The bass plays like a voice, the strings are cold, and somewhere in a corner a robot answers. We start with a straight beat and break it with our own hands.",
+   "result": "Two bars of machine funk in A minor. The kick is long and tuned to the same note as the bass, the snare holds beats two and four, the strings change one single note of their chord, and that is what makes it sad. It measures −14 LUFS.",
+   "steps": {
+    "straight": {
+     "h": "Straight first",
+     "t": "130 BPM, the kick `I LYMAN` on every beat, the snare `I YALTA` on two and four. `TUNE` −3 puts the kick on A, and 15 more of `DECAY` gives it a tail, much like an old drum machine's. For now this is techno. Listen and remember it."
+    },
+    "broken": {
+     "h": "Now break it",
+     "t": "Take the kicks off steps five, nine and thirteen and put them on four and eleven. The third beat is empty, the snare stands alone, and your body looks for a place to step by itself. Step 8 with the condition `2:2` adds a stumble to every second bar."
+    },
+    "hats": {
+     "h": "A dry clock",
+     "t": "The short hat `I SPIRNE` in eighths, with one extra sixteenth before the third beat and one before the new bar. `VELOCITY` at 70 makes the hits uneven. No open hat here: electro is dry."
+    },
+    "bass": {
+     "h": "A bass that talks",
+     "t": "`C SYDOROVE` on the PHASE DIST engine, the sound of the cheap synthesizers of the eighties. A at the bottom, the same A an octave higher on steps four and fourteen, and two passing notes: C on eleven, G on sixteen. That octave jump is electro itself."
+    },
+    "weight": {
+     "h": "Dirt and room",
+     "t": "`DRIVE` at 60 makes the bass denser. This preset already has its sub. `SOURCE` `D1` with a `RELEASE` of 100 ms: kick and bass strike together on steps one, four and eleven, and there the bass gives way for a moment."
+    },
+    "strings": {
+     "h": "Cold strings",
+     "t": "The STRING MCH engine, one long A minor seventh. Double the track, and in the second bar the root goes down to F while `CHORD` 85 makes it a major seventh. Three of the four notes stay where they were: only the G has become an F. That is sadness made with one finger."
+    },
+    "robot": {
+     "h": "The robot",
+     "t": "The SPEECH engine knows words, and the screen names them as you turn [[K2]]. Ours says `UKRAINE`, once in two bars, on the fourth beat. The condition `2:2` keeps it from becoming a nuisance."
+    },
+    "mix": {
+     "h": "A place for everyone",
+     "t": "Hat 55, snare 75, strings 65, the robot and the low end at 100. `SEND` of kick and bass to 0: the room is small here, no need to dirty it with lows."
+    },
+    "master": {
+     "h": "A small room",
+     "t": "`HALL` 30 with a `TIME` of 25: a short concrete room and not a cathedral. `DRIVE` 45 is a lot, but electro likes it. Compare the two recordings: the same sounds, equally loud, and only the steps of the kick differ."
+    }
+   },
+   "mistakes": ["The beat marches all the same: a kick was left on step nine. In electro the third beat is empty.", "The strings play one chord twice: you changed step 1, not step 17. [[OCT+]] takes you to the second page.", "SPEECH has suddenly turned into another engine: one click too many on [[PRESET]], and the list ran on. Go back by one to `I RAISKE` and choose the word again."],
+   "more": ["Turn the robot's [[K2]] further: it also knows `WIN`, `GRAVCODE` and `DEVELOPMENT`.", "Give the hat on step 16 a `RATCHET` of `X4`: four strokes for one, like a rattle.", "Put a kick on step 14 with the condition `4:4`: once in four bars it drums you into the next phrase."],
+   "takes": {"four": "The kick straight", "result": "The kick broken"}
+  },
+  "ru": {
+   "title": "Детройтское электро",
+   "short": "Сломанная бочка, бас, который прыгает на октаву, холодные струнные и робот, который говорит.",
+   "goal": "Собрать электро, где машины играют сухо и точно, а печаль дают два аккорда струнных.",
+   "lead": "Электро стоит между фанком и заводом. Барабанов здесь мало, но бочка никогда не идёт ровно, и именно эта дыра на третьей доле заставляет двигаться. Бас играет, как голос, струнные холодные, а где-то в углу отзывается робот. Начнём с ровного бита и сломаем его своими руками.",
+   "result": "Два такта машинного фанка в ля миноре. Бочка длинная и настроена на тот же тон, что и бас, малый держит вторую и четвёртую доли, струнные меняют один звук в аккорде, и от этого становится грустно. Громкость −14 LUFS.",
+   "steps": {
+    "straight": {
+     "h": "Сначала ровно",
+     "t": "130 BPM, бочка `I LYMAN` на каждую долю, малый `I YALTA` на вторую и четвёртую. `TUNE` −3 ставит бочку на ля, `DECAY` на 15 длиннее даёт ей хвост, почти как у старой драм-машины. Пока это техно. Послушай и запомни."
+    },
+    "broken": {
+     "h": "А теперь сломаем",
+     "t": "Убираем бочки на пятом, девятом и тринадцатом шагах и ставим на четвёртый и одиннадцатый. Третья доля пуста, малый остался один, и тело само ищет, куда ступить. Шаг 8 с условием `2:2` добавляет спотыкание в каждом втором такте."
+    },
+    "hats": {
+     "h": "Сухие часы",
+     "t": "Короткий хэт `I SPIRNE` восьмыми, а перед третьей долей и перед новым тактом по одной лишней шестнадцатой. `VELOCITY` 70 делает удары неровными. Открытого хэта здесь нет: электро сухое."
+    },
+    "bass": {
+     "h": "Бас, который говорит",
+     "t": "`C SYDOROVE` на движке PHASE DIST, звук дешёвых синтезаторов восьмидесятых. Ля внизу, на четвёртом и четырнадцатом шагах то же ля октавой выше, и ещё две проходящие: до на одиннадцатом, соль на шестнадцатом. Прыжок на октаву это и есть электро."
+    },
+    "weight": {
+     "h": "Грязь и место",
+     "t": "`DRIVE` 60 делает бас плотнее. Саб в этом пресете уже есть. `SOURCE` `D1` с `RELEASE` 100 мс: бочка и бас бьют вместе на первом, четвёртом и одиннадцатом шагах, и бас на мгновение уступает ей."
+    },
+    "strings": {
+     "h": "Холодные струнные",
+     "t": "Движок STRING MCH, длинный септаккорд ля минор. Дорожку удваиваем, и во втором такте основа сходит на фа, а `CHORD` 85 делает аккорд большим мажорным. Три звука из четырёх остались на месте: только соль стало фа. Так печаль делается одним пальцем."
+    },
+    "robot": {
+     "h": "Робот",
+     "t": "Движок SPEECH знает слова, экран называет их, пока крутишь [[K2]]. Наш робот говорит `UKRAINE`, раз в два такта, на четвёртой доле. Условие `2:2` следит, чтобы он не надоел."
+    },
+    "mix": {
+     "h": "Каждому своё место",
+     "t": "Хэт 55, малый 75, струнные 65, робот и низ на 100. `SEND` бочки и баса на 0, потому что зал здесь маленький и пачкать его низом не нужно."
+    },
+    "master": {
+     "h": "Маленькая комната",
+     "t": "`HALL` 30 с `TIME` 25: короткая бетонная комната вместо собора. `DRIVE` 45, это много, но электро такое любит. Сравни две записи: звуки те же, громкость та же, другие только шаги бочки."
+    }
+   },
+   "mistakes": ["Бит всё равно марширует: где-то осталась бочка на девятом шаге. Третья доля в электро пустая.", "Струнные дважды играют один аккорд: ты изменил шаг 1, а не 17. На вторую страницу ведёт [[OCT+]].", "SPEECH вдруг стал другим движком: один лишний щелчок [[PRESET]], и список пошёл дальше. Поверни на один назад до `I RAISKE` и выбери слово снова."],
+   "more": ["Крути [[K2]] робота дальше: он знает ещё `WIN`, `GRAVCODE` и `DEVELOPMENT`.", "Дай хэту на шаге 16 `RATCHET` `X4`: четыре удара вместо одного, как трещотка.", "Поставь бочку на шаг 14 с условием `4:4`: раз в четыре такта она пробьёт дробь перед новой фразой."],
+   "takes": {"four": "Бочка ровно", "result": "Бочка сломана"}
+  },
+  "es": {
+   "title": "Electro de Detroit",
+   "short": "Un bombo roto, un bajo que salta una octava, cuerdas frías y un robot que habla.",
+   "goal": "Montar un electro en el que las máquinas tocan secas y exactas, y dos acordes de cuerdas ponen la tristeza.",
+   "lead": "El electro vive entre el funk y la fábrica. Hay poca batería, pero el bombo nunca camina recto, y el hueco que deja en el tercer tiempo es lo que te hace moverte. El bajo toca como una voz, las cuerdas son frías y en algún rincón contesta un robot. Empezamos con un ritmo recto y lo rompemos con las manos.",
+   "result": "Dos compases de funk de máquinas en la menor. El bombo es largo y está afinado en la misma nota que el bajo, la caja sostiene los tiempos dos y cuatro, y las cuerdas cambian una sola nota del acorde: de ahí viene la tristeza. Mide −14 LUFS.",
+   "steps": {
+    "straight": {
+     "h": "Primero, recto",
+     "t": "130 BPM, el bombo `I LYMAN` en cada tiempo y la caja `I YALTA` en el dos y el cuatro. `TUNE` −3 pone el bombo en la, y 15 más de `DECAY` le dan cola, casi como la de una caja de ritmos antigua. De momento esto es techno. Escúchalo y recuérdalo."
+    },
+    "broken": {
+     "h": "Y ahora se rompe",
+     "t": "Quita los bombos de los pasos cinco, nueve y trece y ponlos en el cuatro y el once. El tercer tiempo queda vacío, la caja se queda sola y el cuerpo busca por su cuenta dónde pisar. El paso 8 con la condición `2:2` añade un tropiezo cada dos compases."
+    },
+    "hats": {
+     "h": "Un reloj seco",
+     "t": "El charles corto `I SPIRNE` en corcheas, con una semicorchea de más antes del tercer tiempo y otra antes del compás nuevo. `VELOCITY` a 70 vuelve desiguales los golpes. Aquí no hay charles abierto: el electro es seco."
+    },
+    "bass": {
+     "h": "Un bajo que habla",
+     "t": "`C SYDOROVE`, del motor PHASE DIST: el sonido de los sintetizadores baratos de los ochenta. La abajo, el mismo la una octava más arriba en los pasos cuatro y catorce, y dos notas de paso: do en el once, sol en el dieciséis. Ese salto de octava es el electro."
+    },
+    "weight": {
+     "h": "Suciedad y sitio",
+     "t": "`DRIVE` a 60 hace el bajo más denso. Este preset ya trae su subgrave. `SOURCE` `D1` con un `RELEASE` de 100 ms: bombo y bajo golpean juntos en los pasos uno, cuatro y once, y ahí el bajo cede un instante."
+    },
+    "strings": {
+     "h": "Cuerdas frías",
+     "t": "El motor STRING MCH y un largo la menor con séptima. Dobla la pista: en el segundo compás la raíz baja a fa y `CHORD` 85 convierte el acorde en mayor con séptima mayor. Tres de las cuatro notas siguen en su sitio: solo el sol se ha vuelto fa. Así se hace la tristeza con un dedo."
+    },
+    "robot": {
+     "h": "El robot",
+     "t": "El motor SPEECH sabe palabras, y la pantalla las nombra mientras giras [[K2]]. El nuestro dice `UKRAINE`, una vez cada dos compases, en el cuarto tiempo. La condición `2:2` evita que canse."
+    },
+    "mix": {
+     "h": "Un sitio para cada uno",
+     "t": "Charles 55, caja 75, cuerdas 65; el robot y los graves, en 100. `SEND` de bombo y bajo a 0: aquí la sala es pequeña y no hace falta ensuciarla con graves."
+    },
+    "master": {
+     "h": "Una sala pequeña",
+     "t": "`HALL` 30 con `TIME` 25: una habitación corta de hormigón y no una catedral. `DRIVE` a 45 es mucho, pero al electro le gusta. Compara las dos grabaciones: los mismos sonidos, igual de fuertes, y solo cambian los pasos del bombo."
+    }
+   },
+   "mistakes": ["El ritmo sigue desfilando: ha quedado un bombo en el paso nueve. En el electro el tercer tiempo está vacío.", "Las cuerdas tocan dos veces el mismo acorde: has cambiado el paso 1 y no el 17. A la segunda página se va con [[OCT+]].", "SPEECH se ha convertido de pronto en otro motor: un clic de más en [[PRESET]] y la lista ha seguido. Vuelve uno atrás hasta `I RAISKE` y elige la palabra de nuevo."],
+   "more": ["Sigue girando el [[K2]] del robot: también sabe `WIN`, `GRAVCODE` y `DEVELOPMENT`.", "Dale al charles del paso 16 un `RATCHET` `X4`: cuatro golpes en vez de uno, como una carraca.", "Pon un bombo en el paso 14 con la condición `4:4`: una vez cada cuatro compases redobla antes de la frase nueva."],
+   "takes": {"four": "El bombo, recto", "result": "El bombo, roto"}
+  }
+ }
+}

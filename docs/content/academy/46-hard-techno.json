@@ -1,0 +1,232 @@
+{
+ "n": 46,
+ "level": 5,
+ "minutes": 25,
+ "hard": 3,
+ "bpm": 148,
+ "key": "G sharp minor",
+ "from": null,
+ "steps": [
+  {"id": "kick", "do": ["[HOME] W7 = PATTERN 7", "K1 +28 = TEMPO 148", "SELECT +4 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +5 = PRESET C LYMAN", "SEQ = STEP ON", "W1 W5 W9 W13 = STEP 13 C2", "PLAY = PLAY", "wait 2 bars"]},
+  {"id": "drive", "do": ["PRESET +2 = PRESET I LYMAN", "EDIT = PAGE DRUM, 1 OF 4", "K1 +2 = TUNE -4", "K2 +8 = DECAY 65", "[EDIT] SELECT +1 = PAGE SHAPE, 2 OF 4", "K3 +29 = DRIVE 100", "wait 2 bars", "shot"]},
+  {
+   "id": "rumble",
+   "do": ["HOME SELECT -3 = S2 VA VCF", "OCT- = OCTAVE -1", "PRESET +6 = PRESET I MAIORSK", "B2 SEQ = STEP ON", "W2 W3 W4 W6 W7 W8 W10 W11 W12 W14 W15 W16 = STEP 16 G#2", "[EDIT] SELECT +5 = PAGE CHARACTER, 6 OF 9", "K1 +40 = DRIVE 75", "[EDIT] SELECT +1 = PAGE SUB, 7 OF 9", "K1 +100 = LEVEL 100", "wait 2 bars"]
+  },
+  {"id": "breath", "do": ["SEL = PAGE MIXER, 1 OF 5", "SEL = PAGE PAN, 2 OF 5", "SEL = PAGE FILTER, 3 OF 5", "SEL = PAGE SIDECHAIN, 4 OF 5", "K1 +5 = SOURCE D1", "K2 +13 = DEPTH 88%", "K4 -14 = RELEASE 60 MS", "wait 2 bars", "shot"]},
+  {"id": "stab", "do": ["HOME SELECT +2 = S4 STRING", "OCT+ = OCTAVE +0", "ALGORITHM -9 = ALGO FM 2-OP", "PRESET +7 = PRESET I PISKY", "B2 SEQ = STEP ON", "W4 W7 W10 W15 = STEP 15 G#3", "[W15] K1 +1 = NOTE A3", "[EDIT] SELECT +4 = PAGE CHARACTER, 5 OF 8", "K1 +50 = DRIVE 100", "wait 2 bars"]},
+  {"id": "steel", "do": ["HOME SELECT -1 = S3 CHORDS", "ALGORITHM +6 = ALGO MODAL", "PRESET +7 = PRESET I KARLIVKA", "B2 SEQ = STEP ON", "W5 W10 = STEP 10 G#3", "[SEQ] W12 = LENGTH 12", "wait 3 bars"]},
+  {
+   "id": "tops",
+   "do": ["B6 = D2 SNARE", "PRESET +7 = PRESET I YALTA", "W5 W13 = STEP 13 G3", "B8 = D4 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +10 = PRESET I KAMIANKA", "W3 W7 W11 W15 = STEP 15 C4", "B7 = D3 HI-HAT", "PRESET +7 = PRESET I SPIRNE", "W1 W2 W3 W4 W5 W6 W7 W8 W9 W10 W11 W12 W13 W14 W15 W16 = STEP 16 C4", "ARP = PAGE RANDOM, 3 OF 3", "K2 +60 = VELOCITY 60%", "wait 2 bars"]
+  },
+  {
+   "id": "mix",
+   "do": ["SEL = PAGE MIXER, 1 OF 5", "K1 -55 = VOL D3 45", "SELECT +1 = D4 RING HAT", "K1 -50 = VOL D4 50", "SELECT -2 = D2 SNARE", "K1 -40 = VOL D2 60", "SELECT -1 = D1 SYN KICK", "K2 -100 = SEND D1 0%", "SELECT -1 = S4 FM 2-OP", "K1 -28 = VOL S4 72", "SELECT -1 = S3 MODAL", "K1 -45 = VOL S3 55", "SELECT -1 = S2 VA VCF", "K2 -100 = SEND S2 0%"]
+  },
+  {"id": "master", "do": ["FX = PAGE HALL, 1 OF 6", "K1 +30 = AMOUNT 30", "[FX] SELECT +3 = PAGE MASTER, 4 OF 6", "K1 +55 = DRIVE 55", "K4 +20 = GAIN +10 DB", "PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {"soft": {"after": "kick", "bars": 2}, "hard": {"after": "drive", "bars": 2}, "result": {"after": "master", "bars": 6}},
+ "compare": [["soft", "hard"]],
+ "tries": [
+  {"after": "drive", "do": ["[EDIT] SELECT -1 = PAGE DRUM, 1 OF 4", "K2 +20 = DECAY 85"]},
+  {"after": "breath", "do": ["K1 -5 = SOURCE OFF"]},
+  {"after": "stab", "do": ["SEQ = PAGE SEQ, 1 OF 4", "[W15] K1 -1 = NOTE G#3", "[W15] K1 +1 = NOTE A3", "[W15 EDIT] K3 +2 = COND 2:2"]},
+  {"after": "tops", "do": ["SEQ = PAGE SEQ, 1 OF 4", "[W16 EDIT] K2 +2 = RATCHET X3"]},
+  {"after": "master", "do": ["[FX] SELECT +1 = PAGE GLUE, 5 OF 6", "K1 +35 = GLUE 35"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Хард-техно",
+   "short": "Бочка, перевантажена до межі, гуркіт у трьох шістнадцятих після неї і стеб, що спирається на чужу ноту.",
+   "goal": "Зробити хард-техно, у якому низ б'є важко, але кожен удар бочки лишається окремим.",
+   "lead": "На 148 ударах на хвилину часу на красу немає. Усе тримає бочка, і питання лише в тому, чим заповнити чотири десяті секунди між ударами. Відповідь складу: гуркотом, який вдихає разом із бочкою. Хочеш жорсткіше, не роби гучніше. Роби брудніше й коротше.",
+   "result": "Шість тактів. Бочка на соль-дієз, під нею гуркіт на тій самій ноті, стеб трійками проти чотирьох і удари по залізу, що сходяться з бочкою раз на три такти. Гучність −14 LUFS.",
+   "steps": {
+    "kick": {
+     "h": "Чемна бочка",
+     "t": "148 BPM і чиста `C LYMAN`. Вона низька й кругла, і в хаусі була б на місці. Тут її з'їсть перший же бас. Послухай два такти, потім порівняємо."
+    },
+    "drive": {
+     "h": "Бочка, яка б'є",
+     "t": "`I LYMAN` має той самий низ, але більше тіла й клацання. `DRIVE` 100 перевантажує її: синус обростає обертонами, і бочку чути навіть там, де немає сабвуфера. `TUNE` −4 ставить її на соль-дієз. Гучність майже та сама, а удар інший."
+    },
+    "rumble": {
+     "h": "Гуркіт",
+     "t": "`I MAIORSK` у трьох шістнадцятих після кожної бочки, теж соль-дієз. `DRIVE` 75, `SUB` 100. Зараз це каша: бас і бочка тягнуть один низ, і удару майже не видно. Так і має бути, виправимо далі."
+    },
+    "breath": {
+     "h": "Гуркіт вдихає",
+     "t": "`SOURCE` `D1`, `DEPTH` 88 %, `RELEASE` 60 мс. Шістнадцята тут триває 101 мс: бас зникає під ударом і встигає повернутися до наступної ноти. Тепер низ пульсує, а бочка стоїть окремо. Це і є рамбл."
+    },
+    "stab": {
+     "h": "Стеб трійками",
+     "t": "FM-удар `I PISKY` на четвертому, сьомому й десятому кроках: кожні три кроки проти чотирьох у бочки. Останній, на п'ятнадцятому, на пів тону вище. Ля в соль-дієз мінорі звучить як загроза, і такт закінчується на ній. `DRIVE` 100 додає зубів."
+    },
+    "steel": {
+     "h": "Удари по залізу",
+     "t": "Рушій MODAL рахує, як дзвенить метал. Два удари на доріжці в 12 кроків: із бочкою вони сходяться лише раз на три такти. Слухай, як удар щоразу падає на інше місце."
+    },
+    "tops": {
+     "h": "Верхи",
+     "t": "Малий на другу й четверту долі, відкритий RING HAT між бочками, закритий хет на кожному кроці. `VELOCITY` 60 додає нерівності. Зараз верхів забагато, і це видно в наступному кроці."
+    },
+    "mix": {
+     "h": "Залиш місце удару",
+     "t": "Закритий хет 45, відкритий 50, малий 60, стеб 72, залізо 55. Бочка й гуркіт на 100, без `SEND`. Важким мікс робить різниця між низом і рештою, а не гучність решти."
+    },
+    "master": {
+     "h": "Склад",
+     "t": "Зал 30 для малого, заліза й хетів. `DRIVE` 55 стискає все в один кулак, `GAIN` піднімає на 10 дБ. Перевір себе: якщо бочку можна порахувати пальцем, мікс удався."
+    }
+   },
+   "mistakes": ["Низ гуде без перерви: `SOURCE` стоїть на `OFF`, і гуркіт не вдихає.", "Хочеться довшої бочки, і `DECAY` доходить до 85. Її хвіст накриває гуркіт, і замість двох звуків лишається один.", "Стеб звучить безпечно: остання нота лишилася `NOTE G#3`. Підніми її на пів тону."],
+   "more": ["Дай п'ятнадцятому кроку стеба умову `2:2`: загроза прийде лише в кожному другому такті.", "Постав хету на кроці 16 `RATCHET` `X3`.", "Відкрий `GLUE` і поверни до 35: компресор притисне мікс, коли б'є бочка."],
+   "takes": {"soft": "Чиста бочка", "hard": "Бочка з перевантаженням", "result": "Готове хард-техно"}
+  },
+  "en": {
+   "title": "Hard techno",
+   "short": "A kick driven to the limit, a rumble on the three sixteenths behind it and a stab that leans on a strange note.",
+   "goal": "Make hard techno whose low end hits heavily while every single kick stays separate.",
+   "lead": "At 148 beats a minute there is no time for beauty. The kick holds everything, and the only question is what to put into the four tenths of a second between two hits. The warehouse answers: a rumble that breathes in with the kick. If you want it harder, don't make it louder. Make it dirtier and shorter.",
+   "result": "Six bars. A kick on G sharp, a rumble on the same note beneath it, a stab in threes against the four and blows on iron that meet the kick once in three bars. It measures −14 LUFS.",
+   "steps": {
+    "kick": {
+     "h": "A polite kick",
+     "t": "148 BPM and the clean `C LYMAN`. It is low and round, and in house it would be in its place. Here the first bass to come along will swallow it. Listen for two bars, we'll compare in a moment."
+    },
+    "drive": {
+     "h": "A kick that hits",
+     "t": "`I LYMAN` has the same bottom with more body and more click. `DRIVE` 100 overdrives it: the sine grows overtones, and you hear the kick even where there is no subwoofer. `TUNE` −4 puts it on G sharp. The level is nearly the same, the blow is another."
+    },
+    "rumble": {
+     "h": "The rumble",
+     "t": "`I MAIORSK` on the three sixteenths after each kick, also G sharp. `DRIVE` 75, `SUB` 100. For now it is mush: bass and kick pull at the same low end, and the hit can hardly be made out. That is as it should be, the next step puts it right."
+    },
+    "breath": {
+     "h": "The rumble breathes in",
+     "t": "`SOURCE` `D1`, `DEPTH` 88%, `RELEASE` 60 ms. A sixteenth lasts 101 ms here: the bass disappears under the hit and is back in time for the next note. Now the low end pulses and the kick stands apart."
+    },
+    "stab": {
+     "h": "A stab in threes",
+     "t": "The FM hit `I PISKY` on steps four, seven and ten: every three steps against the kick's four. The last one, on fifteen, is a semitone higher. In G sharp minor an A sounds like a threat, and the bar ends on it. `DRIVE` 100 gives it teeth."
+    },
+    "steel": {
+     "h": "Blows on iron",
+     "t": "The MODAL engine works out how metal rings. Two hits on a track of 12 steps: they meet the kick only once in three bars. Listen to the blow falling in another place each time."
+    },
+    "tops": {
+     "h": "The top",
+     "t": "A snare on beats two and four, an open RING HAT between the kicks, a closed hat on every step. `VELOCITY` 60 makes them uneven. There is too much top now, and the next step deals with it."
+    },
+    "mix": {
+     "h": "Leave room for the blow",
+     "t": "Closed hat 45, open hat 50, snare 60, stab 72, iron 55. Kick and rumble at 100, without `SEND`. A mix is heavy through the difference between its low end and the rest, so the rest has to step back."
+    },
+    "master": {
+     "h": "The warehouse",
+     "t": "A hall of 30 for the snare, the iron and the hats. `DRIVE` 55 clenches it all into one fist, `GAIN` lifts it by 10 dB. Test yourself: if you can count the kicks on a finger, the mix has worked."
+    }
+   },
+   "mistakes": ["The low end hums without a break: `SOURCE` is `OFF`, and the rumble does not breathe.", "You want a longer kick, and `DECAY` gets to 85. Its tail covers the rumble, and of two sounds one is left.", "The stab sounds harmless: its last note is still `NOTE G#3`. Raise it by a semitone."],
+   "more": ["Give step fifteen of the stab the condition `2:2`: the threat will come only in every second bar.", "Set the hat on step 16 to `RATCHET` `X3`.", "Open `GLUE` and turn it to 35: the compressor presses the mix down whenever the kick hits."],
+   "takes": {"soft": "The clean kick", "hard": "The kick overdriven", "result": "The finished hard techno"}
+  },
+  "ru": {
+   "title": "Хард-техно",
+   "short": "Бочка, перегруженная до предела, гул в трёх шестнадцатых после неё и стэб, который опирается на чужую ноту.",
+   "goal": "Сделать хард-техно, где низ бьёт тяжело, но каждый удар бочки остаётся отдельным.",
+   "lead": "На 148 ударах в минуту времени на красоту нет. Всё держит бочка, и вопрос только в том, чем заполнить четыре десятых секунды между ударами. Ответ склада: гулом, который вдыхает вместе с бочкой. Хочешь жёстче, не делай громче. Делай грязнее и короче.",
+   "result": "Шесть тактов. Бочка на соль-диез, под ней гул на той же ноте, стэб тройками против четырёх и удары по железу, которые сходятся с бочкой раз в три такта. Громкость −14 LUFS.",
+   "steps": {
+    "kick": {
+     "h": "Вежливая бочка",
+     "t": "148 BPM и чистая `C LYMAN`. Она низкая и круглая, и в хаусе была бы на месте. Здесь её съест первый же бас. Послушай два такта, потом сравним."
+    },
+    "drive": {
+     "h": "Бочка, которая бьёт",
+     "t": "У `I LYMAN` тот же низ, но больше тела и щелчка. `DRIVE` 100 перегружает её: синус обрастает обертонами, и бочку слышно даже там, где нет сабвуфера. `TUNE` −4 ставит её на соль-диез. Громкость почти та же, а удар другой."
+    },
+    "rumble": {
+     "h": "Гул",
+     "t": "`I MAIORSK` в трёх шестнадцатых после каждой бочки, тоже соль-диез. `DRIVE` 75, `SUB` 100. Сейчас это каша: бас и бочка тянут один низ, и удара почти не разобрать. Так и должно быть, исправим дальше."
+    },
+    "breath": {
+     "h": "Гул вдыхает",
+     "t": "`SOURCE` `D1`, `DEPTH` 88 %, `RELEASE` 60 мс. Шестнадцатая здесь длится 101 мс: бас исчезает под ударом и успевает вернуться к следующей ноте. Теперь низ пульсирует, а бочка стоит отдельно. Это и есть рамбл."
+    },
+    "stab": {
+     "h": "Стэб тройками",
+     "t": "FM-удар `I PISKY` на четвёртом, седьмом и десятом шагах: каждые три шага против четырёх у бочки. Последний, на пятнадцатом, на полтона выше. Ля в соль-диез миноре звучит как угроза, и такт кончается на ней. `DRIVE` 100 добавляет зубов."
+    },
+    "steel": {
+     "h": "Удары по железу",
+     "t": "Движок MODAL считает, как звенит металл. Два удара на дорожке в 12 шагов: с бочкой они сходятся только раз в три такта. Слушай, как удар каждый раз падает на другое место."
+    },
+    "tops": {
+     "h": "Верх",
+     "t": "Малый на вторую и четвёртую доли, открытый RING HAT между бочками, закрытый хэт на каждом шаге. `VELOCITY` 60 добавляет неровности. Сейчас верха слишком много, этим займётся следующий шаг."
+    },
+    "mix": {
+     "h": "Оставь место удару",
+     "t": "Закрытый хэт 45, открытый 50, малый 60, стэб 72, железо 55. Бочка и гул на 100, без `SEND`. Тяжёлым микс делает разница между низом и остальным, поэтому остальному надо отступить."
+    },
+    "master": {
+     "h": "Склад",
+     "t": "Зал 30 для малого, железа и хэтов. `DRIVE` 55 сжимает всё в один кулак, `GAIN` поднимает на 10 дБ. Проверь себя: если бочку можно сосчитать пальцем, микс удался."
+    }
+   },
+   "mistakes": ["Низ гудит без перерыва: `SOURCE` стоит на `OFF`, и гул не вдыхает.", "Хочется бочку подлиннее, и `DECAY` доходит до 85. Её хвост накрывает гул, и вместо двух звуков остаётся один.", "Стэб звучит безопасно: последняя нота осталась `NOTE G#3`. Подними её на полтона."],
+   "more": ["Дай пятнадцатому шагу стэба условие `2:2`: угроза придёт только в каждом втором такте.", "Поставь хэту на шаге 16 `RATCHET` `X3`.", "Открой `GLUE` и поверни до 35: компрессор прижмёт микс, когда бьёт бочка."],
+   "takes": {"soft": "Чистая бочка", "hard": "Бочка с перегрузом", "result": "Готовое хард-техно"}
+  },
+  "es": {
+   "title": "Hard techno",
+   "short": "Un bombo saturado hasta el límite, un rugido en las tres semicorcheas que lo siguen y un stab que se apoya en una nota extraña.",
+   "goal": "Hacer un hard techno cuyos graves peguen fuerte y en el que cada bombo siga siendo un golpe aparte.",
+   "lead": "A 148 golpes por minuto no hay tiempo para la belleza. El bombo lo sostiene todo, y la única pregunta es con qué llenar las cuatro décimas de segundo que quedan entre dos golpes. La respuesta de la nave industrial: con un rugido que toma aire a la vez que el bombo. Si lo quieres más duro, no lo subas. Hazlo más sucio y más corto.",
+   "result": "Seis compases. Un bombo en sol sostenido, un rugido en la misma nota por debajo, un stab de tres en tres contra el cuatro y golpes de hierro que coinciden con el bombo cada tres compases. Mide −14 LUFS.",
+   "steps": {
+    "kick": {
+     "h": "Un bombo educado",
+     "t": "148 BPM y el limpio `C LYMAN`. Es grave y redondo, y en el house estaría en su sitio. Aquí se lo traga el primer bajo que pase. Escucha dos compases; ahora lo comparamos."
+    },
+    "drive": {
+     "h": "Un bombo que pega",
+     "t": "`I LYMAN` tiene el mismo fondo, con más cuerpo y más chasquido. `DRIVE` 100 lo satura: a la senoide le crecen armónicos, y el bombo se oye hasta donde no hay subwoofer. `TUNE` −4 lo pone en sol sostenido. El nivel es casi el mismo, el golpe es otro."
+    },
+    "rumble": {
+     "h": "El rugido",
+     "t": "`I MAIORSK` en las tres semicorcheas que siguen a cada bombo, también en sol sostenido. `DRIVE` 75, `SUB` 100. Ahora es una papilla: bajo y bombo tiran de los mismos graves y el golpe apenas se distingue. Tiene que ser así; lo arregla el paso siguiente."
+    },
+    "breath": {
+     "h": "El rugido toma aire",
+     "t": "`SOURCE` `D1`, `DEPTH` 88 %, `RELEASE` 60 ms. Aquí una semicorchea dura 101 ms: el bajo desaparece bajo el golpe y le da tiempo a volver para la nota siguiente. Ahora los graves laten y el bombo queda aparte."
+    },
+    "stab": {
+     "h": "Un stab de tres en tres",
+     "t": "El golpe FM `I PISKY` en los pasos cuatro, siete y diez: cada tres pasos, contra los cuatro del bombo. El último, en el quince, va un semitono más arriba. En sol sostenido menor, un la suena a amenaza, y el compás acaba en él. `DRIVE` 100 le pone dientes."
+    },
+    "steel": {
+     "h": "Golpes de hierro",
+     "t": "El motor MODAL calcula cómo resuena el metal. Dos golpes en una pista de 12 pasos: solo coinciden con el bombo cada tres compases. Escucha cómo el golpe cae cada vez en otro sitio."
+    },
+    "tops": {
+     "h": "Los agudos",
+     "t": "Una caja en los tiempos dos y cuatro, un RING HAT abierto entre los bombos y un charles cerrado en cada paso. `VELOCITY` 60 los hace desiguales. Ahora sobran agudos, y de eso se ocupa el paso siguiente."
+    },
+    "mix": {
+     "h": "Deja sitio al golpe",
+     "t": "Charles cerrado 45, abierto 50, caja 60, stab 72, hierro 55. Bombo y rugido en 100, sin `SEND`. Lo que hace pesada una mezcla es la distancia entre los graves y el resto, así que el resto tiene que dar un paso atrás."
+    },
+    "master": {
+     "h": "La nave",
+     "t": "Una sala a 30 para la caja, el hierro y los charles. `DRIVE` 55 lo aprieta todo en un puño y `GAIN` lo sube 10 dB. Compruébalo: si puedes contar los bombos con un dedo, la mezcla ha salido bien."
+    }
+   },
+   "mistakes": ["Los graves zumban sin parar: `SOURCE` está en `OFF` y el rugido no toma aire.", "Quieres un bombo más largo y `DECAY` llega a 85. Su cola tapa el rugido, y de dos sonidos queda uno.", "El stab suena inofensivo: su última nota sigue siendo `NOTE G#3`. Súbela un semitono."],
+   "more": ["Ponle al paso quince del stab la condición `2:2`: la amenaza llegará solo cada dos compases.", "Pon el charles del paso 16 en `RATCHET` `X3`.", "Abre `GLUE` y gíralo a 35: el compresor aprieta la mezcla cada vez que pega el bombo."],
+   "takes": {"soft": "El bombo limpio", "hard": "El bombo saturado", "result": "El hard techno terminado"}
+  }
+ }
+}

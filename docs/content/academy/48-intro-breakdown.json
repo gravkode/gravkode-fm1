@@ -1,0 +1,211 @@
+{
+ "n": 48,
+ "level": 5,
+ "minutes": 18,
+ "hard": 3,
+ "bpm": 148,
+ "key": "G sharp minor",
+ "from": 46,
+ "steps": [
+  {"id": "intro", "do": ["[HOME] W7", "SEL = PAGE MIXER, 1 OF 5", "W2 W3 W4 W6 = D2 MUTE", "PLAY = PLAY", "wait 4 bars", "shot"]},
+  {"id": "bring", "do": ["W3 = S3 ON", "wait 4 bars", "W2 = S2 ON", "wait 4 bars", "W4 W6 = D2 ON", "wait 4 bars"]},
+  {"id": "lazy", "do": ["W5 = D1 MUTE", "wait 2 bars", "W5 = D1 ON", "PLAY = STOP"]},
+  {"id": "copy", "do": ["[HOME] OCT- = COPY PATTERN 7", "[HOME] W8 = PATTERN 8", "[HOME] OCT+ OCT+ = PASTE P7 INTO P8", "HOME = PAGE HOME, 1 OF 4", "HOME = PAGE TEMPO, 2 OF 4", "HOME = PAGE PATTERN, 3 OF 4", "K2 +1 = MIXER THIS PATTERN'S", "K3 +1 = EFFECT THIS PATTERN'S", "shot"]},
+  {"id": "clear", "do": ["SEQ = STEP ON", "B5 = D1 SYN KICK", "[SEQ] REC = CLEAR D1", "B2 = S2 VA VCF", "[SEQ] REC = CLEAR S2", "B6 = D2 SNARE", "[SEQ] REC = CLEAR D2", "B8 = D4 RING HAT", "[SEQ] REC = CLEAR D4", "PLAY = PLAY", "wait 2 bars"]},
+  {
+   "id": "pad",
+   "do": ["HOME SELECT -7 = S1 WAVESHAPE", "ALGORITHM -3 = ALGO STRING MCH", "PRESET +7 = PRESET I NEVELSKE", "B2 SEQ = STEP ON", "[SEQ] K4 +2 = SPEED 1/4", "W1 W9 = STEP 9 G#3", "[W9] K1 +1 = NOTE A3", "[W1] K3 +7 = DURATION 8", "[W9] K3 +7 = DURATION 8", "ENV = PAGE ENV, 1 OF 2", "K1 +50 = ATTACK 1020", "K4 +50 = SUSTAIN 87", "wait 4 bars"]
+  },
+  {"id": "space", "do": ["FX = PAGE HALL, 1 OF 6", "K1 +35 = AMOUNT 65", "K2 +35 = TIME 75", "SEL = PAGE MIXER, 1 OF 5", "K1 -35 = VOL S1 65", "SELECT +2 = S3 MODAL", "K1 -15 = VOL S3 40", "SELECT +1 = S4 FM 2-OP", "K2 +50 = SEND S4 100%", "SELECT +3 = D3 HI-HAT", "K1 -10 = VOL D3 35", "wait 4 bars"]},
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "lazy": {"after": "bring", "do": ["W5"], "bars": 2},
+  "break": {"after": "save", "bars": 2},
+  "result": {
+   "after": "save",
+   "do": ["[HOME] W7", "SEL", "W2 W3 W4 W6"],
+   "play": ["wait 1.98 bars", "W3", "wait 1.98 bars", "W2 W4 W6", "wait 3.4 bars", "[HOME] W8"],
+   "bars": 12
+  }
+ },
+ "compare": [["lazy", "break"]],
+ "tries": [
+  {"after": "copy", "do": ["K2 -1 = MIXER THE SONG'S"]},
+  {"after": "intro", "do": ["B5 = D1 SOLO"]},
+  {"after": "pad", "do": ["SEQ = PAGE SEQ, 1 OF 4", "[SEQ] K4 -2 = SPEED 1/16"]},
+  {"after": "save", "do": ["SEL = PAGE PAN, 2 OF 5", "W8 = D4 MUTE", "W4 = S4 MUTE"]},
+  {"after": "save", "do": ["HOME = HOME D3", "HOME = PAGE TEMPO, 2 OF 4", "HOME = PAGE PATTERN, 3 OF 4", "K3 +1 = MASTER THIS PATTERN'S"]},
+  {"after": "save", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B3 = S3 MODAL", "[W10 EDIT] K3 +2 = COND 2:2"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Вступ і брейкдаун",
+   "short": "Із одного готового патерну зробити вступ кнопками м'юту, а потім брейкдаун, у якому низу бракує фізично.",
+   "goal": "Почати трек без жодної нової ноти й забрати низ так, щоб його повернення чекали.",
+   "lead": "Беремо хард-техно з уроку 46. Там усе звучить одразу й весь час, і через хвилину вухо перестає помічати навіть таку бочку. Трек починається там, де чогось ще немає або вже немає. Вступ зробимо м'ютами, а для брейкдауну зберемо другий патерн, у якого свій простір.",
+   "result": "Дванадцять тактів. Чотири такти вступу, залізо приходить на третьому. Чотири такти повного груву. Чотири такти брейкдауну: майже на 4 дБ тихіше, а в найнижчій октаві майже нічого.",
+   "need": ["Вільний патерн 8."],
+   "steps": {
+    "intro": {
+     "h": "Лиши майже нічого",
+     "t": "На сторінці мікшера білі клавіші 1–8 вимикають доріжки. Вимкни гуркіт, залізо, стеб і малий: лишаються бочка й хети. Це вступ. Він дає діджею звести темп, а слухачеві порахувати долю."
+    },
+    "bring": {
+     "h": "По одному",
+     "t": "Кожні чотири такти щось одне. Спершу залізо: воно натякає на настрій. Потім гуркіт, і під ногами з'являється підлога. Стеб і малий разом. Натискай трохи раніше за долю: м'ют спрацьовує одразу."
+    },
+    "lazy": {
+     "h": "Лінивий брейк",
+     "t": "Перша думка завжди така: приберу бочку, і буде брейк. Послухай. Сайдчейну більше ні від чого вдихати, і гуркіт гуде на повну. Гучність майже та сама, −14,7 проти −14 LUFS. Відпочити ніде. Поверни бочку."
+    },
+    "copy": {
+     "h": "Патерн зі своїм простором",
+     "t": "Копіюємо 7 у 8. На сторінці PATTERN даємо копії власні `MIXER` і `EFFECT`: тепер зал і гучності брейкдауну не зачеплять грув."
+    },
+    "clear": {
+     "h": "Забери підлогу",
+     "t": "[[SEQ]] і [[REC]] стирають доріжку. Бочка, гуркіт, малий і відкритий хет ідуть геть. Лишилися стеб, залізо й закритий хет: знайома нитка, за яку слухач тримається. Чому стерти, а не вимкнути? М'юти одні на всі патерни, вони замовкли б і в груві."
+    },
+    "pad": {
+     "h": "Одна довга загроза",
+     "t": "S1 досі мовчав. STRING MCH, `I NEVELSKE`, `SPEED` 1/4: крок триває цілу долю, і 16 кроків стають чотирма тактами. Два такти соль-дієз, два такти ля. Це та сама чужа нота, якою закінчується стеб, тільки тепер від неї не сховатися. `ATTACK` понад секунду: акорд напливає."
+    },
+    "space": {
+     "h": "Порожній склад",
+     "t": "Зал 65, `TIME` 75, стеб іде туди весь, `SEND` 100. Акорд 65, залізо 40, хет 35. Тепер звуки стоять далеко, а між ними порожньо. Порівняй із лінивим брейком."
+    },
+    "save": {"h": "Зупинка", "t": "Зупинись і збережи. Патерн 7 записався сам, коли ти з нього пішов. Спробуй пройти все поспіль: вступ, грув, брейкдаун."}
+   },
+   "mistakes": ["Бочка сама, решта мовчить, на екрані `D1 SOLO`: ти натиснув чорну клавішу замість білої. Натисни її ще раз.", "Тихий брейкдаун зробив тихішим і грув: `MIXER` лишився спільним на всю пісню.", "Акорд змінюється двічі на такт і метушиться: у доріжки `SPEED` 1/16."],
+   "more": ["Під кінець брейкдауну вимкни ще хет і стеб. Чотири такти самого заліза в залі, і бочки захочуть усі.", "На сторінці PATTERN поверни `EFFECT` ще на клацання: екран скаже `MASTER THIS PATTERN'S`, і брейкдаун матиме власні `DRIVE` і `GAIN`.", "Дай другому удару заліза умову `2:2`: порожнечі стане більше."],
+   "takes": {"lazy": "Просто без бочки", "break": "Справжній брейкдаун", "result": "Вступ, грув, брейкдаун"}
+  },
+  "en": {
+   "title": "Intro and breakdown",
+   "short": "Out of one finished pattern, make an intro with the mute keys and then a breakdown where you miss the low end with your body.",
+   "goal": "Start a track without a single new note, and take the low end away so that people wait for it to return.",
+   "lead": "We take the hard techno of lesson 46. There everything sounds at once and all the time, and after a minute the ear stops noticing even a kick like that. A track begins where something is not there yet, or not there any more. We'll make the intro with mutes, and for the breakdown build a second pattern with a space of its own.",
+   "result": "Twelve bars. Four bars of intro, with the iron coming in on the third. Four bars of the full groove. Four bars of breakdown: almost 4 dB quieter, and next to nothing in the lowest octave.",
+   "need": ["Pattern 8 free."],
+   "steps": {
+    "intro": {
+     "h": "Leave almost nothing",
+     "t": "On the mixer page white keys 1–8 switch the tracks off. Switch off the rumble, the iron, the stab and the snare: the kick and the hats remain. That is an intro. It lets a DJ match the tempo and a listener find the beat."
+    },
+    "bring": {
+     "h": "One at a time",
+     "t": "Every four bars, one thing. First the iron, which hints at the mood. Then the rumble, and there is a floor under your feet. The stab and the snare come together. Press a touch before the beat: a mute works at once."
+    },
+    "lazy": {
+     "h": "The lazy break",
+     "t": "The first thought is always the same: take out the kick, and there's the break. Listen. The sidechain has nothing left to breathe from, and the rumble hums at full level. It is nearly as loud as before, −14.7 against −14 LUFS. There is nowhere to rest. Bring the kick back."
+    },
+    "copy": {
+     "h": "A pattern with its own space",
+     "t": "Copy 7 into 8. On the PATTERN page give the copy a `MIXER` and an `EFFECT` of its own: now the hall and the levels of the breakdown will not touch the groove."
+    },
+    "clear": {
+     "h": "Take the floor away",
+     "t": "[[SEQ]] and [[REC]] clear a track. Out go the kick, the rumble, the snare and the open hat. The stab, the iron and the closed hat stay: a thread the listener knows and holds on to. Why clear and not mute? Mutes are shared by all patterns, so the groove would lose them too."
+    },
+    "pad": {
+     "h": "One long threat",
+     "t": "S1 has been silent until now. STRING MCH, `I NEVELSKE`, `SPEED` 1/4: a step lasts a whole beat, and 16 steps make four bars. Two bars of G sharp, two bars of A. It is the same strange note the stab ends on, only now there is no hiding from it. `ATTACK` is over a second long, so the chord swells in."
+    },
+    "space": {
+     "h": "An empty warehouse",
+     "t": "A hall of 65, `TIME` 75, and the stab goes into it whole, `SEND` 100. Chord 65, iron 40, hat 35. The sounds stand far off now, with nothing between them. Compare it with the lazy break."
+    },
+    "save": {"h": "Stop", "t": "Stop and save. Pattern 7 was written by itself when you left it. Try to play the lot in a row: intro, groove, breakdown."}
+   },
+   "mistakes": ["The kick is alone and the rest is silent, with `D1 SOLO` on the screen: you pressed a black key where you wanted a white one. Press it again.", "The quiet breakdown has made the groove quieter too: `MIXER` is still shared by the whole song.", "The chord changes twice a bar and fusses about: the track's `SPEED` is 1/16."],
+   "more": ["Towards the end of the breakdown mute the hat and the stab as well. After four bars of nothing but iron in a hall, everybody will want the kick.", "On the PATTERN page turn `EFFECT` one more click: the screen says `MASTER THIS PATTERN'S`, and the breakdown has a `DRIVE` and a `GAIN` of its own.", "Give the second blow on the iron the condition `2:2`: there will be more emptiness."],
+   "takes": {"lazy": "Just no kick", "break": "A real breakdown", "result": "Intro, groove, breakdown"}
+  },
+  "ru": {
+   "title": "Вступление и брейкдаун",
+   "short": "Из одного готового паттерна сделать вступление кнопками мьюта, а потом брейкдаун, в котором низа не хватает физически.",
+   "goal": "Начать трек без единой новой ноты и забрать низ так, чтобы его возвращения ждали.",
+   "lead": "Берём хард-техно из урока 46. Там всё звучит сразу и всё время, и через минуту ухо перестаёт замечать даже такую бочку. Трек начинается там, где чего-то ещё нет или уже нет. Вступление сделаем мьютами, а для брейкдауна соберём второй паттерн, у которого своё пространство.",
+   "result": "Двенадцать тактов. Четыре такта вступления, железо приходит на третьем. Четыре такта полного грува. Четыре такта брейкдауна: почти на 4 дБ тише, а в самой нижней октаве почти ничего.",
+   "need": ["Свободный паттерн 8."],
+   "steps": {
+    "intro": {
+     "h": "Оставь почти ничего",
+     "t": "На странице микшера белые клавиши 1–8 выключают дорожки. Выключи гул, железо, стэб и малый: остаются бочка и хэты. Это вступление. Оно даёт диджею свести темп, а слушателю сосчитать долю."
+    },
+    "bring": {
+     "h": "По одному",
+     "t": "Каждые четыре такта что-то одно. Сначала железо: оно намекает на настроение. Потом гул, и под ногами появляется пол. Стэб и малый вместе. Нажимай чуть раньше доли: мьют срабатывает сразу."
+    },
+    "lazy": {
+     "h": "Ленивый брейк",
+     "t": "Первая мысль всегда такая: уберу бочку, и будет брейк. Послушай. Сайдчейну больше не от чего вдыхать, и гул гудит во всю силу. Громкость почти та же, −14,7 против −14 LUFS. Отдохнуть негде. Верни бочку."
+    },
+    "copy": {
+     "h": "Паттерн со своим пространством",
+     "t": "Копируем 7 в 8. На странице PATTERN даём копии собственные `MIXER` и `EFFECT`: теперь зал и громкости брейкдауна не заденут грув."
+    },
+    "clear": {
+     "h": "Забери пол",
+     "t": "[[SEQ]] и [[REC]] стирают дорожку. Бочка, гул, малый и открытый хэт уходят. Остались стэб, железо и закрытый хэт: знакомая нить, за которую слушатель держится. Почему стереть, а не выключить? Мьюты одни на все паттерны, они замолчали бы и в груве."
+    },
+    "pad": {
+     "h": "Одна долгая угроза",
+     "t": "S1 до сих пор молчал. STRING MCH, `I NEVELSKE`, `SPEED` 1/4: шаг длится целую долю, и 16 шагов становятся четырьмя тактами. Два такта соль-диез, два такта ля. Это та самая чужая нота, которой кончается стэб, только теперь от неё не спрятаться. `ATTACK` больше секунды: аккорд наплывает."
+    },
+    "space": {
+     "h": "Пустой склад",
+     "t": "Зал 65, `TIME` 75, стэб уходит туда весь, `SEND` 100. Аккорд 65, железо 40, хэт 35. Теперь звуки стоят далеко, а между ними пусто. Сравни с ленивым брейком."
+    },
+    "save": {"h": "Остановка", "t": "Остановись и сохрани. Паттерн 7 записался сам, когда ты из него ушёл. Попробуй пройти всё подряд: вступление, грув, брейкдаун."}
+   },
+   "mistakes": ["Бочка одна, остальное молчит, на экране `D1 SOLO`: ты нажал чёрную клавишу вместо белой. Нажми её ещё раз.", "Тихий брейкдаун сделал тише и грув: `MIXER` остался общим на всю песню.", "Аккорд меняется дважды за такт и суетится: у дорожки `SPEED` 1/16."],
+   "more": ["Под конец брейкдауна выключи ещё хэт и стэб. Четыре такта одного железа в зале, и бочки захотят все.", "На странице PATTERN поверни `EFFECT` ещё на щелчок: экран скажет `MASTER THIS PATTERN'S`, и у брейкдауна будут собственные `DRIVE` и `GAIN`.", "Дай второму удару железа условие `2:2`: пустоты станет больше."],
+   "takes": {"lazy": "Просто без бочки", "break": "Настоящий брейкдаун", "result": "Вступление, грув, брейкдаун"}
+  },
+  "es": {
+   "title": "Intro y breakdown",
+   "short": "De un solo patrón terminado, sacar una intro con las teclas de mute y luego un breakdown en el que el cuerpo echa de menos los graves.",
+   "goal": "Empezar un tema sin una sola nota nueva y quitar los graves de modo que se espere su vuelta.",
+   "lead": "Partimos del hard techno de la lección 46. Allí todo suena a la vez y todo el tiempo, y al cabo de un minuto el oído deja de notar incluso un bombo así. Un tema empieza donde algo no está todavía, o ya no está. La intro la haremos con mutes, y para el breakdown montaremos un segundo patrón con su propio espacio.",
+   "result": "Doce compases. Cuatro de intro, con el hierro entrando en el tercero. Cuatro del groove completo. Cuatro de breakdown: casi 4 dB más bajo y casi nada en la octava más grave.",
+   "need": ["El patrón 8 libre."],
+   "steps": {
+    "intro": {
+     "h": "Deja casi nada",
+     "t": "En la página del mezclador, las teclas blancas 1–8 apagan las pistas. Apaga el rugido, el hierro, el stab y la caja: quedan el bombo y los charles. Eso es una intro. Le permite al DJ cuadrar el tempo y al oyente encontrar el pulso."
+    },
+    "bring": {
+     "h": "De uno en uno",
+     "t": "Cada cuatro compases, una cosa. Primero el hierro, que insinúa el ambiente. Luego el rugido, y aparece el suelo bajo los pies. El stab y la caja, juntos. Pulsa un poco antes del tiempo: el mute actúa al instante."
+    },
+    "lazy": {
+     "h": "El break perezoso",
+     "t": "La primera idea es siempre la misma: quito el bombo y ya tengo el break. Escucha. El sidechain ya no tiene de dónde tomar aire y el rugido zumba a plena fuerza. El nivel es casi el mismo, −14,7 frente a −14 LUFS. No hay dónde descansar. Devuelve el bombo."
+    },
+    "copy": {
+     "h": "Un patrón con su propio espacio",
+     "t": "Copia el 7 en el 8. En la página PATTERN dale a la copia un `MIXER` y un `EFFECT` propios: ahora la sala y los niveles del breakdown no tocarán el groove."
+    },
+    "clear": {
+     "h": "Quita el suelo",
+     "t": "[[SEQ]] y [[REC]] borran una pista. Se van el bombo, el rugido, la caja y el charles abierto. Quedan el stab, el hierro y el charles cerrado: un hilo conocido al que el oyente se agarra. ¿Por qué borrar y no apagar? Los mutes son comunes a todos los patrones, y el groove también se quedaría sin ellos."
+    },
+    "pad": {
+     "h": "Una amenaza larga",
+     "t": "La S1 llevaba callada hasta ahora. STRING MCH, `I NEVELSKE`, `SPEED` 1/4: un paso dura un tiempo entero, y 16 pasos hacen cuatro compases. Dos compases de sol sostenido, dos de la. Es la misma nota extraña en la que acaba el stab, solo que ahora no hay dónde esconderse. `ATTACK` pasa del segundo: el acorde llega como una marea."
+    },
+    "space": {
+     "h": "Una nave vacía",
+     "t": "Una sala a 65, `TIME` 75, y el stab entra en ella entero, `SEND` 100. Acorde 65, hierro 40, charles 35. Los sonidos están ahora lejos y entre ellos no hay nada. Compáralo con el break perezoso."
+    },
+    "save": {"h": "Parada", "t": "Para y guarda. El patrón 7 se grabó solo cuando saliste de él. Prueba a tocarlo todo seguido: intro, groove, breakdown."}
+   },
+   "mistakes": ["El bombo está solo y lo demás calla, con `D1 SOLO` en la pantalla: has pulsado una tecla negra en vez de una blanca. Púlsala otra vez.", "El breakdown, al bajar, ha bajado también el groove: `MIXER` sigue siendo común a toda la canción.", "El acorde cambia dos veces por compás y no para quieto: la pista tiene `SPEED` a 1/16."],
+   "more": ["Hacia el final del breakdown apaga también el charles y el stab. Tras cuatro compases de puro hierro en una sala, todos querrán el bombo.", "En la página PATTERN gira `EFFECT` un clic más: la pantalla dice `MASTER THIS PATTERN'S`, y el breakdown tiene `DRIVE` y `GAIN` propios.", "Ponle al segundo golpe de hierro la condición `2:2`: habrá más vacío."],
+   "takes": {"lazy": "Solo sin bombo", "break": "Un breakdown de verdad", "result": "Intro, groove, breakdown"}
+  }
+ }
+}

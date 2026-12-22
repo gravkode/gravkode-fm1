@@ -1,0 +1,214 @@
+{
+ "n": 45,
+ "level": 5,
+ "minutes": 25,
+ "hard": 3,
+ "bpm": 136,
+ "key": "F minor",
+ "from": null,
+ "steps": [
+  {
+   "id": "kick",
+   "do": ["[HOME] W7 = PATTERN 7", "K1 +16 = TEMPO 136", "SELECT +4 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +7 = PRESET I LYMAN", "EDIT = PAGE DRUM, 1 OF 4", "K1 -4 = TUNE -7", "K2 +10 = DECAY 67", "SEQ = STEP ON", "W1 W5 W9 W13 = STEP 13 C2", "PLAY = PLAY", "B6 = D2 SNARE", "PRESET +5 = PRESET C YALTA", "W5 W13 = STEP 13 G3"]
+  },
+  {
+   "id": "line",
+   "do": ["HOME SELECT -5 = S1 WAVESHAPE", "ALGORITHM -1 = ALGO ANALOG", "EDIT = PAGE OSC, 1 OF 9", "K1 -50 = SQUARE 15", "K3 -25 = DETUNE 50", "W1 SEQ = STEP ON", "W1 W3 W4 W5 W6 W8 W9 W11 W12 W14 W15 = STEP 15 F3", "[W5] K1 +12 = NOTE F4", "[W8] K1 +3 = NOTE G#3", "[W12] K1 +12 = NOTE F4", "[W14] K1 +10 = NOTE D#4", "[W15] K1 +1 = NOTE F#3", "wait 2 bars", "shot"]
+  },
+  {"id": "filter", "do": ["[EDIT] SELECT +3 = PAGE FILTER, 4 OF 9", "K1 -60 = CUTOFF 311", "K2 +55 = RESONANCE 55", "K3 +4 = TYPE ACID", "[EDIT] SELECT +1 = PAGE FLT MOD, 5 OF 9", "K1 +35 = ENV AMT +35", "ENV = PAGE ENV, 1 OF 2", "K2 -15 = DECAY 700", "K4 -30 = SUSTAIN 40", "wait 2 bars"]},
+  {"id": "accents", "do": ["[EDIT] SELECT +1 = PAGE CHARACTER, 6 OF 9", "K1 +70 = DRIVE 70", "K2 +1 = TYPE TUBE", "[EDIT] SELECT -1 = PAGE FLT MOD, 5 OF 9", "K3 +15 = VEL 30", "SEQ = PAGE SEQ, 1 OF 4", "[W5] K2 +27 = VELOCITY 127", "[W12] K2 +27 = VELOCITY 127", "[W6] K3 +1 = DURATION 2", "wait 2 bars"]},
+  {"id": "offbeat", "do": ["HOME SELECT +1 = S2 VA VCF", "OCT- = OCTAVE -1", "OCT- = OCTAVE -2", "PRESET +4 = PRESET C MAIORSK", "W1 SEQ = STEP ON", "W3 W7 W11 W15 = STEP 15 F1", "wait 2 bars"]},
+  {"id": "hats", "do": ["B8 = D4 HI-HAT", "PRESET +10 = PRESET I SIVERSK", "W3 W7 W11 W15 = STEP 15 C4", "B7 = D3 HI-HAT", "PRESET +7 = PRESET I SPIRNE", "W1 W2 W4 W5 W6 W8 W9 W10 W12 W13 W14 W16 = STEP 16 C4", "ARP = PAGE RANDOM, 3 OF 3", "K2 +70 = VELOCITY 70%", "wait 2 bars"]},
+  {
+   "id": "mix",
+   "do": ["SEL = PAGE MIXER, 1 OF 5", "K1 -50 = VOL D3 50", "SELECT +1 = D4 HI-HAT", "K1 -45 = VOL D4 55", "SELECT -2 = D2 SNARE", "K1 -30 = VOL D2 70", "SELECT -1 = D1 SYN KICK", "K2 -100 = SEND D1 0%", "SELECT -3 = S2 VA VCF", "K2 -100 = SEND S2 0%", "[FX] SELECT +2 = PAGE ECHO, 3 OF 6", "K1 +30 = AMOUNT 30", "[FX] SELECT +1 = PAGE MASTER, 4 OF 6", "K1 +45 = DRIVE 45", "K4 +22 = GAIN +11 DB"]
+  },
+  {
+   "id": "hand",
+   "do": ["HOME SELECT -1 = S1 ANALOG", "[EDIT] SELECT -1 = PAGE FILTER, 4 OF 9", "K1 -10 = CUTOFF 156", "wait 2 bars", "K1 +15 = CUTOFF 440", "wait 2 bars", "K1 +15 = CUTOFF 1.2K", "wait 2 bars", "K1 -20 = CUTOFF 311", "wait 2 bars", "shot", "PLAY = STOP", "SAVE = SAVED"]
+  }
+ ],
+ "takes": {
+  "plain": {"after": "line", "bars": 2},
+  "acid": {"after": "accents", "bars": 2},
+  "result": {"after": "hand", "do": ["K1 -10"], "play": ["wait 2 bars", "K1 +15", "wait 2 bars", "K1 +15", "wait 2 bars", "K1 -20"], "bars": 8}
+ },
+ "compare": [["plain", "acid"]],
+ "tries": [
+  {"after": "offbeat", "do": ["PRESET +1 = PRESET W MAIORSK", "OCT- = PRESET CANCEL"]},
+  {"after": "accents", "do": ["[EDIT] SELECT -1 = PAGE FILTER, 4 OF 9", "[EDIT] SELECT +1 = PAGE FLT MOD, 5 OF 9", "K3 -15 = VEL 0"]},
+  {"after": "hand", "do": ["K1 -40 = CUTOFF 19"]},
+  {"after": "accents", "do": ["[SEQ] W15 = LENGTH 15"]},
+  {"after": "accents", "do": ["[W9 EDIT] K2 +2 = RATCHET X3"]},
+  {"after": "accents", "do": ["[EDIT] SELECT -4 = PAGE OSC, 1 OF 9", "K1 +60 = SQUARE 75"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Ейсид-техно",
+   "short": "Звук кислоти з порожнього рушія: пила, фільтр, обвідна й акценти, а потім вісім тактів однією ручкою.",
+   "goal": "Зробити кислотну лінію власними руками й навчитися вести нею трек, повертаючи тільки `CUTOFF`.",
+   "lead": "Кислота це поведінка: проста пила, фільтр, який верещить, і нерівні удари. Лінія тут на один такт і майже не змінюється, змінюється її колір. Тому головне в уроці станеться наприкінці, коли ти візьмеш ручку й не відпустиш її вісім тактів.",
+   "result": "Вісім тактів, один патерн, одна ручка. Фільтр починає глухо, на 156 Гц, двічі відкривається, до 440 Гц і до 1,2 кГц, і закривається назад. Унизу бочка й бас по черзі, жоден не заступає іншого. Гучність −14,5 LUFS.",
+   "steps": {
+    "kick": {
+     "h": "Бочка на фа",
+     "t": "136 BPM. `I LYMAN` з `TUNE` −7 стоїть на фа, `DECAY` на 10 довший, щоб вона штовхала, а не клацала. Малий `C YALTA` на другу й четверту долі. Це вся рама, решту зробить кислота."
+    },
+    "line": {
+     "h": "Гола лінія",
+     "t": "Рушій ANALOG. `SQUARE` майже прибираємо, `DETUNE` 50 зводить осцилятори в унісон: лишається пила. Одинадцять кроків на фа, з них два стрибають на октаву, ще є ля-бемоль, мі-бемоль і соль-бемоль. Остання нота на пів тону вище від основи, і саме вона робить лінію недоброю. Поки що це просто дзижчання."
+    },
+    "filter": {
+     "h": "Фільтр, який говорить",
+     "t": "`TYPE` `ACID`, `CUTOFF` униз до 311 Гц, `RESONANCE` 55. `ENV AMT` 35 дає обвідній відкривати фільтр на кожній ноті, а `SUSTAIN` 40 змушує його одразу падати назад. Дзижчання заговорило: це «ау» на початку ноти й є кислота."
+    },
+    "accents": {
+     "h": "Бруд і акценти",
+     "t": "`DRIVE` 70 типу `TUBE` перевантажує лінію. `VEL` 30 зв'язує силу удару з фільтром: дві високі фа з `VELOCITY` 127 тепер не тільки гучніші, а й яскравіші. Шостий крок довжиною 2 тягнеться, поки сусіди стрибають. Порівняй із голою лінією."
+    },
+    "offbeat": {
+     "h": "Бас між ударами",
+     "t": "`C MAIORSK` на низькому фа, рівно посередині між бочками. Бочка й бас ніколи не б'ють разом, тому сайдчейн не потрібен: місце їм розділив час. Разом вони гойдаються, як поршень."
+    },
+    "hats": {"h": "Хети", "t": "Відкритий іде разом із басом і підкреслює його. Закритий заповнює решту кроків, а `VELOCITY` 70 не дає йому стати кулеметом."},
+    "mix": {
+     "h": "Місце для ручки",
+     "t": "Хети 50 і 55, малий 70: верх лишаємо кислоті, бо вона ось-ось туди прийде. Луна 30 кидає уривки лінії між ударами. `DRIVE` 45 і `GAIN` 11 дБ роблять мікс щільним."
+    },
+    "hand": {
+     "h": "Вісім тактів однією рукою",
+     "t": "Став пальці на [[K1]]. `CUTOFF` униз, два такти чекай. Вгору, два такти. Ще вгору, до 1,2 кГц: лінія верещить. І назад. Крути повільно й на межі тактів. Патерн весь час той самий, а трек розвивається."
+    }
+   },
+   "mistakes": ["[[OCT-]] одразу після [[PRESET]] скасовує пресет: екран каже `PRESET CANCEL`. Спершу октава, потім звук.", "Акценти гучніші, але не яскравіші: `VEL` лишився на 0, і сила удару не доходить до фільтра.", "Лінія зникла: `CUTOFF` на самому дні, 19 Гц. Нижче від сотні герц від неї мало що лишається."],
+   "more": ["Дай лінії `LENGTH` 15: щотакту вона зсуватиметься на крок відносно бочки.", "Постав дев'ятому кроку `RATCHET` `X3`, і лінія затнеться.", "Поверни `SQUARE` до 75: замість пили буде квадрат, порожніший і злий."],
+   "takes": {"plain": "Гола пила", "acid": "Фільтр, перевантаження, акценти", "result": "Вісім тактів однією ручкою"}
+  },
+  "en": {
+   "title": "Acid techno",
+   "short": "The acid sound out of a bare engine: a saw, a filter, an envelope and accents, then eight bars on a single knob.",
+   "goal": "Make an acid line with your own hands and learn to lead a track with it, turning nothing but `CUTOFF`.",
+   "lead": "Acid is a way of behaving: a plain saw, a filter that screams and uneven strokes. The line here is one bar long and hardly changes. Its colour does. So the main event of this lesson comes at the end, when you take the knob and hold on to it for eight bars.",
+   "result": "Eight bars, one pattern, one knob. The filter starts muffled at 156 Hz, opens twice, to 440 Hz and to 1.2 kHz, and closes again. Below it the kick and the bass take turns, and neither covers the other. It measures −14.5 LUFS.",
+   "steps": {
+    "kick": {
+     "h": "A kick on F",
+     "t": "136 BPM. `I LYMAN` with `TUNE` at −7 stands on F, and 10 more of `DECAY` makes it push and not just click. The snare `C YALTA` on beats two and four. That is the whole frame, acid does the rest."
+    },
+    "line": {
+     "h": "The bare line",
+     "t": "The ANALOG engine. Take `SQUARE` nearly out, and `DETUNE` 50 brings the oscillators into unison: a saw remains. Eleven steps on F, two of them jumping an octave, plus A flat, E flat and G flat. That last note is a semitone above the root, and it is what makes the line unkind. For now it only buzzes."
+    },
+    "filter": {
+     "h": "A filter that talks",
+     "t": "`TYPE` `ACID`, `CUTOFF` down to 311 Hz, `RESONANCE` 55. `ENV AMT` 35 lets the envelope open the filter on every note, and `SUSTAIN` 40 makes it fall straight back. The buzz has begun to talk: that \"ow\" at the start of a note is acid."
+    },
+    "accents": {
+     "h": "Dirt and accents",
+     "t": "`DRIVE` 70 of the type `TUBE` overdrives the line. `VEL` 30 ties the strength of a hit to the filter: the two high F's with `VELOCITY` 127 are now brighter as well as louder. Step six, two steps long, stretches while its neighbours jump. Compare it with the bare line."
+    },
+    "offbeat": {
+     "h": "A bass between the hits",
+     "t": "`C MAIORSK` on a low F, exactly halfway between the kicks. Kick and bass never strike together, so no sidechain is needed: time has shared out the room. Together they rock like a piston."
+    },
+    "hats": {
+     "h": "Hats",
+     "t": "The open one goes with the bass and underlines it. The closed one fills the other steps, and `VELOCITY` 70 keeps it from turning into a machine gun."
+    },
+    "mix": {
+     "h": "Room for the knob",
+     "t": "Hats 50 and 55, snare 70: leave the top to the acid, for it is about to get there. An echo of 30 throws scraps of the line between the hits. `DRIVE` 45 and a `GAIN` of 11 dB make the mix dense."
+    },
+    "hand": {
+     "h": "Eight bars with one hand",
+     "t": "Put your fingers on [[K1]]. `CUTOFF` down, wait two bars. Up, two bars. Up again, to 1.2 kHz: the line screams. And back. Turn slowly, on the edge of a bar. The pattern stays the same all along, and the track develops."
+    }
+   },
+   "mistakes": ["[[OCT-]] right after [[PRESET]] takes the preset back: the screen says `PRESET CANCEL`. First the octave, then the sound.", "The accents are louder but not brighter: `VEL` is still at 0, and the strength of the hit never reaches the filter.", "The line has vanished: `CUTOFF` is at the very bottom, 19 Hz. Below a hundred hertz little is left of it."],
+   "more": ["Give the line a `LENGTH` of 15: every bar it slips a step against the kick.", "Set step nine to `RATCHET` `X3`, and the line stutters.", "Turn `SQUARE` to 75: a square in place of the saw, hollower and angrier."],
+   "takes": {"plain": "The bare saw", "acid": "Filter, overdrive, accents", "result": "Eight bars on one knob"}
+  },
+  "ru": {
+   "title": "Эйсид-техно",
+   "short": "Звук кислоты из пустого движка: пила, фильтр, огибающая и акценты, а потом восемь тактов одной ручкой.",
+   "goal": "Сделать кислотную линию своими руками и научиться вести ею трек, поворачивая только `CUTOFF`.",
+   "lead": "Кислота это поведение: простая пила, фильтр, который визжит, и неровные удары. Линия здесь на один такт и почти не меняется, меняется её цвет. Поэтому главное в уроке случится в конце, когда ты возьмёшь ручку и не отпустишь её восемь тактов.",
+   "result": "Восемь тактов, один паттерн, одна ручка. Фильтр начинает глухо, на 156 Гц, дважды открывается, до 440 Гц и до 1,2 кГц, и закрывается обратно. Внизу бочка и бас по очереди, ни один не заслоняет другого. Громкость −14,5 LUFS.",
+   "steps": {
+    "kick": {
+     "h": "Бочка на фа",
+     "t": "136 BPM. `I LYMAN` с `TUNE` −7 стоит на фа, `DECAY` на 10 длиннее, чтобы она толкала, а не щёлкала. Малый `C YALTA` на вторую и четвёртую доли. Это вся рама, остальное сделает кислота."
+    },
+    "line": {
+     "h": "Голая линия",
+     "t": "Движок ANALOG. `SQUARE` почти убираем, `DETUNE` 50 сводит осцилляторы в унисон: остаётся пила. Одиннадцать шагов на фа, из них два прыгают на октаву, ещё есть ля-бемоль, ми-бемоль и соль-бемоль. Последняя нота на полтона выше основы, и именно она делает линию недоброй. Пока это просто жужжание."
+    },
+    "filter": {
+     "h": "Фильтр, который говорит",
+     "t": "`TYPE` `ACID`, `CUTOFF` вниз до 311 Гц, `RESONANCE` 55. `ENV AMT` 35 позволяет огибающей открывать фильтр на каждой ноте, а `SUSTAIN` 40 заставляет его сразу падать обратно. Жужжание заговорило: это «ау» в начале ноты и есть кислота."
+    },
+    "accents": {
+     "h": "Грязь и акценты",
+     "t": "`DRIVE` 70 типа `TUBE` перегружает линию. `VEL` 30 связывает силу удара с фильтром: две высокие фа с `VELOCITY` 127 теперь не только громче, но и ярче. Шестой шаг длиной 2 тянется, пока соседи прыгают. Сравни с голой линией."
+    },
+    "offbeat": {
+     "h": "Бас между ударами",
+     "t": "`C MAIORSK` на низком фа, ровно посередине между бочками. Бочка и бас никогда не бьют вместе, поэтому сайдчейн не нужен: место им разделило время. Вместе они качаются, как поршень."
+    },
+    "hats": {"h": "Хэты", "t": "Открытый идёт вместе с басом и подчёркивает его. Закрытый заполняет остальные шаги, а `VELOCITY` 70 не даёт ему стать пулемётом."},
+    "mix": {
+     "h": "Место для ручки",
+     "t": "Хэты 50 и 55, малый 70: верх оставляем кислоте, потому что она вот-вот туда придёт. Эхо 30 бросает обрывки линии между ударами. `DRIVE` 45 и `GAIN` 11 дБ делают микс плотным."
+    },
+    "hand": {
+     "h": "Восемь тактов одной рукой",
+     "t": "Поставь пальцы на [[K1]]. `CUTOFF` вниз, два такта жди. Вверх, два такта. Ещё вверх, до 1,2 кГц: линия визжит. И обратно. Крути медленно и на границе тактов. Паттерн всё время тот же, а трек развивается."
+    }
+   },
+   "mistakes": ["[[OCT-]] сразу после [[PRESET]] отменяет пресет: экран говорит `PRESET CANCEL`. Сначала октава, потом звук.", "Акценты громче, но не ярче: `VEL` остался на 0, и сила удара не доходит до фильтра.", "Линия исчезла: `CUTOFF` на самом дне, 19 Гц. Ниже сотни герц от неё мало что остаётся."],
+   "more": ["Дай линии `LENGTH` 15: каждый такт она будет сдвигаться на шаг относительно бочки.", "Поставь девятому шагу `RATCHET` `X3`, и линия запнётся.", "Поверни `SQUARE` до 75: вместо пилы будет квадрат, пустее и злее."],
+   "takes": {"plain": "Голая пила", "acid": "Фильтр, перегруз, акценты", "result": "Восемь тактов одной ручкой"}
+  },
+  "es": {
+   "title": "Acid techno",
+   "short": "El sonido ácido desde un motor desnudo: una sierra, un filtro, una envolvente y acentos; después, ocho compases con una sola perilla.",
+   "goal": "Hacer una línea ácida con tus manos y aprender a llevar un tema con ella girando solo `CUTOFF`.",
+   "lead": "El ácido es una manera de comportarse: una sierra sencilla, un filtro que chilla y golpes desiguales. La línea dura un compás y apenas cambia. Lo que cambia es su color. Por eso lo importante de la lección llega al final, cuando agarras la perilla y no la sueltas en ocho compases.",
+   "result": "Ocho compases, un patrón, una perilla. El filtro empieza sordo, en 156 Hz, se abre dos veces, hasta 440 Hz y hasta 1,2 kHz, y se cierra otra vez. Abajo, el bombo y el bajo se turnan y ninguno tapa al otro. Mide −14,5 LUFS.",
+   "steps": {
+    "kick": {
+     "h": "Un bombo en fa",
+     "t": "136 BPM. `I LYMAN` con `TUNE` en −7 queda en fa, y 10 más de `DECAY` hacen que empuje y no solo chasquee. La caja `C YALTA`, en los tiempos dos y cuatro. Ese es todo el armazón; lo demás lo hace el ácido."
+    },
+    "line": {
+     "h": "La línea desnuda",
+     "t": "El motor ANALOG. Quita casi todo el `SQUARE`, y con `DETUNE` 50 los osciladores quedan al unísono: solo hay una sierra. Once pasos en fa, dos de ellos saltan una octava, y además la bemol, mi bemol y sol bemol. Esa última nota está un semitono por encima de la raíz, y es la que vuelve mala a la línea. De momento solo zumba."
+    },
+    "filter": {
+     "h": "Un filtro que habla",
+     "t": "`TYPE` `ACID`, `CUTOFF` abajo, en 311 Hz, `RESONANCE` 55. `ENV AMT` 35 deja que la envolvente abra el filtro en cada nota, y `SUSTAIN` 40 lo hace caer enseguida. El zumbido ha empezado a hablar: ese «au» al principio de la nota es el ácido."
+    },
+    "accents": {
+     "h": "Suciedad y acentos",
+     "t": "`DRIVE` 70 de tipo `TUBE` satura la línea. `VEL` 30 ata la fuerza del golpe al filtro: los dos fa agudos con `VELOCITY` 127 suenan ahora más fuertes y también más brillantes. El paso seis, de dos pasos de largo, se estira mientras los vecinos saltan. Compáralo con la línea desnuda."
+    },
+    "offbeat": {
+     "h": "Un bajo entre los golpes",
+     "t": "`C MAIORSK` en un fa grave, justo a medio camino entre los bombos. Bombo y bajo nunca golpean juntos, así que no hace falta sidechain: el tiempo ya ha repartido el sitio. Juntos se mueven como un pistón."
+    },
+    "hats": {"h": "Charles", "t": "El abierto va con el bajo y lo subraya. El cerrado llena los demás pasos, y `VELOCITY` 70 evita que se convierta en una ametralladora."},
+    "mix": {
+     "h": "Sitio para la perilla",
+     "t": "Charles 50 y 55, caja 70: deja los agudos para el ácido, que está a punto de llegar. Un eco a 30 lanza retazos de la línea entre los golpes. `DRIVE` 45 y un `GAIN` de 11 dB hacen densa la mezcla."
+    },
+    "hand": {
+     "h": "Ocho compases con una mano",
+     "t": "Pon los dedos en [[K1]]. `CUTOFF` abajo y espera dos compases. Arriba, dos compases. Más arriba, hasta 1,2 kHz: la línea chilla. Y de vuelta. Gira despacio y en el borde del compás. El patrón es siempre el mismo, y el tema avanza."
+    }
+   },
+   "mistakes": ["[[OCT-]] justo después de [[PRESET]] deshace el preset: la pantalla dice `PRESET CANCEL`. Primero la octava, luego el sonido.", "Los acentos suenan más fuertes, pero no más brillantes: `VEL` sigue en 0 y la fuerza del golpe no llega al filtro.", "La línea ha desaparecido: `CUTOFF` está en el fondo, en 19 Hz. Por debajo de cien hercios queda poco de ella."],
+   "more": ["Dale a la línea un `LENGTH` de 15: en cada compás resbala un paso respecto al bombo.", "Pon el paso nueve en `RATCHET` `X3` y la línea tartamudea.", "Gira `SQUARE` a 75: en lugar de la sierra, una cuadrada, más hueca y con más rabia."],
+   "takes": {"plain": "La sierra desnuda", "acid": "Filtro, saturación, acentos", "result": "Ocho compases con una perilla"}
+  }
+ }
+}
