@@ -294,7 +294,7 @@ export class Lesson {
     else if (/^STOP( LINK)?$/.test(text)) { this.stopped = performance.now(); this.set({ playing: false }); }
     s.said = text;
     this.emit("said", { text });
-    if (/^[SD]\d /.test(text)) this.ask();        // (a track chosen, or one muted: the whole screen says which)
+    if (/^([SD]\d |STEP (ON|OFF)$|ALGO )/.test(text)) this.ask();   // (a track chosen, or one muted; SEQ and ALGORITHM, which go to a page without naming it)
   }
   /* the whole screen asked for, quietly: state.track, tempo, page, preset as they are now */
   ask() { this.quiet++; this.send({ type: "sysex", bytes: WHERE }); }
