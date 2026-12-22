@@ -196,7 +196,7 @@ class Blocks(dict):
                     (f'<i class="m live" title="LIVE">A/B</i>' if p.get('live_target') else '') + \
                     (f'<i class="m cc">CC {p["midi_cc"]}</i>' if p.get('midi_cc') is not None else '')
             tr += (f'<tr><td>{keys(p["knob"])}</td><td><span class="scr">{html.escape(p["name"])}</span></td><td>{shown(p)}</td>'
-                   f'<td class="at" data-h="{self.w("default")}">{html.escape("" if at is None else str(at) + (" " + p["unit"] if p.get("unit") else ""))}</td>'
+                   f'<td class="usual" data-h="{self.w("default")}">{html.escape("" if at is None else str(at) + (" " + p["unit"] if p.get("unit") else ""))}</td>'
                    f'<td>{self.text(self.say("params", p["id"]))}</td>' + f'<td class="marks">{marks}</td>' + '</tr>')
         return (f'<table class="params"><thead><tr><th></th><th>{self.w("parameter")}</th><th>{self.w("range")}</th><th>{self.w("default")}</th>'
                 f'<th>{self.w("does")}</th><th></th></tr></thead><tbody>{tr}</tbody></table>')
