@@ -75,7 +75,7 @@
     "depth": 40
    }
   ],
-  "source": "terykons/app/performance.c:16"
+  "source": "terykons/app/performance.c:20"
  },
  "actions": [
   {
@@ -3477,7 +3477,7 @@
    "midi_cc": null,
    "live_target": null,
    "belongs_to": "live",
-   "source": "terykons/app/live_controls.c:158"
+   "source": "terykons/app/live_controls.c:164"
   },
   {
    "id": "live-filter",
@@ -3502,7 +3502,7 @@
    "midi_cc": null,
    "live_target": null,
    "belongs_to": "live",
-   "source": "terykons/app/live_controls.c:158"
+   "source": "terykons/app/live_controls.c:164"
   },
   {
    "id": "live-space",
@@ -3527,7 +3527,7 @@
    "midi_cc": null,
    "live_target": null,
    "belongs_to": "live",
-   "source": "terykons/app/live_controls.c:158"
+   "source": "terykons/app/live_controls.c:164"
   },
   {
    "id": "live-heat",
@@ -3552,7 +3552,7 @@
    "midi_cc": null,
    "live_target": null,
    "belongs_to": "live",
-   "source": "terykons/app/live_controls.c:158"
+   "source": "terykons/app/live_controls.c:164"
   },
   {
    "id": "map-macro",
@@ -3572,7 +3572,7 @@
    "midi_cc": null,
    "live_target": null,
    "belongs_to": "cursor",
-   "source": "terykons/app/live_controls.c:158"
+   "source": "terykons/app/live_controls.c:164"
   },
   {
    "id": "map-slot",
@@ -3592,7 +3592,7 @@
    "midi_cc": null,
    "live_target": null,
    "belongs_to": "cursor",
-   "source": "terykons/app/live_controls.c:158"
+   "source": "terykons/app/live_controls.c:164"
   },
   {
    "id": "map-target",
@@ -3617,7 +3617,7 @@
    "midi_cc": null,
    "live_target": null,
    "belongs_to": "live_map",
-   "source": "terykons/app/live_controls.c:158"
+   "source": "terykons/app/live_controls.c:164"
   },
   {
    "id": "map-depth",
@@ -3642,7 +3642,7 @@
    "midi_cc": null,
    "live_target": null,
    "belongs_to": "live_map",
-   "source": "terykons/app/live_controls.c:158"
+   "source": "terykons/app/live_controls.c:164"
   },
   {
    "id": "step-note",

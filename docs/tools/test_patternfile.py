@@ -128,7 +128,7 @@ class Files(unittest.TestCase):
     def test_refused(self):
         p = Pattern()
         for bad in (lambda: p["S1"].lock(0, tune=3), lambda: p["D1"].lock(0, cutoff=3), lambda: p["S1"].lock(0, vol=101),
-                    lambda: p["D1"].sound("CHORDS"), lambda: p["S1"].play(0, "H3"), lambda: p["S1"].play(0, [1, 2, 3, 4, 5]),
+                    lambda: p["D1"].sound("CHORDS"), lambda: p["S1"].play(0, "H3"), lambda: p["S1"].play(0, [1, 2, 3, 4, 5, 6]),
                     lambda: p["S1"].lock(0, sound=("KICK", "CLUB OPEN")), lambda: Fx(hal=3), lambda: Pattern(bpm=20).to_bytes(),
                     lambda: Pattern.parse(b"x" * 6240), lambda: Song([Row(17)]).to_bytes(), lambda: Song([Row(1, 33)]).to_bytes(),
                     lambda: Pattern(own=Own(sounds=[Sound()] * 8)).to_bytes(),
@@ -173,11 +173,11 @@ class Simulator(unittest.TestCase):
         return text
 
     def test_the_firmwares_own(self):
-        """patterns the firmware wrote (its five demos, everything of their own; a song) come back the same"""
+        """patterns the firmware wrote (its six demos, everything of their own; a song) come back the same"""
         with tempfile.TemporaryDirectory() as t:
-            self.run_sim(FlashImage(), "demos_new 1\npower\nwait 1500\nexpect bank_live 5\nflash_dump out:demos.bin\n", t)
+            self.run_sim(FlashImage(), "demos_new 1\npower\nwait 1500\nexpect bank_live 6\nflash_dump out:demos.bin\n", t)
             img = FlashImage.load(Path(t) / "demos.bin")
-            self.assertEqual(sorted(img.patterns()), [1, 2, 3, 4, 5])
+            self.assertEqual(sorted(img.patterns()), [1, 2, 3, 4, 5, 6])
             for n, p in img.patterns().items():
                 self.assertEqual(p.to_bytes(), img.pattern_bytes(n))
                 self.assertTrue(p.own_tempo and p.fx)
