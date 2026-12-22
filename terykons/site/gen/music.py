@@ -5,6 +5,7 @@ docs/art/pick/ID.jpg (a pack's: pack-ID.jpg, else its style's), else a drawing o
 import html
 import json
 
+from .parts import lessons
 from .site import APP, CONTENT, DOCS, HERE, load
 
 LOOK = {'TECHNO': ('#ff8a2a', '#3a1a10', '#0d0a10'), 'DUB TECHNO': ('#e9775c', '#33141c', '#0b0709'), 'AMBIENT': ('#a9c4e8', '#1a2740', '#090c14'), 'ELECTRO': ('#4fd2e6', '#10303a', '#070d12'), 'HARD TECHNO': ('#ff4a2a', '#4a120a', '#0f0807'),
@@ -80,7 +81,7 @@ def page_music(site, lang, here, w):
         out.append({**own, 'id': p['id'], 'title': p['title'], 'style': p['style'], 'bpm': p['bpm'], 'decks': decks, 'hot': LOOK.get(p['style'], LOOK['TECHNO'])[0],
                     'cover': picture(site, here, p['id']) or cover(p),
                     'eng': [{'track': t, 'names': ''.join(f'<span class="scr">{html.escape(x)}</span> ' for x in e)} for t, e in p['engines'].items()],
-                    'seq': [{'k': k, 'v': str(v)} for k, v in seq], 'proc': [{'k': k, 'v': v} for k, v in proc], 'docto': 'docs:' + own['doc']})
+                    'seq': [{'k': k, 'v': str(v)} for k, v in seq], 'proc': [{'k': k, 'v': v} for k, v in proc], 'docto': 'docs:' + own['doc'], 'lessons': ''.join(lessons(site, lang, here, 'piece', p['id']))})
         site.found.append((lang, here, p['id'], f'{p["title"]}: {p["style"]}', own['t']))
     cmp, was = [], []
     for c in d.get('compare', []):

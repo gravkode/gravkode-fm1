@@ -22,6 +22,16 @@ GITHUB = ('<path fill="currentColor" stroke="none" d="M12 .5a11.5 11.5 0 0 0-3.6
           '1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/>')
 
 
+def lessons(site, lang, here, kind, key):
+    """the lessons of content/lessons.json that are written: links with their titles, so that nobody has to open one to know what it is"""
+    w, out = site.words(lang, 'academy') if site.exists('academy', lang) else None, []
+    for n in json.loads((CONTENT / 'lessons.json').read_text(encoding='utf-8'))[kind].get(key, []) if w else []:
+        if l := site.lessons.get(n):
+            title = html.escape(l['x'].data['text'][lang]['title'])
+            out.append(f'<a class="btn small" href="{site.up(here)}{site.langs[lang]["lang"]["prefix"]}{l["path"]}">{html.escape(w["lesson"].replace("{n}", str(n)))}. {title}</a>')
+    return out
+
+
 def icon(site, ctx, name, *_):
     if name not in ICON:
         raise SystemExit(f'no icon {name}')

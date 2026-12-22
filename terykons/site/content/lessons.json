@@ -1,0 +1,6 @@
+{
+ "about": "Which lessons of the Academy a page, a block of the signal path or a piece of music leads to: their numbers. One that is not written yet is left out.",
+ "page": {"live": [51, 52, 53, 54, 55], "song": [48, 49, 50], "link": [57, 58, 59, 60], "usb": [56], "sequencer": [21, 22, 23, 24, 25, 26, 27, 28]},
+ "signal": {"osc": [20], "fm": [13], "sub": [12], "drive": [37], "character": [37], "filter": [7], "env": [8], "lfo": [9], "mixer": [40], "sidechain": [32], "fx": [35, 36], "master": [40], "glue": [38], "eq": [39], "usb": [56], "midi": [60], "link": [57]},
+ "piece": {"techno": [42], "dub-techno": [36], "ambient": [43], "electro": [44], "hard-techno": [46], "acid-techno": [45]}
+}

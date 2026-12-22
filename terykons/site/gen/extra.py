@@ -8,7 +8,7 @@ from . import academy, article, docs, widgets
 from . import site as base
 from .academy import page_academy
 from .music import page_music, page_packs
-from .parts import tidy
+from .parts import lessons, tidy
 from .site import CONTENT, DOCS, HERE, diagram, load
 
 
@@ -19,8 +19,14 @@ def crumbs(site, ctx, *_):
     return f'<nav aria-label="{html.escape(site.s(lang, "ui.crumbs"))}"><ul class="crumbs">' + ''.join(f'<li><a href="{site.to(i, lang, here)}">{html.escape(t)}</a></li>' for i, t in way) + '</ul></nav>'
 
 
+def page_lessons(site, ctx, *_):
+    """{{!lessons}}: a page's own, under a heading"""
+    a = lessons(site, ctx['_lang'], ctx['_here'], 'page', ctx['_page'])
+    return f'<section class="sec tight" id="lessons"><div class="wrap"><h2>{html.escape(site.words(ctx["_lang"], "academy")["here_h"])}</h2><p class="acts">{"".join(a)}</p></div></section>' if a else ''
+
+
 def register(site):
-    site.functions.update(crumbs=crumbs, lth=lambda st, c, a, x: html.escape(st.words(c['_lang'], 'academy')['th'][int(a)]))
+    site.functions.update(crumbs=crumbs, lessons=page_lessons, lth=lambda st, c, a, x: html.escape(st.words(c['_lang'], 'academy')['th'][int(a)]))
     widgets.register(site)
 
 
@@ -120,7 +126,7 @@ def page_signal(site, lang, here, w):
     for g, group in zip(w['groups'], w['blocks']):
         rows = []
         for x in group:
-            links = f'<a class="btn small" href="{site.to("docs:" + x["doc"], lang, here)}">{html.escape(w["more"])}</a>' + (f' <a class="btn small" href="{site.to("engines", lang, here)}">{html.escape(w["cards"])}</a>' if x['id'] == 'osc' else '')
+            links = f'<a class="btn small" href="{site.to("docs:" + x["doc"], lang, here)}">{html.escape(w["more"])}</a>' + (f' <a class="btn small" href="{site.to("engines", lang, here)}">{html.escape(w["cards"])}</a>' if x['id'] == 'osc' else '') + ''.join(lessons(site, lang, here, 'signal', x['id']))
             rows.append({**x, 'try_h': w['try'], 'links': links, 'table': tidy(''.join(b.b_params(p) for p in x['pages'])) if x['pages'] else ''})
             site.found.append((lang, here, x['id'], f'{x["n"]}: {x["h"]}', x['t'] + ' ' + x['try']))
         out.append({'g': g, 'list': rows})
