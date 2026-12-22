@@ -52,9 +52,9 @@ A lesson is **one file**, `docs/content/academy/NN-slug.json`. Its page in four 
 | `hard` | 1 easy, 2 moderate, 3 takes some work. `key`: `null` where there are only drums; a new key needs its name in `terykons/site/content/LANG/academy.json`, `f.keys` |
 | `from` | the lesson whose saved FM-1 this one starts from, or `null`: a new FM-1. A chain of lessons is replayed by itself |
 | `steps` | `id` (English, one word) and `do`, the actions. A step is one idea, 1 to 8 actions, and ends with something to hear or see |
-| `takes` | recordings. `after`: a step's `id` or `"start"`; `do`: actions before `PLAY`, not part of the lesson; `play`: actions while it plays, with `wait N bars` between; `bars`. One named `result` is needed: it stands at the top of the page |
+| `takes` | recordings. `after`: a step's `id` or `"start"`; `do`: actions before `PLAY`, not part of the lesson; `play`: actions while it plays, with `wait N bars` between (a key is held for ms only: `[SEL] wait 1700`); `bars`; `usb`: `"S4"` records the track's own USB channel, `gain`: so many dB louder (say it in the take's name). One named `result` is needed: it stands at the top of the page |
 | `compare` | pairs of takes to switch between while they play: they are recorded once more as seamless loops |
-| `tries` | what the text claims beside the steps (a mistake, an experiment), done after a step and forgotten. **A claim about the FM-1 without one is a guess** |
+| `tries` | what the text claims beside the steps (a mistake, an experiment), done after a step and forgotten. **A claim about the FM-1 without one is a guess**. What is round the FM-1 too: `"sim usbnet 1, wait 8000 = LINK 1 PEER"` are the simulator's own commands; with `"shot": "STEPID"` that step's screen is of the try |
 | `pattern` | the pattern the lesson is about, 7 if not told. Its grid is on the page; the others of 7 to 16 a lesson fills are shown too, each under its number, and so is the song, if the lesson writes one |
 | `demos` | `true` if a lesson with `from` plays the demos (patterns 1 to 6): the emulator then gets them too. A new FM-1 has them anyway |
 | `unsaved` | `true` if the lesson does not end with `SAVE` |

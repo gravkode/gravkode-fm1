@@ -63,6 +63,8 @@ class Action:
             self.wait = (float(do[1]), "bars") if len(do) == 3 and do[2] in ("bars", "bar") else (int(do[1]), "ms")
         elif not do:
             raise ValueError(f"{text!r}: nothing to do")
+        if self.wait and self.wait[1] == "bars" and self.held:
+            raise ValueError(f"{text!r}: a key is held for so many ms, not bars")
         while do and not self.wait:
             c = do.pop(0)
             if c in KNOBS:
@@ -328,7 +330,9 @@ def named(said):
     words, known = said[-1].split(" "), Tool.names
     n = max((k for k in range(1, len(words)) if " ".join(words[:k]) in known), default=0)
     if not n:
-        n = len(os.path.commonprefix([x.split(" ") for x in said])) if len(said) > 1 else 0
+        turns = [x.split(" ") for x in said]
+        while len(turns) > 1 and all(len(t) > n for t in turns) and len({t[n] for t in turns}) == 1:
+            n += 1
         n = n if 0 < n < len(words) else next((i for i, w in enumerate(words) if re.match(r"[-+]?\d", w)), 1)
     elif len(words) > n + 1 and words[n] in TRACKS:
         n += 1
