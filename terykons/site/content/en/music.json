@@ -1,7 +1,7 @@
 {
  "title": "Sound demos",
- "description": "Music played by the FM-1 with Terykons itself: five demos and a song, with their engines, sequencer and processing laid open. Effects compared at the same loudness.",
- "lead": "Everything here is one FM-1 playing: eight tracks, one pattern or a song. No computer, no plug-ins, no mixing afterwards.",
+ "description": "Music the FM-1 plays by itself with Terykons: six styles, a demo and a whole song in each. The engines, sequencer and processing of every piece, and comparisons at matched loudness.",
+ "lead": "Six styles, each with a whole song and a demo out of it. All of it was composed for Terykons and is played by the firmware's own engine: no plugins, no mastering afterwards. The recordings come from the simulator, which runs the same code as the FM-1.",
  "test": "The music is still being finished. What you hear now are working versions out of the firmware's simulator.",
  "pieces_h": "The pieces",
  "cmp_h": "Hear the difference",
@@ -13,7 +13,7 @@
  "fail": "The file did not load. Check the connection and press again.",
  "how": "How it is made",
  "engines_h": "Engines",
- "seq_h": "Sequencer",
+ "seq_h": "The demo's sequencer",
  "proc_h": "Processing",
  "tech_h": "Techniques",
  "bars": "bars",
@@ -33,73 +33,73 @@
   "swing": "Swing"
  },
  "duck": "Sidechain from",
- "after": "Want to do the same? Start with [the chapter on balance](docs:balance), or take apart [a finished song](song#timeline). The demos are in the FM-1 already: turn and break them, the `DEMOS` page brings them back.",
+ "after": "Want to make it sound like this? Start with [the chapter on balance](docs:balance) or take [a finished song](song#timeline) apart. The demos are in the FM-1 already: twist them, break them, and the `DEMOS` page brings them back. It also loads a whole song.",
  "pieces": {
-  "club-a": {
-   "key": "G minor",
-   "t": "Deep tech house. Short open chords carry a tune of their own over four bars and a round bass answers between the kicks.",
+  "techno": {
+   "key": "A minor",
+   "t": "Straight and mean. A short hard kick, a bass growling between its beats, a stab of two notes torn up by a dirty tape. In the song the kick and the bass vanish for sixteen bars, and the stab, left alone, opens until it screams.",
    "doc": "kick-bass-sidechain",
    "tech": [
-    "A chord on one voice: the `CHORDS` engine, its shape locked on every step",
-    "The bass plays an octave up, and `SUB` puts the bottom under it",
-    "The pad breathes with the kick"
+    "The bass sits on the three sixteenths between the beats, and `SIDECHAIN` tucks it under the kick",
+    "Two notes a minor ninth apart, `DIRTY` in both the filter and `DRIVE`, an echo on `DIRTY TAPE`",
+    "The stab's `CUTOFF` and `DECAY` are locked: over eight bars it gets brighter and longer"
    ]
   },
-  "ambient-a": {
-   "key": "E major",
-   "t": "The sun over the mine. Twenty-four bars under one arch: the pad sets out from A and does not come home to E before the seventeenth.",
+  "ambient": {
+   "key": "F minor",
+   "t": "A mine at night. One note of a steel cable holds for twenty-four bars while dark chords, a far horn and a low choir pass over it. The song goes down the shaft. The winding engine stops, and for six bars there is no low end at all.",
    "doc": "spaces",
    "tech": [
-    "Steps half a bar long: 48 of them cover 24 bars",
-    "The bells are a `SNARE` without its noise: a sine remains",
-    "The wind is a hat with `RATCHET` X8 and its volume on `SLIDE`"
+    "A step half a bar long: 48 steps cover 24 bars",
+    "The wind is a hat with `RATCHET` X8 whose `VOL` glides from lock to lock with `SLIDE`",
+    "Hold [[SEL]] while the demo plays: the fill stops the winding engine and lets the chains run"
    ]
   },
-  "electro-a": {
+  "electro": {
    "key": "A minor",
-   "t": "Detroit electro. The kick leaves the third beat, the bass picks it up, and a cold ninth chord answers into the echo.",
-   "doc": "echo",
-   "tech": [
-    "The lead steps in 1/8: eight bars out of one track",
-    "Vibrato from the `LFO` on `PITCH`",
-    "The cowbell is a `HI-HAT` brought down to its metal"
-   ]
-  },
-  "hard-techno-a": {
-   "key": "G sharp Phrygian",
-   "t": "A warehouse at 148 BPM. A rumble breathes between the kicks, an FM stab goes in threes against the four, and an alarm comes nearer.",
-   "doc": "chance-fill",
-   "tech": [
-    "The rumble sits on the three sixteenths between the beats and ducks under the kick",
-    "A hole in the kick every eight bars, by `COND` 1:2",
-    "The struck steel is `MODAL`"
-   ]
-  },
-  "acid-techno-a": {
-   "key": "G sharp minor",
-   "t": "One acid line over a kick and a sub. It opens for three bars and closes in the fourth.",
-   "doc": "filter-recipes",
-   "tech": [
-    "Accents: on the loud notes the filter goes from `ACID` to `DIRTY`",
-    "Cutoff, resonance and decay locked on every note",
-    "The chord goes round in three bars against the line's four"
-   ]
-  },
-  "club-song": {
-   "key": "G minor",
-   "t": "The club demo grown into a song: an entry, a breakdown on the electric piano, a build, the drop, a second theme and a slow leaving.",
+   "t": "Deep Detroit electro. The kick leaves out the third beat, the bass takes it, and a cold ninth chord answers into the echo. In the song the theme runs into a breakdown, a robot has its word there, and it comes back with a higher lead.",
    "doc": "arranging",
    "tech": [
-    "Eight patterns and 12 rows on the `SONG` page",
-    "The same pattern sounds different: a row mutes some tracks",
-    "In the build, noise that opens its filter"
+    "The lead steps in 1/8: 64 steps make eight bars on one track",
+    "The robot lives on the lead's track: the `SPEECH` engine is locked to one step of the song",
+    "Cowbell, cymbal and toms share one track, D4: a lock changes the sound"
+   ]
+  },
+  "hard-techno": {
+   "key": "G sharp minor",
+   "t": "A factory hall at night. A rumble breathes between the kicks, steel strikes steel in the hall, an alarm comes nearer. In the breakdown its two notes grow into a melody, and in the drop a wide stab plays that melody.",
+   "doc": "chance-fill",
+   "tech": [
+    "The rumble sits on the three sixteenths between the beats and ducks under the kick: `DEPTH` 88 %",
+    "The struck steel is `MODAL`",
+    "The melody ends another way every other time: `COND` 1:2 and 2:2"
+   ]
+  },
+  "acid-techno": {
+   "key": "G sharp minor",
+   "t": "Hypnotic acid. One 303 line over a rolling kick and sub. At first it is barely heard through a closed filter, then it opens into the theme, and in the drop a second line answers an octave up.",
+   "doc": "filter-recipes",
+   "tech": [
+    "A slide like a 303's: a step without a note locks `DETUNE` with `SLIDE`, and the pitch moves without a new attack",
+    "Accents: the loud notes go through the `DIRTY` filter, the rest through `ACID`",
+    "Cutoff, resonance and decay are locked on every note"
+   ]
+  },
+  "dub-techno": {
+   "key": "F sharp minor",
+   "t": "A spoil tip smoulders inside for years. The kick stumbles and leaves the third beat alone, the bass is in front and opens its throat on the long notes, a transformer hums. Only near the end of the song does the kick land on all four. Then the room is switched off and the bass has the last word.",
+   "doc": "echo",
+   "tech": [
+    "An echo on `DIRTY TAPE` with `FEEDBACK` 74 fills the room between the chord's few strokes",
+    "On the bass's long notes `TIMBRE` glides to a lock with `SLIDE`",
+    "Hats of 14 steps against the kick's 64: they meet differently each time"
    ]
   }
  },
  "cmp": {
   "wet": {
    "h": "Dry and wet",
-   "t": "Electro without `HALL` and `ECHO`, then with them. Listen for where the chord stands.",
+   "t": "Dub techno without `HALL` and `ECHO`, then with them. Listen to what happens between the strokes of the chord.",
    "to": "signal#fx",
    "sides": {
     "dry": "Dry",
@@ -108,7 +108,7 @@
   },
   "sidechain": {
    "h": "Sidechain",
-   "t": "Bass, chords and pad duck under the kick. Without it the low end is muddy.",
+   "t": "The rumble and the stab of hard techno duck under the kick. Without that the low end is mud.",
    "to": "signal#sidechain",
    "sides": {
     "off": "Off",
@@ -166,7 +166,7 @@
   },
   "morph": {
    "h": "LIVE's morph",
-   "t": "Scene A, scene B, and eight bars of the way between them. One knob moves.",
+   "t": "The ready set for ACID TECHNO: scene A, scene B and eight bars of the way between them. One knob moves.",
    "to": "live#morph",
    "sides": {
     "a": "Scene A",
@@ -176,12 +176,28 @@
   },
   "song": {
    "h": "Song Mode",
-   "t": "A pattern going round, and an excerpt of the song made of the same sounds.",
+   "t": "A pattern going round, and a stretch of the song made of the same sounds: the stab left alone, then everything drops at once.",
    "to": "song",
    "sides": {
     "loop": "The pattern",
     "song": "The song"
    }
+  }
+ },
+ "song_t": "{bars} bars, {patterns} patterns, {rows} rows",
+ "demo_t": "the song's main pattern; on a new FM-1 it is pattern {place}",
+ "was": {
+  "h": "The demos of 1.6 and 1.7",
+  "lead": "Four of the styles were there before. The first button plays the demo of version 1.6, the second the new one. The loudness is matched.",
+  "sides": {
+   "old": "1.6",
+   "new": "1.7"
+  },
+  "t": {
+   "ambient": "It was 82 BPM, glass and a slow choir. Now it is a mine at night: 66 BPM, one long cable note under dark chords.",
+   "electro": "It was a robot's phrases over a syncopated bass. Now it is a cold ninth chord, an eight bar melody and a kick that leaves out the third beat.",
+   "hard-techno": "It was a short kick and an acid bass off the beat. Now it is a rumble, struck steel and a melody played as a wide stab.",
+   "acid-techno": "It was a 303 line on one note. The tempo is the same, but the line now slides and has accents, and a second one answers it."
   }
  }
 }

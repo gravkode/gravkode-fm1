@@ -5,6 +5,7 @@
 .record .face { grid-row: span 2; } .cover { display: block; width: 100%; height: auto; border-radius: 18px 18px 10px 10px; }
 .record h3 { font-size: clamp(28px, 3.4vw, 44px); line-height: 1.05; margin: 2px 0 10px; } .record .body > p:last-child { margin-top: 12px; max-width: 64ch; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; } .tags span { padding: 4px 11px; border: 1.500px solid var(--line); border-radius: 9px; font: 600 16px/1.3 var(--head); color: var(--cream); }
+.decks { display: grid; gap: 20px; align-content: start; } .pn { margin: 0 0 8px; color: var(--dim); font-size: 17px; } .pn b { font: 700 20px/1.2 var(--head); color: var(--cream); margin-right: 8px; }
 .deck.on { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 0 18px; align-items: center; } .deck audio { width: 100%; }
 .pl { width: 64px; height: 64px; border: 0; border-radius: 50%; background: var(--hot, var(--amber)); cursor: pointer; display: grid; place-items: center; }
 .pl i { width: 0; height: 0; margin-left: 5px; border: solid transparent; border-width: 12px 0 12px 20px; border-left-color: #0d0b0e; } .pl.going i { width: 18px; height: 22px; margin: 0; border: solid #0d0b0e; border-width: 0 6px; }
@@ -12,7 +13,7 @@
 .wave input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .wave:has(input:focus-visible) { outline: 3px solid var(--amber); outline-offset: 4px; border-radius: 6px; }
 .time { font: 600 17px/1 var(--head); color: var(--dim); font-variant-numeric: tabular-nums; min-width: 5.8em; text-align: right; } .err { grid-column: 1 / -1; color: #ff9d8a; } .err:empty { display: none; }
 .record details { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 6px; } .record summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font: 600 19px/1.3 var(--head); color: var(--amber); }
-.made { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 40px; padding: 12px 0 6px; } .made h4 { font-size: 19px; margin: 0 0 10px; } .made dl + h4 { margin-top: 20px; }
+.made { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 40px; padding: 12px 20px 20px; max-width: none; } .made .acts { margin-top: 18px; } .made h4 { font-size: 19px; margin: 0 0 10px; } .made dl + h4 { margin-top: 20px; }
 .kv { margin: 0; } .kv > div { display: flex; justify-content: space-between; gap: 14px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 17px; } .kv dd { margin: 0; text-align: right; } .kv dt { color: var(--dim); }
 .kv .tr { font: 700 17px/1.4 var(--head); } .tr.S1 { color: #ff6f9d; } .tr.S2 { color: #ff8258; } .tr.S3 { color: #ffa62b; } .tr.S4 { color: #f2cf1d; } .tr.D1 { color: #33c862; } .tr.D2 { color: #1ec4aa; } .tr.D3 { color: #6fb4ff; } .tr.D4 { color: #b99aff; }
 .versuses { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 24px; } .versus { padding: 22px; border: 2px solid var(--line); border-radius: 26px 26px 14px 14px; background: #100e12; display: flex; flex-direction: column; scroll-margin-top: 90px; } .versus h3 { font-size: 25px; margin-bottom: 8px; }
@@ -26,5 +27,5 @@
 .sounds li { padding: 7px 12px; border-radius: 9px; border: 1.500px solid var(--line); border-left: 4px solid var(--c); font-size: 15.500px; color: var(--dim); background: #100e12; } .sounds b { font: 600 17.500px/1.2 var(--head); color: var(--c); margin-right: 4px; }
 @media (max-width: 900px) { .made { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) { .record { grid-template-columns: 92px minmax(0, 1fr); padding: 18px; gap: 16px; } .record .face { grid-row: auto; } .record .body { display: contents; } .record .tagline { grid-column: 2; grid-row: 1; align-self: start; } .record h3 { grid-column: 2; grid-row: 1; align-self: end; margin: 0; }
-  .record .tags, .record .body > p:last-child, .record .deck { grid-column: 1 / -1; margin: 0; } .deck.on { grid-template-columns: 56px minmax(0, 1fr); } .pl { width: 56px; height: 56px; } .wave { height: 64px; } .time { grid-column: 2; text-align: left; margin-top: 8px; } }
+  .record .tags, .record .body > p:last-child, .record .decks { grid-column: 1 / -1; margin: 0; } .deck.on { grid-template-columns: 56px minmax(0, 1fr); } .pl { width: 56px; height: 56px; } .wave { height: 64px; } .time { grid-column: 2; text-align: left; margin-top: 8px; } }
 .vh { margin-bottom: 20px; } .versus h3 a { display: inline-block; min-width: 44px; padding: 7px 0; }

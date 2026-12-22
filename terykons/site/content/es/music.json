@@ -1,7 +1,7 @@
 {
  "title": "Demos",
- "description": "Música que toca el propio FM-1 con Terykons: cinco demos y una canción, con sus motores, secuencia y proceso al descubierto. Efectos comparados al mismo volumen.",
- "lead": "Todo lo que suena aquí es un solo FM-1: ocho pistas, un patrón o una canción. Sin ordenador, sin plugins y sin mezcla posterior.",
+ "description": "La música que toca el propio FM-1 con Terykons: seis estilos, cada uno con su demo y una canción entera. Motores, secuenciador y proceso de cada pieza, y comparaciones al mismo volumen.",
+ "lead": "Seis estilos, cada uno con una canción entera y una demo sacada de ella. Todo se compuso para Terykons y lo toca el motor del propio firmware, sin plugins ni mastering posterior. Las grabaciones salen del simulador, que ejecuta el mismo código que el FM-1.",
  "test": "La música aún se está terminando. Lo que oyes ahora son versiones de trabajo del simulador del firmware.",
  "pieces_h": "Las piezas",
  "cmp_h": "Oye la diferencia",
@@ -13,7 +13,7 @@
  "fail": "El archivo no se cargó. Revisa la conexión y pulsa otra vez.",
  "how": "Cómo está hecho",
  "engines_h": "Motores",
- "seq_h": "Secuenciador",
+ "seq_h": "El secuenciador de la demo",
  "proc_h": "Proceso",
  "tech_h": "Técnicas",
  "bars": "compases",
@@ -33,73 +33,73 @@
   "swing": "Swing"
  },
  "duck": "Sidechain de",
- "after": "¿Quieres hacer lo mismo? Empieza por [el capítulo del balance](docs:balance) (en inglés) o desmonta [una canción terminada](song#timeline). Las demos ya están en el FM-1: tócalas y estropéalas, la página `DEMOS` las devuelve.",
+ "after": "¿Quieres que suene así? Empieza por [el capítulo del balance](docs:balance) o desmonta [una canción terminada](song#timeline). Las demos ya están en el FM-1: retuércelas y estropéalas, que la página `DEMOS` las recupera. También carga una canción entera.",
  "pieces": {
-  "club-a": {
-   "key": "sol menor",
-   "t": "Deep tech house. Unos acordes cortos y abiertos llevan su propia melodía durante cuatro compases y un bajo redondo responde entre los bombos.",
+  "techno": {
+   "key": "la menor",
+   "t": "Directo y con mala leche. Un bombo corto y duro, un bajo que gruñe entre sus golpes y un stab de dos notas que una cinta sucia hace trizas. En la canción, el bombo y el bajo desaparecen dieciséis compases y el stab, solo, se abre hasta gritar.",
    "doc": "kick-bass-sidechain",
    "tech": [
-    "Un acorde con una sola voz: el motor `CHORDS`, con la forma fijada en cada paso",
-    "El bajo toca una octava arriba y `SUB` pone el fondo",
-    "El pad respira con el bombo"
+    "El bajo ocupa las tres semicorcheas entre tiempos y el `SIDECHAIN` lo esconde bajo el bombo",
+    "Dos notas a una novena menor, `DIRTY` tanto en el filtro como en `DRIVE` y un eco en `DIRTY TAPE`",
+    "`CUTOFF` y `DECAY` del stab llevan locks: en ocho compases se vuelve más brillante y más largo"
    ]
   },
-  "ambient-a": {
-   "key": "mi mayor",
-   "t": "El sol sobre la mina. Veinticuatro compases en un solo arco: el pad sale de la y no vuelve a casa, a mi, hasta el diecisiete.",
+  "ambient": {
+   "key": "fa menor",
+   "t": "Una mina de noche. Una nota de cable de acero aguanta veinticuatro compases y por encima pasan acordes oscuros, una trompa lejana y un coro grave. La canción baja por el pozo. La máquina de extracción se para y durante seis compases no queda nada de graves.",
    "doc": "spaces",
    "tech": [
-    "Pasos de medio compás: 48 bastan para 24 compases",
-    "Las campanas son un `SNARE` sin ruido: queda un seno",
-    "El viento es un hi-hat con `RATCHET` X8 y el volumen en `SLIDE`"
+    "Un paso de medio compás: 48 pasos cubren 24 compases",
+    "El viento es un hi-hat con `RATCHET` X8 cuyo `VOL` se desliza de lock en lock con `SLIDE`",
+    "Mantén [[SEL]] mientras suena la demo: el fill para la máquina y suelta las cadenas"
    ]
   },
-  "electro-a": {
+  "electro": {
    "key": "la menor",
-   "t": "Electro de Detroit. El bombo suelta el tercer tiempo, lo recoge el bajo y un acorde frío de novena responde dentro del eco.",
-   "doc": "echo",
-   "tech": [
-    "El solo va en pasos de 1/8: ocho compases con una pista",
-    "Vibrato del `LFO` en `PITCH`",
-    "El cencerro es un `HI-HAT` bajado hasta su metal"
-   ]
-  },
-  "hard-techno-a": {
-   "key": "sol sostenido frigio",
-   "t": "Un almacén a 148 BPM. Un rumble respira entre los bombos, un stab de FM va de tres en tres contra el cuatro y una alarma se acerca.",
-   "doc": "chance-fill",
-   "tech": [
-    "El rumble ocupa las tres semicorcheas entre tiempos y se agacha bajo el bombo",
-    "Un hueco en el bombo cada ocho compases, con `COND` 1:2",
-    "El acero golpeado es `MODAL`"
-   ]
-  },
-  "acid-techno-a": {
-   "key": "sol sostenido menor",
-   "t": "Una línea ácida sobre bombo y sub. Se abre durante tres compases y se cierra en el cuarto.",
-   "doc": "filter-recipes",
-   "tech": [
-    "Acentos: en las notas fuertes el filtro pasa de `ACID` a `DIRTY`",
-    "Corte, resonancia y caída fijados en cada nota",
-    "El acorde gira en tres compases contra los cuatro de la línea"
-   ]
-  },
-  "club-song": {
-   "key": "sol menor",
-   "t": "La demo de club convertida en canción: entrada, breakdown de piano eléctrico, subida, drop, segundo tema y una salida lenta.",
+   "t": "Electro profundo de Detroit. El bombo se salta el tercer tiempo, lo toma el bajo y un acorde de novena frío le responde en el eco. En la canción el tema llega a un breakdown donde habla un robot y vuelve con un lead más agudo.",
    "doc": "arranging",
    "tech": [
-    "Ocho patrones y 12 filas en la página `SONG`",
-    "El mismo patrón suena distinto: la fila silencia parte de las pistas",
-    "En la subida, un ruido que abre su filtro"
+    "El solo va en pasos de 1/8: 64 pasos son ocho compases en una sola pista",
+    "El robot vive en la pista del solo: el motor `SPEECH` está en el lock de un solo paso",
+    "Cencerro, plato y toms comparten una pista, D4: un lock cambia el sonido"
+   ]
+  },
+  "hard-techno": {
+   "key": "sol sostenido menor",
+   "t": "Una nave de fábrica de noche. Un rumble respira entre los golpes del bombo, el acero golpea el acero y una sirena se acerca. En el breakdown sus dos notas crecen hasta ser melodía, y en el drop la toca un stab ancho.",
+   "doc": "chance-fill",
+   "tech": [
+    "El rumble ocupa las tres semicorcheas entre tiempos y se agacha bajo el bombo: `DEPTH` 88 %",
+    "Los golpes de acero son de `MODAL`",
+    "El final de la melodía cambia una vez de cada dos: `COND` 1:2 y 2:2"
+   ]
+  },
+  "acid-techno": {
+   "key": "sol sostenido menor",
+   "t": "Acid hipnótico. Una sola línea 303 sobre un bombo y un sub que ruedan juntos. Al principio apenas se oye tras un filtro cerrado, luego se abre hasta ser el tema y en el drop le responde otra una octava más arriba.",
+   "doc": "filter-recipes",
+   "tech": [
+    "Un slide como el de la 303: un paso sin nota lleva un lock de `DETUNE` con `SLIDE` y la altura se mueve sin otro ataque",
+    "Acentos: las notas fuertes pasan por el filtro `DIRTY` y las demás por `ACID`",
+    "Corte, resonancia y caída llevan un lock en cada nota"
+   ]
+  },
+  "dub-techno": {
+   "key": "fa sostenido menor",
+   "t": "Una escombrera arde por dentro durante años. El bombo tropieza y deja libre el tercer tiempo, el bajo va delante y abre la garganta en las notas largas, zumba un transformador. Solo hacia el final de la canción el bombo cae en los cuatro tiempos. Luego apagan la sala y el bajo tiene la última palabra.",
+   "doc": "echo",
+   "tech": [
+    "Un eco en `DIRTY TAPE` con `FEEDBACK` 74 llena el hueco entre los pocos golpes del acorde",
+    "En las notas largas del bajo `TIMBRE` se desliza hasta un lock con `SLIDE`",
+    "Hi-hats de 14 pasos contra los 64 del bombo: cada vuelta coinciden de otra forma"
    ]
   }
  },
  "cmp": {
   "wet": {
    "h": "Seco y con efecto",
-   "t": "Electro sin `HALL` ni `ECHO` y luego con ellos. Fíjate en dónde queda el acorde.",
+   "t": "Dub techno sin `HALL` ni `ECHO` y luego con ellos. Escucha lo que pasa entre los golpes del acorde.",
    "to": "signal#fx",
    "sides": {
     "dry": "Seco",
@@ -108,7 +108,7 @@
   },
   "sidechain": {
    "h": "Sidechain",
-   "t": "Bajo, acordes y pad se agachan bajo el bombo. Sin eso, los graves se enturbian.",
+   "t": "El rumble y el stab del hard techno se agachan bajo el bombo. Sin eso, los graves son barro.",
    "to": "signal#sidechain",
    "sides": {
     "off": "Apagado",
@@ -166,7 +166,7 @@
   },
   "morph": {
    "h": "El morph de LIVE",
-   "t": "Escena A, escena B y ocho compases del camino entre ellas. Se mueve un solo mando.",
+   "t": "El set preparado para ACID TECHNO: escena A, escena B y ocho compases de camino entre ellas. Se mueve un solo mando.",
    "to": "live#morph",
    "sides": {
     "a": "Escena A",
@@ -176,12 +176,28 @@
   },
   "song": {
    "h": "Song Mode",
-   "t": "Un patrón en bucle y un fragmento de la canción hecha con los mismos sonidos.",
+   "t": "Un patrón dando vueltas y un trozo de la canción con los mismos sonidos: el stab a solas y, de golpe, cae todo.",
    "to": "song",
    "sides": {
     "loop": "El patrón",
     "song": "La canción"
    }
+  }
+ },
+ "song_t": "{bars} compases, {patterns} patrones, {rows} filas",
+ "demo_t": "el patrón principal de la canción; en un FM-1 nuevo es el patrón {place}",
+ "was": {
+  "h": "Las demos de 1.6 y de 1.7",
+  "lead": "Cuatro de los estilos ya existían. El primer botón toca la demo de la versión 1.6 y el segundo la nueva, con el volumen igualado.",
+  "sides": {
+   "old": "1.6",
+   "new": "1.7"
+  },
+  "t": {
+   "ambient": "Antes, 82 BPM, cristal y un coro lento. Ahora, una mina de noche: 66 BPM y una larga nota de cable bajo acordes oscuros.",
+   "electro": "Antes, frases de robot sobre un bajo sincopado. Ahora, un acorde de novena frío, una melodía de ocho compases y un bombo que se salta el tercer tiempo.",
+   "hard-techno": "Antes, un bombo corto y un bajo ácido a contratiempo. Ahora, un rumble, golpes de acero y una melodía en stabs anchos.",
+   "acid-techno": "Antes, una línea 303 sobre una sola nota. El tempo es el mismo, pero la línea ahora tiene slides y acentos, y otra le responde."
   }
  }
 }

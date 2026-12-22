@@ -4,7 +4,7 @@
  "h1": "Una groovebox dentro de tu FM-1",
  "lead": "Terykons es un firmware libre y gratuito para el M-VAVE FM-1. Ocho pistas, secuenciador, efectos y canciones enteras en el propio instrumento, sin ordenador.",
  "install_b": "Instalar", "try_b": "Probar en el navegador",
- "listen": {"h": "Escucha", "t": "Cinco demos que ya vienen en el firmware.", "more": "Cómo están hechas"},
+ "listen": {"h": "Escucha", "t": "Seis estilos que ya vienen en el firmware. Cada uno tiene también una canción entera.", "more": "Las canciones, por dentro"},
  "sound": {
   "h": "{n_synth} motores para sintes, {n_drum} para percusión",
   "t": "Desde una onda analógica limpia hasta FM al estilo DX, cuerdas, granos y una voz que dice palabras. Son los motores de Mutable Instruments Plaits en un aparato de bolsillo.",

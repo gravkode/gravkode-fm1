@@ -9,10 +9,13 @@
 
 Needs Python 3.10 and Chrome or Chromium. The version is terykons' (--version, else docs/content/version.txt)."""
 import argparse
+import fcntl
 import html
 import json
 import pathlib
 import re
+import shutil
+import subprocess
 import sys
 
 DOCS = pathlib.Path(__file__).resolve().parent
@@ -115,6 +118,8 @@ def manual(lang, version, only, check):
         if facts['dests'] == seen and not tails:  # (the numbers put in moved nothing: done)
             break
         pages = seen = facts['dests']
+    if not only:
+        finish(out, facts, 'manual', lang, version)
     report(out, facts, blocks, broken, check)
 
 
@@ -140,7 +145,25 @@ def single(kind, name, lang, version, check, css=''):
         if facts['dests'] == seen:
             break
         pages = seen = facts['dests']
+    finish(out, facts, kind, lang, version)
     report(out, facts, blocks, d.broken, check)
+
+
+def finish(out, facts, kind, lang, version):
+    """the finished PDF made smaller, its first page as a picture, and its line in dist/pdf.json (the site's page of documents)"""
+    facts['bytes'] = pdf.squeeze(out)
+    cover = DIST / 'covers' / f'{kind}-{lang}.jpg'
+    cover.parent.mkdir(exist_ok=True)
+    cover.unlink(missing_ok=True)
+    if shutil.which('sips'):                  # (macOS; elsewhere the site draws a cover)
+        subprocess.run(['sips', '-s', 'format', 'jpeg', '-s', 'formatOptions', '82', '--resampleWidth', '900' if kind == 'cheat' else '640', str(out), '--out', str(cover)], capture_output=True)
+    row = {'file': out.name, 'kind': kind, 'lang': lang, 'version': version, 'bytes': facts['bytes'], 'pages': facts['pages'],
+           'cover': f'covers/{cover.name}' if cover.exists() else None}
+    with open(DIST / 'pdf.lock', 'w') as lock:   # (the languages may be built at once)
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        f = DIST / 'pdf.json'
+        rows = [r for r in (json.loads(f.read_text()) if f.exists() else []) if r['file'] != out.name and (DIST / r['file']).exists()]
+        f.write_text(json.dumps(sorted(rows + [row], key=lambda r: (['manual', 'quick', 'cheat'].index(r['kind']), r['lang'])), indent=1) + '\n')
 
 
 def report(out, facts, blocks, broken, check):

@@ -1,7 +1,7 @@
 {
  "title": "Factory packs",
- "description": "The {n_sounds} factory sounds of the FM-1 with Terykons in four banks, listed by category and engine. Five demos, a song and packs to download.",
- "lead": "{n_sounds} sounds, five demos and a song are inside the FM-1 already. The sounds are named after the towns of the Donetsk region.",
+ "description": "The {n_sounds} factory sounds of the FM-1 with Terykons in four banks, listed by category and engine. Six demos, six songs and packs to download.",
+ "lead": "{n_sounds} sounds, six demos and six songs are inside the FM-1 already. The sounds are named after the towns of the Donetsk region.",
  "banks_h": "Four banks",
  "sounds": "sounds",
  "banks": [
@@ -40,12 +40,12 @@
   "PLUCK": "Plucks",
   "DRUM": "Drums"
  },
- "demos_h": "The demos in memory",
- "demos_t": "The `DEMOS` page on the [[GLO]] button brings the factory music back. It never touches a saved pattern.",
+ "demos_h": "The demos and songs in memory",
+ "demos_t": "On a new FM-1 the six demos are patterns 1 to 6. The `DEMOS` page on the [[GLO]] button brings them back or puts in a whole song. It never writes over a saved pattern.",
  "demos": [
-  "[[K1]] `LOAD` puts missing demos into empty patterns.",
-  "[[K2]] `SONG` loads the factory song, if the `SONG` page is empty.",
-  "[[K3]] `UPDATE` replaces old demos with new ones, but only those left unchanged."
+  "[[K2]] `PICK` chooses what to load: `ALL DEMOS` or a song, from `TECHNO SONG` to `DUB TECHNO SONG`.",
+  "[[K1]] `LOAD` puts the choice into empty patterns. For a song the `SONG` page has to be empty too.",
+  "[[K3]] `UPDATE` replaces the demos of earlier versions with the new ones, but only those left unchanged, and with the FM-1 stopped."
  ],
  "demos_b": "Hear the demos",
  "dl_h": "Packs to download",

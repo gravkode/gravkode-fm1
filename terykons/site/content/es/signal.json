@@ -173,7 +173,7 @@
     "n": "MASTER",
     "go": "[[FX]] · `MASTER`",
     "h": "Saturación del máster",
-    "t": "Calienta la mezcla ya hecha y suaviza los picos sin cambiar el nivel. Es la página; el mando [[MASTER]] de la carcasa solo regula el altavoz y los auriculares.",
+    "t": "Calienta la mezcla ya hecha y suaviza los picos sin cambiar el nivel. Es la página; el mando [[MASTER]] de la carcasa solo regula el altavoz y los auriculares. [[K4]] `GAIN` añade hasta 12 dB de volumen limpio, ya después de `GLUE` y `EQ`.",
     "try": "`DRIVE` 35: los picos bajan cerca de decibelio y medio y la mezcla no pierde volumen. Deja `WARMTH` en 40.",
     "pages": [
      "MASTER"

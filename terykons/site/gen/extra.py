@@ -8,10 +8,7 @@ from . import article, docs, widgets
 from . import site as base
 from .music import page_music, page_packs
 from .parts import tidy
-from .site import APP, CONTENT, DOCS, HERE, diagram, load
-
-DEMOS = [('CLUB', 'Updraft', 120, 'img/club.mp3'), ('AMBIENT', 'First Light', 82, 'img/ambient.mp3'), ('ELECTRO', 'Relay', 126, 'img/electro.mp3'),
-         ('HARD TECHNO', 'Redline', 152, 'img/hard-techno.mp3'), ('ACID TECHNO', 'Black Gold', 134, 'img/acid-techno.mp3')]     # (the firmware's five: music/out/*-orig.json has the same)
+from .site import CONTENT, DOCS, HERE, diagram, load
 
 
 def crumbs(site, ctx, *_):
@@ -31,10 +28,10 @@ def releases(site, lang):
     now = tuple(map(int, site.version.split('.')))
     out = []
     for r in load(CONTENT / 'changelog.json'):
-        if tuple(map(int, r['v'].split('.'))) <= now:
+        if not r['date'] or tuple(map(int, r['v'].split('.'))) <= now:          # (no date: not released yet, and said so)
             out.append({**r, 'h': w[r['v']][0], 't': w[r['v']][1], 'v': r['v']})
-    if out[0]['v'] != site.version:
-        site.notes.append(f'the changelog (content/changelog.json, content/*/changelog.json) has nothing about {site.version} yet')
+    if not any(r['v'] == site.version and r['date'] for r in out):
+        site.notes.append(f'the changelog (content/changelog.json, content/*/changelog.json) has no {site.version} with a date yet')
     return out
 
 
@@ -45,13 +42,10 @@ def data(site, page, lang, here, w):
 
 def page_home(site, lang, here, w):
     e, m = load(DOCS / 'data' / 'engines.json')['engines'], load(CONTENT / 'pieces.json')
-    demos = [{'style': s, 'name': n, 'bpm': b, 'file': f} for s, n, b, f in DEMOS]
-    if not m.get('test'):                      # (the new ones, once they are finished: what the release itself plays)
-        new = [{'style': p['style'], 'name': p['title'].title(), 'bpm': p['bpm'], 'file': f'audio/{p["id"]}.mp3'} for p in m['pieces'] if not p['song'] and (HERE / 'audio' / f'{p["id"]}.mp3').exists()]
-        for p in new:
-            site.asset_as(HERE / p['file'], p['file'])
-        demos = new or demos
-    return {'demos': demos, 'latest': releases(site, lang)[:4],
+    demos = [{'style': p['style'], 'name': p['title'].title(), 'bpm': p['bpm'], 'file': f'audio/{p["demo"]["file"]}'} for p in m['pieces']]
+    for p in demos:
+        site.asset_as(HERE / p['file'], p['file'])
+    return {'demos': demos, 'latest': [r for r in releases(site, lang) if r['date']][:4],
             'engines': [{'name': html.escape(x['name']), 'kind': 'syn'} for x in e if x['tracks'] == 'synth'] + [{'name': html.escape(x['name']), 'kind': 'drum'} for x in e if x['tracks'] != 'synth'],
             'mit': html.escape((HERE / 'theme' / 'mit.txt').read_text(encoding='utf-8'))}
 

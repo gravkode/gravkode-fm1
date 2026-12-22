@@ -119,7 +119,7 @@
     },
     {
      "h": "`MASTER`, `GLUE`, `EQ`",
-     "t": "Saturation, a compressor for the whole mix and three bands of tone, with a soft limiter at the end."
+     "t": "Saturation, a compressor for the whole mix, three bands of tone and clean loudness on the `GAIN` knob, with a soft limiter at the end."
     }
    ]
   },
@@ -142,6 +142,10 @@
     {
      "h": "Mute groups",
      "t": "Four sets of tracks on keys 5–8: a break or a drop with one touch."
+    },
+    {
+     "h": "Ready sets",
+     "t": "Scenes, knobs and groups for each of the six demos: [[EDIT]] + white key 9–14."
     }
    ]
   },

@@ -110,12 +110,42 @@
        [
         "[[EDIT]] + 5–8",
         "Guarda un grupo de mute"
+       ],
+       [
+        "[[EDIT]] + 9–14",
+        "El set preparado de las demos 1–6"
+       ],
+       [
+        "[[EDIT]] + 16",
+        "Recuperar lo que había antes del set"
        ]
       ]
      }
     },
     {
      "pan": "live"
+    }
+   ]
+  },
+  {
+   "id": "sets",
+   "short": "Sets",
+   "h": "Un set preparado para cada demo",
+   "t": "Las escenas A y B, las asignaciones de los mandos y cuatro grupos de mute ya están hechos para las seis demos. Solo falta tocar.",
+   "b": [
+    {
+     "left": {
+      "steps": [
+       "Elige una demo: [[HOME]] + tecla blanca 1–6. Abre LIVE: [[HOME+SEL]].",
+       "Mantén [[EDIT]] y pulsa la blanca 9 para la primera demo, la 10 para la segunda y así hasta la 14. La pantalla dice `LIVE SET` y el estilo.",
+       "El set entra en bypass y el sonido no cambia. Pulsa [[PLAY]], luego la tecla 1, y gira [[K1]].",
+       "Teclas 5–8: solo batería, bajo y batería, break, todo."
+      ]
+     },
+     "right": {
+      "shot": "live-ask | El FM-1 pregunta antes de cambiar tus escenas",
+      "say": "Si LIVE ya guarda escenas tuyas, el FM-1 pregunta antes. No sueltes [[EDIT]] y pulsa la misma tecla otra vez. [[EDIT]] + 16 recupera lo tuyo hasta que apagues."
+     }
     }
    ]
   },

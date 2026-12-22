@@ -173,7 +173,7 @@
     "n": "MASTER",
     "go": "[[FX]] · `MASTER`",
     "h": "Master saturation",
-    "t": "Warms the finished mix and smooths its peaks, keeping the level itself. This is the page; the [[MASTER]] knob on the case only sets the speaker and headphone volume.",
+    "t": "Warms the finished mix and smooths its peaks, keeping the level itself. This is the page; the [[MASTER]] knob on the case only sets the speaker and headphone volume. [[K4]] `GAIN` adds up to 12 dB of clean loudness, after `GLUE` and `EQ`.",
     "try": "`DRIVE` 35: the peaks drop by about a decibel and a half and the mix gets no quieter. Leave `WARMTH` at 40.",
     "pages": [
      "MASTER"

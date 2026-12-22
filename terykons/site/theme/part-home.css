@@ -10,7 +10,7 @@
 .hero .btn:not(.go):hover { background: var(--edge); }
 .listen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr); gap: 24px 48px; align-items: center; }
 .listen h2 { font-size: clamp(26px, 2.8vw, 36px); margin-bottom: 8px; }
-.tapes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.tapes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .tapes button { width: 100%; min-height: 118px; height: 100%; padding: 14px; text-align: left; font: inherit; color: var(--text); background: #100e12; border: 2px solid var(--line); border-radius: 20px 20px 10px 10px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; transition: border-color .15s, background .15s; }
 .tapes button:hover { border-color: var(--edge); }
 .tapes button[aria-pressed=true] { border-color: var(--amber); background: linear-gradient(#1a1210, #43200f); }
@@ -41,6 +41,7 @@
 .log.wide h2 { font-size: 27px; margin-bottom: 6px; }
 .log .big .v { font-size: 34px; }
 .log .lk { display: flex; flex-wrap: wrap; gap: 0 22px; align-items: center; margin-top: 4px; font-size: 16px; }
+.log .soon { padding: 4px 12px; border: 2px dashed var(--amber); border-radius: 10px; color: var(--amber); }
 .log .lk a { display: inline-flex; min-height: 44px; align-items: center; }
 .log time { color: var(--dim); }
 .older { max-width: 860px; margin-top: 34px; }

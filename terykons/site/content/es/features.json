@@ -119,7 +119,7 @@
     },
     {
      "h": "`MASTER`, `GLUE`, `EQ`",
-     "t": "Saturación, un compresor para toda la mezcla y tres bandas de tono, con un limitador suave al final."
+     "t": "Saturación, un compresor para toda la mezcla, tres bandas de tono y volumen limpio con el mando `GAIN`, con un limitador suave al final."
     }
    ]
   },
@@ -142,6 +142,10 @@
     {
      "h": "Grupos de mute",
      "t": "Cuatro conjuntos de pistas en las teclas 5–8: un corte o un drop con un toque."
+    },
+    {
+     "h": "Sets preparados",
+     "t": "Escenas, mandos y grupos para cada una de las seis demos: [[EDIT]] + tecla blanca 9–14."
     }
    ]
   },

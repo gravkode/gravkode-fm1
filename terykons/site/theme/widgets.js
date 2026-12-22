@@ -131,7 +131,7 @@
     show(location.hash.slice(1), location.hash.length > 1 && !!document.getElementById(location.hash.slice(1)) && parts.indexOf(document.getElementById(location.hash.slice(1))) >= 0);
   });
 
-  /* the five demos on the front page: one at a time, nothing fetched before the first press */
+  /* the demos on the front page: one at a time, nothing fetched before the first press */
   (function () {
     var list = all('[data-audio]'), a = null, on = null;
     function stop() { if (on) on.setAttribute('aria-pressed', 'false'); on = null; if (a) a.pause(); }

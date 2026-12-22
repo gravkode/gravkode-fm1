@@ -5,11 +5,12 @@
   <div class="records" data-player='{{@say}}'>
   {{#pieces}}<article class="record" id="{{&id}}" style="--hot:{{&hot}}">
     <div class="face">{{&cover}}</div>
-    <div class="body"><p class="tagline">{{style}} · {{kind}}</p><h3>{{title}}</h3>
-      <p class="tags"><span>{{bpm}} BPM</span><span>{{key}}</span><span>{{barsn}}</span><span>{{long}}</span></p>
+    <div class="body"><p class="tagline">{{style}}</p><h3>{{title}}</h3>
+      <p class="tags"><span>{{bpm}} BPM</span><span>{{key}}</span></p>
       <p>{{t}}</p></div>
-    {{#src}}<div class="deck" data-src="{{&src}}" data-secs="{{&secs}}" data-title="{{@title}}"><audio controls preload="none" src="{{&src}}"></audio>
-      <div class="wave" hidden><svg viewBox="0 0 {{&n}} 100" preserveAspectRatio="none" aria-hidden="true"><path class="far" d="{{&shape}}"/><path class="near" d="{{&shape}}"/></svg><input type="range" min="0" max="1000" value="0" aria-label="{{@seek}}: {{@title}}"></div></div>{{/src}}{{^src}}<p class="dim deck">{{none}}</p>{{/src}}
+    <div class="decks">{{#decks}}<div class="part"><p class="pn"><b>{{name}}</b> {{about}}</p>
+    {{#src}}<div class="deck" data-src="{{&src}}" data-secs="{{&secs}}" data-title="{{@tt}}"><audio controls preload="none" src="{{&src}}"></audio>
+      <div class="wave" hidden><svg viewBox="0 0 {{&n}} 100" preserveAspectRatio="none" aria-hidden="true"><path class="far" d="{{&shape}}"/><path class="near" d="{{&shape}}"/></svg><input type="range" min="0" max="1000" value="0" aria-label="{{@seek}}: {{@tt}}"></div></div>{{/src}}{{^src}}<p class="dim deck">{{none}}</p>{{/src}}</div>{{/decks}}</div>
     <details><summary>{{how}}</summary><div class="made">
       <div><h4>{{tech_h}}</h4><ul class="ticks">{{#tech}}<li>{{.}}</li>{{/tech}}</ul><p class="acts"><a class="btn small" {{!href $docto}}>{{learn}}</a>{{#set}}<a class="btn small" href="{{&set}}" download>{{set_l}}</a>{{/set}}</p></div>
       <div><h4>{{engines_h}}</h4><dl class="kv">{{#eng}}<div><dt class="tr {{&track}}">{{track}}</dt><dd>{{&names}}</dd></div>{{/eng}}</dl></div>
@@ -22,4 +23,8 @@
   <div class="versuses">{{#compare}}<article class="versus" id="{{&id}}"><h3><a {{!href $to}}>{{h}}</a></h3><p>{{t}}</p>
     <ul class="sides">{{#list}}<li data-src="{{&src}}" data-secs="{{&secs}}"><span class="sn">{{n}}</span><audio controls preload="none" src="{{&src}}"></audio></li>{{/list}}</ul></article>{{/compare}}</div>
 </div></section>
+{{#since}}<section class="sec" id="since"><div class="wrap"><div class="intro"><h2>{{h}}</h2><p class="lead">{{lead}}</p></div>
+  <div class="versuses">{{#list_}}<article class="versus" id="{{&id}}"><h3>{{h}}</h3><p>{{t}}</p>
+    <ul class="sides">{{#list}}<li data-src="{{&src}}" data-secs="{{&secs}}"><span class="sn">{{n}}</span><audio controls preload="none" src="{{&src}}"></audio></li>{{/list}}</ul></article>{{/list_}}</div>
+</div></section>{{/since}}
 <section class="sec tight"><div class="wrap"><p class="lead one">{{after}}</p></div></section>

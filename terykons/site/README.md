@@ -24,6 +24,19 @@ From outside: `docs/data` (engines, knobs, combinations, sounds, MIDI), `docs/co
 `docs/diagrams`, `docs/panels`, `docs/screens`, `docs/dist` (the PDFs), `docs/art/pick` (covers).
 Numbers in the words are never typed: `{n_engines}`, `{n_sounds}` are counted from `docs/data`.
 
+**The PDFs** of the documentation page come from `docs/dist/pdf.json`, which `docs/build.py` writes beside them: a list, a file each,
+
+    [{"file": "Terykons_User_Manual_UA.pdf", "kind": "manual", "lang": "uk", "version": "1.7.0", "bytes": 2601234, "pages": 238, "cover": "covers/manual-uk.jpg"}]
+
+`file` lies in `docs/dist`; `kind` is `manual`, `quick` or `cheat` (their order on the page, their names in `content/LANG/docs.json`); `lang` the
+site's code (`uk`, not `UA`); `bytes` and `pages` are numbers; `cover` is the first page as a JPEG some 600 px wide, its title on it, its path from `docs/dist`, from `docs` or from the
+repository, or `null` for a drawn one. A file that is not there is left out with a note. Without `pdf.json` the page reads
+`Terykons_User_Manual_*.pdf`, `Terykons_Quick_Start_*.pdf` and `Terykons_Cheat_Sheet_*.pdf` themselves.
+
+**The music** is that of `terykons/music/factory.json`. When it changes: `pieces.py facts`, `pieces.py compare`, then the words of the pieces
+in `content/LANG/music.json`. **A release**: its lines in `content/LANG/changelog.json` and in `content/changelog.json`; `"date": null` there
+says "not released yet", and `publish.sh` waits for a date.
+
 **Words** use the marks of the manual's chapters: `[[HOME]]` a button, `` `CUTOFF` `` a word of the screen, `**bold**`, `[text](page#place)`
 where a page is its id in `site.json`, `docs:ID` a heading of a chapter, `manual:#ID` the one-page manual. Tone and terms: `docs/content/STYLE.md`.
 

@@ -10,7 +10,7 @@
  },
  "navs": {
   "features": "Lo que hace un FM-1 con Terykons", "engines": "{n_synth} para sintes, {n_drum} para percusión", "live": "Morphing, macros, grupos de mute", "song": "Una canción hecha de patrones", "link": "Un mismo tempo con Live y el móvil", "usb": "Diez canales hacia el DAW",
-  "music": "Cinco demos del instrumento", "packs": "{n_sounds} sonidos en cuatro bancos",
+  "music": "Seis estilos, cada uno con demo y canción", "packs": "{n_sounds} sonidos en cuatro bancos",
   "docs": "Manuales, PDF, búsqueda", "guide": "Panel, sonido, secuenciador", "academy": "Lecciones en el emulador", "changelog": "Todas las versiones en breve",
   "install": "Desde el navegador", "emu": "Un FM-1 en una pestaña", "companion": "Copia de patrones y sonidos", "wifi": "Dale una red al FM-1"
  },

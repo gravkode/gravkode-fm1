@@ -22,8 +22,9 @@ if [ "${3:-}" != "YES" ]; then
     exit 3
 fi
 if grep -q '"test": true' "$HERE/content/pieces.json"; then
-    echo "publish.sh: content/pieces.json is still marked as test sounds (pieces.py facts --final)"; exit 1
+    echo "publish.sh: content/pieces.json is still marked as test sounds (run pieces.py facts)"; exit 1
 fi
+grep -q "\"v\": \"$V\", \"date\": \"" "$HERE/content/changelog.json" || { echo "publish.sh: content/changelog.json has no $V with a date"; exit 1; }
 [ -z "$(git -C "$APP" status --porcelain -- "$HERE" "$APP/../docs" "$APP/web")" ] || { echo "publish.sh: site, docs or web have changes that are not committed"; exit 1; }
 REMOTE="$(git -C "$APP" remote get-url origin)"
 SHA="$(git -C "$APP" rev-parse --short HEAD)"

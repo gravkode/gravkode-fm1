@@ -110,12 +110,42 @@
        [
         "[[EDIT]] + 5–8",
         "Store a mute group"
+       ],
+       [
+        "[[EDIT]] + 9–14",
+        "The ready set for demos 1–6"
+       ],
+       [
+        "[[EDIT]] + 16",
+        "Bring back what was there before the set"
        ]
       ]
      }
     },
     {
      "pan": "live"
+    }
+   ]
+  },
+  {
+   "id": "sets",
+   "short": "Sets",
+   "h": "A ready set for each demo",
+   "t": "Scenes A and B, the knobs' assignments and four mute groups are made for all six demos. All that is left is to play.",
+   "b": [
+    {
+     "left": {
+      "steps": [
+       "Pick a demo: [[HOME]] + white key 1–6. Open LIVE: [[HOME+SEL]].",
+       "Hold [[EDIT]] and press white 9 for the first demo, 10 for the second, and so on to 14. The screen says `LIVE SET` and the style.",
+       "The set comes in bypassed, the sound is still the same. Press [[PLAY]], then key 1, and turn [[K1]].",
+       "Keys 5–8: drums alone, bass and drums, a break, everything."
+      ]
+     },
+     "right": {
+      "shot": "live-ask | The FM-1 asks before it replaces your scenes",
+      "say": "If LIVE already holds scenes of yours, the FM-1 asks first. Keep [[EDIT]] down and press the same key again. [[EDIT]] + 16 brings yours back until you switch the power off."
+     }
     }
    ]
   },

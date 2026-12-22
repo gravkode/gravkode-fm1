@@ -5,7 +5,7 @@
   <p class="said" role="status" id="said"></p><ol class="hits" id="hits"></ol>
 </div></section>
 <section class="sec seam" id="pdf"><div class="wrap"><div class="intro"><h2>{{pdf_h}}</h2><p class="lead">{{pdf_t}}</p></div>
-  <div class="pdfs">{{#cards}}<article class="pdf"><div class="cov {{&kind}}">{{#img}}<img src="{{&img}}" alt="" loading="lazy" decoding="async">{{/img}}<span aria-hidden="true"><b>TERYKONS</b>{{name}}</span></div><div><h3>{{name}}</h3><p>{{t}}</p>
+  <div class="pdfs">{{#cards}}<article class="pdf"><div class="cov {{&kind}}">{{#img}}<img src="{{&img}}" alt="" loading="lazy" decoding="async">{{/img}}{{^img}}<span aria-hidden="true"><b>TERYKONS</b>{{name}}</span>{{/img}}</div><div><h3>{{name}}</h3><p>{{t}}</p>
     {{#first}}<div class="file"><p><b lang="{{&lc}}">{{l}}</b> <span>{{facts}}</span></p><p class="acts"><a class="btn small go" href="{{&href}}" target="_blank" rel="noopener" aria-label="{{@view}}: {{@name}}, {{@l}}">{{view}}</a><a class="btn small" href="{{&href}}" download="{{&file}}" aria-label="{{@save}}: {{@name}}, {{@l}}">{{!icon install}}{{save}}</a></p></div>{{/first}}
     {{#more}}<p class="others">{{#list}}<a href="{{&href}}" lang="{{&lc}}" hreflang="{{&lc}}" target="_blank" rel="noopener" title="{{@facts}}">{{l}}</a>{{/list}}</p>{{/more}}</div></article>{{/cards}}
     {{^cards}}<p>{{pdf_none}}</p>{{/cards}}</div>

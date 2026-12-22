@@ -10,7 +10,7 @@
  },
  "navs": {
   "features": "What an FM-1 does with Terykons", "engines": "{n_synth} for synths, {n_drum} for drums", "live": "Morphing, macros, mute groups", "song": "A song out of patterns", "link": "One tempo with Live and a phone", "usb": "Ten channels into a DAW",
-  "music": "Five demos from the instrument", "packs": "{n_sounds} sounds in four banks",
+  "music": "Six styles, a demo and a song each", "packs": "{n_sounds} sounds in four banks",
   "docs": "Manuals, PDFs, search", "guide": "Panel, sound, sequencer", "academy": "Lessons on the emulator", "changelog": "Every version in brief",
   "install": "Straight from the browser", "emu": "An FM-1 in a tab", "companion": "Back up patterns and sounds", "wifi": "Give the FM-1 a network"
  },

@@ -6,6 +6,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import zlib
 
 PLACES = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium',
           'google-chrome', 'chromium', 'chromium-browser']
@@ -27,6 +28,66 @@ def make(page, out):
                            capture_output=True, text=True, timeout=300)
     if not pathlib.Path(out).exists():
         raise SystemExit(r.stderr[-800:])
+
+
+def shorter(m):
+    return b'%s' % (f'{float(m.group(0)):.2f}'.rstrip('0').rstrip('.').encode() or b'0')
+
+
+def drawing(o, body):
+    """a page's drawing (a stream object) with its coordinates to a hundredth, 0.0075 of a point, instead of to eight digits"""
+    head, z = body.split(b'stream\n', 1)
+    try:
+        s = zlib.decompress(z[:z.rindex(b'\nendstream')])
+    except zlib.error:
+        return o
+    if not s.startswith(b'.23999999 0 0 -.23999999'):     # (Chrome's pages begin so; pictures and fonts stay)
+        return o
+    s = b'\n'.join(l if l.endswith((b' cm', b' Tm', b' rg', b' RG')) else re.sub(rb'-?\d*\.\d{3,}', shorter, l) for l in s.split(b'\n'))
+    z = zlib.compress(s, 9)
+    return o[:o.index(b'obj') + 3] + b'\n' + re.sub(rb'/Length \d+', b'/Length %d' % len(z), head) + b'stream\n' + z + b'\nendstream\nendobj'
+
+
+def squeeze(path):
+    """the same PDF, smaller: the small objects (the tags of a screen reader, links, bookmarks: tens of thousands) packed in
+    object streams (PDF 1.5), the drawings with shorter numbers; pictures and fonts as they were. After facts(), which reads them plain."""
+    d = pathlib.Path(path).read_bytes()
+    x = int(d[d.rindex(b'startxref') + 9:].split()[0])
+    first, n = map(int, d[x + 4:x + 40].split()[:2])
+    table = d.index(b'\n', x + 5) + 1
+    at = {first + i: int(d[table + 20 * i:table + 20 * i + 10]) for i in range(n) if d[table + 20 * i + 17:table + 20 * i + 18] == b'n'}
+    trailer = d[d.index(b'trailer', x) + 7:d.rindex(b'startxref')]
+    order = sorted(at, key=at.get)
+    ends = [at[k] for k in order[1:]] + [x]
+    out, where, small = bytearray(b'%PDF-1.5\n%\xd3\xeb\xe9\xe1\n'), {}, []
+    for k, end in zip(order, ends):
+        o = d[at[k]:end]
+        body = o[o.index(b'obj') + 3:o.rindex(b'endobj')].strip()
+        if body.endswith(b'endstream'):
+            where[k] = (1, len(out), 0)
+            out += (drawing(o, body) if b'/Filter /FlateDecode' in body[:200] and b'/Type' not in body[:200] else o).rstrip() + b'\n'
+        else:
+            small.append((k, body))
+    size = max(at) + 1
+    for i in range(0, len(small), 200):
+        part, head, text = small[i:i + 200], [], b''
+        for j, (k, body) in enumerate(part):
+            head.append(b'%d %d' % (k, len(text)))
+            text += body + b'\n'
+            where[k] = (2, size, j)
+        head = b' '.join(head) + b'\n'
+        z = zlib.compress(head + text, 9)
+        where[size] = (1, len(out), 0)
+        out += b'%d 0 obj\n<</Type /ObjStm /N %d /First %d /Filter /FlateDecode /Length %d>>\nstream\n' % (size, len(part), len(head), len(z)) + z + b'\nendstream\nendobj\n'
+        size += 1
+    start = len(out)
+    where[size] = (1, start, 0)
+    rows = b''.join(bytes([t]) + a.to_bytes(4, 'big') + b.to_bytes(2, 'big') for t, a, b in (where.get(k, (0, 0, 65535 if k == 0 else 0)) for k in range(size + 1)))
+    z = zlib.compress(rows, 9)
+    keep = b' '.join(m.group(0) for m in re.finditer(rb'/(?:Root|Info) \d+ 0 R|/ID\s*\[.*?\]', trailer, re.S))
+    out += b'%d 0 obj\n<</Type /XRef /Size %d /W [1 4 2] %s /Filter /FlateDecode /Length %d>>\nstream\n' % (size, size + 1, keep, len(z)) + z + b'\nendstream\nendobj\nstartxref\n%d\n%%%%EOF\n' % start
+    pathlib.Path(path).write_bytes(out)
+    return len(out)
 
 
 def facts(path):

@@ -3,13 +3,13 @@
 """What the Sound Demos page knows of the pieces, and its sounds. Both need the simulator (TERYKONS_HOST, see docs/tools/patternfile.py)
 and ffmpeg:
 
-    pieces.py facts [--final]     renders the pieces named in content/pieces.json's "show" (terykons/music/STYLE/*.py, by studio.py) into
-                                  audio/ID.mp3 and writes to content/pieces.json what they are: tempo, length, engines, what the
+    pieces.py facts [--test]      plays the styles of terykons/music/factory.json, each one's demo and its whole song, into audio/ID.mp3 and
+                                  audio/ID-song.mp3, and writes to content/pieces.json what they are: tempo, length, engines, what the
                                   sequencer does, the effect's and the master's settings, the loudness, the shape of the wave
-    pieces.py compare             the comparisons ("the same with and without"), brought to the same loudness: audio/cmp-*.mp3; a
-                                  quarter of a minute
+    pieces.py compare             the comparisons ("the same with and without"), brought to the same loudness: audio/cmp-*.mp3; the
+                                  demos of 1.6 beside the present ones need terykons/music/out-1/STYLE-orig.wav (else they stay)
 
-The page says "working versions" and the front page keeps the old demos until facts is run with --final."""
+Under a minute each. What no page asks for goes out of audio/. With --test the page says "working versions" and publish.sh refuses."""
 import argparse
 import array
 import json
@@ -25,9 +25,12 @@ MUSIC = HERE.parent / 'music'
 FILE = HERE / 'content' / 'pieces.json'
 AUDIO = HERE / 'audio'
 sys.path.insert(0, str(MUSIC))
+import live_play                        # noqa: E402
+import pack                             # noqa: E402
 import studio                           # noqa: E402
 
 BINS = 240
+BARS = {'TECHNO': 24, 'AMBIENT': 24, 'DUB TECHNO': 24}         # how long a demo goes before it is all heard (else 16): the composers' notes.md
 LOUD = -17.0                            # LUFS: what every sound of a comparison is brought to (down, never up over its peak)
 
 
@@ -54,48 +57,70 @@ def sequencer(piece):
                 shapes.add((t.length, t.speed))
             if t.sidechain['source'] and t.sidechain['depth'] and t.on():
                 ducked[t.name] = t.sidechain['source']
+            n['slide'] += sum(bool(s.slide) for s in t.step[:t.length])            # (a lock on a step without a note slides too)
             for s in t.on():
                 c = str(s.cond or '')
                 n['cond'] += c not in ('', 'ALWAYS', '100%', 'None')
                 n['fill'] += 'FILL' in c
                 n['micro'] += bool(s.micro)
                 n['ratchet'] += (s.ratchet or 1) > 1
-                n['slide'] += bool(s.slide)
     return {**n, 'shapes': len(shapes), 'ducked': ducked}
 
 
-def mp3(wav, to, extra=(), af='anull'):
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', *extra, '-i', str(wav), '-af', af, '-c:a', 'libmp3lame', '-q:a', '3', '-map_metadata', '-1', str(to)], check=True)
+def mp3(wav, to, extra=(), af='anull', q=3):
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', *extra, '-i', str(wav), '-af', af, '-c:a', 'libmp3lame', '-q:a', str(q), '-map_metadata', '-1', str(to)], check=True)
+
+
+def ident(style):
+    return style.lower().replace(' ', '-')
+
+
+def factory():
+    """{style: (its demo by itself, its song)}, as the image has them; made anew at every call: whoever asks may change them"""
+    all_ = pack.factory()
+    for _, _, song, _ in all_:
+        for p in song.patterns.values():
+            p.own.master = None                 # (render() turns the FX pages' knobs to it instead)
+    return {name: (studio.Piece(name, 'DEMO', title, {1: song.patterns[demo]}, song.master, bars=BARS.get(name, 16)), song) for name, title, song, demo in all_}
 
 
 def facts(o):
     d = json.loads(FILE.read_text(encoding='utf-8'))
     AUDIO.mkdir(exist_ok=True)
 
-    def one(f):
-        p = studio.load(MUSIC / f)
+    def one(x):
+        z, name, q = x
         with tempfile.TemporaryDirectory() as tmp:
-            j = studio.render(p, tmp, fast=True)
-            wav = Path(tmp) / f'{p.name}.wav'
-            mp3(wav, AUDIO / f'{p.name}.mp3')
-            tops = shape(wav)
-        q = p.patterns[min(p.patterns)]
+            j = studio.render(z, tmp, fast=True)
+            wav = Path(tmp) / f'{z.name}.wav'
+            mp3(wav, AUDIO / f'{name}.mp3', q=q)
+            return dict(file=f'{name}.mp3', seconds=round(j['seconds'], 1), bars=round(j['bars']), lufs=j['mix']['lufs_i'], wave=shape(wav))
+
+    all_ = factory()
+    with ThreadPoolExecutor(4) as pool:
+        told = list(pool.map(one, [y for name, (demo, song) in all_.items() for y in ((demo, ident(name), 4), (song, ident(name) + '-song', 5))]))
+    d['pieces'] = []
+    for n, (name, (demo, song)) in enumerate(all_.items()):
+        q = demo.patterns[1]
         said = str(q.fx)                        # (its names: 1/8., CLEAN TAPE)
         fx = {**q.fx.__dict__, 'echo_time': said.split("echo_time='")[1].split("'")[0], 'quality': said.split("quality='")[1].split("'")[0]}
-        return dict(id=p.name, file=f, style=p.style, title=p.title, song=bool(p.song), bpm=round(q.bpm), swing=q.swing, seconds=round(j['seconds'], 1), bars=round(j['bars']),
-                    patterns=len(p.patterns), engines=p.engines(), seq=sequencer(p), fx=fx, master=dict(p.master.__dict__), lufs=j['mix']['lufs_i'], wave=tops)
-
-    with ThreadPoolExecutor(3) as pool:
-        d['pieces'] = list(pool.map(one, d['show']))
-    d['test'] = not o.final
+        d['pieces'].append(dict(id=ident(name), style=name, title=demo.title, place=n + 1, bpm=round(q.bpm), swing=q.swing, engines=song.engines(), seq=sequencer(demo), fx=fx,
+                                master=dict(song.master.__dict__), demo=told[2 * n], song={**told[2 * n + 1], 'patterns': len(song.patterns), 'rows': len(song.song.rows)}))
+    d.pop('show', None)
+    d['test'] = o.test
     for p in d['pieces']:
-        print(f"{p['id']:16} {p['lufs']:6.1f} LUFS, {(AUDIO / (p['id'] + '.mp3')).stat().st_size // 1024} KB, {p['seq']}")
+        print(f"{p['id']:12} " + ', '.join(f"{k} {p[k]['seconds']:.0f} s {p[k]['lufs']:.1f} LUFS {(AUDIO / p[k]['file']).stat().st_size // 1024} KB" for k in ('demo', 'song')))
     write(d)
 
 
 def write(d):
     FILE.write_text('{\n' + ',\n'.join(f' {json.dumps(k)}: ' + (json.dumps(v, ensure_ascii=False) if not isinstance(v, list) or not v or isinstance(v[0], str) else
                     '[\n' + ',\n'.join('  ' + json.dumps(x, ensure_ascii=False) for x in v) + ']') for k, v in d.items()) + '\n}\n', encoding='utf-8')
+    asked = {x['file'] for p in d['pieces'] for x in (p['demo'], p['song'])} | {s['file'] for c in d.get('compare', []) for s in c['sides']}
+    for f in AUDIO.glob('*.mp3'):
+        if f.name not in asked:
+            f.unlink()
+            print('gone:', f.name)
 
 
 # ------------------------------------------------------------------------------------------- the comparisons
@@ -108,7 +133,7 @@ def only(p, *tracks):
 
 def acid(kind=None, drive=None, dtype=None):
     """the acid demo's line by itself (with its kick), its filter or its drive another"""
-    z = studio.load(MUSIC / 'acid-techno/a.py')
+    z = factory()['ACID TECHNO'][0]
     p = only(z.patterns[1], 'S1', 'D1') if kind is None else only(z.patterns[1], 'S1')
     s = p.own.sounds[0]
     p.fx = studio.Fx(hall=0, echo=0)
@@ -126,8 +151,8 @@ def acid(kind=None, drive=None, dtype=None):
     return z
 
 
-def club(fx=None, duck=True, **master):
-    z = studio.load(MUSIC / 'club/a.py')
+def demo(style, fx=None, duck=True, **master):
+    z = factory()[style][0]
     p = z.patterns[1]
     if fx is not None:
         p.fx = fx
@@ -138,11 +163,7 @@ def club(fx=None, duck=True, **master):
     return z
 
 
-def dub(wet):
-    z = studio.load(MUSIC / 'electro/a.py')
-    if not wet:
-        z.patterns[1].fx = studio.Fx(hall=0, echo=0)
-    return z
+DRY = studio.Fx(hall=0, echo=0)
 
 
 def fm(index):
@@ -155,14 +176,16 @@ def fm(index):
 
 FLAT = dict(low=0, mid=0, high=0)
 PAIRS = {
-    'wet': (4, {'dry': lambda: dub(0), 'wet': lambda: dub(1)}),
-    'sidechain': (4, {'off': lambda: club(duck=False), 'on': lambda: club()}),
-    'glue': (4, {'off': lambda: club(glue=0), 'on': lambda: club(glue=60, attack=61, release=100, mix=100)}),
-    'eq': (4, {'before': lambda: club(**FLAT), 'after': lambda: club(low=2, mid=-4, high=2, freq=22)}),
+    'wet': (8, {'dry': lambda: demo('DUB TECHNO', DRY), 'wet': lambda: demo('DUB TECHNO')}),
+    'sidechain': (4, {'off': lambda: demo('HARD TECHNO', duck=False), 'on': lambda: demo('HARD TECHNO')}),
+    'glue': (4, {'off': lambda: demo('TECHNO', glue=0), 'on': lambda: demo('TECHNO', glue=60, attack=61, release=100, mix=100)}),
+    'eq': (4, {'before': lambda: demo('TECHNO', **FLAT), 'after': lambda: demo('TECHNO', low=2, mid=-4, high=2, freq=22)}),
     'drive': (4, {'clean': lambda: acid(drive=0), 'tube': lambda: acid(drive=60, dtype=studio.TUBE), 'dirty': lambda: acid(drive=80, dtype=studio.DIRTY)}),
     'filter': (4, {'lp': lambda: acid('LP'), 'ladder': lambda: acid('LADDER'), 'acid': lambda: acid('ACID'), 'dirty': lambda: acid('DIRTY')}),
     'fm': (4, {'i0': lambda: fm(0), 'i40': lambda: fm(40), 'i80': lambda: fm(80)}),
 }
+SINCE = {'AMBIENT': (82, 10, 16, 8), 'ELECTRO': (126, 8, 0, 8), 'HARD TECHNO': (152, 8, 0, 8), 'ACID TECHNO': (134, 8, 0, 8)}     # 1.6's tempo, how many bars; the present one from which bar, how many
+ORDER = ['wet', 'sidechain', 'glue', 'eq', 'drive', 'filter', 'fm', 'morph', 'song'] + ['was-' + ident(s) for s in SINCE]
 
 
 def compare(o):
@@ -172,51 +195,61 @@ def compare(o):
         tmp = Path(tmp)
 
         def one(x):
-            name, side, make, bars = x
-            z = make()
+            name, side, z, bars = x
             z.style, z.variant, z.bars, z.tail = 'cmp', f'{name}-{side}', bars, .4
             j = studio.render(z, tmp / f'{name}-{side}')
             return x, tmp / f'{name}-{side}' / f'{z.name}.wav', j['mix'], bars * 240 / z.patterns[min(z.patterns)].bpm
 
-        jobs = [(n, s, m, bars) for n, (bars, sides) in PAIRS.items() for s, m in sides.items()]
+        jobs = [(n, s, m(), bars) for n, (bars, sides) in PAIRS.items() for s, m in sides.items()]
         with ThreadPoolExecutor(3) as pool:
             done = list(pool.map(one, jobs))
-        bar = 240 / 126
 
         def cut(name, side, src, at, sec):
             to = tmp / f'{name}-{side}.wav'
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{at:.4f}', '-t', f'{sec:.4f}', '-i', str(src), '-c:a', 'pcm_s16le', str(to)], check=True)
             done.append(((name, side, None, 0), to, studio.measure(to), sec))
 
-        for side, f, at in (('loop', 'club/a.py', 0), ('song', 'club/song.py', 40 * bar)):
-            z = studio.load(MUSIC / f)
-            studio.render(z, tmp / side, fast=True)
-            cut('song', side, tmp / side / f'{z.name}.wav', at, 30.4)
-        # what live_play.py played on the LIVE page: its bars 1..4 are scene A, 9..16 the cart's way, 17..20 scene B
-        live = MUSIC / 'out' / 'club-live.wav'
-        if live.exists():
-            for side, at, sec in (('a', 0, 4), ('b', 16, 4), ('ride', 8, 8)):
-                cut('morph', side, live, at * bar, sec * bar)
-        else:
-            print('no terykons/music/out/club-live.wav (music/live_play.py play): the comparison of LIVE stays as it was')
+        played, waves = factory(), {}
+        for style in {'TECHNO', *SINCE}:
+            z = played[style][0]
+            studio.render(z, tmp / ident(style), fast=True)
+            waves[style] = tmp / ident(style) / f'{z.name}.wav'
+        song = played['TECHNO'][1]
+        studio.render(song, tmp / 'song', fast=True)
+        bar = 240 / 132                          # NIGHT SHIFT: the floor is gone from bar 57, all of it is back at bar 73
+        cut('song', 'loop', waves['TECHNO'], 0, 12 * bar)
+        cut('song', 'song', tmp / 'song' / f'{song.name}.wav', 66 * bar, 16 * bar)
+        # on the LIVE page as live_play.py plays it: bars 1..8 scene A, 9..16 the cart's way, 17..20 scene B
+        (tmp / 'live').mkdir()
+        live_play.play([(n, z) for n, (z, _) in played.items()], tmp / 'live')
+        bar = 240 / 134
+        for side, at, sec in (('a', 0, 4), ('b', 16, 4), ('ride', 8, 8)):
+            cut('morph', side, tmp / 'live' / 'acid-techno-live.wav', at * bar, sec * bar)
+        for style, (bpm, was, at, n) in SINCE.items():
+            old = MUSIC / 'out-1' / f'{ident(style)}-orig.wav'
+            if not old.exists():
+                print(f'no {old}: the comparison with 1.6 stays as it was')
+                continue
+            bar = 240 / played[style][0].patterns[1].bpm
+            cut('was-' + ident(style), 'old', old, 0, was * 240 / bpm)
+            cut('was-' + ident(style), 'new', waves[style], at * bar, n * bar)
         out = {}
         for (name, side, *_), wav, m, sec in done:
             level = min([LOUD] + [q['lufs_i'] for (n, *_), _, q, _ in done if n == name])
             gain = level - m['lufs_i']
             to = AUDIO / f'cmp-{name}-{side}.mp3'
-            mp3(wav, to, ('-t', f'{sec:.3f}'), f'pan=stereo|c0=c0|c1=c1,volume={gain:.2f}dB,afade=t=out:st={sec - .05:.3f}:d=0.05')
+            mp3(wav, to, ('-t', f'{sec:.3f}'), f'pan=stereo|c0=c0|c1=c1,volume={gain:.2f}dB,afade=t=out:st={sec - .05:.3f}:d=0.05', q=5 if sec > 14 else 4)
             out.setdefault(name, []).append(dict(side=side, file=to.name, seconds=round(sec, 2), gain=round(gain, 1)))
             print(f'{name:10} {side:7} {m["lufs_i"]:6.1f} LUFS, {gain:+.1f} dB, {to.stat().st_size // 1024} KB')
-    was = {c['id']: c['sides'] for c in d.get('compare', [])}
-    order = ['wet', 'sidechain', 'glue', 'eq', 'drive', 'filter', 'fm', 'morph', 'song']
-    d['compare'] = [dict(id=k, sides=v) for k in order if (v := out.get(k) or was.get(k))]
+    before = {c['id']: c['sides'] for c in d.get('compare', [])}
+    d['compare'] = [dict(id=k, sides=v) for k in ORDER if (v := out.get(k) or before.get(k))]
     write(d)
 
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('what', choices=['facts', 'compare'])
-    a.add_argument('--final', action='store_true')
+    a.add_argument('--test', action='store_true')
     o = a.parse_args()
     {'facts': facts, 'compare': compare}[o.what](o)
 
