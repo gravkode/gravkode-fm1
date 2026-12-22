@@ -128,7 +128,7 @@ def main():
     sec('reports', 'Отчёты', ''.join(f'<details><summary>{t}</summary><div class="rep">{report(ROOT / f)}</div></details>' for f, t in REPORTS if (ROOT / f).exists()))
     nav = ''.join(f'<a href="#{i}">{h}</a>' for i, h, _ in out)
     page = (f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Terykons {version}: всё на одной странице</title>'
-            f'<style>{css}{CSS}</style></head><body><header><div><h1>Terykons {version}</h1><p>Всё, что готово к выпуску, на одной странице. Наружу ничего не ушло: сайт, релиз и твой <span class="nb">FM-1</span> остались на 1.6.1.</p></div></header><nav aria-label="Разделы"><div>{nav}</div></nav>'
+            f'<style>{css}{CSS}</style></head><body><header><div><h1>Terykons {version}</h1><p>Всё, что готово к выпуску, на одной странице. Наружу ничего не ушло: сайт и релиз остались на 1.6.1. На твоём <span class="nb">FM-1</span> стоит тестовая сборка 1.7.0.</p></div></header><nav aria-label="Разделы"><div>{nav}</div></nav>'
             f'<main>{"".join(b for _, _, b in out)}</main><footer style="height:80px"></footer>'
             '<script>document.addEventListener("play",e=>document.querySelectorAll("audio").forEach(a=>{if(a!==e.target)a.pause()}),true)</script></body></html>')
     (DIST / 'index.html').write_text(page, encoding='utf-8')
