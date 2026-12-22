@@ -169,7 +169,7 @@ static void files_pattern_changed(uint32_t n)
 {
     if (n == seq.pattern) {
         const own_rec_t *const its = pown_saved(n);   /* (1.3) */
-        const uint32_t sum = its ? pown_sum(its, its->parts) : 0u;
+        const uint32_t sum = its ? pown_sum(its, own_parts(its)) : 0u;
         uint32_t f = plat_lock();
         seq_load(&seq, bank_pattern(&bank, n));
         pown_in(its, 0);

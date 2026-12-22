@@ -8,12 +8,14 @@
  * the live ones). A pattern may have its own SOUND (the eight sounds, VOICES) and MIXER (VOL, SEND, PAN, WIDTH, FILTER,
  * RESONANCE): while it plays the live ones are its, the song's kept here (pown.song), which is what the settings save.
  * EFFECT and TEMPO of its own are in the pattern itself (SEQ_PAT_FX, SEQ_PAT_TEMPO: the demos' since 0.57), the song's
- * kept likewise (pown.fx, seq.song_bpm).
+ * kept likewise (pown.fx, seq.song_bpm). (1.7) MASTER, GLUE and EQ of its own are here (OWN_MASTER), taken in at once.
  * A track still ringing as the pattern changes keeps the sound and the fader it rang with until it is quiet, or until
  * its first step (or key) in the new one: pown.due */
 #define OWN_SOUND 1u
 #define OWN_MIX 2u
-#define OWN_PARTS (OWN_SOUND | OWN_MIX)
+#define OWN_MASTER 4u                    /* (1.7) MASTER's three knobs, GLUE and EQ (BUS_COUNT) */
+#define OWN_PARTS (OWN_SOUND | OWN_MIX | OWN_MASTER)
+#define OWN_MASTER_N (3u + BUS_COUNT)
 #define OWN_VERSION 1u
 
 typedef struct {                         /* a track's sound (a preset's, without its name) */
@@ -24,7 +26,8 @@ typedef struct {                         /* a track's sound (a preset's, without
 } own_snd_t;
 
 typedef struct {                         /* as saved with the pattern: later versions may add to its end */
-    uint8_t version, parts, rsv[2];      /* OWN_VERSION; OWN_SOUND, OWN_MIX: which of it is the pattern's */
+    uint8_t version, parts, more, rsv;   /* OWN_VERSION; OWN_SOUND, OWN_MIX: which of it is the pattern's; (1.7) in
+                                          * more OWN_MASTER: a 1.3 .. 1.6 leaves it alone and plays the rest */
     uint8_t voices[SYNTH_S_TRACKS];
     uint8_t vol[SYNTH_TRACKS], send[SYNTH_TRACKS], pan[SYNTH_TRACKS], mix_flt[SYNTH_TRACKS], mix_res[SYNTH_TRACKS];
     uint8_t width[SYNTH_S_TRACKS];
@@ -32,7 +35,10 @@ typedef struct {                         /* as saved with the pattern: later ver
     int8_t preset[SYNTH_TRACKS];         /* the preset each sound came from, and (a bit each) whether changed since:
                                           * its name alone */
     uint8_t edited;
+    uint8_t master[OWN_MASTER_N];        /* (1.7) with OWN_MASTER; a record of 1.3 .. 1.6 ends before it */
 } own_rec_t;
+#define OWN_SIZE_13 offsetof(own_rec_t, master)
+_Static_assert(OWN_SIZE_13 == 1645u, "a pattern's own sounds and mixer as 1.3 saved them");
 _Static_assert(sizeof(own_rec_t) <= BANK_OWN_MAX, "a pattern's own sounds and mixer fit its slot");
 
 static struct {
@@ -54,6 +60,23 @@ static struct {
     uint8_t fx_on, fx[FX_N + 1u];        /* 1: the effect is the pattern's; the song's (its knobs, QUALITY) */
 } pown;
 static own_rec_t undo_own;               /* what goes with undo_pat: its own sounds and mixer (parts: which) */
+
+static uint32_t own_parts(const own_rec_t *r) { return (r->parts | r->more) & OWN_PARTS; }
+
+static void pown_master_get(uint8_t *v)      /* (1.7) MASTER's DRIVE, WARMTH, MIX, then GLUE's and EQ's knobs, as they are */
+{
+    for (uint32_t i = 0; i < OWN_MASTER_N; i++)
+        v[i] = i < 3u ? (uint8_t)master_color[i] : bus_knob[i - 3u];
+}
+
+static void pown_master_put(const uint8_t *v)
+{
+    for (uint32_t i = 0; i < OWN_MASTER_N; i++)
+        if (i < 3u)
+            master_color[i] = v[i];
+        else
+            bus_knob[i - 3u] = v[i];
+}
 
 static void pown_snd_get(uint32_t t, own_snd_t *k)   /* a track's sound as it is */
 {
@@ -139,6 +162,8 @@ static void pown_take(own_rec_t *r, uint32_t parts)   /* the live ones of these 
     }
     for (uint32_t t = 0; t < SYNTH_TRACKS && (parts & OWN_MIX); t++)
         pown_mix_get(r, t);
+    if (parts & OWN_MASTER)
+        pown_master_get(r->master);
 }
 
 /* a sum of the parts: r's, or (r 0) the live ones, equal when they are */
@@ -162,6 +187,11 @@ static uint32_t pown_sum(const own_rec_t *r, uint32_t parts)
         SUM(r ? r->mix_flt : set.mix_flt, sizeof r->mix_flt);
         SUM(r ? r->mix_res : set.mix_res, sizeof r->mix_res);
         SUM(r ? r->width : set.width, sizeof r->width);
+    }
+    if (parts & OWN_MASTER) {
+        uint8_t v[OWN_MASTER_N];
+        pown_master_get(v);
+        SUM(r ? r->master : v, sizeof v);
     }
 #undef SUM
     return h;
@@ -201,8 +231,10 @@ static void pown_go(uint32_t apply, int tails)
         memcpy(set.trk_voices, pown.on & OWN_SOUND ? pown.src->voices : pown.song.voices, sizeof set.trk_voices);
         synth_set_tracks(&synth, set.trk_voices);
     }
-    pown.due = 0xFFu;
-    for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
+    if (apply & OWN_MASTER)
+        pown_master_put(pown.on & OWN_MASTER ? pown.src->master : pown.song.master);
+    pown.due = apply & (OWN_SOUND | OWN_MIX) ? 0xFFu : 0u;
+    for (uint32_t t = 0; t < SYNTH_TRACKS && pown.due; t++)
         if (!tails || !track_ringing(t) || arp_mode(t) || (!SYNTH_IS_DRUM(t) && seq.arp[t].mode))
             pown_due(t);
     pown.count++;
@@ -210,7 +242,7 @@ static void pown_go(uint32_t apply, int tails)
 
 static void pown_in(const own_rec_t *r, int tails)   /* a pattern came in, r its own (0: none): r stays until none is due */
 {
-    const uint32_t want = r ? r->parts & OWN_PARTS : 0u, was = pown.on;
+    const uint32_t want = r ? own_parts(r) : 0u, was = pown.on;
     pown_settle();
     pown_take(&pown.song, want & ~was);        /* (the song's, as they are now, kept) */
     pown.on = (uint8_t)want;
@@ -235,7 +267,7 @@ static void pown_part(uint32_t part, int to)  /* PATTERN's SOUND, MIXER: the pat
 
 static void pown_swap(own_rec_t *u)           /* UNDO: what goes with the pattern and what goes with the one kept */
 {
-    const uint32_t a = pown.on, b = u->parts & OWN_PARTS;
+    const uint32_t a = pown.on, b = own_parts(u);
     pown_settle();
     seq.next_ready = 0;
     if ((a | b) & OWN_SOUND) {
@@ -285,7 +317,17 @@ static void pown_swap(own_rec_t *u)           /* UNDO: what goes with the patter
             }
         }
     }
+    if ((a | b) & OWN_MASTER) {
+        uint8_t v[OWN_MASTER_N];
+        pown_master_get(v);
+        if (!(a & OWN_MASTER))
+            memcpy(pown.song.master, v, sizeof v);
+        pown_master_put(b & OWN_MASTER ? u->master : pown.song.master);
+        if (a & OWN_MASTER)
+            memcpy(u->master, v, sizeof v);
+    }
     u->parts = (uint8_t)a;
+    u->more = 0;
     pown.on = (uint8_t)b;
     pown.sum = pown_sum(0, b);
     pown.count++;
@@ -305,8 +347,12 @@ static uint32_t pown_waiting(void) { return pown.due; }
 /* ------------------------------------------------------------------------------------ the main loop's --- */
 static int pown_ok(const own_rec_t *r, uint32_t size)   /* one from the flash (a computer's perhaps): every value in range */
 {
-    if (size < sizeof *r || !r->version || !(r->parts & OWN_PARTS))
+    if (size < OWN_SIZE_13 || !r->version || !own_parts(r))
         return 0;
+    if (own_parts(r) & OWN_MASTER) {
+        if (size < sizeof *r || r->master[0] > 100u || r->master[1] > 100u || r->master[2] > 100u || !bus_valid(r->master + 3))
+            return 0;
+    }
     if (r->parts & OWN_SOUND) {
         uint32_t voices = 0;
         for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {
@@ -370,7 +416,7 @@ static const own_rec_t *pown_load(uint32_t n)   /* pattern n's own into buf, its
         return 0;
     pown_buf_take();
     memcpy(&pown.buf.r, r, sizeof pown.buf.r);
-    pown.next_sum = pown_sum(&pown.buf.r, pown.buf.r.parts);
+    pown.next_sum = pown_sum(&pown.buf.r, own_parts(&pown.buf.r));
     return &pown.buf.r;
 }
 
@@ -383,7 +429,8 @@ static void pown_save(void)                   /* a save of the pattern playing b
     uint32_t f = plat_lock();
     pown_settle();
     pown.buf.r.version = OWN_VERSION;
-    pown.buf.r.parts = pown.on;
+    pown.buf.r.parts = pown.on & (OWN_SOUND | OWN_MIX);
+    pown.buf.r.more = pown.on & OWN_MASTER;
     pown_take(&pown.buf.r, pown.on);
     plat_unlock(f);
     bank_with(&bank, &pown.buf.r, sizeof pown.buf.r);

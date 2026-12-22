@@ -382,7 +382,7 @@ int app_expect(const char *what, int *got)
                                               * (lk<step>_<param>, -1 none); a knob heard locked (lkon<param>, -1) */
         *got = (int)seq.pat.nlocks;
     else if (!strcmp(what, "own_parts"))     /* (1.3) what the pattern playing has of its own: 1 SOUND, 2 MIXER,
-                                              * 4 EFFECT, 8 TEMPO */
+                                              * 4 EFFECT, 8 TEMPO, 16 MASTER (1.7) */
         *got = (int)parts_own();
     else if (!strcmp(what, "own_due"))       /* the tracks still to take theirs (a tail), a bit each */
         *got = pown.due;
@@ -398,6 +398,13 @@ int app_expect(const char *what, int *got)
         *got = (int)seq_song_bpm(&seq);
     else if (!strcmp(what, "song_hall"))
         *got = pown.fx_on ? pown.fx[0] : fx_params[0];
+    else if (!strncmp(what, "master.", 7))   /* (1.7) MASTER's three knobs, then GLUE's and EQ's: as heard; song_master.N */
+        *got = what[7] < '3' && !what[8] ? (int)master_color[what[7] - '0'] : (int)bus_knob[(uint32_t)atoi(what + 7) - 3u];
+    else if (!strncmp(what, "song_master.", 12)) {
+        uint8_t m[OWN_MASTER_N];
+        pown_master_get(m);
+        *got = pown_kept(OWN_MASTER) ? pown.song.master[atoi(what + 12)] : m[atoi(what + 12)];
+    }
     else if (!strcmp(what, "bpm"))           /* (0.57) the song's tempo */
         *got = (int)seq.bpm;
     else if (!strcmp(what, "lock_held"))

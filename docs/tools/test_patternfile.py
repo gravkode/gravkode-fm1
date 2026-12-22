@@ -60,6 +60,12 @@ class Files(unittest.TestCase):
             self.assertEqual(p.copy().to_bytes(), p.to_bytes())
         self.assertEqual(len(composed().to_bytes()), 6240)
         self.assertEqual(len(owned().to_bytes()), 7885)
+        p, m = owned(), pf.Master(drive=30, glue=40, low=1.5, high=-2, freq=20)
+        for own in (Own(master=m), Own(sounds=p.own.sounds, mixer=p.own.mixer, master=m)):
+            p.own = own
+            self.same(p.to_bytes())
+            self.assertEqual(len(p.to_bytes()), 7896)
+            self.assertEqual(Pattern.parse(p.to_bytes()).own.master.__dict__, m.__dict__)
 
     def test_every_byte_kept(self):
         """whatever is in the bytes no value is kept in: reserved ones, notes past a chord, locks past the last, tails"""
@@ -181,7 +187,7 @@ class Simulator(unittest.TestCase):
                          "tap SAVE\nwait 300\nflash_dump out:own.bin\n", t)
             img = FlashImage.load(Path(t) / "own.bin")
             d = img.pattern_bytes(1)
-            self.assertEqual(len(d), 7885)
+            self.assertEqual(len(d), 7896)               # (1.7: MASTER's place, empty here)
             p = Pattern.parse(d)
             self.assertEqual(p.to_bytes(), d)
             self.assertEqual([pf.ENGINE_NAMES[s.engine] for s in p.own.sounds[4:]], ["KICK", "SNARE", "HI-HAT", "HI-HAT"])
@@ -204,6 +210,15 @@ class Simulator(unittest.TestCase):
         pf.play({3: owned(), 1: Pattern()}, seconds=0.1, more="press HOME\nkey 4 down 100 0\nwait 30\nkey 4 up\n"
                 "release HOME\nwait 2500\nexpect pattern 2\nexpect own_parts 11\nexpect vol 70\nexpect bpm 100\n"
                 "expect engine 7\nexpect seq_hits >0\n")
+
+    def test_own_master_plays(self):
+        """(1.7) MASTER, GLUE and EQ of its own, alone and with the rest; the next pattern has the song's"""
+        p = composed()
+        p.own = Own(master=pf.Master(drive=30, glue=40, low=1.5, high=-2, freq=20))
+        go = "press HOME\nkey {0} down 100 0\nwait 30\nkey {0} up\nrelease HOME\nwait 9000\n"
+        pf.play({1: p, 3: Pattern()}, seconds=0.1, more="expect own_parts 28\nexpect master.0 30\nexpect master.3 40\n"
+                "expect master.7 27\nexpect master.9 20\nexpect master.10 20\nexpect song_master.0 0\n" + go.format(4) +
+                "expect pattern 2\nexpect own_parts 0\nexpect master.0 0\nexpect master.7 24\n")
 
     def test_factory_is_the_firmwares(self):
         """factory()'s 96 sounds byte for byte as the firmware puts them on a track (each chosen with PRESET, saved with

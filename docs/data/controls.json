@@ -180,14 +180,14 @@
      "gesture": ["hold HOME", "tap OCT+", "tap OCT+"],
      "kind": "hold + button",
      "result": "Pastes the copy into the pattern playing; the first press asks.",
-     "screen": ["PASTE INTO 2? OCT+ AGAIN", "PASTE PATTERN 1"],
+     "screen": ["PASTE INTO 2? OCT+ AGAIN", "PASTE P1 INTO P2"],
      "source": ["terykons/app/patterns.c:217"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
       "setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100", "tap HOME", "press HOME", "tap OCT-", "tapkey 2 100", "release HOME", "wait 300"],
       "do": ["press HOME", "tap OCT+", "tap OCT+", "release HOME", "wait 200"],
-      "says": ["PASTE INTO 2? OCT+ AGAIN", "PASTE PATTERN 1"],
+      "says": ["PASTE INTO 2? OCT+ AGAIN", "PASTE P1 INTO P2"],
       "expect": ["step0 1", "pattern 1"]
      }
     },
@@ -402,26 +402,26 @@
     {
      "id": "home.other",
      "context": "any page",
-     "gesture": ["hold HOME", "tap FX (or GLO", "ARP", "ENV", "LFO)"],
+     "gesture": ["hold HOME", "tap FX, GLO, ARP, ENV or LFO"],
      "kind": "hold + button",
-     "result": "The page opens, then letting HOME go still acts as a tap and goes to HOME.",
+     "result": "The page opens and stays: HOME let go is no tap then.",
      "screen": ["HALL"],
      "source": ["terykons/app/buttons.c:433"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": [], "do": ["press HOME", "tap FX", "release HOME"], "says": ["PAGE HALL", "PAGE HOME"], "expect": ["page 8"]}
+     "script": {"setup": [], "do": ["press HOME", "tap FX", "release HOME"], "says": ["PAGE HALL"], "expect": ["page 4"]}
     },
     {
      "id": "home.knob",
      "context": "any page",
      "gesture": ["hold HOME", "turn a knob other than K4"],
      "kind": "hold + knob",
-     "result": "The knob does what it does without HOME, then letting HOME go still acts as a tap.",
-     "screen": ["S2 VA VCF", "TEMPO"],
+     "result": "The knob does what it does without HOME; HOME let go is no tap then.",
+     "screen": ["S2 VA VCF"],
      "source": ["terykons/app/buttons.c:433"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": [], "do": ["press HOME", "turn SELECT 1", "release HOME"], "says": ["S2 VA VCF", "PAGE TEMPO"], "expect": ["page 16", "track 1"]}
+     "script": {"setup": [], "do": ["press HOME", "turn SELECT 1", "release HOME"], "says": ["S2 VA VCF"], "expect": ["page 8", "track 1"]}
     },
     {
      "id": "song.leave",
@@ -445,12 +445,12 @@
      "context": "HOME",
      "gesture": ["hold HOME", "tap PLAY"],
      "kind": "hold + button",
-     "result": "Plays or stops, then letting HOME go still acts as a tap: TEMPO opens.",
+     "result": "Plays or stops; HOME let go is no tap then.",
      "screen": ["PLAY"],
      "source": ["terykons/app/buttons.c:433"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": [], "do": ["press HOME", "tap PLAY", "release HOME"], "says": ["PLAY", "PAGE TEMPO"], "expect": ["page 16", "seq_playing 1"]}
+     "script": {"setup": [], "do": ["press HOME", "tap PLAY", "release HOME"], "says": ["PLAY"], "expect": ["page 8", "seq_playing 1"]}
     },
     {
      "id": "home.key_black",
@@ -782,24 +782,24 @@
      "context": "any page",
      "gesture": ["hold EDIT", "tap PLAY"],
      "kind": "hold + button",
-     "result": "Plays or stops, then letting EDIT go within 0.4 s still opens the sound's page.",
-     "screen": ["PLAY", "OSC"],
+     "result": "Plays or stops; EDIT let go is no tap then.",
+     "screen": ["PLAY"],
      "source": ["terykons/app/buttons.c:448"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": [], "do": ["press EDIT", "tap PLAY", "release EDIT"], "says": ["PLAY", "PAGE OSC"], "expect": ["page 0", "seq_playing 1"]}
+     "script": {"setup": [], "do": ["press EDIT", "tap PLAY", "release EDIT"], "says": ["PLAY"], "expect": ["page 8", "seq_playing 1"]}
     },
     {
      "id": "edit.oct",
      "context": "any page",
      "gesture": ["hold EDIT", "tap OCT+"],
      "kind": "hold + button",
-     "result": "The octave changes, then letting EDIT go within 0.4 s still opens the next sound page.",
+     "result": "The octave changes; EDIT let go is no tap then.",
      "screen": ["OCTAVE +1"],
      "source": ["terykons/app/buttons.c:448"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": [], "do": ["press EDIT", "tap OCT+", "release EDIT"], "says": ["OCTAVE +1", "PAGE OSC"], "expect": ["page 0", "octave 1"]}
+     "script": {"setup": [], "do": ["press EDIT", "tap OCT+", "release EDIT"], "says": ["OCTAVE +1"], "expect": ["page 8", "octave 1"]}
     }
    ],
    "also": ["step.hint", "step.micro", "step.ratchet", "step.cond_edit", "step.slide", "lock.all_clear", "lock.all_none", "pat.reload", "pat.reload_none"]
@@ -1413,12 +1413,12 @@
      "context": "any page",
      "gesture": ["hold SEQ", "tap PLAY"],
      "kind": "hold + button",
-     "result": "Plays or stops, then letting SEQ go still turns step mode on.",
-     "screen": ["PLAY", "STEP ON"],
+     "result": "Plays or stops; SEQ let go is no tap then.",
+     "screen": ["PLAY"],
      "source": ["terykons/app/buttons.c:313"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": [], "do": ["press SEQ", "tap PLAY", "release SEQ"], "says": ["PLAY", "STEP ON"], "expect": ["step_mode 1", "seq_playing 1"]}
+     "script": {"setup": [], "do": ["press SEQ", "tap PLAY", "release SEQ"], "says": ["PLAY"], "expect": ["step_mode 0", "seq_playing 1"]}
     },
     {
      "id": "seq.length_song",
@@ -1437,12 +1437,12 @@
      "context": "HOME, TEMPO or the grid",
      "gesture": ["hold SEQ", "turn K1"],
      "kind": "hold + knob",
-     "result": "The TEMPO changes as without SEQ, and letting SEQ go still turns step mode on (after K2, K3 and K4 it does not).",
-     "screen": ["TEMPO 125", "STEP ON"],
+     "result": "The TEMPO changes as without SEQ; SEQ let go is no tap then.",
+     "screen": ["TEMPO 125"],
      "source": ["terykons/app/steps.c:642", "terykons/app/buttons.c:313"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": [], "do": ["press SEQ", "turn K1 5", "release SEQ"], "says": ["TEMPO 125", "STEP ON"], "expect": ["step_mode 1", "bpm 125"]}
+     "script": {"setup": [], "do": ["press SEQ", "turn K1 5", "release SEQ"], "says": ["TEMPO 125"], "expect": ["step_mode 0", "bpm 125"]}
     },
     {
      "id": "home.double_none",
@@ -2297,15 +2297,15 @@
     },
     {
      "id": "drum.arp",
-     "context": "ARP or ARP 2, drum track",
-     "gesture": ["turn a knob"],
-     "kind": "turn",
-     "result": "Changes nothing: a drum has no arp.",
-     "screen": ["ARP S1-S4 ONLY"],
-     "source": ["terykons/app/params.c:631"],
+     "context": "RANDOM, drum track",
+     "gesture": ["tap ARP"],
+     "kind": "tap",
+     "result": "RANDOM stays: a drum has no arpeggiator, so ARP and ARP 2 are left out.",
+     "screen": ["RANDOM"],
+     "source": ["terykons/app/keys.c"],
      "checked": true,
-     "checked_by": ["words"],
-     "script": {"setup": ["turn SELECT 4", "wait 1600", "tap ARP"], "do": ["tap ARP", "turn K1 1"], "says": ["ARP S1-S4 ONLY"], "expect": []}
+     "checked_by": ["words", "state"],
+     "script": {"setup": ["turn SELECT 4", "wait 1600", "tap ARP"], "do": ["tap ARP"], "says": [], "expect": ["page 35"]}
     }
    ],
    "also": ["rec.lock", "step.note", "step.micro", "lock.knob", "lock.no_note", "lock.none", "lock.mixer", "lock.all", "home.knob", "step.many", "seq.tempo"]
@@ -5396,7 +5396,7 @@
    "gesture": ["hold HOME", "tap OCT+", "tap OCT+"],
    "context": "any page",
    "result": "Pastes the copy into the pattern playing; the first press asks.",
-   "screen": ["PASTE INTO 2? OCT+ AGAIN", "PASTE PATTERN 1"],
+   "screen": ["PASTE INTO 2? OCT+ AGAIN", "PASTE P1 INTO P2"],
    "checked": true,
    "entry": "pat.paste"
   },
@@ -6252,9 +6252,9 @@
   },
   {
    "theme": "system",
-   "gesture": ["hold HOME", "tap FX (or GLO", "ARP", "ENV", "LFO)"],
+   "gesture": ["hold HOME", "tap FX, GLO, ARP, ENV or LFO"],
    "context": "any page",
-   "result": "The page opens, then letting HOME go still acts as a tap and goes to HOME.",
+   "result": "The page opens and stays: HOME let go is no tap then.",
    "screen": ["HALL"],
    "checked": true,
    "entry": "home.other"
@@ -6263,8 +6263,8 @@
    "theme": "system",
    "gesture": ["hold HOME", "turn a knob other than K4"],
    "context": "any page",
-   "result": "The knob does what it does without HOME, then letting HOME go still acts as a tap.",
-   "screen": ["S2 VA VCF", "TEMPO"],
+   "result": "The knob does what it does without HOME; HOME let go is no tap then.",
+   "screen": ["S2 VA VCF"],
    "checked": true,
    "entry": "home.knob"
   },
@@ -6272,8 +6272,8 @@
    "theme": "system",
    "gesture": ["hold EDIT", "tap PLAY"],
    "context": "any page",
-   "result": "Plays or stops, then letting EDIT go within 0.4 s still opens the sound's page.",
-   "screen": ["PLAY", "OSC"],
+   "result": "Plays or stops; EDIT let go is no tap then.",
+   "screen": ["PLAY"],
    "checked": true,
    "entry": "edit.play"
   },
@@ -6281,7 +6281,7 @@
    "theme": "system",
    "gesture": ["hold HOME", "tap PLAY"],
    "context": "HOME",
-   "result": "Plays or stops, then letting HOME go still acts as a tap: TEMPO opens.",
+   "result": "Plays or stops; HOME let go is no tap then.",
    "screen": ["PLAY"],
    "checked": true,
    "entry": "home.play"
@@ -6290,8 +6290,8 @@
    "theme": "system",
    "gesture": ["hold SEQ", "tap PLAY"],
    "context": "any page",
-   "result": "Plays or stops, then letting SEQ go still turns step mode on.",
-   "screen": ["PLAY", "STEP ON"],
+   "result": "Plays or stops; SEQ let go is no tap then.",
+   "screen": ["PLAY"],
    "checked": true,
    "entry": "seq.play"
   },
@@ -6299,7 +6299,7 @@
    "theme": "system",
    "gesture": ["hold EDIT", "tap OCT+"],
    "context": "any page",
-   "result": "The octave changes, then letting EDIT go within 0.4 s still opens the next sound page.",
+   "result": "The octave changes; EDIT let go is no tap then.",
    "screen": ["OCTAVE +1"],
    "checked": true,
    "entry": "edit.oct"
@@ -6335,8 +6335,8 @@
    "theme": "system",
    "gesture": ["hold SEQ", "turn K1"],
    "context": "HOME, TEMPO or the grid",
-   "result": "The TEMPO changes as without SEQ, and letting SEQ go still turns step mode on (after K2, K3 and K4 it does not).",
-   "screen": ["TEMPO 125", "STEP ON"],
+   "result": "The TEMPO changes as without SEQ; SEQ let go is no tap then.",
+   "screen": ["TEMPO 125"],
    "checked": true,
    "entry": "seq.tempo"
   }
@@ -6382,7 +6382,7 @@
    "tracks": "all",
    "knobs": [{"knob": "K1", "name": "SOUND"}, {"knob": "K2", "name": "MIXER"}, {"knob": "K3", "name": "EFFECT"}, {"knob": "K4", "name": "TEMPO"}],
    "keys": "Notes on the selected track.",
-   "note": "Each knob: OWN (this pattern's) or SONG (the song's).",
+   "note": "Each knob: OWN (this pattern's) or SONG (the song's). EFFECT has a third place, +MASTER: the MASTER, GLUE and EQ pages too.",
    "source": ["terykons/app/state.c:338"],
    "checked": true,
    "script": {"setup": ["tap HOME", "tap HOME"], "page": "PAGE PATTERN, 3 OF 4", "turns": [1, -1, -1, 1], "says": ["SOUND ", "MIXER ", "EFFECT ", "TEMPO "]}
@@ -7405,8 +7405,8 @@
     {"name": "OP n TUNE", "knobs": ["MODE", "DETUNE", "ENABLE", "VEL SENSE"]},
     {"name": "OP n RATES", "knobs": ["RATE 1", "RATE 2", "RATE 3", "RATE 4"]},
     {"name": "OP n LEVELS", "knobs": ["LEVEL 1", "LEVEL 2", "LEVEL 3", "LEVEL 4"]},
-    {"name": "OP n KEYS", "knobs": ["BREAKPOINT", "LEFT DEPTH", "RIGHT DEP", "RATE SCALE"]},
-    {"name": "OP n CURVES", "knobs": ["LEFT CURVE", "RIGHT CURV", "AM SENSE", null]}
+    {"name": "OP n KEYS", "knobs": ["BREAKPOINT", "L DEPTH", "R DEPTH", "RATE SCALE"]},
+    {"name": "OP n CURVES", "knobs": ["L CURVE", "R CURVE", "AM SENSE", null]}
    ]
   },
   {
@@ -7431,8 +7431,8 @@
     {"name": "OP n TUNE", "knobs": ["MODE", "DETUNE", "ENABLE", "VEL SENSE"]},
     {"name": "OP n RATES", "knobs": ["RATE 1", "RATE 2", "RATE 3", "RATE 4"]},
     {"name": "OP n LEVELS", "knobs": ["LEVEL 1", "LEVEL 2", "LEVEL 3", "LEVEL 4"]},
-    {"name": "OP n KEYS", "knobs": ["BREAKPOINT", "LEFT DEPTH", "RIGHT DEP", "RATE SCALE"]},
-    {"name": "OP n CURVES", "knobs": ["LEFT CURVE", "RIGHT CURV", "AM SENSE", null]}
+    {"name": "OP n KEYS", "knobs": ["BREAKPOINT", "L DEPTH", "R DEPTH", "RATE SCALE"]},
+    {"name": "OP n CURVES", "knobs": ["L CURVE", "R CURVE", "AM SENSE", null]}
    ]
   },
   {
@@ -7457,8 +7457,8 @@
     {"name": "OP n TUNE", "knobs": ["MODE", "DETUNE", "ENABLE", "VEL SENSE"]},
     {"name": "OP n RATES", "knobs": ["RATE 1", "RATE 2", "RATE 3", "RATE 4"]},
     {"name": "OP n LEVELS", "knobs": ["LEVEL 1", "LEVEL 2", "LEVEL 3", "LEVEL 4"]},
-    {"name": "OP n KEYS", "knobs": ["BREAKPOINT", "LEFT DEPTH", "RIGHT DEP", "RATE SCALE"]},
-    {"name": "OP n CURVES", "knobs": ["LEFT CURVE", "RIGHT CURV", "AM SENSE", null]}
+    {"name": "OP n KEYS", "knobs": ["BREAKPOINT", "L DEPTH", "R DEPTH", "RATE SCALE"]},
+    {"name": "OP n CURVES", "knobs": ["L CURVE", "R CURVE", "AM SENSE", null]}
    ]
   },
   {
@@ -7533,7 +7533,7 @@
    "pages_in_all": 4,
    "pages": [
     {"name": "DRUM", "knobs": ["TUNE", "DECAY", "TONE", "LEVEL"]},
-    {"name": "SHAPE", "knobs": ["SNAPPY", "DRIVE", "LEVEL", "LEVEL"]},
+    {"name": "SHAPE", "knobs": ["SNAPPY", "DRIVE", "DRIVE OUT", "LEVEL"]},
     {"name": "CLICK", "knobs": ["CLICK", "COLOR", "BODY", "LEVEL"]},
     {"name": "OUTPUT", "knobs": ["LEVEL", "ACCENT", "HOLD", "CLICK"]}
    ]
@@ -7545,7 +7545,7 @@
    "pages_in_all": 4,
    "pages": [
     {"name": "DRUM", "knobs": ["TUNE", "DECAY", "TONE", "LEVEL"]},
-    {"name": "SHAPE", "knobs": ["SNAPPY", "DRIVE", "LEVEL", "LEVEL"]},
+    {"name": "SHAPE", "knobs": ["SNAPPY", "DRIVE", "DRIVE OUT", "LEVEL"]},
     {"name": "CLICK", "knobs": ["CLICK", "COLOR", "BODY", "LEVEL"]},
     {"name": "OUTPUT", "knobs": ["LEVEL", "ACCENT", "HOLD", "CLICK"]}
    ]
@@ -7557,7 +7557,7 @@
    "pages_in_all": 4,
    "pages": [
     {"name": "DRUM", "knobs": ["TUNE", "DECAY", "TONE", "LEVEL"]},
-    {"name": "SHAPE", "knobs": ["NOISE", "DRIVE", "LEVEL", "LEVEL"]},
+    {"name": "SHAPE", "knobs": ["NOISE", "DRIVE", "DRIVE OUT", "LEVEL"]},
     {"name": "CLICK", "knobs": ["CLICK", "COLOR", "CLEAN", "LEVEL"]},
     {"name": "OUTPUT", "knobs": ["LEVEL", "ACCENT", "HOLD", "CLICK"]}
    ]
@@ -7569,7 +7569,7 @@
    "pages_in_all": 4,
    "pages": [
     {"name": "DRUM", "knobs": ["TUNE", "DECAY", "TONE", "LEVEL"]},
-    {"name": "SHAPE", "knobs": ["NOISE", "DRIVE", "LEVEL", "LEVEL"]},
+    {"name": "SHAPE", "knobs": ["NOISE", "DRIVE", "DRIVE OUT", "LEVEL"]},
     {"name": "CLICK", "knobs": ["CLICK", "COLOR", null, "LEVEL"]},
     {"name": "OUTPUT", "knobs": ["LEVEL", "ACCENT", "HOLD", "CLICK"]}
    ]

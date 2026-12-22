@@ -113,7 +113,7 @@ MAGIC, DRUM_MAGIC, SONG_MAGIC = 0x53455132, 0x44524D31, 0x31474E53
 TRACK_BYTES = 4 + STEPS * 8
 AT_TRACKS, AT_DRUM_MAGIC, AT_NLOCKS, AT_LOCKS, AT_SC = 8, 4136, 4140, 4144, 6192
 SIZE_V018, SIZE_V067, SIZE = 4140, 6192, 6240
-OWN_MAX, OWN_SIZE, SND_BYTES = 1696, 1645, 198
+OWN_MAX, OWN_SIZE, SND_BYTES, MASTER_BYTES = 1696, 1645, 198, 11
 FLAG_TEMPO, FLAG_FX = 1, 2
 
 
@@ -787,24 +787,61 @@ class Mix:
         return "Mix(" + ", ".join(f"{k}={v}" for k, v in self.__dict__.items()) + ")"
 
 
+class Master:
+    """(1.7) FX's MASTER, GLUE and EQ pages. attack, release, freq as the knobs' 0..100 (release 100: AUTO); low, mid, high
+    in dB, -12..+12 by halves. As it comes: off and flat."""
+    REST = dict(drive=0, warmth=40, blend=75, glue=0, attack=81, release=100, mix=100, low=0.0, mid=0.0, high=0.0, freq=50)
+
+    def __init__(self, **k):
+        if set(k) - set(self.REST):
+            raise FormatError(f"master: no {', '.join(set(k) - set(self.REST))}")
+        self.__dict__.update({**self.REST, **k})
+
+    @classmethod
+    def parse(cls, d):
+        k = dict(zip(cls.REST, d))
+        return cls(**{**k, **{b: k[b] / 2 - 12 for b in ("low", "mid", "high")}})
+
+    def to_bytes(self):
+        return bytes(round((getattr(self, k) + 12) * 2) if k in ("low", "mid", "high") else getattr(self, k) for k in self.REST)
+
+    def check(self):
+        for k in self.REST:
+            v = getattr(self, k)
+            if k in ("low", "mid", "high"):
+                if not -12 <= v <= 12 or v * 2 % 1:
+                    raise FormatError(f"master {k} {v}: -12..+12 dB by halves")
+            else:
+                _range(v, 0, 100, f"master {k}")
+
+    def __repr__(self):
+        return "Master(" + ", ".join(f"{k}={getattr(self, k)}" for k in self.REST if getattr(self, k) != self.REST[k]) + ")"
+
+
 class Own:
-    """a pattern's own sounds and mixer (HOME's PATTERN page: SOUND, MIXER THIS PATTERN'S), 1645 bytes more in its file.
-    Own(sounds=[8 Sound], voices=[1, 1, 1, 1]) and/or Own(mixer=[8 Mix]). Read back: sounds, mixer, None where not its own.
+    """a pattern's own sounds and mixer (HOME's PATTERN page: SOUND, MIXER THIS PATTERN'S), 1645 bytes more in its file;
+    (1.7) its own MASTER, GLUE and EQ (EFFECT's +MASTER), 11 more, which 1.3 .. 1.6 leave alone.
+    Own(sounds=[8 Sound], voices=[1, 1, 1, 1]), Own(mixer=[8 Mix]), Own(master=Master(...)), one or more of them. Read back:
+    None where not its own.
     preset, edited: the names its sounds are shown with (-1: CUSTOM)."""
 
-    def __init__(self, sounds=None, voices=(1, 1, 1, 1), mixer=None, preset=(-1,) * 8, edited=0):
-        self.version, self._rsv, self._tail = 1, b"\0\0", b""
+    def __init__(self, sounds=None, voices=(1, 1, 1, 1), mixer=None, preset=(-1,) * 8, edited=0, master=None):
+        self.version, self._rsv, self._tail, self.master = 1, b"\0\0", b"", master
         self.sounds, self.mixer, self.voices = sounds, mixer, list(voices)
         self.preset, self.edited = list(preset), edited
         self._head, self._body = bytes(self.voices) + b"\0" * 44, b"\0" * (8 * SND_BYTES)
 
     @classmethod
     def parse(cls, d):
-        if len(d) < OWN_SIZE or not d[0] or not d[1] & 3:
+        if len(d) < OWN_SIZE or not d[0] or not (d[1] & 3 or d[2] & 4 and len(d) >= OWN_SIZE + MASTER_BYTES):
             raise FormatError("no own part")
         o = cls()
         o.version, o._parts_rest, o._rsv = d[0], d[1] & ~3, d[2:4]
         o._head, o._body, o._tail = d[4:52], d[52:52 + 8 * SND_BYTES], d[OWN_SIZE:]
+        if d[2] & 4 and len(o._tail) >= MASTER_BYTES:
+            o.master, o._tail = Master.parse(o._tail), o._tail[MASTER_BYTES:]
+        elif len(o._tail) >= MASTER_BYTES:         # (its place is there, whatever it holds: kept)
+            o._master, o._tail = o._tail[:MASTER_BYTES], o._tail[MASTER_BYTES:]
         at = 52 + 8 * SND_BYTES
         o.preset, o.edited = list(struct.unpack_from("8b", d, at)), d[at + 8]
         o.voices = list(d[4:8])
@@ -815,7 +852,7 @@ class Own:
             o.mixer = [Mix(*(v[i][t] for i in range(5)), d[48 + t] if t < 4 else 0) for t in range(8)]
         return o
 
-    _parts_rest = 0
+    _parts_rest, _master = 0, b""
 
     def to_bytes(self):
         head = bytearray(self._head)
@@ -829,12 +866,16 @@ class Own:
                     head[44 + t] = m.width
         body = b"".join(s.to_bytes() for s in self.sounds) if self.sounds else self._body
         parts = (1 if self.sounds else 0) | (2 if self.mixer else 0) | self._parts_rest
-        return bytes((self.version, parts)) + self._rsv + bytes(head) + body + struct.pack("8bB", *self.preset, self.edited) + \
-            self._tail
+        more = bytes((self._rsv[0] & ~4 | (4 if self.master else 0), self._rsv[1]))
+        master = self.master.to_bytes() if self.master else self._master or (b"\0" * MASTER_BYTES if self._tail else b"")
+        return bytes((self.version, parts)) + more + bytes(head) + body + struct.pack("8bB", *self.preset, self.edited) + \
+            master + self._tail
 
     def check(self):
-        if not self.sounds and not self.mixer:
-            raise FormatError("own: neither sounds nor a mixer")
+        if not self.sounds and not self.mixer and not self.master:
+            raise FormatError("own: neither sounds, nor a mixer, nor a master")
+        if self.master:
+            self.master.check()
         if self.sounds:
             if len(self.sounds) != 8 or len(self.voices) != 4:
                 raise FormatError("own: eight sounds, four voice counts")
@@ -852,7 +893,7 @@ class Own:
 
     def __repr__(self):
         return "Own: " + ", ".join(([f"sounds {[ENGINE_NAMES[s.engine] for s in self.sounds]}, voices {self.voices}"]
-                                    if self.sounds else []) + (["a mixer"] if self.mixer else []))
+                                    if self.sounds else []) + (["a mixer"] if self.mixer else []) + ([repr(self.master)] if self.master else []))
 
 
 # ------------------------------------------------------------------ a song ---

@@ -6,6 +6,7 @@
  * no WiFi. Part of the unity build (device/unity.c, host/plat_host.c), after the platform: gfx.c and announce.c are in scope.
  * The app itself is in app/, its parts included below in order (ui/ and files.c among them): one unit, so a part
  * sees all that the parts before it declare, and the order is the code's (moved, a part changes the build). */
+#include <stddef.h>
 #include "fastmath.h"
 #include "dsp/grav_engine.h"
 #include "dsp/grav_plaits.h"
@@ -28,7 +29,7 @@ static uint32_t pown_waiting(void);       /* still waiting (a bit each) */
 static void pown_now(void);               /* (pattern_own.c) */
 static void unison_sync(uint32_t t);      /* (render.c: midi.c before it, 1.7) */
 static void pown_names(void);
-enum { PART_SOUND, PART_MIXER, PART_EFFECT, PART_TEMPO, PARTS };   /* what a pattern can have of its own, PATTERN's K1..K4 */
+enum { PART_SOUND, PART_MIXER, PART_EFFECT, PART_TEMPO, PARTS, PART_MASTER = PARTS };   /* what a pattern can have of its own, PATTERN's K1..K4 */
 #include "app/midi.c"
 #include "app/performance.c"
 #include "app/render.c"

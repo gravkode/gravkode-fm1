@@ -441,9 +441,9 @@ static void knob_get(uint32_t i, knob_t *k)
         return;
     }
     if (active_page == PAGE_PATTERN) {       /* (1.3) */
-        const int its = part_own(i);
-        *k = (knob_t){.name = PART_NAME[i], .frac = its ? 25600 : 0, .inherit = (uint8_t)!its, .hint = ""};
-        text_cat(k->value, its ? "OWN" : "SONG");
+        const int its = part_own(i), all = i == PART_EFFECT && part_own(PART_MASTER);   /* (1.7: MASTER, GLUE, EQ too) */
+        *k = (knob_t){.name = PART_NAME[i], .frac = !its && !all ? 0 : i == PART_EFFECT && !all ? 12800 : 25600, .inherit = (uint8_t)!(its || all), .hint = ""};
+        text_cat(k->value, all ? "+MASTER" : its ? "OWN" : "SONG");
         return;
     }
     if (active_page == PAGE_SONG) {          /* (1.5) */

@@ -287,7 +287,7 @@ the pattern playing one part. Turn it right for OWN, left for SONG.
 | --- | --- | --- |
 | K1 | SOUND | All eight tracks' sounds: engine and sound pages, filter, LFO, ENV; and VOICES |
 | K2 | MIXER | Each track's VOL, SEND, PAN, WIDTH, FILTER and RESONANCE |
-| K3 | EFFECT | HALL, TAPE and ECHO |
+| K3 | EFFECT | HALL, TAPE and ECHO; turned right once more, +MASTER: MASTER, GLUE and EQ too |
 | K4 | TEMPO | The BPM |
 
 **OWN** begins as what you hear, so nothing jumps. From then on the usual pages, presets and MIDI controllers change
@@ -301,11 +301,15 @@ A small square marks such a pattern: by its number in the header, and in the lis
 reload, undo and the computer's backup take its own parts along with the steps. Clearing the pattern gives them all
 back to the song. The demos come with an EFFECT and a TEMPO of their own.
 
-Mutes, the arps, MASTER (DRIVE, WARMTH, MIX), GLUE and EQ are always the song's. SWING, LENGTH, SPEED, locks and SIDECHAIN are
+K3 has three places: SONG, OWN and **+MASTER**. At +MASTER the pattern keeps MASTER's DRIVE, WARMTH and MIX, GLUE's four
+knobs and EQ's four knobs as well, so one pattern can be pressed hard while the next one stays open.
+
+Mutes and the MASTER knob on the panel are always the song's. SWING, LENGTH, SPEED, locks and SIDECHAIN are
 always the pattern's.
 
 Terykons 1.1.1 and 1.2.0 open a pattern with its own SOUND or MIXER with every step and lock, and play it with the song's.
-Its own parts are still there back in 1.3, unless you saved the pattern again in the older version.
+Its own parts are still there back in 1.3, unless you saved the pattern again in the older version. In the same way 1.3 to
+1.6.1 play a pattern saved with +MASTER with the song's MASTER, GLUE and EQ, and everything else as it is.
 
 ### SONG (HOME a fourth time)
 
@@ -458,8 +462,8 @@ Changing PATCH on OSC resets the operator edits. DX envelopes use rates and leve
 | OP TUNE | MODE | DETUNE | ENABLE | VEL SENSE |
 | OP RATES | RATE 1 | RATE 2 | RATE 3 | RATE 4 |
 | OP LEVELS | LEVEL 1 | LEVEL 2 | LEVEL 3 | LEVEL 4 |
-| OP KEYS | BREAKPOINT | LEFT DEPTH | RIGHT DEP | RATE SCALE |
-| OP CURVES | LEFT CURVE | RIGHT CURV | AM SENSE | — |
+| OP KEYS | BREAKPOINT | L DEPTH | R DEPTH | RATE SCALE |
+| OP CURVES | L CURVE | R CURVE | AM SENSE | — |
 | FILTER | CUTOFF | RESONANCE | TYPE | ENV AMT |
 | FLT MOD | ENV AMT | KEY TRACK | VEL | CUTOFF |
 | CHARACTER | DRIVE | TYPE | DRIFT | SUB |
@@ -628,8 +632,8 @@ CLICK, OUTPUT):
   track plays), **DECAY** (K2), **TONE** (K3).
 - **SHAPE:** a kick's **PUNCH** (the pitch's jump at the attack), **SWEEP** (the body's pitch bending with its own
   level; on SYN KICK the sweep's time) and **DRIVE** (overdrive; on SYN KICK its dirt); a snare's **SNAPPY** (the
-  snares' noise against the drum), **DRIVE** and **LEVEL**; a hi-hat's **NOISE** (noise against the metal), **DRIVE**
-  and **LEVEL**.
+  snares' noise against the drum), **DRIVE** and **DRIVE OUT** (how loud it comes out of the drive); a hi-hat's
+  **NOISE** (noise against the metal), **DRIVE** and **DRIVE OUT**.
 - **CLICK:** a short burst of noise on every hit, over the drum's own sound, the same on each hit as a sample's (about
   3 ms). **CLICK** (K1) is its level, 0 to 100 %; at 0 (as it comes) there is none and the drum sounds as it always
   did. **COLOR** (K2) is its pitch, shown in Hz: 400 (a knock) to 10.0K (a tick), 2.0K in the middle. The hit's
@@ -637,7 +641,7 @@ CLICK, OUTPUT):
   - **A deep kick's attack:** a kick's TONE filters its own attack away with its top, so at a low TONE the kick has
     almost no click. CLICK comes after that filter (and after DRIVE), so a deep, dark kick can still cut through: on a
     kick at TONE 20, CLICK 25 is a touch, 50 a clear click, 75 as clicky as a club record's, 100 more than most.
-  - On a snare or a hi-hat it is a sharper attack, and SHAPE's DRIVE and LEVEL take it with the rest of the drum.
+  - On a snare or a hi-hat it is a sharper attack, and SHAPE's DRIVE and DRIVE OUT take it with the rest of the drum.
 - **BODY** (K3 on CLICK, a snare's: SNARE and SYN SNARE): the drum under the snares. SNAPPY doesn't add the snares'
   noise to the drum, it trades one for the other, so a snare with SNAPPY high has almost no drum left (ZALIZNE, SNAPPY
   90: its drum 23 dB under the crack). BODY gives back what SNAPPY took, half of it at 50 and all of it at 100, the

@@ -93,6 +93,9 @@ different step sounds are heard in a pattern (voices.c:239).
 send, pan, filter, resonance, width, eight sounds of 198 bytes, the presets their names came from. The place has 1,696 bytes
 for it (bank.h, `BANK_OWN_MAX`): **51 left**. A record with a value out of range is ignored whole (own.c:306-345).
 
+*1.7.0:* the record has 11 bytes more, MASTER's, GLUE's and EQ's knobs, told of by bit 2 of its third byte (`more`): 1,656
+bytes, **40 left**. 1.3 to 1.6.1 read such a pattern, play its other parts and leave these; saving it there drops them.
+
 **Song**, 200 bytes (state.c:266-272): "SNG1", rows used, at end (0 LOOP, 1 STOP), two reserved bytes, 64 rows of pattern
 0..15, repeats 1..32, mutes (a bit a track). In the flash after a CRC-32 and a counter, 208 bytes in a 256-byte page
 (song.c:430-441).

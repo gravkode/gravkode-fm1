@@ -203,7 +203,7 @@ static void pattern_undo(void)
  * own (0: none) */
 static void pattern_put(const seq_pattern_t *src, const own_rec_t *r)
 {
-    const uint32_t sum = r ? pown_sum(r, r->parts) : 0u;
+    const uint32_t sum = r ? pown_sum(r, own_parts(r)) : 0u;
     uint32_t f = plat_lock();
     undo_keep();
     seq_replace(&seq, src);

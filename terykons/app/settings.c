@@ -153,9 +153,13 @@ static void settings_capture(void)
         set.fx[i] = (uint8_t)(pown.fx_on ? pown.fx[i] : fx_params[i]);
     set.fx_quality = (uint8_t)(pown.fx_on ? pown.fx[FX_N] : fx_quality);
     /* Four reserved bytes keep the settings layout and the pattern FX independent. */
-    set.fx_reserved[0] = (uint8_t)master_color[0];
-    set.fx_reserved[1] = (uint8_t)master_color[1];
-    set.show_reserved[0] = (uint8_t)master_color[2];
+    uint8_t master[OWN_MASTER_N];            /* (1.7: the song's, while the pattern has its own) */
+    pown_master_get(master);
+    if (pown.on & OWN_MASTER)
+        memcpy(master, pown.song.master, sizeof master);
+    set.fx_reserved[0] = master[0];
+    set.fx_reserved[1] = master[1];
+    set.show_reserved[0] = master[2];
     set.show_reserved[1] = 0x66u;
     set.bpm = (uint16_t)seq_song_bpm(&seq);
     set.pattern = seq.pattern;
@@ -165,7 +169,7 @@ static void settings_capture(void)
     memset(set.chain_reserved, 0, sizeof set.chain_reserved);
     set.env[2] = 0;
     for (uint32_t i = 0; i < BUS_COUNT; i++)   /* (1.4) the master bus */
-        *bus_place(&set, i) = bus_knob[i];
+        *bus_place(&set, i) = master[3u + i];
     set.chain_reserved[0] = BUS_SAVED;
 }
 
