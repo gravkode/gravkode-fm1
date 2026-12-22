@@ -1,0 +1,59 @@
+{
+ "title": {"en": "MIDI routing", "uk": "Маршрути MIDI", "ru": "Маршруты MIDI"},
+ "size": [1000, 578],
+ "groups": [
+  {"x": 10, "y": 8, "w": 980, "h": 316, "label": {"en": "IN", "uk": "ВХІД", "ru": "ВХОД"}, "kind": "midi"},
+  {"x": 10, "y": 340, "w": 980, "h": 202, "label": {"en": "OUT", "uk": "ВИХІД", "ru": "ВЫХОД"}, "kind": "midi"}
+ ],
+ "nodes": [
+  {"id": "u", "x": 28, "y": 52, "w": 130, "h": 60, "kind": "midi", "label": "USB"},
+  {"id": "t", "x": 28, "y": 142, "w": 130, "h": 60, "kind": "midi", "label": "TRS"},
+  {"id": "b", "x": 28, "y": 232, "w": 130, "h": 60, "kind": "midi", "label": "Bluetooth"},
+  {"id": "in", "x": 204, "y": 44, "w": 84, "h": 268, "kind": "midi", "label": "MIDI IN"},
+  {"id": "n", "x": 336, "y": 44, "w": 262, "h": 61, "kind": "midi", "label": {"en": "notes, bend, pressure, sustain", "uk": "ноти, bend, тиск, педаль", "ru": "ноты, bend, давление, педаль"}, "size": 18},
+  {"id": "v", "x": 826, "y": 44, "w": 150, "h": 61, "kind": "audio", "label": {"en": "Voices", "uk": "Голоси", "ru": "Голоса"}, "size": 18},
+  {"id": "c", "x": 336, "y": 113, "w": 262, "h": 61, "kind": "midi", "label": {"en": "13 control changes", "uk": "13 контролерів (CC)", "ru": "13 контроллеров (CC)"}, "sub": "CUTOFF, VOL, PAN, SEND…", "size": 18},
+  {"id": "k", "x": 826, "y": 113, "w": 150, "h": 61, "kind": "control", "label": {"en": "Knobs", "uk": "Ручки", "ru": "Ручки"}, "sub": {"en": "REC: locks", "uk": "REC: локи", "ru": "REC: локи"}, "size": 18},
+  {"id": "p", "x": 336, "y": 182, "w": 262, "h": 61, "kind": "midi", "label": "program change 0–15", "size": 18},
+  {"id": "pt", "x": 826, "y": 182, "w": 150, "h": 61, "kind": "seq", "label": {"en": "Pattern 1–16", "uk": "Патерн 1–16", "ru": "Паттерн 1–16"}, "size": 18},
+  {"id": "l", "x": 336, "y": 251, "w": 262, "h": 61, "kind": "midi", "label": {"en": "clock, start, stop", "uk": "клок, старт, стоп", "ru": "клок, старт, стоп"}, "size": 18},
+  {"id": "s", "x": 826, "y": 251, "w": 150, "h": 61, "kind": "seq", "label": {"en": "Sequencer", "uk": "Секвенсор", "ru": "Секвенсор"}, "size": 18},
+  {"id": "sel", "x": 646, "y": 44, "w": 132, "h": 130, "kind": "control", "label": "IN", "sub": {"en": "SELECTED or CHANNELS", "uk": "SELECTED або CHANNELS", "ru": "SELECTED или CHANNELS"}},
+  {"id": "ck", "x": 646, "y": 251, "w": 132, "h": 61, "kind": "control", "label": "CLOCK", "sub": "IN, IN+OUT"},
+  {"id": "kk", "x": 28, "y": 374, "w": 260, "h": 48, "kind": "control", "label": {"en": "Keys", "uk": "Клавіші", "ru": "Клавиши"}, "size": 18},
+  {"id": "st", "x": 28, "y": 428, "w": 260, "h": 48, "kind": "seq", "label": {"en": "Steps, arpeggios", "uk": "Кроки, арпеджіо", "ru": "Шаги, арпеджио"}, "size": 18},
+  {"id": "cl", "x": 28, "y": 482, "w": 260, "h": 48, "kind": "seq", "label": {"en": "Clock, start, stop", "uk": "Клок, старт, стоп", "ru": "Клок, старт, стоп"}, "size": 18},
+  {"id": "ch", "x": 336, "y": 374, "w": 262, "h": 102, "kind": "control", "label": "CHANNEL", "sub": {"en": "each track’s own; as it comes S1–S4: 1–4, D1–D4: 5–8", "uk": "свій у кожної доріжки; спочатку S1–S4: 1–4, D1–D4: 5–8", "ru": "свой у каждой дорожки; вначале S1–S4: 1–4, D1–D4: 5–8"}},
+  {"id": "co", "x": 336, "y": 482, "w": 262, "h": 48, "kind": "control", "label": "CLOCK: OUT, IN+OUT", "size": 18},
+  {"id": "out", "x": 646, "y": 374, "w": 132, "h": 156, "kind": "midi", "label": "MIDI OUT"},
+  {"id": "uo", "x": 826, "y": 374, "w": 150, "h": 70, "kind": "midi", "label": "USB"},
+  {"id": "bo", "x": 826, "y": 460, "w": 150, "h": 70, "kind": "midi", "label": "Bluetooth"}
+ ],
+ "edges": [
+  {"from": "u", "to": "in.l14.179", "kind": "midi"},
+  {"from": "t", "to": "in.l47.761", "kind": "midi"},
+  {"from": "b", "to": "in.l81.343", "kind": "midi"},
+  {"from": "in.r11.381", "to": "n", "kind": "midi"},
+  {"from": "in.r37.127", "to": "c", "kind": "midi"},
+  {"from": "in.r62.873", "to": "p", "kind": "midi"},
+  {"from": "in.r88.619", "to": "l", "kind": "midi"},
+  {"from": "n", "to": "sel.l23.462", "kind": "midi"},
+  {"from": "c", "to": "sel.l76.538", "kind": "midi"},
+  {"from": "sel.r23.462", "to": "v", "kind": "midi"},
+  {"from": "sel.r76.538", "to": "k", "kind": "control"},
+  {"from": "p", "to": "pt", "kind": "midi"},
+  {"from": "l", "to": "ck", "kind": "midi"},
+  {"from": "ck", "to": "s", "kind": "seq"},
+  {"from": "kk", "to": "ch.l23.529", "kind": "midi"},
+  {"from": "st", "to": "ch.l76.471", "kind": "midi"},
+  {"from": "cl", "to": "co", "kind": "seq"},
+  {"from": "ch", "to": "out.l32.692", "kind": "midi"},
+  {"from": "co", "to": "out.l84.615", "kind": "midi"},
+  {"from": "out.r22.436", "to": "uo", "kind": "midi"},
+  {"from": "out.r77.564", "to": "bo", "kind": "midi"}
+ ],
+ "texts": [
+  {"x": 14, "y": 564, "text": {"en": "Nothing goes from in to out. A knob sends no CC. There is no MIDI OUT jack.", "uk": "Зі входу на вихід не йде нічого. Ручка не шле CC. Роз’єму MIDI OUT немає.", "ru": "Со входа на выход не идёт ничего. Ручка не шлёт CC. Разъёма MIDI OUT нет."}}
+ ],
+ "legend": true
+}

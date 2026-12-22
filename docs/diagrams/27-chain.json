@@ -1,0 +1,30 @@
+{
+ "title": {"en": "A chain of patterns", "uk": "Ланцюжок патернів", "ru": "Цепочка паттернов"},
+ "size": [1000, 376],
+ "items": [
+  {"type": "keys", "x": 150, "y": 40, "w": 836, "h": 96, "on": {"1": "seq", "2": "seq", "3": "seq", "5": "seq"}},
+  {"type": "box", "x": 162.1, "y": 8, "w": 28, "h": 26, "kind": "control", "fill": "solid", "label": "1", "size": 16, "rx": 13},
+  {"type": "box", "x": 214.4, "y": 8, "w": 28, "h": 26, "kind": "control", "fill": "solid", "label": "2", "size": 16, "rx": 13},
+  {"type": "box", "x": 371.1, "y": 8, "w": 28, "h": 26, "kind": "control", "fill": "solid", "label": "3", "size": 16, "rx": 13},
+  {"type": "box", "x": 266.6, "y": 8, "w": 28, "h": 26, "kind": "control", "fill": "solid", "label": "4", "size": 16, "rx": 13}
+ ],
+ "nodes": [
+  {"id": "h", "x": 14, "y": 40, "w": 96, "h": 72, "kind": "control", "label": "HOME", "sub": {"en": "hold", "uk": "затисни", "ru": "зажми"}, "shape": "key"},
+  {"id": "p0", "x": 50, "y": 190, "w": 170, "h": 66, "kind": "seq", "label": "P1", "size": 24},
+  {"id": "p1", "x": 286, "y": 190, "w": 170, "h": 66, "kind": "seq", "label": "P2", "size": 24},
+  {"id": "p2", "x": 522, "y": 190, "w": 170, "h": 66, "kind": "seq", "label": "P5", "size": 24},
+  {"id": "p3", "x": 758, "y": 190, "w": 170, "h": 66, "kind": "seq", "label": "P3", "size": 24}
+ ],
+ "edges": [
+  {"from": "p0", "to": "p1", "kind": "seq"},
+  {"from": "p1", "to": "p2", "kind": "seq"},
+  {"from": "p2", "to": "p3", "kind": "seq"},
+  {"from": "p3.b", "to": "p0.b", "kind": "seq", "label": {"en": "and round again", "uk": "і знову по колу", "ru": "и снова по кругу"}, "via": [[843, 296], [135, 296]], "at": [489, 283], "room": 300}
+ ],
+ "texts": [
+  {"x": 14, "y": 24, "text": {"en": "order", "uk": "порядок", "ru": "порядок"}},
+  {"x": 14, "y": 334, "text": {"en": "The next one comes in when the longest track of the one playing ends.", "uk": "Наступний входить, коли закінчується найдовша доріжка того, що грає.", "ru": "Следующий входит, когда заканчивается самая длинная дорожка играющего."}},
+  {"x": 14, "y": 360, "text": {"en": "Each pattern is in the chain once. One pattern picked by hand ends the chain; stopping keeps it.", "uk": "Кожен патерн у ланцюжку один раз. Обраний вручну патерн завершує ланцюжок; зупинка зберігає його.", "ru": "Каждый паттерн в цепочке один раз. Выбранный вручную паттерн завершает цепочку; остановка сохраняет её."}}
+ ],
+ "legend": false
+}

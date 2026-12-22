@@ -1,0 +1,42 @@
+{
+ "title": {"en": "A 6-OP FM operator", "uk": "Оператор 6-OP FM", "ru": "Оператор 6-OP FM"},
+ "size": [1000, 590],
+ "groups": [
+  {"x": 10, "y": 8, "w": 980, "h": 330, "label": {"en": "ONE OF THE SIX OPERATORS", "uk": "ОДИН ІЗ ШЕСТИ ОПЕРАТОРІВ", "ru": "ОДИН ИЗ ШЕСТИ ОПЕРАТОРОВ"}, "kind": "audio"},
+  {"x": 10, "y": 354, "w": 980, "h": 226, "label": {"en": "THE MORE OF A MODULATOR, THE MORE OVERTONES", "uk": "ЩО БІЛЬШЕ МОДУЛЯТОРА, ТО БІЛЬШЕ ОБЕРТОНІВ", "ru": "ЧЕМ БОЛЬШЕ МОДУЛЯТОРА, ТЕМ БОЛЬШЕ ОБЕРТОНОВ"}, "kind": "mod"}
+ ],
+ "items": [
+  {"type": "wave", "x": 328, "y": 88, "w": 114, "h": 48, "of": "sine", "n": 2, "front": true},
+  {"type": "plot", "x": 536, "y": 226, "w": 188, "h": 62, "xr": [0, 180], "yr": [0, 1.05], "curves": [{"pts": [[0, 0], [14, 1], [40, 0.62], [80, 0.45], [130, 0.45], [165, 0]], "kind": "mod", "fill": true, "dash": ""}], "front": true},
+  {"type": "wave", "x": 30, "y": 396, "w": 300, "h": 100, "of": "sine", "n": 2, "fm": [2, 0], "frame": true, "amp": 0.8},
+  {"type": "wave", "x": 350, "y": 396, "w": 300, "h": 100, "of": "sine", "n": 2, "fm": [2, 1.0], "frame": true, "amp": 0.8},
+  {"type": "wave", "x": 670, "y": 396, "w": 300, "h": 100, "of": "sine", "n": 2, "fm": [2, 3.2], "frame": true, "amp": 0.8}
+ ],
+ "nodes": [
+  {"id": "pit", "x": 30, "y": 80, "w": 190, "h": 92, "kind": "control", "label": {"en": "Pitch", "uk": "Висота", "ru": "Высота"}, "sub": "COARSE, FINE, DETUNE, MODE"},
+  {"id": "osc", "x": 310, "y": 74, "w": 150, "h": 104, "kind": "audio"},
+  {"id": "amp", "x": 560, "y": 80, "w": 140, "h": 92, "kind": "audio", "label": "LEVEL", "sub": {"en": "how much of it", "uk": "скільки його", "ru": "сколько его"}},
+  {"id": "out", "x": 790, "y": 80, "w": 180, "h": 92, "kind": "audio", "label": {"en": "Heard, or into another operator", "uk": "Чути або в інший оператор", "ru": "Слышно или в другой оператор"}, "size": 17},
+  {"id": "oth", "x": 30, "y": 222, "w": 190, "h": 92, "kind": "mod", "label": {"en": "Another operator", "uk": "Інший оператор", "ru": "Другой оператор"}, "sub": {"en": "the modulator", "uk": "модулятор", "ru": "модулятор"}, "size": 18},
+  {"id": "env", "x": 510, "y": 214, "w": 240, "h": 108, "kind": "mod"},
+  {"id": "key", "x": 806, "y": 222, "w": 164, "h": 92, "kind": "control", "label": "VEL SENSE, KEYS", "sub": {"en": "by velocity and key", "uk": "від сили та клавіші", "ru": "от силы и клавиши"}, "size": 18}
+ ],
+ "edges": [
+  {"from": "pit", "to": "osc", "kind": "control"},
+  {"from": "osc", "to": "amp", "kind": "audio"},
+  {"from": "amp", "to": "out", "kind": "audio"},
+  {"from": "env.t", "to": "amp.b", "kind": "mod"},
+  {"from": "key.l", "to": "env.r", "kind": "control"},
+  {"from": "oth.r", "to": "osc.b", "kind": "mod", "label": {"en": "phase", "uk": "фаза", "ru": "фаза"}, "at": [300, 254]},
+  {"from": "amp.t", "to": "osc.t", "kind": "dyn", "label": "FEEDBACK 0–7", "via": [[630, 54], [385, 54]], "at": [508, 40], "dash": ""}
+ ],
+ "texts": [
+  {"x": 385, "y": 158, "text": {"en": "sine", "uk": "синус", "ru": "синус"}, "anchor": "middle", "in": "osc"},
+  {"x": 630, "y": 306, "text": "RATE 1–4, LEVEL 1–4", "anchor": "middle", "in": "env"},
+  {"x": 180, "y": 514, "text": {"en": "modulator LEVEL 0", "uk": "модулятор LEVEL 0", "ru": "модулятор LEVEL 0"}, "anchor": "middle", "bold": true},
+  {"x": 500, "y": 514, "text": {"en": "in the middle", "uk": "посередині", "ru": "посередине"}, "anchor": "middle", "bold": true},
+  {"x": 820, "y": 514, "text": {"en": "high", "uk": "високий", "ru": "высокий"}, "anchor": "middle", "bold": true},
+  {"x": 500, "y": 552, "text": {"en": "BRIGHTNESS (OSC, K1) moves the level of all the modulators together.", "uk": "BRIGHTNESS (OSC, K1) змінює рівень усіх модуляторів разом.", "ru": "BRIGHTNESS (OSC, K1) меняет уровень всех модуляторов вместе."}, "anchor": "middle"}
+ ],
+ "legend": true
+}

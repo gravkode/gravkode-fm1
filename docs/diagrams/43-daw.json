@@ -1,0 +1,30 @@
+{
+ "title": {"en": "The FM-1 with a DAW", "uk": "FM-1 з DAW", "ru": "FM-1 с DAW"},
+ "size": [1000, 470],
+ "groups": [
+  {"x": 10, "y": 8, "w": 300, "h": 392, "label": "FM-1", "kind": "control"},
+  {"x": 690, "y": 8, "w": 300, "h": 392, "label": "DAW", "kind": "control"}
+ ],
+ "nodes": [
+  {"id": "tr", "x": 28, "y": 44, "w": 264, "h": 76, "kind": "audio", "label": {"en": "Tracks and mix", "uk": "Доріжки й мікс", "ru": "Дорожки и микс"}},
+  {"id": "ai", "x": 708, "y": 44, "w": 264, "h": 76, "kind": "audio", "label": {"en": "Audio inputs 1–10", "uk": "Аудіовходи 1–10", "ru": "Аудиовходы 1–10"}, "sub": "1–2 MIX, 3–6 S1–S4, 7–10 D1–D4"},
+  {"id": "hp", "x": 28, "y": 132, "w": 264, "h": 76, "kind": "master", "label": {"en": "Headphones, speaker", "uk": "Навушники, динамік", "ru": "Наушники, динамик"}, "sub": "MASTER"},
+  {"id": "ao", "x": 708, "y": 132, "w": 264, "h": 76, "kind": "audio", "label": {"en": "Audio output", "uk": "Аудіовихід", "ru": "Аудиовыход"}, "sub": "1–2"},
+  {"id": "vo", "x": 28, "y": 220, "w": 264, "h": 76, "kind": "seq", "label": {"en": "Tracks, sequencer", "uk": "Доріжки, секвенсор", "ru": "Дорожки, секвенсор"}, "sub": "IN, CHANNEL"},
+  {"id": "mi", "x": 708, "y": 220, "w": 264, "h": 76, "kind": "midi", "label": {"en": "MIDI tracks", "uk": "MIDI-доріжки", "ru": "MIDI-дорожки"}, "sub": {"en": "notes, CC", "uk": "ноти, CC", "ru": "ноты, CC"}},
+  {"id": "ck", "x": 28, "y": 308, "w": 264, "h": 76, "kind": "net", "label": {"en": "Tempo", "uk": "Темп", "ru": "Темп"}, "sub": "LINK, CLOCK"},
+  {"id": "tr2", "x": 708, "y": 308, "w": 264, "h": 76, "kind": "net", "label": {"en": "Tempo", "uk": "Темп", "ru": "Темп"}, "sub": {"en": "Link or MIDI clock", "uk": "Link або MIDI-клок", "ru": "Link или MIDI-клок"}}
+ ],
+ "edges": [
+  {"from": "tr", "to": "ai", "kind": "audio", "label": {"en": "10 channels, 44.1 kHz, 16 bit", "uk": "10 каналів, 44,1 кГц, 16 біт", "ru": "10 каналов, 44,1 кГц, 16 бит"}, "room": 360, "both": false},
+  {"from": "ao.l", "to": "hp.r", "kind": "audio", "label": {"en": "2 channels", "uk": "2 канали", "ru": "2 канала"}, "room": 360},
+  {"from": "vo", "to": "mi", "kind": "midi", "label": {"en": "notes both ways, CC to the FM-1", "uk": "ноти в обидва боки, CC до FM-1", "ru": "ноты в обе стороны, CC к FM-1"}, "room": 360, "both": true},
+  {"from": "ck", "to": "tr2", "kind": "net", "label": {"en": "one of the two: Link or MIDI clock", "uk": "щось одне: Link або MIDI-клок", "ru": "что-то одно: Link или MIDI-клок"}, "room": 360, "both": true}
+ ],
+ "texts": [
+  {"x": 500, "y": 24, "text": {"en": "one USB cable", "uk": "один USB-кабель", "ru": "один USB-кабель"}, "anchor": "middle", "bold": true},
+  {"x": 14, "y": 428, "text": {"en": "Monitoring in the DAW doubles what the FM-1 already plays: turn monitoring off, or MASTER down.", "uk": "Моніторинг у DAW подвоює те, що FM-1 вже грає: вимкни моніторинг або прибери MASTER.", "ru": "Мониторинг в DAW удваивает то, что FM-1 уже играет: выключи мониторинг или убери MASTER."}},
+  {"x": 14, "y": 454, "text": {"en": "With CLOCK at IN+OUT a DAW that sends clock leads, and the FM-1 sends none back.", "uk": "З CLOCK на IN+OUT веде DAW, якщо шле клок, а FM-1 назад нічого не шле.", "ru": "С CLOCK на IN+OUT ведёт DAW, если шлёт клок, а FM-1 обратно ничего не шлёт."}}
+ ],
+ "legend": true
+}

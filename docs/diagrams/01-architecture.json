@@ -1,0 +1,42 @@
+{
+ "title": {"en": "Terykons as a whole", "uk": "Terykons у цілому", "ru": "Terykons в целом"},
+ "size": [1000, 420],
+ "groups": [
+  {"x": 352, "y": 16, "w": 482, "h": 300, "label": {"en": "SOUND", "uk": "ЗВУК", "ru": "ЗВУК"}, "kind": "audio"}
+ ],
+ "nodes": [
+  {"id": "hands", "x": 12, "y": 62, "w": 134, "h": 86, "kind": "control", "label": {"en": "Hands", "uk": "Руки", "ru": "Руки"}, "sub": {"en": "keys, knobs, buttons", "uk": "клавіші, ручки, кнопки", "ru": "клавиши, ручки, кнопки"}},
+  {"id": "min", "x": 12, "y": 190, "w": 134, "h": 86, "kind": "midi", "label": "MIDI IN", "sub": "USB, TRS, Bluetooth"},
+  {"id": "link", "x": 12, "y": 318, "w": 134, "h": 86, "kind": "net", "label": "Ableton Link", "sub": "USB, Wi-Fi"},
+  {"id": "pages", "x": 184, "y": 62, "w": 140, "h": 86, "kind": "control", "label": {"en": "Pages", "uk": "Сторінки", "ru": "Страницы"}, "sub": {"en": "screen, recording", "uk": "екран, запис", "ru": "экран, запись"}},
+  {"id": "seq", "x": 184, "y": 190, "w": 140, "h": 86, "kind": "seq", "label": {"en": "Sequencer", "uk": "Секвенсор", "ru": "Секвенсор"}, "sub": {"en": "16 patterns, a song", "uk": "16 патернів, пісня", "ru": "16 паттернов, песня"}},
+  {"id": "flash", "x": 184, "y": 318, "w": 140, "h": 86, "kind": "store", "label": {"en": "Flash memory", "uk": "Флеш-пам’ять", "ru": "Флеш-память"}, "sub": {"en": "patterns, sounds, settings", "uk": "патерни, звуки, налаштування", "ru": "паттерны, звуки, настройки"}, "shape": "cyl"},
+  {"id": "syn", "x": 364, "y": 62, "w": 130, "h": 86, "kind": "audio", "label": "S1–S4", "sub": {"en": "4 synth voices", "uk": "4 голоси синтезатора", "ru": "4 голоса синтезатора"}},
+  {"id": "drm", "x": 364, "y": 190, "w": 130, "h": 86, "kind": "audio", "label": "D1–D4", "sub": {"en": "4 drum voices", "uk": "4 барабанні голоси", "ru": "4 барабанных голоса"}},
+  {"id": "mix", "x": 532, "y": 62, "w": 130, "h": 86, "kind": "audio", "label": {"en": "Mixer", "uk": "Мікшер", "ru": "Микшер"}, "sub": {"en": "8 channels", "uk": "8 каналів", "ru": "8 каналов"}},
+  {"id": "fx", "x": 532, "y": 190, "w": 130, "h": 86, "kind": "fx", "label": "ECHO, HALL", "sub": {"en": "the effect", "uk": "ефект", "ru": "эффект"}},
+  {"id": "mas", "x": 700, "y": 62, "w": 122, "h": 86, "kind": "master", "label": {"en": "Master", "uk": "Майстер", "ru": "Мастер"}, "sub": {"en": "saturation, GLUE, EQ", "uk": "сатурація, GLUE, EQ", "ru": "сатурация, GLUE, EQ"}},
+  {"id": "out", "x": 866, "y": 62, "w": 122, "h": 86, "kind": "audio", "label": {"en": "Speaker, headphones", "uk": "Динамік, навушники", "ru": "Динамик, наушники"}, "size": 18},
+  {"id": "usb", "x": 866, "y": 190, "w": 122, "h": 86, "kind": "audio", "label": "USB", "sub": {"en": "10 channels", "uk": "10 каналів", "ru": "10 каналов"}},
+  {"id": "mout", "x": 866, "y": 318, "w": 122, "h": 86, "kind": "midi", "label": "MIDI OUT", "sub": "USB, Bluetooth"}
+ ],
+ "edges": [
+  {"from": "hands", "to": "pages", "kind": "control"},
+  {"from": "pages.b", "to": "seq.t", "kind": "control"},
+  {"from": "pages.r", "to": "syn.l", "kind": "control"},
+  {"from": "min.r40", "to": "seq.l40", "kind": "midi"},
+  {"from": "link.r", "to": "seq.l78", "kind": "net", "mid": 165},
+  {"from": "seq.b", "to": "flash.t", "kind": "store", "both": true},
+  {"from": "seq.r25", "to": "syn.l80", "kind": "seq", "mid": 338},
+  {"from": "seq.r60", "to": "drm.l60", "kind": "seq"},
+  {"from": "syn", "to": "mix", "kind": "audio"},
+  {"from": "drm.r", "to": "mix.l75", "kind": "audio", "mid": 513},
+  {"from": "mix.b30", "to": "fx.t30", "kind": "fx"},
+  {"from": "fx.t70", "to": "mix.b70", "kind": "fx"},
+  {"from": "mix", "to": "mas", "kind": "audio"},
+  {"from": "mas", "to": "out", "kind": "audio"},
+  {"from": "mas.b", "to": "usb.l", "kind": "audio"},
+  {"from": "seq.r85", "to": "mout.l", "kind": "midi", "via": [[338, 263], [338, 361]]}
+ ],
+ "legend": true
+}

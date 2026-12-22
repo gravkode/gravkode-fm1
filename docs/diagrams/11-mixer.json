@@ -1,0 +1,44 @@
+{
+ "title": {"en": "The mixer", "uk": "Мікшер", "ru": "Микшер"},
+ "size": [1000, 456],
+ "groups": [
+  {"x": 10, "y": 116, "w": 722, "h": 270, "label": {"en": "ONE CHANNEL OF 8", "uk": "ОДИН КАНАЛ З 8", "ru": "ОДИН КАНАЛ ИЗ 8"}, "kind": "audio", "dx": 108}
+ ],
+ "nodes": [
+  {"id": "seq", "x": 14, "y": 20, "w": 168, "h": 66, "kind": "seq", "label": {"en": "Sequencer, ARP", "uk": "Секвенсор, ARP", "ru": "Секвенсор, ARP"}},
+  {"id": "mute", "x": 240, "y": 20, "w": 170, "h": 66, "kind": "seq", "label": "MUTE, SOLO", "sub": {"en": "stop the notes", "uk": "зупиняють ноти", "ru": "останавливают ноты"}, "shape": "ask"},
+  {"id": "voi", "x": 468, "y": 20, "w": 170, "h": 66, "kind": "audio", "label": {"en": "Voices of a track", "uk": "Голоси доріжки", "ru": "Голоса дорожки"}},
+  {"id": "key", "x": 700, "y": 20, "w": 170, "h": 66, "kind": "control", "label": {"en": "Keys, MIDI IN", "uk": "Клавіші, MIDI IN", "ru": "Клавиши, MIDI IN"}, "sub": {"en": "play even when muted", "uk": "грають і з м’ютом", "ru": "играют и с мьютом"}},
+  {"id": "vol", "x": 28, "y": 162, "w": 126, "h": 66, "kind": "audio", "label": "VOL", "sub": {"en": "50: −12 dB", "uk": "50: −12 дБ", "ru": "50: −12 дБ"}},
+  {"id": "flt", "x": 204, "y": 162, "w": 126, "h": 66, "kind": "audio", "label": "FILTER", "sub": {"en": "middle: OFF", "uk": "середина: OFF", "ru": "середина: OFF"}},
+  {"id": "sc", "x": 380, "y": 162, "w": 140, "h": 66, "kind": "dyn", "label": "SIDECHAIN", "sub": {"en": "SOURCE: a track", "uk": "SOURCE: доріжка", "ru": "SOURCE: дорожка"}},
+  {"id": "pan", "x": 576, "y": 162, "w": 140, "h": 66, "kind": "audio", "label": "PAN, WIDTH", "sub": "WIDTH: S1–S4"},
+  {"id": "mix", "x": 790, "y": 169, "w": 52, "h": 52, "kind": "audio", "label": "+", "shape": "sum", "size": 26},
+  {"id": "mas", "x": 888, "y": 162, "w": 100, "h": 66, "kind": "master", "label": {"en": "Master", "uk": "Майстер", "ru": "Мастер"}},
+  {"id": "usb", "x": 204, "y": 300, "w": 126, "h": 66, "kind": "audio", "label": "USB 3–10", "solid": true},
+  {"id": "snd", "x": 420, "y": 300, "w": 100, "h": 66, "kind": "fx", "label": "SEND", "sub": {"en": "mono", "uk": "моно", "ru": "моно"}},
+  {"id": "fx", "x": 576, "y": 300, "w": 140, "h": 66, "kind": "fx", "label": "ECHO, HALL", "sub": {"en": "one for all", "uk": "один на всіх", "ru": "один на всех"}},
+  {"id": "ret", "x": 749, "y": 300, "w": 134, "h": 66, "kind": "fx", "label": "RETURN", "sub": {"en": "HALL's AMOUNT", "uk": "AMOUNT у HALL", "ru": "AMOUNT у HALL"}}
+ ],
+ "edges": [
+  {"from": "seq", "to": "mute", "kind": "seq"},
+  {"from": "mute", "to": "voi", "kind": "seq"},
+  {"from": "key.l", "to": "voi.r", "kind": "control"},
+  {"from": "voi.b", "to": "vol.t", "kind": "audio", "mid": 104},
+  {"from": "vol", "to": "flt", "kind": "audio"},
+  {"from": "flt", "to": "sc", "kind": "audio"},
+  {"from": "sc", "to": "pan", "kind": "audio"},
+  {"from": "pan", "to": "mix", "kind": "audio"},
+  {"from": "mix", "to": "mas", "kind": "audio"},
+  {"from": "sc.b12", "to": "usb.r", "kind": "audio"},
+  {"from": "sc.b64.3", "to": "snd.t50", "kind": "fx"},
+  {"from": "snd", "to": "fx", "kind": "fx"},
+  {"from": "fx", "to": "ret", "kind": "fx"},
+  {"from": "ret.t50", "to": "mix.b50", "kind": "fx"}
+ ],
+ "texts": [
+  {"x": 14, "y": 414, "text": {"en": "SEND 0 leaves a track dry. MUTE lets what already sounds ring out.", "uk": "SEND 0 лишає доріжку сухою. MUTE дає догучати тому, що вже звучить.", "ru": "SEND 0 оставляет дорожку сухой. MUTE даёт дозвучать тому, что уже звучит."}},
+  {"x": 14, "y": 440, "text": {"en": "RETURN 0 takes the hall away; the echoes stay.", "uk": "RETURN 0 прибирає хол; луна лишається.", "ru": "RETURN 0 убирает холл; эхо остаётся."}}
+ ],
+ "legend": true
+}

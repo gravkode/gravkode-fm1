@@ -1,0 +1,30 @@
+{
+ "title": {"en": "The LFO and the other modulation", "uk": "LFO та інша модуляція", "ru": "LFO и другая модуляция"},
+ "size": [1000, 590],
+ "items": [
+  {"type": "wave", "x": 30, "y": 106, "w": 158, "h": 42, "of": "sine", "n": 2.5, "kind": "mod", "front": true},
+  {"type": "table", "x": 10, "y": 298, "cols": [250, 150, 150, 150, 150, 130], "rows": [[{"en": "On S1–S4", "uk": "На S1–S4", "ru": "На S1–S4"}, "PITCH", "TIMBRE", "MORPH", "CUTOFF", {"en": "level", "uk": "гучність", "ru": "громкость"}], [{"t": "LFO", "bold": true}, {"t": "", "dot": "mod"}, {"t": "", "dot": "mod"}, {"t": "", "dot": "mod"}, {"t": "", "dot": "mod"}, ""], [{"t": "ENV", "bold": true}, "", "", "", "ENV AMT", {"t": "", "dot": "mod"}], [{"t": {"en": "velocity", "uk": "сила натиску", "ru": "сила нажатия"}, "bold": true}, "", "", "", "VEL", {"t": "", "dot": "control"}], [{"t": {"en": "key", "uk": "клавіша", "ru": "клавиша"}, "bold": true}, {"t": "", "dot": "control"}, "", "", "KEY TRACK", ""], [{"t": "DRIFT", "bold": true}, {"t": "", "dot": "mod"}, {"t": "", "dot": "mod"}, "", {"t": "", "dot": "mod"}, ""], [{"t": {"en": "pitch bend (MIDI)", "uk": "pitch bend (MIDI)", "ru": "pitch bend (MIDI)"}, "bold": true}, {"en": "±2 semitones", "uk": "±2 півтони", "ru": "±2 полутона"}, "", "", "", ""], [{"t": {"en": "pressure (MIDI)", "uk": "тиск (MIDI)", "ru": "давление (MIDI)"}, "bold": true}, "", "", "", {"en": "up to +2 octaves", "uk": "до +2 октав", "ru": "до +2 октав"}, ""]], "rh": 32, "head": true}
+ ],
+ "nodes": [
+  {"id": "rate", "x": 14, "y": 96, "w": 190, "h": 92, "kind": "mod"},
+  {"id": "dep", "x": 262, "y": 106, "w": 160, "h": 72, "kind": "mod", "label": "LFO DEPTH", "sub": "0–100"},
+  {"id": "dst", "x": 480, "y": 106, "w": 160, "h": 72, "kind": "mod", "label": "LFO DEST", "sub": {"en": "one of four", "uk": "одне з чотирьох", "ru": "одно из четырёх"}, "shape": "ask"},
+  {"id": "t0", "x": 716, "y": 12, "w": 270, "h": 54, "kind": "audio", "label": "TIMBRE", "sub": {"en": "half the range each way", "uk": "пів діапазону в обидва боки", "ru": "полдиапазона в обе стороны"}, "size": 18},
+  {"id": "t1", "x": 716, "y": 78, "w": 270, "h": 54, "kind": "audio", "label": "MORPH", "sub": {"en": "half the range each way", "uk": "пів діапазону в обидва боки", "ru": "полдиапазона в обе стороны"}, "size": 18},
+  {"id": "t2", "x": 716, "y": 144, "w": 270, "h": 54, "kind": "audio", "label": "PITCH", "sub": {"en": "±2 semitones", "uk": "±2 півтони", "ru": "±2 полутона"}, "size": 18},
+  {"id": "t3", "x": 716, "y": 210, "w": 270, "h": 54, "kind": "audio", "label": "CUTOFF", "sub": {"en": "±4 octaves", "uk": "±4 октави", "ru": "±4 октавы"}, "size": 18}
+ ],
+ "edges": [
+  {"from": "rate", "to": "dep", "kind": "mod"},
+  {"from": "dep", "to": "dst", "kind": "mod"},
+  {"from": "dst.r", "to": "t0.l", "kind": "mod", "mid": 678},
+  {"from": "dst.r", "to": "t1.l", "kind": "mod", "mid": 678},
+  {"from": "dst.r", "to": "t2.l", "kind": "mod", "mid": 678},
+  {"from": "dst.r", "to": "t3.l", "kind": "mod", "mid": 678}
+ ],
+ "texts": [
+  {"x": 109, "y": 170, "text": {"en": "LFO RATE 0.05–20 Hz", "uk": "LFO RATE 0,05–20 Гц", "ru": "LFO RATE 0,05–20 Гц"}, "anchor": "middle", "in": "rate"},
+  {"x": 12, "y": 576, "text": {"en": "The LFO runs on from note to note: a new note does not start it again.", "uk": "LFO біжить від ноти до ноти: нова нота не починає його спочатку.", "ru": "LFO бежит от ноты к ноте: новая нота не начинает его сначала."}}
+ ],
+ "legend": true
+}

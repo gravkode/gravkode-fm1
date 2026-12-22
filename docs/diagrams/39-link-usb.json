@@ -1,0 +1,33 @@
+{
+ "title": {"en": "Link over the USB cable", "uk": "Link через USB-кабель", "ru": "Link через USB-кабель"},
+ "size": [1000, 424],
+ "items": [
+  {"type": "box", "x": 250, "y": 24, "w": 510, "h": 210, "kind": "control", "fill": "tint", "rx": 26}
+ ],
+ "nodes": [
+  {"id": "fm", "x": 20, "y": 70, "w": 200, "h": 128, "kind": "net", "label": "FM-1", "shape": "fm1"},
+  {"id": "pc", "x": 790, "y": 64, "w": 190, "h": 134, "kind": "net", "label": {"en": "Computer: Live", "uk": "Комп’ютер: Live", "ru": "Компьютер: Live"}, "shape": "computer"},
+  {"id": "a0", "x": 256, "y": 66, "w": 10, "h": 40, "kind": "net", "shape": "none"},
+  {"id": "a1", "x": 744, "y": 66, "w": 10, "h": 40, "kind": "net", "shape": "none"},
+  {"id": "m0", "x": 256, "y": 118, "w": 10, "h": 40, "kind": "net", "shape": "none"},
+  {"id": "m1", "x": 744, "y": 118, "w": 10, "h": 40, "kind": "net", "shape": "none"},
+  {"id": "l0", "x": 256, "y": 176, "w": 10, "h": 40, "kind": "net", "shape": "none"},
+  {"id": "l1", "x": 744, "y": 176, "w": 10, "h": 40, "kind": "net", "shape": "none"},
+  {"id": "s0", "x": 16, "y": 268, "w": 182, "h": 84, "kind": "control", "label": "GLO, LINK: K1 LINK ON", "badge": 1, "size": 17},
+  {"id": "s1", "x": 212, "y": 268, "w": 182, "h": 84, "kind": "control", "label": "K2 OVER USB CABLE", "badge": 2, "size": 17},
+  {"id": "s2", "x": 408, "y": 268, "w": 182, "h": 84, "kind": "control", "label": {"en": "wait 10–20 s", "uk": "зачекай 10–20 с", "ru": "подожди 10–20 с"}, "sub": {"en": "the computer gives an address", "uk": "комп’ютер дає адресу", "ru": "компьютер даёт адрес"}, "badge": 3, "size": 17},
+  {"id": "s3", "x": 604, "y": 268, "w": 182, "h": 84, "kind": "control", "label": "Live: Link Tempo MIDI", "sub": "Show Link Toggle, Start Stop Sync: On", "badge": 4, "size": 17},
+  {"id": "s4", "x": 800, "y": 268, "w": 182, "h": 84, "kind": "control", "label": {"en": "press Link in Live", "uk": "натисни Link у Live", "ru": "нажми Link в Live"}, "sub": {"en": "the FM-1 says 1 PEER", "uk": "FM-1 пише 1 PEER", "ru": "FM-1 пишет 1 PEER"}, "badge": 5, "size": 17}
+ ],
+ "edges": [
+  {"from": "a0", "to": "a1", "kind": "audio", "label": {"en": "sound: 10 channels there, 2 back", "uk": "звук: 10 каналів туди, 2 назад", "ru": "звук: 10 каналов туда, 2 обратно"}, "both": true, "room": 440},
+  {"from": "m0", "to": "m1", "kind": "midi", "label": {"en": "MIDI: notes, CC", "uk": "MIDI: ноти, CC", "ru": "MIDI: ноты, CC"}, "both": true, "room": 440},
+  {"from": "l0", "to": "l1", "kind": "net", "label": {"en": "network, Link: tempo, beat, start and stop", "uk": "мережа, Link: темп, доля, старт і стоп", "ru": "сеть, Link: темп, доля, старт и стоп"}, "both": true, "room": 460}
+ ],
+ "texts": [
+  {"x": 505, "y": 46, "text": {"en": "one USB cable", "uk": "один USB-кабель", "ru": "один USB-кабель"}, "bold": true, "anchor": "middle"},
+  {"x": 14, "y": 384, "text": {"en": "Nothing to install on a Mac; other systems are not tested yet. Turning LINK on restarts USB for about a second.", "uk": "На Mac нічого не треба ставити; інші системи ще не перевірені. LINK ON перезапускає USB приблизно на секунду.", "ru": "На Mac ничего не нужно ставить; другие системы ещё не проверены. LINK ON перезапускает USB примерно на секунду."}},
+  {"x": 14, "y": 410, "text": {"en": "Link carries no sound and no notes.", "uk": "Link не несе ні звуку, ні нот.", "ru": "Link не несёт ни звука, ни нот."}}
+ ],
+ "legend": true
+}

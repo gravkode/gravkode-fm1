@@ -1,0 +1,59 @@
+{
+ "title": {"en": "The macros of LIVE", "uk": "Макроси LIVE", "ru": "Макросы LIVE"},
+ "size": [1000, 518],
+ "items": [
+  {"type": "dial", "x": 62, "y": 66, "r": 26, "at": 0.0, "zero": 0, "kind": "mod"},
+  {"type": "dial", "x": 62, "y": 196, "r": 26, "at": 0.5, "zero": 0.5, "kind": "mod"},
+  {"type": "dial", "x": 62, "y": 310, "r": 26, "at": 0.0, "zero": 0, "kind": "mod"},
+  {"type": "dial", "x": 62, "y": 424, "r": 26, "at": 0.0, "zero": 0, "kind": "mod"},
+  {"type": "box", "x": 836, "y": 8, "w": 150, "h": 466, "kind": "control", "fill": "none", "rx": 10, "line": 1.2}
+ ],
+ "nodes": [
+  {"id": "m0", "x": 216, "y": 8, "w": 74, "h": 26, "kind": "mod", "label": "A … B", "size": 16},
+  {"id": "sc", "x": 560, "y": 8, "w": 250, "h": 52, "kind": "mod", "label": {"en": "Scenes A and B", "uk": "Сцени A і B", "ru": "Сцены A и B"}, "sub": {"en": "63 values", "uk": "63 значення", "ru": "63 значения"}, "size": 18},
+  {"id": "K10s", "x": 216, "y": 40, "w": 74, "h": 20, "kind": "control", "label": "SLOT 1", "dash": true, "quiet": true, "size": 16},
+  {"id": "K11s", "x": 216, "y": 64, "w": 74, "h": 20, "kind": "control", "label": "SLOT 2", "dash": true, "quiet": true, "size": 16},
+  {"id": "K12s", "x": 216, "y": 88, "w": 74, "h": 20, "kind": "control", "label": "SLOT 3", "dash": true, "quiet": true, "size": 16},
+  {"id": "K13s", "x": 216, "y": 112, "w": 74, "h": 20, "kind": "control", "label": "SLOT 4", "dash": true, "quiet": true, "size": 16},
+  {"id": "K20s", "x": 216, "y": 150, "w": 74, "h": 20, "kind": "mod", "label": "SLOT 1", "dash": false, "quiet": false, "size": 16},
+  {"id": "K21s", "x": 216, "y": 174, "w": 74, "h": 20, "kind": "control", "label": "SLOT 2", "dash": true, "quiet": true, "size": 16},
+  {"id": "K22s", "x": 216, "y": 198, "w": 74, "h": 20, "kind": "control", "label": "SLOT 3", "dash": true, "quiet": true, "size": 16},
+  {"id": "K23s", "x": 216, "y": 222, "w": 74, "h": 20, "kind": "control", "label": "SLOT 4", "dash": true, "quiet": true, "size": 16},
+  {"id": "K20", "x": 560, "y": 150, "w": 250, "h": 44, "kind": "master", "label": "DJ FILTER", "sub": {"en": "whole mix", "uk": "весь мікс", "ru": "весь микс"}, "size": 18},
+  {"id": "K30s", "x": 216, "y": 264, "w": 74, "h": 20, "kind": "mod", "label": "SLOT 1", "dash": false, "quiet": false, "size": 16},
+  {"id": "K31s", "x": 216, "y": 288, "w": 74, "h": 20, "kind": "mod", "label": "SLOT 2", "dash": false, "quiet": false, "size": 16},
+  {"id": "K32s", "x": 216, "y": 312, "w": 74, "h": 20, "kind": "control", "label": "SLOT 3", "dash": true, "quiet": true, "size": 16},
+  {"id": "K33s", "x": 216, "y": 336, "w": 74, "h": 20, "kind": "control", "label": "SLOT 4", "dash": true, "quiet": true, "size": 16},
+  {"id": "K30", "x": 560, "y": 264, "w": 250, "h": 44, "kind": "fx", "label": "HALL", "size": 18},
+  {"id": "K31", "x": 560, "y": 316, "w": 250, "h": 44, "kind": "fx", "label": "ECHO", "size": 18},
+  {"id": "K40s", "x": 216, "y": 378, "w": 74, "h": 20, "kind": "mod", "label": "SLOT 1", "dash": false, "quiet": false, "size": 16},
+  {"id": "K41s", "x": 216, "y": 402, "w": 74, "h": 20, "kind": "mod", "label": "SLOT 2", "dash": false, "quiet": false, "size": 16},
+  {"id": "K42s", "x": 216, "y": 426, "w": 74, "h": 20, "kind": "control", "label": "SLOT 3", "dash": true, "quiet": true, "size": 16},
+  {"id": "K43s", "x": 216, "y": 450, "w": 74, "h": 20, "kind": "control", "label": "SLOT 4", "dash": true, "quiet": true, "size": 16},
+  {"id": "K40", "x": 560, "y": 378, "w": 250, "h": 44, "kind": "master", "label": "DRIVE (MASTER)", "size": 18},
+  {"id": "K41", "x": 560, "y": 430, "w": 250, "h": 44, "kind": "master", "label": "WARMTH (MASTER)", "size": 18}
+ ],
+ "edges": [
+  {"from": "m0.r", "to": "sc.l25", "kind": "mod"},
+  {"from": "K20s.r", "to": "K20.l22.727", "kind": "mod", "label": "DEPTH +100", "at": [470, 148]},
+  {"from": "K30s.r", "to": "K30.l22.727", "kind": "mod", "label": "DEPTH +65", "at": [470, 262]},
+  {"from": "K31s.r", "to": "K31.l", "kind": "mod", "label": "DEPTH +45", "at": [470, 325], "mid": 390},
+  {"from": "K40s.r", "to": "K40.l22.727", "kind": "mod", "label": "DEPTH +85", "at": [470, 376]},
+  {"from": "K41s.r", "to": "K41.l", "kind": "mod", "label": "DEPTH +40", "at": [470, 439], "mid": 390}
+ ],
+ "texts": [
+  {"x": 104, "y": 56, "text": "MORPH", "bold": true, "size": 19},
+  {"x": 104, "y": 78, "text": "K1"},
+  {"x": 104, "y": 186, "text": "FILTER", "bold": true, "size": 19},
+  {"x": 104, "y": 208, "text": "K2"},
+  {"x": 104, "y": 300, "text": "SPACE", "bold": true, "size": 19},
+  {"x": 104, "y": 322, "text": "K3"},
+  {"x": 104, "y": 414, "text": "HEAT", "bold": true, "size": 19},
+  {"x": 104, "y": 436, "text": "K4"},
+  {"x": 911, "y": 60, "text": {"en": "64 targets", "uk": "64 цілі", "ru": "64 цели"}, "anchor": "middle", "bold": true},
+  {"x": 911, "y": 170, "text": {"en": "the 63 values of a scene and the DJ FILTER", "uk": "63 значення сцени та DJ FILTER", "ru": "63 значения сцены и DJ FILTER"}, "anchor": "middle", "room": 134},
+  {"x": 911, "y": 340, "text": {"en": "MAP (white key 4): MACRO, SLOT, TARGET, DEPTH −100…+100", "uk": "MAP (біла клавіша 4): MACRO, SLOT, TARGET, DEPTH −100…+100", "ru": "MAP (белая клавиша 4): MACRO, SLOT, TARGET, DEPTH −100…+100"}, "anchor": "middle", "room": 134},
+  {"x": 14, "y": 500, "text": {"en": "What is heard = the value + the macro × DEPTH. Turned back to rest, the value is as it was; the song is not rewritten.", "uk": "Чути значення + макрос × DEPTH. Поверни в спокій, і значення знову те саме; пісня не переписується.", "ru": "Слышно значение + макрос × DEPTH. Верни в покой, и значение снова то же; песня не переписывается."}}
+ ],
+ "legend": true
+}

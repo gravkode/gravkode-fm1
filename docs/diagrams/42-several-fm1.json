@@ -1,0 +1,45 @@
+{
+ "title": {"en": "Several FM-1s in one network", "uk": "Кілька FM-1 в одній мережі", "ru": "Несколько FM-1 в одной сети"},
+ "size": [1000, 554],
+ "groups": [
+  {"x": 10, "y": 8, "w": 482, "h": 268, "label": {"en": "ONE ROUTER", "uk": "ОДИН РОУТЕР", "ru": "ОДИН РОУТЕР"}, "kind": "net"},
+  {"x": 508, "y": 8, "w": 482, "h": 268, "label": {"en": "WITHOUT A ROUTER", "uk": "БЕЗ РОУТЕРА", "ru": "БЕЗ РОУТЕРА"}, "kind": "net"}
+ ],
+ "items": [
+  {"type": "axis", "x": 110, "y": 470, "w": 870, "h": 140, "ticks": [[0.0, "1"], [0.25, "2"], [0.5, "3"], [0.75, "4"], [1.0, null]]},
+  {"type": "box", "x": 436.2, "y": 336, "w": 105.8, "h": 34, "kind": "seq", "fill": "none", "dash": true, "rx": 4, "label": "AT THE BAR", "size": 16},
+  {"type": "box", "x": 545.0, "y": 336, "w": 432.0, "h": 34, "kind": "seq", "fill": "solid", "rx": 4, "label": "PLAYING", "size": 16},
+  {"type": "box", "x": 436.2, "y": 380, "w": 105.8, "h": 34, "kind": "seq", "fill": "none", "dash": true, "rx": 4, "label": "AT THE BAR", "size": 16},
+  {"type": "box", "x": 545.0, "y": 380, "w": 432.0, "h": 34, "kind": "seq", "fill": "solid", "rx": 4, "label": "PLAYING", "size": 16},
+  {"type": "box", "x": 436.2, "y": 424, "w": 105.8, "h": 34, "kind": "seq", "fill": "none", "dash": true, "rx": 4, "label": "AT THE BAR", "size": 16},
+  {"type": "box", "x": 545.0, "y": 424, "w": 432.0, "h": 34, "kind": "seq", "fill": "solid", "rx": 4, "label": "PLAYING", "size": 16},
+  {"type": "box", "x": 370.2, "y": 336, "w": 62, "h": 34, "kind": "control", "fill": "solid", "label": "PLAY", "size": 16}
+ ],
+ "nodes": [
+  {"id": "rt", "x": 206, "y": 46, "w": 90, "h": 70, "kind": "net", "shape": "router"},
+  {"id": "lA", "x": 34, "y": 164, "w": 114, "h": 72, "kind": "net", "label": "A: WI-FI", "shape": "fm1"},
+  {"id": "rA", "x": 692, "y": 42, "w": 114, "h": 72, "kind": "net", "shape": "fm1"},
+  {"id": "lB", "x": 194, "y": 164, "w": 114, "h": 72, "kind": "net", "label": "B: WI-FI", "shape": "fm1"},
+  {"id": "rB", "x": 532, "y": 164, "w": 114, "h": 72, "kind": "net", "label": "B: WI-FI", "shape": "fm1"},
+  {"id": "lC", "x": 354, "y": 164, "w": 114, "h": 72, "kind": "net", "label": "C: WI-FI", "shape": "fm1"},
+  {"id": "rC", "x": 852, "y": 164, "w": 114, "h": 72, "kind": "net", "label": "C: WI-FI", "shape": "fm1"}
+ ],
+ "edges": [
+  {"from": "rt.b", "to": "lB.t", "kind": "net", "both": true},
+  {"from": "rt.l", "to": "lA.t", "kind": "net", "both": true},
+  {"from": "rt.r", "to": "lC.t", "kind": "net", "both": true},
+  {"from": "rA.b25", "to": "rB.t", "kind": "net", "both": true, "mid": 138},
+  {"from": "rA.b75", "to": "rC.t", "kind": "net", "both": true, "mid": 138}
+ ],
+ "texts": [
+  {"x": 818, "y": 78, "text": "A: OWN WI-FI", "bold": true, "size": 18},
+  {"x": 14, "y": 306, "text": {"en": "PLAY waits for the bar", "uk": "PLAY чекає на такт", "ru": "PLAY ждёт такта"}, "bold": true},
+  {"x": 60, "y": 353, "text": "A", "bold": true, "size": 18, "anchor": "middle"},
+  {"x": 60, "y": 397, "text": "B", "bold": true, "size": 18, "anchor": "middle"},
+  {"x": 60, "y": 441, "text": "C", "bold": true, "size": 18, "anchor": "middle"},
+  {"x": 980, "y": 484, "text": {"en": "bars", "uk": "такти", "ru": "такты"}, "anchor": "end"},
+  {"x": 14, "y": 512, "text": {"en": "STOP stops all at once. TEMPO turned on any of them is everyone’s tempo. The patterns stay each one’s own.", "uk": "STOP зупиняє всіх одразу. TEMPO, змінений на будь-якому, стає темпом усіх. Патерни в кожного свої.", "ru": "STOP останавливает всех сразу. TEMPO, изменённый на любом, становится темпом всех. Паттерны у каждого свои."}},
+  {"x": 14, "y": 538, "text": {"en": "OVER at USB CABLE reaches only the computer at the other end.", "uk": "OVER на USB CABLE сягає лише комп’ютера на іншому кінці.", "ru": "OVER на USB CABLE достаёт только до компьютера на другом конце."}}
+ ],
+ "legend": false
+}

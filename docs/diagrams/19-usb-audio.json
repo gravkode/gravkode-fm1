@@ -1,0 +1,67 @@
+{
+ "title": {"en": "USB audio: what each channel carries", "uk": "USB-звук: що несе кожен канал", "ru": "USB-звук: что несёт каждый канал"},
+ "size": [1000, 544],
+ "groups": [
+  {"x": 206, "y": 8, "w": 590, "h": 436, "kind": "audio"}
+ ],
+ "items": [
+  {"type": "line", "x": 0, "y": 0, "pts": [[182, 172], [205, 172]], "kind": "audio", "arrow": "end"},
+  {"type": "line", "x": 0, "y": 0, "pts": [[797, 172], [838, 172]], "kind": "audio", "arrow": "end"}
+ ],
+ "nodes": [
+  {"id": "fm", "x": 16, "y": 120, "w": 164, "h": 105, "kind": "audio", "label": "FM-1", "shape": "fm1", "above": true},
+  {"id": "pc", "x": 826, "y": 120, "w": 160, "h": 110, "kind": "audio", "label": {"en": "Computer", "uk": "Комп’ютер", "ru": "Компьютер"}, "shape": "computer", "above": true},
+  {"id": "a0", "x": 224, "y": 50, "w": 230, "h": 34, "kind": "audio", "label": {"en": "mix, after EQ and LIVE", "uk": "мікс після EQ і LIVE", "ru": "микс после EQ и LIVE"}, "size": 17},
+  {"id": "u0", "x": 548, "y": 50, "w": 74, "h": 34, "kind": "audio", "label": "1–2", "solid": true, "size": 18},
+  {"id": "a1", "x": 224, "y": 93, "w": 230, "h": 34, "kind": "audio", "label": "S1", "size": 17, "track": "S1"},
+  {"id": "u1", "x": 548, "y": 93, "w": 74, "h": 34, "kind": "audio", "label": "3", "solid": true, "size": 18},
+  {"id": "a2", "x": 224, "y": 136, "w": 230, "h": 34, "kind": "audio", "label": "S2", "size": 17, "track": "S2"},
+  {"id": "u2", "x": 548, "y": 136, "w": 74, "h": 34, "kind": "audio", "label": "4", "solid": true, "size": 18},
+  {"id": "a3", "x": 224, "y": 179, "w": 230, "h": 34, "kind": "audio", "label": "S3", "size": 17, "track": "S3"},
+  {"id": "u3", "x": 548, "y": 179, "w": 74, "h": 34, "kind": "audio", "label": "5", "solid": true, "size": 18},
+  {"id": "a4", "x": 224, "y": 222, "w": 230, "h": 34, "kind": "audio", "label": "S4", "size": 17, "track": "S4"},
+  {"id": "u4", "x": 548, "y": 222, "w": 74, "h": 34, "kind": "audio", "label": "6", "solid": true, "size": 18},
+  {"id": "a5", "x": 224, "y": 265, "w": 230, "h": 34, "kind": "audio", "label": "D1", "size": 17, "track": "D1"},
+  {"id": "u5", "x": 548, "y": 265, "w": 74, "h": 34, "kind": "audio", "label": "7", "solid": true, "size": 18},
+  {"id": "a6", "x": 224, "y": 308, "w": 230, "h": 34, "kind": "audio", "label": "D2", "size": 17, "track": "D2"},
+  {"id": "u6", "x": 548, "y": 308, "w": 74, "h": 34, "kind": "audio", "label": "8", "solid": true, "size": 18},
+  {"id": "a7", "x": 224, "y": 351, "w": 230, "h": 34, "kind": "audio", "label": "D3", "size": 17, "track": "D3"},
+  {"id": "u7", "x": 548, "y": 351, "w": 74, "h": 34, "kind": "audio", "label": "9", "solid": true, "size": 18},
+  {"id": "a8", "x": 224, "y": 394, "w": 230, "h": 34, "kind": "audio", "label": "D4", "size": 17, "track": "D4"},
+  {"id": "u8", "x": 548, "y": 394, "w": 74, "h": 34, "kind": "audio", "label": "10", "solid": true, "size": 18},
+  {"id": "knob", "x": 224, "y": 470, "w": 230, "h": 56, "kind": "master", "label": "MASTER", "sub": {"en": "the knob", "uk": "ручка", "ru": "ручка"}, "shape": "pill"},
+  {"id": "ph", "x": 62, "y": 467, "w": 72, "h": 62, "kind": "audio", "shape": "phones"},
+  {"id": "in", "x": 528, "y": 470, "w": 114, "h": 56, "kind": "audio", "label": "1–2", "sub": {"en": "back", "uk": "назад", "ru": "обратно"}, "solid": true}
+ ],
+ "edges": [
+  {"from": "a0", "to": "u0", "kind": "audio"},
+  {"from": "a1", "to": "u1", "kind": "audio"},
+  {"from": "a2", "to": "u2", "kind": "audio"},
+  {"from": "a3", "to": "u3", "kind": "audio"},
+  {"from": "a4", "to": "u4", "kind": "audio"},
+  {"from": "a5", "to": "u5", "kind": "audio"},
+  {"from": "a6", "to": "u6", "kind": "audio"},
+  {"from": "a7", "to": "u7", "kind": "audio"},
+  {"from": "a8", "to": "u8", "kind": "audio"},
+  {"from": "pc.b", "to": "in.r", "kind": "audio"},
+  {"from": "in.l", "to": "knob.r", "kind": "audio"},
+  {"from": "knob.l", "to": "ph.r", "kind": "audio"}
+ ],
+ "texts": [
+  {"x": 224, "y": 32, "text": {"en": "In the FM-1", "uk": "У FM-1", "ru": "В FM-1"}, "bold": true},
+  {"x": 585, "y": 32, "text": "USB", "bold": true, "anchor": "middle"},
+  {"x": 660, "y": 32, "text": {"en": "In the DAW", "uk": "У DAW", "ru": "В DAW"}, "bold": true},
+  {"x": 660, "y": 67, "text": {"en": "stereo", "uk": "стерео", "ru": "стерео"}},
+  {"x": 660, "y": 110, "text": {"en": "mono", "uk": "моно", "ru": "моно"}},
+  {"x": 660, "y": 153, "text": {"en": "mono", "uk": "моно", "ru": "моно"}},
+  {"x": 660, "y": 196, "text": {"en": "mono", "uk": "моно", "ru": "моно"}},
+  {"x": 660, "y": 239, "text": {"en": "mono", "uk": "моно", "ru": "моно"}},
+  {"x": 660, "y": 282, "text": {"en": "mono", "uk": "моно", "ru": "моно"}},
+  {"x": 660, "y": 325, "text": {"en": "mono", "uk": "моно", "ru": "моно"}},
+  {"x": 660, "y": 368, "text": {"en": "mono", "uk": "моно", "ru": "моно"}},
+  {"x": 660, "y": 411, "text": {"en": "mono", "uk": "моно", "ru": "моно"}},
+  {"x": 16, "y": 300, "text": {"en": "3–10: after VOL, FILTER, SIDECHAIN; no PAN, WIDTH, effect or master.", "uk": "3–10: після VOL, FILTER, SIDECHAIN; без PAN, WIDTH, ефекту й майстра.", "ru": "3–10: после VOL, FILTER, SIDECHAIN; без PAN, WIDTH, эффекта и мастера."}, "room": 176},
+  {"x": 16, "y": 398, "text": {"en": "Never in it: the metronome and the computer’s own sound.", "uk": "Ніколи: метроном і звук самого комп’ютера.", "ru": "Никогда: метроном и звук самого компьютера."}, "room": 176}
+ ],
+ "legend": false
+}

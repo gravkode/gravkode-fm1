@@ -1,0 +1,35 @@
+{
+ "title": {"en": "A drum track", "uk": "Барабанна доріжка", "ru": "Барабанная дорожка"},
+ "size": [1000, 418],
+ "groups": [
+  {"x": 10, "y": 8, "w": 600, "h": 150, "label": {"en": "KICKS", "uk": "БОЧКИ", "ru": "БОЧКИ"}, "kind": "audio"},
+  {"x": 10, "y": 174, "w": 600, "h": 150, "label": {"en": "SNARES AND HATS", "uk": "МАЛІ БАРАБАНИ Й ХАЙ-ХЕТИ", "ru": "МАЛЫЕ БАРАБАНЫ И ХАЙ-ХЭТЫ"}, "kind": "audio"}
+ ],
+ "nodes": [
+  {"id": "k1", "x": 28, "y": 50, "w": 180, "h": 84, "kind": "audio", "label": "KICK, SYN KICK", "sub": "TUNE, DECAY, TONE, PUNCH, SWEEP", "size": 18},
+  {"id": "k2", "x": 256, "y": 50, "w": 120, "h": 84, "kind": "audio", "label": "DRIVE"},
+  {"id": "k3", "x": 424, "y": 50, "w": 120, "h": 84, "kind": "audio", "label": "CLICK", "sub": "CLICK, COLOR"},
+  {"id": "s1", "x": 28, "y": 216, "w": 180, "h": 84, "kind": "audio", "label": "SNARE, HI-HAT…", "sub": "TUNE, DECAY, TONE, SNAPPY / NOISE", "size": 18},
+  {"id": "s2", "x": 256, "y": 216, "w": 120, "h": 84, "kind": "audio", "label": "CLICK", "sub": "CLICK, COLOR"},
+  {"id": "s3", "x": 424, "y": 216, "w": 120, "h": 84, "kind": "audio", "label": "DRIVE", "sub": "DRIVE OUT"},
+  {"id": "lev", "x": 672, "y": 133, "w": 140, "h": 84, "kind": "audio", "label": {"en": "Level", "uk": "Гучність", "ru": "Громкость"}, "sub": "LEVEL, ACCENT, VOL"},
+  {"id": "mix", "x": 858, "y": 133, "w": 130, "h": 84, "kind": "audio", "label": {"en": "Mixer", "uk": "Мікшер", "ru": "Микшер"}, "sub": "FILTER, SIDECHAIN, PAN, SEND"},
+  {"id": "vel", "x": 672, "y": 30, "w": 140, "h": 52, "kind": "control", "label": {"en": "velocity", "uk": "сила натиску", "ru": "сила нажатия"}, "size": 17}
+ ],
+ "edges": [
+  {"from": "k1", "to": "k2", "kind": "audio"},
+  {"from": "k2", "to": "k3", "kind": "audio"},
+  {"from": "s1", "to": "s2", "kind": "audio"},
+  {"from": "s2", "to": "s3", "kind": "audio"},
+  {"from": "k3.r", "to": "lev.l30", "kind": "audio", "mid": 640},
+  {"from": "s3.r", "to": "lev.l70", "kind": "audio", "mid": 640},
+  {"from": "lev", "to": "mix", "kind": "audio"},
+  {"from": "vel.b", "to": "lev.t", "kind": "control"}
+ ],
+ "texts": [
+  {"x": 28, "y": 352, "text": {"en": "SYN KICK: DRIVE sits inside the model.", "uk": "SYN KICK: DRIVE працює всередині моделі.", "ru": "SYN KICK: DRIVE работает внутри модели."}},
+  {"x": 28, "y": 376, "text": {"en": "The rest of the snare and hat models: SYN SNARE, RING HAT.", "uk": "Ще дві моделі малих і хай-хетів: SYN SNARE, RING HAT.", "ru": "Ещё две модели малых и хай-хэтов: SYN SNARE, RING HAT."}},
+  {"x": 28, "y": 400, "text": {"en": "A drum has its own DECAY, no FILTER page, ENV or LFO.", "uk": "Барабан має свій DECAY; сторінки FILTER, ENV і LFO в нього немає.", "ru": "У барабана свой DECAY; страницы FILTER, ENV и LFO у него нет."}}
+ ],
+ "legend": true
+}

@@ -1,0 +1,24 @@
+{
+ "title": {"en": "Where everything is kept", "uk": "Де що зберігається", "ru": "Где что хранится"},
+ "size": [1000, 464],
+ "items": [
+  {"type": "box", "x": 14, "y": 34, "w": 555.1, "h": 62, "kind": "control", "fill": "solid", "rx": 4, "label": {"en": "firmware, 588 KB", "uk": "прошивка, 588 КБ", "ru": "прошивка, 588 КБ"}},
+  {"type": "box", "x": 572.1, "y": 34, "w": 240.0, "h": 62, "kind": "seq", "fill": "solid", "rx": 4, "label": {"en": "patterns, 256 KB", "uk": "патерни, 256 КБ", "ru": "паттерны, 256 КБ"}},
+  {"type": "box", "x": 815.1, "y": 34, "w": 167.9, "h": 62, "kind": "store", "fill": "tint", "rx": 4, "label": {"en": "the rest", "uk": "решта", "ru": "остальное"}},
+  {"type": "line", "x": 0, "y": 0, "pts": [[815.1, 98], [815.1, 116], [14, 116], [14, 134]], "kind": "store", "w": 1.4, "dash": "4 4", "r": 2},
+  {"type": "line", "x": 0, "y": 0, "pts": [[983, 98], [983, 134]], "kind": "store", "w": 1.4, "dash": "4 4"},
+  {"type": "box", "x": 14, "y": 136, "w": 163, "h": 62, "kind": "audio", "fill": "mid", "rx": 4, "label": {"en": "your sounds", "uk": "твої звуки", "ru": "твои звуки"}, "sub": {"en": "32 KB, 64 places", "uk": "32 КБ, 64 місця", "ru": "32 КБ, 64 места"}},
+  {"type": "box", "x": 180, "y": 136, "w": 89, "h": 62, "kind": "seq", "fill": "mid", "rx": 4, "label": {"en": "song", "uk": "пісня", "ru": "песня"}, "sub": {"en": "8 KB", "uk": "8 КБ", "ru": "8 КБ"}},
+  {"type": "box", "x": 272, "y": 136, "w": 133, "h": 62, "kind": "store", "fill": "mid", "rx": 4, "label": {"en": "settings", "uk": "налаштування", "ru": "настройки"}, "sub": {"en": "8 KB", "uk": "8 КБ", "ru": "8 КБ"}},
+  {"type": "box", "x": 408, "y": 136, "w": 123, "h": 62, "kind": "net", "fill": "mid", "rx": 4, "label": "Link, Wi-Fi", "sub": {"en": "8 KB", "uk": "8 КБ", "ru": "8 КБ"}},
+  {"type": "box", "x": 534, "y": 136, "w": 105, "h": 62, "kind": "midi", "fill": "mid", "rx": 4, "label": "Bluetooth", "sub": {"en": "4 KB", "uk": "4 КБ", "ru": "4 КБ"}},
+  {"type": "box", "x": 642, "y": 136, "w": 123, "h": 62, "kind": "control", "fill": "none", "rx": 4, "label": {"en": "free", "uk": "вільно", "ru": "свободно"}, "sub": {"en": "44 KB", "uk": "44 КБ", "ru": "44 КБ"}},
+  {"type": "box", "x": 768, "y": 136, "w": 212, "h": 62, "kind": "control", "fill": "hatch", "rx": 4, "label": {"en": "service", "uk": "службове", "ru": "служебное"}, "sub": {"en": "76 KB", "uk": "76 КБ", "ru": "76 КБ"}},
+  {"type": "table", "x": 10, "y": 222, "cols": [220, 430, 330], "rows": [[{"en": "what", "uk": "що", "ru": "что"}, {"en": "what is in it", "uk": "що в ньому", "ru": "что в нём"}, {"en": "when it is written", "uk": "коли записується", "ru": "когда записывается"}], [{"t": {"en": "pattern, 16 and a copy", "uk": "патерн, 16 і копія", "ru": "паттерн, 16 и копия"}, "bold": true}, {"en": "steps, locks, its own parts", "uk": "кроки, локи, власні частини", "ru": "шаги, локи, собственные части"}, {"en": "SAVE, or going to another pattern", "uk": "SAVE або перехід на інший патерн", "ru": "SAVE или переход на другой паттерн"}], [{"t": {"en": "settings", "uk": "налаштування", "ru": "настройки"}, "bold": true}, {"en": "sounds, mixer, effect, master, tempo, chain, LIVE", "uk": "звуки, мікшер, ефект, майстер, темп, ланцюжок, LIVE", "ru": "звуки, микшер, эффект, мастер, темп, цепочка, LIVE"}, {"en": "SAVE, or by itself when stopped", "uk": "SAVE або саме, коли стоїть", "ru": "SAVE или само, когда стоит"}], [{"t": {"en": "song", "uk": "пісня", "ru": "песня"}, "bold": true}, {"en": "64 rows: pattern, repeats, mutes", "uk": "64 рядки: патерн, повтори, м’юти", "ru": "64 строки: паттерн, повторы, мьюты"}, {"en": "SAVE, or by itself when stopped", "uk": "SAVE або саме, коли стоїть", "ru": "SAVE или само, когда стоит"}], [{"t": {"en": "your sound", "uk": "твій звук", "ru": "твой звук"}, "bold": true}, {"en": "one track’s sound, with a name", "uk": "звук однієї доріжки, з назвою", "ru": "звук одной дорожки, с именем"}, {"en": "SAVE held, a place chosen", "uk": "затисни SAVE, обери місце", "ru": "зажми SAVE, выбери место"}], [{"t": {"en": "only in RAM", "uk": "лише в RAM", "ru": "только в RAM"}, "bold": true}, {"en": "edits not saved yet, undo", "uk": "ще не збережені зміни, скасування", "ru": "ещё не сохранённые правки, отмена"}, {"en": "lost at power-off", "uk": "зникає з вимкненням", "ru": "исчезает с выключением"}]], "rh": 34, "head": true, "left": 3}
+ ],
+ "texts": [
+  {"x": 14, "y": 16, "text": {"en": "the whole flash, 1024 KB", "uk": "уся флеш-пам’ять, 1024 КБ", "ru": "вся флеш-память, 1024 КБ"}, "bold": true},
+  {"x": 14, "y": 446, "text": {"en": "SAVE is lit while something is not saved. A stopped FM-1 does not save an edited pattern by itself.", "uk": "SAVE світиться, поки щось не збережено. Зупинений FM-1 змінений патерн сам не зберігає.", "ru": "SAVE горит, пока что-то не сохранено. Остановленный FM-1 изменённый паттерн сам не сохраняет."}}
+ ],
+ "legend": false
+}

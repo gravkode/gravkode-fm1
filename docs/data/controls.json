@@ -2092,6 +2092,40 @@
      }
     },
     {
+     "id": "demos.k2",
+     "context": "DEMOS",
+     "gesture": ["turn K2"],
+     "kind": "turn",
+     "result": "The factory song: its patterns into the empty ones, its rows into an empty song.",
+     "screen": ["SONG LOADING", "SONG IN: SEE HOME, SONG", "SONG NOT EMPTY: CLEAR IT"],
+     "source": ["terykons/app/patterns.c:600"],
+     "checked": true,
+     "checked_by": ["words"],
+     "script": {
+      "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
+      "do": ["turn K2 1", "wait 3500", "turn K2 1"],
+      "says": ["SONG LOADING", "SONG IN: SEE HOME, SONG", "SONG NOT EMPTY: CLEAR IT"],
+      "expect": []
+     }
+    },
+    {
+     "id": "demos.k3",
+     "context": "DEMOS",
+     "gesture": ["turn K3"],
+     "kind": "turn",
+     "result": "The new demos over those of 0.75 to 1.6 still as they came. Stopped only.",
+     "screen": ["DEMOS LOADING", "DEMOS UPDATED", "DEMOS NOTHING TO UPDATE"],
+     "source": ["terykons/app/patterns.c:600"],
+     "checked": true,
+     "checked_by": ["words"],
+     "script": {
+      "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
+      "do": ["turn K3 1"],
+      "says": ["DEMOS NOTHING TO UPDATE"],
+      "expect": []
+     }
+    },
+    {
      "id": "debug.k1",
      "context": "DEBUG",
      "gesture": ["turn K1"],
@@ -6225,6 +6259,24 @@
   },
   {
    "theme": "system",
+   "gesture": ["turn K2"],
+   "context": "DEMOS",
+   "result": "The factory song: its patterns into the empty ones, its rows into an empty song.",
+   "screen": ["SONG LOADING", "SONG IN: SEE HOME, SONG"],
+   "checked": true,
+   "entry": "demos.k2"
+  },
+  {
+   "theme": "system",
+   "gesture": ["turn K3"],
+   "context": "DEMOS",
+   "result": "The new demos over those of 0.75 to 1.6 still as they came. Stopped only.",
+   "screen": ["DEMOS UPDATED"],
+   "checked": true,
+   "entry": "demos.k3"
+  },
+  {
+   "theme": "system",
    "gesture": ["turn K1"],
    "context": "DEBUG",
    "result": "CORES: right 2, left 1, until the next start.",
@@ -6909,7 +6961,7 @@
    "name": "DEMOS",
    "said": "PAGE DEMOS, 7 OF 8",
    "tracks": "all",
-   "knobs": [{"knob": "K1", "name": "LOAD"}, null, null, {"knob": "K4", "name": "PAGE"}],
+   "knobs": [{"knob": "K1", "name": "LOAD"}, {"knob": "K2", "name": "SONG"}, {"knob": "K3", "name": "UPDATE"}, {"knob": "K4", "name": "PAGE"}],
    "keys": "Notes on the selected track; in step mode the white keys are its steps and black keys 1 to 8 select the track.",
    "note": "",
    "source": ["terykons/app/state.c:326"],
@@ -6918,7 +6970,7 @@
     "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
     "page": "PAGE DEMOS, 7 OF 8",
     "turns": [1, -1, -1, 1],
-    "says": ["DEMOS", null, null, "PAGE DEBUG"]
+    "says": ["DEMOS", "SONG", "DEMOS", "PAGE DEBUG"]
    }
   },
   {

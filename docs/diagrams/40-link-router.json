@@ -1,0 +1,31 @@
+{
+ "title": {"en": "Link over a Wi-Fi router", "uk": "Link через Wi-Fi роутер", "ru": "Link через Wi-Fi роутер"},
+ "size": [1000, 524],
+ "groups": [
+  {"x": 10, "y": 372, "w": 980, "h": 112, "label": {"en": "ONCE, BEFORE THE FIRST TIME", "uk": "ОДИН РАЗ, НА ПОЧАТКУ", "ru": "ОДИН РАЗ, В НАЧАЛЕ"}, "kind": "control"}
+ ],
+ "nodes": [
+  {"id": "rt", "x": 440, "y": 96, "w": 120, "h": 92, "kind": "net", "label": {"en": "Router, 2.4 GHz", "uk": "Роутер, 2,4 ГГц", "ru": "Роутер, 2,4 ГГц"}, "shape": "router"},
+  {"id": "f1", "x": 40, "y": 28, "w": 170, "h": 108, "kind": "net", "label": "FM-1", "sub": "OVER: WI-FI", "shape": "fm1"},
+  {"id": "f2", "x": 40, "y": 206, "w": 170, "h": 108, "kind": "net", "label": {"en": "Another FM-1", "uk": "Ще один FM-1", "ru": "Ещё один FM-1"}, "sub": "OVER: WI-FI", "shape": "fm1"},
+  {"id": "pc", "x": 796, "y": 28, "w": 160, "h": 112, "kind": "net", "label": {"en": "Computer: Live", "uk": "Комп’ютер: Live", "ru": "Компьютер: Live"}, "shape": "computer"},
+  {"id": "ph", "x": 846, "y": 204, "w": 60, "h": 104, "kind": "net", "label": {"en": "Phone: a Link app", "uk": "Телефон: застосунок з Link", "ru": "Телефон: приложение с Link"}, "shape": "phone"},
+  {"id": "w1", "x": 28, "y": 412, "w": 280, "h": 58, "kind": "control", "label": {"en": "the FM-1 to the computer by USB", "uk": "FM-1 до комп’ютера по USB", "ru": "FM-1 к компьютеру по USB"}, "badge": 1, "size": 17},
+  {"id": "w2", "x": 334, "y": 412, "w": 332, "h": 58, "kind": "control", "label": {"en": "the site’s Wi-Fi page (Chrome, Edge)", "uk": "сторінка Wi-Fi на сайті (Chrome, Edge)", "ru": "страница Wi-Fi на сайте (Chrome, Edge)"}, "badge": 2, "size": 17},
+  {"id": "w3", "x": 692, "y": 412, "w": 280, "h": 58, "kind": "control", "label": {"en": "pick the network, type its password", "uk": "обери мережу, введи пароль", "ru": "выбери сеть, введи пароль"}, "badge": 3, "size": 17}
+ ],
+ "edges": [
+  {"from": "f1.r", "to": "rt.l25", "kind": "net", "both": true, "mid": 325},
+  {"from": "f2.r", "to": "rt.l75", "kind": "net", "both": true, "mid": 325},
+  {"from": "pc.l", "to": "rt.r25", "kind": "net", "both": true, "mid": 680},
+  {"from": "ph.l", "to": "rt.r75", "kind": "net", "both": true, "mid": 680},
+  {"from": "w1", "to": "w2", "kind": "control"},
+  {"from": "w2", "to": "w3", "kind": "control"}
+ ],
+ "texts": [
+  {"x": 500, "y": 250, "text": {"en": "tempo, beat, start and stop", "uk": "темп, доля, старт і стоп", "ru": "темп, доля, старт и стоп"}, "anchor": "middle", "bold": true},
+  {"x": 500, "y": 274, "text": {"en": "no sound, no notes; nobody is the master", "uk": "без звуку й нот; головного немає", "ru": "без звука и нот; главного нет"}, "anchor": "middle"},
+  {"x": 14, "y": 508, "text": {"en": "After that the FM-1 joins by itself. It keeps up to four networks, and a key instead of the password.", "uk": "Далі FM-1 входить сам. Він пам’ятає до чотирьох мереж, а замість пароля зберігає ключ.", "ru": "Дальше FM-1 входит сам. Он помнит до четырёх сетей, а вместо пароля хранит ключ."}}
+ ],
+ "legend": false
+}

@@ -1,0 +1,28 @@
+{
+ "title": {"en": "The FM-1 in the middle of a set", "uk": "FM-1 у центрі виступу", "ru": "FM-1 в центре выступления"},
+ "size": [1000, 536],
+ "groups": [
+  {"x": 10, "y": 396, "w": 980, "h": 126, "label": {"en": "WHAT YOUR HANDS DO", "uk": "ЩО РОБЛЯТЬ РУКИ", "ru": "ЧТО ДЕЛАЮТ РУКИ"}, "kind": "mod"}
+ ],
+ "nodes": [
+  {"id": "f", "x": 390, "y": 96, "w": 220, "h": 142, "kind": "audio", "label": "FM-1", "sub": "OVER: OWN WI-FI", "shape": "fm1"},
+  {"id": "kb", "x": 30, "y": 28, "w": 180, "h": 62, "kind": "midi", "label": {"en": "MIDI keyboard", "uk": "MIDI-клавіатура", "ru": "MIDI-клавиатура"}, "shape": "midikeys"},
+  {"id": "f2", "x": 60, "y": 150, "w": 120, "h": 76, "kind": "net", "label": {"en": "Second FM-1", "uk": "Другий FM-1", "ru": "Второй FM-1"}, "shape": "fm1"},
+  {"id": "ph", "x": 96, "y": 276, "w": 48, "h": 80, "kind": "net", "label": {"en": "Phone: a Link app", "uk": "Телефон: застосунок з Link", "ru": "Телефон: приложение с Link"}, "shape": "phone"},
+  {"id": "sp", "x": 838, "y": 28, "w": 84, "h": 86, "kind": "audio", "label": {"en": "Mixer and PA", "uk": "Пульт і колонки", "ru": "Пульт и колонки"}, "shape": "speaker"},
+  {"id": "pc", "x": 805, "y": 216, "w": 150, "h": 104, "kind": "audio", "label": {"en": "Computer records", "uk": "Комп’ютер пише", "ru": "Компьютер пишет"}, "shape": "computer"},
+  {"id": "h0", "x": 26, "y": 430, "w": 182, "h": 78, "kind": "seq", "label": {"en": "Patterns", "uk": "Патерни", "ru": "Паттерны"}, "sub": {"en": "HOME held + white key", "uk": "затиснута HOME + біла клавіша", "ru": "зажатая HOME + белая клавиша"}},
+  {"id": "h1", "x": 217, "y": 430, "w": 182, "h": 78, "kind": "seq", "label": {"en": "Mute groups", "uk": "Групи м’ютів", "ru": "Группы мьютов"}, "sub": {"en": "LIVE, white keys 5–8", "uk": "LIVE, білі клавіші 5–8", "ru": "LIVE, белые клавиши 5–8"}},
+  {"id": "h2", "x": 408, "y": 430, "w": 182, "h": 78, "kind": "mod", "label": {"en": "Scenes", "uk": "Сцени", "ru": "Сцены"}, "sub": {"en": "LIVE, white 1 and 2, K1", "uk": "LIVE, білі 1 і 2, K1", "ru": "LIVE, белые 1 и 2, K1"}},
+  {"id": "h3", "x": 599, "y": 430, "w": 182, "h": 78, "kind": "mod", "label": {"en": "Macros", "uk": "Макроси", "ru": "Макросы"}, "sub": "LIVE, K2, K3, K4"},
+  {"id": "h4", "x": 790, "y": 430, "w": 182, "h": 78, "kind": "seq", "label": "FILL", "sub": {"en": "SEL held", "uk": "затиснута SEL", "ru": "зажатая SEL"}}
+ ],
+ "edges": [
+  {"from": "kb.r", "to": "f.l12", "kind": "midi", "label": "TRS", "mid": 300, "at": [256, 44]},
+  {"from": "f2.r", "to": "f.l64.789", "kind": "net", "label": "Link", "both": true, "at": [256, 174]},
+  {"from": "ph.r", "to": "f.l90", "kind": "net", "label": "Link", "both": true, "mid": 300, "at": [222, 300]},
+  {"from": "f.r12", "to": "sp.l", "kind": "audio", "label": {"en": "headphones jack", "uk": "вихід на навушники", "ru": "выход на наушники"}, "mid": 700, "at": [722, 56], "anchor": "end", "room": 140},
+  {"from": "f.r85", "to": "pc.l", "kind": "audio", "label": {"en": "USB: 10 channels", "uk": "USB: 10 каналів", "ru": "USB: 10 каналов"}, "mid": 700, "at": [690, 284], "anchor": "end", "room": 140}
+ ],
+ "legend": true
+}

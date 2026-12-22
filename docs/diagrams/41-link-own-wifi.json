@@ -1,0 +1,26 @@
+{
+ "title": {"en": "Link over OWN WI-FI", "uk": "Link через OWN WI-FI", "ru": "Link через OWN WI-FI"},
+ "size": [1000, 394],
+ "groups": [
+  {"x": 330, "y": 10, "w": 340, "h": 300, "label": {"en": "ACCESS POINT", "uk": "ТОЧКА ДОСТУПУ", "ru": "ТОЧКА ДОСТУПА"}, "kind": "net"}
+ ],
+ "nodes": [
+  {"id": "f", "x": 395, "y": 64, "w": 210, "h": 134, "kind": "net", "label": "FM-1", "sub": "LINK ON, OVER: OWN WI-FI", "shape": "fm1"},
+  {"id": "ph", "x": 92, "y": 24, "w": 60, "h": 100, "kind": "net", "label": {"en": "Phone: a Link app", "uk": "Телефон: застосунок з Link", "ru": "Телефон: приложение с Link"}, "shape": "phone"},
+  {"id": "pc", "x": 47, "y": 180, "w": 150, "h": 104, "kind": "net", "label": {"en": "Computer: Live", "uk": "Комп’ютер: Live", "ru": "Компьютер: Live"}, "shape": "computer"},
+  {"id": "f2", "x": 806, "y": 24, "w": 158, "h": 100, "kind": "net", "label": "FM-1", "sub": "OVER: WI-FI", "shape": "fm1"},
+  {"id": "x", "x": 806, "y": 196, "w": 158, "h": 84, "kind": "net", "label": {"en": "one more", "uk": "ще один", "ru": "ещё один"}, "sub": {"en": "four at most", "uk": "щонайбільше чотири", "ru": "не больше четырёх"}, "dash": true}
+ ],
+ "edges": [
+  {"from": "ph.r", "to": "f.l25", "kind": "net", "both": true, "mid": 270},
+  {"from": "pc.r", "to": "f.l75", "kind": "net", "both": true, "mid": 270},
+  {"from": "f2.l", "to": "f.r25", "kind": "net", "both": true, "mid": 735},
+  {"from": "x.l", "to": "f.r75", "kind": "net", "both": true, "mid": 735}
+ ],
+ "texts": [
+  {"x": 500, "y": 274, "text": {"en": "name FM1-…, password on the page", "uk": "назва FM1-…, пароль на сторінці", "ru": "имя FM1-…, пароль на странице"}, "anchor": "middle"},
+  {"x": 14, "y": 352, "text": {"en": "The FM-1 passes the Link messages of all on to each other: one tempo, beat, start and stop.", "uk": "FM-1 передає повідомлення Link від кожного всім: один темп, доля, старт і стоп.", "ru": "FM-1 передаёт сообщения Link от каждого всем: один темп, доля, старт и стоп."}},
+  {"x": 14, "y": 378, "text": {"en": "Another FM-1 joins it as any Wi-Fi: picked once on the site’s Wi-Fi page. This network has no Internet.", "uk": "Інший FM-1 входить у неї, як у будь-який Wi-Fi: вибери її раз на сторінці Wi-Fi на сайті. Інтернету в цій мережі немає.", "ru": "Другой FM-1 входит в неё, как в любой Wi-Fi: выбери её раз на странице Wi-Fi на сайте. Интернета в этой сети нет."}}
+ ],
+ "legend": false
+}

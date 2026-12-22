@@ -1,0 +1,31 @@
+{
+ "title": {"en": "The sequencer and MIDI", "uk": "Секвенсор і MIDI", "ru": "Секвенсор и MIDI"},
+ "size": [1000, 430],
+ "nodes": [
+  {"id": "l", "x": 14, "y": 130, "w": 150, "h": 70, "kind": "net", "label": "Ableton Link", "badge": 1, "size": 18},
+  {"id": "m", "x": 14, "y": 224, "w": 150, "h": 70, "kind": "midi", "label": {"en": "MIDI clock", "uk": "MIDI-клок", "ru": "MIDI-клок"}, "sub": "CLOCK IN, IN+OUT", "badge": 2, "size": 18},
+  {"id": "t", "x": 14, "y": 318, "w": 150, "h": 70, "kind": "seq", "label": "TEMPO", "sub": {"en": "its own", "uk": "власний", "ru": "свой"}, "badge": 3},
+  {"id": "c", "x": 232, "y": 130, "w": 130, "h": 258, "kind": "seq", "label": {"en": "Clock", "uk": "Клок", "ru": "Клок"}, "sub": {"en": "the first of the three that is there", "uk": "перше з трьох, що є", "ru": "первый из трёх, который есть"}},
+  {"id": "k", "x": 430, "y": 20, "w": 350, "h": 62, "kind": "midi", "label": {"en": "Keys, MIDI IN", "uk": "Клавіші, MIDI IN", "ru": "Клавиши, MIDI IN"}, "sub": {"en": "notes", "uk": "ноти", "ru": "ноты"}},
+  {"id": "s", "x": 430, "y": 140, "w": 180, "h": 84, "kind": "seq", "label": {"en": "Steps of the pattern", "uk": "Кроки патерна", "ru": "Шаги паттерна"}, "sub": "COND, MICRO, RATCHET", "size": 18},
+  {"id": "a", "x": 672, "y": 140, "w": 108, "h": 84, "kind": "seq", "label": "ARP", "sub": "S1–S4"},
+  {"id": "v", "x": 850, "y": 140, "w": 136, "h": 84, "kind": "audio", "label": {"en": "Voices", "uk": "Голоси", "ru": "Голоса"}},
+  {"id": "o", "x": 850, "y": 300, "w": 136, "h": 84, "kind": "midi", "label": "MIDI OUT", "sub": "USB, Bluetooth"}
+ ],
+ "edges": [
+  {"from": "l", "to": "c.l13.57", "kind": "net"},
+  {"from": "m", "to": "c.l50", "kind": "midi"},
+  {"from": "t", "to": "c.l86.43", "kind": "seq"},
+  {"from": "c.r20.16", "to": "s", "kind": "seq"},
+  {"from": "s", "to": "a", "kind": "seq"},
+  {"from": "a", "to": "v", "kind": "seq"},
+  {"from": "k.b25.7", "to": "s.t50", "kind": "midi", "label": "REC", "at": [545, 111]},
+  {"from": "k.b84.6", "to": "a.t50", "kind": "midi"},
+  {"from": "a.b", "to": "o.l22", "kind": "midi", "label": {"en": "notes, by CHANNEL", "uk": "ноти, за CHANNEL", "ru": "ноты, по CHANNEL"}, "at": [640, 268], "anchor": "middle"},
+  {"from": "c.r87.597", "to": "o.l66.667", "kind": "midi", "label": {"en": "clock, start, stop", "uk": "клок, старт, стоп", "ru": "клок, старт, стоп"}, "at": [600, 370]}
+ ],
+ "texts": [
+  {"x": 430, "y": 412, "text": {"en": "Steps send notes only: a lock never goes out as a CC.", "uk": "Кроки шлють лише ноти: лок не виходить як CC.", "ru": "Шаги шлют только ноты: лок не выходит как CC."}}
+ ],
+ "legend": true
+}

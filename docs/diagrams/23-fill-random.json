@@ -1,0 +1,47 @@
+{
+ "title": {"en": "COND, FILL and RANDOM", "uk": "COND, FILL і RANDOM", "ru": "COND, FILL и RANDOM"},
+ "size": [1000, 700],
+ "groups": [
+  {"x": 10, "y": 8, "w": 980, "h": 186, "label": {"en": "FILL: HOLD SEL WHILE IT PLAYS", "uk": "FILL: ЗАТИСНИ SEL ПІД ЧАС ГРИ", "ru": "FILL: ЗАЖМИ SEL ВО ВРЕМЯ ИГРЫ"}, "kind": "seq"},
+  {"x": 10, "y": 210, "w": 980, "h": 250, "label": {"en": "COND: WHICH PASSES OF THE PATTERN A STEP PLAYS", "uk": "COND: У ЯКИХ ПРОХОДАХ ПАТЕРНА КРОК ГРАЄ", "ru": "COND: В КАКИХ ПРОХОДАХ ПАТТЕРНА ШАГ ИГРАЕТ"}, "kind": "seq"},
+  {"x": 10, "y": 476, "w": 980, "h": 214, "label": {"en": "RANDOM (ARP, PAGE 3): WRITTEN INTO THE STEPS", "uk": "RANDOM (ARP, СТОРІНКА 3): ЗАПИСУЄТЬСЯ В КРОКИ", "ru": "RANDOM (ARP, СТРАНИЦА 3): ЗАПИСЫВАЕТСЯ В ШАГИ"}, "kind": "mod"}
+ ],
+ "items": [
+  {"type": "cells", "x": 210, "y": 48, "w": 760, "h": 32, "on": "X...X...X...X...", "kind": "seq"},
+  {"type": "cells", "x": 210, "y": 88, "w": 760, "h": 32, "on": "X...X...X...XXXX", "kind": "seq"},
+  {"type": "cells", "x": 210, "y": 268, "w": 760, "h": 28, "on": "X.X.X.X.", "kind": "seq", "beat": 0},
+  {"type": "cells", "x": 210, "y": 304, "w": 760, "h": 28, "on": "..X...X.", "kind": "seq", "beat": 0},
+  {"type": "cells", "x": 210, "y": 340, "w": 760, "h": 28, "on": "X.......", "kind": "seq", "beat": 0},
+  {"type": "cells", "x": 210, "y": 376, "w": 760, "h": 28, "on": ".XXXXXXX", "kind": "seq", "beat": 0},
+  {"type": "cells", "x": 210, "y": 412, "w": 760, "h": 28, "on": "X..XX..X", "kind": "seq", "beat": 0},
+  {"type": "cells", "x": 210, "y": 516, "w": 760, "h": 32, "on": "X...X...X...X...", "track": "D3"},
+  {"type": "cells", "x": 210, "y": 556, "w": 760, "h": 32, "on": "X.o.x.o.X..ox...", "track": "D3"}
+ ],
+ "texts": [
+  {"x": 28, "y": 64, "text": {"en": "SEL up", "uk": "SEL не натиснуто", "ru": "SEL не нажата"}, "bold": true},
+  {"x": 28, "y": 104, "text": {"en": "SEL held", "uk": "SEL натиснуто", "ru": "SEL нажата"}, "bold": true},
+  {"x": 28, "y": 150, "text": {"en": "The roll is on FILL, the plain hit it replaces on NOT FILL.", "uk": "Дріб стоїть на FILL, а простий удар, який він заміняє, на NOT FILL.", "ru": "Дробь стоит на FILL, а простой удар, который она заменяет, на NOT FILL."}},
+  {"x": 28, "y": 174, "text": {"en": "It works on all tracks at once.", "uk": "Діє на всі доріжки одразу.", "ru": "Действует на все дорожки сразу."}},
+  {"x": 255.0, "y": 252, "text": "1", "anchor": "middle", "bold": true},
+  {"x": 350.5, "y": 252, "text": "2", "anchor": "middle", "bold": true},
+  {"x": 446.0, "y": 252, "text": "3", "anchor": "middle", "bold": true},
+  {"x": 541.5, "y": 252, "text": "4", "anchor": "middle", "bold": true},
+  {"x": 637.0, "y": 252, "text": "5", "anchor": "middle", "bold": true},
+  {"x": 732.5, "y": 252, "text": "6", "anchor": "middle", "bold": true},
+  {"x": 828.0, "y": 252, "text": "7", "anchor": "middle", "bold": true},
+  {"x": 923.5, "y": 252, "text": "8", "anchor": "middle", "bold": true},
+  {"x": 28, "y": 252, "text": {"en": "pass", "uk": "прохід", "ru": "проход"}, "bold": true},
+  {"x": 28, "y": 282, "text": "1:2", "bold": true, "size": 18},
+  {"x": 28, "y": 318, "text": "3:4", "bold": true, "size": 18},
+  {"x": 28, "y": 354, "text": "1ST", "bold": true, "size": 18},
+  {"x": 28, "y": 390, "text": "NOT 1ST", "bold": true, "size": 18},
+  {"x": 28, "y": 426, "text": "50%", "bold": true, "size": 18},
+  {"x": 110, "y": 426, "text": {"en": "by chance", "uk": "навмання", "ru": "случайно"}},
+  {"x": 28, "y": 532, "text": {"en": "before", "uk": "до", "ru": "до"}, "bold": true},
+  {"x": 28, "y": 572, "text": {"en": "after", "uk": "після", "ru": "после"}, "bold": true},
+  {"x": 28, "y": 614, "text": {"en": "HITS: soft hits on empty steps (a synth: NOTES). VELOCITY: harder or softer. SOUND: a lock on each step.", "uk": "HITS: тихі удари на порожніх кроках (у синтезатора: NOTES). VELOCITY: сильніше чи слабше. SOUND: лок на кожен крок.", "ru": "HITS: тихие удары на пустых шагах (у синтезатора: NOTES). VELOCITY: сильнее или слабее. SOUND: лок на каждый шаг."}},
+  {"x": 28, "y": 640, "text": {"en": "ROLL: another throw. All at 0: the steps as they were. HOME + SEQ: undo.", "uk": "ROLL: інший кидок. Усе на 0: кроки, як були. HOME + SEQ: скасувати.", "ru": "ROLL: другой бросок. Всё на 0: шаги, как были. HOME + SEQ: отменить."}},
+  {"x": 28, "y": 666, "text": {"en": "Unlike COND it does not change by itself from pass to pass.", "uk": "На відміну від COND, від проходу до проходу саме не міняється.", "ru": "В отличие от COND, от прохода к проходу само не меняется."}}
+ ],
+ "legend": false
+}

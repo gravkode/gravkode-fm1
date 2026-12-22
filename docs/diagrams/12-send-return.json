@@ -1,0 +1,54 @@
+{
+ "title": {"en": "SEND and RETURN", "uk": "SEND і RETURN", "ru": "SEND и RETURN"},
+ "size": [1000, 500],
+ "groups": [
+  {"x": 10, "y": 276, "w": 560, "h": 214, "label": {"en": "SEND: HOW MUCH IS ADDED", "uk": "SEND: СКІЛЬКИ ДОДАЄТЬСЯ", "ru": "SEND: СКОЛЬКО ДОБАВЛЯЕТСЯ"}, "kind": "fx"},
+  {"x": 590, "y": 276, "w": 400, "h": 214, "label": {"en": "RETURN: THE HALL ONLY", "uk": "RETURN: ЛИШЕ ХОЛ", "ru": "RETURN: ТОЛЬКО ХОЛЛ"}, "kind": "fx"}
+ ],
+ "items": [
+  {"type": "box", "x": 40, "y": 330, "w": 66, "h": 118, "kind": "audio", "fill": "mid", "rx": 3},
+  {"type": "line", "x": 0, "y": 0, "pts": [[114, 448], [180, 448]], "kind": "fx", "dash": ".1 0", "w": 3},
+  {"type": "box", "x": 216, "y": 330, "w": 66, "h": 118, "kind": "audio", "fill": "mid", "rx": 3},
+  {"type": "box", "x": 290, "y": 389, "w": 66, "h": 59, "kind": "fx", "fill": "mid", "rx": 3},
+  {"type": "box", "x": 392, "y": 330, "w": 66, "h": 118, "kind": "audio", "fill": "mid", "rx": 3},
+  {"type": "box", "x": 466, "y": 330, "w": 66, "h": 118, "kind": "fx", "fill": "mid", "rx": 3},
+  {"type": "box", "x": 620, "y": 330, "w": 46, "h": 118, "kind": "audio", "fill": "mid", "rx": 3},
+  {"type": "box", "x": 672, "y": 377, "w": 46, "h": 71, "kind": "fx", "fill": "mid", "rx": 3},
+  {"type": "line", "x": 0, "y": 0, "pts": [[724, 448], [770, 448]], "kind": "fx", "dash": ".1 0", "w": 3},
+  {"type": "box", "x": 800, "y": 330, "w": 46, "h": 118, "kind": "audio", "fill": "mid", "rx": 3},
+  {"type": "box", "x": 852, "y": 377, "w": 46, "h": 71, "kind": "fx", "fill": "mid", "rx": 3},
+  {"type": "box", "x": 904, "y": 354, "w": 46, "h": 94, "kind": "fx", "fill": "mid", "rx": 3}
+ ],
+ "nodes": [
+  {"id": "trk", "x": 14, "y": 30, "w": 150, "h": 66, "kind": "audio", "label": {"en": "Track", "uk": "Доріжка", "ru": "Дорожка"}, "sub": {"en": "after SIDECHAIN", "uk": "після SIDECHAIN", "ru": "после SIDECHAIN"}},
+  {"id": "mix", "x": 880, "y": 37, "w": 52, "h": 52, "kind": "audio", "label": "+", "shape": "sum", "size": 26},
+  {"id": "snd", "x": 34, "y": 150, "w": 110, "h": 66, "kind": "fx", "label": "SEND", "sub": "0–100"},
+  {"id": "ech", "x": 280, "y": 150, "w": 120, "h": 66, "kind": "fx", "label": "ECHO"},
+  {"id": "hal", "x": 480, "y": 150, "w": 120, "h": 66, "kind": "fx", "label": "HALL"},
+  {"id": "ret", "x": 680, "y": 150, "w": 124, "h": 66, "kind": "fx", "label": "RETURN", "sub": {"en": "HALL's AMOUNT", "uk": "AMOUNT у HALL", "ru": "AMOUNT у HALL"}}
+ ],
+ "edges": [
+  {"from": "trk", "to": "mix", "kind": "audio", "label": {"en": "dry, always whole", "uk": "сухий звук, завжди цілий", "ru": "сухой звук, всегда целый"}, "room": 300},
+  {"from": "trk.b", "to": "snd.t", "kind": "fx"},
+  {"from": "snd", "to": "ech", "kind": "fx"},
+  {"from": "ech", "to": "hal", "kind": "fx"},
+  {"from": "hal", "to": "ret", "kind": "fx"},
+  {"from": "ret.r", "to": "mix.b30", "kind": "fx"},
+  {"from": "snd.r22", "to": "hal.t", "kind": "fx", "via": [[206, 164.5], [206, 126], [540, 126]]},
+  {"from": "ech.b", "to": "mix.b70", "kind": "fx", "label": {"en": "echoes: straight to the mix", "uk": "повтори: одразу в мікс", "ru": "повторы: сразу в микс"}, "via": [[340, 250], [916.4, 250]], "room": 300, "at": [628, 234]}
+ ],
+ "texts": [
+  {"x": 110, "y": 468, "text": "SEND 0", "anchor": "middle", "bold": true},
+  {"x": 286, "y": 468, "text": "SEND 50", "anchor": "middle", "bold": true},
+  {"x": 462, "y": 468, "text": "SEND 100", "anchor": "middle", "bold": true},
+  {"x": 73, "y": 389.0, "text": {"en": "dry", "uk": "сухий", "ru": "сухой"}, "anchor": "middle"},
+  {"x": 323, "y": 418, "text": {"en": "−6 dB", "uk": "−6 дБ", "ru": "−6 дБ"}, "anchor": "middle"},
+  {"x": 499, "y": 389.0, "text": {"en": "effect", "uk": "ефект", "ru": "эффект"}, "anchor": "middle"},
+  {"x": 695, "y": 468, "text": "RETURN 0", "anchor": "middle", "bold": true},
+  {"x": 875, "y": 468, "text": "RETURN 100", "anchor": "middle", "bold": true},
+  {"x": 823, "y": 424, "text": {"en": "dry", "uk": "сухий", "ru": "сухой"}, "anchor": "middle"},
+  {"x": 875, "y": 424, "text": "ECHO", "anchor": "middle"},
+  {"x": 927, "y": 424, "text": "HALL", "anchor": "middle"}
+ ],
+ "legend": true
+}

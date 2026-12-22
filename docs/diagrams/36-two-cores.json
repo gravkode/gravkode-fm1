@@ -1,0 +1,36 @@
+{
+ "title": {"en": "The two cores in one block of sound", "uk": "Два ядра в одному блоці звуку", "ru": "Два ядра в одном блоке звука"},
+ "size": [1000, 446],
+ "items": [
+  {"type": "axis", "x": 110, "y": 226, "w": 874, "h": 200, "ticks": [[0, "0"], [1, null]]},
+  {"type": "box", "x": 110, "y": 40, "w": 62.5, "h": 66, "kind": "audio", "label": {"en": "DAC", "uk": "ЦАП", "ru": "ЦАП"}, "sub": null, "size": 16},
+  {"type": "box", "x": 175.6, "y": 40, "w": 154.3, "h": 66, "kind": "seq", "label": {"en": "keys, MIDI, Link, steps", "uk": "клавіші, MIDI, Link, кроки", "ru": "клавиши, MIDI, Link, шаги"}, "sub": null, "size": 16},
+  {"type": "box", "x": 332.9, "y": 40, "w": 276.7, "h": 66, "kind": "audio", "label": {"en": "voices, its share", "uk": "голоси, своя частина", "ru": "голоса, своя часть"}, "sub": null, "size": 16},
+  {"type": "box", "x": 612.5, "y": 40, "w": 106.2, "h": 66, "kind": "master", "label": {"en": "MASTER knob, limiter", "uk": "ручка MASTER, лімітер", "ru": "ручка MASTER, лимитер"}, "sub": null, "size": 16},
+  {"type": "box", "x": 721.8, "y": 40, "w": 259.2, "h": 66, "kind": "control", "label": {"en": "screen, buttons, saving", "uk": "екран, кнопки, збереження", "ru": "экран, кнопки, сохранение"}, "sub": null, "size": 16, "dash": true},
+  {"type": "box", "x": 332.9, "y": 130, "w": 149.9, "h": 66, "kind": "audio", "label": {"en": "voices, its share", "uk": "голоси, своя частина", "ru": "голоса, своя часть"}, "sub": null, "size": 16},
+  {"type": "box", "x": 485.8, "y": 130, "w": 163.1, "h": 66, "kind": "fx", "label": {"en": "mix, ECHO, HALL, master", "uk": "мікс, ECHO, HALL, майстер", "ru": "микс, ECHO, HALL, мастер"}, "sub": null, "size": 16},
+  {"type": "box", "x": 721.8, "y": 130, "w": 136.8, "h": 66, "kind": "audio", "label": {"en": "USB, 10 channels", "uk": "USB, 10 каналів", "ru": "USB, 10 каналов"}, "sub": null, "size": 16},
+  {"type": "line", "x": 0, "y": 0, "pts": [[332.9, 110], [332.9, 127]], "kind": "control", "arrow": "end", "w": 2},
+  {"type": "line", "x": 0, "y": 0, "pts": [[643.1, 127], [643.1, 110]], "kind": "audio", "arrow": "end", "w": 2.6},
+  {"type": "line", "x": 0, "y": 0, "pts": [[737.8, 110], [737.8, 127]], "kind": "audio", "arrow": "end", "w": 2.6},
+  {"type": "box", "x": 240, "y": 264, "w": 180, "h": 36, "kind": "seq", "fill": "mid", "label": {"en": "A made", "uk": "A робиться", "ru": "A делается"}},
+  {"type": "box", "x": 424, "y": 264, "w": 180, "h": 36, "kind": "control", "fill": "none", "label": {"en": "B made", "uk": "B робиться", "ru": "B делается"}},
+  {"type": "box", "x": 608, "y": 264, "w": 180, "h": 36, "kind": "control", "fill": "none", "label": {"en": "C made", "uk": "C робиться", "ru": "C делается"}},
+  {"type": "box", "x": 792, "y": 264, "w": 180, "h": 36, "kind": "control", "fill": "none", "label": {"en": "D made", "uk": "D робиться", "ru": "D делается"}},
+  {"type": "box", "x": 424, "y": 308, "w": 180, "h": 36, "kind": "control", "fill": "none", "label": {"en": "A waits", "uk": "A чекає", "ru": "A ждёт"}},
+  {"type": "box", "x": 608, "y": 308, "w": 180, "h": 36, "kind": "audio", "fill": "mid", "label": {"en": "A is heard", "uk": "A звучить", "ru": "A звучит"}},
+  {"type": "box", "x": 792, "y": 308, "w": 180, "h": 36, "kind": "control", "fill": "none", "label": {"en": "B is heard", "uk": "B звучить", "ru": "B звучит"}}
+ ],
+ "texts": [
+  {"x": 984, "y": 240, "text": {"en": "5.8 ms", "uk": "5,8 мс", "ru": "5,8 мс"}, "anchor": "end"},
+  {"x": 547.0, "y": 240, "text": {"en": "one block, 256 samples", "uk": "один блок, 256 семплів", "ru": "один блок, 256 семплов"}, "anchor": "middle"},
+  {"x": 14, "y": 74, "text": {"en": "Core 1", "uk": "Ядро 1", "ru": "Ядро 1"}, "bold": true, "size": 18},
+  {"x": 14, "y": 164, "text": {"en": "Core 2", "uk": "Ядро 2", "ru": "Ядро 2"}, "bold": true, "size": 18},
+  {"x": 14, "y": 280, "text": {"en": "when it is heard", "uk": "коли це чути", "ru": "когда это слышно"}, "bold": true},
+  {"x": 14, "y": 376, "text": {"en": "From a step to the output 11.6 ms, always the same; from a key 11.6 to 17.4 ms.", "uk": "Від кроку до виходу 11,6 мс, завжди однаково; від клавіші 11,6–17,4 мс.", "ru": "От шага до выхода 11,6 мс, всегда одинаково; от клавиши 11,6–17,4 мс."}},
+  {"x": 14, "y": 402, "text": {"en": "The widths are an example: how long each part takes depends on the engines (GLO, DEBUG shows it).", "uk": "Ширини для прикладу: скільки триває кожна частина, залежить від рушіїв (показує GLO, DEBUG).", "ru": "Ширины для примера: сколько длится каждая часть, зависит от движков (показывает GLO, DEBUG)."}},
+  {"x": 14, "y": 428, "text": {"en": "With HALL or ECHO on, the mix follows the voices 24 samples behind; without them core 1 mixes, after the voices.", "uk": "З HALL або ECHO мікс іде за голосами на 24 семпли позаду; без них зводить ядро 1, після голосів.", "ru": "С HALL или ECHO микс идёт за голосами на 24 семпла позади; без них сводит ядро 1, после голосов."}}
+ ],
+ "legend": false
+}

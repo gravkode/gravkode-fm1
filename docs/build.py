@@ -136,7 +136,7 @@ def report(out, facts, blocks, broken, check):
 def diagrams(langs):
     d = DIST / 'diagrams'
     d.mkdir(parents=True, exist_ok=True)
-    names = sorted(f.stem for f in (DOCS / 'diagrams').glob('*.json'))
+    names = sorted(f.stem for f in (DOCS / 'diagrams').glob('*.json') if f.stem != 'index')
     for n in names:
         for lang in langs:
             s = diagram.svg(n, lang)

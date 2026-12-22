@@ -115,7 +115,17 @@
   },
   {
    "how": "DEMOS, K1 LOAD",
-   "does": "the demo songs into the patterns",
+   "does": "the demos into the empty patterns",
+   "source": "terykons/app/voices.c:168"
+  },
+  {
+   "how": "DEMOS, K2 SONG",
+   "does": "the factory song",
+   "source": "terykons/app/voices.c:168"
+  },
+  {
+   "how": "DEMOS, K3 UPDATE",
+   "does": "the new demos over the old, untouched ones",
    "source": "terykons/app/voices.c:168"
   },
   {

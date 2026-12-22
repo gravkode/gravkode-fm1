@@ -1,0 +1,39 @@
+{
+ "title": {"en": "A synth track", "uk": "Синтезаторна доріжка", "ru": "Синтезаторная дорожка"},
+ "size": [1000, 496],
+ "groups": [
+  {"x": 8, "y": 8, "w": 846, "h": 400, "label": {"en": "ONE VOICE: FROM 0 TO 4 OF THEM A TRACK", "uk": "ОДИН ГОЛОС: НА ДОРІЖКУ ЇХ ВІД 0 ДО 4", "ru": "ОДИН ГОЛОС: НА ДОРОЖКУ ИХ ОТ 0 ДО 4"}}
+ ],
+ "nodes": [
+  {"id": "eng", "x": 24, "y": 186, "w": 152, "h": 92, "kind": "audio", "label": {"en": "Engine", "uk": "Рушій", "ru": "Движок"}, "sub": "TIMBRE, MORPH, HARMONICS", "size": 18},
+  {"id": "out", "x": 204, "y": 186, "w": 104, "h": 92, "kind": "audio", "label": "OUTPUT", "sub": "LEVEL, AUX MIX", "size": 18},
+  {"id": "sub", "x": 336, "y": 186, "w": 96, "h": 92, "kind": "audio", "label": "SUB", "sub": "LEVEL, WAVE", "size": 18},
+  {"id": "drv", "x": 460, "y": 186, "w": 104, "h": 92, "kind": "audio", "label": "DRIVE", "sub": "WARM, TUBE, TAPE, DIRTY", "size": 18},
+  {"id": "flt", "x": 592, "y": 186, "w": 112, "h": 92, "kind": "audio", "label": "FILTER", "sub": "CUTOFF, RESONANCE", "size": 18},
+  {"id": "amp", "x": 732, "y": 186, "w": 108, "h": 92, "kind": "audio", "label": {"en": "Amplifier", "uk": "Підсилювач", "ru": "Усилитель"}, "size": 18},
+  {"id": "mix", "x": 876, "y": 186, "w": 114, "h": 92, "kind": "audio", "label": {"en": "Mixer", "uk": "Мікшер", "ru": "Микшер"}, "sub": "VOL, FILTER, SIDECHAIN…", "size": 18},
+  {"id": "note", "x": 24, "y": 42, "w": 816, "h": 54, "kind": "control", "label": {"en": "Note", "uk": "Нота", "ru": "Нота"}, "sub": {"en": "pitch, velocity, TUNE, DETUNE, pitch bend", "uk": "висота, сила натиску, TUNE, DETUNE, pitch bend", "ru": "высота, сила нажатия, TUNE, DETUNE, pitch bend"}},
+  {"id": "lfo", "x": 84, "y": 336, "w": 528, "h": 56, "kind": "mod", "label": "LFO", "sub": {"en": "DEST: TIMBRE, MORPH, PITCH or CUTOFF", "uk": "DEST: TIMBRE, MORPH, PITCH або CUTOFF", "ru": "DEST: TIMBRE, MORPH, PITCH или CUTOFF"}},
+  {"id": "env", "x": 676, "y": 336, "w": 164, "h": 56, "kind": "mod", "label": "ENV", "sub": "A D S R"},
+  {"id": "dri", "x": 24, "y": 430, "w": 640, "h": 56, "kind": "mod", "label": "DRIFT", "sub": {"en": "a slow wander, each voice its own", "uk": "повільне блукання, у кожного голосу своє", "ru": "медленное блуждание, у каждого голоса своё"}}
+ ],
+ "edges": [
+  {"from": "eng", "to": "out", "kind": "audio"},
+  {"from": "out", "to": "sub", "kind": "audio"},
+  {"from": "sub", "to": "drv", "kind": "audio"},
+  {"from": "drv", "to": "flt", "kind": "audio"},
+  {"from": "flt", "to": "amp", "kind": "audio"},
+  {"from": "amp", "to": "mix", "kind": "audio"},
+  {"from": "note.b9.31", "to": "eng.t", "kind": "control", "label": {"en": "pitch", "uk": "висота", "ru": "высота"}, "at": [62, 140]},
+  {"from": "note.b44.12", "to": "sub.t", "kind": "control", "label": {"en": "pitch", "uk": "висота", "ru": "высота"}, "at": [346, 140]},
+  {"from": "note.b76.47", "to": "flt.t", "kind": "control", "label": "KEY TRACK, VEL", "at": [568, 140]},
+  {"from": "note.b93.38", "to": "amp.t", "kind": "control", "label": {"en": "velocity", "uk": "натиск", "ru": "нажатие"}, "at": [750, 140]},
+  {"from": "lfo.t10.227", "to": "eng.b75.0", "kind": "mod", "label": "DEST", "at": [164, 308]},
+  {"from": "lfo.t98.485", "to": "flt.b10.714", "kind": "mod"},
+  {"from": "dri.t4.688", "to": "eng.b19.737", "kind": "mod", "label": "DRIFT", "at": [54, 308]},
+  {"from": "dri.t96.875", "to": "flt.b46.429", "kind": "mod"},
+  {"from": "env.t8.537", "to": "flt.b87.5", "kind": "mod", "label": "ENV AMT", "at": [738, 308]},
+  {"from": "env.t67.073", "to": "amp.b50.0", "kind": "mod"}
+ ],
+ "legend": true
+}

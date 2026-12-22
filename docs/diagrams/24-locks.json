@@ -1,0 +1,40 @@
+{
+ "title": {"en": "Locks and step sounds", "uk": "Локи та звуки кроків", "ru": "Локи и звуки шагов"},
+ "size": [1000, 566],
+ "items": [
+  {"type": "box", "x": 70, "y": 12, "w": 400, "h": 32, "kind": "mod", "label": {"en": "LFO, ENV, DRIFT, pitch bend, pressure", "uk": "LFO, ENV, DRIFT, pitch bend, тиск", "ru": "LFO, ENV, DRIFT, pitch bend, давление"}},
+  {"type": "box", "x": 70, "y": 50, "w": 400, "h": 32, "kind": "control", "label": "LIVE: MORPH, FILTER, SPACE, HEAT"},
+  {"type": "box", "x": 70, "y": 88, "w": 400, "h": 32, "kind": "seq", "label": {"en": "Lock of the step held now", "uk": "Лок кроку, який зараз тримають", "ru": "Лок шага, который сейчас держат"}},
+  {"type": "box", "x": 70, "y": 126, "w": 400, "h": 32, "kind": "seq", "label": {"en": "Lock of a step", "uk": "Лок кроку", "ru": "Лок шага"}},
+  {"type": "box", "x": 70, "y": 164, "w": 400, "h": 32, "kind": "seq", "label": {"en": "ALL lock: every step", "uk": "ALL-лок: усі кроки", "ru": "ALL-лок: все шаги"}},
+  {"type": "box", "x": 70, "y": 202, "w": 400, "h": 32, "kind": "audio", "label": {"en": "Step sound", "uk": "Звук кроку", "ru": "Звук шага"}},
+  {"type": "box", "x": 70, "y": 240, "w": 400, "h": 32, "kind": "audio", "label": {"en": "The track’s own knob", "uk": "Ручка самої доріжки", "ru": "Ручка самой дорожки"}},
+  {"type": "line", "x": 0, "y": 0, "pts": [[36, 272], [36, 18]], "kind": "control", "arrow": "end", "w": 3},
+  {"type": "plot", "x": 110, "y": 330, "w": 870, "h": 150, "xr": [0, 16], "yr": [0, 100], "xt": [[0], [1], [2], [3], [4], [5], [6], [7], [8], [9], [10], [11], [12], [13], [14], [15], [16]], "yt": [[0, "0"], [50, "50"], [100, "100"]], "curves": [{"pts": [[0, 50], [4, 50], [4, 85], [8, 85], [8, 50], [10, 50], [10, 15], [12, 15], [15, 70], [16, 70]], "kind": "seq", "fill": 0, "dash": "", "w": 3.4}], "marks": [{"y": 50, "kind": "audio", "dash": "6 5"}], "yname": "CUTOFF"},
+  {"type": "cells", "x": 112, "y": 488, "w": 866, "h": 30, "on": "X...X...X./.X...", "kind": "seq", "words": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16"]}
+ ],
+ "texts": [
+  {"x": 486, "y": 28, "text": {"en": "added", "uk": "додається", "ru": "прибавляется"}, "kind": "mod"},
+  {"x": 610, "y": 28, "text": ""},
+  {"x": 486, "y": 66, "text": {"en": "added", "uk": "додається", "ru": "прибавляется"}, "kind": "control"},
+  {"x": 610, "y": 66, "text": ""},
+  {"x": 486, "y": 104, "text": {"en": "replaces", "uk": "заміняє", "ru": "заменяет"}, "kind": "seq"},
+  {"x": 610, "y": 104, "text": {"en": "white key held", "uk": "біла клавіша натиснута", "ru": "белая клавиша нажата"}},
+  {"x": 486, "y": 142, "text": {"en": "replaces", "uk": "заміняє", "ru": "заменяет"}, "kind": "seq"},
+  {"x": 610, "y": 142, "text": {"en": "hold a white key, turn a knob", "uk": "затисни білу клавішу, крути ручку", "ru": "зажми белую клавишу, крути ручку"}},
+  {"x": 486, "y": 180, "text": {"en": "replaces", "uk": "заміняє", "ru": "заменяет"}, "kind": "seq"},
+  {"x": 610, "y": 180, "text": {"en": "hold SEQ, turn a knob", "uk": "затисни SEQ, крути ручку", "ru": "зажми SEQ, крути ручку"}},
+  {"x": 486, "y": 218, "text": {"en": "replaces", "uk": "заміняє", "ru": "заменяет"}, "kind": "audio"},
+  {"x": 610, "y": 218, "text": {"en": "hold a white key, turn PRESET", "uk": "затисни білу клавішу, крути PRESET", "ru": "зажми белую клавишу, крути PRESET"}},
+  {"x": 486, "y": 256, "text": "", "kind": "audio"},
+  {"x": 610, "y": 256, "text": {"en": "turn it", "uk": "крути", "ru": "крути"}},
+  {"x": 20, "y": 292, "text": {"en": "stronger upwards", "uk": "що вище, то сильніше", "ru": "чем выше, тем сильнее"}},
+  {"x": 28, "y": 503, "text": {"en": "steps", "uk": "кроки", "ru": "шаги"}, "bold": true},
+  {"x": 436.2, "y": 372.0, "text": {"en": "lock 85: to the next step that plays", "uk": "лок 85: до наступного кроку, що грає", "ru": "лок 85: до следующего играющего шага"}, "anchor": "middle", "room": 200, "halo": true},
+  {"x": 709.2, "y": 435.0, "text": {"en": "no note", "uk": "без ноти", "ru": "без ноты"}, "anchor": "middle", "room": 200, "halo": true},
+  {"x": 218.8, "y": 384.0, "text": {"en": "own knob", "uk": "своя ручка", "ru": "своя ручка"}, "anchor": "middle", "room": 200, "halo": true},
+  {"x": 835.9, "y": 384.0, "text": "SLIDE 3", "anchor": "middle", "room": 200, "halo": true},
+  {"x": 28, "y": 548, "text": {"en": "512 locks and 16 different step sounds a pattern. A lock holds until the track’s next step that plays or locks.", "uk": "512 локів і 16 різних звуків кроків на патерн. Лок діє до наступного кроку доріжки, що грає або має лок.", "ru": "512 локов и 16 разных звуков шагов на паттерн. Лок действует до следующего шага дорожки, который играет или имеет лок."}}
+ ],
+ "legend": false
+}
