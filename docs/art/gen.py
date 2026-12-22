@@ -78,10 +78,12 @@ def main():
     def make(job):
         n, model = job
         j = spec['pictures'][n]
-        prompt = ' '.join([j['prompt'], spec.get('style', ''), spec.get('never', '')]).strip()
-        body = {'prompt': prompt, 'num_images': 1, 'aspect_ratio': j.get('aspect', spec.get('aspect', '3:4')),
+        shape, layout = spec.get('kinds', {}).get(j.get('as'), (spec.get('aspect', '3:4'), ''))   # (a kind: its aspect and how it is laid out)
+        accent = f'One accent colour carries this picture: {j["accent"]}.' if 'accent' in j else ''
+        prompt = ' '.join(filter(None, [j['prompt'], layout, spec.get('style'), accent, spec.get('never')]))
+        body = {'prompt': prompt, 'num_images': 1, 'aspect_ratio': j.get('aspect', shape),
                 'output_format': 'png', 'resolution': j.get('resolution', '2K')}
-        refs = [HERE / r for r in j.get('refs', [])]
+        refs = [HERE / r for r in j.get('refs', spec.get('refs', []))]
         if refs:
             body['image_urls'] = ['data:image/png;base64,' + base64.b64encode(r.read_bytes()).decode() for r in refs]
         t = time.time()
@@ -92,7 +94,7 @@ def main():
         return {'set': name, 'name': n, 'model': model, 'file': file, 'price': PRICE[model],
                 'date': time.strftime('%Y-%m-%d'), 'prompt': prompt}, time.time() - t
 
-    with concurrent.futures.ThreadPoolExecutor(4) as pool:      # (four at once; the ledger written as each comes)
+    with concurrent.futures.ThreadPoolExecutor(8) as pool:      # (eight at once; the ledger written as each comes)
         for done_job in concurrent.futures.as_completed([pool.submit(make, j) for j in jobs]):
             row, secs = done_job.result()
             rows = ledger() + [row]

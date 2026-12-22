@@ -34,5 +34,221 @@
   "price": 0.15,
   "date": "2026-12-22",
   "prompt": "Exquisite modern pixel art, large visible square pixels on a strict grid, limited palette, the look of a tiny 240 pixel synthesizer screen grown into a poster: night, a steel lattice mine headframe with spoked wheels, a brick building with lit amber windows, a tall chimney with a wisp of smoke, and eight terricon spoil heaps in a row whose edges glow in different colours like the tracks of a groovebox; in the foreground rails with a mine cart carrying glowing coal and a small pixel miner silhouette with a head lamp whose beam draws a sound wave. Dithering in the sky, a shimmering moon, sparks. Atmospheric, elegant, not cute, not cartoonish. Palette strictly: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. Premium printed cover of a high-end electronic music instrument's manual. The upper third is calm and dark enough for a title to be set over it later. No text, no letters, no numbers, no logos, no watermark, no brand names, no realistic faces."
+ },
+ {
+  "set": "series",
+  "name": "part-02",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "series-part-02-nano-banana-pro-1797904765.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "The heart of the machine: in a large chamber at the bottom a round furnace pours a stream of glowing molten metal which, as it crosses the chamber, bends into a smooth regular sound wave of three periods; beside it on the right a column of tall glowing vacuum tubes and copper coils climbs a shaft. Composition for a book page: the upper left half of the picture is plain dark rock with faint strata, almost black, left empty for a title; the scene sits in the lower part and along the right side. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
+ },
+ {
+  "set": "series",
+  "name": "part-06",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "series-part-06-nano-banana-pro-1797904765.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "The mixing hall: eight parallel vertical chutes come down from the rock above along the right and centre, each closed by a flat sliding steel gate standing at a different height, so that a wider or thinner stream of glowing coal falls through each; all eight streams meet on one broad conveyor belt below and leave as one bright river of light. Composition for a book page: the upper left half of the picture is plain dark rock with faint strata, almost black, left empty for a title; the scene sits in the lower part and along the right side. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
+ },
+ {
+  "set": "series",
+  "name": "dub-techno",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "series-dub-techno-nano-banana-pro-1797904765.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "One big terricon spoil heap at night cut open in section, black outside, inside layer under layer of smouldering embers with a hot core; slow smoke leaves its rounded top and repeats itself in ever fainter copies across the sky like an echo. A square record cover, one strong simple image that still reads at the size of a thumbnail, generous dark space around it. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. One accent colour carries this picture: deep ember orange fading into violet-grey smoke. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
+ },
+ {
+  "set": "series",
+  "name": "cover-quick",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "series-cover-quick-nano-banana-pro-1797904765.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "The first step into the mine, simple and inviting: at the top a calm navy night sky with a thin moon and one terricon spoil heap; a short ladder leads from the surface straight down into one single big warm chamber in the middle of the picture, where a tiny miner silhouette with a head lamp stands before one large steel piston with a glowing coal under it; below only dark strata. Few elements, much quiet dark rock around, the upper third and the lowest tenth calm and dark. The cover of a small book. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
+ },
+ {
+  "set": "series",
+  "name": "part-05",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "series-part-05-nano-banana-pro-1797904826.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "The railway of the mine: a winding track runs through the rock on four levels joined by smooth curves and one railway switch; on it a long train of small mine carts, each cart carrying a different glowing geometric load, a sphere, a cube, a cone, a pyramid of coal; the train goes from the bottom left up to the right. Composition for a book page: the upper left half of the picture is plain dark rock with faint strata, almost black, left empty for a title; the scene sits in the lower part and along the right side. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
+ },
+ {
+  "set": "series",
+  "name": "part-09",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "series-part-09-nano-banana-pro-1797904826.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "The cable exchange: thick glowing cables leave a tall switchboard with rows of round sockets on the right, run in clean parallel bundles through narrow round tunnels in the rock, and end in three separate chambers with other machines; a few loose plugs hang down; the bundles bend like tracks of a circuit board. Composition for a book page: the upper left half of the picture is plain dark rock with faint strata, almost black, left empty for a title; the scene sits in the lower part and along the right side. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
+ },
+ {
+  "set": "series",
+  "name": "part-07",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "series-part-07-nano-banana-pro-1797904826.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "The echo cavern: a vast natural cave with a still navy underground lake; one drop has fallen and wide concentric rings run over the water; behind it arches of rock repeat one behind another, each smaller and dimmer, like an echo; one lamp hangs from a long cable and its light is stretched into a long reflection. Composition for a book page: the upper left half of the picture is plain dark rock with faint strata, almost black, left empty for a title; the scene sits in the lower part and along the right side. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
+ },
+ {
+  "set": "series",
+  "name": "part-08",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "series-part-08-nano-banana-pro-1797904826.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "A dance floor in the mine: a big cavern in the lower half with a crowd of tiny black silhouettes with raised arms, some with head lamps throwing beams; on a steel platform between two towers made of round loudspeakers one small silhouette stands at a low flat table; the left half of the cavern is lit cold navy blue, the right half glowing red orange, and the two lights cross in the middle. Composition for a book page: the upper left half of the picture is plain dark rock with faint strata, almost black, left empty for a title; the scene sits in the lower part and along the right side. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
+ },
+ {
+  "set": "series",
+  "name": "part-06",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "series-part-06-nano-banana-pro-1797904826.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "The mixing hall: exactly eight parallel vertical chutes, four and four with a slightly wider gap between the two groups, come down from the rock above along the right and centre; each is closed by one flat sliding steel gate, and the eight gates stand at clearly different heights, so that a wider or thinner stream of glowing coal falls through each; all eight streams meet on one broad straight conveyor belt below and leave as one bright river of light. Composition for a book page: the upper left half of the picture is plain dark rock with faint strata, almost black, left empty for a title; the scene sits in the lower part and along the right side. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
+ },
+ {
+  "set": "series",
+  "name": "part-04",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "series-part-04-nano-banana-pro-1797904826.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "The rhythm gallery: one long horizontal chamber across the lower half with a single row of identical heavy steel stamping pistons at exactly even distances, some lifted, some striking down with small sparks, in a clear repeating rhythm of high and low; under them a conveyor belt with evenly spaced glowing coals; on the right the driving gear and its belt. Composition for a book page: the upper left half of the picture is plain dark rock with faint strata, almost black, left empty for a title; the scene sits in the lower part and along the right side. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
+ },
+ {
+  "set": "series",
+  "name": "part-03",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "series-part-03-nano-banana-pro-1797904826.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "The lamp room of a mine: a wide chamber cut into the rock with long shelves in several rows; on them dozens of old miners' safety lamps in neat order, every flame a slightly different colour between cream, amber, orange and red; a few places on the shelf are empty; a tiny miner silhouette takes one lamp down. Composition for a book page: the upper left half of the picture is plain dark rock with faint strata, almost black, left empty for a title; the scene sits in the lower part and along the right side. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
+ },
+ {
+  "set": "series",
+  "name": "part-01",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "series-part-01-nano-banana-pro-1797904826.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "The way down into the mine: under a navy night sky with a few cream stars a small lattice headframe and two terricon spoil heaps at the top right; from it a vertical shaft falls along the right side, a lift cage hangs in it on a cable with one tiny miner silhouette whose head lamp throws a beam downwards; at the bottom the shaft opens into the first warm lit gallery with rails leading away to the left. Composition for a book page: the upper left half of the picture is plain dark rock with faint strata, almost black, left empty for a title; the scene sits in the lower part and along the right side. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
+ },
+ {
+  "set": "series",
+  "name": "electro",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "series-electro-nano-banana-pro-1797904862.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "A chamber full of electromechanical relays and copper coils in strict rows, turquoise sparks jump between a few open contacts; in the middle a simple angular robot silhouette, seen from behind, with one round turquoise lamp. A square record cover, one strong simple image that still reads at the size of a thumbnail, generous dark space around it. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. One accent colour carries this picture: a clear turquoise. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
+ },
+ {
+  "set": "series",
+  "name": "part-12",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "series-part-12-nano-banana-pro-1797904861.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "The archive in the rock: a tall narrow library chamber along the right side with shelves full of rolled mine maps, drawers of minerals and rock cores, a rolling ladder; at the bottom a big drawing table with a lamp, on it an unrolled drawing of a section of the mine as plain lines; a tiny miner silhouette leans over it. Composition for a book page: the upper left half of the picture is plain dark rock with faint strata, almost black, left empty for a title; the scene sits in the lower part and along the right side. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
+ },
+ {
+  "set": "series",
+  "name": "part-10",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "series-part-10-nano-banana-pro-1797904859.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "Three mines that swing together: along the horizon at the upper right three small headframes on three terricon spoil heaps under a navy night sky with thin arcs of radio waves between them; deep below each of them one chamber with a large pendulum, all three pendulums swung to exactly the same angle, and a single thin glowing line joins the three chambers. Composition for a book page: the upper left half of the picture is plain dark rock with faint strata, almost black, left empty for a title; the scene sits in the lower part and along the right side. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
+ },
+ {
+  "set": "series",
+  "name": "ambient",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "series-ambient-nano-banana-pro-1797904862.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "A very deep vertical mine shaft seen in section, one thin taut steel cable from the top to the bottom, a small lift cage standing still on it far down; at the very top the pale blue first light of dawn enters the shaft and fades step by step into black; one tiny warm lamp in the cage. A square record cover, one strong simple image that still reads at the size of a thumbnail, generous dark space around it. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. One accent colour carries this picture: a cold pale blue in place of the red. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
+ },
+ {
+  "set": "series",
+  "name": "techno",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "series-techno-nano-banana-pro-1797904861.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "One huge steel piston seen from the front strikes down on an anvil in a black shaft, a hard flat disc of orange light bursts from under it, thin steam to the sides; a loop of dirty magnetic tape runs over two rollers behind the piston. A square record cover, one strong simple image that still reads at the size of a thumbnail, generous dark space around it. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. One accent colour carries this picture: orange. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
+ },
+ {
+  "set": "series",
+  "name": "hard-techno",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "series-hard-techno-nano-banana-pro-1797904867.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "A gigantic round pressure gauge without any marks fills a brick factory hall cut into the rock, its needle pressed far into a glowing red sector; two steel beams strike each other in front of it with sparks; a rotating alarm lamp throws red beams. A square record cover, one strong simple image that still reads at the size of a thumbnail, generous dark space around it. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. One accent colour carries this picture: a violent signal red, almost the only colour. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
+ },
+ {
+  "set": "series",
+  "name": "part-11",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "series-part-11-nano-banana-pro-1797904860.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "The engine room that keeps the mine alive: a chamber with interlocking toothed gears of several sizes, a pump, a round pressure gauge with a plain dial without any marks but one red sector, a wall with neatly hung spanners and hammers, a row of fuses that glow; a tiny miner silhouette with an oil can. Composition for a book page: the upper left half of the picture is plain dark rock with faint strata, almost black, left empty for a title; the scene sits in the lower part and along the right side. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
+ },
+ {
+  "set": "series",
+  "name": "acid-techno",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "series-acid-techno-nano-banana-pro-1797904871.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "A single vein of liquid gold winds in tight sliding curves up through coal-black rock like the line of an acid bass, swelling and thinning; at its lower end a drill bit bites into the rock; where the vein bends it glows brightest. A square record cover, one strong simple image that still reads at the size of a thumbnail, generous dark space around it. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. One accent colour carries this picture: liquid gold. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
+ },
+ {
+  "set": "series",
+  "name": "dub-techno",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "series-dub-techno-nano-banana-pro-1797904892.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "One big wide terricon, a man-made spoil heap of a coal mine with straight slopes and a narrow rounded closed top, at night; a clean wedge cut out of it shows it in section: thin layer over layer of black waste rock with lines of slow embers glowing between them, brighter towards the inside, no chambers and no machines in it. It is not a volcano: no crater, no eruption, no lava, no flames. Three or four thin flat arcs of violet-grey haze stand over the top one above another, each fainter and wider than the last, like an echo dying away in the navy sky. A square record cover, one strong simple image that still reads at the size of a thumbnail, generous dark space around it. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. One accent colour carries this picture: deep ember orange fading into violet-grey smoke. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
+ },
+ {
+  "set": "series",
+  "name": "packs",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "series-packs-nano-banana-pro-1797904893.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "A loading station underground: three small mine carts on rails, each with an open wooden crate, and in every crate a stack of round black discs with a glowing edge, orange, red and cream; a crane hook lowers a fourth crate from a shaft above. A wide panoramic picture; the left third is calm dark rock, left empty. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
+ },
+ {
+  "set": "series",
+  "name": "academy",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "series-academy-nano-banana-pro-1797904893.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "Six levels of a mine, one under another, seen in section on the right two thirds: six lit galleries joined by ladders, each deeper and each with one more machine in it, from a single drum-like barrel on the first level to a whole orchestra of pistons, tubes and gears on the sixth; a tiny miner silhouette climbs down the ladder between the first and the second. A wide panoramic picture; the left third is calm dark rock, left empty. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
+ },
+ {
+  "set": "series",
+  "name": "card",
+  "model": "fal-ai/nano-banana-pro",
+  "file": "series-card-nano-banana-pro-1797904894.png",
+  "price": 0.15,
+  "date": "2026-12-22",
+  "prompt": "The whole mine at a glance: under a navy night sky eight terricon spoil heaps in one row and a headframe between them; below ground a chain of lit chambers with a furnace, a row of pistons, a train of small carts, a lake and gears, all joined by glowing cables. A wide panoramic picture; the left third is calm dark rock, left empty. Draw it in exactly the same graphic style as the reference picture: a cross-section cut through coal-black rock with thin layered strata, chambers with rounded corners and an even cream-white outline, flat warm amber, orange and brick-red light inside, charcoal machines with thin light edges, a screen-print feeling with crisp shapes. It is a new scene from the same mine, not a copy: do not repeat the layout of the reference. Palette: coal black, graphite, deep navy blue, warm amber, orange, glowing red, cream white. No text, no letters, no numbers, no signs, no logos, no watermark, no valve handwheels, no faces."
  }
 ]
