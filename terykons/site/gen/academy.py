@@ -58,6 +58,14 @@ def rows(x, made):
     return out, start
 
 
+def left(site, n):
+    """the patterns lesson N leaves in the FM-1, its own and those of the lessons it starts from"""
+    if n is None:
+        return []
+    l = site.lessons[n]
+    return sorted({l['x'].data.get('pattern', 7), *map(int, l['made'].get('more', {})), *left(site, l['x'].data.get('from'))})
+
+
 def told(w, row):
     """a row in words: "Hold [[HOME]] and press [[W7]]", and what the FM-1 shows then"""
     d, a, u, n = w['do'], row['a'], row['until'], len(row['acts'])
@@ -87,7 +95,7 @@ def told(w, row):
             ops.append(d['turn_r' if o[2] > 0 else 'turn_l'].replace('{c}', caps([o[1]])))
         else:
             keys.append(o[1])
-    ops += [d['play_notes' if 'played' in u or 'rec' in u else 'press'].replace('{c}', caps(keys))] if keys else []
+    ops += [d['play_notes' if ('played' in u or 'rec' in u) and not a.held else 'press'].replace('{c}', caps(keys))] if keys else []
     parts += ops
     t = parts[0] if len(parts) == 1 else ', '.join(parts[:-1]) + d['and'] + parts[-1]
     if n > 1:
@@ -224,7 +232,7 @@ def lessons(site, put):
                        main_take={**all_['result'], 'tt': html.escape(f'{plain(t["title"])}: {all_["result"]["n"]}', quote=True)} if 'result' in all_ else None,
                        others={'list': [{**v, 'tt': html.escape(f'{plain(t["title"])}: {v["n"]}', quote=True)} for k, v in all_.items() if k != 'result' and k not in keep]} if any(k != 'result' and k not in keep for k in all_) else None,
                        pairs={'list': pairs} if pairs else None,
-                       before={'t': w['from_n'].replace('{n}', str(src)).replace('{to}', f'file:{prefix}{site.lessons[src]["path"]}'), 'grid': grids(site, lang, here, made['before'])} if src is not None else None, empty=src is None,
+                       before={'t': (w['from_ns'].replace('{p}', ', '.join(map(str, left(site, src)))) if len(left(site, src)) > 1 else w['from_n']).replace('{n}', str(src)).replace('{to}', f'file:{prefix}{site.lessons[src]["path"]}'), 'grid': grids(site, lang, here, made['before'])} if src is not None else None, empty=src is None,
                        after=after, song=song, needs={'list': t['need']} if t.get('need') else None, values=values, sounds=sounds, prev=near(order[i - 1] if i else None), next=near(order[i + 1] if i + 1 < len(order) else None),
                        overview=site.to('academy', lang, here), say=json.dumps({'play': site.s(lang, 'ui.play'), 'stop': site.s(lang, 'ui.stop'), 'fail': w['fail']}, ensure_ascii=False).replace("'", '&#39;'),
                        lab=json.dumps({'name': x.slug, 'data': f'{up}assets/academy/{l["name"]}.json', 'player': f'{up}lesson/player.js', 'compare': src is not None, 'w': w['lab']}, ensure_ascii=False).replace('&', '&amp;').replace("'", '&#39;'))

@@ -155,6 +155,7 @@
  "steps_h": "Step by step",
  "legend": "[[W1]]–[[W16]] are the white keys from left to right, [[B1]]–[[B11]] the black ones. [[K1]]–[[K4]] are the knobs KNOB1–KNOB4.",
  "from_n": "This lesson starts where [lesson {n}]({to}) ended: that pattern should be in your FM-1. The emulator on this page already has it.",
+ "from_ns": "This lesson starts where [lesson {n}]({to}) ended: its patterns should be in your FM-1, numbers {p}. The emulator on this page already has them.",
  "from_0": "This lesson starts on a new FM-1. On yours, take pattern 7: it is empty, and the demos stay whole.",
  "before_h": "Already in the pattern",
  "after_h": "The pattern after the lesson",

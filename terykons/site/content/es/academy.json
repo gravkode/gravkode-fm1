@@ -155,6 +155,7 @@
  "steps_h": "Paso a paso",
  "legend": "[[W1]]–[[W16]] son las teclas blancas de izquierda a derecha, [[B1]]–[[B11]] las negras. [[K1]]–[[K4]] son los mandos KNOB1–KNOB4.",
  "from_n": "Esta lección empieza donde acabó la [lección {n}]({to}): ese patrón debe estar en tu FM-1. El emulador de esta página ya lo tiene.",
+ "from_ns": "Esta lección empieza donde acabó la [lección {n}]({to}): sus patrones deben estar en tu FM-1, son {p}. El emulador de esta página ya los tiene.",
  "from_0": "Esta lección empieza en una FM-1 nueva. En la tuya, usa el patrón 7: está vacío y las demos siguen intactas.",
  "before_h": "Lo que ya hay en el patrón",
  "after_h": "El patrón después de la lección",
