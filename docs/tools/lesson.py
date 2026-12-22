@@ -46,11 +46,16 @@ OBJ_SETTINGS = 0
 # ------------------------------------------------------------------ an action ---
 class Action:
     """"[HOME] W7 = PATTERN 7": keys held, then keys pressed one after another and knobs turned by clicks ("K1 +12 = TEMPO 132",
-    "[SAVE] SELECT +3 W1 = PRESET SAVED"), or "wait MS" / "wait 2 bars"; after " = " what the FM-1 says at its end, word for word"""
+    "[SAVE] SELECT +3 W1 = PRESET SAVED"), or "wait MS" / "wait 2 bars"; after " = " what the FM-1 says at its end, word for word.
+    In "tries" also "sim usbnet 1, wait 8000 = LINK 1 PEER": the simulator's own commands, for what is round the FM-1 (a computer, another Link member)"""
 
     def __init__(self, text):
         self.text = text
         a, _, says = text.partition(" = ")
+        if a.startswith("sim "):
+            self.says, self.held, self.ops, self.keys, self.wait, self.knob, self.n, self.kind = says.strip(), [], [], [], None, None, 0, "sim"
+            self.lines = [x.strip() for x in a[4:].split(",")]
+            return
         m = re.fullmatch(r"(?:\[([^\]]+)\]\s*)?(.*)", a.strip())
         self.says, self.held, do = says.strip(), (m.group(1) or "").split(), m.group(2).split()
         self.ops, self.wait = [], None                  # ops: ("key", "W1") or ("turn", "K1", +12)
@@ -81,6 +86,8 @@ class Action:
 
     def script(self, bpm):
         out = []
+        if self.kind == "sim":
+            return self.lines + ["wait 240"]
         for c in self.held:                             # (SAVE shows its slots 0.3 s after it is held, and takes a key only then)
             out += [self.key(c, 1), f"wait {400 if c == 'SAVE' else 60}"]
         if self.wait:
@@ -104,6 +111,8 @@ class Lesson:
         self.steps = d["steps"]
         for s in self.steps:
             s["acts"] = [a if a.split()[0] == "shot" else Action(a) for a in s["do"]]
+            if any(not isinstance(a, str) and a.kind == "sim" for a in s["acts"]):
+                raise ValueError(f"{self.path.stem}: step {s['id']}: sim is for tries only: a visitor's FM-1 has no such thing")
         self.tries = [dict(q, acts=[Action(a) for a in q["do"]]) for q in d.get("tries", [])]
         self.lock, self.flash, self.done = threading.Lock(), None, None
 
@@ -231,7 +240,7 @@ class Tool:
         img = FlashImage.load(x.flash)
         out = {"about": "Made by docs/tools/lesson.py check --make: not written by hand.", "acts": [], "sounds": {}, "values": [], "tracks": {}, "before": {}}
         rows = [[] for _ in x.steps]
-        before, vals = x.first, {}
+        before, vals, slot, maps = x.first, {}, [1, 1], {}
         for i, a, said, st in x.done:
             rows[i].append({"until": self.until(a, said, before, st), "said": said[-1] if said else "", "page": st["page_name"], "track": st["trk"],
                             **({"now": st["grid"]} if st["grid"] != before["grid"] else {})})
@@ -240,7 +249,13 @@ class Tool:
                 name, _, trk = u["heard"].rpartition(" ")
                 if trk not in TRACKS:
                     name, trk = u["heard"], st["trk"] if x_track(page) or u["heard"] in ("LENGTH", "DOUBLE") else ""
-                if page != "LIVE":                       # (MORPH is played, not set)
+                if page == "MAP":                        # (a slot of a macro: one row)
+                    what, _, to = said[-1].partition(" ")
+                    if what in ("MACRO", "SLOT"):
+                        slot[what == "SLOT"] = int(to)
+                    else:
+                        maps.setdefault(tuple(slot), {})[what] = to
+                elif page != "LIVE":                     # (MORPH is played, not set)
                     for p in ("SIDECHAIN", "SC TIME") if page in ("SIDECHAIN", "SC TIME") else (page,):
                         vals.pop((trk, p, name), None)         # (the sidechain's knobs are on two pages)
                     vals[(trk, page, name)] = u["value"]
@@ -248,7 +263,8 @@ class Tool:
                 out["sounds"][st["trk"]] = {"engine": st["engine"], "preset": st["preset"]}
             before = st
         out["acts"] = rows
-        out["values"] = [[t, p, n, v] for (t, p, n), v in vals.items()]
+        out["values"] = [[t, p, n, v] for (t, p, n), v in vals.items()] + \
+                        [["", "MAP", f"{MACROS[m - 1]}, SLOT {k}", f"{v.get('TARGET') or MAPPED.get((m, k), '')} {v.get('DEPTH', '')}".strip()] for (m, k), v in sorted(maps.items())]
         main = x.data.get("pattern", 7)
         out["first"], out["tracks"] = x.first["grid"], grid(img, main)
         more = {n: g for n in USERS if n != main and (g := grid(img, n))}
@@ -319,8 +335,12 @@ def named(said):
     return {"heard": " ".join(words[:n]), "value": " ".join(words[n:])}
 
 
+MACROS = ("MORPH", "FILTER", "SPACE", "HEAT")
+MAPPED = {(2, 1): "DJ FILTER", (3, 1): "HALL", (3, 2): "ECHO", (4, 1): "DRIVE", (4, 2): "WARMTH"}      # (a new FM-1's slots: terykons/app/performance.c)
+
+
 def x_track(page):
-    return page not in ("TEMPO", "HALL", "TAPE", "ECHO", "MASTER", "GLUE", "EQ", "GLO", "LIVE", "PATTERN", "SONG", "MIXER")
+    return page not in ("TEMPO", "HALL", "TAPE", "ECHO", "MASTER", "GLUE", "EQ", "GLO", "LIVE", "MAP", "PATTERN", "SONG", "MIXER", "MIDI", "USB", "LINK", "DEMOS")
 
 
 def grid(img, n=7):
@@ -386,7 +406,8 @@ def presets(b):
 
 # ------------------------------------------------------------------ takes, screens ---
 def takes(x):
-    """{name: {"after": a step's id, "bars": N, "do": [actions before PLAY], "play": [actions while it plays, "wait N bars" between]}}"""
+    """{name: {"after": a step's id, "bars": N, "do": [actions before PLAY], "play": [actions while it plays, "wait N bars" between]}};
+    "usb": "S4" records the track's own USB channel in place of the mix, "gain": 12 makes the file so many dB louder (say so in the take's name)"""
     return x.data.get("takes", {})
 
 
@@ -436,17 +457,23 @@ def audio(x, tool):
     out = []
     AUDIO.mkdir(parents=True, exist_ok=True)
     for name, t in takes(x).items():
-        out.append(mp3(recording(x, tool, name, t), AUDIO / f"{x.slug}-{name}.mp3"))
+        out.append(mp3(recording(x, tool, name, t), AUDIO / f"{x.slug}-{name}.mp3", take=t))
     for name, bars in {n: max(takes(x)[k]["bars"] for k in pair) for pair in x.data.get("compare", []) for n in pair}.items():
         t, bar = takes(x)[name], 240 / x.data["bpm"]
         if t.get("play"):
             raise SystemExit(f"{x.slug}: take {name}: what is compared changes nothing while it plays")
-        out.append(mp3(recording(x, tool, name, {**t, "bars": 2 * bars}), AUDIO / f"{x.slug}-{name}-loop.mp3", f",atrim={bars * bar:.6f}:{2 * bars * bar:.6f},asetpts=PTS-STARTPTS"))
+        out.append(mp3(recording(x, tool, name, {**t, "bars": 2 * bars}), AUDIO / f"{x.slug}-{name}-loop.mp3", f",atrim={bars * bar:.6f}:{2 * bars * bar:.6f},asetpts=PTS-STARTPTS", take=t))
     return out
 
 
-def mp3(wav, f, cut=""):
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", "pan=stereo|c0=c0|c1=c1" + cut, "-c:a", "libmp3lame", "-b:a", "160k", "-map_metadata", "-1", str(f)], check=True)
+def channels(t):
+    """the two of the ten USB channels a take is made of: the mix, or a track's own twice"""
+    return (0, 1) if not t.get("usb") else (2 + TRACKS.index(t["usb"]),) * 2
+
+
+def mp3(wav, f, cut="", take={}):
+    a, b = channels(take)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", f"pan=stereo|c0=c{a}|c1=c{b}" + (f",volume={take['gain']}dB" if take.get("gain") else "") + cut, "-c:a", "libmp3lame", "-b:a", "160k", "-map_metadata", "-1", str(f)], check=True)
     wav.unlink()
     return f"{f.relative_to(ROOT)}  {f.stat().st_size / 1024:.0f} KB"
 
@@ -467,6 +494,18 @@ def shots(x, tool):
                 s += a.script(bpm)
     out, _ = tool.simulate(f"{x.slug}-shots", s, flash)
     SCREENS.mkdir(parents=True, exist_ok=True)
+    for k, q in enumerate(x.tries):                     # (a try with "shot": STEP: that step's picture is of the try, of what a computer or another FM-1 does to the screen)
+        if q.get("shot"):
+            tool.run(x)
+            ids = [t["id"] for t in x.steps]
+            s = list(tool.start(x)[0])
+            for i, a, *_ in x.done:
+                s += a.script(bpm) if i <= ids.index(q["after"]) else []
+            for a in q["acts"]:
+                s += a.script(bpm)
+            o, _ = tool.simulate(f"{x.slug}-shot{k}", s + [f"shot {q['shot']}.png"], flash)
+            (out / f"{q['shot']}.png").write_bytes((o / f"{q['shot']}.png").read_bytes())
+            names.append(q["shot"])
     for old in SCREENS.glob(f"{x.slug}-*.png"):
         old.unlink()
     for n in names:
@@ -480,8 +519,8 @@ def levels(x, tool):
     out = []
     for name, t in takes(x).items():
         wav = recording(x, tool, name, t)
-        m = studio.measure(wav)
-        out.append(f"{x.slug} {name}: LUFS {m['lufs_i']:.1f}  TP {m['true_peak_db']:.1f}  crest {m['crest_db']:.1f}  corr {m['correlation']:.2f}")
+        m = studio.measure(wav, *channels(t))
+        out.append(f"{x.slug} {name}{' (USB ' + t['usb'] + ')' if t.get('usb') else ''}: LUFS {m['lufs_i']:.1f}  TP {m['true_peak_db']:.1f}  crest {m['crest_db']:.1f}  corr {m['correlation']:.2f}")
         out.append("   band " + " ".join(f"{b:>6}" for b in studio.BANDS))
         out.append("   mix  " + " ".join(f"{b:6.1f}" for b in m["bands"].values()))
         out.append("   off  " + " ".join(f"{b - r:+5.1f}{'!' if abs(b - r) > f else ' '}" for b, r, f in zip(m["bands"].values(), studio.RECORDS, studio.FAR)))
