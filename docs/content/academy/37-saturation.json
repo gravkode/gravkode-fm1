@@ -1,0 +1,202 @@
+{
+ "n": 37,
+ "level": 4,
+ "minutes": 13,
+ "hard": 2,
+ "bpm": 134,
+ "key": "D minor",
+ "from": null,
+ "steps": [
+  {
+   "id": "clean",
+   "do": ["[HOME] W7 = PATTERN 7", "K1 +14 = TEMPO 134", "SELECT +1 = S2 VA VCF", "OCT- OCT- = OCTAVE -2", "PRESET +4 = PRESET C MAIORSK", "W6 W6", "[EDIT] SELECT +5 = PAGE CHARACTER, 6 OF 9", "K1 -30 = DRIVE 0", "SEQ = STEP ON", "W3 W4 W6 W7 W8 W11 W12 W14 W15 W16 = STEP 16 D2", "[W8] K1 +3 = NOTE F2", "[W15] K1 -2 = NOTE C2"]
+  },
+  {
+   "id": "drums",
+   "do": ["B5 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +5 = PRESET C LYMAN", "W1 W5 W9 W13 = STEP 13 C2", "B6 = D2 SNARE", "PRESET +7 = PRESET I YALTA", "W5 W13 = STEP 13 G3", "B8 = D4 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +10 = PRESET I KAMIANKA", "W3 W7 W11 W15 = STEP 15 C4", "SEL = PAGE MIXER, 1 OF 5", "K1 -45 = VOL D4 55", "SELECT -2 = D2 SNARE", "K1 -28 = VOL D2 72", "PLAY = PLAY", "wait 2 bars"]
+  },
+  {"id": "tube", "do": ["SELECT -4 = S2 VA VCF", "EDIT = PAGE CHARACTER, 6 OF 9", "K1 +60 = DRIVE 60", "wait 2 bars"]},
+  {"id": "dirty", "do": ["K2 +2 = TYPE DIRTY", "wait 2 bars", "shot"]},
+  {"id": "toomuch", "do": ["[FX] SELECT +3 = PAGE MASTER, 4 OF 6", "K1 +100 = DRIVE 100", "K3 +25 = MIX 100", "wait 2 bars"]},
+  {"id": "enough", "do": ["K1 -60 = DRIVE 40", "K3 -25 = MIX 75", "wait 2 bars", "shot"]},
+  {"id": "warmth", "do": ["K2 +60 = WARMTH 100", "wait 2 bars", "K2 -70 = WARMTH 30", "wait 2 bars"]},
+  {"id": "loud", "do": ["K4 +22 = GAIN +11 DB", "PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "before": {"after": "drums", "do": ["[FX] SELECT +3", "K4 +22"], "bars": 2},
+  "result": {"after": "loud", "bars": 2},
+  "toomuch": {"after": "toomuch", "do": ["K4 +13"], "bars": 2}
+ },
+ "compare": [["before", "result"], ["result", "toomuch"]],
+ "tries": [
+  {"after": "loud", "do": ["K1 -10 = DRIVE 30"]},
+  {"after": "loud", "do": ["EDIT = PAGE CHARACTER, 6 OF 9", "K2 -2 = TYPE TUBE", "K2 +1 = TYPE TAPE", "K2 +1 = TYPE DIRTY"]},
+  {"after": "loud", "do": ["EDIT = PAGE CHARACTER, 6 OF 9", "[EDIT] SELECT -2 = PAGE FILTER, 4 OF 9", "K1 +5 = CUTOFF 357"]},
+  {"after": "loud", "do": ["HOME = HOME S2", "SELECT +1 = S3 CHORDS", "OCT+ = OCTAVE -1", "PRESET +6 = PRESET I LUHANSKE", "W6 W6", "SEQ = STEP ON", "W1 W4 = STEP 4 D3"]},
+  {"after": "loud", "do": ["K1 +60 = DRIVE 100", "K3 -35 = MIX 40"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Сатурація і тепло",
+   "short": "Чистий мікс із діркою посередині. Латаємо її брудом баса, тоді знаходимо, скільки жару витримає майстер.",
+   "goal": "Відчути різницю між брудом на одній доріжці й жаром на всьому міксі та зупинитися до того, як зникне удар.",
+   "lead": "Перевантаження робить дві речі: домальовує звукові обертони, яких у ньому не було, і зрізає верхівки піків. Перше потрібне басу, друге потрібне міксу. Почнемо з чистого до прозорості, тоді додамо забагато, а потім повернемося до смачного.",
+   "result": "Той самий бас, ті самі ноти, а між 700 і 1400 Гц стало на 8 дБ більше: дірку закрив бруд, а не нова доріжка. Мікс майже на 1 дБ гучніший, хоча піки нижчі, і бочка б'є. Біля 2 кГц ще лишилося місце, там добре сяде акорд.",
+   "steps": {
+    "clean": {
+     "h": "Бас без жодного бруду",
+     "t": "`C MAIORSK` приходить із `DRIVE` 30. Знімаємо його до 0, щоб почути голий звук. Лінія в ре: шістнадцяті повз бочку, а фа й до на кроках 8 і 15 розхитують її."
+    },
+    "drums": {
+     "h": "Барабани, і дірка між ними",
+     "t": "Бочка, малий і хет на звичних місцях. Послухай середину: унизу товсто, вгорі шипить, а між ними порожньо. З телефона такий бас не почуєш узагалі."
+    },
+    "tube": {
+     "h": "Лампа",
+     "t": "`DRIVE` баса 60, тип `TUBE`. Він додає парні обертони, перший із них рівно октавою вище, тому звук товщає, а не дряпає. У середині, де було порожньо, на 4 дБ більше."
+    },
+    "dirty": {"h": "Бруд", "t": "`DIRTY` ріже хвилю різко. Ще 4 дБ у середині, і бас уже гарчить, а його саб лишився, де був. Саме так одна доріжка заповнює місце двох."},
+    "toomuch": {
+     "h": "А тепер забагато",
+     "t": "`DRIVE` майстра 100 і `MIX` 100. Гучніше на 4 дБ, і першу мить це здається кращим. Послухай бочку: удару нема, усе однаково велике. Між піком і середнім лишилося 4 дБ, а в живого треку їх 10–13.",
+     "tip": "Гучніше завжди здається кращим. Перш ніж вибирати, зрівняй гучність."
+    },
+    "enough": {
+     "h": "Стільки, щоб бочка била",
+     "t": "`DRIVE` 40, `MIX` 75. Чверть чистого звуку тримає удар, а насичення злегка підсмажує верхівки. Піки впали на 1 дБ, а решта міксу піднялася."
+    },
+    "warmth": {"h": "Скільки тепла", "t": "`WARMTH` це заокруглений верх. На 100 тепло, як під ковдрою: хет тьмяніє. На 30 верх дихає, а пісок уже не ріже. Лиши 30."},
+    "loud": {"h": "Рівень і збереження", "t": "`GAIN` +11 підіймає готове. Зупини й збережи, а тоді порівняй записи: у першій парі слухай середину, у другій бочку."}
+   },
+   "mistakes": ["Мікс великий, а танцювати не хочеться. Удар з'їдено: зменш `DRIVE` майстра до 30.", "Бас гарчить, але його не чути на колонці. Обертони є, та їх не пускає фільтр: відкрий `CUTOFF` до 357.", "Додаєш жару всюди потроху, і все стає однаковим. Бруднити варто щось одне, а решта хай буде тлом."],
+   "more": ["Пройди типи баса ще раз: `TUBE`, `TAPE`, `DIRTY`. Гучність майже та сама, тож чуєш саме колір.", "Поклади в дірку акорд: S3, октава вище, `I LUHANSKE`, ре на кроках 1 і 4.", "Паралельний жар: `DRIVE` 100 і `MIX` 40. Під чистим ударом лежить геть розплавлена копія."],
+   "takes": {"before": "Чисто й порожньо", "result": "З брудом", "toomuch": "Забагато"}
+  },
+  "en": {
+   "title": "Saturation and warmth",
+   "short": "A clean mix with a hole in the middle. We patch it with dirt on the bass, then find out how much heat the master can take.",
+   "goal": "Feel the difference between dirt on one track and heat over the whole mix, and stop before the hit is gone.",
+   "lead": "Overdrive does two things: it draws overtones into a sound that didn't have them, and it shaves the tops off the peaks. The first is what a bass needs, the second is what a mix needs. We start from a sound that is clean to the point of transparent, add too much, and then come back to where it tastes good.",
+   "result": "The same bass and the same notes, and there is 8 dB more between 700 and 1400 Hz: dirt closed the hole, and no new track did. The mix is almost 1 dB louder although its peaks are lower, and the kick hits. There is still some room around 2 kHz, a chord would sit well there.",
+   "steps": {
+    "clean": {
+     "h": "A bass without a speck of dirt",
+     "t": "`C MAIORSK` comes with a `DRIVE` of 30. We take it down to 0 to hear the bare sound. The line is in D: sixteenths clear of the kick, with F and C on steps 8 and 15 to rock it."
+    },
+    "drums": {
+     "h": "Drums, and a hole between them",
+     "t": "Kick, snare and hat in their usual places. Listen to the middle: thick below, hissing above, and nothing in between. On a phone you wouldn't hear this bass at all."
+    },
+    "tube": {
+     "h": "A valve",
+     "t": "`DRIVE` 60 on the bass, type `TUBE`. It adds even overtones, the first of them exactly an octave up, so the sound gets thicker and doesn't scratch. The empty middle has 4 dB more."
+    },
+    "dirty": {
+     "h": "Dirt",
+     "t": "`DIRTY` cuts the wave hard. Another 4 dB in the middle, and the bass growls while its sub stays where it was. This is how one track fills the space of two."
+    },
+    "toomuch": {
+     "h": "And now too much",
+     "t": "`DRIVE` 100 on the master and `MIX` 100. It is 4 dB louder, and for a moment that seems better. Listen to the kick: there is no hit, everything is equally big. Only 4 dB are left between the peak and the average, and a track that is alive has 10 to 13.",
+     "tip": "Louder always seems better. Match the loudness before you choose."
+    },
+    "enough": {
+     "h": "As much as the kick allows",
+     "t": "`DRIVE` 40, `MIX` 75. A quarter of clean sound keeps the hit, and the saturation toasts the tips. The peaks are 1 dB lower and the rest of the mix has come up."
+    },
+    "warmth": {
+     "h": "How warm",
+     "t": "`WARMTH` is a rounded top. At 100 it is as warm as under a blanket, and the hat goes dim. At 30 the top breathes and the grit no longer cuts. Leave it at 30."
+    },
+    "loud": {
+     "h": "Level, and save",
+     "t": "`GAIN` +11 lifts the finished thing. Stop, save, and compare the recordings: in the first pair listen to the middle, in the second to the kick."
+    }
+   },
+   "mistakes": ["The mix is huge and nobody feels like dancing. The hit has been eaten: bring the master's `DRIVE` down to 30.", "The bass growls, but a small speaker doesn't show it. The overtones are there and the filter holds them back: open `CUTOFF` to 357.", "You add a little heat everywhere, and everything ends up the same. Make one thing dirty and let the rest be its background."],
+   "more": ["Go through the bass's types once more: `TUBE`, `TAPE`, `DIRTY`. The loudness hardly changes, so what you hear is the colour.", "Lay a chord into the hole: S3, an octave up, `I LUHANSKE`, D on steps 1 and 4.", "Parallel heat: `DRIVE` 100 and `MIX` 40. Under the clean hit lies a copy that has melted right through."],
+   "takes": {"before": "Clean and hollow", "result": "With dirt", "toomuch": "Too much"}
+  },
+  "ru": {
+   "title": "Сатурация и тепло",
+   "short": "Чистый микс с дырой посередине. Латаем её грязью баса, потом ищем, сколько жара выдержит мастер.",
+   "goal": "Почувствовать разницу между грязью на одной дорожке и жаром на всём миксе и остановиться до того, как пропадёт удар.",
+   "lead": "Перегруз делает две вещи: дорисовывает звуку обертоны, которых в нём не было, и срезает верхушки пиков. Первое нужно басу, второе нужно миксу. Начнём с чистого до прозрачности, потом прибавим слишком много, а потом вернёмся к вкусному.",
+   "result": "Тот же бас, те же ноты, а между 700 и 1400 Гц стало на 8 дБ больше: дыру закрыла грязь, а не новая дорожка. Микс почти на 1 дБ громче, хотя пики ниже, и бочка бьёт. Около 2 кГц ещё осталось место, там хорошо сядет аккорд.",
+   "steps": {
+    "clean": {
+     "h": "Бас без капли грязи",
+     "t": "`C MAIORSK` приходит с `DRIVE` 30. Снимаем его до 0, чтобы услышать голый звук. Линия в ре: шестнадцатые мимо бочки, а фа и до на шагах 8 и 15 её раскачивают."
+    },
+    "drums": {
+     "h": "Барабаны, и дыра между ними",
+     "t": "Бочка, малый и хэт на обычных местах. Послушай середину: внизу толсто, вверху шипит, а между ними пусто. С телефона такой бас не услышишь вообще."
+    },
+    "tube": {
+     "h": "Лампа",
+     "t": "`DRIVE` баса 60, тип `TUBE`. Он добавляет чётные обертоны, первый из них ровно октавой выше, поэтому звук толстеет, а не царапает. В пустой середине стало на 4 дБ больше."
+    },
+    "dirty": {"h": "Грязь", "t": "`DIRTY` режет волну резко. Ещё 4 дБ в середине, и бас уже рычит, а его саб остался, где был. Вот так одна дорожка заполняет место двух."},
+    "toomuch": {
+     "h": "А теперь слишком много",
+     "t": "`DRIVE` мастера 100 и `MIX` 100. Громче на 4 дБ, и в первый миг кажется, что лучше. Послушай бочку: удара нет, всё одинаково большое. Между пиком и средним осталось 4 дБ, а у живого трека их 10–13.",
+     "tip": "Громче всегда кажется лучше. Прежде чем выбирать, сравняй громкость."
+    },
+    "enough": {
+     "h": "Столько, чтобы бочка била",
+     "t": "`DRIVE` 40, `MIX` 75. Четверть чистого звука держит удар, а насыщение слегка поджаривает верхушки. Пики упали на 1 дБ, а остальной микс поднялся."
+    },
+    "warmth": {"h": "Сколько тепла", "t": "`WARMTH` это скруглённый верх. На 100 тепло, как под одеялом: хэт тускнеет. На 30 верх дышит, а песок уже не режет. Оставь 30."},
+    "loud": {"h": "Уровень и сохранение", "t": "`GAIN` +11 поднимает готовое. Останови и сохрани, а потом сравни записи: в первой паре слушай середину, во второй бочку."}
+   },
+   "mistakes": ["Микс огромный, а танцевать не хочется. Удар съеден: убавь `DRIVE` мастера до 30.", "Бас рычит, но на маленькой колонке его не слышно. Обертоны есть, их не пускает фильтр: открой `CUTOFF` до 357.", "Добавляешь жара везде понемногу, и всё становится одинаковым. Пачкать стоит что-то одно, а остальное пусть будет фоном."],
+   "more": ["Пройди типы баса ещё раз: `TUBE`, `TAPE`, `DIRTY`. Громкость почти та же, так что слышишь именно цвет.", "Положи в дыру аккорд: S3, октавой выше, `I LUHANSKE`, ре на шагах 1 и 4.", "Параллельный жар: `DRIVE` 100 и `MIX` 40. Под чистым ударом лежит совершенно расплавленная копия."],
+   "takes": {"before": "Чисто и пусто", "result": "С грязью", "toomuch": "Слишком много"}
+  },
+  "es": {
+   "title": "Saturación y calidez",
+   "short": "Una mezcla limpia con un agujero en medio. Lo tapamos con la suciedad del bajo y luego buscamos cuánto calor aguanta el máster.",
+   "goal": "Notar la diferencia entre ensuciar una pista y calentar toda la mezcla, y parar antes de que desaparezca el golpe.",
+   "lead": "La saturación hace dos cosas: le dibuja al sonido armónicos que no tenía y recorta las puntas de los picos. Lo primero le viene bien al bajo; lo segundo, a la mezcla. Empezamos con algo limpio hasta la transparencia, nos pasamos a propósito y luego volvemos a donde está rico.",
+   "result": "El mismo bajo y las mismas notas, y entre 700 y 1400 Hz hay 8 dB más: el agujero lo ha cerrado la suciedad, no una pista nueva. La mezcla suena casi 1 dB más fuerte aunque los picos son más bajos, y el bombo pega. Cerca de 2 kHz aún queda sitio, ahí encajaría bien un acorde.",
+   "steps": {
+    "clean": {
+     "h": "Un bajo sin una mota",
+     "t": "`C MAIORSK` viene con `DRIVE` 30. Lo bajamos a 0 para oír el sonido desnudo. La línea está en re: semicorcheas que esquivan el bombo, con fa y do en los pasos 8 y 15 para que se balancee."
+    },
+    "drums": {
+     "h": "La batería, y un agujero en medio",
+     "t": "Bombo, caja y charles en sus sitios de siempre. Escucha el centro: abajo grueso, arriba siseo y entre los dos, nada. En un móvil este bajo ni se oye."
+    },
+    "tube": {
+     "h": "Una válvula",
+     "t": "`DRIVE` 60 en el bajo, tipo `TUBE`. Añade armónicos pares, el primero justo una octava por encima, así que el sonido engorda y no araña. En el centro vacío hay 4 dB más."
+    },
+    "dirty": {
+     "h": "Suciedad",
+     "t": "`DIRTY` corta la onda en seco. Otros 4 dB en el centro, y el bajo ya gruñe mientras su sub sigue donde estaba. Así una pista llena el sitio de dos."
+    },
+    "toomuch": {
+     "h": "Y ahora, demasiado",
+     "t": "`DRIVE` del máster en 100 y `MIX` en 100. Suena 4 dB más fuerte y por un momento parece mejor. Escucha el bombo: no hay golpe, todo es igual de grande. Entre el pico y la media quedan 4 dB, y un tema vivo tiene de 10 a 13.",
+     "tip": "Más fuerte siempre parece mejor. Iguala el volumen antes de elegir."
+    },
+    "enough": {
+     "h": "Lo que el bombo permita",
+     "t": "`DRIVE` 40, `MIX` 75. Una cuarta parte de sonido limpio conserva el golpe y la saturación tuesta un poco las puntas. Los picos han bajado 1 dB y el resto de la mezcla ha subido."
+    },
+    "warmth": {
+     "h": "Cuánta calidez",
+     "t": "`WARMTH` es redondear los agudos. En 100 hace calor, como debajo de una manta, y el charles se apaga. En 30 los agudos respiran y la arenilla ya no corta. Déjalo en 30."
+    },
+    "loud": {
+     "h": "Nivel y a guardar",
+     "t": "`GAIN` +11 sube el conjunto terminado. Para, guarda y compara las grabaciones: en la primera pareja escucha el centro; en la segunda, el bombo."
+    }
+   },
+   "mistakes": ["La mezcla es enorme y no dan ganas de bailar. Se ha comido el golpe: baja el `DRIVE` del máster a 30.", "El bajo gruñe, pero en un altavoz pequeño no se oye. Los armónicos están, el filtro no los deja salir: abre `CUTOFF` a 357.", "Pones un poco de calor en todas partes y todo acaba igual. Ensucia una cosa y deja que el resto sea su fondo."],
+   "more": ["Repasa los tipos del bajo: `TUBE`, `TAPE`, `DIRTY`. El volumen casi no cambia, así que lo que oyes es el color.", "Mete un acorde en el agujero: S3, una octava más arriba, `I LUHANSKE`, re en los pasos 1 y 4.", "Calor en paralelo: `DRIVE` 100 y `MIX` 40. Debajo del golpe limpio va una copia fundida del todo."],
+   "takes": {"before": "Limpio y hueco", "result": "Con suciedad", "toomuch": "Demasiado"}
+  }
+ }
+}

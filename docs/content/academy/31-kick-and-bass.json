@@ -1,0 +1,205 @@
+{
+ "n": 31,
+ "level": 4,
+ "minutes": 14,
+ "hard": 2,
+ "bpm": 130,
+ "key": "B flat minor",
+ "from": null,
+ "steps": [
+  {"id": "bass", "do": ["[HOME] W7 = PATTERN 7", "K1 +10 = TEMPO 130", "OCT- OCT- = OCTAVE -2", "SELECT +1 = S2 VA VCF", "PRESET +4 = PRESET C MAIORSK", "B3 B3", "SEQ = STEP ON", "W1 W2 W3 W4 W5 W6 W7 W8 W9 W10 W11 W12 W13 W14 W15 W16 = STEP 16 A#1"]},
+  {"id": "kick", "do": ["B5 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +5 = PRESET C LYMAN", "W1 W5 W9 W13 = STEP 13 C2", "EDIT = PAGE DRUM, 1 OF 4", "K2 +25 = DECAY 90", "PLAY = PLAY", "wait 2 bars"]},
+  {"id": "hat", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B8 = D4 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +10 = PRESET I KAMIANKA", "W3 W7 W11 W15 = STEP 15 C4", "SEL = PAGE MIXER, 1 OF 5", "K1 -45 = VOL D4 55", "wait 1 bars"]},
+  {"id": "tune", "do": ["SELECT -3 = D1 SYN KICK", "EDIT = PAGE DRUM, 1 OF 4", "K1 +6 = TUNE -2", "wait 2 bars", "shot"]},
+  {"id": "holes", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B2 = S2 VA VCF", "W1 W5 W9 W13 = STEP 13 OFF", "[W15] K1 +3 = NOTE C#2", "[W16] K1 -2 = NOTE G#1", "wait 2 bars", "shot"]},
+  {"id": "length", "do": ["B5 = D1 SYN KICK", "EDIT = PAGE DRUM, 1 OF 4", "K2 -15 = DECAY 75", "wait 2 bars"]},
+  {"id": "bite", "do": ["B2 = S2 VA VCF", "[EDIT] SELECT +5 = PAGE CHARACTER, 6 OF 9", "K1 +50 = DRIVE 80", "K2 +5 = TYPE DIRTY", "wait 2 bars", "shot"]},
+  {"id": "loud", "do": ["[FX] SELECT +3 = PAGE MASTER, 4 OF 6", "K4 +18 = GAIN +9 DB", "PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {"before": {"after": "hat", "do": ["[FX] SELECT +3", "K4 +15"], "bars": 4}, "result": {"after": "loud", "bars": 4}},
+ "compare": [["before", "result"]],
+ "tries": [
+  {"after": "loud", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B2 = S2 VA VCF", "[W2] K1 -1 = NOTE A1"]},
+  {"after": "bite", "do": ["SEL = PAGE MIXER, 1 OF 5", "K1 -15 = VOL S2 85"]},
+  {"after": "length", "do": ["K2 +15 = DECAY 90", "K2 -15 = DECAY 75"]},
+  {"after": "bite", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B6 = D2 SNARE", "PRESET +7 = PRESET I YALTA", "W5 W13 = STEP 13 G3", "SEL = PAGE MIXER, 1 OF 5", "K1 -35 = VOL D2 65"]},
+  {"after": "bite", "do": ["[EDIT] SELECT -2 = PAGE FILTER, 4 OF 9", "K1 +10 = CUTOFF 505"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Як помирити бочку й бас",
+   "short": "Двоє стоять на одній сходинці. Спільна нота, чотири дірки в лінії й коротший хвіст, і обох знову чути.",
+   "goal": "Зробити з порожнього патерна низ, у якому бочка б'є, а бас котиться, і жодне не ковтає іншого.",
+   "lead": "Бочка й бас живуть в одному місці, між 45 і 120 Гц. Коли обоє хочуть грати там одночасно, їхні хвилі складаються: піки ростуть, а розібрати нічого не можна. Компресор тут ще не потрібен. Спершу навмисно зіпсуємо, потім полагодимо трьома рішеннями.",
+   "result": "Гул став ходою: бочка окремо, бас окремо, на двох останніх кроках лінія ворушиться. Піки низу впали приблизно на 3 дБ, хоча гучності баса ніхто не чіпав. Між 350 і 1400 Гц ще лишається трохи місця, а вище, до хета, майже порожньо: туди потім стануть акорд і малий барабан.",
+   "steps": {
+    "bass": {
+     "h": "Бас без пауз",
+     "t": "`C MAIORSK` це круглий аналоговий бас. На октаві −2 третя чорна клавіша дає сі-бемоль, 58 Гц. Став цю ноту на всі шістнадцять кроків: так роблять перше, що спаде на думку, і так починається біда."
+    },
+    "kick": {
+     "h": "Бочка, якої забагато",
+     "t": "`C LYMAN` глибока, і хвіст у неї ми розтягнемо: `DECAY` 90. Окремо така бочка здається могутньою. З басом виходить один суцільний гул, у якому ударів майже не видно."
+    },
+    "hat": {"h": "Хет для відліку", "t": "Відкритий хет між долями, `VOL` 55. Він не бере участі в сварці, зате показує, де ритм, а де каша."},
+    "tune": {
+     "h": "Одна нота на двох",
+     "t": "Бочка стоїть на соль, 49 Гц, бас на сі-бемоль, 58. Дві сусідні ноти так низько не дають акорду, вони тремтять: дев'ять разів на секунду. Шість клацань `TUNE`, і бочка теж сі-бемоль.",
+     "tip": "Клацання `TUNE` це півтону навпіл. Два клацання, один півтон."
+    },
+    "holes": {
+     "h": "Чотири дірки",
+     "t": "Прибери бас із кроків 1, 5, 9 і 13. Тепер на кожну долю в самому низу грає хтось один. Це найдешевше зведення у світі: нічого не крутиш, лише мовчиш. На кроках 15 і 16 зміни ноти на до-дієз і соль-дієз, щоб лінія повертала на початок."
+    },
+    "length": {
+     "h": "Хвіст бочки",
+     "t": "Бочка досі лежить на басі, бо звучить довше за одну шістнадцяту. `DECAY` 75 лишає їй вагу й відпускає місце. Це головний крок уроку: удари піднялися над рештою ще на 2 дБ."
+    },
+    "bite": {
+     "h": "Баса чути й у телефоні",
+     "t": "Маленька колонка не грає 58 Гц, тож бас там зникне. `DRIVE` 80 із типом `DIRTY` домальовує обертони вище: між 700 і 1400 Гц їх стає більше на 12 дБ, а низ лишається на місці. Вухо почує обертони й саме добудує низ.",
+     "tip": "Затисни [[EDIT]] і крути [[SELECT]]: сторінки звуку гортаються без зайвих натискань."
+    },
+    "loud": {
+     "h": "Гучність наприкінці",
+     "t": "Поки зводили, усе звучало тихо, і так має бути. `GAIN` +9 дБ підіймає готове разом, баланс не міняється. Зупини й збережи: з цього низу починаються наступні уроки."
+    }
+   },
+   "mistakes": ["Лінія раптом в іншій тональності. Крок бере останню зіграну ноту: ти зачепив іншу клавішу. Затисни крок і поверни [[K1]].", "Бас заступає бочку, а ти додаєш бочці. Вище за 100 однаково немає куди. Опусти бас: `VOL` 85.", "Не чути, на якій ноті бочка. Розтягни `DECAY` до 90, настрой, поверни на 75."],
+   "more": ["Додай малий: чорна 6, [[PRESET]] на `I YALTA`, кроки 5 і 13, `VOL` 65. Порожнє місце над басом одразу закриється.", "Відкрий басу `CUTOFF` до 505: він стане зухвалішим, і діра під малим поменшає.", "Поверни басу ноти на долях і постав сайдчейн, як у наступному уроці. Порівняй, що більше качає: пауза чи поклін."],
+   "takes": {"before": "Обоє внизу, гул", "result": "Помирилися"}
+  },
+  "en": {
+   "title": "Kick and bass that get along",
+   "short": "Two of them on one step of the stairs. One shared note, four holes in the line, a shorter tail, and you hear both again.",
+   "goal": "Build a low end from an empty pattern in which the kick hits, the bass rolls and neither swallows the other.",
+   "lead": "Kick and bass live in the same place, between 45 and 120 Hz. When both want to play there at the same moment their waves add up: the peaks grow and nothing can be told apart. This doesn't call for a compressor yet. First we spoil it on purpose, then we mend it with three decisions.",
+   "result": "The drone has turned into a walk: here the kick, there the bass, and on the last two steps the line stirs. The peaks of the low end fell by about 3 dB although nobody touched the bass's volume. There is still a little room between 350 and 1400 Hz, and above that, up to the hat, it is almost empty: a chord and a snare will move in there later.",
+   "steps": {
+    "bass": {
+     "h": "A bass without a rest",
+     "t": "`C MAIORSK` is a round analogue bass. At octave −2 the third black key gives B flat, 58 Hz. Put that note on all sixteen steps: it is the first thing that comes to mind, and it is where the trouble starts."
+    },
+    "kick": {
+     "h": "Too much of a kick",
+     "t": "`C LYMAN` is deep, and we stretch its tail as well: `DECAY` 90. By itself a kick like that seems mighty. With the bass it becomes one long hum in which you can hardly make out the hits."
+    },
+    "hat": {"h": "A hat to count by", "t": "An open hat between the beats, `VOL` 55. It takes no part in the quarrel, but it shows you where the rhythm is and where the mush."},
+    "tune": {
+     "h": "One note for two",
+     "t": "The kick stands on G, 49 Hz, the bass on B flat, 58. Two neighbours that low don't make a chord, they tremble: nine times a second. Six clicks of `TUNE` and the kick is B flat too.",
+     "tip": "A click of `TUNE` is half a semitone. Two clicks, one semitone."
+    },
+    "holes": {
+     "h": "Four holes",
+     "t": "Take the bass off steps 1, 5, 9 and 13. Now only one of them plays the bottom on every beat. It is the cheapest mix in the world: you turn nothing, you only keep quiet. On steps 15 and 16 change the notes to C sharp and G sharp, so that the line turns back to its start."
+    },
+    "length": {
+     "h": "The kick's tail",
+     "t": "The kick still lies on top of the bass, because it lasts longer than a sixteenth. `DECAY` 75 leaves it its weight and lets go of the space. This is the step that matters most: the hits stand 2 dB further above the rest."
+    },
+    "bite": {
+     "h": "A bass you hear on a phone",
+     "t": "A small speaker can't play 58 Hz, so the bass would vanish there. `DRIVE` 80 of the `DIRTY` type draws overtones above it: between 700 and 1400 Hz there are 12 dB more of them, and the bottom stays where it was. The ear hears the overtones and fills in the bottom by itself.",
+     "tip": "Hold [[EDIT]] and turn [[SELECT]]: the sound's pages go by without all the pressing."
+    },
+    "loud": {
+     "h": "Level, at the end",
+     "t": "While we were mixing it was all rather quiet, and so it should be. `GAIN` +9 dB lifts the finished thing as a whole and leaves the balance alone. Stop and save: the next lessons start from this low end."
+    }
+   },
+   "mistakes": ["The line is suddenly in another key. A step takes the last note you played: you brushed another key. Hold the step and turn [[K1]].", "The bass covers the kick and you turn the kick up. There is nothing above 100 anyway. Bring the bass down: `VOL` 85.", "You can't hear which note the kick is on. Stretch `DECAY` to 90, tune it, go back to 75."],
+   "more": ["Add a snare: black key 6, [[PRESET]] to `I YALTA`, steps 5 and 13, `VOL` 65. The empty space over the bass fills up at once.", "Open the bass's `CUTOFF` to 505: it gets cheekier, and the hole under the snare shrinks.", "Give the bass its notes on the beats back and put a sidechain on it, as in the next lesson. Compare which one moves you more, the rest or the bow."],
+   "takes": {"before": "Both at the bottom, a hum", "result": "Friends again"}
+  },
+  "ru": {
+   "title": "Как подружить бочку и бас",
+   "short": "Двое стоят на одной ступеньке. Общая нота, четыре дырки в линии и хвост покороче, и обоих снова слышно.",
+   "goal": "Собрать из пустого паттерна низ, в котором бочка бьёт, бас катится и никто никого не глотает.",
+   "lead": "Бочка и бас живут в одном месте, между 45 и 120 Гц. Когда оба хотят играть там одновременно, их волны складываются: пики растут, а разобрать ничего нельзя. Компрессор тут пока не нужен. Сначала нарочно испортим, потом починим тремя решениями.",
+   "result": "Гул превратился в походку: тут бочка, там бас, а на двух последних шагах линия шевелится. Пики низа упали примерно на 3 дБ, хотя громкость баса никто не трогал. Между 350 и 1400 Гц ещё осталось немного места, а выше, до хэта, почти пусто: туда потом встанут аккорд и малый барабан.",
+   "steps": {
+    "bass": {
+     "h": "Бас без пауз",
+     "t": "`C MAIORSK` это круглый аналоговый бас. На октаве −2 третья чёрная клавиша даёт си-бемоль, 58 Гц. Поставь эту ноту на все шестнадцать шагов: первое, что приходит в голову, и с этого начинаются неприятности."
+    },
+    "kick": {
+     "h": "Бочка, которой слишком много",
+     "t": "`C LYMAN` глубокая, а хвост мы ей ещё и растянем: `DECAY` 90. Одна такая бочка кажется могучей. Вместе с басом выходит сплошной гул, в котором ударов почти не разобрать."
+    },
+    "hat": {"h": "Хэт для отсчёта", "t": "Открытый хэт между долями, `VOL` 55. В ссоре он не участвует, зато показывает, где ритм, а где каша."},
+    "tune": {
+     "h": "Одна нота на двоих",
+     "t": "Бочка стоит на соль, 49 Гц, бас на си-бемоль, 58. Две соседние ноты так низко не складываются в аккорд, они дрожат: девять раз в секунду. Шесть щелчков `TUNE`, и бочка тоже си-бемоль.",
+     "tip": "Щелчок `TUNE` это половина полутона. Два щелчка, один полутон."
+    },
+    "holes": {
+     "h": "Четыре дырки",
+     "t": "Убери бас с шагов 1, 5, 9 и 13. Теперь на каждую долю в самом низу играет кто-то один. Это самое дешёвое сведение в мире: ничего не крутишь, только молчишь. На шагах 15 и 16 смени ноты на до-диез и соль-диез, чтобы линия сворачивала к началу."
+    },
+    "length": {
+     "h": "Хвост бочки",
+     "t": "Бочка всё ещё лежит на басу, потому что звучит дольше одной шестнадцатой. `DECAY` 75 оставляет ей вес и освобождает место. Это главный шаг урока: удары поднялись над остальным ещё на 2 дБ."
+    },
+    "bite": {
+     "h": "Бас слышно и в телефоне",
+     "t": "Маленький динамик не играет 58 Гц, и бас там пропадёт. `DRIVE` 80 с типом `DIRTY` дорисовывает обертоны выше: между 700 и 1400 Гц их становится больше на 12 дБ, а низ остаётся на месте. Ухо услышит обертоны и само достроит низ.",
+     "tip": "Зажми [[EDIT]] и крути [[SELECT]]: страницы звука листаются без лишних нажатий."
+    },
+    "loud": {
+     "h": "Громкость в конце",
+     "t": "Пока сводили, всё звучало тихо, и это правильно. `GAIN` +9 дБ поднимает готовое целиком, баланс не меняется. Останови и сохрани: с этого низа начинаются следующие уроки."
+    }
+   },
+   "mistakes": ["Линия вдруг в другой тональности. Шаг берёт последнюю сыгранную ноту: ты задел другую клавишу. Зажми шаг и поверни [[K1]].", "Бас заслоняет бочку, а ты прибавляешь бочке. Выше 100 всё равно некуда. Опусти бас: `VOL` 85.", "Не слышно, на какой ноте бочка. Растяни `DECAY` до 90, настрой, верни на 75."],
+   "more": ["Добавь малый: чёрная 6, [[PRESET]] на `I YALTA`, шаги 5 и 13, `VOL` 65. Пустое место над басом сразу закроется.", "Открой басу `CUTOFF` до 505: он станет наглее, и дыра под малым уменьшится.", "Верни басу ноты на долях и поставь сайдчейн, как в следующем уроке. Сравни, что качает сильнее: пауза или поклон."],
+   "takes": {"before": "Оба внизу, гул", "result": "Подружились"}
+  },
+  "es": {
+   "title": "Bombo y bajo en paz",
+   "short": "Dos en el mismo escalón. Una nota común, cuatro agujeros en la línea y una cola más corta, y vuelves a oír a los dos.",
+   "goal": "Montar desde un patrón vacío unos graves en los que el bombo pega, el bajo rueda y ninguno se traga al otro.",
+   "lead": "El bombo y el bajo viven en el mismo sitio, entre 45 y 120 Hz. Cuando los dos quieren tocar ahí a la vez, sus ondas se suman: los picos crecen y no se distingue nada. Para esto todavía no hace falta un compresor. Primero lo estropeamos a propósito y luego lo arreglamos con tres decisiones.",
+   "result": "El zumbido se ha vuelto un paso firme: aquí el bombo, ahí el bajo, y en los dos últimos pasos la línea se mueve. Los picos de los graves han bajado unos 3 dB, y nadie ha tocado el volumen del bajo. Entre 350 y 1400 Hz aún queda algo de sitio y por encima, hasta el charles, está casi vacío: ahí entrarán después un acorde y una caja.",
+   "steps": {
+    "bass": {
+     "h": "Un bajo sin silencios",
+     "t": "`C MAIORSK` es un bajo analógico y redondo. En la octava −2 la tercera tecla negra da si bemol, 58 Hz. Pon esa nota en los dieciséis pasos: es lo primero que se le ocurre a cualquiera, y ahí empiezan los problemas."
+    },
+    "kick": {
+     "h": "Demasiado bombo",
+     "t": "`C LYMAN` es profundo, y encima le estiramos la cola: `DECAY` 90. Un bombo así, solo, parece enorme. Con el bajo sale un único zumbido en el que apenas se distinguen los golpes."
+    },
+    "hat": {
+     "h": "Un charles para contar",
+     "t": "Un charles abierto entre los tiempos, `VOL` 55. No participa en la pelea, pero te enseña dónde está el ritmo y dónde la papilla."
+    },
+    "tune": {
+     "h": "Una nota para los dos",
+     "t": "El bombo está en sol, 49 Hz, y el bajo en si bemol, 58. Dos notas vecinas tan graves no forman un acorde, tiemblan: nueve veces por segundo. Seis clics de `TUNE` y el bombo también es si bemol.",
+     "tip": "Un clic de `TUNE` es medio semitono. Dos clics, un semitono."
+    },
+    "holes": {
+     "h": "Cuatro agujeros",
+     "t": "Quita el bajo de los pasos 1, 5, 9 y 13. Ahora en cada tiempo solo uno toca lo más grave. Es la mezcla más barata del mundo: no giras nada, solo te callas. En los pasos 15 y 16 cambia las notas a do sostenido y sol sostenido, para que la línea dé la vuelta hacia el principio."
+    },
+    "length": {
+     "h": "La cola del bombo",
+     "t": "El bombo sigue tumbado encima del bajo, porque dura más que una semicorchea. `DECAY` 75 le deja el peso y suelta el espacio. Es el paso más importante de la lección: los golpes sobresalen 2 dB más."
+    },
+    "bite": {
+     "h": "Un bajo que se oye en el móvil",
+     "t": "Un altavoz pequeño no llega a 58 Hz, y ahí el bajo desaparecería. `DRIVE` 80 de tipo `DIRTY` dibuja armónicos por encima: entre 700 y 1400 Hz hay 12 dB más, y lo grave se queda donde estaba. El oído oye los armónicos y completa solo lo que falta abajo.",
+     "tip": "Mantén [[EDIT]] y gira [[SELECT]]: las páginas del sonido pasan sin tanta pulsación."
+    },
+    "loud": {
+     "h": "El volumen, al final",
+     "t": "Mientras mezclábamos todo sonaba flojo, y así tiene que ser. `GAIN` +9 dB sube el conjunto terminado y no toca el equilibrio. Para y guarda: las próximas lecciones salen de estos graves."
+    }
+   },
+   "mistakes": ["De pronto la línea está en otra tonalidad. Un paso toma la última nota que has tocado: has rozado otra tecla. Mantén el paso y gira [[K1]].", "El bajo tapa al bombo y tú subes el bombo. Por encima de 100 no hay nada. Baja el bajo: `VOL` 85.", "No oyes en qué nota está el bombo. Alarga `DECAY` a 90, afina y vuelve a 75."],
+   "more": ["Añade una caja: negra 6, [[PRESET]] hasta `I YALTA`, pasos 5 y 13, `VOL` 65. El hueco sobre el bajo se cierra enseguida.", "Abre el `CUTOFF` del bajo a 505: se vuelve más descarado y el agujero bajo la caja se encoge.", "Devuélvele al bajo las notas de los tiempos y ponle un sidechain, como en la lección siguiente. Compara qué mueve más, el silencio o la reverencia."],
+   "takes": {"before": "Los dos abajo, un zumbido", "result": "Hechas las paces"}
+  }
+ }
+}

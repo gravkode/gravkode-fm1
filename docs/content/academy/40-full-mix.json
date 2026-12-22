@@ -1,0 +1,240 @@
+{
+ "n": 40,
+ "level": 4,
+ "minutes": 20,
+ "hard": 3,
+ "bpm": 132,
+ "key": "A minor",
+ "from": null,
+ "steps": [
+  {
+   "id": "tones",
+   "do": ["[HOME] W7 = PATTERN 7", "K1 +12 = TEMPO 132", "SELECT +1 = S2 VA VCF", "OCT- OCT- = OCTAVE -2", "PRESET +4 = PRESET C MAIORSK", "W3 W3", "SEQ = STEP ON", "W3 W4 W7 W8 W11 W12 W15 W16 = STEP 16 A1", "[W8] K1 +3 = NOTE C2", "[W16] K1 -2 = NOTE G1", "HOME = HOME S2", "OCT+ OCT+ = OCTAVE +0", "SELECT +1 = S3 CHORDS", "PRESET +6 = PRESET I LUHANSKE", "W3 W3", "SEQ = STEP ON", "W4 W7 W12 = STEP 12 A3"]
+  },
+  {
+   "id": "drums",
+   "do": ["B5 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +5 = PRESET C LYMAN", "W1 W5 W9 W13 = STEP 13 C2", "B6 = D2 SNARE", "PRESET +7 = PRESET I YALTA", "W5 W13 = STEP 13 G3", "B7 = D3 HI-HAT", "PRESET +6 = PRESET W SPIRNE", "W1 W2 W4 W5 W6 W8 W9 W10 W12 W13 W14 W16 = STEP 16 C4", "B8 = D4 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +10 = PRESET I KAMIANKA", "W3 W7 W11 W15 = STEP 15 C4", "PLAY = PLAY", "wait 2 bars"]
+  },
+  {"id": "levels", "do": ["SEL = PAGE MIXER, 1 OF 5", "K1 -52 = VOL D4 48", "SELECT -1 = D3 HI-HAT", "K1 -50 = VOL D3 50", "SELECT -1 = D2 SNARE", "K1 -42 = VOL D2 58", "wait 2 bars"]},
+  {"id": "chord", "do": ["SEL = PAGE PAN, 2 OF 5", "SELECT -3 = S3 CHORDS", "K2 +80 = WIDTH S3 80%", "SEL = PAGE FILTER, 3 OF 5", "K1 +20 = FILTER S3 HP 220", "wait 2 bars"]},
+  {"id": "duck", "do": ["SEL = PAGE SIDECHAIN, 4 OF 5", "SELECT -1 = S2 VA VCF", "K1 +5 = SOURCE D1", "K2 +25 = DEPTH 100%", "K3 -8 = THRESH -38 DB", "K4 -16 = RELEASE 40 MS", "wait 2 bars", "shot"]},
+  {"id": "dirt", "do": ["[EDIT] SELECT +5 = PAGE CHARACTER, 6 OF 9", "K1 +30 = DRIVE 60", "K2 +5 = TYPE DIRTY", "wait 2 bars"]},
+  {
+   "id": "space",
+   "do": ["SEL = PAGE MIXER, 1 OF 5", "K2 -100 = SEND S2 0%", "SELECT +3 = D1 SYN KICK", "K2 -100 = SEND D1 0%", "SELECT +1 = D2 SNARE", "K2 -70 = SEND D2 30%", "SELECT +1 = D3 HI-HAT", "K2 -100 = SEND D3 0%", "K4 -35 = PAN D3 L35", "SELECT +1 = D4 RING HAT", "K2 -85 = SEND D4 15%", "K4 +30 = PAN D4 R30", "FX = PAGE HALL, 1 OF 6", "K1 +45 = AMOUNT 45", "FX = PAGE TAPE, 2 OF 6", "K1 +3 = QUALITY DIRTY TAPE", "FX = PAGE ECHO, 3 OF 6", "K1 +35 = AMOUNT 35", "wait 4 bars", "shot"]
+  },
+  {"id": "master", "do": ["FX = PAGE MASTER, 4 OF 6", "K1 +50 = DRIVE 50", "K4 +22 = GAIN +11 DB", "FX = PAGE GLUE, 5 OF 6", "K1 +45 = GLUE 45", "wait 2 bars", "shot"]},
+  {"id": "check", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "K2 -40 = FILTER -40", "wait 2 bars", "K2 +60 = FILTER 20", "wait 2 bars", "K2 -20 = FILTER 0", "PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "before": {"after": "drums", "do": ["[FX] SELECT +3", "K4 +17"], "bars": 4},
+  "levels": {"after": "levels", "do": ["[FX] SELECT +3", "K4 +24"], "bars": 4},
+  "result": {"after": "check", "bars": 4}
+ },
+ "compare": [["before", "levels"], ["levels", "result"]],
+ "tries": [
+  {"after": "check", "do": ["SEL = PAGE MIXER, 1 OF 5", "K1 -8 = VOL D4 40"]},
+  {"after": "check", "do": ["B2 = S2 VA VCF", "SEL = PAGE MIXER, 1 OF 5", "SEL = PAGE PAN, 2 OF 5", "SEL = PAGE FILTER, 3 OF 5", "SEL = PAGE SIDECHAIN, 4 OF 5", "K2 -30 = DEPTH 70%"]},
+  {"after": "check", "do": ["[FX] SELECT -1 = PAGE MASTER, 4 OF 6", "K4 +2 = GAIN +12 DB", "K4 -2 = GAIN +11 DB"]},
+  {"after": "check", "do": ["FX = PAGE GLUE, 5 OF 6", "K1 -45 = GLUE OFF", "K1 +45 = GLUE 45"]},
+  {"after": "check", "do": ["FX = PAGE GLUE, 5 OF 6", "FX = PAGE EQ, 6 OF 6", "FX = PAGE HALL, 1 OF 6", "K1 +15 = AMOUNT 60", "K2 +20 = TIME 60"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Зведення треку всередині FM-1",
+   "short": "Іспит рівня. Шість доріжок на повній гучності, жодної обробки, і за двадцять хвилин із цього виходить темний щільний мікс.",
+   "goal": "Пройти зведення від початку до кінця в одному порядку: гучності, низ, бруд, простір, майстер, перевірка.",
+   "lead": "Усе з цього рівня за один підхід. Порядок важить більше за окремі цифри: кожен крок спирається на попередній, і якщо гучності хибні, ніякий компресор їх не врятує. Тому починаємо з мікшера, а майстер лишаємо насамкінець.",
+   "result": "Від 45 Гц до 11 кГц жодна смуга не відходить від балансу платівок більш як на 2,5 дБ, а починали з 12. Мікс гучний як для клубу, −14 LUFS, і до стелі ще майже 4 дБ. Еквалайзер так і не знадобився: усе вирішили гучності, фільтр і бруд.",
+   "steps": {
+    "tones": {
+     "h": "Бас і акорд",
+     "t": "Ля мінор, 132. Бас `C MAIORSK` ходить парами між ударами бочки, до і соль його розхитують. `I LUHANSKE` це готовий мінорний септакорд: ставимо ля на 4, 7 і 12, і він хромає проти рівної бочки."
+    },
+    "drums": {
+     "h": "Барабани, усе на 100",
+     "t": "Бочка, малий, шейкер із дірками й відкритий хет саме в цих дірках. Послухай, як буває до зведення: хети кричать, від 2,8 кГц і вище на 9–12 дБ більше, ніж на платівках. Бочку за ними ледве знайдеш."
+    },
+    "levels": {
+     "h": "Гучності",
+     "t": "Бочка, бас і акорд лишаються на 100, решта спускається до них: відкритий хет 48, шейкер 50, малий 58. Три повороти, і верх уже на місці. Стало тихіше, це нормально: гучність повернемо на майстрі.",
+     "tip": "Гучність завжди шукай згори вниз: прибирай те, що заважає, поки не почуєш бочку."
+    },
+    "chord": {
+     "h": "Акорд угору й ушир",
+     "t": "`WIDTH` 80 розсуває його в боки, центр звільняється для бочки й баса. Фільтр `HP 220` зрізає низ, якого в акорді однаково не чути, а місце він займав."
+    },
+    "duck": {
+     "h": "Бас поступається бочці",
+     "t": "Сайдчейн баса від D1: поріг −38, відпускання 40 мс. Перша нота після бочки виходить на 4 дБ тихішою, друга вже на повний зріст. Хвіст бочки договорює, і низ починає качати."
+    },
+    "dirt": {
+     "h": "Бруд",
+     "t": "Бас сидів у підвалі, середина порожня. `DRIVE` 60 і `DIRTY` додають йому 12 дБ між 700 і 1400 Гц. Саб на місці, а зверху тепер гарчить, і дірка між басом та хетами затяглася."
+    },
+    "space": {
+     "h": "Простір",
+     "t": "Бас, бочка й шейкер сухі, вони попереду. Малому 30, хету 15, акорду всі 100, тож він далеко. Шейкер ліворуч, відкритий хет праворуч. `HALL` 45, брудна плівка й трохи луни: акорд лишає по собі іржавий слід."
+    },
+    "master": {
+     "h": "Майстер",
+     "t": "`DRIVE` 50 заокруглює піки, `GAIN` +11 підіймає мікс до клубної гучності. `GLUE` 45 тут додає пів децибела, не більше: мікс уже тримається сам. Так і має бути, коли баланс зроблено раніше."
+    },
+    "check": {
+     "h": "Перевірка",
+     "t": "Фільтр `LIVE` це твій ліхтар. На −40 мають лишитися тільки бочка й бас, по черзі. На 20 чути акорд, малий і хети, а бас лише гарчить. Якщо так і є, поверни на 0, зупини й збережи."
+    }
+   },
+   "mistakes": ["Вухо втомлюється за хвилину. Відкритий хет ще зависоко: у мікшері 40, і не чіпай еквалайзер.", "Бас качає сильніше, ніж хотілося. `DEPTH` 70, і нота після бочки підросте.", "Рука тягнеться до `GAIN` +12. Виходить на 1 дБ гучніше, а бочка пласкіша: повернися на +11."],
+   "more": ["Вимкни `GLUE` і поверни 45. Різниця пів децибела, запам'ятай її на слух: так звучить чесний клей.", "Для брейку: `HALL` `AMOUNT` 60 і `TIME` 60. Акорд спливає, а бочка й бас лишаються сухі.", "Візьми свій патерн і пройди той самий порядок: гучності, низ, бруд, простір, майстер. Еквалайзер останній, і лише коли без нього ніяк."],
+   "takes": {"before": "Усе на 100", "levels": "Лише гучності", "result": "Готовий мікс"}
+  },
+  "en": {
+   "title": "Mixing a track inside the FM-1",
+   "short": "The level's exam. Six tracks at full volume with nothing done to them, and twenty minutes later a dark, dense mix.",
+   "goal": "Go through a mix from beginning to end in one order: levels, low end, dirt, space, master, check.",
+   "lead": "Everything from this level in one sitting. The order matters more than any single figure: each step stands on the one before, and if the levels are wrong no compressor will save them. So we start at the mixer and leave the master for the end.",
+   "result": "From 45 Hz to 11 kHz no band is more than 2.5 dB away from the balance of records, and we started 12 dB off. The mix is as loud as a club needs, −14 LUFS, with almost 4 dB left below the ceiling. The EQ was never needed: levels, a filter and dirt settled it all.",
+   "steps": {
+    "tones": {
+     "h": "A bass and a chord",
+     "t": "A minor, 132. The bass, `C MAIORSK`, walks in pairs between the kicks, and C and G rock it. `I LUHANSKE` is a ready-made minor seventh chord: we put A on 4, 7 and 12, and it limps against the steady kick."
+    },
+    "drums": {
+     "h": "Drums, everything at 100",
+     "t": "Kick, snare, a shaker with holes in it and an open hat right in those holes. Hear what it is like before a mix: the hats scream, from 2.8 kHz up there is 9 to 12 dB more than on records. You can hardly find the kick behind them."
+    },
+    "levels": {
+     "h": "Levels",
+     "t": "Kick, bass and chord stay at 100 and the rest comes down to them: open hat 48, shaker 50, snare 58. Three turns, and the top is in its place. It got quieter, and that's fine: the master will give the loudness back.",
+     "tip": "Always look for a level from the top down: take away what is in the way until you hear the kick."
+    },
+    "chord": {
+     "h": "The chord goes up and out",
+     "t": "`WIDTH` 80 moves it apart to the sides and leaves the centre to the kick and the bass. The filter, `HP 220`, cuts a low end you couldn't hear in the chord anyway, though it was taking up room."
+    },
+    "duck": {
+     "h": "The bass gives way to the kick",
+     "t": "The bass gets a sidechain from D1: threshold −38, release 40 ms. The first note after a kick comes out 4 dB quieter, the second at its full height. The kick's tail gets to finish, and the low end starts to rock."
+    },
+    "dirt": {
+     "h": "Dirt",
+     "t": "The bass was sitting in the cellar and the middle was empty. `DRIVE` 60 and `DIRTY` give it 12 dB more between 700 and 1400 Hz. The sub is where it was, there is a growl on top now, and the hole between the bass and the hats has closed."
+    },
+    "space": {
+     "h": "Space",
+     "t": "Bass, kick and shaker are dry, they stand in front. The snare gets 30, the hat 15 and the chord all 100, so it is far away. Shaker to the left, open hat to the right. `HALL` 45, dirty tape and a little echo: the chord leaves a rusty trail behind it."
+    },
+    "master": {
+     "h": "The master",
+     "t": "`DRIVE` 50 rounds the peaks, `GAIN` +11 lifts the mix to club loudness. `GLUE` 45 adds half a decibel here and no more: the mix holds together already. That is how it should be when the balance was made earlier."
+    },
+    "check": {
+     "h": "The check",
+     "t": "The `LIVE` filter is your torch. At −40 only the kick and the bass should be left, taking turns. At 20 you hear the chord, the snare and the hats, and of the bass only its growl. If that is what you get, go back to 0, stop and save."
+    }
+   },
+   "mistakes": ["Your ear is tired after a minute. The open hat is still too high: 40 in the mixer, and leave the EQ alone.", "The bass pumps more than you wanted. `DEPTH` 70, and the note after the kick grows.", "Your hand reaches for `GAIN` +12. It is 1 dB louder and the kick is flatter: go back to +11."],
+   "more": ["Turn `GLUE` off and back to 45. The difference is half a decibel, learn it by ear: this is what honest glue sounds like.", "For a breakdown: `HALL` `AMOUNT` 60 and `TIME` 60. The chord floats off while the kick and the bass stay dry.", "Take a pattern of your own and go in the same order: levels, low end, dirt, space, master. EQ last, and only if you can't do without it."],
+   "takes": {"before": "Everything at 100", "levels": "Levels only", "result": "The finished mix"}
+  },
+  "ru": {
+   "title": "Сведение трека внутри FM-1",
+   "short": "Экзамен уровня. Шесть дорожек на полной громкости, никакой обработки, и за двадцать минут из этого выходит тёмный плотный микс.",
+   "goal": "Пройти сведение от начала до конца в одном порядке: громкости, низ, грязь, пространство, мастер, проверка.",
+   "lead": "Всё из этого уровня за один подход. Порядок важнее отдельных цифр: каждый шаг опирается на предыдущий, и если громкости неверные, никакой компрессор их не спасёт. Поэтому начинаем с микшера, а мастер оставляем напоследок.",
+   "result": "От 45 Гц до 11 кГц ни одна полоса не отходит от баланса пластинок больше чем на 2,5 дБ, а начинали с 12. Микс громкий, как нужно клубу, −14 LUFS, и до потолка ещё почти 4 дБ. Эквалайзер так и не понадобился: всё решили громкости, фильтр и грязь.",
+   "steps": {
+    "tones": {
+     "h": "Бас и аккорд",
+     "t": "Ля минор, 132. Бас `C MAIORSK` ходит парами между ударами бочки, до и соль его раскачивают. `I LUHANSKE` это готовый минорный септаккорд: ставим ля на 4, 7 и 12, и он хромает против ровной бочки."
+    },
+    "drums": {
+     "h": "Барабаны, всё на 100",
+     "t": "Бочка, малый, шейкер с дырками и открытый хэт как раз в этих дырках. Послушай, как бывает до сведения: хэты кричат, от 2,8 кГц и выше на 9–12 дБ больше, чем на пластинках. Бочку за ними еле найдёшь."
+    },
+    "levels": {
+     "h": "Громкости",
+     "t": "Бочка, бас и аккорд остаются на 100, остальное спускается к ним: открытый хэт 48, шейкер 50, малый 58. Три поворота, и верх уже на месте. Стало тише, это нормально: громкость вернём на мастере.",
+     "tip": "Громкость всегда ищи сверху вниз: убирай то, что мешает, пока не услышишь бочку."
+    },
+    "chord": {
+     "h": "Аккорд вверх и вширь",
+     "t": "`WIDTH` 80 раздвигает его по сторонам, центр освобождается для бочки и баса. Фильтр `HP 220` срезает низ, которого в аккорде всё равно не слышно, а место он занимал."
+    },
+    "duck": {
+     "h": "Бас уступает бочке",
+     "t": "Сайдчейн баса от D1: порог −38, отпускание 40 мс. Первая нота после бочки выходит на 4 дБ тише, вторая уже в полный рост. Хвост бочки договаривает, и низ начинает качать."
+    },
+    "dirt": {
+     "h": "Грязь",
+     "t": "Бас сидел в подвале, середина пустая. `DRIVE` 60 и `DIRTY` добавляют ему 12 дБ между 700 и 1400 Гц. Саб на месте, а сверху теперь рычит, и дыра между басом и хэтами затянулась."
+    },
+    "space": {
+     "h": "Пространство",
+     "t": "Бас, бочка и шейкер сухие, они впереди. Малому 30, хэту 15, аккорду все 100, поэтому он далеко. Шейкер слева, открытый хэт справа. `HALL` 45, грязная плёнка и немного эха: аккорд оставляет за собой ржавый след."
+    },
+    "master": {
+     "h": "Мастер",
+     "t": "`DRIVE` 50 скругляет пики, `GAIN` +11 поднимает микс до клубной громкости. `GLUE` 45 здесь добавляет полдецибела, не больше: микс уже держится сам. Так и должно быть, когда баланс сделан раньше."
+    },
+    "check": {
+     "h": "Проверка",
+     "t": "Фильтр `LIVE` это твой фонарь. На −40 должны остаться только бочка и бас, по очереди. На 20 слышно аккорд, малый и хэты, а бас только рычит. Если так и есть, верни на 0, останови и сохрани."
+    }
+   },
+   "mistakes": ["Ухо устаёт за минуту. Открытый хэт всё ещё высоко: в микшере 40, и не трогай эквалайзер.", "Бас качает сильнее, чем хотелось. `DEPTH` 70, и нота после бочки подрастёт.", "Рука тянется к `GAIN` +12. Выходит на 1 дБ громче, а бочка площе: вернись на +11."],
+   "more": ["Выключи `GLUE` и верни 45. Разница в полдецибела, запомни её на слух: так звучит честный клей.", "Для брейка: `HALL` `AMOUNT` 60 и `TIME` 60. Аккорд уплывает, а бочка и бас остаются сухими.", "Возьми свой паттерн и пройди тот же порядок: громкости, низ, грязь, пространство, мастер. Эквалайзер последним, и только если без него никак."],
+   "takes": {"before": "Всё на 100", "levels": "Только громкости", "result": "Готовый микс"}
+  },
+  "es": {
+   "title": "Mezclar un tema dentro de la FM-1",
+   "short": "El examen del nivel. Seis pistas a todo volumen, sin nada hecho, y veinte minutos después, una mezcla oscura y densa.",
+   "goal": "Hacer una mezcla de principio a fin en un solo orden: volúmenes, graves, suciedad, espacio, máster y comprobación.",
+   "lead": "Todo lo de este nivel de una sentada. El orden importa más que cualquier cifra: cada paso se apoya en el anterior, y si los volúmenes están mal no hay compresor que los salve. Por eso empezamos por el mezclador y dejamos el máster para el final.",
+   "result": "De 45 Hz a 11 kHz ninguna banda se aparta más de 2,5 dB del equilibrio de los discos, y empezamos con 12 de diferencia. La mezcla tiene el volumen que pide un club, −14 LUFS, y aún quedan casi 4 dB hasta el techo. El ecualizador no ha hecho falta: lo han resuelto los volúmenes, un filtro y la suciedad.",
+   "steps": {
+    "tones": {
+     "h": "Un bajo y un acorde",
+     "t": "La menor, 132. El bajo, `C MAIORSK`, camina a pares entre los bombos, y el do y el sol lo balancean. `I LUHANSKE` es un acorde menor con séptima ya hecho: ponemos la en 4, 7 y 12, y cojea contra el bombo recto."
+    },
+    "drums": {
+     "h": "Batería, todo a 100",
+     "t": "Bombo, caja, un shaker con huecos y un charles abierto justo en esos huecos. Escucha cómo es antes de mezclar: los charles gritan, de 2,8 kHz para arriba hay de 9 a 12 dB más que en los discos. Detrás de ellos cuesta encontrar el bombo."
+    },
+    "levels": {
+     "h": "Volúmenes",
+     "t": "Bombo, bajo y acorde se quedan en 100 y lo demás baja hasta ellos: charles abierto 48, shaker 50, caja 58. Tres giros y los agudos ya están en su sitio. Suena más flojo, y es normal: el volumen lo devolverá el máster.",
+     "tip": "Busca siempre el volumen de arriba abajo: quita lo que estorba hasta que oigas el bombo."
+    },
+    "chord": {
+     "h": "El acorde, arriba y a los lados",
+     "t": "`WIDTH` 80 lo separa hacia los lados y deja el centro para el bombo y el bajo. El filtro, `HP 220`, corta unos graves que en el acorde no se oían, pero que ocupaban sitio."
+    },
+    "duck": {
+     "h": "El bajo cede ante el bombo",
+     "t": "El bajo recibe un sidechain desde D1: umbral −38, relajación 40 ms. La primera nota después del bombo sale 4 dB más floja y la segunda, a toda su altura. La cola del bombo termina de hablar y los graves empiezan a balancearse."
+    },
+    "dirt": {
+     "h": "Suciedad",
+     "t": "El bajo vivía en el sótano y el centro estaba vacío. `DRIVE` 60 y `DIRTY` le dan 12 dB más entre 700 y 1400 Hz. El sub sigue en su sitio, encima ahora hay un gruñido y el agujero entre el bajo y los charles se ha cerrado."
+    },
+    "space": {
+     "h": "Espacio",
+     "t": "Bajo, bombo y shaker van secos, están delante. La caja, 30; el charles, 15; el acorde, los 100, y por eso está lejos. Shaker a la izquierda, charles abierto a la derecha. `HALL` 45, cinta sucia y un poco de eco: el acorde deja un rastro oxidado."
+    },
+    "master": {
+     "h": "El máster",
+     "t": "`DRIVE` 50 redondea los picos y `GAIN` +11 sube la mezcla a volumen de club. `GLUE` 45 aquí añade medio decibelio y nada más: la mezcla ya se sostiene sola. Así tiene que ser cuando el equilibrio se ha hecho antes."
+    },
+    "check": {
+     "h": "La comprobación",
+     "t": "El filtro de `LIVE` es tu linterna. En −40 tienen que quedar solo el bombo y el bajo, por turnos. En 20 se oyen el acorde, la caja y los charles, y del bajo, solo el gruñido. Si es así, vuelve a 0, para y guarda."
+    }
+   },
+   "mistakes": ["Al minuto se te cansa el oído. El charles abierto sigue demasiado alto: 40 en el mezclador, y no toques el ecualizador.", "El bajo bombea más de lo que querías. `DEPTH` 70, y la nota después del bombo crece.", "La mano se te va a `GAIN` +12. Suena 1 dB más fuerte y el bombo queda más plano: vuelve a +11."],
+   "more": ["Apaga `GLUE` y vuelve a 45. La diferencia es de medio decibelio, apréndetela de oído: así suena la cola honrada.", "Para un break: `HALL` con `AMOUNT` 60 y `TIME` 60. El acorde se va flotando y el bombo y el bajo siguen secos.", "Coge un patrón tuyo y sigue el mismo orden: volúmenes, graves, suciedad, espacio, máster. El ecualizador al final, y solo si no hay más remedio."],
+   "takes": {"before": "Todo a 100", "levels": "Solo volúmenes", "result": "La mezcla terminada"}
+  }
+ }
+}

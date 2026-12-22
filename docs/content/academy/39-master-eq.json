@@ -1,0 +1,200 @@
+{
+ "n": 39,
+ "level": 4,
+ "minutes": 13,
+ "hard": 2,
+ "bpm": 124,
+ "key": "G minor",
+ "from": null,
+ "steps": [
+  {
+   "id": "tones",
+   "do": ["[HOME] W7 = PATTERN 7", "K1 +4 = TEMPO 124", "SELECT +1 = S2 VA VCF", "OCT- OCT- = OCTAVE -2", "PRESET +6 = PRESET I MAIORSK", "W2 W2", "SEQ = STEP ON", "W3 W7 W11 W14 W15 = STEP 15 G1", "[W14] K1 +3 = NOTE A#1", "HOME = HOME S2", "OCT+ OCT+ = OCTAVE +0", "SELECT +1 = S3 CHORDS", "ALGORITHM +2 = ALGO SWARM", "PRESET +4 = PRESET DONETSK", "W2 W2", "SEQ = STEP ON", "W1 W4 W7 W12 = STEP 12 G3", "[W7] K1 +3 = NOTE A#3", "[W12] K1 -2 = NOTE F3"]
+  },
+  {
+   "id": "drums",
+   "do": ["B5 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +5 = PRESET C LYMAN", "W1 W5 W9 W13 = STEP 13 C2", "B6 = D2 SNARE", "PRESET +5 = PRESET C YALTA", "W5 W13 = STEP 13 G3", "B7 = D3 HI-HAT", "PRESET +5 = PRESET C SPIRNE", "W3 W7 W11 W15 = STEP 15 C4", "SEL = PAGE MIXER, 1 OF 5", "K1 -35 = VOL D3 65", "SELECT -1 = D2 SNARE", "K1 -34 = VOL D2 66", "SELECT -3 = S3 SWARM", "K1 -10 = VOL S3 90"]
+  },
+  {"id": "ear", "do": ["[FX] SELECT +3 = PAGE MASTER, 4 OF 6", "K1 +50 = DRIVE 50", "K4 +20 = GAIN +10 DB", "PLAY = PLAY", "wait 4 bars"]},
+  {"id": "find", "do": ["FX = PAGE GLUE, 5 OF 6", "FX = PAGE EQ, 6 OF 6", "K2 +24 = MID +12 DB", "K4 -50 = MID FREQ 200 HZ", "wait 2 bars", "K4 +20 = MID FREQ 380 HZ", "wait 2 bars", "shot", "K4 +50 = MID FREQ 1.9 KHZ", "wait 2 bars"]},
+  {"id": "cut", "do": ["K4 -50 = MID FREQ 380 HZ", "K2 -24 = MID 0 DB", "wait 2 bars", "K2 -6 = MID -3 DB", "wait 2 bars"]},
+  {"id": "edges", "do": ["K1 +3 = LOW +1.5 DB", "K3 +6 = HIGH +3 DB", "wait 2 bars", "shot"]},
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "before": {"after": "ear", "bars": 4},
+  "result": {"after": "save", "bars": 4},
+  "hole": {"after": "save", "do": ["[FX] SELECT -2", "K4 -12", "FX", "FX", "K1 +15", "K2 +6", "K2 +18", "K3 +12", "K4 +30"], "bars": 4}
+ },
+ "compare": [["before", "result"], ["result", "hole"]],
+ "tries": [
+  {"after": "save", "do": ["K3 +6 = HIGH +6 DB", "K3 -6 = HIGH +3 DB"]},
+  {"after": "save", "do": ["K1 +9 = LOW +6 DB", "K1 -9 = LOW +1.5 DB", "K1 +3 = LOW +3 DB"]},
+  {"after": "save", "do": ["B3 = S3 SWARM", "SEL = PAGE MIXER, 1 OF 5", "K1 -14 = VOL S3 76"]},
+  {"after": "save", "do": ["K1 -3 = LOW 0 DB", "K2 +6 = MID 0 DB", "K3 -6 = HIGH 0 DB", "B3 = S3 SWARM", "SEL = PAGE MIXER, 1 OF 5", "K1 -14 = VOL S3 76", "SELECT +4 = D3 HI-HAT", "K1 +20 = VOL D3 85"]},
+  {"after": "save", "do": ["K4 +50 = MID FREQ 1.9 KHZ", "K2 +6 = MID 0 DB", "K2 +4 = MID +2 DB"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Еквалайзер на майстрі",
+   "short": "Мікс гуде, як у картонній коробці. Шукаємо місце вухом, прибираємо 3 дБ і трохи відкриваємо краї.",
+   "goal": "Навчитися знаходити хвору частоту слухом, лікувати мікс кількома децибелами й бачити, коли еквалайзер вже не помічник.",
+   "lead": "Еквалайзер на майстрі чіпає все одразу: бочку, бас, рій і хет. Тому тут працюють маленькими цифрами й широкими мазками. Зберемо мікс, де все на місці, але звучить він глухо, і знайдемо, що саме заважає.",
+   "result": "Гучність та сама, а коробка зникла: між 350 і 700 Гц на 2,5 дБ менше, над 7 кГц на 3 дБ більше. Тепер баланс близький до платівок у всіх смугах, а зробили це три повороти, жоден не більший за 3 дБ.",
+   "steps": {
+    "tones": {
+     "h": "Бас і рій",
+     "t": "`I MAIORSK` грає низьке соль між ударами бочки, а перед новим тактом зачіпає сі-бемоль. Над ним рій `C BILENKE`: соль, соль, сі-бемоль, фа. Він широкий і тягнеться весь такт, отже й гудіти буде він."
+    },
+    "drums": {
+     "h": "Барабани й гучності",
+     "t": "Рівна бочка, малий на 5 і 13, хет між ударами. Хет 65, малий 66, рій 90. Баланс тут нормальний, кожного чути. Далі мікшер не чіпаємо."
+    },
+    "ear": {
+     "h": "Послухай хворобу",
+     "t": "`DRIVE` 50, `GAIN` +10 і чотири такти без рук. Середина товста, верх під ковдрою. Цифри кажуть те саме: від 180 до 1400 Гц на 3–4 дБ більше, ніж на платівках, а вище 5 кГц на 3 дБ менше."
+    },
+    "find": {
+     "h": "Знайди місце",
+     "t": "Підіймаємо `MID` до +12: так хвора частота сама себе видасть. Крути [[K4]] повільно. На 200 Гц бубонить, на 380 мікс наче заліз у коробку, на 1,9 кГц уже ріже вухо. Коробка на 380, її й шукали.",
+     "tip": "Стало гучно, тож не засиджуйся: вухо звикає за пів хвилини."
+    },
+    "cut": {
+     "h": "Прибери, а не додай",
+     "t": "Повернися на 380 і веди `MID` вниз. На нулі ручка сама спиниться, це зручна мітка. Крутни ще раз, до −3 дБ. Стало чистіше, і здалося, ніби хет підняли, хоча його ніхто не чіпав."
+    },
+    "edges": {"h": "Краї", "t": "`LOW` +1,5 повертає бочці вагу, `HIGH` +3 знімає ковдру з верху. Подивись на криву: пологі гірки, жодних піків. На майстрі так і має бути."},
+    "save": {
+     "h": "Зупини й збережи",
+     "t": "Порівняй записи. У другій парі всі три смуги підняті на 9 дБ, а `GAIN` опущено, щоб гучність була та сама. Між смугами провалля, посередині горб. Гучність живе в `GAIN`, а тут живе тон."
+    }
+   },
+   "mistakes": ["Хет коле. `HIGH` +6 це вже забагато, повернися до +3.", "Низ став великий, а решта кудись відійшла. `LOW` +6 забирає весь запас рівня собі: лиши +1,5.", "Хочеться зняти 6 дБ, а не 3. Тоді винен один звук, а не мікс: рій у мікшері на 76, і еквалайзеру майже нема роботи."],
+   "more": ["Зроби те саме без еквалайзера: усі смуги на 0, рій 76, хет 85. Порівняй, що тобі ближче.", "Той самий прийом угорі: `MID FREQ` 1,9 кГц і `MID` +2. Малий вилазить наперед, а гудіння повертається, бо дзвін один.", "Увімкни улюблений трек на тій самій колонці, потім свій. Різницю в низу й у верху чути за десять секунд."],
+   "takes": {"before": "У коробці", "result": "Відкрито", "hole": "Усе вгору"}
+  },
+  "en": {
+   "title": "EQ on the master",
+   "short": "The mix hums as if it sat in a cardboard box. We find the spot by ear, take out 3 dB and open the edges a little.",
+   "goal": "Learn to find the sore frequency by ear, cure a mix with a few decibels, and see when an EQ is no longer the one to help.",
+   "lead": "An EQ on the master touches everything at once: the kick, the bass, the swarm and the hat. So you work here with small figures and broad strokes. We'll put together a mix in which everything is in its place and yet it sounds dull, and find out what is in the way.",
+   "result": "The loudness is the same and the box is gone: 2.5 dB less between 350 and 700 Hz, 3 dB more above 7 kHz. The balance is now close to records in every band, and it took three turns, none of them bigger than 3 dB.",
+   "steps": {
+    "tones": {
+     "h": "A bass and a swarm",
+     "t": "`I MAIORSK` plays a low G between the kicks and brushes B flat just before the new bar. Above it a swarm, `C BILENKE`: G, G, B flat, F. It is wide and it hangs on for the whole bar, so it will be the one that hums."
+    },
+    "drums": {
+     "h": "Drums and levels",
+     "t": "A steady kick, a snare on 5 and 13, a hat between the kicks. Hat 65, snare 66, swarm 90. The balance is fine, you can hear everyone. We leave the mixer alone from here."
+    },
+    "ear": {
+     "h": "Listen to what's wrong",
+     "t": "`DRIVE` 50, `GAIN` +10 and four bars with your hands off. The middle is thick and the top is under a blanket. The figures say the same: from 180 to 1400 Hz there is 3 to 4 dB more than on records, and above 5 kHz 3 dB less."
+    },
+    "find": {
+     "h": "Find the spot",
+     "t": "We push `MID` up to +12, so that the sore frequency gives itself away. Turn [[K4]] slowly. At 200 Hz it mumbles, at 380 the mix has climbed into a box, at 1.9 kHz it cuts your ear. The box is at 380, and that is what we were after.",
+     "tip": "It got loud, so don't stay there long: an ear gets used to it in half a minute."
+    },
+    "cut": {
+     "h": "Take away, don't add",
+     "t": "Go back to 380 and bring `MID` down. The knob stops at zero by itself, a handy mark. Turn again, to −3 dB. It is cleaner, and it feels as if the hat had come up, though nobody touched it."
+    },
+    "edges": {
+     "h": "The edges",
+     "t": "`LOW` +1.5 gives the kick its weight back, `HIGH` +3 takes the blanket off the top. Look at the curve: gentle hills and no spikes. That is how it should look on a master."
+    },
+    "save": {
+     "h": "Stop and save",
+     "t": "Compare the recordings. In the second pair all three bands are up by 9 dB, with `GAIN` down so that the loudness is the same. There are holes between the bands and a hump in the middle. Loudness lives in `GAIN`, tone lives here."
+    }
+   },
+   "mistakes": ["The hat stings. `HIGH` +6 is too much, go back to +3.", "The bottom is huge and the rest has stepped away. `LOW` +6 takes all the headroom for itself: leave +1.5.", "You want to take out 6 dB, not 3. Then one sound is to blame and not the mix: put the swarm at 76 in the mixer, and the EQ has hardly any work left."],
+   "more": ["Do the same without the EQ: all bands at 0, swarm 76, hat 85. Compare and see which you prefer.", "The same trick higher up: `MID FREQ` 1.9 kHz and `MID` +2. The snare steps forward and the hum comes back, as there is only one bell.", "Play a favourite track on the same speaker, then yours. You hear the difference in the lows and the highs within ten seconds."],
+   "takes": {"before": "In a box", "result": "Opened up", "hole": "Everything up"}
+  },
+  "ru": {
+   "title": "Эквалайзер на мастере",
+   "short": "Микс гудит, как в картонной коробке. Ищем место на слух, убираем 3 дБ и немного открываем края.",
+   "goal": "Научиться находить больную частоту на слух, лечить микс несколькими децибелами и видеть, когда эквалайзер уже не помощник.",
+   "lead": "Эквалайзер на мастере трогает всё сразу: бочку, бас, рой и хэт. Поэтому здесь работают маленькими цифрами и широкими мазками. Соберём микс, где всё на месте, но звучит он глухо, и найдём, что именно мешает.",
+   "result": "Громкость та же, а коробка пропала: между 350 и 700 Гц на 2,5 дБ меньше, выше 7 кГц на 3 дБ больше. Теперь баланс близок к пластинкам во всех полосах, а сделали это три поворота, ни один не больше 3 дБ.",
+   "steps": {
+    "tones": {
+     "h": "Бас и рой",
+     "t": "`I MAIORSK` играет низкое соль между ударами бочки, а перед новым тактом задевает си-бемоль. Над ним рой `C BILENKE`: соль, соль, си-бемоль, фа. Он широкий и тянется весь такт, так что и гудеть будет он."
+    },
+    "drums": {
+     "h": "Барабаны и громкости",
+     "t": "Ровная бочка, малый на 5 и 13, хэт между ударами. Хэт 65, малый 66, рой 90. Баланс тут нормальный, каждого слышно. Дальше микшер не трогаем."
+    },
+    "ear": {
+     "h": "Послушай болезнь",
+     "t": "`DRIVE` 50, `GAIN` +10 и четыре такта без рук. Середина толстая, верх под одеялом. Цифры говорят то же: от 180 до 1400 Гц на 3–4 дБ больше, чем на пластинках, а выше 5 кГц на 3 дБ меньше."
+    },
+    "find": {
+     "h": "Найди место",
+     "t": "Поднимаем `MID` до +12: так больная частота сама себя выдаст. Крути [[K4]] медленно. На 200 Гц бубнит, на 380 микс будто залез в коробку, на 1,9 кГц уже режет ухо. Коробка на 380, её и искали.",
+     "tip": "Стало громко, так что не засиживайся: ухо привыкает за полминуты."
+    },
+    "cut": {
+     "h": "Убери, а не прибавь",
+     "t": "Вернись на 380 и веди `MID` вниз. На нуле ручка сама остановится, это удобная метка. Крутни ещё раз, до −3 дБ. Стало чище, и кажется, будто хэт подняли, хотя его никто не трогал."
+    },
+    "edges": {
+     "h": "Края",
+     "t": "`LOW` +1,5 возвращает бочке вес, `HIGH` +3 снимает одеяло с верха. Посмотри на кривую: пологие холмы, никаких пиков. На мастере так и должно быть."
+    },
+    "save": {
+     "h": "Останови и сохрани",
+     "t": "Сравни записи. Во второй паре все три полосы подняты на 9 дБ, а `GAIN` опущен, чтобы громкость была та же. Между полосами провалы, посередине горб. Громкость живёт в `GAIN`, а здесь живёт тон."
+    }
+   },
+   "mistakes": ["Хэт колет. `HIGH` +6 это уже слишком, вернись к +3.", "Низ стал огромным, а остальное куда-то отошло. `LOW` +6 забирает весь запас по уровню себе: оставь +1,5.", "Хочется снять 6 дБ, а не 3. Тогда виноват один звук, а не микс: рой в микшере на 76, и эквалайзеру почти нечего делать."],
+   "more": ["Сделай то же без эквалайзера: все полосы на 0, рой 76, хэт 85. Сравни, что тебе ближе.", "Тот же приём наверху: `MID FREQ` 1,9 кГц и `MID` +2. Малый выходит вперёд, а гул возвращается, потому что колокол один.", "Включи любимый трек на той же колонке, потом свой. Разницу внизу и вверху слышно за десять секунд."],
+   "takes": {"before": "В коробке", "result": "Открыто", "hole": "Всё вверх"}
+  },
+  "es": {
+   "title": "EQ en el máster",
+   "short": "La mezcla zumba como si estuviera en una caja de cartón. Buscamos el punto de oído, quitamos 3 dB y abrimos un poco los extremos.",
+   "goal": "Aprender a encontrar de oído la frecuencia que molesta, curar una mezcla con unos pocos decibelios y ver cuándo el ecualizador ya no es quien ayuda.",
+   "lead": "Un ecualizador en el máster lo toca todo a la vez: el bombo, el bajo, el enjambre y el charles. Por eso aquí se trabaja con cifras pequeñas y trazos anchos. Vamos a montar una mezcla en la que todo está en su sitio y aun así suena apagada, y a buscar qué es lo que estorba.",
+   "result": "El volumen es el mismo y la caja ha desaparecido: 2,5 dB menos entre 350 y 700 Hz, 3 dB más por encima de 7 kHz. Ahora el equilibrio se acerca al de los discos en todas las bandas, y han bastado tres giros, ninguno de más de 3 dB.",
+   "steps": {
+    "tones": {
+     "h": "Un bajo y un enjambre",
+     "t": "`I MAIORSK` toca un sol grave entre los bombos y roza el si bemol justo antes del compás siguiente. Encima, un enjambre, `C BILENKE`: sol, sol, si bemol, fa. Es ancho y se queda sonando todo el compás, así que el zumbido será cosa suya."
+    },
+    "drums": {
+     "h": "Batería y volúmenes",
+     "t": "Bombo recto, caja en 5 y 13, charles entre los bombos. Charles 65, caja 66, enjambre 90. El equilibrio está bien, se oye a todos. A partir de aquí no tocamos el mezclador."
+    },
+    "ear": {
+     "h": "Escucha qué le pasa",
+     "t": "`DRIVE` 50, `GAIN` +10 y cuatro compases sin tocar nada. El centro es espeso y los agudos están debajo de una manta. Las cifras dicen lo mismo: de 180 a 1400 Hz hay de 3 a 4 dB más que en los discos, y por encima de 5 kHz, 3 dB menos."
+    },
+    "find": {
+     "h": "Encuentra el punto",
+     "t": "Subimos `MID` a +12 para que la frecuencia enferma se delate sola. Gira [[K4]] despacio. En 200 Hz murmura, en 380 la mezcla se ha metido en una caja, en 1,9 kHz ya corta el oído. La caja está en 380, y es lo que buscábamos.",
+     "tip": "Ha subido mucho el volumen, no te quedes ahí: el oído se acostumbra en medio minuto."
+    },
+    "cut": {
+     "h": "Quita, no pongas",
+     "t": "Vuelve a 380 y baja `MID`. El mando se para solo en el cero, una marca muy cómoda. Gira otra vez, hasta −3 dB. Suena más limpio, y parece que hayan subido el charles, aunque nadie lo ha tocado."
+    },
+    "edges": {
+     "h": "Los extremos",
+     "t": "`LOW` +1,5 le devuelve el peso al bombo y `HIGH` +3 les quita la manta a los agudos. Mira la curva: colinas suaves y ningún pico. En un máster tiene que ser así."
+    },
+    "save": {
+     "h": "Para y guarda",
+     "t": "Compara las grabaciones. En la segunda pareja las tres bandas están 9 dB arriba y `GAIN` más abajo, para que el volumen sea el mismo. Entre las bandas hay huecos y en medio, una joroba. El volumen vive en `GAIN`; aquí vive el tono."
+    }
+   },
+   "mistakes": ["El charles pincha. `HIGH` +6 ya es demasiado, vuelve a +3.", "Los graves son enormes y lo demás se ha alejado. `LOW` +6 se queda con todo el margen: déjalo en +1,5.", "Te apetece quitar 6 dB y no 3. Entonces la culpa es de un sonido y no de la mezcla: pon el enjambre a 76 en el mezclador y al ecualizador casi no le queda trabajo."],
+   "more": ["Haz lo mismo sin ecualizador: todas las bandas en 0, enjambre 76, charles 85. Compara y mira cuál te gusta más.", "El mismo truco más arriba: `MID FREQ` 1,9 kHz y `MID` +2. La caja da un paso al frente y el zumbido vuelve, porque campana solo hay una.", "Pon tu tema favorito en el mismo altavoz y luego el tuyo. La diferencia en graves y agudos se oye en diez segundos."],
+   "takes": {"before": "En la caja", "result": "Abierta", "hole": "Todo arriba"}
+  }
+ }
+}

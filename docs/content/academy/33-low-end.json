@@ -1,0 +1,209 @@
+{
+ "n": 33,
+ "level": 4,
+ "minutes": 13,
+ "hard": 2,
+ "bpm": 130,
+ "key": "B flat minor",
+ "from": 31,
+ "steps": [
+  {"id": "pad", "do": ["SELECT +2 = S3 CHORDS", "OCT+ = OCTAVE -1", "ALGORITHM +2 = ALGO SWARM", "PRESET +6 = PRESET W BILENKE", "B3 B3", "SEQ = STEP ON", "W1 = STEP 1 A#2", "[W1] K3 +15 = DURATION 16"]},
+  {"id": "tom", "do": ["B7 = D3 HI-HAT", "ALGORITHM +2 = ALGO KICK", "PRESET +6 = PRESET W HIRNYK", "EDIT = PAGE DRUM, 1 OF 4", "K1 -16 = TUNE -14", "SEQ = PAGE SEQ, 1 OF 4", "W4 W7 W12 W15 = STEP 15 C4", "PLAY = PLAY", "wait 2 bars"]},
+  {"id": "lamp", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "K2 -40 = FILTER -40", "wait 2 bars", "shot"]},
+  {"id": "pad-up", "do": ["SEL = PAGE MIXER, 1 OF 5", "SEL = PAGE PAN, 2 OF 5", "SEL = PAGE FILTER, 3 OF 5", "SELECT -4 = S3 SWARM", "K1 +25 = FILTER S3 HP 403", "wait 2 bars", "shot"]},
+  {"id": "tom-up", "do": ["SELECT +4 = D3 KICK", "K1 +15 = FILTER D3 HP 120", "EDIT = PAGE DRUM, 1 OF 4", "K1 +14 = TUNE -7", "K2 -15 = DECAY 49", "wait 2 bars"]},
+  {"id": "levels", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "K2 +40 = FILTER 0", "SEL = PAGE MIXER, 1 OF 5", "K1 -45 = VOL D3 55", "SELECT -4 = S3 SWARM", "K1 -30 = VOL S3 70", "wait 2 bars"]},
+  {"id": "wide", "do": ["SEL = PAGE PAN, 2 OF 5", "K2 +60 = WIDTH S3 60%", "wait 2 bars"]},
+  {"id": "loud", "do": ["[FX] SELECT +3 = PAGE MASTER, 4 OF 6", "K4 +3 = GAIN +10.5 DB", "PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "before": {"after": "tom", "do": ["[FX] SELECT +3", "K4 -5"], "bars": 4},
+  "result": {"after": "loud", "bars": 4},
+  "cellar": {"after": "lamp", "bars": 2},
+  "cellar-after": {"after": "loud", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "K2 -40 = FILTER -40"], "bars": 2}
+ },
+ "compare": [["before", "result"], ["cellar", "cellar-after"]],
+ "tries": [
+  {"after": "loud", "do": ["[HOME] SEL", "K2 -40", "K2 +40 = FILTER 0"]},
+  {"after": "loud", "do": ["SEL = PAGE MIXER, 1 OF 5", "SEL = PAGE PAN, 2 OF 5", "SEL = PAGE FILTER, 3 OF 5", "K1 -5 = FILTER S3 HP 220"]},
+  {"after": "loud", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "K2 +20 = FILTER 20", "K2 -20 = FILTER 0"]},
+  {"after": "loud", "do": ["SELECT -1 = S2 VA VCF", "[EDIT] SELECT +6 = PAGE SUB, 7 OF 9", "K1 +60 = LEVEL 60"]},
+  {"after": "loud", "do": ["SELECT +4 = D3 KICK", "EDIT = PAGE DRUM, 1 OF 4", "K1 -14 = TUNE -14"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Лад у низьких частотах",
+   "short": "Внизу тісно, бо туди залізли зайві. Слухаємо самий підвал і виселяємо звідти всіх, крім бочки й баса.",
+   "goal": "Навчитися чути низ окремо й лишити там двох мешканців, а решту підняти поверхом вище.",
+   "lead": "Каша внизу рідко йде від бочки чи баса. Її приносять пади, томи, акорди: у кожного є трохи низу, який окремо звучить тепло, а разом складається в гул. Беремо чистий низ із уроку 31, пускаємо туди двох нахаб і вчимося їх виставляти.",
+   "result": "Мікс такий самий гучний, як на початку, але всередині все навпаки. Було: між 90 і 180 Гц на 3 дБ більше, ніж між 45 і 90. Стало на 3,6 дБ менше: внизу знову головні саб і бочка. Пад при цьому нікуди не подівся, він просто грає вище й ширше.",
+   "steps": {
+    "pad": {
+     "h": "Пад, що дістає до підлоги",
+     "t": "`W BILENKE` це густий рій пилок. Одна нота сі-бемоль, 117 Гц, на цілий такт: октавою вище за бас. Послухати його самого, то він прекрасний, у тому й підступ."
+    },
+    "tom": {
+     "h": "Том у тому ж місці",
+     "t": "Друга бочка в ролі тома, `TUNE` −14: теж 117 Гц. Разом із падом вони затулили все, і бочка перестала бити. Рука тягнеться додати бочці. Не поспішай."
+    },
+    "lamp": {
+     "h": "Ліхтар у підвал",
+     "t": "Сторінка `LIVE` має фільтр на весь мікс. `FILTER` −40 лишає тільки низ, і стає видно, хто там живе. Ти маєш чути бочку і бас. Чуєш ще протяжний гул і глухі удари між долями: це гості.",
+     "tip": "Роби це в навушниках або на колонках, які грають бас. Маленька колонка в телефоні тут промовчить."
+    },
+    "pad-up": {
+     "h": "Пад поверхом вище",
+     "t": "На сторінці `FILTER` мікшера крути [[K1]] праворуч: `HP` зрізає низ доріжки. Веди, доки гул у підвалі не зникне. На 403 Гц від пада внизу не лишилося нічого, хоча він грає далі."
+    },
+    "tom-up": {
+     "h": "Том на своє місце",
+     "t": "Томові мало зрізу, його краще перенести: `HP` 120, а `TUNE` −7 підіймає його до фа, це квінта від баса. `DECAY` 49 коротшає хвіст, щоб він стукав, а не гудів. У підвалі тепер двоє."
+    },
+    "levels": {
+     "h": "Світло й гучності",
+     "t": "Поверни `FILTER` на 0 і слухай усе разом. Тепер стало видно, що обоє ще й завеликі: том на 55, пад на 70. Бочку й бас ми не чіпали взагалі, а вони вийшли наперед."
+    },
+    "wide": {
+     "h": "Внизу моно, вгорі широко",
+     "t": "Пад без низу можна розсунути: `WIDTH` 60. З низом цього робити не варто, бо в клубі саб часто грає в моно. Бочка й бас лишаються посередині."
+    },
+    "loud": {"h": "Запас, який ти заробив", "t": "Прибирання звільнило рівень, тож `GAIN` можна підняти до +10,5. Гучність повернулася туди, де була з гулом. Зупини й збережи."}
+   },
+   "mistakes": ["Увесь мікс раптом глухий. Ти забув ліхтар: на сторінці `LIVE` поверни `FILTER` на 0.", "Пад став тонкий, як папір. Зрізав зависоко: відпусти `HP` до 220, а низ перевір ліхтарем ще раз.", "Зрізаєш низ бочці й басу «для чистоти». Не треба, вони там удома."],
+   "more": ["Ліхтар світить і в інший бік: `FILTER` 20 ховає низ, і чути приблизно те, що дістанеться маленькій колонці. Поверни на 0.", "Дай басу `SUB`, `LEVEL` 60: октава нижче, 29 Гц. Гучність майже не зросте, а більшість колонок цього й не зіграє. Подумай, чи воно тобі треба.", "Поверни томові `TUNE` −14, не чіпаючи решти, і послухай підвал. Один крок ручки, і там знову тиснява."],
+   "takes": {"before": "Четверо внизу", "result": "Лад", "cellar": "Підвал до", "cellar-after": "Підвал після"}
+  },
+  "en": {
+   "title": "The low end in order",
+   "short": "It is crowded down there because of guests. We listen to the cellar alone and move out everyone but the kick and the bass.",
+   "goal": "Learn to hear the low end by itself, leave two tenants in it and send the rest one floor up.",
+   "lead": "Mud at the bottom seldom comes from the kick or the bass. Pads, toms and chords bring it in: each has a bit of low end that sounds warm on its own and adds up to a hum in company. We take the clean low end of lesson 31, let two intruders in and learn how to show them out.",
+   "result": "The mix is as loud as it was at the start, but inside it is turned round. Before, there was 3 dB more between 90 and 180 Hz than between 45 and 90. Now there is 3.6 dB less: sub and kick are in charge again. The pad hasn't gone anywhere, it plays higher up and wider.",
+   "steps": {
+    "pad": {
+     "h": "A pad that reaches the floor",
+     "t": "`W BILENKE` is a thick swarm of saws. One note, B flat, 117 Hz, for a whole bar: an octave above the bass. Heard alone it is lovely, and that is the trap."
+    },
+    "tom": {
+     "h": "A tom in the same place",
+     "t": "A second kick plays the tom, `TUNE` −14: 117 Hz again. Together with the pad it has covered everything, and the kick no longer hits. Your hand wants to turn the kick up. Wait."
+    },
+    "lamp": {
+     "h": "A lamp for the cellar",
+     "t": "The `LIVE` page has a filter over the whole mix. `FILTER` −40 leaves only the bottom, and you find out who lives there. You should hear a kick and a bass. You also hear a long hum and dull knocks between the beats: those are the guests.",
+     "tip": "Do this on headphones or on speakers that can play bass. The small one in a phone will say nothing here."
+    },
+    "pad-up": {
+     "h": "The pad, one floor up",
+     "t": "On the mixer's `FILTER` page turn [[K1]] to the right: `HP` cuts the bottom off a track. Go on until the hum in the cellar is gone. At 403 Hz nothing of the pad is left down there, though it is still playing."
+    },
+    "tom-up": {
+     "h": "The tom, where it belongs",
+     "t": "For the tom a cut isn't enough, it wants moving: `HP` 120, and `TUNE` −7 lifts it to F, the fifth of the bass. `DECAY` 49 shortens the tail, so that it knocks and doesn't hum. Now there are two in the cellar."
+    },
+    "levels": {
+     "h": "Lights on, levels",
+     "t": "Turn `FILTER` back to 0 and listen to all of it. Now you can tell that both are too big as well: the tom to 55, the pad to 70. We haven't touched the kick or the bass at all, and they have come to the front."
+    },
+    "wide": {
+     "h": "Mono below, wide above",
+     "t": "A pad with no bottom can be spread out: `WIDTH` 60. Don't do that to one that still has it, because in a club the sub is often mono. The kick and the bass stay in the middle."
+    },
+    "loud": {"h": "The headroom you earned", "t": "Tidying up has freed some level, so `GAIN` can go up to +10.5. The loudness is back where it was with the hum. Stop and save."}
+   },
+   "mistakes": ["The whole mix is suddenly dull. You left the lamp on: on the `LIVE` page turn `FILTER` back to 0.", "The pad has gone thin as paper. You cut too high: let `HP` down to 220 and check the bottom with the lamp again.", "You cut the lows of the kick and the bass, to be clean. Leave them, they live there."],
+   "more": ["The lamp shines the other way too: `FILTER` 20 hides the bottom, and you hear roughly what a small speaker will get. Turn it back to 0.", "Give the bass a `SUB`, `LEVEL` 60: an octave lower, 29 Hz. It gets hardly any louder, and most speakers won't play it anyway. Ask yourself if you need it.", "Put the tom's `TUNE` back to −14, touch nothing else and listen to the cellar. One knob, and it is crowded again."],
+   "takes": {"before": "Four at the bottom", "result": "In order", "cellar": "The cellar before", "cellar-after": "The cellar after"}
+  },
+  "ru": {
+   "title": "Порядок в низких частотах",
+   "short": "Внизу тесно, потому что туда залезли лишние. Слушаем один подвал и выселяем всех, кроме бочки и баса.",
+   "goal": "Научиться слышать низ отдельно, оставить там двух жильцов, а остальных поднять этажом выше.",
+   "lead": "Каша внизу редко идёт от бочки или баса. Её приносят пэды, томы, аккорды: у каждого есть немного низа, который отдельно звучит тепло, а в компании складывается в гул. Берём чистый низ из урока 31, пускаем туда двух нахалов и учимся их выставлять.",
+   "result": "Микс такой же громкий, как в начале, а внутри всё наоборот. Было: между 90 и 180 Гц на 3 дБ больше, чем между 45 и 90. Стало на 3,6 дБ меньше: внизу снова главные саб и бочка. Пэд никуда не делся, он играет выше и шире.",
+   "steps": {
+    "pad": {
+     "h": "Пэд, который достаёт до пола",
+     "t": "`W BILENKE` это густой рой пил. Одна нота си-бемоль, 117 Гц, на целый такт: октавой выше баса. Сам по себе он прекрасен, в этом и подвох."
+    },
+    "tom": {
+     "h": "Том в том же месте",
+     "t": "Вторая бочка в роли тома, `TUNE` −14: тоже 117 Гц. Вместе с пэдом они закрыли всё, и бочка перестала бить. Рука тянется прибавить бочке. Не торопись."
+    },
+    "lamp": {
+     "h": "Фонарь в подвал",
+     "t": "На странице `LIVE` есть фильтр на весь микс. `FILTER` −40 оставляет только низ, и становится понятно, кто там живёт. Должны быть слышны бочка и бас. Слышны ещё протяжный гул и глухие удары между долями: это гости.",
+     "tip": "Делай это в наушниках или на колонках, которые играют бас. Маленький динамик телефона тут промолчит."
+    },
+    "pad-up": {
+     "h": "Пэд этажом выше",
+     "t": "На странице `FILTER` микшера крути [[K1]] вправо: `HP` срезает низ дорожки. Веди, пока гул в подвале не пропадёт. На 403 Гц от пэда внизу не осталось ничего, хотя он играет дальше."
+    },
+    "tom-up": {
+     "h": "Том на своё место",
+     "t": "Тому среза мало, его лучше переселить: `HP` 120, а `TUNE` −7 поднимает его до фа, это квинта от баса. `DECAY` 49 укорачивает хвост, чтобы он стучал, а не гудел. В подвале теперь двое."
+    },
+    "levels": {
+     "h": "Свет и громкости",
+     "t": "Верни `FILTER` на 0 и слушай всё вместе. Теперь понятно, что оба ещё и великоваты: том на 55, пэд на 70. Бочку и бас мы не трогали вообще, а они вышли вперёд."
+    },
+    "wide": {
+     "h": "Внизу моно, вверху широко",
+     "t": "Пэд без низа можно раздвинуть: `WIDTH` 60. С низом так делать не стоит, потому что в клубе саб часто играет в моно. Бочка и бас остаются посередине."
+    },
+    "loud": {
+     "h": "Запас, который ты заработал",
+     "t": "Уборка освободила уровень, так что `GAIN` можно поднять до +10,5. Громкость вернулась туда, где была вместе с гулом. Останови и сохрани."
+    }
+   },
+   "mistakes": ["Весь микс вдруг глухой. Ты забыл фонарь: на странице `LIVE` верни `FILTER` на 0.", "Пэд стал тонким, как бумага. Срезал слишком высоко: отпусти `HP` до 220 и проверь низ фонарём ещё раз.", "Срезаешь низ бочке и басу «для чистоты». Не надо, они там дома."],
+   "more": ["Фонарь светит и в другую сторону: `FILTER` 20 прячет низ, и слышно примерно то, что достанется маленькой колонке. Верни на 0.", "Дай басу `SUB`, `LEVEL` 60: октава ниже, 29 Гц. Громкость почти не вырастет, а большинство колонок этого и не сыграет. Подумай, нужно ли тебе это.", "Верни тому `TUNE` −14, не трогая остального, и послушай подвал. Одна ручка, и там снова давка."],
+   "takes": {"before": "Четверо внизу", "result": "Порядок", "cellar": "Подвал до", "cellar-after": "Подвал после"}
+  },
+  "es": {
+   "title": "Los graves en orden",
+   "short": "Abajo no se cabe porque se han colado invitados. Escuchamos solo el sótano y sacamos a todos menos al bombo y al bajo.",
+   "goal": "Aprender a oír los graves por separado, dejar ahí a dos inquilinos y subir al resto un piso.",
+   "lead": "La papilla de abajo casi nunca viene del bombo o del bajo. La traen los pads, los toms, los acordes: cada uno tiene un poco de graves que suena cálido a solas y en compañía se vuelve zumbido. Tomamos los graves limpios de la lección 31, dejamos entrar a dos caraduras y aprendemos a echarlos.",
+   "result": "La mezcla suena igual de fuerte que al principio, pero por dentro está del revés. Antes había 3 dB más entre 90 y 180 Hz que entre 45 y 90. Ahora hay 3,6 dB menos: vuelven a mandar el sub y el bombo. El pad no se ha ido, toca más arriba y más ancho.",
+   "steps": {
+    "pad": {
+     "h": "Un pad que llega al suelo",
+     "t": "`W BILENKE` es un enjambre espeso de sierras. Una sola nota, si bemol, 117 Hz, durante todo el compás: una octava por encima del bajo. A solas es precioso, y ahí está la trampa."
+    },
+    "tom": {
+     "h": "Un tom en el mismo sitio",
+     "t": "Un segundo bombo hace de tom, `TUNE` −14: otra vez 117 Hz. Junto con el pad lo ha tapado todo y el bombo ya no pega. La mano se te va a subir el bombo. Espera."
+    },
+    "lamp": {
+     "h": "Una linterna para el sótano",
+     "t": "La página `LIVE` tiene un filtro para toda la mezcla. `FILTER` −40 deja solo lo de abajo y te enseña quién vive ahí. Deberías oír un bombo y un bajo. Oyes además un zumbido largo y golpes sordos entre los tiempos: son los invitados.",
+     "tip": "Hazlo con auriculares o con altavoces que den graves. El pequeño del móvil aquí no dirá nada."
+    },
+    "pad-up": {
+     "h": "El pad, un piso más arriba",
+     "t": "En la página `FILTER` del mezclador gira [[K1]] a la derecha: `HP` recorta los graves de una pista. Sigue hasta que desaparezca el zumbido del sótano. En 403 Hz ya no queda nada del pad ahí abajo, y eso que sigue sonando."
+    },
+    "tom-up": {
+     "h": "El tom, en su sitio",
+     "t": "Al tom no le basta un recorte, hay que mudarlo: `HP` 120, y `TUNE` −7 lo sube a fa, la quinta del bajo. `DECAY` 49 le acorta la cola para que golpee y no zumbe. En el sótano ya solo quedan dos."
+    },
+    "levels": {
+     "h": "Luz y volúmenes",
+     "t": "Devuelve `FILTER` a 0 y escucha el conjunto. Ahora se nota que además los dos son demasiado grandes: el tom a 55, el pad a 70. No hemos tocado ni el bombo ni el bajo, y han salido al frente."
+    },
+    "wide": {
+     "h": "Mono abajo, ancho arriba",
+     "t": "Un pad sin graves se puede abrir: `WIDTH` 60. Con graves no conviene, porque en un club el sub suele sonar en mono. El bombo y el bajo se quedan en el centro."
+    },
+    "loud": {
+     "h": "El margen que te has ganado",
+     "t": "Ordenar ha liberado nivel, así que `GAIN` puede subir a +10,5. El volumen vuelve a donde estaba con el zumbido. Para y guarda."
+    }
+   },
+   "mistakes": ["De pronto toda la mezcla suena apagada. Te has dejado la linterna encendida: en la página `LIVE` devuelve `FILTER` a 0.", "El pad se ha quedado fino como el papel. Has cortado demasiado arriba: baja `HP` a 220 y vuelve a mirar abajo con la linterna.", "Recortas los graves del bombo y del bajo «para limpiar». Déjalos, viven ahí."],
+   "more": ["La linterna también alumbra hacia el otro lado: `FILTER` 20 esconde los graves y oyes más o menos lo que recibirá un altavoz pequeño. Devuélvelo a 0.", "Dale al bajo un `SUB`, `LEVEL` 60: una octava por debajo, 29 Hz. Apenas gana volumen, y la mayoría de los altavoces ni lo tocan. Pregúntate si te hace falta.", "Devuelve el `TUNE` del tom a −14 sin tocar lo demás y escucha el sótano. Un solo mando y ya no se cabe."],
+   "takes": {"before": "Cuatro abajo", "result": "En orden", "cellar": "El sótano antes", "cellar-after": "El sótano después"}
+  }
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "n": 36,
+ "level": 4,
+ "minutes": 14,
+ "hard": 2,
+ "bpm": 120,
+ "key": "C minor",
+ "from": null,
+ "steps": [
+  {"id": "stab", "do": ["[HOME] W7 = PATTERN 7", "SELECT +2 = S3 CHORDS", "OCT- = OCTAVE -1", "PRESET +6 = PRESET I LUHANSKE", "W5 W5", "[EDIT] SELECT +5 = PAGE CHARACTER, 6 OF 9", "K1 +60 = DRIVE 100", "K2 +5 = TYPE DIRTY", "SEQ = STEP ON", "W4 = STEP 4 C3"]},
+  {"id": "ground", "do": ["B5 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +6 = PRESET W LYMAN", "W1 W5 W9 W13 = STEP 13 C2", "B8 = D4 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +10 = PRESET I KAMIANKA", "W3 W7 W11 W15 = STEP 15 C4", "PLAY = PLAY", "wait 2 bars"]},
+  {"id": "dry", "do": ["SEL = PAGE MIXER, 1 OF 5", "K1 -50 = VOL D4 50", "K2 -85 = SEND D4 15%", "SELECT -3 = D1 SYN KICK", "K1 -16 = VOL D1 84", "K2 -100 = SEND D1 0%"]},
+  {"id": "echo", "do": ["[FX] SELECT +2 = PAGE ECHO, 3 OF 6", "K1 +100 = AMOUNT 100", "K3 +35 = FEEDBACK 70", "wait 4 bars", "shot"]},
+  {"id": "tape", "do": ["[FX] SELECT -1 = PAGE TAPE, 2 OF 6", "K1 +3 = QUALITY DIRTY TAPE", "[FX] SELECT -1 = PAGE HALL, 1 OF 6", "K1 +50 = AMOUNT 50", "K2 +25 = TIME 65", "K3 -10 = TONE 45", "wait 4 bars", "shot"]},
+  {"id": "bass", "do": ["HOME = HOME D1", "SELECT -3 = S2 VA VCF", "OCT- = OCTAVE -2", "PRESET +5 = PRESET W MAIORSK", "W5 W5", "SEQ = STEP ON", "W7 W8 W15 = STEP 15 C2", "SEL = PAGE MIXER, 1 OF 5", "K2 -100 = SEND S2 0%"]},
+  {"id": "hands", "do": ["[FX] SELECT +2 = PAGE ECHO, 3 OF 6", "K3 +22 = FEEDBACK 92", "wait 2 bars", "K3 -22 = FEEDBACK 70", "wait 2 bars"]},
+  {"id": "loud", "do": ["FX = PAGE MASTER, 4 OF 6", "K1 +55 = DRIVE 55", "K2 -20 = WARMTH 20", "K4 +24 = GAIN +12 DB", "PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "dry": {"after": "loud", "do": ["[FX] SELECT -1 = PAGE ECHO, 3 OF 6", "K1 -100", "[FX] SELECT -2", "K1 -50"], "bars": 4},
+  "result": {"after": "loud", "bars": 4},
+  "hands": {"after": "loud", "do": ["[FX] SELECT -1"], "play": ["wait 2 bars", "K3 +22", "wait 2 bars", "K3 -22", "wait 2 bars"], "bars": 8}
+ },
+ "compare": [["dry", "result"]],
+ "tries": [
+  {"after": "loud", "do": ["[FX] SELECT -1", "K3 +30 = FEEDBACK 100", "K3 -30 = FEEDBACK 70"]},
+  {"after": "loud", "do": ["[FX] SELECT -1 = PAGE ECHO, 3 OF 6", "K2 -2 = TIME 1/8", "K2 +2 = TIME 1/8."]},
+  {"after": "loud", "do": ["[FX] SELECT -1 = PAGE ECHO, 3 OF 6", "K2 +1 = TIME 1/4", "K2 -1 = TIME 1/8."]},
+  {"after": "loud", "do": ["SEQ = PAGE SEQ, 1 OF 4", "SELECT +1 = S3 CHORDS", "W11 = STEP 11 C2", "[W11] K1 +15 = NOTE D#3"]},
+  {"after": "loud", "do": ["SELECT +1 = S3 CHORDS", "[EDIT] SELECT -2 = PAGE FILTER, 4 OF 9", "K1 -30 = CUTOFF 205", "K1 +30 = CUTOFF 1.6K"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Даб-луна",
+   "short": "Один акорд на такт. Решту мелодії пише луна на 1/8., а ти граєш її зворотним зв'язком.",
+   "goal": "Зробити луну інструментом: щоб один удар акорду заповнив цілий такт і не зачепив ні бочки, ні баса.",
+   "lead": "У дабі мікшер і луна це такі самі інструменти, як клавіші. Замість того щоб грати більше нот, граєш одну й слухаєш, що з нею зробить стрічка. Складемо голий ґрунт із бочки, хета й одного акорду, а тоді пустимо акорд у луну.",
+   "result": "Акорд той самий, один на такт. З луною й залом мікс між 350 і 1400 Гц став повніший на 5 дБ: порожнє місце заповнили повтори, а не нові ноти. Бочка й бас при цьому сухі, тож низ стоїть твердо.",
+   "steps": {
+    "stab": {
+     "h": "Один акорд, але брудний",
+     "t": "`CHORDS` з пресетом `I LUHANSKE`: до-мінор із септимою, короткий і сухий. Один удар на кроці 4, більше не треба. `DRIVE` 100 з типом `DIRTY` дає йому пісок, за який потім чіплятиметься стрічка."
+    },
+    "ground": {"h": "Ґрунт", "t": "Глибока бочка `W LYMAN` на кожну долю, відкритий хет між ними. Послухай, як тут порожньо. Так і має бути: місце лишаємо для луни."},
+    "dry": {
+     "h": "Хто не йде в луну",
+     "t": "Бочці `SEND` 0, хету 15. Повтори бочки зробили б із ритму кашу, а повтори хета це дешевий шум. У луну йде тільки акорд, його `SEND` стоїть на 100. Гучності теж прибираємо: бочка 84, хет 50, бо головний тут акорд."
+    },
+    "echo": {
+     "h": "Луна на 1/8.",
+     "t": "`AMOUNT` 100: перший повтор такий самий гучний, як удар. `TIME` 1/8. уже стоїть, це три кроки. Акорд на кроці 4 озивається на 7, 10, 13 і 16, щоразу в новому місці проти бочки. `FEEDBACK` 70: кожен повтор на 3,7 дБ тихіший, і їх чути з десяток.",
+     "tip": "Порахуй кроки: три і чотири сходяться аж через дванадцять. Тому луна на 1/8. хитає ритм, а на 1/4 марширує з бочкою."
+    },
+    "tape": {
+     "h": "Стара стрічка й темний зал",
+     "t": "`QUALITY` `DIRTY`: кожен повтор темніший за попередній і трохи пливе. Далі зал. На FM-1 він стоїть після луни, тож хвіст дістає кожен повтор. `AMOUNT` 50, `TIME` 65, `TONE` 45: удари розмиваються в туман."
+    },
+    "bass": {"h": "Бас мовчить, поки може", "t": "Три ноти до на кроках 7, 8 і 15. У дабі бас грає у відповідь, а між відповідями тиша. `SEND` 0: внизу жодних повторів."},
+    "hands": {
+     "h": "Тепер грай луною",
+     "t": "Повільно викрути `FEEDBACK` до 92. Повтори майже перестають тихнути й лягають один на одного, усе росте саме. За два такти поверни 70, і хвиля відкочується. Оце і є даб, решта була підготовкою."
+    },
+    "loud": {
+     "h": "Трохи жару",
+     "t": "`DRIVE` майстра 55 підсмажує весь мікс, `WARMTH` 20 лишає хету верх, `GAIN` +12 додає рівня. Не женись за гучністю: цьому стилю потрібні паузи. Зупини й збережи."
+    }
+   },
+   "mistakes": ["Луна не змовкає і все заступає. На стрічці `FEEDBACK` 100 не вмирає ніколи: поверни 70.", "Повтори йдуть рівно, як по лінійці, і нічого не хитається. Перевір `TIME`: на 1/8 воно марширує, на 1/8. танцює.", "Хочеться додати нот. Спершу додай `FEEDBACK`, тоді послухай, чи ще хочеться."],
+   "more": ["Постав `TIME` на 1/4: повтори стають повільні, важкі, і акорд іде поруч із бочкою. Потім поверни 1/8. назад.", "Другий акорд на кроці 11, мі-бемоль: два хвости перетинаються і складаються в мелодію, якої ти не грав.", "Закрий акорду `CUTOFF` до 205 і поволі відкривай. Луна пам'ятає темні удари, поки ти вже граєш яскраві."],
+   "takes": {"dry": "Без луни", "result": "З луною", "hands": "FEEDBACK руками"}
+  },
+  "en": {
+   "title": "Dub echo",
+   "short": "One chord a bar. The echo at 1/8. writes the rest of the tune, and you play it with the feedback.",
+   "goal": "Turn the echo into an instrument: one stab should fill a whole bar and touch neither the kick nor the bass.",
+   "lead": "In dub the mixer and the echo are instruments as much as the keys are. You don't play more notes, you play one and listen to what the tape does with it. We lay bare ground, a kick, a hat and a single chord, and then let the chord into the echo.",
+   "result": "It is the same chord, once a bar. With the echo and the hall the mix has 5 dB more between 350 and 1400 Hz: repeats filled the empty space, and no new notes did. The kick and the bass are dry, so the bottom stands firm.",
+   "steps": {
+    "stab": {
+     "h": "One chord, and a dirty one",
+     "t": "`CHORDS` with the preset `I LUHANSKE`: C minor with a seventh, short and dry. One hit on step 4, that is all it takes. `DRIVE` 100 of the `DIRTY` type gives it grit for the tape to catch on."
+    },
+    "ground": {
+     "h": "The ground",
+     "t": "The deep kick `W LYMAN` on every beat, an open hat in between. Listen to how empty it is. That is right: we are keeping the space for the echo."
+    },
+    "dry": {
+     "h": "Who stays out of the echo",
+     "t": "`SEND` 0 for the kick, 15 for the hat. Repeats of the kick would turn the rhythm to mush, and repeats of the hat are cheap noise. Only the chord goes into the echo, with its `SEND` at 100. The levels come down too, kick 84, hat 50, because the chord leads here."
+    },
+    "echo": {
+     "h": "An echo at 1/8.",
+     "t": "`AMOUNT` 100: the first repeat is as loud as the hit. `TIME` is at 1/8. already, which is three steps. The chord on step 4 answers on 7, 10, 13 and 16, each time in a new place against the kick. `FEEDBACK` 70: every repeat is 3.7 dB quieter, and you hear about ten of them.",
+     "tip": "Count the steps: three and four meet only after twelve. That is why an echo at 1/8. makes the rhythm sway, and one at 1/4 marches with the kick."
+    },
+    "tape": {
+     "h": "Old tape and a dark hall",
+     "t": "`QUALITY` `DIRTY`: each repeat is darker than the last and swims a little. Then the hall. On the FM-1 it comes after the echo, so every repeat gets a tail of its own. `AMOUNT` 50, `TIME` 65, `TONE` 45: the hits blur into fog."
+    },
+    "bass": {
+     "h": "A bass that keeps quiet",
+     "t": "Three notes, all C, on steps 7, 8 and 15. In dub the bass plays answers, with silence between them. `SEND` 0: no repeats at the bottom."
+    },
+    "hands": {
+     "h": "Now play the echo",
+     "t": "Slowly turn `FEEDBACK` up to 92. The repeats hardly fade any more and pile up on one another, and it all grows by itself. After two bars go back to 70, and the wave rolls away. This is dub, the rest was getting ready."
+    },
+    "loud": {
+     "h": "A little heat",
+     "t": "The master's `DRIVE` at 55 toasts the whole mix, `WARMTH` 20 leaves the hat its top, `GAIN` +12 brings up the level. Don't chase loudness: this style needs its silences. Stop and save."
+    }
+   },
+   "mistakes": ["The echo never stops and covers everything. On tape a `FEEDBACK` of 100 doesn't die: go back to 70.", "The repeats run even as a ruler and nothing sways. Check `TIME`: at 1/8 it marches, at 1/8. it dances.", "You feel like adding notes. Add `FEEDBACK` first, and see if you still do."],
+   "more": ["Set `TIME` to 1/4: the repeats turn slow and heavy, and the chord walks along with the kick. Then bring the 1/8. back.", "A second chord on step 11, E flat: two tails cross and make a tune you never played.", "Close the chord's `CUTOFF` to 205 and open it slowly. The echo still remembers the dark hits when you are already playing bright ones."],
+   "takes": {"dry": "Without the echo", "result": "With the echo", "hands": "FEEDBACK by hand"}
+  },
+  "ru": {
+   "title": "Даб-эхо",
+   "short": "Один аккорд на такт. Остальную мелодию пишет эхо на 1/8., а ты играешь его обратной связью.",
+   "goal": "Сделать эхо инструментом: чтобы один удар аккорда заполнил целый такт и не задел ни бочку, ни бас.",
+   "lead": "В дабе микшер и эхо такие же инструменты, как клавиши. Вместо того чтобы играть больше нот, играешь одну и слушаешь, что с ней сделает лента. Сложим голую землю из бочки, хэта и одного аккорда, а потом пустим аккорд в эхо.",
+   "result": "Аккорд тот же, один на такт. С эхом и залом микс между 350 и 1400 Гц стал полнее на 5 дБ: пустое место заполнили повторы, а не новые ноты. Бочка и бас при этом сухие, и низ стоит твёрдо.",
+   "steps": {
+    "stab": {
+     "h": "Один аккорд, зато грязный",
+     "t": "`CHORDS` с пресетом `I LUHANSKE`: до-минор с септимой, короткий и сухой. Один удар на шаге 4, больше не нужно. `DRIVE` 100 с типом `DIRTY` даёт ему песок, за который потом будет цепляться лента."
+    },
+    "ground": {"h": "Земля", "t": "Глубокая бочка `W LYMAN` на каждую долю, открытый хэт между ними. Послушай, как тут пусто. Так и надо: место оставляем для эха."},
+    "dry": {
+     "h": "Кто не идёт в эхо",
+     "t": "Бочке `SEND` 0, хэту 15. Повторы бочки сделали бы из ритма кашу, а повторы хэта это дешёвый шум. В эхо идёт только аккорд, его `SEND` стоит на 100. Громкости тоже убираем: бочка 84, хэт 50, потому что главный тут аккорд."
+    },
+    "echo": {
+     "h": "Эхо на 1/8.",
+     "t": "`AMOUNT` 100: первый повтор такой же громкий, как удар. `TIME` 1/8. уже стоит, это три шага. Аккорд на шаге 4 отзывается на 7, 10, 13 и 16, каждый раз в новом месте против бочки. `FEEDBACK` 70: каждый повтор на 3,7 дБ тише, и слышно их с десяток.",
+     "tip": "Посчитай шаги: три и четыре сходятся только через двенадцать. Поэтому эхо на 1/8. раскачивает ритм, а на 1/4 марширует с бочкой."
+    },
+    "tape": {
+     "h": "Старая лента и тёмный зал",
+     "t": "`QUALITY` `DIRTY`: каждый повтор темнее предыдущего и немного плывёт. Дальше зал. На FM-1 он стоит после эха, поэтому хвост достаётся каждому повтору. `AMOUNT` 50, `TIME` 65, `TONE` 45: удары размываются в туман."
+    },
+    "bass": {"h": "Бас молчит, пока может", "t": "Три ноты до на шагах 7, 8 и 15. В дабе бас играет в ответ, а между ответами тишина. `SEND` 0: внизу никаких повторов."},
+    "hands": {
+     "h": "Теперь играй эхом",
+     "t": "Медленно выкрути `FEEDBACK` до 92. Повторы почти перестают затихать и ложатся друг на друга, всё растёт само. Через два такта верни 70, и волна откатывается. Это и есть даб, остальное было подготовкой."
+    },
+    "loud": {
+     "h": "Немного жара",
+     "t": "`DRIVE` мастера 55 поджаривает весь микс, `WARMTH` 20 оставляет хэту верх, `GAIN` +12 добавляет уровня. Не гонись за громкостью: этому стилю нужны паузы. Останови и сохрани."
+    }
+   },
+   "mistakes": ["Эхо не смолкает и всё заслоняет. На ленте `FEEDBACK` 100 не умирает никогда: верни 70.", "Повторы идут ровно, как по линейке, и ничего не качается. Проверь `TIME`: на 1/8 оно марширует, на 1/8. танцует.", "Хочется добавить нот. Сначала добавь `FEEDBACK`, потом послушай, хочется ли ещё."],
+   "more": ["Поставь `TIME` на 1/4: повторы становятся медленными, тяжёлыми, и аккорд идёт рядом с бочкой. Потом верни 1/8. на место.", "Второй аккорд на шаге 11, ми-бемоль: два хвоста пересекаются и складываются в мелодию, которой ты не играл.", "Закрой аккорду `CUTOFF` до 205 и медленно открывай. Эхо помнит тёмные удары, когда ты уже играешь яркие."],
+   "takes": {"dry": "Без эха", "result": "С эхом", "hands": "FEEDBACK руками"}
+  },
+  "es": {
+   "title": "Eco dub",
+   "short": "Un acorde por compás. El resto de la melodía lo escribe el eco a 1/8., y tú lo tocas con la realimentación.",
+   "goal": "Convertir el eco en un instrumento: que un solo golpe de acorde llene un compás entero sin rozar ni el bombo ni el bajo.",
+   "lead": "En el dub el mezclador y el eco son tan instrumentos como las teclas. En vez de tocar más notas, tocas una y escuchas qué hace la cinta con ella. Ponemos un suelo desnudo de bombo, charles y un acorde, y luego dejamos que el acorde entre en el eco.",
+   "result": "El acorde es el mismo, uno por compás. Con el eco y la sala la mezcla tiene 5 dB más entre 350 y 1400 Hz: el hueco lo han llenado las repeticiones, no notas nuevas. El bombo y el bajo están secos, así que los graves pisan firme.",
+   "steps": {
+    "stab": {
+     "h": "Un acorde, pero sucio",
+     "t": "`CHORDS` con el preset `I LUHANSKE`: do menor con séptima, corto y seco. Un golpe en el paso 4, no hace falta más. `DRIVE` 100 de tipo `DIRTY` le da la arenilla a la que luego se agarrará la cinta."
+    },
+    "ground": {
+     "h": "El suelo",
+     "t": "El bombo profundo `W LYMAN` en cada tiempo y un charles abierto entre medias. Escucha lo vacío que está. Así tiene que ser: el sitio es para el eco."
+    },
+    "dry": {
+     "h": "Quién no entra en el eco",
+     "t": "`SEND` 0 para el bombo, 15 para el charles. Las repeticiones del bombo harían papilla el ritmo, y las del charles son ruido barato. Al eco solo va el acorde, con su `SEND` en 100. También bajamos volúmenes, bombo 84 y charles 50, porque aquí manda el acorde."
+    },
+    "echo": {
+     "h": "Un eco a 1/8.",
+     "t": "`AMOUNT` 100: la primera repetición suena tan fuerte como el golpe. `TIME` ya está en 1/8., que son tres pasos. El acorde del paso 4 contesta en el 7, el 10, el 13 y el 16, cada vez en un sitio nuevo frente al bombo. `FEEDBACK` 70: cada repetición baja 3,7 dB, y se oyen unas diez.",
+     "tip": "Cuenta los pasos: el tres y el cuatro no coinciden hasta el doce. Por eso un eco a 1/8. balancea el ritmo y uno a 1/4 desfila con el bombo."
+    },
+    "tape": {
+     "h": "Cinta vieja y una sala oscura",
+     "t": "`QUALITY` `DIRTY`: cada repetición es más oscura que la anterior y flota un poco. Después, la sala. En la FM-1 va detrás del eco, así que cada repetición se lleva su propia cola. `AMOUNT` 50, `TIME` 65, `TONE` 45: los golpes se deshacen en niebla."
+    },
+    "bass": {
+     "h": "Un bajo que sabe callar",
+     "t": "Tres notas, todas do, en los pasos 7, 8 y 15. En el dub el bajo toca respuestas, y entre ellas hay silencio. `SEND` 0: abajo, ninguna repetición."
+    },
+    "hands": {
+     "h": "Ahora toca el eco",
+     "t": "Sube despacio `FEEDBACK` hasta 92. Las repeticiones casi dejan de apagarse y se amontonan, y todo crece solo. Dos compases después vuelve a 70 y la ola se retira. Esto es el dub, lo demás eran preparativos."
+    },
+    "loud": {
+     "h": "Un poco de calor",
+     "t": "El `DRIVE` del máster en 55 tuesta toda la mezcla, `WARMTH` 20 le deja el brillo al charles y `GAIN` +12 sube el nivel. No persigas el volumen: este estilo necesita silencios. Para y guarda."
+    }
+   },
+   "mistakes": ["El eco no se calla y lo tapa todo. En cinta un `FEEDBACK` de 100 no muere nunca: vuelve a 70.", "Las repeticiones van iguales, como con regla, y nada se balancea. Mira `TIME`: a 1/8 desfila, a 1/8. baila.", "Te entran ganas de añadir notas. Añade antes `FEEDBACK` y mira si te siguen entrando."],
+   "more": ["Pon `TIME` en 1/4: las repeticiones se vuelven lentas y pesadas, y el acorde camina junto al bombo. Luego vuelve a poner 1/8. como estaba.", "Un segundo acorde en el paso 11, mi bemol: dos colas se cruzan y forman una melodía que no has tocado.", "Cierra el `CUTOFF` del acorde a 205 y ábrelo despacio. El eco recuerda los golpes oscuros cuando tú ya tocas los brillantes."],
+   "takes": {"dry": "Sin eco", "result": "Con eco", "hands": "FEEDBACK a mano"}
+  }
+ }
+}

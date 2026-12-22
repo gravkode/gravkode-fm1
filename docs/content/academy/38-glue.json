@@ -1,0 +1,200 @@
+{
+ "n": 38,
+ "level": 4,
+ "minutes": 14,
+ "hard": 2,
+ "bpm": 126,
+ "key": "E minor",
+ "from": null,
+ "steps": [
+  {"id": "bass", "do": ["[HOME] W7 = PATTERN 7", "K1 +6 = TEMPO 126", "SELECT +1 = S2 VA VCF", "OCT- OCT- = OCTAVE -2", "PRESET +6 = PRESET I MAIORSK", "W7 W7", "SEQ = STEP ON", "W3 W4 W9 W14 W15 = STEP 15 E2", "[W4] K1 +3 = NOTE G2", "[W15] K1 -2 = NOTE D2"]},
+  {
+   "id": "drums",
+   "do": ["B5 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +7 = PRESET I LYMAN", "W1 W7 W11 = STEP 11 C2", "B7 = D3 HI-HAT", "PRESET +7 = PRESET I SPIRNE", "W1 W3 W5 W7 W9 W11 W13 W15 = STEP 15 C4", "B6 = D2 SNARE", "PRESET +5 = PRESET C YALTA", "W5 W8 W10 W13 W16 = STEP 16 G3", "[W8] K2 -60 = VELOCITY 40", "[W8] OCT- = COPY STEP 8", "[W10 W16] OCT+ = PASTE 2 STEPS"]
+  },
+  {"id": "level", "do": ["SEL = PAGE MIXER, 1 OF 5", "K1 -38 = VOL D2 62", "SELECT +1 = D3 HI-HAT", "K1 -45 = VOL D3 55", "[FX] SELECT +3 = PAGE MASTER, 4 OF 6", "K1 +55 = DRIVE 55", "K4 +22 = GAIN +11 DB", "PLAY = PLAY", "wait 2 bars"]},
+  {"id": "toomuch", "do": ["FX = PAGE GLUE, 5 OF 6", "K1 +100 = GLUE 100", "wait 2 bars", "shot"]},
+  {"id": "attack", "do": ["K2 -60 = ATTACK 0.3 MS", "wait 2 bars", "K2 +34 = ATTACK 2.3 MS", "wait 2 bars"]},
+  {"id": "release", "do": ["K3 -84 = RELEASE 150 MS", "wait 2 bars", "K3 +90 = RELEASE AUTO", "wait 2 bars"]},
+  {"id": "enough", "do": ["K1 -36 = GLUE 64", "wait 2 bars", "shot"]},
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {"before": {"after": "level", "bars": 2}, "result": {"after": "save", "bars": 2}, "toomuch": {"after": "toomuch", "do": ["K2 -60", "K3 -84"], "bars": 2}},
+ "compare": [["before", "result"], ["result", "toomuch"]],
+ "tries": [
+  {"after": "save", "do": ["K2 +26 = ATTACK 10 MS"]},
+  {"after": "save", "do": ["K3 -84 = RELEASE 150 MS", "K3 +90 = RELEASE AUTO"]},
+  {"after": "save", "do": ["K1 +36 = GLUE 100", "K4 -50 = MIX 50%"]},
+  {"after": "save", "do": ["K1 -64 = GLUE OFF", "K1 +64 = GLUE 64"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Компресор GLUE",
+   "short": "Живий ламаний біт, у якому кожен грає сам. Стискаємо забагато, вчимося чути атаку й відпускання, і лишаємо два децибели клею.",
+   "goal": "Навчитися чути компресор на всьому міксі: що він робить з ударами, що з тихими нотами, і коли він тут зайвий.",
+   "lead": "Компресор тихцем повертає ручку гучності вниз, коли стає голосно, і відпускає, коли стихає. На всьому міксі це зв'язує інструменти: гучний удар притискає всіх разом, і вони починають рухатися як гурт. Щоб це почути, потрібен мікс із перепадами. Зробимо саме такий.",
+   "result": "Привиди малого стали на 3,5 дБ гучніші, хет і бас теж піднялися, а бочка лишилася з переднім краєм. Мікс більш ніж на 1 дБ гучніший за того самого `GAIN`. Нічого не додано, просто всі тепер в одній кімнаті.",
+   "steps": {
+    "bass": {
+     "h": "Бас із дірками",
+     "t": "`I MAIORSK`, низьке мі й коротка відповідь соль на кроці 4. Лінія рвана навмисно: між нотами багато тиші, і компресору буде де відпускати."
+    },
+    "drums": {
+     "h": "Ламаний біт",
+     "t": "Бочка на 1, 7 і 11, малий на 5 і 13. Між ними на 8, 10 і 16 привиди: ті самі удари, `VELOCITY` 40. Різниця між гучним і тихим малим 8 дБ, так грають живі барабанщики.",
+     "tip": "Затисни крок і натисни [[OCT-]], щоб його скопіювати, а з [[OCT+]] встав в інші. Усі привиди будуть однакові."
+    },
+    "level": {
+     "h": "Спершу баланс",
+     "t": "Компресор не виправляє гучностей, він їх склеює. Тому спершу малий 62, хет 55 і трохи `DRIVE`, щоб найгостріші піки не смикали стрілку. `GAIN` +11 уже зараз, далі його не чіпаємо."
+    },
+    "toomuch": {
+     "h": "GLUE на повну",
+     "t": "Одна ручка опускає поріг і піднімає ступінь стискання. На 100 тихе вилазить наперед: привиди на 5 дБ гучніші, ніж були. Подивись на стрілку: стільки децибелів він забирає просто зараз."
+    },
+    "attack": {
+     "h": "Атака: хто встигне проскочити",
+     "t": "З `ATTACK` 0,3 мс компресор хапає бочку за самий край, і вона тоне позаду хета. На 2,3 мс край проскакує, а стискається вже тіло. Послухай обидва й лиши друге."
+    },
+    "release": {
+     "h": "Відпускання: коли віддихатися",
+     "t": "`RELEASE` 150 мс: після кожної бочки мікс випливає назад, і чути, як він дихає. Часом це стиль. `AUTO` сам відпускає швидко після одного удару й повільно, коли довго гучно. Повертаємо `AUTO`."
+    },
+    "enough": {
+     "h": "Скільки досить",
+     "t": "`GLUE` 64. Тепер його майже не чути як ефект, зате без нього все розсипається. Поверни ручку до 0 і назад, щоб переконатися. До трьох децибелів на стрілці це клей, п'ять і більше це вже фарба."
+    },
+    "save": {"h": "Зупини й збережи", "t": "Порівняй: у першій парі слухай тихі удари малого, у другій бочку."}
+   },
+   "mistakes": ["Бочка стала м'яка. Компресор ловить її перед: дай `ATTACK` 10 мс.", "Мікс хитається, як човен, а ти цього не хотів. Постав `RELEASE` на `AUTO`.", "Крутиш, а нічого не міняється. Мікс уже щільний, `GLUE` тут не потрібен, і це добра новина."],
+   "more": ["Паралельно: `GLUE` 100 і `MIX` 50. Стиснута копія лежить під чистою, удари лишаються гострі.", "Постав `GLUE` на 0, послухай чотири такти й поверни 64. Якщо різниці не чути, менше буде краще.", "Спробуй той самий `GLUE` на щільному міксі з уроку 34. Там цифри майже не рухаються: склеювати нема чого."],
+   "takes": {"before": "Кожен сам", "result": "Разом", "toomuch": "Перетиснуто"}
+  },
+  "en": {
+   "title": "The GLUE compressor",
+   "short": "A loose broken beat in which everybody plays alone. We squeeze too hard, learn to hear attack and release, and leave a couple of decibels of glue.",
+   "goal": "Learn to hear a compressor on the whole mix: what it does to the hits, what to the quiet notes, and when it isn't needed.",
+   "lead": "A compressor quietly turns the volume down when things get loud and lets go when they calm down. Over a whole mix that ties the instruments together: a loud hit presses on all of them at once, and they start to move like a band. To hear it you need a mix with ups and downs. So let's make one.",
+   "result": "The snare's ghost notes are 3.5 dB louder, the hat and the bass are up too, and the kick has kept its front edge. The mix is over 1 dB louder at the same `GAIN`. Nothing was added, they are all in one room now.",
+   "steps": {
+    "bass": {
+     "h": "A bass with gaps",
+     "t": "`I MAIORSK`, a low E and a short answer, G, on step 4. The line is ragged on purpose: there is a lot of silence between the notes, so the compressor has somewhere to let go."
+    },
+    "drums": {
+     "h": "A broken beat",
+     "t": "Kick on 1, 7 and 11, snare on 5 and 13. In between, on 8, 10 and 16, ghost notes: the same hits at `VELOCITY` 40. The loud snare and the quiet one are 8 dB apart, which is how live drummers play.",
+     "tip": "Hold a step and press [[OCT-]] to copy it, then paste it into others with [[OCT+]]. All the ghosts will be alike."
+    },
+    "level": {
+     "h": "Balance first",
+     "t": "A compressor doesn't mend levels, it glues them. So first the snare at 62, the hat at 55 and a little `DRIVE`, to keep the sharpest peaks from yanking the needle. `GAIN` +11 right away, and we won't touch it again."
+    },
+    "toomuch": {
+     "h": "GLUE all the way",
+     "t": "One knob lowers the threshold and raises the ratio. At 100 the quiet things crawl forward: the ghosts are 5 dB louder than they were. Look at the needle, that is how many decibels it is taking away right now."
+    },
+    "attack": {
+     "h": "Attack: who slips through",
+     "t": "With `ATTACK` 0.3 ms the compressor grabs the kick by its very edge, and it sinks behind the hat. At 2.3 ms the edge slips through and the body gets squeezed. Listen to both and keep the second."
+    },
+    "release": {
+     "h": "Release: when to breathe out",
+     "t": "`RELEASE` 150 ms: after every kick the mix floats back up and you hear it breathing. Sometimes that is a style. `AUTO` lets go fast after a single hit and slowly when it stays loud. We go back to `AUTO`."
+    },
+    "enough": {
+     "h": "How much is enough",
+     "t": "`GLUE` 64. You hardly hear it as an effect now, but without it everything falls apart. Turn the knob to 0 and back to make sure. Up to three decibels on the needle are glue, five and more are paint."
+    },
+    "save": {"h": "Stop and save", "t": "Compare: in the first pair listen to the quiet snares, in the second to the kick."}
+   },
+   "mistakes": ["The kick has gone soft. The compressor catches its front: give it `ATTACK` 10 ms.", "The mix rocks like a boat and you didn't want that. Set `RELEASE` to `AUTO`.", "You turn it and nothing changes. The mix is dense already, it doesn't need `GLUE`, and that is good news."],
+   "more": ["In parallel: `GLUE` 100 and `MIX` 50. A squeezed copy lies under the clean one, and the hits stay sharp.", "Set `GLUE` to 0, listen for four bars and go back to 64. If you can't hear a difference, less will be better.", "Try the same `GLUE` on the dense mix of lesson 34. The figures hardly move there: there is nothing to glue."],
+   "takes": {"before": "Each on its own", "result": "Together", "toomuch": "Squeezed flat"}
+  },
+  "ru": {
+   "title": "Компрессор GLUE",
+   "short": "Живой ломаный бит, в котором каждый играет сам. Сжимаем слишком сильно, учимся слышать атаку и отпускание и оставляем пару децибел клея.",
+   "goal": "Научиться слышать компрессор на всём миксе: что он делает с ударами, что с тихими нотами и когда он тут лишний.",
+   "lead": "Компрессор потихоньку поворачивает громкость вниз, когда становится громко, и отпускает, когда стихает. На всём миксе это связывает инструменты: громкий удар прижимает всех сразу, и они начинают двигаться как группа. Чтобы это услышать, нужен микс с перепадами. Такой и сделаем.",
+   "result": "Призраки малого стали на 3,5 дБ громче, хэт и бас тоже поднялись, а бочка осталась с передним краем. Микс больше чем на 1 дБ громче при том же `GAIN`. Ничего не добавлено, просто все теперь в одной комнате.",
+   "steps": {
+    "bass": {
+     "h": "Бас с дырками",
+     "t": "`I MAIORSK`, низкое ми и короткий ответ соль на шаге 4. Линия рваная нарочно: между нотами много тишины, и компрессору будет где отпускать."
+    },
+    "drums": {
+     "h": "Ломаный бит",
+     "t": "Бочка на 1, 7 и 11, малый на 5 и 13. Между ними на 8, 10 и 16 призраки: те же удары, `VELOCITY` 40. Разница между громким и тихим малым 8 дБ, так играют живые барабанщики.",
+     "tip": "Зажми шаг и нажми [[OCT-]], чтобы его скопировать, а с [[OCT+]] вставь в другие. Все призраки будут одинаковыми."
+    },
+    "level": {
+     "h": "Сначала баланс",
+     "t": "Компрессор не чинит громкости, он их склеивает. Поэтому сначала малый 62, хэт 55 и немного `DRIVE`, чтобы самые острые пики не дёргали стрелку. `GAIN` +11 уже сейчас, дальше его не трогаем."
+    },
+    "toomuch": {
+     "h": "GLUE на полную",
+     "t": "Одна ручка опускает порог и поднимает степень сжатия. На 100 тихое вылезает вперёд: призраки на 5 дБ громче, чем были. Посмотри на стрелку: столько децибел он забирает прямо сейчас."
+    },
+    "attack": {
+     "h": "Атака: кто успеет проскочить",
+     "t": "С `ATTACK` 0,3 мс компрессор хватает бочку за самый край, и она тонет позади хэта. На 2,3 мс край проскакивает, а сжимается уже тело. Послушай оба и оставь второе."
+    },
+    "release": {
+     "h": "Отпускание: когда выдохнуть",
+     "t": "`RELEASE` 150 мс: после каждой бочки микс всплывает обратно, и слышно, как он дышит. Иногда это стиль. `AUTO` сам отпускает быстро после одного удара и медленно, когда долго громко. Возвращаем `AUTO`."
+    },
+    "enough": {
+     "h": "Сколько хватит",
+     "t": "`GLUE` 64. Теперь его почти не слышно как эффект, зато без него всё рассыпается. Поверни ручку до 0 и обратно, чтобы убедиться. До трёх децибел на стрелке это клей, пять и больше это уже краска."
+    },
+    "save": {"h": "Останови и сохрани", "t": "Сравни: в первой паре слушай тихие удары малого, во второй бочку."}
+   },
+   "mistakes": ["Бочка стала мягкой. Компрессор ловит её перед: дай `ATTACK` 10 мс.", "Микс качается, как лодка, а ты этого не хотел. Поставь `RELEASE` на `AUTO`.", "Крутишь, а ничего не меняется. Микс уже плотный, `GLUE` тут не нужен, и это хорошая новость."],
+   "more": ["Параллельно: `GLUE` 100 и `MIX` 50. Сжатая копия лежит под чистой, удары остаются острыми.", "Поставь `GLUE` на 0, послушай четыре такта и верни 64. Если разницы не слышно, меньше будет лучше.", "Попробуй тот же `GLUE` на плотном миксе из урока 34. Там цифры почти не двигаются: склеивать нечего."],
+   "takes": {"before": "Каждый сам", "result": "Вместе", "toomuch": "Пережато"}
+  },
+  "es": {
+   "title": "El compresor GLUE",
+   "short": "Un ritmo roto y suelto en el que cada uno toca por su cuenta. Apretamos de más, aprendemos a oír el ataque y la relajación y dejamos un par de decibelios de cola.",
+   "goal": "Aprender a oír un compresor sobre toda la mezcla: qué les hace a los golpes, qué a las notas flojas y cuándo sobra.",
+   "lead": "Un compresor baja el volumen sin avisar cuando algo suena fuerte y lo suelta cuando se calma. Sobre toda la mezcla eso ata a los instrumentos: un golpe fuerte los aprieta a todos a la vez y empiezan a moverse como un grupo. Para oírlo hace falta una mezcla con altibajos. Vamos a hacer una así.",
+   "result": "Las notas fantasma de la caja suenan 3,5 dB más fuertes, el charles y el bajo también han subido y el bombo conserva su filo. La mezcla suena más de 1 dB más fuerte con el mismo `GAIN`. No hemos añadido nada, es que ahora están todos en la misma habitación.",
+   "steps": {
+    "bass": {
+     "h": "Un bajo con huecos",
+     "t": "`I MAIORSK`, un mi grave y una respuesta corta, sol, en el paso 4. La línea va a trozos a propósito: entre las notas hay mucho silencio y el compresor tendrá dónde soltar."
+    },
+    "drums": {
+     "h": "Un ritmo roto",
+     "t": "Bombo en 1, 7 y 11, caja en 5 y 13. Entre medias, en 8, 10 y 16, notas fantasma: los mismos golpes con `VELOCITY` 40. Entre la caja fuerte y la floja hay 8 dB, así tocan los baterías de carne y hueso.",
+     "tip": "Mantén un paso y pulsa [[OCT-]] para copiarlo; con [[OCT+]] lo pegas en otros. Todas las fantasma serán iguales."
+    },
+    "level": {
+     "h": "Primero, el equilibrio",
+     "t": "Un compresor no arregla volúmenes, los pega. Por eso primero la caja a 62, el charles a 55 y un poco de `DRIVE`, para que los picos más afilados no den tirones a la aguja. `GAIN` +11 desde ya, y no lo volvemos a tocar."
+    },
+    "toomuch": {
+     "h": "GLUE a tope",
+     "t": "Un solo mando baja el umbral y sube la compresión. En 100 lo flojo se asoma: las fantasma suenan 5 dB más fuertes que antes. Mira la aguja, esos son los decibelios que está quitando ahora mismo."
+    },
+    "attack": {
+     "h": "Ataque: quién se cuela",
+     "t": "Con `ATTACK` 0,3 ms el compresor agarra el bombo por el mismo filo y lo hunde detrás del charles. Con 2,3 ms el filo se cuela y lo que se aprieta es el cuerpo. Escucha los dos y quédate con el segundo."
+    },
+    "release": {
+     "h": "Relajación: cuándo soltar el aire",
+     "t": "`RELEASE` 150 ms: después de cada bombo la mezcla vuelve a flote y se la oye respirar. A veces eso es un estilo. `AUTO` suelta rápido tras un golpe suelto y despacio cuando todo sigue fuerte. Volvemos a `AUTO`."
+    },
+    "enough": {
+     "h": "Cuánto es bastante",
+     "t": "`GLUE` 64. Ya casi no se oye como efecto, pero sin él todo se desmorona. Lleva el mando a 0 y vuelve para comprobarlo. Hasta tres decibelios en la aguja son cola; cinco o más ya son pintura."
+    },
+    "save": {"h": "Para y guarda", "t": "Compara: en la primera pareja escucha las cajas flojas; en la segunda, el bombo."}
+   },
+   "mistakes": ["El bombo se ha ablandado. El compresor le atrapa la parte de delante: dale `ATTACK` 10 ms.", "La mezcla se mece como una barca y no era lo que querías. Pon `RELEASE` en `AUTO`.", "Giras y no cambia nada. La mezcla ya es densa, aquí `GLUE` no hace falta, y es una buena noticia."],
+   "more": ["En paralelo: `GLUE` 100 y `MIX` 50. Debajo de la mezcla limpia va una copia apretada, y los golpes siguen afilados.", "Pon `GLUE` en 0, escucha cuatro compases y vuelve a 64. Si no notas la diferencia, mejor con menos.", "Prueba el mismo `GLUE` en la mezcla densa de la lección 34. Ahí las cifras casi no se mueven: no hay nada que pegar."],
+   "takes": {"before": "Cada uno por su lado", "result": "Juntos", "toomuch": "Aplastado"}
+  }
+ }
+}

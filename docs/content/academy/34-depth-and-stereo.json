@@ -1,0 +1,197 @@
+{
+ "n": 34,
+ "level": 4,
+ "minutes": 15,
+ "hard": 2,
+ "bpm": 130,
+ "key": "B flat minor",
+ "from": 31,
+ "steps": [
+  {"id": "guests", "do": ["SELECT +3 = S4 STRING", "OCT+ OCT+ = OCTAVE +0", "ALGORITHM +1 = ALGO MODAL", "PRESET +6 = PRESET W KARLIVKA", "B3 B3", "SEQ = STEP ON", "W8 W14 = STEP 14 A#3", "[W14] K1 +7 = NOTE F4", "SELECT -1 = S3 CHORDS", "PRESET +6 = PRESET I LUHANSKE", "W4 W7 W12 = STEP 12 A#3"]},
+  {"id": "flat", "do": ["B6 = D2 SNARE", "PRESET +7 = PRESET I YALTA", "W5 W13 = STEP 13 G3", "SEL = PAGE MIXER, 1 OF 5", "K1 -30 = VOL D2 70", "SELECT -2 = S4 MODAL", "K1 -30 = VOL S4 70", "PLAY = PLAY", "wait 2 bars"]},
+  {"id": "front", "do": ["SELECT +1 = D1 SYN KICK", "K2 -100 = SEND D1 0%", "SELECT -3 = S2 VA VCF", "K2 -100 = SEND S2 0%"]},
+  {"id": "room", "do": ["FX = PAGE HALL, 1 OF 6", "K1 +45 = AMOUNT 45", "K2 -10 = TIME 30", "wait 2 bars"]},
+  {"id": "distance", "do": ["SEL = PAGE MIXER, 1 OF 5", "SELECT +4 = D2 SNARE", "K2 -50 = SEND D2 50%", "SELECT +2 = D4 RING HAT", "K2 -70 = SEND D4 30%", "wait 2 bars", "shot"]},
+  {"id": "sides", "do": ["SEL = PAGE PAN, 2 OF 5", "K1 -30 = PAN D4 L30", "SELECT -4 = S4 MODAL", "K1 +40 = PAN S4 R40", "SELECT -1 = S3 CHORDS", "K2 +100 = WIDTH S3 100%", "wait 2 bars", "shot"]},
+  {"id": "far", "do": ["SEL = PAGE FILTER, 3 OF 5", "K1 -12 = FILTER S3 LP 4.6K", "wait 2 bars"]},
+  {"id": "loud", "do": ["[FX] SELECT +3 = PAGE MASTER, 4 OF 6", "K4 +1 = GAIN +9.5 DB", "PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {"before": {"after": "flat", "bars": 4}, "result": {"after": "loud", "bars": 4}},
+ "compare": [["before", "result"]],
+ "tries": [
+  {"after": "loud", "do": ["SEL = PAGE MIXER, 1 OF 5", "SEL = PAGE PAN, 2 OF 5", "K2 -40 = WIDTH S3 60%"]},
+  {"after": "loud", "do": ["SEL = PAGE MIXER, 1 OF 5", "SEL = PAGE PAN, 2 OF 5", "SELECT +5 = D4 RING HAT", "K1 +15 = PAN D4 L15"]},
+  {"after": "loud", "do": ["[FX] SELECT -3 = PAGE HALL, 1 OF 6", "K1 -45 = AMOUNT 0", "K1 +45 = AMOUNT 45"]},
+  {"after": "loud", "do": ["SEL = PAGE MIXER, 1 OF 5", "SELECT +3 = D2 SNARE", "K2 +50 = SEND D2 100%", "SELECT -3 = S3 CHORDS", "K2 -80 = SEND S3 20%"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Глибина і стерео",
+   "short": "Рівний мікс, у якому всі стоять в одній точці. Розводимо їх уперед, назад і в боки, а баланс не чіпаємо.",
+   "goal": "Розставити шість доріжок так, щоб було чути, хто близько, хто далеко, хто збоку, і щоб у моно нічого не пропало.",
+   "lead": "Можна зрівняти всі гучності, а мікс однаково буде пласким, як плакат. Бракує місця: у житті одні звуки стоять перед носом, інші за рогом. На FM-1 відстань роблять `SEND` і зал, а сторони роблять `PAN` і `WIDTH`. Починаємо з уроку 31 і додаємо до бочки й баса трьох гостей.",
+   "result": "Баланс і гучність майже ті самі, а місця стало багато. На початку в боках була повна тиша. Тепер вище за 500 Гц боки грають лише на 6 дБ тихіше за середину. А якщо скласти все в моно, губиться 0,3 дБ, тобто майже нічого.",
+   "steps": {
+    "guests": {
+     "h": "Дзвін і акорд",
+     "t": "На S4 м'який дзвін `W KARLIVKA`: сі-бемоль на кроці 8 і фа на 14. На S3 акорд `I LUHANSKE` на кроках 4, 7 і 12, повз бочку. Обидва двома октавами вище за бас, тож унизу їх нема."
+    },
+    "flat": {
+     "h": "Малий, і всі разом",
+     "t": "Малий на 5 і 13, `VOL` 70, дзвін теж 70. Гучності вже сидять добре. І все одно тісно: шестеро грають з однієї точки посередині, у кімнаті без стін."
+    },
+    "front": {
+     "h": "Хто стоїть попереду",
+     "t": "Бочці й басу `SEND` 0. У зал вони не йдуть, тож лишаються перед самим носом. Низ у залі тільки каламутить, а посередині сухим він б'є найкраще."
+    },
+    "room": {"h": "Кімната", "t": "`HALL` з `AMOUNT` 45 і коротким `TIME` 30. Решта поки шле в зал усе, на 100, і вся відійшла назад гуртом. Кімната є, а відстаней ще нема."},
+    "distance": {
+     "h": "Різна відстань",
+     "t": "Що менше `SEND`, то ближче звук. Малому 50: він за крок від бочки. Хету 30: майже поруч. Акорд і дзвін лишаються на 100, це задній план."
+    },
+    "sides": {
+     "h": "Ліворуч, праворуч, ширше",
+     "t": "Хет ліворуч на 30, дзвін праворуч на 40: двоє дрібних тримають рівновагу. Акорду `WIDTH` 100, він обіймає всіх з обох боків. Бочка, бас і малий стоять посередині, на них усе тримається.",
+     "tip": "`WIDTH` додає копію, запізнілу на кілька мілісекунд: ліворуч плюс, праворуч мінус. У моно вона зникає без сліду, а сам акорд лишається цілий."
+    },
+    "far": {
+     "h": "Далеке темніше",
+     "t": "Повітря з'їдає верхи, тому далекий звук глухіший. Зріж акорду верх: `FILTER` `LP` на 4,6 кГц. Він відступив ще на крок, і хету стало вільніше."
+    },
+    "loud": {"h": "Зупини й збережи", "t": "Стільки перестановок, а додавати майже нічого: `GAIN` +9,5. Порівняй обидва записи внизу в навушниках, а потім на одній колонці."}
+   },
+   "mistakes": ["Усе широке, і тому ніщо не широке. Лиши середину важкою, а акорду дай `WIDTH` 60.", "Хет у навушниках свербить в одному вусі. `PAN` 15 досить, щоб він відійшов від центру.", "Зал чути, а відстані нема. Усі `SEND` однакові: рознеси їх, хоча б 0, 30, 50 і 100."],
+   "more": ["Прибери `AMOUNT` залу на 0 і за два такти поверни 45. Так найкраще чути, що кімната взагалі робить.", "Поміняй місцями: малому `SEND` 100, акорду 20. Тепер акорд сидить на колінах, а малий б'є з коридору.", "Спробуй настроїти відстані самими `SEND`, заплющивши очі. Вухо швидше за числа."],
+   "takes": {"before": "Усі в одній точці", "result": "Кожен на своєму місці"}
+  },
+  "en": {
+   "title": "Depth and stereo",
+   "short": "A level mix in which everybody stands on the same spot. We send them forward, back and to the sides, and leave the balance alone.",
+   "goal": "Place six tracks so that you can hear who is near, who is far and who is at the side, and so that nothing is lost in mono.",
+   "lead": "You can get every level right and the mix will still be as flat as a poster. What it lacks is room: in life some sounds are in your face and others round the corner. On the FM-1 distance is made by `SEND` and the hall, the sides by `PAN` and `WIDTH`. We start from lesson 31 and add three guests to the kick and the bass.",
+   "result": "The balance and the loudness are nearly the same, and there is a lot more space. At the start the sides were completely silent. Now, above 500 Hz, they are only 6 dB quieter than the middle. Fold it all to mono and you lose 0.3 dB, next to nothing.",
+   "steps": {
+    "guests": {
+     "h": "A bell and a chord",
+     "t": "On S4 a soft bell, `W KARLIVKA`: B flat on step 8 and F on 14. On S3 the chord `I LUHANSKE` on steps 4, 7 and 12, clear of the kick. Both are two octaves above the bass, so they stay out of the bottom."
+    },
+    "flat": {
+     "h": "A snare, and all together",
+     "t": "The snare on 5 and 13, `VOL` 70, the bell at 70 too. The levels sit well already. It is cramped all the same: six of them play from one point in the middle, in a room without walls."
+    },
+    "front": {
+     "h": "Who stands in front",
+     "t": "`SEND` 0 for the kick and the bass. They don't go into the hall, so they stay right in front of you. Low end in a hall only clouds it, and dry in the middle it hits best."
+    },
+    "room": {
+     "h": "A room",
+     "t": "`HALL` with `AMOUNT` 45 and a short `TIME` of 30. The others still send all they have, 100, and they have all moved back together. There is a room now, but no distances in it."
+    },
+    "distance": {
+     "h": "Different distances",
+     "t": "The less `SEND`, the nearer the sound. 50 for the snare: a step behind the kick. 30 for the hat: almost beside it. The chord and the bell stay at 100, they are the background."
+    },
+    "sides": {
+     "h": "Left, right, wider",
+     "t": "The hat 30 to the left, the bell 40 to the right: two small ones that balance each other. The chord gets `WIDTH` 100 and reaches round everybody from both sides. Kick, bass and snare stand in the middle, and everything leans on them.",
+     "tip": "`WIDTH` adds a copy a few milliseconds late, plus on the left and minus on the right. In mono it cancels without a trace and the chord itself stays whole."
+    },
+    "far": {
+     "h": "Far means darker",
+     "t": "Air eats the highs, so a distant sound is duller. Take the top off the chord: `FILTER` at `LP` 4.6 kHz. It has gone back another step, and the hat has more room."
+    },
+    "loud": {
+     "h": "Stop and save",
+     "t": "So much moving about, and hardly anything to add: `GAIN` +9.5. Compare the two recordings below on headphones, and then on a single speaker."
+    }
+   },
+   "mistakes": ["Everything is wide, and so nothing is. Keep the middle heavy and give the chord `WIDTH` 60.", "On headphones the hat itches in one ear. `PAN` 15 is enough to get it off the centre.", "You hear a hall but no distance. All the `SEND` values are alike: spread them out, say 0, 30, 50 and 100."],
+   "more": ["Turn the hall's `AMOUNT` down to 0, and two bars later back to 45. Nothing shows better what the room does.", "Swap them: `SEND` 100 for the snare, 20 for the chord. Now the chord sits in your lap and the snare hits from the corridor.", "Try setting the distances with `SEND` alone, eyes closed. The ear is quicker than the numbers."],
+   "takes": {"before": "All on one spot", "result": "Each in its place"}
+  },
+  "ru": {
+   "title": "Глубина и стерео",
+   "short": "Ровный микс, в котором все стоят в одной точке. Разводим их вперёд, назад и в стороны, а баланс не трогаем.",
+   "goal": "Расставить шесть дорожек так, чтобы было слышно, кто близко, кто далеко, кто сбоку, и чтобы в моно ничего не пропало.",
+   "lead": "Можно выровнять все громкости, а микс всё равно будет плоским, как плакат. Не хватает места: в жизни одни звуки у самого носа, другие за углом. На FM-1 расстояние делают `SEND` и зал, а стороны делают `PAN` и `WIDTH`. Начинаем с урока 31 и добавляем к бочке и басу трёх гостей.",
+   "result": "Баланс и громкость почти те же, а места стало много. В начале по бокам была полная тишина. Теперь выше 500 Гц бока играют всего на 6 дБ тише середины. А если сложить всё в моно, теряется 0,3 дБ, то есть почти ничего.",
+   "steps": {
+    "guests": {
+     "h": "Колокольчик и аккорд",
+     "t": "На S4 мягкий колокольчик `W KARLIVKA`: си-бемоль на шаге 8 и фа на 14. На S3 аккорд `I LUHANSKE` на шагах 4, 7 и 12, мимо бочки. Оба двумя октавами выше баса, так что внизу их нет."
+    },
+    "flat": {
+     "h": "Малый, и все вместе",
+     "t": "Малый на 5 и 13, `VOL` 70, колокольчик тоже 70. Громкости уже сидят хорошо. И всё равно тесно: шестеро играют из одной точки посередине, в комнате без стен."
+    },
+    "front": {
+     "h": "Кто стоит впереди",
+     "t": "Бочке и басу `SEND` 0. В зал они не идут и остаются у самого носа. Низ в зале только мутит, а сухой и посередине он бьёт лучше всего."
+    },
+    "room": {
+     "h": "Комната",
+     "t": "`HALL` с `AMOUNT` 45 и коротким `TIME` 30. Остальные пока шлют в зал всё, на 100, и все вместе отошли назад. Комната есть, а расстояний ещё нет."
+    },
+    "distance": {
+     "h": "Разное расстояние",
+     "t": "Чем меньше `SEND`, тем ближе звук. Малому 50: он в шаге от бочки. Хэту 30: почти рядом. Аккорд и колокольчик остаются на 100, это задний план."
+    },
+    "sides": {
+     "h": "Влево, вправо, шире",
+     "t": "Хэт влево на 30, колокольчик вправо на 40: двое мелких держат равновесие. Аккорду `WIDTH` 100, он обнимает всех с обеих сторон. Бочка, бас и малый стоят посередине, на них всё держится.",
+     "tip": "`WIDTH` добавляет копию, опоздавшую на несколько миллисекунд: слева плюс, справа минус. В моно она исчезает без следа, а сам аккорд остаётся целым."
+    },
+    "far": {
+     "h": "Дальнее темнее",
+     "t": "Воздух съедает верх, поэтому далёкий звук глуше. Срежь аккорду верх: `FILTER` `LP` на 4,6 кГц. Он отступил ещё на шаг, и хэту стало свободнее."
+    },
+    "loud": {"h": "Останови и сохрани", "t": "Столько перестановок, а прибавлять почти нечего: `GAIN` +9,5. Сравни обе записи внизу в наушниках, а потом на одной колонке."}
+   },
+   "mistakes": ["Всё широкое, и поэтому не широко ничего. Оставь середину тяжёлой, а аккорду дай `WIDTH` 60.", "Хэт в наушниках зудит в одном ухе. `PAN` 15 хватит, чтобы он отошёл от центра.", "Зал слышно, а расстояния нет. Все `SEND` одинаковые: разнеси их, хотя бы 0, 30, 50 и 100."],
+   "more": ["Убери `AMOUNT` зала на 0 и через два такта верни 45. Так лучше всего слышно, что вообще делает комната.", "Поменяй местами: малому `SEND` 100, аккорду 20. Теперь аккорд сидит на коленях, а малый бьёт из коридора.", "Попробуй настроить расстояния одними `SEND`, закрыв глаза. Ухо быстрее чисел."],
+   "takes": {"before": "Все в одной точке", "result": "Каждый на своём месте"}
+  },
+  "es": {
+   "title": "Profundidad y estéreo",
+   "short": "Una mezcla equilibrada en la que todos están en el mismo punto. Los mandamos adelante, atrás y a los lados sin tocar el equilibrio.",
+   "goal": "Colocar seis pistas para que se oiga quién está cerca, quién lejos y quién a un lado, y para que en mono no se pierda nada.",
+   "lead": "Puedes tener todos los volúmenes bien puestos y la mezcla seguirá plana como un cartel. Le falta sitio: en la vida unos sonidos los tienes en la cara y otros a la vuelta de la esquina. En la FM-1 la distancia la hacen `SEND` y la sala, y los lados los hacen `PAN` y `WIDTH`. Salimos de la lección 31 y añadimos tres invitados al bombo y al bajo.",
+   "result": "El equilibrio y el volumen son casi los mismos, y hay mucho más espacio. Al principio los lados estaban en silencio total. Ahora, por encima de 500 Hz, suenan solo 6 dB por debajo del centro. Y si lo sumas todo a mono pierdes 0,3 dB, casi nada.",
+   "steps": {
+    "guests": {
+     "h": "Una campana y un acorde",
+     "t": "En S4 una campana suave, `W KARLIVKA`: si bemol en el paso 8 y fa en el 14. En S3 el acorde `I LUHANSKE` en los pasos 4, 7 y 12, sin pisar el bombo. Los dos van dos octavas por encima del bajo, así que abajo no molestan."
+    },
+    "flat": {
+     "h": "Una caja, y todos juntos",
+     "t": "La caja en 5 y 13, `VOL` 70, y la campana también a 70. Los volúmenes ya están bien. Y aun así falta aire: seis tocan desde un mismo punto en el centro, en una habitación sin paredes."
+    },
+    "front": {
+     "h": "Quién va delante",
+     "t": "`SEND` 0 para el bombo y el bajo. No entran en la sala, así que se quedan delante de ti. Los graves en una sala solo enturbian, y secos y en el centro es como mejor pegan."
+    },
+    "room": {
+     "h": "Una habitación",
+     "t": "`HALL` con `AMOUNT` 45 y un `TIME` corto, 30. Los demás todavía mandan todo, 100, y se han ido hacia atrás en grupo. Ya hay habitación, pero aún no hay distancias."
+    },
+    "distance": {
+     "h": "Distancias distintas",
+     "t": "Cuanto menos `SEND`, más cerca está el sonido. La caja a 50: un paso por detrás del bombo. El charles a 30: casi a su lado. El acorde y la campana siguen en 100, son el fondo."
+    },
+    "sides": {
+     "h": "Izquierda, derecha, más ancho",
+     "t": "El charles 30 a la izquierda, la campana 40 a la derecha: dos pequeños que se compensan. El acorde recibe `WIDTH` 100 y abraza a todos por los dos lados. Bombo, bajo y caja están en el centro y sostienen lo demás.",
+     "tip": "`WIDTH` añade una copia que llega unos milisegundos tarde, sumada a la izquierda y restada a la derecha. En mono se anula sin dejar rastro y el acorde queda entero."
+    },
+    "far": {
+     "h": "Lo lejano es más oscuro",
+     "t": "El aire se come los agudos, por eso un sonido lejano es más apagado. Quítale el brillo al acorde: `FILTER` en `LP` 4,6 kHz. Ha dado otro paso atrás y el charles respira."
+    },
+    "loud": {"h": "Para y guarda", "t": "Tanta mudanza y casi nada que añadir: `GAIN` +9,5. Compara abajo las dos grabaciones con auriculares y luego en un solo altavoz."}
+   },
+   "mistakes": ["Todo es ancho, así que nada lo es. Deja peso en el centro y dale al acorde `WIDTH` 60.", "Con auriculares el charles pica en un oído. Con `PAN` 15 basta para sacarlo del centro.", "Se oye la sala, pero no hay distancia. Todos los `SEND` son iguales: sepáralos, por ejemplo 0, 30, 50 y 100."],
+   "more": ["Baja el `AMOUNT` de la sala a 0 y, dos compases después, vuelve a 45. Es como mejor se oye qué hace la habitación.", "Cámbialos de sitio: `SEND` 100 para la caja, 20 para el acorde. Ahora el acorde se te sienta encima y la caja pega desde el pasillo.", "Prueba a poner las distancias solo con `SEND` y con los ojos cerrados. El oído es más rápido que los números."],
+   "takes": {"before": "Todos en un punto", "result": "Cada uno en su sitio"}
+  }
+ }
+}

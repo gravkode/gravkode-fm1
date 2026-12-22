@@ -1,0 +1,175 @@
+{
+ "n": 35,
+ "level": 4,
+ "minutes": 13,
+ "hard": 2,
+ "bpm": 130,
+ "key": "B flat minor",
+ "from": 34,
+ "steps": [
+  {"id": "mud", "do": ["PLAY = PLAY", "SEL = PAGE MIXER, 1 OF 5", "SELECT +1 = S2 VA VCF", "K2 +100 = SEND S2 100%", "SELECT +3 = D1 SYN KICK", "K2 +100 = SEND D1 100%", "SELECT +1 = D2 SNARE", "K2 +50 = SEND D2 100%", "FX = PAGE HALL, 1 OF 6", "K1 +25 = AMOUNT 70", "K2 +50 = TIME 80", "K3 +35 = TONE 90", "wait 4 bars"]},
+  {"id": "low", "do": ["SEL = PAGE MIXER, 1 OF 5", "SELECT -1 = D1 SYN KICK", "K2 -100 = SEND D1 0%", "SELECT -3 = S2 VA VCF", "K2 -100 = SEND S2 0%", "wait 2 bars"]},
+  {"id": "time", "do": ["FX = PAGE HALL, 1 OF 6", "K2 -40 = TIME 40", "wait 2 bars", "shot"]},
+  {"id": "tone", "do": ["K3 -55 = TONE 35", "wait 2 bars"]},
+  {"id": "share", "do": ["SEL = PAGE MIXER, 1 OF 5", "SELECT +1 = S3 CHORDS", "K2 -30 = SEND S3 70%", "SELECT +1 = S4 MODAL", "K2 -30 = SEND S4 70%", "wait 2 bars"]},
+  {"id": "throw", "do": ["SELECT +2 = D2 SNARE", "K2 -90 = SEND D2 10%", "K1 -8 = VOL D2 62", "SEQ = STEP ON", "[SEQ] K3 +1 = DOUBLE 32", "OCT+ = PAGE 2", "[W13] SEL K2 +90 = LOCK SEND 100%", "SEQ = PAGE SEQ, 1 OF 4", "wait 4 bars", "shot"]},
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {"before": {"after": "mud", "do": ["[FX] SELECT +3", "K4 -4"], "bars": 4}, "result": {"after": "save", "bars": 4}},
+ "compare": [["before", "result"]],
+ "tries": [
+  {"after": "save", "do": ["FX = PAGE HALL, 1 OF 6", "K1 -30 = AMOUNT 40"]},
+  {"after": "save", "do": ["FX = PAGE HALL, 1 OF 6", "FX = PAGE TAPE, 2 OF 6", "K1 +3 = QUALITY DIRTY TAPE"]},
+  {"after": "save", "do": ["FX = PAGE HALL, 1 OF 6", "K2 +60 = TIME 100", "K2 -60 = TIME 40"]},
+  {"after": "save", "do": ["SEL = PAGE MIXER, 1 OF 5", "SELECT -3 = S3 CHORDS", "K2 -40 = SEND S3 30%"]},
+  {"after": "save", "do": ["SELECT -2 = S4 MODAL", "OCT- = PAGE 1", "[W14] SEL K2 +30 = LOCK SEND 100%"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Реверберація без каші",
+   "short": "Спершу топимо весь мікс у великому залі. Потім за п'ять рішень зал лишається великим, а удари знову сухі й чіткі.",
+   "goal": "Зробити великий простір, який чути між ударами, а не замість них, і кинути в нього один-єдиний удар.",
+   "lead": "Реверберація на одному звуці завжди гарна. На шести одразу вона забиває всі паузи, а паузи й роблять ритм. Беремо мікс із уроку 34 і робимо те, що роблять усі: побільше залу, на все. Потім прибираємо зайве, по одному.",
+   "result": "Зал став довший, ніж був в уроці 34, а каші нема. У зіпсованому міксі вище за 400 Гц між ударами ставало тихіше лише на 8 дБ, тепер більш ніж на 15. І найбільший зал дістався одному удару на два такти, тому його й помічаєш.",
+   "steps": {
+    "mud": {
+     "h": "Зал на все",
+     "t": "Бас, бочка й малий ідуть у зал на 100, як у нового FM-1. `AMOUNT` 70, довгий `TIME` 80 і яскравий `TONE` 90. Перші дві секунди це здається розкішшю. Потім слухай паузи: їх більше нема."
+    },
+    "low": {
+     "h": "Низ із залу геть",
+     "t": "Бочці й басу знову `SEND` 0. Їхні хвости лежали під кожною наступною бочкою, тож піки внизу одразу впали на 2,5 дБ. Це правило без винятків, поки ти не робиш ембієнт."
+    },
+    "time": {
+     "h": "Довжина від темпу",
+     "t": "На 130 BPM між двома малими менш ніж секунда. З `TIME` 80 хвіст за цей час стихає лише на 8 дБ, і новий удар лягає на старий. `TIME` 40 встигає впасти на 20: малий щоразу б'є в чисте."
+    },
+    "tone": {"h": "Темніший хвіст", "t": "`TONE` 35. Яскравий хвіст шипить там, де живе хет, і вони сваряться. Темний ховається за міксом: простір чути, а сам зал ні."},
+    "share": {
+     "h": "Кому скільки",
+     "t": "Акорду й дзвону по 70 замість 100. Вони й так тримають задній план, а повітря навколо них побільшало. Не всі гості мають право на цілий зал."
+    },
+    "throw": {
+     "h": "Один удар у собор",
+     "t": "Малому `SEND` 10, майже сухо, і `VOL` 62. Тепер подвій його доріжку до 32 кроків і на другій сторінці затисни крок 13, натисни [[SEL]], не відпускаючи, і викрути `SEND` на 100. Раз на два такти один удар летить у зал, решта стоять на місці.",
+     "tip": "Це лок: значення тільки для одного кроку. Він сильніший за будь-який зал на весь мікс, бо поруч є з чим порівняти."
+    },
+    "save": {"h": "Зупини й збережи", "t": "Послухай, як після зупинки догорає хвіст: рівно, темно, без гулу внизу. Збережи."}
+   },
+   "mistakes": ["Ти чуєш зал як окремий інструмент. Його забагато: `AMOUNT` 40 і послухай знову.", "Акорд потонув. Не роби його гучнішим, забери в нього `SEND`: 30.", "Крутиш `AMOUNT` вище за 60, а нічого не міняється. Там він майже вперся в стелю, далі працюють `SEND`."],
+   "more": ["Спробуй бруд на сторінці `TAPE`: `QUALITY` `DIRTY`. Хвіст темнішає й починає плисти, як стара касета.", "На кінці треку викрути `TIME` на 100: хвіст майже не вмирає. Потім поверни 40.", "Кинь у зал ще й останню ноту дзвону: лок `SEND` 100 на кроці 14."],
+   "takes": {"before": "Зал на всьому", "result": "Зал там, де треба"}
+  },
+  "en": {
+   "title": "Reverb without the mud",
+   "short": "First we drown the whole mix in a big hall. Five decisions later the hall is still big, and the hits are dry and clear again.",
+   "goal": "Make a big space that you hear between the hits and not in place of them, and throw one single hit into it.",
+   "lead": "Reverb on one sound is always lovely. On six at once it fills up every gap, and the gaps are what makes the rhythm. We take the mix of lesson 34 and do what everyone does: more hall, on everything. Then we take away what isn't needed, one thing at a time.",
+   "result": "The hall is longer than it was in lesson 34, and there is no mud. In the spoilt mix it got only 8 dB quieter between the hits above 400 Hz, now it is more than 15. And the biggest hall goes to one hit in two bars, which is why you notice it.",
+   "steps": {
+    "mud": {
+     "h": "Hall on everything",
+     "t": "Bass, kick and snare go to the hall at 100, as on a new FM-1. `AMOUNT` 70, a long `TIME` of 80 and a bright `TONE` of 90. For two seconds it feels like luxury. Then listen for the gaps: there are none left."
+    },
+    "low": {
+     "h": "The lows out of the hall",
+     "t": "`SEND` back to 0 for the kick and the bass. Their tails lay under every kick that followed, so the peaks of the low end drop by 2.5 dB at once. This rule has no exceptions unless you are making ambient."
+    },
+    "time": {
+     "h": "Length from the tempo",
+     "t": "At 130 BPM there is less than a second between two snares. With `TIME` 80 the tail falls only 8 dB in that time and the new hit lands on the old one. `TIME` 40 has time to fall by 20: every snare hits clean air."
+    },
+    "tone": {
+     "h": "A darker tail",
+     "t": "`TONE` 35. A bright tail hisses where the hat lives, and the two of them argue. A dark one hides behind the mix: you hear the space, but not the hall."
+    },
+    "share": {
+     "h": "How much for whom",
+     "t": "70 instead of 100 for the chord and the bell. They hold the background as it is, and now there is more air round them. Not every guest gets the whole hall."
+    },
+    "throw": {
+     "h": "One hit into the cathedral",
+     "t": "The snare gets `SEND` 10, almost dry, and `VOL` 62. Now double its track to 32 steps, and on the second page hold step 13, press [[SEL]] without letting go and turn `SEND` up to 100. Once in two bars one hit flies off into the hall, and the rest stay put.",
+     "tip": "This is a lock: a value for one step only. It is stronger than any hall over the whole mix, because there is something next to it to compare with."
+    },
+    "save": {"h": "Stop and save", "t": "Listen to the tail burn down after you stop: even, dark, no hum at the bottom. Save."}
+   },
+   "mistakes": ["You hear the hall as an instrument of its own. There is too much of it: `AMOUNT` 40, and listen again.", "The chord has drowned. Don't turn it up, take away some of its `SEND`: 30.", "You turn `AMOUNT` past 60 and nothing changes. It has nearly hit the ceiling there, from then on it is up to the `SEND` values."],
+   "more": ["Try some dirt on the `TAPE` page: `QUALITY` `DIRTY`. The tail gets darker and begins to swim like an old cassette.", "At the end of a track turn `TIME` up to 100: the tail hardly dies. Then go back to 40.", "Throw the bell's last note into the hall as well: a `SEND` lock of 100 on step 14."],
+   "takes": {"before": "Hall on everything", "result": "Hall where it is wanted"}
+  },
+  "ru": {
+   "title": "Реверберация без каши",
+   "short": "Сначала топим весь микс в большом зале. Через пять решений зал остаётся большим, а удары снова сухие и чёткие.",
+   "goal": "Сделать большое пространство, которое слышно между ударами, а не вместо них, и бросить в него один-единственный удар.",
+   "lead": "Реверберация на одном звуке всегда хороша. На шести сразу она забивает все паузы, а паузы и делают ритм. Берём микс из урока 34 и делаем то, что делают все: побольше зала, на всё. Потом убираем лишнее, по одному.",
+   "result": "Зал стал длиннее, чем был в уроке 34, а каши нет. В испорченном миксе выше 400 Гц между ударами становилось тише всего на 8 дБ, теперь больше чем на 15. А самый большой зал достался одному удару на два такта, поэтому его и замечаешь.",
+   "steps": {
+    "mud": {
+     "h": "Зал на всё",
+     "t": "Бас, бочка и малый идут в зал на 100, как у новой FM-1. `AMOUNT` 70, длинный `TIME` 80 и яркий `TONE` 90. Первые две секунды это кажется роскошью. Потом слушай паузы: их больше нет."
+    },
+    "low": {
+     "h": "Низ из зала вон",
+     "t": "Бочке и басу снова `SEND` 0. Их хвосты лежали под каждой следующей бочкой, и пики внизу сразу упали на 2,5 дБ. Это правило без исключений, пока ты не делаешь эмбиент."
+    },
+    "time": {
+     "h": "Длина от темпа",
+     "t": "На 130 BPM между двумя малыми меньше секунды. С `TIME` 80 хвост за это время стихает всего на 8 дБ, и новый удар ложится на старый. `TIME` 40 успевает упасть на 20: малый каждый раз бьёт в чистое."
+    },
+    "tone": {"h": "Хвост потемнее", "t": "`TONE` 35. Яркий хвост шипит там, где живёт хэт, и они ссорятся. Тёмный прячется за миксом: пространство слышно, а сам зал нет."},
+    "share": {
+     "h": "Кому сколько",
+     "t": "Аккорду и колокольчику по 70 вместо 100. Они и так держат задний план, а воздуха вокруг стало больше. Не каждому гостю положен целый зал."
+    },
+    "throw": {
+     "h": "Один удар в собор",
+     "t": "Малому `SEND` 10, почти сухо, и `VOL` 62. Теперь удвой его дорожку до 32 шагов, на второй странице зажми шаг 13, нажми [[SEL]], не отпуская, и выкрути `SEND` на 100. Раз в два такта один удар улетает в зал, остальные стоят на месте.",
+     "tip": "Это лок: значение только для одного шага. Он сильнее любого зала на весь микс, потому что рядом есть с чем сравнить."
+    },
+    "save": {"h": "Останови и сохрани", "t": "Послушай, как после остановки догорает хвост: ровно, темно, без гула внизу. Сохрани."}
+   },
+   "mistakes": ["Ты слышишь зал как отдельный инструмент. Его слишком много: `AMOUNT` 40, и послушай снова.", "Аккорд утонул. Не делай его громче, убавь ему `SEND`: 30.", "Крутишь `AMOUNT` выше 60, а ничего не меняется. Там он почти упёрся в потолок, дальше работают `SEND`."],
+   "more": ["Попробуй грязь на странице `TAPE`: `QUALITY` `DIRTY`. Хвост темнеет и начинает плыть, как старая кассета.", "В конце трека выкрути `TIME` на 100: хвост почти не умирает. Потом верни 40.", "Брось в зал ещё и последнюю ноту колокольчика: лок `SEND` 100 на шаге 14."],
+   "takes": {"before": "Зал на всём", "result": "Зал там, где нужен"}
+  },
+  "es": {
+   "title": "Reverb sin barro",
+   "short": "Primero ahogamos toda la mezcla en una sala grande. Cinco decisiones después la sala sigue siendo grande y los golpes vuelven a ser secos y claros.",
+   "goal": "Crear un espacio grande que se oiga entre los golpes y no en lugar de ellos, y lanzar dentro un solo golpe.",
+   "lead": "La reverberación en un solo sonido siempre queda bonita. En seis a la vez tapa todos los huecos, y los huecos son los que hacen el ritmo. Tomamos la mezcla de la lección 34 y hacemos lo que hace todo el mundo: más sala, y en todo. Luego quitamos lo que sobra, de uno en uno.",
+   "result": "La sala es más larga que en la lección 34 y no hay barro. En la mezcla estropeada, por encima de 400 Hz, entre golpe y golpe el nivel bajaba solo 8 dB; ahora baja más de 15. Y la sala más grande se la lleva un golpe cada dos compases, por eso se nota.",
+   "steps": {
+    "mud": {
+     "h": "Sala para todo",
+     "t": "Bajo, bombo y caja van a la sala a 100, como en una FM-1 nueva. `AMOUNT` 70, un `TIME` largo de 80 y un `TONE` brillante de 90. Los dos primeros segundos parecen un lujo. Después busca los huecos: ya no están."
+    },
+    "low": {
+     "h": "Los graves, fuera de la sala",
+     "t": "Bombo y bajo otra vez a `SEND` 0. Sus colas se quedaban debajo de cada bombo siguiente, así que los picos de los graves bajan de golpe 2,5 dB. Esta regla no tiene excepciones, salvo que hagas ambient."
+    },
+    "time": {
+     "h": "La duración sale del tempo",
+     "t": "A 130 BPM hay menos de un segundo entre dos cajas. Con `TIME` 80 la cola baja en ese tiempo solo 8 dB y el golpe nuevo cae sobre el viejo. Con `TIME` 40 le da tiempo a bajar 20: cada caja pega en limpio."
+    },
+    "tone": {
+     "h": "Una cola más oscura",
+     "t": "`TONE` 35. Una cola brillante silba justo donde vive el charles, y se pelean. Una oscura se esconde detrás de la mezcla: se oye el espacio, pero no la sala."
+    },
+    "share": {
+     "h": "Cuánto para cada uno",
+     "t": "70 en vez de 100 para el acorde y la campana. Ya sostienen el fondo de por sí, y ahora tienen más aire alrededor. No a todos los invitados les toca la sala entera."
+    },
+    "throw": {
+     "h": "Un golpe a la catedral",
+     "t": "La caja se queda en `SEND` 10, casi seca, y en `VOL` 62. Ahora dobla su pista a 32 pasos y, en la segunda página, mantén el paso 13, pulsa [[SEL]] sin soltarlo y sube `SEND` a 100. Una vez cada dos compases un golpe sale volando hacia la sala y los demás no se mueven.",
+     "tip": "Esto es un bloqueo: un valor para un solo paso. Tiene más fuerza que cualquier sala sobre toda la mezcla, porque al lado hay con qué comparar."
+    },
+    "save": {"h": "Para y guarda", "t": "Escucha cómo se consume la cola después de parar: pareja, oscura, sin zumbido abajo. Guarda."}
+   },
+   "mistakes": ["Oyes la sala como si fuera un instrumento más. Hay demasiada: `AMOUNT` 40 y escucha otra vez.", "El acorde se ha ahogado. No lo subas, quítale `SEND`: 30.", "Giras `AMOUNT` por encima de 60 y no cambia nada. Ahí casi ha tocado techo, a partir de ese punto mandan los `SEND`."],
+   "more": ["Prueba a ensuciar en la página `TAPE`: `QUALITY` `DIRTY`. La cola se oscurece y empieza a flotar como un casete viejo.", "Al final de un tema sube `TIME` a 100: la cola casi no muere. Luego vuelve a 40.", "Lanza también a la sala la última nota de la campana: un bloqueo de `SEND` a 100 en el paso 14."],
+   "takes": {"before": "Sala en todo", "result": "Sala donde hace falta"}
+  }
+ }
+}
