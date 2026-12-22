@@ -1,0 +1,218 @@
+{
+ "n": 14,
+ "level": 2,
+ "minutes": 20,
+ "hard": 3,
+ "bpm": 134,
+ "key": "E minor",
+ "from": null,
+ "steps": [
+  {"id": "saw", "do": ["[HOME] W7 = PATTERN 7", "K1 +14 = TEMPO 134", "ALGORITHM -1 = ALGO ANALOG", "OCT- OCT- = OCTAVE -2", "EDIT = PAGE OSC, 1 OF 9", "K1 -65 = SQUARE 0", "K3 -25 = DETUNE 50", "ENV = PAGE ENV, 1 OF 2", "K1 -10 = ATTACK 0", "K3 -28 = RELEASE 80", "[W7] wait 1000"]},
+  {"id": "line", "do": ["SEQ = STEP ON", "W1 W3 W4 W5 W7 W9 W11 W12 W14 W15 = STEP 15 E2", "[W4] K1 +12 = NOTE E3", "[W5] K1 +3 = NOTE G2", "[W11] K1 -2 = NOTE D2", "[W14] K1 +7 = NOTE B2", "PLAY = PLAY", "wait 2 bars"]},
+  {"id": "filter", "do": ["[EDIT] SELECT +3 = PAGE FILTER, 4 OF 9", "K3 +4 = TYPE ACID", "K1 -70 = CUTOFF 156", "K2 +75 = RESONANCE 75", "wait 2 bars"]},
+  {"id": "env", "do": ["K4 +30 = ENV AMT +30", "shot", "ENV = PAGE ENV, 1 OF 2", "K2 -33 = DECAY 340", "K4 -70 = SUSTAIN 0", "wait 2 bars"]},
+  {"id": "accent", "do": ["SEQ = PAGE SEQ, 1 OF 4", "[W1] K2 +27 = VELOCITY 127", "[W4] K2 +27 = VELOCITY 127", "[W11] K2 +27 = VELOCITY 127", "[EDIT] SELECT +1 = PAGE FLT MOD, 5 OF 9", "K3 +50 = VEL 100"]},
+  {"id": "slide", "do": ["SEQ = PAGE SEQ, 1 OF 4", "[W7] K3 +1 = DURATION 2", "[EDIT] SELECT -4 = PAGE OSC, 1 OF 9", "[W8] K3 +23 = LOCK DETUNE 73", "[W8 EDIT] K4 +1 = SLIDE 1", "shot", "wait 2 bars"]},
+  {"id": "body", "do": ["[EDIT] SELECT +5 = PAGE CHARACTER, 6 OF 9", "K1 +60 = DRIVE 60", "K2 +1 = TYPE TUBE", "EDIT = PAGE SUB, 7 OF 9", "K1 +40 = LEVEL 40"]},
+  {"id": "beat", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B5 = D1 KICK", "PRESET +5 = PRESET C HIRNYK", "W1 W5 W9 W13 = STEP 13 C2", "B7 = D3 HI-HAT", "PRESET +8 = PRESET C SIVERSK", "W3 W7 W11 W15 = STEP 15 C4", "SEL = PAGE MIXER, 1 OF 5", "K1 -40 = VOL D3 60", "SELECT -2 = D1 KICK", "K1 -25 = VOL D1 75"]},
+  {"id": "save", "do": ["[FX] SELECT +3 = PAGE MASTER, 4 OF 6", "K4 +24 = GAIN +12 DB", "PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "saw": {"after": "line", "bars": 2},
+  "env": {"after": "env", "bars": 2},
+  "result": {"after": "save", "bars": 4},
+  "hand": {
+   "after": "save",
+   "bars": 8,
+   "play": ["B1 = S1 ANALOG", "[EDIT] SELECT -3 = PAGE FILTER, 4 OF 9", "K1 +1", "K1 +1", "K1 +1", "K1 +1", "K1 +1", "K1 +1", "K1 +1", "K1 +1", "K1 +1", "K1 +1", "K1 +1", "K1 +1", "K1 +1", "K1 +1", "K1 +1", "K1 +1", "K1 -1", "K1 -1", "K1 -1", "K1 -1", "K1 -1", "K1 -1", "K1 -1", "K1 -1", "K1 -1", "K1 -1", "K1 -1", "K1 -1", "K1 -1", "K1 -1", "K1 -1", "K1 -1"]
+  }
+ },
+ "compare": [["saw", "env"]],
+ "tries": [{"after": "save", "do": ["B1", "[EDIT] SELECT -3", "K1 +16 = CUTOFF 472", "K1 -16 = CUTOFF 156", "K2 +25 = RESONANCE 100", "K2 -25 = RESONANCE 75", "K4 +15 = ENV AMT +45", "SEQ = PAGE SEQ, 1 OF 4", "K3 -4 = LENGTH 12"]}],
+ "text": {
+  "uk": {
+   "title": "Класичний кислотний бас",
+   "short": "Одна пилка, фільтр на межі свисту, коротка обвідна, акценти й справжній слайд на октаву.",
+   "goal": "Побудувати лінію в дусі TB-303 на рушії `ANALOG` і фільтрі `ACID` та зрозуміти, яка ручка за що відповідає.",
+   "lead": "Кислотний звук тримається не на осциляторі, а на русі. Сама пилка нудна, сам закритий фільтр ще нудніший. Усе починається тоді, коли резонанс їде по гармоніках на кожній ноті, а деякі ноти штовхають його далі за інші.",
+   "result": "Лінія крякає, кусається на акцентах і раз на такт в'їжджає на октаву вгору без нового удару. Бочка тримає рівну чверть, низ не провалюється.",
+   "steps": {
+    "saw": {
+     "h": "Гола пилка",
+     "t": "Рушій `ANALOG`, `SQUARE` 0 прибирає квадрат, `DETUNE` 50 ставить пилку точно в ноту. `ATTACK` 0, `RELEASE` 80. Клавіша мі дає 82 Гц. Октавою нижче не йди: фільтру буде нічого їсти, а низ додамо окремо."
+    },
+    "line": {
+     "h": "Лінія з дірками",
+     "t": "Десять нот у мі мінорі й шість пауз. На четвертому кроці октава вгору, далі соль, ре і сі. Кислота любить повторювати одну ноту: гратиме фільтр, а мелодія йому лише підставляє плече."
+    },
+    "filter": {
+     "h": "Зачиняємо",
+     "t": "`TYPE` `ACID`, `CUTOFF` 156 Гц, `RESONANCE` 75. Від пилки лишилися дві перші гармоніки, глухо, як за стіною. Так і треба. Фільтр поки що стоїть, а кислота це коли він ходить."
+    },
+    "env": {
+     "h": "Кожна нота відчиняє двері",
+     "t": "`ENV AMT` +30 прив'язує зріз до обвідної, `DECAY` 340 мс і `SUSTAIN` 0 змушують його падати до самого низу. Тепер резонансний пік з'їжджає по гармоніках за якихось дві шістнадцяті. Ось воно, крякання."
+    },
+    "accent": {
+     "h": "Акценти",
+     "t": "Кроки 1, 4 і 11 дістають `VELOCITY` 127. А `VEL` 100 на сторінці `FLT MOD` каже фільтру слухати силу удару. Акцент стає не просто гучнішим, він ширше відчиняє фільтр, і лінія починає розмовляти."
+    },
+    "slide": {
+     "h": "Слайд",
+     "t": "У Terykons немає портаменто, зате є трюк. Нота на кроці 7 триває два кроки. На восьмому ноти немає, там тільки лок `DETUNE` 73, а це рівно октава, і `SLIDE` 1. Пилка в'їжджає вгору за один крок, і обвідна не починається заново.",
+     "tip": "`DETUNE` 61 дає квінту. Між ними висота менш точна."
+    },
+    "body": {
+     "h": "Бруд і низ",
+     "t": "`DRIVE` 60 типу `TUBE` згущує середину. Фільтр `ACID` на великому резонансі втрачає низ, тож поверни його сабом: `LEVEL` 40 на сторінці `SUB`, октавою нижче, 41 Гц."
+    },
+    "beat": {"h": "Бочка й хет", "t": "Пряма бочка й відкритий хет між долями. Хет на 60, бочка на 75: попереду тут бас, біт лише веде."},
+    "save": {"h": "Гучність і збереження", "t": "Кислотна лінія пікова й тиха, тому `GAIN` на майстрі йде до упору, +12. Пік усе одно на 4 дБ нижче межі. Стоп, збереження."}
+   },
+   "mistakes": ["Фільтр відчинений, резонанс є, а не крякає. Подивись `SUSTAIN`: якщо він високий, обвідній нема куди падати.", "Замість слайду чути другу ноту. На кроці 8 не повинно бути ноти, тільки лок.", "Підняв `RESONANCE` до 100, і бас став тонким та свистить. Додай саба або повернись до 75."],
+   "more": ["Головне в кислоті це рука. Вибери `S1`, відкрий `FILTER` і за чотири такти повільно піднімай `CUTOFF` до 472 Гц, а потім так само повільно вертай. Почуєш це в останньому записі.", "`ENV AMT` +45: крякання різкіше, фільтр відчиняється ще вище.", "Постав доріжці баса `LENGTH` 12. Лінія почне з'їжджати відносно бочки й збереться знову через три такти."],
+   "takes": {"saw": "Гола пилка", "env": "Фільтр ходить", "result": "Після уроку", "hand": "З рукою на зрізі"}
+  },
+  "en": {
+   "title": "Classic acid bass",
+   "short": "One saw, a filter on the edge of whistling, a short envelope, accents and a real slide up an octave.",
+   "goal": "Build a line in the spirit of the TB-303 on the `ANALOG` engine and the `ACID` filter, and learn which knob does what.",
+   "lead": "Acid lives in movement, the oscillator matters little. A saw by itself is dull and a closed filter by itself is duller still. It all starts when the resonance rides over the harmonics on every note, and some notes push it further than others.",
+   "result": "The line quacks, bites on the accents and once a bar drives up an octave without a new hit. The kick holds straight quarters and the low end doesn't fall through.",
+   "steps": {
+    "saw": {
+     "h": "A bare saw",
+     "t": "The engine is `ANALOG`. `SQUARE` 0 removes the square, `DETUNE` 50 puts the saw exactly on the note. `ATTACK` 0, `RELEASE` 80. The E key gives 82 Hz. Don't go an octave lower: the filter will have nothing to eat, and we add the low end separately."
+    },
+    "line": {
+     "h": "A line with holes",
+     "t": "Ten notes in E minor and six rests. Step 4 jumps an octave up, then come G, D and B. Acid likes to repeat one note: the filter does the playing, the melody only lends it a shoulder."
+    },
+    "filter": {
+     "h": "Shut it",
+     "t": "`TYPE` `ACID`, `CUTOFF` 156 Hz, `RESONANCE` 75. Only the first two harmonics of the saw are left, dull, like music behind a wall. That is right. The filter is standing still for now, and acid is what happens when it walks."
+    },
+    "env": {
+     "h": "Every note opens the door",
+     "t": "`ENV AMT` +30 ties the cutoff to the envelope, `DECAY` 340 ms and `SUSTAIN` 0 make it fall all the way down. Now the resonant peak slides over the harmonics in about two sixteenths. There it is, the quack."
+    },
+    "accent": {
+     "h": "Accents",
+     "t": "Steps 1, 4 and 11 get `VELOCITY` 127. And `VEL` 100 on the `FLT MOD` page tells the filter to listen to the strength of the hit. An accent isn't only louder, it opens the filter wider, and the line begins to talk."
+    },
+    "slide": {
+     "h": "The slide",
+     "t": "Terykons has no portamento, but there is a trick. The note on step 7 lasts two steps. Step 8 has no note, only a lock, `DETUNE` 73, which is exactly an octave, and `SLIDE` 1. The saw drives up within one step, and the envelope doesn't start again.",
+     "tip": "`DETUNE` 61 gives a fifth. In between the pitch is less exact."
+    },
+    "body": {
+     "h": "Dirt and weight",
+     "t": "`DRIVE` 60 of the type `TUBE` thickens the middle. The `ACID` filter loses its low end at high resonance, so bring it back with the sub: `LEVEL` 40 on the `SUB` page, an octave down, 41 Hz."
+    },
+    "beat": {
+     "h": "Kick and hat",
+     "t": "A straight kick and an open hat between the beats. The hat at 60, the kick at 75: the bass is in front here, the beat only leads the way."
+    },
+    "save": {
+     "h": "Level and save",
+     "t": "An acid line is all peaks and rather quiet, so `GAIN` on the master goes all the way up, +12. The peak is still 4 dB below the limit. Stop, save."
+    }
+   },
+   "mistakes": ["The filter is open, the resonance is there, and nothing quacks. Look at `SUSTAIN`: if it is high, the envelope has nowhere to fall.", "You hear a second note in place of a slide. Step 8 must have no note, only the lock.", "You raised `RESONANCE` to 100 and the bass went thin and whistles. Add sub or go back to 75."],
+   "more": ["What matters most in acid is a hand. Select `S1`, open `FILTER` and raise `CUTOFF` slowly to 472 Hz over four bars, then bring it back just as slowly. The last recording does exactly that.", "`ENV AMT` +45: a sharper quack, the filter opens higher still.", "Give the bass track `LENGTH` 12. The line starts to drift against the kick and comes together again after three bars."],
+   "takes": {"saw": "The bare saw", "env": "The filter walks", "result": "After the lesson", "hand": "With a hand on the cutoff"}
+  },
+  "ru": {
+   "title": "Классический кислотный бас",
+   "short": "Одна пила, фильтр на грани свиста, короткая огибающая, акценты и настоящий слайд на октаву.",
+   "goal": "Построить линию в духе TB-303 на движке `ANALOG` и фильтре `ACID` и понять, какая ручка за что отвечает.",
+   "lead": "Кислотный звук держится не на осцилляторе, а на движении. Сама пила скучная, сам закрытый фильтр ещё скучнее. Всё начинается, когда резонанс едет по гармоникам на каждой ноте, а некоторые ноты толкают его дальше других.",
+   "result": "Линия крякает, кусается на акцентах и раз в такт въезжает на октаву вверх без нового удара. Бочка держит ровную четверть, низ не проваливается.",
+   "steps": {
+    "saw": {
+     "h": "Голая пила",
+     "t": "Движок `ANALOG`, `SQUARE` 0 убирает квадрат, `DETUNE` 50 ставит пилу точно в ноту. `ATTACK` 0, `RELEASE` 80. Клавиша ми даёт 82 Гц. Октавой ниже не ходи: фильтру будет нечего есть, а низ добавим отдельно."
+    },
+    "line": {
+     "h": "Линия с дырками",
+     "t": "Десять нот в ми миноре и шесть пауз. На четвёртом шаге октава вверх, дальше соль, ре и си. Кислота любит повторять одну ноту: играть будет фильтр, а мелодия только подставляет ему плечо."
+    },
+    "filter": {
+     "h": "Закрываем",
+     "t": "`TYPE` `ACID`, `CUTOFF` 156 Гц, `RESONANCE` 75. От пилы остались две первые гармоники, глухо, как за стеной. Так и надо. Фильтр пока стоит, а кислота это когда он ходит."
+    },
+    "env": {
+     "h": "Каждая нота открывает дверь",
+     "t": "`ENV AMT` +30 привязывает срез к огибающей, `DECAY` 340 мс и `SUSTAIN` 0 заставляют его падать до самого низа. Теперь резонансный пик съезжает по гармоникам за каких-то две шестнадцатые. Вот оно, кряканье."
+    },
+    "accent": {
+     "h": "Акценты",
+     "t": "Шаги 1, 4 и 11 получают `VELOCITY` 127. А `VEL` 100 на странице `FLT MOD` велит фильтру слушать силу удара. Акцент становится не просто громче, он шире открывает фильтр, и линия начинает разговаривать."
+    },
+    "slide": {
+     "h": "Слайд",
+     "t": "В Terykons нет портаменто, зато есть трюк. Нота на шаге 7 длится два шага. На восьмом ноты нет, там только лок `DETUNE` 73, а это ровно октава, и `SLIDE` 1. Пила въезжает вверх за один шаг, и огибающая не начинается заново.",
+     "tip": "`DETUNE` 61 даёт квинту. Между ними высота менее точная."
+    },
+    "body": {
+     "h": "Грязь и низ",
+     "t": "`DRIVE` 60 типа `TUBE` сгущает середину. Фильтр `ACID` на большом резонансе теряет низ, так что верни его сабом: `LEVEL` 40 на странице `SUB`, октавой ниже, 41 Гц."
+    },
+    "beat": {"h": "Бочка и хэт", "t": "Прямая бочка и открытый хэт между долями. Хэт на 60, бочка на 75: впереди здесь бас, бит только ведёт."},
+    "save": {
+     "h": "Громкость и сохранение",
+     "t": "Кислотная линия пиковая и тихая, поэтому `GAIN` на мастере идёт до упора, +12. Пик всё равно на 4 дБ ниже предела. Стоп, сохранение."
+    }
+   },
+   "mistakes": ["Фильтр открыт, резонанс есть, а не крякает. Посмотри на `SUSTAIN`: если он высокий, огибающей некуда падать.", "Вместо слайда слышна вторая нота. На шаге 8 не должно быть ноты, только лок.", "Поднял `RESONANCE` до 100, и бас стал тонким и свистит. Добавь саба или вернись к 75."],
+   "more": ["Главное в кислоте это рука. Выбери `S1`, открой `FILTER` и за четыре такта медленно поднимай `CUTOFF` до 472 Гц, а потом так же медленно возвращай. Услышишь это в последней записи.", "`ENV AMT` +45: кряканье резче, фильтр открывается ещё выше.", "Поставь дорожке баса `LENGTH` 12. Линия начнёт съезжать относительно бочки и соберётся снова через три такта."],
+   "takes": {"saw": "Голая пила", "env": "Фильтр ходит", "result": "После урока", "hand": "С рукой на срезе"}
+  },
+  "es": {
+   "title": "El bajo acid clásico",
+   "short": "Una sierra, un filtro al borde del silbido, una envolvente corta, acentos y un slide de verdad de una octava.",
+   "goal": "Construir una línea al estilo de la TB-303 con el motor `ANALOG` y el filtro `ACID`, y entender qué hace cada perilla.",
+   "lead": "El acid vive del movimiento, el oscilador importa poco. Una sierra sola aburre y un filtro cerrado aburre todavía más. Todo empieza cuando la resonancia recorre los armónicos en cada nota y algunas notas la empujan más lejos que otras.",
+   "result": "La línea grazna, muerde en los acentos y una vez por compás sube una octava sin un golpe nuevo. El bombo marca negras rectas y los graves no se hunden.",
+   "steps": {
+    "saw": {
+     "h": "La sierra desnuda",
+     "t": "El motor es `ANALOG`. `SQUARE` 0 quita la cuadrada y `DETUNE` 50 pone la sierra justo en la nota. `ATTACK` 0, `RELEASE` 80. La tecla mi da 82 Hz. No bajes otra octava: el filtro no tendrá qué comer, y los graves los añadimos aparte."
+    },
+    "line": {
+     "h": "Una línea con huecos",
+     "t": "Diez notas en mi menor y seis silencios. En el paso 4 salta una octava, y luego vienen sol, re y si. Al acid le gusta repetir una nota: quien toca es el filtro, la melodía solo le presta el hombro."
+    },
+    "filter": {
+     "h": "Cerramos",
+     "t": "`TYPE` `ACID`, `CUTOFF` 156 Hz, `RESONANCE` 75. De la sierra quedan los dos primeros armónicos, apagados, como detrás de una pared. Así debe ser. Por ahora el filtro está quieto, y el acid es cuando camina."
+    },
+    "env": {
+     "h": "Cada nota abre la puerta",
+     "t": "`ENV AMT` +30 ata el corte a la envolvente; `DECAY` 340 ms y `SUSTAIN` 0 lo hacen caer hasta abajo del todo. Ahora el pico de resonancia resbala por los armónicos en unas dos semicorcheas. Ahí está el graznido."
+    },
+    "accent": {
+     "h": "Los acentos",
+     "t": "Los pasos 1, 4 y 11 reciben `VELOCITY` 127. Y `VEL` 100 en la página `FLT MOD` le dice al filtro que escuche la fuerza del golpe. El acento no solo suena más fuerte, también abre más el filtro, y la línea empieza a hablar."
+    },
+    "slide": {
+     "h": "El slide",
+     "t": "Terykons no tiene portamento, pero hay un truco. La nota del paso 7 dura dos pasos. En el 8 no hay nota, solo un bloqueo, `DETUNE` 73, que es una octava justa, y `SLIDE` 1. La sierra sube en un solo paso y la envolvente no vuelve a empezar.",
+     "tip": "`DETUNE` 61 da una quinta. Entre los dos la afinación es menos exacta."
+    },
+    "body": {
+     "h": "Suciedad y peso",
+     "t": "`DRIVE` 60 de tipo `TUBE` espesa los medios. El filtro `ACID` pierde graves con mucha resonancia, así que devuélvelos con el sub: `LEVEL` 40 en la página `SUB`, una octava abajo, 41 Hz."
+    },
+    "beat": {"h": "Bombo y charles", "t": "Un bombo recto y un charles abierto entre los tiempos. El charles a 60 y el bombo a 75: aquí el bajo va delante, el ritmo solo guía."},
+    "save": {
+     "h": "Nivel y guardar",
+     "t": "Una línea acid es todo picos y más bien floja, por eso `GAIN` en el máster va a tope, +12. El pico sigue 4 dB por debajo del límite. Para y guarda."
+    }
+   },
+   "mistakes": ["El filtro está abierto, hay resonancia y no grazna. Mira `SUSTAIN`: si está alto, la envolvente no tiene adónde caer.", "En lugar del slide se oye una segunda nota. En el paso 8 no debe haber nota, solo el bloqueo.", "Has subido `RESONANCE` a 100 y el bajo se ha vuelto fino y silba. Añade sub o vuelve a 75."],
+   "more": ["Lo más importante del acid es la mano. Elige `S1`, abre `FILTER` y sube `CUTOFF` despacio hasta 472 Hz en cuatro compases; después devuélvelo igual de despacio. Es lo que se oye en la última grabación.", "`ENV AMT` +45: un graznido más seco, el filtro se abre todavía más.", "Pon la pista del bajo en `LENGTH` 12. La línea empieza a desplazarse respecto al bombo y vuelve a encajar al cabo de tres compases."],
+   "takes": {"saw": "La sierra desnuda", "env": "El filtro camina", "result": "Después de la lección", "hand": "Con la mano en el corte"}
+  }
+ }
+}

@@ -1,0 +1,185 @@
+{
+ "n": 13,
+ "level": 2,
+ "minutes": 18,
+ "hard": 3,
+ "bpm": 130,
+ "key": "A minor",
+ "from": null,
+ "steps": [
+  {"id": "patch", "do": ["[HOME] W7 = PATTERN 7", "K1 +10 = TEMPO 130", "SELECT +1 = S2 VA VCF", "ALGORITHM +2 = ALGO 6-OP FM 1", "OCT- = OCTAVE -1", "EDIT = PAGE OSC, 1 OF 9", "K1 -15 = BRIGHTNESS 50", "K3 -75 = PATCH SOLID BASS", "ENV = PAGE ENV, 1 OF 2", "K1 -10 = ATTACK 0", "K3 -27 = RELEASE 120", "[W3] wait 1500"]},
+  {
+   "id": "line",
+   "do": ["SEQ = STEP ON", "W1 W4 W7 W10 W12 W15 = STEP 15 A2", "[W1] K3 +2 = DURATION 3", "[W7] K1 +3 = NOTE C3", "[W12] K1 -2 = NOTE G2", "B5 = D1 KICK", "PRESET +5 = PRESET C HIRNYK", "W1 W8 W11 = STEP 11 C2", "B6 = D2 SNARE", "PRESET +5 = PRESET C YALTA", "W5 W13 = STEP 13 G3", "PLAY = PLAY", "wait 2 bars"]
+  },
+  {"id": "pair", "do": ["B2 = S2 6-OP FM 1", "[EDIT] K4 +1 = FM DEEP", "[EDIT] SELECT +2 = PAGE OP 1 OSC, 3 OF 18", "K4 +4 = PAGE OP 5 OSC, 3 OF 18", "K1 -50 = LEVEL 0", "K4 +1 = PAGE OP 6 OSC, 3 OF 18", "K1 -79 = LEVEL 0"]},
+  {"id": "growl", "do": ["K4 -3 = PAGE OP 3 OSC, 3 OF 18", "K2 +1 = COARSE 1", "K4 +1 = PAGE OP 4 OSC, 3 OF 18", "K2 +1 = COARSE 1", "K1 +20 = LEVEL 90", "wait 2 bars"]},
+  {"id": "bite", "do": ["[EDIT] SELECT +6 = PAGE OP 4 RATES, 9 OF 18", "K2 -49 = RATE 2 50", "EDIT = PAGE OP 4 LEVELS, 10 OF 18", "K2 -29 = LEVEL 2 70", "K3 -29 = LEVEL 3 70", "shot"]},
+  {"id": "teeth", "do": ["[EDIT] SELECT -7 = PAGE OP 4 OSC, 3 OF 18", "K4 +2 = PAGE OP 6 OSC, 3 OF 18", "K1 +79 = LEVEL 79", "wait 2 bars"]},
+  {"id": "floor", "do": ["K4 -5 = PAGE OP 1 OSC, 3 OF 18", "K2 -1 = COARSE 0.5", "K1 +90 = LEVEL 90", "shot"]},
+  {"id": "mix", "do": ["[FX] SELECT +3 = PAGE MASTER, 4 OF 6", "K4 +18 = GAIN +9 DB", "PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {"patch": {"after": "line", "bars": 2}, "growl": {"after": "growl", "bars": 2}, "bite": {"after": "bite", "bars": 2}, "result": {"after": "mix", "bars": 4}},
+ "compare": [["growl", "bite"]],
+ "tries": [{"after": "floor", "do": ["[EDIT] SELECT -2 = PAGE OSC, 1 OF 18", "K3 +3 = PATCH SOLID BASS"]}, {"after": "mix", "do": ["B2 = S2 6-OP FM 1", "[EDIT] SELECT -2 = PAGE OSC, 1 OF 18", "[W7] K1 +20 = LOCK BRIGHTNESS 70", "[EDIT] SELECT +2 = PAGE OP 1 OSC, 3 OF 18", "K4 +3 = PAGE OP 4 OSC, 3 OF 18", "K2 +1 = COARSE 2"]}],
+ "text": {
+  "uk": {
+   "title": "Жирний FM-бас",
+   "short": "Чотири оператори з шести: один тримає низ, решта роблять гарчання, яке за мить ховається назад.",
+   "goal": "Розібрати простий патч на рушії `6-OP FM 1` до двох операторів і зібрати з них бас, що кусає на початку ноти й лишається важким до кінця.",
+   "lead": "FM лякає кількістю ручок, але для баса треба знати дві речі. Несучий оператор чути, і його рівень це гучність. Модулятор не чути зовсім, його рівень це яскравість. Далі все вирішує те, як швидко яскравість спадає.",
+   "result": "Нота починається з гарчання, а за дві-три шістнадцяті від нього лишається чистий низ. Ля на 55 Гц стоїть рівно, хоч би що робили модулятори.",
+   "steps": {
+    "patch": {
+     "h": "Патч для розбирання",
+     "t": "Рушій `6-OP FM 1`, ручку `PATCH` до упору вліво: `SOLID BASS`. `BRIGHTNESS` 50 означає «грай так, як записано в патчі». `ATTACK` 0 і `RELEASE` 120, щоб форму ноти робили самі оператори. Клавіша ля дає 55 Гц."
+    },
+    "line": {"h": "Лінія й біт", "t": "Шість нот у ля мінорі, що обходять бочку: ля, ля, до, ля, соль, ля. Бочка на 1, 8 і 11, снейр на 5 і 13. Бас поки що рівний і ввічливий."},
+    "pair": {
+     "h": "Лишаємо двох",
+     "t": "[[EDIT]] і [[K4]] відкривають `FM DEEP`, сторінки кожного оператора. Операторам 5 і 6 постав `LEVEL` 0. Перші два мовчали від початку, тож лишилася пара: четвертий гне хвилю третього. Чути тільки третій."
+    },
+    "growl": {
+     "h": "Гарчання, яке не спиняється",
+     "t": "Обом `COARSE` 1, тобто на октаву вище. Модулятору `LEVEL` 90. Найгучніша тепер четверта гармоніка, 440 Гц, а сама нота на 14 дБ нижча. Яскраво, але від першої миті до останньої однаково, як в органа. Бас так не живе."
+    },
+    "bite": {
+     "h": "Укус",
+     "t": "Дай модулятору власну обвідну: `RATE 2` 50, а `LEVEL 2` і `LEVEL 3` по 70. Він стартує з 90 і за дві-три шістнадцяті сповзає вниз, і яскравість разом із ним. Це і є весь фокус FM-баса: гучність лишається, а тембр закривається."
+    },
+    "teeth": {
+     "h": "Зуби",
+     "t": "Поверни оператору 6 його `LEVEL` 79. У нього зворотний зв'язок, він модулює сам себе й майже шумить, але згасає швидко. Тому бруд сидить тільки на атаці, і бас стає чути на малих колонках."
+    },
+    "floor": {
+     "h": "Підлога",
+     "t": "Коли модулятор сильний, він забирає силу в основного тону. Тому низ доручи окремому: оператор 1, `COARSE` 0 (на екрані 0.5), `LEVEL` 90. Його ніхто не модулює, це чистий синус на октаву нижче гарчання. Низ і характер тепер живуть окремо."
+    },
+    "mix": {"h": "Гучність і збереження", "t": "`GAIN` +9 на майстрі, стоп і збереження. Пік лишається на 3 дБ нижче межі."}
+   },
+   "mistakes": ["Хочеш яскравіше й піднімаєш `LEVEL` третього оператора, а стає тільки гучніше. Це несучий. Яскравість у четвертого.", "Покрутив `PATCH`, повернув назад, і бас знову ввічливий. Патч завантажується наново, з ним зникає все, що ти зробив з операторами. Вдалий бас одразу зберігай у пресет.", "Гарчання є, а бас тонкий. Перевір, що в оператора 1 `COARSE` 0: з одиницею він дублює гарчання, а низ лишається порожнім."],
+   "more": ["`BRIGHTNESS` крутить усі модулятори разом, тож це готовий акцент. Утримуй крок 7 і постав 70: одна нота гарчить сильніше.", "`COARSE` 2 четвертому оператору. Лишаються непарні гармоніки, і бас стає порожнистим, ближче до квадрата.", "Під цей бас добре лягає синкопа без бочки на 11. Прибери її, і гарчання заповнить дірку."],
+   "takes": {"patch": "Патч як є", "growl": "Яскравість стоїть", "bite": "Яскравість спадає", "result": "Після уроку"}
+  },
+  "en": {
+   "title": "Fat FM bass",
+   "short": "Four operators out of six: one holds the bottom, the others make a growl that ducks back in a moment.",
+   "goal": "Take a plain patch on the `6-OP FM 1` engine apart down to two operators, and build from them a bass that bites at the start of a note and stays heavy to the end.",
+   "lead": "FM scares people with the number of its knobs, but a bass needs two facts. A carrier is heard, and its level is loudness. A modulator is not heard at all, and its level is brightness. After that everything depends on how fast the brightness falls.",
+   "result": "A note starts with a growl, and two or three sixteenths later only a clean low end is left of it. The A at 55 Hz stands firm whatever the modulators do.",
+   "steps": {
+    "patch": {
+     "h": "A patch to take apart",
+     "t": "The engine is `6-OP FM 1`, the `PATCH` knob goes all the way left: `SOLID BASS`. `BRIGHTNESS` 50 means \"play it the way the patch is written\". `ATTACK` 0 and `RELEASE` 120, so that the operators themselves shape the note. The A key gives 55 Hz."
+    },
+    "line": {
+     "h": "A line and a beat",
+     "t": "Six notes in A minor that step around the kick: A, A, C, A, G, A. The kick is on 1, 8 and 11, the snare on 5 and 13. For now the bass is even and polite."
+    },
+    "pair": {
+     "h": "Down to two",
+     "t": "[[EDIT]] and [[K4]] open `FM DEEP`, the pages of every operator. Give operators 5 and 6 `LEVEL` 0. The first two were silent from the start, so a pair is left: the fourth bends the wave of the third. You only hear the third."
+    },
+    "growl": {
+     "h": "A growl that never stops",
+     "t": "`COARSE` 1 for both, an octave up. `LEVEL` 90 for the modulator. The loudest thing is now the fourth harmonic, 440 Hz, and the note itself is 14 dB below it. Bright, but the same from the first moment to the last, like an organ. A bass doesn't live like that."
+    },
+    "bite": {
+     "h": "The bite",
+     "t": "Give the modulator an envelope of its own: `RATE 2` 50, and 70 for both `LEVEL 2` and `LEVEL 3`. It starts at 90 and slides down over two or three sixteenths, taking the brightness along. That is the whole trick of an FM bass: the loudness stays and the tone closes."
+    },
+    "teeth": {
+     "h": "Teeth",
+     "t": "Give operator 6 its `LEVEL` 79 back. It has feedback, it modulates itself and comes close to noise, but it dies away fast. So the dirt sits on the attack only, and small speakers get to hear the bass."
+    },
+    "floor": {
+     "h": "The floor",
+     "t": "A strong modulator takes strength from the fundamental. So hand the bottom to somebody else: operator 1, `COARSE` 0 (the screen says 0.5), `LEVEL` 90. Nothing modulates it, it is a pure sine an octave below the growl. The weight and the character now live apart."
+    },
+    "mix": {"h": "Level and save", "t": "`GAIN` +9 on the master, stop and save. The peak stays 3 dB below the limit."}
+   },
+   "mistakes": ["You want it brighter, raise the `LEVEL` of the third operator, and it only gets louder. That one is the carrier. Brightness belongs to the fourth.", "You turned `PATCH`, turned it back, and the bass is polite again. The patch is loaded anew, and all your work on the operators goes with it. Save a good bass as a preset at once.", "There is a growl but the bass is thin. Check that operator 1 has `COARSE` 0: with 1 it doubles the growl and the bottom stays empty."],
+   "more": ["`BRIGHTNESS` turns all the modulators together, so it is an accent ready to use. Hold step 7 and set 70: one note growls harder.", "`COARSE` 2 for the fourth operator. Only the odd harmonics are left and the bass turns hollow, closer to a square wave.", "This bass likes a syncopation without the kick on 11. Take it out and the growl fills the hole."],
+   "takes": {"patch": "The patch as it is", "growl": "Brightness stands still", "bite": "Brightness falls", "result": "After the lesson"}
+  },
+  "ru": {
+   "title": "Жирный FM-бас",
+   "short": "Четыре оператора из шести: один держит низ, остальные рычат и через миг прячутся обратно.",
+   "goal": "Разобрать простой патч на движке `6-OP FM 1` до двух операторов и собрать из них бас, который кусает в начале ноты и остаётся тяжёлым до конца.",
+   "lead": "FM пугает количеством ручек, но для баса нужно знать две вещи. Несущий оператор слышно, и его уровень это громкость. Модулятор не слышно совсем, его уровень это яркость. Дальше всё решает то, как быстро яркость спадает.",
+   "result": "Нота начинается с рычания, а через две-три шестнадцатые от него остаётся чистый низ. Ля на 55 Гц стоит ровно, что бы ни делали модуляторы.",
+   "steps": {
+    "patch": {
+     "h": "Патч для разборки",
+     "t": "Движок `6-OP FM 1`, ручку `PATCH` до упора влево: `SOLID BASS`. `BRIGHTNESS` 50 означает «играй так, как записано в патче». `ATTACK` 0 и `RELEASE` 120, чтобы форму ноты делали сами операторы. Клавиша ля даёт 55 Гц."
+    },
+    "line": {"h": "Линия и бит", "t": "Шесть нот в ля миноре, которые обходят бочку: ля, ля, до, ля, соль, ля. Бочка на 1, 8 и 11, снейр на 5 и 13. Бас пока ровный и вежливый."},
+    "pair": {
+     "h": "Оставляем двоих",
+     "t": "[[EDIT]] и [[K4]] открывают `FM DEEP`, страницы каждого оператора. Операторам 5 и 6 поставь `LEVEL` 0. Первые два молчали с самого начала, так что осталась пара: четвёртый гнёт волну третьего. Слышно только третий."
+    },
+    "growl": {
+     "h": "Рычание без остановки",
+     "t": "Обоим `COARSE` 1, то есть на октаву выше. Модулятору `LEVEL` 90. Самая громкая теперь четвёртая гармоника, 440 Гц, а сама нота на 14 дБ ниже. Ярко, но от первого мгновения до последнего одинаково, как у органа. Бас так не живёт."
+    },
+    "bite": {
+     "h": "Укус",
+     "t": "Дай модулятору собственную огибающую: `RATE 2` 50, а `LEVEL 2` и `LEVEL 3` по 70. Он стартует с 90 и за две-три шестнадцатые сползает вниз, а яркость вместе с ним. Это и есть весь фокус FM-баса: громкость остаётся, а тембр закрывается."
+    },
+    "teeth": {
+     "h": "Зубы",
+     "t": "Верни оператору 6 его `LEVEL` 79. У него обратная связь, он модулирует сам себя и почти шумит, но гаснет быстро. Поэтому грязь сидит только на атаке, и бас становится слышно на маленьких колонках."
+    },
+    "floor": {
+     "h": "Пол",
+     "t": "Когда модулятор сильный, он отнимает силу у основного тона. Поэтому низ поручи отдельному: оператор 1, `COARSE` 0 (на экране 0.5), `LEVEL` 90. Его никто не модулирует, это чистый синус на октаву ниже рычания. Низ и характер теперь живут отдельно."
+    },
+    "mix": {"h": "Громкость и сохранение", "t": "`GAIN` +9 на мастере, стоп и сохранение. Пик остаётся на 3 дБ ниже предела."}
+   },
+   "mistakes": ["Хочешь ярче, поднимаешь `LEVEL` третьего оператора, а становится только громче. Это несущий. Яркость у четвёртого.", "Покрутил `PATCH`, вернул назад, и бас снова вежливый. Патч загружается заново, и с ним исчезает всё, что ты сделал с операторами. Удачный бас сразу сохраняй в пресет.", "Рычание есть, а бас тонкий. Проверь, что у оператора 1 `COARSE` 0: с единицей он дублирует рычание, а низ остаётся пустым."],
+   "more": ["`BRIGHTNESS` крутит все модуляторы вместе, так что это готовый акцент. Удерживай шаг 7 и поставь 70: одна нота рычит сильнее.", "`COARSE` 2 четвёртому оператору. Остаются нечётные гармоники, и бас становится полым, ближе к квадрату.", "Под этот бас хорошо ложится синкопа без бочки на 11. Убери её, и рычание заполнит дыру."],
+   "takes": {"patch": "Патч как есть", "growl": "Яркость стоит", "bite": "Яркость спадает", "result": "После урока"}
+  },
+  "es": {
+   "title": "Un bajo FM bien gordo",
+   "short": "Cuatro operadores de seis: uno sostiene los graves y los demás gruñen y se esconden enseguida.",
+   "goal": "Desmontar un patch sencillo del motor `6-OP FM 1` hasta dejar dos operadores y construir con ellos un bajo que muerde al empezar la nota y pesa hasta el final.",
+   "lead": "La FM asusta por la cantidad de controles, pero para un bajo bastan dos ideas. La portadora se oye, y su nivel es el volumen. El modulador no se oye nunca, y su nivel es el brillo. A partir de ahí todo depende de lo rápido que cae el brillo.",
+   "result": "La nota empieza con un gruñido, y dos o tres semicorcheas después solo queda un grave limpio. El la de 55 Hz aguanta firme hagan lo que hagan los moduladores.",
+   "steps": {
+    "patch": {
+     "h": "Un patch para desmontar",
+     "t": "El motor es `6-OP FM 1` y la perilla `PATCH` va a tope a la izquierda: `SOLID BASS`. `BRIGHTNESS` 50 significa «toca lo que dice el patch». `ATTACK` 0 y `RELEASE` 120, para que la forma de la nota la den los propios operadores. La tecla la da 55 Hz."
+    },
+    "line": {
+     "h": "Una línea y un ritmo",
+     "t": "Seis notas en la menor que esquivan el bombo: la, la, do, la, sol, la. El bombo va en 1, 8 y 11, la caja en 5 y 13. De momento el bajo es plano y educado."
+    },
+    "pair": {
+     "h": "Nos quedamos con dos",
+     "t": "[[EDIT]] y [[K4]] abren `FM DEEP`, las páginas de cada operador. Pon `LEVEL` 0 en los operadores 5 y 6. Los dos primeros callaban desde el principio, así que queda una pareja: el cuarto deforma la onda del tercero. Solo se oye el tercero."
+    },
+    "growl": {
+     "h": "Un gruñido que no para",
+     "t": "`COARSE` 1 en los dos, una octava más arriba. `LEVEL` 90 en el modulador. Ahora lo más fuerte es el cuarto armónico, 440 Hz, y la nota queda 14 dB por debajo. Brilla, pero igual del primer instante al último, como un órgano. Un bajo no vive así."
+    },
+    "bite": {
+     "h": "El mordisco",
+     "t": "Dale al modulador su propia envolvente: `RATE 2` 50, y 70 tanto en `LEVEL 2` como en `LEVEL 3`. Arranca en 90 y resbala hacia abajo en dos o tres semicorcheas, y el brillo baja con él. Ahí está todo el truco de un bajo FM: el volumen se queda y el timbre se cierra."
+    },
+    "teeth": {
+     "h": "Los dientes",
+     "t": "Devuélvele al operador 6 su `LEVEL` 79. Tiene realimentación, se modula a sí mismo y casi es ruido, pero se apaga deprisa. Por eso la suciedad está solo en el ataque, y el bajo empieza a oírse en altavoces pequeños."
+    },
+    "floor": {
+     "h": "El suelo",
+     "t": "Un modulador fuerte le quita fuerza a la fundamental. Así que encarga los graves a otro: operador 1, `COARSE` 0 (en la pantalla, 0.5), `LEVEL` 90. Nadie lo modula, es una senoide pura una octava por debajo del gruñido. El peso y el carácter ya viven por separado."
+    },
+    "mix": {"h": "Nivel y guardar", "t": "`GAIN` +9 en el máster, para y guarda. El pico se queda 3 dB por debajo del límite."}
+   },
+   "mistakes": ["Quieres más brillo, subes `LEVEL` del tercer operador y solo suena más fuerte. Ese es la portadora. El brillo es cosa del cuarto.", "Has girado `PATCH`, lo has devuelto a su sitio y el bajo vuelve a ser educado. El patch se carga de nuevo y se lleva todo lo que hiciste con los operadores. Un buen bajo se guarda enseguida como preset.", "Hay gruñido pero el bajo es fino. Comprueba que el operador 1 tiene `COARSE` 0: con 1 dobla el gruñido y los graves se quedan vacíos."],
+   "more": ["`BRIGHTNESS` mueve todos los moduladores a la vez, así que es un acento listo para usar. Mantén el paso 7 y pon 70: una sola nota gruñe más.", "`COARSE` 2 en el cuarto operador. Solo quedan los armónicos impares y el bajo se vuelve hueco, más cerca de una onda cuadrada.", "A este bajo le sienta bien una síncopa sin el bombo del 11. Quítalo, y el gruñido llenará el hueco."],
+   "takes": {"patch": "El patch tal cual", "growl": "El brillo no se mueve", "bite": "El brillo cae", "result": "Después de la lección"}
+  }
+ }
+}

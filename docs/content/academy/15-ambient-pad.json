@@ -1,0 +1,205 @@
+{
+ "n": 15,
+ "level": 2,
+ "minutes": 15,
+ "hard": 2,
+ "bpm": 90,
+ "key": "D minor",
+ "from": null,
+ "steps": [
+  {"id": "chord", "do": ["[HOME] W7 = PATTERN 7", "K1 -30 = TEMPO 90", "ALGORITHM -3 = ALGO STRING MCH", "OCT- = OCTAVE -1", "EDIT = PAGE OSC, 1 OF 10", "K3 -25 = CHORD 50", "[W6] wait 1500"]},
+  {"id": "slow", "do": ["ENV = PAGE ENV, 1 OF 2", "K1 +40 = ATTACK 1000", "K3 +40 = RELEASE 2800", "[W6] wait 3000"]},
+  {"id": "two", "do": ["SEQ = STEP ON", "W1 W9 = STEP 9 D3", "[W1] K3 +7 = DURATION 8", "[W9] K3 +7 = DURATION 8", "[W9] K1 -4 = NOTE A#2", "EDIT = PAGE OSC, 1 OF 10", "[W9] K3 +26 = LOCK CHORD 76", "SEQ = PAGE SEQ, 1 OF 4", "K4 +2 = SPEED 1/4", "PLAY = PLAY", "wait 4 bars"]},
+  {"id": "overlap", "do": ["GLO = PAGE GLO, 1 OF 8", "SELECT +1 = S2 VA VCF", "K1 -1 = S2 VOICES OFF", "SELECT -1 = S1 STRING MCH", "K1 +1 = S1 VOICES 2", "shot", "wait 4 bars"]},
+  {"id": "dark", "do": ["[EDIT] SELECT +4 = PAGE FILTER, 5 OF 10", "K1 -40 = CUTOFF 1.2K", "LFO = PAGE MOD", "K1 -49 = LFO RATE 1", "K2 +20 = LFO DEPTH 20", "K3 +3 = LFO DEST CUTOFF"]},
+  {"id": "hall", "do": ["FX = PAGE HALL, 1 OF 6", "K1 +45 = AMOUNT 45", "K2 +30 = TIME 70", "shot", "[FX] SELECT +3 = PAGE MASTER, 4 OF 6", "K4 +14 = GAIN +7 DB", "wait 4 bars"]},
+  {"id": "floor", "do": ["[EDIT] SELECT +3 = PAGE SUB, 8 OF 10", "K1 +60 = LEVEL 60"]},
+  {
+   "id": "air",
+   "do": ["B4 = S4 STRING", "SEQ = PAGE SEQ, 1 OF 4", "W1 = STEP 1 D3", "K4 +2 = SPEED 1/4", "[W1] K3 +15 = DURATION 16", "ALGORITHM -2 = ALGO NOISE", "EDIT = PAGE OSC, 1 OF 8", "K1 +35 = CLOCK 100", "K3 +25 = FILTER 100", "[EDIT] SELECT +2 = PAGE FILTER, 3 OF 8", "K3 +1 = TYPE BP", "K1 -15 = CUTOFF 7.0K", "shot", "SEL = PAGE MIXER, 1 OF 5", "K1 -20 = VOL S4 80"]
+  },
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {"raw": {"after": "two", "bars": 4}, "noair": {"after": "floor", "bars": 4}, "result": {"after": "save", "bars": 4}},
+ "compare": [["noair", "result"]],
+ "tries": [
+  {"after": "two", "do": ["GLO = PAGE GLO, 1 OF 8", "K1 +1 = S1 VOICES NO VOICE FREE"]},
+  {"after": "save", "do": ["K1 -20 = VOL S4 60", "SEQ = PAGE SEQ, 1 OF 4", "B1 = S1 STRING MCH", "[W9] K1 -3 = NOTE G2", "EDIT = PAGE SUB, 8 OF 10", "[EDIT] SELECT -7 = PAGE OSC, 1 OF 10", "[W9] K3 -26 = LOCK CHORD 50", "FX = PAGE MASTER, 4 OF 6", "[FX] SELECT -3 = PAGE HALL, 1 OF 6", "K2 +30 = TIME 100"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Атмосферний ембієнт-пад",
+   "short": "Два акорди, які переливаються один в один, темний зал, рівна підлога знизу й повітря, зроблене з шуму.",
+   "goal": "Зробити пад на рушії `STRING MCH`, що дихає без пауз, і навчитися додавати повітря окремим шаром, а не відкритим фільтром.",
+   "lead": "Пад псують двома способами: лишають його яскравим або топлять у реверберації. Простору додає інше. Середину робимо темною, низ віддаємо одній ноті, а верх беремо з тихого шуму. Коли між шарами є місце, вухо домальовує кімнату.",
+   "result": "Ре-мінорний акорд за два такти переходить у сі-бемоль мажорний, і стика не чути. Внизу стоїть рівний тон, угорі ледь шелестить повітря, а після [[PLAY]] зал дозвучує ще кілька секунд.",
+   "steps": {
+    "chord": {
+     "h": "Акорд з однієї клавіші",
+     "t": "Рушій `STRING MCH` це струнна машина сімдесятих: на одну клавішу цілий акорд. `CHORD` 50 дає мінор з ноною. Тримай ре: звук різкий і виходить одразу, як в органа. Це ще не пад."
+    },
+    "slow": {"h": "Повільні краї", "t": "`ATTACK` 1000 мс, і акорд не вмикається, а піднімається. `RELEASE` 2800, щоб він довго йшов геть. Відпусти клавішу й дослухай хвіст."},
+    "two": {
+     "h": "Два акорди",
+     "t": "Другий акорд бере сі-бемоль, а лок `CHORD` 76 робить його мажорним з ноною. У нього з першим чотири спільні звуки з п'яти, тому перехід м'який. `SPEED` 1/4 розтягує шістнадцять кроків на чотири такти, тож кожен акорд тримається два. А тепер послухай сам стик: там діра."
+    },
+    "overlap": {
+     "h": "Другий голос",
+     "t": "Діра від того, що голос один: нова нота обриває стару й починає з тиші, на 15 дБ нижче. Голосів на синтезатори всього чотири, і всі роздані. Забери один у `S2` і віддай першій доріжці. Тепер старий акорд тане, поки новий росте."
+    },
+    "dark": {
+     "h": "Темна середина",
+     "t": "`CUTOFF` 1.2K ховає пад за спину міксу. А щоб він не стояв, LFO поволі водить фільтром: `LFO RATE` 1, це чотири секунди на хвилю, `LFO DEPTH` 20. Рух має бути такий, щоб помітити його, лише коли вимкнеш."
+    },
+    "hall": {
+     "h": "Зал",
+     "t": "`AMOUNT` 45 і `TIME` 70. Більше шістдесяти `AMOUNT` майже нічого не додає, тільки з'їдає ясність. `GAIN` +7 на майстрі повертає гучність: пад сам по собі тихий."
+    },
+    "floor": {
+     "h": "Підлога",
+     "t": "Сторінка `SUB`, `LEVEL` 60. Під акордом з'являється одна чиста нота, 73 Гц під ре і 58 під сі-бемолем. Рівно посередині, без хорусу: зал сам відрізає все нижче 78 Гц, тож низ лишається сухим."
+    },
+    "air": {
+     "h": "Повітря",
+     "t": "Хочеться відкрити фільтр пада, але з повітрям вилізуть усі різкі струни. Візьми шум. На `S4` одна нота на весь патерн і рушій `NOISE`: `CLOCK` і `FILTER` на 100, фільтр `BP` 7.0K, `VOL` 80. Окремо його ледь чути, а без нього пад зачиняється."
+    },
+    "save": {"h": "Збережи", "t": "Зупини, дослухай хвіст до тиші, збережи."}
+   },
+   "mistakes": ["Крутиш `VOICES`, а FM-1 каже `NO VOICE FREE`. Спершу звільни голос на доріжці, яка мовчить: `S2`, `VOICES` `OFF`.", "Шум став окремим звуком, схожим на дощ за вікном. Прибери `VOL` до 60: повітря має бути помітне лише тоді, коли його вимикаєш.", "Зал гуде, акорди злиплися. Зменшуй `TIME`, а `CUTOFF` і рух лиши як є."],
+   "more": ["Темніша пара: постав другій ноті соль замість сі-бемоля й поверни їй `CHORD` 50. Обидва акорди мінорні, світла вже немає.", "`TIME` 100: зупини патерн, і зал ще довго триматиме акорд сам. Гарний фінал для треку.", "Поклади під пад бочку з уроку 11, раз на такт. Вийде вступ, з якого можна починати техно."],
+   "takes": {"raw": "Один голос, без простору", "noair": "Без повітря", "result": "З повітрям"}
+  },
+  "en": {
+   "title": "An ambient pad full of air",
+   "short": "Two chords that melt into each other, a dark hall, a level floor below and air made of noise.",
+   "goal": "Make a pad on the `STRING MCH` engine that breathes without gaps, and learn to add air as a layer of its own instead of opening the filter.",
+   "lead": "A pad gets spoiled in two ways: it is left bright, or it is drowned in reverb. Space comes from something else. We keep the middle dark, hand the bottom to a single note, and take the top from quiet noise. When there is room between the layers, the ear draws the room by itself.",
+   "result": "A D minor chord turns into B flat major after two bars, and you can't hear the seam. A steady tone stands below, air rustles faintly on top, and after [[PLAY]] the hall rings on for a few seconds more.",
+   "steps": {
+    "chord": {
+     "h": "A chord from one key",
+     "t": "The engine `STRING MCH` is a string machine from the seventies: one key gives a whole chord. `CHORD` 50 is a minor ninth. Hold D: the sound is sharp and comes out at once, like an organ. Not a pad yet."
+    },
+    "slow": {
+     "h": "Slow edges",
+     "t": "`ATTACK` 1000 ms, and the chord rises where it used to switch on. `RELEASE` 2800, so that it takes long to leave. Let the key go and hear the tail out."
+    },
+    "two": {
+     "h": "Two chords",
+     "t": "The second chord takes B flat, and a lock, `CHORD` 76, makes it a major ninth. It shares four notes out of five with the first, so the change is soft. `SPEED` 1/4 stretches sixteen steps over four bars, and each chord holds for two. Now listen to the seam itself: there is a hole."
+    },
+    "overlap": {
+     "h": "A second voice",
+     "t": "The hole is there because there is one voice: the new note cuts the old one off and starts from silence, 15 dB down. The synths have four voices in all, and all of them are handed out. Take one from `S2` and give it to the first track. Now the old chord melts while the new one grows."
+    },
+    "dark": {
+     "h": "A dark middle",
+     "t": "`CUTOFF` 1.2K puts the pad behind the mix. To keep it from standing still, the LFO slowly moves the filter: `LFO RATE` 1, four seconds a wave, `LFO DEPTH` 20. The right amount of movement is the one you notice only when you switch it off."
+    },
+    "hall": {
+     "h": "The hall",
+     "t": "`AMOUNT` 45 and `TIME` 70. Above sixty `AMOUNT` adds almost nothing, it only eats the clarity. `GAIN` +7 on the master brings the level back: a pad is quiet by nature."
+    },
+    "floor": {
+     "h": "The floor",
+     "t": "The `SUB` page, `LEVEL` 60. One clean note appears under the chord, 73 Hz below D and 58 below B flat. Dead centre, no chorus: the hall itself cuts everything under 78 Hz, so the bottom stays dry."
+    },
+    "air": {
+     "h": "The air",
+     "t": "You feel like opening the pad's filter, but all the sharp strings would climb out along with the air. Take noise instead. `S4` gets one note for the whole pattern and the engine `NOISE`: `CLOCK` and `FILTER` at 100, a `BP` filter at 7.0K, `VOL` 80. Alone you hardly hear it, and without it the pad closes up."
+    },
+    "save": {"h": "Save it", "t": "Stop, listen to the tail until it is silent, save."}
+   },
+   "mistakes": ["You turn `VOICES` and the FM-1 says `NO VOICE FREE`. First free a voice on a track that is silent: `S2`, `VOICES` `OFF`.", "The noise became a sound of its own, like rain behind a window. Bring `VOL` down to 60: air should be noticed only when you take it away.", "The hall hums and the chords stick together. Bring `TIME` down, and leave `CUTOFF` and the movement as they are."],
+   "more": ["A darker pair: give the second note G in place of B flat and put its `CHORD` back to 50. Both chords are minor, and there is no light left.", "`TIME` 100: stop the pattern and the hall goes on holding the chord by itself for a long while. A good ending for a track.", "Put the kick from lesson 11 under the pad, once a bar. That is an intro techno could start from."],
+   "takes": {"raw": "One voice, no space", "noair": "Without the air", "result": "With the air"}
+  },
+  "ru": {
+   "title": "Атмосферный эмбиент-пэд",
+   "short": "Два аккорда, которые перетекают один в другой, тёмный зал, ровный пол внизу и воздух, сделанный из шума.",
+   "goal": "Сделать пэд на движке `STRING MCH`, который дышит без пауз, и научиться добавлять воздух отдельным слоем, а не открытым фильтром.",
+   "lead": "Пэд портят двумя способами: оставляют его ярким или топят в реверберации. Пространство даёт другое. Середину делаем тёмной, низ отдаём одной ноте, а верх берём из тихого шума. Когда между слоями есть место, ухо само дорисовывает комнату.",
+   "result": "Ре-минорный аккорд за два такта переходит в си-бемоль мажорный, и стыка не слышно. Внизу стоит ровный тон, вверху едва шелестит воздух, а после [[PLAY]] зал дозвучивает ещё несколько секунд.",
+   "steps": {
+    "chord": {
+     "h": "Аккорд с одной клавиши",
+     "t": "Движок `STRING MCH` это струнная машина семидесятых: на одну клавишу целый аккорд. `CHORD` 50 даёт минор с ноной. Держи ре: звук резкий и выходит сразу, как у органа. Это ещё не пэд."
+    },
+    "slow": {"h": "Медленные края", "t": "`ATTACK` 1000 мс, и аккорд не включается, а поднимается. `RELEASE` 2800, чтобы он долго уходил. Отпусти клавишу и дослушай хвост."},
+    "two": {
+     "h": "Два аккорда",
+     "t": "Второй аккорд берёт си-бемоль, а лок `CHORD` 76 делает его мажорным с ноной. У него с первым четыре общих звука из пяти, поэтому переход мягкий. `SPEED` 1/4 растягивает шестнадцать шагов на четыре такта, так что каждый аккорд держится два. А теперь послушай сам стык: там дыра."
+    },
+    "overlap": {
+     "h": "Второй голос",
+     "t": "Дыра оттого, что голос один: новая нота обрывает старую и начинает с тишины, на 15 дБ ниже. Голосов на синтезаторы всего четыре, и все розданы. Забери один у `S2` и отдай первой дорожке. Теперь старый аккорд тает, пока новый растёт."
+    },
+    "dark": {
+     "h": "Тёмная середина",
+     "t": "`CUTOFF` 1.2K прячет пэд за спину микса. А чтобы он не стоял, LFO не спеша водит фильтром: `LFO RATE` 1, это четыре секунды на волну, `LFO DEPTH` 20. Движение должно быть таким, чтобы заметить его, только когда выключишь."
+    },
+    "hall": {
+     "h": "Зал",
+     "t": "`AMOUNT` 45 и `TIME` 70. Больше шестидесяти `AMOUNT` почти ничего не добавляет, только съедает ясность. `GAIN` +7 на мастере возвращает громкость: пэд сам по себе тихий."
+    },
+    "floor": {
+     "h": "Пол",
+     "t": "Страница `SUB`, `LEVEL` 60. Под аккордом появляется одна чистая нота, 73 Гц под ре и 58 под си-бемолем. Ровно посередине, без хоруса: зал сам отрезает всё ниже 78 Гц, так что низ остаётся сухим."
+    },
+    "air": {
+     "h": "Воздух",
+     "t": "Хочется открыть фильтр пэда, но вместе с воздухом вылезут все резкие струны. Возьми шум. На `S4` одна нота на весь паттерн и движок `NOISE`: `CLOCK` и `FILTER` на 100, фильтр `BP` 7.0K, `VOL` 80. Отдельно его еле слышно, а без него пэд закрывается."
+    },
+    "save": {"h": "Сохрани", "t": "Останови, дослушай хвост до тишины, сохрани."}
+   },
+   "mistakes": ["Крутишь `VOICES`, а FM-1 говорит `NO VOICE FREE`. Сначала освободи голос на дорожке, которая молчит: `S2`, `VOICES` `OFF`.", "Шум стал отдельным звуком, похожим на дождь за окном. Убери `VOL` до 60: воздух должен быть заметен только тогда, когда его выключаешь.", "Зал гудит, аккорды слиплись. Уменьшай `TIME`, а `CUTOFF` и движение оставь как есть."],
+   "more": ["Пара темнее: поставь второй ноте соль вместо си-бемоля и верни ей `CHORD` 50. Оба аккорда минорные, света уже нет.", "`TIME` 100: останови паттерн, и зал ещё долго будет держать аккорд сам. Хороший финал для трека.", "Положи под пэд бочку из урока 11, раз в такт. Получится вступление, с которого можно начинать техно."],
+   "takes": {"raw": "Один голос, без пространства", "noair": "Без воздуха", "result": "С воздухом"}
+  },
+  "es": {
+   "title": "Un pad ambient con aire",
+   "short": "Dos acordes que se funden uno en otro, una sala oscura, un suelo firme abajo y aire hecho de ruido.",
+   "goal": "Hacer un pad con el motor `STRING MCH` que respire sin cortes, y aprender a añadir el aire como una capa propia en vez de abrir el filtro.",
+   "lead": "Un pad se estropea de dos maneras: dejándolo brillante o ahogándolo en reverb. El espacio sale de otra cosa. Los medios los dejamos oscuros, los graves se los damos a una sola nota y los agudos los sacamos de un ruido suave. Cuando hay sitio entre las capas, el oído dibuja la habitación.",
+   "result": "Un acorde de re menor pasa a si bemol mayor a los dos compases, y la costura no se oye. Abajo aguanta un tono firme, arriba el aire apenas susurra, y después de [[PLAY]] la sala sigue sonando unos segundos.",
+   "steps": {
+    "chord": {
+     "h": "Un acorde con una tecla",
+     "t": "El motor `STRING MCH` es una máquina de cuerdas de los setenta: una tecla da un acorde entero. `CHORD` 50 es un menor con novena. Mantén re: el sonido es áspero y sale de golpe, como un órgano. Todavía no es un pad."
+    },
+    "slow": {
+     "h": "Bordes lentos",
+     "t": "`ATTACK` 1000 ms, y el acorde ya no se enciende, sube. `RELEASE` 2800, para que tarde en irse. Suelta la tecla y escucha la cola hasta el final."
+    },
+    "two": {
+     "h": "Dos acordes",
+     "t": "El segundo acorde toma si bemol, y un bloqueo, `CHORD` 76, lo hace mayor con novena. Comparte con el primero cuatro notas de cinco, por eso el cambio es suave. `SPEED` 1/4 estira dieciséis pasos a lo largo de cuatro compases, así que cada acorde dura dos. Ahora escucha la costura: hay un agujero."
+    },
+    "overlap": {
+     "h": "Una segunda voz",
+     "t": "El agujero viene de que hay una sola voz: la nota nueva corta la vieja y empieza desde el silencio, 15 dB más abajo. Los sintes tienen cuatro voces en total, y están todas repartidas. Quítale una a `S2` y dásela a la primera pista. Ahora el acorde viejo se derrite mientras crece el nuevo."
+    },
+    "dark": {
+     "h": "Medios oscuros",
+     "t": "`CUTOFF` 1.2K coloca el pad detrás de la mezcla. Para que no se quede quieto, el LFO mueve el filtro despacio: `LFO RATE` 1, cuatro segundos por onda, `LFO DEPTH` 20. El movimiento justo es el que solo notas cuando lo apagas."
+    },
+    "hall": {
+     "h": "La sala",
+     "t": "`AMOUNT` 45 y `TIME` 70. Por encima de sesenta `AMOUNT` no añade casi nada, solo se come la claridad. `GAIN` +7 en el máster recupera el nivel: un pad es flojo por naturaleza."
+    },
+    "floor": {
+     "h": "El suelo",
+     "t": "La página `SUB`, `LEVEL` 60. Debajo del acorde aparece una sola nota limpia, 73 Hz bajo el re y 58 bajo el si bemol. Justo en el centro, sin chorus: la sala ya corta todo lo que hay por debajo de 78 Hz, así que los graves quedan secos."
+    },
+    "air": {
+     "h": "El aire",
+     "t": "Dan ganas de abrir el filtro del pad, pero con el aire saldrían todas las cuerdas ásperas. Usa ruido. `S4` lleva una sola nota para todo el patrón y el motor `NOISE`: `CLOCK` y `FILTER` a 100, un filtro `BP` a 7.0K, `VOL` 80. Solo casi no se oye, y sin él el pad se cierra."
+    },
+    "save": {"h": "Guárdalo", "t": "Para, escucha la cola hasta el silencio y guarda."}
+   },
+   "mistakes": ["Giras `VOICES` y la FM-1 dice `NO VOICE FREE`. Primero libera una voz en una pista que no suene: `S2`, `VOICES` `OFF`.", "El ruido se ha vuelto un sonido aparte, como lluvia tras la ventana. Baja `VOL` a 60: el aire solo debe notarse cuando lo quitas.", "La sala zumba y los acordes se pegan. Baja `TIME` y deja `CUTOFF` y el movimiento como están."],
+   "more": ["Una pareja más oscura: pon sol en la segunda nota en lugar de si bemol y devuélvele `CHORD` 50. Los dos acordes son menores y ya no queda luz.", "`TIME` 100: para el patrón y la sala seguirá sosteniendo el acorde ella sola un buen rato. Un buen final para un tema.", "Pon debajo del pad el bombo de la lección 11, una vez por compás. Sale una introducción con la que puede empezar un techno."],
+   "takes": {"raw": "Una voz, sin espacio", "noair": "Sin aire", "result": "Con aire"}
+  }
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "n": 18,
+ "level": 2,
+ "minutes": 17,
+ "hard": 3,
+ "bpm": 132,
+ "key": "A minor",
+ "from": null,
+ "steps": [
+  {
+   "id": "floor",
+   "do": ["[HOME] W7 = PATTERN 7", "K1 +12 = TEMPO 132", "SELECT +1 = S2 VA VCF", "OCT- OCT- = OCTAVE -2", "PRESET +5 = PRESET W MAIORSK", "[W3] wait 500", "SEQ = STEP ON", "W3 W4 W7 W8 W11 W12 W15 W16 = STEP 16 A1", "B5 = D1 KICK", "PRESET +7 = PRESET I HIRNYK", "W1 W5 W9 W13 = STEP 13 C2", "B7 = D3 HI-HAT", "PRESET +5 = PRESET C SPIRNE", "W3 W7 W11 W15 = STEP 15 C4"]
+  },
+  {"id": "tone", "do": ["SEQ SEQ = STEP OFF", "SELECT -6 = S1 WAVESHAPE", "OCT+ OCT+ = OCTAVE +0", "ALGORITHM +1 = ALGO FM 2-OP", "EDIT = PAGE OSC, 1 OF 8", "K1 -25 = INDEX 40", "K3 -10 = RATIO 65", "[W3] wait 1200"]},
+  {"id": "hit", "do": ["ENV = PAGE ENV, 1 OF 2", "K1 -10 = ATTACK 0", "K2 -42 = DECAY 160", "K3 -24 = RELEASE 240", "K4 -70 = SUSTAIN 0", "SEQ = STEP ON", "W3 W6 W8 W11 W14 W16 = STEP 16 A3", "PLAY = PLAY", "wait 2 bars"]},
+  {"id": "metal", "do": ["EDIT = PAGE OSC, 1 OF 8", "K3 +5 = RATIO 70", "shot", "wait 2 bars"]},
+  {"id": "sheets", "do": ["[W6] K3 -10 = LOCK RATIO 60", "[W8] K3 +12 = LOCK RATIO 82", "[W14] K3 +25 = LOCK RATIO 95", "[W16] K3 +12 = LOCK RATIO 82", "wait 2 bars"]},
+  {"id": "accent", "do": ["[W11] K1 +30 = LOCK INDEX 70", "SEQ = PAGE SEQ, 1 OF 4", "[W3] K2 -40 = VELOCITY 60", "[W8] K2 -30 = VELOCITY 70", "[W16] K2 -30 = VELOCITY 70", "wait 2 bars"]},
+  {"id": "room", "do": ["[FX] SELECT +2 = PAGE ECHO, 3 OF 6", "K1 +35 = AMOUNT 35", "SEL = PAGE MIXER, 1 OF 5", "SELECT +4 = D1 KICK", "K2 -100 = SEND D1 0%", "SELECT -3 = S2 VA VCF", "K2 -100 = SEND S2 0%", "shot"]},
+  {"id": "save", "do": ["[FX] SELECT +1 = PAGE MASTER, 4 OF 6", "K4 +12 = GAIN +6 DB", "PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {"tone": {"after": "hit", "bars": 2}, "metal": {"after": "metal", "bars": 2}, "result": {"after": "save", "bars": 4}},
+ "compare": [["tone", "metal"]],
+ "tries": [{"after": "save", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B1 = S1 FM 2-OP", "[W14 EDIT] K2 +1 = RATCHET X2", "ENV = PAGE ENV, 1 OF 2", "K2 +42 = DECAY 1000", "K3 +44 = RELEASE 2000", "EDIT = PAGE OSC, 1 OF 8", "[W11] K1 -40 = LOCK INDEX 30"]}],
+ "text": {
+  "uk": {
+   "title": "Металева FM-перкусія",
+   "short": "Чому одне відношення частот звучить нотою, а сусіднє бляхою, і як зробити з цього шість різних ударів.",
+   "goal": "Зробити з `FM 2-OP` металеву перкусію, яка працює як другий хет, і дати кожному удару свій шматок заліза.",
+   "lead": "Металеві семпли швидко набридають, бо щоразу б'є та сама тарілка. У FM метал робиться однією ручкою. Почнемо зі звуку, який чесно тримає ноту, зіб'ємо його на п'ять клацань, і тоді вже підберемо кожному кроку своє.",
+   "result": "Під хетом іде власна лінія із шести ударів, і жоден не схожий на сусідній. Знизу бочка з басом, їм вона не заважає: усе нижче 200 Гц лишилося їхнім.",
+   "steps": {
+    "floor": {
+     "h": "Підлога",
+     "t": "Бас `W MAIORSK` на ля, 55 Гц, іде парами між ударами бочки `I HIRNYK`. Хет на слабку долю. Щільно, темно, а посередині порожньо. Туди й підемо."
+    },
+    "tone": {
+     "h": "Спершу нота",
+     "t": "`FM 2-OP`, `INDEX` 40, `RATIO` 65. Другий оператор тут рівно втричі вищий за перший, тому обертони ля малого, 220 Гц, лягають на кратні місця: 440, 880, 1100. Вухо складає їх в одну ноту."
+    },
+    "hit": {
+     "h": "Коротко",
+     "t": "`ATTACK` 0, `DECAY` 160, `SUSTAIN` 0: замість органа вийшов удар. Кроки 3, 6, 8, 11, 14, 16. Чотири з шести не збігаються з хетом, вони заповнюють дірки. Поки що це мелодійна крапля."
+    },
+    "metal": {
+     "h": "П'ять клацань",
+     "t": "`RATIO` 70. Відношення вже не три, а десь три з половиною, і обертони стали на 542, 982, 1304 Гц. Жоден не ділиться на 220. Вухо не може зібрати їх у ноту й каже: метал."
+    },
+    "sheets": {
+     "h": "Різне залізо",
+     "t": "Тримай крок і крути `RATIO`: 60 на шостому, 82 на восьмому й шістнадцятому, 95 на чотирнадцятому. Нота всюди одна, а бляха різна: що більше число, то вище й тонше дзенькає."
+    },
+    "accent": {
+     "h": "Акцент",
+     "t": "На кроці 11 `INDEX` 70. Звук стає не просто гучнішим, а яскравішим: найсильніші обертони лізуть з одного кілогерца аж до кількох. Решту притиши: 3 до 60, 8 і 16 до 70. Тепер у такті є один головний удар."
+    },
+    "room": {"h": "Луна", "t": "`ECHO` `AMOUNT` 35 додає між ударами їхні тіні. Бочці й басу `SEND` 0: луна від низу з'їла б усе місце, яке ми їм лишили."},
+    "save": {"h": "Гучність і збереження", "t": "`GAIN` +6, стоп, збереження."}
+   },
+   "mistakes": ["Метал тримає ноту. Перевір `RATIO`: 65 це рівно три, 75 рівно чотири, там завжди тон. Шукай між ними.", "Замість удару довгий дзвін. `SUSTAIN` має бути 0, а `DECAY` 160.", "Усі шість ударів змінилися разом. Ти крутив `RATIO` без кроку: спершу тримай білу клавішу, тоді ручку."],
+   "more": ["На кроці 14 `RATCHET` 2: удар розсиплеться на два. Одного на такт досить.", "`DECAY` 1000 і `RELEASE` 2000, і перкусія стане дзвоном. Лиши тоді один удар на два такти.", "На кроці 11 `INDEX` 30: акцент зникне, удар стане круглим. Чути, скільки в металі робить не висота, а `INDEX`."],
+   "takes": {"tone": "`RATIO` 65: тон", "metal": "`RATIO` 70: метал", "result": "Після уроку"}
+  },
+  "en": {
+   "title": "Metallic FM percussion",
+   "short": "Why one frequency ratio sounds like a note and its neighbour like sheet metal, and how to make six different hits out of that.",
+   "goal": "Make metallic percussion with `FM 2-OP` that works as a second hat, and give every hit a piece of iron of its own.",
+   "lead": "Metal samples wear out fast because the same plate gets hit every time. In FM the metal comes from a single knob. We start with a sound that honestly holds a note, break it in five clicks, and then find each step something of its own.",
+   "result": "Under the hat runs a line of its own, six hits, and no two neighbours are alike. The kick and the bass sit below and it leaves them alone: everything under 200 Hz has stayed theirs.",
+   "steps": {
+    "floor": {
+     "h": "The floor",
+     "t": "The bass `W MAIORSK` on A, 55 Hz, walks in pairs between the hits of the kick `I HIRNYK`. A hat on the offbeat. Dense, dark, and empty in the middle. That is where we go."
+    },
+    "tone": {
+     "h": "First a note",
+     "t": "`FM 2-OP`, `INDEX` 40, `RATIO` 65. The second operator is exactly three times as high as the first, so the overtones of A at 220 Hz land on its multiples: 440, 880, 1100. The ear adds them up into one note."
+    },
+    "hit": {
+     "h": "Short",
+     "t": "`ATTACK` 0, `DECAY` 160, `SUSTAIN` 0: the organ has turned into a hit. Steps 3, 6, 8, 11, 14, 16. Four of the six miss the hat and fill the gaps. For now it is a tuneful drip."
+    },
+    "metal": {
+     "h": "Five clicks",
+     "t": "`RATIO` 70. The ratio is no longer three but about three and a half, and the overtones have moved to 542, 982, 1304 Hz. None of them divides by 220. The ear can't put them together into a note and says: metal."
+    },
+    "sheets": {
+     "h": "Different iron",
+     "t": "Hold a step and turn `RATIO`: 60 on the sixth, 82 on the eighth and sixteenth, 95 on the fourteenth. The note is the same everywhere, the sheet is not: the bigger the number, the higher and thinner it rings."
+    },
+    "accent": {
+     "h": "The accent",
+     "t": "`INDEX` 70 on step 11. The sound gets brighter, not simply louder: the strongest overtones climb from one kilohertz to several. Turn the others down, 3 to 60, 8 and 16 to 70. Now the bar has one main hit."
+    },
+    "room": {
+     "h": "The echo",
+     "t": "`ECHO` `AMOUNT` 35 puts shadows of the hits between them. `SEND` 0 for the kick and the bass: an echo of the low end would eat all the room we have left them."
+    },
+    "save": {"h": "Level and save", "t": "`GAIN` +6, stop, save."}
+   },
+   "mistakes": ["The metal holds a note. Check `RATIO`: 65 is exactly three, 75 exactly four, and there you always get a tone. Look between them.", "A long ring where a hit should be. `SUSTAIN` has to be 0 and `DECAY` 160.", "All six hits changed together. You turned `RATIO` without a step: hold the white key first, then turn."],
+   "more": ["`RATCHET` 2 on step 14: the hit breaks into two. One a bar is enough.", "`DECAY` 1000 and `RELEASE` 2000, and the percussion becomes a bell. Then leave one hit in two bars.", "`INDEX` 30 on step 11: the accent goes, the hit turns round. You hear how much of the metal is made by `INDEX` and not by pitch."],
+   "takes": {"tone": "`RATIO` 65: a tone", "metal": "`RATIO` 70: metal", "result": "After the lesson"}
+  },
+  "ru": {
+   "title": "Металлическая FM-перкуссия",
+   "short": "Почему одно отношение частот звучит нотой, а соседнее жестью, и как сделать из этого шесть разных ударов.",
+   "goal": "Сделать из `FM 2-OP` металлическую перкуссию, которая работает как второй хэт, и дать каждому удару свой кусок железа.",
+   "lead": "Металлические сэмплы быстро надоедают, потому что каждый раз бьёт одна и та же тарелка. В FM металл делается одной ручкой. Начнём со звука, который честно держит ноту, собьём его за пять щелчков, а потом подберём каждому шагу своё.",
+   "result": "Под хэтом идёт собственная линия из шести ударов, и ни один не похож на соседний. Снизу бочка с басом, им она не мешает: всё ниже 200 Гц осталось за ними.",
+   "steps": {
+    "floor": {"h": "Пол", "t": "Бас `W MAIORSK` на ля, 55 Гц, идёт парами между ударами бочки `I HIRNYK`. Хэт на слабую долю. Плотно, темно, а посередине пусто. Туда и пойдём."},
+    "tone": {
+     "h": "Сначала нота",
+     "t": "`FM 2-OP`, `INDEX` 40, `RATIO` 65. Второй оператор здесь ровно втрое выше первого, поэтому обертоны ля малой октавы, 220 Гц, ложатся на кратные места: 440, 880, 1100. Ухо складывает их в одну ноту."
+    },
+    "hit": {
+     "h": "Коротко",
+     "t": "`ATTACK` 0, `DECAY` 160, `SUSTAIN` 0: вместо органа получился удар. Шаги 3, 6, 8, 11, 14, 16. Четыре из шести не совпадают с хэтом, они заполняют дырки. Пока это мелодичная капля."
+    },
+    "metal": {
+     "h": "Пять щелчков",
+     "t": "`RATIO` 70. Отношение уже не три, а примерно три с половиной, и обертоны встали на 542, 982, 1304 Гц. Ни один не делится на 220. Ухо не может собрать их в ноту и говорит: металл."
+    },
+    "sheets": {
+     "h": "Разное железо",
+     "t": "Держи шаг и крути `RATIO`: 60 на шестом, 82 на восьмом и шестнадцатом, 95 на четырнадцатом. Нота везде одна, а жесть разная: чем больше число, тем выше и тоньше звенит."
+    },
+    "accent": {
+     "h": "Акцент",
+     "t": "На шаге 11 `INDEX` 70. Звук становится не просто громче, а ярче: самые сильные обертоны лезут с одного килогерца до нескольких. Остальные приглуши: 3 до 60, 8 и 16 до 70. Теперь в такте есть один главный удар."
+    },
+    "room": {"h": "Эхо", "t": "`ECHO` `AMOUNT` 35 добавляет между ударами их тени. Бочке и басу `SEND` 0: эхо от низа съело бы всё место, которое мы им оставили."},
+    "save": {"h": "Громкость и сохранение", "t": "`GAIN` +6, стоп, сохранение."}
+   },
+   "mistakes": ["Металл держит ноту. Проверь `RATIO`: 65 это ровно три, 75 ровно четыре, там всегда тон. Ищи между ними.", "Вместо удара долгий звон. `SUSTAIN` должен быть 0, а `DECAY` 160.", "Все шесть ударов изменились вместе. Ты крутил `RATIO` без шага: сначала держи белую клавишу, потом ручку."],
+   "more": ["На шаге 14 `RATCHET` 2: удар рассыплется на два. Одного на такт достаточно.", "`DECAY` 1000 и `RELEASE` 2000, и перкуссия станет колоколом. Оставь тогда один удар на два такта.", "На шаге 11 `INDEX` 30: акцент исчезнет, удар станет круглым. Слышно, сколько в металле делает не высота, а `INDEX`."],
+   "takes": {"tone": "`RATIO` 65: тон", "metal": "`RATIO` 70: металл", "result": "После урока"}
+  },
+  "es": {
+   "title": "Percusión FM metálica",
+   "short": "Por qué una relación de frecuencias suena a nota y la de al lado a chapa, y cómo sacar de ahí seis golpes distintos.",
+   "goal": "Hacer con `FM 2-OP` una percusión metálica que funcione como un segundo charles y darle a cada golpe su propio trozo de hierro.",
+   "lead": "Los samples de metal cansan pronto porque siempre se golpea el mismo plato. En FM el metal sale de una sola perilla. Empezamos con un sonido que aguanta su nota con honradez, lo rompemos en cinco clics y luego le buscamos a cada paso algo propio.",
+   "result": "Bajo el charles corre una línea propia de seis golpes, y ninguno se parece al de al lado. Abajo están el bombo y el bajo, y no los molesta: todo lo que hay por debajo de 200 Hz sigue siendo suyo.",
+   "steps": {
+    "floor": {
+     "h": "El suelo",
+     "t": "El bajo `W MAIORSK` en la, 55 Hz, va de dos en dos entre los golpes del bombo `I HIRNYK`. Un charles a contratiempo. Denso, oscuro y vacío en el centro. Ahí es donde vamos."
+    },
+    "tone": {
+     "h": "Primero una nota",
+     "t": "`FM 2-OP`, `INDEX` 40, `RATIO` 65. El segundo operador está exactamente tres veces más arriba que el primero, así que los armónicos del la de 220 Hz caen en sus múltiplos: 440, 880, 1100. El oído los suma en una sola nota."
+    },
+    "hit": {
+     "h": "Corto",
+     "t": "`ATTACK` 0, `DECAY` 160, `SUSTAIN` 0: el órgano se ha convertido en un golpe. Pasos 3, 6, 8, 11, 14 y 16. Cuatro de los seis no coinciden con el charles y rellenan los huecos. De momento es una gota con melodía."
+    },
+    "metal": {
+     "h": "Cinco clics",
+     "t": "`RATIO` 70. La relación ya no es tres, es más o menos tres y medio, y los armónicos se han ido a 542, 982 y 1304 Hz. Ninguno es múltiplo de 220. El oído no consigue juntarlos en una nota y dice: metal."
+    },
+    "sheets": {
+     "h": "Hierros distintos",
+     "t": "Mantén un paso y gira `RATIO`: 60 en el sexto, 82 en el octavo y el decimosexto, 95 en el decimocuarto. La nota es siempre la misma, la chapa no: cuanto mayor es el número, más agudo y más fino suena."
+    },
+    "accent": {
+     "h": "El acento",
+     "t": "`INDEX` 70 en el paso 11. El sonido se vuelve más brillante, no solo más fuerte: los armónicos más potentes suben de un kilohercio a varios. Baja los demás: el 3 a 60, el 8 y el 16 a 70. Ahora el compás tiene un golpe principal."
+    },
+    "room": {
+     "h": "El eco",
+     "t": "`ECHO` `AMOUNT` 35 pone entre los golpes sus propias sombras. `SEND` 0 para el bombo y el bajo: el eco de los graves se comería todo el sitio que les hemos dejado."
+    },
+    "save": {"h": "Nivel y guardar", "t": "`GAIN` +6, para, guarda."}
+   },
+   "mistakes": ["El metal aguanta una nota. Comprueba `RATIO`: 65 es exactamente tres, 75 exactamente cuatro, y ahí siempre sale un tono. Busca entre los dos.", "En vez de un golpe hay una campanada larga. `SUSTAIN` tiene que estar en 0 y `DECAY` en 160.", "Los seis golpes han cambiado a la vez. Has girado `RATIO` sin ningún paso: primero mantén la tecla blanca, luego gira."],
+   "more": ["`RATCHET` 2 en el paso 14: el golpe se parte en dos. Con uno por compás basta.", "`DECAY` 1000 y `RELEASE` 2000, y la percusión se convierte en campana. Deja entonces un golpe cada dos compases.", "`INDEX` 30 en el paso 11: el acento desaparece y el golpe se redondea. Se oye cuánto del metal lo hace `INDEX` y no la altura."],
+   "takes": {"tone": "`RATIO` 65: un tono", "metal": "`RATIO` 70: metal", "result": "Después de la lección"}
+  }
+ }
+}

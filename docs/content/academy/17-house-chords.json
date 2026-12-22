@@ -1,0 +1,208 @@
+{
+ "n": 17,
+ "level": 2,
+ "minutes": 18,
+ "hard": 2,
+ "bpm": 122,
+ "key": "C minor",
+ "from": null,
+ "steps": [
+  {
+   "id": "beat",
+   "do": ["[HOME] W7 = PATTERN 7", "K1 +2 = TEMPO 122", "SELECT +4 = D1 KICK", "PRESET +5 = PRESET C HIRNYK", "SEQ = STEP ON", "W1 W5 W9 W13 = STEP 13 C2", "B7 = D3 HI-HAT", "PRESET +8 = PRESET C SIVERSK", "W3 W7 W11 W15 = STEP 15 C4", "SEL = PAGE MIXER, 1 OF 5", "K1 -35 = VOL D3 65", "SELECT -2 = D1 KICK", "K1 -25 = VOL D1 75"]
+  },
+  {"id": "chord", "do": ["SEQ SEQ SEQ = STEP OFF", "SELECT -2 = S3 CHORDS", "OCT- = OCTAVE -1", "EDIT = PAGE OSC, 1 OF 9", "K1 -10 = INVERSION 55", "K3 -34 = CHORD 41", "[W5] wait 1500"]},
+  {"id": "stab", "do": ["ENV = PAGE ENV, 1 OF 2", "K1 -10 = ATTACK 0", "K2 -35 = DECAY 300", "K3 -20 = RELEASE 400", "K4 -70 = SUSTAIN 0", "SEQ = STEP ON", "W4 W7 W12 W15 = STEP 15 C3", "PLAY = PLAY", "wait 2 bars"]},
+  {"id": "sour", "do": ["[W12] K1 -4 = NOTE G#2", "[W15] K1 -4 = NOTE G#2", "wait 2 bars"]},
+  {"id": "move", "do": ["EDIT = PAGE OSC, 1 OF 9", "[W12] K3 +44 = LOCK CHORD 85", "[W15] K3 +44 = LOCK CHORD 85", "[W12] K1 +5 = LOCK INVERSION 60", "[W15] K1 +5 = LOCK INVERSION 60", "shot", "wait 2 bars"]},
+  {"id": "root", "do": ["[EDIT] SELECT +6 = PAGE SUB, 7 OF 9", "K1 +60 = LEVEL 60", "K2 +1 = WAVE TRIANGLE"]},
+  {"id": "filter", "do": ["[EDIT] SELECT -3 = PAGE FILTER, 4 OF 9", "K3 +3 = TYPE LADDER", "K1 -40 = CUTOFF 1.2K", "K2 +20 = RESONANCE 20", "K4 +20 = ENV AMT +20", "shot"]},
+  {"id": "pump", "do": ["SEL SEL SEL SEL = PAGE SIDECHAIN, 4 OF 5", "K1 +5 = SOURCE D1", "K4 -5 = RELEASE 150 MS", "FX = PAGE HALL, 1 OF 6", "K1 +25 = AMOUNT 25", "wait 2 bars"]},
+  {"id": "save", "do": ["[FX] SELECT +3 = PAGE MASTER, 4 OF 6", "K4 +24 = GAIN +12 DB", "PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {"sour": {"after": "sour", "bars": 2}, "move": {"after": "move", "bars": 2}, "result": {"after": "save", "bars": 4}},
+ "compare": [["sour", "move"]],
+ "tries": [{"after": "save", "do": ["SEQ = PAGE SEQ, 1 OF 4", "K2 +6 = SWING 56%", "EDIT = PAGE FILTER, 4 OF 9", "[EDIT] SELECT -3 = PAGE OSC, 1 OF 9", "K3 +9 = CHORD 50"]}],
+ "text": {
+  "uk": {
+   "title": "Музикальні хаус-акорди",
+   "short": "Дві гармонії за такт, у яких рухається один-єдиний звук, а решта лишається на місці.",
+   "goal": "Зробити короткий хаус-акорд на `CHORDS`, перейти на другу гармонію без стрибка й поставити обидва акорди на корінь.",
+   "lead": "Хаус звик брати один засемплений акорд і рухати його цілком угору та вниз. Звучить упізнавано, але ноти вилітають із тональності. Піаніст робить інакше: шукає, які пальці можна не піднімати. Зробимо як піаніст, тільки двома ручками.",
+   "result": "До-мінорний септакорд переходить у ля-бемоль мажорний, і в середині зсувається лише одна нота, сі-бемоль у ля-бемоль. Унизу міняється корінь, хвости присідають під бочку.",
+   "steps": {
+    "beat": {
+     "h": "Бочка й хет",
+     "t": "Пряма бочка, відкритий хет між долями. Одразу прибери обох: хет до 65, бочка до 75. Акордам потрібне місце, і легше його лишити зараз, ніж відвойовувати потім."
+    },
+    "chord": {
+     "h": "Акорд",
+     "t": "На `S3` рушій `CHORDS` уже стоїть. `CHORD` 41 це мінорний септакорд. `INVERSION` 55 розкладає його так: сі-бемоль, до, мі-бемоль, соль, усе між 230 і 400 Гц. Там акорд теплий, але ще не каламутний."
+    },
+    "stab": {
+     "h": "Удар і місця для нього",
+     "t": "`ATTACK` 0, `DECAY` 300, `SUSTAIN` 0: акорд б'є й одразу звільняє простір. Кроки 4, 7, 12 і 15. Жоден не збігається з бочкою, тому вони її тягнуть за собою, а не штовхаються."
+    },
+    "sour": {
+     "h": "Паралельно",
+     "t": "Два останні акорди опусти на ля-бемоль, чотири клацання. Рушій просто зсунув усю четвірку, і з'явилися сі та соль-бемоль, яких у натуральному до мінорі немає. Для похмурого детройтського семпла годиться, для пісні кисло."
+    },
+    "move": {
+     "h": "Як піаніст",
+     "t": "Тримай крок і замкни йому `CHORD` 85: мажорний септакорд. Тепер це ля-бемоль, до, мі-бемоль, соль, усі свої. А `INVERSION` 60 ставить їх поруч із попереднім акордом. Три звуки не рушили з місця, один ступив на тон униз."
+    },
+    "root": {
+     "h": "Корінь",
+     "t": "Без баса вухо не знає, що гармонія змінилася. Сторінка `SUB`, `LEVEL` 60, хвиля `TRIANGLE`: під першою парою з'являється до, 65 Гц, під другою ля-бемоль, 52. Одна ручка замінила басову доріжку."
+    },
+    "filter": {
+     "h": "Клацання й тепло",
+     "t": "`LADDER`, `CUTOFF` 1.2K, `RESONANCE` 20, а `ENV AMT` +20 на мить відчиняє його на атаці. Удар ясний, хвіст округлий, хет більше ні з ким не сперечається."
+    },
+    "pump": {
+     "h": "Дихання",
+     "t": "Сайдчейн від `D1`, `RELEASE` 150 мс. Самі удари між бочками, їх він не чіпає, а от хвости під бочкою присідають десь на 5 дБ. Зал `AMOUNT` 25 склеює удари між собою."
+    },
+    "save": {"h": "Гучність і збереження", "t": "Ми весь час прибирали, тож запасу багато: `GAIN` до упору, +12. Стоп, збереження."}
+   },
+   "mistakes": ["Крутнув `CHORD`, і змінилися всі чотири акорди. Крок треба тримати, поки крутиш: тоді це лок, а не звук доріжки.", "Акорд гуде. Найімовірніше, він узятий октавою нижче, і чотири звуки стоять упритул там, де має бути бас. Поверни його до 200–400 Гц, а низ лиши кореневі.", "Удари зливаються в суцільний пад. Перевір `SUSTAIN`: 0, а не 70."],
+   "more": ["`CHORD` 50 для всієї доріжки: перша пара дістане нону й стане м'якшою. Локи другої лишаться.", "`SWING` 56 %: акорди на парних кроках трохи запізняться, і патерн піде вперевалку.", "Прибери локи `CHORD` і лиши паралельні акорди, але постав `CUTOFF` 500 і `ECHO`. Те, що було кислим, у даб-техно стане на своє місце."],
+   "takes": {"sour": "Зсунули цілком", "move": "Рухається одна нота", "result": "Після уроку"}
+  },
+  "en": {
+   "title": "Musical house chords",
+   "short": "Two harmonies in a bar where one single note moves and all the others stay where they are.",
+   "goal": "Make a short house chord on `CHORDS`, step to a second harmony without a jump and give both chords a root.",
+   "lead": "House likes to take one sampled chord and slide the whole of it up and down. You know that sound at once, but the notes fly out of the key. A pianist does it differently and looks for the fingers that can stay down. We will play like a pianist, only with two knobs.",
+   "result": "C minor seventh turns into A flat major seventh, and inside the chord one note moves, B flat to A flat. The root changes below, and the tails duck under the kick.",
+   "steps": {
+    "beat": {
+     "h": "Kick and hat",
+     "t": "A straight kick and an open hat between the beats. Bring both down at once: the hat to 65, the kick to 75. The chords need room, and it is easier to leave it now than to win it back later."
+    },
+    "chord": {
+     "h": "The chord",
+     "t": "`S3` has the `CHORDS` engine already. `CHORD` 41 is a minor seventh. `INVERSION` 55 lays it out as B flat, C, E flat, G, all of it between 230 and 400 Hz. A chord is warm there and not yet muddy."
+    },
+    "stab": {
+     "h": "A stab and its places",
+     "t": "`ATTACK` 0, `DECAY` 300, `SUSTAIN` 0: the chord hits and clears the space at once. Steps 4, 7, 12 and 15. None of them falls on the kick, so they pull it along and never shove it."
+    },
+    "sour": {
+     "h": "In parallel",
+     "t": "Lower the last two chords to A flat, four clicks. The engine simply moved all four notes, and out came B and G flat, which the natural C minor scale doesn't have. Fine for a gloomy Detroit sample, sour for a song."
+    },
+    "move": {
+     "h": "Like a pianist",
+     "t": "Hold the step and lock its `CHORD` to 85, a major seventh. Now it is A flat, C, E flat, G, all of them at home. `INVERSION` 60 puts them next to the chord before. Three notes haven't moved, one has stepped down a tone."
+    },
+    "root": {
+     "h": "The root",
+     "t": "Without a bass the ear doesn't know that the harmony has changed. The `SUB` page, `LEVEL` 60, the wave `TRIANGLE`: under the first pair there is a C, 65 Hz, under the second an A flat, 52. One knob has done the work of a bass track."
+    },
+    "filter": {
+     "h": "Click and warmth",
+     "t": "`LADDER`, `CUTOFF` 1.2K, `RESONANCE` 20, and `ENV AMT` +20 opens it for a moment on the attack. The hit is clear, the tail is round, and the hat has nobody left to argue with."
+    },
+    "pump": {
+     "h": "Breathing",
+     "t": "A sidechain from `D1`, `RELEASE` 150 ms. The stabs themselves sit between the kicks and it leaves them alone, but the tails under a kick duck by about 5 dB. A hall at `AMOUNT` 25 glues the stabs together."
+    },
+    "save": {"h": "Level and save", "t": "We kept turning things down, so there is plenty of headroom: `GAIN` all the way up, +12. Stop, save."}
+   },
+   "mistakes": ["You turned `CHORD` and all four chords changed. The step has to be held while you turn: then it is a lock, otherwise it is the sound of the track.", "The chord hums. Most likely it sits an octave too low, four notes packed tight where the bass should be. Bring it back to 200–400 Hz and leave the bottom to the root.", "The stabs run together into one pad. Check `SUSTAIN`: it should be 0, not 70."],
+   "more": ["`CHORD` 50 for the whole track: the first pair gets a ninth and turns softer. The locks of the second pair stay.", "`SWING` 56 %: the chords on the even steps come a little late, and the pattern starts to sway.", "Take the `CHORD` locks away and keep the parallel chords, but set `CUTOFF` 500 and add `ECHO`. What was sour falls into place in dub techno."],
+   "takes": {"sour": "Moved as a whole", "move": "One note moves", "result": "After the lesson"}
+  },
+  "ru": {
+   "title": "Музыкальные хаус-аккорды",
+   "short": "Две гармонии за такт, в которых движется один-единственный звук, а остальные стоят на месте.",
+   "goal": "Сделать короткий хаус-аккорд на `CHORDS`, перейти на вторую гармонию без скачка и поставить оба аккорда на корень.",
+   "lead": "Хаус привык брать один засемплированный аккорд и двигать его целиком вверх и вниз. Звучит узнаваемо, но ноты вылетают из тональности. Пианист делает иначе: ищет, какие пальцы можно не поднимать. Сделаем как пианист, только двумя ручками.",
+   "result": "До-минорный септаккорд переходит в ля-бемоль мажорный, и внутри него сдвигается только одна нота, си-бемоль в ля-бемоль. Внизу меняется корень, хвосты приседают под бочку.",
+   "steps": {
+    "beat": {
+     "h": "Бочка и хэт",
+     "t": "Прямая бочка, открытый хэт между долями. Сразу убери обоих: хэт до 65, бочка до 75. Аккордам нужно место, и легче оставить его сейчас, чем отвоёвывать потом."
+    },
+    "chord": {
+     "h": "Аккорд",
+     "t": "На `S3` движок `CHORDS` уже стоит. `CHORD` 41 это минорный септаккорд. `INVERSION` 55 раскладывает его так: си-бемоль, до, ми-бемоль, соль, всё между 230 и 400 Гц. Там аккорд тёплый, но ещё не мутный."
+    },
+    "stab": {
+     "h": "Удар и места для него",
+     "t": "`ATTACK` 0, `DECAY` 300, `SUSTAIN` 0: аккорд бьёт и сразу освобождает пространство. Шаги 4, 7, 12 и 15. Ни один не совпадает с бочкой, поэтому они тянут её за собой, а не толкаются."
+    },
+    "sour": {
+     "h": "Параллельно",
+     "t": "Два последних аккорда опусти на ля-бемоль, четыре щелчка. Движок просто сдвинул всю четвёрку, и появились си и соль-бемоль, которых в натуральном до миноре нет. Для мрачного детройтского сэмпла годится, для песни кисло."
+    },
+    "move": {
+     "h": "Как пианист",
+     "t": "Держи шаг и залочь ему `CHORD` 85: мажорный септаккорд. Теперь это ля-бемоль, до, ми-бемоль, соль, все свои. А `INVERSION` 60 ставит их рядом с предыдущим аккордом. Три звука не сдвинулись с места, один шагнул на тон вниз."
+    },
+    "root": {
+     "h": "Корень",
+     "t": "Без баса ухо не знает, что гармония сменилась. Страница `SUB`, `LEVEL` 60, волна `TRIANGLE`: под первой парой появляется до, 65 Гц, под второй ля-бемоль, 52. Одна ручка заменила басовую дорожку."
+    },
+    "filter": {
+     "h": "Щелчок и тепло",
+     "t": "`LADDER`, `CUTOFF` 1.2K, `RESONANCE` 20, а `ENV AMT` +20 на миг открывает его на атаке. Удар ясный, хвост округлый, хэт больше ни с кем не спорит."
+    },
+    "pump": {
+     "h": "Дыхание",
+     "t": "Сайдчейн от `D1`, `RELEASE` 150 мс. Сами удары между бочками, их он не трогает, а вот хвосты под бочкой приседают где-то на 5 дБ. Зал `AMOUNT` 25 склеивает удары между собой."
+    },
+    "save": {"h": "Громкость и сохранение", "t": "Мы всё время убирали, так что запаса много: `GAIN` до упора, +12. Стоп, сохранение."}
+   },
+   "mistakes": ["Крутнул `CHORD`, и сменились все четыре аккорда. Шаг нужно держать, пока крутишь: тогда это лок, а не звук дорожки.", "Аккорд гудит. Скорее всего, он взят октавой ниже, и четыре звука стоят впритык там, где должен быть бас. Верни его к 200–400 Гц, а низ оставь корню.", "Удары сливаются в сплошной пэд. Проверь `SUSTAIN`: 0, а не 70."],
+   "more": ["`CHORD` 50 для всей дорожки: первая пара получит нону и станет мягче. Локи второй останутся.", "`SWING` 56 %: аккорды на чётных шагах чуть опоздают, и паттерн пойдёт вразвалку.", "Убери локи `CHORD` и оставь параллельные аккорды, но поставь `CUTOFF` 500 и `ECHO`. То, что было кислым, в даб-техно встанет на своё место."],
+   "takes": {"sour": "Сдвинули целиком", "move": "Движется одна нота", "result": "После урока"}
+  },
+  "es": {
+   "title": "Acordes house con música",
+   "short": "Dos armonías por compás en las que se mueve una sola nota y las demás se quedan en su sitio.",
+   "goal": "Hacer un acorde house corto con `CHORDS`, pasar a una segunda armonía sin saltos y darles una raíz a los dos.",
+   "lead": "El house suele coger un acorde sampleado y moverlo entero arriba y abajo. Se reconoce al instante, pero las notas se salen de la tonalidad. Un pianista lo hace de otra manera: busca qué dedos puede dejar quietos. Haremos lo mismo que el pianista, solo que con dos perillas.",
+   "result": "Do menor séptima pasa a la bemol mayor séptima, y dentro del acorde solo se mueve una nota, de si bemol a la bemol. Abajo cambia la raíz y las colas se agachan bajo el bombo.",
+   "steps": {
+    "beat": {
+     "h": "Bombo y charles",
+     "t": "Un bombo recto y un charles abierto entre los tiempos. Baja los dos enseguida: el charles a 65 y el bombo a 75. Los acordes necesitan sitio, y es más fácil dejarlo ahora que recuperarlo luego."
+    },
+    "chord": {
+     "h": "El acorde",
+     "t": "`S3` ya tiene el motor `CHORDS`. `CHORD` 41 es un menor con séptima. `INVERSION` 55 lo reparte así: si bemol, do, mi bemol, sol, todo entre 230 y 400 Hz. Ahí el acorde es cálido y todavía no está turbio."
+    },
+    "stab": {
+     "h": "El golpe y su sitio",
+     "t": "`ATTACK` 0, `DECAY` 300, `SUSTAIN` 0: el acorde pega y libera el espacio al momento. Pasos 4, 7, 12 y 15. Ninguno cae con el bombo, así que tiran de él en vez de empujarlo."
+    },
+    "sour": {
+     "h": "En paralelo",
+     "t": "Baja los dos últimos acordes a la bemol, cuatro clics. El motor ha movido las cuatro notas en bloque y han salido si y sol bemol, que no están en la escala de do menor natural. Para un sample oscuro de Detroit vale; para una canción queda agrio."
+    },
+    "move": {
+     "h": "Como un pianista",
+     "t": "Mantén el paso y bloquéale `CHORD` 85, un mayor con séptima. Ahora son la bemol, do, mi bemol y sol, todas de casa. `INVERSION` 60 las coloca junto al acorde anterior. Tres notas no se han movido y una ha bajado un tono."
+    },
+    "root": {
+     "h": "La raíz",
+     "t": "Sin bajo el oído no sabe que la armonía ha cambiado. La página `SUB`, `LEVEL` 60, la onda `TRIANGLE`: bajo la primera pareja aparece un do, 65 Hz; bajo la segunda, un la bemol, 52. Una perilla ha hecho el trabajo de una pista de bajo."
+    },
+    "filter": {
+     "h": "Clic y calor",
+     "t": "`LADDER`, `CUTOFF` 1.2K, `RESONANCE` 20, y `ENV AMT` +20 lo abre un instante en el ataque. El golpe es claro, la cola redonda, y el charles ya no tiene con quién discutir."
+    },
+    "pump": {
+     "h": "Respiración",
+     "t": "Un sidechain desde `D1`, `RELEASE` 150 ms. Los golpes caen entre bombos y no los toca, pero las colas que quedan bajo un bombo se agachan unos 5 dB. Una sala con `AMOUNT` 25 pega los golpes entre sí."
+    },
+    "save": {"h": "Nivel y guardar", "t": "Hemos bajado cosas todo el rato, así que sobra margen: `GAIN` a tope, +12. Para y guarda."}
+   },
+   "mistakes": ["Has girado `CHORD` y han cambiado los cuatro acordes. Hay que mantener el paso mientras giras: entonces es un bloqueo; si no, es el sonido de la pista.", "El acorde zumba. Lo más probable es que esté una octava demasiado abajo, con cuatro notas apretadas donde debería ir el bajo. Devuélvelo a 200–400 Hz y deja los graves a la raíz.", "Los golpes se funden en un pad continuo. Comprueba `SUSTAIN`: 0, no 70."],
+   "more": ["`CHORD` 50 para toda la pista: la primera pareja gana una novena y se vuelve más suave. Los bloqueos de la segunda se quedan.", "`SWING` 56 %: los acordes de los pasos pares llegan un poco tarde y el patrón empieza a balancearse.", "Quita los bloqueos de `CHORD` y deja los acordes en paralelo, pero pon `CUTOFF` 500 y `ECHO`. Lo que sonaba agrio encaja de maravilla en el dub techno."],
+   "takes": {"sour": "Movido en bloque", "move": "Se mueve una nota", "result": "Después de la lección"}
+  }
+ }
+}

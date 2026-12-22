@@ -1,0 +1,214 @@
+{
+ "n": 20,
+ "level": 2,
+ "minutes": 20,
+ "hard": 3,
+ "bpm": 124,
+ "key": "D minor",
+ "from": null,
+ "steps": [
+  {
+   "id": "role",
+   "do": ["[HOME] W7 = PATTERN 7", "K1 +4 = TEMPO 124", "SELECT +4 = D1 KICK", "PRESET +7 = PRESET I HIRNYK", "SEQ = STEP ON", "W1 W5 W9 W13 = STEP 13 C2", "B7 = D3 HI-HAT", "PRESET +5 = PRESET C SPIRNE", "W3 W7 W11 W15 = STEP 15 C4", "SEQ SEQ = STEP OFF", "SELECT -6 = S1 WAVESHAPE", "OCT- = OCTAVE -1", "[W6] wait 700", "SEQ = STEP ON", "W1 W4 W7 W10 W12 W15 = STEP 15 D3", "[W7] K1 +3 = NOTE F3", "[W12] K1 -2 = NOTE C3", "[W15] K1 +12 = NOTE D4", "PLAY = PLAY", "wait 2 bars"]
+  },
+  {"id": "wave", "do": ["EDIT = PAGE OSC, 1 OF 8", "K3 -50 = CURVE 25", "K1 +15 = FOLD 80", "wait 2 bars"]},
+  {"id": "shape", "do": ["ENV = PAGE ENV, 1 OF 2", "K1 -10 = ATTACK 0", "K2 -35 = DECAY 300", "K3 -22 = RELEASE 320", "K4 -70 = SUSTAIN 0", "wait 2 bars"]},
+  {"id": "filter", "do": ["[EDIT] SELECT +2 = PAGE FILTER, 3 OF 8", "K3 +3 = TYPE LADDER", "K1 -70 = CUTOFF 156", "K2 +30 = RESONANCE 30", "K4 +40 = ENV AMT +40", "shot", "wait 2 bars"]},
+  {"id": "alive", "do": ["[EDIT] SELECT +1 = PAGE FLT MOD, 4 OF 8", "K2 +100 = KEY TRACK 100", "K3 +30 = VEL 60", "SEQ = PAGE SEQ, 1 OF 4", "[W4] K2 -40 = VELOCITY 60", "[W10] K2 -50 = VELOCITY 50", "[W12] K2 -30 = VELOCITY 70", "wait 2 bars"]},
+  {"id": "dirt", "do": ["[EDIT] SELECT +1 = PAGE CHARACTER, 5 OF 8", "K1 +50 = DRIVE 50", "K2 +1 = TYPE TUBE", "wait 2 bars"]},
+  {"id": "store", "do": ["PLAY = STOP", "[SAVE] SELECT +1 W1 = PRESET SAVED"]},
+  {"id": "again", "do": ["SEQ SEQ SEQ = STEP OFF", "SELECT +1 = S2 VA VCF", "OCT- = OCTAVE -2", "ALGORITHM +9 = ALGO WAVESHAPE", "PRESET -1 = PRESET ANDRIIVKA", "shot", "[W6] wait 700", "SEQ = STEP ON", "W3 W8 W11 W16 = STEP 16 D2", "PLAY = PLAY", "wait 2 bars"]},
+  {"id": "save", "do": ["[FX] SELECT +3 = PAGE MASTER, 4 OF 6", "K4 +12 = GAIN +6 DB", "PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {"init": {"after": "role", "bars": 2}, "ready": {"after": "dirt", "bars": 2}, "result": {"after": "save", "bars": 4}},
+ "compare": [["init", "ready"]],
+ "screen_words": ["USER"],
+ "tries": [
+  {"after": "dirt", "do": ["[SAVE] W1 = PRESET QUEUED STOP TO SAVE", "PLAY = STOP"]},
+  {"after": "store", "do": ["[SAVE] SELECT +2 = PRESET NOT SAVED"]},
+  {"after": "save", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B1 = S1 WAVESHAPE", "LFO = PAGE MOD", "K2 +25 = LFO DEPTH 25", "K3 +3 = LFO DEST CUTOFF"]},
+  {"after": "again", "do": ["SEL = PAGE MIXER, 1 OF 5", "K1 -10 = VOL S2 90"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Власний пресет з нуля",
+   "short": "Від чистого INIT до свого звуку в пам'яті, який другою доріжкою одразу стає басом.",
+   "goal": "Зробити на `WAVESHAPE` короткий брудний звук, зберегти його у свою комірку, знайти в списку й поставити на іншу доріжку.",
+   "lead": "Навмання крутити можна вічно. Швидше виходить, коли знаєш, яку роботу звук робитиме, і йдеш по порядку: хвиля, обвідна, фільтр, відгук на гру, бруд. Наша робота така: темний короткий удар, який потягне і риф, і бас.",
+   "result": "У пам'яті лежить твій перший пресет. Він грає риф на `S1` і той самий бас октавою нижче на `S2`, і обидва звучать як одна родина.",
+   "steps": {
+    "role": {
+     "h": "Спочатку робота",
+     "t": "Пресет роблять не в тиші, а там, де він працюватиме. Тому спершу бочка, хет і риф у ре мінорі на шість нот. `INIT` на `S1` поки що тягне їх рівно, ніби гудок. Послухай, чого бракує."
+    },
+    "wave": {
+     "h": "Хвиля",
+     "t": "`WAVESHAPE` бере просту хвилю і складає її, як папір. `CURVE` 25 лишає хороший низ, `FOLD` 80 загинає верхівки, і з'являються обертони. Це матеріал: зайве потім зріже фільтр, а от чого немає, він не додасть."
+    },
+    "shape": {
+     "h": "Форма",
+     "t": "`ATTACK` 0, `DECAY` 300, `RELEASE` 320, `SUSTAIN` 0. Гудок став ударом, між нотами з'явилося повітря. У короткого звуку є місце в такті, довгий його займає весь."
+    },
+    "filter": {
+     "h": "Фільтр",
+     "t": "`LADDER`, `CUTOFF` аж 156 Гц, `RESONANCE` 30. Майже закрито, але `ENV AMT` +40 щоразу відчиняє його на атаці. Яскравий початок, темний хвіст: так і виходить щипок."
+    },
+    "alive": {
+     "h": "Щоб на ньому грати",
+     "t": "Звук, який однаковий завжди, ще не інструмент. `KEY TRACK` 100 веде фільтр за нотою, і октавою вище він не глухне. `VEL` 60 віддає фільтр силі удару. Познач слабкі ноти: 4 до 60, 10 до 50, 12 до 70. Вони стають тихішими й темнішими разом."
+    },
+    "dirt": {
+     "h": "Бруд",
+     "t": "`DRIVE` 50, тип `TUBE`: згладжує клацання й згущує середину. За гучністю готовий звук вийшов такий самий, як `INIT`, ми перевіряли вимірюванням. Отже, він кращий, а не просто гучніший."
+    },
+    "store": {
+     "h": "У комірку",
+     "t": "Зупини музику. Тримай [[SAVE]], відкриється сітка на 64 комірки. [[SELECT]] вибирає ім'я, у нас `ANDRIIVKA`, біла клавіша вибирає місце. Комірка 1 зайнята чимось потрібним? Візьми іншу: запис замінює без запитань."
+    },
+    "again": {
+     "h": "Знайти й поставити вдруге",
+     "t": "На `S2` вибери той самий рушій, `WAVESHAPE`. Твої звуки стоять у кінці його списку з міткою `USER`, тож один клац [[PRESET]] ліворуч. Октавою нижче це вже бас: кроки 3, 8, 11 і 16, саме там, де риф мовчить."
+    },
+    "save": {"h": "Гучність і збереження", "t": "`GAIN` +6, стоп. Це збереження вже для патерна: пресет у комірці, проєкт окремо."}
+   },
+   "mistakes": ["На екрані `PRESET QUEUED`. Музика ще грає, і FM-1 чекає тиші. Натисни [[PLAY]], і звук запишеться.", "`PRESET NOT SAVED`: ім'я вибрано, а [[SAVE]] відпущено без білої клавіші. Зроби ще раз і натисни комірку, не відпускаючи.", "Пресет на іншій доріжці звучить тихіше чи сухіше. Він пам'ятає звук, але не `VOL`, `SEND`, панораму й `VOICES`: це все в доріжки своє."],
+   "more": ["`LFO DEPTH` 25 на `CUTOFF`: удари перестануть бути однаковими. Збережи це в комірку 2, і з одного звуку вийде два.", "Візьми за раз одну ручку, посунь її сильно й збережи поруч. П'ять варіантів свого звуку корисніші за п'ятдесят чужих.", "Бас заважає рифу? `VOL` 90 на `S2`. Пресет від цього не зміниться."],
+   "takes": {"init": "`INIT`", "ready": "Готовий пресет", "result": "Риф і бас з одного звуку"}
+  },
+  "en": {
+   "title": "Your own preset from scratch",
+   "short": "From a bare INIT to a sound of your own in memory, which turns into a bass on a second track at once.",
+   "goal": "Make a short dirty sound on `WAVESHAPE`, save it in a slot of your own, find it in the list and put it on another track.",
+   "lead": "You can turn knobs at random for ever. It goes faster when you know what job the sound will do and walk in order: wave, envelope, filter, response to playing, dirt. Our job is this: a dark short hit that can carry both a riff and a bass.",
+   "result": "Your first preset is in memory. It plays a riff on `S1` and the bass an octave lower on `S2`, and the two sound like one family.",
+   "steps": {
+    "role": {
+     "h": "The job first",
+     "t": "A preset is made where it will work, not in silence. So first a kick, a hat and a riff of six notes in D minor. For now `INIT` on `S1` holds them flat, like a horn. Listen for what is missing."
+    },
+    "wave": {
+     "h": "The wave",
+     "t": "`WAVESHAPE` takes a simple wave and folds it like paper. `CURVE` 25 keeps a good low end, `FOLD` 80 bends the tips over, and overtones appear. This is raw material: the filter will cut what is too much, but it can't add what isn't there."
+    },
+    "shape": {
+     "h": "The shape",
+     "t": "`ATTACK` 0, `DECAY` 300, `RELEASE` 320, `SUSTAIN` 0. The horn has become a hit, and there is air between the notes. A short sound has a place in the bar, a long one takes the whole of it."
+    },
+    "filter": {
+     "h": "The filter",
+     "t": "`LADDER`, `CUTOFF` all the way down at 156 Hz, `RESONANCE` 30. Nearly shut, but `ENV AMT` +40 opens it on every attack. A bright start and a dark tail: that is what makes a pluck."
+    },
+    "alive": {
+     "h": "Something to play on",
+     "t": "A sound that is always the same is no instrument yet. `KEY TRACK` 100 leads the filter after the note, and an octave higher it doesn't go dull. `VEL` 60 hands the filter to the strength of the hit. Mark the weak notes: 4 to 60, 10 to 50, 12 to 70. They get quieter and darker at once."
+    },
+    "dirt": {
+     "h": "Dirt",
+     "t": "`DRIVE` 50 of the type `TUBE` rounds off the click and thickens the middle. The finished sound came out exactly as loud as `INIT`, we measured it. So it is better, not merely louder."
+    },
+    "store": {
+     "h": "Into a slot",
+     "t": "Stop the music. Hold [[SAVE]] and a grid of 64 slots opens. [[SELECT]] chooses a name, ours is `ANDRIIVKA`, a white key chooses the place. Is slot 1 taken by something you need? Use another one: saving replaces without asking."
+    },
+    "again": {
+     "h": "Find it and use it twice",
+     "t": "On `S2` choose the same engine, `WAVESHAPE`. Your sounds stand at the end of its list with the mark `USER`, so one click of [[PRESET]] to the left does it. An octave lower it is a bass: steps 3, 8, 11 and 16, just where the riff is silent."
+    },
+    "save": {"h": "Level and save", "t": "`GAIN` +6, stop. This save is for the pattern: the preset sits in its slot, the project is a thing apart."}
+   },
+   "mistakes": ["The screen says `PRESET QUEUED`. Music is still playing and the FM-1 waits for silence. Press [[PLAY]] and the sound will be written.", "`PRESET NOT SAVED`: a name was chosen, but [[SAVE]] was let go without a white key. Do it again and press the slot while you hold.", "On another track the preset is quieter or drier. It remembers the sound but not `VOL`, `SEND`, the pan or `VOICES`: every track has its own."],
+   "more": ["`LFO DEPTH` 25 on `CUTOFF`: the hits stop being all alike. Save that in slot 2, and one sound has become two.", "Take one knob at a time, move it a long way and save next door. Five versions of your own sound are worth more than fifty of somebody else's.", "Does the bass get in the riff's way? `VOL` 90 on `S2`. The preset doesn't change with it."],
+   "takes": {"init": "`INIT`", "ready": "The finished preset", "result": "A riff and a bass from one sound"}
+  },
+  "ru": {
+   "title": "Собственный пресет с нуля",
+   "short": "От чистого INIT до своего звука в памяти, который на второй дорожке сразу становится басом.",
+   "goal": "Сделать на `WAVESHAPE` короткий грязный звук, сохранить его в свою ячейку, найти в списке и поставить на другую дорожку.",
+   "lead": "Крутить наугад можно вечно. Быстрее выходит, когда знаешь, какую работу будет делать звук, и идёшь по порядку: волна, огибающая, фильтр, отклик на игру, грязь. Наша работа такая: тёмный короткий удар, который потянет и рифф, и бас.",
+   "result": "В памяти лежит твой первый пресет. Он играет рифф на `S1` и бас октавой ниже на `S2`, и оба звучат как одна семья.",
+   "steps": {
+    "role": {
+     "h": "Сначала работа",
+     "t": "Пресет делают не в тишине, а там, где он будет работать. Поэтому сначала бочка, хэт и рифф в ре миноре на шесть нот. `INIT` на `S1` пока тянет их ровно, как гудок. Послушай, чего не хватает."
+    },
+    "wave": {
+     "h": "Волна",
+     "t": "`WAVESHAPE` берёт простую волну и складывает её, как бумагу. `CURVE` 25 оставляет хороший низ, `FOLD` 80 загибает верхушки, и появляются обертоны. Это материал: лишнее потом срежет фильтр, а чего нет, он не добавит."
+    },
+    "shape": {
+     "h": "Форма",
+     "t": "`ATTACK` 0, `DECAY` 300, `RELEASE` 320, `SUSTAIN` 0. Гудок стал ударом, между нотами появился воздух. У короткого звука есть место в такте, длинный занимает его весь."
+    },
+    "filter": {
+     "h": "Фильтр",
+     "t": "`LADDER`, `CUTOFF` аж 156 Гц, `RESONANCE` 30. Почти закрыто, но `ENV AMT` +40 каждый раз открывает его на атаке. Яркое начало, тёмный хвост: так и получается щипок."
+    },
+    "alive": {
+     "h": "Чтобы на нём играть",
+     "t": "Звук, который всегда одинаков, ещё не инструмент. `KEY TRACK` 100 ведёт фильтр за нотой, и октавой выше он не глохнет. `VEL` 60 отдаёт фильтр силе удара. Отметь слабые ноты: 4 до 60, 10 до 50, 12 до 70. Они становятся тише и темнее сразу."
+    },
+    "dirt": {
+     "h": "Грязь",
+     "t": "`DRIVE` 50, тип `TUBE`: сглаживает щелчок и сгущает середину. По громкости готовый звук вышел таким же, как `INIT`, мы проверили измерением. Значит, он лучше, а не просто громче."
+    },
+    "store": {
+     "h": "В ячейку",
+     "t": "Останови музыку. Держи [[SAVE]], откроется сетка на 64 ячейки. [[SELECT]] выбирает имя, у нас `ANDRIIVKA`, белая клавиша выбирает место. Ячейка 1 занята чем-то нужным? Возьми другую: запись заменяет без вопросов."
+    },
+    "again": {
+     "h": "Найти и поставить второй раз",
+     "t": "На `S2` выбери тот же движок, `WAVESHAPE`. Твои звуки стоят в конце его списка с меткой `USER`, так что один щелчок [[PRESET]] влево. Октавой ниже это уже бас: шаги 3, 8, 11 и 16, ровно там, где рифф молчит."
+    },
+    "save": {"h": "Громкость и сохранение", "t": "`GAIN` +6, стоп. Это сохранение уже для паттерна: пресет в ячейке, проект отдельно."}
+   },
+   "mistakes": ["На экране `PRESET QUEUED`. Музыка ещё играет, и FM-1 ждёт тишины. Нажми [[PLAY]], и звук запишется.", "`PRESET NOT SAVED`: имя выбрано, а [[SAVE]] отпущен без белой клавиши. Сделай ещё раз и нажми ячейку, не отпуская.", "На другой дорожке пресет звучит тише или суше. Он помнит звук, но не `VOL`, `SEND`, панораму и `VOICES`: это всё у дорожки своё."],
+   "more": ["`LFO DEPTH` 25 на `CUTOFF`: удары перестанут быть одинаковыми. Сохрани это в ячейку 2, и из одного звука получится два.", "Бери за раз одну ручку, сдвинь её сильно и сохрани рядом. Пять вариантов своего звука полезнее пятидесяти чужих.", "Бас мешает риффу? `VOL` 90 на `S2`. Пресет от этого не изменится."],
+   "takes": {"init": "`INIT`", "ready": "Готовый пресет", "result": "Рифф и бас из одного звука"}
+  },
+  "es": {
+   "title": "Tu propio preset desde cero",
+   "short": "De un INIT pelado a un sonido tuyo en la memoria, que en una segunda pista se convierte en bajo al momento.",
+   "goal": "Hacer con `WAVESHAPE` un sonido corto y sucio, guardarlo en una ranura tuya, encontrarlo en la lista y ponerlo en otra pista.",
+   "lead": "Girar perillas al azar puede durar para siempre. Se va más rápido cuando sabes qué trabajo hará el sonido y sigues un orden: onda, envolvente, filtro, respuesta al tocar, suciedad. Nuestro trabajo es este: un golpe corto y oscuro que pueda llevar tanto un riff como un bajo.",
+   "result": "Tu primer preset está en la memoria. Toca un riff en `S1` y el bajo una octava más abajo en `S2`, y los dos suenan a la misma familia.",
+   "steps": {
+    "role": {
+     "h": "Primero el trabajo",
+     "t": "Un preset no se hace en silencio, se hace donde va a trabajar. Por eso primero un bombo, un charles y un riff de seis notas en re menor. De momento `INIT` en `S1` las aguanta planas, como una bocina. Escucha qué le falta."
+    },
+    "wave": {
+     "h": "La onda",
+     "t": "`WAVESHAPE` toma una onda sencilla y la dobla como si fuera papel. `CURVE` 25 deja unos buenos graves, `FOLD` 80 dobla las puntas y aparecen armónicos. Es la materia prima: lo que sobre lo cortará el filtro, pero lo que no hay no lo puede añadir."
+    },
+    "shape": {
+     "h": "La forma",
+     "t": "`ATTACK` 0, `DECAY` 300, `RELEASE` 320, `SUSTAIN` 0. La bocina se ha vuelto un golpe y entre las notas hay aire. Un sonido corto tiene su sitio en el compás; uno largo lo ocupa entero."
+    },
+    "filter": {
+     "h": "El filtro",
+     "t": "`LADDER`, `CUTOFF` nada menos que a 156 Hz, `RESONANCE` 30. Casi cerrado, pero `ENV AMT` +40 lo abre en cada ataque. Un comienzo brillante y una cola oscura: así se hace un sonido punteado."
+    },
+    "alive": {
+     "h": "Para poder tocarlo",
+     "t": "Un sonido que siempre es igual todavía no es un instrumento. `KEY TRACK` 100 lleva el filtro detrás de la nota, y una octava más arriba no se apaga. `VEL` 60 le entrega el filtro a la fuerza del golpe. Marca las notas débiles: la 4 a 60, la 10 a 50, la 12 a 70. Se vuelven más flojas y más oscuras a la vez."
+    },
+    "dirt": {
+     "h": "Suciedad",
+     "t": "`DRIVE` 50 de tipo `TUBE` redondea el clic y espesa los medios. El sonido terminado ha quedado igual de fuerte que `INIT`, lo hemos medido. O sea, es mejor, no solo más fuerte."
+    },
+    "store": {
+     "h": "A una ranura",
+     "t": "Para la música. Mantén [[SAVE]] y se abre una rejilla de 64 ranuras. [[SELECT]] elige el nombre, el nuestro es `ANDRIIVKA`, y una tecla blanca elige el sitio. ¿La ranura 1 ya tiene algo que necesitas? Usa otra: al guardar se reemplaza sin preguntar."
+    },
+    "again": {
+     "h": "Encontrarlo y usarlo otra vez",
+     "t": "En `S2` elige el mismo motor, `WAVESHAPE`. Tus sonidos están al final de su lista con la marca `USER`, así que basta un clic de [[PRESET]] a la izquierda. Una octava más abajo ya es un bajo: pasos 3, 8, 11 y 16, justo donde el riff calla."
+    },
+    "save": {"h": "Nivel y guardar", "t": "`GAIN` +6, para. Este guardado es para el patrón: el preset está en su ranura, el proyecto va aparte."}
+   },
+   "mistakes": ["En la pantalla pone `PRESET QUEUED`. La música sigue sonando y la FM-1 espera el silencio. Pulsa [[PLAY]] y el sonido se guardará.", "`PRESET NOT SAVED`: has elegido un nombre, pero has soltado [[SAVE]] sin pulsar una tecla blanca. Repítelo y pulsa la ranura sin soltar.", "En otra pista el preset suena más flojo o más seco. Recuerda el sonido, pero no `VOL`, `SEND`, el panorama ni `VOICES`: eso es de cada pista."],
+   "more": ["`LFO DEPTH` 25 en `CUTOFF`: los golpes dejan de ser todos iguales. Guárdalo en la ranura 2 y de un sonido salen dos.", "Toma una sola perilla cada vez, muévela mucho y guarda al lado. Cinco versiones de tu sonido valen más que cincuenta ajenas.", "¿El bajo estorba al riff? `VOL` 90 en `S2`. El preset no cambia por eso."],
+   "takes": {"init": "`INIT`", "ready": "El preset terminado", "result": "Riff y bajo de un solo sonido"}
+  }
+ }
+}

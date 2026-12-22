@@ -1,0 +1,225 @@
+{
+ "n": 11,
+ "level": 2,
+ "minutes": 15,
+ "hard": 2,
+ "bpm": 128,
+ "key": "G minor",
+ "from": null,
+ "steps": [
+  {
+   "id": "ground",
+   "do": ["[HOME] W7 = PATTERN 7", "K1 +8 = TEMPO 128", "SELECT +4 = D1 KICK", "PRESET +1 = PRESET INIT", "SEQ = STEP ON", "W1 W5 W9 W13 = STEP 13 C2", "SEQ SEQ = STEP OFF", "PLAY = PLAY"]
+  },
+  {"id": "body", "do": ["EDIT = PAGE DRUM, 1 OF 4", "K1 -10 = TUNE -5", "EDIT = PAGE SHAPE, 2 OF 4", "K1 -75 = PUNCH 0", "K2 -75 = SWEEP 0", "wait 2 bars"]},
+  {"id": "punch", "do": ["K1 +70 = PUNCH 70", "wait 2 bars", "K2 +60 = SWEEP 60"]},
+  {"id": "drive", "do": ["K3 +70 = DRIVE 70", "wait 2 bars", "shot"]},
+  {"id": "click", "do": ["EDIT = PAGE CLICK, 3 OF 4", "K1 +50 = CLICK 50", "wait 2 bars"]},
+  {
+   "id": "bass",
+   "do": ["SELECT -3 = S2 VA VCF", "OCT- = OCTAVE -1", "PRESET +6 = PRESET I MAIORSK", "W2", "SEQ = STEP ON", "W3 W4 W7 W8 W11 W12 W15 W16 = STEP 16 G2", "[W15] K1 -2 = NOTE F2", "[W16] K1 +3 = NOTE A#2"]
+  },
+  {"id": "room", "do": ["B5 = D1 KICK", "[EDIT] SELECT -2 = PAGE DRUM, 1 OF 4", "K2 -12 = DECAY 38", "shot"]},
+  {
+   "id": "mix",
+   "do": ["SEQ = PAGE SEQ, 1 OF 4", "B7 = D3 HI-HAT", "PRESET +7 = PRESET I SPIRNE", "W3 W7 W11 W15 = STEP 15 C4", "SEL = PAGE MIXER, 1 OF 5", "K1 -20 = VOL D3 80", "SELECT -2 = D1 KICK", "K1 -42 = VOL D1 58", "[FX] SELECT +3 = PAGE MASTER, 4 OF 6", "K4 +22 = GAIN +11 DB"]
+  },
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {"body": {"after": "body", "bars": 2}, "kick": {"after": "click", "bars": 2}, "long": {"after": "bass", "bars": 2}, "result": {"after": "save", "bars": 4}},
+ "compare": [["body", "kick"]],
+ "tries": [
+  {"after": "drive", "do": ["K3 +30 = DRIVE 100"]},
+  {"after": "room", "do": ["K1 +4 = TUNE -3"]},
+  {
+   "after": "save",
+   "do": ["B5 = D1 KICK", "SEQ SEQ = D1 STEPS", "[SAVE] W1 = PRESET SAVED", "ALGORITHM +1 = ALGO SYN KICK", "[EDIT] SELECT -4 = PAGE DRUM, 1 OF 4", "K3 +15 = TONE 80", "EDIT = PAGE SHAPE, 2 OF 4", "K2 -27 = SWEEP 48"]
+  }
+ ],
+ "text": {
+  "uk": {
+   "title": "Потужна аналогова бочка",
+   "short": "Синусоїда, яку вдарили: шість ручок перетворюють тихий гул на бочку, що тримає трек.",
+   "goal": "Зібрати бочку на моделі `KICK` від голого тіла до готового удару, настроїти її в соль і звільнити місце для баса.",
+   "lead": "Аналогова бочка влаштована просто: коло, яке дзвенить на одній ноті, і поштовх, що його заводить. Уся вага сидить в одній низькій частоті, тому гучності тут не досить. Удар роблять рух висоти, сатурація й короткий клац на початку, і кожен із них має свою ручку.",
+   "result": "Бочка на ноті соль, 49 Гц, коротка, щільна, з клацом, який чути й на телефоні. Бас грає октавою вище, 98 Гц, саме тоді, коли бочка вже стихла: у кожного свій поверх і свій час.",
+   "steps": {
+    "ground": {
+     "h": "Чистий початок",
+     "t": "Порожній сьомий патерн, 128 BPM. `INIT` дає модель `KICK` без прикрас, чотири рівні долі. Нехай грає: на клавішах барабан звучить висотою клавіші, а в патерні своєю нотою, тож настроюють його тільки в патерні."
+    },
+    "body": {
+     "h": "Голе тіло на своїй ноті",
+     "t": "`TUNE` −5, два клацання на півтон: було до, 65 Гц, стало соль, 49. Нижче 45 Гц більшість колонок уже мовчить, а соль іще чути майже скрізь, де є сабвуфер. Тоді `PUNCH` і `SWEEP` на нуль. Лишився м'який поштовх і гул, майже чиста синусоїда. Таку бочку ніхто не помітить, і починати з неї зручно."
+    },
+    "punch": {
+     "h": "Удар",
+     "t": "`PUNCH` 70 підкидає висоту на першу мить, і в бочки з'являються груди: середній рівень росте на 13 дБ, а пік лише на 4. `SWEEP` 60 веде ноту трохи згори вниз, на півтора півтону за десяту частку секунди. Гул стає ударом."
+    },
+    "drive": {
+     "h": "Вага",
+     "t": "`DRIVE` 70. Верхівки хвилі зрізано, тіло набрякло: ще 11 дБ середнього рівня проти 6 дБ піка. Бочка тепер щільна, наче її грають через добрий старий пульт.",
+     "tip": "Разом із тілом виріс і хвіст. Запам'ятай це, воно ще озветься."
+    },
+    "click": {
+     "h": "Клац",
+     "t": "Над 200 Гц у цій бочці майже порожньо, а телефон нижче й не грає. `CLICK` 50 додає коротке цокання біля 2 кГц. На великих колонках воно каже, коли саме вдарило."
+    },
+    "bass": {
+     "h": "Сусід",
+     "t": "Бас `I MAIORSK` стає на соль октавою вище за бочку і грає третю та четверту шістнадцяті кожної долі. Наприкінці фа й сі-бемоль тягнуть коло назад. Прислухайся: під першою нотою баса ще гуде бочка."
+    },
+    "room": {
+     "h": "Скільки їй жити",
+     "t": "Це той самий хвіст, який розігнав `DRIVE`. Коли вступає бас, він на 17 дБ гучніший, ніж був без сатурації. `DECAY` 38 забирає 14 із них, а удар лишається тим самим."
+    },
+    "mix": {
+     "h": "Постав на місце",
+     "t": "Хет між долями, `VOL` 80. Бочку опусти аж до 58: після `DRIVE` вона гучніша за все інше разом. Гучність повертає `GAIN` +11 дБ, коли баланс уже є."
+    },
+    "save": {"h": "Збережи", "t": "Зупини й збережи. Цю бочку можна носити з собою: як зробити з неї пресет, написано в дослідах."}
+   },
+   "mistakes": ["Бочка гуде під басом. Спершу скороти `DECAY`, а вже потім берись за гучність баса.", "`DRIVE` на 100, і бочка стала пласка. Різниця між піком і середнім рівнем падає до 4 дБ: це вже гул із перервами. Вертайся на 60–70.", "Бас в іншій тональності, а бочка лишилася на соль. Два клацання `TUNE` на кожен півтон."],
+   "more": ["Перенеси все в ля: `TUNE` −3, а ноти баса на тон вище.", "Збережи бочку в свій слот: зупини патерн, затисни [[SAVE]] і натисни першу білу клавішу. Екран скаже `PRESET SAVED`.", "Тоді поверни [[ALGORITHM]] праворуч: `SYN KICK` візьме твої `TUNE`, `DECAY` і `CLICK`. Постав `TONE` 80, `SWEEP` 48 і порівняй: ця модель коротша й має більше тіла біля 100 Гц."],
+   "takes": {"body": "Голе тіло на соль", "kick": "Готова бочка", "long": "Бас і довгий хвіст", "result": "Після уроку"}
+  },
+  "en": {
+   "title": "A heavy analog kick",
+   "short": "A sine that gets hit: six knobs turn a quiet hum into a kick that holds a track up.",
+   "goal": "Build a kick on the `KICK` model from its bare body to a finished hit, tune it to G and clear a place for the bass.",
+   "lead": "An analogue kick is a simple thing: a circuit that rings on one note and a push that sets it going. All its weight sits in one low frequency, so volume alone won't do. The hit comes from a moving pitch, saturation and a short click in front, and each has a knob of its own.",
+   "result": "A kick on G, 49 Hz, short, dense, with a click you can hear on a phone. The bass plays an octave higher, at 98 Hz, and only once the kick has died down: each has its own floor and its own time.",
+   "steps": {
+    "ground": {
+     "h": "A clean start",
+     "t": "The empty pattern 7, 128 BPM. `INIT` is the `KICK` model with nothing on it, four even beats. Keep it running: a key plays a drum at the key's pitch, a pattern plays it at its own note, so a drum is only ever tuned in a pattern."
+    },
+    "body": {
+     "h": "The bare body, on its note",
+     "t": "`TUNE` −5, two clicks a semitone: it was C, 65 Hz, now it is G, 49. Under 45 Hz most speakers have gone quiet; a G still comes out of nearly anything with a subwoofer. Then `PUNCH` and `SWEEP` to zero. What is left is a soft push and a hum, nearly a pure sine. Nobody would notice this kick, which makes it a good place to begin."
+    },
+    "punch": {
+     "h": "The punch",
+     "t": "`PUNCH` 70 throws the pitch up for the first instant, and the kick gets a chest: the average level rises by 13 dB, the peak by only 4. `SWEEP` 60 brings the note in from slightly above, a semitone and a half in a tenth of a second. The hum has become a hit."
+    },
+    "drive": {
+     "h": "Weight",
+     "t": "`DRIVE` 70. The tops of the wave are shaved off and the body swells: 11 dB more on average for 6 dB of peak. Now it is dense, as if it came through a good old desk.",
+     "tip": "The tail has grown along with the body. Remember that, it will be back."
+    },
+    "click": {
+     "h": "The click",
+     "t": "Above 200 Hz this kick is almost empty, and a phone plays nothing lower. `CLICK` 50 adds a short tick near 2 kHz. On big speakers it tells you exactly when the kick landed."
+    },
+    "bass": {
+     "h": "The neighbour",
+     "t": "The bass `I MAIORSK` sits on G an octave above the kick and plays the third and fourth sixteenths of every beat. At the end F and B flat pull the loop round. Listen closely: under the bass's first note the kick is still humming."
+    },
+    "room": {
+     "h": "How long it lives",
+     "t": "That is the tail `DRIVE` blew up. Where the bass comes in, it is 17 dB louder than it was without saturation. `DECAY` 38 takes 14 of those back, and the hit stays as it was."
+    },
+    "mix": {
+     "h": "Put it in its place",
+     "t": "A hat between the beats, `VOL` 80. Bring the kick all the way down to 58: after `DRIVE` it is louder than the rest put together. `GAIN` +11 dB gives the loudness back, now that there is a balance to lift."
+    },
+    "save": {"h": "Save it", "t": "Stop and save. This kick can travel with you: the experiments below show how to make it a preset."}
+   },
+   "mistakes": ["The kick hums under the bass. Shorten `DECAY` first, and only then touch the bass's volume.", "`DRIVE` at 100 and the kick has gone flat. The gap between peak and average falls to 4 dB: that is a hum with breaks in it. Go back to 60–70.", "The bass is in another key and the kick stayed on G. Two clicks of `TUNE` for every semitone."],
+   "more": ["Move it all to A: `TUNE` −3, and the bass notes up a tone.", "Save the kick in a slot of your own: stop the pattern, hold [[SAVE]] and press the first white key. The screen says `PRESET SAVED`.", "Then turn [[ALGORITHM]] right: `SYN KICK` takes over your `TUNE`, `DECAY` and `CLICK`. Set `TONE` 80 and `SWEEP` 48 and compare: this model is shorter and has more body around 100 Hz."],
+   "takes": {"body": "The bare body on G", "kick": "The finished kick", "long": "The bass and a long tail", "result": "After the lesson"}
+  },
+  "ru": {
+   "title": "Мощная аналоговая бочка",
+   "short": "Синусоида, которую ударили: шесть ручек превращают тихий гул в бочку, на которой держится трек.",
+   "goal": "Собрать бочку на модели `KICK` от голого тела до готового удара, настроить её в соль и освободить место для баса.",
+   "lead": "Аналоговая бочка устроена просто: контур, который звенит на одной ноте, и толчок, который его заводит. Весь вес сидит в одной низкой частоте, поэтому одной громкостью не обойтись. Удар делают движение высоты, сатурация и короткий щелчок в начале, и у каждого своя ручка.",
+   "result": "Бочка на ноте соль, 49 Гц, короткая, плотная, со щелчком, который слышно и на телефоне. Бас играет октавой выше, 98 Гц, как раз когда бочка уже стихла: у каждого свой этаж и своё время.",
+   "steps": {
+    "ground": {
+     "h": "Чистое начало",
+     "t": "Пустой седьмой паттерн, 128 BPM. `INIT` даёт модель `KICK` без украшений, четыре ровные доли. Пусть играет: на клавишах барабан звучит высотой клавиши, а в паттерне своей нотой, поэтому настраивают его только в паттерне."
+    },
+    "body": {
+     "h": "Голое тело на своей ноте",
+     "t": "`TUNE` −5, два щелчка на полутон: было до, 65 Гц, стало соль, 49. Ниже 45 Гц большинство колонок уже молчит, а соль ещё слышно почти везде, где есть сабвуфер. Затем `PUNCH` и `SWEEP` в ноль. Остался мягкий толчок и гул, почти чистая синусоида. Такую бочку никто не заметит, и начинать с неё удобно."
+    },
+    "punch": {
+     "h": "Удар",
+     "t": "`PUNCH` 70 подбрасывает высоту на первое мгновение, и у бочки появляется грудь: средний уровень растёт на 13 дБ, а пик всего на 4. `SWEEP` 60 подводит ноту чуть сверху, полтора полутона за десятую долю секунды. Гул стал ударом."
+    },
+    "drive": {
+     "h": "Вес",
+     "t": "`DRIVE` 70. Верхушки волны срезаны, тело разбухло: ещё 11 дБ среднего уровня против 6 дБ пика. Теперь бочка плотная, будто её играют через хороший старый пульт.",
+     "tip": "Вместе с телом вырос и хвост. Запомни это, он ещё напомнит о себе."
+    },
+    "click": {
+     "h": "Щелчок",
+     "t": "Выше 200 Гц в этой бочке почти пусто, а телефон ниже и не играет. `CLICK` 50 добавляет короткое цоканье около 2 кГц. На больших колонках оно говорит, когда именно ударило."
+    },
+    "bass": {
+     "h": "Сосед",
+     "t": "Бас `I MAIORSK` встаёт на соль октавой выше бочки и играет третью и четвёртую шестнадцатые каждой доли. В конце фа и си-бемоль тянут круг обратно. Прислушайся: под первой нотой баса ещё гудит бочка."
+    },
+    "room": {
+     "h": "Сколько ей жить",
+     "t": "Это тот самый хвост, который разогнал `DRIVE`. Когда вступает бас, он на 17 дБ громче, чем был без сатурации. `DECAY` 38 забирает 14 из них, а удар остаётся прежним."
+    },
+    "mix": {
+     "h": "Поставь на место",
+     "t": "Хэт между долями, `VOL` 80. Бочку опусти аж до 58: после `DRIVE` она громче всего остального вместе. Громкость возвращает `GAIN` +11 дБ, когда баланс уже есть."
+    },
+    "save": {"h": "Сохрани", "t": "Останови и сохрани. Эту бочку можно носить с собой: как сделать из неё пресет, написано в опытах."}
+   },
+   "mistakes": ["Бочка гудит под басом. Сначала укороти `DECAY`, а уже потом берись за громкость баса.", "`DRIVE` на 100, и бочка стала плоской. Разница между пиком и средним уровнем падает до 4 дБ: это уже гул с перерывами. Вернись на 60–70.", "Бас в другой тональности, а бочка осталась на соль. Два щелчка `TUNE` на каждый полутон."],
+   "more": ["Перенеси всё в ля: `TUNE` −3, а ноты баса на тон выше.", "Сохрани бочку в свой слот: останови паттерн, зажми [[SAVE]] и нажми первую белую клавишу. Экран скажет `PRESET SAVED`.", "Потом поверни [[ALGORITHM]] вправо: `SYN KICK` возьмёт твои `TUNE`, `DECAY` и `CLICK`. Поставь `TONE` 80, `SWEEP` 48 и сравни: эта модель короче, и тела около 100 Гц в ней больше."],
+   "takes": {"body": "Голое тело на соль", "kick": "Готовая бочка", "long": "Бас и длинный хвост", "result": "После урока"}
+  },
+  "es": {
+   "title": "Un bombo analógico con peso",
+   "short": "Una senoide a la que le dan un golpe: seis mandos convierten un zumbido en un bombo que sostiene el tema.",
+   "goal": "Construir un bombo con el modelo `KICK`, desde el cuerpo desnudo hasta el golpe terminado, afinarlo en sol y dejarle sitio al bajo.",
+   "lead": "Un bombo analógico es algo sencillo: un circuito que resuena en una nota y un empujón que lo pone en marcha. Todo su peso está en una sola frecuencia grave, así que con volumen no basta. El golpe lo hacen un tono que se mueve, la saturación y un clic corto al principio, y cada cosa tiene su mando.",
+   "result": "Un bombo en sol, 49 Hz, corto, denso, con un clic que se oye hasta en el móvil. El bajo toca una octava más arriba, a 98 Hz, y solo cuando el bombo ya se ha apagado: cada uno tiene su piso y su momento.",
+   "steps": {
+    "ground": {
+     "h": "Empezar en limpio",
+     "t": "El patrón 7, vacío, a 128 BPM. `INIT` es el modelo `KICK` sin adornos, cuatro tiempos iguales. Déjalo sonar: desde una tecla la percusión suena a la altura de la tecla, y en el patrón a su propia nota, así que solo se afina con el patrón en marcha."
+    },
+    "body": {
+     "h": "El cuerpo desnudo, en su nota",
+     "t": "`TUNE` −5, dos clics por semitono: era un do, 65 Hz, y ahora es un sol, 49. Por debajo de 45 Hz casi todos los altavoces callan; un sol todavía sale de casi cualquier equipo con subwoofer. Luego `PUNCH` y `SWEEP` a cero. Queda un empujón blando y un zumbido, casi una senoide pura. Un bombo así no lo nota nadie, y por eso es un buen punto de partida."
+    },
+    "punch": {
+     "h": "La pegada",
+     "t": "`PUNCH` 70 lanza el tono hacia arriba en el primer instante y al bombo le sale pecho: el nivel medio sube 13 dB y el pico solo 4. `SWEEP` 60 hace llegar la nota desde un poco más arriba, semitono y medio en una décima de segundo. El zumbido ya es un golpe."
+    },
+    "drive": {
+     "h": "El peso",
+     "t": "`DRIVE` 70. Las crestas de la onda quedan recortadas y el cuerpo se hincha: otros 11 dB de media por 6 dB de pico. Ahora es denso, como si pasara por una buena mesa antigua.",
+     "tip": "Con el cuerpo ha crecido también la cola. Acuérdate, que volverá."
+    },
+    "click": {
+     "h": "El clic",
+     "t": "Por encima de 200 Hz este bombo está casi vacío, y un móvil no reproduce nada más grave. `CLICK` 50 añade un chasquido corto cerca de 2 kHz. En altavoces grandes te dice en qué momento exacto ha caído el golpe."
+    },
+    "bass": {
+     "h": "El vecino",
+     "t": "El bajo `I MAIORSK` se pone en sol, una octava por encima del bombo, y toca la tercera y la cuarta semicorchea de cada tiempo. Al final, fa y si bemol tiran del bucle hacia el principio. Escucha con atención: bajo la primera nota del bajo todavía zumba el bombo."
+    },
+    "room": {
+     "h": "Cuánto debe durar",
+     "t": "Es la cola que ha hinchado `DRIVE`. Cuando entra el bajo, suena 17 dB más fuerte que sin saturación. `DECAY` 38 recupera 14 de esos decibelios y el golpe se queda como estaba."
+    },
+    "mix": {
+     "h": "Ponlo en su sitio",
+     "t": "Un charles entre los tiempos, `VOL` 80. Baja el bombo nada menos que a 58: después de `DRIVE` suena más que todo lo demás junto. `GAIN` +11 dB devuelve el volumen, ahora que hay un equilibrio que subir."
+    },
+    "save": {"h": "Guárdalo", "t": "Para y guarda. Este bombo puede viajar contigo: en los experimentos verás cómo convertirlo en preset."}
+   },
+   "mistakes": ["El bombo zumba debajo del bajo. Acorta primero `DECAY` y solo después toca el volumen del bajo.", "`DRIVE` a 100 y el bombo se ha quedado plano. La distancia entre el pico y la media cae a 4 dB: eso ya es un zumbido con pausas. Vuelve a 60–70.", "El bajo está en otra tonalidad y el bombo sigue en sol. Dos clics de `TUNE` por cada semitono."],
+   "more": ["Pásalo todo a la: `TUNE` −3 y las notas del bajo un tono más arriba.", "Guarda el bombo en una ranura tuya: para el patrón, mantén [[SAVE]] y pulsa la primera tecla blanca. La pantalla dice `PRESET SAVED`.", "Luego gira [[ALGORITHM]] a la derecha: `SYN KICK` conserva tus `TUNE`, `DECAY` y `CLICK`. Pon `TONE` 80 y `SWEEP` 48 y compara: este modelo es más corto y tiene más cuerpo cerca de 100 Hz."],
+   "takes": {"body": "El cuerpo desnudo en sol", "kick": "El bombo terminado", "long": "El bajo y una cola larga", "result": "Después de la lección"}
+  }
+ }
+}

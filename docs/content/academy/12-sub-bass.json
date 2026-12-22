@@ -1,0 +1,175 @@
+{
+ "n": 12,
+ "level": 2,
+ "minutes": 12,
+ "hard": 2,
+ "bpm": 128,
+ "key": "G minor",
+ "from": 11,
+ "steps": [
+  {"id": "sine", "do": ["SELECT -4 = S1 WAVESHAPE", "ALGORITHM +1 = ALGO FM 2-OP", "OCT- = OCTAVE -2", "EDIT = PAGE OSC, 1 OF 8", "K1 -65 = INDEX 0", "[W2] wait 1500"]},
+  {"id": "edges", "do": ["ENV = PAGE ENV, 1 OF 2", "K1 -10 = ATTACK 0", "[W2] wait 1000", "K1 +1 = ATTACK 20", "K3 -27 = RELEASE 120", "K4 +30 = SUSTAIN 100", "[W2] wait 1000", "shot"]},
+  {"id": "line", "do": ["SEQ = STEP ON", "W1 W9 W15 W16 = STEP 16 G1", "[W1] K3 +7 = DURATION 8", "[W9] K3 +5 = DURATION 6", "[W15] K1 -2 = NOTE F1", "[W16] K1 +3 = NOTE A#1", "PLAY = PLAY", "wait 2 bars"]},
+  {"id": "heard", "do": ["EDIT = PAGE OSC, 1 OF 8", "K3 -51 = RATIO 24", "K1 +45 = INDEX 45", "wait 2 bars", "K1 -22 = INDEX 23", "shot"]},
+  {"id": "level", "do": ["SEL = PAGE MIXER, 1 OF 5", "K1 -30 = VOL S1 70", "wait 2 bars"]},
+  {"id": "duck", "do": ["SEL SEL SEL = PAGE SIDECHAIN, 4 OF 5", "K1 +5 = SOURCE D1", "K2 +25 = DEPTH 100%", "K3 -6 = THRESH -36 DB", "K4 -10 = RELEASE 100 MS", "wait 2 bars", "shot"]},
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {"before": {"after": "start", "bars": 2}, "loud": {"after": "line", "bars": 2}, "result": {"after": "save", "bars": 4}},
+ "compare": [["before", "result"]],
+ "tries": [{"after": "line", "do": ["[W1] K1 -12 = NOTE G0"]}, {"after": "save", "do": ["SEQ = PAGE SEQ, 1 OF 4", "[W1] K3 +8 = DURATION 16", "SEL SEL SEL = PAGE FILTER, 3 OF 5", "W2 = S2 MUTE", "EDIT = PAGE OSC, 1 OF 8", "[EDIT] SELECT +4 = PAGE CHARACTER, 5 OF 8", "K1 +35 = DRIVE 35", "K2 +1 = TYPE TUBE"]}],
+ "text": {
+  "uk": {
+   "title": "Глибокий саб-бас",
+   "short": "Чиста синусоїда під готовим бітом: нота, яку більше відчувають, ніж чують, і чотири способи її не зіпсувати.",
+   "goal": "Зробити саб на рушії `FM 2-OP`, підкласти його під бас з уроку 11 і розвести з бочкою, яка живе на тій самій ноті.",
+   "lead": "Саб це найпростіший звук у музиці й найважчий у міксі. Одна синусоїда нижче 60 Гц не має ні характеру, ні шипіння, зате забирає більше запасу рівня, ніж усе інше разом. Тому робиться він за хвилину, а решта уроку про те, скільки його треба, коли йому мовчати і як його почує той, у кого немає сабвуфера.",
+   "result": "Під басом з'явилася підлога: довгі соль на 49 Гц стоять між ударами бочки й присідають, коли вона б'є. Мікс став важчим, а гучнішим менше ніж на децибел.",
+   "steps": {
+    "sine": {
+     "h": "Одна синусоїда",
+     "t": "На `S1` вибери рушій `FM 2-OP` і скрути `INDEX` до нуля. Модулятор замовк, лишилася сама несуча: чистий синус, жодного обертона. Друга біла клавіша це соль, 49 Гц. У навушниках гуде, з телефона не чути нічого, і так має бути."
+    },
+    "edges": {
+     "h": "Краї ноти",
+     "t": "Коли синус починається миттєво, на початку чути клац. `ATTACK` 20 мс прибирає його: усе, що вище 400 Гц, на початку ноти стає на 16 дБ тихішим, а бас не запізнюється. `SUSTAIN` 100 тримає ноту рівно, `RELEASE` 120 відпускає м'яко."
+    },
+    "line": {
+     "h": "Мало й довго",
+     "t": "Дві довгі соль, а наприкінці фа й сі-бемоль разом із басом. Швидких нот тут не треба: одне коливання на 49 Гц триває 20 мс, і коротка нота просто не встигає стати нотою. Послухай: мікс роздувся майже на 6 дБ, а удар бочки десь подівся."
+    },
+    "heard": {
+     "h": "Щоб чули всі",
+     "t": "`RATIO` 24 ставить модулятор на ту саму ноту, і тепер `INDEX` додає обертони акуратно, від другого вгору. На 45 друга гармоніка, 98 Гц, уже гучніша за саму ноту: саб перетворився на звичайний бас. На 23 вона на 8 дБ нижча. Нота стоїть, а слід від неї чути й там, де низу немає."
+    },
+    "level": {
+     "h": "Скільки його треба",
+     "t": "`VOL` 70, це −6 дБ. Поставиш сто, і саб забере собі весь запас, а лімітер почне з'їдати бочку. Орієнтир простий: вимкни його, і біт має збідніти. Якщо, крім саба, нічого не чути, його забагато."
+    },
+    "duck": {
+     "h": "Поступись бочці",
+     "t": "Бочка теж на соль, і разом вони штовхають ту саму частоту. Сайдчейн від `D1`: `DEPTH` 100, `THRESH` −36, `RELEASE` 100 мс. Коли б'є бочка, саб присідає десь на 14 дБ, а до наступної долі знов на повен зріст.",
+     "tip": "Бас `S2` сайдчейна не потребує: на долях він і так мовчить."
+    },
+    "save": {"h": "Збережи", "t": "Зупини й збережи. Далі перевір на найгіршій колонці в домі."}
+   },
+   "mistakes": ["Саб на октаву нижче, 24 Гц: рівень на екрані є, звуку немає. Тримай найнижчу ноту між 40 і 60 Гц, а вищі бери вгору.", "Підняв `INDEX`, щоб почути саб, і низ зник. Після 30 друга гармоніка наздоганяє ноту. Досить 20–25.", "Бочка в іншій ноті, ніж саб: замість ваги чути повільне биття. Дай бочці ноту саба ручкою `TUNE`, два клацання на півтон."],
+   "more": ["Розтягни першу соль на весь такт: `DURATION` 16. Стане гіпнотичніше, а друга нота просто почнеться заново.", "Вимкни бас `S2` у мікшері й лиши бочку із сабом. Це вже дабтехно, тільки акорду бракує.", "Замість `INDEX` спробуй сатурацію: на `CHARACTER` постав `DRIVE` 35 і тип `TUBE`. Обертонів теж трохи, але вони тягнуться за рівнем ноти."],
+   "takes": {"before": "Без саба", "loud": "Саб на повну", "result": "Після уроку"}
+  },
+  "en": {
+   "title": "Deep sub bass",
+   "short": "A pure sine under a finished beat: a note you feel more than you hear, and four ways not to spoil it.",
+   "goal": "Make a sub on the `FM 2-OP` engine, lay it under the bass from lesson 11 and keep it out of the way of a kick that lives on the same note.",
+   "lead": "A sub is the simplest sound in music and the hardest in a mix. One sine under 60 Hz has no character and no hiss, yet it eats more headroom than everything else put together. So it takes a minute to make, and the rest of the lesson is about how much of it you need, when it should shut up, and how somebody without a subwoofer will hear it.",
+   "result": "The bass has a floor under it: long Gs at 49 Hz stand between the kicks and duck when the kick lands. The mix is heavier, and less than a decibel louder.",
+   "steps": {
+    "sine": {
+     "h": "One sine",
+     "t": "On `S1` pick the engine `FM 2-OP` and turn `INDEX` down to zero. The modulator falls silent and only the carrier is left: a pure sine, not one overtone. The second white key is G, 49 Hz. Headphones hum, a phone plays nothing at all, and that is as it should be."
+    },
+    "edges": {
+     "h": "The edges of a note",
+     "t": "A sine that starts in an instant starts with a click. `ATTACK` 20 ms takes it away: above 400 Hz the start is 16 dB quieter, and the bass isn't late. `SUSTAIN` 100 holds the note level, `RELEASE` 120 lets it go softly."
+    },
+    "line": {
+     "h": "Few and long",
+     "t": "Two long Gs, then F and B flat together with the bass. Fast notes are no use here: one cycle at 49 Hz lasts 20 ms, and a short note has no time to become a note. Listen: the mix has swollen by nearly 6 dB, and the kick's punch has gone missing."
+    },
+    "heard": {
+     "h": "So that everyone hears it",
+     "t": "`RATIO` 24 puts the modulator on the same note, and now `INDEX` adds overtones in order, from the second up. At 45 the second harmonic, 98 Hz, is louder than the note itself: the sub has turned into an ordinary bass. At 23 it is 8 dB below. The note stays put, and its trace is heard even where there is no low end."
+    },
+    "level": {
+     "h": "How much of it",
+     "t": "`VOL` 70, which is −6 dB. Leave it at a hundred and the sub takes all the headroom while the limiter eats the kick. A simple check: switch it off and the beat should feel poorer. If the sub is all you hear, there is too much of it."
+    },
+    "duck": {
+     "h": "Give way to the kick",
+     "t": "The kick is on G too, and together they push the same frequency. A sidechain from `D1`: `DEPTH` 100, `THRESH` −36, `RELEASE` 100 ms. When the kick lands the sub ducks by some 14 dB, and by the next beat it is back at full height.",
+     "tip": "The bass on `S2` needs no sidechain: it is silent on the beats anyway."
+    },
+    "save": {"h": "Save it", "t": "Stop and save. Then go and check it on the worst speaker in the house."}
+   },
+   "mistakes": ["The sub is an octave too low, 24 Hz: there is level on the screen and no sound. Keep the lowest note between 40 and 60 Hz and take the others upwards.", "You raised `INDEX` to hear the sub and the bottom vanished. Past 30 the second harmonic catches up with the note. 20–25 is enough.", "The kick is on another note than the sub: you hear a slow beating in place of weight. Give the kick the sub's note with `TUNE`, two clicks a semitone."],
+   "more": ["Stretch the first G over the whole bar: `DURATION` 16. It gets more hypnotic, and the second note simply starts it again.", "Mute the bass `S2` in the mixer and leave the kick with the sub. That is dub techno already, only the chord is missing.", "Try saturation in place of `INDEX`: on `CHARACTER` set `DRIVE` 35 and the type `TUBE`. A few overtones again, but these follow the level of the note."],
+   "takes": {"before": "Without the sub", "loud": "The sub at full", "result": "After the lesson"}
+  },
+  "ru": {
+   "title": "Глубокий саб-бас",
+   "short": "Чистая синусоида под готовым битом: нота, которую больше чувствуют, чем слышат, и четыре способа её не испортить.",
+   "goal": "Сделать саб на движке `FM 2-OP`, подложить его под бас из урока 11 и развести с бочкой, которая живёт на той же ноте.",
+   "lead": "Саб это самый простой звук в музыке и самый трудный в миксе. У одной синусоиды ниже 60 Гц нет ни характера, ни шипения, зато запаса по уровню она съедает больше, чем всё остальное вместе. Поэтому делается он за минуту, а остальной урок о том, сколько его нужно, когда ему молчать и как его услышит тот, у кого нет сабвуфера.",
+   "result": "Под басом появился пол: длинные соль на 49 Гц стоят между ударами бочки и приседают, когда она бьёт. Микс стал тяжелее, а громче меньше чем на децибел.",
+   "steps": {
+    "sine": {
+     "h": "Одна синусоида",
+     "t": "На `S1` выбери движок `FM 2-OP` и скрути `INDEX` до нуля. Модулятор замолчал, осталась одна несущая: чистый синус, ни одного обертона. Вторая белая клавиша это соль, 49 Гц. В наушниках гудит, из телефона не слышно ничего, и так должно быть."
+    },
+    "edges": {
+     "h": "Края ноты",
+     "t": "Когда синус начинается мгновенно, в начале слышен щелчок. `ATTACK` 20 мс убирает его: всё, что выше 400 Гц, в начале ноты становится на 16 дБ тише, а бас не опаздывает. `SUSTAIN` 100 держит ноту ровно, `RELEASE` 120 отпускает мягко."
+    },
+    "line": {
+     "h": "Мало и долго",
+     "t": "Две длинные соль, а в конце фа и си-бемоль вместе с басом. Быстрые ноты тут ни к чему: одно колебание на 49 Гц длится 20 мс, и короткая нота просто не успевает стать нотой. Послушай: микс раздулся почти на 6 дБ, а удар бочки куда-то делся."
+    },
+    "heard": {
+     "h": "Чтобы слышали все",
+     "t": "`RATIO` 24 ставит модулятор на ту же ноту, и теперь `INDEX` добавляет обертоны аккуратно, от второго вверх. На 45 вторая гармоника, 98 Гц, уже громче самой ноты: саб превратился в обычный бас. На 23 она на 8 дБ ниже. Нота стоит, а след от неё слышно и там, где низа нет."
+    },
+    "level": {
+     "h": "Сколько его нужно",
+     "t": "`VOL` 70, это −6 дБ. Оставишь сто, и саб заберёт себе весь запас, а лимитер начнёт съедать бочку. Ориентир простой: выключи его, и бит должен обеднеть. Если, кроме саба, ничего не слышно, его слишком много."
+    },
+    "duck": {
+     "h": "Уступи бочке",
+     "t": "Бочка тоже на соль, и вместе они толкают одну и ту же частоту. Сайдчейн от `D1`: `DEPTH` 100, `THRESH` −36, `RELEASE` 100 мс. Когда бьёт бочка, саб приседает где-то на 14 дБ, а к следующей доле снова в полный рост.",
+     "tip": "Басу `S2` сайдчейн не нужен: на долях он и так молчит."
+    },
+    "save": {"h": "Сохрани", "t": "Останови и сохрани. Потом проверь на самой плохой колонке в доме."}
+   },
+   "mistakes": ["Саб на октаву ниже, 24 Гц: уровень на экране есть, звука нет. Держи самую низкую ноту между 40 и 60 Гц, а остальные бери выше.", "Поднял `INDEX`, чтобы услышать саб, и низ исчез. После 30 вторая гармоника догоняет ноту. Хватит 20–25.", "Бочка в другой ноте, чем саб: вместо веса слышно медленное биение. Дай бочке ноту саба ручкой `TUNE`, два щелчка на полутон."],
+   "more": ["Растяни первую соль на весь такт: `DURATION` 16. Станет гипнотичнее, а вторая нота просто начнётся заново.", "Выключи бас `S2` в микшере и оставь бочку с сабом. Это уже даб-техно, только аккорда не хватает.", "Вместо `INDEX` попробуй сатурацию: на `CHARACTER` поставь `DRIVE` 35 и тип `TUBE`. Обертонов тоже немного, но они идут за уровнем ноты."],
+   "takes": {"before": "Без саба", "loud": "Саб на полную", "result": "После урока"}
+  },
+  "es": {
+   "title": "Subgrave profundo",
+   "short": "Una senoide pura debajo de un ritmo terminado: una nota que se siente más que se oye, y cuatro maneras de no estropearla.",
+   "goal": "Hacer un subgrave con el motor `FM 2-OP`, ponerlo debajo del bajo de la lección 11 y separarlo de un bombo que vive en la misma nota.",
+   "lead": "Un subgrave es el sonido más sencillo de la música y el más difícil de la mezcla. Una senoide por debajo de 60 Hz no tiene carácter ni siseo, y sin embargo se come más margen que todo lo demás junto. Por eso se hace en un minuto, y el resto de la lección trata de cuánto hace falta, cuándo debe callar y cómo lo oirá quien no tiene subwoofer.",
+   "result": "El bajo tiene un suelo debajo: unos sol largos a 49 Hz aguantan entre los bombos y se agachan cuando pega el bombo. La mezcla pesa más y no llega a sonar un decibelio más fuerte.",
+   "steps": {
+    "sine": {
+     "h": "Una sola senoide",
+     "t": "En `S1` elige el motor `FM 2-OP` y baja `INDEX` hasta cero. El modulador se calla y solo queda la portadora: una senoide pura, sin un solo armónico. La segunda tecla blanca es sol, 49 Hz. En los auriculares zumba; en el móvil no suena nada, y así debe ser."
+    },
+    "edges": {
+     "h": "Los bordes de la nota",
+     "t": "Una senoide que arranca de golpe empieza con un clic. `ATTACK` 20 ms lo quita: por encima de 400 Hz el arranque baja 16 dB, y el bajo no llega tarde. `SUSTAIN` 100 mantiene la nota estable y `RELEASE` 120 la suelta con suavidad."
+    },
+    "line": {
+     "h": "Pocas y largas",
+     "t": "Dos sol largos y, al final, fa y si bemol junto con el bajo. Las notas rápidas aquí no sirven: un ciclo a 49 Hz dura 20 ms, y una nota corta no tiene tiempo de ser nota. Escucha: la mezcla se ha hinchado casi 6 dB y la pegada del bombo ha desaparecido."
+    },
+    "heard": {
+     "h": "Que lo oiga todo el mundo",
+     "t": "`RATIO` 24 pone el modulador en la misma nota, y ahora `INDEX` añade armónicos en orden, del segundo hacia arriba. A 45 el segundo, 98 Hz, ya suena más que la propia nota: el subgrave se ha convertido en un bajo corriente. A 23 queda 8 dB por debajo. La nota sigue en su sitio y su huella se oye incluso donde no hay graves."
+    },
+    "level": {
+     "h": "Cuánto hace falta",
+     "t": "`VOL` 70, o sea −6 dB. Déjalo a cien y el subgrave se queda con todo el margen mientras el limitador se come el bombo. Una prueba sencilla: apágalo, y el ritmo debe quedarse más pobre. Si solo oyes el subgrave, sobra."
+    },
+    "duck": {
+     "h": "Cede el paso al bombo",
+     "t": "El bombo también está en sol, y los dos empujan la misma frecuencia. Un sidechain desde `D1`: `DEPTH` 100, `THRESH` −36, `RELEASE` 100 ms. Cuando pega el bombo, el subgrave se agacha unos 14 dB, y para el siguiente tiempo ya está otra vez de pie.",
+     "tip": "El bajo de `S2` no necesita sidechain: en los tiempos ya calla."
+    },
+    "save": {"h": "Guárdalo", "t": "Para y guarda. Después compruébalo en el peor altavoz de la casa."}
+   },
+   "mistakes": ["El subgrave está una octava demasiado abajo, a 24 Hz: hay nivel en la pantalla y no hay sonido. Mantén la nota más grave entre 40 y 60 Hz y busca las demás hacia arriba.", "Has subido `INDEX` para oír el subgrave y los graves se han ido. A partir de 30 el segundo armónico alcanza a la nota. Con 20–25 basta.", "El bombo está en otra nota que el subgrave: en lugar de peso oyes un batido lento. Dale al bombo la nota del subgrave con `TUNE`, dos clics por semitono."],
+   "more": ["Alarga el primer sol a todo el compás: `DURATION` 16. Se vuelve más hipnótico, y la segunda nota solo lo vuelve a empezar.", "Silencia el bajo `S2` en el mezclador y deja el bombo con el subgrave. Eso ya es dub techno, solo falta el acorde.", "Prueba la saturación en lugar de `INDEX`: en `CHARACTER` pon `DRIVE` 35 y el tipo `TUBE`. También salen algunos armónicos, pero estos siguen el nivel de la nota."],
+   "takes": {"before": "Sin subgrave", "loud": "El subgrave a tope", "result": "Después de la lección"}
+  }
+ }
+}

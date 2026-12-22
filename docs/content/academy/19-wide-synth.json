@@ -1,0 +1,196 @@
+{
+ "n": 19,
+ "level": 2,
+ "minutes": 17,
+ "hard": 2,
+ "bpm": 118,
+ "key": "B minor",
+ "from": null,
+ "steps": [
+  {
+   "id": "floor",
+   "do": ["[HOME] W7 = PATTERN 7", "K1 -2 = TEMPO 118", "SELECT +1 = S2 VA VCF", "OCT- OCT- = OCTAVE -2", "PRESET +6 = PRESET I MAIORSK", "[W4] wait 500", "SEQ = STEP ON", "W3 W6 W8 W11 W14 = STEP 14 B1", "[W14] K1 +3 = NOTE D2", "B5 = D1 KICK", "PRESET +7 = PRESET I HIRNYK", "W1 W5 W9 W13 = STEP 13 C2", "B7 = D3 HI-HAT", "PRESET +5 = PRESET C SPIRNE", "W3 W7 W11 W15 = STEP 15 C4"]
+  },
+  {"id": "wave", "do": ["SEQ SEQ = STEP OFF", "SELECT -6 = S1 WAVESHAPE", "OCT+ = OCTAVE -1", "ALGORITHM +4 = ALGO WAVETABLE", "EDIT = PAGE OSC, 1 OF 8", "K1 -35 = ROW 30", "K2 +40 = COLUMN 90", "[W4] wait 1200"]},
+  {"id": "riff", "do": ["ENV = PAGE ENV, 1 OF 2", "K1 -10 = ATTACK 0", "K3 -20 = RELEASE 400", "SEQ = STEP ON", "W1 W4 W7 W11 W14 = STEP 14 B2", "[W4] K1 +3 = NOTE D3", "[W11] K1 +7 = NOTE F#3", "[W14] K1 -2 = NOTE A2", "[W7] K3 +2 = DURATION 3", "PLAY = PLAY", "wait 2 bars"]},
+  {"id": "voices", "do": ["GLO = PAGE GLO, 1 OF 8", "SELECT +2 = S3 CHORDS", "K1 -1 = S3 VOICES OFF", "SELECT +1 = S4 STRING", "K1 -1 = S4 VOICES OFF", "SELECT -3 = S1 WAVETABLE", "K1 +2 = S1 VOICES 3", "shot"]},
+  {"id": "unison", "do": ["EDIT = PAGE OSC, 1 OF 8", "[EDIT] SELECT +6 = PAGE UNISON, 7 OF 8", "K1 +2 = UNISON 3", "wait 2 bars", "K2 +10 = DETUNE 50", "wait 2 bars"]},
+  {"id": "spread", "do": ["K3 +100 = SPREAD 100", "shot", "wait 2 bars"]},
+  {"id": "bottom", "do": ["SEL = PAGE MIXER, 1 OF 5", "K1 -25 = VOL S1 75", "SEL SEL = PAGE FILTER, 3 OF 5", "K1 +18 = FILTER S1 HP 173", "wait 2 bars"]},
+  {"id": "mono", "do": ["EDIT = PAGE UNISON, 7 OF 8", "K3 -100 = SPREAD 0", "wait 2 bars", "K3 +100 = SPREAD 100", "wait 2 bars"]},
+  {"id": "save", "do": ["[FX] SELECT +3 = PAGE MASTER, 4 OF 6", "K4 +12 = GAIN +6 DB", "PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {"narrow": {"after": "riff", "bars": 2}, "wide": {"after": "spread", "bars": 2}, "result": {"after": "save", "bars": 4}},
+ "compare": [["narrow", "wide"]],
+ "tries": [{"after": "riff", "do": ["EDIT = PAGE OSC, 1 OF 8", "[EDIT] SELECT +6 = PAGE UNISON, 7 OF 8", "K1 +2 = UNISON 3, VOICES MONO"]}, {"after": "save", "do": ["EDIT = PAGE UNISON, 7 OF 8", "K2 +25 = DETUNE 75", "SEL SEL = PAGE PAN, 2 OF 5", "K2 +60 = WIDTH S1 60%"]}, {"after": "spread", "do": ["K3 -60 = SPREAD 40"]}],
+ "text": {
+  "uk": {
+   "title": "Широкий стереосинтезатор",
+   "short": "Три голоси на одну ноту, розведені по боках, а низ посередині. І перевірка, що лишиться в моно.",
+   "goal": "Зробити з одної ноти широкий синтезатор на `WAVETABLE` і не поламати цим ні бас, ні звук у моно.",
+   "lead": "Широкий звук легко зробити і так само легко зіпсувати. На навушниках він обіймає голову, а в клубі з одним сабом розвалюється бас. Тому ширину додаємо туди, де вона працює, у середину й верх, і забираємо звідти, де вона шкодить.",
+   "result": "Риф у сі мінорі стоїть стіною від краю до краю. Бочка й бас б'ють рівно з центру. У моно весь мікс тихіший лише на 0,7 дБ, і жодна нота не зникає.",
+   "steps": {
+    "floor": {"h": "Центр", "t": "Спершу те, на що стіна спиратиметься. Бас `I MAIORSK` на сі, 62 Гц, бочка `I HIRNYK`, хет на слабку долю. Усі посередині, там вони й лишаться."},
+    "wave": {
+     "h": "Багата хвиля",
+     "t": "`WAVETABLE`, `ROW` 30, `COLUMN` 90. Ця хвиля має обертони до п'яти кілогерців. Це важливо: розстроювати синус майже марно, йому нема чим відрізнятися від сусіда."
+    },
+    "riff": {"h": "Риф", "t": "Сі, ре, сі, фа-дієз, ля. `ATTACK` 0, `RELEASE` 400, щоб ноти торкались одна одної. Запам'ятай, як воно зараз: щільно, рівно, все в одній точці."},
+    "voices": {
+     "h": "Звідки взяти голоси",
+     "t": "На чотири синтезаторні доріжки у FM-1 чотири голоси. `S3` і `S4` мовчать, тож вимкни їх і віддай їхні голоси `S1`. Тепер у нього три."
+    },
+    "unison": {
+     "h": "Три на одну ноту",
+     "t": "`UNISON` 3: усі три голоси грають ту саму ноту, трохи нарізно. `DETUNE` 50 розводить їх приблизно на 12 центів, і звук починає повільно ворушитись. Товсто, але досі посередині."
+    },
+    "spread": {
+     "h": "Розвести",
+     "t": "`SPREAD` 100: один голос лишається в центрі, два йдуть на краї. Ліве й праве вухо чують різне, з цього й береться ширина. Погано одне: разом із верхом роз'їхався і низ, а він у рифа починається зі 110 Гц."
+    },
+    "bottom": {
+     "h": "Низ назад у центр",
+     "t": "`FILTER` доріжки, `HP` 173. Те, що нижче, тепер тримає бас, а він один і посередині. Заразом `VOL` 75: стіні ні до чого перекрикувати бочку."
+    },
+    "mono": {
+     "h": "Перевірка на моно",
+     "t": "Поверни `SPREAD` на 0. Приблизно це почує той, у кого одна колонка: ті самі ноти, той самий тембр, просто без боків. Якщо риф і так тримається, ширина чесна. Тоді повертай 100."
+    },
+    "save": {"h": "Гучність і збереження", "t": "`GAIN` +6, стоп, збереження."}
+   },
+   "mistakes": ["На екрані `UNISON 3, VOICES MONO`, і нічого не потовщало. Голосів немає: спершу `VOICES` 3 у [[GLO]].", "Бас гуляє з боку в бік. `SPREAD` стоїть не на тій доріжці, або `HP` рифа ще вимкнений.", "Звук п'яний. `DETUNE` за 70 це вже хор, який не домовився. Повернись до 50."],
+   "more": ["Немає вільних голосів? `WIDTH` 60 на сторінці `PAN` розширює і один голос, а в моно зникає без сліду.", "`DETUNE` 75: приблизно 28 центів. Для рифа забагато, для довгого пада саме те.", "Зменши `SPREAD` до 40. Часто цього досить, а в центрі лишається більше ваги."],
+   "takes": {"narrow": "Один голос", "wide": "Три голоси, `SPREAD` 100", "result": "Після уроку"}
+  },
+  "en": {
+   "title": "A wide stereo synth",
+   "short": "Three voices on one note, moved out to the sides, with the low end in the middle. And a check of what is left in mono.",
+   "goal": "Make a wide synth out of single notes on `WAVETABLE` without breaking the bass or the sound in mono.",
+   "lead": "A wide sound is easy to make and just as easy to ruin. On headphones it wraps around your head, and in a club with one sub the bass falls apart. So we put width where it works, in the middle and the top, and take it away from where it does harm.",
+   "result": "A riff in B minor stands like a wall from edge to edge. The kick and the bass hit straight from the centre. In mono the whole mix is only 0.7 dB quieter, and not one note disappears.",
+   "steps": {
+    "floor": {
+     "h": "The centre",
+     "t": "First the thing the wall will lean on. The bass `I MAIORSK` on B, 62 Hz, the kick `I HIRNYK`, a hat on the offbeat. All of them in the middle, and there they stay."
+    },
+    "wave": {
+     "h": "A rich wave",
+     "t": "`WAVETABLE`, `ROW` 30, `COLUMN` 90. This wave has overtones up to five kilohertz. That matters: detuning a sine is nearly pointless, it has nothing to differ by."
+    },
+    "riff": {"h": "The riff", "t": "B, D, B, F sharp, A. `ATTACK` 0 and `RELEASE` 400, so that the notes touch. Remember how it is now: dense, even, all in one point."},
+    "voices": {
+     "h": "Where voices come from",
+     "t": "The FM-1 has four voices for its four synth tracks. `S3` and `S4` are silent, so switch them off and give their voices to `S1`. Now it has three."
+    },
+    "unison": {
+     "h": "Three on one note",
+     "t": "`UNISON` 3: all three voices play the same note, a little apart. `DETUNE` 50 takes them about 12 cents away from each other, and the sound starts to stir slowly. Thick, but still in the middle."
+    },
+    "spread": {
+     "h": "Apart",
+     "t": "`SPREAD` 100: one voice stays in the centre, two go to the edges. The left ear and the right ear hear different things, and that is all width is. One thing is bad: the low end has gone along with the top, and this riff starts at 110 Hz."
+    },
+    "bottom": {
+     "h": "The low end back to the centre",
+     "t": "The track's `FILTER` at `HP` 173. What lies below is held by the bass now, and that one is single and central. `VOL` 75 as well, for the wall doesn't have to shout over the kick."
+    },
+    "mono": {
+     "h": "The mono check",
+     "t": "Turn `SPREAD` to 0. That is roughly what somebody with a single speaker hears: the same notes, the same tone, only without the sides. If the riff holds up like this, the width is honest. Then go back to 100."
+    },
+    "save": {"h": "Level and save", "t": "`GAIN` +6, stop, save."}
+   },
+   "mistakes": ["The screen says `UNISON 3, VOICES MONO` and nothing has got thicker. There are no voices: first `VOICES` 3 in [[GLO]].", "The bass wanders from side to side. `SPREAD` is on the wrong track, or the riff's `HP` is still off.", "The sound is drunk. `DETUNE` past 70 is a choir that couldn't agree. Go back to 50."],
+   "more": ["No free voices? `WIDTH` 60 on the `PAN` page widens a single voice too, and in mono it vanishes without a trace.", "`DETUNE` 75: about 28 cents. Too much for a riff, just right for a long pad.", "Bring `SPREAD` down to 40. Often that is enough, and more weight stays in the centre."],
+   "takes": {"narrow": "One voice", "wide": "Three voices, `SPREAD` 100", "result": "After the lesson"}
+  },
+  "ru": {
+   "title": "Широкий стереосинтезатор",
+   "short": "Три голоса на одну ноту, разведённые по краям, а низ посередине. И проверка, что останется в моно.",
+   "goal": "Сделать из одной ноты широкий синтезатор на `WAVETABLE` и не сломать этим ни бас, ни звук в моно.",
+   "lead": "Широкий звук легко сделать и так же легко испортить. В наушниках он обнимает голову, а в клубе с одним сабом разваливается бас. Поэтому ширину добавляем туда, где она работает, в середину и верх, и забираем оттуда, где она вредит.",
+   "result": "Рифф в си миноре стоит стеной от края до края. Бочка и бас бьют ровно из центра. В моно весь микс тише всего на 0,7 дБ, и ни одна нота не пропадает.",
+   "steps": {
+    "floor": {
+     "h": "Центр",
+     "t": "Сначала то, на что стена будет опираться. Бас `I MAIORSK` на си, 62 Гц, бочка `I HIRNYK`, хэт на слабую долю. Все посередине, там они и останутся."
+    },
+    "wave": {
+     "h": "Богатая волна",
+     "t": "`WAVETABLE`, `ROW` 30, `COLUMN` 90. У этой волны обертоны до пяти килогерц. Это важно: расстраивать синус почти бесполезно, ему нечем отличаться от соседа."
+    },
+    "riff": {"h": "Рифф", "t": "Си, ре, си, фа-диез, ля. `ATTACK` 0, `RELEASE` 400, чтобы ноты касались друг друга. Запомни, как сейчас: плотно, ровно, всё в одной точке."},
+    "voices": {
+     "h": "Откуда взять голоса",
+     "t": "На четыре синтезаторные дорожки у FM-1 четыре голоса. `S3` и `S4` молчат, так что выключи их и отдай их голоса `S1`. Теперь у него три."
+    },
+    "unison": {
+     "h": "Три на одну ноту",
+     "t": "`UNISON` 3: все три голоса играют одну и ту же ноту, чуть врозь. `DETUNE` 50 разводит их примерно на 12 центов, и звук начинает медленно шевелиться. Толсто, но всё ещё посередине."
+    },
+    "spread": {
+     "h": "Развести",
+     "t": "`SPREAD` 100: один голос остаётся в центре, два уходят на края. Левое и правое ухо слышат разное, отсюда и берётся ширина. Плохо одно: вместе с верхом разъехался и низ, а он у риффа начинается со 110 Гц."
+    },
+    "bottom": {
+     "h": "Низ обратно в центр",
+     "t": "`FILTER` дорожки, `HP` 173. То, что ниже, теперь держит бас, а он один и посередине. Заодно `VOL` 75: стене незачем перекрикивать бочку."
+    },
+    "mono": {
+     "h": "Проверка на моно",
+     "t": "Поверни `SPREAD` на 0. Примерно это услышит тот, у кого одна колонка: те же ноты, тот же тембр, просто без краёв. Если рифф и так держится, ширина честная. Тогда возвращай 100."
+    },
+    "save": {"h": "Громкость и сохранение", "t": "`GAIN` +6, стоп, сохранение."}
+   },
+   "mistakes": ["На экране `UNISON 3, VOICES MONO`, и толще не стало. Голосов нет: сначала `VOICES` 3 в [[GLO]].", "Бас гуляет из стороны в сторону. `SPREAD` стоит не на той дорожке, или `HP` риффа ещё выключен.", "Звук пьяный. `DETUNE` за 70 это уже хор, который не договорился. Вернись к 50."],
+   "more": ["Нет свободных голосов? `WIDTH` 60 на странице `PAN` расширяет и один голос, а в моно исчезает без следа.", "`DETUNE` 75: примерно 28 центов. Для риффа многовато, для длинного пэда в самый раз.", "Уменьши `SPREAD` до 40. Часто этого хватает, а в центре остаётся больше веса."],
+   "takes": {"narrow": "Один голос", "wide": "Три голоса, `SPREAD` 100", "result": "После урока"}
+  },
+  "es": {
+   "title": "Un sinte estéreo muy ancho",
+   "short": "Tres voces en una sola nota, abiertas hacia los lados, con los graves en el centro. Y una prueba de lo que queda en mono.",
+   "goal": "Sacar de una nota un sinte ancho con `WAVETABLE` sin romper ni el bajo ni el sonido en mono.",
+   "lead": "Un sonido ancho es fácil de hacer e igual de fácil de estropear. En los auriculares te abraza la cabeza, y en un club con un solo subwoofer el bajo se deshace. Por eso ponemos anchura donde funciona, en los medios y los agudos, y la quitamos de donde hace daño.",
+   "result": "Un riff en si menor se planta como un muro de lado a lado. El bombo y el bajo pegan justo desde el centro. En mono toda la mezcla suena solo 0,7 dB más floja y no desaparece ni una nota.",
+   "steps": {
+    "floor": {
+     "h": "El centro",
+     "t": "Primero, aquello en lo que se apoyará el muro. El bajo `I MAIORSK` en si, 62 Hz, el bombo `I HIRNYK`, un charles a contratiempo. Todos en el centro, y ahí se quedan."
+    },
+    "wave": {
+     "h": "Una onda rica",
+     "t": "`WAVETABLE`, `ROW` 30, `COLUMN` 90. Esta onda tiene armónicos hasta los cinco kilohercios. Es importante: desafinar una senoide casi no sirve de nada, porque no tiene en qué diferenciarse de su vecina."
+    },
+    "riff": {
+     "h": "El riff",
+     "t": "Si, re, si, fa sostenido, la. `ATTACK` 0 y `RELEASE` 400, para que las notas se toquen. Recuerda cómo suena ahora: denso, parejo, todo en un punto."
+    },
+    "voices": {
+     "h": "De dónde salen las voces",
+     "t": "La FM-1 tiene cuatro voces para sus cuatro pistas de sinte. `S3` y `S4` están calladas, así que apágalas y dale sus voces a `S1`. Ahora tiene tres."
+    },
+    "unison": {
+     "h": "Tres en una nota",
+     "t": "`UNISON` 3: las tres voces tocan la misma nota, un poco separadas. `DETUNE` 50 las aparta unos 12 cents, y el sonido empieza a moverse despacio. Gordo, pero todavía en el centro."
+    },
+    "spread": {
+     "h": "Separar",
+     "t": "`SPREAD` 100: una voz se queda en el centro y dos se van a los extremos. El oído izquierdo y el derecho oyen cosas distintas, y de ahí sale la anchura. Lo malo: junto con los agudos se han abierto también los graves, y los de este riff empiezan en 110 Hz."
+    },
+    "bottom": {
+     "h": "Los graves, de vuelta al centro",
+     "t": "El `FILTER` de la pista en `HP` 173. Lo que queda por debajo lo sostiene ahora el bajo, que es uno solo y está en el centro. De paso, `VOL` 75: el muro no tiene por qué gritar más que el bombo."
+    },
+    "mono": {
+     "h": "La prueba del mono",
+     "t": "Lleva `SPREAD` a 0. Es más o menos lo que oye quien tiene un solo altavoz: las mismas notas, el mismo timbre, solo que sin los lados. Si el riff aguanta así, la anchura es honrada. Entonces vuelve a 100."
+    },
+    "save": {"h": "Nivel y guardar", "t": "`GAIN` +6, para, guarda."}
+   },
+   "mistakes": ["La pantalla dice `UNISON 3, VOICES MONO` y nada ha engordado. No hay voces: primero `VOICES` 3 en [[GLO]].", "El bajo pasea de un lado a otro. `SPREAD` está en la pista equivocada, o el `HP` del riff sigue apagado.", "El sonido va borracho. `DETUNE` por encima de 70 es un coro que no se ha puesto de acuerdo. Vuelve a 50."],
+   "more": ["¿No quedan voces libres? `WIDTH` 60 en la página `PAN` ensancha también una sola voz, y en mono desaparece sin dejar rastro.", "`DETUNE` 75: unos 28 cents. Demasiado para un riff, perfecto para un pad largo.", "Baja `SPREAD` a 40. Muchas veces basta, y queda más peso en el centro."],
+   "takes": {"narrow": "Una voz", "wide": "Tres voces, `SPREAD` 100", "result": "Después de la lección"}
+  }
+ }
+}

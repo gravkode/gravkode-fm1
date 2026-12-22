@@ -1,0 +1,176 @@
+{
+ "n": 16,
+ "level": 2,
+ "minutes": 15,
+ "hard": 2,
+ "bpm": 78,
+ "key": "F minor",
+ "from": null,
+ "steps": [
+  {"id": "swarm", "do": ["[HOME] W7 = PATTERN 7", "K1 -42 = TEMPO 78", "ALGORITHM +7 = ALGO SWARM", "OCT- OCT- = OCTAVE -2", "[W1] wait 1500", "EDIT = PAGE OSC, 1 OF 8", "K2 +30 = LENGTH 80", "K3 -50 = RANDOM 25", "[W1] wait 2000"]},
+  {"id": "endless", "do": ["SEQ = STEP ON", "W1 W9 = STEP 9 F1", "ENV = PAGE ENV, 1 OF 2", "K1 -10 = ATTACK 0", "K4 +30 = SUSTAIN 100", "SEQ = PAGE SEQ, 1 OF 4", "K4 +2 = SPEED 1/4", "[W1] K3 +7 = DURATION 8", "[W9] K3 +7 = DURATION 8", "[W9] K1 +1 = NOTE F#1", "PLAY = PLAY", "wait 4 bars"]},
+  {"id": "breath", "do": ["[EDIT] SELECT +2 = PAGE FILTER, 3 OF 8", "K3 +5 = TYPE DIRTY", "K1 -55 = CUTOFF 440", "K2 +45 = RESONANCE 45", "shot", "LFO = PAGE MOD", "K1 -49 = LFO RATE 1", "K2 +50 = LFO DEPTH 50", "K3 +3 = LFO DEST CUTOFF", "wait 4 bars"]},
+  {"id": "dirt", "do": ["[EDIT] SELECT +2 = PAGE CHARACTER, 5 OF 8", "K1 +60 = DRIVE 60", "K2 +5 = TYPE DIRTY"]},
+  {"id": "metal", "do": ["B4 = S4 STRING", "ALGORITHM +1 = ALGO MODAL", "ENV = PAGE ENV, 1 OF 2", "K1 -10 = ATTACK 0", "SEQ = PAGE SEQ, 1 OF 4", "K4 +2 = SPEED 1/4", "W4 W11 W14 = STEP 14 F1", "[W4] K1 +24 = NOTE F3", "[W11] K1 +23 = NOTE E3", "[W14] K1 +24 = NOTE F3"]},
+  {"id": "kick", "do": ["B5 = D1 KICK", "PRESET +7 = PRESET I HIRNYK", "W1 W11 = STEP 11 C2"]},
+  {"id": "hall", "do": ["FX = PAGE HALL, 1 OF 6", "K1 +45 = AMOUNT 45", "K2 +40 = TIME 80", "SEL = PAGE MIXER, 1 OF 5", "SELECT -4 = S1 SWARM", "K2 -75 = SEND S1 25%", "shot", "wait 4 bars"]},
+  {"id": "save", "do": ["[FX] SELECT +3 = PAGE MASTER, 4 OF 6", "K4 +12 = GAIN +6 DB", "PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {"raw": {"after": "endless", "bars": 2}, "breath": {"after": "dirt", "bars": 2}, "result": {"after": "save", "bars": 4}},
+ "compare": [["raw", "breath"]],
+ "tries": [{"after": "save", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B4 = S4 MODAL", "[W11 EDIT] K3 +1 = COND 1:2", "EDIT = PAGE OSC, 1 OF 8", "K3 -45 = MATERIAL 30"]}],
+ "text": {
+  "uk": {
+   "title": "Темний індастріал-дрон",
+   "short": "Рій із восьми пилок на одній ноті, фільтр, що дихає, метал у великому залі й бочка, схожа на молот.",
+   "goal": "Зробити дрон на рушії `SWARM`, який тримає увагу без мелодії, і розставити звуки за відстанню: що поруч, а що далеко.",
+   "lead": "Дрон найлегше почати й найлегше покинути: нота гуде, за десять секунд її вже не чути. Тримає його не нота, а рух усередині. Тут рухаються чотири речі: зерна в рої, фільтр, пів тону посеред циклу і метал, який ніколи не звучить там, де чекаєш.",
+   "result": "Маса на фа гуде впритул, майже суха. За нею, у залі на сім секунд, б'є залізо й гупає бочка. Мелодії немає, а слухати є що.",
+   "steps": {
+    "swarm": {
+     "h": "Рій",
+     "t": "`SWARM` це вісім коротких пилок, і кожна живе за своїм годинником. Спершу послухай, як є: гул без ноти. `LENGTH` 80 змушує їх перекриватись, а `RANDOM` 25 збирає докупи. Тепер чути фа, 44 Гц, і воно ворушиться."
+    },
+    "endless": {
+     "h": "Без кінця",
+     "t": "Дві ноти, `ATTACK` 0 і `SUSTAIN` 100, щоб на стику не було діри. `SPEED` 1/4 і по вісім кроків на ноту: цикл триває чотири такти. Друга нота на пів тону вища. Це найтемніший інтервал із усіх: ніби все те саме, а стало тісно."
+    },
+    "breath": {
+     "h": "Фільтр дихає",
+     "t": "`TYPE` `DIRTY`, `CUTOFF` 440 Гц, `RESONANCE` 45. LFO веде зріз із глибиною 50 і хвилею на чотири секунди. Верх зникає, а в середині починає повзати горб. Скидається на велику машину за стіною."
+    },
+    "dirt": {
+     "h": "Іржа",
+     "t": "`DRIVE` 60 типу `DIRTY` ріже вершки й піднімає все, що було тихим. Рій стає щільним, від 180 до 700 Гц додається кілька децибелів. Бас при цьому майже не росте."
+    },
+    "metal": {
+     "h": "Залізо",
+     "t": "`MODAL` на `S4` рахує предмет, по якому вдарили. Його обертони не кратні ноті, тому вухо чує не тон, а плиту. `ATTACK` 0, інакше зникне сам удар. Теж `SPEED` 1/4: три удари на чотири такти, фа, мі, фа. Мі треться об обидві ноти дрону."
+    },
+    "kick": {"h": "Удар", "t": "Бочка `I HIRNYK` на 1 і 11 кроці. Біту тут немає, це радше молот, який десь унизу забиває палі."},
+    "hall": {
+     "h": "Далеко й близько",
+     "t": "`AMOUNT` 45, `TIME` 80: зал на сім секунд. Метал і бочка йдуть туди цілком і опиняються далеко. А рою лиши `SEND` 25, і він залишиться перед самим обличчям. Відстань тут робить не гучність, а частка залу."
+    },
+    "save": {"h": "Гучність і збереження", "t": "`GAIN` +6 на майстрі, стоп. Дослухай хвіст і збережи."}
+   },
+   "mistakes": ["Дрон гуде, але нудний. Подивись, чи рухається фільтр: `LFO DEPTH` 50 і `LFO DEST` `CUTOFF`. Без руху рій за хвилину стає холодильником на кухні.", "На кожному новому колі чути провал. `SUSTAIN` нижче 100 або довга `ATTACK`: нота починається з тиші.", "Усе злилося в туман. Значить, рій теж пішов у зал на повну. Прибери йому `SEND`, а металу лиши."],
+   "more": ["Постав удару на кроці 11 умову `COND` 1:2. Він звучатиме через раз, і цикл здаватиметься вдвічі довшим.", "`MATERIAL` 30: обертони стають кратними, і залізна плита перетворюється на струну.", "Зніми бочку й запиши чотири хвилини. Це готова підкладка для виступу або для голосу."],
+   "takes": {"raw": "Рій без обробки", "breath": "Фільтр і іржа", "result": "Після уроку"}
+  },
+  "en": {
+   "title": "A dark industrial drone",
+   "short": "A swarm of eight saws on one note, a filter that breathes, metal in a big hall and a kick like a hammer.",
+   "goal": "Make a drone on the `SWARM` engine that holds attention without a melody, and place the sounds by distance: what is near and what is far.",
+   "lead": "A drone is the easiest thing to start and the easiest to abandon: a note hums, and ten seconds later you stop hearing it. What holds it is the movement inside. Four things move here: the grains in the swarm, the filter, a semitone in the middle of the cycle, and metal that never sounds where you expect it.",
+   "result": "A mass on F hums right beside you, almost dry. Behind it, in a seven second hall, iron is struck and a kick thuds. There is no melody, and still there is plenty to listen to.",
+   "steps": {
+    "swarm": {
+     "h": "The swarm",
+     "t": "`SWARM` is eight short saws, each living by its own clock. First hear it as it comes: a hum without a note. `LENGTH` 80 makes them overlap, `RANDOM` 25 gathers them together. Now you hear F, 44 Hz, and it stirs."
+    },
+    "endless": {
+     "h": "Without an end",
+     "t": "Two notes, `ATTACK` 0 and `SUSTAIN` 100, so that there is no hole at the seam. `SPEED` 1/4 and eight steps a note: the cycle lasts four bars. The second note is a semitone up. It is the darkest interval there is: all seems the same, and yet it got cramped."
+    },
+    "breath": {
+     "h": "The filter breathes",
+     "t": "`TYPE` `DIRTY`, `CUTOFF` 440 Hz, `RESONANCE` 45. The LFO moves the cutoff at a depth of 50, four seconds a wave. The top disappears and a hump starts to crawl through the middle. It sounds like a big machine behind a wall."
+    },
+    "dirt": {
+     "h": "Rust",
+     "t": "`DRIVE` 60 of the type `DIRTY` cuts the tips off and lifts all that was quiet. The swarm gets dense, a few decibels more from 180 to 700 Hz. The bass hardly grows."
+    },
+    "metal": {
+     "h": "Iron",
+     "t": "`MODAL` on `S4` calculates an object that has been struck. Its overtones are no multiples of the note, so the ear hears a plate where a tone would be. `ATTACK` 0, or the hit itself is lost. `SPEED` 1/4 here too: three hits in four bars, F, E, F. The E rubs against both notes of the drone."
+    },
+    "kick": {"h": "The blow", "t": "The kick `I HIRNYK` on steps 1 and 11. This is no beat, more like a hammer driving piles somewhere below."},
+    "hall": {
+     "h": "Far and near",
+     "t": "`AMOUNT` 45, `TIME` 80: a hall of seven seconds. The metal and the kick go there whole and end up far away. Leave the swarm `SEND` 25 and it stays right in your face. Distance here is made by the share of the hall, not by loudness."
+    },
+    "save": {"h": "Level and save", "t": "`GAIN` +6 on the master, stop. Hear the tail out and save."}
+   },
+   "mistakes": ["The drone hums but it is boring. See whether the filter moves: `LFO DEPTH` 50 and `LFO DEST` `CUTOFF`. Without movement a swarm turns into a kitchen fridge within a minute.", "Every new round starts with a dip. `SUSTAIN` is under 100 or `ATTACK` is long: the note starts from silence.", "It has all merged into fog. Then the swarm went into the hall at full as well. Take its `SEND` down and leave the metal's."],
+   "more": ["Give the hit on step 11 the condition `COND` 1:2. It will sound every other time, and the cycle will seem twice as long.", "`MATERIAL` 30: the overtones become multiples, and the iron plate turns into a string.", "Take the kick away and record four minutes. That is a bed ready for a live set or for a voice."],
+   "takes": {"raw": "The swarm untreated", "breath": "Filter and rust", "result": "After the lesson"}
+  },
+  "ru": {
+   "title": "Тёмный индастриал-дрон",
+   "short": "Рой из восьми пил на одной ноте, фильтр, который дышит, металл в большом зале и бочка, похожая на молот.",
+   "goal": "Сделать дрон на движке `SWARM`, который держит внимание без мелодии, и расставить звуки по расстоянию: что рядом, а что далеко.",
+   "lead": "Дрон легче всего начать и легче всего бросить: нота гудит, через десять секунд её уже не слышно. Держит его не нота, а движение внутри. Здесь движутся четыре вещи: зёрна в рое, фильтр, полтона посреди цикла и металл, который никогда не звучит там, где ждёшь.",
+   "result": "Масса на фа гудит вплотную, почти сухая. За ней, в зале на семь секунд, бьёт железо и ухает бочка. Мелодии нет, а слушать есть что.",
+   "steps": {
+    "swarm": {
+     "h": "Рой",
+     "t": "`SWARM` это восемь коротких пил, и каждая живёт по своим часам. Сначала послушай, как есть: гул без ноты. `LENGTH` 80 заставляет их перекрываться, а `RANDOM` 25 собирает вместе. Теперь слышно фа, 44 Гц, и оно шевелится."
+    },
+    "endless": {
+     "h": "Без конца",
+     "t": "Две ноты, `ATTACK` 0 и `SUSTAIN` 100, чтобы на стыке не было дыры. `SPEED` 1/4 и по восемь шагов на ноту: цикл длится четыре такта. Вторая нота на полтона выше. Это самый тёмный интервал из всех: вроде всё то же самое, а стало тесно."
+    },
+    "breath": {
+     "h": "Фильтр дышит",
+     "t": "`TYPE` `DIRTY`, `CUTOFF` 440 Гц, `RESONANCE` 45. LFO ведёт срез с глубиной 50 и волной на четыре секунды. Верх исчезает, а в середине начинает ползать горб. Похоже на большую машину за стеной."
+    },
+    "dirt": {
+     "h": "Ржавчина",
+     "t": "`DRIVE` 60 типа `DIRTY` срезает верхушки и поднимает всё, что было тихим. Рой становится плотным, от 180 до 700 Гц добавляется несколько децибел. Бас при этом почти не растёт."
+    },
+    "metal": {
+     "h": "Железо",
+     "t": "`MODAL` на `S4` рассчитывает предмет, по которому ударили. Его обертоны не кратны ноте, поэтому ухо слышит не тон, а плиту. `ATTACK` 0, иначе пропадёт сам удар. Тоже `SPEED` 1/4: три удара на четыре такта, фа, ми, фа. Ми трётся об обе ноты дрона."
+    },
+    "kick": {"h": "Удар", "t": "Бочка `I HIRNYK` на шагах 1 и 11. Бита тут нет, это скорее молот, который где-то внизу забивает сваи."},
+    "hall": {
+     "h": "Далеко и близко",
+     "t": "`AMOUNT` 45, `TIME` 80: зал на семь секунд. Металл и бочка уходят туда целиком и оказываются далеко. А рою оставь `SEND` 25, и он останется перед самым лицом. Расстояние тут делает не громкость, а доля зала."
+    },
+    "save": {"h": "Громкость и сохранение", "t": "`GAIN` +6 на мастере, стоп. Дослушай хвост и сохрани."}
+   },
+   "mistakes": ["Дрон гудит, но скучный. Посмотри, движется ли фильтр: `LFO DEPTH` 50 и `LFO DEST` `CUTOFF`. Без движения рой за минуту становится холодильником на кухне.", "На каждом новом круге слышен провал. `SUSTAIN` ниже 100 или длинная `ATTACK`: нота начинается с тишины.", "Всё слилось в туман. Значит, рой тоже ушёл в зал на полную. Убери ему `SEND`, а металлу оставь."],
+   "more": ["Поставь удару на шаге 11 условие `COND` 1:2. Он будет звучать через раз, и цикл покажется вдвое длиннее.", "`MATERIAL` 30: обертоны становятся кратными, и железная плита превращается в струну.", "Сними бочку и запиши четыре минуты. Это готовая подложка для выступления или для голоса."],
+   "takes": {"raw": "Рой без обработки", "breath": "Фильтр и ржавчина", "result": "После урока"}
+  },
+  "es": {
+   "title": "Un drone industrial oscuro",
+   "short": "Un enjambre de ocho sierras en una nota, un filtro que respira, metal en una sala enorme y un bombo que parece un martillo.",
+   "goal": "Hacer con el motor `SWARM` un drone que mantenga la atención sin melodía, y colocar los sonidos por distancia: qué está cerca y qué está lejos.",
+   "lead": "Un drone es lo más fácil de empezar y lo más fácil de abandonar: una nota zumba y a los diez segundos ya no la oyes. Lo que lo sostiene es el movimiento de dentro. Aquí se mueven cuatro cosas: los granos del enjambre, el filtro, un semitono a mitad del ciclo y un metal que nunca suena donde lo esperas.",
+   "result": "Una masa en fa zumba pegada a ti, casi seca. Detrás, en una sala de siete segundos, golpea el hierro y retumba el bombo. No hay melodía, y aun así hay mucho que escuchar.",
+   "steps": {
+    "swarm": {
+     "h": "El enjambre",
+     "t": "`SWARM` son ocho sierras cortas, y cada una vive con su propio reloj. Primero escúchalo tal cual: un zumbido sin nota. `LENGTH` 80 hace que se solapen y `RANDOM` 25 las junta. Ahora se oye un fa, 44 Hz, y se remueve."
+    },
+    "endless": {
+     "h": "Sin final",
+     "t": "Dos notas, `ATTACK` 0 y `SUSTAIN` 100, para que no haya un agujero en la costura. `SPEED` 1/4 y ocho pasos por nota: el ciclo dura cuatro compases. La segunda nota está un semitono más arriba. Es el intervalo más oscuro que existe: parece todo igual, pero falta el aire."
+    },
+    "breath": {
+     "h": "El filtro respira",
+     "t": "`TYPE` `DIRTY`, `CUTOFF` 440 Hz, `RESONANCE` 45. El LFO mueve el corte con una profundidad de 50 y una onda de cuatro segundos. Los agudos desaparecen y una joroba empieza a arrastrarse por los medios. Parece una máquina grande detrás de una pared."
+    },
+    "dirt": {
+     "h": "Óxido",
+     "t": "`DRIVE` 60 de tipo `DIRTY` corta las puntas y levanta todo lo que sonaba flojo. El enjambre se vuelve denso, con unos decibelios más entre 180 y 700 Hz. Los graves casi no crecen."
+    },
+    "metal": {
+     "h": "Hierro",
+     "t": "`MODAL` en `S4` calcula un objeto al que alguien golpea. Sus armónicos no son múltiplos de la nota, por eso el oído no oye un tono, oye una plancha. `ATTACK` 0, o se pierde el propio golpe. También a `SPEED` 1/4: tres golpes en cuatro compases, fa, mi, fa. El mi roza con las dos notas del drone."
+    },
+    "kick": {"h": "El golpe", "t": "El bombo `I HIRNYK` en los pasos 1 y 11. Aquí no hay ritmo, es más bien un martillo que clava pilotes en algún lugar de abajo."},
+    "hall": {
+     "h": "Lejos y cerca",
+     "t": "`AMOUNT` 45, `TIME` 80: una sala de siete segundos. El metal y el bombo entran enteros y quedan lejos. Al enjambre déjale `SEND` 25 y se quedará delante de tu cara. Aquí la distancia no la da el volumen, la da la cantidad de sala."
+    },
+    "save": {"h": "Nivel y guardar", "t": "`GAIN` +6 en el máster, para. Escucha la cola hasta el final y guarda."}
+   },
+   "mistakes": ["El drone zumba pero aburre. Mira si se mueve el filtro: `LFO DEPTH` 50 y `LFO DEST` `CUTOFF`. Sin movimiento, el enjambre se convierte en un minuto en la nevera de la cocina.", "Cada vuelta empieza con un bajón. `SUSTAIN` está por debajo de 100 o `ATTACK` es largo: la nota empieza desde el silencio.", "Todo se ha fundido en niebla. Eso es que el enjambre también ha entrado entero en la sala. Bájale `SEND` y deja el del metal."],
+   "more": ["Ponle al golpe del paso 11 la condición `COND` 1:2. Sonará una vez sí y otra no, y el ciclo parecerá el doble de largo.", "`MATERIAL` 30: los armónicos pasan a ser múltiplos y la plancha de hierro se convierte en una cuerda.", "Quita el bombo y graba cuatro minutos. Es una base lista para un directo o para una voz."],
+   "takes": {"raw": "El enjambre sin tratar", "breath": "Filtro y óxido", "result": "Después de la lección"}
+  }
+ }
+}
