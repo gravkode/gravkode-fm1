@@ -1,0 +1,38 @@
+# Terykons 1.7.0 — six styles, whole songs, a real manual
+
+> Draft. Not released: the date, the build number and the measurements on an FM-1 are still to come.
+
+## New
+
+**Factory music.** All of it is new. Six styles: TECHNO, AMBIENT, ELECTRO, HARD TECHNO, ACID TECHNO and DUB TECHNO. Each has a demo and a whole song of three to four minutes, played by the FM-1's own engines.
+
+- `GLO` > `DEMOS`: K2 picks all the demos or one style's song, K1 loads it, K3 puts the new demos in the place of the old ones.
+- Loading fills empty patterns only, and a song's rows go onto an empty SONG page only. UPDATE changes an old demo only if nobody has touched it.
+- Every style has a ready LIVE set: two scenes, macros and mute groups. On the LIVE page hold `EDIT` and press white 9 to 14; `EDIT` + white 16 brings your own scenes back until the power goes off.
+
+**GAIN on the MASTER page.** K4, from 0 to +12 dB: clean loudness at the end of the mix, after GLUE and EQ, before the limiter. HALL's amount, which K4 mirrored there, stays on the HALL page.
+
+**A pattern's own master.** On the PATTERN page turn EFFECT once more, to `+MASTER`: the pattern keeps its own MASTER, GLUE and EQ besides its effect.
+
+**The manual.** A book of 54 chapters, a Quick Start and a cheat sheet on one sheet, as PDF in Ukrainian, English and Russian.
+
+## Fixed
+
+- The mix together with loud sound from the computer could wrap round into a loud crackle.
+- CHIPTUNE with CLOCK ON, and SPEECH with REPLAY ON, could hold a note for ever.
+- HOME, SEQ or EDIT held for another button no longer count as a tap when let go.
+- A MIDI note after a step's own sound took that sound's UNISON.
+- A knob already at AUTO jumped to 49 when turned left.
+- The second LEVEL on the SHAPE page of SNARE and HI-HAT is now called DRIVE OUT, which is what it does.
+- PASTE names both patterns. ARP on a drum track opens RANDOM, the one page that works there.
+- The emulator in the browser keeps its patterns after a reload.
+
+## Compatibility
+
+Patterns, songs, sounds, LIVE and settings load as before, and an update changes none of your patterns. Going back to 1.6.1: it plays your patterns without their own MASTER, GLUE and EQ, and saving such a pattern there drops that part.
+
+## Verification
+
+The image is 589,608 bytes of the 597,948 the app has; 12,896 bytes of SRAM are free including the 6,144-byte reserve. The simulator passed 116 scripts, and 381 checks of the control map. *On an FM-1: not run yet.*
+
+Still not tested: Ableton Live in one Link session, joining a router's Wi-Fi, a phone on the FM-1's own network, and the cable on Windows and Linux.
