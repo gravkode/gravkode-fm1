@@ -15,7 +15,7 @@
 
 ---
 
-Поточна версія **1.8.0**: той самий звук, а процесор на заводських демо зайнятий на 64 % замість 70, і знову є вільна пам'ять. Нове у 1.7: музика в шести стилях, у кожному демо й ціла пісня, і `GAIN` на сторінці MASTER. На [сайті](https://gravkode.github.io/gravkode-fm1/): посібник у PDF, Academy із шістдесяти уроків, чотири набори музики. Усе збережене завантажується, як раніше. [Що нового](terykons/docs/RELEASE_1.8.0.md)
+Поточна версія **1.9.0**: `OCT-` і `OCT+` гортають сторінки меню назад і вперед; октаву вони міняють на HOME, а із затиснутим `EDIT` на будь-якій сторінці. Нове у 1.8: той самий звук, а процесор зайнятий менше. Нове у 1.7: музика в шести стилях, у кожному демо й ціла пісня. На [сайті](https://gravkode.github.io/gravkode-fm1/): посібник у PDF, Academy із шістдесяти уроків, чотири набори музики. Усе збережене завантажується, як раніше. [Що нового](terykons/docs/RELEASE_1.9.0.md)
 
 Від 1.6: Ableton Link. FM-1 має спільні темп, долю, старт і стоп з Ableton Live, музичними програмами на телефоні й іншими FM-1: через USB-кабель, твій Wi-Fi або власну мережу. Вмикається в GLO, на сторінці **LINK**; доки не ввімкнеш, його немає. Від версії 1.6 прошивка загалом поширюється за GPL-3.0. [Як це працює](terykons/docs/MANUAL.uk.md#link-glo-ще-раз) · [1.6.0](terykons/docs/RELEASE_1.6.0.md)
 
@@ -136,7 +136,7 @@
 
 SELECT вибирає доріжку (S1–S4, D1–D4; на SONG — рядок), для неї працюють клавіші, ALGO, PRESET, OSC, VOICES і кроки; назва її
 рушія — у шапці. Ручка ALGO вибирає її рушій (на барабанній доріжці: бочка, малий барабан, хай-хет), OCT- і OCT+ —
-октаву (від -2 до +2), MASTER — гучність, короткий SAVE зберігає налаштування й патерн, EDIT відкриває сторінки звуку. PRESET відкриває браузер
+октаву (від -2 до +2; на сторінці з вкладками вони гортають сторінки, а октаву там міняє затиснутий EDIT), MASTER — гучність, короткий SAVE зберігає налаштування й патерн, EDIT відкриває сторінки звуку. PRESET відкриває браузер
 усіх звуків доріжки за рушіями: кожен звучить одразу (OCT+ — лише цього рушія, OCT- — повернути, як було); із затиснутим
 кроком — власний звук цього кроку. EDIT
 відкриває додаткові сторінки й OUTPUT (стрій, рівень, AUX); затиснутий EDIT + поворот SELECT швидко вибирає сторінку.
@@ -198,7 +198,7 @@ K1 — TIMBRE, K2 — MORPH, K3 — HARMONICS (на екрані — свої н
 для даних) і натисніть Install. На сайті також посібник і Terykons у браузері: грати мишею чи клавіатурою.
 
 З власної збірки: `python3 terykons/site/build.py --out terykons/build/site --pkg
-terykons/build/terykons-1.8.0.fwsc --version 1.8.0`, потім `python3 -m http.server 8080 --directory terykons/build/site`
+terykons/build/terykons-1.9.0.fwsc --version 1.9.0`, потім `python3 -m http.server 8080 --directory terykons/build/site`
 і `http://localhost:8080/install/`.
 
 З тієї ж сторінки можна повернути заводську прошивку M-VAVE. Встановлення — на ваш власний ризик.
@@ -216,7 +216,7 @@ Terykons — застосунок на fm1-base (`base/`, git-підмодуль
 ```bash
 git clone --recursive https://github.com/gravkode/gravkode-fm1
 export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/fw-AC79_AIoT_SDK"
-python3 base/tools/build.py terykons --release 1.8.0   # terykons/build/terykons-1.8.0.fwsc
+python3 base/tools/build.py terykons --release 1.9.0   # terykons/build/terykons-1.9.0.fwsc
 python3 base/tools/build.py terykons --host             # симулятор для тестів:
 python3 terykons/tests/run_all.py                       # усі тести, яким не потрібен FM-1
 python3 base/tools/build.py terykons --web              # емулятор у браузері (Emscripten)

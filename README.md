@@ -15,7 +15,7 @@ reverb, all on the FM-1's own panel and screen.
 
 ---
 
-Current version **1.8.0**: the same sound for less of the processor, 64 % instead of 70 on the factory demos, and free memory again. New in 1.7: music in six styles, a demo and a whole song in each, and `GAIN` on the MASTER page. On [the site](https://gravkode.github.io/gravkode-fm1/en/): a manual as a PDF, the Academy with sixty lessons, four packs of music. Everything you saved loads as before. [What is new](terykons/docs/RELEASE_1.8.0.md)
+Current version **1.9.0**: `OCT-` and `OCT+` turn a menu's pages, back and on; the octave is theirs on HOME, and with `EDIT` held on every page. New in 1.8: the same sound for less of the processor. New in 1.7: music in six styles, a demo and a whole song in each. On [the site](https://gravkode.github.io/gravkode-fm1/en/): a manual as a PDF, the Academy with sixty lessons, four packs of music. Everything you saved loads as before. [What is new](terykons/docs/RELEASE_1.9.0.md)
 
 Since 1.6: Ableton Link. The FM-1 shares one tempo, one beat and start and stop with Ableton Live, music apps on a phone and other FM-1s: over the USB cable, your Wi-Fi or a network of its own. Turn it on in GLO, on the **LINK** page; it is off until you do. The firmware as a whole is under the GPL-3.0 since 1.6. [How](terykons/docs/MANUAL.md#link-glo-again) · [1.6.0](terykons/docs/RELEASE_1.6.0.md)
 
@@ -131,7 +131,7 @@ What every version brought: [the releases](https://github.com/gravkode/gravkode-
 **6-OP FM** opens in QUICK (9 pages). Hold EDIT and turn K4 right for DEEP (18 pages) or left for QUICK.
 
 SELECT picks the track (S1–S4, D1–D4; on SONG, the row) the keys, ALGO, PRESET, OSC, VOICES and the steps are for; ALGO picks its
-engine (on a drum track: bass drum, snare, hi-hat), OCT- and OCT+ the octave (-2 to +2), MASTER the volume, SAVE
+engine (on a drum track: bass drum, snare, hi-hat), OCT- and OCT+ the octave (-2 to +2; on a page with tabs they turn the pages, EDIT held gives the octave there), MASTER the volume, SAVE
 stores the settings and pattern, EDIT opens the sound's pages. Sound pages include the engine's extra controls and OUTPUT (tune, level, AUX mix);
 PRESET browses the factory banks and the user presets for this engine; with a step held, the step's own sound.
 Hold SAVE for the 64 user slots (four pages, OCT-/+); SELECT picks the sound's name, a place of Donetsk oblast; a white key saves or replaces that slot once they show (let go with nothing chosen, the settings are saved). A queued preset
@@ -190,7 +190,7 @@ In Chrome or Edge, open [https://gravkode.github.io/gravkode-fm1/install/](https
 and press Install. The site also has the manual and Terykons in the browser, played with the mouse or the keyboard.
 
 From a build of your own: `python3 terykons/site/build.py --out terykons/build/site --pkg
-terykons/build/terykons-1.8.0.fwsc --version 1.8.0`, then `python3 -m http.server 8080 --directory terykons/build/site`
+terykons/build/terykons-1.9.0.fwsc --version 1.9.0`, then `python3 -m http.server 8080 --directory terykons/build/site`
 and `http://localhost:8080/install/`.
 
 The same page writes M-VAVE's stock firmware back. Installing is at your own risk.
@@ -208,7 +208,7 @@ Docker), JieLi's AC79 SDK and Python with Pillow.
 ```bash
 git clone --recursive https://github.com/gravkode/gravkode-fm1
 export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/fw-AC79_AIoT_SDK"
-python3 base/tools/build.py terykons --release 1.8.0   # terykons/build/terykons-1.8.0.fwsc
+python3 base/tools/build.py terykons --release 1.9.0   # terykons/build/terykons-1.9.0.fwsc
 python3 base/tools/build.py terykons --host             # the simulator, for the tests:
 python3 terykons/tests/run_all.py                       # every test that needs no FM-1
 python3 base/tools/build.py terykons --web              # the browser emulator (Emscripten)
