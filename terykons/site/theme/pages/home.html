@@ -4,6 +4,7 @@
     <h1>{{h1}}</h1>
     <p class="lead">{{lead}}</p>
     <p class="acts"><a class="btn go" {{!href install}}>{{!icon install}}{{install_b}}</a> <a class="btn" {{!href emu}}>{{!icon play}}{{try_b}}</a></p>
+    <p class="st-from"><a {{!href story}}>{{story.from}}{{!icon arrow}}</a></p>
   </div>
 </section>
 
@@ -12,6 +13,18 @@
     <div class="listen">
       <div><h2 id="h-listen">{{listen.h}}</h2><p class="dim">{{listen.t}} <a {{!href music}}>{{listen.more}}</a></p></div>
       <ul class="tapes">{{#demos}}<li><button type="button" data-audio="{{&_up}}{{&file}}" aria-pressed="false"><i aria-hidden="true"></i><b>{{name}}</b><span>{{style}} · {{bpm}} BPM</span></button></li>{{/demos}}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec st-band" id="towns">
+  {{&band}}
+  <div class="wrap">
+    <div class="stack">
+      <h2>{{story.h}}</h2>
+      <p class="lead">{{story.t}}</p>
+      <p class="acts"><a class="btn" {{!href story}}>{{story.b}}</a></p>
+      <p class="st-cap">{{&band_by}}</p>
     </div>
   </div>
 </section>
@@ -83,18 +96,6 @@
   <div class="wrap">
     <div class="intro"><h2>{{screens.h}}</h2><p class="lead">{{screens.t}}</p></div>
     <div class="wall">{{#screens.list}}<figure>{{!screen $s | $t}}<figcaption>{{t}}</figcaption></figure>{{/screens.list}}</div>
-  </div>
-</section>
-
-<section class="sec st-band" id="towns">
-  {{&band}}
-  <div class="wrap">
-    <div class="stack">
-      <h2>{{story.h}}</h2>
-      <p class="lead">{{story.t}}</p>
-      <p class="acts"><a class="btn" {{!href story}}>{{story.b}}</a></p>
-      <p class="st-cap">{{&band_by}}</p>
-    </div>
   </div>
 </section>
 

@@ -47,7 +47,7 @@
    {"s": "master", "t": "MASTER: the miner and his lamp"}, {"s": "random", "t": "RANDOM varies the notes as far as you turn it"}, {"s": "show", "t": "A show that follows the music"}, {"s": "theme", "t": "The screen's colour is yours"}
   ]
  },
- "story": {"h": "Towns you can hear", "t": "The sounds of Terykons carry the names of towns and villages of the Donetsk region. Its author is from Toretsk, which the Russian army destroyed. Here is the story of those names, with photos.", "b": "Read the story", "alt": "Toretsk from the air: empty tower blocks under snow, white spoil heaps on the horizon", "cap": "Toretsk, March 2025.", "photo": "Photo:"},
+ "story": {"from": "I am from Toretsk. The story of these names", "h": "Towns you can hear", "t": "The sounds of Terykons carry the names of towns and villages of the Donetsk region. Its author is from Toretsk, which the Russian army destroyed. Here is the story of those names, with photos.", "b": "Read the story", "alt": "Toretsk from the air: empty tower blocks under snow, white spoil heaps on the horizon", "cap": "Toretsk, March 2025.", "photo": "Photo:"},
  "inst": {
   "h": "Installed from the browser",
   "t": "Nothing to download, nothing to open up. If it is not for you, M-VAVE's own firmware can go back on.",

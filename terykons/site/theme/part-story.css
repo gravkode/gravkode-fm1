@@ -40,6 +40,9 @@
 .st-give i { font-style: normal; font-weight: 600; color: var(--amber); margin-top: auto; padding-top: 6px; text-decoration: underline; }
 .st-small { font-size: 16px; color: #c9beb0; }
 .st-glory { font: 700 clamp(28px, 3.4vw, 46px)/1.1 var(--head); color: var(--cream); margin: 46px 0 34px; }
+.st-from { margin: 10px 0 0; }
+.st-from a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; color: var(--cream); text-shadow: 0 1px 14px rgba(8, 12, 20, .95); }
+.st-from .ic { width: 20px; height: 20px; color: var(--amber); }
 .st-band { overflow: hidden; background: #07080c; }
 .st-band::before { content: none; }
 .st-band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(7, 8, 12, 0) 26%, rgba(7, 8, 12, .7) 52%, rgba(7, 8, 12, .92)); }
