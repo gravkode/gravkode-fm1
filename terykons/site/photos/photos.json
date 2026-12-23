@@ -202,5 +202,17 @@
   "lic": "CC BY 4.0",
   "licurl": "https://creativecommons.org/licenses/by/4.0/",
   "page": "https://armyinform.com.ua/2026/07/04/tretij-rik-oborony-ukrayinski-voyiny-porivnyaly-chasiv-yar-do-ta-pislya-rosijskogo-vtorgnennya/"
+ },
+ "toretsk": {
+  "file": "toretsk.svg",
+  "w": 481,
+  "h": 618,
+  "date": "2024-05-04",
+  "by": {
+   "en": "P. V. Chesnokov, S. I. Potiuhov (the arms, 26 March 2003); Leonid76 (the drawing)"
+  },
+  "lic": "CC0",
+  "licurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:UKR_Toretsk_UHT.svg"
  }
 }

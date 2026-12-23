@@ -4,6 +4,8 @@
  "lead": "Soy de Toretsk. El ejército ruso destruyó mi ciudad. Hice un instrumento en el que sigue sonando.",
  "hero_alt": "Toretsk desde el aire: bloques vacíos y calles sin tejados bajo la nieve, una fila de escombreras blancas en el horizonte",
  "hero_cap": "Toretsk, marzo de 2025. En el horizonte, las escombreras.",
+ "arms": "Escudo de Toretsk",
+ "arms_alt": "El escudo de Toretsk: un campo verde, uno negro y uno rojo, sobre ellos la fresa dorada de una rozadora de carbón con un martillo y un pico, y encima una corona mural",
  "photo": "Foto:",
  "home": {
   "h": "Toretsk",
@@ -129,7 +131,7 @@
   "big": "Quien vino a la tierra ucraniana con un arma se quedará en ella.",
   "t": "Terykons es gratis y lo seguirá siendo. Si te gusta, dales las gracias a quienes defienden la región de Donetsk: dona a las Fuerzas Armadas de Ucrania.",
   "note": "Los enlaces llevan directamente a los sitios de quienes recaudan. Terykons no acepta dinero ni gana nada con esto.",
-  "photos": "El autor de cada foto figura debajo. Las licencias son CC BY; aquí las fotos están reducidas y algunas recortadas."
+  "photos": "El autor de cada foto figura debajo. Las licencias son CC BY; aquí las fotos están reducidas, algunas recortadas, y de la primera se quitó el emblema de la brigada de la esquina."
  },
  "gives": [
   {

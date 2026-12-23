@@ -29,6 +29,9 @@
 .tk-bar { position: sticky; top: 0; z-index: 50; background: rgba(11, 10, 12, .94); border-bottom: 1px solid var(--line); }
 .tk-bar > .wrap { display: flex; align-items: center; gap: clamp(10px, 2vw, 28px); min-height: 68px; }
 .tk-bar .brand { display: flex; align-items: center; gap: 12px; min-height: 44px; font: 700 21px/1 var(--head); letter-spacing: .09em; color: var(--cream); }
+/* the logo's second line, as wide as the first */
+.tk-bar .brand small { display: block; margin-top: .33em; font-size: .715em; font-weight: 600; letter-spacing: .15em; white-space: nowrap; color: var(--dim); }
+.tk-bar .brand small b { color: var(--amber); }
 .mark { flex: none; }
 .tk-bar .groups { display: flex; flex-wrap: wrap; gap: 2px; }
 .tk-bar .grp { position: relative; }
