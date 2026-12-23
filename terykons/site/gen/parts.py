@@ -9,7 +9,8 @@ from .site import APP, CONTENT, DOCS, THEME, diagram, panel
 
 ICON = {                                          # 24 x 24, a line of 2
     'install': '<path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/>', 'play': '<path d="M7 4.5v15l12-7.5z"/>', 'pause': '<path d="M8 5v14M16 5v14"/>',
-    'arrow': '<path d="M4 12h15m0 0-6-6m6 6-6 6"/>', 'menu': '<path d="M3 6h18M3 12h18M3 18h18"/>', 'close': '<path d="M5 5l14 14M19 5 5 19"/>',
+    'arrow': '<path d="M4 12h15m0 0-6-6m6 6-6 6"/>', 'menu': '<path d="M3 6h18M3 12h18M3 18h18"/>',
+    'instagram': '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/>', 'close': '<path d="M5 5l14 14M19 5 5 19"/>',
     'down': '<path d="m6 9 6 6 6-6"/>', 'link': '<path d="M9.5 14.5l5-5M8 11l-2.6 2.6a3.8 3.8 0 0 0 5.4 5.4L13.4 16M16 13l2.6-2.6a3.8 3.8 0 0 0-5.4-5.4L10.6 8"/>',
     'search': '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/>', 'book': '<path d="M12 6c-2-1.6-5-2-9-2v15c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zm0 0v15"/>',
     'file': '<path d="M6 3h8l5 5v13H6zM14 3v5h5"/>', 'check': '<path d="m4 12.5 5 5L20 6.5"/>', 'usb': '<path d="M12 21V4m0 0-2.5 3h5zM12 17l-5-3v-3M12 14l5-3V8M5.5 8h3v3h-3zM15.500 5h3v3h-3z"/>',
