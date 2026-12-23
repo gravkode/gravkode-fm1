@@ -4,7 +4,7 @@ import html
 import json
 import re
 
-from . import academy, docs, extra
+from . import academy, docs, extra, seo
 from .site import APP, CONTENT, DOCS, HERE, THEME, diagram, load, panel
 
 
@@ -36,6 +36,7 @@ def head(site, page, lang, here, title, description, langs, image=None):
     card = url + (image or (site.asset(HERE / 'photos' / f'{own}.jpg', 'photos') if own else site.asset(APP / 'docs/img/card.png', 'img')))
     out += ['<meta property="og:type" content="website">', '<meta property="og:site_name" content="Terykons">', f'<meta property="og:title" content="{q(title)}">',
             f'<meta property="og:description" content="{q(description)}">', f'<meta property="og:url" content="{me}">', f'<meta property="og:image" content="{card}">',
+            *(['<meta property="og:image:width" content="{}">\n<meta property="og:image:height" content="{}">'.format(*seo.size(site.copied[card[len(url):]]))] if card[len(url):] in site.copied else []),
             f'<meta property="og:locale" content="{site.langs[lang]["lang"]["og"]}">',
             *[f'<meta property="og:locale:alternate" content="{site.langs[l]["lang"]["og"]}">' for l in langs if l != lang],
             '<meta name="twitter:card" content="summary_large_image">']
@@ -49,20 +50,22 @@ def also(site, page, lang, here, langs):
 
 
 def put(site, path, lang, langs, page, title, description, main, more=None, robots=''):
-    """one page written: the shell (theme/pages/page.html) around main"""
+    """one page written: the shell (theme/pages/page.html) around main. more: scripts, _preload; seo (the title a search result shows), day (its words'
+    last change), way (the pages above it: [(name, address)]), name (its own there), ld (what else its structured data says)"""
+    more = more or {}
     here = path if path.endswith('/') or not path else path.rsplit('/', 1)[0] + '/' if '/' in path else ''
     x = site.langs[lang]['lang']
-    ctx = {'_lang': lang, '_here': here, '_page': page, '_langs': langs, '_what': f'{path} {lang}', '_up': site.up(here), '_title': title, '_description': description, '_short': x['short'],
-           '_meta': head(site, page, lang, here, title, description, langs) + robots, '_css': site.v('site.css', here), '_js': site.v('site.js', here), '_also': also(site, page, lang, here, langs),
+    ctx = {'_lang': lang, '_here': here, '_page': page, '_langs': langs, '_what': f'{path} {lang}', '_up': site.up(here), '_title': more.get('seo') or title, '_description': description, '_short': x['short'],
+           '_meta': head(site, page, lang, here, more.get('seo') or title, description, langs) + (robots or '\n<meta name="robots" content="max-image-preview:large">\n' + seo.data(site, page, lang, path, title.removesuffix(' · Terykons'), description, more)), '_css': site.v('site.css', here), '_js': site.v('site.js', here), '_also': also(site, page, lang, here, langs),
            '_fontcss': f'<link rel="stylesheet" href="{site.up(here)}{x["fonts"]}">' if x.get('fonts') else '',
            '_faces': ''.join(f'<link rel="preload" href="{site.up(here)}fonts/{n}.woff2" as="font" type="font/woff2" crossorigin>\n' for n in x['faces']),
            '_preload': '', '_main': main, '_scripts': '', '_consent': site.v('consent.js', here)}
-    if '_preload' in (more or {}):
+    if '_preload' in more:
         ctx['_preload'] = more['_preload'].replace('{up}', site.up(here))
-    ctx['_scripts'] = ''.join(f'<script src="{site.v(s, here)}" defer></script>\n' for s in ['consent.js', *(more or {}).get('scripts', [])])
+    ctx['_scripts'] = ''.join(f'<script src="{site.v(s, here)}" defer></script>\n' for s in ['consent.js', *more.get('scripts', [])])
     text = site.render('page', ctx)
     site.write(path + 'index.html' if path.endswith('/') or not path else path, text)
-    site.made[path] = {'lang': lang, 'page': page, 'title': title, 'langs': langs, 'robots': bool(robots)}
+    site.made[path] = {'lang': lang, 'page': page, 'title': title, 'langs': langs, 'robots': bool(robots), 'day': more.get('day', '')}
     return ctx
 
 
@@ -81,6 +84,7 @@ def make(site):
     site.theme_file('consent.js', consent(site))
     docs.plan(site)
     academy.plan(site)
+    site.facts['n_lessons'] = len(site.lessons)
     extra.register(site)
     for p in site.conf['pages']:
         for lang in site.langs:
@@ -96,7 +100,9 @@ def make(site):
             title = site.line(ctx, w['title'])
             title = html.unescape(re.sub(r'<[^>]+>', '', title))
             full = title if p['id'] == 'home' else f'{title} · Terykons'
-            put(site, path, lang, langs, p['id'], full, html.unescape(re.sub(r'<[^>]+>', '', site.line(ctx, w['description']))), main, {'scripts': SCRIPTS.get(p['id'], [])})
+            put(site, path, lang, langs, p['id'], full, html.unescape(re.sub(r'<[^>]+>', '', site.line(ctx, w['description']))), main,
+                {'scripts': SCRIPTS.get(p['id'], []), 'seo': html.unescape(re.sub(r'<[^>]+>', '', site.line(ctx, w['seo']))), 'day': seo.day(site, seo.sources(p['id'], lang)), 'name': 'Terykons' if p['id'] == 'home' else title,
+                 'way': seo.way(site, lang, *([p['under']] if p.get('under') else [])) if p['id'] != 'home' else [], 'ld': seo.more(site, p['id'], lang, ctx, w)})
     docs.chapters(site, put)
     academy.lessons(site, put)
     for lang in site.langs:                       # 404: GitHub Pages serves the one at the top; each language's own beside it
@@ -159,15 +165,5 @@ def bar(site, block):
 def finish(site):
     """the search's index, sitemap, robots; the addresses that were"""
     docs.index(site)
-    url = site.conf['url']
-    rows = []
-    for path, m in site.made.items():
-        if m['robots']:
-            continue
-        alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{url}{p}"/>' for l, p in m['langs'].items()) if len(m['langs']) > 1 else ''
-        rows.append(f'<url><loc>{url}{path}</loc>{alts}</url>')
-    for t in [*site.tools.values(), 'manual/', 'manual/uk/']:
-        rows.append(f'<url><loc>{url}{t}</loc></url>')
-    site.write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(rows) + '\n</urlset>\n')
-    site.write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {url}sitemap.xml\n')
+    seo.finish(site)
     site.write('.nojekyll', '')

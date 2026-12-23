@@ -1,5 +1,6 @@
 {
  "title": "Motores de sonido",
+ "seo": "Los {n_engines} motores Plaits en el M-VAVE FM-1 · Terykons",
  "description": "Los {n_engines} motores de Mutable Instruments Plaits en el FM-1: cómo suena cada uno, para qué sirve, sus mandos y sus sonidos de fábrica.",
  "lead": "{n_synth} motores para las pistas de sinte y {n_drum} para las de batería. Gira [[ALGORITHM]] y la pista pasa a ser otra cosa.",
  "filter": "Mostrar motores",

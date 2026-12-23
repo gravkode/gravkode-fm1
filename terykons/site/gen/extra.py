@@ -64,10 +64,15 @@ def places():
 
 
 def photo(site, here, k, alt, lazy=True):
-    """a photo of photos/, whose authors and licences are in photos/photos.json"""
+    """a photo of photos/, whose authors and licences are in photos/photos.json; a small screen takes NAME-800.jpg, the same photo 800 wide,
+    or NAME-tall.jpg, its left part, where the photo fills a phone's whole height"""
     p = load(HERE / 'photos' / 'photos.json')[k]
-    return (f'<img src="{site.up(here)}{site.asset(HERE / "photos" / p.get("file", f"{k}.jpg"), "photos")}" width="{p["w"]}" height="{p["h"]}" alt="{html.escape(alt, quote=True)}"'
-            f'{" loading=lazy" if lazy else " fetchpriority=high"} decoding="async">')
+    src, small = site.up(here) + site.asset(HERE / 'photos' / p.get('file', f'{k}.jpg'), 'photos'), HERE / 'photos' / f'{k}-800.jpg'
+    more = f' srcset="{site.up(here)}{site.asset(small, "photos")} 800w, {src} {p["w"]}w" sizes="(min-width: 900px) 640px, 100vw"' if small.exists() else ''
+    tall = HERE / 'photos' / f'{k}-tall.jpg'
+    pic = (f'<picture><source media="(max-width: 480px)" srcset="{site.up(here)}{site.asset(tall, "photos")}">', '</picture>') if tall.exists() else ('', '')
+    return (f'{pic[0]}<img src="{src}"{more} width="{p["w"]}" height="{p["h"]}" alt="{html.escape(alt, quote=True)}"'
+            f'{" loading=lazy" if lazy else " fetchpriority=high"} decoding="async">{pic[1]}')
 
 
 def photo_by(site, lang, k, cap, said):

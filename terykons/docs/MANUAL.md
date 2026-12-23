@@ -231,7 +231,8 @@ something is going on: SEQ while step mode is on another page, REC while recordi
 effect or the selected track's arp is on, so the open page's button is never mistaken for them. A screen reader hears
 the page and its place: PAGE MIDI, 2 OF 8.
 
-![SEQ held on TEMPO: its hint over the page's foot, SEQ HELD, LET GO STEP MODE; KEY LENGTH, REC CLEAR S1, OCT-/+ COPY, PASTE TRACK, K2 SWING, ALL TRACKS, K3 LENGTH X2, /2](img/screen-hint-seq.png "SEQ held") ![EDIT held on CHORDS' FILTER page: EDIT HELD; KEY CLEAR ITS LOCKS, SELECT THE SOUND'S PAGES, OCT-/+ OCTAVE, LOCKS SEQ, HOLD A STEP](img/screen-hint-edit.png "EDIT held")
+![SEQ held on TEMPO: its hint over the page's foot, SEQ HELD, LET GO STEP MODE; KEY LENGTH, REC CLEAR S1, OCT-/+ COPY, PASTE TRACK, K2 SWING, ALL TRACKS, K3 LENGTH X2, /2](img/screen-hint-seq.png "SEQ held")
+![EDIT held on CHORDS' FILTER page: EDIT HELD; KEY CLEAR ITS LOCKS, SELECT THE SOUND'S PAGES, OCT-/+ OCTAVE, LOCKS SEQ, HOLD A STEP](img/screen-hint-edit.png "EDIT held")
 
 **The buttons held.** SEQ or EDIT held for 0.4 s with nothing else pressed shows what it does held, in a frame over
 the page's foot (and says it to a screen reader), until it is used or let go; a tap shows nothing. SEQ: a white key
@@ -867,7 +868,8 @@ OFF, zero depth or 1:1 bypasses compression. SEL after SC TIME returns to the pr
 SAVE stores all eight compressors in the pattern. Older patterns load with SOURCE off.
 Back up before downgrading. Firmware 0.67 cannot read patterns saved by 0.68.
 
-![SIDECHAIN](img/sidechain.png) ![SC TIME](img/pressure.png)
+![SIDECHAIN](img/sidechain.png)
+![SC TIME](img/pressure.png)
 
 ### GLO (GLO)
 
@@ -1047,7 +1049,8 @@ The first three pages show the lake. The fourth FX page is **MASTER** (not the M
 
 ### GLUE, EQ (FX)
 
-![The GLUE page: the gauge's needle at 3.2 DB, beside it the seam pressed between two layers of rock; GLUE 60, ATTACK 10 MS, RELEASE AUTO, MIX 100%](img/screen-glue.png "GLUE") ![The EQ page: the curve over the frequencies, a dot on it for each band; LOW +3.5 DB, MID -4 DB, HIGH +3 DB, MID FREQ 680 HZ](img/screen-eq.png "EQ")
+![The GLUE page: the gauge's needle at 3.2 DB, beside it the seam pressed between two layers of rock; GLUE 60, ATTACK 10 MS, RELEASE AUTO, MIX 100%](img/screen-glue.png "GLUE")
+![The EQ page: the curve over the frequencies, a dot on it for each band; LOW +3.5 DB, MID -4 DB, HIGH +3 DB, MID FREQ 680 HZ](img/screen-eq.png "EQ")
 
 FX's last two pages finish the whole mix, after MASTER. Like MASTER they belong to the song, and SAVE keeps them. You hear them on
 the FM-1 and on USB 1–2; USB 3–10 stay dry. With GLUE at OFF and the bands at 0 DB the sound passes untouched.
@@ -1079,7 +1082,8 @@ CC, and LIVE's scenes and macros leave them alone.
 
 ### ARP (ARP)
 
-![The ARP page, ARP filled in its tabs (ARP, ARP 2, RANDOM), S1 CHORDS under them: S1's arp, UP-DOWN over two octaves, C E G held; its ladder from C4 up to G5 and back, the note playing white with a line down from it; MODE UP-DOWN, RATE 1/16, OCTAVES 2, small, in the bottom band; S1 HELD 3](img/screen-arp.png "ARP") ![The ladder as the arp plays, in the simulator](img/arp-ladder.gif "ARP playing")
+![The ARP page, ARP filled in its tabs (ARP, ARP 2, RANDOM), S1 CHORDS under them: S1's arp, UP-DOWN over two octaves, C E G held; its ladder from C4 up to G5 and back, the note playing white with a line down from it; MODE UP-DOWN, RATE 1/16, OCTAVES 2, small, in the bottom band; S1 HELD 3](img/screen-arp.png "ARP")
+![The ladder as the arp plays, in the simulator](img/arp-ladder.gif "ARP playing")
 
 The selected synth track's arpeggiator: the notes held (the keys, MIDI in, and the track's own steps) played one after
 another, in time. ARP shows its page, ARP again its second, once more RANDOM (below); with ARP held, SELECT turns to any. ARP is half lit
@@ -1167,7 +1171,8 @@ front (S1 to S4, bigger), each in a colour of its own (rose, orange, amber, yell
 violet for D1 to D4). They are spoil heaps as the Donbas has them: rocky, flat-topped, gullies running down them,
 each its own height and shape; in each row the tallest stands behind the others.
 
-![HOME by day, in the simulator: a blue sky, the sun, clouds drifting, the mine behind the terricons, smoke from the chimney](img/home-day.gif "HOME by day") ![HOME at night, in the simulator: the moon, the stars, a ribbon of light waving, the sheaves turning, the winding house's windows lit](img/home-night.gif "HOME at night")
+![HOME by day, in the simulator: a blue sky, the sun, clouds drifting, the mine behind the terricons, smoke from the chimney](img/home-day.gif "HOME by day")
+![HOME at night, in the simulator: the moon, the stars, a ribbon of light waving, the sheaves turning, the winding house's windows lit](img/home-night.gif "HOME at night")
 
 - **The mine** stands behind them: a headframe whose two sheaves turn while the song plays (an eighth of a turn a
   beat; still when it stops), a smaller headframe and a gallery running up to the big one, a chimney smoking by day,
@@ -1260,7 +1265,8 @@ selected one lit, one with voices mid (a drum track always), one without dim, ea
 
 ### The track alone (SEQ again)
 
-![SEQ again on S1: its notes as a piano roll, the page's 16 steps across, the keyboard at the left with C4 and C5 named; a chord on step 3, E4 and D4 two steps long, G major on step 9; the step playing lighter; S1 NOTES in the bottom band](img/screen-seq-notes.png "The notes of a synth track") ![SEQ again on D1: its 32 steps, a page a row, page 2 (on the white keys) on a green ground, each step's velocity a bar, pages 3 and 4 past its length; D1 STEPS in the bottom band](img/screen-seq-drum.png "The steps of a drum track")
+![SEQ again on S1: its notes as a piano roll, the page's 16 steps across, the keyboard at the left with C4 and C5 named; a chord on step 3, E4 and D4 two steps long, G major on step 9; the step playing lighter; S1 NOTES in the bottom band](img/screen-seq-notes.png "The notes of a synth track")
+![SEQ again on D1: its 32 steps, a page a row, page 2 (on the white keys) on a green ground, each step's velocity a bar, pages 3 and 4 past its length; D1 STEPS in the bottom band](img/screen-seq-drum.png "The steps of a drum track")
 
 ![One bar playing, in the simulator: S1's piano roll at the left, D1's pages at the right](img/seq-notes.gif "The track alone, playing")
 
@@ -1595,7 +1601,9 @@ TIMBRE (its exciter thins to a sparse crackle below the default), the 6-OP FM pa
 
 ## 7. The effect (FX)
 
-![The HALL page while the pattern plays: its tabs HALL, TAPE, ECHO, MASTER, GLUE, EQ; S1 CHORDS over the sky; the terricons and the mine across the pond, mirrored in it; a note's white ring in the middle, the tail's rings around it; AMOUNT 40, TIME 60, TONE 45, DIFFUSE 70, small, in the bottom band; ECHO 1/8. 375 MS, FX ON](img/screen-fx-hall.png "HALL") ![The TAPE page: the rings on every other row (VINTAGE); QUALITY VINTAGE, DIFFUSE 70, MOD 60, HALL 40](img/screen-fx-tape.png "TAPE") ![The ECHO page: the echoes' thicker rings, an eighth dotted apart; AMOUNT 30, TIME 1/8., FEEDBACK 45](img/screen-fx-echo.png "ECHO")
+![The HALL page while the pattern plays: its tabs HALL, TAPE, ECHO, MASTER, GLUE, EQ; S1 CHORDS over the sky; the terricons and the mine across the pond, mirrored in it; a note's white ring in the middle, the tail's rings around it; AMOUNT 40, TIME 60, TONE 45, DIFFUSE 70, small, in the bottom band; ECHO 1/8. 375 MS, FX ON](img/screen-fx-hall.png "HALL")
+![The TAPE page: the rings on every other row (VINTAGE); QUALITY VINTAGE, DIFFUSE 70, MOD 60, HALL 40](img/screen-fx-tape.png "TAPE")
+![The ECHO page: the echoes' thicker rings, an eighth dotted apart; AMOUNT 30, TIME 1/8., FEEDBACK 45](img/screen-fx-echo.png "ECHO")
 
 Terykons' effect is an echo in time with the tempo and the reverb of Mutable Instruments Beads, both coloured by Beads'
 media: digital, vintage or tape. The tracks go into it by their SEND (the mixer, section 4), in mono; each track's

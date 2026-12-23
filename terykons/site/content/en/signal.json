@@ -1,6 +1,7 @@
 {
  "title": "The signal path",
- "description": "An interactive map of Terykons: from the engine through filter, mixer, sidechain, effects and master to the output, with each block's real parameters and ranges.",
+ "seo": "FM-1 signal path, block by block · Terykons",
+ "description": "An interactive map of Terykons: from the engine through filter, mixer, sidechain, effects and master to the output, with each block's real ranges.",
  "lead": "Sound travels the mine from left to right. Press a block to see what it does, its real knobs and an example to repeat.",
  "groups": [
   "The track, each its own",

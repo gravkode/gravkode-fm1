@@ -11,7 +11,7 @@ import re
 import sys
 import zlib
 
-from . import docs
+from . import docs, seo
 from . import site as base
 from .site import DOCS, HERE, TRACKS
 
@@ -237,7 +237,11 @@ def lessons(site, put):
                        overview=site.to('academy', lang, here), say=json.dumps({'play': site.s(lang, 'ui.play'), 'stop': site.s(lang, 'ui.stop'), 'fail': w['fail']}, ensure_ascii=False).replace("'", '&#39;'),
                        lab=json.dumps({'name': x.slug, 'data': f'{up}assets/academy/{l["name"]}.json', 'player': f'{up}lesson/player.js', 'compare': src is not None, 'w': w['lab']}, ensure_ascii=False).replace('&', '&amp;').replace("'", '&#39;'))
             langs = {k: site.langs[k]['lang']['prefix'] + l['path'] for k in site.langs if site.exists('academy', k)}
-            put(site, here, lang, langs, 'lesson', f'{plain(t["title"])} · {site.s(lang, "nav.academy")} · Terykons', plain(t['short']), site.render('lesson', ctx), {'scripts': ['player.js', 'academy.js']})
+            tail = ' ' + site.s(lang, 'seo.lesson_d').replace('{n}', str(n)).replace('{min}', w['f']['min'].replace('{n}', str(x.data['minutes'])))
+            about = lambda s: s + tail if len(s + tail) <= seo.TEXT else seo.cut(s)
+            put(site, here, lang, langs, 'lesson', f'{plain(t["title"])} · {site.s(lang, "nav.academy")} · Terykons', about(plain(t['short'])), site.render('lesson', ctx),
+                {'scripts': ['player.js', 'academy.js'], 'seo': seo.fit(plain(t['title']), site.s(lang, 'seo.lesson')), 'day': seo.day(site, [tool.SRC / f'{x.slug}.json']), 'name': plain(t['title']), 'way': seo.way(site, lang, 'academy'),
+                 'ld': seo.lesson(site, lang, x, w, plain(t['goal']))})
             site.found.append((lang, here, 'main', plain(t['title']), ' '.join([t['short'], t['goal'], t['lead'], *(f'{q["h"]} {q["t"]}' for q in t['steps'].values())]), site.s(lang, 'nav.academy')))
 
 

@@ -1,6 +1,7 @@
 {
  "title": "Academy",
- "description": "Terykons Academy: hands-on lessons in electronic music on the FM-1. Six levels, from a first beat to a live set. Every lesson can be played right in the browser.",
+ "seo": "Learn electronic music on the FM-1: {n_lessons} lessons · Terykons",
+ "description": "Hands-on lessons in electronic music on the FM-1. Six levels, from a first beat to a live set. Every lesson can be played right in the browser.",
  "lead": "Lessons that leave you with music. Every step has been checked on the Terykons firmware: what to press, what the screen shows, what you hear. Follow them on your own FM-1 or right here on the emulator.",
  "how_h": "How it works",
  "how": [

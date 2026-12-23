@@ -1,5 +1,6 @@
 {
  "title": "Sound engines",
+ "seo": "The {n_engines} Plaits sound engines on the M-VAVE FM-1 · Terykons",
  "description": "The {n_engines} Mutable Instruments Plaits engines on the FM-1: what each sounds like, what it is good for, its knobs and factory sounds.",
  "lead": "{n_synth} engines for the synth tracks and {n_drum} for the drum tracks. Turn [[ALGORITHM]] and a track becomes something else.",
  "filter": "Show the engines",

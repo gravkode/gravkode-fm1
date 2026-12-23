@@ -1,5 +1,6 @@
 {
- "title": "Cambios", "description": "Terykons versión a versión: Ableton Link, Song Mode, GLUE y EQ, patrones con sonido propio, LIVE y todo lo anterior.",
+ "title": "Cambios",
+ "seo": "Cambios de Terykons: versiones del firmware del FM-1", "description": "Terykons versión a versión: Ableton Link, Song Mode, GLUE y EQ, patrones con sonido propio, LIVE y todo lo anterior.",
  "lead": "Lo principal de cada versión. Las notas completas, con la compatibilidad, están en GitHub.",
  "soon": "Aún no ha salido", "full": "Notas de la versión", "see": "Cómo funciona", "older": "Versiones anteriores y archivos de firmware", "older_t": "Todo lo anterior a la 0.62 está en la página de versiones.",
  "items": {

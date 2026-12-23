@@ -1,5 +1,6 @@
 {
  "title": "MIDI implementation",
+ "seo": "FM-1 MIDI implementation: CC table, channels · Terykons",
  "description": "MIDI on the FM-1 with Terykons: ports, channels, every control change, messages in and out, clock.",
  "lead": "What the FM-1 takes and what it sends. The tables are made from the firmware's own data.",
  "jump": true,

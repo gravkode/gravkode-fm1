@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MPL-2.0
 """What build.py --check looks for in the finished folder: links and anchors that lead nowhere, addresses of the old site that are
-gone, words missing in a language or left in English, marks of a template that nothing filled."""
+gone, words missing in a language or left in English, marks of a template that nothing filled; and what a search engine reads:
+titles and descriptions, the languages' links back, the structured data, the sitemap, llms.txt."""
 import json
 import re
 from collections import Counter
@@ -19,7 +20,7 @@ class Page(HTMLParser):
     def __init__(self, text):
         super().__init__(convert_charrefs=True)
         self.ids, self.links, self.h1, self.title, self.lang, self.bad, self.robots = [], [], 0, '', '', [], ''
-        self.stack, self.canon = [], ''
+        self.stack, self.canon, self.about, self.alts, self.ld = [], '', '', {}, []
         self.feed(text)
 
     def handle_starttag(self, tag, attrs):
@@ -35,6 +36,13 @@ class Page(HTMLParser):
         self.h1 += tag == 'h1'
         if tag == 'link' and a.get('rel') == 'canonical':
             self.canon = a.get('href', '')
+        if tag == 'link' and a.get('rel') == 'alternate' and a.get('hreflang'):
+            self.alts[a['hreflang']] = a.get('href', '')
+        if tag == 'meta' and a.get('name') == 'description':
+            self.about = a.get('content', '')
+        if tag == 'script' and a.get('type') == 'application/ld+json':
+            self.ld.append('')
+            self.stack[-1] = 'ld'
         if tag == 'meta' and a.get('name') == 'robots':
             self.robots = a.get('content', '')
         if tag == 'img' and 'alt' not in a:
@@ -42,8 +50,12 @@ class Page(HTMLParser):
         for k in LINKS:
             if a.get(k) and not (tag == 'link' and a.get('rel') == 'alternate' and 0):
                 self.links.append(a[k])
+        self.links += [x.split()[0] for x in (a.get('srcset') or '').split(',') if x.strip()]
 
     def handle_endtag(self, tag):
+        if tag == 'script' and self.stack and self.stack[-1] == 'ld':
+            self.stack.pop()
+            return
         if tag in self.stack:
             while self.stack.pop() != tag:
                 pass
@@ -51,6 +63,8 @@ class Page(HTMLParser):
     def handle_data(self, d):
         if self.stack and self.stack[-1] == 'title' and 'svg' not in self.stack:
             self.title += d
+        if self.stack and self.stack[-1] == 'ld':
+            self.ld[-1] += d
 
 
 def shape(v, at=''):
@@ -87,6 +101,41 @@ def words(site):
                     out.append(f'{f.name} {l}: {k[1:]} is still English: {t[:50]}')
                 if l in ('uk', 'ru') and isinstance(t, str) and re.search('[ыэъё]' if l == 'uk' else '[іїєґ]', t.lower()):
                     out.append(f'{f.name} {l}: {k[1:]} has letters of another language: {t[:50]}')
+    return out
+
+
+def found(site, pages, file_of):
+    """what a search engine reads"""
+    out, own, seen = [], site.conf['url'], {}
+    name_of = lambda u: u[len(own):] + 'index.html' if u.endswith('/') else u[len(own):]
+    for name, p in pages.items():
+        if not p.canon or 'noindex' in p.robots:
+            continue
+        for what, t, n in (('title', p.title.strip(), 65), ('description', p.about, 165)):
+            if not t or len(t) > n:
+                out.append(f'{name}: the {what} has {len(t)} letters, {n} at most: {t[:60]}')
+            if t and seen.setdefault((what, p.lang, t), name) != name:
+                out.append(f'{name}: the same {what} as {seen[what, p.lang, t]}')
+        for l, u in p.alts.items():
+            q = pages.get(name_of(u)) if u.startswith(own) else None
+            if not q or q.canon != u or l != 'x-default' and (q.lang != l or p.canon not in q.alts.values()):
+                out.append(f'{name}: hreflang {l}: {u} is not that page, or has no link back')
+        if p.alts and p.alts.get(p.lang) != p.canon:
+            out.append(f'{name}: not among its own languages')
+        if len(p.ld) != 1:
+            out.append(f'{name}: {len(p.ld)} sets of structured data, not one')
+        for t in p.ld:
+            try:
+                graph = json.loads(t)['@graph']
+            except (ValueError, KeyError, TypeError) as e:
+                out.append(f'{name}: structured data: {e}')
+                continue
+            ids = {x.get('@id') for x in graph}
+            out += [f'{name}: structured data: {u} is not there' for u in dict.fromkeys(re.findall(r'"(' + re.escape(own) + r'[^"#]*)"', json.dumps(graph))) if not file_of(u, '').exists()]
+            out += [f'{name}: structured data: nothing is {i}' for i in dict.fromkeys(re.findall(r'\{"@id": "([^"]+)"\}', json.dumps(graph))) if i not in ids]
+    text = (site.out / 'llms.txt').read_text(encoding='utf-8')
+    out += [f'llms.txt: {u} is not there' for u in re.findall(r'\]\((' + re.escape(own) + r'[^)]*)\)', text) if not file_of(u, '').exists()]
+    out += [f'{f}: left over: {m}' for f in ('llms.txt', 'llms-full.txt') for m in dict.fromkeys(re.findall(r'\{\{?\w[^}]{0,40}\}|\[\[|<[a-z]+[ >]', (site.out / f).read_text(encoding='utf-8')))]
     return out
 
 
@@ -160,6 +209,9 @@ def run(site):
     for u in listed:
         if not file_of(u, '').exists():
             out.append(f'sitemap.xml: {u} is not there')
+    want = {p.canon for p in pages.values() if p.canon and 'noindex' not in p.robots}
+    out += [f'sitemap.xml: no {u}' for u in sorted(want - set(listed))] + [f'sitemap.xml: {u} is no page of its own' for u in sorted(set(listed) - want)]
+    out += found(site, pages, file_of)
     for l in site.langs:
         for id_, *_ in json.loads((root / f'assets/search.{l}.json').read_text(encoding='utf-8')):
             f, frag = file_of(id_, 'index.html'), urldefrag(id_)[1]

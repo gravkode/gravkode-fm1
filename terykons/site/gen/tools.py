@@ -7,7 +7,7 @@ import json
 import re
 import shutil
 
-from . import pages
+from . import pages, seo
 from .pages import between, once
 from .site import APP, CONTENT, THEME, load
 
@@ -54,7 +54,8 @@ def shell(site, name, text, w, analytics=False):
     here = path
     what = path + 'index.html'
     up = site.up(here)
-    ctx = {'_lang': site.default, '_here': here, '_tool': name, '_page': '', '_short': site.langs[site.default]['lang']['short'], '_up': up, '_what': what}
+    first = site.fallback                         # (the page as it lies there is in English, its own words; tool.js puts it into the visitor's language)
+    ctx = {'_lang': first, '_here': here, '_tool': name, '_page': '', '_short': site.langs[first]['lang']['short'], '_up': up, '_what': what}
     site.used = set()
     head = site.render('_head', ctx).replace('<a class="skip" href="#main">', '<a class="skip" href="#tk-main">')
     foot = site.render('_foot', ctx)
@@ -66,18 +67,20 @@ def shell(site, name, text, w, analytics=False):
              'words': {l: {k: site.s(l, k) for k in sorted(site.used)} for l in langs}}
     js = once((THEME / 'tool.js').read_text(encoding='utf-8'), '/*WORDS*/null', json.dumps(table, ensure_ascii=False), 'theme/tool.js')
     site.theme_file(f'tool-{name}.js', js)
-    d = w[site.default]
+    d = w[first]
     q = lambda t: html.escape(t, quote=True)
-    meta = '\n'.join([f'<link rel="canonical" href="{top}{path}">', *[f'<link rel="alternate" hreflang="{l}" href="{top}{path}?lang={l}">' for l in langs], f'<link rel="alternate" hreflang="x-default" href="{top}{path}">',
+    meta = '\n'.join([f'<link rel="canonical" href="{top}{path}">',
                       '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Terykons">', f'<meta property="og:title" content="{q(d["title"])}">',
                       f'<meta property="og:description" content="{q(d["description"])}">', f'<meta property="og:url" content="{top}{path}">', f'<meta property="og:image" content="{top}{site.asset(APP / "docs/img/card.png", "img")}">',
+                      '<meta name="twitter:card" content="summary_large_image">', '<meta name="robots" content="max-image-preview:large">',
+                      seo.data(site, name, first, path, d['title'].removesuffix(' · Terykons'), d['description'], {'way': seo.way(site, first), 'name': site.s(first, 'nav.' + name), 'day': seo.released()}),
                       '<meta name="theme-color" content="#0b0a0c">', f'<link rel="icon" href="{up}assets/icon.svg" type="image/svg+xml">'])
     text = re.sub(r'<title>.*?</title>', lambda _: f'<title>{html.escape(d["title"])}</title>', text, count=1, flags=re.S)
     if '<meta name="description"' in text:
         text = re.sub(r'<meta name="description" content="[^"]*">', lambda _: f'<meta name="description" content="{q(d["description"])}">', text, count=1)
     else:
         meta = f'<meta name="description" content="{q(d["description"])}">\n' + meta
-    text = once(text, '<html lang="en">', f'<html lang="{site.default}">', what)
+    text = once(text, '<html lang="en">', f'<html lang="{first}">', what)
     style = (THEME / 'faces.css').read_text(encoding='utf-8') + (THEME / 'tool.css').read_text(encoding='utf-8') + ((THEME / 'tool-text.css').read_text(encoding='utf-8') if name != 'emu' else '')
     own = THEME / f'tool-{name}.css'
     style += own.read_text(encoding='utf-8') if own.exists() else ''
@@ -88,7 +91,7 @@ def shell(site, name, text, w, analytics=False):
     text = once(text, '<body>', '<body>\n' + shadow('tk-head', head), what)
     text = once(text, '<main>', '<main id="tk-main" tabindex="-1">', what)
     i = text.rindex('</body>')
-    site.made[path] = {'lang': site.default, 'page': name, 'title': d['title'], 'langs': {}, 'robots': True}    # (its own languages are in it)
+    site.made[path] = {'lang': first, 'page': name, 'title': d['title'], 'langs': {}, 'robots': True}    # (its own languages are in it)
     return text[:i] + shadow('tk-foot', foot) + text[i:]
 
 
@@ -207,6 +210,16 @@ def manual(site):
             continue
         what = path + 'index.html'
         text = p.read_text(encoding='utf-8')
-        links = '\n'.join([f'<link rel="canonical" href="{top}{path}">', *[f'<link rel="alternate" hreflang="{k}" href="{top}{v}">' for k, v in pair.items()], f'<link rel="icon" href="{site.up(path)}assets/icon.svg" type="image/svg+xml">'])
+        q = lambda t: html.escape(t, quote=True)
+        t, d = site.s(l, 'seo.manual'), site.s(l, 'seo.manual_d')
+        text = re.sub(r'<title>.*?</title>', lambda _: f'<title>{html.escape(t)}</title>', text, count=1, flags=re.S)
+        text = re.sub(r'<meta name="description" content="[^"]*">', lambda _: f'<meta name="description" content="{q(d)}">', text, count=1)
+        links = '\n'.join([f'<link rel="canonical" href="{top}{path}">', *[f'<link rel="alternate" hreflang="{k}" href="{top}{v}">' for k, v in pair.items()], f'<link rel="alternate" hreflang="x-default" href="{top}{pair[site.fallback]}">',
+                           '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Terykons">', f'<meta property="og:title" content="{q(t)}">', f'<meta property="og:description" content="{q(d)}">', f'<meta property="og:url" content="{top}{path}">',
+                           f'<meta property="og:image" content="{top}{site.asset(APP / "docs/img/card.png", "img")}">', '<meta name="twitter:card" content="summary_large_image">', '<meta name="robots" content="max-image-preview:large">',
+                           seo.data(site, 'manual', l, path, t, d, {'way': seo.way(site, l, 'docs'), 'name': site.s(l, 'foot.manual'), 'day': seo.day(site, [APP / 'docs' / ('MANUAL.md' if l == 'en' else f'MANUAL.{l}.md')])}),
+                           f'<link rel="icon" href="{site.up(path)}assets/icon.svg" type="image/svg+xml">'])
         text = once(text, '</head>', links + '\n</head>', what)
+        pic = lambda m: m.group(0)[:-1] + ' width="{}" height="{}">'.format(*seo.size((p.parent / m.group(1)).resolve())) if ' width=' not in m.group(0) else m.group(0)
+        text = re.sub(r'<img src="([^":]+\.(?:png|gif))"[^>]*>', pic, text)      # (their sizes: the text does not jump as they come)
         p.write_text(text, encoding='utf-8')

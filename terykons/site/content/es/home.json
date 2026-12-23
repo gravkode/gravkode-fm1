@@ -1,6 +1,7 @@
 {
  "title": "Terykons — el M-VAVE FM-1 convertido en groovebox",
- "description": "Firmware libre y gratuito para el M-VAVE FM-1: {n_synth} motores de síntesis y {n_drum} de percusión, ocho pistas, secuenciador con parameter locks, LIVE, Song Mode, diez canales de audio USB y Ableton Link.",
+ "seo": "Terykons: firmware libre para el sintetizador M-VAVE FM-1",
+ "description": "Firmware libre que hace del M-VAVE FM-1 una groovebox de ocho pistas: {n_synth} motores de síntesis, secuenciador con locks, canciones, audio USB y Ableton Link.",
  "h1": "Una groovebox dentro de tu FM-1",
  "lead": "Terykons es un firmware libre y gratuito para el M-VAVE FM-1. Ocho pistas, secuenciador, efectos y canciones enteras en el propio instrumento, sin ordenador.",
  "install_b": "Instalar", "try_b": "Probar en el navegador",

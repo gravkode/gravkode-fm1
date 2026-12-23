@@ -1,5 +1,5 @@
 {
- "title": "Встановити Terykons на FM-1", "description": "Прошивка для M-VAVE FM-1 прямо з браузера: Chrome або Edge, USB-кабель і кілька хвилин.",
+ "title": "Встановити прошивку Terykons на M-VAVE FM-1", "description": "Прошивка для M-VAVE FM-1 прямо з браузера: Chrome або Edge, USB-кабель і кілька хвилин.",
  "t": {
   "title": "Встановити Terykons",
   "intro": "Під'єднай FM-1 через USB і натисни «Встановити». Це працює в Chrome або Edge на комп'ютері. Браузер один раз спитає дозволу на MIDI: дозволь.",

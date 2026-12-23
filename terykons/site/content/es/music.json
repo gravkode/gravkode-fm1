@@ -1,6 +1,7 @@
 {
  "title": "Demos",
- "description": "La música que toca el propio FM-1 con Terykons: seis estilos, cada uno con su demo y una canción entera. Motores, secuenciador y proceso de cada pieza, y comparaciones al mismo volumen.",
+ "seo": "Cómo suena el FM-1: techno, acid, dub, ambient · Terykons",
+ "description": "La música que toca el propio FM-1 con Terykons: seis estilos, cada uno con demo y canción entera, cómo está hecha cada pieza y comparaciones a igual volumen.",
  "lead": "Seis estilos, cada uno con una canción entera y una demo sacada de ella. Todo se compuso para Terykons y lo toca el motor del propio firmware, sin plugins ni mastering posterior. Las grabaciones salen del simulador, que ejecuta el mismo código que el FM-1.",
  "test": "La música aún se está terminando. Lo que oyes ahora son versiones de trabajo del simulador del firmware.",
  "pieces_h": "Las piezas",

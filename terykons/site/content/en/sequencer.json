@@ -1,5 +1,6 @@
 {
  "title": "How a step plays",
+ "seo": "How the FM-1 sequencer plays a step · Terykons",
  "description": "The FM-1's sequencer step by step: clock, condition, locks, ratchet, microtiming, arpeggio and MIDI out.",
  "lead": "A step looks like a mere light, yet it answers five questions. Press any and see how.",
  "jump": true,

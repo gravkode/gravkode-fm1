@@ -18,9 +18,10 @@ and, only with the word `YES` at the end, publishes.
 | `content/LANG/PAGE.json` | the words of a page; `tools/` those of the installer, Wi-Fi, the emulator, Companion |
 | `content/changelog.json`, `content/pieces.json` | versions and dates; the music: made by `pieces.py`, see its head |
 | `content/packs.json`, `packs/`, `audio/packs/` | the packs to download, made by `terykons/music/packs.py`; a pack's line taken out of the list leaves it off the site |
-| `photos/` | the photos of the story page; `photos.json` has the author, the licence and the source of each, and the page prints them under it. `toretsk.svg` is the town's coat of arms (CC0) |
+| `photos/` | the photos of the story page; `photos.json` has the author, the licence and the source of each, and the page prints them under it. `NAME-800.jpg` is the same photo 800 wide, for small screens, `snow-tall.jpg` the left part of the big one, for a phone held upright. `toretsk.svg` is the town's coat of arms (CC0) |
 | `theme/` | templates (`pages/`), one style (`site.css` and `part-*.css`), the scripts |
-| `gen/` | the builder: `site.py` (addresses, marks in the words), `tpl.py` (templates), `pages.py`, `docs.py` (chapters, PDFs, search), `tools.py` (base's pages), `check.py` |
+| `llms.md`, `root/` | the head of `llms.txt`; the files for the top of the host (`gravkode.github.io`), a repository of its own: `robots.txt` counts only there |
+| `gen/` | the builder: `site.py` (addresses, marks in the words), `tpl.py` (templates), `pages.py`, `docs.py` (chapters, PDFs, search), `tools.py` (base's pages), `seo.py` (what a search engine reads), `check.py` |
 | `audio/` | the sounds of the demos page, made by `pieces.py` |
 | `audio/academy/`, `gen/academy.py`, `theme/academy.js`, `content/*/academy.json` | the Academy: recordings, the pages out of `docs/content/academy/*.json`, the interactive lesson, its words. How a lesson is written: `docs/DOCUMENTATION_PIPELINE.md` |
 
@@ -47,6 +48,11 @@ where a page is its id in `site.json`, `docs:ID` a heading of a chapter, `manual
 **A new language**: copy `strings/en.json` and `content/en/` to the new code, translate, and give `lang` in the strings its name, its
 order and, if the letters are not in Barlow Condensed or Fira Sans Condensed, a style file with its fonts (`fonts`). Nothing in the code names a language.
 Until a chapter of the manual is translated its English is offered, and said to be English.
+
+**What a search engine reads** is made by `gen/seo.py` and looked over by `check.py`. A page's `seo` is the title in a search result (65 letters at most, 60 are better;
+the heading on the page stays `title`), `description` the text under it (165 at most). A chapter and a lesson get theirs from their own words and `seo` in
+`strings/LANG.json`. The sitemap's dates are those of the last commit of a page's words. `llms.txt` and `llms-full.txt` are for assistants that read them; Google
+does not. `google` in `site.json` is the name of Search Console's file: while it is on the site, the site is ours there.
 
 **A page that is told by its words alone** needs no template: `sections` in its JSON, blocks as in `gen/article.py`.
 

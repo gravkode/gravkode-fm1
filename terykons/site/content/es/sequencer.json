@@ -1,5 +1,6 @@
 {
  "title": "Cómo suena un paso",
+ "seo": "Cómo toca un paso el secuenciador del FM-1 · Terykons",
  "description": "El secuenciador del FM-1 paso a paso: reloj, condición, locks, ratchet, microtiempo, arpegio y salida MIDI.",
  "lead": "Un paso parece solo una luz, pero responde a cinco preguntas. Pulsa cualquiera y mira cómo.",
  "jump": true,

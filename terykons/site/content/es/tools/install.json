@@ -1,5 +1,5 @@
 {
- "title": "Instalar Terykons en el FM-1", "description": "Firmware para el M-VAVE FM-1 desde el navegador: Chrome o Edge, un cable USB y unos minutos.",
+ "title": "Instalar el firmware Terykons en el M-VAVE FM-1", "description": "Firmware para el M-VAVE FM-1 desde el navegador: Chrome o Edge, un cable USB y unos minutos.",
  "t": {
   "title": "Instalar Terykons",
   "intro": "Conecta el FM-1 por USB y pulsa «Instalar». Funciona en Chrome o Edge, en un ordenador. El navegador pedirá permiso para el MIDI una sola vez: acéptalo.",

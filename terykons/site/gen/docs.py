@@ -9,6 +9,7 @@ import json
 import pathlib
 import re
 
+from . import seo
 from . import site as base
 from .parts import tidy
 from .site import CONTENT, DOCS, SiteBlocks, SiteDoc, load
@@ -153,8 +154,7 @@ def chapters(site, put):
             site.found.append((lang, where, i, t, x, title))
         first = re.search(r'<p>(.*?)</p>', h, re.S)
         lead = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', first.group(1)))) if first else title
-        if len(lead) > 170:
-            lead = lead[:170].rsplit(' ', 1)[0].rstrip(',;:. ') + '…'
+        lead = seo.cut(lead)
         mine = [k for k in order if (lang, k) in site.texts]
         i = mine.index(name)
         near = lambda k: {'to': site.up(where) + site.texts[lang, k][0], 'h': plain(site, lang, site.texts[lang, k][2][0][1])}
@@ -166,7 +166,8 @@ def chapters(site, put):
                'home': site.to('home', lang, where), 'home_t': site.s(lang, 'nav.home'), 'docs': site.to('docs', lang, where), 'docs_t': site.s(lang, 'nav.docs'),
                'prev': near(mine[i - 1]) if i else None, 'next': near(mine[i + 1]) if i + 1 < len(mine) else None, 'prev_t': w['prev'], 'next_t': w['next']}
         langs = {l: site.texts[l, name][0] for l in site.langs if (l, name) in site.texts}
-        put(site, where, lang, langs, 'chapter', f'{title} · {site.s(lang, "nav.docs")} · Terykons', lead, site.render('chapter', ctx), {'scripts': ['docs.js']})
+        put(site, where, lang, langs, 'chapter', f'{title} · {site.s(lang, "nav.docs")} · Terykons', lead, site.render('chapter', ctx),
+            {'scripts': ['docs.js'], 'seo': seo.fit(title, site.s(lang, 'seo.chapter')), 'day': seo.day(site, [BOOK / lang / f'{name}.md']), 'name': title, 'way': seo.way(site, lang, 'docs')})
 
 
 # ---- the PDFs
@@ -213,7 +214,7 @@ def page(site, lang, here, w):
             continue
         r = have_[0]
         name = w['pdf'][kind][0]
-        cards.append({'name': name, 't': w['pdf'][kind][1], 'img': up + r['img'] if r['img'] else '', 'mine': r['lang'] == lang, 'kind': kind,
+        cards.append({'name': name, 't': w['pdf'][kind][1], 'img': up + r['img'] if r['img'] else '', 'wh': 'width="{}" height="{}"'.format(*seo.size(site.copied[r['img']])) if r['img'] else '', 'mine': r['lang'] == lang, 'kind': kind,
                       **halves([{'href': up + x['href'], 'file': x['file'], 'l': site.langs[x['lang']]['lang']['name'], 'lc': x['lang'],
                                  'facts': w['facts'].replace('{v}', str(x['version'])).replace('{n}', str(x['pages'])).replace('{mb}', f'{x["bytes"] / 1e6:.1f}'.replace('.', dec)), 'name': name} for x in have_])})
     if not cards:

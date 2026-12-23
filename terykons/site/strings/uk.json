@@ -23,6 +23,7 @@
   "page": "Сторінка", "knob": "Ручка", "parameter": "Параметр", "range": "Діапазон", "default": "Із коробки", "test": "Пробні дані", "copy_link": "Посилання на цей розділ",
   "error404": "Тут порожня порода", "error404_t": "Такої сторінки немає: або адреса з помилкою, або її засипало. Ось дорога назад.", "error404_b": "На головну"
  },
+ "seo": {"chapter": [" · Посібник FM-1 · Terykons", " · Посібник Terykons", " · Terykons"], "lesson": [" · Урок для FM-1 · Terykons", " · FM-1 · Terykons", " · Terykons"], "lesson_d": "Урок {n} на FM-1 або на емуляторі в браузері, {min}.", "manual": "Посібник Terykons на одній сторінці, для M-VAVE FM-1", "manual_d": "Усе про Terykons, відкриту прошивку для M-VAVE FM-1, на одній сторінці: доріжки, рушії, секвенсор, ефекти, USB, MIDI й Ableton Link."},
  "foot": {
   "line": "Відкрита прошивка для M-VAVE FM-1", "by": "Автор:", "source": "Код", "contact": "Пошта", "analytics": "Аналітика", "manual": "Посібник однією сторінкою", "licence": "Ліцензії й автори",
   "marks": "M-VAVE і FM-1 належать їхнім власникам. Ableton і Link — торгові марки Ableton AG. Terykons не пов'язаний із M-VAVE, Mutable Instruments чи Ableton."

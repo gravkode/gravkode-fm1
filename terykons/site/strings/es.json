@@ -23,6 +23,7 @@
   "page": "Página", "knob": "Mando", "parameter": "Parámetro", "range": "Rango", "default": "De fábrica", "test": "Datos de prueba", "copy_link": "Enlace a esta sección",
   "error404": "Aquí solo hay roca", "error404_t": "Esta página no existe: la dirección tiene un error o la página quedó enterrada. Este es el camino de vuelta.", "error404_b": "Ir al inicio"
  },
+ "seo": {"chapter": [" · Manual del FM-1 · Terykons", " · Manual de Terykons", " · Terykons"], "lesson": [" · Lección del FM-1 · Terykons", " · FM-1 · Terykons", " · Terykons"], "lesson_d": "Lección {n} en el FM-1 o en su emulador del navegador, {min}.", "manual": "Manual de Terykons en una página, para el M-VAVE FM-1", "manual_d": "Todo sobre Terykons, el firmware libre para el M-VAVE FM-1, en una página: pistas, motores, secuenciador, efectos, USB, MIDI y Ableton Link."},
  "foot": {
   "line": "Firmware abierto para el M-VAVE FM-1", "by": "Autor:", "source": "Código", "contact": "Correo", "analytics": "Analítica", "manual": "El manual en una página (en inglés)", "licence": "Licencias y autores",
   "marks": "M-VAVE y FM-1 pertenecen a sus propietarios. Ableton y Link son marcas de Ableton AG. Terykons no tiene relación con M-VAVE, Mutable Instruments ni Ableton."

@@ -1,6 +1,6 @@
 /* the story of the names: photos of the towns, the names, where to give; and its band on the front page */
 .st-hero { position: relative; display: grid; align-items: end; min-height: min(86vh, 820px); background: #07080c; overflow: hidden; }
-.st-hero > img, .st-band > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0% 0%; }
+.st-hero > picture img, .st-band > picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0% 0%; }
 .st-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(7, 8, 12, 0) 34%, rgba(7, 8, 12, .66) 64%, var(--coal) 94%); }
 .st-hero .wrap { position: relative; z-index: 1; width: 100%; align-self: stretch; display: flex; flex-direction: column; justify-content: flex-end; padding-top: max(46vh, 290px); padding-bottom: clamp(28px, 4vw, 52px); }
 .st-hero h1 { font-size: clamp(42px, 8vw, 104px); }

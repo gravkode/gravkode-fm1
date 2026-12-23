@@ -1,5 +1,6 @@
 {
  "title": "Implementación MIDI",
+ "seo": "MIDI en el FM-1: tabla de CC, puertos, canales · Terykons",
  "description": "MIDI en el FM-1 con Terykons: puertos, canales, todos los Control Change, mensajes de entrada y salida, y reloj.",
  "lead": "Lo que el FM-1 recibe y envía. Las tablas salen de los datos del propio firmware.",
  "jump": true,

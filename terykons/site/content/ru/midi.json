@@ -1,5 +1,6 @@
 {
  "title": "Таблица MIDI",
+ "seo": "MIDI на FM-1: таблица CC, порты, каналы · Terykons",
  "description": "MIDI на FM-1 с Terykons: порты, каналы, все Control Change, сообщения на вход и выход, clock.",
  "lead": "Что FM-1 принимает и что отправляет. Таблицы составлены из данных самой прошивки.",
  "jump": true,
