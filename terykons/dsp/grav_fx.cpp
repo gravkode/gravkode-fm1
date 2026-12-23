@@ -58,6 +58,8 @@ uint32_t random_state;                    // the wow and flutter's own random st
 
 int32_t echo_write;                       // the line's next sample
 float echo_delay;                         // the echoes' delay in samples, gliding to TIME's (a tape's pitch bend)
+uint32_t echo_time_was = ~0u;             // TIME and the tempo echo_target_delay is for: the delay they ask for
+float echo_bpm_was, echo_target_delay;
 float echo_lp, echo_hp;                   // the loop's low pass and its DC blocker
 float echo_send, hall_send;               // the sends, smoothed
 volatile float meter_in, meter_hall;      // (0.33) for the screen: the loudest since its last take
@@ -69,7 +71,7 @@ const char* const kEchoNames[GRAV_ECHO_TIMES] = {
   "1/32", "1/16T", "1/16", "1/8T", "1/16.", "1/8", "1/4T", "1/8.", "1/4", "1/2T", "1/4.", "1/2" };
 
 // a sample through the media (as Beads' dry signal goes: VINTAGE 12 bits, DIRTY TAPE mu-law; the tapes saturate)
-inline float media(float x, uint8_t quality) {
+inline __attribute__((always_inline)) float media(float x, uint8_t quality) {
   switch (quality) {
     case GRAV_FX_VINTAGE:
       return static_cast<float>(static_cast<int32_t>(x * 2048.0f)) / 2048.0f;
@@ -116,7 +118,7 @@ struct EchoIn {
 };
 
 template <bool E, bool H>
-inline void echo_chunk(const EchoIn& c, float* to_hall, beads::FloatFrame* wet, float* sent) {
+inline __attribute__((always_inline)) void echo_chunk(const EchoIn& c, float* to_hall, beads::FloatFrame* wet, float* sent) {
   const bool clean = c.quality == GRAV_FX_DIGITAL;
   float s = *sent;
   for (size_t i = 0; i < c.size; ++i) {
@@ -154,7 +156,7 @@ inline void echo_chunk(const EchoIn& c, float* to_hall, beads::FloatFrame* wet, 
 }
 
 // a part's quiet count: nothing sent and under kQuietPeak for `wait` samples, off
-bool still_live(bool sent, float peak, uint32_t n, uint32_t* quiet, uint32_t wait) {
+inline __attribute__((always_inline)) bool still_live(bool sent, float peak, uint32_t n, uint32_t* quiet, uint32_t wait) {
   if (sent || peak >= kQuietPeak) {
     *quiet = 0;
     return true;
@@ -210,7 +212,8 @@ extern "C" int grav_fx_busy(const grav_fx_params_t* p) {
   return running || p->hall > 0.0f || p->echo > 0.0f;
 }
 
-extern "C" void grav_fx_process(const grav_fx_params_t* p, const float* in, float* l, float* r, uint32_t n) {
+// (1.8) in RAM: it runs at every chunk, behind the voices
+extern "C" PLAT_RAM_CODE void grav_fx_process(const grav_fx_params_t* p, const float* in, float* l, float* r, uint32_t n) {
   const bool echo_on = p->echo > 0.0f, hall_on = p->hall > 0.0f, on = echo_on || hall_on;
   if (!running && !on) {
     float sent = 0.0f;
@@ -224,12 +227,17 @@ extern "C" void grav_fx_process(const grav_fx_params_t* p, const float* in, floa
     return;
   }
   // ECHO's time fitted to the line (halved until it fits: still in time)
-  const float target = grav_echo_heard(p->echo_time, p->bpm) * kSampleRate;
+  if (p->echo_time != echo_time_was || p->bpm != echo_bpm_was) {   // (1.8: worked out as they change)
+    echo_time_was = p->echo_time;
+    echo_bpm_was = p->bpm;
+    echo_target_delay = PLAT_FAR(grav_echo_heard)(p->echo_time, p->bpm) * kSampleRate;
+  }
+  const float target = echo_target_delay;
   if (echo_on && !echo_live) {
-    echo_start(target);
+    PLAT_FAR(echo_start)(target);
   }
   if (hall_on && !hall_live) {
-    hall_start();
+    PLAT_FAR(hall_start)();
   }
   running = true;
   const bool echo_runs = echo_live, hall_runs = hall_live;
@@ -285,7 +293,7 @@ extern "C" void grav_fx_process(const grav_fx_params_t* p, const float* in, floa
     }
     if (hall_runs) {
       float hall_l[kChunk], hall_r[kChunk];
-      PLAT_FAR(hall_process)(to_hall, hall_l, hall_r, size, hall_send);
+      hall_process(to_hall, hall_l, hall_r, size, hall_send);
       for (size_t i = 0; i < size; ++i) {
         wet[i].l += hall_l[i];
         wet[i].r += hall_r[i];

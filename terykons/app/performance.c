@@ -132,7 +132,7 @@ static void perf_ramp(uint32_t n)
     perf_follow();
 }
 
-static inline float perf_value(unsigned i, float base)
+static inline __attribute__((always_inline)) float perf_value(unsigned i, float base)
 {
     if (!perf.delta[i]) return base;
     return fm_clampf(base + perf.delta[i], 0.0f, 100.0f);

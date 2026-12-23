@@ -33,6 +33,10 @@ A track on `OFF` is silent: the notes in its steps stay, but there is nobody to 
 [`CHORDS`](#engine-chords), [`STRING MCH`](#engine-string-mch) and [`CHIPTUNE`](#engine-chiptune) play a whole chord from one note and take one voice. Put the harmony on `S3`, and the other three are free.
 :::
 
+::: limits STRING, SPEECH and PARTICLE: two notes at once
+These three engines need much more memory than the rest, and it is enough for two voices over all the tracks. A third note takes the place of an earlier one, a released note first, then the oldest held. If three begin at the same moment, the first two sound. For a wide chord take another engine: [`STRING MCH`](#engine-string-mch) or [`CHORDS`](#engine-chords).
+:::
+
 ## MONO {#voices-mono}
 
 On `MONO` the last note always wins. Every new note starts the envelope again. Let it go while the previous key is still down, and the sound goes back to the old note without a new attack. That is how trills and quick basses are played: hold one note and tap another.

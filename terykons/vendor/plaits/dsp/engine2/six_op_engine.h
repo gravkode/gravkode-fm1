@@ -106,6 +106,10 @@ class SixOpEngine : public Engine {
   void LoadBank(int bank);
   
  private:
+  static void Patches(SixOpEngine* e, const EngineParameters& parameters, int patch_index);
+  static void Load(FMVoice* v, const fm::Patch* patch);
+  static void Unpatched(SixOpEngine* e, const EngineParameters& parameters, const fm::Patch* patch);
+
   stmlib::HysteresisQuantizer2 patch_index_quantizer_;
   static fm::Algorithms<6>* algorithms_;
   fm::Patch* patches_;

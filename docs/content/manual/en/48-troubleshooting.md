@@ -32,6 +32,7 @@ It is nearly always one of three things: another track is selected, step mode is
 | I changed a sound and it changed everywhere | That is how it is meant to be: the sound is shared. If you want one apart, set `SOUND` to `OWN` |
 | `SONG NOT EMPTY: CLEAR IT` on `DEMOS` | A factory song does not go over yours. Save yours with the Companion page, open `SONG` and hold [[OCT-]] for a second |
 | No room for a factory song | `NEEDS` says how many more empty patterns it wants. Clear those you do not need: [[HOME]] with [[REC]] twice |
+| `DEMOS NOT HERE: INSTALL AGAIN` | The update was cut off at its very end, before the factory music was written. Everything else works. Install the same version once more |
 | The demos sound as in the old version | An update does not change them by itself. `DEMOS`, [[K3]], with the sequencer stopped |
 | The chain is gone | One pattern picked by hand ends it |
 | Cleared by mistake | [[HOME+SEQ]] at once, before the next change |

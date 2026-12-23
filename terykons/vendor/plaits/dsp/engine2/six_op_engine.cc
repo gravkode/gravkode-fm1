@@ -56,7 +56,7 @@ void FMVoice::Init(fm::Algorithms<6>* algorithms, float sample_rate) {
   patch_ = NULL;
 }
 
-void FMVoice::Render(float* buffer, size_t size) {
+PLAT_RAM_CODE __attribute__((noinline)) void FMVoice::Render(float* buffer, size_t size) {
   if (!patch_) {
     return;
   }
@@ -125,7 +125,45 @@ void SixOpEngine::LoadUserData(const uint8_t* user_data) {
   }
 }
 
-void SixOpEngine::Render(
+// Terykons 1.8: SixOpEngine::Render and FMVoice::Render run from the RAM of the
+// FM-1. The free-running mode and the loading of patches stay in the flash.
+__attribute__((noinline)) void SixOpEngine::Patches(
+    SixOpEngine* e, const EngineParameters& parameters, int patch_index) {
+  // Terykons: the sound editor's patch (parameters.fm_patch) replaces the bank's, for held notes too.
+  if (parameters.fm_patch) {
+    std::memcpy(&e->custom_patch_, parameters.fm_patch, sizeof(e->custom_patch_));
+    e->custom_valid_ = true;
+    for (int i = 0; i < kNumSixOpVoices; ++i)
+      if (e->voice_[i].patch() == &e->custom_patch_) e->voice_[i].RefreshPatch();
+  } else {
+    e->patches_[patch_index].Unpack(e->bank_ + patch_index * fm::Patch::SYX_SIZE);
+    e->loaded_ |= 1u << patch_index;
+  }
+}
+
+__attribute__((noinline)) void SixOpEngine::Load(FMVoice* v, const fm::Patch* patch) {
+  v->LoadPatch(patch);
+}
+
+__attribute__((noinline)) void SixOpEngine::Unpatched(
+    SixOpEngine* e, const EngineParameters& parameters, const fm::Patch* patch) {
+  const float t = parameters.morph;
+  e->voice_[0].mutable_lfo()->Scrub(2.0f * kCorrectedSampleRate * t);
+
+  for (int i = 0; i < kNumSixOpVoices; ++i) {
+    e->voice_[i].LoadPatch(patch);
+    Voice<6>::Parameters* p = e->voice_[i].mutable_parameters();
+    p->sustain = i == 0 ? true : false;
+    p->gate = false;
+    p->note = parameters.note;
+    p->velocity = parameters.accent;
+    p->brightness = parameters.timbre;
+    p->envelope_control = t;
+    e->voice_[i].set_modulations(e->voice_[0].lfo());
+  }
+}
+
+PLAT_RAM_CODE void SixOpEngine::Render(
     const EngineParameters& parameters,
     float* out,
     float* aux,
@@ -133,44 +171,23 @@ void SixOpEngine::Render(
     bool* already_enveloped) {
   int patch_index = patch_index_quantizer_.Process(
       parameters.harmonics * 1.02f);
-  // Terykons: the sound editor's patch (parameters.fm_patch) replaces the bank's, for held notes too.
-  if (parameters.fm_patch && (!custom_valid_ ||
-      std::memcmp(&custom_patch_, parameters.fm_patch, sizeof(custom_patch_)))) {
-    std::memcpy(&custom_patch_, parameters.fm_patch, sizeof(custom_patch_));
-    custom_valid_ = true;
-    for (int i = 0; i < kNumSixOpVoices; ++i)
-      if (voice_[i].patch() == &custom_patch_) voice_[i].RefreshPatch();
-  }
-  if (!parameters.fm_patch && !(loaded_ & (1u << patch_index))) {
-    patches_[patch_index].Unpack(bank_ + patch_index * fm::Patch::SYX_SIZE);
-    loaded_ |= 1u << patch_index;
-  }
+  if (parameters.fm_patch
+      ? !custom_valid_ || PLAT_FAR(memcmp)(&custom_patch_, parameters.fm_patch, sizeof(custom_patch_))
+      : !(loaded_ & (1u << patch_index)))
+    PLAT_FAR(Patches)(this, parameters, patch_index);
   const fm::Patch* selected_patch = parameters.fm_patch ? &custom_patch_ : &patches_[patch_index];
   
   if (parameters.trigger & TRIGGER_UNPATCHED) {
-    const float t = parameters.morph;
-    voice_[0].mutable_lfo()->Scrub(2.0f * kCorrectedSampleRate * t);
-
-    for (int i = 0; i < kNumSixOpVoices; ++i) {
-      voice_[i].LoadPatch(selected_patch);
-      Voice<6>::Parameters* p = voice_[i].mutable_parameters();
-      p->sustain = i == 0 ? true : false;
-      p->gate = false;
-      p->note = parameters.note;
-      p->velocity = parameters.accent;
-      p->brightness = parameters.timbre;
-      p->envelope_control = t;
-      voice_[i].set_modulations(voice_[0].lfo());
-    }
+    PLAT_FAR(Unpatched)(this, parameters, selected_patch);
   } else {
     // Terykons: a knob edit must reach a currently held note too. Do not retarget a previous release on a new strike:
     // that strike chooses its own internal voice below, preserving the other voice's old patch tail.
     if (!(parameters.trigger & TRIGGER_RISING_EDGE) && (parameters.trigger & TRIGGER_HIGH) &&
         voice_[active_voice_].patch() != selected_patch)
-      voice_[active_voice_].LoadPatch(selected_patch);
+      PLAT_FAR(Load)(&voice_[active_voice_], selected_patch);
     if (parameters.trigger & TRIGGER_RISING_EDGE) {
       active_voice_ = (active_voice_ + 1) % kNumSixOpVoices;
-      voice_[active_voice_].LoadPatch(selected_patch);
+      PLAT_FAR(Load)(&voice_[active_voice_], selected_patch);
       voice_[active_voice_].mutable_lfo()->Reset();
     }
     Voice<6>::Parameters* p = voice_[active_voice_].mutable_parameters();
@@ -200,24 +217,20 @@ void SixOpEngine::Render(
   // }
 
   // Staggered rendering.
-  copy(
-      &acc_buffer_[0],
-      &acc_buffer_[(kNumSixOpVoices - 1) * size],
-      &temp_buffer_[0]);
-  fill(
-      &temp_buffer_[(kNumSixOpVoices - 1) * size],
-      &temp_buffer_[kNumSixOpVoices * size],
-      0.0f);
+  PLAT_FAR(memcpy)(
+      &temp_buffer_[0], &acc_buffer_[0],
+      (kNumSixOpVoices - 1) * size * sizeof(float));
+  PLAT_FAR(memset)(
+      &temp_buffer_[(kNumSixOpVoices - 1) * size], 0, size * sizeof(float));
   rendered_voice_ = (rendered_voice_ + 1) % kNumSixOpVoices;
   voice_[rendered_voice_].Render(temp_buffer_, size * kNumSixOpVoices);
 
   for (size_t i = 0; i < size; ++i) {
     aux[i] = out[i] = SoftClip(temp_buffer_[i] * 0.25f);
   }
-  copy(
-      &temp_buffer_[size],
-      &temp_buffer_[kNumSixOpVoices * size],
-      &acc_buffer_[0]);
+  PLAT_FAR(memcpy)(
+      &acc_buffer_[0], &temp_buffer_[size],
+      (kNumSixOpVoices - 1) * size * sizeof(float));
 }
 
 }  // namespace plaits

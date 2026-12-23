@@ -134,7 +134,11 @@ const size_t kSlotAlign = LargestAlign<GRAV_ENGINE_TYPES>();
 // Each voice's RAM for its engine's Init, as much as Plaits gives its own: Particle takes it all (its diffuser's
 // 8192 16-bit samples: 16,384 B, the same on the FM-1 and the host), String 15 KB, Speech 14, the 6-op FM 5, the
 // string machine 4; tests/engines.txt checks every engine's share. (20 KB until 0.63: 4 KB a voice nothing took.)
+// (1.8) Only those first three need a big place (GRAV_ENGINE_BIG): two big and two small ones, a voice's place its own
+// until another needs it (grav_plaits_room)
 const size_t kVoiceRam = 16 * 1024;
+const size_t kSmallRam = 5632;
+const uint32_t kSmallPlaces = GRAV_BIG_VOICES - GRAV_BIG_PLACES;
 
 // A drum voice's: Terykons' drums (a few hundred bytes each; the hi-hat Init takes 96 bytes of RAM)
 #define GRAV_DRUM_TYPES grav::Kick, grav::Snare, grav::Hat
@@ -156,6 +160,7 @@ struct Voice {
   size_t slot_size;
   char* ram;
   size_t ram_size;
+  uint32_t place;                    // (1.8) a synth voice's: 0.. big ones, from GRAV_BIG_PLACES on small ones
   plaits::Engine* engine;
   float fifo_out[plaits::kBlockSize];
   float fifo_aux[plaits::kBlockSize];
@@ -175,7 +180,8 @@ struct Voice {
 // the drum voices' in the RAM (separate scratch per drum)
 Voice voices[GRAV_VOICES];
 alignas(kSlotAlign) unsigned char voice_slot[GRAV_BIG_VOICES][kSlotSize] GRAV_POOL;
-char voice_ram[GRAV_BIG_VOICES][kVoiceRam] __attribute__((aligned(8))) GRAV_POOL;
+char big_ram[GRAV_BIG_PLACES][kVoiceRam] __attribute__((aligned(8))) GRAV_POOL;
+char small_ram[kSmallPlaces][kSmallRam] __attribute__((aligned(8))) GRAV_POOL;
 alignas(kDrumSlotAlign) unsigned char drum_slot[kDrumVoices][kDrumSlotSize];
 char drum_ram[kDrumVoices][kDrumRam] __attribute__((aligned(8)));
 
@@ -239,6 +245,39 @@ int drum_kind(uint32_t engine) {
 
 bool is_drum(uint32_t engine) { return drum_kind(engine) >= 0; }
 
+void put(Voice& v, uint32_t place) {
+  v.place = place;
+  v.ram = place < GRAV_BIG_PLACES ? big_ram[place] : small_ram[place - GRAV_BIG_PLACES];
+  v.ram_size = place < GRAV_BIG_PLACES ? kVoiceRam : kSmallRam;
+}
+
+// The words of [at, at + n) that point into [from, from + size] point as far on: what an engine (in its slot) and what it
+// keeps in its RAM (the 6-op FM's voices) hold of that RAM. By their value alone, without knowing the engine: nothing
+// else there reads as such an address (a float would be 7e-38; a phase, one in a million)
+void repoint(void* at, size_t n, const char* from, size_t size, const char* to) {
+  char* p = static_cast<char*>(at);
+  for (size_t i = 0; i + sizeof(uintptr_t) <= n; i += sizeof(uintptr_t)) {
+    uintptr_t x;
+    std::memcpy(&x, p + i, sizeof x);
+    if (x - reinterpret_cast<uintptr_t>(from) <= size) {
+      x += reinterpret_cast<uintptr_t>(to) - reinterpret_cast<uintptr_t>(from);
+      std::memcpy(p + i, &x, sizeof x);
+    }
+  }
+}
+
+// a, with a small engine in a big place, and b, about to be built anew: each in the other's place, a's sound going on
+void trade(Voice& a, Voice& b) {
+  const uint32_t place = a.place;
+  char* const was = a.ram;
+  const size_t used = a.ram_used;
+  put(a, b.place);
+  put(b, place);
+  std::memcpy(a.ram, was, used);
+  repoint(a.slot, a.slot_size, was, used, a.ram);
+  repoint(a.ram, used, was, used, a.ram);
+}
+
 void choose(uint32_t i, uint32_t engine) {
   Voice& v = voices[i];
   const bool drum_voice = i >= GRAV_BIG_VOICES;
@@ -247,6 +286,9 @@ void choose(uint32_t i, uint32_t engine) {
   }
   if (!drum_voice && engine >= GRAV_ENGINE_COUNT) {
     engine = GRAV_ENGINE_WAVESHAPING; // (the second drum models: a drum voice's alone)
+  }
+  if (GRAV_ENGINE_BIG(engine) && v.place >= GRAV_BIG_PLACES) {
+    engine = GRAV_ENGINE_WAVESHAPING; // (1.8: no room for it: grav_plaits_room was not asked)
   }
   const uint32_t previous_random = stmlib::Random::state();
   stmlib::Random::Seed(0x21u + i * 0x9e3779b9u);
@@ -304,8 +346,13 @@ extern "C" void grav_plaits_init(void) {
     const bool drum = i >= GRAV_BIG_VOICES;
     v.slot = drum ? drum_slot[i - GRAV_BIG_VOICES] : voice_slot[i];
     v.slot_size = drum ? kDrumSlotSize : kSlotSize;
-    v.ram = drum ? drum_ram[i - GRAV_BIG_VOICES] : voice_ram[i];
-    v.ram_size = drum ? kDrumRam : kVoiceRam;
+    if (drum) {
+      v.place = GRAV_BIG_VOICES;
+      v.ram = drum_ram[i - GRAV_BIG_VOICES];
+      v.ram_size = kDrumRam;
+    } else {
+      put(v, i);
+    }
     choose(i, drum ? GRAV_ENGINE_BASS_DRUM : GRAV_ENGINE_WAVESHAPING);
   }
   initialized = true;
@@ -336,6 +383,42 @@ extern "C" void grav_plaits_voice_engine_later(uint32_t voice, uint32_t engine) 
   }
 }
 
+extern "C" int grav_plaits_has_big(uint32_t voice) {
+  return voice < GRAV_BIG_VOICES && GRAV_ENGINE_BIG(voices[voice].id);
+}
+
+extern "C" int grav_plaits_room(uint32_t voice, uint32_t engine, uint32_t asleep) {
+  if (!initialized) {
+    grav_plaits_init();
+  }
+  if (voice >= GRAV_BIG_VOICES || !GRAV_ENGINE_BIG(engine)) {
+    return 1;
+  }
+  Voice& v = voices[voice];
+  if (v.place >= GRAV_BIG_PLACES) {
+    uint32_t from = GRAV_BIG_VOICES;
+    for (uint32_t i = 0; i < GRAV_BIG_VOICES; ++i) {      // a small engine's, first
+      if (voices[i].place < GRAV_BIG_PLACES && !GRAV_ENGINE_BIG(voices[i].id)) {
+        from = i;
+      }
+    }
+    for (uint32_t i = 0; i < GRAV_BIG_VOICES && from == GRAV_BIG_VOICES; ++i) {
+      if (voices[i].place < GRAV_BIG_PLACES && (asleep >> i & 1u)) {
+        choose(i, GRAV_ENGINE_WAVESHAPING);               // (its own again as it wakes: grav_plaits_voice_engine)
+        from = i;
+      }
+    }
+    if (from == GRAV_BIG_VOICES) {
+      return 0;
+    }
+    trade(voices[from], v);
+  }
+  if (v.id != engine || v.due) {                          // (at once: the next one asking must not take its place)
+    choose(voice, engine);
+  }
+  return 1;
+}
+
 extern "C" uint32_t grav_plaits_voice_engine_id(uint32_t voice) {
   return voice < GRAV_VOICES ? voices[voice].id : GRAV_ENGINE_ALL;
 }
@@ -349,10 +432,10 @@ extern "C" void grav_plaits_reset_voice(uint32_t voice) {
   v.fifo_enveloped = info[v.id].own_envelope;
 }
 
-static int render_fifo(uint32_t voice, const grav_plaits_params_t* in, float* out, float* aux,
+static PLAT_RAM_CODE __attribute__((noinline)) int render_fifo(uint32_t voice, const grav_plaits_params_t* in, float* out, float* aux,
                                   uint32_t size) {
   if (!initialized) {
-    grav_plaits_init();
+    PLAT_FAR(grav_plaits_init)();
   }
   Voice& v = voices[voice < GRAV_VOICES ? voice : 0];
   const uint32_t previous_random = stmlib::Random::state();
@@ -433,17 +516,17 @@ static int render_fifo(uint32_t voice, const grav_plaits_params_t* in, float* ou
 // A sequencer event can leave less than one Plaits block in this span. If the
 // FIFO covers all of it, keep the strike until the first actual engine call.
 // Copy the controls too: a lock or a new span can change them in the meantime.
-extern "C" int grav_plaits_render(uint32_t voice, const grav_plaits_params_t* in, float* out, float* aux,
+extern "C" PLAT_RAM_CODE int grav_plaits_render(uint32_t voice, const grav_plaits_params_t* in, float* out, float* aux,
                                   uint32_t size) {
-  if (!initialized) grav_plaits_init();
+  if (!initialized) PLAT_FAR(grav_plaits_init)();
   Voice& v = voices[voice < GRAV_VOICES ? voice : 0];
   const uint32_t left = plaits::kBlockSize - v.fifo_read;
   if (in->strike) {
     v.pending = size <= left;  // at most one attack per 12-sample synthesis period
     if (v.pending) {
-      v.attack = *in;
+      PLAT_FAR(std::memcpy)(&v.attack, in, sizeof v.attack);
       if (in->controls) {
-        v.attack_controls = *in->controls;
+        PLAT_FAR(std::memcpy)(&v.attack_controls, in->controls, sizeof v.attack_controls);
         v.attack.controls = &v.attack_controls;
       }
     }

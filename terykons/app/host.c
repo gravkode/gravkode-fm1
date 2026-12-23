@@ -89,6 +89,11 @@ int app_host_cmd(const char *cmd, const char *a, const char *b, const char *c, c
         return 1;
     }
 #endif
+    if (!strcmp(cmd, "music_flash")) {       /* (1.8) music_flash 1: the factory music from the simulated flash, as an
+                                              * FM-1 has it ("data FILE 0xF1000" puts it there); 0: as compiled in */
+        music_flash = (uint8_t)!!atoi(a);
+        return 1;
+    }
     if (!strcmp(cmd, "splash")) {            /* the splash at power-on, as the FM-1 draws it (the pictures) */
         app_splash();
         return 1;

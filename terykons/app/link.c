@@ -28,7 +28,7 @@ typedef struct {
     uint8_t on, net, rsv[2];                 /* LINK on; OVER: NET_* */
 } link_rec_t;
 _Static_assert(sizeof(link_rec_t) <= LINK_SLOT && LINK_SLOTS * LINK_SLOT <= 0xF00u, "a slot each, 0xF00 kept clear");
-_Static_assert(LINK_REC_LO >= SONG_LO + 0x2000u && LINK_REC_LO + 0x2000u <= PLAT_XDATA1_HI, "after the song's");
+_Static_assert(LINK_REC_LO >= SONG_LO + 0x2000u && LINK_REC_LO + 0x2000u <= MUSIC_LO, "after the song's, before the music");
 
 static struct {
     link_rec_t r;                            /* what fm1-base reads and writes (app_wifi_store) */

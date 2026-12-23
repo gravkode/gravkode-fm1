@@ -1,0 +1,102 @@
+# (1.8) STRING, PARTICLE and SPEECH sound on two voices at once, whatever VOICES says (dsp/grav_plaits.h
+# GRAV_BIG_PLACES); the other engines on all four. What a voice sounds like as it moves to make room for one:
+# dual_core_test.cpp. tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/big_voices.txt terykons/build/host
+wait 600
+listen
+tap GLO
+wait 30
+turn SELECT 1
+wait 30
+turn K1 -1
+wait 30
+turn SELECT 1
+wait 30
+turn K1 -1
+wait 30
+turn SELECT 1
+wait 30
+turn K1 -1
+wait 30
+turn SELECT -3
+wait 30
+turn K1 3
+wait 30
+expect voices 4
+unsaid BUT ITS SOUND
+tap HOME
+wait 30
+# WAVESHAPE: a chord of four
+midi 90 3C 64
+midi 90 40 64
+midi 90 43 64
+midi 90 47 64
+wait 30
+expect voices_held 4
+# ... held as the engine changes to STRING: no more than two of them sound on; let go, all of them
+turn ALGO 10
+wait 100
+expect wave 12
+expect engine_ram >14000
+wait 400
+peakreset
+wait 300
+expect peak_db_min -50
+midi 80 3C 00
+midi 80 40 00
+midi 80 43 00
+midi 80 47 00
+wait 300
+expect voices_held 0
+# a chord of four: its last two notes, each on a voice of its own
+midi 90 3C 64
+midi 90 40 64
+midi 90 43 64
+midi 90 47 64
+wait 30
+expect voices_held 2
+expect note 71
+midi 80 47 00
+wait 30
+expect voices_held 1
+midi 80 3C 00
+midi 80 40 00
+midi 80 43 00
+wait 300
+expect voices_held 0
+expect note -1
+# GLO VOICES says so
+tap GLO
+wait 30
+listen
+turn K1 -1
+wait 30
+said S1 VOICES 3, BUT ITS SOUND 2
+turn K1 1
+wait 30
+said S1 VOICES 4, BUT ITS SOUND 2
+shot big-voices.png
+turn K1 -2
+wait 30
+said S1 VOICES 2
+unsaid BUT
+turn K1 2
+wait 30
+tap HOME
+wait 30
+# another engine: four again
+turn ALGO -10
+wait 100
+expect wave 0
+midi 90 3C 64
+midi 90 40 64
+midi 90 43 64
+midi 90 47 64
+wait 30
+expect voices_held 4
+midi 80 3C 00
+midi 80 40 00
+midi 80 43 00
+midi 80 47 00
+wait 300
+expect voices_held 0

@@ -1021,7 +1021,8 @@ line says what K1 would load, ALL DEMOS or ITS SONG, and how many patterns that 
 LOADING, then DEMOS IN and where each one is. A saved pattern is always protected, even with only locks or hidden steps. The FM-1 also
 skips the queued pattern and the playing pattern if it has unsaved changes. A demo there already, untouched, is not put in
 twice. No empty pattern left: DEMOS NO EMPTY PATTERN. Fewer empty patterns than demos missing: those that fit go in, DEMOS
-NO ROOM FOR ALL. Playing, with the flash's spare room used up: DEMOS STOP TO LOAD (stopped, room is made).
+NO ROOM FOR ALL. Playing, with the flash's spare room used up: DEMOS STOP TO LOAD (stopped, room is made). DEMOS NOT HERE:
+INSTALL AGAIN: the update was cut off before it wrote the factory music; install the same version once more.
 
 With a song picked, **K1** puts its patterns into empty ones and its rows into the SONG page. SONG LOADING, then SONG IN: SEE
 HOME, SONG: press HOME until SONG, then PLAY. It never writes over a song: with rows there it says SONG NOT EMPTY: CLEAR IT
@@ -1692,6 +1693,10 @@ and says NO VOICE FREE: turn another track down first (to OFF to free its voice)
 voice free. GLO shows each track's voices and those free above the knobs. A track at OFF plays nothing (its steps
 still go out on MIDI); HOME's bottom band says NO VOICE in red while it is selected. Each drum track has a voice of
 its own besides (VOICES shows DRUM): a new hit strikes it afresh.
+
+**STRING, SPEECH and PARTICLE** need far more memory than the other engines, enough for two voices at once over all the
+synth tracks. A third note takes the place of an earlier one, a released one first, then the oldest held; of three that
+begin at the same moment the first two sound. VOICES turned past 2 on such a track says so: BUT ITS SOUND 2.
 
 - **POLY:** each note takes one of the track's voices: a free one first, then the quietest released envelope weighted by velocity, then the
   oldest held. The same note played again takes its own voice back.

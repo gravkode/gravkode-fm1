@@ -155,7 +155,8 @@ class Voice {
       const Parameters& parameters,
       float* buffers[4],
       size_t size) {
-    if (Setup()) {
+    if (dirty_) {
+      PLAT_FAR(SetupFar)(this);
       // This prevents a CPU overrun, since there is not enough CPU to perform
       // both a patch setup and a full render in the time alloted for
       // a render. As a drawback, this causes a 0.5ms blank before a new
@@ -168,13 +169,13 @@ class Voice {
     const float ad_scale = Pow2Fast<1>(
         (0.5f - parameters.envelope_control) * 8.0f);
     const float r_scale = Pow2Fast<1>(
-        -fabsf(parameters.envelope_control - 0.3f) * 8.0f);
+        -__builtin_fabsf(parameters.envelope_control - 0.3f) * 8.0f);
     const float gate_duration = 1.5f * sample_rate_;
     const float envelope_sample = gate_duration * parameters.envelope_control;
     
     // Apply LFO and pitch envelope modulations.
     const float pitch_envelope = parameters.sustain
-        ? pitch_envelope_.RenderAtSample(envelope_sample, gate_duration)
+        ? PLAT_FAR(PitchAtSample)(&pitch_envelope_, envelope_sample, gate_duration)
         : pitch_envelope_.Render(
               parameters.gate,
               envelope_rate,
@@ -197,15 +198,7 @@ class Voice {
     // the FM-1 it took a third as long as the operators themselves.
     if (note_ != scaled_note_ || normalized_velocity_ != scaled_velocity_ ||
         !scaled_) {
-      for (int i = 0; i < num_operators; ++i) {
-        const Patch::Operator& op = patch_->op[i];
-        rate_scaling_[i] = RateScaling(note_, op.rate_scaling);
-        level_scaling_[i] = KeyboardScaling(note_, op.keyboard_scaling) +
-            normalized_velocity_ * float(op.velocity_sensitivity);
-      }
-      scaled_note_ = note_;
-      scaled_velocity_ = normalized_velocity_;
-      scaled_ = true;
+      PLAT_FAR(ScaleFar)(this);
     }
     
     // Reset operator phase if a note on is detected & if the patch requires it.
@@ -227,7 +220,7 @@ class Voice {
       f[i] = ratios_[i] * (ratios_[i] < 0.0f ? -one_hz_ : f0);
 
       float level = parameters.sustain
-          ? operator_envelope_[i].RenderAtSample(envelope_sample, gate_duration)
+          ? PLAT_FAR(LevelAtSample)(&operator_envelope_[i], envelope_sample, gate_duration)
           : operator_envelope_[i].Render(
                 parameters.gate,
                 envelope_rate * rate_scaling_[i],
@@ -273,6 +266,29 @@ class Voice {
   }
   
  private:
+  // Terykons 1.8: Render runs from the RAM of the FM-1; what a new note, a new
+  // patch or the free-running mode need stays in the flash.
+  static __attribute__((noinline)) void SetupFar(Voice* v) { v->Setup(); }
+  static __attribute__((noinline)) void ScaleFar(Voice* v) {
+    for (int i = 0; i < num_operators; ++i) {
+      const Patch::Operator& op = v->patch_->op[i];
+      v->rate_scaling_[i] = RateScaling(v->note_, op.rate_scaling);
+      v->level_scaling_[i] = KeyboardScaling(v->note_, op.keyboard_scaling) +
+          v->normalized_velocity_ * float(op.velocity_sensitivity);
+    }
+    v->scaled_note_ = v->note_;
+    v->scaled_velocity_ = v->normalized_velocity_;
+    v->scaled_ = true;
+  }
+  static __attribute__((noinline)) float PitchAtSample(
+      PitchEnvelope* e, float t, float gate_duration) {
+    return e->RenderAtSample(t, gate_duration);
+  }
+  static __attribute__((noinline)) float LevelAtSample(
+      OperatorEnvelope* e, float t, float gate_duration) {
+    return e->RenderAtSample(t, gate_duration);
+  }
+
   const Algorithms<num_operators>* algorithms_;
   float sample_rate_;
   float one_hz_;

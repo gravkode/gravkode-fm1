@@ -1,4 +1,5 @@
 #include "synth.h"
+#include "plat.h"                /* (PLAT_RAM_CODE) */
 
 void synth_init(synth_t *s)
 {
@@ -23,6 +24,7 @@ void synth_init(synth_t *s)
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {
         s->track[t].first = s->track[t].count = 0;
         s->track[t].unison = 1;
+        s->track[t].most = SYNTH_POLY_VOICES;
         s->track[t].held_n = 0;
     }
     for (uint32_t d = 0; d < SYNTH_D_TRACKS; d++) {   /* a drum track: its one voice, always */
@@ -74,10 +76,13 @@ static void voice_start(synth_t *s, synth_voice_t *v, int32_t note, uint32_t vel
     envelope_note_on(&v->env);
 }
 
+/* (1.8) the track's voices its notes go to: all, or as many as its engine may sound on */
+static uint32_t track_voices(const synth_track_t *k) { return k->count < k->most ? k->count : k->most; }
+
 /* (0.72) the voices a track's note takes: its UNISON, as many as it has at most */
 static uint32_t track_unison(const synth_track_t *k)
 {
-    const uint32_t u = k->unison < k->count ? k->unison : k->count;
+    const uint32_t n = track_voices(k), u = k->unison < n ? k->unison : n;
     return u > 1u ? u : 1u;
 }
 
@@ -87,7 +92,7 @@ static synth_voice_t *voice_for(synth_t *s, const synth_track_t *k, int32_t note
 {
     synth_voice_t *free_v = 0, *released = 0, *oldest = 0;
     int free_idle = 0;
-    for (uint32_t i = k->first; i + u <= (uint32_t)k->first + k->count; i += u) {
+    for (uint32_t i = k->first; i + u <= (uint32_t)k->first + track_voices(k); i += u) {
         synth_voice_t *v = &s->voice[i];
         if (v->note == note && (v->gate || v->env.stage != ENV_IDLE))
             return v;
@@ -123,7 +128,7 @@ void synth_track_note_on(synth_t *s, uint32_t track, int32_t note, uint32_t velo
     held_push(k, note, velocity);
     s->note = note;
     const uint32_t u = track_unison(k);
-    synth_voice_t *v = k->count / u > 1u ? voice_for(s, k, note, u) : &s->voice[k->first];
+    synth_voice_t *v = track_voices(k) / u > 1u ? voice_for(s, k, note, u) : &s->voice[k->first];
     for (uint32_t i = 0; i < u; i++) {       /* (0.72: its UNISON stack, the voices in a row) */
         s->voice_track[(uint32_t)(v - s->voice) + i] = (uint8_t)track;   /* (1.3: one moved to it, its tail not out yet) */
         voice_start(s, v + i, note, velocity, i, u);
@@ -138,7 +143,7 @@ void synth_track_note_off(synth_t *s, uint32_t track, int32_t note)
     if (!held_remove(k, note))
         return;
     s->note = k->held_n ? k->held[k->held_n - 1] : -1;
-    if (k->count / track_unison(k) > 1u) {   /* POLY: its voice lets go (0.72: its stack's) */
+    if (track_voices(k) / track_unison(k) > 1u) {   /* POLY: its voice lets go (0.72: its stack's) */
         for (uint32_t i = k->first; i < (uint32_t)k->first + k->count; i++) {
             synth_voice_t *v = &s->voice[i];
             if (v->gate && v->note == note) {
@@ -236,16 +241,16 @@ void synth_set_voices(synth_t *s, uint32_t voices)
 void synth_envelopes(synth_t *s, float attack, float decay, float sustain, float release, float sample_rate)
 {
     for (uint32_t i = 0; i < SYNTH_VOICES_MAX; i++)
-        envelope_set(&s->voice[i].env, attack, decay, sustain, release, sample_rate);
+        PLAT_FAR(envelope_set)(&s->voice[i].env, attack, decay, sustain, release, sample_rate);
 }
 
-void synth_track_envelopes(synth_t *s, uint32_t track, float attack, float decay, float sustain, float release, int exp,
+PLAT_RAM_CODE void synth_track_envelopes(synth_t *s, uint32_t track, float attack, float decay, float sustain, float release, int exp,
                            float sample_rate)
 {
     for (uint32_t i = 0; i < SYNTH_VOICES_MAX; i++)
         if (s->voice_track[i] == track) {
             envelope_set(&s->voice[i].env, attack, decay, sustain, release, sample_rate);
-            envelope_curve(&s->voice[i].env, exp);
+            s->voice[i].env.exp = (uint8_t)!!exp;   /* (envelope_curve) */
         }
 }
 

@@ -25,6 +25,7 @@ cpu2 = true
 # Without it, the FM-1 would restart mid-play, and two failed starts would be safe mode.
 cpu2_fallback = true
 cpu2_stack = 8192              # nested Plaits engine calls; DEBUG shows the measured high water mark
+cache_ram_ways = 2             # (1.8) 8 KB of the flash's data cache as RAM: the undo's (app/state.c undo_room)
 ram_layout = "packed"          # (0.46) the RAM code, .data/.bss and the pool one budget (base/device/app_packed.ld)
 emu = ["data"]                  # (1.7) the browser emulator keeps the patterns, presets and the song over a reload, as an FM-1
 companion = true               # (0.46) the patterns, sounds and settings as files (files.c; the site's companion/)
@@ -71,6 +72,10 @@ o2 = [
 # (0.70) of those, the main loop's alone (the browser, SAVE, the patterns' and Bluetooth's flash) at -Os: smaller in
 # the flash, never on the sound's path (the host and the browser keep them at -O2)
 os = ["presets/presets.c", "presets/store.c", "seq/bank.c", "ble/rec.c"]
+# (1.8) the factory music beside the image, 21 KB of it back: the update loader writes it into sectors nothing else had
+# (app/demos.c MUSIC_LO; music/pack.py makes it from app/factory_bits.h)
+gen = ["music/pack.py region {gen}/factory_music.bin"]
+extras = ["{gen}/factory_music.bin@0xF1000"]
 
 # TEST: stmlib's portable code instead of its ARM assembly; M_PI: newlib leaves it out in strict C++;
 # _LIBCPP_DISABLE_EXTERN_TEMPLATE: no libc++ library is linked (none on the FM-1, and the host links C), so the
@@ -103,7 +108,8 @@ pool_spare = 4096              # (1.6) RAM left over, knowingly less than the 81
                                #   until then; what a block runs once is in the RAM now, 5% of the time back)
 app_end = 0x97000              # (1.6) the app slot up to the pattern bank: [0x93000, 0x97000) was never used
 # (1.7) once a block from RAM: they call a voice's engine being built or put to rest, in the flash, through PLAT_FAR
-ram_code_allow = ["voices_prepare", "voices_finish"]
+# (1.8) and the voice's and the effect's chunks: an engine's Render through its table, a turned knob's work in the flash
+ram_code_allow = ["voices_prepare", "voices_finish", "grav_plaits_render", "_ZL11render_fifojPK20grav_plaits_params_tPfS2_j", "render_chunk", "voice_character", "sounds_prepare", "seq_block", "envelope_set", "effect_chunk", "grav_fx_process", "_ZN6plaits11SixOpEngine6RenderERKNS_16EngineParametersEPfS4_mPb", "_ZN6plaits7FMVoice6RenderEPfm"]
 # the site (tools/make_site.py, tools/publish_site.sh)
 tagline = "Hybrid DSP synthesizer for M-VAVE FM-1"
 repo = "https://github.com/gravkode/gravkode-fm1"

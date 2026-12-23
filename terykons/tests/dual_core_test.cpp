@@ -506,6 +506,85 @@ static bool engine_later() {
     return true;
 }
 
+// (1.8) The big engines' two places (grav_plaits_room): a voice moved out of one sounds on, to the last bit, whatever its
+// small engine keeps in its RAM; and of more big voices than places the first two sound, a new note taking the oldest's.
+static bool voice_places() {
+    grav_controls_t controls = {};
+    for (unsigned e = 0; e < GRAV_ENGINE_COUNT; ++e) {
+        if (GRAV_ENGINE_BIG(e)) continue;
+        std::vector<float> was;
+        for (unsigned moves = 0; moves < 3; ++moves) {       // never, once, and there and back
+            std::vector<float> now;
+            grav_plaits_init();
+            for (unsigned v = 0; v < 4; ++v) grav_plaits_voice_engine(v, e);
+            for (unsigned b = 0; b < 240; ++b) {
+                if (moves && b == 61 && (!grav_plaits_room(2, GRAV_ENGINE_STRING, 0) || !grav_plaits_room(3, GRAV_ENGINE_SPEECH, 0) ||
+                                         grav_plaits_room(0, GRAV_ENGINE_PARTICLE, 0)))
+                    return std::fprintf(stderr, "Engine %u: no place for two big voices, or one for three\n", e), false;
+                if (moves == 2 && b == 130) {
+                    grav_plaits_voice_engine(2, GRAV_ENGINE_FM);
+                    if (!grav_plaits_room(1, GRAV_ENGINE_PARTICLE, 0)) return false;
+                }
+                grav_plaits_params_t p = {};
+                p.note = 40.0f + float(b / 80) * 7.0f + 0.01f * float(b);
+                p.timbre = 0.3f + 0.002f * float(b); p.morph = 0.6f; p.harmonics = 0.45f;
+                p.accent = 0.8f; p.gate = b % 80 < 60; p.strike = b % 80 == 0;
+                p.controls = b & 1u ? nullptr : &controls;
+                float out[24];
+                grav_plaits_render(0, &p, out, nullptr, b % 7 ? 24 : 17);
+                now.insert(now.end(), out, out + (b % 7 ? 24 : 17));
+            }
+            if (!moves) was = now;
+            else if (was != now)
+                return std::fprintf(stderr, "Engine %u changed its sound as its voice moved (%u)\n", e, moves), false;
+        }
+        float peak = 0.0f;
+        for (float x : was) peak = std::max(peak, std::fabs(x));
+        if (peak < 0.001f) return std::fprintf(stderr, "Engine %u silent in the test of the places\n", e), false;
+    }
+    synth_t synth;
+    grav_engine_t dsp;
+    synth_init(&synth);
+    static const uint8_t one[4] = {1, 1, 1, 1};
+    synth_set_tracks(&synth, one);
+    synth_envelopes(&synth, 0.0f, 0.0f, 1.0f, 0.05f, 44100.0f);
+    grav_engine_init(&dsp);
+    grav_dual_core = 0;
+    grav_fx_params_t fx = {};
+    grav_sound_t sound[SYNTH_TRACKS] = {};
+    static const unsigned BIG[4] = {GRAV_ENGINE_STRING, GRAV_ENGINE_SPEECH, GRAV_ENGINE_PARTICLE, GRAV_ENGINE_STRING};
+    for (unsigned t = 0; t < SYNTH_TRACKS; ++t) {
+        sound[t].engine = t < 4 ? BIG[t] : unsigned(GRAV_ENGINE_BASS_DRUM);
+        sound[t].timbre = sound[t].morph = sound[t].harmonics = 0.5f;
+        sound[t].gain = 1.0f; sound[t].cutoff = 20000.0f;
+    }
+    int32_t out[512];
+    auto block = [&] { grav_engine_render_tracks(&dsp, out, 256, &synth, 3200, sound, 0.0f, &fx); };
+    auto big = [&](unsigned v) { return grav_plaits_has_big(v) && !dsp.asleep[v]; };
+    auto on = [&](unsigned t) { synth_track_note_on(&synth, t, 48 + int(t), 100); };
+    for (unsigned t = 0; t < 4; ++t) on(t);
+    for (unsigned b = 0; b < 8; ++b) block();
+    if (!big(0) || !big(1) || !dsp.asleep[2] || !dsp.asleep[3])
+        return std::fprintf(stderr, "Four big voices at once: not the first two alone\n"), false;
+    on(2);                                               // a new note: S1's, the oldest, gives its place
+    for (unsigned b = 0; b < 6; ++b) block();
+    if (!big(2) || !big(1) || !dsp.asleep[0])
+        return std::fprintf(stderr, "A new big note did not take the oldest's place\n"), false;
+    synth_track_note_off(&synth, 2, 50);
+    on(3);                                               // one let go gives its place before one held
+    for (unsigned b = 0; b < 6; ++b) block();
+    if (!big(3) || !big(1))
+        return std::fprintf(stderr, "A new big note did not take the place of the one let go\n"), false;
+    for (unsigned t = 0; t < 4; ++t) synth_track_note_off(&synth, t, 48 + int(t));
+    for (unsigned b = 0; b < 40; ++b) block();
+    if (!synth_quiet(&synth)) return std::fprintf(stderr, "The big voices never came to rest\n"), false;
+    on(0);                                               // asleep, both places other voices': one taken at once
+    block();
+    if (!big(0)) return std::fprintf(stderr, "An asleep voice kept its place from a new note\n"), false;
+    std::puts("PASS: two places for the big engines, a voice moved out of one sounding on to the last bit");
+    return true;
+}
+
 static bool preset_audio() {
     preset_bank_t bank;
     presets_init(&bank);
@@ -819,6 +898,7 @@ int main() {
     if (!start_clicks()) return 1;
     if (!shed_fade()) return 1;
     if (!engine_later()) return 1;
+    if (!voice_places()) return 1;
     if (!drum_k3()) return 1;
     // Retrigger a still-audible envelope, then shorten a release which is already in progress.
     envelope_t envelope;

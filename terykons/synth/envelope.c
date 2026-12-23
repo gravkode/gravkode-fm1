@@ -1,14 +1,15 @@
 #include "envelope.h"
 #include "fastmath.h"            /* (fm_expf: the device has no libm) */
+#include "plat.h"                /* (PLAT_RAM_CODE) */
 
-static float clamp01(float x)
+static inline __attribute__((always_inline)) float clamp01(float x)
 {
     if (x < 0.0f) return 0.0f;
     if (x > 1.0f) return 1.0f;
     return x;
 }
 
-static float step_for(float seconds, float sample_rate)
+static inline __attribute__((always_inline)) float step_for(float seconds, float sample_rate)
 {
     if (seconds <= 0.0f || sample_rate <= 0.0f)
         return 1.0f;
@@ -32,14 +33,14 @@ void envelope_init(envelope_t *env)
     env->decay_for = env->release_for = env->rate_for = -1.0f;
 }
 
-static float fall_for(float seconds, float sample_rate)   /* a sample's factor: -60 dB in seconds */
+static __attribute__((noinline)) float fall_for(float seconds, float sample_rate)   /* a sample's factor: -60 dB in seconds */
 {
     if (seconds <= 0.0f || sample_rate <= 0.0f)
         return 0.0f;
     return fm_expf(-6.9077553f / (seconds * sample_rate));
 }
 
-void envelope_set(envelope_t *env,
+PLAT_RAM_CODE void envelope_set(envelope_t *env,
                   float attack_seconds,
                   float decay_seconds,
                   float sustain,
@@ -58,8 +59,8 @@ void envelope_set(envelope_t *env,
     env->release_samples = samples;
     env->retrigger_samples = sample_rate > 0.0f ? sample_rate * 0.002f : 1.0f;
     if (sample_rate != env->rate_for || decay_seconds != env->decay_for || release_seconds != env->release_for) {
-        env->decay_coef = fall_for(decay_seconds, sample_rate);   /* (worked out again only as they change) */
-        env->release_coef = fall_for(release_seconds, sample_rate);
+        env->decay_coef = PLAT_FAR(fall_for)(decay_seconds, sample_rate);   /* (worked out again only as they change) */
+        env->release_coef = PLAT_FAR(fall_for)(release_seconds, sample_rate);
         env->decay_for = decay_seconds;
         env->release_for = release_seconds;
         env->rate_for = sample_rate;

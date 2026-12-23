@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""The factory music for the firmware's image: pieces (studio.py) packed small, unpacked by app/unpack.c.
+"""The factory music for the firmware: pieces (studio.py) packed small, unpacked by app/demos.c.
 
     pack.py size FILE.py ..       what each would take
-    pack.py write                 the songs named in factory.json into ../app/factory_packed.h
-    pack.py check                 that file is what they give, and unpacks to them
+    pack.py write                 the songs named in factory.json into ../app/factory_packed.h and factory_bits.h
+    pack.py check                 those files are what they give, and unpack to them
+    pack.py region FILE.bin       (the build's: fm1.toml gen) the bits as they go into the flash, whole sectors
+
+(1.8) What tells of the music is in the image (factory_packed.h); the music itself, its bits, goes into the flash beside it:
+the package carries it (fm1.toml extras) and the update loader writes it. The simulator and the browser have it compiled
+in (factory_bits.h).
 
 A pattern as it is saved (6,240 bytes) and what it owns after it (its sounds, mixer, MASTER: 1,657) are put in another
 order first, like by like: each track's steps a column at a time (all its ONs, all its notes ..), the locks' four bytes
@@ -26,6 +31,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "app" / "factory_packed.h"
+BITS = HERE.parent / "app" / "factory_bits.h"
+SECTOR = 4096
 PAT, OWN, LOCKS_AT, SC_AT, TRACK = 6240, 1657, 8 + 8 * 516 + 8, 6240 - 48, 516
 
 
@@ -390,9 +397,15 @@ def make():
         out.append(f"    {{{at}u, {k}, 0x{fnv(r):08X}u, 0x{zlib.crc32(r):08X}u}},   /* {n}: {len(b)} bytes */")
         at += len(b)
     assert at < 65536
-    out += ["};", f"static const uint8_t FACTORY_BITS[{at}] = {{"]
     all_ = b"".join(z)
-    out += ["    " + ",".join(map(str, all_[i:i + 32])) + "," for i in range(0, at, 32)] + ["};"]
+    pad = next(k for k in range(256) if flash_right(region(all_, k)))
+    out += ["};", f"#define FACTORY_LEN {at}u                    /* their bits, all of them, and the CRC-32 of those */",
+            f"#define FACTORY_CRC 0x{zlib.crc32(all_):08X}u",
+            f"#define FACTORY_PAD {pad}u                        /* bytes before them in the flash (pack.py, flash_right) */"]
+    bits = ["/* Made by terykons/music/pack.py from the songs in terykons/music/factory.json: do not edit, compose.",
+            " * The simulator's and the browser's; an FM-1 has them in the flash beside the image (fm1.toml extras). */",
+            f"static const uint8_t FACTORY_BITS[{at}] = {{"]
+    bits += ["    " + ",".join(map(str, all_[i:i + 32])) + "," for i in range(0, at, 32)] + ["};"]
     out += ["typedef struct {", "    uint8_t first, n;                    /* its patterns but the demo */",
             "    uint8_t row, rows, stop;             /* in FACTORY_ROWS; at its end: stop */",
             "    uint16_t seconds;", "} factory_song_t;", "static const factory_song_t FACTORY_SONG[DEMOS] = {"]
@@ -403,15 +416,46 @@ def make():
     out += ["};", f"static const song_row_t FACTORY_ROWS[{k}] = {{   /* (pattern: the piece) */"]
     out += ["    " + " ".join(f"{{{a}, {b}, 0x{c:02X}}}," for a, b, c in rows) for _, _, rows, _, _ in songs] + ["};"]
     out.append(live_text(styles))
-    return "\n".join(out) + "\n", at
+    return "\n".join(out) + "\n", "\n".join(bits) + "\n", at
+
+
+def region(bits, pad):
+    """the sectors they take in the flash; what is over, erased"""
+    raw = b"\xff" * pad + bits
+    return raw + b"\xff" * (-len(raw) % SECTOR)
+
+
+def flash_right(raw):
+    """no sector reads as an update's record ("AT" 0xF06 bytes in), which the update loader would strike out"""
+    return all(raw[s + 0xF06:s + 0xF08] != b"AT" for s in range(0, len(raw), SECTOR))
+
+
+def saved():
+    """(the bits, the bytes before them) as the two files have them"""
+    text = OUT.read_text()
+    bits = bytes(map(int, re.search(r"FACTORY_BITS\[\d+\] = \{([^}]*)\}", BITS.read_text()).group(1).replace("\n", "").strip().strip(",").split(",")))
+    n, crc, pad = (int(re.search(rf"#define FACTORY_{k} (\w+?)u", text).group(1), 0) for k in ("LEN", "CRC", "PAD"))
+    if len(bits) != n or zlib.crc32(bits) != crc or not flash_right(region(bits, pad)):
+        raise SystemExit(f"{BITS.name} is not {OUT.name}'s: python3 terykons/music/pack.py write")
+    return bits, pad
+
+
+def places():
+    """where the package puts them (fm1.toml) is where the app looks (app/demos.c)"""
+    put = re.search(r'^extras = \["\{gen\}/factory_music\.bin@(0x[0-9A-Fa-f]+)"\]', (HERE.parent / "fm1.toml").read_text(), re.M)
+    look = re.search(r"^#define MUSIC_LO (0x[0-9A-Fa-f]+)u", (HERE.parent / "app" / "demos.c").read_text(), re.M)
+    if not put or not look or int(put.group(1), 16) != int(look.group(1), 16):
+        raise SystemExit("fm1.toml's extras and app/demos.c's MUSIC_LO: not the same place")
 
 
 def check():
-    """factory_packed.h unpacked against the pieces (the packing itself may change: what comes out may not)"""
+    """factory_packed.h and factory_bits.h unpacked against the pieces (the packing itself may change: what comes out may
+    not)"""
+    places()
     text = OUT.read_text()
     its = [(int(a), int(k), int(s, 16), int(c, 16)) for a, k, s, c in
            re.findall(r"^    \{(\d+)u, (-?\d+), 0x(\w+)u, 0x(\w+)u\},", text, re.M)]
-    bits = bytes(map(int, re.search(r"FACTORY_BITS\[\d+\] = \{([^}]*)\}", text).group(1).replace("\n", "").strip().strip(",").split(",")))
+    bits, _ = saved()
     styles = factory()
     names, raws, _, songs = laid(styles)
     cols = [columns(r) for r in raws]
@@ -427,7 +471,7 @@ def check():
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("what", choices=("size", "write", "check"))
+    a.add_argument("what", choices=("size", "write", "check", "region"))
     a.add_argument("files", nargs="*")
     o = a.parse_args()
     if o.what == "size":
@@ -438,9 +482,12 @@ def main():
             print(f"{f}: {sum(map(len, z))} bytes: " + ", ".join(f"{len(b)}" + (f" (after {k + 1})" if k >= 0 else "") for b, (_, k) in zip(z, its)))
         return
     if o.what == "write":
-        text, n = make()
+        text, bits, n = make()
         OUT.write_text(text)
-        print(f"{OUT.name}: {n} bytes of music")
+        BITS.write_text(bits)
+        print(f"{OUT.name}, {BITS.name}: {n} bytes of music")
+    elif o.what == "region":
+        Path(o.files[0]).write_bytes(region(*saved()))
     else:
         check()
 

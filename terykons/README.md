@@ -92,8 +92,16 @@ on a Mac, every frame is checked (lost, repeated or changed on the way):
 - The FM-1 runs no C++ static constructors: a C++ object with a vtable can't be a static; `dsp/grav_plaits.cpp`
   builds the engines in place (placement new). Constant tables are fine.
 - Plaits' engines run 12 samples at a time, always (the 6-op FM depends on it), through a FIFO per voice.
-- The engines' RAM and each synth voice's slot are in the pool (`.pool`, PLAT_POOL): about 82 KB for four voices
-  (0.63: 16 KB of RAM a voice, as much as Plaits gives its own; 20 KB before, 4 KB of each nothing took). The
+- (1.8) Only STRING, SPEECH and PARTICLE want 16 KB: `dsp/grav_plaits.h` `GRAV_BIG_PLACES` 2 such places are shared by the
+  four synth voices with two small ones, which are enough for every other engine; `voices_room` (`dsp/grav_engine.c`)
+  gives and takes them. 21,504 B less of the pool than four big ones.
+- (1.8) `cache_ram_ways = 2`: 8 KB of the CPU's data cache as RAM, for the undo's two copies (`CACHE_RAM`, `app/state.c`).
+  Without it (`plat_cache_ram()` not OK) no undo is kept and RANDOM says NO MEMORY; the rest works (`tests/cache_ram_test.py`).
+- (1.8) The factory music is not in the image: `music/pack.py region` makes 24 KB of it, the package's `extras` put it at
+  `0xF1000..0xF7000` (`app/demos.c` `factory_music`, checked by its CRC). The simulator and the browser have it compiled in
+  (`app/factory_bits.h`); `tests/music_flash_test.py` reads it as an FM-1 does.
+- The engines' RAM and each synth voice's slot are in the pool (`.pool`, PLAT_POOL): about 60 KB for four voices
+  (0.63: 16 KB of RAM a big place, as much as Plaits gives its own; 20 KB before, 4 KB of each nothing took). The
   effect's echo (96 KiB) and reverb (64 KiB) are there too (0.32; Beads' delay and reverb before, its 25 KB
   processor in `.bss`).
 - The SRAM is one budget (`ram_layout = "packed"`), 491,264 B once the main loop's stack has its 8,192 (0.63:

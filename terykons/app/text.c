@@ -227,5 +227,10 @@ static void voices_turn(int32_t e)
             packed |= (uint32_t)c[k] << (4u * k);
         queue_key_event(SYNTH_EVENT_VOICES, (int32_t)packed, 0, 0);   /* (the audio interrupt's to change) */
     }
-    app_say(a, none ? "NO VOICE FREE" : voices_text(c[t]));
+    char b[24];
+    b[0] = 0;
+    text_cat(b, none ? "NO VOICE FREE" : voices_text(c[t]));
+    if (!none && c[t] > GRAV_BIG_PLACES && GRAV_ENGINE_BIG(*track_engine(t)))   /* (1.8: it sounds on two at once) */
+        text_cat(b, ", BUT ITS SOUND 2");
+    app_say(a, b);
 }

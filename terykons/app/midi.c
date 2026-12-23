@@ -92,7 +92,7 @@ static void midi_poly_prs(uint32_t t, uint32_t note, uint32_t v)
 }
 
 /* a synth track's pressure, 0..1: its channel's, or the strongest of its notes held (the render's: the filter opened) */
-static float midi_pressure(uint32_t t)
+static inline __attribute__((always_inline)) float midi_pressure(uint32_t t)
 {
     uint32_t p = midi_prs[t];
     const synth_track_t *k = &synth.track[t];

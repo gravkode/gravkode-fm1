@@ -137,6 +137,10 @@ static void undo_keep(void)                  /* under the lock: the pattern as i
                                               * player's pattern over it, and the two went into the demo's slot
                                               * mixed. Nothing kept for that change: no UNDO of it) */
         return;
+    if (!undo_room()) {
+        undo_of = -1;
+        return;
+    }
     memcpy(&undo_pat, &seq.pat, sizeof undo_pat);
     undo_of = (int8_t)seq.pattern;
     undo_done = 0;
@@ -681,6 +685,11 @@ static void demos_turn(uint32_t knob, int32_t e)   /* (K4: GLO's tabs) */
             return;
         }
     }
+    if (!factory_music()) {                  /* (1.8) an update cut off before its end */
+        demo_over = 0;
+        app_say("DEMOS", "NOT HERE: INSTALL AGAIN");
+        return;
+    }
     demo_want = (uint16_t)want;
     demo_said = 0;
     app_say(demo_load < DEMOS ? "SONG" : "DEMOS", "LOADING");
@@ -706,6 +715,8 @@ static int demo_ready(uint32_t d)            /* piece d in undo_pat and undo_own
     uint32_t n;
     undo_of = -1;                            /* (its room taken) */
     undo_done = 0;
+    if (!undo_room())
+        return 0;
     if (after >= 0) {
         demos_find();
         if (demo_at[after] < 0 || !(p = bank_pattern(&bank, (uint32_t)demo_at[after])) ||

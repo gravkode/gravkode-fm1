@@ -58,8 +58,9 @@ static struct {
     int8_t id[SYNTH_TRACKS];             /* a fresh track's preset and whether changed */
     uint8_t edited;
     uint8_t fx_on, fx[FX_N + 1u];        /* 1: the effect is the pattern's; the song's (its knobs, QUALITY) */
-} pown;
-static own_rec_t undo_own;               /* what goes with undo_pat: its own sounds and mixer (parts: which) */
+} pown PLAT_POOL;                        /* (1.8: in the pool, not .bss: with more code in RAM the Wi-Fi receive buffer,
+                                         * behind it, went past what the radio's DMA reaches) */
+static own_rec_t undo_own CACHE_RAM;     /* what goes with undo_pat: its own sounds and mixer (parts: which) */
 
 static uint32_t own_parts(const own_rec_t *r) { return (r->parts | r->more) & OWN_PARTS; }
 

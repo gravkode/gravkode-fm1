@@ -5,6 +5,9 @@
  * everything of its own: sounds, mixer, MASTER, effect, tempo. Unpacked into RAM one at a time, then saved as a pattern is
  * (patterns.c). */
 #include "factory_packed.h"                  /* DEMOS, DEMO_NAME, DEMO_SHOWS, FACTORY .. */
+#ifdef PLAT_HOST
+#include "factory_bits.h"                    /* FACTORY_BITS: the simulator's and the browser's */
+#endif
 _Static_assert(DEMOS <= 6u, "the page's rows, the LIVE sets' keys");
 #define DEMOS_OLD 5u
 #define LOAD_MAX 16u                         /* the most patterns loaded at a time: a song's */
@@ -19,6 +22,29 @@ static uint8_t demos_new = 0;            /* the simulator: a new FM-1 without th
 #else
 #define demos_new 1
 #endif
+
+/* (1.8) The music's bits are not in the image, which was all but full: they lie in the flash's last sectors, past Wi-Fi's
+ * (link.c). The package carries them (fm1.toml extras), and the update loader writes them after the app. Without them
+ * (an update cut off at its very end) all plays as ever but nothing new loads, and DEMOS says so: installing again
+ * brings them */
+#define MUSIC_LO 0xF1000u
+_Static_assert(MUSIC_LO >= PLAT_XDATA1_LO && MUSIC_LO + FACTORY_PAD + FACTORY_LEN <= PLAT_XDATA1_HI, "the music's sectors");
+#ifdef PLAT_HOST
+_Static_assert(sizeof FACTORY_BITS == FACTORY_LEN, "pack.py write");
+static uint8_t music_flash = 0;              /* the simulator: 1 from its flash, as an FM-1 ("music_flash 1") */
+#endif
+static const uint8_t *factory_music(void)    /* the bits, checked; 0: not there */
+{
+    static uint8_t right;                    /* (once is enough: only an update writes there) */
+    const uint8_t *const z = plat_data(MUSIC_LO + FACTORY_PAD);
+#ifdef PLAT_HOST
+    if (!music_flash)
+        return FACTORY_BITS;
+#endif
+    if (!right && z)
+        right = bank_crc32(z, FACTORY_LEN, 0) == FACTORY_CRC;
+    return right ? z : 0;
+}
 
 /* Byte i of a pattern as it is packed: its head; each track's head, then its steps a column at a time; the locks' number
  * and SPEED; the locks a column at a time, as many as there are; the sidechains; and what the pattern owns (own) */
@@ -67,14 +93,17 @@ static uint32_t factory_number(factory_bits_t *b)   /* one from 1 up: as many ze
 }
 
 /* piece d into p and own (own_n bytes), told from the one it goes after (after, after_own: in the flash; 0: none). 1; 0:
- * its bytes are not what they must be (that one was changed) */
+ * its bytes are not what they must be (that one was changed), or the music is not there */
 static int factory_unpack(uint32_t d, seq_pattern_t *p, uint8_t *own, uint32_t own_n, const seq_pattern_t *after,
                           const uint8_t *after_own)
 {
     uint8_t *const pat = (uint8_t *)p, *const ref = (uint8_t *)(uintptr_t)after, *const ref_own = (uint8_t *)(uintptr_t)after_own;
     const uint32_t fixed = __builtin_offsetof(seq_pattern_t, lock) + (uint32_t)sizeof p->sc + own_n;
     const uint32_t ref_n = after ? fixed + 4u * after->nlocks : 0u;
-    factory_bits_t b = {FACTORY_BITS + FACTORY[d].at, 0};
+    const uint8_t *const music = factory_music();
+    if (!music)
+        return 0;
+    factory_bits_t b = {music + FACTORY[d].at, 0};
     uint32_t back = 0;                       /* how far back the last match was */
     int raw = 1;                             /* bytes as they are next */
     memset(p, 0, sizeof *p);                 /* (its locks' number is there before any of them is) */

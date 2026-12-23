@@ -47,6 +47,11 @@ enum {                                   /* the engines, by the settings' engine
                                          * SNARE, HI-HAT, and their second models: the drum tracks'), in small
                                          * slots of their own, with knobs of their own (dsp/grav_drums.h) */
 
+/* (1.8) SPEECH, PARTICLE and STRING take 14 to 16 KB of RAM a voice, the other engines 5.5 KB at most: two of the four
+ * synth voices have a big place, so two of those three sound at once (four until 1.7: 21 KB for it) */
+#define GRAV_BIG_PLACES 2u
+#define GRAV_ENGINE_BIG(e) ((e) == GRAV_ENGINE_SPEECH || (e) == GRAV_ENGINE_PARTICLE || (e) == GRAV_ENGINE_STRING)
+
 typedef struct {
     float note;                          /* a MIDI note; a fraction for the LFO's pitch */
     float timbre, morph, harmonics;      /* 0..1 */
@@ -65,6 +70,11 @@ void grav_plaits_voice_engine(uint32_t voice, uint32_t engine);
 uint32_t grav_plaits_voice_engine_id(uint32_t voice);   /* the engine built in it (GRAV_ENGINE_ALL: none) */
 /* (0.90) an asleep voice's engine: built as it wakes (its next grav_plaits_voice_engine), as if built now */
 void grav_plaits_voice_engine_later(uint32_t voice, uint32_t engine);
+/* (1.8) a big engine for a synth voice, built in a big place: 1 there (and built, if it was not); 0: both places are other
+ * big engines', neither in asleep (a bit a voice: those whose engine may go). A voice with a small engine in a big place
+ * moves to the small one, its sound with it to the last bit. Joined worker only */
+int grav_plaits_room(uint32_t voice, uint32_t engine, uint32_t asleep);
+int grav_plaits_has_big(uint32_t voice);   /* it plays a big engine */
 /* At zero outer amplitude, discard a six-op voice's held gate/FIFO before it sleeps. Joined worker only. */
 void grav_plaits_reset_voice(uint32_t voice);
 int grav_plaits_pending(uint32_t voice);

@@ -73,7 +73,7 @@ static const uint8_t FLT_DEFAULT[PRESET_FLT_N] = PRESET_FLT_DEFAULT;   /* (open:
 /* (0.72) FILTER's TYPE as its knob and a step's lock have it: the SVF's LP, BP, HP, then the models LADDER, ACID, DIRTY
  * (each an LP: kept as TYPE LP and the sound's chr[] MODEL, as a Terykons before reads a filter) */
 static const char *const FLT_TYPE_NAME[FLT_KNOB_TYPES] = {"LP", "BP", "HP", "LADDER", "ACID", "DIRTY"};
-static int32_t flt_knob(int32_t type, int32_t model)
+static inline __attribute__((always_inline)) int32_t flt_knob(int32_t type, int32_t model)
 {
     return model > 0 ? (int32_t)PRESET_FLT_TYPES - 1 + model : type;
 }
@@ -99,7 +99,7 @@ static uint8_t preset_import_failed;
 _Static_assert(sizeof(settings_t) <= PLAT_STORE_MAX, "extended settings fit their existing store object");
 static const char *const TRACK_NAME[SYNTH_TRACKS] = {"S1", "S2", "S3", "S4", "D1", "D2", "D3", "D4"};
 
-static uint8_t *track_engine(uint32_t t)   /* a track's engine, where the settings keep it */
+static inline __attribute__((always_inline)) uint8_t *track_engine(uint32_t t)   /* a track's engine, where the settings keep it */
 {
     return t < SYNTH_S_TRACKS ? &set.trk_engine[t] : &set.drum_engine[(t - SYNTH_S_TRACKS) % SYNTH_D_TRACKS];
 }
@@ -138,7 +138,7 @@ static const char *const LFO_DEST_NAME[4] = {"TIMBRE", "MORPH", "PITCH", "CUTOFF
 /* Keep the saved 0..100 representation compatible with 0.14.0 and earlier; CUTOFF past it, 101 (an older
  * Terykons: PITCH) */
 #define LFO_DEST_CUTOFF 3u
-static uint32_t lfo_destination(int32_t value) { return value > 100 ? LFO_DEST_CUTOFF : (uint32_t)clamp(value / 34, 0, 2); }
+static inline __attribute__((always_inline)) uint32_t lfo_destination(int32_t value) { return value > 100 ? LFO_DEST_CUTOFF : (uint32_t)clamp(value / 34, 0, 2); }
 
 static const char *const PARAM_NAME[PAGE_N][4] = {
     {"TIMBRE", "MORPH", "HARMONICS"},
@@ -261,7 +261,7 @@ static uint32_t step_sound_find(uint32_t engine, int id, int drum)   /* index + 
     return 0;
 }
 
-static const step_sound_t *snd_of(uint32_t t)   /* the sound a track plays now: a step's (0.62: the pattern's), or 0
+static inline __attribute__((always_inline)) const step_sound_t *snd_of(uint32_t t)   /* the sound a track plays now: a step's (0.62: the pattern's), or 0
                                                  * its own */
 {
     const uint32_t h = snd_heard[t], q = snd_seq[t] ? snd_seq[t] : snd_pat[t];
@@ -271,7 +271,7 @@ static const step_sound_t *snd_of(uint32_t t)   /* the sound a track plays now: 
 }
 
 /* (0.62) a knob as the track's steps have it now (a step's lock, gliding to it), the pattern's, or own */
-static float lock_now_own(uint32_t t, uint32_t p, float own)
+static inline __attribute__((always_inline)) float lock_now_own_in(uint32_t t, uint32_t p, float own)
 {
     if (lock_seq[t].mask >> p & 1u) {
         const float v = (float)lock_seq[t].val[p];
@@ -283,28 +283,34 @@ static float lock_now_own(uint32_t t, uint32_t p, float own)
         return (float)lock_pat[t].val[p];
     return own;
 }
+static float lock_now_own(uint32_t t, uint32_t p, float own) { return lock_now_own_in(t, p, own); }
 
 /* a knob as the track plays it: the step held's lock, or as its steps have it */
-static float lockedf(uint32_t t, uint32_t p, int32_t own)
+static inline __attribute__((always_inline)) float lockedf_in(uint32_t t, uint32_t p, int32_t own)
 {
     if (lock_heard[t].mask >> p & 1u)
         return (float)lock_heard[t].val[p];
-    return lock_now_own(t, p, (float)own);
+    return lock_now_own_in(t, p, (float)own);
 }
+static float lockedf(uint32_t t, uint32_t p, int32_t own) { return lockedf_in(t, p, own); }
 
-static int32_t locked(uint32_t t, uint32_t p, int32_t own)
+static inline __attribute__((always_inline)) int32_t locked_in(uint32_t t, uint32_t p, int32_t own)
 {
     if (lock_heard[t].mask >> p & 1u)
         return lock_heard[t].val[p];
     if (lock_seq[t].mask >> p & 1u) {
         if ((slide[t].mask >> p & 1u) && slide[t].pos[p] < slide[t].len[p])
-            return (int32_t)(lockedf(t, p, own) + 0.5f);
+            return (int32_t)(lockedf_in(t, p, own) + 0.5f);
         return lock_seq[t].val[p];
     }
     if (lock_pat[t].mask >> p & 1u)
         return lock_pat[t].val[p];
     return own;
 }
+static int32_t locked(uint32_t t, uint32_t p, int32_t own) { return locked_in(t, p, own); }
+/* (1.8) the same two for the render, in RAM: it asks some thirty times a track, at every span */
+static PLAT_RAM_CODE __attribute__((noinline)) float ram_lockedf(uint32_t t, uint32_t p, int32_t own) { return lockedf_in(t, p, own); }
+static PLAT_RAM_CODE __attribute__((noinline)) int32_t ram_locked(uint32_t t, uint32_t p, int32_t own) { return locked_in(t, p, own); }
 
 static uint32_t lock_flt_field(uint32_t p)  /* a filter's lock (RESONANCE .. KEY TRACK): its field in a sound */
 {

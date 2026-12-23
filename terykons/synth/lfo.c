@@ -1,5 +1,6 @@
 #include "lfo.h"
 #include "fastmath.h"
+#include "plat.h"                /* (PLAT_RAM_CODE) */
 
 #define LFO_TWO_PI 6.28318530717958647692f
 
@@ -11,7 +12,7 @@ void lfo_init(lfo_t *lfo, float sample_rate)
     lfo->sample_rate = sample_rate;
 }
 
-void lfo_set(lfo_t *lfo, float frequency, float depth)
+PLAT_RAM_CODE void lfo_set(lfo_t *lfo, float frequency, float depth)
 {
     if (frequency < 0.0f) frequency = 0.0f;
     if (depth < 0.0f) depth = 0.0f;
@@ -21,7 +22,7 @@ void lfo_set(lfo_t *lfo, float frequency, float depth)
     lfo->depth = depth;
 }
 
-float lfo_process(lfo_t *lfo)
+PLAT_RAM_CODE float lfo_process(lfo_t *lfo)
 {
     float value = fm_sinf(lfo->phase * LFO_TWO_PI) * lfo->depth;
 

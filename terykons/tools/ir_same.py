@@ -14,7 +14,7 @@ import sys
 
 src, dst = map(Path, sys.argv[1:3])
 ir = src.read_text()
-if len(sys.argv) > 3 and (sys.argv[3].startswith('vendor/plaits/') or sys.argv[3] in ('dsp/grav_plaits.cpp', 'dsp/grav_engine.c')) and 'section ".app_ram"' in ir:
+if len(sys.argv) > 3 and (sys.argv[3].startswith(('vendor/plaits/', 'synth/')) or sys.argv[3] in ('dsp/grav_plaits.cpp', 'dsp/grav_engine.c', 'dsp/grav_fx.cpp')) and 'section ".app_ram"' in ir:
     bodies = {m[1]: m[0] for m in re.finditer(r'^define [^\n@]*@(\w+)\(.*?^}', ir, re.M | re.S)}
     todo = [name for name, fn in bodies.items() if 'section ".app_ram"' in fn]
     seen = set(todo)

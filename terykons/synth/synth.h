@@ -33,6 +33,7 @@ typedef struct {
 typedef struct {
     uint8_t first, count;
     uint8_t unison;                      /* (0.72) the voices a note takes (1: one; its sound's, set before its notes) */
+    uint8_t most;                        /* (1.8) the voices its sound's engine may sound on at once (set with unison) */
     uint8_t held[SYNTH_HELD_MAX];        /* the notes held, oldest first */
     uint8_t held_vel[SYNTH_HELD_MAX];    /* and the velocity each came with */
     uint32_t held_n;

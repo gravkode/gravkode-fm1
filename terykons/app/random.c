@@ -111,6 +111,10 @@ static void random_turn(uint32_t index, int32_t e)
         app_say("RANDOM", "WAIT: A DEMO");
         return;
     }
+    if (!undo_room()) {
+        app_say("RANDOM", "NO MEMORY");
+        return;
+    }
     uint32_t any_on = SYNTH_IS_DRUM(track_sel);   /* (a drum's empty steps take hits) */
     for (uint32_t i = 0; i < TRK.length; i++)
         any_on |= TRK.step[i].on;

@@ -407,9 +407,9 @@ static APART int pattern_import(int tempo_old, int loaded)   /* no pattern in th
             set.pattern = 0;
             if (plat_store_save(OBJ_SETTINGS, &set, sizeof set) == 0)   /* (the tempo with it, at once) */
                 loaded = (int)sizeof set;
-        } else if (loaded <= 0 && demos_new) {   /* (0.57) a new FM-1, no settings saved yet: the demos in 1..6, and
+        } else if (loaded <= 0 && demos_new && factory_music()) {   /* (0.57) a new FM-1, no settings saved yet: the demos in 1..6, and
                                               * the settings saved (not new from now on, its patterns cleared or not) */
-            for (uint32_t d = 0; d < DEMOS; d++) {
+            for (uint32_t d = 0; d < DEMOS && undo_room(); d++) {
                 if (factory_unpack(d, &undo_pat, (uint8_t *)&undo_own, sizeof undo_own, 0, 0) &&
                     bank_begin(&bank, d) == 0) {   /* (every stale slot erased above: room for them) */
                     bank_with(&bank, &undo_own, sizeof undo_own);
@@ -437,7 +437,8 @@ void app_init(void)
     memset(&perf, 0, sizeof perf);
     perf.knob[1] = 50;
     memset(&pown, 0, sizeof pown);
-    undo_own.parts = undo_own.more = 0;
+    if (undo_room())
+        undo_own.parts = undo_own.more = 0;
     synth_init(&synth);
     synth_event_queue_init(&synth_queue);
     grav_engine_init(&grav_engine);

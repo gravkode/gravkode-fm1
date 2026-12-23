@@ -1,5 +1,6 @@
 #include "seq.h"
 #include <string.h>
+#include "plat.h"                /* (PLAT_RAM_CODE) */
 
 #define SEQ_RATE 44100u
 #define SEQ_STEP_Q8_BPM (SEQ_RATE * 60u / 4u * 256u)   /* a 16th at 1 BPM, in samples x 256: 169344000 */
@@ -507,7 +508,7 @@ void seq_init(seq_t *s)
 }
 
 /* a straight step, by the song's tempo or the clock in's */
-static int32_t straight_q8(const seq_t *s)
+static inline __attribute__((always_inline)) int32_t straight_q8(const seq_t *s)
 {
     return s->lk ? s->lk_step_q8 : s->ext ? s->ext_step_q8 : (int32_t)(SEQ_STEP_Q8_BPM / s->bpm);
 }
@@ -562,7 +563,7 @@ int32_t seq_quantize(const seq_t *s, uint32_t track, int *ahead)
     return (int32_t)(((uint32_t)step + 1u) % length);
 }
 
-static void put(seq_event_t *ev, uint32_t *ne, uint32_t max, int32_t at_q8, uint8_t type, uint8_t note, uint8_t vel,
+static inline __attribute__((always_inline)) void put(seq_event_t *ev, uint32_t *ne, uint32_t max, int32_t at_q8, uint8_t type, uint8_t note, uint8_t vel,
                 uint8_t track)
 {
     if (*ne >= max)
@@ -724,7 +725,7 @@ static void play_step(seq_t *s, uint32_t track, uint32_t step, int32_t at_q8, in
 }
 
 /* the steps waiting (swung or moved later, the next one early, a ratchet's repeats) that come before limit_q8 */
-static void flush_pending(seq_t *s, int32_t limit_q8, seq_event_t *ev, uint32_t *ne, uint32_t max)
+static __attribute__((noinline)) void flush_due(seq_t *s, int32_t limit_q8, seq_event_t *ev, uint32_t *ne, uint32_t max)
 {
     for (uint32_t track = 0; track < SEQ_TRACKS; track++)
         for (;;) {
@@ -754,6 +755,14 @@ static void flush_pending(seq_t *s, int32_t limit_q8, seq_event_t *ev, uint32_t 
                 d->left = (uint8_t)(now.left - 1u);
                 d->at_q8 = now.at_q8 + now.gap_q8;
             }
+        }
+}
+static inline __attribute__((always_inline)) void flush_pending(seq_t *s, int32_t limit_q8, seq_event_t *ev, uint32_t *ne, uint32_t max)
+{
+    for (uint32_t track = 0; track < SEQ_TRACKS; track++)   /* (most blocks: none due) */
+        if (s->pend[track][0].at_q8 < limit_q8 || s->pend[track][1].at_q8 < limit_q8) {
+            PLAT_FAR(flush_due)(s, limit_q8, ev, ne, max);
+            return;
         }
 }
 
@@ -839,7 +848,7 @@ static void look_ahead(seq_t *s, int32_t at_q8, int32_t st, seq_event_t *ev, uin
 /* the next step of every track, at at_q8 (each round its own length): its notes start then, or (the second of a pair)
  * as late as the track's swing puts them, and end an eighth of a step before the end of their length's last step.
  * Counting in, only the beats */
-static void fire(seq_t *s, int32_t at_q8, seq_event_t *ev, uint32_t *ne, uint32_t max)
+static __attribute__((noinline)) void fire(seq_t *s, int32_t at_q8, seq_event_t *ev, uint32_t *ne, uint32_t max)
 {
     const uint32_t count = s->count++;
     int32_t st = straight_q8(s);
@@ -955,7 +964,7 @@ static void fire(seq_t *s, int32_t at_q8, seq_event_t *ev, uint32_t *ne, uint32_
     look_ahead(s, at_q8, st, ev, ne, max);
 }
 
-static void start(seq_t *s, int ext, seq_event_t *ev, uint32_t *ne, uint32_t max)
+static __attribute__((noinline)) void start(seq_t *s, int ext, seq_event_t *ev, uint32_t *ne, uint32_t max)
 {
     s->playing = 1;
     s->ticking = 0;
@@ -975,7 +984,7 @@ static void start(seq_t *s, int ext, seq_event_t *ev, uint32_t *ne, uint32_t max
     s->start_q8 = 0;
 }
 
-static void stop(seq_t *s, seq_event_t *ev, uint32_t *ne, uint32_t max)
+static __attribute__((noinline)) void stop(seq_t *s, seq_event_t *ev, uint32_t *ne, uint32_t max)
 {
     all_off(s, ev, ne, max);
     if (!s->ext)
@@ -1214,7 +1223,7 @@ static void arp_tick(seq_t *s, uint32_t track, uint32_t no, int32_t at_q8, int32
 }
 
 /* the song's ticks of the step playing that come before limit_q8 (6 a step, from its start), at most 16 a block */
-static void song_ticks(seq_t *s, int32_t limit_q8, int32_t *tk_at, uint32_t *tk_no, uint32_t *ntk)
+static inline __attribute__((always_inline)) void song_ticks(seq_t *s, int32_t limit_q8, int32_t *tk_at, uint32_t *tk_no, uint32_t *ntk)
 {
     const int32_t tick = straight_q8(s) / (int32_t)SEQ_CLOCKS_PER_STEP;
     while (s->tick_left && s->tick_q8 < limit_q8 && *ntk < 16u) {
@@ -1227,7 +1236,7 @@ static void song_ticks(seq_t *s, int32_t limit_q8, int32_t *tk_at, uint32_t *tk_
 
 /* each arp's block: its steps' notes held and let go, its ticks (the song's, tk: at and number; stopped, its own), in
  * the order they fall (at the same time: let go, held, then the tick) */
-static void arps_block(seq_t *s, int32_t span, const int32_t *tk_at, const uint32_t *tk_no, uint32_t ntk,
+static __attribute__((noinline)) void arps_block(seq_t *s, int32_t span, const int32_t *tk_at, const uint32_t *tk_no, uint32_t ntk,
                        seq_event_t *ev, uint32_t *ne, uint32_t max)
 {
     const int32_t tick_q8 = straight_q8(s) / (int32_t)SEQ_CLOCKS_PER_STEP;
@@ -1303,7 +1312,7 @@ static void arps_block(seq_t *s, int32_t span, const int32_t *tk_at, const uint3
     }
 }
 
-static void sort(seq_event_t *ev, uint32_t ne)
+static inline __attribute__((always_inline)) void sort(seq_event_t *ev, uint32_t ne)
 {
     for (uint32_t i = 1; i < ne; i++) {
         seq_event_t e = ev[i];
@@ -1316,7 +1325,7 @@ static void sort(seq_event_t *ev, uint32_t ne)
     }
 }
 
-uint32_t seq_block(seq_t *s, uint32_t n, seq_event_t *ev, uint32_t max)
+PLAT_RAM_CODE uint32_t seq_block(seq_t *s, uint32_t n, seq_event_t *ev, uint32_t max)
 {
     const int32_t span = (int32_t)(n << 8);
     s->change_at = UINT16_MAX;
@@ -1324,7 +1333,7 @@ uint32_t seq_block(seq_t *s, uint32_t n, seq_event_t *ev, uint32_t max)
     const uint8_t want = s->want;
     if (s->all_off) {                    /* (MIDI start: what was sounding ends) */
         s->all_off = 0;
-        all_off(s, ev, &ne, max);
+        PLAT_FAR(all_off)(s, ev, &ne, max);
     }
     if (s->mute)                         /* (0.26) a track muted: its notes sounding end now */
         for (uint32_t i = 0; i < s->nsounding;) {
@@ -1338,9 +1347,9 @@ uint32_t seq_block(seq_t *s, uint32_t n, seq_event_t *ev, uint32_t max)
         s->want = SEQ_WANT_NONE;
         if (want == SEQ_WANT_STOP) {
             if (s->playing)
-                stop(s, ev, &ne, max);
+                PLAT_FAR(stop)(s, ev, &ne, max);
         } else if (!s->playing) {
-            start(s, s->ext, ev, &ne, max);
+            PLAT_FAR(start)(s, s->ext, ev, &ne, max);
         }
     }
     if (s->ext) {
@@ -1361,7 +1370,7 @@ uint32_t seq_block(seq_t *s, uint32_t n, seq_event_t *ev, uint32_t max)
             const int32_t at = s->due_q8;
             song_ticks(s, at, tk_at, tk_no, &ntk);   /* (the step before's) */
             flush_pending(s, at + 1, ev, &ne, max);   /* (a swung step comes before the next) */
-            fire(s, at, ev, &ne, max);
+            PLAT_FAR(fire)(s, at, ev, &ne, max);
             if (s->ext) {
                 s->due_q8 = SEQ_FAR;     /* the next on its clock in */
                 break;
@@ -1397,7 +1406,11 @@ uint32_t seq_block(seq_t *s, uint32_t n, seq_event_t *ev, uint32_t max)
         if (s->due_q8 != SEQ_FAR)
             s->due_q8 -= span;
     }
-    arps_block(s, span, tk_at, tk_no, ntk, ev, &ne, max);   /* (0.34) */
+    for (uint32_t k = 0; k < SEQ_S_TRACKS; k++)   /* (most: every arp off, and seen to) */
+        if (s->arp[k].mode || s->arp[k].was || s->arp[k].in_n || s->arp[k].n || s->arp[k].latched || s->arp[k].pos || s->arp[k].free_q8 != SEQ_FAR) {
+            PLAT_FAR(arps_block)(s, span, tk_at, tk_no, ntk, ev, &ne, max);
+            break;
+        }   /* (0.34) */
     for (uint32_t i = 0; i < s->nsounding;) {   /* the notes that end in this block (stopped: the arps') */
         if (s->sounding[i].off_q8 < span) {
             put(ev, &ne, max, s->sounding[i].off_q8, SEQ_EV_OFF, s->sounding[i].note, 0, s->sounding[i].track);

@@ -153,7 +153,7 @@ static uint8_t width_was[SYNTH_S_TRACKS];
 
 /* (1.7: where it reads in whole numbers, 9 bits of the line's place over 23 of its fraction, going round by themselves;
  * between two samples to 1/16384. In floats, a conversion or two a step, it cost twice as much) */
-static void width_run(const float *const ts[SYNTH_S_TRACKS], const float *gl, const float *gr, float *dl, float *dr,
+static PLAT_RAM_CODE __attribute__((noinline)) void width_run(const float *const ts[SYNTH_S_TRACKS], const float *gl, const float *gr, float *dl, float *dr,
                       uint32_t count)
 {
     const uint32_t w = width_w;
@@ -565,7 +565,7 @@ static __attribute__((noinline)) void chr_drive_calc(uint32_t v, uint32_t type, 
 static inline __attribute__((always_inline)) void chr_drive_at(uint32_t v, uint32_t type, float d, float l)
 {
     if (!chr_state[v].known || chr_state[v].at != d || chr_state[v].at_l != l)
-        chr_drive_calc(v, type, d, l);
+        PLAT_FAR(chr_drive_calc)(v, type, d, l);
 }
 
 /* SUB's square: its edges band-limited, a polyBLEP each (as loud as the sine) */
@@ -695,10 +695,77 @@ static PLAT_RAM_CODE __attribute__((noinline)) void chr_run(uint32_t v, float *x
 
 #undef SUB_LOOP
 
+/* DRIVE turned: gliding there, the dry sound back as it nears 0 (0.73: at the doubled rate, the dry sound through
+ * the same half-bands; turned on from 0 and back to it, the sound as it was crossed over the chunk) (1.8: in the
+ * flash, a chunk now and then; the rest of voice_character in RAM) */
+static __attribute__((noinline)) void chr_turned(uint32_t v, float *x, uint32_t count, const chr_job_t *job, uint32_t type,
+                                                 float g0, float m0, float d0, float d1)
+{
+    const float k = 1.0f / (float)count, dg = (job->g - g0) * k, dm = (job->m - m0) * k, dd = (d1 - d0) * k;
+    const float bias = job->bias, off = job->off, a = job->a, c = work.drive_c[v];
+    const int from = d0 == 0.0f, to = d1 == 0.0f, measure = d0 >= 0.05f && d1 >= 0.05f;
+    float g = g0, m = m0, d = d0, sx = 0.0f, sw = 0.0f;
+    float w[2u * OS_BLOCK];              /* (count: a voice's chunk, OS_BLOCK at most) */
+    if (from) {
+        os_prime(&chr_os[v], x[0]);
+        chr_state[v].u1 = g0 * x[0];
+    }
+    PLAT_FAR(os_up)(&chr_os[v].up, x, w, count);
+    float u1 = chr_state[v].u1;
+    for (uint32_t j = 0; j < count; ++j) {
+        g += dg;
+        m += dm;
+        d += dd;
+        const float mc = m * c, mix = d >= 0.05f ? 1.0f : d * 20.0f;
+        for (uint32_t i = 2u * j; i < 2u * j + 2u; ++i) {
+            const float in = w[i];
+            float y;
+            if (type == GRAV_DRIVE_DIRTY) {
+                const float u = g * in;
+                y = clip_adaa(u, u1);
+                u1 = u;
+            } else if (type == GRAV_DRIVE_TUBE)
+                y = chr_sat(g * in + bias) - off;
+            else
+                y = chr_sat(g * in);
+            w[i] = in + (y * mc - in) * mix;
+        }
+    }
+    chr_state[v].u1 = u1;
+    PLAT_FAR(os_down)(&chr_os[v].down, w, w, count);
+    float dc_x = chr_state[v].dc_x, dc_y = chr_state[v].dc_y, lp = chr_state[v].lp;
+    for (uint32_t j = 0; j < count; ++j) {
+        const float dry = x[j];
+        float y = w[j];
+        if (type == GRAV_DRIVE_TAPE) {
+            lp += a * (y - lp);
+            y = lp;
+        } else if (type == GRAV_DRIVE_TUBE) {
+            const float h = y - dc_x + 0.9995f * dc_y;
+            dc_x = y;
+            dc_y = h;
+            y = h;
+        }
+        if (measure) {
+            sx += dry * dry;
+            sw += y * y;
+        }
+        const float t = (float)(j + 1u) * k;
+        x[j] = from ? dry + (y - dry) * t : to ? y + (dry - y) * t : y;   /* (at 0: exactly it) */
+    }
+    chr_state[v].dc_x = fm_flush(dc_x);
+    chr_state[v].dc_y = fm_flush(dc_y);
+    chr_state[v].lp = fm_flush(lp);
+    if (measure) {
+        work.chr_in[v] += sx;
+        work.chr_out[v] += sw / (c * c);
+        work.chr_n[v] += (float)count;
+    }
+}
+
 /* a voice's CHARACTER and SUB for a chunk: what each comes to worked out here (DRIVE's gain and level once for each
- * DRIVE), the loops in chr_run; DRIVE turned (a chunk now and then), here (0.73: its own frame, its
- * buffer on the stack only while it runs, not under the effect beside it) */
-static __attribute__((noinline)) void voice_character(uint32_t v, float *x, uint32_t count)
+ * DRIVE), the loops in chr_run; (0.73) its own frame, not under the effect beside it */
+static PLAT_RAM_CODE __attribute__((noinline)) void voice_character(uint32_t v, float *x, uint32_t count)
 {
     if (v >= SYNTH_POLY_VOICES)
         return;
@@ -744,76 +811,14 @@ static __attribute__((noinline)) void voice_character(uint32_t v, float *x, uint
         job.measure = (r & 3u) == 0u;
     }
     if (job.sub || job.held)
-        PLAT_FAR(chr_run)(v, x, count, &job);
+        chr_run(v, x, count, &job);
     if (job.held && job.measure) {
         const float c = work.drive_c[v];
         work.chr_in[v] += job.sx;
         work.chr_out[v] += job.sh / (c * c);
         work.chr_n[v] += (float)count;
-    } else if (drive && !job.held) {         /* turned: gliding there, the dry sound back as it nears 0 (0.73: at the
-                                              * doubled rate, the dry sound through the same half-bands; turned on
-                                              * from 0 and back to it, the sound as it was crossed over the chunk) */
-        const float k = 1.0f / (float)count, dg = (job.g - g0) * k, dm = (job.m - m0) * k, dd = (d1 - d0) * k;
-        const float bias = job.bias, off = job.off, a = job.a, c = work.drive_c[v];
-        const int from = d0 == 0.0f, to = d1 == 0.0f, measure = d0 >= 0.05f && d1 >= 0.05f;
-        float g = g0, m = m0, d = d0, sx = 0.0f, sw = 0.0f;
-        float w[2u * OS_BLOCK];              /* (count: a voice's chunk, OS_BLOCK at most) */
-        if (from) {
-            os_prime(&chr_os[v], x[0]);
-            chr_state[v].u1 = g0 * x[0];
-        }
-        PLAT_FAR(os_up)(&chr_os[v].up, x, w, count);
-        float u1 = chr_state[v].u1;
-        for (uint32_t j = 0; j < count; ++j) {
-            g += dg;
-            m += dm;
-            d += dd;
-            const float mc = m * c, mix = d >= 0.05f ? 1.0f : d * 20.0f;
-            for (uint32_t i = 2u * j; i < 2u * j + 2u; ++i) {
-                const float in = w[i];
-                float y;
-                if (type == GRAV_DRIVE_DIRTY) {
-                    const float u = g * in;
-                    y = clip_adaa(u, u1);
-                    u1 = u;
-                } else if (type == GRAV_DRIVE_TUBE)
-                    y = chr_sat(g * in + bias) - off;
-                else
-                    y = chr_sat(g * in);
-                w[i] = in + (y * mc - in) * mix;
-            }
-        }
-        chr_state[v].u1 = u1;
-        PLAT_FAR(os_down)(&chr_os[v].down, w, w, count);
-        float dc_x = chr_state[v].dc_x, dc_y = chr_state[v].dc_y, lp = chr_state[v].lp;
-        for (uint32_t j = 0; j < count; ++j) {
-            const float dry = x[j];
-            float y = w[j];
-            if (type == GRAV_DRIVE_TAPE) {
-                lp += a * (y - lp);
-                y = lp;
-            } else if (type == GRAV_DRIVE_TUBE) {
-                const float h = y - dc_x + 0.9995f * dc_y;
-                dc_x = y;
-                dc_y = h;
-                y = h;
-            }
-            if (measure) {
-                sx += dry * dry;
-                sw += y * y;
-            }
-            const float t = (float)(j + 1u) * k;
-            x[j] = from ? dry + (y - dry) * t : to ? y + (dry - y) * t : y;   /* (at 0: exactly it) */
-        }
-        chr_state[v].dc_x = fm_flush(dc_x);
-        chr_state[v].dc_y = fm_flush(dc_y);
-        chr_state[v].lp = fm_flush(lp);
-        if (measure) {
-            work.chr_in[v] += sx;
-            work.chr_out[v] += sw / (c * c);
-            work.chr_n[v] += (float)count;
-        }
-    }
+    } else if (drive && !job.held)
+        PLAT_FAR(chr_turned)(v, x, count, &job, type, g0, m0, d0, d1);
     if (drive)
         chr_state[v].drive = d1;
 }
@@ -889,7 +894,7 @@ static inline void voices_say(uint32_t chunks)
     plat_cpu2_sync();
 #endif
 }
-static void voices_wait(uint32_t chunks)     /* until CPU0 has rendered so many (it always does: it waits for nothing) */
+static inline __attribute__((always_inline)) void voices_wait(uint32_t chunks)     /* until CPU0 has rendered so many (it always does: it waits for nothing) */
 {
     for (;;) {
 #if FM1B_CPU2
@@ -942,7 +947,24 @@ static inline __attribute__((always_inline)) float chr_level_l(uint32_t t)
            fm_clampf(fm_sqrtf(chr_level[t].e_in / chr_level[t].e_n), 0.001f, 4.0f) : CHR_LEVEL;
 }
 
-static void render_chunk(uint32_t core, uint32_t c)
+/* (0.63) a chunk of voice v that ends in no number, or none finite: an engine's state gone wrong, and it stays so. The
+ * chunk silent, the engine and the voice's filters from nothing: the other voices play on, where one such voice had the
+ * whole mix silent, and HALL's loop until it was turned off */
+static __attribute__((noinline)) void voice_lost(uint32_t v, float *row, uint32_t count)
+{
+    memset(row, 0, count * sizeof *row);
+    grav_plaits_reset_voice(v);
+    if (v < SYNTH_POLY_VOICES) join_state[v].last = join_state[v].left = 0;
+    tone[v] = (tone_t){0};
+    if (v < SYNTH_POLY_VOICES) chr_state[v] = (__typeof__(chr_state[0])){0};
+    flt_state[v].s1 = flt_state[v].s2 = 0.0f;
+    mix_state[v].s1 = mix_state[v].s2 = 0.0f;
+    if (v < SYNTH_POLY_VOICES) ladder_state[v].type = 0;   /* (0.72) */
+}
+
+/* (1.8) A voice's chunk, and the effect's, all of it from RAM: each core goes through all its voices 24 samples at a time,
+ * and by the next chunk the cache had other code in it. Only what a knob or a new note asks for is left in the flash */
+static PLAT_RAM_CODE __attribute__((noinline)) void render_chunk(uint32_t core, uint32_t c)
 {
     float out[GRAV_PLAITS_BLOCK];
     const uint32_t base = c * GRAV_PLAITS_BLOCK;
@@ -951,33 +973,22 @@ static void render_chunk(uint32_t core, uint32_t c)
     for (uint32_t v = 0; v < SYNTH_VOICES_MAX; ++v) {
         if (!(work.masks[core] & (1u << v)))
             continue;
-        const uint32_t start = plat_ticks24();
+        const uint32_t start = PLAT_FAR(plat_ticks24)();
         const uint32_t fade = work.fade[v];
         float *row = &work.out[v][base];
         if (fade && base >= fade) {      /* faded out: silence, and no engine to run */
-            memset(row, 0, count * sizeof *row);
+            for (uint32_t j = 0; j < count; ++j) row[j] = 0.0f;
         } else {
             work.own_envelope[v] = grav_plaits_render(v, &work.p[v], out, NULL, count);
             work.p[v].strike = 0;
             if (v < SYNTH_POLY_VOICES && (work.chr_on >> v & 1u))   /* (0.71) SUB, DRIVE */
                 voice_character(v, out, count);
-            PLAT_FAR(finish_voice)(v, base, count, out);
-            if (!(row[count - 1] - row[count - 1] == 0.0f)) {   /* (0.63) no number, or none finite: an engine's
-                                              * state gone wrong, and it stays so (one test a chunk: its end shows
-                                              * it). The chunk silent, the engine and the voice's filters from
-                                              * nothing: the other voices play on, where one such voice had the
-                                              * whole mix silent, and HALL's loop until it was turned off */
-                memset(row, 0, count * sizeof *row);
-                grav_plaits_reset_voice(v);
-                if (v < SYNTH_POLY_VOICES) join_state[v].last = join_state[v].left = 0;
-                tone[v] = (tone_t){0};
-                if (v < SYNTH_POLY_VOICES) chr_state[v] = (__typeof__(chr_state[0])){0};
-                flt_state[v].s1 = flt_state[v].s2 = 0.0f;
-                mix_state[v].s1 = mix_state[v].s2 = 0.0f;
-                if (v < SYNTH_POLY_VOICES) ladder_state[v].type = 0;   /* (0.72) */
-            }
+            finish_voice(v, base, count, out);
+            if (!(row[count - 1] - row[count - 1] == 0.0f))   /* (0.63) no number, or none finite (one test a chunk:
+                                              * its end shows it) */
+                PLAT_FAR(voice_lost)(v, row, count);
         }
-        const uint32_t t = plat_ticks24() - start;
+        const uint32_t t = PLAT_FAR(plat_ticks24)() - start;
         work.voice_ticks[v] += t;
         work.ticks[core] += t;
     }
@@ -985,7 +996,7 @@ static void render_chunk(uint32_t core, uint32_t c)
 
 /* (0.63) a chunk of the effects' send with no sample that is not a number in it: such a one silent (an engine's,
  * between good ones; a voice that stays so is silenced in render_chunk), not kept in HALL's and the tape's filters */
-static void finite_chunk(float *x, uint32_t count)
+static inline __attribute__((always_inline)) void finite_chunk(float *x, uint32_t count)
 {
     float sum = 0.0f;
     for (uint32_t j = 0; j < count; ++j)
@@ -1134,13 +1145,13 @@ static PLAT_RAM_CODE __attribute__((noinline)) void usb_chunk(uint32_t base, uin
 }
 
 /* chunk c of the mix (every voice rendered, in order) through the effect */
-static void effect_chunk(uint32_t c)
+static PLAT_RAM_CODE __attribute__((noinline)) void effect_chunk(uint32_t c)
 {
-    const uint32_t start = plat_ticks24();
+    const uint32_t start = PLAT_FAR(plat_ticks24)();
     const uint32_t base = c * GRAV_PLAITS_BLOCK;
     uint32_t count = work.n - base;
     if (count > GRAV_PLAITS_BLOCK) count = GRAV_PLAITS_BLOCK;
-    if (sc_targets) PLAT_FAR(sc_process)(base, count);
+    if (sc_targets) sc_process(base, count);
     float past[GRAV_PLAITS_BLOCK];       /* (0.26) the voices' sound not sent through the effect: added after it */
     if (work.panned) {                   /* (0.43) each voice's dry sound in its place; the effect's send mono, its
                                           * own sound (its out less its in) on top */
@@ -1217,7 +1228,7 @@ static void effect_chunk(uint32_t c)
             work.fx_r[base + j] += past[j];
         }
 usb:
-    PLAT_FAR(color_mix)(base, count);
+    color_mix(base, count);
     if (work.fx)
         bus_run(&work.fx->bus, &work.fx_l[base], &work.fx_r[base], count);   /* (1.4) GLUE, EQ */
     /* Post-FX stereo DJ sweep. Crossfade through dry around the centre.
@@ -1229,19 +1240,19 @@ usb:
         for (unsigned ch = 0; ch < 2; ++ch) {
             float *x = (ch ? work.fx_r : work.fx_l) + base;
             float dry[GRAV_PLAITS_BLOCK];
-            if (wet < 1.0f) memcpy(dry, x, count * sizeof(float));
-            PLAT_FAR(svf_run)(&dj_state[ch], dj < 0 ? GRAV_FLT_LP : GRAV_FLT_HP, g, 1.4142f, x, count);
+            for (unsigned j = 0; j < count; ++j) dry[j] = x[j];
+            svf_run(&dj_state[ch], dj < 0 ? GRAV_FLT_LP : GRAV_FLT_HP, g, 1.4142f, x, count);
             if (wet < 1.0f)
                 for (unsigned j = 0; j < count; ++j) x[j] = dry[j] + wet * (x[j] - dry[j]);
         }
-    } else if (dj_state[0].on) memset(dj_state, 0, sizeof dj_state);
+    } else if (dj_state[0].on) ZERO_FAR(dj_state);
     if (grav_usb_out) {                  /* (0.42) USB audio MULTI: the mix as it is here (MASTER aside) and each
                                           * track's voices alone, 16-bit, at GRAV_USB_GAIN, the master's limiter on
                                           * each (here, on the core the effect has: the first core's render is not
                                           * longer for it) */
-        PLAT_FAR(usb_chunk)(base, count);
+        usb_chunk(base, count);
     }
-    work.fx_ticks += plat_ticks24() - start;
+    work.fx_ticks += PLAT_FAR(plat_ticks24)() - start;
 }
 
 /* CPU1's job (or CPU0's, when CPU1 cannot take it: the same work, in the same order) */
@@ -1250,11 +1261,11 @@ static void worker(uint32_t job)
     const uint32_t chunks = GRAV_CHUNKS(work.n);
     if (job & JOB_BLOCK)
         for (uint32_t c = 0; c < chunks; ++c)
-            render_chunk(1, c);
+            PLAT_FAR(render_chunk)(1, c);
     if (job & JOB_EFFECT)
         for (uint32_t c = 0; c < chunks; ++c) {
             voices_wait(c + 1u);
-            effect_chunk(c);
+            PLAT_FAR(effect_chunk)(c);
         }
 }
 
@@ -1401,6 +1412,48 @@ static inline __attribute__((always_inline)) int is_six_op(uint32_t engine)
 #define ONCE_A_BLOCK PLAT_RAM_CODE __attribute__((noinline, minsize))
 #endif
 
+/* (1.8) the big engines' places (grav_plaits.h GRAV_BIG_PLACES), before the voices are prepared: each voice about to play
+ * one has its place, or waits (its bit in what is returned): the voice it takes it from, one let go before one held, the
+ * quietest or the oldest of them, fades out as the overload protection fades one (3 ms), and its note begins in the next
+ * block. Never one that begins in this block: of a chord across the tracks the first two sound, the rest stay silent */
+static __attribute__((noinline)) uint32_t voices_room(grav_engine_t *e, synth_t *synth, const grav_sound_t *sound)
+{
+    uint32_t asleep = 0, begin = 0, wait = 0;
+    for (uint32_t v = 0; v < SYNTH_POLY_VOICES; v++) {
+        const uint32_t track = synth->voice_track[v];
+        asleep |= (uint32_t)(e->asleep[v] != 0) << v;
+        if (track < SYNTH_S_TRACKS && GRAV_ENGINE_BIG(sound[track].engine) && synth->voice[v].strikes != e->strikes_seen[v])
+            begin |= 1u << v;
+    }
+    for (uint32_t v = 0; v < SYNTH_POLY_VOICES; v++) {
+        synth_voice_t *const voice = &synth->voice[v];
+        const uint32_t track = synth->voice_track[v];
+        if (track >= SYNTH_S_TRACKS || !GRAV_ENGINE_BIG(sound[track].engine) || (!(begin >> v & 1u) && e->asleep[v]) ||
+            grav_plaits_room(v, sound[track].engine, asleep & ~begin))
+            continue;
+        wait |= 1u << v;
+        synth_voice_t *take = 0;
+        for (uint32_t i = 0; i < SYNTH_POLY_VOICES && begin >> v & 1u; i++) {
+            synth_voice_t *const o = &synth->voice[i];
+            if (i == v || (begin >> i & 1u) || !grav_plaits_has_big(i))
+                continue;
+            if (!take || o->shed > take->shed || (o->shed == take->shed && (o->gate < take->gate || (o->gate == take->gate &&
+                (o->gate ? o->age < take->age : o->env.level * o->velocity < take->env.level * take->velocity)))))
+                take = o;
+        }
+        if (take)
+            take->shed = 1;
+        else {                               /* (none to take: silent until its next note; or its engine changed as it
+                                              * sounds: it fades out) */
+            voice->shed = 1;
+            e->strikes_seen[v] = voice->strikes;
+            if (e->asleep[v])
+                envelope_init(&voice->env);
+        }
+    }
+    return wait;
+}
+
 /* every voice's sound for this block, and the cores' shares; the voices awake */
 static ONCE_A_BLOCK uint32_t voices_prepare(grav_engine_t *e, uint32_t n, synth_t *synth, const grav_sound_t *sound,
                                             float pitch_offset, int dual, uint32_t fx_core, uint8_t *six_op)
@@ -1410,14 +1463,21 @@ static ONCE_A_BLOCK uint32_t voices_prepare(grav_engine_t *e, uint32_t n, synth_
     uint8_t order[SYNTH_VOICES_MAX];
     uint32_t active = 0;
     chr_level_update(n);                 /* (0.71) DRIVE's level, from the last block */
+    uint32_t wait = 0;                   /* (1.8) the voices a big engine's place is not there for yet */
+    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++)
+        if (GRAV_ENGINE_BIG(sound[t].engine)) {
+            wait = PLAT_FAR(voices_room)(e, synth, sound);
+            break;
+        }
     for (uint32_t v = 0; v < SYNTH_VOICES_MAX; v++) {
         synth_voice_t *voice = &synth->voice[v];
         const uint32_t track = synth->voice_track[v];
         const grav_sound_t *snd = &sound[track < SYNTH_TRACKS ? track : 0];
-        int strike = voice->strikes != e->strikes_seen[v];   /* a note began on it since the last block */
+        const uint32_t late = wait >> v & 1u;
+        int strike = !late && voice->strikes != e->strikes_seen[v];   /* a note began on it since the last block */
         /* a track's engine changed: built anew in its voices, only with the previous block's worker joined; (0.90)
          * an asleep one's as it wakes (all of them in one block, at a pattern's change, went over the budget) */
-        if (track < SYNTH_TRACKS) {
+        if (track < SYNTH_TRACKS && !late) {
             if (strike || !e->asleep[v])
                 PLAT_FAR(grav_plaits_voice_engine)(v, snd->engine);
             else
@@ -1427,7 +1487,8 @@ static ONCE_A_BLOCK uint32_t voices_prepare(grav_engine_t *e, uint32_t n, synth_
         if (v < SYNTH_POLY_VOICES && strike && e->asleep[v])   /* (0.71: waking, from silence: the sub from its start,
                                               * the drive's filters from rest) */
             ZERO_FAR(chr_state[v]);
-        e->strikes_seen[v] = voice->strikes;
+        if (!late)
+            e->strikes_seen[v] = voice->strikes;
         if (v < SYNTH_POLY_VOICES) {
             if (e->asleep[v] || track == SYNTH_NO_TRACK) {   /* (1.3: one fading out joins too: its track's sound may
                                               * change as it does, at a pattern's change) */
@@ -1767,10 +1828,10 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
         /* CPU1 renders its voices' whole block; CPU0 its own, then the mix through the effect */
         const int dispatched = work.masks[1] ? dispatch(dual, JOB_BLOCK) : 0;
         for (uint32_t c = 0; c < chunks; ++c)
-            render_chunk(0, c);
+            PLAT_FAR(render_chunk)(0, c);
         failed = join(dispatched);
         for (uint32_t c = 0; c < chunks && !failed; ++c)
-            effect_chunk(c);
+            PLAT_FAR(effect_chunk)(c);
     } else {
         /* CPU1 has the whole block's job at once: its voices, then the effect behind CPU0's voices */
         const uint32_t job = JOB_EFFECT | (work.masks[1] ? JOB_BLOCK : 0u);
@@ -1778,7 +1839,7 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
         voices_say(0);
         int dispatched = grav_cpu2_async ? hand_over(job) : 0;
         for (uint32_t c = 0; c < chunks; ++c) {
-            render_chunk(0, c);
+            PLAT_FAR(render_chunk)(0, c);
             voices_say(c + 1u);
         }
         if (!dispatched)                 /* (not taken: now, or here, its voices there already) */

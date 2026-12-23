@@ -231,8 +231,16 @@ static struct {
     uint8_t val[SEQ_LK_PARAMS];
 } step_clip;
 /* UNDO (HOME + SEQ): the pattern as it was before its last CLEAR, PASTE or a track's clear (SEQ + REC), while
- * that pattern plays; UNDO swaps it with the pattern, so again is REDO. In RAM */
-static seq_pattern_t undo_pat;
+ * that pattern plays; UNDO swaps it with the pattern, so again is REDO. (1.8) In the cache RAM (fm1.toml
+ * cache_ram_ways): 7.9 KB of the SRAM back. The main loop's alone, as that memory is; no undo, RANDOM or DEMOS on an
+ * FM-1 whose cache would not be RAM (undo_room 0: never seen) */
+#ifdef PLAT_HOST
+#define CACHE_RAM
+#else
+#define CACHE_RAM __attribute__((section(".cache_ram")))
+#endif
+static seq_pattern_t undo_pat CACHE_RAM;
+static int undo_room(void) { return plat_cache_ram()->status == PLAT_CR_OK; }
 static int8_t undo_of = -1;                     /* its pattern; -1: none (another pattern since, or none yet) */
 static uint8_t undo_done;                       /* 1: undone (HOME + SEQ again: REDO) */
 static uint8_t undo_sound;                      /* 1: HOME + SEQ swaps a track's sound back (undo_snd: a preset chosen

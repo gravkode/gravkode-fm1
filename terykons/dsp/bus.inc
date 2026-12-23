@@ -197,46 +197,59 @@ static void bus_reset(void)
     glue_off();
 }
 
-static void bus_run(const grav_bus_t *b, float *l, float *r, uint32_t count)
+/* (1.8) what a turned knob asks for, in the flash: bus_run is part of the effect's chunk, in RAM */
+static __attribute__((noinline)) void glue_set(const grav_bus_t *b)
+{
+    const float release = grav_bus_release(b->release);
+    glue.attack = glue_share(grav_bus_attack(b->attack));
+    glue.release = glue_share(release > 0.0f ? release : 80.0f);
+    glue.knob[0] = b->attack;
+    glue.knob[1] = b->release;
+}
+
+static __attribute__((noinline)) void eq_set(uint32_t k, float to, float hz)   /* a chunk's way to the knobs */
+{
+    const float from = eq[k].gain;
+    if (from == 0.0f) {                      /* (from flat: its own state, nothing of it heard yet) */
+        memset(eq[k].s, 0, sizeof eq[k].s);
+        eq[k].hz = hz;
+    }
+    /* 0.06 dB and an 80th of an octave a chunk at most: 12 dB in 0.12 s */
+    const float d = (to - from) * 0.1f, dh = (hz - eq[k].hz) * 0.1f;
+    eq[k].gain = fm_fabsf(to - from) < 0.01f ? to : from + fm_clampf(d, -0.06f, 0.06f);
+    eq[k].hz = fm_fabsf(hz - eq[k].hz) < 0.001f ? hz : eq[k].hz + fm_clampf(dh, -0.012f, 0.012f);
+    if (eq[k].gain == 0.0f)
+        return;
+    float q, m[3];
+    const float t = k == 1u ? fm_tanf(200.0f * fm_exp2f(eq[k].hz) * (3.14159265f / 44100.0f)) : eq_tan(k, 0);
+    const float g = eq_shape(k, eq[k].gain, t, &q, m), c = g + q;
+    eq[k].c = (eq_coef_t){g, c, g / (1.0f + g * c), m[0], m[1], m[2]};
+}
+
+static inline __attribute__((always_inline)) void bus_run(const grav_bus_t *b, float *l, float *r, uint32_t count)
 {
     if (b->glue || glue.on) {
-        if (!glue.on || glue.knob[0] != b->attack || glue.knob[1] != b->release) {
-            const float release = grav_bus_release(b->release);
-            glue.attack = glue_share(grav_bus_attack(b->attack));
-            glue.release = glue_share(release > 0.0f ? release : 80.0f);
-            glue.knob[0] = b->attack;
-            glue.knob[1] = b->release;
-        }
+        if (!glue.on || glue.knob[0] != b->attack || glue.knob[1] != b->release)
+            PLAT_FAR(glue_set)(b);
         if (!glue.on)
             glue.mix = 0.01f * (float)b->mix;
         glue.on = 1;
-        PLAT_FAR(glue_run)(b, l, r, count);
+        glue_run(b, l, r, count);
         if (!b->glue && glue.amount == 0.0f && fm_fabsf(glue.gain - 1.0f) < 0.00002f)
-            glue_off();
+            PLAT_FAR(glue_off)();
     }
     for (uint32_t k = 0; k < 3u; ++k) {
         const float to = 0.5f * (float)b->band[k];
         if (to == 0.0f && eq[k].gain == 0.0f)
             continue;                    /* (flat: gone by) */
         const float hz = k == 1u ? 0.04643856f * (float)b->freq : 0.0f;
-        const float from = eq[k].gain;
-        if (from == 0.0f) {              /* (from flat: its own state, nothing of it heard yet) */
-            memset(eq[k].s, 0, sizeof eq[k].s);
-            eq[k].hz = hz;
-        }
-        if (from != to || eq[k].hz != hz) {   /* 0.06 dB and an 80th of an octave a chunk at most: 12 dB in 0.12 s */
-            const float d = (to - from) * 0.1f, dh = (hz - eq[k].hz) * 0.1f;
-            eq[k].gain = fm_fabsf(to - from) < 0.01f ? to : from + fm_clampf(d, -0.06f, 0.06f);
-            eq[k].hz = fm_fabsf(hz - eq[k].hz) < 0.001f ? hz : eq[k].hz + fm_clampf(dh, -0.012f, 0.012f);
+        if (eq[k].gain != to || eq[k].hz != hz) {
+            PLAT_FAR(eq_set)(k, to, hz);
             if (eq[k].gain == 0.0f)
                 continue;
-            float q, m[3];
-            const float t = k == 1u ? fm_tanf(200.0f * fm_exp2f(eq[k].hz) * (3.14159265f / 44100.0f)) : eq_tan(k, 0);
-            const float g = eq_shape(k, eq[k].gain, t, &q, m), c = g + q;
-            eq[k].c = (eq_coef_t){g, c, g / (1.0f + g * c), m[0], m[1], m[2]};
         }
-        PLAT_FAR(eq_run)(k, l, r, count);
+        eq_run(k, l, r, count);
     }
     if (b->gain || bus_gain != 1.0f)
-        PLAT_FAR(gain_run)(b->gain ? fm_db2lin(0.5f * (float)b->gain) : 1.0f, l, r, count);
+        gain_run(b->gain ? PLAT_FAR(fm_db2lin)(0.5f * (float)b->gain) : 1.0f, l, r, count);
 }

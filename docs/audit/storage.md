@@ -16,7 +16,7 @@ and songs from the computer is section 8.
 | LIVE | one set for the instrument, 164 bytes in the settings record |
 | User presets | 64 slots of 216 bytes; a computer cannot empty one |
 | Room left for the app's image | 31,580 bytes (566,368 of 597,948) |
-| Flash nothing uses | 44 KiB, 0xF1000 to 0xFBFFF |
+| Flash nothing uses | 44 KiB, 0xF1000 to 0xFBFFF (since 1.8 the factory music takes 24 of them, up to 0xF7000; 20 KiB left) |
 | SRAM left | 13,216 bytes, 6,144 of them the reserve |
 
 What follows for 1.7:
@@ -44,7 +44,7 @@ What follows for 1.7:
 | 0xE5000 | 0xED000 | 32 KiB | user presets, a log of 8 sectors, 15 records of 256 bytes each | terykons/presets/store.h:4-5, store.c:7-19 |
 | 0xED000 | 0xEF000 | 8 KiB | the song, 2 sectors, 15 records each | terykons/app/state.c:262, song.c:425-433 |
 | 0xEF000 | 0xF1000 | 8 KiB | LINK and Wi-Fi record, 2 sectors, 512-byte records | terykons/app/link.c:15-37 |
-| **0xF1000** | **0xFC000** | **44 KiB** | **nothing: no code in the tree names or writes it** | base/include/plat.h:637-638 (its window) |
+| **0xF1000** | **0xFC000** | **44 KiB** | **nothing: no code in the tree names or writes it** (since 1.8: the factory music to 0xF7000, terykons/app/demos.c `MUSIC_LO`) | base/include/plat.h:637-638 (its window) |
 | 0xFC000 | 0xFE000 | 8 KiB | settings, a pair | terykons/app.h:73 |
 | 0xFF000 | 0x100000 | 4 KiB | key_mac, never written | base/include/plat.h:621-626 |
 
