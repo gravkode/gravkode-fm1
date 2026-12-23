@@ -1,0 +1,206 @@
+{
+ "snow": {
+  "w": 1920,
+  "h": 1007,
+  "date": "2025-03-05",
+  "by": {
+   "uk": "100-та окрема механізована бригада",
+   "en": "100th Mechanized Brigade",
+   "ru": "100-я отдельная механизированная бригада",
+   "es": "100.ª Brigada Mecanizada"
+  },
+  "via": {
+   "uk": "АрміяInform",
+   "en": "ArmyInform",
+   "ru": "АрмияInform",
+   "es": "ArmyInform"
+  },
+  "lic": "CC BY 4.0",
+  "licurl": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://armyinform.com.ua/2025/03/05/misto-ruyin-nashi-piloty-pokazaly-yak-vyglyadaye-toreczk-pislya-8-misyacziv-boyiv/"
+ },
+ "mine": {
+  "w": 960,
+  "h": 718,
+  "date": "2022-06-28",
+  "by": {
+   "uk": "ДСНС України",
+   "en": "State Emergency Service of Ukraine",
+   "ru": "ГСЧС Украины",
+   "es": "Servicio Estatal de Emergencias de Ucrania"
+  },
+  "lic": "CC BY 4.0",
+  "licurl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Toretska_coal_mine_after_Russian_shelling_on_27_June_2022.jpg"
+ },
+ "blocks": {
+  "w": 1600,
+  "h": 900,
+  "date": "2023-12-28",
+  "by": {
+   "uk": "Національна поліція України",
+   "en": "National Police of Ukraine",
+   "ru": "Национальная полиция Украины",
+   "es": "Policía Nacional de Ucrania"
+  },
+  "lic": "CC BY 4.0",
+  "licurl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Destructions_in_Toretsk,_2023-12-28_(frame_09231).jpg"
+ },
+ "hospital": {
+  "w": 1280,
+  "h": 783,
+  "date": "2024-07-15",
+  "by": {
+   "uk": "Національна поліція України",
+   "en": "National Police of Ukraine",
+   "ru": "Национальная полиция Украины",
+   "es": "Policía Nacional de Ucrania"
+  },
+  "lic": "CC BY 4.0",
+  "licurl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Central_city_hospital_of_Toretsk_after_Russian_shelling,_2024-07-15_(01).jpg"
+ },
+ "dawn": {
+  "w": 988,
+  "h": 486,
+  "date": "2025-01-07",
+  "by": {
+   "uk": "бригада «Хижак», Патрульна поліція",
+   "en": "Khyzhak Brigade, Patrol Police",
+   "ru": "бригада «Хижак», Патрульная полиция",
+   "es": "brigada Jyzhak, Policía de Patrulla"
+  },
+  "via": {
+   "uk": "АрміяInform",
+   "en": "ArmyInform",
+   "ru": "АрмияInform",
+   "es": "ArmyInform"
+  },
+  "lic": "CC BY 4.0",
+  "licurl": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://armyinform.com.ua/2025/01/07/apokaliptychne-vydovyshhe-syly-oborony-pokazaly-ruyiny-toreczka-z-vysoty-ptashynogo-polotu/"
+ },
+ "kostia": {
+  "w": 1280,
+  "h": 853,
+  "date": "2026-04-08",
+  "by": {
+   "uk": "24-та окрема механізована бригада",
+   "en": "24th Mechanized Brigade",
+   "ru": "24-я отдельная механизированная бригада",
+   "es": "24.ª Brigada Mecanizada"
+  },
+  "via": {
+   "uk": "АрміяInform",
+   "en": "ArmyInform",
+   "ru": "АрмияInform",
+   "es": "ArmyInform"
+  },
+  "lic": "CC BY 4.0",
+  "licurl": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://armyinform.com.ua/2026/04/08/misto-shho-znykaye-korolivski-bijczi-pokazaly-vrazhayuchi-kadry-z-kostyantynivky/"
+ },
+ "bakhmut": {
+  "w": 1080,
+  "h": 843,
+  "date": "2023-06-29",
+  "by": {
+   "uk": "МЗС України",
+   "en": "Ministry of Foreign Affairs of Ukraine",
+   "ru": "МИД Украины",
+   "es": "Ministerio de Asuntos Exteriores de Ucrania"
+  },
+  "via": {
+   "uk": "АрміяInform",
+   "en": "ArmyInform",
+   "ru": "АрмияInform",
+   "es": "ArmyInform"
+  },
+  "lic": "CC BY 4.0",
+  "licurl": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://armyinform.com.ua/2023/06/29/bahmut-peretvoryvsya-na-ruyiny-u-mzs-ukrayiny-pokazaly-foto-mista/"
+ },
+ "avdiivka": {
+  "w": 1280,
+  "h": 664,
+  "date": "2024-02-18",
+  "by": {
+   "uk": "Сили спеціальних операцій",
+   "en": "Special Operations Forces of Ukraine",
+   "ru": "Силы специальных операций",
+   "es": "Fuerzas de Operaciones Especiales de Ucrania"
+  },
+  "via": {
+   "uk": "АрміяInform",
+   "en": "ArmyInform",
+   "ru": "АрмияInform",
+   "es": "ArmyInform"
+  },
+  "lic": "CC BY 4.0",
+  "licurl": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://armyinform.com.ua/2024/02/18/u-sso-pokazaly-unikalni-kadry-z-avdiyivky/"
+ },
+ "marinka": {
+  "w": 1456,
+  "h": 598,
+  "date": "2022-06-20",
+  "by": {
+   "uk": "Укрінформ ТВ",
+   "en": "Ukrinform TV",
+   "ru": "Укринформ ТВ",
+   "es": "Ukrinform TV"
+  },
+  "lic": "CC BY 3.0",
+  "licurl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Battle_of_Marinka_(2022).png"
+ },
+ "mariupol": {
+  "w": 1280,
+  "h": 853,
+  "date": "2022-03-12",
+  "by": {
+   "uk": "МВС України",
+   "en": "Ministry of Internal Affairs of Ukraine",
+   "ru": "МВД Украины",
+   "es": "Ministerio del Interior de Ucrania"
+  },
+  "lic": "CC BY 4.0",
+  "licurl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mariupol_downtown_street_destroyed_by_the_Russian_siege.jpg"
+ },
+ "vuhledar": {
+  "w": 1200,
+  "h": 800,
+  "date": "2024-02-22",
+  "by": {
+   "uk": "Національна поліція України",
+   "en": "National Police of Ukraine",
+   "ru": "Национальная полиция Украины",
+   "es": "Policía Nacional de Ucrania"
+  },
+  "lic": "CC BY 4.0",
+  "licurl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vuhledar_(2024-02-22)_02.jpg"
+ },
+ "chasiv": {
+  "w": 1184,
+  "h": 673,
+  "date": "2026-07-04",
+  "by": {
+   "uk": "24-та окрема механізована бригада",
+   "en": "24th Mechanized Brigade",
+   "ru": "24-я отдельная механизированная бригада",
+   "es": "24.ª Brigada Mecanizada"
+  },
+  "via": {
+   "uk": "АрміяInform",
+   "en": "ArmyInform",
+   "ru": "АрмияInform",
+   "es": "ArmyInform"
+  },
+  "lic": "CC BY 4.0",
+  "licurl": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://armyinform.com.ua/2026/07/04/tretij-rik-oborony-ukrayinski-voyiny-porivnyaly-chasiv-yar-do-ta-pislya-rosijskogo-vtorgnennya/"
+ }
+}

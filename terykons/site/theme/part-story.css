@@ -1,0 +1,53 @@
+/* the story of the names: photos of the towns, the names, where to give; and its band on the front page */
+.st-hero { position: relative; display: grid; align-items: end; min-height: min(86vh, 820px); background: #07080c; overflow: hidden; }
+.st-hero > img, .st-band > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0% 0%; }   /* (the brigade's mark, top left, is never cut) */
+.st-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(7, 8, 12, 0) 34%, rgba(7, 8, 12, .66) 64%, var(--coal) 94%); }
+.st-hero .wrap { position: relative; z-index: 1; width: 100%; padding-top: 46vh; padding-bottom: clamp(28px, 4vw, 52px); }
+.st-hero h1 { font-size: clamp(42px, 8vw, 104px); }
+.st-hero .lead { max-width: 660px; margin: 18px 0 0; color: var(--cream); font-size: clamp(20px, 2vw, 26px); text-wrap: balance; }
+.st-cap { margin: 22px 0 0; font-size: 15px; color: #c9beb0; }
+.st-cap a, .st-by a { color: inherit; }
+.st-hero + .sec::before { content: none; }
+.st-text { max-width: 720px; }
+.st-text h2 { margin-bottom: 20px; }
+.st-text p { font-size: clamp(18px, 1.5vw, 21px); }
+.st-text .st-big { font: 600 clamp(24px, 2.7vw, 36px)/1.25 var(--head); color: var(--cream); margin: 1.1em 0; }
+.st-ph img { display: block; width: 100%; height: auto; border-radius: 6px; background: #100e12; }
+.st-ph figcaption { font-size: 15px; margin-top: 8px; }
+.st-years { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 18px; margin-top: 26px; }
+.st-years h3 { color: var(--amber); margin-bottom: 10px; }
+.st-years img { aspect-ratio: 4/3; object-fit: cover; object-position: 100% 100%; }
+.st-years > div:last-child { grid-column: 1 / -1; }
+.st-years > div:last-child img { aspect-ratio: auto; }
+.st-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(26px, 5vw, 80px); align-items: center; }
+.st-heaps svg { position: static; width: 100%; height: auto; display: block; }
+.st-towns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 4.5vw, 64px) clamp(22px, 3vw, 44px); margin-top: clamp(36px, 5vw, 64px); }
+.st-town img { aspect-ratio: 16/9; object-fit: cover; object-position: 50% 100%; }
+.st-town .st-tx { margin-top: 18px; }
+.st-town h3 { font-size: clamp(27px, 2.6vw, 36px); margin: 10px 0 8px; }
+.st-town p { margin: 0; }
+.st-snd { font-size: 16px; color: var(--dim); }
+.st-town:first-child { grid-column: 1 / -1; }
+.st-town:first-child img { aspect-ratio: 2/1; }
+.st-town:first-child .st-tx > p { max-width: 720px; }
+.rock h2 + .lead { margin-top: 16px; }
+.st-wall { list-style: none; padding: 0; margin: clamp(26px, 4vw, 44px) 0 0; display: flex; flex-wrap: wrap; gap: 4px 22px; font: 600 clamp(19px, 1.9vw, 26px)/1.4 var(--head); color: #b9ab97; }
+.st-wall .home { color: var(--amber); }
+.st-gives { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 34px 0 22px; }
+.st-give { display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 14px; background: rgba(11, 9, 11, .66); border: 1px solid #7a4630; color: var(--text); text-decoration: none; }
+.st-give:hover { border-color: var(--amber); }
+.st-give b { font: 700 25px/1.15 var(--head); color: var(--cream); }
+.st-give i { font-style: normal; font-weight: 600; color: var(--amber); margin-top: auto; padding-top: 6px; text-decoration: underline; }
+.st-small { font-size: 16px; color: #c9beb0; }
+.st-glory { font: 700 clamp(28px, 3.4vw, 46px)/1.1 var(--head); color: var(--cream); margin: 46px 0 34px; }
+.st-band { overflow: hidden; background: #07080c; }
+.st-band::before { content: none; }
+.st-band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(7, 8, 12, 0) 26%, rgba(7, 8, 12, .7) 52%, rgba(7, 8, 12, .92)); }
+.st-band .wrap { position: relative; z-index: 1; padding-top: clamp(130px, 13vw, 260px); }
+.st-band .stack { max-width: 560px; }
+.st-band .lead { color: var(--cream); }
+@media (min-width: 821px) { .st-town:not(:first-child) figcaption { min-height: 2.9em; } }
+@media (max-width: 820px) {
+  .st-years, .st-towns, .st-gives, .st-two { grid-template-columns: minmax(0, 1fr); }
+  .st-hero .wrap { padding-top: 40vh; }
+}

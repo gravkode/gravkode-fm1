@@ -47,6 +47,7 @@
    {"s": "master", "t": "MASTER: el minero y su lámpara"}, {"s": "random", "t": "RANDOM varía las notas tanto como lo gires"}, {"s": "show", "t": "Un espectáculo que sigue la música"}, {"s": "theme", "t": "El color de la pantalla, a tu gusto"}
   ]
  },
+ "story": {"h": "Ciudades que suenan", "t": "Los sonidos de Terykons llevan nombres de ciudades y pueblos de la región de Donetsk. Su autor es de Toretsk, que el ejército ruso destruyó. Esta es la historia de esos nombres, con fotos.", "b": "Leer la historia", "alt": "Toretsk desde el aire: bloques vacíos bajo la nieve, escombreras blancas en el horizonte", "cap": "Toretsk, marzo de 2025.", "photo": "Foto:"},
  "inst": {
   "h": "Se instala desde el navegador",
   "t": "Nada que descargar, nada que abrir. Si no te convence, puedes volver al firmware original de M-VAVE.",

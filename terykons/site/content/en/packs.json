@@ -1,7 +1,7 @@
 {
  "title": "Factory packs",
  "description": "Packs of music to put into the FM-1 from the browser, and the {n_sounds} factory sounds in four banks, listed by category and engine.",
- "lead": "{n_sounds} sounds, six demos and six songs are inside the FM-1 already. The sounds are named after the towns of the Donetsk region.",
+ "lead": "{n_sounds} sounds, six demos and six songs are inside the FM-1 already. The sounds are named after [the towns of the Donetsk region](story).",
  "banks_h": "Four banks",
  "sounds": "sounds",
  "banks": [

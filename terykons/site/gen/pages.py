@@ -5,7 +5,7 @@ import json
 import re
 
 from . import academy, docs, extra
-from .site import APP, CONTENT, DOCS, THEME, diagram, load, panel
+from .site import APP, CONTENT, DOCS, HERE, THEME, diagram, load, panel
 
 
 def facts(site):
@@ -16,7 +16,8 @@ def facts(site):
     here = [x for x in p['presets'] if x['in_browser']]
     site.facts.update(n_synth=len(synth), n_drum=len(drum), n_engines=len(e['engines']), n_sounds=len(here),
                       n_sounds_synth=sum(x['tracks'] == 'synth' for x in here) if 'tracks' in here[0] else 168,
-                      n_shortcuts=len(c['shortcuts']), version=site.version)
+                      n_shortcuts=len(c['shortcuts']), version=site.version,
+                      n_named=sum(x['name'] != 'INIT' for x in here), n_places=len(extra.places()))
     for l, d in site.langs.items():
         d['navs'] = {k: re.sub(r'\{(n_\w+)\}', lambda m: str(site.facts[m.group(1)]), v) for k, v in d['navs'].items()}
 
@@ -31,7 +32,8 @@ def head(site, page, lang, here, title, description, langs, image=None):
         x = langs.get(site.conf['x_default']) or langs.get(site.default)
         out.append(f'<link rel="alternate" hreflang="x-default" href="{url}{x}">')
     q = lambda t: html.escape(t, quote=True)
-    card = url + (image or site.asset(APP / 'docs/img/card.png', 'img'))
+    own = site.pages.get(page, {}).get('card')      # (a page's own picture for the card: a photo of photos/)
+    card = url + (image or (site.asset(HERE / 'photos' / f'{own}.jpg', 'photos') if own else site.asset(APP / 'docs/img/card.png', 'img')))
     out += ['<meta property="og:type" content="website">', '<meta property="og:site_name" content="Terykons">', f'<meta property="og:title" content="{q(title)}">',
             f'<meta property="og:description" content="{q(description)}">', f'<meta property="og:url" content="{me}">', f'<meta property="og:image" content="{card}">',
             f'<meta property="og:locale" content="{site.langs[lang]["lang"]["og"]}">',

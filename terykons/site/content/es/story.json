@@ -1,0 +1,154 @@
+{
+ "title": "Ciudades que suenan",
+ "description": "El autor de Terykons es de Toretsk, una ciudad que el ejército ruso destruyó. Los sonidos del firmware llevan nombres de ciudades y pueblos de la región de Donetsk: su historia, sus fotos y todos los nombres.",
+ "lead": "Soy de Toretsk. El ejército ruso destruyó mi ciudad. Hice un instrumento en el que sigue sonando.",
+ "hero_alt": "Toretsk desde el aire: bloques vacíos y calles sin tejados bajo la nieve, una fila de escombreras blancas en el horizonte",
+ "hero_cap": "Toretsk, marzo de 2025. En el horizonte, las escombreras.",
+ "photo": "Foto:",
+ "home": {
+  "h": "Toretsk",
+  "t": [
+   "Toretsk está sobre carbón. En 1721 lo encontraron aquí, en el barranco Skeliuvata, y así empezó la cuenca del Donets. Desde entonces la ciudad bajaba a la mina para que otros tuvieran calor.",
+   "Sobre las calles se alzaban los castilletes y, detrás de ellas, las escombreras. A principios de 2022 vivían aquí unas treinta y un mil personas.",
+   "Luego Rusia golpeó las minas, el hospital, la iglesia, el parque de bomberos, las casas. La ciudad se defendió durante más de un año. Ahora está en ruinas y bajo ocupación."
+  ],
+  "big": "La casa a la que se podía volver quedó en la memoria. Y en este instrumento."
+ },
+ "years": [
+  {
+   "p": "mine",
+   "y": "2022",
+   "alt": "Una mina en llamas: el castillete contra el fuego y un bombero con un chorro de agua",
+   "cap": "Una mina, 27 de junio."
+  },
+  {
+   "p": "blocks",
+   "y": "2023",
+   "alt": "Bloques de nueve plantas con pisos derrumbados y montones de hormigón delante",
+   "cap": "Viviendas, 28 de diciembre."
+  },
+  {
+   "p": "hospital",
+   "y": "2024",
+   "alt": "Un hospital de ladrillo rojo calcinado, sin tejado",
+   "cap": "El hospital central, 15 de julio."
+  },
+  {
+   "p": "dawn",
+   "y": "2025",
+   "alt": "El sol sale sobre la ciudad destruida, humo sobre uno de los barrios",
+   "cap": "Amanecer sobre Toretsk, enero."
+  }
+ ],
+ "why": {
+  "h": "Por qué Terykons",
+  "t": [
+   "Un terykon es una escombrera: la roca que la gente sacó con el carbón y dejó arriba. Para un extraño es un montón de piedras. Para quien creció aquí es el horizonte. Siguen allí, en la primera foto, blancas de nieve.",
+   "En la pantalla del FM-1 hay ocho, una por pista. Mientras una pista suena, su escombrera crece y brilla."
+  ],
+  "alt": "Ocho escombreras, una encendida"
+ },
+ "names": {
+  "h": "Cada sonido tiene su ciudad",
+  "t": [
+   "En Terykons {n_named} sonidos de fábrica llevan nombres de ciudades y pueblos de la región de Donetsk. Solo `INIT` no tiene: es una hoja en blanco para un sonido tuyo. Toretsk es la caja, el golpe corto y seco que sostiene el ritmo.",
+   "Alguien en Osaka o en Berlín gira un control, en la pantalla aparece `TORETSK` y la ciudad vuelve a oír su nombre. El verdadero, el ucraniano."
+  ]
+ },
+ "towns": [
+  {
+   "p": "kostia",
+   "s": "KOSTIANTYNIVKA",
+   "h": "Kostiantynivka",
+   "e": "vidrio",
+   "t": "Vecina de Toretsk y capital del vidrio ucraniano, por eso su sonido es de vidrio. A principios de 2022 vivían aquí setenta y ocho mil personas. La ciudad está desapareciendo ahora mismo.",
+   "alt": "Niebla, montones de hormigón y dos árboles quemados donde había viviendas",
+   "cap": "Abril de 2026."
+  },
+  {
+   "p": "bakhmut",
+   "s": "BAKHMUT",
+   "h": "Bajmut",
+   "e": "tabla de ondas",
+   "t": "La ciudad de la sal. Antes de la gran guerra vivían aquí unas setenta mil personas. Rusia destruyó el ochenta por ciento y ocupó las ruinas.",
+   "alt": "Desde arriba: de un barrio de bloques quedan esqueletos vacíos",
+   "cap": "Junio de 2023."
+  },
+  {
+   "p": "avdiivka",
+   "s": "AVDIIVKA",
+   "h": "Avdíivka",
+   "e": "bajo ácido",
+   "t": "La ciudad del coque, a trece kilómetros de Donetsk. Resistió desde 2014. Ocupada desde el 17 de febrero de 2024.",
+   "alt": "Un cielo en llamas sobre un edificio industrial oscuro, metal doblado a un lado",
+   "cap": "Febrero de 2024."
+  },
+  {
+   "p": "marinka",
+   "s": "MARINKA",
+   "h": "Márinka",
+   "e": "acorde menor",
+   "t": "La ciudad ya no existe. Quedan su nombre, la gente que la recuerda y este acorde.",
+   "alt": "Un edificio de una planta destrozado, sin tejado",
+   "cap": "Junio de 2022."
+  },
+  {
+   "p": "mariupol",
+   "s": "MARIUPOL",
+   "h": "Mariúpol",
+   "e": "FM, metal",
+   "t": "La ciudad del mar y del acero. En la primavera de 2022 Rusia la sitió y la bombardeó con su gente dentro.",
+   "alt": "Una avenida vacía cubierta de escombros, edificios oscuros",
+   "cap": "El centro, 12 de marzo de 2022."
+  },
+  {
+   "p": "vuhledar",
+   "s": "VUHLEDAR",
+   "h": "Vuhledar",
+   "e": "ruido oscuro",
+   "t": "En su nombre hay carbón y un don. La construyeron en 1964 para los mineros. Los rusos entraron el 1 de octubre de 2024, ya sobre ruinas.",
+   "alt": "Dos bloques de cinco plantas calcinados bajo un cielo oscuro",
+   "cap": "Febrero de 2024."
+  },
+  {
+   "p": "chasiv",
+   "s": "CHASIV YAR",
+   "h": "Chasiv Yar",
+   "e": "tabla de ondas",
+   "t": "Una ciudad pequeña entre colinas, a diez kilómetros de Bajmut. Esto es todo lo que queda de ella.",
+   "alt": "Desde arriba: de un barrio quedan trozos de paredes",
+   "cap": "Julio de 2026."
+  }
+ ],
+ "wall": {
+  "h": "Uno a uno",
+  "t": "Los {n_places} nombres que conoce el instrumento. Algunos de estos lugares ya no existen. Los nombres se quedan."
+ },
+ "help": {
+  "h": "Recordamos quién lo hizo",
+  "big": "Quien vino a la tierra ucraniana con un arma se quedará en ella.",
+  "t": "Terykons es gratis y lo seguirá siendo. Si te gusta, dales las gracias a quienes defienden la región de Donetsk: dona a las Fuerzas Armadas de Ucrania.",
+  "note": "Los enlaces llevan directamente a los sitios de quienes recaudan. Terykons no acepta dinero ni gana nada con esto.",
+  "photos": "El autor de cada foto figura debajo. Las licencias son CC BY; aquí las fotos están reducidas y algunas recortadas."
+ },
+ "gives": [
+  {
+   "to": "https://savelife.in.ua/",
+   "h": "Come Back Alive",
+   "t": "Una fundación que abastece al ejército desde 2014: drones, óptica, comunicaciones, formación.",
+   "at": "savelife.in.ua"
+  },
+  {
+   "to": "https://u24.gov.ua/donate",
+   "h": "UNITED24",
+   "t": "La plataforma estatal de recaudación. Admite transferencias del extranjero y tú eliges el destino.",
+   "at": "u24.gov.ua"
+  },
+  {
+   "to": "https://bank.gov.ua/en/about/support-the-armed-forces",
+   "h": "Cuenta del Banco Nacional",
+   "t": "Una cuenta especial para las Fuerzas Armadas de Ucrania; los datos están en el sitio del banco.",
+   "at": "bank.gov.ua"
+  }
+ ]
+}

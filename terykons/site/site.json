@@ -5,7 +5,7 @@
  "repo": "https://github.com/gravkode/gravkode-fm1",
  "menu": [
   {"id": "instrument", "items": ["features", "engines", "live", "song", "link", "usb"]},
-  {"id": "listen", "items": ["music", "packs"]},
+  {"id": "listen", "items": ["music", "packs", "story"]},
   {"id": "learn", "items": ["docs", "guide", "academy", "changelog"]},
   {"id": "tools", "items": ["install", "emu", "companion", "wifi"]}
  ],
@@ -19,6 +19,7 @@
   {"id": "usb", "path": "usb/"},
   {"id": "music", "path": "music/"},
   {"id": "packs", "path": "packs/"},
+  {"id": "story", "path": "story/", "card": "snow"},
   {"id": "docs", "path": "docs/"},
   {"id": "midi", "path": "docs/midi/", "under": "docs"},
   {"id": "faq", "path": "docs/faq/", "under": "docs"},

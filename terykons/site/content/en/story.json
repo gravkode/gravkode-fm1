@@ -1,0 +1,154 @@
+{
+ "title": "Towns you can hear",
+ "description": "The author of Terykons comes from Toretsk, a town the Russian army destroyed. The firmware's sounds carry the names of towns and villages of the Donetsk region: their story, photos and every name.",
+ "lead": "I am from Toretsk. The Russian army destroyed my town. I built an instrument in which it goes on sounding.",
+ "hero_alt": "Toretsk from the air: empty tower blocks and streets without roofs under snow, a row of white spoil heaps on the horizon",
+ "hero_cap": "Toretsk, March 2025. Spoil heaps on the horizon.",
+ "photo": "Photo:",
+ "home": {
+  "h": "Toretsk",
+  "t": [
+   "Toretsk stands on coal. In 1721 it was found here, in the Skeliuvata ravine, and that is where the Donets coal basin began. From then on the town went underground so that others could be warm.",
+   "Headframes stood over the streets, and behind the streets the spoil heaps. At the start of 2022 about thirty-one thousand people lived here.",
+   "Then Russia struck the mines, the hospital, the church, the fire station, the homes. The town was defended for more than a year. Now it lies in ruins, under occupation."
+  ],
+  "big": "The home you could go back to is left in memory. And in this instrument."
+ },
+ "years": [
+  {
+   "p": "mine",
+   "y": "2022",
+   "alt": "A mine on fire: the headframe against the flames, a rescuer with a jet of water",
+   "cap": "A coal mine, 27 June."
+  },
+  {
+   "p": "blocks",
+   "y": "2023",
+   "alt": "Nine-storey blocks with collapsed floors, heaps of concrete in front of them",
+   "cap": "Blocks of flats, 28 December."
+  },
+  {
+   "p": "hospital",
+   "y": "2024",
+   "alt": "A burnt-out red brick hospital with no roof",
+   "cap": "The central hospital, 15 July."
+  },
+  {
+   "p": "dawn",
+   "y": "2025",
+   "alt": "The sun rises over the destroyed town, smoke above one of its quarters",
+   "cap": "Morning over Toretsk, January."
+  }
+ ],
+ "why": {
+  "h": "Why Terykons",
+  "t": [
+   "A terykon is a spoil heap: rock that people brought up along with the coal and left on top. To a stranger it is a pile of stones. To somebody who grew up here it is the horizon. They are still there, in the first photo, white with snow.",
+   "There are eight of them on the FM-1's screen, one for each track. While a track sounds, its heap grows and glows."
+  ],
+  "alt": "Eight spoil heaps, one of them glowing"
+ },
+ "names": {
+  "h": "Every sound has a town",
+  "t": [
+   "In Terykons {n_named} built-in sounds carry the names of towns and villages of the Donetsk region. Only `INIT` has none: a blank sheet for a sound of yours. Toretsk is the snare, the short dry hit that holds the rhythm up.",
+   "Somebody in Osaka or Berlin turns a knob, `TORETSK` comes up on the screen, and the town has been called by its name again. Its real name, the Ukrainian one."
+  ]
+ },
+ "towns": [
+  {
+   "p": "kostia",
+   "s": "KOSTIANTYNIVKA",
+   "h": "Kostiantynivka",
+   "e": "glass",
+   "t": "Toretsk's neighbour and the capital of Ukrainian glass, so its sound is glass too. Seventy-eight thousand people lived here at the start of 2022. The town is disappearing right now.",
+   "alt": "Fog, heaps of concrete and two charred trees where homes stood",
+   "cap": "April 2026."
+  },
+  {
+   "p": "bakhmut",
+   "s": "BAKHMUT",
+   "h": "Bakhmut",
+   "e": "wavetable",
+   "t": "The town of salt. Before the full-scale war about seventy thousand people lived here. Russia destroyed eighty per cent of it and took the ruins.",
+   "alt": "From above: empty shells are left of a quarter of tower blocks",
+   "cap": "June 2023."
+  },
+  {
+   "p": "avdiivka",
+   "s": "AVDIIVKA",
+   "h": "Avdiivka",
+   "e": "acid bass",
+   "t": "The town of coke, thirteen kilometres from Donetsk. It held out from 2014. Occupied since 17 February 2024.",
+   "alt": "A burning sky over a dark industrial building, bent metal at the side",
+   "cap": "February 2024."
+  },
+  {
+   "p": "marinka",
+   "s": "MARINKA",
+   "h": "Marinka",
+   "e": "minor chord",
+   "t": "The town is gone. Left are its name, the people who remember it, and this chord.",
+   "alt": "A shattered single-storey building without a roof",
+   "cap": "June 2022."
+  },
+  {
+   "p": "mariupol",
+   "s": "MARIUPOL",
+   "h": "Mariupol",
+   "e": "FM, metal",
+   "t": "The city of sea and steel. In the spring of 2022 Russia besieged it and bombed it together with its people.",
+   "alt": "An empty avenue covered in debris, dark buildings",
+   "cap": "The city centre, 12 March 2022."
+  },
+  {
+   "p": "vuhledar",
+   "s": "VUHLEDAR",
+   "h": "Vuhledar",
+   "e": "dark noise",
+   "t": "Its name is made of coal and gift. It was built in 1964 for miners. The Russians came in on 1 October 2024, into ruins.",
+   "alt": "Two burnt-out five-storey blocks under a dark sky",
+   "cap": "February 2024."
+  },
+  {
+   "p": "chasiv",
+   "s": "CHASIV YAR",
+   "h": "Chasiv Yar",
+   "e": "wavetable",
+   "t": "A small town on hills, ten kilometres from Bakhmut. This is all that is left of it.",
+   "alt": "From above: pieces of walls are left of a whole quarter",
+   "cap": "July 2026."
+  }
+ ],
+ "wall": {
+  "h": "By name",
+  "t": "All {n_places} names the instrument knows. Some of these places are no longer there. The names stay."
+ },
+ "help": {
+  "h": "We remember who did this",
+  "big": "Whoever came to Ukrainian land with a weapon will stay in it.",
+  "t": "Terykons is free and will stay free. If you like it, thank those who are holding the Donetsk region: donate to the Armed Forces of Ukraine.",
+  "note": "The links go straight to the sites of those who collect the money. Terykons takes none and gets nothing from it.",
+  "photos": "The author of each photo is named under it. The licences are CC BY; the photos are made smaller here, some are cropped."
+ },
+ "gives": [
+  {
+   "to": "https://savelife.in.ua/",
+   "h": "Come Back Alive",
+   "t": "A foundation that has supplied the army since 2014: drones, optics, communications, training.",
+   "at": "savelife.in.ua"
+  },
+  {
+   "to": "https://u24.gov.ua/donate",
+   "h": "UNITED24",
+   "t": "The state fundraising platform. It takes transfers from abroad, and you choose what the money is for.",
+   "at": "u24.gov.ua"
+  },
+  {
+   "to": "https://bank.gov.ua/en/about/support-the-armed-forces",
+   "h": "National Bank account",
+   "t": "A special account for the Armed Forces of Ukraine, its details on the National Bank's site.",
+   "at": "bank.gov.ua"
+  }
+ ]
+}

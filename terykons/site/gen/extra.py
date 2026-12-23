@@ -9,7 +9,7 @@ from . import site as base
 from .academy import page_academy
 from .music import page_music, page_packs
 from .parts import lessons, tidy
-from .site import CONTENT, DOCS, HERE, diagram, load
+from .site import APP, CONTENT, DOCS, HERE, diagram, load
 
 
 def crumbs(site, ctx, *_):
@@ -54,7 +54,41 @@ def page_home(site, lang, here, w):
         site.asset_as(HERE / p['file'], p['file'])
     return {'demos': demos, 'latest': [r for r in releases(site, lang) if r['date']][:4],
             'engines': [{'name': html.escape(x['name']), 'kind': 'syn'} for x in e if x['tracks'] == 'synth'] + [{'name': html.escape(x['name']), 'kind': 'drum'} for x in e if x['tracks'] != 'synth'],
+            'band': photo(site, here, 'snow', w['story']['alt']), 'band_by': photo_by(site, lang, 'snow', w['story']['cap'], w['story']['photo']),
             'mit': html.escape((HERE / 'theme' / 'mit.txt').read_text(encoding='utf-8'))}
+
+
+def places():
+    """the names a sound can have, out of the firmware's presets/places.h: (as on the screen, in Ukrainian)"""
+    return re.findall(r'^ +"([A-Z\' -]+)",\s*/\* (.+?), \S+ \*/', (APP / 'presets' / 'places.h').read_text(encoding='utf-8'), re.M)
+
+
+def photo(site, here, k, alt, lazy=True):
+    """a photo of photos/, whose authors and licences are in photos/photos.json"""
+    p = load(HERE / 'photos' / 'photos.json')[k]
+    return (f'<img src="{site.up(here)}{site.asset(HERE / "photos" / f"{k}.jpg", "photos")}" width="{p["w"]}" height="{p["h"]}" alt="{html.escape(alt, quote=True)}"'
+            f'{" loading=lazy" if lazy else " fetchpriority=high"} decoding="async">')
+
+
+def photo_by(site, lang, k, cap, said):
+    p = load(HERE / 'photos' / 'photos.json')[k]
+    of = lambda names: html.escape(names.get(lang) or names[site.fallback])
+    return (f'{html.escape(cap)} <span class="st-by">{html.escape(said)} <a href="{html.escape(p["page"])}" rel="noopener">{of(p["by"])}</a>{", " + of(p["via"]) if p.get("via") else ""}, '
+            f'<a href="{html.escape(p["licurl"])}" rel="noopener license">{p["lic"]}</a></span>')
+
+
+ABC = 'абвгґдеєжзиіїйклмнопрстуфхцчшщьюя'
+
+
+def page_story(site, lang, here, w):
+    """the photos with their authors under them; every name of places.h, in Ukrainian where the page's letters are Cyrillic"""
+    fig = lambda x: {**x, 'photo': f'<figure class="st-ph">{photo(site, here, x["p"], x["alt"])}<figcaption>{photo_by(site, lang, x["p"], x["cap"], w["photo"])}</figcaption></figure>'}
+    cyr = lang in ('uk', 'ru')
+    names = sorted(places(), key=lambda x: [ABC.find(c) for c in x[1].lower() if c.isalpha()]) if cyr else sorted(places())
+    for i, h, t in (('toretsk', w['home']['h'], ' '.join(w['home']['t'])), ('heaps', w['why']['h'], ' '.join(w['why']['t'])), ('names', w['names']['h'], ' '.join(x['h'] for x in w['towns']))):
+        site.found.append((lang, here, i, h, t))
+    return {'hero': photo(site, here, 'snow', w['hero_alt'], False), 'hero_by': photo_by(site, lang, 'snow', w['hero_cap'], w['photo']), 'years': [fig(x) for x in w['years']], 'towns': [fig(x) for x in w['towns']],
+            'wall_lang': 'uk' if cyr else 'uk-Latn', 'places': [{'name': html.escape(u if cyr else a.title()), 'home': a == 'TORETSK'} for a, u in names]}
 
 
 def page_features(site, lang, here, w):

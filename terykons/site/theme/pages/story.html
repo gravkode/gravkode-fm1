@@ -1,0 +1,37 @@
+<section class="st-hero">
+  {{&hero}}
+  <div class="wrap">
+    <h1>{{title}}</h1>
+    <p class="lead">{{lead}}</p>
+    <p class="st-cap">{{&hero_by}}</p>
+  </div>
+</section>
+
+<section class="sec" id="toretsk"><div class="wrap">
+  <div class="st-text"><h2>{{home.h}}</h2>{{#home.t}}<p>{{.}}</p>{{/home.t}}<p class="st-big">{{home.big}}</p></div>
+  <div class="st-years">{{#years}}<div><h3>{{y}}</h3>{{&photo}}</div>{{/years}}</div>
+</div></section>
+
+<section class="sec seam" id="heaps"><div class="wrap st-two">
+  <div class="st-text"><h2>{{why.h}}</h2>{{#why.t}}<p>{{.}}</p>{{/why.t}}</div>
+  <div class="st-heaps" role="img" aria-label="{{@why.alt}}">{{!ridge}}</div>
+</div></section>
+
+<section class="sec" id="names"><div class="wrap">
+  <div class="st-text"><h2>{{names.h}}</h2>{{#names.t}}<p>{{.}}</p>{{/names.t}}</div>
+  <div class="st-towns">{{#towns}}<article class="st-town">{{&photo}}<div class="st-tx"><p class="st-snd"><span class="scr">{{s}}</span> <span>{{e}}</span></p><h3>{{h}}</h3><p>{{t}}</p></div></article>{{/towns}}</div>
+</div></section>
+
+<section class="sec rock" id="wall"><div class="wrap">
+  <h2>{{wall.h}}</h2>
+  <p class="lead">{{wall.t}}</p>
+  <ul class="st-wall" lang="{{&wall_lang}}">{{#places}}<li{{#home}} class="home"{{/home}}>{{&name}}</li>{{/places}}</ul>
+</div></section>
+
+<section class="sec fire" id="help"><div class="wrap">
+  <div class="st-text"><h2>{{help.h}}</h2><p class="st-big">{{help.big}}</p><p>{{help.t}}</p></div>
+  <div class="st-gives">{{#gives}}<a class="st-give" href="{{&to}}" rel="noopener"><b>{{h}}</b><span>{{t}}</span><i>{{&at}}</i></a>{{/gives}}</div>
+  <p class="st-small">{{help.note}}</p>
+  <p class="st-glory" lang="uk">Слава Україні</p>
+  <p class="st-small">{{help.photos}}</p>
+</div></section>
