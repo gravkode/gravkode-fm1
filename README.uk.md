@@ -15,7 +15,7 @@
 
 ---
 
-Поточна версія **1.7.0**: нова музика в шести стилях, у кожному демо й ціла пісня; `GAIN` на сторінці MASTER і власний майстер для патерна; швидші звуковий рушій, екран і `PLAY`. На [сайті](https://gravkode.github.io/gravkode-fm1/): посібник у PDF, Academy із шістдесяти уроків, чотири набори музики. Усе збережене завантажується, як раніше. [Що нового](terykons/docs/RELEASE_1.7.0.md)
+Поточна версія **1.8.0**: той самий звук, а процесор на заводських демо зайнятий на 64 % замість 70, і знову є вільна пам'ять. Нове у 1.7: музика в шести стилях, у кожному демо й ціла пісня, і `GAIN` на сторінці MASTER. На [сайті](https://gravkode.github.io/gravkode-fm1/): посібник у PDF, Academy із шістдесяти уроків, чотири набори музики. Усе збережене завантажується, як раніше. [Що нового](terykons/docs/RELEASE_1.8.0.md)
 
 Від 1.6: Ableton Link. FM-1 має спільні темп, долю, старт і стоп з Ableton Live, музичними програмами на телефоні й іншими FM-1: через USB-кабель, твій Wi-Fi або власну мережу. Вмикається в GLO, на сторінці **LINK**; доки не ввімкнеш, його немає. Від версії 1.6 прошивка загалом поширюється за GPL-3.0. [Як це працює](terykons/docs/MANUAL.uk.md#link-glo-ще-раз) · [1.6.0](terykons/docs/RELEASE_1.6.0.md)
 
@@ -198,7 +198,7 @@ K1 — TIMBRE, K2 — MORPH, K3 — HARMONICS (на екрані — свої н
 для даних) і натисніть Install. На сайті також посібник і Terykons у браузері: грати мишею чи клавіатурою.
 
 З власної збірки: `python3 terykons/site/build.py --out terykons/build/site --pkg
-terykons/build/terykons-1.7.0.fwsc --version 1.7.0`, потім `python3 -m http.server 8080 --directory terykons/build/site`
+terykons/build/terykons-1.8.0.fwsc --version 1.8.0`, потім `python3 -m http.server 8080 --directory terykons/build/site`
 і `http://localhost:8080/install/`.
 
 З тієї ж сторінки можна повернути заводську прошивку M-VAVE. Встановлення — на ваш власний ризик.
@@ -216,7 +216,7 @@ Terykons — застосунок на fm1-base (`base/`, git-підмодуль
 ```bash
 git clone --recursive https://github.com/gravkode/gravkode-fm1
 export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/fw-AC79_AIoT_SDK"
-python3 base/tools/build.py terykons --release 1.7.0   # terykons/build/terykons-1.7.0.fwsc
+python3 base/tools/build.py terykons --release 1.8.0   # terykons/build/terykons-1.8.0.fwsc
 python3 base/tools/build.py terykons --host             # симулятор для тестів:
 python3 terykons/tests/run_all.py                       # усі тести, яким не потрібен FM-1
 python3 base/tools/build.py terykons --web              # емулятор у браузері (Emscripten)
