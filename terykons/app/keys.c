@@ -354,6 +354,38 @@ static void page_open(uint32_t k)            /* a page's button: its page (HOME,
     ui.redraw = 1;
 }
 
+/* (1.9) the open page's neighbours, e of them on, round: the tabs of its button (OCT-/+; GLO, FX or ARP held, SELECT).
+ * HOME's: TEMPO and PATTERN, HOME before them; SONG only by HOME, as OCT-/+ delete and add its rows. 0: the page has none
+ * (HOME's terricons, LFO's one page, a drum track's RANDOM) */
+static int pages_turn(int32_t e)
+{
+    uint32_t n, at;
+    const uint8_t *l = tab_list(active_page, &n);
+    if (active_page == PAGE_HOME || active_page == PAGE_SONG || (l && n < 2u) ||
+        (IS_ARP_PAGE(active_page) && SYNTH_IS_DRUM(track_sel)))
+        return 0;
+    ui.patterns_until = ui.tracks_until = ui.splash_until = 0;
+    if (!l) {
+        n = sound_pages();
+        sound_activate((uint32_t)(((int32_t)ui.sound_page[track_sel] + e % (int32_t)n + (int32_t)n) % (int32_t)n));
+        page_said();
+        return 1;
+    }
+    if (active_page == PAGE_PATTERN && e > 0) {
+        app_say("SONG", "TAP HOME");
+        return 1;
+    }
+    tab_count(active_page, &at);
+    active_page = l[((int32_t)at + e % (int32_t)n + (int32_t)n) % (int32_t)n];
+    if (IS_FX_PAGE(active_page)) fx_page = active_page;
+    else if (IS_ARP_PAGE(active_page)) arp_page = active_page;
+    else if (IS_ENV_PAGE(active_page)) env_page = active_page;
+    else if (IS_HOME_PAGE(active_page)) home_page = active_page;
+    else if (page_button(active_page) == B_GLO) glo_page = active_page;
+    page_said();
+    return 1;
+}
+
 /* the keys pressed as something other than notes (a preset slot, a pattern, a mute or a solo, a step or a track):
  * let go as such, whatever the mode is by then; no pressure sent, no chord */
 static uint32_t keys_taken(void)

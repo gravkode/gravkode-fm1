@@ -1,7 +1,7 @@
 # HINTS (0.54): SEQ or EDIT held 0.4 s, nothing done with it: what it does held, over the page's foot, and to a screen
 # reader. SEQ: a white key the LENGTH (on every page now), REC the track cleared, K2 every track's swing (where TEMPO,
 # SWING, LENGTH are), and what letting go does; EDIT: a white key its step's locks cleared, SELECT the sound's pages,
-# where the locks are. Gone once it is used or let go; none for a tap, none recording live (SEQ erases there).
+# OCT-/+ the octave (1.9), where the locks are. Gone once it is used or let go; none for a tap, none recording live (SEQ erases there).
 #   tools/build.py terykons --host, then
 #   terykons/build/host/terykons_host terykons/tests/hints.txt terykons/build/host
 wait 600
@@ -138,7 +138,7 @@ wait 300
 expect hint 0
 wait 150
 expect hint 2
-said EDIT HELD: KEY CLEAR ITS LOCKS, SELECT THE SOUND'S PAGES, LOCKS SEQ, HOLD A STEP
+said EDIT HELD: KEY CLEAR ITS LOCKS, SELECT THE SOUND'S PAGES, OCT-/+ OCTAVE, LOCKS SEQ, HOLD A STEP
 release EDIT
 wait 30
 expect hint 0

@@ -725,7 +725,7 @@ tapkey 7 100
 wait 200
 shot screen-tempo.png
 # (0.54) SEQ held on TEMPO: its hint (KEY LENGTH, REC CLEAR, K2 SWING, ALL TRACKS; LET GO STEP MODE); EDIT held on OSC:
-# its (KEY CLEAR ITS LOCKS, SELECT THE SOUND'S PAGES, LOCKS SEQ, HOLD A STEP)
+# its (KEY CLEAR ITS LOCKS, SELECT THE SOUND'S PAGES, OCT-/+ OCTAVE, LOCKS SEQ, HOLD A STEP)
 press SEQ
 wait 500
 shot screen-hint-seq.png

@@ -78,9 +78,9 @@
    "at": "OCT-",
    "n": 8,
    "text": {
-    "en": "OCT- and OCT+: the octave; in step mode the page of steps.",
-    "uk": "OCT- і OCT+: октава; у покроковому режимі сторінка кроків.",
-    "ru": "OCT- и OCT+: октава; в пошаговом режиме страница шагов."
+    "en": "OCT- and OCT+: the octave; on a page with tabs the page before, the next; in step mode the page of steps.",
+    "uk": "OCT- і OCT+: октава; на сторінці з вкладками попередня й наступна; у покроковому режимі сторінка кроків.",
+    "ru": "OCT- и OCT+: октава; на странице с вкладками предыдущая и следующая; в пошаговом режиме страница шагов."
    }
   },
   {

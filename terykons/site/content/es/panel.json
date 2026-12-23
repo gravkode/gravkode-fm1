@@ -119,11 +119,11 @@
   },
   "OCT-": {
    "doc": "controls",
-   "t": "Una octava abajo. En los pasos, la página anterior; con [[HOME]] o [[SEQ]], copia."
+   "t": "Una octava abajo; en una página con pestañas, la página anterior. En los pasos, los dieciséis anteriores; con [[HOME]] o [[SEQ]], copia."
   },
   "OCT+": {
    "doc": "controls",
-   "t": "Una octava arriba. En los pasos, la página siguiente; con [[HOME]] o [[SEQ]], pega."
+   "t": "Una octava arriba; en una página con pestañas, la siguiente. En los pasos, los dieciséis siguientes; con [[HOME]] o [[SEQ]], pega."
   },
   "K1": {
    "doc": "controls",

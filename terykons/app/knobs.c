@@ -20,20 +20,9 @@ static void select_turn(int32_t e)
         sound_activate((uint32_t)(((int32_t)ui.sound_page[track_sel] + e % n + n) % n));
         page_said();
     } else if (ui.page_down) {               /* GLO, FX or ARP held: its pages, round, as EDIT's */
-        uint32_t n;
-        const uint8_t *l = tab_list(active_page, &n);
-        uint32_t at;
-        tab_count(active_page, &at);
         ui.page_moved = 1;
-        ui.patterns_until = ui.tracks_until = ui.splash_until = 0;
-        if (l && n > 1u && page_button(active_page) == ui.page_down - 1u) {
-            active_page = l[((int32_t)at + e % (int32_t)n + (int32_t)n) % (int32_t)n];
-            if (IS_FX_PAGE(active_page)) fx_page = (uint8_t)active_page;
-            else if (IS_ARP_PAGE(active_page)) arp_page = (uint8_t)active_page;
-            else if (IS_ENV_PAGE(active_page)) env_page = (uint8_t)active_page;
-            else glo_page = (uint8_t)active_page;
-            page_said();
-        }
+        if (page_button(active_page) == ui.page_down - 1u)
+            pages_turn(e);
     } else if (active_page == PAGE_SONG) {   /* (1.5) */
         song_select(e);
     } else if (ui.rec && !seq.playing) {

@@ -23,7 +23,7 @@
 | [[FX]] | `HALL` `TAPE` `ECHO` `MASTER` `GLUE` `EQ` |
 | [[GLO]] | `GLO` `MIDI` `USB` `BT` `LINK` `SCREEN` `DEMOS` `DEBUG` |
 
-Щоб гортати швидше, затисни [[EDIT]], [[FX]], [[ARP]] чи [[GLO]] і крути ручку [[SELECT]] в будь-який бік.
+[[OCT-]] [[OCT+]] гортають ці сторінки назад і вперед. Із затиснутим [[EDIT]] вони міняють октаву, як на HOME.
 :::
 ![](panel:overview)
 

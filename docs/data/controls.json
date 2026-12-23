@@ -655,14 +655,14 @@
      "gesture": ["hold EDIT 0.4 s"],
      "kind": "hold",
      "result": "Shows what EDIT does held; let go then, nothing happens.",
-     "screen": ["EDIT HELD", "KEY CLEAR ITS LOCKS", "SELECT THE SOUND'S PAGES", "LOCKS SEQ, HOLD A STEP"],
+     "screen": ["EDIT HELD", "KEY CLEAR ITS LOCKS", "SELECT THE SOUND'S PAGES", "OCT-/+ OCTAVE", "LOCKS SEQ, HOLD A STEP"],
      "source": ["terykons/app/overlays.c:39"],
      "checked": true,
      "checked_by": ["words", "state", "screenshot"],
      "script": {
       "setup": [],
       "do": ["press EDIT", "wait 500", "release EDIT"],
-      "says": ["EDIT HELD: KEY CLEAR ITS LOCKS, SELECT THE SOUND'S PAGES, LOCKS SEQ, HOLD A STEP"],
+      "says": ["EDIT HELD: KEY CLEAR ITS LOCKS, SELECT THE SOUND'S PAGES, OCT-/+ OCTAVE, LOCKS SEQ, HOLD A STEP"],
       "expect": ["page 8"]
      }
     },
@@ -806,7 +806,7 @@
      "context": "any page",
      "gesture": ["hold EDIT", "tap OCT+"],
      "kind": "hold + button",
-     "result": "The octave changes; EDIT let go is no tap then.",
+     "result": "The octave changes, on every page (in step mode the page of steps); EDIT let go is no tap then.",
      "screen": ["OCTAVE +1"],
      "source": ["terykons/app/buttons.c:448"],
      "checked": true,
@@ -1721,11 +1721,11 @@
    "printed": "OCT-",
    "manual_name": "OCT-",
    "type": "button",
-   "summary": "The octave down; the page of steps before; copies with HOME, SEQ or a step held.",
+   "summary": "The octave down; the page before; the page of steps before; copies with HOME, SEQ or a step held.",
    "entries": [
     {
      "id": "oct.octave",
-     "context": "step mode off, not SONG, no list open",
+     "context": "HOME, LFO, a drum track's RANDOM; step mode off, no list open",
      "gesture": ["tap OCT- or OCT+"],
      "kind": "tap",
      "result": "The keys an octave down or up, -2 to +2; a key held keeps its note.",
@@ -1738,6 +1738,23 @@
       "do": ["tap OCT+", "tap OCT+", "tap OCT+", "tap OCT-", "tap OCT-", "tap OCT-"],
       "says": ["OCTAVE +1", "OCTAVE +2", "OCTAVE +1", "OCTAVE +0", "OCTAVE -1"],
       "expect": []
+     }
+    },
+    {
+     "id": "page.turn",
+     "context": "the sound's pages, ENV, ARP, FX, GLO, the mixer's, LIVE, MAP, TEMPO, PATTERN; step mode off (the mixer's: in it too)",
+     "gesture": ["tap OCT- or OCT+"],
+     "kind": "tap",
+     "result": "The page before or after of the same button, round; from PATTERN on to SONG only HOME.",
+     "screen": ["FILTER"],
+     "source": ["terykons/app/keys.c:360"],
+     "checked": true,
+     "checked_by": ["words", "state"],
+     "script": {
+      "setup": ["tap EDIT"],
+      "do": ["tap OCT+", "tap OCT-", "tap OCT-", "tap FX", "tap OCT-", "tap SEL", "tap OCT+"],
+      "says": ["PAGE SHAPE, 2 OF", "PAGE OSC, 1 OF", "PAGE OUTPUT", "PAGE EQ, 6 OF 6", "PAGE PAN, 2 OF 5"],
+      "expect": ["page 19", "octave 0"]
      }
     },
     {
@@ -1806,7 +1823,7 @@
    "printed": "OCT+",
    "manual_name": "OCT+",
    "type": "button",
-   "summary": "The octave up; the next page of steps; pastes with HOME, SEQ or a step held.",
+   "summary": "The octave up; the next page; the next page of steps; pastes with HOME, SEQ or a step held.",
    "entries": [
     {
      "id": "song.copy_row",
@@ -4548,6 +4565,15 @@
   },
   {
    "theme": "navigation",
+   "gesture": ["tap OCT- or OCT+"],
+   "context": "the sound's pages, ENV, ARP, FX, GLO, the mixer's, LIVE, MAP, TEMPO, PATTERN; step mode off (the mixer's: in it too)",
+   "result": "The page before or after of the same button, round; from PATTERN on to SONG only HOME.",
+   "screen": ["FILTER"],
+   "checked": true,
+   "entry": "page.turn"
+  },
+  {
+   "theme": "navigation",
    "gesture": ["tap SEL"],
    "context": "any page",
    "result": "Opens MIXER; on the mixer's pages the next one: PAN, FILTER, SIDECHAIN, SC TIME; after SC TIME back to the page MIXER was opened from.",
@@ -4702,7 +4728,7 @@
   {
    "theme": "tracks",
    "gesture": ["tap OCT- or OCT+"],
-   "context": "step mode off, not SONG, no list open",
+   "context": "HOME, LFO, a drum track's RANDOM; step mode off, no list open",
    "result": "The keys an octave down or up, -2 to +2; a key held keeps its note.",
    "screen": ["OCTAVE +1"],
    "checked": true,
@@ -6185,7 +6211,7 @@
    "gesture": ["hold EDIT 0.4 s"],
    "context": "step mode off",
    "result": "Shows what EDIT does held; let go then, nothing happens.",
-   "screen": ["EDIT HELD", "KEY CLEAR ITS LOCKS", "SELECT THE SOUND'S PAGES", "LOCKS SEQ, HOLD A STEP"],
+   "screen": ["EDIT HELD", "KEY CLEAR ITS LOCKS", "SELECT THE SOUND'S PAGES", "OCT-/+ OCTAVE", "LOCKS SEQ, HOLD A STEP"],
    "checked": true,
    "entry": "edit.hint"
   },
@@ -6373,7 +6399,7 @@
    "theme": "system",
    "gesture": ["hold EDIT", "tap OCT+"],
    "context": "any page",
-   "result": "The octave changes; EDIT let go is no tap then.",
+   "result": "The octave changes, on every page (in step mode the page of steps); EDIT let go is no tap then.",
    "screen": ["OCTAVE +1"],
    "checked": true,
    "entry": "edit.oct"

@@ -15,7 +15,7 @@ It is nearly always one of three things: another track is selected, step mode is
 | The sound goes on after you let go | It is the tail: `TIME` in `HALL` or `FEEDBACK` in `ECHO`. Or a long `RELEASE` |
 | The effect is not heard | The effect's `AMOUNT` is at 0, or the track's `SEND` is |
 | The keys play no notes | Steps are on, [[SEQ]] is lit or blinking. Press [[HOME]]. On `TEMPO` the keys tap the tempo, on the mixer they mute tracks |
-| The tune is an octave off | [[OCT-]] and [[OCT+]] keep their shift. Look at `OCT` at the foot of the screen |
+| The tune is an octave off | [[OCT-]] and [[OCT+]] keep their shift. Look at `OCT` at the foot of the screen. Set it on HOME, or on any page with [[EDIT]] held |
 | Crackle, with `SH` or `XR` at the foot | The processor cannot keep up. Fewer voices, a lighter engine, the effect off. More in chapter 45 |
 | `PK 96%` at the foot | One block of sound was heavy. By itself it spoils nothing |
 | The mix sounds rough | Many loud tracks at once push into the limiter. Lower every `VOL` by the same amount |

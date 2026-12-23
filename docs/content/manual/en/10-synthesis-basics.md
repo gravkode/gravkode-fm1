@@ -34,7 +34,7 @@ Start with the sawtooth. It has everything in it, and what you are about to do i
 
 ::: steps From a sawtooth to a bass
 1. [[ALGO]] to `ANALOG`. [[EDIT]], the `OSC` page: `SQUARE` 0, `SAW` 50, `DETUNE` 50.
-2. [[OCT-]] twice. The fifth white key now plays `C2`. The sound grows slowly and takes ages to fade: no bass yet.
+2. Hold [[EDIT]] and press [[OCT-]] twice. The fifth white key now plays `C2`. The sound grows slowly and takes ages to fade: no bass yet.
 3. [[ENV]]: `ATTACK` 0, `DECAY` 400 ms, `RELEASE` 120 ms. [[ENV]] again, `SUSTAIN` 40. Now the note hits at once, sinks, and stops when your hand does.
 4. [[EDIT]] to `FILTER`: `TYPE` `LADDER`, `CUTOFF` 311 Hz. Dark, but it means business.
 5. `RESONANCE` 25. A light voice appears at the edge of the cut.

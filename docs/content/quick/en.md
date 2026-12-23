@@ -123,8 +123,8 @@ D4 ..X...X...X...X.
 
 ## Write a bass {#qs-bass}
 1. [[PLAY]] to stop. [[HOME]]: the grid closes and the keys play notes again.
-2. [[SELECT]] left to [[S2]]. [[PRESET]] four clicks right: `C MAIORSK`.
-3. [[OCT-]] twice: `OCTAVE -2`.
+2. [[SELECT]] left to [[S2]]. [[OCT-]] twice: `OCTAVE -2`.
+3. [[PRESET]] four clicks right: `C MAIORSK`.
 4. [[REC]]: `REC STEP 1`. Each note fills a step, each click of [[SELECT]] skips one.
 5. White **3**, [[SELECT]] by 2, white **3**, by 2, white **3**, by 3, white **5**, by 2, white **2**.
 6. [[REC]]. Done. [[PLAY]] and listen.
@@ -142,8 +142,8 @@ S2 A1 . . A1 . . A1 . . . C2 . . G1 . .
 ## Add a chord {#qs-chord}
 The `CHORDS` engine on [[S3]] plays a whole chord from one key.
 
-1. Stop. [[SELECT]] one click right: [[S3]]. [[PRESET]] four clicks: `C LUHANSKE`.
-2. [[OCT+]] twice: `OCTAVE +0`.
+1. Stop. [[SELECT]] one click right: [[S3]]. [[OCT+]] twice: `OCTAVE +0`.
+2. [[PRESET]] four clicks: `C LUHANSKE`.
 3. [[REC]], [[SELECT]] by 3, white **3**, [[SELECT]] by 6, white **3**, [[REC]].
 
 ```grid

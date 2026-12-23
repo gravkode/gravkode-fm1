@@ -7,7 +7,7 @@
  "key": "G minor",
  "from": 11,
  "steps": [
-  {"id": "sine", "do": ["SELECT -4 = S1 WAVESHAPE", "ALGORITHM +1 = ALGO FM 2-OP", "OCT- = OCTAVE -2", "EDIT = PAGE OSC, 1 OF 8", "K1 -65 = INDEX 0", "[W2] wait 1500"]},
+  {"id": "sine", "do": ["SELECT -4 = S1 WAVESHAPE", "ALGORITHM +1 = ALGO FM 2-OP", "[EDIT] OCT- = OCTAVE -2", "EDIT = PAGE OSC, 1 OF 8", "K1 -65 = INDEX 0", "[W2] wait 1500"]},
   {"id": "edges", "do": ["ENV = PAGE ENV, 1 OF 2", "K1 -10 = ATTACK 0", "[W2] wait 1000", "K1 +1 = ATTACK 20", "K3 -27 = RELEASE 120", "K4 +30 = SUSTAIN 100", "[W2] wait 1000", "shot"]},
   {"id": "line", "do": ["SEQ = STEP ON", "W1 W9 W15 W16 = STEP 16 G1", "[W1] K3 +7 = DURATION 8", "[W9] K3 +5 = DURATION 6", "[W15] K1 -2 = NOTE F1", "[W16] K1 +3 = NOTE A#1", "PLAY = PLAY", "wait 2 bars"]},
   {"id": "heard", "do": ["EDIT = PAGE OSC, 1 OF 8", "K3 -51 = RATIO 24", "K1 +45 = INDEX 45", "wait 2 bars", "K1 -22 = INDEX 23", "shot"]},

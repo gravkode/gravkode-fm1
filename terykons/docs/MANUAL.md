@@ -42,7 +42,7 @@ FM-1's own panel and screen; the settings and the pattern stay across a power cy
    rises once it has steps.
 2. **Play.** The keys play the selected track, S1 as it starts. SELECT picks the track: S1 to S4 are synths, D1 to
    D4 drums. ALGO picks the track's engine; PRESET goes through its sounds, every engine's, each heard as you turn.
-   OCT- and OCT+ change the octave.
+   On HOME OCT- and OCT+ change the octave; on a page with tabs they turn the pages.
 3. **Shape the sound.** EDIT opens the sound's pages (OSC first; EDIT again for the next). K1–K4 follow the labels on screen. ENV is the envelope, LFO the modulation, FX the effect (HALL, TAPE,
    ECHO) and the whole mix (MASTER, GLUE, EQ), SEL the mixer.
 4. **Make a beat.** SEQ turns on step mode: every track's 16 steps on the screen, and the white keys are the
@@ -204,7 +204,7 @@ From the top:
 | Control | What it does |
 | --- | --- |
 | Keys | Play, with velocity (or a fixed one: GLO). 27 keys, F3 to G5 at OCT +0. On the TEMPO page: tap the tempo. On the mixer's pages: mute and solo. On SONG: the rows' patterns and mutes. On LIVE: scenes, bypass, MAP, mutes |
-| OCT- / OCT+ | The octave, -2 to +2. Keys held keep their notes until they are let go. In step mode: the pages; with a step held, copy it (OCT-) and paste it on the steps held (OCT+). On SONG: a row deleted (OCT-), copied (OCT+); the octave stays |
+| OCT- / OCT+ | On HOME and LFO the octave, -2 to +2; keys held keep their notes until they are let go. On a page with others beside it (EDIT's, ENV, ARP, FX, GLO, SEL's, LIVE, TEMPO, PATTERN): the page before, the next, round, as its button tapped again; from PATTERN to SONG only HOME goes. Hold EDIT for the octave on any page. In step mode: the pages of steps (on SEL's pages, whose keys mute, still SEL's); with a step held, copy it (OCT-) and paste it on the steps held (OCT+). On SONG: a row deleted (OCT-), copied (OCT+); the octave stays |
 | ALGO (knob) | The selected track's engine: all 24 in Plaits' order, round from the last to the first; a drum track's: its drum, one of six (section 6). Each turn shows the engine's splash for a moment. An engine left with its extra controls turned or a preset on comes back as it was left (section 6). With a step held in step mode: that step's condition, COND (section 5) |
 | PRESET (knob) | The presets' browser (section 9): every sound the track can play, engine after engine; each chosen plays at once, the engine changing with it. OCT+ its engine's alone, OCT- back as it was; it closes 3 s after the last turn. A sound changed after its preset reads its name with a *. With a step held in step mode: that step's own sound (section 5) |
 | SELECT (knob) | The track: S1 to S4, then D1 to D4, on every page but SONG, where it moves the cursor (the keys, MIDI in, PRESET, OSC, VOICES and the steps are for it); while step recording, the step |
@@ -231,13 +231,13 @@ something is going on: SEQ while step mode is on another page, REC while recordi
 effect or the selected track's arp is on, so the open page's button is never mistaken for them. A screen reader hears
 the page and its place: PAGE MIDI, 2 OF 8.
 
-![SEQ held on TEMPO: its hint over the page's foot, SEQ HELD, LET GO STEP MODE; KEY LENGTH, REC CLEAR S1, OCT-/+ COPY, PASTE TRACK, K2 SWING, ALL TRACKS, K3 LENGTH X2, /2](img/screen-hint-seq.png "SEQ held") ![EDIT held on CHORDS' FILTER page: EDIT HELD; KEY CLEAR ITS LOCKS, SELECT THE SOUND'S PAGES, LOCKS SEQ, HOLD A STEP](img/screen-hint-edit.png "EDIT held")
+![SEQ held on TEMPO: its hint over the page's foot, SEQ HELD, LET GO STEP MODE; KEY LENGTH, REC CLEAR S1, OCT-/+ COPY, PASTE TRACK, K2 SWING, ALL TRACKS, K3 LENGTH X2, /2](img/screen-hint-seq.png "SEQ held") ![EDIT held on CHORDS' FILTER page: EDIT HELD; KEY CLEAR ITS LOCKS, SELECT THE SOUND'S PAGES, OCT-/+ OCTAVE, LOCKS SEQ, HOLD A STEP](img/screen-hint-edit.png "EDIT held")
 
 **The buttons held.** SEQ or EDIT held for 0.4 s with nothing else pressed shows what it does held, in a frame over
 the page's foot (and says it to a screen reader), until it is used or let go; a tap shows nothing. SEQ: a white key
 the LENGTH, REC the track cleared, OCT-/+ the track copied and pasted, K2 every track's swing and K3 the track doubled
 or halved (where TEMPO, SWING and LENGTH are: HOME, the grid, TEMPO), and what letting go does (STEP MODE, THE TRACK, STEP MODE OFF, THE GRID); none while recording live, where SEQ held
-erases. EDIT: a white key its step's locks cleared, SELECT the sound's pages, and where the locks are (SEQ, HOLD A
+erases. EDIT: a white key its step's locks cleared, SELECT the sound's pages, OCT-/+ the octave (in step mode the page of steps), and where the locks are (SEQ, HOLD A
 STEP; in step mode HOLD A STEP, TURN, and STEP HELD FIRST: MICRO, RATCHET; on a 6-OP FM bank K4 QUICK / DEEP in their place). With a step held first, EDIT
 shows the step's own four on the knobs instead. HOME held shows the patterns with its own (OCT- COPY, OCT+ PASTE, REC CLEAR,
 EDIT RELOAD, SEQ UNDO), SAVE held the slots with its (SELECT NAME, OCT-/+ PAGE, KEY SAVE).

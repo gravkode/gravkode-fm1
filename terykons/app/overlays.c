@@ -7,7 +7,7 @@
 /* SEQ's or EDIT's hint: its title, what letting go does ("": nothing), and its rows, a control and what it does
  * with the button held. SEQ: a white key the LENGTH, REC the track cleared, OCT-/+ the track copied and pasted
  * (0.77), K2 (where TEMPO, SWING, LENGTH are) every track's swing and K3 the track doubled or halved (0.77); EDIT: a
- * white key its step's locks cleared, SELECT the sound's pages, and where the locks are; (1.2) a step held first, then
+ * white key its step's locks cleared, SELECT the sound's pages, OCT-/+ the octave (1.9), and where the locks are; (1.2) a step held first, then
  * EDIT: the knobs' (HINT_STEP) */
 #define HINT_ROWS 5u
 static uint32_t hint_rows(const char **title, const char **go, const char *key[HINT_ROWS], const char *what[HINT_ROWS],
@@ -40,6 +40,7 @@ static uint32_t hint_rows(const char **title, const char **go, const char *key[H
         *go = "";
         key[n] = "KEY", what[n++] = "CLEAR ITS LOCKS";
         key[n] = "SELECT", what[n++] = "THE SOUND'S PAGES";
+        key[n] = "OCT-/+", what[n++] = ui.step_mode ? "PAGE OF STEPS" : "OCTAVE";   /* (1.9) */
         if (grav_controls_fm(*track_engine(track_sel)))
             key[n] = "K4", what[n++] = "QUICK / DEEP";
         else

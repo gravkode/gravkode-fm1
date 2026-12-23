@@ -80,9 +80,9 @@ On a drum `DURATION` does not make the sound longer, since a hit dies away by it
 A new step takes **the last note you played**, and its strength too. That gives you a quick way to write a bass: play the root, lay out the rhythm, then fix a few notes.
 
 ::: steps Six notes that hold up a bar
-1. Press [[SEQ]] twice to leave the grid. [[SELECT]] to track [[S2]].
-2. [[PRESET]] right to `C MAIORSK`, a soft bass on the VA VCF engine with a quick attack.
-3. [[OCT-]] twice. The screen says `OCTAVE -2`.
+1. Press [[HOME]] to leave the grid. [[SELECT]] to track [[S2]].
+2. [[OCT-]] twice. The screen says `OCTAVE -2`.
+3. [[PRESET]] right to `C MAIORSK`, a soft bass on the VA VCF engine with a quick attack.
 4. Play white key 3. That is a low A, `A1`.
 5. [[SEQ]], then white 1, 4, 7, 9, 12, 14. Each step says `A1`.
 6. [[SEQ]] once more: the track on its own, notes laid out by pitch.

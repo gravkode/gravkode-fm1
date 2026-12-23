@@ -17,7 +17,7 @@
   {"id": "click", "do": ["EDIT = PAGE CLICK, 3 OF 4", "K1 +50 = CLICK 50", "wait 2 bars"]},
   {
    "id": "bass",
-   "do": ["SELECT -3 = S2 VA VCF", "OCT- = OCTAVE -1", "PRESET +6 = PRESET I MAIORSK", "W2", "SEQ = STEP ON", "W3 W4 W7 W8 W11 W12 W15 W16 = STEP 16 G2", "[W15] K1 -2 = NOTE F2", "[W16] K1 +3 = NOTE A#2"]
+   "do": ["SELECT -3 = S2 VA VCF", "[EDIT] OCT- = OCTAVE -1", "PRESET +6 = PRESET I MAIORSK", "W2", "SEQ = STEP ON", "W3 W4 W7 W8 W11 W12 W15 W16 = STEP 16 G2", "[W15] K1 -2 = NOTE F2", "[W16] K1 +3 = NOTE A#2"]
   },
   {"id": "room", "do": ["B5 = D1 KICK", "[EDIT] SELECT -2 = PAGE DRUM, 1 OF 4", "K2 -12 = DECAY 38", "shot"]},
   {

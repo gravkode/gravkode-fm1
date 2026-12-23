@@ -1,0 +1,296 @@
+# OCT-/+ turn the open page's neighbours (1.9), round, both ways, as its button tapped again goes on: EDIT's sound pages,
+# ENV, FX, ARP, GLO, the mixer's, LIVE and MAP; TEMPO and PATTERN of HOME's. What OCT did stays: HOME's terricons and LFO
+# (one page), the octave; step mode, the page of steps; SONG, its rows; the presets' browser; HOME, SEQ, SAVE held. With
+# EDIT held the octave (in step mode the page of steps) from every page.
+#   tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/oct_pages.txt terykons/build/host
+wait 600
+listen
+expect page 8
+# HOME: the octave, as printed
+tap OCT+
+wait 30
+expect page 8
+expect octave 1
+tap OCT-
+wait 30
+expect octave 0
+# EDIT's sound pages: on, back, round; EDIT tapped goes on from there
+tap EDIT
+wait 30
+expect page 0
+expect tab 0
+tap OCT+
+wait 30
+expect tab 1
+expect octave 0
+tap EDIT
+wait 30
+expect tab 2
+tap OCT-
+tap OCT-
+wait 30
+expect page 0
+expect tab 0
+tap OCT-
+wait 30
+expect page 11
+said PAGE OUTPUT
+tap OCT+
+wait 30
+expect page 0
+expect octave 0
+# EDIT held: the octave, there; let go, no next page
+press EDIT
+tap OCT+
+release EDIT
+wait 30
+said OCTAVE +1
+expect page 0
+expect octave 1
+press EDIT
+tap OCT-
+tap OCT-
+release EDIT
+wait 30
+expect octave -1
+expect page 0
+press EDIT
+tap OCT+
+release EDIT
+wait 30
+expect octave 0
+# its hint says so
+press EDIT
+wait 450
+expect hint 2
+said OCT-/+ OCTAVE
+release EDIT
+wait 30
+expect page 0
+# a key held plays on while the pages turn
+key 0 down 100 0
+wait 30
+tap OCT+
+wait 30
+expect tab 1
+key 0 up
+wait 30
+tap OCT-
+wait 30
+# ENV's two; LFO is alone: the octave
+tap ENV
+wait 30
+expect page 2
+tap OCT+
+wait 30
+expect page 24
+tap OCT+
+wait 30
+expect page 2
+tap OCT-
+wait 30
+expect page 24
+tap OCT-
+wait 30
+tap LFO
+wait 30
+expect page 1
+tap OCT+
+wait 30
+expect page 1
+expect octave 1
+tap OCT-
+wait 30
+expect octave 0
+# FX: back from HALL to EQ; FX opened again: the page left on
+tap FX
+wait 30
+expect page 4
+tap OCT-
+wait 30
+expect page 38
+tap OCT-
+wait 30
+expect page 37
+tap HOME
+wait 30
+tap FX
+wait 30
+expect page 37
+tap OCT+
+tap OCT+
+wait 30
+expect page 4
+# FX held and OCT+: one page on, none more when let go
+press FX
+tap OCT+
+release FX
+wait 30
+expect page 5
+tap OCT-
+wait 30
+# ARP's three; a drum track's RANDOM is alone: the octave
+tap ARP
+wait 30
+expect page 14
+tap OCT-
+wait 30
+expect page 35
+tap OCT+
+wait 30
+expect page 14
+tap HOME
+wait 30
+turn SELECT 4
+wait 30
+tap ARP
+wait 30
+expect page 35
+tap OCT+
+wait 30
+expect page 35
+expect octave 1
+tap OCT-
+wait 30
+expect octave 0
+turn SELECT -4
+wait 30
+# GLO: from the first back to the last
+tap GLO
+wait 30
+expect page 3
+tap OCT-
+wait 30
+expect page 7
+said PAGE DEBUG, 8 OF 8
+tap OCT+
+tap OCT+
+wait 30
+expect page 17
+tap OCT-
+wait 30
+expect page 3
+# the mixer's five; SEL after them as ever
+tap SEL
+wait 30
+expect page 13
+tap OCT+
+wait 30
+expect page 19
+tap OCT-
+tap OCT-
+wait 30
+expect page 29
+tap OCT+
+wait 30
+expect page 13
+expect octave 0
+tap HOME
+wait 30
+expect page 8
+# HOME's: TEMPO back to HOME, on to PATTERN; SONG not by OCT+ (its rows are OCT's there)
+tap HOME
+wait 30
+expect page 16
+tap OCT-
+wait 30
+expect page 8
+expect octave 0
+tap HOME
+wait 30
+tap OCT+
+wait 30
+expect page 36
+tap OCT+
+wait 30
+expect page 36
+said SONG TAP HOME
+tap OCT-
+wait 30
+expect page 16
+tap HOME
+tap HOME
+wait 30
+expect page 39
+expect song_n 0
+tapkey 0 100
+wait 30
+tap OCT+
+wait 30
+expect page 39
+expect song_n 2
+tap OCT-
+wait 30
+expect song_n 1
+press OCT-
+wait 1100
+release OCT-
+wait 30
+expect song_n 0
+tap HOME
+wait 30
+expect page 8
+# step mode: the pages of steps, on the grid and on a sound's page; the mixer's (its keys mute) turn
+tap SEQ
+wait 30
+expect step_mode 1
+tap OCT+
+wait 30
+expect seq_page 1
+tap EDIT
+wait 30
+expect page 0
+tap OCT+
+wait 30
+expect page 0
+expect seq_page 2
+press EDIT
+tap OCT-
+release EDIT
+wait 30
+expect page 0
+expect seq_page 1
+tap SEL
+wait 30
+expect page 13
+tap OCT+
+wait 30
+expect page 19
+expect seq_page 1
+tap OCT-
+wait 30
+expect page 13
+tap HOME
+wait 30
+expect step_mode 0
+# LIVE and MAP
+press HOME
+tap SEL
+release HOME
+wait 30
+expect page 33
+tap OCT+
+wait 30
+expect page 34
+tap OCT-
+wait 30
+expect page 33
+expect octave 0
+press HOME
+tap SEL
+release HOME
+wait 30
+expect page 8
+# the presets' browser on a sound's page: OCT- the sound back, no page turned
+tap EDIT
+wait 30
+expect page 0
+turn PRESET 1
+wait 30
+expect browser 1
+tap OCT-
+wait 30
+expect browser 0
+expect page 0
+expect octave 0

@@ -11,7 +11,7 @@
    "id": "beat",
    "do": ["[HOME] W7 = PATTERN 7", "K1 +2 = TEMPO 122", "SELECT +4 = D1 KICK", "PRESET +5 = PRESET C HIRNYK", "SEQ = STEP ON", "W1 W5 W9 W13 = STEP 13 C2", "B7 = D3 HI-HAT", "PRESET +8 = PRESET C SIVERSK", "W3 W7 W11 W15 = STEP 15 C4", "SEL = PAGE MIXER, 1 OF 5", "K1 -35 = VOL D3 65", "SELECT -2 = D1 KICK", "K1 -25 = VOL D1 75"]
   },
-  {"id": "chord", "do": ["SEQ SEQ SEQ = STEP OFF", "SELECT -2 = S3 CHORDS", "OCT- = OCTAVE -1", "EDIT = PAGE OSC, 1 OF 9", "K1 -10 = INVERSION 55", "K3 -34 = CHORD 41", "[W5] wait 1500"]},
+  {"id": "chord", "do": ["SEQ SEQ SEQ = STEP OFF", "SELECT -2 = S3 CHORDS", "[EDIT] OCT- = OCTAVE -1", "EDIT = PAGE OSC, 1 OF 9", "K1 -10 = INVERSION 55", "K3 -34 = CHORD 41", "[W5] wait 1500"]},
   {"id": "stab", "do": ["ENV = PAGE ENV, 1 OF 2", "K1 -10 = ATTACK 0", "K2 -35 = DECAY 300", "K3 -20 = RELEASE 400", "K4 -70 = SUSTAIN 0", "SEQ = STEP ON", "W4 W7 W12 W15 = STEP 15 C3", "PLAY = PLAY", "wait 2 bars"]},
   {"id": "sour", "do": ["[W12] K1 -4 = NOTE G#2", "[W15] K1 -4 = NOTE G#2", "wait 2 bars"]},
   {"id": "move", "do": ["EDIT = PAGE OSC, 1 OF 9", "[W12] K3 +44 = LOCK CHORD 85", "[W15] K3 +44 = LOCK CHORD 85", "[W12] K1 +5 = LOCK INVERSION 60", "[W15] K1 +5 = LOCK INVERSION 60", "shot", "wait 2 bars"]},

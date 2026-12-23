@@ -68,8 +68,10 @@ static void play_press(void)
     }
 }
 
-/* OCT- and OCT+: SAVE held, the preset slots' page; step mode, a step held: it copied (OCT-), pasted on the steps
- * held (OCT+), 0.77; step mode, the steps' page; else the octave */
+/* OCT- and OCT+: SAVE held, the preset slots' page; SONG, its rows; step mode, a step held: it copied (OCT-), pasted on
+ * the steps held (OCT+), 0.77; (1.9) a page with others beside it: the one before or after, as its button tapped again
+ * goes on (not in step mode, the keys the steps there; the mixer's mute in it too). Else, and with EDIT held on every
+ * page: step mode, the steps' page; the octave */
 static void octave_press(int32_t e)
 {
     if (ui.preset_down) {
@@ -82,6 +84,8 @@ static void octave_press(int32_t e)
             step_copy();
         else
             step_paste();
+    } else if (!ui.edit_down && !ui.sel_down && (!ui.step_mode || IS_MIXER_PAGE(active_page)) && pages_turn(e)) {
+        ui.page_moved = 1;                   /* (GLO, FX or ARP held: no next page when let go) */
     } else if (ui.step_mode) {
         char t[4];
         ui.view_page = (uint8_t)clamp((int32_t)ui.view_page + e, 0, SEQ_PAGES - 1);

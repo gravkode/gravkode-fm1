@@ -23,7 +23,7 @@
 | [[FX]] | `HALL` `TAPE` `ECHO` `MASTER` `GLUE` `EQ` |
 | [[GLO]] | `GLO` `MIDI` `USB` `BT` `LINK` `SCREEN` `DEMOS` `DEBUG` |
 
-To get there faster, hold [[EDIT]], [[FX]], [[ARP]] or [[GLO]] and turn [[SELECT]] either way.
+[[OCT-]] [[OCT+]] turn these pages back and on. With [[EDIT]] held they change the octave, as on HOME.
 :::
 ![](panel:overview)
 

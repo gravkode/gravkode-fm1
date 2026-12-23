@@ -17,7 +17,7 @@
   {"id": "alive", "do": ["[EDIT] SELECT +1 = PAGE FLT MOD, 4 OF 8", "K2 +100 = KEY TRACK 100", "K3 +30 = VEL 60", "SEQ = PAGE SEQ, 1 OF 4", "[W4] K2 -40 = VELOCITY 60", "[W10] K2 -50 = VELOCITY 50", "[W12] K2 -30 = VELOCITY 70", "wait 2 bars"]},
   {"id": "dirt", "do": ["[EDIT] SELECT +1 = PAGE CHARACTER, 5 OF 8", "K1 +50 = DRIVE 50", "K2 +1 = TYPE TUBE", "wait 2 bars"]},
   {"id": "store", "do": ["PLAY = STOP", "[SAVE] SELECT +1 W1 = PRESET SAVED"]},
-  {"id": "again", "do": ["SEQ SEQ SEQ = STEP OFF", "SELECT +1 = S2 VA VCF", "OCT- = OCTAVE -2", "ALGORITHM +9 = ALGO WAVESHAPE", "PRESET -1 = PRESET ANDRIIVKA", "shot", "[W6] wait 700", "SEQ = STEP ON", "W3 W8 W11 W16 = STEP 16 D2", "PLAY = PLAY", "wait 2 bars"]},
+  {"id": "again", "do": ["SEQ SEQ SEQ = STEP OFF", "SELECT +1 = S2 VA VCF", "[EDIT] OCT- = OCTAVE -2", "ALGORITHM +9 = ALGO WAVESHAPE", "PRESET -1 = PRESET ANDRIIVKA", "shot", "[W6] wait 700", "SEQ = STEP ON", "W3 W8 W11 W16 = STEP 16 D2", "PLAY = PLAY", "wait 2 bars"]},
   {"id": "save", "do": ["[FX] SELECT +3 = PAGE MASTER, 4 OF 6", "K4 +12 = GAIN +6 DB", "PLAY = STOP", "SAVE = SAVED"]}
  ],
  "takes": {"init": {"after": "role", "bars": 2}, "ready": {"after": "dirt", "bars": 2}, "result": {"after": "save", "bars": 4}},

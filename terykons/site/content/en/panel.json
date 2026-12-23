@@ -119,11 +119,11 @@
   },
   "OCT-": {
    "doc": "controls",
-   "t": "An octave down. In the steps the page before; with [[HOME]] or [[SEQ]] it copies."
+   "t": "An octave down; on a page with tabs, the page before. In the steps the sixteen before; with [[HOME]] or [[SEQ]] it copies."
   },
   "OCT+": {
    "doc": "controls",
-   "t": "An octave up. In the steps the next page; with [[HOME]] or [[SEQ]] it pastes."
+   "t": "An octave up; on a page with tabs, the next page. In the steps the next sixteen; with [[HOME]] or [[SEQ]] it pastes."
   },
   "K1": {
    "doc": "controls",

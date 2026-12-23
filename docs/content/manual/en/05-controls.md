@@ -6,7 +6,7 @@ The panel has 14 buttons, eight knobs and 27 keys, and there are more than three
 
 ## Three rules {#controls-rules}
 
-**1. A button opens a page, the knobs change what the page says.** Tabs at the top of the screen, four values at the bottom: from left to right [[K1]] to [[K4]]. The same button again turns to the next page.
+**1. A button opens a page, the knobs change what the page says.** Tabs at the top of the screen, four values at the bottom: from left to right [[K1]] to [[K4]]. The same button again turns to the next page. [[OCT+]] and [[OCT-]] turn them too, forwards and back.
 
 **2. A button held changes what the others do.** While you hold [[HOME]], the white keys are patterns. While you hold [[SEQ]], they are the track's length. Let go, and everything is as before.
 
@@ -65,7 +65,7 @@ Turn [[ALGORITHM]] one click away and back: the engine returns with its knobs as
 
 ![White and black keys and their notes](panel:keyboard)
 
-In no special mode the keys play the selected track. The first white key is F3 in the middle octave. [[OCT-]] and [[OCT+]] shift them by up to two octaves either way. Leaning on a key already down opens a synth's filter.
+In no special mode the keys play the selected track. The first white key is F3 in the middle octave. On HOME [[OCT-]] and [[OCT+]] shift them by up to two octaves either way. On a page with tabs those two turn the pages, so hold [[EDIT]] and press them: the octave changes and the page stays. Leaning on a key already down opens a synth's filter.
 
 In the other modes the white keys count to sixteen, and the first eight black keys are always the tracks: S1–S4, D1–D4.
 
