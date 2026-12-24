@@ -1,8 +1,8 @@
 {
  "title": "Visuales para el FM-1",
  "seo": "Visuales para el sintetizador M-VAVE FM-1, en el navegador",
- "description": "Tres escenas a pantalla completa que dibujan las notas del FM-1: escombreras, una mina y polvo de carbón. Chrome o Edge, un cable USB y un proyector.",
- "lead": "Tres escenas para la pantalla completa o un proyector. Las dibujan las notas del FM-1 y cada pista mueve algo suyo. ¿No tienes el sinte a mano? Pon una canción del firmware.",
+ "description": "Cinco escenas a pantalla completa que dibujan las notas del FM-1: escombreras, mina, polvo de carbón, helecho y osciloscopio. Chrome o Edge, cable USB y proyector.",
+ "lead": "Cinco escenas para la pantalla completa o un proyector. Las dibujan las notas del FM-1 y cada pista mueve algo suyo. ¿No tienes el sinte a mano? Pon una canción del firmware.",
  "ui": {
   "midi": "Conectar el FM-1",
   "pick": "Una canción sin el sinte",
@@ -33,7 +33,7 @@
   ]
  },
  "scenes": {
-  "h": "Tres escenas",
+  "h": "Cinco escenas",
   "t": "Pulsa una imagen y se enciende su escena.",
   "list": [
    {
@@ -53,6 +53,18 @@
     "name": "Polvo de carbón",
     "t": "Ocho trozos de antracita a la luz de dos lámparas, uno por pista. La nota brilla en las grietas de su trozo y le sacude el polvo. Sin el bombo el polvo se posa en una escombrera; con el bombo vuelve a levantarse.",
     "alt": "Trozos de antracita con luz de colores en las grietas, rodeados de polvo de carbón"
+   },
+   {
+    "id": "fern",
+    "name": "Helecho",
+    "t": "El carbón fue un bosque y en él crecían helechos. Una bola de sus hojas cuelga en la oscuridad: la nota corre como luz de la raíz a la punta y el bajo hace girar la bola. El bombo abre las hojas y sin él se enroscan.",
+    "alt": "Una bola de finas hojas de helecho de varios colores en la oscuridad, con esporas que brillan alrededor"
+   },
+   {
+    "id": "scope",
+    "name": "Osciloscopio",
+    "t": "Una hoja blanca en la que las notas dibujan con tinta. Dos notas juntas forman una figura: la octava tiene tres pétalos y la quinta, cinco. El bombo abre la línea como una campana. Cuando calla, se ven de lado los diez segundos enteros.",
+    "alt": "Una figura de puntos de tinta sobre papel claro, con la proporción de las notas y sus frecuencias en la esquina"
    }
   ]
  },
@@ -87,6 +99,6 @@
  },
  "light": {
   "h": "La luz parpadea",
-  "t": "La imagen destella con el bombo y los charles. Si el parpadeo te hace daño, no pongas música aquí. La opción de reducir el movimiento de tu sistema calma la cámara, no la luz."
+  "t": "La imagen destella con el bombo y los charles. Si el parpadeo te hace daño, no pongas música aquí. La opción de reducir el movimiento de tu sistema calma la cámara, no la luz. El osciloscopio es blanco todo el tiempo y en una sala oscura brilla mucho."
  }
 }

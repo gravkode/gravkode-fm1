@@ -1,8 +1,8 @@
 {
  "title": "Visuals for the FM-1",
  "seo": "Visuals for the M-VAVE FM-1 synth, in the browser",
- "description": "Three full-screen scenes drawn by the notes of the FM-1: terricons, a mine shaft and coal dust. Chrome or Edge, a USB cable, a projector.",
- "lead": "Three scenes for a full screen or a projector. The notes of the FM-1 draw them, and each track moves something of its own. No synth at hand? Play a song from the firmware.",
+ "description": "Five full-screen scenes drawn by the notes of the FM-1: terricons, a mine shaft, coal dust, a fern and an oscilloscope. Chrome or Edge, a USB cable, a projector.",
+ "lead": "Five scenes for a full screen or a projector. The notes of the FM-1 draw them, and each track moves something of its own. No synth at hand? Play a song from the firmware.",
  "ui": {
   "midi": "Connect the FM-1",
   "pick": "A song without the synth",
@@ -33,7 +33,7 @@
   ]
  },
  "scenes": {
-  "h": "Three scenes",
+  "h": "Five scenes",
   "t": "Press a picture and its scene comes on.",
   "list": [
    {
@@ -53,6 +53,18 @@
     "name": "Coal dust",
     "t": "Eight lumps of anthracite in the light of two lamps, one for each track. A note glows in the cracks of its lump and knocks the dust off it. Without the kick the dust settles into a spoil heap, and the kick throws it up again.",
     "alt": "Lumps of anthracite with coloured light in their cracks, coal dust all round"
+   },
+   {
+    "id": "fern",
+    "name": "Fern",
+    "t": "Coal was a forest once, and ferns grew in it. A ball of their fronds hangs in the dark: a note runs from the root to the tip as light, the bass turns the ball. The kick opens the fronds, and without it they curl up.",
+    "alt": "A ball of thin fern fronds in different colours in the dark, spores glowing around it"
+   },
+   {
+    "id": "scope",
+    "name": "Oscilloscope",
+    "t": "A white sheet, and the notes draw on it in ink. Two notes together make a figure: an octave has three petals, a fifth has five. The kick swings the line out into a bell. When it stops, you see all ten seconds from the side.",
+    "alt": "A figure made of ink dots on light paper, the ratio of the notes and their frequencies in the corner"
    }
   ]
  },
@@ -87,6 +99,6 @@
  },
  "light": {
   "h": "The light flashes",
-  "t": "The picture flashes with the kick and the hi-hats. If flashing light is bad for you, do not start the music here. Reduced motion in your system settings calms the camera, not the light."
+  "t": "The picture flashes with the kick and the hi-hats. If flashing light is bad for you, do not start the music here. Reduced motion in your system settings calms the camera, not the light. The oscilloscope is white all the time, bright in a dark room."
  }
 }

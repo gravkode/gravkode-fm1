@@ -3,9 +3,10 @@
  * the frame's numbers for the shaders, the sky, the terricons baked once, the headframe, the sparks; and the change from a
  * scene to the next, on the one of a bar.
  *
- * A scene (flight.js, shaft.js, dust.js, towns.js) adds itself with Stage.scenes.push({
+ * A scene (flight.js, shaft.js, dust.js, fern.js, scope.js, towns.js) adds itself with Stage.scenes.push({
  *   id, start(): its programs and meshes, enter(): it comes on, step(dt): its camera and what moves; returns the camera
- *   {x, y, z, org, yaw, pitch, roll, fov}, note(t, v, p): what a note throws, draw(mirror), mirror: true to be drawn mirrored too }).
+ *   {x, y, z, org, yaw, pitch, roll, fov}, note(t, v, p): what a note throws, draw(mirror), mirror: true to be drawn mirrored too,
+ *   paper: true for ink on something light: no glow, and the page's words in ink }).
  * WebGL 2 alone, no library. Reads Music (music.js), draws with Stage.frame(dt). */
 (function () {
   'use strict';
@@ -222,10 +223,10 @@ precision highp float; in vec2 vU; out vec4 o; uniform sampler2D uT; uniform vec
 vec3 s(float x, float y) { return textureLod(uT, vU + uPx * vec2(x, y), 0.).rgb; }
 void main() { o = vec4((s(-1., -1.) + s(1., -1.) + s(-1., 1.) + s(1., 1.) + 2. * (s(-1., 0.) + s(1., 0.) + s(0., -1.) + s(0., 1.)) + 4. * s(0., 0.)) / 16. * uK, 1.); }`;
   const FILM_F = `#version 300 es
-precision highp float; in vec2 vU; out vec4 o; uniform sampler2D uT, uB; uniform vec4 uK;
+precision highp float; in vec2 vU; out vec4 o; uniform sampler2D uT, uB; uniform vec4 uK; uniform float uG;
 float n(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
 void main() {
-  vec3 c = textureLod(uT, vU, 0.).rgb + textureLod(uB, vU, 0.).rgb * .42;
+  vec3 c = textureLod(uT, vU, 0.).rgb + textureLod(uB, vU, 0.).rgb * uG;
   vec2 q = vU - .5; c *= 1. - .85 * dot(q, q);
   c *= uK.y; c = c * (2.51 * c + .03) / (c * (2.43 * c + .59) + .14);
   c = mix(vec3(dot(c, vec3(.2126, .7152, .0722))), c, 1.22);      /* (the film pales what is bright: its colour back) */
@@ -474,7 +475,7 @@ void main() {
     for (let i = g.length - 1; i > 0; i--) pass(P.up, g[i - 1], g[i], (u) => gl.uniform1f(u.uK, .82));
     gl.disable(gl.BLEND);
     const lit = St.calmMotion ? dark : dark * dark;
-    pass(P.film, null, T.full, (u) => { bind(1, gl.TEXTURE_2D, g[0].t); gl.uniform1i(u.uB, 1); gl.uniform4f(u.uK, St.mono ? 1 : 0, 1.45, Math.floor(Math.random() * 60), lit); });
+    pass(P.film, null, T.full, (u) => { bind(1, gl.TEXTURE_2D, g[0].t); gl.uniform1i(u.uB, 1); gl.uniform1f(u.uG, s.paper ? 0 : .42); gl.uniform4f(u.uK, St.mono ? 1 : 0, 1.45, Math.floor(Math.random() * 60), lit); });
     St.info = { w: W, h: H, samples, scene: s.id };
   };
   Object.assign(St, { P, V, T, B, U, HUE, HL, RING, STEEL, LIGHT, POINT_F, SKY_V, lin, rnd, mixf, program, buffer, attr, grid, sheet, mesher, bind, spark, shift, grow, setHeaps, drawHeaps, drawSky, drawSparks, lights });

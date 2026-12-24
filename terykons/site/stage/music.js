@@ -3,8 +3,8 @@
  * notes, a track a channel, its clock, start and stop), or a song of the site with the same notes beside its sound
  * (Music.song({notes, audio}): the addresses of notes/ID.json, made by pieces.py notes, and of its mp3). The scene reads Music.tracks, Music.beat, Music.playing; it never knows which it is.
  *
- * A track: lv its level now (0..1: struck, falling, held), slow the same smoothed, last its newest notes {t, v, p, on}
- * (t: seconds of Music.now(), v: velocity 0..1, p: pitch 0..1). Music.onnote(track, v, p) is called as each note begins. */
+ * A track: lv its level now (0..1: struck, falling, held), slow the same smoothed, last its newest notes {t, v, p, n, on}
+ * (t: seconds of Music.now(), v: velocity 0..1, p: pitch 0..1 in the track's own range, n: its MIDI number). Music.onnote(track, v, p) is called as each note begins. */
 (function () {
   'use strict';
   const TRACKS = ['S1', 'S2', 'S3', 'S4', 'D1', 'D2', 'D3', 'D4'];
@@ -15,12 +15,12 @@
     lastKick: -1e9, notes: 0, one: 0                      /* one: the beat the tune began on (its bars go from there) */
   };
   const now = M.now = () => performance.now() / 1000;
-  for (let i = 0; i < 8; i++) M.tracks.push({ lv: 0, slow: 0, held: new Map(), last: Array.from({ length: KEEP }, () => ({ t: -1e9, v: 0, p: .5 })), lo: 48, hi: 72 });
+  for (let i = 0; i < 8; i++) M.tracks.push({ lv: 0, slow: 0, held: new Map(), last: Array.from({ length: KEEP }, () => ({ t: -1e9, v: 0, p: .5, n: 60 })), lo: 48, hi: 72 });
 
   function on(track, note, vel, at) {
     const k = M.tracks[track], t = at === undefined ? now() : at;
     k.lo = Math.min(k.lo + .02, note); k.hi = Math.max(k.hi - .02, note, k.lo + 12);   /* (the track's own range: its lowest note at the foot, its highest at the top) */
-    const n = { t, v: vel / 127, p: (note - k.lo) / (k.hi - k.lo), on: true };
+    const n = { t, v: vel / 127, p: (note - k.lo) / (k.hi - k.lo), n: note, on: true };
     k.last.unshift(n); k.last.length = KEEP;
     k.held.set(note, n);
     if (track === 4) M.lastKick = t;

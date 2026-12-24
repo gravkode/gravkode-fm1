@@ -18,7 +18,7 @@
   /* the scenes: a button each, and the one that lets them change by themselves */
   const tabs = [...box.querySelectorAll('[data-scene]')], at = (id) => Stage.scenes.findIndex((s) => s.id === id);
   const auto = (on) => { Stage.auto = on === undefined ? !Stage.auto : on; $('sg-auto').setAttribute('aria-pressed', Stage.auto); };
-  Stage.onscene = (id) => tabs.forEach((b) => b.setAttribute('aria-pressed', b.dataset.scene === id));
+  Stage.onscene = (id) => { tabs.forEach((b) => b.setAttribute('aria-pressed', b.dataset.scene === id)); box.classList.toggle('paper', !!Stage.scenes[Stage.at].paper); };      /* (id may be the one to come; paper: the one that is on) */
   tabs.forEach((b) => { b.onclick = () => Stage.go(at(b.dataset.scene)); });
   document.querySelectorAll('a[data-go]').forEach((a) => a.addEventListener('click', (e) => {        /* the pictures further down */
     e.preventDefault(); Stage.go(at(a.dataset.go)); box.scrollIntoView({ block: 'end' });
