@@ -4,7 +4,7 @@ import html
 import json
 import re
 
-from . import academy, article, docs, widgets
+from . import academy, article, docs, seo, widgets
 from . import site as base
 from .academy import page_academy
 from .music import page_music, page_packs
@@ -55,6 +55,7 @@ def page_home(site, lang, here, w):
     return {'demos': demos, 'latest': [r for r in releases(site, lang) if r['date']][:4],
             'engines': [{'name': html.escape(x['name']), 'kind': 'syn'} for x in e if x['tracks'] == 'synth'] + [{'name': html.escape(x['name']), 'kind': 'drum'} for x in e if x['tracks'] != 'synth'],
             'band': photo(site, here, 'snow', w['story']['alt']), 'band_by': photo_by(site, lang, 'snow', w['story']['cap'], w['story']['photo']), **arms(site, lang, here),
+            'visuals_shot': shot(site, here, 'shaft', next(x['alt'] for x in site.words(lang, 'visuals')['scenes']['list'] if x['id'] == 'shaft')),
             'mit': html.escape((HERE / 'theme' / 'mit.txt').read_text(encoding='utf-8'))}
 
 
@@ -86,6 +87,31 @@ def arms(site, lang, here):
     """the town's coat of arms, for the corner of its photo; its words are the story page's"""
     w = load(HERE / 'content' / lang / 'story.json')
     return {'arms_img': photo(site, here, 'toretsk', w['arms_alt']), 'arms_page': load(HERE / 'photos' / 'photos.json')['toretsk']['page'], 'arms_cap': w['arms']}
+
+
+def shot(site, here, k, alt):
+    """a picture of the stage (stage/shots/), taken from its own canvas"""
+    f = HERE / 'stage' / 'shots' / f'{k}.jpg'
+    w, h = seo.size(f)
+    return f'<img src="{site.up(here)}{site.asset(f, "stage")}" width="{w}" height="{h}" alt="{html.escape(alt, quote=True)}" loading="lazy" decoding="async">'
+
+
+def page_visuals(site, lang, here, w):
+    """the stage (stage/*.js): its scenes, its songs with their notes (pieces.py notes), the words its script says"""
+    latin, up, songs = lang not in ('uk', 'ru'), site.up(here), []
+    for p in load(CONTENT / 'pieces.json')['pieces']:
+        f, sound = HERE / 'stage' / 'notes' / f'{p["id"]}.json', HERE / 'audio' / p['song']['file']
+        if not f.exists() or not sound.exists() or load(f)['title'].upper() != p['title'].upper():
+            site.problems.append(f'stage/notes: not the notes of {p["title"]} ({p["id"]}): run pieces.py notes')
+            continue
+        site.asset_as(sound, 'audio/' + sound.name)
+        songs.append({'id': p['id'], 'label': f'{p["style"]} · {p["title"]}', 'notes': up + site.asset(f, 'stage/notes'), 'audio': up + 'audio/' + sound.name})
+    for i, h, t in (('how', w['how']['h'], ' '.join(w['how']['steps'] + w['how']['t'])), ('scenes', w['scenes']['h'], ' '.join(x['name'] + ': ' + x['t'] for x in w['scenes']['list'])),
+                    ('keys', w['keys']['h'], ' '.join(' '.join(x) for x in w['keys']['list']))):
+        site.found.append((lang, here, i, h, t))
+    say = {'latin': latin, 'ui': w['ui'], 'songs': songs, 'poster': up + site.asset(HERE / 'stage/shots/flight.jpg', 'stage')}
+    return {'songs': songs, 'say': json.dumps(say, ensure_ascii=False).replace('</', '<\\/'), 'keys_list': [{'k': html.escape(k), 't': t} for k, t in w['keys']['list']],
+            'cards': [{**x, 'shot': shot(site, here, 'towns-latin' if latin and x['id'] == 'towns' else x['id'], x['alt'])} for x in w['scenes']['list']]}
 
 
 ABC = 'абвгґдеєжзиіїйклмнопрстуфхцчшщьюя'

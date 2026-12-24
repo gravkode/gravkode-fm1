@@ -19,6 +19,7 @@ and, only with the word `YES` at the end, publishes.
 | `content/changelog.json`, `content/pieces.json` | versions and dates; the music: made by `pieces.py`, see its head |
 | `content/packs.json`, `packs/`, `audio/packs/` | the packs to download, made by `terykons/music/packs.py`; a pack's line taken out of the list leaves it off the site |
 | `photos/` | the photos of the story page; `photos.json` has the author, the licence and the source of each, and the page prints them under it. `NAME-800.jpg` is the same photo 800 wide, for small screens, `snow-tall.jpg` the left part of the big one, for a phone held upright. `toretsk.svg` is the town's coat of arms (CC0) |
+| `stage/` | the visuals: `stage.js` (WebGL 2, no library), a file for each scene, `music.js` (the FM-1 over Web MIDI, or a song with its notes), `page.js` (the buttons and keys); `notes/` made by `pieces.py notes`, `shots/` pictures of the scenes, taken from the stage's own canvas |
 | `theme/` | templates (`pages/`), one style (`site.css` and `part-*.css`), the scripts |
 | `llms.md`, `root/` | the head of `llms.txt`; the files for the top of the host (`gravkode.github.io`), a repository of its own: `robots.txt` counts only there |
 | `gen/` | the builder: `site.py` (addresses, marks in the words), `tpl.py` (templates), `pages.py`, `docs.py` (chapters, PDFs, search), `tools.py` (base's pages), `seo.py` (what a search engine reads), `check.py` |
@@ -38,7 +39,7 @@ site's code (`uk`, not `UA`); `bytes` and `pages` are numbers; `cover` is the fi
 repository, or `null` for a drawn one. A file that is not there is left out with a note. Without `pdf.json` the page reads
 `Terykons_User_Manual_*.pdf`, `Terykons_Quick_Start_*.pdf` and `Terykons_Cheat_Sheet_*.pdf` themselves.
 
-**The music** is that of `terykons/music/factory.json`. When it changes: `pieces.py facts`, `pieces.py compare`, then the words of the pieces
+**The music** is that of `terykons/music/factory.json`. When it changes: `pieces.py facts`, `pieces.py notes`, `pieces.py compare`, then the words of the pieces
 in `content/LANG/music.json`. **A release**: its lines in `content/LANG/changelog.json` and in `content/changelog.json`; `"date": null` there
 says "not released yet", and `publish.sh` waits for a date.
 

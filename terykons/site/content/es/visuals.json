@@ -1,0 +1,98 @@
+{
+ "title": "Visuales para el FM-1",
+ "seo": "Visuales para el sintetizador M-VAVE FM-1, en el navegador",
+ "description": "Cuatro escenas a pantalla completa que dibujan las notas del FM-1: escombreras, una mina, polvo de carbón y ciudades de Donetsk. Chrome o Edge, USB y proyector.",
+ "lead": "Cuatro escenas para la pantalla completa o un proyector. Las dibujan las notas del FM-1 y cada pista mueve algo suyo. ¿No tienes el sinte a mano? Pon una canción del firmware.",
+ "ui": {
+  "midi": "Conectar el FM-1",
+  "pick": "Una canción sin el sinte",
+  "mono": "Ámbar",
+  "full": "Pantalla completa",
+  "play": "Reproducir",
+  "pause": "Pausa",
+  "auto": "Solas",
+  "scenes": "Escenas",
+  "ok": "El FM-1 está conectado. Pulsa PLAY en él o toca sus teclas.",
+  "none": "No se ve ningún FM-1. Conéctalo por USB y la página lo encontrará sola.",
+  "no": "Este navegador no tiene MIDI. Abre la página en Chrome o Edge.",
+  "denied": "El navegador no tiene permiso para usar MIDI. Permítelo para esta página en los ajustes del sitio.",
+  "bad": "La canción no se ha cargado.",
+  "gl": "Estas escenas necesitan WebGL 2 y el navegador no lo ofrece."
+ },
+ "how": {
+  "h": "Cómo conectar el FM-1",
+  "steps": [
+   "Conecta el FM-1 al ordenador con un cable USB que lleve datos, no solo corriente.",
+   "Abre esta página en Chrome o Edge, pulsa Conectar el FM-1 y permite el MIDI.",
+   "Lleva la ventana al proyector, pulsa Pantalla completa y arranca un patrón con [[PLAY]]."
+  ],
+  "t": [
+   "La página escucha el MIDI: notas, tempo, inicio y parada. No toma el sonido, que sale por donde tú lo hayas sacado.",
+   "Las pistas tienen que estar en los canales del 1 al 8 y `CLOCK` en `OUT` o `IN+OUT`. Un FM-1 nuevo viene así; puedes mirarlo en [[GLO]], en la página `MIDI`.",
+   "Las canciones del firmware suenan también sin el sinte, en cualquier navegador con WebGL 2."
+  ]
+ },
+ "scenes": {
+  "h": "Cuatro escenas",
+  "t": "Pulsa una imagen y se enciende su escena.",
+  "list": [
+   {
+    "id": "flight",
+    "name": "Vuelo sobre las escombreras",
+    "t": "Un lago de noche y, en sus orillas, una escombrera para cada pista. La nota baja como luz por sus laderas, el bajo mece el agua y el bombo manda una onda por el suelo. Cuando el bombo calla, la cámara sube por encima de las rocas.",
+    "alt": "Escombreras de varios colores sobre un lago de noche, una cinta amarilla y la luna en el cielo"
+   },
+   {
+    "id": "shaft",
+    "name": "Bajada a la mina",
+    "t": "La jaula baja y en cada tiempo pasa a su lado una capa de carbón. La nota arde en las grietas de la capa de su pista, el bajo corre por los cables y los charles sacan chispas. Sin el bombo la jaula apenas avanza.",
+    "alt": "Vista hacia el fondo del pozo de una mina: las capas de carbón brillan en sus grietas entre vigas de acero y cables"
+   },
+   {
+    "id": "dust",
+    "name": "Polvo de carbón",
+    "t": "Ocho trozos de antracita a la luz de dos lámparas, uno por pista. La nota brilla en las grietas de su trozo y le sacude el polvo. Sin el bombo el polvo se posa en una escombrera; con el bombo vuelve a levantarse.",
+    "alt": "Trozos de antracita con luz de colores en las grietas, rodeados de polvo de carbón"
+   },
+   {
+    "id": "towns",
+    "name": "Ciudades",
+    "t": "Las luces de la estepa de noche escriben [las ciudades de la región de Donetsk](story) que dan nombre a los sonidos de Terykons. Toretsk es siempre la pista `D2`, la de la caja.",
+    "alt": "La estepa de noche, luces que escriben Toretsk, Mariupol, Vuhledar, Chasiv Yar"
+   }
+  ]
+ },
+ "keys": {
+  "h": "Teclas del ordenador",
+  "list": [
+   [
+    "← →",
+    "Otra escena. Cambia en el primer tiempo del compás."
+   ],
+   [
+    "A",
+    "Las escenas cambian solas: cada 16 compases o con el bombo que vuelve tras un corte."
+   ],
+   [
+    "1–6",
+    "Las canciones del firmware."
+   ],
+   [
+    "Espacio",
+    "Pausa, mientras suena una canción."
+   ],
+   [
+    "M",
+    "Toda la imagen en ámbar."
+   ],
+   [
+    "F",
+    "Pantalla completa."
+   ]
+  ]
+ },
+ "light": {
+  "h": "La luz parpadea",
+  "t": "La imagen destella con el bombo y los charles. Si el parpadeo te hace daño, no pongas música aquí. La opción de reducir el movimiento de tu sistema calma la cámara, no la luz."
+ }
+}

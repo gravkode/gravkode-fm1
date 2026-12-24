@@ -1,0 +1,36 @@
+/* the visuals: the stage on the first screen (stage/*.js), its panel over it, its scenes' pictures */
+.sg { position: relative; display: grid; min-height: max(600px, calc(100svh - 69px)); background: #05070d; overflow: hidden; }
+body:has(#tk-also:not([hidden])) .sg { min-height: max(600px, calc(100svh - 125px)); }                /* (with the bar of the other language over it) */
+.sg > canvas, .sg > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+.sg-ui { position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding-top: 30px; padding-bottom: clamp(34px, 5vh, 60px); transition: opacity .5s; pointer-events: none; }
+.sg-ui .wrap > * { pointer-events: auto; }
+.sg.away .sg-ui { opacity: 0; } .sg.away .sg-ui .wrap > * { pointer-events: none; } .sg.away { cursor: none; }
+.sg h1 { font-size: clamp(38px, 5.4vw, 76px); text-shadow: 0 2px 30px rgba(0, 0, 0, .6); }
+.sg .lead { max-width: 36em; margin: 12px 0 22px; color: #f1e8d6; text-shadow: 0 1px 12px rgba(0, 0, 0, .85); }
+.sg.on h1, .sg.on .lead { display: none; }
+.sg-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.sg-row + .sg-row { margin-top: 10px; }
+.sg-row button, .sg-row select { min-height: 44px; padding: 0 16px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 10px; background: rgba(11, 10, 12, .74); color: var(--cream); font: 600 17px/1.2 var(--head); cursor: pointer; }
+.sg-row button:hover, .sg-row select:hover { border-color: var(--amber); }
+.sg-row button[aria-pressed=true] { border-color: var(--amber); color: var(--amber); }
+.sg-row .go, .sg-row .go:hover { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+.sg-row select { max-width: 100%; }
+.sg-say { min-height: 1.5em; margin: 14px 0 0; color: var(--cream); text-shadow: 0 1px 12px rgba(0, 0, 0, .85); }
+.sg:fullscreen { min-height: 100%; }
+body:has(.tk-consent) .sg:not(:fullscreen) .sg-ui { padding-bottom: 136px; }           /* (the question about analytics stands at the window's foot) */
+.sg.none .sg-ui { background: linear-gradient(transparent 20%, rgba(7, 8, 12, .8)); }
+.sg-notes p { font-size: 18px; }
+.sg-notes:not(#light) { padding-top: clamp(0px, 5vw, 64px); }
+.sg-shot { display: block; }
+.sg-shot img { display: block; width: 100%; height: auto; border-radius: 6px; background: #100e12; }
+a.sg-shot:hover img { outline: 3px solid var(--amber); }
+.sg-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px) clamp(22px, 3vw, 44px); }
+.sg-cards h3 { margin: 18px 0 8px; }
+.sg-keys { margin: 26px 0 0; }
+.sg-keys > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 0 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+.sg-keys dt, .sg-keys dd { margin: 0; }
+@media (max-width: 960px) { .sg { min-height: max(600px, calc(100svh - 61px)); } body:has(#tk-also:not([hidden])) .sg { min-height: max(600px, calc(100svh - 117px)); } }
+@media (max-width: 880px) { .sg-notes:not(#light) { padding-top: 0; } }
+@media (max-width: 700px) { .sg-cards { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .sg-row { gap: 8px; } .sg-row button, .sg-row select { flex: 1 1 auto; padding: 0 12px; } .sg-row .go, .sg-row select { flex-basis: 100%; } .sg .lead { font-size: 18px; margin-bottom: 16px; } body:has(.tk-consent) .sg:not(:fullscreen) .sg-ui { padding-bottom: 190px; } }
+@media (prefers-reduced-motion: reduce) { .sg-ui { transition: none; } }

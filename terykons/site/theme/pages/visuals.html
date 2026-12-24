@@ -1,0 +1,36 @@
+<section class="sg" id="stage">
+  <canvas id="sg-cv" aria-hidden="true"></canvas>
+  <div class="sg-ui"><div class="wrap">
+    <h1>{{title}}</h1>
+    <p class="lead">{{lead}}</p>
+    <div class="sg-row" role="group" aria-label="{{@ui.scenes}}">{{#cards}}<button type="button" data-scene="{{&id}}" aria-pressed="false">{{name}}</button>{{/cards}}<button type="button" id="sg-auto" aria-pressed="false">{{ui.auto}}</button></div>
+    <div class="sg-row sg-main">
+      <button type="button" class="go" id="sg-midi">{{ui.midi}}</button>
+      <select id="sg-song" aria-label="{{@ui.pick}}"><option value="">{{@ui.pick}}</option>{{#songs}}<option value="{{&id}}">{{&label}}</option>{{/songs}}</select>
+      <button type="button" id="sg-play" hidden></button>
+      <button type="button" id="sg-mono" aria-pressed="false">{{ui.mono}}</button>
+      <button type="button" id="sg-full">{{ui.full}}</button>
+    </div>
+    <p class="sg-say" id="sg-say" role="status"></p>
+  </div></div>
+  <script type="application/json" id="sg-data">{{&say}}</script>
+</section>
+
+<section class="sec" id="how"><div class="wrap">
+  <div class="split top">
+    <div class="stack"><h2>{{how.h}}</h2><ol class="steps">{{#how.steps}}<li>{{.}}</li>{{/how.steps}}</ol></div>
+    <div class="stack sg-notes">{{#how.t}}<p>{{.}}</p>{{/how.t}}</div>
+  </div>
+</div></section>
+
+<section class="sec seam" id="scenes"><div class="wrap">
+  <div class="intro"><h2>{{scenes.h}}</h2><p class="lead">{{scenes.t}}</p></div>
+  <div class="sg-cards">{{#cards}}<article><a class="sg-shot" href="?scene={{&id}}" data-go="{{&id}}">{{&shot}}</a><h3>{{name}}</h3><p>{{t}}</p></article>{{/cards}}</div>
+</div></section>
+
+<section class="sec" id="keys"><div class="wrap">
+  <div class="split top">
+    <div class="stack"><h2>{{keys.h}}</h2><dl class="sg-keys">{{#keys_list}}<div><dt><kbd>{{&k}}</kbd></dt><dd>{{t}}</dd></div>{{/keys_list}}</dl></div>
+    <div class="stack sg-notes" id="light"><h2>{{light.h}}</h2><p>{{light.t}}</p></div>
+  </div>
+</div></section>

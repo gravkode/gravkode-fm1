@@ -7,7 +7,7 @@
  "google": "google3d89a9a979e0b6cc",
  "menu": [
   {"id": "instrument", "items": ["features", "engines", "live", "song", "link", "usb"]},
-  {"id": "listen", "items": ["music", "packs", "story"]},
+  {"id": "listen", "items": ["music", "visuals", "packs", "story"]},
   {"id": "learn", "items": ["docs", "guide", "academy", "changelog"]},
   {"id": "tools", "items": ["install", "emu", "companion", "wifi"]}
  ],
@@ -20,6 +20,7 @@
   {"id": "link", "path": "link/"},
   {"id": "usb", "path": "usb/"},
   {"id": "music", "path": "music/"},
+  {"id": "visuals", "path": "visuals/", "card": "stage/shots/flight.jpg"},
   {"id": "packs", "path": "packs/"},
   {"id": "story", "path": "story/", "card": "snow"},
   {"id": "docs", "path": "docs/"},

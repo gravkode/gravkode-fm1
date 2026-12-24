@@ -32,8 +32,8 @@ def head(site, page, lang, here, title, description, langs, image=None):
         x = langs.get(site.conf['x_default']) or langs.get(site.default)
         out.append(f'<link rel="alternate" hreflang="x-default" href="{url}{x}">')
     q = lambda t: html.escape(t, quote=True)
-    own = site.pages.get(page, {}).get('card')      # (a page's own picture for the card: a photo of photos/)
-    card = url + (image or (site.asset(HERE / 'photos' / f'{own}.jpg', 'photos') if own else site.asset(APP / 'docs/img/card.png', 'img')))
+    own = site.pages.get(page, {}).get('card')      # (a page's own picture for the card: a photo of photos/, or a file's path)
+    card = url + (image or (site.asset(HERE / own, 'stage') if own and '/' in own else site.asset(HERE / 'photos' / f'{own}.jpg', 'photos') if own else site.asset(APP / 'docs/img/card.png', 'img')))
     out += ['<meta property="og:type" content="website">', '<meta property="og:site_name" content="Terykons">', f'<meta property="og:title" content="{q(title)}">',
             f'<meta property="og:description" content="{q(description)}">', f'<meta property="og:url" content="{me}">', f'<meta property="og:image" content="{card}">',
             *(['<meta property="og:image:width" content="{}">\n<meta property="og:image:height" content="{}">'.format(*seo.size(site.copied[card[len(url):]]))] if card[len(url):] in site.copied else []),
@@ -69,7 +69,7 @@ def put(site, path, lang, langs, page, title, description, main, more=None, robo
     return ctx
 
 
-SCRIPTS = {'home': ['hero.js', 'widgets.js'], 'music': ['player.js'], 'packs': ['player.js'], 'docs': ['search.js'], 'faq': [], 'link': ['widgets.js'], 'live': ['widgets.js'], 'song': ['widgets.js'], 'usb': ['widgets.js'],
+SCRIPTS = {'home': ['hero.js', 'widgets.js'], 'music': ['player.js'], 'visuals': [f'stage/{n}.js' for n in ('music', 'stage', 'flight', 'shaft', 'dust', 'towns', 'page')], 'packs': ['player.js'], 'docs': ['search.js'], 'faq': [], 'link': ['widgets.js'], 'live': ['widgets.js'], 'song': ['widgets.js'], 'usb': ['widgets.js'],
            'signal': ['widgets.js'], 'panel': ['widgets.js'], 'sequencer': ['widgets.js'], 'engines': ['engines.js'], 'features': [], 'guide': [], 'academy': ['academy.js']}
 
 
@@ -80,6 +80,8 @@ def make(site):
     for f in sorted(THEME.glob('*.js')):
         if f.name not in ('also.js', 'consent.js', 'tool.js'):
             site.theme_file(f.name)
+    for f in sorted((HERE / 'stage').glob('*.js')):
+        site.theme_file(f'stage/{f.name}', f.read_text(encoding='utf-8'))
     site.theme_file('icon.svg')
     site.theme_file('consent.js', consent(site))
     docs.plan(site)

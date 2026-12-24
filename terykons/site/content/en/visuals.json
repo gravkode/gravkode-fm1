@@ -1,0 +1,98 @@
+{
+ "title": "Visuals for the FM-1",
+ "seo": "Visuals for the M-VAVE FM-1 synth, in the browser",
+ "description": "Four full-screen scenes drawn by the notes of the FM-1: terricons, a mine shaft, coal dust and the towns of Donetsk region. Chrome or Edge, a USB cable, a projector.",
+ "lead": "Four scenes for a full screen or a projector. The notes of the FM-1 draw them, and each track moves something of its own. No synth at hand? Play a song from the firmware.",
+ "ui": {
+  "midi": "Connect the FM-1",
+  "pick": "A song without the synth",
+  "mono": "Amber",
+  "full": "Full screen",
+  "play": "Play",
+  "pause": "Pause",
+  "auto": "By themselves",
+  "scenes": "Scenes",
+  "ok": "The FM-1 is connected. Press PLAY on it, or play its keys.",
+  "none": "No FM-1 in sight. Plug it in over USB, the page will find it by itself.",
+  "no": "This browser has no MIDI. Open the page in Chrome or Edge.",
+  "denied": "The browser was not allowed to use MIDI. Allow it for this page in the site settings.",
+  "bad": "The song did not load.",
+  "gl": "These scenes need WebGL 2, and the browser does not give it."
+ },
+ "how": {
+  "h": "Connecting the FM-1",
+  "steps": [
+   "Connect the FM-1 to a computer with a USB cable that carries data, not only power.",
+   "Open this page in Chrome or Edge, press Connect the FM-1 and allow MIDI.",
+   "Move the window to the projector, press Full screen and start a pattern with [[PLAY]]."
+  ],
+  "t": [
+   "The page listens to MIDI: notes, tempo, start and stop. It takes no sound, so the sound goes wherever you have sent it.",
+   "The tracks belong on channels 1 to 8, and `CLOCK` on `OUT` or `IN+OUT`. A new FM-1 is set that way; look in [[GLO]] on its `MIDI` page.",
+   "The songs from the firmware play without the synth, in any browser that has WebGL 2."
+  ]
+ },
+ "scenes": {
+  "h": "Four scenes",
+  "t": "Press a picture and its scene comes on.",
+  "list": [
+   {
+    "id": "flight",
+    "name": "Flight over the terricons",
+    "t": "A lake at night, and on its shores a spoil heap for each track. A note runs down its slopes as light, the bass rocks the water, the kick rolls a wave through the ground. When the kick stops, the camera climbs above the heaps.",
+    "alt": "Spoil heaps in different colours over a lake at night, a yellow ribbon and the moon in the sky"
+   },
+   {
+    "id": "shaft",
+    "name": "Down the shaft",
+    "t": "The cage goes down, and a seam of coal passes it on every beat. A note burns in the cracks of its track's seam, the bass runs along the ropes, the hi-hats strike sparks. Without the kick the cage barely moves.",
+    "alt": "Looking down a mine shaft: seams of coal glow in their cracks between steel beams and ropes"
+   },
+   {
+    "id": "dust",
+    "name": "Coal dust",
+    "t": "Eight lumps of anthracite in the light of two lamps, one for each track. A note glows in the cracks of its lump and knocks the dust off it. Without the kick the dust settles into a spoil heap, and the kick throws it up again.",
+    "alt": "Lumps of anthracite with coloured light in their cracks, coal dust all round"
+   },
+   {
+    "id": "towns",
+    "name": "Towns",
+    "t": "Lights on the steppe at night spell [the towns of the Donetsk region](story) that the sounds of Terykons are named after. Toretsk is always track `D2`, where the snare is.",
+    "alt": "The steppe at night, lights spelling Toretsk, Mariupol, Vuhledar, Chasiv Yar"
+   }
+  ]
+ },
+ "keys": {
+  "h": "Keys on the computer",
+  "list": [
+   [
+    "← →",
+    "Another scene. It changes on the first beat of a bar."
+   ],
+   [
+    "A",
+    "The scenes change by themselves: every 16 bars, or on the kick that comes back after a break."
+   ],
+   [
+    "1–6",
+    "The songs from the firmware."
+   ],
+   [
+    "Space",
+    "Pause, while a song plays."
+   ],
+   [
+    "M",
+    "The whole picture in amber."
+   ],
+   [
+    "F",
+    "Full screen."
+   ]
+  ]
+ },
+ "light": {
+  "h": "The light flashes",
+  "t": "The picture flashes with the kick and the hi-hats. If flashing light is bad for you, do not start the music here. Reduced motion in your system settings calms the camera, not the light."
+ }
+}

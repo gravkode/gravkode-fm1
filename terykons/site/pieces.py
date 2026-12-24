@@ -6,6 +6,7 @@ and ffmpeg:
     pieces.py facts [--test]      plays the styles of terykons/music/factory.json, each one's demo and its whole song, into audio/ID.mp3 and
                                   audio/ID-song.mp3, and writes to content/pieces.json what they are: tempo, length, engines, what the
                                   sequencer does, the effect's and the master's settings, the loudness, the shape of the wave
+    pieces.py notes               what the FM-1 sends over MIDI while each song plays, for the stage (stage/): stage/notes/ID.json
     pieces.py compare             the comparisons ("the same with and without"), brought to the same loudness: audio/cmp-*.mp3; the
                                   demos of 1.6 beside the present ones need terykons/music/out-1/STYLE-orig.wav (else they stay)
 
@@ -121,6 +122,42 @@ def write(d):
         if f.name not in asked:
             f.unlink()
             print('gone:', f.name)
+
+
+# ------------------------------------------------------------------------------------------- the notes, for the stage
+PRESS = 3                               # ms from a note on MIDI to its sound in the recording (measured on the kicks and hats of three demos)
+
+
+def notes(o):
+    """stage/notes/ID.json: what the FM-1 sends over MIDI while the song of audio/ID-song.mp3 plays, as the simulator logs it: [ms into the sound,
+    track 0..7, note, velocity, ms it is held], and the bars' length. The sound itself is not made again"""
+    to = HERE / 'stage' / 'notes'
+    to.mkdir(parents=True, exist_ok=True)
+
+    def one(x):
+        name, song = x
+        with tempfile.TemporaryDirectory() as tmp:
+            studio.render(song, tmp, fast=True)
+            log = (Path(tmp) / 'midi_out.txt').read_text().splitlines()
+        rows = [(int(l.split(' ms: ')[0]), *(int(v, 16) for v in l.split(' ms: ')[1].split()[:3])) for l in log if ' ms: ' in l]
+        start = next(r[0] for r in rows if r[1] == 0xFA) - PRESS          # (the recording begins as PLAY is pressed)
+        out, on = [], {}
+        for ms, st, a, b in rows:
+            t, kind = st & 15, st & 0xF0
+            if st < 0xF0 and t < 8 and kind in (0x80, 0x90) and ms >= start:
+                if (t, a) in on:                # (its end, or struck again before it)
+                    e = on.pop((t, a))
+                    e[4] = ms - start - e[0]
+                if kind == 0x90 and b:
+                    on[t, a] = e = [ms - start, t, a, b, 200]
+                    out.append(e)
+        bpm = song.patterns[song.song.rows[0].pattern].bpm
+        (to / f'{ident(name)}.json').write_text(json.dumps(dict(id=ident(name), style=name, title=song.title, bpm=bpm, file=f'{ident(name)}-song.mp3', notes=out), separators=(',', ':')) + '\n')
+        return f'{ident(name):12} {bpm} BPM, {len(out)} notes, tracks ' + ' '.join(str(sum(e[1] == t for e in out)) for t in range(8)) + f', to {out[-1][0] / 1000:.1f} s'
+
+    with ThreadPoolExecutor(4) as pool:
+        for l in pool.map(one, [(name, song) for name, (_, song) in factory().items()]):
+            print(l)
 
 
 # ------------------------------------------------------------------------------------------- the comparisons
@@ -248,10 +285,10 @@ def compare(o):
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('what', choices=['facts', 'compare'])
+    a.add_argument('what', choices=['facts', 'compare', 'notes'])
     a.add_argument('--test', action='store_true')
     o = a.parse_args()
-    {'facts': facts, 'compare': compare}[o.what](o)
+    {'facts': facts, 'compare': compare, 'notes': notes}[o.what](o)
 
 
 if __name__ == '__main__':

@@ -67,7 +67,7 @@ def day(site, files):
     return max((site.days.get(f.relative_to(ROOT).as_posix(), '') for f in files), default='')
 
 
-SOURCES = {'home': ['content/changelog.json'], 'engines': [DOCS / 'data/engines.json', DOCS / 'content/words/engines.json'], 'music': ['content/pieces.json'], 'packs': ['content/packs.json', DOCS / 'data/presets.json'],
+SOURCES = {'home': ['content/changelog.json'], 'engines': [DOCS / 'data/engines.json', DOCS / 'content/words/engines.json'], 'music': ['content/pieces.json'], 'visuals': [*sorted((HERE / 'stage').glob('*.js'))], 'packs': ['content/packs.json', DOCS / 'data/presets.json'],
            'story': ['photos/photos.json'], 'midi': [DOCS / 'data/midi.json'], 'panel': [DOCS / 'data/controls.json', DOCS / 'content/words/shortcuts.json'], 'signal': [DOCS / 'data/params.json'], 'changelog': ['content/changelog.json']}
 
 
@@ -192,7 +192,7 @@ def llms(site):
     item = lambda t, p, d='': f'- [{t}]({u}{p})' + (f': {d}' if d else '')
     out = [plain_facts(site, (HERE / 'llms.md').read_text(encoding='utf-8')).rstrip(), '']
     page = lambda i: item(plain(site.words(l, i)['title']), site.path(i, l), plain(site.words(l, i)['description']))
-    for h, ids in (('The instrument', ['features', 'engines', 'live', 'song', 'link', 'usb', 'music', 'packs']), ('Help', ['faq', 'trouble', 'midi', 'panel', 'signal', 'sequencer'])):
+    for h, ids in (('The instrument', ['features', 'engines', 'live', 'song', 'link', 'usb', 'music', 'visuals', 'packs']), ('Help', ['faq', 'trouble', 'midi', 'panel', 'signal', 'sequencer'])):
         out += [f'## {h}', '', *map(page, ids), '']
     tools = {t: load(CONTENT / l / 'tools' / f'{t}.json') for t in site.tools}
     out += ['## In the browser', '', *(item(w['title'].removesuffix(' · Terykons').removesuffix(' · Companion'), site.tools[t], w['description']) for t, w in tools.items()), '']
