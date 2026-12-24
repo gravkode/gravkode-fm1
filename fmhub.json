@@ -6,6 +6,6 @@
   "cheat": "https://gravkode.github.io/gravkode-fm1/docs/pdf/Terykons_Cheat_Sheet_EN.pdf",
   "image": "terykons/docs/img/card.png",
   "color": "#1EC4AA",
-  "sounds": "licensed: Mutable Instruments Plaits' wavetables, speech data and 6-op FM banks, MIT; the factory sounds, demos, songs, the site's recordings of the firmware and TERYKONS words own",
+  "sounds": "licensed: Mutable Instruments Plaits' wavetables, speech data and 6-op FM banks, MIT, and the TERYKONS words, spliced from that speech data; the factory sounds, demos, songs and the site's recordings of the firmware own",
   "verify": "hub-f5c603c2"
 }
