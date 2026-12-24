@@ -41,6 +41,6 @@ Patterns, songs, sounds, LIVE and settings load as before. Going back to 1.8.0 l
 
 Build **68762711**. The image is 564,404 bytes of the 597,948 the app has, 288 more than 1.8.0; the free SRAM is the same, 13,792 bytes including the 4,096-byte reserve. The simulator passed 123 scripts, one of them new and only about these buttons, 382 checks of the control map and the Academy's 60 lessons.
 
-This version was tested in the simulator only and has not been run on an FM-1 yet. The sound engine, the storage and the installer are those of 1.8.0, which was.
+Run on an FM-1 with the Puya flash on 2026-12-24, after the release: installed over 1.8.0 with every pattern, the song and the settings unchanged, over M-VAVE's stock V16 and over LOOM-8 0.43, and from it the stock V16 and LOOM-8 0.43 installed again. The buttons turned the pages as written above, also while it played, with no crash in the log. The stock firmware and LOOM-8 erase patterns: keep yours as files with the companion page first.
 
 [Install](https://gravkode.github.io/gravkode-fm1/install/) · [Manual, Quick Start and cheat sheet](https://gravkode.github.io/gravkode-fm1/en/docs/) · [Academy](https://gravkode.github.io/gravkode-fm1/en/academy/) · [Packs](https://gravkode.github.io/gravkode-fm1/en/packs/) · [Посібник українською](https://gravkode.github.io/gravkode-fm1/docs/) · [1.8.0](https://github.com/gravkode/gravkode-fm1/releases/tag/v1.8.0)

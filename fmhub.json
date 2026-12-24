@@ -1,10 +1,10 @@
 {
-  "what": "Four synth tracks on all 24 Mutable Instruments Plaits engines and four drum tracks, a 64-step sequencer with parameter locks, conditions, slides and chains, drive, unison and filters on every synth, Beads' reverb and an echo, and USB audio with every track on its own channel.",
+  "what": "Four synth tracks on all 24 Mutable Instruments Plaits engines and four drum tracks. A 64-step sequencer with parameter locks and songs, two scenes to morph between live, drive, filters, Beads' reverb and an echo. Ableton Link over USB or Wi-Fi, USB audio with every track on its own channel.",
   "author": "GRAVCODE",
   "kinds": ["groove"],
   "play": "https://gravkode.github.io/gravkode-fm1/emu/",
-  "cheat": "https://gravkode.github.io/gravkode-fm1/manual/",
+  "cheat": "https://gravkode.github.io/gravkode-fm1/docs/pdf/Terykons_Cheat_Sheet_EN.pdf",
   "image": "terykons/docs/img/card.png",
   "color": "#1EC4AA",
-  "sounds": "licensed: Mutable Instruments Plaits' wavetables, speech data and 6-op FM banks, MIT; the factory sounds, demos and TERYKONS words own"
+  "sounds": "licensed: Mutable Instruments Plaits' wavetables, speech data and 6-op FM banks, MIT; the factory sounds, demos, songs, the site's recordings of the firmware and TERYKONS words own"
 }
