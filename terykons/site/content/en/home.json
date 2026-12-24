@@ -48,7 +48,7 @@
    {"s": "master", "t": "MASTER: the miner and his lamp"}, {"s": "random", "t": "RANDOM varies the notes as far as you turn it"}, {"s": "show", "t": "A show that follows the music"}, {"s": "theme", "t": "The screen's colour is yours"}
   ]
  },
- "visuals": {"h": "And a screen as big as a wall", "t": "The visuals draw what the FM-1 plays: spoil heaps, a mine shaft, coal dust and the towns of the Donetsk region. All it takes is a browser and the same USB cable; then put it on a projector.", "b": "Open the visuals"},
+ "visuals": {"h": "And a screen as big as a wall", "t": "The visuals draw what the FM-1 plays: spoil heaps, a mine shaft and coal dust. All it takes is a browser and the same USB cable; then put it on a projector.", "b": "Open the visuals"},
  "story": {"from": "I am from Toretsk. The story of these names", "h": "Towns you can hear", "t": "The sounds of Terykons carry the names of towns and villages of the Donetsk region. Its author is from Toretsk, which the Russian army destroyed. Here is the story of those names, with photos.", "b": "Read the story", "alt": "Toretsk from the air: empty tower blocks under snow, white spoil heaps on the horizon", "cap": "Toretsk, March 2025.", "photo": "Photo:"},
  "inst": {
   "h": "Installed from the browser",

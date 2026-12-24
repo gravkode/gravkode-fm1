@@ -69,7 +69,7 @@ def put(site, path, lang, langs, page, title, description, main, more=None, robo
     return ctx
 
 
-SCRIPTS = {'home': ['hero.js', 'widgets.js'], 'music': ['player.js'], 'visuals': [f'stage/{n}.js' for n in ('music', 'stage', 'flight', 'shaft', 'dust', 'towns', 'page')], 'packs': ['player.js'], 'docs': ['search.js'], 'faq': [], 'link': ['widgets.js'], 'live': ['widgets.js'], 'song': ['widgets.js'], 'usb': ['widgets.js'],
+SCRIPTS = {'home': ['hero.js', 'widgets.js'], 'music': ['player.js'], 'visuals': [f'stage/{n}.js' for n in ('music', 'stage', 'flight', 'shaft', 'dust', 'page')], 'packs': ['player.js'], 'docs': ['search.js'], 'faq': [], 'link': ['widgets.js'], 'live': ['widgets.js'], 'song': ['widgets.js'], 'usb': ['widgets.js'],
            'signal': ['widgets.js'], 'panel': ['widgets.js'], 'sequencer': ['widgets.js'], 'engines': ['engines.js'], 'features': [], 'guide': [], 'academy': ['academy.js']}
 
 
@@ -80,8 +80,8 @@ def make(site):
     for f in sorted(THEME.glob('*.js')):
         if f.name not in ('also.js', 'consent.js', 'tool.js'):
             site.theme_file(f.name)
-    for f in sorted((HERE / 'stage').glob('*.js')):
-        site.theme_file(f'stage/{f.name}', f.read_text(encoding='utf-8'))
+    for f in SCRIPTS['visuals']:                    # (stage/towns.js waits: the scene is off the page for now)
+        site.theme_file(f, (HERE / f).read_text(encoding='utf-8'))
     site.theme_file('icon.svg')
     site.theme_file('consent.js', consent(site))
     docs.plan(site)

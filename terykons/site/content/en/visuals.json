@@ -1,8 +1,8 @@
 {
  "title": "Visuals for the FM-1",
  "seo": "Visuals for the M-VAVE FM-1 synth, in the browser",
- "description": "Four full-screen scenes drawn by the notes of the FM-1: terricons, a mine shaft, coal dust and the towns of Donetsk region. Chrome or Edge, a USB cable, a projector.",
- "lead": "Four scenes for a full screen or a projector. The notes of the FM-1 draw them, and each track moves something of its own. No synth at hand? Play a song from the firmware.",
+ "description": "Three full-screen scenes drawn by the notes of the FM-1: terricons, a mine shaft and coal dust. Chrome or Edge, a USB cable, a projector.",
+ "lead": "Three scenes for a full screen or a projector. The notes of the FM-1 draw them, and each track moves something of its own. No synth at hand? Play a song from the firmware.",
  "ui": {
   "midi": "Connect the FM-1",
   "pick": "A song without the synth",
@@ -33,7 +33,7 @@
   ]
  },
  "scenes": {
-  "h": "Four scenes",
+  "h": "Three scenes",
   "t": "Press a picture and its scene comes on.",
   "list": [
    {
@@ -53,12 +53,6 @@
     "name": "Coal dust",
     "t": "Eight lumps of anthracite in the light of two lamps, one for each track. A note glows in the cracks of its lump and knocks the dust off it. Without the kick the dust settles into a spoil heap, and the kick throws it up again.",
     "alt": "Lumps of anthracite with coloured light in their cracks, coal dust all round"
-   },
-   {
-    "id": "towns",
-    "name": "Towns",
-    "t": "Lights on the steppe at night spell [the towns of the Donetsk region](story) that the sounds of Terykons are named after. Toretsk is always track `D2`, where the snare is.",
-    "alt": "The steppe at night, lights spelling Toretsk, Mariupol, Vuhledar, Chasiv Yar"
    }
   ]
  },

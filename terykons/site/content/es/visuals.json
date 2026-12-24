@@ -1,8 +1,8 @@
 {
  "title": "Visuales para el FM-1",
  "seo": "Visuales para el sintetizador M-VAVE FM-1, en el navegador",
- "description": "Cuatro escenas a pantalla completa que dibujan las notas del FM-1: escombreras, una mina, polvo de carbón y ciudades de Donetsk. Chrome o Edge, USB y proyector.",
- "lead": "Cuatro escenas para la pantalla completa o un proyector. Las dibujan las notas del FM-1 y cada pista mueve algo suyo. ¿No tienes el sinte a mano? Pon una canción del firmware.",
+ "description": "Tres escenas a pantalla completa que dibujan las notas del FM-1: escombreras, una mina y polvo de carbón. Chrome o Edge, un cable USB y un proyector.",
+ "lead": "Tres escenas para la pantalla completa o un proyector. Las dibujan las notas del FM-1 y cada pista mueve algo suyo. ¿No tienes el sinte a mano? Pon una canción del firmware.",
  "ui": {
   "midi": "Conectar el FM-1",
   "pick": "Una canción sin el sinte",
@@ -33,7 +33,7 @@
   ]
  },
  "scenes": {
-  "h": "Cuatro escenas",
+  "h": "Tres escenas",
   "t": "Pulsa una imagen y se enciende su escena.",
   "list": [
    {
@@ -53,12 +53,6 @@
     "name": "Polvo de carbón",
     "t": "Ocho trozos de antracita a la luz de dos lámparas, uno por pista. La nota brilla en las grietas de su trozo y le sacude el polvo. Sin el bombo el polvo se posa en una escombrera; con el bombo vuelve a levantarse.",
     "alt": "Trozos de antracita con luz de colores en las grietas, rodeados de polvo de carbón"
-   },
-   {
-    "id": "towns",
-    "name": "Ciudades",
-    "t": "Las luces de la estepa de noche escriben [las ciudades de la región de Donetsk](story) que dan nombre a los sonidos de Terykons. Toretsk es siempre la pista `D2`, la de la caja.",
-    "alt": "La estepa de noche, luces que escriben Toretsk, Mariupol, Vuhledar, Chasiv Yar"
    }
   ]
  },

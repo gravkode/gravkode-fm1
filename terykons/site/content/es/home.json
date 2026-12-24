@@ -48,7 +48,7 @@
    {"s": "master", "t": "MASTER: el minero y su lámpara"}, {"s": "random", "t": "RANDOM varía las notas tanto como lo gires"}, {"s": "show", "t": "Un espectáculo que sigue la música"}, {"s": "theme", "t": "El color de la pantalla, a tu gusto"}
   ]
  },
- "visuals": {"h": "Y una pantalla tan grande como una pared", "t": "Los visuales dibujan lo que toca el FM-1: escombreras, una mina, polvo de carbón y las ciudades de la región de Donetsk. Bastan un navegador y el mismo cable USB; luego, al proyector.", "b": "Abrir los visuales"},
+ "visuals": {"h": "Y una pantalla tan grande como una pared", "t": "Los visuales dibujan lo que toca el FM-1: escombreras, una mina y polvo de carbón. Bastan un navegador y el mismo cable USB; luego, al proyector.", "b": "Abrir los visuales"},
  "story": {"from": "Soy de Toretsk. La historia de estos nombres", "h": "Ciudades que suenan", "t": "Los sonidos de Terykons llevan nombres de ciudades y pueblos de la región de Donetsk. Su autor es de Toretsk, que el ejército ruso destruyó. Esta es la historia de esos nombres, con fotos.", "b": "Leer la historia", "alt": "Toretsk desde el aire: bloques vacíos bajo la nieve, escombreras blancas en el horizonte", "cap": "Toretsk, marzo de 2025.", "photo": "Foto:"},
  "inst": {
   "h": "Se instala desde el navegador",
