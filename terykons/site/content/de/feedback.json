@@ -1,0 +1,45 @@
+{
+ "title": "Bug oder Idee",
+ "seo": "Bug oder Idee zu Terykons: Schreib dem Autor",
+ "description": "Du hast einen Bug in der Terykons-Firmware gefunden oder dir fehlt eine Funktion? Schreib dem Autor direkt von hier, ohne Konto.",
+ "lead": "Schreib, was kaputt ist oder was fehlt. Die Nachricht geht direkt an den Autor.",
+ "kind": "Worum es geht",
+ "bug": {
+  "name": "Bug",
+  "ask": "Was ist passiert?",
+  "hint": "Wie man es wiederholt: welche Spur, was man drückt, was passieren soll und was wirklich passiert."
+ },
+ "idea": {
+  "name": "Idee",
+  "ask": "Was fehlt dir?",
+  "hint": "Was du auf dem FM-1 machen willst und was dir dabei jetzt im Weg steht."
+ },
+ "version": "Terykons-Version",
+ "unknown": "Weiß ich nicht",
+ "back": {
+  "ask": "Wohin mit der Antwort",
+  "hint": "E-Mail oder dein Name auf Instagram. Du kannst das Feld leer lassen, dann kommt aber keine Antwort."
+ },
+ "log": {
+  "install": "Das Installationsprotokoll wird mitgeschickt",
+  "crash": "Der Absturzbericht wird mitgeschickt",
+  "drop": "Weglassen"
+ },
+ "send": "Senden",
+ "sending": "Sende…",
+ "done": {
+  "h": "Angekommen",
+  "t": "Danke. Der Autor hat die Nachricht.",
+  "more": "Noch eine schreiben"
+ },
+ "bad": {
+  "empty": "Schreib erst ein paar Worte.",
+  "back": "Das sieht nicht nach einer E-Mail-Adresse oder einem Instagram-Namen aus.",
+  "fail": "Das ging nicht raus. Dein Text ist noch da: Versuch es noch einmal oder schreib über",
+  "busy": "Gerade kommen zu viele Nachrichten. Dein Text ist noch da, versuch es in einer Stunde wieder."
+ },
+ "else": {
+  "t": "Bist du auf GitHub?",
+  "b": "Mach dort ein Issue auf"
+ }
+}

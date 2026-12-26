@@ -197,6 +197,87 @@
    "mistakes": ["El eco no se calla y lo tapa todo. En cinta un `FEEDBACK` de 100 no muere nunca: vuelve a 70.", "Las repeticiones van iguales, como con regla, y nada se balancea. Mira `TIME`: a 1/8 desfila, a 1/8. baila.", "Te entran ganas de añadir notas. Añade antes `FEEDBACK` y mira si te siguen entrando."],
    "more": ["Pon `TIME` en 1/4: las repeticiones se vuelven lentas y pesadas, y el acorde camina junto al bombo. Luego vuelve a poner 1/8. como estaba.", "Un segundo acorde en el paso 11, mi bemol: dos colas se cruzan y forman una melodía que no has tocado.", "Cierra el `CUTOFF` del acorde a 205 y ábrelo despacio. El eco recuerda los golpes oscuros cuando tú ya tocas los brillantes."],
    "takes": {"dry": "Sin eco", "result": "Con eco", "hands": "FEEDBACK a mano"}
+  },
+  "fr": {
+   "title": "Écho dub",
+   "short": "Un accord par mesure. L'écho à 1/8. écrit le reste de la mélodie, et tu en joues avec le feedback.",
+   "goal": "Faire de l'écho un instrument : un seul accord plaqué doit remplir toute une mesure sans toucher ni au kick ni à la basse.",
+   "lead": "Dans le dub, le mixeur et l'écho sont des instruments au même titre que les touches. On ne joue pas plus de notes, on en joue une et on écoute ce que la bande en fait. On pose un sol nu, un kick, un charleston et un seul accord, puis on laisse l'accord entrer dans l'écho.",
+   "result": "C'est le même accord, une fois par mesure. Avec l'écho et la salle, le mix a 5 dB de plus entre 350 et 1400 Hz : ce sont les répétitions qui ont rempli le vide, pas de nouvelles notes. Le kick et la basse sont secs, le bas tient donc fermement debout.",
+   "steps": {
+    "stab": {
+     "h": "Un accord, et un sale",
+     "t": "`CHORDS` avec le preset `I LUHANSKE` : do mineur avec septième, court et sec. Un coup au pas 4, il n'en faut pas plus. `DRIVE` 100 de type `DIRTY` lui donne du grain, pour que la bande ait où s'accrocher."
+    },
+    "ground": {"h": "Le sol", "t": "Le kick profond `W LYMAN` sur chaque temps, un charleston ouvert entre les deux. Écoute comme c'est vide. C'est voulu : on garde la place pour l'écho."},
+    "dry": {
+     "h": "Qui reste hors de l'écho",
+     "t": "`SEND` 0 pour le kick, 15 pour le charleston. Des répétitions du kick changeraient le rythme en bouillie, et celles du charleston ne sont que du bruit bon marché. Seul l'accord part dans l'écho, avec son `SEND` à 100. Les niveaux descendent aussi, kick à 84, charleston à 50, parce qu'ici c'est l'accord qui mène."
+    },
+    "echo": {
+     "h": "Un écho à 1/8.",
+     "t": "`AMOUNT` 100 : la première répétition est aussi forte que le coup. `TIME` est déjà à 1/8., soit trois pas. L'accord du pas 4 répond sur 7, 10, 13 et 16, chaque fois à un nouvel endroit par rapport au kick. `FEEDBACK` 70 : chaque répétition perd 3,7 dB, et on en entend une dizaine.",
+     "tip": "Compte les pas : trois et quatre ne se retrouvent qu'au bout de douze. C'est pour ça qu'un écho à 1/8. fait tanguer le rythme, et qu'un écho à 1/4 marche au pas avec le kick."
+    },
+    "tape": {
+     "h": "Vieille bande et salle sombre",
+     "t": "`QUALITY` `DIRTY` : chaque répétition est plus sombre que la précédente et flotte un peu. Ensuite, la salle. Sur le FM-1, elle vient après l'écho, chaque répétition reçoit donc sa propre queue. `AMOUNT` 50, `TIME` 65, `TONE` 45 : les coups se fondent dans le brouillard."
+    },
+    "bass": {
+     "h": "Une basse qui sait se taire",
+     "t": "Trois notes, toutes des do, aux pas 7, 8 et 15. Dans le dub, la basse joue des réponses, avec du silence entre elles. `SEND` 0 : aucune répétition dans le bas."
+    },
+    "hands": {
+     "h": "Joue de l'écho",
+     "t": "Monte lentement `FEEDBACK` à 92. Les répétitions ne s'éteignent presque plus, elles s'empilent, et tout grandit tout seul. Au bout de deux mesures, reviens à 70, et la vague se retire. C'est ça, le dub ; le reste était de la préparation."
+    },
+    "loud": {
+     "h": "Un peu de chaleur",
+     "t": "Le `DRIVE` du master à 55 fait griller tout le mix, `WARMTH` 20 laisse son aigu au charleston, `GAIN` +12 remonte le niveau. Ne cours pas après le volume : ce style a besoin de ses silences. Arrête et sauvegarde."
+    }
+   },
+   "mistakes": ["L'écho ne s'arrête jamais et couvre tout. Sur la bande, un `FEEDBACK` de 100 ne meurt pas : reviens à 70.", "Les répétitions tombent droit comme une règle et rien ne tangue. Vérifie `TIME` : à 1/8 ça défile, à 1/8. ça danse.", "Tu as envie d'ajouter des notes. Ajoute d'abord du `FEEDBACK`, et vois si l'envie est encore là."],
+   "more": ["Mets `TIME` à 1/4 : les répétitions deviennent lentes et lourdes, et l'accord marche avec le kick. Puis remets 1/8.", "Un deuxième accord au pas 11, mi bémol : deux queues se croisent et font une mélodie que tu n'as jamais jouée.", "Ferme le `CUTOFF` de l'accord à 205 et ouvre-le lentement. L'écho se souvient encore des coups sombres quand tu en joues déjà des brillants."],
+   "takes": {"dry": "Sans l'écho", "result": "Avec l'écho", "hands": "FEEDBACK à la main"}
+  },
+  "de": {
+   "title": "Dub-Echo",
+   "short": "Ein Akkord pro Takt. Den Rest der Melodie schreibt das Echo auf 1/8., und du spielst es mit dem Feedback.",
+   "goal": "Das Echo zum Instrument machen: Ein einziger Akkord-Stab soll einen ganzen Takt füllen und weder Kick noch Bass berühren.",
+   "lead": "Im Dub sind Mixer und Echo genauso Instrumente wie die Tasten. Statt mehr Noten zu spielen, spielst du eine und hörst, was das Band mit ihr macht. Wir legen einen nackten Boden aus Kick, Hat und einem einzigen Akkord, und dann lassen wir den Akkord ins Echo.",
+   "result": "Es ist derselbe Akkord, einmal pro Takt. Mit Echo und Hall hat der Mix zwischen 350 und 1400 Hz 5 dB mehr: Die Leere haben die Wiederholungen gefüllt, neue Noten kamen nicht dazu. Kick und Bass sind trocken, darum steht unten alles fest.",
+   "steps": {
+    "stab": {
+     "h": "Ein Akkord, und zwar ein dreckiger",
+     "t": "`CHORDS` mit dem Preset `I LUHANSKE`: c-Moll mit Septime, kurz und trocken. Ein Hit auf Step 4, mehr braucht es nicht. `DRIVE` 100 vom Typ `DIRTY` gibt ihm den Sand, an dem das Band später hängen bleibt."
+    },
+    "ground": {"h": "Der Boden", "t": "Die tiefe Kick `W LYMAN` auf jedem Schlag, dazwischen eine offene Hat. Hör, wie leer das ist. So muss es sein: Den Platz halten wir für das Echo frei."},
+    "dry": {
+     "h": "Wer nicht ins Echo geht",
+     "t": "`SEND` 0 für die Kick, 15 für die Hat. Wiederholungen der Kick würden den Rhythmus zu Matsch machen, und Wiederholungen der Hat sind billiger Lärm. Ins Echo geht nur der Akkord, mit `SEND` auf 100. Auch die Pegel gehen runter, Kick 84, Hat 50, denn hier führt der Akkord."
+    },
+    "echo": {
+     "h": "Ein Echo auf 1/8.",
+     "t": "`AMOUNT` 100: Die erste Wiederholung ist so laut wie der Hit. `TIME` steht schon auf 1/8., das sind drei Steps. Der Akkord auf Step 4 antwortet auf 7, 10, 13 und 16, jedes Mal an einer neuen Stelle zur Kick. `FEEDBACK` 70: Jede Wiederholung ist 3,7 dB leiser, und du hörst etwa zehn davon.",
+     "tip": "Zähl die Steps: Drei und vier treffen sich erst nach zwölf. Darum schaukelt ein Echo auf 1/8. den Rhythmus, und eins auf 1/4 marschiert mit der Kick."
+    },
+    "tape": {
+     "h": "Altes Band und dunkler Hall",
+     "t": "`QUALITY` `DIRTY`: Jede Wiederholung ist dunkler als die vorige und schwimmt ein wenig. Dann der Hall. Auf dem FM-1 liegt er hinter dem Echo, also bekommt jede Wiederholung ihre eigene Hallfahne. `AMOUNT` 50, `TIME` 65, `TONE` 45: Die Hits verschwimmen im Nebel."
+    },
+    "bass": {"h": "Ein Bass, der schweigen kann", "t": "Drei Noten, alle C, auf den Steps 7, 8 und 15. Im Dub spielt der Bass Antworten, und dazwischen ist Stille. `SEND` 0: unten keine Wiederholungen."},
+    "hands": {
+     "h": "Jetzt spiel das Echo",
+     "t": "Dreh `FEEDBACK` langsam hoch auf 92. Die Wiederholungen werden kaum noch leiser und stapeln sich, und alles wächst von selbst. Nach zwei Takten zurück auf 70, und die Welle rollt davon. Das ist Dub, der Rest war Vorbereitung."
+    },
+    "loud": {
+     "h": "Ein bisschen Hitze",
+     "t": "`DRIVE` am Master auf 55 röstet den ganzen Mix, `WARMTH` 20 lässt der Hat ihre Höhen, `GAIN` +12 holt den Pegel hoch. Jag nicht der Lautheit nach: Dieser Stil braucht seine Pausen. Halt an und speichere."
+    }
+   },
+   "mistakes": ["Das Echo hört nicht auf und deckt alles zu. Auf Band stirbt ein `FEEDBACK` von 100 nie: Geh zurück auf 70.", "Die Wiederholungen laufen wie mit dem Lineal gezogen, und nichts schaukelt. Schau auf `TIME`: Auf 1/8 marschiert es, auf 1/8. tanzt es.", "Du hast Lust auf mehr Noten. Gib erst mehr `FEEDBACK` und schau, ob du dann noch willst."],
+   "more": ["Stell `TIME` auf 1/4: Die Wiederholungen werden langsam und schwer, und der Akkord läuft neben der Kick her. Dann hol die 1/8. zurück.", "Ein zweiter Akkord auf Step 11, Es: Zwei Echofahnen kreuzen sich und ergeben eine Melodie, die du nie gespielt hast.", "Dreh `CUTOFF` am Akkord zu, bis 205, und öffne ihn langsam. Das Echo erinnert sich noch an die dunklen Hits, wenn du schon helle spielst."],
+   "takes": {"dry": "Ohne Echo", "result": "Mit Echo", "hands": "FEEDBACK von Hand"}
   }
  }
 }

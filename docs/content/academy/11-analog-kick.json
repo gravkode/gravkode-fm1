@@ -220,6 +220,98 @@
    "mistakes": ["El bombo zumba debajo del bajo. Acorta primero `DECAY` y solo después toca el volumen del bajo.", "`DRIVE` a 100 y el bombo se ha quedado plano. La distancia entre el pico y la media cae a 4 dB: eso ya es un zumbido con pausas. Vuelve a 60–70.", "El bajo está en otra tonalidad y el bombo sigue en sol. Dos clics de `TUNE` por cada semitono."],
    "more": ["Pásalo todo a la: `TUNE` −3 y las notas del bajo un tono más arriba.", "Guarda el bombo en una ranura tuya: para el patrón, mantén [[SAVE]] y pulsa la primera tecla blanca. La pantalla dice `PRESET SAVED`.", "Luego gira [[ALGORITHM]] a la derecha: `SYN KICK` conserva tus `TUNE`, `DECAY` y `CLICK`. Pon `TONE` 80 y `SWEEP` 48 y compara: este modelo es más corto y tiene más cuerpo cerca de 100 Hz."],
    "takes": {"body": "El cuerpo desnudo en sol", "kick": "El bombo terminado", "long": "El bajo y una cola larga", "result": "Después de la lección"}
+  },
+  "fr": {
+   "title": "Un kick analogique qui pèse",
+   "short": "Un sinus qui prend un coup : six potards font d'un bourdonnement discret un kick qui porte tout un morceau.",
+   "goal": "Construire un kick sur le modèle `KICK`, du corps tout nu au coup terminé, l'accorder sur sol et faire de la place à la basse.",
+   "lead": "Un kick analogique, c'est simple : un circuit qui résonne sur une note et une poussée qui le met en route. Tout son poids tient dans une seule fréquence grave, donc monter le volume ne suffit pas. Le coup vient d'une hauteur qui bouge, de la saturation et d'un clic bref au début, et chacun a son potard.",
+   "result": "Un kick sur sol, 49 Hz, court, dense, avec un clic qu'on entend même au téléphone. La basse joue une octave au-dessus, à 98 Hz, et seulement quand le kick s'est éteint : chacun a son étage et son moment.",
+   "steps": {
+    "ground": {
+     "h": "Partir de rien",
+     "t": "Le pattern 7, vide, à 128 BPM. `INIT`, c'est le modèle `KICK` sans rien dessus, quatre temps égaux. Laisse-le tourner : au clavier, une percussion sonne à la hauteur de la touche, dans un pattern elle sonne à sa propre note. On l'accorde donc toujours avec le pattern en marche."
+    },
+    "body": {
+     "h": "Le corps nu, sur sa note",
+     "t": "`TUNE` −5, deux crans par demi-ton : c'était un do, 65 Hz, c'est maintenant un sol, 49. Sous 45 Hz, la plupart des enceintes se taisent ; un sol sort encore de presque tout ce qui a un caisson de basses. Puis `PUNCH` et `SWEEP` à zéro. Il reste une poussée molle et un bourdonnement, presque un sinus pur. Personne ne remarquerait ce kick, et c'est pour ça que c'est un bon point de départ."
+    },
+    "punch": {
+     "h": "La frappe",
+     "t": "`PUNCH` 70 projette la hauteur vers le haut au tout premier instant, et le kick prend du coffre : le niveau moyen monte de 13 dB, la crête de 4 seulement. `SWEEP` 60 fait arriver la note d'un peu plus haut, un demi-ton et demi en un dixième de seconde. Le bourdonnement est devenu un coup."
+    },
+    "drive": {
+     "h": "Le poids",
+     "t": "`DRIVE` 70. Les sommets de l'onde sont rabotés et le corps gonfle : 11 dB de plus en moyenne pour 6 dB de crête. Le voilà dense, comme passé par une bonne vieille console.",
+     "tip": "La queue a grandi avec le corps. Retiens-le, on va la retrouver."
+    },
+    "click": {
+     "h": "Le clic",
+     "t": "Au-dessus de 200 Hz, ce kick est presque vide, et un téléphone ne joue rien de plus grave. `CLICK` 50 ajoute un tic bref vers 2 kHz. Sur de grosses enceintes, il te dit à quel instant exact le kick est tombé."
+    },
+    "bass": {
+     "h": "La voisine",
+     "t": "La basse `I MAIORSK` se pose sur sol, une octave au-dessus du kick, et joue la troisième et la quatrième double croche de chaque temps. À la fin, fa et si bémol relancent la boucle. Écoute bien : sous la première note de la basse, le kick bourdonne encore."
+    },
+    "room": {
+     "h": "Combien de temps il vit",
+     "t": "C'est la queue que `DRIVE` a gonflée. Là où la basse entre, elle est 17 dB plus forte que sans saturation. `DECAY` 38 en reprend 14, et le coup reste comme il était."
+    },
+    "mix": {
+     "h": "Mets-le à sa place",
+     "t": "Un charleston entre les temps, `VOL` 80. Descends le kick jusqu'à 58 : après `DRIVE`, il est plus fort que tout le reste réuni. `GAIN` +11 dB rend le volume, maintenant qu'il y a un équilibre à remonter."
+    },
+    "save": {"h": "Sauvegarde", "t": "Arrête et sauvegarde. Ce kick peut te suivre partout : les expériences plus bas montrent comment en faire un preset."}
+   },
+   "mistakes": ["Le kick bourdonne sous la basse. Raccourcis d'abord `DECAY`, et seulement après touche au volume de la basse.", "`DRIVE` est à 100 et le kick est tout plat. L'écart entre crête et moyenne tombe à 4 dB : c'est un bourdonnement avec des pauses. Reviens à 60–70.", "La basse est dans une autre tonalité et le kick est resté sur sol. Deux crans de `TUNE` par demi-ton."],
+   "more": ["Passe tout en la : `TUNE` −3, et les notes de la basse un ton plus haut.", "Enregistre le kick à une place à toi : arrête le pattern, maintiens [[SAVE]] et appuie sur la première touche blanche. L'écran dit `PRESET SAVED`.", "Tourne ensuite [[ALGORITHM]] à droite : `SYN KICK` reprend tes `TUNE`, `DECAY` et `CLICK`. Mets `TONE` 80 et `SWEEP` 48, et compare : ce modèle est plus court et a plus de corps vers 100 Hz."],
+   "takes": {"body": "Le corps nu, sur sol", "kick": "Le kick terminé", "long": "La basse et une longue queue", "result": "Après la leçon"}
+  },
+  "de": {
+   "title": "Eine schwere analoge Kick",
+   "short": "Ein Sinus, der angeschlagen wird: Sechs Regler machen aus einem leisen Brummen eine Kick, die einen Track trägt.",
+   "goal": "Mit dem Modell `KICK` eine Kick bauen, vom nackten Körper bis zum fertigen Schlag, sie auf G stimmen und dem Bass Platz schaffen.",
+   "lead": "Eine analoge Kick ist einfach gebaut: ein Schaltkreis, der auf einem Ton schwingt, und ein Stoß, der ihn in Gang setzt. Ihr ganzes Gewicht steckt in einer einzigen tiefen Frequenz, Lautstärke allein reicht deshalb nicht. Den Schlag machen eine bewegte Tonhöhe, Sättigung und ein kurzer Klick davor, und jedes davon hat seinen eigenen Regler.",
+   "result": "Eine Kick auf G, 49 Hz, kurz, dicht, mit einem Klick, den man auch am Handy hört. Der Bass spielt eine Oktave höher, bei 98 Hz, und erst, wenn die Kick verklungen ist: Jeder hat seine eigene Etage und seine eigene Zeit.",
+   "steps": {
+    "ground": {
+     "h": "Ein sauberer Anfang",
+     "t": "Das leere Pattern 7, 128 BPM. `INIT` ist das Modell `KICK` ohne alles, vier gerade Schläge. Lass es laufen: Eine Taste spielt die Trommel in der Tonhöhe der Taste, ein Pattern spielt sie auf ihrem eigenen Ton. Gestimmt wird eine Trommel deshalb immer im Pattern."
+    },
+    "body": {
+     "h": "Der nackte Körper, auf seinem Ton",
+     "t": "`TUNE` −5, zwei Klicks sind ein Halbton: Vorher war es C, 65 Hz, jetzt ist es G, 49. Unter 45 Hz sind die meisten Lautsprecher schon still, ein G kommt noch aus fast allem, was einen Subwoofer hat. Dann `PUNCH` und `SWEEP` auf null. Übrig bleiben ein weicher Stoß und ein Brummen, fast ein reiner Sinus. Diese Kick würde niemand bemerken, und genau deshalb fängt es sich mit ihr gut an."
+    },
+    "punch": {
+     "h": "Der Punch",
+     "t": "`PUNCH` 70 wirft die Tonhöhe im ersten Moment nach oben, und die Kick bekommt eine Brust: Der mittlere Pegel steigt um 13 dB, die Spitze nur um 4. `SWEEP` 60 führt den Ton von etwas weiter oben heran, anderthalb Halbtöne in einer Zehntelsekunde. Aus dem Brummen ist ein Schlag geworden."
+    },
+    "drive": {
+     "h": "Gewicht",
+     "t": "`DRIVE` 70. Die Kuppen der Welle sind abgeschnitten, der Körper schwillt an: im Mittel 11 dB mehr bei 6 dB mehr Spitze. Jetzt ist sie dicht, als käme sie durch ein gutes altes Mischpult.",
+     "tip": "Mit dem Körper ist auch der Ausklang gewachsen. Merk dir das, es kommt noch einmal wieder."
+    },
+    "click": {
+     "h": "Der Klick",
+     "t": "Über 200 Hz ist diese Kick fast leer, und ein Handy spielt nichts darunter. `CLICK` 50 setzt ein kurzes Ticken bei 2 kHz dazu. Auf großen Boxen sagt es dir genau, wann die Kick gelandet ist."
+    },
+    "bass": {
+     "h": "Der Nachbar",
+     "t": "Der Bass `I MAIORSK` sitzt auf G, eine Oktave über der Kick, und spielt das dritte und vierte Sechzehntel jedes Schlags. Am Ende ziehen F und B den Loop herum. Hör genau hin: Unter der ersten Note des Basses brummt die Kick noch."
+    },
+    "room": {
+     "h": "Wie lange sie lebt",
+     "t": "Das ist der Ausklang, den `DRIVE` aufgeblasen hat. Dort, wo der Bass einsetzt, ist er 17 dB lauter als ohne Sättigung. `DECAY` 38 nimmt 14 davon zurück, und der Schlag bleibt, wie er war."
+    },
+    "mix": {
+     "h": "An ihren Platz",
+     "t": "Eine Hi-Hat zwischen die Schläge, `VOL` 80. Zieh die Kick bis auf 58 herunter: Nach `DRIVE` ist sie lauter als alles andere zusammen. `GAIN` +11 dB gibt die Lautstärke zurück, jetzt, wo es eine Balance gibt, die man anheben kann."
+    },
+    "save": {"h": "Speichern", "t": "Stoppen und speichern. Diese Kick kannst du mitnehmen: Die Experimente unten zeigen, wie daraus ein Preset wird."}
+   },
+   "mistakes": ["Die Kick brummt unter dem Bass. Mach zuerst `DECAY` kürzer und fass erst dann die Lautstärke des Basses an.", "`DRIVE` steht auf 100, und die Kick ist platt. Der Abstand zwischen Spitze und Mittel fällt auf 4 dB: Das ist ein Brummen mit Lücken. Geh zurück auf 60–70.", "Der Bass steht in einer anderen Tonart, die Kick ist auf G geblieben. Zwei Klicks mit `TUNE` für jeden Halbton."],
+   "more": ["Zieh alles nach A um: `TUNE` −3 und die Bassnoten einen Ganzton höher.", "Speichere die Kick auf einem eigenen Platz: Stopp das Pattern, halte [[SAVE]] und drück die erste weiße Taste. Auf dem Display steht `PRESET SAVED`.", "Dreh danach [[ALGORITHM]] nach rechts: `SYN KICK` übernimmt dein `TUNE`, `DECAY` und `CLICK`. Stell `TONE` 80 und `SWEEP` 48 ein und vergleich: Dieses Modell ist kürzer und hat mehr Körper um 100 Hz."],
+   "takes": {"body": "Der nackte Körper auf G", "kick": "Die fertige Kick", "long": "Der Bass und ein langer Ausklang", "result": "Nach der Lektion"}
   }
  }
 }

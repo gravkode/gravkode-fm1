@@ -195,6 +195,88 @@
    "mistakes": ["El tema ha empezado por el final: el cursor estaba en `ROW 7`, y [[PLAY]] arranca en la fila que tiene debajo. Gira [[SELECT]] hasta `ROW 1`.", "Querías apagar una pista y la fila ha tomado otro patrón, `ROW 7 P8 X4`: los mutes están en las teclas negras; las blancas eligen el patrón.", "Tras el último golpe vuelve la intro: pone `AT END LOOP`."],
    "more": ["Para un set de verdad, alarga el groove: la fila 3 a `X8`, y las demás igual. Las frases de ocho compases las cuentan los pies solos.", "Ponte en la fila 3 y pulsa [[OCT+]]: se duplica. Apaga el stab en la copia y el groove empezará a deshacerse antes del breakdown.", "Arranca la canción y abre LIVE: `FILTER -20` en los últimos compases de la intro hace que el groove entre todavía más pesado."],
    "takes": {"result": "La canción entera, 58 segundos"}
+  },
+  "fr": {
+   "title": "Un morceau entier en Song Mode",
+   "short": "Quatre patterns, sept lignes et une touche : une minute de hard techno qui se joue toute seule, de l'intro à la fin.",
+   "goal": "Assembler un morceau fini avec les patterns des deux dernières leçons, et lâcher les mains.",
+   "lead": "Tu as un groove, un breakdown et une montée. Jusqu'ici, tu les changeais du bout des doigts et tu gardais l'ordre dans ta tête. La page SONG le garde pour toi. Elle est faite de lignes, et chacune dit trois choses : quel pattern, combien de fois, qui se tait. Ça suffit pour un morceau entier.",
+   "result": "Trente-six mesures, 58 secondes et pas une main sur les touches : intro, fer, groove, breakdown, montée, drop, fin. En moyenne −15 LUFS, parce que l'intro et le breakdown sont moins forts : le groove et le drop jouent à −14.",
+   "need": ["Les patterns 7, 8 et 9 des leçons 46, 48 et 49.", "Le pattern 10 libre et une page SONG vide."],
+   "steps": {
+    "variation": {
+     "h": "Un drop qui se souvient",
+     "t": "Copie le groove dans le pattern 10. Puis prends une piste du breakdown : [[SEQ]] et [[OCT-]] copient S1, et dans le pattern dix, [[SEQ]] et [[OCT+]] deux fois la collent. Le long accord qui faisait peur dans le silence se dresse maintenant au-dessus du groove complet. L'auditeur le reconnaît, et le drop cesse de répéter : il répond."
+    },
+    "duck": {
+     "h": "L'accord derrière le kick",
+     "t": "`VOL` 80 et un sidechain venu de `D1` à 85 %. L'accord s'enfonce sous chaque coup et remonte entre deux. Le grave reste propre, et quelque chose respire au-dessus."
+    },
+    "rows": {
+     "h": "Sept lignes",
+     "t": "Le quatrième onglet de [[HOME]], la page SONG. Le curseur est sur END, et chaque touche blanche ajoute une ligne. Appuie sur 7, 7, 7, 8, 9, 10, 7. Le squelette du morceau est là, et il a pris sept appuis."
+    },
+    "repeats": {
+     "h": "Combien de fois",
+     "t": "[[SELECT]] se promène dans les lignes, [[K2]] répète. Les patterns 7 et 10 n'ont pas la même durée : le sept fait une mesure, le dix en fait quatre à cause de son accord lent. Prends donc le sept quatre fois à chaque fois, le breakdown et le drop deux fois. La montée ne vient qu'une fois : une promesse ne se répète pas. [[K3]] à droite, et à la fin ce sera `STOP`."
+    },
+    "mutes": {
+     "h": "Un pattern, quatre rôles",
+     "t": "Les touches noires coupent des pistes dans cette ligne seulement. Ligne un : le kick et le charleston, rien d'autre. Ligne deux : en plus, le fer, la caisse claire et le charleston ouvert. Ligne trois : tout le monde. La dernière ligne : la batterie seule, pour que le morceau suivant ait par où entrer. Pas besoin d'un seul nouveau pattern."
+    },
+    "seams": {
+     "h": "Écoute la couture",
+     "t": "[[PLAY]] part de la ligne sous le curseur, pas besoin de tout réécouter depuis le début à chaque fois. Mets-toi sur la ligne cinq : montée, temps vide, drop. Si tu n'as pas envie de bouger ici, le reste n'y fera rien."
+    },
+    "play": {
+     "h": "Lâche les mains",
+     "t": "Le curseur sur la ligne un, [[SAVE]], [[PLAY]]. Pendant les 58 secondes qui suivent, ton travail est d'écouter. Repère les moments où ta main part toute seule faire quelque chose : là, il manque un changement. Quand le morceau s'est arrêté tout seul, sauvegarde encore une fois."
+    }
+   },
+   "mistakes": ["Le morceau a commencé par sa fin : le curseur était sur `ROW 7`, et [[PLAY]] part de la ligne qu'il désigne. Ramène [[SELECT]] à `ROW 1`.", "Tu voulais couper une piste et la ligne a pris un autre pattern, `ROW 7 P8 X4` : les mutes sont sur les touches noires, les blanches choisissent le pattern.", "Après le dernier coup, l'intro revient : l'écran affiche `AT END LOOP`."],
+   "more": ["Pour un vrai set, étire le groove : la ligne 3 en `X8`, et les autres de même. Les pieds comptent tout seuls les phrases de huit mesures.", "Mets-toi sur la ligne 3 et appuie sur [[OCT+]] : elle se dédouble. Coupe le stab dans la copie, et le groove commence à se défaire avant le breakdown.", "Lance le morceau et ouvre LIVE : `FILTER -20` sur les dernières mesures de l'intro fait entrer le groove encore plus lourdement."],
+   "takes": {"result": "Le morceau entier, 58 secondes"}
+  },
+  "de": {
+   "title": "Ein ganzes Stück im Song Mode",
+   "short": "Vier Patterns, sieben Zeilen und eine Taste: eine Minute Hard Techno, die sich vom Intro bis zum Schluss selbst spielt.",
+   "goal": "Aus den Patterns der letzten beiden Lektionen ein fertiges Stück zusammensetzen und die Hände wegnehmen.",
+   "lead": "Du hast einen Groove, einen Breakdown und einen Build-up. Bisher hast du sie mit den Fingern umgeschaltet und die Reihenfolge im Kopf behalten. Die Seite SONG merkt sie sich für dich. Sie besteht aus Zeilen, und jede sagt drei Dinge: welches Pattern, wie oft, wer schweigt. Das reicht für ein ganzes Stück.",
+   "result": "Sechsunddreißig Takte, 58 Sekunden und keine Hand an den Tasten: Intro, Eisen, Groove, Breakdown, Build-up, Drop, Schluss. Im Schnitt −15 LUFS, denn Intro und Breakdown sind leiser: Groove und Drop spielen bei −14.",
+   "need": ["Die Patterns 7, 8 und 9 aus den Lektionen 46, 48 und 49.", "Pattern 10 ist frei und die Seite SONG leer."],
+   "steps": {
+    "variation": {
+     "h": "Ein Drop, der sich erinnert",
+     "t": "Kopier den Groove in Pattern 10. Dann hol dir eine Spur aus dem Breakdown: [[SEQ]] und [[OCT-]] kopieren S1, und in Pattern zehn fügst du sie mit [[SEQ]] und zweimal [[OCT+]] ein. Jetzt steht der lange Akkord, der in der Stille so bedrohlich war, über dem vollen Groove. Wer zuhört, erkennt ihn wieder, und der Drop wird von der Wiederholung zur Antwort."
+    },
+    "duck": {
+     "h": "Der Akkord hinter der Kick",
+     "t": "`VOL` 80 und eine Sidechain von `D1` mit 85 %. Der Akkord sackt unter jedem Hit weg und taucht dazwischen wieder auf. Das Low End bleibt sauber, und darüber atmet etwas."
+    },
+    "rows": {
+     "h": "Sieben Zeilen",
+     "t": "Der vierte Tab von [[HOME]], die Seite SONG. Der Cursor steht auf END, und jede weiße Taste hängt eine Zeile an. Drück 7, 7, 7, 8, 9, 10, 7. Das Skelett des Tracks steht, und gekostet hat es sieben Tastendrücke."
+    },
+    "repeats": {
+     "h": "Wie oft",
+     "t": "[[SELECT]] geht durch die Zeilen, [[K2]] wiederholt sie. Die Patterns 7 und 10 sind verschieden lang: Die Sieben dauert einen Takt, die Zehn vier, wegen des langsamen Akkords. Also nimm die Sieben viermal, den Breakdown und den Drop zweimal. Der Build-up kommt einmal: Ein Versprechen wiederholt man nicht. [[K3]] nach rechts, und am Ende steht `STOP`."
+    },
+    "mutes": {
+     "h": "Ein Pattern, vier Rollen",
+     "t": "Die schwarzen Tasten schalten Spuren nur in dieser Zeile aus. Zeile eins: nur Kick und Hat. Zeile zwei: dazu das Eisen, die Snare und die offene Hat. Zeile drei: alle. Die letzte Zeile: Drums allein, damit der nächste Track gut einsteigen kann. Ein neues Pattern war dafür nicht nötig."
+    },
+    "seams": {
+     "h": "Hör auf die Naht",
+     "t": "[[PLAY]] startet bei der Zeile, auf der der Cursor steht, du musst also nicht jedes Mal alles von vorn hören. Stell dich auf Zeile fünf: Build-up, leerer Schlag, Drop. Wenn du dich hier nicht bewegen willst, rettet es der Rest auch nicht."
+    },
+    "play": {
+     "h": "Hände weg",
+     "t": "Cursor auf Zeile eins, [[SAVE]], [[PLAY]]. In den nächsten 58 Sekunden hast du nur eins zu tun: zuhören. Achte darauf, wo deine Hand zuckt und etwas tun will: Da fehlt eine Veränderung. Wenn der Song von selbst angehalten hat, speichere noch einmal."
+    }
+   },
+   "mistakes": ["Der Track hat mit seinem Schluss angefangen: Der Cursor stand auf `ROW 7`, und bei dieser Zeile startet [[PLAY]]. Dreh [[SELECT]] zurück auf `ROW 1`.", "Du wolltest eine Spur stummschalten, und die Zeile hat ein anderes Pattern genommen, `ROW 7 P8 X4`: Die Mutes liegen auf den schwarzen Tasten, die weißen wählen das Pattern.", "Nach dem letzten Hit ist das Intro wieder da: Es steht `AT END LOOP`."],
+   "more": ["Für ein echtes Set zieh den Groove in die Länge: Zeile 3 auf `X8` und die anderen genauso. Phrasen von acht Takten zählen die Füße von allein.", "Stell dich auf Zeile 3 und drück [[OCT+]]: Sie verdoppelt sich. Schalt in der Kopie den Stab stumm, und der Groove fällt schon vor dem Breakdown langsam auseinander.", "Starte den Song und öffne LIVE: Mit `FILTER -20` über den letzten Takten des Intros setzt der Groove noch schwerer ein."],
+   "takes": {"result": "Der ganze Song, 58 Sekunden"}
   }
  }
 }

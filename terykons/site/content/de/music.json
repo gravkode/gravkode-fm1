@@ -1,0 +1,204 @@
+{
+ "title": "Demos",
+ "seo": "So klingt der FM-1: Techno, Acid, Dub, Ambient · Terykons",
+ "description": "Musik, die der FM-1 mit Terykons selbst spielt: sechs Stile mit Demo und Song, wie jedes Stück gemacht ist, und Vergleiche bei gleicher Lautheit.",
+ "lead": "Sechs Stile, jeder mit einem ganzen Song und einem Demo daraus. Alles ist für Terykons komponiert, und es spielt die Engine der Firmware selbst: keine Plugins, kein Mastering danach. Die Aufnahmen kommen aus dem Simulator, in dem derselbe Code läuft wie im FM-1.",
+ "test": "An der Musik wird noch gearbeitet. Was du jetzt hörst, sind Arbeitsfassungen aus dem Simulator der Firmware.",
+ "pieces_h": "Die Stücke",
+ "cmp_h": "Hör den Unterschied",
+ "cmp_t": "Alle Fassungen sind auf dieselbe Lautheit gebracht, damit lauter nicht als besser durchgeht. Schalt um, während es spielt.",
+ "play": "Abspielen",
+ "stop": "Stopp",
+ "seek": "Position im Stück",
+ "none": "Noch keine Aufnahme",
+ "fail": "Die Datei wurde nicht geladen. Prüf die Verbindung und drück noch einmal.",
+ "how": "Wie es gemacht ist",
+ "engines_h": "Engines",
+ "seq_h": "Der Sequenzer im Demo",
+ "proc_h": "Bearbeitung",
+ "tech_h": "Techniken",
+ "bars": "Takte",
+ "demo": "Demo",
+ "song": "Song",
+ "learn": "Das lernen (englisch)",
+ "set_l": "Set herunterladen",
+ "n": {
+  "locks": "Locks",
+  "cond": "Steps mit Bedingung",
+  "fill": "Davon für den Fill",
+  "micro": "Steps neben dem Raster",
+  "ratchet": "Steps mit Ratchet",
+  "slide": "Slides",
+  "sounds": "Andere Sounds auf Steps",
+  "patterns": "Patterns",
+  "swing": "Swing"
+ },
+ "duck": "Sidechain von",
+ "after": "Soll es bei dir auch so klingen? Fang mit [dem Kapitel über Balance](docs:balance) an oder nimm [einen fertigen Song](song#timeline) auseinander. Die Demos sind schon im FM-1: Verdreh sie, mach sie kaputt, die Seite `DEMOS` holt sie zurück. Sie lädt auch einen ganzen Song.",
+ "pieces": {
+  "techno": {
+   "key": "a-Moll",
+   "t": "Geradeaus und böse. Eine kurze, harte Kick, ein Bass, der zwischen ihren Schlägen knurrt, ein Stab aus zwei Tönen, zerfetzt von einem dreckigen Band. Im Song verschwinden Kick und Bass für sechzehn Takte, und der Stab, allein gelassen, geht auf, bis er schreit.",
+   "doc": "kick-bass-sidechain",
+   "tech": [
+    "Der Bass sitzt auf den drei Sechzehnteln zwischen den Schlägen, und `SIDECHAIN` schiebt ihn unter die Kick",
+    "Zwei Töne im Abstand einer kleinen None, `DIRTY` im Filter und in `DRIVE`, ein Echo auf `DIRTY TAPE`",
+    "`CUTOFF` und `DECAY` des Stabs sind gelockt: Über acht Takte wird er heller und länger"
+   ]
+  },
+  "ambient": {
+   "key": "f-Moll",
+   "t": "Eine Zeche bei Nacht. Ein Ton wie von einem Stahlseil hält vierundzwanzig Takte lang, darüber ziehen dunkle Akkorde, ein fernes Horn und ein tiefer Chor. Der Song fährt in den Schacht ein. Die Fördermaschine bleibt stehen, und sechs Takte lang gibt es überhaupt keinen Bass.",
+   "doc": "spaces",
+   "tech": [
+    "Ein Step dauert einen halben Takt: 48 Steps reichen für 24 Takte",
+    "Der Wind ist eine Hi-Hat mit `RATCHET` X8, deren `VOL` mit `SLIDE` von Lock zu Lock gleitet",
+    "Halte [[SEL]], während das Demo spielt: Der Fill hält die Fördermaschine an und lässt die Ketten laufen"
+   ]
+  },
+  "electro": {
+   "key": "a-Moll",
+   "t": "Tiefer Detroit-Electro. Die Kick lässt den dritten Schlag aus, der Bass nimmt ihn, und ein kalter Nonenakkord antwortet ins Echo. Im Song läuft das Thema in einen Breakdown, dort hat ein Roboter das Wort, und es kommt mit einem höheren Lead zurück.",
+   "doc": "arranging",
+   "tech": [
+    "Der Lead läuft in 1/8-Steps: 64 Steps ergeben acht Takte auf einer Spur",
+    "Der Roboter wohnt auf der Spur des Leads: Die Engine `SPEECH` ist auf einen einzigen Step des Songs gelockt",
+    "Cowbell, Becken und Toms teilen sich eine Spur, D4: Ein Lock wechselt den Sound"
+   ]
+  },
+  "hard-techno": {
+   "key": "gis-Moll",
+   "t": "Eine Fabrikhalle bei Nacht. Zwischen den Kicks atmet ein Rumble, in der Halle schlägt Stahl auf Stahl, eine Sirene kommt näher. Im Breakdown wachsen ihre zwei Töne zu einer Melodie, und im Drop spielt sie ein breiter Stab.",
+   "doc": "chance-fill",
+   "tech": [
+    "Der Rumble sitzt auf den drei Sechzehnteln zwischen den Schlägen und duckt sich unter die Kick: `DEPTH` 88 %",
+    "Der geschlagene Stahl ist `MODAL`",
+    "Die Melodie endet jedes zweite Mal anders: `COND` 1:2 und 2:2"
+   ]
+  },
+  "acid-techno": {
+   "key": "gis-Moll",
+   "t": "Hypnotischer Acid. Eine 303-Linie über einer rollenden Kick mit Sub. Erst hört man sie kaum durch den geschlossenen Filter, dann geht sie auf und wird zum Thema, und im Drop antwortet eine zweite Linie eine Oktave höher.",
+   "doc": "filter-recipes",
+   "tech": [
+    "Ein Slide wie bei der 303: Ein Step ohne Note lockt `DETUNE` mit `SLIDE`, und die Tonhöhe wandert ohne neuen Anschlag",
+    "Akzente: Die lauten Noten gehen durch den Filter `DIRTY`, die übrigen durch `ACID`",
+    "Cutoff, Resonanz und Decay sind auf jeder Note gelockt"
+   ]
+  },
+  "dub-techno": {
+   "key": "fis-Moll",
+   "t": "Eine Halde schwelt innen jahrelang. Die Kick stolpert und lässt den dritten Schlag frei, der Bass steht vorn und macht auf den langen Tönen die Kehle auf, ein Trafo brummt. Erst kurz vor dem Ende des Songs landet die Kick auf allen vieren. Dann wird der Raum abgeschaltet, und der Bass hat das letzte Wort.",
+   "doc": "echo",
+   "tech": [
+    "Ein Echo auf `DIRTY TAPE` mit `FEEDBACK` 74 füllt den Raum zwischen den wenigen Schlägen des Akkords",
+    "Auf den langen Tönen des Basses gleitet `TIMBRE` mit `SLIDE` zu einem Lock",
+    "Hi-Hats mit 14 Steps gegen die 64 der Kick: Sie treffen sich jedes Mal anders"
+   ]
+  }
+ },
+ "cmp": {
+  "wet": {
+   "h": "Trocken und mit Effekt",
+   "t": "Dub Techno ohne `HALL` und `ECHO`, dann mit. Achte darauf, was zwischen den Schlägen des Akkords passiert.",
+   "to": "signal#fx",
+   "sides": {
+    "dry": "Trocken",
+    "wet": "Mit Effekt"
+   }
+  },
+  "sidechain": {
+   "h": "Sidechain",
+   "t": "Der Rumble und der Stab des Hard Techno ducken sich unter die Kick. Ohne das ist der Bassbereich Matsch.",
+   "to": "signal#sidechain",
+   "sides": {
+    "off": "Aus",
+    "on": "An"
+   }
+  },
+  "glue": {
+   "h": "GLUE",
+   "t": "Ein Kompressor auf dem ganzen Mix, `GLUE` 60. Der Unterschied ist klein: Hör, wie die Spuren zusammenhalten.",
+   "to": "signal#glue",
+   "sides": {
+    "off": "Aus",
+    "on": "`GLUE` 60"
+   }
+  },
+  "eq": {
+   "h": "Equalizer",
+   "t": "`LOW` +2, `MID` −4 bei etwa 400 Hz, `HIGH` +2: Der Matsch geht, die Tiefen und die Luft bleiben.",
+   "to": "signal#eq",
+   "sides": {
+    "before": "Vorher",
+    "after": "Nachher"
+   }
+  },
+  "drive": {
+   "h": "Sättigung",
+   "t": "Dieselbe Acid-Linie: sauber, mit `TUBE` auf 60, mit `DIRTY` auf 80.",
+   "to": "signal#drive",
+   "sides": {
+    "clean": "Sauber",
+    "tube": "`TUBE`",
+    "dirty": "`DIRTY`"
+   }
+  },
+  "filter": {
+   "h": "Filtermodelle",
+   "t": "Eine Linie, gleiches `CUTOFF` und gleiche `RESONANCE`, vier Charaktere.",
+   "to": "signal#filter",
+   "sides": {
+    "lp": "`LP`",
+    "ladder": "`LADDER`",
+    "acid": "`ACID`",
+    "dirty": "`DIRTY`"
+   }
+  },
+  "fm": {
+   "h": "FM",
+   "t": "`FM 2-OP`, nur `INDEX` ändert sich. Bei null ist es ein reiner Sinus.",
+   "to": "signal#fm",
+   "sides": {
+    "i0": "`INDEX` 0",
+    "i40": "`INDEX` 40",
+    "i80": "`INDEX` 80"
+   }
+  },
+  "morph": {
+   "h": "Der Morph in LIVE",
+   "t": "Das fertige Set zu ACID TECHNO: Szene A, Szene B und acht Takte Weg dazwischen. Es bewegt sich ein einziger Regler.",
+   "to": "live#morph",
+   "sides": {
+    "a": "Szene A",
+    "b": "Szene B",
+    "ride": "Die Fahrt A → B"
+   }
+  },
+  "song": {
+   "h": "Song Mode",
+   "t": "Ein Pattern im Kreis und ein Stück aus dem Song mit denselben Sounds: Der Stab bleibt allein, dann fällt alles auf einmal ein.",
+   "to": "song",
+   "sides": {
+    "loop": "Das Pattern",
+    "song": "Der Song"
+   }
+  }
+ },
+ "song_t": "{bars} Takte, {patterns} Patterns, {rows} Zeilen",
+ "demo_t": "das Haupt-Pattern des Songs; auf einem neuen FM-1 ist es Pattern {place}",
+ "was": {
+  "h": "Die Demos von 1.6 und 1.7",
+  "lead": "Vier der Stile gab es schon vorher. Der erste Knopf spielt das Demo aus Version 1.6, der zweite das neue. Die Lautheit ist angeglichen.",
+  "sides": {
+   "old": "1.6",
+   "new": "1.7"
+  },
+  "t": {
+   "ambient": "Früher 82 BPM, Glas und ein langsamer Chor. Jetzt eine Zeche bei Nacht: 66 BPM, ein langer Seilton unter dunklen Akkorden.",
+   "electro": "Früher die Phrasen eines Roboters über einem synkopierten Bass. Jetzt ein kalter Nonenakkord, eine Melodie über acht Takte und eine Kick, die den dritten Schlag auslässt.",
+   "hard-techno": "Früher eine kurze Kick und ein Acid-Bass im Offbeat. Jetzt ein Rumble, geschlagener Stahl und eine Melodie, gespielt als breiter Stab.",
+   "acid-techno": "Früher eine 303-Linie auf einem Ton. Das Tempo ist dasselbe, aber die Linie hat jetzt Slides und Akzente, und eine zweite antwortet ihr."
+  }
+ }
+}

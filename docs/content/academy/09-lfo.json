@@ -110,6 +110,47 @@
    "mistakes": ["El movimiento no cae en el compás. Así debe ser: el LFO no conoce el tempo. Para un movimiento exacto están los bloqueos por paso.", "No se oye nada: la profundidad está a 0, o el destino es un mando que este sonido no escucha.", "Todo se marea. Dos LFO en dos pistas ya son muchos, quédate con uno."],
    "more": ["Velocidad 10 en el bajo con destino `CUTOFF`: un wobble.", "`TIMBRE` en el acorde a velocidad 0: el color cambia una vez cada veinte segundos.", "Para un vibrato pon `PITCH`, velocidad 28, profundidad 5."],
    "takes": {"still": "Sin LFO", "moving": "Con LFO", "result": "En la mezcla"}
+  },
+  "fr": {
+   "title": "Les bases du LFO",
+   "short": "Une onde lente qui tourne un potard à ta place : d'abord une sirène, ensuite une respiration.",
+   "goal": "Entendre un LFO sur la hauteur, puis le laisser mener lentement le filtre de la mélodie.",
+   "lead": "Un LFO est une onde très lente. On ne l'entend pas, mais elle fait bouger un autre potard, aller et retour, sans repos. Trois questions : quoi faire bouger, à quelle vitesse et de combien. Le reste est affaire de goût.",
+   "result": "La mélodie s'assombrit et s'éclaircit, un tour toutes les quatre secondes environ. Ce tour ne tombe pas juste avec la mesure, donc quatre mesures de suite ne sont plus pareilles.",
+   "steps": {
+    "page": {"h": "La page du LFO", "t": "Choisis la mélodie et appuie sur [[LFO]]. Trois potards : vitesse, profondeur, destination."},
+    "pitch": {
+     "h": "Pour l'entendre : une sirène",
+     "t": "`PITCH`, c'est la hauteur de la note. Vitesse 16, profondeur 43, et la mélodie hurle de presque un demi-ton vers le haut et vers le bas. Trop pour de la musique, parfait pour comprendre."
+    },
+    "cutoff": {
+     "h": "Pour le garder : une respiration",
+     "t": "Destination `CUTOFF`, vitesse 1, profondeur 33. Le filtre s'ouvre et se ferme lentement, tout seul. N'écoute pas le mouvement, écoute la mélodie s'approcher et reculer."
+    },
+    "save": {"h": "Sauvegarde", "t": "Arrête et sauvegarde."}
+   },
+   "mistakes": ["Le mouvement ne tombe pas sur la mesure. C'est voulu : le LFO ne connaît pas le tempo. Pour un mouvement bien en place, il y a les verrous.", "On n'entend rien : la profondeur est à 0, ou la destination est un potard que ce son n'écoute pas.", "Tout tangue. Deux LFO sur deux pistes, c'est déjà beaucoup, gardes-en un."],
+   "more": ["Vitesse 10 sur la basse avec `CUTOFF` pour destination, et tu as un wobble.", "`TIMBRE` sur l'accord à la vitesse 0 : la couleur change une fois toutes les vingt secondes.", "Pour un vibrato, mets `PITCH`, vitesse 28, profondeur 5."],
+   "takes": {"still": "Sans le LFO", "moving": "Avec le LFO", "result": "Dans le mix"}
+  },
+  "de": {
+   "title": "LFO: die Grundlagen",
+   "short": "Eine langsame Welle, die für dich an einem Regler dreht: erst eine Sirene, dann ein Atmen.",
+   "goal": "Einen LFO auf der Tonhöhe hören und ihn dann langsam den Filter der Melodie führen lassen.",
+   "lead": "Ein LFO ist eine sehr langsame Welle. Du hörst sie nicht, aber sie bewegt einen anderen Regler, hin und her, ohne Pause. Drei Fragen: was bewegen, wie schnell und wie weit. Der Rest ist Geschmack.",
+   "result": "Die Melodie wird dunkel und wieder hell, einmal in ungefähr vier Sekunden. Der Kreis passt nicht zum Takt, deshalb sind vier Takte nicht mehr gleich.",
+   "steps": {
+    "page": {"h": "Die Seite des LFO", "t": "Wähl die Melodie und drück [[LFO]]. Drei Regler: Tempo, Tiefe, Ziel."},
+    "pitch": {"h": "Zum Hören: eine Sirene", "t": "`PITCH` ist die Tonhöhe. Tempo 16, Tiefe 43, und die Melodie heult fast einen Halbton hinauf und hinunter. Für Musik zu viel, zum Verstehen genau richtig."},
+    "cutoff": {
+     "h": "Zum Behalten: ein Atmen",
+     "t": "Ziel `CUTOFF`, Tempo 1, Tiefe 33. Der Filter geht langsam von selbst auf und zu. Achte nicht auf die Bewegung, achte darauf, wie die Melodie vortritt und wieder zurücktritt."
+    },
+    "save": {"h": "Speichern", "t": "Stoppen und speichern."}
+   },
+   "mistakes": ["Die Bewegung trifft den Takt nicht. Das soll so sein: Der LFO kennt das Tempo nicht. Für Bewegung streng im Takt gibt es Locks.", "Nichts zu hören: Die Tiefe ist 0, oder das Ziel ist ein Regler, auf den dieser Sound nicht hört.", "Alles schwankt wie auf See. Zwei LFOs auf zwei Spuren sind schon viel, behalt einen."],
+   "more": ["Tempo 10 auf dem Bass mit `CUTOFF` als Ziel gibt dir einen Wobble.", "`TIMBRE` auf dem Akkord mit Tempo 0: Die Farbe wechselt einmal in zwanzig Sekunden.", "Für ein Vibrato nimm `PITCH`, Tempo 28, Tiefe 5."],
+   "takes": {"still": "Ohne LFO", "moving": "Mit LFO", "result": "Im Mix"}
   }
  }
 }

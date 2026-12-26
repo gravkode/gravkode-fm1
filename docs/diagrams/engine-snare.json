@@ -3,7 +3,9 @@
   "en": "SNARE: a drum and the snares under it",
   "uk": "SNARE: барабан і пружини під ним",
   "ru": "SNARE: барабан и пружины под ним",
-  "es": "SNARE: un tambor y sus bordones"
+  "es": "SNARE: un tambor y sus bordones",
+  "fr": "SNARE : un fût et son timbre",
+  "de": "SNARE: eine Trommel und ihr Teppich"
  },
  "size": [
   1000,
@@ -328,7 +330,9 @@
     "en": "out",
     "uk": "вихід",
     "ru": "выход",
-    "es": "salida"
+    "es": "salida",
+    "fr": "sortie",
+    "de": "Ausgang"
    },
    "size": 18
   },
@@ -411,7 +415,9 @@
     "en": "drum: 5 modes",
     "uk": "барабан: 5 мод",
     "ru": "барабан: 5 мод",
-    "es": "tambor: 5 modos"
+    "es": "tambor: 5 modos",
+    "fr": "fût : 5 modes",
+    "de": "Trommel: 5 Moden"
    },
    "anchor": "middle",
    "in": "m",
@@ -425,7 +431,9 @@
     "en": "snares: noise",
     "uk": "пружини: шум",
     "ru": "пружины: шум",
-    "es": "bordones: ruido"
+    "es": "bordones: ruido",
+    "fr": "timbre : bruit",
+    "de": "Teppich: Rauschen"
    },
    "anchor": "middle",
    "in": "n",

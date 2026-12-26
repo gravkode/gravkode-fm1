@@ -7,4 +7,4 @@
 - It costs nothing. It is installed from a web page over a USB cable, in Chrome or Edge; the factory firmware can be put back from the same page.
 - The whole firmware also runs in a browser tab, so it can be tried without the hardware.
 - Tracks: four synth tracks (S1 to S4) and four drum tracks (D1 to D4). Factory sounds: {n_sounds}.
-- The site is in Ukrainian, English, Russian and Spanish. Source code: https://github.com/gravkode/gravkode-fm1
+- The site is in Ukrainian, English, Russian, Spanish, French and German. Source code: https://github.com/gravkode/gravkode-fm1

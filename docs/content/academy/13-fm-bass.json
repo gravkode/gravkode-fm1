@@ -180,6 +180,88 @@
    "mistakes": ["Quieres más brillo, subes `LEVEL` del tercer operador y solo suena más fuerte. Ese es la portadora. El brillo es cosa del cuarto.", "Has girado `PATCH`, lo has devuelto a su sitio y el bajo vuelve a ser educado. El patch se carga de nuevo y se lleva todo lo que hiciste con los operadores. Un buen bajo se guarda enseguida como preset.", "Hay gruñido pero el bajo es fino. Comprueba que el operador 1 tiene `COARSE` 0: con 1 dobla el gruñido y los graves se quedan vacíos."],
    "more": ["`BRIGHTNESS` mueve todos los moduladores a la vez, así que es un acento listo para usar. Mantén el paso 7 y pon 70: una sola nota gruñe más.", "`COARSE` 2 en el cuarto operador. Solo quedan los armónicos impares y el bajo se vuelve hueco, más cerca de una onda cuadrada.", "A este bajo le sienta bien una síncopa sin el bombo del 11. Quítalo, y el gruñido llenará el hueco."],
    "takes": {"patch": "El patch tal cual", "growl": "El brillo no se mueve", "bite": "El brillo cae", "result": "Después de la lección"}
+  },
+  "fr": {
+   "title": "Une grosse basse FM",
+   "short": "Quatre opérateurs sur six : l'un tient le grave, les autres grognent et se retirent aussitôt.",
+   "goal": "Démonter un patch tout simple du moteur `6-OP FM 1` jusqu'à deux opérateurs, et en tirer une basse qui mord au début de la note et reste lourde jusqu'au bout.",
+   "lead": "La FM fait peur par le nombre de ses réglages, mais pour une basse, deux choses suffisent. Une porteuse s'entend, et son niveau, c'est le volume. Un modulateur ne s'entend jamais, et son niveau, c'est la brillance. Ensuite, tout dépend de la vitesse à laquelle la brillance retombe.",
+   "result": "La note commence par un grognement, et deux ou trois doubles croches plus tard il n'en reste qu'un grave propre. Le la à 55 Hz tient bon, quoi que fassent les modulateurs.",
+   "steps": {
+    "patch": {
+     "h": "Un patch à démonter",
+     "t": "Le moteur est `6-OP FM 1`, le potard `PATCH` tout à gauche : `SOLID BASS`. `BRIGHTNESS` 50 veut dire « joue le patch comme il est écrit ». `ATTACK` 0 et `RELEASE` 120, pour que ce soient les opérateurs eux-mêmes qui donnent sa forme à la note. La touche du la donne 55 Hz."
+    },
+    "line": {
+     "h": "Une ligne et un beat",
+     "t": "Six notes en la mineur qui contournent le kick : la, la, do, la, sol, la. Le kick est sur 1, 8 et 11, la caisse claire sur 5 et 13. Pour l'instant, la basse est égale et polie."
+    },
+    "pair": {
+     "h": "On n'en garde que deux",
+     "t": "[[EDIT]] et [[K4]] ouvrent `FM DEEP`, les pages de chaque opérateur. Mets `LEVEL` 0 aux opérateurs 5 et 6. Les deux premiers se taisaient depuis le début, il reste donc un couple : le quatrième tord l'onde du troisième. Tu n'entends que le troisième."
+    },
+    "growl": {
+     "h": "Un grognement sans fin",
+     "t": "`COARSE` 1 pour les deux, une octave plus haut. `LEVEL` 90 pour le modulateur. Le plus fort est maintenant la quatrième harmonique, 440 Hz, et la note elle-même est 14 dB en dessous. Ça brille, mais toujours autant, du premier au dernier instant, comme un orgue. Une basse ne vit pas comme ça."
+    },
+    "bite": {
+     "h": "La morsure",
+     "t": "Donne au modulateur sa propre enveloppe : `RATE 2` 50, et 70 pour `LEVEL 2` comme pour `LEVEL 3`. Il part de 90 et glisse vers le bas en deux ou trois doubles croches, et la brillance descend avec lui. Voilà tout le secret d'une basse FM : le volume reste, le timbre se ferme."
+    },
+    "teeth": {
+     "h": "Les dents",
+     "t": "Rends à l'opérateur 6 son `LEVEL` 79. Il a du feedback : il se module lui-même et frôle le bruit, mais il s'éteint vite. La saleté ne reste donc que sur l'attaque, et la basse passe enfin sur de petites enceintes."
+    },
+    "floor": {
+     "h": "Le plancher",
+     "t": "Un modulateur fort affaiblit la fondamentale. Confie donc le grave à quelqu'un d'autre : opérateur 1, `COARSE` 0 (à l'écran, 0.5), `LEVEL` 90. Personne ne le module, c'est un sinus pur une octave sous le grognement. Le poids et le caractère vivent maintenant chacun de leur côté."
+    },
+    "mix": {"h": "Niveau et sauvegarde", "t": "`GAIN` +9 sur le master, arrête et sauvegarde. La crête reste 3 dB sous la limite."}
+   },
+   "mistakes": ["Tu veux plus de brillance, tu montes le `LEVEL` du troisième opérateur, et ça devient seulement plus fort. Celui-là, c'est la porteuse. La brillance, c'est le quatrième.", "Tu as tourné `PATCH`, puis tu es revenu, et la basse est de nouveau polie. Le patch se recharge et emporte tout ton travail sur les opérateurs. Une bonne basse s'enregistre tout de suite en preset.", "Le grognement est là, mais la basse est maigre. Vérifie que l'opérateur 1 a `COARSE` 0 : à 1, il double le grognement et le grave reste vide."],
+   "more": ["`BRIGHTNESS` tourne tous les modulateurs ensemble : c'est un accent prêt à l'emploi. Maintiens le pas 7 et mets 70 : une seule note grogne plus fort.", "`COARSE` 2 pour le quatrième opérateur. Il ne reste que les harmoniques impaires et la basse sonne creux, plus près d'une onde carrée.", "Cette basse aime une syncope sans le kick du 11. Enlève-le, et le grognement remplira le trou."],
+   "takes": {"patch": "Le patch tel quel", "growl": "La brillance ne bouge pas", "bite": "La brillance retombe", "result": "Après la leçon"}
+  },
+  "de": {
+   "title": "Fetter FM-Bass",
+   "short": "Vier von sechs Operatoren: Einer hält das Fundament, die anderen machen ein Knurren, das sich gleich wieder duckt.",
+   "goal": "Einen schlichten Patch der Engine `6-OP FM 1` bis auf zwei Operatoren zerlegen und daraus einen Bass bauen, der am Anfang der Note zubeißt und bis zum Ende schwer bleibt.",
+   "lead": "FM schreckt mit ihren vielen Reglern ab, aber für einen Bass musst du nur zwei Dinge wissen. Einen Träger hörst du, sein Pegel ist die Lautstärke. Einen Modulator hörst du gar nicht, sein Pegel ist die Helligkeit. Danach hängt alles davon ab, wie schnell die Helligkeit fällt.",
+   "result": "Eine Note beginnt mit einem Knurren, und zwei, drei Sechzehntel später ist davon nur ein sauberes Fundament übrig. Das A bei 55 Hz steht fest, egal, was die Modulatoren treiben.",
+   "steps": {
+    "patch": {
+     "h": "Ein Patch zum Zerlegen",
+     "t": "Die Engine ist `6-OP FM 1`, der Regler `PATCH` geht ganz nach links: `SOLID BASS`. `BRIGHTNESS` 50 heißt „spiel ihn so, wie er im Patch steht“. `ATTACK` 0 und `RELEASE` 120, damit die Operatoren selbst die Note formen. Die Taste A gibt 55 Hz."
+    },
+    "line": {
+     "h": "Eine Linie und ein Beat",
+     "t": "Sechs Noten in a-Moll, die der Kick ausweichen: A, A, C, A, G, A. Die Kick liegt auf 1, 8 und 11, die Snare auf 5 und 13. Noch ist der Bass gleichmäßig und höflich."
+    },
+    "pair": {
+     "h": "Nur noch zwei",
+     "t": "[[EDIT]] und [[K4]] öffnen `FM DEEP`, die Seiten der einzelnen Operatoren. Gib den Operatoren 5 und 6 `LEVEL` 0. Die ersten beiden waren von Anfang an stumm, es bleibt also ein Paar: Der vierte verbiegt die Welle des dritten. Zu hören ist nur der dritte."
+    },
+    "growl": {
+     "h": "Ein Knurren, das nie aufhört",
+     "t": "`COARSE` 1 für beide, eine Oktave höher. `LEVEL` 90 für den Modulator. Am lautesten ist jetzt die vierte Harmonische, 440 Hz, der Ton selbst liegt 14 dB darunter. Hell, aber vom ersten Moment bis zum letzten gleich, wie eine Orgel. So lebt ein Bass nicht."
+    },
+    "bite": {
+     "h": "Der Biss",
+     "t": "Gib dem Modulator eine eigene Hüllkurve: `RATE 2` 50, dazu 70 für `LEVEL 2` und `LEVEL 3`. Er startet bei 90, rutscht in zwei, drei Sechzehnteln nach unten und nimmt die Helligkeit mit. Das ist der ganze Trick am FM-Bass: Die Lautstärke bleibt, der Klang schließt sich."
+    },
+    "teeth": {
+     "h": "Zähne",
+     "t": "Gib Operator 6 seinen `LEVEL` 79 zurück. Er hat Feedback, moduliert sich selbst und kommt dabei fast ans Rauschen heran, klingt aber schnell aus. So sitzt der Dreck nur auf dem Attack, und auch kleine Lautsprecher bekommen etwas vom Bass ab."
+    },
+    "floor": {
+     "h": "Der Boden",
+     "t": "Ein starker Modulator nimmt dem Grundton Kraft. Gib das Fundament also jemand anderem: Operator 1, `COARSE` 0 (auf dem Display steht 0.5), `LEVEL` 90. Niemand moduliert ihn, er ist ein reiner Sinus eine Oktave unter dem Knurren. Gewicht und Charakter leben jetzt getrennt."
+    },
+    "mix": {"h": "Pegel und speichern", "t": "`GAIN` +9 auf dem Master, stoppen und speichern. Die Spitze bleibt 3 dB unter der Grenze."}
+   },
+   "mistakes": ["Du willst es heller, drehst den `LEVEL` des dritten Operators auf, und es wird nur lauter. Der dritte ist der Träger. Für die Helligkeit ist der vierte da.", "Du hast an `PATCH` gedreht und wieder zurück, und der Bass ist wieder höflich. Der Patch wird neu geladen, und deine ganze Arbeit an den Operatoren ist weg. Speichere einen guten Bass sofort als Preset.", "Das Knurren ist da, aber der Bass ist dünn. Prüf, ob Operator 1 `COARSE` 0 hat: Mit 1 verdoppelt er das Knurren, und unten bleibt es leer."],
+   "more": ["`BRIGHTNESS` dreht alle Modulatoren zusammen und ist damit ein fertiger Akzent. Halte Step 7 und stell 70 ein: Eine Note knurrt härter.", "`COARSE` 2 für den vierten Operator. Es bleiben nur die ungeraden Harmonischen, und der Bass wird hohl, näher am Rechteck.", "Diesem Bass steht eine Synkope ohne die Kick auf 11. Nimm sie heraus, und das Knurren füllt das Loch."],
+   "takes": {"patch": "Der Patch, wie er ist", "growl": "Die Helligkeit steht", "bite": "Die Helligkeit fällt", "result": "Nach der Lektion"}
   }
  }
 }

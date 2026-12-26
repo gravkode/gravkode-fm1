@@ -1,0 +1,101 @@
+{
+ "title": "Wie ein Step läuft",
+ "seo": "Wie der FM-1-Sequenzer einen Step spielt · Terykons",
+ "description": "Der Sequenzer des FM-1 Step für Step: Clock, Bedingung, Locks, Ratchet, Microtiming, Arpeggio und MIDI-Ausgang.",
+ "lead": "Ein Step sieht nach einem bloßen Lämpchen aus, dabei beantwortet er fünf Fragen. Drück auf einen und sieh, wie.",
+ "jump": true,
+ "sections": [
+  {
+   "id": "step",
+   "short": "Der Step",
+   "h": "Fünf Fragen an einen Step",
+   "b": [
+    {
+     "w": "stepflow"
+    }
+   ]
+  },
+  {
+   "id": "hands",
+   "look": "plain",
+   "short": "Von Hand",
+   "h": "So machst du es am FM-1",
+   "t": "Geh mit [[SEQ]] in die Steps. Von da an hält eine Hand den Step, und die andere dreht.",
+   "b": [
+    {
+     "rows": [
+      [
+       "Ich will",
+       "Ich mache"
+      ],
+      [
+       "Nur hier einen anderen Klang",
+       "Step halten und irgendeinen Regler einer Klangseite drehen: Das ist ein Lock"
+      ],
+      [
+       "Etwas früher oder später",
+       "Step und [[EDIT]] halten, [[K1]] `MICRO` drehen"
+      ],
+      [
+       "Einen Wirbel",
+       "Genauso, [[K2]] `RATCHET`: X2, X3, X4, X6, X8"
+      ],
+      [
+       "Nicht jedes Mal",
+       "Genauso, [[K3]] `COND`: ein Prozentwert, `1:2`, `1ST`, `FILL` und mehr"
+      ],
+      [
+       "Ein Gleiten",
+       "Genauso, [[K4]] `SLIDE`: in wie vielen Steps der Regler beim gelockten Wert ankommt"
+      ],
+      [
+       "Einen Wert fürs ganze Pattern",
+       "[[SEQ]] halten und den Regler drehen: ein Lock auf allen Steps"
+      ]
+     ]
+    },
+    {
+     "pan": "sequencer"
+    }
+   ]
+  },
+  {
+   "id": "clock",
+   "short": "Die Clock",
+   "h": "Woher der Takt kommt",
+   "t": "Es führt immer nur einer. Der FM-1 fragt der Reihe nach und nimmt den ersten, der da ist.",
+   "b": [
+    {
+     "steps": [
+      "`LINK`, wenn es an ist: das Tempo der Session.",
+      "MIDI-Clock, wenn `CLOCK` auf `IN` oder `IN+OUT` steht und eine Clock ankommt.",
+      "Das eigene `TEMPO`, von 30 bis 300 BPM."
+     ]
+    },
+    {
+     "say": "Von dort geht der Takt an jede Spur einzeln: Jede hat ihre eigene Länge (1–64 Steps), Geschwindigkeit und ihren Swing. Eine Note läuft durch den Arpeggiator, falls er an ist, erklingt und geht über MIDI auf dem Kanal der Spur hinaus. Locks werden nicht als CC gesendet."
+    },
+    {
+     "draw": "20-sequencer-midi"
+    },
+    {
+     "go": [
+      {
+       "to": "docs:steps",
+       "b": "Der Sequenzer im Handbuch (englisch)",
+       "main": true
+      },
+      {
+       "to": "docs:locks",
+       "b": "Mehr über Locks (englisch)"
+      },
+      {
+       "to": "song",
+       "b": "Weiter: der Song"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

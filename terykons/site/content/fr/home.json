@@ -1,0 +1,74 @@
+{
+ "title": "Terykons — le M-VAVE FM-1 devient une groovebox",
+ "seo": "Terykons : firmware libre pour le synthétiseur M-VAVE FM-1",
+ "description": "Un firmware libre qui fait du M-VAVE FM-1 une groovebox à huit pistes : {n_synth} moteurs de synthèse, séquenceur à verrous, morceaux, audio USB et Ableton Link.",
+ "h1": "Une groovebox dans ton FM-1",
+ "lead": "Terykons est un firmware libre et gratuit pour le M-VAVE FM-1. Huit pistes, un séquenceur, des effets et des morceaux entiers sur l'instrument lui-même, sans ordinateur.",
+ "install_b": "Installer", "try_b": "Essayer dans le navigateur",
+ "listen": {"h": "Écoute", "t": "Six styles, déjà dans le firmware. Chacun a aussi son morceau entier.", "more": "Les morceaux, vus de l'intérieur"},
+ "sound": {
+  "h": "{n_synth} moteurs pour les synthés, {n_drum} pour la batterie",
+  "t": "De l'onde analogique toute nue à la FM façon DX, avec des cordes, des grains et une voix qui dit des mots. Ce sont les moteurs de Mutable Instruments Plaits, dans une machine de poche.",
+  "t2": "Autour de chacun : une enveloppe, un LFO, un filtre à six modèles, du drive, un sub et de l'unisson. Pars des {n_sounds} sons d'usine ; il y a 64 places pour les tiens.",
+  "b": "Tous les moteurs", "b2": "Le trajet du son, en schéma", "alt": "Les noms des moteurs, synthés et batterie"
+ },
+ "seq": {
+  "h": "Chaque pas a son caractère",
+  "t": "Maintiens un pas, tourne un potard, et le son change sur ce pas seulement.",
+  "list": ["Verrous (parameter locks) : jusqu'à 512 par pattern, avec des glissements de l'un à l'autre", "Microtiming, ratchets jusqu'à huit coups, conditions et probabilité", "Jusqu'à 64 pas, avec une longueur, une vitesse et un swing pour chaque piste", "16 patterns, enregistrement en temps réel, chaînes et annulation"],
+  "b": "Comment se joue un pas", "a1": "La grille de pas des huit pistes sur l'écran du FM-1", "a2": "Un pas avec ses propres valeurs sur la page OSC"
+ },
+ "live": {
+  "h": "LIVE : tout le mix sous quatre potards",
+  "t": "Capture les scènes A et B, et le wagonnet emmène le son de l'une à l'autre.",
+  "t2": "À côté : le filtre, l'espace et la chaleur, jusqu'à quatre affectations de ton choix sur chaque potard, et quatre groupes de mute sur les touches.",
+  "b": "Ouvrir LIVE"
+ },
+ "song": {
+  "h": "Les patterns deviennent un morceau",
+  "t": "Song Mode a jusqu'à 64 lignes. Une ligne, c'est un pattern, le nombre de fois qu'il joue et les pistes qui s'y taisent.",
+  "t2": "Entre les lignes avec les touches blanches, ou appuie sur REC et joue l'arrangement en direct : le FM-1 en prend note.",
+  "b": "Comment construire un morceau", "a1": "La page SONG : quatre lignes avec patterns, répétitions et mutes"
+ },
+ "out": {
+  "h": "Il joue seul. Et avec les autres.",
+  "t": "Un seul câble USB transporte le son, le MIDI et le tempo commun.",
+  "cells": [
+   {"to": "usb", "h": "Dix canaux vers la DAW", "t": "Le mix fini et les huit pistes séparées, en même temps, sans pilote sur Mac. Le son de l'ordinateur revient par le FM-1.", "b": "Audio USB"},
+   {"to": "midi", "h": "Le MIDI par trois chemins", "t": "USB et Bluetooth dans les deux sens, la prise TRS en entrée. Un contrôleur tourne les potards, et l'enregistrement écrit leurs gestes dans le pattern.", "b": "La table MIDI"},
+   {"to": "link", "h": "Ableton Link", "t": "Un même tempo et un même départ avec Live, les applis du téléphone et d'autres FM-1 : par le câble, par ton routeur ou sur le réseau du FM-1.", "b": "Connecter Link"}
+  ]
+ },
+ "screens": {
+  "h": "Un écran où le son se voit",
+  "t": "De vraies images du FM-1, au pixel près.",
+  "list": [
+   {"s": "seq", "t": "HOME : la mine, et ses terrils qui montent avec les notes des pistes"}, {"s": "filter", "t": "Le filtre dessine sa courbe"}, {"s": "mixer", "t": "Le mixeur montre les niveaux et les crêtes"}, {"s": "glue", "t": "GLUE : un compresseur sur tout le mix"},
+   {"s": "eq", "t": "EQ à trois bandes"}, {"s": "fx-hall", "t": "HALL est un lac souterrain"}, {"s": "browser", "t": "Le navigateur de sons"}, {"s": "seq-notes", "t": "Les notes d'une piste"},
+   {"s": "master", "t": "MASTER : le mineur et sa lampe"}, {"s": "random", "t": "RANDOM fait varier les notes autant que tu le tournes"}, {"s": "show", "t": "Un spectacle qui suit la musique"}, {"s": "theme", "t": "La couleur de l'écran, à toi de choisir"}
+  ]
+ },
+ "visuals": {"h": "Et un écran grand comme un mur", "t": "Les visuels dessinent ce que joue le FM-1 : des terrils, un puits de mine, de la poussière de charbon. Il te faut un navigateur et le même câble USB ; après, envoie l'image au projecteur.", "b": "Ouvrir les visuels"},
+ "story": {"from": "Je viens de Toretsk. L'histoire de ces noms", "h": "Des villes qu'on entend", "t": "Les sons de Terykons portent les noms de villes et de villages de la région de Donetsk. Son auteur vient de Toretsk, que l'armée russe a détruite. Voici l'histoire de ces noms, avec des photos.", "b": "Lire l'histoire", "alt": "Toretsk vue du ciel : des immeubles vides sous la neige, des terrils blancs à l'horizon", "cap": "Toretsk, mars 2025.", "photo": "Photo :"},
+ "inst": {
+  "h": "Il s'installe depuis le navigateur",
+  "t": "Rien à télécharger, rien à démonter. S'il ne te convient pas, tu peux remettre le firmware d'origine de M-VAVE.",
+  "steps": ["Branche le FM-1 à l'ordinateur avec un câble USB qui transporte des données, pas seulement du courant.", "Ouvre la page d'installation dans Chrome ou Edge et autorise le MIDI.", "Appuie sur « Installer » et laisse le câble branché tant que le FM-1 n'a pas redémarré."],
+  "b2": "Déjà sous Terykons ? Sauvegarde d'abord"
+ },
+ "learn": {
+  "h": "On s'y retrouve vite",
+  "cells": [
+   {"to": "docs", "h": "Documentation", "t": "Le manuel, le démarrage rapide et l'aide-mémoire : à lire ici ou à emporter en PDF."},
+   {"to": "panel", "h": "Carte des commandes", "t": "Touche un bouton ou un potard et tu verras tout ce qu'il fait."},
+   {"to": "emu", "h": "Émulateur", "t": "Le même firmware dans un onglet, avec le son et tous les boutons."},
+   {"to": "faq", "h": "Questions fréquentes", "t": "Est-ce sans danger, peut-on revenir en arrière, que deviennent tes sons et tes patterns."}
+  ]
+ },
+ "news": {"h": "Quoi de neuf", "t": "Terykons avance vite. Chaque version lit les patterns, les sons et les réglages des précédentes.", "b": "Toutes les versions", "b2": "Écrire à l'auteur"},
+ "credits": {
+  "h": "Crédits et licences",
+  "list": ["Terykons est écrit par **GRAVCODE**. Instagram : [@gravcode_](https://www.instagram.com/gravcode_).", "Les moteurs viennent de Mutable Instruments Plaits, la réverbe et les couleurs de bande de Mutable Instruments Beads, plus leur bibliothèque stmlib. Tout est d'Émilie Gillet, sous licence MIT. [Le code source](https://github.com/pichenettes/eurorack).", "Construit sur fm1-base de Charles Vestal et sur felucca-bsp, issu de Felucca de Leo Kuroshita (Hügelton Instruments), MPL-2.0. Les polices sont Barlow et, pour le cyrillique, Fira Sans (SIL OFL 1.1).", "Le Wi-Fi et Ableton Link sont de Henri David ; Link suit le code de la bibliothèque d'Ableton (Copyright 2016 Ableton AG), GPL-3.0-only.", "Le firmware dans son ensemble : GPL-3.0-only ; les fichiers propres à Terykons : MPL-2.0. [Tout le code sur GitHub](https://github.com/gravkode/gravkode-fm1)."],
+  "mit": "La licence MIT de Plaits, Beads et stmlib"
+ }
+}

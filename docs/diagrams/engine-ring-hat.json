@@ -3,7 +3,9 @@
   "en": "RING HAT: squares that multiply each other",
   "uk": "RING HAT: квадрати, що множаться між собою",
   "ru": "RING HAT: квадраты, которые перемножаются",
-  "es": "RING HAT: cuadradas que se multiplican"
+  "es": "RING HAT: cuadradas que se multiplican",
+  "fr": "RING HAT : des carrés qui se multiplient",
+  "de": "RING HAT: Rechtecke, die sich multiplizieren"
  },
  "size": [
   1000,
@@ -473,7 +475,9 @@
     "en": "out",
     "uk": "вихід",
     "ru": "выход",
-    "es": "salida"
+    "es": "salida",
+    "fr": "sortie",
+    "de": "Ausgang"
    },
    "size": 18
   },
@@ -556,7 +560,9 @@
     "en": "3 pairs, multiplied",
     "uk": "3 пари, перемножені",
     "ru": "3 пары, перемноженные",
-    "es": "3 pares multiplicados"
+    "es": "3 pares multiplicados",
+    "fr": "3 paires multipliées",
+    "de": "3 Paare, multipliziert"
    },
    "anchor": "middle",
    "in": "q",
@@ -570,7 +576,9 @@
     "en": "band and high-pass",
     "uk": "смуга й зріз низів",
     "ru": "полоса и срез низа",
-    "es": "banda y paso alto"
+    "es": "banda y paso alto",
+    "fr": "bande et passe-haut",
+    "de": "Band- und Hochpass"
    },
    "anchor": "middle",
    "in": "b",
@@ -584,7 +592,9 @@
     "en": "noise mixed in",
     "uk": "домішок шуму",
     "ru": "примесь шума",
-    "es": "mezcla de ruido"
+    "es": "mezcla de ruido",
+    "fr": "ajout de bruit",
+    "de": "Rauschen dazu"
    },
    "anchor": "middle",
    "in": "n",
@@ -598,7 +608,9 @@
     "en": "fades in two stages",
     "uk": "згасає у два етапи",
     "ru": "затухает в два этапа",
-    "es": "se apaga en dos fases"
+    "es": "se apaga en dos fases",
+    "fr": "chute en 2 étapes",
+    "de": "klingt in 2 Stufen aus"
    },
    "anchor": "middle",
    "in": "v",

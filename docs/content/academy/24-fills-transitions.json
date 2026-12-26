@@ -232,6 +232,81 @@
     "Prueba a volver sin fill. Escucha las dos grabaciones de abajo: el cambio es el mismo y la costura se oye solo en una."
    ],
    "takes": {"result": "Ocho compases con fills", "cut": "Los mismos cambios sin fills", "groove": "El siete: el groove", "break": "El ocho: el break"}
+  },
+  "fr": {
+   "title": "Fills et transitions en live",
+   "short": "Un fill qui attend sous un bouton, un deuxième pattern pour le break et un changement qui tombe toujours sur le un.",
+   "goal": "Cacher un fill dans le pattern et l'appeler avec [[SEL]], faire à côté un pattern sans grave, puis aller et revenir sans arrêter la musique.",
+   "lead": "Un beat terminé n'est pas encore un concert. Le concert commence quand quelque chose s'en va et revient, et que juste avant quelqu'un prévient : maintenant. Aujourd'hui, c'est toi qui préviens. Le fill est déjà dans le pattern. Personne ne l'entend tant que tu ne maintiens pas un bouton.",
+   "result": "Deux mesures de groove, des toms, quatre mesures sans kick où la basse a perdu son plancher, la caisse claire accélère, encore les toms, et tout retombe en place. Huit mesures, deux boutons, pas un coup hors de la grille.",
+   "steps": {
+    "tom": {
+     "h": "Des toms pour le fill",
+     "t": "[[D4]] se taisait jusqu'ici. `C LYMAN` est un kick, mais [[D4]] le joue deux octaves plus haut, et ça donne un tom bien rond. Cinq coups, sur 10, 12, 13, 15 et 16. Maintiens les trois derniers ensemble et descends `TUNE` à −10 : les toms dévalent la pente. Pour l'instant ils jouent à chaque mesure, et c'est trop."
+    },
+    "fill": {
+     "h": "Cache-les",
+     "t": "Maintiens un pas et tourne [[ALGORITHM]] presque jusqu'au bout, sur `FILL`. Pareil pour chacun des cinq. Après le dernier, les toms se taisent : désormais, c'est toi qu'ils attendent."
+    },
+    "aside": {
+     "h": "Le kick s'écarte",
+     "t": "Un fill ne s'entend pas si tout gronde en dessous. Mets `NOT FILL` aux kicks du 4 et du 11 : ils se taisent pendant le fill. Maintiens [[SEL]] pendant une mesure environ. `FILL ON`, et les toms roulent dans l'espace libre. Relâche, et tout redevient comme avant."
+    },
+    "copy": {
+     "h": "Une copie pour le break",
+     "t": "[[HOME+OCT-]] copie le pattern sept, la touche blanche 8 ouvre le huitième, [[HOME+OCT+]] deux fois le colle. Le premier appui demande, le deuxième le fait. Le fill et le roulement de caisse claire sont partis avec la copie."
+    },
+    "break": {
+     "h": "Enlève le plancher",
+     "t": "[[SEQ+REC]] efface le kick. La caisse claire reçoit en plus les pas 1 et 5 : elle marchait à mi-vitesse, la voilà au pas militaire. Coupe ensuite le bas de la basse : [[SEQ]] + [[K1]] à la page `FILTER` du mixeur, jusqu'à `HP 220`. C'est un verrou sur tous les pas, et il ne vit que dans ce pattern. Écoute quatre mesures : à la quatrième arrive le roulement de la leçon précédente.",
+     "tip": "Le potard à l'écran reste sur `OFF`. C'est normal : c'est le verrou qui coupe, et le mixeur n'a pas changé pour les autres patterns."
+    },
+    "change": {
+     "h": "Aller et retour",
+     "t": "Pendant qu'un pattern joue, [[HOME]] et une touche blanche en mettent un autre en attente. `NEXT PATTERN 7`, et le changement arrive pile au début d'une mesure, donc rien ne presse. L'ordre est : d'abord la mise en attente, puis [[SEL]] jusqu'à la fin de la mesure. Passe du sept au huit, attends trois mesures et reviens.",
+     "tip": "Les toms sont dans la deuxième moitié de la mesure. Maintiens [[SEL]] avant le troisième temps et tu les auras tous les cinq."
+    },
+    "save": {"h": "Sauvegarde", "t": "Arrête et sauvegarde. Le pattern huit, le FM-1 l'a écrit lui-même quand tu en es sorti."}
+   },
+   "mistakes": ["Le mixeur s'est ouvert à la place du fill : `PAGE MIXER` vient d'un appui court. Maintiens [[SEL]] plus de 0,2 seconde.", "Le pattern huit est vide : tu as appuyé une fois sur [[OCT+]] et relâché [[HOME]]. L'écran demandait `PASTE INTO 8? OCT+ AGAIN` et n'a jamais eu sa réponse.", "Le retour n'a impressionné personne. Un break doit durer plus d'une mesure, sinon le kick n'a pas le temps de manquer."],
+   "more": ["Maintiens [[HOME]] et appuie sur les touches blanches 7 et 8 : `CHAIN 7 8`. Les patterns tournent tout seuls et tes mains restent libres pour [[SEL]].", "Dans le pattern huit, pose le kick sur 15 et 16 avec la condition `4:4`. Il frappe à la porte un instant avant le retour.", "Essaie de revenir sans fill. Écoute les deux enregistrements ci-dessous : le changement est le même, et la couture ne s'entend que dans un seul."],
+   "takes": {"result": "Huit mesures avec fills", "cut": "Les mêmes changements, sans fills", "groove": "Le sept : le groove", "break": "Le huit : le break"}
+  },
+  "de": {
+   "title": "Fills und Live-Übergänge",
+   "short": "Ein Fill, das unter einem Knopf wartet, ein zweites Pattern für den Break und ein Wechsel, der immer auf der Eins landet.",
+   "goal": "Ein Fill im Pattern verstecken und mit [[SEL]] abrufen, daneben ein Pattern ohne Tiefen bauen und hin und zurück wechseln, ohne die Musik anzuhalten.",
+   "lead": "Ein fertiger Beat ist noch kein Auftritt. Der fängt da an, wo etwas verschwindet und wiederkommt und kurz vorher jemand Bescheid gibt: jetzt. Heute gibst du Bescheid. Das Fill liegt schon im Pattern. Niemand hört es, bis du einen Knopf hältst.",
+   "result": "Zwei Takte Groove, Toms, vier Takte ohne Kick mit einem Bass, der den Boden verloren hat, die Snare zieht an, noch einmal die Toms, und alles fällt wieder rein. Acht Takte, zwei Knöpfe, kein Hit neben dem Raster.",
+   "steps": {
+    "tom": {
+     "h": "Toms für das Fill",
+     "t": "[[D4]] war bisher still. `C LYMAN` ist eine Kick, aber [[D4]] spielt sie zwei Oktaven höher, und heraus kommt ein rundes Tom. Fünf Hits, auf 10, 12, 13, 15 und 16. Halte die letzten drei zusammen und dreh `TUNE` auf −10: Die Toms laufen bergab. Noch spielen sie in jedem Takt, und das ist zu viel."
+    },
+    "fill": {"h": "Versteck sie", "t": "Halte einen Step und dreh [[ALGORITHM]] fast bis ans Ende, auf `FILL`. Dasselbe bei allen fünf. Nach dem letzten verstummen die Toms: Ab jetzt warten sie auf dich."},
+    "aside": {
+     "h": "Die Kick macht Platz",
+     "t": "Ein Fill hört man nicht, wenn darunter alles weiterrumpelt. Gib den Kicks auf 4 und 11 `NOT FILL`: Sie schweigen, solange das Fill läuft. Halte [[SEL]] etwa einen Takt lang. `FILL ON`, und die Toms rollen durch freien Raum. Lass los, und alles ist wie vorher."
+    },
+    "copy": {
+     "h": "Eine Kopie für den Break",
+     "t": "[[HOME+OCT-]] kopiert Pattern sieben, die weiße Taste 8 öffnet das achte, zweimal [[HOME+OCT+]] fügt ein. Der erste Druck fragt, der zweite macht es. Das Fill und der Snare-Wirbel sind mitgekommen."
+    },
+    "break": {
+     "h": "Nimm den Boden weg",
+     "t": "[[SEQ+REC]] löscht die Kick. Die Snare bekommt zusätzlich die Steps 1 und 5: Eben ging sie noch im halben Tempo, jetzt marschiert sie. Dann schneidest du dem Bass die Tiefen ab: [[SEQ]] + [[K1]] auf der Seite `FILTER` im Mixer, bis `HP 220`. Das ist ein Lock auf jedem Step, und er gilt nur in diesem Pattern. Hör vier Takte zu: Im vierten kommt der Wirbel aus der letzten Lektion.",
+     "tip": "Der Regler auf dem Display bleibt auf `OFF`. Das stimmt so: Den Schnitt macht der Lock, und für die anderen Patterns hat sich am Mixer nichts geändert."
+    },
+    "change": {
+     "h": "Hin und zurück",
+     "t": "Während ein Pattern läuft, stellst du mit [[HOME]] und einer weißen Taste ein anderes in die Warteschlange. `NEXT PATTERN 7`, und der Wechsel kommt genau am Taktanfang, du brauchst dich also nicht zu beeilen. Die Reihenfolge: erst einreihen, dann [[SEL]] bis zum Ende des Takts. Geh von sieben auf acht, warte drei Takte und komm zurück.",
+     "tip": "Die Toms liegen in der zweiten Takthälfte. Halte [[SEL]] vor dem dritten Schlag, dann hörst du alle fünf."
+    },
+    "save": {"h": "Speichern", "t": "Halt an und speichere. Pattern acht hat der FM-1 selbst gesichert, als du es verlassen hast."}
+   },
+   "mistakes": ["Statt des Fills ist der Mixer aufgegangen: `PAGE MIXER` kommt bei kurzem Druck. Halte [[SEL]] länger als 0,2 Sekunden.", "Pattern acht ist leer: Du hast [[OCT+]] einmal gedrückt und [[HOME]] losgelassen. Das Display hat `PASTE INTO 8? OCT+ AGAIN` gefragt und keine Antwort bekommen.", "Die Rückkehr hat niemanden beeindruckt. Ein Break muss länger als einen Takt dauern, sonst hat keiner Zeit, die Kick zu vermissen."],
+   "more": ["Halte [[HOME]] und drück die weißen Tasten 7 und 8: `CHAIN 7 8`. Die Patterns laufen von allein im Kreis, und deine Hände sind frei für [[SEL]].", "Setz in Pattern acht die Kick auf 15 und 16 mit der Bedingung `4:4`. Sie klopft kurz vor der Rückkehr an die Tür.", "Versuch die Rückkehr ohne Fill. Hör dir unten beide Aufnahmen an: Der Wechsel ist derselbe, die Naht hörst du nur in einer."],
+   "takes": {"result": "Acht Takte mit Fills", "cut": "Dieselben Wechsel ohne Fills", "groove": "Sieben: der Groove", "break": "Acht: der Break"}
   }
  }
 }

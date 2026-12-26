@@ -1,0 +1,105 @@
+{
+ "title": "Documentation",
+ "seo": "Manuel de Terykons pour le M-VAVE FM-1 : en ligne et PDF",
+ "description": "Le manuel de Terykons dans le navigateur et en PDF : recherche, chapitres, table MIDI et dépannage.",
+ "lead": "Tout sur l'instrument au même endroit : pose ta question, feuillette les chapitres ou emporte le PDF.",
+ "search_l": "Que cherches-tu ?",
+ "search": "sidechain, MICRO, sauvegarde…",
+ "find": "Chercher",
+ "search_t": "La recherche se fait dans ton navigateur. Tape les mots de l'écran tels quels : `GLUE`, `RATCHET`, `BASE ABS`.",
+ "found": "Trouvés : {n}",
+ "none": "Rien trouvé. Essaie un mot plus court ou un nom vu à l'écran.",
+ "pdf_h": "Des PDF à emporter",
+ "pdf_t": "Pour imprimer, et pour les endroits sans Internet. Les liens à l'intérieur marchent.",
+ "pdf_none": "Les PDF de cette version sont encore en préparation. Les chapitres ci-dessous se lisent déjà.",
+ "pdf": {
+  "manual": [
+   "Manuel d'utilisation",
+   "Le livre entier, de l'installation au mastering, avec chaque page, potard et combinaison."
+  ],
+  "quick": [
+   "Démarrage rapide",
+   "La première demi-heure : installer, jouer, enregistrer un pattern."
+  ],
+  "cheat": [
+   "Aide-mémoire",
+   "Toutes les combinaisons sur deux pages. Imprime-le et garde-le près du FM-1."
+  ]
+ },
+ "facts": "version {v} · {n} pages · {mb} Mo",
+ "view": "Ouvrir",
+ "save": "Télécharger",
+ "topics_h": "Par sujet",
+ "topics": [
+  {
+   "to": "guide",
+   "h": "Guide interactif",
+   "t": "La façade, le trajet du son et le séquenceur, à essayer du doigt"
+  },
+  {
+   "to": "signal",
+   "h": "Trajet du son",
+   "t": "Du moteur au haut-parleur, bloc par bloc"
+  },
+  {
+   "to": "engines",
+   "h": "Moteurs de synthèse",
+   "t": "Une fiche pour chacun des {n_engines} moteurs"
+  },
+  {
+   "to": "live",
+   "h": "LIVE",
+   "t": "Scènes, macros et groupes de mute"
+  },
+  {
+   "to": "song",
+   "h": "Song Mode",
+   "t": "Lignes, répétitions et prises en direct"
+  },
+  {
+   "to": "usb",
+   "h": "Audio USB",
+   "t": "Dix canaux vers la DAW"
+  },
+  {
+   "to": "link",
+   "h": "Ableton Link et le réseau",
+   "t": "Câble, routeur ou réseau du FM-1"
+  },
+  {
+   "to": "midi",
+   "h": "Implémentation MIDI",
+   "t": "Ports, canaux, CC et messages"
+  },
+  {
+   "to": "trouble",
+   "h": "Dépannage",
+   "t": "Du silence au plantage"
+  },
+  {
+   "to": "faq",
+   "h": "Questions fréquentes",
+   "t": "Ce qu'on demande avant d'installer"
+  }
+ ],
+ "book_h": "Le manuel par chapitres",
+ "book_t": "Le même texte que le PDF. Les chapitres sont en anglais, le reste du site en français.",
+ "one": "Tout le manuel sur une page (en anglais)",
+ "contents": "Sommaire",
+ "prev": "Chapitre précédent",
+ "next": "Chapitre suivant",
+ "parts": [
+  "Découvrir l'instrument",
+  "Le moteur de son",
+  "Presets",
+  "Le séquenceur",
+  "Patterns et morceaux",
+  "Mixeur",
+  "Effets et master",
+  "LIVE",
+  "MIDI et USB",
+  "Ableton Link et le réseau",
+  "Le système",
+  "Référence"
+ ]
+}

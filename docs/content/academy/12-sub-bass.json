@@ -170,6 +170,82 @@
    "mistakes": ["El subgrave está una octava demasiado abajo, a 24 Hz: hay nivel en la pantalla y no hay sonido. Mantén la nota más grave entre 40 y 60 Hz y busca las demás hacia arriba.", "Has subido `INDEX` para oír el subgrave y los graves se han ido. A partir de 30 el segundo armónico alcanza a la nota. Con 20–25 basta.", "El bombo está en otra nota que el subgrave: en lugar de peso oyes un batido lento. Dale al bombo la nota del subgrave con `TUNE`, dos clics por semitono."],
    "more": ["Alarga el primer sol a todo el compás: `DURATION` 16. Se vuelve más hipnótico, y la segunda nota solo lo vuelve a empezar.", "Silencia el bajo `S2` en el mezclador y deja el bombo con el subgrave. Eso ya es dub techno, solo falta el acorde.", "Prueba la saturación en lugar de `INDEX`: en `CHARACTER` pon `DRIVE` 35 y el tipo `TUBE`. También salen algunos armónicos, pero estos siguen el nivel de la nota."],
    "takes": {"before": "Sin subgrave", "loud": "El subgrave a tope", "result": "Después de la lección"}
+  },
+  "fr": {
+   "title": "Un sub très profond",
+   "short": "Un sinus pur sous un beat terminé : une note qu'on sent plus qu'on ne l'entend, et quatre façons de ne pas la gâcher.",
+   "goal": "Faire un sub avec le moteur `FM 2-OP`, le glisser sous la basse de la leçon 11 et l'écarter du chemin d'un kick qui vit sur la même note.",
+   "lead": "Un sub, c'est le son le plus simple de la musique et le plus difficile d'un mix. Un seul sinus sous 60 Hz n'a ni caractère ni souffle, et pourtant il mange plus de réserve de niveau que tout le reste réuni. On le fait donc en une minute, et le reste de la leçon parle d'autre chose : combien il en faut, quand il doit se taire, et comment l'entendra quelqu'un qui n'a pas de caisson de basses.",
+   "result": "La basse a un plancher : de longs sol à 49 Hz tiennent entre les kicks et s'effacent quand le kick tombe. Le mix pèse plus lourd, et il n'est même pas un décibel plus fort.",
+   "steps": {
+    "sine": {
+     "h": "Un seul sinus",
+     "t": "Sur `S1`, choisis le moteur `FM 2-OP` et descends `INDEX` à zéro. Le modulateur se tait, il ne reste que la porteuse : un sinus pur, sans une seule harmonique. La deuxième touche blanche est un sol, 49 Hz. Au casque ça bourdonne, sur un téléphone on n'entend rien du tout, et c'est normal."
+    },
+    "edges": {
+     "h": "Les bords de la note",
+     "t": "Un sinus qui part d'un coup commence par un clic. `ATTACK` 20 ms l'enlève : au-dessus de 400 Hz, le départ est 16 dB plus faible, et la basse n'est pas en retard. `SUSTAIN` 100 tient la note bien droite, `RELEASE` 120 la laisse partir en douceur."
+    },
+    "line": {
+     "h": "Peu de notes, et longues",
+     "t": "Deux longs sol, puis fa et si bémol en même temps que la basse. Les notes rapides ne servent à rien ici : un cycle à 49 Hz dure 20 ms, et une note courte n'a pas le temps de devenir une note. Écoute : le mix a gonflé de presque 6 dB, et la frappe du kick a disparu."
+    },
+    "heard": {
+     "h": "Pour que tout le monde l'entende",
+     "t": "`RATIO` 24 met le modulateur sur la même note, et `INDEX` ajoute alors des harmoniques dans l'ordre, à partir de la deuxième. À 45, cette deuxième harmonique, 98 Hz, est plus forte que la note elle-même : le sub est devenu une basse ordinaire. À 23, elle est 8 dB en dessous. La note ne bouge pas, et on entend sa trace même là où il n'y a pas de graves."
+    },
+    "level": {
+     "h": "Combien il en faut",
+     "t": "`VOL` 70, soit −6 dB. Laisse-le à cent, et le sub prend toute la réserve de niveau pendant que le limiteur mange le kick. Un test simple : coupe-le, et le beat doit paraître plus pauvre. Si tu n'entends plus que le sub, il y en a trop."
+    },
+    "duck": {
+     "h": "Céder le passage au kick",
+     "t": "Le kick est sur sol lui aussi, et ensemble ils poussent la même fréquence. Un sidechain depuis `D1` : `DEPTH` 100, `THRESH` −36, `RELEASE` 100 ms. Quand le kick tombe, le sub s'efface d'environ 14 dB, et au temps suivant il est de nouveau debout.",
+     "tip": "La basse de `S2` n'a pas besoin de sidechain : sur les temps, elle se tait déjà."
+    },
+    "save": {"h": "Sauvegarde", "t": "Arrête et sauvegarde. Ensuite, va l'écouter sur la pire enceinte de la maison."}
+   },
+   "mistakes": ["Le sub est une octave trop bas, à 24 Hz : il y a du niveau à l'écran et pas de son. Garde la note la plus grave entre 40 et 60 Hz et prends les autres au-dessus.", "Tu as monté `INDEX` pour entendre le sub, et les graves ont disparu. Au-delà de 30, la deuxième harmonique rattrape la note. 20–25 suffit.", "Le kick est sur une autre note que le sub : à la place du poids, tu entends un battement lent. Donne au kick la note du sub avec `TUNE`, deux crans par demi-ton."],
+   "more": ["Étire le premier sol sur toute la mesure : `DURATION` 16. C'est plus hypnotique, et la deuxième note ne fait que le relancer.", "Coupe la basse `S2` au mixeur et laisse le kick avec le sub. C'est déjà de la dub techno, il ne manque que l'accord.", "Essaie la saturation à la place d'`INDEX` : sur `CHARACTER`, mets `DRIVE` 35 et le type `TUBE`. Là aussi, quelques harmoniques arrivent, mais elles suivent le niveau de la note."],
+   "takes": {"before": "Sans le sub", "loud": "Le sub à fond", "result": "Après la leçon"}
+  },
+  "de": {
+   "title": "Tiefer Sub-Bass",
+   "short": "Ein reiner Sinus unter einem fertigen Beat: ein Ton, den du mehr spürst als hörst, und vier Wege, ihn nicht zu verderben.",
+   "goal": "Mit der Engine `FM 2-OP` einen Sub bauen, ihn unter den Bass aus Lektion 11 legen und dafür sorgen, dass er einer Kick auf demselben Ton nicht im Weg steht.",
+   "lead": "Ein Sub ist der einfachste Sound der Musik und der schwierigste im Mix. Ein einzelner Sinus unter 60 Hz hat keinen Charakter und kein Zischen, frisst aber mehr Headroom als alles andere zusammen. Gebaut ist er deshalb in einer Minute. Der Rest der Lektion handelt davon, wie viel du davon brauchst, wann er schweigen soll und wie ihn jemand ohne Subwoofer hört.",
+   "result": "Der Bass hat jetzt einen Boden unter sich: Lange G bei 49 Hz stehen zwischen den Kicks und ducken sich, wenn die Kick landet. Der Mix ist schwerer und nicht einmal ein Dezibel lauter.",
+   "steps": {
+    "sine": {
+     "h": "Ein Sinus",
+     "t": "Wähl auf `S1` die Engine `FM 2-OP` und dreh `INDEX` auf null. Der Modulator verstummt, übrig bleibt nur der Träger: ein reiner Sinus, kein einziger Oberton. Die zweite weiße Taste ist G, 49 Hz. Im Kopfhörer brummt es, aus dem Handy kommt gar nichts, und das soll so sein."
+    },
+    "edges": {
+     "h": "Die Ränder einer Note",
+     "t": "Ein Sinus, der schlagartig beginnt, beginnt mit einem Klick. `ATTACK` 20 ms nimmt ihn weg: Über 400 Hz ist der Anfang 16 dB leiser, und der Bass kommt nicht zu spät. `SUSTAIN` 100 hält die Note gerade, `RELEASE` 120 lässt sie weich los."
+    },
+    "line": {
+     "h": "Wenige und lange",
+     "t": "Zwei lange G, dann F und B zusammen mit dem Bass. Schnelle Noten bringen hier nichts: Eine Schwingung bei 49 Hz dauert 20 ms, eine kurze Note hat gar keine Zeit, ein Ton zu werden. Hör hin: Der Mix ist um fast 6 dB angeschwollen, und der Punch der Kick ist verschwunden."
+    },
+    "heard": {
+     "h": "Damit ihn alle hören",
+     "t": "`RATIO` 24 setzt den Modulator auf denselben Ton, und jetzt bringt `INDEX` die Obertöne der Reihe nach dazu, von der zweiten Harmonischen an aufwärts. Bei 45 ist diese zweite Harmonische, 98 Hz, lauter als der Ton selbst: Aus dem Sub ist ein gewöhnlicher Bass geworden. Bei 23 liegt sie 8 dB darunter. Der Ton bleibt stehen, und seine Spur hört man auch dort, wo es keine Tiefen gibt."
+    },
+    "level": {
+     "h": "Wie viel davon",
+     "t": "`VOL` 70, das sind −6 dB. Lass ihn auf hundert, und der Sub nimmt sich den ganzen Headroom, während der Limiter die Kick frisst. Die Probe ist einfach: Schalt ihn aus, und der Beat sollte ärmer wirken. Hörst du nur noch den Sub, ist es zu viel."
+    },
+    "duck": {
+     "h": "Der Kick den Vortritt lassen",
+     "t": "Die Kick steht auch auf G, und zusammen drücken beide auf dieselbe Frequenz. Eine Sidechain von `D1`: `DEPTH` 100, `THRESH` −36, `RELEASE` 100 ms. Landet die Kick, duckt sich der Sub um etwa 14 dB, und zum nächsten Schlag steht er wieder in voller Größe da.",
+     "tip": "Der Bass auf `S2` braucht keine Sidechain: Auf den Schlägen schweigt er sowieso."
+    },
+    "save": {"h": "Speichern", "t": "Stoppen und speichern. Dann hör es dir auf dem schlechtesten Lautsprecher im Haus an."}
+   },
+   "mistakes": ["Der Sub liegt eine Oktave zu tief, 24 Hz: Auf dem Display ist Pegel, zu hören ist nichts. Halt die tiefste Note zwischen 40 und 60 Hz und leg die anderen darüber.", "Du hast `INDEX` aufgedreht, um den Sub zu hören, und das Fundament ist weg. Ab 30 holt die zweite Harmonische den Ton ein. 20–25 reichen.", "Die Kick steht auf einem anderen Ton als der Sub: Statt Gewicht hörst du eine langsame Schwebung. Gib der Kick mit `TUNE` den Ton des Subs, zwei Klicks pro Halbton."],
+   "more": ["Zieh das erste G über den ganzen Takt: `DURATION` 16. Es wird hypnotischer, und die zweite Note setzt einfach neu an.", "Mute den Bass `S2` im Mixer und lass die Kick mit dem Sub allein. Das ist schon Dub Techno, es fehlt nur der Akkord.", "Nimm statt `INDEX` einmal Sättigung: Stell auf `CHARACTER` `DRIVE` 35 und den Typ `TUBE` ein. Wieder ein paar Obertöne, nur folgen diese dem Pegel der Note."],
+   "takes": {"before": "Ohne Sub", "loud": "Der Sub voll auf", "result": "Nach der Lektion"}
   }
  }
 }

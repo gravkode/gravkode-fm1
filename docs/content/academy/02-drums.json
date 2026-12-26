@@ -137,6 +137,61 @@
    "mistakes": ["Giras [[K2]] y cambia otra cosa: hay que mantener el paso mientras giras.", "Las notas fantasma suenan tanto como las normales. Bájalas a 25–35, su sitio está debajo del ritmo.", "Después de `DOUBLE` las teclas muestran el segundo compás. [[OCT-]] vuelve al primero."],
    "more": ["Mueve las notas fantasma de 8 y 10 a 4 y 15 y oye hacia dónde tira ahora el ritmo.", "Mantén [[SEQ]] y gira [[K2]]: un swing de 54–56 desplaza los pasos pares y el techno empieza a oler a house.", "Quita el charles abierto del paso 15. El silencio antes del primer tiempo también es un acento."],
    "takes": {"flat": "Todos los golpes iguales", "result": "Con acentos y segundo compás"}
+  },
+  "fr": {
+   "title": "Les bases de la programmation de batterie",
+   "short": "Des accents, des coups légers et une deuxième mesure avec une surprise : comment un rythme de machine prend du groove.",
+   "goal": "Faire vivre le beat avec la vélocité, des ghost notes de caisse claire et un kick qui trébuche une fois toutes les deux mesures.",
+   "lead": "Le beat de la première leçon est régulier comme une presse d'usine : tous les coups sont pareils. Un batteur ne joue pas comme ça. Certains coups sont plus forts, d'autres plus doux, et le groove naît de cette différence. Tu vas ajouter deux ou trois notes ; la vélocité, c'est-à-dire la force du coup, fait le reste.",
+   "result": "Les charlestons respirent, la caisse claire marmonne entre ses coups, et à la fin de la deuxième mesure le kick renvoie la boucle à son début. À peine plus de notes qu'avant, et on peut l'écouter bien plus longtemps.",
+   "steps": {
+    "flat": {
+     "h": "Des charlestons en ligne droite",
+     "t": "Ajoute le charleston fermé sur les temps. Il joue maintenant partout sauf sur les pas de l'ouvert, toujours avec la même force. Écoute une minute : l'oreille fatigue, elle n'a rien à quoi s'accrocher."
+    },
+    "accents": {
+     "h": "La force du coup",
+     "t": "Maintiens un pas et tourne [[K2]] : c'est `VELOCITY`, la force du coup. Les quatre pas juste après les kicks deviennent légers, à 40. Après eux, chaque charleston sonne comme une marche qu'on monte, et le beat se met à balancer."
+    },
+    "ghosts": {
+     "h": "Caisses claires légères",
+     "t": "Deux coups sur les pas 8 et 10, à 35. Seuls, on les remarque à peine, mais enlève-les et le beat sonne creux. Les batteurs appellent ça des ghost notes, des notes fantômes."
+    },
+    "second": {
+     "h": "Une deuxième mesure à elle",
+     "t": "`DOUBLE` transforme seize pas en trente-deux : la deuxième mesure copie la première. Sur la page deux, ajoute un kick à l'avant-dernier pas, un peu plus doux. Il renvoie la boucle au début d'un coup de pied."
+    },
+    "save": {"h": "Sauvegarde", "t": "Arrête, sauvegarde. Ensuite vient la basse."}
+   },
+   "mistakes": ["Tu tournes [[K2]] et c'est autre chose qui change : il faut maintenir le pas pendant que tu tournes.", "Les ghost notes sont aussi fortes que les vraies. Descends-les à 25–35, leur place est sous le beat.", "Après `DOUBLE`, les touches montrent la deuxième mesure. [[OCT-]] te ramène à la première."],
+   "more": ["Déplace les ghost notes de 8 et 10 vers 4 et 15, et écoute de quel côté tire maintenant le beat.", "Maintiens [[SEQ]] et tourne [[K2]] : un swing de 54–56 décale les pas pairs, et la techno commence à sentir la house.", "Enlève le charleston ouvert du pas 15. Un silence avant le premier temps, c'est aussi un accent."],
+   "takes": {"flat": "Tous les coups pareils", "result": "Avec accents et deuxième mesure"}
+  },
+  "de": {
+   "title": "Drums programmieren: die Grundlagen",
+   "short": "Akzente, leise Schläge und ein zweiter Takt mit Überraschung: So wird aus dem Beat einer Maschine ein Groove.",
+   "goal": "Den Beat mit Velocity, Ghost Notes auf der Snare und einer Kick, die alle zwei Takte einmal stolpert, zum Leben bringen.",
+   "lead": "Der Beat aus der ersten Lektion ist so gleichmäßig wie eine Stanze: Jeder Schlag ist gleich. Ein Drummer spielt nicht so. Mal schlägt er härter, mal weicher, und aus diesem Unterschied kommt der Groove. Du setzt zwei, drei Noten dazu, den Rest macht die Velocity, also die Anschlagstärke.",
+   "result": "Die Hats atmen, die Snare murmelt zwischen ihren Schlägen, und am Ende des zweiten Takts stößt die Kick den Loop zurück an seinen Anfang. Kaum mehr Noten als vorher, und du kannst viel länger zuhören.",
+   "steps": {
+    "flat": {
+     "h": "Hats in einer geraden Linie",
+     "t": "Setz die geschlossene Hi-Hat auch auf die Schläge. Jetzt spielt sie überall außer auf den Steps der offenen, jeder Schlag gleich hart. Hör eine Minute zu: Das Ohr wird müde, es findet nirgends Halt."
+    },
+    "accents": {
+     "h": "Wie hart ein Schlag ist",
+     "t": "Halte einen Step und dreh [[K2]]: Das ist `VELOCITY`, die Härte des Schlags. Die vier Steps direkt nach den Kicks werden leise, auf 40. Danach klingt jede nächste Hat wie eine Stufe nach oben, und der Beat fängt an zu schaukeln."
+    },
+    "ghosts": {"h": "Leise Snares", "t": "Zwei Schläge auf den Steps 8 und 10 mit 35. Für sich allein bemerkst du sie kaum, aber nimm sie weg, und der Beat wird hohl. Drummer nennen sie Ghost Notes."},
+    "second": {
+     "h": "Ein eigener zweiter Takt",
+     "t": "`DOUBLE` macht aus sechzehn Steps zweiunddreißig, der zweite Takt ist eine Kopie des ersten. Setz auf Seite zwei eine Kick auf den vorletzten Step, etwas leiser. Sie stößt den Loop zurück an den Anfang."
+    },
+    "save": {"h": "Speichern", "t": "Stoppen, speichern. Als Nächstes kommt der Bass."}
+   },
+   "mistakes": ["Du drehst [[K2]], und etwas anderes ändert sich: Der Step muss gehalten sein, während du drehst.", "Die Ghost Notes sind so laut wie die richtigen Schläge. Geh auf 25–35 herunter, ihr Platz ist unter dem Beat.", "Nach `DOUBLE` zeigen die Tasten den zweiten Takt. [[OCT-]] bringt dich zurück zum ersten."],
+   "more": ["Verschieb die Ghost Notes von 8 und 10 auf 4 und 15 und hör, wohin der Beat jetzt zieht.", "Halte [[SEQ]] und dreh [[K2]]: Ein Swing von 54–56 verschiebt die geraden Steps, und der Techno riecht langsam nach House.", "Nimm die offene Hi-Hat von Step 15 weg. Stille vor dem ersten Schlag ist auch ein Akzent."],
+   "takes": {"flat": "Jeder Schlag gleich", "result": "Mit Akzenten und zweitem Takt"}
   }
  }
 }

@@ -200,6 +200,92 @@
    "mistakes": ["De pronto la línea está en otra tonalidad. Un paso toma la última nota que has tocado: has rozado otra tecla. Mantén el paso y gira [[K1]].", "El bajo tapa al bombo y tú subes el bombo. Por encima de 100 no hay nada. Baja el bajo: `VOL` 85.", "No oyes en qué nota está el bombo. Alarga `DECAY` a 90, afina y vuelve a 75."],
    "more": ["Añade una caja: negra 6, [[PRESET]] hasta `I YALTA`, pasos 5 y 13, `VOL` 65. El hueco sobre el bajo se cierra enseguida.", "Abre el `CUTOFF` del bajo a 505: se vuelve más descarado y el agujero bajo la caja se encoge.", "Devuélvele al bajo las notas de los tiempos y ponle un sidechain, como en la lección siguiente. Compara qué mueve más, el silencio o la reverencia."],
    "takes": {"before": "Los dos abajo, un zumbido", "result": "Hechas las paces"}
+  },
+  "fr": {
+   "title": "Réconcilier kick et basse",
+   "short": "Ils sont deux sur la même marche. Une note commune, quatre trous dans la ligne, une queue plus courte, et on entend à nouveau les deux.",
+   "goal": "Monter, à partir d'un pattern vide, un grave où le kick frappe, où la basse roule et où aucun des deux n'avale l'autre.",
+   "lead": "Le kick et la basse habitent au même endroit, entre 45 et 120 Hz. Quand les deux veulent y jouer au même moment, leurs ondes s'additionnent : les crêtes montent et on ne distingue plus rien. Pas encore besoin d'un compresseur pour ça. D'abord on gâche tout exprès, puis on répare en trois décisions.",
+   "result": "Le ronflement est devenu une démarche : ici le kick, là la basse, et sur les deux derniers pas la ligne remue. Les crêtes du grave ont baissé d'environ 3 dB alors que personne n'a touché au volume de la basse. Il reste un peu de place entre 350 et 1400 Hz, et au-dessus, jusqu'au charleston, c'est presque vide : un accord et une caisse claire viendront s'y installer plus tard.",
+   "steps": {
+    "bass": {
+     "h": "Une basse sans pause",
+     "t": "`C MAIORSK` est une basse analogique bien ronde. À l'octave −2, la troisième touche noire donne un si bémol, 58 Hz. Mets cette note sur les seize pas : c'est la première idée qui vient, et c'est là que les ennuis commencent."
+    },
+    "kick": {
+     "h": "Trop de kick",
+     "t": "`C LYMAN` est profond, et on étire encore sa queue : `DECAY` 90. Seul, un kick pareil paraît énorme. Avec la basse, ça devient un long ronflement où l'on devine à peine les coups."
+    },
+    "hat": {"h": "Un charleston pour compter", "t": "Un charleston ouvert entre les temps, `VOL` 55. Il ne se mêle pas de la dispute, mais il te montre où est le rythme et où est la bouillie."},
+    "tune": {
+     "h": "Une note pour deux",
+     "t": "Le kick est sur un sol, 49 Hz, la basse sur un si bémol, 58. Deux voisins aussi graves ne font pas un accord, ils tremblent : neuf fois par seconde. Six crans de `TUNE`, et le kick est en si bémol lui aussi.",
+     "tip": "Un cran de `TUNE` vaut un quart de ton. Deux crans, un demi-ton."
+    },
+    "holes": {
+     "h": "Quatre trous",
+     "t": "Retire la basse des pas 1, 5, 9 et 13. Sur chaque temps, il n'y en a plus qu'un qui joue tout en bas. C'est le mixage le moins cher du monde : tu ne tournes rien, tu te tais. Sur les pas 15 et 16, change les notes en do dièse et sol dièse, pour que la ligne revienne vers son début."
+    },
+    "length": {
+     "h": "La queue du kick",
+     "t": "Le kick est encore couché sur la basse, parce qu'il dure plus d'une double croche. `DECAY` 75 lui laisse son poids et libère la place. C'est l'étape qui compte le plus : les coups dépassent le reste de 2 dB de plus."
+    },
+    "bite": {
+     "h": "Une basse qu'on entend au téléphone",
+     "t": "Un petit haut-parleur ne sait pas jouer 58 Hz, la basse y disparaîtrait. `DRIVE` 80 de type `DIRTY` dessine des harmoniques au-dessus : entre 700 et 1400 Hz, il y en a 12 dB de plus, et le bas reste où il était. L'oreille entend les harmoniques et complète le grave toute seule.",
+     "tip": "Maintiens [[EDIT]] et tourne [[SELECT]] : les pages du son défilent sans tous ces appuis."
+    },
+    "loud": {
+     "h": "Le volume, à la fin",
+     "t": "Pendant le mixage, tout sonnait plutôt doucement, et c'est comme ça qu'il faut faire. `GAIN` +9 dB remonte l'ensemble une fois fini, sans toucher à l'équilibre. Arrête et sauvegarde : les prochaines leçons partent de ce grave-là."
+    }
+   },
+   "mistakes": ["La ligne est soudain dans une autre tonalité. Un pas prend la dernière note jouée : tu as effleuré une autre touche. Maintiens le pas et tourne [[K1]].", "La basse couvre le kick et tu montes le kick. Au-dessus de 100, il n'y a rien de toute façon. Descends la basse : `VOL` 85.", "Tu n'entends pas sur quelle note est le kick. Étire `DECAY` à 90, accorde-le, reviens à 75."],
+   "more": ["Ajoute une caisse claire : touche noire 6, [[PRESET]] sur `I YALTA`, pas 5 et 13, `VOL` 65. Le vide au-dessus de la basse se remplit d'un coup.", "Ouvre le `CUTOFF` de la basse à 505 : elle devient plus effrontée, et le trou sous la caisse claire se resserre.", "Rends à la basse ses notes sur les temps et mets-lui un sidechain, comme dans la leçon suivante. Compare ce qui te fait le plus bouger, le silence ou la révérence."],
+   "takes": {"before": "Les deux en bas, ça ronfle", "result": "Réconciliés"}
+  },
+  "de": {
+   "title": "Kick und Bass, die sich vertragen",
+   "short": "Zwei auf derselben Treppenstufe. Eine gemeinsame Note, vier Löcher in der Linie, ein kürzerer Ausklang, und du hörst wieder beide.",
+   "goal": "Aus einem leeren Pattern ein Low End bauen, in dem die Kick schlägt, der Bass rollt und keiner den anderen verschluckt.",
+   "lead": "Kick und Bass wohnen am selben Ort, zwischen 45 und 120 Hz. Wenn beide dort im selben Moment spielen wollen, addieren sich ihre Wellen: Die Spitzen wachsen, und zu unterscheiden ist nichts mehr. Einen Kompressor braucht es dafür noch nicht. Erst machen wir es mit Absicht kaputt, dann reparieren wir es mit drei Entscheidungen.",
+   "result": "Aus dem Dauerbrummen ist ein Gang geworden: hier die Kick, da der Bass, und auf den letzten beiden Steps bewegt sich die Linie. Die Spitzen im Low End sind um etwa 3 dB gefallen, obwohl niemand die Lautstärke des Basses angefasst hat. Zwischen 350 und 1400 Hz ist noch etwas Platz, und darüber, bis zur Hat, ist es fast leer: Dort ziehen später ein Akkord und eine Snare ein.",
+   "steps": {
+    "bass": {
+     "h": "Ein Bass ohne Pausen",
+     "t": "`C MAIORSK` ist ein runder Analogbass. In Oktave −2 gibt die dritte schwarze Taste ein B, auf dem Display `A#`, 58 Hz. Setz diese Note auf alle sechzehn Steps: Das ist das Erste, was einem einfällt, und damit fängt der Ärger an."
+    },
+    "kick": {
+     "h": "Zu viel Kick",
+     "t": "`C LYMAN` ist tief, und wir ziehen ihren Ausklang noch in die Länge: `DECAY` 90. Allein wirkt so eine Kick gewaltig. Mit dem Bass wird daraus ein einziges langes Brummen, in dem du die Hits kaum noch erkennst."
+    },
+    "hat": {"h": "Eine Hat zum Mitzählen", "t": "Eine offene Hat zwischen den Schlägen, `VOL` 55. Sie mischt sich in den Streit nicht ein, zeigt dir aber, wo der Rhythmus ist und wo der Matsch."},
+    "tune": {
+     "h": "Eine Note für zwei",
+     "t": "Die Kick steht auf G, 49 Hz, der Bass auf B, 58. Zwei Nachbarn so tief unten ergeben keinen Akkord, sie zittern: neunmal pro Sekunde. Sechs Klicks an `TUNE`, und die Kick ist auch ein B.",
+     "tip": "Ein Klick an `TUNE` ist ein Viertelton. Zwei Klicks, ein Halbton."
+    },
+    "holes": {
+     "h": "Vier Löcher",
+     "t": "Nimm den Bass von den Steps 1, 5, 9 und 13. Jetzt spielt auf jedem Schlag nur noch einer ganz unten. Das ist der billigste Mix der Welt: Du drehst an nichts, du schweigst nur. Auf den Steps 15 und 16 änderst du die Noten auf Cis und Gis, damit die Linie zum Anfang zurückfindet."
+    },
+    "length": {
+     "h": "Der Ausklang der Kick",
+     "t": "Die Kick liegt immer noch auf dem Bass, weil sie länger dauert als eine Sechzehntel. `DECAY` 75 lässt ihr das Gewicht und gibt den Platz frei. Das ist der wichtigste Schritt der Lektion: Die Hits ragen noch einmal 2 dB weiter aus dem Rest heraus."
+    },
+    "bite": {
+     "h": "Ein Bass, den man am Handy hört",
+     "t": "Ein kleiner Lautsprecher kann keine 58 Hz, dort wäre der Bass verschwunden. `DRIVE` 80 vom Typ `DIRTY` zeichnet Obertöne darüber: Zwischen 700 und 1400 Hz sind es 12 dB mehr, und unten bleibt alles, wo es war. Das Ohr hört die Obertöne und denkt sich die Tiefe selbst dazu.",
+     "tip": "Halte [[EDIT]] und dreh [[SELECT]]: So blätterst du durch die Seiten des Sounds, ohne ständig zu drücken."
+    },
+    "loud": {
+     "h": "Der Pegel, zum Schluss",
+     "t": "Beim Mischen war alles eher leise, und so soll es sein. `GAIN` +9 dB hebt das Fertige als Ganzes an und lässt die Balance in Ruhe. Halt an und speichere: Die nächsten Lektionen bauen auf diesem Low End auf."
+    }
+   },
+   "mistakes": ["Die Linie steht plötzlich in einer anderen Tonart. Ein Step übernimmt die zuletzt gespielte Note: Du hast eine andere Taste gestreift. Halte den Step und dreh [[K1]].", "Der Bass deckt die Kick zu, und du drehst die Kick auf. Über 100 kommt sowieso nichts mehr. Nimm den Bass runter: `VOL` 85.", "Du hörst nicht, auf welcher Note die Kick steht. Zieh `DECAY` auf 90, stimm sie, geh zurück auf 75."],
+   "more": ["Nimm eine Snare dazu: schwarze Taste 6, [[PRESET]] auf `I YALTA`, Steps 5 und 13, `VOL` 65. Die Lücke über dem Bass ist sofort gefüllt.", "Öffne den `CUTOFF` des Basses bis 505: Er wird frecher, und das Loch unter der Snare schrumpft.", "Gib dem Bass seine Noten auf den Schlägen zurück und leg eine Sidechain darauf, wie in der nächsten Lektion. Vergleich, was dich mehr bewegt, die Pause oder die Verbeugung."],
+   "takes": {"before": "Beide unten, ein Brummen", "result": "Wieder Freunde"}
   }
  }
 }

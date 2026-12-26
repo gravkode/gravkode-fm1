@@ -192,6 +192,93 @@
    "mistakes": ["Todo es ancho, así que nada lo es. Deja peso en el centro y dale al acorde `WIDTH` 60.", "Con auriculares el charles pica en un oído. Con `PAN` 15 basta para sacarlo del centro.", "Se oye la sala, pero no hay distancia. Todos los `SEND` son iguales: sepáralos, por ejemplo 0, 30, 50 y 100."],
    "more": ["Baja el `AMOUNT` de la sala a 0 y, dos compases después, vuelve a 45. Es como mejor se oye qué hace la habitación.", "Cámbialos de sitio: `SEND` 100 para la caja, 20 para el acorde. Ahora el acorde se te sienta encima y la caja pega desde el pasillo.", "Prueba a poner las distancias solo con `SEND` y con los ojos cerrados. El oído es más rápido que los números."],
    "takes": {"before": "Todos en un punto", "result": "Cada uno en su sitio"}
+  },
+  "fr": {
+   "title": "Profondeur et stéréo",
+   "short": "Un mix équilibré où tout le monde se tient au même point. On les envoie devant, derrière et sur les côtés, sans toucher à l'équilibre.",
+   "goal": "Placer six pistes de façon à entendre qui est près, qui est loin et qui est sur le côté, sans rien perdre en mono.",
+   "lead": "Tu peux avoir tous les niveaux justes et un mix plat comme une affiche. Il lui manque de la place : dans la vie, certains sons te sautent au visage et d'autres sont au coin de la rue. Sur le FM-1, la distance se fait avec `SEND` et la salle, les côtés avec `PAN` et `WIDTH`. On part de la leçon 31 et on ajoute trois invités au kick et à la basse.",
+   "result": "L'équilibre et le volume perçu sont presque les mêmes, et il y a beaucoup plus d'espace. Au début, les côtés étaient totalement muets. Maintenant, au-dessus de 500 Hz, ils ne sont que 6 dB sous le milieu. Replie tout en mono et tu perds 0,3 dB, autant dire rien.",
+   "steps": {
+    "guests": {
+     "h": "Une cloche et un accord",
+     "t": "Sur S4, une cloche douce, `W KARLIVKA` : si bémol au pas 8 et fa au 14. Sur S3, l'accord `I LUHANSKE` aux pas 4, 7 et 12, à l'écart du kick. Tous deux sont deux octaves au-dessus de la basse, ils n'encombrent donc pas le bas."
+    },
+    "flat": {
+     "h": "Une caisse claire, et tous ensemble",
+     "t": "La caisse claire sur 5 et 13, `VOL` 70, la cloche à 70 aussi. Les niveaux tombent déjà bien. On est serré quand même : ils sont six à jouer depuis un seul point au milieu, dans une pièce sans murs."
+    },
+    "front": {
+     "h": "Qui est devant",
+     "t": "`SEND` 0 pour le kick et la basse. Ils ne vont pas dans la salle, ils restent donc juste sous ton nez. Du grave dans une salle ne fait que la troubler, et c'est sec et au milieu qu'il frappe le mieux."
+    },
+    "room": {
+     "h": "Une pièce",
+     "t": "`HALL` avec `AMOUNT` 45 et un `TIME` court de 30. Les autres envoient encore tout ce qu'ils ont, 100, et ils ont tous reculé en bloc. Il y a maintenant une pièce, mais pas encore de distances."
+    },
+    "distance": {
+     "h": "Des distances différentes",
+     "t": "Moins il y a de `SEND`, plus le son est proche. 50 pour la caisse claire : un pas derrière le kick. 30 pour le charleston : presque à côté de lui. L'accord et la cloche restent à 100, c'est l'arrière-plan."
+    },
+    "sides": {
+     "h": "Gauche, droite, plus large",
+     "t": "Le charleston à 30 à gauche, la cloche à 40 à droite : deux petits qui se font contrepoids. L'accord prend `WIDTH` 100 et enveloppe tout le monde des deux côtés. Le kick, la basse et la caisse claire restent au milieu, et tout s'appuie sur eux.",
+     "tip": "`WIDTH` ajoute une copie en retard de quelques millisecondes, en plus à gauche et en moins à droite. En mono, elle s'annule sans laisser de trace et l'accord reste entier."
+    },
+    "far": {
+     "h": "Plus loin, plus sombre",
+     "t": "L'air mange les aigus, un son lointain est donc plus sourd. Coupe le haut de l'accord : `FILTER` en `LP` à 4,6 kHz. Il a encore reculé d'un pas, et le charleston respire mieux."
+    },
+    "loud": {"h": "Arrête et sauvegarde", "t": "Tant de déménagements, et presque rien à ajouter : `GAIN` +9,5. Compare les deux enregistrements ci-dessous au casque, puis sur une seule enceinte."}
+   },
+   "mistakes": ["Tout est large, donc plus rien ne l'est. Garde un milieu lourd et donne `WIDTH` 60 à l'accord.", "Au casque, le charleston te gratte dans une oreille. `PAN` 15 suffit pour le sortir du centre.", "Tu entends une salle mais pas de distance. Tous les `SEND` sont pareils : écarte-les, disons 0, 30, 50 et 100."],
+   "more": ["Descends l'`AMOUNT` de la salle à 0, et deux mesures plus tard remonte-le à 45. Rien ne montre mieux ce que fait la pièce.", "Échange-les : `SEND` 100 pour la caisse claire, 20 pour l'accord. L'accord est maintenant assis sur tes genoux et la caisse claire tape depuis le couloir.", "Essaie de régler les distances rien qu'avec `SEND`, les yeux fermés. L'oreille va plus vite que les chiffres."],
+   "takes": {"before": "Tous au même point", "result": "Chacun à sa place"}
+  },
+  "de": {
+   "title": "Tiefe und Stereo",
+   "short": "Ein ausgewogener Mix, in dem alle auf demselben Fleck stehen. Wir schicken sie nach vorn, nach hinten und zur Seite und lassen die Balance in Ruhe.",
+   "goal": "Sechs Spuren so aufstellen, dass du hörst, wer nah, wer fern und wer an der Seite steht, und dass in Mono nichts verloren geht.",
+   "lead": "Du kannst alle Pegel richtig haben, und der Mix ist trotzdem flach wie ein Plakat. Ihm fehlt der Raum: Im Leben hast du manche Klänge direkt vor der Nase und andere hinter der nächsten Ecke. Auf dem FM-1 machen `SEND` und der Hall die Entfernung, `PAN` und `WIDTH` die Seiten. Wir gehen von Lektion 31 aus und holen drei Gäste zu Kick und Bass.",
+   "result": "Balance und Lautheit sind fast dieselben, und es ist viel mehr Platz. Am Anfang waren die Seiten vollkommen still. Jetzt sind sie oberhalb von 500 Hz nur 6 dB leiser als die Mitte. Klappst du alles auf Mono zusammen, verlierst du 0,3 dB, so gut wie nichts.",
+   "steps": {
+    "guests": {
+     "h": "Eine Glocke und ein Akkord",
+     "t": "Auf S4 eine weiche Glocke, `W KARLIVKA`: B auf Step 8 und F auf 14. Auf S3 der Akkord `I LUHANSKE` auf den Steps 4, 7 und 12, an der Kick vorbei. Beide liegen zwei Oktaven über dem Bass, unten kommen sie also keinem in die Quere."
+    },
+    "flat": {
+     "h": "Eine Snare, und alle zusammen",
+     "t": "Die Snare auf 5 und 13, `VOL` 70, die Glocke auch auf 70. Die Pegel sitzen schon gut. Eng ist es trotzdem: Sechs spielen aus einem Punkt in der Mitte, in einem Raum ohne Wände."
+    },
+    "front": {
+     "h": "Wer vorn steht",
+     "t": "`SEND` 0 für Kick und Bass. Sie gehen nicht in den Hall, also bleiben sie direkt vor dir. Tiefen im Hall machen alles nur trübe, und trocken in der Mitte schlagen sie am besten."
+    },
+    "room": {
+     "h": "Ein Raum",
+     "t": "`HALL` mit `AMOUNT` 45 und einem kurzen `TIME` von 30. Die anderen schicken noch alles rein, 100, und sind gemeinsam nach hinten gerückt. Einen Raum gibt es jetzt, aber noch keine Abstände darin."
+    },
+    "distance": {
+     "h": "Verschiedene Abstände",
+     "t": "Je weniger `SEND`, desto näher der Klang. 50 für die Snare: einen Schritt hinter der Kick. 30 für die Hat: fast daneben. Akkord und Glocke bleiben auf 100, sie sind der Hintergrund."
+    },
+    "sides": {
+     "h": "Links, rechts, breiter",
+     "t": "Die Hat 30 nach links, die Glocke 40 nach rechts: zwei Kleine, die sich die Waage halten. Der Akkord bekommt `WIDTH` 100 und umarmt alle von beiden Seiten. Kick, Bass und Snare stehen in der Mitte, und alles lehnt sich an sie an.",
+     "tip": "`WIDTH` legt eine Kopie dazu, die ein paar Millisekunden später kommt, links mit Plus, rechts mit Minus. In Mono hebt sie sich spurlos auf, und der Akkord selbst bleibt ganz."
+    },
+    "far": {
+     "h": "Fern heißt dunkler",
+     "t": "Luft frisst die Höhen, darum klingt alles Ferne dumpfer. Nimm dem Akkord die Höhen: `FILTER` auf `LP` 4,6 kHz. Er ist noch einen Schritt zurückgegangen, und die Hat hat mehr Platz."
+    },
+    "loud": {
+     "h": "Anhalten und speichern",
+     "t": "So viel umgestellt, und dazugeben musst du fast nichts: `GAIN` +9,5. Vergleich unten die beiden Aufnahmen mit Kopfhörern und dann über einen einzigen Lautsprecher."
+    }
+   },
+   "mistakes": ["Alles ist breit, und darum ist nichts breit. Lass die Mitte schwer und gib dem Akkord `WIDTH` 60.", "Mit Kopfhörern juckt die Hat in einem Ohr. `PAN` 15 reicht, um sie aus der Mitte zu holen.", "Du hörst einen Hall, aber keine Entfernung. Alle `SEND` stehen gleich: Zieh sie auseinander, etwa auf 0, 30, 50 und 100."],
+   "more": ["Dreh `AMOUNT` beim Hall auf 0 und zwei Takte später zurück auf 45. Deutlicher hörst du nirgends, was der Raum macht.", "Tausch sie: `SEND` 100 für die Snare, 20 für den Akkord. Jetzt sitzt dir der Akkord auf dem Schoß, und die Snare schlägt aus dem Flur.", "Versuch, die Abstände nur mit `SEND` einzustellen, mit geschlossenen Augen. Das Ohr ist schneller als die Zahlen."],
+   "takes": {"before": "Alle auf einem Fleck", "result": "Jeder an seinem Platz"}
   }
  }
 }

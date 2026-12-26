@@ -1,0 +1,136 @@
+{
+ "morph": {
+  "label": "MORPH : de la scène A à la scène B",
+  "note": "Un exemple avec deux scènes. Seul bouge ce qui diffère de l'une à l'autre ; le reste du mix, tu continues de le jouer comme d'habitude."
+ },
+ "macros": {
+  "label": "Les macros de LIVE : trois potards et ce qu'ils bougent",
+  "depth": "profondeur {n}",
+  "note": "Un FM-1 neuf arrive comme ça. Sur la page `MAP`, chaque potard accepte jusqu'à quatre paramètres, chacun avec une profondeur de −100 à +100. [[K1]] a quatre places lui aussi, en plus du morph."
+ },
+ "song": {
+  "label": "Mesure du morceau",
+  "play": "Avancer",
+  "stop": "Stop",
+  "said": "Ligne {r} : {p}, tour {i} sur {n}. {m}",
+  "muted": "Se taisent : {t}.",
+  "all": "Tout joue.",
+  "row": "Ligne",
+  "pattern": "Pattern",
+  "times": "Répétitions",
+  "mutes": "Muettes",
+  "part": "Partie",
+  "none": "aucune",
+  "parts": [
+   "Intro",
+   "Montée",
+   "Thème",
+   "Break",
+   "Drop",
+   "Fin"
+  ],
+  "note": "Un exemple de morceau : six lignes et trois patterns. Une bande sombre, c'est une piste qui se tait sur cette ligne.",
+  "list": "Le même morceau en liste"
+ },
+ "step": {
+  "label": "Choisis un pas",
+  "step": "Pas",
+  "run": "Tous les parcourir",
+  "stop": "Stop",
+  "names": {
+   "time": "Quand",
+   "cond": "S'il joue",
+   "sound": "Avec quel son",
+   "rat": "Combien de fois",
+   "note": "Ce qui sonne"
+  },
+  "plain": {
+   "time": "pile sur la grille",
+   "cond": "toujours",
+   "sound": "le son de la piste",
+   "rat": "une fois"
+  },
+  "off": "Un pas vide : la piste continue son chemin.",
+  "s": {
+   "1": {
+    "note": "C2, à pleine force"
+   },
+   "4": {
+    "note": "C2, plus doux",
+    "cond": "`50%` : une fois sur deux, en moyenne"
+   },
+   "7": {
+    "note": "E♭2",
+    "sound": "un verrou : `CUTOFF` 72, le reste vient de la piste"
+   },
+   "9": {
+    "note": "C2",
+    "time": "`MICRO` +20 % : un peu après la grille"
+   },
+   "11": {
+    "note": "G2",
+    "rat": "`RATCHET` X3 : trois coups à la place d'un"
+   },
+   "13": {
+    "note": "pas de note, mais le verrou agit",
+    "sound": "un verrou : `RESONANCE` 40 change la queue de la note d'avant"
+   },
+   "15": {
+    "note": "B♭1, longue",
+    "sound": "`SLIDE` : `CUTOFF` descend à 30 peu à peu",
+    "cond": "`FILL` : seulement tant que tu maintiens [[SEL]]"
+   }
+  },
+  "note": "Un exemple de piste de basse, 16 pas. Quand la condition dit non, le pas saute sa note et ses verrous aussi.",
+  "list": "Tous les pas en liste"
+ },
+ "usb": {
+  "label": "Choisis un canal",
+  "fm1": "FM-1",
+  "daw": "Ordinateur",
+  "mix": "Mix",
+  "back": "Retour",
+  "in": "Entrée {n}",
+  "out": "Sortie 1–2",
+  "spk": "Haut-parleur",
+  "d_mix": "Stéréo. Tout le mix tel qu'il sort du FM-1 : panoramique, effets, `MASTER`, `GLUE`, `EQ` et le filtre DJ de LIVE. Le niveau ne dépend pas du potard [[MASTER]].",
+  "d_trk": "Mono. La piste {t} seule : après `VOL`, le filtre du mixeur et le sidechain, sans panoramique, effets ni master.",
+  "d_back": "Stéréo. Le son de l'ordinateur sort par le haut-parleur et le casque du FM-1, au volume de [[MASTER]]. Il ne revient pas dans l'enregistrement.",
+  "ch": "Canal",
+  "what": "Ce qu'il transporte",
+  "list": "Tous les canaux en liste"
+ },
+ "net": {
+  "label": "Trois façons de se connecter",
+  "beat": "Le temps commun",
+  "stop": "Arrêter l'animation",
+  "go": "Lancer l'animation",
+  "link_l": "Link : tempo, temps, départ et arrêt",
+  "usb_l": "USB : son, 10 canaux",
+  "pc": "Ordinateur",
+  "phone": "Téléphone",
+  "router": "Routeur",
+  "fm2": "Un autre FM-1",
+  "own": "le réseau du FM-1",
+  "s": [
+   {
+    "n": "Câble",
+    "h": "Un FM-1 et un ordinateur, un câble USB",
+    "t": "Deux choses différentes passent dans le même câble. Link tient le tempo commun, l'audio USB transporte le son. Pas besoin de réseau.",
+    "k": "[[GLO]] → `LINK` : [[K1]] `ON`, [[K2]] `USB CABLE`"
+   },
+   {
+    "n": "Wi-Fi maison",
+    "h": "Un FM-1, un ordinateur et un téléphone sur le même réseau",
+    "t": "Tout le monde rejoint le même routeur et se trouve tout seul. Seul le rythme passe par les ondes ; chacun joue son propre son.",
+    "k": "[[GLO]] → `LINK` : [[K1]] `ON`, [[K2]] `WI-FI`"
+   },
+   {
+    "n": "Réseau du FM-1",
+    "h": "Plusieurs appareils sans routeur",
+    "t": "Le FM-1 crée lui-même le réseau : en plein champ, dans un club ou en répétition. Jusqu'à quatre appareils peuvent le rejoindre. Il n'a pas Internet, et n'en a pas besoin.",
+    "k": "[[GLO]] → `LINK` : [[K1]] `ON`, [[K2]] `OWN WI-FI`"
+   }
+  ]
+ }
+}

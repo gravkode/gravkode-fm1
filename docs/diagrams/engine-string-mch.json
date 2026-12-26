@@ -3,7 +3,9 @@
   "en": "STRING MCH: an organ of strings and its chorus",
   "uk": "STRING MCH: струнний орган і його хорус",
   "ru": "STRING MCH: струнный орган и его хорус",
-  "es": "STRING MCH: un órgano de cuerdas y su chorus"
+  "es": "STRING MCH: un órgano de cuerdas y su chorus",
+  "fr": "STRING MCH : un orgue à cordes et son chorus",
+  "de": "STRING MCH: eine Streicherorgel und ihr Chorus"
  },
  "size": [
   1000,
@@ -125,7 +127,9 @@
     "en": "4 notes of a chord",
     "uk": "4 ноти акорду",
     "ru": "4 ноты аккорда",
-    "es": "4 notas de un acorde"
+    "es": "4 notas de un acorde",
+    "fr": "4 notes d'un accord",
+    "de": "4 Noten eines Akkords"
    },
    "size": 18
   },
@@ -164,7 +168,9 @@
     "en": "out",
     "uk": "вихід",
     "ru": "выход",
-    "es": "salida"
+    "es": "salida",
+    "fr": "sortie",
+    "de": "Ausgang"
    },
    "size": 18
   },
@@ -252,7 +258,9 @@
     "en": "divided saws",
     "uk": "поділені пилки",
     "ru": "делёные пилы",
-    "es": "sierras divididas"
+    "es": "sierras divididas",
+    "fr": "scies divisées",
+    "de": "geteilte Sägezähne"
    },
    "anchor": "middle",
    "in": "w",
@@ -266,7 +274,9 @@
     "en": "low-pass",
     "uk": "зріз верхів",
     "ru": "срез верха",
-    "es": "paso bajo"
+    "es": "paso bajo",
+    "fr": "passe-bas",
+    "de": "Tiefpass"
    },
    "anchor": "middle",
    "in": "f",
@@ -280,7 +290,9 @@
     "en": "chorus",
     "uk": "хорус",
     "ru": "хорус",
-    "es": "chorus"
+    "es": "chorus",
+    "fr": "chorus",
+    "de": "Chorus"
    },
    "anchor": "middle",
    "in": "h",

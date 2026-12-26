@@ -166,6 +166,55 @@
    "mistakes": ["Suena más fuerte y mueve menos: demasiado `GAIN`, el limitador se ha comido la pegada del bombo.", "El bombo está a un lado. En un club los graves abiertos se pierden: bombo y bajo, en el centro.", "Algo calla después de los silencios. Mira en el mezclador qué pista está tachada."],
    "more": ["Copia el patrón en el octavo ([[HOME+OCT-]] y luego [[HOME+OCT+]] dos veces), quítale el bajo y alterna los dos.", "Graba cinco minutos de silencios en el ordenador por USB: eso ya es un tema.", "Empieza solo con los charles y añade una pista cada cuatro compases."],
    "takes": {"before": "Antes de mezclar", "result": "Después", "arrangement": "Dieciséis compases solo con silencios"}
+  },
+  "fr": {
+   "title": "Ton premier pattern terminé",
+   "short": "Panoramique, compresseur, niveau et mutes : sept pistes deviennent une musique que tu peux passer à tes invités.",
+   "goal": "Mixer tout ce que tu as réuni en neuf leçons et tirer d'un seul pattern un long moment de musique, rien qu'avec les mutes.",
+   "lead": "Les notes sont là. Reste à les répartir dans l'espace, à les serrer et à les monter au niveau d'un club. Puis vient le meilleur : couper et rendre des pistes jusqu'à ce que deux mesures deviennent un track.",
+   "result": "Un pattern techno dense, environ 3 dB plus fort qu'au début de la leçon, où l'on entend chaque piste. Les mutes en font une intro, un break et un kick qui revient.",
+   "steps": {
+    "listen": {"h": "Écoute ce que tu as", "t": "Lance la lecture et ne touche à rien pendant quatre mesures. Tout est au milieu, et on s'y bouscule."},
+    "pan": {"h": "Écarte", "t": "Le charleston fermé à 20 à gauche, l'ouvert à 20 à droite, la mélodie à 15 à droite. Le kick, la basse et la caisse claire restent au centre : ce sont eux qui font danser."},
+    "glue": {"h": "Colle", "t": "`GLUE` est un compresseur sur tout le mix. À 30, il serre légèrement l'ensemble quand le kick frappe, et les pistes se mettent à respirer du même souffle."},
+    "eq": {
+     "h": "Deux crans d'égaliseur",
+     "t": "`LOW` +1 dB, `HIGH` −1 dB. Un peu plus de poids, un peu moins de sable dans les charlestons. Si l'envie te prend de tourner plus loin, retourne plutôt au mixeur."
+    },
+    "loud": {"h": "Le niveau", "t": "`GAIN` à +11 dB monte le mix au niveau d'un club. Le limiteur, tout au bout, retient les crêtes. Si le kick sonne plat, enlève 2 dB."},
+    "mutes": {
+     "h": "Joue un arrangement",
+     "t": "Au mixeur, les touches blanches 1–8 coupent les pistes. Enlève le kick et la basse pendant deux mesures, puis rends les deux sur le premier temps. Ce retour, c'est le drop.",
+     "tip": "Enlève-les en avance, rends-les pile sur le un. Compte jusqu'à quatre."
+    },
+    "save": {"h": "Sauvegarde", "t": "Arrête et sauvegarde. Voilà ton premier pattern terminé."}
+   },
+   "mistakes": ["C'est plus fort et ça balance moins : trop de `GAIN`, le limiteur a mangé le punch du kick.", "Le kick est d'un seul côté. En club, un grave étalé sur les côtés se perd : le kick et la basse, au milieu.", "Quelque chose se tait après les mutes. Regarde au mixeur quelle piste est barrée."],
+   "more": ["Copie le pattern dans le huitième ([[HOME+OCT-]], puis [[HOME+OCT+]] deux fois), enlèves-y la basse et joue les deux à tour de rôle.", "Enregistre cinq minutes de mutes sur un ordinateur par USB : c'est déjà un track.", "Commence avec les charlestons seuls et ajoute une piste toutes les quatre mesures."],
+   "takes": {"before": "Avant le mix", "result": "Après", "arrangement": "Seize mesures rien qu'avec les mutes"}
+  },
+  "de": {
+   "title": "Dein erstes fertiges Pattern",
+   "short": "Panorama, ein Kompressor, Pegel und Mutes: Aus sieben Spuren wird Musik, die du auflegen kannst, wenn Gäste kommen.",
+   "goal": "Alles mischen, was sich in neun Lektionen angesammelt hat, und aus einem einzigen Pattern nur mit Mutes ein Stück Musik spielen.",
+   "lead": "Die Noten sind da. Jetzt musst du sie noch im Raum verteilen, zusammenpressen und auf Club-Pegel heben. Dann kommt das Schönste: Spuren aus- und wieder einschalten, bis aus zwei Takten ein Track wird.",
+   "result": "Ein dichtes Techno-Pattern, etwa 3 dB lauter als am Anfang der Lektion, und jede Spur ist darin zu hören. Mit Mutes wird daraus ein Intro, ein Breakdown und eine Kick, die zurückkommt.",
+   "steps": {
+    "listen": {"h": "Hör, was du hast", "t": "Starte das Pattern und fass vier Takte lang nichts an. Alles steht in der Mitte, und dort ist es eng."},
+    "pan": {"h": "Verteil es", "t": "Die geschlossene Hi-Hat 20 nach links, die offene 20 nach rechts, die Melodie 15 nach rechts. Kick, Bass und Snare bleiben in der Mitte: Sie halten den Dancefloor."},
+    "glue": {"h": "Kleb es zusammen", "t": "`GLUE` ist ein Kompressor über dem ganzen Mix. Bei 30 drückt er alles leicht zusammen, wenn die Kick schlägt, und die Spuren fangen an, im selben Takt zu atmen."},
+    "eq": {"h": "Zwei Klicks EQ", "t": "`LOW` +1 dB, `HIGH` −1 dB. Etwas mehr Gewicht, etwas weniger Sand in den Hats. Wenn du Lust hast, weiter zu drehen, geh lieber zurück in den Mixer."},
+    "loud": {"h": "Der Pegel", "t": "`GAIN` auf +11 dB hebt den Mix auf Club-Pegel. Der Limiter am Ende hält die Spitzen. Klingt die Kick platt, nimm 2 dB weg."},
+    "mutes": {
+     "h": "Spiel ein Arrangement",
+     "t": "Im Mixer schalten die weißen Tasten 1–8 Spuren aus. Nimm Kick und Bass für zwei Takte heraus und hol beide auf dem ersten Schlag zurück. Diese Rückkehr ist der Drop.",
+     "tip": "Nimm sie früh heraus, hol sie genau auf der Eins zurück. Zähl bis vier."
+    },
+    "save": {"h": "Speichern", "t": "Stoppen und speichern. Das ist dein erstes fertiges Pattern."}
+   },
+   "mistakes": ["Es ist lauter und swingt weniger: zu viel `GAIN`, der Limiter hat der Kick den Punch weggefressen.", "Die Kick sitzt auf einer Seite. Im Club gehen Tiefen verloren, die seitlich liegen: Lass Kick und Bass in der Mitte.", "Nach den Mutes bleibt etwas stumm. Schau im Mixer, welche Spur durchgestrichen ist."],
+   "more": ["Kopier das Pattern in das achte ([[HOME+OCT-]], dann zweimal [[HOME+OCT+]]), nimm dort den Bass heraus und spiel die beiden im Wechsel.", "Nimm fünf Minuten Mutes über USB am Computer auf: Das ist schon ein Track.", "Fang nur mit den Hats an und hol alle vier Takte eine Spur dazu."],
+   "takes": {"before": "Vor dem Mix", "result": "Danach", "arrangement": "Sechzehn Takte nur mit Mutes"}
   }
  }
 }

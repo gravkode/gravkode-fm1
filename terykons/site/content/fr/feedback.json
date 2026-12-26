@@ -1,0 +1,45 @@
+{
+ "title": "Un bug ou une idée",
+ "seo": "Un bug ou une idée pour Terykons : écris à l'auteur",
+ "description": "Tu as trouvé un bug dans le firmware Terykons, ou il te manque une fonction ? Écris à l'auteur depuis cette page, sans créer de compte.",
+ "lead": "Raconte ce qui ne va pas ou ce qui manque. Le message arrive directement chez l'auteur.",
+ "kind": "Sujet",
+ "bug": {
+  "name": "Un bug",
+  "ask": "Que s'est-il passé ?",
+  "hint": "Comment le reproduire : quelle piste, sur quoi appuyer, ce qui devrait se passer et ce qui se passe."
+ },
+ "idea": {
+  "name": "Une idée",
+  "ask": "Qu'est-ce qui manque ?",
+  "hint": "Ce que tu veux faire sur le FM-1, et ce qui t'en empêche aujourd'hui."
+ },
+ "version": "Version de Terykons",
+ "unknown": "Je ne sais pas",
+ "back": {
+  "ask": "Où te répondre",
+  "hint": "Ton e-mail ou ton nom sur Instagram. Tu peux laisser ce champ vide, mais alors tu n'auras pas de réponse."
+ },
+ "log": {
+  "install": "Le journal d'installation part avec le message",
+  "crash": "Le rapport de plantage part avec le message",
+  "drop": "Ne pas le joindre"
+ },
+ "send": "Envoyer",
+ "sending": "Envoi…",
+ "done": {
+  "h": "C'est arrivé",
+  "t": "Merci. L'auteur a ton message.",
+  "more": "En écrire un autre"
+ },
+ "bad": {
+  "empty": "Écris d'abord quelques mots.",
+  "back": "Ça ne ressemble ni à un e-mail ni à un nom Instagram.",
+  "fail": "Le message n'est pas parti. Ton texte est toujours là : réessaie, ou écris sur",
+  "busy": "Trop de messages en ce moment. Ton texte est toujours là, réessaie dans une heure."
+ },
+ "else": {
+  "t": "Tu es sur GitHub ?",
+  "b": "Ouvre un ticket là-bas"
+ }
+}

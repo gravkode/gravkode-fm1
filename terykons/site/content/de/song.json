@@ -1,0 +1,149 @@
+{
+ "title": "Song Mode: ein Song aus Patterns",
+ "seo": "Song Mode am FM-1: ein Song aus Patterns · Terykons",
+ "description": "Song Mode am FM-1: bis zu 64 Zeilen, Wiederholungen, Mutes in jeder Zeile und Arrangieren live mit REC.",
+ "lead": "Ein Pattern hält eine Idee fest, ein Song führt sie vom Intro bis zum letzten Takt. Bis zu 64 Zeilen, und jede weiß, was spielt, wie oft und wer pausiert.",
+ "jump": true,
+ "sections": [
+  {
+   "id": "timeline",
+   "short": "Zeitachse",
+   "h": "Ein Song auf der Zeitachse",
+   "t": "Drei Patterns werden zum Song, wenn du änderst, wer spielt. Zieh durch die Takte.",
+   "b": [
+    {
+     "w": "song"
+    }
+   ]
+  },
+  {
+   "id": "make",
+   "look": "plain",
+   "short": "Bauen",
+   "h": "Zeile für Zeile bauen",
+   "b": [
+    {
+     "left": {
+      "steps": [
+       "Drück viermal [[HOME]]. Oben leuchtet `SONG`, und der Rahmen steht auf `END`.",
+       "Drück weiße Tasten: 1, 1, 2, 3. Jede fügt eine Zeile mit ihrem Pattern an.",
+       "[[SELECT]] fährt den Rahmen auf eine Zeile. [[K2]] stellt die Wiederholungen ein, die schwarzen Tasten 1–8 schalten Spuren stumm.",
+       "[[PLAY]] spielt auf dieser Seite den Song ab der gewählten Zeile."
+      ]
+     },
+     "right": {
+      "shot": "song | Die Seite SONG: vier Zeilen, in der zweiten pausieren die Drums",
+      "say": "Ein leeres Quadrat in der Zeile ist eine Spur, die pausiert. Das Dreieck zeigt die Zeile, die gerade spielt, und zählt ihre Durchgänge."
+     }
+    }
+   ]
+  },
+  {
+   "id": "record",
+   "short": "Aufnehmen",
+   "h": "Oder spiel das Arrangement live",
+   "t": "Wechsle Patterns und schalte Spuren stumm wie auf der Bühne. Der FM-1 schreibt es in Zeilen mit.",
+   "b": [
+    {
+     "steps": [
+      "Stopp den FM-1 und öffne die Seite `SONG`.",
+      "Drück [[REC]], dann [[PLAY]].",
+      "Die weißen Tasten wählen das nächste Pattern, die schwarzen Tasten 1–8 schalten Spuren stumm.",
+      "Noch einmal [[REC]] beendet den Take; [[PLAY]] beendet ihn und stoppt."
+     ],
+     "tip": {
+      "h": "Wann du ein Mute drückst",
+      "t": "Ein Mute in der ersten Hälfte eines Patterns zählt für dieses Pattern, in der zweiten Hälfte für das nächste. Nicht dein bester Take? [[HOME+SEQ]] macht ihn ganz rückgängig."
+     }
+    }
+   ]
+  },
+  {
+   "id": "keys",
+   "look": "plain",
+   "short": "Bedienung",
+   "h": "Was du auf SONG unter den Händen hast",
+   "b": [
+    {
+     "rows": [
+      [
+       "Bedienelement",
+       "Was es macht"
+      ],
+      [
+       "Weiße Taste 1–16",
+       "Fügt auf `END` eine Zeile an, ändert auf einer Zeile ihr Pattern"
+      ],
+      [
+       "Schwarze Taste 1–8",
+       "Die Spur pausiert in dieser Zeile oder spielt wieder"
+      ],
+      [
+       "[[SELECT]]",
+       "Der Rahmen, auf und ab"
+      ],
+      [
+       "[[K1]] `PATTERN`",
+       "Das Pattern der Zeile, 1–16"
+      ],
+      [
+       "[[K2]] `REPEAT`",
+       "Wie oft, X1–X32"
+      ],
+      [
+       "[[K3]] `AT END`",
+       "`LOOP` fängt von vorn an, `STOP` hält an"
+      ],
+      [
+       "[[K4]] `MOVE`",
+       "Die Zeile nach oben oder unten"
+      ],
+      [
+       "[[OCT+]]",
+       "Kopie der Zeile"
+      ],
+      [
+       "[[OCT-]]",
+       "Löscht die Zeile. Eine Sekunde gehalten, und alle sind weg"
+      ],
+      [
+       "[[HOME+SEQ]]",
+       "Macht ein Löschen, ein Leeren oder einen Take rückgängig"
+      ]
+     ]
+    },
+    {
+     "pan": "song"
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "short": "Gut zu wissen",
+   "h": "Kleinigkeiten, die den Tag retten",
+   "b": [
+    {
+     "ticks": [
+      "Auf einem FM-1 gibt es einen Song. [[SAVE]] speichert ihn, und wenn der FM-1 gestoppt ist und du ihn in Ruhe lässt, speichert er ihn von selbst.",
+      "[[PLAY]] spielt auf anderen Seiten wie bisher das Pattern oder die Kette. Ein von Hand gewähltes Pattern beendet den Song und spielt weiter.",
+      "Zeilen lassen sich im Lauf ändern: Mutes hörst du sofort, ein neues Pattern, wenn es an der Reihe ist.",
+      "Ein Pattern kann eigene Sounds, Mixer, Effekte und ein eigenes Tempo haben, so klingen die Teile eines Songs verschieden. Das ist die Seite `PATTERN`, beim dritten Druck auf [[HOME]]."
+     ]
+    },
+    {
+     "go": [
+      {
+       "to": "emu",
+       "b": "Im Browser ausprobieren",
+       "main": true
+      },
+      {
+       "to": "sequencer",
+       "b": "Wie ein Step läuft"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

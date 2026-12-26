@@ -208,7 +208,7 @@ class Site:
     # ---- drawings
     def panel(self, name, lang):
         miss = []
-        out = panel.svg(name, lang if lang in ('en', 'uk', 'ru') or lang in json.dumps(load(DOCS / 'panels' / f'{name}.json')) else 'en', miss, theme='dark')
+        out = panel.svg(name, lang if f'"{lang}": ' in json.dumps(load(DOCS / 'panels' / f'{name}.json')) else 'en', miss, theme='dark')
         self.notes += [f'panel {name}: {m}' for m in miss]
         return lighter(out)
 

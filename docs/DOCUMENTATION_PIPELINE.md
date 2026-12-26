@@ -35,7 +35,7 @@ The first line is `# Title {#id}`. **Ids are English and the same in every langu
 
 ## A lesson of the Academy
 
-A lesson is **one file**, `docs/content/academy/NN-slug.json`. Its page in four languages, its check, its recordings, its screens and its interactive version are all made from it. `NN` is the lesson's number of the sixty; `slug` is English and is its address: `academy/slug/`.
+A lesson is **one file**, `docs/content/academy/NN-slug.json`. Its page in six languages, its check, its recordings, its screens and its interactive version are all made from it. `NN` is the lesson's number of the sixty; `slug` is English and is its address: `academy/slug/`.
 
 ```json
 {"n": 7, "level": 1, "minutes": 12, "hard": 2, "bpm": 132, "key": "A minor",
@@ -44,7 +44,7 @@ A lesson is **one file**, `docs/content/academy/NN-slug.json`. Its page in four 
  "takes": {"closed": {"after": "save", "do": ["K1 -26"], "bars": 2}, "result": {"after": "save", "bars": 2}},
  "compare": [["closed", "result"]],
  "tries": [{"after": "save", "do": ["K3 -4 = TYPE LP"]}],
- "text": {"uk": {}, "en": {}, "ru": {}, "es": {}}}
+ "text": {"uk": {}, "en": {}, "ru": {}, "es": {}, "fr": {}, "de": {}}}
 ```
 
 | Key | What it is |
@@ -75,7 +75,7 @@ A lesson is **one file**, `docs/content/academy/NN-slug.json`. Its page in four 
 2. `lesson.py fill 11` writes those words into the file. **Read them.** `fill` writes whatever was said, so a wrong turn is written down as faithfully as a right one: `PUNCH 34` where you meant `TUNE -3`.
 3. `takes`, then `lesson.py audio 11` and `lesson.py levels 11`: loudness, peak, the balance of bands against the records in `terykons/music`. Nobody hears the sound here, so figures are all there is; say so in a report.
 4. `text`, `uk` first. Numbers in it are those of the actions.
-5. `lesson.py check --make 11` replays it all, tries the claims, looks the four languages over (the same keys, no letters of another language, every `` `WORD` `` known to the FM-1, every `[[CONTROL]]` there) and writes `made/`. Then `lesson.py shots 11`: look at every picture.
+5. `lesson.py check --make 11` replays it all, tries the claims, looks the six languages over (the same keys, no letters of another language, every `` `WORD` `` known to the FM-1, every `[[CONTROL]]` there) and writes `made/`. Then `lesson.py shots 11`: look at every picture.
 6. `terykons/site/build.py --check`, and the lesson once through on its page. The Academy's page finds a new lesson by its number.
 
 After a change of the firmware: `lesson.py check` with no number. It names the step and the words that changed. A lesson others start `from` changes them too.

@@ -3,7 +3,9 @@
   "en": "KICK: a struck resonator",
   "uk": "KICK: резонатор, по якому вдарили",
   "ru": "KICK: резонатор, по которому ударили",
-  "es": "KICK: un resonador golpeado"
+  "es": "KICK: un resonador golpeado",
+  "fr": "KICK : un résonateur qu'on frappe",
+  "de": "KICK: ein angeschlagener Resonator"
  },
  "size": [
   1000,
@@ -460,7 +462,9 @@
     "en": "out",
     "uk": "вихід",
     "ru": "выход",
-    "es": "salida"
+    "es": "salida",
+    "fr": "sortie",
+    "de": "Ausgang"
    },
    "size": 18
   },
@@ -559,7 +563,9 @@
     "en": "pulse, 1 ms",
     "uk": "імпульс, 1 мс",
     "ru": "импульс, 1 мс",
-    "es": "pulso, 1 ms"
+    "es": "pulso, 1 ms",
+    "fr": "impulsion, 1 ms",
+    "de": "Impuls, 1 ms"
    },
    "anchor": "middle",
    "in": "p",
@@ -573,7 +579,9 @@
     "en": "ringing sine",
     "uk": "синус, що дзвенить",
     "ru": "звенящий синус",
-    "es": "seno resonante"
+    "es": "seno resonante",
+    "fr": "sinus qui résonne",
+    "de": "klingender Sinus"
    },
    "anchor": "middle",
    "in": "r",
@@ -587,7 +595,9 @@
     "en": "takes off the top",
     "uk": "знімає верх",
     "ru": "снимает верх",
-    "es": "quita los agudos"
+    "es": "quita los agudos",
+    "fr": "enlève les aigus",
+    "de": "nimmt die Höhen"
    },
    "anchor": "middle",
    "in": "t",
@@ -601,7 +611,9 @@
     "en": "overdrive",
     "uk": "перевантаження",
     "ru": "перегруз",
-    "es": "saturación"
+    "es": "saturación",
+    "fr": "saturation",
+    "de": "Übersteuerung"
    },
    "anchor": "middle",
    "in": "d",

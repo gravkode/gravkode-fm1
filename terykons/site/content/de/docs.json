@@ -1,0 +1,105 @@
+{
+ "title": "Dokumentation",
+ "seo": "Terykons-Handbuch für den M-VAVE FM-1: online und PDF",
+ "description": "Das Terykons-Handbuch im Browser und als PDF: Suche, Kapitel, MIDI-Tabelle und Hilfe, wenn etwas hakt.",
+ "lead": "Alles über das Gerät an einem Ort: Frag, blättere durch die Kapitel oder nimm das PDF mit.",
+ "search_l": "Was suchst du?",
+ "search": "Sidechain, MICRO, Speichern…",
+ "find": "Suchen",
+ "search_t": "Gesucht wird direkt in deinem Browser. Schreib die Wörter vom Display so, wie sie dort stehen: `GLUE`, `RATCHET`, `BASE ABS`.",
+ "found": "Gefunden: {n}",
+ "none": "Nichts gefunden. Versuch es mit einem kürzeren Wort oder einem Namen vom Display.",
+ "pdf_h": "PDFs zum Mitnehmen",
+ "pdf_t": "Zum Ausdrucken und für Orte ohne Internet. Die Links darin funktionieren.",
+ "pdf_none": "Die PDFs zu dieser Version sind noch in Arbeit. Die Kapitel weiter unten kannst du schon lesen.",
+ "pdf": {
+  "manual": [
+   "Handbuch",
+   "Das ganze Buch, von der Installation bis zum Mastering, mit jeder Seite, jedem Regler und jeder Kombination."
+  ],
+  "quick": [
+   "Schnellstart",
+   "Die erste halbe Stunde: installieren, spielen, ein Pattern aufnehmen."
+  ],
+  "cheat": [
+   "Spickzettel",
+   "Alle Kombinationen auf zwei Seiten. Druck ihn aus und leg ihn neben den FM-1."
+  ]
+ },
+ "facts": "Version {v} · {n} Seiten · {mb} MB",
+ "view": "Öffnen",
+ "save": "Herunterladen",
+ "topics_h": "Nach Themen",
+ "topics": [
+  {
+   "to": "guide",
+   "h": "Interaktiver Guide",
+   "t": "Bedienfeld, Signalweg und Sequenzer, alles zum Anklicken"
+  },
+  {
+   "to": "signal",
+   "h": "Signalweg",
+   "t": "Von der Engine bis zum Lautsprecher, Block für Block"
+  },
+  {
+   "to": "engines",
+   "h": "Synth-Engines",
+   "t": "Eine Karte zu jeder der {n_engines} Engines"
+  },
+  {
+   "to": "live",
+   "h": "LIVE",
+   "t": "Szenen, Makros, Mute-Gruppen"
+  },
+  {
+   "to": "song",
+   "h": "Song Mode",
+   "t": "Zeilen, Wiederholungen, Live-Takes"
+  },
+  {
+   "to": "usb",
+   "h": "USB-Audio",
+   "t": "Zehn Kanäle in die DAW"
+  },
+  {
+   "to": "link",
+   "h": "Ableton Link und Netzwerk",
+   "t": "Kabel, Router, eigenes Netz"
+  },
+  {
+   "to": "midi",
+   "h": "MIDI-Implementierung",
+   "t": "Ports, Kanäle, CC und Nachrichten"
+  },
+  {
+   "to": "trouble",
+   "h": "Wenn etwas hakt",
+   "t": "Von Stille bis Absturz"
+  },
+  {
+   "to": "faq",
+   "h": "FAQ",
+   "t": "Was vor der Installation gefragt wird"
+  }
+ ],
+ "book_h": "Das Handbuch, Kapitel für Kapitel",
+ "book_t": "Derselbe Text wie im PDF. Die Kapitel sind auf Englisch, der Rest der Website ist auf Deutsch.",
+ "one": "Das ganze Handbuch auf einer Seite (englisch)",
+ "contents": "Inhalt",
+ "prev": "Voriges Kapitel",
+ "next": "Nächstes Kapitel",
+ "parts": [
+  "Das Gerät kennenlernen",
+  "Die Klang-Engine",
+  "Presets",
+  "Der Sequenzer",
+  "Patterns und Songs",
+  "Mixer",
+  "Effekte und Mastering",
+  "LIVE",
+  "MIDI und USB",
+  "Ableton Link und das Netzwerk",
+  "Das System",
+  "Referenz"
+ ]
+}

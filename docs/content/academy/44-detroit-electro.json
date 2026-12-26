@@ -226,6 +226,99 @@
    "mistakes": ["El ritmo sigue desfilando: ha quedado un bombo en el paso nueve. En el electro el tercer tiempo está vacío.", "Las cuerdas tocan dos veces el mismo acorde: has cambiado el paso 1 y no el 17. A la segunda página se va con [[OCT+]].", "SPEECH se ha convertido de pronto en otro motor: un clic de más en [[PRESET]] y la lista ha seguido. Vuelve uno atrás hasta `I RAISKE` y elige la palabra de nuevo."],
    "more": ["Sigue girando el [[K2]] del robot: también sabe `WIN`, `GRAVCODE` y `DEVELOPMENT`.", "Dale al charles del paso 16 un `RATCHET` `X4`: cuatro golpes en vez de uno, como una carraca.", "Pon un bombo en el paso 14 con la condición `4:4`: una vez cada cuatro compases redobla antes de la frase nueva."],
    "takes": {"four": "El bombo, recto", "result": "El bombo, roto"}
+  },
+  "fr": {
+   "title": "Électro de Detroit",
+   "short": "Un kick cassé, une basse qui saute d'une octave, des cordes froides et un robot qui parle.",
+   "goal": "Monter un morceau d'électro où les machines jouent sec et précis, et où deux accords de cordes apportent la tristesse.",
+   "lead": "L'électro se tient entre le funk et l'usine. Il y a peu de batterie, mais le kick ne marche jamais droit, et c'est le trou qu'il laisse sur le troisième temps qui te fait bouger. La basse joue comme une voix, les cordes sont froides, et quelque part dans un coin un robot répond. On part d'un beat droit et on le casse de nos propres mains.",
+   "result": "Deux mesures de funk mécanique en la mineur. Le kick est long et accordé sur la même note que la basse, la caisse claire tient le deux et le quatre, les cordes changent une seule note de leur accord, et c'est ça qui rend triste. Ça mesure −14 LUFS.",
+   "steps": {
+    "straight": {
+     "h": "D'abord droit",
+     "t": "130 BPM, le kick `I LYMAN` sur chaque temps, la caisse claire `I YALTA` sur le deux et le quatre. `TUNE` −3 met le kick sur un la, et 15 de `DECAY` en plus lui donnent une queue, un peu comme celle d'une vieille boîte à rythmes. Pour l'instant, c'est de la techno. Écoute et garde-la en tête."
+    },
+    "broken": {
+     "h": "Maintenant, casse-le",
+     "t": "Retire les kicks des pas cinq, neuf et treize et mets-les sur quatre et onze. Le troisième temps est vide, la caisse claire est seule, et ton corps cherche de lui-même où poser le pied. Le pas 8 avec la condition `2:2` ajoute un faux pas une mesure sur deux."
+    },
+    "hats": {
+     "h": "Une horloge sèche",
+     "t": "Le charleston court `I SPIRNE` en croches, avec une double croche de plus avant le troisième temps et une avant la nouvelle mesure. `VELOCITY` à 70 rend les coups inégaux. Pas de charleston ouvert ici : l'électro est sèche."
+    },
+    "bass": {
+     "h": "Une basse qui parle",
+     "t": "`C SYDOROVE` sur le moteur PHASE DIST, le son des synthétiseurs bon marché des années quatre-vingt. Un la en bas, le même la une octave plus haut aux pas quatre et quatorze, et deux notes de passage : do au onze, sol au seize. Ce saut d'octave, c'est l'électro même."
+    },
+    "weight": {
+     "h": "Saleté et place",
+     "t": "`DRIVE` à 60 rend la basse plus dense. Ce preset a déjà son sub. `SOURCE` `D1` avec un `RELEASE` de 100 ms : le kick et la basse frappent ensemble aux pas un, quatre et onze, et là la basse cède la place un instant."
+    },
+    "strings": {
+     "h": "Des cordes froides",
+     "t": "Le moteur STRING MCH, un long accord de la mineur avec septième. Double la piste, et dans la deuxième mesure la fondamentale descend au fa pendant que `CHORD` 85 en fait un accord majeur avec septième majeure. Trois des quatre notes restent où elles étaient : seul le sol est devenu un fa. Voilà une tristesse faite d'un seul doigt."
+    },
+    "robot": {
+     "h": "Le robot",
+     "t": "Le moteur SPEECH connaît des mots, et l'écran les nomme pendant que tu tournes [[K2]]. Le nôtre dit `UKRAINE`, une fois toutes les deux mesures, sur le quatrième temps. La condition `2:2` l'empêche de devenir pénible."
+    },
+    "mix": {
+     "h": "Une place pour chacun",
+     "t": "Charleston à 55, caisse claire à 75, cordes à 65, le robot et le grave à 100. `SEND` du kick et de la basse à 0 : la pièce est petite ici, pas la peine de la salir avec du grave."
+    },
+    "master": {
+     "h": "Une petite pièce",
+     "t": "`HALL` 30 avec un `TIME` de 25 : une courte pièce en béton, on est loin de la cathédrale. `DRIVE` 45, c'est beaucoup, mais l'électro aime ça. Compare les deux enregistrements : les mêmes sons, au même volume, et seuls les pas du kick diffèrent."
+    }
+   },
+   "mistakes": ["Le beat marche au pas malgré tout : un kick est resté au pas neuf. En électro, le troisième temps est vide.", "Les cordes jouent deux fois le même accord : tu as changé le pas 1, pas le pas 17. [[OCT+]] mène à la deuxième page.", "SPEECH est soudain devenu un autre moteur : un cran de trop sur [[PRESET]], et la liste a continué. Reviens d'un cran à `I RAISKE` et choisis le mot à nouveau."],
+   "more": ["Tourne le [[K2]] du robot plus loin : il connaît aussi `WIN`, `GRAVCODE` et `DEVELOPMENT`.", "Donne au charleston du pas 16 un `RATCHET` de `X4` : quatre coups pour un, comme une crécelle.", "Mets un kick au pas 14 avec la condition `4:4` : une fois toutes les quatre mesures, il t'annonce la phrase suivante."],
+   "takes": {"four": "Le kick droit", "result": "Le kick cassé"}
+  },
+  "de": {
+   "title": "Detroit-Electro",
+   "short": "Eine gebrochene Kick, ein Bass, der eine Oktave springt, kalte Streicher und ein Roboter, der spricht.",
+   "goal": "Einen Electro-Track bauen, in dem die Maschinen trocken und genau spielen und zwei Streicherakkorde die Traurigkeit bringen.",
+   "lead": "Electro steht zwischen Funk und Fabrik. Drums gibt es wenige, aber die Kick geht nie geradeaus, und das Loch, das sie auf dem dritten Schlag lässt, bringt dich in Bewegung. Der Bass spielt wie eine Stimme, die Streicher sind kalt, und irgendwo in der Ecke antwortet ein Roboter. Wir fangen mit einem geraden Beat an und brechen ihn mit eigenen Händen.",
+   "result": "Zwei Takte Maschinenfunk in a-Moll. Die Kick ist lang und auf dieselbe Note gestimmt wie der Bass, die Snare hält die Schläge zwei und vier, die Streicher ändern eine einzige Note ihres Akkords, und davon wird es traurig. Gemessen sind es −14 LUFS.",
+   "steps": {
+    "straight": {
+     "h": "Erst mal gerade",
+     "t": "130 BPM, die Kick `I LYMAN` auf jedem Schlag, die Snare `I YALTA` auf zwei und vier. `TUNE` −3 setzt die Kick auf A, und 15 mehr `DECAY` lassen sie ausklingen, fast wie bei einer alten Drummachine. Noch ist das Techno. Hör es dir an und merk es dir."
+    },
+    "broken": {
+     "h": "Jetzt brechen wir ihn",
+     "t": "Nimm die Kicks von den Steps fünf, neun und dreizehn und setz sie auf vier und elf. Der dritte Schlag ist leer, die Snare steht allein da, und dein Körper sucht sich selbst eine Stelle zum Auftreten. Step 8 mit der Bedingung `2:2` bringt in jeden zweiten Takt ein Stolpern."
+    },
+    "hats": {
+     "h": "Eine trockene Uhr",
+     "t": "Die kurze Hat `I SPIRNE` in Achteln, dazu je eine zusätzliche Sechzehntel vor dem dritten Schlag und vor dem neuen Takt. `VELOCITY` auf 70 macht die Hits ungleich. Eine offene Hat gibt es hier nicht: Electro ist trocken."
+    },
+    "bass": {
+     "h": "Ein Bass, der spricht",
+     "t": "`C SYDOROVE` auf der Engine PHASE DIST, der Klang der billigen Synthesizer aus den Achtzigern. Unten A, dasselbe A eine Oktave höher auf den Steps vier und vierzehn, und zwei Durchgangsnoten: C auf elf, G auf sechzehn. Dieser Oktavsprung, das ist Electro."
+    },
+    "weight": {
+     "h": "Dreck und Platz",
+     "t": "`DRIVE` auf 60 macht den Bass dichter. Seinen Sub bringt dieses Preset schon mit. `SOURCE` `D1` mit einem `RELEASE` von 100 ms: Auf den Steps eins, vier und elf schlagen Kick und Bass zusammen zu, und da weicht der Bass für einen Moment aus."
+    },
+    "strings": {
+     "h": "Kalte Streicher",
+     "t": "Die Engine STRING MCH, ein langer a-Moll-Septakkord. Verdopple die Spur, und im zweiten Takt geht der Grundton runter auf F, während `CHORD` 85 daraus einen Major-Septakkord macht. Drei der vier Noten bleiben, wo sie waren: Nur aus dem G ist ein F geworden. So macht man Traurigkeit mit einem Finger."
+    },
+    "robot": {
+     "h": "Der Roboter",
+     "t": "Die Engine SPEECH kennt Wörter, und das Display nennt sie dir, während du [[K2]] drehst. Unserer sagt `UKRAINE`, einmal in zwei Takten, auf dem vierten Schlag. Die Bedingung `2:2` sorgt dafür, dass er nicht nervt."
+    },
+    "mix": {"h": "Ein Platz für jeden", "t": "Hat 55, Snare 75, Streicher 65, Roboter und Low End auf 100. `SEND` von Kick und Bass auf 0: Der Raum ist hier klein, da müssen nicht auch noch Tiefen rein."},
+    "master": {
+     "h": "Ein kleiner Raum",
+     "t": "`HALL` 30 mit `TIME` 25: ein kurzer Betonraum und keine Kathedrale. `DRIVE` 45 ist viel, aber Electro mag das. Vergleich die beiden Aufnahmen: dieselben Klänge, gleich laut, nur die Steps der Kick sind andere."
+    }
+   },
+   "mistakes": ["Der Beat marschiert trotzdem: Auf Step neun ist eine Kick liegen geblieben. Im Electro ist der dritte Schlag leer.", "Die Streicher spielen zweimal denselben Akkord: Du hast Step 1 geändert und nicht Step 17. Auf die zweite Seite kommst du mit [[OCT+]].", "SPEECH ist plötzlich eine andere Engine geworden: ein Klick zu viel an [[PRESET]], und die Liste ist weitergelaufen. Geh einen zurück auf `I RAISKE` und wähl das Wort noch einmal."],
+   "more": ["Dreh [[K2]] beim Roboter weiter: Er kennt auch `WIN`, `GRAVCODE` und `DEVELOPMENT`.", "Gib der Hat auf Step 16 ein `RATCHET` `X4`: vier Schläge statt einem, wie eine Ratsche.", "Setz eine Kick auf Step 14 mit der Bedingung `4:4`: Einmal in vier Takten trommelt sie dich in die nächste Phrase."],
+   "takes": {"four": "Die Kick gerade", "result": "Die Kick gebrochen"}
   }
  }
 }

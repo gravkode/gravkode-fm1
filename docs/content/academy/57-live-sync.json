@@ -227,6 +227,76 @@
     "Pon un cambio cada dos compases: estrofa y estribillo empezarán a responderse."
    ],
    "takes": {"verse": "La estrofa, patrón 8", "chorus": "El estribillo, patrón 7", "result": "La FM-1: cuatro compases de estrofa, cuatro de estribillo"}
+  },
+  "fr": {
+   "title": "Synchro avec Ableton Live",
+   "short": "Live mène, le FM-1 joue : un bouton lance les deux, le tempo est commun, couplet et refrain entrent quand la timeline le dit.",
+   "goal": "Lancer le FM-1 depuis Live et changer ses patterns de là, pile sur la mesure.",
+   "lead": "Quand une chanson grandit dans Live, c'est pratique de voir le FM-1 comme un musicien qui lit sa partition. L'horloge MIDI lui donne le tempo et le départ, et un changement de programme lui dit quel pattern vient ensuite. Ici il y en a un qui mène, et c'est Live. Le lien d'égal à égal, où n'importe qui peut tourner le tempo, s'appelle Link, et c'est l'affaire de la leçon 58.",
+   "need": ["Un ordinateur avec Ableton Live.", "Un câble USB qui transporte les données."],
+   "result": "Quatre mesures de couplet, quatre mesures de refrain. Dans l'enregistrement, le pattern a été changé à la main sur le quatrième temps, au moment précis où Live le ferait. Le refrain apporte 1,3 dB de plus, la mélodie et le charleston ouvert.",
+   "steps": {
+    "copy": {"h": "L'autre moitié de la chanson", "t": "Le pattern 7 de la leçon 10 sera le refrain. Pour le couplet, prends-en une copie dans le huit."},
+    "verse": {
+     "h": "Un couplet se retient",
+     "t": "Donne au huit son propre mixeur et enlèves-en la mélodie et le charleston ouvert. Recule les accords à 80 et la basse à 70. Quand le refrain arrive, l'oreille reçoit quatre changements d'un coup, alors que toutes les notes sont les mêmes."
+    },
+    "hand": {
+     "h": "D'abord à la main",
+     "t": "Commande le sept pendant que le huit joue. Il attend que la piste la plus longue ait fini, ici deux mesures. Le FM-1 répondra de la même façon à un ordinateur : compte donc cette attente maintenant."
+    },
+    "clock": {"h": "Qui mène", "t": "À la page `MIDI`, mets `CLOCK` sur `IN`. Le FM-1 écoute le tempo d'un autre et n'envoie pas le sien : les rôles sont clairs et personne ne se dispute."},
+    "sync": {
+     "h": "Live donne le tempo",
+     "t": "Le logiciel envoie le départ, l'arrêt et 24 tops d'horloge par noire. Tant qu'il mène, le tempo en haut de l'écran du FM-1 est le sien.",
+     "pc": ["Branche le FM-1 à l'ordinateur.", "Dans Live, ouvre les réglages, Tempo & MIDI. Trouve le port de sortie Terykons FM-1 et active son Sync.", "Mets un autre tempo dans Live, 125 par exemple, et appuie sur Play. Le FM-1 part tout seul et affiche 125."]
+    },
+    "line": {
+     "h": "Le plan sur la timeline",
+     "t": "Le changement de programme numéro 7 appelle le pattern 7. Pose-le sur le quatrième temps de la dernière mesure du couplet : le FM-1 affiche `NEXT PATTERN 7` et entre avec lui sur le premier temps.",
+     "pc": ["Crée une piste MIDI dont la sortie est Terykons FM-1. Ici, le canal n'a pas d'importance.", "Sur le quatrième temps de la mesure quatre, commence un clip vide, et dans ses menus de banque et de programme choisis le programme 7. Live l'envoie quand le clip démarre.", "Quatre mesures plus loin, toujours sur le quatrième temps, pose un clip avec le programme 8.", "Choisis le pattern 8 sur le FM-1 et appuie sur Play dans Live."],
+     "tip": "Les manipulations dans Live viennent de son manuel. Le projet lui-même a essayé l'enregistrement avec Live 11 sur un Mac, mais n'a pas encore piloté les patterns depuis Live."
+    },
+    "save": {"h": "Sauvegarde", "t": "Sauvegarde sur le FM-1 et dans Live. À partir de là, tu peux tout enregistrer sur dix entrées, comme dans la leçon 56."}
+   },
+   "mistakes": ["Live joue et le FM-1 ne bouge pas : `CLOCK` est sur `OUT` ou `OFF`, ou bien Sync n'est pas activé pour le port.", "Le refrain arrive un tour entier trop tard : la commande est posée pile sur le premier temps, quand le pattern a déjà entamé son tour suivant. Avance-la d'un temps.", "Le FM-1 est régulier, mais on l'entend en retard. Dans les réglages du port, Live a MIDI Clock Sync Delay : joue quelque chose de percussif des deux côtés et ajuste à l'oreille."],
+   "more": ["Échange les rôles. `CLOCK` sur `OUT` ; dans Live, active Sync pour le port d'entrée Terykons FM-1 et le bouton External Sync en haut. Maintenant Live suit [[PLAY]] du FM-1.", "Tourne le tempo dans Live pendant que ça joue. L'écho du FM-1 suivra.", "Pose un changement toutes les deux mesures : couplet et refrain se mettent à se répondre."],
+   "takes": {"verse": "Le couplet, pattern 8", "chorus": "Le refrain, pattern 7", "result": "Le FM-1 : quatre mesures de couplet, quatre de refrain"}
+  },
+  "de": {
+   "title": "Im Gleichlauf mit Ableton Live",
+   "short": "Live führt, der FM-1 spielt: Ein Knopf startet beide, das Tempo ist gemeinsam, Strophe und Refrain kommen, wenn die Zeitleiste es sagt.",
+   "goal": "Den FM-1 aus Live starten und von dort seine Patterns wechseln, genau auf dem Takt.",
+   "lead": "Wenn ein Song in Live wächst, ist der FM-1 am besten ein Mitspieler, der vom Blatt spielt. Die MIDI-Clock gibt ihm Tempo und Einsatz, und ein Programmwechsel sagt ihm, welches Pattern als Nächstes kommt. Hier führt einer, und das ist Live. Die Verbindung unter Gleichen, in der jeder am Tempo drehen darf, heißt Link, und um die geht es in Lektion 58.",
+   "need": ["Ein Computer mit Ableton Live.", "Ein USB-Kabel, das Daten überträgt."],
+   "result": "Vier Takte Strophe, vier Takte Refrain. In der Aufnahme wurde das Pattern von Hand auf Schlag vier gewechselt, genau in dem Moment, in dem Live es tun würde. Der Refrain bringt 1,3 dB mehr, die Melodie und die offene Hat.",
+   "steps": {
+    "copy": {"h": "Die andere Hälfte vom Song", "t": "Pattern 7 aus Lektion 10 wird der Refrain. Für die Strophe nimm eine Kopie davon im achten."},
+    "verse": {
+     "h": "Eine Strophe hält etwas zurück",
+     "t": "Gib dem achten einen eigenen Mixer und nimm dort die Melodie und die offene Hat raus. Die Akkorde gehen zurück auf 80, der Bass auf 70. Wenn der Refrain kommt, bekommt das Ohr vier Veränderungen auf einmal, obwohl alle Noten dieselben sind."
+    },
+    "hand": {
+     "h": "Zuerst von Hand",
+     "t": "Bestell das siebte, während das achte spielt. Es wartet, bis die längste Spur durch ist, und das sind hier zwei Takte. Einem Computer antwortet der FM-1 genauso, also zähl diese Wartezeit jetzt mit."
+    },
+    "clock": {"h": "Wer führt", "t": "Stell auf der Seite `MIDI` `CLOCK` auf `IN`. Der FM-1 hört auf ein fremdes Tempo und schickt kein eigenes. So sind die Rollen klar, und niemand kann streiten."},
+    "sync": {
+     "h": "Live gibt das Tempo vor",
+     "t": "Das Programm schickt Start, Stopp und 24 Clock-Impulse pro Viertelnote. Solange es führt, steht oben auf dem Display des FM-1 sein Tempo.",
+     "pc": ["Verbinde den FM-1 mit dem Computer.", "Öffne in Live die Einstellungen, Tempo & MIDI. Such den Ausgangsport Terykons FM-1 und schalt dort Sync ein.", "Stell in Live ein anderes Tempo ein, zum Beispiel 125, und drück Play. Der FM-1 startet von selbst und zeigt 125."]
+    },
+    "line": {
+     "h": "Der Plan auf der Zeitleiste",
+     "t": "Der Programmwechsel Nummer 7 ruft Pattern 7 auf. Setz ihn auf Schlag vier im letzten Takt der Strophe: Auf dem FM-1 steht `NEXT PATTERN 7`, und auf Schlag eins setzt er damit ein.",
+     "pc": ["Leg eine MIDI-Spur an, deren Ausgang auf Terykons FM-1 steht. Der Kanal ist hier egal.", "Lass auf Schlag vier von Takt vier einen leeren Clip beginnen und wähl in seinen Feldern für Bank und Programm das Programm 7. Live schickt es, wenn der Clip startet.", "Setz vier Takte später, wieder auf Schlag vier, einen Clip mit Programm 8.", "Wähl am FM-1 Pattern 8 und drück in Live Play."],
+     "tip": "Die Handgriffe in Live stammen aus seinem Handbuch. Das Projekt selbst hat mit Live 11 auf einem Mac das Aufnehmen ausprobiert, das Steuern der Patterns noch nicht."
+    },
+    "save": {"h": "Speichern", "t": "Speichere am FM-1 und in Live. Von hier aus kannst du alles über zehn Eingänge aufnehmen, wie in Lektion 56."}
+   },
+   "mistakes": ["Live spielt, und der FM-1 steht still: `CLOCK` ist auf `OUT` oder `OFF`, oder am Port ist Sync nicht eingeschaltet.", "Der Refrain kommt eine ganze Runde zu spät: Der Befehl sitzt genau auf Schlag eins, und da hat das Pattern seine nächste Runde schon angefangen. Schieb ihn einen Schlag nach vorn.", "Der FM-1 läuft stabil, aber hörbar hinterher. In den Einstellungen des Ports hat Live das MIDI Clock Sync Delay: Lass auf beiden Seiten etwas Perkussives laufen und stell es nach Gehör ein."],
+   "more": ["Tausch die Rollen. `CLOCK` auf `OUT`; in Live schaltest du Sync am Eingangsport Terykons FM-1 ein und oben den Schalter External Sync. Jetzt folgt Live dem [[PLAY]] am FM-1.", "Dreh in Live am Tempo, während es läuft. Das Echo am FM-1 geht mit.", "Setz alle zwei Takte einen Wechsel: Strophe und Refrain fangen an, einander zu antworten."],
+   "takes": {"verse": "Die Strophe, Pattern 8", "chorus": "Der Refrain, Pattern 7", "result": "Der FM-1: vier Takte Strophe, vier Takte Refrain"}
   }
  }
 }

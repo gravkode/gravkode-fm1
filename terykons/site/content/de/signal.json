@@ -1,0 +1,246 @@
+{
+ "title": "Der Signalweg",
+ "seo": "Der Signalweg des FM-1, Block für Block · Terykons",
+ "description": "Terykons als interaktive Karte: von der Engine über Filter, Mixer, Sidechain, Effekte und Master zum Ausgang, mit den echten Bereichen jedes Blocks.",
+ "lead": "Der Klang fährt von links nach rechts durch die Zeche. Drück auf einen Block und sieh, was er macht, seine echten Regler und ein Beispiel zum Nachmachen.",
+ "groups": [
+  "Die Spur, jede für sich",
+  "Der Mixer",
+  "Für alle gemeinsam",
+  "Raus und rein"
+ ],
+ "all": "Alle Blöcke anzeigen",
+ "one": "Einzeln anzeigen",
+ "try": "Probier es",
+ "knobs": "Regler",
+ "more": "Mehr im Handbuch (englisch)",
+ "where": "Wo",
+ "cards": "Karten aller Engines",
+ "order_h": "Warum die Reihenfolge zählt",
+ "order": [
+  "`DRIVE` sitzt vor dem Filter, darum zähmt `CUTOFF` auch den Dreck, den der Drive dazugibt.",
+  "Der Send wird nach `VOL` und Sidechain abgenommen: Duckt sich der Bass, kommt auch weniger von ihm im Hall an.",
+  "Die einzelnen Spuren auf USB 3–10 gehen vor Panorama und Effekten hinaus; im Mix auf 1–2 stecken Master und DJ-Filter schon drin."
+ ],
+ "drums": "Die Drums D1–D4 nehmen einen kürzeren Weg: kein `ENV`, `LFO`, `FILTER`, `CHARACTER` oder `SUB`, dafür `SHAPE` und `CLICK`. Ab dem Mixer ist der Weg derselbe.",
+ "blocks": [
+  [
+   {
+    "id": "osc",
+    "n": "OSC",
+    "go": "[[EDIT]] · `OSC`",
+    "h": "Die Engine",
+    "t": "Hier entsteht der rohe Ton. Der Regler [[ALGORITHM]] wechselt die Engine: {n_synth} für Synths, {n_drum} für Drums. Die ersten drei Regler der Seite gehören der jeweiligen Engine und heißen bei jeder anders.",
+    "try": "`ANALOG`: `SQUARE` 65, `SAW` 50, `DETUNE` 63. Die zwei Wellen gehen eine Quinte auseinander, und schon ein Ton klingt nach einer Phrase.",
+    "pages": [
+     "OSC ANALOG",
+     "OUTPUT synth"
+    ],
+    "doc": "engines"
+   },
+   {
+    "id": "fm",
+    "n": "FM",
+    "go": "[[EDIT]] · `6-OP FM`",
+    "h": "FM: Eine Welle rüttelt die andere",
+    "t": "Ein Oszillator rüttelt sehr schnell an der Frequenz eines anderen, und neue Obertöne entstehen. `FM 2-OP` hat zwei Operatoren, die Engines `6-OP FM` haben sechs, mit 32 Algorithmen. Der Pegel des Modulators ist die Helligkeit.",
+    "try": "`FM 2-OP`, `INDEX` 0: ein reiner Sinus, ein fertiger Sub. Dreh `INDEX` auf 40, und dem Bass wachsen Zähne.",
+    "pages": [
+     "OSC FM 2-OP"
+    ],
+    "doc": "six-op-fm"
+   },
+   {
+    "id": "sub",
+    "n": "SUB",
+    "go": "[[EDIT]] · `SUB`",
+    "h": "Eine Oktave tiefer",
+    "t": "Noch ein Oszillator, eine oder zwei Oktaven unter der Note. Er sitzt vor dem Drive, viel Sub und viel `DRIVE` knurren also zusammen.",
+    "try": "Einem dünnen Lead reicht `LEVEL` 30. Für einen Bass um C3 nimm 40–60 und `SINE`; `SQUARE` hört man sogar auf dem Handy.",
+    "pages": [
+     "SUB"
+    ],
+    "doc": "sub"
+   },
+   {
+    "id": "drive",
+    "n": "DRIVE",
+    "go": "[[EDIT]] · `CHARACTER`",
+    "h": "Drive",
+    "t": "Drückt die Spitzen der Welle platt und gibt Obertöne dazu. Den Pegel gleicht er selbst aus, also dreh ruhig mutig. Vier Charaktere: `WARM`, `TUBE`, `TAPE`, `DIRTY`.",
+    "try": "Ein Bass: `TUBE`, `DRIVE` 35. Zu scharf? Mach `CUTOFF` ein bisschen zu und lass den Drive.",
+    "pages": [
+     "CHARACTER"
+    ],
+    "doc": "drive"
+   },
+   {
+    "id": "character",
+    "n": "CHARACTER",
+    "go": "[[EDIT]] · `CHARACTER`, `UNISON`",
+    "h": "Charakter: Drift und Unisono",
+    "t": "`DRIFT` bewegt langsam Tonhöhe, Klangfarbe und Cutoff jeder Stimme, wie eine alte Schaltung, die warm wird. `UNISON` spielt eine Note mit mehreren Stimmen, leicht verstimmt.",
+    "try": "Ein Pad: `DRIFT` 30. Ein Lead: `VOICES` 2 in [[GLO]], `UNISON` 2, `DETUNE` 40.",
+    "pages": [
+     "UNISON"
+    ],
+    "doc": "character"
+   },
+   {
+    "id": "filter",
+    "n": "FILTER",
+    "go": "[[EDIT]] · `FILTER`, `FLT MOD`",
+    "h": "Der Filter",
+    "t": "Nimmt weg und bringt Bewegung hinein. `CUTOFF` bestimmt, wo geschnitten wird, `RESONANCE` hebt die Stelle hervor. Sechs Modelle, vom sauberen `LP` bis zu `LADDER` und `ACID`.",
+    "try": "Acid: `ACID`, `CUTOFF` 156 Hz, `RESONANCE` 75, `ENV AMT` +30, und in [[ENV]] `DECAY` 240 ms mit `SUSTAIN` 0.",
+    "pages": [
+     "FILTER synth",
+     "FLT MOD"
+    ],
+    "doc": "filter"
+   },
+   {
+    "id": "env",
+    "n": "ENV",
+    "go": "[[ENV]]",
+    "h": "Die Hüllkurve",
+    "t": "Bestimmt, wie eine Note anfängt, wie lange sie lebt und wie sie verklingt. Über `ENV AMT` öffnet dieselbe Hüllkurve den Filter. Wie fest du anschlägst, geht als Faktor in den Pegel ein.",
+    "try": "Ein Pluck: `ATTACK` 0, `DECAY` 300 ms, `SUSTAIN` 0. Ein Pad: `ATTACK` 800 ms, `SUSTAIN` 80.",
+    "pages": [
+     "ENV",
+     "ENV 2"
+    ],
+    "doc": "envelope"
+   },
+   {
+    "id": "lfo",
+    "n": "LFO",
+    "go": "[[LFO]]",
+    "h": "Der LFO",
+    "t": "Eine langsame Welle, die du selbst nie hörst: Sie wiegt etwas anderes hin und her. Vier Ziele: `TIMBRE`, `MORPH`, `PITCH`, `CUTOFF`.",
+    "try": "Vibrato: `LFO RATE` 28, `LFO DEPTH` 6, `PITCH`. Ein Pad, das atmet: `RATE` 1, `DEPTH` 20, `CUTOFF`.",
+    "pages": [
+     "MOD"
+    ],
+    "doc": "lfo"
+   }
+  ],
+  [
+   {
+    "id": "mixer",
+    "n": "MIXER",
+    "go": "[[SEL]]",
+    "h": "Der Mixer",
+    "t": "Acht Spalten: Pegel, Send, Panorama, Breite und ein einfacher LP/HP-Filter auf jeder Spur. Die weißen Tasten 1–8 schalten stumm, die schwarzen machen Solo.",
+    "try": "Kick und Bass: `SEND` 0, `PAN` in die Mitte. Gib dem Pad `WIDTH` 50: In Mono verschwindet diese Breite spurlos.",
+    "pages": [
+     "MIXER",
+     "PAN",
+     "MIXER FILTER"
+    ],
+    "doc": "mixer"
+   },
+   {
+    "id": "sidechain",
+    "n": "SIDECHAIN",
+    "go": "[[SEL]] · `SIDECHAIN`, `SC TIME`",
+    "h": "Sidechain",
+    "t": "Ein Kompressor, den eine andere Spur steuert. Die Kick schlägt, der Bass duckt sich, und die beiden schubsen sich nicht mehr. Alle acht Spuren haben ihn, und jede kann die Quelle sein.",
+    "try": "Auf S2: `SOURCE` D1, `DEPTH` 100 %, `THRESH` −36 dB, dann `ATTACK` 1 ms, `RELEASE` 120 ms.",
+    "pages": [
+     "SIDECHAIN",
+     "SC TIME"
+    ],
+    "doc": "sidechain"
+   }
+  ],
+  [
+   {
+    "id": "fx",
+    "n": "FX",
+    "go": "[[FX]] · `HALL`, `TAPE`, `ECHO`",
+    "h": "Hall und Echo",
+    "t": "Ein Raum für alle: Eine Spur kommt über ihren `SEND` hinein, ihr trockener Klang bleibt ganz. `ECHO` kommt zuerst, und `HALL` hört auch dessen Wiederholungen.",
+    "try": "Dub: `HALL` 25, `TIME` 40, `QUALITY` `DIRTY`; `ECHO` 55, `TIME` 1/8., `FEEDBACK` 65.",
+    "pages": [
+     "HALL",
+     "TAPE",
+     "ECHO"
+    ],
+    "doc": "effects"
+   },
+   {
+    "id": "master",
+    "n": "MASTER",
+    "go": "[[FX]] · `MASTER`",
+    "h": "Sättigung auf dem Master",
+    "t": "Wärmt den fertigen Mix an und glättet seine Spitzen, der Pegel bleibt dabei gleich. Gemeint ist die Seite; der Regler [[MASTER]] am Gehäuse stellt nur Lautsprecher und Kopfhörer ein. [[K4]] `GAIN` gibt bis zu 12 dB saubere Lautheit dazu, nach `GLUE` und `EQ`.",
+    "try": "`DRIVE` 35: Die Spitzen sinken um etwa anderthalb Dezibel, und der Mix wird nicht leiser. Lass `WARMTH` auf 40.",
+    "pages": [
+     "MASTER"
+    ],
+    "doc": "master-drive"
+   },
+   {
+    "id": "glue",
+    "n": "GLUE",
+    "go": "[[FX]] · `GLUE`",
+    "h": "Ein Kompressor auf dem ganzen Mix",
+    "t": "Hält die Spuren zusammen, als spielte sie ein einziges Instrument. [[K1]] bewegt Schwelle und Ratio zugleich. Auf die Bässe hört er weniger, damit die Kick nicht am ganzen Mix zerrt.",
+    "try": "`GLUE` 60, `ATTACK` 10 ms, `RELEASE` `AUTO`: Die Nadel zeigt 1–3 dB, und das reicht.",
+    "pages": [
+     "GLUE"
+    ],
+    "doc": "glue"
+   },
+   {
+    "id": "eq",
+    "n": "EQ",
+    "go": "[[FX]] · `EQ`",
+    "h": "Der Equalizer auf dem Master",
+    "t": "Drei Bänder: Bässe unter 120 Hz, Höhen über 7 kHz und Mitten, die du selbst hinlegst.",
+    "try": "Geh auf Matschsuche: `MID` +12, dreh langsam `MID FREQ`, und wenn du die Stelle hörst, nimm `MID` auf −3 zurück.",
+    "pages": [
+     "EQ"
+    ],
+    "doc": "eq"
+   }
+  ],
+  [
+   {
+    "id": "usb",
+    "n": "USB",
+    "go": "[[GLO]] · `USB`",
+    "h": "USB-Audio",
+    "t": "Zehn Kanäle zum Computer: der Mix auf 1–2, die Spuren S1–S4 und D1–D4 auf 3–10. Der Ton des Computers kommt in den FM-1 zurück.",
+    "try": "Nimm [acht Spuren in Live](usb#live) in einem Durchgang auf.",
+    "pages": [],
+    "doc": "usb-audio"
+   },
+   {
+    "id": "midi",
+    "n": "MIDI",
+    "go": "[[GLO]] · `MIDI`",
+    "h": "MIDI",
+    "t": "Noten, Clock, CC und Pattern-Wechsel über USB, Bluetooth und die Buchse MIDI IN. Jede Spur hat ihren Kanal.",
+    "try": "Ein Regler am Controller auf CC 74 öffnet den Filter. Beim Aufnehmen werden seine Bewegungen zu Locks. [Die ganze Tabelle](midi#cc).",
+    "pages": [
+     "MIDI"
+    ],
+    "doc": "midi"
+   },
+   {
+    "id": "link",
+    "n": "LINK",
+    "go": "[[GLO]] · `LINK`",
+    "h": "Ableton Link",
+    "t": "Tempo, Beat, Start und Stopp gemeinsam mit Live, Handy-Apps und anderen FM-1. Ton überträgt Link nicht.",
+    "try": "Ein Kabel und [fünf Schritte](link#quick), dann spielst du im Takt mit Live.",
+    "pages": [
+     "LINK"
+    ],
+    "doc": "link"
+   }
+  ]
+ ]
+}

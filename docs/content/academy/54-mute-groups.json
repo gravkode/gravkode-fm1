@@ -190,6 +190,80 @@
     "Alarga el corte a cuatro compases y sube en él [[K3]] hasta 50. [[EDIT]] con la blanca 3 justo antes del drop."
    ],
    "takes": {"siren": "El corte con la sirena", "quiet": "El corte sin la sirena", "late": "El drop, medio tiempo tarde", "result": "Ocho compases con cuatro grupos"}
+  },
+  "fr": {
+   "title": "Jouer avec les groupes de mute",
+   "short": "Quatre touches blanches en guise d'arrangement : la batterie, la basse, un break sans grave, et le drop.",
+   "goal": "Enregistrer quatre groupes et jouer huit mesures avec eux, le drop tombant pile sur le premier temps.",
+   "lead": "Un groupe est une photo des mutes : quelles pistes se taisent, lesquelles jouent. Une touche change la moitié du morceau, et aucune note ne se perd en route. La difficulté est dans les doigts : un groupe agit à l'instant même où tu appuies.",
+   "result": "Quatre touches, et la boucle d'un seul pattern a une intro, une progression, un break et un drop. Avant le drop, le kick se tait pendant un temps, et il revient pile sur le un.",
+   "steps": {
+    "copy": {"h": "Prends quelque chose de fort", "t": "La démo `HARD TECHNO` est dans le pattern quatre et occupe les huit pistes. Copie-la dans le sept."},
+    "all": {
+     "h": "D'abord le groupe de secours",
+     "t": "Rien n'est coupé : [[EDIT]] avec la touche blanche 8 retient l'effectif complet. Commence toujours par celui-là. Quand tu te perdras dans les mutes, la touche blanche 8 ramènera tout d'un seul appui."
+    },
+    "drums": {"h": "La batterie seule", "t": "Les touches blanches 9–16 coupent chacune une piste, de [[S1]] à [[D4]]. Enlève les quatre synthés et enregistre ça comme groupe sur la touche blanche 5."},
+    "bass": {"h": "Plus la basse", "t": "Ramène [[S2]] et enregistre le tout sur la touche blanche 6. Une seule piste sépare ces deux groupes, et dans un club c'est déjà un événement."},
+    "break": {
+     "h": "Un break plus bas que le drop",
+     "t": "De l'effectif complet, retire la basse et le kick. Écoute : le grave est parti, et pourtant l'oreille trouve ça plus fort, d'environ 1 dB. C'est la sirène de [[S4]] qui crie. Coupe-la aussi : le break est alors 1,4 dB sous le mix complet, et le drop a de quoi monter.",
+     "tip": "Un groupe retient les mutes et rien d'autre. Les niveaux, les sons et les effets restent comme ils sont."
+    },
+    "early": {
+     "h": "Appuie un peu avant",
+     "t": "À 148 BPM, une double croche dure un dixième de seconde. Vise la dernière avant la mesure : la basse a encore le temps d'y jouer sa note, et elle amène le un. Un demi-temps de retard, et le premier coup de kick est perdu."
+    },
+    "one": {
+     "h": "Un groupe et un doigt",
+     "t": "Les mutes un par un marchent aussi par-dessus un groupe. Enlève le kick pour le dernier temps d'une mesure, puis la touche blanche 8 : le groupe le ramène avec tout le reste."
+    },
+    "play": {
+     "h": "Joue la forme",
+     "t": "Batterie, basse, tout, break, tout. Ici chaque groupe a deux mesures, pour que la main apprenne le chemin. Dans l'enregistrement l'intro est plus courte : une mesure de batterie, une mesure de basse, puis deux mesures chacun."
+    },
+    "save": {"h": "Sauvegarde", "t": "Les groupes sont sauvegardés avec les réglages. Il n'y en a qu'un jeu pour tout le FM-1 : le même ordre de touches vaut donc dans chaque pattern."}
+   },
+   "mistakes": ["Tu voulais appeler le groupe et il s'est enregistré à nouveau : [[EDIT]] était encore enfoncé. Regarde le mot : `MUTE GROUP` appelle, `CAPTURE GROUP` écrit.", "L'écran affiche `EMPTY` : rien n'est encore enregistré sur cette touche.", "Une piste que tu avais coupée à la main se remet à jouer : appeler un groupe refait les huit mutes."],
+   "more": ["Va au pattern 5 et appuie sur la touche blanche 6 : là aussi, il reste la batterie et la basse. Garde les mêmes rôles sur les mêmes pistes dans tous les patterns, et les groupes serviront à tout le set.", "Le set tout prêt de cette démo suit le même ordre de groupes : [[EDIT]] avec la touche blanche 12, deux fois. [[EDIT]] avec la touche blanche 16 ramène tes groupes.", "Étire le break à quatre mesures et montes-y [[K3]] jusqu'à 50. [[EDIT]] avec la touche blanche 3 juste avant le drop."],
+   "takes": {"siren": "Le break avec la sirène", "quiet": "Le break sans la sirène", "late": "Le drop, un demi-temps en retard", "result": "Huit mesures sur quatre groupes"}
+  },
+  "de": {
+   "title": "Mit MUTE-Gruppen spielen",
+   "short": "Vier weiße Tasten statt eines Arrangements: Drums, Bass, ein Break ohne Tiefen und der Drop.",
+   "goal": "Vier Gruppen speichern und damit acht Takte spielen, in denen der Drop genau auf dem ersten Schlag landet.",
+   "lead": "Eine Gruppe ist ein Schnappschuss der Mutes: welche Spuren schweigen und welche spielen. Eine Taste ändert den halben Track, und unterwegs geht keine Note verloren. Das Schwierige steckt in den Fingern: Eine Gruppe wirkt genau in dem Moment, in dem du sie drückst.",
+   "result": "Vier Tasten, und der Loop aus einem einzigen Pattern hat ein Intro, einen Aufbau, einen Break und einen Drop. Vor dem Drop schweigt die Kick einen Schlag lang und kommt genau auf der Eins zurück.",
+   "steps": {
+    "copy": {"h": "Nimm etwas Lautes", "t": "Die Demo `HARD TECHNO` liegt in Pattern vier und beschäftigt alle acht Spuren. Kopier sie in das siebte."},
+    "all": {
+     "h": "Zuerst die Rettungsgruppe",
+     "t": "Nichts ist stumm: [[EDIT]] mit der weißen 8 merkt sich die volle Besetzung. Fang immer mit dieser an. Wenn du dich in den Mutes verläufst, holt die weiße 8 mit einem Druck alles zurück."
+    },
+    "drums": {"h": "Nur die Drums", "t": "Die weißen 9–16 schalten je eine Spur stumm, von [[S1]] bis [[D4]]. Nimm die vier Synths raus und speichere das als Gruppe auf der weißen 5."},
+    "bass": {"h": "Dazu der Bass", "t": "Hol [[S2]] zurück und speichere das auf der weißen 6. Zwischen diesen beiden Gruppen liegt eine einzige Spur, und im Club ist das schon ein Ereignis."},
+    "break": {
+     "h": "Ein Break, leiser als der Drop",
+     "t": "Nimm aus der vollen Besetzung den Bass und die Kick weg. Hör hin: Die Tiefen sind weg, und doch ist es fürs Ohr lauter geworden, um etwa 1 dB. Da schreit die Sirene auf [[S4]]. Schalt sie auch stumm, dann ist der Break 1,4 dB leiser als der volle Mix, und der Drop hat Platz nach oben.",
+     "tip": "Eine Gruppe merkt sich die Mutes und sonst nichts. Pegel, Sounds und Effekte bleiben, wie sie sind."
+    },
+    "early": {
+     "h": "Drück etwas zu früh",
+     "t": "Bei 148 BPM dauert eine Sechzehntel eine Zehntelsekunde. Ziel auf die letzte Sechzehntel vor dem Takt: Der Bass bekommt dort noch seine Note und führt in die Eins. Bist du einen halben Schlag zu spät, geht der erste Hit der Kick verloren."
+    },
+    "one": {
+     "h": "Eine Gruppe und ein Finger",
+     "t": "Einzelne Mutes gehen auch, während eine Gruppe läuft. Nimm die Kick auf dem letzten Schlag eines Takts raus, dann die weiße 8: Die Gruppe bringt sie mit allem anderen zurück."
+    },
+    "play": {
+     "h": "Spiel die Form",
+     "t": "Drums, Bass, alles, Break, alles. Hier bekommt jede Gruppe zwei Takte, damit deine Hand den Weg lernt. In der Aufnahme ist das Intro kürzer: ein Takt Drums, ein Takt Bass, dann je zwei Takte."
+    },
+    "save": {"h": "Speichern", "t": "Gruppen werden mit den Einstellungen gespeichert. Es gibt einen Satz für den ganzen FM-1, also funktioniert dieselbe Reihenfolge der Tasten in jedem Pattern."}
+   },
+   "mistakes": ["Die Gruppe wurde neu gespeichert, obwohl du sie abrufen wolltest: [[EDIT]] war noch gedrückt. Achte auf das Wort: `MUTE GROUP` ruft ab, `CAPTURE GROUP` schreibt.", "Auf dem Display steht `EMPTY`: Auf dieser Taste ist noch nichts gespeichert.", "Eine Spur, die du von Hand stummgeschaltet hast, spielt plötzlich: Beim Abrufen setzt eine Gruppe alle acht Mutes neu."],
+   "more": ["Geh zu Pattern 5 und drück die weiße 6: Auch dort bleiben Drums und Bass übrig. Gib den Spuren in jedem Pattern dieselben Rollen, und die Gruppen passen zum ganzen Set.", "Das fertige Set zu dieser Demo hat dieselbe Reihenfolge der Gruppen: [[EDIT]] mit zweimal der weißen 12. [[EDIT]] mit der weißen 16 holt deine Gruppen zurück.", "Zieh den Break auf vier Takte und fahr darin [[K3]] hoch bis 50. [[EDIT]] mit der weißen 3 direkt vor dem Drop."],
+   "takes": {"siren": "Der Break mit der Sirene", "quiet": "Der Break ohne die Sirene", "late": "Der Drop, einen halben Schlag zu spät", "result": "Acht Takte mit vier Gruppen"}
   }
  }
 }

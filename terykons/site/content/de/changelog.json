@@ -1,0 +1,33 @@
+{
+ "title": "Changelog",
+ "seo": "Terykons-Changelog: alle Versionen der FM-1-Firmware", "description": "Terykons, Version für Version: Ableton Link, Song Mode, GLUE und EQ, Patterns mit eigenen Sounds, LIVE und alles davor.",
+ "lead": "Das Wichtigste aus jeder Version. Die vollständigen Notizen, auch zur Kompatibilität, stehen auf GitHub.",
+ "soon": "Noch nicht erschienen", "full": "Release Notes", "see": "Wie es funktioniert", "older": "Ältere Versionen und Firmware-Dateien", "older_t": "Alles vor 0.62 liegt auf der Release-Seite.",
+ "items": {
+  "1.9.1": ["Lässt sich über Skiff und FMini-1 installieren", "Diese beiden Firmwares haben Terykons 1.6 bis 1.9 abgelehnt: Der Installer blieb gleich am Anfang stehen und schrieb nichts. Jetzt hat die Firmware wieder die Größe, die sie annehmen. Lehnt der FM-1 eine Datei ab, sagt die Installationsseite das jetzt und erklärt, was zu tun ist. Beim Spielen ist alles wie in 1.9.0, und was du gespeichert hast, bleibt."],
+  "1.9.0": ["OCT blättert die Seiten um", "[[OCT-]] und [[OCT+]] gehen durch die Seiten von Klang, `ENV`, `ARP`, `FX`, `GLO`, Mixer und `LIVE`, zurück und vor. Noch einmal auf den Knopf der Seite drücken geht weiterhin. Die Oktave wechselt auf HOME und, mit gehaltenem [[EDIT]], auf jeder Seite. In den Steps blättern sie wie bisher um je sechzehn."],
+  "1.8.0": ["Derselbe Klang, weniger Last", "Die Werksdemos brauchen im Schnitt 64 % des Prozessors, bei 1.7.0 waren es 70, und sie klingen Bit für Bit gleich. Für die nächsten Versionen ist wieder Speicher frei. `STRING`, `SPEECH` und `PARTICLE` spielen jetzt zwei Noten gleichzeitig über alle Spuren. Die Werksmusik wird beim selben Update neben die Firmware geschrieben."],
+  "1.7.0": ["Sechs Stile und GAIN", "Neue Musik: sechs Demos und sechs ganze Songs, die Seite `DEMOS` lädt beides. Zu jedem Demo gibt es ein fertiges LIVE-Set. Auf der Website liegen vier weitere Musik-Packs, die du aus dem Browser lädst. `MASTER` bekommt einen Regler `GAIN`, und ein Pattern kann eigene `MASTER`, `GLUE` und `EQ` haben. Noten von CHIPTUNE und SPEECH bleiben nicht mehr hängen, und ein lauter Mix zusammen mit dem Ton des Computers knistert nicht mehr. Ableton Live sieht den FM-1 jetzt über das USB-Kabel in Link. Das Display wird etwa doppelt so schnell gezeichnet, und `PLAY` und die Tasten reagieren sofort, auch unter einem schweren Pattern. MIDI über Bluetooth wartet nicht mehr auf das Display."],
+  "1.6.1": ["Die ganze Firmware durchgesehen", "Aufnehmen geht, während eine Kette spielt. Keine Note bleibt hängen, wenn der Computer weg ist. STRING MCH, SPEECH und das Ausklingen der Drums klingen, wie sie sollen."],
+  "1.6.0": ["Im Takt mit Live", "Ableton Link: Tempo, Beat, Start und Stopp gemeinsam, über Kabel, WLAN oder ein eigenes Netz des FM-1."],
+  "1.5.0": ["Songs", "Die Seite SONG: bis zu 64 Zeilen aus Patterns, Wiederholungen und Mutes. REC schreibt ein Arrangement mit, während du es spielst."],
+  "1.4.0": ["Der Mix, fertig", "GLUE zieht den Mix zusammen, ein EQ mit drei Bändern bestimmt seinen Klang. Solange du nicht daran drehst, klingt alles wie vorher."],
+  "1.3.0": ["Patterns mit eigenem Klang", "Ein Pattern kann eigene SOUND, MIXER, EFFECT und TEMPO haben. Sie kommen auf seinem ersten Step; das nächste Pattern kehrt zu denen des Songs zurück."],
+  "1.2.0": ["Steps, die atmen", "MICRO verschiebt einen Step, RATCHET teilt ihn in bis zu acht Schläge, FILL spielt einen Break, solange du SEL hältst, RANDOM variiert eine Spur."],
+  "1.1.1": ["Zwei Korrekturen", "Eine Szene in LIVE behält ihre Werte, und Speichern unterbricht den USB-Ton nicht mehr."],
+  "1.1.0": ["LIVE", "Zwei Szenen mit einem Morph dazwischen, ein Stereofilter, vier Makros und vier Mute-Gruppen."],
+  "1.0.0": ["Die erste volle Version", "Pegel und Spitzen im Mixer, ENV und FILTER zeichnen sich beim Drehen, die Spuren nehmen über USB lückenlos auf."],
+  "0.90.0": ["Der Kandidat für 1.0", "Nur Zuverlässigkeit: Was zehn ältere Versionen gespeichert haben, lädt so, wie sie es gelesen haben."],
+  "0.77.0": ["Der Sequenzer, gut zur Hand", "Steps und Spuren kopieren, eine Länge verdoppeln, ein gespeichertes Pattern neu laden, und die Einstellungen speichern sich im Stopp von selbst."],
+  "0.76.0": ["Controller", "CCs drehen die Regler des FM-1 und werden ins Pattern aufgenommen. Pitch Bend, Sustain und Druck, der den Filter öffnet."],
+  "0.75.0": ["Bänke mit Charakter", "Die Sounds aus Club, Warm und Industrial bringen eigenen Drive, Drift, Sub, Unisono und Filter mit. Ein fünftes Demo, ACID TECHNO."],
+  "0.73.0": ["Saubererer Drive", "DRIVE rechnet mit der doppelten Samplerate: hohe Noten ohne digitalen Schmutz."],
+  "0.72.0": ["Drive, Drift, Sub, Unisono", "Die Seiten CHARACTER, SUB und UNISON und die Filter LADDER, ACID und DIRTY."],
+  "0.70.0": ["Vollerer Bassbereich", "Vollere Bässe und Kicks, weichere FM-Höhen, weniger Dröhnen in HALL."],
+  "0.69.0": ["Sidechain auf jeder Spur", "Quelle, Tiefe, Schwelle und Zeiten für jede der acht Spuren. Sechs schnelle Seiten für 6-OP FM."],
+  "0.66.0": ["Neue Demos", "CLUB, AMBIENT, ELECTRO und HARD TECHNO, dazu ein Master-DRIVE, der von Wärme bis zur vollen Verzerrung geht."],
+  "0.65.0": ["Club, Warm, Industrial", "96 neue Werksounds: Synths, FM-Patches und Drumkits."],
+  "0.63.0": ["Bluetooth-MIDI", "Ein Computer oder ein Handy spielt den FM-1 ohne Kabel."],
+  "0.62.0": ["Bedingungen und Slides", "Wahrscheinlichkeit und Bedingungen auf einem Step, SLIDE zwischen Locks, SPEED pro Spur, 16 Step-Sounds."]
+ }
+}

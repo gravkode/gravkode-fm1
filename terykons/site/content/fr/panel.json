@@ -1,0 +1,170 @@
+{
+ "title": "Carte des commandes",
+ "seo": "Façade du M-VAVE FM-1 : boutons et potards · Terykons",
+ "description": "La façade interactive du M-VAVE FM-1 avec Terykons : ce que fait chaque bouton, potard et touche, appuyé, maintenu ou combiné.",
+ "lead": "Appuie sur un bouton ou un potard : tu verras à quoi il sert et ce qui se passe quand tu appuies, maintiens ou combines.",
+ "mode": "Ce que font les touches",
+ "enter": "Comment y aller",
+ "pick": "Choisis une commande",
+ "all": "Tout montrer en liste",
+ "one": "Montrer une à la fois",
+ "g": {
+  "tap": "Appuyer",
+  "hold": "Maintenir",
+  "combo": "Avec une autre commande",
+  "turn": "Tourner",
+  "key": "Appuyer sur une touche",
+  "pages": "Sur chaque page"
+ },
+ "th": {
+  "do": "Action",
+  "res": "Ce qui se passe",
+  "where": "Où"
+ },
+ "more": "Dans le manuel (en anglais)",
+ "book": "Toutes les combinaisons par sujet (en anglais)",
+ "white": "Touches blanches",
+ "black": "Touches noires",
+ "modes": [
+  {
+   "id": "play",
+   "n": "Notes",
+   "enter": "Le FM-1 démarre comme ça. [[HOME]] t'y ramène depuis les pas.",
+   "t": "Les touches jouent la piste choisie, à partir de F3. [[OCT-]] et [[OCT+]] changent d'octave."
+  },
+  {
+   "id": "steps",
+   "n": "Pas",
+   "enter": "[[SEQ]]",
+   "t": "Les blanches posent les pas 1–16, les noires 1–8 choisissent la piste. [[OCT+]] passe aux seize suivants."
+  },
+  {
+   "id": "patterns",
+   "n": "Patterns",
+   "enter": "Maintiens [[HOME]]",
+   "t": "Les blanches choisissent le pattern 1–16. Plusieurs à la suite forment une chaîne."
+  },
+  {
+   "id": "mixer",
+   "n": "Mixeur",
+   "enter": "[[SEL]]",
+   "t": "Les blanches 1–8 coupent les pistes, les noires 1–8 les mettent en solo."
+  },
+  {
+   "id": "live",
+   "n": "LIVE",
+   "enter": "[[HOME+SEL]]",
+   "t": "1 et 2 sont les scènes, 3 active LIVE, 4 ouvre `MAP`, 5–8 sont les groupes de mute et 9–16 les mutes. Les noires jouent des notes."
+  },
+  {
+   "id": "song",
+   "n": "Morceau",
+   "enter": "[[HOME]] quatre fois",
+   "t": "Les blanches donnent son pattern à la ligne, les noires 1–8 y coupent des pistes."
+  },
+  {
+   "id": "save",
+   "n": "Places pour les sons",
+   "enter": "Maintiens [[SAVE]]",
+   "t": "Une touche blanche garde le son de la piste dans une des 64 places, 16 par page. [[OCT+]] tourne la page."
+  }
+ ],
+ "c": {
+  "HOME": {
+   "doc": "patterns",
+   "t": "L'accueil : les terrils, le tempo, le pattern et le morceau. Maintenu, tout ce qui touche aux patterns."
+  },
+  "SEL": {
+   "doc": "mixer",
+   "t": "Le mixeur, cinq pages. Maintenu pendant la lecture, il fait un fill ; avec [[HOME]], il ouvre LIVE."
+  },
+  "ENV": {
+   "doc": "envelopes-lfo",
+   "t": "L'enveloppe du synthé : comment une note commence, vit et s'éteint."
+  },
+  "LFO": {
+   "doc": "envelopes-lfo",
+   "t": "Le mouvement lent d'un paramètre du synthé."
+  },
+  "EDIT": {
+   "doc": "sound-path",
+   "t": "Les pages de son de la piste choisie. Maintenu, il ouvre les réglages propres au pas et efface des verrous."
+  },
+  "GLO": {
+   "doc": "settings",
+   "t": "Les réglages : voix, MIDI, USB, Bluetooth, Link, écran, démos et diagnostic."
+  },
+  "FX": {
+   "doc": "effects",
+   "t": "Espace et master : réverbe, écho, saturation, `GLUE` et `EQ`."
+  },
+  "SAVE": {
+   "doc": "data",
+   "t": "Sauvegarde tout. Maintenu, il montre 64 places pour tes sons."
+  },
+  "ARP": {
+   "doc": "arp",
+   "t": "L'arpégiateur de la piste et le hasard de `RANDOM`."
+  },
+  "SEQ": {
+   "doc": "steps",
+   "t": "Les pas. Maintenu, il change la longueur, copie la piste et verrouille un potard sur tous les pas."
+  },
+  "PLAY": {
+   "doc": "first-steps",
+   "t": "Départ et arrêt. Sur `SONG`, il joue le morceau."
+  },
+  "REC": {
+   "doc": "recording",
+   "t": "L'enregistrement : pas à pas à l'arrêt, en temps réel pendant la lecture, et un morceau sur la page `SONG`."
+  },
+  "OCT-": {
+   "doc": "controls",
+   "t": "Une octave plus bas ; sur une page à onglets, la page d'avant. Dans les pas, les seize précédents ; avec [[HOME]] ou [[SEQ]], copie."
+  },
+  "OCT+": {
+   "doc": "controls",
+   "t": "Une octave plus haut ; sur une page à onglets, la page d'après. Dans les pas, les seize suivants ; avec [[HOME]] ou [[SEQ]], colle."
+  },
+  "K1": {
+   "doc": "controls",
+   "t": "Le premier potard de la page. Son nom est toujours en bas de l'écran."
+  },
+  "K2": {
+   "doc": "controls",
+   "t": "Le deuxième potard de la page."
+  },
+  "K3": {
+   "doc": "controls",
+   "t": "Le troisième potard de la page."
+  },
+  "K4": {
+   "doc": "controls",
+   "t": "Le quatrième potard de la page. Avec [[HOME]] maintenu, il parcourt les patterns."
+  },
+  "SELECT": {
+   "doc": "controls",
+   "t": "Choisit la piste. Sur `SONG`, la ligne ; avec un bouton maintenu, il parcourt ses pages."
+  },
+  "PRESET": {
+   "doc": "presets",
+   "t": "La liste des sons, qu'on entend aussitôt. Avec un pas maintenu, il donne à ce pas son propre son."
+  },
+  "ALGORITHM": {
+   "doc": "engines",
+   "t": "Le moteur de la piste. Avec un pas maintenu, il change sa condition."
+  },
+  "MASTER": {
+   "doc": "controls",
+   "t": "Le volume du haut-parleur et du casque. Il ne touche pas à l'enregistrement par USB."
+  },
+  "white_keys": {
+   "doc": "controls",
+   "t": "Seize touches : notes, pas, patterns, mutes ou scènes, selon le mode."
+  },
+  "black_keys": {
+   "doc": "controls",
+   "t": "Onze touches : des notes, et les huit premières sont toujours les pistes S1–S4 et D1–D4."
+  }
+ }
+}

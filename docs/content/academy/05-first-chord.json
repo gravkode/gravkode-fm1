@@ -124,6 +124,54 @@
    "mistakes": ["El acorde suena grave y turbio: la octava tiene que ser −1, no −2.", "Los pasos 4 y 11 han cogido otra nota: tocaste algo más antes de abrir la rejilla. Mantén el paso y gira [[K1]] hasta `NOTE A2`.", "La sala se ha tragado el ritmo. Comprueba que el `SEND` del bombo y del bajo está a 0."],
    "more": ["Mueve el segundo golpe del 11 al 12 y luego al 10. Busca el sitio en que la cabeza se mueve sola.", "Gira `INVERSION` en [[K1]]: las mismas notas, con otra arriba.", "Prueba `CHORD` 50, un acorde de novena, más cerca del deep house."],
    "takes": {"dry": "El acorde sin sala", "result": "El acorde con sala"}
+  },
+  "fr": {
+   "title": "Ton premier accord",
+   "short": "Un accord avec une seule touche, deux coups par mesure et une salle derrière.",
+   "goal": "Entendre ce qui sépare le mineur du majeur, choisir un accord et le poser en coup bref là où le beat a de la place.",
+   "lead": "Un accord, c'est plusieurs notes à la fois, et c'est lui qui dit si l'histoire est triste ou gaie. Le moteur `CHORDS` le construit pour toi : tu joues une note, et le potard `CHORD` décide de ce qui l'entoure. La techno laisse rarement sonner un accord. Elle le lance, bref, et l'espace fait le reste.",
+   "result": "Un accord sombre et bref tombe deux fois par mesure entre les kicks et laisse une salle derrière lui. Le beat a maintenant une harmonie, et plus seulement du mouvement.",
+   "steps": {
+    "sound": {"h": "Un accord sous un doigt", "t": "`I LUHANSKE` est un accord tranchant et saturé. Tiens la troisième touche blanche une seconde : une touche, quatre notes."},
+    "chord": {
+     "h": "Mineur, majeur, septième",
+     "t": "`CHORD` 32 est mineur, 95 est majeur : une seule note change et l'humeur se retourne. 40 est un mineur septième : la, do, mi et sol. Il est plus doux que le mineur tout court et contient toutes les notes de ta mélodie. Reste là.",
+     "tip": "Le majeur se dispute avec le do de la mélodie. Joue-le sur le beat et tu l'entendras."
+    },
+    "stab": {
+     "h": "Deux coups",
+     "t": "Un nouveau pas prend la dernière note que tu as jouée, alors ouvre la grille et appuie sur 4 et 11. Les deux tombent à côté du kick, et c'est ce qui fait que l'accord tire vers l'avant."
+    },
+    "hall": {"h": "Une salle derrière l'accord", "t": "`HALL` est une grande réverbe. 25 suffit : on entend que le son a eu lieu quelque part, et le beat reste sec."},
+    "save": {"h": "Sauvegarde", "t": "Arrête et sauvegarde. Le pattern a maintenant tout : un beat, une basse, un accord et une mélodie."}
+   },
+   "mistakes": ["L'accord sonne grave et boueux : l'octave doit être à −1, pas à −2.", "Les pas 4 et 11 ont pris une autre note : tu as joué autre chose avant d'ouvrir la grille. Maintiens le pas et tourne [[K1]] jusqu'à `NOTE A2`.", "La salle a avalé le beat. Vérifie que `SEND` est à 0 sur le kick et la basse."],
+   "more": ["Déplace le deuxième coup de 11 à 12, puis à 10. Cherche l'endroit où ta tête bouge toute seule.", "Tourne `INVERSION` avec [[K1]] : les mêmes notes, une autre en haut.", "Essaie `CHORD` 50, un accord de neuvième, plus proche de la deep house."],
+   "takes": {"dry": "L'accord sans la salle", "result": "L'accord avec la salle"}
+  },
+  "de": {
+   "title": "Dein erster Akkord",
+   "short": "Ein Akkord mit einer Taste, zwei Schläge pro Takt und eine Halle dahinter.",
+   "goal": "Hören, was Moll von Dur unterscheidet, einen Akkord aussuchen und ihn als kurzen Schlag dorthin setzen, wo der Beat Platz hat.",
+   "lead": "Ein Akkord ist mehrere Töne auf einmal, und er sagt, ob es traurig oder fröhlich zugeht. Die Engine `CHORDS` baut ihn für dich: Du drückst eine Note, und der Regler `CHORD` entscheidet, was drum herum liegt. Techno lässt einen Akkord selten ausklingen. Er wirft ihn kurz hinein, den Rest macht der Raum.",
+   "result": "Ein dunkler, kurzer Akkord fällt zweimal pro Takt zwischen die Kicks und lässt eine Halle hinter sich. Der Beat hat jetzt Harmonie und nicht nur Bewegung.",
+   "steps": {
+    "sound": {"h": "Ein Akkord unter einem Finger", "t": "`I LUHANSKE` ist ein scharfer, übersteuerter Akkord. Halte die dritte weiße Taste eine Sekunde lang: eine Taste, vier Töne."},
+    "chord": {
+     "h": "Moll, Dur, Septime",
+     "t": "`CHORD` 32 ist Moll, 95 ist Dur: Ein Ton ändert sich, und die Stimmung kippt. 40 ist ein Mollseptakkord, A, C, E und G. Er ist weicher als reines Moll und enthält alle Töne deiner Melodie. Bleib dort stehen.",
+     "tip": "Dur streitet sich mit dem C der Melodie. Spiel es über den Beat, und du hörst es."
+    },
+    "stab": {
+     "h": "Zwei Schläge",
+     "t": "Ein neuer Step nimmt die letzte Note, die du gespielt hast, also öffne das Raster und drück 4 und 11. Beide liegen neben der Kick, und deshalb zieht der Akkord nach vorn."
+    },
+    "hall": {"h": "Eine Halle hinter dem Akkord", "t": "`HALL` ist ein großer Hall. 25 reicht: Du hörst, dass der Sound in einem Raum passiert ist, und der Beat ist immer noch trocken."},
+    "save": {"h": "Speichern", "t": "Stoppen und speichern. Jetzt hat das Pattern alles: Beat, Bass, Akkord und Melodie."}
+   },
+   "mistakes": ["Der Akkord klingt tief und matschig: Die Oktave soll auf −1 stehen, nicht auf −2.", "Step 4 und 11 haben eine andere Note genommen: Du hast vor dem Öffnen des Rasters noch etwas gespielt. Halte den Step und dreh [[K1]] auf `NOTE A2`.", "Die Halle hat den Beat verschluckt. Prüf, ob `SEND` bei Kick und Bass auf 0 steht."],
+   "more": ["Verschieb den zweiten Schlag von 11 auf 12, dann auf 10. Such die Stelle, an der dein Kopf von selbst nickt.", "Dreh `INVERSION` auf [[K1]]: dieselben Töne, ein anderer liegt oben.", "Probier `CHORD` 50, einen Nonenakkord, näher am Deep House."],
+   "takes": {"dry": "Der Akkord ohne Halle", "result": "Der Akkord mit Halle"}
   }
  }
 }

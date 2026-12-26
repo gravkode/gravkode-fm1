@@ -1,0 +1,157 @@
+{
+ "title": "Städte, die klingen",
+ "seo": "Städte, die klingen: Torezk und die Sounds von Terykons",
+ "description": "Der Autor von Terykons kommt aus Torezk. Die russische Armee hat die Stadt zerstört. Die Sounds tragen die Namen von Orten der Region Donezk.",
+ "lead": "Ich komme aus Torezk. Die russische Armee hat meine Stadt zerstört. Ich habe ein Instrument gebaut, in dem sie weiterklingt.",
+ "hero_alt": "Torezk aus der Luft: leere Hochhäuser und Straßen ohne Dächer im Schnee, am Horizont eine Reihe weißer Halden",
+ "hero_cap": "Torezk, März 2025. Am Horizont die Halden.",
+ "arms": "Wappen von Torezk",
+ "arms_alt": "Das Wappen von Torezk: ein grünes, ein schwarzes und ein rotes Feld, darauf die goldene Walze einer Kohlenschrämmaschine mit Hammer und Spitzhacke, über dem Schild eine Mauerkrone",
+ "photo": "Foto:",
+ "home": {
+  "h": "Torezk",
+  "t": [
+   "Torezk steht auf Kohle. 1721 wurde sie hier gefunden, in der Schlucht Skeljuwata, und damit begann das Donezbecken. Seitdem fuhr die Stadt unter Tage, damit andere es warm hatten.",
+   "Über den Straßen standen Fördertürme, hinter den Straßen Halden. Anfang 2022 lebten hier rund einunddreißigtausend Menschen.",
+   "Dann beschoss Russland die Zechen, das Krankenhaus, die Kirche, die Feuerwache, die Wohnhäuser. Mehr als ein Jahr lang wurde die Stadt verteidigt. Jetzt liegt sie in Trümmern und ist besetzt."
+  ],
+  "big": "Das Zuhause, in das man zurückkehren konnte, ist in der Erinnerung geblieben. Und in diesem Instrument."
+ },
+ "years": [
+  {
+   "p": "mine",
+   "y": "2022",
+   "alt": "Eine brennende Zeche: der Förderturm vor den Flammen, ein Feuerwehrmann mit einem Wasserstrahl",
+   "cap": "Eine Zeche, 27. Juni."
+  },
+  {
+   "p": "blocks",
+   "y": "2023",
+   "alt": "Neunstöckige Wohnblocks mit eingestürzten Etagen, davor Berge von Beton",
+   "cap": "Wohnhäuser, 28. Dezember."
+  },
+  {
+   "p": "hospital",
+   "y": "2024",
+   "alt": "Ein ausgebranntes Krankenhaus aus rotem Backstein, ohne Dach",
+   "cap": "Das Zentralkrankenhaus, 15. Juli."
+  },
+  {
+   "p": "dawn",
+   "y": "2025",
+   "alt": "Die Sonne geht über der zerstörten Stadt auf, über einem Viertel steht Rauch",
+   "cap": "Morgen über Torezk, Januar."
+  }
+ ],
+ "why": {
+  "h": "Warum Terykons",
+  "t": [
+   "Ein Terykon ist eine Halde: Gestein, das Menschen mit der Kohle nach oben geholt und dort liegen gelassen haben. Für Fremde ist das ein Haufen Steine. Für jemanden, der hier aufgewachsen ist, ist es der Horizont. Die Halden stehen noch immer dort, auf dem ersten Foto, weiß vom Schnee.",
+   "Auf dem Display des FM-1 sind es acht, eine für jede Spur. Solange eine Spur klingt, wächst ihre Halde und leuchtet."
+  ],
+  "alt": "Acht Halden, eine leuchtet"
+ },
+ "names": {
+  "h": "Jeder Sound hat eine Stadt",
+  "t": [
+   "In Terykons tragen {n_named} eingebaute Sounds die Namen von Städten und Dörfern der Region Donezk. Nur `INIT` hat keinen: ein leeres Blatt für einen Sound von dir. Torezk ist die Snare, der kurze, trockene Schlag, der den Rhythmus hält.",
+   "Jemand in Osaka oder Berlin dreht an einem Regler, auf dem Display erscheint `TORETSK`, und die Stadt ist wieder beim Namen genannt. Bei ihrem richtigen Namen, dem ukrainischen."
+  ]
+ },
+ "towns": [
+  {
+   "p": "kostia",
+   "s": "KOSTIANTYNIVKA",
+   "h": "Kostjantyniwka",
+   "e": "Glas",
+   "t": "Die Nachbarstadt von Torezk und die Hauptstadt des ukrainischen Glases, darum ist auch ihr Klang aus Glas. Anfang 2022 lebten hier achtundsiebzigtausend Menschen. Die Stadt verschwindet gerade jetzt.",
+   "alt": "Nebel, Berge von Beton und zwei verkohlte Bäume, wo Wohnhäuser standen",
+   "cap": "April 2026."
+  },
+  {
+   "p": "bakhmut",
+   "s": "BAKHMUT",
+   "h": "Bachmut",
+   "e": "Wavetable",
+   "t": "Die Stadt des Salzes. Vor der Vollinvasion lebten hier rund siebzigtausend Menschen. Russland hat sie zu achtzig Prozent zerstört und die Trümmer eingenommen.",
+   "alt": "Von oben: Von einem Hochhausviertel sind leere Gerippe übrig",
+   "cap": "Juni 2023."
+  },
+  {
+   "p": "avdiivka",
+   "s": "AVDIIVKA",
+   "h": "Awdijiwka",
+   "e": "Acid-Bass",
+   "t": "Die Stadt der Kokerei, dreizehn Kilometer von Donezk. Sie hielt seit 2014 stand. Besetzt seit dem 17. Februar 2024.",
+   "alt": "Ein brennender Himmel über einem dunklen Industriebau, an der Seite verbogenes Metall",
+   "cap": "Februar 2024."
+  },
+  {
+   "p": "marinka",
+   "s": "MARINKA",
+   "h": "Marjinka",
+   "e": "Mollakkord",
+   "t": "Die Stadt gibt es nicht mehr. Geblieben sind der Name, die Menschen, die sich an ihn erinnern, und dieser Akkord.",
+   "alt": "Ein zertrümmertes eingeschossiges Gebäude ohne Dach",
+   "cap": "Juni 2022."
+  },
+  {
+   "p": "mariupol",
+   "s": "MARIUPOL",
+   "h": "Mariupol",
+   "e": "FM, Metall",
+   "t": "Die Stadt des Meeres und des Stahls. Im Frühjahr 2022 hat Russland sie belagert und mitsamt ihren Menschen bombardiert.",
+   "alt": "Ein leerer Boulevard voller Trümmer, dunkle Häuser",
+   "cap": "Das Stadtzentrum, 12. März 2022."
+  },
+  {
+   "p": "vuhledar",
+   "s": "VUHLEDAR",
+   "h": "Wuhledar",
+   "e": "dunkles Rauschen",
+   "t": "In ihrem Namen stecken Kohle und Gabe. Sie wurde 1964 für Bergleute gebaut. Am 1. Oktober 2024 kamen die Russen herein, da standen nur noch Ruinen.",
+   "alt": "Zwei ausgebrannte fünfstöckige Häuser unter dunklem Himmel",
+   "cap": "Februar 2024."
+  },
+  {
+   "p": "chasiv",
+   "s": "CHASIV YAR",
+   "h": "Tschassiw Jar",
+   "e": "Wavetable",
+   "t": "Eine kleine Stadt auf Hügeln, zehn Kilometer von Bachmut. Das ist alles, was von ihr übrig ist.",
+   "alt": "Von oben: Von einem ganzen Viertel sind Mauerreste übrig",
+   "cap": "Juli 2026."
+  }
+ ],
+ "wall": {
+  "h": "Name für Name",
+  "t": "Alle {n_places} Namen, die das Instrument kennt. Manche dieser Orte gibt es nicht mehr. Die Namen bleiben."
+ },
+ "help": {
+  "h": "Wir erinnern uns, wer das getan hat",
+  "big": "Wer mit der Waffe auf ukrainische Erde gekommen ist, wird in ihr bleiben.",
+  "t": "Terykons ist kostenlos und bleibt es. Wenn es dir gefällt, dank denen, die die Region Donezk halten: Spende für die Streitkräfte der Ukraine.",
+  "note": "Die Links führen direkt auf die Seiten derer, die sammeln. Terykons nimmt kein Geld an und hat nichts davon.",
+  "photos": "Unter jedem Foto steht, wer es gemacht hat. Die Lizenzen sind CC BY; die Fotos sind hier verkleinert, einige beschnitten, und auf dem ersten ist das Abzeichen der Brigade in der Ecke entfernt."
+ },
+ "gives": [
+  {
+   "to": "https://savelife.in.ua/",
+   "h": "Come Back Alive",
+   "t": "Eine Stiftung, die seit 2014 die Armee ausrüstet: Drohnen, Optik, Funk, Ausbildung.",
+   "at": "savelife.in.ua"
+  },
+  {
+   "to": "https://u24.gov.ua/donate",
+   "h": "UNITED24",
+   "t": "Die staatliche Spendenplattform. Überweisungen aus dem Ausland sind möglich, und du wählst, wofür das Geld ist.",
+   "at": "u24.gov.ua"
+  },
+  {
+   "to": "https://bank.gov.ua/en/about/support-the-armed-forces",
+   "h": "Konto der Nationalbank",
+   "t": "Ein Sonderkonto für die Streitkräfte der Ukraine, die Kontodaten stehen auf der Seite der Nationalbank.",
+   "at": "bank.gov.ua"
+  }
+ ]
+}

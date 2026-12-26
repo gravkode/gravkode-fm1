@@ -302,6 +302,97 @@
     "Vuelve en dos pasos: primero la blanca 6, bajo y batería, y dos compases después la blanca 8."
    ],
    "takes": {"all": "Tocan todos", "away": "Te has ido: blanca 7", "result": "Cuatro compases fuera y vuelta en el uno"}
+  },
+  "fr": {
+   "title": "Ableton Link par Wi-Fi",
+   "short": "Sans câbles : le FM-1, un portable et un téléphone dans la même mesure. Et une façon de se taire sans arrêter les autres.",
+   "goal": "Donner un réseau au FM-1, y retrouver les autres et jouer une sortie et un retour sur huit mesures.",
+   "lead": "Un câble, c'est pour deux. Par Wi-Fi, tous ceux qui sont sur le même réseau entrent dans la session : Live, un téléphone, un deuxième FM-1. Le réseau vient de ton routeur, et là où il n'y en a pas, le FM-1 crée le sien. Ce qu'il faut savoir faire ici est musical : partir quelques mesures et revenir pile sur le un.",
+   "need": ["Un réseau Wi-Fi 2,4 GHz que tout le monde peut rejoindre.", "Un ordinateur avec Chrome ou Edge et un câble USB : il les faut une seule fois, pour donner le réseau au FM-1.", "Quelqu'un avec Link : Live, une appli sur un téléphone ou un deuxième FM-1."],
+   "result": "De la dub techno à 128. Deux mesures de mix complet, puis le kick et la basse s'en vont et l'accord se dissout dans la salle pendant quatre mesures. À la mesure sept, tout revient, pile sur le premier coup. Pendant tout ce temps, les autres continuent de jouer.",
+   "steps": {
+    "copy": {
+     "h": "Matière et groupes",
+     "t": "Copie la démo `DUB TECHNO` dans le sept et prends son set tout prêt : [[EDIT]] avec la touche blanche 14. Ses groupes sont déjà répartis : la touche sept est le break, la touche huit est tout.",
+     "tip": "Si `LIVE` contient quelque chose à toi, le FM-1 demande d'abord. [[EDIT]] avec la touche blanche 16 ramène ensuite tes scènes et tes groupes."
+    },
+    "road": {
+     "h": "La route par un routeur",
+     "t": "À la page `LINK`, tourne [[K2]] sur `WI-FI`, puis [[K1]] à droite. Tant qu'il n'y a pas de réseau, l'écran le dit, `NO NETWORK YET`, et t'indique où en chercher un."
+    },
+    "net": {
+     "h": "Donne un réseau au FM-1",
+     "t": "Le FM-1 n'a pas de lettres, le mot de passe se tape donc sur un ordinateur. Une seule fois : ensuite le FM-1 se connecte tout seul dès qu'il entend le réseau, et il en retient jusqu'à quatre.",
+     "pc": ["Branche le FM-1 à l'ordinateur. Ferme les logiciels qui occupent son port MIDI.", "Ouvre la page Wi-Fi de ce site dans Chrome ou Edge, clique sur le bouton de connexion et autorise le navigateur à utiliser le MIDI.", "Choisis ton réseau dans la liste, tape son mot de passe et confirme. Il ne part jamais vers un serveur.", "Quand la page dit que le FM-1 est sur le réseau, tu peux enlever le câble."]
+    },
+    "friends": {
+     "h": "Appelle les autres",
+     "t": "Tout le monde doit être sur le même réseau. Pour chaque voisin, le FM-1 en compte un de plus : `LINK 1 PEER`, et ainsi de suite.",
+     "pc": ["Dans Live, clique sur Link en haut à gauche. Start Stop Sync s'active dans les réglages, onglet Link.", "Sur un téléphone, active Ableton Link dans les réglages de synchro de l'appli. Un iPhone pose une question sur le réseau local : autorise."],
+     "tip": "Le projet a essayé la route par un routeur dans le simulateur. Avec un vrai routeur, un téléphone et Live, ce n'est pas encore fait : teste donc tout avant un concert."
+    },
+    "start": {"h": "Entre dans la mesure", "t": "S'il y a quelqu'un dans la session, l'écran affiche `PLAY AT THE BAR` après [[PLAY]], et le FM-1 part quand la mesure commence. Il prend leur tempo tout seul."},
+    "leave": {
+     "h": "Pars et reviens",
+     "t": "Dans une session, [[PLAY]] arrête tout le monde : sors donc avec un mute. La touche blanche 7 avant la mesure : le kick et la basse sont partis, l'accord reste. [[K3]] jusqu'à 80 le noie dans la salle, et [[EDIT]] avec la touche blanche 3 reprend la salle. Pendant ce temps le pattern continue de tourner, et la touche blanche 8 avant la mesure te remet pile sur le un."
+    },
+    "own": {
+     "h": "Quand il n'y a pas de routeur",
+     "t": "[[K2]] à fond à droite : `OWN WI-FI`. Le FM-1 crée le réseau lui-même, avec de la place pour quatre appareils et sans Internet. Reviens ensuite sur `WI-FI`.",
+     "pc": ["Sur `OWN WI-FI`, lis les lignes `NAME` et `PASSWORD` à l'écran de ton FM-1.", "Rejoins ce réseau avec le téléphone. S'il demande s'il faut rester sans Internet, reste."]
+    },
+    "save": {"h": "Sauvegarde", "t": "Le FM-1 se souvient de la route et que Link est activé. À la maison, il trouvera le réseau tout seul."}
+   },
+   "mistakes": ["`CONNECTING` n'en finit pas : le routeur est loin, ou il n'émet qu'en 5 GHz alors que le FM-1 n'entend que le 2,4.", "`ALONE`, alors que tout le monde est sur le réseau : les réseaux invités empêchent souvent les appareils de se voir. Prends le réseau ordinaire, ou `OWN WI-FI`.", "Tu voulais te taire et tu as appuyé sur [[PLAY]], et tout le monde s'est tu. Dans une session, on sort avec un mute."],
+   "more": ["Tourne le tempo sur `HOME` : les répétitions d'`ECHO` suivent le tempo commun, peu importe qui le tourne.", "Ajoute un deuxième FM-1. Donne-lui une fois le même réseau : chacun a son pattern, et la mesure est commune.", "Reviens en deux temps : d'abord la touche blanche 6, basse et batterie, et deux mesures plus tard la touche blanche 8."],
+   "takes": {"all": "Tout le monde joue", "away": "Sans toi : touche blanche 7", "result": "Quatre mesures dehors et retour sur le un"}
+  },
+  "de": {
+   "title": "Ableton Link über WLAN",
+   "short": "Ohne Kabel: der FM-1, ein Laptop und ein Handy in einem Takt. Und ein Weg, zu verstummen, ohne die anderen anzuhalten.",
+   "goal": "Dem FM-1 ein Netz geben, dort die anderen treffen und über acht Takte einen Abgang und eine Rückkehr spielen.",
+   "lead": "Ein Kabel ist für zwei. Über WLAN kommen alle in die Session, die im selben Netz sind: Live, ein Handy, ein zweiter FM-1. Das Netz stellt dein Router, und wo keiner ist, macht der FM-1 sein eigenes. Was du hier können musst, ist etwas Musikalisches: ein paar Takte weggehen und genau auf der Eins wieder da sein.",
+   "need": ["Ein WLAN mit 2,4 GHz, in das alle reinkommen.", "Ein Computer mit Chrome oder Edge und ein USB-Kabel: Die brauchst du einmal, um dem FM-1 das Netz zu geben.", "Jemand mit Link: Live, eine App auf dem Handy oder ein zweiter FM-1."],
+   "result": "Dub Techno bei 128. Zwei Takte voller Mix, dann gehen Kick und Bass raus, und der Akkord löst sich vier Takte lang im Hall auf. In Takt sieben kommt alles zurück, genau auf dem ersten Hit. Die anderen spielen die ganze Zeit weiter.",
+   "steps": {
+    "copy": {
+     "h": "Material und Gruppen",
+     "t": "Kopier das Demo `DUB TECHNO` in das siebte und nimm das fertige Set dazu: [[EDIT]] mit der weißen 14. Seine Gruppen sind schon verteilt: Taste sieben ist der Break, Taste acht ist alles.",
+     "tip": "Liegt in `LIVE` etwas von dir, fragt der FM-1 vorher nach. [[EDIT]] mit der weißen 16 holt deine Szenen und Gruppen danach zurück."
+    },
+    "road": {
+     "h": "Der Weg über einen Router",
+     "t": "Dreh auf der Seite `LINK` [[K2]] auf `WI-FI`, dann [[K1]] nach rechts. Solange es kein Netz gibt, sagt das Display genau das, `NO NETWORK YET`, und auch, wo du eins herbekommst."
+    },
+    "net": {
+     "h": "Gib dem FM-1 ein Netz",
+     "t": "Buchstaben hat der FM-1 nicht, darum tippst du das Passwort am Computer. Einmal: Danach meldet er sich von selbst an, sobald er das Netz hört, und er merkt sich bis zu vier.",
+     "pc": ["Verbinde den FM-1 mit dem Computer. Schließ die Programme, die seinen MIDI-Port belegen.", "Öffne die WLAN-Seite dieser Website in Chrome oder Edge, klick auf den Knopf zum Verbinden und erlaub dem Browser MIDI.", "Wähl dein Netz aus der Liste, tipp sein Passwort ein und bestätige. Es geht nie an einen Server.", "Wenn die Seite sagt, dass der FM-1 im Netz ist, kannst du das Kabel abziehen."]
+    },
+    "friends": {
+     "h": "Hol die anderen dazu",
+     "t": "Alle müssen im selben Netz sein. Für jeden Mitspieler zählt der FM-1 eins weiter: `LINK 1 PEER` und so fort.",
+     "pc": ["Klick in Live oben links auf Link. Start Stop Sync schaltest du in den Einstellungen ein, Tab Link.", "Schalt am Handy Ableton Link in den Sync-Einstellungen der App ein. Ein iPhone fragt nach dem lokalen Netzwerk: Erlaub es."],
+     "tip": "Den Weg über einen Router hat das Projekt im Simulator ausprobiert. Mit einem echten Router, einem Handy und Live steht das noch aus, also teste alles vor einem Auftritt."
+    },
+    "start": {
+     "h": "Steig in den Takt ein",
+     "t": "Ist jemand in der Session, steht nach [[PLAY]] auf dem Display `PLAY AT THE BAR`, und der FM-1 legt mit dem Taktanfang los. Das Tempo der anderen übernimmt er von selbst."
+    },
+    "leave": {
+     "h": "Geh und komm wieder",
+     "t": "In einer Session hält [[PLAY]] alle an, also geh mit einem Mute. Die weiße 7 vor dem Takt: Kick und Bass sind weg, der Akkord bleibt. [[K3]] hoch auf 80 ertränkt ihn im Hall, und [[EDIT]] mit der weißen 3 nimmt den Hall wieder weg. Das Pattern läuft währenddessen weiter, und die weiße 8 vor dem Takt setzt dich genau auf die Eins."
+    },
+    "own": {
+     "h": "Wenn kein Router da ist",
+     "t": "[[K2]] ganz nach rechts: `OWN WI-FI`. Der FM-1 macht das Netz selbst, mit Platz für vier Geräte und ohne Internet. Dann dreh zurück auf `WI-FI`.",
+     "pc": ["Lies bei `OWN WI-FI` auf dem Display deines FM-1 die Zeilen `NAME` und `PASSWORD`.", "Melde dich mit dem Handy in diesem Netz an. Fragt es, ob du ohne Internet verbunden bleiben willst, dann bleib."]
+    },
+    "save": {"h": "Speichern", "t": "Der FM-1 merkt sich den Weg und dass Link an ist. Zu Hause findet er das Netz von selbst."}
+   },
+   "mistakes": ["`CONNECTING` hört nicht auf: Der Router ist weit weg, oder er bietet nur 5 GHz, und der FM-1 hört nur 2,4.", "`ALONE`, obwohl alle im Netz sind: Gastnetze trennen die Geräte oft voneinander. Nimm das normale oder `OWN WI-FI`.", "Du wolltest schweigen und hast [[PLAY]] gedrückt, und alle sind verstummt. Aus einer Session gehst du mit einem Mute."],
+   "more": ["Dreh auf `HOME` am Tempo: Die Wiederholungen von `ECHO` folgen dem gemeinsamen Tempo, egal wer daran dreht.", "Nimm einen zweiten FM-1 dazu. Gib ihm einmal dasselbe Netz, dann hat jeder sein eigenes Pattern, und der Takt ist gemeinsam.", "Komm in zwei Schritten zurück: zuerst die weiße 6, Bass und Drums, und zwei Takte später die weiße 8."],
+   "takes": {"all": "Alle spielen", "away": "Du bist raus: die weiße 7", "result": "Vier Takte raus und auf der Eins zurück"}
   }
  }
 }

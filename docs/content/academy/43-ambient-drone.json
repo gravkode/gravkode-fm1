@@ -197,6 +197,80 @@
    "mistakes": ["El drone suena un instante y se calla: su `DURATION` es 1. Mantén el paso y lleva [[K3]] a 16.", "La nota empieza fuerte y se deshace: `SUSTAIN` se ha quedado en 26, como lo trae el preset de bajo.", "`LFO RATE` en 20 y no en 0. El filtro tiembla varias veces por segundo, y donde debía haber una respiración hay una hélice."],
    "more": ["Añade un latido: `W HIRNYK` en D1, `TUNE` −3, pasos 1 y 4, `SPEED` 1/8. Es un la, la quinta de re.", "Gira `CHORD` de 40 a 50: cada acorde gana una novena y se enfría.", "Cambia el `LENGTH` de la campana a 13. Su vuelta pasa a durar más de tres compases."],
    "takes": {"still": "La nota, quieta", "alive": "La nota respira", "result": "El espacio terminado"}
+  },
+  "fr": {
+   "title": "Ambient et drone",
+   "short": "Une note pendant huit mesures, un filtre qui respire en vingt secondes, du vent et une cloche au loin.",
+   "goal": "Construire un espace où il ne se passe presque rien et où l'on a quand même envie de rester.",
+   "lead": "L'ambient n'a pas de kick pour le sauver. Une seule longue note, le drone, porte tout, et ton travail est de lui donner une vie : un filtre lent, une grande pièce, des accords qui changent son sens. Ici, le temps se compte en respirations, pas en battements.",
+   "result": "Huit mesures, presque une demi-minute : un bourdonnement sur ré, deux accords au-dessus, du vent sur les bords et une cloche qui ne marche jamais au pas. Ça mesure −20 LUFS. C'est peu, et c'est voulu : l'ambient a besoin d'air, pas de pression.",
+   "steps": {
+    "note": {
+     "h": "Une note pour une demi-minute",
+     "t": "72 BPM. Un `SPEED` de 1/2 donne à chaque pas la durée d'une demi-mesure, seize pas font donc huit mesures. Un seul ré avec `DURATION` 16 sonne pendant les huit. Monte `SUSTAIN`, parce que c'est un preset de basse et que sans lui il s'éteindrait. Pour l'instant, ce n'est qu'un ronron, aussi égal que celui d'un transformateur."
+    },
+    "alive": {
+     "h": "La note se met à respirer",
+     "t": "`LFO RATE` 0, un tour en 20 secondes, et `LFO DEPTH` 50 : le filtre découvre les harmoniques et les cache à nouveau. `CUTOFF` monte pour les laisser sortir. `SUB` à 70 glisse encore une octave en dessous. Attends six mesures, exactement un tour."
+    },
+    "space": {
+     "h": "Une grande pièce",
+     "t": "`HALL` 70 avec un `TIME` de 90 : une longue salle qui étale le son sur les côtés. Compare les deux enregistrements. La note est la même. Dans le premier, elle ne bouge pas, dans le deuxième, elle passe du brillant au sombre en deux mesures."
+    },
+    "chords": {
+     "h": "Des accords qui changent le drone",
+     "t": "L'accord mineur avec septième `W LUHANSKE`, d'abord sur la, puis déplacé en entier un ton plus bas, sur sol. Un `ATTACK` de plus d'une seconde le laisse remonter à la surface sans frapper. Le drone garde son ré tout du long, et pourtant sous le deuxième accord il est plus sombre : celui-ci contient un si bémol, la sixte mineure."
+    },
+    "wind": {
+     "h": "Le vent",
+     "t": "Le moteur NOISE et la même longue note. Le preset est percussif, il faut donc à nouveau du `SUSTAIN`. Un LFO sur `TIMBRE` mène le bruit du sourd au clair, lui aussi à `LFO RATE` 0. Le vent prend le haut, là où ni le drone ni les accords n'ont rien."
+    },
+    "bell": {
+     "h": "Une cloche au loin",
+     "t": "`I PAVLIVKA`, des tubes du moteur 6-OP FM : la, fa, et une troisième note qui joue une fois sur deux, puisque sa condition est de 50 %. `SPEED` 1/4 et `LENGTH` 11 : la ronde de la cloche ne tombe pas juste avec les mesures, elle répond donc chaque fois d'un autre endroit. Un écho à la noire la répète jusqu'à ce qu'elle s'éteigne."
+    },
+    "mix": {"h": "Loin et près", "t": "Cloche à 70, accords à 80, vent à 85, et le drone reste à 100 : c'est lui, le sol. Un peu de `DRIVE` colle le tout. `GAIN` n'est qu'à 3 dB, et ça suffit."}
+   },
+   "mistakes": ["Le drone parle un instant et se tait : son `DURATION` est à 1. Maintiens le pas et tourne [[K3]] jusqu'à 16.", "La note commence fort et fond : `SUSTAIN` est resté à 26, la valeur du preset de basse.", "`LFO RATE` à 20 et pas à 0. Le filtre tremble plusieurs fois par seconde, et tu obtiens une hélice là où il faudrait un souffle."],
+   "more": ["Ajoute un battement de cœur : `W HIRNYK` sur D1, `TUNE` −3, pas 1 et 4, `SPEED` 1/8. C'est un la, la quinte de ré.", "Tourne `CHORD` de 40 à 50 : chaque accord gagne une neuvième et se refroidit.", "Passe le `LENGTH` de la cloche à 13. Sa ronde devient plus longue que trois mesures."],
+   "takes": {"still": "La note immobile", "alive": "La note respire", "result": "L'espace terminé"}
+  },
+  "de": {
+   "title": "Ambient und Drone",
+   "short": "Eine Note für acht Takte, ein Filter, der zwanzig Sekunden lang atmet, Wind und eine ferne Glocke.",
+   "goal": "Einen Raum bauen, in dem fast nichts passiert und du trotzdem bleiben willst.",
+   "lead": "Im Ambient gibt es keine Kick, die alles rettet. Eine lange Note, der Drone, trägt das Ganze, und deine Arbeit ist es, ihr Leben zu geben: ein langsamer Filter, ein großer Raum, Akkorde, die ihren Sinn verändern. Die Zeit zählt man hier in Atemzügen und nicht in Schlägen.",
+   "result": "Acht Takte, fast eine halbe Minute: ein Brummen auf D, zwei Akkorde darüber, Wind an den Rändern und eine Glocke, die nie in Tritt kommt. Gemessen sind es −20 LUFS. Das ist mit Absicht leise: Ambient braucht Luft, keinen Druck.",
+   "steps": {
+    "note": {
+     "h": "Eine Note für eine halbe Minute",
+     "t": "72 BPM. `SPEED` 1/2 macht jeden Step einen halben Takt lang, sechzehn Steps sind also acht Takte. Ein einziges D mit `DURATION` 16 klingt alle acht durch. Dreh `SUSTAIN` hoch, denn das ist ein Bass-Preset und würde sonst verklingen. Bis jetzt ist es nur ein Brummen, gleichmäßig wie das von einem Trafo."
+    },
+    "alive": {
+     "h": "Die Note fängt an zu atmen",
+     "t": "`LFO RATE` 0, eine Runde in 20 Sekunden, und `LFO DEPTH` 50: Der Filter deckt die Obertöne auf und versteckt sie wieder. `CUTOFF` geht hoch, damit sie herauskommen. `SUB` auf 70 legt noch eine Oktave darunter. Warte sechs Takte, genau eine Runde."
+    },
+    "space": {
+     "h": "Ein großer Raum",
+     "t": "`HALL` 70 mit `TIME` 90: ein langer Hall, der den Klang zu den Seiten ausbreitet. Vergleich die beiden Aufnahmen. Die Note ist dieselbe. In der ersten steht sie still, in der zweiten geht sie in zwei Takten von hell nach dunkel."
+    },
+    "chords": {
+     "h": "Akkorde, die den Drone verändern",
+     "t": "Der Mollseptakkord `W LUHANSKE`, erst auf A, dann im Ganzen einen Ton tiefer, auf G. Mit einem `ATTACK` von über einer Sekunde taucht er auf, statt zuzuschlagen. Der Drone behält die ganze Zeit sein D, und doch ist es unter dem zweiten Akkord dunkler: In dem steckt ein B, die kleine Sexte."
+    },
+    "wind": {
+     "h": "Wind",
+     "t": "Die Engine NOISE und dieselbe lange Note. Das Preset ist perkussiv, also braucht es wieder `SUSTAIN`. Ein LFO auf `TIMBRE` führt das Rauschen von dumpf nach hell, auch mit `LFO RATE` 0. Der Wind nimmt sich die Höhen, wo weder der Drone noch die Akkorde etwas haben."
+    },
+    "bell": {
+     "h": "Eine ferne Glocke",
+     "t": "`I PAVLIVKA`, Röhrenglocken aus der Engine 6-OP FM: A, F und eine dritte Note, die etwa jedes zweite Mal spielt, denn ihre Bedingung ist 50 %. `SPEED` 1/4 und `LENGTH` 11: Die Runde der Glocke geht nicht in Takten auf, darum antwortet sie jedes Mal von einer anderen Stelle. Ein Viertel-Echo wiederholt sie, bis sie verklingt."
+    },
+    "mix": {"h": "Fern und nah", "t": "Glocke 70, Akkorde 80, Wind 85, und der Drone bleibt auf 100: Er ist der Boden. Ein wenig `DRIVE` klebt alles zusammen. `GAIN` steht nur auf 3 dB, und das reicht."}
+   },
+   "mistakes": ["Der Drone meldet sich kurz und verstummt: Seine `DURATION` ist 1. Halte den Step und dreh [[K3]] auf 16.", "Die Note fängt laut an und schmilzt weg: `SUSTAIN` ist auf 26 geblieben, so bringt es das Bass-Preset mit.", "`LFO RATE` steht auf 20 und nicht auf 0. Der Filter zittert mehrmals pro Sekunde, und wo ein Atem sein sollte, hörst du einen Propeller."],
+   "more": ["Gib einen Herzschlag dazu: `W HIRNYK` auf D1, `TUNE` −3, Steps 1 und 4, `SPEED` 1/8. Das ist ein A, die Quinte von D.", "Dreh `CHORD` von 40 auf 50: Jeder Akkord bekommt eine None dazu und wird kälter.", "Stell `LENGTH` der Glocke auf 13. Ihre Runde wird länger als drei Takte."],
+   "takes": {"still": "Die Note steht still", "alive": "Die Note atmet", "result": "Der fertige Raum"}
   }
  }
 }

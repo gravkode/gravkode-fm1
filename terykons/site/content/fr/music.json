@@ -1,0 +1,204 @@
+{
+ "title": "Démos",
+ "seo": "Le son du FM-1 : techno, acid, dub, ambient · Terykons",
+ "description": "La musique que le FM-1 joue tout seul avec Terykons : six styles, une démo et un morceau entier chacun, leur fabrication et des comparaisons à volume égal.",
+ "lead": "Six styles, chacun avec un morceau entier et une démo tirée de lui. Tout a été composé pour Terykons et c'est le moteur du firmware qui joue, sans plugins ni mastering ensuite. Les enregistrements viennent du simulateur, qui fait tourner le même code que le FM-1.",
+ "test": "La musique n'est pas encore finie. Ce que tu entends, ce sont des versions de travail sorties du simulateur du firmware.",
+ "pieces_h": "Les morceaux",
+ "cmp_h": "Écoute la différence",
+ "cmp_t": "Toutes les versions sont au même volume, pour que la plus forte ne passe pas pour la meilleure. Change pendant que ça joue.",
+ "play": "Lecture",
+ "stop": "Stop",
+ "seek": "Position dans le morceau",
+ "none": "Pas encore d'enregistrement",
+ "fail": "Le fichier ne s'est pas chargé. Vérifie la connexion et appuie encore.",
+ "how": "Comment c'est fait",
+ "engines_h": "Moteurs",
+ "seq_h": "Le séquenceur de la démo",
+ "proc_h": "Traitement",
+ "tech_h": "Techniques",
+ "bars": "mesures",
+ "demo": "Démo",
+ "song": "Morceau",
+ "learn": "Apprendre à le faire (en anglais)",
+ "set_l": "Télécharger le set",
+ "n": {
+  "locks": "Verrous",
+  "cond": "Pas avec condition",
+  "fill": "Dont pour le fill",
+  "micro": "Pas hors de la grille",
+  "ratchet": "Pas avec ratchet",
+  "slide": "Slides",
+  "sounds": "Autres sons sur des pas",
+  "patterns": "Patterns",
+  "swing": "Swing"
+ },
+ "duck": "Sidechain depuis",
+ "after": "Tu veux que ça sonne comme ça ? Commence par [le chapitre sur la balance](docs:balance) ou démonte [un morceau terminé](song#timeline). Les démos sont déjà dans le FM-1 : tords-les, casse-les, la page `DEMOS` les ramène. Elle charge aussi un morceau entier.",
+ "pieces": {
+  "techno": {
+   "key": "la mineur",
+   "t": "Droit et méchant. Un kick court et dur, une basse qui grogne entre ses coups et un stab de deux notes qu'une bande sale met en pièces. Dans le morceau, le kick et la basse disparaissent seize mesures, et le stab, resté seul, s'ouvre jusqu'à hurler.",
+   "doc": "kick-bass-sidechain",
+   "tech": [
+    "La basse occupe les trois doubles croches entre les temps, et le `SIDECHAIN` la range sous le kick",
+    "Deux notes à une neuvième mineure, `DIRTY` dans le filtre comme dans `DRIVE`, et un écho sur `DIRTY TAPE`",
+    "`CUTOFF` et `DECAY` du stab sont verrouillés : en huit mesures, il devient plus brillant et plus long"
+   ]
+  },
+  "ambient": {
+   "key": "fa mineur",
+   "t": "Une mine, la nuit. Une note de câble d'acier tient vingt-quatre mesures, et par-dessus passent des accords sombres, un cor lointain et un chœur grave. Le morceau descend dans le puits. La machine d'extraction s'arrête, et pendant six mesures il n'y a plus aucun grave.",
+   "doc": "spaces",
+   "tech": [
+    "Un pas d'une demi-mesure : 48 pas couvrent 24 mesures",
+    "Le vent est un charleston avec `RATCHET` X8 dont le `VOL` glisse de verrou en verrou avec `SLIDE`",
+    "Maintiens [[SEL]] pendant que la démo joue : le fill arrête la machine et lâche les chaînes"
+   ]
+  },
+  "electro": {
+   "key": "la mineur",
+   "t": "De l'électro profonde de Detroit. Le kick saute le troisième temps, la basse le prend, et un accord de neuvième froid lui répond dans l'écho. Dans le morceau, le thème débouche sur un breakdown où un robot prend la parole, puis il revient avec un lead plus aigu.",
+   "doc": "arranging",
+   "tech": [
+    "Le lead avance en 1/8 : 64 pas font huit mesures sur une seule piste",
+    "Le robot vit sur la piste du lead : le moteur `SPEECH` est verrouillé sur un seul pas du morceau",
+    "Cloche, cymbale et toms se partagent une piste, D4 : un verrou change le son"
+   ]
+  },
+  "hard-techno": {
+   "key": "sol dièse mineur",
+   "t": "Un hall d'usine, la nuit. Un rumble respire entre les coups de kick, l'acier frappe l'acier, une alarme approche. Dans le breakdown, ses deux notes grandissent jusqu'à devenir une mélodie, et au drop c'est un stab large qui la joue.",
+   "doc": "chance-fill",
+   "tech": [
+    "Le rumble occupe les trois doubles croches entre les temps et s'efface sous le kick : `DEPTH` 88 %",
+    "L'acier frappé, c'est `MODAL`",
+    "La mélodie finit autrement une fois sur deux : `COND` 1:2 et 2:2"
+   ]
+  },
+  "acid-techno": {
+   "key": "sol dièse mineur",
+   "t": "De l'acid hypnotique. Une seule ligne de 303 sur un kick et un sub qui roulent ensemble. Au début, on l'entend à peine derrière un filtre fermé, puis elle s'ouvre et devient le thème, et au drop une deuxième lui répond une octave plus haut.",
+   "doc": "filter-recipes",
+   "tech": [
+    "Un slide comme celui de la 303 : un pas sans note verrouille `DETUNE` avec `SLIDE`, et la hauteur bouge sans nouvelle attaque",
+    "Les accents : les notes fortes passent par le filtre `DIRTY`, les autres par `ACID`",
+    "Fréquence de coupure, résonance et decay sont verrouillés sur chaque note"
+   ]
+  },
+  "dub-techno": {
+   "key": "fa dièse mineur",
+   "t": "Un terril brûle à l'intérieur pendant des années. Le kick trébuche et laisse le troisième temps libre, la basse est devant et ouvre la gorge sur les notes longues, un transformateur bourdonne. Le kick ne tombe sur les quatre temps que vers la fin du morceau. Puis on éteint la salle, et la basse a le dernier mot.",
+   "doc": "echo",
+   "tech": [
+    "Un écho sur `DIRTY TAPE` avec `FEEDBACK` 74 remplit l'espace entre les rares coups de l'accord",
+    "Sur les notes longues de la basse, `TIMBRE` glisse vers un verrou avec `SLIDE`",
+    "Des charlestons de 14 pas contre les 64 du kick : à chaque tour, ils se croisent autrement"
+   ]
+  }
+ },
+ "cmp": {
+  "wet": {
+   "h": "Sec et avec effets",
+   "t": "La dub techno sans `HALL` ni `ECHO`, puis avec. Écoute ce qui se passe entre les coups de l'accord.",
+   "to": "signal#fx",
+   "sides": {
+    "dry": "Sec",
+    "wet": "Avec effets"
+   }
+  },
+  "sidechain": {
+   "h": "Sidechain",
+   "t": "Le rumble et le stab de la hard techno s'effacent sous le kick. Sans ça, le grave n'est que de la bouillie.",
+   "to": "signal#sidechain",
+   "sides": {
+    "off": "Coupé",
+    "on": "Actif"
+   }
+  },
+  "glue": {
+   "h": "GLUE",
+   "t": "Un compresseur sur tout le mix, `GLUE` 60. La différence est mince : écoute comme les pistes se tiennent.",
+   "to": "signal#glue",
+   "sides": {
+    "off": "Coupé",
+    "on": "`GLUE` 60"
+   }
+  },
+  "eq": {
+   "h": "Égaliseur",
+   "t": "`LOW` +2, `MID` −4 vers 400 Hz, `HIGH` +2 : la bouillie s'en va, le grave et l'air restent.",
+   "to": "signal#eq",
+   "sides": {
+    "before": "Avant",
+    "after": "Après"
+   }
+  },
+  "drive": {
+   "h": "Saturation",
+   "t": "La même ligne acid : propre, avec `TUBE` à 60, avec `DIRTY` à 80.",
+   "to": "signal#drive",
+   "sides": {
+    "clean": "Propre",
+    "tube": "`TUBE`",
+    "dirty": "`DIRTY`"
+   }
+  },
+  "filter": {
+   "h": "Modèles de filtre",
+   "t": "Une ligne, les mêmes `CUTOFF` et `RESONANCE`, quatre caractères.",
+   "to": "signal#filter",
+   "sides": {
+    "lp": "`LP`",
+    "ladder": "`LADDER`",
+    "acid": "`ACID`",
+    "dirty": "`DIRTY`"
+   }
+  },
+  "fm": {
+   "h": "FM",
+   "t": "`FM 2-OP` ; seul `INDEX` change. À zéro, c'est une sinusoïde pure.",
+   "to": "signal#fm",
+   "sides": {
+    "i0": "`INDEX` 0",
+    "i40": "`INDEX` 40",
+    "i80": "`INDEX` 80"
+   }
+  },
+  "morph": {
+   "h": "Le morph de LIVE",
+   "t": "Le set tout prêt pour ACID TECHNO : la scène A, la scène B et huit mesures de trajet entre les deux. Un seul potard bouge.",
+   "to": "live#morph",
+   "sides": {
+    "a": "Scène A",
+    "b": "Scène B",
+    "ride": "Le trajet A → B"
+   }
+  },
+  "song": {
+   "h": "Song Mode",
+   "t": "Un pattern qui tourne, et un passage du morceau avec les mêmes sons : le stab tout seul, puis tout tombe d'un coup.",
+   "to": "song",
+   "sides": {
+    "loop": "Le pattern",
+    "song": "Le morceau"
+   }
+  }
+ },
+ "song_t": "{bars} mesures, {patterns} patterns, {rows} lignes",
+ "demo_t": "le pattern principal du morceau ; sur un FM-1 neuf, c'est le pattern {place}",
+ "was": {
+  "h": "Les démos de la 1.6 et de la 1.7",
+  "lead": "Quatre de ces styles existaient déjà. Le premier bouton joue la démo de la version 1.6, le second la nouvelle, à volume égal.",
+  "sides": {
+   "old": "1.6",
+   "new": "1.7"
+  },
+  "t": {
+   "ambient": "Avant : 82 BPM, du verre et un chœur lent. Maintenant : une mine la nuit, 66 BPM et une longue note de câble sous des accords sombres.",
+   "electro": "Avant : des phrases de robot sur une basse syncopée. Maintenant : un accord de neuvième froid, une mélodie de huit mesures et un kick qui saute le troisième temps.",
+   "hard-techno": "Avant : un kick court et une basse acid à contretemps. Maintenant : un rumble, de l'acier frappé et une mélodie jouée en stabs larges.",
+   "acid-techno": "Avant : une ligne de 303 sur une seule note. Le tempo est le même, mais la ligne a maintenant des slides et des accents, et une autre lui répond."
+  }
+ }
+}

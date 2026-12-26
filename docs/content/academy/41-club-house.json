@@ -218,6 +218,96 @@
    "mistakes": ["Solo se balancea una pista: has girado [[K2]] sin [[SEQ]] y ha cambiado el `SWING` de esa pista nada más.", "Los pasos del bajo han cogido otra nota: hay que tocar el sol antes de pulsar [[SEQ]]. Mantén el paso y vuelve con [[K1]] a `NOTE G2`.", "El bajo parece flaco y la mano se va a `SUB`. Baja primero los charles y el riff: son ellos los que lo tapan."],
    "more": ["Ponle al bombo del paso trece la condición `NOT FILL`: mientras mantienes [[SEL]], se salta el último golpe del compás.", "Gira `CHORD` de 50 a 58. Es un acorde con undécima, más vacío y más frío.", "Haz el riff de 14 pasos en vez de 12: coincidirá con la batería cada siete compases y no cada tres."],
    "takes": {"rough": "Antes de mezclar, igual de fuerte", "mixed": "Después de mezclar", "result": "El house terminado"}
+  },
+  "fr": {
+   "title": "Club house du début à la fin",
+   "short": "Du swing, du sub, un accord qui déménage d'un seul bloc et un riff de douze pas : de la club house à partir d'un pattern vide.",
+   "goal": "Monter un morceau de house en une demi-heure, avec le kick et la basse qui tiennent le sol et tout le reste rangé autour d'eux.",
+   "lead": "La house devient vite sucrée : des accords moelleux et un charleston plat suffisent. Celle-ci sort de la cave. Le grave porte le poids, un seul accord sombre déplacé d'un bloc fait l'harmonie, et le swing la met en marche. Suis l'ordre : chaque étape finit sur quelque chose qui s'écoute déjà.",
+   "result": "Deux mesures de groove sur lesquelles le riff tombe chaque fois ailleurs : il lui faut trois mesures pour boucler. Kick et basse devant, un accord large, les charlestons à leur place. Ça mesure environ −15 LUFS, avec 3 dB libres au-dessus des crêtes.",
+   "steps": {
+    "drums": {
+     "h": "Kick, caisse claire et swing",
+     "t": "125 BPM et un swing de 57 % : une double croche sur deux arrive 17 ms en retard, et la house se dandine au lieu de marcher au pas. [[SEQ]] sous ton doigt donne le swing à toutes les pistes à la fois. Le kick `C LYMAN` est accordé en sol d'origine, et sol est notre tonalité."
+    },
+    "hats": {
+     "h": "Des charlestons à la main",
+     "t": "Le charleston ouvert est pile entre les kicks : c'est déjà de la house. Le fermé remplit le reste, mais à force égale il pique comme une machine à coudre. `VELOCITY` 60 à la page `RANDOM` donne à chaque pas une force à lui."
+    },
+    "bass": {
+     "h": "Une basse qui évite le kick",
+     "t": "La basse FM `C HRODIVKA`, sur un sol. Pas un seul pas ne tombe sur un kick, tu entends donc les deux. Double la piste à 32 pas et monte deux notes dans la deuxième mesure : si bémol au septième pas de la page, do au onzième. La basse grimpe, retombe, et la boucle a où aller."
+    },
+    "weight": {
+     "h": "Du sub, et de la place au kick",
+     "t": "`SUB` à 70 ajoute une sinusoïde une octave plus bas, cette partie de la basse qu'on entend avec le ventre. La basse est maintenant couchée sur la queue du kick. `SOURCE` `D1`, à la quatrième page de [[SEL]], la fait se baisser après chaque coup."
+    },
+    "chord": {
+     "h": "Un accord, trois endroits",
+     "t": "`C LUHANSKE` construit un accord mineur de neuvième à partir d'une seule note. Dans la deuxième mesure, déplace-le en entier : le pas sept monte de trois demi-tons, le pas douze descend de deux. On jouait comme ça quand un sampler ne contenait qu'un accord pour tout le morceau. Sa tierce mineure voyage avec lui, et c'est de là que vient le sombre.",
+     "tip": "`SUSTAIN` à 67 allonge le coup. L'accord est moins fort que la basse, et ici c'est la longueur qui l'aide."
+    },
+    "riff": {
+     "h": "Un riff de douze pas",
+     "t": "Trois notes, toutes des fa, en FM sale. Le fa va avec chaque accord : c'est la septième de sol, la quinte de si bémol et la fondamentale de fa. Une piste de 12 pas contre les 16 de la batterie commence chaque mesure ailleurs, et elles ne se retrouvent qu'au bout de trois."
+    },
+    "mix": {
+     "h": "Tout autour du grave",
+     "t": "Laisse le kick et la basse à 100 et descends le reste : riff à 58, charleston ouvert à 64, fermé à 60, caisse claire à 70. `SEND` à 0 sur le kick et la basse, car le grave dans une salle devient un ronflement. Donne à l'accord un `WIDTH` de 70 % : il s'écarte sur les côtés et libère le milieu."
+    },
+    "master": {
+     "h": "Espace et niveau",
+     "t": "Salle à 25, écho à 30 : la caisse claire et l'accord ont une pièce à eux. `DRIVE` à 35 tasse le mix, `GAIN` le monte de 10 dB. Le volume n'arrive que maintenant, une fois l'équilibre trouvé. Compare les deux enregistrements : ils sont aussi forts l'un que l'autre, et dans le deuxième le grave a 3 dB de plus."
+    }
+   },
+   "mistakes": ["Une seule piste swingue : tu as tourné [[K2]] sans [[SEQ]] et changé le `SWING` de cette piste-là.", "Les pas de la basse ont pris une drôle de note : joue le sol avant d'appuyer sur [[SEQ]]. Maintiens le pas et ramène [[K1]] à `NOTE G2`.", "La basse paraît mince et ta main va vers `SUB`. Descends d'abord les charlestons et le riff : ce sont eux qui la couvrent."],
+   "more": ["Donne au kick du pas treize la condition `NOT FILL` : tant que tu maintiens [[SEL]], il saute le dernier temps de la mesure.", "Tourne `CHORD` de 50 à 58. C'est un accord de onzième, plus vide et plus froid.", "Fais un riff de 14 pas au lieu de 12 : il retrouvera la batterie toutes les sept mesures au lieu de toutes les trois."],
+   "takes": {"rough": "Avant le mix, au même volume", "mixed": "Après le mix", "result": "La house terminée"}
+  },
+  "de": {
+   "title": "Club-House von Anfang bis Ende",
+   "short": "Swing, Sub, ein Akkord, der im Ganzen umzieht, und ein Riff aus zwölf Steps: Club-House aus einem leeren Pattern.",
+   "goal": "In einer halben Stunde einen House-Track bauen, in dem Kick und Bass den Boden halten und alles andere sich um sie herum aufstellt.",
+   "lead": "House wird schnell süßlich: Weiche Akkorde und eine gleichmäßige Hat reichen dafür. Dieser hier kommt aus dem Keller. Das Gewicht liegt im Low End, die Harmonie macht ein einziger dunkler Akkord, der im Ganzen verschoben wird, und der Swing setzt alles in Bewegung. Geh der Reihe nach vor: Am Ende von jedem Schritt steht etwas, das sich schon anhören lässt.",
+   "result": "Zwei Takte Groove, auf denen das Riff jedes Mal woanders landet: Erst nach drei Takten steht es wieder am Anfang. Kick und Bass vorn, ein breiter Akkord, Hats da, wo sie hingehören. Gemessen sind es etwa −15 LUFS, über den Spitzen sind noch 3 dB frei.",
+   "steps": {
+    "drums": {
+     "h": "Kick, Snare und Swing",
+     "t": "125 BPM und ein Swing von 57 %: Jede zweite Sechzehntel kommt 17 ms zu spät, und House rollt dahin, statt zu marschieren. [[SEQ]] unter dem Finger gibt den Swing allen Spuren auf einmal. Die Kick `C LYMAN` ist von Haus aus auf G gestimmt, und G ist unsere Tonart."
+    },
+    "hats": {
+     "h": "Hats mit Menschenhand",
+     "t": "Die offene Hat steht genau zwischen den Kicks: Das ist schon House. Die geschlossene füllt den Rest, aber mit einer einzigen Stärke rattert sie wie eine Nähmaschine. `VELOCITY` 60 auf der Seite `RANDOM` gibt jedem Step seine eigene Stärke."
+    },
+    "bass": {
+     "h": "Ein Bass an der Kick vorbei",
+     "t": "Der FM-Bass `C HRODIVKA`, auf G. Kein Step fällt auf eine Kick, also hörst du beide. Verdopple die Spur auf 32 Steps und heb im zweiten Takt zwei Noten an: B auf dem siebten Step der Seite, C auf dem elften. Der Bass steigt, fällt zurück, und der Loop hat ein Ziel."
+    },
+    "weight": {
+     "h": "Sub, und Platz für die Kick",
+     "t": "`SUB` auf 70 legt einen Sinus eine Oktave tiefer dazu, den Teil des Basses, den du mit dem Bauch hörst. Jetzt liegt der Bass genau auf dem Ausklang der Kick. `SOURCE` `D1` auf der vierten Seite von [[SEL]] sorgt dafür, dass er sich nach jedem Hit duckt."
+    },
+    "chord": {
+     "h": "Ein Akkord, drei Plätze",
+     "t": "`C LUHANSKE` baut aus einer einzigen Note einen Mollnonenakkord. Im zweiten Takt verschiebst du ihn im Ganzen: Step sieben drei Halbtöne hoch, Step zwölf zwei runter. So hat man gespielt, als im Sampler ein Akkord für den ganzen Track reichen musste. Seine kleine Terz reist mit, und daher kommt das Dunkle.",
+     "tip": "`SUSTAIN` auf 67 macht den Hit länger. Der Akkord ist leiser als der Bass, und hier hilft ihm die Länge."
+    },
+    "riff": {
+     "h": "Ein Riff aus zwölf Steps",
+     "t": "Drei Noten, alle F, in dreckigem FM. F passt zu jedem Akkord: Für G ist es die Septime, für B die Quinte, für F der Grundton selbst. Eine Spur mit 12 Steps gegen die 16 der Drums fängt in jedem Takt woanders an, und zusammen treffen sie sich erst nach drei."
+    },
+    "mix": {
+     "h": "Alles um das Low End herum",
+     "t": "Lass Kick und Bass auf 100 und nimm den Rest runter: Riff 58, offene Hat 64, geschlossene 60, Snare 70. `SEND` auf 0 bei Kick und Bass, denn Tiefen im Hall werden zu Brummen. Gib dem Akkord `WIDTH` 70 %: Er rückt zu den Seiten und macht die Mitte frei."
+    },
+    "master": {
+     "h": "Raum und Pegel",
+     "t": "Hall 25, Echo 30: Snare und Akkord bekommen einen Raum. `DRIVE` auf 35 verdichtet den Mix, `GAIN` hebt ihn um 10 dB an. Laut wird es erst jetzt, wo die Balance stimmt. Vergleich die beiden Aufnahmen: Sie sind gleich laut, und in der zweiten ist das Low End 3 dB stärker."
+    }
+   },
+   "mistakes": ["Nur eine Spur swingt: Du hast [[K2]] ohne [[SEQ]] gedreht und den `SWING` dieser einen Spur geändert.", "Die Steps vom Bass haben eine fremde Note übernommen: Spiel das G, bevor du [[SEQ]] drückst. Halte den Step und dreh [[K1]] zurück auf `NOTE G2`.", "Der Bass wirkt dünn, und deine Hand greift nach `SUB`. Nimm erst die Hats und das Riff runter: Die decken ihn zu."],
+   "more": ["Gib der Kick auf Step dreizehn die Bedingung `NOT FILL`: Solange du [[SEL]] hältst, lässt sie den letzten Schlag des Takts aus.", "Dreh `CHORD` von 50 auf 58. Das ist ein Undezimakkord, leerer und kälter.", "Mach das Riff 14 Steps lang statt 12: Dann trifft es die Drums nur alle sieben Takte statt alle drei."],
+   "takes": {"rough": "Vor dem Mix, gleich laut", "mixed": "Nach dem Mix", "result": "Der fertige House-Track"}
   }
  }
 }

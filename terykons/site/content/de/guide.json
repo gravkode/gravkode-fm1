@@ -1,0 +1,67 @@
+{
+ "title": "Interaktiver Guide",
+ "seo": "Interaktiver Guide zum M-VAVE FM-1 · Terykons",
+ "description": "Terykons in Schaubildern zum Anklicken: das Bedienfeld des FM-1, der Signalweg, der Sequenzer, das Morphing, der Song, USB und Link.",
+ "lead": "Hier wird gedrückt statt gelesen. Jedes Schaubild lässt sich mit Finger, Maus oder Tastatur bedienen.",
+ "sections": [
+  {
+   "id": "all",
+   "look": "plain",
+   "h": "Wähl ein Schaubild",
+   "b": [
+    {
+     "cells": [
+      {
+       "to": "panel",
+       "h": "Das Bedienfeld des FM-1",
+       "t": "Jeder Knopf und Regler: drücken, halten, kombinieren. Dazu die Tasten in jedem Modus.",
+       "b": "Öffnen"
+      },
+      {
+       "to": "signal",
+       "h": "Der Signalweg",
+       "t": "Siebzehn Blöcke von der Engine bis USB, mit Reglern, Bereichen und Beispielen.",
+       "b": "Öffnen"
+      },
+      {
+       "to": "sequencer",
+       "h": "Wie ein Step läuft",
+       "t": "Bedingung, Locks, Ratchet und Microtiming auf einer Bass-Spur.",
+       "b": "Öffnen"
+      },
+      {
+       "to": "song#timeline",
+       "h": "Der Song auf der Zeitachse",
+       "t": "Sechs Zeilen, drei Patterns und wer wann schweigt.",
+       "b": "Öffnen"
+      },
+      {
+       "to": "live#morph",
+       "h": "Der Morph in LIVE",
+       "t": "Die Lore fährt von Szene A nach B, und die Parameter fahren mit.",
+       "b": "Öffnen"
+      },
+      {
+       "to": "live#macros",
+       "h": "Makros",
+       "t": "Ein Regler, mehrere Parameter, jeder mit seiner eigenen Tiefe.",
+       "b": "Öffnen"
+      },
+      {
+       "to": "usb#channels",
+       "h": "USB-Routing",
+       "t": "Was auf jedem der zehn Kanäle läuft und was zurückkommt.",
+       "b": "Öffnen"
+      },
+      {
+       "to": "link#ways",
+       "h": "Das Netz von Link",
+       "t": "Kabel, Router oder eigenes Netz: drei Wege zum gemeinsamen Beat.",
+       "b": "Öffnen"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -302,6 +302,102 @@
     "Guarda el proyecto vacío como plantilla: la próxima vez las entradas y los nombres ya estarán en su sitio."
    ],
    "takes": {"wet": "El stab de S1 en la mezcla, entradas 1 y 2", "dry": "El mismo stab en la entrada 3: seco, mono, 10 dB más fuerte", "result": "La mezcla de las entradas 1 y 2: la actuación del paso 5"}
+  },
+  "fr": {
+   "title": "Enregistrer huit pistes dans une DAW",
+   "short": "Un câble USB, dix entrées : le mix fini et chaque piste à part, bien calés sur la grille.",
+   "goal": "Enregistrer dans une DAW le mix fini et huit pistes en une seule prise, puis les mixer comme tu veux.",
+   "lead": "Pour un ordinateur, le FM-1 est une carte son. Les entrées 1 et 2 portent le mix fini avec ses effets, les entrées 3 à 10 portent les pistes, chacune sèche. Enregistre tout d'un coup : le mix garde l'ambiance, et les pistes te sauvent quand la basse se révèle trop forte.",
+   "need": ["Un ordinateur et une DAW qui enregistre dix entrées à la fois.", "Un câble USB qui transporte les données, pas seulement le courant."],
+   "result": "Ta prise est sur les entrées 1 et 2 avec ses effets, et à côté il y a huit pistes sèches où rien d'autre n'a bavé. Chacune peut se corriger demain.",
+   "steps": {
+    "cable": {
+     "h": "Le câble et le projet",
+     "t": "Cette étape se passe sur l'ordinateur, et le FM-1 n'a pas besoin de pilote. Les noms sont ceux d'Ableton Live ; dans les autres logiciels, ils se ressemblent.",
+     "pc": ["Branche le FM-1 à l'ordinateur.", "Dans les réglages, Audio, choisis Terykons FM-1 comme appareil d'entrée (Input Device) et 44100 comme fréquence (Sample Rate). Le FM-1 n'a pas d'autre fréquence.", "Dans la configuration d'entrée (Input Config), active la paire stéréo 1/2 et les entrées mono 3–10.", "Crée neuf pistes audio. La première prend Ext. In 1/2, les autres une entrée chacune, de 3 à 10. Monitor est sur Off partout : tu entends le FM-1 en direct.", "Mets le tempo du projet à 148."]
+    },
+    "map": {
+     "h": "Qui est sur quelle entrée",
+     "t": "La page `USB` rappelle l'ordre. Il n'y a rien à tourner : les dix canaux sont toujours là. Donne les mêmes noms aux pistes de la DAW, parce que demain tu ne sauras plus qui est sur la sept."
+    },
+    "check": {
+     "h": "Un test de dix secondes",
+     "t": "Lance le pattern et coupe les pistes l'une après l'autre. Les vumètres de la DAW doivent tomber dans le même ordre, de l'entrée trois à l'entrée dix. S'il en tombe deux, ou pas la bonne, les entrées sont mélangées.",
+     "pc": ["Arme les neuf pistes et regarde les vumètres."]
+    },
+    "full": {
+     "h": "Première prise : aucun mute",
+     "t": "Un mute sur le FM-1 s'enregistre comme du silence : ce qui n'a pas été joué ne se récupère pas après. Enregistre donc d'abord un tour complet, toutes les pistes du début à la fin. On peut y tailler n'importe quel arrangement.",
+     "pc": ["Lance l'enregistrement dans la DAW, puis [[PLAY]] sur le FM-1."],
+     "tip": "Le potard [[MASTER]] ne touche pas à l'enregistrement. Écoute aussi bas que tu veux."
+    },
+    "take": {
+     "h": "Deuxième prise : tu joues",
+     "t": "Joue maintenant les groupes de la leçon 54. Deux mesures de tout, un break avec `SPACE`, deux mesures de mix complet, une mesure de batterie, stop. Après le stop, laisse tourner l'enregistrement jusqu'à ce que la queue s'éteigne.",
+     "pc": ["Enregistre dans de nouveaux clips ou plus loin sur la timeline, et ne touche pas à la première prise."]
+    },
+    "grid": {
+     "h": "Cale tout sur la grille",
+     "t": "Le son met environ 10 ms pour arriver à l'ordinateur, et le tampon du logiciel en ajoute un peu. À 148 BPM, ça s'entend : une double croche dure ici environ 100 ms.",
+     "pc": ["Zoome sur le premier coup de kick, entrée 7, et regarde de combien il est en retard sur la mesure.", "Sélectionne les neuf enregistrements et déplace-les ensemble de cette distance. Jamais un seul : entre eux, ils sont déjà calés."]
+    },
+    "room": {
+     "h": "Mixe à ta façon",
+     "t": "Les pistes arrivent sèches et en mono : `VOL`, le filtre du mixeur et le sidechain y sont, le panoramique, la salle et le master n'y sont pas. Écoute la paire ci-dessous, c'est un seul et même stab. Pour finir, sauvegarde aussi sur le FM-1.",
+     "pc": ["Donne à [[S1]] de la réverbe et de la largeur dans la DAW, et garde le kick et la basse secs et au centre.", "Compare ton mix avec les entrées 1 et 2. C'est la référence à laquelle tu peux toujours revenir."]
+    }
+   },
+   "mistakes": ["Tout sonne doublé et creux : tu entends le FM-1, et le même FM-1 à travers la DAW. Coupe le monitoring.", "Sur un Mac, les entrées 1 et 2 sont presque muettes alors que le reste s'enregistre : Voice Isolation est activé. Dans le menu du micro, en haut de l'écran, choisis Standard.", "Il manque une seconde au milieu de l'enregistrement : `LINK` a été activé et l'USB a redémarré. Active Link avant d'enregistrer."],
+   "more": ["Joue du FM-1 depuis Live : le périphérique External Instrument envoie les notes au port Terykons FM-1 et reprend le son sur l'entrée que tu choisis. À la page `MIDI`, mets `IN` sur `CHANNELS`, et le canal 3 est [[S3]].", "Bouge `FILTER` dans `LIVE` pendant l'enregistrement. Il ne sera que sur les entrées 1 et 2, les pistes restent propres.", "Enregistre le projet vide comme modèle : la prochaine fois, les entrées et les noms seront déjà en place."],
+   "takes": {"wet": "Le stab de S1 dans le mix, entrées 1 et 2", "dry": "Le même stab sur l'entrée 3 : sec, mono, 10 dB plus fort", "result": "Le mix des entrées 1 et 2 : la prise de l'étape 5"}
+  },
+  "de": {
+   "title": "Acht Spuren in eine DAW aufnehmen",
+   "short": "Ein USB-Kabel, zehn Eingänge: der fertige Mix und jede Spur für sich, genau auf dem Raster.",
+   "goal": "Den fertigen Mix und acht Spuren in einem Take in eine DAW aufnehmen und sie danach so mischen, wie du willst.",
+   "lead": "Für einen Computer ist der FM-1 eine Soundkarte. Die Eingänge 1 und 2 bringen den fertigen Mix mit seinen Effekten, die Eingänge 3 bis 10 bringen die Spuren, jede trocken. Nimm alles auf einmal auf: Der Mix hält die Stimmung fest, und die Spuren retten dich, wenn der Bass zu laut geworden ist.",
+   "need": ["Ein Computer und eine DAW, die zehn Eingänge gleichzeitig aufnimmt.", "Ein USB-Kabel, das neben Strom auch Daten überträgt."],
+   "result": "Der Auftritt liegt mit seinen Effekten auf den Eingängen 1 und 2, und daneben liegen acht trockene Spuren, in die nichts anderes hineinstreut. Jede davon kannst du morgen noch ausbessern.",
+   "steps": {
+    "cable": {
+     "h": "Das Kabel und das Projekt",
+     "t": "Dieser Schritt passiert am Computer, und einen Treiber braucht der FM-1 nicht. Die Namen sind die aus Ableton Live; in anderen Programmen heißen sie ähnlich.",
+     "pc": ["Verbinde den FM-1 mit dem Computer.", "Öffne die Einstellungen, Audio. Wähl Terykons FM-1 als Eingabegerät (Input Device) und 44100 als Samplerate. Eine andere Rate hat der FM-1 nicht.", "Schalt in der Eingangskonfiguration (Input Config) das Stereopaar 1/2 und die Mono-Eingänge 3–10 ein.", "Leg neun Audiospuren an. Die erste nimmt Ext. In 1/2, die anderen je einen Eingang, von 3 bis 10. Monitor steht überall auf Off: Den FM-1 hörst du direkt.", "Stell das Tempo des Projekts auf 148."]
+    },
+    "map": {
+     "h": "Wer auf welchem Eingang liegt",
+     "t": "Die Seite `USB` erinnert dich an die Reihenfolge. Zu drehen gibt es da nichts: Die zehn Kanäle sind immer da. Benenn die Spuren in der DAW genauso, denn morgen weißt du nicht mehr, wer auf der Sieben sitzt."
+    },
+    "check": {
+     "h": "Eine Probe von zehn Sekunden",
+     "t": "Starte das Pattern und schalt die Spuren eine nach der anderen stumm. Die Pegelanzeigen in der DAW sollten in derselben Reihenfolge fallen, von Eingang drei bis Eingang zehn. Wenn zwei fallen oder die falsche, sind die Eingänge vertauscht.",
+     "pc": ["Mach alle neun Spuren scharf und schau auf die Pegelanzeigen."]
+    },
+    "full": {
+     "h": "Erster Take: ganz ohne Mutes",
+     "t": "Ein Mute am FM-1 wird als Stille aufgenommen: Was nicht gespielt wurde, lässt sich später nicht zurückholen. Nimm also zuerst eine volle Runde auf, jede Spur von Anfang bis Ende. Daraus lässt sich jedes Arrangement schneiden.",
+     "pc": ["Drück in der DAW auf Aufnahme, dann [[PLAY]] am FM-1."],
+     "tip": "Der Regler [[MASTER]] lässt die Aufnahme in Ruhe. Hör so leise, wie du magst."
+    },
+    "take": {
+     "h": "Zweiter Take: der Auftritt",
+     "t": "Jetzt spiel die Gruppen aus Lektion 54. Zwei Takte alles, ein Break mit `SPACE`, zwei Takte voller Mix, ein Takt Drums, Stopp. Lass die Aufnahme nach dem Stopp weiterlaufen, bis der Ausklang verstummt ist.",
+     "pc": ["Nimm in neue Clips auf oder weiter hinten auf der Zeitleiste und lass den ersten Take in Ruhe."]
+    },
+    "grid": {
+     "h": "Schieb es aufs Raster",
+     "t": "Der Ton braucht etwa 10 ms bis zum Computer, und der Puffer des Programms legt noch etwas drauf. Bei 148 BPM fällt das auf: Eine Sechzehntel dauert hier etwa 100 ms.",
+     "pc": ["Zoom auf den ersten Hit der Kick, Eingang 7, und schau, wie weit er hinter dem Taktstrich liegt.", "Markier alle neun Aufnahmen und verschieb sie zusammen um diesen Abstand. Nie eine allein: Untereinander sind sie schon im Takt."]
+    },
+    "room": {
+     "h": "Misch es auf deine Art",
+     "t": "Die Spuren kommen trocken und in Mono an: `VOL`, der Filter des Mixers und die Sidechain sind drin, Panorama, Hall und Master nicht. Hör dir das Paar unten an, es ist ein und derselbe Stab. Zum Schluss speichere auch am FM-1.",
+     "pc": ["Gib [[S1]] in der DAW etwas Hall und Breite, und lass Kick und Bass trocken und in der Mitte.", "Vergleich deinen Mix mit den Eingängen 1 und 2. Das ist die Referenz, zu der du immer zurückkannst."]
+    }
+   },
+   "mistakes": ["Alles klingt doppelt und hohl: Du hörst den FM-1 und denselben FM-1 noch einmal durch die DAW. Schalt das Monitoring aus.", "Auf einem Mac sind die Eingänge 1 und 2 fast stumm, während der Rest aufnimmt: Die Stimmisolation (Voice Isolation) ist an. Wähl im Mikrofonmenü oben am Bildschirm Standard.", "Mitten in der Aufnahme fehlt eine Sekunde: `LINK` wurde eingeschaltet, und USB ist neu gestartet. Schalt Link vor der Aufnahme ein."],
+   "more": ["Spiel den FM-1 aus Live heraus: Das Gerät External Instrument schickt Noten an den Port Terykons FM-1 und holt den Ton von dem Eingang zurück, den du wählst. Stell auf der Seite `MIDI` `IN` auf `CHANNELS`, dann ist Kanal 3 [[S3]].", "Fahr beim Aufnehmen `FILTER` in `LIVE`. Er ist dann nur auf den Eingängen 1 und 2, und die Spuren bleiben sauber.", "Speichere das leere Projekt als Vorlage: Beim nächsten Mal sind Eingänge und Namen schon da."],
+   "takes": {"wet": "Der Stab von S1 im Mix, Eingänge 1 und 2", "dry": "Derselbe Stab auf Eingang 3: trocken, mono, 10 dB lauter", "result": "Der Mix von den Eingängen 1 und 2: der Auftritt aus Schritt 5"}
   }
  }
 }

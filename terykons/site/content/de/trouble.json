@@ -1,0 +1,184 @@
+{
+ "title": "Wenn etwas hakt",
+ "seo": "FM-1-Probleme lösen: kein Ton, USB, Link · Terykons",
+ "description": "Kein Ton, Knistern, nichts gespeichert, der Computer sieht den FM-1 nicht, Link verbindet sich nicht: woran es liegt und was hilft.",
+ "lead": "Schau zuerst nach drei Dingen: welche Spur gewählt ist, ob die Steps an sind ([[SEQ]] leuchtet) und ob irgendetwas auf null steht.",
+ "jump": true,
+ "sections": [
+  {
+   "id": "sound",
+   "short": "Klang",
+   "h": "Klang",
+   "b": [
+    {
+     "rows": [
+      [
+       "Was passiert",
+       "Warum, und was hilft"
+      ],
+      [
+       "Überall Stille",
+       "[[MASTER]] steht auf null, oder es steckt etwas in der Kopfhörerbuchse: Ein Stecker schaltet den Lautsprecher ab."
+      ],
+      [
+       "Eine Spur bleibt stumm",
+       "Ein Mute oder das Solo einer anderen: Drück [[SEL]] und schau auf ihre Spalte. Oder `VOL` ist 0, oder `VOICES` steht in [[GLO]] auf `OFF`."
+      ],
+      [
+       "Ein Akkord gibt nur einen Ton",
+       "Die Spur hat eine Stimme. [[GLO]], [[K1]] `VOICES`: 2, 3 oder 4. Die vier Synths teilen sich vier Stimmen."
+      ],
+      [
+       "Ein Effekt ist nicht zu hören",
+       "`AMOUNT` am Effekt oder `SEND` an der Spur ist 0. Es braucht beide."
+      ],
+      [
+       "Der Ton klingt nach dem Loslassen weiter",
+       "Das ist der Ausklang: `TIME` in `HALL`, `FEEDBACK` in `ECHO` oder ein langes `RELEASE`."
+      ],
+      [
+       "Die Tasten spielen keine Noten",
+       "Die Steps sind an, oder du bist auf einer Seite, auf der die Tasten etwas anderes tun. Drück [[HOME]]."
+      ],
+      [
+       "Knistern, unten im Display `SH` oder `XR`",
+       "Der Prozessor kommt nicht hinterher. Weniger Stimmen, eine leichtere Engine oder ein Effekt weniger."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "patterns",
+   "look": "plain",
+   "short": "Patterns",
+   "h": "Patterns und Speichern",
+   "b": [
+    {
+     "rows": [
+      [
+       "Was passiert",
+       "Warum, und was hilft"
+      ],
+      [
+       "Der Sequenzer läuft nicht los",
+       "`CLOCK` nimmt eine Clock von außen an, und die führt. Starte dort, oder stell auf der Seite `MIDI` auf `OUT` oder `OFF` um. Mit Link wartet der Start auf den Takt."
+      ],
+      [
+       "Steps sind da, klingen aber nicht",
+       "Sie liegen hinter `LENGTH`, oder der Step hat eine Bedingung."
+      ],
+      [
+       "Ein Pattern klingt anders",
+       "Es hat ein eigenes `SOUND`, `MIXER`, `EFFECT` oder `TEMPO`. Seite `PATTERN`, Regler nach links."
+      ],
+      [
+       "Aus Versehen gelöscht",
+       "[[HOME+SEQ]], und zwar sofort, vor der nächsten Änderung."
+      ],
+      [
+       "`STOP TO SAVE`",
+       "Beim Spielen war kein Platz dafür. Stopp den FM-1 und drück noch einmal [[SAVE]]."
+      ],
+      [
+       "Nach dem Ausschalten ist alles weg, die Farben sind blass",
+       "Ein neuerer FM-1 mit einer Version vor 0.44.1. [Installier die aktuelle](install)."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "computer",
+   "short": "Computer",
+   "h": "Computer, MIDI, Netzwerk",
+   "b": [
+    {
+     "rows": [
+      [
+       "Was passiert",
+       "Warum, und was hilft"
+      ],
+      [
+       "Der Installer findet den FM-1 nicht",
+       "Nimm ein Kabel, das Daten überträgt, öffne die Seite in Chrome oder Edge, schließ die DAW und andere MIDI-Programme."
+      ],
+      [
+       "Das Update ist abgebrochen",
+       "Schalt den FM-1 aus, halte [[REC]] und schalt ihn ein: Er wartet dann im Update-Modus. Installier noch einmal."
+      ],
+      [
+       "Der Mac zeigt den alten Namen des Ports",
+       "Zieh den FM-1 ab, öffne Audio-MIDI-Setup, Fenster, MIDI-Studio einblenden, lösch das graue Gerät und steck ihn wieder an."
+      ],
+      [
+       "Die DAW meckert über die Samplerate",
+       "Der FM-1 läuft mit 44,1 kHz. Stell im Projekt und am Ausgabegerät 44100 ein."
+      ],
+      [
+       "Am Mac ist der aufgenommene Mix zerhackt, die Spuren sind sauber",
+       "Der Mikrofonmodus (Mic Mode) des Programms muss auf Standard stehen: [so stellst du ihn um](usb#mac)."
+      ],
+      [
+       "Noten landen auf der falschen Spur",
+       "Mit `IN` auf `SELECTED` spielt die gewählte Spur. Für einen Kanal pro Spur stell `CHANNELS` ein."
+      ],
+      [
+       "Bluetooth: Der FM-1 fehlt in der Liste",
+       "Such ihn bei den MIDI-Geräten der Musik-App und nicht in den Systemeinstellungen. Der FM-1 hält eine Verbindung."
+      ],
+      [
+       "Link: `ALONE` oder `CONNECTING`",
+       "Schau in die [Diagnose für Link](link#trouble)."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hardware",
+   "look": "plain",
+   "short": "Hardware",
+   "h": "Das Gerät selbst",
+   "b": [
+    {
+     "rows": [
+      [
+       "Was passiert",
+       "Warum, und was hilft"
+      ],
+      [
+       "Regler oder Tasten werden falsch gelesen",
+       "Schalt den FM-1 aus, halte [[OCT-]] und [[OCT+]] und schalt ihn ein: Es öffnet sich die Kalibrierung des Bedienfelds."
+      ],
+      [
+       "`TERYKONS SAFE MODE`",
+       "Die Firmware ist zweimal nicht gestartet. [Installier sie neu](install)."
+      ],
+      [
+       "Eingefroren oder von selbst neu gestartet",
+       "Lass ihn an: Die [Installationsseite](install) kann den Absturzbericht auslesen."
+      ]
+     ]
+    },
+    {
+     "go": [
+      {
+       "to": "faq",
+       "b": "Fragen und Antworten"
+      },
+      {
+       "to": "feedback",
+       "b": "Bug oder Idee"
+      },
+      {
+       "to": "docs",
+       "b": "Dokumentation durchsuchen",
+       "main": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -3,7 +3,9 @@
   "en": "A kick is three things at once",
   "uk": "Бочка це три речі одночасно",
   "ru": "Бочка это три вещи одновременно",
-  "es": "Un bombo son tres cosas a la vez"
+  "es": "Un bombo son tres cosas a la vez",
+  "fr": "Un kick, c'est trois choses à la fois",
+  "de": "Eine Kick ist drei Dinge zugleich"
  },
  "size": [
   1000,
@@ -462,7 +464,9 @@
     "en": "CLICK: the first 3 ms",
     "uk": "CLICK: перші 3 мс",
     "ru": "CLICK: первые 3 мс",
-    "es": "CLICK: los primeros 3 ms"
+    "es": "CLICK: los primeros 3 ms",
+    "fr": "CLICK : les 3 premières ms",
+    "de": "CLICK: die ersten 3 ms"
    },
    "size": 17,
    "bold": true,
@@ -483,7 +487,9 @@
     "en": "pitch: falls at once",
     "uk": "висота: падає одразу",
     "ru": "высота: падает сразу",
-    "es": "tono: cae enseguida"
+    "es": "tono: cae enseguida",
+    "fr": "hauteur : tombe aussitôt",
+    "de": "Tonhöhe: fällt sofort"
    },
    "size": 17,
    "bold": true,
@@ -504,7 +510,9 @@
     "en": "level: how long it lives",
     "uk": "рівень: скільки живе",
     "ru": "уровень: сколько живёт",
-    "es": "nivel: cuánto vive"
+    "es": "nivel: cuánto vive",
+    "fr": "niveau : sa durée de vie",
+    "de": "Pegel: wie lange sie lebt"
    },
    "size": 17,
    "bold": true,

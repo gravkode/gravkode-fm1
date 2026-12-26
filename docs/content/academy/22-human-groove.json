@@ -232,6 +232,76 @@
     "Pon encima `SWING ALL 56%`. De la batería solo se mueven los golpes flojos: no hay otros en pasos pares."
    ],
    "takes": {"grid": "Todo en la cuadrícula", "result": "Con los desplazamientos"}
+  },
+  "fr": {
+   "title": "Microtiming et groove humain",
+   "short": "Un beat lent où la caisse claire est paresseuse, où le charleston traîne derrière et où les petits coups se pressent. Tout tient en vingt millisecondes.",
+   "goal": "Décaler quelques pas de la grille avec `MICRO` et entendre la même mesure se caler au fond de sa chaise.",
+   "lead": "Un batteur ne joue pas sur une grille. Sa caisse claire tombe un cheveu en retard, son charleston se laisse aller encore un peu, ses petits coups partent trop tôt. Lui a ça dans les mains, toi tu l'auras en chiffres. Le swing n'aide pas ici : il ne déplace que les pas pairs, tous de la même façon et toujours vers l'arrière.",
+   "result": "Un beat lent et sombre en do mineur, à 84 BPM. Le kick, la basse et l'accord sont sur la grille. La caisse claire a 21 ms de retard, les charlestons faibles 14, et les petits coups de caisse claire ont 18 ms d'avance. La mesure est donc paresseuse, et pourtant bien réveillée.",
+   "steps": {
+    "drums": {
+     "h": "Un squelette lent",
+     "t": "84 BPM : un pas dure 179 ms, il y a de la place pour décaler. Le kick `UKRAINSK` sur 1, 7 et 11, la caisse claire dure `I YALTA` sur 5 et 13, un charleston chaud sur tous les pas impairs."
+    },
+    "bass": {
+     "h": "Un accord et une basse",
+     "t": "Deux octaves plus bas, cinquième touche blanche : do. Monte l'accord de neuvième du pas un d'une octave, à `C3`, pour qu'il n'encombre pas le bas. Puis touche noire 2, la basse : elle prend la même note. Pas 1, 4, 11, 14 et 16, avec `D#2` et `A#1` à la fin, qui tournent autour du do par le haut et par le bas."
+    },
+    "mix": {"h": "Niveaux", "t": "Caisse claire à 65, charleston à 55. `DRIVE` 40, `GAIN` +10 dB. Écoute comme tout tombe pile sur la ligne : c'est joué juste, et il n'y a rien d'autre à en dire."},
+    "late": {
+     "h": "La caisse claire paresse",
+     "t": "Maintiens d'abord le pas, puis [[EDIT]], et tourne [[K1]] : `MICRO` +12 %, soit 21 ms. Fais-le sur 5 et sur 13. Le tempo n'a pas bougé, la mesure s'est assise.",
+     "tip": "Ne touche pas au kick. Un retard ne s'entend que par rapport à quelque chose qui est à l'heure."
+    },
+    "hats": {
+     "h": "Le charleston traîne",
+     "t": "Pas 3 : vélocité 55, `MICRO` +8 %. Copie-le et colle-le sur 7, 11 et 15 : la copie emporte la vélocité et le décalage. Les charlestons sur les temps tiennent bon, les faibles entre eux traînent un peu."
+    },
+    "ghosts": {
+     "h": "Les petits coups se pressent",
+     "t": "Caisse claire sur 8 et 10 à 35, `MICRO` −10 % : 18 ms d'avance. Eux courent, le coup principal attend. Un humain à la batterie, c'est fait de ce genre de dispute."
+    },
+    "save": {"h": "Sauvegarde", "t": "Arrête et sauvegarde. Puis passe d'un enregistrement à l'autre ci-dessous : les notes et la vélocité sont les mêmes, seul le temps diffère."}
+   },
+   "mistakes": ["L'écran affiche `NOTE` et pas `MICRO` : tu ne maintiens pas [[EDIT]], et [[K1]] tourne la hauteur.", "`LOCKS CLEARED 5` : tu as appuyé sur [[EDIT]] avant le pas, et ça efface tout du pas sauf sa note. L'ordre est : le pas, [[EDIT]], le potard.", "Tout est décalé et on n'entend rien : si le kick est en retard lui aussi, tu as une mesure plus tardive et c'est tout. Il faut une piste qui ne bouge pas."],
+   "more": ["La caisse claire à −6 % : le tempo n'a pas changé, et le beat est soudain pressé.", "Un flam : le pas 12 à la vélocité 45 avec `MICRO` +50 %, le pas 13 à −20 %. Il reste 54 ms entre les deux, et l'oreille entend un seul coup avec son élan.", "Ajoute `SWING ALL 56%` par-dessus. Dans la batterie, seuls les petits coups bougent : ils sont les seuls sur des pas pairs."],
+   "takes": {"grid": "Tout sur la grille", "result": "Avec les décalages"}
+  },
+  "de": {
+   "title": "Microtiming und menschlicher Groove",
+   "short": "Ein langsamer Beat, in dem die Snare faul ist, die Hats hinterherschlurfen und die leisen Hits es eilig haben. Der Unterschied sind zwanzig Millisekunden.",
+   "goal": "Einzelne Steps mit `MICRO` aus dem Raster schieben und hören, wie sich derselbe Takt im Sessel zurücklehnt.",
+   "lead": "Wer am Schlagzeug sitzt, spielt nicht nach Raster. Die Snare kommt ein Haar zu spät, die Hat noch ein bisschen später, die kleinen Schläge zu früh. Drummer haben das in den Händen, du bekommst es in Zahlen. Swing hilft hier nicht: Er verschiebt nur die geraden Steps, alle gleich weit und nur nach hinten.",
+   "result": "Ein dunkler, langsamer Beat in c-Moll bei 84 BPM. Kick, Bass und Akkord stehen auf dem Raster. Die Snare kommt 21 ms zu spät, die schwachen Hats 14, und die leisen Snare-Hits sind 18 ms zu früh dran. Darum ist der Takt faul und trotzdem hellwach.",
+   "steps": {
+    "drums": {
+     "h": "Ein langsames Gerippe",
+     "t": "84 BPM: Ein Step dauert 179 ms, da ist viel Platz zum Schieben. Die Kick `UKRAINSK` auf 1, 7 und 11, die harte Snare `I YALTA` auf 5 und 13, eine warme Hat auf allen ungeraden Steps."
+    },
+    "bass": {
+     "h": "Akkord und Bass",
+     "t": "Zwei Oktaven runter, fünfte weiße Taste: C. Den Nonenakkord auf Step eins hebst du um eine Oktave an, auf `C3`, damit es unten sauber bleibt. Dann die schwarze Taste 2, der Bass: Er übernimmt dieselbe Note. Steps 1, 4, 11, 14 und 16, am Ende mit `D#2` und `A#1`, die das C von oben und von unten umkreisen."
+    },
+    "mix": {"h": "Pegel", "t": "Snare 65, Hats 55. `DRIVE` 40, `GAIN` +10 dB. Hör dir an, wie alles genau auf der Linie steht: richtig gespielt, mehr lässt sich dazu nicht sagen."},
+    "late": {
+     "h": "Die Snare ist faul",
+     "t": "Halte zuerst den Step, dann [[EDIT]], und dreh an [[K1]]: `MICRO` +12 %, das sind 21 ms. Mach das auf 5 und auf 13. Das Tempo ist dasselbe, aber der Takt hat sich hingesetzt.",
+     "tip": "Lass die Kick in Ruhe. Zu spät hört man nur, wenn etwas anderes pünktlich ist."
+    },
+    "hats": {
+     "h": "Die Hats schlurfen",
+     "t": "Step 3: Velocity 55, `MICRO` +8 %. Kopier ihn und füg ihn auf 7, 11 und 15 ein: Die Kopie nimmt Velocity und Verschiebung mit. Die Hats auf dem Schlag stehen fest, die schwachen dazwischen hängen etwas nach."
+    },
+    "ghosts": {
+     "h": "Die leisen Hits haben es eilig",
+     "t": "Snare auf 8 und 10 mit 35, `MICRO` −10 %: 18 ms zu früh. Sie rennen, der Hauptschlag wartet. Aus genau solchen Streitereien besteht ein Mensch am Schlagzeug."
+    },
+    "save": {"h": "Speichern", "t": "Halt an und speichere. Dann schalt unten zwischen den Aufnahmen um: Noten und Velocity sind in beiden gleich, nur die Zeit ist anders."}
+   },
+   "mistakes": ["Auf dem Display steht `NOTE` statt `MICRO`: Du hältst [[EDIT]] nicht, und [[K1]] verstellt die Tonhöhe.", "`LOCKS CLEARED 5`: [[EDIT]] war vor dem Step gedrückt, und das löscht am Step alles außer der Note. Die Reihenfolge ist Step, [[EDIT]], Regler.", "Alles ist verschoben, und man hört nichts davon: Kommt auch die Kick zu spät, hast du nur einen späteren Takt. Eine Spur muss stehen bleiben."],
+   "more": ["Die Snare auf −6 %: Das Tempo ist dasselbe, und plötzlich hat der Beat es eilig.", "Ein Flam: Step 12 mit Velocity 45 und `MICRO` +50 %, Step 13 auf −20 %. Dazwischen liegen 54 ms, und das Ohr hört einen einzigen Schlag mit Anlauf.", "Leg `SWING ALL 56%` darüber. Von den Drums bewegen sich nur die leisen Hits, andere gerade Steps gibt es dort nicht."],
+   "takes": {"grid": "Alles auf dem Raster", "result": "Mit den Verschiebungen"}
   }
  }
 }

@@ -1,0 +1,98 @@
+{
+ "title": "Audio USB : dix canaux",
+ "seo": "Audio USB du FM-1 : dix canaux dans ta DAW · Terykons",
+ "description": "Le FM-1 en carte son : le mix et huit pistes séparées dans une DAW, le son de l'ordinateur au retour. Réglages pour Ableton Live et macOS.",
+ "lead": "Branche le FM-1 avec un seul câble et la DAW voit une carte son à dix entrées : le mix fini et chaque piste à part.",
+ "jump": true,
+ "sections": [
+  {
+   "id": "channels",
+   "short": "Canaux",
+   "h": "Ce qui passe dans le câble",
+   "t": "Appuie sur un canal pour voir exactement quel son il transporte.",
+   "b": [
+    {
+     "w": "usbmap"
+    }
+   ]
+  },
+  {
+   "id": "live",
+   "look": "plain",
+   "short": "Ableton Live",
+   "h": "Enregistrer huit pistes dans Live",
+   "t": "Dans les autres DAW, c'est pareil : appareil d'entrée, fréquence d'échantillonnage, entrées.",
+   "b": [
+    {
+     "left": {
+      "steps": [
+       "Branche le FM-1 avec un câble USB et ouvre les réglages de Live, section Audio.",
+       "Prends Terykons FM-1 comme appareil d'entrée (Input Device) et 44100 comme fréquence (Sample Rate).",
+       "L'appareil de sortie (Output Device) peut être n'importe lequel, à 44,1 kHz lui aussi.",
+       "Dans la configuration d'entrée (Input Config), active 1/2 en paire stéréo et 3–10 en mono.",
+       "Crée une piste audio par entrée, arme-les et lance l'enregistrement."
+      ]
+     },
+     "right": {
+      "shot": "usb | La page USB : les entrées 1–10 de l'ordinateur et les pistes qui y arrivent",
+      "say": "Il n'y a rien à activer : le FM-1 envoie toujours dix canaux. La page [[GLO]] `USB` te rappelle qui est où."
+     }
+    },
+    {
+     "tip": {
+      "h": "Pour ne pas l'entendre deux fois",
+      "t": "Tu écoutes le FM-1 lui-même ? Coupe le monitoring des entrées dans la DAW ou baisse [[MASTER]]. [[MASTER]] ne touche pas au niveau d'enregistrement."
+     }
+    }
+   ]
+  },
+  {
+   "id": "mac",
+   "short": "Mac",
+   "h": "Sur Mac : le mode micro doit être sur Standard",
+   "t": "Si les entrées 1–2 sont presque muettes alors que 3–10 s'enregistrent proprement, le câble n'y est pour rien. macOS a pris le synthé pour du bruit dans un micro.",
+   "b": [
+    {
+     "steps": [
+      "Lance un enregistrement dans la DAW, pour que le micro orange apparaisse dans la barre des menus.",
+      "Ouvre le centre de contrôle (Control Center), mode micro (Mic Mode).",
+      "Choisis Standard. Si ça ne suffit pas, relance la DAW."
+     ]
+    },
+    {
+     "say": "La DAW a aussi besoin de l'accès au micro : Réglages Système, Confidentialité et sécurité, Microphone."
+    }
+   ]
+  },
+  {
+   "id": "numbers",
+   "look": "plain",
+   "short": "Chiffres",
+   "h": "Chiffres et limites",
+   "b": [
+    {
+     "ticks": [
+      "16 bits, 44,1 kHz, sans pilote. Le FM-1 n'a pas d'autre fréquence : si Live se plaint du sample rate, mets l'appareil de sortie à 44,1 kHz.",
+      "Les canaux 3–10 sont en mono, sans panoramique ni effets : de la matière propre pour un mix.",
+      "Le métronome et le son de l'ordinateur s'entendent au casque et ne s'enregistrent jamais.",
+      "Le son de l'ordinateur s'ajoute après le limiteur du FM-1. Si les deux sont forts, baisse un peu la sortie de la DAW.",
+      "Vérifié sur Mac, avec Ableton Live 11 et iZotope RX. Windows et Linux n'ont pas encore été testés."
+     ]
+    },
+    {
+     "go": [
+      {
+       "to": "link",
+       "b": "Un tempo commun : Ableton Link",
+       "main": true
+      },
+      {
+       "to": "midi",
+       "b": "La table MIDI"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

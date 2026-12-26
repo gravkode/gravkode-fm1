@@ -1,0 +1,246 @@
+{
+ "title": "Le trajet du son",
+ "seo": "Le trajet du son dans le FM-1, bloc par bloc · Terykons",
+ "description": "Une carte interactive de Terykons : du moteur à la sortie par le filtre, le mixeur, le sidechain, les effets et le master, avec les vraies plages.",
+ "lead": "Le son traverse la mine de gauche à droite. Appuie sur un bloc pour voir ce qu'il fait, ses vrais potards et un exemple à refaire.",
+ "groups": [
+  "La piste, chacune la sienne",
+  "Le mixeur",
+  "Commun à toutes",
+  "Sortie et entrée"
+ ],
+ "all": "Montrer tous les blocs",
+ "one": "Montrer un bloc à la fois",
+ "try": "Essaie",
+ "knobs": "Potards",
+ "more": "Plus dans le manuel (en anglais)",
+ "where": "Où",
+ "cards": "Les fiches de tous les moteurs",
+ "order_h": "Pourquoi l'ordre compte",
+ "order": [
+  "`DRIVE` vient avant le filtre : `CUTOFF` calme donc aussi la saleté que le drive a ajoutée.",
+  "Le départ d'effet est pris après `VOL` et le sidechain : quand la basse s'efface, il en part moins vers la réverbe.",
+  "Les pistes séparées sur USB 3–10 sortent avant le panoramique et les effets ; le mix sur 1–2 contient le master et le filtre DJ."
+ ],
+ "drums": "La batterie D1–D4 prend un chemin plus court : pas de `ENV`, `LFO`, `FILTER`, `CHARACTER` ni `SUB`, mais `SHAPE` et `CLICK`. À partir du mixeur, le chemin est le même.",
+ "blocks": [
+  [
+   {
+    "id": "osc",
+    "n": "OSC",
+    "go": "[[EDIT]] · `OSC`",
+    "h": "Le moteur",
+    "t": "C'est ici que naît le son brut. Le potard [[ALGORITHM]] change de moteur : {n_synth} pour les synthés, {n_drum} pour la batterie. Les trois premiers potards de la page sont propres à chaque moteur, avec leurs propres noms.",
+    "try": "`ANALOG` : `SQUARE` 65, `SAW` 50, `DETUNE` 63. Les deux ondes s'écartent d'une quinte, et une seule note sonne déjà comme une phrase.",
+    "pages": [
+     "OSC ANALOG",
+     "OUTPUT synth"
+    ],
+    "doc": "engines"
+   },
+   {
+    "id": "fm",
+    "n": "FM",
+    "go": "[[EDIT]] · `6-OP FM`",
+    "h": "FM : une onde en secoue une autre",
+    "t": "Un oscillateur secoue très vite la fréquence d'un autre et de nouveaux harmoniques apparaissent. `FM 2-OP` a deux opérateurs, les moteurs `6-OP FM` en ont six, avec 32 algorithmes. Le niveau du modulateur, c'est la brillance.",
+    "try": "`FM 2-OP`, `INDEX` 0 : une sinusoïde pure, un sub tout prêt. Monte `INDEX` à 40 et la basse montre les dents.",
+    "pages": [
+     "OSC FM 2-OP"
+    ],
+    "doc": "six-op-fm"
+   },
+   {
+    "id": "sub",
+    "n": "SUB",
+    "go": "[[EDIT]] · `SUB`",
+    "h": "Une octave plus bas",
+    "t": "Un oscillateur de plus, une ou deux octaves sous la note. Il passe avant le drive : beaucoup de sub avec beaucoup de `DRIVE` grognent ensemble.",
+    "try": "Un lead maigre se contente de `LEVEL` 30. Pour une basse autour de C3, prends 40–60 et `SINE` ; `SQUARE` s'entend même sur un téléphone.",
+    "pages": [
+     "SUB"
+    ],
+    "doc": "sub"
+   },
+   {
+    "id": "drive",
+    "n": "DRIVE",
+    "go": "[[EDIT]] · `CHARACTER`",
+    "h": "Drive",
+    "t": "Il écrase les crêtes de l'onde et ajoute des harmoniques. Il égalise le niveau tout seul, alors tourne-le sans crainte. Quatre caractères : `WARM`, `TUBE`, `TAPE`, `DIRTY`.",
+    "try": "Une basse : `TUBE`, `DRIVE` 35. Trop agressif ? Ferme un peu `CUTOFF` et laisse le drive.",
+    "pages": [
+     "CHARACTER"
+    ],
+    "doc": "drive"
+   },
+   {
+    "id": "character",
+    "n": "CHARACTER",
+    "go": "[[EDIT]] · `CHARACTER`, `UNISON`",
+    "h": "Caractère : dérive et unisson",
+    "t": "`DRIFT` fait bouger lentement la hauteur, le timbre et la coupure de chaque voix, comme un vieux circuit qui chauffe. `UNISON` joue la même note sur plusieurs voix, un peu désaccordées.",
+    "try": "Une nappe : `DRIFT` 30. Un lead : `VOICES` 2 dans [[GLO]], `UNISON` 2, `DETUNE` 40.",
+    "pages": [
+     "UNISON"
+    ],
+    "doc": "character"
+   },
+   {
+    "id": "filter",
+    "n": "FILTER",
+    "go": "[[EDIT]] · `FILTER`, `FLT MOD`",
+    "h": "Le filtre",
+    "t": "Il enlève et il donne du mouvement. `CUTOFF` décide où couper, `RESONANCE` souligne l'endroit. Six modèles, du `LP` propre à `LADDER` et `ACID`.",
+    "try": "Acid : `ACID`, `CUTOFF` 156 Hz, `RESONANCE` 75, `ENV AMT` +30, et dans [[ENV]] `DECAY` 240 ms avec `SUSTAIN` 0.",
+    "pages": [
+     "FILTER synth",
+     "FLT MOD"
+    ],
+    "doc": "filter"
+   },
+   {
+    "id": "env",
+    "n": "ENV",
+    "go": "[[ENV]]",
+    "h": "L'enveloppe",
+    "t": "Elle décide comment une note commence, combien de temps elle vit et comment elle s'éteint. Avec `ENV AMT`, la même enveloppe ouvre le filtre. La force de frappe multiplie le niveau.",
+    "try": "Un pluck : `ATTACK` 0, `DECAY` 300 ms, `SUSTAIN` 0. Une nappe : `ATTACK` 800 ms, `SUSTAIN` 80.",
+    "pages": [
+     "ENV",
+     "ENV 2"
+    ],
+    "doc": "envelope"
+   },
+   {
+    "id": "lfo",
+    "n": "LFO",
+    "go": "[[LFO]]",
+    "h": "Le LFO",
+    "t": "Une onde lente qu'on n'entend jamais seule : elle berce autre chose. Quatre destinations : `TIMBRE`, `MORPH`, `PITCH`, `CUTOFF`.",
+    "try": "Vibrato : `LFO RATE` 28, `LFO DEPTH` 6, `PITCH`. Une nappe qui respire : `RATE` 1, `DEPTH` 20, `CUTOFF`.",
+    "pages": [
+     "MOD"
+    ],
+    "doc": "lfo"
+   }
+  ],
+  [
+   {
+    "id": "mixer",
+    "n": "MIXER",
+    "go": "[[SEL]]",
+    "h": "Le mixeur",
+    "t": "Huit colonnes : niveau, départ d'effet, panoramique, largeur et un filtre LP/HP simple sur chaque piste. Les touches blanches 1–8 coupent, les noires mettent en solo.",
+    "try": "Kick et basse : `SEND` 0, `PAN` au centre. Donne `WIDTH` 50 à la nappe : en mono, cette largeur disparaît sans laisser de trace.",
+    "pages": [
+     "MIXER",
+     "PAN",
+     "MIXER FILTER"
+    ],
+    "doc": "mixer"
+   },
+   {
+    "id": "sidechain",
+    "n": "SIDECHAIN",
+    "go": "[[SEL]] · `SIDECHAIN`, `SC TIME`",
+    "h": "Sidechain",
+    "t": "Un compresseur mené par une autre piste. Le kick frappe, la basse s'efface, et ils arrêtent de se bousculer. Chacune des huit pistes en a un, et n'importe laquelle peut en être la source.",
+    "try": "Sur S2 : `SOURCE` D1, `DEPTH` 100 %, `THRESH` −36 dB, puis `ATTACK` 1 ms, `RELEASE` 120 ms.",
+    "pages": [
+     "SIDECHAIN",
+     "SC TIME"
+    ],
+    "doc": "sidechain"
+   }
+  ],
+  [
+   {
+    "id": "fx",
+    "n": "FX",
+    "go": "[[FX]] · `HALL`, `TAPE`, `ECHO`",
+    "h": "Réverbe et écho",
+    "t": "Un même espace pour tout le monde : une piste y entre par son `SEND`, et son son sec reste entier. `ECHO` vient d'abord, et `HALL` entend aussi ses répétitions.",
+    "try": "Dub : `HALL` 25, `TIME` 40, `QUALITY` `DIRTY` ; `ECHO` 55, `TIME` 1/8., `FEEDBACK` 65.",
+    "pages": [
+     "HALL",
+     "TAPE",
+     "ECHO"
+    ],
+    "doc": "effects"
+   },
+   {
+    "id": "master",
+    "n": "MASTER",
+    "go": "[[FX]] · `MASTER`",
+    "h": "La saturation du master",
+    "t": "Elle réchauffe le mix fini et arrondit ses crêtes, sans toucher au niveau. Ici, c'est la page ; le potard [[MASTER]] du boîtier ne règle que le volume du haut-parleur et du casque. [[K4]] `GAIN` ajoute jusqu'à 12 dB de volume propre, après `GLUE` et `EQ`.",
+    "try": "`DRIVE` 35 : les crêtes baissent d'environ un décibel et demi et le mix ne perd pas de volume. Laisse `WARMTH` à 40.",
+    "pages": [
+     "MASTER"
+    ],
+    "doc": "master-drive"
+   },
+   {
+    "id": "glue",
+    "n": "GLUE",
+    "go": "[[FX]] · `GLUE`",
+    "h": "Un compresseur sur tout le mix",
+    "t": "Il tient les pistes ensemble, comme si un seul instrument les jouait. [[K1]] bouge le seuil et le ratio à la fois. Il écoute moins le grave, pour que le kick ne tire pas tout le mix.",
+    "try": "`GLUE` 60, `ATTACK` 10 ms, `RELEASE` `AUTO` : l'aiguille montre 1–3 dB, et ça suffit.",
+    "pages": [
+     "GLUE"
+    ],
+    "doc": "glue"
+   },
+   {
+    "id": "eq",
+    "n": "EQ",
+    "go": "[[FX]] · `EQ`",
+    "h": "L'égaliseur du master",
+    "t": "Trois bandes : le grave sous 120 Hz, l'aigu au-dessus de 7 kHz, et un médium que tu places toi-même.",
+    "try": "Cherche la bouillie : `MID` +12, tourne `MID FREQ` lentement, et quand tu entends l'endroit, descends `MID` à −3.",
+    "pages": [
+     "EQ"
+    ],
+    "doc": "eq"
+   }
+  ],
+  [
+   {
+    "id": "usb",
+    "n": "USB",
+    "go": "[[GLO]] · `USB`",
+    "h": "Audio USB",
+    "t": "Dix canaux vers l'ordinateur : le mix sur 1–2, les pistes S1–S4 et D1–D4 sur 3–10. Le son de l'ordinateur revient dans le FM-1.",
+    "try": "Enregistre [huit pistes dans Live](usb#live) en une seule passe.",
+    "pages": [],
+    "doc": "usb-audio"
+   },
+   {
+    "id": "midi",
+    "n": "MIDI",
+    "go": "[[GLO]] · `MIDI`",
+    "h": "MIDI",
+    "t": "Notes, horloge, CC et changements de pattern par USB, Bluetooth et la prise MIDI IN. Chaque piste a son canal.",
+    "try": "Un potard de contrôleur sur CC 74 ouvre le filtre. Pendant l'enregistrement, ses mouvements deviennent des verrous (parameter locks). [Toute la table](midi#cc).",
+    "pages": [
+     "MIDI"
+    ],
+    "doc": "midi"
+   },
+   {
+    "id": "link",
+    "n": "LINK",
+    "go": "[[GLO]] · `LINK`",
+    "h": "Ableton Link",
+    "t": "Tempo, temps, départ et arrêt communs avec Live, les applis du téléphone et d'autres FM-1. Link ne transporte pas de son.",
+    "try": "Un câble et [cinq étapes](link#quick) pour jouer en rythme avec Live.",
+    "pages": [
+     "LINK"
+    ],
+    "doc": "link"
+   }
+  ]
+ ]
+}

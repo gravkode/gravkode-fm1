@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 // The site's install page as built (terykons/site/build.py), in Chrome, against a stand-in FM-1 on a fake WebMIDI: a whole
-// install and what the FM-1 was given, a refused file, the four languages at two widths, and the count (web/install_app.js):
+// install and what the FM-1 was given, a refused file, the six languages at two widths, and the count (web/install_app.js):
 // what is sent, once, only after an install, and not after a no to the analytics or from another place than the site. Then the
 // page "a bug or an idea" (theme/feedback.js): what the install page hands on to it, what it sends and what it says to
 // every answer. Nothing leaves this machine.
@@ -228,7 +228,7 @@ try {
       check(/not M-VAVE/.test(await t.js(`document.getElementById('stockstatus').textContent`)) && await t.at() === '' && await t.js(`document.getElementById('stockgo').disabled`), 'a wrong file for the stock firmware: said beside it, nothing to press', await t.js(`document.getElementById('stockstatus').textContent`));
     })(),
   ]);
-  for (const lang of ['ru', 'uk', 'en', 'es']) for (const [w, h] of [[1280, 900], [360, 800]]) {
+  for (const lang of ['ru', 'uk', 'en', 'es', 'fr', 'de']) for (const [w, h] of [[1280, 900], [360, 800]]) {
     const t = await tab(`${lang}${w}`, { lang, w, h });
     const r = await t.js(`(() => { document.querySelectorAll('details').forEach((d) => { d.open = true; }); return { wide: document.documentElement.scrollWidth > innerWidth + 1,
       empty: [...document.querySelectorAll('[data-t]')].filter((e) => !e.textContent.trim()).map((e) => e.dataset.t), go: document.getElementById('go').getBoundingClientRect().bottom }; })()`);
@@ -237,7 +237,7 @@ try {
     await t.shot(`${lang}-${w}`);
     if (lang === 'ru') { await t.js(`document.querySelectorAll('details').forEach((d) => { d.open = true; })`); await t.shot(`${lang}-${w}-open`, true); }
   }
-  for (const [lang, to] of [['ru', 'ru/feedback/'], ['uk', 'feedback/'], ['en', 'en/feedback/'], ['es', 'es/feedback/']]) for (const [w, h] of [[1280, 900], [360, 800]]) {
+  for (const [lang, to] of [['ru', 'ru/feedback/'], ['uk', 'feedback/'], ['en', 'en/feedback/'], ['es', 'es/feedback/'], ['fr', 'fr/feedback/'], ['de', 'de/feedback/']]) for (const [w, h] of [[1280, 900], [360, 800]]) {
     const t = await tab(`form${lang}${w}`, { to, w, h, keep: { 'terykons-analytics': 'no', 'terykons-lang': lang } });
     const r = await t.js(`({ wide: document.documentElement.scrollWidth > innerWidth + 1, foot: [...document.querySelectorAll('.tk-foot a')].some((a) => a.pathname === location.pathname) })`);
     check(!r.wide && r.foot, `the form ${lang} ${w}: nothing wider than the window, and in the footer`, r);

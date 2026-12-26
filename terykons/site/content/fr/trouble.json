@@ -1,0 +1,184 @@
+{
+ "title": "Dépannage",
+ "seo": "Dépannage du FM-1 : pas de son, USB, Link · Terykons",
+ "description": "Pas de son, des craquements, rien ne s'enregistre, l'ordinateur ne voit pas le FM-1, Link ne se connecte pas : les causes et les remèdes.",
+ "lead": "Vérifie d'abord trois choses : quelle piste est choisie, si les pas sont activés ([[SEQ]] allumé) et si quelque chose est à zéro.",
+ "jump": true,
+ "sections": [
+  {
+   "id": "sound",
+   "short": "Son",
+   "h": "Son",
+   "b": [
+    {
+     "rows": [
+      [
+       "Ce qui se passe",
+       "Pourquoi, et que faire"
+      ],
+      [
+       "Silence partout",
+       "[[MASTER]] est à zéro, ou il y a quelque chose dans la prise casque : une fiche branchée coupe le haut-parleur."
+      ],
+      [
+       "Une piste est muette",
+       "Un mute, ou le solo d'une autre : appuie sur [[SEL]] et regarde sa colonne. Ou bien `VOL` est à 0, ou `VOICES` sur `OFF` dans [[GLO]]."
+      ],
+      [
+       "Un accord ne donne qu'une note",
+       "La piste n'a qu'une voix. [[GLO]], [[K1]] `VOICES` : 2, 3 ou 4. Les quatre synthés se partagent quatre voix."
+      ],
+      [
+       "On n'entend pas un effet",
+       "L'`AMOUNT` de l'effet ou le `SEND` de la piste est à 0. Il faut les deux."
+      ],
+      [
+       "Le son continue une fois la touche lâchée",
+       "C'est une queue : `TIME` dans `HALL`, `FEEDBACK` dans `ECHO`, ou un `RELEASE` long."
+      ],
+      [
+       "Les touches ne jouent pas de notes",
+       "Les pas sont activés, ou tu es sur une page où les touches font autre chose. Appuie sur [[HOME]]."
+      ],
+      [
+       "Craquements, `SH` ou `XR` en bas de l'écran",
+       "Le processeur ne suit plus. Moins de voix, un moteur plus léger ou un effet de moins."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "patterns",
+   "look": "plain",
+   "short": "Patterns",
+   "h": "Patterns et sauvegarde",
+   "b": [
+    {
+     "rows": [
+      [
+       "Ce qui se passe",
+       "Pourquoi, et que faire"
+      ],
+      [
+       "Le séquenceur ne démarre pas",
+       "`CLOCK` reçoit une horloge extérieure, et c'est elle qui mène. Lance la lecture de là-bas, ou mets `OUT` ou `OFF` sur la page `MIDI`. Avec Link, le départ attend la mesure."
+      ],
+      [
+       "Il y a des pas, mais ils ne sonnent pas",
+       "Ils sont au-delà de `LENGTH`, ou le pas a une condition."
+      ],
+      [
+       "Un pattern sonne autrement",
+       "Il a son propre `SOUND`, `MIXER`, `EFFECT` ou `TEMPO`. Page `PATTERN`, potard vers la gauche."
+      ],
+      [
+       "Effacé par erreur",
+       "[[HOME+SEQ]] tout de suite, avant le changement suivant."
+      ],
+      [
+       "`STOP TO SAVE`",
+       "La place manquait pendant la lecture. Arrête et appuie de nouveau sur [[SAVE]]."
+      ],
+      [
+       "Tout est perdu à l'extinction, les couleurs sont pâles",
+       "Un FM-1 récent avec une version d'avant la 0.44.1. [Installe la version actuelle](install)."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "computer",
+   "short": "Ordinateur",
+   "h": "Ordinateur, MIDI, réseau",
+   "b": [
+    {
+     "rows": [
+      [
+       "Ce qui se passe",
+       "Pourquoi, et que faire"
+      ],
+      [
+       "L'installateur ne trouve pas le FM-1",
+       "Prends un câble qui transporte des données, ouvre la page dans Chrome ou Edge, ferme la DAW et les autres programmes MIDI."
+      ],
+      [
+       "La mise à jour a été coupée",
+       "Éteins le FM-1, maintiens [[REC]] et rallume-le : il attend en mode mise à jour. Recommence l'installation."
+      ],
+      [
+       "Le Mac affiche l'ancien nom du port",
+       "Débranche le FM-1, ouvre Configuration audio et MIDI, menu Fenêtre, Afficher le studio MIDI, supprime l'appareil grisé et rebranche."
+      ],
+      [
+       "La DAW se plaint de la fréquence",
+       "Le FM-1 tourne à 44,1 kHz. Mets 44100 dans le projet et sur l'appareil de sortie."
+      ],
+      [
+       "Sur Mac, le mix s'enregistre haché, les pistes sont propres",
+       "Le mode micro (Mic Mode) du programme doit être sur Standard : [comment faire](usb#mac)."
+      ],
+      [
+       "Les notes arrivent sur la mauvaise piste",
+       "Avec `IN` sur `SELECTED`, c'est la piste choisie qui joue. Pour un canal par piste, mets `CHANNELS`."
+      ],
+      [
+       "Bluetooth : le FM-1 n'est pas dans la liste",
+       "Cherche-le parmi les appareils MIDI de l'appli de musique, pas dans les réglages du système. Le FM-1 tient une seule connexion."
+      ],
+      [
+       "Link : `ALONE` ou `CONNECTING`",
+       "Regarde le [diagnostic de Link](link#trouble)."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hardware",
+   "look": "plain",
+   "short": "Appareil",
+   "h": "L'instrument lui-même",
+   "b": [
+    {
+     "rows": [
+      [
+       "Ce qui se passe",
+       "Pourquoi, et que faire"
+      ],
+      [
+       "Les potards ou les touches sont mal lus",
+       "Éteins le FM-1, maintiens [[OCT-]] et [[OCT+]] et rallume-le : la calibration de la façade s'ouvre."
+      ],
+      [
+       "`TERYKONS SAFE MODE`",
+       "Le firmware n'a pas démarré deux fois de suite. [Réinstalle-le](install)."
+      ],
+      [
+       "Il s'est figé ou a redémarré tout seul",
+       "Laisse-le allumé : la [page d'installation](install) sait lire le rapport de plantage."
+      ]
+     ]
+    },
+    {
+     "go": [
+      {
+       "to": "faq",
+       "b": "Questions et réponses"
+      },
+      {
+       "to": "feedback",
+       "b": "Un bug ou une idée"
+      },
+      {
+       "to": "docs",
+       "b": "Chercher dans la documentation",
+       "main": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

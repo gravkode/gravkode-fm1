@@ -7,7 +7,7 @@ For everybody who writes a chapter, a lesson, a card or a page of the site. The 
 
 A good musician who knows this box explains it to a friend at the table. Calm, exact, warm, now and then dry humour.
 
-- Speak to one person: *ти* in Ukrainian, *ты* in Russian, *you* in English, *tú* in Spanish.
+- Speak to one person: *ти* in Ukrainian, *ты* in Russian, *you* in English, *tú* in Spanish, *tu* in French, *du* in German.
 - Each language is written, not translated. Say it as a musician of that language would, in its own order of words. The three
   chapters have the same headings, ids, tables, screens and examples; the sentences need not match one for one.
 - First what it is for, then how to do it, then what it does inside. A reader who stops after the first paragraph has still learnt
@@ -70,5 +70,55 @@ A good musician who knows this box explains it to a friend at the table. Calm, e
 | latency | затримка | задержка |
 | access point | точка доступу | точка доступа |
 
-Units: ms, s, Hz, kHz, dB, BPM, % the same in every language; a decimal comma in Ukrainian, Russian and Spanish text (2,7 kHz),
-a point on the FM-1's screen and in English.
+The site alone is in Spanish, French and German too:
+
+| English | Français | Deutsch |
+| --- | --- | --- |
+| track | piste | Spur |
+| step | pas | Step, Steps |
+| pattern | pattern (le) | Pattern (das) |
+| song | morceau (the page: `SONG`) | Song |
+| chain | chaîne | Kette |
+| scene, morph | scène, morph | Szene, Morph |
+| engine | moteur | Engine (die) |
+| oscillator | oscillateur | Oszillator |
+| knob | potard | Regler |
+| button, key | bouton, touche | Knopf, Taste |
+| page, tab | page, onglet | Seite, Tab |
+| tap, hold | appuie sur, maintiens | drück, halte |
+| turn right | tourne à droite | dreh nach rechts |
+| parameter lock, to lock | verrou (parameter lock at first use), verrouiller | Lock (Parameter-Lock at first use), locken |
+| filter cutoff | fréquence de coupure | Cutoff |
+| resonance | résonance | Resonanz |
+| envelope | enveloppe | Hüllkurve |
+| operator, carrier, modulator | opérateur, porteuse, modulateur | Operator, Träger, Modulator |
+| drive, saturation | drive, saturation | Drive, Sättigung |
+| compressor | compresseur | Kompressor |
+| reverb, echo | réverbe, écho | Hall, Echo |
+| mix, mixer | mix, mixeur | Mix, Mixer |
+| mute, solo | mute, solo | Mute, Solo |
+| swing | swing | Swing |
+| velocity | vélocité | Velocity (Anschlagstärke at first use) |
+| drum track, drums | piste de batterie, batterie | Drum-Spur, Drums |
+| kick, snare, hi-hat | kick, caisse claire, charleston | Kick, Snare, Hi-Hat |
+| bass, lead, pad | basse, lead, nappe | Bass, Lead, Pad |
+| bar, beat | mesure, temps | Takt, Schlag |
+| pitch | hauteur | Tonhöhe |
+| volume, level | volume, niveau | Lautstärke, Pegel |
+| preset, factory sounds | preset, sons d'usine | Preset, Werksounds |
+| firmware | firmware (le) | Firmware (die) |
+| installer | installateur | Installer |
+| settings | réglages | Einstellungen |
+| headroom | réserve de niveau | Headroom |
+| loudness | volume perçu | Lautheit |
+| latency | latence | Latenz |
+| access point | point d'accès | Access Point |
+| terricon, mine, headframe | terril, mine, chevalement | Halde, Zeche, Förderturm |
+| crash report | rapport de plantage | Absturzbericht |
+
+French: « » with a hard space (U+00A0) inside, the same space before ; : ? ! and between a number and %; the straight apostrophe (l'écran).
+German: „ “, compounds with a hyphen where one part is a word of the instrument (FM-1-Display, Drum-Spur), a hard space between a number and %. Notes by their German names: H where the FM-1's
+screen says `B`, B for its `A#`, Cis, Es, Fis, As; a key is h-Moll, C-Dur.
+
+Units: ms, s, Hz, kHz, dB, BPM, % the same in every language; a decimal comma in Ukrainian, Russian, Spanish, French and German text
+(2,7 kHz), a point on the FM-1's screen and in English.

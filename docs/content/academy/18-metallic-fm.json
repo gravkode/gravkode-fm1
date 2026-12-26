@@ -177,6 +177,85 @@
    "mistakes": ["El metal aguanta una nota. Comprueba `RATIO`: 65 es exactamente tres, 75 exactamente cuatro, y ahí siempre sale un tono. Busca entre los dos.", "En vez de un golpe hay una campanada larga. `SUSTAIN` tiene que estar en 0 y `DECAY` en 160.", "Los seis golpes han cambiado a la vez. Has girado `RATIO` sin ningún paso: primero mantén la tecla blanca, luego gira."],
    "more": ["`RATCHET` 2 en el paso 14: el golpe se parte en dos. Con uno por compás basta.", "`DECAY` 1000 y `RELEASE` 2000, y la percusión se convierte en campana. Deja entonces un golpe cada dos compases.", "`INDEX` 30 en el paso 11: el acento desaparece y el golpe se redondea. Se oye cuánto del metal lo hace `INDEX` y no la altura."],
    "takes": {"tone": "`RATIO` 65: un tono", "metal": "`RATIO` 70: metal", "result": "Después de la lección"}
+  },
+  "fr": {
+   "title": "Des percussions FM métalliques",
+   "short": "Pourquoi un rapport de fréquences sonne comme une note et son voisin comme de la tôle, et comment en tirer six coups différents.",
+   "goal": "Faire avec `FM 2-OP` des percussions métalliques qui jouent le rôle d'un deuxième charleston, et donner à chaque coup son propre morceau de fer.",
+   "lead": "Les samples de métal lassent vite, parce qu'on frappe toujours la même plaque. En FM, le métal vient d'un seul potard. On part d'un son qui tient bien sa note, on le casse en cinq crans, puis on donne à chaque pas quelque chose à lui.",
+   "result": "Sous le charleston court une autre ligne, six coups, et deux voisins ne se ressemblent jamais. Le kick et la basse sont en bas, et elle ne les gêne pas : tout ce qui est sous 200 Hz est resté à eux.",
+   "steps": {
+    "floor": {
+     "h": "Le plancher",
+     "t": "La basse `W MAIORSK` sur la, 55 Hz, avance deux par deux entre les coups du kick `I HIRNYK`. Un charleston à contretemps. C'est dense, sombre, et vide au milieu. C'est là qu'on va."
+    },
+    "tone": {
+     "h": "D'abord une note",
+     "t": "`FM 2-OP`, `INDEX` 40, `RATIO` 65. Le deuxième opérateur est exactement trois fois plus haut que le premier, donc les harmoniques du la à 220 Hz tombent sur ses multiples : 440, 880, 1100. L'oreille les additionne en une seule note."
+    },
+    "hit": {
+     "h": "Court",
+     "t": "`ATTACK` 0, `DECAY` 160, `SUSTAIN` 0 : l'orgue est devenu un coup. Pas 3, 6, 8, 11, 14, 16. Quatre des six évitent le charleston et remplissent les trous. Pour l'instant, c'est une goutte qui chante."
+    },
+    "metal": {
+     "h": "Cinq crans",
+     "t": "`RATIO` 70. Le rapport n'est plus de trois, mais d'environ trois et demi, et les harmoniques sont parties à 542, 982, 1304 Hz. Aucune n'est un multiple de 220. L'oreille n'arrive plus à les réunir en une note et dit : c'est du métal."
+    },
+    "sheets": {
+     "h": "Des tôles différentes",
+     "t": "Maintiens un pas et tourne `RATIO` : 60 sur le sixième, 82 sur le huitième et le seizième, 95 sur le quatorzième. La note est partout la même, la tôle non : plus le nombre est grand, plus elle tinte haut et fin."
+    },
+    "accent": {
+     "h": "L'accent",
+     "t": "`INDEX` 70 sur le pas 11. Le son devient plus brillant, et pas seulement plus fort : les harmoniques les plus fortes grimpent d'un kilohertz à plusieurs. Baisse les autres, le 3 à 60, le 8 et le 16 à 70. La mesure a maintenant un coup principal."
+    },
+    "room": {"h": "L'écho", "t": "`ECHO` `AMOUNT` 35 pose entre les coups leurs propres ombres. `SEND` 0 pour le kick et la basse : un écho dans le grave mangerait toute la place qu'on leur a laissée."},
+    "save": {"h": "Niveau et sauvegarde", "t": "`GAIN` +6, arrête, sauvegarde."}
+   },
+   "mistakes": ["Le métal tient une note. Vérifie `RATIO` : 65, c'est exactement trois, 75 exactement quatre, et là on obtient toujours une note. Cherche entre les deux.", "Un long tintement à la place d'un coup. `SUSTAIN` doit être à 0 et `DECAY` à 160.", "Les six coups ont changé ensemble. Tu as tourné `RATIO` sans pas : d'abord maintiens la touche blanche, ensuite tourne."],
+   "more": ["`RATCHET` 2 sur le pas 14 : le coup se casse en deux. Un par mesure, c'est assez.", "`DECAY` 1000 et `RELEASE` 2000, et la percussion devient une cloche. Ne laisse alors qu'un coup toutes les deux mesures.", "`INDEX` 30 sur le pas 11 : l'accent s'en va, le coup s'arrondit. Tu entends tout ce que le métal doit à `INDEX`, et non à la hauteur."],
+   "takes": {"tone": "`RATIO` 65 : une note", "metal": "`RATIO` 70 : du métal", "result": "Après la leçon"}
+  },
+  "de": {
+   "title": "Metallische FM-Percussion",
+   "short": "Warum ein Frequenzverhältnis wie ein Ton klingt und das daneben wie Blech, und wie daraus sechs verschiedene Schläge werden.",
+   "goal": "Mit `FM 2-OP` metallische Percussion bauen, die als zweite Hi-Hat arbeitet, und jedem Schlag sein eigenes Stück Eisen geben.",
+   "lead": "Metall-Samples nutzen sich schnell ab, weil jedes Mal dieselbe Platte angeschlagen wird. In der FM kommt das Metall aus einem einzigen Regler. Wir fangen mit einem Sound an, der ehrlich einen Ton hält, machen ihn mit fünf Klicks kaputt und suchen dann für jeden Step etwas Eigenes.",
+   "result": "Unter der Hi-Hat läuft eine eigene Linie aus sechs Schlägen, und keine zwei Nachbarn gleichen sich. Kick und Bass sitzen darunter, und sie lässt beide in Ruhe: Alles unter 200 Hz gehört weiterhin ihnen.",
+   "steps": {
+    "floor": {
+     "h": "Der Boden",
+     "t": "Der Bass `W MAIORSK` auf A, 55 Hz, geht paarweise zwischen den Schlägen der Kick `I HIRNYK`. Eine Hi-Hat auf dem Offbeat. Dicht, dunkel und in der Mitte leer. Da wollen wir hin."
+    },
+    "tone": {
+     "h": "Zuerst ein Ton",
+     "t": "`FM 2-OP`, `INDEX` 40, `RATIO` 65. Der zweite Operator liegt genau dreimal so hoch wie der erste, deshalb landen die Obertöne des A, 220 Hz, auf Vielfachen dieses Tons: 440, 880, 1100. Das Ohr zählt sie zu einem Ton zusammen."
+    },
+    "hit": {
+     "h": "Kurz",
+     "t": "`ATTACK` 0, `DECAY` 160, `SUSTAIN` 0: Aus der Orgel ist ein Schlag geworden. Steps 3, 6, 8, 11, 14, 16. Vier der sechs liegen neben der Hi-Hat und füllen die Lücken. Noch ist es ein melodisches Tropfen."
+    },
+    "metal": {
+     "h": "Fünf Klicks",
+     "t": "`RATIO` 70. Das Verhältnis ist nicht mehr drei, sondern etwa dreieinhalb, und die Obertöne sind auf 542, 982 und 1304 Hz gerutscht. Keiner davon lässt sich durch 220 teilen. Das Ohr bekommt sie nicht zu einem Ton zusammen und sagt: Metall."
+    },
+    "sheets": {
+     "h": "Verschiedenes Eisen",
+     "t": "Halte einen Step und dreh `RATIO`: 60 auf dem sechsten, 82 auf dem achten und sechzehnten, 95 auf dem vierzehnten. Der Ton ist überall derselbe, das Blech nicht: Je größer die Zahl, desto höher und dünner klingelt es."
+    },
+    "accent": {
+     "h": "Der Akzent",
+     "t": "`INDEX` 70 auf Step 11. Der Sound wird heller und nicht bloß lauter: Die stärksten Obertöne klettern von einem Kilohertz auf mehrere. Dreh die anderen herunter, die 3 auf 60, die 8 und die 16 auf 70. Jetzt hat der Takt einen Hauptschlag."
+    },
+    "room": {
+     "h": "Das Echo",
+     "t": "`ECHO` `AMOUNT` 35 legt zwischen die Schläge ihre Schatten. `SEND` 0 für Kick und Bass: Ein Echo der Tiefen würde den ganzen Platz fressen, den wir den beiden gelassen haben."
+    },
+    "save": {"h": "Pegel und speichern", "t": "`GAIN` +6, stoppen, speichern."}
+   },
+   "mistakes": ["Das Metall hält einen Ton. Prüf `RATIO`: 65 ist genau drei, 75 genau vier, und dort kommt immer ein Ton heraus. Such dazwischen.", "Ein langes Klingeln, wo ein Schlag sein sollte. `SUSTAIN` muss auf 0 stehen und `DECAY` auf 160.", "Alle sechs Schläge haben sich zusammen geändert. Du hast `RATIO` ohne Step gedreht: Halte zuerst die weiße Taste, dann dreh."],
+   "more": ["`RATCHET` 2 auf Step 14: Der Schlag zerfällt in zwei. Einer pro Takt reicht.", "`DECAY` 1000 und `RELEASE` 2000, und aus der Percussion wird eine Glocke. Lass dann nur einen Schlag in zwei Takten stehen.", "`INDEX` 30 auf Step 11: Der Akzent ist weg, der Schlag wird rund. Du hörst, wie viel vom Metall der `INDEX` macht und nicht die Tonhöhe."],
+   "takes": {"tone": "`RATIO` 65: ein Ton", "metal": "`RATIO` 70: Metall", "result": "Nach der Lektion"}
   }
  }
 }

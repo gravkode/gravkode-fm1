@@ -171,6 +171,82 @@
    "mistakes": ["El drone zumba pero aburre. Mira si se mueve el filtro: `LFO DEPTH` 50 y `LFO DEST` `CUTOFF`. Sin movimiento, el enjambre se convierte en un minuto en la nevera de la cocina.", "Cada vuelta empieza con un bajón. `SUSTAIN` está por debajo de 100 o `ATTACK` es largo: la nota empieza desde el silencio.", "Todo se ha fundido en niebla. Eso es que el enjambre también ha entrado entero en la sala. Bájale `SEND` y deja el del metal."],
    "more": ["Ponle al golpe del paso 11 la condición `COND` 1:2. Sonará una vez sí y otra no, y el ciclo parecerá el doble de largo.", "`MATERIAL` 30: los armónicos pasan a ser múltiplos y la plancha de hierro se convierte en una cuerda.", "Quita el bombo y graba cuatro minutos. Es una base lista para un directo o para una voz."],
    "takes": {"raw": "El enjambre sin tratar", "breath": "Filtro y óxido", "result": "Después de la lección"}
+  },
+  "fr": {
+   "title": "Un drone industriel sombre",
+   "short": "Un essaim de huit scies sur une note, un filtre qui respire, du métal dans une grande salle et un kick comme un marteau.",
+   "goal": "Faire avec le moteur `SWARM` un drone qui tient l'attention sans mélodie, et placer les sons par la distance : ce qui est près, ce qui est loin.",
+   "lead": "Un drone, c'est ce qu'il y a de plus facile à commencer et de plus facile à abandonner : une note bourdonne, et dix secondes plus tard on ne l'entend plus. Ce qui le tient, c'est le mouvement à l'intérieur. Ici, quatre choses bougent : les grains de l'essaim, le filtre, un demi-ton au milieu du cycle, et un métal qui ne sonne jamais là où tu l'attends.",
+   "result": "Une masse sur fa bourdonne tout contre toi, presque sèche. Derrière, dans une salle de sept secondes, on frappe du fer et un kick gronde. Il n'y a pas de mélodie, et il y a pourtant beaucoup à écouter.",
+   "steps": {
+    "swarm": {
+     "h": "L'essaim",
+     "t": "`SWARM`, c'est huit scies courtes, et chacune vit à sa propre horloge. Écoute-le d'abord tel quel : un bourdonnement sans note. `LENGTH` 80 les fait se chevaucher, `RANDOM` 25 les rassemble. On entend maintenant un fa, 44 Hz, et il remue."
+    },
+    "endless": {
+     "h": "Sans fin",
+     "t": "Deux notes, `ATTACK` 0 et `SUSTAIN` 100, pour qu'il n'y ait pas de trou à la couture. `SPEED` 1/4 et huit pas par note : le cycle dure quatre mesures. La deuxième note est un demi-ton plus haut. C'est l'intervalle le plus sombre qui soit : on dirait que rien n'a changé, et pourtant on est à l'étroit."
+    },
+    "breath": {
+     "h": "Le filtre respire",
+     "t": "`TYPE` `DIRTY`, `CUTOFF` 440 Hz, `RESONANCE` 45. Le LFO bouge la coupure avec une profondeur de 50, quatre secondes par onde. Les aigus disparaissent et une bosse se met à ramper dans le médium. On dirait une grosse machine derrière un mur."
+    },
+    "dirt": {
+     "h": "La rouille",
+     "t": "`DRIVE` 60 de type `DIRTY` coupe les pointes et remonte tout ce qui était faible. L'essaim devient dense, avec quelques décibels de plus entre 180 et 700 Hz. Le grave ne grandit presque pas."
+    },
+    "metal": {
+     "h": "Le fer",
+     "t": "`MODAL` sur `S4` calcule un objet qu'on vient de frapper. Ses harmoniques ne sont pas des multiples de la note, alors l'oreille n'entend pas un son musical, elle entend une plaque. `ATTACK` 0, sinon le coup lui-même se perd. `SPEED` 1/4 ici aussi : trois coups en quatre mesures, fa, mi, fa. Le mi frotte contre les deux notes du drone."
+    },
+    "kick": {"h": "Le coup", "t": "Le kick `I HIRNYK` sur les pas 1 et 11. Ce n'est pas un beat, plutôt un marteau qui enfonce des pieux quelque part en bas."},
+    "hall": {
+     "h": "Loin et près",
+     "t": "`AMOUNT` 45, `TIME` 80 : une salle de sept secondes. Le métal et le kick y partent en entier et se retrouvent loin. Laisse à l'essaim `SEND` 25, et il reste juste devant toi. Ici, la distance vient de la part de salle, pas du volume."
+    },
+    "save": {"h": "Niveau et sauvegarde", "t": "`GAIN` +6 sur le master, arrête. Écoute la queue jusqu'au bout et sauvegarde."}
+   },
+   "mistakes": ["Le drone bourdonne, mais on s'ennuie. Regarde si le filtre bouge : `LFO DEPTH` 50 et `LFO DEST` `CUTOFF`. Sans mouvement, un essaim devient un frigo de cuisine en une minute.", "Chaque nouveau tour commence par un creux. `SUSTAIN` est sous 100 ou `ATTACK` est long : la note part du silence.", "Tout s'est fondu dans le brouillard. C'est que l'essaim est parti en entier dans la salle, lui aussi. Baisse son `SEND` et laisse celui du métal."],
+   "more": ["Donne au coup du pas 11 la condition `COND` 1:2. Il sonnera une fois sur deux, et le cycle paraîtra deux fois plus long.", "`MATERIAL` 30 : les harmoniques deviennent des multiples, et la plaque de fer se change en corde.", "Enlève le kick et enregistre quatre minutes. Voilà un tapis prêt pour un live ou pour une voix."],
+   "takes": {"raw": "L'essaim brut", "breath": "Filtre et rouille", "result": "Après la leçon"}
+  },
+  "de": {
+   "title": "Ein dunkler Industrial-Drone",
+   "short": "Ein Schwarm aus acht Sägezähnen auf einem Ton, ein Filter, der atmet, Metall in einer großen Halle und eine Kick wie ein Hammer.",
+   "goal": "Mit der Engine `SWARM` einen Drone bauen, der auch ohne Melodie fesselt, und die Sounds nach Entfernung ordnen: was nah ist und was fern.",
+   "lead": "Mit nichts fängt man so leicht an wie mit einem Drone, und nichts gibt man so leicht wieder auf: Ein Ton brummt, und zehn Sekunden später hörst du ihn nicht mehr. Was ihn trägt, ist die Bewegung darin. Hier bewegen sich vier Dinge: die Grains im Schwarm, der Filter, ein Halbton in der Mitte des Zyklus und Metall, das nie dort klingt, wo du es erwartest.",
+   "result": "Eine Masse auf F brummt direkt neben dir, fast trocken. Dahinter, in einer Halle von sieben Sekunden, schlägt Eisen an, und eine Kick wummert. Eine Melodie gibt es nicht, zu hören gibt es trotzdem genug.",
+   "steps": {
+    "swarm": {
+     "h": "Der Schwarm",
+     "t": "`SWARM` ist acht kurze Sägezähne, und jeder lebt nach seiner eigenen Uhr. Hör ihn dir zuerst so an, wie er kommt: ein Brummen ohne Ton. `LENGTH` 80 lässt sie überlappen, `RANDOM` 25 zieht sie zusammen. Jetzt hörst du F, 44 Hz, und es regt sich."
+    },
+    "endless": {
+     "h": "Ohne Ende",
+     "t": "Zwei Noten, `ATTACK` 0 und `SUSTAIN` 100, damit an der Naht kein Loch entsteht. `SPEED` 1/4 und acht Steps pro Note: Der Zyklus dauert vier Takte. Die zweite Note liegt einen Halbton höher. Es ist das dunkelste Intervall, das es gibt: Alles scheint gleich, und doch ist es eng geworden."
+    },
+    "breath": {
+     "h": "Der Filter atmet",
+     "t": "`TYPE` `DIRTY`, `CUTOFF` 440 Hz, `RESONANCE` 45. Der LFO bewegt den Cutoff mit Tiefe 50, vier Sekunden pro Welle. Die Höhen verschwinden, und durch die Mitten kriecht ein Buckel. Es klingt wie eine große Maschine hinter einer Wand."
+    },
+    "dirt": {
+     "h": "Rost",
+     "t": "`DRIVE` 60 vom Typ `DIRTY` schneidet die Spitzen ab und hebt alles an, was leise war. Der Schwarm wird dicht, ein paar Dezibel mehr zwischen 180 und 700 Hz. Der Bass wächst dabei kaum."
+    },
+    "metal": {
+     "h": "Eisen",
+     "t": "`MODAL` auf `S4` berechnet einen Gegenstand, der angeschlagen wurde. Seine Obertöne sind keine Vielfachen der Note, deshalb hört das Ohr eine Platte, wo ein Ton wäre. `ATTACK` 0, sonst geht der Schlag selbst verloren. Auch hier `SPEED` 1/4: drei Schläge in vier Takten, F, E, F. Das E reibt sich an beiden Noten des Drones."
+    },
+    "kick": {"h": "Der Hieb", "t": "Die Kick `I HIRNYK` auf den Steps 1 und 11. Das ist kein Beat, eher ein Hammer, der irgendwo da unten Pfähle einschlägt."},
+    "hall": {
+     "h": "Fern und nah",
+     "t": "`AMOUNT` 45, `TIME` 80: eine Halle von sieben Sekunden. Metall und Kick gehen ganz hinein und landen weit weg. Lass dem Schwarm `SEND` 25, und er bleibt direkt vor deinem Gesicht. Die Entfernung macht hier der Hallanteil und nicht die Lautstärke."
+    },
+    "save": {"h": "Pegel und speichern", "t": "`GAIN` +6 auf dem Master, stoppen. Hör den Ausklang bis zum Ende und speichere."}
+   },
+   "mistakes": ["Der Drone brummt, ist aber langweilig. Schau, ob sich der Filter bewegt: `LFO DEPTH` 50 und `LFO DEST` `CUTOFF`. Ohne Bewegung wird ein Schwarm in einer Minute zum Kühlschrank in der Küche.", "Jede neue Runde beginnt mit einem Einbruch. `SUSTAIN` liegt unter 100, oder `ATTACK` ist lang: Die Note beginnt in der Stille.", "Alles ist zu Nebel verschmolzen. Dann ging auch der Schwarm voll in die Halle. Dreh seinen `SEND` herunter und lass den des Metalls."],
+   "more": ["Gib dem Schlag auf Step 11 die Bedingung `COND` 1:2. Er klingt dann nur jedes zweite Mal, und der Zyklus wirkt doppelt so lang.", "`MATERIAL` 30: Die Obertöne werden zu Vielfachen, und aus der Eisenplatte wird eine Saite.", "Nimm die Kick weg und nimm vier Minuten auf. Das ist ein fertiger Teppich für ein Live-Set oder für eine Stimme."],
+   "takes": {"raw": "Der Schwarm unbearbeitet", "breath": "Filter und Rost", "result": "Nach der Lektion"}
   }
  }
 }

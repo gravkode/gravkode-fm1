@@ -154,6 +154,56 @@
    "mistakes": ["Un chasquido al principio de un sonido grave: el ataque está a 0 ms. Pon 4–10 ms.", "El pad no se oye en el patrón. Un ataque largo pide notas largas: mantén el paso y gira [[K3]], `DURATION`.", "Los mandos no hacen nada en las percusiones: solo los sintes tienen envolvente."],
    "more": ["Pon `RELEASE` a 400 y oye cómo el acorde tapa el siguiente bombo.", "Cambia `CURVE` a `LIN`: el mismo tiempo, y el sonido parece más largo.", "Dale al bajo una caída de 60 ms. La línea se queda seca como una percusión."],
    "takes": {"pluck": "Un punteo", "pad": "Una nube", "result": "El golpe en la mezcla"}
+  },
+  "fr": {
+   "title": "Les bases de l'enveloppe",
+   "short": "Le même accord en claquement, en nuage et en coup : quatre potards qui décident combien de temps vit une note.",
+   "goal": "Comprendre à l'oreille `ATTACK`, `DECAY`, `SUSTAIN` et `RELEASE`, et faire de l'accord un coup qui rebondit.",
+   "lead": "Une enveloppe décrit le volume d'une note, de l'appui jusqu'au silence. L'attaque est la montée, le decay redescend au niveau de sustain, le release est la queue. Trois d'entre eux sont des durées, le quatrième un niveau. Change-les, et le même timbre devient un autre instrument.",
+   "result": "L'accord frappe fort, retombe en 200 ms et laisse derrière lui la queue de la salle. Plus long qu'un claquement, plus court qu'une nappe : juste ce qu'il faut pour balancer.",
+   "steps": {
+    "page": {"h": "La page de l'enveloppe", "t": "Choisis l'accord et ouvre [[ENV]]. La courbe à l'écran bouge avec les potards. Tiens la troisième touche une seconde : un coup et un corps bref."},
+    "pluck": {
+     "h": "Un pluck",
+     "t": "`DECAY` 60 ms, `SUSTAIN` 0. Tu peux tenir la touche aussi longtemps que tu veux, le son claque et s'en va. Les plucks, ces notes comme pincées, et les petites percussions au synthé se font comme ça."
+    },
+    "pad": {
+     "h": "Un nuage",
+     "t": "Sur la deuxième page, `RANGE` `LONG` étire toutes les durées par dix. Attaque 400 ms, sustain 80, release 1,4 s. Tiens la touche deux secondes : l'accord monte, reste là et prend son temps pour partir.",
+     "tip": "Dans le pattern, on entend à peine cette nappe : un pas est plus court que l'attaque, et le son n'a pas le temps de s'ouvrir."
+    },
+    "stab": {"h": "Un stab", "t": "Retour à `SHORT` : attaque 2 ms, decay 200, sustain 0, release 200. Un début tranchant, une fin douce. La moitié de la techno repose sur ce coup d'accord."},
+    "listen": {"h": "Dans le mix", "t": "Écoute quatre mesures. L'accord respire maintenant entre les kicks au lieu de s'asseoir dessus."},
+    "save": {"h": "Sauvegarde", "t": "Arrête et sauvegarde."}
+   },
+   "mistakes": ["Un clic au début d'un son grave : l'attaque est à 0 ms. Mets 4–10 ms.", "On n'entend pas la nappe dans le pattern. Une attaque longue veut des notes longues : maintiens le pas et tourne [[K3]], `DURATION`.", "Les potards ne font rien sur la batterie : seuls les synthés ont une enveloppe."],
+   "more": ["Mets `RELEASE` à 400 et écoute l'accord recouvrir le kick suivant.", "Passe `CURVE` sur `LIN` : la même durée, et le son paraît plus long.", "Donne à la basse un decay de 60 ms. La ligne devient sèche comme une percussion."],
+   "takes": {"pluck": "Un pluck", "pad": "Un nuage", "result": "Le stab dans le mix"}
+  },
+  "de": {
+   "title": "Hüllkurven: die Grundlagen",
+   "short": "Derselbe Akkord als Klick, als Wolke und als Schlag: vier Regler, die entscheiden, wie lange eine Note lebt.",
+   "goal": "`ATTACK`, `DECAY`, `SUSTAIN` und `RELEASE` nach Gehör kennenlernen und den Akkord in einen federnden Schlag verwandeln.",
+   "lead": "Eine Hüllkurve beschreibt, wie laut eine Note ist, vom Druck bis zur Stille. Attack ist der Weg nach oben, Decay führt hinunter zum Sustain-Pegel, Release ist der Ausklang. Drei davon sind Zeiten, der vierte ist ein Pegel. Änderst du sie, wird derselbe Klang ein anderes Instrument.",
+   "result": "Der Akkord schlägt hart zu, fällt in 200 ms ab und lässt die Hallfahne stehen. Er ist länger als ein Klick und kürzer als ein Pad: genau so lang, dass es swingt.",
+   "steps": {
+    "page": {
+     "h": "Die Seite der Hüllkurve",
+     "t": "Wähl den Akkord und öffne [[ENV]]. Die Kurve auf dem Display bewegt sich mit den Reglern. Halte die dritte Taste eine Sekunde lang: ein Schlag und ein kurzer Körper."
+    },
+    "pluck": {"h": "Ein Pluck", "t": "`DECAY` 60 ms, `SUSTAIN` 0. Egal, wie lange du die Taste hältst, der Sound klickt und ist weg. So macht man mit Synths Plucks und kleine Percussion."},
+    "pad": {
+     "h": "Eine Wolke",
+     "t": "Auf der zweiten Seite streckt `RANGE` `LONG` alle Zeiten auf das Zehnfache. Attack 400 ms, Sustain 80, Release 1,4 s. Halte die Taste zwei Sekunden: Der Akkord steigt auf, steht und lässt sich mit dem Gehen Zeit.",
+     "tip": "Im Pattern hörst du dieses Pad kaum: Ein Step ist kürzer als der Attack, der Sound kommt gar nicht dazu, sich zu öffnen."
+    },
+    "stab": {"h": "Ein Stab", "t": "Zurück auf `SHORT`: Attack 2 ms, Decay 200, Sustain 0, Release 200. Ein scharfer Anfang und ein weiches Ende. Auf diesem Stab steht der halbe Techno."},
+    "listen": {"h": "Im Mix", "t": "Hör vier Takte lang zu. Der Akkord atmet jetzt zwischen den Kicks, statt auf ihnen zu sitzen."},
+    "save": {"h": "Speichern", "t": "Stoppen und speichern."}
+   },
+   "mistakes": ["Ein Klick am Anfang eines tiefen Sounds: Der Attack steht auf 0 ms. Stell 4–10 ms ein.", "Das Pad ist im Pattern nicht zu hören. Ein langer Attack will lange Noten: Halte den Step und dreh [[K3]], `DURATION`.", "Bei den Drums tun die Regler nichts: Eine Hüllkurve haben nur Synths."],
+   "more": ["Stell `RELEASE` auf 400 und hör, wie der Akkord die nächste Kick zudeckt.", "Stell `CURVE` auf `LIN`: dieselbe Zeit, und der Sound wirkt länger.", "Gib dem Bass einen Decay von 60 ms. Die Linie wird trocken wie Percussion."],
+   "takes": {"pluck": "Ein Pluck", "pad": "Eine Wolke", "result": "Der Stab im Mix"}
   }
  }
 }

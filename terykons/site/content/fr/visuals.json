@@ -1,0 +1,104 @@
+{
+ "title": "Des visuels pour le FM-1",
+ "seo": "Visuels pour le synthé M-VAVE FM-1, dans le navigateur",
+ "description": "Cinq scènes en plein écran dessinées par les notes du FM-1 : terrils, mine, poussière de charbon, fougère, oscilloscope. Chrome ou Edge, câble USB, projecteur.",
+ "lead": "Cinq scènes pour un plein écran ou un projecteur. Ce sont les notes du FM-1 qui les dessinent, et chaque piste y fait bouger quelque chose à elle. Pas de synthé sous la main ? Lance un morceau du firmware.",
+ "ui": {
+  "midi": "Connecter le FM-1",
+  "pick": "Un morceau sans le synthé",
+  "mono": "Ambre",
+  "full": "Plein écran",
+  "play": "Lecture",
+  "pause": "Pause",
+  "auto": "Défilement auto",
+  "scenes": "Scènes",
+  "ok": "Le FM-1 est connecté. Appuie sur son PLAY ou joue sur ses touches.",
+  "none": "Aucun FM-1 en vue. Branche-le en USB, la page le trouvera toute seule.",
+  "no": "Ce navigateur n'a pas de MIDI. Ouvre la page dans Chrome ou Edge.",
+  "denied": "Le navigateur n'a pas le droit d'utiliser le MIDI. Autorise-le pour cette page dans les réglages du site.",
+  "bad": "Le morceau ne s'est pas chargé.",
+  "gl": "Ces scènes ont besoin de WebGL 2, et ce navigateur ne l'a pas."
+ },
+ "how": {
+  "h": "Connecter le FM-1",
+  "steps": [
+   "Branche le FM-1 à l'ordinateur avec un câble USB qui transporte des données, pas seulement du courant.",
+   "Ouvre cette page dans Chrome ou Edge, appuie sur « Connecter le FM-1 » et autorise le MIDI.",
+   "Mets la fenêtre sur le projecteur, appuie sur « Plein écran » et lance un pattern avec [[PLAY]]."
+  ],
+  "t": [
+   "La page écoute le MIDI : les notes, le tempo, le départ et l'arrêt. Elle ne prend pas le son, qui sort par où tu l'as envoyé.",
+   "Les pistes doivent être sur les canaux 1 à 8 et `CLOCK` sur `OUT` ou `IN+OUT`. Un FM-1 neuf arrive comme ça ; tu peux le voir dans [[GLO]], sur la page `MIDI`.",
+   "Les morceaux du firmware se jouent aussi sans le synthé, dans tout navigateur qui a WebGL 2."
+  ]
+ },
+ "scenes": {
+  "h": "Cinq scènes",
+  "t": "Appuie sur une image et sa scène s'allume.",
+  "list": [
+   {
+    "id": "flight",
+    "name": "Vol au-dessus des terrils",
+    "t": "Un lac, la nuit, et sur ses rives un terril pour chaque piste. La note descend en lumière le long de ses pentes, la basse balance l'eau, le kick envoie une onde dans le sol. Quand le kick se tait, la caméra monte au-dessus des terrils.",
+    "alt": "Des terrils de plusieurs couleurs au-dessus d'un lac la nuit, un ruban jaune et la lune dans le ciel"
+   },
+   {
+    "id": "shaft",
+    "name": "Descente dans la mine",
+    "t": "La cage descend, et à chaque temps une veine de charbon passe à côté d'elle. La note brûle dans les fissures de la veine de sa piste, la basse court le long des câbles, les charlestons font des étincelles. Sans le kick, la cage avance à peine.",
+    "alt": "Vue vers le fond d'un puits de mine : les veines de charbon luisent dans leurs fissures entre des poutres d'acier et des câbles"
+   },
+   {
+    "id": "dust",
+    "name": "Poussière de charbon",
+    "t": "Huit morceaux d'anthracite à la lumière de deux lampes, un par piste. La note luit dans les fissures de son morceau et en secoue la poussière. Sans le kick, la poussière se pose en terril ; le kick la soulève de nouveau.",
+    "alt": "Des morceaux d'anthracite avec une lumière colorée dans leurs fissures, entourés de poussière de charbon"
+   },
+   {
+    "id": "fern",
+    "name": "Fougère",
+    "t": "Le charbon a été une forêt, et des fougères y poussaient. Une boule de leurs feuilles pend dans le noir : la note court en lumière de la racine à la pointe, la basse fait tourner la boule. Le kick ouvre les feuilles ; sans lui, elles s'enroulent.",
+    "alt": "Une boule de fines feuilles de fougère de plusieurs couleurs dans le noir, des spores qui luisent autour"
+   },
+   {
+    "id": "scope",
+    "name": "Oscilloscope",
+    "t": "Une feuille blanche où les notes dessinent à l'encre. Deux notes ensemble font une figure : l'octave a trois pétales, la quinte en a cinq. Le kick ouvre la ligne comme une cloche. Quand il se tait, on voit de côté les dix secondes entières.",
+    "alt": "Une figure faite de points d'encre sur un papier clair, le rapport des notes et leurs fréquences dans le coin"
+   }
+  ]
+ },
+ "keys": {
+  "h": "Au clavier de l'ordinateur",
+  "list": [
+   [
+    "← →",
+    "Une autre scène. Elle change sur le premier temps de la mesure."
+   ],
+   [
+    "A",
+    "Les scènes changent toutes seules : toutes les 16 mesures, ou sur le kick qui revient après un break."
+   ],
+   [
+    "1–6",
+    "Les morceaux du firmware."
+   ],
+   [
+    "Espace",
+    "Pause, pendant qu'un morceau joue."
+   ],
+   [
+    "M",
+    "Toute l'image en ambre."
+   ],
+   [
+    "F",
+    "Plein écran."
+   ]
+  ]
+ },
+ "light": {
+  "h": "La lumière clignote",
+  "t": "L'image clignote avec le kick et les charlestons. Si les flashs sont dangereux pour toi, ne lance pas la musique ici. L'option de ton système qui réduit les animations calme la caméra, pas la lumière. L'oscilloscope reste blanc tout le temps, et dans une salle sombre il éclaire fort."
+ }
+}

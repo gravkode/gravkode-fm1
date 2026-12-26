@@ -1,0 +1,183 @@
+{
+ "title": "LIVE : tout le mix dans tes mains",
+ "seo": "LIVE sur le FM-1 : morph, macros, groupes de mute · Terykons",
+ "description": "LIVE sur le FM-1 : deux scènes avec morph, des macros, quatre groupes de mute et un filtre DJ. Comment le préparer et comment en jouer.",
+ "lead": "[[HOME+SEL]] ouvre une page où un seul potard emmène le mix d'une scène à l'autre, et où les touches retirent des pistes et les ramènent.",
+ "jump": true,
+ "sections": [
+  {
+   "id": "morph",
+   "look": "fire",
+   "short": "Scènes",
+   "h": "Deux scènes, un wagonnet",
+   "t": "Une scène retient le niveau, le départ d'effet, le panoramique, le timbre, les filtres, le drive, les effets et le master. `MORPH` emmène tout ça de A à B avec un seul potard. Bouge-le et regarde.",
+   "b": [
+    {
+     "w": "morph"
+    },
+    {
+     "left": {
+      "sub": "Capture les tiennes",
+      "steps": [
+       "Règle le mix comme il doit commencer. Appuie sur [[HOME+SEL]].",
+       "Maintiens [[EDIT]] et appuie sur la touche blanche 1. Voilà la scène A.",
+       "Va sur les pages habituelles et fais du mix ce qu'il doit devenir.",
+       "Reviens dans LIVE, maintiens [[EDIT]] et appuie sur la touche 2. Maintenant, tourne [[K1]]."
+      ]
+     },
+     "right": {
+      "shot": "live | La page LIVE : le wagonnet entre les scènes A et B",
+      "say": "Seul bouge ce qui diffère d'une scène à l'autre. Les verrous des pas continuent de jouer, et les scènes sont communes à tous les patterns."
+     }
+    }
+   ]
+  },
+  {
+   "id": "macros",
+   "look": "plain",
+   "short": "Macros",
+   "h": "Macros : un potard, plusieurs gestes",
+   "t": "`FILTER`, `SPACE` et `HEAT` marchent dès le départ. Tourne-les pour voir où ils vont.",
+   "b": [
+    {
+     "w": "macros"
+    },
+    {
+     "left": {
+      "sub": "Essaie : retire la basse avant un break",
+      "steps": [
+       "Dans LIVE, appuie sur la touche blanche 4 : `MAP` s'ouvre.",
+       "[[K1]] choisit le potard, [[K2]] une place libre.",
+       "Mets [[K3]] sur `S1 VOL` et [[K4]] sur −25.",
+       "La touche 4 ramène à LIVE. Le potard enlève maintenant jusqu'à 25 au niveau de la première piste."
+      ]
+     },
+     "right": {
+      "shot": "live-map | La page MAP : les cibles d'une macro",
+      "say": "Tu peux viser le niveau, le départ d'effet, le panoramique, le timbre, `MORPH`, le drive, la fréquence de coupure et la résonance de chaque piste, plus les effets et le master. Une profondeur de 0 retire la cible."
+     }
+    }
+   ]
+  },
+  {
+   "id": "mutes",
+   "short": "Mutes",
+   "h": "Mutes : un break d'un seul doigt",
+   "t": "Les touches 9–16 retirent les pistes et les ramènent une par une. Quatre groupes le font d'un coup.",
+   "b": [
+    {
+     "left": {
+      "steps": [
+       "Avec les touches 9–16, coupe ce qui doit se taire, par exemple le kick et la basse.",
+       "Maintiens [[EDIT]] et appuie sur la touche 5. Le premier groupe est enregistré.",
+       "Ramène toutes les pistes et enregistre ça sur la touche 6.",
+       "Maintenant, 5 c'est le break et 6 le drop."
+      ]
+     },
+     "right": {
+      "rows": [
+       [
+        "Touche blanche",
+        "Ce qu'elle fait"
+       ],
+       [
+        "1, 2",
+        "Scène A, scène B"
+       ],
+       [
+        "3",
+        "LIVE actif ou en bypass"
+       ],
+       [
+        "4",
+        "Ouvre et ferme `MAP`"
+       ],
+       [
+        "5–8",
+        "Groupes de mute 1–4"
+       ],
+       [
+        "9–16",
+        "Mute les pistes S1–S4, D1–D4"
+       ],
+       [
+        "[[EDIT]] + 1, 2",
+        "Capture la scène A ou B"
+       ],
+       [
+        "[[EDIT]] + 3",
+        "LIVE en bypass, potards au repos"
+       ],
+       [
+        "[[EDIT]] + 5–8",
+        "Enregistre un groupe de mute"
+       ],
+       [
+        "[[EDIT]] + 9–14",
+        "Le set tout prêt des démos 1–6"
+       ],
+       [
+        "[[EDIT]] + 16",
+        "Ramène ce qu'il y avait avant le set"
+       ]
+      ]
+     }
+    },
+    {
+     "pan": "live"
+    }
+   ]
+  },
+  {
+   "id": "sets",
+   "short": "Sets",
+   "h": "Un set tout prêt pour chaque démo",
+   "t": "Les scènes A et B, les affectations des potards et quatre groupes de mute sont déjà faits pour les six démos. Il ne reste qu'à jouer.",
+   "b": [
+    {
+     "left": {
+      "steps": [
+       "Choisis une démo : [[HOME]] + touche blanche 1–6. Ouvre LIVE : [[HOME+SEL]].",
+       "Maintiens [[EDIT]] et appuie sur la blanche 9 pour la première démo, la 10 pour la deuxième, et ainsi de suite jusqu'à 14. L'écran affiche `LIVE SET` et le style.",
+       "Le set arrive en bypass, le son n'a pas encore changé. Appuie sur [[PLAY]], puis sur la touche 1, et tourne [[K1]].",
+       "Touches 5–8 : batterie seule, basse et batterie, un break, tout."
+      ]
+     },
+     "right": {
+      "shot": "live-ask | Le FM-1 demande avant de remplacer tes scènes",
+      "say": "Si LIVE contient déjà des scènes à toi, le FM-1 demande d'abord. Garde [[EDIT]] enfoncé et appuie encore sur la même touche. [[EDIT]] + 16 ramène les tiennes, tant que tu n'as pas éteint."
+     }
+    }
+   ]
+  },
+  {
+   "id": "stage",
+   "look": "plain",
+   "short": "Sur scène",
+   "h": "Bon à savoir avant de monter sur scène",
+   "b": [
+    {
+     "ticks": [
+      "Tu quittes LIVE, il continue d'agir. Pour retrouver ton mix, appuie sur 3 (bypass) ou sur [[EDIT]] + 3 (potards au repos).",
+      "Tant qu'une scène joue, elle tient ses valeurs : ni un preset, ni un fader, ni un autre pattern ne les bougent. Ce que tu tournes s'entendra une fois LIVE en bypass.",
+      "Le filtre DJ vient en dernier, après `GLUE` et `EQ`. Il est sur la sortie et dans le mix USB 1–2 ; les pistes séparées 3–10 partent sans lui.",
+      "[[SAVE]] garde les scènes, les cibles et les groupes quand le FM-1 est arrêté. À l'allumage, LIVE est en bypass."
+     ]
+    },
+    {
+     "go": [
+      {
+       "to": "emu",
+       "b": "Essayer dans le navigateur",
+       "main": true
+      },
+      {
+       "to": "manual:#live",
+       "b": "LIVE dans le manuel (en anglais)"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

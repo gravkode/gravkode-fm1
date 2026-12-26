@@ -195,6 +195,90 @@
    "mistakes": ["El bombo se ha ablandado. El compresor le atrapa la parte de delante: dale `ATTACK` 10 ms.", "La mezcla se mece como una barca y no era lo que querías. Pon `RELEASE` en `AUTO`.", "Giras y no cambia nada. La mezcla ya es densa, aquí `GLUE` no hace falta, y es una buena noticia."],
    "more": ["En paralelo: `GLUE` 100 y `MIX` 50. Debajo de la mezcla limpia va una copia apretada, y los golpes siguen afilados.", "Pon `GLUE` en 0, escucha cuatro compases y vuelve a 64. Si no notas la diferencia, mejor con menos.", "Prueba el mismo `GLUE` en la mezcla densa de la lección 34. Ahí las cifras casi no se mueven: no hay nada que pegar."],
    "takes": {"before": "Cada uno por su lado", "result": "Juntos", "toomuch": "Aplastado"}
+  },
+  "fr": {
+   "title": "Le compresseur GLUE",
+   "short": "Un rythme cassé et lâche où chacun joue seul. On serre trop, on apprend à entendre l'attaque et le relâchement, et on laisse deux ou trois décibels de colle.",
+   "goal": "Apprendre à entendre un compresseur sur tout le mix : ce qu'il fait aux coups, ce qu'il fait aux notes faibles, et quand on n'en a pas besoin.",
+   "lead": "Un compresseur baisse le volume en douce quand ça joue fort et le relâche quand ça se calme. Sur tout un mix, ça lie les instruments : un coup fort appuie sur tous à la fois, et ils se mettent à bouger comme un groupe. Pour l'entendre, il faut un mix avec des hauts et des bas. Alors faisons-en un.",
+   "result": "Les notes fantômes de la caisse claire ont gagné 3,5 dB, le charleston et la basse sont montés aussi, et le kick a gardé son attaque. Le mix est plus fort de plus de 1 dB avec le même `GAIN`. On n'a rien ajouté, ils sont maintenant tous dans la même pièce.",
+   "steps": {
+    "bass": {
+     "h": "Une basse avec des trous",
+     "t": "`I MAIORSK`, un mi grave et une réponse courte, sol, au pas 4. La ligne est déchirée exprès : il y a beaucoup de silence entre les notes, le compresseur a donc où relâcher."
+    },
+    "drums": {
+     "h": "Un rythme cassé",
+     "t": "Kick sur 1, 7 et 11, caisse claire sur 5 et 13. Entre les deux, sur 8, 10 et 16, des notes fantômes : les mêmes coups à `VELOCITY` 40. Entre la caisse claire forte et la faible, il y a 8 dB : c'est comme ça que jouent les vrais batteurs.",
+     "tip": "Maintiens un pas et appuie sur [[OCT-]] pour le copier, puis colle-le dans d'autres avec [[OCT+]]. Toutes les notes fantômes seront pareilles."
+    },
+    "level": {
+     "h": "D'abord l'équilibre",
+     "t": "Un compresseur ne répare pas les niveaux, il les colle. Donc d'abord la caisse claire à 62, le charleston à 55 et un peu de `DRIVE`, pour que les crêtes les plus pointues ne secouent pas l'aiguille. `GAIN` +11 tout de suite, et on n'y touchera plus."
+    },
+    "toomuch": {
+     "h": "GLUE à fond",
+     "t": "Un seul potard baisse le seuil et monte le taux. À 100, ce qui était faible rampe vers l'avant : les notes fantômes ont gagné 5 dB. Regarde l'aiguille : c'est le nombre de décibels qu'il enlève en ce moment même."
+    },
+    "attack": {
+     "h": "L'attaque : qui passe",
+     "t": "Avec `ATTACK` 0,3 ms, le compresseur attrape le kick par le tout début, et le kick s'enfonce derrière le charleston. À 2,3 ms, le début passe et c'est le corps qui est serré. Écoute les deux et garde le deuxième."
+    },
+    "release": {
+     "h": "Le relâchement : quand souffler",
+     "t": "`RELEASE` 150 ms : après chaque kick, le mix remonte à la surface et on l'entend respirer. Parfois, c'est un style. `AUTO` relâche vite après un coup isolé et lentement quand ça reste fort. On revient à `AUTO`."
+    },
+    "enough": {
+     "h": "Combien suffit",
+     "t": "`GLUE` 64. On ne l'entend presque plus comme un effet, mais sans lui tout se défait. Tourne le potard à 0 et reviens, pour en être sûr. Jusqu'à trois décibels à l'aiguille, c'est de la colle ; à partir de cinq, c'est de la peinture."
+    },
+    "save": {"h": "Arrête et sauvegarde", "t": "Compare : dans la première paire, écoute les caisses claires faibles, dans la deuxième, le kick."}
+   },
+   "mistakes": ["Le kick est devenu mou. Le compresseur lui attrape le devant : donne-lui `ATTACK` 10 ms.", "Le mix tangue comme un bateau et ce n'était pas le but. Mets `RELEASE` sur `AUTO`.", "Tu tournes et rien ne change. Le mix est déjà dense, il n'a pas besoin de `GLUE`, et c'est une bonne nouvelle."],
+   "more": ["En parallèle : `GLUE` 100 et `MIX` 50. Une copie écrasée se glisse sous la propre, et les coups restent tranchants.", "Mets `GLUE` à 0, écoute quatre mesures et reviens à 64. Si tu n'entends pas de différence, moins sera mieux.", "Essaie le même `GLUE` sur le mix dense de la leçon 34. Là, les chiffres bougent à peine : il n'y a rien à coller."],
+   "takes": {"before": "Chacun de son côté", "result": "Ensemble", "toomuch": "Écrasé"}
+  },
+  "de": {
+   "title": "Der GLUE-Kompressor",
+   "short": "Ein lockerer, gebrochener Beat, in dem jeder für sich spielt. Wir drücken zu fest, lernen Attack und Release zu hören und lassen ein paar Dezibel Kleber übrig.",
+   "goal": "Einen Kompressor auf dem ganzen Mix hören lernen: was er mit den Hits macht, was mit den leisen Noten, und wann er überflüssig ist.",
+   "lead": "Ein Kompressor dreht heimlich die Lautstärke runter, wenn es laut wird, und lässt los, wenn es sich beruhigt. Auf dem ganzen Mix bindet das die Instrumente zusammen: Ein lauter Hit drückt auf alle zugleich, und sie fangen an, sich wie eine Band zu bewegen. Um das zu hören, brauchst du einen Mix, in dem es auf und ab geht. Also bauen wir einen.",
+   "result": "Die Ghost Notes der Snare sind 3,5 dB lauter, Hat und Bass sind auch nach oben gekommen, und die Kick hat ihre Vorderkante behalten. Der Mix ist über 1 dB lauter bei gleichem `GAIN`. Dazugekommen ist nichts, jetzt sind alle im selben Raum.",
+   "steps": {
+    "bass": {
+     "h": "Ein Bass mit Lücken",
+     "t": "`I MAIORSK`, ein tiefes E und eine kurze Antwort, G, auf Step 4. Die Linie ist absichtlich löchrig: Zwischen den Noten ist viel Stille, da hat der Kompressor Zeit loszulassen."
+    },
+    "drums": {
+     "h": "Gebrochener Beat",
+     "t": "Kick auf 1, 7 und 11, Snare auf 5 und 13. Dazwischen, auf 8, 10 und 16, Ghost Notes: dieselben Hits mit `VELOCITY` 40. Zwischen der lauten und der leisen Snare liegen 8 dB, so spielen echte Drummer.",
+     "tip": "Halte einen Step und drück [[OCT-]], um ihn zu kopieren, dann füg ihn mit [[OCT+]] bei anderen ein. So werden alle Ghost Notes gleich."
+    },
+    "level": {
+     "h": "Zuerst die Balance",
+     "t": "Ein Kompressor repariert keine Pegel, er klebt sie zusammen. Darum zuerst die Snare auf 62, die Hat auf 55 und etwas `DRIVE`, damit die schärfsten Spitzen nicht an der Nadel reißen. `GAIN` +11 gleich jetzt, danach fassen wir ihn nicht mehr an."
+    },
+    "toomuch": {
+     "h": "GLUE bis zum Anschlag",
+     "t": "Ein Regler senkt die Schwelle und hebt die Ratio an. Auf 100 kriecht das Leise nach vorn: Die Ghost Notes sind 5 dB lauter als vorher. Schau auf die Nadel, so viele Dezibel nimmt er gerade weg."
+    },
+    "attack": {
+     "h": "Attack: wer noch durchschlüpft",
+     "t": "Mit `ATTACK` 0,3 ms packt der Kompressor die Kick an der vordersten Kante, und sie versinkt hinter der Hat. Bei 2,3 ms schlüpft die Kante durch, und gedrückt wird der Körper. Hör dir beides an und behalte das Zweite."
+    },
+    "release": {
+     "h": "Release: wann er ausatmet",
+     "t": "`RELEASE` 150 ms: Nach jeder Kick taucht der Mix wieder auf, und du hörst ihn atmen. Manchmal ist das ein Stil. `AUTO` lässt nach einem einzelnen Hit schnell los und langsam, wenn es laut bleibt. Wir gehen zurück auf `AUTO`."
+    },
+    "enough": {
+     "h": "Wie viel genug ist",
+     "t": "`GLUE` 64. Als Effekt hörst du ihn jetzt kaum, aber ohne ihn fällt alles auseinander. Dreh den Regler auf 0 und zurück, um sicherzugehen. Bis zu drei Dezibel auf der Nadel sind Kleber, fünf und mehr sind Farbe."
+    },
+    "save": {"h": "Anhalten und speichern", "t": "Vergleich: Beim ersten Paar hörst du auf die leisen Snares, beim zweiten auf die Kick."}
+   },
+   "mistakes": ["Die Kick ist weich geworden. Der Kompressor erwischt sie ganz vorn: Gib ihm `ATTACK` 10 ms.", "Der Mix schaukelt wie ein Boot, und das wolltest du nicht. Stell `RELEASE` auf `AUTO`.", "Du drehst, und nichts ändert sich. Der Mix ist schon dicht, `GLUE` braucht er nicht, und das ist eine gute Nachricht."],
+   "more": ["Parallel: `GLUE` 100 und `MIX` 50. Unter dem sauberen Mix liegt eine zusammengedrückte Kopie, und die Hits bleiben scharf.", "Stell `GLUE` auf 0, hör vier Takte und geh zurück auf 64. Hörst du keinen Unterschied, ist weniger besser.", "Probier denselben `GLUE` am dichten Mix aus Lektion 34. Dort bewegen sich die Zahlen kaum: Es gibt nichts zu kleben."],
+   "takes": {"before": "Jeder für sich", "result": "Zusammen", "toomuch": "Plattgedrückt"}
   }
  }
 }

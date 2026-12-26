@@ -3,7 +3,9 @@
   "en": "FM 2-OP: one sine shakes another",
   "uk": "FM 2-OP: один синус трусить другий",
   "ru": "FM 2-OP: один синус трясёт другой",
-  "es": "FM 2-OP: una senoide agita a otra"
+  "es": "FM 2-OP: una senoide agita a otra",
+  "fr": "FM 2-OP : un sinus en secoue un autre",
+  "de": "FM 2-OP: ein Sinus rüttelt am anderen"
  },
  "size": [
   1000,
@@ -113,7 +115,9 @@
     "en": "out",
     "uk": "вихід",
     "ru": "выход",
-    "es": "salida"
+    "es": "salida",
+    "fr": "sortie",
+    "de": "Ausgang"
    },
    "size": 18
   },
@@ -207,7 +211,9 @@
     "en": "modulator",
     "uk": "модулятор",
     "ru": "модулятор",
-    "es": "moduladora"
+    "es": "moduladora",
+    "fr": "modulateur",
+    "de": "Modulator"
    },
    "anchor": "middle",
    "in": "m",
@@ -230,7 +236,9 @@
     "en": "carrier",
     "uk": "несуча",
     "ru": "несущая",
-    "es": "portadora"
+    "es": "portadora",
+    "fr": "porteuse",
+    "de": "Träger"
    },
    "anchor": "middle",
    "in": "c",

@@ -1,0 +1,30 @@
+{
+ "title": "Connecter le FM-1 au Wi-Fi · Terykons", "description": "Donne ton réseau Wi-Fi au FM-1 par le câble USB, pour utiliser Ableton Link sans fil. Le mot de passe ne va qu'au FM-1.",
+ "t": {
+  "title": "Donne ton réseau au FM-1",
+  "intro": "Branche le FM-1 en USB et choisis le réseau ici. Le FM-1 le retiendra et s'y connectera ensuite tout seul.",
+  "safe": "Le mot de passe passe par le câble jusqu'au FM-1. Il ne part vers aucun serveur et cette page ne le garde pas.",
+  "connect": "Se connecter au FM-1", "connecting": "Recherche du FM-1…",
+  "nomidi": "Ce navigateur n'a pas de Web MIDI. Ouvre la page dans Chrome ou Edge, sur un ordinateur.",
+  "denied": "Le navigateur n'a pas autorisé le MIDI. Autorise-le pour ce site (l'icône à côté de l'adresse) et appuie de nouveau sur « Se connecter ».",
+  "nofm1": "FM-1 introuvable. Vérifie le câble USB, ferme les autres programmes qui utilisent le FM-1 et appuie de nouveau sur « Se connecter ».",
+  "nowifi": "Le firmware de ce FM-1 n'a pas de Wi-Fi. Installe d'abord la dernière version.",
+  "lost": "Le FM-1 a disparu. Branche le câble USB et appuie sur « Se connecter ».",
+  "nowh": "État", "turnon": "Allumer le Wi-Fi", "turnoff": "Éteindre le Wi-Fi",
+  "st_off": "Le Wi-Fi est éteint", "st_starting": "Le Wi-Fi s'allume…", "st_on": "Le Wi-Fi est allumé, pas encore de réseau", "st_joining": "Connexion à {n}…",
+  "st_address": "Relié à {n}, en attente d'une adresse…", "st_connected": "Connecté à {n}", "st_failed": "Non connecté",
+  "address": "Adresse {ip}, signal {s}", "good": "bon", "fair": "moyen", "weak": "faible",
+  "why_radio": "La radio ne s'est pas allumée. Éteins le FM-1 et rallume-le.", "why_notfound": "Réseau introuvable. Rapproche-toi du routeur et cherche encore.",
+  "why_noanswer": "Le routeur n'a pas répondu. Essaie encore.", "why_notlet": "Le routeur n'a pas laissé entrer le FM-1.",
+  "why_handshake": "Le routeur a coupé la connexion. Vérifie le mot de passe et essaie encore.", "why_wrong": "Le mot de passe semble faux. Tape-le à nouveau.",
+  "why_lost": "Le réseau est perdu. Le FM-1 continue d'essayer.", "why_noaddress": "Le routeur n'a pas donné d'adresse.",
+  "netsh": "Réseaux à proximité", "scan": "Chercher encore", "scanning": "Recherche des réseaux…", "none": "Aucun réseau trouvé.",
+  "band": "Le FM-1 n'entend que les réseaux à 2,4 GHz. Si le tien manque, active le 2,4 GHz sur le routeur.",
+  "open": "sans mot de passe", "signal": "signal {s}", "hidden_": "Un autre réseau…", "ssid": "Nom du réseau", "pass": "Mot de passe", "show": "Afficher le mot de passe",
+  "join": "Se connecter", "cancel": "Annuler", "e_name": "Tape le nom du réseau.", "e_pass": "Un mot de passe Wi-Fi a de 8 à 63 caractères.",
+  "refused": "Le FM-1 n'a pas entendu {n}. Vérifie le nom, rapproche-toi du routeur et cherche encore.",
+  "kepth": "Réseaux retenus", "keptwhy": "Le FM-1 se connecte à celui qu'il entend.", "use": "Se connecter", "forget": "Oublier", "forgetn": "Oublier {n}", "joinn": "Se connecter à {n}",
+  "note": "La connexion allume aussi Ableton Link par Wi-Fi : sur le FM-1, c'est GLO, page LINK. Pas de routeur ? Tournes-y K2 jusqu'à OWN WI-FI et connecte ton téléphone au réseau du FM-1 ; son nom et son mot de passe sont à l'écran. Pour un ordinateur, le câble suffit : USB CABLE n'a besoin d'aucun réseau.",
+  "back": "Accueil de Terykons"
+ }
+}

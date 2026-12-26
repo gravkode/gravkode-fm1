@@ -203,6 +203,96 @@
    "mistakes": ["Has girado `CHORD` y han cambiado los cuatro acordes. Hay que mantener el paso mientras giras: entonces es un bloqueo; si no, es el sonido de la pista.", "El acorde zumba. Lo más probable es que esté una octava demasiado abajo, con cuatro notas apretadas donde debería ir el bajo. Devuélvelo a 200–400 Hz y deja los graves a la raíz.", "Los golpes se funden en un pad continuo. Comprueba `SUSTAIN`: 0, no 70."],
    "more": ["`CHORD` 50 para toda la pista: la primera pareja gana una novena y se vuelve más suave. Los bloqueos de la segunda se quedan.", "`SWING` 56 %: los acordes de los pasos pares llegan un poco tarde y el patrón empieza a balancearse.", "Quita los bloqueos de `CHORD` y deja los acordes en paralelo, pero pon `CUTOFF` 500 y `ECHO`. Lo que sonaba agrio encaja de maravilla en el dub techno."],
    "takes": {"sour": "Movido en bloque", "move": "Se mueve una nota", "result": "Después de la lección"}
+  },
+  "fr": {
+   "title": "Des accords house qui chantent",
+   "short": "Deux harmonies par mesure où une seule note bouge, et toutes les autres restent en place.",
+   "goal": "Faire un accord house bref avec `CHORDS`, passer à une deuxième harmonie sans saut et donner une fondamentale aux deux accords.",
+   "lead": "La house aime prendre un accord samplé et le faire glisser tout entier vers le haut et vers le bas. On reconnaît ce son tout de suite, mais les notes sortent de la tonalité. Un pianiste fait autrement : il cherche les doigts qui peuvent rester posés. On va jouer comme un pianiste, mais avec deux potards.",
+   "result": "Un do mineur septième devient un la bémol majeur septième, et dans l'accord une seule note bouge, du si bémol au la bémol. En bas, la fondamentale change, et les queues s'effacent sous le kick.",
+   "steps": {
+    "beat": {
+     "h": "Kick et charleston",
+     "t": "Un kick bien droit et un charleston ouvert entre les temps. Baisse les deux tout de suite : le charleston à 65, le kick à 75. Les accords ont besoin de place, et c'est plus facile de la laisser maintenant que de la reprendre après."
+    },
+    "chord": {
+     "h": "L'accord",
+     "t": "`S3` a déjà le moteur `CHORDS`. `CHORD` 41 est un mineur septième. `INVERSION` 55 le dispose ainsi : si bémol, do, mi bémol, sol, le tout entre 230 et 400 Hz. Là, un accord est chaud et pas encore boueux."
+    },
+    "stab": {
+     "h": "Un stab et ses places",
+     "t": "`ATTACK` 0, `DECAY` 300, `SUSTAIN` 0 : l'accord frappe et libère l'espace aussitôt. Pas 4, 7, 12 et 15. Aucun ne tombe avec le kick : ils le tirent en avant, sans jamais le bousculer."
+    },
+    "sour": {
+     "h": "En parallèle",
+     "t": "Descends les deux derniers accords au la bémol, quatre crans. Le moteur a déplacé les quatre notes en bloc, et il en sort un si et un sol bémol, que la gamme de do mineur naturel n'a pas. Bien pour un sample sombre de Detroit, aigre pour une chanson."
+    },
+    "move": {
+     "h": "Comme un pianiste",
+     "t": "Maintiens le pas et verrouille son `CHORD` à 85, un majeur septième. Ça donne la bémol, do, mi bémol, sol, et tous sont chez eux. `INVERSION` 60 les pose à côté de l'accord précédent. Trois notes n'ont pas bougé, une est descendue d'un ton."
+    },
+    "root": {
+     "h": "La fondamentale",
+     "t": "Sans basse, l'oreille ne sait pas que l'harmonie a changé. La page `SUB`, `LEVEL` 60, l'onde `TRIANGLE` : sous les deux premiers accords il y a un do, 65 Hz, sous les deux suivants un la bémol, 52. Un potard a fait le travail d'une piste de basse."
+    },
+    "filter": {
+     "h": "Clic et chaleur",
+     "t": "`LADDER`, `CUTOFF` 1.2K, `RESONANCE` 20, et `ENV AMT` +20 l'ouvre un instant à l'attaque. Le coup est net, la queue est ronde, et le charleston n'a plus personne avec qui se disputer."
+    },
+    "pump": {
+     "h": "La respiration",
+     "t": "Un sidechain depuis `D1`, `RELEASE` 150 ms. Les stabs eux-mêmes tombent entre les kicks et il n'y touche pas, mais les queues qui passent sous un kick s'effacent d'environ 5 dB. Une salle avec `AMOUNT` 25 colle les stabs entre eux."
+    },
+    "save": {"h": "Niveau et sauvegarde", "t": "On n'a fait que baisser, il y a donc de la réserve de niveau : `GAIN` au maximum, +12. Arrête, sauvegarde."}
+   },
+   "mistakes": ["Tu as tourné `CHORD` et les quatre accords ont changé. Il faut maintenir le pas pendant que tu tournes : là, c'est un verrou ; sinon, c'est le son de la piste.", "L'accord bourdonne. Il est sans doute une octave trop bas, quatre notes serrées là où devrait être la basse. Ramène-le vers 200–400 Hz et laisse le grave à la fondamentale.", "Les stabs se fondent en une seule nappe. Vérifie `SUSTAIN` : 0, pas 70."],
+   "more": ["`CHORD` 50 pour toute la piste : les deux premiers accords gagnent une neuvième et s'adoucissent. Les verrous des deux autres restent.", "`SWING` 56 % : les accords des pas pairs arrivent un peu en retard, et le pattern se met à balancer.", "Enlève les verrous de `CHORD` et garde les accords parallèles, mais mets `CUTOFF` 500 et ajoute `ECHO`. Ce qui était aigre trouve sa place en dub techno."],
+   "takes": {"sour": "Déplacé en bloc", "move": "Une seule note bouge", "result": "Après la leçon"}
+  },
+  "de": {
+   "title": "Musikalische House-Akkorde",
+   "short": "Zwei Harmonien in einem Takt, bei denen sich ein einziger Ton bewegt und alle anderen bleiben, wo sie sind.",
+   "goal": "Mit `CHORDS` einen kurzen House-Akkord bauen, ohne Sprung zu einer zweiten Harmonie gehen und beiden einen Grundton geben.",
+   "lead": "House nimmt gern einen gesampelten Akkord und schiebt ihn als Ganzes hinauf und hinunter. Diesen Klang erkennst du sofort, aber die Töne fliegen aus der Tonart. Wer Klavier spielt, macht es anders und sucht die Finger, die liegen bleiben können. Wir machen es wie am Klavier, nur mit zwei Reglern.",
+   "result": "Aus dem c-Moll-Septakkord wird As-Dur mit großer Septime, und im Akkord bewegt sich ein einziger Ton, vom B zum As. Darunter wechselt der Grundton, und die Ausklänge ducken sich unter die Kick.",
+   "steps": {
+    "beat": {
+     "h": "Kick und Hi-Hat",
+     "t": "Eine gerade Kick und eine offene Hi-Hat zwischen den Schlägen. Zieh beide gleich herunter: die Hat auf 65, die Kick auf 75. Die Akkorde brauchen Platz, und es ist leichter, ihn jetzt zu lassen, als ihn später zurückzuerobern."
+    },
+    "chord": {
+     "h": "Der Akkord",
+     "t": "Auf `S3` liegt die Engine `CHORDS` schon. `CHORD` 41 ist ein Mollseptakkord. `INVERSION` 55 legt ihn als B, C, Es, G aus, alles zwischen 230 und 400 Hz. Dort ist ein Akkord warm und noch nicht matschig."
+    },
+    "stab": {
+     "h": "Ein Stab und seine Plätze",
+     "t": "`ATTACK` 0, `DECAY` 300, `SUSTAIN` 0: Der Akkord schlägt zu und macht den Platz sofort wieder frei. Steps 4, 7, 12 und 15. Keiner davon fällt auf die Kick, deshalb nehmen sie die Kick mit und schubsen sie nie."
+    },
+    "sour": {
+     "h": "Parallel verschoben",
+     "t": "Setz die letzten beiden Akkorde auf As herunter, vier Klicks. Die Engine hat einfach alle vier Töne verschoben, und heraus kamen H und Ges, die es in natürlichem c-Moll nicht gibt. Für ein düsteres Detroit-Sample in Ordnung, für einen Song sauer."
+    },
+    "move": {
+     "h": "Wie am Klavier",
+     "t": "Halte den Step und locke seinen `CHORD` auf 85, Dur mit großer Septime. Jetzt sind es As, C, Es, G, und alle sind hier zu Hause. `INVERSION` 60 legt sie direkt neben den Akkord davor. Drei Töne haben sich nicht gerührt, einer ist einen Ganzton hinuntergestiegen."
+    },
+    "root": {
+     "h": "Der Grundton",
+     "t": "Ohne Bass weiß das Ohr nicht, dass die Harmonie gewechselt hat. Die Seite `SUB`, `LEVEL` 60, die Welle `TRIANGLE`: Unter dem ersten Paar liegt ein C, 65 Hz, unter dem zweiten ein As, 52. Ein Regler hat die Arbeit einer Bass-Spur gemacht."
+    },
+    "filter": {
+     "h": "Klick und Wärme",
+     "t": "`LADDER`, `CUTOFF` 1.2K, `RESONANCE` 20, und `ENV AMT` +20 öffnet ihn beim Attack für einen Moment. Der Schlag ist klar, der Ausklang rund, und die Hi-Hat hat niemanden mehr, mit dem sie streiten könnte."
+    },
+    "pump": {
+     "h": "Atmen",
+     "t": "Eine Sidechain von `D1`, `RELEASE` 150 ms. Die Stabs selbst sitzen zwischen den Kicks, die lässt sie in Ruhe, aber die Ausklänge unter einer Kick ducken sich um etwa 5 dB. Eine Halle mit `AMOUNT` 25 klebt die Stabs aneinander."
+    },
+    "save": {"h": "Pegel und speichern", "t": "Wir haben die ganze Zeit heruntergedreht, Headroom ist also genug da: `GAIN` ganz nach oben, +12. Stoppen, speichern."}
+   },
+   "mistakes": ["Du hast `CHORD` gedreht, und alle vier Akkorde haben sich geändert. Der Step muss gehalten sein, während du drehst: Dann ist es ein Lock, sonst ist es der Sound der Spur.", "Der Akkord brummt. Wahrscheinlich liegt er eine Oktave zu tief, vier Töne dicht gepackt, wo der Bass hingehört. Hol ihn zurück auf 200–400 Hz und überlass das Fundament dem Grundton.", "Die Stabs laufen zu einem einzigen Pad zusammen. Prüf `SUSTAIN`: Es soll auf 0 stehen, nicht auf 70."],
+   "more": ["`CHORD` 50 für die ganze Spur: Das erste Paar bekommt eine None und wird weicher. Die Locks des zweiten Paars bleiben.", "`SWING` 56 %: Die Akkorde auf den geraden Steps kommen etwas zu spät, und das Pattern fängt an zu schlendern.", "Nimm die Locks von `CHORD` weg und lass die parallelen Akkorde, aber stell `CUTOFF` 500 ein und gib `ECHO` dazu. Was sauer war, sitzt im Dub Techno genau richtig."],
+   "takes": {"sour": "Als Ganzes verschoben", "move": "Ein Ton bewegt sich", "result": "Nach der Lektion"}
   }
  }
 }

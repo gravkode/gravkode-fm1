@@ -3,7 +3,9 @@
   "en": "ADDITIVE: 24 sines, each with its own level",
   "uk": "ADDITIVE: 24 синуси, кожен зі своїм рівнем",
   "ru": "ADDITIVE: 24 синуса, у каждого свой уровень",
-  "es": "ADDITIVE: 24 senoides, cada una con su nivel"
+  "es": "ADDITIVE: 24 senoides, cada una con su nivel",
+  "fr": "ADDITIVE : 24 sinus, chacun à son niveau",
+  "de": "ADDITIVE: 24 Sinusse, jeder mit eigenem Pegel"
  },
  "size": [
   1000,
@@ -396,7 +398,9 @@
     "en": "out",
     "uk": "вихід",
     "ru": "выход",
-    "es": "salida"
+    "es": "salida",
+    "fr": "sortie",
+    "de": "Ausgang"
    },
    "size": 18
   },
@@ -469,7 +473,9 @@
     "en": "24 harmonics of the note",
     "uk": "24 гармоніки ноти",
     "ru": "24 гармоники ноты",
-    "es": "24 armónicos de la nota"
+    "es": "24 armónicos de la nota",
+    "fr": "24 harmoniques de la note",
+    "de": "24 Harmonische der Note"
    },
    "anchor": "middle",
    "in": "h",

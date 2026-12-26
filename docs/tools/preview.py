@@ -103,7 +103,7 @@ def main():
     q = load(DOCS / 'content/questions.json')
     sec('ask', 'Ждёт твоего слова', '<ul class="q">' + ''.join(f'<li><h3>{esc(x["h"])}</h3><p>{whole(x["t"])}</p>' + (f'<a class="go" href="{esc(x["to"].format(**at))}">{esc(x["see"])}</a>' if x.get('to') else '') + '</li>' for x in q) + '</ul>')
     go = lambda to, t: f'<a class="go" href="{esc(to)}">{esc(t)}</a>'
-    sec('site', 'Сайт', '<div class="row">' + ''.join(go(o.site + p, t) for p, t in (('/', 'Українська'), ('/en/', 'English'), ('/ru/', 'Русский'), ('/es/', 'Español'), ('/emu/?lang=ru', 'Эмулятор'), ('/ru/packs/', 'Наборы музыки'), ('/ru/docs/', 'Документация'))) + '</div>')
+    sec('site', 'Сайт', '<div class="row">' + ''.join(go(o.site + p, t) for p, t in (('/', 'Українська'), ('/en/', 'English'), ('/ru/', 'Русский'), ('/es/', 'Español'), ('/fr/', 'Français'), ('/de/', 'Deutsch'), ('/emu/?lang=ru', 'Эмулятор'), ('/ru/packs/', 'Наборы музыки'), ('/ru/docs/', 'Документация'))) + '</div>')
     books = load(DIST / 'pdf.json')
     order = {'uk': 0, 'en': 1, 'ru': 2}
     books.sort(key=lambda b: (list(KIND).index(b['kind']), order[b['lang']]))

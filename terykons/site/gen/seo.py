@@ -201,7 +201,7 @@ def llms(site):
     out += [item(plain(site.texts[l, r][2][0][1]), site.texts[l, r][0], p) for p, r in rows] + ['']
     out += ['## Academy: lessons', '']
     out += [item(plain(x['x'].data['text'][l]['title']), site.langs[l]['lang']['prefix'] + x['path'], plain(x['x'].data['text'][l]['short'])) for _, x in sorted(site.lessons.items())] + ['']
-    out += ['## Optional', '', page('changelog'), page('story'), item('Українською', ''), item('Русский', 'ru/'), item('Español', 'es/'), '']
+    out += ['## Optional', '', page('changelog'), page('story'), item('Українською', ''), item('Русский', 'ru/'), item('Español', 'es/'), item('Français', 'fr/'), item('Deutsch', 'de/'), '']
     site.write('llms.txt', '\n'.join(out))
     full, last = [f'# Terykons {site.version}: the manual\n\nFirmware for the M-VAVE FM-1. The same text by chapters: {u}{site.path("docs", l)}\n'], ''
     order = {site.texts[l, r][0]: i for i, (_, r) in enumerate(rows)}

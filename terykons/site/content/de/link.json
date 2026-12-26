@@ -1,0 +1,237 @@
+{
+ "title": "Ableton Link am FM-1",
+ "seo": "Ableton Link am M-VAVE FM-1: USB und WLAN · Terykons",
+ "description": "Ein Tempo, ein Beat und ein Start für FM-1, Ableton Live, Handy-Apps und andere FM-1: per Kabel, über den Router oder im eigenen Netz des FM-1.",
+ "lead": "Link hält alle im selben Rhythmus: Tempo, Beat, Start und Stopp. Einen Master gibt es nicht, am Tempo darf jeder drehen. Ton überträgt Link nicht, jeder spielt seinen eigenen.",
+ "jump": true,
+ "sections": [
+  {
+   "id": "ways",
+   "short": "Drei Wege",
+   "h": "Wähl deinen Weg",
+   "b": [
+    {
+     "w": "net"
+    }
+   ]
+  },
+  {
+   "id": "quick",
+   "look": "plain",
+   "short": "Schnellstart",
+   "h": "Schnellstart: ein Kabel und Live",
+   "t": "Fünf Minuten, kein Netzwerk, keine Passwörter.",
+   "b": [
+    {
+     "left": {
+      "steps": [
+       "Verbinde den FM-1 über ein USB-Kabel mit dem Computer.",
+       "Drück [[GLO]], bis oben `LINK` leuchtet. [[K1]] nach rechts: `ON`. Lass [[K2]] auf `USB CABLE`.",
+       "Warte 10 bis 20 Sekunden: Beim ersten Mal gibt der Computer dem FM-1 eine Adresse.",
+       "Klick in Live oben links auf **Link**. Aus `ALONE` am FM-1 wird `1 PEER`.",
+       "Drück [[PLAY]]. Der FM-1 wartet auf den Takt und startet alle."
+      ]
+     },
+     "right": {
+      "shot": "link | Die Seite LINK: Link ist an, über das Kabel",
+      "tip": {
+       "h": "Schalt es vor dem Aufnehmen ein",
+       "t": "Wenn Link über das Kabel an- oder ausgeht, verbindet sich USB für etwa eine Sekunde neu. Mach das, bevor du in der DAW auf Aufnahme drückst."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "live",
+   "short": "Ableton Live",
+   "h": "Ableton Live einrichten",
+   "b": [
+    {
+     "steps": [
+      "Öffne die Einstellungen, Link, Tempo & MIDI (in älteren Versionen Link/MIDI).",
+      "Schalt **Link-Schalter zeigen/verbergen** (Show Link Toggle) ein: Der Knopf erscheint neben dem Tempo.",
+      "Schalt **Start Stop Sync** ein, damit auch Start und Stopp gemeinsam sind. Ohne das teilt ihr nur Tempo und Beat.",
+      "Wenn die Firewall des Computers nach Live fragt, erlaub es."
+     ]
+    },
+    {
+     "say": "Am Tempo drehst du von beiden Seiten: `TEMPO` am FM-1 oder in Live. Der FM-1 geht in ganzen Zahlen; ein krummes Tempo aus Live spielt er genau, auch wenn das Display es rundet."
+    }
+   ]
+  },
+  {
+   "id": "cable",
+   "look": "plain",
+   "short": "Kabel",
+   "h": "Über das Kabel: USB CABLE",
+   "t": "Für einen einzelnen Computer der einfachste und stabilste Weg.",
+   "b": [
+    {
+     "ticks": [
+      "Neben Ton und MIDI sieht der Computer einen Netzwerkadapter. Am Mac musst du nichts installieren; andere Systeme sind noch nicht getestet.",
+      "Über dasselbe Kabel läuft USB-Audio: zehn Kanäle in die DAW."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "router",
+   "short": "Router",
+   "h": "Über einen Router: WI-FI",
+   "t": "Für Handy, Tablet und mehrere Computer zu Hause. Das Netz musst du dem FM-1 nur einmal geben.",
+   "b": [
+    {
+     "steps": [
+      "Verbinde den FM-1 mit einem Computer und öffne die [WLAN-Seite](wifi) in Chrome oder Edge.",
+      "Wähl dein Netz und gib das Passwort ein. Es geht über das Kabel nur an den FM-1.",
+      "Dreh auf der Seite `LINK` [[K2]] auf `WI-FI`. Das Kabel brauchst du jetzt nicht mehr.",
+      "Schalt Link in der App auf dem Handy oder in Live ein."
+     ]
+    },
+    {
+     "say": "Der FM-1 hört nur Netze mit 2,4 GHz und merkt sich bis zu vier. Er behält einen Schlüssel, der aus dem Passwort gemacht ist, und nicht das Passwort."
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "look": "plain",
+   "short": "Eigenes Netz",
+   "h": "Ohne Router: OWN WI-FI",
+   "t": "Der FM-1 wird zum Access Point. Genau richtig draußen oder im Club.",
+   "b": [
+    {
+     "left": {
+      "steps": [
+       "Dreh auf der Seite `LINK` [[K2]] auf `OWN WI-FI`.",
+       "Das Display zeigt den Namen des Netzes, FM1- und vier Zeichen, und sein Passwort.",
+       "Melde dich dort mit dem Handy, dem Computer oder einem zweiten FM-1 an.",
+       "Schalt Link in den Apps ein."
+      ]
+     },
+     "right": {
+      "shot": "link-own | Die Seite LINK mit dem eigenen Netz des FM-1",
+      "say": "Bis zu vier Geräte. Das Netz hat kein Internet, und das Handy warnt dich vielleicht davor: Bleib verbunden."
+     }
+    }
+   ]
+  },
+  {
+   "id": "several",
+   "short": "Mehrere FM-1",
+   "h": "Mehrere FM-1 zusammen",
+   "b": [
+    {
+     "ticks": [
+      "Mit Router: Gib allen auf der WLAN-Seite dasselbe Netz, dann finden sie sich.",
+      "Ohne Router: Einer macht `OWN WI-FI`, den anderen gibst du sein Netz auf der WLAN-Seite. Ab dann verbinden sie sich von selbst.",
+      "Das Display zählt die anderen: `1 PEER`, `2 PEERS`, bis acht."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "audio",
+   "look": "plain",
+   "short": "Mit USB-Audio",
+   "h": "Link und USB-Audio zusammen",
+   "t": "Zwei verschiedene Dinge, die zusammen ein Studio ergeben: Link legt die Patterns auf das Raster von Live, USB-Audio nimmt sie auf Spuren auf.",
+   "b": [
+    {
+     "steps": [
+      "Schalt `LINK` über `USB CABLE` ein und warte auf `1 PEER`.",
+      "Wähl in Live den Eingang Terykons FM-1, wie es auf der Seite [USB-Audio](usb#live) steht.",
+      "Starte die Aufnahme in Live: Der FM-1 setzt mit ein, genau auf dem Takt."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "faq",
+   "short": "Fragen",
+   "h": "Häufige Fragen",
+   "b": [
+    {
+     "qa": [
+      {
+       "id": "faq-sound",
+       "q": "Überträgt Link Ton?",
+       "a": "Nein. Link überträgt Tempo, Beat, Start und Stopp. Der Ton des FM-1 kommt über das USB-Kabel in den Computer; über WLAN oder Bluetooth geht kein Ton."
+      },
+      {
+       "id": "faq-wait",
+       "q": "Warum startet PLAY nicht sofort?",
+       "a": "Sind andere in der Session, wartet der FM-1 auf den Takt und zeigt `PLAY AT THE BAR`. Allein startet er sofort. Ein zweiter Druck vor dem Takt bricht es ab."
+      },
+      {
+       "id": "faq-clock",
+       "q": "Und die MIDI-Clock?",
+       "a": "Solange Link an ist, führt eine ankommende Clock den FM-1 nicht. Die ausgehende läuft im Tempo der Session weiter, so kann der FM-1 ältere Geräte mitziehen."
+      },
+      {
+       "id": "faq-bt",
+       "q": "Geht Link über Bluetooth?",
+       "a": "Nein, über Bluetooth läuft am FM-1 nur MIDI. Für Link gibt es das Kabel, das WLAN eines Routers und das eigene Netz des FM-1."
+      },
+      {
+       "id": "faq-lost",
+       "q": "Und wenn das Netz mitten im Set ausfällt?",
+       "a": "Der FM-1 spielt in seinem Tempo weiter und steigt wieder ein, wenn das Netz zurück ist."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trouble",
+   "look": "plain",
+   "short": "Diagnose",
+   "h": "Wenn es sich nicht verbindet",
+   "b": [
+    {
+     "rows": [
+      [
+       "Auf dem Display",
+       "Was es heißt",
+       "Was du tust"
+      ],
+      [
+       "`CONNECTING`",
+       "Das Netz ist noch im Aufbau",
+       "Warte beim Kabel bis zu 20 Sekunden. Prüf beim WLAN das Passwort auf der [WLAN-Seite](wifi)."
+      ],
+      [
+       "`ALONE`",
+       "Das Netz ist da, aber sonst ist niemand zu sehen",
+       "Schalt Link in Live oder in der App ein, lass Live durch die Firewall, bring alle in ein Netz. Gastnetze trennen die Geräte oft voneinander."
+      ],
+      [
+       "das Netz wird nicht gefunden",
+       "Es ist ein Netz mit 5 GHz oder zu weit weg",
+       "Schalt am Router 2,4 GHz ein oder geh näher heran."
+      ],
+      [
+       "`1 PEER`",
+       "Verbunden, aber der Start ist nicht gemeinsam",
+       "Schalt Start Stop Sync in Live oder in der App ein."
+      ]
+     ]
+    },
+    {
+     "go": [
+      {
+       "to": "wifi",
+       "b": "Zur WLAN-Seite",
+       "main": true
+      },
+      {
+       "to": "trouble",
+       "b": "Andere Probleme"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

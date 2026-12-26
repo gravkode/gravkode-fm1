@@ -235,6 +235,104 @@
    "mistakes": ["Al minuto se te cansa el oído. El charles abierto sigue demasiado alto: 40 en el mezclador, y no toques el ecualizador.", "El bajo bombea más de lo que querías. `DEPTH` 70, y la nota después del bombo crece.", "La mano se te va a `GAIN` +12. Suena 1 dB más fuerte y el bombo queda más plano: vuelve a +11."],
    "more": ["Apaga `GLUE` y vuelve a 45. La diferencia es de medio decibelio, apréndetela de oído: así suena la cola honrada.", "Para un break: `HALL` con `AMOUNT` 60 y `TIME` 60. El acorde se va flotando y el bombo y el bajo siguen secos.", "Coge un patrón tuyo y sigue el mismo orden: volúmenes, graves, suciedad, espacio, máster. El ecualizador al final, y solo si no hay más remedio."],
    "takes": {"before": "Todo a 100", "levels": "Solo volúmenes", "result": "La mezcla terminada"}
+  },
+  "fr": {
+   "title": "Mixer un morceau dans le FM-1",
+   "short": "L'examen du niveau. Six pistes à plein volume, sans aucun traitement, et vingt minutes plus tard un mix sombre et dense.",
+   "goal": "Parcourir un mixage du début à la fin dans un seul ordre : niveaux, grave, saleté, espace, master, vérification.",
+   "lead": "Tout ce niveau en une seule séance. L'ordre compte plus que n'importe quel chiffre : chaque étape repose sur la précédente, et si les niveaux sont faux, aucun compresseur ne les sauvera. On commence donc par le mixeur et on garde le master pour la fin.",
+   "result": "De 45 Hz à 11 kHz, aucune bande ne s'écarte de plus de 2,5 dB de l'équilibre des disques, et on partait de 12. Le mix est aussi fort qu'il le faut en club, −14 LUFS, et il reste presque 4 dB sous le plafond. L'égaliseur n'a jamais servi : les niveaux, un filtre et de la saleté ont tout réglé.",
+   "steps": {
+    "tones": {
+     "h": "Une basse et un accord",
+     "t": "La mineur, 132. La basse, `C MAIORSK`, marche par paires entre les kicks, et do et sol la font balancer. `I LUHANSKE` est un accord mineur avec septième tout prêt : on met un la sur 4, 7 et 12, et il boite contre le kick régulier."
+    },
+    "drums": {
+     "h": "Batterie, tout à 100",
+     "t": "Kick, caisse claire, un shaker plein de trous et un charleston ouvert pile dans ces trous. Écoute ce que c'est avant un mixage : les charlestons hurlent, à partir de 2,8 kHz il y a 9 à 12 dB de plus que sur les disques. Derrière eux, on trouve à peine le kick."
+    },
+    "levels": {
+     "h": "Niveaux",
+     "t": "Le kick, la basse et l'accord restent à 100, et le reste descend vers eux : charleston ouvert à 48, shaker à 50, caisse claire à 58. Trois tours de potard, et le haut est à sa place. C'est moins fort, et c'est normal : le master rendra le volume.",
+     "tip": "Cherche toujours un niveau de haut en bas : enlève ce qui gêne jusqu'à entendre le kick."
+    },
+    "chord": {
+     "h": "L'accord monte et s'écarte",
+     "t": "`WIDTH` 80 l'étale sur les côtés et laisse le centre au kick et à la basse. Le filtre, `HP 220`, coupe un grave qu'on n'entendait pas dans l'accord de toute façon, et qui prenait pourtant de la place."
+    },
+    "duck": {
+     "h": "La basse cède au kick",
+     "t": "La basse reçoit un sidechain de D1 : seuil −38, relâchement 40 ms. La première note après un kick sort 4 dB moins fort, la deuxième à sa pleine taille. La queue du kick peut finir sa phrase, et le grave se met à balancer."
+    },
+    "dirt": {
+     "h": "La saleté",
+     "t": "La basse était assise dans la cave et le milieu était vide. `DRIVE` 60 et `DIRTY` lui donnent 12 dB de plus entre 700 et 1400 Hz. Le sub n'a pas bougé, il y a maintenant un grognement au-dessus, et le trou entre la basse et les charlestons s'est refermé."
+    },
+    "space": {
+     "h": "L'espace",
+     "t": "La basse, le kick et le shaker sont secs, ils se tiennent devant. La caisse claire reçoit 30, le charleston 15 et l'accord les 100 entiers, il est donc loin. Shaker à gauche, charleston ouvert à droite. `HALL` 45, une bande sale et un peu d'écho : l'accord laisse derrière lui une traînée de rouille."
+    },
+    "master": {
+     "h": "Le master",
+     "t": "`DRIVE` 50 arrondit les crêtes, `GAIN` +11 monte le mix au volume d'un club. `GLUE` 45 n'ajoute ici qu'un demi-décibel : le mix tient déjà ensemble. C'est ce qui doit arriver quand l'équilibre a été fait avant."
+    },
+    "check": {
+     "h": "La vérification",
+     "t": "Le filtre `LIVE` est ta lampe de poche. À −40, il ne doit rester que le kick et la basse, chacun son tour. À 20, tu entends l'accord, la caisse claire et les charlestons, et de la basse seulement son grognement. Si c'est bien ça, reviens à 0, arrête et sauvegarde."
+    }
+   },
+   "mistakes": ["Ton oreille fatigue au bout d'une minute. Le charleston ouvert est encore trop haut : 40 au mixeur, et laisse l'égaliseur tranquille.", "La basse pompe plus que tu ne voulais. `DEPTH` 70, et la note après le kick grandit.", "Ta main va vers `GAIN` +12. C'est 1 dB plus fort et le kick est plus plat : reviens à +11."],
+   "more": ["Coupe `GLUE`, puis remets 45. La différence est d'un demi-décibel, apprends-la à l'oreille : voilà comment sonne une colle honnête.", "Pour un break : `HALL` `AMOUNT` 60 et `TIME` 60. L'accord part à la dérive pendant que le kick et la basse restent secs.", "Prends un pattern à toi et suis le même ordre : niveaux, grave, saleté, espace, master. L'égaliseur en dernier, et seulement si tu ne peux pas t'en passer."],
+   "takes": {"before": "Tout à 100", "levels": "Les niveaux seuls", "result": "Le mix terminé"}
+  },
+  "de": {
+   "title": "Einen Track im FM-1 mischen",
+   "short": "Die Prüfung dieser Stufe. Sechs Spuren auf voller Lautstärke, an denen nichts gemacht ist, und zwanzig Minuten später ein dunkler, dichter Mix.",
+   "goal": "Einen Mix von Anfang bis Ende in einer festen Reihenfolge durchgehen: Pegel, Low End, Dreck, Raum, Master, Kontrolle.",
+   "lead": "Alles aus dieser Stufe in einer Sitzung. Die Reihenfolge zählt mehr als jede einzelne Zahl: Jeder Schritt steht auf dem davor, und wenn die Pegel nicht stimmen, rettet sie kein Kompressor. Also fangen wir am Mixer an und lassen den Master für den Schluss.",
+   "result": "Von 45 Hz bis 11 kHz liegt kein Band mehr als 2,5 dB neben der Balance von Platten, und angefangen haben wir 12 dB daneben. Der Mix ist so laut, wie ein Club es braucht, −14 LUFS, und bis zur Decke sind es noch fast 4 dB. Den EQ haben wir nie gebraucht: Pegel, ein Filter und Dreck haben alles geregelt.",
+   "steps": {
+    "tones": {
+     "h": "Ein Bass und ein Akkord",
+     "t": "Tonart a-Moll, 132. Der Bass, `C MAIORSK`, läuft paarweise zwischen den Kicks, und C und G bringen ihn ins Schaukeln. `I LUHANSKE` ist ein fertiger Mollseptakkord: Wir setzen A auf 4, 7 und 12, und er hinkt gegen die gerade Kick."
+    },
+    "drums": {
+     "h": "Drums, alles auf 100",
+     "t": "Kick, Snare, ein Shaker mit Löchern und eine offene Hat genau in diesen Löchern. Hör dir an, wie es vor dem Mischen ist: Die Hats schreien, ab 2,8 kHz aufwärts sind es 9 bis 12 dB mehr als auf Platten. Die Kick findest du dahinter kaum."
+    },
+    "levels": {
+     "h": "Pegel",
+     "t": "Kick, Bass und Akkord bleiben auf 100, der Rest kommt zu ihnen runter: offene Hat 48, Shaker 50, Snare 58. Dreimal drehen, und die Höhen sitzen. Es ist leiser geworden, und das ist in Ordnung: Die Lautheit gibt uns der Master zurück.",
+     "tip": "Such einen Pegel immer von oben nach unten: Nimm weg, was stört, bis du die Kick hörst."
+    },
+    "chord": {
+     "h": "Der Akkord, hoch und nach außen",
+     "t": "`WIDTH` 80 zieht ihn zu den Seiten auseinander und lässt die Mitte der Kick und dem Bass. Der Filter, `HP 220`, schneidet Tiefen ab, die du im Akkord ohnehin nicht gehört hast, die aber Platz weggenommen haben."
+    },
+    "duck": {
+     "h": "Der Bass macht der Kick Platz",
+     "t": "Der Bass bekommt eine Sidechain von D1: Schwelle −38, Release 40 ms. Die erste Note nach einer Kick kommt 4 dB leiser, die zweite in voller Größe. Der Ausklang der Kick darf ausreden, und unten fängt es an zu schaukeln."
+    },
+    "dirt": {
+     "h": "Dreck",
+     "t": "Der Bass saß im Keller, und die Mitte war leer. `DRIVE` 60 und `DIRTY` geben ihm 12 dB mehr zwischen 700 und 1400 Hz. Der Sub ist, wo er war, obendrauf knurrt es jetzt, und das Loch zwischen Bass und Hats ist zu."
+    },
+    "space": {
+     "h": "Raum",
+     "t": "Bass, Kick und Shaker sind trocken, sie stehen vorn. Die Snare bekommt 30, die Hat 15 und der Akkord die vollen 100, darum ist er weit weg. Shaker nach links, offene Hat nach rechts. `HALL` 45, dreckiges Band und ein wenig Echo: Der Akkord zieht einen rostigen Schweif hinter sich her."
+    },
+    "master": {
+     "h": "Der Master",
+     "t": "`DRIVE` 50 rundet die Spitzen ab, `GAIN` +11 hebt den Mix auf Club-Lautheit. `GLUE` 45 bringt hier ein halbes Dezibel und nicht mehr: Der Mix hält schon von allein zusammen. So soll es sein, wenn die Balance vorher stimmt."
+    },
+    "check": {
+     "h": "Die Kontrolle",
+     "t": "Der Filter auf `LIVE` ist deine Taschenlampe. Bei −40 sollten nur Kick und Bass übrig bleiben, immer abwechselnd. Bei 20 hörst du den Akkord, die Snare und die Hats und vom Bass nur das Knurren. Wenn es so ist, geh zurück auf 0, halt an und speichere."
+    }
+   },
+   "mistakes": ["Nach einer Minute ist dein Ohr müde. Die offene Hat ist noch zu laut: 40 im Mixer, und lass den EQ in Ruhe.", "Der Bass pumpt mehr, als du wolltest. `DEPTH` 70, und die Note nach der Kick wächst.", "Deine Hand greift nach `GAIN` +12. Das ist 1 dB lauter, und die Kick ist flacher: Geh zurück auf +11."],
+   "more": ["Schalt `GLUE` aus und wieder auf 45. Der Unterschied ist ein halbes Dezibel, präg ihn dir nach Gehör ein: So klingt ehrlicher Kleber.", "Für einen Breakdown: `HALL` `AMOUNT` 60 und `TIME` 60. Der Akkord schwebt davon, Kick und Bass bleiben trocken.", "Nimm ein eigenes Pattern und geh in derselben Reihenfolge vor: Pegel, Low End, Dreck, Raum, Master. Den EQ zuletzt, und nur, wenn es ohne ihn nicht geht."],
+   "takes": {"before": "Alles auf 100", "levels": "Nur die Pegel", "result": "Der fertige Mix"}
   }
  }
 }

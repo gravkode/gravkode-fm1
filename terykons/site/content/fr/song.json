@@ -1,0 +1,149 @@
+{
+ "title": "Song Mode : un morceau fait de patterns",
+ "seo": "Song Mode sur le FM-1 : un morceau en patterns · Terykons",
+ "description": "Song Mode sur le FM-1 : jusqu'à 64 lignes, des répétitions, des mutes sur chaque ligne et un arrangement joué en direct avec REC.",
+ "lead": "Un pattern tient une idée ; un morceau l'emmène de l'intro à la dernière mesure. Jusqu'à 64 lignes, et chacune sait ce qui joue, combien de fois et qui se tait.",
+ "jump": true,
+ "sections": [
+  {
+   "id": "timeline",
+   "short": "Ligne de temps",
+   "h": "Un morceau sur sa ligne de temps",
+   "t": "Trois patterns deviennent un morceau quand tu changes qui joue. Fais glisser le long des mesures.",
+   "b": [
+    {
+     "w": "song"
+    }
+   ]
+  },
+  {
+   "id": "make",
+   "look": "plain",
+   "short": "Construire",
+   "h": "Le construire ligne par ligne",
+   "b": [
+    {
+     "left": {
+      "steps": [
+       "Appuie quatre fois sur [[HOME]]. `SONG` s'allume en haut et le cadre est sur `END`.",
+       "Appuie sur les touches blanches : 1, 1, 2, 3. Chacune ajoute une ligne avec son pattern.",
+       "[[SELECT]] déplace le cadre sur une ligne. [[K2]] règle les répétitions, les touches noires 1–8 coupent des pistes.",
+       "Sur cette page, [[PLAY]] joue le morceau à partir de la ligne choisie."
+      ]
+     },
+     "right": {
+      "shot": "song | La page SONG : quatre lignes, la batterie se tait dans la deuxième",
+      "say": "Un carré vide sur une ligne, c'est une piste qui se tait. Le triangle montre la ligne qui joue et compte ses répétitions."
+     }
+    }
+   ]
+  },
+  {
+   "id": "record",
+   "short": "Enregistrer",
+   "h": "Ou jouer l'arrangement en direct",
+   "t": "Change de pattern et coupe des pistes comme tu le ferais sur scène. Le FM-1 écrit tout ça en lignes.",
+   "b": [
+    {
+     "steps": [
+      "Arrête le FM-1 et ouvre la page `SONG`.",
+      "Appuie sur [[REC]], puis sur [[PLAY]].",
+      "Les touches blanches choisissent le pattern suivant, les noires 1–8 coupent des pistes.",
+      "Un autre [[REC]] termine la prise ; [[PLAY]] la termine et arrête tout."
+     ],
+     "tip": {
+      "h": "Quand couper une piste",
+      "t": "Un mute dans la première moitié d'un pattern compte pour ce pattern, dans la seconde moitié pour le suivant. Prise ratée ? [[HOME+SEQ]] l'annule en entier."
+     }
+    }
+   ]
+  },
+  {
+   "id": "keys",
+   "look": "plain",
+   "short": "Commandes",
+   "h": "Ce que tu as sous la main dans SONG",
+   "b": [
+    {
+     "rows": [
+      [
+       "Commande",
+       "Ce qu'elle fait"
+      ],
+      [
+       "Touche blanche 1–16",
+       "Sur `END`, ajoute une ligne ; sur une ligne, change son pattern"
+      ],
+      [
+       "Touche noire 1–8",
+       "La piste se tait sur cette ligne, ou rejoue"
+      ],
+      [
+       "[[SELECT]]",
+       "Monte ou descend le cadre"
+      ],
+      [
+       "[[K1]] `PATTERN`",
+       "Le pattern de la ligne, 1–16"
+      ],
+      [
+       "[[K2]] `REPEAT`",
+       "Combien de fois, X1–X32"
+      ],
+      [
+       "[[K3]] `AT END`",
+       "`LOOP` recommence, `STOP` s'arrête"
+      ],
+      [
+       "[[K4]] `MOVE`",
+       "La ligne plus haut ou plus bas"
+      ],
+      [
+       "[[OCT+]]",
+       "Une copie de la ligne"
+      ],
+      [
+       "[[OCT-]]",
+       "Supprime la ligne. Maintiens une seconde et elles partent toutes"
+      ],
+      [
+       "[[HOME+SEQ]]",
+       "Annule une suppression, un effacement ou une prise"
+      ]
+     ]
+    },
+    {
+     "pan": "song"
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "short": "Bon à savoir",
+   "h": "Des détails qui sauvent la journée",
+   "b": [
+    {
+     "ticks": [
+      "Il y a un seul morceau par FM-1. [[SAVE]] le garde, et une fois l'instrument arrêté et laissé tranquille, il s'enregistre tout seul.",
+      "Sur les autres pages, [[PLAY]] joue le pattern ou la chaîne, comme avant. Un pattern choisi à la main met fin au morceau et continue de jouer.",
+      "On peut changer les lignes pendant la lecture : les mutes s'entendent tout de suite, un nouveau pattern quand vient son tour.",
+      "Un pattern peut avoir ses propres sons, son mixeur, ses effets et son tempo : les parties d'un morceau sonnent alors différemment. C'est la page `PATTERN`, au troisième appui sur [[HOME]]."
+     ]
+    },
+    {
+     "go": [
+      {
+       "to": "emu",
+       "b": "Essayer dans le navigateur",
+       "main": true
+      },
+      {
+       "to": "sequencer",
+       "b": "Comment se joue un pas"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

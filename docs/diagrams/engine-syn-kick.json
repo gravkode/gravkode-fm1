@@ -3,7 +3,9 @@
   "en": "SYN KICK: a sine whose pitch drops",
   "uk": "SYN KICK: синус, чия висота падає",
   "ru": "SYN KICK: синус, чья высота падает",
-  "es": "SYN KICK: un seno que cae de tono"
+  "es": "SYN KICK: un seno que cae de tono",
+  "fr": "SYN KICK : un sinus dont la hauteur tombe",
+  "de": "SYN KICK: ein Sinus, der in die Tiefe fällt"
  },
  "size": [
   1000,
@@ -465,7 +467,9 @@
     "en": "out",
     "uk": "вихід",
     "ru": "выход",
-    "es": "salida"
+    "es": "salida",
+    "fr": "sortie",
+    "de": "Ausgang"
    },
    "size": 18
   },
@@ -564,7 +568,9 @@
     "en": "pitch falls",
     "uk": "висота падає",
     "ru": "высота падает",
-    "es": "cae el tono"
+    "es": "cae el tono",
+    "fr": "hauteur qui tombe",
+    "de": "Tonhöhe fällt"
    },
    "anchor": "middle",
    "in": "e",
@@ -578,7 +584,9 @@
     "en": "sine",
     "uk": "синус",
     "ru": "синус",
-    "es": "seno"
+    "es": "seno",
+    "fr": "sinus",
+    "de": "Sinus"
    },
    "anchor": "middle",
    "in": "o",
@@ -592,7 +600,9 @@
     "en": "fades",
     "uk": "згасає",
     "ru": "затухает",
-    "es": "se apaga"
+    "es": "se apaga",
+    "fr": "s'éteint",
+    "de": "klingt aus"
    },
    "anchor": "middle",
    "in": "v",
@@ -606,7 +616,9 @@
     "en": "takes off the top",
     "uk": "знімає верх",
     "ru": "снимает верх",
-    "es": "quita los agudos"
+    "es": "quita los agudos",
+    "fr": "enlève les aigus",
+    "de": "nimmt die Höhen"
    },
    "anchor": "middle",
    "in": "t",

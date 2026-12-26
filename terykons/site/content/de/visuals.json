@@ -1,0 +1,104 @@
+{
+ "title": "Visuals für den FM-1",
+ "seo": "Visuals für den Synthesizer M-VAVE FM-1, im Browser",
+ "description": "Fünf Szenen im Vollbild, gezeichnet von den Noten des FM-1: Halden, Schacht, Kohlenstaub, Farn und Oszilloskop. Chrome oder Edge, USB-Kabel, Beamer.",
+ "lead": "Fünf Szenen fürs Vollbild oder den Beamer. Die Noten des FM-1 zeichnen sie, und jede Spur bewegt etwas Eigenes. Kein Synth zur Hand? Spiel einen Song aus der Firmware ab.",
+ "ui": {
+  "midi": "FM-1 verbinden",
+  "pick": "Ein Song ohne den Synth",
+  "mono": "Bernstein",
+  "full": "Vollbild",
+  "play": "Abspielen",
+  "pause": "Pause",
+  "auto": "Auto-Wechsel",
+  "scenes": "Szenen",
+  "ok": "Der FM-1 ist verbunden. Drück PLAY oder spiel auf seinen Tasten.",
+  "none": "Kein FM-1 in Sicht. Schließ ihn über USB an, die Seite findet ihn von selbst.",
+  "no": "Dieser Browser hat kein MIDI. Öffne die Seite in Chrome oder Edge.",
+  "denied": "Der Browser darf MIDI nicht benutzen. Erlaube es für diese Seite in den Website-Einstellungen.",
+  "bad": "Der Song wurde nicht geladen.",
+  "gl": "Diese Szenen brauchen WebGL 2, und der Browser gibt es nicht her."
+ },
+ "how": {
+  "h": "Den FM-1 verbinden",
+  "steps": [
+   "Verbinde den FM-1 mit dem Computer, über ein USB-Kabel, das Daten überträgt und nicht nur Strom.",
+   "Öffne diese Seite in Chrome oder Edge, klick auf „FM-1 verbinden“ und erlaube MIDI.",
+   "Zieh das Fenster auf den Beamer, klick auf „Vollbild“ und starte mit [[PLAY]] ein Pattern."
+  ],
+  "t": [
+   "Die Seite hört auf MIDI: Noten, Tempo, Start und Stopp. Ton nimmt sie keinen, der geht also dorthin, wo du ihn hingeschickt hast.",
+   "Die Spuren gehören auf die Kanäle 1 bis 8 und `CLOCK` auf `OUT` oder `IN+OUT`. Ein neuer FM-1 ist so eingestellt; nachsehen kannst du es in [[GLO]] auf der Seite `MIDI`.",
+   "Die Songs aus der Firmware spielen auch ohne den Synth, in jedem Browser mit WebGL 2."
+  ]
+ },
+ "scenes": {
+  "h": "Fünf Szenen",
+  "t": "Drück auf ein Bild, und seine Szene geht an.",
+  "list": [
+   {
+    "id": "flight",
+    "name": "Flug über die Halden",
+    "t": "Ein See bei Nacht, und an seinen Ufern eine Halde für jede Spur. Eine Note läuft als Licht die Hänge hinunter, der Bass wiegt das Wasser, die Kick schickt eine Welle durch den Boden. Wenn die Kick aussetzt, steigt die Kamera über die Halden.",
+    "alt": "Halden in verschiedenen Farben über einem nächtlichen See, am Himmel ein gelbes Band und der Mond"
+   },
+   {
+    "id": "shaft",
+    "name": "Fahrt in den Schacht",
+    "t": "Der Förderkorb fährt hinunter, und auf jedem Schlag zieht ein Kohleflöz vorbei. Eine Note brennt in den Rissen des Flözes ihrer Spur, der Bass läuft die Seile entlang, die Hi-Hats schlagen Funken. Ohne die Kick bewegt sich der Korb kaum.",
+    "alt": "Blick in einen Schacht hinunter: Zwischen Stahlträgern und Seilen glühen Kohleflöze in ihren Rissen"
+   },
+   {
+    "id": "dust",
+    "name": "Kohlenstaub",
+    "t": "Acht Brocken Anthrazit im Licht zweier Lampen, einer für jede Spur. Eine Note glüht in den Rissen ihres Brockens und schlägt den Staub von ihm ab. Ohne die Kick setzt sich der Staub zu einer Halde, und die Kick wirbelt ihn wieder auf.",
+    "alt": "Anthrazitbrocken mit farbigem Licht in den Rissen, ringsum Kohlenstaub"
+   },
+   {
+    "id": "fern",
+    "name": "Farn",
+    "t": "Kohle war einmal ein Wald, und darin wuchsen Farne. Eine Kugel aus ihren Wedeln hängt im Dunkeln: Eine Note läuft als Licht von der Wurzel bis zur Spitze, der Bass dreht die Kugel. Die Kick öffnet die Wedel, ohne sie rollen sie sich ein.",
+    "alt": "Eine Kugel aus feinen Farnwedeln in verschiedenen Farben im Dunkeln, ringsum leuchtende Sporen"
+   },
+   {
+    "id": "scope",
+    "name": "Oszilloskop",
+    "t": "Ein weißes Blatt, auf das die Noten mit Tinte zeichnen. Zwei Noten zusammen ergeben eine Figur: Die Oktave hat drei Blütenblätter, die Quinte fünf. Die Kick schwingt die Linie zu einer Glocke auf. Wenn sie aussetzt, siehst du die ganzen zehn Sekunden von der Seite.",
+    "alt": "Eine Figur aus Tintenpunkten auf hellem Papier, in der Ecke das Verhältnis der Noten und ihre Frequenzen"
+   }
+  ]
+ },
+ "keys": {
+  "h": "Tasten am Computer",
+  "list": [
+   [
+    "← →",
+    "Eine andere Szene. Sie wechselt auf dem ersten Schlag eines Takts."
+   ],
+   [
+    "A",
+    "Die Szenen wechseln von selbst: alle 16 Takte oder mit der Kick, die nach einem Break zurückkommt."
+   ],
+   [
+    "1–6",
+    "Die Songs aus der Firmware."
+   ],
+   [
+    "Leertaste",
+    "Pause, solange ein Song spielt."
+   ],
+   [
+    "M",
+    "Das ganze Bild in Bernstein."
+   ],
+   [
+    "F",
+    "Vollbild."
+   ]
+  ]
+ },
+ "light": {
+  "h": "Das Licht blitzt",
+  "t": "Das Bild blitzt mit der Kick und den Hi-Hats. Wenn dir flackerndes Licht nicht bekommt, starte hier keine Musik. Reduzierte Bewegung in deinen Systemeinstellungen beruhigt die Kamera, das Licht nicht. Das Oszilloskop ist die ganze Zeit weiß und im dunklen Raum sehr hell."
+ }
+}

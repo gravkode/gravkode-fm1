@@ -222,6 +222,76 @@
     "Lleva la cuenta: en un patrón caben 16 sonidos distintos. El mismo preset en tres pasos ocupa un solo sitio."
    ],
    "takes": {"result": "Un sonido para cada paso", "one": "Los mismos pasos, un solo sonido"}
+  },
+  "fr": {
+   "title": "Un autre son à chaque pas",
+   "short": "Une batterie entière sur une seule piste, et de la FM qui grince au milieu de la basse : un pas peut avoir son propre preset.",
+   "goal": "Monter un break haché avec kick, caisse claire, charlestons et notes fantômes sur [[D1]] seule, puis glisser un son étranger au milieu de la basse.",
+   "lead": "Les vieux samplers découpaient un break de batterie en tranches et les jouaient avec une seule voix : chaque coup coupait la fin du précédent. C'est de là que vient ce son nerveux, haché. Ici, tu peux faire pareil : une piste, une voix, et un preset qui change à chaque pas.",
+   "result": "150 BPM, une piste de batterie et une piste de basse. On entend une batterie de quatre instruments et une basse qui, deux fois par mesure, parle avec la voix d'un autre. Six pistes sont encore vides.",
+   "steps": {
+    "gun": {
+     "h": "Douze kicks",
+     "t": "Mets `UKRAINSK` sur douze pas sur seize, tous sauf 2, 4, 6 et 14. On dirait un marteau-piqueur. Pas d'inquiétude : ce qui compte ici, ce sont les places plus que les kicks. On va les rhabiller."
+    },
+    "snare": {
+     "h": "Une caisse claire pour un kick",
+     "t": "Maintiens le pas 5 et tourne [[PRESET]]. Une liste de tous les presets de batterie s'ouvre, et ton choix ne va qu'à ce pas. `I YALTA` sur 5, la même sur 13. Le marteau ressemble déjà à un beat."
+    },
+    "hats": {
+     "h": "Du métal",
+     "t": "La liste tourne aussi dans l'autre sens, au-delà de `OWN SOUND`, le son propre de la piste. Onze crans à gauche, et `I KAMIANKA` s'installe au pas 7. Copie le pas et colle-le sur 9 et 15 : le son voyage avec lui."
+    },
+    "ghosts": {
+     "h": "Notes fantômes",
+     "t": "Sur 8, mets `W MARINKA`, une autre caisse claire, et descends sa vélocité à 50. Des copies vont sur 10 et 16. La piste contient maintenant quatre sons, et chaque nouveau coup coupe la queue du précédent, puisqu'il n'y a qu'une voix. C'est ça qui fait d'un break un break."
+    },
+    "mix": {"h": "Du poids", "t": "`DRIVE` 40, `GAIN` +10. La saturation colle ensemble des presets différents, comme s'ils sortaient du même disque."},
+    "bass": {"h": "La basse entre les coups", "t": "`I MAIORSK`, fa sur 1 et 3, la bémol sur 8, mi bémol sur 11. Après le onze, il y a un trou jusqu'à la fin de la mesure. C'est là qu'on va emménager."},
+    "stab": {
+     "h": "La voix d'un autre",
+     "t": "Sur 6 et 14, juste après la caisse claire, pose un do plus d'une octave au-dessus. Descends sa vélocité à 80 et donne au pas `I HRODIVKA` : un tout autre moteur, de la FM à la place du modèle analogique. C'est une seule piste, et on dirait que quelqu'un est entré pendant que la basse jouait."
+    },
+    "save": {"h": "Sauvegarde", "t": "Les sons des pas sont écrits dans le pattern, à côté des notes."}
+   },
+   "mistakes": ["Tous les kicks ont changé d'un coup : tu as tourné [[PRESET]] sans maintenir un pas. L'écran affichait `PRESET W LYMAN` alors qu'il aurait dû afficher `STEP 5` et un nom.", "Un pas est gâché et tu ne sais plus quel preset s'y trouvait. [[EDIT]] avec une touche blanche lui rend le son de la piste : `LOCKS CLEARED 5`.", "Les queues sont coupées et tu veux une longue cymbale. Sur cette piste, ça n'arrivera pas : mets la cymbale sur [[D4]], qui a sa propre voix."],
+   "more": ["Sans rien maintenir, tourne [[PRESET]] sur [[D1]] jusqu'à `I LYMAN`. Les kicks changent, et la caisse claire, les charlestons et les notes fantômes restent eux-mêmes.", "Donne une autre caisse claire au pas treize : encore cinq crans à droite, `C MARINKA`. Deux temps, deux caisses claires, et la mesure cesse d'être carrée.", "Tiens les comptes : un pattern a de la place pour 16 sons différents. Le même preset sur trois pas n'occupe qu'une place."],
+   "takes": {"result": "Un son pour chaque pas", "one": "Les mêmes pas, un seul son"}
+  },
+  "de": {
+   "title": "Eigene Sounds pro Step",
+   "short": "Ein ganzes Drumkit auf einer Spur, und mitten im Basslauf knirscht FM: Ein Step kann sein eigenes Preset haben.",
+   "goal": "Einen zerhackten Break aus Kick, Snare, Hats und Ghost Notes allein auf [[D1]] bauen und dann mitten in den Bass einen fremden Sound setzen.",
+   "lead": "Alte Sampler haben einen Drum-Break in Scheiben geschnitten und mit einer einzigen Stimme abgespielt, also hat jeder Hit den vorigen abgewürgt. Daher kommt dieser nervöse, zerhackte Klang. Hier geht das genauso: eine Spur, eine Stimme und ein Preset, das auf jedem Step wechselt.",
+   "result": "150 BPM, eine Drum-Spur und eine Bassspur. Du hörst ein Kit aus vier Instrumenten und einen Bass, der zweimal pro Takt mit fremder Stimme spricht. Sechs Spuren sind noch leer.",
+   "steps": {
+    "gun": {
+     "h": "Zwölf Kicks",
+     "t": "Setz `UKRAINSK` auf zwölf von sechzehn Steps, auf alle außer 2, 4, 6 und 14. Das klingt nach Presslufthammer. Keine Sorge: Auf die Kicks kommt es hier nicht an, nur auf die Plätze, auf denen sie stehen. Gleich verkleiden wir sie."
+    },
+    "snare": {
+     "h": "Eine Snare statt einer Kick",
+     "t": "Halte Step 5 und dreh [[PRESET]]. Eine Liste mit allen Drum-Presets geht auf, und was du auswählst, bekommt nur dieser Step. `I YALTA` auf 5, dasselbe auf 13. Der Hammer klingt schon fast nach einem Beat."
+    },
+    "hats": {
+     "h": "Metall",
+     "t": "Die Liste läuft auch in die andere Richtung, an `OWN SOUND` vorbei, das ist der eigene Sound der Spur. Elf Klicks nach links, und auf Step 7 sitzt `I KAMIANKA`. Kopier den Step und füg ihn auf 9 und 15 ein: Der Sound reist mit."
+    },
+    "ghosts": {
+     "h": "Ghost Notes",
+     "t": "Auf die 8 kommt `W MARINKA`, eine andere Snare, mit der Velocity runter auf 50. Kopien gehen auf 10 und 16. Jetzt liegen vier Sounds auf der Spur, und jeder neue Hit schneidet dem vorigen den Ausklang ab, weil es nur eine Stimme gibt. Genau das macht einen Break zum Break."
+    },
+    "mix": {"h": "Gewicht", "t": "`DRIVE` 40, `GAIN` +10. Der Drive klebt die verschiedenen Presets zusammen, als kämen sie von derselben Platte."},
+    "bass": {"h": "Bass zwischen den Hits", "t": "`I MAIORSK`, F auf 1 und 3, As auf 8, Es auf 11. Nach der Elf klafft ein Loch bis zum Ende des Takts. Da ziehen wir jetzt ein."},
+    "stab": {
+     "h": "Eine fremde Stimme",
+     "t": "Auf 6 und 14, direkt nach der Snare, setzt du ein C, mehr als eine Oktave höher. Nimm die Velocity auf 80 zurück und gib dem Step `I HRODIVKA`: eine ganz andere Engine, FM statt des analogen Modells. Es ist eine einzige Spur, und es klingt, als wäre beim Bass jemand zur Tür hereingekommen."
+    },
+    "save": {"h": "Speichern", "t": "Die Sounds der Steps stehen im Pattern, gleich neben den Noten."}
+   },
+   "mistakes": ["Alle Kicks haben sich auf einmal geändert: Du hast [[PRESET]] gedreht, ohne einen Step zu halten. Auf dem Display stand `PRESET W LYMAN`, und dort hätten `STEP 5` und ein Name stehen sollen.", "Ein Step ist verdorben, und du weißt nicht, welches Preset dort war. [[EDIT]] mit einer weißen Taste gibt ihm den Sound der Spur zurück: `LOCKS CLEARED 5`.", "Der Ausklang ist abgeschnitten, und du willst ein langes Becken. Auf dieser Spur wird das nichts: Setz das Becken auf [[D4]], die hat ihre eigene Stimme."],
+   "more": ["Dreh [[PRESET]] auf [[D1]], ohne etwas zu halten, bis `I LYMAN`. Die Kicks ändern sich, Snare, Hats und Ghost Notes bleiben, was sie sind.", "Gib Step dreizehn eine andere Snare: noch fünf Klicks nach rechts, `C MARINKA`. Zwei Backbeats, zwei Snares, und der Takt verliert seine Ecken.", "Zähl mit: In ein Pattern passen 16 verschiedene Sounds. Dasselbe Preset auf drei Steps belegt einen Platz."],
+   "takes": {"result": "Ein Sound für jeden Step", "one": "Dieselben Steps, ein Sound"}
   }
  }
 }

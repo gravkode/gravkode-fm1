@@ -191,6 +191,78 @@
    "mistakes": ["La pantalla dice `UNISON 3, VOICES MONO` y nada ha engordado. No hay voces: primero `VOICES` 3 en [[GLO]].", "El bajo pasea de un lado a otro. `SPREAD` está en la pista equivocada, o el `HP` del riff sigue apagado.", "El sonido va borracho. `DETUNE` por encima de 70 es un coro que no se ha puesto de acuerdo. Vuelve a 50."],
    "more": ["¿No quedan voces libres? `WIDTH` 60 en la página `PAN` ensancha también una sola voz, y en mono desaparece sin dejar rastro.", "`DETUNE` 75: unos 28 cents. Demasiado para un riff, perfecto para un pad largo.", "Baja `SPREAD` a 40. Muchas veces basta, y queda más peso en el centro."],
    "takes": {"narrow": "Una voz", "wide": "Tres voces, `SPREAD` 100", "result": "Después de la lección"}
+  },
+  "fr": {
+   "title": "Un synthé stéréo bien large",
+   "short": "Trois voix sur une seule note, écartées sur les côtés, avec le grave au milieu. Et un test de ce qu'il en reste en mono.",
+   "goal": "Tirer d'une seule note un synthé large avec `WAVETABLE`, sans casser ni la basse ni le son en mono.",
+   "lead": "Un son large est facile à faire et tout aussi facile à gâcher. Au casque, il t'enveloppe la tête, et dans un club à un seul caisson, la basse tombe en morceaux. On met donc de la largeur là où elle marche, dans le médium et les aigus, et on l'enlève là où elle fait du mal.",
+   "result": "Un riff en si mineur se dresse comme un mur, d'un bord à l'autre. Le kick et la basse frappent en plein centre. En mono, tout le mix ne perd que 0,7 dB, et pas une note ne disparaît.",
+   "steps": {
+    "floor": {"h": "Le centre", "t": "D'abord, ce sur quoi le mur va s'appuyer. La basse `I MAIORSK` sur si, 62 Hz, le kick `I HIRNYK`, un charleston à contretemps. Tous au milieu, et ils y restent."},
+    "wave": {
+     "h": "Une onde riche",
+     "t": "`WAVETABLE`, `ROW` 30, `COLUMN` 90. Cette onde a des harmoniques jusqu'à cinq kilohertz. C'est important : désaccorder un sinus ne sert presque à rien, il n'a pas de quoi se distinguer de son voisin."
+    },
+    "riff": {"h": "Le riff", "t": "Si, ré, si, fa dièse, la. `ATTACK` 0 et `RELEASE` 400, pour que les notes se touchent. Retiens comment ça sonne maintenant : dense, égal, tout en un point."},
+    "voices": {"h": "D'où viennent les voix", "t": "Le FM-1 a quatre voix pour ses quatre pistes de synthé. `S3` et `S4` se taisent, alors coupe-les et donne leurs voix à `S1`. Elle en a maintenant trois."},
+    "unison": {
+     "h": "À trois sur une note",
+     "t": "`UNISON` 3 : les trois voix jouent la même note, un peu désaccordées entre elles. `DETUNE` 50 les écarte d'environ 12 cents, et le son se met à remuer lentement. C'est épais, mais encore au milieu."
+    },
+    "spread": {
+     "h": "Écarter",
+     "t": "`SPREAD` 100 : une voix reste au centre, deux partent sur les bords. L'oreille gauche et l'oreille droite entendent des choses différentes, et la largeur, ce n'est rien d'autre. Un seul ennui : les graves sont partis avec les aigus, et ceux de ce riff commencent à 110 Hz."
+    },
+    "bottom": {
+     "h": "Le grave revient au centre",
+     "t": "Le `FILTER` de la piste sur `HP` 173. Ce qui est en dessous, c'est la basse qui le tient maintenant, et elle est seule et au centre. `VOL` 75 aussi : le mur n'a pas à crier plus fort que le kick."
+    },
+    "mono": {
+     "h": "Le test du mono",
+     "t": "Mets `SPREAD` à 0. C'est à peu près ce qu'entend quelqu'un qui n'a qu'une enceinte : les mêmes notes, le même timbre, sans les côtés. Si le riff tient debout comme ça, la largeur est honnête. Alors reviens à 100."
+    },
+    "save": {"h": "Niveau et sauvegarde", "t": "`GAIN` +6, arrête, sauvegarde."}
+   },
+   "mistakes": ["L'écran dit `UNISON 3, VOICES MONO` et rien n'a épaissi. Il n'y a pas de voix : d'abord `VOICES` 3 dans [[GLO]].", "La basse se promène d'un côté à l'autre. `SPREAD` est sur la mauvaise piste, ou le `HP` du riff est encore désactivé.", "Le son a trop bu. `DETUNE` au-dessus de 70, c'est une chorale qui ne s'est pas mise d'accord. Reviens à 50."],
+   "more": ["Plus de voix libres ? `WIDTH` 60 sur la page `PAN` élargit même une voix seule, et en mono l'effet disparaît sans laisser de trace.", "`DETUNE` 75 : environ 28 cents. Trop pour un riff, juste bien pour une longue nappe.", "Descends `SPREAD` à 40. Souvent ça suffit, et il reste plus de poids au centre."],
+   "takes": {"narrow": "Une voix", "wide": "Trois voix, `SPREAD` 100", "result": "Après la leçon"}
+  },
+  "de": {
+   "title": "Ein breiter Stereo-Synth",
+   "short": "Drei Stimmen auf einem Ton, nach außen gerückt, die Tiefen in der Mitte. Und eine Probe, was in Mono davon bleibt.",
+   "goal": "Mit `WAVETABLE` aus einzelnen Noten einen breiten Synth bauen, ohne den Bass oder den Klang in Mono kaputt zu machen.",
+   "lead": "Ein breiter Sound ist leicht gemacht und genauso leicht ruiniert. Im Kopfhörer legt er sich dir um den Kopf, im Club mit einem einzigen Sub fällt der Bass auseinander. Also geben wir Breite dorthin, wo sie etwas bringt, in die Mitten und Höhen, und nehmen sie dort weg, wo sie schadet.",
+   "result": "Ein Riff in h-Moll steht wie eine Wand von Rand zu Rand. Kick und Bass schlagen genau aus der Mitte. In Mono ist der ganze Mix nur 0,7 dB leiser, und keine einzige Note verschwindet.",
+   "steps": {
+    "floor": {"h": "Die Mitte", "t": "Zuerst das, woran sich die Wand anlehnt. Der Bass `I MAIORSK` auf H, 62 Hz, die Kick `I HIRNYK`, eine Hi-Hat auf dem Offbeat. Alle in der Mitte, und dort bleiben sie."},
+    "wave": {
+     "h": "Eine reiche Welle",
+     "t": "`WAVETABLE`, `ROW` 30, `COLUMN` 90. Diese Welle hat Obertöne bis fünf Kilohertz. Das ist wichtig: Einen Sinus zu verstimmen bringt fast nichts, er hat nichts, worin er sich unterscheiden könnte."
+    },
+    "riff": {"h": "Das Riff", "t": "H, D, H, Fis, A. `ATTACK` 0 und `RELEASE` 400, damit sich die Noten berühren. Merk dir, wie es jetzt ist: dicht, gleichmäßig, alles in einem Punkt."},
+    "voices": {"h": "Woher die Stimmen kommen", "t": "Der FM-1 hat vier Stimmen für seine vier Synth-Spuren. `S3` und `S4` sind stumm, also schalt sie aus und gib ihre Stimmen `S1`. Jetzt hat die Spur drei."},
+    "unison": {
+     "h": "Drei auf einem Ton",
+     "t": "`UNISON` 3: Alle drei Stimmen spielen denselben Ton, ein wenig auseinander. `DETUNE` 50 rückt sie etwa 12 Cent voneinander weg, und der Sound kommt langsam in Bewegung. Dick, aber noch in der Mitte."
+    },
+    "spread": {
+     "h": "Auseinander",
+     "t": "`SPREAD` 100: Eine Stimme bleibt in der Mitte, zwei gehen an die Ränder. Das linke Ohr hört etwas anderes als das rechte, mehr ist Breite nicht. Eins ist schlecht: Mit den Höhen sind auch die Tiefen gewandert, und dieses Riff fängt bei 110 Hz an."
+    },
+    "bottom": {
+     "h": "Die Tiefen zurück in die Mitte",
+     "t": "Der `FILTER` der Spur auf `HP` 173. Was darunter liegt, hält jetzt der Bass, eine einzelne Stimme genau in der Mitte. Dazu `VOL` 75, denn die Wand muss die Kick nicht überschreien."
+    },
+    "mono": {
+     "h": "Die Mono-Probe",
+     "t": "Dreh `SPREAD` auf 0. So ungefähr hört es jemand mit einem einzigen Lautsprecher: dieselben Noten, derselbe Klang, nur ohne die Seiten. Trägt das Riff auch so, ist die Breite ehrlich. Dann geh zurück auf 100."
+    },
+    "save": {"h": "Pegel und speichern", "t": "`GAIN` +6, stoppen, speichern."}
+   },
+   "mistakes": ["Auf dem Display steht `UNISON 3, VOICES MONO`, und nichts ist dicker geworden. Es fehlen Stimmen: zuerst `VOICES` 3 in [[GLO]].", "Der Bass wandert von Seite zu Seite. `SPREAD` liegt auf der falschen Spur, oder der `HP` des Riffs ist noch aus.", "Der Sound ist betrunken. `DETUNE` über 70 ist ein Chor, der sich nicht einigen konnte. Geh zurück auf 50."],
+   "more": ["Keine Stimmen frei? `WIDTH` 60 auf der Seite `PAN` macht auch eine einzelne Stimme breiter, und in Mono verschwindet das spurlos.", "`DETUNE` 75: etwa 28 Cent. Für ein Riff zu viel, für ein langes Pad genau richtig.", "Dreh `SPREAD` auf 40 herunter. Oft reicht das, und in der Mitte bleibt mehr Gewicht."],
+   "takes": {"narrow": "Eine Stimme", "wide": "Drei Stimmen, `SPREAD` 100", "result": "Nach der Lektion"}
   }
  }
 }

@@ -3,7 +3,9 @@
   "en": "HI-HAT: six squares cut to a band",
   "uk": "HI-HAT: шість квадратів, обрізаних до смуги",
   "ru": "HI-HAT: шесть квадратов, обрезанных до полосы",
-  "es": "HI-HAT: seis cuadradas en una banda"
+  "es": "HI-HAT: seis cuadradas en una banda",
+  "fr": "HI-HAT : six carrés réduits à une bande",
+  "de": "HI-HAT: sechs Rechtecke, auf ein Band beschnitten"
  },
  "size": [
   1000,
@@ -177,7 +179,9 @@
     "en": "out",
     "uk": "вихід",
     "ru": "выход",
-    "es": "salida"
+    "es": "salida",
+    "fr": "sortie",
+    "de": "Ausgang"
    },
    "size": 18
   },
@@ -260,7 +264,9 @@
     "en": "6 square waves",
     "uk": "6 квадратів",
     "ru": "6 квадратов",
-    "es": "6 cuadradas"
+    "es": "6 cuadradas",
+    "fr": "6 ondes carrées",
+    "de": "6 Rechtecke"
    },
    "anchor": "middle",
    "in": "q",
@@ -274,7 +280,9 @@
     "en": "band and high-pass",
     "uk": "смуга й зріз низів",
     "ru": "полоса и срез низа",
-    "es": "banda y paso alto"
+    "es": "banda y paso alto",
+    "fr": "bande et passe-haut",
+    "de": "Band- und Hochpass"
    },
    "anchor": "middle",
    "in": "b",
@@ -288,7 +296,9 @@
     "en": "noise mixed in",
     "uk": "домішок шуму",
     "ru": "примесь шума",
-    "es": "mezcla de ruido"
+    "es": "mezcla de ruido",
+    "fr": "ajout de bruit",
+    "de": "Rauschen dazu"
    },
    "anchor": "middle",
    "in": "n",
@@ -302,7 +312,9 @@
     "en": "fades",
     "uk": "згасає",
     "ru": "затухает",
-    "es": "se apaga"
+    "es": "se apaga",
+    "fr": "s'éteint",
+    "de": "klingt aus"
    },
    "anchor": "middle",
    "in": "v",

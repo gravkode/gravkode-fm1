@@ -200,6 +200,93 @@
    "mistakes": ["Giras `VOICES` y la FM-1 dice `NO VOICE FREE`. Primero libera una voz en una pista que no suene: `S2`, `VOICES` `OFF`.", "El ruido se ha vuelto un sonido aparte, como lluvia tras la ventana. Baja `VOL` a 60: el aire solo debe notarse cuando lo quitas.", "La sala zumba y los acordes se pegan. Baja `TIME` y deja `CUTOFF` y el movimiento como están."],
    "more": ["Una pareja más oscura: pon sol en la segunda nota en lugar de si bemol y devuélvele `CHORD` 50. Los dos acordes son menores y ya no queda luz.", "`TIME` 100: para el patrón y la sala seguirá sosteniendo el acorde ella sola un buen rato. Un buen final para un tema.", "Pon debajo del pad el bombo de la lección 11, una vez por compás. Sale una introducción con la que puede empezar un techno."],
    "takes": {"raw": "Una voz, sin espacio", "noair": "Sin aire", "result": "Con aire"}
+  },
+  "fr": {
+   "title": "Une nappe ambient pleine d'air",
+   "short": "Deux accords qui fondent l'un dans l'autre, une salle sombre, un plancher stable en dessous et de l'air fait de bruit.",
+   "goal": "Faire avec le moteur `STRING MCH` une nappe qui respire sans trous, et apprendre à ajouter l'air comme une couche à part au lieu d'ouvrir le filtre.",
+   "lead": "Une nappe se gâche de deux façons : on la laisse trop claire, ou on la noie dans la réverbe. L'espace vient d'ailleurs. On garde le médium sombre, on confie le grave à une seule note et on prend les aigus dans un bruit discret. Quand il y a de la place entre les couches, l'oreille dessine la pièce toute seule.",
+   "result": "Un accord de ré mineur devient si bémol majeur au bout de deux mesures, et on n'entend pas la couture. En bas tient une note stable, en haut l'air bruisse à peine, et après [[PLAY]] la salle sonne encore quelques secondes.",
+   "steps": {
+    "chord": {
+     "h": "Un accord sur une touche",
+     "t": "Le moteur `STRING MCH` est une string machine des années soixante-dix : une touche donne tout un accord. `CHORD` 50 est un mineur neuvième. Tiens le ré : le son est râpeux et arrive d'un coup, comme un orgue. Ce n'est pas encore une nappe."
+    },
+    "slow": {"h": "Des bords lents", "t": "`ATTACK` 1000 ms, et l'accord monte au lieu de s'allumer. `RELEASE` 2800, pour qu'il mette longtemps à partir. Lâche la touche et écoute la queue jusqu'au bout."},
+    "two": {
+     "h": "Deux accords",
+     "t": "Le deuxième accord prend si bémol, et un verrou, `CHORD` 76, en fait un majeur neuvième. Il partage quatre notes sur cinq avec le premier, d'où un changement tout en douceur. `SPEED` 1/4 étire seize pas sur quatre mesures, et chaque accord en tient deux. Maintenant, écoute la couture elle-même : il y a un trou."
+    },
+    "overlap": {
+     "h": "Une deuxième voix",
+     "t": "Le trou vient de ce qu'il n'y a qu'une voix : la nouvelle note coupe l'ancienne et repart du silence, 15 dB plus bas. Les synthés ont quatre voix en tout, et elles sont toutes distribuées. Prends-en une à `S2` et donne-la à la première piste. L'ancien accord fond maintenant pendant que le nouveau grandit."
+    },
+    "dark": {
+     "h": "Un médium sombre",
+     "t": "`CUTOFF` 1.2K place la nappe derrière le mix. Pour qu'elle ne reste pas figée, le LFO bouge lentement le filtre : `LFO RATE` 1, quatre secondes par onde, `LFO DEPTH` 20. La bonne dose de mouvement, c'est celle qu'on ne remarque qu'en la coupant."
+    },
+    "hall": {
+     "h": "La salle",
+     "t": "`AMOUNT` 45 et `TIME` 70. Au-dessus de soixante, `AMOUNT` n'ajoute presque rien, il mange seulement la clarté. `GAIN` +7 sur le master ramène le niveau : une nappe est discrète par nature."
+    },
+    "floor": {
+     "h": "Le plancher",
+     "t": "La page `SUB`, `LEVEL` 60. Sous l'accord apparaît une seule note propre, 73 Hz sous le ré et 58 sous le si bémol. En plein centre, sans chorus : la salle coupe d'elle-même tout ce qui est sous 78 Hz, donc le grave reste sec."
+    },
+    "air": {
+     "h": "L'air",
+     "t": "On a envie d'ouvrir le filtre de la nappe, mais avec l'air sortiraient aussi toutes les cordes râpeuses. Prends plutôt du bruit. `S4` reçoit une seule note pour tout le pattern et le moteur `NOISE` : `CLOCK` et `FILTER` à 100, un filtre `BP` à 7.0K, `VOL` 80. Seul, on l'entend à peine ; sans lui, la nappe se referme."
+    },
+    "save": {"h": "Sauvegarde", "t": "Arrête, écoute la queue jusqu'au silence, sauvegarde."}
+   },
+   "mistakes": ["Tu tournes `VOICES` et le FM-1 dit `NO VOICE FREE`. Libère d'abord une voix sur une piste qui se tait : `S2`, `VOICES` `OFF`.", "Le bruit est devenu un son à part, comme la pluie derrière la vitre. Descends `VOL` à 60 : l'air ne doit se remarquer que quand on l'enlève.", "La salle bourdonne et les accords se collent. Baisse `TIME`, et laisse `CUTOFF` et le mouvement comme ils sont."],
+   "more": ["Un couple plus sombre : donne à la deuxième note un sol au lieu du si bémol et remets son `CHORD` à 50. Les deux accords sont mineurs, et il n'y a plus de lumière.", "`TIME` 100 : arrête le pattern, et la salle tient encore l'accord toute seule un long moment. Une bonne fin de morceau.", "Mets sous la nappe le kick de la leçon 11, une fois par mesure. Voilà une intro sur laquelle une techno pourrait démarrer."],
+   "takes": {"raw": "Une voix, sans espace", "noair": "Sans l'air", "result": "Avec l'air"}
+  },
+  "de": {
+   "title": "Ein Ambient-Pad voller Luft",
+   "short": "Zwei Akkorde, die ineinander schmelzen, eine dunkle Halle, darunter ein gerader Boden und Luft aus Rauschen.",
+   "goal": "Mit der Engine `STRING MCH` ein Pad bauen, das ohne Lücken atmet, und lernen, Luft als eigene Schicht dazuzugeben, statt den Filter zu öffnen.",
+   "lead": "Ein Pad verdirbt man auf zwei Arten: Man lässt es hell, oder man ertränkt es im Hall. Weite kommt von etwas anderem. Wir halten die Mitte dunkel, geben das Fundament einem einzelnen Ton und holen die Höhen aus leisem Rauschen. Ist zwischen den Schichten Platz, malt sich das Ohr den Raum von selbst.",
+   "result": "Nach zwei Takten wird aus dem d-Moll-Akkord B-Dur, und die Naht hörst du nicht. Unten steht ein gleichmäßiger Ton, oben raschelt leise Luft, und nach [[PLAY]] klingt die Halle noch ein paar Sekunden weiter.",
+   "steps": {
+    "chord": {
+     "h": "Ein Akkord aus einer Taste",
+     "t": "Die Engine `STRING MCH` ist eine String Machine aus den Siebzigern: Eine Taste gibt einen ganzen Akkord. `CHORD` 50 ist Moll mit None. Halte D: Der Sound ist scharf und sofort da, wie eine Orgel. Noch kein Pad."
+    },
+    "slow": {
+     "h": "Langsame Ränder",
+     "t": "`ATTACK` 1000 ms, und der Akkord steigt an, wo er vorher einfach anging. `RELEASE` 2800, damit er sich mit dem Gehen Zeit lässt. Lass die Taste los und hör den Ausklang bis zum Ende."
+    },
+    "two": {
+     "h": "Zwei Akkorde",
+     "t": "Der zweite Akkord nimmt B, und ein Lock, `CHORD` 76, macht daraus Dur mit None. Vier von fünf Tönen teilt er mit dem ersten, deshalb ist der Wechsel weich. `SPEED` 1/4 streckt sechzehn Steps über vier Takte, jeder Akkord hält zwei davon. Jetzt hör auf die Naht selbst: Da ist ein Loch."
+    },
+    "overlap": {
+     "h": "Eine zweite Stimme",
+     "t": "Das Loch kommt daher, dass es nur eine Stimme gibt: Die neue Note schneidet die alte ab und beginnt in der Stille, 15 dB tiefer. Die Synths haben zusammen vier Stimmen, und alle sind vergeben. Nimm `S2` eine weg und gib sie der ersten Spur. Jetzt schmilzt der alte Akkord, während der neue wächst."
+    },
+    "dark": {
+     "h": "Eine dunkle Mitte",
+     "t": "`CUTOFF` 1.2K stellt das Pad hinter den Mix. Damit es nicht stillsteht, bewegt der LFO langsam den Filter: `LFO RATE` 1, vier Sekunden pro Welle, `LFO DEPTH` 20. Genau richtig ist die Bewegung, wenn du sie erst bemerkst, sobald du sie ausschaltest."
+    },
+    "hall": {
+     "h": "Die Halle",
+     "t": "`AMOUNT` 45 und `TIME` 70. Über sechzig bringt `AMOUNT` fast nichts mehr, es frisst nur die Klarheit. `GAIN` +7 auf dem Master holt den Pegel zurück: Ein Pad ist von Natur aus leise."
+    },
+    "floor": {
+     "h": "Der Boden",
+     "t": "Die Seite `SUB`, `LEVEL` 60. Unter dem Akkord erscheint ein einzelner sauberer Ton, 73 Hz unter D und 58 unter B. Genau in der Mitte, ohne Chorus: Die Halle schneidet selbst alles unter 78 Hz ab, das Fundament bleibt also trocken."
+    },
+    "air": {
+     "h": "Die Luft",
+     "t": "Es juckt dich, den Filter des Pads zu öffnen, aber mit der Luft kämen auch alle scharfen Streicher heraus. Nimm stattdessen Rauschen. `S4` bekommt eine Note für das ganze Pattern und die Engine `NOISE`: `CLOCK` und `FILTER` auf 100, ein `BP`-Filter bei 7.0K, `VOL` 80. Allein hörst du es kaum, und ohne es macht das Pad zu."
+    },
+    "save": {"h": "Speichern", "t": "Stoppen, den Ausklang bis zur Stille anhören, speichern."}
+   },
+   "mistakes": ["Du drehst `VOICES`, und der FM-1 meldet `NO VOICE FREE`. Mach zuerst auf einer stummen Spur eine Stimme frei: `S2`, `VOICES` `OFF`.", "Das Rauschen ist ein eigener Sound geworden, wie Regen vor dem Fenster. Zieh `VOL` auf 60 herunter: Luft soll erst auffallen, wenn du sie wegnimmst.", "Die Halle brummt, und die Akkorde kleben aneinander. Dreh `TIME` herunter und lass `CUTOFF` und die Bewegung, wie sie sind."],
+   "more": ["Ein dunkleres Paar: Gib der zweiten Note G statt B und stell ihren `CHORD` zurück auf 50. Beide Akkorde sind Moll, Licht gibt es keins mehr.", "`TIME` 100: Stopp das Pattern, und die Halle hält den Akkord noch lange von allein. Ein guter Schluss für einen Track.", "Leg die Kick aus Lektion 11 unter das Pad, einmal pro Takt. Das ist ein Intro, mit dem ein Techno-Track anfangen könnte."],
+   "takes": {"raw": "Eine Stimme, kein Raum", "noair": "Ohne die Luft", "result": "Mit der Luft"}
   }
  }
 }

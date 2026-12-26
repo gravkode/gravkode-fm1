@@ -1,0 +1,131 @@
+{
+ "title": "Les moteurs",
+ "seo": "Les {n_engines} moteurs Plaits sur le M-VAVE FM-1 · Terykons",
+ "description": "Les {n_engines} moteurs de Mutable Instruments Plaits sur le FM-1 : comment sonne chacun, à quoi il sert, ses potards et ses sons d'usine.",
+ "lead": "{n_synth} moteurs pour les pistes de synthé et {n_drum} pour les pistes de batterie. Tourne [[ALGORITHM]] et la piste devient autre chose.",
+ "filter": "Montrer les moteurs",
+ "f_all": "Tous",
+ "f_synth": "Synthés S1–S4",
+ "f_drum": "Batterie D1–D4",
+ "count": "Moteurs affichés :",
+ "load": "Charge",
+ "load_of": "{n} sur 5",
+ "inside": "Potards, schéma, sons",
+ "sounds": "Sons d'usine",
+ "how": "Comment ça marche",
+ "use": "À quoi il sert",
+ "try": "Essaie",
+ "dg": "Le schéma du moteur",
+ "load_h": "Ce qu'il coûte au processeur",
+ "load_t": "Les barres comparent le poids de chaque moteur à celui des autres. Les pistes de synthé se partagent quatre voix, que tu répartis comme tu veux avec [[GLO]] `VOICES`. Quand `CPU` monte haut à l'écran, prends un moteur plus léger ou baisse `UNISON`.",
+ "e": {
+  "WAVESHAPE": {
+   "kind": "Une onde repliée",
+   "t": "Un triangle passe par un waveshaper et un wavefolder, qui replie l'onde. `FOLD` ajoute des harmoniques couche par couche. Pour les leads qui doivent percer le mix."
+  },
+  "FM 2-OP": {
+   "kind": "FM à deux opérateurs",
+   "t": "Un oscillateur tord la hauteur d'un autre. `INDEX` donne la brillance, `RATIO` l'harmonie, `FEEDBACK` le grain. Basses élastiques et claviers courts."
+  },
+  "ANALOG": {
+   "kind": "Le synthé classique",
+   "t": "Une impulsion avec hard sync et une dent de scie à forme variable, désaccordées l'une contre l'autre. C'est de là qu'on part quand on veut un synthé, tout court."
+  },
+  "MODAL": {
+   "kind": "Cloches, barres et plaques",
+   "t": "Une banque de résonateurs, frappés ou excités par du bruit. `MATERIAL` va du bois au métal. Frappe une note, elle résonne toute seule."
+  },
+  "GRAIN": {
+   "kind": "Des grains à formants",
+   "t": "De courtes sinusoïdes repartent à chaque cycle de la note et forment une voyelle que personne n'a jamais dite. Textures étranges et effets."
+  },
+  "ADDITIVE": {
+   "kind": "Un son fait d'harmoniques",
+   "t": "24 harmoniques, et huit autres d'orgue sur AUX. `PEAK` règle où ils se rassemblent, `BUMPS` le nombre de bosses. Orgues et claviers de verre."
+  },
+  "WAVETABLE": {
+   "kind": "Tables d'ondes",
+   "t": "Huit banques de 8 × 8 ondes, et on passe de l'une à l'autre sans à-coups. Un LFO lent sur `ROW` fait vivre même une seule longue note."
+  },
+  "CHORDS": {
+   "kind": "Un accord avec une touche",
+   "t": "Quatre notes d'un accord à partir de celle que tu joues. `CHORD` le choisit, `INVERSION` le renverse. Verrouille-les sur des pas et la piste joue une suite d'accords."
+  },
+  "SPEECH": {
+   "kind": "Une voix et des mots",
+   "t": "Des voyelles, une voix de vieil ordinateur et des mots entiers. Pour le processeur, c'est le plus léger des moteurs de synthé."
+  },
+  "SWARM": {
+   "kind": "Un essaim d'oscillateurs",
+   "t": "Huit dents de scie et sinusoïdes, chacune avec sa respiration. De l'unisson serré au nuage de grains séparés. Nappes larges."
+  },
+  "NOISE": {
+   "kind": "Du bruit qui joue des notes",
+   "t": "Un bruit cadencé par une horloge traverse deux filtres résonants. Vent, vapeur, ressac et, avec `RESONANCE` en haut, même une mélodie."
+  },
+  "PARTICLE": {
+   "kind": "Gouttes et poussière",
+   "t": "Des impulsions au hasard frappent des résonateurs et fondent dans un diffuseur. Pluie dans une mine, craquements de vinyle, un fond qui vit."
+  },
+  "STRING": {
+   "kind": "Une corde",
+   "t": "Le modèle d'une corde pincée ou frottée. `DECAY` dit combien de temps elle résonne, `MATERIAL` la fait en nylon ou en fil d'acier."
+  },
+  "KICK": {
+   "kind": "Kick analogique",
+   "t": "Le modèle du circuit des boîtes à rythmes classiques : un résonateur qui reçoit un coup. Grave doux et longue queue. Sur une piste de synthé, il devient une basse."
+  },
+  "SNARE": {
+   "kind": "Caisse claire analogique",
+   "t": "Quelques résonateurs et le bruit des timbres, ces fils tendus sous la caisse. `SNAPPY` déplace l'équilibre entre le corps et le bruit."
+  },
+  "HI-HAT": {
+   "kind": "Charleston métallique",
+   "t": "Six ondes carrées et du bruit à travers des filtres. Un `DECAY` court donne un charleston fermé, un long un charleston ouvert : verrouille-le sur des pas."
+  },
+  "VA VCF": {
+   "kind": "Analogique, avec son filtre",
+   "t": "Un oscillateur avec un sub entre droit dans le filtre résonant du moteur, avant la page `FILTER`. Basses chaudes et lignes acid presque sans rien régler."
+  },
+  "PHASE DIST": {
+   "kind": "Distorsion de phase",
+   "t": "Une sinusoïde lue à une vitesse irrégulière. Le son des synthés japonais des années quatre-vingt : tranchant, avec de la résonance et sans filtre."
+  },
+  "6-OP FM 1": {
+   "kind": "Six opérateurs, banque un",
+   "t": "Une FM comme celle d'un DX7, 32 patchs sous `PATCH`. Neuf pages rapides pour l'essentiel, et ensuite chaque opérateur à part."
+  },
+  "6-OP FM 2": {
+   "kind": "Six opérateurs, banque deux",
+   "t": "Encore 32 patchs de la même FM. `BRIGHTNESS` ouvre l'aigu, `ENVELOPE` étire ou resserre toutes les enveloppes du patch à la fois."
+  },
+  "6-OP FM 3": {
+   "kind": "Six opérateurs, banque trois",
+   "t": "Les 32 derniers patchs, 96 en tout. L'algorithme, le feedback et les niveaux des opérateurs peuvent être changés et gardés comme un son à toi."
+  },
+  "TERRAIN": {
+   "kind": "Une marche sur un relief",
+   "t": "Un point fait le tour d'un paysage en ellipse, et son altitude devient du son. `RADIUS` élargit le tour et le timbre monte comme une colline. Des nappes qui bougent."
+  },
+  "STRING MCH": {
+   "kind": "String machine",
+   "t": "Un accord, un filtre et un ensemble stéréo, comme dans les claviers des années soixante-dix. Une touche, et la pièce respire."
+  },
+  "CHIPTUNE": {
+   "kind": "Console de jeu",
+   "t": "Des ondes carrées en accord ou en arpège rapide, et une basse en triangle sur AUX. `ARPEGGIO` décide comment courent les notes."
+  },
+  "SYN KICK": {
+   "kind": "Kick synthétique",
+   "t": "Une sinusoïde dont la hauteur tombe, avec du drive. Plus court et plus dur que `KICK`, chez lui dans la techno."
+  },
+  "SYN SNARE": {
+   "kind": "Caisse claire synthétique",
+   "t": "Deux sinusoïdes et du bruit aigu. Un coup droit et sec pour l'electro et les breaks."
+  },
+  "RING HAT": {
+   "kind": "Charleston en anneau",
+   "t": "Des ondes multipliées entre elles (la modulation en anneau) : un cliquetis froid. `TONE` le déplace vers le haut ou vers le bas."
+  }
+ }
+}

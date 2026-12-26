@@ -3,7 +3,9 @@
   "en": "Every sound asks three questions",
   "uk": "Кожен звук ставить три питання",
   "ru": "Каждый звук задаёт три вопроса",
-  "es": "Cada sonido hace tres preguntas"
+  "es": "Cada sonido hace tres preguntas",
+  "fr": "Chaque son pose trois questions",
+  "de": "Jeder Sound stellt drei Fragen"
  },
  "size": [
   1000,
@@ -164,7 +166,9 @@
     "en": "SOURCE",
     "uk": "ДЖЕРЕЛО",
     "ru": "ИСТОЧНИК",
-    "es": "FUENTE"
+    "es": "FUENTE",
+    "fr": "SOURCE",
+    "de": "QUELLE"
    },
    "size": 18,
    "bold": true,
@@ -178,7 +182,9 @@
     "en": "what sounds",
     "uk": "що звучить",
     "ru": "что звучит",
-    "es": "qué suena"
+    "es": "qué suena",
+    "fr": "ce qui sonne",
+    "de": "was klingt"
    },
    "size": 17,
    "bold": false,
@@ -201,7 +207,9 @@
     "en": "FILTER",
     "uk": "ФІЛЬТР",
     "ru": "ФИЛЬТР",
-    "es": "FILTRO"
+    "es": "FILTRO",
+    "fr": "FILTRE",
+    "de": "FILTER"
    },
    "size": 18,
    "bold": true,
@@ -215,7 +223,9 @@
     "en": "how bright",
     "uk": "наскільки яскраво",
     "ru": "насколько ярко",
-    "es": "qué brillo"
+    "es": "qué brillo",
+    "fr": "clair ou sombre",
+    "de": "wie hell"
    },
    "size": 17,
    "bold": false,
@@ -238,7 +248,9 @@
     "en": "LOUDNESS",
     "uk": "ГУЧНІСТЬ",
     "ru": "ГРОМКОСТЬ",
-    "es": "VOLUMEN"
+    "es": "VOLUMEN",
+    "fr": "VOLUME",
+    "de": "LAUTSTÄRKE"
    },
    "size": 18,
    "bold": true,
@@ -252,7 +264,9 @@
     "en": "for how long",
     "uk": "як довго",
     "ru": "как долго",
-    "es": "cuánto dura"
+    "es": "cuánto dura",
+    "fr": "combien de temps",
+    "de": "wie lange"
    },
    "size": 17,
    "bold": false,

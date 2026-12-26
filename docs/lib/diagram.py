@@ -13,7 +13,7 @@ A group's label begins 14 from its left ("dx": where a line comes in there).
 x, y, w, h in units of a 1000 wide page (168 mm in print: a letter of 16 is 7.6 pt, the smallest allowed). An edge leaves and enters at a side:
 .l .r .t .b, or a place on it (.r25: a quarter down). Between them it turns at right angles, half way or at "mid", or goes by "via". Its label sits on
 the longest piece or "at" [x, y]. Kinds (colour, line, legend): audio control mod midi seq fx dyn master net store; each has a line of its own too, so
-that a grey print can be read. Texts are a string (the same in all languages: the screen's words) or {en, uk, ru, es}. A label too long for its box is
+that a grey print can be read. Texts are a string (the same in all languages: the screen's words) or {en, uk, ru, es, fr, de}. A label too long for its box is
 set smaller, down to 16; what still does not fit, and lines over words or boxes, are said in warnings.
 
 Shapes of a node: round (default), pill, sum (a circle), ask (a decision), knob, cyl (storage), key (a button of the FM-1), none; and pictures with
@@ -43,27 +43,30 @@ LOOK = {'audio': ('#e07b12', '#a85500', 3.4, ''), 'control': ('#6b7789', '#46506
 INK = {k: v[0] for k, v in LOOK.items()}
 TRACK = {'S1': '#ff3d7f', 'S2': '#ff6a3d', 'S3': '#ffa62b', 'S4': '#e8c51a', 'D1': '#33c862', 'D2': '#1ec4aa', 'D3': '#3d9bff', 'D4': '#9b6bff'}
 NAME = {
-    'audio': {'en': 'audio', 'uk': 'звук', 'ru': 'звук', 'es': 'audio'},
-    'control': {'en': 'control', 'uk': 'керування', 'ru': 'управление', 'es': 'control'},
-    'mod': {'en': 'modulation', 'uk': 'модуляція', 'ru': 'модуляция', 'es': 'modulación'},
-    'midi': {'en': 'MIDI', 'uk': 'MIDI', 'ru': 'MIDI', 'es': 'MIDI'},
-    'seq': {'en': 'sequencer', 'uk': 'секвенсор', 'ru': 'секвенсор', 'es': 'secuenciador'},
-    'fx': {'en': 'effects', 'uk': 'ефекти', 'ru': 'эффекты', 'es': 'efectos'},
-    'dyn': {'en': 'dynamics', 'uk': 'динаміка', 'ru': 'динамика', 'es': 'dinámica'},
-    'master': {'en': 'master', 'uk': 'майстер', 'ru': 'мастер', 'es': 'máster'},
-    'net': {'en': 'network', 'uk': 'мережа', 'ru': 'сеть', 'es': 'red'},
-    'store': {'en': 'storage', 'uk': 'сховище', 'ru': 'хранение', 'es': 'memoria'}}
+    'audio': {'en': 'audio', 'uk': 'звук', 'ru': 'звук', 'es': 'audio', 'fr': 'audio', 'de': 'Audio'},
+    'control': {'en': 'control', 'uk': 'керування', 'ru': 'управление', 'es': 'control', 'fr': 'commande', 'de': 'Steuerung'},
+    'mod': {'en': 'modulation', 'uk': 'модуляція', 'ru': 'модуляция', 'es': 'modulación', 'fr': 'modulation', 'de': 'Modulation'},
+    'midi': {'en': 'MIDI', 'uk': 'MIDI', 'ru': 'MIDI', 'es': 'MIDI', 'fr': 'MIDI', 'de': 'MIDI'},
+    'seq': {'en': 'sequencer', 'uk': 'секвенсор', 'ru': 'секвенсор', 'es': 'secuenciador', 'fr': 'séquenceur', 'de': 'Sequenzer'},
+    'fx': {'en': 'effects', 'uk': 'ефекти', 'ru': 'эффекты', 'es': 'efectos', 'fr': 'effets', 'de': 'Effekte'},
+    'dyn': {'en': 'dynamics', 'uk': 'динаміка', 'ru': 'динамика', 'es': 'dinámica', 'fr': 'dynamique', 'de': 'Dynamik'},
+    'master': {'en': 'master', 'uk': 'майстер', 'ru': 'мастер', 'es': 'máster', 'fr': 'master', 'de': 'Master'},
+    'net': {'en': 'network', 'uk': 'мережа', 'ru': 'сеть', 'es': 'red', 'fr': 'réseau', 'de': 'Netz'},
+    'store': {'en': 'storage', 'uk': 'сховище', 'ru': 'хранение', 'es': 'memoria', 'fr': 'mémoire', 'de': 'Speicher'}}
 # Barlow Semi Condensed 600 and 700 (Fira Sans Condensed for the Cyrillic): each letter's width in hundredths of its size, measured in Chrome
 CHARS = (''' !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~·–—…×÷±°−’«»АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ'''
-         'абвгдежзийклмнопрстуфхцчшщъыьэюяЁёІіЇїЄєҐґáéíóúñü¿¡ÁÉÍÓÚÑ')
+         'абвгдежзийклмнопрстуфхцчшщъыьэюяЁёІіЇїЄєҐґáéíóúñü¿¡ÁÉÍÓÚÑ'
+         'äößÄÖÜàâçèêëîïôùûœÀÂÇÈÊËÎÏÔÙÛŒ„“\u00a0')
 W600 = '''20 30 32 64 50 80 64 15 30 30 38 46 23 36 24 42 51 31 49 48 52 48 48 44 48 48 30 27 46 46 46 46 79 55 54 53 54 51 49 54 56 24 51 55 49 63 59 54
  53 52 54 51 52 56 54 77 54 53 48 37 42 37 44 46 21 48 50 48 50 48 33 49 49 24 23 48 22 75 49 49 50 50 34 45 33 49 46 68 47 45 41 33 18 33 50 22 42 63
  76 41 46 46 37 46 17 49 49 54 54 56 46 57 48 80 49 60 60 56 59 72 60 63 60 54 52 48 52 76 52 62 56 82 84 64 77 54 49 84 55 50 52 51 39 51 50 67 45 54
- 54 49 52 61 53 53 53 54 43 42 47 76 46 54 50 71 72 56 69 47 44 73 50 48 50 27 26 27 26 52 44 46 39 48 48 20 49 49 49 49 46 30 55 51 24 54 56 59'''
+ 54 49 52 61 53 53 53 54 43 42 47 76 46 54 50 71 72 56 69 47 44 73 50 48 50 27 26 27 26 52 44 46 39 48 48 20 49 49 49 49 46 30 55 51 24 54 56 59
+ 48 49 51 55 54 56 48 48 48 48 48 48 21 21 49 49 49 77 55 55 53 51 51 51 24 24 54 56 56 81 33 32 20'''
 W700 = '''20 31 35 65 51 80 65 17 33 33 38 46 24 37 25 44 51 32 50 49 54 49 49 45 49 48 32 27 46 46 46 48 79 58 54 54 55 51 49 54 55 25 52 56 50 63 59 55
  53 53 54 52 53 55 56 78 55 55 48 38 44 38 45 47 23 49 50 49 50 49 34 50 50 24 24 49 23 76 50 50 51 51 35 46 34 50 48 70 49 46 42 36 19 36 51 23 43 63
  78 42 46 46 37 46 20 48 48 54 54 56 46 58 47 82 49 60 60 57 59 72 60 63 60 54 52 49 52 77 53 62 56 82 85 65 78 54 49 85 56 50 52 51 39 51 51 68 45 54
- 54 50 52 61 53 53 53 54 44 43 48 76 47 54 50 71 72 56 70 47 44 74 50 47 51 27 26 27 26 52 44 46 39 49 49 21 50 50 50 50 48 31 58 51 25 55 55 59'''
+ 54 50 52 61 53 53 53 54 44 43 48 76 47 54 50 71 72 56 70 47 44 74 50 47 51 27 26 27 26 52 44 46 39 49 49 21 50 50 50 50 48 31 58 51 25 55 55 59
+ 49 50 52 58 55 55 49 49 49 49 49 49 21 21 50 50 50 78 58 58 54 51 51 51 25 25 55 55 55 81 37 36 20'''
 ADV = {600: dict(zip(CHARS, map(int, W600.split()))), 700: dict(zip(CHARS, map(int, W700.split())))}
 SMALL = 16                                        # units: 7.6 pt at 168 mm
 warnings = []

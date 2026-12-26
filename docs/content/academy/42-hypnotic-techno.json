@@ -211,6 +211,94 @@
    "mistakes": ["En vez de cambiar la longitud ha salido un paso de más: has pulsado la tecla blanca sin [[SEQ]]. Púlsala otra vez y el paso desaparece.", "La línea ruge y luego se pierde: hay demasiado `LFO DEPTH`. A 100 el filtro recorre cuatro octavas hacia cada lado.", "`LFO RATE` en 12 y no en 0: la línea grazna varias veces por compás, y se acabó la hipnosis."],
    "more": ["Ponle al acorde `LENGTH` 5: con una línea de 14 coincidirán mucho menos.", "Añade al bombo el paso 15 con la condición `4:4`. Tropieza una vez cada cuatro compases, y con eso basta para marcar la frase.", "Dale al acorde su propio LFO en `CUTOFF`: `LFO RATE` 1, `LFO DEPTH` 25. Dos vueltas a distinta velocidad dan más juego que una."],
    "takes": {"square": "Todo a 16 pasos, filtro quieto", "result": "Bucles de 14 y 7, filtro en marcha"}
+  },
+  "fr": {
+   "title": "Techno hypnotique",
+   "short": "Des boucles de longueurs différentes, un filtre qui met vingt secondes à faire un tour et une basse qui roule entre les coups.",
+   "goal": "Faire une techno qui retient l'attention sans changer une seule fois de pattern.",
+   "lead": "En techno, l'hypnose repose sur deux choses : la répétition et le décalage. Chaque boucle est toute bête, mais leurs longueurs diffèrent, et ensemble elles s'emboîtent chaque fois autrement. Au-dessus, un filtre tourne, très lentement. Tu ne changes rien, et la musique avance.",
+   "result": "Un seul pattern, et rien ne change de main. La ligne et l'accord retrouvent le kick toutes les sept mesures, c'est la durée de l'enregistrement. Pendant ce temps, le filtre de la ligne va du sourd au brillant ; un tour complet lui prend environ onze mesures. Ça mesure −14 LUFS, et les bandes les plus lourdes du mix sont en bas, sur le kick et la basse.",
+   "steps": {
+    "engine": {
+     "h": "La machine",
+     "t": "133 BPM et le kick `I LYMAN`, sale, avec un corps lourd. Il est sur un sol. `TUNE` un demi-ton plus bas, à −6, et c'est un fa dièse, la tonalité du morceau. Quatre coups par mesure, le kick n'a rien d'autre à faire."
+    },
+    "roll": {
+     "h": "Une basse qui roule",
+     "t": "Trois doubles croches après chaque kick, toujours la même note. `SUB` à 100 ajoute l'octave du dessous. Sans sidechain, c'est un mur plein. `SOURCE` `D1` et un `RELEASE` de 80 ms : une double croche dure ici 113 ms, à la deuxième note la basse est donc revenue à son plein niveau. C'est de là que vient le roulis."
+    },
+    "line": {
+     "h": "Une ligne de quatorze pas",
+     "t": "`I UDACHNE` sur le moteur TERRAIN, fa dièse et deux étrangères : la au pas six et sol au pas douze. Le sol n'est qu'un demi-ton au-dessus de la fondamentale, et l'oreille attend sans cesse qu'il redescende. `LENGTH` 14 : à chaque mesure, la ligne commence deux pas plus tôt. Écoute sept mesures, jusqu'à ce qu'elle retrouve le kick."
+    },
+    "stab": {
+     "h": "Un coup tous les sept pas",
+     "t": "`I LUHANSKE`, un accord mineur avec septième, une fois tous les sept pas. Il tombe tantôt sur un kick, tantôt entre les charlestons, et on devine mal où sera le prochain. Un écho à 45 avec `FEEDBACK` 55 écrit la queue : une note dans la grille, plusieurs dans la pièce."
+    },
+    "breath": {
+     "h": "Vingt secondes pour respirer",
+     "t": "Dirige le LFO de la ligne vers `CUTOFF`. `LFO RATE` 0, c'est un tour en 20 secondes, environ onze mesures. C'est si lent que le mouvement lui-même t'échappe : à un moment, la ligne est brillante, et plus tard elle est de nouveau sourde."
+    },
+    "tops": {
+     "h": "Du métal en haut",
+     "t": "Deux pistes de RING HAT : un ouvert entre les kicks, un fermé sur chaque pas. C'est ici que les doubles croches régulières ont leur place, puisqu'elles tiennent le temps pendant que le reste dérive. `VELOCITY` 80 à la page `RANDOM` rend leur force inégale."
+    },
+    "mix": {
+     "h": "Le grave devant",
+     "t": "Charleston fermé à 45, ouvert à 55, ligne à 80. Le kick et la basse restent à 100, sans `SEND` : ni écho ni salle en bas. Donne à l'accord un `WIDTH` de 80 %, pour qu'il se tienne sur les côtés et pas sur la ligne."
+    },
+    "master": {
+     "h": "La pression",
+     "t": "`DRIVE` à 35 salit tout le mix, `GAIN` le monte de 10 dB. Compare les deux enregistrements. Dans le premier, toutes les boucles font 16 pas et le filtre ne bouge pas : les mêmes sons, au même volume, mais dès la deuxième mesure tu sais tout ce qui va venir."
+    }
+   },
+   "mistakes": ["Un pas de trop est apparu là où tu voulais une longueur : tu as appuyé sur la touche blanche sans [[SEQ]]. Appuie encore et le pas disparaît.", "La ligne hurle, puis disparaît : trop de `LFO DEPTH`. À 100, le filtre voyage de quatre octaves dans chaque sens.", "`LFO RATE` à 12 et pas à 0 : la ligne fait coin-coin plusieurs fois par mesure, et l'hypnose est finie."],
+   "more": ["Mets l'accord en `LENGTH` 5 : contre une ligne de 14, ils se croiseront beaucoup moins souvent.", "Ajoute au kick le pas 15 avec la condition `4:4`. Il trébuche une fois toutes les quatre mesures, et ça suffit pour marquer la phrase.", "Donne à l'accord son propre LFO sur `CUTOFF` : `LFO RATE` 1, `LFO DEPTH` 25. Deux tours à des vitesses différentes, c'est plus intéressant qu'un seul."],
+   "takes": {"square": "Tout à 16 pas, filtre immobile", "result": "Boucles de 14 et 7, filtre en marche"}
+  },
+  "de": {
+   "title": "Hypnotischer Techno",
+   "short": "Loops verschiedener Länge, ein Filter, der für eine Runde zwanzig Sekunden braucht, und ein Bass, der zwischen den Hits rollt.",
+   "goal": "Techno bauen, der die Aufmerksamkeit hält, ohne einen einzigen Wechsel des Patterns.",
+   "lead": "Hypnose im Techno steht auf zwei Beinen: Wiederholung und Verschiebung. Jeder Loop ist einfach, aber die Längen sind verschieden, darum fügen sie sich jedes Mal anders zusammen. Darüber dreht sich ein Filter, sehr langsam. Du schaltest nichts um, und die Musik bewegt sich.",
+   "result": "Ein Pattern, und nichts wird umgeschaltet. Linie und Akkord treffen die Kick alle sieben Takte, und so lang ist auch die Aufnahme. In dieser Zeit geht der Filter der Linie von dumpf nach hell; für eine volle Runde braucht er etwa elf Takte. Gemessen sind es −14 LUFS, und die schwersten Bänder des Mixes liegen unten, bei Kick und Bass.",
+   "steps": {
+    "engine": {
+     "h": "Der Motor",
+     "t": "133 BPM und die Kick `I LYMAN`, dreckig, mit schwerem Körper. Sie steht auf G. `TUNE` einen Halbton tiefer, auf −6, macht daraus Fis, die Tonart des Tracks. Vier Hits pro Takt, mehr hat die Kick nicht zu tun."
+    },
+    "roll": {
+     "h": "Ein Bass, der rollt",
+     "t": "Drei Sechzehntel nach jeder Kick, immer dieselbe Note. `SUB` auf 100 legt die Oktave darunter dazu. Ohne Sidechain ist das eine massive Wand. `SOURCE` `D1` und ein `RELEASE` von 80 ms: Eine Sechzehntel dauert hier 113 ms, bei der zweiten Note ist der Bass also wieder voll da. Daher kommt das Rollen."
+    },
+    "line": {
+     "h": "Eine Linie aus vierzehn Steps",
+     "t": "`I UDACHNE` auf der Engine TERRAIN, Fis und zwei Fremde: A auf Step sechs und G auf Step zwölf. G liegt nur einen Halbton über dem Grundton, und das Ohr wartet die ganze Zeit darauf, dass es herunterkommt. `LENGTH` 14: In jedem Takt beginnt die Linie zwei Steps früher. Hör sieben Takte zu, bis sie die Kick wieder trifft."
+    },
+    "stab": {
+     "h": "Ein Hit alle sieben Steps",
+     "t": "`I LUHANSKE`, ein Mollseptakkord, einmal in sieben Steps. Mal landet er auf einer Kick, mal zwischen den Hats, und wo als Nächstes, ist schwer zu erraten. Ein Echo von 45 mit `FEEDBACK` 55 schreibt den Ausklang: eine Note im Raster, mehrere im Raum."
+    },
+    "breath": {
+     "h": "Zwanzig Sekunden für einen Atemzug",
+     "t": "Richte den LFO der Linie auf `CUTOFF`. `LFO RATE` 0 heißt eine Runde in 20 Sekunden, etwa elf Takte. Das ist so langsam, dass dir die Bewegung selbst entgeht: Irgendwann ist die Linie auf einmal hell, und später ist sie wieder dumpf."
+    },
+    "tops": {
+     "h": "Metall obendrauf",
+     "t": "Zwei Spuren RING HAT: eine offene zwischen den Kicks, eine geschlossene auf jedem Step. Hier gehören gleichmäßige Sechzehntel hin, denn sie halten die Zeit, während der Rest sich verschiebt. `VELOCITY` 80 auf der Seite `RANDOM` macht sie ungleich stark."
+    },
+    "mix": {
+     "h": "Das Low End nach vorn",
+     "t": "Geschlossene Hat 45, offene Hat 55, Linie 80. Kick und Bass bleiben auf 100 und ohne `SEND`: da unten weder Echo noch Hall. Gib dem Akkord `WIDTH` 80 %, damit er an den Seiten steht und nicht auf der Linie."
+    },
+    "master": {
+     "h": "Druck",
+     "t": "`DRIVE` auf 35 macht den ganzen Mix dreckig, `GAIN` hebt ihn um 10 dB an. Vergleich die beiden Aufnahmen. In der ersten sind alle Loops 16 Steps lang, und der Filter steht still: dieselben Klänge, gleich laut, aber ab dem zweiten Takt weißt du alles, was kommt."
+    }
+   },
+   "mistakes": ["Statt einer neuen Länge ist ein Step zu viel da: Du hast die weiße Taste ohne [[SEQ]] gedrückt. Drück sie noch einmal, und der Step ist weg.", "Die Linie brüllt und verschwindet dann: zu viel `LFO DEPTH`. Auf 100 wandert der Filter vier Oktaven in jede Richtung.", "`LFO RATE` steht auf 12 und nicht auf 0: Die Linie quakt mehrmals pro Takt, und mit der Hypnose ist es vorbei."],
+   "more": ["Stell den Akkord auf `LENGTH` 5: Mit einer Linie von 14 trifft er sich dann viel seltener.", "Gib der Kick noch Step 15 mit der Bedingung `4:4`. Sie stolpert einmal in vier Takten, und das reicht, um die Phrase zu markieren.", "Gib dem Akkord einen eigenen LFO auf `CUTOFF`: `LFO RATE` 1, `LFO DEPTH` 25. Zwei Runden mit verschiedenem Tempo sind spannender als eine."],
+   "takes": {"square": "Alle Loops 16 Steps, der Filter steht", "result": "Loops mit 14 und 7, der Filter dreht sich"}
   }
  }
 }

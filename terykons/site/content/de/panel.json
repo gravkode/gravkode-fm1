@@ -1,0 +1,170 @@
+{
+ "title": "Bedienübersicht",
+ "seo": "Bedienfeld des M-VAVE FM-1: alle Knöpfe, Regler · Terykons",
+ "description": "Das Bedienfeld des M-VAVE FM-1 mit Terykons, interaktiv: was jeder Knopf, jeder Regler und jede Taste beim Drücken, Halten und Kombinieren macht.",
+ "lead": "Drück auf einen Knopf oder Regler und sieh, wofür er da ist und was beim Drücken, Halten und Kombinieren passiert.",
+ "mode": "Was die Tasten machen",
+ "enter": "So kommst du hin",
+ "pick": "Wähl ein Element",
+ "all": "Alles als Liste anzeigen",
+ "one": "Einzeln anzeigen",
+ "g": {
+  "tap": "Drücken",
+  "hold": "Halten",
+  "combo": "Mit einem anderen Element",
+  "turn": "Drehen",
+  "key": "Taste drücken",
+  "pages": "Auf jeder Seite"
+ },
+ "th": {
+  "do": "Aktion",
+  "res": "Was passiert",
+  "where": "Wo"
+ },
+ "more": "Im Handbuch (englisch)",
+ "book": "Alle Kombinationen nach Themen (englisch)",
+ "white": "Weiße Tasten",
+ "black": "Schwarze Tasten",
+ "modes": [
+  {
+   "id": "play",
+   "n": "Noten",
+   "enter": "So startet der FM-1. [[HOME]] bringt dich aus den Steps zurück.",
+   "t": "Die Tasten spielen die gewählte Spur, ab F3 aufwärts. [[OCT-]] und [[OCT+]] verschieben um eine Oktave."
+  },
+  {
+   "id": "steps",
+   "n": "Steps",
+   "enter": "[[SEQ]]",
+   "t": "Die weißen Tasten setzen die Steps 1–16, die schwarzen 1–8 wählen die Spur. [[OCT+]] geht zu den nächsten sechzehn."
+  },
+  {
+   "id": "patterns",
+   "n": "Patterns",
+   "enter": "[[HOME]] halten",
+   "t": "Die weißen Tasten wählen Pattern 1–16. Mehrere nacheinander ergeben eine Kette."
+  },
+  {
+   "id": "mixer",
+   "n": "Mixer",
+   "enter": "[[SEL]]",
+   "t": "Die weißen Tasten 1–8 schalten die Spuren stumm, die schwarzen 1–8 auf Solo."
+  },
+  {
+   "id": "live",
+   "n": "LIVE",
+   "enter": "[[HOME+SEL]]",
+   "t": "1 und 2 sind Szenen, 3 schaltet LIVE, 4 öffnet `MAP`, 5–8 sind Mute-Gruppen, 9–16 Mutes. Die schwarzen Tasten spielen Noten."
+  },
+  {
+   "id": "song",
+   "n": "Song",
+   "enter": "Viermal [[HOME]]",
+   "t": "Die weißen Tasten geben der Zeile ihr Pattern, die schwarzen 1–8 schalten darin Spuren stumm."
+  },
+  {
+   "id": "save",
+   "n": "Plätze für Sounds",
+   "enter": "[[SAVE]] halten",
+   "t": "Eine weiße Taste legt den Sound der Spur auf einen von 64 Plätzen, 16 pro Seite. [[OCT+]] blättert um."
+  }
+ ],
+ "c": {
+  "HOME": {
+   "doc": "patterns",
+   "t": "Start: die Halden, Tempo, Pattern und Song; gehalten alles rund um Patterns."
+  },
+  "SEL": {
+   "doc": "mixer",
+   "t": "Der Mixer, fünf Seiten. Beim Spielen gehalten gibt er einen Fill; mit [[HOME]] öffnet er LIVE."
+  },
+  "ENV": {
+   "doc": "envelopes-lfo",
+   "t": "Die Hüllkurve des Synths: wie eine Note anfängt, lebt und verklingt."
+  },
+  "LFO": {
+   "doc": "envelopes-lfo",
+   "t": "Die langsame Bewegung einer Einstellung des Synths."
+  },
+  "EDIT": {
+   "doc": "sound-path",
+   "t": "Die Klangseiten der gewählten Spur. Gehalten öffnet er die eigenen Einstellungen eines Steps und löscht Locks."
+  },
+  "GLO": {
+   "doc": "settings",
+   "t": "Einstellungen: Stimmen, MIDI, USB, Bluetooth, Link, Display, Demos, Diagnose."
+  },
+  "FX": {
+   "doc": "effects",
+   "t": "Raum und Master: Hall, Echo, Drive, `GLUE`, `EQ`."
+  },
+  "SAVE": {
+   "doc": "data",
+   "t": "Speichert alles. Gehalten zeigt er 64 Plätze für deine Sounds."
+  },
+  "ARP": {
+   "doc": "arp",
+   "t": "Der Arpeggiator der Spur und `RANDOM`."
+  },
+  "SEQ": {
+   "doc": "steps",
+   "t": "Steps. Gehalten stellt er die Länge ein, kopiert die Spur und lockt einen Regler auf allen Steps."
+  },
+  "PLAY": {
+   "doc": "first-steps",
+   "t": "Start und Stopp. Auf `SONG` spielt er den Song."
+  },
+  "REC": {
+   "doc": "recording",
+   "t": "Aufnahme: im Stopp Step für Step, beim Spielen live und auf der Seite `SONG` ein ganzer Song."
+  },
+  "OCT-": {
+   "doc": "controls",
+   "t": "Eine Oktave tiefer; auf einer Seite mit Tabs die Seite davor. In den Steps die sechzehn davor; mit [[HOME]] oder [[SEQ]] kopiert er."
+  },
+  "OCT+": {
+   "doc": "controls",
+   "t": "Eine Oktave höher; auf einer Seite mit Tabs die nächste Seite. In den Steps die nächsten sechzehn; mit [[HOME]] oder [[SEQ]] fügt er ein."
+  },
+  "K1": {
+   "doc": "controls",
+   "t": "Der erste Regler der Seite. Sein Name steht immer unten auf dem Display."
+  },
+  "K2": {
+   "doc": "controls",
+   "t": "Der zweite Regler der Seite."
+  },
+  "K3": {
+   "doc": "controls",
+   "t": "Der dritte Regler der Seite."
+  },
+  "K4": {
+   "doc": "controls",
+   "t": "Der vierte Regler der Seite. Mit gehaltenem [[HOME]] geht er durch die Patterns."
+  },
+  "SELECT": {
+   "doc": "controls",
+   "t": "Wählt die Spur. Auf `SONG` wählt er die Zeile, und mit einem gehaltenen Knopf geht er durch dessen Seiten."
+  },
+  "PRESET": {
+   "doc": "presets",
+   "t": "Die Liste der Sounds, jeder ist sofort zu hören. Mit einem gehaltenen Step gibt er diesem Step einen eigenen Sound."
+  },
+  "ALGORITHM": {
+   "doc": "engines",
+   "t": "Die Engine der Spur. Mit einem gehaltenen Step ändert er dessen Bedingung."
+  },
+  "MASTER": {
+   "doc": "controls",
+   "t": "Die Lautstärke von Lautsprecher und Kopfhörer. Die Aufnahme über USB berührt er nicht."
+  },
+  "white_keys": {
+   "doc": "controls",
+   "t": "Sechzehn Tasten: je nach Modus Noten, Steps, Patterns, Mutes oder Szenen."
+  },
+  "black_keys": {
+   "doc": "controls",
+   "t": "Elf Tasten: Noten, und die ersten acht sind immer die Spuren S1–S4, D1–D4."
+  }
+ }
+}

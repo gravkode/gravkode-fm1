@@ -227,6 +227,102 @@
    "mistakes": ["Los graves zumban sin parar: `SOURCE` está en `OFF` y el rugido no toma aire.", "Quieres un bombo más largo y `DECAY` llega a 85. Su cola tapa el rugido, y de dos sonidos queda uno.", "El stab suena inofensivo: su última nota sigue siendo `NOTE G#3`. Súbela un semitono."],
    "more": ["Ponle al paso quince del stab la condición `2:2`: la amenaza llegará solo cada dos compases.", "Pon el charles del paso 16 en `RATCHET` `X3`.", "Abre `GLUE` y gíralo a 35: el compresor aprieta la mezcla cada vez que pega el bombo."],
    "takes": {"soft": "El bombo limpio", "hard": "El bombo saturado", "result": "El hard techno terminado"}
+  },
+  "fr": {
+   "title": "Hard techno",
+   "short": "Un kick saturé jusqu'à la limite, un grondement sur les trois doubles croches qui le suivent et un stab qui s'appuie sur une note étrange.",
+   "goal": "Faire une hard techno dont le grave cogne lourd et où chaque kick reste un coup à part.",
+   "lead": "À 148 battements par minute, on n'a pas le temps de faire joli. Le kick tient tout, et la seule question est de savoir quoi mettre dans les quatre dixièmes de seconde entre deux coups. Le hangar répond : un grondement qui inspire en même temps que le kick. Si tu veux plus dur, ne monte pas le volume. Fais plus sale et plus court.",
+   "result": "Six mesures. Un kick en sol dièse, un grondement sur la même note en dessous, un stab par trois contre quatre et des coups sur du fer qui retrouvent le kick une fois toutes les trois mesures. Ça mesure −14 LUFS.",
+   "steps": {
+    "kick": {
+     "h": "Un kick poli",
+     "t": "148 BPM et le `C LYMAN`, propre. Il est grave et rond, et dans la house il serait à sa place. Ici, la première basse venue l'avalera. Écoute deux mesures, on compare dans un instant."
+    },
+    "drive": {
+     "h": "Un kick qui cogne",
+     "t": "`I LYMAN` a le même bas, avec plus de corps et plus de claquant. `DRIVE` 100 le fait saturer : la sinusoïde se couvre d'harmoniques, et on entend le kick même là où il n'y a pas de caisson. `TUNE` −4 le met en sol dièse. Le niveau est presque le même, le coup n'a rien à voir."
+    },
+    "rumble": {
+     "h": "Le grondement",
+     "t": "`I MAIORSK` sur les trois doubles croches après chaque kick, en sol dièse aussi. `DRIVE` 75, `SUB` 100. Pour l'instant, c'est de la bouillie : la basse et le kick tirent sur le même grave, et on distingue à peine le coup. C'est normal, l'étape suivante arrange ça."
+    },
+    "breath": {
+     "h": "Le grondement inspire",
+     "t": "`SOURCE` `D1`, `DEPTH` 88 %, `RELEASE` 60 ms. Une double croche dure ici 101 ms : la basse disparaît sous le coup et revient à temps pour la note suivante. Maintenant le grave bat comme un pouls, et le kick se détache."
+    },
+    "stab": {
+     "h": "Un stab par trois",
+     "t": "Le coup de FM `I PISKY` aux pas quatre, sept et dix : tous les trois pas contre les quatre du kick. Le dernier, au quinze, est un demi-ton plus haut. En sol dièse mineur, un la sonne comme une menace, et c'est sur lui que la mesure se termine. `DRIVE` 100 lui donne des dents."
+    },
+    "steel": {
+     "h": "Des coups sur du fer",
+     "t": "Le moteur MODAL calcule comment le métal résonne. Deux coups sur une piste de 12 pas : ils ne retrouvent le kick qu'une fois toutes les trois mesures. Écoute le coup tomber chaque fois ailleurs."
+    },
+    "tops": {
+     "h": "Le haut",
+     "t": "Une caisse claire sur le deux et le quatre, un RING HAT ouvert entre les kicks, un charleston fermé sur chaque pas. `VELOCITY` 60 les rend inégaux. Il y a maintenant trop d'aigu, et l'étape suivante s'en occupe."
+    },
+    "mix": {
+     "h": "Laisse de la place au coup",
+     "t": "Charleston fermé à 45, ouvert à 50, caisse claire à 60, stab à 72, fer à 55. Kick et grondement à 100, sans `SEND`. Un mix est lourd par la différence entre son grave et le reste : c'est donc au reste de reculer."
+    },
+    "master": {
+     "h": "Le hangar",
+     "t": "Une salle à 30 pour la caisse claire, le fer et les charlestons. `DRIVE` 55 serre tout en un seul poing, `GAIN` monte de 10 dB. Fais le test : si tu peux compter les kicks du doigt, le mix est réussi."
+    }
+   },
+   "mistakes": ["Le grave ronfle sans pause : `SOURCE` est sur `OFF`, et le grondement ne respire pas.", "Tu veux un kick plus long, et `DECAY` arrive à 85. Sa queue recouvre le grondement, et de deux sons il n'en reste qu'un.", "Le stab a l'air inoffensif : sa dernière note est restée `NOTE G#3`. Monte-la d'un demi-ton."],
+   "more": ["Donne au pas quinze du stab la condition `2:2` : la menace ne viendra qu'une mesure sur deux.", "Mets le charleston du pas 16 en `RATCHET` `X3`.", "Ouvre `GLUE` et tourne-le jusqu'à 35 : le compresseur appuie sur le mix chaque fois que le kick frappe."],
+   "takes": {"soft": "Le kick propre", "hard": "Le kick saturé", "result": "La hard techno terminée"}
+  },
+  "de": {
+   "title": "Hard Techno",
+   "short": "Eine Kick, bis zum Anschlag übersteuert, ein Rumble auf den drei Sechzehnteln dahinter und ein Stab, der sich auf eine fremde Note stützt.",
+   "goal": "Hard Techno bauen, dessen Low End schwer zuschlägt und in dem trotzdem jede Kick für sich steht.",
+   "lead": "Bei 148 Schlägen pro Minute ist für Schönheit keine Zeit. Die Kick hält alles, und die einzige Frage ist, was in die vier Zehntelsekunden zwischen zwei Hits kommt. Die Antwort der Lagerhalle: ein Rumble, ein Grollen, das mit der Kick Luft holt. Wenn du es härter willst, mach es nicht lauter. Mach es dreckiger und kürzer.",
+   "result": "Sechs Takte. Eine Kick auf Gis, darunter ein Rumble auf derselben Note, ein Stab in Dreiern gegen die Vier und Schläge auf Eisen, die alle drei Takte mit der Kick zusammentreffen. Gemessen sind es −14 LUFS.",
+   "steps": {
+    "kick": {
+     "h": "Eine höfliche Kick",
+     "t": "148 BPM und die saubere `C LYMAN`. Sie ist tief und rund, und im House wäre sie genau richtig. Hier verschluckt sie der erstbeste Bass. Hör zwei Takte zu, gleich vergleichen wir."
+    },
+    "drive": {
+     "h": "Eine Kick, die zuschlägt",
+     "t": "`I LYMAN` hat dasselbe Fundament, aber mehr Körper und mehr Klick. `DRIVE` 100 übersteuert sie: Dem Sinus wachsen Obertöne, und du hörst die Kick auch da, wo kein Subwoofer steht. `TUNE` −4 setzt sie auf Gis. Der Pegel ist fast derselbe, der Schlag ist ein anderer."
+    },
+    "rumble": {
+     "h": "Der Rumble",
+     "t": "`I MAIORSK` auf den drei Sechzehnteln nach jeder Kick, auch auf Gis. `DRIVE` 75, `SUB` 100. Noch ist das Brei: Bass und Kick zerren an denselben Tiefen, und der Hit ist kaum zu erkennen. Das muss so sein, der nächste Schritt bringt es in Ordnung."
+    },
+    "breath": {
+     "h": "Der Rumble holt Luft",
+     "t": "`SOURCE` `D1`, `DEPTH` 88 %, `RELEASE` 60 ms. Eine Sechzehntel dauert hier 101 ms: Der Bass verschwindet unter dem Hit und ist zur nächsten Note rechtzeitig zurück. Jetzt pulsiert das Low End, und die Kick steht für sich."
+    },
+    "stab": {
+     "h": "Ein Stab in Dreiern",
+     "t": "Der FM-Hit `I PISKY` auf den Steps vier, sieben und zehn: alle drei Steps gegen die vier der Kick. Der letzte, auf fünfzehn, liegt einen Halbton höher. In gis-Moll klingt ein A wie eine Drohung, und damit endet der Takt. `DRIVE` 100 gibt ihm Zähne."
+    },
+    "steel": {
+     "h": "Schläge auf Eisen",
+     "t": "Die Engine MODAL rechnet aus, wie Metall klingt. Zwei Hits auf einer Spur mit 12 Steps: Mit der Kick treffen sie sich nur einmal in drei Takten. Hör hin, wie der Schlag jedes Mal woanders landet."
+    },
+    "tops": {
+     "h": "Die Höhen",
+     "t": "Eine Snare auf zwei und vier, eine offene RING HAT zwischen den Kicks, eine geschlossene Hat auf jedem Step. `VELOCITY` 60 macht sie ungleich. Jetzt sind es zu viele Höhen, und darum kümmert sich der nächste Schritt."
+    },
+    "mix": {
+     "h": "Lass Platz für den Schlag",
+     "t": "Geschlossene Hat 45, offene Hat 50, Snare 60, Stab 72, Eisen 55. Kick und Rumble auf 100, ohne `SEND`. Schwer wird ein Mix durch den Abstand zwischen dem Low End und dem Rest, also muss der Rest einen Schritt zurück."
+    },
+    "master": {
+     "h": "Die Lagerhalle",
+     "t": "Hall auf 30 für die Snare, das Eisen und die Hats. `DRIVE` 55 ballt alles zu einer Faust, `GAIN` hebt es um 10 dB an. Mach die Probe: Wenn du die Kicks mit dem Finger mitzählen kannst, ist der Mix gelungen."
+    }
+   },
+   "mistakes": ["Das Low End brummt ohne Pause: `SOURCE` steht auf `OFF`, und der Rumble holt keine Luft.", "Du willst eine längere Kick, und `DECAY` landet bei 85. Ihr Ausklang deckt den Rumble zu, und von zwei Klängen bleibt einer übrig.", "Der Stab klingt harmlos: Seine letzte Note steht noch auf `NOTE G#3`. Heb sie um einen Halbton an."],
+   "more": ["Gib Step fünfzehn vom Stab die Bedingung `2:2`: Die Drohung kommt nur noch in jedem zweiten Takt.", "Stell die Hat auf Step 16 auf `RATCHET` `X3`.", "Öffne `GLUE` und dreh ihn auf 35: Der Kompressor drückt den Mix runter, wenn die Kick zuschlägt."],
+   "takes": {"soft": "Die saubere Kick", "hard": "Die Kick übersteuert", "result": "Der fertige Hard Techno"}
   }
  }
 }

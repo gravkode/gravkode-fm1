@@ -251,6 +251,90 @@
     "Esta demo tiene un set preparado: [[EDIT]] con la blanca 13 dos veces. Mira en `MAP` qué huecos usa. [[EDIT]] con la blanca 16 devuelve los tuyos."
    ],
    "takes": {"factory": "HEAT a 100, el de fábrica", "own": "HEAT a 100, el tuyo", "result": "Ocho compases: HEAT, SPACE, la vuelta"}
+  },
+  "fr": {
+   "title": "Programmer tes macros",
+   "short": "Deux potards taillés pour un seul morceau : `HEAT` chauffe l'acid à blanc, `SPACE` la jette dans l'écho et fait reculer le kick.",
+   "goal": "Refaire `HEAT` et `SPACE` pour un morceau acid et en jouer pendant huit mesures.",
+   "lead": "Une macro, c'est un potard qui en bouge plusieurs. `LIVE` en a quatre, et chacune a quatre places : quoi bouger, et jusqu'où. Celles d'usine conviennent un peu à tout. Les tiennes savent où est l'acid dans ce morceau, et où est le kick auquel personne ne doit toucher.",
+   "result": "`HEAT` à fond fait maintenant hurler la ligne acid, et le kick garde son punch. `SPACE` envoie la ligne dans l'écho et recule le kick pendant ce temps. Huit mesures de jeu tiennent en trois gestes.",
+   "steps": {
+    "copy": {
+     "h": "Prends un morceau acid",
+     "t": "La démo `ACID TECHNO` est dans le pattern cinq. Copie-la dans le sept : les sons, le mixeur, les effets et le tempo de 134 suivent les notes, et le cinq reste intact."
+    },
+    "factory": {
+     "h": "Écoute le HEAT d'usine",
+     "t": "[[HOME+SEL]] ouvre `LIVE`. Tourne [[K4]] jusqu'à 100 : le mix gagne un décibel et demi, et ses crêtes tombent de 5 dB. Le punch a disparu, il reste un mur. Le `HEAT` d'usine n'appuie que sur le master, donc sur tout à la fois. [[EDIT]] avec la touche blanche 3 met les potards au repos."
+    },
+    "acid": {
+     "h": "De la chaleur pour la ligne",
+     "t": "La touche blanche 4 ouvre `MAP`. [[K1]] choisit la macro, [[K2]] la place, [[K3]] la cible, [[K4]] la profondeur. Baisse le `DRIVE` du master à 15. À la place trois, mets `S1 RES` avec une profondeur de 45 : ce potard monte maintenant la résonance de la ligne elle-même.",
+     "tip": "`TARGET` a 64 cibles. D'abord les niveaux de toutes les pistes, ensuite les départs d'effet et les panoramiques, puis le son, les effets et le master."
+    },
+    "hat": {
+     "h": "Un charleston pour compagnie",
+     "t": "Une place vide est éteinte : l'écran affiche `OFF`. Choisis `D4 VOL` et donne-lui 20, le charleston ouvert grandira avec la ligne. Vérifie à 100 : au-dessus de 3 kHz, la ligne a gagné 6 dB, et les crêtes du mix n'en ont perdu que 1."
+    },
+    "space": {
+     "h": "De l'écho pour la ligne",
+     "t": "La troisième macro, c'est `SPACE`. À la place un, descends la salle de 65 à 40 : à 134 BPM, une longue queue barbouille les notes. `SPACE` n'emmène que les pistes qui ont du `SEND`, et la ligne en a 14. D'où la place trois : `S1 SEND`, profondeur 50."
+    },
+    "kick": {
+     "h": "Le kick recule",
+     "t": "La place quatre : `D1 VOL`, profondeur −40. Le moins veut dire qu'une chose grandit pendant qu'une autre diminue. À 100, le kick est 9 dB plus bas, son sidechain se relâche et la basse remplit le grave toute seule."
+    },
+    "ride": {
+     "h": "Joue",
+     "t": "`HEAT` à 100, `SPACE` à 80, et sur le premier temps [[EDIT]] avec la touche blanche 3. Les deux macros s'effacent ensemble, le groove redevient sec et plein. Dans l'enregistrement, `HEAT` monte pendant trois mesures, `SPACE` pendant deux, et le retour en prend encore deux."
+    },
+    "save": {"h": "Sauvegarde", "t": "Arrête et sauvegarde. Les places sont communes à tous les patterns : ces deux potards sont donc à toi partout où [[S1]] joue quelque chose de mordant."}
+   },
+   "mistakes": ["Tu tournes `DEPTH` et c'est le niveau de [[S1]] qui change : une nouvelle place est réglée sur `S1 VOL`. D'abord la cible, ensuite la profondeur.", "À 100, le kick disparaît complètement : sa profondeur est à −100. Sur scène, tu tourneras jusqu'au bout, c'est sûr : essaie donc chaque macro à fond.", "Une macro n'ajoute rien : sa cible est déjà à 100 et ne peut pas aller plus loin. Laisse dans le mix de la place pour grandir."],
+   "more": ["Donne à `FILTER` une deuxième place, `HALL` 30. À droite du centre la salle grandit, à gauche elle rétrécit : là, les profondeurs changent de signe.", "Tant que les scènes A et B ne sont pas capturées, `MORPH` est une quatrième macro libre. Essaie `D3 DECAY` 40, et les charlestons s'allongent.", "Cette démo a un set tout prêt : [[EDIT]] avec la touche blanche 13, deux fois. Regarde dans `MAP` quelles places il utilise. [[EDIT]] avec la touche blanche 16 ramène les tiennes."],
+   "takes": {"factory": "HEAT à 100, celui d'usine", "own": "HEAT à 100, le tien", "result": "Huit mesures : HEAT, SPACE, le retour"}
+  },
+  "de": {
+   "title": "Eigene Makros programmieren",
+   "short": "Zwei Regler, gemacht für einen einzigen Track: `HEAT` bringt das Acid zum Glühen, `SPACE` wirft es ins Echo und schiebt die Kick nach hinten.",
+   "goal": "`HEAT` und `SPACE` für einen Acid-Track umbauen und damit acht Takte spielen.",
+   "lead": "Ein Makro ist ein Regler, der mehrere bewegt. `LIVE` hat vier davon, jedes mit vier Slots: was sich bewegt und wie weit. Die ab Werk passen zu allem ein bisschen. Deine wissen, wo in diesem Track das Acid sitzt und wo die Kick, die niemand anfassen darf.",
+   "result": "`HEAT` bis zum Anschlag bringt jetzt die Acid-Linie zum Schreien, und die Kick behält ihren Punch. `SPACE` schickt die Linie ins Echo und nimmt dabei die Kick zurück. Acht Takte Auftritt stehen auf drei Bewegungen.",
+   "steps": {
+    "copy": {
+     "h": "Nimm einen Acid-Track",
+     "t": "Die Demo `ACID TECHNO` liegt in Pattern fünf. Kopier sie in das siebte: Sounds, Mixer, Effekte und das Tempo von 134 ziehen mit den Noten um, und das fünfte bleibt heil."
+    },
+    "factory": {
+     "h": "Hör HEAT ab Werk",
+     "t": "[[HOME+SEL]] öffnet `LIVE`. Dreh [[K4]] hoch auf 100: Der Mix wird anderthalb Dezibel lauter, und seine Spitzen fallen um 5 dB. Der Punch ist weg, übrig bleibt eine Wand. `HEAT` ab Werk drückt nur auf den Master, also auf alles zugleich. [[EDIT]] mit der weißen 3 bringt die Regler in Ruhe."
+    },
+    "acid": {
+     "h": "Hitze für die Linie",
+     "t": "Die weiße 4 öffnet `MAP`. [[K1]] wählt das Makro, [[K2]] den Slot, [[K3]] das Ziel, [[K4]] die Tiefe. Nimm `DRIVE` vom Master auf 15 runter. Leg `S1 RES` mit einer Tiefe von 45 in Slot drei: Dieser Regler hebt jetzt die Resonanz der Linie selbst an.",
+     "tip": "`TARGET` hat 64 Plätze. Zuerst kommen die Pegel aller Spuren, dann Sends und Panorama, danach der Klang, die Effekte und der Master."
+    },
+    "hat": {
+     "h": "Eine Hat zur Gesellschaft",
+     "t": "Ein leerer Slot ist aus: Auf dem Display steht `OFF`. Wähl `D4 VOL` und gib ihm 20, damit die offene Hat mit der Linie wächst. Prüf es bei 100: Über 3 kHz ist die Linie 6 dB lauter, und die Spitzen des Mixes sind nur um 1 gefallen."
+    },
+    "space": {
+     "h": "Echo für die Linie",
+     "t": "Das dritte Makro ist `SPACE`. Nimm den Hall in Slot eins von 65 auf 40 runter: Bei 134 BPM verschmiert eine lange Hallfahne die Noten. `SPACE` zieht nur an Spuren, die etwas `SEND` haben, und die Linie hat 14. Darum Slot drei: `S1 SEND`, Tiefe 50."
+    },
+    "kick": {
+     "h": "Die Kick tritt zurück",
+     "t": "Slot vier: `D1 VOL`, Tiefe −40. Minus heißt, dass eins wächst, während das andere schrumpft. Bei 100 ist die Kick 9 dB leiser, ihre Sidechain lässt los, und der Bass füllt die Tiefen allein."
+    },
+    "ride": {
+     "h": "Spiel es",
+     "t": "`HEAT` auf 100, `SPACE` auf 80, und auf dem ersten Schlag [[EDIT]] mit der weißen 3. Beide Makros verschwinden zusammen, und der Groove ist wieder trocken und voll. In der Aufnahme steigt `HEAT` drei Takte lang, `SPACE` zwei, und der Rückweg hat noch einmal zwei."
+    },
+    "save": {"h": "Speichern", "t": "Halt an und speichere. Die Slots gelten für alle Patterns, diese beiden Regler gehören dir also überall, wo auf [[S1]] etwas Scharfes spielt."}
+   },
+   "mistakes": ["Du drehst `DEPTH`, und der Pegel von [[S1]] ändert sich: Ein neuer Slot steht auf `S1 VOL`. Erst das Ziel, dann die Tiefe.", "Bei 100 ist die Kick ganz weg: Ihre Tiefe ist −100. Auf der Bühne drehst du garantiert bis zum Anschlag, also teste jedes Makro genau dort.", "Ein Makro bringt nichts dazu: Sein Ziel steht schon auf 100 und kann nirgends mehr hin. Lass im Mix Platz zum Wachsen."],
+   "more": ["Gib `FILTER` einen zweiten Slot, `HALL` 30. Rechts von der Mitte wächst der Hall, links davon schrumpft er: Dort drehen die Tiefen ihr Vorzeichen um.", "Solange die Szenen A und B nicht aufgenommen sind, ist `MORPH` ein freies viertes Makro. Probier `D3 DECAY` 40, und die Hats werden länger.", "Zu dieser Demo gibt es ein fertiges Set: [[EDIT]] mit zweimal der weißen 13. Schau in `MAP`, welche Slots es benutzt. [[EDIT]] mit der weißen 16 holt deine zurück."],
+   "takes": {"factory": "HEAT auf 100, ab Werk", "own": "HEAT auf 100, deins", "result": "Acht Takte: HEAT, SPACE, zurück"}
   }
  }
 }

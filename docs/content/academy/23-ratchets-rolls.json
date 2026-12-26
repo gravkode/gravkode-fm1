@@ -223,6 +223,73 @@
     "Dale `X4` a la nota de bajo del paso 7. La nota larga se rompe en cuatro empujones."
    ],
    "takes": {"plain": "Sin ratchets", "result": "Con ratchets y redoble"}
+  },
+  "fr": {
+   "title": "Ratchets et roulements",
+   "short": "Un charleston qui bégaie et une caisse claire qui accélère en fin de phrase. Trois pas au lieu d'une douzaine.",
+   "goal": "Couper un pas en morceaux avec `RATCHET`, régler leur densité avec `DURATION` et poser un roulement qui sonne une fois toutes les quatre mesures.",
+   "lead": "Un pas de la grille est une double croche. La grille ne descend pas plus bas, mais le pas, si : un coup en devient deux, trois, huit. C'est à un beat lent que ça profite le plus. Le kick et la caisse claire marchent à grandes enjambées, et entre eux, tout à coup, quelqu'un renverse sa petite monnaie.",
+   "result": "Un beat lourd à 140 BPM qui marche deux fois moins vite qu'il ne compte. La basse glisse du sol dièse au sol, le charleston bégaie deux fois par mesure, et toutes les quatre mesures la caisse claire accélère et renvoie la phrase au début.",
+   "steps": {
+    "drums": {
+     "h": "Une mesure large",
+     "t": "140 BPM, mais une seule caisse claire, au pas neuf. La mesure en devient deux fois plus large qu'en techno. Kick sur 1, 4 et 11, charleston en croches régulières : aujourd'hui, il a du travail."
+    },
+    "bass": {
+     "h": "Une basse qui grogne",
+     "t": "`I HRODIVKA`, c'est de la FM avec du drive. Deux notes par mesure : sol pendant six pas, puis sol dièse pendant huit. Un demi-ton vers le haut et retour, une basse sombre n'a besoin de rien d'autre."
+    },
+    "mix": {"h": "Niveaux", "t": "Une basse pareille est pleine de médiums : `VOL` 70, sinon elle couvre tout. Caisse claire à 65, charleston à 50, kick à 100."},
+    "hats": {
+     "h": "Un pas, trois coups",
+     "t": "Maintiens le pas, puis [[EDIT]], et tourne [[K2]]. Pas 3, `X2` : un coup toutes les 54 ms, un bref bégaiement. Pas 7, `X3` : toutes les 36 ms, ça crépite. Donne-lui maintenant `DURATION` 2 : les trois mêmes coups s'étalent sur deux pas, 71 ms chacun, et deviennent des triolets. C'est mieux.",
+     "tip": "`RATCHET` dit combien, `DURATION` dit sur quelle place."
+    },
+    "roll": {
+     "h": "La caisse claire accélère",
+     "t": "Pas 13 : vélocité 60, longueur 2, `X3`. Pas 15 : vélocité 100, longueur 2, `X4`. Les coups viennent d'abord toutes les 71 ms et moins fort, puis toutes les 54 à pleine force. Un roulement qui monte en force et en densité mène quelque part. Un roulement régulier fait du bruit. Laisse les pas 14 et 16 vides, les ratchets les remplissent déjà."
+    },
+    "cond": {
+     "h": "Une fois sur quatre mesures",
+     "t": "À chaque mesure, le roulement te lasserait en une minute. Maintiens le pas et tourne [[ALGORITHM]] jusqu'à `4:4` : il sonne au quatrième tour sur quatre. Fais-le pour les deux et écoute la phrase entière."
+    },
+    "save": {"h": "Sauvegarde", "t": "Arrête et sauvegarde. À la prochaine leçon, ce même beat monte sur scène."}
+   },
+   "mistakes": ["Le roulement ne vient jamais : l'écran affiche `1:8` et pas `4:4`. Un cran de trop, et tu attends huit mesures.", "Un ratchet à enlever : [[EDIT]], puis la touche du pas. `LOCKS CLEARED 7` veut dire qu'il ne reste que le coup.", "Les coups se mélangent en bouillie : un autre pas est allumé sous le ratchet. Tout ce que couvre `DURATION` doit se taire."],
+   "more": ["Un roulement paresseux, pour comparer : éteins le pas 15, donne au pas 13 une longueur de 4 et `X6`. Un flot régulier, bien avant un passage calme.", "Mets le pas 15 sur `X8`. Avec un coup toutes les 27 ms, l'oreille commence à entendre un son tenu et plus un roulement.", "Donne `X4` à la note de basse du pas 7. La longue note se casse en quatre poussées."],
+   "takes": {"plain": "Sans ratchets", "result": "Avec ratchets et roulement"}
+  },
+  "de": {
+   "title": "Ratchets und Wirbel",
+   "short": "Eine Hat, die stottert, und eine Snare, die am Ende der Phrase Tempo aufnimmt. Drei Steps statt eines Dutzends.",
+   "goal": "Einen Step mit `RATCHET` in Teile schneiden, mit `DURATION` einstellen, wie dicht sie liegen, und einen Wirbel setzen, der einmal in vier Takten kommt.",
+   "lead": "Ein Step im Raster ist eine Sechzehntel. Feiner kann das Raster nicht, der Step schon: Aus einem Hit werden zwei, drei, acht. Ein langsamer Beat hat am meisten davon. Kick und Snare gehen mit großen Schritten, und dazwischen klimpert plötzlich Kleingeld.",
+   "result": "Ein schwerer Beat bei 140 BPM, der halb so schnell geht, wie er zählt. Der Bass rutscht von Gis runter auf G, die Hat stottert zweimal pro Takt, und in jedem vierten Takt zieht die Snare an und wirft die Phrase zurück an den Anfang.",
+   "steps": {
+    "drums": {
+     "h": "Ein breiter Takt",
+     "t": "140 BPM, aber nur eine Snare, auf Step neun. Das macht den Takt doppelt so breit wie im Techno. Kick auf 1, 4 und 11, die Hat in gleichmäßigen Achteln: Sie hat heute noch zu tun."
+    },
+    "bass": {"h": "Ein Bass, der knurrt", "t": "`I HRODIVKA` ist FM mit Drive. Zwei Noten pro Takt: G für sechs Steps, dann Gis für acht. Ein Halbton hoch und zurück, mehr braucht ein finsterer Bass nicht."},
+    "mix": {"h": "Pegel", "t": "So ein Bass ist voller Mitten, also `VOL` 70, sonst deckt er alles zu. Snare 65, Hats 50, die Kick auf 100."},
+    "hats": {
+     "h": "Ein Step, drei Hits",
+     "t": "Halte den Step, dann [[EDIT]], und dreh an [[K2]]. Step 3, `X2`: Hits im Abstand von 54 ms, ein kurzes Stottern. Step 7, `X3`: 36 ms Abstand, das rasselt schon. Gib ihm jetzt `DURATION` 2: Dieselben drei Hits verteilen sich auf zwei Steps, alle 71 ms einer, und werden zu Triolen. Besser.",
+     "tip": "`RATCHET` sagt, wie viele, `DURATION` sagt, auf wie viel Platz."
+    },
+    "roll": {
+     "h": "Die Snare zieht an",
+     "t": "Step 13: Velocity 60, Länge 2, `X3`. Step 15: Velocity 100, Länge 2, `X4`. Erst kommen die Hits alle 71 ms und leiser, dann alle 54 ms mit voller Kraft. Ein Wirbel, der lauter und dichter wird, führt irgendwohin. Ein gleichförmiger macht nur Lärm. Lass die Steps 14 und 16 leer, die Ratchets füllen sie schon."
+    },
+    "cond": {
+     "h": "Einmal in vier Takten",
+     "t": "In jedem Takt wäre der Wirbel nach einer Minute langweilig. Halte den Step und dreh [[ALGORITHM]] auf `4:4`: Jetzt spielt er in jeder vierten Runde. Mach das bei beiden und hör dir die ganze Phrase an."
+    },
+    "save": {"h": "Speichern", "t": "Halt an und speichere. In der nächsten Lektion geht genau dieser Beat auf die Bühne."}
+   },
+   "mistakes": ["Der Wirbel kommt nicht: Auf dem Display steht `1:8` statt `4:4`. Ein Klick zu viel, und du wartest acht Takte.", "Ein Ratchet soll weg: [[EDIT]], dann die Taste des Steps. `LOCKS CLEARED 7` heißt, dass nur der Hit übrig ist.", "Die Hits werden zu Brei: Unter dem Ratchet ist noch ein Step an. Alles, was `DURATION` abdeckt, muss schweigen."],
+   "more": ["Ein fauler Wirbel zum Vergleich: Schalt Step 15 aus und gib Step 13 die Länge 4 und `X6`. Ein gleichmäßiger Strom, gut vor einer ruhigen Stelle.", "Stell Step 15 auf `X8`. Bei einem Hit alle 27 ms hört das Ohr allmählich einen Ton und keinen Wirbel mehr.", "Gib der Bassnote auf Step 7 `X4`. Die lange Note zerfällt in vier Stöße."],
+   "takes": {"plain": "Ohne Ratchets", "result": "Mit Ratchets und Wirbel"}
   }
  }
 }

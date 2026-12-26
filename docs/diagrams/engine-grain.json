@@ -3,7 +3,9 @@
   "en": "GRAIN: a short burst in every cycle",
   "uk": "GRAIN: короткий сплеск у кожному періоді",
   "ru": "GRAIN: короткий всплеск в каждом периоде",
-  "es": "GRAIN: una ráfaga corta en cada ciclo"
+  "es": "GRAIN: una ráfaga corta en cada ciclo",
+  "fr": "GRAIN : une courte rafale à chaque cycle",
+  "de": "GRAIN: ein kurzer Stoß in jeder Periode"
  },
  "size": [
   1000,
@@ -744,7 +746,9 @@
     "en": "out",
     "uk": "вихід",
     "ru": "выход",
-    "es": "salida"
+    "es": "salida",
+    "fr": "sortie",
+    "de": "Ausgang"
    },
    "size": 18
   },
@@ -832,7 +836,9 @@
     "en": "formant 1",
     "uk": "форманта 1",
     "ru": "форманта 1",
-    "es": "formante 1"
+    "es": "formante 1",
+    "fr": "formant 1",
+    "de": "Formant 1"
    },
    "anchor": "middle",
    "in": "a",
@@ -846,7 +852,9 @@
     "en": "formant 2",
     "uk": "форманта 2",
     "ru": "форманта 2",
-    "es": "formante 2"
+    "es": "formante 2",
+    "fr": "formant 2",
+    "de": "Formant 2"
    },
    "anchor": "middle",
    "in": "b",

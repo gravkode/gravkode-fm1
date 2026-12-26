@@ -3,7 +3,9 @@
   "en": "SWARM: eight streams of short saws",
   "uk": "SWARM: вісім потоків коротких пилок",
   "ru": "SWARM: восемь потоков коротких пил",
-  "es": "SWARM: ocho flujos de sierras cortas"
+  "es": "SWARM: ocho flujos de sierras cortas",
+  "fr": "SWARM : huit flux de courtes dents de scie",
+  "de": "SWARM: acht Ströme kurzer Sägezähne"
  },
  "size": [
   1000,
@@ -186,7 +188,9 @@
     "en": "out",
     "uk": "вихід",
     "ru": "выход",
-    "es": "salida"
+    "es": "salida",
+    "fr": "sortie",
+    "de": "Ausgang"
    },
    "size": 18
   },
@@ -259,7 +263,9 @@
     "en": "8 streams of grains",
     "uk": "8 потоків зерен",
     "ru": "8 потоков зёрен",
-    "es": "8 flujos de granos"
+    "es": "8 flujos de granos",
+    "fr": "8 flux de grains",
+    "de": "8 Ströme aus Grains"
    },
    "anchor": "middle",
    "in": "s",

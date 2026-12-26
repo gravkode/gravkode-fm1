@@ -1,0 +1,131 @@
+{
+ "title": "Klang-Engines",
+ "seo": "Die {n_engines} Plaits-Engines auf dem M-VAVE FM-1 · Terykons",
+ "description": "Die {n_engines} Engines von Mutable Instruments Plaits auf dem FM-1: wie jede klingt, wofür sie gut ist, ihre Regler und Werksounds.",
+ "lead": "{n_synth} Engines für die Synth-Spuren und {n_drum} für die Drum-Spuren. Dreh an [[ALGORITHM]], und aus der Spur wird etwas anderes.",
+ "filter": "Engines anzeigen",
+ "f_all": "Alle",
+ "f_synth": "Synth S1–S4",
+ "f_drum": "Drums D1–D4",
+ "count": "Angezeigte Engines:",
+ "load": "Last",
+ "load_of": "{n} von 5",
+ "inside": "Regler, Schaubild, Sounds",
+ "sounds": "Werksounds",
+ "how": "So funktioniert sie",
+ "use": "Gut für",
+ "try": "Probier es",
+ "dg": "Die Engine als Schaubild",
+ "load_h": "Was sie den Prozessor kostet",
+ "load_t": "Die Balken zeigen, wie schwer eine Engine im Vergleich zu den anderen ist. Die Synth-Spuren teilen sich vier Stimmen, und mit [[GLO]] `VOICES` verteilst du sie, wie du willst. Wenn `CPU` auf dem Display hoch steht, nimm eine leichtere Engine oder weniger `UNISON`.",
+ "e": {
+  "WAVESHAPE": {
+   "kind": "Eine gefaltete Welle",
+   "t": "Ein Dreieck läuft durch einen Waveshaper und einen Wavefolder. `FOLD` legt Schicht für Schicht Obertöne drauf. Gut für Leads, die sich durchsetzen müssen."
+  },
+  "FM 2-OP": {
+   "kind": "FM mit zwei Operatoren",
+   "t": "Ein Oszillator verbiegt die Tonhöhe eines anderen. `INDEX` ist die Helligkeit, `RATIO` die Harmonie, `FEEDBACK` der Dreck. Gummi-Bässe und kurze Keys."
+  },
+  "ANALOG": {
+   "kind": "Der klassische Synth",
+   "t": "Ein Puls mit Hard Sync und ein Sägezahn mit variabler Form, gegeneinander verstimmt. Hier fängst du an, wenn du schlicht Synth willst."
+  },
+  "MODAL": {
+   "kind": "Glocken, Stäbe und Platten",
+   "t": "Eine Bank von Resonatoren, angeschlagen oder mit Rauschen angeregt. `MATERIAL` geht von Holz bis Metall. Schlag eine Note an, und sie klingt von selbst aus."
+  },
+  "GRAIN": {
+   "kind": "Grains mit Formanten",
+   "t": "Kurze Sinuswellen starten mit jedem Zyklus der Note neu und formen einen Vokal, den nie jemand gesprochen hat. Seltsame Texturen und Effekte."
+  },
+  "ADDITIVE": {
+   "kind": "Klang aus Obertönen",
+   "t": "24 Harmonische, dazu acht wie bei einer Orgel auf AUX. `PEAK` legt fest, wo sie sich sammeln, `BUMPS`, wie viele Hügel es gibt. Orgeln und gläserne Keys."
+  },
+  "WAVETABLE": {
+   "kind": "Wavetables",
+   "t": "Acht Bänke mit 8 × 8 Wellen und weichen Übergängen dazwischen. Ein langsamer LFO auf `ROW` hält selbst eine einzige lange Note lebendig."
+  },
+  "CHORDS": {
+   "kind": "Ein Akkord mit einer Taste",
+   "t": "Vier Töne eines Akkords aus der Taste, die du drückst. `CHORD` wählt ihn aus, `INVERSION` kehrt ihn um. Lock beide auf Steps, und die Spur spielt eine Akkordfolge."
+  },
+  "SPEECH": {
+   "kind": "Eine Stimme und Wörter",
+   "t": "Vokale, eine alte Computerstimme und ganze Wörter. Von allen Synth-Engines belastet diese den Prozessor am wenigsten."
+  },
+  "SWARM": {
+   "kind": "Ein Schwarm von Oszillatoren",
+   "t": "Acht Sägezähne und Sinuswellen, jede atmet für sich. Vom engen Unisono bis zur Wolke aus einzelnen Grains. Breite Pads."
+  },
+  "NOISE": {
+   "kind": "Rauschen, das Noten spielt",
+   "t": "Getaktetes Rauschen durch zwei resonante Filter. Wind, Dampf, Brandung und mit viel `RESONANCE` sogar eine Melodie."
+  },
+  "PARTICLE": {
+   "kind": "Tropfen und Staub",
+   "t": "Zufällige Impulse treffen auf Resonatoren und zerfließen in einem Diffusor. Regen in der Zeche, Vinylknistern, ein lebendiger Untergrund."
+  },
+  "STRING": {
+   "kind": "Eine Saite",
+   "t": "Das Modell einer gezupften oder gestrichenen Saite. `DECAY` sagt, wie lange sie klingt, `MATERIAL` macht sie zu Nylon oder Draht."
+  },
+  "KICK": {
+   "kind": "Analoge Bassdrum",
+   "t": "Ein Modell der Schaltung klassischer Drum-Maschinen: ein Resonator, der einen Stoß bekommt. Weiche Tiefen und ein langer Ausklang. Auf einer Synth-Spur wird ein Bass daraus."
+  },
+  "SNARE": {
+   "kind": "Analoge Snare",
+   "t": "Ein paar Resonatoren und das Rauschen des Snare-Teppichs. `SNAPPY` verschiebt die Balance zwischen Körper und Rauschen."
+  },
+  "HI-HAT": {
+   "kind": "Metallische Hi-Hat",
+   "t": "Sechs Rechteckwellen und Rauschen durch Filter. Kurzes `DECAY` ist eine geschlossene Hi-Hat, langes eine offene: Lock es auf Steps."
+  },
+  "VA VCF": {
+   "kind": "Analog mit eigenem Filter",
+   "t": "Ein Oszillator mit Sub geht direkt in den resonanten Filter der Engine, noch vor der Seite `FILTER`. Warme Bässe und Acid-Linien fast ohne Arbeit."
+  },
+  "PHASE DIST": {
+   "kind": "Phasenverzerrung",
+   "t": "Ein Sinus, in ungleichmäßigem Tempo ausgelesen. Der Klang japanischer Synths der Achtziger: scharf, mit Resonanz und ohne Filter."
+  },
+  "6-OP FM 1": {
+   "kind": "Sechs Operatoren, Bank eins",
+   "t": "FM wie beim DX7, 32 Patches unter `PATCH`. Neun schnelle Seiten für das Wichtige, dahinter jeder Operator einzeln."
+  },
+  "6-OP FM 2": {
+   "kind": "Sechs Operatoren, Bank zwei",
+   "t": "Weitere 32 Patches derselben FM. `BRIGHTNESS` öffnet die Höhen, `ENVELOPE` dehnt oder strafft alle Hüllkurven des Patches auf einmal."
+  },
+  "6-OP FM 3": {
+   "kind": "Sechs Operatoren, Bank drei",
+   "t": "Die letzten 32 Patches, 96 insgesamt. Algorithmus, Feedback und Operatorpegel kannst du ändern und als eigenen Sound behalten."
+  },
+  "TERRAIN": {
+   "kind": "Ein Gang durchs Gelände",
+   "t": "Ein Punkt läuft in einer Ellipse über eine Landschaft, und ihre Höhe wird zu Klang. `RADIUS` macht die Runde weiter, und der Ton wächst wie ein Hügel. Pads, die sich bewegen."
+  },
+  "STRING MCH": {
+   "kind": "String-Maschine",
+   "t": "Ein Akkord, ein Filter und ein Stereo-Ensemble wie in den Keyboards der Siebziger. Eine Taste, und der Raum atmet."
+  },
+  "CHIPTUNE": {
+   "kind": "Spielkonsole",
+   "t": "Rechteckwellen als Akkord oder schnelles Arpeggio, dazu ein Dreieck-Bass auf AUX. `ARPEGGIO` bestimmt, wie die Noten laufen."
+  },
+  "SYN KICK": {
+   "kind": "Synthetische Bassdrum",
+   "t": "Ein Sinus, dessen Tonhöhe fällt, mit Drive. Kürzer und härter als `KICK`, im Techno zu Hause."
+  },
+  "SYN SNARE": {
+   "kind": "Synthetische Snare",
+   "t": "Zwei Sinuswellen und hohes Rauschen. Ein gerader, trockener Schlag für Electro und Breaks."
+  },
+  "RING HAT": {
+   "kind": "Ringmodulierte Hi-Hat",
+   "t": "Wellen, miteinander multipliziert zu einem kalten Klirren. `TONE` schiebt es höher oder tiefer."
+  }
+ }
+}

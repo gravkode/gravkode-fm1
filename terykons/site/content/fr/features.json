@@ -1,0 +1,180 @@
+{
+ "title": "Ce que fait un FM-1 avec Terykons",
+ "seo": "Ce que fait le M-VAVE FM-1 avec le firmware Terykons",
+ "description": "Ce que Terykons apporte au FM-1 : {n_synth} moteurs de synthèse, séquenceur à verrous, morceaux, mixeur, effets, LIVE, audio USB, MIDI et Ableton Link.",
+ "lead": "Tout ce qui est ici tourne sur l'instrument lui-même. Les plages et les noms viennent du firmware.",
+ "groups": [
+  {
+   "id": "sound",
+   "to": "engines",
+   "s": "osc",
+   "h": "Son",
+   "t": "Quatre pistes de synthé et quatre de batterie, chacune avec son moteur, son timbre et son caractère.",
+   "b": "Tous les moteurs",
+   "list": [
+    {
+     "h": "{n_engines} moteurs Plaits",
+     "t": "{n_synth} au choix sur une piste de synthé, {n_drum} sur une piste de batterie. Analogique, FM, tables d'ondes, modélisation physique, grains, voix."
+    },
+    {
+     "h": "Un filtre à six modèles",
+     "t": "`LP`, `BP`, `HP`, `LADDER`, `ACID` et `DIRTY`, ouvert par l'enveloppe, le clavier et la vélocité (la force de frappe)."
+    },
+    {
+     "h": "Drive et dérive",
+     "t": "`WARM`, `TUBE`, `TAPE`, `DIRTY`, et `DRIFT` pour la petite instabilité des vieilles machines."
+    },
+    {
+     "h": "Sub et unisson",
+     "t": "Un sub-oscillateur une ou deux octaves plus bas, et jusqu'à quatre voix à l'unisson étalées dans la stéréo."
+    },
+    {
+     "h": "{n_sounds} sons d'usine",
+     "t": "Quatre banques : Factory, Club, Warm, Industrial. Et 64 places pour les tiens."
+    },
+    {
+     "h": "Des touches qui sentent la main",
+     "t": "La force de frappe règle le niveau ; si tu appuies plus fort sur une note tenue, son filtre s'ouvre."
+    }
+   ]
+  },
+  {
+   "id": "sequencer",
+   "to": "sequencer",
+   "s": "seq-steps",
+   "h": "Séquenceur",
+   "t": "Un pas retient plus qu'une note : il peut avoir ses propres réglages, son propre son et son propre sens du temps.",
+   "b": "Comment se joue un pas",
+   "list": [
+    {
+     "h": "Jusqu'à 64 pas par piste",
+     "t": "Chaque piste a sa longueur, sa vitesse de 1/16 à 1/2 et son swing de 50 à 75 %."
+    },
+    {
+     "h": "Verrous (parameter locks)",
+     "t": "Maintiens un pas, tourne un potard. Jusqu'à 512 verrous par pattern ; `SLIDE` glisse de l'un à l'autre."
+    },
+    {
+     "h": "Le temps à ta façon",
+     "t": "`MICRO` décale un pas jusqu'à une demi-double-croche, `RATCHET` le joue 2, 3, 4, 6 ou 8 fois."
+    },
+    {
+     "h": "Conditions et hasard",
+     "t": "Un pas peut jouer une fois sur deux, seulement pendant un fill, ou avec une probabilité de 5 à 95 %."
+    },
+    {
+     "h": "En temps réel ou pas à pas",
+     "t": "Joue sur le métronome ou entre les notes une par une. Les mouvements des potards s'enregistrent avec elles."
+    },
+    {
+     "h": "Variations et annulation",
+     "t": "`RANDOM` change les notes, la vélocité et le son autant que tu le tournes. [[HOME+SEQ]] remet tout comme avant."
+    }
+   ]
+  },
+  {
+   "id": "song",
+   "to": "song",
+   "s": "song",
+   "h": "Patterns et morceaux",
+   "t": "De la boucle de deux mesures au morceau entier, sans quitter l'instrument.",
+   "b": "Comment construire un morceau",
+   "list": [
+    {
+     "h": "16 patterns",
+     "t": "Le suivant entre quand la piste la plus longue a fini son tour : le changement tombe toujours en place."
+    },
+    {
+     "h": "Un pattern avec ses propres sons",
+     "t": "Un pattern peut avoir ses sons, son mixeur, ses effets, son master et son tempo, puis rendre au morceau les siens."
+    },
+    {
+     "h": "Une chaîne en une seconde",
+     "t": "Maintiens [[HOME]] et appuie sur les patterns dans l'ordre que tu veux : ils tournent en boucle."
+    },
+    {
+     "h": "Song Mode",
+     "t": "Jusqu'à 64 lignes : un pattern, de 1 à 32 répétitions et les pistes qui se taisent."
+    }
+   ]
+  },
+  {
+   "id": "mix",
+   "to": "signal",
+   "s": "mixer",
+   "h": "Mix et master",
+   "t": "Tout le chemin de la piste au haut-parleur, avec de la place pour le grave et pour l'air.",
+   "b": "Le trajet du son, en schéma",
+   "list": [
+    {
+     "h": "Un mixeur à huit pistes",
+     "t": "Niveau, départ d'effet, panoramique, largeur et filtre DJ sur chacune. Les niveaux et les crêtes se voient à l'écran."
+    },
+    {
+     "h": "Un sidechain par piste",
+     "t": "N'importe quelle piste peut en faire baisser une autre : profondeur, seuil, attaque, relâchement, de 1:1 à 20:1."
+    },
+    {
+     "h": "`HALL`, `TAPE` et `ECHO`",
+     "t": "Une réverbe aux couleurs de bande et un écho calé sur le tempo."
+    },
+    {
+     "h": "`MASTER`, `GLUE`, `EQ`",
+     "t": "Saturation, compresseur sur tout le mix, trois bandes de tonalité et du volume propre avec le potard `GAIN`, puis un limiteur doux à la fin."
+    }
+   ]
+  },
+  {
+   "id": "live",
+   "to": "live",
+   "s": "live",
+   "h": "LIVE",
+   "t": "Une page pour jouer devant des gens : l'essentiel sous quatre potards.",
+   "b": "Ouvrir LIVE",
+   "list": [
+    {
+     "h": "Deux scènes et un morph",
+     "t": "`MORPH` emmène le mix, les sons et les effets de la scène A à la scène B."
+    },
+    {
+     "h": "Quatre macros",
+     "t": "Chaque potard pilote jusqu'à quatre paramètres, chacun avec sa profondeur."
+    },
+    {
+     "h": "Groupes de mute",
+     "t": "Quatre ensembles de pistes sur les touches 5–8 : un break ou un drop d'un seul doigt."
+    },
+    {
+     "h": "Des sets tout prêts",
+     "t": "Scènes, potards et groupes pour chacune des six démos : [[EDIT]] + touche blanche 9–14."
+    }
+   ]
+  },
+  {
+   "id": "connect",
+   "to": "usb",
+   "s": "usb",
+   "h": "Branchements",
+   "t": "Le FM-1 joue seul, et reste en rythme avec les autres.",
+   "b": "Audio USB",
+   "list": [
+    {
+     "h": "Audio USB : 10 et 2",
+     "t": "Dix canaux vers l'ordinateur : le mix et les huit pistes. Deux au retour, vers le haut-parleur du FM-1."
+    },
+    {
+     "h": "MIDI",
+     "t": "USB et Bluetooth dans les deux sens, une prise TRS en entrée. Les CC tournent les potards et s'enregistrent dans le pattern."
+    },
+    {
+     "h": "Ableton Link",
+     "t": "Tempo, temps et départ communs avec Live, les applis du téléphone et d'autres FM-1."
+    },
+    {
+     "h": "Tes fichiers dans le navigateur",
+     "t": "Companion range patterns, sons, morceau et réglages dans une seule archive, et les remet en place."
+    }
+   ]
+  }
+ ]
+}

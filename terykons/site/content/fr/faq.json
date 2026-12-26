@@ -1,0 +1,161 @@
+{
+ "title": "Questions et réponses",
+ "seo": "Terykons, sans danger pour le FM-1 ? Questions et réponses",
+ "description": "Installer Terykons, est-ce risqué ? Peut-on revenir au firmware d'origine ? Ce qu'il faut pour l'installer, combien de voix, et la question des samples.",
+ "lead": "Des réponses courtes à ce qu'on demande le plus.",
+ "jump": true,
+ "sections": [
+  {
+   "id": "before",
+   "short": "Avant d'installer",
+   "h": "Avant d'installer",
+   "b": [
+    {
+     "qa": [
+      {
+       "id": "free",
+       "q": "Combien ça coûte ?",
+       "a": [
+        "Rien. Le firmware est libre, sous licence GPL-3.0, et son code est sur GitHub."
+       ]
+      },
+      {
+       "id": "risk",
+       "q": "Je risque d'abîmer mon FM-1 ?",
+       "a": [
+        "Un firmware non officiel s'installe toujours à tes risques, et le fabricant n'en répond pas. Le chargeur de démarrage du FM-1 reste en place : si une mise à jour est interrompue, tu peux donc la recommencer. Ne coupe pas le courant et ne débranche pas le câble pendant l'écriture."
+       ]
+      },
+      {
+       "id": "stock",
+       "q": "Je peux revenir au firmware d'origine ?",
+       "a": [
+        "Oui, depuis la même [page d'installation](install). Sauvegarde d'abord tes patterns avec [Companion](companion) : le firmware d'origine ne les lit pas."
+       ]
+      },
+      {
+       "id": "need",
+       "q": "Que faut-il pour l'installer ?",
+       "a": [
+        "Un ordinateur, Chrome ou Edge, et un câble USB qui transporte des données, pas seulement du courant."
+       ]
+      },
+      {
+       "id": "newer",
+       "q": "J'ai un FM-1 plus récent. Ça marchera ?",
+       "a": [
+        "Oui, à partir de la version 0.44.1. Sur les FM-1 récents, les versions plus anciennes ne gardaient aucun réglage et affichaient des couleurs pâles."
+       ]
+      },
+      {
+       "id": "update",
+       "q": "Une mise à jour efface-t-elle mes patterns ?",
+       "a": [
+        "Non, ils restent quand tu mets Terykons à jour. Une copie ne fait quand même pas de mal : [Companion](companion) range tout dans un seul fichier."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "playing",
+   "look": "plain",
+   "short": "Pour jouer",
+   "h": "Pour jouer",
+   "b": [
+    {
+     "qa": [
+      {
+       "id": "computer",
+       "q": "Faut-il un ordinateur pour jouer ?",
+       "a": [
+        "Non. Il sert à installer, à sauvegarder et à enregistrer dans une DAW."
+       ]
+      },
+      {
+       "id": "voices",
+       "q": "Combien de notes sonnent en même temps ?",
+       "a": [
+        "Quatre voix à partager entre S1–S4, et une pour chacune des quatre pistes de batterie. La page [[GLO]] répartit les voix."
+       ]
+      },
+      {
+       "id": "samples",
+       "q": "Est-ce qu'il lit des samples ?",
+       "a": [
+        "Non. Tous les sons, batterie comprise, sont fabriqués au moment où ils jouent. Tu ne peux pas charger ton propre WAV."
+       ]
+      },
+      {
+       "id": "patterns",
+       "q": "Je peux avoir plus de 16 patterns ?",
+       "a": [
+        "Pas dans la mémoire du FM-1. Garde les autres en fichiers avec [Companion](companion) et remets-les quand tu en as besoin."
+       ]
+      },
+      {
+       "id": "names",
+       "q": "Pourquoi les sons portent-ils des noms de villes ?",
+       "a": [
+        "Ce sont des villes et des villages de la région de Donetsk. Terykons vient de là, comme les terrils de son écran."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "connecting",
+   "short": "Branchements",
+   "h": "Branchements",
+   "b": [
+    {
+     "qa": [
+      {
+       "id": "keyboard",
+       "q": "Je peux brancher un clavier USB directement ?",
+       "a": [
+        "Non. Branche le clavier sur la prise MIDI IN ou passe par un ordinateur."
+       ]
+      },
+      {
+       "id": "bluetooth",
+       "q": "Le son sort-il sur un casque Bluetooth ?",
+       "a": [
+        "Non, le Bluetooth ne transporte que le MIDI : notes, horloge et contrôle. Le son sort par le haut-parleur, la prise casque et l'USB."
+       ]
+      },
+      {
+       "id": "midiout",
+       "q": "Y a-t-il une sortie MIDI ?",
+       "a": [
+        "En USB et en Bluetooth, oui. La prise du boîtier n'est qu'une entrée."
+       ]
+      },
+      {
+       "id": "windows",
+       "q": "Ça marche avec Windows ?",
+       "a": [
+        "L'audio USB, le MIDI et Link suivent des standards communs, mais ils n'ont été testés que sur Mac."
+       ]
+      }
+     ]
+    },
+    {
+     "go": [
+      {
+       "to": "trouble",
+       "b": "Dépannage",
+       "main": true
+      },
+      {
+       "to": "docs",
+       "b": "Toute la documentation"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

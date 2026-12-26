@@ -236,6 +236,93 @@
     "Que un portátil grabe la jam por diez entradas desde una FM-1, y la otra vaya a una entrada de audio. Los mejores ocho compases aparecerán mañana."
    ],
    "takes": {"floor": "Primer papel: ritmo y bajo", "tune": "Segundo papel: acordes y melodía", "result": "Cuatro cuadros: ritmo, los dos, melodía, los dos"}
+  },
+  "fr": {
+   "title": "Une jam à plusieurs appareils",
+   "short": "Une chanson pour deux : qui tient le kick, qui a la mélodie, comment échanger les rôles et comment finir ensemble.",
+   "goal": "Partager un pattern en deux parties et le jouer avec quelqu'un par Link, en échangeant les rôles d'une seule touche.",
+   "lead": "Link met la mesure en commun, et la musique naît d'une entente. La pire jam est celle où tout le monde joue tout. Ici, le pattern de la leçon 10 est coupé en deux : le grave et le rythme dans les mains de l'un, les accords et la mélodie dans celles de l'autre. Chaque moitié tient debout toute seule, et ensemble elles font la chanson.",
+   "need": ["Un autre appareil avec Link : un deuxième FM-1, un portable avec Live ou un téléphone.", "Une petite table de mixage ou deux enceintes : aucun son ne passe par Link, chacun joue par sa propre sortie."],
+   "result": "Huit mesures pour deux : le rythme seul, les deux, la mélodie seule dans la salle, encore les deux. Dans l'enregistrement, un seul FM-1 joue les deux parties. Dans une jam, deux FM-1 se relaient de la même façon.",
+   "steps": {
+    "agree": {
+     "h": "Trois choses à décider",
+     "t": "Une minute de discussion sauve la soirée. Deux kicks se disputent même quand ils sont parfaitement calés, alors le grave reste toujours dans les mains d'une seule personne.",
+     "pc": ["Qui tient le kick et la basse. Les autres n'y vont pas.", "La tonalité : la mineur.", "Le tempo : 132. Une seule personne le tourne, même si tout le monde le pourrait."]
+    },
+    "all": {"h": "Le groupe des deux", "t": "Rien n'est coupé, et la touche blanche 8 retient tout. L'ordre des touches est celui des leçons 54 et 55 : la huit ramène toujours l'effectif complet."},
+    "floor": {
+     "h": "Première partie : le sol",
+     "t": "Enlève les accords et la mélodie. Il reste le kick, la basse, la caisse claire et les charlestons. C'est la touche blanche 5, et tout le reste repose dessus."
+    },
+    "tune": {
+     "h": "Deuxième partie : les murs",
+     "t": "L'effectif complet sans la basse ni la batterie. Il reste les accords de [[S3]] et la mélodie de [[S4]], et c'est la touche blanche 6. Seule, elle est 7 dB plus bas. Qui la joue monte son propre niveau sur la table de mixage."
+    },
+    "net": {
+     "h": "Un réseau pour tous",
+     "t": "Sans routeur, c'est un FM-1 qui crée le réseau : `OWN WI-FI`. Les autres le rejoignent. S'il y a un routeur, tout le monde se met sur `WI-FI`, comme dans la leçon 59.",
+     "pc": ["Donne à un deuxième FM-1 le nom et le mot de passe de ton écran, par la page Wi-Fi de ce site, et mets-le sur `WI-FI`. Un téléphone ou un portable rejoint ce réseau comme n'importe quel autre.", "Attends `LINK 1 PEER` à l'écran. Avec deux FM-1, les deux l'afficheront."],
+     "tip": "Le projet a essayé le réseau du FM-1 dans le simulateur, pas encore avec de vrais appareils. Essayez-le à la maison avant de vous retrouver."
+    },
+    "two": {
+     "h": "Deux rôles",
+     "t": "Essaie les deux parties de ton côté. Dans une jam, tu appuies sur la touche blanche 5, et l'autre, sur un FM-1 avec le même pattern, sur la touche blanche 6 : deux instruments jouent une seule chanson. Le départ est commun, et l'écran affiche `PLAY AT THE BAR`."
+    },
+    "form": {
+     "h": "Quatre tableaux",
+     "t": "Rythme, les deux, mélodie, les deux. Dans le troisième, qui a la mélodie monte [[K3]] jusqu'à 40, et sans batterie autour, la salle s'ouvre. [[EDIT]] avec la touche blanche 3 la referme. Puis tout le monde appuie sur la touche blanche 8 avant la mesure. Au tour suivant, échangez : la cinq devient la six."
+    },
+    "end": {
+     "h": "Finissez ensemble",
+     "t": "Dans une session, [[PLAY]] arrête tout le monde, et voilà une fin toute prête. Décidez qui appuie, et que cette personne fasse un signe de tête une mesure avant. Puis sauvegarde."
+    }
+   },
+   "mistakes": ["Le grave ronfle et flotte : il y a deux kicks ou deux basses. L'un tient le sol, l'autre coupe ses [[S2]] et [[D1]].", "Le tempo saute d'un coup : quelqu'un a un pattern avec son propre `TEMPO`. À la page `PATTERN`, ramène [[K4]] au tempo du morceau.", "On entend ton voisin en retard alors que la mesure est commune. Link ne sait rien des enceintes et des tampons des autres : ce retard se corrige dans leur logiciel."],
+   "more": ["Jouez plus longtemps : 16 mesures par tableau. L'ennui à la mesure douze vous dira quoi changer ensuite.", "Une troisième personne prend le bruit et l'écho. Une seule piste et beaucoup de `SPACE` lui suffisent.", "Laissez un portable enregistrer la jam : dix entrées pour un FM-1, l'autre dans une entrée audio. Les huit meilleures mesures ressortiront demain."],
+   "takes": {"floor": "Première partie : rythme et basse", "tune": "Deuxième partie : accords et mélodie", "result": "Quatre tableaux : rythme, les deux, mélodie, les deux"}
+  },
+  "de": {
+   "title": "Ein Jam mit mehreren Geräten",
+   "short": "Ein Song für zwei: wer die Kick hält, wer die Melodie hat, wie ihr die Rollen tauscht und wie ihr zusammen aufhört.",
+   "goal": "Ein Pattern in zwei Parts teilen, es mit jemandem über Link spielen und mit einer Taste die Rollen tauschen.",
+   "lead": "Link sorgt für den gemeinsamen Takt, für die Musik sorgt eine Absprache. Der schlimmste Jam ist der, in dem alle alles spielen. Hier wird das Pattern aus Lektion 10 in der Mitte geteilt: Low End und Rhythmus in einem Paar Hände, Akkorde und Melodie im anderen. Jede Hälfte steht für sich, und zusammen sind sie der Song.",
+   "need": ["Ein weiteres Gerät mit Link: ein zweiter FM-1, ein Laptop mit Live oder ein Handy.", "Ein kleines Mischpult oder zwei Boxen: Über Link geht kein Ton, jeder spielt aus seinem eigenen Ausgang."],
+   "result": "Acht Takte für zwei: der Rhythmus allein, beide, die Melodie allein im Hall, wieder beide. In der Aufnahme spielt ein FM-1 beide Parts. Im Jam wechseln sich zwei davon genauso ab.",
+   "steps": {
+    "agree": {
+     "h": "Drei Absprachen",
+     "t": "Eine Minute reden rettet den Abend. Zwei Kicks streiten sich auch dann, wenn sie perfekt im Takt sind. Darum bleibt das Low End immer in einem Paar Hände.",
+     "pc": ["Wer Kick und Bass hält. Die anderen bleiben da raus.", "Die Tonart: a-Moll.", "Das Tempo: 132. Daran dreht nur einer, auch wenn es jeder könnte."]
+    },
+    "all": {
+     "h": "Die Gruppe für beide",
+     "t": "Nichts ist stumm, und die weiße 8 merkt sich alles. Die Reihenfolge der Tasten ist die aus den Lektionen 54 und 55: Die Acht bringt immer die volle Besetzung zurück."
+    },
+    "floor": {"h": "Part eins: der Boden", "t": "Nimm die Akkorde und die Melodie raus. Übrig bleiben Kick, Bass, Snare und Hats. Das ist die weiße 5, und alles andere steht darauf."},
+    "tune": {
+     "h": "Part zwei: die Wände",
+     "t": "Die volle Besetzung ohne Bass und Drums. Die Akkorde auf [[S3]] und die Melodie auf [[S4]] bleiben, und das ist die weiße 6. Allein klingt dieser Part 7 dB leiser. Wer ihn spielt, zieht seinen Pegel am Mischpult hoch."
+    },
+    "net": {
+     "h": "Ein Netz für alle",
+     "t": "Ohne Router macht ein FM-1 das Netz: `OWN WI-FI`. Die anderen melden sich dort an. Gibt es einen Router, gehen alle auf `WI-FI`, wie in Lektion 59.",
+     "pc": ["Gib einem zweiten FM-1 über die WLAN-Seite dieser Website den Namen und das Passwort von deinem Display und stell ihn auf `WI-FI`. Ein Handy oder ein Laptop meldet sich in dem Netz an wie in jedem anderen.", "Warte, bis auf dem Display `LINK 1 PEER` steht. Bei zwei FM-1 zeigen es beide."],
+     "tip": "Das eigene Netz des FM-1 hat das Projekt im Simulator ausprobiert, mit echten Geräten noch nicht. Probiert es zu Hause aus, bevor ihr euch trefft."
+    },
+    "two": {
+     "h": "Zwei Rollen",
+     "t": "Probier beide Parts allein aus. Im Jam drückst du die weiße 5, und an einem FM-1 mit demselben Pattern drückt dein Gegenüber die weiße 6: Zwei Instrumente spielen einen Song. Der Start ist gemeinsam, und auf dem Display steht `PLAY AT THE BAR`."
+    },
+    "form": {
+     "h": "Vier Bilder",
+     "t": "Rhythmus, beide, Melodie, beide. Im dritten Bild zieht, wer die Melodie hat, [[K3]] hoch auf 40, und ohne Drums geht der Hall weit auf. [[EDIT]] mit der weißen 3 nimmt ihn weg. Dann drücken alle vor dem Takt die weiße 8. Tauscht in der nächsten Runde: Aus der Fünf wird die Sechs."
+    },
+    "end": {"h": "Hört zusammen auf", "t": "In einer Session hält [[PLAY]] alle an, und das ist ein fertiger Schluss. Sprecht ab, wer drückt. Einen Takt vorher wird genickt. Dann speichere."}
+   },
+   "mistakes": ["Das Low End brummt und eiert: Es gibt zwei Kicks oder zwei Bässe. Einer von euch hält den Boden, der andere schaltet [[S2]] und [[D1]] bei sich stumm.", "Das Tempo springt plötzlich: Jemand hat ein Pattern mit eigenem `TEMPO`. Dreh auf der Seite `PATTERN` [[K4]] zurück auf das Tempo des Songs.", "Dein Gegenüber ist hörbar zu spät, obwohl der Takt gemeinsam ist. Link weiß nichts von fremden Boxen und Puffern: Ausgeglichen wird die Verzögerung in seinem Programm."],
+   "more": ["Spielt länger: 16 Takte pro Bild. Die Langeweile in Takt zwölf sagt euch, was ihr als Nächstes ändern müsst.", "Wer als Dritter mitspielt, nimmt Rauschen und Echo. Eine Spur und viel `SPACE` reichen dafür.", "Lass einen Laptop den Jam über zehn Eingänge von einem FM-1 aufnehmen, der andere geht in einen Audioeingang. Die besten acht Takte findet ihr morgen."],
+   "takes": {"floor": "Part eins: Rhythmus und Bass", "tune": "Part zwei: Akkorde und Melodie", "result": "Vier Bilder: Rhythmus, beide, Melodie, beide"}
   }
  }
 }

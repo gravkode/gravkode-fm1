@@ -3,7 +3,9 @@
   "en": "CHORDS: a whole chord in one voice",
   "uk": "CHORDS: цілий акорд в одному голосі",
   "ru": "CHORDS: целый аккорд в одном голосе",
-  "es": "CHORDS: un acorde entero en una voz"
+  "es": "CHORDS: un acorde entero en una voz",
+  "fr": "CHORDS : tout un accord dans une voix",
+  "de": "CHORDS: ein ganzer Akkord in einer Stimme"
  },
  "size": [
   1000,
@@ -109,7 +111,9 @@
     "en": "note",
     "uk": "нота",
     "ru": "нота",
-    "es": "nota"
+    "es": "nota",
+    "fr": "note",
+    "de": "Note"
    },
    "size": 18
   },
@@ -132,7 +136,9 @@
     "en": "up or down",
     "uk": "вище чи нижче",
     "ru": "выше или ниже",
-    "es": "más arriba o abajo"
+    "es": "más arriba o abajo",
+    "fr": "plus haut ou bas",
+    "de": "höher oder tiefer"
    },
    "size": 18
   },
@@ -155,7 +161,9 @@
     "en": "out",
     "uk": "вихід",
     "ru": "выход",
-    "es": "salida"
+    "es": "salida",
+    "fr": "sortie",
+    "de": "Ausgang"
    },
    "size": 18
   },
@@ -238,7 +246,9 @@
     "en": "chosen chord",
     "uk": "обраний акорд",
     "ru": "выбранный аккорд",
-    "es": "acorde elegido"
+    "es": "acorde elegido",
+    "fr": "accord choisi",
+    "de": "gewählter Akkord"
    },
    "anchor": "middle",
    "in": "c",
@@ -252,7 +262,9 @@
     "en": "organ, wavetable",
     "uk": "орган, таблиця",
     "ru": "орган, таблица",
-    "es": "órgano, tabla"
+    "es": "órgano, tabla",
+    "fr": "orgue, table",
+    "de": "Orgel, Wavetable"
    },
    "anchor": "middle",
    "in": "w",

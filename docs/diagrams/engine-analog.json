@@ -3,7 +3,9 @@
   "en": "ANALOG: two waves side by side",
   "uk": "ANALOG: дві хвилі поруч",
   "ru": "ANALOG: две волны рядом",
-  "es": "ANALOG: dos ondas juntas"
+  "es": "ANALOG: dos ondas juntas",
+  "fr": "ANALOG : deux ondes côte à côte",
+  "de": "ANALOG: zwei Wellen nebeneinander"
  },
  "size": [
   1000,
@@ -72,7 +74,9 @@
     "en": "out",
     "uk": "вихід",
     "ru": "выход",
-    "es": "salida"
+    "es": "salida",
+    "fr": "sortie",
+    "de": "Ausgang"
    },
    "size": 18
   },
@@ -150,7 +154,9 @@
     "en": "square",
     "uk": "квадрат",
     "ru": "квадрат",
-    "es": "cuadrada"
+    "es": "cuadrada",
+    "fr": "carré",
+    "de": "Rechteck"
    },
    "anchor": "middle",
    "in": "sq",
@@ -164,7 +170,9 @@
     "en": "triangle, saw",
     "uk": "трикутник, пилка",
     "ru": "треугольник, пила",
-    "es": "triángulo, sierra"
+    "es": "triángulo, sierra",
+    "fr": "triangle, scie",
+    "de": "Dreieck, Sägezahn"
    },
    "anchor": "middle",
    "in": "sw",

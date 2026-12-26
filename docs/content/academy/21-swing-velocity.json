@@ -239,6 +239,81 @@
     "Pon todo al 54 %. Apenas se oye la diferencia, pero vuelve a 50 y la echarás de menos."
    ],
    "takes": {"flat": "Con regla", "even": "Con acentos, sin swing", "result": "Después de la lección"}
+  },
+  "fr": {
+   "title": "Swing et vélocité",
+   "short": "La même mesure trois fois : à la règle, avec des accents, avec du swing. À la troisième, elle danse.",
+   "goal": "Poser des coups forts et des coups faibles, retarder les pas pairs et entendre ce que le groove doit aux notes et ce qu'il doit au temps.",
+   "lead": "Le garage tient à un détail : le kick et la caisse claire ne bougent pas, et tout ce qu'il y a entre eux arrive un peu en retard. D'abord tu montes un rythme cassé avec une basse, droit comme un dessin technique. Ensuite tu n'ajoutes pas une seule note, et il change comme si quelqu'un d'autre s'était assis pour le jouer.",
+   "result": "Un garage sombre en sol mineur : un kick sur 1 et 11, une basse qui trébuche entre les deux, un charleston à trois forces. Sur les pas pairs, la basse a 23 ms de retard et le charleston 30. Les notes sont celles du début, la mesure n'est plus la même.",
+   "steps": {
+    "drums": {
+     "h": "Le squelette",
+     "t": "132 BPM, le kick `I LYMAN` sur 1 et 11, la caisse claire sur 5 et 13. Le deuxième kick tombe deux pas avant une caisse claire et la bouscule : la mesure boite déjà toute seule. Tous ces pas sont impairs. Retiens-le, ça va compter."
+    },
+    "hats": {"h": "Un charleston à la règle", "t": "Seize coups, tous pareils. Écoute deux mesures : tout est à sa place et ton pied ne bouge pas. L'oreille n'a rien à quoi s'accrocher."},
+    "bass": {
+     "h": "Une basse à côté de la grille",
+     "t": "La deuxième touche blanche à l'octave −1 est un sol, `G2`. Un nouveau pas prend la dernière note jouée : joue-la d'abord, puis pose 1, 4, 7, 11, 14 et 16. Corrige trois notes : le pas sept monte à `A#2`, et à la fin `F2` et `F#2` reviennent vers le sol par demi-tons."
+    },
+    "mix": {
+     "h": "Niveaux",
+     "t": "Caisse claire à 60, charleston à 50, le kick reste à 100 et mène. `DRIVE` 40 épaissit, `GAIN` +11 dB remonte le tout. On le fait maintenant pour que la suite ne s'écoute que côté rythme."
+    },
+    "velocity": {
+     "h": "Trois forces",
+     "t": "Les charlestons entre les temps, sur 3, 7, 11 et 15, restent à 100. Ceux qui tombent sur les temps passent à 70, les pairs à 38. Pas besoin de régler seize pas un par un : fais-en un, copie-le ([[OCT-]]) et colle-le sur les autres, maintenus ensemble ([[OCT+]]).",
+     "tip": "Mesure faite, les charlestons pairs sont maintenant 13 dB sous les plus forts. On les sent plus qu'on ne les entend, et ce sont eux qui vont bouger."
+    },
+    "swing": {
+     "h": "Le swing",
+     "t": "[[SEQ]] + [[K2]] retarde les pas pairs de toutes les pistes. 56 % : 14 ms, et la mesure balance déjà. 66 % : 36 ms, presque des triolets, elle sautille. Arrête-toi à 60, soit 23 ms. Le kick et la caisse claire sont sur des pas impairs, le swing n'y touche pas, et c'est pour ça qu'on entend le reste leur courir après."
+    },
+    "own": {
+     "h": "Un peu plus pour le charleston",
+     "t": "Sans [[SEQ]], le même [[K2]] ne change que la piste choisie. Charleston à 63 % : il traîne encore 7 ms derrière la basse. Personne n'y entend une erreur, tout le monde y entend un batteur."
+    },
+    "save": {"h": "Sauvegarde", "t": "Arrête et sauvegarde. Le swing et la vélocité restent dans le pattern, chaque pattern a les siens."}
+   },
+   "mistakes": ["Tu tournes le swing et rien ne change : la piste ne joue que des pas impairs. Pose quelque chose sur 2, 4 ou 6.", "L'écran affiche `SWING 56%` et pas `SWING ALL 56%` : tu ne maintiens pas [[SEQ]], et une seule piste a bougé.", "Le pas faible est parti au mauvais endroit, sur 3 et 7 par exemple. [[HOME+SEQ]] annule le collage."],
+   "more": ["La caisse claire aussi sur 8 et 16, à 35. Les deux pas sont pairs, le swing les emporte donc : voilà une vraie caisse claire de garage.", "Retire le kick du 11, pose-le sur 5, 9 et 13. Ne touche pas au reste : c'est de la house.", "Mets tout à 54 %. On l'entend à peine, mais reviens à 50 et ça te manquera."],
+   "takes": {"flat": "À la règle", "even": "Avec accents, sans swing", "result": "Après la leçon"}
+  },
+  "de": {
+   "title": "Swing und Velocity",
+   "short": "Derselbe Takt dreimal: nach Lineal, mit Akzenten, mit Swing. Beim dritten Mal tanzt er.",
+   "goal": "Laute und leise Hits verteilen, die geraden Steps verzögern und hören, was am Groove die Noten machen und was die Zeit.",
+   "lead": "Garage hängt an einer Kleinigkeit: Kick und Snare stehen fest, und alles dazwischen kommt ein bisschen zu spät. Zuerst baust du einen gebrochenen Beat mit Bass, starr wie eine Bauzeichnung. Danach kommt keine einzige Note dazu, und trotzdem klingt er, als hätte sich jemand anderes drangesetzt.",
+   "result": "Ein dunkler Garage-Beat in g-Moll: Kick auf 1 und 11, ein Bass, der dazwischen stolpert, Hats in drei Stärken. Auf den geraden Steps kommt der Bass 23 ms zu spät, die Hats 30. Die Noten sind dieselben wie am Anfang, der Takt ist ein anderer.",
+   "steps": {
+    "drums": {
+     "h": "Das Gerippe",
+     "t": "132 BPM, die Kick `I LYMAN` auf 1 und 11, die Snare auf 5 und 13. Die zweite Kick kommt zwei Steps vor einer Snare und schubst sie an, so hinkt der Takt schon von allein. Alle diese Steps sind ungerade. Merk dir das, es wird noch wichtig."
+    },
+    "hats": {"h": "Hats nach Lineal", "t": "Sechzehn Hits, alle gleich. Hör zwei Takte lang zu: Alles sitzt, und dein Fuß rührt sich nicht. Das Ohr findet nichts, woran es hängen bleibt."},
+    "bass": {
+     "h": "Ein Bass neben dem Raster",
+     "t": "Die zweite weiße Taste in Oktave −1 ist ein G, `G2`. Ein neuer Step übernimmt die zuletzt gespielte Note. Spiel sie also zuerst und setz dann 1, 4, 7, 11, 14 und 16. Drei davon korrigierst du: Step sieben hoch auf `A#2`, am Ende `F2` und `F#2`, die in Halbtönen zum G zurückkriechen."
+    },
+    "mix": {"h": "Pegel", "t": "Snare 60, Hats 50, die Kick bleibt auf 100 und führt. `DRIVE` 40 verdichtet, `GAIN` +11 dB hebt an. Das machen wir jetzt, damit du ab hier nur noch auf den Rhythmus hörst."},
+    "velocity": {
+     "h": "Drei Stärken",
+     "t": "Die Hats zwischen den Schlägen, auf 3, 7, 11 und 15, behalten ihre Velocity (Anschlagstärke) von 100. Die auf dem Schlag bekommen 70, die geraden 38. An sechzehn Steps drehen musst du dafür nicht: Mach einen fertig, kopier ihn ([[OCT-]]), halte die anderen zusammen und füg ihn dort ein ([[OCT+]]).",
+     "tip": "Gemessen sind die geraden Hats jetzt 13 dB leiser als die lautesten. Du spürst sie mehr, als du sie hörst, und genau sie kommen gleich in Bewegung."
+    },
+    "swing": {
+     "h": "Swing",
+     "t": "[[SEQ]] + [[K2]] verzögert die geraden Steps aller Spuren. 56 %: um 14 ms, und der Takt schaukelt. 66 %: um 36 ms, fast Triolen, und er hüpft. Bleib bei 60, das sind 23 ms. Kick und Snare liegen auf ungeraden Steps, der Swing lässt sie in Ruhe, und genau deshalb hörst du, wie der Rest ihnen nachläuft."
+    },
+    "own": {
+     "h": "Etwas mehr für die Hats",
+     "t": "Ohne [[SEQ]] ändert derselbe [[K2]] nur die gewählte Spur. Hats auf 63 %: Sie hängen noch einmal 7 ms hinter dem Bass. Nach einem Fehler klingt das nicht. Es klingt nach einem Drummer."
+    },
+    "save": {"h": "Speichern", "t": "Halt an und speichere. Swing und Stärke bleiben im Pattern, jedes Pattern hat seine eigenen."}
+   },
+   "mistakes": ["Du drehst am Swing, und nichts ändert sich: Auf der Spur liegen nur ungerade Steps. Setz etwas auf 2, 4 oder 6.", "Auf dem Display steht `SWING 56%` statt `SWING ALL 56%`: Du hältst [[SEQ]] nicht, und nur eine Spur hat sich verschoben.", "Der leise Step ist an der falschen Stelle gelandet, zum Beispiel auf 3 und 7. [[HOME+SEQ]] nimmt das Einfügen zurück."],
+   "more": ["Setz die Snare auch auf 8 und 16, mit 35. Beide Steps sind gerade, also nimmt der Swing sie mit: Jetzt ist es eine echte Garage-Snare.", "Nimm die Kick von der 11 und setz sie auf 5, 9 und 13. Den Rest lass, wie er ist: Das ist House.", "Gib allem 54 %. Man hört es kaum, aber geh zurück auf 50, und es fehlt dir."],
+   "takes": {"flat": "Nach Lineal", "even": "Mit Akzenten, ohne Swing", "result": "Nach der Lektion"}
   }
  }
 }

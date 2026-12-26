@@ -3,7 +3,9 @@
   "en": "NOISE: random steps through a filter",
   "uk": "NOISE: випадкові сходинки крізь фільтр",
   "ru": "NOISE: случайные ступени через фильтр",
-  "es": "NOISE: escalones al azar por un filtro"
+  "es": "NOISE: escalones al azar por un filtro",
+  "fr": "NOISE : des paliers au hasard dans un filtre",
+  "de": "NOISE: Zufallsstufen durch einen Filter"
  },
  "size": [
   1000,
@@ -222,7 +224,9 @@
     "en": "out",
     "uk": "вихід",
     "ru": "выход",
-    "es": "salida"
+    "es": "salida",
+    "fr": "sortie",
+    "de": "Ausgang"
    },
    "size": 18
   },
@@ -295,7 +299,9 @@
     "en": "noise by the clock",
     "uk": "шум за годинником",
     "ru": "шум по часам",
-    "es": "ruido con reloj"
+    "es": "ruido con reloj",
+    "fr": "bruit à l'horloge",
+    "de": "getaktetes Rauschen"
    },
    "anchor": "middle",
    "in": "n",
@@ -309,7 +315,9 @@
     "en": "filter tuned to the note",
     "uk": "фільтр на висоті ноти",
     "ru": "фильтр на высоте ноты",
-    "es": "filtro afinado a la nota"
+    "es": "filtro afinado a la nota",
+    "fr": "filtre accordé à la note",
+    "de": "Filter auf der Note"
    },
    "anchor": "middle",
    "in": "f",

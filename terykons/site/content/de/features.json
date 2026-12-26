@@ -1,0 +1,180 @@
+{
+ "title": "Was ein FM-1 mit Terykons kann",
+ "seo": "Was der M-VAVE FM-1 mit der Terykons-Firmware kann",
+ "description": "Was Terykons dem FM-1 bringt: {n_synth} Synth-Engines, Sequenzer mit Locks, Songs, Mixer, Effekte, LIVE, USB-Audio, MIDI und Ableton Link.",
+ "lead": "Alles hier läuft im Gerät selbst. Die Bereiche und Namen kommen aus der Firmware.",
+ "groups": [
+  {
+   "id": "sound",
+   "to": "engines",
+   "s": "osc",
+   "h": "Klang",
+   "t": "Vier Synth-Spuren und vier Drum-Spuren, jede mit eigener Engine, eigener Klangfarbe und eigenem Charakter.",
+   "b": "Alle Engines",
+   "list": [
+    {
+     "h": "{n_engines} Plaits-Engines",
+     "t": "{n_synth} zur Wahl auf einer Synth-Spur, {n_drum} auf einer Drum-Spur. Analog, FM, Wavetables, Physical Modeling, Grains, Sprache."
+    },
+    {
+     "h": "Ein Filter mit sechs Typen",
+     "t": "`LP`, `BP`, `HP`, `LADDER`, `ACID` und `DIRTY`, geöffnet von der Hüllkurve, der Klaviatur und der Velocity (Anschlagstärke)."
+    },
+    {
+     "h": "Drive und Drift",
+     "t": "`WARM`, `TUBE`, `TAPE`, `DIRTY`, dazu `DRIFT` für das leichte Schwanken alter Geräte."
+    },
+    {
+     "h": "Sub und Unisono",
+     "t": "Ein Sub-Oszillator ein oder zwei Oktaven tiefer, bis zu vier Stimmen im Unisono, breit im Stereobild verteilt."
+    },
+    {
+     "h": "{n_sounds} Werksounds",
+     "t": "Vier Bänke: Factory, Club, Warm, Industrial. Und 64 Plätze für deine eigenen."
+    },
+    {
+     "h": "Tasten, die deine Hand spüren",
+     "t": "Wie fest du anschlägst, bestimmt den Pegel; Druck auf eine gehaltene Note öffnet ihren Filter."
+    }
+   ]
+  },
+  {
+   "id": "sequencer",
+   "to": "sequencer",
+   "s": "seq-steps",
+   "h": "Sequenzer",
+   "t": "Ein Step merkt sich mehr als eine Note: Er kann eigene Reglerwerte haben, einen eigenen Sound und ein eigenes Zeitgefühl.",
+   "b": "Wie ein Step läuft",
+   "list": [
+    {
+     "h": "Bis zu 64 Steps pro Spur",
+     "t": "Jede Spur hat ihre eigene Länge, ihre Geschwindigkeit von 1/16 bis 1/2 und ihren Swing von 50–75 %."
+    },
+    {
+     "h": "Parameter-Locks",
+     "t": "Halte einen Step und dreh einen Regler. Bis zu 512 Locks pro Pattern; `SLIDE` gleitet von einem zum nächsten."
+    },
+    {
+     "h": "Timing nach deinem Gefühl",
+     "t": "`MICRO` schiebt einen Step um bis zu eine halbe Sechzehntel, `RATCHET` spielt ihn 2, 3, 4, 6 oder 8 Mal."
+    },
+    {
+     "h": "Bedingungen und Zufall",
+     "t": "Ein Step kann jedes zweite Mal spielen, nur im Fill oder mit einer Wahrscheinlichkeit von 5 bis 95 %."
+    },
+    {
+     "h": "Aufnahme live und Step für Step",
+     "t": "Spiel zum Metronom oder gib die Noten einzeln ein. Reglerbewegungen werden mit den Noten aufgenommen."
+    },
+    {
+     "h": "Variationen und Undo",
+     "t": "`RANDOM` ändert Noten, Velocity und Klang so stark, wie du drehst. [[HOME+SEQ]] holt den alten Stand zurück."
+    }
+   ]
+  },
+  {
+   "id": "song",
+   "to": "song",
+   "s": "song",
+   "h": "Patterns und Songs",
+   "t": "Vom Loop über zwei Takte bis zum ganzen Song, ohne das Gerät zu verlassen.",
+   "b": "So baust du einen Song",
+   "list": [
+    {
+     "h": "16 Patterns",
+     "t": "Das nächste kommt, wenn die längste Spur einmal durch ist. So sitzt der Wechsel immer im Takt."
+    },
+    {
+     "h": "Ein Pattern mit eigenen Sounds",
+     "t": "Ein Pattern kann eigene Sounds, Mixer, Effekte, Master und Tempo haben und dem Song danach die seinen zurückgeben."
+    },
+    {
+     "h": "Eine Kette in einer Sekunde",
+     "t": "Halte [[HOME]] und drück die Patterns in der Reihenfolge, die du willst: Sie laufen im Kreis."
+    },
+    {
+     "h": "Song Mode",
+     "t": "Bis zu 64 Zeilen: ein Pattern, 1 bis 32 Wiederholungen und die Spuren, die pausieren."
+    }
+   ]
+  },
+  {
+   "id": "mix",
+   "to": "signal",
+   "s": "mixer",
+   "h": "Mix und Master",
+   "t": "Der ganze Weg von der Spur bis zum Lautsprecher, mit Platz für die Bässe und für die Luft oben.",
+   "b": "Der Signalweg als Schaubild",
+   "list": [
+    {
+     "h": "Ein Mixer für acht Spuren",
+     "t": "Pegel, Send, Panorama, Breite und ein DJ-Filter auf jeder. Pegel und Spitzen siehst du auf dem Display."
+    },
+    {
+     "h": "Sidechain auf jeder Spur",
+     "t": "Jede Spur kann jede andere ducken: Tiefe, Schwelle, Attack, Release, von 1:1 bis 20:1."
+    },
+    {
+     "h": "`HALL`, `TAPE` und `ECHO`",
+     "t": "Ein Hall mit Bandfarben und ein Echo, das am Tempo hängt."
+    },
+    {
+     "h": "`MASTER`, `GLUE`, `EQ`",
+     "t": "Sättigung, ein Kompressor für den ganzen Mix, drei Klangbänder und saubere Lautheit am Regler `GAIN`, am Ende ein weicher Limiter."
+    }
+   ]
+  },
+  {
+   "id": "live",
+   "to": "live",
+   "s": "live",
+   "h": "LIVE",
+   "t": "Eine Seite zum Spielen vor Leuten: Das Wichtige liegt unter vier Reglern.",
+   "b": "LIVE öffnen",
+   "list": [
+    {
+     "h": "Zwei Szenen und ein Morph",
+     "t": "`MORPH` führt den Mix, die Sounds und die Effekte von Szene A zu Szene B."
+    },
+    {
+     "h": "Vier Makros",
+     "t": "Jeder Regler steuert bis zu vier Parameter, jeden mit eigener Tiefe."
+    },
+    {
+     "h": "Mute-Gruppen",
+     "t": "Vier Sätze von Spuren auf den Tasten 5–8: ein Break oder ein Drop mit einem Griff."
+    },
+    {
+     "h": "Fertige Sets",
+     "t": "Szenen, Regler und Gruppen für jedes der sechs Demos: [[EDIT]] + weiße Taste 9–14."
+    }
+   ]
+  },
+  {
+   "id": "connect",
+   "to": "usb",
+   "s": "usb",
+   "h": "Verbindungen",
+   "t": "Der FM-1 spielt allein und hält mit den anderen das Tempo.",
+   "b": "USB-Audio",
+   "list": [
+    {
+     "h": "USB-Audio: 10 und 2",
+     "t": "Zehn Kanäle zum Computer: der Mix und die acht Spuren. Zwei zurück, auf den Lautsprecher des FM-1."
+    },
+    {
+     "h": "MIDI",
+     "t": "USB und Bluetooth in beide Richtungen, eine TRS-Buchse als Eingang. CCs drehen die Regler und werden ins Pattern aufgenommen."
+    },
+    {
+     "h": "Ableton Link",
+     "t": "Gemeinsames Tempo, gemeinsamer Beat und Start mit Live, Apps auf dem Handy und anderen FM-1."
+    },
+    {
+     "h": "Dateien im Browser",
+     "t": "Companion legt Patterns, Sounds, Song und Einstellungen in einem Archiv ab und spielt sie wieder zurück."
+    }
+   ]
+  }
+ ]
+}

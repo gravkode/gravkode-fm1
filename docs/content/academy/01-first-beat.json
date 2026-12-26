@@ -197,6 +197,77 @@
    "mistakes": ["Una tecla negra no cambia de pista: la rejilla no está abierta. Pulsa [[SEQ]] hasta ver `STEP ON`.", "Los charles lo tapan todo. Un nivel de 40–50 con el bombo a 100 es normal, no es poco.", "Suena el vecino de `I LYMAN`. Gira [[PRESET]] clic a clic y mira el nombre."],
    "more": ["Quita el bombo del paso 13 y oye cómo tropieza el compás.", "Pon el tempo a 126 y luego a 140. El mismo ritmo, otra música.", "Cambia `I KAMIANKA` por `C KAMIANKA`: un metal más suave, más cerca del house."],
    "takes": {"kick": "Solo el bombo", "result": "El ritmo terminado"}
+  },
+  "fr": {
+   "title": "Ton premier beat en 10 minutes",
+   "short": "Quatre percussions, seize pas et un kick dur : un premier beat techno à partir d'un pattern vide.",
+   "goal": "Monter un beat techno avec un kick, une caisse claire et deux charlestons, l'équilibrer et le sauvegarder.",
+   "lead": "La techno repose sur un kick qui tombe pile sur chaque temps. Les autres percussions vivent dans les trous entre ses coups et le poussent en avant. Aujourd'hui, tu les poses à la main, touche par touche, et tu entends ce que fait chacune.",
+   "result": "Un kick qui a du corps sur chaque temps, une caisse claire sèche sur le deux et le quatre, et entre eux des charlestons en métal qui font avancer le tout. Les leçons suivantes partent de ce pattern, alors sauvegarde-le.",
+   "steps": {
+    "empty": {
+     "h": "Un pattern tout propre",
+     "t": "À partir du septième, les patterns sont vides : c'est là que tu vas travailler. Le tempo est à 132 BPM. À cette vitesse, la techno court déjà, mais elle n'est pas encore pressée."
+    },
+    "sound": {
+     "h": "Un kick qui pousse",
+     "t": "Le moteur `SYN KICK` fabrique un kick avec un son dont la hauteur tombe, et il grogne quand tu le satures. `I LYMAN`, de la banque industrielle, a du grave et aussi du corps entre 90 et 180 Hz : on l'entend même sur de petites enceintes. Joue une touche et écoute un coup."
+    },
+    "kick": {
+     "h": "Un kick par temps",
+     "t": "Les touches blanches sont devenues les seize pas de la mesure. Les pas 1, 5, 9 et 13 sont les quatre temps. Lance la lecture et hoche la tête.",
+     "tip": "Mauvaise touche ? Appuie encore dessus et le pas s'éteint. Pas besoin d'arrêter : tout ça se fait pendant que ça joue."
+    },
+    "snare": {
+     "h": "Caisse claire sur le deux et le quatre",
+     "t": "Les touches noires 1–8 choisissent la piste, et la sixième est la caisse claire. Elle répond au kick sur les pas 5 et 13, et d'un coup la mesure a un aller et un retour."
+    },
+    "open": {
+     "h": "Un charleston ouvert entre les temps",
+     "t": "Ce tss entre les kicks, c'est lui qui fait balancer la techno. `RING HAT` sonne comme du métal, et `I KAMIANKA` est un charleston ouvert : sa longue queue remplit le trou."
+    },
+    "hats": {"h": "Du métal fin", "t": "Un charleston fermé sur les pas pairs remplit le reste de la grille. Maintenant quelque chose bouge dans chaque trou, et le beat ne tient plus en place."},
+    "mix": {"h": "Le kick devant", "t": "Tout joue à fond et les charlestons passent devant le kick. Baisse-les, et la caisse claire aussi : le kick est le plus fort, le reste se tient derrière."},
+    "master": {"h": "Un peu de saleté", "t": "Le `DRIVE` du master colle les percussions entre elles et leur donne du grain, `GAIN` remonte le tout. Écoute la caisse claire devenir plus dense."},
+    "save": {"h": "Sauvegarde", "t": "Arrête et appuie sur [[SAVE]]. Le pattern et les sons restent dans le FM-1, même éteint."}
+   },
+   "mistakes": ["Une touche noire ne change pas de piste : la grille n'est pas ouverte. Appuie sur [[SEQ]] jusqu'à voir `STEP ON`.", "Les charlestons couvrent tout. Un niveau de 40–50 pour un kick à 100, c'est normal, pas trop peu.", "C'est le voisin de `I LYMAN` qui joue. Tourne [[PRESET]] cran par cran et regarde le nom."],
+   "more": ["Enlève le kick du pas 13 et écoute la mesure trébucher.", "Mets le tempo à 126, puis à 140. Le même rythme, une autre musique.", "Remplace `I KAMIANKA` par `C KAMIANKA` : un métal plus doux, plus proche de la house."],
+   "takes": {"kick": "Le kick seul", "result": "Le beat terminé"}
+  },
+  "de": {
+   "title": "Dein erster Beat in 10 Minuten",
+   "short": "Vier Drums, sechzehn Steps und eine harte Kick: ein erster Techno-Beat aus einem leeren Pattern.",
+   "goal": "Einen Techno-Beat aus Kick, Snare und zwei Hi-Hats bauen, abmischen und speichern.",
+   "lead": "Techno steht auf einer Kick, die schnurgerade auf jedem Schlag sitzt. Die anderen Drums leben in den Lücken dazwischen und schieben an. Heute setzt du sie von Hand, Taste für Taste, und hörst, was jede Trommel tut.",
+   "result": "Eine Kick mit Körper auf jedem Schlag, eine trockene Snare auf zwei und vier, dazwischen metallische Hats, die das Ganze vorantreiben. Aus diesem Pattern wachsen die nächsten Lektionen, also speichere es.",
+   "steps": {
+    "empty": {"h": "Ein leeres Pattern", "t": "Vom siebten an sind die Patterns leer, also arbeitest du dort. Das Tempo ist 132 BPM: Da läuft Techno schon, hat es aber noch nicht eilig."},
+    "sound": {
+     "h": "Eine Kick, die schiebt",
+     "t": "Die Engine `SYN KICK` baut die Kick aus einem Ton, der nach unten fällt, und sie knurrt, wenn du sie übersteuerst. `I LYMAN` aus der Industrial-Bank hat Tiefen und dazu Körper bei 90–180 Hz, deshalb kommt sie auch aus kleinen Lautsprechern. Drück eine Taste und hör dir einen Schlag an."
+    },
+    "kick": {
+     "h": "Four on the floor",
+     "t": "Die weißen Tasten sind jetzt die sechzehn Steps eines Takts. Die Steps 1, 5, 9 und 13 sind die vier Schläge. Starte das Pattern und nick mit.",
+     "tip": "Falsche Taste erwischt? Drück sie noch einmal, und der Step geht aus. Anhalten musst du dafür nicht, das geht alles, während es läuft."
+    },
+    "snare": {
+     "h": "Snare auf zwei und vier",
+     "t": "Die schwarzen Tasten 1–8 wählen die Spur, die sechste ist die Snare. Auf den Steps 5 und 13 antwortet sie der Kick, und sofort hat der Takt ein Vorn und ein Hinten."
+    },
+    "open": {
+     "h": "Eine offene Hi-Hat zwischen den Schlägen",
+     "t": "Dieses Tss zwischen den Kicks bringt den Techno zum Schaukeln. `RING HAT` klingt nach Metall, und `I KAMIANKA` ist eine offene Hat: Ihr langer Ausklang füllt die Lücke."
+    },
+    "hats": {"h": "Feines Metall", "t": "Eine geschlossene Hi-Hat auf den geraden Steps füllt den Rest des Rasters. Jetzt bewegt sich in jeder Lücke etwas, und der Beat tritt nicht mehr auf der Stelle."},
+    "mix": {"h": "Die Kick nach vorn", "t": "Alles spielt mit voller Lautstärke, und die Hats stehen vor der Kick. Zieh sie und die Snare herunter: Die Kick ist am lautesten, der Rest steht dahinter."},
+    "master": {"h": "Ein bisschen Dreck", "t": "`DRIVE` auf dem Master klebt die Drums zusammen und gibt ihnen Korn, `GAIN` hebt alles an. Hör zu, wie die Snare dichter wird."},
+    "save": {"h": "Speichern", "t": "Stopp das Pattern und drück [[SAVE]]. Pattern und Sounds bleiben im FM-1, auch wenn du ihn ausschaltest."}
+   },
+   "mistakes": ["Eine schwarze Taste wechselt die Spur nicht: Das Raster ist nicht offen. Drück [[SEQ]], bis du `STEP ON` siehst.", "Die Hats übertönen alles. Ein Pegel von 40–50 neben einer Kick auf 100 ist normal und nicht zu wenig.", "Du hast den Nachbarn von `I LYMAN` erwischt. Dreh [[PRESET]] Klick für Klick und schau auf den Namen."],
+   "more": ["Nimm die Kick von Step 13 weg und hör, wie der Takt stolpert.", "Stell das Tempo auf 126, dann auf 140. Derselbe Rhythmus, andere Musik.", "Tausch `I KAMIANKA` gegen `C KAMIANKA`: weicheres Metall, näher am House."],
+   "takes": {"kick": "Nur die Kick", "result": "Der fertige Beat"}
   }
  }
 }

@@ -25,7 +25,7 @@ from lib.blocks import WORDS, Blocks              # noqa: E402
 from lib.md import Doc                            # noqa: E402
 
 ROOT, DIST = DOCS.parent, DOCS / 'dist'
-CODE = {'en': 'EN', 'uk': 'UA', 'ru': 'RU', 'es': 'ES'}
+CODE = {'en': 'EN', 'uk': 'UA', 'ru': 'RU', 'es': 'ES', 'fr': 'FR', 'de': 'DE'}
 ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV']
 
 

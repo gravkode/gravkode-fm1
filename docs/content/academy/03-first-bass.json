@@ -146,6 +146,64 @@
    "mistakes": ["Un silencio fuera de sitio: cuenta los pasos en la pantalla, te dice dónde estás: `REC STEP 6`.", "Las notas suenan agudas: la octava no es −1. Mira qué dice [[OCT-]].", "[[OCT-]] justo después de [[PRESET]] cancela el sonido elegido mientras la lista está abierta. Por eso aquí va primero la octava y luego el preset."],
    "more": ["Cambia el si bemol por do, la quinta tecla blanca: la línea se vuelve más amable.", "Elige `W MAIORSK`: el mismo dibujo, cálido y redondo.", "Quita las notas de los pasos 6 y 14. Menos notas, más peso."],
    "takes": {"line": "El bajo sin subgrave", "result": "Con subgrave y bombo afinado"}
+  },
+  "fr": {
+   "title": "Ta première ligne de basse",
+   "short": "Une basse qui grogne entre les kicks, un sub en dessous et un kick accordé sur sa note.",
+   "goal": "Enregistrer pas à pas une ligne de basse en la mineur, glisser un sub dessous et accorder le kick avec elle.",
+   "lead": "Le kick et la basse partagent le même étage, le plus bas. La façon la plus simple de faire la paix est vieille comme la techno : la basse se tait quand le kick frappe et joue toutes les autres doubles croches. Ça donne un long grondement où le kick perce des trous.",
+   "result": "Une seule note, un la, répétée dix fois, roule entre les kicks, et les deux derniers pas, sol et si bémol, ramènent tout vers le la. Le kick est sur la même note, et le grave sonne comme un seul instrument.",
+   "steps": {
+    "sound": {
+     "h": "Une basse qu'on entend",
+     "t": "[[OCT-]] descend le clavier d'une octave. `I MAIORSK`, sur le moteur `VA VCF`, est rauque et tranchante : son médium passe même sur des enceintes sans graves. La troisième touche blanche est un la."
+    },
+    "line": {
+     "h": "La ligne, pas à pas",
+     "t": "[[REC]] à l'arrêt enregistre un pas à la fois : une touche pose une note, un cran de [[SELECT]] laisse un silence. Chaque kick a droit à un silence, puis viennent trois la. À la fin, sol et si bémol. Le si bémol est un demi-ton au-dessus du la, et ça inquiète un peu.",
+     "tip": "Une erreur ? Reviens sur ce pas avec [[SELECT]] et rejoue-le."
+    },
+    "listen": {"h": "Regarde ce que tu as fait", "t": "Un deuxième appui sur [[SEQ]] montre les notes selon leur hauteur : une rangée de marches égales, avec un petit virage à la fin."},
+    "sub": {
+     "h": "Un sub en dessous",
+     "t": "[[EDIT]] fait défiler les onglets du son. `SUB` ajoute un son pur une octave plus bas, à 55 Hz, là où la basse n'a presque rien. Elle a maintenant du poids, et plus seulement un grognement."
+    },
+    "tune": {"h": "Accorde le kick", "t": "Un kick aussi a une note. Pour l'instant c'est un sol, un ton sous la basse. Quatre crans de `TUNE`, et c'est un la."},
+    "mix": {"h": "De la place pour le kick", "t": "La basse se met un peu en dessous du kick : `VOL` 85. Si le kick se perd, enlèves-en encore."},
+    "save": {"h": "Sauvegarde", "t": "Arrête et sauvegarde."}
+   },
+   "mistakes": ["Un silence au mauvais endroit : compte sur l'écran, il dit où tu en es : `REC STEP 6`.", "Les notes sonnent aigu : l'octave n'est pas à −1. Regarde ce que dit [[OCT-]].", "[[OCT-]] juste après [[PRESET]] annule le choix du son tant que la liste est ouverte. C'est pour ça qu'ici l'octave vient d'abord, le preset ensuite."],
+   "more": ["Remplace le si bémol par un do, la cinquième touche blanche : la ligne devient plus aimable.", "Prends `W MAIORSK` : le même dessin, chaud et rond.", "Enlève les notes des pas 6 et 14. Moins de notes, plus de poids."],
+   "takes": {"line": "La basse sans sub", "result": "Avec le sub et le kick accordé"}
+  },
+  "de": {
+   "title": "Deine erste Basslinie",
+   "short": "Ein Bass, der zwischen den Kicks knurrt, ein Sub darunter und eine Kick, die auf seinen Ton gestimmt ist.",
+   "goal": "Eine Basslinie in a-Moll Step für Step aufnehmen, einen Sub darunterlegen und die Kick darauf stimmen.",
+   "lead": "Kick und Bass wohnen auf derselben Etage, der untersten. Der einfachste Weg zum Frieden ist so alt wie Techno: Der Bass schweigt, wenn die Kick schlägt, und spielt alle übrigen Sechzehntel. Heraus kommt ein durchgehendes Grollen, in das die Kick Löcher schlägt.",
+   "result": "Ein einziger Ton, A, zehnmal wiederholt, rollt zwischen den Kicks, und die letzten beiden Steps, G und B, ziehen alles zurück zum A. Die Kick sitzt auf demselben Ton, und der Bassbereich klingt wie ein einziges Instrument.",
+   "steps": {
+    "sound": {
+     "h": "Ein Bass, den man hört",
+     "t": "[[OCT-]] legt die Tasten eine Oktave tiefer. `I MAIORSK` auf der Engine `VA VCF` ist heiser und scharf: Seine Mitten sind auch auf Lautsprechern da, die keine Tiefen haben. Die dritte weiße Taste ist das A."
+    },
+    "line": {
+     "h": "Die Linie, Step für Step",
+     "t": "Im Stillstand nimmt [[REC]] Step für Step auf: Eine Taste setzt eine Note, ein Klick mit [[SELECT]] lässt eine Pause. Auf jeder Kick steht eine Pause, danach kommen drei A. Am Ende G und B. Das B liegt einen Halbton über dem A, und das macht die Linie ein wenig unruhig.",
+     "tip": "Vertippt? Dreh mit [[SELECT]] zurück zu diesem Step und spiel ihn noch einmal."
+    },
+    "listen": {"h": "Schau dir an, was du gebaut hast", "t": "Der zweite Druck auf [[SEQ]] zeigt die Noten nach Tonhöhe: eine Reihe gleicher Stufen mit einem kleinen Knick am Ende."},
+    "sub": {
+     "h": "Ein Sub darunter",
+     "t": "[[EDIT]] geht durch die Tabs eines Sounds. `SUB` legt einen reinen Ton eine Oktave tiefer dazu, bei 55 Hz, wo der Bass selbst fast nichts hat. Jetzt hat er Gewicht und nicht nur ein Knurren."
+    },
+    "tune": {"h": "Die Kick stimmen", "t": "Auch eine Kick hat einen Ton. Im Moment ist es G, einen Ganzton unter dem Bass. Vier Klicks mit `TUNE`, und es ist A."},
+    "mix": {"h": "Platz für die Kick", "t": "Der Bass sitzt etwas unter der Kick: `VOL` 85. Geht die Kick unter, nimm noch mehr weg."},
+    "save": {"h": "Speichern", "t": "Stoppen und speichern."}
+   },
+   "mistakes": ["Eine Pause sitzt falsch: Zähl auf dem Display mit, dort steht, wo du bist: `REC STEP 6`.", "Die Noten klingen hoch: Die Oktave steht nicht auf −1. Schau, was [[OCT-]] anzeigt.", "[[OCT-]] direkt nach [[PRESET]] verwirft den gewählten Sound, solange die Liste offen ist. Deshalb kommt hier zuerst die Oktave und dann das Preset."],
+   "more": ["Tausch das B gegen C, die fünfte weiße Taste: Die Linie wird freundlicher.", "Nimm `W MAIORSK`: dieselbe Figur, warm und rund.", "Nimm die Noten von Step 6 und 14 weg. Weniger Noten, mehr Gewicht."],
+   "takes": {"line": "Der Bass ohne Sub", "result": "Mit Sub und gestimmter Kick"}
   }
  }
 }

@@ -197,6 +197,84 @@
    "mistakes": ["La mezcla es enorme y no dan ganas de bailar. Se ha comido el golpe: baja el `DRIVE` del máster a 30.", "El bajo gruñe, pero en un altavoz pequeño no se oye. Los armónicos están, el filtro no los deja salir: abre `CUTOFF` a 357.", "Pones un poco de calor en todas partes y todo acaba igual. Ensucia una cosa y deja que el resto sea su fondo."],
    "more": ["Repasa los tipos del bajo: `TUBE`, `TAPE`, `DIRTY`. El volumen casi no cambia, así que lo que oyes es el color.", "Mete un acorde en el agujero: S3, una octava más arriba, `I LUHANSKE`, re en los pasos 1 y 4.", "Calor en paralelo: `DRIVE` 100 y `MIX` 40. Debajo del golpe limpio va una copia fundida del todo."],
    "takes": {"before": "Limpio y hueco", "result": "Con suciedad", "toomuch": "Demasiado"}
+  },
+  "fr": {
+   "title": "Saturation et chaleur",
+   "short": "Un mix propre avec un trou au milieu. On le bouche avec de la saleté sur la basse, puis on cherche combien de chaleur le master supporte.",
+   "goal": "Sentir la différence entre salir une piste et chauffer tout le mix, et s'arrêter avant que l'impact ne disparaisse.",
+   "lead": "La saturation fait deux choses : elle dessine dans un son des harmoniques qu'il n'avait pas, et elle rabote le haut des crêtes. La première, c'est ce qu'il faut à une basse, la deuxième, ce qu'il faut à un mix. On part d'un son propre jusqu'à la transparence, on en met trop, puis on revient là où c'est bon.",
+   "result": "La même basse, les mêmes notes, et 8 dB de plus entre 700 et 1400 Hz : c'est la saleté qui a bouché le trou, pas une nouvelle piste. Le mix est plus fort de presque 1 dB alors que ses crêtes sont plus basses, et le kick frappe. Il reste un peu de place autour de 2 kHz, un accord y serait bien.",
+   "steps": {
+    "clean": {
+     "h": "Une basse sans une tache",
+     "t": "`C MAIORSK` arrive avec un `DRIVE` de 30. On le descend à 0 pour entendre le son nu. La ligne est en ré : des doubles croches à l'écart du kick, avec fa et do aux pas 8 et 15 pour la faire balancer."
+    },
+    "drums": {
+     "h": "La batterie, et un trou au milieu",
+     "t": "Kick, caisse claire et charleston à leurs places habituelles. Écoute le milieu : épais en bas, ça siffle en haut, et rien entre les deux. Sur un téléphone, tu n'entendrais pas du tout cette basse."
+    },
+    "tube": {
+     "h": "Une lampe",
+     "t": "`DRIVE` 60 sur la basse, type `TUBE`. Il ajoute des harmoniques paires, la première exactement une octave au-dessus : le son s'épaissit et ne gratte pas. Le milieu vide a gagné 4 dB."
+    },
+    "dirty": {"h": "La saleté", "t": "`DIRTY` coupe l'onde net. Encore 4 dB au milieu, et la basse grogne pendant que son sub reste où il était. C'est comme ça qu'une seule piste prend la place de deux."},
+    "toomuch": {
+     "h": "Et maintenant, trop",
+     "t": "`DRIVE` 100 sur le master et `MIX` 100. C'est plus fort de 4 dB, et sur le moment ça semble meilleur. Écoute le kick : plus d'impact, tout est gros pareil. Il ne reste que 4 dB entre la crête et la moyenne, alors qu'un morceau vivant en a 10 à 13.",
+     "tip": "Plus fort paraît toujours meilleur. Égalise le volume perçu avant de choisir."
+    },
+    "enough": {
+     "h": "Autant que le kick en supporte",
+     "t": "`DRIVE` 40, `MIX` 75. Un quart de son propre garde l'impact, et la saturation fait griller les pointes. Les crêtes sont 1 dB plus bas et le reste du mix est remonté."
+    },
+    "warmth": {"h": "Quelle chaleur", "t": "`WARMTH`, c'est un aigu arrondi. À 100, il fait chaud comme sous une couette, et le charleston s'éteint. À 30, le haut respire et le grain ne coupe plus. Laisse 30."},
+    "loud": {
+     "h": "Niveau et sauvegarde",
+     "t": "`GAIN` +11 remonte l'ensemble une fois fini. Arrête, sauvegarde et compare les enregistrements : dans la première paire, écoute le milieu, dans la deuxième, le kick."
+    }
+   },
+   "mistakes": ["Le mix est énorme et personne n'a envie de danser. L'impact a été mangé : descends le `DRIVE` du master à 30.", "La basse grogne, mais un petit haut-parleur n'en montre rien. Les harmoniques sont là et le filtre les retient : ouvre `CUTOFF` à 357.", "Tu ajoutes un peu de chaleur partout, et tout finit par se ressembler. Salis une seule chose et laisse le reste lui servir de fond."],
+   "more": ["Repasse les types de la basse : `TUBE`, `TAPE`, `DIRTY`. Le volume perçu ne change presque pas, ce que tu entends est donc la couleur.", "Pose un accord dans le trou : S3, une octave plus haut, `I LUHANSKE`, un ré aux pas 1 et 4.", "De la chaleur en parallèle : `DRIVE` 100 et `MIX` 40. Sous le coup propre, il y a une copie complètement fondue."],
+   "takes": {"before": "Propre et creux", "result": "Avec de la saleté", "toomuch": "Trop"}
+  },
+  "de": {
+   "title": "Sättigung und Wärme",
+   "short": "Ein sauberer Mix mit einem Loch in der Mitte. Wir flicken es mit Dreck auf dem Bass und finden dann heraus, wie viel Hitze der Master verträgt.",
+   "goal": "Den Unterschied spüren zwischen Dreck auf einer Spur und Hitze über dem ganzen Mix, und aufhören, bevor der Kick der Schlag fehlt.",
+   "lead": "Drive macht zwei Dinge: Er zeichnet Obertöne in einen Klang, der keine hatte, und er hobelt den Spitzen die Köpfe ab. Das Erste braucht der Bass, das Zweite der Mix. Wir fangen mit einem Klang an, der sauber ist bis zur Durchsichtigkeit, geben zu viel dazu und gehen dann dahin zurück, wo es schmeckt.",
+   "result": "Derselbe Bass, dieselben Noten, und zwischen 700 und 1400 Hz sind es 8 dB mehr: Das Loch hat der Dreck geschlossen, eine neue Spur kam nicht dazu. Der Mix ist fast 1 dB lauter, obwohl seine Spitzen niedriger sind, und die Kick schlägt. Um 2 kHz ist noch etwas Platz, ein Akkord säße da gut.",
+   "steps": {
+    "clean": {
+     "h": "Ein Bass ohne ein Körnchen Dreck",
+     "t": "`C MAIORSK` kommt mit einem `DRIVE` von 30. Wir drehen ihn runter auf 0, um den nackten Klang zu hören. Die Linie steht in D: Sechzehntel an der Kick vorbei, und F und C auf den Steps 8 und 15 bringen sie ins Schaukeln."
+    },
+    "drums": {
+     "h": "Drums, und dazwischen ein Loch",
+     "t": "Kick, Snare und Hat an ihren üblichen Plätzen. Hör auf die Mitte: unten dick, oben Zischen, und dazwischen nichts. Auf dem Handy würdest du diesen Bass gar nicht hören."
+    },
+    "tube": {
+     "h": "Eine Röhre",
+     "t": "`DRIVE` 60 auf dem Bass, Typ `TUBE`. Dazu kommen geradzahlige Obertöne, der erste genau eine Oktave höher, darum wird der Klang dicker und kratzt nicht. In der leeren Mitte sind es 4 dB mehr."
+    },
+    "dirty": {"h": "Dreck", "t": "`DIRTY` schneidet die Welle hart ab. Noch einmal 4 dB in der Mitte, und der Bass knurrt, während sein Sub bleibt, wo er war. So füllt eine Spur den Platz von zweien."},
+    "toomuch": {
+     "h": "Und jetzt zu viel",
+     "t": "`DRIVE` 100 auf dem Master und `MIX` 100. Es ist 4 dB lauter, und einen Moment lang wirkt das besser. Hör auf die Kick: Da ist kein Schlag mehr, alles ist gleich groß. Zwischen Spitze und Durchschnitt sind nur noch 4 dB übrig, ein lebendiger Track hat 10 bis 13.",
+     "tip": "Lauter wirkt immer besser. Gleich die Lautheit an, bevor du dich entscheidest."
+    },
+    "enough": {
+     "h": "So viel, wie die Kick erlaubt",
+     "t": "`DRIVE` 40, `MIX` 75. Ein Viertel sauberer Klang hält den Schlag fest, und die Sättigung röstet die Spitzen an. Sie liegen jetzt 1 dB tiefer, und der Rest des Mixes ist nach oben gekommen."
+    },
+    "warmth": {
+     "h": "Wie viel Wärme",
+     "t": "`WARMTH` rundet die Höhen ab. Auf 100 ist es warm wie unter einer Decke, und die Hat wird trüb. Auf 30 atmen die Höhen, und der Sand schneidet nicht mehr. Lass es bei 30."
+    },
+    "loud": {"h": "Pegel und speichern", "t": "`GAIN` +11 hebt das Fertige an. Halt an, speichere und vergleich die Aufnahmen: Beim ersten Paar hörst du auf die Mitte, beim zweiten auf die Kick."}
+   },
+   "mistakes": ["Der Mix ist riesig, und niemand hat Lust zu tanzen. Der Schlag ist aufgefressen: Nimm `DRIVE` am Master auf 30 zurück.", "Der Bass knurrt, aber auf einem kleinen Lautsprecher merkst du nichts davon. Die Obertöne sind da, der Filter hält sie zurück: Öffne `CUTOFF` bis 357.", "Du gibst überall ein bisschen Hitze dazu, und am Ende klingt alles gleich. Mach eine Sache dreckig und lass den Rest ihr Hintergrund sein."],
+   "more": ["Geh die Typen am Bass noch einmal durch: `TUBE`, `TAPE`, `DIRTY`. Die Lautheit ändert sich kaum, also hörst du die Farbe.", "Leg einen Akkord in das Loch: S3, eine Oktave höher, `I LUHANSKE`, D auf den Steps 1 und 4.", "Parallele Hitze: `DRIVE` 100 und `MIX` 40. Unter dem sauberen Schlag liegt eine Kopie, die völlig geschmolzen ist."],
+   "takes": {"before": "Sauber und hohl", "result": "Mit Dreck", "toomuch": "Zu viel"}
   }
  }
 }

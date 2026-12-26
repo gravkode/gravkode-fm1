@@ -150,6 +150,65 @@
    "mistakes": ["El pistón no se mueve: el umbral está por encima del bombo. Baja `THRESH`. Pasa lo mismo si bajas el bombo en el mezclador.", "El bajo no vuelve antes del siguiente bombo: `RELEASE` es demasiado largo para este tempo.", "Un sidechain desde una pista callada no hace nada. Comprueba `SOURCE`."],
    "more": ["Pon `RELEASE` a 300 ms en el bajo. Crecerá hasta el mismo bombo: eso ya es el bombeo del house.", "Dale al acorde un sidechain desde la caja, `D2`.", "Quita 20 al `VOL` del bombo y mira cómo se debilita el sidechain: el umbral se cuenta desde su nivel."],
    "takes": {"before": "Sin sidechain", "result": "Con sidechain"}
+  },
+  "fr": {
+   "title": "Régler un sidechain",
+   "short": "La basse s'efface devant le kick et se relève à temps : quatre chiffres qui la font pomper.",
+   "goal": "Mettre sur la basse un sidechain venu du kick, caler son retour sur le tempo et donner aussi un léger mouvement à la mélodie.",
+   "lead": "Un sidechain est un compresseur piloté par une autre piste. Le kick frappe, la basse se baisse ; le kick est passé, la basse se redresse. Dans notre pattern, la basse se tait déjà sur le kick lui-même, mais sa note suivante tombe en plein sur la queue du kick. C'est là qu'ils se bousculent.",
+   "result": "Chaque kick est seul en scène, et derrière lui la basse enfle jusqu'au suivant. L'ensemble est un peu moins fort, ce qui laisse de quoi remonter le volume.",
+   "steps": {
+    "page": {"h": "Trouve la page", "t": "Lance le pattern et choisis la basse. Le quatrième appui sur [[SEL]] ouvre `SIDECHAIN`. Écoute comme le grave ronfle sans interruption."},
+    "source": {
+     "h": "Qui commande",
+     "t": "`SOURCE` `D1` : la basse écoute le kick. `DEPTH` 100 %, pour tout entendre d'un coup. `THRESH` −36 dB : tout ce qui, dans le kick, dépasse ce niveau appuie sur la basse. Le piston à l'écran descend à chaque coup."
+    },
+    "time": {
+     "h": "Combien de temps elle reste en bas",
+     "t": "`ATTACK` 1 ms : la basse s'écarte aussitôt. `RELEASE` 120 ms : à la quatrième double croche, elle est debout. À 132 BPM, une double croche dure 114 ms, pars de là pour compter. `RATIO` 6:1 tient ferme."
+    },
+    "taste": {
+     "h": "Maintenant, à ton goût",
+     "t": "À 60 %, la basse s'incline à peine, à 100 % elle s'effondre. Arrête-toi à 80 : on entend une vague et la ligne ne se déchire pas.",
+     "tip": "Règle d'abord le reste à 100 %, puis recule avec ce potard."
+    },
+    "melody": {
+     "h": "Un peu pour la mélodie",
+     "t": "Le même `D1` sur la mélodie, avec un retour de 300 ms. Elle remonte entre les kicks comme un bouchon sur l'eau, et tout le haut se met à respirer avec le grave."
+    },
+    "save": {"h": "Sauvegarde", "t": "Arrête et sauvegarde. Un sidechain vit dans le pattern : copie le pattern, et il suit."}
+   },
+   "mistakes": ["Le piston ne bouge pas : le seuil est au-dessus du kick. Descends `THRESH`. Il se passe la même chose si tu baisses le kick au mixeur.", "La basse n'est pas revenue avant le kick suivant : `RELEASE` est trop long pour ce tempo.", "Un sidechain venu d'une piste muette ne fait rien. Vérifie `SOURCE`."],
+   "more": ["Mets `RELEASE` à 300 ms sur la basse. Elle enflera jusqu'au kick lui-même : c'est le pompage de la house.", "Donne à l'accord un sidechain venu de la caisse claire, `D2`.", "Enlève 20 au `VOL` du kick et regarde le sidechain faiblir : le seuil se compte à partir de son niveau."],
+   "takes": {"before": "Sans sidechain", "result": "Avec sidechain"}
+  },
+  "de": {
+   "title": "Sidechain einrichten",
+   "short": "Der Bass macht der Kick Platz und steht rechtzeitig wieder auf: vier Zahlen, mit denen es pumpt.",
+   "goal": "Den Bass per Sidechain von der Kick steuern, seine Rückkehr ans Tempo anpassen und auch der Melodie etwas Bewegung geben.",
+   "lead": "Eine Sidechain ist ein Kompressor, den eine andere Spur steuert. Die Kick schlägt zu, der Bass duckt sich; die Kick ist weg, der Bass steht auf. In unserem Pattern schweigt der Bass auf der Kick selbst, aber seine nächste Note fällt genau in ihren Ausklang. Dort rempeln sie sich an.",
+   "result": "Jede Kick steht für sich, und dahinter schwillt der Bass an bis zur nächsten. Insgesamt etwas leiser, und das lässt Platz zum Aufdrehen.",
+   "steps": {
+    "page": {"h": "Finde die Seite", "t": "Starte das Pattern und wähl den Bass. Der vierte Druck auf [[SEL]] öffnet `SIDECHAIN`. Hör, wie es unten ohne Lücke durchbrummt."},
+    "source": {
+     "h": "Wer steuert",
+     "t": "`SOURCE` `D1`: Der Bass hört auf die Kick. `DEPTH` 100 %, um gleich alles auf einmal zu hören. `THRESH` −36 dB: Was in der Kick lauter ist, drückt den Bass runter. Der Kolben auf dem Display fällt bei jedem Hit."
+    },
+    "time": {
+     "h": "Wie lange er unten bleibt",
+     "t": "`ATTACK` 1 ms: Der Bass springt sofort zur Seite. `RELEASE` 120 ms: Zur vierten Sechzehntel steht er wieder auf den Beinen. Bei 132 BPM dauert eine Sechzehntel 114 ms, rechne von da aus. `RATIO` 6:1 hält gut fest."
+    },
+    "taste": {
+     "h": "Jetzt nach Geschmack",
+     "t": "Bei 60 % verbeugt sich der Bass kaum, bei 100 % bricht er ein. Bleib bei 80: Du hörst eine Welle, und die Linie reißt nicht.",
+     "tip": "Stell erst den Rest bei 100 % ein, dann geh mit diesem Regler zurück."
+    },
+    "melody": {"h": "Ein bisschen für die Melodie", "t": "Dasselbe `D1` auf der Melodie, mit einer Rückkehr von 300 ms. Sie taucht zwischen den Kicks auf, und alles oben fängt an, mit dem Bass zu atmen."},
+    "save": {"h": "Speichern", "t": "Halt an und speichere. Die Sidechain wohnt im Pattern: Kopierst du das Pattern, kommt sie mit."}
+   },
+   "mistakes": ["Der Kolben bewegt sich nicht: Die Schwelle liegt über der Kick. Nimm `THRESH` runter. Dasselbe passiert, wenn du die Kick im Mixer leiser drehst.", "Der Bass ist vor der nächsten Kick nicht zurück: `RELEASE` ist zu lang für dieses Tempo.", "Eine Sidechain von einer Spur, die schweigt, macht nichts. Prüf `SOURCE`."],
+   "more": ["Stell `RELEASE` beim Bass auf 300 ms. Er schwillt dann genau bis zur Kick an: Das ist das Pumpen aus dem House.", "Gib dem Akkord eine Sidechain von der Snare, `D2`.", "Nimm dem `VOL` der Kick 20 weg und sieh zu, wie die Sidechain schwächer wird: Die Schwelle rechnet von ihrem Pegel aus."],
+   "takes": {"before": "Ohne Sidechain", "result": "Mit Sidechain"}
   }
  }
 }

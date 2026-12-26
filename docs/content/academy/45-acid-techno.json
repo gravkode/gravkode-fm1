@@ -209,6 +209,88 @@
    "mistakes": ["[[OCT-]] justo después de [[PRESET]] deshace el preset: la pantalla dice `PRESET CANCEL`. Primero la octava, luego el sonido.", "Los acentos suenan más fuertes, pero no más brillantes: `VEL` sigue en 0 y la fuerza del golpe no llega al filtro.", "La línea ha desaparecido: `CUTOFF` está en el fondo, en 19 Hz. Por debajo de cien hercios queda poco de ella."],
    "more": ["Dale a la línea un `LENGTH` de 15: en cada compás resbala un paso respecto al bombo.", "Pon el paso nueve en `RATCHET` `X3` y la línea tartamudea.", "Gira `SQUARE` a 75: en lugar de la sierra, una cuadrada, más hueca y con más rabia."],
    "takes": {"plain": "La sierra desnuda", "acid": "Filtro, saturación, acentos", "result": "Ocho compases con una perilla"}
+  },
+  "fr": {
+   "title": "Acid techno",
+   "short": "Le son acid sorti d'un moteur nu : une dent de scie, un filtre, une enveloppe et des accents, puis huit mesures sur un seul potard.",
+   "goal": "Faire une ligne acid de tes propres mains et apprendre à mener un morceau avec elle, sans rien tourner d'autre que `CUTOFF`.",
+   "lead": "L'acid est une façon de se tenir : une simple dent de scie, un filtre qui crie et des coups inégaux. Ici, la ligne dure une mesure et ne change presque pas. Sa couleur, si. Le grand moment de cette leçon arrive donc à la fin, quand tu prends le potard et que tu ne le lâches pas pendant huit mesures.",
+   "result": "Huit mesures, un pattern, un potard. Le filtre part étouffé à 156 Hz, s'ouvre deux fois, jusqu'à 440 Hz puis 1,2 kHz, et se referme. En dessous, le kick et la basse passent chacun leur tour, et aucun ne couvre l'autre. Ça mesure −14,5 LUFS.",
+   "steps": {
+    "kick": {
+     "h": "Un kick en fa",
+     "t": "136 BPM. `I LYMAN` avec `TUNE` à −7 est sur un fa, et 10 de `DECAY` en plus le font pousser au lieu de seulement claquer. La caisse claire `C YALTA` sur le deux et le quatre. Le cadre est complet, l'acid fera le reste."
+    },
+    "line": {
+     "h": "La ligne nue",
+     "t": "Le moteur ANALOG. Enlève presque tout le `SQUARE`, et `DETUNE` 50 met les oscillateurs à l'unisson : il reste une dent de scie. Onze pas sur fa, dont deux qui sautent d'une octave, plus la bémol, mi bémol et sol bémol. Cette dernière note est un demi-ton au-dessus de la fondamentale, et c'est elle qui rend la ligne méchante. Pour l'instant, ça ne fait que bourdonner."
+    },
+    "filter": {
+     "h": "Un filtre qui parle",
+     "t": "`TYPE` `ACID`, `CUTOFF` descendu à 311 Hz, `RESONANCE` 55. `ENV AMT` 35 laisse l'enveloppe ouvrir le filtre à chaque note, et `SUSTAIN` 40 le fait retomber aussitôt. Le bourdon s'est mis à parler : ce « aou » au début d'une note, c'est l'acid."
+    },
+    "accents": {
+     "h": "Saleté et accents",
+     "t": "`DRIVE` 70 de type `TUBE` fait saturer la ligne. `VEL` 30 relie la force du coup au filtre : les deux fa aigus à `VELOCITY` 127 sont maintenant plus brillants en plus d'être plus forts. Le pas six, long de deux pas, s'étire pendant que ses voisins sautillent. Compare avec la ligne nue."
+    },
+    "offbeat": {
+     "h": "Une basse entre les coups",
+     "t": "`C MAIORSK` sur un fa grave, pile à mi-chemin entre les kicks. Le kick et la basse ne frappent jamais ensemble, pas besoin de sidechain : c'est le temps qui a partagé la place. À deux, ils balancent comme un piston."
+    },
+    "hats": {"h": "Charlestons", "t": "L'ouvert va avec la basse et la souligne. Le fermé remplit les autres pas, et `VELOCITY` 70 l'empêche de tourner à la mitrailleuse."},
+    "mix": {
+     "h": "De la place pour le potard",
+     "t": "Charlestons à 50 et 55, caisse claire à 70 : laisse le haut à l'acid, il va bientôt y monter. Un écho à 30 jette des bribes de la ligne entre les coups. `DRIVE` 45 et un `GAIN` de 11 dB rendent le mix dense."
+    },
+    "hand": {
+     "h": "Huit mesures d'une seule main",
+     "t": "Pose les doigts sur [[K1]]. `CUTOFF` en bas, attends deux mesures. Monte, deux mesures. Monte encore, jusqu'à 1,2 kHz : la ligne crie. Et reviens. Tourne lentement, au bord d'une mesure. Le pattern reste le même du début à la fin, et le morceau avance."
+    }
+   },
+   "mistakes": ["[[OCT-]] juste après [[PRESET]] annule le preset : l'écran affiche `PRESET CANCEL`. D'abord l'octave, ensuite le son.", "Les accents sont plus forts mais pas plus brillants : `VEL` est resté à 0, et la force du coup n'arrive pas jusqu'au filtre.", "La ligne a disparu : `CUTOFF` est tout en bas, à 19 Hz. En dessous de cent hertz, il n'en reste pas grand-chose."],
+   "more": ["Donne à la ligne un `LENGTH` de 15 : à chaque mesure, elle glisse d'un pas contre le kick.", "Mets le pas neuf en `RATCHET` `X3`, et la ligne bégaie.", "Tourne `SQUARE` jusqu'à 75 : un carré à la place de la dent de scie, plus creux et plus hargneux."],
+   "takes": {"plain": "La dent de scie nue", "acid": "Filtre, saturation, accents", "result": "Huit mesures sur un potard"}
+  },
+  "de": {
+   "title": "Acid Techno",
+   "short": "Der Acid-Sound aus einer nackten Engine: ein Sägezahn, ein Filter, eine Hüllkurve und Akzente, danach acht Takte mit einem einzigen Regler.",
+   "goal": "Eine Acid-Linie mit eigenen Händen bauen und lernen, damit einen Track zu führen, bei dem du nur `CUTOFF` drehst.",
+   "lead": "Acid ist eine Art, sich zu benehmen: ein schlichter Sägezahn, ein Filter, der kreischt, und ungleiche Hits. Die Linie ist hier einen Takt lang und ändert sich kaum. Was sich ändert, ist ihre Farbe. Darum kommt das Wichtigste der Lektion am Schluss: Da nimmst du den Regler in die Hand und lässt ihn acht Takte lang nicht los.",
+   "result": "Acht Takte, ein Pattern, ein Regler. Der Filter fängt dumpf an, bei 156 Hz, geht zweimal auf, bis 440 Hz und bis 1,2 kHz, und wieder zu. Unten wechseln sich Kick und Bass ab, und keiner deckt den anderen zu. Gemessen sind es −14,5 LUFS.",
+   "steps": {
+    "kick": {
+     "h": "Eine Kick auf F",
+     "t": "136 BPM. `I LYMAN` mit `TUNE` auf −7 steht auf F, und 10 mehr `DECAY` lassen sie schieben statt nur klicken. Die Snare `C YALTA` auf zwei und vier. Das ist der ganze Rahmen, den Rest macht Acid."
+    },
+    "line": {
+     "h": "Die nackte Linie",
+     "t": "Die Engine ANALOG. Nimm `SQUARE` fast ganz raus. `DETUNE` 50 bringt die Oszillatoren in den Einklang: Übrig bleibt ein Sägezahn. Elf Steps auf F, zwei davon springen eine Oktave, dazu As, Es und Ges. Diese letzte Note liegt einen Halbton über dem Grundton, und sie macht die Linie böse. Noch summt das Ganze nur."
+    },
+    "filter": {
+     "h": "Ein Filter, der spricht",
+     "t": "`TYPE` `ACID`, `CUTOFF` runter auf 311 Hz, `RESONANCE` 55. Mit `ENV AMT` 35 öffnet die Hüllkurve den Filter bei jeder Note, und `SUSTAIN` 40 lässt ihn gleich wieder zufallen. Aus dem Summen ist Sprechen geworden: Dieses „au“ am Anfang der Note, das ist Acid."
+    },
+    "accents": {
+     "h": "Dreck und Akzente",
+     "t": "`DRIVE` 70 vom Typ `TUBE` übersteuert die Linie. `VEL` 30 bindet die Stärke des Hits an den Filter: Die zwei hohen F mit `VELOCITY` 127 sind jetzt lauter und auch heller. Step sechs ist zwei Steps lang und zieht sich, während seine Nachbarn springen. Vergleich das mit der nackten Linie."
+    },
+    "offbeat": {
+     "h": "Ein Bass zwischen den Hits",
+     "t": "`C MAIORSK` auf einem tiefen F, genau in der Mitte zwischen den Kicks. Kick und Bass schlagen nie zusammen zu, also brauchst du keine Sidechain: Den Platz hat schon die Zeit verteilt. Zusammen gehen sie auf und ab wie ein Kolben."
+    },
+    "hats": {"h": "Hats", "t": "Die offene geht mit dem Bass und unterstreicht ihn. Die geschlossene füllt die übrigen Steps, und `VELOCITY` 70 hält sie davon ab, ein Maschinengewehr zu werden."},
+    "mix": {
+     "h": "Platz für den Regler",
+     "t": "Hats 50 und 55, Snare 70: Lass die Höhen dem Acid, denn gleich kommt es dort an. Ein Echo von 30 wirft Fetzen der Linie zwischen die Hits. `DRIVE` 45 und ein `GAIN` von 11 dB machen den Mix dicht."
+    },
+    "hand": {
+     "h": "Acht Takte mit einer Hand",
+     "t": "Leg die Finger an [[K1]]. `CUTOFF` runter, zwei Takte warten. Hoch, zwei Takte. Noch höher, bis 1,2 kHz: Die Linie kreischt. Und zurück. Dreh langsam und an der Taktgrenze. Das Pattern bleibt die ganze Zeit dasselbe, und der Track entwickelt sich."
+    }
+   },
+   "mistakes": ["[[OCT-]] direkt nach [[PRESET]] nimmt das Preset zurück: Auf dem Display steht `PRESET CANCEL`. Erst die Oktave, dann der Sound.", "Die Akzente sind lauter, aber nicht heller: `VEL` steht noch auf 0, und die Stärke des Hits kommt nie beim Filter an.", "Die Linie ist weg: `CUTOFF` steht ganz unten, bei 19 Hz. Unter hundert Hertz bleibt von ihr kaum etwas übrig."],
+   "more": ["Gib der Linie ein `LENGTH` von 15: Mit jedem Takt rutscht sie einen Step gegen die Kick.", "Stell Step neun auf `RATCHET` `X3`, und die Linie stottert.", "Dreh `SQUARE` auf 75: Aus dem Sägezahn wird ein Rechteck, hohler und wütender."],
+   "takes": {"plain": "Der nackte Sägezahn", "acid": "Filter, Drive, Akzente", "result": "Acht Takte mit einem Regler"}
   }
  }
 }

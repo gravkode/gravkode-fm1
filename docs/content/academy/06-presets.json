@@ -163,6 +163,68 @@
    "mistakes": ["`PRESET NOT SAVED`: has soltado [[SAVE]] sin pulsar una tecla blanca.", "`PRESET QUEUED`: el patrón está sonando y el sonido espera a que pare. Pulsa [[PLAY]].", "[[HOME+SEQ]] no devuelve un mando que has girado. Deshace la elección de un preset o de un motor."],
    "more": ["Recorre igual los presets del bajo. ¿Qué banco deja sitio al bombo?", "Coge `INIT` y en cinco minutos hazle a la melodía una voz desde cero.", "Guarda un segundo sonido en el hueco de al lado y alterna entre los dos mientras suena el patrón."],
    "takes": {"club": "Banco C", "warm": "Banco W", "result": "Tu sonido"}
+  },
+  "fr": {
+   "title": "Travailler avec les presets",
+   "short": "Quatre banques, une annulation d'un seul geste et un son à toi, avec son propre nom.",
+   "goal": "Choisir un son dans le mix et pas tout seul, revenir au précédent et enregistrer le tien.",
+   "lead": "Un preset, c'est un son que quelqu'un a déjà réglé pour toi. Le FM-1 en a 216, qui portent des noms de lieux de la région de Donetsk. Une bonne façon d'apprendre la synthèse : prends un son fini, bouge deux potards et écoute ce qui s'est passé.",
+   "result": "La mélodie joue maintenant avec ton son : un peu plus rond que celui d'usine, avec un nom et une place à toi. Le pattern est aussi dense qu'avant.",
+   "steps": {
+    "banks": {
+     "h": "Un même son dans trois banques",
+     "t": "Lance le pattern et fais défiler par-dessus les presets de la mélodie. `C` est la banque club, `W` la chaude, `I` l'industrielle. Donne deux mesures à chacun et écoute comment il s'entend avec la basse."
+    },
+    "cancel": {"h": "Tu as changé d'avis", "t": "Tant que la liste est ouverte, [[OCT-]] ramène le son d'où tu es parti. Fouille sans crainte : la liste se ferme toute seule au bout de trois secondes."},
+    "change": {
+     "h": "Deux potards",
+     "t": "`AMOUNT` éclaircit ou assombrit le timbre, `ASYMMETRY` tord la forme de l'onde. Tourne les deux à gauche et la scie s'arrondit. L'astérisque à côté du nom dit que le son n'est plus celui d'usine."
+    },
+    "own": {
+     "h": "Enregistre le tien",
+     "t": "Arrête le pattern. Maintiens [[SAVE]] sans relâcher jusqu'à ce que la grille des places apparaisse. [[SELECT]] choisit le nom, une touche blanche la place. Le FM-1 dit `PRESET SAVED`.",
+     "tip": "Il y a 64 places, 16 par page. Si tu appuies tout de suite sur une touche, le FM-1 montre d'abord la grille et te demande d'appuyer encore."
+    },
+    "undo": {
+     "h": "Face à celui d'usine",
+     "t": "Ton son est dans la liste, après ceux d'usine. Un cran en arrière et tu entends `I SYDOROVE`, puis [[HOME+SEQ]] : `UNDO` ramène le tien, [[HOME+SEQ]] encore une fois ramène celui d'usine. Finis sur le tien."
+    },
+    "save": {"h": "Sauvegarde tout", "t": "Le preset est déjà en mémoire ; [[SAVE]] écrit le pattern, et le fait qu'il joue avec ce son."}
+   },
+   "mistakes": ["`PRESET NOT SAVED` : tu as relâché [[SAVE]] sans appuyer sur une touche blanche.", "`PRESET QUEUED` : le pattern joue et le son attend qu'il s'arrête. Appuie sur [[PLAY]].", "[[HOME+SEQ]] ne ramène pas un potard que tu as tourné. Il annule le choix d'un preset ou d'un moteur."],
+   "more": ["Fais pareil avec les presets de la basse. Quelle banque laisse de la place au kick ?", "Prends `INIT` et, en cinq minutes, fabrique à la mélodie une voix à partir de rien.", "Enregistre un deuxième son à la place d'à côté et passe de l'un à l'autre pendant que le pattern joue."],
+   "takes": {"club": "Banque C", "warm": "Banque W", "result": "Ton son"}
+  },
+  "de": {
+   "title": "Mit Presets arbeiten",
+   "short": "Vier Bänke, ein Undo mit einem Griff und ein eigener Sound mit eigenem Namen.",
+   "goal": "Einen Sound im Mix aussuchen statt für sich allein, zum vorigen zurückgehen und den eigenen speichern.",
+   "lead": "Ein Preset ist ein Sound, den schon jemand für dich eingestellt hat. Der FM-1 hat 216 davon, benannt nach Orten in der Region Donezk. So lernst du Synthese gut: Nimm einen fertigen Sound, beweg zwei Regler und hör, was passiert ist.",
+   "result": "Die Melodie spielt jetzt mit deinem Sound: etwas runder als der ab Werk, mit einem Namen und einem eigenen Platz. Das Pattern ist so dicht wie vorher.",
+   "steps": {
+    "banks": {
+     "h": "Ein Sound in drei Bänken",
+     "t": "Starte das Pattern und geh dazu die Presets der Melodie durch. `C` ist die Club-Bank, `W` die warme, `I` die Industrial-Bank. Gib jedem zwei Takte und achte darauf, wie es neben dem Bass sitzt."
+    },
+    "cancel": {"h": "Anders überlegt", "t": "Solange die Liste offen ist, holt [[OCT-]] den Sound zurück, bei dem du angefangen hast. Stöbere ohne Angst: Nach drei Sekunden schließt sich die Liste von selbst."},
+    "change": {
+     "h": "Zwei Regler",
+     "t": "`AMOUNT` macht den Klang heller oder dunkler, `ASYMMETRY` verbiegt die Form der Welle. Dreh beide nach links, und die Säge wird runder. Der Stern neben dem Namen sagt, dass der Sound nicht mehr der ab Werk ist."
+    },
+    "own": {
+     "h": "Speichere deinen",
+     "t": "Stopp das Pattern. Halte [[SAVE]] und lass nicht los, bis das Raster mit den Plätzen erscheint. [[SELECT]] wählt einen Namen, eine weiße Taste den Platz. Der FM-1 meldet `PRESET SAVED`.",
+     "tip": "Es gibt 64 Plätze, 16 pro Seite. Drückst du sofort eine Taste, zeigt der FM-1 erst das Raster und will die Taste noch einmal."
+    },
+    "undo": {
+     "h": "Gegen den Werksound",
+     "t": "Dein Sound steht in der Liste hinter denen ab Werk. Klick zurück und hör dir `I SYDOROVE` an, dann [[HOME+SEQ]]: `UNDO` bringt deinen zurück, noch einmal [[HOME+SEQ]] wieder den ab Werk. Hör bei deinem auf."
+    },
+    "save": {"h": "Alles speichern", "t": "Das Preset liegt schon im Speicher; [[SAVE]] schreibt das Pattern und dazu, dass es mit diesem Sound spielt."}
+   },
+   "mistakes": ["`PRESET NOT SAVED`: Du hast [[SAVE]] losgelassen, ohne eine weiße Taste zu drücken.", "`PRESET QUEUED`: Das Pattern läuft, und der Sound wartet, bis es stoppt. Drück [[PLAY]].", "[[HOME+SEQ]] dreht keinen Regler zurück. Es macht die Wahl eines Presets oder einer Engine rückgängig."],
+   "more": ["Geh die Bass-Presets genauso durch. Welche Bank lässt der Kick Platz?", "Nimm `INIT` und bau der Melodie in fünf Minuten eine Stimme aus dem Nichts.", "Speichere einen zweiten Sound auf dem nächsten Platz und wechsle zwischen den beiden, während das Pattern läuft."],
+   "takes": {"club": "Bank C", "warm": "Bank W", "result": "Dein Sound"}
   }
  }
 }

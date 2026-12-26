@@ -206,6 +206,90 @@
    "mistakes": ["El bombo está solo y lo demás calla, con `D1 SOLO` en la pantalla: has pulsado una tecla negra en vez de una blanca. Púlsala otra vez.", "El breakdown, al bajar, ha bajado también el groove: `MIXER` sigue siendo común a toda la canción.", "El acorde cambia dos veces por compás y no para quieto: la pista tiene `SPEED` a 1/16."],
    "more": ["Hacia el final del breakdown apaga también el charles y el stab. Tras cuatro compases de puro hierro en una sala, todos querrán el bombo.", "En la página PATTERN gira `EFFECT` un clic más: la pantalla dice `MASTER THIS PATTERN'S`, y el breakdown tiene `DRIVE` y `GAIN` propios.", "Ponle al segundo golpe de hierro la condición `2:2`: habrá más vacío."],
    "takes": {"lazy": "Solo sin bombo", "break": "Un breakdown de verdad", "result": "Intro, groove, breakdown"}
+  },
+  "fr": {
+   "title": "Intro et breakdown",
+   "short": "À partir d'un seul pattern terminé, faire une intro avec les touches de mute, puis un breakdown où c'est le corps qui réclame le grave.",
+   "goal": "Commencer un morceau sans une seule note nouvelle, et enlever le grave de façon qu'on attende son retour.",
+   "lead": "On prend la hard techno de la leçon 46. Tout y joue à la fois et tout le temps, et au bout d'une minute l'oreille ne remarque plus même un kick pareil. Un morceau commence là où quelque chose n'est pas encore là, ou n'y est plus. On fera l'intro avec des mutes, et pour le breakdown on montera un deuxième pattern avec son propre espace.",
+   "result": "Douze mesures. Quatre mesures d'intro, le fer arrive à la troisième. Quatre mesures de groove complet. Quatre mesures de breakdown : presque 4 dB de moins, et à peu près rien dans l'octave la plus basse.",
+   "need": ["Le pattern 8 libre."],
+   "steps": {
+    "intro": {
+     "h": "Ne laisse presque rien",
+     "t": "À la page du mixeur, les touches blanches 1–8 coupent les pistes. Coupe le grondement, le fer, le stab et la caisse claire : il reste le kick et les charlestons. Voilà une intro. Elle permet au DJ de caler le tempo et à l'auditeur de trouver le temps."
+    },
+    "bring": {
+     "h": "Un par un",
+     "t": "Toutes les quatre mesures, une chose. D'abord le fer, qui laisse deviner l'ambiance. Puis le grondement, et il y a un sol sous tes pieds. Le stab et la caisse claire arrivent ensemble. Appuie un rien avant le temps : un mute agit aussitôt."
+    },
+    "lazy": {
+     "h": "Le break paresseux",
+     "t": "La première idée est toujours la même : j'enlève le kick, et voilà le break. Écoute. Le sidechain n'a plus rien pour respirer, et le grondement ronfle à plein niveau. C'est presque aussi fort qu'avant, −14,7 contre −14 LUFS. Nulle part où se reposer. Remets le kick."
+    },
+    "copy": {
+     "h": "Un pattern avec son propre espace",
+     "t": "Copie le 7 dans le 8. À la page PATTERN, donne à la copie son propre `MIXER` et son propre `EFFECT` : la salle et les niveaux du breakdown ne toucheront plus au groove."
+    },
+    "clear": {
+     "h": "Enlève le sol",
+     "t": "[[SEQ]] et [[REC]] effacent une piste. Dehors le kick, le grondement, la caisse claire et le charleston ouvert. Restent le stab, le fer et le charleston fermé : un fil que l'auditeur connaît et auquel il se tient. Pourquoi effacer et pas couper ? Les mutes sont communs à tous les patterns, le groove les perdrait aussi."
+    },
+    "pad": {
+     "h": "Une longue menace",
+     "t": "S1 se taisait jusqu'ici. STRING MCH, `I NEVELSKE`, `SPEED` 1/4 : un pas dure un temps entier, et 16 pas font quatre mesures. Deux mesures de sol dièse, deux mesures de la. C'est la même note étrange que celle où finit le stab, sauf qu'on ne peut plus s'en cacher. `ATTACK` dure plus d'une seconde, l'accord monte donc comme une marée."
+    },
+    "space": {
+     "h": "Un hangar vide",
+     "t": "Une salle à 65, `TIME` 75, et le stab y entre tout entier, `SEND` 100. Accord à 65, fer à 40, charleston à 35. Les sons sont loin maintenant, et il n'y a rien entre eux. Compare avec le break paresseux."
+    },
+    "save": {"h": "Arrêt", "t": "Arrête et sauvegarde. Le pattern 7 s'est écrit tout seul quand tu en es sorti. Essaie de tout jouer à la suite : intro, groove, breakdown."}
+   },
+   "mistakes": ["Le kick est seul et le reste se tait, avec `D1 SOLO` à l'écran : tu as appuyé sur une touche noire là où il fallait une blanche. Appuie encore dessus.", "Le breakdown discret a baissé le groove aussi : `MIXER` est encore commun à tout le morceau.", "L'accord change deux fois par mesure et s'agite : le `SPEED` de la piste est à 1/16."],
+   "more": ["Vers la fin du breakdown, coupe aussi le charleston et le stab. Après quatre mesures de fer tout seul dans une salle, tout le monde voudra le kick.", "À la page PATTERN, tourne `EFFECT` d'un cran de plus : l'écran affiche `MASTER THIS PATTERN'S`, et le breakdown a son propre `DRIVE` et son propre `GAIN`.", "Donne au deuxième coup de fer la condition `2:2` : il y aura plus de vide."],
+   "takes": {"lazy": "Juste sans kick", "break": "Un vrai breakdown", "result": "Intro, groove, breakdown"}
+  },
+  "de": {
+   "title": "Intro und Breakdown",
+   "short": "Aus einem fertigen Pattern mit den Mute-Tasten ein Intro machen und dann einen Breakdown, in dem dein Körper die Tiefen vermisst.",
+   "goal": "Einen Track ohne eine einzige neue Note anfangen und das Low End so wegnehmen, dass alle auf seine Rückkehr warten.",
+   "lead": "Wir nehmen den Hard Techno aus Lektion 46. Dort klingt alles gleichzeitig und die ganze Zeit, und nach einer Minute bemerkt das Ohr selbst so eine Kick nicht mehr. Ein Track fängt da an, wo etwas noch nicht da ist oder nicht mehr. Das Intro machen wir mit Mutes, und für den Breakdown bauen wir ein zweites Pattern mit eigenem Raum.",
+   "result": "Zwölf Takte. Vier Takte Intro, das Eisen kommt im dritten. Vier Takte voller Groove. Vier Takte Breakdown: fast 4 dB leiser, und in der tiefsten Oktave ist so gut wie nichts.",
+   "need": ["Pattern 8 ist frei."],
+   "steps": {
+    "intro": {
+     "h": "Lass fast nichts übrig",
+     "t": "Auf der Mixer-Seite schalten die weißen Tasten 1–8 die Spuren aus. Schalt den Rumble, das Eisen, den Stab und die Snare aus: Kick und Hats bleiben. Das ist ein Intro. Damit kann ein DJ das Tempo angleichen und ein Hörer den Schlag finden."
+    },
+    "bring": {
+     "h": "Immer nur eins",
+     "t": "Alle vier Takte eine Sache. Zuerst das Eisen, das die Stimmung andeutet. Dann der Rumble, und du hast Boden unter den Füßen. Stab und Snare kommen zusammen. Drück eine Spur vor dem Schlag: Ein Mute wirkt sofort."
+    },
+    "lazy": {
+     "h": "Der faule Break",
+     "t": "Der erste Gedanke ist immer derselbe: Kick raus, und fertig ist der Break. Hör hin. Die Sidechain hat nichts mehr, wovon sie Luft holen könnte, und der Rumble brummt auf vollem Pegel. Es ist fast so laut wie vorher, −14,7 gegen −14 LUFS. Ausruhen kann sich hier niemand. Hol die Kick zurück."
+    },
+    "copy": {
+     "h": "Ein Pattern mit eigenem Raum",
+     "t": "Kopier die 7 in die 8. Auf der Seite PATTERN gibst du der Kopie einen eigenen `MIXER` und einen eigenen `EFFECT`: Jetzt lassen Hall und Pegel des Breakdowns den Groove in Ruhe."
+    },
+    "clear": {
+     "h": "Nimm den Boden weg",
+     "t": "[[SEQ]] und [[REC]] leeren eine Spur. Weg mit der Kick, dem Rumble, der Snare und der offenen Hat. Stab, Eisen und geschlossene Hat bleiben: ein Faden, den der Hörer kennt und an dem er sich festhält. Warum leeren und nicht stummschalten? Mutes gelten für alle Patterns, sie würden also auch dem Groove fehlen."
+    },
+    "pad": {
+     "h": "Eine lange Drohung",
+     "t": "S1 hat bis jetzt geschwiegen. STRING MCH, `I NEVELSKE`, `SPEED` 1/4: Ein Step dauert einen ganzen Schlag, und 16 Steps ergeben vier Takte. Zwei Takte Gis, zwei Takte A. Das ist dieselbe fremde Note, mit der der Stab endet, nur kannst du dich jetzt nicht mehr vor ihr verstecken. `ATTACK` dauert über eine Sekunde, der Akkord schwillt also an."
+    },
+    "space": {
+     "h": "Eine leere Lagerhalle",
+     "t": "Hall 65, `TIME` 75, und der Stab geht komplett hinein, `SEND` 100. Akkord 65, Eisen 40, Hat 35. Jetzt stehen die Klänge weit weg, und zwischen ihnen ist nichts. Vergleich das mit dem faulen Break."
+    },
+    "save": {"h": "Stopp", "t": "Halt an und speichere. Pattern 7 hat sich von selbst gespeichert, als du es verlassen hast. Versuch, alles am Stück zu spielen: Intro, Groove, Breakdown."}
+   },
+   "mistakes": ["Die Kick ist allein, der Rest schweigt, und auf dem Display steht `D1 SOLO`: Du hast eine schwarze Taste gedrückt statt einer weißen. Drück sie noch einmal.", "Der leise Breakdown hat auch den Groove leiser gemacht: `MIXER` gilt noch für den ganzen Song.", "Der Akkord wechselt zweimal pro Takt und ist ganz zappelig: `SPEED` der Spur steht auf 1/16."],
+   "more": ["Schalt gegen Ende des Breakdowns auch die Hat und den Stab stumm. Nach vier Takten mit nichts als Eisen im Hall wollen alle die Kick.", "Dreh auf der Seite PATTERN `EFFECT` noch einen Klick weiter: Auf dem Display steht `MASTER THIS PATTERN'S`, und der Breakdown hat sein eigenes `DRIVE` und `GAIN`.", "Gib dem zweiten Schlag auf das Eisen die Bedingung `2:2`: Dann ist da noch mehr Leere."],
+   "takes": {"lazy": "Einfach ohne Kick", "break": "Ein echter Breakdown", "result": "Intro, Groove, Breakdown"}
   }
  }
 }

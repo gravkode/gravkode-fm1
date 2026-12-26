@@ -249,6 +249,82 @@
     "En los charles mantén [[SEQ]] y pulsa la blanca 7. Solo el bombo y el bajo siguen regulares, y ahora tienen más que sostener."
    ],
    "takes": {"result": "Círculos de distinta longitud", "same": "Las mismas notas, todas las pistas a 16"}
+  },
+  "fr": {
+   "title": "Séquences de techno hypnotique",
+   "short": "Une boucle de cinq pas, une boucle de douze et un drone qui met huit mesures à s'ouvrir : rien ne change, et impossible de décrocher.",
+   "goal": "Monter une techno avec des boucles courtes de longueurs différentes, deux conditions et un verrou lent, qui ne se répète qu'une fois toutes les 120 mesures.",
+   "lead": "L'hypnose commence quand on n'attend plus de changement et que l'oreille continue pourtant d'attraper quelque chose. Pas besoin de mélodies. Il faut quelques petites figures qui refusent de finir ensemble.",
+   "result": "Le kick et la basse sont là comme un mur. Au-dessus, une voix FM tourne en cinq pas, un accord en douze, et un drone en essaim met huit mesures à ouvrir lentement son filtre. À côté, les mêmes notes avec toutes les pistes à 16 : au bout de deux mesures, tu peux cesser d'écouter.",
+   "steps": {
+    "pulse": {
+     "h": "Le mur",
+     "t": "130 BPM, `UKRAINSK` sur chaque temps, monté au do dièse, le charleston `I SPIRNE` entre les kicks. C'est la seule chose régulière aujourd'hui, alors qu'elle le soit pour de bon."
+    },
+    "low": {"h": "La basse sous les pieds", "t": "Une seule note, le do dièse de l'octave deux, deux pas à la fois entre les kicks. C'est moins une mélodie qu'un plancher qui tremble un peu."},
+    "five": {
+     "h": "Une boucle de cinq",
+     "t": "De la FM, le preset `I HRODIVKA`, trois notes : do dièse, mi, si. Maintiens [[SEQ]] et appuie sur la touche blanche 5 : `LENGTH 5`. La figure part maintenant d'un endroit différent à chaque mesure et revient sur le premier temps au bout de cinq. Écoute les cinq, tout le truc est là."
+    },
+    "twelve": {
+     "h": "Une boucle de douze",
+     "t": "L'accord `I LUHANSKE` sur 4 et 7, longueur 12. Il retrouve le kick toutes les trois mesures, et la boucle de cinq encore plus rarement. Tous les trois se rejoignent au départ une fois toutes les quinze mesures. Tu ne compteras pas, et c'est bien."
+    },
+    "cond": {
+     "h": "Deux conditions",
+     "t": "Donne `2:2` au si du pas 4 : la boucle de cinq en devient une de dix, avec une réponse une fois et un silence la suivante. Monte le dernier pas de la basse d'une octave et mets-le en `4:4`. Un saut toutes les quatre mesures, un mur n'en demande pas plus."
+    },
+    "slow": {
+     "h": "Un verrou très lent",
+     "t": "Sur [[S1]], l'essaim `W BILENKE`, une seule note. `SPEED 1/2` donne à chaque pas la durée d'une demi-mesure, seize pas durent donc huit mesures. Filtre fermé, à `CUTOFF` 205. Au pas 2, où il n'y a pas de note, un verrou à `3.3K` et `SLIDE 13` : le potard mettra six mesures et demie pour y aller. Attends qu'il arrive au bout."
+    },
+    "mix": {
+     "h": "L'équilibre",
+     "t": "Drone à 60, accord et FM à 65 chacun, charleston à 70 : tout ce qui tourne en rond se tient derrière le kick. `HALL` 20 donne une pièce en béton, `DRIVE` 40 et `GAIN` +10 plaquent le tout contre le mur."
+    },
+    "save": {"h": "Sauvegarde", "t": "Sauvegarde, lance la lecture et ne touche à rien pendant trois minutes. Toutes les boucles se retrouvent à la mesure 121."}
+   },
+   "mistakes": ["La boucle ne se décale pas. `LENGTH` a changé sur la mauvaise piste : regarde le nom en haut avant de maintenir [[SEQ]].", "Le drone s'ouvre d'un coup sec alors qu'il devrait glisser. Sans `SLIDE`, un verrou change le potard d'un seul coup. Maintiens le pas 2 avec [[EDIT]] et tourne [[K4]].", "Il y a trop de boucles et c'est devenu de la bouillie. Deux longueurs différentes suffisent, et une troisième doit être très lente, comme le drone ici."],
+   "more": ["Change cinq en sept : deux crans de [[K3]], `LENGTH 7`. La même figure, une autre transe.", "Donne au deuxième accord, au pas 7, une probabilité de `60%`. La boucle commence à perdre ses dents.", "Sur le charleston, maintiens [[SEQ]] et appuie sur la touche blanche 7. Seuls le kick et la basse restent réguliers, et ils ont plus à porter."],
+   "takes": {"result": "Des boucles de longueurs différentes", "same": "Les mêmes notes, toutes les pistes à 16"}
+  },
+  "de": {
+   "title": "Hypnotische Techno-Sequenzen",
+   "short": "Ein Loop mit fünf Steps, einer mit zwölf und ein Drone, der sich acht Takte lang öffnet: Nichts ändert sich, und du kommst nicht davon los.",
+   "goal": "Aus kurzen Loops verschiedener Länge, zwei Bedingungen und einem langsamen Lock ein Stück Techno bauen, das sich nur alle 120 Takte wiederholt.",
+   "lead": "Hypnose fängt da an, wo du keine Veränderung mehr erwartest und das Ohr trotzdem immer wieder etwas aufschnappt. Melodien braucht es dafür nicht. Es braucht ein paar kurze Figuren, die sich weigern, gemeinsam aufzuhören.",
+   "result": "Kick und Bass stehen wie eine Wand. Darüber läuft eine FM-Stimme im Fünferkreis, ein Akkord im Zwölferkreis, und ein Drone, dicht wie ein Schwarm, öffnet acht Takte lang langsam seinen Filter. Daneben stehen dieselben Noten mit allen Spuren auf 16: Da kannst du nach zwei Takten weghören.",
+   "steps": {
+    "pulse": {
+     "h": "Die Wand",
+     "t": "130 BPM, `UKRAINSK` auf jedem Schlag, hochgestimmt auf Cis, zwischen den Kicks die Hat `I SPIRNE`. Das ist heute das einzig Gerade, also soll es auch wirklich gerade sein."
+    },
+    "low": {"h": "Bass unter den Füßen", "t": "Eine Note, Cis in Oktave zwei, immer zwei Steps zwischen den Kicks. Das ist weniger eine Melodie als ein Boden, der leicht zittert."},
+    "five": {
+     "h": "Ein Fünferkreis",
+     "t": "FM, das Preset `I HRODIVKA`, drei Noten: Cis, E, H. Halte [[SEQ]] und drück die weiße 5: `LENGTH 5`. Jetzt beginnt die Figur in jedem Takt an einer anderen Stelle und landet nach fünf Takten wieder auf Schlag eins. Hör dir alle fünf an, das ist der Trick."
+    },
+    "twelve": {
+     "h": "Ein Zwölferkreis",
+     "t": "Der Akkord `I LUHANSKE` auf 4 und 7, Länge 12. Mit der Kick trifft er sich alle drei Takte, mit dem Fünferkreis noch seltener. Am Anfang kommen alle drei nur einmal in fünfzehn Takten zusammen. Mitzählen wirst du nicht, und das ist gut so."
+    },
+    "cond": {
+     "h": "Zwei Bedingungen",
+     "t": "Gib dem H auf Step 4 `2:2`: Aus dem Fünferkreis wird ein Zehner, einmal mit Antwort, einmal mit Stille. Heb den letzten Step des Basses um eine Oktave an und stell ihn auf `4:4`. Ein Sprung in vier Takten, mehr braucht eine Wand nicht."
+    },
+    "slow": {
+     "h": "Ein sehr langsamer Lock",
+     "t": "Auf [[S1]] der Schwarm `W BILENKE`, eine Note. `SPEED 1/2` macht jeden Step einen halben Takt lang, sechzehn Steps dauern also acht Takte. Filter runter, auf `CUTOFF` 205. Auf Step 2, wo keine Note steht, ein Lock auf `3.3K` und `SLIDE 13`: Der Regler ist sechseinhalb Takte lang dorthin unterwegs. Warte, bis er ankommt."
+    },
+    "mix": {
+     "h": "Balance",
+     "t": "Drone 60, Akkord und FM je 65, Hats 70: Alles, was im Kreis läuft, steht hinter der Kick. `HALL` 20 gibt einen Raum aus Beton, `DRIVE` 40 und `GAIN` +10 drücken alles an die Wand."
+    },
+    "save": {"h": "Speichern", "t": "Speichere, drück Play und fass drei Minuten lang nichts an. In Takt 121 treffen sich alle Kreise wieder."}
+   },
+   "mistakes": ["Der Kreis verschiebt sich nicht. `LENGTH` hat sich auf der falschen Spur geändert: Schau auf den Namen oben, bevor du [[SEQ]] hältst.", "Der Drone geht mit einem Ruck auf, statt zu gleiten. Ohne `SLIDE` stellt ein Lock den Regler sofort um. Halte Step 2 zusammen mit [[EDIT]] und dreh [[K4]].", "Es sind zu viele Kreise, und alles ist Brei geworden. Zwei verschiedene Längen reichen, eine dritte sollte sehr langsam sein, so wie hier der Drone."],
+   "more": ["Mach aus der Fünf eine Sieben: zwei Klicks an [[K3]], `LENGTH 7`. Dieselbe Figur, eine andere Trance.", "Gib dem zweiten Akkord, auf Step 7, eine Wahrscheinlichkeit von `60%`. Der Kreis bekommt Zahnlücken.", "Halte auf den Hats [[SEQ]] und drück die weiße 7. Gerade bleiben jetzt nur Kick und Bass, und sie haben mehr zu tragen."],
+   "takes": {"result": "Kreise verschiedener Länge", "same": "Dieselben Noten, alle Spuren auf 16"}
   }
  }
 }

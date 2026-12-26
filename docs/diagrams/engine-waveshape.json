@@ -3,7 +3,9 @@
   "en": "WAVESHAPE: a wave bent and folded",
   "uk": "WAVESHAPE: хвиля, яку гнуть і складають",
   "ru": "WAVESHAPE: волна, которую гнут и складывают",
-  "es": "WAVESHAPE: una onda doblada y plegada"
+  "es": "WAVESHAPE: una onda doblada y plegada",
+  "fr": "WAVESHAPE : une onde courbée et repliée",
+  "de": "WAVESHAPE: eine Welle, gebogen und gefaltet"
  },
  "size": [
   1000,
@@ -213,7 +215,9 @@
     "en": "out",
     "uk": "вихід",
     "ru": "выход",
-    "es": "salida"
+    "es": "salida",
+    "fr": "sortie",
+    "de": "Ausgang"
    },
    "size": 18
   },
@@ -291,7 +295,9 @@
     "en": "sloped triangle",
     "uk": "скошений трикутник",
     "ru": "скошенный треугольник",
-    "es": "triángulo inclinado"
+    "es": "triángulo inclinado",
+    "fr": "triangle penché",
+    "de": "schiefes Dreieck"
    },
    "anchor": "middle",
    "in": "o",
@@ -305,7 +311,9 @@
     "en": "bends its curve",
     "uk": "гне її форму",
     "ru": "гнёт её форму",
-    "es": "curva su forma"
+    "es": "curva su forma",
+    "fr": "courbe sa forme",
+    "de": "biegt die Kurve"
    },
    "anchor": "middle",
    "in": "s",
@@ -319,7 +327,9 @@
     "en": "folds the peaks back",
     "uk": "складає піки назад",
     "ru": "складывает пики назад",
-    "es": "pliega los picos"
+    "es": "pliega los picos",
+    "fr": "replie les sommets",
+    "de": "faltet die Spitzen zurück"
    },
    "anchor": "middle",
    "in": "f",

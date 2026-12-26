@@ -1,0 +1,136 @@
+{
+ "morph": {
+  "label": "MORPH: von Szene A zu Szene B",
+  "note": "Ein Beispiel mit zwei Szenen. Es bewegt sich nur, was in ihnen verschieden ist; den Rest des Mixes hast du wie immer selbst in der Hand."
+ },
+ "macros": {
+  "label": "Makros in LIVE: drei Regler und was sie steuern",
+  "depth": "Tiefe {n}",
+  "note": "So kommt ein neuer FM-1. Auf der Seite `MAP` nimmt jeder Regler bis zu vier Parameter, jeden mit einer Tiefe von −100 bis +100. [[K1]] hat auch vier Plätze, zusätzlich zum Morph."
+ },
+ "song": {
+  "label": "Takt des Songs",
+  "play": "Abfahren",
+  "stop": "Stopp",
+  "said": "Zeile {r}: {p}, Durchgang {i} von {n}. {m}",
+  "muted": "Pause: {t}.",
+  "all": "Alles spielt.",
+  "row": "Zeile",
+  "pattern": "Pattern",
+  "times": "Durchgänge",
+  "mutes": "Pause",
+  "part": "Teil",
+  "none": "keine",
+  "parts": [
+   "Intro",
+   "Aufbau",
+   "Hauptteil",
+   "Break",
+   "Drop",
+   "Outro"
+  ],
+  "note": "Ein Beispielsong mit sechs Zeilen und drei Patterns. Eine dunkle Bahn ist eine Spur, die in dieser Zeile pausiert.",
+  "list": "Derselbe Song als Liste"
+ },
+ "step": {
+  "label": "Wähl einen Step",
+  "step": "Step",
+  "run": "Alle durchgehen",
+  "stop": "Stopp",
+  "names": {
+   "time": "Wann",
+   "cond": "Ob",
+   "sound": "Mit welchem Klang",
+   "rat": "Wie oft",
+   "note": "Was spielt"
+  },
+  "plain": {
+   "time": "auf dem Raster",
+   "cond": "immer",
+   "sound": "der Klang der Spur",
+   "rat": "einmal"
+  },
+  "off": "Ein leerer Step: Die Spur läuft weiter.",
+  "s": {
+   "1": {
+    "note": "C2, volle Kraft"
+   },
+   "4": {
+    "note": "C2, leiser",
+    "cond": "`50%`: im Schnitt jedes zweite Mal"
+   },
+   "7": {
+    "note": "E♭2",
+    "sound": "ein Lock: `CUTOFF` 72, der Rest kommt von der Spur"
+   },
+   "9": {
+    "note": "C2",
+    "time": "`MICRO` +20 %: ein bisschen hinter dem Raster"
+   },
+   "11": {
+    "note": "G2",
+    "rat": "`RATCHET` X3: drei Schläge auf dem Platz von einem"
+   },
+   "13": {
+    "note": "keine Note, der Lock wirkt trotzdem",
+    "sound": "ein Lock: `RESONANCE` 40, der Ausklang der letzten Note ändert sich"
+   },
+   "15": {
+    "note": "B♭1, lang",
+    "sound": "`SLIDE`: `CUTOFF` gleitet auf 30",
+    "cond": "`FILL`: nur solange du [[SEL]] hältst"
+   }
+  },
+  "note": "Als Beispiel eine Bass-Spur mit 16 Steps. Wenn die Bedingung Nein sagt, lässt der Step seine Note und auch seine Locks weg.",
+  "list": "Alle Steps als Liste"
+ },
+ "usb": {
+  "label": "Wähl einen Kanal",
+  "fm1": "FM-1",
+  "daw": "Computer",
+  "mix": "Mix",
+  "back": "Zurück",
+  "in": "Eingang {n}",
+  "out": "Ausgang 1–2",
+  "spk": "Lautsprecher",
+  "d_mix": "Stereo. Der ganze Mix, wie er aus dem FM-1 kommt: Panorama, Effekte, `MASTER`, `GLUE`, `EQ` und der DJ-Filter von LIVE. Der Pegel hängt nicht am Regler [[MASTER]].",
+  "d_trk": "Mono. Spur {t} allein: nach `VOL`, dem Filter im Mixer und dem Sidechain, ohne Panorama, Effekte und Master.",
+  "d_back": "Stereo. Der Ton des Computers läuft über Lautsprecher und Kopfhörer des FM-1, so laut, wie [[MASTER]] steht. In die Aufnahme kommt er nicht zurück.",
+  "ch": "Kanal",
+  "what": "Was darauf läuft",
+  "list": "Alle Kanäle als Liste"
+ },
+ "net": {
+  "label": "Drei Wege zur Verbindung",
+  "beat": "Der gemeinsame Beat",
+  "stop": "Bewegung anhalten",
+  "go": "Bewegung starten",
+  "link_l": "Link: Tempo, Beat, Start und Stopp",
+  "usb_l": "USB: Ton, 10 Kanäle",
+  "pc": "Computer",
+  "phone": "Handy",
+  "router": "Router",
+  "fm2": "Noch ein FM-1",
+  "own": "das eigene Netz des FM-1",
+  "s": [
+   {
+    "n": "Kabel",
+    "h": "Ein FM-1 und ein Computer, ein USB-Kabel",
+    "t": "Zwei verschiedene Dinge teilen sich das Kabel. Link hält das gemeinsame Tempo, USB-Audio überträgt den Ton. Ein Netzwerk braucht es nicht.",
+    "k": "[[GLO]] → `LINK`: [[K1]] `ON`, [[K2]] `USB CABLE`"
+   },
+   {
+    "n": "WLAN zu Hause",
+    "h": "Ein FM-1, ein Computer und ein Handy in einem Netz",
+    "t": "Alle gehen an denselben Router und finden sich dort. Durch die Luft reist nur der Rhythmus: Jeder spielt seinen eigenen Klang.",
+    "k": "[[GLO]] → `LINK`: [[K1]] `ON`, [[K2]] `WI-FI`"
+   },
+   {
+    "n": "Das Netz des FM-1",
+    "h": "Mehrere Geräte, kein Router",
+    "t": "Der FM-1 macht das Netz selbst: auf dem Feld, im Club oder im Proberaum. Bis zu vier Geräte passen hinein. Internet gibt es darin nicht, und es braucht auch keins.",
+    "k": "[[GLO]] → `LINK`: [[K1]] `ON`, [[K2]] `OWN WI-FI`"
+   }
+  ]
+ }
+}

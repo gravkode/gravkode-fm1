@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MPL-2.0
 """The Academy: the overview of its six levels and a page for each lesson that is written.
 
-A lesson is docs/content/academy/NN-slug.json (four languages, its actions) with what the simulator said of it, docs/content/academy/made/
+A lesson is docs/content/academy/NN-slug.json (six languages, its actions) with what the simulator said of it, docs/content/academy/made/
 (docs/tools/lesson.py makes that and checks both; the format: docs/DOCUMENTATION_PIPELINE.md). Its page is academy/SLUG/ in every language; what the
 interactive lesson needs (web/lesson/player.js) goes to assets/academy/SLUG.json, the same for all. Everything here is on the page without a script."""
 import base64
@@ -20,6 +20,11 @@ import lesson as tool                             # noqa: E402  (the one reader 
 
 KNOBS = {'K1', 'K2', 'K3', 'K4'}
 AUDIO = HERE / 'audio' / 'academy'
+
+
+def colon(lang):
+    """between a word and what it names: French has a space before it"""
+    return '\u00a0: ' if lang == 'fr' else ': '
 
 
 def plural(n, forms):
@@ -227,7 +232,7 @@ def lessons(site, put):
                 after = ''.join(f'<h3 class="pno"><span class="scr">PATTERN {p}</span></h3>{g}' for p, g in sorted(more.items(), key=lambda q: int(q[0])) if g)
             song = ''.join(f'<tr><td>{i + 1}</td><td><span class="scr">PATTERN {p}</span></td><td>{k}</td><td>{" ".join(trk(q) for q in m)}</td></tr>' for i, (p, k, m) in enumerate(made.get('song', [])))
             ctx.update(t=t, w=w, n=n, title=t['title'], short=t['short'], goal=t['goal'], lead=t['lead'], result=t['result'], mistakes=t['mistakes'], more=t['more'], steps=steps, facts=facts,
-                       level=w['level'].replace('{n}', str(x.data['level'])) + ': ' + level['h'], lesson=w['lesson'].replace('{n}', str(n)),
+                       level=w['level'].replace('{n}', str(x.data['level'])) + colon(lang) + level['h'], lesson=w['lesson'].replace('{n}', str(n)),
                        crumbs_=[{'to': site.to(p, lang, here), 't': site.s(lang, 'nav.' + p)} for p in ('home', 'academy')],
                        main_take={**all_['result'], 'tt': html.escape(f'{plain(t["title"])}: {all_["result"]["n"]}', quote=True)} if 'result' in all_ else None,
                        others={'list': [{**v, 'tt': html.escape(f'{plain(t["title"])}: {v["n"]}', quote=True)} for k, v in all_.items() if k != 'result' and k not in keep]} if any(k != 'result' and k not in keep for k in all_) else None,
@@ -260,6 +265,6 @@ def page_academy(site, lang, here, w):
             else:
                 rows_.append({'n': n, 'on': None, 'title': title})
         out.append({**lv, 'n': k + 1, 'level': w['level'].replace('{n}', str(k + 1)), 'rows': rows_, 'seam': k % 2 == 1, 'soon': site.s(lang, 'ui.soon')})
-        site.found.append((lang, here, f'level-{k + 1}', f'{w["level"].replace("{n}", str(k + 1))}: {lv["h"]}', lv['t'] + ' ' + ' '.join(r['title'] for r in rows_)))
+        site.found.append((lang, here, f'level-{k + 1}', f'{w["level"].replace("{n}", str(k + 1))}{colon(lang)}{lv["h"]}', lv['t'] + ' ' + ' '.join(r['title'] for r in rows_)))
     first = site.lessons[min(site.lessons)]
     return {'levels_': out, 'first': site.up(here) + prefix + first['path'], 'say_': json.dumps(w['prog'], ensure_ascii=False).replace("'", '&#39;')}

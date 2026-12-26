@@ -7,13 +7,17 @@
    "uk": "100-та окрема механізована бригада",
    "en": "100th Mechanized Brigade",
    "ru": "100-я отдельная механизированная бригада",
-   "es": "100.ª Brigada Mecanizada"
+   "es": "100.ª Brigada Mecanizada",
+   "fr": "100e brigade mécanisée",
+   "de": "100. Mechanisierte Brigade"
   },
   "via": {
    "uk": "АрміяInform",
    "en": "ArmyInform",
    "ru": "АрмияInform",
-   "es": "ArmyInform"
+   "es": "ArmyInform",
+   "fr": "ArmyInform",
+   "de": "ArmyInform"
   },
   "lic": "CC BY 4.0",
   "licurl": "https://creativecommons.org/licenses/by/4.0/",
@@ -27,7 +31,9 @@
    "uk": "ДСНС України",
    "en": "State Emergency Service of Ukraine",
    "ru": "ГСЧС Украины",
-   "es": "Servicio Estatal de Emergencias de Ucrania"
+   "es": "Servicio Estatal de Emergencias de Ucrania",
+   "fr": "Service d'État ukrainien des situations d'urgence",
+   "de": "Staatlicher Rettungsdienst der Ukraine"
   },
   "lic": "CC BY 4.0",
   "licurl": "https://creativecommons.org/licenses/by/4.0",
@@ -41,7 +47,9 @@
    "uk": "Національна поліція України",
    "en": "National Police of Ukraine",
    "ru": "Национальная полиция Украины",
-   "es": "Policía Nacional de Ucrania"
+   "es": "Policía Nacional de Ucrania",
+   "fr": "Police nationale ukrainienne",
+   "de": "Nationalpolizei der Ukraine"
   },
   "lic": "CC BY 4.0",
   "licurl": "https://creativecommons.org/licenses/by/4.0",
@@ -55,7 +63,9 @@
    "uk": "Національна поліція України",
    "en": "National Police of Ukraine",
    "ru": "Национальная полиция Украины",
-   "es": "Policía Nacional de Ucrania"
+   "es": "Policía Nacional de Ucrania",
+   "fr": "Police nationale ukrainienne",
+   "de": "Nationalpolizei der Ukraine"
   },
   "lic": "CC BY 4.0",
   "licurl": "https://creativecommons.org/licenses/by/4.0",
@@ -69,13 +79,17 @@
    "uk": "бригада «Хижак», Патрульна поліція",
    "en": "Khyzhak Brigade, Patrol Police",
    "ru": "бригада «Хижак», Патрульная полиция",
-   "es": "brigada Jyzhak, Policía de Patrulla"
+   "es": "brigada Jyzhak, Policía de Patrulla",
+   "fr": "brigade Khyjak, Police de patrouille",
+   "de": "Brigade Chyschak, Patrouillenpolizei"
   },
   "via": {
    "uk": "АрміяInform",
    "en": "ArmyInform",
    "ru": "АрмияInform",
-   "es": "ArmyInform"
+   "es": "ArmyInform",
+   "fr": "ArmyInform",
+   "de": "ArmyInform"
   },
   "lic": "CC BY 4.0",
   "licurl": "https://creativecommons.org/licenses/by/4.0/",
@@ -89,13 +103,17 @@
    "uk": "24-та окрема механізована бригада",
    "en": "24th Mechanized Brigade",
    "ru": "24-я отдельная механизированная бригада",
-   "es": "24.ª Brigada Mecanizada"
+   "es": "24.ª Brigada Mecanizada",
+   "fr": "24e brigade mécanisée",
+   "de": "24. Mechanisierte Brigade"
   },
   "via": {
    "uk": "АрміяInform",
    "en": "ArmyInform",
    "ru": "АрмияInform",
-   "es": "ArmyInform"
+   "es": "ArmyInform",
+   "fr": "ArmyInform",
+   "de": "ArmyInform"
   },
   "lic": "CC BY 4.0",
   "licurl": "https://creativecommons.org/licenses/by/4.0/",
@@ -109,13 +127,17 @@
    "uk": "МЗС України",
    "en": "Ministry of Foreign Affairs of Ukraine",
    "ru": "МИД Украины",
-   "es": "Ministerio de Asuntos Exteriores de Ucrania"
+   "es": "Ministerio de Asuntos Exteriores de Ucrania",
+   "fr": "Ministère ukrainien des Affaires étrangères",
+   "de": "Außenministerium der Ukraine"
   },
   "via": {
    "uk": "АрміяInform",
    "en": "ArmyInform",
    "ru": "АрмияInform",
-   "es": "ArmyInform"
+   "es": "ArmyInform",
+   "fr": "ArmyInform",
+   "de": "ArmyInform"
   },
   "lic": "CC BY 4.0",
   "licurl": "https://creativecommons.org/licenses/by/4.0/",
@@ -129,13 +151,17 @@
    "uk": "Сили спеціальних операцій",
    "en": "Special Operations Forces of Ukraine",
    "ru": "Силы специальных операций",
-   "es": "Fuerzas de Operaciones Especiales de Ucrania"
+   "es": "Fuerzas de Operaciones Especiales de Ucrania",
+   "fr": "Forces d'opérations spéciales ukrainiennes",
+   "de": "Spezialeinsatzkräfte der Ukraine"
   },
   "via": {
    "uk": "АрміяInform",
    "en": "ArmyInform",
    "ru": "АрмияInform",
-   "es": "ArmyInform"
+   "es": "ArmyInform",
+   "fr": "ArmyInform",
+   "de": "ArmyInform"
   },
   "lic": "CC BY 4.0",
   "licurl": "https://creativecommons.org/licenses/by/4.0/",
@@ -149,7 +175,9 @@
    "uk": "Укрінформ ТВ",
    "en": "Ukrinform TV",
    "ru": "Укринформ ТВ",
-   "es": "Ukrinform TV"
+   "es": "Ukrinform TV",
+   "fr": "Ukrinform TV",
+   "de": "Ukrinform TV"
   },
   "lic": "CC BY 3.0",
   "licurl": "https://creativecommons.org/licenses/by/3.0",
@@ -163,7 +191,9 @@
    "uk": "МВС України",
    "en": "Ministry of Internal Affairs of Ukraine",
    "ru": "МВД Украины",
-   "es": "Ministerio del Interior de Ucrania"
+   "es": "Ministerio del Interior de Ucrania",
+   "fr": "Ministère ukrainien de l'Intérieur",
+   "de": "Innenministerium der Ukraine"
   },
   "lic": "CC BY 4.0",
   "licurl": "https://creativecommons.org/licenses/by/4.0",
@@ -177,7 +207,9 @@
    "uk": "Національна поліція України",
    "en": "National Police of Ukraine",
    "ru": "Национальная полиция Украины",
-   "es": "Policía Nacional de Ucrania"
+   "es": "Policía Nacional de Ucrania",
+   "fr": "Police nationale ukrainienne",
+   "de": "Nationalpolizei der Ukraine"
   },
   "lic": "CC BY 4.0",
   "licurl": "https://creativecommons.org/licenses/by/4.0",
@@ -191,13 +223,17 @@
    "uk": "24-та окрема механізована бригада",
    "en": "24th Mechanized Brigade",
    "ru": "24-я отдельная механизированная бригада",
-   "es": "24.ª Brigada Mecanizada"
+   "es": "24.ª Brigada Mecanizada",
+   "fr": "24e brigade mécanisée",
+   "de": "24. Mechanisierte Brigade"
   },
   "via": {
    "uk": "АрміяInform",
    "en": "ArmyInform",
    "ru": "АрмияInform",
-   "es": "ArmyInform"
+   "es": "ArmyInform",
+   "fr": "ArmyInform",
+   "de": "ArmyInform"
   },
   "lic": "CC BY 4.0",
   "licurl": "https://creativecommons.org/licenses/by/4.0/",

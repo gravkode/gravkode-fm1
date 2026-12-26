@@ -1,0 +1,33 @@
+{
+ "title": "Versions",
+ "seo": "Terykons, version par version : le firmware du FM-1", "description": "Terykons, version par version : Ableton Link, Song Mode, GLUE et EQ, des patterns avec leur propre son, LIVE et tout ce qui précède.",
+ "lead": "L'essentiel de chaque version. Les notes complètes, avec la compatibilité, sont sur GitHub.",
+ "soon": "Pas encore sortie", "full": "Notes de version", "see": "Comment ça marche", "older": "Versions plus anciennes et fichiers du firmware", "older_t": "Tout ce qui précède la 0.62 est sur la page des versions.",
+ "items": {
+  "1.9.1": ["S'installe par-dessus Skiff et FMini-1", "Ces deux firmwares refusaient Terykons de la 1.6 à la 1.9 : l'installateur s'arrêtait au début et n'écrivait rien. Le firmware a retrouvé la taille qu'ils acceptent. Si le FM-1 refuse un fichier, la page d'installation le dit maintenant et explique quoi faire. Tout ce que tu joues est comme dans la 1.9.0, et ce que tu as sauvegardé reste."],
+  "1.9.0": ["OCT tourne les pages", "[[OCT-]] et [[OCT+]] parcourent les pages du son, `ENV`, `ARP`, `FX`, `GLO`, le mixeur et `LIVE`, en arrière et en avant. Appuyer encore sur le bouton de la page marche toujours. L'octave change sur HOME et, avec [[EDIT]] maintenu, sur n'importe quelle page. Dans les pas, ils avancent de seize en seize, comme avant."],
+  "1.8.0": ["Le même son, moins de charge", "Les démos d'usine prennent en moyenne 64 % du processeur, contre 70 dans la 1.7.0, et sonnent pareil au bit près. Il y a de nouveau de la mémoire libre pour les prochaines versions. `STRING`, `SPEECH` et `PARTICLE` jouent maintenant deux notes à la fois, toutes pistes confondues. La musique d'usine s'écrit à côté du firmware, dans la même mise à jour."],
+  "1.7.0": ["Six styles et GAIN", "De la musique nouvelle : six démos et six morceaux entiers, et la page `DEMOS` charge les unes comme les autres. Chaque démo a son set LIVE tout prêt. Le site propose quatre packs de musique de plus, à écrire depuis le navigateur. `MASTER` gagne un potard `GAIN`, et un pattern peut avoir ses propres `MASTER`, `GLUE` et `EQ`. Les notes de CHIPTUNE et de SPEECH ne restent plus bloquées, et un mix fort avec le son de l'ordinateur ne craque plus. Ableton Live voit maintenant le FM-1 dans Link par le câble USB. L'écran se dessine environ deux fois plus vite, et `PLAY` et les touches répondent tout de suite, même avec un pattern lourd. Le MIDI en Bluetooth n'attend plus l'écran."],
+  "1.6.1": ["Tout le firmware vérifié", "On peut enregistrer pendant qu'une chaîne joue. Aucune note ne reste bloquée quand l'ordinateur s'en va. STRING MCH, SPEECH et les queues de la batterie sonnent comme il faut."],
+  "1.6.0": ["En rythme avec Live", "Ableton Link : tempo, temps, départ et arrêt communs, par le câble, en Wi-Fi ou sur le réseau du FM-1."],
+  "1.5.0": ["Des morceaux", "La page SONG : jusqu'à 64 lignes de patterns, de répétitions et de mutes. REC note l'arrangement pendant que tu le joues."],
+  "1.4.0": ["Le mix, terminé", "GLUE tient le mix ensemble et un EQ à trois bandes règle son timbre. Tant que tu n'y touches pas, tout sonne comme avant."],
+  "1.3.0": ["Des patterns avec leur propre son", "Un pattern peut garder son SOUND, son MIXER, son EFFECT et son TEMPO. Ils entrent sur son premier pas ; le pattern suivant ramène ceux du morceau."],
+  "1.2.0": ["Des pas qui respirent", "MICRO déplace un pas, RATCHET le divise en huit coups au plus, FILL joue un break tant que tu maintiens SEL, et RANDOM varie une piste."],
+  "1.1.1": ["Deux corrections", "Une scène LIVE garde ses valeurs, et la sauvegarde ne coupe plus le son USB."],
+  "1.1.0": ["LIVE", "Deux scènes avec un morph entre elles, un filtre stéréo, quatre macros et quatre groupes de mute."],
+  "1.0.0": ["La première version complète", "Niveaux et crêtes dans le mixeur, ENV et FILTER dessinés pendant que tu tournes, et les pistes enregistrées par USB sans coupure."],
+  "0.90.0": ["Candidate à la 1.0", "Rien que de la fiabilité : ce que dix versions précédentes ont sauvegardé se charge comme elles le lisaient."],
+  "0.77.0": ["Le séquenceur sous la main", "Copier des pas et des pistes, doubler la longueur, recharger un pattern sauvegardé, et des réglages qui s'enregistrent tout seuls à l'arrêt."],
+  "0.76.0": ["Contrôleurs", "Les CC tournent les potards du FM-1 et s'enregistrent dans le pattern. Pitch bend, sustain, et une pression qui ouvre le filtre."],
+  "0.75.0": ["Des banques avec du caractère", "Les sons Club, Warm et Industrial apportent leur drive, leur dérive, leur sub, leur unisson et leur filtre. Une cinquième démo, ACID TECHNO."],
+  "0.73.0": ["Un drive plus propre", "DRIVE travaille au double de la fréquence d'échantillonnage : des notes aiguës sans saleté numérique."],
+  "0.72.0": ["Drive, dérive, sub, unisson", "Les pages CHARACTER, SUB et UNISON, et les filtres LADDER, ACID et DIRTY."],
+  "0.70.0": ["Un grave plus plein", "Basse et kick plus pleins, aigus FM plus doux, moins de grondement dans HALL."],
+  "0.69.0": ["Un sidechain sur chaque piste", "Source, profondeur, seuil et temps pour chacune des huit pistes. Six pages rapides pour 6-OP FM."],
+  "0.66.0": ["Nouvelles démos", "CLUB, AMBIENT, ELECTRO et HARD TECHNO, et un DRIVE de master qui va de la chaleur à la pleine distorsion."],
+  "0.65.0": ["Club, Warm, Industrial", "96 nouveaux sons d'usine : synthés, patchs FM et kits de batterie."],
+  "0.63.0": ["Bluetooth MIDI", "Un ordinateur ou un téléphone joue du FM-1 sans câble."],
+  "0.62.0": ["Conditions et glissements", "Probabilité et conditions sur un pas, SLIDE entre les verrous, SPEED par piste et 16 sons de pas."]
+ }
+}

@@ -209,6 +209,96 @@
    "mistakes": ["En la pantalla pone `PRESET QUEUED`. La música sigue sonando y la FM-1 espera el silencio. Pulsa [[PLAY]] y el sonido se guardará.", "`PRESET NOT SAVED`: has elegido un nombre, pero has soltado [[SAVE]] sin pulsar una tecla blanca. Repítelo y pulsa la ranura sin soltar.", "En otra pista el preset suena más flojo o más seco. Recuerda el sonido, pero no `VOL`, `SEND`, el panorama ni `VOICES`: eso es de cada pista."],
    "more": ["`LFO DEPTH` 25 en `CUTOFF`: los golpes dejan de ser todos iguales. Guárdalo en la ranura 2 y de un sonido salen dos.", "Toma una sola perilla cada vez, muévela mucho y guarda al lado. Cinco versiones de tu sonido valen más que cincuenta ajenas.", "¿El bajo estorba al riff? `VOL` 90 en `S2`. El preset no cambia por eso."],
    "takes": {"init": "`INIT`", "ready": "El preset terminado", "result": "Riff y bajo de un solo sonido"}
+  },
+  "fr": {
+   "title": "Ton propre preset en partant de zéro",
+   "short": "D'un INIT tout nu à un son à toi en mémoire, qui devient aussitôt une basse sur une deuxième piste.",
+   "goal": "Faire avec `WAVESHAPE` un son bref et sale, l'enregistrer à une place à toi, le retrouver dans la liste et le mettre sur une autre piste.",
+   "lead": "On peut tourner des potards au hasard pendant des heures. Ça va plus vite quand tu sais quel travail fera le son et que tu avances dans l'ordre : onde, enveloppe, filtre, réponse au jeu, saleté. Notre travail, le voici : un coup sombre et bref, capable de porter aussi bien un riff qu'une basse.",
+   "result": "Ton premier preset est en mémoire. Il joue un riff sur `S1` et la basse une octave plus bas sur `S2`, et on entend que les deux sont de la même famille.",
+   "steps": {
+    "role": {
+     "h": "D'abord le travail",
+     "t": "Un preset se fabrique là où il va servir, pas dans le silence. Donc d'abord un kick, un charleston et un riff de six notes en ré mineur. Pour l'instant, `INIT` sur `S1` les tient toutes droites, comme un klaxon. Écoute ce qui manque."
+    },
+    "wave": {
+     "h": "L'onde",
+     "t": "`WAVESHAPE` prend une onde simple et la plie comme du papier. `CURVE` 25 garde un bon grave, `FOLD` 80 rabat les pointes, et des harmoniques apparaissent. C'est la matière première : le filtre coupera ce qui est en trop, mais il ne peut pas ajouter ce qui n'y est pas."
+    },
+    "shape": {
+     "h": "La forme",
+     "t": "`ATTACK` 0, `DECAY` 300, `RELEASE` 320, `SUSTAIN` 0. Le klaxon est devenu un coup, et il y a de l'air entre les notes. Un son bref a sa place dans la mesure, un son long la prend tout entière."
+    },
+    "filter": {
+     "h": "Le filtre",
+     "t": "`LADDER`, `CUTOFF` tout en bas, à 156 Hz, `RESONANCE` 30. Presque fermé, mais `ENV AMT` +40 l'ouvre à chaque attaque. Un début clair et une queue sombre : c'est comme ça qu'on obtient un son pincé."
+    },
+    "alive": {
+     "h": "De quoi jouer",
+     "t": "Un son toujours pareil n'est pas encore un instrument. `KEY TRACK` 100 fait suivre la note au filtre, et une octave plus haut le son ne s'assombrit pas. `VEL` 60 confie le filtre à la force du coup. Marque les notes faibles : la 4 à 60, la 10 à 50, la 12 à 70. Elles deviennent à la fois plus douces et plus sombres."
+    },
+    "dirt": {
+     "h": "La saleté",
+     "t": "`DRIVE` 50 de type `TUBE` arrondit le clic et épaissit le médium. Le son terminé est exactement aussi fort que `INIT`, on l'a mesuré. Il est donc meilleur, et pas seulement plus fort."
+    },
+    "store": {
+     "h": "À sa place",
+     "t": "Arrête la musique. Maintiens [[SAVE]], et une grille de 64 places s'ouvre. [[SELECT]] choisit un nom, le nôtre est `ANDRIIVKA`, une touche blanche choisit la place. La place 1 contient déjà quelque chose dont tu as besoin ? Prends-en une autre : l'enregistrement remplace sans demander."
+    },
+    "again": {
+     "h": "Le retrouver et le réutiliser",
+     "t": "Sur `S2`, choisis le même moteur, `WAVESHAPE`. Tes sons sont à la fin de sa liste, avec la marque `USER` : un cran de [[PRESET]] à gauche suffit. Une octave plus bas, c'est une basse : pas 3, 8, 11 et 16, juste là où le riff se tait."
+    },
+    "save": {"h": "Niveau et sauvegarde", "t": "`GAIN` +6, arrête. Cette sauvegarde-là est pour le pattern : le preset est à sa place, le projet est une chose à part."}
+   },
+   "mistakes": ["L'écran dit `PRESET QUEUED`. La musique joue encore et le FM-1 attend le silence. Appuie sur [[PLAY]] et le son s'écrira.", "`PRESET NOT SAVED` : tu as choisi un nom, mais relâché [[SAVE]] sans touche blanche. Recommence et appuie sur la place sans relâcher.", "Sur une autre piste, le preset est plus faible ou plus sec. Il retient le son, mais pas `VOL`, `SEND`, le panoramique ni `VOICES` : chaque piste a les siens."],
+   "more": ["`LFO DEPTH` 25 sur `CUTOFF` : les coups ne sont plus tous pareils. Enregistre ça à la place 2, et d'un son tu en as fait deux.", "Prends un seul potard à la fois, bouge-le beaucoup et enregistre à côté. Cinq versions de ton propre son valent mieux que cinquante sons des autres.", "La basse gêne le riff ? `VOL` 90 sur `S2`. Le preset, lui, ne change pas."],
+   "takes": {"init": "`INIT`", "ready": "Le preset terminé", "result": "Un riff et une basse d'un seul son"}
+  },
+  "de": {
+   "title": "Dein eigenes Preset von Grund auf",
+   "short": "Vom nackten INIT zu einem eigenen Sound im Speicher, der auf einer zweiten Spur gleich zum Bass wird.",
+   "goal": "Mit `WAVESHAPE` einen kurzen, dreckigen Sound bauen, ihn auf einem eigenen Platz speichern, in der Liste wiederfinden und auf eine andere Spur legen.",
+   "lead": "Aufs Geratewohl kannst du ewig an Reglern drehen. Schneller geht es, wenn du weißt, welche Arbeit der Sound machen soll, und der Reihe nach vorgehst: Welle, Hüllkurve, Filter, Reaktion aufs Spielen, Dreck. Unsere Aufgabe: ein dunkler, kurzer Schlag, der sowohl ein Riff als auch einen Bass trägt.",
+   "result": "Dein erstes Preset liegt im Speicher. Es spielt ein Riff auf `S1` und eine Oktave tiefer den Bass auf `S2`, und die beiden klingen wie eine Familie.",
+   "steps": {
+    "role": {
+     "h": "Zuerst die Aufgabe",
+     "t": "Ein Preset baut man dort, wo es arbeiten wird, nicht in der Stille. Also zuerst eine Kick, eine Hi-Hat und ein Riff aus sechs Noten in d-Moll. Noch hält `INIT` auf `S1` die Noten flach wie eine Hupe. Hör hin, was fehlt."
+    },
+    "wave": {
+     "h": "Die Welle",
+     "t": "`WAVESHAPE` nimmt eine einfache Welle und faltet sie wie Papier. `CURVE` 25 behält ein gutes Fundament, `FOLD` 80 knickt die Spitzen um, und Obertöne entstehen. Das ist Rohmaterial: Was zu viel ist, schneidet der Filter weg, aber was nicht da ist, kann er nicht dazugeben."
+    },
+    "shape": {
+     "h": "Die Form",
+     "t": "`ATTACK` 0, `DECAY` 300, `RELEASE` 320, `SUSTAIN` 0. Aus der Hupe ist ein Schlag geworden, und zwischen den Noten ist Luft. Ein kurzer Sound hat seinen Platz im Takt, ein langer nimmt sich den ganzen."
+    },
+    "filter": {
+     "h": "Der Filter",
+     "t": "`LADDER`, `CUTOFF` bis auf 156 Hz herunter, `RESONANCE` 30. Fast zu, aber `ENV AMT` +40 macht ihn bei jedem Attack auf. Ein heller Anfang und ein dunkler Ausklang: So entsteht ein Pluck."
+    },
+    "alive": {
+     "h": "Etwas, worauf man spielen kann",
+     "t": "Ein Sound, der immer gleich ist, ist noch kein Instrument. `KEY TRACK` 100 führt den Filter mit der Note mit, eine Oktave höher wird er nicht dumpf. `VEL` 60 übergibt den Filter der Stärke des Anschlags. Markier die schwachen Noten: die 4 auf 60, die 10 auf 50, die 12 auf 70. Sie werden zugleich leiser und dunkler."
+    },
+    "dirt": {
+     "h": "Dreck",
+     "t": "`DRIVE` 50 vom Typ `TUBE` rundet den Klick ab und macht die Mitten dicker. Der fertige Sound ist genau so laut geworden wie `INIT`, wir haben nachgemessen. Er ist also besser und nicht bloß lauter."
+    },
+    "store": {
+     "h": "Auf einen Platz",
+     "t": "Stopp die Musik. Halte [[SAVE]], und ein Raster mit 64 Plätzen geht auf. [[SELECT]] wählt einen Namen, unserer ist `ANDRIIVKA`, eine weiße Taste wählt den Platz. Liegt auf Platz 1 etwas, das du brauchst? Nimm einen anderen: Beim Speichern wird ohne Nachfrage ersetzt."
+    },
+    "again": {
+     "h": "Wiederfinden und zweimal benutzen",
+     "t": "Wähl auf `S2` dieselbe Engine, `WAVESHAPE`. Deine Sounds stehen am Ende ihrer Liste mit der Marke `USER`, ein Klick mit [[PRESET]] nach links genügt also. Eine Oktave tiefer ist es ein Bass: Steps 3, 8, 11 und 16, genau dort, wo das Riff schweigt."
+    },
+    "save": {"h": "Pegel und speichern", "t": "`GAIN` +6, stoppen. Dieses Speichern gilt dem Pattern: Das Preset liegt auf seinem Platz, das Projekt ist eine Sache für sich."}
+   },
+   "mistakes": ["Auf dem Display steht `PRESET QUEUED`. Es läuft noch Musik, und der FM-1 wartet auf Stille. Drück [[PLAY]], und der Sound wird geschrieben.", "`PRESET NOT SAVED`: Ein Name war gewählt, aber [[SAVE]] wurde ohne weiße Taste losgelassen. Mach es noch einmal und drück den Platz, während du hältst.", "Auf einer anderen Spur ist das Preset leiser oder trockener. Es merkt sich den Sound, aber nicht `VOL`, `SEND`, das Panorama oder `VOICES`: Die hat jede Spur für sich."],
+   "more": ["`LFO DEPTH` 25 auf `CUTOFF`: Die Schläge sind nicht mehr alle gleich. Speichere das auf Platz 2, und aus einem Sound sind zwei geworden.", "Nimm dir einen Regler nach dem anderen vor, dreh ihn weit und speichere daneben. Fünf Varianten deines eigenen Sounds sind mehr wert als fünfzig fremde.", "Kommt der Bass dem Riff in die Quere? `VOL` 90 auf `S2`. Das Preset ändert sich dadurch nicht."],
+   "takes": {"init": "`INIT`", "ready": "Das fertige Preset", "result": "Riff und Bass aus einem Sound"}
   }
  }
 }

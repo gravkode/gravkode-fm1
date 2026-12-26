@@ -175,6 +175,63 @@
    "mistakes": ["A y B suenan igual: el patrón ocho comparte el mezclador en vez de tener el suyo, y has capturado dos veces lo mismo.", "Giras `VOL` y no cambia nada: mientras `LIVE` actúa, la escena manda. La blanca 3 quita su efecto.", "`CAPTURE BOTH`: una de las escenas sigue vacía."],
    "more": ["Captura B de nuevo: deja el bombo y cierra los filtros. Sale tensión en vez de un break.", "Tarda ocho compases en el morph y vuelve en un solo golpe.", "Mira `SPACE` y `HEAT`, [[K3]] y [[K4]]: funcionan también sin escenas."],
    "takes": {"a": "La escena A", "b": "La escena B", "morph": "El morph y la vuelta"}
+  },
+  "fr": {
+   "title": "Deux scènes",
+   "short": "Un groove et un break sur un seul potard : deux scènes et la route qui les relie.",
+   "goal": "Tirer de ton pattern deux états du mix, les garder comme scènes A et B et passer de l'une à l'autre avec un morph.",
+   "lead": "Une scène est une photo du mix : niveaux, départs d'effet, panoramique, espace, filtres. Deux scènes et un potard te donnent un break que tu n'as pas à programmer : tu y entres et tu en reviens d'un seul geste. Les notes restent les mêmes.",
+   "result": "[[K1]] emporte le kick peu à peu et noie tout dans la salle, puis la touche blanche 1 ramène le groove sur le premier temps. Deux mesures sont devenues une intro, un break et un drop.",
+   "steps": {
+    "copy": {
+     "h": "Une copie pour le break",
+     "t": "Le pattern sept, c'est le groove, n'y touche pas. [[HOME+OCT-]] le copie, [[HOME]] et la touche blanche 8 ouvrent le huitième, [[HOME+OCT+]] deux fois le colle. Le premier appui pose la question, le deuxième le fait."
+    },
+    "own": {"h": "Un mixeur à lui", "t": "Tous les patterns partagent le mixeur et les effets. À la page `PATTERN`, donne au huitième les siens, sinon le groove changera aussi."},
+    "quiet": {"h": "Enlève le grave", "t": "Le kick à 0, la basse à 40. Le sol se dérobe et la musique reste suspendue en l'air."},
+    "space": {"h": "Ouvre l'espace", "t": "La salle à 60 et plus longue, l'écho avec plus de feedback. Les accords et la mélodie s'étirent en nuage : voilà le break."},
+    "b": {"h": "La scène B", "t": "[[HOME+SEL]] ouvre `LIVE`. Maintiens [[EDIT]] et appuie sur la touche blanche 2 : le FM-1 a gardé ce que tu entends comme scène B. Arrête le pattern."},
+    "a": {
+     "h": "La scène A",
+     "t": "Reviens au pattern sept et capture le groove de la même façon, avec la touche blanche 1. La paire est prête.",
+     "tip": "Un pattern choisi pendant qu'un autre joue n'entre qu'à la fin de la mesure. C'est pour ça qu'ici tu arrêtes d'abord : sinon la scène retient le mauvais mix."
+    },
+    "morph": {
+     "h": "La route entre les deux",
+     "t": "[[K1]] mène de A à B. À 50, le kick frappe encore, mais loin ; à 100, il n'est plus là. Deux mesures sans kick, puis la touche blanche 1, pile sur le premier temps."
+    },
+    "save": {"h": "Sauvegarde", "t": "Arrête et sauvegarde. Les scènes restent avec les patterns."}
+   },
+   "mistakes": ["A et B sonnent pareil : le pattern huit partage le mixeur au lieu d'avoir le sien, et tu as capturé deux fois la même chose.", "Tu tournes `VOL` et rien ne change : tant que `LIVE` agit, la scène est la plus forte. La touche blanche 3 lève son effet.", "`CAPTURE BOTH` : une des deux scènes est encore vide."],
+   "more": ["Refais la scène B : garde le kick et ferme les filtres. À la place d'un break, tu auras de la tension.", "Prends huit mesures pour le morph et un seul coup pour revenir.", "Regarde `SPACE` et `HEAT`, [[K3]] et [[K4]] : ils marchent aussi sans scènes."],
+   "takes": {"a": "La scène A", "b": "La scène B", "morph": "Le morph et le retour"}
+  },
+  "de": {
+   "title": "Zwei Szenen",
+   "short": "Ein Groove und ein Break auf einem Regler: zwei Szenen und der Weg dazwischen.",
+   "goal": "Aus deinem Pattern zwei Zustände des Mixes machen, sie als Szene A und B festhalten und mit einem Morph zwischen ihnen fahren.",
+   "lead": "Eine Szene ist ein Schnappschuss vom Mix: Pegel, Sends, Panorama, Raum, Filter. Mit zwei Szenen und einem Regler hast du einen Break, den du nicht programmieren musst: Du fährst hinein und kommst mit einer Bewegung zurück. Die Noten bleiben dieselben.",
+   "result": "[[K1]] nimmt die Kick Stück für Stück weg und flutet alles mit Hall, und die weiße Taste 1 bringt den Groove auf dem ersten Schlag zurück. Aus zwei Takten sind ein Intro, ein Break und ein Drop geworden.",
+   "steps": {
+    "copy": {
+     "h": "Eine Kopie für den Break",
+     "t": "Pattern sieben ist der Groove, lass es in Ruhe. [[HOME+OCT-]] kopiert es, [[HOME]] und die weiße 8 öffnen das achte, [[HOME+OCT+]] zweimal fügt es ein. Der erste Druck fragt, der zweite macht es."
+    },
+    "own": {"h": "Ein eigener Mixer", "t": "Alle Patterns teilen sich Mixer und Effekte. Gib dem achten auf der Seite `PATTERN` seine eigenen, sonst ändert sich der Groove mit."},
+    "quiet": {"h": "Nimm das Low End raus", "t": "Die Kick auf 0, den Bass auf 40. Der Boden ist weg, und die Musik hängt in der Luft."},
+    "space": {"h": "Mach den Raum auf", "t": "Der Hall auf 60 und länger, das Echo mit mehr Feedback. Akkorde und Melodie dehnen sich zu einer Wolke: Das ist der Break."},
+    "b": {"h": "Szene B", "t": "[[HOME+SEL]] öffnet `LIVE`. Halte [[EDIT]] und drück die weiße 2: Der FM-1 hat das, was du hörst, als Szene B behalten. Halt das Pattern an."},
+    "a": {
+     "h": "Szene A",
+     "t": "Geh zurück zu Pattern sieben und halte den Groove genauso fest, mit der weißen 1. Das Paar ist fertig.",
+     "tip": "Ein Pattern, das du wählst, während ein anderes spielt, setzt erst am Ende des Takts ein. Darum hältst du hier zuerst an: Sonst merkt sich die Szene den falschen Mix."
+    },
+    "morph": {"h": "Der Weg dazwischen", "t": "[[K1]] führt von A nach B. Bei 50 schlägt die Kick noch, weit weg; bei 100 ist sie fort. Zwei Takte ohne Kick, dann die weiße 1 genau auf den ersten Schlag."},
+    "save": {"h": "Speichern", "t": "Halt an und speichere. Die Szenen bleiben bei den Patterns."}
+   },
+   "mistakes": ["A und B klingen gleich: Pattern acht hat keinen eigenen Mixer, es teilt ihn mit den anderen. Du hast zweimal dasselbe festgehalten.", "Du drehst `VOL`, und nichts ändert sich: Solange `LIVE` wirkt, ist die Szene stärker. Die weiße 3 hebt ihre Wirkung auf.", "`CAPTURE BOTH`: Eine der Szenen ist noch leer."],
+   "more": ["Halte B neu fest: Lass die Kick drin und mach die Filter zu. Das ergibt Spannung statt einem Break.", "Nimm dir für den Morph acht Takte und für den Rückweg einen einzigen Hit.", "Schau dir `SPACE` und `HEAT` an, [[K3]] und [[K4]]: Die gehen auch ohne Szenen."],
+   "takes": {"a": "Szene A", "b": "Szene B", "morph": "Der Morph und der Rückweg"}
   }
  }
 }

@@ -3,7 +3,9 @@
   "en": "PHASE DIST: a sine read at uneven speed",
   "uk": "PHASE DIST: синус, прочитаний з нерівною швидкістю",
   "ru": "PHASE DIST: синус, прочитанный с неровной скоростью",
-  "es": "PHASE DIST: un seno leído a velocidad desigual"
+  "es": "PHASE DIST: un seno leído a velocidad desigual",
+  "fr": "PHASE DIST : un sinus lu à vitesse inégale",
+  "de": "PHASE DIST: ein Sinus, ungleich schnell gelesen"
  },
  "size": [
   1000,
@@ -481,7 +483,9 @@
     "en": "out",
     "uk": "вихід",
     "ru": "выход",
-    "es": "salida"
+    "es": "salida",
+    "fr": "sortie",
+    "de": "Ausgang"
    },
    "size": 18
   },
@@ -559,7 +563,9 @@
     "en": "bending wave",
     "uk": "хвиля, що гне",
     "ru": "волна, которая гнёт",
-    "es": "onda que dobla"
+    "es": "onda que dobla",
+    "fr": "onde qui tord",
+    "de": "biegende Welle"
    },
    "anchor": "middle",
    "in": "m",
@@ -573,7 +579,9 @@
     "en": "how far",
     "uk": "наскільки",
     "ru": "насколько",
-    "es": "cuánto"
+    "es": "cuánto",
+    "fr": "combien",
+    "de": "wie weit"
    },
    "anchor": "middle",
    "in": "a",
@@ -587,7 +595,9 @@
     "en": "sine, phase bent",
     "uk": "синус зі зсувом фази",
     "ru": "синус со сдвигом фазы",
-    "es": "seno, fase doblada"
+    "es": "seno, fase doblada",
+    "fr": "sinus, phase tordue",
+    "de": "Sinus, Phase verbogen"
    },
    "anchor": "middle",
    "in": "c",

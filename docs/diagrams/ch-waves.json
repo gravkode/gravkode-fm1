@@ -3,7 +3,9 @@
   "en": "Four waves and what they are made of",
   "uk": "Чотири хвилі та з чого вони складені",
   "ru": "Четыре волны и из чего они сложены",
-  "es": "Cuatro ondas y de qué están hechas"
+  "es": "Cuatro ondas y de qué están hechas",
+  "fr": "Quatre ondes et de quoi elles sont faites",
+  "de": "Vier Wellen und woraus sie bestehen"
  },
  "size": [
   1000,
@@ -862,7 +864,9 @@
     "en": "sine",
     "uk": "синус",
     "ru": "синус",
-    "es": "seno"
+    "es": "seno",
+    "fr": "sinus",
+    "de": "Sinus"
    },
    "size": 19,
    "bold": true,
@@ -875,7 +879,9 @@
     "en": "saw",
     "uk": "пилка",
     "ru": "пила",
-    "es": "sierra"
+    "es": "sierra",
+    "fr": "dent de scie",
+    "de": "Sägezahn"
    },
    "size": 19,
    "bold": true,
@@ -888,7 +894,9 @@
     "en": "square",
     "uk": "квадрат",
     "ru": "квадрат",
-    "es": "cuadrada"
+    "es": "cuadrada",
+    "fr": "carré",
+    "de": "Rechteck"
    },
    "size": 19,
    "bold": true,
@@ -901,7 +909,9 @@
     "en": "noise",
     "uk": "шум",
     "ru": "шум",
-    "es": "ruido"
+    "es": "ruido",
+    "fr": "bruit",
+    "de": "Rauschen"
    },
    "size": 19,
    "bold": true,
@@ -914,7 +924,9 @@
     "en": "Above: the wave in time. Below: which harmonics it is made of, 1 at the left.",
     "uk": "Угорі: хвиля в часі. Унизу: з яких гармонік вона складена, перша ліворуч.",
     "ru": "Вверху: волна во времени. Внизу: из каких гармоник она сложена, первая слева.",
-    "es": "Arriba: la onda en el tiempo. Abajo: sus armónicos, el 1 a la izquierda."
+    "es": "Arriba: la onda en el tiempo. Abajo: sus armónicos, el 1 a la izquierda.",
+    "fr": "En haut : l'onde dans le temps. En bas : ses harmoniques, la 1 à gauche.",
+    "de": "Oben: die Welle in der Zeit. Unten: ihre Harmonischen, die 1 ganz links."
    },
    "size": 16,
    "bold": false,

@@ -229,6 +229,96 @@
    "mistakes": ["El patrón 8 se ha quedado vacío: `PASTE INTO 8? OCT+ AGAIN` es una pregunta, y hay que pulsar [[OCT+]] otra vez sin soltar [[HOME]].", "El acorde aúlla y se sale de su nota: el LFO está en `PITCH` y no en `CUTOFF`.", "El bucle se planta como un muro y tapa el bombo: la pista tiene `SOURCE` en `OFF`."],
    "more": ["Dale al acorde del patrón 8 un `LENGTH` de 12: coincidirá con el bombo una vez cada tres compases.", "En el industrial, pon la caja del paso nueve en `RATCHET` `X4`.", "Añade en el schranz un bombo en el paso 15 con la condición `4:4`: cada cuatro compases la máquina tropieza."],
    "takes": {"broken": "Industrial, roto", "straight": "Schranz, recto", "result": "Cuatro compases de uno y cuatro del otro"}
+  },
+  "fr": {
+   "title": "Industriel et schranz",
+   "short": "Les mêmes sons deux fois : d'abord le kick trébuche, puis il frappe droit. Deux styles, et dix touches entre les deux.",
+   "goal": "Assembler une lourde machine avec six sons et en faire deux patterns : de l'industriel cassé et du schranz droit.",
+   "lead": "L'industriel et le schranz sont faits de la même ferraille : un kick saturé, une basse sale, un accord haché. Ce qui change, c'est l'endroit où tombent les coups. Dans l'industriel, la machine boite. Dans le schranz, elle court, et elle court longtemps, parce que tout tient à une boucle qui ne change presque pas.",
+   "result": "Huit mesures : quatre cassées, puis quatre droites. Les sons, la basse et l'accord ne bougent pas d'un pas, seuls le kick et la caisse claire ont changé de place. Ça mesure −14 LUFS.",
+   "steps": {
+    "kick": {
+     "h": "Un kick qui boite",
+     "t": "152 BPM. `I HIRNYK` est presque sur un la, `DECAY` 35 empêche les coups de se coller, `DRIVE` 100. Cinq coups par mesure, à des distances de 3, 3, 4, 3, 3 : on a du mal à compter les temps, mais la figure est la même à chaque mesure, et le corps l'apprend vite."
+    },
+    "iron": {
+     "h": "La ferraille",
+     "t": "Une seule caisse claire dans toute la mesure, au pas neuf : la mesure en paraît deux fois plus lente. Le RING HAT frappe par bribes, comme une chaîne contre un rail. Le charleston fermé cliquette sans arrêt, et `VELOCITY` 70 le garde en vie."
+    },
+    "gallop": {
+     "h": "Le galop",
+     "t": "6-OP FM 1, `I HRODIVKA`, sur un la. Deux doubles croches avant chaque temps, huit notes par mesure : ta-dam, ta-dam. `DRIVE` 95 change la basse en grincement, `SUB` à 40 laisse un peu de poids dessous. Le galop est droit et le kick est cassé, alors ils s'accrochent l'un à l'autre."
+    },
+    "chord": {
+     "h": "Un accord haché",
+     "t": "STRING MCH, `I NEVELSKE`. Son accord a une quarte à la place de la tierce : ni mineur ni majeur, de la tension et rien d'autre. Cinq stabs courts. `ENV AMT` 50 ouvre le filtre sur chacun, et le LFO bouge `CUTOFF`, les morceaux changent donc sans cesse de couleur. C'est une boucle comme celle-ci qui porte le schranz pendant des heures."
+    },
+    "mix": {
+     "h": "Le grave à part",
+     "t": "Basse et kick sans `SEND`, kick à 90, caisse claire à 80. Les charlestons descendent jusqu'à 40 et 45 : à cette vitesse, on les remarque même quand ils sont faibles, et trop forts ils coupent."
+    },
+    "pump": {
+     "h": "Tout s'incline devant le kick",
+     "t": "Un sidechain venu de `D1` sur l'accord, 85 %, et sur la basse, 88 %. La basse prend aussi un `RELEASE` de 60 ms, puisqu'un pas dure ici 99 ms. La boucle respire maintenant au rythme du kick, quel que soit ce rythme. Garde-le en tête, ça va compter dans une minute."
+    },
+    "master": {
+     "h": "La presse",
+     "t": "Une salle à 35 pour la caisse claire, l'accord et la ferraille. `DRIVE` 50, un `GAIN` de 9 dB et `GLUE` 50 compriment le tout en un seul bloc. L'industriel est prêt. Arrête."
+    },
+    "straight": {
+     "h": "Le même métal, droit",
+     "t": "Copie le pattern 7 dans le 8 : les notes et le sidechain font le voyage, les sons et le mixeur sont communs de toute façon. Appuie deux fois sur [[OCT+]], la première fois le FM-1 te demande confirmation. Retire maintenant quatre kicks égarés et poses-en trois sur les temps. La caisse claire passe du pas neuf aux pas cinq et treize. Rien d'autre. Désormais le galop pousse chaque coup, le sidechain pompe régulièrement, et voilà du schranz. Compare."
+    },
+    "switch": {
+     "h": "Le passage",
+     "t": "Quatre mesures cassées, quatre mesures droites. Le pattern attend la fin de la mesure, on n'entend donc pas la couture. Sur une piste de danse, c'est le drop le moins cher qui soit : les gens avaient perdu le temps, et le revoilà."
+    }
+   },
+   "mistakes": ["Le pattern 8 est resté vide : `PASTE INTO 8? OCT+ AGAIN` est une question, et il faut appuyer encore une fois sur [[OCT+]] sans relâcher [[HOME]].", "L'accord hurle et dérive de sa note : le LFO est sur `PITCH` et pas sur `CUTOFF`.", "La boucle est plantée là comme un mur et cache le kick : le `SOURCE` de la piste est sur `OFF`."],
+   "more": ["Donne à l'accord du pattern 8 un `LENGTH` de 12 : il retrouvera le kick une fois toutes les trois mesures.", "Dans l'industriel, mets la caisse claire du pas neuf en `RATCHET` `X4`.", "Ajoute un kick au pas 15 du schranz avec la condition `4:4` : une fois toutes les quatre mesures, la machine trébuche."],
+   "takes": {"broken": "Industriel, cassé", "straight": "Schranz, droit", "result": "Quatre mesures de l'un, quatre de l'autre"}
+  },
+  "de": {
+   "title": "Industrial und Schranz",
+   "short": "Dieselben Klänge zweimal: Erst stolpert die Kick, dann schlägt sie gerade. Zwei Stile, zwischen denen zehn Tasten liegen.",
+   "goal": "Aus sechs Klängen eine schwere Maschine bauen und daraus zwei Patterns machen: gebrochenen Industrial und geraden Schranz.",
+   "lead": "Industrial und Schranz sind aus demselben Eisen gebaut: eine übersteuerte Kick, ein dreckiger Bass, ein zerhackter Akkord. Der Unterschied ist, wohin die Hits fallen. Im Industrial hinkt die Maschine. Im Schranz rennt sie, und sie rennt lange, denn alles hängt an einem Loop, der sich kaum verändert.",
+   "result": "Acht Takte: vier gebrochen, dann vier gerade. Klänge, Bass und Akkord rühren sich keinen einzigen Step, nur Kick und Snare sind umgezogen. Gemessen sind es −14 LUFS.",
+   "steps": {
+    "kick": {
+     "h": "Eine Kick, die hinkt",
+     "t": "152 BPM. `I HIRNYK` steht fast auf A, `DECAY` 35 sorgt dafür, dass die Hits nicht aneinanderkleben, `DRIVE` 100. Fünf Hits pro Takt mit den Abständen 3, 3, 4, 3, 3: Die Schläge sind schwer zu zählen, aber die Figur ist in jedem Takt dieselbe, und dein Körper lernt sie schnell."
+    },
+    "iron": {
+     "h": "Eisen",
+     "t": "Eine einzige Snare im ganzen Takt, auf Step neun: Davon wirkt der Takt doppelt so langsam. Die RING HAT schlägt in Fetzen, wie eine Kette gegen eine Schiene. Die geschlossene Hat tickt ohne Pause, und `VELOCITY` 70 hält sie lebendig."
+    },
+    "gallop": {
+     "h": "Der Galopp",
+     "t": "6-OP FM 1, `I HRODIVKA`, auf A. Zwei Sechzehntel vor jedem Schlag, acht Noten pro Takt: ta-dam, ta-dam. `DRIVE` 95 macht aus dem Bass ein Knirschen, `SUB` auf 40 lässt etwas Gewicht darunter. Der Galopp ist gerade und die Kick gebrochen, also verhaken sie sich ineinander."
+    },
+    "chord": {
+     "h": "Ein zerhackter Akkord",
+     "t": "STRING MCH, `I NEVELSKE`. In seinem Akkord sitzt eine Quarte an der Stelle der Terz: weder Moll noch Dur, nur Spannung. Fünf kurze Hits. `ENV AMT` 50 öffnet den Filter bei jedem davon, und der LFO bewegt `CUTOFF`, darum wechseln die Stücke ständig die Farbe. So ein Loop trägt den Schranz über Stunden."
+    },
+    "mix": {"h": "Das Low End für sich", "t": "Bass und Kick ohne `SEND`, Kick 90, Snare 80. Die Hats gehen ganz runter, auf 40 und 45: Bei diesem Tempo fallen sie auch leise auf, und laute schneiden nur."},
+    "pump": {
+     "h": "Alles verbeugt sich vor der Kick",
+     "t": "Eine Sidechain von `D1` auf den Akkord, 85 %, und auf den Bass, 88 %. Der Bass bekommt noch ein `RELEASE` von 60 ms, denn ein Step dauert hier 99 ms. Jetzt atmet der Loop im Rhythmus der Kick, egal welcher das ist. Merk dir das, in einer Minute brauchst du es."
+    },
+    "master": {"h": "Die Presse", "t": "Hall auf 35 für die Snare, den Akkord und das Eisen. `DRIVE` 50, ein `GAIN` von 9 dB und `GLUE` 50 pressen alles zu einem Block. Der Industrial ist fertig. Halt an."},
+    "straight": {
+     "h": "Dasselbe Metall, gerade",
+     "t": "Kopier Pattern 7 in die 8: Noten und Sidechain ziehen mit um, Klänge und Mixer teilen sich die beiden sowieso. Drück [[OCT+]] zweimal, beim ersten Mal fragt der FM-1 nach. Jetzt nimm vier überzählige Kicks raus und setz drei auf die Schläge. Die Snare zieht von Step neun auf fünf und dreizehn. Mehr nicht. Der Galopp schiebt jetzt jeden Hit an, die Sidechain pumpt gleichmäßig, und das ist Schranz. Vergleich die beiden."
+    },
+    "switch": {
+     "h": "Umschalten",
+     "t": "Vier Takte gebrochen, vier Takte gerade. Das Pattern wartet auf das Ende des Takts, darum ist keine Naht zu hören. Auf der Tanzfläche ist das der billigste Drop, den es gibt: Die Leute hatten den Schlag verloren, und hier ist er wieder."
+    }
+   },
+   "mistakes": ["Pattern 8 ist leer geblieben: `PASTE INTO 8? OCT+ AGAIN` ist eine Frage. Du musst [[OCT+]] noch einmal drücken, ohne [[HOME]] loszulassen.", "Der Akkord heult und driftet von seiner Note weg: Der LFO steht auf `PITCH` und nicht auf `CUTOFF`.", "Der Loop steht da wie eine Wand und verdeckt die Kick: `SOURCE` der Spur ist `OFF`."],
+   "more": ["Gib dem Akkord in Pattern 8 ein `LENGTH` von 12: Dann trifft er die Kick einmal in drei Takten.", "Stell im Industrial die Snare auf Step neun auf `RATCHET` `X4`.", "Gib dem Schranz noch eine Kick auf Step 15 mit der Bedingung `4:4`: Einmal in vier Takten stolpert die Maschine."],
+   "takes": {"broken": "Industrial, gebrochen", "straight": "Schranz, gerade", "result": "Vier Takte so, vier Takte so"}
   }
  }
 }

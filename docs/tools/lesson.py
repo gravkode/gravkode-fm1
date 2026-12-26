@@ -5,7 +5,7 @@
     lesson.py show  [N ..]      what the FM-1 says after each action (for whoever writes a lesson)
     lesson.py fill  [N ..]      writes those words into the lesson's file, after " = " (then read them: they are what the text must tell)
     lesson.py check [N ..]      each lesson replayed on an FM-1: a new one, or as its "from" lesson left it. Fails when a step does not
-                                say what the lesson tells; the words of all four languages looked over; with --make writes
+                                say what the lesson tells; the words of all six languages looked over; with --make writes
                                 docs/content/academy/made/SLUG.json (what the page and the interactive lesson take from the FM-1)
     lesson.py shots [N ..]      the screens: docs/content/academy/screens/SLUG-STEP.png
     lesson.py audio [N ..]      the takes: terykons/site/audio/academy/SLUG-TAKE.mp3 (USB 1-2, the mix as a computer gets it, 160 kbit/s);
@@ -29,7 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "docs/content/academy"
 MADE, SCREENS, AUDIO = SRC / "made", SRC / "screens", ROOT / "terykons/site/audio/academy"
-LANGS = ("uk", "en", "ru", "es")
+LANGS = ("uk", "en", "ru", "es", "fr", "de")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from patternfile import FlashImage, note_name          # noqa: E402
 
@@ -538,7 +538,7 @@ def levels(x, tool):
 
 # ------------------------------------------------------------------ the check ---
 def words_of(x, tool):
-    """the four languages: the same steps, takes, mistakes; no letters of another language; every `WORD` of the screen one the FM-1 has"""
+    """the six languages: the same steps, takes, mistakes; no letters of another language; every `WORD` of the screen one the FM-1 has"""
     out, base = [], x.data["text"].get("uk")
     data = {n: json.loads((ROOT / f"docs/data/{n}.json").read_text(encoding="utf-8")) for n in ("params", "engines", "presets", "controls")}
     know = {p["name"] for p in data["params"]["params"]} | {p["page"] for p in data["params"]["params"]} | {e["name"] for e in data["engines"]["engines"]} | \
@@ -580,7 +580,7 @@ def words_of(x, tool):
         flat = json.dumps(t, ensure_ascii=False)
         if l in ("uk", "ru") and (m := re.search("[ыэъё]" if l == "uk" else "[іїєґ]", flat.lower())):
             out.append(f"{x.slug} {l}: a letter of another language: ..{flat[max(0, m.start() - 20):m.end() + 20]}..")
-        if l in ("en", "es") and (m := re.search("[а-яіїєґ]", flat.lower())):
+        if l not in ("uk", "ru") and (m := re.search("[а-яіїєґ]", flat.lower())):
             out.append(f"{x.slug} {l}: a letter of another language: ..{flat[max(0, m.start() - 20):m.end() + 20]}..")
         if re.search(r"—|!(?!\[)", re.sub(r"`[^`]*`", "", flat)):
             out.append(f"{x.slug} {l}: a long dash or an exclamation mark (STYLE.md)")

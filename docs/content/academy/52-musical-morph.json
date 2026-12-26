@@ -225,6 +225,84 @@
     "Deja un solo movimiento en la pareja, por ejemplo la melodía. ¿Echas de menos lo demás?"
    ],
    "takes": {"old": "A medio camino, la pareja de la lección 51", "half": "A medio camino, la pareja nueva", "result": "Un compás en A, cuatro de camino, la vuelta"}
+  },
+  "fr": {
+   "title": "Un morph musical",
+   "short": "Une paire de scènes où toute la route sonne : le kick tient, la mélodie devient mordante, les accords reculent.",
+   "goal": "Reprendre la scène B pour que quatre mesures de [[K1]] fassent monter la tension du premier cran au dernier.",
+   "lead": "Un morph emmène chaque valeur en ligne droite de A à B. Dans la paire de la leçon précédente, le kick allait jusqu'à zéro : à mi-chemin il n'en restait presque rien, et la deuxième moitié du potard jouait toute seule. Une paire musicale repose sur trois décisions : ce qui reste, ce qui grandit et ce qui recule pendant ce temps.",
+   "result": "Pendant quatre mesures, la mélodie s'aiguise, le charleston ouvert passe devant et les accords reculent. Le kick, lui, frappe jusqu'au bout, seulement 6 dB plus bas. La touche blanche 1 le ramène en entier, d'un seul coup.",
+   "steps": {
+    "old": {
+     "h": "Écoute la moitié vide",
+     "t": "L'ancienne paire, `MORPH` 50. Le `VOL` du kick est à 50 lui aussi, et ça fait déjà 12 dB de moins : `VOL` suit un carré. Il ne reste presque rien à tourner. `LIVE RESET` met les potards au repos, pour que la scène ne se mêle pas de ton mixage."
+    },
+    "own": {
+     "h": "Un son propre à B",
+     "t": "Le huitième a déjà son mixeur, mais il partage encore ses sons avec tous les patterns. Donne-lui les siens à la page `PATTERN`, sinon la mélodie du groove changera avec le break."
+    },
+    "low": {
+     "h": "Ce qui reste",
+     "t": "Dans B, remonte le kick à 70 et la basse à 85, comme dans le groove. La basse a maintenant le même niveau sur toute la route. Le kick perd 3 dB au milieu et 6 à la fin, et le rythme ne s'en va nulle part."
+    },
+    "open": {
+     "h": "Ce qui grandit",
+     "t": "Monte le charleston ouvert, [[D4]], à 60. Donne à la mélodie de [[S4]] un `AMOUNT` de 60 : c'est la profondeur à laquelle sa phase est tordue, et ça met du métal dans une voix douce. La mélodie gagne du médium et de l'aigu, les notes restent les mêmes."
+    },
+    "against": {"h": "Ce qui recule", "t": "Descends l'accord de [[S3]] à 70 : il dégage le médium pour la mélodie. Baisse la salle à 40, parce qu'à 60 elle noyait ce même médium."},
+    "pair": {
+     "h": "Capture à nouveau la paire",
+     "t": "D'abord B dans le pattern huit, puis A dans le pattern sept. Le séquenceur est arrêté, un pattern entre donc tout de suite.",
+     "tip": "Une capture prend ce que disent les pages. Les potards de `LIVE` et les verrous n'en font pas partie."
+    },
+    "road": {
+     "h": "Quatre mesures de route",
+     "t": "Une mesure dans A, le trajet jusqu'à 100, une mesure dans B, la touche blanche 1. Ici la route est coupée en deux pour que tu entendes le milieu : à 50, tout joue encore, en plus tranchant. Joue-la ensuite d'un geste régulier, six crans par temps, comme dans l'enregistrement."
+    },
+    "save": {"h": "Sauvegarde", "t": "Arrête et sauvegarde. La nouvelle paire a pris la place de l'ancienne."}
+   },
+   "mistakes": ["Le kick disparaît encore au milieu : dans B, `VOL` est resté à 0. Pour la tension, 70 suffit ; garde le zéro pour un break.", "[[K1]] avance et le son ne change pas : les deux scènes ont été capturées dans le même pattern, rien ne les distingue.", "Tu changes le mix et tu n'entends rien : `LIVE` tient encore ses valeurs. [[EDIT]] avec la touche blanche 3 le remet au repos."],
+   "more": ["Pars de B : la touche blanche 2, puis [[K1]] ramené à 0 en huit mesures. La tension retombe, le groove se rassemble, et voilà une intro.", "Dans la dernière mesure de la route, ajoute [[K2]], `FILTER` −20, et sur le premier temps [[EDIT]] avec la touche blanche 3.", "Ne laisse qu'un seul mouvement dans la paire, la mélodie par exemple. Est-ce que le reste te manque ?"],
+   "takes": {"old": "À mi-chemin, la paire de la leçon 51", "half": "À mi-chemin, la nouvelle paire", "result": "Une mesure dans A, quatre de route, le retour"}
+  },
+  "de": {
+   "title": "Musikalisch morphen",
+   "short": "Ein Szenenpaar, bei dem der ganze Weg klingt: Die Kick bleibt, die Melodie wird schärfer, die Akkorde treten zurück.",
+   "goal": "Szene B so umbauen, dass vier Takte Drehen an [[K1]] die Spannung vom ersten bis zum letzten Klick steigern.",
+   "lead": "Ein Morph führt jeden Wert in gerader Linie von A nach B. Beim Paar aus der letzten Lektion ging die Kick auf null: Auf halbem Weg war kaum noch etwas von ihr da, und die zweite Hälfte des Reglers hatte niemanden mehr zum Mitspielen. Ein musikalisches Paar beruht auf drei Entscheidungen: was bleibt, was wächst und was dabei zurücktritt.",
+   "result": "Vier Takte lang wird die Melodie schärfer, die offene Hat kommt nach vorn, und die Akkorde treten zurück. Die Kick schlägt bis ganz zum Schluss, nur 6 dB leiser. Die weiße 1 holt sie mit einem Schlag in voller Stärke zurück.",
+   "steps": {
+    "old": {
+     "h": "Hör die leere Hälfte",
+     "t": "Das alte Paar, `MORPH` 50. `VOL` der Kick steht hier auch auf 50, und das sind schon 12 dB weniger: `VOL` rechnet im Quadrat. Viel zu drehen gibt es danach nicht mehr. `LIVE RESET` bringt die Regler in Ruhe, damit dir die Szene beim Mischen nicht dazwischenfunkt."
+    },
+    "own": {
+     "h": "Ein eigener Sound für B",
+     "t": "Einen eigenen Mixer hat das achte schon, aber die Sounds teilt es noch mit allen Patterns. Gib ihm auf der Seite `PATTERN` seine eigenen, sonst ändert sich mit dem Break auch die Melodie im Groove."
+    },
+    "low": {
+     "h": "Was bleibt",
+     "t": "Heb in B die Kick auf 70 und den Bass auf 85, wie im Groove. Der Bass ist jetzt auf dem ganzen Weg gleich laut. Die Kick verliert bis zur Mitte 3 dB und bis zum Ende 6, und der Rhythmus bleibt da."
+    },
+    "open": {
+     "h": "Was wächst",
+     "t": "Heb die offene Hat [[D4]] auf 60. Gib der Melodie auf [[S4]] ein `AMOUNT` von 60: So stark wird ihre Phase verbogen, und das bringt Metall in eine weiche Stimme. Die Melodie bekommt mehr Mitten und Höhen, die Noten bleiben dieselben."
+    },
+    "against": {"h": "Was zurücktritt", "t": "Nimm den Akkord auf [[S3]] runter auf 70: Er macht die Mitten für die Melodie frei. Nimm den Hall auf 40 zurück, denn mit 60 hat er genau diese Mitten geflutet."},
+    "pair": {
+     "h": "Nimm das Paar neu auf",
+     "t": "Zuerst B in Pattern acht, dann A in Pattern sieben. Der Sequenzer steht, also ist ein Pattern sofort da.",
+     "tip": "Festgehalten wird, was auf den Seiten steht. Die Regler von `LIVE` und die Locks gehören nicht dazu."
+    },
+    "road": {
+     "h": "Vier Takte Weg",
+     "t": "Ein Takt in A, drehen bis 100, ein Takt in B, die weiße 1. Hier ist der Weg in zwei Teile geschnitten, damit du die Mitte hörst: Bei 50 spielt noch alles, nur schärfer. Danach spiel ihn gleichmäßig, sechs Klicks pro Schlag, wie in der Aufnahme."
+    },
+    "save": {"h": "Speichern", "t": "Halt an und speichere. Das neue Paar hat den Platz des alten eingenommen."}
+   },
+   "mistakes": ["Die Kick geht in der Mitte wieder verloren: In B steht `VOL` noch auf 0. Für Spannung reichen 70, die Null heb dir für einen Break auf.", "[[K1]] wandert, und der Klang bleibt gleich: Du hast beide Szenen in einem Pattern aufgenommen, also gibt es zwischen ihnen keinen Unterschied.", "Du änderst den Mix und hörst nichts davon: `LIVE` hält noch seine Werte fest. [[EDIT]] mit der weißen 3 setzt es zurück."],
+   "more": ["Fang in B an: die weiße 2, dann [[K1]] über acht Takte zurück auf 0. Die Spannung fließt ab, der Groove sammelt sich, und das ist ein Intro.", "Nimm im letzten Takt des Wegs [[K2]] dazu, `FILTER` −20, und auf dem ersten Schlag [[EDIT]] mit der weißen 3.", "Lass im Paar nur eine einzige Bewegung, zum Beispiel die Melodie. Fehlt dir der Rest?"],
+   "takes": {"old": "Auf halbem Weg, das Paar aus Lektion 51", "half": "Auf halbem Weg, das neue Paar", "result": "Ein Takt in A, vier Takte Weg, zurück"}
   }
  }
 }

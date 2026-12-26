@@ -258,6 +258,94 @@
     "Prueba la transición al revés, del nueve al ocho. ¿Dónde pondrías la sirena?"
    ],
    "takes": {"acid": "Patrón 8: ácido", "hard": "Patrón 9: hard techno", "result": "Ocho compases: el paso de un tema al otro"}
+  },
+  "fr": {
+   "title": "Préparer un set live",
+   "short": "Deux morceaux dans la même tonalité, un tempo commun, des niveaux égalisés et une transition que les mains connaissent par cœur.",
+   "goal": "Monter un set de deux patterns et jouer le passage de l'un à l'autre en huit mesures.",
+   "lead": "Sur scène, personne ne règle rien, on y joue et c'est tout. Alors tout ce qui peut se décider à la maison se décide maintenant : l'ordre, le tempo, le niveau et le bout de course de chaque potard. On prend l'acid et la hard techno. Les deux sont en sol dièse mineur, elles ont donc un endroit où se rencontrer.",
+   "need": ["Les patterns 8 et 9 libres."],
+   "result": "L'acid se réduit à sa batterie, le filtre emporte le grave, et à la mesure cinq c'est déjà le kick du deuxième morceau qui frappe. La basse et la sirène arrivent après lui. Tout ça tient en six appuis et un potard.",
+   "steps": {
+    "second": {
+     "h": "De la place pour le final",
+     "t": "La hard techno de la leçon 54 est dans le pattern sept. Copie-la dans le neuf : les patterns d'un set doivent se suivre, dans l'ordre où tu les joues. Le sept reste en réserve."
+    },
+    "tempo": {
+     "h": "Un tempo pour deux",
+     "t": "Entre 134 et 148, il y a un fossé que tout le monde entend. On coupe la poire en deux : 142. Le final cède 6 battements, l'acid en gagne 8, et aucun des deux morceaux ne perd son caractère."
+    },
+    "first": {"h": "L'acid ouvre", "t": "La démo `ACID TECHNO` va dans le huit, tempo 142. Le plus calme passe en premier."},
+    "level": {
+     "h": "Des niveaux égalisés",
+     "t": "Joue les deux à la suite : l'acid est 1,4 dB plus bas, et le deuxième morceau écraserait le premier. À la page `PATTERN`, donne au huit son propre master et ajoute 1 dB de `GAIN`. Il reste un demi-décibel d'écart, avec encore 3 dB de réserve au-dessus.",
+     "tip": "Sur scène, un écart de 1 dB au plus ne gêne personne. Au-delà, on croit à une erreur."
+    },
+    "edge": {
+     "h": "Essaie le bout du potard",
+     "t": "Tourne `HEAT` jusqu'à 100, parce que dans le feu de l'action tu le feras, c'est sûr. Le kick perd son punch : les crêtes tombent de 4,5 dB. Dans `MAP`, ramène la profondeur de `DRIVE` de 85 à 30. Maintenant le punch tient jusqu'au bout."
+    },
+    "queue": {
+     "h": "Le changement fait la queue",
+     "t": "Tant que le FM-1 joue, un pattern n'est jamais coupé net : l'écran affiche `NEXT PATTERN`, et le changement vient quand la piste la plus longue a fini. Ici, ça fait quatre mesures. Commande-le tôt, et tu as le temps pour tout le reste."
+    },
+    "join": {
+     "h": "Joue la transition",
+     "t": "L'acid joue au complet. Puis le groupe de la touche blanche 6, et aussitôt la commande du pattern neuf. La touche blanche 5 laisse la batterie, [[K2]] jusqu'à 18 emporte le grave. Sur le premier temps du nouveau pattern, [[EDIT]] avec la touche blanche 3 : le grave revient, cette fois avec un autre kick. Ensuite la touche blanche 6, puis la 8."
+    },
+    "save": {
+     "h": "Répète avec une coupure",
+     "t": "Reviens au début du set et sauvegarde. Puis vérifie le plus important : que tout est en place après une extinction.",
+     "pc": ["Éteins le FM-1 et rallume-le.", "Choisis le pattern 8, ouvre `LIVE`, appuie sur la touche blanche 8 et sur [[PLAY]]. Les potards de `LIVE` sont au repos, les groupes sont là.", "Joue tout le set depuis le début sans t'arrêter aux erreurs. Trois fois."]
+    }
+   },
+   "mistakes": ["Le deuxième morceau joue avec les niveaux du premier : une scène que tu n'as pas quittée les tient. Avant le changement de pattern, [[EDIT]] avec la touche blanche 3.", "Le changement ne vient pas : tu l'as commandé trop tard, et le pattern est reparti pour un tour. Commande-le une mesure plus tôt.", "Tu ne sais plus où tu en es, au milieu du set. Trois touches te sauvent : [[EDIT]] avec la touche blanche 3 met les potards au repos, la touche blanche 8 rallume toutes les pistes, la touche blanche 3 coupe `LIVE` tout à fait."],
+   "more": ["Ajoute un troisième pattern : une copie du huit sans sa mélodie. Tu peux y attendre aussi longtemps que tes mains en ont besoin pour préparer la suite.", "Écris l'ordre sur papier : le numéro du pattern, son premier groupe, le potard que tu tournes. Une ligne par morceau.", "Essaie la transition dans l'autre sens, du neuf au huit. Où est-ce que tu mettrais la sirène ?"],
+   "takes": {"acid": "Pattern 8 : l'acid", "hard": "Pattern 9 : la hard techno", "result": "Huit mesures : d'un morceau à l'autre"}
+  },
+  "de": {
+   "title": "Ein Live-Set vorbereiten",
+   "short": "Zwei Tracks in einer Tonart, ein Tempo für beide, angeglichene Pegel und ein Übergang, den deine Hände auswendig können.",
+   "goal": "Ein Set aus zwei Patterns bauen und den Weg vom einen zum anderen in acht Takten spielen.",
+   "lead": "Auf der Bühne stellt niemand etwas ein, da wird nur gespielt. Also entscheiden wir alles, was sich zu Hause entscheiden lässt, jetzt: die Reihenfolge, das Tempo, den Pegel und den Anschlag jedes Reglers. Wir nehmen das Acid und den Hard Techno. Beide sind in gis-Moll, sie haben also einen Treffpunkt.",
+   "need": ["Die Patterns 8 und 9 sind frei."],
+   "result": "Das Acid schrumpft auf seine Drums zusammen, der Filter nimmt die Tiefen weg, und in Takt fünf schlägt schon die Kick des zweiten Tracks. Bass und Sirene kommen nach ihr. Das Ganze sind sechsmal Drücken und ein Regler.",
+   "steps": {
+    "second": {
+     "h": "Platz für das Finale",
+     "t": "Der Hard Techno aus Lektion 54 liegt in Pattern sieben. Kopier ihn in das neunte: Die Patterns eines Sets sollen nebeneinander liegen, in der Reihenfolge, in der du sie spielst. Das siebte bleibt als Reserve."
+    },
+    "tempo": {
+     "h": "Ein Tempo für zwei",
+     "t": "Zwischen 134 und 148 klafft eine Lücke, die jeder hört. Lass sie sich in der Mitte treffen, bei 142. Das Finale gibt 6 Schläge ab, das Acid gewinnt 8, und kein Track verliert seinen Charakter."
+    },
+    "first": {"h": "Das Acid fängt an", "t": "Die Demo `ACID TECHNO` kommt in das achte, Tempo 142. Der ruhigere Track kommt zuerst."},
+    "level": {
+     "h": "Gleiche Pegel",
+     "t": "Spiel die beiden hintereinander: Das Acid ist 1,4 dB leiser, und der zweite Track würde den ersten begraben. Gib dem achten auf der Seite `PATTERN` einen eigenen Master und leg 1 dB `GAIN` drauf. Es bleibt ein halbes Dezibel Unterschied, und darüber sind noch 3 dB Headroom.",
+     "tip": "Auf der Bühne stört ein Unterschied bis 1 dB nicht. Mehr klingt nach einem Fehler."
+    },
+    "edge": {
+     "h": "Prüf den Anschlag des Reglers",
+     "t": "Dreh `HEAT` auf 100, denn im Eifer des Gefechts tust du das garantiert. Die Kick verliert ihren Punch: Die Spitzen fallen um 4,5 dB. Nimm in `MAP` die Tiefe von `DRIVE` von 85 auf 30 runter. Jetzt überlebt der Punch auch am Anschlag."
+    },
+    "queue": {
+     "h": "Ein Wechsel stellt sich an",
+     "t": "Solange der FM-1 spielt, wird kein Pattern abgeschnitten: Auf dem Display steht `NEXT PATTERN`, und der Wechsel kommt, wenn die längste Spur durch ist. Hier sind das vier Takte. Bestell ihn früh, dann hast du Zeit für alles andere."
+    },
+    "join": {
+     "h": "Spiel den Übergang",
+     "t": "Das Acid spielt in voller Besetzung. Dann die Gruppe auf der weißen 6 und gleich danach die Bestellung für Pattern neun. Die weiße 5 lässt die Drums übrig, [[K2]] hoch auf 18 nimmt die Tiefen weg. Auf dem ersten Schlag des neuen Patterns [[EDIT]] mit der weißen 3: Die Tiefen kommen zurück, jetzt mit einer anderen Kick. Dann die weiße 6, dann die weiße 8."
+    },
+    "save": {
+     "h": "Probe mit Ausschalten",
+     "t": "Geh zurück an den Anfang des Sets und speichere. Dann prüf das Wichtigste: ob nach dem Ausschalten noch alles an seinem Platz ist.",
+     "pc": ["Schalt den FM-1 aus und wieder ein.", "Wähl Pattern 8, öffne `LIVE`, drück die weiße 8 und [[PLAY]]. Die Regler von `LIVE` sind in Ruhe, die Gruppen sind an ihrem Platz.", "Spiel das ganze Set von Anfang an, ohne bei Fehlern anzuhalten. Mach das dreimal."]
+    }
+   },
+   "mistakes": ["Der zweite Track spielt mit den Pegeln des ersten: Eine Szene, in der du geblieben bist, hält sie fest. Drück vor dem Patternwechsel [[EDIT]] mit der weißen 3.", "Der Wechsel will nicht kommen: Du hast ihn zu spät bestellt, und das Pattern dreht noch eine Runde. Bestell ihn einen Takt früher.", "Du hast mitten im Set den Faden verloren. Drei Tasten retten dich: [[EDIT]] mit der weißen 3 bringt die Regler in Ruhe, die weiße 8 schaltet alle Spuren ein, die weiße 3 schaltet `LIVE` ganz ab."],
+   "more": ["Nimm ein drittes Pattern dazu: eine Kopie des achten ohne seine Melodie. Darauf kannst du so lange warten, wie deine Hände für das Nächste brauchen.", "Schreib die Reihenfolge auf Papier: die Nummer des Patterns, seine erste Gruppe, den Regler, den du drehst. Eine Zeile pro Track.", "Probier den Übergang andersherum, von neun nach acht. Wohin würdest du die Sirene setzen?"],
+   "takes": {"acid": "Pattern 8: Acid", "hard": "Pattern 9: Hard Techno", "result": "Acht Takte: der Weg vom einen Track zum anderen"}
   }
  }
 }

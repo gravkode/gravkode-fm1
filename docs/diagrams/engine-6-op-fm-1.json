@@ -3,7 +3,9 @@
   "en": "6-OP FM 1: six sines, 32 ways to join them",
   "uk": "6-OP FM 1: шість синусів, 32 способи їх з’єднати",
   "ru": "6-OP FM 1: шесть синусов, 32 способа их соединить",
-  "es": "6-OP FM 1: seis senos, 32 formas de unirlos"
+  "es": "6-OP FM 1: seis senos, 32 formas de unirlos",
+  "fr": "6-OP FM 1 : six sinus, 32 façons de les relier",
+  "de": "6-OP FM 1: sechs Sinusse, 32 Arten, sie zu verbinden"
  },
  "size": [
   1000,
@@ -59,7 +61,9 @@
     "en": "32 patches of the bank",
     "uk": "32 патчі банку",
     "ru": "32 патча банка",
-    "es": "32 parches del banco"
+    "es": "32 parches del banco",
+    "fr": "32 patches de la banque",
+    "de": "32 Patches der Bank"
    },
    "size": 18
   },
@@ -84,7 +88,9 @@
     "en": "out",
     "uk": "вихід",
     "ru": "выход",
-    "es": "salida"
+    "es": "salida",
+    "fr": "sortie",
+    "de": "Ausgang"
    },
    "size": 18
   },
@@ -157,7 +163,9 @@
     "en": "SOLID BASS: algorithm 14",
     "uk": "SOLID BASS: алгоритм 14",
     "ru": "SOLID BASS: алгоритм 14",
-    "es": "SOLID BASS: algoritmo 14"
+    "es": "SOLID BASS: algoritmo 14",
+    "fr": "SOLID BASS : algorithme 14",
+    "de": "SOLID BASS: Algorithmus 14"
    },
    "anchor": "middle",
    "in": "o",

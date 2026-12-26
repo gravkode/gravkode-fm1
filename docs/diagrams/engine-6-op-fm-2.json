@@ -3,7 +3,9 @@
   "en": "6-OP FM 2: six sines, 32 ways to join them",
   "uk": "6-OP FM 2: шість синусів, 32 способи їх з’єднати",
   "ru": "6-OP FM 2: шесть синусов, 32 способа их соединить",
-  "es": "6-OP FM 2: seis senos, 32 formas de unirlos"
+  "es": "6-OP FM 2: seis senos, 32 formas de unirlos",
+  "fr": "6-OP FM 2 : six sinus, 32 façons de les relier",
+  "de": "6-OP FM 2: sechs Sinusse, 32 Arten, sie zu verbinden"
  },
  "size": [
   1000,
@@ -56,7 +58,9 @@
     "en": "32 patches of the bank",
     "uk": "32 патчі банку",
     "ru": "32 патча банка",
-    "es": "32 parches del banco"
+    "es": "32 parches del banco",
+    "fr": "32 patches de la banque",
+    "de": "32 Patches der Bank"
    },
    "size": 18
   },
@@ -81,7 +85,9 @@
     "en": "out",
     "uk": "вихід",
     "ru": "выход",
-    "es": "salida"
+    "es": "salida",
+    "fr": "sortie",
+    "de": "Ausgang"
    },
    "size": 18
   },
@@ -154,7 +160,9 @@
     "en": "E.PIANO 1: algorithm 5",
     "uk": "E.PIANO 1: алгоритм 5",
     "ru": "E.PIANO 1: алгоритм 5",
-    "es": "E.PIANO 1: algoritmo 5"
+    "es": "E.PIANO 1: algoritmo 5",
+    "fr": "E.PIANO 1 : algorithme 5",
+    "de": "E.PIANO 1: Algorithmus 5"
    },
    "anchor": "middle",
    "in": "o",

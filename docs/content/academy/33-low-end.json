@@ -204,6 +204,90 @@
    "mistakes": ["De pronto toda la mezcla suena apagada. Te has dejado la linterna encendida: en la página `LIVE` devuelve `FILTER` a 0.", "El pad se ha quedado fino como el papel. Has cortado demasiado arriba: baja `HP` a 220 y vuelve a mirar abajo con la linterna.", "Recortas los graves del bombo y del bajo «para limpiar». Déjalos, viven ahí."],
    "more": ["La linterna también alumbra hacia el otro lado: `FILTER` 20 esconde los graves y oyes más o menos lo que recibirá un altavoz pequeño. Devuélvelo a 0.", "Dale al bajo un `SUB`, `LEVEL` 60: una octava por debajo, 29 Hz. Apenas gana volumen, y la mayoría de los altavoces ni lo tocan. Pregúntate si te hace falta.", "Devuelve el `TUNE` del tom a −14 sin tocar lo demás y escucha el sótano. Un solo mando y ya no se cabe."],
    "takes": {"before": "Cuatro abajo", "result": "En orden", "cellar": "El sótano antes", "cellar-after": "El sótano después"}
+  },
+  "fr": {
+   "title": "De l'ordre dans les graves",
+   "short": "On est serré en bas à cause des invités. On écoute la cave toute seule et on fait sortir tout le monde, sauf le kick et la basse.",
+   "goal": "Apprendre à écouter le grave à part, y laisser deux locataires et envoyer les autres à l'étage.",
+   "lead": "La bouillie en bas vient rarement du kick ou de la basse. Ce sont les nappes, les toms et les accords qui l'apportent : chacun a un peu de grave qui sonne chaud tout seul et qui, en compagnie, devient un ronflement. On prend le grave bien propre de la leçon 31, on laisse entrer deux intrus et on apprend à les raccompagner à la porte.",
+   "result": "Le mix est aussi fort qu'au début, mais à l'intérieur tout s'est inversé. Avant, il y avait 3 dB de plus entre 90 et 180 Hz qu'entre 45 et 90. Maintenant, il y a 3,6 dB de moins : le sub et le kick commandent à nouveau. La nappe n'est partie nulle part, elle joue plus haut et plus large.",
+   "steps": {
+    "pad": {
+     "h": "Une nappe qui touche le sol",
+     "t": "`W BILENKE` est un essaim épais de dents de scie. Une seule note, si bémol, 117 Hz, sur toute une mesure : une octave au-dessus de la basse. Écoutée seule, elle est superbe, et c'est bien le piège."
+    },
+    "tom": {
+     "h": "Un tom au même endroit",
+     "t": "Un deuxième kick joue le tom, `TUNE` −14 : encore 117 Hz. À deux, la nappe et lui ont tout recouvert, et le kick ne frappe plus. Ta main veut monter le kick. Attends."
+    },
+    "lamp": {
+     "h": "Une lampe pour la cave",
+     "t": "La page `LIVE` a un filtre sur tout le mix. `FILTER` −40 ne laisse que le bas, et tu découvres qui y habite. Tu devrais entendre un kick et une basse. Tu entends aussi un long ronflement et des coups sourds entre les temps : ce sont les invités.",
+     "tip": "Fais-le au casque ou sur des enceintes qui descendent dans le grave. Le petit haut-parleur d'un téléphone ne dira rien ici."
+    },
+    "pad-up": {
+     "h": "La nappe, un étage plus haut",
+     "t": "À la page `FILTER` du mixeur, tourne [[K1]] à droite : `HP` coupe le bas d'une piste. Continue jusqu'à ce que le ronflement de la cave disparaisse. À 403 Hz, il ne reste rien de la nappe là-dessous, et pourtant elle joue toujours."
+    },
+    "tom-up": {
+     "h": "Le tom, à sa place",
+     "t": "Pour le tom, couper ne suffit pas, il faut le déménager : `HP` 120, et `TUNE` −7 le monte au fa, la quinte de la basse. `DECAY` 49 raccourcit la queue, pour qu'il cogne sans ronfler. Dans la cave, ils ne sont plus que deux."
+    },
+    "levels": {
+     "h": "Lumière et niveaux",
+     "t": "Remets `FILTER` à 0 et écoute l'ensemble. On voit maintenant que les deux sont aussi trop gros : le tom à 55, la nappe à 70. On n'a touché ni au kick ni à la basse, et ils sont passés devant."
+    },
+    "wide": {
+     "h": "Mono en bas, large en haut",
+     "t": "Une nappe sans grave peut s'étaler : `WIDTH` 60. Ne le fais pas à une nappe qui a encore le sien, parce qu'en club le sub est souvent en mono. Le kick et la basse restent au milieu."
+    },
+    "loud": {"h": "La réserve que tu as gagnée", "t": "Le rangement a libéré du niveau, `GAIN` peut donc monter à +10,5. Le volume perçu est revenu où il était avec le ronflement. Arrête et sauvegarde."}
+   },
+   "mistakes": ["Tout le mix est soudain sourd. Tu as laissé la lampe allumée : à la page `LIVE`, remets `FILTER` à 0.", "La nappe est devenue mince comme du papier. Tu as coupé trop haut : redescends `HP` à 220 et vérifie le bas à la lampe.", "Tu coupes le grave du kick et de la basse, pour faire propre. Laisse-les, ils sont chez eux."],
+   "more": ["La lampe éclaire aussi de l'autre côté : `FILTER` 20 cache le bas, et tu entends à peu près ce que recevra un petit haut-parleur. Remets-le à 0.", "Donne un `SUB` à la basse, `LEVEL` 60 : une octave plus bas, 29 Hz. Ça ne sonne guère plus fort, et la plupart des enceintes ne le joueront pas. Demande-toi si tu en as besoin.", "Remets le `TUNE` du tom à −14, ne touche à rien d'autre et écoute la cave. Un seul potard, et on s'y bouscule à nouveau."],
+   "takes": {"before": "Quatre en bas", "result": "En ordre", "cellar": "La cave avant", "cellar-after": "La cave après"}
+  },
+  "de": {
+   "title": "Ordnung im Low End",
+   "short": "Da unten ist es eng, weil Gäste da sind. Wir hören uns nur den Keller an und quartieren alle aus außer Kick und Bass.",
+   "goal": "Lernen, das Low End für sich zu hören, zwei Mieter darin zu lassen und den Rest eine Etage höher zu schicken.",
+   "lead": "Matsch da unten kommt selten von der Kick oder vom Bass. Pads, Toms und Akkorde schleppen ihn ein: Jeder hat ein bisschen Tiefe, die allein warm klingt und in Gesellschaft zu einem Brummen wird. Wir nehmen das saubere Low End aus Lektion 31, lassen zwei Eindringlinge rein und lernen, wie man sie wieder vor die Tür setzt.",
+   "result": "Der Mix ist so laut wie am Anfang, aber innen ist er umgedreht. Vorher lag zwischen 90 und 180 Hz 3 dB mehr als zwischen 45 und 90. Jetzt sind es 3,6 dB weniger: Sub und Kick haben wieder das Sagen. Das Pad ist nicht weg, es spielt weiter oben und breiter.",
+   "steps": {
+    "pad": {
+     "h": "Ein Pad, das bis zum Boden reicht",
+     "t": "`W BILENKE` ist ein dichter Schwarm aus Sägezähnen. Eine Note, B, 117 Hz, einen ganzen Takt lang: eine Oktave über dem Bass. Allein klingt es wunderschön, und genau das ist die Falle."
+    },
+    "tom": {
+     "h": "Ein Tom am selben Platz",
+     "t": "Eine zweite Kick spielt das Tom, `TUNE` −14: wieder 117 Hz. Zusammen mit dem Pad deckt es alles zu, und die Kick schlägt nicht mehr durch. Deine Hand will die Kick aufdrehen. Warte."
+    },
+    "lamp": {
+     "h": "Eine Lampe für den Keller",
+     "t": "Die Seite `LIVE` hat einen Filter über dem ganzen Mix. `FILTER` −40 lässt nur das Unterste übrig, und du erfährst, wer da wohnt. Hören solltest du eine Kick und einen Bass. Du hörst aber auch ein langes Brummen und dumpfes Klopfen zwischen den Schlägen: Das sind die Gäste.",
+     "tip": "Mach das mit Kopfhörern oder über Boxen, die Bass können. Der kleine Lautsprecher im Handy sagt dazu nichts."
+    },
+    "pad-up": {
+     "h": "Das Pad, eine Etage höher",
+     "t": "Auf der Seite `FILTER` im Mixer drehst du [[K1]] nach rechts: `HP` schneidet einer Spur die Tiefen ab. Dreh, bis das Brummen im Keller weg ist. Bei 403 Hz ist vom Pad da unten nichts mehr übrig, obwohl es weiterspielt."
+    },
+    "tom-up": {
+     "h": "Das Tom, wo es hingehört",
+     "t": "Beim Tom reicht ein Schnitt nicht, es muss umziehen: `HP` 120, und `TUNE` −7 hebt es auf F, die Quinte zum Bass. `DECAY` 49 kürzt den Ausklang, damit es klopft und nicht brummt. Jetzt sind noch zwei im Keller."
+    },
+    "levels": {
+     "h": "Licht an, Pegel",
+     "t": "Dreh `FILTER` zurück auf 0 und hör dir alles zusammen an. Jetzt merkst du, dass beide auch noch zu groß sind: das Tom auf 55, das Pad auf 70. Kick und Bass haben wir gar nicht angefasst, und sie sind nach vorn gekommen."
+    },
+    "wide": {
+     "h": "Unten mono, oben breit",
+     "t": "Ein Pad ohne Tiefen darf sich breitmachen: `WIDTH` 60. Hat es die Tiefen noch, lass das bleiben, denn im Club läuft der Sub oft mono. Kick und Bass bleiben in der Mitte."
+    },
+    "loud": {"h": "Verdienter Headroom", "t": "Das Aufräumen hat Pegel frei gemacht, also darf `GAIN` hoch auf +10,5. Die Lautheit ist wieder da, wo sie mit dem Brummen war. Halt an und speichere."}
+   },
+   "mistakes": ["Der ganze Mix ist plötzlich dumpf. Du hast die Lampe angelassen: Dreh auf der Seite `LIVE` den `FILTER` zurück auf 0.", "Das Pad ist dünn wie Papier. Du hast zu weit oben geschnitten: Nimm `HP` auf 220 zurück und leuchte den Keller noch einmal ab.", "Du schneidest Kick und Bass die Tiefen ab, damit es sauber wird. Lass sie ihnen, sie sind da zu Hause."],
+   "more": ["Die Lampe leuchtet auch in die andere Richtung: `FILTER` 20 versteckt die Tiefen, und du hörst ungefähr, was ein kleiner Lautsprecher abbekommt. Dreh zurück auf 0.", "Gib dem Bass einen `SUB`, `LEVEL` 60: eine Oktave tiefer, 29 Hz. Lauter wird es kaum, und die meisten Boxen spielen das ohnehin nicht. Frag dich, ob du es brauchst.", "Stell `TUNE` beim Tom zurück auf −14, fass sonst nichts an und hör in den Keller. Ein Regler, und es ist wieder eng."],
+   "takes": {"before": "Vier da unten", "result": "Aufgeräumt", "cellar": "Der Keller vorher", "cellar-after": "Der Keller nachher"}
   }
  }
 }

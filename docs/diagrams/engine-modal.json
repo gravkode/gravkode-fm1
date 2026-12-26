@@ -3,7 +3,9 @@
   "en": "MODAL: a strike on something solid",
   "uk": "MODAL: удар по твердому тілу",
   "ru": "MODAL: удар по твёрдому телу",
-  "es": "MODAL: un golpe sobre un cuerpo sólido"
+  "es": "MODAL: un golpe sobre un cuerpo sólido",
+  "fr": "MODAL : un coup sur un corps solide",
+  "de": "MODAL: ein Schlag auf etwas Festes"
  },
  "size": [
   1000,
@@ -229,7 +231,9 @@
     "en": "out",
     "uk": "вихід",
     "ru": "выход",
-    "es": "salida"
+    "es": "salida",
+    "fr": "sortie",
+    "de": "Ausgang"
    },
    "size": 18
   },
@@ -302,7 +306,9 @@
     "en": "strike",
     "uk": "удар",
     "ru": "удар",
-    "es": "golpe"
+    "es": "golpe",
+    "fr": "coup",
+    "de": "Schlag"
    },
    "anchor": "middle",
    "in": "e",
@@ -316,7 +322,9 @@
     "en": "up to 24 ringing resonators",
     "uk": "до 24 резонаторів, що дзвенять",
     "ru": "до 24 звенящих резонаторов",
-    "es": "hasta 24 resonadores"
+    "es": "hasta 24 resonadores",
+    "fr": "jusqu'à 24 résonateurs",
+    "de": "bis zu 24 Resonatoren"
    },
    "anchor": "middle",
    "in": "r",

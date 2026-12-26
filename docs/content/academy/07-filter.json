@@ -162,6 +162,68 @@
    "mistakes": ["El bajo ha desaparecido: el corte está bajo y el tipo es `HP`, o al revés. Pon `TYPE` en `ACID` y abre el corte.", "El silbido de una resonancia alta suena más que el bombo. Baja la resonancia, no el volumen.", "Giras `ENV AMT` y no cambia nada: el filtro ya está abierto y no tiene adónde ir. Baja `CUTOFF`."],
    "more": ["Toca una apertura: empieza en 78 Hz y llega a 1,2 kHz en ocho compases. Así está hecha la última grabación.", "Haz lo mismo con el acorde de `S3` y el tipo `LADDER`.", "Pon `ENV AMT` a −20: las notas se abren tarde."],
    "takes": {"closed": "El filtro cerrado", "result": "Después de la lección", "sweep": "Ocho compases de apertura"}
+  },
+  "fr": {
+   "title": "Les bases du filtre",
+   "short": "Un potard qui ouvre et ferme le son, la résonance, six types et un mouvement sur chaque note.",
+   "goal": "Entendre ce que font la coupure, la résonance, le type de filtre et `ENV AMT`, et régler la basse pour ton beat.",
+   "lead": "Un filtre enlève au son une partie de ses fréquences. Ferme-le, et la basse est derrière un mur ; ouvre-le, et tu l'as en pleine figure. La moitié de la tension en techno, c'est une basse que quelqu'un ouvre lentement pendant huit mesures.",
+   "result": "La basse est plus ouverte et a du mordant : chaque note commence par un petit wah et s'assombrit aussitôt. Tu peux maintenant mener la coupure à la main, et ça, c'est déjà du live.",
+   "steps": {
+    "page": {"h": "Trouve le filtre", "t": "Lance le pattern, choisis la basse et appuie sur [[EDIT]] jusqu'à `FILTER`. La courbe à l'écran montre ce qui passe et ce qui ne passe pas."},
+    "cutoff": {
+     "h": "La coupure",
+     "t": "`CUTOFF` à 78 Hz : de la basse, il ne reste que le sub. Tourne à droite jusqu'à 1,8 kHz et elle ressort avec toute sa râpe. Pose-toi à 383 : il y a du corps et pas de souffle."
+    },
+    "resonance": {
+     "h": "La résonance",
+     "t": "`RESONANCE` soulève une bande étroite juste à la coupure. À 0, le filtre est doux et se remarque à peine ; à 80, il commence à couiner. 61 a du caractère et laisse tes oreilles tranquilles."
+    },
+    "type": {
+     "h": "Le type",
+     "t": "`LP` est transparent, `LADDER` rond et épais, `ACID` mord et sature avant les autres. Pour cette basse, garde `ACID`.",
+     "tip": "`HP` et `BP`, que tu viens de passer, enlèvent les graves. Pour une basse, c'est un piège ; pour un charleston, une trouvaille."
+    },
+    "env": {
+     "h": "Un mouvement sur chaque note",
+     "t": "`ENV AMT` attache le filtre à l'enveloppe. À 0, toutes les notes sont égales. À +33, le filtre s'ouvre un instant à chaque coup, et la basse a l'air de dire une syllabe."
+    },
+    "save": {"h": "Sauvegarde", "t": "Arrête et sauvegarde."}
+   },
+   "mistakes": ["La basse a disparu : la coupure est basse et le type est `HP`, ou l'inverse. Mets `TYPE` sur `ACID` et ouvre la coupure.", "Le sifflement d'une forte résonance passe au-dessus du kick. Baisse la résonance, pas le volume.", "Tu tournes `ENV AMT` et rien ne change : le filtre est déjà ouvert, il n'a nulle part où aller. Descends `CUTOFF`."],
+   "more": ["Joue une ouverture : pars de 78 Hz et arrive à 1,2 kHz en huit mesures. Le dernier enregistrement est fait comme ça.", "Fais la même chose à l'accord de `S3` avec le type `LADDER`.", "Mets `ENV AMT` à −20 : les notes s'ouvrent en retard."],
+   "takes": {"closed": "Le filtre fermé", "result": "Après la leçon", "sweep": "Huit mesures d'ouverture"}
+  },
+  "de": {
+   "title": "Filter: die Grundlagen",
+   "short": "Ein Regler, der einen Sound auf- und zumacht, Resonanz, sechs Typen und eine Bewegung auf jeder Note.",
+   "goal": "Hören, was Cutoff, Resonanz, Filtertyp und `ENV AMT` tun, und den Bass für deinen Beat einstellen.",
+   "lead": "Ein Filter nimmt einen Teil der Frequenzen aus dem Sound. Mach ihn zu, und der Bass spielt hinter einer Wand, mach ihn auf, und er steht dir direkt vor der Nase. Die halbe Spannung im Techno ist ein einziger Bass, den jemand acht Takte lang langsam aufdreht.",
+   "result": "Der Bass ist offener und hat eine Kante: Jede Note beginnt mit einem kurzen Wah und wird sofort dunkel. Den Cutoff kannst du jetzt mit der Hand fahren, und das ist schon Performance.",
+   "steps": {
+    "page": {"h": "Den Filter finden", "t": "Starte das Pattern, wähl den Bass und drück [[EDIT]], bis `FILTER` da ist. Die Kurve auf dem Display zeigt, was durchkommt."},
+    "cutoff": {
+     "h": "Cutoff",
+     "t": "`CUTOFF` bei 78 Hz: Vom Bass ist nur noch der Sub übrig. Dreh nach rechts bis 1,8 kHz, und er kommt mit all seinem Kratzen hervor. Bleib bei 383: Körper ist da, Zischen nicht."
+    },
+    "resonance": {
+     "h": "Resonanz",
+     "t": "`RESONANCE` hebt einen schmalen Streifen direkt am Cutoff an. Bei 0 ist der Filter weich und fällt kaum auf, bei 80 fängt er an zu quietschen. 61 hat Charakter und schont die Ohren."
+    },
+    "type": {
+     "h": "Typ",
+     "t": "`LP` ist durchsichtig, `LADDER` rund und dick, `ACID` beißt und übersteuert früher als die anderen. Für diesen Bass bleib bei `ACID`.",
+     "tip": "`HP` und `BP`, an denen du vorbeigedreht hast, nehmen die Tiefen weg. Für einen Bass ist das eine Falle, für eine Hi-Hat ein Glücksgriff."
+    },
+    "env": {
+     "h": "Eine Bewegung auf jeder Note",
+     "t": "`ENV AMT` hängt den Filter an die Hüllkurve. Bei 0 klingen alle Noten gleich. Bei +33 geht der Filter mit jedem Schlag kurz auf, und der Bass scheint eine Silbe zu sprechen."
+    },
+    "save": {"h": "Speichern", "t": "Stoppen und speichern."}
+   },
+   "mistakes": ["Der Bass ist weg: Der Cutoff steht tief und der Typ auf `HP`, oder umgekehrt. Dreh `TYPE` auf `ACID` und mach den Cutoff auf.", "Das Pfeifen der hohen Resonanz ist lauter als die Kick. Nimm Resonanz weg, nicht Lautstärke.", "Du drehst `ENV AMT`, und nichts ändert sich: Der Filter ist schon offen und kann nirgends mehr hin. Dreh `CUTOFF` herunter."],
+   "more": ["Spiel eine Filterfahrt: Fang bei 78 Hz an und sei nach acht Takten bei 1,2 kHz. So ist die letzte Aufnahme entstanden.", "Mach dasselbe mit dem Akkord auf `S3` und dem Typ `LADDER`.", "Stell `ENV AMT` auf −20: Die Noten gehen verspätet auf."],
+   "takes": {"closed": "Der Filter zu", "result": "Nach der Lektion", "sweep": "Acht Takte lang aufgedreht"}
   }
  }
 }

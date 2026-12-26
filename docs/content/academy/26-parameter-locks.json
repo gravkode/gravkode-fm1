@@ -227,6 +227,74 @@
     "Mantén [[SEQ]] y gira el `DECAY` del charles hasta `ALL DECAY 24`. Los cerrados quedan más secos y los abiertos siguen igual: el bloqueo de un paso manda sobre el de todos."
    ],
    "takes": {"result": "Con bloqueos", "flat": "Las mismas notas sin bloqueos"}
+  },
+  "fr": {
+   "title": "Verrous de paramètres",
+   "short": "Une seule note pour toute la mesure, et c'est le filtre qui chante : chaque pas tient son propre potard.",
+   "goal": "Verrouiller `CUTOFF`, `DECAY` et `SEND` sur quelques pas, poser un verrou là où il n'y a pas de note et entendre tout ce qu'une seule note sait faire.",
+   "lead": "D'habitude, un potard vaut pour toute la piste : tu le tournes et tout change. Un verrou (parameter lock) attache la position du potard à un seul pas. La basse joue toujours le même sol, et au pas quatre elle ouvre soudain la bouche. Personne ne remarquera que tu n'as que deux notes.",
+   "result": "La basse bourdonne sur une note, et on y entend un cri sur 4, 7 et 12 et un sifflement sur 10 et 15. Les charlestons claquent et, deux fois par mesure, ils soufflent, l'accord s'éclaircit en s'éteignant, et la dernière caisse claire s'envole dans la salle.",
+   "steps": {
+    "one": {
+     "h": "Une note",
+     "t": "Ajoute la basse `I MAIORSK` au beat de la première leçon. Un seul sol, sur tous les pas sans kick. Volume 82, `SEND` 0 : le grave n'a rien à faire dans la salle. Écoute : régulier, lourd, et ennuyeux au bout de deux mesures. La basse n'aura pas d'autres notes."
+    },
+    "cutoff": {
+     "h": "Une mélodie sortie du filtre",
+     "t": "La page `FILTER`. Mets d'abord `ENV AMT` à 0, sinon l'enveloppe ouvre chaque note toute seule et cache les verrous. La basse devient sourde. Maintiens maintenant 4, 7 et 12 ensemble et tourne [[K1]] jusqu'à `LOCK CUTOFF 1.0K`. Écoute deux mesures. Puis 10 et 15, jusqu'à `3.1K`. L'oreille entend trois voix différentes, alors que la note est la même."
+    },
+    "hats": {
+     "h": "Deux charlestons sur huit",
+     "t": "Sur [[D3]], maintiens 8 et 16 et tourne [[K2]] jusqu'à `LOCK DECAY 69`. Six charlestons claquent, deux soufflent plus longtemps et poussent le kick suivant. C'est toujours une seule piste."
+    },
+    "empty": {
+     "h": "Un verrou sans note",
+     "t": "Un accord de sol mineur sur toute la mesure, avec le filtre descendu à `CUTOFF` 290. Il n'y a pas de notes aux pas 5, 9 et 13, mais un verrou peut s'y tenir : 821, 2.3K, 6.6K. L'accord s'éteint et s'éclaircit en même temps, comme une porte qu'on ouvre en trois poussées."
+    },
+    "throw": {
+     "h": "Un lancer dans la salle",
+     "t": "Retire aussi le `SEND` du kick et de la caisse claire, et monte `HALL` à 35. Il ne reste dans la salle que l'accord et les charlestons. Maintiens maintenant le pas 13 de la caisse claire, appuie sur [[SEL]] sans relâcher et tourne [[K2]] jusqu'à 80. Une caisse claire par mesure s'envole dans la salle, l'autre reste juste devant toi.",
+     "tip": "Attrape le pas depuis une page du son. Au mixeur, les touches blanches coupent les pistes."
+    },
+    "save": {"h": "Sauvegarde", "t": "Les verrous vivent dans le pattern. Copie le pattern, et ils suivent."}
+   },
+   "mistakes": ["Toute la basse a changé, et l'écran affiche `CUTOFF` sans le mot `LOCK`. Tu as relâché le pas avant de tourner le potard.", "`LOCK NOT ON THIS PAGE` : les potards de `HALL`, de `MASTER` et des autres effets sont communs à tout le monde et ne se verrouillent pas. Ce que tu peux verrouiller, c'est le `SEND` de la piste.", "Il y a trop de verrous et la mélodie a de nouveau disparu. [[EDIT]] avec une touche blanche les enlève d'un pas : `LOCKS CLEARED 4`. Cinq accents par mesure, c'est déjà beaucoup."],
+   "more": ["Maintiens le pas 13 de l'accord avec [[EDIT]] et tourne [[K4]] jusqu'à `SLIDE 4`. Le filtre y glisse, au lieu d'être poussé d'un coup.", "Au pas 15 de la basse, tourne aussi `RESONANCE`, jusqu'à 71. Le sifflement devient insolent.", "Maintiens [[SEQ]] et tourne le `DECAY` du charleston jusqu'à `ALL DECAY 24`. Les charlestons fermés sont plus secs et les ouverts ne changent pas : le verrou d'un pas l'emporte sur le verrou de tous."],
+   "takes": {"result": "Avec verrous", "flat": "Les mêmes notes sans verrous"}
+  },
+  "de": {
+   "title": "Parameter-Locks",
+   "short": "Eine einzige Note für den ganzen Takt, und die Melodie singt der Filter: Jeder Step hält seinen eigenen Regler fest.",
+   "goal": "`CUTOFF`, `DECAY` und `SEND` auf einzelnen Steps locken, einen Lock dahin setzen, wo keine Note steht, und hören, was eine einzige Note alles kann.",
+   "lead": "Normalerweise gilt ein Regler für die ganze Spur: Du drehst, und alles ändert sich. Ein Parameter-Lock, kurz Lock, bindet die Stellung des Reglers an einen Step. Der Bass spielt dasselbe G, und auf Step vier reißt er plötzlich den Mund auf. Niemand wird merken, dass du nur zwei Noten hast.",
+   "result": "Der Bass brummt auf einer Note, und darin hörst du einen Ruf auf 4, 7 und 12 und ein Pfeifen auf 10 und 15. Die Hats klicken, zweimal pro Takt zischen sie, der Akkord wird heller, während er verklingt, und die letzte Snare fliegt davon in den Hall.",
+   "steps": {
+    "one": {
+     "h": "Eine Note",
+     "t": "Gib dem Beat aus Lektion eins den Bass `I MAIORSK` dazu. Ein einziges G, auf jedem Step ohne Kick. Lautstärke 82, `SEND` 0: Die Tiefen haben im Hall nichts verloren. Hör zu: gleichmäßig, schwer und nach zwei Takten langweilig. Mehr Noten bekommt der Bass nicht."
+    },
+    "cutoff": {
+     "h": "Eine Melodie aus dem Filter",
+     "t": "Die Seite `FILTER`. Stell zuerst `ENV AMT` auf 0, sonst öffnet die Hüllkurve jede Note von selbst und verdeckt die Locks. Der Bass wird dumpf. Jetzt halte 4, 7 und 12 zusammen und dreh [[K1]] auf `LOCK CUTOFF 1.0K`. Hör zwei Takte zu. Dann 10 und 15, auf `3.1K`. Das Ohr hört drei verschiedene Stimmen, dabei ist es immer dieselbe Note."
+    },
+    "hats": {
+     "h": "Zwei Hats von acht",
+     "t": "Auf [[D3]] hältst du 8 und 16 und drehst [[K2]] auf `LOCK DECAY 69`. Sechs Hats klicken, zwei zischen lange nach und schieben die nächste Kick an. Es ist immer noch eine Spur."
+    },
+    "empty": {
+     "h": "Ein Lock ohne Note",
+     "t": "Ein g-Moll-Akkord für den ganzen Takt, der Filter zugedreht auf `CUTOFF` 290. Auf den Steps 5, 9 und 13 stehen keine Noten, aber ein Lock darf dort stehen: 821, 2.3K, 6.6K. Der Akkord verklingt und wird dabei heller, wie eine Tür, die in drei Stößen aufgeht."
+    },
+    "throw": {
+     "h": "Ein Wurf in den Hall",
+     "t": "Nimm `SEND` auch bei Kick und Snare weg und dreh `HALL` auf 35. Im Hall bleiben der Akkord und die Hats. Jetzt halte Step 13 der Snare, drück dazu [[SEL]], ohne loszulassen, und dreh [[K2]] auf 80. Eine Snare pro Takt fliegt in den Hall, die andere bleibt direkt vor dir stehen.",
+     "tip": "Greif den Step von einer Klangseite aus. Im Mixer schalten die weißen Tasten Spuren stumm."
+    },
+    "save": {"h": "Speichern", "t": "Locks wohnen im Pattern. Kopierst du das Pattern, kommen sie mit."}
+   },
+   "mistakes": ["Der ganze Bass hat sich geändert, und auf dem Display steht `CUTOFF` ohne das Wort `LOCK`. Du hast den Step losgelassen, bevor du am Regler gedreht hast.", "`LOCK NOT ON THIS PAGE`: Die Regler von `HALL`, `MASTER` und den anderen Effekten gelten für alle Spuren gemeinsam und lassen sich nicht locken. Locken kannst du den `SEND` der Spur.", "Es sind zu viele Locks, und die Melodie ist wieder weg. [[EDIT]] mit einer weißen Taste nimmt sie vom Step: `LOCKS CLEARED 4`. Fünf Akzente im Takt sind schon viel."],
+   "more": ["Halte Step 13 des Akkords zusammen mit [[EDIT]] und dreh [[K4]] auf `SLIDE 4`. Statt des Stoßes gleitet der Filter jetzt dorthin.", "Dreh auf Step 15 des Basses auch `RESONANCE` hoch, bis 71. Das Pfeifen wird frech.", "Halte [[SEQ]] und dreh `DECAY` der Hat auf `ALL DECAY 24`. Die geschlossenen Hats werden trockener, die offenen bleiben: Ein Lock auf einem Step schlägt einen Lock auf allen."],
+   "takes": {"result": "Mit Locks", "flat": "Dieselben Noten ohne Locks"}
   }
  }
 }

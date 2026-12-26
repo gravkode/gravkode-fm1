@@ -3,7 +3,9 @@
   "en": "STRING: a strike runs round a string",
   "uk": "STRING: удар бігає по струні",
   "ru": "STRING: удар бежит по струне",
-  "es": "STRING: un golpe recorre la cuerda"
+  "es": "STRING: un golpe recorre la cuerda",
+  "fr": "STRING : un coup fait le tour d'une corde",
+  "de": "STRING: ein Anschlag läuft durch die Saite"
  },
  "size": [
   1000,
@@ -138,7 +140,9 @@
     "en": "delay as long as the note",
     "uk": "затримка завдовжки з ноту",
     "ru": "задержка длиной в ноту",
-    "es": "retardo del largo de la nota"
+    "es": "retardo del largo de la nota",
+    "fr": "délai aussi long que la note",
+    "de": "Delay so lang wie die Note"
    },
    "size": 18
   },
@@ -161,7 +165,9 @@
     "en": "out",
     "uk": "вихід",
     "ru": "выход",
-    "es": "salida"
+    "es": "salida",
+    "fr": "sortie",
+    "de": "Ausgang"
    },
    "size": 18
   },
@@ -255,7 +261,9 @@
     "en": "strike",
     "uk": "удар",
     "ru": "удар",
-    "es": "golpe"
+    "es": "golpe",
+    "fr": "coup",
+    "de": "Anschlag"
    },
    "anchor": "middle",
    "in": "e",
@@ -269,7 +277,9 @@
     "en": "loses highs each lap",
     "uk": "щоколо губить верхи",
     "ru": "каждый круг теряет верха",
-    "es": "pierde agudos cada vuelta"
+    "es": "pierde agudos cada vuelta",
+    "fr": "moins d'aigus à chaque tour",
+    "de": "verliert je Runde Höhen"
    },
    "anchor": "middle",
    "in": "m",

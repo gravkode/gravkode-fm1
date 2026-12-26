@@ -3,7 +3,9 @@
   "en": "WAVETABLE: a map of stored waves",
   "uk": "WAVETABLE: карта записаних хвиль",
   "ru": "WAVETABLE: карта записанных волн",
-  "es": "WAVETABLE: un mapa de ondas guardadas"
+  "es": "WAVETABLE: un mapa de ondas guardadas",
+  "fr": "WAVETABLE : une carte d'ondes en mémoire",
+  "de": "WAVETABLE: eine Karte gespeicherter Wellen"
  },
  "size": [
   1000,
@@ -820,7 +822,9 @@
     "en": "out",
     "uk": "вихід",
     "ru": "выход",
-    "es": "salida"
+    "es": "salida",
+    "fr": "sortie",
+    "de": "Ausgang"
    },
    "size": 18
   },
@@ -893,7 +897,9 @@
     "en": "the wave under the point",
     "uk": "хвиля під точкою",
     "ru": "волна под точкой",
-    "es": "la onda en ese punto"
+    "es": "la onda en ese punto",
+    "fr": "l'onde sous le point",
+    "de": "die Welle unter dem Punkt"
    },
    "anchor": "middle",
    "in": "w",
@@ -907,7 +913,9 @@
     "en": "8 × 8 waves, 8 banks",
     "uk": "8 × 8 хвиль, 8 банків",
     "ru": "8 × 8 волн, 8 банков",
-    "es": "8 × 8 ondas, 8 bancos"
+    "es": "8 × 8 ondas, 8 bancos",
+    "fr": "8 × 8 ondes, 8 banques",
+    "de": "8 × 8 Wellen, 8 Bänke"
    },
    "anchor": "middle",
    "in": "t",

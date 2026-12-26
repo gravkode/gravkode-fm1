@@ -207,6 +207,88 @@
    "mistakes": ["El breakdown sisea en vez de cantar: el patrón 9 comparte su `SOUND` con la canción, y el motor nuevo ha aparecido en todas partes.", "El drop ha salido flaco: `FILTER 24` se ha quedado en la página LIVE. Ponlo a cero a la vez que el primer bombo.", "El ruido salta en lugar de reptar: `SLIDE` está en `OFF`."],
    "more": ["En la subida gira también `SPACE` hasta 40 y devuélvelo en el drop.", "Sube una octava la nota del ruido, `NOTE G#4`: empezará más arriba y acabará más afilado.", "Dale al paso quince del redoble `RATCHET` `X8` y el final se pondrá nervioso de verdad."],
    "takes": {"full": "El redoble hasta el final", "gap": "Un tiempo vacío y un plato", "result": "Breakdown, subida, drop"}
+  },
+  "fr": {
+   "title": "Montée et drop",
+   "short": "Un roulement, un bruit, un temps vide et le coup : comment ramener le grave pour que toute la salle l'attende.",
+   "goal": "Monter une montée de quatre mesures et apprendre à jeter un morceau dans le drop sans presque rien ajouter au groove.",
+   "lead": "Le breakdown de la leçon 48 a enlevé le grave. Il faut maintenant promettre qu'il reviendra. Une montée marche quand une chose accélère, qu'une autre s'éclaircit, et que juste avant le coup tout se fige un instant. Le drop lui-même, c'est notre vieil ami le pattern 7 : ce qui le rend fort, c'est ce qui l'a précédé.",
+   "result": "Douze mesures : breakdown, montée, drop. Le mix enfle pendant la montée, s'effondre sur son dernier temps, puis le kick et le grondement reviennent d'un seul coup.",
+   "need": ["Les patterns 7 et 8 des leçons 46 et 48.", "Le pattern 9 libre."],
+   "steps": {
+    "copy": {
+     "h": "Une copie du breakdown",
+     "t": "Une montée pousse à partir d'un breakdown : copie donc le 8 dans le 9. La longue salle et le mixeur à part viennent avec. À la page PATTERN, donne aussi à la copie son propre `SOUND` : S1 va devenir du bruit, et dans le pattern 8 il doit rester un accord."
+    },
+    "roll": {
+     "h": "Un roulement en 16 pas",
+     "t": "`SPEED` 1/4 : un pas dure un temps, seize pas font donc les quatre mesures. Les huit premiers ont un coup chacun, discret, 45. Les quatre suivants en ont deux, `RATCHET` `X2`, 75. Les quatre derniers en ont quatre, à pleine force. Fais le pas une fois, copie-le avec [[OCT-]] et colle-le dans les autres avec [[OCT+]]. Le charleston s'en va, il ne ferait que brouiller le compte."
+    },
+    "riser": {
+     "h": "Un bruit qui s'ouvre",
+     "t": "Le moteur NOISE, `INIT` tout court. Verrouille `FILTER` à 15 sur le premier pas et à 100 sur le deuxième, puis étire le chemin entre les deux sur 13 pas avec `SLIDE`. Le bruit rampe d'un ronflement sourd jusqu'au sifflement, exactement le temps que dure le roulement."
+    },
+    "gap": {
+     "h": "Un temps vide",
+     "t": "Efface le dernier pas du roulement. Donne aussi `SPEED` 1/4 au stab : quatre grands coups pour toute la montée, et le dernier, le la, un temps avant la fin. Après lui, rien, seulement la queue de la salle. Un temps de silence pèse plus qu'un roulement de plus. Compare."
+    },
+    "crash": {
+     "h": "Un signe à l'entrée",
+     "t": "Pattern 7, le charleston ouvert, pas un. La condition `1ST` ne se déclenche que quand le pattern entre, et `DECAY` 100 change le charleston en cymbale. Le drop est marqué et le groove n'a pas bougé."
+    },
+    "fill": {
+     "h": "Une porte pour sortir du groove",
+     "t": "Le dernier kick de la mesure reçoit la condition `NOT FILL`, et le pas quinze de la caisse claire un roulement avec la condition `FILL`. Tant que tu maintiens [[SEL]], le kick saute un coup et la caisse claire crépite. Fais-le dans la dernière mesure avant le breakdown."
+    },
+    "hand": {
+     "h": "À la main",
+     "t": "La page LIVE, le potard `FILTER`. Breakdown, montée, et là, lentement jusqu'à 24 : tout ce qui se trouve sous 350 Hz environ s'efface, et le mix maigrit. Avec le premier kick, retour à zéro d'un coup. C'est le même groove qu'avant, mais après ça il paraît deux fois plus grand."
+    }
+   },
+   "mistakes": ["Le breakdown siffle au lieu de chanter : le pattern 9 partage son `SOUND` avec le morceau, et le nouveau moteur a débarqué partout.", "Le drop est sorti tout maigre : `FILTER 24` est encore là, à la page LIVE. Ramène-le à zéro en même temps que le premier kick.", "Le bruit saute au lieu de ramper : `SLIDE` est sur `OFF`."],
+   "more": ["Pendant la montée, tourne aussi `SPACE` jusqu'à 40, et ramène-le au drop.", "Monte la note du bruit d'une octave, `NOTE G#4` : il part plus haut et finit plus tranchant.", "Donne au pas quinze du roulement `RATCHET` `X8`, et la fin devient franchement nerveuse."],
+   "takes": {"full": "Le roulement jusqu'au bout", "gap": "Un temps vide et une cymbale", "result": "Breakdown, montée, drop"}
+  },
+  "de": {
+   "title": "Build-up und Drop",
+   "short": "Ein Wirbel, ein Rauschen, ein leerer Schlag und der Hit: wie du das Low End so zurückholst, dass der ganze Saal darauf wartet.",
+   "goal": "Einen Build-up über vier Takte bauen und lernen, einen Track in den Drop zu werfen, ohne dem Groove viel hinzuzufügen.",
+   "lead": "Der Breakdown aus Lektion 48 hat das Low End weggenommen. Jetzt müssen wir versprechen, dass es zurückkommt. Ein Build-up wirkt, wenn etwas schneller wird, etwas anderes heller, und direkt vor dem Hit alles kurz stillsteht. Der Drop selbst ist ein alter Bekannter, Pattern 7: Stark macht ihn das, was vorher war.",
+   "result": "Zwölf Takte: Breakdown, Build-up, Drop. Im Build-up schwillt der Mix an, auf dem letzten Schlag sackt er weg, und dann kommen Kick und Rumble mit einem einzigen Hit zurück.",
+   "need": ["Die Patterns 7 und 8 aus den Lektionen 46 und 48.", "Pattern 9 ist frei."],
+   "steps": {
+    "copy": {
+     "h": "Eine Kopie vom Breakdown",
+     "t": "Ein Build-up wächst aus dem Breakdown, also kopier die 8 in die 9. Der lange Hall und der eigene Mixer kommen mit. Auf der Seite PATTERN gibst du der Kopie auch einen eigenen `SOUND`: S1 wird gleich zu Rauschen, und in Pattern 8 soll es ein Akkord bleiben."
+    },
+    "roll": {
+     "h": "Ein Wirbel in 16 Steps",
+     "t": "`SPEED` 1/4: Ein Step dauert einen Schlag, sechzehn Steps sind also alle vier Takte. Die ersten acht haben je einen Hit, leise, 45. Die nächsten vier haben zwei, `RATCHET` `X2`, 75. Die letzten vier haben vier, mit voller Kraft. Bau den Step einmal, kopier ihn mit [[OCT-]] und füg ihn mit [[OCT+]] bei den anderen ein. Die Hat fliegt raus, sie würde nur beim Zählen stören."
+    },
+    "riser": {
+     "h": "Ein Rauschen, das aufgeht",
+     "t": "Die Engine NOISE, einfach `INIT`. Lock `FILTER` auf dem ersten Step auf 15 und auf dem zweiten auf 100, dann zieh den Weg dazwischen mit `SLIDE` über 13 Steps. Das Rauschen kriecht von einem dumpfen Brummen zu einem Zischen, genau so lange, wie der Wirbel dauert."
+    },
+    "gap": {
+     "h": "Ein leerer Schlag",
+     "t": "Lösch den letzten Step des Wirbels. Gib auch dem Stab `SPEED` 1/4: vier große Hits für den ganzen Build-up, und der letzte, das A, einen Schlag vor dem Ende. Danach nichts mehr, nur die Hallfahne. Ein Schlag Stille wiegt mehr als noch ein Wirbel. Vergleich die beiden."
+    },
+    "crash": {
+     "h": "Ein Zeichen am Eingang",
+     "t": "Pattern 7, die offene Hat, Step eins. Die Bedingung `1ST` greift nur, wenn das Pattern neu einsetzt, und `DECAY` 100 macht aus der Hat ein Becken. Der Drop ist markiert, und am Groove hat sich nichts geändert."
+    },
+    "fill": {
+     "h": "Eine Tür aus dem Groove",
+     "t": "Die letzte Kick des Takts bekommt die Bedingung `NOT FILL`, und auf Step fünfzehn der Snare kommt ein Wirbel mit der Bedingung `FILL`. Solange du [[SEL]] hältst, lässt die Kick einen Hit aus, und die Snare rattert. Mach das im letzten Takt vor dem Breakdown."
+    },
+    "hand": {
+     "h": "Von Hand",
+     "t": "Die Seite LIVE, der Regler `FILTER`. Breakdown, Build-up, und jetzt langsam hoch auf 24: Alles unter etwa 350 Hz verschwindet, und der Mix wird dünn. Mit der ersten Kick sofort zurück auf null. Es ist derselbe Groove wie vorher, aber nach so etwas wirkt er doppelt so groß."
+    }
+   },
+   "mistakes": ["Der Breakdown zischt, wo er singen soll: Pattern 9 teilt sich den `SOUND` mit dem Song, und die neue Engine ist überall aufgetaucht.", "Der Drop ist dünn geraten: Auf der Seite LIVE steht noch `FILTER 24`. Dreh ihn zusammen mit der ersten Kick auf null.", "Das Rauschen springt, statt zu kriechen: `SLIDE` steht auf `OFF`."],
+   "more": ["Dreh im Build-up auch `SPACE` auf 40 und nimm es beim Drop zurück.", "Leg die Note des Rauschens eine Oktave höher, `NOTE G#4`: Es fängt weiter oben an und endet schärfer.", "Gib Step fünfzehn des Wirbels `RATCHET` `X8`, und das Ende wird richtig nervös."],
+   "takes": {"full": "Der Wirbel bis zum Schluss", "gap": "Ein leerer Schlag und ein Becken", "result": "Breakdown, Build-up, Drop"}
   }
  }
 }

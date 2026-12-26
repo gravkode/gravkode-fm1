@@ -1,0 +1,157 @@
+{
+ "title": "Des villes qu'on entend",
+ "seo": "Des villes qu'on entend : Toretsk et les sons de Terykons",
+ "description": "L'auteur de Terykons vient de Toretsk, une ville que l'armée russe a détruite. Les sons du firmware portent les noms de villes de la région de Donetsk.",
+ "lead": "Je viens de Toretsk. L'armée russe a détruit ma ville. J'ai fait un instrument où elle continue de sonner.",
+ "hero_alt": "Toretsk vue du ciel : des immeubles vides et des rues sans toits sous la neige, une rangée de terrils blancs à l'horizon",
+ "hero_cap": "Toretsk, mars 2025. À l'horizon, les terrils.",
+ "arms": "Blason de Toretsk",
+ "arms_alt": "Le blason de Toretsk : un champ vert, un noir et un rouge, sur eux la fraise dorée d'une haveuse à charbon avec un marteau et un pic, et au-dessus de l'écu une couronne murale",
+ "photo": "Photo :",
+ "home": {
+  "h": "Toretsk",
+  "t": [
+   "Toretsk est bâtie sur le charbon. C'est ici, dans le ravin de Skeliouvata, qu'on l'a trouvé en 1721, et le bassin houiller du Donets a commencé là. Dès lors, la ville est descendue sous terre pour que d'autres aient chaud.",
+   "Au-dessus des rues, il y avait les chevalements, et derrière les rues, les terrils. Début 2022, environ trente et un mille personnes vivaient ici.",
+   "Puis la Russie a frappé les mines, l'hôpital, l'église, la caserne des pompiers, les maisons. La ville a été défendue pendant plus d'un an. Maintenant elle est en ruines, sous occupation."
+  ],
+  "big": "La maison où l'on pouvait revenir est restée dans la mémoire. Et dans cet instrument."
+ },
+ "years": [
+  {
+   "p": "mine",
+   "y": "2022",
+   "alt": "Une mine en feu : le chevalement devant les flammes, un sauveteur avec une lance à eau",
+   "cap": "Une mine, 27 juin."
+  },
+  {
+   "p": "blocks",
+   "y": "2023",
+   "alt": "Des immeubles de neuf niveaux aux étages effondrés, des tas de béton devant eux",
+   "cap": "Des immeubles d'habitation, 28 décembre."
+  },
+  {
+   "p": "hospital",
+   "y": "2024",
+   "alt": "Un hôpital de brique rouge incendié, sans toit",
+   "cap": "L'hôpital central, 15 juillet."
+  },
+  {
+   "p": "dawn",
+   "y": "2025",
+   "alt": "Le soleil se lève sur la ville détruite, de la fumée au-dessus d'un quartier",
+   "cap": "Matin sur Toretsk, janvier."
+  }
+ ],
+ "why": {
+  "h": "Pourquoi Terykons",
+  "t": [
+   "Un terykon, c'est un terril : la roche que des gens ont remontée avec le charbon et laissée en haut. Pour quelqu'un de passage, c'est un tas de pierres. Pour qui a grandi ici, c'est l'horizon. Ils sont toujours là, sur la première photo, blancs de neige.",
+   "Il y en a huit sur l'écran du FM-1, un par piste. Quand une piste sonne, son terril grandit et s'éclaire."
+  ],
+  "alt": "Huit terrils, dont un éclairé"
+ },
+ "names": {
+  "h": "Chaque son a sa ville",
+  "t": [
+   "Dans Terykons, {n_named} sons d'usine portent les noms de villes et de villages de la région de Donetsk. Seul `INIT` n'en a pas : c'est une page blanche pour un son à toi. Toretsk est la caisse claire, le coup bref et sec sur lequel tient le rythme.",
+   "Quelqu'un à Osaka ou à Berlin tourne un potard, `TORETSK` s'affiche à l'écran, et la ville est de nouveau appelée par son nom. Le vrai, l'ukrainien."
+  ]
+ },
+ "towns": [
+  {
+   "p": "kostia",
+   "s": "KOSTIANTYNIVKA",
+   "h": "Kostiantynivka",
+   "e": "verre",
+   "t": "Voisine de Toretsk et capitale du verre ukrainien : le son qui porte son nom est donc en verre, lui aussi. Début 2022, soixante-dix-huit mille personnes vivaient ici. La ville disparaît en ce moment même.",
+   "alt": "Du brouillard, des tas de béton et deux arbres calcinés là où il y avait des habitations",
+   "cap": "Avril 2026."
+  },
+  {
+   "p": "bakhmut",
+   "s": "BAKHMUT",
+   "h": "Bakhmout",
+   "e": "table d'ondes",
+   "t": "La ville du sel. Avant l'invasion à grande échelle, environ soixante-dix mille personnes vivaient ici. La Russie l'a détruite à quatre-vingts pour cent et a pris les ruines.",
+   "alt": "Vue d'en haut : d'un quartier d'immeubles, il reste des carcasses vides",
+   "cap": "Juin 2023."
+  },
+  {
+   "p": "avdiivka",
+   "s": "AVDIIVKA",
+   "h": "Avdiivka",
+   "e": "basse acid",
+   "t": "La ville de la cokerie, à treize kilomètres de Donetsk. Elle tenait depuis 2014. Occupée depuis le 17 février 2024.",
+   "alt": "Un ciel en feu au-dessus d'un bâtiment industriel sombre, du métal tordu sur le côté",
+   "cap": "Février 2024."
+  },
+  {
+   "p": "marinka",
+   "s": "MARINKA",
+   "h": "Marinka",
+   "e": "accord mineur",
+   "t": "La ville n'existe plus. Il reste son nom, les gens qui se souviennent d'elle, et cet accord.",
+   "alt": "Un bâtiment de plain-pied éventré, sans toit",
+   "cap": "Juin 2022."
+  },
+  {
+   "p": "mariupol",
+   "s": "MARIUPOL",
+   "h": "Marioupol",
+   "e": "FM, métal",
+   "t": "La ville de la mer et de l'acier. Au printemps 2022, la Russie l'a assiégée et l'a bombardée avec ses habitants.",
+   "alt": "Une avenue vide couverte de débris, des immeubles sombres",
+   "cap": "Le centre-ville, 12 mars 2022."
+  },
+  {
+   "p": "vuhledar",
+   "s": "VUHLEDAR",
+   "h": "Vouhledar",
+   "e": "bruit sombre",
+   "t": "Dans son nom, il y a le charbon et le don. On l'a construite en 1964 pour les mineurs. Les Russes y sont entrés le 1er octobre 2024, dans des ruines.",
+   "alt": "Deux immeubles de cinq niveaux incendiés sous un ciel sombre",
+   "cap": "Février 2024."
+  },
+  {
+   "p": "chasiv",
+   "s": "CHASIV YAR",
+   "h": "Tchassiv Yar",
+   "e": "table d'ondes",
+   "t": "Une petite ville sur des collines, à dix kilomètres de Bakhmout. Voilà tout ce qu'il en reste.",
+   "alt": "Vue d'en haut : d'un quartier entier, il reste des morceaux de murs",
+   "cap": "Juillet 2026."
+  }
+ ],
+ "wall": {
+  "h": "Un par un",
+  "t": "Voici les {n_places} noms que connaît l'instrument. Certains de ces lieux n'existent plus. Les noms restent."
+ },
+ "help": {
+  "h": "Nous n'oublions pas qui a fait cela",
+  "big": "Celui qui est venu en terre ukrainienne avec une arme y restera.",
+  "t": "Terykons est gratuit et le restera. Si tu l'aimes, remercie ceux qui tiennent la région de Donetsk : fais un don aux Forces armées ukrainiennes.",
+  "note": "Les liens mènent directement aux sites de ceux qui collectent. Terykons ne prend pas d'argent et ne gagne rien là-dessus.",
+  "photos": "L'auteur de chaque photo est nommé dessous. Les licences sont CC BY ; ici, les photos sont réduites, certaines sont recadrées, et l'insigne de la brigade a été enlevé du coin de la première."
+ },
+ "gives": [
+  {
+   "to": "https://savelife.in.ua/",
+   "h": "Come Back Alive",
+   "t": "Une fondation qui équipe l'armée depuis 2014 : drones, optiques, transmissions, formation.",
+   "at": "savelife.in.ua"
+  },
+  {
+   "to": "https://u24.gov.ua/donate",
+   "h": "UNITED24",
+   "t": "La plateforme de dons de l'État. Elle accepte les virements de l'étranger, et tu choisis à quoi sert l'argent.",
+   "at": "u24.gov.ua"
+  },
+  {
+   "to": "https://bank.gov.ua/en/about/support-the-armed-forces",
+   "h": "Compte de la Banque nationale",
+   "t": "Un compte spécial pour les Forces armées ukrainiennes, ses coordonnées sont sur le site de la Banque nationale.",
+   "at": "bank.gov.ua"
+  }
+ ]
+}

@@ -3,7 +3,9 @@
   "en": "Five shapes worth knowing",
   "uk": "П’ять форм, які варто знати",
   "ru": "Пять форм, которые стоит знать",
-  "es": "Cinco formas útiles"
+  "es": "Cinco formas útiles",
+  "fr": "Cinq formes à connaître",
+  "de": "Fünf nützliche Formen"
  },
  "size": [
   1000,
@@ -292,7 +294,9 @@
     "en": "pluck",
     "uk": "плак",
     "ru": "плак",
-    "es": "pluck"
+    "es": "pluck",
+    "fr": "pluck",
+    "de": "Pluck"
    },
    "size": 18,
    "bold": true,
@@ -313,7 +317,9 @@
     "en": "bass",
     "uk": "бас",
     "ru": "бас",
-    "es": "bajo"
+    "es": "bajo",
+    "fr": "basse",
+    "de": "Bass"
    },
    "size": 18,
    "bold": true,
@@ -334,7 +340,9 @@
     "en": "organ",
     "uk": "орган",
     "ru": "орган",
-    "es": "órgano"
+    "es": "órgano",
+    "fr": "orgue",
+    "de": "Orgel"
    },
    "size": 18,
    "bold": true,
@@ -355,7 +363,9 @@
     "en": "pad",
     "uk": "пад",
     "ru": "пэд",
-    "es": "pad"
+    "es": "pad",
+    "fr": "nappe",
+    "de": "Pad"
    },
    "size": 18,
    "bold": true,
@@ -376,7 +386,9 @@
     "en": "swell",
     "uk": "наплив",
     "ru": "наплыв",
-    "es": "swell"
+    "es": "swell",
+    "fr": "montée",
+    "de": "Swell"
    },
    "size": 18,
    "bold": true,
@@ -405,7 +417,9 @@
     "en": "bar: the key is held",
     "uk": "смужка: клавішу натиснуто",
     "ru": "полоска: клавиша нажата",
-    "es": "barra: tecla pulsada"
+    "es": "barra: tecla pulsada",
+    "fr": "barre : touche tenue",
+    "de": "Balken: Taste gehalten"
    },
    "size": 16,
    "bold": false,

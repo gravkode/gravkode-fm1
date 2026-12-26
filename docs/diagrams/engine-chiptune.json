@@ -3,7 +3,9 @@
   "en": "CHIPTUNE: a sound chip playing a chord",
   "uk": "CHIPTUNE: звуковий чип, що грає акорд",
   "ru": "CHIPTUNE: звуковой чип, играющий аккорд",
-  "es": "CHIPTUNE: un chip de sonido que toca un acorde"
+  "es": "CHIPTUNE: un chip de sonido que toca un acorde",
+  "fr": "CHIPTUNE : une puce sonore qui joue un accord",
+  "de": "CHIPTUNE: ein Soundchip spielt einen Akkord"
  },
  "size": [
   1000,
@@ -74,7 +76,9 @@
     "en": "4 notes: chord or arpeggio",
     "uk": "4 ноти: акорд чи арпеджіо",
     "ru": "4 ноты: аккорд или арпеджио",
-    "es": "4 notas: acorde o arpegio"
+    "es": "4 notas: acorde o arpegio",
+    "fr": "4 notes : accord ou arpège",
+    "de": "4 Noten: Akkord oder Arp"
    },
    "size": 18
   },
@@ -97,7 +101,9 @@
     "en": "out",
     "uk": "вихід",
     "ru": "выход",
-    "es": "salida"
+    "es": "salida",
+    "fr": "sortie",
+    "de": "Ausgang"
    },
    "size": 18
   },
@@ -183,7 +189,9 @@
     "en": "pulse waves",
     "uk": "імпульсні хвилі",
     "ru": "импульсные волны",
-    "es": "ondas de pulso"
+    "es": "ondas de pulso",
+    "fr": "ondes à impulsion",
+    "de": "Pulswellen"
    },
    "anchor": "middle",
    "in": "w",
@@ -197,7 +205,9 @@
     "en": "triangle bass: AUX MIX",
     "uk": "трикутний бас: AUX MIX",
     "ru": "треугольный бас: AUX MIX",
-    "es": "bajo triangular: AUX MIX"
+    "es": "bajo triangular: AUX MIX",
+    "fr": "basse triangle : AUX MIX",
+    "de": "Dreieck-Bass: AUX MIX"
    },
    "anchor": "middle",
    "in": "b",

@@ -3,7 +3,9 @@
   "en": "TERRAIN: a path round the hills",
   "uk": "TERRAIN: стежка довкола пагорбів",
   "ru": "TERRAIN: тропа вокруг холмов",
-  "es": "TERRAIN: un camino por las colinas"
+  "es": "TERRAIN: un camino por las colinas",
+  "fr": "TERRAIN : un chemin autour des collines",
+  "de": "TERRAIN: ein Weg um die Hügel"
  },
  "size": [
   1000,
@@ -757,7 +759,9 @@
     "en": "out",
     "uk": "вихід",
     "ru": "выход",
-    "es": "salida"
+    "es": "salida",
+    "fr": "sortie",
+    "de": "Ausgang"
    },
    "size": 18
   },
@@ -830,7 +834,9 @@
     "en": "path over the terrain",
     "uk": "шлях по рельєфу",
     "ru": "путь по рельефу",
-    "es": "camino sobre el terreno"
+    "es": "camino sobre el terreno",
+    "fr": "chemin sur le relief",
+    "de": "Weg übers Gelände"
    },
    "anchor": "middle",
    "in": "t",
@@ -844,7 +850,9 @@
     "en": "height is the wave",
     "uk": "висота і є хвиля",
     "ru": "высота и есть волна",
-    "es": "la altura es la onda"
+    "es": "la altura es la onda",
+    "fr": "l'altitude fait l'onde",
+    "de": "die Höhe ist die Welle"
    },
    "anchor": "middle",
    "in": "w",

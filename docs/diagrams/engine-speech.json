@@ -3,7 +3,9 @@
   "en": "SPEECH: a voice source and a mouth",
   "uk": "SPEECH: джерело голосу і рот",
   "ru": "SPEECH: источник голоса и рот",
-  "es": "SPEECH: una fuente de voz y una boca"
+  "es": "SPEECH: una fuente de voz y una boca",
+  "fr": "SPEECH : une source de voix et une bouche",
+  "de": "SPEECH: eine Stimmquelle und ein Mund"
  },
  "size": [
   1000,
@@ -171,7 +173,9 @@
     "en": "out",
     "uk": "вихід",
     "ru": "выход",
-    "es": "salida"
+    "es": "salida",
+    "fr": "sortie",
+    "de": "Ausgang"
    },
    "size": 18
   },
@@ -244,7 +248,9 @@
     "en": "voice source",
     "uk": "джерело голосу",
     "ru": "источник голоса",
-    "es": "fuente de voz"
+    "es": "fuente de voz",
+    "fr": "source de voix",
+    "de": "Stimmquelle"
    },
    "anchor": "middle",
    "in": "s",
@@ -258,7 +264,9 @@
     "en": "mouth: vowels, SAM, LPC, words",
     "uk": "рот: голосні, SAM, LPC, слова",
     "ru": "рот: гласные, SAM, LPC, слова",
-    "es": "boca: vocales, SAM, LPC, palabras"
+    "es": "boca: vocales, SAM, LPC, palabras",
+    "fr": "bouche : voyelles, SAM, LPC, mots",
+    "de": "Mund: Vokale, SAM, LPC, Wörter"
    },
    "anchor": "middle",
    "in": "f",

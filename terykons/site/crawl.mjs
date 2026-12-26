@@ -3,10 +3,10 @@
  * request that fails or goes to another host, a name for every button, link, field and picture, ids once, headings in order, a table's cells cells, contrast of text
  * on a plain ground (4.5, large 3), buttons at least 32 px high on a phone.
  *   python3 terykons/site/serve.py SITEDIR 8000   and in another terminal, a language at a time:
- *   node terykons/site/crawl.mjs http://localhost:8000 SITEDIR uk|en|ru|es                      (PAR=4 tabs; about 30 s a language) */
+ *   node terykons/site/crawl.mjs http://localhost:8000 SITEDIR uk|en|ru|es|fr|de                      (PAR=4 tabs; about 30 s a language) */
 import { spawn } from 'node:child_process'; import { mkdtempSync, rmSync, readdirSync, statSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path';
 const [base, dir, lang] = process.argv.slice(2);
-const pages = []; const walk = (d, p) => { for (const f of readdirSync(d)) { const q = join(d, f); if (statSync(q).isDirectory()) { if (p === '' && ['en','ru','es'].includes(f) && lang === 'uk') continue; walk(q, p + f + '/'); } else if (f === 'index.html') pages.push(p); } };
+const pages = []; const walk = (d, p) => { for (const f of readdirSync(d)) { const q = join(d, f); if (statSync(q).isDirectory()) { if (p === '' && ['en','ru','es','fr','de'].includes(f) && lang === 'uk') continue; walk(q, p + f + '/'); } else if (f === 'index.html') pages.push(p); } };
 walk(lang === 'uk' ? dir : join(dir, lang), lang === 'uk' ? '' : lang + '/');
 const tmp = mkdtempSync(tmpdir() + '/tkcrawl-');
 const ch = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new','--remote-debugging-port=0','--user-data-dir='+tmp,'--no-first-run','--mute-audio','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1','--lang='+lang,'about:blank'],{stdio:['ignore','ignore','pipe']});

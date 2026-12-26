@@ -219,6 +219,82 @@
     "Pasa el plato de `1ST` a `4:4` o a `1:8` y oye cómo cambia la longitud de la frase, aunque las notas sean las mismas."
    ],
    "takes": {"result": "Un compás que cuenta hasta ocho", "loop": "El mismo compás sin condiciones"}
+  },
+  "fr": {
+   "title": "Probabilités et conditions",
+   "short": "Une mesure qui vit comme huit : les pas comptent les tours, tirent à pile ou face ou ne jouent qu'une seule fois.",
+   "goal": "Prendre un break d'une mesure et en tirer une phrase de huit sans écrire une seule mesure de plus.",
+   "lead": "Quatre mesures identiques à la suite, et l'oreille quitte la pièce. Tu pourrais en écrire huit différentes. Ou dire à chaque pas quand jouer : une fois sur deux, à la quatrième, à la huitième, si la pièce tombe du bon côté. Il n'y a toujours qu'une seule mesure à éditer.",
+   "result": "Le break de la leçon précédente, sauf qu'il se souvient maintenant d'où il en est. La voix FM questionne dans la première mesure et répond dans la deuxième, une caisse claire ferme chaque quatrième, et une fois toutes les huit mesures la basse trébuche sur un demi-ton étranger. Les notes fantômes de l'enregistrement sont tombées comme ça une fois. Les tiennes tomberont autrement.",
+   "steps": {
+    "loop": {"h": "Quatre mesures identiques", "t": "Lance la lecture et écoute les quatre. C'est la même mesure, et quelque part dans la troisième tu cesses d'écouter."},
+    "pair": {
+     "h": "Question et réponse",
+     "t": "Sur la piste de basse, la voix FM est sur 6 et 14. Maintiens le pas et tourne [[ALGORITHM]] à droite : c'est là qu'on compte. Le pas six reçoit `1:2`, le pas quatorze `2:2`. Le premier chiffre dit à quel tour jouer, le deuxième combien de tours compter. La voix appelle maintenant depuis le début d'une mesure, puis depuis la fin de la suivante."
+    },
+    "kick": {
+     "h": "Un kick sur deux mesures",
+     "t": "Pareil avec les kicks. Le pas douze reçoit `2:2`, et un nouveau va sur 14 avec `1:2`. Dans les mesures impaires, il pousse vers la fin, dans les paires, il double au milieu."
+    },
+    "chance": {
+     "h": "Pile ou face",
+     "t": "À gauche se trouve le hasard. Que le charleston du 9 et la note fantôme du 16 jouent `60%` du temps, et les notes fantômes du 8 et du 10 `50%`. La pièce est relancée à chaque fois. Laisse la caisse claire et le kick tranquilles : un coup discret peut manquer, un coup fort, on l'attend."
+    },
+    "turn": {
+     "h": "Une virgule en fin de phrase",
+     "t": "[[D2]] est vide. Mets-y `C YALTA`, deux coups sur 15 et 16, tous deux en `4:4`. Pendant trois mesures, ils ne sont pas là, et à la quatrième ils disent : nouvelle phrase. `VOL` 55, pour qu'ils ne crient pas plus fort que la caisse claire principale."
+    },
+    "first": {
+     "h": "Une fois, en entrant",
+     "t": "La cymbale `I KAMIANKA` sur [[D4]], pas 1, `DECAY` 95 et la condition `1ST`. Elle frappe quand le pattern commence, puis ne dérange plus personne. Pour l'entendre, arrête et relance."
+    },
+    "eight": {
+     "h": "Une fois sur huit",
+     "t": "Le dernier pas de la basse : sol bémol, `8:8`. Un demi-ton au-dessus de la fondamentale, il n'a rien à faire en fa mineur, et c'est pour ça qu'il te ramène au pas un. L'attente est longue, et il surprend à chaque fois."
+    },
+    "save": {"h": "Sauvegarde", "t": "Les conditions sont écrites dans les pas. Le pattern fait toujours 16 pas."}
+   },
+   "mistakes": ["Tout joue une fois sur deux et le beat s'est effondré. Les conditions ont besoin d'un appui : le kick sur 1, 3 et 11 et la caisse claire sur 5 et 13 doivent toujours sonner.", "Tu as enlevé une condition avec [[EDIT]] et une touche blanche, et le son du pas est parti avec : `LOCKS CLEARED` emporte tout. Sur [[D1]], ramène plutôt [[ALGORITHM]] à `ALWAYS`.", "Tu n'entends pas `4:4`. Attends la quatrième mesure. Le compte part quand le pattern démarre, pas quand tu as tourné le potard."],
+   "more": ["Maintiens le pas 16 de [[D2]] avec [[EDIT]] et tourne [[K2]] jusqu'à `RATCHET X3`. La virgule devient un roulement.", "Descends le charleston du 15 à `30%`. Un son rare se remarque plus qu'un son fréquent.", "Passe la cymbale de `1ST` à `4:4` ou `1:8` et écoute changer la longueur de la phrase, alors que les notes sont les mêmes."],
+   "takes": {"result": "Une mesure qui compte jusqu'à huit", "loop": "La même mesure sans conditions"}
+  },
+  "de": {
+   "title": "Wahrscheinlichkeit und Bedingungen",
+   "short": "Ein Takt, der wie acht lebt: Steps zählen Runden, werfen eine Münze oder spielen nur ein einziges Mal.",
+   "goal": "Einen eintaktigen Break nehmen und daraus eine Phrase von acht Takten machen, ohne einen einzigen neuen Takt zu schreiben.",
+   "lead": "Vier gleiche Takte hintereinander, und das Ohr verlässt den Raum. Du könntest acht verschiedene schreiben. Oder du sagst jedem Step, wann er spielen soll: jedes zweite Mal, beim vierten, beim achten, wenn die Münze es will. Zu bearbeiten gibt es trotzdem nur einen Takt.",
+   "result": "Der Break aus der letzten Lektion, nur weiß er jetzt, wo er gerade ist. Die FM-Stimme fragt im ersten Takt und antwortet im zweiten, eine Snare schließt jeden vierten ab, und einmal in acht Takten stolpert der Bass über einen fremden Halbton. Die Ghost Notes in der Aufnahme sind einmal so gefallen. Bei dir fallen sie anders.",
+   "steps": {
+    "loop": {"h": "Vier gleiche Takte", "t": "Drück Play und hör dir alle vier an. Es ist derselbe Takt, und irgendwo im dritten hörst du nicht mehr hin."},
+    "pair": {
+     "h": "Frage und Antwort",
+     "t": "Auf der Bassspur steht die FM-Stimme auf 6 und 14. Halte den Step und dreh [[ALGORITHM]] nach rechts: Dort wird gezählt. Step sechs bekommt `1:2`, Step vierzehn `2:2`. Die erste Zahl sagt, in welcher Runde er spielt, die zweite, wie viele Runden gezählt werden. Jetzt ruft die Stimme einmal vorn im Takt und im nächsten hinten."
+    },
+    "kick": {
+     "h": "Eine Kick über zwei Takte",
+     "t": "Dasselbe mit den Kicks. Step zwölf bekommt `2:2`, eine neue kommt auf die 14 mit `1:2`. In ungeraden Takten schiebt sie gegen Ende, in geraden verdoppelt sie sich in der Mitte."
+    },
+    "chance": {
+     "h": "Die Münze",
+     "t": "Links liegt die Wahrscheinlichkeit. Lass die Hat auf 9 und die Ghost Note auf 16 in `60%` der Fälle spielen, die Ghost Notes auf 8 und 10 in `50%`. Die Münze fliegt jedes Mal neu. Snare und Kick lässt du in Ruhe: Ein leiser Hit darf ausbleiben, auf einen lauten wartet man."
+    },
+    "turn": {
+     "h": "Ein Komma am Ende der Phrase",
+     "t": "[[D2]] ist leer. Setz `C YALTA` darauf, zwei Hits auf 15 und 16, beide `4:4`. Drei Takte lang sind sie nicht da, im vierten sagen sie: Jetzt kommt ein neuer Satz. `VOL` 55, damit sie die Haupt-Snare nicht überschreien."
+    },
+    "first": {
+     "h": "Einmal, beim Reinkommen",
+     "t": "Das Becken `I KAMIANKA` auf [[D4]], Step 1, `DECAY` 95 und die Bedingung `1ST`. Es schlägt an, wenn das Pattern beginnt, und steht danach nicht mehr im Weg. Um es zu hören, halt an und starte neu."
+    },
+    "eight": {
+     "h": "Einmal in acht",
+     "t": "Der letzte Step des Basses: Ges, `8:8`. Es liegt einen Halbton über dem Grundton, in f-Moll hat es nichts zu suchen, und genau deshalb zieht es dich zurück auf Step eins. Man wartet lange darauf, und es überrascht jedes Mal."
+    },
+    "save": {"h": "Speichern", "t": "Die Bedingungen stehen in den Steps. Das Pattern ist immer noch 16 lang."}
+   },
+   "mistakes": ["Alles spielt nur jedes zweite Mal, und der Beat ist auseinandergefallen. Bedingungen brauchen etwas zum Anlehnen: Die Kick auf 1, 3 und 11 und die Snare auf 5 und 13 sollten immer kommen.", "Du hast eine Bedingung mit [[EDIT]] und einer weißen Taste entfernt, und der Sound des Steps ist gleich mit verschwunden: `LOCKS CLEARED` nimmt alles weg. Dreh auf [[D1]] lieber [[ALGORITHM]] zurück auf `ALWAYS`.", "Von `4:4` ist nichts zu hören. Warte bis zum vierten Takt. Gezählt wird ab dem Start des Patterns, egal wann du am Regler gedreht hast."],
+   "more": ["Halte Step 16 auf [[D2]] zusammen mit [[EDIT]] und dreh [[K2]] auf `RATCHET X3`. Aus dem Komma wird ein Wirbel.", "Nimm die Hat auf 15 runter auf `30%`. Ein seltener Klang fällt mehr auf als ein häufiger.", "Stell das Becken von `1ST` auf `4:4` oder `1:8` und hör, wie sich die Länge der Phrase ändert, obwohl die Noten dieselben sind."],
+   "takes": {"result": "Ein Takt, der bis acht zählt", "loop": "Derselbe Takt ohne Bedingungen"}
   }
  }
 }

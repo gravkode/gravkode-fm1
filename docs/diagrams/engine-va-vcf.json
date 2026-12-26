@@ -3,7 +3,9 @@
   "en": "VA VCF: a small synth inside the engine",
   "uk": "VA VCF: малий синтезатор усередині рушія",
   "ru": "VA VCF: малый синтезатор внутри движка",
-  "es": "VA VCF: un pequeño sintetizador dentro del motor"
+  "es": "VA VCF: un pequeño sintetizador dentro del motor",
+  "fr": "VA VCF : un petit synthé dans le moteur",
+  "de": "VA VCF: ein kleiner Synth in der Engine"
  },
  "size": [
   1000,
@@ -98,7 +100,9 @@
     "en": "then FILTER",
     "uk": "далі FILTER",
     "ru": "дальше FILTER",
-    "es": "luego FILTER"
+    "es": "luego FILTER",
+    "fr": "puis FILTER",
+    "de": "dann FILTER"
    },
    "size": 18
   },
@@ -171,7 +175,9 @@
     "en": "saw, square, pulse",
     "uk": "пилка, квадрат, імпульс",
     "ru": "пила, квадрат, импульс",
-    "es": "sierra, cuadrada, pulso"
+    "es": "sierra, cuadrada, pulso",
+    "fr": "scie, carré, impulsion",
+    "de": "Sägezahn, Rechteck, Puls"
    },
    "anchor": "middle",
    "in": "o",
@@ -185,7 +191,9 @@
     "en": "its own low-pass",
     "uk": "власний фільтр низів",
     "ru": "собственный фильтр низа",
-    "es": "su propio paso bajo"
+    "es": "su propio paso bajo",
+    "fr": "son propre passe-bas",
+    "de": "eigener Tiefpass"
    },
    "anchor": "middle",
    "in": "f",

@@ -1,0 +1,101 @@
+{
+ "title": "Comment se joue un pas",
+ "seo": "Comment le séquenceur du FM-1 joue un pas · Terykons",
+ "description": "Le séquenceur du FM-1 pas à pas : horloge, condition, verrous, ratchet, microtiming, arpège et sortie MIDI.",
+ "lead": "Un pas a l'air d'une petite lumière, et pourtant il répond à cinq questions. Appuie sur l'une d'elles et regarde comment.",
+ "jump": true,
+ "sections": [
+  {
+   "id": "step",
+   "short": "Le pas",
+   "h": "Cinq questions à un pas",
+   "b": [
+    {
+     "w": "stepflow"
+    }
+   ]
+  },
+  {
+   "id": "hands",
+   "look": "plain",
+   "short": "À la main",
+   "h": "Comment faire sur le FM-1",
+   "t": "Entre dans les pas avec [[SEQ]]. À partir de là, une main tient un pas et l'autre tourne.",
+   "b": [
+    {
+     "rows": [
+      [
+       "Je veux",
+       "Je fais"
+      ],
+      [
+       "Un autre son juste ici",
+       "Maintiens le pas et tourne n'importe quel potard d'une page de son : c'est un verrou (parameter lock)"
+      ],
+      [
+       "Un peu plus tôt ou plus tard",
+       "Maintiens le pas et [[EDIT]], tourne [[K1]] `MICRO`"
+      ],
+      [
+       "Un roulement",
+       "Pareil, [[K2]] `RATCHET` : X2, X3, X4, X6, X8"
+      ],
+      [
+       "Le jouer de temps en temps",
+       "Pareil, [[K3]] `COND` : un pourcentage, `1:2`, `1ST`, `FILL` et d'autres"
+      ],
+      [
+       "Un glissement",
+       "Pareil, [[K4]] `SLIDE` : en combien de pas le potard atteint la valeur verrouillée"
+      ],
+      [
+       "Une valeur pour tout le pattern",
+       "Maintiens [[SEQ]] et tourne le potard : un verrou sur tous les pas"
+      ]
+     ]
+    },
+    {
+     "pan": "sequencer"
+    }
+   ]
+  },
+  {
+   "id": "clock",
+   "short": "L'horloge",
+   "h": "D'où vient le tempo",
+   "t": "Un seul mène à la fois. Le FM-1 demande dans l'ordre et prend le premier qui répond.",
+   "b": [
+    {
+     "steps": [
+      "`LINK`, s'il est actif : le tempo de la session.",
+      "L'horloge MIDI, si `CLOCK` est sur `IN` ou `IN+OUT` et qu'une horloge arrive.",
+      "Son propre `TEMPO`, de 30 à 300 BPM."
+     ]
+    },
+    {
+     "say": "Ensuite, le tempo part vers chaque piste séparément : chacune a sa longueur (1–64 pas), sa vitesse et son swing. Une note passe par l'arpégiateur s'il est actif, sonne, puis sort en MIDI sur le canal de la piste. Les verrous ne sortent pas en CC."
+    },
+    {
+     "draw": "20-sequencer-midi"
+    },
+    {
+     "go": [
+      {
+       "to": "docs:steps",
+       "b": "Le séquenceur dans le manuel (en anglais)",
+       "main": true
+      },
+      {
+       "to": "docs:locks",
+       "b": "Plus sur les verrous (en anglais)"
+      },
+      {
+       "to": "song",
+       "b": "Ensuite : le morceau"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

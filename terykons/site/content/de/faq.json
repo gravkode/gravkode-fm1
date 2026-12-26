@@ -1,0 +1,161 @@
+{
+ "title": "Fragen und Antworten",
+ "seo": "Ist Terykons sicher für den FM-1? Fragen und Antworten",
+ "description": "Ist Terykons sicher, kommst du zur Original-Firmware zurück, was brauchst du zum Installieren, wie viele Stimmen gibt es, gibt es Samples?",
+ "lead": "Kurze Antworten auf das, was am häufigsten gefragt wird.",
+ "jump": true,
+ "sections": [
+  {
+   "id": "before",
+   "short": "Vor der Installation",
+   "h": "Vor der Installation",
+   "b": [
+    {
+     "qa": [
+      {
+       "id": "free",
+       "q": "Was kostet das?",
+       "a": [
+        "Nichts. Die Firmware ist offen, unter GPL-3.0, und der Quellcode liegt auf GitHub."
+       ]
+      },
+      {
+       "id": "risk",
+       "q": "Kann mein FM-1 dabei kaputtgehen?",
+       "a": [
+        "Inoffizielle Firmware spielst du immer auf eigenes Risiko auf, der Hersteller haftet nicht dafür. Der Bootloader des FM-1 bleibt, wo er ist, ein abgebrochenes Update lässt sich also wiederholen. Lass Strom und Kabel dran, solange geschrieben wird."
+       ]
+      },
+      {
+       "id": "stock",
+       "q": "Kann ich zur Original-Firmware zurück?",
+       "a": [
+        "Ja, über dieselbe [Installationsseite](install). Sichere vorher deine Patterns mit [Companion](companion): Die Original-Firmware kann sie nicht lesen."
+       ]
+      },
+      {
+       "id": "need",
+       "q": "Was brauche ich für die Installation?",
+       "a": [
+        "Einen Computer, Chrome oder Edge und ein USB-Kabel, das Daten überträgt und nicht nur lädt."
+       ]
+      },
+      {
+       "id": "newer",
+       "q": "Ich habe einen neueren FM-1. Geht das?",
+       "a": [
+        "Ja, ab Version 0.44.1. Ältere Versionen haben auf neueren Geräten keine Einstellungen gespeichert und blasse Farben gezeigt."
+       ]
+      },
+      {
+       "id": "update",
+       "q": "Löscht ein Update meine Patterns?",
+       "a": [
+        "Nein, bei einem Update von Terykons bleiben sie erhalten. Ein Backup schadet trotzdem nie: [Companion](companion) packt alles in eine Datei."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "playing",
+   "look": "plain",
+   "short": "Beim Spielen",
+   "h": "Beim Spielen",
+   "b": [
+    {
+     "qa": [
+      {
+       "id": "computer",
+       "q": "Brauche ich zum Spielen einen Computer?",
+       "a": [
+        "Nein. Du brauchst ihn zum Installieren, für Backups und zum Aufnehmen in eine DAW."
+       ]
+      },
+      {
+       "id": "voices",
+       "q": "Wie viele Töne klingen gleichzeitig?",
+       "a": [
+        "Vier Stimmen, die sich S1–S4 teilen, und je eine für die vier Drums. Verteilt werden die Stimmen auf der Seite [[GLO]]."
+       ]
+      },
+      {
+       "id": "samples",
+       "q": "Spielt es Samples ab?",
+       "a": [
+        "Nein. Jeder Klang, auch die Drums, entsteht in dem Moment, in dem er spielt. Ein eigenes WAV kannst du nicht laden."
+       ]
+      },
+      {
+       "id": "patterns",
+       "q": "Gehen auch mehr als 16 Patterns?",
+       "a": [
+        "Im Speicher des FM-1 nicht. Leg die übrigen mit [Companion](companion) als Dateien ab und hol sie zurück, wenn du sie brauchst."
+       ]
+      },
+      {
+       "id": "names",
+       "q": "Warum heißen die Sounds wie Städte?",
+       "a": [
+        "Es sind Städte und Dörfer der Region Donezk. Von dort kommt Terykons, genau wie die Halden auf dem Display."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "connecting",
+   "short": "Anschlüsse",
+   "h": "Anschlüsse",
+   "b": [
+    {
+     "qa": [
+      {
+       "id": "keyboard",
+       "q": "Kann ich ein USB-Keyboard direkt anschließen?",
+       "a": [
+        "Nein. Schließ das Keyboard an die Buchse MIDI IN an oder geh über einen Computer."
+       ]
+      },
+      {
+       "id": "bluetooth",
+       "q": "Kommt der Ton auf Bluetooth-Kopfhörer?",
+       "a": [
+        "Nein, über Bluetooth läuft nur MIDI: Noten, Clock und Steuerung. Der Ton kommt aus dem Lautsprecher, der Kopfhörerbuchse und über USB."
+       ]
+      },
+      {
+       "id": "midiout",
+       "q": "Gibt es einen MIDI-Ausgang?",
+       "a": [
+        "Über USB und Bluetooth ja. Die Buchse am Gehäuse ist nur ein Eingang."
+       ]
+      },
+      {
+       "id": "windows",
+       "q": "Läuft das mit Windows?",
+       "a": [
+        "USB-Audio, MIDI und Link halten sich an gängige Standards, getestet ist aber nur der Mac."
+       ]
+      }
+     ]
+    },
+    {
+     "go": [
+      {
+       "to": "trouble",
+       "b": "Wenn etwas hakt",
+       "main": true
+      },
+      {
+       "to": "docs",
+       "b": "Die ganze Dokumentation"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

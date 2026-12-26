@@ -180,6 +180,65 @@
    "mistakes": ["La grabación empezó en el paso uno y no en el tres: primero dos clics de [[SELECT]], luego la nota.", "La melodía suena una octava fuera: mira qué dice [[OCT-]]. Tiene que ser −1.", "Con el eco todo se ha emborronado. Revisa el `SEND` de `S2` y `D1`: los dos a cero."],
    "more": ["Cambia el último mi por re. La frase acaba en pregunta y no en respuesta.", "En la página `ECHO` pon `FEEDBACK` a 55: más repeticiones, y ya vas camino del dub.", "Mantén el paso del mi y baja [[K2]] a 60. Una cima floja suena más rara que una fuerte."],
    "takes": {"dry": "La melodía sin eco", "result": "Con eco y graves secos"}
+  },
+  "fr": {
+   "title": "Créer une mélodie",
+   "short": "Une mesure qui demande, une mesure qui répond, une poignée de notes et un écho qui joue la troisième voix.",
+   "goal": "Trouver une mélodie de deux mesures en la mineur, l'enregistrer et lui donner un écho sans toucher aux graves.",
+   "lead": "En techno, une mélodie, c'est quelques notes qui reviennent. Ici il y en a quatre : la, do, sol et mi. La première mesure pose une question et descend ; la deuxième commence pareil, mais monte. C'est pour ça que l'oreille prend les deux mesures pour une seule phrase.",
+   "result": "Une phrase courte et tranchante saute entre les kicks, et l'écho la répète en retard et remplit les trous. La basse et le kick restent secs.",
+   "steps": {
+    "sound": {
+     "h": "Une voix pour la mélodie",
+     "t": "Sur `S4`, il y a une corde, et là il faut quelque chose de plus méchant. `PHASE DIST` est un moteur dans l'esprit des synthés numériques des années quatre-vingt, et son `I SYDOROVE` coupe le mix comme une scie. Joue les blanches 3, 5, 6, 7, 9 : la, do, ré, mi, sol. Avec ces cinq notes, impossible de rater une mélodie.",
+     "tip": "L'octave est déjà à −1 : le FM-1 s'en souvient depuis la leçon sur la basse."
+    },
+    "length": {"h": "Deux mesures", "t": "Sur la page d'accueil, [[K3]] règle la longueur de la piste. Dans 32 pas, il y a la place pour une question et une réponse."},
+    "question": {"h": "La question", "t": "Il y a deux silences entre les notes, donc chacune tombe à un nouvel endroit par rapport au kick. La, la, do, la, sol : la ligne monte et retombe."},
+    "answer": {"h": "La réponse", "t": "Elle commence pareil et finit autrement : do, puis mi, la note la plus haute. Après, silence jusqu'au bout de la mesure, pour laisser à l'écho la place de tomber."},
+    "listen": {"h": "Regarde la phrase", "t": "Un deuxième appui sur [[SEQ]] dessine les notes selon leur hauteur, [[OCT-]] et [[OCT+]] tournent les mesures. La première vague retombe, la deuxième décolle."},
+    "mix": {"h": "Le niveau", "t": "Une mélodie se tient dans le beat, pas devant : `VOL` 70."},
+    "dry": {
+     "h": "Les graves restent secs",
+     "t": "`SEND` dit combien d'une piste part dans l'écho et la réverbe. À la base, c'est 100 % pour toutes. Un écho sur le kick et la basse réduit les graves en bouillie, donc pour eux c'est 0. Laisse les charlestons et la caisse claire : leurs répétitions ne font qu'ajouter du mouvement."
+    },
+    "echo": {"h": "L'écho", "t": "`ECHO` répète le son en rythme. `1/8.`, c'est trois doubles croches, le même écart qu'entre les notes de la mélodie : les répétitions tombent donc pile entre les coups."},
+    "save": {"h": "Sauvegarde", "t": "Arrête et sauvegarde."}
+   },
+   "mistakes": ["L'enregistrement a commencé au pas un au lieu du trois : d'abord deux crans de [[SELECT]], ensuite la note.", "La mélodie sonne décalée d'une octave : regarde ce que dit [[OCT-]]. Il faut −1.", "Avec l'écho, tout s'est mis à flotter. Vérifie `SEND` sur `S2` et `D1` : zéro pour les deux."],
+   "more": ["Remplace le dernier mi par un ré. La phrase finit sur une question au lieu d'une réponse.", "Sur la page `ECHO`, mets `FEEDBACK` à 55 : plus de répétitions, et te voilà en route vers le dub.", "Maintiens le pas du mi et descends [[K2]] à 60. Un sommet joué doucement est plus étrange qu'un sommet fort."],
+   "takes": {"dry": "La mélodie sans l'écho", "result": "Avec l'écho, les graves secs"}
+  },
+  "de": {
+   "title": "Eine Melodie bauen",
+   "short": "Ein Takt, der fragt, einer, der antwortet, eine Handvoll Noten und ein Echo, das die dritte Stimme spielt.",
+   "goal": "Eine zweitaktige Melodie in a-Moll erfinden, aufnehmen und ihr ein Echo geben, ohne die Tiefen anzurühren.",
+   "lead": "Im Techno ist eine Melodie ein paar Noten, die immer wiederkommen. Hier sind es vier: A, C, G und E. Der erste Takt fragt und sinkt, der zweite beginnt genauso und steigt stattdessen. Deshalb nimmt das Ohr die zwei Takte als eine Phrase.",
+   "result": "Eine kurze, scharfe Phrase springt zwischen den Kicks, das Echo wiederholt sie verspätet und füllt die Lücken. Bass und Kick bleiben trocken.",
+   "steps": {
+    "sound": {
+     "h": "Eine Stimme für die Melodie",
+     "t": "Auf `S4` liegt eine Saite, und hier braucht es etwas Böseres. `PHASE DIST` ist eine Engine nach Art der Digitalsynths aus den Achtzigern, und `I SYDOROVE` schneidet damit durch den Mix wie eine Säge. Spiel die weißen Tasten 3, 5, 6, 7, 9: A, C, D, E, G. Aus diesen fünf Tönen wird keine falsche Melodie.",
+     "tip": "Die Oktave steht schon auf −1: Der FM-1 hat sie sich aus der Bass-Lektion gemerkt."
+    },
+    "length": {"h": "Zwei Takte", "t": "Auf der Startseite ist [[K3]] die Länge der Spur. In 32 Steps passen eine Frage und eine Antwort."},
+    "question": {"h": "Die Frage", "t": "Zwischen den Noten liegen je zwei Pausen, so landet jede an einer anderen Stelle zur Kick. A, A, C, A, G: Die Linie steigt und fällt."},
+    "answer": {"h": "Die Antwort", "t": "Sie beginnt gleich und endet anders: C, dann E, die höchste Note. Danach ist Stille bis zum Ende des Takts, da hinein fällt das Echo."},
+    "listen": {"h": "Schau dir die Phrase an", "t": "Der zweite Druck auf [[SEQ]] zeichnet die Noten nach Tonhöhe, [[OCT-]] und [[OCT+]] blättern durch die Takte. Die erste Welle fällt, die zweite hebt ab."},
+    "mix": {"h": "Der Pegel", "t": "Eine Melodie sitzt im Beat und steht nicht davor: `VOL` 70."},
+    "dry": {
+     "h": "Die Tiefen bleiben trocken",
+     "t": "`SEND` sagt, wie viel von einer Spur in Echo und Hall geht. Ab Werk sind es überall 100 %. Ein Echo auf Kick und Bass macht aus den Tiefen Brei, also bekommen die beiden 0. Hats und Snare lässt du: Ihre Wiederholungen bringen nur Bewegung."
+    },
+    "echo": {
+     "h": "Das Echo",
+     "t": "`ECHO` wiederholt den Sound im Tempo. `1/8.` sind drei Sechzehntel, derselbe Abstand wie zwischen den Noten der Melodie, also fallen die Wiederholungen genau zwischen die Schläge."
+    },
+    "save": {"h": "Speichern", "t": "Stoppen und speichern."}
+   },
+   "mistakes": ["Die Aufnahme begann auf Step eins statt auf Step drei: erst zwei Klicks mit [[SELECT]], dann die Note.", "Die Melodie klingt eine Oktave daneben: Schau, was [[OCT-]] anzeigt. Es soll −1 sein.", "Nach dem Echo verschwimmt alles. Prüf `SEND` auf `S2` und `D1`: Beide sollen auf null stehen."],
+   "more": ["Tausch das letzte E gegen D. Die Phrase endet mit einer Frage statt mit einer Antwort.", "Stell auf der Seite `ECHO` `FEEDBACK` auf 55: mehr Wiederholungen, und du bist auf dem Weg zum Dub.", "Halte den Step mit dem E und dreh [[K2]] auf 60 herunter. Ein leiser Höhepunkt klingt seltsamer als ein lauter."],
+   "takes": {"dry": "Die Melodie ohne Echo", "result": "Mit Echo, die Tiefen trocken"}
   }
  }
 }

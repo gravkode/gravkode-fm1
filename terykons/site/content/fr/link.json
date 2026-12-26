@@ -1,0 +1,237 @@
+{
+ "title": "Ableton Link sur le FM-1",
+ "seo": "Ableton Link sur le M-VAVE FM-1 : USB et Wi-Fi · Terykons",
+ "description": "Un même tempo et un même départ pour le FM-1, Ableton Live, les applis du téléphone et d'autres FM-1 : par le câble, le routeur ou le réseau du FM-1.",
+ "lead": "Link garde tout le monde dans le même rythme : tempo, temps, départ et arrêt. Personne n'est le maître et chacun peut changer le tempo. Link ne transporte pas de son ; chacun joue le sien.",
+ "jump": true,
+ "sections": [
+  {
+   "id": "ways",
+   "short": "Trois façons",
+   "h": "Choisis ta façon",
+   "b": [
+    {
+     "w": "net"
+    }
+   ]
+  },
+  {
+   "id": "quick",
+   "look": "plain",
+   "short": "Démarrage rapide",
+   "h": "Démarrage rapide : un câble et Live",
+   "t": "Cinq minutes, sans réseau ni mot de passe.",
+   "b": [
+    {
+     "left": {
+      "steps": [
+       "Branche le FM-1 à l'ordinateur avec un câble USB.",
+       "Appuie sur [[GLO]] jusqu'à ce que `LINK` s'allume en haut. [[K1]] à droite : `ON`. Laisse [[K2]] sur `USB CABLE`.",
+       "Attends 10 à 20 secondes : la première fois, l'ordinateur donne une adresse au FM-1.",
+       "Dans Live, clique sur **Link** en haut à gauche. Sur le FM-1, `ALONE` devient `1 PEER`.",
+       "Appuie sur [[PLAY]]. Le FM-1 attend la mesure et lance tout le monde."
+      ]
+     },
+     "right": {
+      "shot": "link | La page LINK : Link actif, par le câble",
+      "tip": {
+       "h": "Active-le avant d'enregistrer",
+       "t": "Quand Link par câble s'active ou se coupe, l'USB se reconnecte pendant une seconde environ. Fais-le avant de lancer l'enregistrement dans la DAW."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "live",
+   "short": "Ableton Live",
+   "h": "Régler Ableton Live",
+   "b": [
+    {
+     "steps": [
+      "Ouvre les réglages, Link, Tempo & MIDI (Link/MIDI dans les versions plus anciennes).",
+      "Active **Afficher le bouton Link** (Show Link Toggle) : le bouton apparaît à côté du tempo.",
+      "Active **Start Stop Sync** pour partager le départ et l'arrêt. Sans lui, seuls le tempo et les temps sont communs.",
+      "Si le pare-feu de l'ordinateur pose une question sur Live, autorise-le."
+     ]
+    },
+    {
+     "say": "Le tempo se tourne des deux côtés : `TEMPO` sur le FM-1, ou Live. Le FM-1 avance par nombres entiers ; un tempo à virgule venu de Live joue juste, même si l'écran l'arrondit."
+    }
+   ]
+  },
+  {
+   "id": "cable",
+   "look": "plain",
+   "short": "Câble",
+   "h": "Par le câble : USB CABLE",
+   "t": "Le plus simple et le plus stable pour un seul ordinateur.",
+   "b": [
+    {
+     "ticks": [
+      "À côté du son et du MIDI, l'ordinateur voit un adaptateur réseau. Rien à installer sur Mac ; les autres systèmes n'ont pas encore été testés.",
+      "L'audio USB passe par le même câble : dix canaux vers la DAW."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "router",
+   "short": "Routeur",
+   "h": "Par un routeur : WI-FI",
+   "t": "Pour un téléphone, une tablette et plusieurs ordinateurs à la maison. Il suffit de donner le réseau au FM-1 une fois.",
+   "b": [
+    {
+     "steps": [
+      "Branche le FM-1 à un ordinateur et ouvre la [page Wi-Fi](wifi) dans Chrome ou Edge.",
+      "Choisis ton réseau et tape son mot de passe. Il passe par le câble et ne va qu'au FM-1.",
+      "Sur la page `LINK`, tourne [[K2]] sur `WI-FI`. Le câble ne sert plus.",
+      "Active Link dans l'appli du téléphone ou dans Live."
+     ]
+    },
+    {
+     "say": "Le FM-1 n'entend que les réseaux à 2,4 GHz et en retient jusqu'à quatre. Il garde une clé tirée du mot de passe, pas le mot de passe."
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "look": "plain",
+   "short": "Son réseau",
+   "h": "Sans routeur : OWN WI-FI",
+   "t": "Le FM-1 devient le point d'accès. Ce qu'il faut dehors ou dans un club.",
+   "b": [
+    {
+     "left": {
+      "steps": [
+       "Sur la page `LINK`, tourne [[K2]] sur `OWN WI-FI`.",
+       "L'écran affiche le nom du réseau, FM1- et quatre caractères, et son mot de passe.",
+       "Rejoins-le depuis le téléphone, l'ordinateur ou un deuxième FM-1.",
+       "Active Link dans les applis."
+      ]
+     },
+     "right": {
+      "shot": "link-own | La page LINK avec le réseau du FM-1",
+      "say": "Jusqu'à quatre appareils. Ce réseau n'a pas Internet et le téléphone peut te prévenir : reste connecté."
+     }
+    }
+   ]
+  },
+  {
+   "id": "several",
+   "short": "Plusieurs FM-1",
+   "h": "Plusieurs FM-1 ensemble",
+   "b": [
+    {
+     "ticks": [
+      "Avec un routeur : donne à chacun le même réseau sur la page Wi-Fi, et ils se trouvent.",
+      "Sans routeur : l'un d'eux crée `OWN WI-FI`, et tu donnes son réseau aux autres sur la page Wi-Fi. Ensuite, ils le rejoignent tout seuls.",
+      "L'écran compte les autres : `1 PEER`, `2 PEERS`, jusqu'à huit."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "audio",
+   "look": "plain",
+   "short": "Avec l'audio USB",
+   "h": "Link et l'audio USB ensemble",
+   "t": "Deux choses différentes qui, réunies, font un studio : Link pose les patterns sur la grille de Live, l'audio USB les enregistre sur des pistes.",
+   "b": [
+    {
+     "steps": [
+      "Active `LINK` par `USB CABLE` et attends `1 PEER`.",
+      "Dans Live, choisis l'entrée Terykons FM-1 comme l'explique la page [Audio USB](usb#live).",
+      "Lance l'enregistrement dans Live : le FM-1 entre avec lui, sur la mesure."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "faq",
+   "short": "Questions",
+   "h": "Les questions qui reviennent",
+   "b": [
+    {
+     "qa": [
+      {
+       "id": "faq-sound",
+       "q": "Link transporte-t-il le son ?",
+       "a": "Non. Link transporte le tempo, les temps, le départ et l'arrêt. Le son du FM-1 arrive à l'ordinateur par le câble USB ; aucun son ne passe par le Wi-Fi ou le Bluetooth."
+      },
+      {
+       "id": "faq-wait",
+       "q": "Pourquoi PLAY attend-il ?",
+       "a": "S'il y a du monde dans la session, le FM-1 attend la mesure et affiche `PLAY AT THE BAR`. Seul, il démarre tout de suite. Un deuxième appui avant la mesure annule le départ."
+      },
+      {
+       "id": "faq-clock",
+       "q": "Et l'horloge MIDI ?",
+       "a": "Tant que Link est actif, une horloge entrante ne mène pas le FM-1. L'horloge sortante continue, au tempo de la session : le FM-1 peut donc entraîner des machines plus anciennes."
+      },
+      {
+       "id": "faq-bt",
+       "q": "Link marche-t-il en Bluetooth ?",
+       "a": "Non, le Bluetooth du FM-1 ne transporte que le MIDI. Pour Link, il y a le câble, le Wi-Fi d'un routeur et le réseau du FM-1."
+      },
+      {
+       "id": "faq-lost",
+       "q": "Et si le réseau tombe au milieu d'un live ?",
+       "a": "Le FM-1 continue de jouer au tempo qu'il avait et revient dans la session quand le réseau est de retour."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trouble",
+   "look": "plain",
+   "short": "Diagnostic",
+   "h": "Si ça ne se connecte pas",
+   "b": [
+    {
+     "rows": [
+      [
+       "À l'écran",
+       "Ce que ça veut dire",
+       "Que faire"
+      ],
+      [
+       "`CONNECTING`",
+       "Le réseau se met encore en place",
+       "Par le câble, attends jusqu'à 20 secondes. En Wi-Fi, vérifie le mot de passe sur la [page Wi-Fi](wifi)."
+      ],
+      [
+       "`ALONE`",
+       "Le réseau est là, mais on ne voit personne d'autre",
+       "Active Link dans Live ou dans l'appli, autorise Live dans le pare-feu, mets tout le monde sur le même réseau. Les réseaux invités isolent souvent les appareils."
+      ],
+      [
+       "le réseau est introuvable",
+       "C'est un réseau à 5 GHz, ou il est trop loin",
+       "Active le 2,4 GHz sur le routeur ou rapproche-toi."
+      ],
+      [
+       "`1 PEER`",
+       "Connecté, mais le départ n'est pas commun",
+       "Active Start Stop Sync dans Live ou dans l'appli."
+      ]
+     ]
+    },
+    {
+     "go": [
+      {
+       "to": "wifi",
+       "b": "La page Wi-Fi",
+       "main": true
+      },
+      {
+       "to": "trouble",
+       "b": "D'autres soucis"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

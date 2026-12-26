@@ -170,6 +170,79 @@
    "mistakes": ["Oyes la sala como si fuera un instrumento más. Hay demasiada: `AMOUNT` 40 y escucha otra vez.", "El acorde se ha ahogado. No lo subas, quítale `SEND`: 30.", "Giras `AMOUNT` por encima de 60 y no cambia nada. Ahí casi ha tocado techo, a partir de ese punto mandan los `SEND`."],
    "more": ["Prueba a ensuciar en la página `TAPE`: `QUALITY` `DIRTY`. La cola se oscurece y empieza a flotar como un casete viejo.", "Al final de un tema sube `TIME` a 100: la cola casi no muere. Luego vuelve a 40.", "Lanza también a la sala la última nota de la campana: un bloqueo de `SEND` a 100 en el paso 14."],
    "takes": {"before": "Sala en todo", "result": "Sala donde hace falta"}
+  },
+  "fr": {
+   "title": "Une réverbe sans bouillie",
+   "short": "D'abord on noie tout le mix dans une grande salle. Cinq décisions plus tard, la salle est toujours grande et les coups sont à nouveau secs et nets.",
+   "goal": "Faire un grand espace qu'on entend entre les coups et pas à leur place, et y lancer un seul coup.",
+   "lead": "La réverbe sur un seul son est toujours belle. Sur six à la fois, elle bouche tous les trous, et ce sont les trous qui font le rythme. On prend le mix de la leçon 34 et on fait ce que tout le monde fait : plus de salle, partout. Puis on enlève ce qui est de trop, une chose après l'autre.",
+   "result": "La salle est plus longue que dans la leçon 34, et il n'y a pas de bouillie. Dans le mix gâché, au-dessus de 400 Hz, le son ne baissait que de 8 dB entre les coups, maintenant c'est plus de 15. Et la plus grande salle revient à un seul coup toutes les deux mesures : c'est pour ça qu'on le remarque.",
+   "steps": {
+    "mud": {
+     "h": "De la salle partout",
+     "t": "La basse, le kick et la caisse claire vont dans la salle à 100, comme sur un FM-1 neuf. `AMOUNT` 70, un long `TIME` de 80 et un `TONE` brillant de 90. Pendant deux secondes, c'est le grand luxe. Puis cherche les trous à l'oreille : il n'en reste plus."
+    },
+    "low": {
+     "h": "Le grave hors de la salle",
+     "t": "`SEND` revient à 0 pour le kick et la basse. Leurs queues traînaient sous chaque kick suivant : les crêtes du grave baissent aussitôt de 2,5 dB. Cette règle ne connaît pas d'exception, sauf si tu fais de l'ambient."
+    },
+    "time": {
+     "h": "La durée vient du tempo",
+     "t": "À 130 BPM, il y a moins d'une seconde entre deux caisses claires. Avec `TIME` 80, la queue ne tombe que de 8 dB dans ce temps et le nouveau coup atterrit sur l'ancien. `TIME` 40 a le temps de tomber de 20 : chaque caisse claire frappe dans l'air propre."
+    },
+    "tone": {
+     "h": "Une queue plus sombre",
+     "t": "`TONE` 35. Une queue brillante siffle là où vit le charleston, et ils se disputent. Une queue sombre se cache derrière le mix : on entend l'espace, pas la salle."
+    },
+    "share": {
+     "h": "Combien pour qui",
+     "t": "70 au lieu de 100 pour l'accord et la cloche. Ils tiennent l'arrière-plan de toute façon, et il y a maintenant plus d'air autour d'eux. Tous les invités n'ont pas droit à la salle entière."
+    },
+    "throw": {
+     "h": "Un coup dans la cathédrale",
+     "t": "La caisse claire prend `SEND` 10, presque sec, et `VOL` 62. Double maintenant sa piste à 32 pas et, sur la deuxième page, maintiens le pas 13, appuie sur [[SEL]] sans relâcher et monte `SEND` à 100. Une fois toutes les deux mesures, un coup s'envole dans la salle, et les autres ne bougent pas.",
+     "tip": "C'est un verrou : une valeur pour un seul pas. Il fait plus d'effet que n'importe quelle salle sur tout le mix, parce qu'il y a à côté de quoi comparer."
+    },
+    "save": {"h": "Arrête et sauvegarde", "t": "Écoute la queue se consumer après l'arrêt : régulière, sombre, sans ronflement en bas. Sauvegarde."}
+   },
+   "mistakes": ["Tu entends la salle comme un instrument à part. Il y en a trop : `AMOUNT` 40, et réécoute.", "L'accord s'est noyé. Ne le monte pas, enlève-lui un peu de `SEND` : 30.", "Tu tournes `AMOUNT` au-delà de 60 et rien ne change. Là, il touche presque le plafond ; ensuite, tout se joue avec les `SEND`."],
+   "more": ["Essaie un peu de saleté à la page `TAPE` : `QUALITY` `DIRTY`. La queue s'assombrit et se met à flotter comme une vieille cassette.", "À la fin d'un morceau, monte `TIME` à 100 : la queue ne meurt presque plus. Puis reviens à 40.", "Lance aussi la dernière note de la cloche dans la salle : un verrou `SEND` à 100 sur le pas 14."],
+   "takes": {"before": "De la salle partout", "result": "De la salle où il en faut"}
+  },
+  "de": {
+   "title": "Hall ohne Matsch",
+   "short": "Erst ertränken wir den ganzen Mix in einem großen Hall. Fünf Entscheidungen später ist der Hall immer noch groß, und die Hits sind wieder trocken und klar.",
+   "goal": "Einen großen Raum bauen, der zwischen den Hits zu hören ist und sie nicht zudeckt, und einen einzigen Hit hineinwerfen.",
+   "lead": "Hall auf einem Klang ist immer schön. Auf sechs zugleich stopft er jede Lücke zu, und die Lücken machen den Rhythmus. Wir nehmen den Mix aus Lektion 34 und tun, was alle tun: mehr Hall, auf alles. Dann nehmen wir weg, was keiner braucht, eins nach dem anderen.",
+   "result": "Der Hall ist länger als in Lektion 34, und Matsch gibt es keinen. Im verdorbenen Mix wurde es oberhalb von 400 Hz zwischen den Hits nur 8 dB leiser, jetzt sind es mehr als 15. Und den größten Hall bekommt ein einziger Hit in zwei Takten, darum fällt er dir auf.",
+   "steps": {
+    "mud": {
+     "h": "Hall auf alles",
+     "t": "Bass, Kick und Snare gehen mit 100 in den Hall, wie bei einem neuen FM-1. `AMOUNT` 70, ein langes `TIME` von 80 und ein helles `TONE` von 90. Zwei Sekunden lang fühlt sich das nach Luxus an. Dann such die Lücken: Es gibt keine mehr."
+    },
+    "low": {
+     "h": "Die Tiefen raus aus dem Hall",
+     "t": "`SEND` für Kick und Bass zurück auf 0. Ihre Hallfahnen lagen unter jeder folgenden Kick, darum fallen die Spitzen im Low End sofort um 2,5 dB. Von dieser Regel gibt es keine Ausnahme, es sei denn, du machst Ambient."
+    },
+    "time": {
+     "h": "Länge nach Tempo",
+     "t": "Bei 130 BPM liegt zwischen zwei Snares weniger als eine Sekunde. Mit `TIME` 80 fällt die Hallfahne in dieser Zeit nur um 8 dB, und der neue Hit landet auf dem alten. Mit `TIME` 40 schafft sie 20: Jede Snare schlägt in saubere Luft."
+    },
+    "tone": {
+     "h": "Eine dunklere Hallfahne",
+     "t": "`TONE` 35. Eine helle Hallfahne zischt da, wo die Hat wohnt, und die beiden streiten sich. Eine dunkle versteckt sich hinter dem Mix: Du hörst den Raum, den Hall selbst aber nicht."
+    },
+    "share": {"h": "Wie viel für wen", "t": "70 statt 100 für Akkord und Glocke. Den Hintergrund halten sie auch so, und jetzt ist mehr Luft um sie herum. Nicht jeder Gast bekommt den ganzen Saal."},
+    "throw": {
+     "h": "Ein Hit in die Kathedrale",
+     "t": "Die Snare bekommt `SEND` 10, fast trocken, und `VOL` 62. Jetzt verdopple ihre Spur auf 32 Steps, halte auf der zweiten Seite Step 13, drück dazu [[SEL]], ohne loszulassen, und dreh `SEND` hoch auf 100. Einmal in zwei Takten fliegt ein Hit davon in den Hall, der Rest bleibt stehen.",
+     "tip": "Das ist ein Lock: ein Wert für einen einzigen Step. Er wirkt stärker als jeder Hall über dem ganzen Mix, weil daneben etwas zum Vergleichen steht."
+    },
+    "save": {"h": "Anhalten und speichern", "t": "Hör zu, wie die Hallfahne nach dem Stopp herunterbrennt: gleichmäßig, dunkel, ohne Brummen unten. Speichere."}
+   },
+   "mistakes": ["Du hörst den Hall wie ein eigenes Instrument. Es ist zu viel davon: `AMOUNT` 40, und hör noch einmal hin.", "Der Akkord ist ertrunken. Mach ihn nicht lauter, nimm ihm etwas `SEND` weg: 30.", "Du drehst `AMOUNT` über 60, und nichts ändert sich. Da stößt er schon fast an die Decke, ab hier entscheiden die Werte von `SEND`."],
+   "more": ["Probier etwas Dreck auf der Seite `TAPE`: `QUALITY` `DIRTY`. Die Hallfahne wird dunkler und fängt an zu schwimmen wie eine alte Kassette.", "Dreh am Ende eines Stücks `TIME` auf 100: Die Hallfahne stirbt kaum noch. Dann geh zurück auf 40.", "Wirf auch die letzte Note der Glocke in den Hall: ein Lock mit `SEND` 100 auf Step 14."],
+   "takes": {"before": "Hall auf allem", "result": "Hall, wo er hingehört"}
   }
  }
 }

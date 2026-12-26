@@ -3,7 +3,9 @@
   "en": "Four ways to bend a sine",
   "uk": "Чотири способи зігнути синус",
   "ru": "Четыре способа согнуть синус",
-  "es": "Cuatro formas de doblar un seno"
+  "es": "Cuatro formas de doblar un seno",
+  "fr": "Quatre façons de tordre un sinus",
+  "de": "Vier Arten, einen Sinus zu verbiegen"
  },
  "size": [
   1000,
@@ -1896,7 +1898,9 @@
     "en": "A sine at DRIVE 60. Below: its new harmonics; violet, the even ones only TUBE adds.",
     "uk": "Синус на DRIVE 60. Унизу: нові гармоніки; фіолетові парні додає лише TUBE.",
     "ru": "Синус на DRIVE 60. Внизу: новые гармоники; фиолетовые чётные добавляет только TUBE.",
-    "es": "Un seno con DRIVE 60. Abajo: sus armónicos; en violeta, los pares de TUBE."
+    "es": "Un seno con DRIVE 60. Abajo: sus armónicos; en violeta, los pares de TUBE.",
+    "fr": "Un sinus avec DRIVE 60. En bas, ses harmoniques ; en violet, les paires de TUBE.",
+    "de": "Ein Sinus bei DRIVE 60. Unten: neue Obertöne; violett die geraden, nur bei TUBE."
    },
    "size": 16,
    "bold": false,

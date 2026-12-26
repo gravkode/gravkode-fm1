@@ -3,7 +3,9 @@
   "en": "6-OP FM 3: six sines, 32 ways to join them",
   "uk": "6-OP FM 3: шість синусів, 32 способи їх з’єднати",
   "ru": "6-OP FM 3: шесть синусов, 32 способа их соединить",
-  "es": "6-OP FM 3: seis senos, 32 formas de unirlos"
+  "es": "6-OP FM 3: seis senos, 32 formas de unirlos",
+  "fr": "6-OP FM 3 : six sinus, 32 façons de les relier",
+  "de": "6-OP FM 3: sechs Sinusse, 32 Arten, sie zu verbinden"
  },
  "size": [
   1000,
@@ -58,7 +60,9 @@
     "en": "32 patches of the bank",
     "uk": "32 патчі банку",
     "ru": "32 патча банка",
-    "es": "32 parches del banco"
+    "es": "32 parches del banco",
+    "fr": "32 patches de la banque",
+    "de": "32 Patches der Bank"
    },
    "size": 18
   },
@@ -83,7 +87,9 @@
     "en": "out",
     "uk": "вихід",
     "ru": "выход",
-    "es": "salida"
+    "es": "salida",
+    "fr": "sortie",
+    "de": "Ausgang"
    },
    "size": 18
   },
@@ -156,7 +162,9 @@
     "en": "CLICK 124: algorithm 24",
     "uk": "CLICK 124: алгоритм 24",
     "ru": "CLICK 124: алгоритм 24",
-    "es": "CLICK 124: algoritmo 24"
+    "es": "CLICK 124: algoritmo 24",
+    "fr": "CLICK 124 : algorithme 24",
+    "de": "CLICK 124: Algorithmus 24"
    },
    "anchor": "middle",
    "in": "o",

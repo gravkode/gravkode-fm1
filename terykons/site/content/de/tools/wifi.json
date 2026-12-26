@@ -1,0 +1,30 @@
+{
+ "title": "Den FM-1 mit dem WLAN verbinden · Terykons", "description": "Gib dem FM-1 über das USB-Kabel dein WLAN, dann läuft Ableton Link ohne Kabel. Das Passwort geht nur an den FM-1.",
+ "t": {
+  "title": "Gib dem FM-1 dein Netz",
+  "intro": "Schließ den FM-1 über USB an und wähl hier das Netz. Der FM-1 merkt es sich und verbindet sich ab dann von selbst.",
+  "safe": "Das Passwort geht über das Kabel an den FM-1. Es wird an keinen Server geschickt, und diese Seite speichert es nicht.",
+  "connect": "Mit dem FM-1 verbinden", "connecting": "Suche den FM-1…",
+  "nomidi": "Dieser Browser hat kein Web MIDI. Öffne die Seite in Chrome oder Edge auf einem Computer.",
+  "denied": "Der Browser hat MIDI nicht erlaubt. Erlaube es für diese Website (das Symbol neben der Adresse) und klick noch einmal auf „Verbinden“.",
+  "nofm1": "Kein FM-1 gefunden. Prüf das USB-Kabel, schließ andere Programme, die den FM-1 benutzen, und klick noch einmal auf „Verbinden“.",
+  "nowifi": "Die Firmware auf diesem FM-1 hat kein WLAN. Installier zuerst die neueste.",
+  "lost": "Der FM-1 ist weg. Steck das USB-Kabel ein und klick auf „Verbinden“.",
+  "nowh": "Jetzt", "turnon": "WLAN einschalten", "turnoff": "WLAN ausschalten",
+  "st_off": "WLAN ist aus", "st_starting": "WLAN startet…", "st_on": "WLAN ist an, noch ohne Netz", "st_joining": "Verbinde mit {n}…",
+  "st_address": "Mit {n} verbunden, warte auf eine Adresse…", "st_connected": "Mit {n} verbunden", "st_failed": "Nicht verbunden",
+  "address": "Adresse {ip}, Signal {s}", "good": "gut", "fair": "mittel", "weak": "schwach",
+  "why_radio": "Das Funkmodul ist nicht gestartet. Schalt den FM-1 aus und wieder ein.", "why_notfound": "Das Netz wurde nicht gefunden. Geh näher an den Router und such noch einmal.",
+  "why_noanswer": "Der Router antwortet nicht. Versuch es noch mal.", "why_notlet": "Der Router hat den FM-1 nicht hereingelassen.",
+  "why_handshake": "Der Router hat die Verbindung getrennt. Prüf das Passwort und versuch es noch einmal.", "why_wrong": "Das Passwort scheint nicht zu stimmen. Gib es noch einmal ein.",
+  "why_lost": "Das Netz ist weg. Der FM-1 versucht es weiter.", "why_noaddress": "Der Router hat keine Adresse vergeben.",
+  "netsh": "Netze in der Nähe", "scan": "Noch einmal suchen", "scanning": "Suche Netze…", "none": "Keine Netze gefunden.",
+  "band": "Der FM-1 hört nur Netze mit 2,4 GHz. Wenn deins fehlt, schalt am Router 2,4 GHz ein.",
+  "open": "ohne Passwort", "signal": "Signal {s}", "hidden_": "Anderes Netz…", "ssid": "Name des Netzes", "pass": "Passwort", "show": "Passwort anzeigen",
+  "join": "Verbinden", "cancel": "Abbrechen", "e_name": "Gib den Namen des Netzes ein.", "e_pass": "Ein WLAN-Passwort hat 8 bis 63 Zeichen.",
+  "refused": "Der FM-1 hört {n} nicht. Prüf den Namen, geh näher an den Router und such noch einmal.",
+  "kepth": "Gemerkte Netze", "keptwhy": "Der FM-1 verbindet sich mit dem Netz aus dieser Liste, das er hört.", "use": "Verbinden", "forget": "Vergessen", "forgetn": "{n} vergessen", "joinn": "Mit {n} verbinden",
+  "note": "Mit dem Netz geht auch Ableton Link über WLAN an: am FM-1 ist das GLO, Seite LINK. Kein Router da? Dreh dort K2 auf OWN WI-FI und verbinde das Handy mit dem eigenen Netz des FM-1; Name und Passwort stehen auf dem Display. Für einen Computer reicht das Kabel: USB CABLE braucht kein Netz.",
+  "back": "Zur Startseite von Terykons"
+ }
+}

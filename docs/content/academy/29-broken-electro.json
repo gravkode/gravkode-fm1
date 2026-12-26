@@ -243,6 +243,74 @@
     "Pon un bombo más en el 16 con la condición `4:4`. Una vez cada cuatro compases tropieza con el paso uno."
    ],
    "takes": {"result": "Quebrado", "straight": "Lo mismo con el bombo recto"}
+  },
+  "fr": {
+   "title": "Un beat électro cassé",
+   "short": "Un kick droit à qui on a retiré son troisième temps, du métal par trois et une basse qui saute dans les trous.",
+   "goal": "Partir de quatre kicks réguliers, les casser et monter un beat électro où l'essentiel se passe là où le kick n'est pas.",
+   "lead": "Un kick droit dit : marche. Un kick cassé dit : attention à la marche. L'électro repose sur une ruse toute bête. La caisse claire reste là où tout le monde la met, le kick s'enfuit du troisième temps, et le corps n'arrête pas de le chercher.",
+   "result": "128 BPM, sec et précis. Caisse claire sur 5 et 13, le kick contourne le troisième temps, les charlestons font leur propre ronde, une cloche en fer-blanc glisse son mot, et la basse pose le pied pile là où il n'y avait rien l'instant d'avant. À côté, la même musique avec un kick droit : compare.",
+   "steps": {
+    "straight": {"h": "D'abord droit", "t": "Quatre kicks, `UKRAINSK` descendu au si, et la caisse claire `I YALTA` sur 5 et 13. Écoute deux mesures. C'est de la house, il n'y a pas encore d'électricité dedans."},
+    "break": {
+     "h": "Casse-le",
+     "t": "Retire les kicks du 5, du 9 et du 13. La mesure s'affaisse, il ne reste qu'un coup solitaire sur le premier temps. Pose maintenant des kicks sur 7 et 11 : un avant le troisième temps, un après, et sur le temps lui-même, le silence. Le dernier va sur 14 avec la condition `2:2` : il vient une mesure sur deux et pousse la suivante."
+    },
+    "hats": {
+     "h": "Charlestons par trois",
+     "t": "`I SPIRNE` sur 1, 3, 4, 6, 7, 9 et ainsi de suite. Pas de croches régulières ici : les coups se groupent par deux et s'accrochent au kick, tantôt devant, tantôt derrière. Ils ont tous la même vélocité et il n'y a pas de swing. La machine ne s'excuse pas."
+    },
+    "bell": {
+     "h": "Une cloche en fer-blanc",
+     "t": "Un charleston ordinaire sur [[D4]], dont on a retiré le bruit. `TONE` 65, `NOISE` 0, et il reste du métal nu : une cloche à vache qu'on frappe au tournevis. Trois coups, sur 3, 8 et 16."
+    },
+    "bass": {
+     "h": "La basse dans les trous",
+     "t": "`I MAIORSK` avec `SUB` à 70, huit pas, et pas un seul ne rencontre le kick. Sur 4 et 10, monte la note d'une octave : un saut vers le haut et retour immédiat, c'est à ce geste qu'on reconnaît l'électro. Le pas 9, où tout le monde attendait le kick, est à la basse. La mesure finit sur ré et la, puis si à nouveau."
+    },
+    "mix": {
+     "h": "Un mix sec",
+     "t": "Caisse claire à 65, charleston à 55, cloche à 40. `DRIVE` 45 et `GAIN` +10. Pas de salle ni d'écho ici, et c'est voulu : un rythme cassé se lit tant qu'on entend du silence entre les coups."
+    },
+    "save": {"h": "Sauvegarde", "t": "Arrête et sauvegarde. Puis essaie de taper ce rythme sur la table avec la paume."}
+   },
+   "mistakes": ["Le rythme est redevenu droit parce qu'un kick est resté sur 9. Appuie encore une fois sur le pas et il s'en va : `STEP 9 OFF`. Toute l'intrigue tient dans ce vide.", "La basse joue en même temps que le kick et les deux ont maigri. Donne-leur des pas différents, et chacun pèsera tout son poids.", "On a ajouté une salle et tout s'est ramolli. Enlève-la. Si tu veux de l'espace, allonge la cloche."],
+   "more": ["Maintiens le pas 15 des charlestons avec [[EDIT]] et tourne [[K2]] jusqu'à `RATCHET X3`. Le métal bruisse avant la nouvelle mesure.", "Un swing de 54 % sur toutes les pistes, `SWING ALL 54%`, adoucit le beat. Écoute s'il en a envie.", "Ajoute un kick sur 16 avec la condition `4:4`. Une fois toutes les quatre mesures, il trébuche sur le pas un."],
+   "takes": {"result": "Cassé", "straight": "La même chose avec un kick droit"}
+  },
+  "de": {
+   "title": "Ein gebrochener Electro-Beat",
+   "short": "Eine gerade Kick, der man den dritten Schlag herausnimmt, Metall in Dreiergruppen und ein Bass, der in die Löcher springt.",
+   "goal": "Mit vier gleichmäßigen Kicks anfangen, sie zerbrechen und einen Electro-Beat bauen, in dem das Wichtigste da passiert, wo die Kick fehlt.",
+   "lead": "Eine gerade Kick sagt: geh. Eine gebrochene sagt: Vorsicht, Stufe. Electro lebt von einem einfachen Trick. Die Snare bleibt, wo sie bei allen ist, die Kick läuft vom dritten Schlag weg, und der Körper sucht sie die ganze Zeit.",
+   "result": "128 BPM, trocken und genau. Snare auf 5 und 13, die Kick macht einen Bogen um den dritten Schlag, die Hats drehen ihren eigenen Kreis, eine Blechglocke redet dazwischen, und der Bass tritt genau dahin, wo eben noch nichts war. Daneben steht dieselbe Musik mit gerader Kick: Hör dir den Unterschied an.",
+   "steps": {
+    "straight": {"h": "Erst mal gerade", "t": "Vier Kicks `UKRAINSK`, auf H heruntergestimmt, und die Snare `I YALTA` auf 5 und 13. Hör zwei Takte zu. Das ist House, noch ohne Strom."},
+    "break": {
+     "h": "Zerbrich sie",
+     "t": "Nimm die Kicks von 5, 9 und 13 weg. Der Takt sackt ein, auf dem ersten Schlag bleibt ein einsamer Hit. Jetzt setz Kicks auf 7 und 11: eine vor dem dritten Schlag, eine danach, und auf dem Schlag selbst Stille. Die letzte kommt auf die 14 mit der Bedingung `2:2`: Sie spielt in jedem zweiten Takt und schiebt den nächsten an."
+    },
+    "hats": {
+     "h": "Hats in Dreiergruppen",
+     "t": "`I SPIRNE` auf 1, 3, 4, 6, 7, 9 und immer so weiter. Gleichmäßige Achtel gibt es hier nicht: Die Hits sammeln sich zu Paaren und haken sich an der Kick fest, mal davor, mal dahinter. Alle haben dieselbe Velocity, und Swing gibt es keinen. Die Maschine entschuldigt sich nicht."
+    },
+    "bell": {
+     "h": "Eine Blechglocke",
+     "t": "Eine gewöhnliche Hat auf [[D4]], der du das Rauschen nimmst. `TONE` 65, `NOISE` 0, und übrig bleibt blankes Metall: eine Kuhglocke, mit dem Schraubenzieher angeschlagen. Drei Hits, auf 3, 8 und 16."
+    },
+    "bass": {
+     "h": "Der Bass in die Löcher",
+     "t": "`I MAIORSK` mit `SUB` auf 70, acht Steps, und keiner davon trifft auf die Kick. Auf 4 und 10 hebst du die Note um eine Oktave an: Der Sprung hoch und sofort zurück ist die Geste, an der man Electro erkennt. Step 9, wo alle die Kick erwartet haben, gehört dem Bass. Der Takt endet auf D und A, dann wieder H."
+    },
+    "mix": {
+     "h": "Ein trockener Mix",
+     "t": "Snare 65, Hats 55, Glocke 40. `DRIVE` 45 und `GAIN` +10. Hall und Echo fehlen hier mit Absicht: Ein gebrochener Rhythmus bleibt lesbar, solange du zwischen den Hits die Stille hörst."
+    },
+    "save": {"h": "Speichern", "t": "Halt an und speichere. Dann versuch, diesen Rhythmus mit der flachen Hand auf den Tisch zu klopfen."}
+   },
+   "mistakes": ["Der Rhythmus ist wieder gerade, weil auf der 9 noch eine Kick steht. Drück den Step noch einmal, und sie ist weg: `STEP 9 OFF`. Die ganze Spannung steckt in dieser Lücke.", "Der Bass spielt zusammen mit der Kick, und beide sind dünner geworden. Gib ihnen verschiedene Steps, dann hat jeder sein volles Gewicht.", "Ein Hall ist dazugekommen, und alles ist aufgeweicht. Nimm ihn raus. Wenn du Raum willst, mach die Glocke länger."],
+   "more": ["Halte Step 15 der Hats mit [[EDIT]] und dreh [[K2]] auf `RATCHET X3`. Das Metall raschelt vor dem neuen Takt.", "Ein Swing von 54 % auf allen Spuren, `SWING ALL 54%`, macht den Beat weicher. Hör hin, ob er das will.", "Setz noch eine Kick auf 16 mit der Bedingung `4:4`. Einmal in vier Takten stolpert sie über Step eins."],
+   "takes": {"result": "Gebrochen", "straight": "Dasselbe mit gerader Kick"}
   }
  }
 }

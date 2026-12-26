@@ -260,6 +260,86 @@
     "Tira seis veces más, hasta `ROLL 13`, y vuelve. Apunta los números que te atrapen: son bocetos para los próximos patrones."
    ],
    "takes": {"result": "La semilla, crecida", "seed": "La semilla sola"}
+  },
+  "fr": {
+   "title": "Hasard et musique générative",
+   "short": "Des dés qui lancent tes propres notes, un charleston qui se peuple de fantômes et des boucles de longueurs différentes qui se séparent pour cinq minutes.",
+   "goal": "Écrire une petite graine, lui lancer `RANDOM`, donner aux pistes des longueurs différentes et obtenir une musique qui met longtemps à se répéter et sonne quand même d'un seul tenant.",
+   "lead": "Musique générative ne veut pas dire que la machine invente à ta place. C'est toi qui écris les règles : quelles notes sont permises, ce qui reste en place, ce qui peut bouger. Les dés ne font que choisir dans ce qui est permis. De mauvaises règles donnent de la bouillie. De bonnes règles donnent une pièce sombre où quelque chose remue tout seul.",
+   "result": "Le kick et le drone ne bougent pas. Au-dessus, une corde tourne en 13 pas, le charleston en 11, et deux notes décident à chaque fois si elles viennent. L'enregistrement est un seul lancer de dés : tu auras les mêmes notes, mais elles se tairont à d'autres endroits.",
+   "steps": {
+    "ground": {"h": "Ce qui ne bouge pas", "t": "110 BPM, `UKRAINSK` sur chaque temps, le charleston `I SPIRNE` entre les deux. Le hasard ne s'entend que contre quelque chose de sûr. Voilà la partie sûre."},
+    "seed": {
+     "h": "La graine",
+     "t": "La corde `I TORSKE` et cinq notes : do, mi bémol, sol, fa, si bémol. Du mineur, sans une seule note sucrée. `RANDOM` ne puisera que là-dedans : c'est donc ici que tu décides comment sonnera toute la suite."
+    },
+    "bass": {"h": "Le drone", "t": "Une note, un do deux octaves plus bas, sur toute la mesure. Quand le haut commencera à errer, c'est à elle que l'oreille se tiendra."},
+    "space": {
+     "h": "Niveaux et écho",
+     "t": "Descends la corde et le charleston à 55, et mets `SEND` à 0 sur le kick, pour qu'il ne gronde pas dans l'écho. `HALL` 30, `ECHO` 50 : les répétitions combleront les trous que les dés vont faire. Écoute ce que ça donne pour l'instant. C'est bien, et au bout de quatre mesures tu le connais par cœur."
+    },
+    "roll": {
+     "h": "Lance les dés",
+     "t": "[[ARP]] trois fois, le troisième onglet est `RANDOM`. `NOTES` 70 % : la plupart des pas prennent une autre note de la même graine ou sautent d'une octave. `ROLL` est le numéro du lancer. Le deuxième, le septième : arrête-toi sur un que tu pourrais fredonner. Le sept donne sur ton FM-1 les mêmes notes que sur le mien : 7 est un lancer, pas une humeur. `VELOCITY` 40 % fait des notes une phrase.",
+     "tip": "[[K4]] vers la gauche ramène le lancer précédent. Impossible d'en perdre un bon si tu retiens son numéro."
+    },
+    "hits": {
+     "h": "Le charleston se peuple",
+     "t": "Sur la batterie, le premier potard s'appelle `HITS` : il met des coups faibles sur les pas vides. 60 %, et des fantômes apparaissent autour des quatre charlestons bien fermes. Les coups que tu as écrits restent à leur place."
+    },
+    "lengths": {
+     "h": "Des boucles différentes",
+     "t": "`LENGTH` 11 pour le charleston, 13 pour la corde ; le kick et la basse restent à 16. À chaque nouvelle mesure, les pistes s'alignent autrement. Les trois boucles se retrouvent au bout de 143 mesures, un peu plus de cinq minutes."
+    },
+    "chance": {
+     "h": "Des notes qui décident seules",
+     "t": "Donne `COND` 50 % aux pas 4 et 10 de la corde. `RANDOM` a lancé les dés une fois et noté le résultat. `COND` les lance à chaque passage, pendant que la musique joue. Ensemble, ils font une ligne que tu reconnais sans pouvoir la prévoir."
+    },
+    "save": {"h": "Sauvegarde", "t": "Tout ce que `RANDOM` a lancé est maintenant fait de pas ordinaires. Sauvegarde, et laisse tourner le temps de te faire un thé."}
+   },
+   "mistakes": ["`S3 NO STEPS YET` : la piste est vide. Sur un synthé, `RANDOM` a besoin d'une graine, il n'invente pas de notes à partir de rien.", "C'est devenu de la bouillie. Tout bouge en même temps. Garde le hasard loin du kick et de la basse, et laisse errer une seule chose.", "Tu as modifié la piste à la main et les potards de `RANDOM` sont revenus à zéro. C'est normal : il repart désormais de ce qui est sorti."],
+   "more": ["[[HOME+SEQ]] juste après un lancer ramène la graine : `UNDO PATTERN 7`. Encore une fois, et le lancer revient : `REDO PATTERN 7`. Un moyen rapide de comparer.", "Tourne `SOUND` jusqu'à 30 %. Chaque note reçoit un timbre et un filtre légèrement différents, écrits en verrous.", "Lance encore six fois, jusqu'à `ROLL 13`, et reviens. Note les numéros qui t'ont accroché : ce sont des brouillons pour tes prochains patterns."],
+   "takes": {"result": "La graine, une fois poussée", "seed": "La graine seule"}
+  },
+  "de": {
+   "title": "Zufall und generative Musik",
+   "short": "Würfel, die deine eigenen Noten werfen, Hats, die Ghost Notes ansetzen, und Loops verschiedener Länge, die fünf Minuten lang auseinanderlaufen.",
+   "goal": "Einen kurzen Keim schreiben, `RANDOM` darauf loslassen, den Spuren verschiedene Längen geben und Musik bekommen, die sich lange nicht wiederholt und trotzdem aus einem Guss klingt.",
+   "lead": "Generative Musik heißt nicht, dass sich die Maschine etwas für dich ausdenkt. Die Regeln schreibst du: welche Noten erlaubt sind, was feststeht, was sich bewegen darf. Die Würfel suchen nur aus dem Erlaubten aus. Schlechte Regeln geben Brei. Gute geben einen dunklen Raum, in dem sich etwas von selbst rührt.",
+   "result": "Kick und Drone stehen fest. Darüber läuft eine Saite in 13 Steps, die Hats laufen in 11, und zwei Noten entscheiden jedes Mal, ob sie auftauchen. Die Aufnahme ist ein einziger Wurf: Du bekommst dieselben Noten, aber sie schweigen an anderen Stellen.",
+   "steps": {
+    "ground": {"h": "Was sich nicht bewegt", "t": "110 BPM, `UKRAINSK` auf jedem Schlag, dazwischen die Hat `I SPIRNE`. Zufall hört man nur neben etwas Sicherem. Das hier ist das Sichere."},
+    "seed": {
+     "h": "Der Keim",
+     "t": "Die Saite `I TORSKE` und fünf Noten: C, Es, G, F, B. Moll, ohne eine einzige süße Note. `RANDOM` bedient sich nur bei diesen fünf, hier entscheidest du also, wie alles danach klingt."
+    },
+    "bass": {"h": "Der Drone", "t": "Eine Note, das C zwei Oktaven tiefer, den ganzen Takt lang. Wenn es oben zu wandern anfängt, hält sich das Ohr daran fest."},
+    "space": {
+     "h": "Pegel und Echo",
+     "t": "Nimm die Saite und die Hats auf 55 zurück und gib der Kick `SEND` 0, damit sie nicht im Echo dröhnt. `HALL` 30, `ECHO` 50: Die Wiederholungen füllen die Löcher, die die Würfel gleich reißen. Hör es dir jetzt an, so wie es ist. Es ist gut, und nach vier Takten kennst du es auswendig."
+    },
+    "roll": {
+     "h": "Würfeln",
+     "t": "Dreimal [[ARP]], der dritte Tab heißt `RANDOM`. `NOTES` 70 %: Die meisten Steps nehmen eine andere Note aus demselben Keim oder springen um eine Oktave. `ROLL` ist die Nummer des Wurfs. Der zweite, der siebte; bleib bei einem, den du summen könntest. Die Sieben gibt auf deinem FM-1 dieselben Noten wie auf meinem: 7 ist ein Wurf und keine Laune. `VELOCITY` 40 % macht aus den Noten eine Phrase.",
+     "tip": "[[K4]] nach links holt den vorigen Wurf zurück. Einen guten kannst du nicht verlieren, wenn du dir seine Nummer merkst."
+    },
+    "hits": {
+     "h": "Die Hats wachsen",
+     "t": "Bei Drums heißt der erste Regler `HITS`: Er setzt leise Hits auf leere Steps. 60 %, und um die vier festen Hats herum tauchen Ghost Notes auf. Die Hits, die du gesetzt hast, bleiben, wo sie sind."
+    },
+    "lengths": {
+     "h": "Verschiedene Runden",
+     "t": "`LENGTH` 11 für die Hats, 13 für die Saite; Kick und Bass bleiben auf 16. In jedem neuen Takt treffen die Spuren anders aufeinander. Alle drei Loops kommen erst nach 143 Takten wieder zusammen, das sind etwas mehr als fünf Minuten."
+    },
+    "chance": {
+     "h": "Noten, die selbst entscheiden",
+     "t": "Gib den Steps 4 und 10 der Saite `COND` 50 %. `RANDOM` hat einmal gewürfelt und das Ergebnis aufgeschrieben. `COND` würfelt jedes Mal, während die Musik läuft. Zusammen ergibt das eine Linie, die du wiedererkennst und nicht vorhersagen kannst."
+    },
+    "save": {"h": "Speichern", "t": "Alles, was `RANDOM` geworfen hat, sind jetzt gewöhnliche Steps. Speichere und lass es laufen, während du Tee kochst."}
+   },
+   "mistakes": ["`S3 NO STEPS YET`: Die Spur ist leer. Auf einer Synth-Spur braucht `RANDOM` einen Keim, aus dem Nichts erfindet es keine Noten.", "Es ist Brei geworden. Alles bewegt sich gleichzeitig. Halte den Zufall von Kick und Bass fern und lass nur eine Sache wandern.", "Du hast die Spur von Hand geändert, und die Regler von `RANDOM` stehen wieder auf null. Das stimmt so: Ausgangspunkt ist jetzt das, was herausgekommen ist."],
+   "more": ["[[HOME+SEQ]] direkt nach einem Wurf holt den Keim zurück: `UNDO PATTERN 7`. Noch einmal, und der Wurf ist wieder da: `REDO PATTERN 7`. So vergleichst du schnell.", "Dreh `SOUND` auf 30 %. Jede Note bekommt eine etwas andere Klangfarbe und Filterstellung, geschrieben als Locks.", "Würfle noch sechsmal, bis `ROLL 13`, und geh zurück. Schreib dir die Nummern auf, die dich gepackt haben: Das sind Skizzen für deine nächsten Patterns."],
+   "takes": {"result": "Der Keim, ausgewachsen", "seed": "Nur der Keim"}
   }
  }
 }

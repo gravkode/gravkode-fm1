@@ -213,6 +213,95 @@
    "mistakes": ["El filtro está abierto, hay resonancia y no grazna. Mira `SUSTAIN`: si está alto, la envolvente no tiene adónde caer.", "En lugar del slide se oye una segunda nota. En el paso 8 no debe haber nota, solo el bloqueo.", "Has subido `RESONANCE` a 100 y el bajo se ha vuelto fino y silba. Añade sub o vuelve a 75."],
    "more": ["Lo más importante del acid es la mano. Elige `S1`, abre `FILTER` y sube `CUTOFF` despacio hasta 472 Hz en cuatro compases; después devuélvelo igual de despacio. Es lo que se oye en la última grabación.", "`ENV AMT` +45: un graznido más seco, el filtro se abre todavía más.", "Pon la pista del bajo en `LENGTH` 12. La línea empieza a desplazarse respecto al bombo y vuelve a encajar al cabo de tres compases."],
    "takes": {"saw": "La sierra desnuda", "env": "El filtro camina", "result": "Después de la lección", "hand": "Con la mano en el corte"}
+  },
+  "fr": {
+   "title": "La basse acid classique",
+   "short": "Une dent de scie, un filtre au bord du sifflement, une enveloppe courte, des accents et un vrai slide d'une octave.",
+   "goal": "Monter une ligne dans l'esprit de la TB-303 avec le moteur `ANALOG` et le filtre `ACID`, et comprendre quel potard fait quoi.",
+   "lead": "L'acid vit du mouvement, l'oscillateur compte peu. Une scie toute seule est ennuyeuse, un filtre fermé tout seul l'est encore plus. Tout commence quand la résonance passe sur les harmoniques à chaque note, et que certaines notes la poussent plus loin que d'autres.",
+   "result": "La ligne coasse, mord sur les accents et, une fois par mesure, grimpe d'une octave sans nouvelle attaque. Le kick marque des noires toutes droites et le grave ne s'effondre pas.",
+   "steps": {
+    "saw": {
+     "h": "La scie toute nue",
+     "t": "Le moteur est `ANALOG`. `SQUARE` 0 enlève le carré, `DETUNE` 50 met la scie pile sur la note. `ATTACK` 0, `RELEASE` 80. La touche du mi donne 82 Hz. Ne descends pas d'une octave de plus : le filtre n'aurait plus rien à manger, et le grave, on l'ajoute à part."
+    },
+    "line": {
+     "h": "Une ligne avec des trous",
+     "t": "Dix notes en mi mineur et six silences. Le pas 4 saute d'une octave, puis viennent sol, ré et si. L'acid aime répéter une même note : c'est le filtre qui joue, la mélodie lui donne juste un coup de main."
+    },
+    "filter": {
+     "h": "On ferme",
+     "t": "`TYPE` `ACID`, `CUTOFF` 156 Hz, `RESONANCE` 75. De la scie, il ne reste que les deux premières harmoniques, sourdes, comme une musique derrière un mur. C'est ce qu'il faut. Pour l'instant le filtre est immobile, et l'acid, c'est quand il marche."
+    },
+    "env": {
+     "h": "Chaque note ouvre la porte",
+     "t": "`ENV AMT` +30 attache la coupure à l'enveloppe, `DECAY` 340 ms et `SUSTAIN` 0 la font retomber jusqu'en bas. Le pic de résonance glisse maintenant sur les harmoniques en deux doubles croches environ. Le voilà, le coassement."
+    },
+    "accent": {
+     "h": "Les accents",
+     "t": "Les pas 1, 4 et 11 reçoivent `VELOCITY` 127. Et `VEL` 100 sur la page `FLT MOD` dit au filtre d'écouter la force du coup. Un accent joue plus fort et ouvre aussi davantage le filtre, et la ligne se met à parler."
+    },
+    "slide": {
+     "h": "Le slide",
+     "t": "Terykons n'a pas de portamento, mais il y a une astuce. La note du pas 7 dure deux pas. Sur le 8, pas de note, seulement un verrou, `DETUNE` 73, soit une octave exacte, et `SLIDE` 1. La scie grimpe en un seul pas, et l'enveloppe ne repart pas.",
+     "tip": "`DETUNE` 61 donne une quinte. Entre les deux, la justesse est plus approximative."
+    },
+    "body": {
+     "h": "Saleté et poids",
+     "t": "`DRIVE` 60 de type `TUBE` épaissit le médium. Le filtre `ACID` perd ses graves quand la résonance est forte, alors rends-les-lui avec le sub : `LEVEL` 40 sur la page `SUB`, une octave plus bas, 41 Hz."
+    },
+    "beat": {"h": "Kick et charleston", "t": "Un kick bien droit et un charleston ouvert entre les temps. Le charleston à 60, le kick à 75 : ici la basse est devant, le rythme ne fait que montrer le chemin."},
+    "save": {"h": "Niveau et sauvegarde", "t": "Une ligne acid est pleine de crêtes et plutôt discrète, donc `GAIN` va au maximum sur le master, +12. La crête reste 4 dB sous la limite. Arrête, sauvegarde."}
+   },
+   "mistakes": ["Le filtre est ouvert, la résonance est là, et rien ne coasse. Regarde `SUSTAIN` : s'il est haut, l'enveloppe n'a nulle part où tomber.", "À la place du slide, tu entends une deuxième note. Le pas 8 ne doit pas avoir de note, seulement le verrou.", "Tu as monté `RESONANCE` à 100, la basse est devenue maigre et siffle. Ajoute du sub ou reviens à 75."],
+   "more": ["Le plus important dans l'acid, c'est la main. Choisis `S1`, ouvre `FILTER` et monte `CUTOFF` lentement jusqu'à 472 Hz en quatre mesures, puis ramène-le tout aussi lentement. C'est exactement ce que fait le dernier enregistrement.", "`ENV AMT` +45 : un coassement plus sec, le filtre s'ouvre encore plus haut.", "Donne à la piste de basse une `LENGTH` de 12. La ligne se décale par rapport au kick et retombe en place au bout de trois mesures."],
+   "takes": {"saw": "La scie toute nue", "env": "Le filtre marche", "result": "Après la leçon", "hand": "Avec la main sur la coupure"}
+  },
+  "de": {
+   "title": "Klassischer Acid-Bass",
+   "short": "Ein Sägezahn, ein Filter kurz vor dem Pfeifen, eine kurze Hüllkurve, Akzente und ein echter Slide eine Oktave hinauf.",
+   "goal": "Mit der Engine `ANALOG` und dem Filter `ACID` eine Linie im Geist der TB-303 bauen und lernen, welcher Regler was tut.",
+   "lead": "Acid lebt von der Bewegung, auf den Oszillator kommt es wenig an. Ein Sägezahn allein ist langweilig, ein geschlossener Filter allein noch langweiliger. Los geht es erst, wenn die Resonanz bei jeder Note über die Harmonischen fährt und manche Noten sie weiter schieben als andere.",
+   "result": "Die Linie quakt, beißt auf den Akzenten zu und fährt einmal pro Takt eine Oktave hinauf, ohne neu anzuschlagen. Die Kick hält gerade Viertel, und die Tiefen brechen nicht ein.",
+   "steps": {
+    "saw": {
+     "h": "Ein nackter Sägezahn",
+     "t": "Die Engine ist `ANALOG`. `SQUARE` 0 nimmt das Rechteck weg, `DETUNE` 50 setzt den Sägezahn genau auf die Note. `ATTACK` 0, `RELEASE` 80. Die Taste E gibt 82 Hz. Geh keine Oktave tiefer: Der Filter hätte nichts zu fressen, und die Tiefen holen wir extra dazu."
+    },
+    "line": {
+     "h": "Eine Linie mit Löchern",
+     "t": "Zehn Noten in e-Moll und sechs Pausen. Step 4 springt eine Oktave hoch, danach kommen G, D und H (auf dem Display `B`). Acid wiederholt gern einen Ton: Das Spielen übernimmt der Filter, die Melodie macht ihm nur die Räuberleiter."
+    },
+    "filter": {
+     "h": "Mach ihn zu",
+     "t": "`TYPE` `ACID`, `CUTOFF` 156 Hz, `RESONANCE` 75. Vom Sägezahn sind nur die ersten beiden Harmonischen übrig, dumpf, wie Musik hinter einer Wand. Das ist richtig so. Noch steht der Filter still, und Acid passiert, wenn er läuft."
+    },
+    "env": {
+     "h": "Jede Note öffnet die Tür",
+     "t": "`ENV AMT` +30 hängt den Cutoff an die Hüllkurve, `DECAY` 340 ms und `SUSTAIN` 0 lassen ihn bis ganz nach unten fallen. Jetzt gleitet die Resonanzspitze in etwa zwei Sechzehnteln über die Harmonischen. Da ist es, das Quaken."
+    },
+    "accent": {
+     "h": "Akzente",
+     "t": "Die Steps 1, 4 und 11 bekommen `VELOCITY` 127. Und `VEL` 100 auf der Seite `FLT MOD` sagt dem Filter, dass er auf die Stärke des Anschlags hören soll. Ein Akzent ist damit nicht nur lauter, er macht auch den Filter weiter auf, und die Linie fängt an zu reden."
+    },
+    "slide": {
+     "h": "Der Slide",
+     "t": "Terykons hat kein Portamento, aber es gibt einen Trick. Die Note auf Step 7 dauert zwei Steps. Step 8 hat keine Note, nur einen Lock, `DETUNE` 73, das ist genau eine Oktave, und `SLIDE` 1. Der Sägezahn fährt innerhalb eines Steps hinauf, und die Hüllkurve beginnt nicht von vorn.",
+     "tip": "`DETUNE` 61 gibt eine Quinte. Dazwischen ist die Tonhöhe weniger genau."
+    },
+    "body": {
+     "h": "Dreck und Gewicht",
+     "t": "`DRIVE` 60 vom Typ `TUBE` macht die Mitten dicker. Bei hoher Resonanz verliert der Filter `ACID` seine Tiefen, also hol sie mit dem Sub zurück: `LEVEL` 40 auf der Seite `SUB`, eine Oktave tiefer, 41 Hz."
+    },
+    "beat": {"h": "Kick und Hi-Hat", "t": "Eine gerade Kick und eine offene Hi-Hat zwischen den Schlägen. Die Hat auf 60, die Kick auf 75: Vorn steht hier der Bass, der Beat zeigt nur den Weg."},
+    "save": {
+     "h": "Pegel und speichern",
+     "t": "Eine Acid-Linie besteht aus lauter Spitzen und ist eher leise, also geht `GAIN` auf dem Master ganz nach oben, +12. Die Spitze liegt trotzdem 4 dB unter der Grenze. Stoppen, speichern."
+    }
+   },
+   "mistakes": ["Der Filter ist offen, die Resonanz ist da, und nichts quakt. Schau auf `SUSTAIN`: Steht er hoch, kann die Hüllkurve nirgendwohin fallen.", "Statt eines Slides hörst du eine zweite Note. Auf Step 8 darf keine Note liegen, nur der Lock.", "Du hast `RESONANCE` auf 100 gedreht, und der Bass ist dünn geworden und pfeift. Gib Sub dazu oder geh zurück auf 75."],
+   "more": ["Das Wichtigste an Acid ist die Hand. Wähl `S1`, öffne `FILTER` und dreh `CUTOFF` über vier Takte langsam auf 472 Hz, dann genauso langsam zurück. Genau das hörst du in der letzten Aufnahme.", "`ENV AMT` +45: Es quakt schärfer, der Filter geht noch weiter auf.", "Gib der Bass-Spur `LENGTH` 12. Die Linie verschiebt sich gegen die Kick und findet nach drei Takten wieder mit ihr zusammen."],
+   "takes": {"saw": "Der nackte Sägezahn", "env": "Der Filter läuft", "result": "Nach der Lektion", "hand": "Mit der Hand am Cutoff"}
   }
  }
 }

@@ -3,7 +3,9 @@
   "en": "PARTICLE: random clicks that ring",
   "uk": "PARTICLE: випадкові клацання, що дзвенять",
   "ru": "PARTICLE: случайные щелчки, которые звенят",
-  "es": "PARTICLE: clics al azar que resuenan"
+  "es": "PARTICLE: clics al azar que resuenan",
+  "fr": "PARTICLE : des clics au hasard qui tintent",
+  "de": "PARTICLE: zufällige Klicks, die nachklingen"
  },
  "size": [
   1000,
@@ -451,7 +453,9 @@
     "en": "blur, a small reverb",
     "uk": "розмиття, мала реверберація",
     "ru": "размытие, малая реверберация",
-    "es": "difusión, una reverb corta"
+    "es": "difusión, una reverb corta",
+    "fr": "flou, une petite réverbe",
+    "de": "Unschärfe, ein kleiner Hall"
    },
    "size": 18
   },
@@ -466,7 +470,9 @@
     "en": "out",
     "uk": "вихід",
     "ru": "выход",
-    "es": "salida"
+    "es": "salida",
+    "fr": "sortie",
+    "de": "Ausgang"
    },
    "size": 18
   },
@@ -544,7 +550,9 @@
     "en": "6 random clickers",
     "uk": "6 випадкових клацалок",
     "ru": "6 случайных щелкунов",
-    "es": "6 generadores al azar"
+    "es": "6 generadores al azar",
+    "fr": "6 sources de clics",
+    "de": "6 Zufallsklicker"
    },
    "anchor": "middle",
    "in": "p",
@@ -558,7 +566,9 @@
     "en": "each rings at a pitch",
     "uk": "кожне дзвенить на висоті",
     "ru": "каждый звенит на высоте",
-    "es": "cada uno suena a una altura"
+    "es": "cada uno suena a una altura",
+    "fr": "chacun a sa hauteur",
+    "de": "jeder klingt auf einer Höhe"
    },
    "anchor": "middle",
    "in": "r",

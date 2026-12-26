@@ -44,7 +44,7 @@
    "steps": {
     "tones": {
      "h": "Бас і рій",
-     "t": "`I MAIORSK` грає низьке соль між ударами бочки, а перед новим тактом зачіпає сі-бемоль. Над ним рій `C BILENKE`: соль, соль, сі-бемоль, фа. Він широкий і тягнеться весь такт, отже й гудіти буде він."
+     "t": "`I MAIORSK` грає низьке соль між ударами бочки, а перед новим тактом зачіпає сі-бемоль. Над ним рій `DONETSK`: соль, соль, сі-бемоль, фа. Він широкий і тягнеться весь такт, отже й гудіти буде він."
     },
     "drums": {
      "h": "Барабани й гучності",
@@ -82,7 +82,7 @@
    "steps": {
     "tones": {
      "h": "A bass and a swarm",
-     "t": "`I MAIORSK` plays a low G between the kicks and brushes B flat just before the new bar. Above it a swarm, `C BILENKE`: G, G, B flat, F. It is wide and it hangs on for the whole bar, so it will be the one that hums."
+     "t": "`I MAIORSK` plays a low G between the kicks and brushes B flat just before the new bar. Above it a swarm, `DONETSK`: G, G, B flat, F. It is wide and it hangs on for the whole bar, so it will be the one that hums."
     },
     "drums": {
      "h": "Drums and levels",
@@ -123,7 +123,7 @@
    "steps": {
     "tones": {
      "h": "Бас и рой",
-     "t": "`I MAIORSK` играет низкое соль между ударами бочки, а перед новым тактом задевает си-бемоль. Над ним рой `C BILENKE`: соль, соль, си-бемоль, фа. Он широкий и тянется весь такт, так что и гудеть будет он."
+     "t": "`I MAIORSK` играет низкое соль между ударами бочки, а перед новым тактом задевает си-бемоль. Над ним рой `DONETSK`: соль, соль, си-бемоль, фа. Он широкий и тянется весь такт, так что и гудеть будет он."
     },
     "drums": {
      "h": "Барабаны и громкости",
@@ -164,7 +164,7 @@
    "steps": {
     "tones": {
      "h": "Un bajo y un enjambre",
-     "t": "`I MAIORSK` toca un sol grave entre los bombos y roza el si bemol justo antes del compás siguiente. Encima, un enjambre, `C BILENKE`: sol, sol, si bemol, fa. Es ancho y se queda sonando todo el compás, así que el zumbido será cosa suya."
+     "t": "`I MAIORSK` toca un sol grave entre los bombos y roza el si bemol justo antes del compás siguiente. Encima, un enjambre, `DONETSK`: sol, sol, si bemol, fa. Es ancho y se queda sonando todo el compás, así que el zumbido será cosa suya."
     },
     "drums": {
      "h": "Batería y volúmenes",
@@ -195,6 +195,88 @@
    "mistakes": ["El charles pincha. `HIGH` +6 ya es demasiado, vuelve a +3.", "Los graves son enormes y lo demás se ha alejado. `LOW` +6 se queda con todo el margen: déjalo en +1,5.", "Te apetece quitar 6 dB y no 3. Entonces la culpa es de un sonido y no de la mezcla: pon el enjambre a 76 en el mezclador y al ecualizador casi no le queda trabajo."],
    "more": ["Haz lo mismo sin ecualizador: todas las bandas en 0, enjambre 76, charles 85. Compara y mira cuál te gusta más.", "El mismo truco más arriba: `MID FREQ` 1,9 kHz y `MID` +2. La caja da un paso al frente y el zumbido vuelve, porque campana solo hay una.", "Pon tu tema favorito en el mismo altavoz y luego el tuyo. La diferencia en graves y agudos se oye en diez segundos."],
    "takes": {"before": "En la caja", "result": "Abierta", "hole": "Todo arriba"}
+  },
+  "fr": {
+   "title": "Un égaliseur sur le master",
+   "short": "Le mix bourdonne comme dans un carton. On trouve l'endroit à l'oreille, on enlève 3 dB et on ouvre un peu les bords.",
+   "goal": "Apprendre à trouver à l'oreille la fréquence qui fait mal, soigner un mix avec quelques décibels et voir quand un égaliseur n'est plus d'aucun secours.",
+   "lead": "Un égaliseur sur le master touche à tout en même temps : le kick, la basse, l'essaim et le charleston. Ici, on travaille donc avec de petits chiffres et des gestes larges. On va monter un mix où tout est à sa place et qui sonne pourtant sourd, puis chercher ce qui gêne.",
+   "result": "Le volume perçu est le même et le carton a disparu : 2,5 dB de moins entre 350 et 700 Hz, 3 dB de plus au-dessus de 7 kHz. L'équilibre est maintenant proche de celui des disques dans toutes les bandes, et il a suffi de trois gestes, aucun de plus de 3 dB.",
+   "steps": {
+    "tones": {
+     "h": "Une basse et un essaim",
+     "t": "`I MAIORSK` joue un sol grave entre les kicks et effleure un si bémol juste avant la nouvelle mesure. Au-dessus, un essaim, `DONETSK` : sol, sol, si bémol, fa. Il est large et il tient toute la mesure, c'est donc lui qui va bourdonner."
+    },
+    "drums": {
+     "h": "Batterie et niveaux",
+     "t": "Un kick régulier, une caisse claire sur 5 et 13, un charleston entre les kicks. Charleston à 65, caisse claire à 66, essaim à 90. L'équilibre est bon, on entend tout le monde. À partir d'ici, on ne touche plus au mixeur."
+    },
+    "ear": {
+     "h": "Écoute ce qui ne va pas",
+     "t": "`DRIVE` 50, `GAIN` +10 et quatre mesures sans les mains. Le milieu est épais et le haut est sous une couette. Les chiffres disent la même chose : de 180 à 1400 Hz, il y a 3 à 4 dB de plus que sur les disques, et au-dessus de 5 kHz, 3 dB de moins."
+    },
+    "find": {
+     "h": "Trouve l'endroit",
+     "t": "On pousse `MID` à +12, pour que la fréquence malade se trahisse. Tourne [[K4]] lentement. À 200 Hz ça marmonne, à 380 le mix est entré dans un carton, à 1,9 kHz ça te coupe l'oreille. Le carton est à 380, et c'est lui qu'on cherchait.",
+     "tip": "C'est devenu fort, alors ne t'attarde pas : une oreille s'y habitue en trente secondes."
+    },
+    "cut": {
+     "h": "Enlève, n'ajoute pas",
+     "t": "Reviens à 380 et descends `MID`. Le potard s'arrête tout seul à zéro, c'est un repère pratique. Tourne encore, jusqu'à −3 dB. C'est plus propre, et on dirait que le charleston est monté, alors que personne n'y a touché."
+    },
+    "edges": {
+     "h": "Les bords",
+     "t": "`LOW` +1,5 rend son poids au kick, `HIGH` +3 enlève la couette du haut. Regarde la courbe : des collines douces et aucun pic. C'est à ça qu'elle doit ressembler sur un master."
+    },
+    "save": {
+     "h": "Arrête et sauvegarde",
+     "t": "Compare les enregistrements. Dans la deuxième paire, les trois bandes sont montées de 9 dB, avec un `GAIN` plus bas pour que le volume perçu soit le même. Il y a des trous entre les bandes et une bosse au milieu. Le volume se règle avec `GAIN`, ici on règle le timbre."
+    }
+   },
+   "mistakes": ["Le charleston pique. `HIGH` +6, c'est trop, reviens à +3.", "Le bas est énorme et le reste s'est éloigné. `LOW` +6 prend toute la réserve de niveau pour lui : laisse +1,5.", "Tu veux enlever 6 dB, pas 3. Alors c'est un son qui est en cause, pas le mix : mets l'essaim à 76 au mixeur, et l'égaliseur n'a presque plus rien à faire."],
+   "more": ["Fais la même chose sans égaliseur : toutes les bandes à 0, essaim à 76, charleston à 85. Compare et vois ce que tu préfères.", "Le même geste plus haut : `MID FREQ` 1,9 kHz et `MID` +2. La caisse claire avance d'un pas et le bourdonnement revient, parce qu'il n'y a qu'une seule cloche.", "Écoute un morceau que tu aimes sur la même enceinte, puis le tien. En dix secondes, tu entends la différence dans le grave et dans l'aigu."],
+   "takes": {"before": "Dans le carton", "result": "Ouvert", "hole": "Tout poussé"}
+  },
+  "de": {
+   "title": "EQ auf dem Master",
+   "short": "Der Mix brummt, als säße er in einem Pappkarton. Wir suchen die Stelle nach Gehör, nehmen 3 dB weg und öffnen die Ränder ein wenig.",
+   "goal": "Lernen, die wunde Frequenz nach Gehör zu finden, einen Mix mit wenigen Dezibel zu kurieren und zu merken, wann ein EQ nicht mehr weiterhilft.",
+   "lead": "Ein EQ auf dem Master fasst alles auf einmal an: die Kick, den Bass, den Schwarm und die Hat. Darum arbeitest du hier mit kleinen Zahlen und breiten Strichen. Wir bauen einen Mix, in dem alles an seinem Platz ist und der trotzdem dumpf klingt, und finden heraus, was im Weg ist.",
+   "result": "Die Lautheit ist dieselbe, und der Karton ist weg: 2,5 dB weniger zwischen 350 und 700 Hz, 3 dB mehr über 7 kHz. Die Balance liegt jetzt in jedem Band nah an der von Platten, und gebraucht hat es drei Drehungen, keine größer als 3 dB.",
+   "steps": {
+    "tones": {
+     "h": "Ein Bass und ein Schwarm",
+     "t": "`I MAIORSK` spielt ein tiefes G zwischen den Kicks und streift kurz vor dem neuen Takt das B. Darüber ein Schwarm, `DONETSK`: G, G, B, F. Er ist breit und bleibt den ganzen Takt lang stehen, also wird er es sein, der brummt."
+    },
+    "drums": {
+     "h": "Drums und Pegel",
+     "t": "Eine gerade Kick, eine Snare auf 5 und 13, eine Hat zwischen den Kicks. Hat 65, Snare 66, Schwarm 90. Die Balance stimmt, du hörst jeden. Ab hier lassen wir den Mixer in Ruhe."
+    },
+    "ear": {
+     "h": "Hör, was ihm fehlt",
+     "t": "`DRIVE` 50, `GAIN` +10 und vier Takte lang Hände weg. Die Mitte ist dick, und die Höhen liegen unter einer Decke. Die Zahlen sagen dasselbe: Von 180 bis 1400 Hz sind es 3 bis 4 dB mehr als auf Platten, über 5 kHz 3 dB weniger."
+    },
+    "find": {
+     "h": "Finde die Stelle",
+     "t": "Wir schieben `MID` hoch auf +12, damit sich die wunde Frequenz selbst verrät. Dreh [[K4]] langsam. Bei 200 Hz murmelt es, bei 380 ist der Mix in einen Karton geklettert, bei 1,9 kHz schneidet es dir ins Ohr. Der Karton sitzt bei 380, und den haben wir gesucht.",
+     "tip": "Es ist laut geworden, bleib also nicht lange da: Ein Ohr gewöhnt sich in einer halben Minute daran."
+    },
+    "cut": {
+     "h": "Wegnehmen statt dazugeben",
+     "t": "Geh zurück auf 380 und dreh `MID` runter. Bei null bleibt der Regler von selbst stehen, eine praktische Marke. Dreh noch einmal, bis −3 dB. Es klingt sauberer, und es kommt dir vor, als hätte jemand die Hat lauter gemacht, dabei hat sie keiner angefasst."
+    },
+    "edges": {
+     "h": "Die Ränder",
+     "t": "`LOW` +1,5 gibt der Kick ihr Gewicht zurück, `HIGH` +3 zieht die Decke von den Höhen. Schau auf die Kurve: sanfte Hügel, keine Zacken. So soll es auf einem Master aussehen."
+    },
+    "save": {
+     "h": "Anhalten und speichern",
+     "t": "Vergleich die Aufnahmen. Im zweiten Paar sind alle drei Bänder um 9 dB angehoben, mit weniger `GAIN`, damit die Lautheit gleich bleibt. Zwischen den Bändern klaffen Löcher, und in der Mitte steht ein Buckel. Die Lautheit wohnt in `GAIN`, die Klangfarbe wohnt hier."
+    }
+   },
+   "mistakes": ["Die Hat sticht. `HIGH` +6 ist zu viel, geh zurück auf +3.", "Unten ist alles riesig, und der Rest ist zurückgewichen. `LOW` +6 nimmt sich den ganzen Headroom: Lass es bei +1,5.", "Du willst 6 dB wegnehmen und nicht 3. Dann ist ein einzelner Klang schuld und nicht der Mix: Stell den Schwarm im Mixer auf 76, und für den EQ bleibt kaum noch Arbeit."],
+   "more": ["Mach dasselbe ohne EQ: alle Bänder auf 0, Schwarm 76, Hat 85. Vergleich, was dir besser gefällt.", "Derselbe Trick weiter oben: `MID FREQ` 1,9 kHz und `MID` +2. Die Snare tritt nach vorn, und das Brummen kommt zurück, denn der EQ hat nur eine Glocke.", "Spiel ein Lieblingsstück über denselben Lautsprecher, dann deins. Den Unterschied in den Tiefen und den Höhen hörst du in zehn Sekunden."],
+   "takes": {"before": "Im Karton", "result": "Geöffnet", "hole": "Alles hoch"}
   }
  }
 }
