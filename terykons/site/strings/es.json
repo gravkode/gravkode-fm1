@@ -6,7 +6,7 @@
   "music": "Demos", "visuals": "Visuales", "packs": "Bancos de fábrica", "story": "Ciudades que suenan",
   "docs": "Documentación", "guide": "Guía interactiva", "academy": "Academia", "changelog": "Cambios",
   "install": "Instalación", "emu": "Emulador", "companion": "Companion", "wifi": "Wi-Fi",
-  "midi": "Tabla MIDI", "faq": "Preguntas frecuentes", "trouble": "Si algo falla", "panel": "Mapa de controles", "signal": "Recorrido del sonido", "sequencer": "Cómo suena un paso"
+  "midi": "Tabla MIDI", "faq": "Preguntas frecuentes", "trouble": "Si algo falla", "feedback": "Fallo o idea", "panel": "Mapa de controles", "signal": "Recorrido del sonido", "sequencer": "Cómo suena un paso"
  },
  "navs": {
   "features": "Lo que hace un FM-1 con Terykons", "engines": "{n_synth} para sintes, {n_drum} para percusión", "live": "Morphing, macros, grupos de mute", "song": "Una canción hecha de patrones", "link": "Un mismo tempo con Live y el móvil", "usb": "Diez canales hacia el DAW",

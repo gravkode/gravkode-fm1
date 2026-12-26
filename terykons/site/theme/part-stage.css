@@ -34,7 +34,7 @@ a.sg-shot:hover img { outline: 3px solid var(--amber); }
 .sg-keys { margin: 26px 0 0; }
 .sg-keys > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 0 14px; padding: 12px 0; border-top: 1px solid var(--line); }
 .sg-keys dt, .sg-keys dd { margin: 0; }
-@media (max-width: 960px) { .sg { min-height: max(600px, calc(100svh - 61px)); } body:has(#tk-also:not([hidden])) .sg { min-height: max(600px, calc(100svh - 117px)); } }
+@media (max-width: 1023px) { .sg { min-height: max(600px, calc(100svh - 61px)); } body:has(#tk-also:not([hidden])) .sg { min-height: max(600px, calc(100svh - 117px)); } }
 @media (max-width: 880px) { .sg-notes:not(#light) { padding-top: 0; } }
 @media (max-width: 960px) { .sg-cards:has(> :nth-child(3):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sg-cards > :first-child:nth-last-child(3) { grid-column: 1 / -1; } }
 @media (max-width: 960px) { .sg-cards:has(> :nth-child(5):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sg-cards:has(> :nth-child(5):last-child) > :nth-child(n) { grid-column: auto; } .sg-cards:has(> :nth-child(5):last-child) > :first-child { grid-column: 1 / -1; } }
