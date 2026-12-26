@@ -18,7 +18,7 @@ OUT = ROOT / "terykons" / "build" / "tests"
 PICTURES = {"screens", "icon_sheet"}
 TOOLS = ["run_seq_test.py", "run_presets_test.py", "run_bus_test.py", "run_ble_test.py", "run_migrate_test.py",
          "run_dual_core_test.py", "three_pack_test.py", "companion_test.py", "site_analytics_test.py", "live_audio.py", "gain_audio.py", "factory_test.py", "packs_test.py", "cache_ram_test.py",
-         "music_flash_test.py"]
+         "music_flash_test.py", "package_test.py"]
 
 
 def run(name):

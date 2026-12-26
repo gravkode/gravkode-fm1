@@ -113,7 +113,8 @@ on a Mac, every frame is checked (lost, repeated or changed on the way):
   audio; the three together leave about 12 KB free and want the interrupts' stack raised.
 - Ableton Link (1.6): `wifi`, `wifi_stack = "own"`, `link`, `wifi_ap`, `usb_net`; the protocol is base/link/ (GPL-3.0-only: so
   is the firmware as a whole). About 46 KB of the image and 14 KB of RAM, paid for by `boot_pack` (the RAM code and `.data`
-  LZMA-packed), `unity_opt = "z"` (the app for size; the DSP stays -O2) and the app slot up to 0x97000. `pool_spare = 6144`: 6 KB
+  LZMA-packed), `unity_opt = "z"` (the app for size; the DSP stays -O2) and, from 1.6 to 1.9, an app slot up to 0x97000.
+  Since 1.9.1 the slot is the ordinary one, up to 0x93000: Skiff and FMini-1 take no other (`tests/package_test.py`). `pool_spare = 6144`: 6 KB
   kept free, not the usual 8. Its record (LINK, OVER, the networks) is in two sectors at `0xEF000`, 512-byte slots with a CRC;
   older versions never read it. The main loop reads and answers its packets, so a long frame gives it turns
   (`link_yield`: between a frame's strips and HOME's terricons; without them HOME answered a ping after 2 s, not 10 ms).

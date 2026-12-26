@@ -19,6 +19,7 @@
   "stockdone": "Listo. El FM-1 se ha reiniciado con su firmware original.",
   "nomidi": "Este navegador no puede hacerlo. Abre la página en Chrome o Edge, en un ordenador.", "loadfail": "No se pudo cargar: ",
   "start": "Empezando", "verify": "Comprobando", "loader": "Pasando al modo de actualización", "write": "Escribiendo", "reboot": "Reiniciando", "done": "Listo",
+  "refused": "El firmware que hay ahora en el FM-1 no ha aceptado el archivo. Terykons no se ha instalado y el firmware anterior sigue funcionando igual. Desconecta el cable USB, vuelve a conectarlo y pulsa «Instalar» otra vez. Si pasa lo mismo, guarda lo que hayas hecho en ese firmware, vuelve al de fábrica (más abajo en esta página) y luego instala Terykons.",
   "stopped": "Se ha detenido. Desconecta el cable USB, vuelve a conectarlo y pulsa «Instalar» otra vez.", "error": "Error: ",
   "denied": "El navegador no dio acceso al MIDI (SysEx). Permite el MIDI en los ajustes del sitio (el icono junto a la dirección) y pulsa «Instalar» otra vez.",
   "notfound": "No se encuentra el FM-1. Comprueba el cable USB: debe llevar datos, no solo corriente. Cierra otros programas y pestañas que usen MIDI (el instalador o editor de otro firmware) y pulsa «Instalar» otra vez. Si el FM-1 tiene otro firmware, déjalo funcionando tal cual: no hace falta ningún modo de actualización.",

@@ -1,4 +1,5 @@
 {
  "title": "Install Terykons firmware on the M-VAVE FM-1", "description": "Firmware for the M-VAVE FM-1 straight from the browser: Chrome or Edge, a USB cable and a few minutes.",
- "t": {"backuplink": "Back up on the Companion page, then close its tab", "confirmbak": "Installing can lose what Terykons has saved."}
+ "t": {"refused": "The firmware now on this FM-1 did not take the file. Terykons is not installed and the old firmware works as before. Unplug the USB cable, plug it back in and press Install once more. If the same thing happens, save your work from that firmware, put the stock firmware back (lower on this page), then install Terykons.",
+  "backuplink": "Back up on the Companion page, then close its tab", "confirmbak": "Installing can lose what Terykons has saved."}
 }

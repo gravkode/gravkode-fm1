@@ -129,14 +129,17 @@ def tables(site, w, have, what):
 
 def install(site, text, w):
     what = 'install/index.html'
-    have = keys(text, 'en', what)
+    have = keys(text, 'en', what) | {'refused'}
     text = once(text, 'TEXT.en.other = LANG_NAME[LANG2];', 'TEXT.en.other = "";\n/* the site\'s languages (terykons/site/content/LANG/tools/install.json) over the page\'s own */\n'
                 f'for (const [l, t] of Object.entries({tables(site, w, have, what)})) TEXT[l] = {{ ...TEXT.en, ...t }};', what)
     text = once(text, 'let lang = "en";\n', 'let lang = TKL.lang;\n', what)
     text = once(text, 'const t = (k) => TEXT[lang][k];', 'const t = (k) => TEXT[lang][k] ?? TEXT.en[k];', what)
     text = once(text, '$("lang").addEventListener("click", () => { lang = lang === LANG2 ? "en" : LANG2; applyLang(); });', 'addEventListener("tk-lang", (e) => { lang = e.detail; applyLang(); });', what)
     text = once(text, 'if (LANG2 !== "ja" && (navigator.languages || []).some((l) => l.toLowerCase().startsWith(LANG2))) lang = LANG2;\n', '', what)
-    text = once(text, 'TEXT[lang][e.code]', 'TEXT.en[e.code]', what)
+    # (1.9.1) the running firmware took the header and asked no further: a file it does not take. A replug alone will not help
+    text = once(text, 'else if (e && e.code && TEXT[lang][e.code])',
+                'else if (!isStock && e && e.code === "stopped" && /nothing was written$/.test(e.message)) sayK("refused");\n    else if (e && e.code && TEXT.en[e.code])', what)
+    text = once(text, 'const FAILS = new Set([', 'const FAILS = new Set(["refused", ', what)
     text = once(text, 'class="lang" id="lang" lang="ja">日本語<', 'class="lang" id="lang" hidden><', what)
     # the backup: the companion's (the site has no backup/), so its link shows
     if text.count('href="../backup/"') != 2:

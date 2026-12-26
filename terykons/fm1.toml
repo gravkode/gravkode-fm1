@@ -106,7 +106,9 @@ unity_opt = "z"                # (1.6) the app and the platform for size: 40 KB 
 pool_spare = 4096              # (1.6) RAM left over, knowingly less than the 8192 a build asks for by default: the
                                #   Wi-Fi and Link are static, nothing is allocated from it while it runs. (1.7: 6144
                                #   until then; what a block runs once is in the RAM now, 5% of the time back)
-app_end = 0x97000              # (1.6) the app slot up to the pattern bank: [0x93000, 0x97000) was never used
+# (1.9.1) no app_end: the app slot is the ordinary one, [0x4000, 0x93000). 1.6..1.9 had it up to 0x97000, and a firmware
+# that takes only packages of that size (Skiff, FMini-1: their ota.c, OTA_FL_LEN) refused Terykons after its header.
+# tests/package_test.py holds it; an update from 1.6..1.9 erases their code's end, the pattern bank starts at 0x97000
 # (1.7) once a block from RAM: they call a voice's engine being built or put to rest, in the flash, through PLAT_FAR
 # (1.8) and the voice's and the effect's chunks: an engine's Render through its table, a turned knob's work in the flash
 ram_code_allow = ["voices_prepare", "voices_finish", "grav_plaits_render", "_ZL11render_fifojPK20grav_plaits_params_tPfS2_j", "render_chunk", "voice_character", "sounds_prepare", "seq_block", "envelope_set", "effect_chunk", "grav_fx_process", "_ZN6plaits11SixOpEngine6RenderERKNS_16EngineParametersEPfS4_mPb", "_ZN6plaits7FMVoice6RenderEPfm"]
