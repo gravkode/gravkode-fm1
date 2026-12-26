@@ -71,6 +71,8 @@ No luck? Go on from the easiest to the rarest.
 
 **The FM-1 works but no cable and no computer makes the page see it, or it does not start at all.** The FM-1's processor has an update mode of its own that does not depend on the firmware. Terykons enters it if you hold [[REC]] while switching on: the screen says `UPDATE MODE`. The browser's installer cannot see the FM-1 there. What can is a rescue script for a Mac or Linux; the installer's page links to it under "Did it not work?". It first reads and saves the whole memory, then writes the stock firmware. After that Terykons installs from the browser as always.
 
+**Nothing helped.** Under the error on the install page is a link, "Report the problem". It opens a form with the install log already attached. Any other bug, or an idea, goes the same way: `gravkode.github.io/gravkode-fm1/en/feedback/`. Leave an e-mail or your Instagram name if you want an answer.
+
 ::: warning What not to do
 Do not pull the cable "to check". Do not run two installers at once. Do not write `.fwsc` files of unknown origin to the FM-1. The firmware is open and free and comes without a warranty: you install it at your own risk.
 :::
@@ -90,6 +92,6 @@ The other way is M-VAVE's own program, `M-UPGRADE`, from their downloads page. V
 
 ## After a crash {#install-crash}
 
-The FM-1 froze or restarted in the middle of playing? Do not switch it off. Connect the cable, open "Did it not work?" on the installer's page and click "Read the crash report". The report survives a restart but not a switch-off. Copy it and send it to the address at the foot of the site, with a few words on what you were doing.
+The FM-1 froze or restarted in the middle of playing? Do not switch it off. Connect the cable, open "Did it not work?" on the installer's page and click "Read the crash report". The report survives a restart but not a switch-off. Click "Send it to the author": a form opens with the report attached. Add what you were doing before it happened.
 
 {{qr install/ The installer's page}}

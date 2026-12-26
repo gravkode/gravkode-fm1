@@ -1,0 +1,45 @@
+{
+ "title": "A bug or an idea",
+ "seo": "A bug or an idea for Terykons: write to the author",
+ "description": "Found a bug in the Terykons firmware, or miss a feature? Write to the author from this page. No account needed.",
+ "lead": "Say what broke or what is missing. The message goes straight to the author.",
+ "kind": "What it is",
+ "bug": {
+  "name": "Bug",
+  "ask": "What happened?",
+  "hint": "How to repeat it: which track, what to press, what should happen and what does."
+ },
+ "idea": {
+  "name": "Idea",
+  "ask": "What is missing?",
+  "hint": "What you want to do on the FM-1, and what is in the way now."
+ },
+ "version": "Terykons version",
+ "unknown": "I do not know",
+ "back": {
+  "ask": "Where to answer",
+  "hint": "E-mail or your Instagram name. You can leave it empty, but then there will be no answer."
+ },
+ "log": {
+  "install": "The install log goes with the message",
+  "crash": "The crash report goes with the message",
+  "drop": "Leave it out"
+ },
+ "send": "Send",
+ "sending": "Sending…",
+ "done": {
+  "h": "It arrived",
+  "t": "Thank you. The author has it.",
+  "more": "Write another"
+ },
+ "bad": {
+  "empty": "Write a few words first.",
+  "back": "This does not look like an e-mail or an Instagram name.",
+  "fail": "It was not sent. Your text is still here: try again, or write on",
+  "busy": "Too many messages right now. Your text is still here, try again in an hour."
+ },
+ "else": {
+  "t": "On GitHub?",
+  "b": "Open an issue there"
+ }
+}

@@ -168,6 +168,10 @@
        "b": "Questions and answers"
       },
       {
+       "to": "feedback",
+       "b": "A bug or an idea"
+      },
+      {
        "to": "docs",
        "b": "Search the documentation",
        "main": true

@@ -168,6 +168,10 @@
        "b": "Preguntas y respuestas"
       },
       {
+       "to": "feedback",
+       "b": "Un fallo o una idea"
+      },
+      {
        "to": "docs",
        "b": "Buscar en la documentación",
        "main": true

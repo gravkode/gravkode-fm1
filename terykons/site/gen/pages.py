@@ -70,7 +70,7 @@ def put(site, path, lang, langs, page, title, description, main, more=None, robo
 
 
 SCRIPTS = {'home': ['hero.js', 'widgets.js'], 'music': ['player.js'], 'visuals': [f'stage/{n}.js' for n in ('music', 'stage', 'flight', 'shaft', 'dust', 'fern', 'scope', 'page')], 'packs': ['player.js'], 'docs': ['search.js'], 'faq': [], 'link': ['widgets.js'], 'live': ['widgets.js'], 'song': ['widgets.js'], 'usb': ['widgets.js'],
-           'signal': ['widgets.js'], 'panel': ['widgets.js'], 'sequencer': ['widgets.js'], 'engines': ['engines.js'], 'features': [], 'guide': [], 'academy': ['academy.js']}
+           'signal': ['widgets.js'], 'panel': ['widgets.js'], 'sequencer': ['widgets.js'], 'engines': ['engines.js'], 'features': [], 'guide': [], 'academy': ['academy.js'], 'feedback': ['feedback.js']}
 
 
 def make(site):

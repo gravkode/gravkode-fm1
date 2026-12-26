@@ -28,6 +28,7 @@
   {"id": "midi", "path": "docs/midi/", "under": "docs"},
   {"id": "faq", "path": "docs/faq/", "under": "docs"},
   {"id": "trouble", "path": "docs/troubleshooting/", "under": "docs"},
+  {"id": "feedback", "path": "feedback/"},
   {"id": "guide", "path": "guide/"},
   {"id": "panel", "path": "guide/panel/", "under": "guide"},
   {"id": "signal", "path": "guide/signal/", "under": "guide"},

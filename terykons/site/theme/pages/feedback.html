@@ -1,0 +1,19 @@
+{{>top}}
+<section class="sec tight"><div class="wrap">
+  <form class="fb" id="fb" data-to="{{@to}}" data-site="{{@host}}" novalidate>
+    <fieldset class="fb-kind"><legend class="sr">{{kind}}</legend>
+      <label><input type="radio" name="kind" value="bug" checked><span>{{bug.name}}</span></label><label><input type="radio" name="kind" value="idea"><span>{{idea.name}}</span></label></fieldset>
+    <p class="fb-f"><label for="fb-text" id="fb-ask">{{bug.ask}}</label><span class="fb-hint" id="fb-hint">{{bug.hint}}</span>
+      <textarea id="fb-text" rows="7" maxlength="1500" aria-describedby="fb-hint fb-bad"></textarea></p>
+    <div class="fb-log" id="fb-log" hidden><details><summary id="fb-logh"></summary><pre id="fb-logt" tabindex="0"></pre></details><button type="button" id="fb-drop">{{log.drop}}</button></div>
+    <p class="fb-f fb-ver" id="fb-ver"><label for="fb-v">{{version}}</label>
+      <select id="fb-v"><option value="">{{@unknown}}</option>{{#releases}}<option>{{&v}}</option>{{/releases}}</select></p>
+    <p class="fb-f"><label for="fb-back">{{back.ask}}</label><span class="fb-hint" id="fb-backh">{{back.hint}}</span>
+      <input id="fb-back" type="text" maxlength="100" autocomplete="email" autocapitalize="off" spellcheck="false" aria-describedby="fb-backh fb-bad"></p>
+    <p class="fb-bad" id="fb-bad" role="alert"></p>
+    <p class="acts"><button type="submit" class="btn go" id="fb-go">{{send}}</button></p>
+  </form>
+  <div class="fb fb-done" id="fb-done" tabindex="-1" hidden><h2>{{done.h}}</h2><p>{{done.t}}</p><p class="acts"><button type="button" class="btn" id="fb-more">{{done.more}}</button></p></div>
+  <p class="fb-else dim">{{else.t}} <a href="{{!repo /issues/new}}">{{else.b}}</a></p>
+  <script type="application/json" id="fb-say">{{&say}}</script>
+</div></section>

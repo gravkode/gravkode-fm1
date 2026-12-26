@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: MPL-2.0
 // The site's install page as built (terykons/site/build.py), in Chrome, against a stand-in FM-1 on a fake WebMIDI: a whole
 // install and what the FM-1 was given, a refused file, the four languages at two widths, and the count (web/install_app.js):
-// what is sent, once, only after an install, and not after a no to the analytics or from another place than the site. Nothing leaves this machine.
+// what is sent, once, only after an install, and not after a no to the analytics or from another place than the site. Then the
+// page "a bug or an idea" (theme/feedback.js): what the install page hands on to it, what it sends and what it says to
+// every answer. Nothing leaves this machine.
 //   node terykons/tests/install_page_test.mjs terykons/build/site-new [DIR for pictures]
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -13,7 +15,7 @@ import { logicalImage } from '../../base/web/fm1pkg.js';
 
 const [site, pics] = process.argv.slice(2);
 if (!site) { console.error('install_page_test.mjs SITE [DIR]'); process.exit(2); }
-const ROOT = resolve(site), COUNT = 'https://count.test/exec', BASE = '/gravkode-fm1/';
+const ROOT = resolve(site), COUNT = 'https://count.test/exec', FEED = 'https://feed.test/exec', BASE = '/gravkode-fm1/';
 const CHROME = process.env.CHROME || ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find(existsSync);
 let fails = 0;
 const check = (ok, msg, more) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${msg}${ok || more === undefined ? '' : ': ' + JSON.stringify(more)}`); if (!ok) fails++; };
@@ -31,7 +33,7 @@ const server = createServer((q, a) => {
   if (!p || p.endsWith('/')) p += 'index.html';
   const f = normalize(join(ROOT, p));
   if (!f.startsWith(ROOT) || !existsSync(f)) { a.writeHead(404).end(); return; }
-  const body = p === 'install/index.html' ? page.replace(/var COUNT = '[^']*'/, `var COUNT = '${COUNT}'`).replace(/SITE = '[^']*'/, `SITE = '${q.url.includes('away') ? 'else.test' : '127.0.0.1'}'`) : readFileSync(f);
+  const body = p.endsWith('feedback/index.html') ? readFileSync(f, 'utf8').replace(/data-to="[^"]*" data-site="[^"]*"/, `data-to="${FEED}" data-site="${q.url.includes('away') ? 'else.test' : '127.0.0.1'}"`) : p === 'install/index.html' ? page.replace(/var COUNT = '[^']*'/, `var COUNT = '${COUNT}'`).replace(/SITE = '[^']*'/, `SITE = '${q.url.includes('away') ? 'else.test' : '127.0.0.1'}'`) : readFileSync(f);
   a.writeHead(200, { 'Content-Type': TYPES[p.split('.').pop()] || 'application/octet-stream' }).end(body);
 }).listen(0, '127.0.0.1');
 await new Promise((r) => server.on('listening', r));
@@ -55,6 +57,7 @@ const fake = (o) => `(() => {
     if (!on) return;
     const d = Array.from(b), j = d.join();
     if (j === HS) { const t = [...F.name].map((c) => c.charCodeAt(0)); tx([0xF0, ...pack7([0, 0x59, 0x11, 0, 0, 0, ...t, ...new Array(28 - t.length).fill(0)]), 0xF7]); return; }
+    if (j === '240,125,76,71,247') { for (const x of ['reset 3, pc 0800abcd', 'last page MIX', 'end']) tx([0xF0, 0x7D, 0x4C, 0x47, ...[...x].map((c) => c.charCodeAt(0)), 0xF7]); return; }
     if (j === UP) { F.pass = F.name.startsWith('ota-') ? 1 : 0; at = 0; finish = 0; next(); return; }
     const u = unpack7(d.slice(1, -1));
     if (u[2] !== 0x30) return;
@@ -74,7 +77,7 @@ const url = await new Promise((ok, no) => { let s = ''; chrome.stderr.on('data',
 const sock = new WebSocket(url);
 await new Promise((r) => { sock.onopen = r; });
 let id = 0;
-const wait = new Map(), out = [], errors = [], tabs = new Map();
+const wait = new Map(), out = [], errors = [], tabs = new Map(), answer = {};
 const send = (method, params = {}, sessionId) => new Promise((a, b) => { const i = ++id; wait.set(i, [a, b]); sock.send(JSON.stringify({ id: i, method, params, sessionId })); });
 const sleep = (t) => new Promise((r) => setTimeout(r, t));
 sock.onmessage = (m) => {
@@ -83,11 +86,11 @@ sock.onmessage = (m) => {
   if (d.method === 'Fetch.requestPaused') {                 // whatever is not this server's stops here
     const r = d.params.request;
     out.push({ tab: tabs.get(d.sessionId), url: r.url, method: r.method, body: r.postData, headers: r.headers });
-    send('Fetch.fulfillRequest', { requestId: d.params.requestId, responseCode: 200, body: '' }, d.sessionId).catch(() => {});
+    send('Fetch.fulfillRequest', { requestId: d.params.requestId, ...(r.url === FEED ? { responseCode: answer[tabs.get(d.sessionId)] === 500 ? 500 : 200, responseHeaders: [{ name: 'Access-Control-Allow-Origin', value: '*' }], body: Buffer.from(String(answer[tabs.get(d.sessionId)] ?? 'ok')).toString('base64') } : { responseCode: 200, body: '' }) }, d.sessionId).catch(() => {});
   }
   if (d.method === 'Runtime.exceptionThrown') errors.push(d.params.exceptionDetails.exception?.description || d.params.exceptionDetails.text);
 };
-async function tab(name, { lang = 'en', w = 1280, h = 1000, keep = {}, ask = '', ...o } = {}) {
+async function tab(name, { lang = 'en', w = 1280, h = 1000, keep = {}, ask = '', to = '', ...o } = {}) {
   const { browserContextId } = await send('Target.createBrowserContext');      // (a visitor of its own: nothing kept from the others)
   const { targetId } = await send('Target.createTarget', { url: 'about:blank', browserContextId });
   const { sessionId: s } = await send('Target.attachToTarget', { targetId, flatten: true });
@@ -97,7 +100,7 @@ async function tab(name, { lang = 'en', w = 1280, h = 1000, keep = {}, ask = '',
   await send('Fetch.enable', { patterns: [{ urlPattern: 'https://*' }] }, s);
   await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 500 }, s);
   await send('Page.addScriptToEvaluateOnNewDocument', { source: `for (const [k, v] of Object.entries(${JSON.stringify(keep)})) try { localStorage.setItem(k, v); } catch (e) {}\n` + fake({ total: image.length, product: meta.product, ...o }) }, s);
-  await send('Page.navigate', { url: `${HERE}install/?lang=${lang}${ask}` }, s);
+  await send('Page.navigate', { url: HERE + (to || `install/?lang=${lang}${ask}`) }, s);
   const js = async (e) => { const r = await send('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true }, s); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
   for (let i = 0; i < 60 && !(await js(`document.readyState === 'complete' && !document.getElementById('go')?.disabled`)); i++) await sleep(100);
   const shot = async (n, full) => { if (pics) writeFileSync(join(pics, n + '.png'), Buffer.from((await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: !!full }, s)).data, 'base64')); };
@@ -107,6 +110,10 @@ async function tab(name, { lang = 'en', w = 1280, h = 1000, keep = {}, ask = '',
   return { js, shot, install, at, until };
 }
 const seen = (t, i) => t.js(`(() => { const e = document.querySelector(${JSON.stringify(i)}); return !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility === 'visible'; })()`);
+const said = (n) => out.filter((r) => r.tab === n && r.url === FEED).map((r) => JSON.parse(r.body));
+const gone = async (t, x) => { for (let i = 0; i < 60; i++) { await sleep(100); if (await t.js(`location.pathname.endsWith(${JSON.stringify(x)}) && document.readyState === 'complete'`).catch(() => false)) return true; } return false; };
+const write = (t, text, back, kind) => t.js(`(() => { const e = (i) => document.getElementById(i); ${kind ? `document.querySelector('[value=${kind}]').click();` : ''} e('fb-text').value = ${JSON.stringify(text)}; e('fb-back').value = ${JSON.stringify(back)}; e('fb-go').click(); })()`).then(() => sleep(500));
+const word = (t, i) => t.js(`document.getElementById(${JSON.stringify(i)}).textContent`);
 const told = (n) => out.filter((r) => r.tab === n && r.url === COUNT);
 
 try {
@@ -143,6 +150,23 @@ try {
       check(await seen(t, '#go') && await t.js(`!document.getElementById('go').disabled`), 'refused: the button is there to try again');
       check(told('refused').length === 0, 'refused: not counted');
       await t.shot('refused');
+      check(await seen(t, '#tellus'), 'refused: a way to tell the author');
+      const [alert, log] = await t.js(`[document.getElementById('alert').textContent, document.getElementById('log').textContent.replace(/^ +at .*\\n/gm, '').trim()]`);
+      await t.js(`document.getElementById('tellus').click()`);
+      check(await gone(t, '/en/feedback/') && await seen(t, '#fb-log') && !(await seen(t, '#fb-ver')), 'it opens the form, in the same language, with the log');
+      const l = await word(t, 'fb-logt');
+      check(new RegExp(`^Terykons ${meta.version}, Chrome \\d+, \\w+\\n`).test(l) && l.includes(alert.slice(0, 60)) && l.endsWith(log.slice(-200)) && l.length <= 2200, 'the log: the version, the browser, what was said and the end of it', l);
+      await t.js(`document.querySelector('#fb-log details').open = true`);
+      await t.shot('form-log', true);
+      await write(t, ' It stops at once. ', ' me@mail.test ');
+      const m = said('refused');
+      check(m.length === 1 && JSON.stringify(m[0]) === JSON.stringify({ k: 'bug', t: 'It stops at once.', c: 'me@mail.test', v: '', l }), 'sent: the words, the contact and the log that was seen', m);
+      const h = out.find((r) => r.url === FEED && r.tab === 'refused').headers;
+      check(!Object.keys(h).some((k) => /^(cookie|referer)$/i.test(k)), 'without a cookie or the page\'s address', h);
+      check(await seen(t, '#fb-done') && !(await seen(t, '#fb')), 'and it says that it arrived');
+      await t.shot('form-done');
+      await t.js(`document.getElementById('fb-more').click()`);
+      check(await seen(t, '#fb') && !(await seen(t, '#fb-log')) && await seen(t, '#fb-ver') && await t.js(`!sessionStorage.length && !document.getElementById('fb-text').value`), 'another one starts empty, without the log');
     })(),
     (async () => {                                          // no FM-1
       const t = await tab('none', { none: true, lang: 'ru' });
@@ -158,7 +182,44 @@ try {
     (async () => {
       const t = await tab('nomidi', { nomidi: true });
       check(await t.at() === 'fail' && /Chrome or Edge/.test(await t.js(`document.getElementById('alert').textContent`)), 'a browser without MIDI: said at once');
+      check(!(await seen(t, '#tellus')), 'a browser without MIDI: nothing to report');
       await t.shot('nomidi');
+    })(),
+    (async () => {                                          // the record of a crash
+      const t = await tab('crash', { lang: 'uk' });
+      await t.js(`document.getElementById('fix').open = true; document.getElementById('reportgo').click()`);
+      for (let i = 0; i < 100 && !(await seen(t, '#reportsend')); i++) await sleep(100);
+      await t.js(`document.getElementById('reportsend').click()`);
+      check(await gone(t, '/gravkode-fm1/feedback/') && /збій/.test(await word(t, 'fb-logh')) && /pc 0800abcd\nlast page MIX$/.test(await word(t, 'fb-logt')), 'a crash report goes on to the form');
+      await t.js(`document.getElementById('fb-drop').click()`);
+      await write(t, 'Завис', '');
+      check(said('crash').length === 1 && said('crash')[0].l === '', 'left out: not sent', said('crash'));
+    })(),
+    (async () => {                                          // the form by itself
+      const t = await tab('form', { to: 'ru/feedback/#log' });
+      check(!(await seen(t, '#fb-log')) && await seen(t, '#fb-ver'), 'the form alone: no log');
+      await write(t, ' ', '');
+      check(said('form').length === 0 && await seen(t, '#fb-bad') && await t.js(`document.activeElement.id`) === 'fb-text', 'nothing written: said, nothing sent');
+      await write(t, 'Молчит D3', 'вот так');
+      check(said('form').length === 0 && await t.js(`document.activeElement.id`) === 'fb-back', 'not a contact: said, nothing sent');
+      for (const [a, want] of [[500, 'Не ушло'], ['<html>', 'Не ушло'], ['busy', 'через час']]) {
+        answer.form = a;
+        await write(t, 'Молчит D3', '@Some.name_1');
+        check((await word(t, 'fb-bad')).includes(want) && await t.js(`document.getElementById('fb-text').value`) === 'Молчит D3' && !(await t.js(`document.getElementById('fb-go').disabled`)), `the answer ${a}: said, the text stays`, await word(t, 'fb-bad'));
+      }
+      await t.shot('form-fail', true);
+      answer.form = 'ok';
+      await t.js(`document.getElementById('fb-v').value = ${JSON.stringify(meta.version)}`);
+      await write(t, 'Молчит D3', 'https://www.instagram.com/some.name_1/?hl=ru');
+      check(JSON.stringify(said('form').at(-1)) === JSON.stringify({ k: 'bug', t: 'Молчит D3', c: 'some.name_1', v: meta.version, l: '' }) && await seen(t, '#fb-done'), 'a bug: with the version', said('form').at(-1));
+      await t.js(`document.getElementById('fb-more').click()`);
+      await write(t, 'Хочу свинг на дорожку', '', 'idea');
+      check(JSON.stringify(said('form').at(-1)) === JSON.stringify({ k: 'idea', t: 'Хочу свинг на дорожку', c: '', v: '', l: '' }), 'an idea: without one', said('form').at(-1));
+    })(),
+    (async () => {
+      const t = await tab('trial', { to: 'en/feedback/?away' });
+      await write(t, 'A trial', '');
+      check(said('trial').length === 0 && await seen(t, '#fb-bad'), 'the form in another place than the site: nothing sent, and said so');
     })(),
     (async () => {                                          // another file for the stock firmware: said beside it, not above
       const t = await tab('stock');
@@ -176,7 +237,13 @@ try {
     await t.shot(`${lang}-${w}`);
     if (lang === 'ru') { await t.js(`document.querySelectorAll('details').forEach((d) => { d.open = true; })`); await t.shot(`${lang}-${w}-open`, true); }
   }
-  check(!out.some((r) => r.url !== COUNT), 'nothing else asked for outside the site', [...new Set(out.map((r) => r.url))]);
+  for (const [lang, to] of [['ru', 'ru/feedback/'], ['uk', 'feedback/'], ['en', 'en/feedback/'], ['es', 'es/feedback/']]) for (const [w, h] of [[1280, 900], [360, 800]]) {
+    const t = await tab(`form${lang}${w}`, { to, w, h, keep: { 'terykons-analytics': 'no', 'terykons-lang': lang } });
+    const r = await t.js(`({ wide: document.documentElement.scrollWidth > innerWidth + 1, foot: [...document.querySelectorAll('.tk-foot a')].some((a) => a.pathname === location.pathname) })`);
+    check(!r.wide && r.foot, `the form ${lang} ${w}: nothing wider than the window, and in the footer`, r);
+    await t.shot(`form-${lang}-${w}`, true);
+  }
+  check(!out.some((r) => r.url !== COUNT && r.url !== FEED), 'nothing else asked for outside the site', [...new Set(out.map((r) => r.url))]);
   check(!errors.length, 'no errors on the page', errors);
 } finally {
   sock.close(); chrome.kill(); server.close(); await sleep(400);

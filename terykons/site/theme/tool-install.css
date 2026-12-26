@@ -17,6 +17,8 @@ progress { height: 16px; margin: 14px 0 20px; }
 #alert { font-size: 18px; line-height: 1.5; font-weight: 600; margin: 14px 0 0; padding: 16px 20px; border: 1px solid #a5402d; border-radius: 14px; background: #2e1511; color: #ffc9bc; }
 .mind { margin: 0 0 10px; padding: 14px 18px; border-radius: 14px; background: #2e1511; border: 1px solid #a5402d; color: #ffd9cf; font-weight: 700; font-size: 20px; line-height: 1.35; }
 .calm { margin: 0; color: var(--dim); }
+.tellus { display: none; margin: 0 0 18px; }
+.tellus a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .keep { margin: 14px 0 0; }
 .keep a { font-weight: 600; }
 [data-at=busy] :is(.way, .press, .keep), [data-at=done] :is(.way, .press, .keep) { display: none; }
@@ -26,7 +28,9 @@ progress { height: 16px; margin: 14px 0 20px; }
 [data-at=done] .next { margin: 0; font-size: 20px; }
 [data-at=fail] .way { display: none; }
 [data-at=fail] { display: flex; flex-direction: column; }
-[data-at=fail] #alert { order: -1; margin: 0 0 18px; }
+[data-at=fail] :is(#alert, .tellus) { order: -1; }
+[data-at=fail] #alert { margin: 0 0 6px; }
+[data-at=fail]:not([data-why=nomidi]) .tellus { display: block; }
 [data-at=fail] #status { display: none; }
 #portpick { margin: 18px 0 0; }
 .opt { align-items: center; } .opt input { margin: 0 !important; } .opt label { padding: 10px 0; }

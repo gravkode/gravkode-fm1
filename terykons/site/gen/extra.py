@@ -114,6 +114,15 @@ def page_visuals(site, lang, here, w):
             'cards': [{**x, 'shot': shot(site, here, 'towns-latin' if latin and x['id'] == 'towns' else x['id'], x['alt'])} for x in w['scenes']['list']]}
 
 
+def page_feedback(site, lang, here, w):
+    """a bug or an idea: where it goes is the count's own address (web/install_app.js), the versions are the changelog's"""
+    m = re.findall(r"var COUNT = '([^']+)', SITE = '([^']+)';", (APP / 'web/install_app.js').read_text(encoding='utf-8'))
+    if len(m) != 1:
+        raise SystemExit('web/install_app.js: not one COUNT')
+    say = {k: w[k] for k in ('bug', 'idea', 'log', 'send', 'sending', 'bad')}
+    return {'to': m[0][0], 'host': m[0][1], 'releases': [r for r in releases(site, lang) if r['date']][:10], 'say': json.dumps(say, ensure_ascii=False).replace('</', '<\\/')}
+
+
 ABC = 'абвгґдеєжзиіїйклмнопрстуфхцчшщьюя'
 
 

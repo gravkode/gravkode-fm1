@@ -1,0 +1,45 @@
+{
+ "title": "Un fallo o una idea",
+ "seo": "Un fallo o una idea para Terykons: escribe al autor",
+ "description": "¿Has visto un fallo en el firmware Terykons o te falta una función? Escribe al autor desde esta página, sin registrarte.",
+ "lead": "Cuenta qué se ha roto o qué falta. El mensaje le llega al autor enseguida.",
+ "kind": "Qué es",
+ "bug": {
+  "name": "Fallo",
+  "ask": "¿Qué ha pasado?",
+  "hint": "Cómo repetirlo: qué pista, qué hay que pulsar, qué debería pasar y qué pasa."
+ },
+ "idea": {
+  "name": "Idea",
+  "ask": "¿Qué falta?",
+  "hint": "Qué quieres hacer en el FM-1 y qué te lo impide ahora."
+ },
+ "version": "Versión de Terykons",
+ "unknown": "No lo sé",
+ "back": {
+  "ask": "Dónde responderte",
+  "hint": "Correo o nombre de Instagram. Puedes dejarlo vacío, pero entonces no habrá respuesta."
+ },
+ "log": {
+  "install": "El registro de la instalación va con el mensaje",
+  "crash": "El registro del fallo va con el mensaje",
+  "drop": "No adjuntarlo"
+ },
+ "send": "Enviar",
+ "sending": "Enviando…",
+ "done": {
+  "h": "Ha llegado",
+  "t": "Gracias. El autor ya lo tiene.",
+  "more": "Escribir otro"
+ },
+ "bad": {
+  "empty": "Escribe al menos unas palabras.",
+  "back": "Esto no parece un correo ni un nombre de Instagram.",
+  "fail": "No se ha enviado. Tu texto sigue aquí: prueba otra vez o escribe por",
+  "busy": "Hay demasiados mensajes ahora. Tu texto sigue aquí, prueba dentro de una hora."
+ },
+ "else": {
+  "t": "¿Tienes cuenta en GitHub?",
+  "b": "Abre una incidencia allí"
+ }
+}

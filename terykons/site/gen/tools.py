@@ -129,7 +129,7 @@ def tables(site, w, have, what):
 
 # the installer's words that no page of ours shows, and those it has and base's has not
 INSTALL_GONE = {'intro', 'direct', 'bakok', 'manual'}
-INSTALL_OWN = {'refused', 's1h', 's1', 's2h', 's2', 's3h', 's3', 'ready', 'calm', 'next', 'first', 'logh', 'fixh', 'fix1h', 'fix1', 'fix2h', 'fix2', 'fix3h', 'mbooth', 'credh'}
+INSTALL_OWN = {'refused', 's1h', 's1', 's2h', 's2', 's3h', 's3', 'ready', 'calm', 'next', 'first', 'logh', 'fixh', 'fix1h', 'fix1', 'fix2h', 'fix2', 'fix3h', 'mbooth', 'credh', 'tellus', 'reportsend'}
 
 
 def install(site, text, w):
@@ -155,6 +155,7 @@ function at() {
   const b = $("box"), was = b.dataset.at || "";
   const now = !lastKey ? "" : BUSY.has(lastKey) ? "busy" : DONE.has(lastKey) ? "done" : FAILS.has(lastKey) ? "fail" : "";
   b.classList.toggle("stock", lastKey === "stockdone");
+  b.dataset.why = lastKey || "";
   if (now === was) return;
   b.dataset.at = now;
   if (now === "busy" || now === "fail" && was) b.scrollIntoView({ block: "start" });
@@ -169,7 +170,7 @@ let lastKey = null, lastArg = "", lastPct = null;
     text = once(text, 'function show() {\n', 'function show() {\n  at();\n', what)
     text = once(text, 'const sayK = (k, arg = "") => { ', 'const sayK = (k, arg = "") => { if (/^stock(ok|unknown|bad|damaged|modified)$/.test(k)) { note = k; showNote(); return; } ', what)
     text = once(text, 'const say = (txt) => { lastKey = null; ', 'const say = (txt) => { lastKey = null; at(); ', what)
-    text = once(text, '  $("lang").textContent = t("other");\n', '  $("lang").textContent = t("other");\n  showNote();\n  $("first").href = TKL.words.up + TKL.words.prefix[lang] + "guide/";\n', what)
+    text = once(text, '  $("lang").textContent = t("other");\n', '  $("lang").textContent = t("other");\n  showNote();\n  $("first").href = TKL.words.up + TKL.words.prefix[lang] + "guide/";\n  $("tellus").href = feedback();\n', what)
     text = once(text, 'say(`TERYKONS ${meta.version}`);', 'sayK("ready");', what)
     text = once(text, 'const el = $("log"), ', '$("logbox").classList.add("on");\n  const el = $("log"), ', what)
     # the question before writing says what can be lost; its button is the answer (base's asks for a tick as well)
@@ -186,6 +187,22 @@ let lastKey = null, lastArg = "", lastPct = null;
         raise SystemExit(f'{what}: {len(m)} analytics blocks, not one')
     ga = once(pages.bar(site, m[0]), "      else if (c !== 'no') bar();\n", '', what)
     text = text.replace(m[0], ga + '\n  addEventListener("tk-ask", function () { TK_GA.ask(); });')
+    # what went wrong goes on to the page "a bug or an idea" (theme/feedback.js): what was said and the log, or the record of a crash
+    text = once(text, 'let note = null;\n', """const feedback = () => TKL.words.up + TKL.words.prefix[lang] + "feedback/";
+function browserName() {
+  const u = navigator.userAgent, m = /(Edg|OPR|Firefox|Chrome|Version)\\/(\\d+)/.exec(u.replace(/Chrome\\/\\d+(?=.*(?:Edg|OPR)\\/)/, "")) || [];
+  const os = /Android|iPhone|iPad|Windows|Mac|CrOS|Linux/.exec(u);
+  return `${({ Edg: "Edge", OPR: "Opera", Version: "Safari" })[m[1]] || m[1] || "?"} ${m[2] || ""}, ${os ? os[0] : "?"}`;
+}
+function toFeedback(w, body) {
+  try { sessionStorage.setItem("terykons-report", JSON.stringify({ w, t: `Terykons ${meta.version}, ${browserName()}\\n${body}` })); } catch (e) {}
+  location.href = feedback() + "#log";
+}
+$("tellus").addEventListener("click", (e) => { e.preventDefault(); toFeedback("install", `${$("alert").textContent}\\n\\n${$("log").textContent.replace(/^ +at .*\\n/gm, "")}`); });
+$("reportsend").addEventListener("click", () => toFeedback("crash", $("report").value));
+let note = null;
+""", what)
+    text = once(text, '$("report").hidden = $("reportcopy").hidden = false;', '$("report").hidden = $("reportcopy").hidden = $("reportsend").hidden = false;', what)
     # every place the script asks for by name is in our body
     ids = set(re.findall(r'\sid="([\w-]+)"', text))
     for i in sorted(set(re.findall(r'\$\("([\w-]+)"\)', text)) - ids):
