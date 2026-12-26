@@ -1,0 +1,653 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0
+     Copyright (C) 2026 Henri David
+     Copyright (C) 2026 Charles Vestal
+     The companion page (docs/COMPANION.md): any fm1-base firmware built with companion = true, over Web MIDI or the
+     browser emulator (its port part, web/emu/parts/port_client.js, when the site has it): what the FM-1 runs and has,
+     its files as a librarian keeps them (by kind; downloaded, replaced, deleted; all of them backed up into one zip
+     and put back from one, only what changed sent) and its parameters (edited, kept up to date while shown). Nothing
+     of any one app here: everything comes from the FM-1 (device/companion.c). companion.js beside it is the protocol,
+     zip.js the zip files; tools/make_site.py puts them in a site's companion/ (and fm1ports.js at the site's top)
+     with companion = true. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back up FM-1 patterns and sounds · Companion · Terykons</title>
+<meta name="description" content="Keep an FM-1&#x27;s patterns, sounds, song and settings on a computer: back them up, put them back. Chrome or Edge.">
+<style>
+:root { --bg: #faf4e8; --fg: #48392f; --dim: #6e5c4b; --rule: #e6dccb; --card: #fffaf1; --accent: #b84a1e; --on-accent: #fff;
+        --teal: #1f7a71; --bad: #a3271b; --focus: #1f6fd1; color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #1c1814; --fg: #f2e8d8; --dim: #b3a28e; --rule: #3a322a; --card: #26201b;
+                                    --accent: #f28a5a; --on-accent: #2a140a; --teal: #4cc3b6; --bad: #ff8a73; --focus: #79adff;
+                                    color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #1c1814; --fg: #f2e8d8; --dim: #b3a28e; --rule: #3a322a; --card: #26201b;
+                           --accent: #f28a5a; --on-accent: #2a140a; --teal: #4cc3b6; --bad: #ff8a73; --focus: #79adff;
+                           color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); padding: 32px 16px 64px;
+       font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 44rem; margin: 0 auto; }
+h1 { font-size: 24px; font-weight: 600; margin: 0 0 8px; }
+h2 { font-size: 18px; font-weight: 600; margin: 0 0 12px; }
+h3 { font-size: 13px; font-weight: 600; margin: 16px 0 4px; color: var(--dim); text-transform: uppercase; letter-spacing: .04em; }
+p { margin: 0 0 12px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.lede { color: var(--dim); margin-bottom: 20px; }
+.card { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; margin: 0 0 16px; }
+button, label.pick { font: inherit; border-radius: 999px; padding: 6px 18px; cursor: pointer; display: inline-block;
+                     background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); }
+button.plain, label.pick { background: none; color: var(--fg); border-color: var(--dim); }
+button.small, label.pick.small { padding: 2px 12px; font-size: 14px; }
+button:disabled, label.pick.off { opacity: .45; cursor: default; }
+label.pick input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+label.pick:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.status { border-left: 4px solid var(--teal); background: var(--card); border-radius: 0 10px 10px 0; padding: 10px 14px; margin: 0 0 16px; }
+.status.err { border-left-color: var(--bad); }
+.status p { margin: 0; }
+#alert { color: var(--bad); font-weight: 600; }
+progress { width: 100%; height: 8px; accent-color: var(--accent); margin: 8px 0; }
+[hidden] { display: none !important; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; margin: 0; }
+dt { color: var(--dim); }
+dd { margin: 0; overflow-wrap: anywhere; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { font-size: 13px; border: 1px solid var(--rule); border-radius: 999px; padding: 0 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+td { border-bottom: 1px solid var(--rule); padding: 6px 4px; vertical-align: middle; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--dim); }
+td.acts { text-align: right; }
+td.acts .row { justify-content: flex-end; gap: 6px; }
+.opt { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0 0; }
+.opt input { margin-top: 6px; accent-color: var(--accent); }
+.param { display: grid; grid-template-columns: minmax(7rem, 1fr) 2fr minmax(5.5rem, auto); gap: 10px; align-items: center; padding: 4px 0; }
+.param input[type=range] { width: 100%; accent-color: var(--teal); }
+.param input[type=number], .param select { font: inherit; width: 100%; padding: 2px 6px; border: 1px solid var(--rule);
+       border-radius: 6px; background: var(--bg); color: var(--fg); }
+.param .ro { color: var(--dim); }
+.small { color: var(--dim); font-size: 14px; }
+ul.report { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
+@media (max-width: 34rem) {
+  .param { grid-template-columns: 1fr 1fr; } .param .ctl { grid-column: 1 / -1; grid-row: 2; }
+  td.num { display: none; }
+}
+</style>
+<link rel="canonical" href="https://gravkode.github.io/gravkode-fm1/companion/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Terykons">
+<meta property="og:title" content="Back up FM-1 patterns and sounds · Companion · Terykons">
+<meta property="og:description" content="Keep an FM-1&#x27;s patterns, sounds, song and settings on a computer: back them up, put them back. Chrome or Edge.">
+<meta property="og:url" content="https://gravkode.github.io/gravkode-fm1/companion/">
+<meta property="og:image" content="https://gravkode.github.io/gravkode-fm1/assets/img/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gravkode.github.io/gravkode-fm1/companion/","url":"https://gravkode.github.io/gravkode-fm1/companion/","name":"Companion","description":"Keep an FM-1's patterns, sounds, song and settings on a computer: back them up, put them back. Chrome or Edge.","inLanguage":"en","isPartOf":{"@id":"https://gravkode.github.io/gravkode-fm1/#site"},"publisher":{"@id":"https://gravkode.github.io/gravkode-fm1/#gravcode"},"dateModified":"2026-12-26","breadcrumb":{"@id":"https://gravkode.github.io/gravkode-fm1/companion/#way"}},{"@type":"WebSite","@id":"https://gravkode.github.io/gravkode-fm1/#site","name":"Terykons","url":"https://gravkode.github.io/gravkode-fm1/","inLanguage":["uk","en","ru","es"],"publisher":{"@id":"https://gravkode.github.io/gravkode-fm1/#gravcode"}},{"@type":"Organization","@id":"https://gravkode.github.io/gravkode-fm1/#gravcode","name":"GRAVCODE","url":"https://gravkode.github.io/gravkode-fm1/","logo":"https://gravkode.github.io/gravkode-fm1/assets/icon.svg","sameAs":["https://github.com/gravkode","https://www.instagram.com/gravcode_"]},{"@type":"BreadcrumbList","@id":"https://gravkode.github.io/gravkode-fm1/companion/#way","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gravkode.github.io/gravkode-fm1/en/"},{"@type":"ListItem","position":2,"name":"Companion","item":"https://gravkode.github.io/gravkode-fm1/companion/"}]}]}</script>
+<meta name="theme-color" content="#0b0a0c">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+/* SPDX-License-Identifier: MPL-2.0 */
+/* until the site's fonts are here: Arial brought to their width, so that nothing moves when they come (measured on the manual's text) */
+@font-face { font-family: 'Body Meter'; font-weight: 400; src: local('Arial'), local('ArialMT'), local('Liberation Sans'); size-adjust: 94%; }
+@font-face { font-family: 'Body Meter'; font-weight: 400; src: local('Arial'), local('ArialMT'), local('Liberation Sans'); size-adjust: 96%; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Body Meter'; font-weight: 600 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 90%; }
+@font-face { font-family: 'Body Meter'; font-weight: 600 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 90%; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Head Meter'; font-weight: 600 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 82%; }
+@font-face { font-family: 'Head Meter'; font-weight: 600 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 85%; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+/* the tool pages in the site's colours: put after each page's own style (three :root win over its dark one's two) */
+:root:root:root { --bg: #0b0a0c; --fg: #ddd3c1; --dim: #aaa091; --rule: #3d363b; --card: #131116; --accent: #ffab2e; --on-accent: #1c1206; --good: #63d08c; --bad: #ff8f80; --focus: #ffab2e; --teal: #ffab2e;
+  --ground: #0b0a0c; --ink: #ddd3c1; --muted: #aaa091; color-scheme: dark; }
+html { -webkit-text-size-adjust: 100%; }
+#tk-foot { display: block; margin-top: 64px; }
+.tk-framed #tk-head, .tk-framed #tk-foot { display: none; }
+#tk-head, #tk-foot { font-size: 16px; }
+/* the installer, Wi-Fi and the companion: text pages */
+body { margin: 0; padding: 0; font: 400 18px/1.62 'Barlow', 'Body Meter', 'Fira Sans', system-ui, sans-serif; overflow-wrap: break-word; }
+main { max-width: 720px; padding: clamp(28px, 5vw, 60px) clamp(18px, 4vw, 40px) 0; }
+h1, h2, h3 { font-family: 'Barlow Semi Condensed', 'Head Meter', 'Fira Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 700; color: #f8edd6; line-height: 1.12; }
+h1 { font-size: clamp(34px, 5.4vw, 54px); margin: 0 0 18px; }
+h2 { font-size: 27px; margin: 0 0 12px; }
+h3 { font-size: 18px; text-transform: none; letter-spacing: 0; }
+.small, .small button { font-size: 16px; }
+a { color: var(--accent); text-underline-offset: .2em; }
+button, label.pick { font: 700 18px/1.2 'Barlow Semi Condensed', 'Head Meter', 'Fira Sans Condensed', sans-serif; border-radius: 14px; min-height: 48px; padding: 10px 24px; }
+button.small, label.pick.small { min-height: 44px; font-size: 16px; padding: 8px 16px; display: inline-flex; align-items: center; }
+label.pick { display: inline-flex; align-items: center; }
+button.plain, label.pick { border: 1px solid #8d8389; color: #f8edd6; }
+input[type=checkbox] { width: 22px; height: 22px; flex: none; margin: 3px 0 0 !important; accent-color: var(--accent); }
+input[type=file] { font-size: 16px; min-height: 44px; }
+input[type=file]::file-selector-button { font: 600 16px/1.2 'Barlow', 'Body Meter', 'Fira Sans', sans-serif; min-height: 44px; padding: 8px 16px; margin-right: 12px; border-radius: 12px; border: 1px solid #8d8389; background: #26222a; color: #f8edd6; cursor: pointer; }
+main { max-width: 860px; }
+.status { border-radius: 0 14px 14px 0; padding: 14px 18px; } .status p { margin: 0; }
+.card { border-radius: 18px; padding: 20px 22px; }
+.opt { align-items: flex-start; }
+.param input[type=number], .param select { min-height: 44px; border-color: #8d8389; }
+.param input[type=range] { min-height: 44px; }
+td { padding: 10px 4px; }
+.lede { font-size: 19px; }
+</style>
+<script src="../assets/tool-companion.js?859e73f0"></script>
+<script src="../assets/site.js?0927fda4"></script>
+</head>
+<body>
+<div id="tk-head" data-tk><template shadowrootmode="open"><style>/* SPDX-License-Identifier: MPL-2.0 */
+/* The header, the footer and the buttons: of every page, and by themselves inside the tool pages (a shadow tree). In px: a
+   tool page has a font size of its own. No width here holds a word: a longer language makes a taller line, not a cut one. */
+:root, :host {
+  --coal: #0b0a0c; --seam: #131116; --rock: #1b181d; --rock2: #26222a; --line: #3d363b; --edge: #f3e4c6; --cream: #f8edd6; --text: #ddd3c1; --dim: #aaa091;
+  --amber: #ffab2e; --ember: #ff7a3d; --night: #2b3e50; --ink: #1c1206; --good: #63d08c; --bad: #ff8f80;
+  --head: 'Barlow Semi Condensed', 'Head Meter', 'Fira Sans Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif; --body: 'Barlow', 'Body Meter', 'Fira Sans', system-ui, sans-serif;
+}
+:host { all: initial; display: block; }
+.tk-bar, .tk-foot { font: 400 17px/1.5 var(--body); color: var(--text); -webkit-text-size-adjust: 100%; }
+.tk-bar *, .tk-foot * { box-sizing: border-box; }
+.tk-bar ul, .tk-foot ul { list-style: none; margin: 0; padding: 0; }
+.tk-bar a, .tk-foot a { color: inherit; text-decoration: none; }
+.tk-bar button { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; cursor: pointer; }
+.tk-bar .wrap, .tk-foot .wrap, .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+.ic { width: 20px; height: 20px; flex: none; vertical-align: -4px; }
+.tk-bar :focus-visible, .tk-foot :focus-visible, .btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 8px; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 60; background: var(--amber); color: var(--ink); padding: 12px 18px; border-radius: 10px; font: 700 17px/1.2 var(--body); }
+.skip:focus { top: 12px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 10px 24px; border-radius: 14px; font: 700 18px/1.2 var(--head); letter-spacing: .01em;
+  text-align: center; text-decoration: none; cursor: pointer; border: 2px solid var(--edge); color: var(--cream); background: transparent; transition: background .15s, color .15s, transform .1s; }
+.btn:hover { background: var(--edge); color: var(--ink); }
+.btn:active { transform: translateY(1px); }
+.btn.go, .tk-bar a.btn.go { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+.btn.go:hover { background: #ffc164; border-color: #ffc164; }
+.btn.small { min-height: 44px; padding: 6px 18px; font-size: 17px; border-radius: 12px; }
+
+.tk-bar { position: sticky; top: 0; z-index: 50; background: rgba(11, 10, 12, .94); border-bottom: 1px solid var(--line); }
+.tk-bar > .wrap { display: flex; align-items: center; gap: clamp(10px, 2vw, 28px); min-height: 68px; }
+.tk-bar .brand { display: flex; align-items: center; gap: 12px; min-height: 44px; font: 700 21px/1 var(--head); letter-spacing: .09em; color: var(--cream); }
+/* the logo's second line, as wide as the first */
+.tk-bar .brand small { display: block; margin-top: .33em; font-size: .715em; font-weight: 600; letter-spacing: .15em; white-space: nowrap; color: var(--dim); }
+.tk-bar .brand small b { color: var(--amber); }
+.mark { flex: none; }
+.tk-bar .groups { display: flex; flex-wrap: wrap; gap: 2px; }
+.tk-bar .grp { position: relative; }
+.tk-bar .grp > button { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 6px 12px; border-radius: 10px; font-weight: 600; }
+.tk-bar .grp > button .ic, .langbtn .ic { width: 16px; height: 16px; transition: transform .15s; }
+.tk-bar .grp.on > button { color: var(--amber); }
+.tk-bar .grp > button:hover, .langbtn:hover { background: var(--rock); }
+.tk-bar .open > button .ic { transform: rotate(180deg); }
+.tk-bar .grp > ul { display: none; position: absolute; left: 0; top: calc(100% + 6px); min-width: 280px; padding: 8px; background: var(--rock); border: 2px solid var(--edge); border-radius: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, .6); }
+.tk-bar .open > ul { display: block; }
+.tk-bar .grp li a, .tk-bar .later { display: block; padding: 9px 14px; border-radius: 11px; font-weight: 600; color: var(--cream); }
+.tk-bar .grp li a:hover { background: var(--rock2); }
+.tk-bar .grp li a[aria-current] { color: var(--amber); }
+.tk-bar .grp small { display: block; font-size: 15px; font-weight: 400; line-height: 1.35; color: var(--dim); }
+.tk-bar .later { color: var(--dim); }
+.later i { font: 600 13px/1 var(--head); font-style: normal; letter-spacing: .03em; padding: 3px 8px; margin-left: 6px; border-radius: 99px; border: 1px solid var(--dim); color: var(--dim); white-space: nowrap; }
+.tk-bar .end { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+/* Instagram: beside the languages, and on a phone in the menu that opens */
+.tk-bar .ig { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border-radius: 10px; color: var(--cream); }
+.tk-bar .ig:hover { background: var(--rock); color: var(--amber); }
+.tk-bar .ig .ic { width: 24px; height: 24px; }
+.tk-bar .menu .ig { display: none; }
+.tk-bar .lang { position: relative; }
+.langs { display: flex; gap: 0; }
+.tk-bar .langs a, .tk-bar .langs button { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 44px; min-height: 44px; padding: 4px 9px; border-radius: 10px; font: 600 16px/1 var(--head); letter-spacing: .04em; color: var(--dim); }
+.tk-bar .langs a:not([aria-current]):hover, .tk-bar .langs button:not([aria-current]):hover { color: var(--cream); background: var(--rock); }
+.tk-bar .langs [aria-current] { color: var(--ink); background: var(--edge); }
+.tk-bar .langs b, .brand b, .who b { font-weight: inherit; color: inherit; }
+.langs span { display: none; }
+.langbtn { display: none; align-items: center; gap: 4px; min-width: 44px; min-height: 44px; padding: 4px 10px !important; border-radius: 10px; font: 700 16px/1 var(--head) !important; letter-spacing: .04em; }
+.burger { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 10px; }
+.burger .ic { width: 26px; height: 26px; }
+.burger .ic + .ic { display: none; }
+.sheet .burger .ic { display: none; }
+.sheet .burger .ic + .ic { display: block; }
+
+/* the languages as a list that opens: on narrower windows, and everywhere once there are more than five */
+@media (max-width: 1200px) {
+  .langbtn { display: flex; }
+  .tk-bar .lang .langs { display: none; }
+  .tk-bar .lang.open .langs { display: block; position: absolute; right: 0; top: calc(100% + 6px); min-width: 210px; padding: 8px; background: var(--rock); border: 2px solid var(--edge); border-radius: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, .6); }
+  .tk-bar .lang .langs a, .tk-bar .lang .langs button { justify-content: flex-start; width: 100%; min-height: 48px; padding: 6px 14px; }
+  .tk-bar .lang .langs span { display: block; font: 400 17px/1.2 var(--body); letter-spacing: 0; }
+}
+@media (min-width: 961px) and (max-width: 1080px) { .tk-bar > .wrap { gap: 10px; padding: 0 20px; } .tk-bar .groups { gap: 0; } .tk-bar .grp > button { padding: 6px 7px; gap: 2px; } .tk-bar .end { gap: 4px; } .tk-bar .btn.small { padding: 6px 13px; } }
+@media (max-width: 960px) {
+  .tk-bar > .wrap { min-height: 60px; }
+  .burger { display: flex; }
+  .tk-bar .menu { display: none; }
+  .tk-bar.sheet .menu { display: block; position: fixed; left: 0; right: 0; top: 61px; bottom: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--coal); padding: 10px clamp(12px, 4vw, 40px) 60px; }
+  .tk-bar .groups { display: block; }
+  .tk-bar .grp { border-bottom: 1px solid var(--line); }
+  .tk-bar .grp > button { width: 100%; justify-content: space-between; min-height: 60px; padding: 8px 10px; font: 700 23px/1.2 var(--head); color: var(--cream); }
+  .tk-bar .grp > button .ic { width: 22px; height: 22px; }
+  .tk-bar .grp > ul { position: static; border: 0; box-shadow: none; background: none; padding: 0 0 12px; min-width: 0; }
+  .tk-bar .grp li a, .tk-bar .later { padding: 10px; font-size: 18px; }
+}
+@media (max-width: 960px) { .tk-bar .brand span { display: inline; } }
+@media (max-width: 540px) { .tk-bar .end .ig { display: none; } .tk-bar .menu .ig { display: flex; justify-content: flex-start; gap: 12px; min-height: 60px; padding: 8px 10px; font-weight: 600; font-size: 18px; } }
+@media (max-width: 460px) { .tk-bar .end { gap: 4px; } .tk-bar .brand span { font-size: 18px; } .tk-bar .brand { gap: 8px; } .tk-bar .btn.small { padding: 6px 13px; } .tk-bar .mark { width: 40px; height: 20px; } }
+@media (max-width: 400px) { .tk-bar .brand .mark { display: none; } }
+
+.tk-foot { background: var(--seam); border-top: 1px solid var(--line); padding: 52px 0 34px; font-size: 16px; }
+.tk-foot .cols { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 34px 26px; }
+.tk-foot h2 { margin: 0 0 8px; font: 700 17px/1.3 var(--head); color: var(--cream); }
+.tk-foot .who b { display: block; margin: 12px 0 6px; font: 700 21px/1 var(--head); letter-spacing: .09em; color: var(--cream); }
+.tk-foot p { margin: 0; color: var(--dim); }
+.tk-foot .cols li a, .tk-foot .later { display: block; padding: 9px 0; min-height: 44px; color: var(--text); }
+.tk-foot .later { color: var(--dim); }
+.tk-foot li a:hover { color: var(--amber); }
+.tk-foot .last { display: flex; flex-wrap: wrap; gap: 0 26px; margin: 34px 0 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+.tk-foot .last li { min-height: 44px; display: flex; align-items: center; }
+.tk-foot .last li[hidden] { display: none; }
+.tk-foot .last a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.tk-foot .marks { font-size: 15px; max-width: 90ch; }
+@media (max-width: 900px) { .tk-foot .cols { grid-template-columns: 1fr 1fr; } .tk-foot .who { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .tk-bar *, .btn { transition: none !important; } }
+@media print { .tk-bar, .tk-foot { display: none; } }
+</style><a class="skip" href="#tk-main"><span data-s="ui.skip">Skip to the content</span></a>
+<header class="tk-bar">
+  <div class="wrap">
+    <a class="brand" href="../en/" data-h="" aria-label="TERYKONS by GRAVCODE"><svg class="mark" width="52" height="26" viewBox="16 44 208 102" aria-hidden="true"><rect x="16" y="44" width="208" height="102" rx="14" fill="#faf4e8"/><polygon points="81,134 83,130 85,127 86,123 88,120 90,116 92,112 93,99 95,99 97,99 99,97 100,94 102,90 104,86 106,82 108,78 109,75 111,71 113,67 115,63 116,62 118,62 120,62 122,62 124,62 125,63 127,67 129,71 131,75 132,78 134,82 136,86 138,90 140,94 141,97 143,99 145,99 147,99 148,112 150,116 152,120 154,123 155,127 157,130 159,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M111 75L88 133" stroke="#565255"/><path d="M115 67L104 133" stroke="#565255"/><path d="M125 67L136 133" stroke="#565255"/><path d="M129 75L152 133" stroke="#565255"/><polygon points="52,134 54,131 55,129 57,126 59,124 60,121 62,118 63,109 65,109 67,109 68,107 70,104 72,102 73,99 75,96 77,93 78,91 80,88 81,85 83,82 85,81 86,81 88,81 90,81 91,81 93,82 95,85 96,88 98,91 99,93 101,96 103,99 104,102 106,104 108,107 109,109 111,109 113,109 114,118 116,121 117,124 119,126 121,129 122,131 124,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M80 92L58 133" stroke="#565255"/><path d="M83 86L73 133" stroke="#565255"/><path d="M93 86L103 133" stroke="#565255"/><path d="M96 92L118 133" stroke="#565255"/><polygon points="115,134 117,132 118,129 120,127 121,124 123,122 125,119 126,111 128,111 129,111 131,109 132,106 134,104 136,101 137,99 139,96 140,93 142,91 144,88 145,86 147,85 148,85 150,85 152,85 153,85 155,86 156,88 158,91 160,93 161,96 163,99 164,101 166,104 168,106 169,109 171,111 172,111 174,111 175,119 177,122 179,124 180,127 182,129 183,132 185,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M142 95L121 133" stroke="#565255"/><path d="M145 90L136 133" stroke="#565255"/><path d="M155 90L164 133" stroke="#565255"/><path d="M158 95L179 133" stroke="#565255"/><polygon points="28,134 29,132 31,131 32,129 34,127 35,125 37,123 38,118 40,118 41,118 43,116 44,114 45,112 47,111 48,109 50,107 51,105 53,103 54,101 56,99 57,99 59,99 60,99 61,99 63,99 64,99 66,101 67,103 69,105 70,107 72,109 73,111 75,112 76,114 77,116 79,118 80,118 82,118 83,123 85,125 86,127 88,129 89,131 91,132 92,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M53 107L34 133" stroke="#565255"/><path d="M56 103L47 133" stroke="#565255"/><path d="M64 103L73 133" stroke="#565255"/><path d="M67 107L86 133" stroke="#565255"/><polygon points="146,134 147,132 149,131 150,129 152,128 153,126 155,124 156,120 158,120 159,120 161,118 162,116 163,115 165,113 166,111 168,110 169,108 171,106 172,105 174,103 175,102 177,102 178,102 179,102 181,102 182,103 184,105 185,106 187,108 188,110 190,111 191,113 193,115 194,116 195,118 197,120 198,120 200,120 201,124 203,126 204,128 206,129 207,131 209,132 210,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M171 110L152 133" stroke="#565255"/><path d="M174 107L165 133" stroke="#565255"/><path d="M182 107L191 133" stroke="#565255"/><path d="M185 110L204 133" stroke="#565255"/><rect x="30" y="134" width="180" height="2" fill="#242028"/></svg><span>TERYKONS<small>by <b>GRAVCODE</b></small></span></a>
+    <nav class="menu" id="tk-menu" aria-label="Menu" data-s-aria-label="ui.menu"><ul class="groups"><li class="grp"><button type="button" aria-expanded="false" aria-controls="tk-m-instrument"><span data-s="nav.instrument">Instrument</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="tk-m-instrument"><li><a href="../en/features/" data-h="features/"><span data-s="nav.features">Features</span><small><span data-s="navs.features">What an FM-1 does with Terykons</span></small></a></li><li><a href="../en/engines/" data-h="engines/"><span data-s="nav.engines">Engines</span><small><span data-s="navs.engines">24 for synths, 6 for drums</span></small></a></li><li><a href="../en/live/" data-h="live/"><span data-s="nav.live">LIVE</span><small><span data-s="navs.live">Morphing, macros, mute groups</span></small></a></li><li><a href="../en/song/" data-h="song/"><span data-s="nav.song">Song Mode</span><small><span data-s="navs.song">A song out of patterns</span></small></a></li><li><a href="../en/link/" data-h="link/"><span data-s="nav.link">Ableton Link</span><small><span data-s="navs.link">One tempo with Live and a phone</span></small></a></li><li><a href="../en/usb/" data-h="usb/"><span data-s="nav.usb">USB audio</span><small><span data-s="navs.usb">Ten channels into a DAW</span></small></a></li></ul></li><li class="grp"><button type="button" aria-expanded="false" aria-controls="tk-m-listen"><span data-s="nav.listen">Music</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="tk-m-listen"><li><a href="../en/music/" data-h="music/"><span data-s="nav.music">Demos</span><small><span data-s="navs.music">Six styles, a demo and a song each</span></small></a></li><li><a href="../en/visuals/" data-h="visuals/"><span data-s="nav.visuals">Visuals</span><small><span data-s="navs.visuals">Scenes for a projector, drawn by the FM-1</span></small></a></li><li><a href="../en/packs/" data-h="packs/"><span data-s="nav.packs">Factory packs</span><small><span data-s="navs.packs">216 sounds in four banks</span></small></a></li><li><a href="../en/story/" data-h="story/"><span data-s="nav.story">Towns you can hear</span><small><span data-s="navs.story">Toretsk and the names of the sounds</span></small></a></li></ul></li><li class="grp"><button type="button" aria-expanded="false" aria-controls="tk-m-learn"><span data-s="nav.learn">Learn</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="tk-m-learn"><li><a href="../en/docs/" data-h="docs/"><span data-s="nav.docs">Documentation</span><small><span data-s="navs.docs">Manuals, PDFs, search</span></small></a></li><li><a href="../en/guide/" data-h="guide/"><span data-s="nav.guide">Interactive guide</span><small><span data-s="navs.guide">Panel, sound, sequencer</span></small></a></li><li><a href="../en/academy/" data-h="academy/"><span data-s="nav.academy">Academy</span><small><span data-s="navs.academy">Lessons on the emulator</span></small></a></li><li><a href="../en/changelog/" data-h="changelog/"><span data-s="nav.changelog">Changelog</span><small><span data-s="navs.changelog">Every version in brief</span></small></a></li></ul></li><li class="grp on"><button type="button" aria-expanded="false" aria-controls="tk-m-tools"><span data-s="nav.tools">Apps</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="tk-m-tools"><li><a href="../install/" data-h="?"><span data-s="nav.install">Install</span><small><span data-s="navs.install">Straight from the browser</span></small></a></li><li><a href="../emu/" data-h="?"><span data-s="nav.emu">Emulator</span><small><span data-s="navs.emu">An FM-1 in a tab</span></small></a></li><li><a href="../companion/" data-h="?"><span data-s="nav.companion">Companion</span><small><span data-s="navs.companion">Back up patterns and sounds</span></small></a></li><li><a href="../wifi/" data-h="?"><span data-s="nav.wifi">Wi-Fi</span><small><span data-s="navs.wifi">Give the FM-1 a network</span></small></a></li></ul></li></ul><a class="ig" href="https://www.instagram.com/gravcode_"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram @gravcode_</a></nav>
+    <div class="end">
+      <a class="ig" href="https://www.instagram.com/gravcode_" aria-label="Instagram @gravcode_"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      <div class="lang"><button type="button" class="langbtn" aria-expanded="false" aria-controls="tk-langs" aria-label="Language" data-s-aria-label="ui.language"><span class="now">EN</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="langs" id="tk-langs"><li><button type="button" lang="uk" data-lang="uk"><b>UA</b><span>Українська</span></button></li><li><button type="button" lang="en" data-lang="en" aria-current="true"><b>EN</b><span>English</span></button></li><li><button type="button" lang="ru" data-lang="ru"><b>RU</b><span>Русский</span></button></li><li><button type="button" lang="es" data-lang="es"><b>ES</b><span>Español</span></button></li></ul></div>
+      <a class="btn small go" href="../install/" data-h="?"><span data-s="ui.install">Install</span></a>
+      <button type="button" class="burger" aria-expanded="false" aria-controls="tk-menu" aria-label="Menu" data-s-aria-label="ui.menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+</template></div>
+<script>TKL.head(document.getElementById("tk-head"))</script>
+
+<main id="tk-main" tabindex="-1">
+<h1>FM-1 Companion</h1>
+<p class="lede">Use this page to keep your FM-1's files on this computer: download one, send one back, or back them all up
+in one zip file and put them back later. You can also change the firmware's settings here. Connect the FM-1 with a USB
+cable, or open the firmware's emulator in another tab. It works in Chrome and Edge, with nothing to install.</p>
+
+<div class="status" id="statusBox"><p id="status" role="status">Press Connect to start.</p><p id="alert" role="alert"></p></div>
+<div class="row" style="margin-bottom:16px"><button type="button" id="connect">Connect</button></div>
+<div class="card" id="pick" hidden><h2>Which FM-1?</h2><div id="ports" class="row"></div></div>
+
+<section class="card" id="infoCard" hidden aria-labelledby="infoTitle">
+  <h2 id="infoTitle">This FM-1</h2>
+  <dl id="info"></dl>
+</section>
+
+<section class="card" id="filesCard" hidden aria-labelledby="filesTitle">
+  <div class="row" style="justify-content:space-between"><h2 id="filesTitle" style="margin:0">Files</h2>
+    <button type="button" class="plain small" id="refreshFiles">Refresh</button></div>
+  <div class="row" style="margin:12px 0 0">
+    <button type="button" id="backupAll">Back up all</button>
+    <label class="pick" id="restorePick">Restore from a backup…<input type="file" id="restoreFile" accept=".zip,application/zip"></label>
+  </div>
+  <label class="opt"><input type="checkbox" id="changedOnly" checked>
+    <span>Send only what changed. The FM-1 compares each file with the one in the backup and skips the ones that are the same.</span></label>
+  <progress id="fileProgress" max="1" value="0" hidden></progress>
+  <ul class="report" id="report" hidden></ul>
+  <div id="files"></div>
+  <p class="small" style="margin-top:12px">The FM-1 checks each file it receives and keeps it only when every byte arrived. If a
+  transfer stops partway, send the same file again. The FM-1 refuses changes while it plays: stop it first.</p>
+</section>
+
+<section class="card" id="paramsCard" hidden aria-labelledby="paramsTitle">
+  <h2 id="paramsTitle">Settings</h2>
+  <div id="params"></div>
+  <p class="small">Changes you make on the FM-1 show here while this page is open.</p>
+</section>
+</main>
+<script>TKL.tr({"uk": {"FM-1 Companion": "Companion для FM-1", "Use this page to keep your FM-1's files on this computer: download one, send one back, or back them all up in one zip file and put them back later. You can also change the firmware's settings here. Connect the FM-1 with a USB cable, or open the firmware's emulator in another tab. It works in Chrome and Edge, with nothing to install.": "Тут патерни, звуки, пісня й налаштування FM-1 стають файлами на комп'ютері. Завантаж один, поверни один назад або збережи все одним архівом і віднови пізніше. Тут-таки можна міняти налаштування. Під'єднай FM-1 USB-кабелем або відкрий емулятор в іншій вкладці. Працює в Chrome і Edge, встановлювати нічого не треба.", "Press Connect to start.": "Натисни «Під'єднатися», щоб почати.", "Connect": "Під'єднатися", "Which FM-1?": "Який саме FM-1?", "This FM-1": "Цей FM-1", "Files": "Файли", "Refresh": "Оновити", "Back up all": "Зберегти все", "Restore from a backup…": "Відновити з копії…", "Send only what changed. The FM-1 compares each file with the one in the backup and skips the ones that are the same.": "Надсилати лише те, що змінилося. FM-1 порівнює кожен файл із копією й пропускає однакові.", "The FM-1 checks each file it receives and keeps it only when every byte arrived. If a transfer stops partway, send the same file again. The FM-1 refuses changes while it plays: stop it first.": "FM-1 перевіряє кожен файл і лишає його, тільки коли дійшов увесь. Якщо передача обірвалася, надішли той самий файл ще раз. Поки FM-1 грає, змін він не приймає: спершу зупини його.", "Settings": "Налаштування", "Changes you make on the FM-1 show here while this page is open.": "Поки сторінка відкрита, зміни на FM-1 видно й тут.", "This page needs MIDI with SysEx. Allow it in the browser's site settings, then press Connect again.": "Сторінці потрібен доступ до MIDI із SysEx. Дозволь його в налаштуваннях сайту в браузері й натисни «Під'єднатися» ще раз.", "Looking for FM-1s…": "Шукаю FM-1…", "No FM-1 answered. Plug it in with a USB data cable, close other apps that use its MIDI, and press Connect again. The firmware must be built with companion services.": "Жоден FM-1 не відповів. Під'єднай його USB-кабелем для даних, закрий інші програми, які беруть його MIDI, і натисни «Під'єднатися» ще раз. На FM-1 має стояти Terykons або інша прошивка, що підтримує Companion.", "{1} FM-1s answered. Pick one.": "Відповіло кілька FM-1: {1}. Вибери один.", "Connected to {1} on {2}.": "Під'єднано: {1}, порт {2}.", "Firmware": "Прошивка", "Identity": "Ідентифікатор", "Port": "Порт", "Has": "Уміє", "The FM-1 is playing. Stop it, then try again.": "FM-1 грає. Зупини його й спробуй ще раз.", "Done.": "Готово.", "Download": "Завантажити", "Replace…": "Замінити…", "Delete": "Видалити", "empty": "порожньо", "(also while playing)": "(і під час гри)", "Download {1}": "Завантажити {1}", "Replace {1}": "Замінити {1}", "Delete {1}": "Видалити {1}", "Reading {1}…": "Читаю {1}…", "{1} downloaded.": "{1} завантажено.", "Sending {1} ({2} of {3})…": "Надсилаю {1} ({2} з {3})…", "Sending {1}…": "Надсилаю {1}…", "{1} is {2}, and {3} holds {4} at most.": "{1} має розмір {2}, а {3} вміщує щонайбільше {4}.", "{1} replaced with {2}.": "{1} замінено на {2}.", "Delete {1} on the FM-1? This can't be undone.": "Видалити {1} з FM-1? Повернути його не вийде.", "Deleting {1}…": "Видаляю {1}…", "{1} deleted.": "{1} видалено.", "Backing up…": "Зберігаю копію…", "Backing up {1} ({2} of {3})…": "Зберігаю {1} ({2} з {3})…", "Backed up {1} file.": "Збережено файлів: {1}.", "Backed up {1} files.": "Збережено файлів: {1}.", "This backup is from {1}, and this FM-1 runs {2}. Put its files back anyway?": "Це копія з {1}, а на цьому FM-1 працює {2}. Усе одно повернути файли?", "Nothing changed.": "Нічого не змінено.", "{1} has no files from an FM-1 in it.": "У {1} немає файлів із FM-1.", "{1}: this FM-1 has no file by that name, so it was skipped.": "{1}: такого файла на цьому FM-1 немає, пропущено.", "{1}: the FM-1 doesn't take this file, so it was skipped.": "{1}: FM-1 не приймає цього файла, пропущено.", "{1}: too big for the FM-1 ({2} of {3}), so it was skipped.": "{1}: завеликий для FM-1 ({2}, а місця {3}), пропущено.", "Restored from {1}: {2} files sent, {3} already the same.": "Відновлено з {1}. Надіслано файлів: {2}, без змін: {3}.", "Restored from {1}: {2} file sent, {3} already the same.": "Відновлено з {1}. Надіслано файлів: {2}, без змін: {3}.", "Restored from {1}: {2} files sent.": "Відновлено з {1}. Надіслано файлів: {2}.", "Restored from {1}: {2} file sent.": "Відновлено з {1}. Надіслано файлів: {2}.", "(read only)": "(лише читання)", "{1} value": "{1}, значення", "capability query": "опис можливостей", "files": "файли", "parameters": "параметри", "backup": "резервна копія", "mirror": "дзеркало екрана", "screen reader": "екран уголос", "Bluetooth MIDI": "Bluetooth MIDI", "WiFi": "Wi-Fi", "USB audio in": "USB-звук на вхід", "USB audio out": "USB-звук на вихід", "the app's own SysEx": "власний SysEx", "the app's own commands": "власні команди", "the second core": "друге ядро", "USB MIDI host": "USB MIDI хост", "Bluetooth audio": "Bluetooth-звук", "crash history": "журнал збоїв", "debug stats": "цифри для діагностики", "Bluetooth MIDI devices": "пристрої Bluetooth MIDI", "the SD card": "картка SD", "USB disk mode": "режим USB-диска", "a resource region": "область даних", "velocity and pressure": "сила натиску й тиск", "USB audio channels beyond two": "багатоканальний USB-звук", "other": "інше", "project": "проєкт", "preset": "звуки", "sample": "семпли", "bank": "банки", "pattern": "патерни", "settings": "налаштування", "text": "текст", "log": "журнал", "busy (the app plays: stop it first)": "зайнятий (грає: спершу зупини)", "no such file": "такого файла немає", "not allowed": "не дозволено", "out of range": "поза межами", "CRC-32 mismatch": "контрольна сума не збігається", "the flash refused": "флеш-пам'ять відмовила", "out of order": "порушено порядок", "a malformed request": "хибний запит", "an unknown operation": "невідома дія", "sum: {1}": "перевірка: {1!}", "read at {1}: nothing came": "читання з байта {1}: нічого не надійшло", "read at {1}: {2}": "читання з байта {1}: {2!}", "begin: {1}": "початок запису: {1!}", "data at {1}: {2}": "запис із байта {1}: {2!}", "commit: {1}": "завершення запису: {1!}", "delete: {1}": "видалення: {1!}", "no answer to {1}: no companion services, or it stopped answering": "FM-1 не відповідає ({1}): прошивка не підтримує Companion або зв'язок зник", "a damaged zip file ({1})": "архів пошкоджено ({1})", "{1}: compressed in a way this page cannot read (method {2})": "{1}: стиснуто способом, якого ця сторінка не читає ({2})", "{1} is damaged in the zip file": "{1} в архіві пошкоджено"}, "ru": {"FM-1 Companion": "Companion для FM-1", "Use this page to keep your FM-1's files on this computer: download one, send one back, or back them all up in one zip file and put them back later. You can also change the firmware's settings here. Connect the FM-1 with a USB cable, or open the firmware's emulator in another tab. It works in Chrome and Edge, with nothing to install.": "Здесь паттерны, звуки, песня и настройки FM-1 становятся файлами на компьютере. Скачай один, верни один обратно или сохрани всё одним архивом и восстанови позже. Здесь же можно менять настройки. Подключи FM-1 USB-кабелем или открой эмулятор в другой вкладке. Работает в Chrome и Edge, устанавливать ничего не нужно.", "Press Connect to start.": "Нажми «Подключиться», чтобы начать.", "Connect": "Подключиться", "Which FM-1?": "Какой именно FM-1?", "This FM-1": "Этот FM-1", "Files": "Файлы", "Refresh": "Обновить", "Back up all": "Сохранить всё", "Restore from a backup…": "Восстановить из копии…", "Send only what changed. The FM-1 compares each file with the one in the backup and skips the ones that are the same.": "Отправлять только то, что изменилось. FM-1 сравнивает каждый файл с копией и пропускает одинаковые.", "The FM-1 checks each file it receives and keeps it only when every byte arrived. If a transfer stops partway, send the same file again. The FM-1 refuses changes while it plays: stop it first.": "FM-1 проверяет каждый файл и оставляет его, только когда дошёл весь. Если передача оборвалась, отправь тот же файл ещё раз. Пока FM-1 играет, изменений он не принимает: сначала останови его.", "Settings": "Настройки", "Changes you make on the FM-1 show here while this page is open.": "Пока страница открыта, изменения на FM-1 видны и здесь.", "This page needs MIDI with SysEx. Allow it in the browser's site settings, then press Connect again.": "Странице нужен доступ к MIDI с SysEx. Разреши его в настройках сайта в браузере и нажми «Подключиться» ещё раз.", "Looking for FM-1s…": "Ищу FM-1…", "No FM-1 answered. Plug it in with a USB data cable, close other apps that use its MIDI, and press Connect again. The firmware must be built with companion services.": "Ни один FM-1 не ответил. Подключи его USB-кабелем для данных, закрой другие программы, которые занимают его MIDI, и нажми «Подключиться» ещё раз. На FM-1 должен стоять Terykons или другая прошивка с поддержкой Companion.", "{1} FM-1s answered. Pick one.": "Ответило несколько FM-1: {1}. Выбери один.", "Connected to {1} on {2}.": "Подключено: {1}, порт {2}.", "Firmware": "Прошивка", "Identity": "Идентификатор", "Port": "Порт", "Has": "Умеет", "The FM-1 is playing. Stop it, then try again.": "FM-1 играет. Останови его и попробуй ещё раз.", "Done.": "Готово.", "Download": "Скачать", "Replace…": "Заменить…", "Delete": "Удалить", "empty": "пусто", "(also while playing)": "(и во время игры)", "Download {1}": "Скачать {1}", "Replace {1}": "Заменить {1}", "Delete {1}": "Удалить {1}", "Reading {1}…": "Читаю {1}…", "{1} downloaded.": "{1} скачан.", "Sending {1} ({2} of {3})…": "Отправляю {1} ({2} из {3})…", "Sending {1}…": "Отправляю {1}…", "{1} is {2}, and {3} holds {4} at most.": "Размер {1} — {2}, а {3} вмещает не больше {4}.", "{1} replaced with {2}.": "{1} заменён на {2}.", "Delete {1} on the FM-1? This can't be undone.": "Удалить {1} с FM-1? Вернуть его не получится.", "Deleting {1}…": "Удаляю {1}…", "{1} deleted.": "{1} удалён.", "Backing up…": "Сохраняю копию…", "Backing up {1} ({2} of {3})…": "Сохраняю {1} ({2} из {3})…", "Backed up {1} file.": "Сохранено файлов: {1}.", "Backed up {1} files.": "Сохранено файлов: {1}.", "This backup is from {1}, and this FM-1 runs {2}. Put its files back anyway?": "Это копия с {1}, а на этом FM-1 работает {2}. Всё равно вернуть файлы?", "Nothing changed.": "Ничего не изменено.", "{1} has no files from an FM-1 in it.": "В {1} нет файлов с FM-1.", "{1}: this FM-1 has no file by that name, so it was skipped.": "{1}: такого файла на этом FM-1 нет, пропущено.", "{1}: the FM-1 doesn't take this file, so it was skipped.": "{1}: FM-1 не принимает этот файл, пропущено.", "{1}: too big for the FM-1 ({2} of {3}), so it was skipped.": "{1}: слишком большой для FM-1 ({2}, а места {3}), пропущено.", "Restored from {1}: {2} files sent, {3} already the same.": "Восстановлено из {1}. Отправлено файлов: {2}, без изменений: {3}.", "Restored from {1}: {2} file sent, {3} already the same.": "Восстановлено из {1}. Отправлено файлов: {2}, без изменений: {3}.", "Restored from {1}: {2} files sent.": "Восстановлено из {1}. Отправлено файлов: {2}.", "Restored from {1}: {2} file sent.": "Восстановлено из {1}. Отправлено файлов: {2}.", "(read only)": "(только чтение)", "{1} value": "{1}, значение", "capability query": "описание возможностей", "files": "файлы", "parameters": "параметры", "backup": "резервная копия", "mirror": "зеркало экрана", "screen reader": "экран вслух", "Bluetooth MIDI": "Bluetooth MIDI", "WiFi": "Wi-Fi", "USB audio in": "USB-звук на вход", "USB audio out": "USB-звук на выход", "the app's own SysEx": "собственный SysEx", "the app's own commands": "собственные команды", "the second core": "второе ядро", "USB MIDI host": "USB MIDI хост", "Bluetooth audio": "Bluetooth-звук", "crash history": "журнал сбоев", "debug stats": "цифры для диагностики", "Bluetooth MIDI devices": "устройства Bluetooth MIDI", "the SD card": "карта SD", "USB disk mode": "режим USB-диска", "a resource region": "область данных", "velocity and pressure": "сила нажатия и давление", "USB audio channels beyond two": "многоканальный USB-звук", "other": "другое", "project": "проект", "preset": "звуки", "sample": "сэмплы", "bank": "банки", "pattern": "паттерны", "settings": "настройки", "text": "текст", "log": "журнал", "busy (the app plays: stop it first)": "занят (играет: сначала останови)", "no such file": "такого файла нет", "not allowed": "не разрешено", "out of range": "вне пределов", "CRC-32 mismatch": "контрольная сумма не совпадает", "the flash refused": "флеш-память отказала", "out of order": "нарушен порядок", "a malformed request": "неверный запрос", "an unknown operation": "неизвестное действие", "sum: {1}": "проверка: {1!}", "read at {1}: nothing came": "чтение с байта {1}: ничего не пришло", "read at {1}: {2}": "чтение с байта {1}: {2!}", "begin: {1}": "начало записи: {1!}", "data at {1}: {2}": "запись с байта {1}: {2!}", "commit: {1}": "завершение записи: {1!}", "delete: {1}": "удаление: {1!}", "no answer to {1}: no companion services, or it stopped answering": "FM-1 не отвечает ({1}): прошивка не поддерживает Companion или связь пропала", "a damaged zip file ({1})": "архив повреждён ({1})", "{1}: compressed in a way this page cannot read (method {2})": "{1}: сжато способом, который эта страница не читает ({2})", "{1} is damaged in the zip file": "{1} в архиве повреждён"}, "es": {"FM-1 Companion": "Companion para el FM-1", "Use this page to keep your FM-1's files on this computer: download one, send one back, or back them all up in one zip file and put them back later. You can also change the firmware's settings here. Connect the FM-1 with a USB cable, or open the firmware's emulator in another tab. It works in Chrome and Edge, with nothing to install.": "Aquí los patrones, los sonidos, la canción y los ajustes del FM-1 se vuelven archivos en tu ordenador. Descarga uno, devuelve uno o guárdalo todo en un zip y recupéralo más tarde. También puedes cambiar los ajustes. Conecta el FM-1 con un cable USB o abre el emulador en otra pestaña. Funciona en Chrome y Edge, sin instalar nada.", "Press Connect to start.": "Pulsa «Conectar» para empezar.", "Connect": "Conectar", "Which FM-1?": "¿Qué FM-1?", "This FM-1": "Este FM-1", "Files": "Archivos", "Refresh": "Actualizar", "Back up all": "Guardar todo", "Restore from a backup…": "Recuperar de una copia…", "Send only what changed. The FM-1 compares each file with the one in the backup and skips the ones that are the same.": "Enviar solo lo que cambió. El FM-1 compara cada archivo con el de la copia y salta los iguales.", "The FM-1 checks each file it receives and keeps it only when every byte arrived. If a transfer stops partway, send the same file again. The FM-1 refuses changes while it plays: stop it first.": "El FM-1 comprueba cada archivo y solo lo guarda cuando ha llegado entero. Si la transferencia se corta, envía el mismo archivo otra vez. Mientras suena no acepta cambios: páralo antes.", "Settings": "Ajustes", "Changes you make on the FM-1 show here while this page is open.": "Mientras la página está abierta, lo que cambies en el FM-1 se ve aquí.", "This page needs MIDI with SysEx. Allow it in the browser's site settings, then press Connect again.": "La página necesita MIDI con SysEx. Permítelo en los ajustes del sitio y pulsa «Conectar» otra vez.", "Looking for FM-1s…": "Buscando el FM-1…", "No FM-1 answered. Plug it in with a USB data cable, close other apps that use its MIDI, and press Connect again. The firmware must be built with companion services.": "Ningún FM-1 respondió. Conéctalo con un cable USB de datos, cierra otros programas que usen su MIDI y pulsa «Conectar» otra vez. El FM-1 debe llevar Terykons u otro firmware compatible con Companion.", "{1} FM-1s answered. Pick one.": "Han respondido {1} FM-1. Elige uno.", "Connected to {1} on {2}.": "Conectado: {1}, puerto {2}.", "Firmware": "Firmware", "Identity": "Identificador", "Port": "Puerto", "Has": "Tiene", "The FM-1 is playing. Stop it, then try again.": "El FM-1 está sonando. Páralo y prueba otra vez.", "Done.": "Listo.", "Download": "Descargar", "Replace…": "Sustituir…", "Delete": "Borrar", "empty": "vacío", "(also while playing)": "(también mientras suena)", "Download {1}": "Descargar {1}", "Replace {1}": "Sustituir {1}", "Delete {1}": "Borrar {1}", "Reading {1}…": "Leyendo {1}…", "{1} downloaded.": "{1} descargado.", "Sending {1} ({2} of {3})…": "Enviando {1} ({2} de {3})…", "Sending {1}…": "Enviando {1}…", "{1} is {2}, and {3} holds {4} at most.": "{1} ocupa {2}, y en {3} caben {4} como máximo.", "{1} replaced with {2}.": "{1} sustituido por {2}.", "Delete {1} on the FM-1? This can't be undone.": "¿Borrar {1} del FM-1? No se puede deshacer.", "Deleting {1}…": "Borrando {1}…", "{1} deleted.": "{1} borrado.", "Backing up…": "Guardando la copia…", "Backing up {1} ({2} of {3})…": "Guardando {1} ({2} de {3})…", "Backed up {1} file.": "Archivos guardados: {1}.", "Backed up {1} files.": "Archivos guardados: {1}.", "This backup is from {1}, and this FM-1 runs {2}. Put its files back anyway?": "Esta copia es de {1} y este FM-1 lleva {2}. ¿Devolver los archivos de todos modos?", "Nothing changed.": "No ha cambiado nada.", "{1} has no files from an FM-1 in it.": "{1} no contiene archivos de un FM-1.", "{1}: this FM-1 has no file by that name, so it was skipped.": "{1}: este FM-1 no tiene un archivo con ese nombre; se ha saltado.", "{1}: the FM-1 doesn't take this file, so it was skipped.": "{1}: el FM-1 no acepta este archivo; se ha saltado.", "{1}: too big for the FM-1 ({2} of {3}), so it was skipped.": "{1}: demasiado grande para el FM-1 ({2}, y caben {3}); se ha saltado.", "Restored from {1}: {2} files sent, {3} already the same.": "Recuperado de {1}. Archivos enviados: {2}; ya iguales: {3}.", "Restored from {1}: {2} file sent, {3} already the same.": "Recuperado de {1}. Archivos enviados: {2}; ya iguales: {3}.", "Restored from {1}: {2} files sent.": "Recuperado de {1}. Archivos enviados: {2}.", "Restored from {1}: {2} file sent.": "Recuperado de {1}. Archivos enviados: {2}.", "(read only)": "(solo lectura)", "{1} value": "{1}, valor", "capability query": "descripción de funciones", "files": "archivos", "parameters": "parámetros", "backup": "copia de seguridad", "mirror": "espejo de la pantalla", "screen reader": "pantalla en voz alta", "Bluetooth MIDI": "Bluetooth MIDI", "WiFi": "Wi-Fi", "USB audio in": "entrada de audio USB", "USB audio out": "salida de audio USB", "the app's own SysEx": "SysEx propio", "the app's own commands": "órdenes propias", "the second core": "segundo núcleo", "USB MIDI host": "host USB MIDI", "Bluetooth audio": "audio Bluetooth", "crash history": "historial de fallos", "debug stats": "datos de diagnóstico", "Bluetooth MIDI devices": "aparatos Bluetooth MIDI", "the SD card": "tarjeta SD", "USB disk mode": "modo de disco USB", "a resource region": "zona de datos", "velocity and pressure": "velocidad y presión", "USB audio channels beyond two": "audio USB multicanal", "other": "otros", "project": "proyecto", "preset": "sonidos", "sample": "samples", "bank": "bancos", "pattern": "patrones", "settings": "ajustes", "text": "texto", "log": "registro", "busy (the app plays: stop it first)": "ocupado (está sonando: páralo antes)", "no such file": "no existe ese archivo", "not allowed": "no permitido", "out of range": "fuera de rango", "CRC-32 mismatch": "la suma de comprobación no coincide", "the flash refused": "la memoria flash lo rechazó", "out of order": "fuera de orden", "a malformed request": "petición mal formada", "an unknown operation": "operación desconocida", "sum: {1}": "comprobación: {1!}", "read at {1}: nothing came": "lectura en el byte {1}: no llegó nada", "read at {1}: {2}": "lectura en el byte {1}: {2!}", "begin: {1}": "inicio de la escritura: {1!}", "data at {1}: {2}": "escritura en el byte {1}: {2!}", "commit: {1}": "fin de la escritura: {1!}", "delete: {1}": "borrado: {1!}", "no answer to {1}: no companion services, or it stopped answering": "el FM-1 no responde ({1}): el firmware no admite Companion o se perdió la conexión", "a damaged zip file ({1})": "el zip está dañado ({1})", "{1}: compressed in a way this page cannot read (method {2})": "{1}: comprimido de una forma que esta página no lee ({2})", "{1} is damaged in the zip file": "{1} está dañado dentro del zip"}}, "#params .param")</script>
+
+<script type="module">
+import { Companion, findCompanions, KINDS, F_READ, F_WRITE, F_DELETE, F_PLAYING } from "./companion.js";
+import { zip, unzip } from "./zip.js";
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const say = (msg, err = false) => { $("status").textContent = err ? "" : msg; $("alert").textContent = err ? msg : ""; $("statusBox").classList.toggle("err", err); };
+const size = (n) => n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048576).toFixed(2)} MB`;
+const MANIFEST = "fm1-companion.json";          // what the backup came from, beside its files (files/NAME)
+let dev = null, hello = null, keep = null, list = [];
+
+async function access() {                       // Web MIDI's ports and the emulator's, side by side
+  const inputs = new Map(), outputs = new Map();
+  if (navigator.requestMIDIAccess) {
+    try {
+      const a = await navigator.requestMIDIAccess({ sysex: true });
+      for (const [k, v] of a.inputs) inputs.set(k, v);
+      for (const [k, v] of a.outputs) outputs.set(k, v);
+    } catch (e) { say("This page needs MIDI with SysEx. Allow it in the browser's site settings, then press Connect again.", true); }
+  }
+  try {
+    const { emuAccess } = await import("../emu/parts/port_client.js");
+    const e = emuAccess();
+    await new Promise((r) => setTimeout(r, 300));  // (the emulators answer "who" within a moment)
+    for (const [k, v] of e.inputs) inputs.set(k, v);
+    for (const [k, v] of e.outputs) outputs.set(k, v);
+  } catch (e) { /* (no emulator on this site) */ }
+  return { inputs, outputs };
+}
+
+$("connect").onclick = async () => {
+  say("Looking for FM-1s…");
+  const found = await findCompanions(await access());
+  if (!found.length) {
+    say("No FM-1 answered. Plug it in with a USB data cable, close other apps that use its MIDI, and press Connect again. The firmware must be built with companion services.", true);
+    return;
+  }
+  if (found.length === 1) return use(found[0]);
+  $("ports").replaceChildren(...found.map((f) => el("button", { type: "button", className: "plain", onclick: () => use(f) },
+    `${f.hello.name} ${f.hello.appVersion} on ${f.name}`)));
+  $("pick").hidden = false;
+  say(`${found.length} FM-1s answered. Pick one.`);
+};
+
+async function use(f) {
+  $("pick").hidden = true;
+  if (dev) dev.close();
+  if (keep) clearInterval(keep);
+  dev = new Companion(f.input, f.output);
+  const h = hello = f.hello;
+  say(`Connected to ${h.name} ${h.appVersion} on ${f.name}.`);
+  const rows = [["Firmware", `${h.name} ${h.appVersion}`], ["Identity", h.identity], ["Port", f.name]];
+  $("info").replaceChildren(...rows.flatMap(([k, v]) => [el("dt", {}, k), el("dd", {}, v)]),
+    el("dt", {}, "Has"), el("dd", {}, el("div", { className: "chips" }, ...h.services.map((s) => el("span", { className: "chip" }, s)))));
+  $("infoCard").hidden = false;
+  $("filesCard").hidden = !h.services.includes("files");
+  $("paramsCard").hidden = !h.services.includes("parameters");
+  try {
+    if (!$("filesCard").hidden) await showFiles();
+    if (!$("paramsCard").hidden) await showParams();
+  } catch (e) { say(e.message, true); }
+}
+
+// ------------------------------------------------------------------ files
+const progress = (at, n) => { $("fileProgress").hidden = false; $("fileProgress").value = n ? at / n : 1; };
+const explain = (e) => e.code === "busy" ? "The FM-1 is playing. Stop it, then try again." : e.message;
+let working = false;
+async function busy(what, fn) {
+  if (working) return;
+  working = true;
+  for (const b of document.querySelectorAll("#filesCard button, #filesCard input")) b.disabled = true;
+  $("restorePick").classList.add("off");
+  try { say(what); const done = await fn(); say(done || "Done."); } catch (e) { say(explain(e), true); }
+  finally {
+    $("fileProgress").hidden = true;
+    working = false;
+    $("restorePick").classList.remove("off");
+    for (const b of document.querySelectorAll("#filesCard button, #filesCard input")) b.disabled = false;
+    await showFiles().catch(() => {});
+  }
+}
+function save(name, data, type = "application/octet-stream") {
+  const a = el("a", { href: URL.createObjectURL(new Blob([data], { type })), download: name });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+$("refreshFiles").onclick = () => showFiles().catch((e) => say(explain(e), true));
+
+async function showFiles() {
+  list = await dev.files();
+  const kinds = new Map();
+  for (const f of list) {
+    if (!kinds.has(f.kind)) kinds.set(f.kind, []);
+    kinds.get(f.kind).push(f);
+  }
+  $("files").replaceChildren(...[...kinds].flatMap(([kind, fs]) => [el("h3", {}, kind),
+    el("table", {}, el("tbody", {}, ...fs.map(fileRow)))]));
+  $("backupAll").disabled = !list.some((f) => f.flags & F_READ);
+}
+function fileRow(f) {
+  const acts = el("div", { className: "row" });
+  if (f.flags & F_READ) acts.append(el("button", { type: "button", className: "plain small", disabled: !f.size,
+    ariaLabel: `Download ${f.name}`, onclick: () => busy(`Reading ${f.name}…`, async () => {
+      save(f.name, await dev.read(f.index, progress));
+      return `${f.name} downloaded.`;
+    }) }, "Download"));
+  if (f.flags & F_WRITE) {
+    const input = el("input", { type: "file", onchange: () => busy(`Sending ${f.name}…`, async () => {
+      const file = input.files[0];
+      input.value = "";
+      if (!file) return "";
+      if (file.size > f.room) throw new Error(`${file.name} is ${size(file.size)}, and ${f.name} holds ${size(f.room)} at most.`);
+      await dev.write(f.index, new Uint8Array(await file.arrayBuffer()), progress);
+      return `${f.name} replaced with ${file.name}.`;
+    }) });
+    acts.append(el("label", { className: "pick small", ariaLabel: `Replace ${f.name}` }, "Replace…", input));
+  }
+  if (f.flags & F_DELETE) acts.append(el("button", { type: "button", className: "plain small", disabled: !f.size,
+    ariaLabel: `Delete ${f.name}`, onclick: () => {
+      if (confirm(`Delete ${f.name} on the FM-1? This can't be undone.`))
+        busy(`Deleting ${f.name}…`, async () => { await dev.remove(f.index); return `${f.name} deleted.`; });
+    } }, "Delete"));
+  return el("tr", {}, el("td", {}, f.name, f.flags & F_PLAYING ? el("span", { className: "small" }, " (also while playing)") : ""),
+    el("td", { className: "num" }, f.size ? size(f.size) : "empty"), el("td", { className: "acts" }, acts));
+}
+
+// every readable file in one zip: files/NAME each, and fm1-companion.json saying what they came from
+$("backupAll").onclick = () => busy("Backing up…", async () => {
+  const entries = [], files = [];
+  const readable = list.filter((f) => f.flags & F_READ);
+  for (const [k, f] of readable.entries()) {
+    say(`Backing up ${f.name} (${k + 1} of ${readable.length})…`);
+    const data = f.size ? await dev.read(f.index, progress) : new Uint8Array(0);
+    entries.push({ name: `files/${f.name}`, data });
+    files.push({ name: f.name, kind: f.kind, size: data.length });
+  }
+  const manifest = { format: "fm1-companion-backup", version: 1, identity: hello.identity, name: hello.name,
+    appVersion: hello.appVersion, made: new Date().toISOString(), files };
+  entries.unshift({ name: MANIFEST, data: new TextEncoder().encode(JSON.stringify(manifest, null, 2) + "\n") });
+  const day = new Date().toISOString().slice(0, 10);
+  save(`${hello.name}-${hello.appVersion}-${day}.zip`.replace(/[^\w.-]+/g, "_"), zip(entries), "application/zip");
+  return `Backed up ${files.length} file${files.length === 1 ? "" : "s"}.`;
+});
+
+// a backup put back: each file in it the FM-1 has and takes, the same ones skipped (with "only what changed")
+$("restoreFile").onchange = () => {
+  const file = $("restoreFile").files[0];
+  $("restoreFile").value = "";
+  if (!file) return;
+  busy(`Reading ${file.name}…`, async () => {
+    const entries = await unzip(new Uint8Array(await file.arrayBuffer()));
+    const m = entries.find((e) => e.name === MANIFEST);
+    let from = null;
+    try { from = m ? JSON.parse(new TextDecoder().decode(m.data)) : null; } catch (_) { /* (no description: files only) */ }
+    if (from && from.name && from.name !== hello.name &&
+        !confirm(`This backup is from ${from.name}, and this FM-1 runs ${hello.name}. Put its files back anyway?`)) return "Nothing changed.";
+    const inZip = entries.filter((e) => e.name.startsWith("files/") && e.name.length > 6);
+    if (!inZip.length) throw new Error(`${file.name} has no files from an FM-1 in it.`);
+    const only = $("changedOnly").checked, report = [];
+    let sent = 0, same = 0;
+    for (const [k, e] of inZip.entries()) {
+      const name = e.name.slice(6), f = list.find((x) => x.name === name);
+      if (!f) { report.push(`${name}: this FM-1 has no file by that name, so it was skipped.`); continue; }
+      if (!(f.flags & F_WRITE)) { report.push(`${name}: the FM-1 doesn't take this file, so it was skipped.`); continue; }
+      if (e.data.length > f.room) { report.push(`${name}: too big for the FM-1 (${size(e.data.length)} of ${size(f.room)}), so it was skipped.`); continue; }
+      say(`Sending ${name} (${k + 1} of ${inZip.length})…`);
+      if (only) {
+        const now = await dev.sum(f.index);
+        if (now.size === e.data.length && now.crc === e.crc) { same++; continue; }
+      }
+      if (!e.data.length && (f.flags & F_DELETE)) await dev.remove(f.index);
+      else await dev.write(f.index, e.data, progress);
+      sent++;
+    }
+    $("report").replaceChildren(...report.map((r) => el("li", {}, r)));
+    $("report").hidden = !report.length;
+    return `Restored from ${file.name}: ${sent} file${sent === 1 ? "" : "s"} sent` + (only ? `, ${same} already the same.` : ".");
+  });
+};
+
+// ------------------------------------------------------------- parameters
+const ctls = new Map();                          // id -> (value) => the control shows it
+async function showParams() {
+  const ps = await dev.params(), vals = await dev.get(ps.map((p) => p.id)), groups = new Map();
+  ctls.clear();
+  for (const p of ps) {
+    if (!groups.has(p.group)) groups.set(p.group, []);
+    groups.get(p.group).push(row(p, vals.get(p.id) ?? p.def));
+  }
+  $("params").replaceChildren(...[...groups].flatMap(([g, rows]) => [el("h3", {}, g), ...rows]));
+  dev.onchange = (id, v) => { const f = ctls.get(id); if (f) f(v); };
+  await dev.watch(true);
+  keep = setInterval(() => { if (!document.hidden && !working) dev.watch(true).catch(() => {}); }, 3000);
+}
+function row(p, v) {
+  const id = `p${p.id}`, name = el("label", { htmlFor: id }, p.name + (p.unit ? ` (${p.unit})` : ""));
+  const ro = p.flags & 1, send = async (x) => { try { show(await dev.set(p.id, x)); } catch (e) { say(explain(e), true); } };
+  let ctl, out, show;
+  if (p.type === "enum") {
+    ctl = el("select", { id, disabled: ro, onchange: () => send(+ctl.value) },
+      ...p.labels.map((l, k) => el("option", { value: p.min + k }, l)));
+    out = el("span");
+    show = (x) => { ctl.value = x; };
+  } else {
+    const num = el("input", { type: "number", min: p.min, max: p.max, disabled: ro, ariaLabel: `${p.name} value`, onchange: () => send(+num.value) });
+    ctl = el("input", { type: "range", id, min: p.min, max: p.max, disabled: ro, oninput: () => { num.value = ctl.value; },
+      onchange: () => send(+ctl.value) });
+    out = num;
+    show = (x) => { ctl.value = x; num.value = x; };
+  }
+  ctls.set(p.id, show);
+  show(v);
+  return el("div", { className: "param" }, name, el("div", { className: "ctl" }, ctl), ro ? el("span", { className: "ro" }, out, " (read only)") : out);
+}
+</script>
+<div id="tk-foot" data-tk><template shadowrootmode="open"><style>/* SPDX-License-Identifier: MPL-2.0 */
+/* The header, the footer and the buttons: of every page, and by themselves inside the tool pages (a shadow tree). In px: a
+   tool page has a font size of its own. No width here holds a word: a longer language makes a taller line, not a cut one. */
+:root, :host {
+  --coal: #0b0a0c; --seam: #131116; --rock: #1b181d; --rock2: #26222a; --line: #3d363b; --edge: #f3e4c6; --cream: #f8edd6; --text: #ddd3c1; --dim: #aaa091;
+  --amber: #ffab2e; --ember: #ff7a3d; --night: #2b3e50; --ink: #1c1206; --good: #63d08c; --bad: #ff8f80;
+  --head: 'Barlow Semi Condensed', 'Head Meter', 'Fira Sans Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif; --body: 'Barlow', 'Body Meter', 'Fira Sans', system-ui, sans-serif;
+}
+:host { all: initial; display: block; }
+.tk-bar, .tk-foot { font: 400 17px/1.5 var(--body); color: var(--text); -webkit-text-size-adjust: 100%; }
+.tk-bar *, .tk-foot * { box-sizing: border-box; }
+.tk-bar ul, .tk-foot ul { list-style: none; margin: 0; padding: 0; }
+.tk-bar a, .tk-foot a { color: inherit; text-decoration: none; }
+.tk-bar button { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; cursor: pointer; }
+.tk-bar .wrap, .tk-foot .wrap, .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+.ic { width: 20px; height: 20px; flex: none; vertical-align: -4px; }
+.tk-bar :focus-visible, .tk-foot :focus-visible, .btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 8px; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 60; background: var(--amber); color: var(--ink); padding: 12px 18px; border-radius: 10px; font: 700 17px/1.2 var(--body); }
+.skip:focus { top: 12px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 10px 24px; border-radius: 14px; font: 700 18px/1.2 var(--head); letter-spacing: .01em;
+  text-align: center; text-decoration: none; cursor: pointer; border: 2px solid var(--edge); color: var(--cream); background: transparent; transition: background .15s, color .15s, transform .1s; }
+.btn:hover { background: var(--edge); color: var(--ink); }
+.btn:active { transform: translateY(1px); }
+.btn.go, .tk-bar a.btn.go { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+.btn.go:hover { background: #ffc164; border-color: #ffc164; }
+.btn.small { min-height: 44px; padding: 6px 18px; font-size: 17px; border-radius: 12px; }
+
+.tk-bar { position: sticky; top: 0; z-index: 50; background: rgba(11, 10, 12, .94); border-bottom: 1px solid var(--line); }
+.tk-bar > .wrap { display: flex; align-items: center; gap: clamp(10px, 2vw, 28px); min-height: 68px; }
+.tk-bar .brand { display: flex; align-items: center; gap: 12px; min-height: 44px; font: 700 21px/1 var(--head); letter-spacing: .09em; color: var(--cream); }
+/* the logo's second line, as wide as the first */
+.tk-bar .brand small { display: block; margin-top: .33em; font-size: .715em; font-weight: 600; letter-spacing: .15em; white-space: nowrap; color: var(--dim); }
+.tk-bar .brand small b { color: var(--amber); }
+.mark { flex: none; }
+.tk-bar .groups { display: flex; flex-wrap: wrap; gap: 2px; }
+.tk-bar .grp { position: relative; }
+.tk-bar .grp > button { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 6px 12px; border-radius: 10px; font-weight: 600; }
+.tk-bar .grp > button .ic, .langbtn .ic { width: 16px; height: 16px; transition: transform .15s; }
+.tk-bar .grp.on > button { color: var(--amber); }
+.tk-bar .grp > button:hover, .langbtn:hover { background: var(--rock); }
+.tk-bar .open > button .ic { transform: rotate(180deg); }
+.tk-bar .grp > ul { display: none; position: absolute; left: 0; top: calc(100% + 6px); min-width: 280px; padding: 8px; background: var(--rock); border: 2px solid var(--edge); border-radius: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, .6); }
+.tk-bar .open > ul { display: block; }
+.tk-bar .grp li a, .tk-bar .later { display: block; padding: 9px 14px; border-radius: 11px; font-weight: 600; color: var(--cream); }
+.tk-bar .grp li a:hover { background: var(--rock2); }
+.tk-bar .grp li a[aria-current] { color: var(--amber); }
+.tk-bar .grp small { display: block; font-size: 15px; font-weight: 400; line-height: 1.35; color: var(--dim); }
+.tk-bar .later { color: var(--dim); }
+.later i { font: 600 13px/1 var(--head); font-style: normal; letter-spacing: .03em; padding: 3px 8px; margin-left: 6px; border-radius: 99px; border: 1px solid var(--dim); color: var(--dim); white-space: nowrap; }
+.tk-bar .end { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+/* Instagram: beside the languages, and on a phone in the menu that opens */
+.tk-bar .ig { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border-radius: 10px; color: var(--cream); }
+.tk-bar .ig:hover { background: var(--rock); color: var(--amber); }
+.tk-bar .ig .ic { width: 24px; height: 24px; }
+.tk-bar .menu .ig { display: none; }
+.tk-bar .lang { position: relative; }
+.langs { display: flex; gap: 0; }
+.tk-bar .langs a, .tk-bar .langs button { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 44px; min-height: 44px; padding: 4px 9px; border-radius: 10px; font: 600 16px/1 var(--head); letter-spacing: .04em; color: var(--dim); }
+.tk-bar .langs a:not([aria-current]):hover, .tk-bar .langs button:not([aria-current]):hover { color: var(--cream); background: var(--rock); }
+.tk-bar .langs [aria-current] { color: var(--ink); background: var(--edge); }
+.tk-bar .langs b, .brand b, .who b { font-weight: inherit; color: inherit; }
+.langs span { display: none; }
+.langbtn { display: none; align-items: center; gap: 4px; min-width: 44px; min-height: 44px; padding: 4px 10px !important; border-radius: 10px; font: 700 16px/1 var(--head) !important; letter-spacing: .04em; }
+.burger { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 10px; }
+.burger .ic { width: 26px; height: 26px; }
+.burger .ic + .ic { display: none; }
+.sheet .burger .ic { display: none; }
+.sheet .burger .ic + .ic { display: block; }
+
+/* the languages as a list that opens: on narrower windows, and everywhere once there are more than five */
+@media (max-width: 1200px) {
+  .langbtn { display: flex; }
+  .tk-bar .lang .langs { display: none; }
+  .tk-bar .lang.open .langs { display: block; position: absolute; right: 0; top: calc(100% + 6px); min-width: 210px; padding: 8px; background: var(--rock); border: 2px solid var(--edge); border-radius: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, .6); }
+  .tk-bar .lang .langs a, .tk-bar .lang .langs button { justify-content: flex-start; width: 100%; min-height: 48px; padding: 6px 14px; }
+  .tk-bar .lang .langs span { display: block; font: 400 17px/1.2 var(--body); letter-spacing: 0; }
+}
+@media (min-width: 961px) and (max-width: 1080px) { .tk-bar > .wrap { gap: 10px; padding: 0 20px; } .tk-bar .groups { gap: 0; } .tk-bar .grp > button { padding: 6px 7px; gap: 2px; } .tk-bar .end { gap: 4px; } .tk-bar .btn.small { padding: 6px 13px; } }
+@media (max-width: 960px) {
+  .tk-bar > .wrap { min-height: 60px; }
+  .burger { display: flex; }
+  .tk-bar .menu { display: none; }
+  .tk-bar.sheet .menu { display: block; position: fixed; left: 0; right: 0; top: 61px; bottom: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--coal); padding: 10px clamp(12px, 4vw, 40px) 60px; }
+  .tk-bar .groups { display: block; }
+  .tk-bar .grp { border-bottom: 1px solid var(--line); }
+  .tk-bar .grp > button { width: 100%; justify-content: space-between; min-height: 60px; padding: 8px 10px; font: 700 23px/1.2 var(--head); color: var(--cream); }
+  .tk-bar .grp > button .ic { width: 22px; height: 22px; }
+  .tk-bar .grp > ul { position: static; border: 0; box-shadow: none; background: none; padding: 0 0 12px; min-width: 0; }
+  .tk-bar .grp li a, .tk-bar .later { padding: 10px; font-size: 18px; }
+}
+@media (max-width: 960px) { .tk-bar .brand span { display: inline; } }
+@media (max-width: 540px) { .tk-bar .end .ig { display: none; } .tk-bar .menu .ig { display: flex; justify-content: flex-start; gap: 12px; min-height: 60px; padding: 8px 10px; font-weight: 600; font-size: 18px; } }
+@media (max-width: 460px) { .tk-bar .end { gap: 4px; } .tk-bar .brand span { font-size: 18px; } .tk-bar .brand { gap: 8px; } .tk-bar .btn.small { padding: 6px 13px; } .tk-bar .mark { width: 40px; height: 20px; } }
+@media (max-width: 400px) { .tk-bar .brand .mark { display: none; } }
+
+.tk-foot { background: var(--seam); border-top: 1px solid var(--line); padding: 52px 0 34px; font-size: 16px; }
+.tk-foot .cols { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 34px 26px; }
+.tk-foot h2 { margin: 0 0 8px; font: 700 17px/1.3 var(--head); color: var(--cream); }
+.tk-foot .who b { display: block; margin: 12px 0 6px; font: 700 21px/1 var(--head); letter-spacing: .09em; color: var(--cream); }
+.tk-foot p { margin: 0; color: var(--dim); }
+.tk-foot .cols li a, .tk-foot .later { display: block; padding: 9px 0; min-height: 44px; color: var(--text); }
+.tk-foot .later { color: var(--dim); }
+.tk-foot li a:hover { color: var(--amber); }
+.tk-foot .last { display: flex; flex-wrap: wrap; gap: 0 26px; margin: 34px 0 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+.tk-foot .last li { min-height: 44px; display: flex; align-items: center; }
+.tk-foot .last li[hidden] { display: none; }
+.tk-foot .last a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.tk-foot .marks { font-size: 15px; max-width: 90ch; }
+@media (max-width: 900px) { .tk-foot .cols { grid-template-columns: 1fr 1fr; } .tk-foot .who { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .tk-bar *, .btn { transition: none !important; } }
+@media print { .tk-bar, .tk-foot { display: none; } }
+</style><footer class="tk-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div class="who"><svg class="mark" width="52" height="26" viewBox="16 44 208 102" aria-hidden="true"><rect x="16" y="44" width="208" height="102" rx="14" fill="#faf4e8"/><polygon points="81,134 83,130 85,127 86,123 88,120 90,116 92,112 93,99 95,99 97,99 99,97 100,94 102,90 104,86 106,82 108,78 109,75 111,71 113,67 115,63 116,62 118,62 120,62 122,62 124,62 125,63 127,67 129,71 131,75 132,78 134,82 136,86 138,90 140,94 141,97 143,99 145,99 147,99 148,112 150,116 152,120 154,123 155,127 157,130 159,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M111 75L88 133" stroke="#565255"/><path d="M115 67L104 133" stroke="#565255"/><path d="M125 67L136 133" stroke="#565255"/><path d="M129 75L152 133" stroke="#565255"/><polygon points="52,134 54,131 55,129 57,126 59,124 60,121 62,118 63,109 65,109 67,109 68,107 70,104 72,102 73,99 75,96 77,93 78,91 80,88 81,85 83,82 85,81 86,81 88,81 90,81 91,81 93,82 95,85 96,88 98,91 99,93 101,96 103,99 104,102 106,104 108,107 109,109 111,109 113,109 114,118 116,121 117,124 119,126 121,129 122,131 124,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M80 92L58 133" stroke="#565255"/><path d="M83 86L73 133" stroke="#565255"/><path d="M93 86L103 133" stroke="#565255"/><path d="M96 92L118 133" stroke="#565255"/><polygon points="115,134 117,132 118,129 120,127 121,124 123,122 125,119 126,111 128,111 129,111 131,109 132,106 134,104 136,101 137,99 139,96 140,93 142,91 144,88 145,86 147,85 148,85 150,85 152,85 153,85 155,86 156,88 158,91 160,93 161,96 163,99 164,101 166,104 168,106 169,109 171,111 172,111 174,111 175,119 177,122 179,124 180,127 182,129 183,132 185,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M142 95L121 133" stroke="#565255"/><path d="M145 90L136 133" stroke="#565255"/><path d="M155 90L164 133" stroke="#565255"/><path d="M158 95L179 133" stroke="#565255"/><polygon points="28,134 29,132 31,131 32,129 34,127 35,125 37,123 38,118 40,118 41,118 43,116 44,114 45,112 47,111 48,109 50,107 51,105 53,103 54,101 56,99 57,99 59,99 60,99 61,99 63,99 64,99 66,101 67,103 69,105 70,107 72,109 73,111 75,112 76,114 77,116 79,118 80,118 82,118 83,123 85,125 86,127 88,129 89,131 91,132 92,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M53 107L34 133" stroke="#565255"/><path d="M56 103L47 133" stroke="#565255"/><path d="M64 103L73 133" stroke="#565255"/><path d="M67 107L86 133" stroke="#565255"/><polygon points="146,134 147,132 149,131 150,129 152,128 153,126 155,124 156,120 158,120 159,120 161,118 162,116 163,115 165,113 166,111 168,110 169,108 171,106 172,105 174,103 175,102 177,102 178,102 179,102 181,102 182,103 184,105 185,106 187,108 188,110 190,111 191,113 193,115 194,116 195,118 197,120 198,120 200,120 201,124 203,126 204,128 206,129 207,131 209,132 210,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M171 110L152 133" stroke="#565255"/><path d="M174 107L165 133" stroke="#565255"/><path d="M182 107L191 133" stroke="#565255"/><path d="M185 110L204 133" stroke="#565255"/><rect x="30" y="134" width="180" height="2" fill="#242028"/></svg><b>TERYKONS</b><p><span data-s="foot.line">Open firmware for the M-VAVE FM-1</span><br>1.9.1 · GPL-3.0-only</p></div>
+      <div><h2><span data-s="nav.instrument">Instrument</span></h2><ul><li><a href="../en/features/" data-h="features/"><span data-s="nav.features">Features</span></a></li><li><a href="../en/engines/" data-h="engines/"><span data-s="nav.engines">Engines</span></a></li><li><a href="../en/live/" data-h="live/"><span data-s="nav.live">LIVE</span></a></li><li><a href="../en/song/" data-h="song/"><span data-s="nav.song">Song Mode</span></a></li><li><a href="../en/link/" data-h="link/"><span data-s="nav.link">Ableton Link</span></a></li><li><a href="../en/usb/" data-h="usb/"><span data-s="nav.usb">USB audio</span></a></li></ul></div><div><h2><span data-s="nav.listen">Music</span></h2><ul><li><a href="../en/music/" data-h="music/"><span data-s="nav.music">Demos</span></a></li><li><a href="../en/visuals/" data-h="visuals/"><span data-s="nav.visuals">Visuals</span></a></li><li><a href="../en/packs/" data-h="packs/"><span data-s="nav.packs">Factory packs</span></a></li><li><a href="../en/story/" data-h="story/"><span data-s="nav.story">Towns you can hear</span></a></li></ul></div><div><h2><span data-s="nav.learn">Learn</span></h2><ul><li><a href="../en/docs/" data-h="docs/"><span data-s="nav.docs">Documentation</span></a></li><li><a href="../en/guide/" data-h="guide/"><span data-s="nav.guide">Interactive guide</span></a></li><li><a href="../en/academy/" data-h="academy/"><span data-s="nav.academy">Academy</span></a></li><li><a href="../en/changelog/" data-h="changelog/"><span data-s="nav.changelog">Changelog</span></a></li></ul></div><div><h2><span data-s="nav.tools">Apps</span></h2><ul><li><a href="../install/" data-h="?"><span data-s="nav.install">Install</span></a></li><li><a href="../emu/" data-h="?"><span data-s="nav.emu">Emulator</span></a></li><li><a href="../companion/" data-h="?"><span data-s="nav.companion">Companion</span></a></li><li><a href="../wifi/" data-h="?"><span data-s="nav.wifi">Wi-Fi</span></a></li></ul></div>
+    </div>
+    <ul class="last">
+      <li><span data-s="foot.by">By</span>&nbsp;GRAVCODE</li>
+      <li><a href="https://github.com/gravkode/gravkode-fm1"><span data-s="foot.source">Source</span></a></li>
+      <li><a href="https://www.instagram.com/gravcode_">Instagram</a></li>
+      
+      <li><a href="../manual/" data-h="manual"><span data-s="foot.manual">The manual on one page</span></a></li>
+      <li><a href="../en/#credits" data-h="#credits"><span data-s="foot.licence">Licences and credits</span></a></li>
+      <li id="tk-analytics-li" hidden><a href="#" id="tk-analytics" role="button"><span data-s="foot.analytics">Analytics</span></a></li>
+    </ul>
+    <p class="marks"><span data-s="foot.marks">M-VAVE and FM-1 belong to their owners. Ableton and Link are trademarks of Ableton AG. Terykons is not affiliated with M-VAVE, Mutable Instruments or Ableton.</span></p>
+  </div>
+</footer>
+</template></div>
+<script>TKL.head(document.getElementById("tk-foot"))</script>
+</body>
+</html>

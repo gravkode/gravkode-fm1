@@ -1,0 +1,1010 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0
+     Copyright (C) 2026 GRAVCODE
+     The Wi-Fi page: any fm1-base firmware built with wifi = true, given its network over USB (Web MIDI): the networks it
+     hears, a password typed here, joined, its address and signal, the networks it keeps. The frames are wifi_frame's
+     (device/main_fm1.c, F0 7D 4C 57). The password goes to the FM-1 over the cable and nowhere else: the page sends
+     nothing to any server and keeps nothing. English, and Ukrainian with site_language = "uk".
+     tools/make_site.py fills in {{...}} and puts it in a site's wifi/. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect the FM-1 to Wi-Fi · Terykons</title>
+<meta name="description" content="Give an FM-1 your Wi-Fi network over the USB cable, for Ableton Link without a wire. The password goes to the FM-1 alone.">
+<style>
+:root { --bg: #faf4e8; --fg: #48392f; --dim: #6e5c4b; --rule: #e6dccb; --card: #fffaf1; --accent: #b84a1e; --on-accent: #fff;
+        --good: #1f7a71; --bad: #a3271b; --focus: #1f6fd1; color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1c1814; --fg: #f2e8d8; --dim: #b3a28e; --rule: #3a322a; --card: #26201b; --accent: #f28a5a; --on-accent: #2a140a;
+          --good: #4cc3b6; --bad: #ff8a73; --focus: #79adff; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); padding: 32px 16px 64px;
+       font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 34rem; margin: 0 auto; }
+h1 { font-size: 24px; font-weight: 600; margin: 0 0 8px; }
+h2 { font-size: 18px; font-weight: 600; margin: 0 0 12px; }
+p { margin: 0 0 12px; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.lang { float: right; font-size: 13px; color: var(--dim); text-decoration: underline; background: none; border: 0; padding: 8px 0 8px 12px; min-height: 0; }
+.small { color: var(--dim); font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; margin: 0 0 16px; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+button { font: inherit; border-radius: 999px; border: 1px solid transparent; min-height: 44px; padding: 8px 22px; cursor: pointer;
+         background: var(--accent); color: var(--on-accent); }
+button.plain { background: none; color: var(--fg); border-color: var(--dim); }
+button.text { background: none; color: var(--fg); text-decoration: underline; padding: 8px; }
+button:disabled { opacity: .45; cursor: default; }
+ul { list-style: none; margin: 0 0 12px; padding: 0; }
+li { border-top: 1px solid var(--rule); }
+li:last-child { border-bottom: 1px solid var(--rule); }
+.net { display: flex; width: 100%; gap: 12px; align-items: center; text-align: left; border: 0; border-radius: 0; background: none;
+       color: var(--fg); padding: 10px 4px; }
+.net:hover { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.net[aria-expanded="true"] { font-weight: 600; }
+.net .name, .kept .name { flex: 1; overflow-wrap: anywhere; }
+.kept { display: flex; gap: 8px; align-items: center; padding: 4px; }
+.bars { display: inline-flex; gap: 2px; align-items: flex-end; height: 14px; }
+.bars i { width: 4px; background: var(--dim); opacity: .3; border-radius: 1px; }
+.bars i.on { opacity: 1; }
+form { padding: 4px 4px 16px; }
+label { display: block; font-size: 14px; margin: 0 0 4px; }
+input[type=text], input[type=password] { width: 100%; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--dim);
+       border-radius: 8px; padding: 9px 12px; min-height: 44px; margin: 0 0 8px; }
+.check { display: flex; gap: 8px; align-items: center; min-height: 32px; }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.err { color: var(--bad); font-size: 14px; margin: 0 0 8px; }
+.err:empty { display: none; }
+#state { font-weight: 600; }
+#state.good { color: var(--good); }
+#state.bad, #alert { color: var(--bad); }
+#alert:empty { display: none; }
+#alert { font-weight: 600; }
+</style>
+<link rel="canonical" href="https://gravkode.github.io/gravkode-fm1/wifi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Terykons">
+<meta property="og:title" content="Connect the FM-1 to Wi-Fi · Terykons">
+<meta property="og:description" content="Give an FM-1 your Wi-Fi network over the USB cable, for Ableton Link without a wire. The password goes to the FM-1 alone.">
+<meta property="og:url" content="https://gravkode.github.io/gravkode-fm1/wifi/">
+<meta property="og:image" content="https://gravkode.github.io/gravkode-fm1/assets/img/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gravkode.github.io/gravkode-fm1/wifi/","url":"https://gravkode.github.io/gravkode-fm1/wifi/","name":"Wi-Fi","description":"Give an FM-1 your Wi-Fi network over the USB cable, for Ableton Link without a wire. The password goes to the FM-1 alone.","inLanguage":"en","isPartOf":{"@id":"https://gravkode.github.io/gravkode-fm1/#site"},"publisher":{"@id":"https://gravkode.github.io/gravkode-fm1/#gravcode"},"dateModified":"2026-12-26","breadcrumb":{"@id":"https://gravkode.github.io/gravkode-fm1/wifi/#way"}},{"@type":"WebSite","@id":"https://gravkode.github.io/gravkode-fm1/#site","name":"Terykons","url":"https://gravkode.github.io/gravkode-fm1/","inLanguage":["uk","en","ru","es"],"publisher":{"@id":"https://gravkode.github.io/gravkode-fm1/#gravcode"}},{"@type":"Organization","@id":"https://gravkode.github.io/gravkode-fm1/#gravcode","name":"GRAVCODE","url":"https://gravkode.github.io/gravkode-fm1/","logo":"https://gravkode.github.io/gravkode-fm1/assets/icon.svg","sameAs":["https://github.com/gravkode","https://www.instagram.com/gravcode_"]},{"@type":"BreadcrumbList","@id":"https://gravkode.github.io/gravkode-fm1/wifi/#way","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gravkode.github.io/gravkode-fm1/en/"},{"@type":"ListItem","position":2,"name":"Wi-Fi","item":"https://gravkode.github.io/gravkode-fm1/wifi/"}]}]}</script>
+<meta name="theme-color" content="#0b0a0c">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+/* SPDX-License-Identifier: MPL-2.0 */
+/* until the site's fonts are here: Arial brought to their width, so that nothing moves when they come (measured on the manual's text) */
+@font-face { font-family: 'Body Meter'; font-weight: 400; src: local('Arial'), local('ArialMT'), local('Liberation Sans'); size-adjust: 94%; }
+@font-face { font-family: 'Body Meter'; font-weight: 400; src: local('Arial'), local('ArialMT'), local('Liberation Sans'); size-adjust: 96%; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Body Meter'; font-weight: 600 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 90%; }
+@font-face { font-family: 'Body Meter'; font-weight: 600 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 90%; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Head Meter'; font-weight: 600 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 82%; }
+@font-face { font-family: 'Head Meter'; font-weight: 600 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 85%; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+/* the tool pages in the site's colours: put after each page's own style (three :root win over its dark one's two) */
+:root:root:root { --bg: #0b0a0c; --fg: #ddd3c1; --dim: #aaa091; --rule: #3d363b; --card: #131116; --accent: #ffab2e; --on-accent: #1c1206; --good: #63d08c; --bad: #ff8f80; --focus: #ffab2e; --teal: #ffab2e;
+  --ground: #0b0a0c; --ink: #ddd3c1; --muted: #aaa091; color-scheme: dark; }
+html { -webkit-text-size-adjust: 100%; }
+#tk-foot { display: block; margin-top: 64px; }
+.tk-framed #tk-head, .tk-framed #tk-foot { display: none; }
+#tk-head, #tk-foot { font-size: 16px; }
+/* the installer, Wi-Fi and the companion: text pages */
+body { margin: 0; padding: 0; font: 400 18px/1.62 'Barlow', 'Body Meter', 'Fira Sans', system-ui, sans-serif; overflow-wrap: break-word; }
+main { max-width: 720px; padding: clamp(28px, 5vw, 60px) clamp(18px, 4vw, 40px) 0; }
+h1, h2, h3 { font-family: 'Barlow Semi Condensed', 'Head Meter', 'Fira Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 700; color: #f8edd6; line-height: 1.12; }
+h1 { font-size: clamp(34px, 5.4vw, 54px); margin: 0 0 18px; }
+h2 { font-size: 27px; margin: 0 0 12px; }
+h3 { font-size: 18px; text-transform: none; letter-spacing: 0; }
+.small, .small button { font-size: 16px; }
+a { color: var(--accent); text-underline-offset: .2em; }
+button, label.pick { font: 700 18px/1.2 'Barlow Semi Condensed', 'Head Meter', 'Fira Sans Condensed', sans-serif; border-radius: 14px; min-height: 48px; padding: 10px 24px; }
+button.small, label.pick.small { min-height: 44px; font-size: 16px; padding: 8px 16px; display: inline-flex; align-items: center; }
+label.pick { display: inline-flex; align-items: center; }
+button.plain, label.pick { border: 1px solid #8d8389; color: #f8edd6; }
+input[type=checkbox] { width: 22px; height: 22px; flex: none; margin: 3px 0 0 !important; accent-color: var(--accent); }
+input[type=file] { font-size: 16px; min-height: 44px; }
+input[type=file]::file-selector-button { font: 600 16px/1.2 'Barlow', 'Body Meter', 'Fira Sans', sans-serif; min-height: 44px; padding: 8px 16px; margin-right: 12px; border-radius: 12px; border: 1px solid #8d8389; background: #26222a; color: #f8edd6; cursor: pointer; }
+.lang { display: none; }
+input[type=text], input[type=password] { background: #0b0a0c; border-color: #8d8389; border-radius: 12px; min-height: 48px; }
+.card { border-radius: 18px; padding: 20px 22px; }
+.check { min-height: 44px; }
+.net { font: 400 18px/1.4 'Barlow', 'Body Meter', 'Fira Sans', sans-serif; border-radius: 0; }
+button.text { min-width: 44px; }
+</style>
+<script src="../assets/tool-wifi.js?351ff4fd"></script>
+<script src="../assets/site.js?0927fda4"></script>
+</head>
+<body>
+<div id="tk-head" data-tk><template shadowrootmode="open"><style>/* SPDX-License-Identifier: MPL-2.0 */
+/* The header, the footer and the buttons: of every page, and by themselves inside the tool pages (a shadow tree). In px: a
+   tool page has a font size of its own. No width here holds a word: a longer language makes a taller line, not a cut one. */
+:root, :host {
+  --coal: #0b0a0c; --seam: #131116; --rock: #1b181d; --rock2: #26222a; --line: #3d363b; --edge: #f3e4c6; --cream: #f8edd6; --text: #ddd3c1; --dim: #aaa091;
+  --amber: #ffab2e; --ember: #ff7a3d; --night: #2b3e50; --ink: #1c1206; --good: #63d08c; --bad: #ff8f80;
+  --head: 'Barlow Semi Condensed', 'Head Meter', 'Fira Sans Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif; --body: 'Barlow', 'Body Meter', 'Fira Sans', system-ui, sans-serif;
+}
+:host { all: initial; display: block; }
+.tk-bar, .tk-foot { font: 400 17px/1.5 var(--body); color: var(--text); -webkit-text-size-adjust: 100%; }
+.tk-bar *, .tk-foot * { box-sizing: border-box; }
+.tk-bar ul, .tk-foot ul { list-style: none; margin: 0; padding: 0; }
+.tk-bar a, .tk-foot a { color: inherit; text-decoration: none; }
+.tk-bar button { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; cursor: pointer; }
+.tk-bar .wrap, .tk-foot .wrap, .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+.ic { width: 20px; height: 20px; flex: none; vertical-align: -4px; }
+.tk-bar :focus-visible, .tk-foot :focus-visible, .btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 8px; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 60; background: var(--amber); color: var(--ink); padding: 12px 18px; border-radius: 10px; font: 700 17px/1.2 var(--body); }
+.skip:focus { top: 12px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 10px 24px; border-radius: 14px; font: 700 18px/1.2 var(--head); letter-spacing: .01em;
+  text-align: center; text-decoration: none; cursor: pointer; border: 2px solid var(--edge); color: var(--cream); background: transparent; transition: background .15s, color .15s, transform .1s; }
+.btn:hover { background: var(--edge); color: var(--ink); }
+.btn:active { transform: translateY(1px); }
+.btn.go, .tk-bar a.btn.go { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+.btn.go:hover { background: #ffc164; border-color: #ffc164; }
+.btn.small { min-height: 44px; padding: 6px 18px; font-size: 17px; border-radius: 12px; }
+
+.tk-bar { position: sticky; top: 0; z-index: 50; background: rgba(11, 10, 12, .94); border-bottom: 1px solid var(--line); }
+.tk-bar > .wrap { display: flex; align-items: center; gap: clamp(10px, 2vw, 28px); min-height: 68px; }
+.tk-bar .brand { display: flex; align-items: center; gap: 12px; min-height: 44px; font: 700 21px/1 var(--head); letter-spacing: .09em; color: var(--cream); }
+/* the logo's second line, as wide as the first */
+.tk-bar .brand small { display: block; margin-top: .33em; font-size: .715em; font-weight: 600; letter-spacing: .15em; white-space: nowrap; color: var(--dim); }
+.tk-bar .brand small b { color: var(--amber); }
+.mark { flex: none; }
+.tk-bar .groups { display: flex; flex-wrap: wrap; gap: 2px; }
+.tk-bar .grp { position: relative; }
+.tk-bar .grp > button { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 6px 12px; border-radius: 10px; font-weight: 600; }
+.tk-bar .grp > button .ic, .langbtn .ic { width: 16px; height: 16px; transition: transform .15s; }
+.tk-bar .grp.on > button { color: var(--amber); }
+.tk-bar .grp > button:hover, .langbtn:hover { background: var(--rock); }
+.tk-bar .open > button .ic { transform: rotate(180deg); }
+.tk-bar .grp > ul { display: none; position: absolute; left: 0; top: calc(100% + 6px); min-width: 280px; padding: 8px; background: var(--rock); border: 2px solid var(--edge); border-radius: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, .6); }
+.tk-bar .open > ul { display: block; }
+.tk-bar .grp li a, .tk-bar .later { display: block; padding: 9px 14px; border-radius: 11px; font-weight: 600; color: var(--cream); }
+.tk-bar .grp li a:hover { background: var(--rock2); }
+.tk-bar .grp li a[aria-current] { color: var(--amber); }
+.tk-bar .grp small { display: block; font-size: 15px; font-weight: 400; line-height: 1.35; color: var(--dim); }
+.tk-bar .later { color: var(--dim); }
+.later i { font: 600 13px/1 var(--head); font-style: normal; letter-spacing: .03em; padding: 3px 8px; margin-left: 6px; border-radius: 99px; border: 1px solid var(--dim); color: var(--dim); white-space: nowrap; }
+.tk-bar .end { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+/* Instagram: beside the languages, and on a phone in the menu that opens */
+.tk-bar .ig { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border-radius: 10px; color: var(--cream); }
+.tk-bar .ig:hover { background: var(--rock); color: var(--amber); }
+.tk-bar .ig .ic { width: 24px; height: 24px; }
+.tk-bar .menu .ig { display: none; }
+.tk-bar .lang { position: relative; }
+.langs { display: flex; gap: 0; }
+.tk-bar .langs a, .tk-bar .langs button { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 44px; min-height: 44px; padding: 4px 9px; border-radius: 10px; font: 600 16px/1 var(--head); letter-spacing: .04em; color: var(--dim); }
+.tk-bar .langs a:not([aria-current]):hover, .tk-bar .langs button:not([aria-current]):hover { color: var(--cream); background: var(--rock); }
+.tk-bar .langs [aria-current] { color: var(--ink); background: var(--edge); }
+.tk-bar .langs b, .brand b, .who b { font-weight: inherit; color: inherit; }
+.langs span { display: none; }
+.langbtn { display: none; align-items: center; gap: 4px; min-width: 44px; min-height: 44px; padding: 4px 10px !important; border-radius: 10px; font: 700 16px/1 var(--head) !important; letter-spacing: .04em; }
+.burger { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 10px; }
+.burger .ic { width: 26px; height: 26px; }
+.burger .ic + .ic { display: none; }
+.sheet .burger .ic { display: none; }
+.sheet .burger .ic + .ic { display: block; }
+
+/* the languages as a list that opens: on narrower windows, and everywhere once there are more than five */
+@media (max-width: 1200px) {
+  .langbtn { display: flex; }
+  .tk-bar .lang .langs { display: none; }
+  .tk-bar .lang.open .langs { display: block; position: absolute; right: 0; top: calc(100% + 6px); min-width: 210px; padding: 8px; background: var(--rock); border: 2px solid var(--edge); border-radius: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, .6); }
+  .tk-bar .lang .langs a, .tk-bar .lang .langs button { justify-content: flex-start; width: 100%; min-height: 48px; padding: 6px 14px; }
+  .tk-bar .lang .langs span { display: block; font: 400 17px/1.2 var(--body); letter-spacing: 0; }
+}
+@media (min-width: 961px) and (max-width: 1080px) { .tk-bar > .wrap { gap: 10px; padding: 0 20px; } .tk-bar .groups { gap: 0; } .tk-bar .grp > button { padding: 6px 7px; gap: 2px; } .tk-bar .end { gap: 4px; } .tk-bar .btn.small { padding: 6px 13px; } }
+@media (max-width: 960px) {
+  .tk-bar > .wrap { min-height: 60px; }
+  .burger { display: flex; }
+  .tk-bar .menu { display: none; }
+  .tk-bar.sheet .menu { display: block; position: fixed; left: 0; right: 0; top: 61px; bottom: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--coal); padding: 10px clamp(12px, 4vw, 40px) 60px; }
+  .tk-bar .groups { display: block; }
+  .tk-bar .grp { border-bottom: 1px solid var(--line); }
+  .tk-bar .grp > button { width: 100%; justify-content: space-between; min-height: 60px; padding: 8px 10px; font: 700 23px/1.2 var(--head); color: var(--cream); }
+  .tk-bar .grp > button .ic { width: 22px; height: 22px; }
+  .tk-bar .grp > ul { position: static; border: 0; box-shadow: none; background: none; padding: 0 0 12px; min-width: 0; }
+  .tk-bar .grp li a, .tk-bar .later { padding: 10px; font-size: 18px; }
+}
+@media (max-width: 960px) { .tk-bar .brand span { display: inline; } }
+@media (max-width: 540px) { .tk-bar .end .ig { display: none; } .tk-bar .menu .ig { display: flex; justify-content: flex-start; gap: 12px; min-height: 60px; padding: 8px 10px; font-weight: 600; font-size: 18px; } }
+@media (max-width: 460px) { .tk-bar .end { gap: 4px; } .tk-bar .brand span { font-size: 18px; } .tk-bar .brand { gap: 8px; } .tk-bar .btn.small { padding: 6px 13px; } .tk-bar .mark { width: 40px; height: 20px; } }
+@media (max-width: 400px) { .tk-bar .brand .mark { display: none; } }
+
+.tk-foot { background: var(--seam); border-top: 1px solid var(--line); padding: 52px 0 34px; font-size: 16px; }
+.tk-foot .cols { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 34px 26px; }
+.tk-foot h2 { margin: 0 0 8px; font: 700 17px/1.3 var(--head); color: var(--cream); }
+.tk-foot .who b { display: block; margin: 12px 0 6px; font: 700 21px/1 var(--head); letter-spacing: .09em; color: var(--cream); }
+.tk-foot p { margin: 0; color: var(--dim); }
+.tk-foot .cols li a, .tk-foot .later { display: block; padding: 9px 0; min-height: 44px; color: var(--text); }
+.tk-foot .later { color: var(--dim); }
+.tk-foot li a:hover { color: var(--amber); }
+.tk-foot .last { display: flex; flex-wrap: wrap; gap: 0 26px; margin: 34px 0 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+.tk-foot .last li { min-height: 44px; display: flex; align-items: center; }
+.tk-foot .last li[hidden] { display: none; }
+.tk-foot .last a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.tk-foot .marks { font-size: 15px; max-width: 90ch; }
+@media (max-width: 900px) { .tk-foot .cols { grid-template-columns: 1fr 1fr; } .tk-foot .who { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .tk-bar *, .btn { transition: none !important; } }
+@media print { .tk-bar, .tk-foot { display: none; } }
+</style><a class="skip" href="#tk-main"><span data-s="ui.skip">Skip to the content</span></a>
+<header class="tk-bar">
+  <div class="wrap">
+    <a class="brand" href="../en/" data-h="" aria-label="TERYKONS by GRAVCODE"><svg class="mark" width="52" height="26" viewBox="16 44 208 102" aria-hidden="true"><rect x="16" y="44" width="208" height="102" rx="14" fill="#faf4e8"/><polygon points="81,134 83,130 85,127 86,123 88,120 90,116 92,112 93,99 95,99 97,99 99,97 100,94 102,90 104,86 106,82 108,78 109,75 111,71 113,67 115,63 116,62 118,62 120,62 122,62 124,62 125,63 127,67 129,71 131,75 132,78 134,82 136,86 138,90 140,94 141,97 143,99 145,99 147,99 148,112 150,116 152,120 154,123 155,127 157,130 159,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M111 75L88 133" stroke="#565255"/><path d="M115 67L104 133" stroke="#565255"/><path d="M125 67L136 133" stroke="#565255"/><path d="M129 75L152 133" stroke="#565255"/><polygon points="52,134 54,131 55,129 57,126 59,124 60,121 62,118 63,109 65,109 67,109 68,107 70,104 72,102 73,99 75,96 77,93 78,91 80,88 81,85 83,82 85,81 86,81 88,81 90,81 91,81 93,82 95,85 96,88 98,91 99,93 101,96 103,99 104,102 106,104 108,107 109,109 111,109 113,109 114,118 116,121 117,124 119,126 121,129 122,131 124,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M80 92L58 133" stroke="#565255"/><path d="M83 86L73 133" stroke="#565255"/><path d="M93 86L103 133" stroke="#565255"/><path d="M96 92L118 133" stroke="#565255"/><polygon points="115,134 117,132 118,129 120,127 121,124 123,122 125,119 126,111 128,111 129,111 131,109 132,106 134,104 136,101 137,99 139,96 140,93 142,91 144,88 145,86 147,85 148,85 150,85 152,85 153,85 155,86 156,88 158,91 160,93 161,96 163,99 164,101 166,104 168,106 169,109 171,111 172,111 174,111 175,119 177,122 179,124 180,127 182,129 183,132 185,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M142 95L121 133" stroke="#565255"/><path d="M145 90L136 133" stroke="#565255"/><path d="M155 90L164 133" stroke="#565255"/><path d="M158 95L179 133" stroke="#565255"/><polygon points="28,134 29,132 31,131 32,129 34,127 35,125 37,123 38,118 40,118 41,118 43,116 44,114 45,112 47,111 48,109 50,107 51,105 53,103 54,101 56,99 57,99 59,99 60,99 61,99 63,99 64,99 66,101 67,103 69,105 70,107 72,109 73,111 75,112 76,114 77,116 79,118 80,118 82,118 83,123 85,125 86,127 88,129 89,131 91,132 92,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M53 107L34 133" stroke="#565255"/><path d="M56 103L47 133" stroke="#565255"/><path d="M64 103L73 133" stroke="#565255"/><path d="M67 107L86 133" stroke="#565255"/><polygon points="146,134 147,132 149,131 150,129 152,128 153,126 155,124 156,120 158,120 159,120 161,118 162,116 163,115 165,113 166,111 168,110 169,108 171,106 172,105 174,103 175,102 177,102 178,102 179,102 181,102 182,103 184,105 185,106 187,108 188,110 190,111 191,113 193,115 194,116 195,118 197,120 198,120 200,120 201,124 203,126 204,128 206,129 207,131 209,132 210,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M171 110L152 133" stroke="#565255"/><path d="M174 107L165 133" stroke="#565255"/><path d="M182 107L191 133" stroke="#565255"/><path d="M185 110L204 133" stroke="#565255"/><rect x="30" y="134" width="180" height="2" fill="#242028"/></svg><span>TERYKONS<small>by <b>GRAVCODE</b></small></span></a>
+    <nav class="menu" id="tk-menu" aria-label="Menu" data-s-aria-label="ui.menu"><ul class="groups"><li class="grp"><button type="button" aria-expanded="false" aria-controls="tk-m-instrument"><span data-s="nav.instrument">Instrument</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="tk-m-instrument"><li><a href="../en/features/" data-h="features/"><span data-s="nav.features">Features</span><small><span data-s="navs.features">What an FM-1 does with Terykons</span></small></a></li><li><a href="../en/engines/" data-h="engines/"><span data-s="nav.engines">Engines</span><small><span data-s="navs.engines">24 for synths, 6 for drums</span></small></a></li><li><a href="../en/live/" data-h="live/"><span data-s="nav.live">LIVE</span><small><span data-s="navs.live">Morphing, macros, mute groups</span></small></a></li><li><a href="../en/song/" data-h="song/"><span data-s="nav.song">Song Mode</span><small><span data-s="navs.song">A song out of patterns</span></small></a></li><li><a href="../en/link/" data-h="link/"><span data-s="nav.link">Ableton Link</span><small><span data-s="navs.link">One tempo with Live and a phone</span></small></a></li><li><a href="../en/usb/" data-h="usb/"><span data-s="nav.usb">USB audio</span><small><span data-s="navs.usb">Ten channels into a DAW</span></small></a></li></ul></li><li class="grp"><button type="button" aria-expanded="false" aria-controls="tk-m-listen"><span data-s="nav.listen">Music</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="tk-m-listen"><li><a href="../en/music/" data-h="music/"><span data-s="nav.music">Demos</span><small><span data-s="navs.music">Six styles, a demo and a song each</span></small></a></li><li><a href="../en/visuals/" data-h="visuals/"><span data-s="nav.visuals">Visuals</span><small><span data-s="navs.visuals">Scenes for a projector, drawn by the FM-1</span></small></a></li><li><a href="../en/packs/" data-h="packs/"><span data-s="nav.packs">Factory packs</span><small><span data-s="navs.packs">216 sounds in four banks</span></small></a></li><li><a href="../en/story/" data-h="story/"><span data-s="nav.story">Towns you can hear</span><small><span data-s="navs.story">Toretsk and the names of the sounds</span></small></a></li></ul></li><li class="grp"><button type="button" aria-expanded="false" aria-controls="tk-m-learn"><span data-s="nav.learn">Learn</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="tk-m-learn"><li><a href="../en/docs/" data-h="docs/"><span data-s="nav.docs">Documentation</span><small><span data-s="navs.docs">Manuals, PDFs, search</span></small></a></li><li><a href="../en/guide/" data-h="guide/"><span data-s="nav.guide">Interactive guide</span><small><span data-s="navs.guide">Panel, sound, sequencer</span></small></a></li><li><a href="../en/academy/" data-h="academy/"><span data-s="nav.academy">Academy</span><small><span data-s="navs.academy">Lessons on the emulator</span></small></a></li><li><a href="../en/changelog/" data-h="changelog/"><span data-s="nav.changelog">Changelog</span><small><span data-s="navs.changelog">Every version in brief</span></small></a></li></ul></li><li class="grp on"><button type="button" aria-expanded="false" aria-controls="tk-m-tools"><span data-s="nav.tools">Apps</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="tk-m-tools"><li><a href="../install/" data-h="?"><span data-s="nav.install">Install</span><small><span data-s="navs.install">Straight from the browser</span></small></a></li><li><a href="../emu/" data-h="?"><span data-s="nav.emu">Emulator</span><small><span data-s="navs.emu">An FM-1 in a tab</span></small></a></li><li><a href="../companion/" data-h="?"><span data-s="nav.companion">Companion</span><small><span data-s="navs.companion">Back up patterns and sounds</span></small></a></li><li><a href="../wifi/" data-h="?"><span data-s="nav.wifi">Wi-Fi</span><small><span data-s="navs.wifi">Give the FM-1 a network</span></small></a></li></ul></li></ul><a class="ig" href="https://www.instagram.com/gravcode_"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram @gravcode_</a></nav>
+    <div class="end">
+      <a class="ig" href="https://www.instagram.com/gravcode_" aria-label="Instagram @gravcode_"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      <div class="lang"><button type="button" class="langbtn" aria-expanded="false" aria-controls="tk-langs" aria-label="Language" data-s-aria-label="ui.language"><span class="now">EN</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="langs" id="tk-langs"><li><button type="button" lang="uk" data-lang="uk"><b>UA</b><span>Українська</span></button></li><li><button type="button" lang="en" data-lang="en" aria-current="true"><b>EN</b><span>English</span></button></li><li><button type="button" lang="ru" data-lang="ru"><b>RU</b><span>Русский</span></button></li><li><button type="button" lang="es" data-lang="es"><b>ES</b><span>Español</span></button></li></ul></div>
+      <a class="btn small go" href="../install/" data-h="?"><span data-s="ui.install">Install</span></a>
+      <button type="button" class="burger" aria-expanded="false" aria-controls="tk-menu" aria-label="Menu" data-s-aria-label="ui.menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+</template></div>
+<script>TKL.head(document.getElementById("tk-head"))</script>
+
+<main id="tk-main" tabindex="-1">
+  <button type="button" class="lang" id="lang" hidden></button>
+  <h1 data-t="title">Wi-Fi for TERYKONS</h1>
+  <p data-t="intro"></p>
+  <p class="small" data-t="safe"></p>
+  <p id="alert" role="alert"></p>
+  <p id="connectp"><button type="button" id="connect" data-t="connect"></button></p>
+
+  <section class="card" id="now" hidden>
+    <div class="head"><h2 data-t="nowh"></h2><span class="small" id="which"></span></div>
+    <p id="state" role="status"></p>
+    <p class="small" id="detail"></p>
+    <div class="row"><button type="button" id="on" data-t="turnon"></button><button type="button" class="plain" id="off" data-t="turnoff"></button></div>
+  </section>
+
+  <section class="card" id="nets" hidden>
+    <div class="head"><h2 data-t="netsh"></h2><button type="button" class="text" id="scan" data-t="scan"></button></div>
+    <p class="small" id="scanning" role="status"></p>
+    <ul id="list"></ul>
+    <p class="small" data-t="band"></p>
+  </section>
+
+  <section class="card" id="keptcard" hidden>
+    <h2 data-t="kepth"></h2>
+    <p class="small" data-t="keptwhy"></p>
+    <ul id="kept"></ul>
+  </section>
+
+  <p class="small" id="note" data-t="note"></p>
+  <p><a href="../" data-t="back"></a></p>
+</main>
+<script>
+"use strict";
+// SPDX-License-Identifier: MPL-2.0
+// Copyright (C) 2026 Charles Vestal
+// Copyright (C) 2026 Chris Farrell (the FM-1's usual port names, and other ports asked only once allowed: from
+//   fm-static, github.com/seajaysec/fm-static, by his permission under MPL-2.0: seajaysec/fm-static#1)
+//
+// Finding FM-1s on Web MIDI, one copy for every page: fm1-base's installer (through fm1ota.js) and backup page, and
+// the FM-1 Screen Reader's page (fm1-reader web/reader.js). fm1-reader keeps a copy of this file, made and checked by
+// its tools/sync_announce.sh: change it here.
+//
+// A port is asked who it is in one of two ways:
+//  - The screen reader's HELLO (fm1-reader PROTOCOL.md): F0 7D 53 52 01 01 F7. 7D is the ID for non-commercial use,
+//    which other gear ignores, so a HELLO goes to every port, ASK_TRIES times while the port stays plugged in. Every
+//    firmware on fm1-base answers it (device/announce.c) with its name and the link to its words file, whatever its
+//    port is called. M-VAVE's firmware and the update loader don't.
+//  - The update protocol's identity query (fm1ota.js handshake): M-VAVE's own SysEx, which the stock firmware and the
+//    loader answer too. It goes only to an askable port: one with a usual name (PORT_NAMES), one the user picked, or
+//    one that answered a HELLO.
+// A HELLO answer is told from the HELLO itself by the name in it: a loopback (macOS's IAC bus, a DAW's MIDI through)
+// sends the HELLO back as it went out, with no name.
+
+// port names asked without being picked (any case, part of the name). "FM1": the Open firmware's "FM1 Community"
+// The FM-1 firmwares of the family name their own port after themselves (an FM-1 running one shows as that name alone):
+// "optimist", "sloop", "melodee", "loom-8" / "loom8", as tools/fm1ports.py asks them too.
+const PORT_NAMES = ["fm-1", "fm1", "felucca", "ota", "composite", "sinco", "usb-midi", "optimist", "sloop", "melodee", "loom-8", "loom8"];
+function usualName(name, names = PORT_NAMES) {
+  const n = (name || "").toLowerCase();
+  return names.some((p) => n.includes(p));
+}
+
+// never a Bluetooth MIDI port: an FM-1 paired over Bluetooth shows one beside its USB port, an install or a backup over
+// it is not offered, and it answers nothing asked of it. bluetooth = true: a list the user picks from by hand (the mirror
+// page's two drop-downs) keeps them, after the others
+const IS_BLUETOOTH = (name) => /bluetooth/i.test(name || "");
+const livePorts = (map, bluetooth = false) => {
+  const live = [...map.values()].filter((p) => p.state !== "disconnected" && (bluetooth || !IS_BLUETOOTH(p.name)));
+  return bluetooth ? [...live.filter((p) => !IS_BLUETOOTH(p.name)), ...live.filter((p) => IS_BLUETOOTH(p.name))] : live;
+};
+
+// an input's output: the one with its name; else the only one with its name but for a number at the end (Windows
+// numbers each port); else the only output there is. null: none. A Bluetooth input (picked by hand) looks among the
+// Bluetooth outputs too
+function outputFor(access, input) {
+  const outs = livePorts(access.outputs, IS_BLUETOOTH(input.name));
+  const bare = (s) => (s || "").replace(/\s+\d+$/, "");
+  const same = outs.filter((o) => bare(o.name) === bare(input.name));
+  return outs.find((o) => o.name === input.name) || (same.length === 1 ? same[0] : null) ||
+    (outs.length === 1 ? outs[0] : null);
+}
+
+// every plugged-in input that has an output: [{ name, input, output }]
+function pairs(access) {
+  return livePorts(access.inputs).map((input) => ({ name: input.name || "", input, output: outputFor(access, input) }))
+    .filter((p) => p.output);
+}
+
+// ---------------------------------------------------------------- the screen reader's HELLO (fm1-reader PROTOCOL.md)
+const SR = [0x7D, 0x53, 0x52];
+const SR_HELLO = 1, SR_BYE = 2, SR_WHERE = 3, SR_SAY = 16, SR_VER = 1;
+const ASK_TRIES = 3;
+const srFrame = (cmd, ...args) => [0xF0, ...SR, cmd, ...args, 0xF7];
+const isSr = (d) => !!d && d[0] === 0xF0 && d[1] === SR[0] && d[2] === SR[1] && d[3] === SR[2];
+
+// a HELLO answer -> { name, words } (words: the https link to its words file, or ""), or null when it is none: a
+// HELLO sent back by a loopback has no name
+function srHello(d) {
+  if (!isSr(d) || d[4] !== SR_HELLO || d[d.length - 1] !== 0xF7) return null;
+  const [name = "", words = ""] = String.fromCharCode(...Array.from(d.slice(6, d.length - 1)).filter((b) => b < 128))
+    .split("\0");
+  if (!name) return null;
+  return { name, words: /^https:\/\/[^\s"']+\.json$/.test(words) ? words : "" };
+}
+
+// which outputs a HELLO goes to now: every output ASK_TRIES times after it appears, then only the ones that answered
+// (a reader keeps those listening). Other gear on the computer gets three short SysEx it ignores, not one every two
+// seconds. forget(id) when a port is unplugged or lost: it is asked again
+class Asking {
+  constructor(tries = ASK_TRIES) { this.tries = tries; this.n = new Map(); }
+  due(output, answered = false) {
+    const k = this.n.get(output.id) || 0;
+    if (!answered && k >= this.tries) return false;
+    this.n.set(output.id, k + 1);
+    return true;
+  }
+  forget(id) { this.n.delete(id); }
+  clear() { this.n.clear(); }
+}
+
+// one search: the port pairs that answer a HELLO -> [{ name, firmware, words, input, output }] (firmware: the name
+// and version it gives, e.g. "X0X 1.1"). Asks up to `tries` times, `ms` apart, stopping when every port has answered;
+// skip(name): ports not to ask. No BYE after it: a device stops by itself 5 s after the last HELLO, and a BYE would
+// also stop a reader page that is listening to it
+async function askAll(access, { ms = 500, tries = ASK_TRIES, skip = () => false } = {}) {
+  const ps = pairs(access).filter((p) => !skip(p.name));
+  const got = new Map();
+  const ears = ps.map((p) => [p, (e) => {
+    const h = srHello(e.data);
+    if (h && !got.has(p.input)) got.set(p.input, { name: p.name, firmware: h.name, words: h.words, input: p.input, output: p.output });
+  }]);
+  for (const [p, f] of ears) {
+    try { await p.input.open(); } catch (_) { /* taken: it answers nothing */ }
+    p.input.addEventListener("midimessage", f);
+  }
+  try {
+    for (let t = 0; t < tries && got.size < ps.length; t++) {
+      const sent = new Set();
+      for (const p of ps) {
+        if (got.has(p.input) || sent.has(p.output)) continue;
+        sent.add(p.output);
+        try { p.output.send(srFrame(SR_HELLO, SR_VER)); } catch (_) { /* unplugged */ }
+      }
+      await new Promise((r) => setTimeout(r, ms));
+    }
+  } finally {
+    for (const [p, f] of ears) p.input.removeEventListener("midimessage", f);
+  }
+  return [...got.values()];
+}
+
+
+/* ---- the words */
+const LANG2 = "uk";
+const TEXT = {
+  en: {
+    other: "Українська", title: "Wi-Fi for TERYKONS",
+    intro: "Connect the FM-1 by USB and choose your network here. The FM-1 remembers it and joins by itself from then on.",
+    safe: "The password goes to the FM-1 over the cable. It is not sent to any server, and this page does not keep it.",
+    connect: "Connect to the FM-1", connecting: "Looking for the FM-1…",
+    nomidi: "This browser has no Web MIDI. Open this page in Chrome or Edge on a computer.",
+    denied: "The browser did not allow MIDI. Allow it for this site (the icon beside the address), then press Connect again.",
+    nofm1: "No FM-1 found. Check the USB cable, close other programs that use the FM-1, then press Connect again.",
+    nowifi: "The firmware on this FM-1 has no Wi-Fi. Install the newest version first.",
+    lost: "The FM-1 is gone. Connect the USB cable, then press Connect.",
+    nowh: "Now", turnon: "Turn Wi-Fi on", turnoff: "Turn Wi-Fi off",
+    st_off: "Wi-Fi is off", st_starting: "Wi-Fi is starting…", st_on: "Wi-Fi is on, no network joined", st_joining: "Joining {n}…",
+    st_address: "Joined {n}, waiting for an address…", st_connected: "Connected to {n}", st_failed: "Not connected",
+    address: "Address {ip}, signal {s}", good: "good", fair: "fair", weak: "weak",
+    why_radio: "The radio did not start. Turn the FM-1 off and on.", why_notfound: "The network was not found. Move closer to the router and look again.",
+    why_noanswer: "The router did not answer. Try again.", why_notlet: "The router did not let the FM-1 in.",
+    why_handshake: "The router broke off. Check the password and try again.", why_wrong: "The password looks wrong. Type it again.",
+    why_lost: "The network was lost. The FM-1 keeps trying.", why_noaddress: "The router gave no address.",
+    netsh: "Networks nearby", scan: "Look again", scanning: "Looking for networks…", none: "No networks found.",
+    band: "The FM-1 hears 2.4 GHz networks only. If yours is missing, turn 2.4 GHz on in the router.",
+    open: "no password", signal: "signal {s}", hidden_: "Other network…", ssid: "Network name", pass: "Password", show: "Show the password",
+    join: "Join", cancel: "Cancel", e_name: "Type the network's name.", e_pass: "A Wi-Fi password has 8 to 63 characters.",
+    refused: "The FM-1 did not hear {n}. Check the name, move closer to the router and look again.",
+    kepth: "Remembered networks", keptwhy: "The FM-1 joins whichever of these it hears.", use: "Join", forget: "Forget", forgetn: "Forget {n}", joinn: "Join {n}",
+    note: "Joining here also turns on Ableton Link over Wi-Fi: on the FM-1 it is GLO, the LINK page. No router? Turn K2 there to OWN WI-FI and join the FM-1's own network from your phone; its name and password are on the FM-1's screen. With a computer the USB cable is enough: USB CABLE needs no network.", back: "Back to TERYKONS",
+  },
+  uk: {
+    other: "English", title: "Wi-Fi для TERYKONS",
+    intro: "Під'єднайте FM-1 через USB і виберіть тут свою мережу. FM-1 запам'ятає її та надалі підключатиметься сам.",
+    safe: "Пароль передається на FM-1 кабелем. Він не надсилається на жоден сервер, і ця сторінка його не зберігає.",
+    connect: "Під'єднатися до FM-1", connecting: "Шукаю FM-1…",
+    nomidi: "У цьому браузері немає Web MIDI. Відкрийте сторінку в Chrome або Edge на комп'ютері.",
+    denied: "Браузер не дозволив MIDI. Дозвольте його для цього сайту (значок біля адреси) і натисніть «Під'єднатися» ще раз.",
+    nofm1: "FM-1 не знайдено. Перевірте USB-кабель, закрийте інші програми, які працюють із FM-1, і натисніть «Під'єднатися» ще раз.",
+    nowifi: "У прошивці цього FM-1 немає Wi-Fi. Спочатку встановіть найновішу версію.",
+    lost: "FM-1 від'єднано. Під'єднайте USB-кабель і натисніть «Під'єднатися».",
+    nowh: "Зараз", turnon: "Увімкнути Wi-Fi", turnoff: "Вимкнути Wi-Fi",
+    st_off: "Wi-Fi вимкнено", st_starting: "Wi-Fi запускається…", st_on: "Wi-Fi увімкнено, мережу не вибрано", st_joining: "Підключаюся до {n}…",
+    st_address: "Підключено до {n}, чекаю на адресу…", st_connected: "Підключено до {n}", st_failed: "Не підключено",
+    address: "Адреса {ip}, сигнал {s}", good: "добрий", fair: "середній", weak: "слабкий",
+    why_radio: "Радіо не запустилося. Вимкніть і ввімкніть FM-1.", why_notfound: "Мережу не знайдено. Підійдіть ближче до роутера й пошукайте ще раз.",
+    why_noanswer: "Роутер не відповів. Спробуйте ще раз.", why_notlet: "Роутер не впустив FM-1.",
+    why_handshake: "Роутер розірвав з'єднання. Перевірте пароль і спробуйте ще раз.", why_wrong: "Схоже, пароль неправильний. Введіть його ще раз.",
+    why_lost: "Зв'язок із мережею втрачено. FM-1 пробує далі.", why_noaddress: "Роутер не видав адреси.",
+    netsh: "Мережі поруч", scan: "Шукати ще раз", scanning: "Шукаю мережі…", none: "Мереж не знайдено.",
+    band: "FM-1 бачить лише мережі 2,4 ГГц. Якщо вашої немає, увімкніть 2,4 ГГц у роутері.",
+    open: "без пароля", signal: "сигнал {s}", hidden_: "Інша мережа…", ssid: "Назва мережі", pass: "Пароль", show: "Показати пароль",
+    join: "Підключитися", cancel: "Скасувати", e_name: "Введіть назву мережі.", e_pass: "Пароль Wi-Fi має від 8 до 63 символів.",
+    refused: "FM-1 не бачить мережі {n}. Перевірте назву, підійдіть ближче до роутера й пошукайте ще раз.",
+    kepth: "Збережені мережі", keptwhy: "FM-1 підключається до тієї з них, яку бачить.", use: "Підключитися", forget: "Забути", forgetn: "Забути {n}", joinn: "Підключитися до {n}",
+    note: "Разом із мережею вмикається Ableton Link через Wi-Fi: на FM-1 це GLO, сторінка LINK. Немає роутера? Поверніть там K2 на OWN WI-FI і під'єднайте телефон до власної мережі FM-1: її назва й пароль на екрані FM-1. Для комп'ютера досить USB-кабелю: USB CABLE не потребує мережі.", back: "Назад до TERYKONS",
+  },
+};
+const $ = (id) => document.getElementById(id);
+for (const [l, t] of Object.entries({
+ "uk": {
+  "title": "Дай FM-1 свою мережу",
+  "intro": "Під'єднай FM-1 через USB і вибери тут мережу. FM-1 запам'ятає її й далі підключатиметься сам.",
+  "safe": "Пароль іде на FM-1 кабелем. Він не потрапляє на жоден сервер, і сторінка його не зберігає.",
+  "connect": "Під'єднатися до FM-1",
+  "connecting": "Шукаю FM-1…",
+  "nomidi": "У цьому браузері немає Web MIDI. Відкрий сторінку в Chrome або Edge на комп'ютері.",
+  "denied": "Браузер не дозволив MIDI. Дозволь його для цього сайту (значок біля адреси) і натисни «Під'єднатися» ще раз.",
+  "nofm1": "FM-1 не знайдено. Перевір USB-кабель, закрий інші програми, які працюють із FM-1, і натисни «Під'єднатися» ще раз.",
+  "nowifi": "Прошивка на цьому FM-1 не має Wi-Fi. Спершу встанови найновішу.",
+  "lost": "FM-1 зник. Під'єднай USB-кабель і натисни «Під'єднатися».",
+  "nowh": "Зараз",
+  "turnon": "Увімкнути Wi-Fi",
+  "turnoff": "Вимкнути Wi-Fi",
+  "st_off": "Wi-Fi вимкнено",
+  "st_starting": "Wi-Fi запускається…",
+  "st_on": "Wi-Fi увімкнено, мережі ще немає",
+  "st_joining": "Підключаюся до {n}…",
+  "st_address": "Є зв'язок із {n}, чекаю на адресу…",
+  "st_connected": "Підключено до {n}",
+  "st_failed": "Не підключено",
+  "address": "Адреса {ip}, сигнал {s}",
+  "good": "добрий",
+  "fair": "середній",
+  "weak": "слабкий",
+  "why_radio": "Радіо не запустилося. Вимкни FM-1 і ввімкни знову.",
+  "why_notfound": "Мережу не знайдено. Підійди ближче до роутера й пошукай ще раз.",
+  "why_noanswer": "Роутер не відповів. Спробуй ще раз.",
+  "why_notlet": "Роутер не впустив FM-1.",
+  "why_handshake": "Роутер обірвав з'єднання. Перевір пароль і спробуй ще раз.",
+  "why_wrong": "Схоже, пароль неправильний. Введи його ще раз.",
+  "why_lost": "Зв'язок із мережею зник. FM-1 пробує далі.",
+  "why_noaddress": "Роутер не дав адреси.",
+  "netsh": "Мережі поруч",
+  "scan": "Пошукати ще раз",
+  "scanning": "Шукаю мережі…",
+  "none": "Мереж не знайдено.",
+  "band": "FM-1 чує лише мережі 2,4 ГГц. Якщо твоєї немає в списку, увімкни 2,4 ГГц у роутері.",
+  "open": "без пароля",
+  "signal": "сигнал {s}",
+  "hidden_": "Інша мережа…",
+  "ssid": "Назва мережі",
+  "pass": "Пароль",
+  "show": "Показати пароль",
+  "join": "Підключитися",
+  "cancel": "Скасувати",
+  "e_name": "Введи назву мережі.",
+  "e_pass": "Пароль Wi-Fi має від 8 до 63 символів.",
+  "refused": "FM-1 не чує мережі {n}. Перевір назву, підійди ближче до роутера й пошукай ще раз.",
+  "kepth": "Мережі, які FM-1 пам'ятає",
+  "keptwhy": "FM-1 підключається до тієї з них, яку чує.",
+  "use": "Підключитися",
+  "forget": "Забути",
+  "forgetn": "Забути {n}",
+  "joinn": "Підключитися до {n}",
+  "note": "Разом із мережею вмикається Ableton Link через Wi-Fi. На FM-1 це GLO, сторінка LINK. Роутера немає? Поверни там K2 на OWN WI-FI і під'єднай телефон до власної мережі FM-1: її назва й пароль будуть на екрані. Для комп'ютера досить кабелю: USB CABLE не потребує мережі.",
+  "back": "На головну Terykons"
+ },
+ "en": {},
+ "ru": {
+  "title": "Дай FM-1 свою сеть",
+  "intro": "Подключи FM-1 по USB и выбери здесь сеть. FM-1 запомнит её и дальше будет подключаться сам.",
+  "safe": "Пароль идёт на FM-1 по кабелю. Он не попадает ни на один сервер, и страница его не хранит.",
+  "connect": "Подключиться к FM-1",
+  "connecting": "Ищу FM-1…",
+  "nomidi": "В этом браузере нет Web MIDI. Открой страницу в Chrome или Edge на компьютере.",
+  "denied": "Браузер не разрешил MIDI. Разреши его для этого сайта (значок возле адреса) и нажми «Подключиться» ещё раз.",
+  "nofm1": "FM-1 не найден. Проверь USB-кабель, закрой другие программы, которые работают с FM-1, и нажми «Подключиться» ещё раз.",
+  "nowifi": "В прошивке этого FM-1 нет Wi-Fi. Сначала установи самую новую.",
+  "lost": "FM-1 пропал. Подключи USB-кабель и нажми «Подключиться».",
+  "nowh": "Сейчас",
+  "turnon": "Включить Wi-Fi",
+  "turnoff": "Выключить Wi-Fi",
+  "st_off": "Wi-Fi выключен",
+  "st_starting": "Wi-Fi запускается…",
+  "st_on": "Wi-Fi включён, сети пока нет",
+  "st_joining": "Подключаюсь к {n}…",
+  "st_address": "Есть связь с {n}, жду адрес…",
+  "st_connected": "Подключено к {n}",
+  "st_failed": "Не подключено",
+  "address": "Адрес {ip}, сигнал {s}",
+  "good": "хороший",
+  "fair": "средний",
+  "weak": "слабый",
+  "why_radio": "Радио не запустилось. Выключи FM-1 и включи снова.",
+  "why_notfound": "Сеть не найдена. Подойди ближе к роутеру и поищи ещё раз.",
+  "why_noanswer": "Роутер не ответил. Попробуй ещё раз.",
+  "why_notlet": "Роутер не впустил FM-1.",
+  "why_handshake": "Роутер оборвал соединение. Проверь пароль и попробуй ещё раз.",
+  "why_wrong": "Похоже, пароль неправильный. Введи его ещё раз.",
+  "why_lost": "Связь с сетью пропала. FM-1 пробует дальше.",
+  "why_noaddress": "Роутер не дал адреса.",
+  "netsh": "Сети рядом",
+  "scan": "Поискать ещё раз",
+  "scanning": "Ищу сети…",
+  "none": "Сетей не найдено.",
+  "band": "FM-1 слышит только сети 2,4 ГГц. Если твоей нет в списке, включи 2,4 ГГц в роутере.",
+  "open": "без пароля",
+  "signal": "сигнал {s}",
+  "hidden_": "Другая сеть…",
+  "ssid": "Имя сети",
+  "pass": "Пароль",
+  "show": "Показать пароль",
+  "join": "Подключиться",
+  "cancel": "Отмена",
+  "e_name": "Введи имя сети.",
+  "e_pass": "В пароле Wi-Fi от 8 до 63 символов.",
+  "refused": "FM-1 не слышит сети {n}. Проверь имя, подойди ближе к роутеру и поищи ещё раз.",
+  "kepth": "Сети, которые помнит FM-1",
+  "keptwhy": "FM-1 подключается к той из них, которую слышит.",
+  "use": "Подключиться",
+  "forget": "Забыть",
+  "forgetn": "Забыть {n}",
+  "joinn": "Подключиться к {n}",
+  "note": "Вместе с сетью включается Ableton Link через Wi-Fi. На FM-1 это GLO, страница LINK. Роутера нет? Поверни там K2 на OWN WI-FI и подключи телефон к собственной сети FM-1: её имя и пароль будут на экране. Для компьютера хватит кабеля: USB CABLE не нужна сеть.",
+  "back": "На главную Terykons"
+ },
+ "es": {
+  "title": "Dale tu red al FM-1",
+  "intro": "Conecta el FM-1 por USB y elige aquí la red. El FM-1 la recordará y desde entonces se conectará solo.",
+  "safe": "La contraseña va al FM-1 por el cable. No se envía a ningún servidor y esta página no la guarda.",
+  "connect": "Conectar con el FM-1",
+  "connecting": "Buscando el FM-1…",
+  "nomidi": "Este navegador no tiene Web MIDI. Abre la página en Chrome o Edge, en un ordenador.",
+  "denied": "El navegador no permitió el MIDI. Permítelo para este sitio (el icono junto a la dirección) y pulsa «Conectar» otra vez.",
+  "nofm1": "No se encuentra el FM-1. Comprueba el cable USB, cierra otros programas que usen el FM-1 y pulsa «Conectar» otra vez.",
+  "nowifi": "El firmware de este FM-1 no tiene Wi-Fi. Instala antes la versión más nueva.",
+  "lost": "El FM-1 ha desaparecido. Conecta el cable USB y pulsa «Conectar».",
+  "nowh": "Ahora",
+  "turnon": "Encender el Wi-Fi",
+  "turnoff": "Apagar el Wi-Fi",
+  "st_off": "El Wi-Fi está apagado",
+  "st_starting": "El Wi-Fi se está encendiendo…",
+  "st_on": "El Wi-Fi está encendido, sin red todavía",
+  "st_joining": "Conectando con {n}…",
+  "st_address": "Conectado a {n}, esperando una dirección…",
+  "st_connected": "Conectado a {n}",
+  "st_failed": "Sin conexión",
+  "address": "Dirección {ip}, señal {s}",
+  "good": "buena",
+  "fair": "media",
+  "weak": "débil",
+  "why_radio": "La radio no se encendió. Apaga el FM-1 y enciéndelo.",
+  "why_notfound": "No se encontró la red. Acércate al router y busca otra vez.",
+  "why_noanswer": "El router no respondió. Prueba otra vez.",
+  "why_notlet": "El router no dejó entrar al FM-1.",
+  "why_handshake": "El router cortó la conexión. Comprueba la contraseña y prueba otra vez.",
+  "why_wrong": "Parece que la contraseña no es correcta. Escríbela otra vez.",
+  "why_lost": "Se perdió la red. El FM-1 lo sigue intentando.",
+  "why_noaddress": "El router no dio ninguna dirección.",
+  "netsh": "Redes cercanas",
+  "scan": "Buscar otra vez",
+  "scanning": "Buscando redes…",
+  "none": "No se encontraron redes.",
+  "band": "El FM-1 solo oye redes de 2,4 GHz. Si falta la tuya, activa los 2,4 GHz en el router.",
+  "open": "sin contraseña",
+  "signal": "señal {s}",
+  "hidden_": "Otra red…",
+  "ssid": "Nombre de la red",
+  "pass": "Contraseña",
+  "show": "Mostrar la contraseña",
+  "join": "Conectar",
+  "cancel": "Cancelar",
+  "e_name": "Escribe el nombre de la red.",
+  "e_pass": "Una contraseña Wi-Fi tiene de 8 a 63 caracteres.",
+  "refused": "El FM-1 no oyó {n}. Comprueba el nombre, acércate al router y busca otra vez.",
+  "kepth": "Redes que recuerda",
+  "keptwhy": "El FM-1 se conecta a la que oiga de estas.",
+  "use": "Conectar",
+  "forget": "Olvidar",
+  "forgetn": "Olvidar {n}",
+  "joinn": "Conectar con {n}",
+  "note": "Al conectar se enciende también Ableton Link por Wi-Fi: en el FM-1 es GLO, la página LINK. ¿Sin router? Gira allí K2 hasta OWN WI-FI y conecta el móvil a la red propia del FM-1; su nombre y su contraseña están en la pantalla. Con un ordenador basta el cable: USB CABLE no necesita ninguna red.",
+  "back": "Ir al inicio de Terykons"
+ }
+})) TEXT[l] = { ...TEXT.en, ...t };
+let lang = TKL.lang;
+const t = (k, v = {}) => (TEXT[lang][k] || "").replace(/\{(\w+)\}/g, (m, n) => (n in v ? v[n] : m));
+
+/* ---- the FM-1's side: one request at a time, its lines until the end frame (null: no answer in time) */
+const LW = [0xF0, 0x7D, 0x4C, 0x57];
+let port = null, chain = Promise.resolve();
+const isLw = (d) => LW.every((b, i) => d[i] === b);
+function ask(op, bytes = [], ms = 900) {
+  const run = () => new Promise((done) => {
+    if (!port) { done(null); return; }
+    const { input, output } = port, lines = [];
+    const end = (r) => { clearTimeout(late); input.removeEventListener("midimessage", hear); done(r); };
+    const hear = (e) => {
+      const d = e.data;
+      if (!isLw(d)) return;
+      if (d[4] === 0x10) lines.push(String.fromCharCode(...d.slice(5, d.length - 1)));
+      else if (d[4] === 0x11) end(lines);
+    };
+    const late = setTimeout(() => end(null), ms);
+    input.addEventListener("midimessage", hear);
+    try { output.send([...LW, op, ...bytes, 0xF7]); } catch (_) { end(null); }
+  });
+  return (chain = chain.then(run, run));
+}
+const nibbles = (bytes) => bytes.flatMap((b) => [b >> 4, b & 15]);
+const utf8 = (s) => [...new TextEncoder().encode(s)];
+const joinBytes = (ssid, pass) => nibbles(pass === null ? utf8(ssid) : [...utf8(ssid), 0, ...utf8(pass)]);
+/* a name as the FM-1 sends it: a byte past ASCII, and "%", as "%" and two hex digits */
+function named(s) {
+  const b = [];
+  for (let i = 0; i < s.length; i++) {
+    const x = s[i] === "%" && /^[0-9A-F]{2}$/.test(s.slice(i + 1, i + 3));
+    b.push(x ? parseInt(s.slice(i + 1, i + 3), 16) : s.charCodeAt(i));
+    if (x) i += 2;
+  }
+  return new TextDecoder().decode(new Uint8Array(b));
+}
+function readStatus(line) {              /* "<state> <ssid> <ip> <rssi> rx <n>/s <rssi> <why>" (a name may have spaces) */
+  const m = /^(\w+) (.*) (\d+\.\d+\.\d+\.\d+) (-?\d+) rx \d+\/s -?\d+ ?(.*)$/.exec(line || "");
+  return m ? { state: m[1], ssid: m[2] === "-" ? "" : named(m[2]), ip: m[3], rssi: +m[4], why: m[5] } : null;
+}
+function readFound(line) {               /* "<rssi> <secured> ch<n> <ssid>" */
+  const m = /^(-?\d+) ([01]) ch\d+ (.+)$/.exec(line);
+  return m ? { rssi: +m[1], secured: m[2] === "1", ssid: named(m[3]) } : null;
+}
+
+/* ---- the page */
+let status = null, found = [], kept = [], open = null, looking = 0, pending = null, misses = 0, timer = 0, alertKey = "";
+const WHY = { "radio did not start": "radio", "not found": "notfound", "no answer": "noanswer", "not let in": "notlet", "handshake failed": "handshake",
+              "wrong password?": "wrong", "network lost": "lost", "no address": "noaddress" };
+const level = (rssi) => (rssi >= -60 ? 3 : rssi >= -74 ? 2 : 1);
+const word = (rssi) => t(["", "weak", "fair", "good"][level(rssi)]);
+const say = (k) => { alertKey = k; $("alert").textContent = k ? t(k) : ""; };
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+
+function showStatus() {
+  const s = status, up = !!s && s.state !== "off";
+  $("now").hidden = !s;
+  $("nets").hidden = !up;
+  $("keptcard").hidden = !up || !kept.length;
+  $("connectp").hidden = !!port;
+  if (!s) return;
+  const refused = pending && pending.refused;
+  $("state").textContent = refused ? t("st_failed") : t("st_" + s.state, { n: s.ssid || (pending ? pending.ssid : "") });
+  $("state").className = s.state === "connected" ? "good" : s.state === "failed" || refused ? "bad" : "";
+  $("detail").textContent = refused ? t("refused", { n: pending.ssid })
+    : s.state === "connected" ? t("address", { ip: s.ip, s: word(s.rssi) }) : WHY[s.why] ? t("why_" + WHY[s.why]) : "";
+  $("on").hidden = up;
+  $("off").hidden = !up;
+}
+function form(net) {                     /* the open network's: its password (and, for another, its name); Join */
+  const f = el("form", { noValidate: true, autocomplete: "off" }), err = el("p", { className: "err", id: "err" });
+  err.setAttribute("role", "alert");
+  let name = null, pass = null;
+  if (!net) {
+    name = el("input", { type: "text", id: "ssid", maxLength: 32, autocomplete: "off", spellcheck: false });
+    name.setAttribute("autocapitalize", "none");
+    f.append(el("label", { htmlFor: "ssid", textContent: t("ssid") }), name);
+  }
+  if (!net || net.secured) {
+    pass = el("input", { type: "password", id: "pass", maxLength: 63, autocomplete: "off", spellcheck: false });
+    pass.setAttribute("aria-describedby", "err");
+    const see = el("input", { type: "checkbox", id: "see" });
+    see.addEventListener("change", () => { pass.type = see.checked ? "text" : "password"; });
+    f.append(el("label", { htmlFor: "pass", textContent: t("pass") }), pass,
+             el("label", { className: "check", htmlFor: "see" }, see, t("show")));
+  }
+  const cancel = el("button", { type: "button", className: "plain", textContent: t("cancel") });
+  cancel.addEventListener("click", () => { open = null; showNets(); });
+  f.append(err, el("div", { className: "row" }, el("button", { type: "submit", textContent: t("join") }), cancel));
+  f.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const ssid = net ? net.ssid : name.value, pw = pass ? pass.value : "", n = utf8(pw).length;
+    if (!ssid) { err.textContent = t("e_name"); name.focus(); return; }
+    if ((net || pw) && pass && (n < 8 || n > 63)) { err.textContent = t("e_pass"); pass.focus(); return; }
+    if (pass) pass.value = "";
+    join(ssid, pw || null);
+  });
+  return f;
+}
+function showNets() {
+  const list = $("list");
+  list.textContent = "";
+  $("scanning").textContent = looking ? t("scanning") : found.length ? "" : t("none");
+  $("scan").disabled = !!looking;
+  for (const net of [...found, null]) {
+    const key = net ? net.ssid : "\0", on = open === key;
+    const b = el("button", { type: "button", className: "net" }, el("span", { className: "name", textContent: net ? net.ssid : t("hidden_") }));
+    b.setAttribute("aria-expanded", String(on));
+    if (net) {
+      if (!net.secured) b.append(el("span", { className: "small", textContent: t("open") }));
+      const bars = el("span", { className: "bars" });
+      bars.setAttribute("role", "img");
+      bars.setAttribute("aria-label", t("signal", { s: word(net.rssi) }));
+      for (let i = 1; i <= 3; i++) { const k = el("i", { className: i <= level(net.rssi) ? "on" : "" }); k.style.height = 4 + 3 * i + "px"; bars.append(k); }
+      b.append(bars);
+    }
+    b.addEventListener("click", () => { open = on ? null : key; showNets(); const i = list.querySelector("form input"); if (i) i.focus(); });
+    const li = el("li", {}, b);
+    if (on) li.append(form(net));
+    list.append(li);
+  }
+}
+function showKept() {
+  const list = $("kept");
+  list.textContent = "";
+  kept.forEach((ssid, i) => {
+    const use = el("button", { type: "button", className: "text", textContent: t("use") }), drop = el("button", { type: "button", className: "text", textContent: t("forget") });
+    use.setAttribute("aria-label", t("joinn", { n: ssid }));
+    drop.setAttribute("aria-label", t("forgetn", { n: ssid }));
+    use.addEventListener("click", () => join(ssid, null));
+    drop.addEventListener("click", async () => { await ask(6, [i]); await getKept(); });
+    list.append(el("li", { className: "kept" }, el("span", { className: "name", textContent: ssid }), use, drop));
+  });
+  showStatus();
+}
+async function getKept() { const l = await ask(5); if (l) { kept = l.map(named); showKept(); } }
+async function look() {                  /* a scan: 13 channels, 150 ms each; the list as it fills */
+  if (looking) return;
+  looking = 1;
+  showNets();
+  await ask(3);
+  for (let i = 0; i < 4 && port; i++) {
+    await new Promise((r) => setTimeout(r, 900));
+    const l = await ask(8);
+    if (l && !open) { found = l.map(readFound).filter(Boolean); showNets(); }
+    else if (l && !found.length) found = l.map(readFound).filter(Boolean);
+  }
+  looking = 0;
+  if (open) { $("scanning").textContent = ""; $("scan").disabled = false; } else showNets();   /* (a password being typed stays) */
+}
+async function join(ssid, pass) {
+  open = null;
+  pending = { ssid, at: Date.now(), refused: false };
+  showNets();
+  await ask(7, joinBytes(ssid, pass));
+  await poll();
+}
+async function poll() {
+  clearTimeout(timer);
+  if (!port) return;
+  const l = await ask(4), s = l && readStatus(l[0]);
+  if (!s) {
+    if (++misses >= 4) { drop(); return; }
+  } else {
+    const was = status && status.state;
+    misses = 0;
+    status = s;
+    if (pending) {                       /* a join not taken up (the FM-1 does not hear that network) stays at "on" */
+      if (s.state === "connected") { pending = null; getKept(); }
+      else if (s.state === "failed") pending = null;
+      else if (s.state === "on" && Date.now() - pending.at > 5000) pending.refused = true;
+    }
+    showStatus();
+    if (was !== undefined && was !== null && was === "off" && s.state !== "off") { look(); getKept(); }
+  }
+  timer = setTimeout(poll, 1000);
+}
+function drop() {                        /* the cable out, or the FM-1 busy for good */
+  port = null; status = null; found = []; kept = []; open = null; pending = null; looking = 0; misses = 0;
+  say("lost");
+  showStatus();
+}
+async function connect() {
+  if (!navigator.requestMIDIAccess) { say("nomidi"); return; }
+  $("connect").disabled = true;
+  $("connect").textContent = t("connecting");
+  say("");
+  try {
+    let access;
+    try { access = await navigator.requestMIDIAccess({ sysex: true }); } catch (_) { say("denied"); return; }
+    const all = await askAll(access);
+    for (const p of all) {
+      port = p;
+      const l = await ask(4), s = l && readStatus(l[0]);
+      if (s) {
+        status = s;
+        $("which").textContent = p.firmware;
+        access.onstatechange = (e) => {
+          if (port && e.port === port.input && e.port.state === "disconnected") drop();
+          else if (!port && e.port.type === "input" && e.port.state === "connected") {   /* back (its USB may start anew
+                                                * as the Wi-Fi comes on: an app's network adapter over the cable goes) */
+            access.onstatechange = null;
+            setTimeout(connect, 700);
+          }
+        };
+        showStatus();
+        showNets();
+        if (s.state !== "off") { look(); getKept(); }
+        timer = setTimeout(poll, 1000);
+        return;
+      }
+      port = null;
+    }
+    say(all.length ? "nowifi" : "nofm1");
+  } finally {
+    $("connect").disabled = false;
+    $("connect").textContent = t("connect");
+  }
+}
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.title = t("title");
+  for (const e of document.querySelectorAll("[data-t]")) e.textContent = t(e.dataset.t);
+  $("note").hidden = !t("note");
+  $("lang").hidden = true;
+  $("lang").textContent = t("other");
+  $("lang").lang = lang === "uk" ? "en" : "uk";
+  if (alertKey) say(alertKey);
+  showNets();
+  showKept();
+}
+addEventListener("tk-lang", (e) => { lang = e.detail; applyLang(); });
+$("connect").addEventListener("click", connect);
+$("scan").addEventListener("click", look);
+$("on").addEventListener("click", async () => { await ask(1); await poll(); });
+$("off").addEventListener("click", async () => { pending = null; await ask(2); await poll(); });
+applyLang();
+</script>
+<div id="tk-foot" data-tk><template shadowrootmode="open"><style>/* SPDX-License-Identifier: MPL-2.0 */
+/* The header, the footer and the buttons: of every page, and by themselves inside the tool pages (a shadow tree). In px: a
+   tool page has a font size of its own. No width here holds a word: a longer language makes a taller line, not a cut one. */
+:root, :host {
+  --coal: #0b0a0c; --seam: #131116; --rock: #1b181d; --rock2: #26222a; --line: #3d363b; --edge: #f3e4c6; --cream: #f8edd6; --text: #ddd3c1; --dim: #aaa091;
+  --amber: #ffab2e; --ember: #ff7a3d; --night: #2b3e50; --ink: #1c1206; --good: #63d08c; --bad: #ff8f80;
+  --head: 'Barlow Semi Condensed', 'Head Meter', 'Fira Sans Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif; --body: 'Barlow', 'Body Meter', 'Fira Sans', system-ui, sans-serif;
+}
+:host { all: initial; display: block; }
+.tk-bar, .tk-foot { font: 400 17px/1.5 var(--body); color: var(--text); -webkit-text-size-adjust: 100%; }
+.tk-bar *, .tk-foot * { box-sizing: border-box; }
+.tk-bar ul, .tk-foot ul { list-style: none; margin: 0; padding: 0; }
+.tk-bar a, .tk-foot a { color: inherit; text-decoration: none; }
+.tk-bar button { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; cursor: pointer; }
+.tk-bar .wrap, .tk-foot .wrap, .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+.ic { width: 20px; height: 20px; flex: none; vertical-align: -4px; }
+.tk-bar :focus-visible, .tk-foot :focus-visible, .btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 8px; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 60; background: var(--amber); color: var(--ink); padding: 12px 18px; border-radius: 10px; font: 700 17px/1.2 var(--body); }
+.skip:focus { top: 12px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 10px 24px; border-radius: 14px; font: 700 18px/1.2 var(--head); letter-spacing: .01em;
+  text-align: center; text-decoration: none; cursor: pointer; border: 2px solid var(--edge); color: var(--cream); background: transparent; transition: background .15s, color .15s, transform .1s; }
+.btn:hover { background: var(--edge); color: var(--ink); }
+.btn:active { transform: translateY(1px); }
+.btn.go, .tk-bar a.btn.go { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+.btn.go:hover { background: #ffc164; border-color: #ffc164; }
+.btn.small { min-height: 44px; padding: 6px 18px; font-size: 17px; border-radius: 12px; }
+
+.tk-bar { position: sticky; top: 0; z-index: 50; background: rgba(11, 10, 12, .94); border-bottom: 1px solid var(--line); }
+.tk-bar > .wrap { display: flex; align-items: center; gap: clamp(10px, 2vw, 28px); min-height: 68px; }
+.tk-bar .brand { display: flex; align-items: center; gap: 12px; min-height: 44px; font: 700 21px/1 var(--head); letter-spacing: .09em; color: var(--cream); }
+/* the logo's second line, as wide as the first */
+.tk-bar .brand small { display: block; margin-top: .33em; font-size: .715em; font-weight: 600; letter-spacing: .15em; white-space: nowrap; color: var(--dim); }
+.tk-bar .brand small b { color: var(--amber); }
+.mark { flex: none; }
+.tk-bar .groups { display: flex; flex-wrap: wrap; gap: 2px; }
+.tk-bar .grp { position: relative; }
+.tk-bar .grp > button { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 6px 12px; border-radius: 10px; font-weight: 600; }
+.tk-bar .grp > button .ic, .langbtn .ic { width: 16px; height: 16px; transition: transform .15s; }
+.tk-bar .grp.on > button { color: var(--amber); }
+.tk-bar .grp > button:hover, .langbtn:hover { background: var(--rock); }
+.tk-bar .open > button .ic { transform: rotate(180deg); }
+.tk-bar .grp > ul { display: none; position: absolute; left: 0; top: calc(100% + 6px); min-width: 280px; padding: 8px; background: var(--rock); border: 2px solid var(--edge); border-radius: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, .6); }
+.tk-bar .open > ul { display: block; }
+.tk-bar .grp li a, .tk-bar .later { display: block; padding: 9px 14px; border-radius: 11px; font-weight: 600; color: var(--cream); }
+.tk-bar .grp li a:hover { background: var(--rock2); }
+.tk-bar .grp li a[aria-current] { color: var(--amber); }
+.tk-bar .grp small { display: block; font-size: 15px; font-weight: 400; line-height: 1.35; color: var(--dim); }
+.tk-bar .later { color: var(--dim); }
+.later i { font: 600 13px/1 var(--head); font-style: normal; letter-spacing: .03em; padding: 3px 8px; margin-left: 6px; border-radius: 99px; border: 1px solid var(--dim); color: var(--dim); white-space: nowrap; }
+.tk-bar .end { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+/* Instagram: beside the languages, and on a phone in the menu that opens */
+.tk-bar .ig { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border-radius: 10px; color: var(--cream); }
+.tk-bar .ig:hover { background: var(--rock); color: var(--amber); }
+.tk-bar .ig .ic { width: 24px; height: 24px; }
+.tk-bar .menu .ig { display: none; }
+.tk-bar .lang { position: relative; }
+.langs { display: flex; gap: 0; }
+.tk-bar .langs a, .tk-bar .langs button { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 44px; min-height: 44px; padding: 4px 9px; border-radius: 10px; font: 600 16px/1 var(--head); letter-spacing: .04em; color: var(--dim); }
+.tk-bar .langs a:not([aria-current]):hover, .tk-bar .langs button:not([aria-current]):hover { color: var(--cream); background: var(--rock); }
+.tk-bar .langs [aria-current] { color: var(--ink); background: var(--edge); }
+.tk-bar .langs b, .brand b, .who b { font-weight: inherit; color: inherit; }
+.langs span { display: none; }
+.langbtn { display: none; align-items: center; gap: 4px; min-width: 44px; min-height: 44px; padding: 4px 10px !important; border-radius: 10px; font: 700 16px/1 var(--head) !important; letter-spacing: .04em; }
+.burger { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 10px; }
+.burger .ic { width: 26px; height: 26px; }
+.burger .ic + .ic { display: none; }
+.sheet .burger .ic { display: none; }
+.sheet .burger .ic + .ic { display: block; }
+
+/* the languages as a list that opens: on narrower windows, and everywhere once there are more than five */
+@media (max-width: 1200px) {
+  .langbtn { display: flex; }
+  .tk-bar .lang .langs { display: none; }
+  .tk-bar .lang.open .langs { display: block; position: absolute; right: 0; top: calc(100% + 6px); min-width: 210px; padding: 8px; background: var(--rock); border: 2px solid var(--edge); border-radius: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, .6); }
+  .tk-bar .lang .langs a, .tk-bar .lang .langs button { justify-content: flex-start; width: 100%; min-height: 48px; padding: 6px 14px; }
+  .tk-bar .lang .langs span { display: block; font: 400 17px/1.2 var(--body); letter-spacing: 0; }
+}
+@media (min-width: 961px) and (max-width: 1080px) { .tk-bar > .wrap { gap: 10px; padding: 0 20px; } .tk-bar .groups { gap: 0; } .tk-bar .grp > button { padding: 6px 7px; gap: 2px; } .tk-bar .end { gap: 4px; } .tk-bar .btn.small { padding: 6px 13px; } }
+@media (max-width: 960px) {
+  .tk-bar > .wrap { min-height: 60px; }
+  .burger { display: flex; }
+  .tk-bar .menu { display: none; }
+  .tk-bar.sheet .menu { display: block; position: fixed; left: 0; right: 0; top: 61px; bottom: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--coal); padding: 10px clamp(12px, 4vw, 40px) 60px; }
+  .tk-bar .groups { display: block; }
+  .tk-bar .grp { border-bottom: 1px solid var(--line); }
+  .tk-bar .grp > button { width: 100%; justify-content: space-between; min-height: 60px; padding: 8px 10px; font: 700 23px/1.2 var(--head); color: var(--cream); }
+  .tk-bar .grp > button .ic { width: 22px; height: 22px; }
+  .tk-bar .grp > ul { position: static; border: 0; box-shadow: none; background: none; padding: 0 0 12px; min-width: 0; }
+  .tk-bar .grp li a, .tk-bar .later { padding: 10px; font-size: 18px; }
+}
+@media (max-width: 960px) { .tk-bar .brand span { display: inline; } }
+@media (max-width: 540px) { .tk-bar .end .ig { display: none; } .tk-bar .menu .ig { display: flex; justify-content: flex-start; gap: 12px; min-height: 60px; padding: 8px 10px; font-weight: 600; font-size: 18px; } }
+@media (max-width: 460px) { .tk-bar .end { gap: 4px; } .tk-bar .brand span { font-size: 18px; } .tk-bar .brand { gap: 8px; } .tk-bar .btn.small { padding: 6px 13px; } .tk-bar .mark { width: 40px; height: 20px; } }
+@media (max-width: 400px) { .tk-bar .brand .mark { display: none; } }
+
+.tk-foot { background: var(--seam); border-top: 1px solid var(--line); padding: 52px 0 34px; font-size: 16px; }
+.tk-foot .cols { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 34px 26px; }
+.tk-foot h2 { margin: 0 0 8px; font: 700 17px/1.3 var(--head); color: var(--cream); }
+.tk-foot .who b { display: block; margin: 12px 0 6px; font: 700 21px/1 var(--head); letter-spacing: .09em; color: var(--cream); }
+.tk-foot p { margin: 0; color: var(--dim); }
+.tk-foot .cols li a, .tk-foot .later { display: block; padding: 9px 0; min-height: 44px; color: var(--text); }
+.tk-foot .later { color: var(--dim); }
+.tk-foot li a:hover { color: var(--amber); }
+.tk-foot .last { display: flex; flex-wrap: wrap; gap: 0 26px; margin: 34px 0 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+.tk-foot .last li { min-height: 44px; display: flex; align-items: center; }
+.tk-foot .last li[hidden] { display: none; }
+.tk-foot .last a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.tk-foot .marks { font-size: 15px; max-width: 90ch; }
+@media (max-width: 900px) { .tk-foot .cols { grid-template-columns: 1fr 1fr; } .tk-foot .who { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .tk-bar *, .btn { transition: none !important; } }
+@media print { .tk-bar, .tk-foot { display: none; } }
+</style><footer class="tk-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div class="who"><svg class="mark" width="52" height="26" viewBox="16 44 208 102" aria-hidden="true"><rect x="16" y="44" width="208" height="102" rx="14" fill="#faf4e8"/><polygon points="81,134 83,130 85,127 86,123 88,120 90,116 92,112 93,99 95,99 97,99 99,97 100,94 102,90 104,86 106,82 108,78 109,75 111,71 113,67 115,63 116,62 118,62 120,62 122,62 124,62 125,63 127,67 129,71 131,75 132,78 134,82 136,86 138,90 140,94 141,97 143,99 145,99 147,99 148,112 150,116 152,120 154,123 155,127 157,130 159,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M111 75L88 133" stroke="#565255"/><path d="M115 67L104 133" stroke="#565255"/><path d="M125 67L136 133" stroke="#565255"/><path d="M129 75L152 133" stroke="#565255"/><polygon points="52,134 54,131 55,129 57,126 59,124 60,121 62,118 63,109 65,109 67,109 68,107 70,104 72,102 73,99 75,96 77,93 78,91 80,88 81,85 83,82 85,81 86,81 88,81 90,81 91,81 93,82 95,85 96,88 98,91 99,93 101,96 103,99 104,102 106,104 108,107 109,109 111,109 113,109 114,118 116,121 117,124 119,126 121,129 122,131 124,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M80 92L58 133" stroke="#565255"/><path d="M83 86L73 133" stroke="#565255"/><path d="M93 86L103 133" stroke="#565255"/><path d="M96 92L118 133" stroke="#565255"/><polygon points="115,134 117,132 118,129 120,127 121,124 123,122 125,119 126,111 128,111 129,111 131,109 132,106 134,104 136,101 137,99 139,96 140,93 142,91 144,88 145,86 147,85 148,85 150,85 152,85 153,85 155,86 156,88 158,91 160,93 161,96 163,99 164,101 166,104 168,106 169,109 171,111 172,111 174,111 175,119 177,122 179,124 180,127 182,129 183,132 185,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M142 95L121 133" stroke="#565255"/><path d="M145 90L136 133" stroke="#565255"/><path d="M155 90L164 133" stroke="#565255"/><path d="M158 95L179 133" stroke="#565255"/><polygon points="28,134 29,132 31,131 32,129 34,127 35,125 37,123 38,118 40,118 41,118 43,116 44,114 45,112 47,111 48,109 50,107 51,105 53,103 54,101 56,99 57,99 59,99 60,99 61,99 63,99 64,99 66,101 67,103 69,105 70,107 72,109 73,111 75,112 76,114 77,116 79,118 80,118 82,118 83,123 85,125 86,127 88,129 89,131 91,132 92,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M53 107L34 133" stroke="#565255"/><path d="M56 103L47 133" stroke="#565255"/><path d="M64 103L73 133" stroke="#565255"/><path d="M67 107L86 133" stroke="#565255"/><polygon points="146,134 147,132 149,131 150,129 152,128 153,126 155,124 156,120 158,120 159,120 161,118 162,116 163,115 165,113 166,111 168,110 169,108 171,106 172,105 174,103 175,102 177,102 178,102 179,102 181,102 182,103 184,105 185,106 187,108 188,110 190,111 191,113 193,115 194,116 195,118 197,120 198,120 200,120 201,124 203,126 204,128 206,129 207,131 209,132 210,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M171 110L152 133" stroke="#565255"/><path d="M174 107L165 133" stroke="#565255"/><path d="M182 107L191 133" stroke="#565255"/><path d="M185 110L204 133" stroke="#565255"/><rect x="30" y="134" width="180" height="2" fill="#242028"/></svg><b>TERYKONS</b><p><span data-s="foot.line">Open firmware for the M-VAVE FM-1</span><br>1.9.1 · GPL-3.0-only</p></div>
+      <div><h2><span data-s="nav.instrument">Instrument</span></h2><ul><li><a href="../en/features/" data-h="features/"><span data-s="nav.features">Features</span></a></li><li><a href="../en/engines/" data-h="engines/"><span data-s="nav.engines">Engines</span></a></li><li><a href="../en/live/" data-h="live/"><span data-s="nav.live">LIVE</span></a></li><li><a href="../en/song/" data-h="song/"><span data-s="nav.song">Song Mode</span></a></li><li><a href="../en/link/" data-h="link/"><span data-s="nav.link">Ableton Link</span></a></li><li><a href="../en/usb/" data-h="usb/"><span data-s="nav.usb">USB audio</span></a></li></ul></div><div><h2><span data-s="nav.listen">Music</span></h2><ul><li><a href="../en/music/" data-h="music/"><span data-s="nav.music">Demos</span></a></li><li><a href="../en/visuals/" data-h="visuals/"><span data-s="nav.visuals">Visuals</span></a></li><li><a href="../en/packs/" data-h="packs/"><span data-s="nav.packs">Factory packs</span></a></li><li><a href="../en/story/" data-h="story/"><span data-s="nav.story">Towns you can hear</span></a></li></ul></div><div><h2><span data-s="nav.learn">Learn</span></h2><ul><li><a href="../en/docs/" data-h="docs/"><span data-s="nav.docs">Documentation</span></a></li><li><a href="../en/guide/" data-h="guide/"><span data-s="nav.guide">Interactive guide</span></a></li><li><a href="../en/academy/" data-h="academy/"><span data-s="nav.academy">Academy</span></a></li><li><a href="../en/changelog/" data-h="changelog/"><span data-s="nav.changelog">Changelog</span></a></li></ul></div><div><h2><span data-s="nav.tools">Apps</span></h2><ul><li><a href="../install/" data-h="?"><span data-s="nav.install">Install</span></a></li><li><a href="../emu/" data-h="?"><span data-s="nav.emu">Emulator</span></a></li><li><a href="../companion/" data-h="?"><span data-s="nav.companion">Companion</span></a></li><li><a href="../wifi/" data-h="?"><span data-s="nav.wifi">Wi-Fi</span></a></li></ul></div>
+    </div>
+    <ul class="last">
+      <li><span data-s="foot.by">By</span>&nbsp;GRAVCODE</li>
+      <li><a href="https://github.com/gravkode/gravkode-fm1"><span data-s="foot.source">Source</span></a></li>
+      <li><a href="https://www.instagram.com/gravcode_">Instagram</a></li>
+      
+      <li><a href="../manual/" data-h="manual"><span data-s="foot.manual">The manual on one page</span></a></li>
+      <li><a href="../en/#credits" data-h="#credits"><span data-s="foot.licence">Licences and credits</span></a></li>
+      <li id="tk-analytics-li" hidden><a href="#" id="tk-analytics" role="button"><span data-s="foot.analytics">Analytics</span></a></li>
+    </ul>
+    <p class="marks"><span data-s="foot.marks">M-VAVE and FM-1 belong to their owners. Ableton and Link are trademarks of Ableton AG. Terykons is not affiliated with M-VAVE, Mutable Instruments or Ableton.</span></p>
+  </div>
+</footer>
+</template></div>
+<script>TKL.head(document.getElementById("tk-foot"))</script>
+</body>
+</html>

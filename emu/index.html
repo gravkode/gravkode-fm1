@@ -1,0 +1,1112 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0
+     Copyright (C) 2026 Charles Vestal -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FM-1 emulator in the browser · Terykons</title>
+<meta name="description" content="The whole of Terykons in a browser tab: the same code the FM-1 runs, with sound, every button and the screen.">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+/* light: --muted, --accent and --teal darkened just enough for 4.5:1 on the cream */
+:root { --ground: #faf4e8; --ink: #48392f; --muted: #6e5c4b; --rule: #e6dccb; --accent: #b84a1e; --teal: #1b776e; --card: #fffaf1;
+        --bad: #a3271b; --focus: #1f6fd1; color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --ground: #1c1814; --ink: #f2e8d8; --muted: #b3a28e; --rule: #3a322a; --accent: #f28a5a; --teal: #4cc3b6; --card: #26201b; --bad: #ff8a73; --focus: #79adff; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --ground: #1c1814; --ink: #f2e8d8; --muted: #b3a28e; --rule: #3a322a; --accent: #f28a5a; --teal: #4cc3b6; --card: #26201b; --bad: #ff8a73; --focus: #79adff; color-scheme: dark; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+body { background: var(--ground); color: var(--ink); margin: 0; padding-inline: 16px; padding-block: 28px 48px;
+       font: 400 16px/1.55 "Barlow", "Helvetica Neue", Arial, sans-serif; }
+main, body > header { max-width: 1040px; margin: 0 auto; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.2rem; margin: 0 0 1rem; }
+h1 { font: 700 2rem/1.1 "Barlow Semi Condensed", "Barlow", sans-serif; margin: 0; }
+header p { margin: 0; color: var(--muted); }
+header nav { margin-left: auto; display: flex; gap: 1rem; }
+a { color: var(--accent); }
+/* at phone width the drawn panel keeps its controls 24 px or more (WCAG 2.5.8): it keeps a minimum width and
+   scrolls sideways in its own box, not the page */
+.devicebox { overflow-x: auto; overscroll-behavior-x: contain; }
+.device { position: relative; width: 100%; min-width: 560px; aspect-ratio: 1000 / 640; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+.device svg { pointer-events: none; }
+.hit { position: absolute; touch-action: none; cursor: pointer; -webkit-tap-highlight-color: transparent; border-radius: 12px; }
+.hit.knob { cursor: ns-resize; border-radius: 50%; }
+.hit:focus-visible { outline: 3px solid #ffb48a; outline-offset: 2px; box-shadow: 0 0 0 6px #1b1d20; }
+.device svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.device canvas { position: absolute; left: 31.8%; top: 9.6875%; width: 20%; height: 31.25%; background: #000; border-radius: 2px; }
+.ctl { cursor: pointer; }
+.ctl.knob { cursor: ns-resize; }
+.held .btnface, .held .keyface { stroke: #f28a5a; stroke-width: 3; }
+.latched .btnface, .latched .keyface { stroke: #6fc3ff; stroke-width: 3; }
+.dim .btnface, .dim .keyface { opacity: var(--dimop, 1); }   /* the dim lights at the app's brightness (APP_DIM_LEVELS, plat_dim_ns): the frames' dimOp */
+.start { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(10, 11, 13, .55); border-radius: 4.4% / 6.9%; }
+.start button { font: 600 1.25rem "Barlow Semi Condensed", "Barlow", sans-serif; letter-spacing: .04em; padding: .7em 1.6em;
+                border-radius: 999px; border: 0; background: #f28a5a; color: #2a140a; cursor: pointer; }
+.start[hidden] { display: none; }
+.turn { display: none; margin: 0 0 .8rem; color: var(--muted); font-size: .92rem; }
+@media (orientation: portrait) and (max-width: 700px) { .turn { display: block; } }
+.start button:disabled { opacity: .6; cursor: progress; }
+.bar { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; align-items: center; margin: .9rem 0 0; color: var(--muted); font-size: .92rem; }
+.bar button, .speak button { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--muted); border-radius: 8px; padding: .3em .8em; cursor: pointer; min-height: 2.2em; }
+.bar button[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
+.speak button:disabled { opacity: .5; cursor: default; }
+#alert { color: var(--bad); font-weight: 600; flex-basis: 100%; }
+#alert:empty { display: none; }
+.speak { margin: 1.4rem 0 0; padding: 1rem 1.2rem; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; }
+.speak summary { cursor: pointer; }
+.speak summary h2 { display: inline; font: 600 1.1rem "Barlow Semi Condensed", "Barlow", sans-serif; margin: 0; }
+.speak[open] summary { margin: 0 0 .6rem; }
+.bar .keys { display: inline-flex; gap: .4rem; align-items: center; }
+.speak fieldset { border: 0; margin: 0 0 .6rem; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; }
+.speak legend { font-weight: 600; padding: 0; margin: 0 0 .3rem; }
+.speak label { display: inline-flex; gap: .45rem; align-items: center; }
+.speak input { width: 1.1rem; height: 1.1rem; accent-color: var(--teal); }
+.speak .row { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin: .6rem 0 0; }
+#said { font-size: 1.25rem; margin: .2rem 0 0; min-height: 1.6em; overflow-wrap: anywhere; }
+#said:empty::before { content: "Nothing yet."; color: var(--muted); font-size: 1rem; }
+.speak p.note { color: var(--muted); margin: .4rem 0 0; font-size: .92rem; }
+.bar .cpu { font-variant-numeric: tabular-nums; }
+.help h2 { font: 600 1.1rem "Barlow Semi Condensed", "Barlow", sans-serif; margin: 0 0 .3rem; }
+.help { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem 2rem; margin: 1.6rem 0 0; }
+.help h2 { font: 600 1.1rem "Barlow Semi Condensed", "Barlow", sans-serif; margin: 0 0 .3rem; }
+.help p, .help ul { margin: 0; max-width: 60ch; }
+.help ul { padding-left: 1.1rem; }
+kbd { font: 600 .85em ui-monospace, Menlo, monospace; background: var(--card); border: 1px solid var(--rule); border-radius: 4px; padding: 0 .3em; color: var(--ink); }
+</style>
+<link rel="canonical" href="https://gravkode.github.io/gravkode-fm1/emu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Terykons">
+<meta property="og:title" content="FM-1 emulator in the browser · Terykons">
+<meta property="og:description" content="The whole of Terykons in a browser tab: the same code the FM-1 runs, with sound, every button and the screen.">
+<meta property="og:url" content="https://gravkode.github.io/gravkode-fm1/emu/">
+<meta property="og:image" content="https://gravkode.github.io/gravkode-fm1/assets/img/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gravkode.github.io/gravkode-fm1/emu/","url":"https://gravkode.github.io/gravkode-fm1/emu/","name":"Emulator","description":"The whole of Terykons in a browser tab: the same code the FM-1 runs, with sound, every button and the screen.","inLanguage":"en","isPartOf":{"@id":"https://gravkode.github.io/gravkode-fm1/#site"},"publisher":{"@id":"https://gravkode.github.io/gravkode-fm1/#gravcode"},"dateModified":"2026-12-26","breadcrumb":{"@id":"https://gravkode.github.io/gravkode-fm1/emu/#way"}},{"@type":"WebSite","@id":"https://gravkode.github.io/gravkode-fm1/#site","name":"Terykons","url":"https://gravkode.github.io/gravkode-fm1/","inLanguage":["uk","en","ru","es"],"publisher":{"@id":"https://gravkode.github.io/gravkode-fm1/#gravcode"}},{"@type":"Organization","@id":"https://gravkode.github.io/gravkode-fm1/#gravcode","name":"GRAVCODE","url":"https://gravkode.github.io/gravkode-fm1/","logo":"https://gravkode.github.io/gravkode-fm1/assets/icon.svg","sameAs":["https://github.com/gravkode","https://www.instagram.com/gravcode_"]},{"@type":"BreadcrumbList","@id":"https://gravkode.github.io/gravkode-fm1/emu/#way","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gravkode.github.io/gravkode-fm1/en/"},{"@type":"ListItem","position":2,"name":"Emulator","item":"https://gravkode.github.io/gravkode-fm1/emu/"}]}]}</script>
+<meta name="theme-color" content="#0b0a0c">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<style>
+/* SPDX-License-Identifier: MPL-2.0 */
+/* until the site's fonts are here: Arial brought to their width, so that nothing moves when they come (measured on the manual's text) */
+@font-face { font-family: 'Body Meter'; font-weight: 400; src: local('Arial'), local('ArialMT'), local('Liberation Sans'); size-adjust: 94%; }
+@font-face { font-family: 'Body Meter'; font-weight: 400; src: local('Arial'), local('ArialMT'), local('Liberation Sans'); size-adjust: 96%; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Body Meter'; font-weight: 600 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 90%; }
+@font-face { font-family: 'Body Meter'; font-weight: 600 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 90%; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Head Meter'; font-weight: 600 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 82%; }
+@font-face { font-family: 'Head Meter'; font-weight: 600 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 85%; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+/* the tool pages in the site's colours: put after each page's own style (three :root win over its dark one's two) */
+:root:root:root { --bg: #0b0a0c; --fg: #ddd3c1; --dim: #aaa091; --rule: #3d363b; --card: #131116; --accent: #ffab2e; --on-accent: #1c1206; --good: #63d08c; --bad: #ff8f80; --focus: #ffab2e; --teal: #ffab2e;
+  --ground: #0b0a0c; --ink: #ddd3c1; --muted: #aaa091; color-scheme: dark; }
+html { -webkit-text-size-adjust: 100%; }
+#tk-foot { display: block; margin-top: 64px; }
+.tk-framed #tk-head, .tk-framed #tk-foot { display: none; }
+#tk-head, #tk-foot { font-size: 16px; }
+body { padding: 0; font: 400 17px/1.55 'Barlow', 'Body Meter', 'Fira Sans', system-ui, sans-serif; }
+main { max-width: 1120px; padding: 6px clamp(14px, 3vw, 40px) 0; }
+body > header { max-width: 1120px; padding: clamp(18px, 3vw, 32px) clamp(14px, 3vw, 40px) 0; margin: 0 auto .8rem; }
+body > header h1 { font: 700 clamp(30px, 4vw, 44px)/1.1 'Barlow Semi Condensed', 'Head Meter', 'Fira Sans Condensed', sans-serif; color: #f8edd6; }
+.start { background: rgba(8, 7, 9, .6); }
+.start button { background: #ffab2e; color: #1c1206; min-height: 64px; min-width: 200px; font-size: 24px; border-radius: 18px; }
+.bar { color: var(--ink); gap: 10px 18px; }
+.bar button, .speak button { min-height: 44px; border-radius: 12px; border-color: #8d8389; }
+.bar .keys { min-height: 44px; }
+.bar select { min-height: 44px; font: inherit; color: inherit; background: var(--card); border: 1px solid #8d8389; border-radius: 10px; }
+.speak { border-radius: 18px; } .speak summary { min-height: 44px; display: flex; align-items: center; } .speak summary::before { content: '+'; font-size: 24px; margin-right: 12px; color: #ffab2e; } .speak[open] summary::before { content: '−'; }
+.speak label { min-height: 44px; }
+.speak label[hidden] { display: none; }
+.held .btnface, .held .keyface { stroke: #ffab2e; }
+@media (max-width: 590px) { .start { justify-items: start; } .start button { position: sticky; left: calc(50vw - 114px); } }   /* (the panel is wider than the phone: its switch stays in sight) */
+</style>
+<script src="../assets/tool-emu.js?64ab4f15"></script>
+<script src="../assets/site.js?0927fda4"></script>
+<style>html[lang="uk"] #said:empty::before { content: "Поки що нічого."; }
+html[lang="ru"] #said:empty::before { content: "Пока ничего."; }
+html[lang="es"] #said:empty::before { content: "Todavía nada."; }
+</style>
+</head>
+<body>
+<div id="tk-head" data-tk><template shadowrootmode="open"><style>/* SPDX-License-Identifier: MPL-2.0 */
+/* The header, the footer and the buttons: of every page, and by themselves inside the tool pages (a shadow tree). In px: a
+   tool page has a font size of its own. No width here holds a word: a longer language makes a taller line, not a cut one. */
+:root, :host {
+  --coal: #0b0a0c; --seam: #131116; --rock: #1b181d; --rock2: #26222a; --line: #3d363b; --edge: #f3e4c6; --cream: #f8edd6; --text: #ddd3c1; --dim: #aaa091;
+  --amber: #ffab2e; --ember: #ff7a3d; --night: #2b3e50; --ink: #1c1206; --good: #63d08c; --bad: #ff8f80;
+  --head: 'Barlow Semi Condensed', 'Head Meter', 'Fira Sans Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif; --body: 'Barlow', 'Body Meter', 'Fira Sans', system-ui, sans-serif;
+}
+:host { all: initial; display: block; }
+.tk-bar, .tk-foot { font: 400 17px/1.5 var(--body); color: var(--text); -webkit-text-size-adjust: 100%; }
+.tk-bar *, .tk-foot * { box-sizing: border-box; }
+.tk-bar ul, .tk-foot ul { list-style: none; margin: 0; padding: 0; }
+.tk-bar a, .tk-foot a { color: inherit; text-decoration: none; }
+.tk-bar button { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; cursor: pointer; }
+.tk-bar .wrap, .tk-foot .wrap, .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+.ic { width: 20px; height: 20px; flex: none; vertical-align: -4px; }
+.tk-bar :focus-visible, .tk-foot :focus-visible, .btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 8px; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 60; background: var(--amber); color: var(--ink); padding: 12px 18px; border-radius: 10px; font: 700 17px/1.2 var(--body); }
+.skip:focus { top: 12px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 10px 24px; border-radius: 14px; font: 700 18px/1.2 var(--head); letter-spacing: .01em;
+  text-align: center; text-decoration: none; cursor: pointer; border: 2px solid var(--edge); color: var(--cream); background: transparent; transition: background .15s, color .15s, transform .1s; }
+.btn:hover { background: var(--edge); color: var(--ink); }
+.btn:active { transform: translateY(1px); }
+.btn.go, .tk-bar a.btn.go { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+.btn.go:hover { background: #ffc164; border-color: #ffc164; }
+.btn.small { min-height: 44px; padding: 6px 18px; font-size: 17px; border-radius: 12px; }
+
+.tk-bar { position: sticky; top: 0; z-index: 50; background: rgba(11, 10, 12, .94); border-bottom: 1px solid var(--line); }
+.tk-bar > .wrap { display: flex; align-items: center; gap: clamp(10px, 2vw, 28px); min-height: 68px; }
+.tk-bar .brand { display: flex; align-items: center; gap: 12px; min-height: 44px; font: 700 21px/1 var(--head); letter-spacing: .09em; color: var(--cream); }
+/* the logo's second line, as wide as the first */
+.tk-bar .brand small { display: block; margin-top: .33em; font-size: .715em; font-weight: 600; letter-spacing: .15em; white-space: nowrap; color: var(--dim); }
+.tk-bar .brand small b { color: var(--amber); }
+.mark { flex: none; }
+.tk-bar .groups { display: flex; flex-wrap: wrap; gap: 2px; }
+.tk-bar .grp { position: relative; }
+.tk-bar .grp > button { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 6px 12px; border-radius: 10px; font-weight: 600; }
+.tk-bar .grp > button .ic, .langbtn .ic { width: 16px; height: 16px; transition: transform .15s; }
+.tk-bar .grp.on > button { color: var(--amber); }
+.tk-bar .grp > button:hover, .langbtn:hover { background: var(--rock); }
+.tk-bar .open > button .ic { transform: rotate(180deg); }
+.tk-bar .grp > ul { display: none; position: absolute; left: 0; top: calc(100% + 6px); min-width: 280px; padding: 8px; background: var(--rock); border: 2px solid var(--edge); border-radius: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, .6); }
+.tk-bar .open > ul { display: block; }
+.tk-bar .grp li a, .tk-bar .later { display: block; padding: 9px 14px; border-radius: 11px; font-weight: 600; color: var(--cream); }
+.tk-bar .grp li a:hover { background: var(--rock2); }
+.tk-bar .grp li a[aria-current] { color: var(--amber); }
+.tk-bar .grp small { display: block; font-size: 15px; font-weight: 400; line-height: 1.35; color: var(--dim); }
+.tk-bar .later { color: var(--dim); }
+.later i { font: 600 13px/1 var(--head); font-style: normal; letter-spacing: .03em; padding: 3px 8px; margin-left: 6px; border-radius: 99px; border: 1px solid var(--dim); color: var(--dim); white-space: nowrap; }
+.tk-bar .end { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+/* Instagram: beside the languages, and on a phone in the menu that opens */
+.tk-bar .ig { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border-radius: 10px; color: var(--cream); }
+.tk-bar .ig:hover { background: var(--rock); color: var(--amber); }
+.tk-bar .ig .ic { width: 24px; height: 24px; }
+.tk-bar .menu .ig { display: none; }
+.tk-bar .lang { position: relative; }
+.langs { display: flex; gap: 0; }
+.tk-bar .langs a, .tk-bar .langs button { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 44px; min-height: 44px; padding: 4px 9px; border-radius: 10px; font: 600 16px/1 var(--head); letter-spacing: .04em; color: var(--dim); }
+.tk-bar .langs a:not([aria-current]):hover, .tk-bar .langs button:not([aria-current]):hover { color: var(--cream); background: var(--rock); }
+.tk-bar .langs [aria-current] { color: var(--ink); background: var(--edge); }
+.tk-bar .langs b, .brand b, .who b { font-weight: inherit; color: inherit; }
+.langs span { display: none; }
+.langbtn { display: none; align-items: center; gap: 4px; min-width: 44px; min-height: 44px; padding: 4px 10px !important; border-radius: 10px; font: 700 16px/1 var(--head) !important; letter-spacing: .04em; }
+.burger { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 10px; }
+.burger .ic { width: 26px; height: 26px; }
+.burger .ic + .ic { display: none; }
+.sheet .burger .ic { display: none; }
+.sheet .burger .ic + .ic { display: block; }
+
+/* the languages as a list that opens: on narrower windows, and everywhere once there are more than five */
+@media (max-width: 1200px) {
+  .langbtn { display: flex; }
+  .tk-bar .lang .langs { display: none; }
+  .tk-bar .lang.open .langs { display: block; position: absolute; right: 0; top: calc(100% + 6px); min-width: 210px; padding: 8px; background: var(--rock); border: 2px solid var(--edge); border-radius: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, .6); }
+  .tk-bar .lang .langs a, .tk-bar .lang .langs button { justify-content: flex-start; width: 100%; min-height: 48px; padding: 6px 14px; }
+  .tk-bar .lang .langs span { display: block; font: 400 17px/1.2 var(--body); letter-spacing: 0; }
+}
+@media (min-width: 961px) and (max-width: 1080px) { .tk-bar > .wrap { gap: 10px; padding: 0 20px; } .tk-bar .groups { gap: 0; } .tk-bar .grp > button { padding: 6px 7px; gap: 2px; } .tk-bar .end { gap: 4px; } .tk-bar .btn.small { padding: 6px 13px; } }
+@media (max-width: 960px) {
+  .tk-bar > .wrap { min-height: 60px; }
+  .burger { display: flex; }
+  .tk-bar .menu { display: none; }
+  .tk-bar.sheet .menu { display: block; position: fixed; left: 0; right: 0; top: 61px; bottom: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--coal); padding: 10px clamp(12px, 4vw, 40px) 60px; }
+  .tk-bar .groups { display: block; }
+  .tk-bar .grp { border-bottom: 1px solid var(--line); }
+  .tk-bar .grp > button { width: 100%; justify-content: space-between; min-height: 60px; padding: 8px 10px; font: 700 23px/1.2 var(--head); color: var(--cream); }
+  .tk-bar .grp > button .ic { width: 22px; height: 22px; }
+  .tk-bar .grp > ul { position: static; border: 0; box-shadow: none; background: none; padding: 0 0 12px; min-width: 0; }
+  .tk-bar .grp li a, .tk-bar .later { padding: 10px; font-size: 18px; }
+}
+@media (max-width: 960px) { .tk-bar .brand span { display: inline; } }
+@media (max-width: 540px) { .tk-bar .end .ig { display: none; } .tk-bar .menu .ig { display: flex; justify-content: flex-start; gap: 12px; min-height: 60px; padding: 8px 10px; font-weight: 600; font-size: 18px; } }
+@media (max-width: 460px) { .tk-bar .end { gap: 4px; } .tk-bar .brand span { font-size: 18px; } .tk-bar .brand { gap: 8px; } .tk-bar .btn.small { padding: 6px 13px; } .tk-bar .mark { width: 40px; height: 20px; } }
+@media (max-width: 400px) { .tk-bar .brand .mark { display: none; } }
+
+.tk-foot { background: var(--seam); border-top: 1px solid var(--line); padding: 52px 0 34px; font-size: 16px; }
+.tk-foot .cols { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 34px 26px; }
+.tk-foot h2 { margin: 0 0 8px; font: 700 17px/1.3 var(--head); color: var(--cream); }
+.tk-foot .who b { display: block; margin: 12px 0 6px; font: 700 21px/1 var(--head); letter-spacing: .09em; color: var(--cream); }
+.tk-foot p { margin: 0; color: var(--dim); }
+.tk-foot .cols li a, .tk-foot .later { display: block; padding: 9px 0; min-height: 44px; color: var(--text); }
+.tk-foot .later { color: var(--dim); }
+.tk-foot li a:hover { color: var(--amber); }
+.tk-foot .last { display: flex; flex-wrap: wrap; gap: 0 26px; margin: 34px 0 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+.tk-foot .last li { min-height: 44px; display: flex; align-items: center; }
+.tk-foot .last li[hidden] { display: none; }
+.tk-foot .last a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.tk-foot .marks { font-size: 15px; max-width: 90ch; }
+@media (max-width: 900px) { .tk-foot .cols { grid-template-columns: 1fr 1fr; } .tk-foot .who { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .tk-bar *, .btn { transition: none !important; } }
+@media print { .tk-bar, .tk-foot { display: none; } }
+</style><a class="skip" href="#tk-main"><span data-s="ui.skip">Skip to the content</span></a>
+<header class="tk-bar">
+  <div class="wrap">
+    <a class="brand" href="../en/" data-h="" aria-label="TERYKONS by GRAVCODE"><svg class="mark" width="52" height="26" viewBox="16 44 208 102" aria-hidden="true"><rect x="16" y="44" width="208" height="102" rx="14" fill="#faf4e8"/><polygon points="81,134 83,130 85,127 86,123 88,120 90,116 92,112 93,99 95,99 97,99 99,97 100,94 102,90 104,86 106,82 108,78 109,75 111,71 113,67 115,63 116,62 118,62 120,62 122,62 124,62 125,63 127,67 129,71 131,75 132,78 134,82 136,86 138,90 140,94 141,97 143,99 145,99 147,99 148,112 150,116 152,120 154,123 155,127 157,130 159,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M111 75L88 133" stroke="#565255"/><path d="M115 67L104 133" stroke="#565255"/><path d="M125 67L136 133" stroke="#565255"/><path d="M129 75L152 133" stroke="#565255"/><polygon points="52,134 54,131 55,129 57,126 59,124 60,121 62,118 63,109 65,109 67,109 68,107 70,104 72,102 73,99 75,96 77,93 78,91 80,88 81,85 83,82 85,81 86,81 88,81 90,81 91,81 93,82 95,85 96,88 98,91 99,93 101,96 103,99 104,102 106,104 108,107 109,109 111,109 113,109 114,118 116,121 117,124 119,126 121,129 122,131 124,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M80 92L58 133" stroke="#565255"/><path d="M83 86L73 133" stroke="#565255"/><path d="M93 86L103 133" stroke="#565255"/><path d="M96 92L118 133" stroke="#565255"/><polygon points="115,134 117,132 118,129 120,127 121,124 123,122 125,119 126,111 128,111 129,111 131,109 132,106 134,104 136,101 137,99 139,96 140,93 142,91 144,88 145,86 147,85 148,85 150,85 152,85 153,85 155,86 156,88 158,91 160,93 161,96 163,99 164,101 166,104 168,106 169,109 171,111 172,111 174,111 175,119 177,122 179,124 180,127 182,129 183,132 185,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M142 95L121 133" stroke="#565255"/><path d="M145 90L136 133" stroke="#565255"/><path d="M155 90L164 133" stroke="#565255"/><path d="M158 95L179 133" stroke="#565255"/><polygon points="28,134 29,132 31,131 32,129 34,127 35,125 37,123 38,118 40,118 41,118 43,116 44,114 45,112 47,111 48,109 50,107 51,105 53,103 54,101 56,99 57,99 59,99 60,99 61,99 63,99 64,99 66,101 67,103 69,105 70,107 72,109 73,111 75,112 76,114 77,116 79,118 80,118 82,118 83,123 85,125 86,127 88,129 89,131 91,132 92,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M53 107L34 133" stroke="#565255"/><path d="M56 103L47 133" stroke="#565255"/><path d="M64 103L73 133" stroke="#565255"/><path d="M67 107L86 133" stroke="#565255"/><polygon points="146,134 147,132 149,131 150,129 152,128 153,126 155,124 156,120 158,120 159,120 161,118 162,116 163,115 165,113 166,111 168,110 169,108 171,106 172,105 174,103 175,102 177,102 178,102 179,102 181,102 182,103 184,105 185,106 187,108 188,110 190,111 191,113 193,115 194,116 195,118 197,120 198,120 200,120 201,124 203,126 204,128 206,129 207,131 209,132 210,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M171 110L152 133" stroke="#565255"/><path d="M174 107L165 133" stroke="#565255"/><path d="M182 107L191 133" stroke="#565255"/><path d="M185 110L204 133" stroke="#565255"/><rect x="30" y="134" width="180" height="2" fill="#242028"/></svg><span>TERYKONS<small>by <b>GRAVCODE</b></small></span></a>
+    <nav class="menu" id="tk-menu" aria-label="Menu" data-s-aria-label="ui.menu"><ul class="groups"><li class="grp"><button type="button" aria-expanded="false" aria-controls="tk-m-instrument"><span data-s="nav.instrument">Instrument</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="tk-m-instrument"><li><a href="../en/features/" data-h="features/"><span data-s="nav.features">Features</span><small><span data-s="navs.features">What an FM-1 does with Terykons</span></small></a></li><li><a href="../en/engines/" data-h="engines/"><span data-s="nav.engines">Engines</span><small><span data-s="navs.engines">24 for synths, 6 for drums</span></small></a></li><li><a href="../en/live/" data-h="live/"><span data-s="nav.live">LIVE</span><small><span data-s="navs.live">Morphing, macros, mute groups</span></small></a></li><li><a href="../en/song/" data-h="song/"><span data-s="nav.song">Song Mode</span><small><span data-s="navs.song">A song out of patterns</span></small></a></li><li><a href="../en/link/" data-h="link/"><span data-s="nav.link">Ableton Link</span><small><span data-s="navs.link">One tempo with Live and a phone</span></small></a></li><li><a href="../en/usb/" data-h="usb/"><span data-s="nav.usb">USB audio</span><small><span data-s="navs.usb">Ten channels into a DAW</span></small></a></li></ul></li><li class="grp"><button type="button" aria-expanded="false" aria-controls="tk-m-listen"><span data-s="nav.listen">Music</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="tk-m-listen"><li><a href="../en/music/" data-h="music/"><span data-s="nav.music">Demos</span><small><span data-s="navs.music">Six styles, a demo and a song each</span></small></a></li><li><a href="../en/visuals/" data-h="visuals/"><span data-s="nav.visuals">Visuals</span><small><span data-s="navs.visuals">Scenes for a projector, drawn by the FM-1</span></small></a></li><li><a href="../en/packs/" data-h="packs/"><span data-s="nav.packs">Factory packs</span><small><span data-s="navs.packs">216 sounds in four banks</span></small></a></li><li><a href="../en/story/" data-h="story/"><span data-s="nav.story">Towns you can hear</span><small><span data-s="navs.story">Toretsk and the names of the sounds</span></small></a></li></ul></li><li class="grp"><button type="button" aria-expanded="false" aria-controls="tk-m-learn"><span data-s="nav.learn">Learn</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="tk-m-learn"><li><a href="../en/docs/" data-h="docs/"><span data-s="nav.docs">Documentation</span><small><span data-s="navs.docs">Manuals, PDFs, search</span></small></a></li><li><a href="../en/guide/" data-h="guide/"><span data-s="nav.guide">Interactive guide</span><small><span data-s="navs.guide">Panel, sound, sequencer</span></small></a></li><li><a href="../en/academy/" data-h="academy/"><span data-s="nav.academy">Academy</span><small><span data-s="navs.academy">Lessons on the emulator</span></small></a></li><li><a href="../en/changelog/" data-h="changelog/"><span data-s="nav.changelog">Changelog</span><small><span data-s="navs.changelog">Every version in brief</span></small></a></li></ul></li><li class="grp on"><button type="button" aria-expanded="false" aria-controls="tk-m-tools"><span data-s="nav.tools">Apps</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="tk-m-tools"><li><a href="../install/" data-h="?"><span data-s="nav.install">Install</span><small><span data-s="navs.install">Straight from the browser</span></small></a></li><li><a href="../emu/" data-h="?"><span data-s="nav.emu">Emulator</span><small><span data-s="navs.emu">An FM-1 in a tab</span></small></a></li><li><a href="../companion/" data-h="?"><span data-s="nav.companion">Companion</span><small><span data-s="navs.companion">Back up patterns and sounds</span></small></a></li><li><a href="../wifi/" data-h="?"><span data-s="nav.wifi">Wi-Fi</span><small><span data-s="navs.wifi">Give the FM-1 a network</span></small></a></li></ul></li></ul><a class="ig" href="https://www.instagram.com/gravcode_"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram @gravcode_</a></nav>
+    <div class="end">
+      <a class="ig" href="https://www.instagram.com/gravcode_" aria-label="Instagram @gravcode_"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      <div class="lang"><button type="button" class="langbtn" aria-expanded="false" aria-controls="tk-langs" aria-label="Language" data-s-aria-label="ui.language"><span class="now">EN</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="langs" id="tk-langs"><li><button type="button" lang="uk" data-lang="uk"><b>UA</b><span>Українська</span></button></li><li><button type="button" lang="en" data-lang="en" aria-current="true"><b>EN</b><span>English</span></button></li><li><button type="button" lang="ru" data-lang="ru"><b>RU</b><span>Русский</span></button></li><li><button type="button" lang="es" data-lang="es"><b>ES</b><span>Español</span></button></li></ul></div>
+      <a class="btn small go" href="../install/" data-h="?"><span data-s="ui.install">Install</span></a>
+      <button type="button" class="burger" aria-expanded="false" aria-controls="tk-menu" aria-label="Menu" data-s-aria-label="ui.menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+</template></div>
+<script>TKL.head(document.getElementById("tk-head"))</script>
+
+<header>
+  <h1>TERYKONS</h1>
+</header>
+<main id="tk-main" tabindex="-1">
+<h2 class="sr">The FM-1</h2>
+<p class="turn">Turn your phone sideways for bigger controls.</p>
+<div class="devicebox">
+<div class="device" id="device">
+  <svg id="panel" viewBox="0 0 1000 640" aria-hidden="true" focusable="false"></svg>
+  <canvas id="screen" width="240" height="240" role="img" aria-label="The FM-1's screen. Its text is read out: see Screen Reader, below the panel"></canvas>
+  <div id="controls" role="group" aria-label="The FM-1's panel" aria-describedby="panel-keys" inert></div>
+  <div class="start" id="start"><button type="button" id="go">Switch on</button></div>
+</div>
+</div>
+<p id="panel-keys" class="sr">Tab moves through the knobs, the buttons, the black keys and the white keys. Arrow keys turn a knob,
+  Page Up and Page Down faster. Space or Enter holds a button or key down while you hold it; Shift and Enter keeps it down
+  until you press it again (with a mouse: Shift-click or right-click).</p>
+
+<div class="bar">
+  <span id="status" role="status">Off. Sound starts when you switch it on.</span>
+  <span id="alert" role="alert"></span>
+  <button id="mute" type="button" aria-pressed="false">Mute</button>
+  <label class="keys"><input type="checkbox" id="shortcuts" checked> Keyboard shortcuts</label>
+  <span class="cpu" id="cpu"></span>
+  <button id="session" type="button" aria-describedby="session-why">Copy session</button>
+  <span id="session-why" class="sr">Copy what you played as a script for the simulator, to report a problem</span>
+  <button id="reset" type="button" aria-describedby="reset-why">Factory reset</button>
+  <span id="reset-why" class="sr">Forget what was saved and start again from the factory settings</span>
+</div>
+
+<details class="speak" id="speak">
+  <summary><h2>Screen Reader</h2></summary>
+  <fieldset>
+    <legend>Output</legend>
+    <label><input type="radio" name="speak" value="sr" checked> System screen reader</label>
+    <label hidden><input type="radio" name="speak" value="voice"> Built-in voice</label>
+    <label><input type="radio" name="speak" value="off"> Off</label>
+  </fieldset>
+  <p id="said" aria-hidden="true"></p>
+  <div class="row">
+    <button type="button" id="where" disabled>Read whole screen</button>
+    <button type="button" id="again" disabled>Repeat last</button>
+  </div>
+</details>
+<!-- what the screen says, for the computer's screen reader -->
+<div id="live-p" class="sr" aria-live="polite" aria-atomic="true"></div>
+<div id="live-a" class="sr" aria-live="assertive" aria-atomic="true"></div>
+</main>
+<script>TKL.tr({"uk": {"Turn your phone sideways for bigger controls.": "Поверни телефон боком, і кнопки стануть більшими.", "The FM-1's screen. Its text is read out: see Screen Reader, below the panel": "Екран FM-1. Його текст читає вголос програма екранного читання: дивись розділ під панеллю", "The FM-1's panel": "Панель FM-1", "The FM-1": "FM-1", "Switch on": "Увімкнути", "Starting…": "Вмикаю…", "Tab moves through the knobs, the buttons, the black keys and the white keys. Arrow keys turn a knob, Page Up and Page Down faster. Space or Enter holds a button or key down while you hold it; Shift and Enter keeps it down until you press it again (with a mouse: Shift-click or right-click).": "Tab переходить між ручками, кнопками, чорними й білими клавішами. Стрілки крутять ручку, Page Up і Page Down — швидше. Пробіл або Enter тримає кнопку чи клавішу, поки ти їх тримаєш; Shift і Enter лишає її натиснутою до наступного разу (мишею: клацни з Shift або правою кнопкою).", "Off. Sound starts when you switch it on.": "Вимкнено. Звук з'явиться, щойно ввімкнеш.", "Off.": "Вимкнено.", "On.": "Працює.", "On (the browser runs audio at {1} Hz).": "Працює (браузер веде звук на {1} Гц).", "Mute": "Без звуку", "Keyboard shortcuts": "Клавіатура комп'ютера", "{1} uses {2}% of this computer's time": "{1} бере {2}% часу цього комп'ютера", "Copy session": "Скопіювати сесію", "Copied": "Скопійовано", "Select and copy below": "Виділи й скопіюй нижче", "Copy what you played as a script for the simulator, to report a problem": "Скопіювати все зігране як сценарій для симулятора, щоб повідомити про проблему", "Factory reset": "Скинути все", "Press again to forget everything": "Натисни ще раз, щоб стерти все", "Forget what was saved and start again from the factory settings": "Стерти збережене в цьому браузері й почати із заводських налаштувань", "Screen Reader": "Екран уголос", "Output": "Хто читає", "System screen reader": "Програма екранного читання", "Built-in voice": "Вбудований голос", "Off": "Вимкнено", "Read whole screen": "Прочитати весь екран", "Repeat last": "Повторити останнє", "Knobs": "Ручки", "Buttons": "Кнопки", "Black keys": "Чорні клавіші", "White keys": "Білі клавіші", "Volume": "Гучність", "{1} percent": "{1} відсотків", "Could not start: {1}. Chrome, Edge, Firefox and Safari should all work.": "Не вдалося ввімкнути: {1}. Мають працювати Chrome, Edge, Firefox і Safari.", "An emulator part could not start: {1}": "Частина емулятора не запустилася: {1}", "MIDI ports": "MIDI-порти", "MIDI in": "MIDI вхід", "out": "вихід", "none": "немає", "MIDI input: played into the FM-1": "Вхід MIDI: грає на FM-1", "MIDI output: what the FM-1 sends": "Вихід MIDI: те, що надсилає FM-1", "This browser has no Web MIDI (Chrome, Edge, Firefox and Opera have it).": "У цьому браузері немає Web MIDI (є в Chrome, Edge, Firefox і Opera).", "MIDI was not allowed: {1}": "MIDI не дозволено: {1}"}, "ru": {"Turn your phone sideways for bigger controls.": "Поверни телефон боком, и кнопки станут больше.", "The FM-1's screen. Its text is read out: see Screen Reader, below the panel": "Экран FM-1. Его текст читает вслух программа экранного чтения: смотри раздел под панелью", "The FM-1's panel": "Панель FM-1", "The FM-1": "FM-1", "Switch on": "Включить", "Starting…": "Включаю…", "Tab moves through the knobs, the buttons, the black keys and the white keys. Arrow keys turn a knob, Page Up and Page Down faster. Space or Enter holds a button or key down while you hold it; Shift and Enter keeps it down until you press it again (with a mouse: Shift-click or right-click).": "Tab переходит между ручками, кнопками, чёрными и белыми клавишами. Стрелки крутят ручку, Page Up и Page Down — быстрее. Пробел или Enter держит кнопку или клавишу, пока ты их держишь; Shift и Enter оставляет её нажатой до следующего раза (мышью: щёлкни с Shift или правой кнопкой).", "Off. Sound starts when you switch it on.": "Выключено. Звук появится, как только включишь.", "Off.": "Выключено.", "On.": "Работает.", "On (the browser runs audio at {1} Hz).": "Работает (браузер ведёт звук на {1} Гц).", "Mute": "Без звука", "Keyboard shortcuts": "Клавиатура компьютера", "{1} uses {2}% of this computer's time": "{1} берёт {2}% времени этого компьютера", "Copy session": "Скопировать сессию", "Copied": "Скопировано", "Select and copy below": "Выдели и скопируй ниже", "Copy what you played as a script for the simulator, to report a problem": "Скопировать всё сыгранное как сценарий для симулятора, чтобы сообщить о проблеме", "Factory reset": "Сбросить всё", "Press again to forget everything": "Нажми ещё раз, чтобы стереть всё", "Forget what was saved and start again from the factory settings": "Стереть сохранённое в этом браузере и начать с заводских настроек", "Screen Reader": "Экран вслух", "Output": "Кто читает", "System screen reader": "Программа экранного чтения", "Built-in voice": "Встроенный голос", "Off": "Выключено", "Read whole screen": "Прочитать весь экран", "Repeat last": "Повторить последнее", "Knobs": "Ручки", "Buttons": "Кнопки", "Black keys": "Чёрные клавиши", "White keys": "Белые клавиши", "Volume": "Громкость", "{1} percent": "{1} процентов", "Could not start: {1}. Chrome, Edge, Firefox and Safari should all work.": "Не удалось включить: {1}. Должны работать Chrome, Edge, Firefox и Safari.", "An emulator part could not start: {1}": "Часть эмулятора не запустилась: {1}", "MIDI ports": "MIDI-порты", "MIDI in": "MIDI вход", "out": "выход", "none": "нет", "MIDI input: played into the FM-1": "Вход MIDI: играет на FM-1", "MIDI output: what the FM-1 sends": "Выход MIDI: то, что отправляет FM-1", "This browser has no Web MIDI (Chrome, Edge, Firefox and Opera have it).": "В этом браузере нет Web MIDI (есть в Chrome, Edge, Firefox и Opera).", "MIDI was not allowed: {1}": "MIDI не разрешён: {1}"}, "es": {"Turn your phone sideways for bigger controls.": "Gira el móvil para tener controles más grandes.", "The FM-1's screen. Its text is read out: see Screen Reader, below the panel": "La pantalla del FM-1. Su texto se lee en voz alta: mira la sección bajo el panel", "The FM-1's panel": "El panel del FM-1", "The FM-1": "El FM-1", "Switch on": "Encender", "Starting…": "Encendiendo…", "Tab moves through the knobs, the buttons, the black keys and the white keys. Arrow keys turn a knob, Page Up and Page Down faster. Space or Enter holds a button or key down while you hold it; Shift and Enter keeps it down until you press it again (with a mouse: Shift-click or right-click).": "Tab recorre los mandos, los botones, las teclas negras y las blancas. Las flechas giran un mando; Page Up y Page Down, más deprisa. Espacio o Enter mantiene pulsado un botón o una tecla mientras los mantienes; Shift y Enter lo deja pulsado hasta la próxima vez (con el ratón: clic con Shift o clic derecho).", "Off. Sound starts when you switch it on.": "Apagado. El sonido empieza al encenderlo.", "Off.": "Apagado.", "On.": "Encendido.", "On (the browser runs audio at {1} Hz).": "Encendido (el navegador lleva el audio a {1} Hz).", "Mute": "Silenciar", "Keyboard shortcuts": "Teclado del ordenador", "{1} uses {2}% of this computer's time": "{1} usa el {2}% del tiempo de este ordenador", "Copy session": "Copiar la sesión", "Copied": "Copiado", "Select and copy below": "Selecciona y copia abajo", "Copy what you played as a script for the simulator, to report a problem": "Copia lo tocado como un guion para el simulador, para informar de un problema", "Factory reset": "Restablecer", "Press again to forget everything": "Pulsa otra vez para borrarlo todo", "Forget what was saved and start again from the factory settings": "Borra lo guardado en este navegador y vuelve a los ajustes de fábrica", "Screen Reader": "La pantalla en voz alta", "Output": "Quién lee", "System screen reader": "Lector de pantalla del sistema", "Built-in voice": "Voz integrada", "Off": "Apagado", "Read whole screen": "Leer toda la pantalla", "Repeat last": "Repetir lo último", "Knobs": "Mandos", "Buttons": "Botones", "Black keys": "Teclas negras", "White keys": "Teclas blancas", "Volume": "Volumen", "{1} percent": "{1} por ciento", "Could not start: {1}. Chrome, Edge, Firefox and Safari should all work.": "No se pudo encender: {1}. Deberían funcionar Chrome, Edge, Firefox y Safari.", "An emulator part could not start: {1}": "Una parte del emulador no arrancó: {1}", "MIDI ports": "Puertos MIDI", "MIDI in": "Entrada MIDI", "out": "salida", "none": "ninguno", "MIDI input: played into the FM-1": "Entrada MIDI: toca el FM-1", "MIDI output: what the FM-1 sends": "Salida MIDI: lo que envía el FM-1", "This browser has no Web MIDI (Chrome, Edge, Firefox and Opera have it).": "Este navegador no tiene Web MIDI (sí lo tienen Chrome, Edge, Firefox y Opera).", "MIDI was not allowed: {1}": "No se permitió el MIDI: {1}"}}, "#said,#live-p,#live-a,svg,#log")</script>
+
+
+<script>
+"use strict";
+// the panel's drawing and lights: fm1-base's web/fm1panel.js (shared with the mirror page)
+// SPDX-License-Identifier: MPL-2.0
+// Copyright (C) 2026 Charles Vestal
+// The FM-1's panel drawn in SVG, and its lights: one drawing for every page that shows the panel (the emulator,
+// web/emu/index.html or an app's own; the mirror, web/mirror/index.html). A page inlines it (its PANEL_JS placeholder:
+// tools/build.py fills it in for the emulator, tools/make_site.py for the mirror) and adds its own controls, held states and names on top.
+//
+//   const P = fm1Panel(svg)      the body, the knobs, the buttons, the keys and the screen's bezel into svg
+//                                (viewBox 0 0 1000 640); the canvas over the bezel is the page's
+//   P.knobs[label]               { g, ind, ring, x, y, r, angle, role, label, name }: MASTER, SELECT, PRESETS,
+//                                ALGORITHM, KNOB1..KNOB4 (role: ENC, or "master"); ring for a page's feedback (class
+//                                "ring", hidden unless the page shows it)
+//   P.byRole[ENC.X]              the same knobs by encoder
+//   P.buttons[B_*]               { g, bit, label ("PLAY STOP"), name ("PLAY", "OCT minus") }; P.buttonsByLabel["OCT-"]
+//   P.keys[k]                    { g, name ("White key 1") }, k = 0 (F3) .. 26
+//   P.lights(b, k, db, dk)       lit (class "lit") and dim (class "dim": plat_lights' dim ones and plat_lights_mid's;
+//                                lit wins) buttons (bit B_*) and keys (bit k)
+//   P.el(tag, attrs, parent)     P.text(parent, x, y, s, size, fill, weight)   (for a page's own marks)
+//
+// The colours of the lights are CSS custom properties with these defaults (fm1-base's coral and teal); a page or an
+// app sets them on :root for its own: --panel-lit, --panel-lit-ink (a lit button's label), --panel-lit-white,
+// --panel-lit-black, --panel-dim, --panel-dim-white, --panel-dim-black. Its rules go first in <head>, so a page's own
+// (held, a green PLAY) win over them.
+const PANEL_BTN = { FX: 0, SEL: 1, ENV: 2, LFO: 3, EDIT: 4, GLO: 5, HOME: 6, SAVE: 7, ARP: 8, SEQ: 9, PLAY: 10, REC: 11,
+                           "OCT-": 12, "OCT+": 13 };
+const PANEL_ENC = { SELECT: 0, ALGORITHM: 1, PRESETS: 2, KNOB1: 3, KNOB2: 4, KNOB3: 5, KNOB4: 6 };
+const PANEL_WHITE_K = [0, 2, 4, 6, 7, 9, 11, 12, 14, 16, 18, 19, 21, 23, 24, 26];
+const PANEL_BLACK_K = [1, 3, 5, 8, 10, 13, 15, 17, 20, 22, 25];
+const PANEL_ROW1 = ["FX", "SEL", "ENV", "LFO", "EDIT", "GLO"], PANEL_ROW2 = ["HOME", "SAVE", "ARP", "SEQ", "PLAY", "REC"];
+const PANEL_CSS = `
+.btnface, .keyface { transition: fill .06s; }
+.lit .btnface { fill: var(--panel-lit, #f28a5a); }
+.lit text.btn { fill: var(--panel-lit-ink, #2a140a); }
+.lit .keyface.white { fill: var(--panel-lit-white, #f6b48e); }
+.lit .keyface.black { fill: var(--panel-lit-black, #4cc3b6); }
+.dim .btnface { fill: var(--panel-dim, #6e4636); }
+.dim .keyface.white { fill: var(--panel-dim-white, #e8c9b6); }
+.dim .keyface.black { fill: var(--panel-dim-black, #8ac6bf); }
+@media (prefers-reduced-motion: reduce) { .btnface, .keyface { transition: none; } }`;
+
+function fm1Panel(svg) {
+  const NS = "http://www.w3.org/2000/svg";
+  const BLACK_AFTER = [0, 1, 2, 4, 5, 7, 8, 9, 11, 12, 14];
+  const BODY = "#3a3d42", TRAY = "#26282c", KEY_W = "#d9dadc", KEY_B = "#c9cacd", KNOB = "#1f2124", BTNC = "#2e3135",
+        LABEL = "#e8e8ea";
+  if (!document.getElementById("fm1panel-css")) {
+    const st = document.createElement("style");
+    st.id = "fm1panel-css";
+    st.textContent = PANEL_CSS;
+    document.head.prepend(st);
+  }
+  function el(tag, attrs, parent = svg) {
+    const e = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+    parent.appendChild(e);
+    return e;
+  }
+  function text(parent, x, y, s, size, fill = LABEL, weight = 600) {
+    const t = el("text", { x, y, "text-anchor": "middle", "font-family": "'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif",
+                           "font-size": size, "font-weight": weight, fill, "letter-spacing": ".05em", class: "btn",
+                           "pointer-events": "none" }, parent);
+    t.textContent = s;
+    return t;
+  }
+  el("rect", { x: 4, y: 4, width: 992, height: 632, rx: 44, fill: BODY });
+  const knobs = {}, byRole = [];
+  function knob(x, y, r, label, role, name) {
+    const g = el("g", { class: "ctl knob" });
+    el("circle", { cx: x, cy: y, r: r + 5, fill: TRAY }, g);
+    const ring = el("circle", { cx: x, cy: y, r: r + 9, class: "ring", fill: "none", opacity: 0 }, g);
+    el("circle", { cx: x, cy: y, r, fill: KNOB, stroke: "#44474c", "stroke-width": 2, class: "knobface" }, g);
+    const ind = el("line", { x1: x, y1: y - r + 5, x2: x, y2: y - r + 15, stroke: LABEL, "stroke-width": 3, "stroke-linecap": "round" }, g);
+    text(g, x, y - r - 12, label, 17);
+    el("circle", { cx: x, cy: y, r: r + 14, fill: "transparent" }, g);           // (the knob's target: a finger's size)
+    const k = { g, ind, ring, x, y, r, angle: 0, role, label, name: name || label };
+    knobs[label] = k;
+    if (typeof role === "number") byRole[role] = k;
+    return k;
+  }
+  knob(105, 100, 24, "MASTER", "master");
+  knob(215, 100, 24, "SELECT", PANEL_ENC.SELECT);
+  knob(105, 205, 24, "PRESETS", PANEL_ENC.PRESETS);
+  knob(215, 205, 24, "ALGORITHM", PANEL_ENC.ALGORITHM);
+  for (let i = 0; i < 4; i++) knob(610 + i * 104, 100, 22, `KNOB${i + 1}`, PANEL_ENC[`KNOB${i + 1}`], `KNOB ${i + 1}`);
+
+  const buttons = [], buttonsByLabel = {};
+  function button(x, y, w, h, label, two) {
+    const g = el("g", { class: "ctl" });
+    el("rect", { x, y, width: w, height: h, rx: 9, fill: BTNC, stroke: "#4a4d52", "stroke-width": 1.5, class: "btnface" }, g);
+    if (two) { text(g, x + w / 2, y + h / 2 - 1, label, 12); text(g, x + w / 2, y + h / 2 + 12, two, 12); }
+    else text(g, x + w / 2, y + h / 2 + 5, label, 15);
+    const b = { g, bit: PANEL_BTN[label], label: two ? `${label} ${two}` : label,
+                name: { "OCT-": "OCT minus", "OCT+": "OCT plus" }[label] || label };
+    buttons[b.bit] = buttonsByLabel[label] = b;
+  }
+  el("rect", { x: 58, y: 258, width: 210, height: 58, rx: 14, fill: TRAY });
+  button(72, 268, 82, 38, "OCT-"); button(170, 268, 82, 38, "OCT+");
+  el("rect", { x: 300, y: 44, width: 236, height: 236, rx: 26, fill: "#111214" });
+  el("rect", { x: 568, y: 160, width: 400, height: 140, rx: 18, fill: TRAY });
+  for (let i = 0; i < 6; i++) button(582 + i * 63, 174, 54, 48, PANEL_ROW1[i]);          // row by row: the reading order
+  for (let i = 0; i < 6; i++) button(582 + i * 63, 236, 54, 48, PANEL_ROW2[i], PANEL_ROW2[i] === "PLAY" ? "STOP" : undefined);
+
+  const keys = [];
+  (function keybed(x0, y0, w, h) {
+    el("rect", { x: x0, y: y0, width: w, height: h, rx: 18, fill: TRAY });
+    const pitch = (w - 24) / 16, kw = pitch * 0.78;
+    BLACK_AFTER.forEach((a, k) => {                                                   // the black keys: the upper row
+      const g = el("g", { class: "ctl" });
+      el("rect", { x: x0 + 12 + (a + 1) * pitch - kw / 2, y: y0 + h * 0.06, width: kw, height: h * 0.33, rx: kw / 2, fill: KEY_B,
+                   class: "keyface black" }, g);
+      keys[PANEL_BLACK_K[k]] = { g, name: `Black key ${k + 1}` };
+    });
+    for (let i = 0; i < 16; i++) {
+      const g = el("g", { class: "ctl" });
+      el("rect", { x: x0 + 12 + i * pitch + (pitch - kw) / 2, y: y0 + h * 0.43, width: kw, height: h * 0.52, rx: kw / 2, fill: KEY_W,
+                   class: "keyface white" }, g);
+      keys[PANEL_WHITE_K[i]] = { g, name: `White key ${i + 1}` };
+    }
+  })(36, 340, 928, 270);
+
+  function lights(b, k, db = 0, dk = 0) {
+    for (const x of buttons) {
+      if (!x) continue;
+      const lit = !!(b & (1 << x.bit));
+      x.g.classList.toggle("lit", lit);
+      x.g.classList.toggle("dim", !lit && !!(db & (1 << x.bit)));
+    }
+    keys.forEach((x, i) => {
+      const lit = !!(k & (1 << i));
+      x.g.classList.toggle("lit", lit);
+      x.g.classList.toggle("dim", !lit && !!(dk & (1 << i)));
+    });
+  }
+  return { knobs, byRole, buttons, buttonsByLabel, keys, lights, el, text };
+}
+
+const BTN = PANEL_BTN, ENC = PANEL_ENC, WHITE_K = PANEL_WHITE_K, BLACK_K = PANEL_BLACK_K, ROW1 = PANEL_ROW1, ROW2 = PANEL_ROW2;
+const STORE_KEY = "terykons-emu-store", PREFS_KEY = "terykons-emu-prefs";
+const $ = (id) => document.getElementById(id);
+const prefs = (() => { try { return JSON.parse(localStorage.getItem(PREFS_KEY) || "{}"); } catch { return {}; } })();
+const savePrefs = () => { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch { /* private window */ } };
+
+// ---------------------------------------------------------------- the panel (a picture: aria-hidden)
+const svg = $("panel"), panel = fm1Panel(svg);
+const knobs = panel.knobs, buttons = panel.buttonsByLabel, keys = panel.keys;
+
+// ---------------------------------------------------------------- the controls
+// The drawing is only a picture (pointer-events: none). Each control gets an invisible HTML target over it,
+// which is also what the keyboard and a screen reader use: browsers (iOS Safari above all) honour touch-action
+// and touchstart on HTML elements but not on SVG ones, so the controls keep their touches while a finger
+// anywhere else on the device scrolls the page natively.
+const controls = $("controls");
+function group(label) {
+  const d = document.createElement("div");
+  d.setAttribute("role", "group");
+  d.setAttribute("aria-label", label);
+  controls.appendChild(d);
+  return d;
+}
+function hit(c, parent, attrs, cls) {
+  const b = c.g.getBBox(), d = document.createElement("div");
+  d.className = "hit" + (cls ? " " + cls : "");
+  Object.assign(d.style, { left: `${b.x / 10}%`, top: `${b.y / 6.4}%`, width: `${b.width / 10}%`, height: `${b.height / 6.4}%` });
+  d.tabIndex = 0;
+  for (const [k, v] of Object.entries(attrs)) if (v != null) d.setAttribute(k, v);
+  if (attrs["aria-description"]) d.title = attrs["aria-description"];
+  d.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false });
+  // a click focuses the control (without the ring), so the panel's keyboard shortcuts follow the mouse
+  d.addEventListener("pointerdown", () => d.focus({ preventScroll: true }));
+  parent.appendChild(d);
+  c.hit = d;
+}
+const gKnobs = group("Knobs"), gButtons = group("Buttons"), gBlack = group("Black keys"), gWhite = group("White keys");
+let master = 2800;
+const masterPct = () => Math.round(master * 100 / 4096);
+for (const [label, k] of Object.entries(knobs)) {
+  if (k.role === "master")      // the volume has a value: a slider
+    hit(k, gKnobs, { role: "slider", "aria-label": "MASTER", "aria-description": "Volume", "aria-orientation": "vertical",
+                     "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": masterPct(), "aria-valuetext": `${masterPct()} percent` }, "knob");
+  else                          // an endless encoder has none: the screen says what it changed
+    hit(k, gKnobs, { role: "button", "aria-label": k.name,
+                     "aria-description": "Turn it with the arrow keys, Page Up and Page Down for big steps" }, "knob");
+}
+for (const lbl of ["OCT-", "OCT+", ...ROW1, ...ROW2])
+  hit(buttons[lbl], gButtons, { role: "button", "aria-label": buttons[lbl].name, "aria-pressed": "false"});
+BLACK_K.forEach((n) => hit(keys[n], gBlack, { role: "button", "aria-label": keys[n].name, "aria-pressed": "false" }));
+WHITE_K.forEach((n) => hit(keys[n], gWhite, { role: "button", "aria-label": keys[n].name, "aria-pressed": "false" }));
+
+// ---------------------------------------------------------------- state and input
+let node = null, gain = null, btnMask = 0, keyMask = 0, latched = 0, keyLatched = 0;   // latched: held down until pressed again
+const btnHeldBy = new Map(), keyHeldBy = new Map();      // pointer / key id -> bit
+function send(m) { if (node) node.port.postMessage(m); }
+/* the session as the host simulator's script (base/host/plat_host.c): waits in the device's ms, keys and buttons as
+ * they went down and up, encoders as turned, the share of this computer's time as comments; copied to the clipboard */
+function sessionScript(m) {
+  const BTN = ["FX", "SEL", "ENV", "LFO", "EDIT", "GLO", "HOME", "SAVE", "ARP", "SEQ", "PLAY", "REC", "OCT-", "OCT+"];
+  const ENC = ["SELECT", "ALGO", "PRESET", "K1", "K2", "K3", "K4"];
+  const out = ["# TERYKONS emulator session, " + new Date().toISOString() + ", " + navigator.userAgent];
+  let t = 0, keys = 0, btn = 0;
+  for (const [at, kind, v] of m.log) {
+    if (at > t) { out.push(`wait ${at - t}`); t = at; }
+    if (kind === "k") {
+      for (let k = 0; k < 32; k++) if (((keys ^ v) >>> k) & 1) out.push(`key ${k} ${(v >>> k) & 1 ? "down" : "up"}`);
+      keys = v;
+    } else if (kind === "b") {
+      for (let b = 0; b < BTN.length; b++) if (((btn ^ v) >>> b) & 1) out.push(`${(v >>> b) & 1 ? "press" : "release"} ${BTN[b]}`);
+      btn = v;
+    } else if (kind === "e") out.push(`spin ${ENC[v[0]] || v[0]} ${v[1]}`);
+    else if (kind === "m") out.push(`master ${v}`);
+    else if (kind === "l") out.push(`# load ${v}%`);
+  }
+  if (m.now > t) out.push(`wait ${m.now - t}`);
+  const text = out.join("\n") + "\n";
+  const done = (how) => { $("session").textContent = how; setTimeout(() => { $("session").textContent = "Copy session"; }, 2500); };
+  navigator.clipboard.writeText(text).then(() => done("Copied"), () => {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.rows = 8; ta.style.width = "100%";
+    $("session").after(ta); ta.select(); done("Select and copy below");
+  });
+}
+function syncButtons() {
+  let m = latched;
+  for (const b of btnHeldBy.values()) m |= 1 << b;
+  if (m !== btnMask) { btnMask = m; send({ type: "buttons", mask: m }); }
+  for (const b of Object.values(buttons)) {
+    b.g.classList.toggle("held", !!(m & (1 << b.bit)));
+    b.g.classList.toggle("latched", !!(latched & (1 << b.bit)));
+    b.hit.classList.toggle("latched", !!(latched & (1 << b.bit)));
+    const pressed = m & (1 << b.bit) ? "true" : "false";
+    if (b.hit.getAttribute("aria-pressed") !== pressed) b.hit.setAttribute("aria-pressed", pressed);
+  }
+}
+function syncKeys() {
+  let m = keyLatched;
+  for (const k of keyHeldBy.values()) m |= 1 << k;
+  if (m !== keyMask) { keyMask = m; send({ type: "keys", mask: m }); }
+  keys.forEach((k, i) => {
+    k.g.classList.toggle("held", !!(m & (1 << i)));
+    k.g.classList.toggle("latched", !!(keyLatched & (1 << i)));
+    const pressed = m & (1 << i) ? "true" : "false";
+    if (k.hit && k.hit.getAttribute("aria-pressed") !== pressed) k.hit.setAttribute("aria-pressed", pressed);
+  });
+}
+
+for (const b of Object.values(buttons)) {
+  b.hit.addEventListener("contextmenu", (e) => e.preventDefault());
+  b.hit.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    if (e.shiftKey || e.button === 2) { latched ^= 1 << b.bit; syncButtons(); return; }
+    if (latched & (1 << b.bit)) { latched &= ~(1 << b.bit); syncButtons(); return; }
+    b.hit.setPointerCapture(e.pointerId);
+    btnHeldBy.set("p" + e.pointerId, b.bit);
+    syncButtons();
+  });
+}
+keys.forEach((k, i) => {
+  k.hit.addEventListener("contextmenu", (e) => e.preventDefault());
+  k.hit.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    // Shift-click or right-click holds a key down until it is clicked again: chords with a mouse
+    if (e.shiftKey || e.button === 2) { keyLatched ^= 1 << i; syncKeys(); return; }
+    if (keyLatched & (1 << i)) { keyLatched &= ~(1 << i); syncKeys(); return; }
+    k.hit.setPointerCapture(e.pointerId);
+    keyHeldBy.set("p" + e.pointerId, i);
+    syncKeys();
+  });
+  // the strum plate: a finger that went down on a key moves the held key as it slides, over the black keys and the
+  // white (a glissando)
+  k.hit.addEventListener("pointermove", (e) => {
+    const id = "p" + e.pointerId;
+    if (!keyHeldBy.has(id)) return;
+    for (const b of BLACK_K) {                     // the black keys first: the white keys' 40 px reach up among them
+      const r = keys[b].hit.getBoundingClientRect();
+      if (e.clientX >= r.left && e.clientX < r.right && e.clientY >= r.top && e.clientY < r.bottom) {
+        if (keyHeldBy.get(id) !== b) { keyHeldBy.set(id, b); syncKeys(); }
+        return;
+      }
+    }
+    for (const w of WHITE_K) {
+      const r = keys[w].hit.getBoundingClientRect();
+      if (e.clientX >= r.left && e.clientX < r.right && e.clientY >= r.top - 40 && e.clientY < r.bottom + 40) {
+        if (keyHeldBy.get(id) !== w) { keyHeldBy.set(id, w); syncKeys(); }
+        return;
+      }
+    }
+  });
+});
+function pointerUp(e) {
+  const id = "p" + e.pointerId;
+  if (btnHeldBy.delete(id)) syncButtons();
+  if (keyHeldBy.delete(id)) syncKeys();
+}
+const device = $("device");
+device.addEventListener("pointerup", pointerUp);
+device.addEventListener("pointercancel", pointerUp);
+device.addEventListener("lostpointercapture", pointerUp);
+
+function drawKnob(k) {
+  k.ind.setAttribute("transform", `rotate(${k.angle} ${k.x} ${k.y})`);
+}
+function turn(k, n) {
+  if (!n) return;
+  if (k.role === "master") {
+    master = Math.max(0, Math.min(4096, master + n * 64));
+    k.angle = -135 + 270 * master / 4096;
+    k.hit.setAttribute("aria-valuenow", masterPct());
+    k.hit.setAttribute("aria-valuetext", `${masterPct()} percent`);
+    send({ type: "master", value: master });
+  } else {
+    k.angle = (k.angle + n * 18) % 360;
+    send({ type: "enc", role: k.role, n });
+  }
+  drawKnob(k);
+}
+for (const k of Object.values(knobs)) {
+  if (k.role === "master") { k.angle = -135 + 270 * master / 4096; drawKnob(k); }
+  let drag = null, wheel = 0;
+  k.hit.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    k.hit.setPointerCapture(e.pointerId);
+    drag = { y: e.clientY, acc: 0 };
+  });
+  k.hit.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    drag.acc += drag.y - e.clientY;
+    drag.y = e.clientY;
+    const step = k.role === "master" ? 3 : 7;
+    const n = Math.trunc(drag.acc / step);
+    if (n) { drag.acc -= n * step; turn(k, n); }
+  });
+  const end = () => { drag = null; };
+  k.hit.addEventListener("pointerup", end);
+  k.hit.addEventListener("pointercancel", end);
+  k.hit.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const dy = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
+    if (Math.abs(dy) >= 50) { turn(k, dy < 0 ? 1 : -1); wheel = 0; return; }   // a mouse wheel notch: one detent
+    wheel -= dy;                                                                   // a trackpad: by distance
+    const n = Math.trunc(wheel / 25);
+    if (n) { wheel -= n * 25; turn(k, n); }
+  }, { passive: false });
+  k.hit.addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const big = k.role === "master" ? 8 : 5;
+    const n = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: big, PageDown: -big }[e.key];
+    if (n) turn(k, n);
+    else if (k.role === "master" && (e.key === "Home" || e.key === "End")) turn(k, e.key === "End" ? 64 : -64);
+    else return;
+    e.preventDefault(); e.stopPropagation();
+  });
+}
+
+// a press from the keyboard lasts at least 50 ms: the firmware reads the buttons every 16 ms, and a quick tap must
+// not fall between two reads
+const downAt = new Map();
+function holdDown(id, kind, v) {
+  downAt.set(id, performance.now());
+  if (kind === "btn") { btnHeldBy.set(id, v); syncButtons(); } else { keyHeldBy.set(id, v); syncKeys(); }
+}
+function letGo(id) {
+  if (!btnHeldBy.has(id) && !keyHeldBy.has(id)) return;
+  const at = downAt.get(id), go = () => {
+    if (downAt.get(id) !== at) return;                // pressed again meanwhile
+    downAt.delete(id);
+    if (btnHeldBy.delete(id)) syncButtons();
+    if (keyHeldBy.delete(id)) syncKeys();
+  };
+  const wait = 50 - (performance.now() - (at ?? 0));
+  if (wait > 0) setTimeout(go, wait); else go();
+}
+// the keyboard on a focused button or key: Space or Enter holds it down while held; Shift+Enter keeps it down.
+// A screen reader's "activate" is a click with no pointer and no key before it: a short press
+for (const [c, kind] of [...Object.values(buttons).map((b) => [b, "btn"]), ...keys.map((k, i) => [k, i])]) {
+  c.hit.addEventListener("pointerdown", () => { c.pointerAt = performance.now(); });
+  c.hit.addEventListener("click", (e) => {
+    if (!node || performance.now() - (c.pointerAt || -1e9) < 2000) return;
+    if (kind === "btn" && latched & (1 << c.bit)) { latched &= ~(1 << c.bit); syncButtons(); return; }
+    if (kind !== "btn" && keyLatched & (1 << kind)) { keyLatched &= ~(1 << kind); syncKeys(); return; }
+    holdDown("t", kind === "btn" ? "btn" : "key", kind === "btn" ? c.bit : kind);
+    setTimeout(() => letGo("t"), 80);
+  });
+  c.hit.addEventListener("keydown", (e) => {
+    if ((e.key !== " " && e.key !== "Enter") || e.metaKey || e.ctrlKey || e.altKey) return;
+    e.preventDefault(); e.stopPropagation();
+    if (e.repeat || !node) return;
+    if (kind === "btn" && e.key === "Enter" && e.shiftKey) { latched ^= 1 << c.bit; syncButtons(); return; }
+    if (kind !== "btn" && e.key === "Enter" && e.shiftKey) { keyLatched ^= 1 << kind; syncKeys(); return; }
+    if (kind === "btn") {
+      if (latched & (1 << c.bit)) { latched &= ~(1 << c.bit); syncButtons(); return; }
+      holdDown("f" + e.key, "btn", c.bit);
+    } else {
+      if (keyLatched & (1 << kind)) { keyLatched &= ~(1 << kind); syncKeys(); return; }
+      holdDown("f" + e.key, "key", kind);
+    }
+  });
+  c.hit.addEventListener("keyup", (e) => letGo("f" + e.key));
+  c.hit.addEventListener("blur", () => {
+    let b = false, k = false;
+    for (const id of ["f ", "fEnter"]) { b = btnHeldBy.delete(id) || b; k = keyHeldBy.delete(id) || k; }
+    if (b) syncButtons();
+    if (k) syncKeys();
+  });
+}
+
+// shortcuts: single letters, only while the panel has focus, and they can be turned off
+const KEYMAP = {};
+"qwertyui".split("").forEach((c, i) => KEYMAP["Key" + c.toUpperCase()] = { key: WHITE_K[i] });
+"asdfghjk".split("").forEach((c, i) => KEYMAP["Key" + c.toUpperCase()] = { key: WHITE_K[8 + i] });
+"1234567890".split("").forEach((c, i) => KEYMAP["Digit" + c] = { key: BLACK_K[i] });
+KEYMAP.Minus = { key: BLACK_K[10] };
+Object.assign(KEYMAP, { KeyP: { btn: BTN.PLAY }, KeyO: { btn: BTN.REC }, Escape: { btn: BTN.HOME }, KeyZ: { btn: BTN["OCT-"] }, KeyX: { btn: BTN["OCT+"] } });
+const shortcuts = $("shortcuts");
+if (prefs.shortcuts === false) shortcuts.checked = false;
+shortcuts.addEventListener("change", () => { prefs.shortcuts = shortcuts.checked; savePrefs(); });
+controls.addEventListener("keydown", (e) => {
+  if (!node || !shortcuts.checked || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.code === "ArrowUp" || e.code === "ArrowDown") { turn(knobs.SELECT, e.code === "ArrowUp" ? 1 : -1); e.preventDefault(); return; }
+  const m = KEYMAP[e.code];
+  if (!m) return;
+  e.preventDefault();
+  if (e.repeat) return;
+  if (m.key !== undefined) holdDown("k" + e.code, "key", m.key);
+  else holdDown("k" + e.code, "btn", m.btn);
+});
+addEventListener("keyup", (e) => letGo("k" + e.code));
+function letGoKeys() {
+  for (const id of [...btnHeldBy.keys()]) if (id[0] === "k" || id[0] === "f") btnHeldBy.delete(id);
+  for (const id of [...keyHeldBy.keys()]) if (id[0] === "k" || id[0] === "f") keyHeldBy.delete(id);
+  syncButtons(); syncKeys();
+}
+addEventListener("blur", letGoKeys);
+controls.addEventListener("focusout", (e) => { if (!controls.contains(e.relatedTarget)) letGoKeys(); });
+
+// ---------------------------------------------------------------- screen and lights
+// The LCD's 240 x 240 picture is drawn into a hidden canvas, then into the visible one enlarged by a whole number
+// with no blending (every LCD pixel the same size), just past the size it is shown at in device pixels; the browser
+// blends that down to the screen. A plain stretch to a size that is not a multiple of 240 makes some pixel columns
+// wider than others.
+const screenEl = $("screen"), ctx = screenEl.getContext("2d");
+const lcd = document.createElement("canvas");
+lcd.width = lcd.height = 240;
+const lctx = lcd.getContext("2d"), img = lctx.createImageData(240, 240);
+function blitScreen() {
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(lcd, 0, 0, screenEl.width, screenEl.height);
+}
+function fitScreen() {
+  const px = screenEl.getBoundingClientRect().width * (window.devicePixelRatio || 1);
+  const n = 240 * Math.max(1, Math.ceil(px / 240 - 0.001));
+  if (screenEl.width !== n) { screenEl.width = screenEl.height = n; blitScreen(); }
+}
+new ResizeObserver(fitScreen).observe(screenEl);
+matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`).addEventListener("change", fitScreen);   // another display
+function drawScreen(fb) {
+  const d = img.data;
+  for (let i = 0; i < 240 * 240; i++) {
+    const v = fb[i], p = ((v >> 8) | (v << 8)) & 0xFFFF;
+    d[i * 4] = ((p >> 11) & 31) * 255 / 31;
+    d[i * 4 + 1] = ((p >> 5) & 63) * 255 / 63;
+    d[i * 4 + 2] = (p & 31) * 255 / 31;
+    d[i * 4 + 3] = 255;
+  }
+  lctx.putImageData(img, 0, 0);
+  blitScreen();
+}
+// a light's state in the control's name: "lit", or "blinking" when it changed three times in the last 2 s (PLAY
+// while the rhythm runs; a key pressed and let go is not blinking); the white keys light as their strings ring, which the ear says better
+function lightName(c, lit, now) {
+  if (c.wasLit === undefined) c.wasLit = lit;
+  if (lit !== c.wasLit) { c.wasLit = lit; c.changes = [...(c.changes || []).filter((t) => now - t < 2000), now]; }
+  const recent = (c.changes || []).filter((t) => now - t < 2000).length;
+  const state = recent >= 3 ? "blinking" : lit ? "lit" : "";
+  if (state !== c.light) { c.light = state; c.hit.setAttribute("aria-label", c.name + (state ? `, ${state}` : "")); }
+}
+function drawLights(b, k, db = 0, dk = 0) {
+  const now = performance.now();
+  panel.lights(b, k, db, dk);
+  for (const x of Object.values(buttons)) lightName(x, !!(b & (1 << x.bit)), now);
+  BLACK_K.forEach((i) => lightName(keys[i], !!(k & (1 << i)), now));
+}
+
+// ---------------------------------------------------------------- the screen in words (fm1-reader)
+// The firmware tells a reader what its screen shows (fm1-reader's PROTOCOL.md: SysEx F0 7D 53 52 cmd ... F7). Here
+// the reader is this page: HELLO every 2 s through the emulator (web_sysex), SAY frames back (web_said_buf), put in
+// words with fm1-reader's words.js and the app's words file, then read by the computer's screen reader (a live region)
+// or by the built-in voice (tts.js, eSpeak NG).
+const SR_HELLO = [0x7d, 0x53, 0x52, 1, 1], SR_BYE = [0x7d, 0x53, 0x52, 2], SR_WHERE = [0x7d, 0x53, 0x52, 3];
+const speakMode = () => document.querySelector('input[name="speak"]:checked').value;
+if (prefs.speakOpen) $("speak").open = true;
+$("speak").addEventListener("toggle", () => { prefs.speakOpen = $("speak").open; savePrefs(); });
+if (["sr", "voice", "off"].includes(prefs.speak)) document.querySelector(`input[name="speak"][value="${prefs.speak}"]`).checked = true;
+let helloTimer = null, heard = false, said = false, words = [], wordsReady = null, chain = Promise.resolve();
+let spoken = (s) => s, tts = null, ttsReady = null, last = null, liveFlip = false, keeping = 0;
+const wordsLib = Promise.reject().then((m) => { spoken = m.spoken; return m; }).catch(() => null);
+function sysex(bytes) { send({ type: "sysex", bytes }); }
+function readerOn() {
+  if (!node || helloTimer || speakMode() === "off") return;
+  heard = said = false;
+  sysex(SR_HELLO);
+  helloTimer = setInterval(() => sysex(SR_HELLO), 2000);
+}
+function readerOff() {
+  if (!helloTimer) return;
+  clearInterval(helloTimer);
+  helloTimer = null;
+  sysex(SR_BYE);
+  $("where").disabled = $("again").disabled = true;
+  $("said").textContent = "";
+}
+// the words file: the one the firmware names, from this site (../words/, the same file the link points at)
+async function loadWords(link) {
+  const file = (link.match(/[^/]+\.json$/) || [""])[0];
+  const lib = await wordsLib;
+  if (!lib || !file) return [];
+  for (const url of [`../words/${file}`, link]) {
+    try {
+      const r = await fetch(url);
+      if (r.ok) return lib.wordsOf(await r.json());
+    } catch { /* offline, or not published yet: the next */ }
+  }
+  return [];
+}
+function speak(text, now, keep) {
+  last = { text, now, keep };
+  $("said").textContent = text;
+  $("again").disabled = false;
+  if (speakMode() === "voice") {
+    if (!tts) return;
+    const p = tts.speak(text, { interrupt: now && !keeping });
+    if (keep) { keeping++; p.then(() => keeping--); }
+  } else if (speakMode() === "sr") {
+    // the same words twice in a row are not read again by some screen readers: alternate the text
+    liveFlip = !liveFlip;
+    (now || keep ? $("live-a") : $("live-p")).textContent = text + (liveFlip ? "" : " ");
+  }
+}
+function onSaid(bytes) {
+  for (let i = 0; i < bytes.length; i++) {
+    if (bytes[i] !== 0xf0) continue;
+    const end = bytes.indexOf(0xf7, i);
+    if (end < 0) break;
+    const f = bytes.subarray(i + 1, end);
+    i = end;
+    if (f[0] !== 0x7d || f[1] !== 0x53 || f[2] !== 0x52) continue;
+    const str = (d) => String.fromCharCode(...d.filter((b) => b < 128));
+    if (f[3] === 1 && !heard) {                                     // HELLO: the name, and the words file's link
+      heard = true;
+      const [name, link = ""] = str(f.subarray(5)).split("\0");
+      wordsReady = loadWords(link).then((w) => { words = w; });
+      $("where").disabled = false;
+      // the first HELLO brings the whole screen by itself; if it doesn't come, ask for it
+      setTimeout(() => { if (!said && helloTimer) sysex(SR_WHERE); }, 400);
+    } else if (f[3] === 16) {                                       // SAY: flags, the screen's text
+      said = true;
+      const flags = f[4], screen = str(f.subarray(5));
+      chain = chain.then(() => wordsReady).then(() => speak(spoken(screen, words), !!(flags & 1), !!(flags & 2)));
+    }
+  }
+}
+async function voiceOn() {
+  if (!ttsReady) ttsReady = import("./reader/tts.js").then((m) => m.createTTS()).then((t) => (tts = t))
+    .catch(() => { showAlert("The built-in voice could not start in this browser. Choose System screen reader."); ttsReady = null; });
+  const t = await ttsReady;
+  if (t) t.unlock();
+}
+document.querySelectorAll('input[name="speak"]').forEach((r) => r.addEventListener("change", () => {
+  prefs.speak = speakMode(); savePrefs();
+  if (tts && speakMode() !== "voice") tts.stop();
+  if (speakMode() === "voice") voiceOn().then(() => tts && tts.speak("Voice on"));
+  if (speakMode() === "off") readerOff(); else readerOn();
+}));
+$("where").addEventListener("click", () => sysex(SR_WHERE));
+$("again").addEventListener("click", () => last && speak(last.text, true, last.keep));
+
+// ---------------------------------------------------------------- storage
+function loadStore() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"), out = {};
+    for (const [o, b64] of Object.entries(raw)) out[o] = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)).buffer;
+    return out;
+  } catch { return {}; }
+}
+function saveStore(store) {
+  try {
+    const raw = {};
+    for (const [o, u8] of Object.entries(store)) { let s = ""; for (const c of u8) s += String.fromCharCode(c); raw[o] = btoa(s); }
+    localStorage.setItem(STORE_KEY, JSON.stringify(raw));
+  } catch { /* storage unavailable: this session only */ }
+}
+
+// ---------------------------------------------------------------- switching on
+const status = $("status"), cpu = $("cpu");
+let appPart = null;
+function showAlert(t) { $("alert").textContent = t; }
+async function switchOn() {
+  const go = $("go");
+  go.disabled = true;
+  go.textContent = "Starting…";
+  status.textContent = "Starting…";
+  try {
+    const ac = new AudioContext({ sampleRate: 44100, latencyHint: "interactive" });
+    if (speakMode() === "voice") voiceOn();
+    const [wasm] = await Promise.all([fetch("app.wasm").then((r) => { if (!r.ok) throw new Error(`app.wasm: ${r.status}`); return r.arrayBuffer(); }),
+                                      ac.audioWorklet.addModule("app_worklet.js").catch(() => {})
+                                        .then(() => ac.audioWorklet.addModule("worklet.js"))]);
+    node = new AudioWorkletNode(ac, "fm1", { numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2] });
+    gain = ac.createGain();
+    gain.gain.value = $("mute").getAttribute("aria-pressed") === "true" ? 0 : 1;
+    node.connect(gain).connect(ac.destination);
+    const ready = new Promise((res) => {
+      node.port.onmessage = (e) => {
+        const m = e.data;
+        if (m.type === "ready") res();
+        else if (m.type === "frame") {
+          if (m.fb) drawScreen(m.fb);
+          drawLights(m.buttons, m.keys, m.dimButtons, m.dimKeys);
+          if (m.backlight !== undefined) {           // plat_backlight: the screen as dim as the FM-1's (0 .. 16)
+            const f = m.backlight >= 16 ? "" : `brightness(${(m.backlight / 16).toFixed(3)})`;
+            if (screenEl.style.filter !== f) screenEl.style.filter = f;
+          }
+          if (m.dimOp !== undefined) document.documentElement.style.setProperty("--dimop", m.dimOp);   // APP_DIM_LEVELS
+          if (m.said) onSaid(m.said);
+          window.emuLast = m;
+          if (m.load !== undefined) cpu.textContent = `TERYKONS uses ${m.load}% of this computer's time`;
+          if (m.store) saveStore(m.store);
+        } else if (m.type === "log") {
+          sessionScript(m);
+        } else if (m.type === "app" && appPart && appPart.message) appPart.message(m);
+      };
+    });
+    // the app's own part of the page (APP_DIR/web/emu/app.js), if it has one: attach({ node, ac, status }), and
+    // message(m) for the worklet's { type: "app" } messages
+    appPart = await import("./app.js").catch(() => null);
+    if (appPart && appPart.attach) appPart.attach({ node, ac, status: (t) => showAlert(t) });
+    node.port.postMessage({ type: "load", wasm, store: loadStore(), master }, [wasm]);
+    await ready;
+    await ac.resume();
+    $("start").hidden = true;
+    controls.inert = false;
+    status.textContent = ac.sampleRate === 44100 ? "On." : `On (the browser runs audio at ${ac.sampleRate} Hz).`;
+    syncButtons(); syncKeys();
+    readerOn();
+    knobs.MASTER.hit.focus();                  // the switch is gone: on to the panel
+  } catch (err) {
+    node = null;
+    go.disabled = false;
+    go.textContent = "Switch on";
+    status.textContent = "Off.";
+    showAlert("Could not start: " + (err && err.message || err) + ". Chrome, Edge, Firefox and Safari should all work.");
+  }
+}
+$("go").addEventListener("click", switchOn);
+$("mute").addEventListener("click", () => {
+  const on = $("mute").getAttribute("aria-pressed") !== "true";
+  $("mute").setAttribute("aria-pressed", on ? "true" : "false");
+  if (gain) gain.gain.value = on ? 0 : 1;
+});
+$("session").addEventListener("click", () => send({ type: "log" }));
+$("reset").addEventListener("click", () => {
+  if ($("reset").dataset.armed) {
+    try { localStorage.removeItem(STORE_KEY); } catch {}
+    location.reload();
+  } else {
+    $("reset").dataset.armed = "1";
+    $("reset").textContent = "Press again to forget everything";
+  }
+});
+</script>
+<div id="tk-foot" data-tk><template shadowrootmode="open"><style>/* SPDX-License-Identifier: MPL-2.0 */
+/* The header, the footer and the buttons: of every page, and by themselves inside the tool pages (a shadow tree). In px: a
+   tool page has a font size of its own. No width here holds a word: a longer language makes a taller line, not a cut one. */
+:root, :host {
+  --coal: #0b0a0c; --seam: #131116; --rock: #1b181d; --rock2: #26222a; --line: #3d363b; --edge: #f3e4c6; --cream: #f8edd6; --text: #ddd3c1; --dim: #aaa091;
+  --amber: #ffab2e; --ember: #ff7a3d; --night: #2b3e50; --ink: #1c1206; --good: #63d08c; --bad: #ff8f80;
+  --head: 'Barlow Semi Condensed', 'Head Meter', 'Fira Sans Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif; --body: 'Barlow', 'Body Meter', 'Fira Sans', system-ui, sans-serif;
+}
+:host { all: initial; display: block; }
+.tk-bar, .tk-foot { font: 400 17px/1.5 var(--body); color: var(--text); -webkit-text-size-adjust: 100%; }
+.tk-bar *, .tk-foot * { box-sizing: border-box; }
+.tk-bar ul, .tk-foot ul { list-style: none; margin: 0; padding: 0; }
+.tk-bar a, .tk-foot a { color: inherit; text-decoration: none; }
+.tk-bar button { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; cursor: pointer; }
+.tk-bar .wrap, .tk-foot .wrap, .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+.ic { width: 20px; height: 20px; flex: none; vertical-align: -4px; }
+.tk-bar :focus-visible, .tk-foot :focus-visible, .btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 8px; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 60; background: var(--amber); color: var(--ink); padding: 12px 18px; border-radius: 10px; font: 700 17px/1.2 var(--body); }
+.skip:focus { top: 12px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 10px 24px; border-radius: 14px; font: 700 18px/1.2 var(--head); letter-spacing: .01em;
+  text-align: center; text-decoration: none; cursor: pointer; border: 2px solid var(--edge); color: var(--cream); background: transparent; transition: background .15s, color .15s, transform .1s; }
+.btn:hover { background: var(--edge); color: var(--ink); }
+.btn:active { transform: translateY(1px); }
+.btn.go, .tk-bar a.btn.go { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+.btn.go:hover { background: #ffc164; border-color: #ffc164; }
+.btn.small { min-height: 44px; padding: 6px 18px; font-size: 17px; border-radius: 12px; }
+
+.tk-bar { position: sticky; top: 0; z-index: 50; background: rgba(11, 10, 12, .94); border-bottom: 1px solid var(--line); }
+.tk-bar > .wrap { display: flex; align-items: center; gap: clamp(10px, 2vw, 28px); min-height: 68px; }
+.tk-bar .brand { display: flex; align-items: center; gap: 12px; min-height: 44px; font: 700 21px/1 var(--head); letter-spacing: .09em; color: var(--cream); }
+/* the logo's second line, as wide as the first */
+.tk-bar .brand small { display: block; margin-top: .33em; font-size: .715em; font-weight: 600; letter-spacing: .15em; white-space: nowrap; color: var(--dim); }
+.tk-bar .brand small b { color: var(--amber); }
+.mark { flex: none; }
+.tk-bar .groups { display: flex; flex-wrap: wrap; gap: 2px; }
+.tk-bar .grp { position: relative; }
+.tk-bar .grp > button { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 6px 12px; border-radius: 10px; font-weight: 600; }
+.tk-bar .grp > button .ic, .langbtn .ic { width: 16px; height: 16px; transition: transform .15s; }
+.tk-bar .grp.on > button { color: var(--amber); }
+.tk-bar .grp > button:hover, .langbtn:hover { background: var(--rock); }
+.tk-bar .open > button .ic { transform: rotate(180deg); }
+.tk-bar .grp > ul { display: none; position: absolute; left: 0; top: calc(100% + 6px); min-width: 280px; padding: 8px; background: var(--rock); border: 2px solid var(--edge); border-radius: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, .6); }
+.tk-bar .open > ul { display: block; }
+.tk-bar .grp li a, .tk-bar .later { display: block; padding: 9px 14px; border-radius: 11px; font-weight: 600; color: var(--cream); }
+.tk-bar .grp li a:hover { background: var(--rock2); }
+.tk-bar .grp li a[aria-current] { color: var(--amber); }
+.tk-bar .grp small { display: block; font-size: 15px; font-weight: 400; line-height: 1.35; color: var(--dim); }
+.tk-bar .later { color: var(--dim); }
+.later i { font: 600 13px/1 var(--head); font-style: normal; letter-spacing: .03em; padding: 3px 8px; margin-left: 6px; border-radius: 99px; border: 1px solid var(--dim); color: var(--dim); white-space: nowrap; }
+.tk-bar .end { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+/* Instagram: beside the languages, and on a phone in the menu that opens */
+.tk-bar .ig { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border-radius: 10px; color: var(--cream); }
+.tk-bar .ig:hover { background: var(--rock); color: var(--amber); }
+.tk-bar .ig .ic { width: 24px; height: 24px; }
+.tk-bar .menu .ig { display: none; }
+.tk-bar .lang { position: relative; }
+.langs { display: flex; gap: 0; }
+.tk-bar .langs a, .tk-bar .langs button { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 44px; min-height: 44px; padding: 4px 9px; border-radius: 10px; font: 600 16px/1 var(--head); letter-spacing: .04em; color: var(--dim); }
+.tk-bar .langs a:not([aria-current]):hover, .tk-bar .langs button:not([aria-current]):hover { color: var(--cream); background: var(--rock); }
+.tk-bar .langs [aria-current] { color: var(--ink); background: var(--edge); }
+.tk-bar .langs b, .brand b, .who b { font-weight: inherit; color: inherit; }
+.langs span { display: none; }
+.langbtn { display: none; align-items: center; gap: 4px; min-width: 44px; min-height: 44px; padding: 4px 10px !important; border-radius: 10px; font: 700 16px/1 var(--head) !important; letter-spacing: .04em; }
+.burger { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 10px; }
+.burger .ic { width: 26px; height: 26px; }
+.burger .ic + .ic { display: none; }
+.sheet .burger .ic { display: none; }
+.sheet .burger .ic + .ic { display: block; }
+
+/* the languages as a list that opens: on narrower windows, and everywhere once there are more than five */
+@media (max-width: 1200px) {
+  .langbtn { display: flex; }
+  .tk-bar .lang .langs { display: none; }
+  .tk-bar .lang.open .langs { display: block; position: absolute; right: 0; top: calc(100% + 6px); min-width: 210px; padding: 8px; background: var(--rock); border: 2px solid var(--edge); border-radius: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, .6); }
+  .tk-bar .lang .langs a, .tk-bar .lang .langs button { justify-content: flex-start; width: 100%; min-height: 48px; padding: 6px 14px; }
+  .tk-bar .lang .langs span { display: block; font: 400 17px/1.2 var(--body); letter-spacing: 0; }
+}
+@media (min-width: 961px) and (max-width: 1080px) { .tk-bar > .wrap { gap: 10px; padding: 0 20px; } .tk-bar .groups { gap: 0; } .tk-bar .grp > button { padding: 6px 7px; gap: 2px; } .tk-bar .end { gap: 4px; } .tk-bar .btn.small { padding: 6px 13px; } }
+@media (max-width: 960px) {
+  .tk-bar > .wrap { min-height: 60px; }
+  .burger { display: flex; }
+  .tk-bar .menu { display: none; }
+  .tk-bar.sheet .menu { display: block; position: fixed; left: 0; right: 0; top: 61px; bottom: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--coal); padding: 10px clamp(12px, 4vw, 40px) 60px; }
+  .tk-bar .groups { display: block; }
+  .tk-bar .grp { border-bottom: 1px solid var(--line); }
+  .tk-bar .grp > button { width: 100%; justify-content: space-between; min-height: 60px; padding: 8px 10px; font: 700 23px/1.2 var(--head); color: var(--cream); }
+  .tk-bar .grp > button .ic { width: 22px; height: 22px; }
+  .tk-bar .grp > ul { position: static; border: 0; box-shadow: none; background: none; padding: 0 0 12px; min-width: 0; }
+  .tk-bar .grp li a, .tk-bar .later { padding: 10px; font-size: 18px; }
+}
+@media (max-width: 960px) { .tk-bar .brand span { display: inline; } }
+@media (max-width: 540px) { .tk-bar .end .ig { display: none; } .tk-bar .menu .ig { display: flex; justify-content: flex-start; gap: 12px; min-height: 60px; padding: 8px 10px; font-weight: 600; font-size: 18px; } }
+@media (max-width: 460px) { .tk-bar .end { gap: 4px; } .tk-bar .brand span { font-size: 18px; } .tk-bar .brand { gap: 8px; } .tk-bar .btn.small { padding: 6px 13px; } .tk-bar .mark { width: 40px; height: 20px; } }
+@media (max-width: 400px) { .tk-bar .brand .mark { display: none; } }
+
+.tk-foot { background: var(--seam); border-top: 1px solid var(--line); padding: 52px 0 34px; font-size: 16px; }
+.tk-foot .cols { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 34px 26px; }
+.tk-foot h2 { margin: 0 0 8px; font: 700 17px/1.3 var(--head); color: var(--cream); }
+.tk-foot .who b { display: block; margin: 12px 0 6px; font: 700 21px/1 var(--head); letter-spacing: .09em; color: var(--cream); }
+.tk-foot p { margin: 0; color: var(--dim); }
+.tk-foot .cols li a, .tk-foot .later { display: block; padding: 9px 0; min-height: 44px; color: var(--text); }
+.tk-foot .later { color: var(--dim); }
+.tk-foot li a:hover { color: var(--amber); }
+.tk-foot .last { display: flex; flex-wrap: wrap; gap: 0 26px; margin: 34px 0 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+.tk-foot .last li { min-height: 44px; display: flex; align-items: center; }
+.tk-foot .last li[hidden] { display: none; }
+.tk-foot .last a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.tk-foot .marks { font-size: 15px; max-width: 90ch; }
+@media (max-width: 900px) { .tk-foot .cols { grid-template-columns: 1fr 1fr; } .tk-foot .who { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .tk-bar *, .btn { transition: none !important; } }
+@media print { .tk-bar, .tk-foot { display: none; } }
+</style><footer class="tk-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div class="who"><svg class="mark" width="52" height="26" viewBox="16 44 208 102" aria-hidden="true"><rect x="16" y="44" width="208" height="102" rx="14" fill="#faf4e8"/><polygon points="81,134 83,130 85,127 86,123 88,120 90,116 92,112 93,99 95,99 97,99 99,97 100,94 102,90 104,86 106,82 108,78 109,75 111,71 113,67 115,63 116,62 118,62 120,62 122,62 124,62 125,63 127,67 129,71 131,75 132,78 134,82 136,86 138,90 140,94 141,97 143,99 145,99 147,99 148,112 150,116 152,120 154,123 155,127 157,130 159,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M111 75L88 133" stroke="#565255"/><path d="M115 67L104 133" stroke="#565255"/><path d="M125 67L136 133" stroke="#565255"/><path d="M129 75L152 133" stroke="#565255"/><polygon points="52,134 54,131 55,129 57,126 59,124 60,121 62,118 63,109 65,109 67,109 68,107 70,104 72,102 73,99 75,96 77,93 78,91 80,88 81,85 83,82 85,81 86,81 88,81 90,81 91,81 93,82 95,85 96,88 98,91 99,93 101,96 103,99 104,102 106,104 108,107 109,109 111,109 113,109 114,118 116,121 117,124 119,126 121,129 122,131 124,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M80 92L58 133" stroke="#565255"/><path d="M83 86L73 133" stroke="#565255"/><path d="M93 86L103 133" stroke="#565255"/><path d="M96 92L118 133" stroke="#565255"/><polygon points="115,134 117,132 118,129 120,127 121,124 123,122 125,119 126,111 128,111 129,111 131,109 132,106 134,104 136,101 137,99 139,96 140,93 142,91 144,88 145,86 147,85 148,85 150,85 152,85 153,85 155,86 156,88 158,91 160,93 161,96 163,99 164,101 166,104 168,106 169,109 171,111 172,111 174,111 175,119 177,122 179,124 180,127 182,129 183,132 185,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M142 95L121 133" stroke="#565255"/><path d="M145 90L136 133" stroke="#565255"/><path d="M155 90L164 133" stroke="#565255"/><path d="M158 95L179 133" stroke="#565255"/><polygon points="28,134 29,132 31,131 32,129 34,127 35,125 37,123 38,118 40,118 41,118 43,116 44,114 45,112 47,111 48,109 50,107 51,105 53,103 54,101 56,99 57,99 59,99 60,99 61,99 63,99 64,99 66,101 67,103 69,105 70,107 72,109 73,111 75,112 76,114 77,116 79,118 80,118 82,118 83,123 85,125 86,127 88,129 89,131 91,132 92,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M53 107L34 133" stroke="#565255"/><path d="M56 103L47 133" stroke="#565255"/><path d="M64 103L73 133" stroke="#565255"/><path d="M67 107L86 133" stroke="#565255"/><polygon points="146,134 147,132 149,131 150,129 152,128 153,126 155,124 156,120 158,120 159,120 161,118 162,116 163,115 165,113 166,111 168,110 169,108 171,106 172,105 174,103 175,102 177,102 178,102 179,102 181,102 182,103 184,105 185,106 187,108 188,110 190,111 191,113 193,115 194,116 195,118 197,120 198,120 200,120 201,124 203,126 204,128 206,129 207,131 209,132 210,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M171 110L152 133" stroke="#565255"/><path d="M174 107L165 133" stroke="#565255"/><path d="M182 107L191 133" stroke="#565255"/><path d="M185 110L204 133" stroke="#565255"/><rect x="30" y="134" width="180" height="2" fill="#242028"/></svg><b>TERYKONS</b><p><span data-s="foot.line">Open firmware for the M-VAVE FM-1</span><br>1.9.1 · GPL-3.0-only</p></div>
+      <div><h2><span data-s="nav.instrument">Instrument</span></h2><ul><li><a href="../en/features/" data-h="features/"><span data-s="nav.features">Features</span></a></li><li><a href="../en/engines/" data-h="engines/"><span data-s="nav.engines">Engines</span></a></li><li><a href="../en/live/" data-h="live/"><span data-s="nav.live">LIVE</span></a></li><li><a href="../en/song/" data-h="song/"><span data-s="nav.song">Song Mode</span></a></li><li><a href="../en/link/" data-h="link/"><span data-s="nav.link">Ableton Link</span></a></li><li><a href="../en/usb/" data-h="usb/"><span data-s="nav.usb">USB audio</span></a></li></ul></div><div><h2><span data-s="nav.listen">Music</span></h2><ul><li><a href="../en/music/" data-h="music/"><span data-s="nav.music">Demos</span></a></li><li><a href="../en/visuals/" data-h="visuals/"><span data-s="nav.visuals">Visuals</span></a></li><li><a href="../en/packs/" data-h="packs/"><span data-s="nav.packs">Factory packs</span></a></li><li><a href="../en/story/" data-h="story/"><span data-s="nav.story">Towns you can hear</span></a></li></ul></div><div><h2><span data-s="nav.learn">Learn</span></h2><ul><li><a href="../en/docs/" data-h="docs/"><span data-s="nav.docs">Documentation</span></a></li><li><a href="../en/guide/" data-h="guide/"><span data-s="nav.guide">Interactive guide</span></a></li><li><a href="../en/academy/" data-h="academy/"><span data-s="nav.academy">Academy</span></a></li><li><a href="../en/changelog/" data-h="changelog/"><span data-s="nav.changelog">Changelog</span></a></li></ul></div><div><h2><span data-s="nav.tools">Apps</span></h2><ul><li><a href="../install/" data-h="?"><span data-s="nav.install">Install</span></a></li><li><a href="../emu/" data-h="?"><span data-s="nav.emu">Emulator</span></a></li><li><a href="../companion/" data-h="?"><span data-s="nav.companion">Companion</span></a></li><li><a href="../wifi/" data-h="?"><span data-s="nav.wifi">Wi-Fi</span></a></li></ul></div>
+    </div>
+    <ul class="last">
+      <li><span data-s="foot.by">By</span>&nbsp;GRAVCODE</li>
+      <li><a href="https://github.com/gravkode/gravkode-fm1"><span data-s="foot.source">Source</span></a></li>
+      <li><a href="https://www.instagram.com/gravcode_">Instagram</a></li>
+      
+      <li><a href="../manual/" data-h="manual"><span data-s="foot.manual">The manual on one page</span></a></li>
+      <li><a href="../en/#credits" data-h="#credits"><span data-s="foot.licence">Licences and credits</span></a></li>
+      <li id="tk-analytics-li" hidden><a href="#" id="tk-analytics" role="button"><span data-s="foot.analytics">Analytics</span></a></li>
+    </ul>
+    <p class="marks"><span data-s="foot.marks">M-VAVE and FM-1 belong to their owners. Ableton and Link are trademarks of Ableton AG. Terykons is not affiliated with M-VAVE, Mutable Instruments or Ableton.</span></p>
+  </div>
+</footer>
+</template></div>
+<script>TKL.head(document.getElementById("tk-foot"))</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<!-- The lesson bridge's demonstration (bridge.js; docs/audit/web.md, part 3): a lesson's text on the left, the emulator on
+     the right, each step done when the emulator's FM-1 says so. In a site it is lesson/demo.html, beside emu/ and
+     companion/. Not a lesson yet: the Academy's pages are to be made from data. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lesson bridge · Terykons</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root { --bg: #050608; --card: #0d1016; --line: #262c37; --text: #eef1f5; --muted: #9aa3b1; --teal: #1ec4aa; --mark: #ffd23f; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.6 "Barlow", system-ui, sans-serif; }
+main { display: grid; grid-template-columns: minmax(280px, 24rem) minmax(0, 1fr); gap: 32px; max-width: 1280px; margin: 0 auto; padding: 32px 20px; align-items: start; }
+@media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px 12px; } .fm1 { order: -1; } }
+h1 { font: 700 34px/1.1 "Barlow Semi Condensed", sans-serif; margin: 0 0 8px; }
+p { margin: 0 0 16px; color: var(--muted); }
+ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+li { display: grid; grid-template-columns: 32px 1fr; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--muted); }
+li::before { content: attr(data-n); width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font: 700 15px/1 "Barlow Semi Condensed", sans-serif; }
+li[aria-current] { border-color: var(--mark); color: var(--text); }
+li.done::before { content: "✓"; background: var(--teal); color: #032019; border-color: var(--teal); }
+b { color: var(--text); }
+button { font: 700 17px/1 "Barlow Semi Condensed", sans-serif; min-height: 48px; padding: 0 22px; border: 0; border-radius: 12px; background: var(--teal); color: #032019; cursor: pointer; margin: 0 0 20px; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+iframe { display: block; width: 100%; min-height: 380px; border: 0; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h1>The first beat</h1>
+    <p>Follow the yellow ring. A step is ticked when the FM-1 has done it.</p>
+    <button type="button" id="start">Start the lesson</button>
+    <ol id="steps"></ol>
+    <p id="now" role="status" style="margin-top:16px"></p>
+  </section>
+  <section class="fm1"><iframe id="fm1" title="FM-1 emulator" allow="autoplay; midi"></iframe></section>
+</main>
+<script type="module">
+import { Lesson } from "./bridge.js";
+
+/* a lesson as data: its text, the control to show, when it is done */
+const STEPS = [
+  { text: "Press <b>PLAY</b>. The first pattern starts.", show: ["PLAY"], until: { playing: true } },
+  { text: "Press <b>PLAY</b> again to stop it.", show: ["PLAY"], until: { playing: false } },
+  { text: "Press <b>SEL</b>: the mixer opens.", show: ["SEL"], until: { page: "MIXER" } },
+];
+const $ = (id) => document.getElementById(id);
+const list = $("steps"), fm1 = window.lesson = new Lesson($("fm1"));
+STEPS.forEach((s, i) => { const li = document.createElement("li"), t = document.createElement("span"); li.dataset.n = i + 1; t.innerHTML = s.text; li.append(t); list.append(li); });
+
+$("start").addEventListener("click", async () => {
+  $("start").disabled = true;
+  await fm1.start();
+  for (const [i, s] of STEPS.entries()) {
+    const li = list.children[i];
+    li.setAttribute("aria-current", "step");
+    fm1.highlight(...s.show);
+    $("now").textContent = `Step ${i + 1} of ${STEPS.length}.`;
+    await fm1.waitFor(s.until);
+    li.removeAttribute("aria-current");
+    li.classList.add("done");
+  }
+  fm1.highlight();
+  $("now").textContent = "Done.";
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terykons: firmware libre para el sintetizador M-VAVE FM-1</title>
+<meta name="description" content="Firmware libre que hace del M-VAVE FM-1 una groovebox de ocho pistas: 24 motores de síntesis, secuenciador con locks, canciones, audio USB y Ableton Link.">
+<meta name="author" content="GRAVCODE">
+<meta name="theme-color" content="#0b0a0c">
+<link rel="canonical" href="https://gravkode.github.io/gravkode-fm1/es/">
+<link rel="alternate" hreflang="uk" href="https://gravkode.github.io/gravkode-fm1/">
+<link rel="alternate" hreflang="en" href="https://gravkode.github.io/gravkode-fm1/en/">
+<link rel="alternate" hreflang="ru" href="https://gravkode.github.io/gravkode-fm1/ru/">
+<link rel="alternate" hreflang="es" href="https://gravkode.github.io/gravkode-fm1/es/">
+<link rel="alternate" hreflang="x-default" href="https://gravkode.github.io/gravkode-fm1/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Terykons">
+<meta property="og:title" content="Terykons: firmware libre para el sintetizador M-VAVE FM-1">
+<meta property="og:description" content="Firmware libre que hace del M-VAVE FM-1 una groovebox de ocho pistas: 24 motores de síntesis, secuenciador con locks, canciones, audio USB y Ableton Link.">
+<meta property="og:url" content="https://gravkode.github.io/gravkode-fm1/es/">
+<meta property="og:image" content="https://gravkode.github.io/gravkode-fm1/assets/img/card.png">
+<meta property="og:image:width" content="240">
+<meta property="og:image:height" content="240">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gravkode.github.io/gravkode-fm1/es/","url":"https://gravkode.github.io/gravkode-fm1/es/","name":"Terykons","description":"Firmware libre que hace del M-VAVE FM-1 una groovebox de ocho pistas: 24 motores de síntesis, secuenciador con locks, canciones, audio USB y Ableton Link.","inLanguage":"es","isPartOf":{"@id":"https://gravkode.github.io/gravkode-fm1/#site"},"publisher":{"@id":"https://gravkode.github.io/gravkode-fm1/#gravcode"},"dateModified":"2026-12-26","about":{"@id":"https://gravkode.github.io/gravkode-fm1/#terykons"}},{"@type":"WebSite","@id":"https://gravkode.github.io/gravkode-fm1/#site","name":"Terykons","url":"https://gravkode.github.io/gravkode-fm1/","inLanguage":["uk","en","ru","es"],"publisher":{"@id":"https://gravkode.github.io/gravkode-fm1/#gravcode"}},{"@type":"Organization","@id":"https://gravkode.github.io/gravkode-fm1/#gravcode","name":"GRAVCODE","url":"https://gravkode.github.io/gravkode-fm1/","logo":"https://gravkode.github.io/gravkode-fm1/assets/icon.svg","sameAs":["https://github.com/gravkode","https://www.instagram.com/gravcode_"]},{"@type":"SoftwareApplication","@id":"https://gravkode.github.io/gravkode-fm1/#terykons","name":"Terykons","description":"Firmware libre que hace del M-VAVE FM-1 una groovebox de ocho pistas: 24 motores de síntesis, secuenciador con locks, canciones, audio USB y Ableton Link.","url":"https://gravkode.github.io/gravkode-fm1/es/","applicationCategory":"MultimediaApplication","applicationSubCategory":"Synthesizer firmware","operatingSystem":"M-VAVE FM-1","softwareVersion":"1.9.1","dateModified":"2026-12-26","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://www.gnu.org/licenses/gpl-3.0.html","downloadUrl":"https://gravkode.github.io/gravkode-fm1/install/","releaseNotes":"https://gravkode.github.io/gravkode-fm1/es/changelog/","softwareHelp":{"@type":"WebPage","url":"https://gravkode.github.io/gravkode-fm1/es/docs/"},"sameAs":"https://github.com/gravkode/gravkode-fm1","image":"https://gravkode.github.io/gravkode-fm1/assets/img/card.png","author":{"@id":"https://gravkode.github.io/gravkode-fm1/#gravcode"}}]}</script>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/BarlowSemiCondensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../assets/site.css?2395ea8d">
+
+</head>
+<body class="p-home">
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="tk-bar">
+  <div class="wrap">
+    <a class="brand" href="../es/" aria-current="page" aria-label="TERYKONS by GRAVCODE"><svg class="mark" width="52" height="26" viewBox="16 44 208 102" aria-hidden="true"><rect x="16" y="44" width="208" height="102" rx="14" fill="#faf4e8"/><polygon points="81,134 83,130 85,127 86,123 88,120 90,116 92,112 93,99 95,99 97,99 99,97 100,94 102,90 104,86 106,82 108,78 109,75 111,71 113,67 115,63 116,62 118,62 120,62 122,62 124,62 125,63 127,67 129,71 131,75 132,78 134,82 136,86 138,90 140,94 141,97 143,99 145,99 147,99 148,112 150,116 152,120 154,123 155,127 157,130 159,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M111 75L88 133" stroke="#565255"/><path d="M115 67L104 133" stroke="#565255"/><path d="M125 67L136 133" stroke="#565255"/><path d="M129 75L152 133" stroke="#565255"/><polygon points="52,134 54,131 55,129 57,126 59,124 60,121 62,118 63,109 65,109 67,109 68,107 70,104 72,102 73,99 75,96 77,93 78,91 80,88 81,85 83,82 85,81 86,81 88,81 90,81 91,81 93,82 95,85 96,88 98,91 99,93 101,96 103,99 104,102 106,104 108,107 109,109 111,109 113,109 114,118 116,121 117,124 119,126 121,129 122,131 124,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M80 92L58 133" stroke="#565255"/><path d="M83 86L73 133" stroke="#565255"/><path d="M93 86L103 133" stroke="#565255"/><path d="M96 92L118 133" stroke="#565255"/><polygon points="115,134 117,132 118,129 120,127 121,124 123,122 125,119 126,111 128,111 129,111 131,109 132,106 134,104 136,101 137,99 139,96 140,93 142,91 144,88 145,86 147,85 148,85 150,85 152,85 153,85 155,86 156,88 158,91 160,93 161,96 163,99 164,101 166,104 168,106 169,109 171,111 172,111 174,111 175,119 177,122 179,124 180,127 182,129 183,132 185,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M142 95L121 133" stroke="#565255"/><path d="M145 90L136 133" stroke="#565255"/><path d="M155 90L164 133" stroke="#565255"/><path d="M158 95L179 133" stroke="#565255"/><polygon points="28,134 29,132 31,131 32,129 34,127 35,125 37,123 38,118 40,118 41,118 43,116 44,114 45,112 47,111 48,109 50,107 51,105 53,103 54,101 56,99 57,99 59,99 60,99 61,99 63,99 64,99 66,101 67,103 69,105 70,107 72,109 73,111 75,112 76,114 77,116 79,118 80,118 82,118 83,123 85,125 86,127 88,129 89,131 91,132 92,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M53 107L34 133" stroke="#565255"/><path d="M56 103L47 133" stroke="#565255"/><path d="M64 103L73 133" stroke="#565255"/><path d="M67 107L86 133" stroke="#565255"/><polygon points="146,134 147,132 149,131 150,129 152,128 153,126 155,124 156,120 158,120 159,120 161,118 162,116 163,115 165,113 166,111 168,110 169,108 171,106 172,105 174,103 175,102 177,102 178,102 179,102 181,102 182,103 184,105 185,106 187,108 188,110 190,111 191,113 193,115 194,116 195,118 197,120 198,120 200,120 201,124 203,126 204,128 206,129 207,131 209,132 210,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M171 110L152 133" stroke="#565255"/><path d="M174 107L165 133" stroke="#565255"/><path d="M182 107L191 133" stroke="#565255"/><path d="M185 110L204 133" stroke="#565255"/><rect x="30" y="134" width="180" height="2" fill="#242028"/></svg><span>TERYKONS<small>by <b>GRAVCODE</b></small></span></a>
+    <nav class="menu" id="tk-menu" aria-label="Menú"><ul class="groups"><li class="grp"><button type="button" aria-expanded="false" aria-controls="tk-m-instrument">Instrumento<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="tk-m-instrument"><li><a href="../es/features/">Funciones<small>Lo que hace un FM-1 con Terykons</small></a></li><li><a href="../es/engines/">Motores<small>24 para sintes, 6 para percusión</small></a></li><li><a href="../es/live/">LIVE<small>Morphing, macros, grupos de mute</small></a></li><li><a href="../es/song/">Song Mode<small>Una canción hecha de patrones</small></a></li><li><a href="../es/link/">Ableton Link<small>Un mismo tempo con Live y el móvil</small></a></li><li><a href="../es/usb/">Audio USB<small>Diez canales hacia el DAW</small></a></li></ul></li><li class="grp"><button type="button" aria-expanded="false" aria-controls="tk-m-listen">Música<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="tk-m-listen"><li><a href="../es/music/">Demos<small>Seis estilos, cada uno con demo y canción</small></a></li><li><a href="../es/visuals/">Visuales<small>Escenas para un proyector, al son del FM-1</small></a></li><li><a href="../es/packs/">Bancos de fábrica<small>216 sonidos en cuatro bancos</small></a></li><li><a href="../es/story/">Ciudades que suenan<small>Toretsk y los nombres de los sonidos</small></a></li></ul></li><li class="grp"><button type="button" aria-expanded="false" aria-controls="tk-m-learn">Aprender<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="tk-m-learn"><li><a href="../es/docs/">Documentación<small>Manuales, PDF, búsqueda</small></a></li><li><a href="../es/guide/">Guía interactiva<small>Panel, sonido, secuenciador</small></a></li><li><a href="../es/academy/">Academia<small>Lecciones en el emulador</small></a></li><li><a href="../es/changelog/">Cambios<small>Todas las versiones en breve</small></a></li></ul></li><li class="grp"><button type="button" aria-expanded="false" aria-controls="tk-m-tools">Aplicaciones<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="tk-m-tools"><li><a href="../install/?lang=es">Instalación<small>Desde el navegador</small></a></li><li><a href="../emu/?lang=es">Emulador<small>Un FM-1 en una pestaña</small></a></li><li><a href="../companion/?lang=es">Companion<small>Copia de patrones y sonidos</small></a></li><li><a href="../wifi/?lang=es">Wi-Fi<small>Dale una red al FM-1</small></a></li></ul></li></ul><a class="ig" href="https://www.instagram.com/gravcode_"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram @gravcode_</a></nav>
+    <div class="end">
+      <a class="ig" href="https://www.instagram.com/gravcode_" aria-label="Instagram @gravcode_"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      <div class="lang"><button type="button" class="langbtn" aria-expanded="false" aria-controls="tk-langs" aria-label="Idioma"><span class="now">ES</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="langs" id="tk-langs"><li><a href="../" lang="uk" hreflang="uk" data-lang="uk"><b>UA</b><span>Українська</span></a></li><li><a href="../en/" lang="en" hreflang="en" data-lang="en"><b>EN</b><span>English</span></a></li><li><a href="../ru/" lang="ru" hreflang="ru" data-lang="ru"><b>RU</b><span>Русский</span></a></li><li><a href="../es/" lang="es" hreflang="es" data-lang="es" aria-current="true"><b>ES</b><span>Español</span></a></li></ul></div>
+      <a class="btn small go" href="../install/?lang=es">Instalar</a>
+      <button type="button" class="burger" aria-expanded="false" aria-controls="tk-menu" aria-label="Menú"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div id="tk-also" class="also" hidden></div>
+<script>/* A page in another language than the reader's: said on top, in theirs, with the way there. Never a redirect. The language is
+   the one chosen before (terykons-lang), else the browser's first that the site has; "stay here" is kept. Runs before the page
+   is painted, so nothing jumps. A: { code: [address, text, open, stay] }, H: this page's language */
+(function (A, H) {
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  var l = get('terykons-lang'), n = navigator.languages || [navigator.language || ''], i;
+  if (!l) for (i = 0; i < n.length && !l; i++) { var c = String(n[i]).toLowerCase().split('-')[0]; if (c === H || A[c]) l = c; }
+  if (!l || l === H || !A[l] || get('terykons-lang-stay') === H + l) return;
+  var b = document.getElementById('tk-also'), a = A[l], p = document.createElement('p'), go = document.createElement('a'), no = document.createElement('button');
+  b.lang = l; p.textContent = a[1];
+  go.href = a[0] + location.hash; go.textContent = a[2]; go.setAttribute('data-lang', l);
+  no.type = 'button'; no.textContent = a[3];
+  no.onclick = function () { b.hidden = true; try { localStorage.setItem('terykons-lang-stay', H + l); } catch (e) {} };
+  b.append(p, go, no); b.hidden = false;
+})({"uk": ["../", "Ця сторінка є українською.", "Читати українською", "Лишитися тут"], "en": ["../en/", "This page is also in English.", "Read it in English", "Stay here"], "ru": ["../ru/", "Эта страница есть на русском.", "Читать по-русски", "Остаться здесь"]}, "es");</script>
+<main id="main">
+<section class="hero" id="top">
+  <canvas id="ridge" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>Una groovebox dentro de tu <span class="nb">FM-1</span></h1>
+    <p class="lead">Terykons es un firmware libre y gratuito para el <span class="nb">M-VAVE</span> <span class="nb">FM-1</span>. Ocho pistas, secuenciador, efectos y canciones enteras en el propio instrumento, sin ordenador.</p>
+    <p class="acts"><a class="btn go" href="../install/?lang=es"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Instalar</a> <a class="btn" href="../emu/?lang=es"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Probar en el navegador</a></p>
+    <p class="st-from"><a href="../es/story/">Soy de Toretsk. La historia de estos nombres<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6"/></svg></a></p>
+  </div>
+</section>
+
+<section class="sec seam tight" aria-labelledby="h-listen">
+  <div class="wrap">
+    <div class="listen">
+      <div><h2 id="h-listen">Escucha</h2><p class="dim">Seis estilos que ya vienen en el firmware. Cada uno tiene también una canción entera. <a href="../es/music/">Las canciones, por dentro</a></p></div>
+      <ul class="tapes"><li><button type="button" data-audio="../audio/techno.mp3" aria-pressed="false"><i aria-hidden="true"></i><b>Night Shift</b><span>TECHNO · 132 BPM</span></button></li><li><button type="button" data-audio="../audio/ambient.mp3" aria-pressed="false"><i aria-hidden="true"></i><b>First Light</b><span>AMBIENT · 66 BPM</span></button></li><li><button type="button" data-audio="../audio/electro.mp3" aria-pressed="false"><i aria-hidden="true"></i><b>Relay</b><span>ELECTRO · 130 BPM</span></button></li><li><button type="button" data-audio="../audio/hard-techno.mp3" aria-pressed="false"><i aria-hidden="true"></i><b>Redline</b><span>HARD TECHNO · 148 BPM</span></button></li><li><button type="button" data-audio="../audio/acid-techno.mp3" aria-pressed="false"><i aria-hidden="true"></i><b>Black Gold</b><span>ACID TECHNO · 134 BPM</span></button></li><li><button type="button" data-audio="../audio/dub-techno.mp3" aria-pressed="false"><i aria-hidden="true"></i><b>Smoulder</b><span>DUB TECHNO · 128 BPM</span></button></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec st-band" id="towns">
+  <picture><source media="(max-width: 480px)" srcset="../assets/photos/snow-tall.jpg"><img src="../assets/photos/snow.jpg" width="1920" height="1007" alt="Toretsk desde el aire: bloques vacíos bajo la nieve, escombreras blancas en el horizonte" loading=lazy decoding="async"></picture>
+  <div class="wrap">
+    <figure class="st-arms"><img src="../assets/photos/toretsk.svg" width="481" height="618" alt="El escudo de Toretsk: un campo verde, uno negro y uno rojo, sobre ellos la fresa dorada de una rozadora de carbón con un martillo y un pico, y encima una corona mural" loading=lazy decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:UKR_Toretsk_UHT.svg" rel="noopener">Escudo de Toretsk</a></figcaption></figure>
+    <div class="stack">
+      <h2>Ciudades que suenan</h2>
+      <p class="lead">Los sonidos de Terykons llevan nombres de ciudades y pueblos de la región de Donetsk. Su autor es de Toretsk, que el ejército ruso destruyó. Esta es la historia de esos nombres, con fotos.</p>
+      <p class="acts"><a class="btn" href="../es/story/">Leer la historia</a></p>
+      <p class="st-cap">Toretsk, marzo de 2025. <span class="st-by">Foto: <a href="https://armyinform.com.ua/2025/03/05/misto-ruyin-nashi-piloty-pokazaly-yak-vyglyadaye-toreczk-pislya-8-misyacziv-boyiv/" rel="noopener">100.ª Brigada Mecanizada</a>, ArmyInform, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a></span></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="inside">
+  <div class="wrap">
+    <div class="split">
+      <div class="stack">
+        <h2>24 motores para sintes, 6 para percusión</h2>
+        <p class="lead">Desde una onda analógica limpia hasta FM al estilo DX, cuerdas, granos y una voz que dice palabras. Son los motores de Mutable Instruments Plaits en un aparato de bolsillo.</p>
+        <p>Alrededor de cada uno: envolvente, LFO, filtro de seis tipos, drive, sub y unísono. Empieza con 216 sonidos de fábrica; hay 64 huecos para los tuyos.</p>
+        <p class="acts"><a class="btn" href="../es/engines/">Todos los motores</a> <a class="more" href="../es/guide/signal/">El recorrido del sonido</a></p>
+      </div>
+      <div class="vein" role="img" aria-label="Los nombres de los motores, de síntesis y de percusión"><span class="syn">WAVESHAPE</span><span class="syn">FM 2-OP</span><span class="syn">ANALOG</span><span class="syn">MODAL</span><span class="syn">GRAIN</span><span class="syn">ADDITIVE</span><span class="syn">WAVETABLE</span><span class="syn">CHORDS</span><span class="syn">SPEECH</span><span class="syn">SWARM</span><span class="syn">NOISE</span><span class="syn">PARTICLE</span><span class="syn">STRING</span><span class="syn">VA VCF</span><span class="syn">PHASE DIST</span><span class="syn">6-OP FM 1</span><span class="syn">6-OP FM 2</span><span class="syn">6-OP FM 3</span><span class="syn">TERRAIN</span><span class="syn">STRING MCH</span><span class="syn">CHIPTUNE</span><span class="drum">KICK</span><span class="drum">SNARE</span><span class="drum">HI-HAT</span><span class="drum">SYN KICK</span><span class="drum">SYN SNARE</span><span class="drum">RING HAT</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec seam">
+  <div class="wrap">
+    <div class="split flip">
+      <div class="stack">
+        <h2>Cada paso, con su propio carácter</h2>
+        <p class="lead">Mantén un paso, gira un mando y el sonido cambia solo en ese paso.</p>
+        <ul class="ticks"><li>Parameter locks: hasta 512 por patrón, con deslizamientos de uno a otro</li><li>Microtiming, ratchets de hasta ocho golpes, condiciones y probabilidad</li><li>Hasta 64 pasos, con longitud, velocidad y swing propios en cada pista</li><li>16 patrones, grabación en vivo, cadenas y deshacer</li></ul>
+        <p class="acts"><a class="btn" href="../es/guide/sequencer/">Cómo suena un paso</a></p>
+      </div>
+      <div class="shots"><span class="lcd now"><img src="../assets/screens/screen-seq-steps.png" width="240" height="240" alt="La rejilla de pasos de ocho pistas en la pantalla del FM-1" decoding="async"></span><span class="lcd now"><img src="../assets/screens/screen-lock.png" width="240" height="240" alt="Un paso con valores propios en la página OSC" decoding="async"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec fire">
+  <div class="wrap">
+    <div class="split">
+      <div class="stack">
+        <h2>LIVE: toda la mezcla en cuatro mandos</h2>
+        <p class="lead">Captura las escenas A y B, y la vagoneta lleva el sonido de una a otra.</p>
+        <p>Al lado: filtro, espacio y calor, hasta cuatro asignaciones tuyas en cada mando y cuatro grupos de mute en las teclas.</p>
+        <p class="acts"><a class="btn go" href="../es/live/">Abrir LIVE</a></p>
+      </div>
+      <div><figure class="w-morph small" data-w="morph"><svg viewBox="0 0 560 190" class="mine" aria-hidden="true"><g class="ha"><path class="hb" d="M4 150L88 47Q96 38 104 47L188 150Z"/><path class="hg" d="M92 58L54 150M101 60L124 150M97 72L87 150"/></g><g class="hb2"><path class="hb" d="M372 150L456 47Q464 38 472 47L556 150Z"/><path class="hg" d="M460 58L422 150M469 60L492 150M465 72L455 150"/></g><path class="rail" d="M60 156H500M60 164H500"/><path class="tie" d="M74 153v14"/><path class="tie" d="M100 153v14"/><path class="tie" d="M126 153v14"/><path class="tie" d="M152 153v14"/><path class="tie" d="M178 153v14"/><path class="tie" d="M204 153v14"/><path class="tie" d="M230 153v14"/><path class="tie" d="M256 153v14"/><path class="tie" d="M282 153v14"/><path class="tie" d="M308 153v14"/><path class="tie" d="M334 153v14"/><path class="tie" d="M360 153v14"/><path class="tie" d="M386 153v14"/><path class="tie" d="M412 153v14"/><path class="tie" d="M438 153v14"/><path class="tie" d="M464 153v14"/><path class="tie" d="M490 153v14"/><text x="96" y="30" class="ab">A</text><text x="464" y="30" class="ab">B</text><g class="cart" style="--x:0"><path class="load" d="M-24 -26Q-14 -42 0 -36 14 -46 25 -26z"/><path class="tub" d="M-31 -27H31L23 -7H-23z"/><circle cx="-13" cy="-2" r="7"/><circle cx="13" cy="-2" r="7"/></g></svg><label><span>MORPH: de la escena A a la B</span><input type="range" min="0" max="100" value="0" aria-describedby="mw0"></label><ul class="vals"><li><span class="nm"><i>S2 FILTER</i><b class="scr">CUTOFF</b></span><span class="lane"><i class="ab" style="left:30%"></i><i class="ab b" style="left:85%"></i><i class="now" data-a="30" data-b="85" style="left:30%"></i></span><output data-a="30" data-b="85">30</output></li><li><span class="nm"><i>FX HALL</i><b class="scr">AMOUNT</b></span><span class="lane"><i class="ab" style="left:15%"></i><i class="ab b" style="left:70%"></i><i class="now" data-a="15" data-b="70" style="left:15%"></i></span><output data-a="15" data-b="70">15</output></li><li><span class="nm"><i>MIXER S3</i><b class="scr">VOL</b></span><span class="lane"><i class="ab" style="left:0%"></i><i class="ab b" style="left:90%"></i><i class="now" data-a="0" data-b="90" style="left:0%"></i></span><output data-a="0" data-b="90">0</output></li><li><span class="nm"><i>CHARACTER S1</i><b class="scr">DRIVE</b></span><span class="lane"><i class="ab" style="left:10%"></i><i class="ab b" style="left:60%"></i><i class="now" data-a="10" data-b="60" style="left:10%"></i></span><output data-a="10" data-b="60">10</output></li></ul><figcaption id="mw0">Un ejemplo de dos escenas. Solo se mueve lo que cambia entre ellas; el resto de la mezcla lo sigues tocando como siempre.</figcaption></figure></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="split flip">
+      <div class="stack">
+        <h2>Los patrones se vuelven canción</h2>
+        <p class="lead">Song Mode tiene hasta 64 filas. Cada una es un patrón, las veces que suena y las pistas que callan en él.</p>
+        <p>Escribe las filas con las teclas blancas, o pulsa REC y toca el arreglo en vivo: el <span class="nb">FM-1</span> lo apunta.</p>
+        <p class="acts"><a class="btn" href="../es/song/">Cómo montar una canción</a></p>
+      </div>
+      <div class="shots"><span class="lcd big"><img src="../assets/screens/screen-song.png" width="240" height="240" alt="La página SONG: cuatro filas con patrones, repeticiones y mutes" loading="lazy" decoding="async"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec seam" id="usb">
+  <div class="wrap">
+    <div class="intro"><h2>Toca solo. Y toca con todos.</h2><p class="lead">Un solo cable USB lleva el sonido, el MIDI y el tempo común.</p></div>
+    <div class="cells"><article class="cell"><h3>Diez canales hacia el DAW</h3><p>La mezcla terminada y las ocho pistas por separado, a la vez y sin controladores en un Mac. El sonido del ordenador vuelve por el <span class="nb">FM-1</span>.</p><a href="../es/usb/">Audio USB</a></article><article class="cell"><h3>MIDI por tres vías</h3><p>USB y Bluetooth en ambos sentidos, y la entrada TRS. Un controlador gira los mandos y la grabación los escribe en el patrón.</p><a href="../es/docs/midi/">La tabla MIDI</a></article><article class="cell"><h3>Ableton Link</h3><p>Un tempo y un arranque comunes con Live, apps del móvil y otros <span class="nb">FM-1</span>: por cable, por tu router o en la red propia del <span class="nb">FM-1</span>.</p><a href="../es/link/">Conectar Link</a></article></div>
+  </div>
+</section>
+
+<section class="sec" id="screens">
+  <div class="wrap">
+    <div class="intro"><h2>Una pantalla donde se ve el sonido</h2><p class="lead">Imágenes reales del <span class="nb">FM-1</span>, píxel a píxel.</p></div>
+    <div class="wall"><figure><span class="lcd "><img src="../assets/screens/screen-seq.png" width="240" height="240" alt="HOME: la mina, y sus montículos crecen con las notas de las pistas" loading="lazy" decoding="async"></span><figcaption>HOME: la mina, y sus montículos crecen con las notas de las pistas</figcaption></figure><figure><span class="lcd "><img src="../assets/screens/screen-filter.png" width="240" height="240" alt="El filtro dibuja su curva" loading="lazy" decoding="async"></span><figcaption>El filtro dibuja su curva</figcaption></figure><figure><span class="lcd "><img src="../assets/screens/screen-mixer.png" width="240" height="240" alt="El mezclador muestra niveles y picos" loading="lazy" decoding="async"></span><figcaption>El mezclador muestra niveles y picos</figcaption></figure><figure><span class="lcd "><img src="../assets/screens/screen-glue.png" width="240" height="240" alt="GLUE: un compresor para toda la mezcla" loading="lazy" decoding="async"></span><figcaption>GLUE: un compresor para toda la mezcla</figcaption></figure><figure><span class="lcd "><img src="../assets/screens/screen-eq.png" width="240" height="240" alt="EQ de tres bandas" loading="lazy" decoding="async"></span><figcaption>EQ de tres bandas</figcaption></figure><figure><span class="lcd "><img src="../assets/screens/screen-fx-hall.png" width="240" height="240" alt="HALL es un lago subterráneo" loading="lazy" decoding="async"></span><figcaption>HALL es un lago subterráneo</figcaption></figure><figure><span class="lcd "><img src="../assets/screens/screen-browser.png" width="240" height="240" alt="El buscador de sonidos" loading="lazy" decoding="async"></span><figcaption>El buscador de sonidos</figcaption></figure><figure><span class="lcd "><img src="../assets/screens/screen-seq-notes.png" width="240" height="240" alt="Las notas de una pista" loading="lazy" decoding="async"></span><figcaption>Las notas de una pista</figcaption></figure><figure><span class="lcd "><img src="../assets/screens/screen-master.png" width="240" height="240" alt="MASTER: el minero y su lámpara" loading="lazy" decoding="async"></span><figcaption>MASTER: el minero y su lámpara</figcaption></figure><figure><span class="lcd "><img src="../assets/screens/screen-random.png" width="240" height="240" alt="RANDOM varía las notas tanto como lo gires" loading="lazy" decoding="async"></span><figcaption>RANDOM varía las notas tanto como lo gires</figcaption></figure><figure><span class="lcd "><img src="../assets/screens/screen-show.png" width="240" height="240" alt="Un espectáculo que sigue la música" loading="lazy" decoding="async"></span><figcaption>Un espectáculo que sigue la música</figcaption></figure><figure><span class="lcd "><img src="../assets/screens/screen-theme.png" width="240" height="240" alt="El color de la pantalla, a tu gusto" loading="lazy" decoding="async"></span><figcaption>El color de la pantalla, a tu gusto</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="sec seam" id="visuals">
+  <div class="wrap">
+    <div class="split">
+      <div class="stack">
+        <h2>Y una pantalla tan grande como una pared</h2>
+        <p class="lead">Los visuales dibujan lo que toca el <span class="nb">FM-1</span>: escombreras, una mina y polvo de carbón. Bastan un navegador y el mismo cable USB; luego, al proyector.</p>
+        <p class="acts"><a class="btn" href="../es/visuals/">Abrir los visuales</a></p>
+      </div>
+      <div class="sg-shot"><img src="../assets/stage/shaft.jpg" width="1200" height="675" alt="Vista hacia el fondo del pozo de una mina: las capas de carbón brillan en sus grietas entre vigas de acero y cables" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec rock" id="install">
+  <div class="wrap">
+    <div class="split">
+      <div class="stack">
+        <h2>Se instala desde el navegador</h2>
+        <p class="lead">Nada que descargar, nada que abrir. Si no te convence, puedes volver al firmware original de <span class="nb">M-VAVE</span>.</p>
+        <p class="acts"><a class="btn go" href="../install/?lang=es"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Instalar</a> <a class="more" href="../companion/?lang=es">¿Ya usas Terykons? Haz antes una copia</a></p>
+      </div>
+      <ol class="steps"><li>Conecta el <span class="nb">FM-1</span> al ordenador con un cable USB que lleve datos, no solo corriente.</li><li>Abre la página de instalación en Chrome o Edge y permite el MIDI.</li><li>Pulsa Instalar y no quites el cable hasta que el <span class="nb">FM-1</span> se haya reiniciado.</li></ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec seam">
+  <div class="wrap">
+    <div class="intro"><h2>Fácil de aprender</h2></div>
+    <div class="cells four"><article class="cell quiet"><h3><a href="../es/docs/">Documentación</a></h3><p>El manual, el inicio rápido y la chuleta: léelos aquí o llévate los PDF.</p></article><article class="cell quiet"><h3><a href="../es/guide/panel/">Mapa de controles</a></h3><p>Toca un botón o un mando y verás todo lo que hace.</p></article><article class="cell quiet"><h3><a href="../emu/?lang=es">Emulador</a></h3><p>El mismo firmware en una pestaña, con sonido y todos los botones.</p></article><article class="cell quiet"><h3><a href="../es/docs/faq/">Preguntas frecuentes</a></h3><p>Si es seguro, si se puede volver atrás, qué pasa con tus sonidos y patrones.</p></article></div>
+  </div>
+</section>
+
+<section class="sec" id="news">
+  <div class="wrap">
+    <div class="split top">
+      <div class="stack"><h2>Novedades</h2><p>Terykons crece deprisa. Cada versión lee los patrones, sonidos y ajustes de las anteriores.</p><p class="acts"><a class="btn" href="../es/changelog/">Todos los cambios</a> <a class="btn" href="https://github.com/gravkode/gravkode-fm1/issues">Escribir al autor</a></p></div>
+      <ol class="log"><li><b class="v">1.9.1</b><div><h3>Se instala encima de Skiff y FMini-1</h3><p>Estos dos firmwares rechazaban Terykons de la 1.6 a la 1.9: el instalador se paraba al principio y no escribía nada. El firmware vuelve a tener el tamaño que aceptan. Si el <span class="nb">FM-1</span> rechaza un archivo, la página de instalación ahora lo dice y explica qué hacer. Todo lo que tocas es igual que en la 1.9.0 y lo guardado se conserva.</p></div></li><li><b class="v">1.9.0</b><div><h3>OCT pasa las páginas</h3><p><kbd class="key">OCT-</kbd> y <kbd class="key">OCT+</kbd> recorren las páginas del sonido, <span class="scr">ENV</span>, <span class="scr">ARP</span>, <span class="scr">FX</span>, <span class="scr">GLO</span>, el mezclador y <span class="scr">LIVE</span>, atrás y adelante. Volver a pulsar el botón de la página sigue sirviendo. La octava cambia en HOME y, con <kbd class="key">EDIT</kbd> pulsado, en cualquier página. En los pasos pasan de dieciséis en dieciséis, como antes.</p></div></li><li><b class="v">1.8.0</b><div><h3>El mismo sonido, menos carga</h3><p>Las demos de fábrica ocupan de media el 64 % del procesador, en la 1.7.0 era el 70, y suenan igual bit a bit. Vuelve a haber memoria libre para las próximas versiones. <span class="scr">STRING</span>, <span class="scr">SPEECH</span> y <span class="scr">PARTICLE</span> tocan ahora dos notas a la vez entre todas las pistas. La música de fábrica se graba junto al firmware, en la misma actualización.</p></div></li><li><b class="v">1.7.0</b><div><h3>Seis estilos y GAIN</h3><p>Música nueva: seis demos y seis canciones enteras, y la página <span class="scr">DEMOS</span> carga tanto unas como otras. Cada demo tiene su set de LIVE preparado. En el sitio hay cuatro packs de música más, que se graban desde el navegador. <span class="scr">MASTER</span> estrena el mando <span class="scr">GAIN</span> y un patrón puede tener sus propios <span class="scr">MASTER</span>, <span class="scr">GLUE</span> y <span class="scr">EQ</span>. Las notas de CHIPTUNE y SPEECH ya no se quedan colgadas, y una mezcla fuerte junto con el sonido del ordenador no cruje. Ableton Live ya ve la <span class="nb">FM-1</span> en Link por el cable USB. La pantalla se dibuja más o menos el doble de rápido, y <span class="scr">PLAY</span> y las teclas responden al momento incluso con un patrón pesado. El MIDI por Bluetooth ya no espera a la pantalla.</p></div></li></ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec seam tight" id="credits">
+  <div class="wrap">
+    <div class="intro"><h2>Créditos y licencias</h2></div>
+    <div class="cred"><p>Terykons es obra de <b>GRAVCODE</b>. Instagram: <a href="https://www.instagram.com/gravcode_" rel="noopener">@gravcode_</a>.</p><p>Los motores de sonido son de Mutable Instruments Plaits; la reverb y los colores de cinta, de Mutable Instruments Beads; su biblioteca, stmlib. Todo de Émilie Gillet, con licencia MIT. <a href="https://github.com/pichenettes/eurorack" rel="noopener">Su código</a>.</p><p>Construido sobre fm1-base, de Charles Vestal, y felucca-bsp, a partir de Felucca, de Leo Kuroshita (Hügelton Instruments), MPL-2.0. Las tipografías son Barlow y, para el cirílico, Fira Sans (SIL OFL 1.1).</p><p>El <span class="nb">Wi-Fi</span> y Ableton Link son de Henri David; Link sigue el código de la biblioteca de Ableton (Copyright 2016 Ableton AG), GPL-3.0-only.</p><p>El firmware en conjunto: GPL-3.0-only; los archivos propios de Terykons: MPL-2.0. <a href="https://github.com/gravkode/gravkode-fm1" rel="noopener">Todo el código en GitHub</a>.</p></div>
+    <details class="mit"><summary>Licencia MIT de Plaits, Beads y stmlib</summary><div><pre lang="en">Copyright 2012-2021 Emilie Gillet.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+</pre></div></details>
+  </div>
+</section>
+
+</main>
+<footer class="tk-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div class="who"><svg class="mark" width="52" height="26" viewBox="16 44 208 102" aria-hidden="true"><rect x="16" y="44" width="208" height="102" rx="14" fill="#faf4e8"/><polygon points="81,134 83,130 85,127 86,123 88,120 90,116 92,112 93,99 95,99 97,99 99,97 100,94 102,90 104,86 106,82 108,78 109,75 111,71 113,67 115,63 116,62 118,62 120,62 122,62 124,62 125,63 127,67 129,71 131,75 132,78 134,82 136,86 138,90 140,94 141,97 143,99 145,99 147,99 148,112 150,116 152,120 154,123 155,127 157,130 159,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M111 75L88 133" stroke="#565255"/><path d="M115 67L104 133" stroke="#565255"/><path d="M125 67L136 133" stroke="#565255"/><path d="M129 75L152 133" stroke="#565255"/><polygon points="52,134 54,131 55,129 57,126 59,124 60,121 62,118 63,109 65,109 67,109 68,107 70,104 72,102 73,99 75,96 77,93 78,91 80,88 81,85 83,82 85,81 86,81 88,81 90,81 91,81 93,82 95,85 96,88 98,91 99,93 101,96 103,99 104,102 106,104 108,107 109,109 111,109 113,109 114,118 116,121 117,124 119,126 121,129 122,131 124,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M80 92L58 133" stroke="#565255"/><path d="M83 86L73 133" stroke="#565255"/><path d="M93 86L103 133" stroke="#565255"/><path d="M96 92L118 133" stroke="#565255"/><polygon points="115,134 117,132 118,129 120,127 121,124 123,122 125,119 126,111 128,111 129,111 131,109 132,106 134,104 136,101 137,99 139,96 140,93 142,91 144,88 145,86 147,85 148,85 150,85 152,85 153,85 155,86 156,88 158,91 160,93 161,96 163,99 164,101 166,104 168,106 169,109 171,111 172,111 174,111 175,119 177,122 179,124 180,127 182,129 183,132 185,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M142 95L121 133" stroke="#565255"/><path d="M145 90L136 133" stroke="#565255"/><path d="M155 90L164 133" stroke="#565255"/><path d="M158 95L179 133" stroke="#565255"/><polygon points="28,134 29,132 31,131 32,129 34,127 35,125 37,123 38,118 40,118 41,118 43,116 44,114 45,112 47,111 48,109 50,107 51,105 53,103 54,101 56,99 57,99 59,99 60,99 61,99 63,99 64,99 66,101 67,103 69,105 70,107 72,109 73,111 75,112 76,114 77,116 79,118 80,118 82,118 83,123 85,125 86,127 88,129 89,131 91,132 92,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M53 107L34 133" stroke="#565255"/><path d="M56 103L47 133" stroke="#565255"/><path d="M64 103L73 133" stroke="#565255"/><path d="M67 107L86 133" stroke="#565255"/><polygon points="146,134 147,132 149,131 150,129 152,128 153,126 155,124 156,120 158,120 159,120 161,118 162,116 163,115 165,113 166,111 168,110 169,108 171,106 172,105 174,103 175,102 177,102 178,102 179,102 181,102 182,103 184,105 185,106 187,108 188,110 190,111 191,113 193,115 194,116 195,118 197,120 198,120 200,120 201,124 203,126 204,128 206,129 207,131 209,132 210,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M171 110L152 133" stroke="#565255"/><path d="M174 107L165 133" stroke="#565255"/><path d="M182 107L191 133" stroke="#565255"/><path d="M185 110L204 133" stroke="#565255"/><rect x="30" y="134" width="180" height="2" fill="#242028"/></svg><b>TERYKONS</b><p>Firmware abierto para el M-VAVE FM-1<br>1.9.1 · GPL-3.0-only</p></div>
+      <div><h2>Instrumento</h2><ul><li><a href="../es/features/">Funciones</a></li><li><a href="../es/engines/">Motores</a></li><li><a href="../es/live/">LIVE</a></li><li><a href="../es/song/">Song Mode</a></li><li><a href="../es/link/">Ableton Link</a></li><li><a href="../es/usb/">Audio USB</a></li></ul></div><div><h2>Música</h2><ul><li><a href="../es/music/">Demos</a></li><li><a href="../es/visuals/">Visuales</a></li><li><a href="../es/packs/">Bancos de fábrica</a></li><li><a href="../es/story/">Ciudades que suenan</a></li></ul></div><div><h2>Aprender</h2><ul><li><a href="../es/docs/">Documentación</a></li><li><a href="../es/guide/">Guía interactiva</a></li><li><a href="../es/academy/">Academia</a></li><li><a href="../es/changelog/">Cambios</a></li></ul></div><div><h2>Aplicaciones</h2><ul><li><a href="../install/?lang=es">Instalación</a></li><li><a href="../emu/?lang=es">Emulador</a></li><li><a href="../companion/?lang=es">Companion</a></li><li><a href="../wifi/?lang=es">Wi-Fi</a></li></ul></div>
+    </div>
+    <ul class="last">
+      <li>Autor:&nbsp;GRAVCODE</li>
+      <li><a href="https://github.com/gravkode/gravkode-fm1">Código</a></li>
+      <li><a href="https://www.instagram.com/gravcode_">Instagram</a></li>
+      
+      <li><a href="../manual/">El manual en una página (en inglés)</a></li>
+      <li><a href="../es/#credits">Licencias y autores</a></li>
+      <li id="tk-analytics-li" hidden><a href="#" id="tk-analytics" role="button">Analítica</a></li>
+    </ul>
+    <p class="marks">M-VAVE y FM-1 pertenecen a sus propietarios. Ableton y Link son marcas de Ableton AG. Terykons no tiene relación con M-VAVE, Mutable Instruments ni Ableton.</p>
+  </div>
+</footer>
+
+<script src="../assets/site.js?0927fda4" defer></script>
+<script src="../assets/consent.js?ed793d4f" defer></script>
+<script src="../assets/hero.js?df40ca26" defer></script>
+<script src="../assets/widgets.js?27c62d19" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,2369 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0
+     Copyright (C) 2026 Charles Vestal
+     Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments
+     A firmware's installer page: Felucca's (by way of X0X and FoMni-1), English first. tools/make_site.py fills in
+     the firmware's name, source and credits ({{...}}) and inlines fm1pkg.js, fm1ota.js and the package's metadata. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Terykons firmware on the M-VAVE FM-1</title>
+<style>
+  /* light: the coral and the dim brown darkened just enough for 4.5:1 on the cream (and white on the coral) */
+  :root { --bg: #faf4e8; --fg: #48392f; --dim: #6e5c4b; --accent: #b84a1e; --on-accent: #fff; --bad: #a3271b; --focus: #1f6fd1; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #1c1814; --fg: #f2e8d8; --dim: #b3a28e; --accent: #f28a5a; --on-accent: #2a140a; --bad: #ff8a73; --focus: #79adff; }
+  }
+  :root[data-theme="dark"] { --bg: #1c1814; --fg: #f2e8d8; --dim: #b3a28e; --accent: #f28a5a; --on-accent: #2a140a; --bad: #ff8a73; --focus: #79adff; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 520px; margin: 0 auto; padding: 48px 16px 0; }
+  footer { max-width: 520px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 24px; font-weight: 600; margin: 0 0 24px; }
+  .lang { float: right; font-size: 13px; color: var(--dim); cursor: pointer; text-decoration: underline; background: none; padding: 4px 0; }
+  p { margin: 0 0 16px; }
+  button { font: inherit; background: var(--accent); color: var(--on-accent); border: 0; border-radius: 999px; padding: 8px 22px; cursor: pointer; }
+  button:disabled { opacity: .45; cursor: default; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  a { color: inherit; }
+  #alert { color: var(--bad); font-weight: 600; margin: 0; }
+  #alert:empty { display: none; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  #status { margin-top: 16px; min-height: 1.6em; }
+  .small { color: var(--dim); font-size: 13px; }
+  progress { width: 100%; height: 8px; margin-top: 16px; accent-color: var(--accent); }
+  pre { color: var(--dim); font-size: 12px; white-space: pre-wrap; margin-top: 16px; }
+  /* the log: its own scrolling box (an install is a few thousand lines), hidden until it has some */
+  #log { max-height: 15em; overflow-y: auto; overscroll-behavior: contain; padding: 8px 10px; border-radius: 6px;
+         border: 1px solid color-mix(in srgb, var(--dim) 35%, transparent); }
+  #log:empty { display: none; }
+  #portlist { list-style: none; padding: 0; }
+  #portlist li { display: flex; gap: 10px; align-items: center; margin: 0 0 6px; }
+  h2 { font-size: 18px; font-weight: 600; margin: 40px 0 12px; }
+  ol { margin: 0 0 16px; padding-left: 20px; }
+  textarea { width: 100%; box-sizing: border-box; font: 12px/1.4 ui-monospace, Menlo, monospace; color: var(--fg);
+             background: transparent; border: 1px solid var(--dim); border-radius: 6px; padding: 8px; }
+  input[type=file] { font: inherit; font-size: 13px; color: var(--fg); max-width: 100%; }
+  .opt { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 8px; }
+  .opt input { margin-top: 6px; accent-color: var(--accent); }
+  .backup { border: 2px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin: 0 0 16px; }
+  .backup strong { color: var(--accent); }
+  dialog { max-width: 440px; border: 0; border-radius: 12px; padding: 24px; background: var(--bg); color: var(--fg);
+           box-shadow: 0 8px 40px rgba(0, 0, 0, .35); }
+  dialog::backdrop { background: rgba(0, 0, 0, .45); }
+  dialog h2 { margin: 0 0 12px; }
+  dialog .row { display: flex; gap: 12px; justify-content: flex-end; margin: 24px 0 0; }
+  button.plain { background: none; color: var(--fg); border: 1px solid var(--dim); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+<meta name="description" content="Firmware for the M-VAVE FM-1 straight from the browser: Chrome or Edge, a USB cable and a few minutes.">
+<link rel="canonical" href="https://gravkode.github.io/gravkode-fm1/install/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Terykons">
+<meta property="og:title" content="Install Terykons firmware on the M-VAVE FM-1">
+<meta property="og:description" content="Firmware for the M-VAVE FM-1 straight from the browser: Chrome or Edge, a USB cable and a few minutes.">
+<meta property="og:url" content="https://gravkode.github.io/gravkode-fm1/install/">
+<meta property="og:image" content="https://gravkode.github.io/gravkode-fm1/assets/img/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gravkode.github.io/gravkode-fm1/install/","url":"https://gravkode.github.io/gravkode-fm1/install/","name":"Install","description":"Firmware for the M-VAVE FM-1 straight from the browser: Chrome or Edge, a USB cable and a few minutes.","inLanguage":"en","isPartOf":{"@id":"https://gravkode.github.io/gravkode-fm1/#site"},"publisher":{"@id":"https://gravkode.github.io/gravkode-fm1/#gravcode"},"dateModified":"2026-12-26","mainEntity":{"@id":"https://gravkode.github.io/gravkode-fm1/#terykons"},"breadcrumb":{"@id":"https://gravkode.github.io/gravkode-fm1/install/#way"}},{"@type":"WebSite","@id":"https://gravkode.github.io/gravkode-fm1/#site","name":"Terykons","url":"https://gravkode.github.io/gravkode-fm1/","inLanguage":["uk","en","ru","es"],"publisher":{"@id":"https://gravkode.github.io/gravkode-fm1/#gravcode"}},{"@type":"Organization","@id":"https://gravkode.github.io/gravkode-fm1/#gravcode","name":"GRAVCODE","url":"https://gravkode.github.io/gravkode-fm1/","logo":"https://gravkode.github.io/gravkode-fm1/assets/icon.svg","sameAs":["https://github.com/gravkode","https://www.instagram.com/gravcode_"]},{"@type":"SoftwareApplication","@id":"https://gravkode.github.io/gravkode-fm1/#terykons","name":"Terykons","description":"Firmware for the M-VAVE FM-1 straight from the browser: Chrome or Edge, a USB cable and a few minutes.","url":"https://gravkode.github.io/gravkode-fm1/en/","applicationCategory":"MultimediaApplication","applicationSubCategory":"Synthesizer firmware","operatingSystem":"M-VAVE FM-1","softwareVersion":"1.9.1","dateModified":"2026-12-26","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://www.gnu.org/licenses/gpl-3.0.html","downloadUrl":"https://gravkode.github.io/gravkode-fm1/install/","releaseNotes":"https://gravkode.github.io/gravkode-fm1/en/changelog/","softwareHelp":{"@type":"WebPage","url":"https://gravkode.github.io/gravkode-fm1/en/docs/"},"sameAs":"https://github.com/gravkode/gravkode-fm1","image":"https://gravkode.github.io/gravkode-fm1/assets/img/card.png","author":{"@id":"https://gravkode.github.io/gravkode-fm1/#gravcode"}},{"@type":"BreadcrumbList","@id":"https://gravkode.github.io/gravkode-fm1/install/#way","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gravkode.github.io/gravkode-fm1/en/"},{"@type":"ListItem","position":2,"name":"Install","item":"https://gravkode.github.io/gravkode-fm1/install/"}]}]}</script>
+<meta name="theme-color" content="#0b0a0c">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+/* SPDX-License-Identifier: MPL-2.0 */
+/* until the site's fonts are here: Arial brought to their width, so that nothing moves when they come (measured on the manual's text) */
+@font-face { font-family: 'Body Meter'; font-weight: 400; src: local('Arial'), local('ArialMT'), local('Liberation Sans'); size-adjust: 94%; }
+@font-face { font-family: 'Body Meter'; font-weight: 400; src: local('Arial'), local('ArialMT'), local('Liberation Sans'); size-adjust: 96%; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Body Meter'; font-weight: 600 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 90%; }
+@font-face { font-family: 'Body Meter'; font-weight: 600 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 90%; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Head Meter'; font-weight: 600 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 82%; }
+@font-face { font-family: 'Head Meter'; font-weight: 600 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 85%; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+/* the tool pages in the site's colours: put after each page's own style (three :root win over its dark one's two) */
+:root:root:root { --bg: #0b0a0c; --fg: #ddd3c1; --dim: #aaa091; --rule: #3d363b; --card: #131116; --accent: #ffab2e; --on-accent: #1c1206; --good: #63d08c; --bad: #ff8f80; --focus: #ffab2e; --teal: #ffab2e;
+  --ground: #0b0a0c; --ink: #ddd3c1; --muted: #aaa091; color-scheme: dark; }
+html { -webkit-text-size-adjust: 100%; }
+#tk-foot { display: block; margin-top: 64px; }
+.tk-framed #tk-head, .tk-framed #tk-foot { display: none; }
+#tk-head, #tk-foot { font-size: 16px; }
+/* the installer, Wi-Fi and the companion: text pages */
+body { margin: 0; padding: 0; font: 400 18px/1.62 'Barlow', 'Body Meter', 'Fira Sans', system-ui, sans-serif; overflow-wrap: break-word; }
+main { max-width: 720px; padding: clamp(28px, 5vw, 60px) clamp(18px, 4vw, 40px) 0; }
+h1, h2, h3 { font-family: 'Barlow Semi Condensed', 'Head Meter', 'Fira Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 700; color: #f8edd6; line-height: 1.12; }
+h1 { font-size: clamp(34px, 5.4vw, 54px); margin: 0 0 18px; }
+h2 { font-size: 27px; margin: 0 0 12px; }
+h3 { font-size: 18px; text-transform: none; letter-spacing: 0; }
+.small, .small button { font-size: 16px; }
+a { color: var(--accent); text-underline-offset: .2em; }
+button, label.pick { font: 700 18px/1.2 'Barlow Semi Condensed', 'Head Meter', 'Fira Sans Condensed', sans-serif; border-radius: 14px; min-height: 48px; padding: 10px 24px; }
+button.small, label.pick.small { min-height: 44px; font-size: 16px; padding: 8px 16px; display: inline-flex; align-items: center; }
+label.pick { display: inline-flex; align-items: center; }
+button.plain, label.pick { border: 1px solid #8d8389; color: #f8edd6; }
+input[type=checkbox] { width: 22px; height: 22px; flex: none; margin: 3px 0 0 !important; accent-color: var(--accent); }
+input[type=file] { font-size: 16px; min-height: 44px; }
+input[type=file]::file-selector-button { font: 600 16px/1.2 'Barlow', 'Body Meter', 'Fira Sans', sans-serif; min-height: 44px; padding: 8px 16px; margin-right: 12px; border-radius: 12px; border: 1px solid #8d8389; background: #26222a; color: #f8edd6; cursor: pointer; }
+main { max-width: 860px; }
+.lang { display: none; }
+h1 .ver { color: var(--accent); white-space: nowrap; }
+/* the one thing here: three steps, the button, then in the same place how it goes and how it ended (data-at on the box) */
+.box { border: 2px solid #f3e4c6; border-radius: 28px 28px 16px 16px; background: #1b181d; padding: clamp(20px, 4vw, 36px); margin: 0 0 34px; }
+.way { list-style: none; counter-reset: way; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 26px; margin: 0 0 28px; padding: 0; }
+.way li { counter-increment: way; font-size: 17px; line-height: 1.45; }
+.way li::before { content: counter(way); display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin: 0 0 10px; border-radius: 50%; background: var(--accent); color: #1c1206; font: 700 21px/1 'Barlow Semi Condensed', 'Head Meter', 'Fira Sans Condensed', sans-serif; }
+.way b { display: block; margin: 0 0 4px; font: 700 22px/1.15 'Barlow Semi Condensed', 'Head Meter', 'Fira Sans Condensed', sans-serif; color: #f8edd6; }
+.press { margin: 0; }
+#go { width: 100%; min-height: 76px; font-size: 28px; padding: 14px 24px; border-radius: 18px; }
+#go:disabled, button:disabled { opacity: 1; background: #3a343c; color: #b9afa3; }
+#go:not(:disabled):hover, #confirmgo:hover { background: #ffc164; }
+#status { margin: 12px 0 0; min-height: 1.6em; font-size: 17px; color: var(--dim); }
+progress, .box .mind, .box .calm, .box .next { display: none; }
+progress { height: 16px; margin: 14px 0 20px; }
+#alert { font-size: 18px; line-height: 1.5; font-weight: 600; margin: 14px 0 0; padding: 16px 20px; border: 1px solid #a5402d; border-radius: 14px; background: #2e1511; color: #ffc9bc; }
+.mind { margin: 0 0 10px; padding: 14px 18px; border-radius: 14px; background: #2e1511; border: 1px solid #a5402d; color: #ffd9cf; font-weight: 700; font-size: 20px; line-height: 1.35; }
+.calm { margin: 0; color: var(--dim); }
+.keep { margin: 14px 0 0; }
+.keep a { font-weight: 600; }
+[data-at=busy] :is(.way, .press, .keep), [data-at=done] :is(.way, .press, .keep) { display: none; }
+[data-at=busy] :is(progress, .mind, .calm), [data-at=done] .next { display: block; }
+:is([data-at=busy], [data-at=done]) #status { margin: 0; font: 700 clamp(30px, 5vw, 44px)/1.15 'Barlow Semi Condensed', 'Head Meter', 'Fira Sans Condensed', sans-serif; color: #f8edd6; }
+[data-at=done] #status { color: var(--good); margin: 0 0 12px; }
+[data-at=done] .next { margin: 0; font-size: 20px; }
+[data-at=fail] .way { display: none; }
+[data-at=fail] { display: flex; flex-direction: column; }
+[data-at=fail] #alert { order: -1; margin: 0 0 18px; }
+[data-at=fail] #status { display: none; }
+#portpick { margin: 18px 0 0; }
+.opt { align-items: center; } .opt input { margin: 0 !important; } .opt label { padding: 10px 0; }
+/* the rest, a line each until it is asked for */
+details { border-top: 1px solid var(--rule); }
+details:last-of-type { border-bottom: 1px solid var(--rule); }
+summary { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 0; cursor: pointer; list-style: none; font: 700 21px/1.25 'Barlow Semi Condensed', 'Head Meter', 'Fira Sans Condensed', sans-serif; color: #f8edd6; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ''; flex: none; width: 10px; height: 10px; margin: -5px 6px 0 auto; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+details[open] > summary::after { margin-top: 5px; transform: rotate(225deg); }
+summary:hover { color: var(--accent); }
+details > :not(summary) { max-width: 68ch; }
+details[open] { padding-bottom: 26px; }
+details h2 { margin: 18px 0 4px; font-size: 19px; color: #f8edd6; }
+details h2:first-of-type { margin-top: 4px; }
+details p { margin: 0 0 12px; }
+#logbox:not(.on) { display: none; }
+#log { margin: 0; max-width: none; }
+#stockstatus { min-height: 1.6em; }
+#stockstatus.bad { color: var(--bad); font-weight: 600; }
+dialog { max-width: 520px; border: 2px solid #f3e4c6; border-radius: 24px 24px 14px 14px; background: #1b181d; box-shadow: 0 30px 80px rgba(0, 0, 0, .7); }
+dialog::backdrop { background: rgba(0, 0, 0, .7); }
+dialog .row { flex-wrap: wrap; }
+@media (max-width: 700px) {
+  .way { grid-template-columns: 1fr; gap: 16px; }
+  .way li { display: grid; grid-template-columns: 38px 1fr; column-gap: 14px; }
+  .way li::before { grid-row: 1 / 3; margin: 0; }
+  .way b { margin: 0; align-self: end; }
+}
+.box { scroll-margin-top: 92px; }
+.box.stock .next { display: none; }
+</style>
+<script src="../assets/tool-install.js?e07b1768"></script>
+<script src="../assets/site.js?0927fda4"></script>
+</head>
+<body>
+<div id="tk-head" data-tk><template shadowrootmode="open"><style>/* SPDX-License-Identifier: MPL-2.0 */
+/* The header, the footer and the buttons: of every page, and by themselves inside the tool pages (a shadow tree). In px: a
+   tool page has a font size of its own. No width here holds a word: a longer language makes a taller line, not a cut one. */
+:root, :host {
+  --coal: #0b0a0c; --seam: #131116; --rock: #1b181d; --rock2: #26222a; --line: #3d363b; --edge: #f3e4c6; --cream: #f8edd6; --text: #ddd3c1; --dim: #aaa091;
+  --amber: #ffab2e; --ember: #ff7a3d; --night: #2b3e50; --ink: #1c1206; --good: #63d08c; --bad: #ff8f80;
+  --head: 'Barlow Semi Condensed', 'Head Meter', 'Fira Sans Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif; --body: 'Barlow', 'Body Meter', 'Fira Sans', system-ui, sans-serif;
+}
+:host { all: initial; display: block; }
+.tk-bar, .tk-foot { font: 400 17px/1.5 var(--body); color: var(--text); -webkit-text-size-adjust: 100%; }
+.tk-bar *, .tk-foot * { box-sizing: border-box; }
+.tk-bar ul, .tk-foot ul { list-style: none; margin: 0; padding: 0; }
+.tk-bar a, .tk-foot a { color: inherit; text-decoration: none; }
+.tk-bar button { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; cursor: pointer; }
+.tk-bar .wrap, .tk-foot .wrap, .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+.ic { width: 20px; height: 20px; flex: none; vertical-align: -4px; }
+.tk-bar :focus-visible, .tk-foot :focus-visible, .btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 8px; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 60; background: var(--amber); color: var(--ink); padding: 12px 18px; border-radius: 10px; font: 700 17px/1.2 var(--body); }
+.skip:focus { top: 12px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 10px 24px; border-radius: 14px; font: 700 18px/1.2 var(--head); letter-spacing: .01em;
+  text-align: center; text-decoration: none; cursor: pointer; border: 2px solid var(--edge); color: var(--cream); background: transparent; transition: background .15s, color .15s, transform .1s; }
+.btn:hover { background: var(--edge); color: var(--ink); }
+.btn:active { transform: translateY(1px); }
+.btn.go, .tk-bar a.btn.go { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+.btn.go:hover { background: #ffc164; border-color: #ffc164; }
+.btn.small { min-height: 44px; padding: 6px 18px; font-size: 17px; border-radius: 12px; }
+
+.tk-bar { position: sticky; top: 0; z-index: 50; background: rgba(11, 10, 12, .94); border-bottom: 1px solid var(--line); }
+.tk-bar > .wrap { display: flex; align-items: center; gap: clamp(10px, 2vw, 28px); min-height: 68px; }
+.tk-bar .brand { display: flex; align-items: center; gap: 12px; min-height: 44px; font: 700 21px/1 var(--head); letter-spacing: .09em; color: var(--cream); }
+/* the logo's second line, as wide as the first */
+.tk-bar .brand small { display: block; margin-top: .33em; font-size: .715em; font-weight: 600; letter-spacing: .15em; white-space: nowrap; color: var(--dim); }
+.tk-bar .brand small b { color: var(--amber); }
+.mark { flex: none; }
+.tk-bar .groups { display: flex; flex-wrap: wrap; gap: 2px; }
+.tk-bar .grp { position: relative; }
+.tk-bar .grp > button { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 6px 12px; border-radius: 10px; font-weight: 600; }
+.tk-bar .grp > button .ic, .langbtn .ic { width: 16px; height: 16px; transition: transform .15s; }
+.tk-bar .grp.on > button { color: var(--amber); }
+.tk-bar .grp > button:hover, .langbtn:hover { background: var(--rock); }
+.tk-bar .open > button .ic { transform: rotate(180deg); }
+.tk-bar .grp > ul { display: none; position: absolute; left: 0; top: calc(100% + 6px); min-width: 280px; padding: 8px; background: var(--rock); border: 2px solid var(--edge); border-radius: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, .6); }
+.tk-bar .open > ul { display: block; }
+.tk-bar .grp li a, .tk-bar .later { display: block; padding: 9px 14px; border-radius: 11px; font-weight: 600; color: var(--cream); }
+.tk-bar .grp li a:hover { background: var(--rock2); }
+.tk-bar .grp li a[aria-current] { color: var(--amber); }
+.tk-bar .grp small { display: block; font-size: 15px; font-weight: 400; line-height: 1.35; color: var(--dim); }
+.tk-bar .later { color: var(--dim); }
+.later i { font: 600 13px/1 var(--head); font-style: normal; letter-spacing: .03em; padding: 3px 8px; margin-left: 6px; border-radius: 99px; border: 1px solid var(--dim); color: var(--dim); white-space: nowrap; }
+.tk-bar .end { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+/* Instagram: beside the languages, and on a phone in the menu that opens */
+.tk-bar .ig { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border-radius: 10px; color: var(--cream); }
+.tk-bar .ig:hover { background: var(--rock); color: var(--amber); }
+.tk-bar .ig .ic { width: 24px; height: 24px; }
+.tk-bar .menu .ig { display: none; }
+.tk-bar .lang { position: relative; }
+.langs { display: flex; gap: 0; }
+.tk-bar .langs a, .tk-bar .langs button { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 44px; min-height: 44px; padding: 4px 9px; border-radius: 10px; font: 600 16px/1 var(--head); letter-spacing: .04em; color: var(--dim); }
+.tk-bar .langs a:not([aria-current]):hover, .tk-bar .langs button:not([aria-current]):hover { color: var(--cream); background: var(--rock); }
+.tk-bar .langs [aria-current] { color: var(--ink); background: var(--edge); }
+.tk-bar .langs b, .brand b, .who b { font-weight: inherit; color: inherit; }
+.langs span { display: none; }
+.langbtn { display: none; align-items: center; gap: 4px; min-width: 44px; min-height: 44px; padding: 4px 10px !important; border-radius: 10px; font: 700 16px/1 var(--head) !important; letter-spacing: .04em; }
+.burger { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 10px; }
+.burger .ic { width: 26px; height: 26px; }
+.burger .ic + .ic { display: none; }
+.sheet .burger .ic { display: none; }
+.sheet .burger .ic + .ic { display: block; }
+
+/* the languages as a list that opens: on narrower windows, and everywhere once there are more than five */
+@media (max-width: 1200px) {
+  .langbtn { display: flex; }
+  .tk-bar .lang .langs { display: none; }
+  .tk-bar .lang.open .langs { display: block; position: absolute; right: 0; top: calc(100% + 6px); min-width: 210px; padding: 8px; background: var(--rock); border: 2px solid var(--edge); border-radius: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, .6); }
+  .tk-bar .lang .langs a, .tk-bar .lang .langs button { justify-content: flex-start; width: 100%; min-height: 48px; padding: 6px 14px; }
+  .tk-bar .lang .langs span { display: block; font: 400 17px/1.2 var(--body); letter-spacing: 0; }
+}
+@media (min-width: 961px) and (max-width: 1080px) { .tk-bar > .wrap { gap: 10px; padding: 0 20px; } .tk-bar .groups { gap: 0; } .tk-bar .grp > button { padding: 6px 7px; gap: 2px; } .tk-bar .end { gap: 4px; } .tk-bar .btn.small { padding: 6px 13px; } }
+@media (max-width: 960px) {
+  .tk-bar > .wrap { min-height: 60px; }
+  .burger { display: flex; }
+  .tk-bar .menu { display: none; }
+  .tk-bar.sheet .menu { display: block; position: fixed; left: 0; right: 0; top: 61px; bottom: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--coal); padding: 10px clamp(12px, 4vw, 40px) 60px; }
+  .tk-bar .groups { display: block; }
+  .tk-bar .grp { border-bottom: 1px solid var(--line); }
+  .tk-bar .grp > button { width: 100%; justify-content: space-between; min-height: 60px; padding: 8px 10px; font: 700 23px/1.2 var(--head); color: var(--cream); }
+  .tk-bar .grp > button .ic { width: 22px; height: 22px; }
+  .tk-bar .grp > ul { position: static; border: 0; box-shadow: none; background: none; padding: 0 0 12px; min-width: 0; }
+  .tk-bar .grp li a, .tk-bar .later { padding: 10px; font-size: 18px; }
+}
+@media (max-width: 960px) { .tk-bar .brand span { display: inline; } }
+@media (max-width: 540px) { .tk-bar .end .ig { display: none; } .tk-bar .menu .ig { display: flex; justify-content: flex-start; gap: 12px; min-height: 60px; padding: 8px 10px; font-weight: 600; font-size: 18px; } }
+@media (max-width: 460px) { .tk-bar .end { gap: 4px; } .tk-bar .brand span { font-size: 18px; } .tk-bar .brand { gap: 8px; } .tk-bar .btn.small { padding: 6px 13px; } .tk-bar .mark { width: 40px; height: 20px; } }
+@media (max-width: 400px) { .tk-bar .brand .mark { display: none; } }
+
+.tk-foot { background: var(--seam); border-top: 1px solid var(--line); padding: 52px 0 34px; font-size: 16px; }
+.tk-foot .cols { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 34px 26px; }
+.tk-foot h2 { margin: 0 0 8px; font: 700 17px/1.3 var(--head); color: var(--cream); }
+.tk-foot .who b { display: block; margin: 12px 0 6px; font: 700 21px/1 var(--head); letter-spacing: .09em; color: var(--cream); }
+.tk-foot p { margin: 0; color: var(--dim); }
+.tk-foot .cols li a, .tk-foot .later { display: block; padding: 9px 0; min-height: 44px; color: var(--text); }
+.tk-foot .later { color: var(--dim); }
+.tk-foot li a:hover { color: var(--amber); }
+.tk-foot .last { display: flex; flex-wrap: wrap; gap: 0 26px; margin: 34px 0 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+.tk-foot .last li { min-height: 44px; display: flex; align-items: center; }
+.tk-foot .last li[hidden] { display: none; }
+.tk-foot .last a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.tk-foot .marks { font-size: 15px; max-width: 90ch; }
+@media (max-width: 900px) { .tk-foot .cols { grid-template-columns: 1fr 1fr; } .tk-foot .who { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .tk-bar *, .btn { transition: none !important; } }
+@media print { .tk-bar, .tk-foot { display: none; } }
+</style><a class="skip" href="#tk-main"><span data-s="ui.skip">Skip to the content</span></a>
+<header class="tk-bar">
+  <div class="wrap">
+    <a class="brand" href="../en/" data-h="" aria-label="TERYKONS by GRAVCODE"><svg class="mark" width="52" height="26" viewBox="16 44 208 102" aria-hidden="true"><rect x="16" y="44" width="208" height="102" rx="14" fill="#faf4e8"/><polygon points="81,134 83,130 85,127 86,123 88,120 90,116 92,112 93,99 95,99 97,99 99,97 100,94 102,90 104,86 106,82 108,78 109,75 111,71 113,67 115,63 116,62 118,62 120,62 122,62 124,62 125,63 127,67 129,71 131,75 132,78 134,82 136,86 138,90 140,94 141,97 143,99 145,99 147,99 148,112 150,116 152,120 154,123 155,127 157,130 159,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M111 75L88 133" stroke="#565255"/><path d="M115 67L104 133" stroke="#565255"/><path d="M125 67L136 133" stroke="#565255"/><path d="M129 75L152 133" stroke="#565255"/><polygon points="52,134 54,131 55,129 57,126 59,124 60,121 62,118 63,109 65,109 67,109 68,107 70,104 72,102 73,99 75,96 77,93 78,91 80,88 81,85 83,82 85,81 86,81 88,81 90,81 91,81 93,82 95,85 96,88 98,91 99,93 101,96 103,99 104,102 106,104 108,107 109,109 111,109 113,109 114,118 116,121 117,124 119,126 121,129 122,131 124,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M80 92L58 133" stroke="#565255"/><path d="M83 86L73 133" stroke="#565255"/><path d="M93 86L103 133" stroke="#565255"/><path d="M96 92L118 133" stroke="#565255"/><polygon points="115,134 117,132 118,129 120,127 121,124 123,122 125,119 126,111 128,111 129,111 131,109 132,106 134,104 136,101 137,99 139,96 140,93 142,91 144,88 145,86 147,85 148,85 150,85 152,85 153,85 155,86 156,88 158,91 160,93 161,96 163,99 164,101 166,104 168,106 169,109 171,111 172,111 174,111 175,119 177,122 179,124 180,127 182,129 183,132 185,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M142 95L121 133" stroke="#565255"/><path d="M145 90L136 133" stroke="#565255"/><path d="M155 90L164 133" stroke="#565255"/><path d="M158 95L179 133" stroke="#565255"/><polygon points="28,134 29,132 31,131 32,129 34,127 35,125 37,123 38,118 40,118 41,118 43,116 44,114 45,112 47,111 48,109 50,107 51,105 53,103 54,101 56,99 57,99 59,99 60,99 61,99 63,99 64,99 66,101 67,103 69,105 70,107 72,109 73,111 75,112 76,114 77,116 79,118 80,118 82,118 83,123 85,125 86,127 88,129 89,131 91,132 92,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M53 107L34 133" stroke="#565255"/><path d="M56 103L47 133" stroke="#565255"/><path d="M64 103L73 133" stroke="#565255"/><path d="M67 107L86 133" stroke="#565255"/><polygon points="146,134 147,132 149,131 150,129 152,128 153,126 155,124 156,120 158,120 159,120 161,118 162,116 163,115 165,113 166,111 168,110 169,108 171,106 172,105 174,103 175,102 177,102 178,102 179,102 181,102 182,103 184,105 185,106 187,108 188,110 190,111 191,113 193,115 194,116 195,118 197,120 198,120 200,120 201,124 203,126 204,128 206,129 207,131 209,132 210,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M171 110L152 133" stroke="#565255"/><path d="M174 107L165 133" stroke="#565255"/><path d="M182 107L191 133" stroke="#565255"/><path d="M185 110L204 133" stroke="#565255"/><rect x="30" y="134" width="180" height="2" fill="#242028"/></svg><span>TERYKONS<small>by <b>GRAVCODE</b></small></span></a>
+    <nav class="menu" id="tk-menu" aria-label="Menu" data-s-aria-label="ui.menu"><ul class="groups"><li class="grp"><button type="button" aria-expanded="false" aria-controls="tk-m-instrument"><span data-s="nav.instrument">Instrument</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="tk-m-instrument"><li><a href="../en/features/" data-h="features/"><span data-s="nav.features">Features</span><small><span data-s="navs.features">What an FM-1 does with Terykons</span></small></a></li><li><a href="../en/engines/" data-h="engines/"><span data-s="nav.engines">Engines</span><small><span data-s="navs.engines">24 for synths, 6 for drums</span></small></a></li><li><a href="../en/live/" data-h="live/"><span data-s="nav.live">LIVE</span><small><span data-s="navs.live">Morphing, macros, mute groups</span></small></a></li><li><a href="../en/song/" data-h="song/"><span data-s="nav.song">Song Mode</span><small><span data-s="navs.song">A song out of patterns</span></small></a></li><li><a href="../en/link/" data-h="link/"><span data-s="nav.link">Ableton Link</span><small><span data-s="navs.link">One tempo with Live and a phone</span></small></a></li><li><a href="../en/usb/" data-h="usb/"><span data-s="nav.usb">USB audio</span><small><span data-s="navs.usb">Ten channels into a DAW</span></small></a></li></ul></li><li class="grp"><button type="button" aria-expanded="false" aria-controls="tk-m-listen"><span data-s="nav.listen">Music</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="tk-m-listen"><li><a href="../en/music/" data-h="music/"><span data-s="nav.music">Demos</span><small><span data-s="navs.music">Six styles, a demo and a song each</span></small></a></li><li><a href="../en/visuals/" data-h="visuals/"><span data-s="nav.visuals">Visuals</span><small><span data-s="navs.visuals">Scenes for a projector, drawn by the FM-1</span></small></a></li><li><a href="../en/packs/" data-h="packs/"><span data-s="nav.packs">Factory packs</span><small><span data-s="navs.packs">216 sounds in four banks</span></small></a></li><li><a href="../en/story/" data-h="story/"><span data-s="nav.story">Towns you can hear</span><small><span data-s="navs.story">Toretsk and the names of the sounds</span></small></a></li></ul></li><li class="grp"><button type="button" aria-expanded="false" aria-controls="tk-m-learn"><span data-s="nav.learn">Learn</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="tk-m-learn"><li><a href="../en/docs/" data-h="docs/"><span data-s="nav.docs">Documentation</span><small><span data-s="navs.docs">Manuals, PDFs, search</span></small></a></li><li><a href="../en/guide/" data-h="guide/"><span data-s="nav.guide">Interactive guide</span><small><span data-s="navs.guide">Panel, sound, sequencer</span></small></a></li><li><a href="../en/academy/" data-h="academy/"><span data-s="nav.academy">Academy</span><small><span data-s="navs.academy">Lessons on the emulator</span></small></a></li><li><a href="../en/changelog/" data-h="changelog/"><span data-s="nav.changelog">Changelog</span><small><span data-s="navs.changelog">Every version in brief</span></small></a></li></ul></li><li class="grp on"><button type="button" aria-expanded="false" aria-controls="tk-m-tools"><span data-s="nav.tools">Apps</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="tk-m-tools"><li><a href="../install/" data-h="?"><span data-s="nav.install">Install</span><small><span data-s="navs.install">Straight from the browser</span></small></a></li><li><a href="../emu/" data-h="?"><span data-s="nav.emu">Emulator</span><small><span data-s="navs.emu">An FM-1 in a tab</span></small></a></li><li><a href="../companion/" data-h="?"><span data-s="nav.companion">Companion</span><small><span data-s="navs.companion">Back up patterns and sounds</span></small></a></li><li><a href="../wifi/" data-h="?"><span data-s="nav.wifi">Wi-Fi</span><small><span data-s="navs.wifi">Give the FM-1 a network</span></small></a></li></ul></li></ul><a class="ig" href="https://www.instagram.com/gravcode_"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram @gravcode_</a></nav>
+    <div class="end">
+      <a class="ig" href="https://www.instagram.com/gravcode_" aria-label="Instagram @gravcode_"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      <div class="lang"><button type="button" class="langbtn" aria-expanded="false" aria-controls="tk-langs" aria-label="Language" data-s-aria-label="ui.language"><span class="now">EN</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="langs" id="tk-langs"><li><button type="button" lang="uk" data-lang="uk"><b>UA</b><span>Українська</span></button></li><li><button type="button" lang="en" data-lang="en" aria-current="true"><b>EN</b><span>English</span></button></li><li><button type="button" lang="ru" data-lang="ru"><b>RU</b><span>Русский</span></button></li><li><button type="button" lang="es" data-lang="es"><b>ES</b><span>Español</span></button></li></ul></div>
+      <a class="btn small go" href="../install/" data-h="?"><span data-s="ui.install">Install</span></a>
+      <button type="button" class="burger" aria-expanded="false" aria-controls="tk-menu" aria-label="Menu" data-s-aria-label="ui.menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+</template></div>
+<script>TKL.head(document.getElementById("tk-head"))</script>
+
+<main id="tk-main" tabindex="-1">
+  <button type="button" class="lang" id="lang" hidden></button>
+  <h1><span data-t="title">Install Terykons</span> <span class="ver">1.9.1</span></h1>
+  <section class="box" id="box">
+    <ol class="way">
+      <li><b data-t="s1h">Connect the FM-1</b> <span data-t="s1">USB cable straight into the computer, the FM-1 switched on.</span></li>
+      <li><b data-t="s2h">Press Install</b> <span data-t="s2">In Chrome or Edge. The browser asks about MIDI: allow it.</span></li>
+      <li><b data-t="s3h">Wait for Done</b> <span data-t="s3">An update takes about 20 seconds, a move from other firmware a few minutes.</span></li>
+    </ol>
+    <p class="press"><button type="button" id="go" disabled data-t="install">Install</button></p>
+    <p id="status" role="status"></p>
+    <label class="sr" for="bar" data-t="progress">Progress</label>
+    <progress id="bar" max="100" value="0"></progress>
+    <p class="mind" data-t="warn">Do not unplug the cable or switch the FM-1 off.</p>
+    <p class="calm" data-t="calm">The FM-1's screen says UPDATING or stays dark. Both are right.</p>
+    <p class="next"><span data-t="next">Press PLAY on the FM-1.</span> <a id="first" href="../en/guide/" data-t="first">What every button does</a></p>
+    <p id="alert" role="alert"></p>
+    <div id="portpick" hidden>
+      <h2 data-t="pickh">Is the FM-1 under another name?</h2>
+      <p class="small" data-t="pickwhy">The computer can show the FM-1's port under another device's name: a Mac remembers names by USB socket. The page asks only ports with the FM-1's usual names. If yours is in this list, press Try beside it.</p>
+      <ul id="portlist" class="small"></ul>
+      <p id="pickstatus" role="status"></p>
+    </div>
+    <p class="keep"><span data-t="bakh">Patterns of your own in Terykons?</span>
+      <a class="baklink" href="../companion/" target="_blank" rel="noopener"><span data-t="backuplink">Make a backup</span><span class="sr" data-t="newtab"> (opens in a new tab)</span></a></p>
+  </section>
+
+  <details id="logbox"><summary data-t="logh">Install log</summary><pre id="log"></pre></details>
+  <details id="fix"><summary data-t="fixh">Did it not work?</summary>
+    <h2 data-t="fix1h">FM-1 not found</h2><p data-t="fix1">The cable has to carry data, some only charge. Plug it straight into the computer and close your DAW, editors and other tabs that use MIDI.</p>
+    <h2 data-t="fix2h">Writing stopped</h2><p data-t="fix2">Unplug the cable, plug it back in and press Install again. The page picks up a write it has begun.</p>
+    <h2 data-t="fix3h">The FM-1 does not start</h2><p><span data-t="brick">The stock firmware can be put back from a Mac or Linux:</span> <a href="https://github.com/hugelton/felucca-bsp/tree/main/tools" data-t="bricklink">recovering an FM-1 that won't start</a></p>
+    <h2 data-t="reporth">The FM-1 froze or restarted</h2><p data-t="reportwhy">Leave it switched on: the crash report is lost at power-off. Connect the cable, press the button, copy the text and send it with a word on what you were doing.</p>
+    <p><button type="button" class="plain" id="reportgo" data-t="reportread">Read the crash report</button>
+      <button type="button" class="plain" id="reportcopy" hidden data-t="reportcopy">Copy</button></p>
+    <p id="reportstatus" role="status"></p>
+    <label class="sr" for="report" data-t="reportlabel">Crash report</label>
+    <textarea id="report" readonly hidden rows="14"></textarea>
+  </details>
+  <details id="stock"><summary data-t="stockh">Back to the stock firmware</summary>
+    <p data-t="stockwhy">The page writes M-VAVE's own firmware to the FM-1. What Terykons has saved can be lost.</p>
+    <ol>
+      <li><span data-t="stock1">Download M-VAVE's FM-1 firmware:</span> <a id="stocklink" href="https://yms-file-store.oss-cn-hongkong.aliyuncs.com/software/firmware/FM-1.fwsc">FM-1.fwsc</a></li>
+      <li><label for="stockfile" data-t="stock2">Choose the file you downloaded:</label><br><input type="file" id="stockfile" accept=".fwsc"></li>
+      <li data-t="stock3">Connect the FM-1 by USB and press the button below.</li>
+    </ol>
+    <p id="stockstatus" role="status"></p>
+    <p><button type="button" id="stockgo" disabled data-t="stockinstall">Install the stock firmware</button></p>
+    <p class="small"><span data-t="back">M-VAVE has a program of its own, M-UPGRADE. Version 3.11 finds the Terykons on this page, older Terykons it does not see.</span> <a href="https://www.m-vave.com/download" target="_blank" rel="noopener">www.m-vave.com/download<span class="sr" data-t="newtab"> (opens in a new tab)</span></a></p>
+  </details>
+  <details id="mbootopt" hidden><summary data-t="mbooth">Add m-bootloader</summary>
+    <p class="opt"><input type="checkbox" id="mboot"><label for="mboot" data-t="mboot">Install m-bootloader together with Terykons</label></p>
+    <p><span data-t="mbootwhy">With it, PLAY held at power-on opens a recovery menu and REC the update mode, even when the firmware does not start. It replaces M-VAVE's bootloader and stays through updates. By Julius Vitkauskas, MIT licence.</span>
+      <a href="https://github.com/jvitkauskas/m-bootloader" target="_blank" rel="noopener">github.com/jvitkauskas/m-bootloader<span class="sr" data-t="newtab"> (opens in a new tab)</span></a></p>
+  </details>
+  <details id="cred"><summary data-t="credh">Credits and licences</summary>  <p class="small" lang="en">TERYKONS is built on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (@kurogedelic), <a href="https://hugelton.com" target="_blank" rel="noopener">Hügelton Instruments<span class="sr" data-t="newtab"> (opens in a new tab)</span></a>. Firmware by GRAVCODE. Built on fm1-base. Sound engines: Mutable Instruments Plaits; reverb and tape from Mutable Instruments Beads; both by Émilie Gillet (MIT). Wi-Fi and Ableton Link by Henri David (GPL-3.0-only).<br>
+    Fonts: Barlow Semi Condensed, its Cyrillic from Fira Sans (SIL OFL 1.1). M-VAVE and FM-1 are trademarks of their respective owners.<br>
+    <span data-t="license"></span> <a href="https://github.com/gravkode/gravkode-fm1" target="_blank" rel="noopener">github.com/gravkode/gravkode-fm1<span class="sr" data-t="newtab"> (opens in a new tab)</span></a></p></details>
+</main>
+<dialog id="appask" aria-labelledby="appaskh">
+  <form method="dialog">
+    <h2 id="appaskh"></h2>
+    <div id="appaskt"></div>
+    <div class="row" id="appaskrow"></div>
+  </form>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirmh">
+  <form method="dialog">
+    <h2 id="confirmh" data-t="confirmh">Before installing</h2>
+    <p><span data-t="confirmbak">Installing can erase what is saved on the FM-1. From other firmware, save your work with its own tools. From Terykons:</span>
+      <a class="baklink" href="../companion/" target="_blank" rel="noopener"><span data-t="backuplink">Make a backup</span><span class="sr" data-t="newtab"> (opens in a new tab)</span></a></p>
+    <p data-t="confirm1">Do not unplug the cable until the page says Done.</p>
+    <p id="confirmboot" data-t="confirmboot">m-bootloader is written after the firmware, and the FM-1 restarts once more for it.</p>
+    <div class="row"><button type="submit" class="plain" value="cancel" autofocus data-t="confirmcancel">Cancel</button>
+      <button type="submit" id="confirmgo" value="go" data-t="confirmgo">Install</button></div>
+  </form>
+</dialog>
+<script type="module">
+// SPDX-License-Identifier: MPL-2.0
+// Copyright (C) 2026 Charles Vestal
+// Copyright (C) 2026 Chris Farrell (the FM-1's usual port names, and other ports asked only once allowed: from
+//   fm-static, github.com/seajaysec/fm-static, by his permission under MPL-2.0: seajaysec/fm-static#1)
+//
+// Finding FM-1s on Web MIDI, one copy for every page: fm1-base's installer (through fm1ota.js) and backup page, and
+// the FM-1 Screen Reader's page (fm1-reader web/reader.js). fm1-reader keeps a copy of this file, made and checked by
+// its tools/sync_announce.sh: change it here.
+//
+// A port is asked who it is in one of two ways:
+//  - The screen reader's HELLO (fm1-reader PROTOCOL.md): F0 7D 53 52 01 01 F7. 7D is the ID for non-commercial use,
+//    which other gear ignores, so a HELLO goes to every port, ASK_TRIES times while the port stays plugged in. Every
+//    firmware on fm1-base answers it (device/announce.c) with its name and the link to its words file, whatever its
+//    port is called. M-VAVE's firmware and the update loader don't.
+//  - The update protocol's identity query (fm1ota.js handshake): M-VAVE's own SysEx, which the stock firmware and the
+//    loader answer too. It goes only to an askable port: one with a usual name (PORT_NAMES), one the user picked, or
+//    one that answered a HELLO.
+// A HELLO answer is told from the HELLO itself by the name in it: a loopback (macOS's IAC bus, a DAW's MIDI through)
+// sends the HELLO back as it went out, with no name.
+
+// port names asked without being picked (any case, part of the name). "FM1": the Open firmware's "FM1 Community"
+// The FM-1 firmwares of the family name their own port after themselves (an FM-1 running one shows as that name alone):
+// "optimist", "sloop", "melodee", "loom-8" / "loom8", as tools/fm1ports.py asks them too.
+const PORT_NAMES = ["fm-1", "fm1", "felucca", "ota", "composite", "sinco", "usb-midi", "optimist", "sloop", "melodee", "loom-8", "loom8"];
+function usualName(name, names = PORT_NAMES) {
+  const n = (name || "").toLowerCase();
+  return names.some((p) => n.includes(p));
+}
+
+// never a Bluetooth MIDI port: an FM-1 paired over Bluetooth shows one beside its USB port, an install or a backup over
+// it is not offered, and it answers nothing asked of it. bluetooth = true: a list the user picks from by hand (the mirror
+// page's two drop-downs) keeps them, after the others
+const IS_BLUETOOTH = (name) => /bluetooth/i.test(name || "");
+const livePorts = (map, bluetooth = false) => {
+  const live = [...map.values()].filter((p) => p.state !== "disconnected" && (bluetooth || !IS_BLUETOOTH(p.name)));
+  return bluetooth ? [...live.filter((p) => !IS_BLUETOOTH(p.name)), ...live.filter((p) => IS_BLUETOOTH(p.name))] : live;
+};
+
+// an input's output: the one with its name; else the only one with its name but for a number at the end (Windows
+// numbers each port); else the only output there is. null: none. A Bluetooth input (picked by hand) looks among the
+// Bluetooth outputs too
+function outputFor(access, input) {
+  const outs = livePorts(access.outputs, IS_BLUETOOTH(input.name));
+  const bare = (s) => (s || "").replace(/\s+\d+$/, "");
+  const same = outs.filter((o) => bare(o.name) === bare(input.name));
+  return outs.find((o) => o.name === input.name) || (same.length === 1 ? same[0] : null) ||
+    (outs.length === 1 ? outs[0] : null);
+}
+
+// every plugged-in input that has an output: [{ name, input, output }]
+function pairs(access) {
+  return livePorts(access.inputs).map((input) => ({ name: input.name || "", input, output: outputFor(access, input) }))
+    .filter((p) => p.output);
+}
+
+// ---------------------------------------------------------------- the screen reader's HELLO (fm1-reader PROTOCOL.md)
+const SR = [0x7D, 0x53, 0x52];
+const SR_HELLO = 1, SR_BYE = 2, SR_WHERE = 3, SR_SAY = 16, SR_VER = 1;
+const ASK_TRIES = 3;
+const srFrame = (cmd, ...args) => [0xF0, ...SR, cmd, ...args, 0xF7];
+const isSr = (d) => !!d && d[0] === 0xF0 && d[1] === SR[0] && d[2] === SR[1] && d[3] === SR[2];
+
+// a HELLO answer -> { name, words } (words: the https link to its words file, or ""), or null when it is none: a
+// HELLO sent back by a loopback has no name
+function srHello(d) {
+  if (!isSr(d) || d[4] !== SR_HELLO || d[d.length - 1] !== 0xF7) return null;
+  const [name = "", words = ""] = String.fromCharCode(...Array.from(d.slice(6, d.length - 1)).filter((b) => b < 128))
+    .split("\0");
+  if (!name) return null;
+  return { name, words: /^https:\/\/[^\s"']+\.json$/.test(words) ? words : "" };
+}
+
+// which outputs a HELLO goes to now: every output ASK_TRIES times after it appears, then only the ones that answered
+// (a reader keeps those listening). Other gear on the computer gets three short SysEx it ignores, not one every two
+// seconds. forget(id) when a port is unplugged or lost: it is asked again
+class Asking {
+  constructor(tries = ASK_TRIES) { this.tries = tries; this.n = new Map(); }
+  due(output, answered = false) {
+    const k = this.n.get(output.id) || 0;
+    if (!answered && k >= this.tries) return false;
+    this.n.set(output.id, k + 1);
+    return true;
+  }
+  forget(id) { this.n.delete(id); }
+  clear() { this.n.clear(); }
+}
+
+// one search: the port pairs that answer a HELLO -> [{ name, firmware, words, input, output }] (firmware: the name
+// and version it gives, e.g. "X0X 1.1"). Asks up to `tries` times, `ms` apart, stopping when every port has answered;
+// skip(name): ports not to ask. No BYE after it: a device stops by itself 5 s after the last HELLO, and a BYE would
+// also stop a reader page that is listening to it
+async function askAll(access, { ms = 500, tries = ASK_TRIES, skip = () => false } = {}) {
+  const ps = pairs(access).filter((p) => !skip(p.name));
+  const got = new Map();
+  const ears = ps.map((p) => [p, (e) => {
+    const h = srHello(e.data);
+    if (h && !got.has(p.input)) got.set(p.input, { name: p.name, firmware: h.name, words: h.words, input: p.input, output: p.output });
+  }]);
+  for (const [p, f] of ears) {
+    try { await p.input.open(); } catch (_) { /* taken: it answers nothing */ }
+    p.input.addEventListener("midimessage", f);
+  }
+  try {
+    for (let t = 0; t < tries && got.size < ps.length; t++) {
+      const sent = new Set();
+      for (const p of ps) {
+        if (got.has(p.input) || sent.has(p.output)) continue;
+        sent.add(p.output);
+        try { p.output.send(srFrame(SR_HELLO, SR_VER)); } catch (_) { /* unplugged */ }
+      }
+      await new Promise((r) => setTimeout(r, ms));
+    }
+  } finally {
+    for (const [p, f] of ears) p.input.removeEventListener("midimessage", f);
+  }
+  return [...got.values()];
+}
+
+// SPDX-License-Identifier: MPL-2.0
+// Copyright (C) 2026 Charles Vestal
+// Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments
+// Copyright (C) 2026 Chris Farrell (checkUfw: from fm-static, github.com/seajaysec/fm-static, MPL-2.0 by his permission, seajaysec/fm-static#1)
+//
+// FM-1 .fwsc packages in the browser: the package identity and the image the
+// device reads during an update.
+
+const BLOCKS = 20, BLK = 0x30, KEEP = 0x2F;
+
+// the package identity ("FM-1_904"): one marker byte after each of the first 20 blocks
+function productOf(fwsc) {
+  if (fwsc.length < BLOCKS * BLK) throw new Error("not an FM-1 package (too short)");
+  let s = "";
+  for (let i = 0; i < BLOCKS; i++) {
+    const m = fwsc[i * BLK + KEEP];
+    if (m !== 0x7D) s += String.fromCharCode((m - i - 1) & 0xFF);
+  }
+  return s;
+}
+
+// the image the device addresses during an update: the .fwsc without the 20 marker bytes
+function logicalImage(fwsc) {
+  const out = new Uint8Array(fwsc.length - BLOCKS);
+  for (let i = 0; i < BLOCKS; i++) out.set(fwsc.subarray(i * BLK, i * BLK + KEEP), i * KEEP);
+  out.set(fwsc.subarray(BLOCKS * BLK), BLOCKS * KEEP);
+  return out;
+}
+
+const T16 = new Uint16Array(256);
+for (let i = 0; i < 256; i++) {
+  let c = i << 8;
+  for (let k = 0; k < 8; k++) c = c & 0x8000 ? (c << 1) ^ 0x1021 : c << 1;
+  T16[i] = c & 0xFFFF;
+}
+const crc16 = (d) => { let c = 0; for (let i = 0; i < d.length; i++) c = ((c << 8) & 0xFFFF) ^ T16[((c >> 8) ^ d[i]) & 0xFF]; return c; };
+const ufwDec = (b, n) => { for (let i = 0, k = 0xFFFF; i < n; i++) { b[i] ^= k & 0xFF; k = ((k << 1) ^ (k & 0x8000 ? 0x1021 : 0)) & 0xFFFF; } return b; };
+
+// the part types whose CRC is crc16 of the part's bytes as stored (bsp/tools/fm1pkg.py ufw() writes types 0 flash.bin
+// and 100 ota.bin so; M-VAVE's V15 stock file has 2 info.log, empty, and 255 tail.bin so too). M-VAVE's other parts
+// (50 USR, 52 isd_config.ini, 161 blimit.bin, 251 script.ver) carry a CRC that is not crc16 of the stored bytes, nor of
+// them deciphered, padded to the entry's size or 512, or seeded 0xFFFF (measured on V15); its scheme is unknown, and
+// the FM-1's loader (bsp chip/ota.c ota_ufw) reads only types 0 and 100 from the list, so those parts are only
+// required to lie inside the image
+const CHECKED_TYPES = new Set([0, 2, 100, 255]);
+
+// a damaged or wrong file, caught before anything is sent: the UFW header's CRC, its entry list's, and each part's
+// (bsp/tools/fm1pkg.py ufw() writes them), for the part types in CHECKED_TYPES; every other part must lie inside
+// the image. Throws an Error saying which; returns nothing when all match
+function checkUfw(image) {
+  const rd16 = (b, o) => b[o] | (b[o + 1] << 8);
+  const rd32 = (b, o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
+  if (image.length < 0x40) throw new Error("not an FM-1 package (too short)");
+  const h = ufwDec(image.slice(0, 0x40), 0x40);
+  if (crc16(h.subarray(2, 0x40)) !== rd16(h, 0)) throw new Error("not an FM-1 package (header checksum)");
+  const n = rd16(h, 8), end = 0x40 + n * 0x50;
+  if (!n || end > image.length || crc16(image.subarray(0x40, end)) !== rd16(h, 2)) throw new Error("the package's list of parts is damaged");
+  for (let i = 0; i < n; i++) {
+    const e = ufwDec(image.slice(0x40 + i * 0x50, 0x90 + i * 0x50), 0x50);
+    const off = rd32(e, 8), len = rd32(e, 12);
+    const type = rd16(e, 0);
+    if (off + len > image.length) throw new Error(`the package is damaged (part ${type} outside the file)`);
+    if (CHECKED_TYPES.has(type) && crc16(image.subarray(off, off + len)) !== rd16(e, 4))
+      throw new Error(`the package is damaged (part ${type} checksum)`);
+  }
+}
+
+// the UFW entries of a logical image, by type (0 flash.bin, 100 ota.bin): {off, len}. The header and the
+// entry list are ciphered with key 0xFFFF (felucca-bsp chip/ota.c ota_jl_enc); the CRCs are not checked here
+function ufwEntries(image) {
+  const dec = (off, n) => ufwDec(image.slice(off, off + n), n);
+  const rd16 = (b, o) => b[o] | (b[o + 1] << 8);
+  const rd32 = (b, o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
+  const out = {};
+  const n = Math.min(rd16(dec(0, 0x40), 8), 11);
+  for (let i = 0; i < n; i++) {
+    const e = dec(0x40 + i * 0x50, 0x50);
+    out[rd16(e, 0)] = { off: rd32(e, 8), len: rd32(e, 12) };
+  }
+  return out;
+}
+
+// M-VAVE's stock files (the .fwsc as downloaded) whose SHA-256 is pinned, by the product they carry (V15 and V16, as felucca-bsp's tools/fm1_rescue.py pins them). A file that says it is
+// one of these must be that very file, byte for byte: the digest covers every file in it, the loader and the layout, so
+// nothing else needs parsing. Other versions of M-VAVE's firmware are not pinned (checkUfw and the FM-1 itself check them)
+const STOCK_FILES = {
+  "FM-1_015": { size: 699956, sha256: "db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a" },   // V15
+  "FM-1_016": { size: 718196, sha256: "d017fb65e70aca97ee29d944470c3515a74581df5c0576bf70de917c7b2b61d5" },   // V16 (felucca-bsp tools/fm1_rescue.py's STOCK)
+};
+
+async function sha256hex(bytes) {
+  const d = await crypto.subtle.digest("SHA-256", bytes);
+  return [...new Uint8Array(d)].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+
+// a stock file by its checksum: true when its product is pinned and the size and SHA-256 are the pinned ones, false when
+// the product has no pinned checksum; throws an Error (code "modified") when it is pinned and the file differs
+function stockChecksum(product, size, sha256) {
+  const pin = STOCK_FILES[product];
+  if (!pin) return false;
+  if (size !== pin.size || sha256 !== pin.sha256) {
+    const e = new Error(`the file says it is ${product} but it is not M-VAVE's file (size or SHA-256 differs)`);
+    e.code = "modified";
+    throw e;
+  }
+  return true;
+}
+
+// SPDX-License-Identifier: MPL-2.0
+// Copyright (C) 2026 Charles Vestal
+// Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments
+// Copyright (C) 2026 Chris Farrell (finding the FM-1 under any port name, M-VAVE's Open firmware's identities, resume's
+//   return check: from fm-static, github.com/seajaysec/fm-static, by his permission under MPL-2.0:
+//   seajaysec/fm-static#1)
+//
+// The FM-1 USB-MIDI update protocol (M-UPGRADE compatible) over WebMIDI. Ports are found with fm1ports.js.
+// Step 1: the running firmware reads parts of the package and stages the update
+// loader. Step 2: the loader reads the whole image and writes it. In both steps
+// the device sends cmd 0x30 read requests on the logical image and we answer.
+// Step 2 is the fast install when the loader can (felucca-bsp loader/ldr_core.c, LDR_FAST_CHUNK): before the upgrade
+// command we say cmd 0x31 [1, 4096]; a loader that answers it within 0.5 s reads a table of flash.bin's 4 KiB sectors
+// (CRC16, CRC-32) at 0xD0000000 + flash.bin's offset, checks it against the package before anything is erased, and asks
+// only for the sectors that differ, 4 KiB at a time (a cut-off install resumes: what was written is skipped); it says
+// how far it compared with cmd 0x32 [sectors compared, all]. A loader that says nothing gets the classic protocol,
+// unchanged; a package without a Felucca loader (M-VAVE's firmware: M-VAVE's loader) never hears the hello.
+
+
+const HS_QUERY = [0xF0, 0x00, 0x32, 0x45, 0x00, 0x00, 0x00, 0x40, 0x7F, 0xF7];
+// the handshake with the one-byte body 01 (00 59 11, length 1, 01, checksum FE): a firmware on felucca-bsp's chip/ota.c
+// answers HS_QUERY with its name, '_' and three digits only ("FM-1_601": M-UPGRADE 3.11 refuses more) and this one with
+// its whole identity ("FM-1_6010000"). M-VAVE's firmware, the update loaders and older builds don't answer it.
+// (PERF-1's scheme: its installers and ours ask the same way)
+const HS_FULL = [0xF0, 0x00, 0x32, 0x45, 0x08, 0x00, 0x00, 0x40, 0x00, 0x7E, 0x01, 0xF7];
+const UPGRADE = [0xF0, 0x22, 0x24, 0x35, 0x7F, 0xF7];
+const MAXDATA = 512;
+const FAST_CMD = 0x31, CHECK_CMD = 0x32, FAST_CHUNK = 4096, TABLE = 0xD0000000, TABLE_END = 0xE0000000;
+const LOADER_MARK = [..."FELUCCA-LOADER-1"].map((c) => c.charCodeAt(0));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Linux and ChromeOS: a 4 KiB answer of the fast install is a 4.7 KB SysEx message, and ALSA's sequencer drops what does
+// not fit its 4096-byte output buffer (snd_seq_midi output_buffer_size; LOOM-8 #72). Web MIDI can't send a message in
+// parts, so the classic install (512 B a read) there. Android has its own MIDI stack
+const isAlsa = (ua) => /Linux|CrOS/.test(ua || "") && !/Android/.test(ua || "");
+const IS_OTA = (id) => /^ota-/i.test(id.model);
+
+
+// M-VAVE's FM1 Open firmware (V10, 2026-10): its updater takes only a package it has been told about
+// first (cmd 49 reads its state, cmd 50 arms it with the image length and the package's SHA-256); then
+// the update runs as usual. Only M-VAVE's own FM-1 firmware is installed over it: its loader rewrites the
+// whole flash, boot head included, which returns the FM-1 to stock.
+const OPEN_RE = /^FM1_(OFFICIAL_OPEN|COMMUNITY_\d+)$/;
+// M-VAVE's own Open firmware reports "FM-1_80000" and two digits (V14: FM-1_8000014; M-VAVE's Workbench treats it as
+// open too); its update loader names itself "ota-FM1C_" and a build id in hex, not digits
+const MVAVE_OPEN_RE = /^FM-1_80000\d\d$/;
+const OPEN_LOADER_RE = /^ota-FM1C_[0-9a-f]+$/;
+// The ports asked (fm1ports.js): a usual name (PORT_NAMES), a port the page allows (allow), one that appears during an
+// update (see watch), or one that answers the screen reader's HELLO (answering: every fm1-base firmware does)
+// M-VAVE's FM-1 firmware, any version: "FM-1_0" and two digits ("FM-1_016"; fm1-base's dev builds are
+// "FM-1_x00", its releases longer; m-bootloader's installer is FM-1_099). Whether a package is safe to write is the device's to check
+// (felucca-bsp chip/ota.c: a well-made writer, a bootable boot area), not a list of known files
+const IS_STOCK = (product) => /^FM-1_0\d\d$/.test(product) && product !== "FM-1_099";
+
+// the update loader of M-VAVE's own firmware: the stock one ("ota-FM-1_0" and two digits) and the Open firmware's (OPEN_LOADER_RE).
+// Their layout of the image may differ from the one this package was made for, so a device found waiting in one of them is
+// written only a package of M-VAVE's own firmware (IS_STOCK: the return to the stock firmware), never another firmware's
+const IS_MVAVE_LOADER = (id) => /^ota-FM-1_0\d\d$/i.test(id.text) || OPEN_LOADER_RE.test(id.text);
+
+// errors carry a code the pages translate: notfound, model, stopped, noloader, lost, noreturn,
+// mismatch (detail: the identity the device reports), badreq, foreign (detail: the loader's identity)
+function fail(code, msg, detail = "") { const e = new Error(msg); e.code = code; e.detail = detail; return e; }
+
+function pack7(data) {
+  const out = []; let acc = 0, nb = 0;
+  for (const b of data) {
+    acc |= b << nb; nb += 8;
+    while (nb >= 7) { out.push(acc & 0x7F); acc >>>= 7; nb -= 7; }
+  }
+  if (nb) out.push(acc & 0x7F);
+  return out;
+}
+
+function unpack7(s) {
+  const out = []; let acc = 0, nb = 0;
+  for (const b of s) {
+    acc |= (b & 0x7F) << nb; nb += 7;
+    while (nb >= 8) { out.push(acc & 0xFF); acc >>>= 8; nb -= 8; }
+  }
+  return out;
+}
+
+function response(addr, data, fl = 0) {
+  const len = data.length;
+  const body = [0x00, 0x59, 0x30, (len + 8) & 0xFF, ((len + 8) >> 8) & 0xFF, 0, fl,
+    addr & 0xFF, (addr >>> 8) & 0xFF, (addr >>> 16) & 0xFF, (addr >>> 24) & 0xFF,
+    len & 0xFF, (len >> 8) & 0xFF, 0, ...data];
+  let s = 0;
+  for (let i = 6; i < body.length; i++) s += body[i];
+  body.push(~s & 0xFF);
+  return [0xF0, ...pack7(body), 0xF7];
+}
+
+function parseRequest(pkt) {
+  if (pkt[0] !== 0xF0 || pkt[pkt.length - 1] !== 0xF7) return null;
+  const u = unpack7(pkt.slice(1, -1));
+  if (u.length !== 15 || u[0] !== 0 || u[1] !== 0x59 || u[2] !== 0x30) return null;
+  let s = 0;
+  for (let i = 6; i < 14; i++) s += u[i];
+  if ((~s & 0xFF) !== u[14]) return null;
+  return { fl: u[6], addr: (u[7] | (u[8] << 8) | (u[9] << 16) | (u[10] << 24)) >>> 0, len: u[11] | (u[12] << 8) | (u[13] << 16) };
+}
+
+function parseIdentity(pkt) {
+  const d = unpack7(pkt.slice(1, -1));
+  if (d.length !== 34 || d[0] !== 0 || d[1] !== 0x59 || d[2] !== 0x11) return null;
+  const z = d.indexOf(0, 6);                     // the text up to its first zero (bytes after it may carry data)
+  const txt = String.fromCharCode(...d.slice(6, z < 0 || z > 33 ? 33 : z));
+  if (OPEN_RE.test(txt)) return { text: txt, model: "FM-1", version: 0, open: true };
+  if (OPEN_LOADER_RE.test(txt)) return { text: txt, model: "ota-FM1C", version: 0, open: true };
+  const m = /^([^_]+)_(\d+)$/.exec(txt);
+  if (!m) return null;
+  return { text: txt, model: m[1], version: parseInt(m[2], 10), ...(MVAVE_OPEN_RE.test(txt) ? { open: true } : {}) };
+}
+
+// the resource region (device/res.c; fm1.toml resources): NAME-res.bin, written after an update as a restore is
+// (web/backup): RES_REQ with the payload's length and CRC-32, then the FM-1's reads (the payload's offsets) until it
+// reads RES_OK, or RES_FAIL | its code. After Melodee's web/fm1res.js and its installer step (Kerem Kilic, Ellic
+// Studio; used in fm1-base under MPL-2.0 with permission)
+const RES_REQ = 0x44, RES_MAGIC = 0x31534552, RES_HEAD = 32, RES_OK = 0xC0000000, RES_FAIL = 0xCF000000;
+const CRC32_T = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; }
+  return t;
+})();
+function crc32(d) {                                // zlib's
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < d.length; i++) c = CRC32_T[(c ^ d[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+const rd32 = (b, o) => (b[o] | b[o + 1] << 8 | b[o + 2] << 16 | b[o + 3] << 24) >>> 0;
+const le32 = (v) => [v & 0xFF, (v >>> 8) & 0xFF, (v >>> 16) & 0xFF, (v >>> 24) & 0xFF];
+// a NAME-res.bin, its header checked (magic, the header's CRC, the payload's length and CRC) -> {payload, crc};
+// throws (code "resbad") on anything else (tools/fm1_resources.py payload_of)
+function resPayload(region) {
+  const bad = () => fail("resbad", "not a resource file, or a damaged one");
+  if (region.length < RES_HEAD || rd32(region, 0) !== RES_MAGIC || rd32(region, 28) !== crc32(region.subarray(0, 28))) throw bad();
+  const len = rd32(region, 4), crc = rd32(region, 8), payload = region.subarray(RES_HEAD, RES_HEAD + len);
+  if (payload.length !== len || crc32(payload) !== crc) throw bad();
+  return { payload, crc };
+}
+
+// one MIDI in/out pair with a SysEx queue
+class Link {
+  constructor(input, output) {
+    this.input = input; this.output = output; this.q = []; this.waiter = null;
+    input.onmidimessage = (ev) => {
+      if (ev.data[0] !== 0xF0) return;
+      this.q.push(Array.from(ev.data));
+      if (this.waiter) { const w = this.waiter; this.waiter = null; w(); }
+    };
+  }
+  get lost() { return this.input.state === "disconnected" || this.output.state === "disconnected"; }
+  // false when the port is gone (unplugged): WebMIDI throws on a disconnected output
+  send(bytes) {
+    try { this.output.send(bytes); return true; } catch (_) { return false; }
+  }
+  drain() { this.q.length = 0; }
+  async read(ms) {
+    if (!this.q.length) {
+      let tm;
+      await Promise.race([new Promise((r) => { this.waiter = r; }), new Promise((r) => { tm = setTimeout(r, ms); })]);
+      clearTimeout(tm);
+      this.waiter = null;
+    }
+    return this.q.shift() || null;
+  }
+  close() { this.input.onmidimessage = null; }
+}
+
+// send a handshake -> the identity answered, null (no answer in ms), false (the send failed)
+async function ask(link, query, ms) {
+  if (!link.send(query)) return false;
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    const p = await link.read(end - Date.now());
+    if (!p) break;
+    const id = parseIdentity(p);
+    if (id) return id;
+  }
+  return null;
+}
+
+// the identity: HS_QUERY, then HS_FULL when the answer is NAME_ and three digits (a firmware on chip/ota.c tells its
+// whole identity so); the plain answer when nothing answers HS_FULL (M-VAVE's, an older build)
+// the identity a device answered is the package's: the whole of it, or NAME_ and three digits that start it (a firmware
+// that never answered HS_FULL; fm1_install.py's check, the same)
+const sameId = (text, product) => text === product || (/^[^_]+_\d{3}$/.test(text) && product.startsWith(text));
+
+async function handshake(link, tries = 3) {
+  link.drain();
+  for (let t = 0; t < tries; t++) {
+    const id = await ask(link, HS_QUERY, 1000);
+    if (id === false) return null;
+    if (id === null) continue;
+    if (IS_OTA(id) || !/^[^_]+_\d{3}$/.test(id.text)) return id;
+    const full = await ask(link, HS_FULL, 600);
+    return full && full.model === id.model && full.text.startsWith(id.text) ? full : id;
+  }
+  return null;
+}
+
+function frame(cmd, payload = []) {
+  let s = 0;
+  for (const b of payload) s += b;
+  return [0xF0, ...pack7([0x00, 0x59, cmd, payload.length & 0xFF, payload.length >> 8, 0, ...payload, ~s & 0xFF]), 0xF7];
+}
+
+const FAST_HELLO = frame(FAST_CMD, [1, FAST_CHUNK & 0xFF, FAST_CHUNK >> 8]);
+
+// any frame in the update protocol's framing, its checksum checked -> {cmd, body}, or null
+function parseFrame(pkt) {
+  if (pkt[0] !== 0xF0 || pkt[pkt.length - 1] !== 0xF7) return null;
+  const u = unpack7(pkt.slice(1, -1));
+  if (u.length < 7 || u[0] !== 0 || u[1] !== 0x59) return null;
+  const n = u[3] | (u[4] << 8) | (u[5] << 16);
+  if (u.length !== 7 + n) return null;
+  let s = 0;
+  for (let i = 6; i < 6 + n; i++) s += u[i];
+  return (~s & 0xFF) === u[6 + n] ? { cmd: u[2], body: u.slice(6, 6 + n) } : null;
+}
+
+// the UFW's CRC16 (XMODEM: poly 0x1021, init 0), as felucca-bsp chip/ota.c ota_crc16
+const UFW_CRC16_T = (() => {
+  const t = new Uint16Array(256);
+  for (let n = 0; n < 256; n++) { let c = n << 8; for (let k = 0; k < 8; k++) c = c & 0x8000 ? (c << 1) ^ 0x1021 : c << 1; t[n] = c & 0xFFFF; }
+  return t;
+})();
+function ufwCrc16(d, c = 0) {   // (not crc16: fm1pkg.js has one, and the installer page inlines both)
+  for (let i = 0; i < d.length; i++) c = (UFW_CRC16_T[((c >> 8) ^ d[i]) & 0xFF] ^ (c << 8)) & 0xFFFF;
+  return c;
+}
+
+// the fast install's table: n entries, one per 4 KiB sector of the image from off: [CRC16, CRC-32] little-endian
+function sectorTable(image, off, n) {
+  const t = [];
+  for (let k = 0; k < n; k++) {
+    const sec = image.subarray(off + k * FAST_CHUNK, off + (k + 1) * FAST_CHUNK), c = ufwCrc16(sec);
+    t.push(c & 0xFF, c >> 8, ...le32(crc32(sec)));
+  }
+  return t;
+}
+
+// the package brings a Felucca update loader (its marker): only that loader hears the fast install's hello
+function hasLoader(image) {
+  outer: for (let i = image.indexOf(LOADER_MARK[0]); i >= 0 && i + LOADER_MARK.length <= image.length;
+    i = image.indexOf(LOADER_MARK[0], i + 1)) {
+    for (let k = 1; k < LOADER_MARK.length; k++) if (image[i + k] !== LOADER_MARK[k]) continue outer;
+    return true;
+  }
+  return false;
+}
+
+// the fast install's word: true when the loader answers it within 0.5 s (it holds for the next session); an older
+// loader, or one still in a fast session it kept (it asks 4 KiB all the same: serve takes them), says nothing
+async function fastHello(link) {
+  link.drain();
+  if (!link.send(FAST_HELLO)) return false;
+  const end = Date.now() + 500;
+  while (Date.now() < end) {
+    const p = await link.read(end - Date.now());
+    if (!p) break;
+    const f = parseFrame(p);
+    if (f && f.cmd === FAST_CMD && f.body.length === 3 && f.body[0] === 1 && (f.body[1] | (f.body[2] << 8)) >= FAST_CHUNK) return true;
+  }
+  return false;
+}
+
+// send a command -> the payload of its reply, or null
+async function query(link, cmd, payload = []) {
+  link.drain();
+  if (!link.send(frame(cmd, payload))) return null;
+  const end = Date.now() + 1500;
+  while (Date.now() < end) {
+    const p = await link.read(end - Date.now());
+    if (!p) break;
+    if (p[0] !== 0xF0 || p[p.length - 1] !== 0xF7) continue;
+    const u = unpack7(p.slice(1, -1));
+    if (u.length < 7 || u[0] !== 0 || u[1] !== 0x59 || u[2] !== cmd) continue;
+    let s = 0;
+    for (let i = 6; i < u.length; i++) s += u[i];
+    if ((s & 0xFF) === 0xFF) return u.slice(6, 6 + (u[3] | (u[4] << 8)));
+  }
+  return null;
+}
+
+class Updater {
+  constructor(access, log) {
+    this.access = access;
+    this.log = log || (() => {});
+    this.names = PORT_NAMES.slice();        // the usual names (setNames adds the user's own)
+    this.allowed = new Set();               // ports the user picked although their names are none of the usual ones
+    this.baseline = null;                   // the ports when an update started (watch)
+    this.answered = new Set();              // ports found by answering() (a page may remember them, as the user's picks)
+    this.classic = isAlsa(globalThis.navigator && navigator.userAgent);   // never the fast install (write)
+    this.pause = 10;                        // ms before each answer of the classic protocol (tests: 0)
+  }
+
+  setNames(list) { this.names = [...PORT_NAMES, ...list.map((x) => String(x).trim().toLowerCase()).filter(Boolean)]; }
+  allow(name) { this.allowed.add(name); }
+  usual(name) { return usualName(name, this.names); }
+
+  // the port names now: an FM-1 restarting into its update loader and back can come back under another name (the loader
+  // has another USB id, and macOS names a port from its own cache, by USB id and socket). Until unwatch(), a port that
+  // was not there now is asked too
+  watch() { this.baseline = new Set(livePorts(this.access.inputs).map((i) => i.name || "")); }
+  unwatch() { this.baseline = null; }
+
+  // the port names that have an input and an output, whatever they are called (for a list to pick from)
+  ports() { return [...new Set(pairs(this.access).map((p) => p.name))].filter((n) => !IS_BLUETOOTH(n)); }
+
+  // never probe other gear: a usual name, a port the user allowed or that answered a HELLO, or one that appeared during
+  // an update; never a Bluetooth MIDI port
+  askable(name) { return !IS_BLUETOOTH(name) && (this.usual(name) || this.allowed.has(name) || (!!this.baseline && !this.baseline.has(name || ""))); }
+
+  // FM-1s on ports of any name: the ones that answer the screen reader's HELLO (fm1ports.js askAll; every fm1-base
+  // firmware does), allowed from then on -> their port names (also kept in this.answered)
+  async answering() {
+    const got = await askAll(this.access, { skip: (n) => this.askable(n) || IS_BLUETOOTH(n) });
+    for (const g of got) { this.allow(g.name); this.answered.add(g.name); }
+    return got.map((g) => g.name);
+  }
+
+  // find(), and when nothing answers on the ports asked, again after asking the others for a HELLO
+  async findAny(filter) {
+    return (await this.find(filter)) || ((await this.answering()).length ? await this.find(filter) : null);
+  }
+
+  // ask one port who it is (allowing it): -> its identity, or null
+  async probe(name) {
+    this.allow(name);
+    const dev = await this.find(null, name);
+    if (!dev) return null;
+    dev.link.close();
+    return dev.id;
+  }
+
+  // every in/out pair with the same port name that answers the handshake (only: the port called only)
+  async find(filter, only) {
+    for (const input of livePorts(this.access.inputs)) {
+      if (IS_BLUETOOTH(input.name) || (only != null ? input.name !== only : !this.askable(input.name))) continue;
+      const output = outputFor(this.access, input);
+      if (!output) continue;
+      try { await input.open(); await output.open(); } catch (_) { continue; }
+      const link = new Link(input, output);
+      const id = await handshake(link, 2);
+      if (id && (!filter || filter(id))) return { link, id, name: input.name };
+      link.close();
+    }
+    return null;
+  }
+
+  // a device back from an update that answered only NAME_ and three digits, the start of the identity it should have
+  // (product): asked again for its whole identity, for up to ms. Its first boot can be slow to answer HS_FULL (a
+  // firmware setting up its store after another firmware's: flash erased with the interrupts off), and handshake waits
+  // only 600 ms for it. The link closed after.
+  async settle(back, product, ms = 10000) {
+    const end = Date.now() + ms;
+    while (back.id.text !== product && product.startsWith(back.id.text) && Date.now() < end) {
+      await sleep(500);
+      const full = await ask(back.link, HS_FULL, 1500);
+      if (full === false) break;
+      if (full && full.model === back.id.model && full.text.startsWith(back.id.text)) back.id = full;
+    }
+    back.link.close();
+  }
+
+  async waitFor(filter, ms) {
+    const end = Date.now() + ms;
+    while (Date.now() < end) {
+      const dev = await this.find(filter);
+      if (dev) return dev;
+      await sleep(1000);
+    }
+    return null;
+  }
+
+  // serve read requests until the device asks for one of the finish addresses; stops early
+  // when the port disappears (lost: true) instead of waiting out idleMs. The update loader (opt.loader) may also ask
+  // 4 KiB reads and the sector table (the fast install: one it said yes to, opt.fast, or a fast session it kept) and
+  // say how far it compared (cmd 0x32 -> opt.onCheck(k, n)); onProgress(served, bytes, addr, len)
+  async serve(link, image, finishAddr, idleMs, onProgress, opt = {}) {
+    let served = 0, bytes = 0, last = Date.now();
+    for (;;) {
+      const pkt = await link.read(1000);
+      if (!pkt) {
+        if (link.lost) return { served, finished: false, lost: true };
+        if (Date.now() - last > idleMs) return { served, finished: false };
+        continue;
+      }
+      const r = parseRequest(pkt);
+      if (!r) {
+        const f = opt.loader && opt.onCheck ? parseFrame(pkt) : null;
+        if (f && f.cmd === CHECK_CMD && f.body.length === 4) {
+          last = Date.now();
+          opt.onCheck(f.body[0] | (f.body[1] << 8), f.body[2] | (f.body[3] << 8));
+        }
+        continue;
+      }
+      last = Date.now();
+      if (r.addr === 0xE0000000 || r.addr === 0xF0000000) {
+        link.send(response(r.addr, [...new TextEncoder().encode("success"), 0]));
+        if (r.addr === finishAddr) return { served, finished: true };
+        continue;
+      }
+      let data;
+      if (opt.loader && r.addr >= TABLE && r.addr < TABLE_END) {
+        const off = r.addr - TABLE, n = Math.floor(r.len / 6);
+        if (!r.len || r.len % 6 || r.len > FAST_CHUNK || off + n * FAST_CHUNK > image.length) throw fail("badreq", `bad table request ${off.toString(16)}+${r.len}`);
+        data = sectorTable(image, off, n);
+      } else {
+        if (r.len > (opt.loader ? FAST_CHUNK : MAXDATA) || r.addr + r.len > image.length) throw fail("badreq", `bad request ${r.addr.toString(16)}+${r.len}`);
+        data = Array.from(image.subarray(r.addr, r.addr + r.len));
+      }
+      if (!opt.fast && this.pause) await sleep(this.pause);
+      if (!link.send(response(r.addr, data, r.fl))) {
+        return { served, finished: false, lost: true };
+      }
+      served++;
+      bytes += r.len;
+      if (onProgress) onProgress(served, bytes, r.addr, r.len);
+    }
+  }
+
+  // full install: running firmware -> loader -> new firmware
+  async install(image, product, onStep, sha256) {
+    const step = onStep || (() => {});
+    const dev = await this.findAny((id) => !IS_OTA(id));
+    if (!dev) throw fail("notfound", "FM-1 not found (USB cable, and no other app using it?)");
+    const [model] = product.split("_");
+    if (dev.id.model !== model) { dev.link.close(); throw fail("model", `the device is ${dev.id.text}, the package is for ${product}`); }
+    if (dev.id.open) await this.arm(dev, image, product, sha256);
+    try { return await this.stages(dev, image, product, step); } finally { this.unwatch(); }
+  }
+
+  async stages(dev, image, product, step) {
+    this.watch();
+    step("start", dev.id.text);
+    dev.link.send(UPGRADE);
+    await sleep(2000);
+    const s1 = await this.serve(dev.link, image, 0xE0000000, 8000, (n, b) => step("verify", n, b));
+    dev.link.close();
+    if (!s1.finished) throw fail(s1.lost ? "lost" : "stopped", `the device ${s1.lost ? "was disconnected" : "stopped"} after ${s1.served} requests: nothing was written`);
+    step("loader");
+    await sleep(3000);
+    const ota = await this.waitFor(IS_OTA, 30000);
+    if (!ota) throw fail("noloader", "the update loader did not appear. Replug the USB cable and press Install again: the device stays in update mode until it is finished.");
+    const s2 = await this.write(ota, image, step);
+    if (!s2.finished) throw fail(s2.lost ? "lost" : "stopped", `the loader ${s2.lost ? "was disconnected" : "stopped"} after ${s2.served} requests. Replug and press Install again to resume.`);
+    step("reboot");
+    await sleep(3000);
+    const back = await this.waitFor((id) => !IS_OTA(id), 40000);
+    if (!back) throw fail("noreturn", "the device did not come back: power-cycle it");
+    await this.settle(back, product);
+    if (!sameId(back.id.text, product)) throw fail("mismatch", `installed, but the device reports ${back.id.text}`, back.id.text);
+    step("done", back.id.text);
+    return back.id.text;
+  }
+
+  // m-bootloader (github.com/jvitkauskas/m-bootloader, MIT) after an install: the running firmware (product)
+  // stages the package's installer (no flash.bin: any well-made writer, felucca-bsp chip/ota.c) and resets; the bootloader
+  // runs it, it rewrites the boot area [0, 0x4000) only and restarts into the firmware. It never talks to us:
+  // we wait for the firmware to come back. A firmware that does not know it refuses it, and nothing is written.
+  async installBoot(image, product, onStep) {
+    this.watch();
+    try { return await this.bootStages(image, product, onStep || (() => {})); } finally { this.unwatch(); }
+  }
+
+  async bootStages(image, product, step) {
+    const dev = await this.waitFor((id) => !IS_OTA(id) && id.text === product, 40000);
+    if (!dev) throw fail("noreturn", "the device did not come back: power-cycle it");
+    step("bootstart");
+    dev.link.send(UPGRADE);
+    await sleep(2000);
+    const s = await this.serve(dev.link, image, 0xE0000000, 8000);
+    dev.link.close();
+    if (!s.finished) throw fail(s.lost ? "lost" : "bootrefused", `m-bootloader: the device stopped after ${s.served} requests: nothing was written`);
+    step("bootwrite");
+    await sleep(3000);
+    const back = await this.waitFor((id) => !IS_OTA(id), 40000);
+    if (!back) throw fail("noreturn", "the device did not come back: power-cycle it");
+    back.link.close();
+    step("bootdone", back.id.text);
+    return back.id.text;
+  }
+
+  // M-VAVE's Open firmware: allow the update of M-VAVE's own firmware (sha256: the package file's, hex)
+  async arm(dev, image, product, sha256) {
+    if (!IS_STOCK(product) || !/^[0-9a-f]{64}$/.test(sha256 || "")) {
+      dev.link.close();
+      throw fail("open", `This FM-1 runs M-VAVE's ${dev.id.text} firmware. Put the stock firmware back first ("Back to the stock firmware"), then install this.`, dev.id.text);
+    }
+    const cap = await query(dev.link, 49);
+    if (!cap || cap.length !== 47 || String.fromCharCode(...cap.slice(0, 4)) !== "FMC1" || cap[6] !== 0) {
+      dev.link.close();
+      throw fail("stopped", `${dev.id.text} did not accept the update: nothing was written`);
+    }
+    const n = image.length;
+    const tag = sha256.match(/../g).map((h) => parseInt(h, 16));
+    const ack = await query(dev.link, 50, [1, cap[5], n & 0xFF, (n >>> 8) & 0xFF, (n >>> 16) & 0xFF, (n >>> 24) & 0xFF, ...tag]);
+    if (!ack || ack.length !== 1 || ack[0] !== 0) {
+      dev.link.close();
+      throw fail("stopped", `${dev.id.text} refused the package: nothing was written`);
+    }
+  }
+
+  // the resource region after an install (resPayload's file): once the FM-1 runs product, RES_REQ, then its reads
+  // answered -> 0 written (or there already), else the FM-1's code (device/res.c: 2 transfer, 7 erase, 8 write,
+  // 10 playing, 20 another build's, 21 the store's move not done, 22 the check). Throws noreturn, lost, stopped, badreq
+  async installRes(region, product, onProgress) {
+    const { payload, crc } = resPayload(region);
+    const dev = await this.waitFor((id) => !IS_OTA(id) && id.text === product, 40000);
+    if (!dev) throw fail("noreturn", "the device did not come back: power-cycle it");
+    const { link } = dev;
+    try {
+      link.drain();
+      link.send(frame(RES_REQ, [...le32(payload.length), ...le32(crc)]));
+      let last = Date.now(), idle = 10000;                /* (the first read after the region's erase) */
+      for (;;) {
+        const pkt = await link.read(500);
+        if (!pkt) {
+          if (link.lost) throw fail("lost", "the device was disconnected");
+          if (Date.now() - last > idle) throw fail("stopped", "the device stopped asking for the resources");
+          continue;
+        }
+        const r = parseRequest(pkt);
+        if (!r) continue;
+        last = Date.now(); idle = 10000;
+        const top = (r.addr & 0xFF000000) >>> 0;
+        if (top === RES_OK || top === RES_FAIL) {
+          link.send(response(r.addr, [...new TextEncoder().encode("success"), 0], r.fl));
+          return top === RES_OK ? 0 : (r.addr & 0xFFFF) || 99;
+        }
+        if (r.len > MAXDATA || r.addr + r.len > payload.length) throw fail("badreq", `bad request ${r.addr.toString(16)}+${r.len}`);
+        if (!link.send(response(r.addr, Array.from(payload.subarray(r.addr, r.addr + r.len)), r.fl))) throw fail("lost", "the device was disconnected");
+        if (onProgress) onProgress(((r.addr + r.len) * 100) / payload.length);
+      }
+    } finally { link.close(); }
+  }
+
+  // step 2 with the loader found by find()/waitFor(): the fast install when the loader answers its hello (not with
+  // this.classic, nor for a package without a Felucca loader), else the classic one. step("write", served, bytes) as
+  // before; in the fast install step("write", served, bytes, pct) with pct the share of the app area compared or
+  // written (0..99, never back), and step("mode", "fast" | "classic") first
+  async write(ota, image, step) {
+    const fast = !this.classic && hasLoader(image) && await fastHello(ota.link);
+    step("mode", fast ? "fast" : "classic");
+    let pct = 0, off = null, n = 0;
+    const show = (p, served, bytes) => { if (p > pct) { pct = p; step("write", served, bytes, pct); } };
+    const onRead = (served, bytes, addr, len) => {
+      if (addr >= TABLE && addr < TABLE_END) { off = addr - TABLE; n = Math.floor(len / 6); }
+      else if (off !== null) { if (n && addr >= off) show(Math.min(99, Math.floor(((Math.floor((addr - off) / FAST_CHUNK) + 1) * 100) / n)), served, bytes); }
+      else step("write", served, bytes);
+    };
+    const onCheck = (k, total) => { if (total) show(Math.min(99, Math.floor((k * 100) / total)), 0, 0); };
+    ota.link.send(UPGRADE);
+    await sleep(fast ? 50 : 2000);
+    const s2 = await this.serve(ota.link, image, 0xF0000000, 180000, onRead, { loader: true, fast, onCheck });
+    ota.link.close();
+    return s2;
+  }
+
+  // resume: the device is already in update mode (loader) -> true when the write finished. With the product, a loader of
+  // M-VAVE's own firmware is refused unless the product is M-VAVE's too (foreign), and the
+  // FM-1 has to come back running it (as at the end of install)
+  async resume(image, onStep, product) {
+    const step = onStep || (() => {});
+    const ota = await this.find(IS_OTA);
+    if (!ota) return false;
+    if (product && !IS_STOCK(product) && IS_MVAVE_LOADER(ota.id)) {
+      ota.link.close();
+      throw fail("foreign", `the FM-1 is in the update mode of M-VAVE's own firmware (${ota.id.text}) and this package is not for it: nothing was written`, ota.id.text);
+    }
+    this.watch();
+    try {
+      if (!(await this.write(ota, image, step)).finished) return false;
+      if (product) {
+        step("reboot");
+        await sleep(3000);
+        const back = await this.waitFor((id) => !IS_OTA(id), 40000);
+        if (!back) throw fail("noreturn", "the device did not come back: power-cycle it");
+        await this.settle(back, product);
+        if (!sameId(back.id.text, product)) throw fail("mismatch", `written, but the device reports ${back.id.text}`, back.id.text);
+        step("done", back.id.text);
+      }
+      return true;
+    } finally { this.unwatch(); }
+  }
+}
+
+const $ = (id) => document.getElementById(id);
+const TEXT = {
+  ja: {
+    title: "TERYKONS をインストール",
+    intro: "FM-1 を USB で接続し、「インストール」を押してください。Chrome か Edge で使えます。ブラウザが MIDI の使用許可を一度求めるので、許可してください。",
+    newtab: "（新しいタブで開きます）", progress: "進行状況", pct: " {n}%",
+    warn: "書き込み中は USB を抜かないでください。",
+    install: "インストール", other: "English",
+    manual: "TERYKONS のページへ",
+    direct: "USB ケーブルはパソコンに直接つないでください。Probe や Transporter などの機材は不要です。",
+    brick: "万一 FM-1 が起動しなくなった場合は、Mac から標準ファームウェアに戻せます:",
+    bricklink: "起動しない FM-1 の復旧（英語）",
+    back: "公式ファームウェアに戻すには、このページ下の「純正ファームウェアに戻す」か、M-VAVE 公式のアップデーター M-UPGRADE（Downloads → PC Software → M-UPGRADE）を使います。M-UPGRADE 3.11 はこのページのバージョンを見つけますが、それより古いバージョンは見つけられません（「A USB MIDI device is present but did not answer」と表示されます）。その場合はこのページ下のボタンを使ってください。",
+    stockh: "純正ファームウェアに戻す",
+    stockwhy: "M-VAVE の FM-1 ファームウェアを、TERYKONS（またはそのセーフモード）から同じ USB ケーブルで書き込みます。TERYKONS で保存したものは消えることがあります。",
+    stock1: "M-VAVE の FM-1 ファームウェアをダウンロード:",
+    stock2: "ダウンロードしたファイルを選ぶ:",
+    stock3: "FM-1 を USB で接続し、下のボタンを押す。",
+    stockinstall: "純正ファームウェアを書き込む",
+    stockok: "M-VAVE の FM-1 ファームウェアです。チェックサムが一致しました。ボタンを押してください。",
+    stockbad: "これは M-VAVE の FM-1 ファームウェアのファイルではありません。上のリンクのファイルを選んでください。",
+    stockdone: "完了。FM-1 は純正ファームウェアで起動しました。",
+    nomidi: "このブラウザでは使えません。Chrome か Edge で開いてください。", loadfail: "読み込めませんでした: ",
+    start: "開始します", verify: "確認中", loader: "書き込みモードに切り替え中", write: "書き込み中",
+    reboot: "再起動中", done: "完了しました", stopped: "途中で止まりました。USB を挿し直してもう一度押してください。",
+    error: "エラー: ",
+    denied: "MIDI（SysEx）の使用が許可されませんでした。アドレスバーのサイト設定で MIDI を許可して、もう一度押してください。",
+    notfound: "FM-1 が見つかりません。USB ケーブル（データ通信用か）を確かめ、MIDI を使う他のアプリやブラウザのタブ（別のファームウェアのインストーラーやエディター）を閉じてから、もう一度押してください。別のファームウェアからは、そのまま起動した状態で構いません（アップデートモードは不要です）。",
+    model: "接続されている機器は FM-1 ではありません。",
+    lost: "USB の接続が切れました。挿し直してもう一度押してください。",
+    noloader: "書き込みモードの FM-1 が見つかりません。USB を挿し直してもう一度押してください（終わるまで書き込みモードのままです）。",
+    noreturn: "FM-1 が戻ってきません。電源を入れ直してください。",
+    mismatch: "書き込みは終わりましたが、FM-1 が別のバージョンを報告しています: ",
+    badpkg: "インストールするファイルが壊れています。ページを再読み込みしてください。",
+    foreign: "FM-1 は M-VAVE 純正ファームウェアのアップデートモードで待機しています。そのアップデータはイメージの配置が異なる可能性があるため、何も書き込んでいません。M-VAVE のアップデータでその更新を終えるか、先に「純正ファームウェアに戻す」を実行してください。FM-1 の応答: ",
+    leave: "書き込み中です。ページを閉じないでください。",
+    license: "GPL-3.0-only、無保証。ソース:",
+    reporth: "不具合を報告する",
+    reportwhy: "FM-1 がクラッシュしたら、電源を切らずに USB で接続し、下のボタンを押してください。クラッシュの記録は再起動では残りますが、電源を切ると消えます。表示された内容をコピーして、何をしていたかと一緒に送ってください。",
+    reportread: "クラッシュの記録を読む", reportcopy: "コピー", reportlabel: "クラッシュの記録",
+    reportwait: "読み込み中…", reportnone: "応答がありません。FM-1 が TERYKONS を実行しているか確かめてください。",
+    reportok: "読み込みました。コピーして送ってください。", reportcopied: "コピーしました。",
+    mboot: "m-bootloader も書き込む: 電源を入れるときに PLAY を押したままでリカバリーメニュー、REC でアップデートモード。ファームウェアが起動しないときにも使えます。",
+    mbootwhy: "Julius Vitkauskas によるオープンなブートローダー（MIT）。M-VAVE のブートローダーと置き換わり、ファームウェアを更新しても残ります。「純正ファームウェアに戻す」で M-VAVE のものに戻ります。",
+    confirmh: "インストールの前に",
+    confirm1: "書き込み中、FM-1 の画面には UPDATING と進み具合が出るか、暗いままになります。このページに「完了しました」と出るまで、USB ケーブルを抜いたり電源を切ったりしないでください。数分かかることがあります。",
+    confirmboot: "ファームウェアの後に m-bootloader を書き込みます。FM-1 はその間にもう一度再起動します。",
+    bakh: "先にバックアップを。", confirmbak: "書き込みで TERYKONS に保存したものが消えることがあります。",
+    bakok: "バックアップを取った（または残したいものはない）",
+    backuplink: "TERYKONS をバックアップする", confirmgo: "書き込む", confirmcancel: "キャンセル",
+    bootstart: "m-bootloader を書き込み中", bootwrite: "m-bootloader を書き込み中。FM-1 は自動で再起動します",
+    bootdone: "完了しました（m-bootloader 付き）",
+    bootrefused: "TERYKONS はインストールされましたが、m-bootloader は書き込めませんでした。ほかは何も変わっていません。",
+    stockdamaged: "このファイルは壊れています。もう一度ダウンロードしてください。",
+    stockunknown: "M-VAVE の FM-1 ファームウェアです（このページにチェックサムのないバージョン）。書き込む前に FM-1 がもう一度確認します。ボタンを押してください。",
+    stockmodified: "このファイルは M-VAVE のものではありません。チェックサムを知っているバージョンだと名乗っていますが、チェックサムが一致しません。上のリンクからもう一度ダウンロードしてください。",
+    pickh: "FM-1 が別の名前になっていませんか？",
+    pickwhy: "パソコンが FM-1 のポートを別の機器の名前で表示することがあります（Mac は USB の差し込み口ごとに名前を覚えます）。このページが自動で問い合わせるのは、FM-1 によくある名前のポートだけです。下の一覧にお使いの FM-1 があれば、「試す」を押してください。",
+    tryport: "試す", pickwait: "問い合わせ中…", pickempty: "ほかの MIDI ポートはありません。",
+    picknone: "{port} からは FM-1 の応答がありません。",
+    pickok: "{port} で {id} が見つかりました。このブラウザが覚えておきます。もう一度押してください。",
+    res: "TERYKONS のデータを書き込み中", resdone: "完了しました（TERYKONS のデータも書き込みました）",
+    resfail: "TERYKONS はインストールされ、動きます。ただしTERYKONS のデータは、もう一度インストールするまでありません。書き込めなかった理由: ",
+    res2: "転送が途中で止まりました。", res7: "FM-1 がメモリを消去できませんでした。", res8: "FM-1 がメモリに書き込めませんでした。",
+    res10: "FM-1 が再生中です。止めてから、もう一度インストールしてください。", res20: "このTERYKONS のデータは TERYKONS の別のビルドのものです。",
+    res21: "FM-1 が保存したものを移動中です。電源を入れ直してから、もう一度インストールしてください。",
+    res22: "書き込んだ内容の確認に失敗しました。", resload: "TERYKONS のデータのファイルを読み込めませんでした。ページを再読み込みしてください。",
+    resnoreturn: "インストール後、FM-1 が応答しませんでした。", reslost: "USB の接続が切れました。",
+    resother: "エラーコード ",
+  },
+  uk: {
+    title: "Встановлення TERYKONS",
+    intro: "Підключіть FM-1 через USB і натисніть «Встановити». Працює в Chrome або Edge; браузер один раз попросить дозволу на MIDI — дозвольте.",
+    newtab: " (відкриється в новій вкладці)", progress: "Перебіг", pct: ", {n} відсотків",
+    warn: "Не виймайте USB-кабель під час запису.",
+    install: "Встановити", other: "English",
+    manual: "Назад до TERYKONS",
+    direct: "Підключайте USB-кабель просто до комп'ютера. Probe чи Transporter не потрібні.",
+    brick: "Якщо FM-1 більше не запускається, Mac може повернути заводську прошивку:",
+    bricklink: "як відновити FM-1, що не запускається (англійською)",
+    back: "Щоб повернутися до офіційної прошивки, скористайтеся кнопкою «Повернути заводську прошивку» нижче або власним оновлювачем M-VAVE, M-UPGRADE (Downloads → PC Software → M-UPGRADE). M-UPGRADE 3.11 знаходить версію з цієї сторінки, але не старіші (пише «A USB MIDI device is present but did not answer»): для них — кнопка нижче.",
+    stockh: "Повернути заводську прошивку",
+    stockwhy: "Записує назад власну прошивку FM-1 від M-VAVE — з TERYKONS (або з його безпечного режиму, або з іншої прошивки з тим самим входом оновлення) тим самим USB-кабелем. Збережене в TERYKONS може зникнути.",
+    stock1: "Завантажте прошивку FM-1 від M-VAVE:",
+    stock2: "Виберіть завантажений файл:",
+    stock3: "Підключіть FM-1 через USB і натисніть кнопку нижче.",
+    stockinstall: "Встановити заводську прошивку",
+    stockok: "Це прошивка FM-1 від M-VAVE, контрольна сума збігається. Натисніть кнопку, щоб її встановити.",
+    stockbad: "Це не прошивка FM-1 від M-VAVE. Виберіть файл за посиланням вище.",
+    stockdone: "Готово. FM-1 перезапустився з рідною прошивкою.",
+    nomidi: "Цей браузер так не вміє. Відкрийте сторінку в Chrome або Edge.", loadfail: "Не вдалося завантажити: ",
+    start: "Починаємо", verify: "Перевірка", loader: "Перехід у режим оновлення", write: "Запис",
+    reboot: "Перезапуск", done: "Готово", stopped: "Зупинилося. Перепідключіть USB-кабель і натисніть «Встановити» ще раз.",
+    error: "Помилка: ",
+    denied: "Доступ до MIDI (SysEx) не дозволено. Дозвольте MIDI в налаштуваннях сайту (адресний рядок) і натисніть «Встановити» ще раз.",
+    notfound: "FM-1 не знайдено. Перевірте USB-кабель (потрібен кабель для даних), закрийте інші застосунки й вкладки, що використовують MIDI (інсталятор чи редактор іншої прошивки), і натисніть «Встановити» ще раз. Якщо на FM-1 інша прошивка, залиште її запущеною як є: режим оновлення не потрібен.",
+    model: "Підключений пристрій — не FM-1.",
+    lost: "USB-з'єднання обірвалося. Перепідключіть кабель і натисніть «Встановити» ще раз.",
+    noloader: "FM-1 у режимі оновлення не знайдено. Перепідключіть USB-кабель і натисніть «Встановити» ще раз (він лишається в режимі оновлення, доки все не закінчиться).",
+    noreturn: "FM-1 не повернувся. Вимкніть і ввімкніть його.",
+    mismatch: "Записано, але FM-1 повідомляє іншу версію: ",
+    badpkg: "Файл для встановлення пошкоджено. Перезавантажте сторінку.",
+    foreign: "FM-1 чекає в режимі оновлення власної прошивки M-VAVE, яка може розкладати образ інакше, тож нічого не записано. Завершіть те оновлення оновлювачем M-VAVE або спершу поверніть заводську прошивку («Повернути заводську прошивку»). FM-1 повідомляє: ",
+    leave: "Іде запис. Не закривайте сторінку.",
+    license: "GPL-3.0-only, без гарантій. Код:",
+    reporth: "Повідомити про проблему",
+    reportwhy: "Якщо FM-1 зависнув або впав, не вимикайте його: підключіть через USB і натисніть кнопку нижче. Запис про збій переживає перезапуск, але не вимкнення. Скопіюйте те, що з'явиться, і надішліть разом з описом, що ви робили.",
+    reportread: "Прочитати звіт про збій", reportcopy: "Копіювати", reportlabel: "Звіт про збій",
+    reportwait: "Читаю…", reportnone: "Немає відповіді. Перевірте, що на FM-1 працює TERYKONS.",
+    reportok: "Прочитано. Скопіюйте й надішліть.", reportcopied: "Скопійовано.",
+    mboot: "Також встановити m-bootloader: утримуйте PLAY під час увімкнення — меню відновлення, REC — режим оновлення, навіть коли прошивка не запускається.",
+    mbootwhy: "Відкритий завантажувач від Julius Vitkauskas (MIT). Замінює завантажувач M-VAVE і лишається після оновлень прошивки; «Повернути заводську прошивку» ставить назад завантажувач M-VAVE.",
+    confirmh: "Перед встановленням",
+    confirm1: "Під час запису на екрані FM-1 буде UPDATING і смужка, або він лишиться темним. Не виймайте USB-кабель і не вимикайте FM-1, доки ця сторінка не напише «Готово». Це може тривати кілька хвилин.",
+    confirmboot: "m-bootloader записується після прошивки: для нього FM-1 перезапуститься ще раз.",
+    bakh: "Спершу резервна копія.", confirmbak: "Встановлення може стерти те, що зберіг TERYKONS.",
+    bakok: "Я зробив копію, або зберігати нічого.",
+    backuplink: "Резервна копія TERYKONS", confirmgo: "Встановити", confirmcancel: "Скасувати",
+    bootstart: "Встановлюю m-bootloader", bootwrite: "Встановлюю m-bootloader: FM-1 перезапуститься сам",
+    bootdone: "Готово, з m-bootloader",
+    bootrefused: "TERYKONS встановлено, але m-bootloader — ні: більше нічого не змінено.",
+    stockdamaged: "Файл пошкоджено. Завантажте його ще раз.",
+    stockunknown: "Це прошивка FM-1 від M-VAVE, версія, для якої ця сторінка не має контрольної суми. FM-1 перевірить її ще раз перед записом. Натисніть кнопку, щоб її встановити.",
+    stockmodified: "Це не файл M-VAVE: він називає себе версією, чию контрольну суму ця сторінка знає, але сума інша. Завантажте його ще раз за посиланням вище.",
+    pickh: "FM-1 під іншою назвою?",
+    pickwhy: "Комп'ютер може показувати порт FM-1 під назвою іншого пристрою (Mac запам'ятовує назви за USB-гніздом). Сама сторінка опитує лише порти зі звичними для FM-1 назвами. Якщо ваш FM-1 є в цьому списку, натисніть на ньому «Спробувати».",
+    tryport: "Спробувати", pickwait: "Питаю…", pickempty: "Інших MIDI-портів немає.",
+    picknone: "Жоден FM-1 не відповів на {port}.",
+    pickok: "Знайдено {id} на {port}. Цей браузер його запам'ятає. Натисніть кнопку ще раз.",
+    res: "Запис даних TERYKONS", resdone: "Готово, з записом даних TERYKONS.",
+    resfail: "TERYKONS встановлено й працює, але без даних TERYKONS, доки не встановите ще раз. Не записано: ",
+    res2: "передача зупинилася.", res7: "FM-1 не зміг стерти пам'ять.", res8: "FM-1 не зміг записати пам'ять.",
+    res10: "FM-1 грає. Зупиніть його й встановіть ще раз.", res20: "файл даних TERYKONS — для іншої збірки TERYKONS.",
+    res21: "FM-1 ще переносить збережене. Вимкніть і ввімкніть його, тоді встановіть ще раз.",
+    res22: "записане не пройшло перевірки.", resload: "файл даних TERYKONS не завантажився. Перезавантажте сторінку.",
+    resnoreturn: "FM-1 не відповів після оновлення.", reslost: "USB-з'єднання обірвалося.",
+    resother: "код помилки ",
+  },
+  en: {
+    title: "Install TERYKONS",
+    intro: "Connect the FM-1 by USB, then press Install. It works in Chrome or Edge; the browser asks once to allow MIDI: allow it.",
+    newtab: " (opens in a new tab)", progress: "Progress", pct: ", {n} percent",
+    warn: "Do not unplug the USB cable while writing.",
+    install: "Install", other: "",
+    manual: "Back to TERYKONS",
+    direct: "Connect the USB cable directly to the computer. No probe or Transporter is needed.",
+    brick: "If the FM-1 no longer starts, a Mac can put the stock firmware back:",
+    bricklink: "recovering an FM-1 that won't start",
+    back: "To go back to the official firmware, use \"Back to the stock firmware\" below, or M-VAVE's own updater, M-UPGRADE (Downloads → PC Software → M-UPGRADE). M-UPGRADE 3.11 finds the version on this page, not older ones (it says \"A USB MIDI device is present but did not answer\"): use the button below for those.",
+    stockh: "Back to the stock firmware",
+    stockwhy: "This writes M-VAVE's own FM-1 firmware back, from TERYKONS (or its safe mode, or another firmware with the same update entry) over the same USB cable. What TERYKONS saved may be lost.",
+    stock1: "Download M-VAVE's FM-1 firmware:",
+    stock2: "Choose the file you downloaded:",
+    stock3: "Connect the FM-1 by USB and press the button below.",
+    stockinstall: "Install the stock firmware",
+    stockok: "That is M-VAVE's FM-1 firmware, its checksum matches. Press the button to install it.",
+    stockbad: "That is not M-VAVE's FM-1 firmware. Choose the file from the link above.",
+    stockdone: "Done. The FM-1 has restarted with its original firmware.",
+    nomidi: "This browser cannot do it. Open the page in Chrome or Edge.", loadfail: "Could not load: ",
+    start: "Starting", verify: "Verifying", loader: "Switching to update mode", write: "Writing",
+    reboot: "Restarting", done: "Done", stopped: "Stopped. Replug the USB cable and press Install again.",
+    error: "Error: ",
+    denied: "MIDI (SysEx) access was not allowed. Allow MIDI in the site settings (address bar) and press Install again.",
+    notfound: "FM-1 not found. Check the USB cable (a data cable), close other apps and browser tabs that use MIDI (another firmware's installer or editor), and press Install again. Coming from another firmware, leave it running as it is: no update mode is needed.",
+    model: "The connected device is not an FM-1.",
+    lost: "The USB connection was lost. Replug it and press Install again.",
+    noloader: "The FM-1 in update mode was not found. Replug the USB cable and press Install again (it stays in update mode until it is finished).",
+    noreturn: "The FM-1 did not come back. Power-cycle it.",
+    mismatch: "Written, but the FM-1 reports another version: ",
+    badpkg: "The file to install is damaged. Reload the page.",
+    foreign: "The FM-1 is waiting in the update mode of M-VAVE's own firmware, which may lay the image out differently, so nothing was written. Finish that update with M-VAVE's updater, or put the stock firmware back first (\"Back to the stock firmware\"). The FM-1 reports: ",
+    leave: "Writing. Do not close the page.",
+    license: "GPL-3.0-only, no warranty. Source:",
+    reporth: "Report a problem",
+    reportwhy: "If the FM-1 crashed, don't switch it off: connect it by USB and press the button below. The crash record survives a restart, but not switching off. Copy what appears and send it, with what you were doing at the time.",
+    reportread: "Read the crash report", reportcopy: "Copy", reportlabel: "Crash report",
+    reportwait: "Reading…", reportnone: "No answer. Check that the FM-1 is running TERYKONS.",
+    reportok: "Read. Copy it and send it.", reportcopied: "Copied.",
+    mboot: "Also install m-bootloader: hold PLAY while switching on for a recovery menu, or REC for update mode, even when a firmware won't start.",
+    mbootwhy: "An open bootloader by Julius Vitkauskas (MIT). It replaces M-VAVE's bootloader and stays through firmware updates; \"Back to the stock firmware\" puts M-VAVE's back.",
+    confirmh: "Before you install",
+    confirm1: "While it is written, the FM-1's screen shows UPDATING and a bar, or stays dark. Don't unplug the USB cable or switch the FM-1 off until this page says Done. It can take several minutes.",
+    confirmboot: "m-bootloader is written after the firmware: the FM-1 restarts once more for it.",
+    bakh: "Back up first.", confirmbak: "Installing can lose what TERYKONS has saved.",
+    bakok: "I've backed up, or have nothing to keep.",
+    backuplink: "Back up TERYKONS", confirmgo: "Install", confirmcancel: "Cancel",
+    bootstart: "Installing m-bootloader", bootwrite: "Installing m-bootloader: the FM-1 restarts by itself",
+    bootdone: "Done, with m-bootloader",
+    bootrefused: "TERYKONS is installed, but m-bootloader could not be: nothing else was changed.",
+    stockdamaged: "That file is damaged. Download it again.",
+    stockunknown: "That is M-VAVE's FM-1 firmware, a version this page has no checksum for. The FM-1 checks it again before writing. Press the button to install it.",
+    stockmodified: "That file is not M-VAVE's: it says it is a version whose checksum this page knows, and its checksum differs. Download it again from the link above.",
+    pickh: "Is the FM-1 under another name?",
+    pickwhy: "A computer can show an FM-1's port under another device's name (a Mac remembers names by USB socket). This page asks only the ports with an FM-1's usual names by itself. If your FM-1 is in this list, press Try on it.",
+    tryport: "Try", pickwait: "Asking…", pickempty: "No other MIDI ports.",
+    picknone: "No FM-1 answered on {port}.",
+    pickok: "Found {id} on {port}. This browser remembers it. Press the button again.",
+    res: "Writing TERYKONS's data", resdone: "Done, with TERYKONS's data written too.",
+    resfail: "TERYKONS is installed and works, but without TERYKONS's data until you install it again. Not written: ",
+    res2: "the transfer stopped.", res7: "the FM-1 could not erase its memory.", res8: "the FM-1 could not write its memory.",
+    res10: "the FM-1 is playing. Stop it, then install again.", res20: "the file of TERYKONS's data is for another build of TERYKONS.",
+    res21: "the FM-1 is still moving what it has saved. Switch it off and on, then install again.",
+    res22: "what was written did not check.", resload: "the file of TERYKONS's data did not load. Reload the page.",
+    resnoreturn: "the FM-1 did not answer after the update.", reslost: "the USB connection was lost.",
+    resother: "error code ",
+  },
+};
+/* English first, the other language a click away: 日本語, or the firmware's own (fm1.toml site_language, "uk") */
+const LANG2 = TEXT["uk"] ? "uk" : "ja";
+const LANG_NAME = { ja: "日本語", uk: "Українська" };
+TEXT.en.other = "";
+/* the site's languages (terykons/site/content/LANG/tools/install.json) over the page's own */
+for (const [l, t] of Object.entries({
+ "uk": {
+  "title": "Встановити Terykons",
+  "newtab": " (відкриється в новій вкладці)",
+  "progress": "Перебіг",
+  "pct": ": {n} %",
+  "warn": "Не від'єднуй кабель і не вимикай FM-1.",
+  "install": "Встановити",
+  "brick": "Заводську прошивку можна повернути з Mac або Linux:",
+  "bricklink": "як оживити FM-1, що не запускається (англійською)",
+  "back": "Є й програма самої M-VAVE, M-UPGRADE. Версія 3.11 бачить Terykons з цієї сторінки, але не бачить старих його версій.",
+  "stockh": "Повернути заводську прошивку",
+  "stockwhy": "Сторінка запише на FM-1 рідну прошивку M-VAVE. Збережене в Terykons може зникнути.",
+  "stock1": "Завантаж прошивку FM-1 від M-VAVE:",
+  "stock2": "Вибери завантажений файл:",
+  "stock3": "Під'єднай FM-1 через USB і натисни кнопку нижче.",
+  "stockinstall": "Записати заводську прошивку",
+  "stockok": "Це прошивка FM-1 від M-VAVE, контрольна сума збігається. Натисни кнопку, щоб її записати.",
+  "stockbad": "Це не прошивка FM-1 від M-VAVE. Вибери файл за посиланням вище.",
+  "stockdone": "Готово. FM-1 перезапустився з рідною прошивкою.",
+  "nomidi": "Цей браузер так не вміє. Відкрий сторінку в Chrome або Edge на комп'ютері.",
+  "loadfail": "Не вдалося завантажити: ",
+  "start": "Починаємо",
+  "verify": "Перевірка",
+  "loader": "Перехід у режим оновлення",
+  "write": "Запис",
+  "reboot": "Перезапуск",
+  "done": "Готово",
+  "refused": "Прошивка, яка зараз на FM-1, не прийняла файл. Terykons не встановлено, стара прошивка працює, як працювала. Від'єднай і знову під'єднай USB-кабель та натисни «Встановити» ще раз. Якщо буде те саме, збережи свої записи з тієї прошивки, поверни заводську (нижче на цій сторінці), а потім встанови Terykons.",
+  "stopped": "Зупинилося. Від'єднай і знову під'єднай USB-кабель, потім натисни «Встановити» ще раз.",
+  "error": "Помилка: ",
+  "denied": "Браузер не дав доступу до MIDI (SysEx). Дозволь MIDI в налаштуваннях сайту (значок біля адреси) і натисни «Встановити» ще раз.",
+  "notfound": "FM-1 не знайдено. Перевір USB-кабель: ним мають іти дані, а не лише заряд. Закрий інші програми й вкладки, які працюють із MIDI (інсталятор чи редактор іншої прошивки), і натисни «Встановити» ще раз. Якщо на FM-1 стоїть інша прошивка, хай працює, як є: режим оновлення вмикати не треба.",
+  "model": "Під'єднаний пристрій — не FM-1.",
+  "lost": "USB-з'єднання обірвалося. Під'єднай кабель знову й натисни «Встановити» ще раз.",
+  "noloader": "FM-1 у режимі оновлення не знайдено. Від'єднай і знову під'єднай USB-кабель, потім натисни «Встановити» ще раз. FM-1 лишається в режимі оновлення, доки запис не закінчиться.",
+  "noreturn": "FM-1 не озвався після перезапуску. Вимкни його й увімкни знову.",
+  "mismatch": "Запис завершено, але FM-1 називає іншу версію: ",
+  "badpkg": "Файл для встановлення пошкоджено. Перезавантаж сторінку.",
+  "foreign": "FM-1 чекає в режимі оновлення рідної прошивки M-VAVE. Вона може розміщувати образ у пам'яті інакше, тому нічого не записано. Заверши те оновлення програмою M-VAVE або спершу поверни заводську прошивку («Повернути заводську прошивку»). FM-1 відповідає: ",
+  "leave": "Іде запис. Не закривай сторінку.",
+  "license": "GPL-3.0-only, без жодних гарантій. Код:",
+  "reporth": "FM-1 завис або перезапустився",
+  "reportwhy": "Не вимикай його: вимкнення стирає запис про збій. Під'єднай кабель, натисни кнопку, скопіюй текст і надішли разом із розповіддю, що було перед збоєм.",
+  "reportread": "Прочитати запис про збій",
+  "reportcopy": "Копіювати",
+  "reportlabel": "Запис про збій",
+  "reportwait": "Читаю…",
+  "reportnone": "FM-1 не відповідає. Перевір, чи працює на ньому Terykons.",
+  "reportok": "Прочитано. Скопіюй і надішли.",
+  "reportcopied": "Скопійовано.",
+  "mboot": "Встановити m-bootloader разом із Terykons",
+  "mbootwhy": "З ним PLAY, затиснута під час увімкнення, відкриває меню відновлення, а REC режим оновлення, навіть якщо прошивка не запускається. Він замінює завантажувач M-VAVE і лишається після оновлень. Автор Julius Vitkauskas, ліцензія MIT.",
+  "confirmh": "Перед встановленням",
+  "confirm1": "Не від'єднуй кабель, доки сторінка не скаже «Готово».",
+  "confirmboot": "m-bootloader записується після прошивки, і заради нього FM-1 перезапуститься ще раз.",
+  "bakh": "Маєш свої патерни в Terykons?",
+  "confirmbak": "Встановлення може стерти те, що збережено на FM-1. З іншої прошивки забери своє її засобами. З Terykons:",
+  "backuplink": "Зробити копію",
+  "confirmgo": "Встановити",
+  "confirmcancel": "Скасувати",
+  "bootstart": "Встановлюю m-bootloader",
+  "bootwrite": "Встановлюю m-bootloader: FM-1 перезапуститься сам",
+  "bootdone": "Готово, разом із m-bootloader",
+  "bootrefused": "Terykons встановлено, а m-bootloader — ні. Більше нічого не змінилося.",
+  "stockdamaged": "Файл пошкоджено. Завантаж його ще раз.",
+  "stockunknown": "Це прошивка FM-1 від M-VAVE, але для цієї версії сторінка не має контрольної суми. FM-1 сам перевірить її перед записом. Натисни кнопку, щоб записати.",
+  "stockmodified": "Це не файл M-VAVE. Він називає себе версією, чию контрольну суму сторінка знає, а сума інша. Завантаж його ще раз за посиланням вище.",
+  "pickh": "FM-1 сховався під іншою назвою?",
+  "pickwhy": "Комп'ютер може показувати порт FM-1 під назвою іншого пристрою: Mac запам'ятовує назви за USB-гніздом. Сторінка сама питає лише порти зі звичними для FM-1 назвами. Якщо твій FM-1 є в цьому списку, натисни біля нього «Спробувати».",
+  "tryport": "Спробувати",
+  "pickwait": "Питаю…",
+  "pickempty": "Інших MIDI-портів немає.",
+  "picknone": "На {port} жоден FM-1 не відповів.",
+  "pickok": "Знайдено {id} на {port}. Браузер це запам'ятає. Натисни кнопку ще раз.",
+  "res": "Запис даних Terykons",
+  "resdone": "Готово, дані Terykons теж записано.",
+  "resfail": "Terykons встановлено, і він працює, але без своїх даних, доки не встановиш ще раз. Не записано: ",
+  "res2": "передача зупинилася.",
+  "res7": "FM-1 не зміг стерти пам'ять.",
+  "res8": "FM-1 не зміг записати пам'ять.",
+  "res10": "FM-1 грає. Зупини його й встанови ще раз.",
+  "res20": "цей файл даних — для іншої збірки Terykons.",
+  "res21": "FM-1 ще переносить збережене. Вимкни його, увімкни й встанови ще раз.",
+  "res22": "записане не пройшло перевірки.",
+  "resload": "файл даних не завантажився. Перезавантаж сторінку.",
+  "resnoreturn": "FM-1 не відповів після оновлення.",
+  "reslost": "USB-з'єднання обірвалося.",
+  "resother": "код помилки ",
+  "s1h": "Під'єднай FM-1",
+  "s1": "USB-кабелем прямо до комп'ютера. FM-1 має бути ввімкнений.",
+  "s2h": "Натисни «Встановити»",
+  "s2": "У Chrome або Edge. Браузер спитає про MIDI: дозволь.",
+  "s3h": "Дочекайся «Готово»",
+  "s3": "Оновлення триває близько 20 секунд, перехід з іншої прошивки кілька хвилин.",
+  "ready": "Файл перевірено, можна ставити.",
+  "calm": "На екрані FM-1 зараз UPDATING, або він темний. Так і має бути.",
+  "next": "Натисни PLAY на FM-1.",
+  "first": "Що робить кожна кнопка",
+  "logh": "Журнал встановлення",
+  "fixh": "Не вийшло?",
+  "fix1h": "FM-1 не знайдено",
+  "fix1": "Кабель має передавати дані, а не лише заряджати. Під'єднай його прямо до комп'ютера й закрий DAW, редактори та інші вкладки з MIDI.",
+  "fix2h": "Запис зупинився",
+  "fix2": "Від'єднай і знову під'єднай кабель, потім натисни «Встановити» ще раз. Розпочатий запис сторінка продовжить.",
+  "fix3h": "FM-1 не вмикається",
+  "mbooth": "Додати m-bootloader",
+  "credh": "Автори й ліцензії"
+ },
+ "en": {
+  "refused": "The firmware now on this FM-1 did not take the file. Terykons is not installed and the old firmware works as before. Unplug the USB cable, plug it back in and press Install once more. If the same thing happens, save your work from that firmware, put the stock firmware back (lower on this page), then install Terykons.",
+  "backuplink": "Make a backup",
+  "confirmbak": "Installing can erase what is saved on the FM-1. From other firmware, save your work with its own tools. From Terykons:",
+  "title": "Install Terykons",
+  "s1h": "Connect the FM-1",
+  "s1": "USB cable straight into the computer, the FM-1 switched on.",
+  "s2h": "Press Install",
+  "s2": "In Chrome or Edge. The browser asks about MIDI: allow it.",
+  "s3h": "Wait for Done",
+  "s3": "An update takes about 20 seconds, a move from other firmware a few minutes.",
+  "ready": "The file is checked and ready to install.",
+  "install": "Install",
+  "progress": "Progress",
+  "newtab": " (opens in a new tab)",
+  "warn": "Do not unplug the cable or switch the FM-1 off.",
+  "calm": "The FM-1's screen says UPDATING or stays dark. Both are right.",
+  "next": "Press PLAY on the FM-1.",
+  "first": "What every button does",
+  "logh": "Install log",
+  "fixh": "Did it not work?",
+  "fix1h": "FM-1 not found",
+  "fix1": "The cable has to carry data, some only charge. Plug it straight into the computer and close your DAW, editors and other tabs that use MIDI.",
+  "fix2h": "Writing stopped",
+  "fix2": "Unplug the cable, plug it back in and press Install again. The page picks up a write it has begun.",
+  "fix3h": "The FM-1 does not start",
+  "brick": "The stock firmware can be put back from a Mac or Linux:",
+  "bricklink": "recovering an FM-1 that won't start",
+  "reporth": "The FM-1 froze or restarted",
+  "reportwhy": "Leave it switched on: the crash report is lost at power-off. Connect the cable, press the button, copy the text and send it with a word on what you were doing.",
+  "reportread": "Read the crash report",
+  "reportcopy": "Copy",
+  "reportlabel": "Crash report",
+  "stockh": "Back to the stock firmware",
+  "stockwhy": "The page writes M-VAVE's own firmware to the FM-1. What Terykons has saved can be lost.",
+  "stock1": "Download M-VAVE's FM-1 firmware:",
+  "stock2": "Choose the file you downloaded:",
+  "stock3": "Connect the FM-1 by USB and press the button below.",
+  "stockinstall": "Install the stock firmware",
+  "back": "M-VAVE has a program of its own, M-UPGRADE. Version 3.11 finds the Terykons on this page, older Terykons it does not see.",
+  "mbooth": "Add m-bootloader",
+  "mboot": "Install m-bootloader together with Terykons",
+  "mbootwhy": "With it, PLAY held at power-on opens a recovery menu and REC the update mode, even when the firmware does not start. It replaces M-VAVE's bootloader and stays through updates. By Julius Vitkauskas, MIT licence.",
+  "credh": "Credits and licences",
+  "pct": ": {n}%",
+  "pickh": "Is the FM-1 under another name?",
+  "pickwhy": "The computer can show the FM-1's port under another device's name: a Mac remembers names by USB socket. The page asks only ports with the FM-1's usual names. If yours is in this list, press Try beside it.",
+  "confirmboot": "m-bootloader is written after the firmware, and the FM-1 restarts once more for it.",
+  "nomidi": "This browser cannot do it. Open the page in Chrome or Edge on a computer.",
+  "bakh": "Patterns of your own in Terykons?",
+  "confirmh": "Before installing",
+  "confirm1": "Do not unplug the cable until the page says Done.",
+  "confirmcancel": "Cancel",
+  "confirmgo": "Install"
+ },
+ "ru": {
+  "title": "Установить Terykons",
+  "newtab": " (откроется в новой вкладке)",
+  "progress": "Ход записи",
+  "pct": ": {n} %",
+  "warn": "Не отключай кабель и не выключай FM-1.",
+  "install": "Установить",
+  "brick": "Заводскую прошивку можно вернуть с Mac или Linux:",
+  "bricklink": "как оживить FM-1, который не запускается (на английском)",
+  "back": "Есть и программа самой M-VAVE, M-UPGRADE. Версия 3.11 видит Terykons с этой страницы, но не видит старых его версий.",
+  "stockh": "Вернуть заводскую прошивку",
+  "stockwhy": "Страница запишет на FM-1 родную прошивку M-VAVE. Сохранённое в Terykons может пропасть.",
+  "stock1": "Скачай прошивку FM-1 от M-VAVE:",
+  "stock2": "Выбери скачанный файл:",
+  "stock3": "Подключи FM-1 по USB и нажми кнопку ниже.",
+  "stockinstall": "Записать заводскую прошивку",
+  "stockok": "Это прошивка FM-1 от M-VAVE, контрольная сумма совпадает. Нажми кнопку, чтобы её записать.",
+  "stockbad": "Это не прошивка FM-1 от M-VAVE. Выбери файл по ссылке выше.",
+  "stockdone": "Готово. FM-1 перезапустился с родной прошивкой.",
+  "nomidi": "Этот браузер так не умеет. Открой страницу в Chrome или Edge на компьютере.",
+  "loadfail": "Не удалось загрузить: ",
+  "start": "Начинаем",
+  "verify": "Проверка",
+  "loader": "Переход в режим обновления",
+  "write": "Запись",
+  "reboot": "Перезапуск",
+  "done": "Готово",
+  "refused": "Прошивка, которая сейчас на FM-1, не приняла файл. Terykons не установлен, старая прошивка работает, как работала. Отключи и снова подключи USB-кабель и нажми «Установить» ещё раз. Если будет то же самое, сохрани свои записи из той прошивки, верни заводскую (ниже на этой странице), а потом установи Terykons.",
+  "stopped": "Остановилось. Отключи и снова подключи USB-кабель, потом нажми «Установить» ещё раз.",
+  "error": "Ошибка: ",
+  "denied": "Браузер не дал доступа к MIDI (SysEx). Разреши MIDI в настройках сайта (значок возле адреса) и нажми «Установить» ещё раз.",
+  "notfound": "FM-1 не найден. Проверь USB-кабель: по нему должны идти данные, а не только заряд. Закрой другие программы и вкладки, которые работают с MIDI (установщик или редактор другой прошивки), и нажми «Установить» ещё раз. Если на FM-1 стоит другая прошивка, пусть работает как есть: режим обновления включать не нужно.",
+  "model": "Подключённое устройство — не FM-1.",
+  "lost": "USB-соединение оборвалось. Подключи кабель снова и нажми «Установить» ещё раз.",
+  "noloader": "FM-1 в режиме обновления не найден. Отключи и снова подключи USB-кабель, потом нажми «Установить» ещё раз. FM-1 остаётся в режиме обновления, пока запись не закончится.",
+  "noreturn": "FM-1 не отозвался после перезапуска. Выключи его и включи снова.",
+  "mismatch": "Запись завершена, но FM-1 называет другую версию: ",
+  "badpkg": "Файл для установки повреждён. Перезагрузи страницу.",
+  "foreign": "FM-1 ждёт в режиме обновления родной прошивки M-VAVE. Она может размещать образ в памяти иначе, поэтому ничего не записано. Заверши то обновление программой M-VAVE или сначала верни заводскую прошивку («Вернуть заводскую прошивку»). FM-1 отвечает: ",
+  "leave": "Идёт запись. Не закрывай страницу.",
+  "license": "GPL-3.0-only, без каких-либо гарантий. Код:",
+  "reporth": "FM-1 завис или перезапустился",
+  "reportwhy": "Не выключай его: выключение стирает запись о сбое. Подключи кабель, нажми кнопку, скопируй текст и пришли вместе с рассказом, что было перед сбоем.",
+  "reportread": "Прочитать запись о сбое",
+  "reportcopy": "Копировать",
+  "reportlabel": "Запись о сбое",
+  "reportwait": "Читаю…",
+  "reportnone": "FM-1 не отвечает. Проверь, работает ли на нём Terykons.",
+  "reportok": "Прочитано. Скопируй и пришли.",
+  "reportcopied": "Скопировано.",
+  "mboot": "Установить m-bootloader вместе с Terykons",
+  "mbootwhy": "С ним PLAY, зажатая при включении, открывает меню восстановления, а REC режим обновления, даже если прошивка не запускается. Он заменяет загрузчик M-VAVE и остаётся после обновлений. Автор Julius Vitkauskas, лицензия MIT.",
+  "confirmh": "Перед установкой",
+  "confirm1": "Не отключай кабель, пока страница не скажет «Готово».",
+  "confirmboot": "m-bootloader записывается после прошивки, и ради него FM-1 перезапустится ещё раз.",
+  "bakh": "Есть свои паттерны в Terykons?",
+  "confirmbak": "Установка может стереть то, что сохранено на FM-1. Из другой прошивки забери своё её средствами. Из Terykons:",
+  "backuplink": "Сделать копию",
+  "confirmgo": "Установить",
+  "confirmcancel": "Отмена",
+  "bootstart": "Устанавливаю m-bootloader",
+  "bootwrite": "Устанавливаю m-bootloader: FM-1 перезапустится сам",
+  "bootdone": "Готово, вместе с m-bootloader",
+  "bootrefused": "Terykons установлен, а m-bootloader — нет. Больше ничего не изменилось.",
+  "stockdamaged": "Файл повреждён. Скачай его ещё раз.",
+  "stockunknown": "Это прошивка FM-1 от M-VAVE, но для этой версии у страницы нет контрольной суммы. FM-1 сам проверит её перед записью. Нажми кнопку, чтобы записать.",
+  "stockmodified": "Это не файл M-VAVE. Он называет себя версией, чью контрольную сумму страница знает, а сумма другая. Скачай его ещё раз по ссылке выше.",
+  "pickh": "FM-1 спрятался под другим именем?",
+  "pickwhy": "Компьютер может показывать порт FM-1 под именем другого устройства: Mac запоминает имена по USB-гнезду. Страница сама спрашивает только порты с обычными для FM-1 именами. Если твой FM-1 есть в этом списке, нажми возле него «Попробовать».",
+  "tryport": "Попробовать",
+  "pickwait": "Спрашиваю…",
+  "pickempty": "Других MIDI-портов нет.",
+  "picknone": "На {port} ни один FM-1 не ответил.",
+  "pickok": "Найден {id} на {port}. Браузер это запомнит. Нажми кнопку ещё раз.",
+  "res": "Запись данных Terykons",
+  "resdone": "Готово, данные Terykons тоже записаны.",
+  "resfail": "Terykons установлен и работает, но без своих данных, пока не установишь ещё раз. Не записано: ",
+  "res2": "передача остановилась.",
+  "res7": "FM-1 не смог стереть память.",
+  "res8": "FM-1 не смог записать память.",
+  "res10": "FM-1 играет. Останови его и установи ещё раз.",
+  "res20": "этот файл данных — для другой сборки Terykons.",
+  "res21": "FM-1 ещё переносит сохранённое. Выключи его, включи и установи ещё раз.",
+  "res22": "записанное не прошло проверку.",
+  "resload": "файл данных не загрузился. Перезагрузи страницу.",
+  "resnoreturn": "FM-1 не ответил после обновления.",
+  "reslost": "USB-соединение оборвалось.",
+  "resother": "код ошибки ",
+  "s1h": "Подключи FM-1",
+  "s1": "USB-кабелем прямо к компьютеру. FM-1 должен быть включён.",
+  "s2h": "Нажми «Установить»",
+  "s2": "В Chrome или Edge. Браузер спросит про MIDI: разреши.",
+  "s3h": "Дождись «Готово»",
+  "s3": "Обновление идёт около 20 секунд, переход с другой прошивки несколько минут.",
+  "ready": "Файл проверен, можно ставить.",
+  "calm": "На экране FM-1 сейчас UPDATING, или он тёмный. Так и должно быть.",
+  "next": "Нажми PLAY на FM-1.",
+  "first": "Что делает каждая кнопка",
+  "logh": "Журнал установки",
+  "fixh": "Не получилось?",
+  "fix1h": "FM-1 не найден",
+  "fix1": "Кабель должен передавать данные, а не только заряжать. Подключи его прямо к компьютеру и закрой DAW, редакторы и другие вкладки с MIDI.",
+  "fix2h": "Запись остановилась",
+  "fix2": "Отключи и снова подключи кабель, потом нажми «Установить» ещё раз. Начатую запись страница продолжит.",
+  "fix3h": "FM-1 не включается",
+  "mbooth": "Добавить m-bootloader",
+  "credh": "Авторы и лицензии"
+ },
+ "es": {
+  "title": "Instalar Terykons",
+  "newtab": " (se abre en otra pestaña)",
+  "progress": "Progreso",
+  "pct": ": {n} %",
+  "warn": "No desconectes el cable ni apagues el FM-1.",
+  "install": "Instalar",
+  "brick": "El firmware de fábrica se puede recuperar desde un Mac o Linux:",
+  "bricklink": "cómo recuperar un FM-1 que no arranca (en inglés)",
+  "back": "M-VAVE tiene su propio programa, M-UPGRADE. La versión 3.11 encuentra el Terykons de esta página, pero no los anteriores.",
+  "stockh": "Volver al firmware de fábrica",
+  "stockwhy": "La página escribe en el FM-1 el firmware original de M-VAVE. Lo guardado en Terykons puede perderse.",
+  "stock1": "Descarga el firmware del FM-1 de M-VAVE:",
+  "stock2": "Elige el archivo descargado:",
+  "stock3": "Conecta el FM-1 por USB y pulsa el botón de abajo.",
+  "stockinstall": "Escribir el firmware de fábrica",
+  "stockok": "Es el firmware del FM-1 de M-VAVE y su suma de comprobación coincide. Pulsa el botón para escribirlo.",
+  "stockbad": "Este no es el firmware del FM-1 de M-VAVE. Elige el archivo del enlace de arriba.",
+  "stockdone": "Listo. El FM-1 se ha reiniciado con su firmware original.",
+  "nomidi": "Este navegador no puede hacerlo. Abre la página en Chrome o Edge, en un ordenador.",
+  "loadfail": "No se pudo cargar: ",
+  "start": "Empezando",
+  "verify": "Comprobando",
+  "loader": "Pasando al modo de actualización",
+  "write": "Escribiendo",
+  "reboot": "Reiniciando",
+  "done": "Listo",
+  "refused": "El firmware que hay ahora en el FM-1 no ha aceptado el archivo. Terykons no se ha instalado y el firmware anterior sigue funcionando igual. Desconecta el cable USB, vuelve a conectarlo y pulsa «Instalar» otra vez. Si pasa lo mismo, guarda lo que hayas hecho en ese firmware, vuelve al de fábrica (más abajo en esta página) y luego instala Terykons.",
+  "stopped": "Se ha detenido. Desconecta el cable USB, vuelve a conectarlo y pulsa «Instalar» otra vez.",
+  "error": "Error: ",
+  "denied": "El navegador no dio acceso al MIDI (SysEx). Permite el MIDI en los ajustes del sitio (el icono junto a la dirección) y pulsa «Instalar» otra vez.",
+  "notfound": "No se encuentra el FM-1. Comprueba el cable USB: debe llevar datos, no solo corriente. Cierra otros programas y pestañas que usen MIDI (el instalador o editor de otro firmware) y pulsa «Instalar» otra vez. Si el FM-1 tiene otro firmware, déjalo funcionando tal cual: no hace falta ningún modo de actualización.",
+  "model": "El aparato conectado no es un FM-1.",
+  "lost": "Se perdió la conexión USB. Vuelve a conectar el cable y pulsa «Instalar» otra vez.",
+  "noloader": "No se encuentra el FM-1 en modo de actualización. Desconecta el cable USB, vuelve a conectarlo y pulsa «Instalar» otra vez. El FM-1 sigue en modo de actualización hasta que la escritura termine.",
+  "noreturn": "El FM-1 no ha vuelto tras reiniciarse. Apágalo y enciéndelo.",
+  "mismatch": "Se ha escrito, pero el FM-1 indica otra versión: ",
+  "badpkg": "El archivo de instalación está dañado. Recarga la página.",
+  "foreign": "El FM-1 espera en el modo de actualización del firmware original de M-VAVE, que puede colocar la imagen de otra forma, así que no se ha escrito nada. Termina esa actualización con el programa de M-VAVE o vuelve antes al firmware de fábrica («Volver al firmware de fábrica»). El FM-1 responde: ",
+  "leave": "Se está escribiendo. No cierres la página.",
+  "license": "GPL-3.0-only, sin garantía alguna. Código:",
+  "reporth": "El FM-1 se colgó o se reinició",
+  "reportwhy": "No lo apagues: al apagarlo se pierde el registro del fallo. Conecta el cable, pulsa el botón, copia el texto y envíalo contando qué estabas haciendo.",
+  "reportread": "Leer el registro del fallo",
+  "reportcopy": "Copiar",
+  "reportlabel": "Registro del fallo",
+  "reportwait": "Leyendo…",
+  "reportnone": "El FM-1 no responde. Comprueba que esté funcionando con Terykons.",
+  "reportok": "Leído. Cópialo y envíalo.",
+  "reportcopied": "Copiado.",
+  "mboot": "Instalar m-bootloader junto con Terykons",
+  "mbootwhy": "Con él, PLAY pulsado al encender abre un menú de recuperación, y REC, el modo de actualización, aunque el firmware no arranque. Sustituye al cargador de M-VAVE y permanece tras las actualizaciones. Autor: Julius Vitkauskas, licencia MIT.",
+  "confirmh": "Antes de instalar",
+  "confirm1": "No desconectes el cable hasta que la página diga «Listo».",
+  "confirmboot": "m-bootloader se escribe después del firmware, y para ello el FM-1 se reinicia una vez más.",
+  "bakh": "¿Tienes patrones tuyos en Terykons?",
+  "confirmbak": "La instalación puede borrar lo guardado en el FM-1. Desde otro firmware, guarda lo tuyo con sus herramientas. Desde Terykons:",
+  "backuplink": "Hacer una copia",
+  "confirmgo": "Instalar",
+  "confirmcancel": "Cancelar",
+  "bootstart": "Instalando m-bootloader",
+  "bootwrite": "Instalando m-bootloader: el FM-1 se reinicia solo",
+  "bootdone": "Listo, con m-bootloader",
+  "bootrefused": "Terykons está instalado, pero m-bootloader no. No ha cambiado nada más.",
+  "stockdamaged": "El archivo está dañado. Descárgalo otra vez.",
+  "stockunknown": "Es el firmware del FM-1 de M-VAVE, pero esta página no tiene la suma de comprobación de esa versión. El FM-1 la comprobará antes de escribir. Pulsa el botón para escribirlo.",
+  "stockmodified": "Este archivo no es de M-VAVE. Dice ser una versión cuya suma conoce esta página, y la suma es otra. Descárgalo otra vez desde el enlace de arriba.",
+  "pickh": "¿Aparece el FM-1 con otro nombre?",
+  "pickwhy": "El ordenador puede mostrar el puerto del FM-1 con el nombre de otro aparato: un Mac recuerda los nombres por toma USB. Por sí sola, la página solo pregunta a los puertos con los nombres habituales del FM-1. Si el tuyo está en esta lista, pulsa «Probar» a su lado.",
+  "tryport": "Probar",
+  "pickwait": "Preguntando…",
+  "pickempty": "No hay más puertos MIDI.",
+  "picknone": "Ningún FM-1 respondió en {port}.",
+  "pickok": "Encontrado {id} en {port}. El navegador lo recordará. Pulsa el botón otra vez.",
+  "res": "Escribiendo los datos de Terykons",
+  "resdone": "Listo, con los datos de Terykons también escritos.",
+  "resfail": "Terykons está instalado y funciona, pero sin sus datos hasta que lo instales otra vez. No se ha escrito: ",
+  "res2": "la transferencia se detuvo.",
+  "res7": "el FM-1 no pudo borrar su memoria.",
+  "res8": "el FM-1 no pudo escribir su memoria.",
+  "res10": "el FM-1 está sonando. Páralo e instala otra vez.",
+  "res20": "este archivo de datos es de otra compilación de Terykons.",
+  "res21": "el FM-1 aún está moviendo lo guardado. Apágalo, enciéndelo e instala otra vez.",
+  "res22": "lo escrito no pasó la comprobación.",
+  "resload": "el archivo de datos no se cargó. Recarga la página.",
+  "resnoreturn": "el FM-1 no respondió tras la actualización.",
+  "reslost": "se perdió la conexión USB.",
+  "resother": "código de error ",
+  "s1h": "Conecta el FM-1",
+  "s1": "Con el cable USB directo al ordenador y el FM-1 encendido.",
+  "s2h": "Pulsa «Instalar»",
+  "s2": "En Chrome o Edge. El navegador preguntará por el MIDI: acepta.",
+  "s3h": "Espera al «Listo»",
+  "s3": "Una actualización tarda unos 20 segundos; desde otro firmware, unos minutos.",
+  "ready": "Archivo comprobado, ya puedes instalar.",
+  "calm": "La pantalla del FM-1 dice UPDATING o está oscura. Es lo normal.",
+  "next": "Pulsa PLAY en el FM-1.",
+  "first": "Qué hace cada botón",
+  "logh": "Registro de la instalación",
+  "fixh": "¿No ha funcionado?",
+  "fix1h": "No se encuentra el FM-1",
+  "fix1": "El cable tiene que llevar datos; algunos solo cargan. Conéctalo directo al ordenador y cierra el DAW, los editores y otras pestañas que usen MIDI.",
+  "fix2h": "La escritura se ha detenido",
+  "fix2": "Desconecta el cable, vuelve a conectarlo y pulsa «Instalar» otra vez. La página continúa la escritura empezada.",
+  "fix3h": "El FM-1 no arranca",
+  "mbooth": "Añadir m-bootloader",
+  "credh": "Autores y licencias"
+ }
+})) TEXT[l] = { ...TEXT.en, ...t };
+let lang = TKL.lang;
+const t = (k) => TEXT[lang][k] ?? TEXT.en[k];
+/* what happens goes to two regions: #status (polite) the steps and the progress, #alert a failure */
+const FAILS = new Set(["refused", "nomidi", "loadfail", "stopped", "error", "denied", "notfound", "model", "lost", "noloader",
+                       "noreturn", "mismatch", "badpkg", "stockbad", "stockmodified", "bootrefused", "resfail", "foreign"]);
+const BUSY = new Set(["start", "verify", "loader", "write", "reboot", "bootstart", "bootwrite", "res"]);
+const DONE = new Set(["done", "bootdone", "resdone", "stockdone"]);
+function at() {
+  const b = $("box"), was = b.dataset.at || "";
+  const now = !lastKey ? "" : BUSY.has(lastKey) ? "busy" : DONE.has(lastKey) ? "done" : FAILS.has(lastKey) ? "fail" : "";
+  b.classList.toggle("stock", lastKey === "stockdone");
+  if (now === was) return;
+  b.dataset.at = now;
+  if (now === "busy" || now === "fail" && was) b.scrollIntoView({ block: "start" });
+}
+let note = null;
+function showNote() {
+  $("stockstatus").textContent = note ? t(note) : "";
+  $("stockstatus").classList.toggle("bad", !!note && note !== "stockok" && note !== "stockunknown");
+}
+let lastKey = null, lastArg = "", lastPct = null;
+const textOf = (k, arg, pct) => t(k) + arg + (pct == null ? "" : t("pct").replace("{n}", pct));
+function show() {
+  at();
+  if (!lastKey) return;
+  const txt = textOf(lastKey, lastArg, lastPct);
+  if (FAILS.has(lastKey)) { $("status").textContent = ""; $("alert").textContent = txt; }
+  else { $("alert").textContent = ""; $("status").textContent = txt; }
+}
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = t(e.dataset.t); });
+  document.querySelectorAll("[data-t-label]").forEach((e) => { e.setAttribute("aria-label", t(e.dataset.tLabel)); });
+  $("lang").textContent = t("other");
+  showNote();
+  $("first").href = TKL.words.up + TKL.words.prefix[lang] + "guide/";
+  $("lang").lang = lang === LANG2 ? "en" : LANG2;          /* the button names the other language, in it */
+  show();
+}
+addEventListener("tk-lang", (e) => { lang = e.detail; applyLang(); });
+applyLang();
+const sayK = (k, arg = "") => { if (/^stock(ok|unknown|bad|damaged|modified)$/.test(k)) { note = k; showNote(); return; } lastKey = k; lastArg = arg; lastPct = null; show(); };
+/* a step with its share done: said when the step changes, then every 10 percent or 2 seconds at most */
+let saidAt = 0;
+const sayPct = (k, pct) => {
+  pct = Math.max(0, Math.min(100, Math.round(pct)));
+  const now = performance.now();
+  if (k === lastKey && lastPct != null && pct < lastPct + 10 && (now - saidAt < 2000 || pct === lastPct)) return;
+  lastKey = k; lastArg = ""; lastPct = pct; saidAt = now; show();
+};
+const say = (txt) => { lastKey = null; at(); $("alert").textContent = ""; $("status").textContent = txt; };
+/* follows the newest line, unless the reader has scrolled up to look at an earlier one */
+const log = (t) => {
+  $("logbox").classList.add("on");
+  const el = $("log"), atEnd = el.scrollHeight - el.scrollTop - el.clientHeight < 24;
+  el.append(t + "\n");
+  if (atEnd) el.scrollTop = el.scrollHeight;
+};
+let image = null, boot = null, res = null;
+const meta = {"version": "1.9.1", "product": "FM-1_879010901", "pkg": "../firmware/terykons-1.9.1.fwsc", "backup": false, "res": null, "boot": {"pkg": "../firmware/m-bootloader-2.4.fwsc", "version": "2.4", "sha256": "28fb1336dbff22882f545169d57afbb5a732eeb6268331aaa444f1c657b286d3"}};
+/* the firmware's own steps around an install (its site's install_app script, or none): before(midi, ui) runs before
+   anything is written, may ask (ui.ask) and returns its state, or false to stop there; after(midi, ui, state) once
+   the new firmware has started (it waits for it itself). A failure in after is said, the install stays done */
+const APP = /* SPDX-License-Identifier: MPL-2.0 */
+/* Terykons' steps around an install (fm1.toml install_app: fm1-base's web/installer.html takes this expression as its
+   APP): nothing before; after, once the new firmware runs, the install counted twice over: by our own count, and
+   (firmware_install, its version) in Google Analytics, there only with the visitor's yes (the block below; the same bar
+   as the front page's) */
+(function () {
+  /* analytics: (one block, the same in site/index.html and web/install_app.js: tests/site_analytics_test.py checks)
+     Google Analytics, only once the visitor says yes: until then a bar at the bottom in the page's language (English or
+     Ukrainian), the choice kept in this browser; no, or taken back, and nothing is loaded or sent. GA_ID empty: no bar,
+     nothing at all */
+  var TK_GA = (function () {
+    var GA_ID = 'G-CTNNFBX543', KEEP = 'terykons-analytics', loaded = false, shown = null;
+    function choice() { try { return localStorage.getItem(KEEP); } catch (e) { return null; } }
+    function keep(v) { try { localStorage.setItem(KEEP, v); } catch (e) {} }
+    function load() {
+      window['ga-disable-' + GA_ID] = false;
+      if (loaded) return;
+      loaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', GA_ID);
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+      document.head.appendChild(s);
+    }
+    function forget() {                        /* a yes taken back: GA off on this page, its cookies gone */
+      window['ga-disable-' + GA_ID] = true;
+      document.cookie.split(';').forEach(function (c) {
+        var n = c.split('=')[0].trim();
+        if (/^_ga/.test(n))
+          ['', '; domain=' + location.hostname, '; domain=.' + location.hostname].forEach(function (d) {
+            document.cookie = n + '=; Max-Age=0; path=/' + d;
+          });
+      });
+    }
+    function bar() {
+      if (shown) return;
+      if (!document.getElementById('tk-consent-css')) {
+        var st = document.createElement('style');
+        st.id = 'tk-consent-css';
+        st.textContent =
+        ".tk-consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:1000;max-width:860px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding:14px 18px;background:#1b181d;color:#ddd3c1;border:2px solid #f3e4c6;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.6);font:400 16px/1.45 Barlow,\"Fira Sans\",system-ui,sans-serif;text-align:left}.tk-consent p{margin:0;flex:1 1 340px}.tk-consent div{display:flex;gap:10px;flex-wrap:wrap}.tk-consent button{font:600 16px/1.2 Barlow,\"Fira Sans\",system-ui,sans-serif;margin:0;min-height:44px;padding:8px 18px;border-radius:12px;border:1px solid #8d8389;background:#2b262f;color:#f8edd6;cursor:pointer;width:auto}.tk-consent button:hover{background:#3a343f}.tk-consent button:focus-visible{outline:3px solid #ffab2e;outline-offset:2px}@media (max-width:600px){.tk-consent{padding:10px 12px;gap:8px 12px;font-size:14.5px;line-height:1.35;left:8px;right:8px;bottom:8px}.tk-consent p{flex-basis:100%}.tk-consent button{font-size:15px;padding:6px 16px}}.tk-consent [lang]{display:none}html[lang=\"uk\"] .tk-consent [lang=\"uk\"],html[lang=\"en\"] .tk-consent [lang=\"en\"],html[lang=\"ru\"] .tk-consent [lang=\"ru\"],html[lang=\"es\"] .tk-consent [lang=\"es\"]{display:inline}";
+      document.head.appendChild(st);
+      }
+      var b = shown = document.createElement('div');
+      b.className = 'tk-consent';
+      b.setAttribute('role', 'region');
+      b.setAttribute('aria-label', 'Google Analytics');
+      b.innerHTML =
+      "<p><span lang=\"uk\">Дозволити сайту рахувати відвідування й встановлення через Google Analytics? Він використовує cookies; без твого дозволу Google нічого не отримає.</span><span lang=\"en\">May this site count visits and installs with Google Analytics? It uses cookies; Google gets nothing unless you allow it.</span><span lang=\"ru\">Разрешить сайту считать посещения и установки через Google Analytics? Он использует cookies; без твоего разрешения Google ничего не получит.</span><span lang=\"es\">¿Permites que este sitio cuente visitas e instalaciones con Google Analytics? Usa cookies; sin tu permiso, Google no recibe nada.</span></p>" +
+      "<div><button type=\"button\" data-a=\"yes\"><span lang=\"uk\">Дозволити</span><span lang=\"en\">Allow</span><span lang=\"ru\">Разрешить</span><span lang=\"es\">Permitir</span></button><button type=\"button\" data-a=\"no\"><span lang=\"uk\">Ні, дякую</span><span lang=\"en\">No, thanks</span><span lang=\"ru\">Нет, спасибо</span><span lang=\"es\">No, gracias</span></button></div>";
+      Array.prototype.forEach.call(b.querySelectorAll('button'), function (x) {
+        x.addEventListener('click', function () {
+          var yes = x.getAttribute('data-a') === 'yes';
+          keep(yes ? 'yes' : 'no');
+          b.parentNode.removeChild(b);
+          document.body.style.paddingBottom = pad;
+          shown = null;
+          if (yes) load();
+          else forget();
+        });
+      });
+      document.body.appendChild(b);
+      var pad = document.body.style.paddingBottom;   /* (room under the page while it shows: nothing hidden under it) */
+      document.body.style.paddingBottom = b.offsetHeight + 24 + 'px';
+    }
+    function start() {
+      var c = choice();
+      if (!GA_ID) return;
+      if (c === 'yes') load();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+    return {
+      on: function () { return !!GA_ID; },
+      ask: function () { if (GA_ID) bar(); },  /* the footer's link: the bar again, to change one's mind */
+      event: function (name, params) {         /* (only with a yes, GA loaded) */
+        if (loaded && choice() === 'yes') window.gtag('event', name, params || {});
+      }
+    };
+  })();
+  /* :analytics */
+  addEventListener("tk-ask", function () { TK_GA.ask(); });
+  /* count: our own, without Google Analytics: {"v": "1.9.1"} to a script of the author's that writes to their Telegram.
+     No cookie goes with it, no address of the page, nothing about the visitor. Only from the site itself, so that a trial
+     on this computer is not an install; and not for whoever has said no to the analytics */
+  var COUNT = 'https://script.google.com/macros/s/AKfycbyHg2Pz1JU84SAhVGVdsNY0NZl0D_ym_C_cU3Xg_ozWJMolxc0E3qLzCFa7MuDrLuu_lQ/exec', SITE = 'gravkode.github.io';
+  function count(version) {
+    if (location.hostname !== SITE || choice() === 'no') return;
+    fetch(COUNT, { method: 'POST', mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
+                   headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ v: version }) }).catch(function () {});
+  }
+  function choice() { try { return localStorage.getItem('terykons-analytics'); } catch (e) { return null; } }
+  return {
+    after: async function () {
+      var v = typeof meta === 'object' && meta ? meta.version : '';
+      count(v);
+      TK_GA.event('firmware_install', { firmware_version: v });
+    }
+  };
+})()
+;
+const appUi = {
+  say: (txt) => say(txt), log: (txt) => log(txt),
+  progress: (pct) => { $("bar").value = Math.max(0, Math.min(100, pct)); },
+  /* a question: html for its body, choices [[value, label], ...] (the first the default); the value chosen */
+  ask: (title, body, choices) => new Promise((resolve) => {
+    const d = $("appask");
+    $("appaskh").textContent = title;
+    $("appaskt").innerHTML = body;
+    $("appaskrow").textContent = "";
+    choices.forEach(([value, label], i) => {
+      const b = document.createElement("button");
+      b.type = "submit"; b.value = value; b.textContent = label;
+      if (i) b.className = "plain";
+      $("appaskrow").prepend(b);
+    });
+    d.returnValue = "";
+    d.showModal();
+    d.addEventListener("close", () => resolve(d.returnValue || choices[choices.length - 1][0]), { once: true });
+  }),
+};
+
+/* the backup: a requirement before every install; the link where the site has the backup page */
+const bakLang = () => document.querySelectorAll(".baklink").forEach((a) => { a.hidden = false; a.href = "../companion/?lang=" + TKL.lang; });
+bakLang(); addEventListener("tk-lang", bakLang);
+
+let writing = false;
+window.addEventListener("beforeunload", (e) => { if (writing) { e.preventDefault(); e.returnValue = t("leave"); } });
+
+(async () => {
+  if (!navigator.requestMIDIAccess) { sayK("nomidi"); return; }
+  try {
+    const r = await fetch(meta.pkg);
+    if (!r.ok) throw new Error(`${meta.pkg}: HTTP ${r.status}`);
+    const pkg = new Uint8Array(await r.arrayBuffer());
+    if (productOf(pkg) !== meta.product) { sayK("badpkg"); return; }
+    image = logicalImage(pkg);
+    try { checkUfw(image); } catch (_) { image = null; sayK("badpkg"); return; }
+    sayK("ready");
+    $("go").disabled = false;
+  } catch (e) { sayK("loadfail", e.message); }
+  /* m-bootloader: offered only when its package is here and is the one the site was made with */
+  try {
+    if (!meta.boot) return;
+    const r = await fetch(meta.boot.pkg);
+    if (!r.ok) return;
+    const raw = new Uint8Array(await r.arrayBuffer());
+    const hex = [...new Uint8Array(await crypto.subtle.digest("SHA-256", raw))].map((b) => b.toString(16).padStart(2, "0")).join("");
+    if (hex !== meta.boot.sha256 || productOf(raw) !== "FM-1_099") return;
+    boot = logicalImage(raw);
+    $("mbootopt").hidden = false;
+  } catch (_) { /* no option, then */ }
+})();
+/* the firmware's resource region (make_site: NAME-res.bin beside the package), written after the install; a file
+   that does not load or check is said then (resload), the install itself goes ahead */
+(async () => {
+  try {
+    if (!meta.res) return;
+    const r = await fetch(meta.res);
+    if (!r.ok) return;
+    const raw = new Uint8Array(await r.arrayBuffer());
+    resPayload(raw);
+    res = raw;
+  } catch (_) { /* resload after the install */ }
+})();
+
+/* stock firmware: M-VAVE's FM-1 firmware, any version, chosen by the user (M-VAVE's server allows no cross-site
+   download) and named as M-VAVE's (IS_STOCK, fm1ota.js, inlined above); the FM-1 checks the package itself before writing */
+let stock = null;
+$("stockfile").addEventListener("change", async (e) => {
+  stock = null;
+  $("stockgo").disabled = true;
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  try {
+    const raw = new Uint8Array(await f.arrayBuffer());
+    const hex = await sha256hex(raw);
+    const product = productOf(raw);
+    if (!IS_STOCK(product)) { sayK("stockbad"); return; }
+    const img = logicalImage(raw);
+    try { checkUfw(img); } catch (_) { sayK("stockdamaged"); return; }
+    /* a version whose checksum is known must match it; the others only pass checkUfw and the FM-1's own checks */
+    let known = false;
+    try { known = stockChecksum(product, raw.length, hex); } catch (_) { sayK("stockmodified"); return; }
+    stock = { image: img, product, sha256: hex };
+    $("stockgo").disabled = writing;
+    sayK(known ? "stockok" : "stockunknown");
+  } catch (err) { sayK("error", err && err.message); }
+});
+
+/* ports the user picked although their names are none of the usual ones (Try): remembered in this browser, asked
+   like the usual ones from then on */
+const PICKED = "fm1-ports";
+let picked = [];
+try { picked = JSON.parse(localStorage.getItem(PICKED) || "[]").filter((x) => typeof x === "string"); } catch (_) { /* none */ }
+const updater = (midi, lg) => { const up = new Updater(midi, lg); picked.forEach((n) => up.allow(n)); return up; };
+/* and the ports an FM-1 answered the screen reader's HELLO on (Updater.answering: an fm1-base firmware under any name),
+   kept as picks */
+function remember(names) {
+  const add = [...names].filter((n) => !picked.includes(n));
+  if (!add.length) return;
+  picked.push(...add);
+  try { localStorage.setItem(PICKED, JSON.stringify(picked)); } catch (_) { /* until the page is closed */ }
+}
+/* after "not found": the ports the page did not ask, each with Try */
+function showPorts(midi) {
+  const up = updater(midi);
+  const names = up.ports().filter((n) => !up.askable(n));
+  $("portlist").replaceChildren(...names.map((n) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "plain"; b.textContent = t("tryport");
+    b.setAttribute("aria-label", `${t("tryport")}: ${n}`);
+    b.addEventListener("click", () => tryPort(midi, n, b));
+    const li = document.createElement("li"), sp = document.createElement("span");
+    sp.textContent = n;
+    li.append(sp, b);
+    return li;
+  }));
+  if (!names.length) { const li = document.createElement("li"); li.textContent = t("pickempty"); $("portlist").append(li); }
+  $("portpick").hidden = false;
+}
+async function tryPort(midi, name, button) {
+  if (writing) return;
+  button.disabled = true;
+  $("pickstatus").textContent = t("pickwait");
+  let id = null;
+  try { id = await updater(midi).probe(name); } catch (_) { /* no answer */ }
+  button.disabled = false;
+  if (!id) { $("pickstatus").textContent = t("picknone").replace("{port}", name); return; }
+  if (!picked.includes(name)) picked.push(name);
+  try { localStorage.setItem(PICKED, JSON.stringify(picked)); } catch (_) { /* until the page is closed */ }
+  showPorts(midi);
+  $("pickstatus").textContent = t("pickok").replace("{port}", name).replace("{id}", id.text);
+}
+
+/* before anything is written: the screen, the cable, the time, a backup */
+function confirmed(withBoot) {
+  const d = $("confirm");
+  $("confirmboot").hidden = !withBoot;
+  d.returnValue = "";
+  d.showModal();
+  return new Promise((r) => d.addEventListener("close", () => r(d.returnValue === "go"), { once: true }));
+}
+
+async function run(img, product, isStock, sha256) {
+  const withBoot = !isStock && !!boot && $("mboot").checked;
+  if (!(await confirmed(withBoot))) return;
+  let midi;
+  try { midi = await navigator.requestMIDIAccess({ sysex: true }); }
+  catch (e) { sayK("denied"); return; }
+  let appState = null;
+  if (APP && APP.before && !isStock) {
+    try { appState = await APP.before(midi, appUi); }
+    catch (e) { say(String(e && e.message || e)); return; }
+    if (appState === false) return;
+  }
+  writing = true;
+  $("portpick").hidden = true;
+  $("go").disabled = $("stockgo").disabled = true;
+  let installed = false, up = null;
+  try {
+    up = updater(midi, log);
+    /* progress: the bytes the device reads, against what it reads for this package (the size of the package,
+       not a fixed request count). Step 1 (the running firmware): the UFW header, the loader's head twice, its
+       body. Step 2 (fm1-base's loader): the header, the chip-key check, the whole flash.bin (checked before
+       anything is erased), then the app area again as it writes it. Held at 99 until the device comes back.
+       The fast install (a loader that answered its hello) gives the share of the app area it compared or wrote
+       instead (pct): the same span of the bar. */
+    const ent = ufwEntries(img), fl = ent[0], ldr = ent[100];
+    const CHECK = 0x400 + 0x400 + (ldr ? ldr.len - 0x20 : 0);
+    const WRITE = fl && fl.len > 0x4000 && fl.len <= 0x100000 ? 0x400 + 0x20 + fl.len + (fl.len - 0x4000) : img.length;
+    const total = CHECK + WRITE;
+    const step = (k, a, b, pct) => {
+      if (k !== "write" || pct == null) log(`${k} ${a ?? ""}`);
+      if (k === "start") sayK("start");
+      if (k === "verify") { $("bar").value = (Math.min(b, CHECK) / total) * 100; sayPct("verify", $("bar").value); }
+      if (k === "loader") sayK("loader");
+      if (k === "write") {
+        $("bar").value = Math.min(99, ((CHECK + (pct == null ? b : (pct / 100) * WRITE)) / total) * 100);
+        sayPct("write", $("bar").value);
+      }
+      if (k === "reboot") sayK("reboot");
+      if (k === "done" && !withBoot) { $("bar").value = 100; sayK(isStock ? "stockdone" : "done"); }
+      if (k === "bootstart" || k === "bootwrite") sayK(k);
+      if (k === "bootdone") { $("bar").value = 100; sayK("bootdone"); }
+    };
+    const ota = await up.find((id) => /^ota-/i.test(id.model));
+    if (ota) {
+      ota.link.close();
+      const done = await up.resume(img, step, product);
+      if (done && withBoot) await up.installBoot(boot, product, step);
+      else {
+        if (done) $("bar").value = 100;
+        sayK(done ? (isStock ? "stockdone" : "done") : "stopped");
+      }
+      installed = !!done;
+    } else {
+      await up.install(img, product, step, sha256);
+      if (withBoot) await up.installBoot(boot, product, step);
+      installed = true;
+    }
+  } catch (e) {
+    if (isStock && e && e.code === "mismatch") { $("bar").value = 100; sayK("stockdone"); }   /* stock names itself its own way */
+    else if (!isStock && e && e.code === "stopped" && /nothing was written$/.test(e.message)) sayK("refused");
+    else if (e && e.code && TEXT.en[e.code]) sayK(e.code, e.detail || "");
+    else sayK("error", e && e.message);
+    if (e && e.code === "notfound") showPorts(midi);
+    log(String(e && e.stack || e));
+  }
+  remember(up ? up.answered : []);   /* (before the resources: their updater finds it by these picks) */
+  if (installed && meta.res && !isStock) await writeRes(midi, product);
+  if (installed && APP && APP.after && !isStock) {
+    try { await APP.after(midi, appUi, appState); }
+    catch (e) { say(String(e && e.message || e)); log(String(e && e.stack || e)); }
+  }
+  writing = false;
+  $("go").disabled = !image;
+  $("stockgo").disabled = !stock;
+}
+
+/* the resource region (device/res.c) once the new firmware runs: Updater.installRes (fm1ota.js; after Melodee's
+   web/fm1res.js and installer step, Kerem Kilic, Ellic Studio, used under MPL-2.0 with permission). Never a failed
+   install: without it the firmware does without them until the next install */
+const RES_WHY = { 2: "res2", 7: "res7", 8: "res8", 10: "res10", 20: "res20", 21: "res21", 22: "res22",
+                  noreturn: "resnoreturn", lost: "reslost", stopped: "res2", resbad: "resload" };
+async function writeRes(midi, product) {
+  let why = null;                                 /* null: written; else the FM-1's code or the error's */
+  try {
+    if (!res) throw fail("resbad", `${meta.res} did not load or check`);
+    log("resources");
+    $("bar").value = 0;
+    sayPct("res", 0);
+    why = await updater(midi, log).installRes(res, product, (pct) => { $("bar").value = pct; sayPct("res", pct); }) || null;
+  } catch (e) { why = e && e.code || "?"; log(String(e && e.stack || e)); }
+  log(`resources ${why == null ? "done" : why}`);
+  if (why == null) { $("bar").value = 100; sayK("resdone"); }
+  else sayK("resfail", RES_WHY[why] ? t(RES_WHY[why]) : t("resother") + why);
+}
+
+$("go").addEventListener("click", () => run(image, meta.product, false));
+$("stockgo").addEventListener("click", () => { if (stock) run(stock.image, stock.product, true, stock.sha256); });
+
+/* the crash report: the firmware's log readout (device/main_fm1.c log_frame: F0 7D 4C 47 F7 asks, a frame a line,
+   "end" last), the same as tools/fm1_remote.py log */
+const LG = [0x7D, 0x4C, 0x47];
+$("reportgo").addEventListener("click", async () => {
+  const st = (k) => { $("reportstatus").textContent = t(k); };
+  let midi;
+  try { midi = await navigator.requestMIDIAccess({ sysex: true }); }
+  catch (e) { $("reportstatus").textContent = t(navigator.requestMIDIAccess ? "denied" : "nomidi"); return; }
+  if (writing) return;
+  $("reportgo").disabled = true;
+  st("reportwait");
+  const lines = [];
+  try {
+    const rup = updater(midi);
+    const dev = await rup.findAny((id) => !IS_OTA(id));
+    remember(rup.answered);
+    if (dev) {
+      lines.push(`${dev.id.text} (${dev.name}), ${new Date().toISOString()}`);
+      dev.link.drain();
+      dev.link.send([0xF0, ...LG, 0xF7]);
+      const end = Date.now() + 4000;
+      while (Date.now() < end) {
+        const p = await dev.link.read(end - Date.now());
+        if (!p) break;
+        if (p.length < 5 || p[1] !== LG[0] || p[2] !== LG[1] || p[3] !== LG[2]) continue;
+        const txt = String.fromCharCode(...p.slice(4, -1));
+        if (txt === "end") break;
+        lines.push(txt);
+      }
+      dev.link.close();
+    }
+  } catch (e) { lines.push(String(e && e.message || e)); }
+  $("reportgo").disabled = false;
+  if (lines.length < 2) { st("reportnone"); return; }
+  $("report").value = lines.join("\n");
+  $("report").hidden = $("reportcopy").hidden = false;
+  st("reportok");
+});
+$("reportcopy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("report").value); $("reportstatus").textContent = t("reportcopied"); }
+  catch (_) { $("report").select(); }
+});
+</script>
+<div id="tk-foot" data-tk><template shadowrootmode="open"><style>/* SPDX-License-Identifier: MPL-2.0 */
+/* The header, the footer and the buttons: of every page, and by themselves inside the tool pages (a shadow tree). In px: a
+   tool page has a font size of its own. No width here holds a word: a longer language makes a taller line, not a cut one. */
+:root, :host {
+  --coal: #0b0a0c; --seam: #131116; --rock: #1b181d; --rock2: #26222a; --line: #3d363b; --edge: #f3e4c6; --cream: #f8edd6; --text: #ddd3c1; --dim: #aaa091;
+  --amber: #ffab2e; --ember: #ff7a3d; --night: #2b3e50; --ink: #1c1206; --good: #63d08c; --bad: #ff8f80;
+  --head: 'Barlow Semi Condensed', 'Head Meter', 'Fira Sans Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif; --body: 'Barlow', 'Body Meter', 'Fira Sans', system-ui, sans-serif;
+}
+:host { all: initial; display: block; }
+.tk-bar, .tk-foot { font: 400 17px/1.5 var(--body); color: var(--text); -webkit-text-size-adjust: 100%; }
+.tk-bar *, .tk-foot * { box-sizing: border-box; }
+.tk-bar ul, .tk-foot ul { list-style: none; margin: 0; padding: 0; }
+.tk-bar a, .tk-foot a { color: inherit; text-decoration: none; }
+.tk-bar button { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; cursor: pointer; }
+.tk-bar .wrap, .tk-foot .wrap, .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+.ic { width: 20px; height: 20px; flex: none; vertical-align: -4px; }
+.tk-bar :focus-visible, .tk-foot :focus-visible, .btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 8px; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 60; background: var(--amber); color: var(--ink); padding: 12px 18px; border-radius: 10px; font: 700 17px/1.2 var(--body); }
+.skip:focus { top: 12px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 10px 24px; border-radius: 14px; font: 700 18px/1.2 var(--head); letter-spacing: .01em;
+  text-align: center; text-decoration: none; cursor: pointer; border: 2px solid var(--edge); color: var(--cream); background: transparent; transition: background .15s, color .15s, transform .1s; }
+.btn:hover { background: var(--edge); color: var(--ink); }
+.btn:active { transform: translateY(1px); }
+.btn.go, .tk-bar a.btn.go { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+.btn.go:hover { background: #ffc164; border-color: #ffc164; }
+.btn.small { min-height: 44px; padding: 6px 18px; font-size: 17px; border-radius: 12px; }
+
+.tk-bar { position: sticky; top: 0; z-index: 50; background: rgba(11, 10, 12, .94); border-bottom: 1px solid var(--line); }
+.tk-bar > .wrap { display: flex; align-items: center; gap: clamp(10px, 2vw, 28px); min-height: 68px; }
+.tk-bar .brand { display: flex; align-items: center; gap: 12px; min-height: 44px; font: 700 21px/1 var(--head); letter-spacing: .09em; color: var(--cream); }
+/* the logo's second line, as wide as the first */
+.tk-bar .brand small { display: block; margin-top: .33em; font-size: .715em; font-weight: 600; letter-spacing: .15em; white-space: nowrap; color: var(--dim); }
+.tk-bar .brand small b { color: var(--amber); }
+.mark { flex: none; }
+.tk-bar .groups { display: flex; flex-wrap: wrap; gap: 2px; }
+.tk-bar .grp { position: relative; }
+.tk-bar .grp > button { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 6px 12px; border-radius: 10px; font-weight: 600; }
+.tk-bar .grp > button .ic, .langbtn .ic { width: 16px; height: 16px; transition: transform .15s; }
+.tk-bar .grp.on > button { color: var(--amber); }
+.tk-bar .grp > button:hover, .langbtn:hover { background: var(--rock); }
+.tk-bar .open > button .ic { transform: rotate(180deg); }
+.tk-bar .grp > ul { display: none; position: absolute; left: 0; top: calc(100% + 6px); min-width: 280px; padding: 8px; background: var(--rock); border: 2px solid var(--edge); border-radius: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, .6); }
+.tk-bar .open > ul { display: block; }
+.tk-bar .grp li a, .tk-bar .later { display: block; padding: 9px 14px; border-radius: 11px; font-weight: 600; color: var(--cream); }
+.tk-bar .grp li a:hover { background: var(--rock2); }
+.tk-bar .grp li a[aria-current] { color: var(--amber); }
+.tk-bar .grp small { display: block; font-size: 15px; font-weight: 400; line-height: 1.35; color: var(--dim); }
+.tk-bar .later { color: var(--dim); }
+.later i { font: 600 13px/1 var(--head); font-style: normal; letter-spacing: .03em; padding: 3px 8px; margin-left: 6px; border-radius: 99px; border: 1px solid var(--dim); color: var(--dim); white-space: nowrap; }
+.tk-bar .end { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+/* Instagram: beside the languages, and on a phone in the menu that opens */
+.tk-bar .ig { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border-radius: 10px; color: var(--cream); }
+.tk-bar .ig:hover { background: var(--rock); color: var(--amber); }
+.tk-bar .ig .ic { width: 24px; height: 24px; }
+.tk-bar .menu .ig { display: none; }
+.tk-bar .lang { position: relative; }
+.langs { display: flex; gap: 0; }
+.tk-bar .langs a, .tk-bar .langs button { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 44px; min-height: 44px; padding: 4px 9px; border-radius: 10px; font: 600 16px/1 var(--head); letter-spacing: .04em; color: var(--dim); }
+.tk-bar .langs a:not([aria-current]):hover, .tk-bar .langs button:not([aria-current]):hover { color: var(--cream); background: var(--rock); }
+.tk-bar .langs [aria-current] { color: var(--ink); background: var(--edge); }
+.tk-bar .langs b, .brand b, .who b { font-weight: inherit; color: inherit; }
+.langs span { display: none; }
+.langbtn { display: none; align-items: center; gap: 4px; min-width: 44px; min-height: 44px; padding: 4px 10px !important; border-radius: 10px; font: 700 16px/1 var(--head) !important; letter-spacing: .04em; }
+.burger { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 10px; }
+.burger .ic { width: 26px; height: 26px; }
+.burger .ic + .ic { display: none; }
+.sheet .burger .ic { display: none; }
+.sheet .burger .ic + .ic { display: block; }
+
+/* the languages as a list that opens: on narrower windows, and everywhere once there are more than five */
+@media (max-width: 1200px) {
+  .langbtn { display: flex; }
+  .tk-bar .lang .langs { display: none; }
+  .tk-bar .lang.open .langs { display: block; position: absolute; right: 0; top: calc(100% + 6px); min-width: 210px; padding: 8px; background: var(--rock); border: 2px solid var(--edge); border-radius: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, .6); }
+  .tk-bar .lang .langs a, .tk-bar .lang .langs button { justify-content: flex-start; width: 100%; min-height: 48px; padding: 6px 14px; }
+  .tk-bar .lang .langs span { display: block; font: 400 17px/1.2 var(--body); letter-spacing: 0; }
+}
+@media (min-width: 961px) and (max-width: 1080px) { .tk-bar > .wrap { gap: 10px; padding: 0 20px; } .tk-bar .groups { gap: 0; } .tk-bar .grp > button { padding: 6px 7px; gap: 2px; } .tk-bar .end { gap: 4px; } .tk-bar .btn.small { padding: 6px 13px; } }
+@media (max-width: 960px) {
+  .tk-bar > .wrap { min-height: 60px; }
+  .burger { display: flex; }
+  .tk-bar .menu { display: none; }
+  .tk-bar.sheet .menu { display: block; position: fixed; left: 0; right: 0; top: 61px; bottom: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--coal); padding: 10px clamp(12px, 4vw, 40px) 60px; }
+  .tk-bar .groups { display: block; }
+  .tk-bar .grp { border-bottom: 1px solid var(--line); }
+  .tk-bar .grp > button { width: 100%; justify-content: space-between; min-height: 60px; padding: 8px 10px; font: 700 23px/1.2 var(--head); color: var(--cream); }
+  .tk-bar .grp > button .ic { width: 22px; height: 22px; }
+  .tk-bar .grp > ul { position: static; border: 0; box-shadow: none; background: none; padding: 0 0 12px; min-width: 0; }
+  .tk-bar .grp li a, .tk-bar .later { padding: 10px; font-size: 18px; }
+}
+@media (max-width: 960px) { .tk-bar .brand span { display: inline; } }
+@media (max-width: 540px) { .tk-bar .end .ig { display: none; } .tk-bar .menu .ig { display: flex; justify-content: flex-start; gap: 12px; min-height: 60px; padding: 8px 10px; font-weight: 600; font-size: 18px; } }
+@media (max-width: 460px) { .tk-bar .end { gap: 4px; } .tk-bar .brand span { font-size: 18px; } .tk-bar .brand { gap: 8px; } .tk-bar .btn.small { padding: 6px 13px; } .tk-bar .mark { width: 40px; height: 20px; } }
+@media (max-width: 400px) { .tk-bar .brand .mark { display: none; } }
+
+.tk-foot { background: var(--seam); border-top: 1px solid var(--line); padding: 52px 0 34px; font-size: 16px; }
+.tk-foot .cols { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 34px 26px; }
+.tk-foot h2 { margin: 0 0 8px; font: 700 17px/1.3 var(--head); color: var(--cream); }
+.tk-foot .who b { display: block; margin: 12px 0 6px; font: 700 21px/1 var(--head); letter-spacing: .09em; color: var(--cream); }
+.tk-foot p { margin: 0; color: var(--dim); }
+.tk-foot .cols li a, .tk-foot .later { display: block; padding: 9px 0; min-height: 44px; color: var(--text); }
+.tk-foot .later { color: var(--dim); }
+.tk-foot li a:hover { color: var(--amber); }
+.tk-foot .last { display: flex; flex-wrap: wrap; gap: 0 26px; margin: 34px 0 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+.tk-foot .last li { min-height: 44px; display: flex; align-items: center; }
+.tk-foot .last li[hidden] { display: none; }
+.tk-foot .last a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.tk-foot .marks { font-size: 15px; max-width: 90ch; }
+@media (max-width: 900px) { .tk-foot .cols { grid-template-columns: 1fr 1fr; } .tk-foot .who { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .tk-bar *, .btn { transition: none !important; } }
+@media print { .tk-bar, .tk-foot { display: none; } }
+</style><footer class="tk-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div class="who"><svg class="mark" width="52" height="26" viewBox="16 44 208 102" aria-hidden="true"><rect x="16" y="44" width="208" height="102" rx="14" fill="#faf4e8"/><polygon points="81,134 83,130 85,127 86,123 88,120 90,116 92,112 93,99 95,99 97,99 99,97 100,94 102,90 104,86 106,82 108,78 109,75 111,71 113,67 115,63 116,62 118,62 120,62 122,62 124,62 125,63 127,67 129,71 131,75 132,78 134,82 136,86 138,90 140,94 141,97 143,99 145,99 147,99 148,112 150,116 152,120 154,123 155,127 157,130 159,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M111 75L88 133" stroke="#565255"/><path d="M115 67L104 133" stroke="#565255"/><path d="M125 67L136 133" stroke="#565255"/><path d="M129 75L152 133" stroke="#565255"/><polygon points="52,134 54,131 55,129 57,126 59,124 60,121 62,118 63,109 65,109 67,109 68,107 70,104 72,102 73,99 75,96 77,93 78,91 80,88 81,85 83,82 85,81 86,81 88,81 90,81 91,81 93,82 95,85 96,88 98,91 99,93 101,96 103,99 104,102 106,104 108,107 109,109 111,109 113,109 114,118 116,121 117,124 119,126 121,129 122,131 124,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M80 92L58 133" stroke="#565255"/><path d="M83 86L73 133" stroke="#565255"/><path d="M93 86L103 133" stroke="#565255"/><path d="M96 92L118 133" stroke="#565255"/><polygon points="115,134 117,132 118,129 120,127 121,124 123,122 125,119 126,111 128,111 129,111 131,109 132,106 134,104 136,101 137,99 139,96 140,93 142,91 144,88 145,86 147,85 148,85 150,85 152,85 153,85 155,86 156,88 158,91 160,93 161,96 163,99 164,101 166,104 168,106 169,109 171,111 172,111 174,111 175,119 177,122 179,124 180,127 182,129 183,132 185,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M142 95L121 133" stroke="#565255"/><path d="M145 90L136 133" stroke="#565255"/><path d="M155 90L164 133" stroke="#565255"/><path d="M158 95L179 133" stroke="#565255"/><polygon points="28,134 29,132 31,131 32,129 34,127 35,125 37,123 38,118 40,118 41,118 43,116 44,114 45,112 47,111 48,109 50,107 51,105 53,103 54,101 56,99 57,99 59,99 60,99 61,99 63,99 64,99 66,101 67,103 69,105 70,107 72,109 73,111 75,112 76,114 77,116 79,118 80,118 82,118 83,123 85,125 86,127 88,129 89,131 91,132 92,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M53 107L34 133" stroke="#565255"/><path d="M56 103L47 133" stroke="#565255"/><path d="M64 103L73 133" stroke="#565255"/><path d="M67 107L86 133" stroke="#565255"/><polygon points="146,134 147,132 149,131 150,129 152,128 153,126 155,124 156,120 158,120 159,120 161,118 162,116 163,115 165,113 166,111 168,110 169,108 171,106 172,105 174,103 175,102 177,102 178,102 179,102 181,102 182,103 184,105 185,106 187,108 188,110 190,111 191,113 193,115 194,116 195,118 197,120 198,120 200,120 201,124 203,126 204,128 206,129 207,131 209,132 210,134" fill="#242028" stroke="#242028" stroke-width="2" stroke-linejoin="round"/><path d="M171 110L152 133" stroke="#565255"/><path d="M174 107L165 133" stroke="#565255"/><path d="M182 107L191 133" stroke="#565255"/><path d="M185 110L204 133" stroke="#565255"/><rect x="30" y="134" width="180" height="2" fill="#242028"/></svg><b>TERYKONS</b><p><span data-s="foot.line">Open firmware for the M-VAVE FM-1</span><br>1.9.1 · GPL-3.0-only</p></div>
+      <div><h2><span data-s="nav.instrument">Instrument</span></h2><ul><li><a href="../en/features/" data-h="features/"><span data-s="nav.features">Features</span></a></li><li><a href="../en/engines/" data-h="engines/"><span data-s="nav.engines">Engines</span></a></li><li><a href="../en/live/" data-h="live/"><span data-s="nav.live">LIVE</span></a></li><li><a href="../en/song/" data-h="song/"><span data-s="nav.song">Song Mode</span></a></li><li><a href="../en/link/" data-h="link/"><span data-s="nav.link">Ableton Link</span></a></li><li><a href="../en/usb/" data-h="usb/"><span data-s="nav.usb">USB audio</span></a></li></ul></div><div><h2><span data-s="nav.listen">Music</span></h2><ul><li><a href="../en/music/" data-h="music/"><span data-s="nav.music">Demos</span></a></li><li><a href="../en/visuals/" data-h="visuals/"><span data-s="nav.visuals">Visuals</span></a></li><li><a href="../en/packs/" data-h="packs/"><span data-s="nav.packs">Factory packs</span></a></li><li><a href="../en/story/" data-h="story/"><span data-s="nav.story">Towns you can hear</span></a></li></ul></div><div><h2><span data-s="nav.learn">Learn</span></h2><ul><li><a href="../en/docs/" data-h="docs/"><span data-s="nav.docs">Documentation</span></a></li><li><a href="../en/guide/" data-h="guide/"><span data-s="nav.guide">Interactive guide</span></a></li><li><a href="../en/academy/" data-h="academy/"><span data-s="nav.academy">Academy</span></a></li><li><a href="../en/changelog/" data-h="changelog/"><span data-s="nav.changelog">Changelog</span></a></li></ul></div><div><h2><span data-s="nav.tools">Apps</span></h2><ul><li><a href="../install/" data-h="?"><span data-s="nav.install">Install</span></a></li><li><a href="../emu/" data-h="?"><span data-s="nav.emu">Emulator</span></a></li><li><a href="../companion/" data-h="?"><span data-s="nav.companion">Companion</span></a></li><li><a href="../wifi/" data-h="?"><span data-s="nav.wifi">Wi-Fi</span></a></li></ul></div>
+    </div>
+    <ul class="last">
+      <li><span data-s="foot.by">By</span>&nbsp;GRAVCODE</li>
+      <li><a href="https://github.com/gravkode/gravkode-fm1"><span data-s="foot.source">Source</span></a></li>
+      <li><a href="https://www.instagram.com/gravcode_">Instagram</a></li>
+      
+      <li><a href="../manual/" data-h="manual"><span data-s="foot.manual">The manual on one page</span></a></li>
+      <li><a href="../en/#credits" data-h="#credits"><span data-s="foot.licence">Licences and credits</span></a></li>
+      <li id="tk-analytics-li" hidden><a href="#" id="tk-analytics" role="button"><span data-s="foot.analytics">Analytics</span></a></li>
+    </ul>
+    <p class="marks"><span data-s="foot.marks">M-VAVE and FM-1 belong to their owners. Ableton and Link are trademarks of Ableton AG. Terykons is not affiliated with M-VAVE, Mutable Instruments or Ableton.</span></p>
+  </div>
+</footer>
+</template></div>
+<script>TKL.head(document.getElementById("tk-foot"))</script>
+</body>
+</html>
