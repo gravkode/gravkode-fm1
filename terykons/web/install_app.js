@@ -1,7 +1,8 @@
 /* SPDX-License-Identifier: MPL-2.0 */
 /* Terykons' steps around an install (fm1.toml install_app: fm1-base's web/installer.html takes this expression as its
-   APP): nothing before; after, once the new firmware runs, the install counted (firmware_install, its version), and
-   only with the visitor's yes to Google Analytics (the block below; the same bar as the front page's) */
+   APP): nothing before; after, once the new firmware runs, the install counted twice over: by our own count, and
+   (firmware_install, its version) in Google Analytics, there only with the visitor's yes (the block below; the same bar
+   as the front page's) */
 (function () {
   /* analytics: (one block, the same in site/index.html and web/install_app.js: tests/site_analytics_test.py checks)
      Google Analytics, only once the visitor says yes: until then a bar at the bottom in the page's language (English or
@@ -94,9 +95,33 @@
     };
   })();
   /* :analytics */
+  /* count: our own, without Google Analytics: {"v": "1.9.1"} to a script of the author's that writes to their
+     Telegram. No cookie goes with it, no address of the page, nothing about the visitor. The page says so beside
+     its box #count; the box cleared (kept in this browser), or a page without the box, and nothing is sent. Whoever has said
+     no to the analytics finds it cleared. COUNT empty: off, and the box does not show */
+  var COUNT = 'https://script.google.com/macros/s/AKfycbyHg2Pz1JU84SAhVGVdsNY0NZl0D_ym_C_cU3Xg_ozWJMolxc0E3qLzCFa7MuDrLuu_lQ/exec',
+      TELL = 'terykons-count';
+  function kept(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function tell() {
+    var box = document.getElementById('count'), row = document.getElementById('tell');
+    if (!COUNT || !box || !row) return;
+    box.checked = (kept(TELL) || kept('terykons-analytics')) !== 'no';
+    box.addEventListener('change', function () { try { localStorage.setItem(TELL, box.checked ? 'yes' : 'no'); } catch (e) {} });
+    row.hidden = false;
+  }
+  function count(version) {
+    var box = document.getElementById('count');
+    if (!COUNT || !box || !box.checked) return;
+    fetch(COUNT, { method: 'POST', mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
+                   headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ v: version }) }).catch(function () {});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tell);
+  else tell();
   return {
     after: async function () {
-      TK_GA.event('firmware_install', { firmware_version: typeof meta === 'object' && meta ? meta.version : '' });
+      var v = typeof meta === 'object' && meta ? meta.version : '';
+      count(v);
+      TK_GA.event('firmware_install', { firmware_version: v });
     }
   };
 })()

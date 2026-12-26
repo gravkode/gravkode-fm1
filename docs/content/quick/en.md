@@ -20,7 +20,7 @@ This booklet takes you by the hand, from a cable to a track of your own with a b
 ## Install the firmware {#qs-install}
 1. Connect the FM-1 to a computer with a USB cable that carries data. Switch it on.
 2. In Chrome or Edge open the page from the code. Click **"Install"**.
-3. Tick "I've backed up, or have nothing to keep", "Install" again, allow MIDI.
+3. Click "Install" again in the window and allow MIDI.
 4. Wait for **"Done"**. Until then leave the cable alone.
 
 Installing may erase what was on the FM-1. Something worth keeping? Back it up first: chapter 3 of the manual.

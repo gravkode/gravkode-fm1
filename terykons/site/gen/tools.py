@@ -127,9 +127,17 @@ def tables(site, w, have, what):
     return json.dumps(out, ensure_ascii=False, indent=1)
 
 
+# the installer's words that no page of ours shows, and those it has and base's has not
+INSTALL_GONE = {'intro', 'direct', 'bakok', 'manual'}
+INSTALL_OWN = {'refused', 's1h', 's1', 's2h', 's2', 's3h', 's3', 'ready', 'calm', 'next', 'first', 'count', 'logh', 'fixh', 'fix1h', 'fix1', 'fix2h', 'fix2', 'fix3h', 'mbooth', 'credh'}
+
+
 def install(site, text, w):
+    """base's installer: its script, and a body of ours (theme/tool-install.html): three steps, the button, and in their
+    place how it goes and how it ended; the rest a line each, opened when asked for"""
     what = 'install/index.html'
-    have = keys(text, 'en', what) | {'refused'}
+    have = (keys(text, 'en', what) - INSTALL_GONE) | INSTALL_OWN
+    text = body(site, text, w, what)
     text = once(text, 'TEXT.en.other = LANG_NAME[LANG2];', 'TEXT.en.other = "";\n/* the site\'s languages (terykons/site/content/LANG/tools/install.json) over the page\'s own */\n'
                 f'for (const [l, t] of Object.entries({tables(site, w, have, what)})) TEXT[l] = {{ ...TEXT.en, ...t }};', what)
     text = once(text, 'let lang = "en";\n', 'let lang = TKL.lang;\n', what)
@@ -140,28 +148,73 @@ def install(site, text, w):
     text = once(text, 'else if (e && e.code && TEXT[lang][e.code])',
                 'else if (!isStock && e && e.code === "stopped" && /nothing was written$/.test(e.message)) sayK("refused");\n    else if (e && e.code && TEXT.en[e.code])', what)
     text = once(text, 'const FAILS = new Set([', 'const FAILS = new Set(["refused", ', what)
-    text = once(text, 'class="lang" id="lang" lang="ja">日本語<', 'class="lang" id="lang" hidden><', what)
+    # where it is (the box's data-at: busy, done, fail): from the message shown. What the stock firmware's file is, is said beside it
+    text = once(text, 'let lastKey = null, lastArg = "", lastPct = null;\n', """const BUSY = new Set(["start", "verify", "loader", "write", "reboot", "bootstart", "bootwrite", "res"]);
+const DONE = new Set(["done", "bootdone", "resdone", "stockdone"]);
+function at() {
+  const b = $("box"), was = b.dataset.at || "";
+  const now = !lastKey ? "" : BUSY.has(lastKey) ? "busy" : DONE.has(lastKey) ? "done" : FAILS.has(lastKey) ? "fail" : "";
+  b.classList.toggle("stock", lastKey === "stockdone");
+  if (now === was) return;
+  b.dataset.at = now;
+  if (now === "busy" || now === "fail" && was) b.scrollIntoView({ block: "start" });
+}
+let note = null;
+function showNote() {
+  $("stockstatus").textContent = note ? t(note) : "";
+  $("stockstatus").classList.toggle("bad", !!note && note !== "stockok" && note !== "stockunknown");
+}
+let lastKey = null, lastArg = "", lastPct = null;
+""", what)
+    text = once(text, 'function show() {\n', 'function show() {\n  at();\n', what)
+    text = once(text, 'const sayK = (k, arg = "") => { ', 'const sayK = (k, arg = "") => { if (/^stock(ok|unknown|bad|damaged|modified)$/.test(k)) { note = k; showNote(); return; } ', what)
+    text = once(text, 'const say = (txt) => { lastKey = null; ', 'const say = (txt) => { lastKey = null; at(); ', what)
+    text = once(text, '  $("lang").textContent = t("other");\n', '  $("lang").textContent = t("other");\n  showNote();\n  $("first").href = TKL.words.up + TKL.words.prefix[lang] + "guide/";\n', what)
+    text = once(text, 'say(`TERYKONS ${meta.version}`);', 'sayK("ready");', what)
+    text = once(text, 'const el = $("log"), ', '$("logbox").classList.add("on");\n  const el = $("log"), ', what)
+    # the question before writing says what can be lost; its button is the answer (base's asks for a tick as well)
+    text = once(text, '$("bakok").addEventListener("change", () => { $("confirmgo").disabled = !$("bakok").checked; });\n', '', what)
+    text = once(text, '  $("bakok").checked = false;                    /* asked every time */\n  $("confirmgo").disabled = true;\n', '', what)
+    site.before[what] = [i for i in site.before.get(what, []) if i != 'bakok']     # (its box: nothing ever pointed there)
     # the backup: the companion's (the site has no backup/), so its link shows
-    if text.count('href="../backup/"') != 2:
-        raise SystemExit(f'{what}: not two links to ../backup/')
-    text = text.replace('href="../backup/"', 'href="../companion/"')
     text = once(text, 'document.querySelectorAll(".baklink").forEach((a) => { a.hidden = !meta.backup; });',
                 'const bakLang = () => document.querySelectorAll(".baklink").forEach((a) => { a.hidden = false; a.href = "../companion/?lang=" + TKL.lang; });\nbakLang(); addEventListener("tk-lang", bakLang);', what)
-    # what to do when an FM-1 will not start goes below, to the stock firmware's part: the way in is short
-    rows = ['  <p class="small"><span data-t="brick"></span>\n    <a href="https://github.com/hugelton/felucca-bsp/tree/main/tools" data-t="bricklink">recovering an FM-1 that won\'t start</a></p>\n',
-            '  <p class="small" data-t="back"></p>\n',
-            re.search(r'  <p class="small"><a href="https://www\.m-vave\.com/download".*?</p>\n', text, re.S).group(0)]
-    for r in rows:
-        text = once(text, r, '', what)
-    text = once(text, '  <h2 data-t="reporth">', ''.join(rows[1:] + rows[:1]) + '  <h2 data-t="reporth">', what)
-    text = once(text, '  <p data-t="warn">', '  <p class="mind" data-t="warn">', what)
-    # the credits' English stays English; the analytics bar in the site's languages, what it does as it is
-    text = once(text, '<footer>\n  <p class="small">', '<footer>\n  <p class="small" lang="en">', what)
+    # Google Analytics as on the other pages, but nothing asked here: only with a yes said before, or by the footer's link.
+    # The install itself is counted without it (web/install_app.js, count)
     m = re.findall(r'/\* analytics:.*?/\* :analytics \*/', text, re.S)
     if len(m) != 1:
         raise SystemExit(f'{what}: {len(m)} analytics blocks, not one')
-    text = text.replace(m[0], pages.bar(site, m[0]) + '\n  addEventListener("tk-ask", function () { TK_GA.ask(); });')
+    ga = once(pages.bar(site, m[0]), "      else if (c !== 'no') bar();\n", '', what)
+    text = text.replace(m[0], ga + '\n  addEventListener("tk-ask", function () { TK_GA.ask(); });')
+    # every place the script asks for by name is in our body
+    ids = set(re.findall(r'\sid="([\w-]+)"', text))
+    for i in sorted(set(re.findall(r'\$\("([\w-]+)"\)', text)) - ids):
+        site.problems.append(f'{what}: the script asks for #{i}, theme/tool-install.html has none')
     return text
+
+
+def body(site, text, w, what):
+    """theme/tool-install.html in place of base's main, its question and its footer; the credits and the stock file's address are base's"""
+    ours = (THEME / 'tool-install.html').read_text(encoding='utf-8')
+    main = re.search(r'<main id="tk-main" tabindex="-1">.*?</main>\n', text, re.S)
+    foot = re.search(r'<footer>\n(.*?)</footer>\n', text[main.end():], re.S)
+    ask = re.search(r'<dialog id="appask".*?</dialog>\n', text, re.S)
+    stock = re.search(r'id="stocklink" href="([^"]+)"', text)
+    version = re.search(r'const meta = \{"version": "([\d.]+)"', text)
+    if not (main and foot and ask and stock and version):
+        raise SystemExit(f'{what}: base\'s installer has changed its body')
+    english = w[site.fallback]['t']
+
+    def word(m):
+        if m.group(3) not in english:
+            site.problems.append(f'content/{site.fallback}/tools: {what} needs {m.group(3)!r}')
+        return m.group(1) + html.escape(english.get(m.group(3), ''), quote=False) + m.group(4)
+    ours = re.sub(r'(<(\w+)[^>]*\sdata-t="(\w+)"[^>]*>)(</\2>)', word, ours)
+    for k, v in (('version', version.group(1)), ('stock', stock.group(1)), ('appask', ask.group(0).rstrip()), ('credits', foot.group(1).replace('<p class="small">', '<p class="small" lang="en">').rstrip())):
+        ours = once(ours, '{' + k + '}', v, 'theme/tool-install.html')
+    ours = once(ours, '<main>', '<main id="tk-main" tabindex="-1">', 'theme/tool-install.html')
+    end = main.end() + foot.end()
+    return text[:main.start()] + ours + text[end:]
 
 
 def wifi(site, text, w):

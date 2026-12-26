@@ -26,9 +26,9 @@ Installing may erase what is stored. Make a backup even if you think there is no
 ::: steps From the browser
 1. Connect the FM-1 to the computer and switch it on. Another firmware on it? Leave it running: there is no need for update mode.
 2. Open the installer's page in Chrome or Edge: `gravkode.github.io/gravkode-fm1/install/`.
-3. Wait until the name and version number appear under the button. The page has fetched the firmware and checked it.
-4. Click **"Install"**. The window "Before you install" opens.
-5. Tick "I've backed up, or have nothing to keep" and click **"Install"** in that window.
+3. The version number is in the heading. Wait until "The file is checked and ready to install" appears under the button.
+4. Click **"Install"**. The window "Before installing" opens.
+5. No backup yet? Click "Make a backup". Have one, or nothing to keep? Click **"Install"** in that window.
 6. The browser asks once for access to MIDI. Allow it.
 7. Watch the page. It goes through "Verifying", "Switching to update mode", "Writing" with a percentage, "Restarting", and says **"Done"**.
 8. The FM-1 restarts by itself: the splash with the terricons, then HOME.
@@ -36,8 +36,10 @@ Installing may erase what is stored. Make a backup even if you think there is no
 
 While it is being written the FM-1's screen says `UPDATING` and a bar grows. The screen may also stay dark, and that is normal. Go by the page: until it says "Done", do not pull the cable, switch off the FM-1 or close the tab.
 
-::: note The m-bootloader box
-The page has an optional box, "Also install m-bootloader". It is an open bootloader by Julius Vitkauskas (MIT): [[PLAY]] held at power-on opens a recovery menu, [[REC]] the update mode. It replaces M-VAVE's bootloader and stays through updates. Terykons works without it. If you do not know why you would want it, leave the box empty.
+After an install the page tells the author the version number and nothing else. Rather not? Clear "Tell the author about this install" before you start.
+
+::: note The m-bootloader line
+Further down the page is an optional line, "Add m-bootloader". It is an open bootloader by Julius Vitkauskas (MIT): [[PLAY]] held at power-on opens a recovery menu, [[REC]] the update mode. It replaces M-VAVE's bootloader and stays through updates. Terykons works without it. If you do not know why you would want it, leave it closed.
 :::
 
 ## Updating Terykons {#install-update}
@@ -56,7 +58,7 @@ Do not hurry to switch the FM-1 off. The writing is made so that it can be resum
 | --- | --- |
 | "This browser cannot do it" | Open the page in Chrome or Edge on a computer |
 | "MIDI (SysEx) access was not allowed" | Allow MIDI in the site's settings, the icon next to the address. Click "Install" again |
-| "FM-1 not found" | Another cable, straight into the computer. Close the DAW and other tabs with MIDI. A list of ports appears at the bottom: if your FM-1 is there under another name, click "Try" next to it |
+| "FM-1 not found" | Another cable, straight into the computer. Close the DAW and other tabs with MIDI. A list of ports appears under the button: if your FM-1 is there under another name, click "Try" next to it |
 | "The connected device is not an FM-1" | Unplug other instruments and try again |
 | "Stopped" or "The USB connection was lost" | Unplug the cable and plug it in again. Click "Install" again |
 | "The FM-1 in update mode was not found" | The same: cable, then "Install". The FM-1 is waiting |
@@ -67,7 +69,7 @@ No luck? Go on from the easiest to the rarest.
 
 **The screen says `TERYKONS SAFE MODE`.** The firmware failed to start twice in a row and went into safe mode. There is no sound in it, but USB works. Install Terykons or the stock firmware from the page as usual. [[PLAY]] tries to start it once more.
 
-**The FM-1 works but no cable and no computer makes the page see it, or it does not start at all.** The FM-1's processor has an update mode of its own that does not depend on the firmware. Terykons enters it if you hold [[REC]] while switching on: the screen says `UPDATE MODE`. The browser's installer cannot see the FM-1 there. What can is a rescue script for a Mac or Linux; the installer's page links to it, under recovering an FM-1 that won't start. It first reads and saves the whole memory, then writes the stock firmware. After that Terykons installs from the browser as always.
+**The FM-1 works but no cable and no computer makes the page see it, or it does not start at all.** The FM-1's processor has an update mode of its own that does not depend on the firmware. Terykons enters it if you hold [[REC]] while switching on: the screen says `UPDATE MODE`. The browser's installer cannot see the FM-1 there. What can is a rescue script for a Mac or Linux; the installer's page links to it under "Did it not work?". It first reads and saves the whole memory, then writes the stock firmware. After that Terykons installs from the browser as always.
 
 ::: warning What not to do
 Do not pull the cable "to check". Do not run two installers at once. Do not write `.fwsc` files of unknown origin to the FM-1. The firmware is open and free and comes without a warranty: you install it at your own risk.
@@ -78,7 +80,7 @@ Do not pull the cable "to check". Do not run two installers at once. Do not writ
 M-VAVE's firmware goes back over the same cable. Make a backup of Terykons first, in case you want to return.
 
 ::: steps Back to M-VAVE
-1. On the installer's page scroll to "Back to the stock firmware".
+1. On the installer's page open "Back to the stock firmware".
 2. Download `FM-1.fwsc` from the link. It leads to M-VAVE's server.
 3. Choose the downloaded file. The page tells you that it is M-VAVE's firmware and whether its checksum matches. A file that only pretends to be it is refused.
 4. Click "Install the stock firmware" and wait for "Done. The FM-1 has restarted with its original firmware."
@@ -88,6 +90,6 @@ The other way is M-VAVE's own program, `M-UPGRADE`, from their downloads page. V
 
 ## After a crash {#install-crash}
 
-The FM-1 froze or restarted in the middle of playing? Do not switch it off. Connect the cable, open the installer's page and click "Read the crash report". The report survives a restart but not a switch-off. Copy it and send it to the address at the foot of the site, with a few words on what you were doing.
+The FM-1 froze or restarted in the middle of playing? Do not switch it off. Connect the cable, open "Did it not work?" on the installer's page and click "Read the crash report". The report survives a restart but not a switch-off. Copy it and send it to the address at the foot of the site, with a few words on what you were doing.
 
 {{qr install/ The installer's page}}

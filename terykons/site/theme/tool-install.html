@@ -1,0 +1,70 @@
+<main>
+  <button type="button" class="lang" id="lang" hidden></button>
+  <h1><span data-t="title"></span> <span class="ver">{version}</span></h1>
+  <section class="box" id="box">
+    <ol class="way">
+      <li><b data-t="s1h"></b> <span data-t="s1"></span></li>
+      <li><b data-t="s2h"></b> <span data-t="s2"></span></li>
+      <li><b data-t="s3h"></b> <span data-t="s3"></span></li>
+    </ol>
+    <p class="press"><button type="button" id="go" disabled data-t="install"></button></p>
+    <p id="status" role="status"></p>
+    <label class="sr" for="bar" data-t="progress"></label>
+    <progress id="bar" max="100" value="0"></progress>
+    <p class="mind" data-t="warn"></p>
+    <p class="calm" data-t="calm"></p>
+    <p class="next"><span data-t="next"></span> <a id="first" href="../en/guide/" data-t="first"></a></p>
+    <p id="alert" role="alert"></p>
+    <div id="portpick" hidden>
+      <h2 data-t="pickh"></h2>
+      <p class="small" data-t="pickwhy"></p>
+      <ul id="portlist" class="small"></ul>
+      <p id="pickstatus" role="status"></p>
+    </div>
+    <p class="keep"><span data-t="bakh"></span>
+      <a class="baklink" href="../companion/" target="_blank" rel="noopener"><span data-t="backuplink"></span><span class="sr" data-t="newtab"></span></a></p>
+  </section>
+  <p class="opt tell" id="tell" hidden><input type="checkbox" id="count" checked><label for="count" data-t="count"></label></p>
+
+  <details id="logbox"><summary data-t="logh"></summary><pre id="log"></pre></details>
+  <details id="fix"><summary data-t="fixh"></summary>
+    <h2 data-t="fix1h"></h2><p data-t="fix1"></p>
+    <h2 data-t="fix2h"></h2><p data-t="fix2"></p>
+    <h2 data-t="fix3h"></h2><p><span data-t="brick"></span> <a href="https://github.com/hugelton/felucca-bsp/tree/main/tools" data-t="bricklink"></a></p>
+    <h2 data-t="reporth"></h2><p data-t="reportwhy"></p>
+    <p><button type="button" class="plain" id="reportgo" data-t="reportread"></button>
+      <button type="button" class="plain" id="reportcopy" hidden data-t="reportcopy"></button></p>
+    <p id="reportstatus" role="status"></p>
+    <label class="sr" for="report" data-t="reportlabel"></label>
+    <textarea id="report" readonly hidden rows="14"></textarea>
+  </details>
+  <details id="stock"><summary data-t="stockh"></summary>
+    <p data-t="stockwhy"></p>
+    <ol>
+      <li><span data-t="stock1"></span> <a id="stocklink" href="{stock}">FM-1.fwsc</a></li>
+      <li><label for="stockfile" data-t="stock2"></label><br><input type="file" id="stockfile" accept=".fwsc"></li>
+      <li data-t="stock3"></li>
+    </ol>
+    <p id="stockstatus" role="status"></p>
+    <p><button type="button" id="stockgo" disabled data-t="stockinstall"></button></p>
+    <p class="small"><span data-t="back"></span> <a href="https://www.m-vave.com/download" target="_blank" rel="noopener">www.m-vave.com/download<span class="sr" data-t="newtab"></span></a></p>
+  </details>
+  <details id="mbootopt" hidden><summary data-t="mbooth"></summary>
+    <p class="opt"><input type="checkbox" id="mboot"><label for="mboot" data-t="mboot"></label></p>
+    <p><span data-t="mbootwhy"></span>
+      <a href="https://github.com/jvitkauskas/m-bootloader" target="_blank" rel="noopener">github.com/jvitkauskas/m-bootloader<span class="sr" data-t="newtab"></span></a></p>
+  </details>
+  <details id="cred"><summary data-t="credh"></summary>{credits}</details>
+</main>
+{appask}
+<dialog id="confirm" aria-labelledby="confirmh">
+  <form method="dialog">
+    <h2 id="confirmh" data-t="confirmh"></h2>
+    <p><span data-t="confirmbak"></span>
+      <a class="baklink" href="../companion/" target="_blank" rel="noopener"><span data-t="backuplink"></span><span class="sr" data-t="newtab"></span></a></p>
+    <p data-t="confirm1"></p>
+    <p id="confirmboot" data-t="confirmboot"></p>
+    <div class="row"><button type="submit" class="plain" value="cancel" autofocus data-t="confirmcancel"></button>
+      <button type="submit" id="confirmgo" value="go" data-t="confirmgo"></button></div>
+  </form>
+</dialog>

@@ -29,7 +29,7 @@
   "marks": "M-VAVE and FM-1 belong to their owners. Ableton and Link are trademarks of Ableton AG. Terykons is not affiliated with M-VAVE, Mutable Instruments or Ableton."
  },
  "consent": {
-  "text": "May this site count visits and installs with Google Analytics? It uses cookies; nothing is sent unless you allow it.",
+  "text": "May this site count visits and installs with Google Analytics? It uses cookies; Google gets nothing unless you allow it.",
   "yes": "Allow", "no": "No, thanks"
  }
 }
