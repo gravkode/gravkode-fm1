@@ -129,7 +129,7 @@ def tables(site, w, have, what):
 
 # the installer's words that no page of ours shows, and those it has and base's has not
 INSTALL_GONE = {'intro', 'direct', 'bakok', 'manual'}
-INSTALL_OWN = {'refused', 's1h', 's1', 's2h', 's2', 's3h', 's3', 'ready', 'calm', 'next', 'first', 'count', 'logh', 'fixh', 'fix1h', 'fix1', 'fix2h', 'fix2', 'fix3h', 'mbooth', 'credh'}
+INSTALL_OWN = {'refused', 's1h', 's1', 's2h', 's2', 's3h', 's3', 'ready', 'calm', 'next', 'first', 'logh', 'fixh', 'fix1h', 'fix1', 'fix2h', 'fix2', 'fix3h', 'mbooth', 'credh'}
 
 
 def install(site, text, w):

@@ -36,7 +36,7 @@ Installing may erase what is stored. Make a backup even if you think there is no
 
 While it is being written the FM-1's screen says `UPDATING` and a bar grows. The screen may also stay dark, and that is normal. Go by the page: until it says "Done", do not pull the cable, switch off the FM-1 or close the tab.
 
-After an install the page tells the author the version number and nothing else. Rather not? Clear "Tell the author about this install" before you start.
+After an install the page tells the author the version number and nothing else.
 
 ::: note The m-bootloader line
 Further down the page is an optional line, "Add m-bootloader". It is an open bootloader by Julius Vitkauskas (MIT): [[PLAY]] held at power-on opens a recovery menu, [[REC]] the update mode. It replaces M-VAVE's bootloader and stays through updates. Terykons works without it. If you do not know why you would want it, leave it closed.

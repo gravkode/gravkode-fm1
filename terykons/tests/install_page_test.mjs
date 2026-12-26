@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 // The site's install page as built (terykons/site/build.py), in Chrome, against a stand-in FM-1 on a fake WebMIDI: a whole
 // install and what the FM-1 was given, a refused file, the four languages at two widths, and the count (web/install_app.js):
-// what is sent, once, only after an install, and not with the box cleared or after a no. Nothing leaves this machine.
+// what is sent, once, only after an install, and not after a no to the analytics or from another place than the site. Nothing leaves this machine.
 //   node terykons/tests/install_page_test.mjs terykons/build/site-new [DIR for pictures]
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -22,7 +22,7 @@ const page = readFileSync(join(ROOT, 'install/index.html'), 'utf8');
 const meta = JSON.parse(/const meta = (\{.*?\});\n/.exec(page)[1]);
 const image = logicalImage(new Uint8Array(readFileSync(join(ROOT, 'install', meta.pkg))));
 const want = createHash('sha256').update(image).digest('hex');
-if (!/var COUNT = '[^']*'/.test(page)) { console.error('no COUNT in the page'); process.exit(1); }
+if (!/var COUNT = '[^']+', SITE = 'gravkode\.github\.io'/.test(page)) { console.error('no COUNT in the page'); process.exit(1); }
 
 const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', woff2: 'font/woff2', png: 'image/png' };
 const server = createServer((q, a) => {
@@ -31,7 +31,7 @@ const server = createServer((q, a) => {
   if (!p || p.endsWith('/')) p += 'index.html';
   const f = normalize(join(ROOT, p));
   if (!f.startsWith(ROOT) || !existsSync(f)) { a.writeHead(404).end(); return; }
-  const body = p === 'install/index.html' ? page.replace(/var COUNT = '[^']*'/, `var COUNT = '${COUNT}'`) : readFileSync(f);
+  const body = p === 'install/index.html' ? page.replace(/var COUNT = '[^']*'/, `var COUNT = '${COUNT}'`).replace(/SITE = '[^']*'/, `SITE = '${q.url.includes('away') ? 'else.test' : '127.0.0.1'}'`) : readFileSync(f);
   a.writeHead(200, { 'Content-Type': TYPES[p.split('.').pop()] || 'application/octet-stream' }).end(body);
 }).listen(0, '127.0.0.1');
 await new Promise((r) => server.on('listening', r));
@@ -87,7 +87,7 @@ sock.onmessage = (m) => {
   }
   if (d.method === 'Runtime.exceptionThrown') errors.push(d.params.exceptionDetails.exception?.description || d.params.exceptionDetails.text);
 };
-async function tab(name, { lang = 'en', w = 1280, h = 1000, keep = {}, ...o } = {}) {
+async function tab(name, { lang = 'en', w = 1280, h = 1000, keep = {}, ask = '', ...o } = {}) {
   const { browserContextId } = await send('Target.createBrowserContext');      // (a visitor of its own: nothing kept from the others)
   const { targetId } = await send('Target.createTarget', { url: 'about:blank', browserContextId });
   const { sessionId: s } = await send('Target.attachToTarget', { targetId, flatten: true });
@@ -97,7 +97,7 @@ async function tab(name, { lang = 'en', w = 1280, h = 1000, keep = {}, ...o } = 
   await send('Fetch.enable', { patterns: [{ urlPattern: 'https://*' }] }, s);
   await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 500 }, s);
   await send('Page.addScriptToEvaluateOnNewDocument', { source: `for (const [k, v] of Object.entries(${JSON.stringify(keep)})) try { localStorage.setItem(k, v); } catch (e) {}\n` + fake({ total: image.length, product: meta.product, ...o }) }, s);
-  await send('Page.navigate', { url: `${HERE}install/?lang=${lang}` }, s);
+  await send('Page.navigate', { url: `${HERE}install/?lang=${lang}${ask}` }, s);
   const js = async (e) => { const r = await send('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true }, s); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
   for (let i = 0; i < 60 && !(await js(`document.readyState === 'complete' && !document.getElementById('go')?.disabled`)); i++) await sleep(100);
   const shot = async (n, full) => { if (pics) writeFileSync(join(pics, n + '.png'), Buffer.from((await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: !!full }, s)).data, 'base64')); };
@@ -116,7 +116,6 @@ try {
       check(await seen(t, '#go') && await t.js(`document.getElementById('go').getBoundingClientRect().bottom < innerHeight`), 'the button is on the first screen');
       check((await t.js(`document.querySelector('h1').innerText`)).includes(meta.version), 'the version is in the title');
       check(await t.js(`!document.querySelector('.tk-consent')`), 'no analytics bar over the page');
-      check(await seen(t, '#count') && await t.js(`document.getElementById('count').checked`), 'the count is said, with its box');
       await t.js(`document.getElementById('go').click()`);
       await sleep(300);
       check(await t.js(`document.getElementById('confirm').open && !document.getElementById('confirmgo').disabled`), 'the question before writing');
@@ -151,17 +150,11 @@ try {
       check(await t.until(['fail'], 40000) === 'fail' && await seen(t, '#portpick'), 'no FM-1: said, with the other ports');
       await t.shot('none');
     })(),
-    (async () => {
-      const t = await tab('cleared');
-      await t.js(`document.getElementById('count').click()`);
+    ...[['no', { keep: { 'terykons-analytics': 'no' } }, 'a no to the analytics'], ['away', { ask: '&away' }, 'another place than the site']].map(async ([n, o, what]) => {
+      const t = await tab(n, o);
       await t.install();
-      check(await t.until(['done', 'fail']) === 'done' && (await sleep(400), told('cleared').length) === 0, 'the box cleared: installed, not counted');
-      check(await t.js(`localStorage.getItem('terykons-count')`) === 'no', 'and remembered');
-    })(),
-    (async () => {
-      const t = await tab('no', { keep: { 'terykons-analytics': 'no' } });
-      check(!(await t.js(`document.getElementById('count').checked`)), 'a no to the analytics: the box is clear from the start');
-    })(),
+      check(await t.until(['done', 'fail']) === 'done' && (await sleep(400), told(n).length) === 0, `${what}: installed, not counted`);
+    }),
     (async () => {
       const t = await tab('nomidi', { nomidi: true });
       check(await t.at() === 'fail' && /Chrome or Edge/.test(await t.js(`document.getElementById('alert').textContent`)), 'a browser without MIDI: said at once');

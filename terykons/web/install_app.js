@@ -95,28 +95,16 @@
     };
   })();
   /* :analytics */
-  /* count: our own, without Google Analytics: {"v": "1.9.1"} to a script of the author's that writes to their
-     Telegram. No cookie goes with it, no address of the page, nothing about the visitor. The page says so beside
-     its box #count; the box cleared (kept in this browser), or a page without the box, and nothing is sent. Whoever has said
-     no to the analytics finds it cleared. COUNT empty: off, and the box does not show */
-  var COUNT = 'https://script.google.com/macros/s/AKfycbyHg2Pz1JU84SAhVGVdsNY0NZl0D_ym_C_cU3Xg_ozWJMolxc0E3qLzCFa7MuDrLuu_lQ/exec',
-      TELL = 'terykons-count';
-  function kept(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function tell() {
-    var box = document.getElementById('count'), row = document.getElementById('tell');
-    if (!COUNT || !box || !row) return;
-    box.checked = (kept(TELL) || kept('terykons-analytics')) !== 'no';
-    box.addEventListener('change', function () { try { localStorage.setItem(TELL, box.checked ? 'yes' : 'no'); } catch (e) {} });
-    row.hidden = false;
-  }
+  /* count: our own, without Google Analytics: {"v": "1.9.1"} to a script of the author's that writes to their Telegram.
+     No cookie goes with it, no address of the page, nothing about the visitor. Only from the site itself, so that a trial
+     on this computer is not an install; and not for whoever has said no to the analytics */
+  var COUNT = 'https://script.google.com/macros/s/AKfycbyHg2Pz1JU84SAhVGVdsNY0NZl0D_ym_C_cU3Xg_ozWJMolxc0E3qLzCFa7MuDrLuu_lQ/exec', SITE = 'gravkode.github.io';
   function count(version) {
-    var box = document.getElementById('count');
-    if (!COUNT || !box || !box.checked) return;
+    if (location.hostname !== SITE || choice() === 'no') return;
     fetch(COUNT, { method: 'POST', mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
                    headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ v: version }) }).catch(function () {});
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tell);
-  else tell();
+  function choice() { try { return localStorage.getItem('terykons-analytics'); } catch (e) { return null; } }
   return {
     after: async function () {
       var v = typeof meta === 'object' && meta ? meta.version : '';
