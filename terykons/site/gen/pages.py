@@ -55,7 +55,7 @@ def put(site, path, lang, langs, page, title, description, main, more=None, robo
     more = more or {}
     here = path if path.endswith('/') or not path else path.rsplit('/', 1)[0] + '/' if '/' in path else ''
     x = site.langs[lang]['lang']
-    ctx = {'_lang': lang, '_here': here, '_page': page, '_langs': langs, '_what': f'{path} {lang}', '_up': site.up(here), '_title': more.get('seo') or title, '_description': description, '_short': x['short'],
+    ctx = {'_lang': lang, '_here': here, '_page': page, '_langs': langs, '_what': f'{path} {lang}', '_up': site.up(here), '_title': more.get('seo') or title, '_description': description, '_short': site.short(lang),
            '_meta': head(site, page, lang, here, more.get('seo') or title, description, langs) + (robots or '\n<meta name="robots" content="max-image-preview:large">\n' + seo.data(site, page, lang, path, title.removesuffix(' · Terykons'), description, more)), '_css': site.v('site.css', here), '_js': site.v('site.js', here), '_also': also(site, page, lang, here, langs),
            '_fontcss': f'<link rel="stylesheet" href="{site.up(here)}{x["fonts"]}">' if x.get('fonts') else '',
            '_faces': ''.join(f'<link rel="preload" href="{site.up(here)}fonts/{n}.woff2" as="font" type="font/woff2" crossorigin>\n' for n in x['faces']),
@@ -96,7 +96,7 @@ def make(site):
             w = site.words(lang, p['id'])
             path, x = site.path(p['id'], lang), site.langs[lang]['lang']
             langs = {l: site.path(p['id'], l) for l in site.langs if site.exists(p['id'], l)}
-            ctx = {**w, '_lang': lang, '_here': path, '_page': p['id'], '_what': f'{p["id"]} {lang}', '_short': x['short'], '_up': site.up(path)}
+            ctx = {**w, '_lang': lang, '_here': path, '_page': p['id'], '_what': f'{p["id"]} {lang}', '_short': site.short(lang), '_up': site.up(path)}
             ctx.update(extra.data(site, p['id'], lang, path, w))
             main = site.render(p.get('template') or ('article' if 'sections' in w else p['id']), ctx)
             title = site.line(ctx, w['title'])

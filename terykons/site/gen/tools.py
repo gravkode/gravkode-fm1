@@ -55,14 +55,14 @@ def shell(site, name, text, w, analytics=False):
     what = path + 'index.html'
     up = site.up(here)
     first = site.fallback                         # (the page as it lies there is in English, its own words; tool.js puts it into the visitor's language)
-    ctx = {'_lang': first, '_here': here, '_tool': name, '_page': '', '_short': site.langs[first]['lang']['short'], '_up': up, '_what': what}
+    ctx = {'_lang': first, '_here': here, '_tool': name, '_page': '', '_short': site.short(first), '_up': up, '_what': what}
     site.used = set()
     head = site.render('_head', ctx).replace('<a class="skip" href="#main">', '<a class="skip" href="#tk-main">')
     foot = site.render('_foot', ctx)
     css = (THEME / 'bar.css').read_text(encoding='utf-8')
     top = site.conf['url']
     langs = {l: x['lang'] for l, x in site.langs.items()}
-    table = {'langs': list(langs), 'default': site.default, 'fallback': site.fallback, 'up': up, 'prefix': {l: x['prefix'] for l, x in langs.items()}, 'short': {l: x['short'] for l, x in langs.items()},
+    table = {'langs': list(langs), 'default': site.default, 'fallback': site.fallback, 'up': up, 'prefix': {l: x['prefix'] for l, x in langs.items()}, 'short': {l: site.short(l) for l in langs},
              'have': {p['path']: [l for l in langs if site.exists(p['id'], l)] for p in site.conf['pages']}, 'title': {l: w[l]['title'] for l in langs}, 'analytics': analytics,
              'words': {l: {k: site.s(l, k) for k in sorted(site.used)} for l in langs}}
     js = once((THEME / 'tool.js').read_text(encoding='utf-8'), '/*WORDS*/null', json.dumps(table, ensure_ascii=False), 'theme/tool.js')

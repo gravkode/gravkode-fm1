@@ -126,6 +126,10 @@ class Site:
         p = self.pages.get(page)
         return bool(p) and (CONTENT / lang / f'{page}.json').exists()
 
+    def short(self, lang):
+        """the language's name on the small window's button: none for an unlisted one, a globe stands there"""
+        return '' if lang in self.conf['unlisted'] else self.langs[lang]['lang']['short']
+
     def s(self, lang, key):
         v = self.langs[lang]
         for k in key.split('.'):

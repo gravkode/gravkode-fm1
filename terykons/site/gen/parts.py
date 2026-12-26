@@ -9,6 +9,7 @@ from .site import APP, CONTENT, DOCS, THEME, diagram, panel
 
 ICON = {                                          # 24 x 24, a line of 2
     'install': '<path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/>', 'play': '<path d="M7 4.5v15l12-7.5z"/>', 'pause': '<path d="M8 5v14M16 5v14"/>',
+    'globe': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4.500 5 4.500 13 0 18c-4.500-5-4.500-13 0-18"/>',
     'arrow': '<path d="M4 12h15m0 0-6-6m6 6-6 6"/>', 'menu': '<path d="M3 6h18M3 12h18M3 18h18"/>',
     'instagram': '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/>', 'close': '<path d="M5 5l14 14M19 5 5 19"/>',
     'down': '<path d="m6 9 6 6 6-6"/>', 'link': '<path d="M9.5 14.5l5-5M8 11l-2.6 2.6a3.8 3.8 0 0 0 5.4 5.4L13.4 16M16 13l2.6-2.6a3.8 3.8 0 0 0-5.4-5.4L10.6 8"/>',
@@ -159,10 +160,13 @@ def ridge(site, ctx, *_):
 
 
 def langs(site, ctx, *_):
-    """the languages: links to the same page, or on a tool page buttons"""
+    """the languages: links to the same page, or on a tool page buttons. site.json's unlisted ones have their pages, and
+    no place here"""
     out = []
     page = ctx.get('_page')
     for l, x in site.langs.items():
+        if l in site.conf['unlisted']:
+            continue
         i = x['lang']
         now = ' aria-current="true"' if l == ctx['_lang'] else ''
         inner = f'<b>{i["short"]}</b><span>{i["name"]}</span>'

@@ -62,6 +62,9 @@
 .tk-bar .langs b, .brand b, .who b { font-weight: inherit; color: inherit; }
 .langs span { display: none; }
 .langbtn { display: none; align-items: center; gap: 4px; min-width: 44px; min-height: 44px; padding: 4px 10px !important; border-radius: 10px; font: 700 16px/1 var(--head) !important; letter-spacing: .04em; }
+.langbtn .globe { display: none; }
+.langbtn .now:empty + .globe { display: block; line-height: 0; }
+.tk-bar .lang .langbtn .globe .ic { width: 22px; height: 22px; transform: none; }
 .burger { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 10px; }
 .burger .ic { width: 26px; height: 26px; }
 .burger .ic + .ic { display: none; }
@@ -91,7 +94,7 @@
 }
 @media (max-width: 960px) { .tk-bar .brand span { display: inline; } }
 @media (max-width: 540px) { .tk-bar .end .ig { display: none; } .tk-bar .menu .ig { display: flex; justify-content: flex-start; gap: 12px; min-height: 60px; padding: 8px 10px; font-weight: 600; font-size: 18px; } }
-@media (max-width: 460px) { .tk-bar .end { gap: 4px; } .tk-bar .brand span { font-size: 18px; } .tk-bar .brand { gap: 8px; } .tk-bar .btn.small { padding: 6px 13px; } .tk-bar .mark { width: 40px; height: 20px; } }
+@media (max-width: 460px) { .tk-bar .end { gap: 4px; } .tk-bar .lang.open .langs { right: -110px; } .tk-bar .brand span { font-size: 18px; } .tk-bar .brand { gap: 8px; } .tk-bar .btn.small { padding: 6px 13px; } .tk-bar .mark { width: 40px; height: 20px; } }
 @media (max-width: 400px) { .tk-bar .brand .mark { display: none; } }
 
 .tk-foot { background: var(--seam); border-top: 1px solid var(--line); padding: 52px 0 34px; font-size: 16px; }

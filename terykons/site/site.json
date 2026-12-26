@@ -2,6 +2,7 @@
  "url": "https://gravkode.github.io/gravkode-fm1/",
  "default": "uk",
  "x_default": "en",
+ "unlisted": ["ru"],
  "repo": "https://github.com/gravkode/gravkode-fm1",
  "same": ["https://github.com/gravkode", "https://www.instagram.com/gravcode_"],
  "google": "google3d89a9a979e0b6cc",
