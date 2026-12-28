@@ -8,6 +8,10 @@
   </div>
 </section>
 
+<nav class="feats" aria-label="{{@feats.h}}">
+  <ul class="wrap">{{#feats.list}}<li><a {{!href $to}}><b>{{h}}</b><span>{{t}}</span></a></li>{{/feats.list}}<li class="all"><a {{!href features}}><b>{{feats.b}}</b>{{!icon arrow}}</a></li></ul>
+</nav>
+
 <section class="sec seam tight" aria-labelledby="h-listen">
   <div class="wrap">
     <div class="listen">

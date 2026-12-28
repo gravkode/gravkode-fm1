@@ -5,6 +5,24 @@
  "h1": "Une groovebox dans ton FM-1",
  "lead": "Terykons est un firmware libre et gratuit pour le M-VAVE FM-1. Huit pistes, un séquenceur, des effets et des morceaux entiers sur l'instrument lui-même, sans ordinateur.",
  "install_b": "Installer", "try_b": "Essayer dans le navigateur",
+ "feats": {
+  "h": "Fonctions", "b": "Toutes les fonctions",
+  "list": [
+   {"to": "link", "h": "Ableton Link", "t": "le même tempo que Live"},
+   {"to": "faq#bluetooth", "h": "Son Bluetooth", "t": "vers casque et enceinte"},
+   {"to": "midi", "h": "MIDI Bluetooth", "t": "joue sans câble"},
+   {"to": "link#router", "h": "Wi-Fi", "t": "ta box ou son propre réseau"},
+   {"to": "usb", "h": "Audio USB", "t": "10 canaux vers la DAW"},
+   {"to": "live", "h": "LIVE", "t": "scènes, morph et macros"},
+   {"to": "song", "h": "Song Mode", "t": "jusqu'à 64 lignes"},
+   {"to": "engines", "h": "{n_engines} moteurs", "t": "FM, cordes, grains, voix"},
+   {"to": "sequencer", "h": "Séquenceur", "t": "64 pas, verrous, ratchets"},
+   {"to": "signal#fx", "h": "Effets", "t": "`HALL`, `TAPE`, `ECHO`"},
+   {"to": "signal#glue", "h": "Compresseur", "t": "`GLUE` sur tout le mix"},
+   {"to": "signal#sidechain", "h": "Sidechain", "t": "sur chaque piste"},
+   {"to": "signal#eq", "h": "Égaliseur", "t": "trois bandes sur le mix"}
+  ]
+ },
  "listen": {"h": "Écoute", "t": "Six styles, déjà dans le firmware. Chacun a aussi son morceau entier.", "more": "Les morceaux, vus de l'intérieur"},
  "sound": {
   "h": "{n_synth} moteurs pour les synthés, {n_drum} pour la batterie",

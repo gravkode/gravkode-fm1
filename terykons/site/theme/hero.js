@@ -463,7 +463,7 @@
                                                      * scene's unit, a canvas's) */
     bw = Math.ceil(W / fp); bh = Math.ceil(H / fp);
     OX = bw >= 240 * Q ? bw - 240 * Q : Math.round((bw - 240 * Q) / 2);
-    OY = (bh > bw ? Math.max(158 * Q, Math.round(bh * .5)) : Math.round(bh * .95)) - FRONT * Q;   /* (the front's feet
+    OY = (bh > bw ? Math.max(158 * Q, Math.round(bh * .44)) : Math.round(bh * .95)) - FRONT * Q;   /* (the front's feet
                                                      * low in it, a strip of the plain under them) */
     cv.width = bw; cv.height = bh;
     cv.style.width = bw * fp + 'px'; cv.style.height = bh * fp + 'px';
@@ -543,6 +543,19 @@
   draw(t0 + 240);
   cv.classList.add('drawn');                        /* (hidden until it has its size: nothing on the page jumps) */
   window.addEventListener('resize', function () { size(); draw(performance.now()); });
+  /* the bar that asks about Google Analytics (consent.js): over the strip of features, not on it, while the strip stands at
+   * the window's foot (part-home.css, .tk-low) */
+  var strip = document.querySelector('.feats'), root = document.documentElement;
+  function low() {
+    var r = strip.getBoundingClientRect(), up = window.innerHeight - r.top;
+    root.classList.toggle('tk-low', up > 0 && r.bottom > window.innerHeight - 60);
+    root.style.setProperty('--low', Math.max(0, Math.round(up)) + 'px');
+  }
+  if (strip) {
+    low();
+    window.addEventListener('resize', low);
+    window.addEventListener('scroll', low, { passive: true });
+  }
   if (still) return;                                /* (reduced motion: that one picture) */
   new IntersectionObserver(function (es) { es[0].isIntersecting ? start() : stop(); }).observe(cv);
   document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
