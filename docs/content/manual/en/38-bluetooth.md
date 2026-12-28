@@ -92,6 +92,7 @@ While it plays, the FM-1's own speaker and headphone jack are silent. [[MASTER]]
 | `NO ANSWER` | They are off, or a phone has taken them. Disconnect them on the phone and turn [[K3]] right |
 | `REFUSED` | The headphones turned the FM-1 away. Turn [[K3]] left twice, then search for them anew |
 | `DISCONNECTED` | They were switched off or carried too far. [[K3]] right calls them back |
+| Only one of the two earbuds plays | Some earbuds may do this, the Sony WF-1000XM4 for one: owners report it on another firmware with the same Bluetooth code. There is no fix yet. Put the silent one in its case: for one owner the other then played both sides. Or take other headphones |
 
 ## Cable, Bluetooth or Link {#bluetooth-or}
 

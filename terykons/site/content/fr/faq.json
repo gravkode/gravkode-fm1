@@ -123,7 +123,7 @@
        "id": "bluetooth",
        "q": "Le son sort-il sur un casque Bluetooth ?",
        "a": [
-        "Oui, depuis la 1.10. Ouvre `BT AUDIO` dans [[GLO]], tourne [[K1]] à droite, choisis ton casque avec [[K2]] et connecte-le avec [[K3]]. Le son arrive avec 0,15 à 0,3 s de retard : bien pour écouter, trop tard pour jouer au clavier. Pendant ce temps, le haut-parleur du FM-1 se tait."
+        "Oui, depuis la 1.10. Ouvre `BT AUDIO` dans [[GLO]], tourne [[K1]] à droite, choisis ton casque avec [[K2]] et connecte-le avec [[K3]]. Le son arrive avec 0,15 à 0,3 s de retard : bien pour écouter, trop tard pour jouer au clavier. Pendant ce temps, le haut-parleur du FM-1 se tait. Avec certains écouteurs, les Sony WF-1000XM4 par exemple, il se peut qu'un seul côté joue ; il n'y a pas encore de correctif."
        ]
       },
       {

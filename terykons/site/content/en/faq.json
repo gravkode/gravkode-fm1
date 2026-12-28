@@ -123,7 +123,7 @@
        "id": "bluetooth",
        "q": "Does sound go to Bluetooth headphones?",
        "a": [
-        "Yes, since 1.10. Open `BT AUDIO` under [[GLO]], turn [[K1]] right, pick your headphones with [[K2]] and connect them with [[K3]]. The sound comes 0.15 to 0.3 s late: good for listening, too late for playing the keys. While it plays there, the FM-1's own speaker is silent."
+        "Yes, since 1.10. Open `BT AUDIO` under [[GLO]], turn [[K1]] right, pick your headphones with [[K2]] and connect them with [[K3]]. The sound comes 0.15 to 0.3 s late: good for listening, too late for playing the keys. While it plays there, the FM-1's own speaker is silent. With some earbuds, the Sony WF-1000XM4 for one, only one side may play; there is no fix yet."
        ]
       },
       {

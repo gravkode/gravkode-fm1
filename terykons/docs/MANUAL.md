@@ -961,6 +961,7 @@ a little less than before (under 114).
 | NO ANSWER | They are off, or a phone has them: disconnect them there, K3 to the right |
 | REFUSED | Forget them (K3 left, twice), then search anew |
 | DISCONNECTED | Switched off or too far: K3 to the right calls them back |
+| (one earbud of two is silent) | Some earbuds may do this, the Sony WF-1000XM4 for one: reported on another firmware with the same Bluetooth code, no fix yet. Put the silent one in its case, or take other headphones |
 
 Tried with one pair, Redmi Buds 6 Active.
 

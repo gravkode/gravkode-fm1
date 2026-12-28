@@ -123,7 +123,7 @@
        "id": "bluetooth",
        "q": "¿Sale sonido por auriculares Bluetooth?",
        "a": [
-        "Sí, desde la 1.10. Abre `BT AUDIO` en [[GLO]], gira [[K1]] a la derecha, elige tus auriculares con [[K2]] y conéctalos con [[K3]]. El sonido llega entre 0,15 y 0,3 s tarde: sirve para escuchar, no para tocar las teclas. Mientras suena allí, el altavoz del FM-1 calla."
+        "Sí, desde la 1.10. Abre `BT AUDIO` en [[GLO]], gira [[K1]] a la derecha, elige tus auriculares con [[K2]] y conéctalos con [[K3]]. El sonido llega entre 0,15 y 0,3 s tarde: sirve para escuchar, no para tocar las teclas. Mientras suena allí, el altavoz del FM-1 calla. Con algunos auriculares de botón, como los Sony WF-1000XM4, puede que suene un solo lado; aún no hay arreglo."
        ]
       },
       {
