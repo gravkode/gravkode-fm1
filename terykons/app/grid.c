@@ -9,6 +9,10 @@ static void draw_step_time(int32_t x, int32_t y, int32_t h, uint32_t t, uint32_t
 {
     uint32_t n;
     const int32_t micro = seq_lock_time(&seq.pat, t, s, &n);
+    if (n == SEQ_FLAM) {                     /* (1.11) a flam: a narrow slice before the rest */
+        cv_rect(x + 2, y, 2, h, C_BLACK);
+        n = 1;
+    }
     for (uint32_t k = 1; k < n && k < 6u; k++)
         cv_rect(x + (int32_t)(k * 12u / (n < 6u ? n : 6u)), y, 1, h, C_BLACK);
     if (micro) {
@@ -172,6 +176,10 @@ static void draw_roll(int32_t dy, uint32_t now)
                     uint32_t n;
                     seq_lock_time(&seq.pat, track_sel, s, &n);
                     cv_rect(x0, y, 2, ROLL_DY - 1, mix565(c, C_WHITE, 140));
+                    if (n == SEQ_FLAM) {
+                        cv_rect(x0 + 3, y, 1, ROLL_DY - 1, C_BLACK);
+                        n = 1;
+                    }
                     for (uint32_t q = 1; q < n; q++)
                         cv_rect(x0 + (int32_t)q * (x1 - x0) / (int32_t)n, y, 1, ROLL_DY - 1, C_BLACK);
                 }

@@ -109,6 +109,8 @@ Shift the snare on steps 5 and 13 by `MICRO` +12 %. At 84 BPM that is 21 millise
 
 **A scout.** `RATCHET` `X2` on the last hat, condition `4:4`. Once in four bars something flits past, and the ear knows where the phrase begins.
 
+**Two sticks.** `RATCHET` `FLAM` on the snare on 13, the one on 5 plain. The bar closes with a heavier hit, and the volume has not moved.
+
 **A light hand.** `RANDOM`, `VELOCITY` 12–15 % on the hats. No more: the listener should feel a hand and not notice the dice.
 
 **One sound, two voices.** On [[D3]] open [[EDIT]], hold steps 8 and 16 and turn [[K2]]: `LOCK DECAY 51`. The closed hat opens a crack twice a bar, and it does not cost you a second track.

@@ -34,6 +34,7 @@
 #include "stmlib/utils/random.h"
 
 #include "plaits/dsp/oscillator/oscillator.h"
+#include "plaits/dsp/speech/lpc_speech_synth_words.h"
 
 namespace plaits {
 
@@ -194,8 +195,10 @@ bool LPCSpeechSynthWordBank::Load(int bank) {
   num_frames_ = 0;
   num_words_ = 0;
   
-  const uint8_t* data = word_banks_[bank].data;
-  size_t size = word_banks_[bank].size;
+  // (Terykons 1.11) a bank not in the table is where bank_4_at says; not there: the one before it
+  const int from = word_banks_[bank].data || bank_4_at ? bank : bank - 1;
+  const uint8_t* data = word_banks_[from].data ? word_banks_[from].data : bank_4_at;
+  size_t size = word_banks_[from].size;
   
   while (size) {
     word_boundaries_[num_words_] = num_frames_;

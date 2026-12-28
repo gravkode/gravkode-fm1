@@ -1,0 +1,167 @@
+# EUCLID (1.11): ARP's fourth page (a drum track's second): K1 HITS spread evenly over K2 STEPS, again and again to the
+# track's end, K3 ROTATE later, K4 ACCENT, each round's first hit over the rest. Ordinary steps; the notes the track's in
+# their order; HITS 0: the track as it was; HOME + SEQ undoes the whole. tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/euclid.txt terykons/build/host
+wait 600
+listen
+tap ARP
+tap ARP
+tap ARP
+tap ARP
+wait 30
+expect page 42
+said PAGE EUCLID, 4 OF 4
+expect euclid0 0
+expect euclid1 16
+shot euclid-empty.png
+# nothing asked yet: nothing changed
+turn K2 -8
+wait 30
+said STEPS 8
+expect steps_on 0
+expect pattern_dirty 0
+# an empty track: 3 over 8, twice: 0 3 6 8 11 14, the last chord played
+turn K1 3
+wait 30
+said EUCLID 3 OF 8
+expect steps_on 18761
+expect pattern_dirty 1
+expect stepvel3 100
+turn K1 2
+wait 30
+said EUCLID 5 OF 8
+expect steps_on 46517
+wait 1500
+shot euclid-new.png
+# ROTATE: all one later, no further than the round; and back
+turn K3 1
+wait 30
+said ROTATE 1
+expect steps_on 27499
+turn K3 20
+wait 30
+said ROTATE 7
+expect euclid2 7
+turn K3 -20
+wait 30
+expect steps_on 46517
+# ACCENT: the round's first as it was, the rest softer
+turn K4 50
+wait 30
+said ACCENT 50%
+expect stepvel0 100
+expect stepvel8 100
+expect stepvel2 60
+turn K4 -50
+wait 30
+expect stepvel2 100
+# STEPS under HITS: the hits with it, every step
+turn K2 -5
+wait 30
+said EUCLID 3 OF 3
+expect euclid0 3
+expect steps_on 65535
+# HITS 0: as it was, empty; HOME + SEQ after another turn: undone, redone
+turn K1 -3
+wait 30
+said HITS 0
+expect steps_on 0
+expect locks 0
+turn K1 2
+wait 30
+expect steps_on 56173
+press HOME
+tap SEQ
+release HOME
+wait 100
+said UNDO
+expect steps_on 0
+expect euclid0 0
+expect euclid1 16
+press HOME
+tap SEQ
+release HOME
+wait 100
+said REDO
+expect steps_on 56173
+# from here on 0 is as it is now
+turn K1 4
+wait 30
+said EUCLID 4 OF 16
+expect steps_on 4369
+turn K1 -4
+wait 30
+expect steps_on 56173
+# 1.6's demo CLUB: S2's part, its notes in their order, a step's locks with it where it stays; and back whole
+data terykons/tests/demos16.bin 0x97000
+power
+wait 1000
+turn SELECT 1
+wait 1500
+tap ARP
+wait 30
+expect page 42
+expect locks 48
+expect track_sum 1979625527
+shot euclid-0.png
+turn K1 7
+wait 1500
+shot euclid-7.png
+turn K1 -7
+wait 30
+expect track_sum 1979625527
+expect locks 48
+# playing: turned while it plays, it goes on
+tap PLAY
+wait 500
+turn K1 5
+wait 500
+shot euclid-play.png
+expect euclid0 5
+tap PLAY
+wait 200
+turn K1 -5
+wait 30
+expect track_sum 1979625527
+# RANDOM after it: from the rhythm as it is; each page's knobs its own
+turn K1 5
+wait 30
+tap OCT-
+wait 30
+expect page 35
+expect random0 0
+turn K2 30
+wait 30
+expect random1 30
+expect euclid0 0
+tap OCT+
+wait 30
+expect page 42
+expect euclid0 0
+# a drum track: ARP is RANDOM, again EUCLID, and round; D1's hits
+tap HOME
+wait 30
+turn SELECT 3
+wait 1500
+tap ARP
+wait 30
+expect page 35
+tap ARP
+wait 30
+expect page 42
+said PAGE EUCLID, 2 OF 2
+expect track_sum 816866203
+turn K1 5
+turn K4 60
+wait 1500
+shot euclid-drum.png
+turn K1 -5
+wait 30
+expect track_sum 816866203
+tap ARP
+wait 30
+expect page 35
+# a synth track after it: ARP as it was left
+tap HOME
+turn SELECT -3
+wait 1500

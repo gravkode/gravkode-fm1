@@ -5,7 +5,8 @@
 the package carries it (fm1.toml extras) for the update loader to write. Two regions, each checked by its CRC at power-on
 (app/beside.c):
     fm      0x93000   the 6-OP FM engines' three banks of 32 patches (vendor/plaits/resources.cc syx_bank_0..2)
-    sounds  0xF7000   the factory banks as packed (presets/three_packed.h), then HOME's pictures (ui/scene_sprites.h)
+    sounds  0xF7000   the factory banks as packed (presets/three_packed.h), then HOME's pictures (ui/scene_sprites.h),
+                      then SPEECH's bank of a synth's words (vendor/plaits, lpc_speech_synth_words.cc bank_4)
 The simulator and the browser have them compiled in.
     python3 terykons/tools/pack_beside.py write           app/beside_packed.h: where, how long, their CRC-32
     python3 terykons/tools/pack_beside.py check           that file is what the sources give now
@@ -37,7 +38,8 @@ def parts():
         raise SystemExit("pack_beside: a 6-OP bank is 32 patches of 128 bytes")
     three = array("presets/three_packed.h", "THREE_BLOB")
     art = array("ui/scene_sprites.h", "SCENE_ART")
-    return {"fm": b"".join(fm), "sounds": three + art}, len(three), len(art)
+    words = array("vendor/plaits/dsp/speech/lpc_speech_synth_words.cc", "bank_4")
+    return {"fm": b"".join(fm), "sounds": three + art + words}, len(three), len(art)
 
 
 def region(data, pad):
@@ -68,7 +70,8 @@ def text():
         out += [f"#define BESIDE_{n}_LO 0x{PLACES[name][0]:X}u", f"#define BESIDE_{n}_PAD {placed(name, d)}u",
                 f"#define BESIDE_{n}_LEN {len(d)}u", f"#define BESIDE_{n}_CRC 0x{zlib.crc32(d):08X}u"]
     out += [f"#define BESIDE_ART_AT {three}u              /* in the sounds' region: HOME's pictures, after the factory banks */",
-            f"#define BESIDE_ART_LEN {art}u"]
+            f"#define BESIDE_ART_LEN {art}u",
+            f"#define BESIDE_WORDS_AT {three + art}u           /* and SPEECH's bank of a synth's words after them */"]
     return "\n".join(out) + "\n"
 
 

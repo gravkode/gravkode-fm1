@@ -341,18 +341,39 @@ static void draw_arp_ladder(int32_t dy, uint32_t now)
     }
 }
 
+/* (1.11) EUCLID's round: its steps on a ring from the top clockwise, the hits big, the one playing lit; how many of how
+ * many in the middle */
+static void draw_ring(int32_t cx, int32_t cy, int32_t r, uint16_t hue)
+{
+    const uint32_t n = euclid_value(EU_STEPS), hits = euclid_value(EU_HITS),
+                   at = seq.playing ? (uint32_t)seq.step[track_sel] % n : n;
+    const int32_t big = n > 32u ? 3 : n > 20u ? 5 : 7;
+    char b[8];
+    for (uint32_t i = 0; i < n; i++) {
+        const uint32_t a = i * 256u / n;
+        const int32_t d = hits && euclid_hit(i) ? big : big > 3 ? 3 : 1,
+                      x = cx + (int32_t)(LAKE_SIN[a] * (float)r * 1.6f), y = cy - (int32_t)(LAKE_SIN[(a + 64u) & 255u] * (float)r);
+        cv_rect(x - d / 2, y - d / 2, d, d, i == at ? C_WHITE : d == big ? hue : C_DIM);
+    }
+    int_text((int32_t)hits, b);
+    text_num(b, "/", (int32_t)n);
+    cv_text(cx - text_w(&FONT_S, b) / 2, cy - 9, &FONT_S, b, hits ? C_WHITE : C_GRAY);
+}
+
 /* RANDOM (1.2): the selected track's steps of its LENGTH, side by side: a synth track's notes by their pitch, where
  * they were (RANDOM's start) dim behind them, over their velocities as bars; a drum track's velocities alone, the hits
- * it had not dimmer. The one playing lit; a mark at the foot of a step with locks */
+ * it had not dimmer. The one playing lit; a mark at the foot of a step with locks. EUCLID: its ring over the velocities */
 static void draw_random(int32_t dy, uint32_t now)
 {
-    const uint32_t t = track_sel, drum = SYNTH_IS_DRUM(t);
+    const uint32_t t = track_sel, ring = active_page == PAGE_EUCLID, drum = SYNTH_IS_DRUM(t) || ring;
     const int32_t len = (int32_t)TRK.length;
-    const seq_step_t *was = random_on() ? undo_pat.track[t].step : TRK.step;
-    const int32_t top = ARP_Y + 4 + dy, foot = ARP_Y + 96 + dy, bars = drum ? 88 : 24, w = 224 / len > 14 ? 14 : 224 / len,
+    const seq_step_t *was = random_on() || vary_on(VARY_EUCLID) ? undo_pat.track[t].step : TRK.step;
+    const int32_t top = ARP_Y + 4 + dy, foot = ARP_Y + 96 + dy, bars = drum && !ring ? 88 : 24, w = 224 / len > 14 ? 14 : 224 / len,
                   x0 = 8 + (224 - w * len) / 2;
     const int32_t at = seq.playing ? seq.step[t] : -1, hit = flash256(now - ui.hit_at[t], 200u);
     const uint16_t hue = seq.mute >> t & 1u ? C_GRAY : TRACK_HUE[t];
+    if (ring)
+        draw_ring(120, top + 28, 26, hue);
     int32_t lo = 127, hi = 0, any = 0;
     for (int32_t i = 0; i < len; i++)
         for (uint32_t b = 0; b < 2u; b++) {
@@ -394,7 +415,7 @@ static void draw_random(int32_t dy, uint32_t now)
 static void draw_arp_page(void)
 {
     draw_track_line(24);                     /* (0.50: the page's name until 0.49) */
-    if (active_page == PAGE_RANDOM) {
+    if (IS_VARY_PAGE(active_page)) {
         draw_random(0, plat_ms());
         return;
     }

@@ -276,8 +276,8 @@ static void fourth_turn(int32_t e)
         bus_turn(3, e);
     } else if (active_page == PAGE_SOUND) {
         sound_param_turn(active_page, 3, e);
-    } else if (active_page == PAGE_RANDOM) {
-        random_turn(3, e);
+    } else if (IS_VARY_PAGE(active_page)) {
+        vary_turn(3, e);
     } else if (active_page == PAGE_PATTERN) {
         part_turn(PART_TEMPO, e);
     } else if (active_page == PAGE_SONG) {
@@ -390,8 +390,8 @@ static void encoder_turn(uint32_t k, int32_t e)
         demos_turn(index, e);
     else if (k == EN_K1 && active_page == PAGE_FX_TAPE)
         quality_turn(e);
-    else if (knob && active_page == PAGE_RANDOM)
-        random_turn(index, e);
+    else if (knob && IS_VARY_PAGE(active_page))
+        vary_turn(index, e);
     else if (knob && active_page == PAGE_PATTERN)
         part_turn(index, e);
     else if (knob && active_page == PAGE_SONG)

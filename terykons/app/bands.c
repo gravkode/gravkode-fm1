@@ -374,10 +374,11 @@ static void draw_arp_band(void)
     draw_chips(CHIP_Y, 15u, 0);
     if (band_message(t, 160))
         cv_text(8, y + 2, &FONT_T, t, preset_import_failed ? C_HI : C_GRAY);
-    else if (active_page == PAGE_RANDOM) {   /* (1.2) */
+    else if (IS_VARY_PAGE(active_page)) {    /* (1.2) */
         cv_text(8, y, &FONT_XS, TRACK_NAME[track_sel], TRACK_HUE[track_sel]);
-        cv_text(32, y + 2, &FONT_T, random_amount(0) || random_amount(1) || random_amount(2) ? "HOME + SEQ: UNDO" :
-                "K1 K2 K3: VARY ITS STEPS", C_GRAY);
+        cv_text(32, y + 2, &FONT_T, random_amount(0) || random_amount(1) || random_amount(2) ||
+                (active_page == PAGE_EUCLID && euclid_value(EU_HITS)) ? "HOME + SEQ: UNDO" :
+                active_page == PAGE_EUCLID ? "K1: HITS SPREAD OVER K2" : "K1 K2 K3: VARY ITS STEPS", C_GRAY);
     } else if (!SYNTH_IS_DRUM(track_sel)) {
         cv_text(8, y, &FONT_XS, TRACK_NAME[track_sel], TRACK_HUE[track_sel]);
         if (arp_mode(track_sel) == SEQ_ARP_OFF)

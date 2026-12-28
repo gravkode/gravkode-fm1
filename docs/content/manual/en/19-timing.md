@@ -54,7 +54,7 @@ Swing moves all even steps alike. `MICRO` moves a single one: hold it, hold [[ED
 - **Snare +8…+12 %.** The bar leans back in its chair. The root of slow hip-hop.
 - **Snare −5…−8 %.** The song is in a hurry though the tempo has not moved.
 - **Off-beat hat +5 %, on-beat hat 0.** Swing that shows in no setting.
-- **A flam.** Step 4 soft (`VELOCITY` 45) with `MICRO` +50, step 5 loud with `MICRO` −20. That leaves 30 % of a step between them, and the ear hears one hit with a run-up.
+- **A flam by hand.** A ready one [comes further on](#timing-flam). For a wider gap: step 4 soft (`VELOCITY` 45) with `MICRO` +50, step 5 loud with `MICRO` −20. That leaves 30 % of a step between them, and the ear hears one hit with a run-up.
 
 ::: note Nothing comes before the beginning
 The very first step after [[PLAY]] cannot be played early: there was nothing before it. The same goes for the first step of a pattern that has just come in. On the next time round the shift works.
@@ -64,7 +64,7 @@ The very first step after [[PLAY]] cannot be played early: there was nothing bef
 
 ![RATCHET X3 on the last hat](screen:seq-ratchet)
 
-`RATCHET` repeats a step's note 2, 3, 4, 6 or 8 times, spread evenly over its whole length. With the step held and [[EDIT]] held, turn [[K2]].
+`RATCHET` repeats a step's note 2, 3, 4, 6 or 8 times, spread evenly over its whole length. With the step held and [[EDIT]] held, turn [[K2]]. The first click is `FLAM`, [about it below](#timing-flam); after it come `X2`, `X3` and the rest.
 
 ![One step cut into parts](diagram:22-ratchet)
 
@@ -83,5 +83,19 @@ Leave the steps the roll runs over empty, or both will talk at once. On a track 
 ::: example A fill at the end of the bar
 Snare, step 13, `DURATION` 4, `RATCHET` `X6`, `VELOCITY` 80. A roll of sixteenth triplets takes the last beat. Give it the condition `4:4` and it will sound once in four bars. Conditions come next.
 :::
+
+## Flam {#timing-flam}
+
+![RATCHET FLAM on the snare](screen:seq-flam)
+
+A flam is a drummer's trick: two sticks land almost together, the soft one a hair before the loud one. The hit sounds wider and heavier than one stick can make it. Hold a step, hold [[EDIT]] and turn [[K2]] one click right: `RATCHET FLAM`.
+
+The soft hit has half the strength of the step and comes 25 ms before it. The gap is the same at 80 BPM and at 170, so a flam stays a flam and never falls apart into two notes. The loud hit stands where the step stood, `MICRO` included.
+
+- **Snare on 13, plain on 5.** The second backbeat weighs more, and the bar leans on it.
+- **Snare on 16 with `COND` `4:4`.** A heavy full stop at the end of every fourth bar.
+- **A synth stab.** The chord gets a short bite in front.
+
+The very first step after [[PLAY]], and the first of a pattern that has just come in, play without the soft hit: there is no time before them. With the arpeggiator on there is no flam either.
 
 {{shortcuts timing}}

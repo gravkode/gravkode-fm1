@@ -106,7 +106,7 @@ The black keys now pick the track.
 1. Black 6, [[D2]]: white **5, 13**.
 2. Black 7, [[D3]]: **1, 4, 5, 8, 9, 12, 13, 16**.
 3. Black 8, [[D4]]: **3, 7, 11, 15**.
-4. Black 7. Hold 4, 8, 12, 16 together and turn [[K2]] to `VELOCITY 55`. Those hats are softer now, and the beat has begun to breathe.
+4. Black 7. Hold 4 and turn [[K2]] to `VELOCITY 55`. Then the same with 8, 12 and 16, one at a time. Those hats are softer now, and the beat has begun to breathe.
 
 ```grid
 D1 X...X...X...X...
@@ -188,7 +188,7 @@ The second hit is barely late. The bar sits deeper, though the tempo is the same
 ![The last hat splits in two](screen:q-ratchet)
 
 ## Split a hat {#qs-ratchet}
-Black 7, that is [[D3]]. Hold white 16, hold [[EDIT]] as well, and turn [[K2]] one click: `RATCHET X2`.
+Black 7, that is [[D3]]. Hold white 16, hold [[EDIT]] as well, and turn [[K2]] two clicks: `RATCHET X2`.
 
 Two quick hits in place of one, right before the kick.
 :::

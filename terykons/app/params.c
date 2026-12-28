@@ -294,7 +294,7 @@ static const uint8_t TABS_GLO[] = {PAGE_GLO, PAGE_MIDI, PAGE_USB,
                                    PAGE_LINK,    /* (1.6) */
                                    PAGE_SCREEN, PAGE_DEMOS, PAGE_DEBUG};
 static const uint8_t TABS_FX[] = {PAGE_FX_HALL, PAGE_FX_TAPE, PAGE_FX_ECHO, PAGE_MASTER, PAGE_GLUE, PAGE_EQ};
-static const uint8_t TABS_ARP[] = {PAGE_ARP, PAGE_ARP_2, PAGE_RANDOM};
+static const uint8_t TABS_ARP[] = {PAGE_ARP, PAGE_ARP_2, PAGE_RANDOM, PAGE_EUCLID};
 static const uint8_t TABS_SEL[] = {PAGE_MIXER, PAGE_PAN, PAGE_MIX_FLT, PAGE_SC, PAGE_SC_TIME};
 static const uint8_t TABS_PERF[] = {PAGE_LIVE, PAGE_MAP};
 static const uint8_t TABS_HOME[] = {PAGE_HOME, PAGE_TEMPO, PAGE_PATTERN, PAGE_SONG};
@@ -308,6 +308,7 @@ static const uint8_t *tab_list(uint32_t page, uint32_t *n)   /* 0: EDIT's (sound
         if (TABS_GLO[i] == page) return TABS(TABS_GLO);
     if (IS_PERF(page)) return TABS(TABS_PERF);
     if (IS_FX_PAGE(page)) return TABS(TABS_FX);
+    if (IS_VARY_PAGE(page) && SYNTH_IS_DRUM(track_sel)) return *n = 2u, TABS_ARP + 2;   /* (1.11) */
     if (IS_ARP_PAGE(page)) return TABS(TABS_ARP);
     if (IS_MIXER_PAGE(page)) return TABS(TABS_SEL);
     if (IS_HOME_PAGE(page)) return TABS(TABS_HOME);

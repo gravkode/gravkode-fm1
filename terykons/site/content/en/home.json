@@ -33,7 +33,7 @@
  "seq": {
   "h": "Every step can be its own thing",
   "t": "Hold a step, turn a knob, and the sound changes on that step alone.",
-  "list": ["Parameter locks: up to 512 a pattern, and slides from one to the next", "Microtiming, ratchets of up to eight hits, conditions and chance", "Up to 64 steps, with a length, speed and swing for each track", "16 patterns, live recording, chains and undo"],
+  "list": ["Parameter locks: up to 512 a pattern, and slides from one to the next", "Microtiming, ratchets of up to eight hits, flams, conditions and chance", "`EUCLID`: hits spread evenly, 3 over 8 or 5 over 16, in two turns", "Up to 64 steps, with a length, speed and swing for each track", "16 patterns, live recording, chains and undo"],
   "b": "How a step runs", "a1": "The step grid of eight tracks on the FM-1's screen", "a2": "A step with knob values of its own on the OSC page"
  },
  "live": {

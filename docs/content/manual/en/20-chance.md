@@ -81,3 +81,31 @@ Notes are taken only from those that already sound, so the harmony stays whole. 
 The result lands in ordinary steps, visible on the grid and open to your hands. Once you change the track some other way, the `RANDOM` knobs begin at zero again: what came out is now the starting point.
 
 On hats try `HITS` 30 % and `VELOCITY` 20 %. On a bass keep `VELOCITY` under 40 %, or the quiet notes will leave holes in the low end.
+
+## Euclid: hits spread evenly {#chance-euclid}
+
+![Five hits over eight steps, twice a bar](screen:seq-euclid)
+
+`EUCLID` is the tab after `RANDOM`. There is no chance in it, only arithmetic. You say how many hits and over how many steps, and the page spreads them as evenly as they go. Four over sixteen is a straight kick. Three over eight does not divide, so the gaps come out uneven, and that limp is the tresillo, the rhythm under reggaeton.
+
+{{params EUCLID}}
+
+The ring on the screen is one round: a square for a hit, a dot for an empty step. The round repeats to the end of the track.
+
+| Track | `HITS` | `STEPS` | `ROTATE` | What you get |
+| --- | --- | --- | --- | --- |
+| Kick | 4 | 16 | 0 | steps 1, 5, 9, 13 |
+| Snare | 2 | 16 | 4 | steps 5 and 13 |
+| Open hat | 4 | 16 | 2 | off the beat: 3, 7, 11, 15 |
+| Closed hat | 5 | 8 | 0 | `X.X.XX.X` twice a bar |
+| Bass | 3 | 8 | 0 | `X..X..X.` twice a bar |
+
+On a synth track the notes stay yours: each hit takes the next note the track had, in the same order. An empty track gets the chord you played last. `ACCENT` leaves the first hit of the round as it is and quiets the others, so you hear where the round begins.
+
+![A bass in a new rhythm, three over eight](screen:seq-euclid-bass)
+
+::: example A hat that walks round the kick
+Set the hat's `LENGTH` to 12, open `EUCLID`, and `STEPS` is 12 already. `HITS` 5, `ACCENT` 40 %. The hat goes round in three quarters of a bar and meets the kick again once in three bars.
+:::
+
+`HITS` 0 brings the track back as it was, and so does [[HOME+SEQ]]. What you hear is ordinary steps: set the rhythm, then move, lock and erase by hand. A step that falls silent loses its locks.

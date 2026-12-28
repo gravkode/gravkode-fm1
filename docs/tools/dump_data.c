@@ -88,7 +88,7 @@ static const char *const PAGE_ID[] = {
     P(OSC), P(MOD), P(ENV), P(GLO), P(FX_HALL), P(FX_TAPE), P(FX_ECHO), P(DEBUG), P(HOME), P(SHAPE), P(SOUND), P(OUTPUT),
     P(SCREEN), P(MIXER), P(ARP), P(ARP_2), P(TEMPO), P(MIDI), P(USB), P(PAN), P(FILTER), P(FLT_MOD), P(MIX_FLT), P(DEMOS),
     P(ENV_2), P(CLICK), P(BLE), P(MASTER), P(SC), P(SC_TIME), P(CHARACTER), P(SUB), P(UNISON), P(LIVE), P(MAP), P(RANDOM),
-    P(PATTERN), P(GLUE), P(EQ), P(SONG), P(LINK), P(BT_AUDIO)};
+    P(PATTERN), P(GLUE), P(EQ), P(SONG), P(LINK), P(BT_AUDIO), P(EUCLID)};
 #undef P
 _Static_assert(sizeof PAGE_ID / sizeof PAGE_ID[0] == PAGE_N, "a name for every page");
 
@@ -109,7 +109,7 @@ typedef struct {
     uint8_t live[4];
     uint8_t link[sizeof link.r];
     settings_t set;
-    uint8_t rnd[4], cursor[4];
+    uint8_t rnd[4], eu[4], cursor[4];
 } dd_snap_t;
 
 static void dd_snap(dd_snap_t *s)
@@ -138,6 +138,7 @@ static void dd_snap(dd_snap_t *s)
     memset(&s->set.controls, 0, sizeof s->set.controls);
     memcpy(s->rnd, rnd.amount, 3);
     s->rnd[3] = rnd.roll;
+    memcpy(s->eu, rnd.eu, 4);
     s->cursor[0] = (uint8_t)song.at;
     s->cursor[1] = perf.macro;
     s->cursor[2] = perf.slot;
@@ -147,7 +148,7 @@ static void dd_snap(dd_snap_t *s)
 /* where it is kept, in PATTERN's own words: a pattern has its own SOUND, MIXER, EFFECT and TEMPO, or the song's */
 static const char *dd_scope(const dd_snap_t *a, const dd_snap_t *b)
 {
-    if (memcmp(a->rnd, b->rnd, sizeof a->rnd)) return "random";   /* (its amounts; they write the pattern's steps) */
+    if (memcmp(a->rnd, b->rnd, sizeof a->rnd) || memcmp(a->eu, b->eu, sizeof a->eu)) return "random";   /* (its amounts; they write the pattern's steps) */
     if (a->own != b->own) return "pattern_parts";
     if (memcmp(a->snd, b->snd, sizeof a->snd)) return "track_sound";
     if (memcmp(a->voices, b->voices, sizeof a->voices)) return "track_voices";
@@ -425,8 +426,8 @@ static void dd_page_rec(uint32_t page, uint32_t t, int presses)
 static void dd_pages(void)
 {
     static const uint8_t PAGES[] = {PAGE_HOME, PAGE_TEMPO, PAGE_PATTERN, PAGE_SONG, PAGE_MOD, PAGE_ENV, PAGE_ENV_2, PAGE_ARP,
-                                    PAGE_ARP_2, PAGE_RANDOM, PAGE_FX_HALL, PAGE_FX_TAPE, PAGE_FX_ECHO, PAGE_MASTER, PAGE_GLUE,
-                                    PAGE_EQ, PAGE_MIXER, PAGE_PAN, PAGE_MIX_FLT, PAGE_SC, PAGE_SC_TIME, PAGE_GLO, PAGE_MIDI,
+                                    PAGE_ARP_2, PAGE_RANDOM, PAGE_EUCLID, PAGE_FX_HALL, PAGE_FX_TAPE, PAGE_FX_ECHO, PAGE_MASTER,
+                                    PAGE_GLUE, PAGE_EQ, PAGE_MIXER, PAGE_PAN, PAGE_MIX_FLT, PAGE_SC, PAGE_SC_TIME, PAGE_GLO, PAGE_MIDI,
                                     PAGE_USB, PAGE_BLE, PAGE_LINK, PAGE_SCREEN, PAGE_DEMOS, PAGE_DEBUG};
     for (uint32_t d = 0; d < 2u; d++)
         for (uint32_t i = 0; i < sizeof PAGES; i++) {
@@ -446,6 +447,8 @@ static void dd_pages(void)
                 step_put_on(0);
                 step_put_on(4);
             }
+            if (page == PAGE_EUCLID)         /* (STEPS goes to the track's LENGTH, HITS to STEPS) */
+                TRK.length = SEQ_STEPS;
             if (page == PAGE_SONG)           /* (its knobs are a row's: three there, the cursor on the second) */
                 for (uint32_t r = 0; r < 3u; r++)
                     song_put(r, (song_row_t){0, 1, 0});

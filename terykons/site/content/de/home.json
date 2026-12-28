@@ -33,7 +33,7 @@
  "seq": {
   "h": "Jeder Step kann anders klingen",
   "t": "Halte einen Step, dreh einen Regler, und der Klang ändert sich nur auf diesem Step.",
-  "list": ["Parameter-Locks: bis zu 512 pro Pattern, dazu Slides von einem zum nächsten", "Microtiming, Ratchets mit bis zu acht Schlägen, Bedingungen und Zufall", "Bis zu 64 Steps, mit eigener Länge, Geschwindigkeit und eigenem Swing pro Spur", "16 Patterns, Live-Aufnahme, Ketten und Undo"],
+  "list": ["Parameter-Locks: bis zu 512 pro Pattern, dazu Slides von einem zum nächsten", "Microtiming, Ratchets mit bis zu acht Schlägen, Flams, Bedingungen und Zufall", "`EUCLID`: gleichmäßig verteilte Schläge, 3 auf 8 oder 5 auf 16, mit zwei Drehungen", "Bis zu 64 Steps, mit eigener Länge, Geschwindigkeit und eigenem Swing pro Spur", "16 Patterns, Live-Aufnahme, Ketten und Undo"],
   "b": "Wie ein Step läuft", "a1": "Das Step-Raster der acht Spuren auf dem FM-1-Display", "a2": "Ein Step mit eigenen Reglerwerten auf der Seite OSC"
  },
  "live": {

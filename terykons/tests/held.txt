@@ -49,10 +49,11 @@ expect step_mode 0
 tap HOME
 wait 50
 expect page 8
-# a drum track has no arpeggiator: ARP stays at RANDOM
+# a drum track has no arpeggiator: ARP is RANDOM, again EUCLID (1.11)
 turn SELECT 4
 tap ARP
 wait 50
+expect page 35
 tap ARP
 wait 50
-expect page 35
+expect page 42

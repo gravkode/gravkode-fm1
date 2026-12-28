@@ -246,12 +246,12 @@ static int step_own_down(void)
     return ui.edit_down && !IS_PERF(active_page) && (ui.step_held >= 0 || (ui.step_mode && ui.lock_held));
 }
 
-static const uint8_t RATCHETS[6] = {1, 2, 3, 4, 6, 8};
+static const uint8_t RATCHETS[7] = {1, SEQ_FLAM, 2, 3, 4, 6, 8};
 
 static uint32_t ratchet_index(uint32_t n)
 {
-    uint32_t i = 0;
-    while (i + 1u < sizeof RATCHETS && RATCHETS[i + 1u] <= n)
+    uint32_t i = n < 2u ? 0u : n == SEQ_FLAM ? 1u : 2u;
+    while (i > 1u && i + 1u < sizeof RATCHETS && RATCHETS[i + 1u] <= n)
         i++;
     return i;
 }
@@ -266,16 +266,16 @@ static void micro_text(int32_t v, char *b)   /* "+12%", "0", "-50%" */
         text_cat(b, "%");
 }
 
-static void ratchet_text(uint32_t n, char *b)   /* "X3", "OFF" */
+static void ratchet_text(uint32_t n, char *b)   /* "X3", "FLAM", "OFF" */
 {
     b[0] = 0;
-    text_cat(b, n > 1u ? "X" : "OFF");
-    if (n > 1u)
+    text_cat(b, n == SEQ_FLAM ? "FLAM" : n > 1u ? "X" : "OFF");
+    if (n > 1u && n != SEQ_FLAM)
         int_text((int32_t)n, b + 1);
 }
 
 /* (1.2) the steps held played sooner or later (MICRO: a 16th's hundredths, EDIT + K1), and their notes repeated over
- * their length (RATCHET, EDIT + K2) */
+ * their length (RATCHET, EDIT + K2; 1.11: its first value a flam) */
 static void step_time_turn(int ratchet, int32_t e)
 {
     uint8_t st[SEQ_PAGE];
@@ -505,15 +505,20 @@ static void speed_turn(int32_t e)
     app_say("SPEED", SPEED_NAME[v]);
 }
 
-static void step_put_on(uint32_t s)          /* a step on: the last chord played (a drum: its note) */
+static void step_new(seq_step_t *st)         /* a new step on the selected track: the last chord played (a drum: its note) */
+{
+    st->on = 1;
+    st->n = SYNTH_IS_DRUM(track_sel) ? 1 : ui.last_n;
+    for (uint32_t k = 0; k < SEQ_NOTES; k++)
+        st->note[k] = SYNTH_IS_DRUM(track_sel) ? DRUM_NOTE[track_sel - SYNTH_S_TRACKS] : ui.last_chord[k];
+    st->vel = ui.last_vel;
+    st->len = 1;
+}
+
+static void step_put_on(uint32_t s)
 {
     seq_step_t st = TRK.step[s];
-    st.on = 1;
-    st.n = SYNTH_IS_DRUM(track_sel) ? 1 : ui.last_n;   /* a drum: its note; a synth track: the last chord */
-    for (uint32_t k = 0; k < SEQ_NOTES; k++)
-        st.note[k] = SYNTH_IS_DRUM(track_sel) ? DRUM_NOTE[track_sel - SYNTH_S_TRACKS] : ui.last_chord[k];
-    st.vel = ui.last_vel;
-    st.len = 1;
+    step_new(&st);
     step_write(s, &st);
 }
 

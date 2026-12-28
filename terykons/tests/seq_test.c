@@ -51,6 +51,14 @@ static uint32_t find(uint8_t type, uint32_t nth)   /* the nth event of a type: i
     return ~0u;
 }
 
+static uint32_t ev_vel(uint32_t nth)            /* the nth note's velocity */
+{
+    for (uint32_t i = 0; i < nlog; i++)
+        if (log_[i].e.type == SEQ_EV_ON && nth-- == 0)
+            return log_[i].e.vel;
+    return 0;
+}
+
 static uint32_t count(uint8_t type)
 {
     uint32_t c = 0;
@@ -1198,6 +1206,77 @@ int main(void)
         s.mute = 1;
         run(&s, 60);
         CHECK(count(SEQ_EV_ON) == 3 && s.nsounding == 0, "muted: %u notes", count(SEQ_EV_ON));
+    }
+    /* (1.11) a flam: a soft hit 25 ms before the step's own, which stays on its place with its length and velocity; kept as
+     * 1, a hit once to a Terykons before; no time before the first step after PLAY, or a pattern coming in: its own alone */
+    {
+        static const struct { uint8_t at, next; int8_t micro; uint8_t swing; double t[3]; } F[] = {
+            {2, 0, 0, 50, {2.0, 6.0, 10.0}},  {0, 0, 0, 50, {0.0, 4.0, 8.0}},    {1, 0, 0, 75, {1.5, 5.5, 9.5}},
+            {2, 0, 50, 50, {2.5, 6.5, 10.5}}, {2, 0, -50, 50, {1.5, 5.5, 9.5}},  {2, 1, 0, 50, {2.0, 6.0, 10.0}},
+        };
+        const uint32_t early = SEQ_FLAM_Q8 >> 8;
+        seq_pattern_t p;
+        uint32_t n = 0;
+        seq_defaults(&p);
+        CHECK(seq_lock_set_time(&p, 0, 3, 0, SEQ_FLAM) == 0 && seq_lock_time(&p, 0, 3, &n) == 0 && n == SEQ_FLAM &&
+              p.nlocks == 1 && p.lock[0].rsv == 1u && p.lock[0].value == 0 && seq_locks_valid(&p), "a flam kept: %u", n);
+        CHECK(seq_lock_set_time(&p, 0, 3, 0, 1) == 0 && p.nlocks == 0, "and gone");
+        for (uint32_t m = 0; m < sizeof F / sizeof F[0]; m++) {
+            fresh(&s);
+            for (uint32_t i = 0; i < SEQ_PAGE; i++) {
+                s.pat.track[0].step[i].on = i == F[m].at || (F[m].next && i == F[m].at + 1u);
+                s.pat.track[0].step[i].vel = 101;
+            }
+            s.pat.track[0].length = 4;
+            s.pat.swing = F[m].swing;
+            seq_lock_set_time(&s.pat, 0, F[m].at, F[m].micro, SEQ_FLAM);
+            s.want = SEQ_WANT_PLAY;
+            run(&s, F[m].next ? 260 : 250);   /* three rounds, less a little */
+            uint32_t k = 0;
+            for (uint32_t r = 0; r < 3; r++) {
+                const uint32_t want = grid(F[m].t[r] * step);
+                if (F[m].at || r) {          /* (no soft hit before the first step of all) */
+                    const uint32_t on = find(SEQ_EV_ON, k);
+                    CHECK(on + 24u >= want - early && on <= want - early + 24u && ev_vel(k) == 51u && find(SEQ_EV_OFF, k) <= want,
+                          "flam %u, round %u: soft at %u (%u), not %u", m, r, on, ev_vel(k), want - early);
+                    k++;
+                }
+                const uint32_t on = find(SEQ_EV_ON, k), off = find(SEQ_EV_OFF, k);
+                CHECK(on + 24u >= want && on <= want + 24u && ev_vel(k) == 101u, "flam %u, round %u: at %u (%u), not %u", m, r, on,
+                      ev_vel(k), want);
+                CHECK(off > on + (uint32_t)(0.3 * step) && off <= on + (uint32_t)step, "flam %u, round %u: let go at %u", m, r, off);
+                k += 1u + F[m].next;
+            }
+            CHECK(count(SEQ_EV_ON) == k && count(SEQ_EV_LOCK) == 3u * (1u + F[m].next), "flam %u: %u notes, %u locks, not %u", m,
+                  count(SEQ_EV_ON), count(SEQ_EV_LOCK), k);
+        }
+        /* every step a flam, three tracks, on our clock and on one coming in: two hits each, none lost */
+        for (uint32_t ext = 0; ext < 2; ext++) {
+            fresh(&s);
+            for (uint32_t i = 0; i < SEQ_PAGE; i++)
+                seq_lock_set_time(&s.pat, 0, i, 0, SEQ_FLAM);
+            if (ext) {
+                seq_midi_start(&s, 0);
+                for (uint32_t c = 0; c < 6u * 64u; c++) {
+                    seq_midi_clock(&s);
+                    run(&s, 3u + (c * 7u % 5u == 0u));
+                }
+            } else {
+                s.want = SEQ_WANT_PLAY;
+                run(&s, 1379);               /* 64 steps, less a little */
+            }
+            CHECK(count(SEQ_EV_ON) >= 125 && count(SEQ_EV_ON) <= 129, "64 flams (clock in %u): %u hits", ext, count(SEQ_EV_ON));
+        }
+        /* muted between the two: the second is not played; the arp: its notes once */
+        fresh(&s);
+        for (uint32_t i = 0; i < SEQ_PAGE; i++)
+            s.pat.track[0].step[i].on = i == 2u;
+        seq_lock_set_time(&s.pat, 0, 2, 0, SEQ_FLAM);
+        s.want = SEQ_WANT_PLAY;
+        run(&s, 40);                         /* 1.86 steps */
+        s.mute = 1;
+        run(&s, 60);
+        CHECK(count(SEQ_EV_ON) == 1 && s.nsounding == 0, "muted between: %u notes", count(SEQ_EV_ON));
     }
     /* an arp on a long step: STOP ends it (it went on to the step's end); a key held keeps it */
     for (uint32_t key = 0; key < 2; key++) {

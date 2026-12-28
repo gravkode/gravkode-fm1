@@ -1,9 +1,10 @@
 {
  "title": "Cambios",
- "seo": "Cambios de Terykons: versiones del firmware del FM-1", "description": "Terykons versión a versión: auriculares Bluetooth, Ableton Link, Song Mode, GLUE y EQ, patrones con sonido propio, LIVE y todo lo anterior.",
+ "seo": "Cambios de Terykons: versiones del firmware del FM-1", "description": "Terykons versión a versión: ritmos euclidianos, auriculares Bluetooth, Ableton Link, Song Mode, GLUE y EQ, patrones con sonido propio, LIVE y todo lo anterior.",
  "lead": "Lo principal de cada versión. Las notas completas, con la compatibilidad, están en GitHub.",
  "soon": "Aún no ha salido", "full": "Notas de la versión", "see": "Cómo funciona", "older": "Versiones anteriores y archivos de firmware", "older_t": "Todo lo anterior a la 0.62 está en la página de versiones.",
  "items": {
+  "1.11.0": ["Ritmos euclidianos y flams", "La página nueva `EUCLID`, en [[ARP]], reparte golpes por igual en una pista: [[K1]] dice cuántos y [[K2]] en cuántos pasos. 3 en 8, 5 en 16, y luego un desplazamiento y un acento. Son pasos normales que puedes editar, y [[HOME+SEQ]] devuelve lo que había. `RATCHET` empieza ahora por `FLAM`: un golpe suave 25 ms antes del fuerte. Lo guardado se conserva."],
   "1.10.0": ["Sonido a auriculares Bluetooth", "La página nueva `BT AUDIO`, en [[GLO]], manda toda la mezcla a unos auriculares o un altavoz Bluetooth. El sonido llega entre 0,15 y 0,3 s tarde, así que es para escuchar. El FM-1 recuerda cuatro aparatos y [[K1]] llama al último. Ocupa cerca de una décima parte del procesador. De momento se ha probado con un solo modelo, los Redmi Buds 6 Active. Lo guardado se conserva."],
   "1.9.1": ["Se instala encima de Skiff y FMini-1", "Estos dos firmwares rechazaban Terykons de la 1.6 a la 1.9: el instalador se paraba al principio y no escribía nada. El firmware vuelve a tener el tamaño que aceptan. Si el FM-1 rechaza un archivo, la página de instalación ahora lo dice y explica qué hacer. Todo lo que tocas es igual que en la 1.9.0 y lo guardado se conserva."],
   "1.9.0": ["OCT pasa las páginas", "[[OCT-]] y [[OCT+]] recorren las páginas del sonido, `ENV`, `ARP`, `FX`, `GLO`, el mezclador y `LIVE`, atrás y adelante. Volver a pulsar el botón de la página sigue sirviendo. La octava cambia en HOME y, con [[EDIT]] pulsado, en cualquier página. En los pasos pasan de dieciséis en dieciséis, como antes."],

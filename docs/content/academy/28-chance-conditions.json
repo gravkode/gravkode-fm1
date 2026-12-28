@@ -31,7 +31,7 @@
   {"after": "chance", "do": ["[W9] ALGORITHM +8 = COND ALWAYS"]},
   {"after": "pair", "do": ["[W11] ALGORITHM +8 = COND 3:4"]},
   {"after": "chance", "do": ["[W15] ALGORITHM -14 = COND 30%"]},
-  {"after": "turn", "do": ["SEQ = PAGE SEQ, 1 OF 4", "[W16 EDIT] K2 +2 = RATCHET X3"]},
+  {"after": "turn", "do": ["SEQ = PAGE SEQ, 1 OF 4", "[W16 EDIT] K2 +3 = RATCHET X3"]},
   {"after": "save", "do": ["[EDIT] W16 = LOCKS CLEARED 16"]},
   {"after": "first", "do": ["SEQ = PAGE SEQ, 1 OF 4", "[W1] ALGORITHM -9 = COND 4:4"]}
  ],

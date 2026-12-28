@@ -115,6 +115,18 @@
      }
     },
     {
+     "id": "euclid.undo",
+     "context": "EUCLID",
+     "gesture": ["hold HOME", "tap SEQ"],
+     "kind": "hold + button",
+     "result": "Undoes everything EUCLID did to the track.",
+     "screen": ["UNDO PATTERN 1"],
+     "source": ["terykons/app/patterns.c:172"],
+     "checked": true,
+     "checked_by": ["words", "state"],
+     "script": {"setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP"], "do": ["turn K1 5", "press HOME", "tap SEQ", "release HOME"], "says": ["EUCLID 5 OF 16", "UNDO PATTERN 1"], "expect": ["steps_on 0"]}
+    },
+    {
      "id": "pat.pick",
      "context": "stopped",
      "gesture": ["hold HOME", "press a white key"],
@@ -821,7 +833,7 @@
    "printed": "GLO",
    "manual_name": "GLO",
    "type": "button",
-   "summary": "Settings, eight pages.",
+   "summary": "Settings, nine pages.",
    "light": "The page's button is lit while one of its pages is open.",
    "entries": [
     {
@@ -1055,7 +1067,7 @@
    "printed": "ARP",
    "manual_name": "ARP",
    "type": "button",
-   "summary": "The arpeggiator and RANDOM, three pages.",
+   "summary": "The arpeggiator, RANDOM and EUCLID, four pages.",
    "light": "The page's button is lit while one of its pages is open. Half lit while the selected track's arp is on.",
    "entries": [
     {
@@ -1063,15 +1075,15 @@
      "context": "any page, synth track",
      "gesture": ["tap ARP"],
      "kind": "tap",
-     "result": "Opens the arp's page shown last; again the next: ARP, ARP 2, RANDOM, and round.",
-     "screen": ["ARP", "ARP 2", "RANDOM"],
+     "result": "Opens the arp's page shown last; again the next: ARP, ARP 2, RANDOM, EUCLID, and round.",
+     "screen": ["ARP", "ARP 2", "RANDOM", "EUCLID"],
      "source": ["terykons/app/keys.c:345"],
      "checked": true,
      "checked_by": ["words"],
      "script": {
       "setup": [],
-      "do": ["tap ARP", "tap ARP", "tap ARP", "tap ARP"],
-      "says": ["PAGE ARP, 1 OF 3", "PAGE ARP 2, 2 OF 3", "PAGE RANDOM, 3 OF 3", "PAGE ARP, 1 OF 3"],
+      "do": ["tap ARP", "tap ARP", "tap ARP", "tap ARP", "tap ARP"],
+      "says": ["PAGE ARP, 1 OF 4", "PAGE ARP 2, 2 OF 4", "PAGE RANDOM, 3 OF 4", "PAGE EUCLID, 4 OF 4", "PAGE ARP, 1 OF 4"],
       "expect": []
      }
     },
@@ -1080,24 +1092,24 @@
      "context": "any page not the arp's, drum track",
      "gesture": ["tap ARP"],
      "kind": "tap",
-     "result": "Opens RANDOM at once: a drum track has no arp.",
-     "screen": ["RANDOM"],
+     "result": "Opens RANDOM at once, again EUCLID: a drum track has no arp.",
+     "screen": ["RANDOM", "EUCLID"],
      "source": ["terykons/app/keys.c:343"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": ["turn SELECT 4", "wait 1600"], "do": ["tap ARP"], "says": ["PAGE RANDOM, 3 OF 3"], "expect": ["page 35"]}
+     "script": {"setup": ["turn SELECT 4", "wait 1600"], "do": ["tap ARP", "tap ARP"], "says": ["PAGE RANDOM, 1 OF 2", "PAGE EUCLID, 2 OF 2"], "expect": ["page 42"]}
     },
     {
      "id": "arp.select",
      "context": "any page",
      "gesture": ["hold ARP", "turn SELECT"],
      "kind": "hold + knob",
-     "result": "Jumps through ARP, ARP 2 and RANDOM either way, round.",
+     "result": "Jumps through ARP, ARP 2, RANDOM and EUCLID either way, round.",
      "screen": ["RANDOM"],
      "source": ["terykons/app/knobs.c:22"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": [], "do": ["press ARP", "turn SELECT 2", "release ARP"], "says": ["PAGE RANDOM, 3 OF 3"], "expect": ["page 35"]}
+     "script": {"setup": [], "do": ["press ARP", "turn SELECT 2", "release ARP"], "says": ["PAGE RANDOM, 3 OF 4"], "expect": ["page 35"]}
     }
    ],
    "also": []
@@ -1726,7 +1738,7 @@
    "entries": [
     {
      "id": "oct.octave",
-     "context": "HOME, LFO, a drum track's RANDOM; step mode off, no list open",
+     "context": "HOME, LFO; step mode off, no list open",
      "gesture": ["tap OCT- or OCT+"],
      "kind": "tap",
      "result": "The keys an octave down or up, -2 to +2; a key held keeps its note.",
@@ -1905,6 +1917,18 @@
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["turn SELECT 4", "wait 1600", "tap ARP"], "do": ["turn K1 50"], "says": ["HITS 50%"], "expect": ["random0 50"]}
+    },
+    {
+     "id": "euclid.hits",
+     "context": "EUCLID",
+     "gesture": ["turn K1"],
+     "kind": "turn",
+     "result": "HITS: so many hits, spread as evenly as they go over STEPS; 0 gives the track back as it was.",
+     "screen": ["EUCLID 5 OF 16"],
+     "source": ["terykons/app/random.c:236"],
+     "checked": true,
+     "checked_by": ["words", "state"],
+     "script": {"setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP"], "do": ["turn K1 5"], "says": ["EUCLID 5 OF 16"], "expect": ["euclid0 5", "steps_on 9361"]}
     },
     {
      "id": "pattern.sound",
@@ -2376,12 +2400,12 @@
      "context": "RANDOM, drum track",
      "gesture": ["tap ARP"],
      "kind": "tap",
-     "result": "RANDOM stays: a drum has no arpeggiator, so ARP and ARP 2 are left out.",
-     "screen": ["RANDOM"],
+     "result": "EUCLID; again RANDOM: a drum has no arpeggiator, so these are its two pages.",
+     "screen": ["EUCLID"],
      "source": ["terykons/app/keys.c"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": ["turn SELECT 4", "wait 1600", "tap ARP"], "do": ["tap ARP"], "says": [], "expect": ["page 35"]}
+     "script": {"setup": ["turn SELECT 4", "wait 1600", "tap ARP"], "do": ["tap ARP"], "says": ["PAGE EUCLID, 2 OF 2"], "expect": ["page 42"]}
     }
    ],
    "also": ["rec.lock", "step.note", "step.micro", "lock.knob", "lock.no_note", "lock.none", "lock.mixer", "lock.all", "home.knob", "step.many", "seq.tempo"]
@@ -2421,6 +2445,18 @@
       "says": ["VELOCITY 50%"],
       "expect": ["random1 50"]
      }
+    },
+    {
+     "id": "euclid.steps",
+     "context": "EUCLID",
+     "gesture": ["turn K2"],
+     "kind": "turn",
+     "result": "STEPS: the round the hits are spread over, 1 to the track's LENGTH.",
+     "screen": ["EUCLID 5 OF 8"],
+     "source": ["terykons/app/random.c:236"],
+     "checked": true,
+     "checked_by": ["words", "state"],
+     "script": {"setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP", "turn K1 5"], "do": ["turn K2 -8"], "says": ["EUCLID 5 OF 8"], "expect": ["euclid1 8"]}
     },
     {
      "id": "pattern.mixer",
@@ -2790,6 +2826,18 @@
      }
     },
     {
+     "id": "euclid.rotate",
+     "context": "EUCLID",
+     "gesture": ["turn K3"],
+     "kind": "turn",
+     "result": "ROTATE: the round starts so many steps later.",
+     "screen": ["ROTATE 1"],
+     "source": ["terykons/app/random.c:236"],
+     "checked": true,
+     "checked_by": ["words", "state"],
+     "script": {"setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP", "turn K1 4"], "do": ["turn K3 1"], "says": ["ROTATE 1"], "expect": ["euclid2 1"]}
+    },
+    {
      "id": "pattern.effect",
      "context": "PATTERN page",
      "gesture": ["turn K3"],
@@ -3117,6 +3165,18 @@
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100", "tap HOME", "tap ARP", "tap ARP", "tap ARP"], "do": ["turn K4 1"], "says": ["ROLL 2"], "expect": ["random3 2"]}
+    },
+    {
+     "id": "euclid.accent",
+     "context": "EUCLID",
+     "gesture": ["turn K4"],
+     "kind": "turn",
+     "result": "ACCENT: every hit but the first of each round softer.",
+     "screen": ["ACCENT 50%"],
+     "source": ["terykons/app/random.c:236"],
+     "checked": true,
+     "checked_by": ["words", "state"],
+     "script": {"setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP", "turn K1 4"], "do": ["turn K4 50"], "says": ["ACCENT 50%"], "expect": ["euclid3 50", "stepvel0 100", "stepvel4 60"]}
     },
     {
      "id": "pattern.tempo",
@@ -3731,15 +3791,15 @@
      "context": "step mode",
      "gesture": ["hold a white key", "hold EDIT", "turn K2"],
      "kind": "hold + knob",
-     "result": "RATCHET: the step's notes 2, 3, 4, 6 or 8 times over its DURATION.",
-     "screen": ["RATCHET X3"],
+     "result": "RATCHET: FLAM, a soft hit just before the step's own; or its notes 2, 3, 4, 6 or 8 times over its DURATION.",
+     "screen": ["RATCHET FLAM", "RATCHET X3"],
      "source": ["terykons/app/steps.c:279"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
       "setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100"],
-      "do": ["key 0 down 100 0", "press EDIT", "turn K2 2", "release EDIT", "key 0 up"],
-      "says": ["RATCHET X2", "RATCHET X3"],
+      "do": ["key 0 down 100 0", "press EDIT", "turn K2 3", "release EDIT", "key 0 up"],
+      "says": ["RATCHET FLAM", "RATCHET X2", "RATCHET X3"],
       "expect": ["ratchet1 3"]
      }
     },
@@ -4658,8 +4718,8 @@
    "theme": "navigation",
    "gesture": ["tap ARP"],
    "context": "any page, synth track",
-   "result": "Opens the arp's page shown last; again the next: ARP, ARP 2, RANDOM, and round.",
-   "screen": ["ARP", "ARP 2", "RANDOM"],
+   "result": "Opens the arp's page shown last; again the next: ARP, ARP 2, RANDOM, EUCLID, and round.",
+   "screen": ["ARP", "ARP 2", "RANDOM", "EUCLID"],
    "checked": true,
    "entry": "arp.next"
   },
@@ -4667,8 +4727,8 @@
    "theme": "navigation",
    "gesture": ["tap ARP"],
    "context": "any page not the arp's, drum track",
-   "result": "Opens RANDOM at once: a drum track has no arp.",
-   "screen": ["RANDOM"],
+   "result": "Opens RANDOM at once, again EUCLID: a drum track has no arp.",
+   "screen": ["RANDOM", "EUCLID"],
    "checked": true,
    "entry": "arp.drum"
   },
@@ -4676,7 +4736,7 @@
    "theme": "navigation",
    "gesture": ["hold ARP", "turn SELECT"],
    "context": "any page",
-   "result": "Jumps through ARP, ARP 2 and RANDOM either way, round.",
+   "result": "Jumps through ARP, ARP 2, RANDOM and EUCLID either way, round.",
    "screen": ["RANDOM"],
    "checked": true,
    "entry": "arp.select"
@@ -4765,7 +4825,7 @@
   {
    "theme": "tracks",
    "gesture": ["tap OCT- or OCT+"],
-   "context": "HOME, LFO, a drum track's RANDOM; step mode off, no list open",
+   "context": "HOME, LFO; step mode off, no list open",
    "result": "The keys an octave down or up, -2 to +2; a key held keeps its note.",
    "screen": ["OCTAVE +1"],
    "checked": true,
@@ -5235,8 +5295,8 @@
    "theme": "timing",
    "gesture": ["hold a white key", "hold EDIT", "turn K2"],
    "context": "step mode",
-   "result": "RATCHET: the step's notes 2, 3, 4, 6 or 8 times over its DURATION.",
-   "screen": ["RATCHET X3"],
+   "result": "RATCHET: FLAM, a soft hit just before the step's own; or its notes 2, 3, 4, 6 or 8 times over its DURATION.",
+   "screen": ["RATCHET FLAM", "RATCHET X3"],
    "checked": true,
    "entry": "step.ratchet"
   },
@@ -5311,6 +5371,42 @@
    "screen": ["ROLL 2"],
    "checked": true,
    "entry": "random.roll"
+  },
+  {
+   "theme": "timing",
+   "gesture": ["turn K1"],
+   "context": "EUCLID",
+   "result": "HITS: so many hits, spread as evenly as they go over STEPS; 0 gives the track back as it was.",
+   "screen": ["EUCLID 5 OF 16"],
+   "checked": true,
+   "entry": "euclid.hits"
+  },
+  {
+   "theme": "timing",
+   "gesture": ["turn K2"],
+   "context": "EUCLID",
+   "result": "STEPS: the round the hits are spread over, 1 to the track's LENGTH.",
+   "screen": ["EUCLID 5 OF 8"],
+   "checked": true,
+   "entry": "euclid.steps"
+  },
+  {
+   "theme": "timing",
+   "gesture": ["turn K3"],
+   "context": "EUCLID",
+   "result": "ROTATE: the round starts so many steps later.",
+   "screen": ["ROTATE 1"],
+   "checked": true,
+   "entry": "euclid.rotate"
+  },
+  {
+   "theme": "timing",
+   "gesture": ["turn K4"],
+   "context": "EUCLID",
+   "result": "ACCENT: every hit but the first of each round softer.",
+   "screen": ["ACCENT 50%"],
+   "checked": true,
+   "entry": "euclid.accent"
   },
   {
    "theme": "timing",
@@ -6110,6 +6206,15 @@
   },
   {
    "theme": "undo",
+   "gesture": ["hold HOME", "tap SEQ"],
+   "context": "EUCLID",
+   "result": "Undoes everything EUCLID did to the track.",
+   "screen": ["UNDO PATTERN 1"],
+   "checked": true,
+   "entry": "euclid.undo"
+  },
+  {
+   "theme": "undo",
    "gesture": ["hold HOME", "tap EDIT", "tap EDIT"],
    "context": "any page",
    "result": "The pattern as it was last saved; the first press asks.",
@@ -6874,9 +6979,9 @@
    "id": "arp",
    "button": "ARP",
    "press": 1,
-   "of": 3,
+   "of": 4,
    "name": "ARP",
-   "said": "PAGE ARP, 1 OF 3",
+   "said": "PAGE ARP, 1 OF 4",
    "tracks": "synth",
    "knobs": [
     {"knob": "K1", "name": "MODE", "locks": false},
@@ -6885,19 +6990,19 @@
     {"knob": "K4", "name": "GATE", "same_as": "ARP 2's K1", "locks": false}
    ],
    "keys": "Notes on the selected track; in step mode the white keys are its steps and black keys 1 to 8 select the track.",
-   "note": "On a drum track reached from RANDOM by ARP; its knobs do nothing: ARP S1-S4 ONLY.",
+   "note": "Open when SELECT goes to a drum track, it stays; its knobs do nothing there: ARP S1-S4 ONLY.",
    "source": ["terykons/app/state.c:316"],
    "checked": true,
-   "script": {"setup": ["tap ARP"], "page": "PAGE ARP, 1 OF 3", "turns": [1, -1, -1, 1], "says": ["MODE", "RATE", "OCTAVES", "GATE"]},
+   "script": {"setup": ["tap ARP"], "page": "PAGE ARP, 1 OF 4", "turns": [1, -1, -1, 1], "says": ["MODE", "RATE", "OCTAVES", "GATE"]},
    "lock_setup": ["tap SEQ", "tapkey 0 100", "tap ARP", "key 0 down 100 0"]
   },
   {
    "id": "arp2",
    "button": "ARP",
    "press": 2,
-   "of": 3,
+   "of": 4,
    "name": "ARP 2",
-   "said": "PAGE ARP 2, 2 OF 3",
+   "said": "PAGE ARP 2, 2 OF 4",
    "tracks": "synth",
    "knobs": [
     {"knob": "K1", "name": "GATE", "locks": false},
@@ -6909,16 +7014,16 @@
    "note": "On a drum track as ARP.",
    "source": ["terykons/app/state.c:317"],
    "checked": true,
-   "script": {"setup": ["tap ARP", "tap ARP"], "page": "PAGE ARP 2, 2 OF 3", "turns": [1, -1, -1, 1], "says": ["GATE", "HOLD", null, "RATE"]},
+   "script": {"setup": ["tap ARP", "tap ARP"], "page": "PAGE ARP 2, 2 OF 4", "turns": [1, -1, -1, 1], "says": ["GATE", "HOLD", null, "RATE"]},
    "lock_setup": ["tap SEQ", "tapkey 0 100", "tap ARP", "tap ARP", "key 0 down 100 0"]
   },
   {
    "id": "random",
    "button": "ARP",
    "press": 3,
-   "of": 3,
+   "of": 4,
    "name": "RANDOM",
-   "said": "PAGE RANDOM, 3 OF 3",
+   "said": "PAGE RANDOM, 3 OF 4",
    "tracks": "synth",
    "knobs": [
     {"knob": "K1", "name": "NOTES", "locks": false},
@@ -6932,7 +7037,7 @@
    "checked": true,
    "script": {
     "setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100", "tap HOME", "tap ARP", "tap ARP", "tap ARP"],
-    "page": "PAGE RANDOM, 3 OF 3",
+    "page": "PAGE RANDOM, 3 OF 4",
     "turns": [5, -3, 3],
     "says": ["NOTES", "VELOCITY", "SOUND", "ROLL"]
    },
@@ -6942,9 +7047,9 @@
    "id": "random.drum",
    "button": "ARP",
    "press": 1,
-   "of": 3,
+   "of": 2,
    "name": "RANDOM",
-   "said": "PAGE RANDOM, 3 OF 3",
+   "said": "PAGE RANDOM, 1 OF 2",
    "tracks": "drum",
    "knobs": [
     {"knob": "K1", "name": "HITS", "locks": false},
@@ -6958,11 +7063,63 @@
    "checked": true,
    "script": {
     "setup": ["turn SELECT 4", "wait 1700", "tap SEQ", "tapkey 0 100", "tapkey 4 100", "tap HOME", "tap ARP"],
-    "page": "PAGE RANDOM, 3 OF 3",
+    "page": "PAGE RANDOM, 1 OF 2",
     "turns": [5, -3, 3],
     "says": ["HITS", "VELOCITY", "SOUND", "ROLL"]
    },
    "lock_setup": ["turn SELECT 4", "wait 1700", "tap SEQ", "tapkey 0 100", "tap ARP", "key 0 down 100 0"]
+  },
+  {
+   "id": "euclid",
+   "button": "ARP",
+   "press": 4,
+   "of": 4,
+   "name": "EUCLID",
+   "said": "PAGE EUCLID, 4 OF 4",
+   "tracks": "synth",
+   "knobs": [
+    {"knob": "K1", "name": "HITS", "locks": false},
+    {"knob": "K2", "name": "STEPS", "locks": false},
+    {"knob": "K3", "name": "ROTATE", "locks": false},
+    {"knob": "K4", "name": "ACCENT", "locks": false}
+   ],
+   "keys": "Notes on the selected track; in step mode the white keys are its steps and black keys 1 to 8 select the track.",
+   "note": "An empty track takes the chord played last.",
+   "source": ["terykons/app/random.c:168"],
+   "checked": true,
+   "script": {
+    "setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP"],
+    "page": "PAGE EUCLID, 4 OF 4",
+    "turns": [5, -3, 3, 5],
+    "says": ["EUCLID 5 OF 16", "EUCLID 10 OF 13", "ROTATE", "ACCENT"]
+   },
+   "lock_setup": ["tap SEQ", "tapkey 0 100", "tap ARP", "tap ARP", "tap ARP", "tap ARP", "key 0 down 100 0"]
+  },
+  {
+   "id": "euclid.drum",
+   "button": "ARP",
+   "press": 2,
+   "of": 2,
+   "name": "EUCLID",
+   "said": "PAGE EUCLID, 2 OF 2",
+   "tracks": "drum",
+   "knobs": [
+    {"knob": "K1", "name": "HITS", "locks": false},
+    {"knob": "K2", "name": "STEPS", "locks": false},
+    {"knob": "K3", "name": "ROTATE", "locks": false},
+    {"knob": "K4", "name": "ACCENT", "locks": false}
+   ],
+   "keys": "Notes on the selected track; in step mode the white keys are its steps and black keys 1 to 8 select the track.",
+   "note": "The second of a drum track's two pages.",
+   "source": ["terykons/app/random.c:168"],
+   "checked": true,
+   "script": {
+    "setup": ["turn SELECT 4", "wait 1700", "tap ARP", "tap ARP"],
+    "page": "PAGE EUCLID, 2 OF 2",
+    "turns": [5, -3, 3, 5],
+    "says": ["EUCLID 5 OF 16", "EUCLID 10 OF 13", "ROTATE", "ACCENT"]
+   },
+   "lock_setup": ["turn SELECT 4", "wait 1700", "tap SEQ", "tapkey 0 100", "tap ARP", "tap ARP", "key 0 down 100 0"]
   },
   {
    "id": "glo",

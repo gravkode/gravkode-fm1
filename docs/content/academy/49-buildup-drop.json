@@ -10,7 +10,7 @@
   {"id": "copy", "do": ["[HOME] W8", "[HOME] OCT- = COPY PATTERN 8", "[HOME] W9 = PATTERN 9", "[HOME] OCT+ OCT+ = PASTE P8 INTO P9", "HOME = PAGE TEMPO, 2 OF 4", "HOME = PAGE PATTERN, 3 OF 4", "K1 +1 = SOUND THIS PATTERN'S"]},
   {
    "id": "roll",
-   "do": ["SEQ = STEP ON", "B7 = D3 HI-HAT", "[SEQ] REC = CLEAR D3", "B6 = D2 SNARE", "[SEQ] K4 +2 = SPEED 1/4", "W1 = STEP 1 G3", "[W1] K2 -55 = VELOCITY 45", "[W1] OCT- = COPY STEP 1", "[W2 W3 W4 W5 W6 W7 W8] OCT+ = PASTE 7 STEPS", "W9 = STEP 9 G3", "[W9 EDIT] K2 +1 = RATCHET X2", "[W9] K2 -25 = VELOCITY 75", "[W9] OCT- = COPY STEP 9", "[W10 W11 W12] OCT+ = PASTE 3 STEPS", "W13 = STEP 13 G3", "[W13 EDIT] K2 +3 = RATCHET X4", "[W13] OCT- = COPY STEP 13", "[W14 W15 W16] OCT+ = PASTE 3 STEPS", "PLAY = PLAY", "wait 4 bars", "shot"]
+   "do": ["SEQ = STEP ON", "B7 = D3 HI-HAT", "[SEQ] REC = CLEAR D3", "B6 = D2 SNARE", "[SEQ] K4 +2 = SPEED 1/4", "W1 = STEP 1 G3", "[W1] K2 -55 = VELOCITY 45", "[W1] OCT- = COPY STEP 1", "[W2 W3 W4 W5 W6 W7 W8] OCT+ = PASTE 7 STEPS", "W9 = STEP 9 G3", "[W9 EDIT] K2 +2 = RATCHET X2", "[W9] K2 -25 = VELOCITY 75", "[W9] OCT- = COPY STEP 9", "[W10 W11 W12] OCT+ = PASTE 3 STEPS", "W13 = STEP 13 G3", "[W13 EDIT] K2 +4 = RATCHET X4", "[W13] OCT- = COPY STEP 13", "[W14 W15 W16] OCT+ = PASTE 3 STEPS", "PLAY = PLAY", "wait 4 bars", "shot"]
   },
   {
    "id": "riser",
@@ -18,7 +18,7 @@
   },
   {"id": "gap", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B6 = D2 SNARE", "W16 = STEP 16 OFF", "B4 = S4 FM 2-OP", "[SEQ] K4 +2 = SPEED 1/4", "wait 4 bars", "PLAY = STOP"]},
   {"id": "crash", "do": ["[HOME] W7 = PATTERN 7", "B8 = D4 RING HAT", "W1 = STEP 1 C4", "[W1 EDIT] K3 +18 = COND 1ST", "[W1] K2 +27 = VELOCITY 127", "EDIT = PAGE DRUM, 1 OF 4", "[W1] K2 +40 = LOCK DECAY 100"]},
-  {"id": "fill", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B5 = D1 SYN KICK", "[W13 EDIT] K3 +21 = COND NOT FILL", "B6 = D2 SNARE", "W15 = STEP 15 G3", "[W15 EDIT] K3 +20 = COND FILL", "[W15 EDIT] K2 +3 = RATCHET X4", "[W15] K3 +1 = DURATION 2", "PLAY = PLAY", "wait 2 bars", "[SEL] wait 1000 = FILL OFF"]},
+  {"id": "fill", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B5 = D1 SYN KICK", "[W13 EDIT] K3 +21 = COND NOT FILL", "B6 = D2 SNARE", "W15 = STEP 15 G3", "[W15 EDIT] K3 +20 = COND FILL", "[W15 EDIT] K2 +4 = RATCHET X4", "[W15] K3 +1 = DURATION 2", "PLAY = PLAY", "wait 2 bars", "[SEL] wait 1000 = FILL OFF"]},
   {
    "id": "hand",
    "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "[HOME] W8 = PATTERN 8", "wait 4 bars", "[HOME] W9 = NEXT PATTERN 9", "wait 4 bars = PATTERN 9", "K2 +12 = FILTER 12", "wait 1 bars", "K2 +12 = FILTER 24", "shot", "[HOME] W7 = NEXT PATTERN 7", "wait 1 bars = PATTERN 7", "K2 -24 = FILTER 0", "wait 4 bars", "PLAY = STOP", "SAVE = SAVED"]

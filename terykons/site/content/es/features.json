@@ -56,7 +56,7 @@
     },
     {
      "h": "El tiempo a tu manera",
-     "t": "`MICRO` mueve un paso hasta media semicorchea; `RATCHET` lo repite 2, 3, 4, 6 u 8 veces."
+     "t": "`MICRO` mueve un paso hasta media semicorchea; `RATCHET` lo repite hasta 8 veces o añade un `FLAM`, un golpe suave antes del fuerte."
     },
     {
      "h": "Condiciones y azar",
@@ -68,7 +68,7 @@
     },
     {
      "h": "Variaciones y deshacer",
-     "t": "`RANDOM` cambia notas, fuerza y sonido tanto como gires. [[HOME+SEQ]] lo deja como estaba."
+     "t": "`RANDOM` cambia notas, fuerza y sonido tanto como gires. `EUCLID` reparte los golpes por igual: 3 en 8, 5 en 16. [[HOME+SEQ]] lo deja como estaba."
     }
    ]
   },

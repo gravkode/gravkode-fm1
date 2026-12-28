@@ -350,6 +350,7 @@ enum {
     PAGE_SONG,                           /* (1.5) HOME a fourth time: the song's rows (song.c) */
     PAGE_LINK,                           /* (1.6) GLO again, after BT AUDIO: Ableton Link (link.c) */
     PAGE_BT_AUDIO,                       /* (1.10) GLO again, after BT: the sound to headphones (bt_audio.c) */
+    PAGE_EUCLID,                         /* (1.11) ARP a fourth time: hits spread evenly over the track (random.c) */
     PAGE_N
 };
 #define IS_PERF(p) ((p) == PAGE_LIVE || (p) == PAGE_MAP)
@@ -358,7 +359,8 @@ enum {
 #define IS_FX_PAGE(p) (((p) >= PAGE_FX_HALL && (p) <= PAGE_FX_ECHO) || (p) == PAGE_MASTER || IS_BUS_PAGE(p))
 #define IS_HOME_PAGE(p) ((p) == PAGE_HOME || (p) == PAGE_TEMPO || (p) == PAGE_PATTERN || \
                          (p) == PAGE_SONG)   /* HOME's button's */
-#define IS_ARP_PAGE(p) ((p) == PAGE_ARP || (p) == PAGE_ARP_2 || (p) == PAGE_RANDOM)   /* ARP's button's */
+#define IS_VARY_PAGE(p) ((p) == PAGE_RANDOM || (p) == PAGE_EUCLID)   /* (1.11) a drum track has these alone */
+#define IS_ARP_PAGE(p) ((p) == PAGE_ARP || (p) == PAGE_ARP_2 || IS_VARY_PAGE(p))   /* ARP's button's */
 #define IS_ENV_PAGE(p) ((p) == PAGE_ENV || (p) == PAGE_ENV_2)
 #define IS_SC_PAGE(p) ((p) == PAGE_SC || (p) == PAGE_SC_TIME)
 #define IS_MIXER_PAGE(p) ((p) == PAGE_MIXER || (p) == PAGE_PAN || (p) == PAGE_MIX_FLT || IS_SC_PAGE(p))   /* SEL's: the keys mute
@@ -378,7 +380,7 @@ static const char *const PAGE_NAME[PAGE_N] = {"OSC", "MOD", "ENV", "GLO", "HALL"
                                               "ARP 2", "TEMPO", "MIDI", "USB", "PAN", "FILTER",
                                               "FLT MOD", "FILTER", "DEMOS", "ENV 2", "CLICK", "BT", "MASTER",
                                               "SIDECHAIN", "SC TIME", "CHARACTER", "SUB", "UNISON", "LIVE", "MAP", "RANDOM", "PATTERN",
-                                              "GLUE", "EQ", "SONG", "LINK", "BT AUDIO"};
+                                              "GLUE", "EQ", "SONG", "LINK", "BT AUDIO", "EUCLID"};
 static const char *page_name(uint32_t page);
 static uint32_t engine_shown(void);          /* (sound.c) */
 static const char *drum_k3(uint32_t engine)   /* (0.61) a drum's CLICK page's K3, its third OSC byte: a snare's BODY,

@@ -21,7 +21,7 @@
  ],
  "takes": {"tone": {"after": "hit", "bars": 2}, "metal": {"after": "metal", "bars": 2}, "result": {"after": "save", "bars": 4}},
  "compare": [["tone", "metal"]],
- "tries": [{"after": "save", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B1 = S1 FM 2-OP", "[W14 EDIT] K2 +1 = RATCHET X2", "ENV = PAGE ENV, 1 OF 2", "K2 +42 = DECAY 1000", "K3 +44 = RELEASE 2000", "EDIT = PAGE OSC, 1 OF 8", "[W11] K1 -40 = LOCK INDEX 30"]}],
+ "tries": [{"after": "save", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B1 = S1 FM 2-OP", "[W14 EDIT] K2 +2 = RATCHET X2", "ENV = PAGE ENV, 1 OF 2", "K2 +42 = DECAY 1000", "K3 +44 = RELEASE 2000", "EDIT = PAGE OSC, 1 OF 8", "[W11] K1 -40 = LOCK INDEX 30"]}],
  "text": {
   "uk": {
    "title": "Металева FM-перкусія",

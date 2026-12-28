@@ -409,7 +409,7 @@ SCOPE = {
     "song": "the song",
     "live": "LIVE's knobs: not kept",
     "live_map": "LIVE's map: kept with the settings",
-    "random": "RANDOM's dice: not kept; what they write is the pattern's",
+    "random": "RANDOM's dice, EUCLID's round: not kept; what they write is the pattern's",
     "global_settings": "the FM-1's settings",
     "link_settings": "the FM-1's Link and Wi-Fi settings",
     "cursor": "not a value: which one the page's other knobs are of",
@@ -528,6 +528,8 @@ def params(rec):
             return at(APP + "params.c", rf'"{x["name"]}"')
         if p == "PAGE_RANDOM":
             return at(APP + "random.c", r"^static void random_turn")
+        if p == "PAGE_EUCLID":
+            return at(APP + "random.c", r"^static void euclid_turn")
         if p == "PAGE_PATTERN":
             return at(APP + "pattern_own.c", rf'"{x["name"]}"')
         return at(v, rf"^    \[{p}\] = ")

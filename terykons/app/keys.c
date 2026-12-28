@@ -340,29 +340,31 @@ static void page_open(uint32_t k)            /* a page's button: its page (HOME,
                 glo_page = TABS_GLO[(i + 1u) % sizeof TABS_GLO];
                 break;
             }
-    const int drum_arp = SYNTH_IS_DRUM(track_sel) && !IS_ARP_PAGE(active_page);   /* (1.2: a drum track has no
-                                              * arpeggiator: RANDOM at once) */
-    if (k == B_ARP && IS_ARP_PAGE(active_page) && !SYNTH_IS_DRUM(track_sel))   /* ARP again: ARP 2, RANDOM (1.2), and round */
-        arp_page = active_page == PAGE_ARP ? PAGE_ARP_2 : active_page == PAGE_ARP_2 ? PAGE_RANDOM : PAGE_ARP;
+    if (k == B_ARP && IS_ARP_PAGE(active_page) && !SYNTH_IS_DRUM(track_sel))   /* ARP again: ARP 2, RANDOM (1.2), EUCLID
+                                              * (1.11), and round */
+        arp_page = active_page == PAGE_ARP ? PAGE_ARP_2 : active_page == PAGE_ARP_2 ? PAGE_RANDOM :
+                   active_page == PAGE_RANDOM ? PAGE_EUCLID : PAGE_ARP;
     if (k == B_ENV && IS_ENV_PAGE(active_page))   /* (0.58) ENV again: ENV 2 (SUSTAIN, CURVE) */
         env_page = active_page == PAGE_ENV ? PAGE_ENV_2 : PAGE_ENV;
     active_page = k == B_LFO  ? PAGE_MOD :
                   k == B_ENV  ? env_page :
                   k == B_GLO  ? glo_page :
-                  k == B_ARP  ? (drum_arp || (SYNTH_IS_DRUM(track_sel) && active_page == PAGE_RANDOM) ? PAGE_RANDOM : arp_page) : fx_page;
+                  k == B_ARP  ? (!SYNTH_IS_DRUM(track_sel) ? arp_page :   /* (1.2: a drum track has no arpeggiator:
+                                              * RANDOM at once; 1.11: again EUCLID) */
+                                 active_page == PAGE_RANDOM ? PAGE_EUCLID : PAGE_RANDOM) : fx_page;
     page_said();
     ui.redraw = 1;
 }
 
 /* (1.9) the open page's neighbours, e of them on, round: the tabs of its button (OCT-/+; GLO, FX or ARP held, SELECT).
  * HOME's: TEMPO and PATTERN, HOME before them; SONG only by HOME, as OCT-/+ delete and add its rows. 0: the page has none
- * (HOME's terricons, LFO's one page, a drum track's RANDOM) */
+ * (HOME's terricons, LFO's one page) */
 static int pages_turn(int32_t e)
 {
     uint32_t n, at;
     const uint8_t *l = tab_list(active_page, &n);
     if (active_page == PAGE_HOME || active_page == PAGE_SONG || (l && n < 2u) ||
-        (IS_ARP_PAGE(active_page) && SYNTH_IS_DRUM(track_sel)))
+        (IS_ARP_PAGE(active_page) && !IS_VARY_PAGE(active_page) && SYNTH_IS_DRUM(track_sel)))
         return 0;
     ui.patterns_until = ui.tracks_until = ui.splash_until = 0;
     if (!l) {
@@ -378,7 +380,7 @@ static int pages_turn(int32_t e)
     tab_count(active_page, &at);
     active_page = l[((int32_t)at + e % (int32_t)n + (int32_t)n) % (int32_t)n];
     if (IS_FX_PAGE(active_page)) fx_page = active_page;
-    else if (IS_ARP_PAGE(active_page)) arp_page = active_page;
+    else if (IS_ARP_PAGE(active_page)) arp_page = SYNTH_IS_DRUM(track_sel) ? arp_page : active_page;
     else if (IS_ENV_PAGE(active_page)) env_page = active_page;
     else if (IS_HOME_PAGE(active_page)) home_page = active_page;
     else if (page_button(active_page) == B_GLO) glo_page = active_page;

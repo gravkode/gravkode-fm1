@@ -32,11 +32,13 @@ The words this book uses, in alphabetical order, each explained far enough to go
 | **Encoder** | A knob that turns for ever and counts clicks. All the FM-1's knobs are encoders but [[MASTER]]. |
 | **Engine** | The way a track makes its sound. There are 24, and [[ALGORITHM]] picks one. |
 | **Envelope** | The curve a sound is born, lives and dies by. It can drive the level, the filter, the pitch. |
+| **Euclidean rhythm** | So many hits spread as evenly as they go over so many steps: 3 over 8, 5 over 16. The `EUCLID` page. |
 | **Equaliser** | Makes the lows, the middle or the highs louder or quieter. The `EQ` page works on the whole mix. |
 | **Feedback** | Part of the output sent back to the input. In an echo it sets the number of repeats, in FM the bite. |
 | **Fill** | A short break that leads into the next part. Hold [[SEL]] while playing. |
 | **Filter** | Lets some frequencies through and takes others away. Low-pass keeps the lows, high-pass the highs, band-pass the middle. |
 | **Firmware** | The program inside an instrument. Terykons is one. |
+| **Flam** | A soft hit a hair before the loud one, so the two sound as one wide hit. `RATCHET` `FLAM`. |
 | **FM** | Frequency modulation: one oscillator shakes the pitch of another so fast that new overtones appear. Bells, electric pianos, metallic basses. |
 | **Formant** | A band of frequencies that stands out and tells us a vowel: "ah" or "oh". |
 | **Gate** | How long a note is held down. In the arp, a `GATE` of 50 is clipped, 100 runs together. |

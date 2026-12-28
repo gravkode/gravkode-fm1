@@ -33,7 +33,7 @@
  "seq": {
   "h": "Cada paso, con su propio carácter",
   "t": "Mantén un paso, gira un mando y el sonido cambia solo en ese paso.",
-  "list": ["Parameter locks: hasta 512 por patrón, con deslizamientos de uno a otro", "Microtiming, ratchets de hasta ocho golpes, condiciones y probabilidad", "Hasta 64 pasos, con longitud, velocidad y swing propios en cada pista", "16 patrones, grabación en vivo, cadenas y deshacer"],
+  "list": ["Parameter locks: hasta 512 por patrón, con deslizamientos de uno a otro", "Microtiming, ratchets de hasta ocho golpes, flams, condiciones y probabilidad", "`EUCLID`: golpes repartidos por igual, 3 en 8 o 5 en 16, con dos giros", "Hasta 64 pasos, con longitud, velocidad y swing propios en cada pista", "16 patrones, grabación en vivo, cadenas y deshacer"],
   "b": "Cómo suena un paso", "a1": "La rejilla de pasos de ocho pistas en la pantalla del FM-1", "a2": "Un paso con valores propios en la página OSC"
  },
  "live": {

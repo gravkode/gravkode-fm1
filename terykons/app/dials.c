@@ -477,6 +477,15 @@ static void knob_get(uint32_t i, knob_t *k)
         k->frac = i == 3u ? (rnd.roll - 1) * 25600 / 98 : (int32_t)random_amount(i) * 256;
         return;
     }
+    if (active_page == PAGE_EUCLID) {        /* (1.11) */
+        const uint32_t v = euclid_value(i), most = euclid_most(i), least = i == EU_STEPS;
+        *k = (knob_t){.name = EUCLID_NAME[i], .hint = ""};
+        int_text((int32_t)v, k->value);
+        if (i == EU_ACCENT)
+            text_cat(k->value, "%");
+        k->frac = most > least ? (int32_t)((v - least) * 25600u / (most - least)) : 0;
+        return;
+    }
     knob_address(i, &page, &slot);
     if (i == 3u && (page == PAGE_TEMPO || page == PAGE_HOME)) {
         const uint32_t speed = seq.pat.speed >> (2u * track_sel) & 3u;
@@ -535,7 +544,7 @@ static int32_t dial_target(uint32_t i)
 static uint32_t dial_count(void)
 {
     uint32_t page, slot;
-    if (step_own_down() || active_page == PAGE_RANDOM || active_page == PAGE_PATTERN ||
+    if (step_own_down() || IS_VARY_PAGE(active_page) || active_page == PAGE_PATTERN ||
         active_page == PAGE_SONG)
         return 4u;
     if (active_page == PAGE_SOUND) {

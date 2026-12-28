@@ -19,7 +19,7 @@
 | | Drum: `DRUM` `SHAPE` `CLICK` `OUTPUT` |
 | [[ENV]] | `ENV` `ENV 2` |
 | [[LFO]] | `MOD` |
-| [[ARP]] | `ARP` `ARP 2` `RANDOM` |
+| [[ARP]] | `ARP` `ARP 2` `RANDOM` `EUCLID` |
 | [[FX]] | `HALL` `TAPE` `ECHO` `MASTER` `GLUE` `EQ` |
 | [[GLO]] | `GLO` `MIDI` `USB` `BT` `BT AUDIO` `LINK` `SCREEN` `DEMOS` `DEBUG` |
 
@@ -133,12 +133,13 @@ Terykons {version}. Manual, sounds and emulator: **gravkode.github.io/gravkode-f
 | `TEMPO` | `TEMPO` | `SWING` | `LENGTH` | `SPEED` |
 | `PATTERN` | `SOUND` | `MIXER` | `EFFECT` | `TEMPO` |
 | `SONG` | `PATTERN` | `REPEAT` | `AT END` | `MOVE` |
-| [[SEL]] | | | | |
-| `MIXER` | `VOL` | `SEND` | `RETURN` | `PAN` |
-| `PAN` | `PAN` | `WIDTH` |  | `VOL` |
-| `FILTER` | `FILTER` | `RESONANCE` |  | `VOL` |
-| `SIDECHAIN` | `SOURCE` | `DEPTH` | `THRESH` | `RELEASE` |
-| `SC TIME` | `ATTACK` | `RELEASE` | `RATIO` | `DEPTH` |
+| [[FX]] | | | | |
+| `HALL` | `AMOUNT` | `TIME` | `TONE` | `DIFFUSE` |
+| `TAPE` | `QUALITY` | `DIFFUSE` | `MOD` | `HALL` |
+| `ECHO` | `AMOUNT` | `TIME` | `FEEDBACK` | `HALL` |
+| `MASTER` | `DRIVE` | `WARMTH` | `MIX` | `GAIN` |
+| `GLUE` | `GLUE` | `ATTACK` | `RELEASE` | `MIX` |
+| `EQ` | `LOW` | `MID` | `HIGH` | `MID FREQ` |
 :::
 ::: k4
 
@@ -157,27 +158,27 @@ Terykons {version}. Manual, sounds and emulator: **gravkode.github.io/gravkode-f
 :::
 ::: k4
 
-| [[FX]] | [[K1]] | [[K2]] | [[K3]] | [[K4]] |
+| [[SEL]] | [[K1]] | [[K2]] | [[K3]] | [[K4]] |
 | --- | --- | --- | --- | --- |
-| `HALL` | `AMOUNT` | `TIME` | `TONE` | `DIFFUSE` |
-| `TAPE` | `QUALITY` | `DIFFUSE` | `MOD` | `HALL` |
-| `ECHO` | `AMOUNT` | `TIME` | `FEEDBACK` | `HALL` |
-| `MASTER` | `DRIVE` | `WARMTH` | `MIX` | `GAIN` |
-| `GLUE` | `GLUE` | `ATTACK` | `RELEASE` | `MIX` |
-| `EQ` | `LOW` | `MID` | `HIGH` | `MID FREQ` |
-| [[ENV]] | | | | |
-| `ENV` | `ATTACK` | `DECAY` | `RELEASE` | `SUSTAIN` |
-| `ENV 2` | `SUSTAIN` | `CURVE` | `RANGE` | `RELEASE` |
-:::
-::: k4
-
-| [[LFO]] | [[K1]] | [[K2]] | [[K3]] | [[K4]] |
-| --- | --- | --- | --- | --- |
-| `MOD` | `LFO RATE` | `LFO DEPTH` | `LFO DEST` | `CUTOFF` |
+| `MIXER` | `VOL` | `SEND` | `RETURN` | `PAN` |
+| `PAN` | `PAN` | `WIDTH` |  | `VOL` |
+| `FILTER` | `FILTER` | `RESONANCE` |  | `VOL` |
+| `SIDECHAIN` | `SOURCE` | `DEPTH` | `THRESH` | `RELEASE` |
+| `SC TIME` | `ATTACK` | `RELEASE` | `RATIO` | `DEPTH` |
 | [[ARP]] | | | | |
 | `ARP` | `MODE` | `RATE` | `OCTAVES` | `GATE` |
 | `ARP 2` | `GATE` | `HOLD` |  | `RATE` |
 | `RANDOM` | `NOTES` | `VELOCITY` | `SOUND` | `ROLL` |
+| `EUCLID` | `HITS` | `STEPS` | `ROTATE` | `ACCENT` |
+:::
+::: k4
+
+| [[ENV]] | [[K1]] | [[K2]] | [[K3]] | [[K4]] |
+| --- | --- | --- | --- | --- |
+| `ENV` | `ATTACK` | `DECAY` | `RELEASE` | `SUSTAIN` |
+| `ENV 2` | `SUSTAIN` | `CURVE` | `RANGE` | `RELEASE` |
+| [[LFO]] | | | | |
+| `MOD` | `LFO RATE` | `LFO DEPTH` | `LFO DEST` | `CUTOFF` |
 | [[GLO]] | | | | |
 | `GLO` | `VOICES` | `VELOCITY` | `METRONOME` |  |
 | `MIDI` | `CHANNEL` | `IN` | `CLOCK` |  |
@@ -222,7 +223,7 @@ Music to start from, on `DEMOS`: [[K2]] picks all the demos or one song, [[K1]] 
 | | |
 | --- | --- |
 | Channels | [[S1]]–[[S4]] 1–4, [[D1]]–[[D4]] 5–8 |
-| In | USB, Bluetooth, the TRS socket |
+| In | USB, Bluetooth, TRS socket |
 | Out | USB, Bluetooth |
 | Sound to Bluetooth | [[GLO]] `BT AUDIO`: [[K1]] `ON`, [[K2]] picks, [[K3]] connects |
 | Program 0–15 | pattern 1–16 |

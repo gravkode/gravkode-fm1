@@ -75,6 +75,8 @@ FM-1's own panel and screen; the settings and the pattern stay across a power cy
 - **Copy a pattern into another:** hold HOME and press OCT- (copy); pick the other pattern (HOME and its key); hold
   HOME and press OCT+ twice (paste).
 - **Undo a clear or a paste:** hold HOME and press SEQ.
+- **Build a beat in a few turns:** on a drum track press ARP twice: EUCLID. K1 sets how many hits, K2 over how many
+  steps, K3 moves them later (section 4).
 - **Give a step its own sound:** in step mode hold the step and turn PRESET (section 5, Parameter locks).
 - **Mute and solo:** SEL opens the mixer; the white keys 1 to 8 mute the tracks, the black keys solo them.
 - **Save your sound:** hold SAVE; turn SELECT for its name; press a white key for its slot, twice if the slots were
@@ -173,7 +175,7 @@ From the top:
   on USB power. Terykons starts on HOME, the terricons (section 5).
 - **The tabs:** the pages of the open page's button, side by side, the one you are on filled in the theme's colour:
   EDIT's are the selected track's sound pages (OSC, the engine's own, a synth track's FILTER, FLT MOD, CHARACTER, SUB and UNISON, OUTPUT),
-  GLO's GLO, MIDI, USB, BT, LINK, SCREEN, DEMOS and DEBUG, FX's HALL, TAPE, ECHO, MASTER, GLUE and EQ, ARP's ARP, ARP 2 and RANDOM, SEL's MIXER, PAN,
+  GLO's GLO, MIDI, USB, BT, BT AUDIO, LINK, SCREEN, DEMOS and DEBUG, FX's HALL, TAPE, ECHO, MASTER, GLUE and EQ, ARP's ARP, ARP 2, RANDOM and EUCLID, SEL's MIXER, PAN,
   FILTER, SIDECHAIN and SC TIME, HOME's HOME, TEMPO, PATTERN and SONG (HOME's terricons have none: the whole screen is theirs), ENV's ENV and ENV 2;
   LFO's one; HOME + SEL's LIVE and MAP (BYPASS beside them is a sign, not a page). When the names do not fit in equal widths, each tab is as wide as its name. A 6-OP FM
   bank's 18 DEEP pages do not fit: a window of them round the one you are on, < and > at its ends, its place of how
@@ -216,7 +218,7 @@ From the top:
 | ENV | The ENV page: the selected synth track's ATTACK, DECAY, RELEASE; again ENV 2: its SUSTAIN, CURVE, RANGE |
 | GLO | The GLO page: VOICES, VELOCITY, METRONOME; again MIDI (the tracks' channels, IN, CLOCK); again USB (the computer's inputs, the mix and each track on its own); again BT (Bluetooth MIDI, on or off); again BT AUDIO (the mix to Bluetooth headphones); again LINK (Ableton Link: one tempo and beat with Live and other apps); again SCREEN (THEME, the screen's colours; SKY; SHOW, the show, section 5); again DEMOS (the demos, or a factory song, into the empty patterns); again DEBUG (section 11). From another page it opens the one shown last. Hold GLO and turn SELECT to jump to any of them |
 | FX | The effect's pages, again for the next: HALL, TAPE, ECHO, MASTER (section 7), GLUE, EQ (section 4); held with SELECT, a jump. Half lit while the effect runs |
-| ARP | The selected synth track's arpeggiator: ARP (MODE, RATE, OCTAVES), again ARP 2 (GATE, HOLD), again RANDOM: the track's steps varied by chance (section 4); on a drum track RANDOM at once. Held with SELECT, a jump. Half lit while the arp is on |
+| ARP | The selected synth track's arpeggiator: ARP (MODE, RATE, OCTAVES), again ARP 2 (GATE, HOLD), again RANDOM: the track's steps varied by chance, again EUCLID: hits spread evenly over them (section 4); on a drum track RANDOM at once, again EUCLID. Held with SELECT, a jump. Half lit while the arp is on |
 | EDIT | The sound: the selected track's sound pages, OSC → extra sound pages → FILTER → FLT MOD → CHARACTER → SUB → UNISON → OUTPUT and round, opening on the one last shown; a drum track's DRUM → SHAPE → CLICK → OUTPUT. Hold EDIT and turn SELECT to jump through them (a 6-OP FM bank has 9 or 18). Held with a white key: that step's locks cleared (section 5). In step mode the white keys stay the steps on these pages: a step held and a knob turned locks it. Held alone for 0.4 s: its hint (below); let go then, nothing |
 | SEL | The MIXER (section 4), from every page; SEL again: PAN (each track's place from left to right); again: FILTER (each track's filter, LP or HP), then SIDECHAIN and SC TIME, then back to the page it was opened on (step mode as it was; from a sound page, the selected track's own, even if another track was chosen meanwhile). The keys mute and solo there in step mode too; a step held as SEL goes down: the mixer's knobs lock on it (section 5). Held while the song plays: a FILL, until it is let go, and no page changes (section 5). With HOME: LIVE |
 | SEQ | Step mode: every track on the screen, the white keys their steps (section 5). Lit while on. SEQ again: the selected track alone, a synth track's notes as a piano roll, a drum track's 64 steps; a third time: back to the page it was pressed on. Step mode stays on other pages: SEQ blinks there, and SEQ goes back to the grid. Held and a white key: the LENGTH, on every page; held and OCT- / OCT+: the track copied, pasted (pressed twice); held and K3 where LENGTH is: the track doubled or halved; held and a knob turned on a page that locks: an ALL lock, on every step; held and PRESET: the track's sound for the whole pattern; held and EDIT: its ALL locks cleared (section 5); held 0.4 s, its hint (below) |
@@ -1114,11 +1116,11 @@ CC, and LIVE's scenes and macros leave them alone.
 
 ### ARP (ARP)
 
-![The ARP page, ARP filled in its tabs (ARP, ARP 2, RANDOM), S1 CHORDS under them: S1's arp, UP-DOWN over two octaves, C E G held; its ladder from C4 up to G5 and back, the note playing white with a line down from it; MODE UP-DOWN, RATE 1/16, OCTAVES 2, small, in the bottom band; S1 HELD 3](img/screen-arp.png "ARP")
+![The ARP page, ARP filled in its tabs (ARP, ARP 2, RANDOM, EUCLID), S1 CHORDS under them: S1's arp, UP-DOWN over two octaves, C E G held; its ladder from C4 up to G5 and back, the note playing white with a line down from it; MODE UP-DOWN, RATE 1/16, OCTAVES 2, small, in the bottom band; S1 HELD 3](img/screen-arp.png "ARP")
 ![The ladder as the arp plays, in the simulator](img/arp-ladder.gif "ARP playing")
 
 The selected synth track's arpeggiator: the notes held (the keys, MIDI in, and the track's own steps) played one after
-another, in time. ARP shows its page, ARP again its second, once more RANDOM (below); with ARP held, SELECT turns to any. ARP is half lit
+another, in time. ARP shows its page, ARP again its second, then RANDOM and EUCLID (below); with ARP held, SELECT turns to any. ARP is half lit
 while the selected track's arp is on. The knobs are small, in the bottom band; under them the track and the notes its
 arp holds (HOLD while it keeps them).
 
@@ -1127,6 +1129,7 @@ arp holds (HOLD while it keeps them).
 | ARP | MODE | RATE | OCTAVES | GATE |
 | ARP 2 | GATE | HOLD | — | RATE |
 | RANDOM | NOTES (a drum track: HITS) | VELOCITY | SOUND | ROLL |
+| EUCLID | HITS | STEPS | ROTATE | ACCENT |
 
 - **MODE:** OFF; UP, low to high; DOWN; UP-DOWN, up and back, the ends once; RANDOM (not the same note twice running,
   while there is another); AS PLAYED, in the order the keys went down; CHORD, all its notes together each time.
@@ -1169,6 +1172,30 @@ turning it back to 0 gives the steps back exactly as they were. It works stopped
 HOME + SEQ undoes everything RANDOM did to the track. The result is ordinary steps: edit them, copy them, save the
 pattern. Changing anything else in the pattern keeps the result and starts the amounts at 0 again, from the steps as
 they now are; so does choosing another track.
+
+### EUCLID (ARP a fourth time)
+
+![EUCLID on S2: the round as a ring, 7 of its 16 steps big, 7/16 in the middle; under it the track's steps as bars, the hits and where the steps were; HITS 7, STEPS 16, ROTATE 0, ACCENT 40%; HOME + SEQ: UNDO in the bottom band](img/screen-euclid.png "EUCLID")
+
+Makes the selected track's rhythm: a number of hits spread as evenly as they go over a number of steps. 4 over 16 is a
+kick on every beat, 3 over 8 the tresillo (x..x..x.). It works stopped or playing, on an empty track too.
+
+- **K1 HITS:** how many, from 0 to STEPS. At 0 the track is as it was before.
+- **K2 STEPS:** the round they are spread over, from 1 to the track's LENGTH. It starts at 16, or at LENGTH if that is
+  shorter. The round repeats up to the track's end. For a round of 7 that drifts against the other tracks, set the
+  track's LENGTH to 7.
+- **K3 ROTATE:** the whole round starts that many steps later.
+- **K4 ACCENT:** the first hit of each round keeps its velocity, the others play softer, at 100 % about a fifth of it.
+
+A synth track keeps its notes: each hit takes those of the next step the track had, in their order. A track with no
+steps takes the chord played last, a drum its own sound. A hit on a step that was on keeps that step's locks; a step
+that goes silent loses them.
+
+The ring shows the round from the top, clockwise: the hits big, the step playing white. Under it are the track's steps,
+as high as they are loud.
+
+HOME + SEQ undoes everything EUCLID did to the track. The result is ordinary steps, as RANDOM's. Each of the two pages
+starts from the steps as they now are: make the rhythm here, then vary it on RANDOM.
 
 ---
 
@@ -1273,7 +1300,7 @@ engine is in the header, the bottom band one line of state). There are eight row
 screen's foot: S1 to S4 then D1 to D4, named at the left, each in its track's colour (its terricon's on HOME), the
 selected one on a ground of its colour. Across them run the 16 steps of the page shown (the white keys), in beats of
 four. A step on is lit in its track's colour, brighter the harder it plays (the selected track's brightest); a notch
-at its corner marks a chord, a mark at its foot its locks, a mark at its top MICRO (left of the middle sooner, right later), dark cuts RATCHET; past a track's LENGTH, a dot. Each track's step playing
+at its corner marks a chord, a mark at its foot its locks, a mark at its top MICRO (left of the middle sooner, right later), dark cuts RATCHET (one near its left edge: FLAM); past a track's LENGTH, a dot. Each track's step playing
 lights (tracks of different lengths drift apart), a note flashing white as it begins. A held step is framed in white.
 The pages are under the rows, as on HOME.
 
@@ -1285,7 +1312,7 @@ The pages are under the rows, as on HOME.
 | The first eight black keys | Track S1, S2, S3, S4, D1, D2, D3, D4 |
 | OCT- / OCT+ | The page before / after |
 | Hold a white key, then EDIT, turn K1 | MICRO: that step sooner or later (Parameter locks, below) |
-| Hold a white key, then EDIT, turn K2 | RATCHET: its notes repeated, 2, 3, 4, 6 or 8 times |
+| Hold a white key, then EDIT, turn K2 | RATCHET: FLAM, a soft hit just before it; or its notes repeated, 2, 3, 4, 6 or 8 times |
 | Hold a white key, then EDIT, turn K3 / K4 | Its condition (as ALGO) / its SLIDE |
 | Hold a white key, OCT- | That step copied (COPY STEP 3): its notes, locks, condition, SLIDE, MICRO, RATCHET and sound |
 | Hold white keys, OCT+ | The step copied, pasted on each of them (PASTE 2 STEPS) |
@@ -1420,6 +1447,9 @@ died away.
 - **RATCHET** (hold the step first, then hold EDIT and turn K2): the step's notes are played 2, 3, 4, 6 or 8 times,
   evenly over its DURATION. X4 on one step is a roll of 64ths, X3 on a step two long a triplet. The next step that
   plays ends the rest. A track whose arp is on plays its step once: the arp repeats it already.
+- **FLAM** (RATCHET's first value, one click right of OFF): a hit half as hard, 25 ms before the step's own at any tempo.
+  The step's own stays in its place. It is two sticks on a snare, one just ahead of the other. The first step after
+  PLAY, and of a pattern that comes in after another, plays without the soft hit.
 
 ![The grid, D4's step held and then EDIT: MICRO +25%, RATCHET X4, COND 1:2 and SLIDE OFF on the knobs; the step's cell cut in four with a mark right of its middle, a step before it marked left of its middle, the last one cut in three](img/screen-micro.png "A step's own: MICRO, RATCHET, COND, SLIDE")
 
@@ -1467,6 +1497,7 @@ RESONANCE, TYPE, ENV AMT, KEY TRACK, PAN, or the mixer's FILTER or RESONANCE (be
 COLOR (before 0.60), or a VEL lock, a condition, a SLIDE or an ALL lock (before 0.62); before 0.62 every track also
 plays at 1/16, whatever its SPEED. Terykons 0.62 to 1.1.1 plays a step with a MICRO or a RATCHET on its place and once,
 and one with FILL or NOT FILL every time; saved there, the pattern still has them for 1.2.
+Terykons 1.2 to 1.10 plays a step with FLAM as one hit.
 
 ### Playing (PLAY)
 
@@ -1973,7 +2004,8 @@ ten inputs read alike through CoreAudio's audio unit, a raw HAL IOProc and a ste
 Mic Mode Standard) and in iZotope RX.
 
 **Ableton Link** (section 4, LINK) needs no MIDI: the tempo, the beat and start and stop go over the network, the USB
-cable's or a Wi-Fi. Terykons has no Bluetooth audio, and no sound over Wi-Fi.
+cable's or a Wi-Fi. Sound goes out over Bluetooth to headphones or a speaker (BT AUDIO, section 4); Terykons
+takes none in over Bluetooth, and sends none over Wi-Fi.
 
 ---
 

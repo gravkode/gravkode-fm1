@@ -18,7 +18,7 @@
   {"id": "steel", "do": ["HOME SELECT -1 = S3 CHORDS", "ALGORITHM +6 = ALGO MODAL", "PRESET +7 = PRESET I KARLIVKA", "B2 SEQ = STEP ON", "W5 W10 = STEP 10 G#3", "[SEQ] W12 = LENGTH 12", "wait 3 bars"]},
   {
    "id": "tops",
-   "do": ["B6 = D2 SNARE", "PRESET +7 = PRESET I YALTA", "W5 W13 = STEP 13 G3", "B8 = D4 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +10 = PRESET I KAMIANKA", "W3 W7 W11 W15 = STEP 15 C4", "B7 = D3 HI-HAT", "PRESET +7 = PRESET I SPIRNE", "W1 W2 W3 W4 W5 W6 W7 W8 W9 W10 W11 W12 W13 W14 W15 W16 = STEP 16 C4", "ARP = PAGE RANDOM, 3 OF 3", "K2 +60 = VELOCITY 60%", "wait 2 bars"]
+   "do": ["B6 = D2 SNARE", "PRESET +7 = PRESET I YALTA", "W5 W13 = STEP 13 G3", "B8 = D4 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +10 = PRESET I KAMIANKA", "W3 W7 W11 W15 = STEP 15 C4", "B7 = D3 HI-HAT", "PRESET +7 = PRESET I SPIRNE", "W1 W2 W3 W4 W5 W6 W7 W8 W9 W10 W11 W12 W13 W14 W15 W16 = STEP 16 C4", "ARP = PAGE RANDOM, 1 OF 2", "K2 +60 = VELOCITY 60%", "wait 2 bars"]
   },
   {
    "id": "mix",
@@ -32,7 +32,7 @@
   {"after": "drive", "do": ["[EDIT] SELECT -1 = PAGE DRUM, 1 OF 4", "K2 +20 = DECAY 85"]},
   {"after": "breath", "do": ["K1 -5 = SOURCE OFF"]},
   {"after": "stab", "do": ["SEQ = PAGE SEQ, 1 OF 4", "[W15] K1 -1 = NOTE G#3", "[W15] K1 +1 = NOTE A3", "[W15 EDIT] K3 +2 = COND 2:2"]},
-  {"after": "tops", "do": ["SEQ = PAGE SEQ, 1 OF 4", "[W16 EDIT] K2 +2 = RATCHET X3"]},
+  {"after": "tops", "do": ["SEQ = PAGE SEQ, 1 OF 4", "[W16 EDIT] K2 +3 = RATCHET X3"]},
   {"after": "master", "do": ["[FX] SELECT +1 = PAGE GLUE, 5 OF 6", "K1 +35 = GLUE 35"]}
  ],
  "text": {

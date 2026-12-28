@@ -104,7 +104,7 @@
   },
   "ARP": {
    "doc": "arp",
-   "t": "The track's arpeggiator, and `RANDOM`."
+   "t": "The track's arpeggiator, the dice of `RANDOM` and the rhythms of `EUCLID`."
   },
   "SEQ": {
    "doc": "steps",

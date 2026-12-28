@@ -25,9 +25,9 @@ One more small kindness. If you pressed or turned something while holding [[HOME
 | [[EDIT]] | The track's sound pages, 6 to 18 of them depending on the engine | Clears a step's locks, jumps through pages, shows microtiming and condition |
 | [[ENV]] | The envelope: `ENV`, `ENV 2` | |
 | [[LFO]] | `MOD`: the LFO, slow movement of a parameter | |
-| [[ARP]] | `ARP`, `ARP 2`, `RANDOM` | With [[SELECT]] jumps through its pages |
+| [[ARP]] | `ARP`, `ARP 2`, `RANDOM`, `EUCLID` | With [[SELECT]] jumps through its pages |
 | [[FX]] | `HALL`, `TAPE`, `ECHO`, `MASTER`, `GLUE`, `EQ` | With [[SELECT]] jumps through its pages |
-| [[GLO]] | Settings, eight pages | With [[SELECT]] jumps through its pages |
+| [[GLO]] | Settings, nine pages | With [[SELECT]] jumps through its pages |
 | [[SEQ]] | Steps: the grid, then one track, then out | Length, copying a track, one lock for all steps |
 | [[SAVE]] | Saves everything | 64 places for sounds |
 | [[PLAY]] | Start and stop | |

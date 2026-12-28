@@ -110,7 +110,7 @@ For the synths only. A drum has a decay of its own, `DECAY` on the `DRUM` page.
 
 ## ARP {#par-arp}
 
-On a drum track [[ARP]] opens `RANDOM` at once.
+On a drum track [[ARP]] opens `RANDOM` at once, and a second press `EUCLID`.
 
 ### ARP
 
@@ -127,6 +127,10 @@ On a drum track [[ARP]] opens `RANDOM` at once.
 ### RANDOM on a drum
 
 {{params RANDOM drum}}
+
+### EUCLID
+
+{{params EUCLID}}
 
 ## FX: the effect and the master {#par-fx}
 

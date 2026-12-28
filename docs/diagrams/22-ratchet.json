@@ -1,6 +1,6 @@
 {
  "title": "RATCHET",
- "size": [1000, 458],
+ "size": [1000, 540],
  "items": [
   {"type": "box", "x": 150, "y": 38, "w": 640, "h": 34, "kind": "control", "fill": "none", "rx": 3, "line": 1.2},
   {"type": "box", "x": 150.0, "y": 38, "w": 560.0, "h": 34, "kind": "seq", "fill": "mid", "rx": 3},
@@ -36,7 +36,11 @@
   {"type": "box", "x": 470.0, "y": 354, "w": 320.0, "h": 34, "kind": "control", "fill": "none", "rx": 3, "line": 1.2},
   {"type": "box", "x": 150.0, "y": 354, "w": 186.7, "h": 34, "kind": "seq", "fill": "mid", "rx": 3},
   {"type": "box", "x": 363.3, "y": 354, "w": 186.7, "h": 34, "kind": "seq", "fill": "mid", "rx": 3},
-  {"type": "box", "x": 576.7, "y": 354, "w": 186.7, "h": 34, "kind": "seq", "fill": "mid", "rx": 3}
+  {"type": "box", "x": 576.7, "y": 354, "w": 186.7, "h": 34, "kind": "seq", "fill": "mid", "rx": 3},
+  {"type": "box", "x": 150.0, "y": 436, "w": 320.0, "h": 34, "kind": "control", "fill": "none", "rx": 3, "line": 1.2},
+  {"type": "box", "x": 470.0, "y": 436, "w": 320.0, "h": 34, "kind": "control", "fill": "none", "rx": 3, "line": 1.2},
+  {"type": "box", "x": 406.0, "y": 453, "w": 56.0, "h": 17, "kind": "seq", "fill": "mid", "rx": 3},
+  {"type": "box", "x": 470.0, "y": 436, "w": 280.0, "h": 34, "kind": "seq", "fill": "mid", "rx": 3}
  ],
  "texts": [
   {"x": 150, "y": 18, "text": {"en": "one step, a 16th", "uk": "один крок, шістнадцята", "ru": "один шаг, шестнадцатая"}, "bold": true},
@@ -56,7 +60,10 @@
   {"x": 14, "y": 371, "text": "X3", "bold": true, "size": 19},
   {"x": 830, "y": 371, "text": "DURATION 2"},
   {"x": 150, "y": 406, "text": {"en": "X3 on a step two long: a triplet.", "uk": "X3 на кроці завдовжки у два: тріоль.", "ru": "X3 на шаге длиной в два: триоль."}},
-  {"x": 14, "y": 440, "text": {"en": "All hits of a step have its velocity and its locks. With the arp on a step plays once.", "uk": "Усі удари кроку мають його силу й локи. З увімкненим арпеджіатором крок грає один раз.", "ru": "У всех ударов шага его сила и локи. С включённым арпеджиатором шаг играет один раз."}}
+  {"x": 14, "y": 453, "text": "FLAM", "bold": true, "size": 19},
+  {"x": 830, "y": 453, "text": {"en": "25 ms before", "uk": "за 25 мс до", "ru": "за 25 мс до"}},
+  {"x": 150, "y": 488, "text": {"en": "FLAM: a hit half as hard, in the end of the step before.", "uk": "FLAM: удар удвічі слабший, наприкінці попереднього кроку.", "ru": "FLAM: удар вдвое слабее, в конце предыдущего шага."}},
+  {"x": 14, "y": 522, "text": {"en": "All hits of X2 to X8 have the step’s velocity, and every hit its locks. With the arp on a step plays once.", "uk": "Усі удари від X2 до X8 мають силу кроку, і всі до одного його локи. З увімкненим арпеджіатором крок грає один раз.", "ru": "У всех ударов от X2 до X8 сила шага, и у каждого его локи. С включённым арпеджиатором шаг играет один раз."}}
  ],
  "legend": false
 }

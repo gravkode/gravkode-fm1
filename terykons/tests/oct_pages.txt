@@ -130,13 +130,13 @@ wait 30
 expect page 5
 tap OCT-
 wait 30
-# ARP's three; a drum track's RANDOM is alone: the octave
+# ARP's four; a drum track's two, RANDOM and EUCLID (1.11; until then RANDOM alone, and OCT the octave)
 tap ARP
 wait 30
 expect page 14
 tap OCT-
 wait 30
-expect page 35
+expect page 42
 tap OCT+
 wait 30
 expect page 14
@@ -149,10 +149,13 @@ wait 30
 expect page 35
 tap OCT+
 wait 30
+expect page 42
+tap OCT+
+wait 30
 expect page 35
-expect octave 1
 tap OCT-
 wait 30
+expect page 42
 expect octave 0
 turn SELECT -4
 wait 30

@@ -33,10 +33,10 @@
    "id": "mix",
    "do": ["SEL = PAGE MIXER, 1 OF 5", "K1 -30 = VOL S2 70", "SELECT +4 = D2 SNARE", "K1 -35 = VOL D2 65", "SELECT +1 = D3 HI-HAT", "K1 -50 = VOL D3 50", "FX = PAGE HALL, 1 OF 6", "FX = PAGE TAPE, 2 OF 6", "FX = PAGE ECHO, 3 OF 6", "FX = PAGE MASTER, 4 OF 6", "K1 +40 = DRIVE 40", "K4 +22 = GAIN +11 DB", "PLAY = PLAY"]
   },
-  {"id": "hats", "do": ["SEQ = PAGE SEQ, 1 OF 4", "[W3 EDIT] K2 +1 = RATCHET X2", "[W7 EDIT] K2 +2 = RATCHET X3", "wait 2 bars", "[W7] K3 +1 = DURATION 2", "shot 1500"]},
+  {"id": "hats", "do": ["SEQ = PAGE SEQ, 1 OF 4", "[W3 EDIT] K2 +2 = RATCHET X2", "[W7 EDIT] K2 +3 = RATCHET X3", "wait 2 bars", "[W7] K3 +1 = DURATION 2", "shot 1500"]},
   {
    "id": "roll",
-   "do": ["B6 = D2 SNARE", "W13 W15 = STEP 15 G3", "[W13] K2 -40 = VELOCITY 60", "[W13] K3 +1 = DURATION 2", "[W13 EDIT] K2 +2 = RATCHET X3", "[W15] K3 +1 = DURATION 2", "[W15 EDIT] K2 +3 = RATCHET X4"]
+   "do": ["B6 = D2 SNARE", "W13 W15 = STEP 15 G3", "[W13] K2 -40 = VELOCITY 60", "[W13] K3 +1 = DURATION 2", "[W13 EDIT] K2 +3 = RATCHET X3", "[W15] K3 +1 = DURATION 2", "[W15 EDIT] K2 +4 = RATCHET X4"]
   },
   {"id": "cond", "do": ["[W13] ALGORITHM +9 = COND 4:4", "[W15] ALGORITHM +9 = COND 4:4", "shot", "wait 4 bars"]},
   {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
@@ -49,7 +49,7 @@
   {"after": "roll", "do": ["W14 = STEP 14 G3", "W14 = STEP 14 OFF"]},
   {"after": "save", "do": ["W15 = STEP 15 OFF", "[W13] K3 +2 = DURATION 4", "[W13 EDIT] K2 +2 = RATCHET X6"]},
   {"after": "save", "do": ["[W15 EDIT] K2 +2 = RATCHET X8"]},
-  {"after": "save", "do": ["B2 = S2 6-OP FM 1", "[W7 EDIT] K2 +3 = RATCHET X4"]}
+  {"after": "save", "do": ["B2 = S2 6-OP FM 1", "[W7 EDIT] K2 +4 = RATCHET X4"]}
  ],
  "text": {
   "uk": {

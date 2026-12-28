@@ -867,6 +867,18 @@ press HOME
 tap SEQ
 release HOME
 wait 100
+# EUCLID (1.11), the same track's
+tap ARP
+wait 30
+expect page 42
+turn K1 7
+turn K4 40
+wait 1500
+shot screen-euclid.png
+press HOME
+tap SEQ
+release HOME
+wait 100
 # and D4 on the grid: a step held, then EDIT: its MICRO, RATCHET, COND, SLIDE; three more steps with theirs
 turn SELECT 6
 wait 1500
@@ -876,7 +888,7 @@ expect page 8
 key 26 down 100 0
 wait 30
 press EDIT
-turn K2 2
+turn K2 3
 release EDIT
 key 26 up
 wait 30
@@ -892,7 +904,7 @@ wait 30
 press EDIT
 wait 100
 turn K1 25
-turn K2 3
+turn K2 4
 turn K3 1
 wait 1500
 shot screen-micro.png

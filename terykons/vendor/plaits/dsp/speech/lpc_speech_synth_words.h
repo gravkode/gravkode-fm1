@@ -42,6 +42,7 @@ extern const uint8_t bank_2[1552];
 extern const uint8_t bank_3[2524];
 extern const uint8_t bank_4[4802];
 extern const uint8_t bank_5[601];
+extern const uint8_t* bank_4_at;   // (Terykons 1.11) where bank_4 is
 
 extern const LPCSpeechSynthWordBankData word_banks_[LPC_SPEECH_SYNTH_NUM_ALL_BANKS];
 

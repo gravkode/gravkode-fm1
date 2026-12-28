@@ -18,7 +18,7 @@
   {"id": "filter", "do": ["[EDIT] SELECT +3 = PAGE FILTER, 4 OF 9", "K1 -60 = CUTOFF 311", "K2 +55 = RESONANCE 55", "K3 +4 = TYPE ACID", "[EDIT] SELECT +1 = PAGE FLT MOD, 5 OF 9", "K1 +35 = ENV AMT +35", "ENV = PAGE ENV, 1 OF 2", "K2 -15 = DECAY 700", "K4 -30 = SUSTAIN 40", "wait 2 bars"]},
   {"id": "accents", "do": ["[EDIT] SELECT +1 = PAGE CHARACTER, 6 OF 9", "K1 +70 = DRIVE 70", "K2 +1 = TYPE TUBE", "[EDIT] SELECT -1 = PAGE FLT MOD, 5 OF 9", "K3 +15 = VEL 30", "SEQ = PAGE SEQ, 1 OF 4", "[W5] K2 +27 = VELOCITY 127", "[W12] K2 +27 = VELOCITY 127", "[W6] K3 +1 = DURATION 2", "wait 2 bars"]},
   {"id": "offbeat", "do": ["HOME SELECT +1 = S2 VA VCF", "OCT- = OCTAVE -1", "OCT- = OCTAVE -2", "PRESET +4 = PRESET C MAIORSK", "W1 SEQ = STEP ON", "W3 W7 W11 W15 = STEP 15 F1", "wait 2 bars"]},
-  {"id": "hats", "do": ["B8 = D4 HI-HAT", "PRESET +10 = PRESET I SIVERSK", "W3 W7 W11 W15 = STEP 15 C4", "B7 = D3 HI-HAT", "PRESET +7 = PRESET I SPIRNE", "W1 W2 W4 W5 W6 W8 W9 W10 W12 W13 W14 W16 = STEP 16 C4", "ARP = PAGE RANDOM, 3 OF 3", "K2 +70 = VELOCITY 70%", "wait 2 bars"]},
+  {"id": "hats", "do": ["B8 = D4 HI-HAT", "PRESET +10 = PRESET I SIVERSK", "W3 W7 W11 W15 = STEP 15 C4", "B7 = D3 HI-HAT", "PRESET +7 = PRESET I SPIRNE", "W1 W2 W4 W5 W6 W8 W9 W10 W12 W13 W14 W16 = STEP 16 C4", "ARP = PAGE RANDOM, 1 OF 2", "K2 +70 = VELOCITY 70%", "wait 2 bars"]},
   {
    "id": "mix",
    "do": ["SEL = PAGE MIXER, 1 OF 5", "K1 -50 = VOL D3 50", "SELECT +1 = D4 HI-HAT", "K1 -45 = VOL D4 55", "SELECT -2 = D2 SNARE", "K1 -30 = VOL D2 70", "SELECT -1 = D1 SYN KICK", "K2 -100 = SEND D1 0%", "SELECT -3 = S2 VA VCF", "K2 -100 = SEND S2 0%", "[FX] SELECT +2 = PAGE ECHO, 3 OF 6", "K1 +30 = AMOUNT 30", "[FX] SELECT +1 = PAGE MASTER, 4 OF 6", "K1 +45 = DRIVE 45", "K4 +22 = GAIN +11 DB"]
@@ -39,7 +39,7 @@
   {"after": "accents", "do": ["[EDIT] SELECT -1 = PAGE FILTER, 4 OF 9", "[EDIT] SELECT +1 = PAGE FLT MOD, 5 OF 9", "K3 -15 = VEL 0"]},
   {"after": "hand", "do": ["K1 -40 = CUTOFF 19"]},
   {"after": "accents", "do": ["[SEQ] W15 = LENGTH 15"]},
-  {"after": "accents", "do": ["[W9 EDIT] K2 +2 = RATCHET X3"]},
+  {"after": "accents", "do": ["[W9 EDIT] K2 +3 = RATCHET X3"]},
   {"after": "accents", "do": ["[EDIT] SELECT -4 = PAGE OSC, 1 OF 9", "K1 +60 = SQUARE 75"]}
  ],
  "text": {

@@ -104,7 +104,7 @@
   },
   "ARP": {
    "doc": "arp",
-   "t": "Der Arpeggiator der Spur und `RANDOM`."
+   "t": "Der Arpeggiator der Spur, die Würfel von `RANDOM` und die Rhythmen von `EUCLID`."
   },
   "SEQ": {
    "doc": "steps",

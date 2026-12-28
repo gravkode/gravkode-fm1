@@ -1,5 +1,5 @@
 # MICRO, RATCHET (1.2): a step held and EDIT with it: K1..K4 the step's own, on every page: MICRO (sooner or later, up to
-# half a 16th), RATCHET (its notes 2, 3, 4, 6 or 8 times over their length), COND, SLIDE. Copied and pasted with the
+# half a 16th), RATCHET (1.11: FLAM, a soft hit just before; its notes 2, 3, 4, 6 or 8 times over their length), COND, SLIDE. Copied and pasted with the
 # step, cleared with its locks. tools/build.py terykons --host, then
 #   terykons/build/host/terykons_host terykons/tests/micro.txt terykons/build/host
 wait 600
@@ -37,7 +37,14 @@ expect micro1 -50
 turn K1 35
 wait 30
 expect micro1 -15
-# RATCHET: 2, 3, 4, 6, 8, no more; the MICRO as it was
+# RATCHET: a flam (16 here), 2, 3, 4, 6, 8, no more; the MICRO as it was
+turn K2 1
+wait 30
+said RATCHET FLAM
+expect ratchet1 16
+expect locks 2
+wait 200
+shot micro-flam.png
 turn K2 1
 wait 30
 said RATCHET X2
@@ -127,7 +134,7 @@ key 7 down 100 0
 wait 30
 press EDIT
 turn K1 10
-turn K2 -3
+turn K2 -4
 release EDIT
 wait 30
 said RATCHET OFF
@@ -167,10 +174,31 @@ key 0 down 100 0
 wait 30
 press EDIT
 turn K1 -20
-turn K2 3
+turn K2 4
 wait 30
 release EDIT
 key 0 up
 wait 30
 expect micro1 -20
 expect ratchet1 4
+# (1.11) its flam, playing: two hits, the soft one first; from the second round on, as nothing comes before the start
+key 0 down 100 0
+wait 30
+press EDIT
+turn K1 20
+turn K2 -3
+wait 30
+said RATCHET FLAM
+release EDIT
+key 0 up
+wait 30
+expect micro1 0
+expect ratchet1 16
+expect locks 1
+shot micro-flam-drum.png
+tap PLAY
+wait 1000
+expect seq_hits 1
+wait 1200
+expect seq_hits 3
+tap PLAY

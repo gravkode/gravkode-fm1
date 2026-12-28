@@ -15,7 +15,7 @@
 
 ---
 
-Поточна версія **1.10.0**: звук у Bluetooth-навушники чи колонку, на новій сторінці **BT AUDIO** в GLO. Він запізнюється на 0,15–0,3 с: щоб слухати. Від 1.9.1 встановлюється просто поверх Skiff і FMini-1. Нове у 1.9: `OCT-` і `OCT+` гортають сторінки меню назад і вперед; октаву вони міняють на HOME, а із затиснутим `EDIT` на будь-якій сторінці. Нове у 1.8: той самий звук, а процесор зайнятий менше. Нове у 1.7: музика в шести стилях, у кожному демо й ціла пісня. На [сайті](https://gravkode.github.io/gravkode-fm1/): посібник у PDF, Academy із шістдесяти уроків, чотири набори музики. Усе збережене завантажується, як раніше. [Що нового](terykons/docs/RELEASE_1.10.0.md)
+Поточна версія **1.11.0**: евклідові ритми на новій сторінці **EUCLID** під ARP, удари, рівно розкладені по доріжці двома поворотами, і **FLAM** у RATCHET кроку, тихий удар просто перед гучним. Нове у 1.10: звук у Bluetooth-навушники чи колонку, на сторінці BT AUDIO в GLO; він запізнюється на 0,15–0,3 с: щоб слухати. Від 1.9.1 встановлюється просто поверх Skiff і FMini-1. Нове у 1.9: `OCT-` і `OCT+` гортають сторінки меню назад і вперед; октаву вони міняють на HOME, а із затиснутим `EDIT` на будь-якій сторінці. Нове у 1.8: той самий звук, а процесор зайнятий менше. Нове у 1.7: музика в шести стилях, у кожному демо й ціла пісня. На [сайті](https://gravkode.github.io/gravkode-fm1/): посібник у PDF, Academy із шістдесяти уроків, чотири набори музики. Усе збережене завантажується, як раніше. [Що нового](terykons/docs/RELEASE_1.11.0.md)
 
 Від 1.6: Ableton Link. FM-1 має спільні темп, долю, старт і стоп з Ableton Live, музичними програмами на телефоні й іншими FM-1: через USB-кабель, твій Wi-Fi або власну мережу. Вмикається в GLO, на сторінці **LINK**; доки не ввімкнеш, його немає. Від версії 1.6 прошивка загалом поширюється за GPL-3.0. [Як це працює](terykons/docs/MANUAL.uk.md#link-glo-ще-раз) · [1.6.0](terykons/docs/RELEASE_1.6.0.md)
 
@@ -48,8 +48,8 @@
   покроковий і живий запис; MIDI clock на вихід і вхід; ноти кожної доріжки на своєму MIDI-каналі (1–8);
   параметр-локи на кроках (у покроковому режимі, на сторінці ручки), з нотою чи без, рухи ручок записуються наживо
   (затиснутий REC); власний звук кроку —
-  будь-який пресет будь-якого рушія (затиснутий крок, PRESET); власні умова, мікрозсув, повтори й ковзання кроку;
-  філи, поки затиснутий SEL; доріжка, змінена навмання (RANDOM).
+  будь-який пресет будь-якого рушія (затиснутий крок, PRESET); власні умова, мікрозсув, повтори чи форшлаг і ковзання
+  кроку; філи, поки затиснутий SEL; доріжка, змінена навмання (RANDOM); рівно розкладені удари, 3 на 8 чи 5 на 16 (EUCLID).
 - **LIVE** (HOME + SEL) для сцени: дві сцени, A і B, та одна ручка, що плавно веде між ними; DJ-фільтр, ручка простору й
   ручка жару; чотири власні макроси, до чотирьох призначень у кожного; чотири групи м'ютів на клавішах.
 - **Арпеджіатор** на кожній синтовій доріжці (ARP): шість режимів, тривалість ноти в темп, 1–4 октави, GATE і HOLD;
@@ -81,7 +81,7 @@
 
 ## Екран і сторінки
 
-<p align="center"><img src="terykons/docs/img/readme-pages.png" width="488" alt="Вісім сторінок, кожна, крім HOME, під вкладками своєї кнопки, відкрита залита: HOME (терикони й шахта вночі), OSC (FOLD, ASYMMETRY, CURVE, LEVEL; перші чотири з восьми вкладок: OSC, SHAPE, FILTER, FLT MOD), MOD (швидкість, глибина й призначення LFO, CUTOFF), ENV (крива; атака, спад, затухання, SUSTAIN), HALL (AMOUNT, TIME, TONE, DIFFUSE), ECHO (AMOUNT, TIME як тривалість ноти, FEEDBACK, HALL), GLO (голоси, velocity, метроном, ідентифікатор; перші з восьми вкладок: GLO, MIDI, USB, BT, LINK) і ARP (драбинка арпеджіатора, MODE, RATE, OCTAVES, GATE)"></p>
+<p align="center"><img src="terykons/docs/img/readme-pages.png" width="488" alt="Вісім сторінок, кожна, крім HOME, під вкладками своєї кнопки, відкрита залита: HOME (терикони й шахта вночі), OSC (FOLD, ASYMMETRY, CURVE, LEVEL; перші чотири з восьми вкладок: OSC, SHAPE, FILTER, FLT MOD), MOD (швидкість, глибина й призначення LFO, CUTOFF), ENV (крива; атака, спад, затухання, SUSTAIN), HALL (AMOUNT, TIME, TONE, DIFFUSE), ECHO (AMOUNT, TIME як тривалість ноти, FEEDBACK, HALL), GLO (голоси, velocity, метроном, ідентифікатор; перші п'ять із дев'яти вкладок: GLO, MIDI, USB, BT, BT AUDIO) і ARP (драбинка арпеджіатора, MODE, RATE, OCTAVES, GATE)"></p>
 
 <p align="center"><img src="terykons/docs/img/readme-icons.png" width="560" alt="Постер рушіїв: неонова іконка кожного рушія у своєму кольорі, з назвою"></p>
 
@@ -125,13 +125,14 @@
 | ARP | ARP | MODE (OFF, UP, DOWN, UP-DOWN, RANDOM, AS PLAYED, CHORD) | RATE (від 1/32 до 1/2, у темп) | OCTAVES (1–4) | GATE |
 | ARP ще раз | ARP 2 | GATE (5–100 %) | HOLD (OFF, ON) | — | RATE |
 | ARP ще раз | RANDOM (на барабанній доріжці — одразу) | NOTES (у барабана HITS) | VELOCITY | SOUND (TIMBRE, MORPH, CUTOFF як локи) | ROLL (інший кидок) |
+| ARP ще раз | EUCLID | HITS (0: доріжка, як була) | STEPS (коло, на яке вони розкладені) | ROTATE | ACCENT (усі, крім першого в колі, тихіші) |
 | SEL | MIXER | VOL (фейдер вибраної доріжки) | SEND (скільки її йде в ефект) | RETURN (AMOUNT ревербу HALL); білі клавіші 1–8 — м'ют доріжок, чорні 1–8 — соло | PAN |
 | SEL ще раз | PAN | PAN: місце вибраної доріжки (від L50 через C до R50) | WIDTH (синтової доріжки) | —; клавіші — м'ют і соло, як у мікшері | VOL |
 | SEL ще раз | FILTER | FILTER вибраної доріжки (по центру OFF; ліворуч LP, зріз униз; праворуч HP, угору) | RESONANCE | —; клавіші — м'ют і соло, як у мікшері | VOL |
 | SEL ще раз | SIDECHAIN | SOURCE | DEPTH | THRESH | RELEASE |
 | SEL ще раз | SC TIME | ATTACK | RELEASE | RATIO | DEPTH |
 | SEQ | SEQ | TEMPO | SWING | LENGTH | SPEED |
-| SEQ, затиснутий крок, потім EDIT | власне кроку | MICRO (від -50 до +50 % шістнадцятої) | RATCHET (OFF, X2, X3, X4, X6, X8) | COND | SLIDE |
+| SEQ, затиснутий крок, потім EDIT | власне кроку | MICRO (від -50 до +50 % шістнадцятої) | RATCHET (OFF, FLAM, X2, X3, X4, X6, X8) | COND | SLIDE |
 | EDIT | 6-OP FM • OP | LEVEL | COARSE | FINE | OP 1–6 |
 
 **6-OP FM** відкривається у QUICK (9 сторінок). Затисни EDIT і поверни K4 вправо для DEEP (18 сторінок) або вліво для QUICK.
@@ -200,7 +201,7 @@ K1 — TIMBRE, K2 — MORPH, K3 — HARMONICS (на екрані — свої н
 для даних) і натисніть Install. На сайті також посібник і Terykons у браузері: грати мишею чи клавіатурою.
 
 З власної збірки: `python3 terykons/site/build.py --out terykons/build/site --pkg
-terykons/build/terykons-1.10.0.fwsc --version 1.10.0`, потім `python3 -m http.server 8080 --directory terykons/build/site`
+terykons/build/terykons-1.11.0.fwsc --version 1.11.0`, потім `python3 -m http.server 8080 --directory terykons/build/site`
 і `http://localhost:8080/install/`.
 
 З тієї ж сторінки можна повернути заводську прошивку M-VAVE. Встановлення — на ваш власний ризик.
@@ -218,7 +219,7 @@ Terykons — застосунок на fm1-base (`base/`, git-підмодуль
 ```bash
 git clone --recursive https://github.com/gravkode/gravkode-fm1
 export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/fw-AC79_AIoT_SDK"
-python3 base/tools/build.py terykons --release 1.10.0  # terykons/build/terykons-1.10.0.fwsc
+python3 base/tools/build.py terykons --release 1.11.0  # terykons/build/terykons-1.11.0.fwsc
 python3 base/tools/build.py terykons --host             # симулятор для тестів:
 python3 terykons/tests/run_all.py                       # усі тести, яким не потрібен FM-1
 python3 base/tools/build.py terykons --web              # емулятор у браузері (Emscripten)

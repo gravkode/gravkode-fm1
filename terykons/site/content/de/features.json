@@ -56,7 +56,7 @@
     },
     {
      "h": "Timing nach deinem Gefühl",
-     "t": "`MICRO` schiebt einen Step um bis zu eine halbe Sechzehntel, `RATCHET` spielt ihn 2, 3, 4, 6 oder 8 Mal."
+     "t": "`MICRO` schiebt einen Step um bis zu eine halbe Sechzehntel, `RATCHET` spielt ihn bis zu 8 Mal oder setzt einen `FLAM`, einen leisen Schlag vor den lauten."
     },
     {
      "h": "Bedingungen und Zufall",
@@ -68,7 +68,7 @@
     },
     {
      "h": "Variationen und Undo",
-     "t": "`RANDOM` ändert Noten, Velocity und Klang so stark, wie du drehst. [[HOME+SEQ]] holt den alten Stand zurück."
+     "t": "`RANDOM` ändert Noten, Velocity und Klang so stark, wie du drehst. `EUCLID` verteilt Schläge gleichmäßig: 3 auf 8, 5 auf 16. [[HOME+SEQ]] holt den alten Stand zurück."
     }
    ]
   },

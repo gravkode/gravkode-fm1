@@ -104,7 +104,7 @@
   },
   "ARP": {
    "doc": "arp",
-   "t": "El arpegiador de la pista y el azar de `RANDOM`."
+   "t": "El arpegiador de la pista, el azar de `RANDOM` y los ritmos de `EUCLID`."
   },
   "SEQ": {
    "doc": "steps",

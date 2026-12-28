@@ -65,7 +65,7 @@
  "tries": [
   {"after": "save", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B5", "W7 W11 W14", "W5 W9 W13"]},
   {"after": "mix", "do": ["SEQ", "[SEQ] K2 +4 = SWING ALL 54%"]},
-  {"after": "hats", "do": ["[W15 EDIT] K2 +2 = RATCHET X3"]},
+  {"after": "hats", "do": ["[W15 EDIT] K2 +3 = RATCHET X3"]},
   {"after": "bell", "do": ["EDIT = PAGE CLICK, 3 OF 4", "EDIT = PAGE OUTPUT, 4 OF 4", "EDIT = PAGE DRUM, 1 OF 4", "K2 +20 = DECAY 90"]},
   {"after": "bass", "do": ["B5 = D1 SYN KICK", "W16 = STEP 16 C2", "[W16] ALGORITHM +9 = COND 4:4"]}
  ],

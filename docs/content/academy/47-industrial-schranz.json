@@ -13,7 +13,7 @@
   },
   {
    "id": "iron",
-   "do": ["B6 = D2 SNARE", "ALGORITHM +1 = ALGO SYN SNARE", "PRESET +7 = PRESET I MARINKA", "W9 = STEP 9 G3", "B8 = D4 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +10 = PRESET I KAMIANKA", "W3 W6 W11 W15 = STEP 15 C4", "B7 = D3 HI-HAT", "PRESET +7 = PRESET I SPIRNE", "W1 W2 W3 W4 W5 W6 W7 W8 W9 W10 W11 W12 W13 W14 W15 W16 = STEP 16 C4", "ARP = PAGE RANDOM, 3 OF 3", "K2 +70 = VELOCITY 70%", "wait 2 bars"]
+   "do": ["B6 = D2 SNARE", "ALGORITHM +1 = ALGO SYN SNARE", "PRESET +7 = PRESET I MARINKA", "W9 = STEP 9 G3", "B8 = D4 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +10 = PRESET I KAMIANKA", "W3 W6 W11 W15 = STEP 15 C4", "B7 = D3 HI-HAT", "PRESET +7 = PRESET I SPIRNE", "W1 W2 W3 W4 W5 W6 W7 W8 W9 W10 W11 W12 W13 W14 W15 W16 = STEP 16 C4", "ARP = PAGE RANDOM, 1 OF 2", "K2 +70 = VELOCITY 70%", "wait 2 bars"]
   },
   {
    "id": "gallop",
@@ -40,7 +40,7 @@
   {"after": "chord", "do": ["K3 -1 = LFO DEST PITCH"]},
   {"after": "pump", "do": ["K1 -5 = SOURCE OFF"]},
   {"after": "straight", "do": ["HOME SELECT -3 = S3 STRING MCH", "[SEQ] W12 = LENGTH 12"]},
-  {"after": "iron", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B6 = D2 SYN SNARE", "[W9 EDIT] K2 +3 = RATCHET X4"]},
+  {"after": "iron", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B6 = D2 SYN SNARE", "[W9 EDIT] K2 +4 = RATCHET X4"]},
   {"after": "straight", "do": ["SEQ = D2 STEPS", "B5 = D1 KICK", "W15 = STEP 15 C2", "[W15 EDIT] K3 +9 = COND 4:4"]}
  ],
  "text": {

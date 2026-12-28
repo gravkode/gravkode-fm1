@@ -48,7 +48,7 @@ A bass pasted into the synth next door, an octave up and quiet, makes two engine
 
 ![With HOME held you see if there is something to bring back](screen:seq-undo)
 
-[[HOME+SEQ]] undoes the last thing that took something out of the pattern or replaced it: a step erased, a paste, locks cleared, a doubling, `RANDOM`, a whole live take, a pattern cleared or pasted. Press again and the change returns: `REDO`. Handy for comparing: before, after, before.
+[[HOME+SEQ]] undoes the last thing that took something out of the pattern or replaced it: a step erased, a paste, locks cleared, a doubling, `RANDOM`, `EUCLID`, a whole live take, a pattern cleared or pasted. Press again and the change returns: `REDO`. Handy for comparing: before, after, before.
 
 What [[HOME+SEQ]] does not hold:
 

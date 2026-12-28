@@ -462,6 +462,10 @@ int app_expect(const char *what, int *got)
         *got = (int)n;
     } else if (!strcmp(what, "fill"))        /* (1.2) a fill on */
         *got = seq.fill;
+    else if (!strcmp(what, "steps_on"))      /* (1.11) the selected track's first 16 steps, a bit each */
+        for (uint32_t i = *got = 0; i < SEQ_PAGE; i++) *got |= TRK.step[i].on << i;
+    else if (!strncmp(what, "euclid", 6))    /* (1.11) EUCLID's HITS, STEPS, ROTATE, ACCENT */
+        *got = (int)euclid_value((uint32_t)atoi(what + 6) & 3u);
     else if (!strncmp(what, "random", 6))    /* (1.2) RANDOM's amounts 0..2, 3 its ROLL */
         *got = what[6] == '3' ? (int)rnd.roll : (int)random_amount((uint32_t)atoi(what + 6));
     else if (!strcmp(what, "track_sum")) {   /* (1.2) the selected track's steps and locks, summed */

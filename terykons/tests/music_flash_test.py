@@ -7,6 +7,8 @@ one bit of it wrong: no demos, DEMOS says to install again, and the rest works.
 (1.10) The 6-OP FM banks, the factory banks and HOME's pictures lie there too (app/beside.c): all there, everything is as
 compiled in; the FM banks missing or wrong, 6-OP FM is silent and WAVESHAPE plays; the sounds missing or wrong, the
 browser has 4 sounds an engine, not 7; either way the FM-1 says to install again.
+(1.11) SPEECH's bank of a synth's words too: read there it sounds as compiled in, sample for sample; missing or wrong,
+SPEECH says the bank before it.
     python3 terykons/tests/music_flash_test.py [OUTDIR]"""
 import subprocess
 import sys
@@ -101,6 +103,21 @@ wait 600
 expect peak_db_min -45
 midi 80 3C 00
 wait 300
+turn ALGO 6
+wait 30
+expect wave 8
+tap EDIT
+wait 100
+turn K3 100
+wait 30
+said BANK SYNTH
+midi 90 3C 64
+wait 10
+peakreset
+wait 600
+expect peak_db_min -45
+midi 80 3C 00
+wait 300
 turn PRESET 1
 wait 30
 expect browser_n {sounds}
@@ -109,6 +126,32 @@ tap HOME
 wait 200
 shot {shot}
 """
+
+# a synth's words on S1 (SPEECH, BANK 100), one after another, recorded
+WORDS = """wait 600
+{beside}
+listen
+power
+wait 900
+turn ALGO 6
+wait 30
+expect wave 8
+tap EDIT
+wait 100
+turn K3 100
+wait 30
+said BANK SYNTH
+turn K2 -100
+wait 30
+said PHONEME ANALOG
+wav {wav}
+""" + """midi 90 3C 64
+wait 900
+midi 80 3C 00
+wait 60
+turn K2 25
+wait 40
+""" * 4
 
 
 def main():
@@ -157,6 +200,20 @@ def main():
         bad = [x for x in r.stdout.splitlines() if "FAIL" in x or "rror" in x]
         print(f"{'FAIL' if r.returncode else 'ok'} beside the image: {name}", *bad, sep="\n    ")
         failed += r.returncode != 0
+    spoken = {}
+    for name, regions in (("compiled in", ""), ("there", beside + "\nmusic_flash 1"),
+                          ("not there", region["fm", 0] + "\nmusic_flash 1"),
+                          ("one bit wrong", region["fm", 0] + "\n" + region["sounds", 1] + "\nmusic_flash 1")):
+        stem = "words_" + name.replace(" ", "_")
+        f = out / f"{stem}.txt"
+        f.write_text(WORDS.format(beside=regions, wav=f"{stem}.wav"))
+        r = subprocess.run([str(HOST), str(f), str(out)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, errors="replace")
+        spoken[name] = (out / f"{stem}.wav").read_bytes()
+        same = spoken[name] == spoken["compiled in"]
+        ok = not r.returncode and same == (name in ("compiled in", "there"))
+        bad = [x for x in r.stdout.splitlines() if "FAIL" in x or "rror" in x]
+        print(f"{'ok' if ok else 'FAIL'} a synth's words: {name}", *bad, sep="\n    ")
+        failed += not ok
     sys.exit(bool(failed))
 
 

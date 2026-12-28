@@ -12,7 +12,7 @@
    "do": ["[HOME] W7 = PATTERN 7", "K1 +10 = TEMPO 130", "SELECT +4 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +7 = PRESET I LYMAN", "EDIT = PAGE DRUM, 1 OF 4", "K1 +4 = TUNE -3", "K2 +15 = DECAY 72", "SEQ = STEP ON", "W1 W5 W9 W13 = STEP 13 C2", "PLAY = PLAY", "B6 = D2 SNARE", "PRESET +7 = PRESET I YALTA", "W5 W13 = STEP 13 G3"]
   },
   {"id": "broken", "do": ["B5 = D1 SYN KICK", "W5 W9 W13 = STEP 13 OFF", "W4 W11 = STEP 11 C2", "W8 = STEP 8 C2", "[W8 EDIT] K3 +2 = COND 2:2", "wait 4 bars", "shot"]},
-  {"id": "hats", "do": ["B7 = D3 HI-HAT", "PRESET +7 = PRESET I SPIRNE", "W1 W3 W5 W7 W8 W9 W11 W13 W15 W16 = STEP 16 C4", "ARP = PAGE RANDOM, 3 OF 3", "K2 +70 = VELOCITY 70%", "wait 2 bars"]},
+  {"id": "hats", "do": ["B7 = D3 HI-HAT", "PRESET +7 = PRESET I SPIRNE", "W1 W3 W5 W7 W8 W9 W11 W13 W15 W16 = STEP 16 C4", "ARP = PAGE RANDOM, 1 OF 2", "K2 +70 = VELOCITY 70%", "wait 2 bars"]},
   {
    "id": "bass",
    "do": ["HOME SELECT -5 = S2 VA VCF", "OCT- = OCTAVE -1", "ALGORITHM +1 = ALGO PHASE DIST", "PRESET +5 = PRESET C SYDOROVE", "W3 SEQ = STEP ON", "W1 W3 W4 W7 W10 W11 W14 W16 = STEP 16 A2", "[W4] K1 +12 = NOTE A3", "[W14] K1 +12 = NOTE A3", "[W11] K1 +3 = NOTE C3", "[W16] K1 -2 = NOTE G2", "wait 2 bars", "shot"]
@@ -32,7 +32,7 @@
   {"after": "broken", "do": ["W9 = STEP 9 C2", "W9 = STEP 9 OFF", "W14 = STEP 14 C2", "[W14 EDIT] K3 +9 = COND 4:4"]},
   {"after": "robot", "do": ["EDIT = PAGE OSC, 1 OF 8", "K2 +100 = PHONEME DEVELOPMENT"]},
   {"after": "robot", "do": ["PRESET +1 = PRESET INIT", "PRESET -1 = PRESET I RAISKE", "EDIT = PAGE OSC, 1 OF 8", "K2 -1 = PHONEME GRAVCODE", "K2 -54 = PHONEME UKRAINE"]},
-  {"after": "master", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B7 = D3 HI-HAT", "[W16 EDIT] K2 +3 = RATCHET X4"]}
+  {"after": "master", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B7 = D3 HI-HAT", "[W16 EDIT] K2 +4 = RATCHET X4"]}
  ],
  "text": {
   "uk": {

@@ -1650,13 +1650,21 @@ const uint8_t bank_5[] = {
   0xab, 0x32, 0xad, 0x80, 0xc2, 0x23, 0x1e
 };
 
+// (Terykons 1.11) bank_4, the synth's words: the simulator's and the browser's as compiled in, an FM-1's in the flash
+// beside the image (app/beside.c); null: not there
+#ifdef PLAT_HOST
+const uint8_t* bank_4_at = bank_4;
+#else
+const uint8_t* bank_4_at;
+#endif
+
 /* extern */
 const LPCSpeechSynthWordBankData word_banks_[] = {
   { bank_0, 1233 },
   { bank_1, 900 },
   { bank_2, 1552 },
   { bank_3, 2524 },
-  { bank_4, 4802 },
+  { 0, 4802 },  // bank_4_at
   { bank_5, 601 },
 };
 

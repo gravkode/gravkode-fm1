@@ -8,7 +8,7 @@
  "from": null,
  "steps": [
   {"id": "drums", "do": ["[HOME] W7 = PATTERN 7", "K1 +5 = TEMPO 125", "[SEQ] K2 +7 = SWING ALL 57%", "SELECT +4 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +5 = PRESET C LYMAN", "SEQ = STEP ON", "W1 W5 W9 W13 = STEP 13 C2", "PLAY = PLAY", "B6 = D2 SNARE", "PRESET +5 = PRESET C YALTA", "W5 W13 = STEP 13 G3"]},
-  {"id": "hats", "do": ["B8 = D4 HI-HAT", "PRESET +8 = PRESET C SIVERSK", "W3 W7 W11 W15 = STEP 15 C4", "B7 = D3 HI-HAT", "PRESET +5 = PRESET C SPIRNE", "W1 W2 W4 W6 W8 W9 W10 W12 W14 W16 = STEP 16 C4", "ARP = PAGE RANDOM, 3 OF 3", "K2 +60 = VELOCITY 60%", "wait 2 bars"]},
+  {"id": "hats", "do": ["B8 = D4 HI-HAT", "PRESET +8 = PRESET C SIVERSK", "W3 W7 W11 W15 = STEP 15 C4", "B7 = D3 HI-HAT", "PRESET +5 = PRESET C SPIRNE", "W1 W2 W4 W6 W8 W9 W10 W12 W14 W16 = STEP 16 C4", "ARP = PAGE RANDOM, 1 OF 2", "K2 +60 = VELOCITY 60%", "wait 2 bars"]},
   {
    "id": "bass",
    "do": ["HOME SELECT -5 = S2 VA VCF", "OCT- = OCTAVE -1", "ALGORITHM +2 = ALGO 6-OP FM 1", "PRESET +5 = PRESET C HRODIVKA", "W2 SEQ = STEP ON", "W3 W7 W8 W11 W14 W16 = STEP 16 G2", "[SEQ] K3 +1 = DOUBLE 32", "OCT+ = PAGE 2", "[W7] K1 +3 = NOTE A#2", "[W11] K1 +5 = NOTE C3", "shot"]
