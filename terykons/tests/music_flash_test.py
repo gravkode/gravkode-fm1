@@ -4,6 +4,9 @@
 factory_music). The simulator, told to read it as an FM-1 does (music_flash 1), with the very bytes the package carries: a
 new FM-1 comes with its six demos, and a song loads whole. With none of it there (an update cut off before its end), or
 one bit of it wrong: no demos, DEMOS says to install again, and the rest works.
+(1.10) The 6-OP FM banks, the factory banks and HOME's pictures lie there too (app/beside.c): all there, everything is as
+compiled in; the FM banks missing or wrong, 6-OP FM is silent and WAVESHAPE plays; the sounds missing or wrong, the
+browser has 4 sounds an engine, not 7; either way the FM-1 says to install again.
     python3 terykons/tests/music_flash_test.py [OUTDIR]"""
 import subprocess
 import sys
@@ -13,14 +16,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 HOST = ROOT / "terykons" / "build" / "host" / "terykons_host"
 PACK = ROOT / "terykons" / "music" / "pack.py"
+BESIDE = ROOT / "terykons" / "tools" / "pack_beside.py"
 
 START = """wait 600
 {data}
+{beside}
 music_flash 1
 demos_new 1
 power
 wait 9000
 expect patterns_used {used}
+tap GLO
+wait 30
 tap GLO
 wait 30
 tap GLO
@@ -64,6 +71,46 @@ expect seq_playing 1
 """
 
 
+# the regions beside the image: S1's engine by ALGO (18: 6-OP FM 1), a note's loudness; the browser's sounds
+SOUNDS = """wait 600
+{beside}
+music_flash 1
+listen
+power
+wait 100
+{told} SOUNDS NOT HERE
+wait 900
+expect beside_gone {gone}
+turn ALGO 17
+wait 30
+expect wave 18
+midi 90 3C 64
+wait 10
+peakreset
+wait 600
+expect {fm}
+midi 80 3C 00
+wait 900
+turn ALGO -17
+wait 30
+expect wave 0
+midi 90 3C 64
+wait 10
+peakreset
+wait 600
+expect peak_db_min -45
+midi 80 3C 00
+wait 300
+turn PRESET 1
+wait 30
+expect browser_n {sounds}
+wait 4000
+tap HOME
+wait 200
+shot {shot}
+"""
+
+
 def main():
     out = Path(sys.argv[1] if len(sys.argv) > 1 else tempfile.mkdtemp())
     out.mkdir(parents=True, exist_ok=True)
@@ -73,15 +120,42 @@ def main():
     assert len(raw) == 24576, len(raw)
     raw[12345] ^= 0x10
     wrong.write_bytes(raw)
+    subprocess.run([sys.executable, str(BESIDE), "check"], check=True)   # (beside_packed.h is what the sources give now)
+    region = {}
+    for part, at in (("fm", "0x93000"), ("sounds", "0xF7000")):
+        for bad in (0, 1):
+            f = out / f"beside_{part}{'_wrong' * bad}.bin"
+            subprocess.run([sys.executable, str(BESIDE), "region", part, str(f)], check=True)
+            if bad:
+                raw = bytearray(f.read_bytes())
+                raw[4321] ^= 0x10
+                f.write_bytes(raw)
+            region[part, bad] = f"data {f} {at}"
+    beside = region["fm", 0] + "\n" + region["sounds", 0]
     failed = 0
     for name, script, data, used in (("there", GOOD, f"data {whole} 0xF1000", 63), ("not there", BAD, "", 0),
                                      ("one bit wrong", BAD, f"data {wrong} 0xF1000", 0)):
         stem = name.replace(" ", "_")
         f = out / f"{stem}.txt"
-        f.write_text(script.format(data=data, used=used, shot=f"{stem}.png"))
+        f.write_text(script.format(data=data, beside=beside, used=used, shot=f"{stem}.png"))
         r = subprocess.run([str(HOST), str(f), str(out)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, errors="replace")
         bad = [x for x in r.stdout.splitlines() if "FAIL" in x or "rror" in x]
         print(f"{'FAIL' if r.returncode else 'ok'} the music {name}", *bad, sep="\n    ")
+        failed += r.returncode != 0
+    loud, quiet, dead = "peak_db_min -45", "peak 0", ""
+    shots = {}
+    for name, fm, sounds in (("all there", region["fm", 0], region["sounds", 0]), ("no FM banks", dead, region["sounds", 0]),
+                             ("a wrong bit in the FM banks", region["fm", 1], region["sounds", 0]),
+                             ("no sounds", region["fm", 0], dead), ("a wrong bit in the sounds", region["fm", 0], region["sounds", 1])):
+        fm_ok, sounds_ok = fm == region["fm", 0], sounds == region["sounds", 0]
+        stem = "beside_" + name.replace(" ", "_")
+        f = out / f"{stem}.txt"
+        f.write_text(SOUNDS.format(beside=fm + "\n" + sounds, told="unsaid" if fm_ok and sounds_ok else "said",
+                                   gone=int(not (fm_ok and sounds_ok)), fm=loud if fm_ok else quiet,
+                                   sounds=168 if sounds_ok else 96, shot=f"{stem}.png"))
+        r = subprocess.run([str(HOST), str(f), str(out)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, errors="replace")
+        bad = [x for x in r.stdout.splitlines() if "FAIL" in x or "rror" in x]
+        print(f"{'FAIL' if r.returncode else 'ok'} beside the image: {name}", *bad, sep="\n    ")
         failed += r.returncode != 0
     sys.exit(bool(failed))
 

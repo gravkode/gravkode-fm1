@@ -24,11 +24,16 @@ void app_ui_init(void)
     palette_set(theme_palette());            /* GLO's SCREEN: the theme chosen (the start set the app's) */
     mono_set();
     pb.open = 0;                             /* no presets' browser at the start */
+    memset(&phones, 0, sizeof phones);       /* (1.10: the simulator's restart) */
     ui.logo = plat_ms() < LOGO_MS;           /* the logo kept a while; else the page at once */
     if (!ui.logo)
         lcd_fill(0, 0, 240, 240, C_BLACK);
     ui.redraw = 1;
     if (preset_import_failed) app_say("PRESET IMPORT FAILED", "REBOOT TO RETRY");
+    if (beside_gone) {                       /* (1.10) the banks and pictures beside the image (beside.c): said past the logo */
+        app_say("SOUNDS NOT HERE", "INSTALL AGAIN");
+        ui.msg_until = plat_ms() + LOGO_MS + 6000u;
+    }
 }
 
 /* what the header, the bottom band and the lists show, changed (DEBUG's numbers, the tempo,

@@ -434,6 +434,7 @@ static APART void presets_import(void)   /* 0.21 bank remains intact; interrupte
 
 void app_init(void)
 {
+    beside_init();
     memset(&perf, 0, sizeof perf);
     perf.knob[1] = 50;
     memset(&pown, 0, sizeof pown);

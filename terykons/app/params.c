@@ -289,6 +289,7 @@ static void sound_tab_name(uint32_t i, char *title)
 static const uint8_t TABS_GLO[] = {PAGE_GLO, PAGE_MIDI, PAGE_USB,
 #if FM1B_BLE
                                    PAGE_BLE,     /* (0.63; a build without Bluetooth: no page) */
+                                   PAGE_BT_AUDIO,   /* (1.10) */
 #endif
                                    PAGE_LINK,    /* (1.6) */
                                    PAGE_SCREEN, PAGE_DEMOS, PAGE_DEBUG};

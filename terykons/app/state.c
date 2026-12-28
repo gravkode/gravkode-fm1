@@ -255,7 +255,7 @@ typedef struct {
     uint8_t value[GRAV_CONTROL_BYTES];
 } algo_kept_t;
 static uint8_t drum_memory[SYNTH_D_TRACKS][6][4];  /* SHAPE and a valid bit per model */
-static algo_kept_t algo_kept[SYNTH_TRACKS][ALGO_KEPT];
+static algo_kept_t algo_kept[SYNTH_TRACKS][ALGO_KEPT] PLAT_POOL;   /* (1.10: in the pool, as own.c's pown) */
 /* a chain: HOME held, white keys one after another: the patterns in that order, round (0.41.1: each once, a
  * key again not added; stopping ends it). pos: the one playing (-1: the first, still queued); turns: the sequencer's
  * pattern ends seen; build: the keys while HOME is held (two or more make the chain when it is let go) */
@@ -348,7 +348,8 @@ enum {
     PAGE_PATTERN,                        /* (1.3) HOME a third time: what of its sound is the pattern's own */
     PAGE_GLUE, PAGE_EQ,                  /* (1.4) FX 5 and 6: the master bus, a compressor and three bands */
     PAGE_SONG,                           /* (1.5) HOME a fourth time: the song's rows (song.c) */
-    PAGE_LINK,                           /* (1.6) GLO again, after BT: Ableton Link (link.c) */
+    PAGE_LINK,                           /* (1.6) GLO again, after BT AUDIO: Ableton Link (link.c) */
+    PAGE_BT_AUDIO,                       /* (1.10) GLO again, after BT: the sound to headphones (bt_audio.c) */
     PAGE_N
 };
 #define IS_PERF(p) ((p) == PAGE_LIVE || (p) == PAGE_MAP)
@@ -377,7 +378,7 @@ static const char *const PAGE_NAME[PAGE_N] = {"OSC", "MOD", "ENV", "GLO", "HALL"
                                               "ARP 2", "TEMPO", "MIDI", "USB", "PAN", "FILTER",
                                               "FLT MOD", "FILTER", "DEMOS", "ENV 2", "CLICK", "BT", "MASTER",
                                               "SIDECHAIN", "SC TIME", "CHARACTER", "SUB", "UNISON", "LIVE", "MAP", "RANDOM", "PATTERN",
-                                              "GLUE", "EQ", "SONG", "LINK"};
+                                              "GLUE", "EQ", "SONG", "LINK", "BT AUDIO"};
 static const char *page_name(uint32_t page);
 static uint32_t engine_shown(void);          /* (sound.c) */
 static const char *drum_k3(uint32_t engine)   /* (0.61) a drum's CLICK page's K3, its third OSC byte: a snare's BODY,

@@ -44,6 +44,7 @@ static void frame(void)
     files_poll(now);
     speak();
     bt_changes();                              /* (0.63: Bluetooth's link as it changes) */
+    phones_changes();                          /* (1.10: the headphones') */
     midi_ports();                              /* (1.6.1: a computer gone: its notes let go) */
     link_changes();                            /* (1.6: Ableton Link's) */
     frame_changes(now, pct);

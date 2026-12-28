@@ -34,6 +34,7 @@ enum { PART_SOUND, PART_MIXER, PART_EFFECT, PART_TEMPO, PARTS, PART_MASTER = PAR
 #include "app/performance.c"
 #include "app/render.c"
 #include "app/demos.c"
+#include "app/beside.c"                  /* (1.10) banks and pictures in the flash beside the image */
 #include "app/ui.c"
 #include "app/own.c"                     /* (1.3) a pattern's own sounds and mixer */
 #include "app/settings.c"
@@ -54,6 +55,7 @@ enum { PART_SOUND, PART_MIXER, PART_EFFECT, PART_TEMPO, PARTS, PART_MASTER = PAR
 #include "app/mixer.c"
 #include "app/song.c"                    /* (1.5) the song: rows of patterns */
 #include "app/link.c"                    /* (1.6) Wi-Fi and Ableton Link */
+#include "app/bt_audio.c"                /* (1.10) the sound to Bluetooth headphones */
 #include "app/bus.c"                     /* (1.4) FX's GLUE and EQ */
 #include "app/live_controls.c"
 #include "app/keys.c"

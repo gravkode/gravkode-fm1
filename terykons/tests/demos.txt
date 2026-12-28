@@ -23,9 +23,11 @@ wait 30
 tap GLO
 wait 30
 tap GLO
+wait 30
+tap GLO
 wait 100
 expect page 23
-said PAGE DEMOS, 7 OF 8
+said PAGE DEMOS, 8 OF 9
 shot demos-empty.png
 # K1: all of them, into 1..6; the one playing (1) is TECHNO at once, as saved, its tempo the song's; the undo kept is
 # gone (its room)

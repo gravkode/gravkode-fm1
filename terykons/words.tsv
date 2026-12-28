@@ -31,3 +31,4 @@ ENV AMT	envelope amount
 LP	low pass
 BP	band pass
 HP	high pass
+BT AUDIO	bluetooth audio

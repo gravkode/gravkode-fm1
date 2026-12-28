@@ -19,6 +19,8 @@ tap GLO
 wait 30
 tap GLO
 wait 30
+tap GLO
+wait 30
 expect page 12
 listen
 wait 400

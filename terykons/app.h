@@ -56,6 +56,7 @@ int app_sysex(const uint8_t *p, uint32_t n);
 #define APP_BLE_STORE
 #define APP_BLE_AT_BOOT (app_ble_on())
 int app_ble_on(void);
+#define APP_BTA_KEPT                     /* (1.10) Bluetooth audio's block (app/bt_audio.c) has the radio engine's table in it */
 
 /* (1.6) Wi-Fi and Ableton Link (fm1.toml wifi, link, wifi_ap, usb_net): the networks kept and the mode are app/link.c's
  * record, in two sectors of its own (LINK_REC_LO), not a store object (none left) */

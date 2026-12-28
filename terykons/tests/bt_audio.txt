@@ -1,0 +1,197 @@
+# (1.10) Bluetooth audio: GLO's BT AUDIO, after BT. Off as it comes. K1 right: on, a search, as no device is remembered;
+# K2 picks, K3 right connects, left lets go; not connected, left twice forgets. A remembered device is called as K1 turns
+# it on. Bluetooth MIDI stays off by itself. While it is on, ECHO's line is shorter (its end is the radio's buffers).
+# Off at every start.
+#   tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/bt_audio.txt terykons/build/host
+wait 600
+listen
+expect phones_lent 0
+expect bta 0
+tap GLO
+wait 30
+tap GLO
+wait 30
+tap GLO
+wait 30
+tap GLO
+wait 30
+tap GLO
+wait 30
+expect page 41
+expect tab 4
+said PAGE BT AUDIO, 5 OF 9
+shot bta-off.png
+# off: K2, K3 do nothing, and say so; K1 left: off as it is
+turn K2 1
+wait 30
+said BT AUDIO K1 RIGHT FIRST
+turn K3 1
+wait 30
+said BT AUDIO K1 RIGHT FIRST
+turn K1 -1
+wait 30
+said BT AUDIO OFF
+expect phones_lent 0
+expect dirty 0
+# on: the search, both devices found; Bluetooth MIDI is still off, and nothing is to save
+bta add ONE
+bta add TWO
+turn K1 1
+wait 30
+said BT AUDIO ON
+expect phones_lent 1
+expect ble_on 0
+expect dirty 0
+expect bta 1
+expect phones_rows 1
+shot bta-search.png
+wait 1100
+said BT AUDIO 2 FOUND
+expect bta 2
+expect phones_rows 3
+shot bta-found.png
+# K2 walks the rows, no further than the search; K3 right on TWO: connected, the first row now
+turn K2 1
+wait 30
+said TWO 2 OF 3
+turn K2 5
+wait 30
+said SEARCH 3 OF 3
+expect phones_pick 2
+turn K2 -1
+wait 30
+expect phones_pick 1
+turn K3 1
+wait 30
+said CONNECTING TWO
+expect bta 4
+expect phones_pick 0
+expect phones_rows 3
+shot bta-connecting.png
+wait 400
+said PLAYS TWO
+expect bta 7
+expect bta_known 1
+shot bta-plays.png
+# K3 right again: nothing (it is connected); SEARCH: not while one is
+turn K3 1
+wait 30
+expect bta 7
+turn K2 2
+wait 30
+turn K3 1
+wait 30
+said BT AUDIO DISCONNECT FIRST
+expect bta 7
+turn K2 -2
+wait 500
+# it goes by itself: said
+bta drop TWO
+wait 60
+said BT AUDIO DISCONNECTED
+expect bta 10
+# called while it is not there: no answer
+turn K3 1
+wait 1200
+said BT AUDIO NO ANSWER
+expect bta 10
+shot bta-noanswer.png
+# back; let go with K3 left: a turn's steps are one, it is not forgotten
+bta add TWO
+turn K3 1
+wait 500
+expect bta 7
+turn K3 -4
+wait 60
+said DISCONNECTED TWO
+expect bta_known 1
+expect bta 10
+# another is connected: both remembered, the last one first
+turn K2 1
+wait 30
+said ONE 2 OF 3
+turn K3 1
+wait 500
+said PLAYS ONE
+expect bta_known 2
+# off: the link ended, ECHO's line back
+turn K1 -1
+wait 100
+said BT AUDIO OFF
+expect bta 0
+expect phones_lent 0
+# on again: the last one called at once
+turn K1 1
+wait 500
+said PLAYS ONE
+expect bta 7
+expect phones_lent 1
+turn K3 -1
+wait 600
+# forgotten: asked, then done; K2 turned between, asked again
+turn K3 -1
+wait 30
+said FORGET? LEFT AGAIN ONE
+expect bta_known 2
+wait 600
+turn K2 1
+turn K2 -1
+turn K3 -1
+wait 600
+expect bta_known 2
+turn K3 -1
+wait 30
+said FORGOTTEN ONE
+expect bta_known 1
+# ECHO long and loud at 1/2 while the line changes hands, playing: no click of the lent buffers in it (ASan's build
+# checks its bounds), and the FM-1 plays on
+turn K1 -1
+wait 200
+tap FX
+wait 30
+tap FX
+wait 30
+tap FX
+wait 30
+expect page 6
+turn K1 60
+turn K2 12
+turn K3 60
+midi 90 3C 64
+wait 700
+tap GLO
+wait 30
+expect page 41
+turn K1 1
+wait 1500
+expect bta 7
+expect phones_lent 1
+turn K1 -1
+wait 700
+expect phones_lent 0
+midi 80 3C 00
+wait 500
+turn K1 1
+wait 1000
+expect bta 7
+# off at every start; the device still remembered
+reboot
+wait 900
+expect bta 0
+expect phones_lent 0
+tap GLO
+wait 30
+tap GLO
+wait 30
+tap GLO
+wait 30
+tap GLO
+wait 30
+tap GLO
+wait 30
+expect page 41
+turn K1 1
+wait 600
+expect bta 7
+expect bta_known 1

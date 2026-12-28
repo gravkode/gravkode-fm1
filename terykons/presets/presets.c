@@ -138,15 +138,23 @@ int preset_put(preset_bank_t *b, uint32_t slot, const preset_t *p)
 #include "three_pack.h"                    /* (0.70) the factory banks packed (three.h as tools/pack_three.py packs it) */
 #include "three_packed.h"
 
+/* (1.10) the packed sounds: the simulator's and the browser's as compiled in, an FM-1's beside the image (app/beside.c) */
+#ifdef PLAT_HOST
+static const uint8_t *three_blob = THREE_BLOB;
+#else
+static const uint8_t *three_blob;
+#endif
+void presets_at(const uint8_t *three) { three_blob = three; }
+
 /* Keep the original factory, user and speech IDs stable in saved locks. A bank's sound, packed (three_unpack) */
 static const uint8_t *bank_sound(uint32_t e, int drum, int id)
 {
-    if (id < PRESET_CLUB || id >= PRESET_END) return 0;
+    if (id < PRESET_CLUB || id >= PRESET_END || !three_blob) return 0;
     const uint16_t *row = THREE_AT[(id - PRESET_CLUB) % 3];
     const int first = id >= PRESET_OPEN ? 30 : drum ? 24 : 0;
     const int end = id >= PRESET_OPEN ? 32 : drum ? 30 : 24;
     for (int i = first; i < end; i++) {
-        const uint8_t *s = THREE_BLOB + row[i];
+        const uint8_t *s = three_blob + row[i];
         if (s[offsetof(preset_t, engine)] == e && s[offsetof(preset_t, drum)] == !!drum) return s;
     }
     return 0;

@@ -10,7 +10,7 @@ expect patterns_used 63
 tap GLO
 wait 60
 press GLO
-turn SELECT 6
+turn SELECT 7
 release GLO
 wait 100
 expect page 23

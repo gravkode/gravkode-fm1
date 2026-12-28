@@ -34,6 +34,8 @@ wait 50
 tap GLO
 wait 50
 tap GLO
+wait 30
+tap GLO
 wait 50
 tap GLO
 wait 50

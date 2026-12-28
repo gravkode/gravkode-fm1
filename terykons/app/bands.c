@@ -484,6 +484,8 @@ static void draw_page(void)
         draw_usb_page();
     else if (active_page == PAGE_BLE)
         draw_bt_page();
+    else if (active_page == PAGE_BT_AUDIO)
+        draw_phones_page();
     else if (active_page == PAGE_LINK)
         draw_link_page();
     else if (active_page == PAGE_DEMOS)

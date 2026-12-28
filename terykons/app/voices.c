@@ -175,7 +175,8 @@ static const char *const PARAM_NAME[PAGE_N][4] = {
     [PAGE_GLUE] = {"GLUE", "ATTACK", "RELEASE", "MIX"},   /* (1.4) */
     [PAGE_EQ] = {"LOW", "MID", "HIGH", "MID FREQ"},
     [PAGE_SONG] = {"PATTERN", "REPEAT", "AT END", "MOVE"},   /* (1.5) */
-    [PAGE_LINK] = {"LINK", "OVER", ""}       /* (1.6) */
+    [PAGE_LINK] = {"LINK", "OVER", ""},      /* (1.6) */
+    [PAGE_BT_AUDIO] = {"BT AUDIO", "PICK", "CONNECT"}   /* (1.10) */
 };
 static const char *const MIDI_IN_NAME[2] = {"SELECTED", "CHANNELS"};
 static const char *const CLOCK_NAME[4] = {"OFF", "IN", "OUT", "IN+OUT"};

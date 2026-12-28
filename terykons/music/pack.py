@@ -442,7 +442,7 @@ def saved():
 
 def places():
     """where the package puts them (fm1.toml) is where the app looks (app/demos.c)"""
-    put = re.search(r'^extras = \["\{gen\}/factory_music\.bin@(0x[0-9A-Fa-f]+)"\]', (HERE.parent / "fm1.toml").read_text(), re.M)
+    put = re.search(r'^extras = \["\{gen\}/factory_music\.bin@(0x[0-9A-Fa-f]+)"', (HERE.parent / "fm1.toml").read_text(), re.M)
     look = re.search(r"^#define MUSIC_LO (0x[0-9A-Fa-f]+)u", (HERE.parent / "app" / "demos.c").read_text(), re.M)
     if not put or not look or int(put.group(1), 16) != int(look.group(1), 16):
         raise SystemExit("fm1.toml's extras and app/demos.c's MUSIC_LO: not the same place")

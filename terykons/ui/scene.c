@@ -9,7 +9,6 @@
  * The sky, its stars, moon, sun and clouds: draw_sky.
  * Included by app.c (its canvas, settings and tracks). */
 
-#include "scene_sprites.h"
 
 #define SC_GROUND 124                        /* the horizon (from the scene's top, the page's row 36): the works on it */
 #define SC_BACK 150                          /* the drums' heaps' feet */
@@ -69,7 +68,9 @@ static inline uint32_t sc_px(const scene_sprite_t *s, int32_t x, int32_t y)
 {
     if ((uint32_t)x >= s->w || (uint32_t)y >= s->h)
         return 0;
-    const uint8_t b = s->px[(uint32_t)y * ((s->w + 1u) / 2u) + (uint32_t)x / 2u];
+    if (!scene_art)
+        return 0;                            /* (1.10: not in the flash: app/beside.c) */
+    const uint8_t b = scene_art[s->at + (uint32_t)y * ((s->w + 1u) / 2u) + (uint32_t)x / 2u];
     return x & 1 ? b & 15u : b >> 4;
 }
 static void sc_sprite(const scene_sprite_t *s, int32_t x0, int32_t y0, float n, int house, uint32_t now)

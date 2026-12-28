@@ -104,6 +104,7 @@ int preset_used(const preset_bank_t *b, uint32_t slot);
 int preset_put(preset_bank_t *b, uint32_t slot, const preset_t *p);
 /* IDs: 0..3 factory, 4..67 user slots, -1 custom; (0.64) 68, SPEECH's words. 69..71 Three, 72..74 open hats. Only matching engine AND
  * track kind are browsed. */
+void presets_at(const uint8_t *three);   /* (1.10) where the factory banks lie, packed (three_packed.h THREE_BLOB); 0: none */
 int preset_get(const preset_bank_t *b, uint32_t engine, int drum, int id, preset_t *p);
 /* (0.27) a sound's whole name (a factory one's up to 16), 0 if there is none; its kind, for the browser (a user's:
  * USER), and the kinds' names */

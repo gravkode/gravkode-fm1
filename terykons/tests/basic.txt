@@ -185,6 +185,8 @@ wait 30
 expect page 26
 tap GLO
 wait 30
+tap GLO
+wait 30
 expect page 40
 tap GLO
 wait 30

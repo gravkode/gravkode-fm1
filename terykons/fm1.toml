@@ -34,8 +34,9 @@ ir_pass = "tools/ir_same.py"   # (0.67) inline local Plaits RAM helpers: the che
 # (0.63) the main loop's stack: 4,296 B at its static worst (Bluetooth started from a knob; until 1.6.1 7,156, the older
 # formats' buffers all in app_init's frame), 24,320 B by default. The rest is the SRAM's now. The interrupts' (5,864 B
 # of 7,936, the radio's among them) and the second core's stay as they were. (1.7) 5,272 B at its worst: the effects,
-# should the second core stop answering; a quarter over that kept
-main_stack = 6656
+# should the second core stop answering; a quarter over that kept. (1.10) 6,684 B: pairing with headphones (the P-256
+# key's random numbers, bt/br/bt_ssp.c), 15% over that
+main_stack = 7680
 # (1.7) functions that call themselves, by their sources: an operator envelope's level at the release asks for its level at
 # the gate's end, once; std::sort of a chord's 4 notes never splits (5 or fewer are sorted in place)
 stack_bounds = ["_ZN6plaits2fm8EnvelopeILi4ELb0EE14RenderAtSampleEff=2", "_ZN6plaits2fm8EnvelopeILi4ELb1EE14RenderAtSampleEff=2",
@@ -74,8 +75,11 @@ o2 = [
 os = ["presets/presets.c", "presets/store.c", "seq/bank.c", "ble/rec.c"]
 # (1.8) the factory music beside the image, 21 KB of it back: the update loader writes it into sectors nothing else had
 # (app/demos.c MUSIC_LO; music/pack.py makes it from app/factory_bits.h)
-gen = ["music/pack.py region {gen}/factory_music.bin"]
-extras = ["{gen}/factory_music.bin@0xF1000"]
+# (1.10) the 6-OP FM banks, the factory banks and HOME's pictures too, 24 KB (app/beside.c, tools/pack_beside.py): Bluetooth
+# audio took the image's room
+gen = ["music/pack.py region {gen}/factory_music.bin", "tools/pack_beside.py region fm {gen}/beside_fm.bin",
+       "tools/pack_beside.py region sounds {gen}/beside_sounds.bin"]
+extras = ["{gen}/factory_music.bin@0xF1000", "{gen}/beside_fm.bin@0x93000", "{gen}/beside_sounds.bin@0xF7000"]
 
 # TEST: stmlib's portable code instead of its ARM assembly; M_PI: newlib leaves it out in strict C++;
 # _LIBCPP_DISABLE_EXTERN_TEMPLATE: no libc++ library is linked (none on the FM-1, and the host links C), so the
@@ -91,10 +95,13 @@ words = "words.tsv"
 # shrink them more, at about three times the instructions a glyph: not while the flash has room)
 font_trim = true
 # (0.63) Bluetooth MIDI with a computer or a phone, on fm1-base's own stack: nothing of JieLi's radio libraries is
-# linked (the build checks). Off until GLO's BT turns it on (app/ble.c). No pairing, no devices, no audio: each asks
-# for more of the RAM and the interrupts' stack
+# linked (the build checks). Off until GLO's BT turns it on (app/ble.c). No pairing, no devices: each asks for more of
+# the RAM and the interrupts' stack
 ble = true
 ble_stack = "own"
+bt_audio = true                # (1.10) the sound to Bluetooth headphones or a speaker (app/bt_audio.c)
+bt_audio_mem = "app"           #   its buffers lent by ECHO's line while it is on: 25 KB of RAM only then
+bt_audio_sim = true            #   and the simulator's stand-in for them (tests/bt_audio.txt)
 ble_diag = false               # (1.6.1) the radio developers' counters and rings left out: 2.4 KB of SRAM, 2.6 KB of flash
 wifi = true                    # (1.6) Wi-Fi on fm1-base's own stack, beside Bluetooth (wifi/): Ableton Link on a network
 wifi_stack = "own"             #   joined (the networks given from the site over USB), its record app/link.c's

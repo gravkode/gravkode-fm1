@@ -43,7 +43,8 @@ const float kQuietPeak = 1.0e-5f;         // the tails under this...
 const uint32_t kQuietSamples = 22050;     // ...for half a second: off
 
 uint16_t reverb_buffer[grav::Reverb::kSamples] GRAV_POOL;
-int16_t echo_buffer[kEchoSize] GRAV_POOL;
+alignas(4) int16_t echo_buffer[kEchoSize] GRAV_POOL;
+int32_t echo_size = kEchoSize;            // (1.10) of it ECHO's: its end lent while Bluetooth audio is on (grav_fx_echo_lend)
 
 // built in place: the FM-1 runs no C++ static constructors
 alignas(grav::Reverb) char reverb_storage[sizeof(grav::Reverb)];
@@ -86,7 +87,7 @@ inline __attribute__((always_inline)) float media(float x, uint8_t quality) {
 }
 
 void echo_start(float delay) {
-  std::memset(echo_buffer, 0, sizeof echo_buffer);
+  std::memset(echo_buffer, 0, size_t(echo_size) * sizeof echo_buffer[0]);
   echo_write = 0;
   echo_lp = echo_hp = 0.0f;
   echo_send = 0.0f;
@@ -120,6 +121,7 @@ struct EchoIn {
 template <bool E, bool H>
 inline __attribute__((always_inline)) void echo_chunk(const EchoIn& c, float* to_hall, beads::FloatFrame* wet, float* sent) {
   const bool clean = c.quality == GRAV_FX_DIGITAL;
+  const int32_t line = echo_size;
   float s = *sent;
   for (size_t i = 0; i < c.size; ++i) {
     const float x = c.in[i];
@@ -130,11 +132,12 @@ inline __attribute__((always_inline)) void echo_chunk(const EchoIn& c, float* to
       // the echoes: read back, then the send and the loop written in
       float read = echo_write - echo_delay;
       if (read < 0.0f) {
-        read += float(kEchoSize);
+        read += float(line);
       }
-      const int32_t ri = static_cast<int32_t>(read);
+      const int32_t ri = static_cast<int32_t>(read);   // (0..line: a sum rounded up to the line itself is its start)
       const float rf = read - float(ri);
-      const float a = echo_buffer[ri % kEchoSize], b = echo_buffer[(ri + 1) % kEchoSize];
+      const int32_t r0 = ri < line ? ri : ri - line, r1 = r0 + 1 < line ? r0 + 1 : 0;
+      const float a = echo_buffer[r0], b = echo_buffer[r1];
       echo = (a + (b - a) * rf) / kEchoScale;
       ONE_POLE(echo_lp, echo, c.loop_lp);
       ONE_POLE(echo_hp, echo_lp, 0.0085f);   // (~60 Hz)
@@ -143,7 +146,7 @@ inline __attribute__((always_inline)) void echo_chunk(const EchoIn& c, float* to
         loop = media(loop, c.quality);
       }
       echo_buffer[echo_write] = static_cast<int16_t>(stmlib::Clip16(static_cast<int32_t>(loop * kEchoScale)));
-      echo_write = echo_write + 1 < kEchoSize ? echo_write + 1 : 0;
+      echo_write = echo_write + 1 < line ? echo_write + 1 : 0;
     }
     // into HALL: the send and the echoes, through the media
     if (H) {
@@ -182,16 +185,29 @@ extern "C" void grav_fx_init(void) {
   tape->Init(kSampleRate);
   tape->set_lp(0.6f);                     // (Beads' at 44.1 kHz)
   running = echo_live = hall_live = false;
+  echo_size = kEchoSize;                  // (the simulator's restart: nothing is lent)
   random_state = 0xBEAD5u;
   echo_delay = 0.0f;
 }
 
 extern "C" float grav_echo_heard(uint32_t i, float bpm) {
   float seconds = grav_echo_seconds(i, bpm);
-  while (seconds * kSampleRate > float(kEchoSize - 4)) {
+  while (seconds * kSampleRate > float(echo_size - 4)) {
     seconds *= 0.5f;
   }
   return seconds;
+}
+
+extern "C" void* grav_fx_echo_lend(uint32_t bytes) {
+  const int32_t samples = static_cast<int32_t>((bytes + 3u) / 4u * 2u);
+  if (samples > kEchoSize / 2) {
+    return 0;
+  }
+  echo_size = kEchoSize - samples;
+  echo_live = false;                      // (its next start clears its line, as long as it is now)
+  echo_quiet = 0;
+  echo_time_was = ~0u;                    // (and fits TIME to it)
+  return samples ? echo_buffer + echo_size : 0;
 }
 
 extern "C" void grav_fx_meters(float* in, float* hall) {

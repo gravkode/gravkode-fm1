@@ -791,7 +791,7 @@ static void pattern_stage(void)
         return;
     /* Keep flash reads out of the audio interrupt at the loop boundary.
      * The interrupt only consumes this buffer while next_ready is set. */
-    static seq_pattern_t staged;
+    static seq_pattern_t staged PLAT_POOL;    /* (1.10: in the pool: the Wi-Fi's receive buffers must lie under 0x01C20000) */
     const seq_pattern_t *src = bank_pattern(&bank, seq.next);
     if (src) memcpy(&staged, src, sizeof staged);
     const own_rec_t *const its = pown_load(seq.next);

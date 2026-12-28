@@ -136,7 +136,11 @@ __attribute__((noinline)) void SixOpEngine::Patches(
     for (int i = 0; i < kNumSixOpVoices; ++i)
       if (e->voice_[i].patch() == &e->custom_patch_) e->voice_[i].RefreshPatch();
   } else {
-    e->patches_[patch_index].Unpack(e->bank_ + patch_index * fm::Patch::SYX_SIZE);
+    if (e->bank_) {
+      e->patches_[patch_index].Unpack(e->bank_ + patch_index * fm::Patch::SYX_SIZE);
+    } else {
+      e->patches_[patch_index] = fm::Patch();   // (Terykons 1.10: the banks are not in the flash: silent)
+    }
     e->loaded_ |= 1u << patch_index;
   }
 }

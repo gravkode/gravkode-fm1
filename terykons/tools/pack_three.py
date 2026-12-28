@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: MPL-2.0
 # Copyright (C) 2026 Kostiantyn Odynets
 """Write presets/three_packed.h, the factory banks as the firmware keeps them (presets/three_pack.h), from
-presets/three.h: python3 terykons/tools/pack_three.py after every change to three.h.
+presets/three.h: python3 terykons/tools/pack_three.py after every change to three.h, then pack_beside.py write
+(1.10: the packed banks lie beside the image, with their CRC in app/beside_packed.h).
 
 The packing is done by a small C program compiled with the computer's compiler (CC, or cc) against the app's own
 headers, so three.h is read as the firmware reads it. The program unpacks every sound again with three_pack.h's

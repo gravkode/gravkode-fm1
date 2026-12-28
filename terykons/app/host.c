@@ -277,6 +277,14 @@ int app_expect(const char *what, int *got)
         *got = set.ble == BLE_SET_ON;
     else if (!strcmp(what, "ble_is"))        /* its link: 0 off, 1 starting, 2 waiting, 3 linked, 4 connected, 5 failed */
         *got = (int)bt_link();
+    else if (!strcmp(what, "beside_gone"))   /* (1.10) a region beside the image missing or wrong (beside.c) */
+        *got = beside_gone;
+    else if (!strcmp(what, "phones_pick"))   /* (1.10) GLO's BT AUDIO: K2's row; the rows; ECHO's end lent */
+        *got = phones.pick;
+    else if (!strcmp(what, "phones_rows"))
+        *got = (int)phones_rows();
+    else if (!strcmp(what, "phones_lent"))
+        *got = phones.lent != 0;
     else if (!strcmp(what, "clip_from"))
         *got = clip_from;
     else if (!strcmp(what, "pattern_next"))

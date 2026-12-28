@@ -61,44 +61,54 @@ struct Info {
   float gain;                       // its level among the others: measured in the host simulator at the defaults
                                     // (TIMBRE 65, MORPH 50, HARMONICS 75, C4 at velocity 100), the RMS while held
                                     // brought to about -34 dB, the first three's (kept at 1); a drum by its peak
-  const uint8_t* user_data;         // the 6-op FM's patch bank
   const char* knob[3];              // its K1..K3 (Plaits' TIMBRE, MORPH, HARMONICS), by what each does (0.21)
 };
 
 // By engine_id. Constant data only: the FM-1 runs no C++ static constructors, so nothing here may need one.
 const Info info[] = {
-  /* WAVESHAPING      */ { "WAVESHAPE",  FREE,  false, 1.0f,  nullptr, {"FOLD", "ASYMMETRY", "CURVE"} },
-  /* FM               */ { "FM 2-OP",    FREE,  false, 1.0f,  nullptr, {"INDEX", "FEEDBACK", "RATIO"} },
-  /* VIRTUAL_ANALOG   */ { "ANALOG",     FREE,  false, 1.0f,  nullptr, {"SQUARE", "SAW", "DETUNE"} },
-  /* MODAL            */ { "MODAL",      BOWED, false, 0.16f, nullptr, {"EXCITE", "DECAY", "MATERIAL"} },
-  /* GRAIN            */ { "GRAIN",      FREE,  false, 1.75f, nullptr, {"FORMANT", "WIDTH", "RATIO"} },
-  /* ADDITIVE         */ { "ADDITIVE",   FREE,  false, 1.55f, nullptr, {"PEAK", "SHAPE", "BUMPS"} },
-  /* WAVETABLE        */ { "WAVETABLE",  FREE,  false, 1.7f,  nullptr, {"ROW", "COLUMN", "BANK"} },
-  /* CHORDS           */ { "CHORDS",     FREE,  false, 1.0f,  nullptr, {"INVERSION", "WAVE", "CHORD"} },
-  /* SPEECH           */ { "SPEECH",     GATE,  false, 2.0f,  nullptr, {"SPECIES", "PHONEME", "BANK"} },
-  /* SWARM            */ { "SWARM",      FREE,  false, 4.5f,  nullptr, {"DENSITY", "LENGTH", "RANDOM"} },
-  /* NOISE            */ { "NOISE",      FREE,  false, 0.72f, nullptr, {"CLOCK", "RESONANCE", "FILTER"} },
-  /* PARTICLE         */ { "PARTICLE",   GATE,  false, 3.0f,  nullptr, {"DENSITY", "FILTER", "RANDOM"} },
-  /* STRING           */ { "STRING",     BOWED, false, 0.62f, nullptr, {"EXCITE", "DECAY", "MATERIAL"} },
-  /* BASS_DRUM        */ { "KICK",       GATE,  true,  2.5f,  nullptr, {"TONE", "DECAY", "PUNCH"} },
-  /* SNARE_DRUM       */ { "SNARE",      GATE,  true,  1.5f,  nullptr, {"TONE", "DECAY", "SNAPPY"} },
-  /* HI_HAT           */ { "HI-HAT",     GATE,  true,  2.2f,  nullptr, {"TONE", "DECAY", "NOISE"} },
-  /* VA_VCF           */ { "VA VCF",     FREE,  false, 0.85f, nullptr, {"CUTOFF", "WAVE", "RESONANCE"} },
-  /* PHASE_DISTORTION */ { "PHASE DIST", FREE,  false, 0.73f, nullptr, {"AMOUNT", "ASYMMETRY", "FREQUENCY"} },
+  /* WAVESHAPING      */ { "WAVESHAPE",  FREE,  false, 1.0f,  {"FOLD", "ASYMMETRY", "CURVE"} },
+  /* FM               */ { "FM 2-OP",    FREE,  false, 1.0f,  {"INDEX", "FEEDBACK", "RATIO"} },
+  /* VIRTUAL_ANALOG   */ { "ANALOG",     FREE,  false, 1.0f,  {"SQUARE", "SAW", "DETUNE"} },
+  /* MODAL            */ { "MODAL",      BOWED, false, 0.16f, {"EXCITE", "DECAY", "MATERIAL"} },
+  /* GRAIN            */ { "GRAIN",      FREE,  false, 1.75f, {"FORMANT", "WIDTH", "RATIO"} },
+  /* ADDITIVE         */ { "ADDITIVE",   FREE,  false, 1.55f, {"PEAK", "SHAPE", "BUMPS"} },
+  /* WAVETABLE        */ { "WAVETABLE",  FREE,  false, 1.7f,  {"ROW", "COLUMN", "BANK"} },
+  /* CHORDS           */ { "CHORDS",     FREE,  false, 1.0f,  {"INVERSION", "WAVE", "CHORD"} },
+  /* SPEECH           */ { "SPEECH",     GATE,  false, 2.0f,  {"SPECIES", "PHONEME", "BANK"} },
+  /* SWARM            */ { "SWARM",      FREE,  false, 4.5f,  {"DENSITY", "LENGTH", "RANDOM"} },
+  /* NOISE            */ { "NOISE",      FREE,  false, 0.72f, {"CLOCK", "RESONANCE", "FILTER"} },
+  /* PARTICLE         */ { "PARTICLE",   GATE,  false, 3.0f,  {"DENSITY", "FILTER", "RANDOM"} },
+  /* STRING           */ { "STRING",     BOWED, false, 0.62f, {"EXCITE", "DECAY", "MATERIAL"} },
+  /* BASS_DRUM        */ { "KICK",       GATE,  true,  2.5f,  {"TONE", "DECAY", "PUNCH"} },
+  /* SNARE_DRUM       */ { "SNARE",      GATE,  true,  1.5f,  {"TONE", "DECAY", "SNAPPY"} },
+  /* HI_HAT           */ { "HI-HAT",     GATE,  true,  2.2f,  {"TONE", "DECAY", "NOISE"} },
+  /* VA_VCF           */ { "VA VCF",     FREE,  false, 0.85f, {"CUTOFF", "WAVE", "RESONANCE"} },
+  /* PHASE_DISTORTION */ { "PHASE DIST", FREE,  false, 0.73f, {"AMOUNT", "ASYMMETRY", "FREQUENCY"} },
   // FM operator envelopes shape the patch's timbre; the app's ENV still shapes its final amplitude.
-  /* SIX_OP_1         */ { "6-OP FM 1",  GATE,  false, 1.8f,  plaits::syx_bank_0, {"BRIGHTNESS", "ENVELOPE", "PATCH"} },
-  /* SIX_OP_2         */ { "6-OP FM 2",  GATE,  false, 1.8f,  plaits::syx_bank_1, {"BRIGHTNESS", "ENVELOPE", "PATCH"} },
-  /* SIX_OP_3         */ { "6-OP FM 3",  GATE,  false, 1.8f,  plaits::syx_bank_2, {"BRIGHTNESS", "ENVELOPE", "PATCH"} },
-  /* WAVE_TERRAIN     */ { "TERRAIN",    FREE,  false, 1.65f, nullptr, {"RADIUS", "OFFSET", "TERRAIN"} },
-  /* STRING_MACHINE   */ { "STRING MCH", FREE,  false, 3.3f,  nullptr, {"CHORUS", "WAVE", "CHORD"} },
-  /* CHIPTUNE         */ { "CHIPTUNE",   FREE,  false, 1.0f,  nullptr, {"ARPEGGIO", "PULSE", "CHORD"} },
+  /* SIX_OP_1         */ { "6-OP FM 1",  GATE,  false, 1.8f,  {"BRIGHTNESS", "ENVELOPE", "PATCH"} },
+  /* SIX_OP_2         */ { "6-OP FM 2",  GATE,  false, 1.8f,  {"BRIGHTNESS", "ENVELOPE", "PATCH"} },
+  /* SIX_OP_3         */ { "6-OP FM 3",  GATE,  false, 1.8f,  {"BRIGHTNESS", "ENVELOPE", "PATCH"} },
+  /* WAVE_TERRAIN     */ { "TERRAIN",    FREE,  false, 1.65f, {"RADIUS", "OFFSET", "TERRAIN"} },
+  /* STRING_MACHINE   */ { "STRING MCH", FREE,  false, 3.3f,  {"CHORUS", "WAVE", "CHORD"} },
+  /* CHIPTUNE         */ { "CHIPTUNE",   FREE,  false, 1.0f,  {"ARPEGGIO", "PULSE", "CHORD"} },
   // a drum voice's alone (dsp/grav_drums.h): Plaits' second models, brought to the first ones' peaks (measured at
   // the kit's defaults: C2, G3, C4 at velocity 100)
-  /* SYN_KICK         */ { "SYN KICK",   GATE,  true,  1.62f, nullptr, {"TONE", "DECAY", "PUNCH"} },
-  /* SYN_SNARE        */ { "SYN SNARE",  GATE,  true,  1.84f, nullptr, {"TONE", "DECAY", "SNAPPY"} },
-  /* RING_HAT         */ { "RING HAT",   GATE,  true,  1.21f, nullptr, {"TONE", "DECAY", "NOISE"} },
+  /* SYN_KICK         */ { "SYN KICK",   GATE,  true,  1.62f, {"TONE", "DECAY", "PUNCH"} },
+  /* SYN_SNARE        */ { "SYN SNARE",  GATE,  true,  1.84f, {"TONE", "DECAY", "SNAPPY"} },
+  /* RING_HAT         */ { "RING HAT",   GATE,  true,  1.21f, {"TONE", "DECAY", "NOISE"} },
 };
 static_assert(sizeof(info) / sizeof(info[0]) == GRAV_ENGINE_ALL, "an Info for each engine");
+
+// (1.10) The 6-op FM's three patch banks: the simulator's and the browser's as compiled in, an FM-1's in the flash beside
+// the image (app/beside.c); null: not there, those engines are silent.
+#ifdef PLAT_HOST
+const uint8_t* fm_banks[3] = { plaits::syx_bank_0, plaits::syx_bank_1, plaits::syx_bank_2 };
+#else
+const uint8_t* fm_banks[3];
+#endif
+const uint8_t* fm_bank(uint32_t engine) {
+  return engine >= GRAV_ENGINE_SIX_OP_1 && engine <= GRAV_ENGINE_SIX_OP_3 ? fm_banks[engine - GRAV_ENGINE_SIX_OP_1] : nullptr;
+}
 
 // ALGO's order: Plaits' own, its first sixteen engines, then the eight of its 1.2 firmware.
 const uint8_t order[] = {
@@ -301,7 +311,7 @@ void choose(uint32_t i, uint32_t engine) {
   allocator.ClearOnAllocate();
   v.engine->Init(&allocator);
   v.ram_used = v.ram_size - allocator.free();
-  v.engine->LoadUserData(info[engine].user_data);
+  v.engine->LoadUserData(fm_bank(engine));
   v.engine->Reset();
   if (engine == GRAV_ENGINE_WAVETABLE) {
     // WAVETABLE built afresh starts its pitch at A0 (its gain is 1 / pitch) and its differentiator empty: its first
@@ -622,6 +632,10 @@ extern "C" uint32_t grav_engine_cost(uint32_t engine) {
   return engine < GRAV_ENGINE_ALL ? ENGINE_COST[engine] : 0u;
 }
 
+extern "C" void grav_fm_at(const uint8_t* banks) {
+  for (uint32_t i = 0; i < 3; ++i) fm_banks[i] = banks ? banks + i * 32 * plaits::fm::Patch::SYX_SIZE : nullptr;
+}
+
 /* (0.62) a 6-OP engine's patch at HARMONICS (0..100), by its name (10 letters at most, upper case; a run of spaces
  * one, those after it gone) */
 extern "C" void grav_fm_patch_name(uint32_t engine, uint32_t harmonics, char name[11]) {
@@ -629,8 +643,10 @@ extern "C" void grav_fm_patch_name(uint32_t engine, uint32_t harmonics, char nam
   if (engine < GRAV_ENGINE_SIX_OP_1 || engine > GRAV_ENGINE_SIX_OP_3) return;
   uint32_t index = harmonics * 3264u / 10000u;
   if (index > 31) index = 31;
+  const uint8_t* const bank = fm_bank(engine);
+  if (!bank) return;
   plaits::fm::Patch patch;
-  patch.Unpack(info[engine].user_data + index * plaits::fm::Patch::SYX_SIZE);
+  patch.Unpack(bank + index * plaits::fm::Patch::SYX_SIZE);
   int n = 0, end = 0;
   for (int i = 0; i < 10; ++i) {
     char c = static_cast<char>(patch.name[i]);
@@ -646,7 +662,8 @@ extern "C" void grav_fm_patch(uint32_t engine, uint32_t harmonics, uint8_t raw[G
   if (engine < GRAV_ENGINE_SIX_OP_1 || engine > GRAV_ENGINE_SIX_OP_3) return;
   uint32_t index = harmonics * 3264u / 10000u;
   if (index > 31) index = 31;
-  plaits::fm::Patch patch;
-  patch.Unpack(info[engine].user_data + index * plaits::fm::Patch::SYX_SIZE);
+  plaits::fm::Patch patch = {};
+  const uint8_t* const bank = fm_bank(engine);
+  if (bank) patch.Unpack(bank + index * plaits::fm::Patch::SYX_SIZE);
   std::memcpy(raw, &patch, sizeof patch);
 }

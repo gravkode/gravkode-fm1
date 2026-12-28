@@ -163,7 +163,7 @@ expect page 3
 tap OCT-
 wait 30
 expect page 7
-said PAGE DEBUG, 8 OF 8
+said PAGE DEBUG, 9 OF 9
 tap OCT+
 tap OCT+
 wait 30

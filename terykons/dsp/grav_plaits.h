@@ -98,6 +98,7 @@ uint32_t grav_engine_at(int drum, uint32_t i);
 uint32_t grav_engine_rank(int drum, uint32_t engine);
 uint32_t grav_plaits_ram_used(uint32_t voice);   /* bytes of a voice's RAM its engine's Init took */
 void grav_fm_patch(uint32_t engine, uint32_t harmonics, uint8_t raw[GRAV_CONTROL_BYTES]);
+void grav_fm_at(const uint8_t *banks);   /* (1.10) the 6-op FM's three banks, 3 x 4,096 bytes; 0: not there */
 void grav_fm_patch_name(uint32_t engine, uint32_t harmonics, char name[11]);   /* (0.62) */
 uint32_t grav_engine_cost(uint32_t engine);   /* (0.62) 1 light .. 5 heavy (a guide, the simulator's times) */
 

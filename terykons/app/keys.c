@@ -30,7 +30,7 @@ static uint32_t page_button(uint32_t page)   /* the button that opens a page */
     return IS_PERF(page) || IS_HOME_PAGE(page) ? B_HOME : IS_SOUND_PAGE(page) ? B_EDIT : page == PAGE_MOD ? B_LFO :
            IS_ENV_PAGE(page) ? B_ENV :
            page == PAGE_GLO || page == PAGE_MIDI || page == PAGE_USB || page == PAGE_SCREEN || page == PAGE_DEMOS ||
-           page == PAGE_DEBUG || page == PAGE_BLE || page == PAGE_LINK ? B_GLO :
+           page == PAGE_DEBUG || page == PAGE_BLE || page == PAGE_BT_AUDIO || page == PAGE_LINK ? B_GLO :
            IS_MIXER_PAGE(page) ? B_SEL :
            IS_ARP_PAGE(page) ? B_ARP : B_FX;
 }
@@ -333,7 +333,7 @@ static void page_open(uint32_t k)            /* a page's button: its page (HOME,
         ui.redraw = 1;
         return;
     }
-    if (k == B_GLO)                          /* GLO: GLO; again its next page (MIDI, USB, BT, SCREEN, DEMOS, DEBUG:
+    if (k == B_GLO)                          /* GLO: GLO; again its next page (MIDI, USB, BT, BT AUDIO, LINK, SCREEN, DEMOS, DEBUG:
                                               * its tabs' order), and round */
         for (uint32_t i = 0; i < sizeof TABS_GLO; i++)
             if (TABS_GLO[i] == active_page) {
