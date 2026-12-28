@@ -101,6 +101,7 @@ void grav_fm_patch(uint32_t engine, uint32_t harmonics, uint8_t raw[GRAV_CONTROL
 void grav_words_at(const uint8_t *bank);   /* (1.11) SPEECH's bank of a synth's words, 4,802 bytes; 0: not there */
 void grav_fm_at(const uint8_t *banks);   /* (1.10) the 6-op FM's three banks, 3 x 4,096 bytes; 0: not there */
 void grav_fm_patch_name(uint32_t engine, uint32_t harmonics, char name[11]);   /* (0.62) */
+extern const float *const grav_sine;      /* (1.12) a sine, 512 steps a turn and a quarter more (the pictures' too) */
 uint32_t grav_engine_cost(uint32_t engine);   /* (0.62) 1 light .. 5 heavy (a guide, the simulator's times) */
 
 #ifdef __cplusplus

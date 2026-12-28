@@ -200,6 +200,14 @@ static void knob_page(uint32_t page, uint32_t i, knob_t *k)
             k->frac = KNOB_NONE;
             return;
         }
+        if (page == PAGE_KEYS) {             /* (1.12) grey: ROOT with no SCALE, a CHORD of more notes than VOICES */
+            text_cat(k->value, i == 0u ? pitch_name((int32_t)scale_root()) : i == 1u ? SCALE_NAME[scale_type()] :
+                                                                                       CHORD_NAME[chord_type(t)]);
+            k->frac = i == 0u ? (int32_t)scale_root() * 25600 / 11 : i == 1u ? (int32_t)scale_type() * 25600 / (int32_t)(SCALES - 1u) :
+                                                                        (int32_t)chord_type(t) * 25600 / (CH_N - 1);
+            k->inherit = i == 0u ? !scale_type() : i == 2u && chord_short(t);
+            return;
+        }
         if (page == PAGE_ARP) {
             if (i == 0u) {
                 text_cat(k->value, ARP_MODE_NAME[arp_mode(t)]);

@@ -282,7 +282,7 @@ static void sc_terricon(const sc_cone_t *self, uint32_t n_over, uint16_t col565,
                 const int32_t k = (int32_t)(at + hn);
                 if (k != last_k) {
                     last_k = k;
-                    stripe = hn + amp * LAKE_SIN[(uint32_t)(int32_t)(ang + (float)k * (1.7f * 256.0f / 6.2831853f)) & 255u];
+                    stripe = hn + amp * LAKE_SIN((uint32_t)(int32_t)(ang + (float)k * (1.7f * 256.0f / 6.2831853f)) & 255u);
                 }
                 const float s = at + stripe;
                 const int32_t kk = (int32_t)(s + 1.0f) - 1;   /* (s over -1: the wobble is under a stripe) */

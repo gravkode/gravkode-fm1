@@ -18,6 +18,7 @@ void synth_init(synth_t *s)
         v->age = 0;
         v->uni = 0;
         v->uni_n = 1;
+        v->chord = 0;
         envelope_init(&v->env);
         s->voice_track[i] = SYNTH_NO_TRACK;
     }

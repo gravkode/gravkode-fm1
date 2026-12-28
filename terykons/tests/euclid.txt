@@ -10,7 +10,7 @@ tap ARP
 tap ARP
 wait 30
 expect page 42
-said PAGE EUCLID, 4 OF 4
+said PAGE EUCLID, 4 OF 5
 expect euclid0 0
 expect euclid1 16
 shot euclid-empty.png

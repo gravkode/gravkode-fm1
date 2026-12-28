@@ -25,7 +25,7 @@ One more small kindness. If you pressed or turned something while holding [[HOME
 | [[EDIT]] | The track's sound pages, 6 to 18 of them depending on the engine | Clears a step's locks, jumps through pages, shows microtiming and condition |
 | [[ENV]] | The envelope: `ENV`, `ENV 2` | |
 | [[LFO]] | `MOD`: the LFO, slow movement of a parameter | |
-| [[ARP]] | `ARP`, `ARP 2`, `RANDOM`, `EUCLID` | With [[SELECT]] jumps through its pages |
+| [[ARP]] | `ARP`, `ARP 2`, `RANDOM`, `EUCLID`, `KEYS` | With [[SELECT]] jumps through its pages |
 | [[FX]] | `HALL`, `TAPE`, `ECHO`, `MASTER`, `GLUE`, `EQ` | With [[SELECT]] jumps through its pages |
 | [[GLO]] | Settings, nine pages | With [[SELECT]] jumps through its pages |
 | [[SEQ]] | Steps: the grid, then one track, then out | Length, copying a track, one lock for all steps |
@@ -66,6 +66,8 @@ Turn [[ALGORITHM]] one click away and back: the engine returns with its knobs as
 ![White and black keys and their notes](panel:keyboard)
 
 In no special mode the keys play the selected track. The first white key is F3 in the middle octave. On HOME [[OCT-]] and [[OCT+]] shift them by up to two octaves either way. On a page with tabs those two turn the pages, so hold [[EDIT]] and press them: the octave changes and the page stays. Leaning on a key already down opens a synth's filter.
+
+With a `SCALE` on, a synth's white keys go up that scale and the black ones are silent. Where to choose it: [the `KEYS` page](#arp-keys).
 
 In the other modes the white keys count to sixteen, and the first eight black keys are always the tracks: S1–S4, D1–D4.
 

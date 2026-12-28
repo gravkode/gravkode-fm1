@@ -21,6 +21,7 @@
 /* the app's parts, in this order: one unit, each part seeing what the ones before it declare */
 #include "app/state.c"
 #include "app/voices.c"
+#include "app/scale.c"                   /* (1.12) the keys' scale and chords */
 static void track_unlock(uint32_t t);
 static int track_ringing(uint32_t t);
 static void pown_due(uint32_t t);         /* (own.c, 1.3) a pattern's own sounds and mixer, as the audio interrupt takes */
@@ -46,6 +47,7 @@ enum { PART_SOUND, PART_MIXER, PART_EFFECT, PART_TEMPO, PARTS, PART_MASTER = PAR
 #include "app/ble.c"                     /* (0.63) Bluetooth MIDI */
 #include "app/glo.c"
 #include "app/params.c"
+#include "app/keys_page.c"               /* (1.12) ARP's KEYS: their knobs, the notes a key plays */
 #include "app/steps.c"
 #include "app/patterns.c"
 #include "app/pattern_own.c"             /* (1.3) which parts are the pattern's own, and turned so */

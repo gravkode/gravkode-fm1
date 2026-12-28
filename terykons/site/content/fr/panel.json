@@ -104,7 +104,7 @@
   },
   "ARP": {
    "doc": "arp",
-   "t": "L'arpégiateur de la piste, le hasard de `RANDOM` et les rythmes d'`EUCLID`."
+   "t": "L'arpégiateur de la piste, le hasard de `RANDOM`, les rythmes d'`EUCLID` et, sur `KEYS`, une gamme et des accords pour les touches."
   },
   "SEQ": {
    "doc": "steps",

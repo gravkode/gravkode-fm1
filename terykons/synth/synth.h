@@ -21,6 +21,7 @@ typedef struct {
     uint32_t strikes;                    /* notes begun on it: a change is a new attack (an engine that strikes) */
     uint32_t age;                        /* when its note began (the synth's clock): the oldest is taken first */
     uint8_t uni, uni_n;                  /* (0.72) its place in its note's UNISON stack, of how many (1: alone) */
+    uint8_t chord;                       /* (1.12) the HARMONICS its note keeps, in % + 1 (app/scale.c); 0: the track's */
     envelope_t env;
 } synth_voice_t;
 

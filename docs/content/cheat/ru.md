@@ -19,7 +19,7 @@
 | | Барабан: `DRUM` `SHAPE` `CLICK` `OUTPUT` |
 | [[ENV]] | `ENV` `ENV 2` |
 | [[LFO]] | `MOD` |
-| [[ARP]] | `ARP` `ARP 2` `RANDOM` `EUCLID` |
+| [[ARP]] | `ARP` `ARP 2` `RANDOM` `EUCLID` `KEYS` |
 | [[FX]] | `HALL` `TAPE` `ECHO` `MASTER` `GLUE` `EQ` |
 | [[GLO]] | `GLO` `MIDI` `USB` `BT` `BT AUDIO` `LINK` `SCREEN` `DEMOS` `DEBUG` |
 
@@ -170,6 +170,7 @@ Terykons {version}. Руководство, звуки и эмулятор: **gr
 | `ARP 2` | `GATE` | `HOLD` |  | `RATE` |
 | `RANDOM` | `NOTES` | `VELOCITY` | `SOUND` | `ROLL` |
 | `EUCLID` | `HITS` | `STEPS` | `ROTATE` | `ACCENT` |
+| `KEYS` | `ROOT` | `SCALE` | `CHORD` | `VOICES` |
 :::
 ::: k4
 

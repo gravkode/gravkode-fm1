@@ -146,11 +146,16 @@ static void speak(void)
     ann_tick(plat_ms());
 }
 
-static void note_name(int32_t note, char *b)
+static const char *pitch_name(int32_t note)   /* "F#" */
 {
     static const char *const N[] = {"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"};
+    return N[note % 12];
+}
+
+static void note_name(int32_t note, char *b)
+{
     b[0] = 0;
-    text_cat(b, N[note % 12]);
+    text_cat(b, pitch_name(note));
     text_num(b, "", note / 12 - 1);
 }
 

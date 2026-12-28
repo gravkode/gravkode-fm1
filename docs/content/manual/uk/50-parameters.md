@@ -132,6 +132,10 @@ HOME і `TEMPO` мають ті самі чотири ручки. На HOME їх
 
 {{params EUCLID}}
 
+### KEYS
+
+{{params KEYS}}
+
 ## FX: ефект і майстер {#par-fx}
 
 `HALL`, `TAPE` і `ECHO` це одне коло ефекту, `MASTER`, `GLUE` і `EQ` стоять на всьому міксі.

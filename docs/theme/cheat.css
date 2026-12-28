@@ -44,6 +44,6 @@
 .cheat .map { display:grid; grid-template-columns:repeat(4,1fr); gap:0 6mm; margin-top:3.4mm; }
 .cheat .map > .bt { grid-column:1/-1; font:700 11.6pt/1.15 var(--head); color:var(--ink); margin:0 0 .8mm; padding-top:1.3mm; border-top:.6mm solid var(--amber); }
 .cheat .map table { font:500 7.9pt/1.25 var(--head); }
-.cheat .map th { border:0; padding:0 0 .6mm; } .cheat .map > .box { min-width:0; } .cheat .map td { padding:.72mm 1mm .72mm 0; border-bottom:.15mm solid var(--line); vertical-align:baseline; white-space:nowrap; }
+.cheat .map th { border:0; padding:0 0 .6mm; } .cheat .map > .box { min-width:0; } .cheat .map td { padding:.62mm 1mm .62mm 0; border-bottom:.15mm solid var(--line); vertical-align:baseline; white-space:nowrap; }
 .cheat .map .scr { background:none; padding:0; font:inherit; letter-spacing:0; color:var(--ink); }
 .cheat .map td:first-child .scr { font-weight:700; color:#7a3d05; } .cheat .map td:last-child { padding-right:0; } .cheat .map td:first-child { width:19%; padding-right:1.8mm; font-weight:600; color:var(--mute); }

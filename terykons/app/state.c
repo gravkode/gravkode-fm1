@@ -102,7 +102,7 @@ typedef struct {
     uint8_t drum_body;                   /* (0.61, reserved before: 0) 1: drum_osc's third byte each drum's BODY or
                                           * CLEAN (0 none); 0, saved before: Plaits' HARMONICS there, unread since
                                           * 0.19, cleared as it loads */
-    uint8_t mix_reserved;
+    uint8_t scale;                       /* (1.12, reserved before: 0) the keys' SCALE * 12 + ROOT (scale.c); 0 OFF, C */
     /* 0.27: the mixer's fader on each track (VOL, 0..100; its sound's own LEVEL, OUTPUT's, goes with its preset) */
     uint8_t vol[SYNTH_TRACKS];
     /* 0.37: each synth track's LFO and envelope (mod[] and env[] above were S1's, until 1.3) */
@@ -114,7 +114,7 @@ typedef struct {
     uint8_t midi_in;
     uint8_t midi_clock;
     uint8_t usb_audio;                   /* (0.42, a byte reserved in 0.39..0.41: 0) GLO's USB: AUDIO, 0 STEREO, 1 MULTI */
-    uint8_t midi_reserved;
+    uint8_t chord_12;                    /* (1.12, reserved before: 0) S1's and S2's CHORD, CH_*, 4 bits each */
     uint8_t pan[SYNTH_TRACKS];           /* the mixer's PAN (SEL again): 0 left .. 50 centre .. 100 right */
     uint8_t show;                        /* GLO's SCREEN, K3 SHOW (SHOW_*): playing and nothing touched so long,
                                           * the screen a show of the music; older settings: 30 S */
@@ -136,10 +136,13 @@ typedef struct {
      * chain_at, in order (under two: none) */
     uint8_t chain_n;
     uint8_t chain_at[16];
-    uint8_t chain_reserved[3];           /* (1.4) [0]: BUS_SAVED, osc[], mod[], env[] above the master bus's;
+    uint8_t chain_reserved[2];           /* (1.4) [0]: BUS_SAVED, osc[], mod[], env[] above the master bus's;
                                           * (1.7) [1]: BUS_GAIN_SAVED, env[2] its GAIN (until 1.6 whatever was there) */
+    uint8_t chord_34;                    /* (1.12, reserved before: 0) S3's and S4's CHORD */
     perf_bank_t performance;
 } settings_t;
+#define SCALES 11u                       /* the keys' scales, OFF among them (scale.c) */
+enum { CH_OFF, CH_TRIAD, CH_7TH, CH_9TH, CH_6TH, CH_SUS4, CH_POWER, CH_MINOR, CH_MINOR7, CH_MINOR9, CH_N };   /* CHORD */
 #define BUS_SAVED 0x14u
 #define BUS_GAIN_SAVED 0x17u
 #define SET_SIZE_012 20                  /* the record as 0.12 saved it: up to sky (a byte reserved then) */
@@ -351,6 +354,7 @@ enum {
     PAGE_LINK,                           /* (1.6) GLO again, after BT AUDIO: Ableton Link (link.c) */
     PAGE_BT_AUDIO,                       /* (1.10) GLO again, after BT: the sound to headphones (bt_audio.c) */
     PAGE_EUCLID,                         /* (1.11) ARP a fourth time: hits spread evenly over the track (random.c) */
+    PAGE_KEYS,                           /* (1.12) ARP a fifth time: the keys' scale and chords (scale.c, keys_page.c) */
     PAGE_N
 };
 #define IS_PERF(p) ((p) == PAGE_LIVE || (p) == PAGE_MAP)
@@ -360,7 +364,7 @@ enum {
 #define IS_HOME_PAGE(p) ((p) == PAGE_HOME || (p) == PAGE_TEMPO || (p) == PAGE_PATTERN || \
                          (p) == PAGE_SONG)   /* HOME's button's */
 #define IS_VARY_PAGE(p) ((p) == PAGE_RANDOM || (p) == PAGE_EUCLID)   /* (1.11) a drum track has these alone */
-#define IS_ARP_PAGE(p) ((p) == PAGE_ARP || (p) == PAGE_ARP_2 || IS_VARY_PAGE(p))   /* ARP's button's */
+#define IS_ARP_PAGE(p) ((p) == PAGE_ARP || (p) == PAGE_ARP_2 || (p) == PAGE_KEYS || IS_VARY_PAGE(p))   /* ARP's button's */
 #define IS_ENV_PAGE(p) ((p) == PAGE_ENV || (p) == PAGE_ENV_2)
 #define IS_SC_PAGE(p) ((p) == PAGE_SC || (p) == PAGE_SC_TIME)
 #define IS_MIXER_PAGE(p) ((p) == PAGE_MIXER || (p) == PAGE_PAN || (p) == PAGE_MIX_FLT || IS_SC_PAGE(p))   /* SEL's: the keys mute
@@ -380,7 +384,7 @@ static const char *const PAGE_NAME[PAGE_N] = {"OSC", "MOD", "ENV", "GLO", "HALL"
                                               "ARP 2", "TEMPO", "MIDI", "USB", "PAN", "FILTER",
                                               "FLT MOD", "FILTER", "DEMOS", "ENV 2", "CLICK", "BT", "MASTER",
                                               "SIDECHAIN", "SC TIME", "CHARACTER", "SUB", "UNISON", "LIVE", "MAP", "RANDOM", "PATTERN",
-                                              "GLUE", "EQ", "SONG", "LINK", "BT AUDIO", "EUCLID"};
+                                              "GLUE", "EQ", "SONG", "LINK", "BT AUDIO", "EUCLID", "KEYS"};
 static const char *page_name(uint32_t page);
 static uint32_t engine_shown(void);          /* (sound.c) */
 static const char *drum_k3(uint32_t engine)   /* (0.61) a drum's CLICK page's K3, its third OSC byte: a snare's BODY,

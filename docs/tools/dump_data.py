@@ -530,6 +530,8 @@ def params(rec):
             return at(APP + "random.c", r"^static void random_turn")
         if p == "PAGE_EUCLID":
             return at(APP + "random.c", r"^static void euclid_turn")
+        if p == "PAGE_KEYS":
+            return at(APP + "keys_page.c", r"^static void keys_turn")
         if p == "PAGE_PATTERN":
             return at(APP + "pattern_own.c", rf'"{x["name"]}"')
         return at(v, rf"^    \[{p}\] = ")

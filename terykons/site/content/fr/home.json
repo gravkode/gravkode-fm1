@@ -33,7 +33,7 @@
  "seq": {
   "h": "Chaque pas a son caractère",
   "t": "Maintiens un pas, tourne un potard, et le son change sur ce pas seulement.",
-  "list": ["Verrous (parameter locks) : jusqu'à 512 par pattern, avec des glissements de l'un à l'autre", "Microtiming, ratchets jusqu'à huit coups, flams, conditions et probabilité", "`EUCLID` : des coups répartis également, 3 sur 8 ou 5 sur 16, en deux tours de potard", "Jusqu'à 64 pas, avec une longueur, une vitesse et un swing pour chaque piste", "16 patterns, enregistrement en temps réel, chaînes et annulation"],
+  "list": ["Verrous (parameter locks) : jusqu'à 512 par pattern, avec des glissements de l'un à l'autre", "Microtiming, ratchets jusqu'à huit coups, flams, conditions et probabilité", "`EUCLID` : des coups répartis également, 3 sur 8 ou 5 sur 16, en deux tours de potard", "`KEYS` : une gamme sur les touches blanches et un accord entier sous chacune", "Jusqu'à 64 pas, avec une longueur, une vitesse et un swing pour chaque piste", "16 patterns, enregistrement en temps réel, chaînes et annulation"],
   "b": "Comment se joue un pas", "a1": "La grille de pas des huit pistes sur l'écran du FM-1", "a2": "Un pas avec ses propres valeurs sur la page OSC"
  },
  "live": {

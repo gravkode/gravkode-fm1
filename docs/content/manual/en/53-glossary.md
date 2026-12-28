@@ -19,6 +19,7 @@ The words this book uses, in alphabetical order, each explained far enough to go
 | **CC** | Control Change, the MIDI message that says "knob number so-and-so now stands here". Values run from 0 to 127. |
 | **Cent** | A hundredth of a semitone. Five to ten cents apart bring two voices to life. |
 | **Chain** | Several patterns playing one after another, round and round. |
+| **Chord** | Several notes at once, three or four as a rule. `CHORD` on the `KEYS` page gives one to each key. |
 | **Compressor** | Turns the loud moments down a little, so everything sits closer together. On the FM-1 it is `GLUE`. |
 | **Condition** | A rule for when a step plays: one time round in four, half the time, only in a fill. `COND`. |
 | **Cutoff** | The place where a filter starts to take away. `CUTOFF`. |
@@ -82,6 +83,7 @@ The words this book uses, in alphabetical order, each explained far enough to go
 | **Sample** | A recorded piece of sound. Also one of the 44,100 numbers that describe a second of digital audio. |
 | **Sample rate** | How many times a second the sound is measured. The FM-1 works at 44.1 kHz. |
 | **Saturation** | Gentle drive, as on tape or a valve: warmer and denser. |
+| **Scale** | The notes a piece keeps to, in order: seven in the major and the minor, five in a pentatonic. `SCALE` on the `KEYS` page lays them on the white keys. |
 | **Scene** | A snapshot of the sound, mix and effect knobs in LIVE. There are two, A and B. |
 | **Semitone** | The smallest move on a keyboard, from one key to the next. |
 | **Send** | How much of its sound a track gives to the effect. `SEND`. |
@@ -99,6 +101,7 @@ The words this book uses, in alphabetical order, each explained far enough to go
 | **SysEx** | MIDI messages of a maker's own. Firmware and files travel in them. |
 | **Threshold** | The level at which a compressor or a sidechain starts to work. `THRESH`. |
 | **Timbre** | The colour of a sound: what makes two notes of the same pitch and loudness differ. |
+| **Tonic** | The first note of a scale, the one a tune wants to come home to. `ROOT` on the `KEYS` page. |
 | **Track** | One of the FM-1's eight instruments, with its own sound, steps and place in the mix. |
 | **Transient** | The sharp start of a hit, its first milliseconds. It is how we know a drum. |
 | **Unison** | Several voices on one note, slightly out of tune with each other. The sound widens. `UNISON`. |

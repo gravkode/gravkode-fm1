@@ -396,6 +396,8 @@ static void encoder_turn(uint32_t k, int32_t e)
         part_turn(index, e);
     else if (knob && active_page == PAGE_SONG)
         song_turn(index, e);
+    else if (knob && active_page == PAGE_KEYS)
+        keys_turn(index, e);
     else if (knob && IS_ARP_PAGE(active_page))
         arp_turn(active_page, index, e);
     else if (k == EN_K3 && active_page == PAGE_MOD)

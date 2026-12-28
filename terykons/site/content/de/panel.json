@@ -104,7 +104,7 @@
   },
   "ARP": {
    "doc": "arp",
-   "t": "Der Arpeggiator der Spur, die Würfel von `RANDOM` und die Rhythmen von `EUCLID`."
+   "t": "Der Arpeggiator der Spur, die Würfel von `RANDOM`, die Rhythmen von `EUCLID` und auf `KEYS` eine Skala und Akkorde für die Tasten."
   },
   "SEQ": {
    "doc": "steps",

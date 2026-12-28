@@ -72,6 +72,7 @@ static void chord_done(void)
     for (uint32_t k = 0; k < SEQ_NOTES; k++)
         ui.last_chord[k] = k < ui.chord_n ? ui.chord[k] : ui.chord[0];
     ui.last_vel = ui.chord_vel;
+    ui.last_h = ui.chord_h;
     if (!ui.rec || seq.playing)              /* (recording live: written as they came, live_note) */
         return;
     if (ui.rec_pos >= TRK.length)            /* (0.63: another track picked, or LENGTH turned down, since: the
@@ -88,6 +89,8 @@ static void chord_done(void)
     rec_keep();
     plat_unlock(f);
     step_write(ui.rec_pos, &st);
+    if (chord_last())
+        chord_lock(ui.rec_pos, (int32_t)chord_last() - 1);
     ui.rec_pos = (uint8_t)((ui.rec_pos + 1u) % TRK.length);
     ui.view_page = (uint8_t)(ui.rec_pos / SEQ_PAGE);
     rec_step_say();
@@ -99,7 +102,7 @@ static void chord_done(void)
  * LIVE_CHORD_MS of it join it as a chord (up to four). Its velocity is the key's (or GLO's fixed one); its length,
  * how long the key is held, in steps (at least one). A drum track's: the drum's note, whatever the key. */
 #define LIVE_CHORD_MS 60u
-static void live_note(uint32_t slot, int32_t note, uint32_t vel)
+static int32_t live_note(uint32_t slot, int32_t note, uint32_t vel)   /* its step, -1 none */
 {
     const uint32_t now = plat_ms(), t = track_sel;
     if (ui.live_pattern != seq.pattern)      /* (1.6.1: another pattern's, still held: their steps are not here. Let go
@@ -113,7 +116,7 @@ static void live_note(uint32_t slot, int32_t note, uint32_t vel)
     const int32_t s = chord ? ui.live_step : seq_quantize(&seq, t, &ahead);
     if (s < 0 || (uint32_t)s >= seq.pat.track[t].length) {
         plat_unlock(f);
-        return;
+        return -1;
     }
     rec_keep();
     seq_step_t *st = &seq.pat.track[t].step[s];
@@ -147,6 +150,7 @@ static void live_note(uint32_t slot, int32_t note, uint32_t vel)
     ui.live_slot_track[slot] = (uint8_t)t;
     ui.live_slot_note[slot] = (uint8_t)clamp(note, 0, 127);
     ui.live_slot_at[slot] = now;
+    return s;
 }
 
 static void live_release(uint32_t slot)      /* a note recorded live let go: its step's length, as long as it was held */

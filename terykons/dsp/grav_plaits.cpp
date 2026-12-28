@@ -637,6 +637,8 @@ extern "C" void grav_fm_at(const uint8_t* banks) {
   for (uint32_t i = 0; i < 3; ++i) fm_banks[i] = banks ? banks + i * 32 * plaits::fm::Patch::SYX_SIZE : nullptr;
 }
 
+extern "C" const float* const grav_sine = plaits::lut_sine;
+
 extern "C" void grav_words_at(const uint8_t* bank) { plaits::bank_4_at = bank; }
 
 /* (0.62) a 6-OP engine's patch at HARMONICS (0..100), by its name (10 letters at most, upper case; a run of spaces

@@ -9,7 +9,7 @@ Link gives you a shared clock. The music is up to the people, and a few agreemen
 Agree on three things. It takes a minute:
 
 - **Who holds the low end.** One kick and one bass for everybody. Two kicks in one room argue even when they are perfectly in time.
-- **The key.** Name a note and a scale, A minor for instance. The FM-1 will not tell anyone for you.
+- **The key.** Name a note and a scale, A minor for instance. The FM-1 will not tell anyone for you. Set it as `ROOT` and `SCALE` on [the `KEYS` page](#arp-keys), and your white keys will not leave it.
 - **The tempo.** Whoever began brought it. After that anyone can turn it, so let one person do it.
 
 ## The rule: leave with a mute {#jam-mute}

@@ -42,7 +42,7 @@ static void seq_apply(const seq_event_t *e)
         const int ch = midi_out_ch(track);
         synth_audio_mute = 0u;
         unison_sync(track);                  /* (0.72: the step's sound's, its locks just in) */
-        synth_track_note_on(&synth, track, e->note, e->vel);
+        track_note_on(track, e->note, e->vel);
         if ((uint8_t)(ch < 0 ? 0xFF : ch) != seq_midi_ch[track]) {   /* (its channel changed: the notes still out off
                                               * where they went. 0.63: a track with MIDI OFF, -1 against the 0xFF
                                               * kept for it, looked changed at every note: its 128 notes gone
@@ -59,7 +59,7 @@ static void seq_apply(const seq_event_t *e)
         break;
     }
     case SEQ_EV_OFF:
-        synth_track_note_off(&synth, track, e->note);
+        track_note_off(track, e->note);
         if (seq_midi_sent[track][at] & bit) {   /* (on the channel its note-on went out on) */
             plat_midi_send(0x08u | (0x80u | seq_midi_ch[track]) << 8 | (uint32_t)e->note << 16, MIDI_OUT);
             seq_midi_sent[track][at] &= (uint8_t)~bit;
@@ -92,6 +92,8 @@ static void seq_apply(const seq_event_t *e)
             if (m >> i & 1u)
                 lock_seq[track].val[i] = v[i];
         lock_seq[track].mask = note ? m : lock_seq[track].mask | m;
+        if (note || m >> SEQ_LK_OSC2 & 1u)   /* (1.12: no key's chord any more) */
+            chord_key &= (uint8_t)~(1u << track);
         if (m >> SEQ_LK_SOUND & 1u) {        /* its sound, if it is ready (else the track's own) */
             uint32_t engine = 0;
             const int id = seq_lock_sound(&seq.pat, track, e->note, &engine);
@@ -236,14 +238,19 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
             if (!seq.playing && event.track < SYNTH_TRACKS)   /* (0.62: a step's tail over: the key its own sound) */
                 track_unlock(event.track);
             pown_due(event.track % SYNTH_TRACKS);   /* (1.3: the pattern's, if a tail kept the one before) */
-            if (!seq_arp_note(&seq, event.track, (uint8_t)clamp(event.note, 0, 127), (uint8_t)event.velocity)) {
-                unison_sync(event.track % SYNTH_TRACKS);   /* (0.72: its own sound's, if a step's just let go) */
-                synth_track_note_on(&synth, event.track, event.note, event.velocity);
-            }
+            event.track %= SYNTH_TRACKS;
+            key_chord(event.track, event.velocity >> 8);   /* (1.12) a chord on one voice */
+            for (uint32_t c = (uint32_t)event.note; c; c >>= 8)   /* (1.12: a chord's notes, 8 bits each) */
+                if (!seq_arp_note(&seq, event.track, (uint8_t)(c & 127u), (uint8_t)event.velocity)) {
+                    unison_sync(event.track);   /* (0.72: its own sound's, if a step's just let go) */
+                    track_note_on(event.track, (int32_t)(c & 127u), event.velocity & 127u);
+                }
             break;
         case SYNTH_EVENT_NOTE_OFF:
-            if (!seq_arp_note(&seq, event.track, (uint8_t)clamp(event.note, 0, 127), 0))
-                synth_track_note_off(&synth, event.track, event.note);
+            event.track %= SYNTH_TRACKS;
+            for (uint32_t c = (uint32_t)event.note; c; c >>= 8)
+                if (!seq_arp_note(&seq, event.track, (uint8_t)(c & 127u), 0))
+                    track_note_off(event.track, (int32_t)(c & 127u));
             break;
         case SYNTH_EVENT_PANIC:
             synth_audio_mute = 1u;
@@ -440,6 +447,10 @@ static PLAT_RAM_CODE __attribute__((noinline)) void sounds_prepare(grav_sound_t 
         sound[t].timbre = timbre;            /* (a drum: TONE) */
         sound[t].morph = morph;              /* (a drum: DECAY) */
         sound[t].harmonics = ram_lockedf(t, SEQ_LK_OSC2, osc2) / 100.0f;
+        if (lock_heard[t].mask >> SEQ_LK_OSC2 & 1u)   /* (1.12: a step held: its lock heard, not the chords kept) */
+            for (uint32_t i = 0; i < SYNTH_POLY_VOICES; i++)
+                if (synth.voice_track[i] == t)
+                    synth.voice[i].chord = 0;
         sound[t].send = perf_value(PF_SEND + t, ram_lockedf(t, SEQ_LK_SEND, set.send[t])) * 0.01f;   /* the mixer's SEND */
         sound[t].pan = (perf_value(PF_PAN + t, ram_lockedf(t, SEQ_LK_PAN, set.pan[t])) - 50.0f) * 0.02f;   /* its PAN, -1 .. 1 */
         sound[t].width = t < SYNTH_S_TRACKS ? (float)set.width[t] * 0.01f : 0.0f;   /* (0.62) its WIDTH */

@@ -132,6 +132,10 @@
 
 {{params EUCLID}}
 
+### KEYS
+
+{{params KEYS}}
+
 ## FX: эффект и мастер {#par-fx}
 
 `HALL`, `TAPE` и `ECHO` это один контур эффекта. `MASTER`, `GLUE` и `EQ` стоят на всём миксе.

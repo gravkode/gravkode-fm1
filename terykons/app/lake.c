@@ -230,7 +230,7 @@ static void draw_lake(int32_t dy, uint32_t now)
             const float fx = 120.0f + w * c1;
             float fy = (float)cy + 0.3f * w * s1;
             if (q == GRAV_FX_CLEAN_TAPE)
-                fy += LAKE_SIN[(uint32_t)(time * 244.5f + fx * 2.04f) & 255u] * mod * 0.8f;
+                fy += LAKE_SIN((uint32_t)(time * 244.5f + fx * 2.04f) & 255u) * mod * 0.8f;
             const int32_t x = lake_snap(fx, q == GRAV_FX_VINTAGE ? 1 : step), y = lake_snap(fy, step);
             if (y > hy + 1) {
                 for (int32_t by = 0; by < block; by++)   /* (DIRTY TAPE: coarse pixels, broken up) */
@@ -352,7 +352,7 @@ static void draw_ring(int32_t cx, int32_t cy, int32_t r, uint16_t hue)
     for (uint32_t i = 0; i < n; i++) {
         const uint32_t a = i * 256u / n;
         const int32_t d = hits && euclid_hit(i) ? big : big > 3 ? 3 : 1,
-                      x = cx + (int32_t)(LAKE_SIN[a] * (float)r * 1.6f), y = cy - (int32_t)(LAKE_SIN[(a + 64u) & 255u] * (float)r);
+                      x = cx + (int32_t)(LAKE_SIN(a) * (float)r * 1.6f), y = cy - (int32_t)(LAKE_SIN((a + 64u) & 255u) * (float)r);
         cv_rect(x - d / 2, y - d / 2, d, d, i == at ? C_WHITE : d == big ? hue : C_DIM);
     }
     int_text((int32_t)hits, b);
@@ -412,16 +412,66 @@ static void draw_random(int32_t dy, uint32_t now)
     }
 }
 
+/* KEYS (1.12): the keys as they are, each white one with its note; with SCALE on the ROOT's in the track's colour and the
+ * black ones out. Over them the notes of the key pressed last, while it is held, or the scale */
+static void draw_keys_page(int32_t dy)
+{
+    const int32_t top = ARP_Y + 34 + dy;
+    const uint16_t hue = TRACK_HUE[track_sel];
+    const uint32_t n = bits_of(SCALE_MASK[scale_type()]);
+    const int scale = scale_keys();
+    char b[24];
+    b[0] = 0;
+    if (ui.key_on >> ui.last_key & 1u) {     /* the key pressed last: its notes */
+        uint8_t c[SEQ_NOTES];
+        const uint32_t of = key_notes((uint32_t)ui.last_key, c);
+        for (uint32_t i = 0; i < of; i++) {
+            char t[6];
+            note_name(c[i], t);
+            text_cat(b, i ? " " : "");
+            text_cat(b, t);
+        }
+    } else if (scale) {
+        text_cat(b, pitch_name((int32_t)scale_root()));
+        text_cat(b, " ");
+        text_cat(b, SCALE_NAME[scale_type()]);
+    }
+    cv_text(120 - text_w(&FONT_S, b) / 2, ARP_Y + 6 + dy, &FONT_S, b, ui.key_on ? C_WHITE : C_GRAY);
+    for (uint32_t i = 0; i < 16u; i++) {
+        const uint32_t k = WHITE_KEYS[i];
+        const int32_t x = 8 + (int32_t)i * 14;
+        const int on = (int)(ui.key_on >> k & 1u), root = scale && i % n == 0u;
+        const char *const p = pitch_name(scale ? key_note(i) : 53 + (int32_t)k);
+        cv_rect(x, top, 13, 54, on ? C_WHITE : root ? hue : RGB(60, 60, 70));
+        cv_text(x + (13 - text_w(&FONT_T, p)) / 2, top + 42, &FONT_T, p, on || root ? C_BLACK : C_WHITE);
+    }
+    for (uint32_t i = 0; i < 11u; i++) {
+        const uint32_t k = BLACK_KEYS[i];
+        uint32_t w = 0;                      /* (the white one after it) */
+        while (WHITE_KEYS[w] < k)
+            w++;
+        cv_rect(4 + (int32_t)w * 14, top, 7, 30, ui.key_on >> k & 1u ? C_WHITE : C_BLACK);
+        if (!scale)
+            cv_rect(5 + (int32_t)w * 14, top, 5, 29, ui.key_on >> k & 1u ? C_WHITE : C_GRAY);
+    }
+}
+
+static void draw_arp_body(int32_t dy)
+{
+    if (IS_VARY_PAGE(active_page))
+        draw_random(dy, plat_ms());
+    else if (active_page == PAGE_KEYS && !SYNTH_IS_DRUM(track_sel))
+        draw_keys_page(dy);
+    else
+        draw_arp_ladder(dy, plat_ms());
+}
+
 static void draw_arp_page(void)
 {
     draw_track_line(24);                     /* (0.50: the page's name until 0.49) */
-    if (IS_VARY_PAGE(active_page)) {
-        draw_random(0, plat_ms());
-        return;
-    }
-    if (!SYNTH_IS_DRUM(track_sel) && arp_hold(track_sel))
+    if (active_page <= PAGE_ARP_2 && !SYNTH_IS_DRUM(track_sel) && arp_hold(track_sel))
         cv_text(232 - text_w(&FONT_XS, "HOLD"), 24, &FONT_XS, "HOLD", arp_of(track_sel)->latched ? C_HI : C_DIM);
-    draw_arp_ladder(0, plat_ms());
+    draw_arp_body(0);
 }
 
 /* the effect's page: the lake (its name in it), drawn as its frames are (fx_frame): from LAKE_Y, nothing over the

@@ -132,6 +132,10 @@ On a drum track [[ARP]] opens `RANDOM` at once, and a second press `EUCLID`.
 
 {{params EUCLID}}
 
+### KEYS
+
+{{params KEYS}}
+
 ## FX: the effect and the master {#par-fx}
 
 `HALL`, `TAPE` and `ECHO` are one effect loop. `MASTER`, `GLUE` and `EQ` work on the whole mix.

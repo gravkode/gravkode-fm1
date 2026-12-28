@@ -1067,7 +1067,7 @@
    "printed": "ARP",
    "manual_name": "ARP",
    "type": "button",
-   "summary": "The arpeggiator, RANDOM and EUCLID, four pages.",
+   "summary": "The arpeggiator, RANDOM, EUCLID and KEYS, five pages.",
    "light": "The page's button is lit while one of its pages is open. Half lit while the selected track's arp is on.",
    "entries": [
     {
@@ -1075,15 +1075,15 @@
      "context": "any page, synth track",
      "gesture": ["tap ARP"],
      "kind": "tap",
-     "result": "Opens the arp's page shown last; again the next: ARP, ARP 2, RANDOM, EUCLID, and round.",
-     "screen": ["ARP", "ARP 2", "RANDOM", "EUCLID"],
+     "result": "Opens the arp's page shown last; again the next: ARP, ARP 2, RANDOM, EUCLID, KEYS, and round.",
+     "screen": ["ARP", "ARP 2", "RANDOM", "EUCLID", "KEYS"],
      "source": ["terykons/app/keys.c:345"],
      "checked": true,
      "checked_by": ["words"],
      "script": {
       "setup": [],
-      "do": ["tap ARP", "tap ARP", "tap ARP", "tap ARP", "tap ARP"],
-      "says": ["PAGE ARP, 1 OF 4", "PAGE ARP 2, 2 OF 4", "PAGE RANDOM, 3 OF 4", "PAGE EUCLID, 4 OF 4", "PAGE ARP, 1 OF 4"],
+      "do": ["tap ARP", "tap ARP", "tap ARP", "tap ARP", "tap ARP", "tap ARP"],
+      "says": ["PAGE ARP, 1 OF 5", "PAGE ARP 2, 2 OF 5", "PAGE RANDOM, 3 OF 5", "PAGE EUCLID, 4 OF 5", "PAGE KEYS, 5 OF 5", "PAGE ARP, 1 OF 5"],
       "expect": []
      }
     },
@@ -1104,12 +1104,12 @@
      "context": "any page",
      "gesture": ["hold ARP", "turn SELECT"],
      "kind": "hold + knob",
-     "result": "Jumps through ARP, ARP 2, RANDOM and EUCLID either way, round.",
+     "result": "Jumps through ARP, ARP 2, RANDOM, EUCLID and KEYS either way, round.",
      "screen": ["RANDOM"],
      "source": ["terykons/app/knobs.c:22"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": [], "do": ["press ARP", "turn SELECT 2", "release ARP"], "says": ["PAGE RANDOM, 3 OF 4"], "expect": ["page 35"]}
+     "script": {"setup": [], "do": ["press ARP", "turn SELECT 2", "release ARP"], "says": ["PAGE RANDOM, 3 OF 5"], "expect": ["page 35"]}
     }
    ],
    "also": []
@@ -1931,6 +1931,18 @@
      "script": {"setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP"], "do": ["turn K1 5"], "says": ["EUCLID 5 OF 16"], "expect": ["euclid0 5", "steps_on 9361"]}
     },
     {
+     "id": "keys.root",
+     "context": "KEYS",
+     "gesture": ["turn K1"],
+     "kind": "turn",
+     "result": "ROOT: the scale's first note, C to B, one for all four synth tracks.",
+     "screen": ["ROOT D"],
+     "source": ["terykons/app/keys_page.c:88"],
+     "checked": true,
+     "checked_by": ["words", "state"],
+     "script": {"setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP", "tap ARP"], "do": ["turn K1 2"], "says": ["ROOT D"], "expect": ["scale_root 2"]}
+    },
+    {
      "id": "pattern.sound",
      "context": "PATTERN page",
      "gesture": ["turn K1"],
@@ -2408,7 +2420,7 @@
      "script": {"setup": ["turn SELECT 4", "wait 1600", "tap ARP"], "do": ["tap ARP"], "says": ["PAGE EUCLID, 2 OF 2"], "expect": ["page 42"]}
     }
    ],
-   "also": ["rec.lock", "step.note", "step.micro", "lock.knob", "lock.no_note", "lock.none", "lock.mixer", "lock.all", "home.knob", "step.many", "seq.tempo"]
+   "also": ["rec.lock", "step.note", "scale.note", "step.micro", "lock.knob", "lock.no_note", "lock.none", "lock.mixer", "lock.all", "home.knob", "step.many", "seq.tempo"]
   },
   {
    "id": "K2",
@@ -2457,6 +2469,18 @@
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP", "turn K1 5"], "do": ["turn K2 -8"], "says": ["EUCLID 5 OF 8"], "expect": ["euclid1 8"]}
+    },
+    {
+     "id": "keys.scale",
+     "context": "KEYS",
+     "gesture": ["turn K2"],
+     "kind": "turn",
+     "result": "SCALE: OFF, or one of ten, for all four synth tracks: the white keys then go up it from ROOT, the black ones are silent.",
+     "screen": ["SCALE MINOR"],
+     "source": ["terykons/app/keys_page.c:88"],
+     "checked": true,
+     "checked_by": ["words", "state"],
+     "script": {"setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP", "tap ARP"], "do": ["turn K2 2"], "says": ["SCALE MINOR"], "expect": ["scale 2"]}
     },
     {
      "id": "pattern.mixer",
@@ -2838,6 +2862,18 @@
      "script": {"setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP", "turn K1 4"], "do": ["turn K3 1"], "says": ["ROTATE 1"], "expect": ["euclid2 1"]}
     },
     {
+     "id": "keys.chord",
+     "context": "KEYS",
+     "gesture": ["turn K3"],
+     "kind": "turn",
+     "result": "CHORD: a key plays a chord; OFF, or one of nine, each synth track its own.",
+     "screen": ["CHORD TRIAD, VOICES MONO"],
+     "source": ["terykons/app/keys_page.c:88"],
+     "checked": true,
+     "checked_by": ["words", "state"],
+     "script": {"setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP", "tap ARP"], "do": ["turn K3 1"], "says": ["CHORD TRIAD, VOICES MONO"], "expect": ["chord 1"]}
+    },
+    {
      "id": "pattern.effect",
      "context": "PATTERN page",
      "gesture": ["turn K3"],
@@ -3177,6 +3213,18 @@
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP", "turn K1 4"], "do": ["turn K4 50"], "says": ["ACCENT 50%"], "expect": ["euclid3 50", "stepvel0 100", "stepvel4 60"]}
+    },
+    {
+     "id": "keys.voices",
+     "context": "KEYS",
+     "gesture": ["turn K4"],
+     "kind": "turn",
+     "result": "VOICES: the track's, as on GLO: a chord has as many notes as they allow.",
+     "screen": ["S1 VOICES OFF"],
+     "source": ["terykons/app/knobs.c:119"],
+     "checked": true,
+     "checked_by": ["words", "state"],
+     "script": {"setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP", "tap ARP"], "do": ["turn K4 -1"], "says": ["S1 VOICES OFF"], "expect": ["voices 0"]}
     },
     {
      "id": "pattern.tempo",
@@ -3606,6 +3654,18 @@
      "script": {"setup": [], "do": ["key 0 down 100 0"], "says": [], "expect": ["voices_held 1"]}
     },
     {
+     "id": "scale.white",
+     "context": "SCALE on, synth track; step mode off",
+     "gesture": ["press a white key"],
+     "kind": "key",
+     "result": "Plays the scale's notes in their order: white key 1 is ROOT, from C3 to B3 at OCT +0.",
+     "screen": [],
+     "source": ["terykons/app/keys_page.c:13"],
+     "checked": true,
+     "checked_by": ["state"],
+     "script": {"setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP", "tap ARP", "turn K2 2", "turn K1 2"], "do": ["key 4 down 100 0"], "says": [], "expect": ["held.0 53"]}
+    },
+    {
      "id": "rec.live_note",
      "context": "recording live, step mode off",
      "gesture": ["press a key"],
@@ -3664,6 +3724,18 @@
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100"], "do": ["key 0 down 100 0", "turn K1 1", "key 0 up"], "says": ["NOTE C#4"], "expect": ["stepnote0 61"]}
+    },
+    {
+     "id": "scale.note",
+     "context": "the grid or the track alone, SCALE on, synth track",
+     "gesture": ["hold a white key", "turn K1"],
+     "kind": "hold + knob",
+     "result": "The step's notes along the scale, a note of it a detent; CHORD's chord built anew on the new one.",
+     "screen": ["NOTE D4"],
+     "source": ["terykons/app/steps.c:622"],
+     "checked": true,
+     "checked_by": ["words", "state"],
+     "script": {"setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP", "tap ARP", "turn K2 1", "tap SEQ", "tapkey 0 100"], "do": ["key 0 down 100 0", "turn K1 1", "key 0 up"], "says": ["NOTE D4"], "expect": ["stepnote0 62"]}
     },
     {
      "id": "step.vel",
@@ -4214,6 +4286,18 @@
      "script": {"setup": ["press HOME", "tap SEL", "release HOME"], "do": ["key 1 down 100 0"], "says": [], "expect": ["voices_held 1"]}
     },
     {
+     "id": "scale.black",
+     "context": "SCALE on, synth track; step mode off",
+     "gesture": ["press a black key"],
+     "kind": "key",
+     "result": "Silent: the scale is on the white keys.",
+     "screen": ["MINOR WHITE KEYS ONLY"],
+     "source": ["terykons/app/keys.c:544"],
+     "checked": true,
+     "checked_by": ["words", "state"],
+     "script": {"setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP", "tap ARP", "turn K2 2"], "do": ["key 1 down 100 0"], "says": ["MINOR WHITE KEYS ONLY"], "expect": ["held_n 0"]}
+    },
+    {
      "id": "step.track",
      "context": "step mode, not the mixer's pages or SONG",
      "gesture": ["press black key 1 to 8"],
@@ -4718,8 +4802,8 @@
    "theme": "navigation",
    "gesture": ["tap ARP"],
    "context": "any page, synth track",
-   "result": "Opens the arp's page shown last; again the next: ARP, ARP 2, RANDOM, EUCLID, and round.",
-   "screen": ["ARP", "ARP 2", "RANDOM", "EUCLID"],
+   "result": "Opens the arp's page shown last; again the next: ARP, ARP 2, RANDOM, EUCLID, KEYS, and round.",
+   "screen": ["ARP", "ARP 2", "RANDOM", "EUCLID", "KEYS"],
    "checked": true,
    "entry": "arp.next"
   },
@@ -4736,7 +4820,7 @@
    "theme": "navigation",
    "gesture": ["hold ARP", "turn SELECT"],
    "context": "any page",
-   "result": "Jumps through ARP, ARP 2, RANDOM and EUCLID either way, round.",
+   "result": "Jumps through ARP, ARP 2, RANDOM, EUCLID and KEYS either way, round.",
    "screen": ["RANDOM"],
    "checked": true,
    "entry": "arp.select"
@@ -4839,6 +4923,60 @@
    "screen": [],
    "checked": true,
    "entry": "keys.play"
+  },
+  {
+   "theme": "tracks",
+   "gesture": ["turn K1"],
+   "context": "KEYS",
+   "result": "ROOT: the scale's first note, C to B, one for all four synth tracks.",
+   "screen": ["ROOT D"],
+   "checked": true,
+   "entry": "keys.root"
+  },
+  {
+   "theme": "tracks",
+   "gesture": ["turn K2"],
+   "context": "KEYS",
+   "result": "SCALE: OFF, or one of ten, for all four synth tracks: the white keys then go up it from ROOT, the black ones are silent.",
+   "screen": ["SCALE MINOR"],
+   "checked": true,
+   "entry": "keys.scale"
+  },
+  {
+   "theme": "tracks",
+   "gesture": ["turn K3"],
+   "context": "KEYS",
+   "result": "CHORD: a key plays a chord; OFF, or one of nine, each synth track its own.",
+   "screen": ["CHORD TRIAD, VOICES MONO"],
+   "checked": true,
+   "entry": "keys.chord"
+  },
+  {
+   "theme": "tracks",
+   "gesture": ["turn K4"],
+   "context": "KEYS",
+   "result": "VOICES: the track's, as on GLO: a chord has as many notes as they allow.",
+   "screen": ["S1 VOICES OFF"],
+   "checked": true,
+   "entry": "keys.voices"
+  },
+  {
+   "theme": "tracks",
+   "gesture": ["press a white key"],
+   "context": "SCALE on, synth track; step mode off",
+   "result": "Plays the scale's notes in their order: white key 1 is ROOT, from C3 to B3 at OCT +0.",
+   "screen": [],
+   "checked": true,
+   "entry": "scale.white"
+  },
+  {
+   "theme": "tracks",
+   "gesture": ["press a black key"],
+   "context": "SCALE on, synth track; step mode off",
+   "result": "Silent: the scale is on the white keys.",
+   "screen": ["MINOR WHITE KEYS ONLY"],
+   "checked": true,
+   "entry": "scale.black"
   },
   {
    "theme": "tracks",
@@ -5101,6 +5239,15 @@
    "screen": ["NOTE C#4"],
    "checked": true,
    "entry": "step.note"
+  },
+  {
+   "theme": "steps",
+   "gesture": ["hold a white key", "turn K1"],
+   "context": "the grid or the track alone, SCALE on, synth track",
+   "result": "The step's notes along the scale, a note of it a detent; CHORD's chord built anew on the new one.",
+   "screen": ["NOTE D4"],
+   "checked": true,
+   "entry": "scale.note"
   },
   {
    "theme": "steps",
@@ -6979,9 +7126,9 @@
    "id": "arp",
    "button": "ARP",
    "press": 1,
-   "of": 4,
+   "of": 5,
    "name": "ARP",
-   "said": "PAGE ARP, 1 OF 4",
+   "said": "PAGE ARP, 1 OF 5",
    "tracks": "synth",
    "knobs": [
     {"knob": "K1", "name": "MODE", "locks": false},
@@ -6993,16 +7140,16 @@
    "note": "Open when SELECT goes to a drum track, it stays; its knobs do nothing there: ARP S1-S4 ONLY.",
    "source": ["terykons/app/state.c:316"],
    "checked": true,
-   "script": {"setup": ["tap ARP"], "page": "PAGE ARP, 1 OF 4", "turns": [1, -1, -1, 1], "says": ["MODE", "RATE", "OCTAVES", "GATE"]},
+   "script": {"setup": ["tap ARP"], "page": "PAGE ARP, 1 OF 5", "turns": [1, -1, -1, 1], "says": ["MODE", "RATE", "OCTAVES", "GATE"]},
    "lock_setup": ["tap SEQ", "tapkey 0 100", "tap ARP", "key 0 down 100 0"]
   },
   {
    "id": "arp2",
    "button": "ARP",
    "press": 2,
-   "of": 4,
+   "of": 5,
    "name": "ARP 2",
-   "said": "PAGE ARP 2, 2 OF 4",
+   "said": "PAGE ARP 2, 2 OF 5",
    "tracks": "synth",
    "knobs": [
     {"knob": "K1", "name": "GATE", "locks": false},
@@ -7014,16 +7161,16 @@
    "note": "On a drum track as ARP.",
    "source": ["terykons/app/state.c:317"],
    "checked": true,
-   "script": {"setup": ["tap ARP", "tap ARP"], "page": "PAGE ARP 2, 2 OF 4", "turns": [1, -1, -1, 1], "says": ["GATE", "HOLD", null, "RATE"]},
+   "script": {"setup": ["tap ARP", "tap ARP"], "page": "PAGE ARP 2, 2 OF 5", "turns": [1, -1, -1, 1], "says": ["GATE", "HOLD", null, "RATE"]},
    "lock_setup": ["tap SEQ", "tapkey 0 100", "tap ARP", "tap ARP", "key 0 down 100 0"]
   },
   {
    "id": "random",
    "button": "ARP",
    "press": 3,
-   "of": 4,
+   "of": 5,
    "name": "RANDOM",
-   "said": "PAGE RANDOM, 3 OF 4",
+   "said": "PAGE RANDOM, 3 OF 5",
    "tracks": "synth",
    "knobs": [
     {"knob": "K1", "name": "NOTES", "locks": false},
@@ -7037,7 +7184,7 @@
    "checked": true,
    "script": {
     "setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100", "tap HOME", "tap ARP", "tap ARP", "tap ARP"],
-    "page": "PAGE RANDOM, 3 OF 4",
+    "page": "PAGE RANDOM, 3 OF 5",
     "turns": [5, -3, 3],
     "says": ["NOTES", "VELOCITY", "SOUND", "ROLL"]
    },
@@ -7073,9 +7220,9 @@
    "id": "euclid",
    "button": "ARP",
    "press": 4,
-   "of": 4,
+   "of": 5,
    "name": "EUCLID",
-   "said": "PAGE EUCLID, 4 OF 4",
+   "said": "PAGE EUCLID, 4 OF 5",
    "tracks": "synth",
    "knobs": [
     {"knob": "K1", "name": "HITS", "locks": false},
@@ -7089,7 +7236,7 @@
    "checked": true,
    "script": {
     "setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP"],
-    "page": "PAGE EUCLID, 4 OF 4",
+    "page": "PAGE EUCLID, 4 OF 5",
     "turns": [5, -3, 3, 5],
     "says": ["EUCLID 5 OF 16", "EUCLID 10 OF 13", "ROTATE", "ACCENT"]
    },
@@ -7120,6 +7267,32 @@
     "says": ["EUCLID 5 OF 16", "EUCLID 10 OF 13", "ROTATE", "ACCENT"]
    },
    "lock_setup": ["turn SELECT 4", "wait 1700", "tap SEQ", "tapkey 0 100", "tap ARP", "tap ARP", "key 0 down 100 0"]
+  },
+  {
+   "id": "keys",
+   "button": "ARP",
+   "press": 5,
+   "of": 5,
+   "name": "KEYS",
+   "said": "PAGE KEYS, 5 OF 5",
+   "tracks": "synth",
+   "knobs": [
+    {"knob": "K1", "name": "ROOT", "locks": false},
+    {"knob": "K2", "name": "SCALE", "locks": false},
+    {"knob": "K3", "name": "CHORD", "locks": false},
+    {"knob": "K4", "name": "VOICES", "same_as": "GLO's K1", "locks": false}
+   ],
+   "keys": "Notes on the selected track, with SCALE on the scale's on the white keys; in step mode the white keys are its steps and black keys 1 to 8 select the track.",
+   "note": "Open when SELECT goes to a drum track, it stays; its knobs do nothing there: KEYS S1-S4 ONLY.",
+   "source": ["terykons/app/keys_page.c:88"],
+   "checked": true,
+   "script": {
+    "setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP", "tap ARP"],
+    "page": "PAGE KEYS, 5 OF 5",
+    "turns": [1, -1, -1, 1],
+    "says": ["ROOT", "SCALE", "CHORD", "S1 VOICES"]
+   },
+   "lock_setup": ["tap SEQ", "tapkey 0 100", "tap ARP", "tap ARP", "tap ARP", "tap ARP", "tap ARP", "key 0 down 100 0"]
   },
   {
    "id": "glo",

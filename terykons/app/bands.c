@@ -381,7 +381,10 @@ static void draw_arp_band(void)
                 active_page == PAGE_EUCLID ? "K1: HITS SPREAD OVER K2" : "K1 K2 K3: VARY ITS STEPS", C_GRAY);
     } else if (!SYNTH_IS_DRUM(track_sel)) {
         cv_text(8, y, &FONT_XS, TRACK_NAME[track_sel], TRACK_HUE[track_sel]);
-        if (arp_mode(track_sel) == SEQ_ARP_OFF)
+        if (active_page == PAGE_KEYS)        /* (1.12) */
+            cv_text(32, y + 2, &FONT_T, chord_short(track_sel) ? "CHORD: K4, MORE VOICES" : !scale_type() ? "K2: SCALE  K3: CHORD" :
+                    "WHITE KEYS: THE SCALE", C_GRAY);
+        else if (arp_mode(track_sel) == SEQ_ARP_OFF)
             cv_text(32, y, &FONT_XS, "ARP OFF", C_GRAY);
         else {
             cv_text(32, y, &FONT_XS, "HELD", C_GRAY);

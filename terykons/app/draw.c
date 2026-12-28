@@ -196,7 +196,11 @@ static void arp_frame(uint32_t now)
     if (IS_VARY_PAGE(active_page))           /* (1.2: its steps, as they play and change) */
         sig = (uint32_t)(seq.playing ? seq.step[track_sel] : -1) * 131u + seq.hits[track_sel] * 977u + seq.edits +
               euclid_value(EU_STEPS) * 7919u;
-    const uint8_t band = IS_VARY_PAGE(active_page) ? (uint8_t)(vary_on(VARY_RANDOM) | vary_on(VARY_EUCLID) << 1) : (uint8_t)(a->n | a->latched << 4);
+    if (active_page == PAGE_KEYS)            /* (1.12: the keys held, what they are) */
+        sig = ui.key_on * 31u + set.scale * 7919u + set.chord_12 * 977u + set.chord_34 * 131071u + (uint32_t)(set.octave + 8) +
+              (uint32_t)ui.last_key * 65537u;
+    const uint8_t band = active_page == PAGE_KEYS ? (uint8_t)(chord_short(track_sel) | (scale_type() != 0u) << 1) :
+                         IS_VARY_PAGE(active_page) ? (uint8_t)(vary_on(VARY_RANDOM) | vary_on(VARY_EUCLID) << 1) : (uint8_t)(a->n | a->latched << 4);
     if (band != ui.arp_band) {
         ui.arp_band = band;
         ui.redraw = 1;

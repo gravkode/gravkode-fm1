@@ -30,7 +30,7 @@ A track on `OFF` is silent: the notes in its steps stay, but there is nobody to 
 | A fat lead with `UNISON` 2, and a bass | `2` | `MONO` | `MONO` | `OFF` |
 
 ::: tip A chord for one voice
-[`CHORDS`](#engine-chords), [`STRING MCH`](#engine-string-mch) and [`CHIPTUNE`](#engine-chiptune) play a whole chord from one note and take one voice. Put the harmony on `S3`, and the other three are free.
+[`CHORDS`](#engine-chords), [`STRING MCH`](#engine-string-mch) and [`CHIPTUNE`](#engine-chiptune) play a whole chord from one note and take one voice. Put the harmony on `S3`, and the other three are free. Which chord a key plays is easiest to choose with `CHORD` on [the `KEYS` page](#arp-keys).
 :::
 
 ::: limits STRING, SPEECH and PARTICLE: two notes at once

@@ -11,7 +11,7 @@ wait 30
 tap ARP
 wait 30
 expect page 35
-said PAGE RANDOM, 3 OF 4
+said PAGE RANDOM, 3 OF 5
 shot random-empty.png
 # nothing to vary: nothing changed
 turn K1 20

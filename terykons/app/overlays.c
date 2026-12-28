@@ -289,10 +289,7 @@ static void draw_seq_grid(void)
         cv_blit(0, 36 + LAKE_Y);
     } else if (IS_ARP_PAGE(active_page)) {   /* the arp's ladder */
         cv_begin(240, 144u - ARP_Y, C_BLACK);
-        if (IS_VARY_PAGE(active_page))
-            draw_random(-ARP_Y, plat_ms());
-        else
-            draw_arp_ladder(-ARP_Y, plat_ms());
+        draw_arp_body(-ARP_Y);
         cv_blit(0, 36 + ARP_Y);
     } else {                                 /* (step mode: under its knobs, and on into the page's foot) */
         cv_begin(240, 144u - SEQ_STRIP_Y, C_BLACK);

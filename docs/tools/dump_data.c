@@ -88,7 +88,7 @@ static const char *const PAGE_ID[] = {
     P(OSC), P(MOD), P(ENV), P(GLO), P(FX_HALL), P(FX_TAPE), P(FX_ECHO), P(DEBUG), P(HOME), P(SHAPE), P(SOUND), P(OUTPUT),
     P(SCREEN), P(MIXER), P(ARP), P(ARP_2), P(TEMPO), P(MIDI), P(USB), P(PAN), P(FILTER), P(FLT_MOD), P(MIX_FLT), P(DEMOS),
     P(ENV_2), P(CLICK), P(BLE), P(MASTER), P(SC), P(SC_TIME), P(CHARACTER), P(SUB), P(UNISON), P(LIVE), P(MAP), P(RANDOM),
-    P(PATTERN), P(GLUE), P(EQ), P(SONG), P(LINK), P(BT_AUDIO), P(EUCLID)};
+    P(PATTERN), P(GLUE), P(EQ), P(SONG), P(LINK), P(BT_AUDIO), P(EUCLID), P(KEYS)};
 #undef P
 _Static_assert(sizeof PAGE_ID / sizeof PAGE_ID[0] == PAGE_N, "a name for every page");
 
@@ -426,13 +426,13 @@ static void dd_page_rec(uint32_t page, uint32_t t, int presses)
 static void dd_pages(void)
 {
     static const uint8_t PAGES[] = {PAGE_HOME, PAGE_TEMPO, PAGE_PATTERN, PAGE_SONG, PAGE_MOD, PAGE_ENV, PAGE_ENV_2, PAGE_ARP,
-                                    PAGE_ARP_2, PAGE_RANDOM, PAGE_EUCLID, PAGE_FX_HALL, PAGE_FX_TAPE, PAGE_FX_ECHO, PAGE_MASTER,
+                                    PAGE_ARP_2, PAGE_RANDOM, PAGE_EUCLID, PAGE_KEYS, PAGE_FX_HALL, PAGE_FX_TAPE, PAGE_FX_ECHO, PAGE_MASTER,
                                     PAGE_GLUE, PAGE_EQ, PAGE_MIXER, PAGE_PAN, PAGE_MIX_FLT, PAGE_SC, PAGE_SC_TIME, PAGE_GLO, PAGE_MIDI,
                                     PAGE_USB, PAGE_BLE, PAGE_LINK, PAGE_SCREEN, PAGE_DEMOS, PAGE_DEBUG};
     for (uint32_t d = 0; d < 2u; d++)
         for (uint32_t i = 0; i < sizeof PAGES; i++) {
             const uint32_t page = PAGES[i];
-            if (d && (page == PAGE_MOD || IS_ENV_PAGE(page) || page == PAGE_ARP || page == PAGE_ARP_2))
+            if (d && (page == PAGE_MOD || IS_ENV_PAGE(page) || page == PAGE_ARP || page == PAGE_ARP_2 || page == PAGE_KEYS))
                 continue;                    /* (a drum track has none: they say S1-S4 ONLY) */
             if (!dd_child())
                 continue;

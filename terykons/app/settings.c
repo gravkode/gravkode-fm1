@@ -56,7 +56,7 @@ static void midi_defaults(settings_t *s)    /* as before: S1..S4 on 1..4, D1..D4
         s->midi_ch[t] = (uint8_t)(t + 1u);
     s->midi_in = MIDI_IN_SELECTED;
     s->midi_clock = CLOCK_BOTH;
-    s->usb_audio = s->midi_reserved = 0;
+    s->usb_audio = s->chord_12 = 0;
 }
 
 static void settings_defaults(void)
@@ -312,6 +312,11 @@ static void settings_upgrade(settings_t *s, int loaded)
         s->sky = SKY_NIGHT;
     if (s->metro > METRO_COUNT)              /* (a byte reserved before 0.24) */
         s->metro = METRO_REC;
+    if (s->scale >= 12u * SCALES)            /* (1.12: bytes reserved before: OFF) */
+        s->scale = 0;
+    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++)
+        if ((*chord_byte(s, t) >> (4u * (t & 1u)) & 15u) >= CH_N)
+            *chord_byte(s, t) = 0;
 }
 
 static int percent_ok(const uint8_t *v, uint32_t n)   /* every one 0..100 */

@@ -30,7 +30,7 @@
 | Толстый лид на `UNISON` 2 и бас | `2` | `MONO` | `MONO` | `OFF` |
 
 ::: tip Аккорд за один голос
-[`CHORDS`](#engine-chords), [`STRING MCH`](#engine-string-mch) и [`CHIPTUNE`](#engine-chiptune) играют целый аккорд с одной ноты и занимают один голос. Гармония на `S3`, а остальные три свободны.
+[`CHORDS`](#engine-chords), [`STRING MCH`](#engine-string-mch) и [`CHIPTUNE`](#engine-chiptune) играют целый аккорд с одной ноты и занимают один голос. Гармония на `S3`, а остальные три свободны. Какой аккорд даёт клавиша, проще всего выбрать ручкой `CHORD` на [странице `KEYS`](#arp-keys).
 :::
 
 ::: limits STRING, SPEECH и PARTICLE: две ноты одновременно

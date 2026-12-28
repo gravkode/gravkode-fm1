@@ -34,7 +34,7 @@
     },
     {
      "h": "Teclas que sienten la mano",
-     "t": "La fuerza del golpe marca el nivel y apretar una nota ya tocada abre su filtro."
+     "t": "La fuerza del golpe marca el nivel y apretar una nota ya tocada abre su filtro. `KEYS` pone una escala en las teclas blancas y un acorde bajo cada una."
     }
    ]
   },

@@ -151,7 +151,7 @@ static void midi_let_go(uint32_t i)          /* the note held at i (audio interr
     midi_held_to[i] = 0;
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
         if (to >> t & 1u && !seq_arp_note(&seq, t, (uint8_t)note, 0))
-            synth_track_note_off(&synth, t, (int32_t)note);
+            track_note_off(t, (int32_t)note);
     if (to & MIDI_HELD_REC)
         rec_midi_put(note, 0);
 }
@@ -237,7 +237,8 @@ static void midi_in(void)                    /* audio interrupt: the packets tha
                     pown_due(t);              /* (1.3: the pattern's own sound, if a tail kept the one before) */
                     if (!seq_arp_note(&seq, t, (uint8_t)d1, (uint8_t)d2)) {
                         unison_sync(t);       /* (1.7: its own UNISON, if a step's sound just let go: as a key's) */
-                        synth_track_note_on(&synth, t, (int32_t)d1, d2);
+                        key_chord(t, 0);      /* (1.12: no key's chord) */
+                        track_note_on(t, (int32_t)d1, d2);
                     }
                 }
             midi_held_put(ch, (uint32_t)port, d1, to | (rec ? MIDI_HELD_REC : 0u));
@@ -256,14 +257,14 @@ static void midi_in(void)                    /* audio interrupt: the packets tha
                 const uint32_t to = midi_held_take(ch, d1);
                 for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
                     if (to >> t & 1u && !seq_arp_note(&seq, t, (uint8_t)d1, 0))
-                        synth_track_note_off(&synth, t, (int32_t)d1);
+                        track_note_off(t, (int32_t)d1);
             }
         }
         else if ((st & 0xF0u) == 0x80u || (st & 0xF0u) == 0x90u) {
             const uint32_t to = midi_held_take(ch, d1);
             for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
                 if (to >> t & 1u && !seq_arp_note(&seq, t, (uint8_t)d1, 0))
-                    synth_track_note_off(&synth, t, (int32_t)d1);
+                    track_note_off(t, (int32_t)d1);
             if (to & MIDI_HELD_REC)
                 rec_midi_put(d1, 0);
         }

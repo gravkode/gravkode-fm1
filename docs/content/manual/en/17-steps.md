@@ -55,7 +55,7 @@ Hold the key of a step that is on. While you hold it, the first three knobs are 
 
 | Knob | On the screen | What it changes |
 | --- | --- | --- |
-| [[K1]] | `NOTE` | Pitch, a semitone at a time. A chord moves as a whole |
+| [[K1]] | `NOTE` | Pitch, a semitone at a time, or along the [scale](#arp-keys) if one is on. A chord moves as a whole |
 | [[K2]] | `VELOCITY` | How hard the note is struck, 1–127 |
 | [[K3]] | `DURATION` | Length in steps, 1–64 |
 
@@ -109,7 +109,7 @@ One step remembers up to four notes. To sound together they need voices. There a
 
 Voices are dealt again in [[GLO]] with [[K1]]: first take one from a track that is silent (`OFF`), then give it to the one that plays chords. If none are free the screen says `NO VOICE FREE` and nothing changes.
 
-Then play the chord on the keys **before** you enter step mode, enter it, and press a step. The screen shows `STEP 1 A3+2`: the lowest note and two more.
+Then play the chord on the keys **before** you enter step mode, enter it, and press a step. The screen shows `STEP 1 A3+2`: the lowest note and two more. One key can take such a chord too: `CHORD` on [the `KEYS` page](#arp-keys).
 
 There is another road. The `CHORDS` engine builds a whole chord out of one note and spends one voice. On a new FM-1 it already sits on [[S3]], and its `CHORD` knob picks the kind of chord. For house, dub and anything where the chord follows the bass around, this is the easy way. Keep chords of your own for music where the notes inside change every time.
 

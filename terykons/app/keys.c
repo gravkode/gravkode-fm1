@@ -284,7 +284,9 @@ static void lights(uint32_t btn, uint32_t keys)
             step_lights(&k, now);
         else                                 /* (0.53: step mode past its grid; LOCK mode's until 0.52) */
             lock_lights(&k, now);
-    }
+    } else if (scale_keys() && active_page != PAGE_TEMPO)   /* (1.12) SCALE on: its ROOT's keys half lit */
+        for (uint32_t i = 0; i < 16u; i += bits_of(SCALE_MASK[scale_type()]))
+            k.mid |= 1u << WHITE_KEYS[i] & ~keys;
     {
         const uint32_t n = save_sweep(now);
         for (uint32_t i = 0; n && i < 16u; i++) {   /* SAVE tapped: lit first to last, then all a moment */
@@ -341,9 +343,12 @@ static void page_open(uint32_t k)            /* a page's button: its page (HOME,
                 break;
             }
     if (k == B_ARP && IS_ARP_PAGE(active_page) && !SYNTH_IS_DRUM(track_sel))   /* ARP again: ARP 2, RANDOM (1.2), EUCLID
-                                              * (1.11), and round */
-        arp_page = active_page == PAGE_ARP ? PAGE_ARP_2 : active_page == PAGE_ARP_2 ? PAGE_RANDOM :
-                   active_page == PAGE_RANDOM ? PAGE_EUCLID : PAGE_ARP;
+                                              * (1.11), KEYS (1.12), and round */
+        for (uint32_t i = 0; i < sizeof TABS_ARP; i++)
+            if (TABS_ARP[i] == active_page) {
+                arp_page = TABS_ARP[(i + 1u) % sizeof TABS_ARP];
+                break;
+            }
     if (k == B_ENV && IS_ENV_PAGE(active_page))   /* (0.58) ENV again: ENV 2 (SUSTAIN, CURVE) */
         env_page = active_page == PAGE_ENV ? PAGE_ENV_2 : PAGE_ENV;
     active_page = k == B_LFO  ? PAGE_MOD :
@@ -447,6 +452,28 @@ static uint32_t held_page(void)
     return ui.step_mode ? ui.view_page : 0u;
 }
 
+/* (1.12) the notes a key held plays (chord_notes'); 0: how many */
+static uint32_t key_notes(uint32_t k, uint8_t *n)
+{
+    uint32_t c = 1;
+    n[0] = ui.note[k];
+    while (c < SEQ_NOTES && (n[c] = ui.more[k][c - 1u]) != 0u)
+        c++;
+    return c;
+}
+
+static int key_shared(uint32_t k, uint32_t note, uint32_t keys)   /* another of these keys plays it on the same track:
+                                                                   * two chords' note, its note-off the last one's */
+{
+    uint8_t n[SEQ_NOTES];
+    for (uint32_t j = 0; j < NKEYS; j++)
+        if (j != k && (keys >> j & 1u) && ui.key_track[j] == ui.key_track[k])
+            for (uint32_t i = key_notes(j, n); i-- > 0;)
+                if (n[i] == note)
+                    return 1;
+    return 0;
+}
+
 static void key_down(uint32_t k)
 {
     const uint32_t bit = 1u << k;
@@ -512,32 +539,55 @@ static void key_down(uint32_t k)
     } else if (active_page == PAGE_TEMPO) {  /* TEMPO: every key taps it (none plays) */
         ui.key_tap |= bit;
         tempo_tap();
-    } else {                                 /* a note: key 0 is F3 (MIDI 53), the octave as it is now */
-        const int32_t note = 53 + (int32_t)k + 12 * set.octave;
+    } else if (w < 0 && scale_keys()) {      /* (1.12) SCALE on: the black keys silent */
+        ui.key_tap |= bit;
+        app_say(SCALE_NAME[scale_type()], "WHITE KEYS ONLY");
+    } else {                                 /* a note: key 0 is F3 (MIDI 53), the octave as it is now; (1.12) or the
+                                              * scale's, and the chord on it */
+        const int32_t note = scale_keys() ? clamp(key_note((uint32_t)w), 0, 127) : 53 + (int32_t)k + 12 * set.octave;
+        uint8_t n[SEQ_NOTES];
+        uint32_t h, all = 0;
+        const uint32_t c = chord_notes(track_sel, note, n, &h);
         const uint32_t v = set.velocity_off ? FIXED_VELOCITY : touch_vel(k);   /* GLO VELOCITY: the keys', or fixed */
         ui.vel[k] = (uint8_t)v;
         ui.prs[k] = 0;
         ui.note[k] = (uint8_t)note;
+        memcpy(ui.more[k], n + 1, sizeof ui.more[k]);
+        ui.key_on |= bit;
+        for (uint32_t i = 0; i < c; i++)
+            all |= (uint32_t)n[i] << (8u * i);
         ui.last_key = (int32_t)k;
         ui.key_track[k] = track_sel;         /* (its note-off to the same track, whatever is selected then) */
-        queue_key_event(SYNTH_EVENT_NOTE_ON, note, v, track_sel);
+        queue_key_event(SYNTH_EVENT_NOTE_ON, (int32_t)all, v | h << 8, track_sel);
         if (seq_arp_on(&seq, track_sel) || midi_out_ch(track_sel) < 0)   /* (0.34: the arp's notes go out, as it
                                                                           * plays them; 0.39: a track OFF, none) */
             ui.key_midi &= ~bit;
         else {
             ui.key_ch[k] = (uint8_t)midi_out_ch(track_sel);   /* its channel (GLO's MIDI) */
-            plat_midi_send(0x09u | (0x90u | ui.key_ch[k]) << 8 | (uint32_t)note << 16 | v << 24, MIDI_OUT);
+            for (uint32_t i = 0; i < c; i++)
+                plat_midi_send(0x09u | (0x90u | ui.key_ch[k]) << 8 | (uint32_t)n[i] << 16 | v << 24, MIDI_OUT);
             ui.key_midi |= bit;
         }
-        if (ui.rec && seq.playing)           /* recording live: written as it plays */
-            live_note(k, note, v);
+        if (ui.rec && seq.playing) {         /* recording live: written as it plays */
+            int32_t s = -1;
+            for (uint32_t i = 0; i < c; i++)
+                s = live_note(k, n[i], v);
+            if (h && s >= 0)
+                chord_lock((uint32_t)s, (int32_t)h - 1);
+        }
         if (!ui.chord_open) {                /* a chord: the notes held together, in the order they came */
             ui.chord_open = 1;
             ui.chord_n = 0;
             ui.chord_vel = (uint8_t)v;
         }
-        if (ui.chord_n < SEQ_NOTES)
-            ui.chord[ui.chord_n++] = (uint8_t)clamp(note, 0, 127);
+        ui.chord_h = (uint8_t)h;
+        for (uint32_t i = 0; i < c; i++) {   /* (1.12: two keys' chords share notes) */
+            uint32_t j = 0;
+            while (c > 1u && j < ui.chord_n && ui.chord[j] != n[i])
+                j++;
+            if ((c == 1u || j == ui.chord_n) && ui.chord_n < SEQ_NOTES)
+                ui.chord[ui.chord_n++] = n[i];
+        }
     }
 }
 
@@ -558,12 +608,20 @@ static void key_up(uint32_t k)
         ui.key_mix &= ~bit;
         ui.key_tap &= ~bit;
     } else {
-        const int32_t note = ui.note[k];
+        uint8_t n[SEQ_NOTES];
+        const uint32_t c = key_notes(k, n);
+        uint32_t all = 0;
         ui.prs[k] = 0;
-        queue_key_event(SYNTH_EVENT_NOTE_OFF, note, 0, ui.key_track[k]);
-        if (ui.key_midi & bit)
-            plat_midi_send(0x08u | (0x80u | ui.key_ch[k]) << 8 | (uint32_t)note << 16, MIDI_OUT);
+        for (uint32_t i = 0; i < c; i++) {
+            if (!key_shared(k, n[i], ui.key_on))
+                all = all << 8 | n[i];
+            if ((ui.key_midi & bit) && !key_shared(k, n[i], ui.key_midi))
+                plat_midi_send(0x08u | (0x80u | ui.key_ch[k]) << 8 | (uint32_t)n[i] << 16, MIDI_OUT);
+        }
+        if (all)
+            queue_key_event(SYNTH_EVENT_NOTE_OFF, (int32_t)all, 0, ui.key_track[k]);
         ui.key_midi &= ~bit;
+        ui.key_on &= ~bit;
         live_release(k);
     }
 }
@@ -579,11 +637,14 @@ static void keys_input(uint32_t keys)
         else if (!(keys & bit) && (ui.keys & bit))
             key_up(k);
         else if ((keys & bit) && !(keys_taken() & bit) && touch_pressure(k) != ui.prs[k]) {
+            uint8_t n[SEQ_NOTES];
             ui.prs[k] = touch_pressure(k);
-            midi_poly_prs(ui.key_track[k], ui.note[k], ui.prs[k]);   /* (0.76) its note's filter opened */
-            if (ui.key_midi & bit)
-                plat_midi_send(0x0Au | (0xA0u | ui.key_ch[k]) << 8 | (uint32_t)ui.note[k] << 16 |
-                               (uint32_t)ui.prs[k] << 24, MIDI_OUT);
+            for (uint32_t i = key_notes(k, n); i-- > 0;) {
+                midi_poly_prs(ui.key_track[k], n[i], ui.prs[k]);   /* (0.76) its note's filter opened */
+                if (ui.key_midi & bit)
+                    plat_midi_send(0x0Au | (0xA0u | ui.key_ch[k]) << 8 | (uint32_t)n[i] << 16 |
+                                   (uint32_t)ui.prs[k] << 24, MIDI_OUT);
+            }
         }
     }
     if (ui.chord_open && !(keys & ~keys_taken())) {

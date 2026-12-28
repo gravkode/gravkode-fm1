@@ -114,7 +114,7 @@ static void held_say(uint32_t s)             /* a step held past the grid: STEP 
         int_text((int32_t)s + 1, t);
         const uint32_t m = seq_lock_mask(&seq.pat, track_sel, s, 0);
         if (m) {
-            text_num(t, " LOCKS ", __builtin_popcount(m));
+            text_num(t, " LOCKS ", (int32_t)bits_of(m));
         }
         {                                    /* its sound, by its name */
             uint32_t e = 0;
@@ -368,6 +368,8 @@ static void step_copy(void)
         seq_step_t off = TRK.step[s];
         off.on = 0;
         step_write(s, &off);
+        if (ui.put_h > -2)
+            chord_lock(s, ui.put_h);
         ui.step_was_on = 1;                  /* (let go: no tap taking it off) */
     }
     step_clip.step = TRK.step[s];
@@ -403,7 +405,7 @@ static void step_paste(void)
     }
     int32_t more = 0;                        /* (the locks it takes, less those it replaces) */
     for (uint32_t k = 0; k < c; k++)
-        more += __builtin_popcount(step_clip.mask) - __builtin_popcount(seq_lock_mask(&seq.pat, tr, st[k], 0));
+        more += (int32_t)(bits_of(step_clip.mask) - bits_of(seq_lock_mask(&seq.pat, tr, st[k], 0)));
     if ((int32_t)seq.pat.nlocks + more > (int32_t)SEQ_LOCKS) {
         app_say("LOCKS FULL", "");
         return;
@@ -418,8 +420,11 @@ static void step_paste(void)
         for (uint32_t k = 0; k < SEQ_NOTES; k++)
             s1.note[k] = DRUM_NOTE[tr - SYNTH_S_TRACKS];
     uint32_t f = plat_lock();
-    if (ui.step_held >= 0 && !ui.step_was_on)   /* (the grid's step put on by its press: kept for UNDO as it was) */
+    if (ui.step_held >= 0 && !ui.step_was_on) {   /* (the grid's step put on by its press: kept for UNDO as it was) */
         TRK.step[ui.step_held].on = 0;
+        if (ui.put_h > -2)
+            seq_lock_set(&seq.pat, tr, (uint32_t)ui.step_held, SEQ_LK_OSC2, ui.put_h);
+    }
     undo_keep();
     for (uint32_t k = 0; k < c; k++) {
         TRK.step[st[k]] = s1;
@@ -520,6 +525,11 @@ static void step_put_on(uint32_t s)
     seq_step_t st = TRK.step[s];
     step_new(&st);
     step_write(s, &st);
+    ui.put_h = -2;
+    if (chord_last()) {                      /* (1.12) its chord on one voice */
+        ui.put_h = (int8_t)seq_lock_get(&seq.pat, track_sel, s, SEQ_LK_OSC2);
+        chord_lock(s, (int32_t)chord_last() - 1);
+    }
 }
 
 static void step_take_off(uint32_t s)        /* a step off, its locks with it (0.35; 0.53: HOME + SEQ undoes it) */
@@ -606,9 +616,13 @@ static void step_turn(uint32_t index, int32_t e)
     const uint32_t s = (uint32_t)ui.step_held;
     seq_step_t st = TRK.step[s];
     char t[16];
+    uint32_t h = 0;
     if (index == 0u) {
-        for (uint32_t k = 0; k < st.n; k++)
-            st.note[k] = (uint8_t)clamp((int32_t)st.note[k] + e, 0, 127);
+        if (scale_keys())                    /* (1.12) */
+            chord_move(&st, s, e, &h);
+        else
+            for (uint32_t k = 0; k < st.n; k++)
+                st.note[k] = (uint8_t)clamp((int32_t)st.note[k] + e, 0, 127);
         chord_text(&st, t);
         app_say("NOTE", t);
     } else if (index == 1u) {
@@ -622,6 +636,8 @@ static void step_turn(uint32_t index, int32_t e)
     }
     ui.step_edited = 1;
     step_write(s, &st);
+    if (h)
+        chord_lock(s, (int32_t)h - 1);
 }
 
 /* the song's tempo set (TEMPO turned, tapped); (0.57) a pattern with its own (a demo's), its own too: an edit of it,

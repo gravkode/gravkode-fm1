@@ -34,7 +34,7 @@
     },
     {
      "h": "Tasten, die deine Hand spüren",
-     "t": "Wie fest du anschlägst, bestimmt den Pegel; Druck auf eine gehaltene Note öffnet ihren Filter."
+     "t": "Wie fest du anschlägst, bestimmt den Pegel; Druck auf eine gehaltene Note öffnet ihren Filter. `KEYS` legt eine Skala auf die weißen Tasten und unter jede einen Akkord."
     }
    ]
   },

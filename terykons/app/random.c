@@ -195,6 +195,8 @@ static void euclid_apply(void)
     const uint32_t t = rnd.track, len = TRK.length;
     const seq_track_t *src = &undo_pat.track[t];
     seq_step_t to[SEQ_STEPS];
+    int8_t h[SEQ_STEPS];                     /* (1.12) a hit's chord on one voice: its lock on HARMONICS */
+    const int chords = euclid_value(EU_HITS) && chord_type(t) && chord_engine(*track_engine(t));
     uint32_t from = len - 1u;                /* (the step whose notes the last hit had) */
     for (uint32_t i = 0; i < len; i++) {     /* (first, whole: the knobs hold until the pattern's count goes on) */
         to[i] = src->step[i];
@@ -207,9 +209,11 @@ static void euclid_apply(void)
         do
             from = (from + 1u) % len;
         while (!src->step[from].on && ++k < len);
-        if (src->step[from].on)
+        h[i] = (int8_t)((int32_t)chord_last() - 1);
+        if (src->step[from].on) {
             to[i] = src->step[from];
-        else
+            h[i] = (int8_t)seq_lock_get(&undo_pat, t, from, SEQ_LK_OSC2);
+        } else
             step_new(&to[i]);
         while (next < len && !euclid_hit(next))
             next++;
@@ -228,6 +232,8 @@ static void euclid_apply(void)
         seq.pat.track[t].step[i] = to[i];
         if (src->step[i].on && !to[i].on)
             seq_lock_clear(&seq.pat, t, i);
+        if (chords && to[i].on)
+            seq_lock_set(&seq.pat, t, i, SEQ_LK_OSC2, h[i]);
         plat_unlock(f);
     }
     rnd.edits = seq.edits;

@@ -1573,7 +1573,7 @@ static ONCE_A_BLOCK uint32_t voices_prepare(grav_engine_t *e, uint32_t n, synth_
         work.p[v].note = (float)voice->note + pitch_offset + snd->pitch;
         work.p[v].timbre = snd->timbre;
         work.p[v].morph = snd->morph;
-        work.p[v].harmonics = snd->harmonics;
+        work.p[v].harmonics = voice->chord ? (float)(voice->chord - 1u) * 0.01f : snd->harmonics;   /* (1.12) */
         work.p[v].shape[0] = snd->shape[0];
         work.p[v].shape[1] = snd->shape[1];
         work.p[v].shape[2] = snd->shape[2];

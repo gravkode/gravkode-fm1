@@ -191,22 +191,22 @@
   {
    "cc": 64,
    "does": "sustain pedal: down at 64 and over, the notes let go under it held",
-   "source": "terykons/app/midi.c:285"
+   "source": "terykons/app/midi.c:286"
   },
   {
    "cc": 120,
    "does": "all sound off: the channel's notes let go",
-   "source": "terykons/app/midi.c:291"
+   "source": "terykons/app/midi.c:292"
   },
   {
    "cc": 121,
    "does": "reset all controllers: bend, pressure and pedal at rest",
-   "source": "terykons/app/midi.c:293"
+   "source": "terykons/app/midi.c:294"
   },
   {
    "cc": 123,
    "does": "all notes off: the channel's notes let go",
-   "source": "terykons/app/midi.c:291"
+   "source": "terykons/app/midi.c:292"
   }
  ],
  "messages_in": [
@@ -220,19 +220,19 @@
    "message": "polyphonic pressure",
    "bytes": "An",
    "does": "opens that note's filter, up to 2 octaves (S1-S4)",
-   "source": "terykons/app/midi.c:322"
+   "source": "terykons/app/midi.c:323"
   },
   {
    "message": "channel pressure",
    "bytes": "Dn",
    "does": "opens the track's filter, up to 2 octaves (S1-S4)",
-   "source": "terykons/app/midi.c:316"
+   "source": "terykons/app/midi.c:317"
   },
   {
    "message": "pitch bend",
    "bytes": "En",
    "does": "+-2 semitones",
-   "source": "terykons/app/midi.c:309"
+   "source": "terykons/app/midi.c:310"
   },
   {
    "message": "program change",
@@ -244,7 +244,7 @@
    "message": "clock, start, continue, stop",
    "bytes": "F8, FA, FB, FC",
    "does": "lead the sequencer with CLOCK IN or IN+OUT, unless Ableton Link leads",
-   "source": "terykons/app/midi.c:270"
+   "source": "terykons/app/midi.c:271"
   }
  ],
  "messages_out": [
@@ -252,19 +252,19 @@
    "message": "note on, note off",
    "bytes": "9n, 8n",
    "when": "the keys and the sequencer, on the track's channel; an arp's notes as it plays them",
-   "source": ["terykons/app/keys.c:529", "terykons/app/render.c:54"]
+   "source": ["terykons/app/keys.c:568", "terykons/app/render.c:54"]
   },
   {
    "message": "polyphonic pressure",
    "bytes": "An",
    "when": "a key held and pressed harder",
-   "source": "terykons/app/keys.c:585"
+   "source": "terykons/app/keys.c:645"
   },
   {
    "message": "clock, start, stop",
    "bytes": "F8, FA, FC",
    "when": "CLOCK OUT or IN+OUT, while it plays; 24 clocks a quarter note",
-   "source": "terykons/app/render.c:107"
+   "source": "terykons/app/render.c:109"
   }
  ],
  "never_sent": ["control changes", "pitch bend", "program change", "channel pressure", "song position"],

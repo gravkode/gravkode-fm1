@@ -53,3 +53,40 @@ The notes go one at a time, so three voices are not needed: a track with one voi
 - It belongs to the track's sound: it is saved with a preset and comes back with it.
 - Over MIDI go the arpeggio's notes. `RATCHET` does nothing beside it.
 :::
+
+## A scale and chords under the keys {#arp-keys}
+
+`KEYS` is the fifth tab of [[ARP]]; from the first one it is one [[OCT-]] away. Nothing starts playing here. The page decides what your keys play: a scale in place of all the notes, a chord in place of one.
+
+{{params KEYS}}
+
+![A minor on the white keys; the fourth is down, and its chord is above](screen:seq-keys)
+
+`SCALE` lays a scale on the white keys in order. The first key is `ROOT`, the second is the next note of the scale, and so on up. In A minor that is A B C D E F G, with A again on the eighth. The black keys are silent, so a wrong note has nowhere to come from. The keys with the first note of the scale glow at half light.
+
+There are ten scales: major, minor, `DORIAN`, `PHRYGIAN`, `LYDIAN`, `MIXOLYD`, harmonic minor, two pentatonics and the blues. The scale is one for all four synths. The drums keep their keys.
+
+`CHORD` puts a chord under every key, and each synth has a choice of its own. From `TRIAD` to `SUS4` the chord is built from the notes of the scale, so it comes out major or minor by itself. `POWER`, `MINOR`, `MINOR 7` and `MINOR 9` keep one shape on any note. House was built on that: one minor chord walking up and down the keys. With `SCALE OFF` the first five chords are those of a major key, and the black keys play too.
+
+::: steps Four chords with one finger
+1. Take an empty pattern: hold [[HOME]] and press white key 7. On a new FM-1 the `CHORDS` engine sits on [[S3]] there. Pick that track, press [[ARP]], then [[OCT-]]: `KEYS`.
+2. [[K1]] to `ROOT A`, [[K2]] to `SCALE MINOR`, [[K3]] one click right: `CHORD TRIAD`.
+3. Play white keys 1, 6, 3, 7. That is A minor, F, C, G.
+4. Now into the steps. [[REC]], then the same four keys, with [[SELECT]] three clicks right after each. [[REC]] again. The chords stand on steps 1, 5, 9 and 13.
+5. To make them long, press [[SEQ]], hold each of the four steps and turn [[K3]] to `DURATION 4`.
+:::
+
+![Four chords from four keys; step 5 is held](screen:seq-keys-steps)
+
+`CHORDS`, `STRING MCH` and `CHIPTUNE` play the whole chord with one voice. Any other engine wants a voice a note, and when there are too few the screen says so: `CHORD TRIAD, VOICES MONO`. Turn `VOICES` down on a track that is silent, come back and add here with [[K4]]. On three voices `7TH` leaves out its fifth and keeps its colour; `9TH` would lose the ninth itself, so give it all four.
+
+The arpeggiator takes all the notes of the chord, however many voices there are. One finger, and a whole arpeggio runs.
+
+A step keeps what you heard. Hold it and turn [[K1]]: `NOTE` walks along the scale, and the chord is built again on every note. Change `SCALE` later, and the steps already written stay as they are.
+
+::: limits Before you rely on it
+- `ROOT`, `SCALE` and `CHORD` are settings of the FM-1, not of a pattern or a preset. They stay when you switch it off.
+- The three engines with one voice take the nearest of [their own chords](#engines-chords). A diminished one and a major with a minor seventh are not among them: you hear something close.
+- What comes in over MIDI plays as it is, with no scale and no chord. Out go the notes of your chord; from those three engines, only its first.
+- On `LIVE` the white keys are scenes and mutes. While a scale is on, no key plays notes there.
+:::

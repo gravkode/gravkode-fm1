@@ -15,6 +15,8 @@ static struct {
     uint8_t vel[NKEYS], prs[NKEYS];      /* each key's last velocity, and its pressure while held */
     uint8_t note[NKEYS];                 /* the note each held key plays: the octave it was pressed in, so OCTAVE
                                           * while it is held changes the next notes, never this one's note-off */
+    uint8_t more[NKEYS][SEQ_NOTES - 1u];   /* (1.12) and the rest of its chord (scale.c; 0: none) */
+    uint32_t key_on;                     /* the keys whose notes sound */
     int32_t last_key;                    /* the key pressed last: its numbers in the header */
     int32_t turns[NE];                   /* detents since boot, per encoder */
     uint32_t turned_at[NE];              /* when each was last turned: it shows lit for a moment */
@@ -58,6 +60,8 @@ static struct {
     uint8_t live_slot_step[LIVE_SLOTS], live_slot_track[LIVE_SLOTS], live_slot_note[LIVE_SLOTS];   /* its step, */
     uint32_t live_slot_at[LIVE_SLOTS];   /* track, note, and when (its length when let go) */
     uint8_t last_n, last_vel, last_chord[SEQ_NOTES];             /* the last chord: a new step's */
+    uint8_t chord_h, last_h;             /* (1.12) and its HARMONICS + 1, played on one voice (0: not) */
+    int8_t put_h;                        /* the lock on HARMONICS a step put on had before (-1 none; -2: not changed) */
     uint32_t beat_count, beat_at;        /* PLAY's green: the last beat, and the bar's first */
     uint8_t beat_bar;
     int32_t shown_step;                  /* the step the screen shows playing, and whether */

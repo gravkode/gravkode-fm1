@@ -40,7 +40,7 @@
   },
   {
    "id": "roll",
-   "do": ["SELECT -3 = S4 STRING", "ARP = PAGE ARP, 1 OF 4", "ARP = PAGE ARP 2, 2 OF 4", "ARP = PAGE RANDOM, 3 OF 4", "K1 +70 = NOTES 70%", "wait 2 bars", "K4 +1 = ROLL 2", "wait 2 bars", "K4 +5 = ROLL 7", "K2 +40 = VELOCITY 40%", "shot 1500"]
+   "do": ["SELECT -3 = S4 STRING", "ARP = PAGE ARP, 1 OF 5", "ARP = PAGE ARP 2, 2 OF 5", "ARP = PAGE RANDOM, 3 OF 5", "K1 +70 = NOTES 70%", "wait 2 bars", "K4 +1 = ROLL 2", "wait 2 bars", "K4 +5 = ROLL 7", "K2 +40 = VELOCITY 40%", "shot 1500"]
   },
   {"id": "hits", "do": ["SELECT +3 = D3 HI-HAT", "K1 +60 = HITS 60%", "K2 +25 = VELOCITY 25%"]},
   {"id": "lengths", "do": ["SEQ = PAGE SEQ, 1 OF 4", "K3 -5 = LENGTH 11", "B4 = S4 STRING", "K3 -3 = LENGTH 13"]},
@@ -50,7 +50,7 @@
  "takes": {"result": {"after": "save", "bars": 8}, "seed": {"after": "space", "bars": 4}},
  "compare": [["seed", "result"]],
  "tries": [
-  {"after": "space", "do": ["SELECT -4 = S3 CHORDS", "ARP = PAGE ARP, 1 OF 4", "ARP = PAGE ARP 2, 2 OF 4", "ARP = PAGE RANDOM, 3 OF 4", "K1 +10 = S3 NO STEPS YET"]},
+  {"after": "space", "do": ["SELECT -4 = S3 CHORDS", "ARP = PAGE ARP, 1 OF 5", "ARP = PAGE ARP 2, 2 OF 5", "ARP = PAGE RANDOM, 3 OF 5", "K1 +10 = S3 NO STEPS YET"]},
   {"after": "roll", "do": ["[HOME] SEQ = UNDO PATTERN 7", "[HOME] SEQ = REDO PATTERN 7"]},
   {"after": "hits", "do": ["SELECT -1 = D2 SNARE", "K1 +20 = HITS 20%"]},
   {"after": "roll", "do": ["K3 +30 = SOUND 30%"]},

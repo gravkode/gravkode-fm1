@@ -464,6 +464,24 @@ int app_expect(const char *what, int *got)
         *got = seq.fill;
     else if (!strcmp(what, "steps_on"))      /* (1.11) the selected track's first 16 steps, a bit each */
         for (uint32_t i = *got = 0; i < SEQ_PAGE; i++) *got |= TRK.step[i].on << i;
+    else if (!strcmp(what, "scale"))         /* (1.12) KEYS' SCALE, ROOT, the selected track's CHORD */
+        *got = (int)scale_type();
+    else if (!strcmp(what, "scale_root"))
+        *got = (int)scale_root();
+    else if (!strcmp(what, "chord"))
+        *got = (int)chord_type(track_sel);
+    else if (!strcmp(what, "held_n"))        /* the notes held on the selected track; heldN: the Nth of them, from 0 */
+        *got = (int)synth.track[track_sel].held_n;
+    else if (!strncmp(what, "held.", 5))
+        *got = (uint32_t)atoi(what + 5) < synth.track[track_sel].held_n ? synth.track[track_sel].held[atoi(what + 5)] : -1;
+    else if (!strcmp(what, "vchord")) {      /* the HARMONICS its voice begun last keeps, -1 the track's */
+        const synth_track_t *k = &synth.track[track_sel];
+        uint32_t v = k->first;
+        for (uint32_t i = v; i < (uint32_t)k->first + k->count; i++)
+            if (synth.voice[i].age > synth.voice[v].age)
+                v = i;
+        *got = (int)synth.voice[v].chord - 1;
+    }
     else if (!strncmp(what, "euclid", 6))    /* (1.11) EUCLID's HITS, STEPS, ROTATE, ACCENT */
         *got = (int)euclid_value((uint32_t)atoi(what + 6) & 3u);
     else if (!strncmp(what, "random", 6))    /* (1.2) RANDOM's amounts 0..2, 3 its ROLL */
@@ -720,8 +738,9 @@ int app_expect(const char *what, int *got)
         *got = (int)seq.hits[track_sel];
     else if (!strcmp(what, "rec_pos"))
         *got = ui.rec_pos;
-    else if (!strncmp(what, "stepnote", 8))  /* stepnoteN, stepnN, stepvelN, steplenN, stepN: step N (0..63) */
-        *got = TRK.step[atoi(what + 8) % SEQ_STEPS].note[0];
+    else if (!strncmp(what, "stepnote", 8))  /* stepnoteN, stepnN, stepvelN, steplenN, stepN: step N (0..63); 1.12
+                                              * stepnoteN.K: its note K */
+        *got = TRK.step[atoi(what + 8) % SEQ_STEPS].note[strchr(what, '.') ? atoi(strchr(what, '.') + 1) & 3 : 0];
     else if (!strncmp(what, "stepn", 5))
         *got = TRK.step[atoi(what + 5) % SEQ_STEPS].n;
     else if (!strncmp(what, "stepvel", 7))

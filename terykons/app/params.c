@@ -129,7 +129,7 @@ static int fourth_target(uint32_t page, uint32_t *dest, uint32_t *slot)
         if (SYNTH_IS_DRUM(track_sel)) return 0;
         *dest = page == PAGE_CHARACTER ? PAGE_SUB : PAGE_CHARACTER;
         break;
-    case PAGE_UNISON:                        /* (0.72) the track's VOICES (GLO's), its stacks' voices */
+    case PAGE_UNISON: case PAGE_KEYS:        /* (0.72) the track's VOICES (GLO's), its stacks' voices; 1.12 its chords' */
         if (SYNTH_IS_DRUM(track_sel)) return 0;
         *dest = PAGE_GLO;
         break;
@@ -294,7 +294,7 @@ static const uint8_t TABS_GLO[] = {PAGE_GLO, PAGE_MIDI, PAGE_USB,
                                    PAGE_LINK,    /* (1.6) */
                                    PAGE_SCREEN, PAGE_DEMOS, PAGE_DEBUG};
 static const uint8_t TABS_FX[] = {PAGE_FX_HALL, PAGE_FX_TAPE, PAGE_FX_ECHO, PAGE_MASTER, PAGE_GLUE, PAGE_EQ};
-static const uint8_t TABS_ARP[] = {PAGE_ARP, PAGE_ARP_2, PAGE_RANDOM, PAGE_EUCLID};
+static const uint8_t TABS_ARP[] = {PAGE_ARP, PAGE_ARP_2, PAGE_RANDOM, PAGE_EUCLID, PAGE_KEYS};
 static const uint8_t TABS_SEL[] = {PAGE_MIXER, PAGE_PAN, PAGE_MIX_FLT, PAGE_SC, PAGE_SC_TIME};
 static const uint8_t TABS_PERF[] = {PAGE_LIVE, PAGE_MAP};
 static const uint8_t TABS_HOME[] = {PAGE_HOME, PAGE_TEMPO, PAGE_PATTERN, PAGE_SONG};
