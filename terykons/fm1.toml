@@ -101,6 +101,7 @@ ble = true
 ble_stack = "own"
 bt_audio = true                # (1.10) the sound to Bluetooth headphones or a speaker (app/bt_audio.c)
 bt_audio_mem = "app"           #   its buffers lent by ECHO's line while it is on: 25 KB of RAM only then
+bt_audio_jobs = true           #   encoded in the render, on the core with less to do (dsp/grav_engine.c encode)
 bt_audio_sim = true            #   and the simulator's stand-in for them (tests/bt_audio.txt)
 ble_diag = false               # (1.6.1) the radio developers' counters and rings left out: 2.4 KB of SRAM, 2.6 KB of flash
 wifi = true                    # (1.6) Wi-Fi on fm1-base's own stack, beside Bluetooth (wifi/): Ableton Link on a network

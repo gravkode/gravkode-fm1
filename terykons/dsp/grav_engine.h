@@ -31,6 +31,7 @@ typedef struct {
     uint8_t asleep[SYNTH_VOICES_MAX];    /* quiet and let go: not rendered until its next note (the CPU, the battery) */
     uint32_t fade_left[SYNTH_VOICES_MAX];   /* taken by the overload protection: samples of its fade-out left */
     uint32_t cost[SYNTH_VOICES_MAX], fx_cost;  /* measured ticks per 256 frames */
+    uint32_t enc_cost;                   /* (1.10) and per SBC frame, Bluetooth audio's */
     uint8_t engine[SYNTH_VOICES_MAX];
     float fader[SYNTH_VOICES_MAX];
     uint8_t ramp[SYNTH_VOICES_MAX];

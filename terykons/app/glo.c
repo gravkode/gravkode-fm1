@@ -20,7 +20,8 @@ static uint32_t theme_palette(void)          /* the palette shown: the one chose
 
 /* THEME AMBER MONO: every pixel's brightness on a ramp of one hue (near black, the hue, near white), an S-curve
  * for contrast; the screen's last step before it goes out (app_blit_filter, device/gfx.c) */
-static uint16_t mono_lut[256];               /* a brightness's colour, byte-swapped as the canvas holds it */
+static uint16_t mono_lut[256] PLAT_POOL;     /* a brightness's colour, byte-swapped as the canvas holds it (1.10: in the
+                                              * pool, as own.c's pown) */
 static uint8_t mono_on;
 
 static void mono_set(void)                   /* after the palette changed */

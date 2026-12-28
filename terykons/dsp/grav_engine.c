@@ -35,6 +35,9 @@ static inline __attribute__((always_inline)) float soft_limit(float x);
  *   the effect a chunk (24 samples) at a time, each once CPU0 says it has rendered its voices' (voices_done). The
  *   voices go to the core with less to do (the last blocks' timings). Until 1.7 the cores met after every chunk, and
  *   the slower one of each was waited for: 6..8 % of a block's time.
+ *   (1.10) While the sound goes to Bluetooth headphones, the last block's SBC frames are encoded here too, all on one
+ *   core, one more piece of work to share out among the voices' (it was the feed's, on CPU0 after the render: about an
+ *   eighth of the block's time). Those not encoded, the feed does itself.
  * Each voice and Beads keep a random stream of their own, and every sum is made in the same order, so the sound
  * is the same, sample for sample, on one core or two and whatever the split. The workers own disjoint voices and
  * rows. No pointers in the uint32_t mailbox argument (also works on a 64-bit host). */
@@ -77,6 +80,7 @@ static struct {
     uint32_t panned;                     /* some live voice off the centre: the dry sound mixed in stereo */
     uint32_t split;                      /* some voice's share below 1: the rest of its sound goes past the effect */
     uint32_t ticks[2], fx_ticks, voice_ticks[SYNTH_VOICES_MAX];
+    uint32_t enc, enc_core, enc_ticks;   /* (1.10) the SBC frames waiting, the core that has them, its time */
 } work __attribute__((aligned(32)));
 
 /* a struct cleared from RAM code: the compiler's own memset would be a direct call into the flash */
@@ -879,6 +883,7 @@ static PLAT_RAM_CODE __attribute__((noinline)) void finish_voice(uint32_t v, uin
 
 #define JOB_BLOCK 1u                     /* a job: its voices' whole block, */
 #define JOB_EFFECT 2u                    /* and the effect after them, a chunk at a time behind CPU0's voices */
+#define JOB_ENCODE 4u                    /* (1.10) between the two: Bluetooth audio's frames (encode) */
 
 /* (1.7) how far CPU0 is with its voices: the block's number << 8 | its chunks rendered, and that inverted: some FM-1s'
  * CPU1 misreads shared RAM now and then, and a chunk taken too soon would be heard. CPU0 alone writes them */
@@ -1255,6 +1260,16 @@ usb:
     work.fx_ticks += PLAT_FAR(plat_ticks24)() - start;
 }
 
+/* (1.10) the last block's SBC frames, in order. One the other core has in hand, or a lock not had, is passed over: the
+ * feed takes what is left (plat.h plat_bta_job) */
+static void encode(void)
+{
+    const uint32_t start = plat_ticks24();
+    for (uint32_t i = 0; i < work.enc; ++i)
+        plat_bta_job();
+    work.enc_ticks = plat_ticks24() - start;
+}
+
 /* CPU1's job (or CPU0's, when CPU1 cannot take it: the same work, in the same order) */
 static void worker(uint32_t job)
 {
@@ -1262,6 +1277,8 @@ static void worker(uint32_t job)
     if (job & JOB_BLOCK)
         for (uint32_t c = 0; c < chunks; ++c)
             PLAT_FAR(render_chunk)(1, c);
+    if (job & JOB_ENCODE)                /* (before the effect, which would wait for CPU0's voices meanwhile) */
+        encode();
     if (job & JOB_EFFECT)
         for (uint32_t c = 0; c < chunks; ++c) {
             voices_wait(c + 1u);
@@ -1331,6 +1348,7 @@ void grav_engine_init(grav_engine_t *e)
     memset(&color_bus, 0, sizeof color_bus);
     e->gain = 0.0f;
     e->fx_cost = 30000u;
+    e->enc_cost = 6000u;
     memset(e->cost, 0, sizeof e->cost);
     memset(e->ramp, 0, sizeof e->ramp);
     memset(e->fader, 0, sizeof e->fader);
@@ -1651,7 +1669,15 @@ static ONCE_A_BLOCK uint32_t voices_prepare(grav_engine_t *e, uint32_t n, synth_
     }
     /* (the effect's last chunk comes after CPU0's last: its time goes to CPU0's side) */
     uint32_t load[2] = {fx_core ? e->fx_cost / GRAV_CHUNKS(GRAV_RENDER_FRAMES) : 0u, fx_core ? e->fx_cost : 0u};
-    for (uint32_t i = 0; i < active; ++i) {
+    uint32_t enc = work.enc * e->enc_cost;   /* (1.10: in its place among them) */
+    for (uint32_t i = 0; i <= active; ++i) {
+        if (enc && (i == active || e->cost[order[i]] < enc)) {
+            work.enc_core = dual && load[1] < load[0];
+            load[work.enc_core] += enc;
+            enc = 0;
+        }
+        if (i == active)
+            break;
         const uint32_t v = order[i];
         const uint32_t core = dual && load[1] < load[0];
         work.masks[core] |= 1u << v;
@@ -1758,6 +1784,8 @@ static ONCE_A_BLOCK void voices_finish(grav_engine_t *e, uint32_t n, synth_t *sy
             }
         if (fx_core)
             e->fx_cost = (3u * e->fx_cost + work.fx_ticks * GRAV_RENDER_FRAMES / n + 2u) / 4u;
+        if (work.enc)
+            e->enc_cost = (3u * e->enc_cost + work.enc_ticks / work.enc + 2u) / 4u;
     }
 
     for (uint32_t v = 0; v < SYNTH_VOICES_MAX; v++) {
@@ -1819,22 +1847,28 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
 #if FM1B_CPU2
     dual = grav_dual_core && plat_cpu2_on();
 #endif
+    plat_bta_job_keep(dual);             /* (one core: at the feed, as it was) */
+    work.enc = dual ? (uint32_t)plat_bta_job_pending() : 0u;
+    work.enc_core = work.enc_ticks = 0;
     /* the effect on CPU1 while it runs (or fades); off, it is a copy: CPU0's */
     const uint32_t fx_core = dual && grav_fx_busy(fx) ? 1u : 0u;
     const uint32_t active = PLAT_FAR(voices_prepare)(e, n, synth, sound, pitch_offset, dual, fx_core, six_op);
     const uint32_t chunks = GRAV_CHUNKS(n);
+    const uint32_t mine = (work.masks[1] ? JOB_BLOCK : 0u) | (work.enc && work.enc_core ? JOB_ENCODE : 0u);   /* CPU1's */
     int failed = 0;
     if (!fx_core) {
         /* CPU1 renders its voices' whole block; CPU0 its own, then the mix through the effect */
-        const int dispatched = work.masks[1] ? dispatch(dual, JOB_BLOCK) : 0;
+        const int dispatched = mine ? dispatch(dual, mine) : 0;
         for (uint32_t c = 0; c < chunks; ++c)
             PLAT_FAR(render_chunk)(0, c);
+        if (work.enc && !work.enc_core)
+            encode();
         failed = join(dispatched);
         for (uint32_t c = 0; c < chunks && !failed; ++c)
             PLAT_FAR(effect_chunk)(c);
     } else {
         /* CPU1 has the whole block's job at once: its voices, then the effect behind CPU0's voices */
-        const uint32_t job = JOB_EFFECT | (work.masks[1] ? JOB_BLOCK : 0u);
+        const uint32_t job = JOB_EFFECT | mine;
         voices_block++;
         voices_say(0);
         int dispatched = grav_cpu2_async ? hand_over(job) : 0;
@@ -1844,6 +1878,8 @@ void grav_engine_render_tracks(grav_engine_t *e, int32_t *lr, uint32_t n, synth_
         }
         if (!dispatched)                 /* (not taken: now, or here, its voices there already) */
             dispatched = dispatch(dual, job);
+        if (work.enc && !work.enc_core)  /* (after its voices, which CPU1's effect waits for) */
+            encode();
         failed = join(dispatched);
     }
     if (failed) {                        /* CPU1 given up mid-job (cpu2_fallback): this block is lost, one core on */

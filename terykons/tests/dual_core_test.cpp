@@ -50,6 +50,19 @@ extern "C" int plat_cpu2_run(void (*fn)(uint32_t), uint32_t arg) {
 }
 extern "C" int plat_cpu2_wait(void) { worker.join(); return 0; }
 extern "C" void plat_cpu2_sync(void) { std::atomic_thread_fence(std::memory_order_seq_cst); }
+// (1.10) Bluetooth audio's frames: so many wait at a block's start; each encoded once, by one core at a time
+static std::atomic<int> enc_left(0), enc_busy(0);
+static std::atomic<unsigned> enc_by[2];
+static int enc_keep = -1;
+extern "C" int plat_bta_job_pending(void) { return enc_left.load(); }
+extern "C" void plat_bta_job_keep(int on) { enc_keep = on; }
+extern "C" void plat_bta_job(void) {
+    assert(enc_busy.exchange(1) == 0);
+    assert(enc_left.load() > 0);
+    --enc_left;
+    ++enc_by[core_index];
+    enc_busy = 0;
+}
 extern "C" uint32_t grav_cpu2_async;     // (1.7) 1: the job handed over first, the second core behind the first; as the FM-1
 
 static float g_vel, g_width;             // (0.62) the filters' VEL, the synth tracks' WIDTH, for every render
@@ -101,6 +114,7 @@ static std::vector<int32_t> render(unsigned engine, unsigned voices, bool fx_on,
         // 256 is not a multiple of Plaits' 12-sample FIFO; also exercise partial blocks.
         const unsigned n = b % 7 == 0 ? 37 : 256;
         int32_t output[512];
+        enc_left = int(b % 3);
         const unsigned current_engine = b >= 16 && b < 33 ? (engine + 1) % GRAV_ENGINE_COUNT : engine;
         const float timbre = float(b % 3) * 0.5f;
         if (drums) {                         // each track its sound: the synth tracks the engine, the drums a kit
@@ -188,6 +202,8 @@ static std::vector<int32_t> render(unsigned engine, unsigned voices, bool fx_on,
             grav_engine_render(&dsp, output, n, &synth, current_engine, 3200, timbre, 0.5f, 0.75f, 0.0f, &fx);
         assert(!worker.joinable());
         assert((grav_debug.masks[0] & grav_debug.masks[1]) == 0);
+        assert(enc_keep == int(grav_dual_core && enabled));   // (one core: left to the feed)
+        assert(enc_left == (enc_keep ? 0 : int(b % 3)));
         result.insert(result.end(), output, output + 2 * n);
     }
     return result;

@@ -106,7 +106,9 @@ on a Mac, every frame is checked (lost, repeated or changed on the way):
 - (1.10) Bluetooth audio out: `bt_audio = true`, `bt_audio_mem = "app"`, on fm1-base's own stack. About 39 KB of the image.
   25,696 B of its RAM is the end of ECHO's line, lent while it is on (`grav_fx_echo_lend`, `plat_bta_mem`): the packets' queue,
   the receptions' ring, the SBC encoder's memory and the radio engine's table, which alone stays the radio's until the power goes
-  (`APP_BTA_KEPT`, `plat_bta_mem_kept`). The rest, about 5 KB, is static. `tests/bt_audio.txt`.
+  (`APP_BTA_KEPT`, `plat_bta_mem_kept`). The rest, about 6.5 KB, is static. The SBC
+  frames are encoded in the render, on the core with less to do (`bt_audio_jobs`, `dsp/grav_engine.c` `encode`), a frame
+  the second core did not finish by the feed. `tests/bt_audio.txt`, `tests/dual_core_test.cpp`.
 - The engines' RAM and each synth voice's slot are in the pool (`.pool`, PLAT_POOL): about 60 KB for four voices
   (0.63: 16 KB of RAM a big place, as much as Plaits gives its own; 20 KB before, 4 KB of each nothing took). The
   effect's echo (96 KiB) and reverb (64 KiB) are there too (0.32; Beads' delay and reverb before, its 25 KB
