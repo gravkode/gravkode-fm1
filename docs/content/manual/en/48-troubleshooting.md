@@ -80,7 +80,11 @@ It is nearly always one of three things: another track is selected, step mode is
 
 **Can I plug a USB keyboard into the FM-1?** Not directly. Use the MIDI IN jack, or go through a computer.
 
-**Is there a MIDI output jack? Bluetooth headphones?** No. Notes and clock leave over USB and Bluetooth, and Bluetooth carries no audio.
+**Is there a MIDI output jack?** No. Notes and clock leave over USB and Bluetooth.
+
+**Do Bluetooth headphones work?** Yes, for listening: the sound comes 0.15 to 0.3 s late. Open `BT AUDIO` under [[GLO]]: [Sound to headphones](#bt-audio).
+
+**The FM-1 plays, but its speaker is silent.** See whether `BT AUDIO` is `ON`. While the sound goes to Bluetooth, the speaker and the headphone jack are silent.
 
 **Why is there one effect for all tracks?** Reverb and echo cost a lot of processor and memory. `SEND` gives each track its own share of the space, and a pattern can have an `EFFECT` of its own.
 

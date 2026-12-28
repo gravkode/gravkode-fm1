@@ -167,6 +167,10 @@
      "t": "USB and Bluetooth both ways, a TRS jack for input. CCs turn the knobs and are recorded into the pattern."
     },
     {
+     "h": "Sound to Bluetooth headphones",
+     "t": "The whole mix goes to headphones or a speaker, 0.15 to 0.3 s late. To listen by."
+    },
+    {
      "h": "Ableton Link",
      "t": "A shared tempo, beat and start with Live, apps on a phone and other FM-1s."
     },

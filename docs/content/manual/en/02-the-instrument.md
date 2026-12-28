@@ -22,7 +22,7 @@ The panel itself prints `KNOB1`–`KNOB4` and `PRESETS`. The screen and this boo
 | USB | Power, MIDI both ways, 10 channels of audio to the computer and 2 back, Ableton Link by cable, installing, backups. Terykons takes no USB keyboards: the FM-1 is itself a device for a computer |
 | MIDI IN | A TRS jack. Notes, controllers, clock, start and stop from another instrument. It is an input only: notes leave over USB and Bluetooth |
 | Headphones | The same sound as the speaker, at the level of [[MASTER]]. A plug in the jack mutes the speaker |
-| Bluetooth | MIDI with a computer, phone or tablet. It carries no audio |
+| Bluetooth | MIDI with a computer, phone or tablet, and sound to headphones or a speaker |
 | Wi-Fi | For Ableton Link only, on 2.4 GHz networks. It carries no audio |
 
 The FM-1 has no card slot and no microphone.

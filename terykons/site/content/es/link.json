@@ -157,7 +157,7 @@
       {
        "id": "faq-sound",
        "q": "¿Link lleva sonido?",
-       "a": "No. Link lleva tempo, pulso, inicio y parada. El sonido del FM-1 llega al ordenador por el cable USB; por Wi-Fi o Bluetooth no va sonido."
+       "a": "No. Link lleva tempo, pulso, inicio y parada. El sonido del FM-1 llega al ordenador por el cable USB; por Wi-Fi no va sonido. Por Bluetooth puede ir a unos auriculares."
       },
       {
        "id": "faq-wait",
@@ -172,7 +172,7 @@
       {
        "id": "faq-bt",
        "q": "¿Funciona Link por Bluetooth?",
-       "a": "No, el Bluetooth del FM-1 solo lleva MIDI. Para Link están el cable, el Wi-Fi del router y la red propia."
+       "a": "No, el Bluetooth del FM-1 lleva MIDI y el sonido a los auriculares. Para Link están el cable, el Wi-Fi del router y la red propia."
       },
       {
        "id": "faq-lost",

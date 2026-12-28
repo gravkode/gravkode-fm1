@@ -21,7 +21,7 @@
 | [[LFO]] | `MOD` |
 | [[ARP]] | `ARP` `ARP 2` `RANDOM` |
 | [[FX]] | `HALL` `TAPE` `ECHO` `MASTER` `GLUE` `EQ` |
-| [[GLO]] | `GLO` `MIDI` `USB` `BT` `LINK` `SCREEN` `DEMOS` `DEBUG` |
+| [[GLO]] | `GLO` `MIDI` `USB` `BT` `BT AUDIO` `LINK` `SCREEN` `DEMOS` `DEBUG` |
 
 [[OCT-]] [[OCT+]] turn these pages back and on. With [[EDIT]] held they change the octave, as on HOME.
 :::
@@ -114,7 +114,7 @@ Click and count-in: `METRONOME` on `GLO`.
 ## The white keys, when they don't play notes {#cheat-keys}
 
 ::: site
-Terykons 1.7. Manual, sounds and emulator: **gravkode.github.io/gravkode-fm1**
+Terykons {version}. Manual, sounds and emulator: **gravkode.github.io/gravkode-fm1**
 :::
 
 | | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
@@ -224,6 +224,7 @@ Music to start from, on `DEMOS`: [[K2]] picks all the demos or one song, [[K1]] 
 | Channels | [[S1]]–[[S4]] 1–4, [[D1]]–[[D4]] 5–8 |
 | In | USB, Bluetooth, the TRS socket |
 | Out | USB, Bluetooth |
+| Sound to Bluetooth | [[GLO]] `BT AUDIO`: [[K1]] `ON`, [[K2]] picks, [[K3]] connects |
 | Program 0–15 | pattern 1–16 |
 | CC 7, 10, 91 | `VOL` `PAN` `SEND` |
 | CC 16, 17, 18 | [[K1]] [[K2]] [[K3]] on `OSC` or `DRUM` |
@@ -236,7 +237,7 @@ Music to start from, on `DEMOS`: [[K2]] picks all the demos or one song, [[K1]] 
 ::: c-aid No sound? Something off?
 | | |
 | --- | --- |
-| Silence | [[MASTER]] up; `LIVE`: [[EDIT]] + 3 |
+| Silence | [[MASTER]] up; `LIVE`: [[EDIT]] + 3; `BT AUDIO` `OFF` |
 | A silent track | a mute, another's solo, `VOL`, `VOICES` at `OFF` |
 | No notes | steps are on: [[HOME]] ends them |
 | Steps missing | a short `LENGTH`, or `COND` at work |

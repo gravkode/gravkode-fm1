@@ -88,7 +88,7 @@ static const char *const PAGE_ID[] = {
     P(OSC), P(MOD), P(ENV), P(GLO), P(FX_HALL), P(FX_TAPE), P(FX_ECHO), P(DEBUG), P(HOME), P(SHAPE), P(SOUND), P(OUTPUT),
     P(SCREEN), P(MIXER), P(ARP), P(ARP_2), P(TEMPO), P(MIDI), P(USB), P(PAN), P(FILTER), P(FLT_MOD), P(MIX_FLT), P(DEMOS),
     P(ENV_2), P(CLICK), P(BLE), P(MASTER), P(SC), P(SC_TIME), P(CHARACTER), P(SUB), P(UNISON), P(LIVE), P(MAP), P(RANDOM),
-    P(PATTERN), P(GLUE), P(EQ), P(SONG), P(LINK)};
+    P(PATTERN), P(GLUE), P(EQ), P(SONG), P(LINK), P(BT_AUDIO)};
 #undef P
 _Static_assert(sizeof PAGE_ID / sizeof PAGE_ID[0] == PAGE_N, "a name for every page");
 

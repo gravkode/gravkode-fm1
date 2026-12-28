@@ -157,7 +157,7 @@
       {
        "id": "faq-sound",
        "q": "Does Link carry sound?",
-       "a": "No. Link carries tempo, beat, start and stop. The FM-1's sound reaches a computer over the USB cable; no sound goes over Wi-Fi or Bluetooth."
+       "a": "No. Link carries tempo, beat, start and stop. The FM-1's sound reaches a computer over the USB cable; no sound goes over Wi-Fi. Over Bluetooth it can go to headphones."
       },
       {
        "id": "faq-wait",
@@ -172,7 +172,7 @@
       {
        "id": "faq-bt",
        "q": "Does Link work over Bluetooth?",
-       "a": "No, Bluetooth on the FM-1 carries MIDI alone. For Link there is the cable, a router's Wi-Fi and the FM-1's own network."
+       "a": "No, Bluetooth on the FM-1 carries MIDI and sound to headphones. For Link there is the cable, a router's Wi-Fi and the FM-1's own network."
       },
       {
        "id": "faq-lost",

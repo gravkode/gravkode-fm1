@@ -163,8 +163,8 @@
     }
    },
    "source": {
-    "table": "terykons/dsp/grav_plaits.cpp:70",
-    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "table": "terykons/dsp/grav_plaits.cpp:69",
+    "cost": "terykons/dsp/grav_plaits.cpp:629",
     "dsp": "terykons/vendor/plaits/dsp/engine/waveshaping_engine.cc:67"
    }
   },
@@ -271,8 +271,8 @@
     }
    },
    "source": {
-    "table": "terykons/dsp/grav_plaits.cpp:71",
-    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "table": "terykons/dsp/grav_plaits.cpp:70",
+    "cost": "terykons/dsp/grav_plaits.cpp:629",
     "dsp": "terykons/vendor/plaits/dsp/engine/fm_engine.cc:63"
    }
   },
@@ -396,8 +396,8 @@
     }
    },
    "source": {
-    "table": "terykons/dsp/grav_plaits.cpp:72",
-    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "table": "terykons/dsp/grav_plaits.cpp:71",
+    "cost": "terykons/dsp/grav_plaits.cpp:629",
     "dsp": "terykons/vendor/plaits/dsp/engine/virtual_analog_engine.cc:81"
    }
   },
@@ -504,8 +504,8 @@
     }
    },
    "source": {
-    "table": "terykons/dsp/grav_plaits.cpp:73",
-    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "table": "terykons/dsp/grav_plaits.cpp:72",
+    "cost": "terykons/dsp/grav_plaits.cpp:629",
     "dsp": "terykons/vendor/plaits/dsp/engine/modal_engine.cc:51"
    }
   },
@@ -629,8 +629,8 @@
     }
    },
    "source": {
-    "table": "terykons/dsp/grav_plaits.cpp:74",
-    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "table": "terykons/dsp/grav_plaits.cpp:73",
+    "cost": "terykons/dsp/grav_plaits.cpp:629",
     "dsp": "terykons/vendor/plaits/dsp/engine/grain_engine.cc:65"
    }
   },
@@ -731,8 +731,8 @@
     }
    },
    "source": {
-    "table": "terykons/dsp/grav_plaits.cpp:75",
-    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "table": "terykons/dsp/grav_plaits.cpp:74",
+    "cost": "terykons/dsp/grav_plaits.cpp:629",
     "dsp": "terykons/vendor/plaits/dsp/engine/additive_engine.cc:120"
    }
   },
@@ -833,8 +833,8 @@
     }
    },
    "source": {
-    "table": "terykons/dsp/grav_plaits.cpp:76",
-    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "table": "terykons/dsp/grav_plaits.cpp:75",
+    "cost": "terykons/dsp/grav_plaits.cpp:629",
     "dsp": "terykons/vendor/plaits/dsp/engine/wavetable_engine.cc:116"
    }
   },
@@ -964,8 +964,8 @@
     }
    },
    "source": {
-    "table": "terykons/dsp/grav_plaits.cpp:77",
-    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "table": "terykons/dsp/grav_plaits.cpp:76",
+    "cost": "terykons/dsp/grav_plaits.cpp:629",
     "dsp": "terykons/vendor/plaits/dsp/engine/chord_engine.cc:111"
    }
   },
@@ -1153,8 +1153,8 @@
     }
    ],
    "source": {
-    "table": "terykons/dsp/grav_plaits.cpp:78",
-    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "table": "terykons/dsp/grav_plaits.cpp:77",
+    "cost": "terykons/dsp/grav_plaits.cpp:629",
     "dsp": "terykons/vendor/plaits/dsp/engine/speech_engine.cc:62"
    }
   },
@@ -1255,8 +1255,8 @@
     }
    },
    "source": {
-    "table": "terykons/dsp/grav_plaits.cpp:79",
-    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "table": "terykons/dsp/grav_plaits.cpp:78",
+    "cost": "terykons/dsp/grav_plaits.cpp:629",
     "dsp": "terykons/vendor/plaits/dsp/engine/swarm_engine.cc:53"
    }
   },
@@ -1357,8 +1357,8 @@
     }
    },
    "source": {
-    "table": "terykons/dsp/grav_plaits.cpp:80",
-    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "table": "terykons/dsp/grav_plaits.cpp:79",
+    "cost": "terykons/dsp/grav_plaits.cpp:629",
     "dsp": "terykons/vendor/plaits/dsp/engine/noise_engine.cc:60"
    }
   },
@@ -1459,8 +1459,8 @@
     }
    },
    "source": {
-    "table": "terykons/dsp/grav_plaits.cpp:81",
-    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "table": "terykons/dsp/grav_plaits.cpp:80",
+    "cost": "terykons/dsp/grav_plaits.cpp:629",
     "dsp": "terykons/vendor/plaits/dsp/engine/particle_engine.cc:53"
    }
   },
@@ -1584,8 +1584,8 @@
     }
    },
    "source": {
-    "table": "terykons/dsp/grav_plaits.cpp:82",
-    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "table": "terykons/dsp/grav_plaits.cpp:81",
+    "cost": "terykons/dsp/grav_plaits.cpp:629",
     "dsp": "terykons/vendor/plaits/dsp/engine/string_engine.cc:58"
    }
   },
@@ -1754,8 +1754,8 @@
     }
    },
    "source": {
-    "table": "terykons/dsp/grav_plaits.cpp:83",
-    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "table": "terykons/dsp/grav_plaits.cpp:82",
+    "cost": "terykons/dsp/grav_plaits.cpp:629",
     "dsp": "terykons/vendor/plaits/dsp/engine/bass_drum_engine.cc:51",
     "drum_track_dsp": "terykons/dsp/grav_drums.h:98"
    }
@@ -1890,8 +1890,8 @@
     }
    },
    "source": {
-    "table": "terykons/dsp/grav_plaits.cpp:84",
-    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "table": "terykons/dsp/grav_plaits.cpp:83",
+    "cost": "terykons/dsp/grav_plaits.cpp:629",
     "dsp": "terykons/vendor/plaits/dsp/engine/snare_drum_engine.cc:50",
     "drum_track_dsp": "terykons/dsp/grav_drums.h:127"
    }
@@ -2026,8 +2026,8 @@
     }
    },
    "source": {
-    "table": "terykons/dsp/grav_plaits.cpp:85",
-    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "table": "terykons/dsp/grav_plaits.cpp:84",
+    "cost": "terykons/dsp/grav_plaits.cpp:629",
     "dsp": "terykons/vendor/plaits/dsp/engine/hi_hat_engine.cc:49",
     "drum_track_dsp": "terykons/dsp/grav_drums.h:156"
    }
@@ -2146,8 +2146,8 @@
     }
    },
    "source": {
-    "table": "terykons/dsp/grav_plaits.cpp:86",
-    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "table": "terykons/dsp/grav_plaits.cpp:85",
+    "cost": "terykons/dsp/grav_plaits.cpp:629",
     "dsp": "terykons/vendor/plaits/dsp/engine2/virtual_analog_vcf_engine.cc:67"
    }
   },
@@ -2254,8 +2254,8 @@
     }
    },
    "source": {
-    "table": "terykons/dsp/grav_plaits.cpp:87",
-    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "table": "terykons/dsp/grav_plaits.cpp:86",
+    "cost": "terykons/dsp/grav_plaits.cpp:629",
     "dsp": "terykons/vendor/plaits/dsp/engine2/phase_distortion_engine.cc:57"
    }
   },
@@ -2660,8 +2660,8 @@
     }
    ],
    "source": {
-    "table": "terykons/dsp/grav_plaits.cpp:89",
-    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "table": "terykons/dsp/grav_plaits.cpp:88",
+    "cost": "terykons/dsp/grav_plaits.cpp:629",
     "dsp": "terykons/vendor/plaits/dsp/engine2/six_op_engine.cc:59"
    }
   },
@@ -2975,8 +2975,8 @@
     }
    ],
    "source": {
-    "table": "terykons/dsp/grav_plaits.cpp:90",
-    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "table": "terykons/dsp/grav_plaits.cpp:89",
+    "cost": "terykons/dsp/grav_plaits.cpp:629",
     "dsp": "terykons/vendor/plaits/dsp/engine2/six_op_engine.cc:59"
    }
   },
@@ -3290,8 +3290,8 @@
     }
    ],
    "source": {
-    "table": "terykons/dsp/grav_plaits.cpp:91",
-    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "table": "terykons/dsp/grav_plaits.cpp:90",
+    "cost": "terykons/dsp/grav_plaits.cpp:629",
     "dsp": "terykons/vendor/plaits/dsp/engine2/six_op_engine.cc:59"
    }
   },
@@ -3398,8 +3398,8 @@
     }
    },
    "source": {
-    "table": "terykons/dsp/grav_plaits.cpp:92",
-    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "table": "terykons/dsp/grav_plaits.cpp:91",
+    "cost": "terykons/dsp/grav_plaits.cpp:629",
     "dsp": "terykons/vendor/plaits/dsp/engine2/wave_terrain_engine.cc:187"
    }
   },
@@ -3546,8 +3546,8 @@
     }
    },
    "source": {
-    "table": "terykons/dsp/grav_plaits.cpp:93",
-    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "table": "terykons/dsp/grav_plaits.cpp:92",
+    "cost": "terykons/dsp/grav_plaits.cpp:629",
     "dsp": "terykons/vendor/plaits/dsp/engine2/string_machine_engine.cc:100"
    }
   },
@@ -3671,8 +3671,8 @@
     }
    },
    "source": {
-    "table": "terykons/dsp/grav_plaits.cpp:94",
-    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "table": "terykons/dsp/grav_plaits.cpp:93",
+    "cost": "terykons/dsp/grav_plaits.cpp:629",
     "dsp": "terykons/vendor/plaits/dsp/engine2/chiptune_engine.cc:72"
    }
   },
@@ -3727,8 +3727,8 @@
     }
    },
    "source": {
-    "table": "terykons/dsp/grav_plaits.cpp:97",
-    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "table": "terykons/dsp/grav_plaits.cpp:96",
+    "cost": "terykons/dsp/grav_plaits.cpp:629",
     "dsp": "terykons/vendor/plaits/dsp/drums/synthetic_bass_drum.h:129",
     "drum_track_dsp": "terykons/dsp/grav_drums.h:98"
    }
@@ -3784,8 +3784,8 @@
     }
    },
    "source": {
-    "table": "terykons/dsp/grav_plaits.cpp:98",
-    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "table": "terykons/dsp/grav_plaits.cpp:97",
+    "cost": "terykons/dsp/grav_plaits.cpp:629",
     "dsp": "terykons/vendor/plaits/dsp/drums/synthetic_snare_drum.h:70",
     "drum_track_dsp": "terykons/dsp/grav_drums.h:127"
    }
@@ -3841,8 +3841,8 @@
     }
    },
    "source": {
-    "table": "terykons/dsp/grav_plaits.cpp:99",
-    "cost": "terykons/dsp/grav_plaits.cpp:536",
+    "table": "terykons/dsp/grav_plaits.cpp:98",
+    "cost": "terykons/dsp/grav_plaits.cpp:629",
     "dsp": "terykons/vendor/plaits/dsp/drums/hi_hat.h:57",
     "drum_track_dsp": "terykons/dsp/grav_drums.h:156"
    }

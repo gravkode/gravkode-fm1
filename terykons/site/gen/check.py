@@ -45,6 +45,8 @@ class Page(HTMLParser):
             self.stack[-1] = 'ld'
         if tag == 'meta' and a.get('name') == 'robots':
             self.robots = a.get('content', '')
+        if tag in ('span', 'b', 'i', 'em', 'strong', 'p', 'div', 'br', 'code', 'sub', 'sup', 'img') and 'svg' in self.stack[:-1 if tag not in VOID else None] and 'foreignobject' not in self.stack:
+            self.bad.append(f'<{tag}> inside a drawing: the browser ends the <svg> there')
         if tag == 'img' and 'alt' not in a:
             self.bad.append(f'an image without alt: {a.get("src", "")[:60]}')
         for k in LINKS:

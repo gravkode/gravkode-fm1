@@ -71,7 +71,7 @@ A place in use can be replaced by another sound but not emptied. A saved sound i
 
 The styles are `TECHNO`, `AMBIENT`, `ELECTRO`, `HARD TECHNO`, `ACID TECHNO` and `DUB TECHNO`. Each has a demo, which is one pattern, and a whole song of about three to four minutes in six to eight patterns. The demo is the main pattern of its song, so a song adds five to seven more.
 
-On a new FM-1 the demos are in patterns 1 to 6, in this order. A demo is an ordinary pattern. Everything in it is its own: sounds, mixer, effect, master and tempo, so it leaves the shared ones alone. Change demos and clear them as you like. The `DEMOS` page, the seventh of [[GLO]], brings them back.
+On a new FM-1 the demos are in patterns 1 to 6, in this order. A demo is an ordinary pattern. Everything in it is its own: sounds, mixer, effect, master and tempo, so it leaves the shared ones alone. Change demos and clear them as you like. The `DEMOS` page, the eighth of [[GLO]], brings them back.
 
 - [[K2]] `PICK` chooses what to load: `ALL DEMOS`, as the page opens, or a song, from `TECHNO SONG` to `DUB TECHNO SONG`.
 - [[K1]] `LOAD` puts what you picked into empty patterns. It never writes over a saved pattern, and what is there already is not put in twice. A song also gets its rows on the `SONG` page.

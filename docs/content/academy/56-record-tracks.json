@@ -8,7 +8,7 @@
  "from": 54,
  "steps": [
   {"id": "cable", "do": []},
-  {"id": "map", "do": ["GLO = PAGE GLO, 1 OF 8", "GLO = PAGE MIDI, 2 OF 8", "GLO = PAGE USB, 3 OF 8", "shot"]},
+  {"id": "map", "do": ["GLO = PAGE GLO, 1 OF 9", "GLO = PAGE MIDI, 2 OF 9", "GLO = PAGE USB, 3 OF 9", "shot"]},
   {"id": "check", "do": ["SEL = PAGE MIXER, 1 OF 5", "PLAY = PLAY", "W1 = S1 MUTE", "W2 = S2 MUTE", "W3 = S3 MUTE", "W4 = S4 MUTE", "W5 = D1 MUTE", "W6 = D2 MUTE", "W7 = D3 MUTE", "W8 = D4 MUTE", "PLAY = STOP"]},
   {"id": "full", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "W8 = MUTE GROUP 4", "[EDIT] W3 = LIVE RESET", "PLAY = PLAY", "wait 4 bars", "PLAY = STOP"]},
   {"id": "take", "do": ["PLAY = PLAY", "wait 2 bars", "W7 = MUTE GROUP 3", "K3 +60 = SPACE 60", "wait 1 bars", "[EDIT] W3 = LIVE RESET", "W8 = MUTE GROUP 4", "wait 2 bars", "W5 = MUTE GROUP 1", "wait 1 bars", "PLAY = STOP"]},
@@ -44,7 +44,7 @@
   }
  },
  "compare": [["wet", "dry"]],
- "tries": [{"after": "cable", "do": ["GLO = PAGE GLO, 1 OF 8", "GLO = PAGE MIDI, 2 OF 8", "K2 +1 = MIDI IN CHANNELS"]}, {"after": "cable", "do": ["GLO = PAGE GLO, 1 OF 8", "GLO = PAGE MIDI, 2 OF 8", "GLO = PAGE USB, 3 OF 8", "GLO = PAGE BT, 4 OF 8", "GLO = PAGE LINK, 5 OF 8", "K1 +1 = LINK ON"]}, {"after": "room", "do": ["PLAY = PLAY", "W7 = MUTE GROUP 3", "W8 = MUTE GROUP 4"]}],
+ "tries": [{"after": "cable", "do": ["GLO = PAGE GLO, 1 OF 9", "GLO = PAGE MIDI, 2 OF 9", "K2 +1 = MIDI IN CHANNELS"]}, {"after": "cable", "do": ["GLO = PAGE GLO, 1 OF 9", "GLO = PAGE MIDI, 2 OF 9", "GLO = PAGE USB, 3 OF 9", "GLO = PAGE BT, 4 OF 9", "GLO = PAGE BT AUDIO, 5 OF 9", "GLO = PAGE LINK, 6 OF 9", "K1 +1 = LINK ON"]}, {"after": "room", "do": ["PLAY = PLAY", "W7 = MUTE GROUP 3", "W8 = MUTE GROUP 4"]}],
  "text": {
   "uk": {
    "title": "Запис восьми доріжок у DAW",

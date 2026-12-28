@@ -27,6 +27,7 @@ Terykons написал один автор, GRAVCODE. Но звучит и за
 | Протокол и правила Ableton Link | © 2016 Ableton AG | GPL-2.0-or-later |
 | Синхронизация MIDI, сжатый запуск | keremimo (Kerem Kilic, Ellic Studio) | MPL-2.0 |
 | UPKR, распаковка | Dennis Ranke | общественное достояние |
+| Кодировщик SBC для Bluetooth-звука | Android Open Source Project, Broadcom | Apache-2.0 |
 | micro-ecc, ключи Bluetooth | Kenneth MacKay | BSD-2-Clause |
 | Части AC79 SDK, данные радио | Zhuhai Jieli Technology | Apache-2.0 |
 | Заголовки libc++ | проект LLVM | Apache-2.0 с исключением LLVM |

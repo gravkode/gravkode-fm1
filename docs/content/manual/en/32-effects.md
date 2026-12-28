@@ -67,6 +67,8 @@ A dot makes it half as long again, `T` is a triplet. `1/8.` is the default for a
 
 The tape holds 1.1 s. At a slow tempo the long times do not fit, and then the FM-1 takes exactly half: `1/2` under 108 BPM sounds as `1/4`, and `1/4.` is halved under 81 BPM. The rhythm stays right. Turn `TIME` while it plays and the repeats slide to the new time with a bend in pitch, as tape does.
 
+While [BT AUDIO](#bt-audio) sends the sound to headphones, the tape holds 0.8 s, and `1/2` is halved under 146 BPM.
+
 `AMOUNT` follows a square, like a fader: 35 is −18 dB, 50 is −12, 70 is −6. `FEEDBACK` says how much each repeat leaves for the next.
 
 | `FEEDBACK` | 35 | 50 | 70 | 90 | 100 |

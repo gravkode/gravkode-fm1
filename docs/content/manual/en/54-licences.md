@@ -27,6 +27,7 @@ The firmware as a whole is under the **GNU General Public License, version 3 (GP
 | Ableton Link's protocol and rules | © 2016 Ableton AG | GPL-2.0-or-later |
 | MIDI sync, the compressed start | keremimo (Kerem Kilic, Ellic Studio) | MPL-2.0 |
 | UPKR, unpacking | Dennis Ranke | public domain |
+| The SBC encoder of Bluetooth sound | the Android Open Source Project, Broadcom | Apache-2.0 |
 | micro-ecc, Bluetooth keys | Kenneth MacKay | BSD-2-Clause |
 | Parts of the AC79 SDK, radio data | Zhuhai Jieli Technology | Apache-2.0 |
 | libc++ headers | the LLVM project | Apache-2.0 with the LLVM exception |

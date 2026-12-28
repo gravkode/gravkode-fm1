@@ -829,24 +829,25 @@
      "context": "any page",
      "gesture": ["tap GLO"],
      "kind": "tap",
-     "result": "Opens GLO's page shown last; on its pages the next: GLO, MIDI, USB, BT, LINK, SCREEN, DEMOS, DEBUG, and round.",
-     "screen": ["GLO", "MIDI", "USB", "BT", "LINK", "SCREEN", "DEMOS", "DEBUG"],
+     "result": "Opens GLO's page shown last; on its pages the next: GLO, MIDI, USB, BT, BT AUDIO, LINK, SCREEN, DEMOS, DEBUG, and round.",
+     "screen": ["GLO", "MIDI", "USB", "BT", "BT AUDIO", "LINK", "SCREEN", "DEMOS", "DEBUG"],
      "source": ["terykons/app/keys.c:336"],
      "checked": true,
      "checked_by": ["words"],
      "script": {
       "setup": [],
-      "do": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
+      "do": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
       "says": [
-       "PAGE GLO, 1 OF 8",
-       "PAGE MIDI, 2 OF 8",
-       "PAGE USB, 3 OF 8",
-       "PAGE BT, 4 OF 8",
-       "PAGE LINK, 5 OF 8",
-       "PAGE SCREEN, 6 OF 8",
-       "PAGE DEMOS, 7 OF 8",
-       "PAGE DEBUG, 8 OF 8",
-       "PAGE GLO, 1 OF 8"
+       "PAGE GLO, 1 OF 9",
+       "PAGE MIDI, 2 OF 9",
+       "PAGE USB, 3 OF 9",
+       "PAGE BT, 4 OF 9",
+       "PAGE BT AUDIO, 5 OF 9",
+       "PAGE LINK, 6 OF 9",
+       "PAGE SCREEN, 7 OF 9",
+       "PAGE DEMOS, 8 OF 9",
+       "PAGE DEBUG, 9 OF 9",
+       "PAGE GLO, 1 OF 9"
       ],
       "expect": []
      }
@@ -861,7 +862,7 @@
      "source": ["terykons/app/keys.c:351"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": ["tap GLO", "tap GLO", "tap HOME"], "do": ["tap GLO"], "says": ["PAGE MIDI, 2 OF 8"], "expect": ["page 17"]}
+     "script": {"setup": ["tap GLO", "tap GLO", "tap HOME"], "do": ["tap GLO"], "says": ["PAGE MIDI, 2 OF 9"], "expect": ["page 17"]}
     },
     {
      "id": "glo.select",
@@ -873,7 +874,7 @@
      "source": ["terykons/app/knobs.c:22"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": [], "do": ["press GLO", "turn SELECT 3", "release GLO"], "says": ["PAGE BT, 4 OF 8"], "expect": ["page 26"]}
+     "script": {"setup": [], "do": ["press GLO", "turn SELECT 3", "release GLO"], "says": ["PAGE BT, 4 OF 9"], "expect": ["page 26"]}
     }
    ],
    "also": ["glo.k4"]
@@ -1532,7 +1533,7 @@
      "checked_by": ["words", "state"],
      "script": {
       "pre": ["wifi_net SIMNET simulated 6", "link_peer 133"],
-      "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "turn K1 1", "turn K2 1", "wait 1000", "wifi scan", "wait 2500", "wifi join SIMNET simulated", "wait 9500"],
+      "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "turn K1 1", "turn K2 1", "wait 1000", "wifi scan", "wait 2500", "wifi join SIMNET simulated", "wait 9500"],
       "do": ["tap PLAY", "tap PLAY"],
       "says": ["PLAY AT THE BAR", "PLAY CANCELLED"],
       "expect": ["seq_playing 0", "link_peers 1"]
@@ -2075,6 +2076,18 @@
      "script": {"setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO"], "do": ["turn K1 1", "turn K1 -1"], "says": ["BLUETOOTH ON", "BLUETOOTH OFF"], "expect": []}
     },
     {
+     "id": "btaudio.k1",
+     "context": "BT AUDIO",
+     "gesture": ["turn K1"],
+     "kind": "turn",
+     "result": "The mix to Bluetooth headphones or a speaker: right ON, left OFF. ON calls the last device, or searches if none is remembered.",
+     "screen": ["BT AUDIO ON", "BT AUDIO OFF"],
+     "source": ["terykons/app/bt_audio.c:67"],
+     "checked": true,
+     "checked_by": ["words"],
+     "script": {"setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"], "do": ["turn K1 1", "turn K1 -1"], "says": ["BT AUDIO ON", "BT AUDIO OFF"], "expect": []}
+    },
+    {
      "id": "link.k1",
      "context": "LINK",
      "gesture": ["turn K1"],
@@ -2084,7 +2097,7 @@
      "source": ["terykons/app/link.c:432"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"], "do": ["turn K1 1", "turn K1 -1"], "says": ["LINK ON", "LINK OFF"], "expect": ["abl_on 0"]}
+     "script": {"setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"], "do": ["turn K1 1", "turn K1 -1"], "says": ["LINK ON", "LINK OFF"], "expect": ["abl_on 0"]}
     },
     {
      "id": "screen.knobs",
@@ -2097,7 +2110,7 @@
      "checked": true,
      "checked_by": ["words"],
      "script": {
-      "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
+      "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
       "do": ["turn K1 1", "turn K2 -1", "turn K3 1"],
       "says": ["THEME TEAL", "SKY DAY", "SHOW 1 MIN"],
       "expect": []
@@ -2114,7 +2127,7 @@
      "checked": true,
      "checked_by": ["words"],
      "script": {
-      "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
+      "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
       "do": ["turn K1 1", "wait 1500", "turn K2 3", "turn K1 1", "wait 3500", "turn K1 1"],
       "says": ["DEMOS LOADING", "DEMOS IN 1 2 3 4 5 6", "PICK ELECTRO SONG", "SONG LOADING", "SONG IN: SEE HOME, SONG", "SONG NOT EMPTY: CLEAR IT"],
       "expect": []
@@ -2131,7 +2144,7 @@
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
-      "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
+      "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
       "do": ["turn K2 3", "turn K2 -9"],
       "says": ["PICK ELECTRO SONG", "PICK ALL DEMOS"],
       "expect": ["demo_pick 6"]
@@ -2148,7 +2161,7 @@
      "checked": true,
      "checked_by": ["words"],
      "script": {
-      "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
+      "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
       "do": ["turn K3 1"],
       "says": ["DEMOS NOTHING TO UPDATE"],
       "expect": []
@@ -2487,6 +2500,18 @@
      "script": {"setup": ["tap GLO"], "do": ["turn K2 -1", "turn K2 1"], "says": ["VELOCITY OFF", "VELOCITY ON"], "expect": ["velocity_off 0"]}
     },
     {
+     "id": "btaudio.k2",
+     "context": "BT AUDIO",
+     "gesture": ["turn K2"],
+     "kind": "turn",
+     "result": "Picks a device: the remembered ones, those the search found, then SEARCH.",
+     "screen": ["ONE 1 OF 3", "TWO 2 OF 3", "SEARCH 3 OF 3"],
+     "source": ["terykons/app/bt_audio.c:154"],
+     "checked": true,
+     "checked_by": ["words"],
+     "script": {"setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "bta add ONE", "bta add TWO", "turn K1 1", "wait 1200"], "do": ["turn K2 1", "turn K2 1"], "says": ["TWO 2 OF 3", "SEARCH 3 OF 3"], "expect": []}
+    },
+    {
      "id": "link.k2",
      "context": "LINK",
      "gesture": ["turn K2"],
@@ -2497,7 +2522,7 @@
      "checked": true,
      "checked_by": ["words"],
      "script": {
-      "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
+      "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
       "do": ["turn K2 1", "wait 100", "turn K2 1", "turn K2 -1", "turn K2 -1"],
       "says": ["OVER WI-FI", "OVER OWN WI-FI", "OVER WI-FI", "OVER USB CABLE"],
       "expect": []
@@ -2825,6 +2850,18 @@
      "script": {"setup": ["tap GLO"], "do": ["turn K3 1", "turn K3 -1", "turn K3 -1"], "says": ["METRONOME COUNT", "METRONOME REC", "METRONOME OFF"], "expect": []}
     },
     {
+     "id": "btaudio.k3",
+     "context": "BT AUDIO",
+     "gesture": ["turn K3"],
+     "kind": "turn",
+     "result": "Right connects the picked device or searches; left disconnects, and forgets a device that is not connected: turn left twice.",
+     "screen": ["CONNECTING TWO", "PLAYS TWO", "DISCONNECTED TWO", "FORGET? LEFT AGAIN TWO", "FORGOTTEN TWO"],
+     "source": ["terykons/app/bt_audio.c:95"],
+     "checked": true,
+     "checked_by": ["words"],
+     "script": {"setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "bta add ONE", "bta add TWO", "turn K1 1", "wait 1200", "turn K2 1"], "do": ["turn K3 1", "wait 500", "turn K3 -1", "wait 600", "turn K3 -1", "wait 600", "turn K3 -1"], "says": ["CONNECTING TWO", "PLAYS TWO", "DISCONNECTED TWO", "FORGET? LEFT AGAIN TWO", "FORGOTTEN TWO"], "expect": []}
+    },
+    {
      "id": "debug.k3",
      "context": "DEBUG",
      "gesture": ["turn K3"],
@@ -3055,7 +3092,7 @@
      "source": ["terykons/app/knobs.c:248"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": ["tap GLO"], "do": ["turn K4 1", "turn K4 -3"], "says": ["PAGE MIDI, 2 OF 8", "PAGE GLO, 1 OF 8"], "expect": ["page 3"]}
+     "script": {"setup": ["tap GLO"], "do": ["turn K4 1", "turn K4 -3"], "says": ["PAGE MIDI, 2 OF 9", "PAGE GLO, 1 OF 9"], "expect": ["page 3"]}
     },
     {
      "id": "home.speed",
@@ -4648,8 +4685,8 @@
    "theme": "navigation",
    "gesture": ["tap GLO"],
    "context": "any page",
-   "result": "Opens GLO's page shown last; on its pages the next: GLO, MIDI, USB, BT, LINK, SCREEN, DEMOS, DEBUG, and round.",
-   "screen": ["GLO", "MIDI", "USB", "BT", "LINK", "SCREEN", "DEMOS", "DEBUG"],
+   "result": "Opens GLO's page shown last; on its pages the next: GLO, MIDI, USB, BT, BT AUDIO, LINK, SCREEN, DEMOS, DEBUG, and round.",
+   "screen": ["GLO", "MIDI", "USB", "BT", "BT AUDIO", "LINK", "SCREEN", "DEMOS", "DEBUG"],
    "checked": true,
    "entry": "glo.next"
   },
@@ -6272,6 +6309,33 @@
   {
    "theme": "system",
    "gesture": ["turn K1"],
+   "context": "BT AUDIO",
+   "result": "The mix to Bluetooth headphones or a speaker: right ON, left OFF. ON calls the last device, or searches if none is remembered.",
+   "screen": ["BT AUDIO ON", "BT AUDIO OFF"],
+   "checked": true,
+   "entry": "btaudio.k1"
+  },
+  {
+   "theme": "system",
+   "gesture": ["turn K2"],
+   "context": "BT AUDIO",
+   "result": "Picks a device: the remembered ones, those the search found, then SEARCH.",
+   "screen": ["ONE 1 OF 3", "TWO 2 OF 3", "SEARCH 3 OF 3"],
+   "checked": true,
+   "entry": "btaudio.k2"
+  },
+  {
+   "theme": "system",
+   "gesture": ["turn K3"],
+   "context": "BT AUDIO",
+   "result": "Right connects the picked device or searches; left disconnects, and forgets a device that is not connected: turn left twice.",
+   "screen": ["CONNECTING TWO", "PLAYS TWO", "DISCONNECTED TWO", "FORGET? LEFT AGAIN TWO", "FORGOTTEN TWO"],
+   "checked": true,
+   "entry": "btaudio.k3"
+  },
+  {
+   "theme": "system",
+   "gesture": ["turn K1"],
    "context": "LINK",
    "result": "Ableton Link: right ON, left OFF; done half a second after the last turn.",
    "screen": ["LINK ON", "LINK OFF"],
@@ -6904,9 +6968,9 @@
    "id": "glo",
    "button": "GLO",
    "press": 1,
-   "of": 8,
+   "of": 9,
    "name": "GLO",
-   "said": "PAGE GLO, 1 OF 8",
+   "said": "PAGE GLO, 1 OF 9",
    "tracks": "all",
    "knobs": [
     {"knob": "K1", "name": "VOICES", "locks": false},
@@ -6918,76 +6982,91 @@
    "note": "VOICES on synth tracks. K4 has no name on the screen: it goes to the next page or the one before.",
    "source": ["terykons/app/state.c:303"],
    "checked": true,
-   "script": {"setup": ["tap GLO"], "page": "PAGE GLO, 1 OF 8", "turns": [1, -1, -1, 1], "says": ["S1 VOICES", "VELOCITY", "METRONOME", "PAGE MIDI"]},
+   "script": {"setup": ["tap GLO"], "page": "PAGE GLO, 1 OF 9", "turns": [1, -1, -1, 1], "says": ["S1 VOICES", "VELOCITY", "METRONOME", "PAGE MIDI"]},
    "lock_setup": ["tap SEQ", "tapkey 0 100", "tap GLO", "key 0 down 100 0"]
   },
   {
    "id": "midi",
    "button": "GLO",
    "press": 2,
-   "of": 8,
+   "of": 9,
    "name": "MIDI",
-   "said": "PAGE MIDI, 2 OF 8",
+   "said": "PAGE MIDI, 2 OF 9",
    "tracks": "all",
    "knobs": [{"knob": "K1", "name": "CHANNEL"}, {"knob": "K2", "name": "IN"}, {"knob": "K3", "name": "CLOCK"}, {"knob": "K4", "name": "PAGE"}],
    "keys": "Notes on the selected track; in step mode the white keys are its steps and black keys 1 to 8 select the track.",
    "note": "",
    "source": ["terykons/app/state.c:320"],
    "checked": true,
-   "script": {"setup": ["tap GLO", "tap GLO"], "page": "PAGE MIDI, 2 OF 8", "turns": [1, -1, -1, 1], "says": ["S1 CHANNEL", "MIDI IN", "CLOCK", "PAGE USB"]}
+   "script": {"setup": ["tap GLO", "tap GLO"], "page": "PAGE MIDI, 2 OF 9", "turns": [1, -1, -1, 1], "says": ["S1 CHANNEL", "MIDI IN", "CLOCK", "PAGE USB"]}
   },
   {
    "id": "usb",
    "button": "GLO",
    "press": 3,
-   "of": 8,
+   "of": 9,
    "name": "USB",
-   "said": "PAGE USB, 3 OF 8",
+   "said": "PAGE USB, 3 OF 9",
    "tracks": "all",
    "knobs": [null, null, null, {"knob": "K4", "name": "PAGE"}],
    "keys": "Notes on the selected track; in step mode the white keys are its steps and black keys 1 to 8 select the track.",
    "note": "Shows the computer's ten inputs.",
    "source": ["terykons/app/state.c:321"],
    "checked": true,
-   "script": {"setup": ["tap GLO", "tap GLO", "tap GLO"], "page": "PAGE USB, 3 OF 8", "turns": [1, -1, -1, 1], "says": [null, null, null, "PAGE BT"]}
+   "script": {"setup": ["tap GLO", "tap GLO", "tap GLO"], "page": "PAGE USB, 3 OF 9", "turns": [1, -1, -1, 1], "says": [null, null, null, "PAGE BT"]}
   },
   {
    "id": "bt",
    "button": "GLO",
    "press": 4,
-   "of": 8,
+   "of": 9,
    "name": "BT",
-   "said": "PAGE BT, 4 OF 8",
+   "said": "PAGE BT, 4 OF 9",
    "tracks": "all",
    "knobs": [{"knob": "K1", "name": "BLUETOOTH"}, null, null, {"knob": "K4", "name": "PAGE"}],
    "keys": "Notes on the selected track; in step mode the white keys are its steps and black keys 1 to 8 select the track.",
    "note": "",
    "source": ["terykons/app/state.c:330"],
    "checked": true,
-   "script": {"setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO"], "page": "PAGE BT, 4 OF 8", "turns": [1, -1, -1, 1], "says": ["BLUETOOTH", null, null, "PAGE LINK"]}
+   "script": {"setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO"], "page": "PAGE BT, 4 OF 9", "turns": [1, -1, -1, 1], "says": ["BLUETOOTH", null, null, "PAGE BT AUDIO"]}
+  },
+  {
+   "id": "btaudio",
+   "button": "GLO",
+   "press": 5,
+   "of": 9,
+   "name": "BT AUDIO",
+   "said": "PAGE BT AUDIO, 5 OF 9",
+   "tracks": "all",
+   "knobs": [{"knob": "K1", "name": "ON"}, {"knob": "K2", "name": "PICK"}, {"knob": "K3", "name": "CONNECT"}, {"knob": "K4", "name": "PAGE"}],
+   "keys": "Notes on the selected track; in step mode the white keys are its steps and black keys 1 to 8 select the track.",
+   "note": "The mix to Bluetooth headphones or a speaker. Off at every power-on.",
+   "source": ["terykons/app/bt_audio.c:223"],
+   "checked": true,
+   "script": {"setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"], "page": "PAGE BT AUDIO, 5 OF 9", "turns": [1, -1], "says": ["BT AUDIO ON", "BT AUDIO K1 RIGHT FIRST", "BT AUDIO K1 RIGHT FIRST", "PAGE LINK"]}
   },
   {
    "id": "link",
    "button": "GLO",
-   "press": 5,
-   "of": 8,
+   "press": 6,
+   "of": 9,
    "name": "LINK",
-   "said": "PAGE LINK, 5 OF 8",
+   "said": "PAGE LINK, 6 OF 9",
    "tracks": "all",
    "knobs": [{"knob": "K1", "name": "LINK"}, {"knob": "K2", "name": "OVER"}, null, {"knob": "K4", "name": "PAGE"}],
    "keys": "Notes on the selected track; in step mode the white keys are its steps and black keys 1 to 8 select the track.",
    "note": "Ableton Link.",
    "source": ["terykons/app/state.c:341"],
    "checked": true,
-   "script": {"setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"], "page": "PAGE LINK, 5 OF 8", "turns": [1, -1, -1, 1], "says": ["LINK", "OVER", null, "PAGE SCREEN"]}
+   "script": {"setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"], "page": "PAGE LINK, 6 OF 9", "turns": [1, -1, -1, 1], "says": ["LINK", "OVER", null, "PAGE SCREEN"]}
   },
   {
    "id": "screen",
    "button": "GLO",
-   "press": 6,
-   "of": 8,
+   "press": 7,
+   "of": 9,
    "name": "SCREEN",
-   "said": "PAGE SCREEN, 6 OF 8",
+   "said": "PAGE SCREEN, 7 OF 9",
    "tracks": "all",
    "knobs": [{"knob": "K1", "name": "THEME"}, {"knob": "K2", "name": "SKY"}, {"knob": "K3", "name": "SHOW"}, {"knob": "K4", "name": "PAGE"}],
    "keys": "Notes on the selected track; in step mode the white keys are its steps and black keys 1 to 8 select the track.",
@@ -6995,8 +7074,8 @@
    "source": ["terykons/app/state.c:314"],
    "checked": true,
    "script": {
-    "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
-    "page": "PAGE SCREEN, 6 OF 8",
+    "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
+    "page": "PAGE SCREEN, 7 OF 9",
     "turns": [1, -1, -1, 1],
     "says": ["THEME", "SKY", "SHOW", "PAGE DEMOS"]
    }
@@ -7004,10 +7083,10 @@
   {
    "id": "demos",
    "button": "GLO",
-   "press": 7,
-   "of": 8,
+   "press": 8,
+   "of": 9,
    "name": "DEMOS",
-   "said": "PAGE DEMOS, 7 OF 8",
+   "said": "PAGE DEMOS, 8 OF 9",
    "tracks": "all",
    "knobs": [{"knob": "K1", "name": "LOAD"}, {"knob": "K2", "name": "PICK"}, {"knob": "K3", "name": "UPDATE"}, {"knob": "K4", "name": "PAGE"}],
    "keys": "Notes on the selected track; in step mode the white keys are its steps and black keys 1 to 8 select the track.",
@@ -7015,8 +7094,8 @@
    "source": ["terykons/app/state.c:326"],
    "checked": true,
    "script": {
-    "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
-    "page": "PAGE DEMOS, 7 OF 8",
+    "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
+    "page": "PAGE DEMOS, 8 OF 9",
     "turns": [1, -1, -1, 1],
     "says": ["DEMOS", "PICK", "DEMOS", "PAGE DEBUG"]
    }
@@ -7024,10 +7103,10 @@
   {
    "id": "debug",
    "button": "GLO",
-   "press": 8,
-   "of": 8,
+   "press": 9,
+   "of": 9,
    "name": "DEBUG",
-   "said": "PAGE DEBUG, 8 OF 8",
+   "said": "PAGE DEBUG, 9 OF 9",
    "tracks": "all",
    "knobs": [{"knob": "K1", "name": "CORES"}, {"knob": "K2", "name": "RESET"}, {"knob": "K3", "name": "CPU"}, {"knob": "K4", "name": "PAGE"}],
    "keys": "Notes on the selected track; in step mode the white keys are its steps and black keys 1 to 8 select the track.",
@@ -7035,8 +7114,8 @@
    "source": ["terykons/app/state.c:308"],
    "checked": true,
    "script": {
-    "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
-    "page": "PAGE DEBUG, 8 OF 8",
+    "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
+    "page": "PAGE DEBUG, 9 OF 9",
     "turns": [1, -1, -1, 1],
     "says": ["CORES", "DEBUG RESET", "CPU", "PAGE DEMOS"]
    }
@@ -7790,7 +7869,7 @@
    },
    {
     "name": "Bluetooth and Wi-Fi radio",
-    "what": "Bluetooth MIDI (GLO, BT); Wi-Fi for Ableton Link (GLO, LINK).",
+    "what": "Bluetooth MIDI (GLO, BT); the mix to Bluetooth headphones (GLO, BT AUDIO); Wi-Fi for Ableton Link (GLO, LINK).",
     "source": ["terykons/fm1.toml:85", "terykons/fm1.toml:88"]
    }
   ],

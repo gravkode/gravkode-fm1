@@ -1,9 +1,10 @@
 {
  "title": "Cambios",
- "seo": "Cambios de Terykons: versiones del firmware del FM-1", "description": "Terykons versión a versión: Ableton Link, Song Mode, GLUE y EQ, patrones con sonido propio, LIVE y todo lo anterior.",
+ "seo": "Cambios de Terykons: versiones del firmware del FM-1", "description": "Terykons versión a versión: auriculares Bluetooth, Ableton Link, Song Mode, GLUE y EQ, patrones con sonido propio, LIVE y todo lo anterior.",
  "lead": "Lo principal de cada versión. Las notas completas, con la compatibilidad, están en GitHub.",
  "soon": "Aún no ha salido", "full": "Notas de la versión", "see": "Cómo funciona", "older": "Versiones anteriores y archivos de firmware", "older_t": "Todo lo anterior a la 0.62 está en la página de versiones.",
  "items": {
+  "1.10.0": ["Sonido a auriculares Bluetooth", "La página nueva `BT AUDIO`, en [[GLO]], manda toda la mezcla a unos auriculares o un altavoz Bluetooth. El sonido llega entre 0,15 y 0,3 s tarde, así que es para escuchar. El FM-1 recuerda cuatro aparatos y [[K1]] llama al último. Ocupa cerca de una décima parte del procesador. De momento se ha probado con un solo modelo, los Redmi Buds 6 Active. Lo guardado se conserva."],
   "1.9.1": ["Se instala encima de Skiff y FMini-1", "Estos dos firmwares rechazaban Terykons de la 1.6 a la 1.9: el instalador se paraba al principio y no escribía nada. El firmware vuelve a tener el tamaño que aceptan. Si el FM-1 rechaza un archivo, la página de instalación ahora lo dice y explica qué hacer. Todo lo que tocas es igual que en la 1.9.0 y lo guardado se conserva."],
   "1.9.0": ["OCT pasa las páginas", "[[OCT-]] y [[OCT+]] recorren las páginas del sonido, `ENV`, `ARP`, `FX`, `GLO`, el mezclador y `LIVE`, atrás y adelante. Volver a pulsar el botón de la página sigue sirviendo. La octava cambia en HOME y, con [[EDIT]] pulsado, en cualquier página. En los pasos pasan de dieciséis en dieciséis, como antes."],
   "1.8.0": ["El mismo sonido, menos carga", "Las demos de fábrica ocupan de media el 64 % del procesador, en la 1.7.0 era el 70, y suenan igual bit a bit. Vuelve a haber memoria libre para las próximas versiones. `STRING`, `SPEECH` y `PARTICLE` tocan ahora dos notas a la vez entre todas las pistas. La música de fábrica se graba junto al firmware, en la misma actualización."],

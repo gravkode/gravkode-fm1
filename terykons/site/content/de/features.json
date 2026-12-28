@@ -167,6 +167,10 @@
      "t": "USB und Bluetooth in beide Richtungen, eine TRS-Buchse als Eingang. CCs drehen die Regler und werden ins Pattern aufgenommen."
     },
     {
+     "h": "Ton auf Bluetooth-Kopfhörer",
+     "t": "Der ganze Mix geht an Kopfhörer oder eine Box, 0,15 bis 0,3 s verspätet. Zum Hören."
+    },
+    {
      "h": "Ableton Link",
      "t": "Gemeinsames Tempo, gemeinsamer Beat und Start mit Live, Apps auf dem Handy und anderen FM-1."
     },

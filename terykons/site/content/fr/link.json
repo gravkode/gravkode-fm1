@@ -157,7 +157,7 @@
       {
        "id": "faq-sound",
        "q": "Link transporte-t-il le son ?",
-       "a": "Non. Link transporte le tempo, les temps, le départ et l'arrêt. Le son du FM-1 arrive à l'ordinateur par le câble USB ; aucun son ne passe par le Wi-Fi ou le Bluetooth."
+       "a": "Non. Link transporte le tempo, les temps, le départ et l'arrêt. Le son du FM-1 arrive à l'ordinateur par le câble USB ; aucun son ne passe par le Wi-Fi. En Bluetooth, il peut aller vers un casque."
       },
       {
        "id": "faq-wait",
@@ -172,7 +172,7 @@
       {
        "id": "faq-bt",
        "q": "Link marche-t-il en Bluetooth ?",
-       "a": "Non, le Bluetooth du FM-1 ne transporte que le MIDI. Pour Link, il y a le câble, le Wi-Fi d'un routeur et le réseau du FM-1."
+       "a": "Non, le Bluetooth du FM-1 transporte le MIDI et le son vers un casque. Pour Link, il y a le câble, le Wi-Fi d'un routeur et le réseau du FM-1."
       },
       {
        "id": "faq-lost",

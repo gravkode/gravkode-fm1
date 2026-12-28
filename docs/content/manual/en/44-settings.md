@@ -1,6 +1,6 @@
 # Settings: the GLO button {#settings}
 
-Whatever concerns the whole instrument, and not a sound or a pattern, lives under [[GLO]]. There are eight pages, and most of them you will open once and forget.
+Whatever concerns the whole instrument, and not a sound or a pattern, lives under [[GLO]]. There are nine pages, and most of them you will open once and forget.
 
 | Page | What for | Where to read more |
 | --- | --- | --- |
@@ -8,12 +8,13 @@ Whatever concerns the whole instrument, and not a sound or a pattern, lives unde
 | `MIDI` | Channels, who plays incoming notes, clock | [MIDI](#midi) |
 | `USB` | A reminder of what each channel carries | [Sound over USB](#usb-audio) |
 | `BT` | Bluetooth MIDI | [Bluetooth](#bluetooth) |
+| `BT AUDIO` | Sound to Bluetooth headphones | [Sound to headphones](#bt-audio) |
 | `LINK` | Ableton Link | [Link](#link) |
 | `SCREEN` | Colours, the sky, the show | below |
 | `DEMOS` | The factory demos and songs | below |
 | `DEBUG` | The processor's load | [The processor](#cpu) |
 
-Each tap of [[GLO]] opens the next page, and after the eighth comes the first. There is a faster way: hold [[GLO]] and turn [[SELECT]]. On most pages [[K4]] turns them too. Come back to [[GLO]] later and it opens where you left it.
+Each tap of [[GLO]] opens the next page, and after the ninth comes the first. There is a faster way: hold [[GLO]] and turn [[SELECT]]. On most pages [[K4]] turns them too. Come back to [[GLO]] later and it opens where you left it.
 
 ## GLO: voices, keys, metronome {#settings-glo}
 

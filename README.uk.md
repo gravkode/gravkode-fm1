@@ -15,7 +15,7 @@
 
 ---
 
-Поточна версія **1.9.1**: встановлюється просто поверх Skiff і FMini-1, які не приймали версій від 1.6 до 1.9. Нове у 1.9: `OCT-` і `OCT+` гортають сторінки меню назад і вперед; октаву вони міняють на HOME, а із затиснутим `EDIT` на будь-якій сторінці. Нове у 1.8: той самий звук, а процесор зайнятий менше. Нове у 1.7: музика в шести стилях, у кожному демо й ціла пісня. На [сайті](https://gravkode.github.io/gravkode-fm1/): посібник у PDF, Academy із шістдесяти уроків, чотири набори музики. Усе збережене завантажується, як раніше. [Що нового](terykons/docs/RELEASE_1.9.1.md)
+Поточна версія **1.10.0**: звук у Bluetooth-навушники чи колонку, на новій сторінці **BT AUDIO** в GLO. Він запізнюється на 0,15–0,3 с: щоб слухати. Від 1.9.1 встановлюється просто поверх Skiff і FMini-1. Нове у 1.9: `OCT-` і `OCT+` гортають сторінки меню назад і вперед; октаву вони міняють на HOME, а із затиснутим `EDIT` на будь-якій сторінці. Нове у 1.8: той самий звук, а процесор зайнятий менше. Нове у 1.7: музика в шести стилях, у кожному демо й ціла пісня. На [сайті](https://gravkode.github.io/gravkode-fm1/): посібник у PDF, Academy із шістдесяти уроків, чотири набори музики. Усе збережене завантажується, як раніше. [Що нового](terykons/docs/RELEASE_1.10.0.md)
 
 Від 1.6: Ableton Link. FM-1 має спільні темп, долю, старт і стоп з Ableton Live, музичними програмами на телефоні й іншими FM-1: через USB-кабель, твій Wi-Fi або власну мережу. Вмикається в GLO, на сторінці **LINK**; доки не ввімкнеш, його немає. Від версії 1.6 прошивка загалом поширюється за GPL-3.0. [Як це працює](terykons/docs/MANUAL.uk.md#link-glo-ще-раз) · [1.6.0](terykons/docs/RELEASE_1.6.0.md)
 
@@ -71,7 +71,8 @@
 - **MIDI:** вхід по USB, TRS і Bluetooth, вихід по USB і Bluetooth, у кожної доріжки свій канал на вибір (сторінка MIDI на GLO); вхідні
   контролери (CUTOFF, RESONANCE, обвідна, LFO, ручки OSC, VOL, PAN, SEND), pitch bend, тиск і педаль сустейну,
   контролери під час живого запису пишуться локами; і в обидва
-  боки по **Bluetooth** з комп'ютером чи телефоном (сторінка BT на GLO, із коробки вимкнено); FM-1 працює
+  боки по **Bluetooth** з комп'ютером чи телефоном (сторінка BT на GLO, із коробки вимкнено); **мікс у Bluetooth-навушники**
+  чи колонку (сторінка BT AUDIO на GLO, після кожного ввімкнення вимкнено); FM-1 працює
   і як **USB-звукова карта**: мікс на входах 1-2 і кожна доріжка на окремому вході, 3–10 (мультитрек у DAW)
   (на Mac режим мікрофона DAW «Стандартний», не «Ізоляція голосу»: посібник, розділ 10).
 - **Розрахунок голосів на двох ядрах** і **сторінка DEBUG**: середнє й пікове навантаження, час обробки, пропуски
@@ -110,6 +111,7 @@
 | GLO ще раз | MIDI | CHANNEL: канал доріжки (OFF, 1–16) | IN (SELECTED, CHANNELS) | CLOCK (OFF, IN, OUT, IN+OUT) | наступна сторінка |
 | GLO ще раз | USB | Входи комп'ютера: мікс на 1-2, кожна доріжка на своєму, 3–10 (без ручок) | — | — | наступна сторінка |
 | GLO ще раз | BT | Bluetooth MIDI (OFF, ON) | — | — | наступна сторінка |
+| GLO ще раз | BT AUDIO | Мікс у Bluetooth-навушники чи колонку (OFF, ON) | PICK: збережений пристрій, знайдений, SEARCH | CONNECT: праворуч з'єднує або шукає, ліворуч від'єднує або забуває | наступна сторінка |
 | GLO ще раз | LINK | Ableton Link (OFF, ON) | OVER: USB CABLE, WI-FI, OWN WI-FI | — | наступна сторінка |
 | GLO ще раз | SCREEN | THEME: кольори екрана (AMBER MONO, як приходить, TEAL, AMBER, CYAN, ICE, GREEN, LIME, VIOLET, PINK, RED, MONO) | SKY: небо HOME, FX і шоу (DAY, NIGHT) | SHOW: шоу, коли стільки грає без дотику (OFF, 10 S, 30 S, 1 MIN, 2 MIN) | наступна сторінка |
 | GLO ще раз | DEMOS | LOAD: вибране ручкою K2 — у порожні патерни | PICK: усі демо або одна пісня (у порожню SONG) | UPDATE: нові демо замість давніх незмінених | наступна сторінка |
@@ -198,7 +200,7 @@ K1 — TIMBRE, K2 — MORPH, K3 — HARMONICS (на екрані — свої н
 для даних) і натисніть Install. На сайті також посібник і Terykons у браузері: грати мишею чи клавіатурою.
 
 З власної збірки: `python3 terykons/site/build.py --out terykons/build/site --pkg
-terykons/build/terykons-1.9.1.fwsc --version 1.9.1`, потім `python3 -m http.server 8080 --directory terykons/build/site`
+terykons/build/terykons-1.10.0.fwsc --version 1.10.0`, потім `python3 -m http.server 8080 --directory terykons/build/site`
 і `http://localhost:8080/install/`.
 
 З тієї ж сторінки можна повернути заводську прошивку M-VAVE. Встановлення — на ваш власний ризик.
@@ -216,7 +218,7 @@ Terykons — застосунок на fm1-base (`base/`, git-підмодуль
 ```bash
 git clone --recursive https://github.com/gravkode/gravkode-fm1
 export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/fw-AC79_AIoT_SDK"
-python3 base/tools/build.py terykons --release 1.9.1   # terykons/build/terykons-1.9.1.fwsc
+python3 base/tools/build.py terykons --release 1.10.0  # terykons/build/terykons-1.10.0.fwsc
 python3 base/tools/build.py terykons --host             # симулятор для тестів:
 python3 terykons/tests/run_all.py                       # усі тести, яким не потрібен FM-1
 python3 base/tools/build.py terykons --web              # емулятор у браузері (Emscripten)

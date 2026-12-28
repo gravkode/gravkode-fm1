@@ -15,7 +15,7 @@ This book takes you from the first switch-on to a finished recording. If the ins
 - **A song** of 64 rows, to put the patterns in order.
 - **A mixer and effects:** pan, a filter on every track, sidechain, reverb, echo, saturation, the GLUE compressor, an equaliser.
 - **LIVE:** two scenes, a morph between them, four macros and mute groups.
-- **Connections:** MIDI over USB, the MIDI IN jack and Bluetooth, ten channels of audio into the computer, Ableton Link.
+- **Connections:** MIDI over USB, the MIDI IN jack and Bluetooth, ten channels of audio into the computer, sound to Bluetooth headphones, Ableton Link.
 
 ![All of Terykons: what is connected to what](diagram:01-architecture)
 

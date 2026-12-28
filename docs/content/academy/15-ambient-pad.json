@@ -10,7 +10,7 @@
   {"id": "chord", "do": ["[HOME] W7 = PATTERN 7", "K1 -30 = TEMPO 90", "ALGORITHM -3 = ALGO STRING MCH", "OCT- = OCTAVE -1", "EDIT = PAGE OSC, 1 OF 10", "K3 -25 = CHORD 50", "[W6] wait 1500"]},
   {"id": "slow", "do": ["ENV = PAGE ENV, 1 OF 2", "K1 +40 = ATTACK 1000", "K3 +40 = RELEASE 2800", "[W6] wait 3000"]},
   {"id": "two", "do": ["SEQ = STEP ON", "W1 W9 = STEP 9 D3", "[W1] K3 +7 = DURATION 8", "[W9] K3 +7 = DURATION 8", "[W9] K1 -4 = NOTE A#2", "EDIT = PAGE OSC, 1 OF 10", "[W9] K3 +26 = LOCK CHORD 76", "SEQ = PAGE SEQ, 1 OF 4", "K4 +2 = SPEED 1/4", "PLAY = PLAY", "wait 4 bars"]},
-  {"id": "overlap", "do": ["GLO = PAGE GLO, 1 OF 8", "SELECT +1 = S2 VA VCF", "K1 -1 = S2 VOICES OFF", "SELECT -1 = S1 STRING MCH", "K1 +1 = S1 VOICES 2", "shot", "wait 4 bars"]},
+  {"id": "overlap", "do": ["GLO = PAGE GLO, 1 OF 9", "SELECT +1 = S2 VA VCF", "K1 -1 = S2 VOICES OFF", "SELECT -1 = S1 STRING MCH", "K1 +1 = S1 VOICES 2", "shot", "wait 4 bars"]},
   {"id": "dark", "do": ["[EDIT] SELECT +4 = PAGE FILTER, 5 OF 10", "K1 -40 = CUTOFF 1.2K", "LFO = PAGE MOD", "K1 -49 = LFO RATE 1", "K2 +20 = LFO DEPTH 20", "K3 +3 = LFO DEST CUTOFF"]},
   {"id": "hall", "do": ["FX = PAGE HALL, 1 OF 6", "K1 +45 = AMOUNT 45", "K2 +30 = TIME 70", "shot", "[FX] SELECT +3 = PAGE MASTER, 4 OF 6", "K4 +14 = GAIN +7 DB", "wait 4 bars"]},
   {"id": "floor", "do": ["[EDIT] SELECT +3 = PAGE SUB, 8 OF 10", "K1 +60 = LEVEL 60"]},
@@ -23,7 +23,7 @@
  "takes": {"raw": {"after": "two", "bars": 4}, "noair": {"after": "floor", "bars": 4}, "result": {"after": "save", "bars": 4}},
  "compare": [["noair", "result"]],
  "tries": [
-  {"after": "two", "do": ["GLO = PAGE GLO, 1 OF 8", "K1 +1 = S1 VOICES NO VOICE FREE"]},
+  {"after": "two", "do": ["GLO = PAGE GLO, 1 OF 9", "K1 +1 = S1 VOICES NO VOICE FREE"]},
   {"after": "save", "do": ["K1 -20 = VOL S4 60", "SEQ = PAGE SEQ, 1 OF 4", "B1 = S1 STRING MCH", "[W9] K1 -3 = NOTE G2", "EDIT = PAGE SUB, 8 OF 10", "[EDIT] SELECT -7 = PAGE OSC, 1 OF 10", "[W9] K3 -26 = LOCK CHORD 50", "FX = PAGE MASTER, 4 OF 6", "[FX] SELECT -3 = PAGE HALL, 1 OF 6", "K2 +30 = TIME 100"]}
  ],
  "text": {

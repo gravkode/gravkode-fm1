@@ -12,7 +12,7 @@
   {"id": "all", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "[EDIT] W8 = CAPTURE GROUP 4"]},
   {"id": "floor", "do": ["W9 = S1 MUTE", "W11 = S3 MUTE", "W12 = S4 MUTE", "[EDIT] W5 = CAPTURE GROUP 1"]},
   {"id": "tune", "do": ["W8 = MUTE GROUP 4", "W10 = S2 MUTE", "W13 = D1 MUTE", "W14 = D2 MUTE", "W15 = D3 MUTE", "W16 = D4 MUTE", "[EDIT] W6 = CAPTURE GROUP 2", "shot"]},
-  {"id": "net", "do": ["GLO = PAGE GLO, 1 OF 8", "GLO = PAGE MIDI, 2 OF 8", "GLO = PAGE USB, 3 OF 8", "GLO = PAGE BT, 4 OF 8", "GLO = PAGE LINK, 5 OF 8", "K2 +2 = OVER OWN WI-FI", "K1 +1 = LINK ON"]},
+  {"id": "net", "do": ["GLO = PAGE GLO, 1 OF 9", "GLO = PAGE MIDI, 2 OF 9", "GLO = PAGE USB, 3 OF 9", "GLO = PAGE BT, 4 OF 9", "GLO = PAGE BT AUDIO, 5 OF 9", "GLO = PAGE LINK, 6 OF 9", "K2 +2 = OVER OWN WI-FI", "K1 +1 = LINK ON"]},
   {"id": "two", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "W5 = MUTE GROUP 1", "PLAY = PLAY", "wait 4 bars", "W6 = MUTE GROUP 2", "wait 4 bars"]},
   {"id": "form", "do": ["W5 = MUTE GROUP 1", "wait 2 bars", "W8 = MUTE GROUP 4", "wait 2 bars", "W6 = MUTE GROUP 2", "K3 +40 = SPACE 40", "wait 1 bars", "[EDIT] W3 = LIVE RESET", "W8 = MUTE GROUP 4", "wait 2 bars"]},
   {"id": "end", "do": ["PLAY = STOP", "SAVE = SAVED"]}
@@ -34,7 +34,7 @@
    "do": ["K2 -1 = OVER WI-FI", "sim wifi_net NETWORK PASSWORD 6, link_peer 132, wifi scan, wait 3000, wifi join NETWORK PASSWORD, wait 9000 = LINK 1 PEER", "PLAY = PLAY AT THE BAR", "sim wait 2500", "sim link_peer play 0, wait 2500 = STOP LINK"]
   },
   {"after": "end", "do": ["HOME = PAGE HOME, 1 OF 4", "HOME = PAGE TEMPO, 2 OF 4", "HOME = PAGE PATTERN, 3 OF 4", "K4 -1 = TEMPO THE SONG'S"]},
-  {"after": "end", "do": ["GLO = PAGE LINK, 5 OF 8", "K2 -1 = OVER WI-FI"]}
+  {"after": "end", "do": ["GLO = PAGE LINK, 6 OF 9", "K2 -1 = OVER WI-FI"]}
  ],
  "text": {
   "uk": {

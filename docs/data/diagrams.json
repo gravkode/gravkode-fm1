@@ -5814,7 +5814,7 @@
   {
    "id": "bluetooth_midi",
    "title": "Bluetooth MIDI",
-   "intro": "The FM-1 is the device; one computer or phone connects to it. The same messages as over USB, both ways. No sound goes over Bluetooth.",
+   "intro": "The FM-1 is the device; one computer or phone connects to it. The same messages as over USB, both ways. Sound to headphones is a page of its own, BT AUDIO.",
    "nodes": [
     {
      "id": "bt",

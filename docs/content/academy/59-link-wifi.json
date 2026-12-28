@@ -9,12 +9,12 @@
  "screen_words": ["ALONE", "CONNECTING", "NO NETWORK YET", "NAME", "PASSWORD"],
  "steps": [
   {"id": "copy", "do": ["[HOME] W6 = PATTERN 6", "[HOME] OCT- = COPY PATTERN 6", "[HOME] W7 = PATTERN 7", "[HOME] OCT+ OCT+ = PASTE P6 INTO P7", "[HOME] SEL = PAGE LIVE, 1 OF 2", "[EDIT] W14 = LIVE SET DUB TECHNO"]},
-  {"id": "road", "do": ["GLO = PAGE GLO, 1 OF 8", "GLO = PAGE MIDI, 2 OF 8", "GLO = PAGE USB, 3 OF 8", "GLO = PAGE BT, 4 OF 8", "GLO = PAGE LINK, 5 OF 8", "K2 +1 = OVER WI-FI", "K1 +1 = LINK ON", "shot"]},
+  {"id": "road", "do": ["GLO = PAGE GLO, 1 OF 9", "GLO = PAGE MIDI, 2 OF 9", "GLO = PAGE USB, 3 OF 9", "GLO = PAGE BT, 4 OF 9", "GLO = PAGE BT AUDIO, 5 OF 9", "GLO = PAGE LINK, 6 OF 9", "K2 +1 = OVER WI-FI", "K1 +1 = LINK ON", "shot"]},
   {"id": "net", "do": []},
   {"id": "friends", "do": []},
   {"id": "start", "do": ["PLAY = PLAY", "wait 4 bars"]},
   {"id": "leave", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "W7 = MUTE GROUP 3", "K3 +80 = SPACE 80", "wait 2 bars", "[EDIT] W3 = LIVE RESET", "W8 = MUTE GROUP 4", "wait 2 bars"]},
-  {"id": "own", "do": ["GLO = PAGE LINK, 5 OF 8", "K2 +1 = OVER OWN WI-FI", "K2 -1 = OVER WI-FI"]},
+  {"id": "own", "do": ["GLO = PAGE LINK, 6 OF 9", "K2 +1 = OVER OWN WI-FI", "K2 -1 = OVER WI-FI"]},
   {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
  ],
  "takes": {

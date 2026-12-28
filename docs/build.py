@@ -133,7 +133,7 @@ def single(kind, name, lang, version, check, css=''):
     for turn in range(3):
         blocks = Blocks(lang)
         d = Doc(blocks, pages)
-        h = d.convert(f.read_text())
+        h = d.convert(f.read_text().replace('{version}', version))   # (the cheat sheet names its version)
         own = DOCS / 'theme' / f'{kind}.css'
         look = running('q', word(kind, lang)) + '.chapter{page:q}' + (own.read_text() if own.exists() else '') + css
         body = (cover(kind, lang, version, f'cover-{kind}') if kind == 'quick' else '') + f'<section class="chapter {kind}">{h}</section>'

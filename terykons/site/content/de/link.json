@@ -157,7 +157,7 @@
       {
        "id": "faq-sound",
        "q": "Überträgt Link Ton?",
-       "a": "Nein. Link überträgt Tempo, Beat, Start und Stopp. Der Ton des FM-1 kommt über das USB-Kabel in den Computer; über WLAN oder Bluetooth geht kein Ton."
+       "a": "Nein. Link überträgt Tempo, Beat, Start und Stopp. Der Ton des FM-1 kommt über das USB-Kabel in den Computer; über WLAN geht kein Ton. Über Bluetooth kann er an Kopfhörer gehen."
       },
       {
        "id": "faq-wait",
@@ -172,7 +172,7 @@
       {
        "id": "faq-bt",
        "q": "Geht Link über Bluetooth?",
-       "a": "Nein, über Bluetooth läuft am FM-1 nur MIDI. Für Link gibt es das Kabel, das WLAN eines Routers und das eigene Netz des FM-1."
+       "a": "Nein, über Bluetooth laufen am FM-1 MIDI und der Ton für Kopfhörer. Für Link gibt es das Kabel, das WLAN eines Routers und das eigene Netz des FM-1."
       },
       {
        "id": "faq-lost",

@@ -15,7 +15,7 @@ reverb, all on the FM-1's own panel and screen.
 
 ---
 
-Current version **1.9.1**: installs straight over Skiff and FMini-1, which refused 1.6 to 1.9. New in 1.9: `OCT-` and `OCT+` turn a menu's pages, back and on; the octave is theirs on HOME, and with `EDIT` held on every page. New in 1.8: the same sound for less of the processor. New in 1.7: music in six styles, a demo and a whole song in each. On [the site](https://gravkode.github.io/gravkode-fm1/en/): a manual as a PDF, the Academy with sixty lessons, four packs of music. Everything you saved loads as before. [What is new](terykons/docs/RELEASE_1.9.1.md)
+Current version **1.10.0**: the sound to Bluetooth headphones or a speaker, on GLO's new page **BT AUDIO**. It comes 0.15 to 0.3 s late: to listen by. Since 1.9.1 it installs straight over Skiff and FMini-1. New in 1.9: `OCT-` and `OCT+` turn a menu's pages, back and on; the octave is theirs on HOME, and with `EDIT` held on every page. New in 1.8: the same sound for less of the processor. New in 1.7: music in six styles, a demo and a whole song in each. On [the site](https://gravkode.github.io/gravkode-fm1/en/): a manual as a PDF, the Academy with sixty lessons, four packs of music. Everything you saved loads as before. [What is new](terykons/docs/RELEASE_1.10.0.md)
 
 Since 1.6: Ableton Link. The FM-1 shares one tempo, one beat and start and stop with Ableton Live, music apps on a phone and other FM-1s: over the USB cable, your Wi-Fi or a network of its own. Turn it on in GLO, on the **LINK** page; it is off until you do. The firmware as a whole is under the GPL-3.0 since 1.6. [How](terykons/docs/MANUAL.md#link-glo-again) · [1.6.0](terykons/docs/RELEASE_1.6.0.md)
 
@@ -68,7 +68,8 @@ What every version brought: [the releases](https://github.com/gravkode/gravkode-
 - **MIDI** in over USB, TRS and Bluetooth, out over USB and Bluetooth, each track on a channel of its choosing (GLO's MIDI page); controllers in
   (CUTOFF, RESONANCE, the envelope, the LFO, the OSC knobs, VOL, PAN, SEND), pitch bend, pressure and the sustain
   pedal, controllers recorded as locks while recording live; and both ways
-  over **Bluetooth** with a computer or a phone (GLO's BT page, off as it comes); the FM-1 is
+  over **Bluetooth** with a computer or a phone (GLO's BT page, off as it comes); **the mix to Bluetooth headphones**
+  or a speaker (GLO's BT AUDIO page, off at every power-on); the FM-1 is
   also a **USB sound card**: the mix on inputs 1-2 and each track on its own input, 3 to 10 (a multitrack in a DAW)
   (on a Mac, the DAW's Mic Mode Standard, not Voice Isolation: the manual, section 10).
 - **Two-core voice rendering** and a **DEBUG page** showing average/peak load, worker timing, audio xruns and voice cuts.
@@ -106,6 +107,7 @@ What every version brought: [the releases](https://github.com/gravkode/gravkode-
 | GLO again | MIDI | CHANNEL: the track's (OFF, 1 to 16) | IN (SELECTED, CHANNELS) | CLOCK (OFF, IN, OUT, IN+OUT) | next page |
 | GLO again | USB | The computer's inputs: the mix on 1-2, each track on its own, 3 to 10 (no knob) | — | — | next page |
 | GLO again | BT | Bluetooth MIDI (OFF, ON) | — | — | next page |
+| GLO again | BT AUDIO | The mix to Bluetooth headphones or a speaker (OFF, ON) | PICK: a remembered device, a found one, SEARCH | CONNECT: right connects or searches, left disconnects or forgets | next page |
 | GLO again | LINK | Ableton Link (OFF, ON) | OVER: USB CABLE, WI-FI, OWN WI-FI | — | next page |
 | GLO again | SCREEN | THEME: the screen's colours (AMBER MONO as it comes, TEAL, AMBER, CYAN, ICE, GREEN, LIME, VIOLET, PINK, RED, MONO) | SKY: the sky of HOME, FX and the show (DAY, NIGHT) | SHOW: the show after so long playing untouched (OFF, 10 S, 30 S, 1 MIN, 2 MIN) | next page |
 | GLO again | DEMOS | LOAD: what K2 has picked, into empty patterns | PICK: all the demos, or one song (into an empty SONG) | UPDATE: new demos for old ones left as they came | next page |
@@ -190,7 +192,7 @@ In Chrome or Edge, open [https://gravkode.github.io/gravkode-fm1/install/](https
 and press Install. The site also has the manual and Terykons in the browser, played with the mouse or the keyboard.
 
 From a build of your own: `python3 terykons/site/build.py --out terykons/build/site --pkg
-terykons/build/terykons-1.9.1.fwsc --version 1.9.1`, then `python3 -m http.server 8080 --directory terykons/build/site`
+terykons/build/terykons-1.10.0.fwsc --version 1.10.0`, then `python3 -m http.server 8080 --directory terykons/build/site`
 and `http://localhost:8080/install/`.
 
 The same page writes M-VAVE's stock firmware back. Installing is at your own risk.
@@ -208,7 +210,7 @@ Docker), JieLi's AC79 SDK and Python with Pillow.
 ```bash
 git clone --recursive https://github.com/gravkode/gravkode-fm1
 export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/fw-AC79_AIoT_SDK"
-python3 base/tools/build.py terykons --release 1.9.1   # terykons/build/terykons-1.9.1.fwsc
+python3 base/tools/build.py terykons --release 1.10.0  # terykons/build/terykons-1.10.0.fwsc
 python3 base/tools/build.py terykons --host             # the simulator, for the tests:
 python3 terykons/tests/run_all.py                       # every test that needs no FM-1
 python3 base/tools/build.py terykons --web              # the browser emulator (Emscripten)

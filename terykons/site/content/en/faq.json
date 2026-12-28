@@ -123,7 +123,7 @@
        "id": "bluetooth",
        "q": "Does sound go to Bluetooth headphones?",
        "a": [
-        "No, Bluetooth carries MIDI alone: notes, clock and control. Sound leaves by the speaker, the headphone jack and USB."
+        "Yes, since 1.10. Open `BT AUDIO` under [[GLO]], turn [[K1]] right, pick your headphones with [[K2]] and connect them with [[K3]]. The sound comes 0.15 to 0.3 s late: good for listening, too late for playing the keys. While it plays there, the FM-1's own speaker is silent."
        ]
       },
       {

@@ -838,7 +838,7 @@ wait 30
 tap GLO
 wait 30
 press GLO
-turn SELECT 3
+turn SELECT 4
 release GLO
 wait 30
 expect page 23
@@ -983,6 +983,25 @@ shot screen-link.png
 turn K1 -1
 wait 700
 expect abl_on 0
+# (1.10) BT AUDIO, before LINK: two devices found, then the first connected and playing; off again
+press GLO
+turn SELECT -1
+release GLO
+wait 60
+expect page 41
+bta add HEADPHONES
+bta add SPEAKER
+turn K1 1
+wait 1300
+expect phones_rows 3
+wait 1800
+shot screen-bt-audio-found.png
+turn K3 1
+wait 3000
+expect bta 7
+shot screen-bt-audio.png
+turn K1 -1
+wait 200
 # (0.36) the splash at power-on: the logo, as the FM-1 draws it
 splash
 shot screen-logo.png

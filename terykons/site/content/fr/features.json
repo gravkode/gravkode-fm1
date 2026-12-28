@@ -167,6 +167,10 @@
      "t": "USB et Bluetooth dans les deux sens, une prise TRS en entrée. Les CC tournent les potards et s'enregistrent dans le pattern."
     },
     {
+     "h": "Le son sur un casque Bluetooth",
+     "t": "Tout le mix part vers un casque ou une enceinte, avec 0,15 à 0,3 s de retard. Pour écouter."
+    },
+    {
      "h": "Ableton Link",
      "t": "Tempo, temps et départ communs avec Live, les applis du téléphone et d'autres FM-1."
     },

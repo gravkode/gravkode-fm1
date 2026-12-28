@@ -74,7 +74,7 @@
   {"from": "y1.l", "to": "y0.r", "kind": "midi", "label": {"en": "notes from keys, steps and arpeggios, clock", "uk": "ноти клавіш, кроків, арпеджіо, клок", "ru": "ноты клавиш, шагов, арпеджио, клок"}, "room": 440, "at": [485, 100]}
  ],
  "texts": [
-  {"x": 485, "y": 154, "text": {"en": "one device at a time; no sound over Bluetooth", "uk": "один пристрій за раз; звук через Bluetooth не йде", "ru": "одно устройство за раз; звук по Bluetooth не идёт"}, "anchor": "middle"},
+  {"x": 485, "y": 154, "text": {"en": "one device at a time; sound has a page of its own, BT AUDIO", "uk": "один пристрій за раз; для звуку є своя сторінка, BT AUDIO", "ru": "одно устройство за раз; для звука есть своя страница, BT AUDIO"}, "anchor": "middle"},
   {"x": 28, "y": 260, "text": {"en": "sent", "uk": "послано", "ru": "послан"}, "bold": true},
   {"x": 28, "y": 306, "text": {"en": "through the radio", "uk": "через радіо", "ru": "через радио"}, "bold": true},
   {"x": 28, "y": 352, "text": {"en": "played by the FM-1", "uk": "грає FM-1", "ru": "играет FM-1"}, "bold": true},

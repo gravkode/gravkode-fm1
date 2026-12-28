@@ -167,6 +167,10 @@
      "t": "USB y Bluetooth en los dos sentidos y una entrada TRS. Los CC giran los mandos y se graban en el patrón."
     },
     {
+     "h": "Sonido a auriculares Bluetooth",
+     "t": "Toda la mezcla va a unos auriculares o a un altavoz, entre 0,15 y 0,3 s tarde. Para escuchar."
+    },
+    {
      "h": "Ableton Link",
      "t": "Tempo, pulso y arranque compartidos con Live, apps del móvil y otros FM-1."
     },

@@ -56,7 +56,8 @@ The figures come from the firmware's code and from measurements on a first-batch
 
 | | |
 | --- | --- |
-| Bluetooth | Low Energy, MIDI, one connection; the FM-1 waits for a computer or phone |
+| Bluetooth MIDI | Low Energy, one connection; the FM-1 waits for a computer or phone |
+| Bluetooth audio | A2DP, SBC, 44.1 kHz, stereo; one pair of headphones or one speaker, 0.15–0.3 s late; four remembered |
 | Wi-Fi | 2.4 GHz, for Ableton Link |
 | Networks remembered | 4 |
 | `OWN WI-FI` | up to 4 devices |
@@ -84,10 +85,10 @@ The figures come from the firmware's code and from measurements on a first-batch
 - It does not work at 48 kHz.
 - It does not send knob moves over MIDI, nor let you reassign CC numbers.
 - It does not take USB devices: to a computer it is a device itself.
-- It carries no audio over Bluetooth or Wi-Fi.
+- It carries no audio over Wi-Fi, and takes none in over Bluetooth.
 - It does not join 5 GHz networks.
 - It does not promise every voice at the heaviest settings: when the processor falls behind, the tail of a released note fades early, or the oldest note if there is no tail.
 - It does not empty a place with a sound of yours: you can only replace it.
 :::
 
-Not yet tried on real hardware: newer FM-1s with the UC25HQ80 chip, USB audio on Windows and Linux, Bluetooth with Windows and Android.
+Not yet tried on real hardware: newer FM-1s with the UC25HQ80 chip, USB audio on Windows and Linux, Bluetooth MIDI with Windows and Android, Bluetooth sound with anything but Redmi Buds 6 Active.

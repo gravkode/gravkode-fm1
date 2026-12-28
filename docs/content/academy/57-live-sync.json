@@ -10,7 +10,7 @@
   {"id": "copy", "do": ["[HOME] OCT- = COPY PATTERN 7", "[HOME] W8 = PATTERN 8", "[HOME] OCT+ OCT+ = PASTE P7 INTO P8"]},
   {"id": "verse", "do": ["HOME = PAGE TEMPO, 2 OF 4", "HOME = PAGE PATTERN, 3 OF 4", "K2 +1 = MIXER THIS PATTERN'S", "SEL = PAGE MIXER, 1 OF 5", "SELECT +3 = S4 PHASE DIST", "K1 -100 = VOL S4 0", "SELECT +4 = D4 RING HAT", "K1 -100 = VOL D4 0", "SELECT -5 = S3 CHORDS", "K1 -20 = VOL S3 80", "SELECT -1 = S2 VA VCF", "K1 -15 = VOL S2 70"]},
   {"id": "hand", "do": ["PLAY = PLAY", "wait 2 bars", "[HOME] W7 = NEXT PATTERN 7", "wait 4 bars = PATTERN 7", "PLAY = STOP", "[HOME] W8 = PATTERN 8"]},
-  {"id": "clock", "do": ["GLO = PAGE GLO, 1 OF 8", "GLO = PAGE MIDI, 2 OF 8", "K3 -2 = CLOCK IN", "shot"]},
+  {"id": "clock", "do": ["GLO = PAGE GLO, 1 OF 9", "GLO = PAGE MIDI, 2 OF 9", "K3 -2 = CLOCK IN", "shot"]},
   {"id": "sync", "do": []},
   {"id": "line", "do": []},
   {"id": "save", "do": ["SAVE = SAVED"]}

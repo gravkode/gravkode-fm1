@@ -21,7 +21,7 @@
 | [[LFO]] | `MOD` |
 | [[ARP]] | `ARP` `ARP 2` `RANDOM` |
 | [[FX]] | `HALL` `TAPE` `ECHO` `MASTER` `GLUE` `EQ` |
-| [[GLO]] | `GLO` `MIDI` `USB` `BT` `LINK` `SCREEN` `DEMOS` `DEBUG` |
+| [[GLO]] | `GLO` `MIDI` `USB` `BT` `BT AUDIO` `LINK` `SCREEN` `DEMOS` `DEBUG` |
 
 [[OCT-]] [[OCT+]] листают эти страницы назад и вперёд. С зажатым [[EDIT]] они меняют октаву, как на HOME.
 :::
@@ -114,7 +114,7 @@
 ## Белые клавиши, когда не играют нот {#cheat-keys}
 
 ::: site
-Terykons 1.7. Руководство, звуки и эмулятор: **gravkode.github.io/gravkode-fm1**
+Terykons {version}. Руководство, звуки и эмулятор: **gravkode.github.io/gravkode-fm1**
 :::
 
 | | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
@@ -224,6 +224,7 @@ Terykons 1.7. Руководство, звуки и эмулятор: **gravkode
 | Каналы | [[S1]]–[[S4]] 1–4, [[D1]]–[[D4]] 5–8 |
 | Входы | USB, Bluetooth, гнездо TRS |
 | Выходы | USB, Bluetooth |
+| Звук в Bluetooth | [[GLO]] `BT AUDIO`: [[K1]] `ON`, [[K2]] выбирает, [[K3]] соединяет |
 | Program 0–15 | паттерн 1–16 |
 | CC 7, 10, 91 | `VOL` `PAN` `SEND` |
 | CC 16, 17, 18 | [[K1]] [[K2]] [[K3]] на `OSC` или `DRUM` |
@@ -236,7 +237,7 @@ Terykons 1.7. Руководство, звуки и эмулятор: **gravkode
 ::: c-aid Нет звука? Что-то не так?
 | | |
 | --- | --- |
-| Совсем тихо | [[MASTER]] выше; `LIVE`: [[EDIT]] + 3 |
+| Совсем тихо | [[MASTER]] выше; `LIVE`: [[EDIT]] + 3; `BT AUDIO` на `OFF` |
 | Дорожка молчит | мьют, чужое соло, `VOL`, `VOICES` на `OFF` |
 | Нет нот | включены шаги: [[HOME]] выключает |
 | Шаги пропадают | короткая `LENGTH` или работает `COND` |

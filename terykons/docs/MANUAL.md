@@ -86,6 +86,7 @@ FM-1's own panel and screen; the settings and the pattern stay across a power cy
 - **Follow a MIDI clock:** GLO to its MIDI page, K3 CLOCK to IN (section 4).
 - **Play it from a computer or a phone without a cable:** GLO until BT, K1 to the right; then pick Terykons and its
   four characters (Terykons 1A9F, say) among the computer's or the phone's Bluetooth MIDI devices (section 10).
+- **Listen in Bluetooth headphones:** GLO until BT AUDIO, K1 to the right, pick them with K2, K3 to the right (section 4).
 
 ---
 
@@ -213,7 +214,7 @@ From the top:
 | HOME | Home: from every page HOME's terricons (every track); on them, TEMPO (TEMPO, SWING, LENGTH); again PATTERN (what this pattern has of its own); again SONG (the patterns in order); again the terricons. From step mode, on any page: the terricons, step mode off. Hold HOME and a white key: choose a pattern (several one after another: a chain); with OCT-, OCT+, REC: copy, paste, clear it (paste and clear pressed twice); with EDIT: reload it, as last saved (pressed twice); with SEQ: undo (section 5); with SEL: LIVE, and back to HOME |
 | LFO | The MOD page: the selected synth track's LFO RATE, LFO DEPTH, LFO DEST |
 | ENV | The ENV page: the selected synth track's ATTACK, DECAY, RELEASE; again ENV 2: its SUSTAIN, CURVE, RANGE |
-| GLO | The GLO page: VOICES, VELOCITY, METRONOME; again MIDI (the tracks' channels, IN, CLOCK); again USB (the computer's inputs, the mix and each track on its own); again BT (Bluetooth MIDI, on or off); again LINK (Ableton Link: one tempo and beat with Live and other apps); again SCREEN (THEME, the screen's colours; SKY; SHOW, the show, section 5); again DEMOS (the demos, or a factory song, into the empty patterns); again DEBUG (section 11). From another page it opens the one shown last. Hold GLO and turn SELECT to jump to any of them |
+| GLO | The GLO page: VOICES, VELOCITY, METRONOME; again MIDI (the tracks' channels, IN, CLOCK); again USB (the computer's inputs, the mix and each track on its own); again BT (Bluetooth MIDI, on or off); again BT AUDIO (the mix to Bluetooth headphones); again LINK (Ableton Link: one tempo and beat with Live and other apps); again SCREEN (THEME, the screen's colours; SKY; SHOW, the show, section 5); again DEMOS (the demos, or a factory song, into the empty patterns); again DEBUG (section 11). From another page it opens the one shown last. Hold GLO and turn SELECT to jump to any of them |
 | FX | The effect's pages, again for the next: HALL, TAPE, ECHO, MASTER (section 7), GLUE, EQ (section 4); held with SELECT, a jump. Half lit while the effect runs |
 | ARP | The selected synth track's arpeggiator: ARP (MODE, RATE, OCTAVES), again ARP 2 (GATE, HOLD), again RANDOM: the track's steps varied by chance (section 4); on a drum track RANDOM at once. Held with SELECT, a jump. Half lit while the arp is on |
 | EDIT | The sound: the selected track's sound pages, OSC → extra sound pages → FILTER → FLT MOD → CHARACTER → SUB → UNISON → OUTPUT and round, opening on the one last shown; a drum track's DRUM → SHAPE → CLICK → OUTPUT. Hold EDIT and turn SELECT to jump through them (a 6-OP FM bank has 9 or 18). Held with a white key: that step's locks cleared (section 5). In step mode the white keys stay the steps on these pages: a step held and a knob turned locks it. Held alone for 0.4 s: its hint (below); let go then, nothing |
@@ -932,6 +933,36 @@ the next start, with the settings. Beside ON, the link in a word; under the NAME
 
 BLUETOOTH CONNECTED and BLUETOOTH DISCONNECTED are said as the link comes and goes. One computer or phone at a
 time. The page has one knob, K1.
+
+### BT AUDIO (GLO again)
+
+![GLO's BT AUDIO page, BT AUDIO filled in the tabs: ON, PLAYS; a list of the headphones, marked PLAYS, a speaker, marked NEW, and SEARCH; under it that the sound is 0.15 to 0.3 s late and the FM-1 itself silent](img/screen-bt-audio.png "The BT AUDIO page")
+
+GLO again opens BT AUDIO: the whole mix to Bluetooth headphones or a speaker. It comes 0.15 to 0.3 s late, so it is to
+listen by, not to play the keys by. It has nothing to do with the page BT, whose MIDI can stay off.
+
+| Knob | Setting | What it does |
+| --- | --- | --- |
+| K1 | ON | Right: on. It calls the last device at once, or searches when none is remembered. Left: off, and the FM-1's own speaker is back |
+| K2 | PICK | The remembered devices (KNOWN), those the search has found (NEW), then SEARCH |
+| K3 | CONNECT | Right: connects the one picked, or searches. Left: disconnects; on a remembered one that is not connected, left twice forgets it |
+
+**The first time:** put the headphones in pairing mode, K1 to the right, wait for the list, K2 to yours, K3 to the right:
+CONNECTING, then PLAYS. The FM-1 remembers four devices and shows up to eight it has found.
+
+While it plays, the FM-1's own speaker and headphone jack are silent; the volume is MASTER's, and the computer's sound
+(USB) goes to the headphones too. It is off again after every power-on. It takes about a tenth of the processor, and lends the end of
+ECHO's line: the line holds 0.8 s meanwhile (a 1/2 is halved under 146 BPM, not 108), and until the FM-1 is switched off
+a little less than before (under 114).
+
+| Shown | What to do |
+| --- | --- |
+| NONE FOUND | Pairing mode again, then K3 to the right |
+| NO ANSWER | They are off, or a phone has them: disconnect them there, K3 to the right |
+| REFUSED | Forget them (K3 left, twice), then search anew |
+| DISCONNECTED | Switched off or too far: K3 to the right calls them back |
+
+Tried with one pair, Redmi Buds 6 Active.
 
 ### LINK (GLO again)
 
@@ -1680,7 +1711,7 @@ QUALITY colours only the effect: the dry sound stays clean. Off DIGITAL the reve
 | K3 | FEEDBACK | How many repeats: one at 0, on and on near 100 (on the tapes a little over: the saturation holds them) |
 | K4 | HALL | HALL's AMOUNT |
 
-The echo follows the tempo (a MIDI clock in too). Its line holds 1.1 s: a time longer than that, at a slow tempo, is
+The echo follows the tempo (a MIDI clock in too). Its line holds 1.1 s (0.8 s while BT AUDIO is on): a time longer than that, at a slow tempo, is
 halved until it fits, still in time. Turning TIME glides to the new time, as a tape does, its pitch bending on the way.
 Its repeats darken as they go round, more on the tapes.
 
@@ -1894,8 +1925,8 @@ connects, then CONNECTED.
 One computer or phone at a time. The FM-1 does not pair: there is no code to enter. macOS and iOS connect without
 pairing; a device that insists on pairing first (some Windows and Android ones) does not connect. Over Bluetooth messages arrive in small bursts, some milliseconds apart: fine for playing,
 and for a clock a DAW smooths; the cable is tighter. A clock coming in over Bluetooth is held back, up to 120 ms, so that it
-runs evenly. Bluetooth carries MIDI alone: no sound, and the FM-1 does not
-itself connect to a Bluetooth keyboard or controller. Windows and Android are not tested.
+runs evenly. The FM-1 does not itself connect to a Bluetooth keyboard or controller. The sound to Bluetooth headphones is
+the page BT AUDIO's (section 4). Windows and Android are not tested.
 
 **USB audio:** the FM-1 is also a USB sound card, 16-bit at 44.1 kHz, no driver needed: ten inputs and two outputs
 (GLO's USB page shows them):

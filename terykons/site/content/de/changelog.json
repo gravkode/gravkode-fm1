@@ -1,9 +1,10 @@
 {
  "title": "Changelog",
- "seo": "Terykons-Changelog: alle Versionen der FM-1-Firmware", "description": "Terykons, Version für Version: Ableton Link, Song Mode, GLUE und EQ, Patterns mit eigenen Sounds, LIVE und alles davor.",
+ "seo": "Terykons-Changelog: alle Versionen der FM-1-Firmware", "description": "Terykons, Version für Version: Bluetooth-Kopfhörer, Ableton Link, Song Mode, GLUE und EQ, Patterns mit eigenen Sounds, LIVE und alles davor.",
  "lead": "Das Wichtigste aus jeder Version. Die vollständigen Notizen, auch zur Kompatibilität, stehen auf GitHub.",
  "soon": "Noch nicht erschienen", "full": "Release Notes", "see": "Wie es funktioniert", "older": "Ältere Versionen und Firmware-Dateien", "older_t": "Alles vor 0.62 liegt auf der Release-Seite.",
  "items": {
+  "1.10.0": ["Ton auf Bluetooth-Kopfhörer", "Die neue Seite `BT AUDIO` unter [[GLO]] schickt den ganzen Mix an Bluetooth-Kopfhörer oder eine Box. Der Ton kommt 0,15 bis 0,3 s verspätet, ist also zum Hören da. Der FM-1 merkt sich vier Geräte, und [[K1]] ruft das letzte. Das kostet etwa ein Zehntel des Prozessors. Ausprobiert ist bisher ein Modell, die Redmi Buds 6 Active. Was du gespeichert hast, bleibt."],
   "1.9.1": ["Lässt sich über Skiff und FMini-1 installieren", "Diese beiden Firmwares haben Terykons 1.6 bis 1.9 abgelehnt: Der Installer blieb gleich am Anfang stehen und schrieb nichts. Jetzt hat die Firmware wieder die Größe, die sie annehmen. Lehnt der FM-1 eine Datei ab, sagt die Installationsseite das jetzt und erklärt, was zu tun ist. Beim Spielen ist alles wie in 1.9.0, und was du gespeichert hast, bleibt."],
   "1.9.0": ["OCT blättert die Seiten um", "[[OCT-]] und [[OCT+]] gehen durch die Seiten von Klang, `ENV`, `ARP`, `FX`, `GLO`, Mixer und `LIVE`, zurück und vor. Noch einmal auf den Knopf der Seite drücken geht weiterhin. Die Oktave wechselt auf HOME und, mit gehaltenem [[EDIT]], auf jeder Seite. In den Steps blättern sie wie bisher um je sechzehn."],
   "1.8.0": ["Derselbe Klang, weniger Last", "Die Werksdemos brauchen im Schnitt 64 % des Prozessors, bei 1.7.0 waren es 70, und sie klingen Bit für Bit gleich. Für die nächsten Versionen ist wieder Speicher frei. `STRING`, `SPEECH` und `PARTICLE` spielen jetzt zwei Noten gleichzeitig über alle Spuren. Die Werksmusik wird beim selben Update neben die Firmware geschrieben."],

@@ -250,7 +250,7 @@ ENGINE = {}
 
 def engines(rec):
     cpp = "terykons/dsp/grav_plaits.cpp"
-    info = re.findall(r'^  /\* (\w+) +\*/ \{ "([^"]+)", +(\w+), +(true|false), +([\d.]+)f, +([\w:]+), \{"(\w+)", "(\w+)", "(\w+)"\} \}',
+    info = re.findall(r'^  /\* (\w+) +\*/ \{ "([^"]+)", +(\w+), +(true|false), +([\d.]+)f, +\{"(\w+)", "(\w+)", "(\w+)"\} \}',
                       text(cpp), re.M)
     if len(info) != len(rec["engine"]):
         die(f"{cpp}: info[] has {len(info)} rows read, the firmware {len(rec['engine'])} engines")
@@ -262,7 +262,7 @@ def engines(rec):
     for p in rec["sound_page"]:
         pages.setdefault((p["engine"], p["ctx"]), []).append(p)
     out = []
-    for e, (key, name, mode, own, gain, syx, *knobs) in zip(rec["engine"], info):
+    for e, (key, name, mode, own, gain, *knobs) in zip(rec["engine"], info):
         if e["enum"] != "GRAV_ENGINE_" + key or e["name"] != name or e["osc"] != knobs:
             die(f"{cpp}: info[{e['id']}] read as {name} {knobs}, the firmware says {e['name']} {e['osc']}")
         synth, drum = e["algo_place_synth"], e["algo_place_drum"]
@@ -453,7 +453,7 @@ def remarks():
     """what a knob's numbers mean, where the screen does not say it: page -> name -> (words, source)"""
     r, k = APP + "render.c", APP + "knobs.c"
     return {
-        "MOD": {"LFO RATE": ("0.05 .. 20 Hz", at(r, r"0\.05f \+ lockedf"))},
+        "MOD": {"LFO RATE": ("0.05 .. 20 Hz", at(r, r"0\.05f \+ ram_lockedf"))},
         "ENV 2": {"RANGE": ("SHORT: every time a tenth", at(r, r"\? 0\.1f : 1\.0f;"))},
         "FILTER": {"RESONANCE": ("Q 0.5 .. 32", at(r, r"RESONANCE 0\.\.100: Q 0\.5")),
                    "CUTOFF": ("at 100 with LP, no ENV AMT, KEY TRACK, VEL and no LFO on it the filter is not run", at(r, r"type != 0 \|\| cutf < 100"))},
@@ -829,7 +829,7 @@ TRY = [  # what to press first, the knob, the parameter (params.json), what the 
     ("tap FX\n" * 5, "K3", "glue-release", "RELEASE"), ("tap FX\n" * 6, "K1", "eq-low", "LOW"),
     ("tap SEL\ntap SEL", "K1", "pan-pan", "PAN S1"), ("tap SEL\n" * 4, "K3", "sidechain-thresh", "THRESH"),
     ("tap HOME", "K1", "tempo-tempo", "TEMPO"), ("tap ARP", "K2", "arp-rate", "RATE"), ("tap GLO", "K3", "glo-metronome", "METRONOME"),
-    ("tap GLO\n" * 6, "K3", "screen-show", "SHOW"), ("tap EDIT", "K1", "synth-waveshape-osc-fold", "FOLD"),
+    ("tap GLO\n" * 7, "K3", "screen-show", "SHOW"), ("tap EDIT", "K1", "synth-waveshape-osc-fold", "FOLD"),
     ("tap EDIT\n" * 3, "K1", "filter-cutoff", "CUTOFF"), ("tap EDIT\n" * 5, "K2", "character-type", "TYPE"),
     ("tap EDIT\n" * 6, "K3", "sub-octave", "OCTAVE"), ("tap EDIT\n" * 8, "K1", "synth-output-tune", "TUNE"),
     ("turn SELECT 4\n" + "tap EDIT\n" * 3, "K2", "drum-click-color", "COLOR"),

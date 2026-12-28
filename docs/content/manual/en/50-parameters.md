@@ -178,7 +178,7 @@ What you do here lies on top of the mix and erases nothing in it.
 
 ## GLO: settings {#par-glo}
 
-On all these pages [[K4]] turns to the next one. The `USB` page has no knobs, it shows the connection. On `DEMOS` [[K1]] loads what [[K2]] has picked, the demos or a song, and [[K3]] updates old demos: [The demos and the factory songs](#data-demos).
+On all these pages [[K4]] turns to the next one. The `USB` page has no knobs, it shows the connection. On `BT AUDIO` [[K1]] switches the sound to headphones on, [[K2]] picks the device and [[K3]] connects it: [Sound to headphones](#bt-audio). On `DEMOS` [[K1]] loads what [[K2]] has picked, the demos or a song, and [[K3]] updates old demos: [The demos and the factory songs](#data-demos).
 
 ### GLO
 

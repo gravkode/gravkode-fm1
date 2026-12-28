@@ -123,7 +123,7 @@
        "id": "bluetooth",
        "q": "Kommt der Ton auf Bluetooth-Kopfhörer?",
        "a": [
-        "Nein, über Bluetooth läuft nur MIDI: Noten, Clock und Steuerung. Der Ton kommt aus dem Lautsprecher, der Kopfhörerbuchse und über USB."
+        "Ja, seit 1.10. Öffne `BT AUDIO` unter [[GLO]], dreh [[K1]] nach rechts, wähle deine Kopfhörer mit [[K2]] und verbinde sie mit [[K3]]. Der Ton kommt 0,15 bis 0,3 s verspätet: gut zum Hören, zu spät zum Spielen auf den Tasten. Solange er dort läuft, schweigt der Lautsprecher des FM-1."
        ]
       },
       {

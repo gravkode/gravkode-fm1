@@ -9,7 +9,7 @@
  "screen_words": ["ALONE", "CONNECTING"],
  "steps": [
   {"id": "copy", "do": ["[HOME] W7 = PATTERN 7", "[HOME] W1 = PATTERN 1", "[HOME] OCT- = COPY PATTERN 1", "[HOME] W7 = PATTERN 7", "[HOME] OCT+ OCT+ = PASTE P1 INTO P7"]},
-  {"id": "on", "do": ["GLO = PAGE GLO, 1 OF 8", "GLO = PAGE MIDI, 2 OF 8", "GLO = PAGE USB, 3 OF 8", "GLO = PAGE BT, 4 OF 8", "GLO = PAGE LINK, 5 OF 8", "K1 +1 = LINK ON"]},
+  {"id": "on", "do": ["GLO = PAGE GLO, 1 OF 9", "GLO = PAGE MIDI, 2 OF 9", "GLO = PAGE USB, 3 OF 9", "GLO = PAGE BT, 4 OF 9", "GLO = PAGE BT AUDIO, 5 OF 9", "GLO = PAGE LINK, 6 OF 9", "K1 +1 = LINK ON"]},
   {"id": "meet", "do": []},
   {"id": "live", "do": []},
   {"id": "room", "do": ["SEL = PAGE MIXER, 1 OF 5", "W1 = S1 MUTE", "W4 = S4 MUTE"]},
@@ -56,6 +56,7 @@
    "do": [
     "K2 +1 = OVER WI-FI",
     "sim wifi_net NETWORK PASSWORD 6, link_peer 126, wifi scan, wait 3000, wifi join NETWORK PASSWORD, wait 9000 = LINK 1 PEER",
+    "sim wait 600",
     "PLAY = PLAY AT THE BAR",
     "PLAY = PLAY CANCELLED",
     "PLAY = PLAY AT THE BAR",
@@ -78,7 +79,7 @@
    "result": "Партія FM-1 для дуету: два такти на 132, чотири такти розгону до 140, і повний склад на новій швидкості. Темп крутили на FM-1, програма по Link іде за ним.",
    "steps": {
     "copy": {"h": "Матеріал для дуету", "t": "Заглянь у сьомий патерн: він має бути порожній. Тоді вернись у перший, де стоїть демо `TECHNO`, 132 BPM, ля мінор, і скопіюй його туди."},
-    "on": {"h": "Увімкни Link", "t": "Сторінка `LINK` п'ята на [[GLO]]. [[K1]] праворуч, а [[K2]] лиши на `USB CABLE`. Роби це до запису: USB при цьому на секунду перезапускається."},
+    "on": {"h": "Увімкни Link", "t": "Сторінка `LINK` шоста на [[GLO]]. [[K1]] праворуч, а [[K2]] лиши на `USB CABLE`. Роби це до запису: USB при цьому на секунду перезапускається."},
     "meet": {
      "h": "Зустріч по кабелю",
      "t": "FM-1 показує комп'ютеру мережевий адаптер. Адреса з'являється не відразу, і це нормально.",
@@ -119,7 +120,7 @@
    "result": "The FM-1's part for a duet: two bars at 132, four bars of climbing to 140, then the full line-up at the new speed. The tempo was turned on the FM-1, and a program in Link goes along.",
    "steps": {
     "copy": {"h": "Something for a duet", "t": "Look into pattern seven: it should be empty. Then go back to the first, where the demo `TECHNO` sits, 132 BPM, A minor, and copy it over."},
-    "on": {"h": "Switch Link on", "t": "The `LINK` page is the fifth on [[GLO]]. [[K1]] to the right, and leave [[K2]] at `USB CABLE`. Do this before you record: USB restarts for a second."},
+    "on": {"h": "Switch Link on", "t": "The `LINK` page is the sixth on [[GLO]]. [[K1]] to the right, and leave [[K2]] at `USB CABLE`. Do this before you record: USB restarts for a second."},
     "meet": {
      "h": "Meeting on the cable",
      "t": "The FM-1 shows the computer a network adapter. The address takes a while to appear, and that is normal.",
@@ -163,7 +164,7 @@
    "result": "Партия FM-1 для дуэта: два такта на 132, четыре такта разгона до 140 и полный состав на новой скорости. Темп крутили на FM-1, программа по Link идёт за ним.",
    "steps": {
     "copy": {"h": "Материал для дуэта", "t": "Загляни в седьмой паттерн: он должен быть пустой. Потом вернись в первый, где стоит демо `TECHNO`, 132 BPM, ля минор, и скопируй его туда."},
-    "on": {"h": "Включи Link", "t": "Страница `LINK` пятая на [[GLO]]. [[K1]] вправо, а [[K2]] оставь на `USB CABLE`. Делай это до записи: USB при этом на секунду перезапускается."},
+    "on": {"h": "Включи Link", "t": "Страница `LINK` шестая на [[GLO]]. [[K1]] вправо, а [[K2]] оставь на `USB CABLE`. Делай это до записи: USB при этом на секунду перезапускается."},
     "meet": {
      "h": "Встреча по кабелю",
      "t": "FM-1 показывает компьютеру сетевой адаптер. Адрес появляется не сразу, и это нормально.",
@@ -204,7 +205,7 @@
    "result": "La parte de la FM-1 para un dúo: dos compases a 132, cuatro de subida hasta 140 y la formación completa a la nueva velocidad. El tempo se giró en la FM-1, y un programa con Link va detrás.",
    "steps": {
     "copy": {"h": "Material para un dúo", "t": "Asómate al patrón siete: debe estar vacío. Luego vuelve al uno, donde está la demo `TECHNO`, 132 BPM, la menor, y cópiala allí."},
-    "on": {"h": "Activa Link", "t": "La página `LINK` es la quinta de [[GLO]]. [[K1]] a la derecha, y deja [[K2]] en `USB CABLE`. Hazlo antes de grabar: el USB se reinicia durante un segundo."},
+    "on": {"h": "Activa Link", "t": "La página `LINK` es la sexta de [[GLO]]. [[K1]] a la derecha, y deja [[K2]] en `USB CABLE`. Hazlo antes de grabar: el USB se reinicia durante un segundo."},
     "meet": {
      "h": "Encuentro por el cable",
      "t": "La FM-1 le enseña al ordenador un adaptador de red. La dirección tarda un poco en aparecer, y es normal.",
@@ -251,7 +252,7 @@
    "result": "La partie du FM-1 pour un duo : deux mesures à 132, quatre mesures de montée jusqu'à 140, puis l'effectif complet à la nouvelle vitesse. Le tempo a été tourné sur le FM-1, et un logiciel relié par Link suit.",
    "steps": {
     "copy": {"h": "De quoi jouer à deux", "t": "Jette un œil au pattern sept : il devrait être vide. Reviens ensuite au premier, où se trouve la démo `TECHNO`, 132 BPM, la mineur, et copie-la là-bas."},
-    "on": {"h": "Active Link", "t": "La page `LINK` est la cinquième de [[GLO]]. [[K1]] à droite, et laisse [[K2]] sur `USB CABLE`. Fais-le avant d'enregistrer : l'USB redémarre pendant une seconde."},
+    "on": {"h": "Active Link", "t": "La page `LINK` est la sixième de [[GLO]]. [[K1]] à droite, et laisse [[K2]] sur `USB CABLE`. Fais-le avant d'enregistrer : l'USB redémarre pendant une seconde."},
     "meet": {
      "h": "Rencontre sur le câble",
      "t": "Le FM-1 présente à l'ordinateur une carte réseau. L'adresse met un moment à apparaître, et c'est normal.",
@@ -292,7 +293,7 @@
     "copy": {"h": "Etwas für ein Duett", "t": "Schau in Pattern sieben: Es sollte leer sein. Dann geh zurück zum ersten, wo das Demo `TECHNO` liegt, 132 BPM, a-Moll, und kopier sie rüber."},
     "on": {
      "h": "Schalt Link ein",
-     "t": "Die Seite `LINK` ist die fünfte auf [[GLO]]. [[K1]] nach rechts, und [[K2]] bleibt auf `USB CABLE`. Mach das, bevor du aufnimmst: USB startet dabei neu und ist eine Sekunde weg."
+     "t": "Die Seite `LINK` ist die sechste auf [[GLO]]. [[K1]] nach rechts, und [[K2]] bleibt auf `USB CABLE`. Mach das, bevor du aufnimmst: USB startet dabei neu und ist eine Sekunde weg."
     },
     "meet": {
      "h": "Treffen auf dem Kabel",
