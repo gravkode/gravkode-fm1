@@ -57,7 +57,7 @@ Python with Pillow (the fonts).
 
 The firmware hubs (0.74): the repository's root holds `fmhub.json`, the card The Firmware Hub reads from the default
 branch (its `what` in English, at most 300 characters; `image` the 240 × 240 `terykons/docs/img/card.png`, retaken
-by `tests/screens.txt`), and `firmware.json`, a copy of the release build's `terykons/build/firmware.json` for
+by `tests/screens.txt`; `video` a minute of SMOULDER filmed in the simulator, `terykons/docs/video/terykons-minute.mp4`), and `firmware.json`, a copy of the release build's `terykons/build/firmware.json` for
 RemoteFM1 and M-Flasher. A release on GitHub carries the `.fwsc` and that `firmware.json`; the hub takes each new
 one by itself. fm1.toml's `id_prefix` is FM-1_879 (FM-1_73 until 0.73, shared with other firmwares) and
 `usb_serial_id` keeps the old one in the USB serial number, so computers keep the FM-1 as the same device.
