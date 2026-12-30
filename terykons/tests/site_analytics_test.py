@@ -29,6 +29,8 @@ def main():
     joined = "\n".join(front)
     if joined.count("googletagmanager.com") != 1 or "function load()" not in joined or "c === 'yes'" not in joined:
         sys.exit("FAIL GA's script must load in load() alone, on a yes")
+    if joined.count("location.hostname !== 'gravkode.github.io') return;") != 1:
+        sys.exit("FAIL GA must load on gravkode.github.io alone: a build looked at on a computer is no visitor")
     if 'install_app = "web/install_app.js"' not in (APP / "fm1.toml").read_text(encoding="utf-8"):
         sys.exit("FAIL fm1.toml has no install_app: the installer counts nothing")
     if "firmware_install" not in (APP / "web/install_app.js").read_text(encoding="utf-8"):

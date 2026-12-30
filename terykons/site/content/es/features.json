@@ -68,7 +68,7 @@
     },
     {
      "h": "Variaciones y deshacer",
-     "t": "`RANDOM` cambia notas, fuerza y sonido tanto como gires. `EUCLID` reparte los golpes por igual: 3 en 8, 5 en 16. [[HOME+SEQ]] lo deja como estaba."
+     "t": "`RANDOM` cambia notas, fuerza y sonido tanto como gires. `EUCLID` reparte los golpes por igual: 3 en 8, 5 en 16. [[HOME+SEQ]] lo deja como estaba, y también devuelve lo que vaciaste."
     }
    ]
   },

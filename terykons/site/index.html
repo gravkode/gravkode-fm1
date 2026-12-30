@@ -1023,7 +1023,7 @@ var TK_GA = (function () {
   function keep(v) { try { localStorage.setItem(KEEP, v); } catch (e) {} }
   function load() {
     window['ga-disable-' + GA_ID] = false;
-    if (loaded) return;
+    if (loaded || location.hostname !== 'gravkode.github.io') return;   /* (1.13: the site alone; a copy counts nobody) */
     loaded = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };

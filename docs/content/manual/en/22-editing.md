@@ -40,9 +40,21 @@ S2 E1 - . E1 . . E1 . . . E2 . . G1 . .
 
 - [[SEQ+OCT-]] copies the picked track: `COPY S2`. Steps and locks are copied, the sound stays at home.
 - Pick another and press [[OCT+]] twice while holding [[SEQ]]. The first press asks: `PASTE S2 INTO S4? OCT+ AGAIN`. The second does it.
-- [[SEQ+REC]] clears the track. It does not ask, but [[HOME+SEQ]] brings it back.
+- [[SEQ+REC]] clears the track.
 
 A bass pasted into the synth next door, an octave up and quiet, makes two engines play in unison. A hat pattern pasted into a second drum turns into a conversation.
+
+## Start over {#editing-clear}
+
+![S1 cleared: the steps and the locks are gone, the sound is next](screen:clear)
+
+Hold [[SEQ]] and press [[REC]]: `CLEAR S1`. The track's steps and locks are gone at once. Its sound stays, and so do `LENGTH`, `SWING` and `SPEED`.
+
+Keep [[REC]] down for a second. A bar fills on the screen, and the sound goes too: `S1 EMPTY`. The engine, the knobs, the filter and the envelopes are now as on a new FM-1, and `LENGTH` is 16. The track's place in the mixer does not change.
+
+[[HOME]] with [[REC]] does the same to the whole pattern. A press takes the steps and locks of all eight tracks. [[REC]] kept down takes the eight sounds and the mixer as well. These sounds are shared, so they change in every pattern that has none of its own.
+
+The FM-1 does not ask whether you mean it. [[HOME+SEQ]] brings back everything, the sound included.
 
 ## Undo and redo {#editing-undo}
 
@@ -53,7 +65,7 @@ A bass pasted into the synth next door, an octave up and quiet, makes two engine
 What [[HOME+SEQ]] does not hold:
 
 - a step added or a knob turned, both easy to take back by hand;
-- what happened in another pattern: there is one memory, for the pattern that plays now;
+- steps changed in another pattern: there is one memory, for the pattern that plays now. Only the sound taken by a clear comes back from there;
 - anything after the power goes off.
 
 ## Back to what was saved {#editing-reload}

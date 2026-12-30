@@ -280,6 +280,8 @@ def whole(h):
     """names with a hyphen (FM-1) that a line's end must not cut: outside tags only, and never in a drawing (a <span> ends an
     <svg> for the browser: every label after it fell out of the picture)"""
     def one(part):
+        # (1.13: a comma or a full stop after a button's name goes to the next line with the button, not alone)
+        part = re.sub(r'(<kbd\b[^>]*>[^<]*</kbd>)([,.;:!?])', r'<span class="nb">\1\2</span>', re.sub(r'(</kbd>)(</span>)([,.;:!?])', r'\1\3\2', part))
         return re.sub(r'(>|^)([^<>]*)', lambda m: m.group(1) + re.sub(r'(?<![\w-])(FM-1|M-VAVE|Wi-Fi|WI-FI|M-UPGRADE|m-bootloader)(?![\w])', r'<span class="nb">\1</span>', m.group(2)), part)
     return ''.join(p if p.startswith('<svg') else one(p) for p in re.split(r'(<svg\b.*?</svg>)', h, flags=re.S))
 

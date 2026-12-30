@@ -108,7 +108,7 @@
   },
   "SEQ": {
    "doc": "steps",
-   "t": "Steps. Held, it sets the length, copies the track and locks a knob on every step."
+   "t": "Steps. Held, it sets the length, copies or clears the track and locks a knob on every step."
   },
   "PLAY": {
    "doc": "first-steps",
@@ -116,7 +116,7 @@
   },
   "REC": {
    "doc": "recording",
-   "t": "Recording: step by step while stopped, live while playing, and a song on the `SONG` page."
+   "t": "Recording: step by step while stopped, live while playing, and a song on the `SONG` page. With [[SEQ]] or [[HOME]] held it clears the track or the pattern."
   },
   "OCT-": {
    "doc": "controls",
@@ -144,7 +144,7 @@
   },
   "SELECT": {
    "doc": "controls",
-   "t": "Chooses the track. On `SONG` it chooses the row, and with a button held it goes through that button's pages."
+   "t": "Chooses the track, and its card fills the screen as you turn. On `SONG` it chooses the row, and with a button held it goes through that button's pages."
   },
   "PRESET": {
    "doc": "presets",

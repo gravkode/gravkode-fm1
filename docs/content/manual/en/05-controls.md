@@ -10,7 +10,7 @@ The panel has 14 buttons, eight knobs and 27 keys, and there are more than three
 
 **2. A button held changes what the others do.** While you hold [[HOME]], the white keys are patterns. While you hold [[SEQ]], they are the track's length. Let go, and everything is as before.
 
-**3. It is all about the selected track.** [[SELECT]] picks it, its name is on the screen, its colour on the tabs.
+**3. It is all about the selected track.** [[SELECT]] picks it, and its name stands large at the top left of every page: `S2`.
 
 One more small kindness. If you pressed or turned something while holding [[HOME]], [[SEQ]] or [[EDIT]], letting that button go does nothing more. So hold, turn and let go without worry: the page will not jump.
 
@@ -28,7 +28,7 @@ One more small kindness. If you pressed or turned something while holding [[HOME
 | [[ARP]] | `ARP`, `ARP 2`, `RANDOM`, `EUCLID`, `KEYS` | With [[SELECT]] jumps through its pages |
 | [[FX]] | `HALL`, `TAPE`, `ECHO`, `MASTER`, `GLUE`, `EQ` | With [[SELECT]] jumps through its pages |
 | [[GLO]] | Settings, nine pages | With [[SELECT]] jumps through its pages |
-| [[SEQ]] | Steps: the grid, then one track, then out | Length, copying a track, one lock for all steps |
+| [[SEQ]] | Steps: the grid, then one track, then out | Length, copying and clearing a track, one lock for all steps |
 | [[SAVE]] | Saves everything | 64 places for sounds |
 | [[PLAY]] | Start and stop | |
 | [[REC]] | Records: step by step when stopped, live when playing | In a live recording, locks the knobs |
@@ -52,7 +52,7 @@ The buttons remember where you were. [[EDIT]], [[FX]], [[ENV]], [[ARP]] and [[GL
 
 [[K1]] to [[K4]] are endless. A knob does not know where it "stands", so no value ever jumps. Turn slowly and the steps are fine. Spin it and it runs through the whole range. Switches such as `THEME` or `SOURCE` always go one at a time.
 
-- [[SELECT]] picks the track. It stops at the ends: all the way left is always [[S1]].
+- [[SELECT]] picks the track. As you turn, the track's card fills the screen: all eight in a row, the chosen one large, with its engine, sound, voices and steps. It stops at the ends: all the way left is always [[S1]].
 - [[PRESET]] opens the list of sounds. [[EDIT+PRESET]] jumps to the next engine. [[OCT-]] brings back the sound you had before the list opened.
 - [[ALGORITHM]] changes the engine. There are 24 on [[S1]]–[[S4]] and six drum models on [[D1]]–[[D4]].
 - [[MASTER]] sets the speaker and the headphones. The sound that goes to a computer over USB does not depend on it.
@@ -93,7 +93,11 @@ There are two ways out. [[HOME]] always turns the steps off. [[SEQ]] goes round:
 
 ![A sound page: tabs, a drawing, four knobs, a hint](screen:filter)
 
-At the top: the name of the sound, the tempo, the pattern's number, playing or stopped, the battery. A small square by the pattern's number means that it has something of its own: sound, mix, effect or tempo.
+At the top: the selected track, large, its engine, the tempo, the pattern's number, playing or stopped, the battery. A small square by the pattern's number means that it has something of its own: sound, mix, effect or tempo.
+
+The track's name stands on a filled square. When only a frame is left, the track is silent: it is muted, or another one is soloed.
+
+![SELECT turned: the card of S2](screen:tracks)
 
 Then the tabs of this button's pages. The drawing in the middle shows the real values: the shape of the envelope, the filter's curve, the LFO moving. Under it are the four knobs with their names and values.
 

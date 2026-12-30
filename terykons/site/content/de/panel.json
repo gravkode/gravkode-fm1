@@ -108,7 +108,7 @@
   },
   "SEQ": {
    "doc": "steps",
-   "t": "Steps. Gehalten stellt er die Länge ein, kopiert die Spur und lockt einen Regler auf allen Steps."
+   "t": "Steps. Gehalten stellt er die Länge ein, kopiert oder leert die Spur und lockt einen Regler auf allen Steps."
   },
   "PLAY": {
    "doc": "first-steps",
@@ -116,7 +116,7 @@
   },
   "REC": {
    "doc": "recording",
-   "t": "Aufnahme: im Stopp Step für Step, beim Spielen live und auf der Seite `SONG` ein ganzer Song."
+   "t": "Aufnahme: im Stopp Step für Step, beim Spielen live und auf der Seite `SONG` ein ganzer Song. Mit gehaltenem [[SEQ]] oder [[HOME]] leert er die Spur oder das Pattern."
   },
   "OCT-": {
    "doc": "controls",
@@ -144,7 +144,7 @@
   },
   "SELECT": {
    "doc": "controls",
-   "t": "Wählt die Spur. Auf `SONG` wählt er die Zeile, und mit einem gehaltenen Knopf geht er durch dessen Seiten."
+   "t": "Wählt die Spur, und ihre Karte füllt beim Drehen den Bildschirm. Auf `SONG` wählt er die Zeile, und mit einem gehaltenen Knopf geht er durch dessen Seiten."
   },
   "PRESET": {
    "doc": "presets",

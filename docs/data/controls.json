@@ -218,35 +218,35 @@
     {
      "id": "pat.clear",
      "context": "any page",
-     "gesture": ["hold HOME", "tap REC", "tap REC"],
+     "gesture": ["hold HOME", "tap REC"],
      "kind": "hold + button",
-     "result": "Clears the pattern playing; the first press asks.",
-     "screen": ["CLEAR PATTERN 1? REC AGAIN", "CLEAR PATTERN 1"],
-     "source": ["terykons/app/patterns.c:244"],
+     "result": "Clears the pattern playing at once: every track's steps and automation; the sounds and the mixer stay. HOME and SEQ undo it.",
+     "screen": ["CLEAR PATTERN 1"],
+     "source": ["terykons/app/clear.c:133"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
       "setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100", "tap HOME"],
-      "do": ["press HOME", "tap REC", "tap REC", "release HOME"],
-      "says": ["CLEAR PATTERN 1? REC AGAIN", "CLEAR PATTERN 1"],
+      "do": ["press HOME", "tap REC", "release HOME"],
+      "says": ["CLEAR PATTERN 1"],
       "expect": ["step0 0", "rec 0"]
      }
     },
     {
-     "id": "pat.clear_not",
+     "id": "pat.clear_sound",
      "context": "any page",
-     "gesture": ["hold HOME", "tap REC", "let HOME go"],
-     "kind": "hold + button",
-     "result": "The question is dropped: nothing is cleared.",
-     "screen": ["CLEAR PATTERN 1? REC AGAIN"],
-     "source": ["terykons/app/buttons.c:426"],
+     "gesture": ["hold HOME", "hold REC 1 s"],
+     "kind": "hold + hold",
+     "result": "The same, and the eight sounds and the mixer as on a new FM-1. HOME and SEQ undo it.",
+     "screen": ["CLEAR PATTERN 1", "PATTERN 1 EMPTY"],
+     "source": ["terykons/app/clear.c:158"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
-      "setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100", "tap HOME"],
-      "do": ["press HOME", "tap REC", "release HOME", "press HOME", "tap REC", "release HOME"],
-      "says": ["CLEAR PATTERN 1? REC AGAIN", "CLEAR PATTERN 1? REC AGAIN"],
-      "expect": ["step0 1"]
+      "setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100", "tap HOME", "turn ALGO 3", "wait 1700"],
+      "do": ["press HOME", "press REC", "wait 1300", "release REC", "release HOME"],
+      "says": ["CLEAR PATTERN 1", "PATTERN 1 EMPTY"],
+      "expect": ["step0 0", "rec 0", "all_new 1"]
      }
     },
     {
@@ -289,7 +289,7 @@
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
-      "setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100", "tap HOME", "press HOME", "tap REC", "tap REC", "release HOME"],
+      "setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100", "tap HOME", "press HOME", "tap REC", "release HOME"],
       "do": ["press HOME", "tap SEQ", "release HOME"],
       "says": ["UNDO PATTERN 1"],
       "expect": ["step0 1", "page 8", "step_mode 0"]
@@ -306,10 +306,27 @@
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
-      "setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100", "tap HOME", "press HOME", "tap REC", "tap REC", "release HOME"],
+      "setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100", "tap HOME", "press HOME", "tap REC", "release HOME"],
       "do": ["press HOME", "tap SEQ", "tap SEQ", "release HOME"],
       "says": ["UNDO PATTERN 1", "REDO PATTERN 1"],
       "expect": ["step0 0"]
+     }
+    },
+    {
+     "id": "undo.clear",
+     "context": "any page except SONG, a track or a pattern cleared",
+     "gesture": ["hold HOME", "tap SEQ"],
+     "kind": "hold + button",
+     "result": "Everything the clear took comes back, the sound too; in another pattern, the sound alone.",
+     "screen": ["UNDO PATTERN 1", "UNDO S1 SOUND"],
+     "source": ["terykons/app/patterns.c:206"],
+     "checked": true,
+     "checked_by": ["words", "state"],
+     "script": {
+      "setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100", "tap HOME", "turn ALGO 3", "wait 1700", "press SEQ", "press REC", "wait 1300", "release REC", "release SEQ"],
+      "do": ["press HOME", "tap SEQ", "release HOME"],
+      "says": ["UNDO PATTERN 1"],
+      "expect": ["step0 1", "track_new 0"]
      }
     },
     {
@@ -1346,9 +1363,9 @@
      "context": "any page",
      "gesture": ["hold SEQ", "tap REC"],
      "kind": "hold + button",
-     "result": "Every step and lock of the selected track off; its LENGTH stays. HOME and SEQ undo it.",
+     "result": "The selected track's steps and automation go at once; its LENGTH and its sound stay. HOME and SEQ undo it.",
      "screen": ["CLEAR S1"],
-     "source": ["terykons/app/keys.c:8"],
+     "source": ["terykons/app/clear.c:133"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
@@ -1356,6 +1373,23 @@
       "do": ["press SEQ", "tap REC", "release SEQ"],
       "says": ["CLEAR S1"],
       "expect": ["step0 0", "rec 0", "step_mode 0"]
+     }
+    },
+    {
+     "id": "track.clear_sound",
+     "context": "any page",
+     "gesture": ["hold SEQ", "hold REC 1 s"],
+     "kind": "hold + hold",
+     "result": "The same, and the track's sound, LENGTH, SPEED and voices as on a new FM-1; its place in the mixer stays. HOME and SEQ undo it.",
+     "screen": ["CLEAR S1", "S1 EMPTY"],
+     "source": ["terykons/app/clear.c:158"],
+     "checked": true,
+     "checked_by": ["words", "state"],
+     "script": {
+      "setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100", "tap HOME", "turn ALGO 3", "wait 1700"],
+      "do": ["press SEQ", "press REC", "wait 1300", "release REC", "release SEQ"],
+      "says": ["CLEAR S1", "S1 EMPTY"],
+      "expect": ["step0 0", "rec 0", "step_mode 0", "track_new 1"]
      }
     },
     {
@@ -1410,14 +1444,14 @@
      "gesture": ["hold SEQ 0.4 s"],
      "kind": "hold",
      "result": "Shows what SEQ does held; letting go still acts as a tap.",
-     "screen": ["SEQ HELD", "KEY LENGTH", "REC CLEAR S1", "OCT-/+ COPY, PASTE TRACK", "K2 SWING, ALL TRACKS", "K3 LENGTH X2, /2", "LET GO STEP MODE"],
+     "screen": ["SEQ HELD", "KEY LENGTH", "REC CLEAR S1, HOLD: SOUND", "OCT-/+ COPY, PASTE TRACK", "K2 SWING, ALL TRACKS", "K3 LENGTH X2, /2", "LET GO STEP MODE"],
      "source": ["terykons/app/overlays.c:18"],
      "checked": true,
      "checked_by": ["words", "state", "screenshot"],
      "script": {
       "setup": [],
       "do": ["press SEQ", "wait 500", "release SEQ"],
-      "says": ["SEQ HELD: KEY LENGTH, REC CLEAR S1, OCT-/+ COPY, PASTE TRACK, K2 SWING, ALL TRACKS, K3 LENGTH X2, /2; LET GO: STEP MODE", "STEP ON"],
+      "says": ["SEQ HELD: KEY LENGTH, REC CLEAR S1, HOLD: SOUND, OCT-/+ COPY, PASTE TRACK, K2 SWING, ALL TRACKS, K3 LENGTH X2, /2; LET GO: STEP MODE", "STEP ON"],
       "expect": ["step_mode 1"]
      }
     },
@@ -1482,7 +1516,7 @@
      "script": {"setup": ["turn K3 20"], "do": ["press SEQ", "turn K3 1", "release SEQ"], "says": ["LENGTH NO DOUBLE PAST 64"], "expect": ["seq_length 36", "step_mode 0"]}
     }
    ],
-   "also": ["random.undo", "undo.pattern", "undo.redo", "undo.sound", "undo.none", "song.undo"]
+   "also": ["random.undo", "undo.pattern", "undo.redo", "undo.clear", "undo.sound", "undo.none", "song.undo"]
   },
   {
    "id": "PLAY",
@@ -1727,7 +1761,7 @@
      "script": {"setup": ["tap SEQ"], "do": ["tap REC"], "says": ["REC STEP 1"], "expect": ["step_mode 0", "rec 1", "page 8"]}
     }
    ],
-   "also": ["rec.step_skip", "pat.clear", "pat.clear_not", "track.clear"]
+   "also": ["rec.step_skip", "pat.clear", "pat.clear_sound", "track.clear", "track.clear_sound"]
   },
   {
    "id": "OCT-",
@@ -3505,7 +3539,7 @@
      "context": "any page except SONG; not step recording",
      "gesture": ["turn SELECT"],
      "kind": "turn",
-     "result": "Selects the track, S1 to S4 then D1 to D4 (it stops at both ends); the list of the tracks shows for 1.5 s and the page follows the track.",
+     "result": "Selects the track, S1 to S4 then D1 to D4 (it stops at both ends); its card shows over the whole page for 1.5 s and the page follows the track.",
      "screen": ["S2 VA VCF"],
      "source": ["terykons/app/knobs.c:48"],
      "checked": true,
@@ -4883,7 +4917,7 @@
    "theme": "tracks",
    "gesture": ["turn SELECT"],
    "context": "any page except SONG; not step recording",
-   "result": "Selects the track, S1 to S4 then D1 to D4 (it stops at both ends); the list of the tracks shows for 1.5 s and the page follows the track.",
+   "result": "Selects the track, S1 to S4 then D1 to D4 (it stops at both ends); its card shows over the whole page for 1.5 s and the page follows the track.",
    "screen": ["S2 VA VCF"],
    "checked": true,
    "entry": "select.track"
@@ -5764,30 +5798,39 @@
   },
   {
    "theme": "patterns",
-   "gesture": ["hold HOME", "tap REC", "tap REC"],
+   "gesture": ["hold HOME", "tap REC"],
    "context": "any page",
-   "result": "Clears the pattern playing; the first press asks.",
-   "screen": ["CLEAR PATTERN 1? REC AGAIN", "CLEAR PATTERN 1"],
+   "result": "Clears the pattern playing at once: every track's steps and automation; the sounds and the mixer stay. HOME and SEQ undo it.",
+   "screen": ["CLEAR PATTERN 1"],
    "checked": true,
    "entry": "pat.clear"
   },
   {
    "theme": "patterns",
-   "gesture": ["hold HOME", "tap REC", "let HOME go"],
+   "gesture": ["hold HOME", "hold REC 1 s"],
    "context": "any page",
-   "result": "The question is dropped: nothing is cleared.",
-   "screen": ["CLEAR PATTERN 1? REC AGAIN"],
+   "result": "The same, and the eight sounds and the mixer as on a new FM-1. HOME and SEQ undo it.",
+   "screen": ["CLEAR PATTERN 1", "PATTERN 1 EMPTY"],
    "checked": true,
-   "entry": "pat.clear_not"
+   "entry": "pat.clear_sound"
   },
   {
    "theme": "patterns",
    "gesture": ["hold SEQ", "tap REC"],
    "context": "any page",
-   "result": "Every step and lock of the selected track off; its LENGTH stays. HOME and SEQ undo it.",
+   "result": "The selected track's steps and automation go at once; its LENGTH and its sound stay. HOME and SEQ undo it.",
    "screen": ["CLEAR S1"],
    "checked": true,
    "entry": "track.clear"
+  },
+  {
+   "theme": "patterns",
+   "gesture": ["hold SEQ", "hold REC 1 s"],
+   "context": "any page",
+   "result": "The same, and the track's sound, LENGTH, SPEED and voices as on a new FM-1; its place in the mixer stays. HOME and SEQ undo it.",
+   "screen": ["CLEAR S1", "S1 EMPTY"],
+   "checked": true,
+   "entry": "track.clear_sound"
   },
   {
    "theme": "patterns",
@@ -6399,6 +6442,15 @@
   {
    "theme": "undo",
    "gesture": ["hold HOME", "tap SEQ"],
+   "context": "any page except SONG, a track or a pattern cleared",
+   "result": "Everything the clear took comes back, the sound too; in another pattern, the sound alone.",
+   "screen": ["UNDO PATTERN 1", "UNDO S1 SOUND"],
+   "checked": true,
+   "entry": "undo.clear"
+  },
+  {
+   "theme": "undo",
+   "gesture": ["hold HOME", "tap SEQ"],
    "context": "any page, a preset chosen since",
    "result": "The track's sound as it was before PRESET changed it.",
    "screen": ["UNDO S1 SOUND"],
@@ -6509,7 +6561,7 @@
    "gesture": ["hold SEQ 0.4 s"],
    "context": "not recording live",
    "result": "Shows what SEQ does held; letting go still acts as a tap.",
-   "screen": ["SEQ HELD", "KEY LENGTH", "REC CLEAR S1", "OCT-/+ COPY, PASTE TRACK", "K2 SWING, ALL TRACKS", "K3 LENGTH X2, /2", "LET GO STEP MODE"],
+   "screen": ["SEQ HELD", "KEY LENGTH", "REC CLEAR S1, HOLD: SOUND", "OCT-/+ COPY, PASTE TRACK", "K2 SWING, ALL TRACKS", "K3 LENGTH X2, /2", "LET GO STEP MODE"],
    "checked": true,
    "entry": "seq.hint"
   },

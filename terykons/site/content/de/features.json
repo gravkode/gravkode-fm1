@@ -68,7 +68,7 @@
     },
     {
      "h": "Variationen und Undo",
-     "t": "`RANDOM` ändert Noten, Velocity und Klang so stark, wie du drehst. `EUCLID` verteilt Schläge gleichmäßig: 3 auf 8, 5 auf 16. [[HOME+SEQ]] holt den alten Stand zurück."
+     "t": "`RANDOM` ändert Noten, Velocity und Klang so stark, wie du drehst. `EUCLID` verteilt Schläge gleichmäßig: 3 auf 8, 5 auf 16. [[HOME+SEQ]] holt den alten Stand zurück, auch alles, was du geleert hast."
     }
    ]
   },

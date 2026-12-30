@@ -32,7 +32,8 @@ It is nearly always one of three things: another track is selected, step mode is
 | One pattern sounds unlike the others | A square by its number: it has its own `SOUND`, `MIXER`, `EFFECT` or `TEMPO`. The `PATTERN` page, that knob left |
 | I changed a sound and it changed everywhere | That is how it is meant to be: the sound is shared. If you want one apart, set `SOUND` to `OWN` |
 | `SONG NOT EMPTY: CLEAR IT` on `DEMOS` | A factory song does not go over yours. Save yours with the Companion page, open `SONG` and hold [[OCT-]] for a second |
-| No room for a factory song | `NEEDS` says how many more empty patterns it wants. Clear those you do not need: [[HOME]] with [[REC]] twice |
+| No room for a factory song | `NEEDS` says how many more empty patterns it wants. Clear those you do not need: [[HOME+REC]] |
+| I want to start from nothing | [[HOME]], and [[REC]] held for a second: the steps, the sounds and the mixer of this pattern as on a new FM-1. One track: [[SEQ]] with [[REC]] held |
 | `DEMOS NOT HERE: INSTALL AGAIN` | The update was cut off at its very end, before the factory music was written. Everything else works. Install the same version once more |
 | The demos sound as in the old version | An update does not change them by itself. `DEMOS`, [[K3]], with the sequencer stopped |
 | The chain is gone | One pattern picked by hand ends it |

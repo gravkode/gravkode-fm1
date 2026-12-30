@@ -15,7 +15,7 @@ reverb, all on the FM-1's own panel and screen.
 
 ---
 
-Current version **1.12.0**: scales and chords on ARP's new page **KEYS**. The white keys play one of ten scales, and one key a whole chord, each synth track its own. New in 1.11: Euclidean rhythms on ARP's page EUCLID, and FLAM in a step's RATCHET, a soft hit just before the loud one. New in 1.10: the sound to Bluetooth headphones or a speaker, on GLO's page BT AUDIO, 0.15 to 0.3 s late: to listen by. Since 1.9.1 it installs straight over Skiff and FMini-1. New in 1.9: `OCT-` and `OCT+` turn a menu's pages, back and on; the octave is theirs on HOME, and with `EDIT` held on every page. New in 1.8: the same sound for less of the processor. New in 1.7: music in six styles, a demo and a whole song in each. On [the site](https://gravkode.github.io/gravkode-fm1/en/): a manual as a PDF, the Academy with sixty lessons, four packs of music. Everything you saved loads as before. [What is new](terykons/docs/RELEASE_1.12.0.md)
+Current version **1.13.0**: the selected track stands large at the top left of every page, and turning SELECT shows its card over the whole screen. **SEQ + REC** clears a track, **HOME + REC** a pattern, at once; REC kept down for a second takes the sound too, and HOME + SEQ brings everything back. New in 1.12: scales and chords on ARP's page KEYS, one of ten scales on the white keys and a whole chord under each. New in 1.11: Euclidean rhythms on ARP's page EUCLID, and FLAM in a step's RATCHET, a soft hit just before the loud one. New in 1.10: the sound to Bluetooth headphones or a speaker, on GLO's page BT AUDIO, 0.15 to 0.3 s late: to listen by. Since 1.9.1 it installs straight over Skiff and FMini-1. New in 1.9: `OCT-` and `OCT+` turn a menu's pages, back and on; the octave is theirs on HOME, and with `EDIT` held on every page. New in 1.8: the same sound for less of the processor. New in 1.7: music in six styles, a demo and a whole song in each. On [the site](https://gravkode.github.io/gravkode-fm1/en/): a manual as a PDF, the Academy with sixty lessons, four packs of music. Everything you saved loads as before. [What is new](terykons/docs/RELEASE_1.13.0.md)
 
 Since 1.6: Ableton Link. The FM-1 shares one tempo, one beat and start and stop with Ableton Live, music apps on a phone and other FM-1s: over the USB cable, your Wi-Fi or a network of its own. Turn it on in GLO, on the **LINK** page; it is off until you do. The firmware as a whole is under the GPL-3.0 since 1.6. [How](terykons/docs/MANUAL.md#link-glo-again) · [1.6.0](terykons/docs/RELEASE_1.6.0.md)
 
@@ -43,7 +43,7 @@ What every version brought: [the releases](https://github.com/gravkode/gravkode-
 - **A sequencer of eight tracks:** four synth tracks (S1–S4), each its own engine and sound, voices (the four shared
   out: MONO, POLY or none), and four drum tracks (D1–D4), each a kick, snare or hi-hat of Plaits' (two models each)
   with four pages of knobs (TUNE, DECAY, TONE; the kick's PUNCH, SWEEP, DRIVE; CLICK and COLOR; LEVEL, ACCENT, HOLD), in a voice of its own. Each its steps: 64 in four pages of 16, played on the white keys like a TR, a length of 1 to 64 each
-  (polymeters), notes and chords with their velocity and length; sixteen patterns, switched at the pattern's end, chained, arranged into a song of up to 64 rows (each its repeats and mutes, recorded live too), copied and pasted, each with the song's sounds, mixer, effect and tempo or its own (HOME + SEQ undoes a clear, a paste, a step off, a take, an erase or the sound a preset replaced);
+  (polymeters), notes and chords with their velocity and length; sixteen patterns, switched at the pattern's end, chained, arranged into a song of up to 64 rows (each its repeats and mutes, recorded live too), copied and pasted, each with the song's sounds, mixer, effect and tempo or its own (HOME + SEQ undoes a clear, its sound too, a paste, a step off, a take, an erase or the sound a preset replaced);
   the song's tempo (tap it on the TEMPO page's keys), each track's swing; step recording, MIDI clock out and in (it follows one); each track's notes
   on its MIDI channel (1–8); parameter locks on the steps (in step mode, on the knob's page), with or without a note,
   the knobs' moves recorded live (REC held); a step's own sound, any preset of any engine (a step held, PRESET);
@@ -136,7 +136,7 @@ What every version brought: [the releases](https://github.com/gravkode/gravkode-
 
 **6-OP FM** opens in QUICK (9 pages). Hold EDIT and turn K4 right for DEEP (18 pages) or left for QUICK.
 
-SELECT picks the track (S1–S4, D1–D4; on SONG, the row) the keys, ALGO, PRESET, OSC, VOICES and the steps are for; ALGO picks its
+SELECT picks the track (S1–S4, D1–D4; on SONG, the row) the keys, ALGO, PRESET, OSC, VOICES and the steps are for: its card fills the screen for a moment, and its name stands at the left of the header; ALGO picks its
 engine (on a drum track: bass drum, snare, hi-hat), OCT- and OCT+ the octave (-2 to +2; on a page with tabs they turn the pages, EDIT held gives the octave there), MASTER the volume, SAVE
 stores the settings and pattern, EDIT opens the sound's pages. Sound pages include the engine's extra controls and OUTPUT (tune, level, AUX mix);
 PRESET browses the factory banks and the user presets for this engine; with a step held, the step's own sound.
@@ -146,7 +146,7 @@ velocity, duration; on another page, EDIT's, LFO, ENV or the mixer's, step mode 
 knob turned, SEQ blinking there and four squares in the header, SEQ back to the grid; the black keys 1–8 the tracks; OCT- / OCT+ the pages; SEQ held and a step: the length; SEQ again:
 the selected track alone, a synth track's notes as a piano roll, a drum's 64 steps; a third time: out; held 0.4 s,
 SEQ and EDIT show what they do held), PLAY
-starts and stops, REC (stopped) records notes and chords step by step. HOME held with a white key or with K4, picks the
+starts and stops, REC (stopped) records notes and chords step by step; with SEQ held it clears the track, with HOME held the pattern, kept down the sound too. HOME held with a white key or with K4, picks the
 pattern (playing: at the pattern's end). The tabs under the header show the open button's pages, the one you are on filled; its button is lit; held, SELECT jumps through them. PLAY flashes green on the beat. SEL opens
 the mixer from every page, again PAN (each track's place from left to right), again FILTER (each track's filter), again SIDECHAIN and SC TIME, again back. The effect takes nothing in with both AMOUNTs at 0; once its tails have died away it is
 off, and costs nothing then.
@@ -196,7 +196,7 @@ In Chrome or Edge, open [https://gravkode.github.io/gravkode-fm1/install/](https
 and press Install. The page also leads to [The Firmware Hub](https://thefirmwarehub.com/?q=terykons), which installs the same release. The site also has the manual and Terykons in the browser, played with the mouse or the keyboard.
 
 From a build of your own: `python3 terykons/site/build.py --out terykons/build/site --pkg
-terykons/build/terykons-1.12.0.fwsc --version 1.12.0`, then `python3 -m http.server 8080 --directory terykons/build/site`
+terykons/build/terykons-1.13.0.fwsc --version 1.13.0`, then `python3 -m http.server 8080 --directory terykons/build/site`
 and `http://localhost:8080/install/`.
 
 The same page writes M-VAVE's stock firmware back. Installing is at your own risk.
@@ -214,7 +214,7 @@ Docker), JieLi's AC79 SDK and Python with Pillow.
 ```bash
 git clone --recursive https://github.com/gravkode/gravkode-fm1
 export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/fw-AC79_AIoT_SDK"
-python3 base/tools/build.py terykons --release 1.12.0  # terykons/build/terykons-1.12.0.fwsc
+python3 base/tools/build.py terykons --release 1.13.0  # terykons/build/terykons-1.13.0.fwsc
 python3 base/tools/build.py terykons --host             # the simulator, for the tests:
 python3 terykons/tests/run_all.py                       # every test that needs no FM-1
 python3 base/tools/build.py terykons --web              # the browser emulator (Emscripten)

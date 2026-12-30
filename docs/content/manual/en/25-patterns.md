@@ -32,7 +32,7 @@ Few patterns start from nothing. Usually you take one that works and change it.
 
 Along with the steps goes everything the pattern owns: sounds, mixer, effect, tempo. The copy stays in memory, so you can fill several patterns with it.
 
-With [[HOME]] held there are three more: [[REC]] twice clears the pattern, [[EDIT]] twice brings back the saved version, [[SEQ]] undoes the last thing. What is dangerous asks twice. Let go of [[HOME]] after the first press and nothing happens.
+With [[HOME]] held there are three more: [[REC]] clears the pattern, [[EDIT]] twice brings back the saved version, [[SEQ]] undoes the last thing. Pasting and going back to the saved version ask first: let go of [[HOME]] after the first press and nothing happens. Clearing does not ask. More on it in [Start over](#editing-clear).
 
 ## How patterns are saved {#patterns-save}
 

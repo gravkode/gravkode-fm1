@@ -86,10 +86,10 @@ In order: [[SEQ]], then the page with the knob you want, then hold the step and 
 | [[HOME+K4]] | the one next to it |
 | [[HOME+OCT-]] | copy |
 | [[HOME+OCT+]] ×2 | paste |
-| [[HOME+REC]] ×2 | clear |
+| [[HOME+REC]] | clear; held: sounds too |
 | [[SEQ+OCT-]] | copy the track |
 | [[SEQ+OCT+]] ×2 | paste the track |
-| [[SEQ+REC]] | clear the track |
+| [[SEQ+REC]] | clear the track; held: its sound too |
 
 While music plays, the new pattern waits for the old one to end. On `PATTERN`, turn a knob right to give it sounds, a mix, effects or a tempo of its own.
 :::

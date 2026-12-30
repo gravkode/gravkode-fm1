@@ -108,7 +108,7 @@
   },
   "SEQ": {
    "doc": "steps",
-   "t": "Pasos. Mantenido, cambia la longitud, copia la pista y fija un mando en todos los pasos."
+   "t": "Pasos. Mantenido, cambia la longitud, copia o vacía la pista y fija un mando en todos los pasos."
   },
   "PLAY": {
    "doc": "first-steps",
@@ -116,7 +116,7 @@
   },
   "REC": {
    "doc": "recording",
-   "t": "Grabación: por pasos en parada, en vivo mientras suena, y una canción en la página `SONG`."
+   "t": "Grabación: por pasos en parada, en vivo mientras suena, y una canción en la página `SONG`. Con [[SEQ]] o [[HOME]] mantenido, vacía la pista o el patrón."
   },
   "OCT-": {
    "doc": "controls",
@@ -144,7 +144,7 @@
   },
   "SELECT": {
    "doc": "controls",
-   "t": "Elige la pista. En `SONG`, la fila; con un botón mantenido, recorre sus páginas."
+   "t": "Elige la pista, y su ficha llena la pantalla mientras giras. En `SONG`, la fila; con un botón mantenido, recorre sus páginas."
   },
   "PRESET": {
    "doc": "presets",

@@ -238,7 +238,7 @@
    "message": "program change",
    "bytes": "Cn",
    "does": "0..15, any channel: pattern 1..16",
-   "source": "terykons/app/patterns.c:850"
+   "source": "terykons/app/patterns.c:846"
   },
   {
    "message": "clock, start, continue, stop",
@@ -252,13 +252,13 @@
    "message": "note on, note off",
    "bytes": "9n, 8n",
    "when": "the keys and the sequencer, on the track's channel; an arp's notes as it plays them",
-   "source": ["terykons/app/keys.c:568", "terykons/app/render.c:54"]
+   "source": ["terykons/app/keys.c:547", "terykons/app/render.c:54"]
   },
   {
    "message": "polyphonic pressure",
    "bytes": "An",
    "when": "a key held and pressed harder",
-   "source": "terykons/app/keys.c:645"
+   "source": "terykons/app/keys.c:624"
   },
   {
    "message": "clock, start, stop",

@@ -13,7 +13,7 @@ Every 5.8 milliseconds the FM-1 has to have the next piece of sound ready: 256 s
 
 The mark stays until you clear it: [[GLO]], the `DEBUG` page, [[K2]]. So you can see what happened even if you were looking at the keys at the time.
 
-In the browser emulator it always says 0 % and the track list shows dashes: there is nothing there to measure the FM-1's time with. If you made a heavy pattern in the browser, try it on a real FM-1 before the show.
+In the browser emulator it always says 0 % and the track's card shows no figure: there is nothing there to measure the FM-1's time with. If you made a heavy pattern in the browser, try it on a real FM-1 before the show.
 
 ## Two cores {#cpu-cores}
 
@@ -51,12 +51,12 @@ The rest is cheaper than it looks:
 - `CHARACTER` and `SUB` add about 0.4 to 1.2 % to a voice.
 - `HALL` and `ECHO` with both `AMOUNT`s at 0 cost nothing once the tail has died away.
 
-The FM-1 itself shows what each track takes: turn [[SELECT]] and there are percentages at the right of the list. From 25 % the figure is red. Start saving there.
+The FM-1 itself shows what each track takes: turn [[SELECT]] while the music plays, and its card has a percentage at the right. From 25 % the figure is red. Start saving there.
 
 ## Making a pattern lighter {#cpu-lighter}
 
 ::: steps In this order, the smallest losses first
-1. Look in the [[SELECT]] list for the dearest track.
+1. Walk through the tracks with [[SELECT]] and find the dearest one.
 2. Give it fewer `VOICES` on the `GLO` page, or fewer in `UNISON`.
 3. Shorten its `RELEASE`: a note you let go keeps its voice until it has faded.
 4. Take a cheaper engine. A bass on FM 2-OP can often be done on ANALOG or PHASE DIST.

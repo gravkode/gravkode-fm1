@@ -108,7 +108,7 @@
   },
   "SEQ": {
    "doc": "steps",
-   "t": "Les pas. Maintenu, il change la longueur, copie la piste et verrouille un potard sur tous les pas."
+   "t": "Les pas. Maintenu, il change la longueur, copie ou vide la piste et verrouille un potard sur tous les pas."
   },
   "PLAY": {
    "doc": "first-steps",
@@ -116,7 +116,7 @@
   },
   "REC": {
    "doc": "recording",
-   "t": "L'enregistrement : pas à pas à l'arrêt, en temps réel pendant la lecture, et un morceau sur la page `SONG`."
+   "t": "L'enregistrement : pas à pas à l'arrêt, en temps réel pendant la lecture, et un morceau sur la page `SONG`. Avec [[SEQ]] ou [[HOME]] maintenu, il vide la piste ou le pattern."
   },
   "OCT-": {
    "doc": "controls",
@@ -144,7 +144,7 @@
   },
   "SELECT": {
    "doc": "controls",
-   "t": "Choisit la piste. Sur `SONG`, la ligne ; avec un bouton maintenu, il parcourt ses pages."
+   "t": "Choisit la piste, dont la fiche remplit l'écran pendant que tu tournes. Sur `SONG`, la ligne ; avec un bouton maintenu, il parcourt ses pages."
   },
   "PRESET": {
    "doc": "presets",

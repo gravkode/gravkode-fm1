@@ -68,7 +68,7 @@
     },
     {
      "h": "Variations and undo",
-     "t": "`RANDOM` changes notes, velocity and sound by as much as you turn. `EUCLID` spreads hits evenly: 3 over 8, 5 over 16. [[HOME+SEQ]] brings it back."
+     "t": "`RANDOM` changes notes, velocity and sound by as much as you turn. `EUCLID` spreads hits evenly: 3 over 8, 5 over 16. [[HOME+SEQ]] brings it back, and anything you cleared too."
     }
    ]
   },

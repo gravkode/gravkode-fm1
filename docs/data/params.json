@@ -131,7 +131,7 @@
   {
    "how": "DEBUG, K2",
    "does": "the page's counts reset",
-   "source": "terykons/app/buttons.c:498"
+   "source": "terykons/app/buttons.c:500"
   }
  ],
  "pages": [
@@ -3599,7 +3599,7 @@
    "midi_cc": null,
    "live_target": null,
    "belongs_to": "none",
-   "source": "terykons/app/buttons.c:488"
+   "source": "terykons/app/buttons.c:490"
   },
   {
    "id": "debug-cpu",
@@ -3619,7 +3619,7 @@
    "midi_cc": null,
    "live_target": null,
    "belongs_to": "global_settings",
-   "source": "terykons/app/buttons.c:488"
+   "source": "terykons/app/buttons.c:490"
   },
   {
    "id": "random-hits",
