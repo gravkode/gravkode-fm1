@@ -16,7 +16,7 @@ static void select_turn(int32_t e)
     } else if (ui.edit_down) {
         const int32_t n = (int32_t)sound_pages();
         ui.edit_used = 1;
-        ui.patterns_until = ui.tracks_until = ui.splash_until = 0;
+        ui.patterns_until = ui.tracks_until = ui.clear_until = ui.splash_until = 0;
         sound_activate((uint32_t)(((int32_t)ui.sound_page[track_sel] + e % n + n) % n));
         page_said();
     } else if (ui.page_down) {               /* GLO, FX or ARP held: its pages, round, as EDIT's */
@@ -244,7 +244,7 @@ static int glo_tab_turn(int32_t e)
     const uint8_t to = l[clamp((int32_t)at + e, 0, (int32_t)n - 1)];
     if (to != active_page) {
         active_page = glo_page = to;
-        ui.patterns_until = ui.tracks_until = ui.splash_until = 0;
+        ui.patterns_until = ui.tracks_until = ui.clear_until = ui.splash_until = 0;
         page_said();
         ui.redraw = 1;
     }
@@ -415,7 +415,7 @@ static void encoder_turn(uint32_t k, int32_t e)
 
     /* Sound, filter and envelope controls have independent tiles. A
      * changed routing, patch or operator can relabel the whole row. */
-    if (param && !ui.step_mode && !ui.btn && !ui.splash_until && !ui.tracks_until &&
+    if (param && !ui.step_mode && !ui.btn && !ui.splash_until && !page_covered() &&
         !ui.patterns_until && !pb.open && !ui.show && !ui.logo && !ui.hint &&
         (active_page == PAGE_FILTER || active_page == PAGE_FLT_MOD || active_page == PAGE_CHARACTER ||
          active_page == PAGE_SUB ||
@@ -430,7 +430,7 @@ static void encoder_turn(uint32_t k, int32_t e)
     /* A manual mixer/FX turn changes the bottom controls. The scene or
      * meter strip refreshes independently. Never discard a pending redraw. */
     if ((knob || (k == EN_K4 && !ui.home_down && !ui.edit_down)) && (IS_MIXER_PAGE(active_page) || IS_FX_PAGE(active_page)) &&
-        !ui.step_mode && !ui.btn && !ui.splash_until && !ui.tracks_until &&
+        !ui.step_mode && !ui.btn && !ui.splash_until && !page_covered() &&
         !ui.patterns_until && !pb.open && !ui.show && !ui.logo) {
         ui.redraw = redraw_before;
         ui.redraw_band = 1;

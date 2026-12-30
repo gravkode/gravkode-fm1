@@ -181,6 +181,11 @@ static const char *voices_text(uint32_t voices)   /* GLO VOICES: OFF (none), MON
     return T[voices <= SYNTH_POLY_VOICES ? voices : 1];
 }
 
+static const char *track_state(uint32_t t)    /* NO VOICE (VOICES OFF: it cannot sound), MUTE, SOLO or nothing */
+{
+    return !SYNTH_IS_DRUM(t) && !set.trk_voices[t] ? "NO VOICE" : seq.mute >> t & 1u ? "MUTE" : ui.solo >> t & 1u ? "SOLO" : "";
+}
+
 static const char *track_voices_text(uint32_t t)   /* a track's: a synth track's VOICES, a drum's own */
 {
     return SYNTH_IS_DRUM(t) ? "DRUM" : voices_text(set.trk_voices[t]);

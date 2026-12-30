@@ -756,7 +756,7 @@ static uint32_t frame_ms(void)
 /* a list over the page (the tracks, the patterns, the preset slots, the presets' browser): what is under it stays */
 static int list_open(void)
 {
-    return ui.tracks_until || ui.patterns_until || ui.home_shown || ui.preset_shown || pb.open ||
+    return page_covered() || ui.patterns_until || ui.home_shown || ui.preset_shown || pb.open ||
            (ui.hint && ui.hint != HINT_STEP);
 }
 

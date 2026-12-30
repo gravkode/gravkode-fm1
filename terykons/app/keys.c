@@ -1,29 +1,8 @@
 /* SPDX-License-Identifier: MPL-2.0
  * Copyright (C) 2026 Charles Vestal */
-/* A track cleared, a page's button, following the record and the sequencer, the settings saved when quiet, the
+/* A page's button, following the record and the sequencer, the settings saved when quiet, the
  * lights, a page opened; the keys: tap tempo, a key down and up (a note, a step, a pattern, the length).
  * (A part of app.c, included there in its order: one unit with the parts before it.) */
-
-/* SEQ held, REC: the selected track's steps all off (its length kept) */
-static void track_clear(void)
-{
-    uint32_t f = plat_lock();
-    undo_keep();                             /* (0.49: HOME + SEQ undoes it) */
-    for (uint32_t i = 0; i < SEQ_STEPS; i++)
-        TRK.step[i].on = 0;
-    seq_lock_clear(&seq.pat, track_sel, -1); /* (0.35: its locks too; 0.62 those on every step) */
-    seq_lock_clear_all(&seq.pat, track_sel);
-    seq.skip[track_sel] = 0;
-    seq.edits++;
-    lock_seq[track_sel].mask = lock_pat[track_sel].mask = 0;   /* (0.63) and those heard: with no step left to
-                                                                * bring others, the last one's and the pattern's
-                                                                * stayed on the track's keys until STOP */
-    snd_seq[track_sel] = snd_pat[track_sel] = 0;
-    slide[track_sel].mask = 0;
-    plat_unlock(f);
-    ui.step_held = -1;
-    app_say("CLEAR", TRACK_NAME[track_sel]);
-}
 
 static uint32_t page_button(uint32_t page)   /* the button that opens a page */
 {
@@ -371,7 +350,7 @@ static int pages_turn(int32_t e)
     if (active_page == PAGE_HOME || active_page == PAGE_SONG || (l && n < 2u) ||
         (IS_ARP_PAGE(active_page) && !IS_VARY_PAGE(active_page) && SYNTH_IS_DRUM(track_sel)))
         return 0;
-    ui.patterns_until = ui.tracks_until = ui.splash_until = 0;
+    ui.patterns_until = ui.tracks_until = ui.clear_until = ui.splash_until = 0;
     if (!l) {
         n = sound_pages();
         sound_activate((uint32_t)(((int32_t)ui.sound_page[track_sel] + e % (int32_t)n + (int32_t)n) % (int32_t)n));

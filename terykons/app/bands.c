@@ -217,20 +217,16 @@ static void draw_seq_band(void)
     draw_cpu(178, y);
 }
 
-/* HOME's bottom band: the selected track (TRK 03) and its engine, its state (MUTE, SOLO) and the load;
+/* HOME's bottom band: the selected track (S3) and its engine, its state (MUTE, SOLO) and the load;
  * its sound's name, large (a * once it is changed). A moment's message (TEMPO 120 ...) or the count-in in its place */
 static void draw_home_band(void)
 {
     char t[48], n[24];
     const uint32_t tr = track_sel;
-    t[0] = 0;
-    text_num(t, "TRK 0", (int32_t)tr + 1);
-    cv_text(8, 1, &FONT_XS, t, C_GRAY);
-    cv_text(60, 3, &FONT_T, grav_engine_name(*track_engine(tr)), C_DIM);
-    const int silent = !SYNTH_IS_DRUM(tr) && !set.trk_voices[tr];   /* VOICES OFF: it cannot sound */
-    const char *state = silent ? "NO VOICE" : seq.mute >> tr & 1u ? "MUTE" : ui.solo >> tr & 1u ? "SOLO" : "";
-    cv_text(186 - text_w(&FONT_XS, state), 1, &FONT_XS, state,   /* (ending clear of CPU) */
-            silent || seq.mute >> tr & 1u ? C_RED : C_HI);
+    cv_text(8, 1, &FONT_XS, TRACK_NAME[tr], C_HI);
+    cv_text(28, 3, &FONT_T, grav_engine_name(*track_engine(tr)), C_DIM);
+    const char *const state = track_state(tr);
+    cv_text(186 - text_w(&FONT_XS, state), 1, &FONT_XS, state, state[0] == 'S' ? C_HI : C_RED);   /* (ending clear of CPU) */
     {                                        /* CPU over the level, their edges in line */
         char c[8];
         int_text((int32_t)(ui.peak_pct >= 90u ? ui.peak_pct : ui.cpu), c);
@@ -419,18 +415,30 @@ static void draw_battery(int batt)
         cv_rect(bx + 3, by + 3, batt * 7, 8, batt == 3 ? RGB(0, 255, 0) : batt == 2 ? RGB(255, 200, 0) : C_RED);
 }
 
-/* the header: the name; the song's tempo in the middle (the theme's colour: a MIDI clock in's, leading); the pattern
+/* (1.13) the selected track's name, filled, at (x, y): 30 x 26; a frame while it is silent (its MUTE, another's SOLO, the
+ * song's row) */
+static void draw_badge(int32_t x, int32_t y)
+{
+    const char *n = TRACK_NAME[track_sel];
+    const int off = seq.mute >> track_sel & 1u;
+    cv_rect(x, y, 30, 26, C_HI);
+    if (off)
+        cv_rect(x + 2, y + 2, 26, 22, C_BLACK);
+    cv_text(x + 15 - text_w(&FONT_M, n) / 2, y + 1, &FONT_M, n, off ? C_HI : C_BLACK);
+}
+
+/* the header: the track (1.13: on every page) and its engine; the song's tempo in the middle (the theme's colour: a MIDI clock in's, leading); the pattern
  * and PLAY (a triangle), STOP (a square) or REC (a red dot); LOCK mode's padlock; the battery */
 static void draw_header(void)
 {
     char t[4];
     cv_begin(240, 32, C_BLACK);
-    {                                        /* the selected track's engine, where Terykons was */
-        const char *e = grav_engine_name(engine_shown());   /* a step held with a sound of its own: that
-                                                             * one's, lit */
-        cv_text(6, text_w(&FONT_B, e) <= 88 ? 6 : 8, text_w(&FONT_B, e) <= 88 ? &FONT_B : &FONT_XS, e,
-                sound_shown() ? C_HI : C_WHITE);
-    }
+    const int live = perf.on && !IS_PERF(active_page);
+    draw_badge(4, 3);
+    text_fit(38, live ? 3 : 8, 54, grav_engine_name(engine_shown()), sound_shown() ? C_HI : C_WHITE);   /* (a step held
+                                                             * with a sound of its own: that one's, lit) */
+    if (live)
+        cv_text(38, 18, &FONT_T, "LIVE", C_HI);
     {
         const int32_t w = text_w(&FONT_B, ui.bpm_text) + 3 + text_w(&FONT_T, "BPM"), x = 120 - w / 2;
         cv_text(x, 6, &FONT_B, ui.bpm_text, ui.shown_ext ? C_HI : C_WHITE);
@@ -440,7 +448,6 @@ static void draw_header(void)
     t[1] = (char)('0' + (seq.pattern + 1u) / 10u);
     t[2] = (char)('0' + (seq.pattern + 1u) % 10u);
     t[3] = 0;
-    if (perf.on && !IS_PERF(active_page)) cv_text(6, 21, &FONT_T, "LIVE", C_HI);
     cv_text(150, 8, &FONT_XS, t, C_WHITE);
     if (parts_own())                         /* (1.3) something of its own: what a knob turns may be the pattern's */
         cv_rect(152 + text_w(&FONT_XS, t), 9, 4, 4, C_HI);
@@ -476,6 +483,14 @@ static void draw_page(void)
 {
     cv_begin(240, 144, C_BLACK);
     ui.live_w = 0;                           /* (none, unless a page draws one) */
+    if (page_covered()) {                    /* (1.13: the track's card, CLEAR: the whole page theirs) */
+        if (ui.clear_until)
+            draw_clear();
+        else
+            draw_tracks();
+        cv_blit(0, 36);
+        return;
+    }
     if (active_page != PAGE_HOME)             /* (HOME's terricons: named in the bottom band; step mode too, 0.28) */
         draw_tabs(2);                        /* (0.50; the track's line until 0.49: under them now, on the knobs' pages) */
     if (IS_PERF(active_page))
@@ -519,14 +534,12 @@ static void draw_page(void)
     else
         draw_knobs();
     uint32_t n;
-    if ((ui.splash_until || ui.tracks_until) && tab_list(active_page, &n) == TABS_GLO)
-        cv_rect(0, 138, 240, 6, C_BLACK);     /* (1.7: a GLO page's last line is half under the splash and the list of tracks: the other half too) */
+    if (ui.splash_until && tab_list(active_page, &n) == TABS_GLO)
+        cv_rect(0, 138, 240, 6, C_BLACK);     /* (1.7: a GLO page's last line is half under the splash: the other half too) */
     if (ui.splash_until)
         draw_splash();
     if (list_open())
         ui.live_w = 0;                       /* (a list over it: no live area) */
-    if (ui.tracks_until)
-        draw_tracks();
     if (ui.patterns_until || ui.home_shown)
         draw_patterns();
     if (ui.preset_shown)
@@ -557,7 +570,9 @@ static void draw_bottom(void)
     if (active_page == PAGE_HOME) {           /* HOME, step mode: the page's foot, then a band 32
                                               * high */
         cv_begin(240, HOME_FOOT, C_BLACK);
-        if (ui.step_mode)
+        if (page_covered())
+            ;                                /* (1.13: no hills cut off under a card) */
+        else if (ui.step_mode)
             draw_seq_body(-144);
         else
             draw_terricons(-144, plat_ms());

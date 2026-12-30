@@ -1,7 +1,7 @@
 # The engines' icons (0.20): drawn by code, alive; their knobs named by what they do (0.21). A sound page (OSC; a drum's DRUM and SHAPE) shows the track's
 # engine's icon in a live area, redrawn alone ~30 times a second between the screen's redraws; ALGO shows the
 # engine's splash for 1.5 s (its icon alive, its name, its line); a list over the page stops the live area; the
-# other pages have none. The track's line and the tracks' list show each engine's icon, small.
+# other pages have none. The track's line shows its engine's icon, small; the track's card (1.13), alive.
 #   terykons/build/host/terykons_host terykons/tests/icons.txt terykons/build/host
 wait 600
 # SEQ: no live area
@@ -48,10 +48,10 @@ wait 30
 said RATIO
 wait 300
 shot icon-knobs.png
-# SELECT: the tracks' list over the page: no live area while it shows
+# SELECT: the track's card over the page (1.13), its icon alive
 turn SELECT 1
 wait 300
-expect live_w 0
+expect live_w 90
 shot icon-list.png
 wait 1600
 expect live_w 38

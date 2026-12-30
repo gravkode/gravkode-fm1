@@ -21,7 +21,7 @@ static void rec_press(void)
 {
     if (ui.seq_down) {
         ui.seq_used = 1;
-        track_clear();
+        clear_press(CLR_TRACK);
         return;
     }
     if (active_page == PAGE_SONG) {          /* (1.5) */
@@ -106,6 +106,7 @@ static void octave_press(int32_t e)
  * and the knobs) */
 static void button_press(uint32_t k)
 {
+    ui.clear_until = clr.down = 0;           /* (1.13: CLEAR's screen over, and REC's hold for the sound) */
     if (k != B_HOME) ui.home_used |= ui.home_down;   /* (1.7) another button while HOME, SEQ or EDIT is held: they are no */
     if (k != B_SEQ) ui.seq_used |= ui.seq_down;      /* taps when let go (HOME + FX opened FX, then went to HOME; SEQ + */
     if (k != B_EDIT) ui.edit_used |= ui.edit_down;   /* PLAY played, then turned step mode on) */
@@ -120,8 +121,9 @@ static void button_press(uint32_t k)
     }
     if (ui.home_down && (k == B_OCTDN || k == B_OCTUP || k == B_REC || k == B_SEQ || k == B_EDIT)) {   /* HOME held:
                                                                          * the pattern's COPY, PASTE, CLEAR (no page
-                                                                         * change after); 0.49: PASTE and CLEAR asked
-                                                                         * first, SEQ UNDO; 0.77: EDIT RELOAD, asked */
+                                                                         * change after); 0.49: PASTE asked first (CLEAR
+                                                                         * too until 1.12), SEQ UNDO; 0.77: EDIT RELOAD,
+                                                                         * asked */
         const int asked = ui.confirm == k;
         ui.home_used = 1;
         ui.confirm = 0;
@@ -136,7 +138,7 @@ static void button_press(uint32_t k)
         else if (k == B_EDIT)
             pattern_reload(!asked);
         else
-            pattern_clear(!asked);
+            clear_press(CLR_PATTERN);
         ui.redraw = 1;
         return;
     }

@@ -88,6 +88,7 @@ static void frame_changes(uint32_t now, uint32_t pct)
         ui.tracks_until = 0;
         ui.redraw = 1;
     }
+    clear_follow();                          /* (1.13) */
     if (seq.playing != ui.shown_playing) {   /* PLAY or STOP: the header's (every page's), SEQ's bottom band */
         ui.shown_playing = seq.playing;
         ui.redraw = 1;

@@ -334,6 +334,74 @@ static void pown_swap(own_rec_t *u)           /* UNDO: what goes with the patter
     pown.count++;
 }
 
+static void swap8(uint8_t *a, uint8_t *b)
+{
+    const uint8_t x = *a;
+    *a = *b;
+    *b = x;
+}
+
+/* (1.13) UNDO of CLEAR's sound: the song's sounds and mixer kept in u (undo_song: the parts, the tracks) and those now,
+ * swapped: the live ones or, while a pattern with its own plays, the song's waiting. Under the lock */
+static void pown_swap_song(own_rec_t *u)
+{
+    const int live = !(pown.on & OWN_SOUND), mix = !(pown.on & OWN_MIX);
+    uint8_t *const voices = live ? set.trk_voices : pown.song.voices;
+    pown_settle();
+    seq.next_ready = 0;
+    for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {
+        const uint8_t bit = (uint8_t)(1u << t);
+        if (!(undo_song.tracks & bit))
+            continue;
+        if (undo_song.parts & OWN_SOUND) {
+            own_snd_t k = pown.song.snd[t];
+            int8_t id = pown.song.preset[t];
+            uint8_t ed = pown.song.edited & bit;
+            if (live) {
+                pown_snd_get(t, &k);
+                id = preset_id[t];
+                ed = ui.preset_edited & bit;
+                pown_snd_put(t, &u->snd[t]);
+                pown.id[t] = u->preset[t];
+                pown.edited = (uint8_t)((pown.edited & ~bit) | (u->edited & bit));
+                pown.fresh |= bit;
+            } else {
+                pown.song.snd[t] = u->snd[t];
+                pown.song.preset[t] = u->preset[t];
+                pown.song.edited = (uint8_t)((pown.song.edited & ~bit) | (u->edited & bit));
+            }
+            u->snd[t] = k;
+            u->preset[t] = id;
+            u->edited = (uint8_t)((u->edited & ~bit) | ed);
+            if (t < SYNTH_S_TRACKS)
+                swap8(&voices[t], &u->voices[t]);
+        }
+        if (undo_song.parts & OWN_MIX) {
+#define MIX(f) swap8(mix ? &set.f[t] : &pown.song.f[t], &u->f[t])
+            MIX(vol), MIX(send), MIX(pan), MIX(mix_flt), MIX(mix_res);
+            if (t < SYNTH_S_TRACKS)
+                MIX(width);
+#undef MIX
+        }
+        if (t < SYNTH_S_TRACKS) {
+            const uint8_t m = (uint8_t)(15u << 4u * (t & 1u));
+            uint8_t *const c = chord_byte(&set, t), *const k = &undo_song.chord[t >> 1], x = (uint8_t)((*c ^ *k) & m);
+            *c ^= x;
+            *k ^= x;
+        }
+    }
+    uint32_t n = 0;                          /* (another track may have taken its voices since) */
+    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++)
+        n += voices[t];
+    for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++)
+        for (; n > SYNTH_POLY_VOICES && (undo_song.tracks >> t & 1u) && voices[t]; n--)
+            voices[t]--;
+    synth_set_tracks(&synth, set.trk_voices);
+    if (undo_song.tracks == 0xFFu)
+        swap8(&set.mute, &undo_song.mute), swap8(&ui.solo, &undo_song.solo);
+    pown.count++;
+}
+
 /* the audio interrupt: the pattern queued is in from here (app_render, at seq.change_at) */
 static void pown_change(void)
 {

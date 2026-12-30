@@ -1,28 +1,29 @@
 /* SPDX-License-Identifier: MPL-2.0
  * Copyright (C) 2026 Charles Vestal */
-/* Over a page: SEQ's and EDIT's hints, SAVE's slots, the presets' browser, the tracks (SELECT), ALGO's splash; SEQ's
+/* Over a page: SEQ's and EDIT's hints, SAVE's slots, the presets' browser, the track's card (SELECT), CLEAR's, ALGO's splash; SEQ's
  * strip alone.
  * (A part of app.c, included there in its order: one unit with the parts before it.) */
 
 /* SEQ's or EDIT's hint: its title, what letting go does ("": nothing), and its rows, a control and what it does
- * with the button held. SEQ: a white key the LENGTH, REC the track cleared, OCT-/+ the track copied and pasted
+ * with the button held. SEQ: a white key the LENGTH, REC the track cleared (held: its sound too, 1.13), OCT-/+ the track copied and pasted
  * (0.77), K2 (where TEMPO, SWING, LENGTH are) every track's swing and K3 the track doubled or halved (0.77); EDIT: a
  * white key its step's locks cleared, SELECT the sound's pages, OCT-/+ the octave (1.9), and where the locks are; (1.2) a step held first, then
  * EDIT: the knobs' (HINT_STEP) */
 #define HINT_ROWS 5u
 static uint32_t hint_rows(const char **title, const char **go, const char *key[HINT_ROWS], const char *what[HINT_ROWS],
-                          char *clr)
+                          char *clear)
 {
     uint32_t n = 0;
     if (ui.hint == HINT_SEQ) {
         *title = "SEQ HELD";
         *go = ui.rec ? "" : !ui.step_mode ? "STEP MODE" : active_page != PAGE_HOME ? "THE GRID" :
               ui.step_mode == 1 ? "THE TRACK" : "STEP MODE OFF";
-        clr[0] = 0;
-        text_cat(clr, "CLEAR ");
-        text_cat(clr, TRACK_NAME[track_sel]);
+        clear[0] = 0;
+        text_cat(clear, "CLEAR ");
+        text_cat(clear, TRACK_NAME[track_sel]);
+        text_cat(clear, ", HOLD: SOUND");
         key[n] = "KEY", what[n++] = "LENGTH";
-        key[n] = "REC", what[n++] = clr;
+        key[n] = "REC", what[n++] = clear;
         key[n] = "OCT-/+", what[n++] = "COPY, PASTE TRACK";
         if (active_page == PAGE_HOME || active_page == PAGE_TEMPO) {
             key[n] = "K2", what[n++] = "SWING, ALL TRACKS";
@@ -54,8 +55,8 @@ static uint32_t hint_rows(const char **title, const char **go, const char *key[H
 static void hint_say(void)                   /* (to a screen reader: SEQ HELD: KEY LENGTH, REC CLEAR S1 ...) */
 {
     const char *title, *go, *key[HINT_ROWS], *what[HINT_ROWS];
-    char clr[12], t[200];
-    const uint32_t n = hint_rows(&title, &go, key, what, clr);
+    char clear[24], t[200];
+    const uint32_t n = hint_rows(&title, &go, key, what, clear);
     t[0] = 0;
     text_cat(t, title);
     for (uint32_t i = 0; i < n; i++) {
@@ -75,8 +76,8 @@ static void hint_say(void)                   /* (to a screen reader: SEQ HELD: K
 static void draw_hint(void)                  /* (over the page's foot: the title, LET GO and what; the rows) */
 {
     const char *title, *go, *key[HINT_ROWS], *what[HINT_ROWS];
-    char clr[12];
-    const uint32_t n = hint_rows(&title, &go, key, what, clr);
+    char clear[24];
+    const uint32_t n = hint_rows(&title, &go, key, what, clear);
     int32_t h = 10 + 17 * ((int32_t)n + 1), y = 140 - h;
     if (y < 30) {                            /* (five rows: from under the tabs, as the other frames, so no line of the
                                               * page is cut at its top; the rows in the middle) */
@@ -197,34 +198,123 @@ static void draw_preset_browser(void)
             "EDIT+PRESET JUMP   OCT+ MODE   OCT- BACK", C_GRAY);
 }
 
-/* SELECT turned: the four tracks for a moment, over the page; the selected one lit */
+/* (1.13) FONT_L's text at (x, y) twice its size, the pixels between two of its own between their alphas, the edges sharp
+ * again. Read from the face as it is stored (font_trim: a glyph's left, top and rows, then those rows, two a byte) */
+static uint32_t big_alpha(const uint8_t *g, int32_t w, int32_t u, int32_t v)
+{
+    if (u < 0 || v < 0 || u >= w || v >= g[2])
+        return 0;
+    const uint32_t a = g[3 + v * ((w + 1) / 2) + u / 2];
+    return u & 1 ? a & 15u : a >> 4;
+}
+
+static void big_text(int32_t x, int32_t y, const char *s, uint16_t c)
+{
+    for (; *s; s++) {
+        const uint32_t i = glyph(&FONT_L, (uint8_t)*s);
+        const uint8_t *const g = FONT_L.data + FONT_L.off[i];
+        const int32_t w = FONT_L.bw[i], x0 = x + 2 * (g[0] - FONT_L.pad), y0 = y + 2 * g[1];
+        for (int32_t j = -1; j <= 2 * g[2]; j++)
+            for (int32_t k = -1; k <= 2 * w; k++) {
+                const int32_t u = k >> 1, v = j >> 1, du = k & 1 ? 1 : -1, dv = j & 1 ? 1 : -1;
+                const int32_t a = (int32_t)(9u * big_alpha(g, w, u, v) + 3u * big_alpha(g, w, u + du, v) +
+                                            3u * big_alpha(g, w, u, v + dv) + big_alpha(g, w, u + du, v + dv));   /* 0..240 */
+                const int32_t to = clamp(2 * a - 112, 0, 256);
+                if (to)
+                    cv_pset(x0 + k, y0 + j, mix565(cv_get(x0 + k, y0 + j), c, to));
+            }
+        x += 2 * FONT_L.adv[i];
+    }
+}
+
+/* the track's steps, 16 a row, as many rows as its LENGTH takes (1..4), from y down 18 at most */
+static void draw_card_steps(int32_t y)
+{
+    const int32_t rows = ((int32_t)TRK.length + 15) / 16, h = rows == 1 ? 12 : (20 - 2 * rows) / rows;
+    for (int32_t i = 0; i < (int32_t)TRK.length; i++)
+        cv_rect(8 + (i & 15) * 13 + (i >> 2 & 3) * 6, y + (i >> 4) * (h + 2), 11, h, TRK.step[i].on ? C_HI : C_LINE);
+}
+
+/* SELECT turned: the track for a moment, over the whole page (1.13; a table of the eight until 1.12): the eight in a row, the
+ * selected one filled, a silent one dim, a mark under those with steps; its name large, its icon alive; its voices, the
+ * share of the render they take as it plays (0.62) and why it is silent; its engine, its preset, its steps */
 static void draw_tracks(void)
 {
-    cv_rect(4, 20, 232, 8 * 14 + 6, C_LINE);
-    cv_rect(5, 21, 230, 8 * 14 + 4, C_BLACK);
-    for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {
-        const int32_t y = 23 + (int32_t)t * 14;
-        const int sel = t == track_sel;
+    const uint32_t tr = track_sel;
+    const char *const e = grav_engine_name(*track_engine(tr));
+    char t[8];
+    for (uint32_t k = 0; k < SYNTH_TRACKS; k++) {
+        const int32_t x = 6 + (int32_t)k * 28 + (k >= SYNTH_S_TRACKS ? 6 : 0);
+        const int sel = k == tr;
         if (sel)
-            cv_rect(7, y, 226, 14, C_HI);
-        cv_text(12, y + 1, &FONT_XS, TRACK_NAME[t], sel ? C_BLACK : C_WHITE);
-        cv_text(42, y + 1, &FONT_XS, grav_engine_name(*track_engine(t)), sel ? C_BLACK : C_HI);
-        cv_rect(142, y + 1, 20, 12, C_BLACK);   /* its icon, small (the list is where a track is picked) */
-        icon_box(t, 143, y + 1, 18, 12, 1);
-        cv_text(170, y + 1, &FONT_XS, track_voices_text(t), sel ? C_BLACK : C_GRAY);
-        {                                    /* (0.62) its voices' share of the render, as it plays (where the
-                                              * platform measures the load: the footer's CPU; the simulator none) */
-            char p[8];
-            const int32_t pct = ui.cpu ? (int32_t)(grav_track_load[t] + 0.5f) : 0;
-            p[0] = 0;
-            if (pct > 0) {
-                int_text(pct > 99 ? 99 : pct, p);
-                text_cat(p, "%");
-            } else
-                text_cat(p, "-");
-            cv_text(229 - text_w(&FONT_XS, p), y + 1, &FONT_XS, p, sel ? C_BLACK : pct >= 25 ? C_RED : C_GRAY);
-        }
+            cv_rect(x, 4, 26, 20, C_HI);
+        cv_text(x + 13 - text_w(&FONT_S, TRACK_NAME[k]) / 2, 6, &FONT_S, TRACK_NAME[k],
+                sel ? C_BLACK : seq.mute >> k & 1u ? C_DIM : C_GRAY);
+        if (track_used(k))
+            cv_rect(x + 9, 26, 8, 2, sel ? C_HI : C_GRAY);
     }
+    cv_rect(6, 33, 228, 1, C_LINE);
+    big_text(8, 34, TRACK_NAME[tr], C_HI);
+    live_area(88, 40, 90, 50);
+    const char *const state = track_state(tr);
+    const int32_t load = ui.cpu ? (int32_t)(grav_track_load[tr] + 0.5f) : 0;
+    t[0] = 0;
+    if (load > 0) {
+        int_text(load > 99 ? 99 : load, t);
+        text_cat(t, "%");
+    }
+    char v[12];
+    v[0] = 0;
+    if (SYNTH_IS_DRUM(tr) || set.trk_voices[tr])
+        text_cat(v, track_voices_text(tr));
+    if (v[0] < 'A' && v[0])                  /* (a number) */
+        text_cat(v, " VOICES");
+    cv_text(232 - text_w(&FONT_XS, v), 40, &FONT_XS, v, C_GRAY);
+    cv_text(232 - text_w(&FONT_XS, t), 56, &FONT_XS, t, load >= 25 ? C_RED : C_GRAY);
+    cv_text(232 - text_w(&FONT_XS, state), 72, &FONT_XS, state, state[0] == 'S' ? C_HI : C_RED);
+    const int wide = text_w(&FONT_M, e) > 140;   /* (a long engine's name: room for the preset's) */
+    cv_text(8, wide ? 101 : 95, wide ? &FONT_B : &FONT_M, e, C_WHITE);
+    if (preset_id[tr] != PRESET_CUSTOM) {
+        const char *const p = preset_label(tr);
+        const int32_t w = text_w(&FONT_XS, p);
+        cv_text(232 - w, 102, &FONT_XS, p, C_GRAY);
+    }
+    draw_card_steps(125);
+}
+
+/* (1.13) SEQ or HOME held and REC pressed (clear.c): what is gone, ticked, and what goes with REC kept down, a bar filling
+ * until then */
+static void draw_clear(void)
+{
+    const int all = clr.what == CLR_PATTERN;
+    const char *const what[3] = {"STEPS", "AUTOMATION", all ? "SOUNDS, MIXER" : "SOUND"};
+    const char *const title = clr.sound ? "EMPTY" : "CLEAR";
+    char t[8];
+    cv_rect(6, 4, 228, 28, C_HI);
+    t[0] = 0;
+    if (all)
+        text_num(t, clr.at_pattern < 9u ? "P0" : "P", (int32_t)clr.at_pattern + 1);
+    else
+        text_cat(t, TRACK_NAME[clr.track]);
+    cv_text(12, 5, &FONT_M, t, C_BLACK);
+    cv_text(228 - text_w(&FONT_M, title), 5, &FONT_M, title, C_BLACK);
+    for (int32_t i = 0; i < 3; i++) {
+        const int32_t y = 41 + i * 23;
+        const int done = i < 2 || clr.sound;
+        cv_rect(8, y, 16, 16, done ? C_HI : C_DIM);
+        if (!done)
+            cv_rect(10, y + 2, 12, 12, C_BLACK);
+        for (int32_t k = 0; k < 3 && done; k++) {
+            cv_line(11, y + 7 + k, 14, y + 10 + k, C_BLACK);
+            cv_line(14, y + 10 + k, 20, y + 4 + k, C_BLACK);
+        }
+        cv_text(32, y, &FONT_B, what[i], done ? C_WHITE : C_GRAY);
+        const char *const r = i == 2 ? (done ? "AS NEW" : "HOLD REC") : all ? "8 TRACKS" : "";
+        cv_text(232 - text_w(&FONT_XS, r), y + 1, &FONT_XS, r, done ? C_GRAY : C_HI);
+    }
+    cv_rect(8, 110, 224, 6, C_LINE);
+    cv_rect(8, 110, clr.sound ? 224 : 14 * (int32_t)clr.bar, 6, C_HI);
+    cv_text(8, 124, &FONT_XS, "UNDO: HOME + SEQ", C_GRAY);
 }
 
 /* ALGO turned: the engine's splash for a moment, over the page: its icon, alive; its name; its line */

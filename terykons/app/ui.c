@@ -71,7 +71,8 @@ static struct {
     char bpm_text[8];
     uint8_t key_track[NKEYS];            /* the track each held key plays (its note-off goes there) */
     uint8_t key_ch[NKEYS];               /* and the MIDI channel its note-on went out on (its note-off there) */
-    uint32_t tracks_until;               /* SELECT turned: the tracks' list shown until then */
+    uint32_t tracks_until;               /* SELECT turned: the track's card shown until then */
+    uint32_t clear_until;                /* (1.13) SEQ or HOME held and REC pressed: what is cleared, until then */
     uint32_t shown_hits[SEQ_TRACKS], hit_at[SEQ_TRACKS];   /* each track's last note begun: its light flashes */
     int32_t lane_step;                   /* SEQ: the selected track's step playing, and when it began (its flash) */
     uint32_t step_at, grid_at;           /* (and the steps' strip's last frame, the whole page's or its own) */
@@ -124,7 +125,7 @@ static struct {
     uint8_t full_said;                   /* (no free slot while playing: said once) */
     uint8_t copy_req, bank_copy;         /* HOME + OCT-: the pattern to copy (into BANK_CLIP); its copy being
                                           * written */
-    uint8_t confirm;                     /* HOME held: the button pressed once, asking (B_REC: CLEAR, B_OCTUP:
+    uint8_t confirm;                     /* HOME held: the button pressed once, asking (B_OCTUP:
                                           * PASTE, 0.77 B_EDIT: RELOAD; SEQ held, CONFIRM_TRACK: a track's PASTE);
                                           * again, it acts. 0: none */
     uint8_t shown_pattern;               /* the pattern announced, + 1 (0: none yet) */
@@ -160,4 +161,6 @@ static void sound_page_fit(uint32_t t);
 #define TAIL_BACK(p) ((p) == PAGE_OUTPUT ? 1u : (p) == PAGE_UNISON ? 2u : (p) == PAGE_SUB ? 3u : \
                       (p) == PAGE_CHARACTER ? 4u : (p) == PAGE_FLT_MOD ? 5u : (p) == PAGE_FILTER ? 6u : 0u)
 static void draw_track_line(int32_t y);
+static int page_covered(void) { return ui.clear_until || ui.tracks_until; }   /* (1.13) a card over the whole page: CLEAR's, the track's */
+static void mutes_apply(void);
 static void int_text(int32_t v, char *b);

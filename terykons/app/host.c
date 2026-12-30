@@ -537,7 +537,15 @@ int app_expect(const char *what, int *got)
         *got = undo_of;
     else if (!strcmp(what, "undo_sound"))    /* (a preset chosen last: HOME + SEQ swaps the sound it replaced) */
         *got = undo_sound;
-    else if (!strcmp(what, "confirm"))       /* PASTE or CLEAR asking: the button's (plat.h), 0 none */
+    else if (!strcmp(what, "clear_shown"))   /* (1.13) CLEAR's screen: 0 none, 1 cleared, 2 the sound too */
+        *got = ui.clear_until ? 1 + clr.sound : 0;
+    else if (!strcmp(what, "track_new"))     /* the selected track's sound, LENGTH ... as on a new FM-1 */
+        *got = !clear_new(1u << track_sel, 0, 0);
+    else if (!strcmp(what, "all_new"))       /* the eight sounds and the mixer */
+        *got = !clear_new(0xFFu, 1, 0);
+    else if (!strcmp(what, "track_empty"))   /* no step, no lock on the selected track */
+        *got = seq_track_empty(&seq.pat, track_sel);
+    else if (!strcmp(what, "confirm"))       /* PASTE asking: the button's (plat.h), 0 none */
         *got = ui.confirm;
     else if (!strcmp(what, "clip_track"))    /* (0.77) the track copied with the copy, -1 the whole pattern */
         *got = clip_track;

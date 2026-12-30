@@ -105,8 +105,6 @@ press HOME
 wait 30
 tap REC
 wait 30
-tap REC
-wait 30
 release HOME
 wait 100
 expect own_parts 0

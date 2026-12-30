@@ -459,7 +459,7 @@ tap OCT-
 wait 30
 tap PLAY
 wait 30
-# SELECT: the tracks' list, all eight
+# SELECT: the track's card (1.13)
 turn SELECT 1
 wait 300
 shot screen-tracks.png
@@ -1039,6 +1039,22 @@ expect bta 7
 shot screen-bt-audio.png
 turn K1 -1
 wait 200
+# (1.13) CLEAR: S1's steps, SEQ held and REC kept down until the bar is half full; let go before the sound goes
+turn SELECT -7
+wait 1600
+press SEQ
+wait 60
+press REC
+wait 610
+shot screen-clear.png
+release REC
+release SEQ
+wait 60
+press HOME
+wait 60
+tap SEQ
+release HOME
+wait 1700
 # (0.36) the splash at power-on: the logo, as the FM-1 draws it
 splash
 shot screen-logo.png

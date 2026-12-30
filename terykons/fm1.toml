@@ -94,6 +94,8 @@ words = "words.tsv"
 # (0.55) each glyph stored as its lit box only: the same pixels drawn, the fonts smaller in flash (font_pack would
 # shrink them more, at about three times the instructions a glyph: not while the flash has room)
 font_trim = true
+# (1.13) the largest face: TERYKONS at power-on, the show's P01, the track card's S1..D4, nothing else
+font_only = ["L:DEKNOPRSTY0123456789"]
 # (0.63) Bluetooth MIDI with a computer or a phone, on fm1-base's own stack: nothing of JieLi's radio libraries is
 # linked (the build checks). Off until GLO's BT turns it on (app/ble.c). No pairing, no devices: each asks for more of
 # the RAM and the interrupts' stack

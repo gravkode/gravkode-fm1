@@ -113,24 +113,9 @@ wait 30
 expect step_mode 0
 expect step0 1
 expect step4 1
-# HOME + REC asks; HOME let go: not cleared
+# HOME + REC: cleared at once (asked first until 1.12; clear.txt); HOME + SEQ: back (UNDO), again: cleared (REDO), again: back
 press HOME
 wait 400
-tap REC
-wait 30
-said CLEAR PATTERN 1? REC AGAIN
-expect confirm 11
-shot safety-ask.png
-release HOME
-wait 30
-expect confirm 0
-expect step0 1
-expect rec 0
-# HOME + REC twice: cleared; HOME + SEQ: back (UNDO), again: cleared (REDO), again: back
-press HOME
-wait 400
-tap REC
-wait 30
 tap REC
 wait 30
 said CLEAR PATTERN 1

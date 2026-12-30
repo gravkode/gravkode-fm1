@@ -346,6 +346,32 @@ int seq_track_put(seq_pattern_t *p, uint32_t dt, const seq_pattern_t *src, uint3
     return 0;
 }
 
+int seq_track_empty(const seq_pattern_t *p, uint32_t t)
+{
+    for (uint32_t i = 0; i < SEQ_STEPS; i++)
+        if (p->track[t].step[i].on)
+            return 0;
+    for (uint32_t i = 0; i < p->nlocks; i++)
+        if (SEQ_LOCK_TRACK(p->lock[i].key) == t)
+            return 0;
+    return 1;
+}
+
+int seq_track_reset(seq_pattern_t *p, uint32_t t, int put)
+{
+    seq_track_t *const k = &p->track[t];
+    const uint32_t speed = 3u << 2u * t;
+    const int d = k->length != SEQ_PAGE || k->swing || (p->speed & speed);
+    if (put) {
+        k->length = SEQ_PAGE;
+        k->swing = 0;
+        p->speed = (uint16_t)(p->speed & ~speed);
+        for (uint32_t i = 0; i < SEQ_STEPS; i++)
+            step_defaults(&k->step[i]);
+    }
+    return d;
+}
+
 /* (0.77) track t's LENGTH doubled: its steps 1..LENGTH again after them, their locks with them (over what the steps
  * past the length held); its ALL locks as they are. -1: longer than SEQ_STEPS, or its locks don't fit (p unchanged) */
 int seq_track_double(seq_pattern_t *p, uint32_t t)

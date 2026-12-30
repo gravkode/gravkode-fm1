@@ -445,12 +445,12 @@ static void draw_patterns(void)
             x += text_w(&FONT_XS, t) + gap;
         }
     } else {
-        /* and SEQ UNDO (REDO once undone), lit while there is one; PASTE, CLEAR or RELOAD lit while it asks. (0.77)
+        /* and SEQ UNDO (REDO once undone), lit while there is one; PASTE or RELOAD lit while it asks. (0.77)
          * two rows, RELOAD's room */
         const char *const what[6] = {"OCT- COPY", "OCT+ PASTE", "REC CLEAR", "EDIT RELOAD", "",
                                      undo_done ? "SEQ REDO" : "SEQ UNDO"};
-        const uint16_t hue[6] = {C_DIM, ui.confirm == B_OCTUP ? C_HI : C_DIM, ui.confirm == B_REC ? C_HI : C_DIM,
-                                 ui.confirm == B_EDIT ? C_HI : C_DIM, C_DIM, undo_of >= 0 || undo_sound ? C_GRAY : C_DIM};
+        const uint16_t hue[6] = {C_DIM, ui.confirm == B_OCTUP ? C_HI : C_DIM, C_DIM,
+                                 ui.confirm == B_EDIT ? C_HI : C_DIM, C_DIM, undo_of >= 0 || undo_sound || undo_song.parts ? C_GRAY : C_DIM};
         for (uint32_t i = 0; i < 6; i++) {   /* (left, centre, right of each row) */
             const int32_t w = text_w(&FONT_T, what[i]), x = i % 3u == 0u ? 12 : i % 3u == 1u ? 120 - w / 2 : 228 - w;
             cv_text(x, i < 3u ? 121 : 132, &FONT_T, what[i], hue[i]);

@@ -1,7 +1,7 @@
 # Copying patterns (0.40), as Elektron's: HOME held and OCT- copies the pattern playing (into a slot of its own in
 # the flash's bank: kept across a restart), HOME held and OCT+ pastes the copy into the pattern playing (heard at once,
-# saved as any edit), HOME held and REC clears it. The octave, REC and HOME's page stay as they were. (0.49) PASTE and
-# CLEAR ask first (OCT+ AGAIN, REC AGAIN): pressed again, HOME still held, they act; HOME + SEQ undoes (safety.txt).
+# saved as any edit), HOME held and REC clears it. The octave, REC and HOME's page stay as they were. (0.49) PASTE
+# asks first (OCT+ AGAIN): pressed again, HOME still held, it acts; HOME + SEQ undoes (safety.txt). CLEAR: clear.txt.
 #   terykons/build/host/terykons_host terykons/tests/copy.txt terykons/build/host
 wait 600
 expect clip 0
@@ -83,10 +83,6 @@ expect pattern 0
 expect step0 1
 press HOME
 wait 30
-tap REC
-wait 30
-said CLEAR PATTERN 1? REC AGAIN
-expect step0 1
 tap REC
 wait 30
 release HOME

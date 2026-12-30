@@ -1,0 +1,286 @@
+# (1.13) Clearing. SEQ held and REC: the selected track's steps and automation gone at once; REC kept down a second:
+# its sound as on a new FM-1 too, with its LENGTH, SWING, SPEED, CHORD and VOICES. HOME held and REC: the same for the
+# pattern playing, its eight sounds and the mixer. HOME + SEQ brings all of it back, again takes it away. A second tap
+# finds nothing to clear and leaves the undo as it is.
+#   terykons/build/host/terykons_host terykons/tests/clear.txt terykons/build/host
+wait 600
+listen
+expect all_new 1
+expect track_empty 1
+expect clear_shown 0
+# --- a tap on a track with nothing on it: its screen, nothing to undo
+press SEQ
+wait 60
+tap REC
+wait 30
+said CLEAR S1
+expect clear_shown 1
+release SEQ
+wait 60
+expect undo -1
+expect pattern_dirty 0
+wait 1600
+expect clear_shown 0
+# --- S2: another engine, its fader, two steps, a lock, LENGTH 8, SPEED 1/8
+turn SELECT 1
+wait 1600
+turn ALGO 3
+wait 1600
+expect engine 19
+tap SEL
+wait 30
+turn K2 -20
+wait 30
+tap HOME
+wait 30
+tap SEQ
+wait 60
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+key 7 down 100 0
+wait 30
+key 7 up
+wait 30
+tap EDIT
+wait 30
+key 7 down 100 0
+wait 30
+turn K1 -10
+wait 30
+key 7 up
+wait 30
+tap HOME
+wait 30
+expect steps_on 17
+expect locks 1
+press SEQ
+wait 60
+key 12 down 100 0
+wait 30
+key 12 up
+wait 30
+turn K4 1
+wait 30
+release SEQ
+wait 60
+tap SEQ
+wait 30
+expect speed 2
+expect track_new 0
+expect track_empty 0
+# --- a tap: the steps and the lock; the sound, LENGTH and SPEED stay
+press SEQ
+wait 60
+tap REC
+wait 30
+said CLEAR S2
+expect clear_shown 1
+expect track_empty 1
+expect locks 0
+expect engine 19
+expect speed 2
+expect undo 0
+expect rec 0
+shot clear-track.png
+# again at once: nothing to clear, the undo stays the first one's
+tap REC
+wait 30
+expect undo 0
+release SEQ
+wait 60
+press HOME
+wait 60
+tap SEQ
+wait 30
+said UNDO PATTERN 1
+expect steps_on 17
+expect locks 1
+release HOME
+wait 60
+expect clear_shown 0
+# --- REC let go before the second is over: the sound stays
+press SEQ
+wait 60
+press REC
+wait 700
+shot clear-bar.png
+release REC
+wait 600
+expect clear_shown 1
+expect engine 19
+expect track_empty 1
+release SEQ
+wait 60
+# --- nothing left on it; REC kept down: the sound too, its fader stays; one undo for both
+press SEQ
+wait 60
+press REC
+wait 1100
+said S2 EMPTY
+expect clear_shown 2
+expect track_new 1
+expect speed 1
+shot clear-sound.png
+release REC
+release SEQ
+wait 1700
+expect clear_shown 0
+press HOME
+wait 60
+tap SEQ
+wait 60
+said UNDO PATTERN 1
+expect engine 19
+expect speed 2
+expect steps_on 17
+expect locks 1
+expect track_new 0
+tap SEQ
+wait 60
+said REDO PATTERN 1
+expect track_new 1
+expect track_empty 1
+tap SEQ
+wait 60
+expect engine 19
+expect steps_on 17
+release HOME
+wait 60
+# --- the pattern: at once, no question; the sounds stay
+press HOME
+wait 60
+tap REC
+wait 30
+said CLEAR PATTERN 1
+expect clear_shown 1
+expect track_empty 1
+expect confirm 0
+expect engine 19
+expect vol 100
+expect send 80
+expect patterns_used 0
+shot clear-pattern.png
+tap REC
+wait 30
+tap SEQ
+wait 60
+said UNDO PATTERN 1
+expect steps_on 17
+release HOME
+wait 60
+# --- kept down: the eight sounds and the mixer; undone
+press HOME
+wait 60
+press REC
+wait 1100
+said PATTERN 1 EMPTY
+expect clear_shown 2
+expect all_new 1
+expect track_empty 1
+expect send 100
+shot clear-all.png
+release REC
+wait 30
+tap SEQ
+wait 60
+said UNDO PATTERN 1
+expect all_new 0
+expect engine 19
+expect send 80
+expect steps_on 17
+expect speed 2
+release HOME
+wait 60
+# --- the sound cleared, then another pattern: the song's sound still comes back, that pattern untouched
+press SEQ
+wait 60
+press REC
+wait 1100
+release REC
+release SEQ
+wait 60
+expect track_new 1
+press HOME
+key 2 down 100 0
+wait 30
+key 2 up
+release HOME
+wait 300
+expect pattern 1
+expect undo -1
+press HOME
+wait 60
+tap SEQ
+wait 60
+said UNDO S2 SOUND
+expect engine 19
+expect track_empty 1
+tap SEQ
+wait 60
+said REDO S2 SOUND
+expect engine 16
+tap SEQ
+wait 60
+expect engine 19
+release HOME
+wait 60
+# --- a pattern with sounds and a mixer of its own: those cleared, the song's as they were
+tap HOME
+wait 30
+tap HOME
+wait 30
+tap HOME
+wait 30
+said PAGE PATTERN, 3 OF 4
+turn K1 1
+wait 30
+turn K2 1
+wait 30
+expect own_parts 3
+turn ALGO 2
+wait 1600
+expect engine 21
+expect song_engine 19
+press HOME
+wait 60
+press REC
+wait 1100
+expect all_new 1
+expect own_parts 3
+expect song_engine 19
+release REC
+wait 30
+tap SEQ
+wait 60
+expect engine 21
+expect own_parts 3
+expect song_engine 19
+release HOME
+wait 60
+# --- a drum, while it plays: D1's steps gone and its sound new, the clock goes on
+turn SELECT 3
+wait 1600
+turn ALGO 1
+wait 1600
+expect track_new 0
+tap PLAY
+wait 300
+press SEQ
+wait 60
+press REC
+wait 1100
+expect track_new 1
+expect seq_playing 1
+release REC
+release SEQ
+wait 60
+press HOME
+wait 60
+tap SEQ
+wait 60
+expect track_new 0
+release HOME
+tap PLAY
+wait 60

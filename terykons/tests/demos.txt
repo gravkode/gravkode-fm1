@@ -75,8 +75,6 @@ press HOME
 wait 30
 tap REC
 wait 30
-tap REC
-wait 30
 release HOME
 wait 30
 said CLEAR PATTERN 2

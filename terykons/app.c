@@ -60,6 +60,7 @@ enum { PART_SOUND, PART_MIXER, PART_EFFECT, PART_TEMPO, PARTS, PART_MASTER = PAR
 #include "app/bt_audio.c"                /* (1.10) the sound to Bluetooth headphones */
 #include "app/bus.c"                     /* (1.4) FX's GLUE and EQ */
 #include "app/live_controls.c"
+#include "app/clear.c"                   /* (1.13) SEQ or HOME held and REC: a track or the pattern cleared, its sound too */
 #include "app/keys.c"
 #include "app/buttons.c"
 #include "app/knobs.c"

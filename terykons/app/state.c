@@ -246,6 +246,10 @@ static seq_pattern_t undo_pat CACHE_RAM;
 static int undo_room(void) { return plat_cache_ram()->status == PLAT_CR_OK; }
 static int8_t undo_of = -1;                     /* its pattern; -1: none (another pattern since, or none yet) */
 static uint8_t undo_done;                       /* 1: undone (HOME + SEQ again: REDO) */
+static uint8_t undo_count;                      /* (1.13) the patterns kept since power-on (clear.c: whose the last is) */
+/* (1.13) CLEAR's sound, with the pattern kept: the parts of undo_own (OWN_SOUND, OWN_MIX) that were the song's, of these tracks
+ * (a bit each), their chords, the mutes and solos. These come back after another pattern came in too: they are not that pattern's */
+static struct { uint8_t on, parts, tracks, chord[2], mute, solo; } undo_song;
 static uint8_t undo_sound;                      /* 1: HOME + SEQ swaps a track's sound back (undo_snd: a preset chosen
                                                  * since the pattern was last kept); 0: the pattern */
 /* ALGO: the extra controls of the engines a track left (algo_keep), two a track, the latest first. In RAM:

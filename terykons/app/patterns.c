@@ -137,6 +137,8 @@ static void undo_keep(void)                  /* under the lock: the pattern as i
                                               * player's pattern over it, and the two went into the demo's slot
                                               * mixed. Nothing kept for that change: no UNDO of it) */
         return;
+    undo_count++;
+    undo_song.on = undo_song.parts = 0;
     if (!undo_room()) {
         undo_of = -1;
         return;
@@ -191,16 +193,32 @@ static void pattern_undo(void)
         ui.redraw = 1;
         return;
     }
-    if (undo_of < 0 || undo_of != (int8_t)seq.pattern) {
+    if (undo_of != (int8_t)seq.pattern)
         undo_of = -1;
+    if (undo_of < 0 && !undo_song.parts) {
         app_say("UNDO", "NOTHING");
         return;
     }
     uint32_t f = plat_lock();
-    undo_swap();
+    if (undo_of >= 0)
+        undo_swap();
+    if (undo_song.on)                        /* (1.13: a clear with the sound; another pattern since: the sound alone) */
+        pown_swap_song(&undo_own);
     plat_unlock(f);
+    if (undo_song.on) {
+        mutes_apply();
+        set_dirty = 1;
+        ui.redraw = 1;
+    }
     undo_done ^= 1u;
-    pattern_text(seq.pattern, t);
+    if (undo_of >= 0)
+        pattern_text(seq.pattern, t);
+    else {
+        t[0] = 0;
+        if (undo_song.tracks != 0xFFu)
+            text_cat(t, TRACK_NAME[__builtin_ctz(undo_song.tracks)]);
+        text_cat(t, undo_song.tracks != 0xFFu ? " SOUND" : "SOUNDS");
+    }
     app_say(undo_done ? "UNDO" : "REDO", t);
 }
 
@@ -245,29 +263,6 @@ static void pattern_paste(int ask)
     text_num(t, "P", clip_from + 1);
     text_num(t, " INTO P", seq.pattern + 1);
     app_say("PASTE", t);
-}
-
-/* HOME + REC: the pattern playing emptied (0.49: asked first, ask; HOME + SEQ undoes it) */
-static void pattern_clear(int ask)
-{
-    char t[24];
-    if (ask) {
-        t[0] = 0;
-        text_cat(t, "CLEAR ");
-        {
-            char p[16];
-            pattern_text(seq.pattern, p);
-            text_cat(t, p);
-        }
-        text_cat(t, "?");
-        ui.confirm = B_REC;
-        ui.redraw = 1;
-        app_say(t, "REC AGAIN");
-        return;
-    }
-    pattern_put(0, 0);
-    pattern_text(seq.pattern, t);
-    app_say("CLEAR", t);
 }
 
 /* (0.77) SEQ + OCT-: the selected track copied. The copy is the pattern's, into the same slot as HOME + OCT-'s (kept
@@ -714,6 +709,7 @@ static int demo_ready(uint32_t d)            /* piece d in undo_pat and undo_own
     const uint8_t *own = 0;
     uint32_t n;
     undo_of = -1;                            /* (its room taken) */
+    undo_song.on = undo_song.parts = 0;
     undo_done = 0;
     if (!undo_room())
         return 0;

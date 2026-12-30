@@ -505,6 +505,7 @@ void app_init(void)
     undo_of = -1;                            /* nothing to undo, no engine's controls kept, at power-on */
     undo_done = 0;
     undo_sound = 0;
+    memset(&undo_song, 0, sizeof undo_song);
     memset(algo_kept, 0, sizeof algo_kept);
     loaded = pattern_import(tempo_old, loaded);
     used_seq = ~bank.seq;                    /* (patterns_used: read the bank afresh) */
