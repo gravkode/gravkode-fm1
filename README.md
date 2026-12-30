@@ -193,7 +193,7 @@ manual has the details: [terykons/docs/MANUAL.md](terykons/docs/MANUAL.md).
 ## Install
 
 In Chrome or Edge, open [https://gravkode.github.io/gravkode-fm1/install/](https://gravkode.github.io/gravkode-fm1/install/), connect the FM-1 by USB (a data cable)
-and press Install. The site also has the manual and Terykons in the browser, played with the mouse or the keyboard.
+and press Install. The page also leads to [The Firmware Hub](https://thefirmwarehub.com/?q=terykons), which installs the same release. The site also has the manual and Terykons in the browser, played with the mouse or the keyboard.
 
 From a build of your own: `python3 terykons/site/build.py --out terykons/build/site --pkg
 terykons/build/terykons-1.12.0.fwsc --version 1.12.0`, then `python3 -m http.server 8080 --directory terykons/build/site`

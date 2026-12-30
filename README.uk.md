@@ -201,7 +201,7 @@ K1 — TIMBRE, K2 — MORPH, K3 — HARMONICS (на екрані — свої н
 ## Встановлення
 
 У Chrome або Edge відкрийте [https://gravkode.github.io/gravkode-fm1/install/](https://gravkode.github.io/gravkode-fm1/install/), підключіть FM-1 по USB (кабель
-для даних) і натисніть Install. На сайті також посібник і Terykons у браузері: грати мишею чи клавіатурою.
+для даних) і натисніть Install. Звідти ж можна перейти на [The Firmware Hub](https://thefirmwarehub.com/?q=terykons), він ставить той самий реліз. На сайті також посібник і Terykons у браузері: грати мишею чи клавіатурою.
 
 З власної збірки: `python3 terykons/site/build.py --out terykons/build/site --pkg
 terykons/build/terykons-1.12.0.fwsc --version 1.12.0`, потім `python3 -m http.server 8080 --directory terykons/build/site`

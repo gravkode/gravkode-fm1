@@ -122,6 +122,7 @@ try {
       const t = await tab('whole');
       check(await seen(t, '#go') && await t.js(`document.getElementById('go').getBoundingClientRect().bottom < innerHeight`), 'the button is on the first screen');
       check((await t.js(`document.querySelector('h1').innerText`)).includes(meta.version), 'the version is in the title');
+      check(await seen(t, '.hub') && await t.js(`(() => { const a = document.querySelector('.hub'); return a.href === 'https://thefirmwarehub.com/?q=terykons' && a.target === '_blank' && a.getBoundingClientRect().bottom < innerHeight; })()`), 'the other way, the hub: beside it, in a tab of its own');
       check(await t.js(`!document.querySelector('.tk-consent')`), 'no analytics bar over the page');
       await t.js(`document.getElementById('go').click()`);
       await sleep(300);

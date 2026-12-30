@@ -7,8 +7,12 @@ h1 .ver { color: var(--accent); white-space: nowrap; }
 .way li { counter-increment: way; font-size: 17px; line-height: 1.45; }
 .way li::before { content: counter(way); display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin: 0 0 10px; border-radius: 50%; background: var(--accent); color: #1c1206; font: 700 21px/1 'Barlow Semi Condensed', 'Head Meter', 'Fira Sans Condensed', sans-serif; }
 .way b { display: block; margin: 0 0 4px; font: 700 22px/1.15 'Barlow Semi Condensed', 'Head Meter', 'Fira Sans Condensed', sans-serif; color: #f8edd6; }
-.press { margin: 0; }
-#go { width: 100%; min-height: 76px; font-size: 28px; padding: 14px 24px; border-radius: 18px; }
+/* the choice: here, or The Firmware Hub's own page of Terykons */
+.press { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px 26px; margin: 0; }
+.press p { margin: 10px 0 0; font-size: 16px; line-height: 1.45; color: var(--dim); }
+#go, .hub { box-sizing: border-box; width: 100%; min-height: 76px; font-size: 28px; padding: 14px 24px; border-radius: 18px; }
+.hub { display: flex; align-items: center; justify-content: center; border: 2px solid var(--accent); color: var(--accent); font-family: 'Barlow Semi Condensed', 'Head Meter', 'Fira Sans Condensed', sans-serif; font-weight: 700; line-height: 1.15; text-align: center; text-decoration: none; }
+.hub:hover { background: rgba(245, 176, 76, .12); }
 #go:disabled, button:disabled { opacity: 1; background: #3a343c; color: #b9afa3; }
 #go:not(:disabled):hover, #confirmgo:hover { background: #ffc164; }
 #status { margin: 12px 0 0; min-height: 1.6em; font-size: 17px; color: var(--dim); }
