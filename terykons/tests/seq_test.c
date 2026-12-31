@@ -400,14 +400,87 @@ int main(void)
     {
         int ahead = 7;
         fresh(&s);
-        CHECK(seq_quantize(&s, 0, &ahead) == -1 && ahead == 0, "stopped: no step");
+        CHECK(seq_quantize(&s, 0, &ahead, 0) == -1 && ahead == 0, "stopped: no step");
         s.want = SEQ_WANT_PLAY;
         run(&s, 1);                      /* step 0 began at 0; 256 samples in */
-        CHECK(seq_quantize(&s, 0, &ahead) == 0 && !ahead, "early in step 0: step 0");
+        CHECK(seq_quantize(&s, 0, &ahead, 0) == 0 && !ahead, "early in step 0: step 0");
         run(&s, 12);                     /* 3328 samples: past step 0's half (2756) */
-        CHECK(seq_quantize(&s, 0, &ahead) == 1 && ahead, "late in step 0: step 1, ahead");
+        CHECK(seq_quantize(&s, 0, &ahead, 0) == 1 && ahead, "late in step 0: step 1, ahead");
         s.pat.track[0].length = 1;       /* a track of one step: late, the same again */
-        CHECK(seq_quantize(&s, 0, &ahead) == 0 && ahead, "length 1: step 0 again, ahead");
+        CHECK(seq_quantize(&s, 0, &ahead, 0) == 0 && ahead, "length 1: step 0 again, ahead");
+    }
+    /* (1.15) not quantized: a note heard at any block, recorded with its MICRO, comes back a round later where it was, to
+     * a hundredth of a 16th and the event grid; swung, on a slower track (there no further than half a 16th from its
+     * step), by the clock in; the step it lies on heard once this time round, not twice */
+    {
+        static const struct { uint8_t swing, speed, ext; } F[] = {{50, 0, 0}, {62, 0, 0}, {75, 0, 0}, {50, 1, 0}, {50, 0, 1}};
+        for (uint32_t m = 0; m < sizeof F / sizeof F[0]; m++) {
+            uint32_t exact = 0, ends = 0, before = 0, after = 0;
+            for (uint32_t b = 90; b < 90u + 170u; b++) {   /* (from the second round on, two rounds of four steps) */
+                fresh(&s);
+                for (uint32_t i = 0; i < SEQ_PAGE; i++)
+                    s.pat.track[0].step[i].on = 0;
+                s.pat.track[0].length = s.pat.track[1].length = 4;
+                s.pat.track[1].step[0].on = 1;   /* (another track's: the pattern as long before the note as after) */
+                s.mute = 2;
+                s.pat.swing = F[m].swing;
+                s.pat.speed = (uint16_t)(F[m].speed * 5u);
+                const uint32_t round = F[m].speed ? 8u : 4u;
+                /* (the clock in: six a step, each on a block's start: 21 blocks a step, so 3 or 4 between them) */
+                const double st = F[m].ext ? 21.0 * BLOCK : step;
+                if (F[m].ext)
+                    seq_midi_start(&s, 0);
+                else
+                    s.want = SEQ_WANT_PLAY;
+                int ahead = 0;
+                int32_t micro = 0, at = -1;
+                uint32_t t0 = 0;
+                for (uint32_t k = 0; k < b + 3u * round * 22u; k++) {
+                    if (F[m].ext && (k % 21u) * 6u % 21u < 6u)
+                        seq_midi_clock(&s);
+                    if (k == b) {            /* heard now: written, as the app does */
+                        at = seq_quantize(&s, 0, &ahead, &micro);
+                        t0 = now;
+                        s.pat.track[0].step[at].on = 1;
+                        seq_lock_set_time(&s.pat, 0, (uint32_t)at, micro, 1);
+                        seq_heard(&s, 0, (uint32_t)at, ahead);
+                    }
+                    run(&s, 1);
+                }
+                const uint32_t on = find(SEQ_EV_ON, 0);
+                const double off = (double)on - (double)t0 - round * st;
+                before += ahead != 0;
+                after += ahead == 0;
+                if (micro == SEQ_MICRO_MAX || micro == -SEQ_MICRO_MAX) {   /* (as far as it goes) */
+                    ends++;
+                    CHECK(off > -0.55 * st && off < 0.55 * st, "case %u, at its end, block %u: %.0f", m, b, off);
+                } else {
+                    exact++;
+                    CHECK(off > -st / 150.0 - (F[m].ext ? BLOCK : 40.0) && off < st / 150.0 + (F[m].ext ? BLOCK : 40.0),
+                          "swing %u speed %u clock %u, block %u: step %d micro %d, %.0f samples off", F[m].swing, F[m].speed,
+                          F[m].ext, b, (int)at, (int)micro, off);
+                }
+            }
+            CHECK(before > 20u && after > 20u, "case %u: sooner %u, later %u", m, before, after);
+            CHECK(F[m].speed || F[m].swing > 62u ? exact > 60u : ends < (F[m].swing > 50u ? 30u : 20u), "case %u: %u exact, %u at the end", m, exact, ends);
+        }
+    }
+    /* a step swung and still to come, played over just before: heard once this round */
+    fresh(&s);
+    s.pat.track[0].length = 4;
+    s.pat.swing = 75;
+    s.want = SEQ_WANT_PLAY;
+    run(&s, 24);                             /* step 1's 16th at 21.5 blocks, itself at 32.3 */
+    {
+        int ahead;
+        int32_t micro;
+        CHECK(count(SEQ_EV_ON) == 1, "step 1 not yet");
+        CHECK(seq_quantize(&s, 0, &ahead, &micro) == 1 && !ahead && micro < -30 && micro > -45, "step 1, sooner: %d", (int)micro);
+        seq_heard(&s, 0, 1, ahead);
+        run(&s, 16);
+        CHECK(count(SEQ_EV_ON) == 1, "not again: %u", count(SEQ_EV_ON));
+        run(&s, 90);
+        CHECK(count(SEQ_EV_ON) == 6, "the others, and it the next time: %u", count(SEQ_EV_ON));
     }
     /* the skip: the next step (+ 1) not played as it comes, once (any other step comes first: none); the beats: a quarter note each 4 steps, the bar's
      * first marked, only while beats is set */
@@ -484,21 +557,21 @@ int main(void)
     run(&s, 1);
     {
         int ahead = 0;
-        CHECK(seq_quantize(&s, 0, &ahead) == -1, "counting in: nothing recorded yet");
+        CHECK(seq_quantize(&s, 0, &ahead, 0) == -1, "counting in: nothing recorded yet");
     }
     run(&s, 320);                        /* 82176 samples: in the count-in's 15th step */
     {
         int ahead = 0;
-        CHECK(seq_quantize(&s, 0, &ahead) == -1, "counting in, a step before the last: nothing recorded");
+        CHECK(seq_quantize(&s, 0, &ahead, 0) == -1, "counting in, a step before the last: nothing recorded");
     }
     run(&s, 10);                         /* 84736: early in its last step (82687..88200) */
     CHECK(count(SEQ_EV_ON) == 0 && count(SEQ_EV_START) == 0 && count(SEQ_EV_BEAT) == 4, "a count-in: 4 beats only (%u)",
           count(SEQ_EV_BEAT));
     {
         int ahead = 0;
-        CHECK(seq_quantize(&s, 0, &ahead) == -1, "early in the count-in's last step: nothing");
+        CHECK(seq_quantize(&s, 0, &ahead, 0) == -1, "early in the count-in's last step: nothing");
         run(&s, 6);                      /* 86272: late in it */
-        CHECK(seq_quantize(&s, 0, &ahead) == 0 && ahead, "late in the count-in's last step: the first step, ahead");
+        CHECK(seq_quantize(&s, 0, &ahead, 0) == 0 && ahead, "late in the count-in's last step: the first step, ahead");
     }
     run(&s, 24);
     CHECK(find(SEQ_EV_START, 0) == grid(16 * step) && find(SEQ_EV_ON, 0) == grid(16 * step) &&
@@ -1324,6 +1397,6 @@ int main(void)
         printf("%d failures\n", fails);
         return 1;
     }
-    printf("PASS: sequencer timing (straight, swing, length, chords, stop, clock out and in, 8 tracks, records, patterns, live quantizing, skip, beats, a track's swing, count-in, the arp, locks, conditions, speed, every step's locks, a long slow note, swing after an odd pattern, a queued pattern's tempo, a track pasted and doubled, steps moved, ratchets, fills, an arp stopped)\n");
+    printf("PASS: sequencer timing (straight, swing, length, chords, stop, clock out and in, 8 tracks, records, patterns, live quantizing, notes not quantized, skip, beats, a track's swing, count-in, the arp, locks, conditions, speed, every step's locks, a long slow note, swing after an odd pattern, a queued pattern's tempo, a track pasted and doubled, steps moved, ratchets, fills, an arp stopped)\n");
     return 0;
 }

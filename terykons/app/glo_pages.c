@@ -3,13 +3,13 @@
 /* GLO's pages drawn: GLO, MIDI, USB, SCREEN; and DEBUG.
  * (A part of app.c, included there in its order: one unit with the parts before it.) */
 
-/* GLO: VOICES, VELOCITY and METRONOME as the other pages' knobs are drawn; the identity and the version below */
+/* GLO: VOICES, VELOCITY, METRONOME and QUANTIZE as the other pages' knobs are drawn; the identity and the version below */
 static void draw_glo(void)
 {
     int32_t h, r, x = 8;
     uint32_t used = 0;
     char t[8];
-    draw_dials(knob_row(&h, &r), 7u, 0);
+    draw_dials(knob_row(&h, &r), 15u, 0);
     for (uint32_t k = 0; k < SYNTH_S_TRACKS; k++) {   /* the synth tracks' four voices: each's, the free */
         cv_text(x, 26, &FONT_T, TRACK_NAME[k], k == track_sel ? C_HI : C_GRAY);
         x += text_w(&FONT_T, TRACK_NAME[k]) + 3;

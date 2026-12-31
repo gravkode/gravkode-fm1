@@ -105,7 +105,7 @@ While music plays, the new pattern waits for the old one to end. On `PATTERN`, t
 | [[SEQ]] | hold while recording: erase |
 | [[SEL]] | hold while playing: a fill |
 
-Click and count-in: `METRONOME` on `GLO`.
+Click and count-in: `METRONOME` on `GLO`. Off the grid: `QUANTIZE` `OFF` there.
 :::
 :::
 :::
@@ -181,7 +181,7 @@ Terykons {version}. Manual, sounds and emulator: **gravkode.github.io/gravkode-f
 | [[LFO]] | | | | |
 | `MOD` | `LFO RATE` | `LFO DEPTH` | `LFO DEST` | `CUTOFF` |
 | [[GLO]] | | | | |
-| `GLO` | `VOICES` | `VELOCITY` | `METRONOME` |  |
+| `GLO` | `VOICES` | `VELOCITY` | `METRONOME` | `QUANTIZE` |
 | `MIDI` | `CHANNEL` | `IN` | `CLOCK` |  |
 | `SCREEN` | `THEME` | `SKY` |  |  |
 | `DEMOS` | `LOAD` | `PICK` | `UPDATE` |  |

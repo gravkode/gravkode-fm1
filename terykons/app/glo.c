@@ -1,10 +1,11 @@
 /* SPDX-License-Identifier: MPL-2.0
  * Copyright (C) 2026 Charles Vestal */
-/* GLO's pages turned: VOICES, VELOCITY, METRONOME; SCREEN's THEME, SKY; USB; MIDI's channels, IN and CLOCK.
+/* GLO's pages turned: VOICES, VELOCITY, METRONOME, QUANTIZE; SCREEN's THEME, SKY; USB; MIDI's channels, IN and CLOCK.
  * (A part of app.c, included there in its order: one unit with the parts before it.) */
 
 /* GLO's knobs: K1 VOICES (OFF, MONO, 2, 3, 4), K2 VELOCITY (right: on, the keys' own; left: off, fixed), K3
- * METRONOME (OFF, REC, COUNT) */
+ * METRONOME (OFF, REC, COUNT), K4 QUANTIZE (1.15; right: on, a note recorded live on its nearest step; left: off, as it
+ * was played, by the step's MICRO) */
 static const char *const METRO_NAME[3] = {"REC", "OFF", "COUNT"};
 
 /* GLO's SCREEN, K1 THEME: the palettes (device/gfx.c) in the knob's order, the app's own first (0.47: AMBER
@@ -96,6 +97,13 @@ static void glo_turn(uint32_t index, int32_t e)
             set_dirty = 1;
         }
         app_say("VELOCITY", set.velocity_off ? "OFF" : "ON");
+    } else if (index == 3u) {
+        const uint8_t q = e < 0 ? QUANT_OFF : 0u;
+        if (q != set.quantize) {
+            set.quantize = q;
+            set_dirty = 1;
+        }
+        app_say("QUANTIZE", quant_off() ? "OFF" : "ON");
     } else {                                 /* METRONOME: OFF, REC (clicks while recording live), COUNT (and a count-in) */
         static const uint8_t ORDER[3] = {METRO_OFF, METRO_REC, METRO_COUNT};
         const int32_t at = set.metro == METRO_OFF ? 0 : set.metro == METRO_REC ? 1 : 2;

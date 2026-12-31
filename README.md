@@ -15,7 +15,7 @@ reverb, all on the FM-1's own panel and screen.
 
 ---
 
-Current version **1.14.0**: hold **FX** on any page and LIVE is there: mutes and solos on the keys, the beat cut, looped or stopped like a tape while a key is held, a filter, space and heat for the whole mix. Sounds are picked by kind (BASS, LEAD, PAD, KICK, HAT ...), synths are squares and drums discs, and the FM-1 switches on without a click. New in 1.13: the selected track stands large at the top left of every page, and turning SELECT shows its card over the whole screen. **SEQ + REC** clears a track, **HOME + REC** a pattern, at once; REC kept down for a second takes the sound too, and HOME + SEQ brings everything back. New in 1.12: scales and chords on ARP's page KEYS, one of ten scales on the white keys and a whole chord under each. New in 1.11: Euclidean rhythms on ARP's page EUCLID, and FLAM in a step's RATCHET, a soft hit just before the loud one. New in 1.10: the sound to Bluetooth headphones or a speaker, on GLO's page BT AUDIO, 0.15 to 0.3 s late: to listen by. Since 1.9.1 it installs straight over Skiff and FMini-1. New in 1.9: `OCT-` and `OCT+` turn a menu's pages, back and on; the octave is theirs on HOME, and with `EDIT` held on every page. New in 1.8: the same sound for less of the processor. New in 1.7: music in six styles, a demo and a whole song in each. On [the site](https://gravkode.github.io/gravkode-fm1/en/): a manual as a PDF, the Academy with sixty lessons, four packs of music. Everything you saved loads as before. [What is new](terykons/docs/RELEASE_1.14.0.md)
+Current version **1.15.0**: live recording can keep your timing. GLO's K4, **QUANTIZE**, at ON puts a note on the nearest step, as before; at OFF the note stays where you played it, and how far that is from the step becomes the step's MICRO. Notes from a MIDI keyboard are placed the moment they come, even while the screen is busy. New in 1.14: hold **FX** on any page and LIVE is there: mutes and solos on the keys, the beat cut, looped or stopped like a tape while a key is held, a filter, space and heat for the whole mix. Sounds are picked by kind (BASS, LEAD, PAD, KICK, HAT ...), synths are squares and drums discs, and the FM-1 switches on without a click. New in 1.13: the selected track stands large at the top left of every page, and turning SELECT shows its card over the whole screen. **SEQ + REC** clears a track, **HOME + REC** a pattern, at once; REC kept down for a second takes the sound too, and HOME + SEQ brings everything back. New in 1.12: scales and chords on ARP's page KEYS, one of ten scales on the white keys and a whole chord under each. New in 1.11: Euclidean rhythms on ARP's page EUCLID, and FLAM in a step's RATCHET, a soft hit just before the loud one. New in 1.10: the sound to Bluetooth headphones or a speaker, on GLO's page BT AUDIO, 0.15 to 0.3 s late: to listen by. Since 1.9.1 it installs straight over Skiff and FMini-1. New in 1.9: `OCT-` and `OCT+` turn a menu's pages, back and on; the octave is theirs on HOME, and with `EDIT` held on every page. New in 1.8: the same sound for less of the processor. New in 1.7: music in six styles, a demo and a whole song in each. On [the site](https://gravkode.github.io/gravkode-fm1/en/): a manual as a PDF, the Academy with sixty lessons, four packs of music. Everything you saved loads as before. [What is new](terykons/docs/RELEASE_1.15.0.md)
 
 Since 1.6: Ableton Link. The FM-1 shares one tempo, one beat and start and stop with Ableton Live, music apps on a phone and other FM-1s: over the USB cable, your Wi-Fi or a network of its own. Turn it on in GLO, on the **LINK** page; it is off until you do. The firmware as a whole is under the GPL-3.0 since 1.6. [How](terykons/docs/MANUAL.md#link-glo-again) · [1.6.0](terykons/docs/RELEASE_1.6.0.md)
 
@@ -42,7 +42,7 @@ What every version brought: [the releases](https://github.com/gravkode/gravkode-
   out: MONO, POLY or none), and four drum tracks (D1–D4), each a kick, snare or hi-hat of Plaits' (two models each)
   with four pages of knobs (TUNE, DECAY, TONE; the kick's PUNCH, SWEEP, DRIVE; CLICK and COLOR; LEVEL, ACCENT, HOLD), in a voice of its own. Each its steps: 64 in four pages of 16, played on the white keys like a TR, a length of 1 to 64 each
   (polymeters), notes and chords with their velocity and length; sixteen patterns, switched at the pattern's end, chained, arranged into a song of up to 64 rows (each its repeats and mutes, recorded live too), copied and pasted, each with the song's sounds, mixer, effect and tempo or its own (HOME + SEQ undoes a clear, its sound too, a paste, a step off, a take, an erase or the sound a preset replaced);
-  the song's tempo (tap it on the TEMPO page's keys), each track's swing; step recording, MIDI clock out and in (it follows one); each track's notes
+  the song's tempo (tap it on the TEMPO page's keys), each track's swing; live recording, on the grid or as played (QUANTIZE), and step recording; MIDI clock out and in (it follows one); each track's notes
   on its MIDI channel (1–8); parameter locks on the steps (in step mode, on the knob's page), with or without a note,
   the knobs' moves recorded live (REC held); a step's own sound, any preset of any engine (a step held, PRESET);
   a step's own condition, micro-timing, ratchet or flam, and slide; fills while SEL is held; a track varied by chance (RANDOM); hits spread evenly, 3 over 8 or 5 over 16 (EUCLID).
@@ -105,7 +105,7 @@ What every version brought: [the releases](https://github.com/gravkode/gravkode-
 | LFO | MOD (the synth track's) | LFO RATE (0.05 to 20 Hz) | LFO DEPTH | LFO DEST (TIMBRE, MORPH, PITCH, CUTOFF) | CUTOFF |
 | ENV | ENV (the synth track's) | ATTACK (0 to 2 s) | DECAY (0 to 2 s, to SUSTAIN) | RELEASE (0 to 4 s) | SUSTAIN |
 | ENV again | ENV 2 | SUSTAIN (0 to 100 %) | CURVE (LIN, EXP) | RANGE (LONG, SHORT: a tenth) | RELEASE |
-| GLO | GLO | VOICES, the track's (OFF, MONO, 2, 3, 4; four in all) | VELOCITY (ON, OFF) | METRONOME (OFF, REC, COUNT) | next page |
+| GLO | GLO | VOICES, the track's (OFF, MONO, 2, 3, 4; four in all) | VELOCITY (ON, OFF) | METRONOME (OFF, REC, COUNT) | QUANTIZE: a note recorded live on its step, or where it was played (ON, OFF) |
 | GLO again | MIDI | CHANNEL: the track's (OFF, 1 to 16) | IN (SELECTED, CHANNELS) | CLOCK (OFF, IN, OUT, IN+OUT) | next page |
 | GLO again | USB | The computer's inputs: the mix on 1-2, each track on its own, 3 to 10 (no knob) | — | — | next page |
 | GLO again | BT | Bluetooth MIDI (OFF, ON) | — | — | next page |
@@ -193,7 +193,7 @@ In Chrome or Edge, open [https://gravkode.github.io/gravkode-fm1/install/](https
 and press Install. The page also leads to [The Firmware Hub](https://thefirmwarehub.com/?q=terykons), which installs the same release. The site also has the manual and Terykons in the browser, played with the mouse or the keyboard.
 
 From a build of your own: `python3 terykons/site/build.py --out terykons/build/site --pkg
-terykons/build/terykons-1.14.0.fwsc --version 1.14.0`, then `python3 -m http.server 8080 --directory terykons/build/site`
+terykons/build/terykons-1.15.0.fwsc --version 1.15.0`, then `python3 -m http.server 8080 --directory terykons/build/site`
 and `http://localhost:8080/install/`.
 
 The same page writes M-VAVE's stock firmware back. Installing is at your own risk.
@@ -211,7 +211,7 @@ Docker), JieLi's AC79 SDK and Python with Pillow.
 ```bash
 git clone --recursive https://github.com/gravkode/gravkode-fm1
 export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/fw-AC79_AIoT_SDK"
-python3 base/tools/build.py terykons --release 1.14.0  # terykons/build/terykons-1.14.0.fwsc
+python3 base/tools/build.py terykons --release 1.15.0  # terykons/build/terykons-1.15.0.fwsc
 python3 base/tools/build.py terykons --host             # the simulator, for the tests:
 python3 terykons/tests/run_all.py                       # every test that needs no FM-1
 python3 base/tools/build.py terykons --web              # the browser emulator (Emscripten)

@@ -27,9 +27,20 @@ Every note comes out one step long. Make the long ones later on the grid, with `
 
 [[PLAY]], then [[REC]]: the screen says `REC LIVE`, and whatever you play on the picked track turns into steps. It works from silence too: [[REC]], then [[PLAY]].
 
-A note lands on **the nearest step** and lasts as long as you held the key. Hurried or lazy fingers are not kept; it all comes out straight. If you meant it, put it back with [micro timing](#timing-micro).
+A note lands on **the nearest step** and lasts as long as you held the key. Hurried or lazy fingers are not kept; it all comes out straight. If you mean to keep them, [turn the grid off](#recording-quantize).
 
 On a drum track pitch makes no difference: any key is a hit. Tap with two fingers and it comes out livelier than with one.
+
+### On the grid or as played {#recording-quantize}
+
+[[GLO]], [[K4]]: `QUANTIZE`.
+
+- `ON`: a note stands exactly on its step. This is how the FM-1 comes.
+- `OFF`: a note keeps the place where you played it. It is still written on the nearest step, and the distance becomes that step's [`MICRO`](#timing-micro), up to half a 1/16 early or late.
+
+A chord takes the timing of its first note. On a track with `SPEED` 1/8 or slower the steps are longer than `MICRO` can reach, so a note from the middle between two steps is pulled closer to one of them.
+
+Changed your mind about one step? Hold it, hold [[EDIT]] and turn [[K1]] to 0. Or set `QUANTIZE` back to `ON` and play that step again.
 
 ### Metronome and count-in {#recording-count}
 

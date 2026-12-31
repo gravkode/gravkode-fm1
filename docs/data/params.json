@@ -2,8 +2,8 @@
  "made_by": "docs/tools/dump_data.py",
  "about": "Every value a knob sets. 'page' is the name on the screen (MIXER FILTER: the mixer's FILTER page, called FILTER there too; OP n: the operator OP selects). 'shown' in short, 'options' or 'range' in full. 'default': a new FM-1 without the demos (the demos a new one starts with bring their own). 'lock': a step can have its own value. 'also_on': the same value under another page's knob. An engine's own control stands at AUTO: right from there starts at 51 (0 for a list), left at 49 (the last one); under its lowest value is AUTO again. 'presses' count from power-on; a button then opens the page of its group shown last.",
  "counts": {
-  "parameters": 317,
-  "not_an_engines_own": 116,
+  "parameters": 318,
+  "not_an_engines_own": 117,
   "engines_own": 201,
   "of_them_osc_and_extra_pages": 145,
   "of_them_6op_fm": 42,
@@ -38,7 +38,7 @@
   "cursor": "not a value: which one the page's other knobs are of",
   "none": "not kept"
  },
- "belongs_to_source": ["terykons/app/pattern_own.c:7", "terykons/app/dials.c:472", "terykons/app/own.c:18"],
+ "belongs_to_source": ["terykons/app/pattern_own.c:7", "terykons/app/dials.c:475", "terykons/app/own.c:18"],
  "live": {
   "adds": {
    "FILTER": 100,
@@ -106,12 +106,12 @@
   {
    "how": "SELECT",
    "does": "the track, S1..S4, D1..D4",
-   "source": "terykons/app/knobs.c:361"
+   "source": "terykons/app/knobs.c:364"
   },
   {
    "how": "HOME held + K4",
    "does": "the pattern, 1..16",
-   "source": "terykons/app/knobs.c:258"
+   "source": "terykons/app/knobs.c:259"
   },
   {
    "how": "SEQ held + K2",
@@ -126,7 +126,7 @@
   {
    "how": "EDIT held + K4, a 6-OP FM engine",
    "does": "right DEEP (18 pages), left QUICK (9)",
-   "source": "terykons/app/knobs.c:268"
+   "source": "terykons/app/knobs.c:269"
   },
   {
    "how": "DEMOS, K1 LOAD",
@@ -465,7 +465,8 @@
    "knobs": {
     "K1": "glo-voices",
     "K2": "glo-velocity",
-    "K3": "glo-metronome"
+    "K3": "glo-metronome",
+    "K4": "glo-quantize"
    }
   },
   {
@@ -563,7 +564,8 @@
    "of": 9,
    "knobs": {
     "K2": "glo-velocity",
-    "K3": "glo-metronome"
+    "K3": "glo-metronome",
+    "K4": "glo-quantize"
    }
   },
   {
@@ -3250,6 +3252,25 @@
    "source": "terykons/app/voices.c:147"
   },
   {
+   "id": "glo-quantize",
+   "page": "GLO",
+   "page_shown": "GLO",
+   "reach": {
+    "button": "GLO",
+    "presses": 1
+   },
+   "knob": "K4",
+   "name": "QUANTIZE",
+   "tracks": null,
+   "shown": "OFF, ON",
+   "options": ["OFF", "ON"],
+   "default": "ON",
+   "lock": null,
+   "midi_cc": null,
+   "belongs_to": "global_settings",
+   "source": "terykons/app/voices.c:147"
+  },
+  {
    "id": "midi-channel",
    "page": "MIDI",
    "page_shown": "MIDI",
@@ -4762,7 +4783,7 @@
     {
      "by": "MIDI pitch bend",
      "reach": "+-2 semitones",
-     "source": "terykons/app/midi.c:53"
+     "source": "terykons/app/midi.c:74"
     }
    ],
    "belongs_to": "track_sound",
@@ -7915,7 +7936,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "cursor",
-   "source": "terykons/app/dials.c:504"
+   "source": "terykons/app/dials.c:507"
   },
   {
    "id": "synth-6op-fm-lfo-lfo-rate",
@@ -9746,7 +9767,7 @@
     {
      "by": "MIDI pitch bend",
      "reach": "+-2 semitones",
-     "source": "terykons/app/midi.c:53"
+     "source": "terykons/app/midi.c:74"
     }
    ],
    "belongs_to": "track_sound",
@@ -10225,5 +10246,5 @@
    "default_shown": "100"
   }
  ],
- "defaults_source": ["terykons/app/settings.c:62", "terykons/app/midi.c:49"]
+ "defaults_source": ["terykons/app/settings.c:62", "terykons/app/midi.c:70"]
 }

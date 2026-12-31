@@ -5,6 +5,7 @@
  * (A part of app.c, included there in its order: one unit with the parts before it.) */
 
 #ifdef PLAT_HOST
+static uint32_t sim_stall_end;             /* (plat_host.c's, after this: the main loop held until then, "busy") */
 void app_host_reboot(void)
 {
     memset(&ui, 0, sizeof ui);
@@ -52,6 +53,11 @@ int app_host_cmd(const char *cmd, const char *a, const char *b, const char *c, c
                     printf(n++ ? ",%u" : "%u", i + 1u);
         }
         printf("\n");
+        return 1;
+    }
+    if (!strcmp(cmd, "busy")) {              /* (1.15) busy MS: the main loop drawing so long, as a heavy pattern's frame:
+                                              * the sound goes on, the notes from MIDI wait to be written */
+        sim_stall_end = plat_ms() + (uint32_t)atoi(a);
         return 1;
     }
     if (!strcmp(cmd, "preset_fail")) { preset_store_test_fail(atoi(a)); return 1; }
@@ -721,6 +727,8 @@ int app_expect(const char *what, int *got)
         *got = set.theme;
     else if (!strcmp(what, "palette"))
         *got = (int)theme_palette();
+    else if (!strcmp(what, "quantize"))      /* (1.15) GLO's QUANTIZE: 1 ON */
+        *got = !quant_off();
     else if (!strcmp(what, "metro"))         /* METRO_*: 0 REC, 1 OFF, 2 COUNT */
         *got = set.metro;
     else if (!strcmp(what, "count_in"))      /* the count-in's steps still to come */
@@ -731,7 +739,7 @@ int app_expect(const char *what, int *got)
         *got = seq.skip[track_sel];
     else if (!strcmp(what, "seq_ahead")) {   /* a note now would go to the next step (late in the one playing) */
         int ahead;
-        seq_quantize(&seq, track_sel, &ahead);
+        seq_quantize(&seq, track_sel, &ahead, 0);
         *got = ahead;
     } else if (!strcmp(what, "seq_rounds"))  /* (0.62) the selected track's rounds since PLAY */
         *got = (int)seq.rounds[track_sel];

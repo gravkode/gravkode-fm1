@@ -1,7 +1,7 @@
 {
  "about": {
   "what": "Every control of the FM-1 in Terykons: what it does in each mode, the shortcuts, the pages, the panel's layout. Read out of the code and run in the simulator.",
-  "firmware": "1.14.0",
+  "firmware": "1.15.0",
   "commit": "21cec54",
   "check": "python3 docs/tools/check_controls.py --host terykons/build/host/terykons_host",
   "fields": {
@@ -3120,15 +3120,27 @@
    "entries": [
     {
      "id": "glo.k4",
-     "context": "GLO's pages",
+     "context": "GLO's pages past the first",
      "gesture": ["turn K4"],
      "kind": "turn",
      "result": "The next of GLO's pages, or the one before; it stops at both ends.",
-     "screen": ["MIDI"],
-     "source": ["terykons/app/knobs.c:248"],
+     "screen": ["USB"],
+     "source": ["terykons/app/knobs.c:241"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": ["tap GLO"], "do": ["turn K4 1", "turn K4 -3"], "says": ["PAGE MIDI, 2 OF 9", "PAGE GLO, 1 OF 9"], "expect": ["page 3"]}
+     "script": {"setup": ["tap GLO", "tap OCT+"], "do": ["turn K4 1", "turn K4 -3"], "says": ["PAGE USB, 3 OF 9", "PAGE MIDI, 2 OF 9"], "expect": ["page 17"]}
+    },
+    {
+     "id": "glo.quantize",
+     "context": "GLO",
+     "gesture": ["turn K4"],
+     "kind": "turn",
+     "result": "QUANTIZE: ON, a note recorded live goes to the nearest step; OFF, it stays where it was played.",
+     "screen": ["QUANTIZE OFF", "QUANTIZE ON"],
+     "source": ["terykons/app/glo.c:92"],
+     "checked": true,
+     "checked_by": ["words", "state"],
+     "script": {"setup": ["tap GLO"], "do": ["turn K4 -1", "turn K4 1"], "says": ["QUANTIZE OFF", "QUANTIZE ON"], "expect": ["quantize 1"]}
     },
     {
      "id": "home.speed",
@@ -4613,9 +4625,9 @@
   {
    "theme": "navigation",
    "gesture": ["turn K4"],
-   "context": "GLO's pages",
+   "context": "GLO's pages past the first",
    "result": "The next of GLO's pages, or the one before; it stops at both ends.",
-   "screen": ["MIDI"],
+   "screen": ["USB"],
    "checked": true,
    "entry": "glo.k4"
   },
@@ -6286,6 +6298,15 @@
   },
   {
    "theme": "system",
+   "gesture": ["turn K4"],
+   "context": "GLO",
+   "result": "QUANTIZE: ON, a note recorded live goes to the nearest step; OFF, it stays where it was played.",
+   "screen": ["QUANTIZE OFF", "QUANTIZE ON"],
+   "checked": true,
+   "entry": "glo.quantize"
+  },
+  {
+   "theme": "system",
    "gesture": ["turn K1, K2 or K3"],
    "context": "MIDI",
    "result": "The track's CHANNEL (OFF, 1 to 16), IN (SELECTED, CHANNELS) and CLOCK (OFF, IN, OUT, IN+OUT).",
@@ -7016,13 +7037,13 @@
     {"knob": "K1", "name": "VOICES", "locks": false},
     {"knob": "K2", "name": "VELOCITY", "locks": false},
     {"knob": "K3", "name": "METRONOME", "locks": false},
-    {"knob": "K4", "name": "PAGE", "locks": false}
+    {"knob": "K4", "name": "QUANTIZE", "locks": false}
    ],
    "keys": "Notes on the selected track; in step mode the white keys are its steps and black keys 1 to 8 select the track.",
-   "note": "VOICES on synth tracks. K4 has no name on the screen: it goes to the next page or the one before.",
+   "note": "VOICES on synth tracks.",
    "source": ["terykons/app/state.c:303"],
    "checked": true,
-   "script": {"setup": ["tap GLO"], "page": "PAGE GLO, 1 OF 9", "turns": [1, -1, -1, 1], "says": ["S1 VOICES", "VELOCITY", "METRONOME", "PAGE MIDI"]},
+   "script": {"setup": ["tap GLO"], "page": "PAGE GLO, 1 OF 9", "turns": [1, -1, -1, 1], "says": ["S1 VOICES", "VELOCITY", "METRONOME", "QUANTIZE"]},
    "lock_setup": ["tap SEQ", "tapkey 0 100", "tap GLO", "key 0 down 100 0"]
   },
   {

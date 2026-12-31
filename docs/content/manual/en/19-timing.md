@@ -47,7 +47,7 @@ It is a cheap road to long forms. A pad at `SPEED` 1/2 with sixteen steps lasts 
 
 ![Step 13 is late by 12 %](screen:seq-micro)
 
-Swing moves all even steps alike. `MICRO` moves a single one: hold it, hold [[EDIT]] and turn [[K1]]. The range is −50…+50 % of a step, left for early, right for late. At 120 BPM one per cent weighs 1.25 ms.
+Swing moves all even steps alike. `MICRO` moves a single one: hold it, hold [[EDIT]] and turn [[K1]]. The range is −50…+50 % of a step, left for early, right for late. At 120 BPM one per cent weighs 1.25 ms. Notes [recorded with `QUANTIZE` `OFF`](#recording-quantize) bring their `MICRO` with them.
 
 ![Where the hit moves to](diagram:21-microtiming)
 

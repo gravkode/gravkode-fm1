@@ -105,7 +105,7 @@
 | [[SEQ]] | тримай у записі: стирає |
 | [[SEL]] | тримай у грі: філ |
 
-Клік і відлік: `METRONOME` на `GLO`.
+Клік і відлік: `METRONOME` на `GLO`. Без сітки: там же `QUANTIZE` `OFF`.
 :::
 :::
 :::
@@ -181,7 +181,7 @@ Terykons {version}. Посібник, звуки й емулятор: **gravkode
 | [[LFO]] | | | | |
 | `MOD` | `LFO RATE` | `LFO DEPTH` | `LFO DEST` | `CUTOFF` |
 | [[GLO]] | | | | |
-| `GLO` | `VOICES` | `VELOCITY` | `METRONOME` |  |
+| `GLO` | `VOICES` | `VELOCITY` | `METRONOME` | `QUANTIZE` |
 | `MIDI` | `CHANNEL` | `IN` | `CLOCK` |  |
 | `SCREEN` | `THEME` | `SKY` |  |  |
 | `DEMOS` | `LOAD` | `PICK` | `UPDATE` |  |

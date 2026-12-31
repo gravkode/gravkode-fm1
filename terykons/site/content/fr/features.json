@@ -64,7 +64,7 @@
     },
     {
      "h": "En temps réel ou pas à pas",
-     "t": "Joue sur le métronome ou entre les notes une par une. Les mouvements des potards s'enregistrent avec elles."
+     "t": "Joue sur le métronome ou entre les notes une par une. `QUANTIZE` les cale sur la grille ou garde ton jeu tel quel. Les mouvements des potards s'enregistrent avec elles."
     },
     {
      "h": "Variations et annulation",

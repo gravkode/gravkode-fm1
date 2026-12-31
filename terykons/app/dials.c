@@ -340,6 +340,9 @@ static void knob_page(uint32_t page, uint32_t i, knob_t *k)
         } else if (i == 1u) {
             text_cat(k->value, set.velocity_off ? "OFF" : "ON");
             k->frac = set.velocity_off ? 0 : 25600;
+        } else if (i == 3u) {
+            text_cat(k->value, quant_off() ? "OFF" : "ON");
+            k->frac = quant_off() ? 0 : 25600;
         } else {
             text_cat(k->value, METRO_NAME[set.metro]);
             k->frac = set.metro == METRO_OFF ? 0 : set.metro == METRO_REC ? 12800 : 25600;
@@ -560,7 +563,7 @@ static uint32_t dial_count(void)
     }
     if (active_page == PAGE_TEMPO || (active_page == PAGE_HOME && ui.step_mode))
         return ui.step_held < 0 ? 4u : 3u;
-    return IS_SC_PAGE(active_page) || IS_BUS_KNOB(active_page, 3u) || fourth_target(active_page, &page, &slot) ? 4u : 3u;
+    return active_page == PAGE_GLO || IS_SC_PAGE(active_page) || IS_BUS_KNOB(active_page, 3u) || fourth_target(active_page, &page, &slot) ? 4u : 3u;
 }
 
 static void dials_sync(void)

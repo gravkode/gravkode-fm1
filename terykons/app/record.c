@@ -98,23 +98,25 @@ static void chord_done(void)
 
 /* live recording: REC while playing. A key's note goes to the selected track at once, quantized to its
  * nearest step (seq_quantize): the one playing if pressed in its first half, else the next, which then does not
- * play this time round (the note is heard already). The first note on a step replaces what was there; notes within
+ * play this time round (the note is heard already). (1.15) GLO's QUANTIZE OFF: how far from the step it was is the
+ * step's MICRO; ON: none, one it had gone. The first note on a step replaces what was there; notes within
  * LIVE_CHORD_MS of it join it as a chord (up to four). Its velocity is the key's (or GLO's fixed one); its length,
  * how long the key is held, in steps (at least one). A drum track's: the drum's note, whatever the key. */
 #define LIVE_CHORD_MS 60u
-static int32_t live_note(uint32_t slot, int32_t note, uint32_t vel)   /* its step, -1 none */
+static int32_t live_note(uint32_t slot, int32_t note, uint32_t vel, const live_at_t *at, uint32_t now)   /* its step,
+                                              * -1 none; at, now: where and when it was heard */
 {
-    const uint32_t now = plat_ms(), t = track_sel;
+    const uint32_t t = at->track;
     if (ui.live_pattern != seq.pattern)      /* (1.6.1: another pattern's, still held: their steps are not here. Let go
                                               * after this note, they made its steps longer) */
         memset(ui.live_held, 0, sizeof ui.live_held);
     const uint8_t n8 = (uint8_t)(SYNTH_IS_DRUM(t) ? DRUM_NOTE[t - SYNTH_S_TRACKS] : clamp(note, 0, 127));
     const int chord = ui.rec_at && now - ui.rec_at < LIVE_CHORD_MS && ui.live_track == t &&
                       ui.live_pattern == seq.pattern;
-    int ahead = 0;
+    int full = 0;
     uint32_t f = plat_lock();
-    const int32_t s = chord ? ui.live_step : seq_quantize(&seq, t, &ahead);
-    if (s < 0 || (uint32_t)s >= seq.pat.track[t].length) {
+    const int32_t s = chord ? ui.live_step : at->step;
+    if (s < 0 || at->pattern != seq.pattern || (uint32_t)s >= seq.pat.track[t].length) {
         plat_unlock(f);
         return -1;
     }
@@ -133,16 +135,21 @@ static int32_t live_note(uint32_t slot, int32_t note, uint32_t vel)   /* its ste
             st->note[i] = n8;
         st->vel = (uint8_t)clamp((int32_t)vel, 1, 127);
         st->len = 1;
+        uint32_t ratchet;
+        seq_lock_time(&seq.pat, t, (uint32_t)s, &ratchet);
+        full = seq_lock_set_time(&seq.pat, t, (uint32_t)s, at->micro, ratchet) < 0;
     }
-    if (chord ? ui.live_ahead && seq.step[t] != s : ahead)
-        seq.skip[t] = (uint8_t)(s + 1);      /* (heard now: not again as the step comes) */
+    seq_heard(&seq, t, (uint32_t)s, chord ? ui.live_ahead && seq.step[t] != s : at->ahead);   /* (heard now: not again
+                                              * as the step comes) */
     seq.edits++;
     plat_unlock(f);
+    if (full)                                /* (on the step itself, then) */
+        app_say("LOCKS", "FULL");
     if (!chord) {
         ui.rec_at = now ? now : 1u;
         ui.live_track = (uint8_t)t;
         ui.live_step = (uint8_t)s;
-        ui.live_ahead = (uint8_t)ahead;
+        ui.live_ahead = at->ahead;
         ui.live_pattern = seq.pattern;
     }
     ui.live_held[slot] = 1;
@@ -153,7 +160,8 @@ static int32_t live_note(uint32_t slot, int32_t note, uint32_t vel)   /* its ste
     return s;
 }
 
-static void live_release(uint32_t slot)      /* a note recorded live let go: its step's length, as long as it was held */
+static void live_release(uint32_t slot, uint32_t now)   /* a note recorded live let go (at now): its step's length, as
+                                              * long as it was held */
 {
     if (!ui.live_held[slot])
         return;
@@ -164,7 +172,7 @@ static void live_release(uint32_t slot)      /* a note recorded live let go: its
      * steps long, and played a bar) */
     const uint32_t step_ms = 15000u * seq_track_div(&seq.pat, ui.live_slot_track[slot]) /
                              (seq_bpm(&seq) ? seq_bpm(&seq) : 120u);
-    const uint32_t len = (uint32_t)clamp((int32_t)((plat_ms() - ui.live_slot_at[slot] + step_ms / 2u) / step_ms), 1,
+    const uint32_t len = (uint32_t)clamp((int32_t)((now - ui.live_slot_at[slot] + step_ms / 2u) / step_ms), 1,
                                          (int32_t)SEQ_STEPS);
     uint32_t f = plat_lock();
     seq_step_t *st = &seq.pat.track[ui.live_slot_track[slot]].step[ui.live_slot_step[slot]];
@@ -180,7 +188,11 @@ static void live_release(uint32_t slot)      /* a note recorded live let go: its
 static void rec_midi(void)
 {
     while (rec_midi_tail != rec_midi_head) {
-        const uint32_t e = rec_midi_q[rec_midi_tail % REC_MIDI_N], note = e & 127u, vel = e >> 8;
+        const uint32_t i0 = rec_midi_tail % REC_MIDI_N, note = rec_midi_q[i0].note, vel = rec_midi_q[i0].vel;
+        const live_at_t at = rec_midi_q[i0].at;
+        uint32_t now = plat_ms();
+        now -= (uint16_t)(now - rec_midi_q[i0].ms);   /* (when it came) */
+        __asm__ volatile("" ::: "memory");
         rec_midi_tail++;
         uint32_t slot = LIVE_SLOTS;
         for (uint32_t i = NKEYS; i < LIVE_SLOTS; i++)
@@ -188,11 +200,11 @@ static void rec_midi(void)
                 slot = i;
         if (vel) {
             if (slot < LIVE_SLOTS)           /* (on again before its off: that one let go first) */
-                live_release(slot);
+                live_release(slot, now);
             for (slot = NKEYS; slot < LIVE_SLOTS && ui.live_held[slot]; slot++) {}
             if (slot < LIVE_SLOTS && ui.rec && seq.playing)
-                live_note(slot, (int32_t)note, vel);
+                live_note(slot, (int32_t)note, vel, &at, now);
         } else if (slot < LIVE_SLOTS)
-            live_release(slot);
+            live_release(slot, now);
     }
 }

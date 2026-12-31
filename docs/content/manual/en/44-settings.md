@@ -4,7 +4,7 @@ Whatever concerns the whole instrument, and not a sound or a pattern, lives unde
 
 | Page | What for | Where to read more |
 | --- | --- | --- |
-| `GLO` | Voices, how the keys feel, the metronome | below |
+| `GLO` | Voices, how the keys feel, the metronome, quantising | below |
 | `MIDI` | Channels, who plays incoming notes, clock | [MIDI](#midi) |
 | `USB` | A reminder of what each channel carries | [Sound over USB](#usb-audio) |
 | `BT` | Bluetooth MIDI | [Bluetooth](#bluetooth) |
@@ -14,7 +14,7 @@ Whatever concerns the whole instrument, and not a sound or a pattern, lives unde
 | `DEMOS` | The factory demos and songs | below |
 | `DEBUG` | The processor's load | [The processor](#cpu) |
 
-Each tap of [[GLO]] opens the next page, and after the ninth comes the first. There is a faster way: hold [[GLO]] and turn [[SELECT]]. On most pages [[K4]] turns them too. Come back to [[GLO]] later and it opens where you left it.
+Each tap of [[GLO]] opens the next page, and after the ninth comes the first. There is a faster way: hold [[GLO]] and turn [[SELECT]]. On every page but the first [[K4]] turns them too. Come back to [[GLO]] later and it opens where you left it.
 
 ## GLO: voices, keys, metronome {#settings-glo}
 
@@ -33,6 +33,8 @@ Each tap of [[GLO]] opens the next page, and after the ninth comes the first. Th
 **The keys.** `VELOCITY` `ON` listens to how hard you play. `OFF` gives every note 100, however you touch it. Good for an even bass line and for tired hands.
 
 **The metronome.** `REC` clicks while you record; `COUNT` also counts a bar in first. The click never gets into a USB recording.
+
+**The grid.** `QUANTIZE` decides what live recording does with your timing. `ON` puts every note straight on its step, `OFF` keeps it where you played it. [Recording live](#recording-quantize) tells how.
 
 ## SCREEN: colours and sky {#settings-screen}
 

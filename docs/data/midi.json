@@ -40,12 +40,12 @@
    "D4": 8
   },
   "off": "a track can be OFF: it sends nothing",
-  "source": ["terykons/app/midi.c:36", "terykons/app/settings.c:56"]
+  "source": ["terykons/app/midi.c:57", "terykons/app/settings.c:56"]
  },
  "cc_in": {
   "value": "0..127 to the knob's 0..100: (v * 100 + 63) / 127",
   "remembered": "as a turn of the knob; recording live, on the track selected, as a lock on the step playing",
-  "source": ["terykons/app/midi.c:50", "terykons/app/cc.c:12"],
+  "source": ["terykons/app/midi.c:71", "terykons/app/cc.c:12"],
   "map": [
    {
     "cc": 1,
@@ -191,22 +191,22 @@
   {
    "cc": 64,
    "does": "sustain pedal: down at 64 and over, the notes let go under it held",
-   "source": "terykons/app/midi.c:286"
+   "source": "terykons/app/midi.c:307"
   },
   {
    "cc": 120,
    "does": "all sound off: the channel's notes let go",
-   "source": "terykons/app/midi.c:292"
+   "source": "terykons/app/midi.c:313"
   },
   {
    "cc": 121,
    "does": "reset all controllers: bend, pressure and pedal at rest",
-   "source": "terykons/app/midi.c:294"
+   "source": "terykons/app/midi.c:315"
   },
   {
    "cc": 123,
    "does": "all notes off: the channel's notes let go",
-   "source": "terykons/app/midi.c:292"
+   "source": "terykons/app/midi.c:313"
   }
  ],
  "messages_in": [
@@ -214,25 +214,25 @@
    "message": "note on, note off",
    "bytes": "9n, 8n",
    "does": "plays, with its velocity; recorded while REC is on and the pattern plays",
-   "source": "terykons/app/midi.c:230"
+   "source": "terykons/app/midi.c:251"
   },
   {
    "message": "polyphonic pressure",
    "bytes": "An",
    "does": "opens that note's filter, up to 2 octaves (S1-S4)",
-   "source": "terykons/app/midi.c:323"
+   "source": "terykons/app/midi.c:344"
   },
   {
    "message": "channel pressure",
    "bytes": "Dn",
    "does": "opens the track's filter, up to 2 octaves (S1-S4)",
-   "source": "terykons/app/midi.c:317"
+   "source": "terykons/app/midi.c:338"
   },
   {
    "message": "pitch bend",
    "bytes": "En",
    "does": "+-2 semitones",
-   "source": "terykons/app/midi.c:310"
+   "source": "terykons/app/midi.c:331"
   },
   {
    "message": "program change",
@@ -244,7 +244,7 @@
    "message": "clock, start, continue, stop",
    "bytes": "F8, FA, FB, FC",
    "does": "lead the sequencer with CLOCK IN or IN+OUT, unless Ableton Link leads",
-   "source": "terykons/app/midi.c:271"
+   "source": "terykons/app/midi.c:292"
   }
  ],
  "messages_out": [
@@ -258,7 +258,7 @@
    "message": "polyphonic pressure",
    "bytes": "An",
    "when": "a key held and pressed harder",
-   "source": "terykons/app/keys.c:622"
+   "source": "terykons/app/keys.c:625"
   },
   {
    "message": "clock, start, stop",

@@ -64,7 +64,7 @@
     },
     {
      "h": "Aufnahme live und Step für Step",
-     "t": "Spiel zum Metronom oder gib die Noten einzeln ein. Reglerbewegungen werden mit den Noten aufgenommen."
+     "t": "Spiel zum Metronom oder gib die Noten einzeln ein. `QUANTIZE` setzt sie aufs Raster oder behält dein Timing. Reglerbewegungen werden mit den Noten aufgenommen."
     },
     {
      "h": "Variationen und Undo",

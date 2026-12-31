@@ -237,7 +237,8 @@ static void algo_turn(int32_t e)
     app_say("ALGO", grav_engine_name(*engine));
 }
 
-/* (0.70) GLO's pages, none with a fourth knob: K4 walks their tabs, GLO to DEBUG (no round: an end is an end) */
+/* (0.70) GLO's pages past its first, none with a fourth knob: K4 walks their tabs, MIDI to DEBUG (no round: an end is an
+ * end; 1.15 not on to GLO, whose K4 is QUANTIZE: a turn too far would switch it) */
 static int glo_tab_turn(int32_t e)
 {
     uint32_t n, at;
@@ -245,7 +246,7 @@ static int glo_tab_turn(int32_t e)
     if (l != TABS_GLO)
         return 0;
     tab_count(active_page, &at);
-    const uint8_t to = l[clamp((int32_t)at + e, 0, (int32_t)n - 1)];
+    const uint8_t to = l[clamp((int32_t)at + e, 1, (int32_t)n - 1)];
     if (to != active_page) {
         active_page = glo_page = to;
         ui.patterns_until = ui.tracks_until = ui.clear_until = ui.splash_until = 0;
@@ -286,6 +287,8 @@ static void fourth_turn(int32_t e)
         part_turn(PART_TEMPO, e);
     } else if (active_page == PAGE_SONG) {
         song_turn(3, e);
+    } else if (active_page == PAGE_GLO) {
+        glo_turn(3, e);
     } else if (glo_tab_turn(e)) {
     } else if (fourth_target(active_page, &page, &slot)) {
         if (page == PAGE_OUTPUT || page == PAGE_CLICK) sound_param_turn(page, slot, e);

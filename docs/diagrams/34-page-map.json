@@ -41,7 +41,7 @@
   {"type": "card", "x": 578, "y": 490, "w": 127, "label": "RANDOM", "knobs": ["NOTES / HITS", "VELOCITY", "SOUND", "ROLL"], "kind": "seq"},
   {"type": "card", "x": 713, "y": 490, "w": 127, "label": "EUCLID", "knobs": ["HITS", "STEPS", "ROTATE", "ACCENT"], "kind": "seq"},
   {"type": "card", "x": 848, "y": 490, "w": 127, "label": "KEYS", "knobs": ["ROOT", "SCALE", "CHORD", "VOICES"], "kind": "seq"},
-  {"type": "card", "x": 18, "y": 640, "w": 150, "label": "GLO", "knobs": ["VOICES", "VELOCITY", "METRONOME", "PAGE"], "kind": "control"},
+  {"type": "card", "x": 18, "y": 640, "w": 150, "label": "GLO", "knobs": ["VOICES", "VELOCITY", "METRONOME", "QUANTIZE"], "kind": "control"},
   {"type": "card", "x": 176, "y": 640, "w": 150, "label": "MIDI", "knobs": ["CHANNEL", "IN", "CLOCK", "PAGE"], "kind": "control"},
   {"type": "card", "x": 334, "y": 640, "w": 150, "label": "USB", "knobs": [null, null, null, "PAGE"], "kind": "control"},
   {"type": "card", "x": 492, "y": 640, "w": 150, "label": "BT", "knobs": ["BLUETOOTH", null, null, "PAGE"], "kind": "control"},
@@ -69,7 +69,7 @@
  "texts": [
   {"x": 834, "y": 64, "text": {"en": "white keys 1–8: tracks out and in", "uk": "білі клавіші 1–8: доріжки геть і назад", "ru": "белые клавиши 1–8: дорожки прочь и назад"}, "room": 148},
   {"x": 834, "y": 116, "text": {"en": "white keys 9–16: effects while held", "uk": "білі клавіші 9–16: ефекти, доки тримаєш", "ru": "белые клавиши 9–16: эффекты, пока держишь"}, "room": 148},
-  {"x": 14, "y": 1222, "text": {"en": "1–4 are K1–K4. The next press of the button is the next page; K4 on GLO’s pages turns them. 6-OP FM has 9 pages, 18 with DEEP.", "uk": "1–4 це K1–K4. Наступне натискання кнопки дає наступну сторінку; на сторінках GLO їх гортає K4. У 6-OP FM 9 сторінок, з DEEP 18.", "ru": "1–4 это K1–K4. Следующее нажатие кнопки даёт следующую страницу; на страницах GLO их листает K4. У 6-OP FM 9 страниц, с DEEP 18."}},
+  {"x": 14, "y": 1222, "text": {"en": "1–4 are K1–K4. The next press of the button is the next page; K4 as PAGE turns them too. 6-OP FM has 9 pages, 18 with DEEP.", "uk": "1–4 це K1–K4. Наступне натискання кнопки дає наступну сторінку; K4 з назвою PAGE теж їх гортає. У 6-OP FM 9 сторінок, з DEEP 18.", "ru": "1–4 это K1–K4. Следующее нажатие кнопки даёт следующую страницу; K4 с названием PAGE тоже их листает. У 6-OP FM 9 страниц, с DEEP 18."}},
   {"x": 14, "y": 1246, "text": {"en": "EDIT, D1–D4: SHAPE’s K1 is PUNCH on kicks, SNAPPY on snares, NOISE on hats; the first of two names is the kicks’.", "uk": "EDIT, D1–D4: K1 у SHAPE це PUNCH у бочок, SNAPPY у малих, NOISE у хай-хетів; перша з двох назв для бочок.", "ru": "EDIT, D1–D4: K1 в SHAPE это PUNCH у бочек, SNAPPY у малых, NOISE у хай-хэтов; первое из двух названий для бочек."}}
  ],
  "legend": false

@@ -1,0 +1,105 @@
+# GLO's QUANTIZE (1.15), K4. ON: a note recorded live lies on its nearest step, a MICRO it had gone. OFF: how far from the
+# step it was played is the step's MICRO. A note from MIDI in goes where it was heard, however late the main loop writes
+# it (busy: a frame that long). K4 on GLO's other pages walks them, not on to GLO. 120 BPM: a step 125 ms.
+# tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/quantize.txt terykons/build/host
+wait 600
+listen
+tap GLO
+wait 30
+expect page 3
+expect quantize 1
+turn K4 1
+wait 30
+said QUANTIZE ON
+expect dirty 0
+turn K4 -1
+wait 30
+said QUANTIZE OFF
+expect page 3
+expect quantize 0
+expect dirty 1
+wait 400
+shot glo-quantize.png
+tap OCT+
+wait 30
+expect page 17
+turn K4 -5
+wait 30
+expect page 17
+expect quantize 0
+tap HOME
+wait 30
+# OFF: late in step 1, the next one's, sooner; early in step 3, a little later
+tap PLAY
+tap REC
+wait 20
+expect rec_live 1
+key 7 down 100 0
+wait 60
+key 7 up
+wait 30
+expect stepn1 1
+expect micro2 >35
+wait 100
+key 9 down 100 0
+wait 60
+key 9 up
+wait 30
+expect stepn3 1
+expect micro4 >0
+expect micro4 <8
+expect locks 2
+# from MIDI in while the main loop is busy for 200 ms: the step it came on (the fifth), not the one playing by then
+wait 60
+expect seq_step 4
+busy 200
+wait 20
+midi 90 40 64
+wait 60
+midi 80 40 00
+wait 180
+expect seq_step 6
+expect stepnote4 64
+expect micro5 >30
+expect micro5 <45
+expect steplen4 1
+expect steps_on 26
+# kept over a power-off with the settings
+tap PLAY
+wait 60
+tap SAVE
+wait 600
+reboot
+wait 600
+expect quantize 0
+expect micro2 >35
+# ON, over the same step: on the grid again
+tap GLO
+wait 30
+expect page 3
+turn K4 1
+wait 30
+said QUANTIZE ON
+expect quantize 1
+tap HOME
+tap PLAY
+tap REC
+wait 20
+key 11 down 100 0
+wait 60
+key 11 up
+wait 30
+expect stepn1 1
+expect stepnote1 64
+expect micro2 0
+expect locks 2
+tap PLAY
+wait 60
+# HOME + SEQ: the take undone, its MICRO back
+press HOME
+tap SEQ
+release HOME
+wait 30
+expect micro2 >35
+expect locks 3

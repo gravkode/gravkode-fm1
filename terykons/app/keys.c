@@ -32,7 +32,7 @@ static void rec_follow(uint32_t now)
     rec_midi_on = (uint8_t)(ui.rec && seq.playing);
     if (ending)
         for (uint32_t i = 0; i < LIVE_SLOTS; i++)
-            live_release(i);
+            live_release(i, now);
     if (ui.rec && seq.playing && ui.seq_down && (!ui.seq_used || ui.erasing) && now - ui.seq_at >= ERASE_MS) {
         const int started = !ui.erasing;
         const int32_t st = seq.step[track_sel];
@@ -545,8 +545,11 @@ static void key_down(uint32_t k)
         }
         if (ui.rec && seq.playing) {         /* recording live: written as it plays */
             int32_t s = -1;
+            uint32_t f = plat_lock();
+            const live_at_t at = live_where();
+            plat_unlock(f);
             for (uint32_t i = 0; i < c; i++)
-                s = live_note(k, n[i], v);
+                s = live_note(k, n[i], v, &at, plat_ms());
             if (h && s >= 0)
                 chord_lock((uint32_t)s, (int32_t)h - 1);
         }
@@ -599,7 +602,7 @@ static void key_up(uint32_t k)
             queue_key_event(SYNTH_EVENT_NOTE_OFF, (int32_t)all, 0, ui.key_track[k]);
         ui.key_midi &= ~bit;
         ui.key_on &= ~bit;
-        live_release(k);
+        live_release(k, plat_ms());
     }
 }
 

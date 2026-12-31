@@ -56,7 +56,7 @@ static void midi_defaults(settings_t *s)    /* as before: S1..S4 on 1..4, D1..D4
         s->midi_ch[t] = (uint8_t)(t + 1u);
     s->midi_in = MIDI_IN_SELECTED;
     s->midi_clock = CLOCK_BOTH;
-    s->usb_audio = s->chord_12 = 0;
+    s->quantize = s->chord_12 = 0;
 }
 
 static void settings_defaults(void)
@@ -264,8 +264,8 @@ static void settings_upgrade(settings_t *s, int loaded)
         }
     if (loaded <= SET_SIZE_037)              /* (before 0.39: MIDI as it was, the tracks on 1..8) */
         midi_defaults(s);
-    if (s->usb_audio > 1u)
-        s->usb_audio = 0;
+    if (s->quantize != QUANT_OFF)            /* (1.15: before, a byte reserved, or 0.42's AUDIO: ON) */
+        s->quantize = 0;
     if (loaded <= SET_SIZE_042)              /* (before 0.43: no pans; each in the centre) */
         for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
             s->pan[t] = 50;

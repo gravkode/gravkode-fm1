@@ -234,11 +234,11 @@ From the top:
 | PRESET (knob) | The presets' browser (section 9): the sounds the track can play, by kind; each chosen plays at once, the engine changing with it. OCT- and OCT+ (or EDIT held and PRESET turned) another kind, HOME held and SEQ back as it was; it closes 3 s after the last turn. A sound changed after its preset reads its name with a *. With a step held in step mode: that step's own sound (section 5) |
 | SELECT (knob) | The track: S1 to S4, then D1 to D4, on every page but SONG, where it moves the cursor (the keys, MIDI in, PRESET, OSC, VOICES and the steps are for it); while step recording, the step |
 | K1, K2, K3 | The page's first three parameters (the GLO page: its settings) |
-| K4 | The page's fourth parameter (on GLO's pages: the next page). HOME + K4 changes patterns. Hold a step first, then EDIT: K1 to K4 are the step's MICRO, RATCHET, COND and SLIDE (section 5) |
+| K4 | The page's fourth parameter (on GLO's pages past the first: the next page). HOME + K4 changes patterns. Hold a step first, then EDIT: K1 to K4 are the step's MICRO, RATCHET, COND and SLIDE (section 5) |
 | HOME | Home: from every page HOME's terricons (every track); on them, TEMPO (TEMPO, SWING, LENGTH); again PATTERN (what this pattern has of its own); again SONG (the patterns in order); again the terricons. From step mode, on any page: the terricons, step mode off. Hold HOME and a white key: choose a pattern (several one after another: a chain); with OCT-, OCT+, REC: copy, paste, clear it (paste and clear pressed twice); with EDIT: reload it, as last saved (pressed twice); with SEQ: undo (section 5); with SEL or FX: LIVE, open until HOME |
 | LFO | The MOD page: the selected synth track's LFO RATE, LFO DEPTH, LFO DEST |
 | ENV | The ENV page: the selected synth track's ATTACK, DECAY, RELEASE; again ENV 2: its SUSTAIN, CURVE, RANGE |
-| GLO | The GLO page: VOICES, VELOCITY, METRONOME; again MIDI (the tracks' channels, IN, CLOCK); again USB (the computer's inputs, the mix and each track on its own); again BT (Bluetooth MIDI, on or off); again BT AUDIO (the mix to Bluetooth headphones); again LINK (Ableton Link: one tempo and beat with Live and other apps); again SCREEN (THEME, the screen's colours; SKY); again DEMOS (the demos, or a factory song, into the empty patterns); again DEBUG (section 11). From another page it opens the one shown last. Hold GLO and turn SELECT to jump to any of them |
+| GLO | The GLO page: VOICES, VELOCITY, METRONOME, QUANTIZE; again MIDI (the tracks' channels, IN, CLOCK); again USB (the computer's inputs, the mix and each track on its own); again BT (Bluetooth MIDI, on or off); again BT AUDIO (the mix to Bluetooth headphones); again LINK (Ableton Link: one tempo and beat with Live and other apps); again SCREEN (THEME, the screen's colours; SKY); again DEMOS (the demos, or a factory song, into the empty patterns); again DEBUG (section 11). From another page it opens the one shown last. Hold GLO and turn SELECT to jump to any of them |
 | FX | Tapped, the effect's pages, again for the next: HALL, TAPE, ECHO, MASTER (section 7), GLUE, EQ (section 4). Held: [LIVE](#live), until it is let go; with HOME, LIVE stays open; with SELECT, a jump among the effect's pages. Half lit while the effect runs |
 | ARP | The selected synth track's arpeggiator: ARP (MODE, RATE, OCTAVES), again ARP 2 (GATE, HOLD), again RANDOM: the track's steps varied by chance, again EUCLID: hits spread evenly over them, again KEYS: a scale and a chord for the keys (section 4); on a drum track RANDOM at once, again EUCLID. Held with SELECT, a jump. Half lit while the arp is on |
 | EDIT | The sound: the selected track's sound pages, OSC → extra sound pages → FILTER → FLT MOD → CHARACTER → SUB → UNISON → OUTPUT and round, opening on the one last shown; a drum track's DRUM → SHAPE → CLICK → OUTPUT. Hold EDIT and turn SELECT to jump through them (a 6-OP FM bank has 9 or 18). Held with a white key: that step's locks cleared (section 5). In step mode the white keys stay the steps on these pages: a step held and a knob turned locks it. Held alone for 0.4 s: its hint (below); let go then, nothing |
@@ -508,7 +508,8 @@ Changing PATCH on OSC resets the operator edits. DX envelopes use rates and leve
 **K4 shortcuts** include LEVEL on drum DRUM, SHAPE and CLICK, CLICK on drum OUTPUT,
 SUSTAIN on ENV, RELEASE on ENV 2, CUTOFF on LFO, PAN on MIXER, RELEASE on SIDECHAIN, DEPTH on SC TIME,
 DIFFUSE on HALL, HALL on TAPE and ECHO, GAIN on MASTER, GATE on ARP, RATE on ARP 2, VOL on PAN and the mixer's FILTER,
-and SPEED on HOME, SEQ and TEMPO. On GLO's pages K4 steps through them, GLO to DEBUG.
+and SPEED on HOME, SEQ and TEMPO. On GLO's pages past the first K4 steps through
+them, MIDI to DEBUG.
 
 SAVE and a preset keep all of it: the extra controls, the operator edits and OUTPUT (section 9).
 
@@ -898,7 +899,7 @@ Back up before downgrading. Firmware 0.67 cannot read patterns saved by 0.68.
 
 ### GLO (GLO)
 
-![The GLO page: its tabs GLO, MIDI, USB, BT, LINK and on, GLO filled; the voices of S1..S4 and those free, S1's VOICES MONO, VELOCITY ON, METRONOME REC; under them ID and VER, the package's identity and the firmware's version](img/screen-glo.png "The GLO page")
+![The GLO page: its tabs GLO, MIDI, USB, BT, LINK and on, GLO filled; the voices of S1..S4 and those free, S1's VOICES MONO, VELOCITY ON, METRONOME REC, QUANTIZE ON; under them ID and VER, the package's identity and the firmware's version](img/screen-glo.png "The GLO page")
 
 The firmware and its global settings:
 
@@ -907,10 +908,11 @@ The firmware and its global settings:
 | K1 | VOICES | The selected synth track's: OFF, MONO (each track's at first), 2, 3, 4; four in all, never another's last (section 8). A drum track's: DRUM, its own |
 | K2 | VELOCITY | ON (right: the keys play as they land), OFF (left: at a fixed 100) |
 | K3 | METRONOME | OFF (left); REC (middle: a click on each quarter note while recording live, the bar's first higher and louder); COUNT (right: REC, and a bar's count-in when recording starts from a stop) |
+| K4 | QUANTIZE | ON (right, as it comes: a note recorded live goes to the nearest step), OFF (left: it stays where you played it; section 5) |
 
 Above the knobs, how the four voices are shared out: S1..S4 each its number (OFF in red, the selected track's
 lit) and FREE, those no track has. Under them, the package's identity (the installer's) and the firmware's version.
-Section 8 has more on VOICES and VELOCITY, section 5 on the metronome.
+Section 8 has more on VOICES and VELOCITY, section 5 on the metronome and QUANTIZE.
 
 ### MIDI (GLO again)
 
@@ -1390,9 +1392,14 @@ the sequencer plays on; stopping (PLAY) ends it too. REC while stopped and then 
 (with METRONOME at COUNT, after a bar of clicks: IN 4 .. IN 1 in the bottom band; nothing plays or records meanwhile
 but a note in the last half step, which goes to the first).
 
-- **Each note goes to the nearest step** (always quantized): to the step playing if you played it in the first half
-  of that step, or to the next one if in the second half. That next step does not play it again this time round:
-  you have just heard it.
+- **Each note goes to the nearest step** (GLO's K4 QUANTIZE ON, as it comes): to the step playing if you played it in
+  the first half of that step, or to the next one if in the second half. That next step does not play it again this
+  time round: you have just heard it.
+- **QUANTIZE OFF keeps your timing.** The note is still written on the nearest step, and how far from it you played
+  becomes that step's MICRO (below), up to half a 16th sooner or later. The next time round it sounds where you played
+  it. A chord takes its first note's timing. A track with a slower SPEED has longer steps: a note farther than half a
+  16th from its step is moved to that half. With QUANTIZE back ON, a step you record over loses its MICRO and plays on
+  the grid; the others stay as they are.
 - **Its velocity** is the key's (or GLO's fixed one); **its length**, how long you hold the key, in steps (at least
   one). Notes played within 60 ms of each other make a chord on one step, up to four.
 - **A step's first note replaces** what the step held; every other step stays as it was. Play over a loop to change
@@ -1898,8 +1905,8 @@ track's sound is kept for the next start by SAVE, or by the settings' own save o
 ![User preset slots, sixteen white keys per page](img/preset-slots.png)
 
 SAVE stores the octave, each track's engine (a drum track's drum) and OSC values (a drum's DRUM, SHAPE and CLICK), the
-synth tracks' VOICES, the MOD and ENV values, the filters, CHARACTER, SUB and UNISON, the arps, VELOCITY and METRONOME,
-the effect's eight knobs, QUALITY, MASTER's three, GLUE's and EQ's, the mixer (VOL, SEND, PAN and WIDTH, the mixer's FILTER, the
+synth tracks' VOICES, the MOD and ENV values, the filters, CHARACTER, SUB and UNISON, the arps, VELOCITY, METRONOME and
+QUANTIZE, the effect's eight knobs, QUALITY, MASTER's three, GLUE's and EQ's, the mixer (VOL, SEND, PAN and WIDTH, the mixer's FILTER, the
 mutes), GLO's MIDI, BT and SCREEN settings and DEBUG's MHz, the TEMPO, the pattern you are on and the chain, and that
 pattern's steps; Terykons starts with them at the next power-on. SAVE is lit while something has changed
 and isn't stored yet. Writing the settings stops the sound for a moment, so SAVE writes them only when they changed:
@@ -2056,8 +2063,8 @@ takes none in over Bluetooth, and sends none over Wi-Fi.
 CPU (bottom right) is the smoothed share of each audio block's time used by rendering. Terykons uses both of the
 FM-1's cores. With the effect off, the sounding Plaits voices are split between them. With the effect on, it runs on
 the second core, a 24-sample chunk behind the voices, while the first renders them; the voices go to whichever core
-has room. The second core adds nothing to the latency, and the sound is the same on one core or two. GLO, then K4 to the right
-as far as it goes, opens DEBUG (the last, after GLO, MIDI, USB, BT, LINK, SCREEN and DEMOS), where K1 selects one/two-core processing and K2 resets peaks and counters. These two
+has room. The second core adds nothing to the latency, and the sound is the same on one core or two. GLO, then OCT-
+(the pages go round), opens DEBUG (the last, after GLO, MIDI, USB, BT, LINK, SCREEN and DEMOS), where K1 selects one/two-core processing and K2 resets peaks and counters. These two
 choices are temporary.
 
 On DEBUG, FPS counts screen updates in the last second, including partial redraws. KNOB and MAX MS show the

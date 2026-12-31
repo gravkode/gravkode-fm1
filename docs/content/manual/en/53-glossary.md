@@ -73,7 +73,7 @@ The words this book uses, in alphabetical order, each explained far enough to go
 | **Preset** | A finished sound: an engine with all its knobs under one name. |
 | **Pressure** | Leaning on a key already down, also called aftertouch. On S1–S4 it opens the filter. |
 | **Program Change** | The MIDI message "take program number so-and-so". Terykons switches the pattern on it. |
-| **Quantise** | Pulling played notes to the grid. Live recording on the FM-1 puts a note on the nearest step. |
+| **Quantise** | Pulling played notes to the grid. Live recording on the FM-1 puts a note on the nearest step; with `QUANTIZE` `OFF` it keeps your timing. |
 | **Ratchet** | A step that plays several times in a row, like a roll. `RATCHET`, up to 8 hits. |
 | **Release** | How long a note goes on after you let it go. `RELEASE`. |
 | **Resonance** | A peak at the filter's edge. A little gives a voice, a lot a whistle. |

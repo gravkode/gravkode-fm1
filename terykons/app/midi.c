@@ -10,14 +10,35 @@ static volatile uint32_t midi_program;       /* a program change in, + 1 (0: non
 /* MIDI in's notes to record live: the audio interrupt's queue, the main loop's to empty (rec_midi) */
 #define REC_MIDI_N 32u
 static volatile uint8_t rec_midi_on;     /* recording live: queue them */
-static volatile uint16_t rec_midi_q[REC_MIDI_N];   /* note | velocity << 8 (0: off) */
+/* (1.15) where a note played now goes, as it is heard: the main loop writes it later, under a heavy pattern a frame of
+ * up to 300 ms (until 1.14 to the step playing by then). ms: plat_ms, its low half */
+typedef struct {
+    int8_t step, micro;                  /* -1: none; its MICRO (GLO's QUANTIZE OFF; 0 ON) */
+    uint8_t ahead, track, pattern;       /* 1: the step has not come yet */
+} live_at_t;
+static struct { live_at_t at; uint8_t note, vel; uint16_t ms; } rec_midi_q[REC_MIDI_N];   /* (vel 0: off) */
 static volatile uint32_t rec_midi_head, rec_midi_tail;
 
-static void rec_midi_put(uint32_t note, uint32_t vel)   /* audio interrupt */
+static __attribute__((noinline)) live_at_t live_where(void)            /* the selected track's (the audio interrupt, or under plat_lock) */
+{
+    int ahead;
+    int32_t micro = 0;
+    const uint32_t t = track_sel;
+    const int32_t s = seq_quantize(&seq, t, &ahead, quant_off() ? &micro : 0);
+    return (live_at_t){(int8_t)s, (int8_t)micro, (uint8_t)ahead, (uint8_t)t, seq.pattern};
+}
+
+static __attribute__((noinline)) void rec_midi_put(uint32_t note, uint32_t vel)   /* audio interrupt */
 {
     if (!rec_midi_on || rec_midi_head - rec_midi_tail >= REC_MIDI_N)
         return;
-    rec_midi_q[rec_midi_head % REC_MIDI_N] = (uint16_t)(note | vel << 8);
+    const uint32_t i = rec_midi_head % REC_MIDI_N;
+    if (vel)
+        rec_midi_q[i].at = live_where();
+    rec_midi_q[i].note = (uint8_t)note;
+    rec_midi_q[i].vel = (uint8_t)vel;
+    rec_midi_q[i].ms = (uint16_t)plat_ms();
+    __asm__ volatile("" ::: "memory");       /* (whole before it counts) */
     rec_midi_head++;
 }
 

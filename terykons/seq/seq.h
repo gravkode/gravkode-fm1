@@ -312,8 +312,12 @@ static inline uint32_t seq_track_swing(const seq_pattern_t *p, uint32_t track)
     return p->track[track].swing ? p->track[track].swing : p->swing;
 }
 /* (0.24) live recording, under plat_lock: the step of a track a note played now goes to, quantized: the one playing
- * while in its first half, else the next (*ahead = 1: it has not played yet); -1 when not playing */
-int32_t seq_quantize(const seq_t *s, uint32_t track, int *ahead);
+ * while in its first half, else the next (*ahead = 1: it has not played yet); -1 when not playing. (1.15) micro: not
+ * quantized: the nearer of the two where their swing puts them, and how far from it the note is, as its MICRO (at most
+ * half a 16th, whatever the track's SPEED). 0: quantized */
+int32_t seq_quantize(const seq_t *s, uint32_t track, int *ahead, int32_t *micro);
+/* (1.15) the step a note was recorded on, heard just now: not again this time round (ahead: it has not come yet) */
+void seq_heard(seq_t *s, uint32_t track, uint32_t step, int ahead);
 /* a pattern's length: its longest track's of those with a step on (SEQ_PAGE if none has) */
 uint32_t seq_length(const seq_pattern_t *p);
 int seq_has_steps(const seq_pattern_t *p);

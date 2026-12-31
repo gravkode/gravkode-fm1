@@ -557,9 +557,11 @@ uint32_t seq_bpm(const seq_t *s)
     return (SEQ_STEP_Q8_BPM + q8 / 2u) / q8;     /* (1.0: to the nearest. A clock of 128 measured 127.94, was 127) */
 }
 
-int32_t seq_quantize(const seq_t *s, uint32_t track, int *ahead)
+int32_t seq_quantize(const seq_t *s, uint32_t track, int *ahead, int32_t *micro)
 {
     *ahead = 0;
+    if (micro)
+        *micro = 0;
     if (!s->playing || track >= SEQ_TRACKS)
         return -1;
     const int32_t step = s->step[track];
@@ -570,17 +572,38 @@ int32_t seq_quantize(const seq_t *s, uint32_t track, int *ahead)
         *ahead = 1;
         return 0;
     }
+    const int32_t st = straight_q8(s);
     int late;                            /* past the step's first half */
-    if (s->ext)                          /* by the clock in: 6 ticks a step, the step's on the first */
-        late = s->ext_ticks && (s->ext_ticks - 1u) % SEQ_CLOCKS_PER_STEP >= SEQ_CLOCKS_PER_STEP / 2u;
-    else                                 /* by the time to the next step (a straight one) */
-        late = s->due_q8 != SEQ_FAR && s->due_q8 * 2 < straight_q8(s);
-    {                                    /* (0.62) a slower track: in its step's second half by its 16ths */
-        const uint32_t div = seq_track_div(&s->pat, track);
-        if (div > 1u && step >= 0) {
-            const uint32_t at = ((uint32_t)s->sub[track] + div - 1u) % div;   /* (its 16th playing) */
-            late = 2u * at + (uint32_t)late >= div;
+    int32_t in;                          /* into the 16th playing */
+    if (s->ext) {                        /* by the clock in: 6 ticks a step, the step's on the first */
+        const uint32_t tick = s->ext_ticks ? (s->ext_ticks - 1u) % SEQ_CLOCKS_PER_STEP : 0;
+        const int32_t tick_q8 = st / (int32_t)SEQ_CLOCKS_PER_STEP, more = (int32_t)(s->ext_quiet << 8);
+        late = tick >= SEQ_CLOCKS_PER_STEP / 2u;
+        in = (int32_t)tick * tick_q8 + (more < tick_q8 ? more : tick_q8);
+        if (s->due_q8 != SEQ_FAR) {      /* (1.15: its clock just in, this block's still to play: the next one's start) */
+            late = 1;
+            in = st;
         }
+    } else {                             /* by the time to the next step (a straight one) */
+        late = s->due_q8 != SEQ_FAR && s->due_q8 * 2 < st;
+        in = s->due_q8 < st ? st - s->due_q8 : 0;
+    }
+    const uint32_t div = step >= 0 ? seq_track_div(&s->pat, track) : 1u;
+    const uint32_t at = ((uint32_t)s->sub[track] + div - 1u) % div;
+    if (div > 1u)                        /* (0.62) a slower track: in its step's second half by its 16ths (at: the
+                                          * one playing) */
+        late = 2u * at + (uint32_t)late >= div;
+    if (micro) {                         /* (1.15) from the step playing, and from the next (below 0: before it) */
+        int32_t from = in + (int32_t)at * st, to = from - (int32_t)div * st;
+        if (step >= 0) {
+            const uint32_t pos = s->pat_steps - 1u - at, next = pos + div;
+            from -= swing_q8(s, track, pos);
+            to -= swing_q8(s, track, next < seq_length(&s->pat) ? next : 0u);
+        }
+        late = from > -to;
+        const int32_t off = late ? to : from, unit = st / 100;
+        *micro = (off + (off < 0 ? -unit : unit) / 2) / unit;
+        *micro = *micro < -SEQ_MICRO_MAX ? -SEQ_MICRO_MAX : *micro > SEQ_MICRO_MAX ? SEQ_MICRO_MAX : *micro;
     }
     if (step < 0)                        /* the count-in's last step: late in it, the first step's */
         return late ? (*ahead = 1, 0) : -1;
@@ -588,6 +611,16 @@ int32_t seq_quantize(const seq_t *s, uint32_t track, int *ahead)
         return step;
     *ahead = 1;
     return (int32_t)(((uint32_t)step + 1u) % length);
+}
+
+void seq_heard(seq_t *s, uint32_t track, uint32_t step, int ahead)
+{
+    if (ahead)
+        s->skip[track] = (uint8_t)(step + 1u);
+    if (ahead || s->early[track] != step + 1u)   /* (the one waiting is next round's: it plays) */
+        for (uint32_t i = 0; i < 2u; i++)
+            if (!s->pend[track][i].rep && s->pend[track][i].step == step)   /* (swung, or its MICRO: later) */
+                s->pend[track][i].at_q8 = SEQ_FAR;
 }
 
 static inline __attribute__((always_inline)) void put(seq_event_t *ev, uint32_t *ne, uint32_t max, int32_t at_q8, uint8_t type, uint8_t note, uint8_t vel,

@@ -1,6 +1,6 @@
 # (0.70) K4 where it turned nothing before: HOME's terricons SPEED (their K1..K3 are TEMPO's), ARP 2 the arp's RATE,
-# the mixer's PAN and FILTER the track's VOL, MASTER HALL (as TAPE and ECHO), GLO's pages their tabs (GLO .. DEBUG,
-# no round). HOME + K4 still the patterns.
+# the mixer's PAN and FILTER the track's VOL, MASTER HALL (as TAPE and ECHO), GLO's pages past its first their
+# tabs (MIDI .. DEBUG, no round; 1.15: GLO's own K4 is QUANTIZE, quantize.txt). HOME + K4 still the patterns.
 listen
 wait 800
 expect page 8
@@ -51,14 +51,15 @@ wait 700
 shot k4-master.png
 tap GLO
 expect page 3
-turn K4 1
+tap OCT+
 expect page 17
 turn K4 20
 expect page 7
 turn K4 -1
 expect page 23
 turn K4 -30
-expect page 3
+expect page 17
+expect quantize 1
 press HOME
 turn K4 1
 release HOME

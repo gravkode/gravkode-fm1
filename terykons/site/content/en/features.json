@@ -64,7 +64,7 @@
     },
     {
      "h": "Live and step recording",
-     "t": "Play to the metronome or enter notes one at a time. Knob moves are recorded with the notes."
+     "t": "Play to the metronome or enter notes one at a time. `QUANTIZE` puts them on the grid or keeps your timing. Knob moves are recorded with the notes."
     },
     {
      "h": "Variations and undo",

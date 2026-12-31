@@ -98,7 +98,8 @@ typedef struct {
     uint8_t midi_ch[SYNTH_TRACKS];
     uint8_t midi_in;
     uint8_t midi_clock;
-    uint8_t usb_audio;                   /* (0.42, a byte reserved in 0.39..0.41: 0) GLO's USB: AUDIO, 0 STEREO, 1 MULTI */
+    uint8_t quantize;                    /* (1.15) GLO's QUANTIZE: QUANT_OFF; anything else ON (0, as reserved before; 1,
+                                          * AUDIO's MULTI of 0.42..0.44. A Terykons before reads QUANT_OFF as 0) */
     uint8_t chord_12;                    /* (1.12, reserved before: 0) S1's and S2's CHORD, CH_*, 4 bits each */
     uint8_t pan[SYNTH_TRACKS];           /* the mixer's PAN (SEL again): 0 left .. 50 centre .. 100 right */
     uint8_t show_old;                    /* (0.44..1.13) SHOW, a picture of the music after a while: kept as saved, not read */
@@ -127,6 +128,7 @@ typedef struct {
 } settings_t;
 #define SCALES 11u                       /* the keys' scales, OFF among them (scale.c) */
 enum { CH_OFF, CH_TRIAD, CH_7TH, CH_9TH, CH_6TH, CH_SUS4, CH_POWER, CH_MINOR, CH_MINOR7, CH_MINOR9, CH_N };   /* CHORD */
+#define QUANT_OFF 2u
 #define BUS_SAVED 0x14u
 #define BUS_GAIN_SAVED 0x17u
 #define SET_SIZE_012 20                  /* the record as 0.12 saved it: up to sky (a byte reserved then) */
@@ -182,6 +184,7 @@ static const uint8_t DRUM_NOTE[SYNTH_D_TRACKS] = {36, 55, 60, 60};
 #define TAP_MIN_MS (60000u / SEQ_BPM_MAX) /* closer: the same tap (a chord, a bounce; until 0.54 each counted, a chord
                                            * set 300 BPM) */
 static settings_t set;
+static int quant_off(void) { return set.quantize == QUANT_OFF; }   /* (1.15) live recording not on the grid */
 /* What the flash has of them, as a sum (FNV-1a; 0.63: a whole copy until then, 1.5 KB of RAM): SAVE writes the
  * settings only when theirs differs. set_stored_any 0: none of this version's there, SAVE writes */
 static uint32_t set_stored_sum;

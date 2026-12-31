@@ -144,7 +144,7 @@ static const char *const PARAM_NAME[PAGE_N][4] = {
     {"TIMBRE", "MORPH", "HARMONICS"},
     {"LFO RATE", "LFO DEPTH", "LFO DEST"},
     {"ATTACK", "DECAY", "RELEASE"},
-    {"VOICES", "VELOCITY", "METRONOME"},
+    {"VOICES", "VELOCITY", "METRONOME", "QUANTIZE"},   /* (1.15: K4, GLO's tabs until then) */
     {"AMOUNT", "TIME", "TONE"},
     {"QUALITY", "DIFFUSE", "MOD"},
     {"AMOUNT", "TIME", "FEEDBACK"},
