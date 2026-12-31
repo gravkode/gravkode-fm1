@@ -22,6 +22,9 @@ wait 30
 turn K2 101
 wait 30
 midi 90 3C 64
-wait 1000
+wait 10
+peakreset
+wait 990
+expect peak_db_min -40
 midi 80 3C 00
 wait 500

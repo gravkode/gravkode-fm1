@@ -104,8 +104,8 @@ static void octave_press(int32_t e)
         octave_step(e);
 }
 
-/* a button pressed. The presets' browser open: OCT+ all of them or the engine's, OCT- back as it was; another
- * button closes it, keeping the sound, and acts. HOME, SEQ, SEL and SAVE act when let go (held, they change the keys
+/* a button pressed. The presets' browser open: OCT-/OCT+ its tabs, by kind (1.14); another button closes it, keeping
+ * the sound, and acts. HOME, SEQ, SEL and SAVE act when let go (held, they change the keys
  * and the knobs) */
 static void button_press(uint32_t k)
 {
@@ -113,6 +113,9 @@ static void button_press(uint32_t k)
     if (k != B_HOME) ui.home_used |= ui.home_down;   /* (1.7) another button while HOME, SEQ or EDIT is held: they are no */
     if (k != B_SEQ) ui.seq_used |= ui.seq_down;      /* taps when let go (HOME + FX opened FX, then went to HOME; SEQ + */
     if (k != B_EDIT) ui.edit_used |= ui.edit_down;   /* PLAY played, then turned step mode on) */
+    const uint32_t down = plat_buttons();            /* (1.16: SEL, GLO and ARP too, if still down: two taps in one long frame */
+    if (k != B_SEL && (down & 1u << B_SEL)) ui.sel_used |= ui.sel_down;   /* are two taps; FX held is LIVE's: live_calls) */
+    if (ui.page_down && k + 1u != ui.page_down && (down & 1u << (ui.page_down - 1u)) && !live_calls()) ui.page_moved = 1;
     if (ui.home_down ? k == B_SEL || k == B_FX : k == B_HOME && (ui.sel_down || live_calls())) {   /* HOME and SEL, (1.14)
                                               * HOME and FX: LIVE for good; from it, HOME */
         ui.home_used = ui.page_moved = 1;
@@ -205,9 +208,8 @@ static void button_press(uint32_t k)
         ui.confirm = 0;
         ui.seq_at = plat_ms();
         break;
-    case B_EDIT:                             /* let go: tapped, the sound's next page; held, LOCK mode on or off
-                                              * (0.35..0.45: tapped). Held, a white key clears a step's locks, SELECT
-                                              * jumps the sound's pages (0.32..0.34 free; FREEZE until then) */
+    case B_EDIT:                             /* let go, tapped: the sound's next page. Held, a white key clears a step's
+                                              * locks, SELECT jumps the sound's pages */
         ui.edit_down = 1;
         ui.edit_used = 0;
         ui.edit_at = plat_ms();
@@ -218,7 +220,7 @@ static void button_press(uint32_t k)
         break;
     case B_SEL:                              /* (let go: the mixer, from every page, 0.26.2) */
         ui.sel_down = 1;
-        ui.sel_fill = 0;
+        ui.sel_fill = ui.sel_used = 0;
         ui.sel_at = plat_ms();
         break;
     case B_OCTDN:
@@ -280,7 +282,6 @@ static void save_let_go(void)
  * between USB audio's packets: app.h FM1B_ERASE_SLICED) */
 #define AUTOSAVE_MS 2000u
 #define QUIET_MS 3000u
-static uint32_t autosaves;                   /* (the settings saved by themselves since power-on: for the tests) */
 static void settings_autosave(uint32_t now)
 {
     static uint32_t at, sum_seen;
@@ -319,7 +320,7 @@ static void settings_autosave(uint32_t now)
     set_stored_sum = sum;
     set_stored_any = 1;
     set_dirty = 0;
-    autosaves++;
+    FOR_TESTS(seen.autosaves++;)
     ui.redraw = 1;
 }
 
@@ -391,14 +392,14 @@ static void fill_follow(void)
         ui.msg_until = plat_ms() + 300u;     /* (said as long as it lasts) */
 }
 
-/* SEL let go: the mixer, again PAN, again back to the page it was opened on. (Held on an FX page until 0.31:
- * SEED, the grains by hand) */
+/* SEL let go: the mixer, again its pages one after another (PAN, FILTER, the sidechain's two), then back to the page it was
+ * opened on */
 static void sel_follow(uint32_t btn)
 {
     if (ui.sel_down && !(btn & 1u << B_SEL)) {
         ui.sel_down = 0;
-        if (ui.sel_fill)
-            ;                                /* (it was a fill) */
+        if (ui.sel_fill || ui.sel_used)
+            ;                                /* (it was a fill, or another button's) */
         else if (active_page == PAGE_MIXER)
             active_page = PAGE_PAN;
         else if (active_page == PAGE_PAN)
@@ -416,7 +417,7 @@ static void sel_follow(uint32_t btn)
             ui.mixer_from = ui.perf_held && active_page == PAGE_LIVE ? ui.perf_from : active_page;
             active_page = PAGE_MIXER;
         }
-        if (!ui.sel_fill)
+        if (!ui.sel_fill && !ui.sel_used)
             page_said();
         ui.redraw = 1;
     }

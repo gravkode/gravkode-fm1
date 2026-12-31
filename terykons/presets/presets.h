@@ -15,7 +15,7 @@ enum { PRESET_CAT_BASS, PRESET_CAT_LEAD, PRESET_CAT_PAD, PRESET_CAT_PLUCK, PRESE
 #define PRESET_CUSTOM (-1)
 #define PRESET_WORDS 68u                 /* (0.64) SPEECH's fifth factory sound, SHEVCHENKO: Terykons' own words (its
                                           * WORD BANK 6). Past the users' slots, so that no id moves; a step's sound
-                                          * alone (the ELECTRO demo's), not in the browser, nor a track's preset */
+                                          * alone (a pattern of before 1.7 may hold one), not in the browser, nor a track's preset */
 
 /* (0.71) a synth sound's CHARACTER and SUB pages (chr[]): DRIVE (0..100, 0: none), TYPE (PRESET_CHR_TYPES: WARM,
  * TUBE, TAPE, DIRTY), DRIFT (0..100); SUB's LEVEL (0..100, 0: none), WAVE (SINE, TRIANGLE, SQUARE), OCTAVE (0: one

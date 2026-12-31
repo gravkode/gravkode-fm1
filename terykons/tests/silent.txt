@@ -10,3 +10,10 @@ wait 40
 tap EDIT
 wait 40
 expect param2 100
+listen
+peakreset
+key 5 down 100 0
+wait 120
+key 5 up
+wait 200
+expect peak_db_min -40

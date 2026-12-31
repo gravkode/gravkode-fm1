@@ -62,7 +62,6 @@
   "also": "Diese Seite gibt es auch auf Deutsch.",
   "also_open": "Auf Deutsch lesen",
   "also_stay": "Hier bleiben",
-  "nolang": "Diese Seite gibt es noch nicht auf Deutsch.",
   "crumbs": "Du bist hier",
   "on_page": "Auf dieser Seite",
   "more": "Mehr",
@@ -85,7 +84,6 @@
   "range": "Bereich",
   "default": "Ab Werk",
   "test": "Testdaten",
-  "copy_link": "Link zu diesem Abschnitt",
   "error404": "Hier ist nur taubes Gestein",
   "error404_t": "Diese Seite gibt es nicht: Entweder ist die Adresse vertippt, oder die Seite wurde verschüttet. Hier geht es zurück.",
   "error404_b": "Zur Startseite"

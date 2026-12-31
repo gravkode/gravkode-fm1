@@ -27,12 +27,31 @@
 
 
 static char files_name[12];
-static union {                               /* a preset or the settings on their way in (whole at the commit) */
+typedef union {                              /* a preset, the song or the settings on their way in (whole at the commit) */
     uint8_t b[sizeof(settings_t)];
     preset_t p;
     song_t song;
     settings_t s;
-} files_in __attribute__((aligned(4)));
+} files_in_t;
+_Static_assert(sizeof(files_in_t) <= sizeof(seq_pattern_t) && _Alignof(files_in_t) <= _Alignof(seq_pattern_t), "room for a file");
+#define files_in (*(files_in_t *)(void *)&staged)   /* (1.16: 1.8 KB of its own before) */
+
+/* that room lent to the file under way: take 1 from now on (its beginning, each piece), -1 no longer. Lost once a pattern
+ * may need it (PLAY, the song's too: its row waits for the room), or no piece of the file has come for a while */
+static int files_lent(int take)
+{
+    static uint8_t lent;
+    static uint32_t at;
+    if (take > 0) {
+        seq.next_ready = 0;
+        at = plat_ms();
+    }
+    if (take)
+        lent = take > 0;
+    else if (seq.playing || song.go || plat_ms() - at >= FILES_QUIET_MS)
+        lent = 0;
+    return lent;
+}
 
 static void files_named(const char *what, uint32_t n)
 {
@@ -113,7 +132,7 @@ int app_file_read(uint32_t i, uint32_t off, uint8_t *dst, uint32_t n)
 
 int app_file_busy(void)
 {
-    return seq.playing || seq_starting() || bank_busy(&bank);
+    return seq.playing || seq_starting() || song.go || bank_busy(&bank);
 }
 
 int app_file_begin(uint32_t i, uint32_t size)
@@ -121,6 +140,7 @@ int app_file_begin(uint32_t i, uint32_t size)
     files_at = plat_ms();
     if (i < FILES_PATTERNS)
         return bank_ext_begin(&bank, i, size);
+    files_lent(1);
     if (i == FILES_SONG)
         return size == sizeof(song_t) ? 0 : -1;
     if (i < FILES_SONG) {
@@ -141,8 +161,9 @@ int app_file_write(uint32_t i, uint32_t off, const uint8_t *src, uint32_t n)
     files_at = plat_ms();
     if (i < FILES_PATTERNS)
         return bank_ext_write(&bank, off, src, n);
-    if (i > FILES_SETTINGS || off > sizeof files_in.b || n > sizeof files_in.b - off)
+    if (!files_lent(0) || i > FILES_SETTINGS || off > sizeof files_in.b || n > sizeof files_in.b - off)
         return -1;
+    files_lent(1);
     memcpy(files_in.b + off, src, n);
     return 0;
 }
@@ -181,7 +202,7 @@ static void files_pattern_changed(uint32_t n)
         plat_unlock(f);
         ui.step_held = -1;
     }
-    used_seq = ~bank.seq;
+    seq.next_ready = 0;                      /* (1.16: it may be the one readied to play next: read again) */
     ui.redraw = 1;
 }
 
@@ -195,6 +216,9 @@ int app_file_commit(uint32_t i, uint32_t size, uint32_t crc)
         files_said("PATTERN ", i + 1u);
         return 0;
     }
+    if (!files_lent(0))
+        return -1;
+    files_lent(-1);                          /* (read below at once: nothing takes the room before it returns) */
     if (i == FILES_SONG) {
         if (size != sizeof(song_t) || !song_valid(&files_in.song))
             return -1;

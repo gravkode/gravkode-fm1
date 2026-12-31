@@ -54,7 +54,7 @@ typedef struct {
     uint8_t voices;                      /* 1 MONO, 2..4 POLY (GLO); 0, in a record saved before 0.12: the default */
     uint8_t velocity_off;                /* the FM-1's keys play at a fixed velocity (GLO); MIDI in keeps its own */
     uint8_t sky;                         /* GLO's SCREEN, K2: HOME's sky, SKY_*: NIGHT (1; 0 as saved before),
-                                          * OFF (2), DAY (3) */
+                                          * DAY (3); 2, OFF until 0.46, read as NIGHT */
     uint8_t fx[FX_N];                    /* 0.13: the effect's knobs; in a record saved before (20 bytes): defaults */
     uint8_t fx_quality;                  /* GRAV_FX_* (dsp/grav_fx.h) */
     uint8_t fx_layout;                   /* FX_LAYOUT; 0 (as saved before): Beads' knobs */
@@ -251,7 +251,7 @@ typedef struct {
 static uint8_t drum_memory[SYNTH_D_TRACKS][6][4];  /* SHAPE and a valid bit per model */
 static algo_kept_t algo_kept[SYNTH_TRACKS][ALGO_KEPT] PLAT_POOL;   /* (1.10: in the pool, as own.c's pown) */
 /* a chain: HOME held, white keys one after another: the patterns in that order, round (0.41.1: each once, a
- * key again not added; stopping ends it). pos: the one playing (-1: the first, still queued); turns: the sequencer's
+ * key again not added; 0.77: STOP keeps it). pos: the one playing (-1: the first, still queued); turns: the sequencer's
  * pattern ends seen; build: the keys while HOME is held (two or more make the chain when it is let go) */
 #define CHAIN_MAX 16u
 static struct {

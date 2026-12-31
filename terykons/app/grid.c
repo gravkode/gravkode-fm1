@@ -5,6 +5,14 @@
  * (A part of app.c, included there in its order: one unit with the parts before it.) */
 
 /* (1.2) a step's RATCHET, its cell cut in that many (six at most), and its MICRO, a mark over it that much to a side */
+static void step_frame(int32_t x, int32_t y, int32_t h)   /* the step held: framed in white */
+{
+    cv_rect(x - 1, y - 1, 14, 1, C_WHITE);
+    cv_rect(x - 1, y + h, 14, 1, C_WHITE);
+    cv_rect(x - 1, y, 1, h, C_WHITE);
+    cv_rect(x + 12, y, 1, h, C_WHITE);
+}
+
 static void draw_step_time(int32_t x, int32_t y, int32_t h, uint32_t t, uint32_t s)
 {
     uint32_t n;
@@ -60,12 +68,8 @@ static void draw_grid(int32_t dy, uint32_t now)
                 draw_step_time(x, y, CELL_H, t, s);
             if (seq_lock_mask(&seq.pat, t, s, 0))   /* its locks: a mark at its foot */
                 cv_rect(x + 1, y + CELL_H - 3, 4, 2, sel ? C_WHITE : C_GRAY);
-            if (sel && (ui.step_held == (int8_t)s || (ui.lock_held >> i & 1u))) {   /* held: framed */
-                cv_rect(x - 1, y - 1, 14, 1, C_WHITE);
-                cv_rect(x - 1, y + CELL_H, 14, 1, C_WHITE);
-                cv_rect(x - 1, y, 1, CELL_H, C_WHITE);
-                cv_rect(x + 12, y, 1, CELL_H, C_WHITE);
-            }
+            if (sel && (ui.step_held == (int8_t)s || (ui.lock_held >> i & 1u)))
+                step_frame(x, y, CELL_H);
             if (sel && ui.rec && !seq.playing && ui.rec_pos == s)
                 cv_rect(x, y + CELL_H - 2, 12, 2, C_RED);
         }
@@ -116,14 +120,6 @@ static void roll_follow(void)
     if (b < 0 || lo < b || hi > b + ROLL_N - 1)
         b = lo - (ROLL_N - 1 - (hi - lo)) / 2;
     ui.roll_lo = (uint8_t)clamp(b, 0, 127 - (ROLL_N - 1));
-}
-
-static void step_frame(int32_t x, int32_t y, int32_t h)   /* the step held: framed in white */
-{
-    cv_rect(x - 1, y - 1, 14, 1, C_WHITE);
-    cv_rect(x - 1, y + h, 14, 1, C_WHITE);
-    cv_rect(x - 1, y, 1, h, C_WHITE);
-    cv_rect(x + 12, y, 1, h, C_WHITE);
 }
 
 static void draw_roll(int32_t dy, uint32_t now)
@@ -270,7 +266,7 @@ static void strip_name(int32_t x, int32_t dy, uint32_t t, int32_t sel, int muted
 {
     cv_rect(x, 22 + dy, 26, 114, sel ? mix565(C_BLACK, C_HI, 30) : RGB(12, 12, 17));
     if (sel) cv_rect(x, 22 + dy, 26, 15, C_HI);
-    cv_text(x + 13 - text_w(&FONT_XS, TRACK_NAME[t]) / 2, 22 + dy, &FONT_XS, TRACK_NAME[t],
+    cv_mid(x + 13, 22 + dy, &FONT_XS, TRACK_NAME[t],
             sel ? C_BLACK : muted ? C_DIM : C_WHITE);
 }
 
@@ -294,10 +290,9 @@ static void strip_mute_solo(int32_t x, int32_t dy, uint32_t t)
         if (on)
             cv_rect(bx, 120 + dy, 11, 14, b ? C_HI : C_RED);
         else {
-            cv_rect(bx, 120 + dy, 11, 14, C_LINE);
-            cv_rect(bx + 1, 121 + dy, 9, 12, C_BLACK);
+            cv_box(bx, 120 + dy, 11, 14, C_LINE, C_BLACK);
         }
-        cv_text(bx + 6 - text_w(&FONT_T, l) / 2, 121 + dy, &FONT_T, l, on ? C_BLACK : C_DIM);
+        cv_mid(bx + 6, 121 + dy, &FONT_T, l, on ? C_BLACK : C_DIM);
     }
 }
 
@@ -317,7 +312,7 @@ static void draw_mixer_body(int32_t dy)
         const int32_t peak = (int32_t)ui.peak_hold[t] * H / 256;
         char number[8];
         int_text(vol, number);
-        cv_text(x + 13 - text_w(&FONT_XS, number) / 2, 94 + dy, &FONT_XS, number,
+        cv_mid(x + 13, 94 + dy, &FONT_XS, number,
                 muted ? C_DIM : sel ? C_HI : C_WHITE);
         for (int i = 1; i < 4; ++i) cv_rect(x + 10, top + i * 13, 3, 1, C_DIM);
         cv_rect(x + 5, top, 4, H, RGB(24, 24, 30));   /* the fader: its slot, filled to the level, its cap */
@@ -352,7 +347,7 @@ static void draw_pan_body(int32_t dy)
         const uint16_t c = muted ? C_DIM : sel ? C_HI : C_WHITE;
         strip_dial(cx, cy, pan, sel, c);
         pan_text((uint32_t)pan, t);
-        cv_text(x + 13 - text_w(&FONT_XS, t) / 2, 70 + dy, &FONT_XS, t, muted ? C_DIM : pan == 50 ? C_GRAY : c);
+        cv_mid(x + 13, 70 + dy, &FONT_XS, t, muted ? C_DIM : pan == 50 ? C_GRAY : c);
         for (uint32_t s = 0; s < 2u; s++) {  /* its meters, L and R, a segment every other row */
             const int32_t mx = x + 6 + (int32_t)s * 8, h = s ? mr : ml, top = 88 + dy;
             cv_rect(mx, top, 6, H, RGB(18, 18, 23));
@@ -377,7 +372,7 @@ static void draw_mix_flt_body(int32_t dy)
         const uint16_t c = muted ? C_DIM : sel ? C_HI : C_WHITE;
         strip_dial(cx, cy, (int32_t)f, sel, c);   /* (the centre: off) */
         mix_flt_text(f, t, 0);
-        cv_text(x + 13 - text_w(&FONT_XS, t) / 2, 70 + dy, &FONT_XS, t, muted ? C_DIM : f == MIX_FLT_OFF ? C_GRAY : c);
+        cv_mid(x + 13, 70 + dy, &FONT_XS, t, muted ? C_DIM : f == MIX_FLT_OFF ? C_GRAY : c);
         {                                    /* its curve: |H| of the filter (r: f / cutoff, dd: the damping) */
             const int32_t top = 88 + dy, bx = x + 1;
             const int32_t res = mix_shown(tr, SEQ_LK_MIX_RES, set.mix_res[tr], x + 1, 115 + dy);
@@ -414,17 +409,16 @@ static void draw_patterns(void)
 {
     const uint32_t used = patterns_used(), its = patterns_own(), blink = (plat_ms() / 250u) & 1u;
     char t[8];
-    cv_rect(4, 20, 232, 123, C_LINE);
-    cv_rect(5, 21, 230, 121, C_BLACK);
+    cv_box(4, 20, 232, 123, C_LINE, C_BLACK);
     cv_text(12, 24, &FONT_XS, "PATTERN", C_GRAY);
     if (clip_from >= 0 || ui.copy_req || ui.bank_copy) {   /* the copy, and the buttons for it (0.77: a track's,
                                                              * its name after the number) */
         const int busy = ui.copy_req || ui.bank_copy, tr = busy ? copy_track : clip_track;
         cv_text(80, 24, &FONT_XS, "COPY", C_GRAY);
         int_text((busy ? copy_from : clip_from) + 1, t);
-        cv_text(110, 24, &FONT_XS, t, C_WHITE);
+        const int32_t e = cv_text(110, 24, &FONT_XS, t, C_WHITE);
         if (tr >= 0)
-            cv_text(110 + text_w(&FONT_XS, t) + 6, 24, &FONT_XS, TRACK_NAME[tr], C_WHITE);
+            cv_text(e + 6, 24, &FONT_XS, TRACK_NAME[tr], C_WHITE);
     }
     if (song.on && !chain.bn) {              /* (1.5) the song: the row playing of how many */
         cv_text(12, 129, &FONT_XS, "SONG", C_GRAY);
@@ -446,8 +440,7 @@ static void draw_patterns(void)
         const int32_t gap = n > 1u ? clamp((186 - w) / (int32_t)(n - 1u), 3, 6) : 0;
         for (uint32_t i = 0; i < n; i++) {
             int_text(at[i] + 1, t);
-            cv_text(x, 129, &FONT_XS, t, !chain.bn && (int32_t)i == chain.pos ? C_HI : C_WHITE);
-            x += text_w(&FONT_XS, t) + gap;
+            x = cv_text(x, 129, &FONT_XS, t, !chain.bn && (int32_t)i == chain.pos ? C_HI : C_WHITE) + gap;
         }
     } else {
         /* and SEQ UNDO (REDO once undone), lit while there is one; PASTE or RELOAD lit while it asks. (0.77)
@@ -461,27 +454,27 @@ static void draw_patterns(void)
             cv_text(x, i < 3u ? 121 : 132, &FONT_T, what[i], hue[i]);
         }
     }
-    if (seq.next != SEQ_NO_PATTERN) {
+    const uint32_t next = seq.next;          /* (once: the audio interrupt takes it) */
+    if (next != SEQ_NO_PATTERN) {
         cv_text(150, 24, &FONT_XS, "NEXT", C_GRAY);
-        int_text(seq.next + 1, t);
+        int_text((int32_t)next + 1, t);
         cv_text(184, 24, &FONT_XS, t, C_HI);
     }
     for (uint32_t n = 0; n < BANK_PATTERNS; n++) {
         const int32_t x = 9 + (int32_t)(n % 4u) * 57, y = 37 + (int32_t)(n / 4u) * 20;   /* (0.40: room for the copy's
                                                                                     * buttons under them; 0.77 two
                                                                                     * rows of them) */
-        const int cur = n == seq.pattern, nxt = n == seq.next;
+        const int cur = n == seq.pattern, nxt = n == next;
         if (cur)
             cv_rect(x, y, 53, 18, C_HI);
         else if (nxt && blink)
             cv_rect(x, y, 53, 18, C_WHITE);
         else if (nxt) {
-            cv_rect(x, y, 53, 18, C_WHITE);
-            cv_rect(x + 1, y + 1, 51, 16, C_BLACK);
+            cv_box(x, y, 53, 18, C_WHITE, C_BLACK);
         } else
             cv_rect(x, y + 16, 53, 2, used & 1u << n ? C_LINE : C_BLACK);
         int_text((int32_t)n + 1, t);
-        cv_text(x + 26 - text_w(&FONT_S, t) / 2, y + 1, &FONT_S, t,
+        cv_mid(x + 26, y + 1, &FONT_S, t,
                 cur || (nxt && blink) ? C_BLACK : used & 1u << n || nxt ? C_WHITE : C_DIM);
         if (its >> n & 1u)                   /* (1.3) a sound, mixer, effect or tempo of its own: a mark */
             cv_rect(x + 45, y + 4, 4, 4, cur || (nxt && blink) ? C_BLACK : C_HI);
@@ -522,7 +515,7 @@ static void draw_pistons(int32_t dy)
         char label[12];
         if (active_page == PAGE_SC) sc_text(SC_SOURCE, src, label);
         else int_text(-(int32_t)db, label);
-        cv_text(x + 13 - text_w(&FONT_XS, label) / 2, y + 62, &FONT_XS, label, ink);
+        cv_mid(x + 13, y + 62, &FONT_XS, label, ink);
         strip_mute_solo(x, dy, t);
     }
 }

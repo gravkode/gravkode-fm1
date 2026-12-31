@@ -76,7 +76,8 @@ static void frame_changes(uint32_t now, uint32_t pct)
             ui.msg_until = 0;
         ui.redraw_band = 1;
     }
-    if (seq_bpm(&seq) != ui.shown_bpm || seq.ext != ui.shown_ext) {   /* the tempo: TEMPO turned, or a clock in's */
+    if (seq_bpm_off(&seq, ui.shown_bpm) || seq.ext != ui.shown_ext) {   /* the tempo: TEMPO turned, or a clock in's
+                                              * (over 0.6 from the one shown: a clock near a half flickered) */
         ui.shown_bpm = seq_bpm(&seq);
         ui.shown_ext = seq.ext;
         int_text((int32_t)ui.shown_bpm, ui.bpm_text);

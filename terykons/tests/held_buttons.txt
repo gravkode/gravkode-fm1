@@ -1,0 +1,70 @@
+# (1.16) SEL, GLO or ARP held with another button: the other's, and nothing as it is let go. Until 1.15 it counted as
+# a tap too: SEL + OCT+ opened the mixer, GLO + PLAY turned GLO's page.
+# tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/held_buttons.txt terykons/build/host
+wait 600
+tap HOME
+wait 50
+expect page 16
+expect octave 0
+press SEL
+wait 100
+tap OCT+
+wait 50
+expect octave 1
+release SEL
+wait 50
+expect page 16
+press SEL
+wait 100
+tap GLO
+wait 50
+expect page 3
+release SEL
+wait 50
+expect page 3
+press GLO
+wait 80
+tap PLAY
+wait 50
+expect seq_playing 1
+release GLO
+wait 50
+expect page 3
+tap PLAY
+wait 50
+expect seq_playing 0
+tap ARP
+wait 50
+expect page 14
+# alone: a tap as ever
+press SEL
+wait 100
+release SEL
+wait 50
+expect page 13
+# two taps one after the other, both within one long frame: two taps (blip: let go again before the frame looks)
+tap HOME
+wait 50
+expect page 8
+busy 150
+wait 10
+blip SEL
+blip PLAY
+wait 200
+expect seq_playing 1
+expect page 13
+tap PLAY
+wait 50
+tap ARP
+wait 100
+expect page 14
+busy 150
+wait 10
+blip ARP
+blip PLAY
+wait 200
+expect seq_playing 1
+expect page 15
+tap PLAY
+wait 50

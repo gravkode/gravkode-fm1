@@ -28,6 +28,7 @@
 // more metallic.
 
 #include "plaits/dsp/engine/hi_hat_engine.h"
+#include "dsp/drum_models.h"
 
 // Terykons: the sound editor's independent controls in Render (engine.h GravExtra, GravFlag): each 255, AUTO,
 // keeps Plaits' own value, so a sound left alone renders as on Plaits.
@@ -54,31 +55,13 @@ void HiHatEngine::Render(
     bool* already_enveloped) {
   const float f0 = NoteToFrequency(parameters.note);
   
-  hi_hat_1_.Render(
-      parameters.trigger & TRIGGER_UNPATCHED,
-      parameters.trigger & TRIGGER_RISING_EDGE,
-      parameters.accent,
-      f0,
-      parameters.timbre,
-      parameters.morph,
-      parameters.harmonics,
-      temp_buffer_,
-      temp_buffer_ + size,
-      out,
-      size);
-  
-  hi_hat_2_.Render(
-      parameters.trigger & TRIGGER_UNPATCHED,
-      parameters.trigger & TRIGGER_RISING_EDGE,
-      parameters.accent,
-      f0,
-      GravExtra(parameters, 0, parameters.timbre),
-      GravExtra(parameters, 1, parameters.morph),
-      GravExtra(parameters, 2, parameters.harmonics),
-      temp_buffer_,
-      temp_buffer_ + size,
-      aux,
-      size);
+  const bool sustain = parameters.trigger & TRIGGER_UNPATCHED, trigger = parameters.trigger & TRIGGER_RISING_EDGE;
+  const grav::Hit one = { sustain, trigger, parameters.accent, f0, parameters.timbre, parameters.morph,
+                          parameters.harmonics, 0.0f, 0.0f };
+  PLAT_FAR(grav::HatMetal)(&hi_hat_1_, &one, temp_buffer_, out, size);
+  const grav::Hit two = { sustain, trigger, parameters.accent, f0, GravExtra(parameters, 0, parameters.timbre),
+                          GravExtra(parameters, 1, parameters.morph), GravExtra(parameters, 2, parameters.harmonics), 0.0f, 0.0f };
+  PLAT_FAR(grav::HatRing)(&hi_hat_2_, &two, temp_buffer_, aux, size);
 }
 
 }  // namespace plaits

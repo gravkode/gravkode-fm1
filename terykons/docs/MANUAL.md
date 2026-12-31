@@ -235,7 +235,7 @@ From the top:
 | SELECT (knob) | The track: S1 to S4, then D1 to D4, on every page but SONG, where it moves the cursor (the keys, MIDI in, PRESET, OSC, VOICES and the steps are for it); while step recording, the step |
 | K1, K2, K3 | The page's first three parameters (the GLO page: its settings) |
 | K4 | The page's fourth parameter (on GLO's pages past the first: the next page). HOME + K4 changes patterns. Hold a step first, then EDIT: K1 to K4 are the step's MICRO, RATCHET, COND and SLIDE (section 5) |
-| HOME | Home: from every page HOME's terricons (every track); on them, TEMPO (TEMPO, SWING, LENGTH); again PATTERN (what this pattern has of its own); again SONG (the patterns in order); again the terricons. From step mode, on any page: the terricons, step mode off. Hold HOME and a white key: choose a pattern (several one after another: a chain); with OCT-, OCT+, REC: copy, paste, clear it (paste and clear pressed twice); with EDIT: reload it, as last saved (pressed twice); with SEQ: undo (section 5); with SEL or FX: LIVE, open until HOME |
+| HOME | Home: from every page HOME's terricons (every track); on them, TEMPO (TEMPO, SWING, LENGTH); again PATTERN (what this pattern has of its own); again SONG (the patterns in order); again the terricons. From step mode, on any page: the terricons, step mode off. Hold HOME and a white key: choose a pattern (several one after another: a chain); with OCT-, OCT+, REC: copy, paste (pressed twice), clear it (REC tapped; UNDO brings it back); with EDIT: reload it, as last saved (pressed twice); with SEQ: undo (section 5); with SEL or FX: LIVE, open until HOME |
 | LFO | The MOD page: the selected synth track's LFO RATE, LFO DEPTH, LFO DEST |
 | ENV | The ENV page: the selected synth track's ATTACK, DECAY, RELEASE; again ENV 2: its SUSTAIN, CURVE, RANGE |
 | GLO | The GLO page: VOICES, VELOCITY, METRONOME, QUANTIZE; again MIDI (the tracks' channels, IN, CLOCK); again USB (the computer's inputs, the mix and each track on its own); again BT (Bluetooth MIDI, on or off); again BT AUDIO (the mix to Bluetooth headphones); again LINK (Ableton Link: one tempo and beat with Live and other apps); again SCREEN (THEME, the screen's colours; SKY); again DEMOS (the demos, or a factory song, into the empty patterns); again DEBUG (section 11). From another page it opens the one shown last. Hold GLO and turn SELECT to jump to any of them |
@@ -251,10 +251,11 @@ From the top:
 
 **The pages' buttons.** The button of the page shown is lit, steady; the tabs say which of its pages it is. Every page
 button works alike: from another page it opens its own (EDIT, GLO, FX, ARP and ENV: the one shown last); on its pages a tap
-opens the next, round; EDIT, GLO, FX or ARP held, SELECT jumps through them either way, and letting go stays there. Blinking means
+opens the next, round; EDIT, GLO, FX or ARP held, SELECT jumps through them either way, and letting go stays there. SEL, GLO or
+ARP held while another button is pressed: only that button acts, and letting go opens no page. Blinking means
 something is going on: SEQ while step mode is on another page, REC while recording. FX and ARP are half lit while the
 effect or the selected track's arp is on, so the open page's button is never mistaken for them. A screen reader hears
-the page and its place: PAGE MIDI, 2 OF 8.
+the page and its place: PAGE MIDI, 2 OF 9.
 
 ![SEQ held on TEMPO: its hint over the page's foot, SEQ HELD, LET GO STEP MODE; KEY LENGTH, REC CLEAR S1, HOLD: SOUND, OCT-/+ COPY, PASTE TRACK, K2 SWING, ALL TRACKS, K3 LENGTH X2, /2](img/screen-hint-seq.png "SEQ held")
 ![EDIT held on CHORDS' FILTER page: EDIT HELD; KEY CLEAR ITS LOCKS, SELECT THE SOUND'S PAGES, OCT-/+ OCTAVE, LOCKS SEQ, HOLD A STEP](img/screen-hint-edit.png "EDIT held")
@@ -1080,7 +1081,8 @@ LOADING, then DEMOS IN and where each one is. A saved pattern is always protecte
 skips the queued pattern and the playing pattern if it has unsaved changes. A demo there already, untouched, is not put in
 twice. No empty pattern left: DEMOS NO EMPTY PATTERN. Fewer empty patterns than demos missing: those that fit go in, DEMOS
 NO ROOM FOR ALL. Playing, with the flash's spare room used up: DEMOS STOP TO LOAD (stopped, room is made). DEMOS NOT HERE:
-INSTALL AGAIN: the update was cut off before it wrote the factory music; install the same version once more.
+INSTALL AGAIN: the update was cut off before it wrote the factory music; install the same version once more. SOUNDS NOT HERE:
+INSTALL AGAIN, at power-on: the same, for the factory sounds, HOME's pictures, 6-OP FM's banks or SPEECH's words.
 
 With a song picked, **K1** puts its patterns into empty ones and its rows into the SONG page. SONG LOADING, then SONG IN: SEE
 HOME, SONG: press HOME until SONG, then PLAY. It never writes over a song: with rows there it says SONG NOT EMPTY: CLEAR IT
@@ -2064,7 +2066,7 @@ CPU (bottom right) is the smoothed share of each audio block's time used by rend
 FM-1's cores. With the effect off, the sounding Plaits voices are split between them. With the effect on, it runs on
 the second core, a 24-sample chunk behind the voices, while the first renders them; the voices go to whichever core
 has room. The second core adds nothing to the latency, and the sound is the same on one core or two. GLO, then OCT-
-(the pages go round), opens DEBUG (the last, after GLO, MIDI, USB, BT, LINK, SCREEN and DEMOS), where K1 selects one/two-core processing and K2 resets peaks and counters. These two
+(the pages go round), opens DEBUG (the last, after GLO, MIDI, USB, BT, BT AUDIO, LINK, SCREEN and DEMOS), where K1 selects one/two-core processing and K2 resets peaks and counters. These two
 choices are temporary.
 
 On DEBUG, FPS counts screen updates in the last second, including partial redraws. KNOB and MAX MS show the

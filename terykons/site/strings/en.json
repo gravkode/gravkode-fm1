@@ -17,10 +17,9 @@
  "ui": {
   "skip": "Skip to the content", "menu": "Menu", "close": "Close", "language": "Language", "soon": "soon", "install": "Install", "github": "Source on GitHub",
   "also": "This page is also in English.", "also_open": "Read it in English", "also_stay": "Stay here",
-  "nolang": "This page is not in English yet.",
   "crumbs": "You are here", "on_page": "On this page", "more": "Read more", "open": "Open", "play": "Play", "pause": "Pause", "listen": "Listen", "stop": "Stop",
   "tap": "Tap", "hold": "Hold", "combo": "Together", "turn": "Turn", "screen": "On the screen", "where": "Where", "all": "All", "list": "As a list",
-  "page": "Page", "knob": "Knob", "parameter": "Parameter", "range": "Range", "default": "As it comes", "test": "Test data", "copy_link": "Link to this section",
+  "page": "Page", "knob": "Knob", "parameter": "Parameter", "range": "Range", "default": "As it comes", "test": "Test data",
   "error404": "Nothing but rock here", "error404_t": "There is no such page: the address is mistyped, or the page has been buried. This is the way back.", "error404_b": "To the front page"
  },
  "seo": {"chapter": [" · FM-1 manual · Terykons", " · Terykons manual", " · Terykons"], "lesson": [" · FM-1 lesson · Terykons", " · FM-1 · Terykons", " · Terykons"], "lesson_d": "Lesson {n} on the FM-1 or its browser emulator, {min}.", "manual": "Terykons manual on one page, for the M-VAVE FM-1", "manual_d": "Everything about Terykons, the open firmware for the M-VAVE FM-1, on one page: tracks, engines, sequencer, effects, USB, MIDI and Ableton Link."},

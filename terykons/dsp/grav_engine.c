@@ -30,7 +30,7 @@ static inline __attribute__((always_inline)) float soft_limit(float x);
 
 /* The render, on one core or two (CPU0: the audio interrupt; CPU1: the worker, one job at a time).
  *   The effect off: CPU1 renders its share of the voices for the whole block in one job while CPU0 renders the
- *   rest; then CPU0 mixes them and passes the mix through (Beads off is a copy).
+ *   rest; then CPU0 mixes them and passes the mix through (the effect off is a copy).
  *   The effect on: CPU1 has it, in one job a block (1.7): its own voices first, the whole block, then the mix through
  *   the effect a chunk (24 samples) at a time, each once CPU0 says it has rendered its voices' (voices_done). The
  *   voices go to the core with less to do (the last blocks' timings). Until 1.7 the cores met after every chunk, and
@@ -38,7 +38,7 @@ static inline __attribute__((always_inline)) float soft_limit(float x);
  *   (1.10) While the sound goes to Bluetooth headphones, the last block's SBC frames are encoded here too, all on one
  *   core, one more piece of work to share out among the voices' (it was the feed's, on CPU0 after the render: about an
  *   eighth of the block's time). Those not encoded, the feed does itself.
- * Each voice and Beads keep a random stream of their own, and every sum is made in the same order, so the sound
+ * Each voice and the effect keep a random stream of their own, and every sum is made in the same order, so the sound
  * is the same, sample for sample, on one core or two and whatever the split. The workers own disjoint voices and
  * rows. No pointers in the uint32_t mailbox argument (also works on a 64-bit host). */
 static struct {
@@ -191,9 +191,13 @@ static PLAT_RAM_CODE __attribute__((noinline)) void width_run(const float *const
     width_w = (w + count) & (WIDTH_LEN - 1u);
 }
 
-static inline __attribute__((always_inline)) float svf_g(float semis)              /* a cutoff (semitones on the notes' scale) as the filter's coefficient */
+/* (1.16) once in RAM, not a copy in each RAM function that asks for them */
+static PLAT_RAM_CODE __attribute__((noinline)) float ram_exp2(float x) { return fm_exp2f(x); }
+static PLAT_RAM_CODE __attribute__((noinline)) float ram_log2(float x) { return fm_log2f(x); }
+
+static PLAT_RAM_CODE __attribute__((noinline)) float svf_g(float semis)              /* a cutoff (semitones on the notes' scale) as the filter's coefficient */
 {
-    const float hz = fm_clampf(8.1757989f * fm_exp2f(semis * (1.0f / 12.0f)), 16.0f, 18000.0f);
+    const float hz = fm_clampf(8.1757989f * ram_exp2(semis * (1.0f / 12.0f)), 16.0f, 18000.0f);
     return fm_tanf(hz * (3.14159265f / 44100.0f));
 }
 
@@ -555,7 +559,7 @@ static inline __attribute__((always_inline)) float chr_makeup(uint32_t type, flo
 
 /* chr_state[v]'s g, m and a for DRIVE d, its sound's level l (TAPE: its highs rounded off, the more the harder it is
  * driven) */
-static __attribute__((noinline)) void chr_drive_calc(uint32_t v, uint32_t type, float d, float l)
+static __attribute__((noinline, minsize)) void chr_drive_calc(uint32_t v, uint32_t type, float d, float l)
 {
     chr_state[v].at = d;
     chr_state[v].at_l = l;
@@ -917,7 +921,6 @@ uint32_t grav_cpu2_async = 0;            /* the simulator runs a job at once, as
 #define grav_cpu2_async 1
 #endif
 
-/* chunk c of the voices one core renders (mask index core) */
 /* (0.71) chr_level from the last block's energies (n frames: about 200 ms; c itself glides, about 30 ms) */
 static inline __attribute__((always_inline)) void chr_level_update(uint32_t n)
 {
@@ -1051,7 +1054,7 @@ static PLAT_RAM_CODE __attribute__((noinline)) void color_mix(uint32_t base, uin
         color_bus.on = 1;
     }
     /* the glide: (1 - 0.003)^count of the way left at the chunk's end */
-    const float left = fm_exp2f(-0.0043345f * (float)count), k = 1.0f / (float)count, k2 = 0.5f * k;
+    const float left = ram_exp2(-0.0043345f * (float)count), k = 1.0f / (float)count, k2 = 0.5f * k;
     const float drive = p->drive + (color_bus.drive - p->drive) * left;
     const float warmth = p->warmth + (color_bus.warmth - p->warmth) * left;
     const float wt1 = wet + (color_bus.wet - wet) * left;
@@ -1325,7 +1328,7 @@ static int join(int dispatched)
 _Static_assert(SYNTH_VOICES_MAX == GRAV_VOICES, "a Plaits engine for each of the synth's voices");
 _Static_assert(GRAV_CHUNKS(GRAV_RENDER_FRAMES) <= 0xFFu, "the chunks rendered fit voices_done's byte");
 
-void grav_engine_init(grav_engine_t *e)
+__attribute__((minsize)) void grav_engine_init(grav_engine_t *e)
 {
     sc_reset();
     bus_reset();
@@ -1438,7 +1441,7 @@ static inline __attribute__((always_inline)) int is_six_op(uint32_t engine)
  * one has its place, or waits (its bit in what is returned): the voice it takes it from, one let go before one held, the
  * quietest or the oldest of them, fades out as the overload protection fades one (3 ms), and its note begins in the next
  * block. Never one that begins in this block: of a chord across the tracks the first two sound, the rest stay silent */
-static __attribute__((noinline)) uint32_t voices_room(grav_engine_t *e, synth_t *synth, const grav_sound_t *sound)
+static __attribute__((noinline, minsize)) uint32_t voices_room(grav_engine_t *e, synth_t *synth, const grav_sound_t *sound)
 {
     uint32_t asleep = 0, begin = 0, wait = 0;
     for (uint32_t v = 0; v < SYNTH_POLY_VOICES; v++) {
@@ -1633,7 +1636,7 @@ static ONCE_A_BLOCK uint32_t voices_prepare(grav_engine_t *e, uint32_t n, synth_
             work.sub[v] = synth_track ? fm_clampf(snd->sub, 0.0f, 1.0f) : 0.0f;
             work.sub_wave[v] = synth_track && snd->sub_wave <= GRAV_SUB_SQUARE ? snd->sub_wave : 0u;
             work.sub_inc[v] = fm_minf(0.25f, 440.0f / 44100.0f *
-                                      fm_exp2f((work.p[v].note - 69.0f) * (1.0f / 12.0f) - (synth_track && snd->sub_oct ? 2.0f : 1.0f)));
+                                      ram_exp2((work.p[v].note - 69.0f) * (1.0f / 12.0f) - (synth_track && snd->sub_oct ? 2.0f : 1.0f)));
             if (track == SYNTH_NO_TRACK || (!work.sub[v] && !work.drive[v] && !chr_state[v].sub && !chr_state[v].drive))
                 work.chr_on &= ~(1u << v);
             else

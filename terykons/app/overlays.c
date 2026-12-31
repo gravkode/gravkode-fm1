@@ -85,13 +85,12 @@ static void draw_hint(void)                  /* (over the page's foot: the title
         y = 20;
     }
     const int32_t o = (h - 10 - 17 * ((int32_t)n + 1)) / 2;
-    cv_rect(4, y, 232, h, C_LINE);
-    cv_rect(5, y + 1, 230, h - 2, C_BLACK);
+    cv_box(4, y, 232, h, C_LINE, C_BLACK);
     cv_text(12, y + o + 5, &FONT_XS, title, C_HI);
     if (*go) {
         const int32_t wg = text_w(&FONT_XS, go);
         cv_text(228 - wg, y + o + 5, &FONT_XS, go, C_WHITE);
-        cv_text(228 - wg - 6 - text_w(&FONT_XS, "LET GO"), y + o + 5, &FONT_XS, "LET GO", C_GRAY);
+        cv_right(228 - wg - 6, y + o + 5, &FONT_XS, "LET GO", C_GRAY);
     }
     cv_rect(12, y + o + 22, 216, 1, C_LINE);
     for (uint32_t i = 0; i < n; i++) {
@@ -103,10 +102,8 @@ static void draw_hint(void)                  /* (over the page's foot: the title
 static void draw_preset_slots(void)
 {
     char t[12];
-    cv_rect(4, 20, 232, 123, C_LINE);
-    cv_rect(5, 21, 230, 121, C_BLACK);
-    cv_text(12, 24, &FONT_XS, "SAVE AS", C_HI);   /* and the name, SELECT's */
-    cv_text(12 + text_w(&FONT_XS, "SAVE AS") + 6, 22, &FONT_S, preset_place(ui.place), C_WHITE);
+    cv_box(4, 20, 232, 123, C_LINE, C_BLACK);
+    cv_text(cv_text(12, 24, &FONT_XS, "SAVE AS", C_HI) + 6, 22, &FONT_S, preset_place(ui.place), C_WHITE);
     int_text(ui.preset_page + 1, t);
     text_cat(t, "/4");
     cv_text(195, 24, &FONT_XS, t, C_WHITE);
@@ -252,7 +249,7 @@ static void draw_tracks(void)
         track_mark(k, x, 11 - d, 24, 21 + 2 * d, sel ? C_HI : C_DIM);
         if (!sel)
             track_mark(k, x + 1, 12 - d, 22, 19 + 2 * d, C_BLACK);
-        cv_text(x + 12 - text_w(f, TRACK_NAME[k]) / 2, 13 + d, f, TRACK_NAME[k],
+        cv_mid(x + 12, 13 + d, f, TRACK_NAME[k],
                 sel ? C_BLACK : seq.mute >> k & 1u ? C_DIM : C_GRAY);
         if (track_used(k))
             cv_rect(x + 8, 34, 8, 2, sel ? C_HI : C_GRAY);
@@ -260,7 +257,7 @@ static void draw_tracks(void)
     cv_rect(6, 37, 228, 1, C_LINE);
     track_mark(tr, 8, 41, 72, 50, C_HI);
     if (drum)
-        cv_text(44 - text_w(&FONT_L, TRACK_NAME[tr]) / 2, 50, &FONT_L, TRACK_NAME[tr], C_BLACK);
+        cv_mid(44, 50, &FONT_L, TRACK_NAME[tr], C_BLACK);
     else
         big_text(44 - text_w(&FONT_L, TRACK_NAME[tr]) * 3 / 4, 42, TRACK_NAME[tr], C_BLACK);
     live_area(88, 40, 90, 50);
@@ -277,9 +274,9 @@ static void draw_tracks(void)
         text_cat(v, track_voices_text(tr));
     if (v[0] < 'A' && v[0])                  /* (a number) */
         text_cat(v, " VOICES");
-    cv_text(232 - text_w(&FONT_XS, v), 40, &FONT_XS, v, C_GRAY);
-    cv_text(232 - text_w(&FONT_XS, t), 56, &FONT_XS, t, load >= 25 ? C_RED : C_GRAY);
-    cv_text(232 - text_w(&FONT_XS, state), 72, &FONT_XS, state, state[0] == 'S' ? C_HI : C_RED);
+    cv_right(232, 40, &FONT_XS, v, C_GRAY);
+    cv_right(232, 56, &FONT_XS, t, load >= 25 ? C_RED : C_GRAY);
+    cv_right(232, 72, &FONT_XS, state, state[0] == 'S' ? C_HI : C_RED);
     /* (a long engine's name smaller: a synth's from the box's edge, room for the preset's; a drum's under its disc's middle) */
     const int wide = text_w(&FONT_M, e) > (drum ? 80 : 140);
     const felucca_font_t *const f = wide ? &FONT_B : &FONT_M;
@@ -307,7 +304,7 @@ static void draw_clear(void)
     else
         text_cat(t, TRACK_NAME[clr.track]);
     cv_text(12, 5, &FONT_M, t, C_BLACK);
-    cv_text(228 - text_w(&FONT_M, title), 5, &FONT_M, title, C_BLACK);
+    cv_right(228, 5, &FONT_M, title, C_BLACK);
     for (int32_t i = 0; i < 3; i++) {
         const int32_t y = 41 + i * 23;
         const int done = i < 2 || clr.sound;
@@ -320,7 +317,7 @@ static void draw_clear(void)
         }
         cv_text(32, y, &FONT_B, what[i], done ? C_WHITE : C_GRAY);
         const char *const r = i == 2 ? (done ? "AS NEW" : "HOLD REC") : all ? "8 TRACKS" : "";
-        cv_text(232 - text_w(&FONT_XS, r), y + 1, &FONT_XS, r, done ? C_GRAY : C_HI);
+        cv_right(232, y + 1, &FONT_XS, r, done ? C_GRAY : C_HI);
     }
     cv_rect(8, 110, 224, 6, C_LINE);
     cv_rect(8, 110, clr.sound ? 224 : 14 * (int32_t)clr.bar, 6, C_HI);
@@ -332,15 +329,14 @@ static void draw_splash(void)
 {
     const uint32_t e = *track_engine(track_sel);
     const char *name = grav_engine_name(e);
-    cv_rect(4, 20, 232, 118, C_LINE);
-    cv_rect(5, 21, 230, 116, C_BLACK);
+    cv_box(4, 20, 232, 118, C_LINE, C_BLACK);
     live_area(50, 24, 140, 60);
     {                                        /* its place in ALGO's order: 3 / 24 */
         char t[12];
         const int drum = SYNTH_IS_DRUM(track_sel);
         int_text((int32_t)grav_engine_rank(drum, e) + 1, t);
         text_num(t, " / ", drum ? 6 : GRAV_ENGINE_SYNTHS);
-        cv_text(228 - text_w(&FONT_XS, t), 24, &FONT_XS, t, C_GRAY);
+        cv_right(228, 24, &FONT_XS, t, C_GRAY);
     }
     {                                        /* (0.62) its cost, five bars: a guide to how heavy it is. (0.63: left
                                               * of the icon's live area, x 50 on. The last two stood in it, to x 56:
@@ -351,7 +347,7 @@ static void draw_splash(void)
             cv_rect(31 + (int32_t)i * 4, 34 - 2 - (int32_t)i * 2, 3, 4 + (int32_t)i * 2,
                     i < c ? (c >= 5u ? C_RED : c >= 4u ? C_AMB : C_HI) : C_DIM);
     }
-    cv_text(120 - text_w(&FONT_M, name) / 2, 86, &FONT_M, name, C_HI);
+    cv_mid(120, 86, &FONT_M, name, C_HI);
     draw_wrapped(engine_desc(e), 10, 111, 220, 2u, 1, C_GRAY);
 }
 

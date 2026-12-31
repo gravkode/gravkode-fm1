@@ -1,0 +1,61 @@
+# (1.16) What a note leaves behind as it is let go. Its pressure: until 1.15 the next note of the same pitch began with it,
+# the filter open. And the arp turned on over a key held, its pitch pressed on another key: the first note stayed on.
+# tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/let_go.txt terykons/build/host
+wait 600
+midi 90 40 64
+wait 30
+midi A0 40 7F
+wait 30
+expect pressure 127
+midi 80 40 00
+wait 50
+midi 90 40 64
+wait 100
+expect pressure 0
+midi 80 40 00
+wait 300
+# the same with the sustain pedal: let go as the pedal is
+midi 90 40 64
+midi A0 40 50
+wait 30
+expect pressure 80
+midi B0 40 7F
+midi 80 40 00
+wait 30
+expect pressure 80
+midi B0 40 00
+wait 50
+midi 90 40 64
+wait 30
+expect pressure 0
+midi 80 40 00
+wait 300
+# S1's note held, then the arp turned on, its RATE slow; the same pitch by another key, an octave up; all let go
+tap LFO
+wait 50
+key 17 down 100 0
+wait 200
+tap ARP
+wait 30
+turn K1 1 20
+wait 50
+turn K2 6 50
+wait 30
+expect arp_mode 1
+tap LFO
+wait 30
+key 12 down 100 0
+wait 100
+tap OCT+
+wait 100
+key 5 down 100 0
+wait 200
+key 17 up
+wait 100
+key 5 up
+wait 100
+key 12 up
+wait 8000
+expect arp_held 0
+expect held_tracks 0

@@ -54,7 +54,8 @@
     hits.textContent = ''; said.textContent = '';
     if (!text) return;
     load().then(function () {
-      if (!index || q.value.trim() !== text) return;
+      if (q.value.trim() !== text) return;
+      if (!index) { said.textContent = form.dataset.fail; return; }
       var found = find(text), st = words(text).map(stem);
       said.textContent = found.length ? form.dataset.said.replace('{n}', found.length) : form.dataset.none;
       found.forEach(function (r) {
@@ -69,5 +70,5 @@
   q.addEventListener('input', function () { clearTimeout(t); t = setTimeout(show, 160); });
   form.addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(t); show(); });
   var m = /[?&]q=([^&]*)/.exec(location.search);
-  if (m) { q.value = decodeURIComponent(m[1].replace(/\+/g, ' ')); show(); }
+  if (m) { m = m[1].replace(/\+/g, ' '); try { m = decodeURIComponent(m); } catch (e) { /* (a lone %: as it is) */ } q.value = m; show(); }
 })();

@@ -35,6 +35,7 @@ It is nearly always one of three things: another track is selected, step mode is
 | No room for a factory song | `NEEDS` says how many more empty patterns it wants. Clear those you do not need: [[HOME+REC]] |
 | I want to start from nothing | [[HOME]], and [[REC]] held for a second: the steps, the sounds and the mixer of this pattern as on a new FM-1. One track: [[SEQ]] with [[REC]] held |
 | `DEMOS NOT HERE: INSTALL AGAIN` | The update was cut off at its very end, before the factory music was written. Everything else works. Install the same version once more |
+| `SOUNDS NOT HERE: INSTALL AGAIN` when switching on | The same, but the factory sounds, the pictures on [[HOME]], the banks of `6-OP FM` or the words of `SPEECH` are missing. Install the same version once more |
 | The demos sound as in the old version | An update does not change them by itself. `DEMOS`, [[K3]], with the sequencer stopped |
 | The chain is gone | One pattern picked by hand ends it |
 | Cleared by mistake | [[HOME+SEQ]] at once, before the next change |

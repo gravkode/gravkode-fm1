@@ -27,6 +27,7 @@
 // 808 and synthetic bass drum generators.
 
 #include "plaits/dsp/engine/bass_drum_engine.h"
+#include "dsp/drum_models.h"
 
 #include <algorithm>
 
@@ -63,35 +64,18 @@ void BassDrumEngine::Render(
   
   const bool sustain = parameters.trigger & TRIGGER_UNPATCHED;
   
-  analog_bass_drum_.Render(
-      sustain,
-      parameters.trigger & TRIGGER_RISING_EDGE,
-      parameters.accent,
-      f0,
-      parameters.timbre,
-      parameters.morph,
-      attack_fm_amount,
-      self_fm_amount,
-      out,
-      size);
-
-  overdrive_.Process(
-      0.5f + 0.5f * drive,
-      out,
-      size);
-
-  synthetic_bass_drum_.Render(
-      sustain,
-      parameters.trigger & TRIGGER_RISING_EDGE,
-      parameters.accent,
-      f0,
+  const bool trigger = parameters.trigger & TRIGGER_RISING_EDGE;
+  const grav::Hit one = { sustain, trigger, parameters.accent, f0, parameters.timbre, parameters.morph,
+                          attack_fm_amount, self_fm_amount, 0.0f };
+  PLAT_FAR(grav::KickAnalog)(&analog_bass_drum_, &one, out, size);
+  PLAT_FAR(grav::Drive)(&overdrive_, 0.5f + 0.5f * drive, out, size);
+  const grav::Hit two = { sustain, trigger, parameters.accent, f0,
       GravExtra(parameters, 3, parameters.timbre),
       GravExtra(parameters, 4, parameters.morph),
       GravExtra(parameters, 5, sustain ? parameters.harmonics : 0.4f - 0.25f * parameters.morph * parameters.morph),
       GravExtra(parameters, 6, min(parameters.harmonics * 2.0f, 1.0f)),
-      GravExtra(parameters, 7, max(parameters.harmonics * 2.0f - 1.0f, 0.0f)),
-      aux,
-      size);
+      GravExtra(parameters, 7, max(parameters.harmonics * 2.0f - 1.0f, 0.0f)) };
+  PLAT_FAR(grav::KickDigital)(&synthetic_bass_drum_, &two, aux, size);
 }
 
 }  // namespace plaits

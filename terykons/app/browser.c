@@ -13,12 +13,12 @@
 static struct {
     uint8_t open, track, tab, at, shown;     /* (at, shown: its sound's place in its kind, and how many) */
     uint8_t step;                            /* a step held: its sound chosen (SEQ_LK_SOUND), not the track's */
+    uint8_t kept;                            /* (1.16) a sound chosen: the one before it is in undo_snd (HOME + SEQ) */
     uint8_t full;                            /* (no room for one more step's sound: said in its foot) */
     uint16_t list[PB_MAX + 1u];              /* engine << 8 | id (PB_OWN: the track's own sound, a step's first) */
     uint16_t n;
     int16_t sel, from;                       /* the one playing; the one PRESET chose last, or it opened on */
     uint32_t until;
-    track_sound_t was;                       /* the sound as it opened (HOME + SEQ) */
 } pb;
 #define PB_OWN 0xFFFFu
 
@@ -46,6 +46,7 @@ static void pb_open(void)
 {
     const uint32_t t = track_sel, drum = SYNTH_IS_DRUM(t), e = *track_engine(t);
     preset_t p;
+    ui.tracks_until = ui.patterns_until = 0;   /* (the track's card, the patterns' panel: the list in their place) */
     pb.n = 0;
     pb.step = pb.full = 0;
     pb.track = (uint8_t)t;
@@ -73,7 +74,7 @@ static void pb_open(void)
     }
     pb.from = pb.sel;
     pb.tab = (uint8_t)pb_tab(pb.sel);
-    sound_keep(t, &pb.was);
+    pb.kept = 0;
     pb.open = pb.n > 0;
 }
 
@@ -167,11 +168,14 @@ static void step_sound_set(int32_t i)        /* the steps held: sound i of the b
     ui.redraw = 1;
 }
 
-static void pb_apply(int32_t i)              /* the track's sound: browser's i, the one it opened on kept for UNDO */
+static void pb_apply(int32_t i)              /* the track's sound: browser's i, the one before the first kept for UNDO */
 {
-    undo_snd = pb.was;
-    undo_sound = 1;
-    undo_done = 0;
+    if (undo_room()) {
+        if (!pb.kept)
+            sound_keep(pb.track, &undo_snd);
+        pb.kept = undo_sound = 1;
+        undo_done = 0;
+    }
     preset_apply(pb.track, pb_engine(i), pb_id(i));
 }
 

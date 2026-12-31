@@ -145,8 +145,9 @@
     }
     links.forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); history.replaceState(null, '', '#' + a.dataset.b); show(a.dataset.b, true); }); });
     b.addEventListener('click', function () { whole = !whole; show(at); });
-    addEventListener('hashchange', function () { show(location.hash.slice(1), true); });
-    show(location.hash.slice(1), location.hash.length > 1 && !!document.getElementById(location.hash.slice(1)) && parts.indexOf(document.getElementById(location.hash.slice(1))) >= 0);
+    function mine() { return parts.indexOf(document.getElementById(location.hash.slice(1))) >= 0; }      /* (not #main, the way past the header) */
+    addEventListener('hashchange', function () { if (mine()) show(location.hash.slice(1), true); });
+    show(location.hash.slice(1), mine());
   });
 
   /* the demos on the front page: one at a time, nothing fetched before the first press */
@@ -160,7 +161,7 @@
         if (!a) { a = new Audio(); a.preload = 'none'; a.addEventListener('ended', stop); a.addEventListener('error', stop); }
         a.src = b.dataset.audio;
         on = b; b.setAttribute('aria-pressed', 'true');
-        a.play().catch(stop);
+        a.play().catch(function (e) { if (e.name !== 'AbortError') stop(); });      /* (aborted: another one pressed meanwhile, its own now) */
       });
     });
   })();

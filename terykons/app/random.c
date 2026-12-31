@@ -40,15 +40,30 @@ static int vary_begin(uint32_t what)
         return 1;
     uint32_t f = plat_lock();
     undo_keep();
+    rnd.pattern = seq.pattern;
+    rnd.edits = seq.edits;
     plat_unlock(f);
     memset(rnd.amount, 0, sizeof rnd.amount);
     memset(rnd.eu, 0, sizeof rnd.eu);
     rnd.eu[EU_STEPS] = (uint8_t)euclid_steps0();
     rnd.on = (uint8_t)what;
     rnd.track = (uint8_t)track_sel;
-    rnd.pattern = seq.pattern;
-    rnd.edits = seq.edits;
     return 1;
+}
+
+/* the track from as it was kept, first: the pattern is unsaved then, so no other comes in between. 1: LOCKS FULL; -1
+ * (1.16): another has come in since vary_begin looked: it is left alone */
+static int vary_put(uint32_t t)
+{
+    int full = -1;
+    const uint32_t f = plat_lock();
+    if (rnd.pattern == seq.pattern) {
+        full = seq_track_put(&seq.pat, t, &undo_pat, t) != 0;
+        seq.edits++;
+        undo_done = undo_sound = 0;
+    }
+    plat_unlock(f);
+    return full;
 }
 
 static uint32_t random_amount(uint32_t i) { return random_on() ? rnd.amount[i % 3u] : 0u; }
@@ -93,15 +108,12 @@ static void random_apply(void)               /* the track from as it was kept, b
     const seq_track_t *src = &undo_pat.track[t];
     uint8_t on[SEQ_STEPS];
     uint32_t n = 0;
-    int full = 0;
     for (uint32_t i = 0; i < len; i++)
         if (src->step[i].on)
             on[n++] = (uint8_t)i;
-    uint32_t f = plat_lock();
-    full |= seq_track_put(&seq.pat, t, &undo_pat, t) != 0;
-    seq.edits++;                             /* (first: unsaved, no switch to another pattern comes between) */
-    undo_done = undo_sound = 0;
-    plat_unlock(f);
+    int full = vary_put(t);
+    if (full < 0)
+        return;
     for (uint32_t i = 0; i < len; i++) {     /* (a step at a time: the interrupts held off a moment each) */
         seq_step_t st = src->step[i];
         const uint32_t own = seq_lock_mask(&undo_pat, t, i, 0);
@@ -115,7 +127,7 @@ static void random_apply(void)               /* the track from as it was kept, b
         } else if (!drum && random_of(i, 0) % 100u < rnd.amount[0])
             random_notes(i, &st, src, on, n);
         st.vel = (uint8_t)clamp((int32_t)st.vel + random_by(i, 3, rnd.amount[1], 64), 1, 127);
-        f = plat_lock();
+        const uint32_t f = plat_lock();
         seq.pat.track[t].step[i] = st;
         if (rnd.amount[2] && !(own >> SEQ_LK_SOUND & 1u))   /* (a step with a sound of its own: that one's) */
             for (uint32_t k = 0; k < 3u - drum; k++) {
@@ -222,13 +234,11 @@ static void euclid_apply(void)
         if (euclid_place(i))
             to[i].vel = (uint8_t)(1u + (to[i].vel - 1u) * (125u - rnd.eu[EU_ACCENT]) / 125u);
     }
-    uint32_t f = plat_lock();
-    const int full = seq_track_put(&seq.pat, t, &undo_pat, t) != 0;
-    seq.edits++;                             /* (unsaved: no switch to another pattern comes between) */
-    undo_done = undo_sound = 0;
-    plat_unlock(f);
+    const int full = vary_put(t);
+    if (full < 0)
+        return;
     for (uint32_t i = 0; i < len; i++) {     /* (a step at a time: the interrupts held off a moment each) */
-        f = plat_lock();
+        const uint32_t f = plat_lock();
         seq.pat.track[t].step[i] = to[i];
         if (src->step[i].on && !to[i].on)
             seq_lock_clear(&seq.pat, t, i);

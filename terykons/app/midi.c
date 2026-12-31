@@ -125,6 +125,21 @@ static inline __attribute__((always_inline)) float midi_pressure(uint32_t t)
     return (float)p * (1.0f / 127.0f);
 }
 
+/* a key's note, or one in from MIDI, let go on track t (audio interrupt). (1.16) Its pressure goes with it: the next note
+ * of the same pitch began with it, its filter open. And one the arp has, sounding by itself since before the arp was on
+ * (the same pitch pressed again): the synth's too, or it stayed on */
+static void note_let_go(uint32_t t, uint32_t note)
+{
+    if (t < SYNTH_S_TRACKS) {
+        const synth_track_t *k = &synth.track[t];
+        for (uint32_t i = k->first; i < k->first + k->count && i < SYNTH_POLY_VOICES; i++)
+            if (midi_prs_voice[i] >> 8 == note)
+                midi_prs_voice[i] = 0;
+    }
+    if (!seq_arp_note(&seq, t, (uint8_t)note, 0) || !seq_sounds(&seq, t, (uint8_t)note))
+        track_note_off(t, (int32_t)note);
+}
+
 /* the notes in held (audio interrupt): where each went, so its note-off goes there too, whatever IN, a channel or the
  * track selected became meanwhile; bit 8 of to (MIDI_HELD_REC): recorded (into the track selected then); (0.76) bit
  * 9 (MIDI_HELD_SUS): let go, the sustain pedal holding it; (1.6.1) midi_held_ch: the channel | the port it came by << 4 */
@@ -166,15 +181,20 @@ static uint32_t midi_held_take(uint32_t ch, uint32_t note)
     return to | (to >> track_sel & 1u ? MIDI_HELD_REC : 0u);
 }
 
-static void midi_let_go(uint32_t i)          /* the note held at i (audio interrupt) */
+static void midi_note_off(uint32_t to, uint32_t note)   /* on the tracks of to, and recorded (audio interrupt) */
 {
-    const uint32_t to = midi_held_to[i], note = midi_held_note[i];
-    midi_held_to[i] = 0;
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
-        if (to >> t & 1u && !seq_arp_note(&seq, t, (uint8_t)note, 0))
-            track_note_off(t, (int32_t)note);
+        if (to >> t & 1u)
+            note_let_go(t, note);
     if (to & MIDI_HELD_REC)
         rec_midi_put(note, 0);
+}
+
+static void midi_let_go(uint32_t i)          /* the note held at i (audio interrupt) */
+{
+    const uint32_t to = midi_held_to[i];
+    midi_held_to[i] = 0;
+    midi_note_off(to, midi_held_note[i]);
 }
 
 /* (0.76) channel ch's notes held let go (audio interrupt): those the sustain pedal holds, or (all) every one */
@@ -274,21 +294,11 @@ static void midi_in(void)                    /* audio interrupt: the packets tha
                 if (midi_held_to[i] & MIDI_HELD_REC)
                     rec_midi_put(d1, 0);
                 midi_held_to[i] = (uint16_t)((midi_held_to[i] & ~MIDI_HELD_REC) | MIDI_HELD_SUS);
-            } else {                         /* (not kept: let go now) */
-                const uint32_t to = midi_held_take(ch, d1);
-                for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
-                    if (to >> t & 1u && !seq_arp_note(&seq, t, (uint8_t)d1, 0))
-                        track_note_off(t, (int32_t)d1);
-            }
+            } else                           /* (not kept: let go now) */
+                midi_note_off(midi_held_take(ch, d1), d1);
         }
-        else if ((st & 0xF0u) == 0x80u || (st & 0xF0u) == 0x90u) {
-            const uint32_t to = midi_held_take(ch, d1);
-            for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
-                if (to >> t & 1u && !seq_arp_note(&seq, t, (uint8_t)d1, 0))
-                    track_note_off(t, (int32_t)d1);
-            if (to & MIDI_HELD_REC)
-                rec_midi_put(d1, 0);
-        }
+        else if ((st & 0xF0u) == 0x80u || (st & 0xF0u) == 0x90u)
+            midi_note_off(midi_held_take(ch, d1), d1);
         else if (st == 0xF8u || st == 0xFAu || st == 0xFBu || st == 0xFCu) {   /* clock, start, continue, stop: the
                                                                               * sequencer follows them (CLOCK IN) */
             if (!clock_in() || seq.lk)       /* (1.6: Link leads) */

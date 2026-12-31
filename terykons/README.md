@@ -29,7 +29,8 @@ the manual, [docs/MANUAL.md](docs/MANUAL.md) (in Ukrainian [docs/MANUAL.uk.md](d
 | `words.tsv` | The screen reader's words |
 | `tests/` | `run_all.py` runs everything that needs no FM-1. The simulator's scripts (`*.txt`): what each checks is in its first lines; `screens.txt` and `icon_sheet.txt` make the manual's and the README's pictures. `seq_test.c` (the sequencer) and `bank_test.c` (the patterns' bank on a flash of its own: a save cut short, damage, wear), `presets_test.c`, `bus_test.c` (GLUE and EQ), `ble_rec_test.c` (Bluetooth's record), `dual_core_test.cpp` (the sound the same to the bit on one core and on two), each with its `run_*_test.py`; `companion_test.py` (the companion's files against `terykons_host --serve`); `migrate/` (`run_migrate_test.py`: flash images that 0.45.0 to 1.3.0 wrote, read as they read them; `make_images.py` makes them again from the tags). `live_audio.py`: LIVE's DJ filter on the mix and not on the tracks' inputs. By hand: `ram_audio.py`, `tone_check.py` and `transitions.py` (two builds compared), `sound_audit.py` (the factory sounds' levels); on the FM-1 `hardware_dual_core.py`, `hardware_env.py` |
 | `docs/` | The manual, in English and Ukrainian (MANUAL.md, MANUAL.uk.md; the site shows both, manual/ and manual/uk/), and its pictures (`docs/img/compose.py` makes the README's from them; `docs/img/panel.py` draws the labelled panel, panel.png and panel.uk.png) |
-| `site/index.html` | The site's front page, as it is (`make_site.py` takes it over `site/landing.md`, the Markdown one): the logo the FM-1's power-on, the hero HOME's scene drawn live in AMBER MONO (snowing from the 10th of December to the 15th of January; `?snow=1` / `?snow=0` to see it or not), its sprites put in by `site/gen_site_sprites.py` from `ui/scene_sprites.h` |
+| `site/` | The site in six languages: [site/README.md](site/README.md). `site/build.py` makes it, `site/publish.sh` puts it on the internet |
+| `tools/` | `pack_three.py` (the factory banks packed), `pack_beside.py` (what lies in the flash beside the image), `ir_same.py` (a step of the device build: small helpers that the RAM code calls are made part of it) |
 
 ## Build, test, install
 
@@ -54,7 +55,8 @@ Python with Pillow (the fonts).
 
     python3 base/tools/build.py terykons --release 0.52.0    # terykons/build/terykons-0.52.0.fwsc, identity FM-1_879005200
     python3 base/tools/build.py terykons --web
-    python3 base/tools/make_site.py terykons terykons/build/terykons-0.52.0.fwsc 0.52.0 terykons/build/site
+    sh terykons/site/publish.sh 0.52.0 terykons/build/terykons-0.52.0.fwsc   # built and checked, terykons/build/site-new; YES after it publishes
+    node terykons/tests/install_page_test.mjs terykons/build/site-new        # its install page in Chrome, against a stand-in FM-1
 
 The firmware hubs (0.74): the repository's root holds `fmhub.json`, the card The Firmware Hub reads from the default
 branch (its `what` in English, at most 300 characters; `image` the 240 × 240 `terykons/docs/img/card.png`, retaken
@@ -101,9 +103,10 @@ on a Mac, every frame is checked (lost, repeated or changed on the way):
 - (1.8) The factory music is not in the image: `music/pack.py region` makes 24 KB of it, the package's `extras` put it at
   `0xF1000..0xF7000` (`app/demos.c` `factory_music`, checked by its CRC). The simulator and the browser have it compiled in
   (`app/factory_bits.h`); `tests/music_flash_test.py` reads it as an FM-1 does.
-- (1.10) Nor are the 6-OP FM engines' three banks (12 KB, `0x93000..0x96000`) and the factory banks with HOME's pictures
-  (12 KB, `0xF7000..0xFA000`): `tools/pack_beside.py` makes both regions and `app/beside_packed.h`, their places and CRCs
-  (`write` after a change to `presets/three_packed.h`, `ui/scene_sprites.h` or the banks; `check`), `app/beside.c` finds them.
+- (1.10) Nor are the 6-OP FM engines' three banks (`0x93000..0x97000`) and the factory banks with HOME's pictures
+  (`0xF7000..0xFC000`), with SPEECH's six banks of words after them where they fit (1.11 one, 1.16 all):
+  `tools/pack_beside.py` makes both regions and `app/beside_packed.h`, their places and CRCs (`write` after a change to
+  `presets/three_packed.h`, `ui/scene_sprites.h` or the banks; `check`), `app/beside.c` finds them. 31 bytes are left over.
 - (1.10) Bluetooth audio out: `bt_audio = true`, `bt_audio_mem = "app"`, on fm1-base's own stack. About 39 KB of the image.
   25,696 B of its RAM is the end of ECHO's line, lent while it is on (`grav_fx_echo_lend`, `plat_bta_mem`): the packets' queue,
   the receptions' ring, the SBC encoder's memory and the radio engine's table, which alone stays the radio's until the power goes
@@ -123,7 +126,7 @@ on a Mac, every frame is checked (lost, repeated or changed on the way):
 - Ableton Link (1.6): `wifi`, `wifi_stack = "own"`, `link`, `wifi_ap`, `usb_net`; the protocol is base/link/ (GPL-3.0-only: so
   is the firmware as a whole). About 46 KB of the image and 14 KB of RAM, paid for by `boot_pack` (the RAM code and `.data`
   LZMA-packed), `unity_opt = "z"` (the app for size; the DSP stays -O2) and, from 1.6 to 1.9, an app slot up to 0x97000.
-  Since 1.9.1 the slot is the ordinary one, up to 0x93000: Skiff and FMini-1 take no other (`tests/package_test.py`). `pool_spare = 6144`: 6 KB
+  Since 1.9.1 the slot is the ordinary one, up to 0x93000: Skiff and FMini-1 take no other (`tests/package_test.py`). `pool_spare = 4096`: 4 KB
   kept free, not the usual 8. Its record (LINK, OVER, the networks) is in two sectors at `0xEF000`, 512-byte slots with a CRC;
   older versions never read it. The main loop reads and answers its packets, so a long frame gives it turns
   (`link_yield`: between a frame's strips and HOME's terricons; without them HOME answered a ping after 2 s, not 10 ms).

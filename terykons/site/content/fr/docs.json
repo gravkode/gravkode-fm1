@@ -9,6 +9,7 @@
  "search_t": "La recherche se fait dans ton navigateur. Tape les mots de l'écran tels quels : `GLUE`, `RATCHET`, `BASE ABS`.",
  "found": "Trouvés : {n}",
  "none": "Rien trouvé. Essaie un mot plus court ou un nom vu à l'écran.",
+ "fail": "La recherche ne s'est pas chargée. Vérifie la connexion et essaie encore.",
  "pdf_h": "Des PDF à emporter",
  "pdf_t": "Pour imprimer, et pour les endroits sans Internet. Les liens à l'intérieur marchent.",
  "pdf_none": "Les PDF de cette version sont encore en préparation. Les chapitres ci-dessous se lisent déjà.",

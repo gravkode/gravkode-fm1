@@ -2,10 +2,10 @@
  * rest neither part runs: the mix goes by, sample for sample. */
 volatile float grav_glue_db;
 
-float grav_bus_attack(uint32_t v) { return 0.1f * fm_exp2f(0.08228819f * (float)v); }             /* 300^(v/100) */
-float grav_bus_release(uint32_t v) { return v >= BUS_AUTO ? 0.0f : 100.0f * fm_exp2f(0.0362117f * (float)v); }
+__attribute__((minsize)) float grav_bus_attack(uint32_t v) { return 0.1f * fm_exp2f(0.08228819f * (float)v); }             /* 300^(v/100) */
+__attribute__((minsize)) float grav_bus_release(uint32_t v) { return v >= BUS_AUTO ? 0.0f : 100.0f * fm_exp2f(0.0362117f * (float)v); }
                                                                                                     /* 12^(v/99) */
-float grav_bus_freq(uint32_t v) { return 200.0f * fm_exp2f(0.04643856f * (float)v); }              /* 25^(v/100) */
+__attribute__((minsize)) float grav_bus_freq(uint32_t v) { return 200.0f * fm_exp2f(0.04643856f * (float)v); }              /* 25^(v/100) */
 
 /* GLUE. One gain for both sides, from the louder of them: a peak every GLUE_STEP samples with the lows held back (a
  * kick does not duck the whole mix), a soft knee, the level followed up by ATTACK and down by RELEASE in decibels,
@@ -68,7 +68,7 @@ static PLAT_RAM_CODE __attribute__((noinline)) void glue_run(const grav_bus_t *b
             low1 += 0.0114f * (r[i] - low1);
             peak = fm_maxf(peak, fm_maxf(fm_fabsf(l[i] - low0), fm_fabsf(r[i] - low1)));
         }
-        const float heard = fm_maxf(6.0206f * fm_log2f(peak), floor);
+        const float heard = fm_maxf(6.0206f * ram_log2(peak), floor);
         if (heard >= level) {
             level += (heard - level) * glue.attack;
             glue.hold = GLUE_HOLD;
@@ -84,7 +84,7 @@ static PLAT_RAM_CODE __attribute__((noinline)) void glue_run(const grav_bus_t *b
         }
         const float take = slope * glue_curve(at - threshold);
         most = fm_maxf(most, take);
-        const float next = 1.0f + glue.mix * (fm_db2lin(makeup - take) - 1.0f);
+        const float next = 1.0f + glue.mix * (ram_exp2((makeup - take) * 0.166096405f) - 1.0f);
         const float dg = (next - g) / (float)n;
         for (; j < end; ++j) {
             g += dg;
@@ -111,7 +111,7 @@ static struct {
 } eq[3];
 
 /* band k at gain dB, its frequency as tan(pi f / 44100): g, damping and what is mixed of the input, band and low */
-static float eq_shape(uint32_t k, float db, float t, float *q, float m[3])
+__attribute__((minsize)) static float eq_shape(uint32_t k, float db, float t, float *q, float m[3])
 {
     const float a = fm_exp2f(db * 0.0830482f), a2 = a * a;   /* 10^(dB / 40) */
     if (k == 1u) {
@@ -129,12 +129,12 @@ static float eq_shape(uint32_t k, float db, float t, float *q, float m[3])
     return k ? t * root : t / root;
 }
 
-static float eq_tan(uint32_t k, uint32_t freq)
+__attribute__((minsize)) static float eq_tan(uint32_t k, uint32_t freq)
 {
     return fm_tanf((k == 0u ? EQ_LOW_HZ : k == 2u ? EQ_HIGH_HZ : grav_bus_freq(freq)) * (3.14159265f / 44100.0f));
 }
 
-float grav_bus_response(const grav_bus_t *b, float hz)
+__attribute__((minsize)) float grav_bus_response(const grav_bus_t *b, float hz)
 {
     const float at = fm_tanf(hz * (3.14159265f / 44100.0f));
     float power = 1.0f;
@@ -198,7 +198,7 @@ static void bus_reset(void)
 }
 
 /* (1.8) what a turned knob asks for, in the flash: bus_run is part of the effect's chunk, in RAM */
-static __attribute__((noinline)) void glue_set(const grav_bus_t *b)
+static __attribute__((noinline, minsize)) void glue_set(const grav_bus_t *b)
 {
     const float release = grav_bus_release(b->release);
     glue.attack = glue_share(grav_bus_attack(b->attack));
@@ -207,7 +207,7 @@ static __attribute__((noinline)) void glue_set(const grav_bus_t *b)
     glue.knob[1] = b->release;
 }
 
-static __attribute__((noinline)) void eq_set(uint32_t k, float to, float hz)   /* a chunk's way to the knobs */
+static __attribute__((noinline, minsize)) void eq_set(uint32_t k, float to, float hz)   /* a chunk's way to the knobs */
 {
     const float from = eq[k].gain;
     if (from == 0.0f) {                      /* (from flat: its own state, nothing of it heard yet) */

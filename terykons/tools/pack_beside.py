@@ -5,8 +5,8 @@
 the package carries it (fm1.toml extras) for the update loader to write. Two regions, each checked by its CRC at power-on
 (app/beside.c):
     fm      0x93000   the 6-OP FM engines' three banks of 32 patches (vendor/plaits/resources.cc syx_bank_0..2)
-    sounds  0xF7000   the factory banks as packed (presets/three_packed.h), then HOME's pictures (ui/scene_sprites.h),
-                      then SPEECH's bank of a synth's words (vendor/plaits, lpc_speech_synth_words.cc bank_4)
+    sounds  0xF7000   the factory banks as packed (presets/three_packed.h), then HOME's pictures (ui/scene_sprites.h)
+and after them, wherever they fit, SPEECH's banks of words (vendor/plaits, lpc_speech_synth_words.cc bank_0..5; WORDS).
 The simulator and the browser have them compiled in.
     python3 terykons/tools/pack_beside.py write           app/beside_packed.h: where, how long, their CRC-32
     python3 terykons/tools/pack_beside.py check           that file is what the sources give now
@@ -20,6 +20,7 @@ APP = Path(__file__).resolve().parents[1]
 OUT = APP / "app" / "beside_packed.h"
 SECTOR = 0x1000
 PLACES = {"fm": (0x93000, 0x97000), "sounds": (0xF7000, 0xFC000)}   # (plat.h PLAT_XDATA0, the end of PLAT_XDATA1)
+WORDS = {"fm": (2, 3), "sounds": (4, 0, 1, 5)}   # (1.16) which banks of words each region ends with: 20 and 11 bytes left over
 
 
 def array(path, name):
@@ -38,8 +39,12 @@ def parts():
         raise SystemExit("pack_beside: a 6-OP bank is 32 patches of 128 bytes")
     three = array("presets/three_packed.h", "THREE_BLOB")
     art = array("ui/scene_sprites.h", "SCENE_ART")
-    words = array("vendor/plaits/dsp/speech/lpc_speech_synth_words.cc", "bank_4")
-    return {"fm": b"".join(fm), "sounds": three + art + words}, len(three), len(art)
+    data, at = {"fm": b"".join(fm), "sounds": three + art}, {}
+    for name, banks in WORDS.items():
+        for i in banks:
+            at[i] = len(data[name])
+            data[name] += array("vendor/plaits/dsp/speech/lpc_speech_synth_words.cc", f"bank_{i}")
+    return data, len(three), len(art), [at[i] for i in range(len(at))]
 
 
 def region(data, pad):
@@ -63,7 +68,7 @@ def placed(name, data):
 
 
 def text():
-    data, three, art = parts()
+    data, three, art, words = parts()
     out = ["/* Written by tools/pack_beside.py: do not edit. What lies in the flash beside the image (app/beside.c) */"]
     for name, d in data.items():
         n = name.upper()
@@ -71,7 +76,8 @@ def text():
                 f"#define BESIDE_{n}_LEN {len(d)}u", f"#define BESIDE_{n}_CRC 0x{zlib.crc32(d):08X}u"]
     out += [f"#define BESIDE_ART_AT {three}u              /* in the sounds' region: HOME's pictures, after the factory banks */",
             f"#define BESIDE_ART_LEN {art}u",
-            f"#define BESIDE_WORDS_AT {three + art}u           /* and SPEECH's bank of a synth's words after them */"]
+            f"#define BESIDE_WORDS_AT {{{', '.join(f'{w}u' for w in words)}}}   /* SPEECH's banks of words, each in its region: */",
+            f"#define BESIDE_WORDS_FM 0x{sum(1 << i for i in WORDS['fm']):02X}u             /* these (a bit each) in the FM banks', the rest in the sounds' */"]
     return "\n".join(out) + "\n"
 
 

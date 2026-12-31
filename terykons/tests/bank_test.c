@@ -97,6 +97,15 @@ int main(void)
     CHECK(bank_pattern(&b, 3)->swing == 62, "the copy before");
     tidy(&b);
 
+    /* (1.16) the pattern changed while it was written: not taken, the copy before stays; the next save takes it */
+    CHECK(bank_begin(&b, 3) == 0 && bank_step(&b, &q, 5u) == 0, "a save begun");
+    b.w_moved = 1;
+    CHECK(bank_step(&b, &q, 99u) == 1 && !bank_busy(&b) && bank_pattern(&b, 3)->swing == 62, "changed meanwhile: the copy before");
+    bank_init(&b);
+    CHECK(bank_pattern(&b, 3)->swing == 62, "after power-on too");
+    CHECK(bank_begin(&b, 3) == 0 && !b.w_moved && bank_step(&b, &p, 99u) == 1 && bank_pattern(&b, 3)->swing == p.swing, "the next save");
+    tidy(&b);
+
     /* a damaged copy (a bit of its steps lost): not taken; the pattern empty */
     {
         const uint32_t at = (uint32_t)((const uint8_t *)bank_pattern(&b, 3) - flash) + 1000u;

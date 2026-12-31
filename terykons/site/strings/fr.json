@@ -62,7 +62,6 @@
   "also": "Cette page existe aussi en français.",
   "also_open": "Lire en français",
   "also_stay": "Rester ici",
-  "nolang": "Cette page n'est pas encore en français.",
   "crumbs": "Tu es ici",
   "on_page": "Sur cette page",
   "more": "En savoir plus",
@@ -85,7 +84,6 @@
   "range": "Plage",
   "default": "Par défaut",
   "test": "Données de test",
-  "copy_link": "Lien vers cette section",
   "error404": "Ici, rien que de la roche",
   "error404_t": "Cette page n'existe pas : l'adresse contient une faute, ou la page a été ensevelie. Voici le chemin du retour.",
   "error404_b": "Vers l'accueil"

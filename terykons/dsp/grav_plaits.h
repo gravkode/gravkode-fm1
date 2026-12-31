@@ -79,10 +79,10 @@ int grav_plaits_has_big(uint32_t voice);   /* it plays a big engine */
 /* At zero outer amplitude, discard a six-op voice's held gate/FIFO before it sleeps. Joined worker only. */
 void grav_plaits_reset_voice(uint32_t voice);
 int grav_plaits_pending(uint32_t voice);
-/* aux may be null if only the blended output is needed. Any positive span length, including fragments at event boundaries. The engine's
- * 12-sample blocks through the voice's FIFO; 1 when the engine shaped them with an envelope of its own (a drum, the
- * a spoken word: Terykons' envelope leaves them, as Plaits' low-pass gate does). The six-op FM banks keep
- * their DX operator envelopes but return 0 so the app's ENV also controls their final amplitude. */
+/* aux may be null if only the blended output is needed. size: any positive length, a fragment at an event's boundary
+ * too; the engine's 12-sample blocks go through the voice's FIFO. 1 when the engine shaped them with an envelope of its
+ * own (a drum, a spoken word: Terykons' envelope leaves them, as Plaits' low-pass gate does). The six-op FM banks keep
+ * their DX operator envelopes but return 0, so the app's ENV also controls their final amplitude. */
 int grav_plaits_render(uint32_t voice, const grav_plaits_params_t *p, float *out, float *aux, uint32_t size);
 
 const char *grav_engine_name(uint32_t engine);           /* on the screen: 10 characters at most */
@@ -99,7 +99,8 @@ uint32_t grav_engine_at(int drum, uint32_t i);
 uint32_t grav_engine_rank(int drum, uint32_t engine);
 uint32_t grav_plaits_ram_used(uint32_t voice);   /* bytes of a voice's RAM its engine's Init took */
 void grav_fm_patch(uint32_t engine, uint32_t harmonics, uint8_t raw[GRAV_CONTROL_BYTES]);
-void grav_words_at(const uint8_t *bank);   /* (1.11) SPEECH's bank of a synth's words, 4,802 bytes; 0: not there */
+#define GRAV_WORD_BANKS 6u
+void grav_words_at(uint32_t bank, const uint8_t *words);   /* (1.11, 1.16 all) SPEECH's banks of words; 0: not there */
 void grav_fm_at(const uint8_t *banks);   /* (1.10) the 6-op FM's three banks, 3 x 4,096 bytes; 0: not there */
 void grav_fm_patch_name(uint32_t engine, uint32_t harmonics, char name[11]);   /* (0.62) */
 extern const float *const grav_sine;      /* (1.12) a sine, 512 steps a turn and a quarter more (the pictures' too) */

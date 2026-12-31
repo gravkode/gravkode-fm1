@@ -1,4 +1,4 @@
-/* cc -std=c99 -I. -I../base/include tests/voice_choice.c synth/{synth,envelope}.c -o build/voice_choice */
+/* Built and run by run_voice_test.py */
 #include <assert.h>
 #include "synth/synth.h"
 

@@ -8,17 +8,31 @@
 #define C_RED RGB(240, 55, 45)               /* REC, MUTE, OFF, a fault: the one red, whatever the theme */
 #define LIVE_MIDI 8u                         /* MIDI in's notes held at once while recording live */
 #define LIVE_SLOTS (NKEYS + LIVE_MIDI)
+#ifdef PLAT_HOST                             /* (1.16) what the tests ask for, and nothing on the FM-1 reads: the simulator's */
+#define FOR_TESTS(x) x
+static struct {
+    uint8_t vel[NKEYS];                  /* each key's last velocity */
+    int32_t turns[NE];                   /* detents since boot, per encoder */
+    uint32_t grid_alone_at;              /* when the strip was last drawn alone */
+    uint32_t band_frames, drawn_at;      /* the bottom band's drawn alone; the whole screen's last */
+    uint32_t live_frames;                /* the living icon's frames drawn */
+    uint32_t lit_btn, mid_btn;           /* the buttons lit, half lit, as lights() left them */
+    uint8_t level_heard;                 /* the tracks that sounded since a test last asked (a bit each) */
+    uint32_t autosaves;                  /* the settings saved by themselves since power-on */
+} seen;
+#else
+#define FOR_TESTS(x)
+#endif
 static struct {
     char msg[2][24];                     /* a short message over the header */
     uint32_t msg_until;
     uint32_t keys, btn;                  /* held at the last input */
-    uint8_t vel[NKEYS], prs[NKEYS];      /* each key's last velocity, and its pressure while held */
+    uint8_t prs[NKEYS];                  /* each key's pressure while held */
     uint8_t note[NKEYS];                 /* the note each held key plays: the octave it was pressed in, so OCTAVE
                                           * while it is held changes the next notes, never this one's note-off */
     uint8_t more[NKEYS][SEQ_NOTES - 1u];   /* (1.12) and the rest of its chord (scale.c; 0: none) */
     uint32_t key_on;                     /* the keys whose notes sound */
     int32_t last_key;                    /* the key pressed last: its numbers in the header */
-    int32_t turns[NE];                   /* detents since boot, per encoder */
     uint32_t turned_at[NE];              /* when each was last turned: it shows lit for a moment */
     uint32_t cpu, xruns, cpu_at;         /* the render's load (% of its time) and late renders, as last shown */
     uint32_t peak_pct, shed;
@@ -76,8 +90,7 @@ static struct {
     uint32_t shown_hits[SEQ_TRACKS], hit_at[SEQ_TRACKS];   /* each track's last note begun: its light flashes */
     int32_t lane_step;                   /* SEQ: the selected track's step playing, and when it began (its flash) */
     uint32_t step_at, grid_at;           /* (and the steps' strip's last frame, the whole page's or its own) */
-    uint32_t grid_frames, grid_alone_at; /* the strip's frames drawn alone, the last one's time (the tests) */
-    uint32_t band_frames, drawn_at;      /* the bottom band's drawn alone; the whole screen's last (the tests) */
+    uint32_t grid_frames;                /* the strip's frames drawn alone (GD) */
     uint32_t vol_at;                     /* the volume last moved (SEQ's band shows it a moment) */
     /* the patterns */
     uint8_t home_down, home_used, home_shown;   /* HOME held; a pattern picked meanwhile (no page change); the grid shown */
@@ -105,8 +118,8 @@ static struct {
                                           * step mode as it was there: it stays on now) */
     uint8_t sel_down;                    /* SEL held (let go: the mixer) */
     uint8_t sel_fill;                    /* (1.2) and long enough, while playing, for a fill (let go: the fill's end) */
+    uint8_t sel_used;                    /* (1.16) and another button pressed meanwhile (let go: nothing) */
     uint32_t sel_at;                     /* when it went down */
-    uint32_t lit_btn, mid_btn;           /* the buttons lit, half lit, as lights() left them (the tests') */
     uint8_t page_down, page_moved;       /* GLO, FX or ARP held (its button + 1; 0 none); its page opened as it
                                           * went down, SELECT turned or LIVE called meanwhile (let go: no next page) */
     uint8_t perf_held, perf_from;        /* (1.14) LIVE called for as long as FX is held; the page under it */
@@ -116,7 +129,6 @@ static struct {
     uint32_t peak_at[SYNTH_TRACKS];
     uint16_t meter[SYNTH_TRACKS];        /* the mixer's meters, 0..256, falling back */
     float level[SYNTH_TRACKS];           /* each track's level, followed: HOME's terricons (0.28; rings before) */
-    uint8_t level_heard;                 /* the tracks that sounded since a test last asked (a bit each) */
     uint32_t level_at;                   /* (its last update) */
     uint8_t preset_edited;               /* the tracks whose sound was changed after its preset (a * by it) */
     uint8_t solo;                        /* the tracks soloed, a bit each (black keys 1..8 on the mixer; not
@@ -134,7 +146,7 @@ static struct {
     uint32_t quiet_at, tidy_at, blink_at;   /* the last sound (stale copies erased 3 s after), an erase, a blink */
     /* the icons */
     int32_t live_x, live_y, live_w, live_h; /* the live area on the page (0 wide: none): its icon redrawn alone */
-    uint32_t live_at, live_frames;       /* its last frame; frames drawn (the tests) */
+    uint32_t live_at;                    /* its last frame */
     uint32_t splash_until;               /* ALGO turned: the engine's splash shown until then */
     uint8_t preset_down, preset_used, preset_shown, preset_page;
     uint8_t rec_kept;                    /* a take's first note (or lock, or erase): the pattern kept for UNDO before it

@@ -15,7 +15,7 @@ reverb, all on the FM-1's own panel and screen.
 
 ---
 
-Current version **1.15.0**: live recording can keep your timing. GLO's K4, **QUANTIZE**, at ON puts a note on the nearest step, as before; at OFF the note stays where you played it, and how far that is from the step becomes the step's MICRO. Notes from a MIDI keyboard are placed the moment they come, even while the screen is busy. New in 1.14: hold **FX** on any page and LIVE is there: mutes and solos on the keys, the beat cut, looped or stopped like a tape while a key is held, a filter, space and heat for the whole mix. Sounds are picked by kind (BASS, LEAD, PAD, KICK, HAT ...), synths are squares and drums discs, and the FM-1 switches on without a click. New in 1.13: the selected track stands large at the top left of every page, and turning SELECT shows its card over the whole screen. **SEQ + REC** clears a track, **HOME + REC** a pattern, at once; REC kept down for a second takes the sound too, and HOME + SEQ brings everything back. New in 1.12: scales and chords on ARP's page KEYS, one of ten scales on the white keys and a whole chord under each. New in 1.11: Euclidean rhythms on ARP's page EUCLID, and FLAM in a step's RATCHET, a soft hit just before the loud one. New in 1.10: the sound to Bluetooth headphones or a speaker, on GLO's page BT AUDIO, 0.15 to 0.3 s late: to listen by. Since 1.9.1 it installs straight over Skiff and FMini-1. New in 1.9: `OCT-` and `OCT+` turn a menu's pages, back and on; the octave is theirs on HOME, and with `EDIT` held on every page. New in 1.8: the same sound for less of the processor. New in 1.7: music in six styles, a demo and a whole song in each. On [the site](https://gravkode.github.io/gravkode-fm1/en/): a manual as a PDF, the Academy with sixty lessons, four packs of music. Everything you saved loads as before. [What is new](terykons/docs/RELEASE_1.15.0.md)
+Current version **1.16.0**: the whole code gone through. The arpeggiator no longer plays the notes of a pause all at once, a rare stuck note is gone, SEQ held erases every step it passes, and the FM-1 follows a clock that jumps. SEL, GLO or ARP held with another button does only what that button does. There is room again for the next versions. New in 1.15: live recording can keep your timing. GLO's K4, **QUANTIZE**, at ON puts a note on the nearest step, as before; at OFF the note stays where you played it, and how far that is from the step becomes the step's MICRO. Notes from a MIDI keyboard are placed the moment they come, even while the screen is busy. New in 1.14: hold **FX** on any page and LIVE is there: mutes and solos on the keys, the beat cut, looped or stopped like a tape while a key is held, a filter, space and heat for the whole mix. Sounds are picked by kind (BASS, LEAD, PAD, KICK, HAT ...), synths are squares and drums discs, and the FM-1 switches on without a click. New in 1.13: the selected track stands large at the top left of every page, and turning SELECT shows its card over the whole screen. **SEQ + REC** clears a track, **HOME + REC** a pattern, at once; REC kept down for a second takes the sound too, and HOME + SEQ brings everything back. New in 1.12: scales and chords on ARP's page KEYS, one of ten scales on the white keys and a whole chord under each. New in 1.11: Euclidean rhythms on ARP's page EUCLID, and FLAM in a step's RATCHET, a soft hit just before the loud one. New in 1.10: the sound to Bluetooth headphones or a speaker, on GLO's page BT AUDIO, 0.15 to 0.3 s late: to listen by. Since 1.9.1 it installs straight over Skiff and FMini-1. New in 1.9: `OCT-` and `OCT+` turn a menu's pages, back and on; the octave is theirs on HOME, and with `EDIT` held on every page. New in 1.8: the same sound for less of the processor. New in 1.7: music in six styles, a demo and a whole song in each. On [the site](https://gravkode.github.io/gravkode-fm1/en/): a manual as a PDF, the Academy with sixty lessons, four packs of music. Everything you saved loads as before. [What is new](terykons/docs/RELEASE_1.16.0.md)
 
 Since 1.6: Ableton Link. The FM-1 shares one tempo, one beat and start and stop with Ableton Live, music apps on a phone and other FM-1s: over the USB cable, your Wi-Fi or a network of its own. Turn it on in GLO, on the **LINK** page; it is off until you do. The firmware as a whole is under the GPL-3.0 since 1.6. [How](terykons/docs/MANUAL.md#link-glo-again) · [1.6.0](terykons/docs/RELEASE_1.6.0.md)
 
@@ -193,8 +193,8 @@ In Chrome or Edge, open [https://gravkode.github.io/gravkode-fm1/install/](https
 and press Install. The page also leads to [The Firmware Hub](https://thefirmwarehub.com/?q=terykons), which installs the same release. The site also has the manual and Terykons in the browser, played with the mouse or the keyboard.
 
 From a build of your own: `python3 terykons/site/build.py --out terykons/build/site --pkg
-terykons/build/terykons-1.15.0.fwsc --version 1.15.0`, then `python3 -m http.server 8080 --directory terykons/build/site`
-and `http://localhost:8080/install/`.
+terykons/build/terykons-1.16.0.fwsc --version 1.16.0`, then `python3 terykons/site/serve.py terykons/build/site`
+and `http://127.0.0.1:8000/install/`.
 
 The same page writes M-VAVE's stock firmware back. Installing is at your own risk.
 
@@ -211,7 +211,7 @@ Docker), JieLi's AC79 SDK and Python with Pillow.
 ```bash
 git clone --recursive https://github.com/gravkode/gravkode-fm1
 export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/fw-AC79_AIoT_SDK"
-python3 base/tools/build.py terykons --release 1.15.0  # terykons/build/terykons-1.15.0.fwsc
+python3 base/tools/build.py terykons --release 1.16.0  # terykons/build/terykons-1.16.0.fwsc
 python3 base/tools/build.py terykons --host             # the simulator, for the tests:
 python3 terykons/tests/run_all.py                       # every test that needs no FM-1
 python3 base/tools/build.py terykons --web              # the browser emulator (Emscripten)
@@ -219,7 +219,7 @@ python3 base/tools/build.py terykons --web              # the browser emulator (
 
 `python3 terykons/tests/run_all.py` runs every test that needs no FM-1, in about half a minute: the simulator's scripts
 (`terykons/tests/*.txt`, what each checks in its first lines), the sequencer, the flash bank, the sound on one core and on
-two, patterns saved by every version since 0.45. More in [terykons/README.md](terykons/README.md).
+two, patterns saved by fourteen versions from 0.45 to 1.15. More in [terykons/README.md](terykons/README.md).
 
 ## The repository
 

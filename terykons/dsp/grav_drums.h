@@ -26,6 +26,7 @@ extern "C" {
 #include "plaits/dsp/drums/synthetic_snare_drum.h"
 #include "plaits/dsp/engine/engine.h"
 #include "plaits/dsp/fx/overdrive.h"
+#include "dsp/drum_models.h"
 #include "stmlib/dsp/filter.h"
 #include "stmlib/dsp/units.h"
 #include "stmlib/utils/buffer_allocator.h"
@@ -95,6 +96,23 @@ class Drum : public plaits::Engine {
   stmlib::Svf click_filter_;
 };
 
+// (drum_models.h)
+PLAT_RAM_CODE __attribute__((noinline)) void KickAnalog(plaits::AnalogBassDrum* d, const Hit* h, float* out, size_t n) {
+  d->Render(h->sustain, h->trigger, h->accent, h->f0, h->tone, h->decay, h->a, h->b, out, n);
+}
+PLAT_RAM_CODE __attribute__((noinline)) void KickDigital(plaits::SyntheticBassDrum* d, const Hit* h, float* out, size_t n) {
+  d->Render(h->sustain, h->trigger, h->accent, h->f0, h->tone, h->decay, h->a, h->b, h->c, out, n);
+}
+PLAT_RAM_CODE __attribute__((noinline)) void Drive(plaits::Overdrive* d, float amount, float* out, size_t n) {
+  d->Process(amount, out, n);
+}
+PLAT_RAM_CODE __attribute__((noinline)) void HatMetal(MetalHat* d, const Hit* h, float* temp, float* out, size_t n) {
+  d->Render(h->sustain, h->trigger, h->accent, h->f0, h->tone, h->decay, h->a, temp, temp + n, out, n, h->b);
+}
+PLAT_RAM_CODE __attribute__((noinline)) void HatRing(RingHat* d, const Hit* h, float* temp, float* out, size_t n) {
+  d->Render(h->sustain, h->trigger, h->accent, h->f0, h->tone, h->decay, h->a, temp, temp + n, out, n);
+}
+
 class Kick : public Drum {
  public:
   explicit Kick(bool second) : Drum(second) { }
@@ -109,10 +127,12 @@ class Kick : public Drum {
     const float f0 = plaits::NoteToFrequency(p.note);
     const float punch = shape[0], sweep = shape[1], drive = shape[2];
     if (!second_) {                      // as Plaits' bass drum, its HARMONICS undone into three
-      analog_.Render(Sustain(p), Trigger(p), p.accent, f0, p.timbre, p.morph, punch, sweep, out, size);
-      overdrive_.Process(0.5f + 0.5f * drive * std::max(1.0f - 16.0f * f0, 0.0f), out, size);
+      const Hit h = { Sustain(p), Trigger(p), p.accent, f0, p.timbre, p.morph, punch, sweep, 0.0f };
+      KickAnalog(&analog_, &h, out, size);
+      Drive(&overdrive_, 0.5f + 0.5f * drive * std::max(1.0f - 16.0f * f0, 0.0f), out, size);
     } else {                             // the digital one: DRIVE its dirt, PUNCH and SWEEP its pitch envelope
-      synthetic_.Render(Sustain(p), Trigger(p), p.accent, f0, p.timbre, p.morph, drive, punch, sweep, out, size);
+      const Hit h = { Sustain(p), Trigger(p), p.accent, f0, p.timbre, p.morph, drive, punch, sweep };
+      KickDigital(&synthetic_, &h, out, size);
     }
     Click(p, out, size);
     Silence(aux, size);
@@ -167,11 +187,11 @@ class Hat : public Drum {
     const float f0 = plaits::NoteToFrequency(p.note);
     if (!second_) {                  // (0.61) CLEAN: the voice's HARMONICS
       const float clean = std::min(std::max(p.harmonics, 0.0f), 1.0f);
-      metal_.Render(Sustain(p), Trigger(p), p.accent, f0, p.timbre, p.morph, shape[0], temp_, temp_ + size, out,
-                    size, clean);
+      const Hit h = { Sustain(p), Trigger(p), p.accent, f0, p.timbre, p.morph, shape[0], clean, 0.0f };
+      HatMetal(&metal_, &h, temp_, out, size);
     } else {
-      ring_.Render(Sustain(p), Trigger(p), p.accent, f0, p.timbre, p.morph, shape[0], temp_, temp_ + size, out,
-                   size);
+      const Hit h = { Sustain(p), Trigger(p), p.accent, f0, p.timbre, p.morph, shape[0], 0.0f, 0.0f };
+      HatRing(&ring_, &h, temp_, out, size);
     }
     Click(p, out, size);
     DriveLevel(shape[1], shape[2], out, size);

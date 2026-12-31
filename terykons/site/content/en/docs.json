@@ -9,6 +9,7 @@
  "search_t": "It searches inside your browser. Type the FM-1's screen words as they stand there: `GLUE`, `RATCHET`, `BASE ABS`.",
  "found": "Found: {n}",
  "none": "Nothing found. Try a shorter word or a name from the screen.",
+ "fail": "The search did not load. Check the connection and try again.",
  "pdf_h": "PDFs to take along",
  "pdf_t": "For printing and for places without the Internet. The links inside work.",
  "pdf_none": "The PDFs of this version are still being made. The chapters below can be read already.",

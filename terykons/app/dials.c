@@ -90,30 +90,13 @@ static const char *dial_hint(uint32_t page, uint32_t i)
         if (e == GRAV_ENGINE_SPEECH) return "WORDS";
         if (e == GRAV_ENGINE_CHIPTUNE && (info.offset == 3 || info.offset == 4)) return "CLOCK";
         if (e == GRAV_ENGINE_PARTICLE && info.offset == 2) return "DIFFUSE";
-        return info.kind == GC_BOOL || info.kind == GC_STEP ? "" : "%";
+        return "";
     }
     if ((page == PAGE_OUTPUT && !SYNTH_IS_DRUM(track_sel) && i == 0) ||
         (page == PAGE_OSC && SYNTH_IS_DRUM(track_sel) && i == 0)) return "st";
-    if (page == PAGE_FILTER)          /* CUTOFF in Hz; RESONANCE, TYPE as they are */
-        return i == 0 ? "Hz" : "";
-    if (page == PAGE_CLICK)           /* (0.60) CLICK, COLOR in Hz */
-        return i == 1 ? "Hz" : "%";
-    if (page == PAGE_FLT_MOD)
-        return i ? "%" : "";
-    if (page == PAGE_CHARACTER)       /* (0.71) DRIVE, DRIFT in %; TYPE as it is */
-        return i == 1 ? "" : "%";
-    if (page == PAGE_SUB)             /* LEVEL in %, OCTAVE in octaves; WAVE as it is */
-        return i == 0 ? "%" : i == 2 ? "oct" : "";
-    if (page == PAGE_UNISON)          /* (0.72) UNISON in voices; DETUNE, SPREAD in % */
-        return i == 0 ? "" : "%";
-    if (page == PAGE_ENV)             /* (0.59) ATTACK, DECAY, RELEASE in ms */
-        return "ms";
-    if (page == PAGE_ENV_2)           /* (0.58) SUSTAIN, CURVE; 0.59 RANGE */
-        return i == 0 ? "%" : "";
-    if ((page == PAGE_OUTPUT && SYNTH_IS_DRUM(track_sel) && i == 2) ||
-        (page == PAGE_MOD && i == 2) || (page == PAGE_FX_TAPE && i == 0) ||
-        (page == PAGE_FX_ECHO && i == 1)) return "";
-    return "%";
+    if ((page == PAGE_FILTER && i == 0) || (page == PAGE_CLICK && i == 1)) return "Hz";   /* CUTOFF, (0.60) COLOR */
+    if (page == PAGE_SUB && i == 2) return "oct";
+    return page == PAGE_ENV ? "ms" : "";     /* (0.59) ATTACK, DECAY, RELEASE; a percentage goes without saying */
 }
 
 /* a ring of radius r about (cx, cy), pixel by pixel (midpoint circle) */
@@ -155,6 +138,8 @@ static void knob_page(uint32_t page, uint32_t i, knob_t *k)
     k->centred = 0;
     k->inherit = 0;
     k->value[0] = 0;
+    k->name = PARAM_NAME[page][i];
+    k->frac = KNOB_NONE;
     if (page == PAGE_HOME || page == PAGE_TEMPO) {   /* (0.36.2: TEMPO's page, HOME's next, the same) */
         static const char *const HELD[3] = {"NOTE", "VELOCITY", "DURATION"};   /* (0.48: not LENGTH, the
                                                                                  * track's) */
@@ -173,7 +158,6 @@ static void knob_page(uint32_t page, uint32_t i, knob_t *k)
             }
         } else {
             const int32_t bpm = (int32_t)seq_bpm(&seq);
-            k->name = PARAM_NAME[PAGE_HOME][i];
             if (i == 0u) {
                 int_text(bpm, k->value);
                 k->frac = clamp(bpm - (int32_t)SEQ_BPM_MIN, 0, SEQ_BPM_MAX - SEQ_BPM_MIN) * 25600 /
@@ -195,11 +179,8 @@ static void knob_page(uint32_t page, uint32_t i, knob_t *k)
     }
     if (IS_ARP_PAGE(page)) {          /* the selected track's arp (a drum track has none) */
         const uint32_t t = track_sel;
-        k->name = PARAM_NAME[page][i];
-        if (SYNTH_IS_DRUM(t) || (page == PAGE_ARP_2 && i == 2u)) {
-            k->frac = KNOB_NONE;
+        if (SYNTH_IS_DRUM(t) || (page == PAGE_ARP_2 && i == 2u))
             return;
-        }
         if (page == PAGE_KEYS) {             /* (1.12) grey: ROOT with no SCALE, a CHORD of more notes than VOICES */
             text_cat(k->value, i == 0u ? pitch_name((int32_t)scale_root()) : i == 1u ? SCALE_NAME[scale_type()] :
                                                                                        CHORD_NAME[chord_type(t)]);
@@ -230,21 +211,18 @@ static void knob_page(uint32_t page, uint32_t i, knob_t *k)
         return;
     }
     if ((page == PAGE_MOD || IS_ENV_PAGE(page)) && SYNTH_IS_DRUM(track_sel)) {   /* none */
-        k->name = PARAM_NAME[page][i];
         k->frac = KNOB_NONE;
         return;
     }
     if (IS_SC_PAGE(page)) {
         const unsigned q = sc_index(i);
         const int v = seq.pat.sc[track_sel].knob[q], lo = q == SC_RATIO;
-        k->name = PARAM_NAME[page][i];
         sc_text(q, v, k->value);
         k->frac = (v - lo) * 25600 / ((int)sc_max(q) - lo);
         return;
     }
     if (IS_BUS_KNOB(page, i)) {       /* (1.4) */
         const uint32_t q = bus_index(page, i), v = bus_knob[q];
-        k->name = PARAM_NAME[page][i];
         bus_text(q, v, k->value);
         k->frac = (int32_t)(v * 25600u / bus_max(q));
         k->centred = q >= BUS_LOW && q <= BUS_HIGH;
@@ -252,7 +230,6 @@ static void knob_page(uint32_t page, uint32_t i, knob_t *k)
     }
     if (page == PAGE_MIXER) {         /* the selected track's VOL and SEND, the effect's RETURN */
         const int32_t v = i == 0u ? set.vol[track_sel] : i == 1u ? set.send[track_sel] : fx_params[FX_HALL];
-        k->name = PARAM_NAME[PAGE_MIXER][i];
         int_text(v, k->value);
         if (i)
             text_cat(k->value, "%");
@@ -260,11 +237,8 @@ static void knob_page(uint32_t page, uint32_t i, knob_t *k)
         return;
     }
     if (page == PAGE_MIX_FLT) {       /* the selected track's FILTER, RESONANCE; K3 none */
-        k->name = PARAM_NAME[PAGE_MIX_FLT][i];
-        if (i > 1u) {
-            k->frac = KNOB_NONE;
+        if (i > 1u)
             return;
-        }
         const uint32_t v = i ? set.mix_res[track_sel] : set.mix_flt[track_sel];
         if (i)
             int_text((int32_t)v, k->value);
@@ -275,7 +249,6 @@ static void knob_page(uint32_t page, uint32_t i, knob_t *k)
         return;
     }
     if (page == PAGE_PAN) {           /* the selected track's PAN; (0.62) a synth track's WIDTH; K3 none */
-        k->name = PARAM_NAME[PAGE_PAN][i];
         if (i == 1u && track_sel < SYNTH_S_TRACKS) {
             const uint32_t w = set.width[track_sel];
             if (w) {
@@ -286,17 +259,14 @@ static void knob_page(uint32_t page, uint32_t i, knob_t *k)
             k->frac = (int32_t)w * 256;
             return;
         }
-        if (i) {
-            k->frac = KNOB_NONE;
+        if (i)
             return;
-        }
         pan_text(set.pan[track_sel], k->value);
         k->frac = (int32_t)set.pan[track_sel] * 256;
         k->centred = 1;
         return;
     }
     if (page == PAGE_SCREEN) {        /* THEME, SKY */
-        k->name = PARAM_NAME[PAGE_SCREEN][i];
         if (i == 1u) {
             text_cat(k->value, SKY_NAME[set.sky]);
             k->frac = set.sky == SKY_DAY ? 0 : 25600;
@@ -313,12 +283,10 @@ static void knob_page(uint32_t page, uint32_t i, knob_t *k)
     if (page == PAGE_USB || page == PAGE_DEMOS || page == PAGE_BLE || page == PAGE_LINK ||
         page == PAGE_BT_AUDIO) {             /* (0.42; 0.45: no
                                               * knob; DEMOS' K1, BT's, LINK's: no dial) */
-        k->name = PARAM_NAME[page][i];
         k->frac = KNOB_NONE;
         return;
     }
     if (page == PAGE_MIDI) {
-        k->name = PARAM_NAME[PAGE_MIDI][i];
         if (i == 0u) {
             channel_text(set.midi_ch[track_sel], k->value);
             k->frac = (int32_t)set.midi_ch[track_sel] * 25600 / 16;
@@ -332,7 +300,6 @@ static void knob_page(uint32_t page, uint32_t i, knob_t *k)
         return;
     }
     if (page == PAGE_GLO) {
-        k->name = PARAM_NAME[PAGE_GLO][i];
         if (i == 0u) {
             const uint32_t voices = SYNTH_IS_DRUM(track_sel) ? 1u : set.trk_voices[track_sel];
             text_cat(k->value, track_voices_text(track_sel));
@@ -351,15 +318,11 @@ static void knob_page(uint32_t page, uint32_t i, knob_t *k)
     }
     const int32_t v = param_value(page, i);
     k->name = param_name(page, i);
-    if (v < 0) {
-        k->frac = KNOB_NONE;
+    if (v < 0)
         return;
-    }
     param_text(page, i, v, k->value);
     k->centred = (uint8_t)param_centred(page, i);
     k->hint = dial_hint(page, i);
-    if (k->hint[0] == '%' && !k->hint[1])    /* (a percentage goes without saying) */
-        k->hint = "";
     k->frac = v == GRAV_AUTO ? KNOB_AUTO : param_frac(page, i, v);
 }
 
@@ -668,7 +631,7 @@ static void draw_dials(int32_t y0, uint32_t mask, int32_t xoffset)
         const int hot = knob_since(i) < 450u;
         ui.dial_hot |= (uint8_t)(hot << i);
         const felucca_font_t *label = text_w(&FONT_XS, k.name) <= width - 6 ? &FONT_XS : &FONT_T;
-        cv_text(x - text_w(label, k.name) / 2, y0, label, k.name, hot || k.locked ? C_HI : C_GRAY);
+        cv_mid(x, y0, label, k.name, hot || k.locked ? C_HI : C_GRAY);
         if (k.locked)                        /* locked: a mark before its name */
             cv_rect(x - text_w(label, k.name) / 2 - 5, y0 + 5, 3, 3, C_HI);
         dial_face(x, y, r + knob_grow(i, full), &k, i, hot, full, full + 2);
@@ -676,10 +639,10 @@ static void draw_dials(int32_t y0, uint32_t mask, int32_t xoffset)
             text_cat(k.value, k.hint);
         const felucca_font_t *font = text_w(&FONT_S, k.value) <= width - 4 ? &FONT_S :
                                      text_w(&FONT_XS, k.value) <= width - 2 ? &FONT_XS : &FONT_T;
-        cv_text(x - text_w(font, k.value) / 2, y + r + (r == 10 ? 2 : 6), font, k.value,
+        cv_mid(x, y + r + (r == 10 ? 2 : 6), font, k.value,
                 k.locked ? C_HI : k.frac < 0 || (k.inherit && active_page == PAGE_PATTERN) ? C_GRAY : C_WHITE);
         if (r != 10 && k.hint[0])
-            cv_text(x - text_w(&FONT_T, k.hint) / 2, y + r + 24, &FONT_T, k.hint, C_DIM);
+            cv_mid(x, y + r + 24, &FONT_T, k.hint, C_DIM);
     }
 }
 
@@ -707,8 +670,8 @@ static void draw_chips(int32_t y0, uint32_t mask, int32_t xoffset)
         if (count == 4) {
             const felucca_font_t *font = text_w(&FONT_S, k.value) <= 56 ? &FONT_S :
                                          text_w(&FONT_XS, k.value) <= 58 ? &FONT_XS : &FONT_T;
-            cv_text(x - text_w(&FONT_T, k.name) / 2, y0 + 1, &FONT_T, k.name, hot || k.locked ? C_HI : C_GRAY);
-            cv_text(x - text_w(font, k.value) / 2, y0 + 14, font, k.value,
+            cv_mid(x, y0 + 1, &FONT_T, k.name, hot || k.locked ? C_HI : C_GRAY);
+            cv_mid(x, y0 + 14, font, k.value,
                     k.locked ? C_HI : k.inherit && IS_MIXER_PAGE(active_page) ? C_GRAY : C_WHITE);
             cv_rect(x - 24, y0 + 34, 48, 2, C_DIM);
             const int32_t at = clamp(ui.dial_q8[i], 0, 25600) * 48 / 25600;
@@ -738,7 +701,7 @@ static void draw_knobs(void)
     draw_track_line(24);                     /* (0.50: the page's name here until 0.49) */
     if ((active_page == PAGE_MOD || IS_ENV_PAGE(active_page)) && SYNTH_IS_DRUM(track_sel)) {
         const char *m = active_page == PAGE_MOD ? "THE LFO IS S1-S4'S" : "A DRUM ENVELOPES ITSELF";
-        cv_text(120 - text_w(&FONT_XS, m) / 2, 80, &FONT_XS, m, C_DIM);
+        cv_mid(120, 80, &FONT_XS, m, C_DIM);
         return;
     }
     if (curve_page()) draw_curve(43);
@@ -764,11 +727,8 @@ static int list_open(void)
 
 static int animate_dials(uint32_t now)
 {
-    if (!(IS_SOUND_PAGE(active_page) || active_page == PAGE_MOD || IS_ENV_PAGE(active_page) || IS_FX_PAGE(active_page) ||
-          IS_ARP_PAGE(active_page) || IS_HOME_PAGE(active_page) ||
-          active_page == PAGE_GLO || active_page == PAGE_MIDI || active_page == PAGE_USB ||
-          active_page == PAGE_SCREEN || active_page == PAGE_DEMOS || active_page == PAGE_BLE || active_page == PAGE_LINK ||
-          active_page == PAGE_BT_AUDIO || IS_MIXER_PAGE(active_page)) ||
+    if (active_page == PAGE_DEBUG || active_page == PAGE_LIVE || active_page == PAGE_USB || active_page == PAGE_DEMOS ||
+        active_page == PAGE_BLE || active_page == PAGE_LINK || active_page == PAGE_BT_AUDIO ||   /* (no dials) */
         ui.splash_until || list_open()) return 0;
     if ((active_page == PAGE_MOD || IS_ENV_PAGE(active_page)) && SYNTH_IS_DRUM(track_sel))
         return 0;                            /* (0.58: a drum track's, no knobs: their tiles would wipe its line) */
@@ -792,9 +752,6 @@ static int animate_dials(uint32_t now)
         } else ui.dial_q8[i] = target;
     }
     ui.dial_at = now;
-    if (active_page == PAGE_USB || active_page == PAGE_DEMOS || active_page == PAGE_BLE || active_page == PAGE_LINK ||
-        active_page == PAGE_BT_AUDIO)        /* (0.45: none) */
-        ui.dial_dirty = 0;
     if (!ui.dial_dirty) return 0;
     /* One tile per frame even when a preset changes all values at once. */
     uint32_t dial = ui.urgent ? (uint32_t)__builtin_ctz(ui.urgent) : ui.dial_next % count;
@@ -822,9 +779,8 @@ static int animate_dials(uint32_t now)
 }
 
 /* SEQ's page (HOME), in two views:
- *   HOME (the page as it opens): the song at a glance, a ridge of eight terricons (0.28; 0.27: concentric rings), a
- *   track each, S1 at the left and D4 at the right, each in a colour of its own, moving with its sound
- *   (draw_terricons). The bottom band names the track, its sound and engine.
+ *   HOME (the page as it opens): the song at a glance, eight terricons, a track each, the synths' in front of the
+ *   drums', moving with their sound (ui/scene.c). The bottom band names the track, its sound and engine.
  *   SEQ (step mode: the white keys the steps, the black ones the tracks): every track's 16 steps of the page shown,
  *   a row each, S1..S4 then D1..D4, named at the left; a step on lit (the selected track's in the theme's colour,
  *   brighter the harder), each track's own length and step playing, a note flashing white as it begins; under them

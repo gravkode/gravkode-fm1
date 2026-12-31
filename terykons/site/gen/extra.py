@@ -61,7 +61,7 @@ def page_home(site, lang, here, w):
 
 def places():
     """the names a sound can have, out of the firmware's presets/places.h: (as on the screen, in Ukrainian)"""
-    return re.findall(r'^ +"([A-Z\' -]+)",\s*/\* (.+?), \S+ \*/', (APP / 'presets' / 'places.h').read_text(encoding='utf-8'), re.M)
+    return re.findall(r'^ +P\(\w+, "([A-Z\' -]+)"\)\s*/\* (.+?), \S+ \*/', (APP / 'presets' / 'places.h').read_text(encoding='utf-8'), re.M)
 
 
 def photo(site, here, k, alt, lazy=True):

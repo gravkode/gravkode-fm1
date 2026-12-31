@@ -386,6 +386,24 @@ static void sc_heaps(const float *hgt, float foot, int32_t back, int32_t front, 
     }
 }
 
+static void sc_horizon(int32_t hz, float n, uint32_t now, float more)   /* the horizon, flaring at each kick */
+{
+    const float a = (0.3f + 0.55f * sky_flare(LOOK_KICK, now, 120.0f) + more) * (n * 0.9f + 0.1f);
+    const uint16_t glow = n > 0.0f ? RGB(255, 46, 147) : RGB(255, 200, 150);
+    if (sc_row(hz))
+        for (int32_t x = 0; x < 240; x++)
+            sc_blend(x, hz, glow, a);
+}
+
+/* the terricons' heights as their tracks sound, HOME's by syn (a synth's), drum (a drum's) and var (its own) */
+static void sc_heights(float *hgt, float syn, float drum, float var)
+{
+    for (uint32_t t = 0; t < SEQ_TRACKS; t++) {
+        const float a = fm_minf(1.0f, sc_level[t] * 1.3f);
+        hgt[t] = (t < 4u ? syn * (50.0f + 22.0f * a) : drum * (28.0f + 16.0f * a)) + var * (float)SC_VAR[t];
+    }
+}
+
 static void sc_turn_follow(uint32_t now)   /* the sheaves on, once a frame: an eighth of a turn a beat, playing */
 {
     static uint32_t turn_at;
@@ -412,29 +430,21 @@ static void scene_home(int32_t dy, uint32_t now)
         link_yield();
     }
     {                                        /* the horizon, flaring at each kick; the plain */
-        const float kick = sky_flare(LOOK_KICK, now, 120.0f);
-        const uint16_t hz = n > 0.0f ? RGB(255, 46, 147) : RGB(255, 200, 150);
         for (int32_t y = SC_GROUND + 1; y < SC_FRONT; y++)   /* (the works' feet under it) */
             if (sc_row(y)) {
                 const float t = (float)(y - SC_GROUND) / 50.0f;
                 const uint16_t g = n > 0.0f ? RGB(6, 11, 30) : sc_565(sc_mix(sc_c(70, 84, 56), sc_c(40, 46, 36), t));
                 cv_rect(0, y + dy, 240, 1, g);
             }
-        for (int32_t x = 0; x < 240; x++)
-            sc_blend(x, SC_GROUND, hz, (0.35f + 0.55f * kick) * (n * 0.9f + 0.1f));
+        sc_horizon(SC_GROUND, n, now, 0.05f);
     }
     /* the terricons: the drums' behind (smaller, in the haze), the synths' in front; fixed depth within each row.
      * Big at rest (user 2026-12-18: as the mock-up's, its levels hitting 1 at each note), growing as they sound. A
      * track with no step on in its pattern has none */
     const uint8_t *BX = SC_BX, *FX = SC_FX;
-    const int8_t *VAR = SC_VAR;
     if (dy == 0) sc_motion(now);
     float hgt[SEQ_TRACKS];
-    const float *amp = sc_level;
-    for (uint32_t t = 0; t < SEQ_TRACKS; t++) {
-        hgt[t] = (t < 4u ? 50.0f + 22.0f * fm_minf(1.0f, amp[t] * 1.3f) : 28.0f + 16.0f * fm_minf(1.0f, amp[t] * 1.3f)) +
-                 (float)VAR[t];
-    }
+    sc_heights(hgt, 1.0f, 1.0f, 1.0f);
     sc_heaps(hgt, 6.0f, SC_BACK, SC_FRONT, n);
     if (track_used(track_sel)) {             /* the selected track's: over its peak a marker, its name */
         const int32_t tx = track_sel < 4u ? FX[track_sel] : BX[track_sel - 4u];
@@ -443,8 +453,8 @@ static void scene_home(int32_t dy, uint32_t now)
             cv_rect(tx - k + 1, ty - 4 - k, 2 * k + 1, 1, C_BLACK);
         for (int32_t k = 0; k < 6; k++)
             cv_rect(tx - k, ty - 5 - k, 2 * k + 1, 1, C_WHITE);
-        cv_text(tx - text_w(&FONT_T, TRACK_NAME[track_sel]) / 2 + 1, ty - 23, &FONT_T, TRACK_NAME[track_sel], C_BLACK);
-        cv_text(tx - text_w(&FONT_T, TRACK_NAME[track_sel]) / 2, ty - 24, &FONT_T, TRACK_NAME[track_sel], C_WHITE);
+        cv_mid(tx + 1, ty - 23, &FONT_T, TRACK_NAME[track_sel], C_BLACK);
+        cv_mid(tx, ty - 24, &FONT_T, TRACK_NAME[track_sel], C_WHITE);
     }
     took = (dy == 0 ? 0u : took) + (plat_ticks24() - t0) / PLAT_TICKS_PER_US;
     if (dy != 0)
@@ -453,7 +463,7 @@ static void scene_home(int32_t dy, uint32_t now)
 
 /* the mine far off, in the haze, on the horizon hz (the scene's row; base: the drawing's, sky_at's): the
  * chimney at chx; HOME's headframe, half its size, its left at x0 (each pixel four of its own, their colours averaged;
- * one of four a half-tone), its two red sheaves turning as HOME's. The effect's pond's, the show's */
+ * one of four a half-tone), its two red sheaves turning as HOME's. The effect's pond's, LIVE's */
 static void sc_far_mine(int32_t hz, int32_t chx, int32_t x0, int32_t base, float n)
 {
     const int32_t dy = base - hz;
@@ -539,25 +549,12 @@ static void sc_sky(int32_t top, int32_t hz, int32_t lx, int32_t ly, int32_t base
         }
         draw_moon(lx, ly + dy, base, time);
     } else {                                 /* the sun, flaring at each kick; two clouds drifting at the tempo's pace */
-        const float kick = sky_flare(LOOK_KICK, now, 120.0f), speed = 3.0f * (float)seq_bpm(&seq) / 60.0f;
+        const float kick = sky_flare(LOOK_KICK, now, 120.0f);
         sky_light(lx, ly - 3 + dy, 8.0f + 1.5f * kick, 12.0f, RGB(255, 226, 110), RGB(255, 220, 90),
                   0.45f + 0.4f * kick, base, 0, 0, 0.0f);
-        for (uint32_t c = 0; c < 2u; c++) {
-            const float sc = c ? 0.42f : 0.55f;
-            float pos = (c ? 150.0f : 20.0f) + time * speed * sc;
-            pos -= fm_floorf(pos / 300.0f) * 300.0f;
-            draw_cloud(pos - 40.0f, (float)(top + 17 + 8 * (int32_t)c + dy), sc, base, c);
-        }
+        for (uint32_t c = 0; c < 2u; c++)
+            sky_cloud(c ? 150 : 20, top + 17 + 8 * (int32_t)c + dy, c ? 0.42f : 0.55f, base, c, now);
     }
-}
-
-static void sc_horizon(int32_t hz, float n, uint32_t now, float more)   /* the horizon, flaring at each kick */
-{
-    const float a = (0.3f + 0.55f * sky_flare(LOOK_KICK, now, 120.0f) + more) * (n * 0.9f + 0.1f);
-    const uint16_t glow = n > 0.0f ? RGB(255, 46, 147) : RGB(255, 200, 150);
-    if (sc_row(hz))
-        for (int32_t x = 0; x < 240; x++)
-            sc_blend(x, hz, glow, a);
 }
 
 /* the effect's pages (HALL, TAPE, ECHO): HOME's town across a pond, by night or by day as SKY has it. The sky
@@ -587,11 +584,7 @@ static void scene_lake(int32_t top, int32_t shore, int32_t foot, int32_t dy, uin
                                                 : sc_565(sc_mix(sc_c(92, 104, 74), sc_c(64, 74, 54), t)));
         }
     float hgt[SEQ_TRACKS];
-    const float *amp = sc_level;
-    for (uint32_t t = 0; t < SEQ_TRACKS; t++) {
-        hgt[t] = (t < 4u ? 0.68f * (50.0f + 22.0f * fm_minf(1.0f, amp[t] * 1.3f))   /* (HOME's, two thirds and more) */
-                         : 0.72f * (28.0f + 16.0f * fm_minf(1.0f, amp[t] * 1.3f))) + 0.6f * (float)SC_VAR[t];
-    }
+    sc_heights(hgt, 0.68f, 0.72f, 0.6f);      /* (HOME's, two thirds and more) */
     sc_heaps(hgt, 4.0f, hz + 3, shore, n);
     sc_horizon(hz, n, now, 0.0f);
     {                                        /* the water: all of it mirrored */
@@ -643,10 +636,7 @@ static void scene_live(uint32_t now, float cart, float fire)
     }
     sc_horizon(hz, n, now, 0.4f * fire);
     float hgt[SEQ_TRACKS];
-    for (uint32_t t = 0; t < SEQ_TRACKS; t++) {
-        const float a = fm_minf(1.0f, sc_level[t] * 1.3f);
-        hgt[t] = (t < 4u ? 0.62f * (50.0f + 22.0f * a) : 0.66f * (28.0f + 16.0f * a)) + 0.55f * (float)SC_VAR[t];
-    }
+    sc_heights(hgt, 0.62f, 0.66f, 0.55f);
     sc_heaps(hgt, 4.0f, hz + 4, SV_SHORE + 3, n);
     link_yield();
     /* the line: its ballast, the sleepers' ends, a rail lit along its head */

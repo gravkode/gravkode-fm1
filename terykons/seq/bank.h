@@ -53,6 +53,9 @@ typedef struct {
     uint32_t next;                       /* where a save looks for a free slot first: in turn, to spread the wear */
     int8_t w_slot;                       /* a save under way: its slot (-1: none), its pattern, bytes written, CRC */
     uint8_t w_pattern;
+    uint8_t w_moved;                     /* (1.16) set by the app: the pattern changed since bank_begin, part of what is
+                                          * written is from before it, part from after (a lock's place moved: the locks out
+                                          * of order). Written to its end, never the newest copy */
     uint16_t w_at;
     uint32_t w_crc;
     const uint8_t *w_own;                /* (1.3) what goes with it (bank_with), its size, its CRC */

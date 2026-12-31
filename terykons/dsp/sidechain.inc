@@ -62,7 +62,7 @@ static inline __attribute__((always_inline)) float sc_peak(uint32_t rows, uint32
         src = sum;
     }
     for (unsigned j = 0; j < count; ++j) peak = fm_maxf(peak, fm_fabsf(src[j]));
-    return peak > 1e-6f && peak < 1e9f ? 6.0206f * fm_log2f(peak) : -120.0f;
+    return peak > 1e-6f && peak < 1e9f ? 6.0206f * ram_log2(peak) : -120.0f;
 }
 
 static PLAT_RAM_CODE __attribute__((noinline)) void sc_process(uint32_t base, uint32_t count)
@@ -89,7 +89,7 @@ static PLAT_RAM_CODE __attribute__((noinline)) void sc_process(uint32_t base, ui
         compressor[t].reduction = next;
         grav_reduction[t] = (uint8_t)(next + 0.5f);
         const float start = compressor[t].gain;
-        compressor[t].gain = next == old ? start : fm_db2lin(-next);
+        compressor[t].gain = next == old ? start : ram_exp2(-next * 0.166096405f);
         if (!sc_rows[t]) continue;
         const float step = (compressor[t].gain - start) / count;
         for (unsigned rows = sc_rows[t]; rows; rows &= rows - 1u) {

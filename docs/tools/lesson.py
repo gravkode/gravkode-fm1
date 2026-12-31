@@ -449,8 +449,10 @@ def recording(x, tool, name, t):
 def audio(x, tool):
     out = []
     AUDIO.mkdir(parents=True, exist_ok=True)
+    alike = {n for pair in x.data.get("compare", []) for n in pair} - {"result"}      # (heard as loops alone, below: gen/academy.py)
     for name, t in takes(x).items():
-        out.append(mp3(recording(x, tool, name, t), AUDIO / f"{x.slug}-{name}.mp3", take=t))
+        if name not in alike:
+            out.append(mp3(recording(x, tool, name, t), AUDIO / f"{x.slug}-{name}.mp3", take=t))
     for name, bars in {n: max(takes(x)[k]["bars"] for k in pair) for pair in x.data.get("compare", []) for n in pair}.items():
         t, bar = takes(x)[name], 240 / x.data["bpm"]
         if t.get("play"):

@@ -12,7 +12,7 @@ The panel has 14 buttons, eight knobs and 27 keys, and there are more than three
 
 **3. It is all about the selected track.** [[SELECT]] picks it, and its name stands large at the top left of every page: `S2`.
 
-One more small kindness. If you pressed or turned something while holding [[HOME]], [[SEQ]] or [[EDIT]], letting that button go does nothing more. So hold, turn and let go without worry: the page will not jump.
+One more small kindness. If you pressed or turned something while holding [[HOME]], [[SEQ]] or [[EDIT]], letting that button go does nothing more. [[SEL]], [[GLO]] and [[ARP]] do the same when you press another button meanwhile. So hold, turn and let go without worry: the page will not jump.
 
 ## The twelve buttons {#controls-buttons}
 

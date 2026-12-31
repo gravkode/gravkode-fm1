@@ -24,8 +24,8 @@ enum { SEQ_ROW_NONE, SEQ_ROW_IN, SEQ_ROW_STOP };   /* (1.5) seq_t.row_ready */
 #define SEQ_SOUNDING 48u                 /* notes the sequencer holds at once */
 #define SEQ_EVENTS 128u                  /* a block's events, at most */
 #define SEQ_MAGIC_V1 0x53455131u         /* "SEQ1": 0.15's record, one track (seq_pattern_v1_t) */
-#define SEQ_MAGIC 0x53455132u            /* "SEQ2": the synth tracks' record (app.c OBJ_SEQ; 0.16's whole pattern) */
-#define SEQ_MAGIC_DRUMS 0x44524D31u      /* "DRM1": the drum tracks' record (app.c OBJ_DRUMS) */
+#define SEQ_MAGIC 0x53455132u            /* "SEQ2": the synth tracks' record (OBJ_SEQ; 0.16's whole pattern) */
+#define SEQ_MAGIC_DRUMS 0x44524D31u      /* "DRM1": the drum tracks' record (OBJ_DRUMS) */
 
 typedef struct {
     uint8_t on;                          /* 1: the step plays */
@@ -183,7 +183,7 @@ typedef struct {
                                           * plays a note, 0 its locks alone (they change only their own knobs) */
 } seq_event_t;
 
-/* (0.34) a synth track's arpeggiator, its settings its sound's (app.c sets them every block). The notes held (the keys
+/* (0.34) a synth track's arpeggiator, its settings its sound's (app/render.c sets them every block). The notes held (the keys
  * and MIDI in, through seq_arp_note; the track's steps, each for its length) are played one after another, a note
  * every rate ticks of the song (24 a quarter note, as MIDI clock goes: on the step grid while the song plays, on the
  * clock in while one leads), each gate % of that long; stopped, on its own ticks from the first note held. HOLD keeps
@@ -304,6 +304,7 @@ uint32_t seq_block(seq_t *s, uint32_t n, seq_event_t *ev, uint32_t max);
 void seq_midi_clock(seq_t *s);           /* audio interrupt, MIDI in: a clock (F8) */
 void seq_midi_start(seq_t *s, int cont); /* audio interrupt, MIDI in: start (FA) or continue (FB); stop (FC) is
                                           * want = SEQ_WANT_STOP */
+int seq_bpm_off(const seq_t *s, uint32_t shown);   /* more than 0.6 from the one shown */
 uint32_t seq_bpm(const seq_t *s);        /* the tempo playing: the song's, or the clock in's */
 int32_t seq_step_q8(const seq_t *s);     /* (0.62) a 16th's length now, in samples x 256 */
 /* (0.25) a track's swing: its own, or the pattern's */
@@ -369,6 +370,7 @@ int seq_from_record(const seq_record_t *r, seq_pattern_t *p);          /* the sy
 int seq_from_drum_record(const seq_drum_record_t *d, seq_pattern_t *p);   /* the drum tracks; 0: refused */
 /* (0.34) audio interrupt: a note from the keys or MIDI in for a synth track's arpeggiator (vel 0: let go), from the
  * next block's start; 1 if it took it (its arp on; a let-go: a note it holds), 0: to play as it is */
+int seq_sounds(const seq_t *s, uint32_t track, uint8_t note);   /* (1.16) a step's or the arp's sounds on it now */
 int seq_arp_note(seq_t *s, uint32_t track, uint8_t note, uint8_t vel);
 /* (0.34) an arp's order: the notes held, low to high (AS PLAYED: as they came), each octave up as many as it has; DOWN
  * the other way, UP-DOWN up and back (the ends once): into out (SEQ_ARP_ORDER at most); how many */

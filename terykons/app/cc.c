@@ -41,7 +41,7 @@ static int cc_own_set(uint32_t t, uint32_t p, int32_t v)
         *b = (uint8_t)v;
         return 1;
     }
-    volatile int32_t *w = p <= SEQ_LK_OSC2 ? &osc_params[t][p] : p == SEQ_LK_TUNE ? &drum_tune[d] :
+    kval_t *w = p <= SEQ_LK_OSC2 ? &osc_params[t][p] : p == SEQ_LK_TUNE ? &drum_tune[d] :
                           p == SEQ_LK_LFO_RATE || p == SEQ_LK_LFO_DEPTH ? &trk_mod[s][p - SEQ_LK_LFO_RATE] :
                           p == SEQ_LK_CUTOFF ? &trk_flt[s][PRESET_FLT_CUTOFF] :
                           p == SEQ_LK_RESONANCE ? &trk_flt[s][lock_flt_field(p)] :

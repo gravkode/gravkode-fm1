@@ -206,7 +206,7 @@ extern "C" void* grav_fx_echo_lend(uint32_t bytes) {
     return 0;
   }
   echo_size = kEchoSize - samples;
-  echo_live = false;                      // (its next start clears its line, as long as it is now)
+  echo_live = false;                      // (its next start: as when it is first turned on)
   echo_quiet = 0;
   echo_time_was = ~0u;                    // (and fits TIME to it)
   return samples ? echo_buffer + echo_size : 0;
@@ -353,7 +353,7 @@ extern "C" PLAT_RAM_CODE void grav_fx_process(const grav_fx_params_t* p, const f
     meter_hall = tail;
   }
 
-  // each part: nothing sent to it, and its tail died away, off (its next start clears its line). ECHO's echoes quiet
+  // each part: nothing sent to it, and its tail died away, off (its next start has an empty line). ECHO's echoes quiet
   // for its delay longer: what went in last has come out (and stayed under)
   if (echo_runs) {
     echo_live = still_live(echo_on, looped, n, &echo_quiet, kQuietSamples + static_cast<uint32_t>(echo_delay));

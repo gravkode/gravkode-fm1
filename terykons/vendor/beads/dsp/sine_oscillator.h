@@ -29,13 +29,31 @@
 #ifndef BEADS_DSP_SINE_OSCILLATOR_H_
 #define BEADS_DSP_SINE_OSCILLATOR_H_
 
+#include "plat.h"
 #include "stmlib/stmlib.h"
 
 #include "stmlib/dsp/dsp.h"
 
 #include "beads/resources.h"
 
+namespace plaits { extern const float lut_sine[]; }
+
 namespace beads {
+
+inline float SineAt(int i) {
+  if (!(i & 1)) return plaits::lut_sine[i >> 1];
+  int j = i & 511;
+  if (j > 256) j = 512 - j;
+  const float x = lut_sine[j >> 1];
+  return i & 512 ? -x : x;
+}
+
+static PLAT_RAM_CODE __attribute__((noinline)) float SineOf(float phase) {
+  float index = phase * 1024.0f;
+  MAKE_INTEGRAL_FRACTIONAL(index)
+  const float a = SineAt(index_integral), b = SineAt(index_integral + 1);
+  return a + (b - a) * index_fractional;
+}
 
 class SineOscillator {
  public:
@@ -62,7 +80,7 @@ class SineOscillator {
     if (phase_ >= 1.0f) {
       phase_ -= 1.0f;
     }
-    return 0.5f + 0.5f * stmlib::Interpolate(lut_sine, phase_, 1024.0f);
+    return 0.5f + 0.5f * SineOf(phase_);
   }
   
   inline float Render(float frequency) {

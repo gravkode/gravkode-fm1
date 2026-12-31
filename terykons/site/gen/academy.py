@@ -179,7 +179,8 @@ def takes(site, l, lang, here, w):
         site.asset_as(f, f'audio/academy/{f.name}')
         return {'n': x.data['text'][lang]['takes'][name], 'src': f'{up}audio/academy/{f.name}', 'secs': f'{secs:.2f}'}
     bar = 240 / x.data['bpm']
-    all_ = {k: one(AUDIO / f'{x.slug}-{k}.mp3', k, t['bars'] * bar + t.get('tail', 1200) / 1000) for k, t in x.data.get('takes', {}).items()}
+    alike = {k for p in x.data.get('compare') or [] for k in p} - {'result'}      # (compared: heard as loops alone, below)
+    all_ = {k: one(AUDIO / f'{x.slug}-{k}.mp3', k, t['bars'] * bar + t.get('tail', 1200) / 1000) for k, t in x.data.get('takes', {}).items() if k not in alike}
     pairs = []
     for p in x.data.get('compare') or []:
         secs = max(x.data['takes'][k]['bars'] for k in p) * bar
@@ -216,7 +217,6 @@ def lessons(site, put):
                 shot = shots.get(s['id'])
                 steps.append({'id': s['id'], 'h': q['h'], 't': q['t'], 'pc': {'h': w['pc_h'], 'list': q['pc']} if q.get('pc') else None, 'tip': q.get('tip'), 'do': do, 'img': up + site.asset(shot, 'screens') if shot else '', 'alt': html.escape(w['shot'].replace('{h}', plain(q['h'])), quote=True)})
             all_, pairs = takes(site, l, lang, here, w)
-            keep = {k for p in x.data.get('compare') or [] for k in p}
             src = x.data.get('from')
             level = w['levels'][x.data['level'] - 1]
             facts = [(w['f']['minutes'], w['f']['min'].replace('{n}', str(x.data['minutes']))), (w['f']['hard'], w['f']['hards'][x.data['hard'] - 1]), (w['f']['bpm'], f'{x.data["bpm"]} BPM')]
@@ -235,7 +235,7 @@ def lessons(site, put):
                        level=w['level'].replace('{n}', str(x.data['level'])) + colon(lang) + level['h'], lesson=w['lesson'].replace('{n}', str(n)),
                        crumbs_=[{'to': site.to(p, lang, here), 't': site.s(lang, 'nav.' + p)} for p in ('home', 'academy')],
                        main_take={**all_['result'], 'tt': html.escape(f'{plain(t["title"])}: {all_["result"]["n"]}', quote=True)} if 'result' in all_ else None,
-                       others={'list': [{**v, 'tt': html.escape(f'{plain(t["title"])}: {v["n"]}', quote=True)} for k, v in all_.items() if k != 'result' and k not in keep]} if any(k != 'result' and k not in keep for k in all_) else None,
+                       others={'list': [{**v, 'tt': html.escape(f'{plain(t["title"])}: {v["n"]}', quote=True)} for k, v in all_.items() if k != 'result']} if any(k != 'result' for k in all_) else None,
                        pairs={'list': pairs} if pairs else None,
                        before={'t': (w['from_ns'].replace('{p}', ', '.join(map(str, left(site, src)))) if len(left(site, src)) > 1 else w['from_n']).replace('{n}', str(src)).replace('{to}', f'file:{prefix}{site.lessons[src]["path"]}'), 'grid': grids(site, lang, here, made['before'])} if src is not None else None, empty=src is None,
                        after=after, song=song, needs={'list': t['need']} if t.get('need') else None, values=values, sounds=sounds, prev=near(order[i - 1] if i else None), next=near(order[i + 1] if i + 1 < len(order) else None),

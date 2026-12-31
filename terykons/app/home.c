@@ -3,9 +3,7 @@
 /* HOME's look: each track's colour and level, the sky (the sun's flare, the moon, the clouds).
  * (A part of app.c, included there in its order: one unit with the parts before it.) */
 
-/* HOME: the terricons (0.28; 0.27's rings before). A ridge of eight, S1 at the left to D4 at the right, on one
- * ground line; each its height and place, the overlapping ones drawn from the tallest (furthest) to the lowest. Spoil
- * heaps as the Donbas has them: their tops flat, a terrace on each slope, gullies down them */
+/* HOME's scene (ui/scene.c): the mine's works, the drums' terricons behind, the synths' in front */
 #define HOME_FOOT 28                         /* HOME's scene goes on under the page, 28 rows more (two canvases:
                                               * 144 rows at most each); its band, 32 high, under it */
 #define HOME_BAND_Y (180 + HOME_FOOT)
@@ -18,15 +16,7 @@ static const uint16_t TRACK_HUE[SEQ_TRACKS] = {   /* each track's colour, left t
  * their share, how fast they travel, in radians a second), how far they bend at full level (px, the tallest's) and
  * how fast its level falls (ms) */
 enum { LOOK_KICK, LOOK_SNARE, LOOK_HAT, LOOK_BASS, LOOK_LEAD, LOOK_PAD, LOOK_PLUCK, LOOK_TEXTURE };
-static const struct { uint8_t k[3]; float w[3], speed[3], depth, release; } TRACK_LOOK[] = {
-    {{3, 5, 0}, {1.0f, 0.5f, 0.0f}, {4.0f, 7.0f, 0.0f}, 6.0f, 140.0f},      /* a kick: a strong bulge, quick */
-    {{7, 11, 0}, {0.8f, 0.6f, 0.0f}, {6.0f, 9.0f, 0.0f}, 4.5f, 160.0f},     /* a snare */
-    {{13, 19, 23}, {0.6f, 0.5f, 0.4f}, {9.0f, 13.0f, 17.0f}, 3.0f, 90.0f},  /* a hi-hat: small quick teeth */
-    {{2, 3, 0}, {1.0f, 0.6f, 0.0f}, {1.5f, 2.0f, 0.0f}, 5.0f, 260.0f},      /* a bass: big, smooth */
-    {{3, 5, 0}, {0.8f, 0.5f, 0.0f}, {2.0f, 3.0f, 0.0f}, 4.0f, 200.0f},      /* a lead */
-    {{2, 3, 0}, {0.8f, 0.5f, 0.0f}, {0.4f, 0.6f, 0.0f}, 4.0f, 500.0f},      /* a pad: slow waves */
-    {{4, 6, 0}, {0.7f, 0.5f, 0.0f}, {3.0f, 4.0f, 0.0f}, 4.0f, 180.0f},      /* a pluck */
-    {{9, 14, 0}, {0.6f, 0.5f, 0.0f}, {5.0f, 8.0f, 0.0f}, 3.0f, 130.0f}};    /* noise, grains, words */
+static const uint8_t TRACK_FALL[8] = {14, 16, 9, 26, 20, 50, 18, 13};   /* x 10 ms */
 
 static uint32_t track_look(uint32_t engine)
 {
@@ -61,14 +51,14 @@ static int levels_update(uint32_t now)
     ui.level_at = now;
     for (uint32_t t = 0; t < SEQ_TRACKS; t++) {
         const float p = grav_track_peak[t], v = p > 0.0f ? p / (p + 0.12f) : 0.0f;
-        float e = ui.level[t] * fm_expf(-(float)dt / TRACK_LOOK[track_look(*track_engine(t))].release);
+        float e = ui.level[t] * fm_expf(-(float)dt / (float)(10u * TRACK_FALL[track_look(*track_engine(t))]));
         if (v > e)
             e = v;
         if (seq.mute >> t & 1u || e < 0.004f)
             e = 0.0f;
         moving |= e != ui.level[t] || e > 0.0f || now - ui.hit_at[t] < 200u;
         ui.level[t] = e;
-        ui.level_heard |= (uint8_t)((e > 0.02f) << t);
+        FOR_TESTS(seen.level_heard |= (uint8_t)((e > 0.02f) << t);)
     }
     return moving;
 }
@@ -281,6 +271,22 @@ static void draw_cloud(float x0, float y0, float sc, int32_t base, uint32_t n)
     }
 }
 
+/* a cloud drifting slowly, at the tempo's pace: (0.63) the way summed as it goes. Its place was the time x the speed: every
+ * cloud leapt as TEMPO was turned (ten minutes in, 30 px a BPM); every sky's */
+static void sky_cloud(int32_t at, int32_t y, float sc, int32_t base, uint32_t c, uint32_t now)
+{
+    static float way;                        /* (30000: a whole number of rounds at a scale in hundredths) */
+    static uint32_t way_at;
+    if (now - way_at < 1000u)
+        way += (float)(now - way_at) * (0.001f * 3.0f / 60.0f) * (float)seq_bpm(&seq);
+    way_at = now;
+    if (way >= 30000.0f)
+        way -= 30000.0f;
+    float pos = (float)at + way * sc;
+    pos -= fm_floorf(pos / 300.0f) * 300.0f;
+    draw_cloud(pos - 40.0f, (float)y, sc, base, c);
+}
+
 static void draw_sky(int32_t base, int32_t dy, uint32_t now)
 {
     for (int32_t y = 0; y < base; y++)
@@ -292,22 +298,8 @@ static void draw_sky(int32_t base, int32_t dy, uint32_t now)
                   0, 0, 0.0f);
         static const uint8_t AT[3] = {0, 90, 170}, Y[3] = {36, 50, 28}, SCALE[3] = {100, 80, 70};   /* (low in the
                                                                                    * sky, over the heaps' tops) */
-        const float speed = 3.0f * (float)seq_bpm(&seq) / 60.0f;   /* the clouds: slowly, at the tempo's pace */
-        /* (0.63) each cloud's way summed as it goes. Its place was the time x the speed: every cloud leapt as TEMPO
-         * was turned (ten minutes in, 30 px a BPM), and two of the three when the time went round */
-        static float way[3];
-        static uint32_t way_at;
-        const float dt = now - way_at < 1000u ? (float)(now - way_at) * 0.001f : 0.0f;
-        way_at = now;
-        for (uint32_t c = 0; c < 3u; c++) {
-            const float sc = (float)SCALE[c] * 0.01f;
-            way[c] += dt * speed * sc;
-            if (way[c] >= 300.0f)
-                way[c] -= 300.0f;
-            float pos = (float)AT[c] + way[c];
-            pos -= fm_floorf(pos / 300.0f) * 300.0f;
-            draw_cloud((float)pos - 40.0f, (float)(Y[c] + dy), sc, base, c);
-        }
+        for (uint32_t c = 0; c < 3u; c++)
+            sky_cloud(AT[c], Y[c] + dy, (float)SCALE[c] * 0.01f, base, c, now);
     } else {
         const float hat = sky_flare(LOOK_HAT, now, 90.0f);
         for (uint32_t i = 0; i < 56u; i++) { /* the stars: each comes out, shines a few seconds, fades and

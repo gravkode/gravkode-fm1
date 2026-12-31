@@ -8,36 +8,36 @@ typedef struct { const char *name; uint8_t kind, max; } item_t;
 #define S(n) {n,GC_SIGNED,100}
 #define B(n) {n,GC_BOOL,1}
 #define D(n,m) {n,GC_STEP,m}
-static const item_t extra[GRAV_ENGINE_ALL][9] = {
-    {A("AUX FOLD"), S("BIAS")},
-    {S("FINE"), A("PHASE FB"), A("AMP FB"), A("SUB INDEX")},
-    {A("PULSE"), A("SYNC"), A("SAW SHAPE"), A("SAW LEVEL"), A("SQR LEVEL"), A("AUX SYNC")},
-    {A("DENSITY"), A("CUTOFF"), A("EXCITE Q"), A("ACCENT")},
-    {A("BLEED"), A("FORMANT 2"), A("BALANCE"), A("Z CUTOFF"), A("Z SHAPE"), A("Z FORMANT")},
-    {A("SLOPE"), A("EVEN"), A("ODD")},
-    {A("STEPPED"), A("SLEW"), A("PHASE")},
-    {A("REGIST"), A("TABLE MIX"), A("VOICE 1"), A("VOICE 2"), A("VOICE 3"), A("VOICE 4"), A("VOICE 5")},
-    {S("SPEED"), A("PROSODY"), B("REPLAY"), D("WORD BANK",6)},
-    {B("BURST"), A("GRAIN TUNE"), A("LINEAR FM")},
-    {A("FILTER"), S("CUTOFF"), S("BAND 2")},
-    {A("RESONANCE"), A("DIFFUSE"), A("SIZE")},
-    {A("DENSITY"), A("CUTOFF"), A("EXCITE Q"), A("PLUCK"), A("ACCENT"), S("NONLINEAR")},
-    {A("PUNCH"), A("SWEEP"), A("DRIVE"), A("ALT TONE"), A("ALT DECAY"), A("ALT DIRT"), A("ALT PUNCH"), A("ALT SWEEP")},
-    {A("ALT TONE"), A("ALT DECAY"), A("ALT SNAPPY")},
-    {A("ALT TONE"), A("ALT DECAY"), A("ALT NOISE")},
-    {A("PULSE"), A("SUB"), A("POLES"), A("DRIVE"), A("WAVE")},
-    {A("WAVE"), A("ALT AMOUNT"), A("ALT PULSE"), S("FINE")},
-    {{0,0,0}}, {{0,0,0}}, {{0,0,0}},
-    {S("Y OFFSET"), A("ASPECT"), A("X SCALE"), A("ROTATE")},
-    {A("CUTOFF"), A("ENSEMBLE"), A("DEPTH"), A("RESONANCE"), A("SPREAD"), A("VOICE 1"), A("VOICE 2"), A("VOICE 3"), A("VOICE 4")},
-    {B("CLOCK"), S("ENVELOPE"), A("BASS ENV"), D("ARP MODE",3), D("ARP RANGE",2), S("BASS TUNE")},
-    {{0,0,0}}, {{0,0,0}}, {{0,0,0}}
+/* (1.16) an engine's own knobs, one engine after another in their IDs' order, as many as counts says */
+static const item_t extra[] = {
+    A("AUX FOLD"), S("BIAS"),
+    S("FINE"), A("PHASE FB"), A("AMP FB"), A("SUB INDEX"),
+    A("PULSE"), A("SYNC"), A("SAW SHAPE"), A("SAW LEVEL"), A("SQR LEVEL"), A("AUX SYNC"),
+    A("DENSITY"), A("CUTOFF"), A("EXCITE Q"), A("ACCENT"),
+    A("BLEED"), A("FORMANT 2"), A("BALANCE"), A("Z CUTOFF"), A("Z SHAPE"), A("Z FORMANT"),
+    A("SLOPE"), A("EVEN"), A("ODD"),
+    A("STEPPED"), A("SLEW"), A("PHASE"),
+    A("REGIST"), A("TABLE MIX"), A("VOICE 1"), A("VOICE 2"), A("VOICE 3"), A("VOICE 4"), A("VOICE 5"),
+    S("SPEED"), A("PROSODY"), B("REPLAY"), D("WORD BANK",6),
+    B("BURST"), A("GRAIN TUNE"), A("LINEAR FM"),
+    A("FILTER"), S("CUTOFF"), S("BAND 2"),
+    A("RESONANCE"), A("DIFFUSE"), A("SIZE"),
+    A("DENSITY"), A("CUTOFF"), A("EXCITE Q"), A("PLUCK"), A("ACCENT"), S("NONLINEAR"),
+    A("PUNCH"), A("SWEEP"), A("DRIVE"), A("ALT TONE"), A("ALT DECAY"), A("ALT DIRT"), A("ALT PUNCH"), A("ALT SWEEP"),
+    A("ALT TONE"), A("ALT DECAY"), A("ALT SNAPPY"),
+    A("ALT TONE"), A("ALT DECAY"), A("ALT NOISE"),
+    A("PULSE"), A("SUB"), A("POLES"), A("DRIVE"), A("WAVE"),
+    A("WAVE"), A("ALT AMOUNT"), A("ALT PULSE"), S("FINE"),
+    S("Y OFFSET"), A("ASPECT"), A("X SCALE"), A("ROTATE"),
+    A("CUTOFF"), A("ENSEMBLE"), A("DEPTH"), A("RESONANCE"), A("SPREAD"), A("VOICE 1"), A("VOICE 2"), A("VOICE 3"), A("VOICE 4"),
+    B("CLOCK"), S("ENVELOPE"), A("BASS ENV"), D("ARP MODE",3), D("ARP RANGE",2), S("BASS TUNE"),
 };
 #undef A
 #undef B
 #undef S
 #undef D
 static const uint8_t counts[GRAV_ENGINE_ALL] = {2,4,6,4,6,3,3,7,4,3,3,3,6,8,3,3,5,4,0,0,0,4,9,6,0,0,0};
+_Static_assert(sizeof extra / sizeof extra[0] == 96u, "counts, all of them");
 /* Patch bytes, checked against offsetof(plaits::fm::Patch) in grav_plaits.cpp. DX packs OP6 first. */
 typedef struct { const char *name; uint8_t offset, max, kind; } fm_item_t;
 static const fm_item_t fm_global[][4] = {
@@ -89,8 +89,10 @@ int grav_control_info(uint32_t e, uint32_t page, uint32_t k, grav_control_info_t
     } else {
         const uint32_t n = page * 4u + k;
         if (n >= counts[e]) return 0;
-        i->name = extra[e][n].name; i->offset = (uint8_t)n; i->kind = extra[e][n].kind;
-        i->max = extra[e][n].max;
+        const item_t *x = &extra[n];
+        while (e--)
+            x += counts[e];
+        i->name = x->name; i->offset = (uint8_t)n; i->kind = x->kind; i->max = x->max;
     }
     return 1;
 }
@@ -110,7 +112,7 @@ int grav_controls_valid(uint32_t e, const grav_controls_t *c)
     if (e >= GRAV_ENGINE_ALL || c->tune > 100 || c->level > 100 || c->aux > 100 || c->accent > 100 ||
         (c->flags & ~(GRAV_CUSTOM_FM | GRAV_DRUM_HOLD))) return 0;
     if ((c->arp[0] & 7u) > 6u || (c->arp[0] & 0xC0u) || c->arp[1] > 12u || (c->arp[2] && (c->arp[2] < 5u || c->arp[2] > 100u)))
-        return 0;                        /* (0.34) the arp: MODE, OCTAVES, HOLD; RATE; GATE (app.c) */
+        return 0;                        /* (0.34) the arp: MODE, OCTAVES, HOLD; RATE; GATE (app/voices.c) */
     if (!grav_controls_fm(e) && (c->flags & GRAV_CUSTOM_FM)) return 0;
     if (grav_controls_fm(e) && !(c->flags & GRAV_CUSTOM_FM)) return 1;
     for (uint32_t p = 0; p < grav_control_pages(e); p++)

@@ -20,7 +20,7 @@
    "encoders": ["base/bsp/boards/fm1/fm1_input.h:240"],
    "buttons_and_keys": ["base/bsp/boards/fm1/fm1_input.h:226"],
    "master": ["base/bsp/boards/fm1/fm1_input.h:281"],
-   "lights": ["terykons/app/keys.c:230"]
+   "lights": ["terykons/app/keys.c:248"]
   }
  },
  "controls": [
@@ -39,7 +39,7 @@
      "kind": "tap",
      "result": "Goes to HOME's terricons from every page.",
      "screen": ["(the scene; no tabs)"],
-     "source": ["terykons/app/keys.c:330"],
+     "source": ["terykons/app/keys.c:347"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap EDIT"], "do": ["tap HOME"], "says": ["PAGE HOME, 1 OF 4"], "expect": ["page 8"]}
@@ -51,7 +51,7 @@
      "kind": "tap",
      "result": "The next of HOME's pages: HOME, TEMPO, PATTERN, SONG, and round.",
      "screen": ["TEMPO", "PATTERN", "SONG"],
-     "source": ["terykons/app/keys.c:330"],
+     "source": ["terykons/app/keys.c:347"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
@@ -68,7 +68,7 @@
      "kind": "tap",
      "result": "Leaves step mode and shows HOME; the keys play again.",
      "screen": ["HOME S1"],
-     "source": ["terykons/app/keys.c:322"],
+     "source": ["terykons/app/keys.c:339"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap SEQ", "tap EDIT"], "do": ["tap HOME"], "says": ["HOME S1"], "expect": ["step_mode 0", "page 8"]}
@@ -104,7 +104,7 @@
      "kind": "hold + button",
      "result": "Undoes everything RANDOM did to the track.",
      "screen": ["UNDO PATTERN 1"],
-     "source": ["terykons/app/patterns.c:172"],
+     "source": ["terykons/app/patterns.c:169"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
@@ -121,7 +121,7 @@
      "kind": "hold + button",
      "result": "Undoes everything EUCLID did to the track.",
      "screen": ["UNDO PATTERN 1"],
-     "source": ["terykons/app/patterns.c:172"],
+     "source": ["terykons/app/patterns.c:169"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
@@ -162,7 +162,7 @@
      "kind": "hold + knob",
      "result": "The pattern after or before the one playing (or queued).",
      "screen": ["PATTERN 2"],
-     "source": ["terykons/app/knobs.c:272"],
+     "source": ["terykons/app/knobs.c:273"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": [], "do": ["press HOME", "turn K4 1", "release HOME", "wait 200"], "says": ["PATTERN 2"], "expect": ["pattern 1", "page 8"]}
@@ -174,7 +174,7 @@
      "kind": "hold",
      "result": "Shows the sixteen patterns and what the keys do; let go unused, HOME still acts as a tap.",
      "screen": ["OCT- COPY", "OCT+ PASTE", "REC CLEAR", "EDIT RELOAD", "SEQ UNDO"],
-     "source": ["terykons/app/patterns.c:792"],
+     "source": ["terykons/app/patterns.c:794"],
      "checked": true,
      "checked_by": ["words", "state", "screenshot"],
      "script": {"setup": [], "do": ["press HOME", "wait 500", "release HOME"], "says": ["PAGE TEMPO"], "expect": ["page 16"]}
@@ -198,7 +198,7 @@
      "kind": "hold + button",
      "result": "Pastes the copy into the pattern playing; the first press asks.",
      "screen": ["PASTE INTO 2? OCT+ AGAIN", "PASTE P1 INTO P2"],
-     "source": ["terykons/app/patterns.c:217"],
+     "source": ["terykons/app/patterns.c:216"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
@@ -215,7 +215,7 @@
      "kind": "hold + button",
      "result": "Nothing to paste.",
      "screen": ["PASTE NOTHING COPIED"],
-     "source": ["terykons/app/patterns.c:217"],
+     "source": ["terykons/app/patterns.c:216"],
      "checked": true,
      "checked_by": ["words"],
      "script": {"setup": [], "do": ["press HOME", "tap OCT+", "release HOME"], "says": ["PASTE NOTHING COPIED"], "expect": []}
@@ -227,7 +227,7 @@
      "kind": "hold + button",
      "result": "Clears the pattern playing at once: every track's steps and automation; the sounds and the mixer stay. HOME and SEQ undo it.",
      "screen": ["CLEAR PATTERN 1"],
-     "source": ["terykons/app/clear.c:133"],
+     "source": ["terykons/app/clear.c:130"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
@@ -244,7 +244,7 @@
      "kind": "hold + hold",
      "result": "The same, and the eight sounds and the mixer as on a new FM-1. HOME and SEQ undo it.",
      "screen": ["CLEAR PATTERN 1", "PATTERN 1 EMPTY"],
-     "source": ["terykons/app/clear.c:158"],
+     "source": ["terykons/app/clear.c:155"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
@@ -261,7 +261,7 @@
      "kind": "hold + button",
      "result": "The pattern as it was last saved; the first press asks.",
      "screen": ["RELOAD PATTERN 1? EDIT AGAIN", "RELOAD PATTERN 1"],
-     "source": ["terykons/app/patterns.c:363"],
+     "source": ["terykons/app/patterns.c:362"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
@@ -278,7 +278,7 @@
      "kind": "hold + button",
      "result": "Nothing to reload.",
      "screen": ["RELOAD NOTHING CHANGED"],
-     "source": ["terykons/app/patterns.c:363"],
+     "source": ["terykons/app/patterns.c:362"],
      "checked": true,
      "checked_by": ["words"],
      "script": {"setup": [], "do": ["press HOME", "tap EDIT", "release HOME"], "says": ["RELOAD NOTHING CHANGED"], "expect": []}
@@ -290,7 +290,7 @@
      "kind": "hold + button",
      "result": "The pattern as it was before the last thing that took something from it.",
      "screen": ["UNDO PATTERN 1"],
-     "source": ["terykons/app/patterns.c:172"],
+     "source": ["terykons/app/patterns.c:169"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
@@ -307,7 +307,7 @@
      "kind": "hold + button",
      "result": "Again: done again.",
      "screen": ["REDO PATTERN 1"],
-     "source": ["terykons/app/patterns.c:172"],
+     "source": ["terykons/app/patterns.c:169"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
@@ -324,7 +324,7 @@
      "kind": "hold + button",
      "result": "Everything the clear took comes back, the sound too; in another pattern, the sound alone.",
      "screen": ["UNDO PATTERN 1", "UNDO S1 SOUND"],
-     "source": ["terykons/app/patterns.c:206"],
+     "source": ["terykons/app/patterns.c:205"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
@@ -341,7 +341,7 @@
      "kind": "hold + button",
      "result": "The track's sound as it was before PRESET changed it.",
      "screen": ["UNDO S1 SOUND"],
-     "source": ["terykons/app/patterns.c:172"],
+     "source": ["terykons/app/patterns.c:169"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": [], "do": ["turn PRESET 3", "wait 3300", "press HOME", "tap SEQ", "release HOME"], "says": ["UNDO S1 SOUND"], "expect": ["browser 0"]}
@@ -353,7 +353,7 @@
      "kind": "hold + button",
      "result": "Nothing to undo.",
      "screen": ["UNDO NOTHING"],
-     "source": ["terykons/app/patterns.c:172"],
+     "source": ["terykons/app/patterns.c:169"],
      "checked": true,
      "checked_by": ["words"],
      "script": {"setup": [], "do": ["press HOME", "tap SEQ", "release HOME"], "says": ["UNDO NOTHING"], "expect": []}
@@ -365,7 +365,7 @@
      "kind": "hold + key",
      "result": "A chain: those patterns in that order, round, once HOME is let go.",
      "screen": ["CHAIN 1 2 3"],
-     "source": ["terykons/app/patterns.c:392"],
+     "source": ["terykons/app/patterns.c:391"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": [], "do": ["press HOME", "tapkey 0 100", "tapkey 2 100", "tapkey 4 100", "release HOME"], "says": ["CHAIN 1 2 3"], "expect": ["chain_n 3"]}
@@ -377,7 +377,7 @@
      "kind": "hold + key",
      "result": "Each pattern goes in once: the second press adds nothing.",
      "screen": ["CHAIN 1 2"],
-     "source": ["terykons/app/keys.c:440"],
+     "source": ["terykons/app/keys.c:456"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": [], "do": ["press HOME", "tapkey 0 100", "tapkey 2 100", "tapkey 0 100", "release HOME"], "says": ["CHAIN 1 2"], "expect": ["chain_n 2"]}
@@ -452,7 +452,7 @@
      "kind": "hold + knob",
      "result": "The knob does what it does without HOME; HOME let go is no tap then.",
      "screen": ["S2 VA VCF"],
-     "source": ["terykons/app/buttons.c:433"],
+     "source": ["terykons/app/buttons.c:434"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": [], "do": ["press HOME", "turn SELECT 1", "release HOME"], "says": ["S2 VA VCF"], "expect": ["page 8", "track 1"]}
@@ -481,7 +481,7 @@
      "kind": "hold + button",
      "result": "Plays or stops; HOME let go is no tap then.",
      "screen": ["PLAY"],
-     "source": ["terykons/app/buttons.c:433"],
+     "source": ["terykons/app/buttons.c:434"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": [], "do": ["press HOME", "tap PLAY", "release HOME"], "says": ["PLAY"], "expect": ["page 8", "seq_playing 1"]}
@@ -493,7 +493,7 @@
      "kind": "hold + key",
      "result": "Nothing: the black keys are silent while HOME is held, and HOME's own tap is taken back.",
      "screen": [],
-     "source": ["terykons/app/keys.c:432"],
+     "source": ["terykons/app/keys.c:447"],
      "checked": true,
      "checked_by": ["state"],
      "script": {"setup": ["tap FX"], "do": ["press HOME", "tapkey 1 100", "release HOME"], "says": [], "expect": ["page 4", "voices_held 0"]}
@@ -528,7 +528,7 @@
      "kind": "tap",
      "result": "Opens MIXER; on the mixer's pages the next one: PAN, FILTER, SIDECHAIN, SC TIME; after SC TIME back to the page MIXER was opened from.",
      "screen": ["MIXER", "PAN", "FILTER", "SIDECHAIN", "SC TIME"],
-     "source": ["terykons/app/buttons.c:382"],
+     "source": ["terykons/app/buttons.c:383"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
@@ -545,7 +545,7 @@
      "kind": "hold",
      "result": "A fill for as long as SEL is held: steps with COND FILL play, those with NOT FILL do not; the page stays.",
      "screen": ["FILL ON", "FILL OFF"],
-     "source": ["terykons/app/buttons.c:368"],
+     "source": ["terykons/app/buttons.c:369"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
@@ -563,7 +563,7 @@
      "kind": "hold",
      "result": "No fill while stopped: however long it was held, SEL opens the mixer when let go.",
      "screen": ["MIXER"],
-     "source": ["terykons/app/buttons.c:382"],
+     "source": ["terykons/app/buttons.c:383"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": [], "do": ["press SEL", "wait 700", "release SEL"], "says": ["PAGE MIXER"], "never_says": ["FILL"], "expect": ["page 13"]}
@@ -598,7 +598,7 @@
      "kind": "tap",
      "result": "Opens ENV or ENV 2, the one shown last; again the other. Acts on the press.",
      "screen": ["ENV", "ENV 2"],
-     "source": ["terykons/app/keys.c:347"],
+     "source": ["terykons/app/keys.c:364"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": [], "do": ["tap ENV", "tap ENV", "tap ENV"], "says": ["PAGE ENV, 1 OF 2", "PAGE ENV 2, 2 OF 2", "PAGE ENV, 1 OF 2"], "expect": ["page 2"]}
@@ -621,7 +621,7 @@
      "kind": "tap",
      "result": "Opens MOD, the button's only page. Acts on the press.",
      "screen": ["MOD"],
-     "source": ["terykons/app/keys.c:349"],
+     "source": ["terykons/app/keys.c:366"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": [], "do": ["tap LFO"], "says": ["PAGE MOD"], "expect": ["page 1"]}
@@ -644,7 +644,7 @@
      "kind": "tap",
      "result": "Opens the selected track's sound pages on the one shown last (OSC, or DRUM on a drum track, at first).",
      "screen": ["OSC"],
-     "source": ["terykons/app/buttons.c:413"],
+     "source": ["terykons/app/buttons.c:414"],
      "checked": true,
      "checked_by": ["words"],
      "script": {"setup": [], "do": ["tap EDIT", "tap EDIT", "tap HOME", "tap EDIT"], "says": ["PAGE OSC, 1 OF 8", "PAGE SHAPE, 2 OF 8", "PAGE HOME", "PAGE SHAPE, 2 OF 8"], "expect": []}
@@ -656,7 +656,7 @@
      "kind": "tap",
      "result": "The next of the sound's pages, and round.",
      "screen": ["SHAPE"],
-     "source": ["terykons/app/buttons.c:413"],
+     "source": ["terykons/app/buttons.c:414"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap EDIT"], "do": ["tap EDIT"], "says": ["PAGE SHAPE, 2 OF 8"], "expect": ["page 10"]}
@@ -697,7 +697,7 @@
      "kind": "hold + knob",
      "result": "Changes nothing: SLIDE needs the step held first.",
      "screen": ["SLIDE HOLD A STEP FIRST"],
-     "source": ["terykons/app/knobs.c:346"],
+     "source": ["terykons/app/knobs.c:347"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap EDIT"], "do": ["press EDIT", "turn K4 1", "release EDIT"], "says": ["SLIDE HOLD A STEP FIRST"], "expect": ["page 0"]}
@@ -709,7 +709,7 @@
      "kind": "hold + knob",
      "result": "Right the DEEP pages (18), left QUICK (9).",
      "screen": ["FM DEEP", "FM QUICK"],
-     "source": ["terykons/app/knobs.c:277"],
+     "source": ["terykons/app/knobs.c:278"],
      "checked": true,
      "checked_by": ["words"],
      "script": {"setup": ["turn ALGO 14", "wait 1600", "tap EDIT"], "do": ["press EDIT", "turn K4 1", "turn K4 -1", "release EDIT"], "says": ["FM DEEP", "FM QUICK"], "expect": []}
@@ -721,7 +721,7 @@
      "kind": "hold + key",
      "result": "Clears that step's locks, sound, condition, SLIDE, MICRO and RATCHET (in step mode on the page shown, elsewhere steps 1 to 16).",
      "screen": ["LOCKS CLEARED 1"],
-     "source": ["terykons/app/keys.c:458"],
+     "source": ["terykons/app/keys.c:477"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
@@ -750,7 +750,7 @@
      "kind": "hold + button",
      "result": "Plays or stops; EDIT let go is no tap then.",
      "screen": ["PLAY"],
-     "source": ["terykons/app/buttons.c:448"],
+     "source": ["terykons/app/buttons.c:449"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": [], "do": ["press EDIT", "tap PLAY", "release EDIT"], "says": ["PLAY"], "expect": ["page 8", "seq_playing 1"]}
@@ -762,7 +762,7 @@
      "kind": "hold + button",
      "result": "The octave changes, on every page (in step mode the page of steps); EDIT let go is no tap then.",
      "screen": ["OCTAVE +1"],
-     "source": ["terykons/app/buttons.c:448"],
+     "source": ["terykons/app/buttons.c:449"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": [], "do": ["press EDIT", "tap OCT+", "release EDIT"], "says": ["OCTAVE +1"], "expect": ["page 8", "octave 1"]}
@@ -785,7 +785,7 @@
      "kind": "tap",
      "result": "Opens GLO's page shown last; on its pages the next: GLO, MIDI, USB, BT, BT AUDIO, LINK, SCREEN, DEMOS, DEBUG, and round.",
      "screen": ["GLO", "MIDI", "USB", "BT", "BT AUDIO", "LINK", "SCREEN", "DEMOS", "DEBUG"],
-     "source": ["terykons/app/keys.c:336"],
+     "source": ["terykons/app/keys.c:353"],
      "checked": true,
      "checked_by": ["words"],
      "script": {
@@ -813,7 +813,7 @@
      "kind": "tap",
      "result": "Opens the GLO page shown last, not always the first.",
      "screen": ["MIDI"],
-     "source": ["terykons/app/keys.c:351"],
+     "source": ["terykons/app/keys.c:368"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap GLO", "tap GLO", "tap HOME"], "do": ["tap GLO"], "says": ["PAGE MIDI, 2 OF 9"], "expect": ["page 17"]}
@@ -877,7 +877,7 @@
      "kind": "tap, then tap",
      "result": "Closes the browser, keeps the sound, and the button does what it always does (EDIT closes it when let go).",
      "screen": ["HALL"],
-     "source": ["terykons/app/buttons.c:149"],
+     "source": ["terykons/app/buttons.c:152"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["turn PRESET 3"], "do": ["tap FX"], "says": ["PAGE HALL"], "expect": ["browser 0", "page 4"]}
@@ -924,7 +924,7 @@
      "kind": "tap",
      "result": "Saves the settings, the pattern, the song and Link's settings; the white keys light one after another.",
      "screen": ["SAVED"],
-     "source": ["terykons/app/buttons.c:246"],
+     "source": ["terykons/app/buttons.c:248"],
      "checked": true,
      "checked_by": ["words"],
      "script": {"setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100", "tap HOME"], "do": ["tap SAVE", "wait 1500"], "says": ["SAVED"], "expect": []}
@@ -936,7 +936,7 @@
      "kind": "hold",
      "result": "Shows the 64 places for sounds, 16 a page; let go unused, it saves as a tap does.",
      "screen": ["SAVE AS"],
-     "source": ["terykons/app/browser.c:453"],
+     "source": ["terykons/app/browser.c:457"],
      "checked": true,
      "checked_by": ["words", "screenshot"],
      "script": {"setup": [], "do": ["press SAVE", "wait 500", "release SAVE", "wait 800"], "says": ["SAVED"], "expect": []}
@@ -948,7 +948,7 @@
      "kind": "hold + key",
      "result": "Saves the selected track's sound in that place, replacing what was there.",
      "screen": ["PRESET QUEUED AMVROSIIVKA", "PRESET SAVED"],
-     "source": ["terykons/app/browser.c:428"],
+     "source": ["terykons/app/browser.c:432"],
      "checked": true,
      "checked_by": ["words"],
      "script": {"setup": [], "do": ["press SAVE", "wait 400", "tapkey 0 100", "release SAVE", "wait 1500"], "says": ["PRESET QUEUED AMVROSIIVKA", "PRESET SAVED"], "expect": []}
@@ -960,7 +960,7 @@
      "kind": "hold + key",
      "result": "The first press only shows the places; press it again to save.",
      "screen": ["KEY AGAIN TO SAVE", "PRESET QUEUED AMVROSIIVKA"],
-     "source": ["terykons/app/keys.c:431"],
+     "source": ["terykons/app/keys.c:446"],
      "checked": true,
      "checked_by": ["words"],
      "script": {"setup": [], "do": ["press SAVE", "tapkey 0 100", "tapkey 0 100", "release SAVE"], "says": ["KEY AGAIN TO SAVE", "PRESET QUEUED AMVROSIIVKA"], "expect": []}
@@ -996,7 +996,7 @@
      "kind": "hold + key",
      "result": "The sound waits in RAM and is written once stopped and quiet.",
      "screen": ["PRESET QUEUED STOP TO SAVE"],
-     "source": ["terykons/app/browser.c:449"],
+     "source": ["terykons/app/browser.c:453"],
      "checked": true,
      "checked_by": ["words"],
      "script": {"setup": ["tap PLAY", "wait 200"], "do": ["press SAVE", "wait 400", "tapkey 2 100", "release SAVE"], "says": ["PRESET QUEUED STOP TO SAVE"], "expect": []}
@@ -1008,7 +1008,7 @@
      "kind": "by itself",
      "result": "The settings (sounds, mixer, effect, tempo, chain), the song and Link's settings save themselves if they changed. The pattern does not: it is saved by SAVE or when you leave it.",
      "screen": [],
-     "source": ["terykons/app/buttons.c:270"],
+     "source": ["terykons/app/buttons.c:272"],
      "checked": true,
      "checked_by": ["state"],
      "script": {"setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100", "tap HOME", "turn K1 5"], "do": ["wait 9000"], "says": [], "expect": ["autosaves 1", "dirty 1"]}
@@ -1020,7 +1020,7 @@
      "kind": "hold + button",
      "result": "HOME's next page opens and SAVE still saves when let go.",
      "screen": ["TEMPO", "SAVED"],
-     "source": ["terykons/app/buttons.c:246"],
+     "source": ["terykons/app/buttons.c:248"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": [], "do": ["press SAVE", "wait 400", "tap HOME", "release SAVE", "wait 800"], "says": ["PAGE TEMPO", "SAVED"], "expect": ["page 16"]}
@@ -1043,7 +1043,7 @@
      "kind": "tap",
      "result": "Opens the arp's page shown last; again the next: ARP, ARP 2, RANDOM, EUCLID, KEYS, and round.",
      "screen": ["ARP", "ARP 2", "RANDOM", "EUCLID", "KEYS"],
-     "source": ["terykons/app/keys.c:345"],
+     "source": ["terykons/app/keys.c:362"],
      "checked": true,
      "checked_by": ["words"],
      "script": {
@@ -1060,7 +1060,7 @@
      "kind": "tap",
      "result": "Opens RANDOM at once, again EUCLID: a drum track has no arp.",
      "screen": ["RANDOM", "EUCLID"],
-     "source": ["terykons/app/keys.c:343"],
+     "source": ["terykons/app/keys.c:360"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["turn SELECT 4", "wait 1600"], "do": ["tap ARP", "tap ARP"], "says": ["PAGE RANDOM, 1 OF 2", "PAGE EUCLID, 2 OF 2"], "expect": ["page 41"]}
@@ -1095,7 +1095,7 @@
      "kind": "hold",
      "result": "Erases the selected track's steps as the sequencer passes them, for as long as SEQ is held.",
      "screen": ["ERASE S1"],
-     "source": ["terykons/app/keys.c:73"],
+     "source": ["terykons/app/keys.c:91"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
@@ -1112,7 +1112,7 @@
      "kind": "tap",
      "result": "Changes nothing and says how to erase.",
      "screen": ["HOLD SEQ TO ERASE"],
-     "source": ["terykons/app/buttons.c:322"],
+     "source": ["terykons/app/buttons.c:323"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap PLAY", "tap REC", "wait 200"], "do": ["tap SEQ"], "says": ["HOLD SEQ TO ERASE"], "expect": ["rec 1", "step_mode 0"]}
@@ -1124,7 +1124,7 @@
      "kind": "tap",
      "result": "Changes nothing and says how to end recording.",
      "screen": ["REC ON REC TO STOP"],
-     "source": ["terykons/app/buttons.c:322"],
+     "source": ["terykons/app/buttons.c:323"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap REC"], "do": ["tap SEQ"], "says": ["REC ON REC TO STOP"], "expect": ["rec 1", "step_mode 0"]}
@@ -1136,7 +1136,7 @@
      "kind": "tap",
      "result": "Step mode on: the grid of every track; the white keys are the selected track's steps.",
      "screen": ["STEP ON"],
-     "source": ["terykons/app/buttons.c:338"],
+     "source": ["terykons/app/buttons.c:339"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": [], "do": ["tap SEQ"], "says": ["STEP ON"], "expect": ["step_mode 1", "page 8"]}
@@ -1148,7 +1148,7 @@
      "kind": "tap",
      "result": "The selected track alone: a synth track's notes as a piano roll, a drum track's 64 steps.",
      "screen": ["S1 NOTES"],
-     "source": ["terykons/app/buttons.c:359"],
+     "source": ["terykons/app/buttons.c:360"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap SEQ"], "do": ["tap SEQ"], "says": ["S1 NOTES"], "expect": ["step_mode 2"]}
@@ -1160,7 +1160,7 @@
      "kind": "tap",
      "result": "The drum track's 64 steps, a page a row.",
      "screen": ["D1 STEPS"],
-     "source": ["terykons/app/buttons.c:359"],
+     "source": ["terykons/app/buttons.c:360"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap SEQ", "tapkey 10 100"], "do": ["tap SEQ"], "says": ["D1 STEPS"], "expect": ["step_mode 2"]}
@@ -1172,7 +1172,7 @@
      "kind": "tap",
      "result": "Step mode off, back to the page it was turned on from.",
      "screen": ["STEP OFF"],
-     "source": ["terykons/app/buttons.c:338"],
+     "source": ["terykons/app/buttons.c:339"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap EDIT", "tap SEQ", "tap SEQ"], "do": ["tap SEQ"], "says": ["STEP OFF"], "expect": ["step_mode 0", "page 0"]}
@@ -1184,7 +1184,7 @@
      "kind": "tap",
      "result": "Back to the grid; step mode stays on.",
      "screen": ["SEQ"],
-     "source": ["terykons/app/buttons.c:327"],
+     "source": ["terykons/app/buttons.c:328"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap SEQ", "tap EDIT"], "do": ["tap SEQ"], "says": ["PAGE SEQ"], "expect": ["step_mode 1", "page 8"]}
@@ -1196,7 +1196,7 @@
      "kind": "hold + key",
      "result": "That step is the last: the track's LENGTH (in step mode on the page of steps shown, elsewhere 1 to 16).",
      "screen": ["LENGTH 12"],
-     "source": ["terykons/app/keys.c:446"],
+     "source": ["terykons/app/keys.c:463"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": [], "do": ["press SEQ", "tapkey 19 100", "release SEQ"], "says": ["LENGTH 12"], "expect": ["seq_length 12", "step_mode 0"]}
@@ -1208,7 +1208,7 @@
      "kind": "hold + button",
      "result": "A LENGTH past 16: the white keys are the page of steps shown.",
      "screen": ["LENGTH 24"],
-     "source": ["terykons/app/keys.c:411"],
+     "source": ["terykons/app/keys.c:428"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap SEQ"], "do": ["tap OCT+", "press SEQ", "tapkey 12 100", "release SEQ"], "says": ["PAGE 2", "LENGTH 24"], "expect": ["seq_length 24", "step_mode 1"]}
@@ -1302,7 +1302,7 @@
      "kind": "hold + knob",
      "result": "The track's sound for the whole pattern, on every step; the track's own sound stays.",
      "screen": ["ALL STEPS OLHYNKA"],
-     "source": ["terykons/app/browser.c:373"],
+     "source": ["terykons/app/browser.c:377"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": [], "do": ["press SEQ", "turn PRESET 1", "release SEQ"], "says": ["ALL STEPS OLHYNKA"], "expect": ["step_mode 0", "locks >0", "browser 0"]}
@@ -1314,7 +1314,7 @@
      "kind": "hold + button",
      "result": "The selected track's steps and automation go at once; its LENGTH and its sound stay. HOME and SEQ undo it.",
      "screen": ["CLEAR S1"],
-     "source": ["terykons/app/clear.c:133"],
+     "source": ["terykons/app/clear.c:130"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
@@ -1331,7 +1331,7 @@
      "kind": "hold + hold",
      "result": "The same, and the track's sound, LENGTH, SPEED and voices as on a new FM-1; its place in the mixer stays. HOME and SEQ undo it.",
      "screen": ["CLEAR S1", "S1 EMPTY"],
-     "source": ["terykons/app/clear.c:158"],
+     "source": ["terykons/app/clear.c:155"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
@@ -1348,7 +1348,7 @@
      "kind": "hold + button",
      "result": "Copies the selected track.",
      "screen": ["COPY S1"],
-     "source": ["terykons/app/patterns.c:268"],
+     "source": ["terykons/app/patterns.c:267"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100", "tap HOME"], "do": ["press SEQ", "tap OCT-", "release SEQ"], "says": ["COPY S1"], "expect": ["step_mode 0"]}
@@ -1360,7 +1360,7 @@
      "kind": "hold + button",
      "result": "Pastes the copied track into the selected one; the first press asks.",
      "screen": ["PASTE S1 INTO S2? OCT+ AGAIN", "PASTE S1 INTO S2"],
-     "source": ["terykons/app/patterns.c:299"],
+     "source": ["terykons/app/patterns.c:298"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
@@ -1377,7 +1377,7 @@
      "kind": "hold + button",
      "result": "Refused: a synth track goes to a synth track, a drum track to a drum track.",
      "screen": ["PASTE S1 SYNTH TRACKS ONLY"],
-     "source": ["terykons/app/patterns.c:299"],
+     "source": ["terykons/app/patterns.c:298"],
      "checked": true,
      "checked_by": ["words"],
      "script": {
@@ -1423,7 +1423,7 @@
      "kind": "hold + button",
      "result": "Plays or stops; SEQ let go is no tap then.",
      "screen": ["PLAY"],
-     "source": ["terykons/app/buttons.c:313"],
+     "source": ["terykons/app/buttons.c:314"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": [], "do": ["press SEQ", "tap PLAY", "release SEQ"], "says": ["PLAY"], "expect": ["step_mode 0", "seq_playing 1"]}
@@ -1435,7 +1435,7 @@
      "kind": "hold + key",
      "result": "The track's LENGTH, as on every page; no row is added, nothing is muted.",
      "screen": ["LENGTH 4"],
-     "source": ["terykons/app/keys.c:446"],
+     "source": ["terykons/app/keys.c:463"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap HOME", "tap HOME", "tap HOME"], "do": ["press SEQ", "tapkey 6 100", "release SEQ"], "says": ["LENGTH 4"], "expect": ["seq_length 4", "song_n 0"]}
@@ -1447,7 +1447,7 @@
      "kind": "hold + knob",
      "result": "The TEMPO changes as without SEQ; SEQ let go is no tap then.",
      "screen": ["TEMPO 125"],
-     "source": ["terykons/app/steps.c:642", "terykons/app/buttons.c:313"],
+     "source": ["terykons/app/steps.c:642", "terykons/app/buttons.c:314"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": [], "do": ["press SEQ", "turn K1 5", "release SEQ"], "says": ["TEMPO 125"], "expect": ["step_mode 0", "bpm 125"]}
@@ -1605,7 +1605,7 @@
      "kind": "tap",
      "result": "Recording stops when REC is let go; the sequencer plays on.",
      "screen": ["REC OFF"],
-     "source": ["terykons/app/buttons.c:453"],
+     "source": ["terykons/app/buttons.c:454"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap PLAY", "tap REC", "wait 200"], "do": ["tap REC"], "says": ["REC OFF"], "expect": ["rec 0", "seq_playing 1"]}
@@ -1716,7 +1716,7 @@
      "kind": "tap",
      "result": "The keys an octave down or up, -2 to +2; a key held keeps its note.",
      "screen": ["OCTAVE +1"],
-     "source": ["terykons/app/text.c:157"],
+     "source": ["terykons/app/text.c:174"],
      "checked": true,
      "checked_by": ["words"],
      "script": {
@@ -1733,7 +1733,7 @@
      "kind": "tap",
      "result": "The page before or after of the same button, round; from PATTERN on to SONG only HOME.",
      "screen": ["FILTER"],
-     "source": ["terykons/app/keys.c:360"],
+     "source": ["terykons/app/keys.c:377"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
@@ -1881,7 +1881,7 @@
      "kind": "turn",
      "result": "NOTES: that share of the steps take another step's notes, some an octave up or down.",
      "screen": ["NOTES 50%"],
-     "source": ["terykons/app/random.c:107"],
+     "source": ["terykons/app/random.c:119"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
@@ -1910,7 +1910,7 @@
      "kind": "turn",
      "result": "HITS: so many hits, spread as evenly as they go over STEPS; 0 gives the track back as it was.",
      "screen": ["EUCLID 5 OF 16"],
-     "source": ["terykons/app/random.c:236"],
+     "source": ["terykons/app/random.c:246"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP"], "do": ["turn K1 5"], "says": ["EUCLID 5 OF 16"], "expect": ["euclid0 5", "steps_on 9361"]}
@@ -2028,7 +2028,7 @@
      "kind": "turn",
      "result": "VOICES of the selected track: OFF, MONO, 2, 3, 4; four in all.",
      "screen": ["S1 VOICES NO VOICE FREE", "S1 VOICES OFF"],
-     "source": ["terykons/app/text.c:187"],
+     "source": ["terykons/app/text.c:204"],
      "checked": true,
      "checked_by": ["words"],
      "script": {"setup": ["tap GLO"], "do": ["turn K1 1", "turn K1 -1"], "says": ["S1 VOICES NO VOICE FREE", "S1 VOICES OFF"], "expect": []}
@@ -2100,7 +2100,7 @@
      "kind": "turn",
      "result": "Loads what K2 picked: the demos missing, or a style's song, into the empty patterns; the song's rows into an empty song.",
      "screen": ["DEMOS LOADING", "DEMOS IN 1 2 3 4 5 6", "SONG IN: SEE HOME, SONG", "SONG NOT EMPTY: CLEAR IT"],
-     "source": ["terykons/app/patterns.c:635"],
+     "source": ["terykons/app/patterns.c:634"],
      "checked": true,
      "checked_by": ["words"],
      "script": {
@@ -2117,7 +2117,7 @@
      "kind": "turn",
      "result": "Picks what K1 loads: all the demos, or the song of one style.",
      "screen": ["PICK ELECTRO SONG", "PICK ALL DEMOS"],
-     "source": ["terykons/app/patterns.c:635"],
+     "source": ["terykons/app/patterns.c:634"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
@@ -2134,7 +2134,7 @@
      "kind": "turn",
      "result": "The new demos over those of 0.75 to 1.6 still as they came. Stopped only.",
      "screen": ["DEMOS LOADING", "DEMOS UPDATED", "DEMOS NOTHING TO UPDATE"],
-     "source": ["terykons/app/patterns.c:660"],
+     "source": ["terykons/app/patterns.c:659"],
      "checked": true,
      "checked_by": ["words"],
      "script": {"setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"], "do": ["turn K3 1"], "says": ["DEMOS NOTHING TO UPDATE"], "expect": []}
@@ -2146,7 +2146,7 @@
      "kind": "turn",
      "result": "CORES: right 2, left 1, until the next start.",
      "screen": ["CORES 1", "CORES 2"],
-     "source": ["terykons/app/buttons.c:483"],
+     "source": ["terykons/app/buttons.c:484"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["press GLO", "turn SELECT -1", "release GLO"], "do": ["turn K1 -1", "turn K1 1"], "says": ["CORES 1", "CORES 2"], "expect": ["dual_core 1"]}
@@ -2218,7 +2218,7 @@
      "kind": "turn",
      "result": "MODE: OFF, UP, DOWN, UP-DOWN, RANDOM, AS PLAYED, CHORD.",
      "screen": ["MODE UP"],
-     "source": ["terykons/app/params.c:627"],
+     "source": ["terykons/app/params.c:628"],
      "checked": true,
      "checked_by": ["words"],
      "script": {"setup": ["tap ARP"], "do": ["turn K1 1"], "says": ["MODE UP"], "expect": []}
@@ -2230,7 +2230,7 @@
      "kind": "turn",
      "result": "GATE: 5 to 100 %.",
      "screen": ["GATE 55%"],
-     "source": ["terykons/app/params.c:627"],
+     "source": ["terykons/app/params.c:628"],
      "checked": true,
      "checked_by": ["words"],
      "script": {"setup": ["tap ARP", "tap ARP"], "do": ["turn K1 5"], "says": ["GATE 55%"], "expect": []}
@@ -2254,7 +2254,7 @@
      "kind": "turn",
      "result": "QUALITY: DIGITAL, VINTAGE, CLEAN TAPE, DIRTY TAPE.",
      "screen": ["QUALITY VINTAGE"],
-     "source": ["terykons/app/params.c:677"],
+     "source": ["terykons/app/params.c:678"],
      "checked": true,
      "checked_by": ["words"],
      "script": {"setup": ["tap FX", "tap FX"], "do": ["turn K1 1"], "says": ["QUALITY VINTAGE"], "expect": []}
@@ -2396,7 +2396,7 @@
      "kind": "turn",
      "result": "VELOCITY: each step harder or softer.",
      "screen": ["VELOCITY 50%"],
-     "source": ["terykons/app/random.c:107"],
+     "source": ["terykons/app/random.c:119"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100", "tap HOME", "tap ARP", "tap ARP", "tap ARP"], "do": ["turn K2 50"], "says": ["VELOCITY 50%"], "expect": ["random1 50"]}
@@ -2408,7 +2408,7 @@
      "kind": "turn",
      "result": "STEPS: the round the hits are spread over, 1 to the track's LENGTH.",
      "screen": ["EUCLID 5 OF 8"],
-     "source": ["terykons/app/random.c:236"],
+     "source": ["terykons/app/random.c:246"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP", "turn K1 5"], "do": ["turn K2 -8"], "says": ["EUCLID 5 OF 8"], "expect": ["euclid1 8"]}
@@ -2538,7 +2538,7 @@
      "kind": "turn",
      "result": "Clears the peaks and the counters.",
      "screen": ["DEBUG RESET"],
-     "source": ["terykons/app/buttons.c:489"],
+     "source": ["terykons/app/buttons.c:490"],
      "checked": true,
      "checked_by": ["words"],
      "script": {"setup": ["press GLO", "turn SELECT -1", "release GLO"], "do": ["turn K2 1"], "says": ["DEBUG RESET"], "expect": []}
@@ -2610,7 +2610,7 @@
      "kind": "turn",
      "result": "RATE: 1/32 to 1/2, triplets and dotted.",
      "screen": ["RATE 1/8T"],
-     "source": ["terykons/app/params.c:627"],
+     "source": ["terykons/app/params.c:628"],
      "checked": true,
      "checked_by": ["words"],
      "script": {"setup": ["tap ARP"], "do": ["turn K2 1"], "says": ["RATE 1/8T"], "expect": []}
@@ -2622,7 +2622,7 @@
      "kind": "turn",
      "result": "HOLD: right ON, left OFF: the arp goes on with the keys let go.",
      "screen": ["HOLD ON"],
-     "source": ["terykons/app/params.c:627"],
+     "source": ["terykons/app/params.c:628"],
      "checked": true,
      "checked_by": ["words"],
      "script": {"setup": ["tap ARP", "tap ARP"], "do": ["turn K2 1"], "says": ["HOLD ON"], "expect": []}
@@ -2782,7 +2782,7 @@
      "kind": "turn",
      "result": "SOUND: each step gets locks of its own around the track's sound.",
      "screen": ["SOUND 50%"],
-     "source": ["terykons/app/random.c:107"],
+     "source": ["terykons/app/random.c:119"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
@@ -2799,7 +2799,7 @@
      "kind": "turn",
      "result": "ROTATE: the round starts so many steps later.",
      "screen": ["ROTATE 1"],
-     "source": ["terykons/app/random.c:236"],
+     "source": ["terykons/app/random.c:246"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP", "turn K1 4"], "do": ["turn K3 1"], "says": ["ROTATE 1"], "expect": ["euclid2 1"]}
@@ -2905,7 +2905,7 @@
      "kind": "turn",
      "result": "The CPU's clock from the next start, 360 or 396 MHz; SAVE keeps it.",
      "screen": ["CPU 396 MHZ: SAVE, RESTART"],
-     "source": ["terykons/app/buttons.c:496"],
+     "source": ["terykons/app/buttons.c:497"],
      "checked": true,
      "checked_by": ["words"],
      "script": {"setup": ["press GLO", "turn SELECT -1", "release GLO"], "do": ["turn K3 1", "turn K3 -1"], "says": ["CPU 396 MHZ: SAVE, RESTART", "CPU 360 MHZ"], "expect": []}
@@ -2977,7 +2977,7 @@
      "kind": "turn",
      "result": "OCTAVES: 1 to 4.",
      "screen": ["OCTAVES 2"],
-     "source": ["terykons/app/params.c:627"],
+     "source": ["terykons/app/params.c:628"],
      "checked": true,
      "checked_by": ["words"],
      "script": {"setup": ["tap ARP"], "do": ["turn K3 1"], "says": ["OCTAVES 2"], "expect": []}
@@ -3161,7 +3161,7 @@
      "kind": "turn",
      "result": "ROLL: another throw with the same amounts, 1 to 99.",
      "screen": ["ROLL 2"],
-     "source": ["terykons/app/random.c:107"],
+     "source": ["terykons/app/random.c:119"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100", "tap HOME", "tap ARP", "tap ARP", "tap ARP"], "do": ["turn K4 1"], "says": ["ROLL 2"], "expect": ["random3 2"]}
@@ -3173,7 +3173,7 @@
      "kind": "turn",
      "result": "ACCENT: every hit but the first of each round softer.",
      "screen": ["ACCENT 50%"],
-     "source": ["terykons/app/random.c:236"],
+     "source": ["terykons/app/random.c:246"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP", "turn K1 4"], "do": ["turn K4 50"], "says": ["ACCENT 50%"], "expect": ["euclid3 50", "stepvel0 100", "stepvel4 60"]}
@@ -3529,7 +3529,7 @@
      "kind": "by itself",
      "result": "The browser closes, the sound chosen stays.",
      "screen": [],
-     "source": ["terykons/app/browser.c:176"],
+     "source": ["terykons/app/browser.c:180"],
      "checked": true,
      "checked_by": ["state"],
      "script": {"setup": [], "do": ["turn PRESET 1", "wait 3300"], "says": [], "expect": ["browser 0"]}
@@ -3585,7 +3585,7 @@
      "kind": "turn",
      "result": "The volume of the speaker and the headphones, 0 to 100 %; the foot of the page shows it as VOL.",
      "screen": ["VOL 50%"],
-     "source": ["terykons/app/bands.c:182"],
+     "source": ["terykons/app/bands.c:180"],
      "checked": true,
      "checked_by": ["screenshot"]
     }
@@ -3607,7 +3607,7 @@
      "kind": "key",
      "result": "Plays the note on the selected track with its velocity, or at 100 with VELOCITY OFF; key 1 is F3 at OCT +0. The key's pressure opens a synth track's filter.",
      "screen": [],
-     "source": ["terykons/app/keys.c:482"],
+     "source": ["terykons/app/keys.c:501"],
      "checked": true,
      "checked_by": ["state"],
      "script": {"setup": [], "do": ["key 0 down 100 0"], "says": [], "expect": ["voices_held 1"]}
@@ -3773,7 +3773,7 @@
      "kind": "key",
      "result": "Taps the tempo: from the third tap the average of the last four beats.",
      "screen": ["TAP AGAIN", "TAP TEMPO 120"],
-     "source": ["terykons/app/keys.c:368"],
+     "source": ["terykons/app/keys.c:385"],
      "checked": true,
      "checked_by": ["words"],
      "script": {"setup": ["tap HOME"], "do": ["tapkey 0 100", "wait 350", "tapkey 0 100", "wait 350", "tapkey 0 100"], "says": ["TAP AGAIN", "TAP AGAIN", "TAP TEMPO 120"], "expect": []}
@@ -3916,7 +3916,7 @@
      "kind": "hold + knob",
      "result": "Changes nothing.",
      "screen": ["LOCK NOT ON THIS PAGE"],
-     "source": ["terykons/app/knobs.c:355"],
+     "source": ["terykons/app/knobs.c:356"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
@@ -3933,7 +3933,7 @@
      "kind": "hold + button",
      "result": "The mixer opens with the step still held: VOL, SEND, PAN, FILTER and RESONANCE lock on it.",
      "screen": ["LOCK VOL 95"],
-     "source": ["terykons/app/keys.c:465"],
+     "source": ["terykons/app/keys.c:484"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
@@ -3950,7 +3950,7 @@
      "kind": "hold + knob",
      "result": "K4 locks too where it stands for a knob that locks: on OUTPUT it is CUTOFF.",
      "screen": ["LOCK CUTOFF 14.1K"],
-     "source": ["terykons/app/params.c:154", "terykons/app/voices.c:381"],
+     "source": ["terykons/app/params.c:154", "terykons/app/voices.c:380"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
@@ -3967,7 +3967,7 @@
      "kind": "hold + knob",
      "result": "The step's own sound: the browser for the step, OWN SOUND first.",
      "screen": ["STEP 1 SOUND (the list's title)", "STEP 1 OLHYNKA"],
-     "source": ["terykons/app/browser.c:210"],
+     "source": ["terykons/app/browser.c:214"],
      "checked": true,
      "checked_by": ["words", "state", "screenshot"],
      "script": {
@@ -4042,7 +4042,7 @@
      "kind": "key",
      "result": "Nothing: white keys 9 to 16 and black keys 9 to 11 are silent here.",
      "screen": [],
-     "source": ["terykons/app/keys.c:465"],
+     "source": ["terykons/app/keys.c:484"],
      "checked": true,
      "checked_by": ["state"],
      "script": {"setup": ["tap SEL"], "do": ["tapkey 14 100", "tapkey 20 100"], "says": [], "expect": ["voices_held 0", "mute 0", "solo 0"]}
@@ -4143,7 +4143,7 @@
      "kind": "key",
      "result": "Silent: the scale is on the white keys.",
      "screen": ["MINOR WHITE KEYS ONLY"],
-     "source": ["terykons/app/keys.c:544"],
+     "source": ["terykons/app/keys.c:563"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP", "tap ARP", "turn K2 2"], "do": ["key 1 down 100 0"], "says": ["MINOR WHITE KEYS ONLY"], "expect": ["held_n 0"]}
@@ -4155,7 +4155,7 @@
      "kind": "key",
      "result": "Selects track S1 to S4, D1 to D4.",
      "screen": ["D1 KICK"],
-     "source": ["terykons/app/keys.c:477"],
+     "source": ["terykons/app/keys.c:496"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap SEQ"], "do": ["tapkey 10 100"], "says": ["D1 KICK"], "expect": ["track 4", "step_mode 1"]}
@@ -6973,7 +6973,7 @@
    ],
    "keys": "Notes on the selected track; in step mode the white keys are its steps and black keys 1 to 8 select the track.",
    "note": "An empty track takes the chord played last.",
-   "source": ["terykons/app/random.c:168"],
+   "source": ["terykons/app/random.c:180"],
    "checked": true,
    "script": {"setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP"], "page": "PAGE EUCLID, 4 OF 5", "turns": [5, -3, 3, 5], "says": ["EUCLID 5 OF 16", "EUCLID 10 OF 13", "ROTATE", "ACCENT"]},
    "lock_setup": ["tap SEQ", "tapkey 0 100", "tap ARP", "tap ARP", "tap ARP", "tap ARP", "key 0 down 100 0"]
@@ -6994,7 +6994,7 @@
    ],
    "keys": "Notes on the selected track; in step mode the white keys are its steps and black keys 1 to 8 select the track.",
    "note": "The second of a drum track's two pages.",
-   "source": ["terykons/app/random.c:168"],
+   "source": ["terykons/app/random.c:180"],
    "checked": true,
    "script": {
     "setup": ["turn SELECT 4", "wait 1700", "tap ARP", "tap ARP"],
@@ -7863,7 +7863,7 @@
     "name": "USB",
     "what": "Power; a MIDI interface in and out; a sound card (ten inputs of the computer's: the mix and the eight tracks, and the computer's sound back to the FM-1); a network adapter while Ableton Link goes over the cable; the installer and the companion page.",
     "position": null,
-    "source": ["terykons/fm1.toml:17", "terykons/fm1.toml:92", "base/include/plat.h:120"],
+    "source": ["terykons/fm1.toml:17", "terykons/fm1.toml:91", "base/include/plat.h:120"],
     "not_known": "Where it is on the case; the plug's type: no source in the project says USB-C of the FM-1 itself (base/bsp/docs/USB_HOST.md:90 speaks of USB-C adapters)."
    },
    {
@@ -7887,7 +7887,7 @@
    {
     "name": "Bluetooth and Wi-Fi radio",
     "what": "Bluetooth MIDI (GLO, BT); the mix to Bluetooth headphones (GLO, BT AUDIO); Wi-Fi for Ableton Link (GLO, LINK).",
-    "source": ["terykons/fm1.toml:85", "terykons/fm1.toml:88"]
+    "source": ["terykons/fm1.toml:84", "terykons/fm1.toml:87"]
    }
   ],
   "not_there": [

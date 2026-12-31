@@ -60,14 +60,18 @@ class ChordBank {
       float inversion, float* ratios, float* amplitudes);
   
   inline void Sort() {
+    // (Terykons 1.16) each put in its place among those before it: std::sort for four numbers was 1.4 KB of code
     for (int i = 0; i < kChordNumNotes; ++i) {
       float r = ratio(i);
       while (r > 2.0f) {
         r *= 0.5f;
       }
-      sorted_ratios_[i] = r;
+      int j = i;
+      for (; j > 0 && r < sorted_ratios_[j - 1]; --j) {
+        sorted_ratios_[j] = sorted_ratios_[j - 1];
+      }
+      sorted_ratios_[j] = r;
     }
-    std::sort(&sorted_ratios_[0], &sorted_ratios_[kChordNumNotes]);
   }
   
   inline void set_chord(float parameter) {

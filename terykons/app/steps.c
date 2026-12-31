@@ -494,7 +494,7 @@ static void length_double(int32_t e)
     ui.redraw = 1;
 }
 
-/* (0.62) the selected track's SPEED (SEQ held, K3 on SEQ's page): its step a 16th, an 8th, a quarter, a half */
+/* (0.62) the selected track's SPEED (SEQ held, K4 on SEQ's page): its step a 16th, an 8th, a quarter, a half */
 static const char *const SPEED_NAME[4] = {"1/16", "1/8", "1/4", "1/2"};
 static void speed_turn(int32_t e)
 {

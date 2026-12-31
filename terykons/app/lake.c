@@ -257,11 +257,9 @@ static void draw_lake(int32_t dy, uint32_t now)
     {                                        /* the track, over the sky, as every page has it (0.50; the page's name
                                               * until 0.49: the tabs over it now); its shadow: readable by day */
         const char *e = grav_engine_name(engine_shown());
-        const int32_t x = 8 + text_w(&FONT_XS, TRACK_NAME[track_sel]) + 5;
-        cv_text(9, 25 + dy, &FONT_XS, TRACK_NAME[track_sel], C_BLACK);
-        cv_text(x + 1, 25 + dy, &FONT_XS, e, C_BLACK);
-        cv_text(8, 24 + dy, &FONT_XS, TRACK_NAME[track_sel], C_WHITE);
-        cv_text(x, 24 + dy, &FONT_XS, e, C_HI);
+        for (int32_t i = 1; i >= 0; i--)
+            cv_text(cv_text(8 + i, 24 + i + dy, &FONT_XS, TRACK_NAME[track_sel], i ? C_BLACK : C_WHITE) + 5, 24 + i + dy, &FONT_XS,
+                    e, i ? C_BLACK : C_HI);
     }
 }
 
@@ -276,7 +274,7 @@ static void draw_arp_ladder(int32_t dy, uint32_t now)
     const uint32_t t = track_sel;
     const int32_t top = ARP_Y + 6 + dy, bottom = ARP_Y + 82 + dy;
     if (SYNTH_IS_DRUM(t)) {
-        cv_text(120 - text_w(&FONT_XS, "NO ARP ON A DRUM TRACK") / 2, ARP_Y + 34 + dy, &FONT_XS, "NO ARP ON A DRUM TRACK",
+        cv_mid(120, ARP_Y + 34 + dy, &FONT_XS, "NO ARP ON A DRUM TRACK",
                 C_DIM);
         return;
     }
@@ -337,7 +335,7 @@ static void draw_arp_ladder(int32_t dy, uint32_t now)
     }
     if (mode == SEQ_ARP_OFF || ghost) {
         const char *m = mode == SEQ_ARP_OFF ? "MODE OFF" : "PLAY KEYS OR A CHORD STEP";
-        cv_text(120 - text_w(&FONT_T, m) / 2, bottom + 7, &FONT_T, m, C_GRAY);
+        cv_mid(120, bottom + 7, &FONT_T, m, C_GRAY);
     }
 }
 
@@ -357,7 +355,7 @@ static void draw_ring(int32_t cx, int32_t cy, int32_t r, uint16_t hue)
     }
     int_text((int32_t)hits, b);
     text_num(b, "/", (int32_t)n);
-    cv_text(cx - text_w(&FONT_S, b) / 2, cy - 9, &FONT_S, b, hits ? C_WHITE : C_GRAY);
+    cv_mid(cx, cy - 9, &FONT_S, b, hits ? C_WHITE : C_GRAY);
 }
 
 /* RANDOM (1.2): the selected track's steps of its LENGTH, side by side: a synth track's notes by their pitch, where
@@ -385,7 +383,7 @@ static void draw_random(int32_t dy, uint32_t now)
             }
         }
     if (!any && !drum) {
-        cv_text(120 - text_w(&FONT_XS, "NO STEPS TO VARY YET") / 2, ARP_Y + 40 + dy, &FONT_XS, "NO STEPS TO VARY YET", C_GRAY);
+        cv_mid(120, ARP_Y + 40 + dy, &FONT_XS, "NO STEPS TO VARY YET", C_GRAY);
         return;
     }
     const int32_t range = hi - lo < 12 ? 12 : hi - lo, tall = foot - bars - 8 - top;
@@ -436,7 +434,7 @@ static void draw_keys_page(int32_t dy)
         text_cat(b, " ");
         text_cat(b, SCALE_NAME[scale_type()]);
     }
-    cv_text(120 - text_w(&FONT_S, b) / 2, ARP_Y + 6 + dy, &FONT_S, b, ui.key_on ? C_WHITE : C_GRAY);
+    cv_mid(120, ARP_Y + 6 + dy, &FONT_S, b, ui.key_on ? C_WHITE : C_GRAY);
     for (uint32_t i = 0; i < 16u; i++) {
         const uint32_t k = WHITE_KEYS[i];
         const int32_t x = 8 + (int32_t)i * 14;
@@ -470,7 +468,7 @@ static void draw_arp_page(void)
 {
     draw_track_line(24);                     /* (0.50: the page's name until 0.49) */
     if (active_page <= PAGE_ARP_2 && !SYNTH_IS_DRUM(track_sel) && arp_hold(track_sel))
-        cv_text(232 - text_w(&FONT_XS, "HOLD"), 24, &FONT_XS, "HOLD", arp_of(track_sel)->latched ? C_HI : C_DIM);
+        cv_right(232, 24, &FONT_XS, "HOLD", arp_of(track_sel)->latched ? C_HI : C_DIM);
     draw_arp_body(0);
 }
 

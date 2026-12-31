@@ -63,11 +63,11 @@ static void glue_draw(int32_t y)
             continue;
         gauge_point(db, 27, &x0, &y0);
         int_text((int32_t)db, t);
-        cv_text(cx + x0 - text_w(&FONT_T, t) / 2, cy + y0 - 5, &FONT_T, t, C_GRAY);
+        cv_mid(cx + x0, cy + y0 - 5, &FONT_T, t, C_GRAY);
     }
     tenths_text((int32_t)(bus_ui.needle * 10.0f + 0.5f), t);
-    cv_text(cx - text_w(&FONT_XS, t) / 2, cy + 18, &FONT_XS, t, on ? C_WHITE : C_DIM);
-    cv_text(cx - text_w(&FONT_T, "DB") / 2, cy + 31, &FONT_T, "DB", C_GRAY);
+    cv_mid(cx, cy + 18, &FONT_XS, t, on ? C_WHITE : C_DIM);
+    cv_mid(cx, cy + 31, &FONT_T, "DB", C_GRAY);
     gauge_point(bus_ui.needle, 36, &x1, &y1);
     gauge_point(bus_ui.needle, -8, &x0, &y0);
     for (int32_t i = 0; i < 2; i++) {    /* two pixels wide, across the way it points */
@@ -115,7 +115,7 @@ static void eq_draw(int32_t y)
         for (int32_t j = y + 6; j < foot; j += 4)
             cv_rect(x, j, 1, 1, C_LINE);
         if (MARK[i].name[0])
-            cv_text(x - text_w(&FONT_T, MARK[i].name) / 2, y + 107, &FONT_T, MARK[i].name, C_GRAY);
+            cv_mid(x, y + 107, &FONT_T, MARK[i].name, C_GRAY);
     }
     for (int32_t db = -12; db <= 12; db += 6)
         cv_rect(12, eq_y((float)db, y), 216, 1, db ? grid : C_DIM);

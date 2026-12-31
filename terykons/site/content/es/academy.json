@@ -182,7 +182,6 @@
  "fail": "El archivo no se ha cargado. Revisa la conexión y pulsa otra vez.",
  "emu_h": "Una FM-1 aquí mismo",
  "emu_t": "El firmware Terykons de verdad en tu navegador. El sonido se enciende con la lección. Tu emulador guardado se queda como estaba.",
- "emu_name": "Emulador de la FM-1",
  "do": {
   "press": "pulsa {c}",
   "play": "Ponlo en marcha: {c}",

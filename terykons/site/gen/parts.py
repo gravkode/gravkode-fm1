@@ -84,8 +84,7 @@ def screen(site, ctx, args, scopes):
 
 
 def drawing(site, ctx, args, *_):
-    name, _, theme = args.partition(' ')
-    return site.panel(name, ctx['_lang'])
+    return site.panel(args.partition(' ')[0], ctx['_lang'])
 
 
 def press(site, ctx, args, *_):

@@ -42,9 +42,9 @@ extern const uint8_t bank_2[1552];
 extern const uint8_t bank_3[2524];
 extern const uint8_t bank_4[4802];
 extern const uint8_t bank_5[601];
-extern const uint8_t* bank_4_at;   // (Terykons 1.11) where bank_4 is
 
-extern const LPCSpeechSynthWordBankData word_banks_[LPC_SPEECH_SYNTH_NUM_ALL_BANKS];
+extern const uint8_t* word_bank_at[LPC_SPEECH_SYNTH_NUM_ALL_BANKS];   // (Terykons 1.16) where each is; null: not there
+extern const uint16_t word_bank_size[LPC_SPEECH_SYNTH_NUM_ALL_BANKS];
 
 }  // namespace plaits
 

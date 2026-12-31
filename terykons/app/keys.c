@@ -34,18 +34,36 @@ static void rec_follow(uint32_t now)
         for (uint32_t i = 0; i < LIVE_SLOTS; i++)
             live_release(i, now);
     if (ui.rec && seq.playing && ui.seq_down && (!ui.seq_used || ui.erasing) && now - ui.seq_at >= ERASE_MS) {
+        static uint8_t of, in;
+        static uint32_t round;
         const int started = !ui.erasing;
-        const int32_t st = seq.step[track_sel];
-        if (st >= 0 && (TRK.step[st].on || seq_lock_mask(&seq.pat, track_sel, (uint32_t)st, 0))) {
-            uint32_t f = plat_lock();
-            if (ui.erasing != 2)             /* (an erase: HOME + SEQ puts back what it took) */
-                undo_keep();
-            ui.erasing = 2;
-            TRK.step[st].on = 0;
-            seq_lock_clear(&seq.pat, track_sel, st);   /* (0.35: its locks too) */
-            seq.edits++;
-            plat_unlock(f);
-        }
+        const uint32_t f = plat_lock();      /* (the sequencer's step, round and pattern, as one) */
+        const uint32_t st = (uint32_t)seq.step[track_sel], len = TRK.length, rounds = seq.rounds[track_sel];
+        /* (1.16) every step since the last look, not the one playing alone: a look may take longer than a step (a frame of
+         * a heavy pattern), and the steps between two of them stayed. Another pattern in since, or this one begun again (a
+         * MIDI start: back with no round over): from its first step, and none that has not been heard */
+        uint32_t i = (uint32_t)ui.lane_step;
+        if (started || of != track_sel)
+            i = st;
+        else if (in != seq.pattern || rounds - round != (st < i) || i >= SEQ_STEPS)
+            i = 0;
+        of = track_sel;
+        in = seq.pattern;
+        round = rounds;
+        if (st < len)
+            for (;; i = i + 1u < len ? i + 1u : 0u) {
+                if (TRK.step[i].on || seq_lock_mask(&seq.pat, track_sel, i, 0)) {
+                    if (ui.erasing != 2 || undo_of != (int8_t)seq.pattern)   /* (an erase: HOME + SEQ puts back what it took) */
+                        undo_keep();
+                    ui.erasing = 2;
+                    TRK.step[i].on = 0;
+                    seq_lock_clear(&seq.pat, track_sel, (int32_t)i);   /* (0.35: its locks too) */
+                    seq.edits++;
+                }
+                if (i == st)
+                    break;
+            }
+        plat_unlock(f);
         if (started) {
             if (!ui.erasing) ui.erasing = 1;
             ui.seq_used = 1;                 /* (SEQ let go: no step mode) */
@@ -283,8 +301,7 @@ static void lights(uint32_t btn, uint32_t keys)
         dim &= ~play;
     plat_lights(lit, k.lit, dim, k.dim, 2);
     plat_lights_mid(mid, k.mid);
-    ui.lit_btn = lit;                        /* (0.50, for the tests: expect led.EDIT) */
-    ui.mid_btn = mid;
+    FOR_TESTS(seen.lit_btn = lit; seen.mid_btn = mid;)   /* (0.50: expect led.EDIT) */
 }
 
 static void page_open(uint32_t k)            /* a page's button: its page (HOME, GLO, FX again: the next one) */
@@ -417,8 +434,6 @@ static void tempo_tap(void)
     app_say("TAP TEMPO", t);
 }
 
-/* a key pressed: SAVE held, a preset slot; HOME held, a pattern (1..16); the mixer, a mute (white 1..8) or a solo
- * (black 1..8, 0.26.1); step mode, a step (white) or a track (black 1..8); else a note on the selected track */
 /* the page of steps the white keys stand for with SEQ or EDIT held: the one shown in step mode; elsewhere (the
  * octave on OCT-/OCT+, the step page not shown) the first */
 static uint32_t held_page(void)
@@ -436,18 +451,22 @@ static uint32_t key_notes(uint32_t k, uint8_t *n)
     return c;
 }
 
-static int key_shared(uint32_t k, uint32_t note, uint32_t keys)   /* another of these keys plays it on the same track:
-                                                                   * two chords' note, its note-off the last one's */
+/* another of these keys plays it on the same track (out: and sent it on the same channel): two chords' note, its
+ * note-off the last one's */
+static int key_shared(uint32_t k, uint32_t note, uint32_t keys, int out)
 {
     uint8_t n[SEQ_NOTES];
     for (uint32_t j = 0; j < NKEYS; j++)
-        if (j != k && (keys >> j & 1u) && ui.key_track[j] == ui.key_track[k])
+        if (j != k && (keys >> j & 1u) && ui.key_track[j] == ui.key_track[k] &&
+            (!out || ui.key_ch[j] == ui.key_ch[k]))   /* (1.16: GLO's channel turned with a key held) */
             for (uint32_t i = key_notes(j, n); i-- > 0;)
                 if (n[i] == note)
                     return 1;
     return 0;
 }
 
+/* a key pressed: SAVE held, a preset slot; HOME held, a pattern (1..16); the mixer, a mute (white 1..8) or a solo
+ * (black 1..8, 0.26.1); step mode, a step (white) or a track (black 1..8); else a note on the selected track */
 static void key_down(uint32_t k)
 {
     const uint32_t bit = 1u << k;
@@ -524,7 +543,7 @@ static void key_down(uint32_t k)
         uint32_t h, all = 0;
         const uint32_t c = chord_notes(track_sel, note, n, &h);
         const uint32_t v = set.velocity_off ? FIXED_VELOCITY : touch_vel(k);   /* GLO VELOCITY: the keys', or fixed */
-        ui.vel[k] = (uint8_t)v;
+        FOR_TESTS(seen.vel[k] = (uint8_t)v;)
         ui.prs[k] = 0;
         ui.note[k] = (uint8_t)note;
         memcpy(ui.more[k], n + 1, sizeof ui.more[k]);
@@ -593,9 +612,9 @@ static void key_up(uint32_t k)
         uint32_t all = 0;
         ui.prs[k] = 0;
         for (uint32_t i = 0; i < c; i++) {
-            if (!key_shared(k, n[i], ui.key_on))
+            if (!key_shared(k, n[i], ui.key_on, 0))
                 all = all << 8 | n[i];
-            if ((ui.key_midi & bit) && !key_shared(k, n[i], ui.key_midi))
+            if ((ui.key_midi & bit) && !key_shared(k, n[i], ui.key_midi, 1))
                 plat_midi_send(0x08u | (0x80u | ui.key_ch[k]) << 8 | (uint32_t)n[i] << 16, MIDI_OUT);
         }
         if (all)

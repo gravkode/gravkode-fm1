@@ -73,6 +73,7 @@
   };
   /* asks the browser for MIDI, takes the FM-1 if it is there: 'ok', 'none' (no FM-1 yet: it is taken as it is plugged in),
    * 'no' (this browser has no Web MIDI), 'denied' */
+  let last = 0;                                           /* what was asked for last: an answer that comes later than another's is dropped */
   M.connect = async function () {
     if (!navigator.requestMIDIAccess) return 'no';
     if (!midi.access) {
@@ -83,7 +84,7 @@
         else if (M.onstate) M.onstate();
       };
     }
-    demo.stop(); M.source = 'midi';
+    last++; demo.stop(); M.source = 'midi';
     const p = M.ports().find(ours);
     M.listen(p);
     return p ? 'ok' : 'none';
@@ -110,9 +111,10 @@
     }
   };
   M.song = async function (of, at) {
-    const r = await fetch(of.notes);
+    const mine = ++last, r = await fetch(of.notes);
     if (!r.ok) throw new Error(of.notes + ': ' + r.status);
     const s = await r.json();
+    if (mine !== last) return null;                       /* (another song, or the FM-1, chosen meanwhile) */
     if (midi.port) { midi.port.onmidimessage = null; midi.port = null; }
     quiet();
     M.source = 'song'; M.bpm = s.bpm; demo.song = null;

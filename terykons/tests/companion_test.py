@@ -64,6 +64,37 @@ def refused(fn, code):
     return False
 
 
+def staged(out):
+    """(1.16) the song's row chosen, its pattern 2 readied for PLAY; the computer writes another pattern 2: PLAY plays that"""
+    out.mkdir(parents=True, exist_ok=True)
+    link = C.ServeLink([str(HOST), "--serve", str(out)])
+    link.run(700)
+    c = C.Client(link, tries=1)
+    c.hello()
+    script(link, "tap SEQ", "wait 30", "key 0 down 100", "wait 30", "key 0 up", "wait 30", "tap SEQ", "wait 30", "tap SAVE",
+           "wait 400", "expect pattern_dirty 0")
+    one = c.read(0)
+    c.write(1, one)
+    script(link, *["tap HOME", "wait 60"] * 4, "expect page 38", "key 2 down 100", "wait 30", "key 2 up", "wait 60",
+           "turn SELECT -1", "wait 300", "expect pattern_next 1")
+    two = bytearray(one)
+    two[8 + 4 + 8 * 2] = 1                   # (S1's third step on)
+    c.write(1, bytes(two))
+    # a sound and the settings come in through the room of the pattern readied: both whole, and the pattern as it was
+    script(link, "press SAVE", "wait 600", "key 0 down 100", "wait 60", "key 0 up", "wait 60", "release SAVE", "wait 600")
+    snd = c.read(16)
+    check("a sound saved", len(snd) > 0)
+    c.write(17, snd)
+    check("a sound written with a pattern readied, read back", c.read(17) == snd)
+    script(link, "wait 200", "tap PLAY", "wait 400", "expect pattern 1", "expect step0 1", "expect step2 1")
+    # a file begun and never finished (its page closed), the files listed meanwhile: PLAY starts the song's row all the same
+    script(link, "tap PLAY", "wait 300", "turn SELECT -1", "wait 300", "key 0 down 100", "wait 30", "key 0 up", "wait 60",
+           "wait 300", "expect seq_playing 0", "expect pattern 1", "expect pattern_next 0")
+    c.file_op(C.OP_BEGIN, 17, struct.pack("<II", len(snd), 1))
+    script(link, "tap PLAY", "wait 400", "expect seq_playing 1", "expect pattern 0")
+    link.close()
+
+
 def main(out):
     link = C.ServeLink([str(HOST), "--serve", str(out)])
     link.run(700)
@@ -169,6 +200,11 @@ def main(out):
     check("pattern05 deleted: empty", c.files()[P(5)]["size"] == 0 and c.read(P(5)) == b"")
     script(link, "expect patterns_used 1")
 
+    # (1.16) deleted: the patterns' list knows (its mark of sounds of its own stayed)
+    c.write(P(5), own)
+    script(link, "wait 50", "expect patterns_own 16")
+    c.delete(P(5))
+    script(link, "wait 50", "expect patterns_own 0")
     # (1.5) the song: read as saved, a damaged one refused, written back (a restart keeps it), deleted
     song = bytearray(struct.pack("<4sBB2x", b"SNG1", 2, 1) + bytes((0, 4, 0, 8, 2, 0x81)) + bytes(186))
     c.write(SONG, bytes(song))
@@ -220,6 +256,7 @@ def main(out):
     check("after the restart: the patterns and sounds as put back", not diff, diff)
     script(link, "expect song_n 2", "expect song_pat1 8")
     link.close()
+    staged(Path(out) / "staged")
     print(f"companion_test: {'all ok' if not fails else f'{fails} FAILED'}")
     return 1 if fails else 0
 

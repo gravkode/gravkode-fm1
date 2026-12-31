@@ -16,7 +16,7 @@ static volatile uint32_t synth_ota_mute;
 
 static void queue_key_event(synth_event_type_t type, int32_t note, uint32_t velocity, uint32_t track)
 {
-    synth_event_t event = {type, note, velocity, track};
+    synth_event_t event = {(uint32_t)note, (uint16_t)velocity, (uint8_t)type, (uint8_t)track};
     if (!synth_event_queue_push(&synth_queue, &event)) {
         synth_queue_overflows++;
         synth_emergency_panic++;
@@ -33,30 +33,31 @@ static uint8_t seq_midi_ch[SYNTH_TRACKS] = {0, 1, 2, 3, 4, 5, 6, 7};   /* the ch
                                                                          * none, the track OFF) */
 static uint32_t seq_midi_owed;
 
+typedef volatile uint8_t kval_t;         /* a knob's value, 0..101 (1.16: a byte; four until then) */
 /* the effect (0.32: HALL, TAPE, ECHO): its knobs (FX_*) and QUALITY; the audio interrupt reads them */
 static volatile uint8_t sound_revision[SYNTH_TRACKS];
-static volatile int32_t fx_params[FX_N];
-static volatile int32_t master_color[3]; /* drive, warmth, parallel mix */
+static kval_t fx_params[FX_N];
+static kval_t master_color[3]; /* drive, warmth, parallel mix */
 static volatile uint8_t bus_knob[BUS_COUNT];   /* (1.4) GLUE's and EQ's (dsp/bus.h) */
-static volatile int32_t fx_quality;      /* GRAV_FX_* */
+static kval_t fx_quality;      /* GRAV_FX_* */
 static const char *const QUALITY_NAME[GRAV_FX_QUALITIES] = {"DIGITAL", "VINTAGE", "CLEAN TAPE", "DIRTY TAPE"};
 
 /* Plaits' three knobs (OSC), each track's: 0..100% */
-static volatile int32_t osc_params[SYNTH_TRACKS][3];
-static volatile int32_t drum_tune[SYNTH_D_TRACKS];          /* the drums' TUNE (50: the note; a half semitone each) */
-static volatile int32_t drum_shape[SYNTH_D_TRACKS][3];      /* and SHAPE's knobs (dsp/grav_drums.h), 0..100 */
+static kval_t osc_params[SYNTH_TRACKS][3];
+static kval_t drum_tune[SYNTH_D_TRACKS];          /* the drums' TUNE (50: the note; a half semitone each) */
+static kval_t drum_shape[SYNTH_D_TRACKS][3];      /* and SHAPE's knobs (dsp/grav_drums.h), 0..100 */
 static volatile uint8_t track_sel;       /* the track selected (SELECT): the keys, MIDI in and the pages play it */
 /* each synth track's LFO and envelope, part of its sound (its preset's): MOD's LFO RATE, LFO DEPTH, LFO DEST
  * and ENV's ATTACK, DECAY, RELEASE, 0..100 (DEST a third of the knob each), 0.58 ENV 2's SUSTAIN (0..100) and CURVE
  * (0 LIN, 1 EXP): PRESET_ENV_*. Until 0.36 one of each for every track. The drum tracks have none: their drums
  * envelope themselves */
-static volatile int32_t trk_mod[SYNTH_S_TRACKS][3];
-static volatile int32_t trk_env[SYNTH_S_TRACKS][PRESET_ENV_N];
-static volatile int32_t trk_flt[SYNTH_S_TRACKS][PRESET_FLT_N];   /* each synth track's filter: FILTER's
+static kval_t trk_mod[SYNTH_S_TRACKS][3];
+static kval_t trk_env[SYNTH_S_TRACKS][PRESET_ENV_N];
+static kval_t trk_flt[SYNTH_S_TRACKS][PRESET_FLT_N];   /* each synth track's filter: FILTER's
                                                                  * CUTOFF, RESONANCE, TYPE; FLT MOD's ENV AMT, KEY
                                                                  * TRACK (presets.h's PRESET_FLT_*) */
-static volatile int32_t trk_vel[SYNTH_S_TRACKS];   /* (0.62) its FLT MOD's VEL: velocity on its cutoff (0 none) */
-static volatile int32_t trk_chr[SYNTH_S_TRACKS][PRESET_CHR_N];   /* (0.71) its CHARACTER's DRIVE, TYPE, DRIFT and
+static kval_t trk_vel[SYNTH_S_TRACKS];   /* (0.62) its FLT MOD's VEL: velocity on its cutoff (0 none) */
+static kval_t trk_chr[SYNTH_S_TRACKS][PRESET_CHR_N];   /* (0.71) its CHARACTER's DRIVE, TYPE, DRIFT and
                                                                  * SUB's LEVEL, WAVE, OCTAVE (PRESET_CHR_*; 0: none) */
 static const char *const CHR_TYPE_NAME[PRESET_CHR_TYPES] = {"WARM", "TUBE", "TAPE", "DIRTY"};
 static const char *const SUB_WAVE_NAME[PRESET_SUB_WAVES] = {"SINE", "TRIANGLE", "SQUARE"};
@@ -91,7 +92,7 @@ static uint32_t env_ms(uint32_t i, uint32_t value, uint32_t short_range)
     return value * (i == 2u ? 40u : 20u) / (short_range ? 10u : 1u);
 }
 static lfo_t trk_lfo[SYNTH_S_TRACKS];
-static volatile int32_t no_param;            /* (MOD's and ENV's knobs on a drum track: nothing) */
+static kval_t no_param;            /* (MOD's and ENV's knobs on a drum track: nothing) */
 static preset_bank_t user_presets;
 static int8_t preset_id[SYNTH_TRACKS];
 static uint8_t preset_dirty, preset_write_req;
@@ -223,8 +224,8 @@ static uint8_t lock_stale;
 /* (0.62) a step's locks gliding (SEQ_LK_SLIDE): each knob from where it was to its lock, over the slide's samples */
 static struct {
     volatile uint32_t mask;
-    float from[SEQ_LK_PARAMS];
-    uint32_t pos[SEQ_LK_PARAMS], len[SEQ_LK_PARAMS];
+    float now[SEQ_LK_PARAMS];                /* (1.16) where the knob is, and the samples left to its lock */
+    uint32_t left[SEQ_LK_PARAMS];
 } slide[SYNTH_TRACKS];
 #define LK_STEP_ONLY (1u << SEQ_LK_COND | 1u << SEQ_LK_SLIDE)   /* a step's own: no knob's */
 /* the knobs that glide (not a choice: a sound, a filter's TYPE, a CURVE, a RANGE) */
@@ -276,10 +277,9 @@ static inline __attribute__((always_inline)) const step_sound_t *snd_of(uint32_t
 static inline __attribute__((always_inline)) float lock_now_own_in(uint32_t t, uint32_t p, float own)
 {
     if (lock_seq[t].mask >> p & 1u) {
-        const float v = (float)lock_seq[t].val[p];
-        if ((slide[t].mask >> p & 1u) && slide[t].pos[p] < slide[t].len[p])
-            return slide[t].from[p] + (v - slide[t].from[p]) * ((float)slide[t].pos[p] / (float)slide[t].len[p]);
-        return v;
+        if (slide[t].mask >> p & 1u)
+            return slide[t].now[p];
+        return (float)lock_seq[t].val[p];
     }
     if (lock_pat[t].mask >> p & 1u)
         return (float)lock_pat[t].val[p];
@@ -294,14 +294,13 @@ static inline __attribute__((always_inline)) float lockedf_in(uint32_t t, uint32
         return (float)lock_heard[t].val[p];
     return lock_now_own_in(t, p, (float)own);
 }
-static float lockedf(uint32_t t, uint32_t p, int32_t own) { return lockedf_in(t, p, own); }
 
 static inline __attribute__((always_inline)) int32_t locked_in(uint32_t t, uint32_t p, int32_t own)
 {
     if (lock_heard[t].mask >> p & 1u)
         return lock_heard[t].val[p];
     if (lock_seq[t].mask >> p & 1u) {
-        if ((slide[t].mask >> p & 1u) && slide[t].pos[p] < slide[t].len[p])
+        if (slide[t].mask >> p & 1u)
             return (int32_t)(lockedf_in(t, p, own) + 0.5f);
         return lock_seq[t].val[p];
     }

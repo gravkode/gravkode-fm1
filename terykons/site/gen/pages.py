@@ -112,14 +112,13 @@ def make(site):
         main = site.render('404', {'_lang': lang, '_here': here, '_page': '404', '_what': '404', '_up': site.up(here)})
         put(site, here + '404.html', lang, {l: site.langs[l]['lang']['prefix'] + '404.html' for l in site.langs}, '404', site.s(lang, 'ui.error404') + ' · Terykons', site.s(lang, 'ui.error404_t'), main,
             robots='<meta name="robots" content="noindex">')
-    f = site.out / '404.html'                     # (it answers for any address: its own are from the top)
+    f = site.out / '404.html'                     # (it answers for any address: its own are from the top, the places on it too)
     top = '/' + site.conf['url'].split('/', 3)[3]
-    f.write_text(re.sub(r'<meta charset="utf-8">', f'<meta charset="utf-8">\n<script>if (location.hostname.slice(-10) === ".github.io") document.write(\'<base href="{top}">\'); else document.write(\'<base href="/">\')</script>', f.read_text(encoding='utf-8'), count=1), encoding='utf-8')
+    f.write_text(re.sub(r'<meta charset="utf-8">', f'<meta charset="utf-8">\n<script>if (location.hostname.slice(-10) === ".github.io") document.write(\'<base href="{top}">\'); else document.write(\'<base href="/">\')</script>', f.read_text(encoding='utf-8'), count=1).replace('href="#', 'href="404.html#'), encoding='utf-8')
 
 
 def consent(site):
-    """the analytics bar out of web/install_app.js (tests/site_analytics_test.py keeps that block equal to the old front page's),
-    every language's words and this site's look in place of its two; what it does is not touched"""
+    """the analytics bar out of web/install_app.js (what tests/site_analytics_test.py checks), every language's words and this site's look in place of its two; what it does is not touched"""
     src = (APP / 'web/install_app.js').read_text(encoding='utf-8')
     m = re.findall(r'/\* analytics:.*?/\* :analytics \*/', src, re.S)
     if len(m) != 1:

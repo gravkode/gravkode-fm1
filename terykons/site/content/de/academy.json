@@ -182,7 +182,6 @@
  "fail": "Die Datei wurde nicht geladen. Prüf die Verbindung und drück noch einmal.",
  "emu_h": "Ein FM-1, gleich hier",
  "emu_t": "Die echte Terykons-Firmware in deinem Browser. Der Ton geht mit der Lektion an. Dein eigener gespeicherter Emulator bleibt, wie er war.",
- "emu_name": "FM-1-Emulator",
  "do": {
   "press": "drück {c}",
   "play": "Starte ihn: {c}",

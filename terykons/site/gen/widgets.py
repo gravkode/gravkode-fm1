@@ -139,7 +139,7 @@ def dev(kind, x, y, name):
     return f'<g transform="translate({x} {y})" class="dv">{DEV[kind]}<circle class="led" cx="0" cy="-60" r="9"/><text y="66">{esc(name)}</text></g>'
 
 
-def wire(d, cls, i):
+def wire(d, cls):
     """a line of the network; a dot runs along it on every beat (never on the sound's: that is a stream)"""
     dots = f'<circle class="dot" r="7"><animateMotion dur="2s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.42;1" calcMode="linear" path="{d}"/></circle><circle class="dot" r="7"><animateMotion dur="2s" repeatCount="indefinite" begin="-1s" keyPoints="1;0;0" keyTimes="0;.42;1" calcMode="linear" path="{d}"/></circle>' if cls == 'net' else ''
     return f'<path class="{cls}" d="{d}"/>{dots}'
@@ -149,11 +149,10 @@ def linknet(site, ctx, *_):
     """Link's three ways: each a drawing with the beat going round it and the sound, where there is any, on a line of its own"""
     w = words(site, ctx, 'net')
     draw = [
-        wire('M210 150H550', 'net', 0) + '<path class="snd" d="M210 176H550"/>' + f'<text class="ln" x="380" y="132">{esc(w["link_l"])}</text><text class="ls" x="380" y="204">{esc(w["usb_l"])}</text>' + dev('fm1', 130, 160, 'FM-1') + dev('pc', 630, 160, w['pc']),
-        wire('M200 230Q250 120 330 96', 'net', 0) + wire('M560 230Q510 120 430 96', 'net', 1) + wire('M380 210V120', 'net', 2) + f'<text class="ln" x="380" y="24">{esc(w["link_l"])}</text>' + dev('router', 380, 82, '').replace('<circle class="led" cx="0" cy="-60" r="9"/>', '') + f'<text x="470" y="72" class="st">{esc(w["router"])}</text>'
+        wire('M210 150H550', 'net') + '<path class="snd" d="M210 176H550"/>' + f'<text class="ln" x="380" y="132">{esc(w["link_l"])}</text><text class="ls" x="380" y="204">{esc(w["usb_l"])}</text>' + dev('fm1', 130, 160, 'FM-1') + dev('pc', 630, 160, w['pc']),
+        wire('M200 230Q250 120 330 96', 'net') + wire('M560 230Q510 120 430 96', 'net') + wire('M380 210V120', 'net') + f'<text class="ln" x="380" y="24">{esc(w["link_l"])}</text>' + dev('router', 380, 82, '').replace('<circle class="led" cx="0" cy="-60" r="9"/>', '') + f'<text x="470" y="72" class="st">{esc(w["router"])}</text>'
         + dev('fm1', 130, 250, 'FM-1') + dev('phone', 380, 260, w['phone']) + dev('pc', 630, 250, w['pc']),
-        '<ellipse class="air" cx="380" cy="150" rx="350" ry="136"/>' + wire('M318 150H190', 'net', 0) + wire('M442 150H560', 'net', 1) + wire('M400 194Q440 224 470 232', 'net', 2) + f'<text class="ln" x="380" y="44">{esc(w["own"])}</text>' + dev('fm1', 380, 150, 'FM-1') + dev('phone', 150, 150, w['phone']) + dev('pc', 630, 150, w['pc']).replace('scale(1)', '') ]
-    draw[2] = ('<ellipse class="air" cx="380" cy="160" rx="366" ry="146"/>' + wire('M312 150H196', 'net', 0) + wire('M448 150H548', 'net', 1) + f'<text class="ln" x="380" y="52">{esc(w["own"])}</text>' + dev('fm1', 380, 160, 'FM-1') + dev('phone', 160, 160, w['phone']) + dev('fm1', 616, 160, w['fm2']))
+        '<ellipse class="air" cx="380" cy="160" rx="366" ry="146"/>' + wire('M312 150H196', 'net') + wire('M448 150H548', 'net') + f'<text class="ln" x="380" y="52">{esc(w["own"])}</text>' + dev('fm1', 380, 160, 'FM-1') + dev('phone', 160, 160, w['phone']) + dev('fm1', 616, 160, w['fm2'])]
     tabs = ''.join(f'<button type="button" role="tab" id="ln-t{i}" aria-controls="ln-p{i}" aria-selected="{"true" if not i else "false"}"{"" if not i else " tabindex=-1"}>{esc(s["n"])}</button>' for i, s in enumerate(w['s']))
     pan = ''.join(f'<div role="tabpanel" id="ln-p{i}" aria-labelledby="ln-t{i}" class="pan"><svg viewBox="{("56 64 648 196", "56 0 648 340", "0 0 760 320")[i]}" aria-hidden="true">{draw[i]}</svg><div><h3>{lines(site, ctx, s["h"])}</h3><p>{lines(site, ctx, s["t"])}</p><p>{lines(site, ctx, s["k"])}</p></div></div>' for i, s in enumerate(w['s']))
     return (f'<figure class="w-net" data-w="net"><div class="tabs" role="tablist" aria-label="{esc(w["label"])}">{tabs}</div>{pan}<div class="beat"><span class="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>{esc(w["beat"])}</span><button type="button" class="btn small" data-stop="{esc(w["stop"])}" data-go="{esc(w["go"])}">{esc(w["stop"])}</button></div></figure>')

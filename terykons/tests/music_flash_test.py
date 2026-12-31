@@ -7,12 +7,13 @@ one bit of it wrong: no demos, DEMOS says to install again, and the rest works.
 (1.10) The 6-OP FM banks, the factory banks and HOME's pictures lie there too (app/beside.c): all there, everything is as
 compiled in; the FM banks missing or wrong, 6-OP FM is silent and WAVESHAPE plays; the sounds missing or wrong, the
 browser has 4 sounds an engine, not 7; either way the FM-1 says to install again.
-(1.11) SPEECH's bank of a synth's words too: read there it sounds as compiled in, sample for sample; missing or wrong,
-SPEECH says the bank before it.
+(1.16) SPEECH's six banks of words too (1.11: one of them), two in the FM banks' region, four in the sounds': read there
+each sounds as compiled in, sample for sample; missing or wrong, SPEECH says vowels in its place.
     python3 terykons/tests/music_flash_test.py [OUTDIR]"""
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -127,7 +128,7 @@ wait 200
 shot {shot}
 """
 
-# a synth's words on S1 (SPEECH, BANK 100), one after another, recorded
+# one word of a bank on S1 (SPEECH, its WORD BANK on the sound's first page), recorded
 WORDS = """wait 600
 {beside}
 listen
@@ -141,17 +142,19 @@ wait 100
 turn K3 100
 wait 30
 said BANK SYNTH
-turn K2 -100
+tap EDIT
+wait 100
+expect sound_page 1
+turn K4 {turns}
 wait 30
-said PHONEME ANALOG
+said WORD BANK {bank}
 wav {wav}
-""" + """midi 90 3C 64
+midi 90 3C 64
 wait 900
 midi 80 3C 00
-wait 60
-turn K2 25
-wait 40
-""" * 4
+wait 100
+"""
+WORDS_IN = {"fm": (2, 3), "sounds": (0, 1, 4, 5)}   # tools/pack_beside.py WORDS
 
 
 def main():
@@ -200,20 +203,30 @@ def main():
         bad = [x for x in r.stdout.splitlines() if "FAIL" in x or "rror" in x]
         print(f"{'FAIL' if r.returncode else 'ok'} beside the image: {name}", *bad, sep="\n    ")
         failed += r.returncode != 0
-    spoken = {}
-    for name, regions in (("compiled in", ""), ("there", beside + "\nmusic_flash 1"),
-                          ("not there", region["fm", 0] + "\nmusic_flash 1"),
-                          ("one bit wrong", region["fm", 0] + "\n" + region["sounds", 1] + "\nmusic_flash 1")):
-        stem = "words_" + name.replace(" ", "_")
+    fm, sounds, wrong_fm, wrong_sounds = (region[k] for k in (("fm", 0), ("sounds", 0), ("fm", 1), ("sounds", 1)))
+    cases = (("compiled in", "", "fm sounds"), ("there", f"{fm}\n{sounds}\nmusic_flash 1", "fm sounds"),
+             ("no FM banks' region", f"{sounds}\nmusic_flash 1", "sounds"), ("no sounds' region", f"{fm}\nmusic_flash 1", "fm"),
+             ("one bit wrong in each", f"{wrong_fm}\n{wrong_sounds}\nmusic_flash 1", ""))
+
+    def speak(job):
+        k, bank = job
+        stem = f"words_{k}_{bank + 1}"
         f = out / f"{stem}.txt"
-        f.write_text(WORDS.format(beside=regions, wav=f"{stem}.wav"))
+        f.write_text(WORDS.format(beside=cases[k][1], turns=bank + 2, bank=bank + 1, wav=f"{stem}.wav"))
         r = subprocess.run([str(HOST), str(f), str(out)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, errors="replace")
-        spoken[name] = (out / f"{stem}.wav").read_bytes()
-        same = spoken[name] == spoken["compiled in"]
-        ok = not r.returncode and same == (name in ("compiled in", "there"))
-        bad = [x for x in r.stdout.splitlines() if "FAIL" in x or "rror" in x]
-        print(f"{'ok' if ok else 'FAIL'} a synth's words: {name}", *bad, sep="\n    ")
-        failed += not ok
+        return job, (out / f"{stem}.wav").read_bytes(), [x for x in r.stdout.splitlines() if "FAIL" in x or "rror" in x], r.returncode
+    with ThreadPoolExecutor(4) as pool:
+        spoken = {job: rest for job, *rest in pool.map(speak, [(k, b) for k in range(len(cases)) for b in range(6)])}
+    for k, (name, _, there) in enumerate(cases):
+        bad = []
+        for bank in range(6):
+            wav, lines, code = spoken[k, bank]
+            here = any(bank in WORDS_IN[r] for r in there.split())
+            bad += lines
+            if code or (wav == spoken[0, bank][0]) != here:
+                bad.append(f"WORD BANK {bank + 1}: {'another sound' if here else 'its words, which are not there'}")
+        print(f"{'FAIL' if bad else 'ok'} SPEECH's words: {name}", *bad, sep="\n    ")
+        failed += bool(bad)
     sys.exit(bool(failed))
 
 

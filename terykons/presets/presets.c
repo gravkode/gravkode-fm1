@@ -21,52 +21,54 @@ const uint8_t *preset_chr(const preset_t *p)
     return p->chr_set == PRESET_CHR && !p->drum ? p->chr : none;
 }
 
-typedef struct { char name[PRESET_TITLE]; uint8_t osc[3], bass; } factory_t;   /* (0.27: names up to 16, the
-                                                                                 * browser's; 0.48: bass, its kind) */
-#define F(n,a,b,c) {n,{a,b,c},0}
-#define FB(n,a,b,c) {n,{a,b,c},1}
-#define INIT F("INIT",65,50,75)
+_Static_assert(PLACES_N < 256u, "a place's number in a byte");
+typedef struct { uint8_t place, osc[3], bass; } factory_t;   /* (1.16: its name's number in places.h, PLACE_NONE: INIT;
+                                                              * 0.48: bass, its kind) */
+#define F(n,a,b,c) {PLACE_##n,{a,b,c},0}
+#define FB(n,a,b,c) {PLACE_##n,{a,b,c},1}
+#define INIT F(NONE,65,50,75)
 /* Starting points, rather than imitations of named instruments. Engine IDs are the saved IDs, not ALGO order.
  * These tables live in flash. Listening and refining the bank on the instrument is a separate musical task.
  * (0.48) Each named after a place of Donetsk oblast (places.h), what it was called before beside it. */
 static const factory_t factory[GRAV_ENGINE_ALL][PRESET_FACTORY] = {
-    {INIT,F("OLHYNKA",20,35,35),F("KRAMATORSK",55,30,60),F("MAKIIVKA",85,70,90)},          /* soft, brass, hard fold */
-    {INIT,F("SVIATOHIRSK",25,10,35),FB("SHAKHTARSK",40,20,0),F("MARIUPOL",85,70,85)},       /* sine bell, FM bass, metal */
-    {INIT,F("DRUZHKIVKA",0,65,20),F("DEBALTSEVE",75,0,15),F("SIVERSK",65,65,85)},           /* saw duo, square duo, detuned */
-    {INIT,F("LYMAN",58,42,10),F("YENAKIIEVE",60,70,70),F("KOSTIANTYNIVKA",85,85,95)},       /* wood, metal, glass */
-    {INIT,F("HRANITNE",20,30,20),F("VOLNOVAKHA",55,55,50),F("DOKUCHAIEVSK",85,75,85)},      /* low grain, vowel, high grain */
-    {INIT,F("DOLYNA",20,20,25),F("KAMIANKA",50,70,50),F("SVITLODARSK",85,40,90)},           /* round, hollow, bright */
-    {INIT,F("AMVROSIIVKA",20,20,0),F("BAKHMUT",50,60,35),F("CHASIV YAR",80,35,80)},         /* tables A, B, C */
-    {INIT,F("OLEKSANDRIVKA",20,20,15),F("MARINKA",50,40,45),F("SHYROKYNE",75,75,85)},       /* open, minor, wide */
-    {INIT,F("YALTA",30,20,0),F("HORLIVKA",70,65,25),F("SLOVIANSK",50,50,85)},               /* vowel, formant, words */
-    {INIT,F("TERNY",20,30,20),F("MYRNOHRAD",55,60,60),F("DONETSK",90,80,85)},               /* sparse, cluster, dense */
-    {INIT,F("VUHLEDAR",35,20,20),F("NOVOAZOVSK",65,85,60),F("SNIZHNE",95,15,90)},           /* dark, whistle, air */
-    {INIT,F("SOLEDAR",55,54,35),F("VODIANE",65,65,65),F("ZUHRES",95,85,90)},                /* dust, rain, burst */
-    {INIT,F("SPIRNE",66,32,20),F("POKROVSK",65,55,50),F("MYKOLAIVKA",63,76,85)},            /* pluck, round, ring */
-    {INIT,F("HIRNYK",35,20,35),F("VUHLEHIRSK",50,65,65),F("KALMIUSKE",85,45,95)},           /* short, deep, hard */
-    {INIT,F("TORETSK",40,20,45),F("ZALIZNE",65,45,80),F("DOBROPILLIA",80,85,65)},           /* tight, wire, long */
-    {INIT,F("ZARICHNE",45,10,40),F("PAVLOPIL",65,80,65),F("BLAHODATNE",90,40,90)},          /* closed, open, bright */
-    {INIT,F("SHAKHOVE",20,20,10),F("AVDIIVKA",45,50,85),F("OCHERETYNE",90,75,25)},          /* sub, acid, open */
-    {INIT,F("NOVOHRODIVKA",20,25,20),F("KURAKHOVE",60,60,50),F("KHARTSYZK",90,85,85)},      /* round, bent, hard */
-    {INIT,F("SELYDOVE",50,50,0),F("BILOZERSKE",65,50,35),F("RODYNSKE",75,60,82)},           /* patches 01, 12, 27 */
-    {INIT,F("YASYNUVATA",50,50,0),F("ILOVAISK",65,50,35),F("ZHDANIVKA",75,60,82)},          /* patches 01, 12, 27 */
-    {INIT,F("BOHORODYCHNE",50,50,0),F("RAIHORODOK",65,50,35),F("CHERKASKE",75,60,82)},      /* patches 01, 12, 27 */
-    {INIT,F("TONENKE",20,25,15),F("NIKOLSKE",55,60,50),F("VELYKA NOVOSILKA",90,80,85)},     /* small, orbit, wide */
-    {INIT,F("SEREBRIANKA",20,20,15),F("NIU-YORK",70,50,50),F("KRASNA HORA",90,85,85)},      /* soft, ensemble, high */
-    {INIT,F("PROHRES",0,25,0),F("MYRONIVSKYI",20,60,45),F("TALAKIVKA",85,40,80)},           /* pulse, chord, arpeggio */
-    {INIT,F("BILYTSKE",35,20,35),F("UKRAINSK",50,65,65),F("CHYSTIAKOVE",85,45,95)},         /* short, deep, hard */
-    {INIT,F("YAMPIL",40,20,45),F("KHRESTIVKA",65,45,80),F("STAROBESHEVE",80,85,65)},        /* tight, wire, long */
-    {INIT,F("ZHELANNE",45,10,40),F("MANHUSH",65,80,65),F("MOSPYNE",90,40,90)}               /* closed, open, bright */
+    {INIT,F(OLHYNKA,20,35,35),F(KRAMATORSK,55,30,60),F(MAKIIVKA,85,70,90)},          /* soft, brass, hard fold */
+    {INIT,F(SVIATOHIRSK,25,10,35),FB(SHAKHTARSK,40,20,0),F(MARIUPOL,85,70,85)},       /* sine bell, FM bass, metal */
+    {INIT,F(DRUZHKIVKA,0,65,20),F(DEBALTSEVE,75,0,15),F(SIVERSK,65,65,85)},           /* saw duo, square duo, detuned */
+    {INIT,F(LYMAN,58,42,10),F(YENAKIIEVE,60,70,70),F(KOSTIANTYNIVKA,85,85,95)},       /* wood, metal, glass */
+    {INIT,F(HRANITNE,20,30,20),F(VOLNOVAKHA,55,55,50),F(DOKUCHAIEVSK,85,75,85)},      /* low grain, vowel, high grain */
+    {INIT,F(DOLYNA,20,20,25),F(KAMIANKA,50,70,50),F(SVITLODARSK,85,40,90)},           /* round, hollow, bright */
+    {INIT,F(AMVROSIIVKA,20,20,0),F(BAKHMUT,50,60,35),F(CHASIV_YAR,80,35,80)},         /* tables A, B, C */
+    {INIT,F(OLEKSANDRIVKA,20,20,15),F(MARINKA,50,40,45),F(SHYROKYNE,75,75,85)},       /* open, minor, wide */
+    {INIT,F(YALTA,30,20,0),F(HORLIVKA,70,65,25),F(SLOVIANSK,50,50,85)},               /* vowel, formant, words */
+    {INIT,F(TERNY,20,30,20),F(MYRNOHRAD,55,60,60),F(DONETSK,90,80,85)},               /* sparse, cluster, dense */
+    {INIT,F(VUHLEDAR,35,20,20),F(NOVOAZOVSK,65,85,60),F(SNIZHNE,95,15,90)},           /* dark, whistle, air */
+    {INIT,F(SOLEDAR,55,54,35),F(VODIANE,65,65,65),F(ZUHRES,95,85,90)},                /* dust, rain, burst */
+    {INIT,F(SPIRNE,66,32,20),F(POKROVSK,65,55,50),F(MYKOLAIVKA,63,76,85)},            /* pluck, round, ring */
+    {INIT,F(HIRNYK,35,20,35),F(VUHLEHIRSK,50,65,65),F(KALMIUSKE,85,45,95)},           /* short, deep, hard */
+    {INIT,F(TORETSK,40,20,45),F(ZALIZNE,65,45,80),F(DOBROPILLIA,80,85,65)},           /* tight, wire, long */
+    {INIT,F(ZARICHNE,45,10,40),F(PAVLOPIL,65,80,65),F(BLAHODATNE,90,40,90)},          /* closed, open, bright */
+    {INIT,F(SHAKHOVE,20,20,10),F(AVDIIVKA,45,50,85),F(OCHERETYNE,90,75,25)},          /* sub, acid, open */
+    {INIT,F(NOVOHRODIVKA,20,25,20),F(KURAKHOVE,60,60,50),F(KHARTSYZK,90,85,85)},      /* round, bent, hard */
+    {INIT,F(SELYDOVE,50,50,0),F(BILOZERSKE,65,50,35),F(RODYNSKE,75,60,82)},           /* patches 01, 12, 27 */
+    {INIT,F(YASYNUVATA,50,50,0),F(ILOVAISK,65,50,35),F(ZHDANIVKA,75,60,82)},          /* patches 01, 12, 27 */
+    {INIT,F(BOHORODYCHNE,50,50,0),F(RAIHORODOK,65,50,35),F(CHERKASKE,75,60,82)},      /* patches 01, 12, 27 */
+    {INIT,F(TONENKE,20,25,15),F(NIKOLSKE,55,60,50),F(VELYKA_NOVOSILKA,90,80,85)},     /* small, orbit, wide */
+    {INIT,F(SEREBRIANKA,20,20,15),F(NIU_YORK,70,50,50),F(KRASNA_HORA,90,85,85)},      /* soft, ensemble, high */
+    {INIT,F(PROHRES,0,25,0),F(MYRONIVSKYI,20,60,45),F(TALAKIVKA,85,40,80)},           /* pulse, chord, arpeggio */
+    {INIT,F(BILYTSKE,35,20,35),F(UKRAINSK,50,65,65),F(CHYSTIAKOVE,85,45,95)},         /* short, deep, hard */
+    {INIT,F(YAMPIL,40,20,45),F(KHRESTIVKA,65,45,80),F(STAROBESHEVE,80,85,65)},        /* tight, wire, long */
+    {INIT,F(ZHELANNE,45,10,40),F(MANHUSH,65,80,65),F(MOSPYNE,90,40,90)}               /* closed, open, bright */
 };
 /* (0.64) SPEECH's fifth (PRESET_WORDS): a word of Terykons' own bank, its WORD BANK 6 (named after a place of the
  * oblast, as the others, Shevchenko's: the poet's word) */
-static const factory_t words_sound = F("SHEVCHENKO",50,50,85);
+static const factory_t words_sound = F(SHEVCHENKO,50,50,85);
 #undef INIT
 #undef F
 #undef FB
 
 uint32_t preset_places(void) { return (uint32_t)PLACES_N; }
 const char *preset_place(uint32_t i) { return i < PLACES_N ? PLACES[i] : ""; }
+static const char *factory_name(const factory_t *f) { return f->place ? PLACES[f->place - 1u] : "INIT"; }
 
 static int drum_engine(uint32_t e) { return (e >= 13u && e <= 15u) || (e >= 24u && e < GRAV_ENGINE_ALL); }
 /* env_sus and env_curve are the sound's own (preset_valid) */
@@ -180,8 +182,9 @@ int preset_get(const preset_bank_t *b, uint32_t e, int drum, int id, preset_t *p
         p->drum = !!drum;
         p->tune = 50;
         memcpy(p->osc, f->osc, 3);
-        memcpy(p->name, f->name, sizeof p->name - 1u);   /* (a long one cut: preset_title has it whole) */
-        p->name[sizeof p->name - 1u] = 0;
+        const char *const name = factory_name(f);
+        for (uint32_t i = 0; i < sizeof p->name - 1u && name[i]; i++)
+            p->name[i] = name[i];            /* (a long one cut: preset_title has it whole) */
         if (!drum) {                         /* (0.37) a factory sound: the LFO and the envelope as they come; (0.52)
                                               * its filter open */
             static const uint8_t lfo[3] = PRESET_LFO_DEFAULT, env[PRESET_ENV_N] = PRESET_ENV_DEFAULT,
@@ -232,8 +235,8 @@ const char *preset_title(const preset_bank_t *b, uint32_t e, int drum, int id)
         const uint8_t *sound = bank_sound(e, drum, id);
         return sound ? (const char *)sound + offsetof(preset_t, name) : 0;
     }
-    if (id < (int)PRESET_FACTORY) return factory[e][id].name;
-    if (id == (int)PRESET_WORDS) return words_sound.name;   /* (0.64) */
+    if (id < (int)PRESET_FACTORY) return factory_name(&factory[e][id]);
+    if (id == (int)PRESET_WORDS) return factory_name(&words_sound);   /* (0.64) */
     const preset_t *u = preset_user(b, (uint32_t)id - PRESET_FACTORY);
     return u->place >= 1u && u->place <= PLACES_N ? PLACES[u->place - 1u] : u->name;   /* (0.48: its place's name) */
 }

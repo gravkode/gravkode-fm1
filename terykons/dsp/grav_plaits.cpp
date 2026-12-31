@@ -202,7 +202,7 @@ static_assert(GRAV_VOICES > GRAV_BIG_VOICES, "drum voices after the synth's");
 bool initialized;
 
 // A drum voice's drum, Terykons' (dsp/grav_drums.h): the first model or the second
-grav::Drum* BuildDrum(uint32_t engine, void* slot) {
+__attribute__((noinline, minsize)) grav::Drum* BuildDrum(uint32_t engine, void* slot) {
   switch (engine) {
     case GRAV_ENGINE_SYN_KICK: return new (slot) grav::Kick(true);
     case GRAV_ENGINE_SNARE_DRUM: return new (slot) grav::Snare(false);
@@ -214,7 +214,7 @@ grav::Drum* BuildDrum(uint32_t engine, void* slot) {
 }
 
 // An engine built in a slot (the 6-op FM's three banks are one engine with three sets of user data, as on Plaits).
-plaits::Engine* Build(uint32_t engine, void* slot) {
+__attribute__((noinline, minsize)) plaits::Engine* Build(uint32_t engine, void* slot) {
   switch (engine) {
     case GRAV_ENGINE_FM: return new (slot) plaits::FMEngine();
     case GRAV_ENGINE_VIRTUAL_ANALOG: return new (slot) plaits::VirtualAnalogEngine();
@@ -290,7 +290,7 @@ void trade(Voice& a, Voice& b) {
   repoint(a.ram, used, was, used, a.ram);
 }
 
-void choose(uint32_t i, uint32_t engine) {
+__attribute__((noinline, minsize)) void choose(uint32_t i, uint32_t engine) {
   Voice& v = voices[i];
   const bool drum_voice = i >= GRAV_BIG_VOICES;
   if (drum_voice && !is_drum(engine)) {
@@ -351,7 +351,7 @@ uint32_t voice_engine(uint32_t voice, uint32_t engine) {
 
 }  // namespace
 
-extern "C" void grav_plaits_init(void) {
+extern "C" __attribute__((minsize)) void grav_plaits_init(void) {
   plaits::SixOpEngine::PrepareAlgorithms();
   for (uint32_t i = 0; i < GRAV_VOICES; ++i) {   // each voice its storage (no static constructors: set here)
     Voice& v = voices[i];
@@ -399,7 +399,7 @@ extern "C" int grav_plaits_has_big(uint32_t voice) {
   return voice < GRAV_BIG_VOICES && GRAV_ENGINE_BIG(voices[voice].id);
 }
 
-extern "C" int grav_plaits_room(uint32_t voice, uint32_t engine, uint32_t asleep) {
+extern "C" __attribute__((minsize)) int grav_plaits_room(uint32_t voice, uint32_t engine, uint32_t asleep) {
   if (!initialized) {
     grav_plaits_init();
   }
@@ -446,9 +446,6 @@ extern "C" void grav_plaits_reset_voice(uint32_t voice) {
 
 static PLAT_RAM_CODE __attribute__((noinline)) int render_fifo(uint32_t voice, const grav_plaits_params_t* in, float* out, float* aux,
                                   uint32_t size) {
-  if (!initialized) {
-    PLAT_FAR(grav_plaits_init)();
-  }
   Voice& v = voices[voice < GRAV_VOICES ? voice : 0];
   const uint32_t previous_random = stmlib::Random::state();
   stmlib::Random::Seed(v.random_state);
@@ -641,7 +638,7 @@ extern "C" void grav_fm_at(const uint8_t* banks) {
 
 extern "C" const float* const grav_sine = plaits::lut_sine;
 
-extern "C" void grav_words_at(const uint8_t* bank) { plaits::bank_4_at = bank; }
+extern "C" void grav_words_at(uint32_t bank, const uint8_t* words) { plaits::word_bank_at[bank] = words; }
 
 /* (0.62) a 6-OP engine's patch at HARMONICS (0..100), by its name (10 letters at most, upper case; a run of spaces
  * one, those after it gone) */

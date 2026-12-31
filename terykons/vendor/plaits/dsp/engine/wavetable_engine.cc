@@ -66,30 +66,17 @@ void WavetableEngine::Init(BufferAllocator* allocator) {
 
   diff_out_.Init();
   
-  wave_map_ = allocator->Allocate<const int16_t*>(kNumWavesPerBank);
+  wave_map_ = allocator->Allocate<const int16_t*>(kNumBanks * kNumWavesPerBank);
 }
 
 void WavetableEngine::Reset() {
   
 }
 
-void WavetableEngine::LoadUserData(const uint8_t* user_data) {
-  for (int bank = 0; bank < kNumBanks; ++bank) {
-    for (int wave = 0; wave < kNumWavesPerBank; ++wave) {
-      int i = bank * kNumWavesPerBank + wave;
-
-      int w = i;
-      if (bank == kNumBanks - 1) {
-        w = user_data ? user_data[wave] : (w * 101 % kNumWaves);
-      }
-
-      const int16_t* base = wav_integrated_waves;
-      if (w >= kNumWaves) {
-        base = (const int16_t*)(user_data + 64);
-        w = min(w - kNumWaves, kNumCustomWaves);
-      }
-      wave_map_[i] = base + size_t(w) * (kTableSize + 4);
-    }
+void WavetableEngine::LoadUserData(const uint8_t*) {
+  for (int i = 0; i < kNumBanks * kNumWavesPerBank; ++i) {
+    const int w = i < kNumWaves ? i : i * 101 % kNumWaves;
+    wave_map_[i] = wav_integrated_waves + size_t(w) * (kTableSize + 4);
   }
 }
 

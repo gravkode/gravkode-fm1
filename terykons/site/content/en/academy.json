@@ -182,7 +182,6 @@
  "fail": "The file did not load. Check the connection and press again.",
  "emu_h": "An FM-1 right here",
  "emu_t": "The real Terykons firmware in your browser. Sound comes on with the lesson. Your own saved emulator stays as it was.",
- "emu_name": "FM-1 emulator",
  "do": {
   "press": "press {c}",
   "play": "Start it: {c}",

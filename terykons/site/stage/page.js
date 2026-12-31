@@ -9,7 +9,9 @@
   Stage.calmMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   Stage.samples = +ask.get('samples') || 0;
   Stage.names = d.latin ? 1 : 0;                          /* the towns' names: Ukrainian, or as on the FM-1's screen */
-  if (Stage.start($('sg-cv'))) {                          /* no WebGL 2: a picture of it, and it is said */
+  let none;
+  try { none = Stage.start($('sg-cv')); } catch (e) { console.error(e); none = 'shader'; }
+  if (none) {                                             /* no WebGL 2, or one that cannot draw this: a picture of it, and it is said */
     const i = new Image(); i.src = d.poster; i.alt = ''; $('sg-cv').replaceWith(i);
     box.classList.add('none'); say(w.gl);
     return;

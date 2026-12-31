@@ -7,6 +7,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+static float ram_exp2(float x) { return fm_exp2f(x); }
+static float ram_log2(float x) { return fm_log2f(x); }
 #include "dsp/bus.inc"
 
 #define CHUNK 24u

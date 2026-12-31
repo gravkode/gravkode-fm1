@@ -112,10 +112,8 @@ const int8_t LPCSpeechSynthWordBank::k9_lut_[8] = {
 };
 
 void LPCSpeechSynthWordBank::Init(
-    const LPCSpeechSynthWordBankData* word_banks,
     int num_banks,
     BufferAllocator* allocator) {
-  word_banks_ = word_banks;
   num_banks_ = num_banks;
   frames_ = allocator->Allocate<LPCSpeechSynth::Frame>(
       kLPCSpeechSynthMaxFrames);
@@ -195,10 +193,8 @@ bool LPCSpeechSynthWordBank::Load(int bank) {
   num_frames_ = 0;
   num_words_ = 0;
   
-  // (Terykons 1.11) a bank not in the table is where bank_4_at says; not there: the one before it
-  const int from = word_banks_[bank].data || bank_4_at ? bank : bank - 1;
-  const uint8_t* data = word_banks_[from].data ? word_banks_[from].data : bank_4_at;
-  size_t size = word_banks_[from].size;
+  const uint8_t* data = word_bank_at[bank];   // (there: the engine asks for no other)
+  size_t size = word_bank_size[bank];
   
   while (size) {
     word_boundaries_[num_words_] = num_frames_;

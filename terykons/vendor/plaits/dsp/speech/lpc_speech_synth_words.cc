@@ -1650,22 +1650,17 @@ const uint8_t bank_5[] = {
   0xab, 0x32, 0xad, 0x80, 0xc2, 0x23, 0x1e
 };
 
-// (Terykons 1.11) bank_4, the synth's words: the simulator's and the browser's as compiled in, an FM-1's in the flash
-// beside the image (app/beside.c); null: not there
+// (Terykons 1.11 the fourth, 1.16 all of them) The banks: the simulator's and the browser's as compiled in, an FM-1's in
+// the flash beside the image (app/beside.c); null: not there
 #ifdef PLAT_HOST
-const uint8_t* bank_4_at = bank_4;
+const uint8_t* word_bank_at[LPC_SPEECH_SYNTH_NUM_ALL_BANKS] = { bank_0, bank_1, bank_2, bank_3, bank_4, bank_5 };
 #else
-const uint8_t* bank_4_at;
+const uint8_t* word_bank_at[LPC_SPEECH_SYNTH_NUM_ALL_BANKS];
 #endif
 
 /* extern */
-const LPCSpeechSynthWordBankData word_banks_[] = {
-  { bank_0, 1233 },
-  { bank_1, 900 },
-  { bank_2, 1552 },
-  { bank_3, 2524 },
-  { 0, 4802 },  // bank_4_at
-  { bank_5, 601 },
+const uint16_t word_bank_size[LPC_SPEECH_SYNTH_NUM_ALL_BANKS] = {
+  sizeof(bank_0), sizeof(bank_1), sizeof(bank_2), sizeof(bank_3), sizeof(bank_4), sizeof(bank_5)
 };
 
 }  // namespace plaits

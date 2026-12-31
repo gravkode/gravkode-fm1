@@ -523,7 +523,7 @@ static bool engine_later() {
 }
 
 // (1.8) The big engines' two places (grav_plaits_room): a voice moved out of one sounds on, to the last bit, whatever its
-// small engine keeps in its RAM; and of more big voices than places the first two sound, a new note taking the oldest's.
+// small engine keeps in its RAM (1.16: the other voices with another engine, whose RAM is not a copy of its own); and of more big voices than places the first two sound, a new note taking the oldest's.
 static bool voice_places() {
     grav_controls_t controls = {};
     for (unsigned e = 0; e < GRAV_ENGINE_COUNT; ++e) {
@@ -532,13 +532,14 @@ static bool voice_places() {
         for (unsigned moves = 0; moves < 3; ++moves) {       // never, once, and there and back
             std::vector<float> now;
             grav_plaits_init();
-            for (unsigned v = 0; v < 4; ++v) grav_plaits_voice_engine(v, e);
+            for (unsigned v = 0; v < 4; ++v)
+                grav_plaits_voice_engine(v, !v ? e : e == GRAV_ENGINE_FM ? GRAV_ENGINE_CHIPTUNE : GRAV_ENGINE_FM);
             for (unsigned b = 0; b < 240; ++b) {
                 if (moves && b == 61 && (!grav_plaits_room(2, GRAV_ENGINE_STRING, 0) || !grav_plaits_room(3, GRAV_ENGINE_SPEECH, 0) ||
                                          grav_plaits_room(0, GRAV_ENGINE_PARTICLE, 0)))
                     return std::fprintf(stderr, "Engine %u: no place for two big voices, or one for three\n", e), false;
                 if (moves == 2 && b == 130) {
-                    grav_plaits_voice_engine(2, GRAV_ENGINE_FM);
+                    grav_plaits_voice_engine(2, e == GRAV_ENGINE_FM ? GRAV_ENGINE_CHIPTUNE : GRAV_ENGINE_FM);
                     if (!grav_plaits_room(1, GRAV_ENGINE_PARTICLE, 0)) return false;
                 }
                 grav_plaits_params_t p = {};

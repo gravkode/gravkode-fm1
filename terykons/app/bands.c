@@ -77,10 +77,8 @@ static void draw_track_line(int32_t y)
 {
     const char *e = grav_engine_name(engine_shown());   /* (0.51: a step's held, its sound's) */
     int32_t x = 8;
-    cv_text(x, y, &FONT_XS, TRACK_NAME[track_sel], C_WHITE);
-    x += text_w(&FONT_XS, TRACK_NAME[track_sel]) + 5;
-    cv_text(x, y, &FONT_XS, e, C_HI);
-    x += text_w(&FONT_XS, e) + 8;
+    x = cv_text(x, y, &FONT_XS, TRACK_NAME[track_sel], C_WHITE) + 5;
+    x = cv_text(x, y, &FONT_XS, e, C_HI) + 8;
     if (seq.mute >> track_sel & 1u)
         cv_text(x, y, &FONT_XS, "MUTE", C_RED);
     else if (ui.solo >> track_sel & 1u)
@@ -95,7 +93,7 @@ static void draw_tab(int32_t x, int32_t y, int32_t w, const char *t, int on)
     cv_text(x + (w - text_w(&FONT_XS, t)) / 2, y + 1, &FONT_XS, t, on ? C_BLACK : C_GRAY);
 }
 
-/* the tabs, their top at y: the pages of the open page's button (EDIT's the sound's, GLO's six, FX's three ...),
+/* the tabs, their top at y: the pages of the open page's button (EDIT's the sound's, GLO's, FX's ...),
  * the open one filled, a line under them. All alike wide (a third of the line at most) when every name fits; else each
  * as wide as its name (the room left shared out, while all fit), and past the line's width a window round the open
  * one, its place of how many at the right */
@@ -119,7 +117,7 @@ static void draw_tabs(int32_t y)
         return;
     }
     int32_t sum = 0;                         /* (0.57) not in equal widths: each as wide as its name, what is left
-                                              * shared out, if all fit so (GLO's six) */
+                                              * shared out, if all fit so */
     for (uint32_t i = 0; i < n; i++) {
         tab_name(active_page, i, t);
         sum += text_w(&FONT_XS, t) + 6;
@@ -141,7 +139,7 @@ static void draw_tabs(int32_t y)
     int_text(lit < n ? at + 1u : 0u, t);     /* the window's: 12/57 at the right */
     text_num(t, "/", n);
     const int32_t right = 232 - text_w(&FONT_T, t) - 6;
-    cv_text(236 - text_w(&FONT_T, t), y + 3, &FONT_T, t, C_GRAY);
+    cv_right(236, y + 3, &FONT_T, t, C_GRAY);
 #define TAB_W(i) (tab_name(active_page, (i), t), text_w(&FONT_XS, t) + 12)
     uint32_t s = at, e = at + 1u;
     int32_t w = TAB_W(at) + 2;
@@ -206,9 +204,10 @@ static void draw_seq_band(void)
         t[0] = 'P';                          /* the pattern; the next one, blinking */
         int_text(seq.pattern + 1, t + 1);
         cv_text(104, y, &FONT_XS, t, C_WHITE);
-        if (seq.next != SEQ_NO_PATTERN && (plat_ms() / 250u) & 1u) {
+        const uint32_t next = seq.next;      /* (once: the audio interrupt takes it) */
+        if (next != SEQ_NO_PATTERN && (plat_ms() / 250u) & 1u) {
             t[0] = '>';
-            int_text(seq.next + 1, t + 1);
+            int_text((int32_t)next + 1, t + 1);
             cv_text(104 + text_w(&FONT_XS, "P16") + 2, y, &FONT_XS, t, C_HI);
         }
         if (preset_dirty)
@@ -226,13 +225,13 @@ static void draw_home_band(void)
     cv_text(8, 1, &FONT_XS, TRACK_NAME[tr], C_HI);
     cv_text(28, 3, &FONT_T, grav_engine_name(*track_engine(tr)), C_DIM);
     const char *const state = track_state(tr);
-    cv_text(186 - text_w(&FONT_XS, state), 1, &FONT_XS, state, state[0] == 'S' ? C_HI : C_RED);   /* (ending clear of CPU) */
+    cv_right(186, 1, &FONT_XS, state, state[0] == 'S' ? C_HI : C_RED);   /* (ending clear of CPU) */
     {                                        /* CPU over the level, their edges in line */
         char c[8];
         int_text((int32_t)(ui.peak_pct >= 90u ? ui.peak_pct : ui.cpu), c);
         text_cat(c, "%");
         cv_text(LEVEL_X, 1, &FONT_XS, cpu_label(), C_GRAY);
-        cv_text(LEVEL_X + 40 - text_w(&FONT_XS, c), 1, &FONT_XS, c, cpu_ink());
+        cv_right(LEVEL_X + 40, 1, &FONT_XS, c, cpu_ink());
     }
     draw_level(LEVEL_X, LEVEL_Y);
     if (ui.shown_count) {                    /* counting in: the beats to come */
@@ -319,15 +318,15 @@ static void draw_status(int32_t y)
         debug_number(126, y, "MAX MS", ui.turn_max, 0);
     } else if (active_page == PAGE_PATTERN) {       /* (1.3) */
         cv_text(8, y + 2, &FONT_T, "HOME  NEXT TAB", C_GRAY);
-        cv_text(232 - text_w(&FONT_T, "HOME + SEQ  UNDO"), y + 2, &FONT_T, "HOME + SEQ  UNDO", C_GRAY);
+        cv_right(232, y + 2, &FONT_T, "HOME + SEQ  UNDO", C_GRAY);
     } else if (active_page == PAGE_TEMPO) {         /* (0.38: its keys tap) */
         cv_text(8, y + 2, &FONT_T, "HOME  NEXT TAB", C_GRAY);
-        cv_text(232 - text_w(&FONT_T, "ANY KEY  TAP TEMPO"), y + 2, &FONT_T, "ANY KEY  TAP TEMPO", C_GRAY);
+        cv_right(232, y + 2, &FONT_T, "ANY KEY  TAP TEMPO", C_GRAY);
     } else if (IS_SOUND_PAGE(active_page)) {   /* (0.50: as GLO's, FX's, ARP's) */
         cv_text(8, y + 2, &FONT_T, "EDIT  NEXT TAB", C_GRAY);
         const char *jump = grav_controls_fm(engine_shown()) ?
             (ui.fm_deep[track_sel] ? "EDIT + K4  QUICK" : "EDIT + K4  DEEP") : "EDIT + SELECT  JUMP";
-        cv_text(232 - text_w(&FONT_T, jump), y + 2, &FONT_T, jump, C_DIM);
+        cv_right(232, y + 2, &FONT_T, jump, C_DIM);
     }
 }
 
@@ -348,10 +347,10 @@ static void draw_fx_band(void)
     else {
         const uint32_t i = (uint32_t)fx_params[FX_ECHO_TIME];
         cv_text(8, y, &FONT_XS, "ECHO", C_GRAY);
-        cv_text(44, y, &FONT_XS, grav_echo_time_name(i), C_WHITE);
+        const int32_t e = cv_text(44, y, &FONT_XS, grav_echo_time_name(i), C_WHITE);
         int_text((int32_t)(grav_echo_seconds(i, (float)seq_bpm(&seq)) * 1000.0f + 0.5f), t);
         text_cat(t, " MS");
-        cv_text(44 + text_w(&FONT_XS, grav_echo_time_name(i)) + 8, y, &FONT_XS, t, C_GRAY);
+        cv_text(e + 8, y, &FONT_XS, t, C_GRAY);
     }
     if (!band_wide) {                        /* (a long message over FX ON too) */
         cv_text(128, y, &FONT_XS, "FX", C_GRAY);
@@ -383,9 +382,8 @@ static void draw_arp_band(void)
         else if (arp_mode(track_sel) == SEQ_ARP_OFF)
             cv_text(32, y, &FONT_XS, "ARP OFF", C_GRAY);
         else {
-            cv_text(32, y, &FONT_XS, "HELD", C_GRAY);
             int_text(a->n, t);
-            cv_text(32 + text_w(&FONT_XS, "HELD") + 6, y, &FONT_XS, t, C_WHITE);
+            cv_text(cv_text(32, y, &FONT_XS, "HELD", C_GRAY) + 6, y, &FONT_XS, t, C_WHITE);
             if (a->latched)
                 cv_text(92, y, &FONT_XS, "HOLD", C_HI);
         }
@@ -425,11 +423,11 @@ static void draw_badge(int32_t x, int32_t y)
     track_mark(track_sel, x, y - d, 30, 26 + 3 * d, C_HI);
     if (off)
         track_mark(track_sel, x + 2, y + 2 - d, 26, 22 + 3 * d, C_BLACK);
-    cv_text(x + 15 - text_w(f, n) / 2, y + 1 + 4 * d, f, n, off ? C_HI : C_BLACK);
+    cv_mid(x + 15, y + 1 + 4 * d, f, n, off ? C_HI : C_BLACK);
 }
 
 /* the header: the track (1.13: on every page) and its engine; the song's tempo in the middle (the theme's colour: a MIDI clock in's, leading); the pattern
- * and PLAY (a triangle), STOP (a square) or REC (a red dot); LOCK mode's padlock; the battery */
+ * and PLAY (a triangle), STOP (a square) or REC (a red dot); step mode's four steps; the battery */
 static void draw_header(void)
 {
     char t[4];
@@ -442,18 +440,19 @@ static void draw_header(void)
     {
         const int32_t w = text_w(&FONT_B, ui.bpm_text) + 3 + text_w(&FONT_T, "BPM"), x = 120 - w / 2;
         cv_text(x, 6, &FONT_B, ui.bpm_text, ui.shown_ext ? C_HI : C_WHITE);
-        cv_text(x + w - text_w(&FONT_T, "BPM"), 10, &FONT_T, "BPM", C_GRAY);
+        cv_right(x + w, 10, &FONT_T, "BPM", C_GRAY);
     }
     t[0] = 'P';
     t[1] = (char)('0' + (seq.pattern + 1u) / 10u);
     t[2] = (char)('0' + (seq.pattern + 1u) % 10u);
     t[3] = 0;
-    cv_text(150, 8, &FONT_XS, t, C_WHITE);
+    const int32_t e = cv_text(150, 8, &FONT_XS, t, C_WHITE);
     if (parts_own())                         /* (1.3) something of its own: what a knob turns may be the pattern's */
-        cv_rect(152 + text_w(&FONT_XS, t), 9, 4, 4, C_HI);
-    if (seq.next != SEQ_NO_PATTERN) {
+        cv_rect(e + 2, 9, 4, 4, C_HI);
+    const uint32_t next = seq.next;          /* (once: the audio interrupt takes it) */
+    if (next != SEQ_NO_PATTERN) {
         t[0] = '>';
-        int_text(seq.next + 1, t + 1);
+        int_text((int32_t)next + 1, t + 1);
         cv_text(150, 21, &FONT_T, t, C_HI);
     }
     if (ui.rec || song.rec) {
@@ -466,8 +465,7 @@ static void draw_header(void)
             cv_rect(180 + k, 11 + k / 2, 1, 9 - (k / 2) * 2, C_HI);
     } else
         cv_rect(180, 11, 8, 8, C_GRAY);
-    if (ui.step_mode) {                      /* step mode on: four steps, on every page (0.49..0.52 LOCK
-                                              * mode's padlock) */
+    if (ui.step_mode) {                      /* step mode on: four steps, on every page */
         for (int32_t i = 0; i < 4; i++)      /* (a grid of four, one off) */
             cv_rect(191 + (i & 1) * 5, 10 + (i >> 1) * 5, 4, 4, i == 3 ? C_GRAY : C_HI);
     }
@@ -475,8 +473,7 @@ static void draw_header(void)
     cv_blit(0, 0);
 }
 
-/* the page: the track and its engine above it (HOME's terricons name it in the bottom band), FREEZE and MUTE or SOLO on
- * every page; then the page's own, and a splash or a list over it */
+/* the page's own, and a splash or a list over it */
 #include "live_view.c"
 
 static void draw_page(void)
@@ -569,8 +566,7 @@ static void draw_browser_band(void)          /* (1.14) its foot, in the bottom b
     cv_rect(8, 0, 224, 1, C_LINE);
     for (int32_t i = 0; i < 3; i++) {
         const int32_t y = 5 + i * 18, w = text_w(&FONT_XS, KEY[i]) + 8;
-        cv_rect(8, y, w, 16, C_GRAY);
-        cv_rect(9, y + 1, w - 2, 14, C_BLACK);
+        cv_box(8, y, w, 16, C_GRAY, C_BLACK);
         cv_text(12, y, &FONT_XS, KEY[i], C_WHITE);
         t[0] = 0;
         if (!i && pb.step) {                 /* a step's sound: STEP 3 (+ the others held) */

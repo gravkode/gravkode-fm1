@@ -4,6 +4,23 @@
  * (speak), note names, the octave; and GLO's VOICES as a knob sets them.
  * (A part of app.c, included there in its order: one unit with the parts before it.) */
 
+/* text centred on x; ending at x */
+static void cv_box(int32_t x, int32_t y, int32_t w, int32_t h, uint16_t edge, uint16_t in)   /* a box framed */
+{
+    cv_rect(x, y, w, h, edge);
+    cv_rect(x + 1, y + 1, w - 2, h - 2, in);
+}
+
+static void cv_mid(int32_t x, int32_t y, const felucca_font_t *f, const char *s, uint16_t c)
+{
+    cv_text(x - text_w(f, s) / 2, y, f, s, c);
+}
+
+static void cv_right(int32_t x, int32_t y, const felucca_font_t *f, const char *s, uint16_t c)
+{
+    cv_text(x - text_w(f, s), y, f, s, c);
+}
+
 /* text in lines of w pixels at most, word by word (lines at most): left, or centred on x + w / 2 */
 static void draw_wrapped(const char *s, int32_t x, int32_t y, int32_t w, uint32_t lines, int centre, uint16_t c)
 {
@@ -230,12 +247,9 @@ static void voices_turn(int32_t e)
     if ((int32_t)c[t] > want)
         c[t] = (uint8_t)want;
     if (memcmp(c, set.trk_voices, sizeof c)) {
-        uint32_t packed = 0;
         memcpy(set.trk_voices, c, sizeof c);
         set_dirty = 1;
-        for (uint32_t k = 0; k < SYNTH_S_TRACKS; k++)
-            packed |= (uint32_t)c[k] << (4u * k);
-        queue_key_event(SYNTH_EVENT_VOICES, (int32_t)packed, 0, 0);   /* (the audio interrupt's to change) */
+        queue_key_event(SYNTH_EVENT_VOICES, 0, 0, 0);   /* (the audio interrupt's to change) */
     }
     char b[24];
     b[0] = 0;

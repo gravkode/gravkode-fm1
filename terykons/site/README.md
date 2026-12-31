@@ -1,7 +1,7 @@
 # The site of Terykons
 
-`index.html` here is the front page of 1.0 to 1.6, built by `base/tools/publish_site.sh`; it still works. Everything else makes
-the new site.
+Made by `build.py` here, put on the internet by `publish.sh`. (`landing.md` is a stand-in: `base/tools/make_site.py`, whose
+installer, emulator, Companion and manual the site takes over, stops without a front page.)
 
     python3 terykons/site/build.py --out DIR --pkg PACKAGE.fwsc --version X.Y.Z --check
     python3 terykons/site/serve.py DIR            # http://127.0.0.1:8000/

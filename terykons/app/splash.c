@@ -58,16 +58,15 @@ static void splash_band(int32_t dy)          /* (dy: the band's top row less the
         thick_line(px, py, n, ink, 2);
     }
     cv_rect(30, base, 180, 2, ink);
-    cv_text(120 - text_w(&FONT_L, "TERYKONS") / 2, 146 + dy, &FONT_L, "TERYKONS", ink);
-    cv_text(120 - text_w(&FONT_XS, "SYNTHESIZER FOR THE M-VAVE FM-1") / 2, 182 + dy, &FONT_XS,
+    cv_mid(120, 146 + dy, &FONT_L, "TERYKONS", ink);
+    cv_mid(120, 182 + dy, &FONT_XS,
             "SYNTHESIZER FOR THE M-VAVE FM-1", RGB(150, 136, 118));
     {                                        /* the version; (0.70) who made it under it */
-        const int32_t x = 120 - (text_w(&FONT_XS, "VERSION ") + text_w(&FONT_XS, APP_VERSION)) / 2;
-        cv_text(x, 200 + dy, &FONT_XS, "VERSION", RGB(186, 172, 152));
-        cv_text(x + text_w(&FONT_XS, "VERSION "), 200 + dy, &FONT_XS, APP_VERSION, ink);
-        const int32_t d = 120 - (text_w(&FONT_XS, "DEVELOPED BY ") + text_w(&FONT_XS, "GRAVCODE")) / 2;
-        cv_text(d, 218 + dy, &FONT_XS, "DEVELOPED BY", RGB(186, 172, 152));
-        cv_text(d + text_w(&FONT_XS, "DEVELOPED BY "), 218 + dy, &FONT_XS, "GRAVCODE", ink);
+        static const char *const T[2][2] = {{"VERSION ", APP_VERSION}, {"DEVELOPED BY ", "GRAVCODE"}};
+        for (int32_t i = 0; i < 2; i++) {
+            const int32_t x = 120 - (text_w(&FONT_XS, T[i][0]) + text_w(&FONT_XS, T[i][1])) / 2, y = 200 + 18 * i + dy;
+            cv_text(cv_text(x, y, &FONT_XS, T[i][0], RGB(186, 172, 152)), y, &FONT_XS, T[i][1], ink);
+        }
     }
 }
 

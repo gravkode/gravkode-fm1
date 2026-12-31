@@ -83,11 +83,6 @@ static uint8_t perf_turned(void)
     return m;
 }
 
-static void live_mid(int32_t x, int32_t y, const felucca_font_t *f, const char *s, uint16_t c)
-{
-    cv_text(x - text_w(f, s) / 2, y, f, s, c);
-}
-
 static void perf_draw(void)
 {
     static const char *const NAME[8][2] = {{"CUT", "1"}, {"CUT", "2"}, {"CUT", "3"}, {"CUT", "4"}, {"LOOP", "1/8"},
@@ -99,10 +94,10 @@ static void perf_draw(void)
         track_mark((uint32_t)i, x - 13, 95, 27, 21, C_HI);
         if (off)
             track_mark((uint32_t)i, x - 12, 96, 25, 19, C_BLACK);
-        live_mid(x, 97, &FONT_S, TRACK_NAME[i], off ? C_GRAY : C_BLACK);
+        cv_mid(x, 97, &FONT_S, TRACK_NAME[i], off ? C_GRAY : C_BLACK);
         cv_rect(x - 13, 118, 27, 25, held ? C_HI : C_LINE);
-        live_mid(x, 118, &FONT_T, NAME[i][0], held ? C_BLACK : C_GRAY);
-        live_mid(x, i == 6 ? 124 : i == 7 ? 130 : 129, i == 7 ? &FONT_T : &FONT_XS, NAME[i][1], held ? C_BLACK : C_WHITE);
+        cv_mid(x, 118, &FONT_T, NAME[i][0], held ? C_BLACK : C_GRAY);
+        cv_mid(x, i == 6 ? 124 : i == 7 ? 130 : 129, i == 7 ? &FONT_T : &FONT_XS, NAME[i][1], held ? C_BLACK : C_WHITE);
     }
     perf_hot = perf_turned();
 }
@@ -112,18 +107,17 @@ static void perf_footer(void)
     char m[64];
     for (int32_t i = 0; i < 4; i++) {
         const int32_t x = 30 + i * 60, v = perf.knob[i], a = i == 1 ? 24 : 0, b = v * 48 / 100;
-        live_mid(x, 3, &FONT_T, perf_names[i], perf_hot >> i & 1u ? C_HI : C_GRAY);
+        cv_mid(x, 3, &FONT_T, perf_names[i], perf_hot >> i & 1u ? C_HI : C_GRAY);
         int_text(i == 1 ? v - 50 : v, m);
-        live_mid(x, 14, &FONT_S, m, C_WHITE);
+        cv_mid(x, 14, &FONT_S, m, C_WHITE);
         cv_rect(x - 24, 33, 49, 3, C_LINE);
         cv_rect(x - 24 + (a < b ? a : b), 33, (a < b ? b - a : a - b) + 1, 3, C_HI);
     }
     if (band_message(m, 224)) {
-        live_mid(120, 43, &FONT_T, m, C_HI);
+        cv_mid(120, 43, &FONT_T, m, C_HI);
         return;
     }
-    cv_text(8, 42, &FONT_XS, "OCT-", C_WHITE);
-    cv_text(12 + text_w(&FONT_XS, "OCT-"), 42, &FONT_XS, "DRUMS OUT", C_GRAY);
-    cv_text(232 - text_w(&FONT_XS, "ALL IN"), 42, &FONT_XS, "ALL IN", C_GRAY);
+    cv_text(cv_text(8, 42, &FONT_XS, "OCT-", C_WHITE) + 4, 42, &FONT_XS, "DRUMS OUT", C_GRAY);
+    cv_right(232, 42, &FONT_XS, "ALL IN", C_GRAY);
     cv_text(228 - text_w(&FONT_XS, "ALL IN") - text_w(&FONT_XS, "OCT+"), 42, &FONT_XS, "OCT+", C_WHITE);
 }

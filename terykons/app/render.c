@@ -81,9 +81,8 @@ static void seq_apply(const seq_event_t *e)
             const uint32_t len = sl * seq_track_div(&seq.pat, track) * ((uint32_t)seq_step_q8(&seq) >> 8);
             for (uint32_t i = 0; i < SEQ_LK_PARAMS; i++)
                 if ((m & LK_GLIDES) >> i & 1u) {
-                    slide[track].from[i] = lock_now(track, i);
-                    slide[track].pos[i] = 0;
-                    slide[track].len[i] = len;
+                    slide[track].now[i] = lock_now(track, i);
+                    slide[track].left[i] = len;
                 }
             slide[track].mask = (note ? 0u : slide[track].mask) | (m & LK_GLIDES);
         } else
@@ -249,21 +248,16 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
         case SYNTH_EVENT_NOTE_OFF:
             event.track %= SYNTH_TRACKS;
             for (uint32_t c = (uint32_t)event.note; c; c >>= 8)
-                if (!seq_arp_note(&seq, event.track, (uint8_t)(c & 127u), 0))
-                    track_note_off(event.track, (int32_t)(c & 127u));
+                note_let_go(event.track, c & 127u);
             break;
         case SYNTH_EVENT_PANIC:
             synth_audio_mute = 1u;
             synth_panic(&synth);
             break;
-        case SYNTH_EVENT_VOICES: {           /* GLO: the tracks' voices */
-            uint8_t counts[SYNTH_S_TRACKS];
-            for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++)
-                counts[t] = set.trk_voices[t];   /* (1.3: as they are now: a pattern with its own may have come
-                                              * in since the event) */
-            synth_set_tracks(&synth, counts);
+        case SYNTH_EVENT_VOICES:             /* GLO: the tracks' voices (1.3: as they are now: a pattern with its own
+                                              * may have come in since the event) */
+            synth_set_tracks(&synth, set.trk_voices);
             break;
-        }
         default:
             break;
         }
@@ -372,7 +366,6 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
     }
 }
 
-/* n samples of the voices (their LFO, the effect, MASTER), from where the last span left them */
 /* the mixer's FILTER's cutoff (semitones on the notes' scale): below 50, LP from 17.6 kHz (49) down to 46 Hz
  * (0); above, HP from 22 Hz (51) up to 8.4 kHz (100) */
 static inline __attribute__((always_inline)) float mix_cutoff(uint32_t v)
@@ -480,7 +473,7 @@ static PLAT_RAM_CODE __attribute__((noinline)) void sounds_prepare(grav_sound_t 
                                               * steps lock it, the LFO on it; open (LP at the top, no envelope, no
                                               * LFO, no key tracking): not run, the sound as before */
         if (!drum) {
-            volatile const int32_t *tf = trk_flt[t];
+            const kval_t *tf = trk_flt[t];
             static float cutoff[SYNTH_S_TRACKS], resonance[SYNTH_S_TRACKS];
             const uint32_t locks = lock_heard[t].mask | lock_seq[t].mask | lock_pat[t].mask | slide[t].mask;
             int glide = 0;
@@ -556,9 +549,12 @@ static void render_span(int32_t *lr, uint32_t n, uint32_t master_q12, const grav
         if (slide[t].mask) {
             for (uint32_t bits = slide[t].mask; bits; bits &= bits - 1u) {
                 const uint32_t i = (uint32_t)__builtin_ctz(bits);
-                slide[t].pos[i] += n;
-                if (slide[t].pos[i] >= slide[t].len[i])
+                if (slide[t].left[i] <= n)
                     slide[t].mask &= ~(1u << i);
+                else {
+                    slide[t].now[i] += ((float)lock_seq[t].val[i] - slide[t].now[i]) * ((float)n / (float)slide[t].left[i]);
+                    slide[t].left[i] -= n;
+                }
             }
         }
 }

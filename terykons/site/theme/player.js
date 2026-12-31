@@ -28,18 +28,20 @@
     a.addEventListener('pause', function () { look(false); });
     a.addEventListener('ended', function () { a.currentTime = 0; draw(0); });
     a.addEventListener('timeupdate', function () { if (!held) draw(a.currentTime); });
+    var want = null;                                             /* (asked for before the sound has come: there once it has) */
+    a.addEventListener('loadedmetadata', function () { if (want !== null) a.currentTime = want; want = null; });
+    function move(to) { if (a.readyState) a.currentTime = to; else want = to; draw(to); }
     function seek() {
       var to = r.value / 1000 * long();
       held = false;
-      if (a.readyState) a.currentTime = to; else a.addEventListener('loadedmetadata', function () { a.currentTime = to; }, { once: true });
-      draw(to);
+      move(to);
       if (a.paused) start();
     }
     r.addEventListener('input', function () { held = true; draw(r.value / 1000 * long()); });
     r.addEventListener('change', seek);
     r.addEventListener('keydown', function (e) {                /* (five seconds a press, not a thousandth) */
       var k = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5, PageUp: 20, PageDown: -20 }[e.key];
-      if (k) { e.preventDefault(); r.value = +r.value + 1000 * k / long(); draw(r.value / 1000 * long()); if (a.readyState) a.currentTime = r.value / 1000 * long(); }
+      if (k) { e.preventDefault(); r.value = +r.value + 1000 * k / long(); move(r.value / 1000 * long()); }
     });
   });
 

@@ -92,18 +92,12 @@ const int kLPCSpeechSynthNumPhonemes = \
     kLPCSpeechSynthNumVowels + kLPCSpeechSynthNumConsonants;
 const float kLPCSpeechSynthFPS = 40.0f;
 
-struct LPCSpeechSynthWordBankData {
-  const uint8_t* data;
-  size_t size;
-};
-
 class LPCSpeechSynthWordBank {
  public:
   LPCSpeechSynthWordBank() { }
   ~LPCSpeechSynthWordBank() { }
 
   void Init(
-      const LPCSpeechSynthWordBankData* word_banks,
       int num_banks,
       stmlib::BufferAllocator* allocator);
   
@@ -128,8 +122,6 @@ class LPCSpeechSynthWordBank {
   
  private:
   size_t LoadNextWord(const uint8_t* data);
-  
-  const LPCSpeechSynthWordBankData* word_banks_;
   
   int num_banks_;
   int loaded_bank_;

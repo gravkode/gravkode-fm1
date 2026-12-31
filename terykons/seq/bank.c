@@ -136,6 +136,7 @@ int bank_begin(bank_t *b, uint32_t n)
         b->w_slot = (int8_t)s;
         b->w_pattern = (uint8_t)n;
         b->w_at = 0;
+        b->w_moved = 0;
         b->w_crc = b->w_own_crc = 0;
         b->w_own = 0;
         b->w_own_n = 0;
@@ -208,6 +209,10 @@ int bank_step(bank_t *b, const seq_pattern_t *p, uint32_t pages)
     }
     if (b->w_at < all)
         return 0;
+    if (b->w_moved) {
+        b->w_slot = -1;                      /* (its slot stays stale) */
+        return 1;
+    }
     if (bank_crc32(plat_data(off + BANK_DATA), size, 0) != b->w_crc ||   /* read back: what the flash holds */
         (b->w_own_n && bank_crc32(plat_data(off + BANK_DATA + size), b->w_own_n, 0) != b->w_own_crc) ||
         commit(b, s, b->w_pattern, size, b->w_crc, b->w_own_n, b->w_own_crc))
@@ -317,5 +322,6 @@ int bank_remove(bank_t *b, uint32_t n)
         b->state[s] = BANK_HALF;
     }
     b->live[n] = -1;
+    b->seq++;                                /* (1.16: what was worked out from the patterns, as after a save) */
     return 0;
 }

@@ -311,7 +311,7 @@ int app_expect(const char *what, int *got)
     else if (!strcmp(what, "live_w"))        /* the live area's width (0: none), frames drawn alone; the splash */
         *got = ui.live_w;
     else if (!strcmp(what, "live_frames"))
-        *got = (int)ui.live_frames;
+        *got = (int)seen.live_frames;
     else if (!strcmp(what, "splash"))
         *got = ui.splash_until != 0;
     else if (!strncmp(what, "vgate", 5))     /* vgateN: voice N's note held (0..3 the synth tracks', 4..7 the drums') */
@@ -339,13 +339,13 @@ int app_expect(const char *what, int *got)
     else if (!strcmp(what, "dial_frames"))
         *got = (int)ui.dial_frames;
     else if (!strcmp(what, "band_frames"))   /* the bottom band drawn alone (the load, MIDI in, the volume) */
-        *got = (int)ui.band_frames;
+        *got = (int)seen.band_frames;
     else if (!strcmp(what, "drawn_since"))   /* ms since the whole screen was drawn */
-        *got = (int)(plat_ms() - ui.drawn_at);
+        *got = (int)(plat_ms() - seen.drawn_at);
     else if (!strcmp(what, "grid_frames"))   /* SEQ's strip drawn alone (as it plays), and since its last frame, ms */
         *got = (int)ui.grid_frames;
     else if (!strcmp(what, "grid_since"))
-        *got = (int)(plat_ms() - ui.grid_alone_at);
+        *got = (int)(plat_ms() - seen.grid_alone_at);
     else if (!strcmp(what, "lake_drops"))     /* the lake's rings begun: drops, echoes, the tail's ripples */
         *got = (int)lake.drops;
     else if (!strcmp(what, "lake_echoes"))
@@ -559,7 +559,7 @@ int app_expect(const char *what, int *got)
     else if (!strcmp(what, "set_dirty"))     /* (0.77) the settings changed, not saved */
         *got = set_dirty;
     else if (!strcmp(what, "autosaves"))     /* (0.77) the settings saved by themselves since power-on */
-        *got = (int)autosaves;
+        *got = (int)seen.autosaves;
     else if (!strncmp(what, "sound_lock.", 11)) {   /* step N's sound (from 1): its id, -1 none */
         *got = seq_lock_sound(&seq.pat, track_sel, (uint32_t)atoi(what + 11) - 1u, 0);
     } else if (!strncmp(what, "sound_lock_engine.", 18)) {
@@ -611,7 +611,7 @@ int app_expect(const char *what, int *got)
         *got = -1;
         for (uint32_t b = 0; b < NB; b++)
             if (!strcmp(what + 4, BTN_NAME[b]))
-                *got = ui.lit_btn >> b & 1u ? 2 : ui.mid_btn >> b & 1u ? 1 : 0;
+                *got = seen.lit_btn >> b & 1u ? 2 : seen.mid_btn >> b & 1u ? 1 : 0;
     }
     else if (!strcmp(what, "preset_grid"))
         *got = ui.preset_shown;
@@ -705,8 +705,8 @@ int app_expect(const char *what, int *got)
             m |= (ui.level[t] > 0.02f) << t;
         *got = m;
     } else if (!strcmp(what, "terricons_heard")) {   /* those that sounded since asked last */
-        *got = ui.level_heard;
-        ui.level_heard = 0;
+        *got = seen.level_heard;
+        seen.level_heard = 0;
     } else if (!strcmp(what, "solo"))          /* the tracks soloed */
         *got = ui.solo;
     else if (!strcmp(what, "send"))          /* the selected track's SEND, LEVEL; the effect's RETURN (HALL's AMOUNT) */
@@ -785,11 +785,11 @@ int app_expect(const char *what, int *got)
     else if (!strcmp(what, "dirty"))         /* SAVE lit: the settings changed, or the pattern */
         *got = set_dirty || seq.edits != seq.saved;
     else if (!strcmp(what, "vel"))           /* the last key's velocity and pressure */
-        *got = ui.vel[ui.last_key];
+        *got = seen.vel[ui.last_key];
     else if (!strcmp(what, "prs"))
         *got = ui.prs[ui.last_key];
     else if (!strncmp(what, "turns", 5))    /* turnsN: encoder N's count (plat.h EN_*) */
-        *got = ui.turns[atoi(what + 5) % NE];
+        *got = seen.turns[atoi(what + 5) % NE];
     else if (!strncmp(what, "osc", 3)) {     /* oscN, modN, envN: parameter N (0..2) of a page, as the knobs left it */
         int i = atoi(what + 3) % 3;
         *got = osc_params[track_sel][i];

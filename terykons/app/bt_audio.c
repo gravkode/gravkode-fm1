@@ -242,7 +242,7 @@ static void draw_phones_page(void)
         if (i == phones.pick)
             cv_rect(4, y - 1, 2, 12, C_HI);
         cv_text(10, y, &FONT_S, row == PHONES_SEARCH ? st == PLAT_BTA_SCANNING ? "SEARCHING" : "SEARCH" : name, C_WHITE);
-        cv_text(230 - text_w(&FONT_XS, t), y + 2, &FONT_XS, t, row == 0 && phones_linked((int)st) ? C_HI : C_GRAY);
+        cv_right(230, y + 2, &FONT_XS, t, row == 0 && phones_linked((int)st) ? C_HI : C_GRAY);
     }
     cv_text(8, 129, &FONT_XS, NEXT[st], C_WHITE);
 }

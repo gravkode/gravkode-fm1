@@ -93,8 +93,13 @@ class Algorithms {
     }
   }
   
-  inline const RenderCall& render_call(int algorithm, int op) const {
-    return render_call_[algorithm][op];
+  // (Terykons 1.16) A call is kept in a byte: its renderer's place in renderers_ (which says how many operators it takes),
+  // the buffer it reads and the one it writes, two bits each. 192 bytes of RAM for the 32 algorithms, 1,536 as they were.
+  inline RenderCall render_call(int algorithm, int op) const {
+    const uint8_t c = render_call_[algorithm][op];
+    const RendererSpecs& r = renderers_[c >> 4];
+    const RenderCall call = { r.render_fn, uint8_t(r.n), uint8_t(c >> 2 & 3), uint8_t(c & 3) };
+    return call;
   }
   
   inline bool is_modulator(int algorithm, int op) const {
@@ -109,15 +114,15 @@ class Algorithms {
     RenderFn render_fn;
   };
      
-  inline RenderFn GetRenderer(int n, int modulation_source, bool additive) {
+  inline int GetRenderer(int n, int modulation_source, bool additive) {   // its place in renderers_, -1 none
     for (const RendererSpecs* r = renderers_; r->n; ++r) {
       if (r->n == n && \
           r->modulation_source == modulation_source && \
           r->additive == additive) {
-        return r->render_fn;
+        return r - renderers_;
       }
     }
-    return NULL;
+    return -1;
   }
   
   inline void Compile(int algorithm) {
@@ -162,13 +167,10 @@ class Algorithms {
             }
           }
         }
-        RenderFn fn = GetRenderer(n, modulation_source, additive);
-        if (fn) {
-          RenderCall* call = &render_call_[algorithm][i];
-          call->render_fn = fn;
-          call->n = n;
-          call->input_index = (opcode & SOURCE_MASK) >> 4;
-          call->output_index = out_opcode & DESTINATION_MASK;
+        const int renderer = GetRenderer(n, modulation_source, additive);
+        if (renderer >= 0) {
+          render_call_[algorithm][i] = uint8_t(renderer << 4 | \
+              (opcode & SOURCE_MASK) >> 2 | (out_opcode & DESTINATION_MASK));
           // printf("  Algo %02d. Op %d uses renderer (%d, %d, %d)\n",
           //        algorithm + 1,
           //        num_operators - i,
@@ -190,7 +192,7 @@ class Algorithms {
     }
   }
   
-  RenderCall render_call_[NUM_ALGORITHMS][num_operators];
+  uint8_t render_call_[NUM_ALGORITHMS][num_operators];
   static const uint8_t opcodes_[NUM_ALGORITHMS][num_operators];
   static const RendererSpecs renderers_[];
   

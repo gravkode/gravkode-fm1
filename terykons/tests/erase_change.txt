@@ -1,0 +1,289 @@
+# (1.16) SEQ held while recording as another pattern comes in: of the new one the steps heard are erased, no more (the
+# steps since the last look were counted from the old pattern's step: to the new one's end, and round). Nor when the
+# pattern begins again (a MIDI start). In a long frame, every step heard since the new pattern's first
+# tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/erase_change.txt terykons/build/host
+wait 600
+tap SEQ
+wait 30
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+key 2 down 100 0
+wait 30
+key 2 up
+wait 30
+key 4 down 100 0
+wait 30
+key 4 up
+wait 30
+key 6 down 100 0
+wait 30
+key 6 up
+wait 30
+key 7 down 100 0
+wait 30
+key 7 up
+wait 30
+key 9 down 100 0
+wait 30
+key 9 up
+wait 30
+key 11 down 100 0
+wait 30
+key 11 up
+wait 30
+key 12 down 100 0
+wait 30
+key 12 up
+wait 30
+key 14 down 100 0
+wait 30
+key 14 up
+wait 30
+key 16 down 100 0
+wait 30
+key 16 up
+wait 30
+key 18 down 100 0
+wait 30
+key 18 up
+wait 30
+key 19 down 100 0
+wait 30
+key 19 up
+wait 30
+key 21 down 100 0
+wait 30
+key 21 up
+wait 30
+key 23 down 100 0
+wait 30
+key 23 up
+wait 30
+key 24 down 100 0
+wait 30
+key 24 up
+wait 30
+key 26 down 100 0
+wait 30
+key 26 up
+wait 30
+expect steps_on 65535
+tap HOME
+wait 30
+press HOME
+wait 400
+key 2 down 100 0
+wait 30
+key 2 up
+wait 30
+release HOME
+wait 30
+wait 600
+expect pattern 1
+tap SEQ
+wait 30
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+key 2 down 100 0
+wait 30
+key 2 up
+wait 30
+key 4 down 100 0
+wait 30
+key 4 up
+wait 30
+key 6 down 100 0
+wait 30
+key 6 up
+wait 30
+key 7 down 100 0
+wait 30
+key 7 up
+wait 30
+key 9 down 100 0
+wait 30
+key 9 up
+wait 30
+key 11 down 100 0
+wait 30
+key 11 up
+wait 30
+key 12 down 100 0
+wait 30
+key 12 up
+wait 30
+key 14 down 100 0
+wait 30
+key 14 up
+wait 30
+key 16 down 100 0
+wait 30
+key 16 up
+wait 30
+key 18 down 100 0
+wait 30
+key 18 up
+wait 30
+key 19 down 100 0
+wait 30
+key 19 up
+wait 30
+key 21 down 100 0
+wait 30
+key 21 up
+wait 30
+key 23 down 100 0
+wait 30
+key 23 up
+wait 30
+key 24 down 100 0
+wait 30
+key 24 up
+wait 30
+key 26 down 100 0
+wait 30
+key 26 up
+wait 30
+expect steps_on 65535
+tap HOME
+wait 30
+wait 600
+press HOME
+wait 400
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+release HOME
+wait 30
+wait 600
+expect pattern 0
+tap REC
+wait 60
+tap PLAY
+wait 200
+press HOME
+wait 400
+key 2 down 100 0
+wait 30
+key 2 up
+wait 30
+release HOME
+wait 30
+expect pattern_next 1
+expect rec_live 1
+wait 700
+press SEQ
+wait 1300
+expect pattern 1
+expect seq_step 6
+release SEQ
+wait 50
+# steps 8 to 16 as they were
+expect steps_on 65408
+tap PLAY
+wait 60
+press HOME
+wait 400
+tap SEQ
+wait 30
+release HOME
+wait 30
+# HOME + SEQ: back
+expect steps_on 65535
+tap HOME
+wait 600
+# a frame of 380 ms once it is in: the steps it hid too
+press HOME
+wait 400
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+release HOME
+wait 30
+wait 600
+expect pattern 0
+tap REC
+wait 60
+tap PLAY
+wait 200
+press HOME
+wait 400
+key 2 down 100 0
+wait 30
+key 2 up
+wait 30
+release HOME
+wait 30
+expect pattern_next 1
+expect rec_live 1
+wait 700
+press SEQ
+wait 1100
+expect pattern 1
+expect seq_step 4
+busy 380
+wait 400
+expect seq_step 7
+release SEQ
+wait 40
+expect steps_on 65280
+tap PLAY
+wait 60
+press HOME
+wait 400
+tap SEQ
+wait 30
+release HOME
+wait 30
+# HOME + SEQ: back
+expect steps_on 65535
+tap HOME
+wait 600
+# begun again by a MIDI start within a long frame: not to its end and round
+press HOME
+wait 400
+key 0 down 100 0
+wait 30
+key 0 up
+wait 30
+release HOME
+wait 30
+wait 600
+expect pattern 0
+tap REC
+wait 60
+tap PLAY
+wait 200
+press HOME
+wait 400
+key 2 down 100 0
+wait 30
+key 2 up
+wait 30
+release HOME
+wait 30
+expect pattern_next 1
+expect rec_live 1
+wait 700
+press SEQ
+wait 1100
+expect seq_step 4
+busy 400
+midi FA
+clock 14
+wait 60
+expect seq_step 2
+expect rec_live 1
+release SEQ
+wait 40
+# (1 to 5 before the start, 1 to 3 again after it)
+expect steps_on 65504
+tap PLAY
+wait 60

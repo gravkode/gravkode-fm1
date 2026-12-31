@@ -29,6 +29,7 @@ def take(site, old):
             continue
         (site.out / r).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(f, site.out / r)
+    site.before['index.html'] = 'main top ridge install screens usb inside news credits'.split()     # (the front page of 1.0 to 1.6)
     site.notes.append(f'{left / 1e6:.1f} MB of what no page asks for left out (emu/o2, emu/web, manual pictures)')
     lesson = APP / 'web' / 'lesson'               # the bridge between a lesson and the emulator (the Academy's)
     if lesson.exists():
@@ -259,7 +260,6 @@ def english(site, text, w, not_in, what):
 
 def emu(site, text, w):
     what = 'emu/index.html'
-    text = once(text, 'id="tk-main" tabindex="-1">', 'id="tk-main" tabindex="-1">', what)
     near = once(text, '</main>\n', '</main>\n' + english(site, text, w, '#said,#live-p,#live-a,svg,#log', what), what)
     css = ''.join(f'html[lang="{l}"] #said:empty::before {{ content: {json.dumps(w[l]["nothing"], ensure_ascii=False)}; }}\n' for l in site.langs if w[l].get('nothing'))
     if not (site.out / 'emu/reader/words.js').exists():          # (made without fm1-reader: its voice could not say anything, its words are not there to be asked for)

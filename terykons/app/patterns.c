@@ -116,12 +116,9 @@ static void pattern_fx_keep(void)            /* each frame: the effect turned wh
 static void pattern_replaced(void)
 {
     pattern_fx_in();
-    for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {
-        lock_seq[t].mask = lock_pat[t].mask = 0;   /* (0.63: the pattern's own on every step, and the slides,
-                                                    * with them: a track with no step in the new one kept them) */
-        snd_seq[t] = snd_pat[t] = 0;
-        slide[t].mask = 0;
-    }
+    for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
+        track_unlock(t);                     /* (0.63: the pattern's own on every step, and the slides, with them: a track
+                                              * with no step in the new one kept them) */
     seq.edits++;
     ui.step_held = -1;
     ui.redraw = 1;
@@ -170,7 +167,7 @@ static void undo_swap(void)                  /* under the lock: the pattern and 
 
 static void rec_keep(void)                   /* under the lock: a take's first change, the pattern kept before it */
 {
-    if (!ui.rec_kept)
+    if (!ui.rec_kept || undo_of != (int8_t)seq.pattern)   /* (0.63: another pattern since: that one, at its first change) */
         undo_keep();
     ui.rec_kept = 1;
 }
@@ -184,6 +181,7 @@ static void pattern_undo(void)
         sound_keep(undo_snd.track, &now);
         sound_put(&undo_snd);
         undo_snd = now;
+        pb.kept = 0;                         /* (the browser open: its next sound replaces this one) */
         set_dirty = 1;
         undo_done ^= 1u;
         t[0] = 0;
@@ -193,13 +191,14 @@ static void pattern_undo(void)
         ui.redraw = 1;
         return;
     }
+    uint32_t f = plat_lock();                /* (1.16: before the look at the pattern: the sequencer changes it) */
     if (undo_of != (int8_t)seq.pattern)
         undo_of = -1;
     if (undo_of < 0 && !undo_song.parts) {
+        plat_unlock(f);
         app_say("UNDO", "NOTHING");
         return;
     }
-    uint32_t f = plat_lock();
     if (undo_of >= 0)
         undo_swap();
     if (undo_song.on)                        /* (1.13: a clear with the sound; another pattern since: the sound alone) */
@@ -779,15 +778,18 @@ static void demo_written(int ok)             /* (patterns: the bank done) the on
     ui.redraw = 1;
 }
 
+/* Keeps flash reads out of the audio interrupt at the loop boundary: the interrupt only takes this while next_ready is
+ * set. (1.10: in the pool: the Wi-Fi's receive buffers must lie under 0x01C20000.) (1.16) Stopped, a sound, the song or
+ * the settings come into it from a computer (files.c): the pattern waits, or takes it back with PLAY */
+static seq_pattern_t staged PLAT_POOL;
+static int files_lent(int take);
+
 /* the pattern queued readied for the audio interrupt: in at the pattern's end; (1.5) stopped, the song's row chosen: in
  * with PLAY */
 static void pattern_stage(void)
 {
-    if (seq.next == SEQ_NO_PATTERN || seq.next_ready || seq.edits != seq.saved || pown_tails())
+    if (seq.next == SEQ_NO_PATTERN || seq.next_ready || seq.edits != seq.saved || pown_tails() || files_lent(0))
         return;
-    /* Keep flash reads out of the audio interrupt at the loop boundary.
-     * The interrupt only consumes this buffer while next_ready is set. */
-    static seq_pattern_t staged PLAT_POOL;    /* (1.10: in the pool: the Wi-Fi's receive buffers must lie under 0x01C20000) */
     const seq_pattern_t *src = bank_pattern(&bank, seq.next);
     if (src) memcpy(&staged, src, sizeof staged);
     const own_rec_t *const its = pown_load(seq.next);
@@ -850,6 +852,8 @@ static void patterns(void)
             pattern_pick((int32_t)program);
     }
     if (bank_busy(&bank)) {
+        if (!demo_writing && !ui.bank_copy && seq.edits != ui.save_gen)
+            bank.w_moved = 1;                /* (1.16) still dirty: saved again; the copy before it stays the newest */
         const int r = bank_step(&bank, demo_writing ? &undo_pat : &seq.pat, 8u);   /* (each page a moment with
                                                                                      * interrupts off) */
         if (r != 0 && demo_writing) {        /* a demo (GLO's DEMOS) */

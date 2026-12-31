@@ -1,0 +1,42 @@
+# (1.16) The arp on, the song stopped: a key after a pause plays from its first note, at its RATE. Until 1.15 the arp's
+# own clock went on behind with nothing held, and the next key played a note for every tick of the pause at once: 40
+# after five seconds, more than a block's events take, so some of them stayed on.
+# tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/arp_pause.txt terykons/build/host
+wait 600
+listen
+tap ARP
+wait 30
+turn K1 1
+wait 30
+expect arp_mode 1
+key 7 down 100 0
+wait 300
+expect arp_played 3
+key 7 up
+wait 5000
+expect arp_played 3
+key 7 down 100 0
+wait 10
+expect arp_played 4
+wait 290
+expect arp_played 6
+key 7 up
+wait 300
+# let go and pressed again, soon or late: its first note at once, the next one a RATE later
+key 7 down 100 0
+wait 30
+expect arp_played 7
+key 7 up
+wait 30
+key 7 down 100 0
+wait 30
+expect arp_played 8
+wait 60
+expect arp_played 8
+wait 60
+expect arp_played 9
+key 7 up
+wait 2000
+expect vgate0 0
+expect held_tracks 0

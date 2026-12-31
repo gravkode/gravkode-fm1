@@ -19,7 +19,7 @@
   "step_sounds_a_pattern": 16,
   "song_rows": 64,
   "song_repeats": 32,
-  "source": ["terykons/seq/seq.h:11", "terykons/seq/seq.h:50", "terykons/app/voices.c:241"]
+  "source": ["terykons/seq/seq.h:11", "terykons/seq/seq.h:50", "terykons/app/voices.c:242"]
  },
  "belongs_to": {
   "track_sound": "the track's sound: kept in a user sound, a pattern can have its own (PATTERN, SOUND)",
@@ -38,7 +38,7 @@
   "cursor": "not a value: which one the page's other knobs are of",
   "none": "not kept"
  },
- "belongs_to_source": ["terykons/app/pattern_own.c:7", "terykons/app/dials.c:475", "terykons/app/own.c:18"],
+ "belongs_to_source": ["terykons/app/pattern_own.c:7", "terykons/app/dials.c:438", "terykons/app/own.c:18"],
  "live": {
   "adds": {
    "FILTER": 100,
@@ -101,12 +101,12 @@
   {
    "how": "PRESET",
    "does": "the sound browser, and the next sound of the kind of the one playing",
-   "source": "terykons/app/browser.c:392"
+   "source": "terykons/app/browser.c:396"
   },
   {
    "how": "SELECT",
    "does": "the track, S1..S4, D1..D4",
-   "source": "terykons/app/knobs.c:364"
+   "source": "terykons/app/knobs.c:365"
   },
   {
    "how": "HOME held + K4",
@@ -126,27 +126,27 @@
   {
    "how": "EDIT held + K4, a 6-OP FM engine",
    "does": "right DEEP (18 pages), left QUICK (9)",
-   "source": "terykons/app/knobs.c:269"
+   "source": "terykons/app/knobs.c:270"
   },
   {
    "how": "DEMOS, K1 LOAD",
    "does": "what PICK chose, the demos or a style's song, into the empty patterns",
-   "source": "terykons/app/voices.c:168"
+   "source": "terykons/app/voices.c:169"
   },
   {
    "how": "DEMOS, K2 PICK",
    "does": "what LOAD loads: all the demos, or one style's song",
-   "source": "terykons/app/voices.c:168"
+   "source": "terykons/app/voices.c:169"
   },
   {
    "how": "DEMOS, K3 UPDATE",
    "does": "the new demos over the old, untouched ones",
-   "source": "terykons/app/voices.c:168"
+   "source": "terykons/app/voices.c:169"
   },
   {
    "how": "DEBUG, K2",
    "does": "the page's counts reset",
-   "source": "terykons/app/buttons.c:505"
+   "source": "terykons/app/buttons.c:506"
   }
  ],
  "pages": [
@@ -1626,7 +1626,7 @@
    "midi_cc": null,
    "belongs_to": "tempo",
    "also_on": ["HOME, K1"],
-   "source": "terykons/app/voices.c:158"
+   "source": "terykons/app/voices.c:159"
   },
   {
    "id": "tempo-swing",
@@ -1646,7 +1646,7 @@
    "midi_cc": null,
    "belongs_to": "pattern",
    "also_on": ["HOME, K2"],
-   "source": "terykons/app/voices.c:158"
+   "source": "terykons/app/voices.c:159"
   },
   {
    "id": "tempo-length",
@@ -1671,7 +1671,7 @@
    "midi_cc": null,
    "belongs_to": "pattern",
    "also_on": ["HOME, K3"],
-   "source": "terykons/app/voices.c:158"
+   "source": "terykons/app/voices.c:159"
   },
   {
    "id": "tempo-speed",
@@ -1691,7 +1691,7 @@
    "midi_cc": null,
    "belongs_to": "pattern",
    "also_on": ["HOME, K4"],
-   "source": "terykons/app/voices.c:158"
+   "source": "terykons/app/voices.c:159"
   },
   {
    "id": "pattern-sound",
@@ -1791,7 +1791,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "song",
-   "source": "terykons/app/voices.c:177"
+   "source": "terykons/app/voices.c:178"
   },
   {
    "id": "song-repeat",
@@ -1810,7 +1810,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "song",
-   "source": "terykons/app/voices.c:177"
+   "source": "terykons/app/voices.c:178"
   },
   {
    "id": "song-at-end",
@@ -1829,7 +1829,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "song",
-   "source": "terykons/app/voices.c:177"
+   "source": "terykons/app/voices.c:178"
   },
   {
    "id": "song-move",
@@ -1846,7 +1846,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "cursor",
-   "source": "terykons/app/voices.c:177"
+   "source": "terykons/app/voices.c:178"
   },
   {
    "id": "mod-lfo-rate",
@@ -1870,9 +1870,9 @@
    "lock": "LFO_RATE",
    "midi_cc": 76,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:145",
+   "source": "terykons/app/voices.c:146",
    "remark": "0.05 .. 20 Hz",
-   "remark_source": "terykons/app/render.c:415"
+   "remark_source": "terykons/app/render.c:408"
   },
   {
    "id": "mod-lfo-depth",
@@ -1896,7 +1896,7 @@
    "lock": "LFO_DEPTH",
    "midi_cc": 1,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:145"
+   "source": "terykons/app/voices.c:146"
   },
   {
    "id": "mod-lfo-dest",
@@ -1915,7 +1915,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:145"
+   "source": "terykons/app/voices.c:146"
   },
   {
    "id": "env-attack",
@@ -1940,7 +1940,7 @@
    "lock": "ATTACK",
    "midi_cc": 73,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:146"
+   "source": "terykons/app/voices.c:147"
   },
   {
    "id": "env-decay",
@@ -1965,7 +1965,7 @@
    "lock": "DECAY",
    "midi_cc": 75,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:146"
+   "source": "terykons/app/voices.c:147"
   },
   {
    "id": "env-release",
@@ -1991,7 +1991,7 @@
    "midi_cc": 72,
    "belongs_to": "track_sound",
    "also_on": ["ENV 2, K4"],
-   "source": "terykons/app/voices.c:146"
+   "source": "terykons/app/voices.c:147"
   },
   {
    "id": "env-2-sustain",
@@ -2016,7 +2016,7 @@
    "midi_cc": null,
    "belongs_to": "track_sound",
    "also_on": ["ENV, K4"],
-   "source": "terykons/app/voices.c:169"
+   "source": "terykons/app/voices.c:170"
   },
   {
    "id": "env-2-curve",
@@ -2035,7 +2035,7 @@
    "lock": "CURVE",
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:169"
+   "source": "terykons/app/voices.c:170"
   },
   {
    "id": "env-2-range",
@@ -2054,9 +2054,9 @@
    "lock": "RANGE",
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:169",
+   "source": "terykons/app/voices.c:170",
    "remark": "SHORT: every time a tenth",
-   "remark_source": "terykons/app/render.c:422"
+   "remark_source": "terykons/app/render.c:415"
   },
   {
    "id": "arp-mode",
@@ -2075,7 +2075,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:156"
+   "source": "terykons/app/voices.c:157"
   },
   {
    "id": "arp-rate",
@@ -2095,7 +2095,7 @@
    "midi_cc": null,
    "belongs_to": "track_sound",
    "also_on": ["ARP 2, K4"],
-   "source": "terykons/app/voices.c:156"
+   "source": "terykons/app/voices.c:157"
   },
   {
    "id": "arp-octaves",
@@ -2114,7 +2114,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:156"
+   "source": "terykons/app/voices.c:157"
   },
   {
    "id": "arp-2-gate",
@@ -2139,7 +2139,7 @@
    "midi_cc": null,
    "belongs_to": "track_sound",
    "also_on": ["ARP, K4"],
-   "source": "terykons/app/voices.c:157"
+   "source": "terykons/app/voices.c:158"
   },
   {
    "id": "arp-2-hold",
@@ -2158,7 +2158,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:157"
+   "source": "terykons/app/voices.c:158"
   },
   {
    "id": "random-notes",
@@ -2182,7 +2182,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "random",
-   "source": "terykons/app/random.c:137"
+   "source": "terykons/app/random.c:149"
   },
   {
    "id": "random-velocity",
@@ -2207,7 +2207,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "random",
-   "source": "terykons/app/random.c:137"
+   "source": "terykons/app/random.c:149"
   },
   {
    "id": "random-sound",
@@ -2232,7 +2232,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "random",
-   "source": "terykons/app/random.c:137"
+   "source": "terykons/app/random.c:149"
   },
   {
    "id": "random-roll",
@@ -2257,7 +2257,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "random",
-   "source": "terykons/app/random.c:137"
+   "source": "terykons/app/random.c:149"
   },
   {
    "id": "euclid-hits",
@@ -2282,7 +2282,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "random",
-   "source": "terykons/app/random.c:244"
+   "source": "terykons/app/random.c:254"
   },
   {
    "id": "euclid-steps",
@@ -2307,7 +2307,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "random",
-   "source": "terykons/app/random.c:244"
+   "source": "terykons/app/random.c:254"
   },
   {
    "id": "euclid-rotate",
@@ -2332,7 +2332,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "random",
-   "source": "terykons/app/random.c:244"
+   "source": "terykons/app/random.c:254"
   },
   {
    "id": "euclid-accent",
@@ -2357,7 +2357,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "random",
-   "source": "terykons/app/random.c:244"
+   "source": "terykons/app/random.c:254"
   },
   {
    "id": "keys-root",
@@ -2439,7 +2439,7 @@
    "midi_cc": null,
    "belongs_to": "effect",
    "also_on": ["TAPE, K4 (HALL)", "ECHO, K4 (HALL)", "MIXER, K3 (RETURN)"],
-   "source": "terykons/app/voices.c:148"
+   "source": "terykons/app/voices.c:149"
   },
   {
    "id": "hall-time",
@@ -2463,7 +2463,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "effect",
-   "source": "terykons/app/voices.c:148"
+   "source": "terykons/app/voices.c:149"
   },
   {
    "id": "hall-tone",
@@ -2487,7 +2487,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "effect",
-   "source": "terykons/app/voices.c:148"
+   "source": "terykons/app/voices.c:149"
   },
   {
    "id": "tape-quality",
@@ -2506,7 +2506,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "effect",
-   "source": "terykons/app/voices.c:149"
+   "source": "terykons/app/voices.c:150"
   },
   {
    "id": "tape-diffuse",
@@ -2531,7 +2531,7 @@
    "midi_cc": null,
    "belongs_to": "effect",
    "also_on": ["HALL, K4"],
-   "source": "terykons/app/voices.c:149"
+   "source": "terykons/app/voices.c:150"
   },
   {
    "id": "tape-mod",
@@ -2555,7 +2555,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "effect",
-   "source": "terykons/app/voices.c:149"
+   "source": "terykons/app/voices.c:150"
   },
   {
    "id": "echo-amount",
@@ -2579,7 +2579,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "effect",
-   "source": "terykons/app/voices.c:150"
+   "source": "terykons/app/voices.c:151"
   },
   {
    "id": "echo-time",
@@ -2598,7 +2598,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "effect",
-   "source": "terykons/app/voices.c:150"
+   "source": "terykons/app/voices.c:151"
   },
   {
    "id": "echo-feedback",
@@ -2622,7 +2622,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "effect",
-   "source": "terykons/app/voices.c:150"
+   "source": "terykons/app/voices.c:151"
   },
   {
    "id": "master-drive",
@@ -2646,7 +2646,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "master",
-   "source": "terykons/app/voices.c:174"
+   "source": "terykons/app/voices.c:175"
   },
   {
    "id": "master-warmth",
@@ -2670,7 +2670,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "master",
-   "source": "terykons/app/voices.c:174"
+   "source": "terykons/app/voices.c:175"
   },
   {
    "id": "master-mix",
@@ -2694,7 +2694,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "master",
-   "source": "terykons/app/voices.c:174"
+   "source": "terykons/app/voices.c:175"
   },
   {
    "id": "master-gain",
@@ -2713,7 +2713,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "master",
-   "source": "terykons/app/voices.c:174"
+   "source": "terykons/app/voices.c:175"
   },
   {
    "id": "glue-glue",
@@ -2737,7 +2737,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "master",
-   "source": "terykons/app/voices.c:175"
+   "source": "terykons/app/voices.c:176"
   },
   {
    "id": "glue-attack",
@@ -2761,7 +2761,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "master",
-   "source": "terykons/app/voices.c:175"
+   "source": "terykons/app/voices.c:176"
   },
   {
    "id": "glue-release",
@@ -2785,7 +2785,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "master",
-   "source": "terykons/app/voices.c:175"
+   "source": "terykons/app/voices.c:176"
   },
   {
    "id": "glue-mix",
@@ -2809,7 +2809,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "master",
-   "source": "terykons/app/voices.c:175"
+   "source": "terykons/app/voices.c:176"
   },
   {
    "id": "eq-low",
@@ -2833,7 +2833,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "master",
-   "source": "terykons/app/voices.c:176"
+   "source": "terykons/app/voices.c:177"
   },
   {
    "id": "eq-mid",
@@ -2857,7 +2857,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "master",
-   "source": "terykons/app/voices.c:176"
+   "source": "terykons/app/voices.c:177"
   },
   {
    "id": "eq-high",
@@ -2881,7 +2881,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "master",
-   "source": "terykons/app/voices.c:176"
+   "source": "terykons/app/voices.c:177"
   },
   {
    "id": "eq-mid-freq",
@@ -2905,7 +2905,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "master",
-   "source": "terykons/app/voices.c:176"
+   "source": "terykons/app/voices.c:177"
   },
   {
    "id": "mixer-vol",
@@ -2930,9 +2930,9 @@
    "midi_cc": 7,
    "belongs_to": "mixer",
    "also_on": ["PAN, K4", "MIXER FILTER, K4"],
-   "source": "terykons/app/voices.c:155",
+   "source": "terykons/app/voices.c:156",
    "remark": "squared: 50 is a quarter, -12 dB",
-   "remark_source": "terykons/app/render.c:470"
+   "remark_source": "terykons/app/render.c:463"
   },
   {
    "id": "mixer-send",
@@ -2956,7 +2956,7 @@
    "lock": "SEND",
    "midi_cc": 91,
    "belongs_to": "mixer",
-   "source": "terykons/app/voices.c:155"
+   "source": "terykons/app/voices.c:156"
   },
   {
    "id": "pan-pan",
@@ -2981,7 +2981,7 @@
    "midi_cc": 10,
    "belongs_to": "mixer",
    "also_on": ["MIXER, K4"],
-   "source": "terykons/app/voices.c:161"
+   "source": "terykons/app/voices.c:162"
   },
   {
    "id": "pan-width",
@@ -3005,7 +3005,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "mixer",
-   "source": "terykons/app/voices.c:161"
+   "source": "terykons/app/voices.c:162"
   },
   {
    "id": "mixer-filter-filter",
@@ -3029,7 +3029,7 @@
    "lock": "MIX_FLT",
    "midi_cc": null,
    "belongs_to": "mixer",
-   "source": "terykons/app/voices.c:167"
+   "source": "terykons/app/voices.c:168"
   },
   {
    "id": "mixer-filter-resonance",
@@ -3053,9 +3053,9 @@
    "lock": "MIX_RES",
    "midi_cc": null,
    "belongs_to": "mixer",
-   "source": "terykons/app/voices.c:167",
+   "source": "terykons/app/voices.c:168",
    "remark": "Q 0.5 .. 8",
-   "remark_source": "terykons/app/render.c:463"
+   "remark_source": "terykons/app/render.c:456"
   },
   {
    "id": "sidechain-source",
@@ -3074,7 +3074,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "pattern",
-   "source": "terykons/app/voices.c:172"
+   "source": "terykons/app/voices.c:173"
   },
   {
    "id": "sidechain-depth",
@@ -3099,7 +3099,7 @@
    "midi_cc": null,
    "belongs_to": "pattern",
    "also_on": ["SC TIME, K4"],
-   "source": "terykons/app/voices.c:172"
+   "source": "terykons/app/voices.c:173"
   },
   {
    "id": "sidechain-thresh",
@@ -3123,7 +3123,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "pattern",
-   "source": "terykons/app/voices.c:172"
+   "source": "terykons/app/voices.c:173"
   },
   {
    "id": "sidechain-release",
@@ -3148,7 +3148,7 @@
    "midi_cc": null,
    "belongs_to": "pattern",
    "also_on": ["SC TIME, K2"],
-   "source": "terykons/app/voices.c:172"
+   "source": "terykons/app/voices.c:173"
   },
   {
    "id": "sc-time-attack",
@@ -3172,7 +3172,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "pattern",
-   "source": "terykons/app/voices.c:173"
+   "source": "terykons/app/voices.c:174"
   },
   {
    "id": "sc-time-ratio",
@@ -3191,7 +3191,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "pattern",
-   "source": "terykons/app/voices.c:173"
+   "source": "terykons/app/voices.c:174"
   },
   {
    "id": "glo-voices",
@@ -3211,7 +3211,7 @@
    "midi_cc": null,
    "belongs_to": "track_voices",
    "also_on": ["KEYS, K4", "UNISON, K4"],
-   "source": "terykons/app/voices.c:147"
+   "source": "terykons/app/voices.c:148"
   },
   {
    "id": "glo-velocity",
@@ -3230,7 +3230,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "global_settings",
-   "source": "terykons/app/voices.c:147"
+   "source": "terykons/app/voices.c:148"
   },
   {
    "id": "glo-metronome",
@@ -3249,7 +3249,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "global_settings",
-   "source": "terykons/app/voices.c:147"
+   "source": "terykons/app/voices.c:148"
   },
   {
    "id": "glo-quantize",
@@ -3268,7 +3268,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "global_settings",
-   "source": "terykons/app/voices.c:147"
+   "source": "terykons/app/voices.c:148"
   },
   {
    "id": "midi-channel",
@@ -3287,7 +3287,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "global_settings",
-   "source": "terykons/app/voices.c:159",
+   "source": "terykons/app/voices.c:160",
    "default_by_track": {
     "S1": 1,
     "S2": 2,
@@ -3317,7 +3317,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "global_settings",
-   "source": "terykons/app/voices.c:159"
+   "source": "terykons/app/voices.c:160"
   },
   {
    "id": "midi-clock",
@@ -3336,7 +3336,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "global_settings",
-   "source": "terykons/app/voices.c:159"
+   "source": "terykons/app/voices.c:160"
   },
   {
    "id": "bt-bluetooth",
@@ -3355,7 +3355,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "global_settings",
-   "source": "terykons/app/voices.c:171"
+   "source": "terykons/app/voices.c:172"
   },
   {
    "id": "link-link",
@@ -3374,7 +3374,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "link_settings",
-   "source": "terykons/app/voices.c:178"
+   "source": "terykons/app/voices.c:179"
   },
   {
    "id": "link-over",
@@ -3393,7 +3393,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "link_settings",
-   "source": "terykons/app/voices.c:178"
+   "source": "terykons/app/voices.c:179"
   },
   {
    "id": "screen-theme",
@@ -3412,7 +3412,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "global_settings",
-   "source": "terykons/app/voices.c:154"
+   "source": "terykons/app/voices.c:155"
   },
   {
    "id": "screen-sky",
@@ -3431,7 +3431,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "global_settings",
-   "source": "terykons/app/voices.c:154"
+   "source": "terykons/app/voices.c:155"
   },
   {
    "id": "debug-cores",
@@ -3450,7 +3450,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "none",
-   "source": "terykons/app/buttons.c:495"
+   "source": "terykons/app/buttons.c:496"
   },
   {
    "id": "debug-cpu",
@@ -3469,7 +3469,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "global_settings",
-   "source": "terykons/app/buttons.c:495"
+   "source": "terykons/app/buttons.c:496"
   },
   {
    "id": "random-hits",
@@ -3493,7 +3493,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "random",
-   "source": "terykons/app/random.c:137"
+   "source": "terykons/app/random.c:149"
   },
   {
    "id": "live-cut",
@@ -3783,7 +3783,7 @@
     {
      "by": "LFO, DEST TIMBRE",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:436"
+     "source": "terykons/app/render.c:429"
     }
    ],
    "belongs_to": "track_sound",
@@ -3815,7 +3815,7 @@
     {
      "by": "LFO, DEST MORPH",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:438"
+     "source": "terykons/app/render.c:431"
     }
    ],
    "belongs_to": "track_sound",
@@ -3871,7 +3871,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:14"
+   "source": "terykons/sound/controls.c:15"
   },
   {
    "id": "synth-analog-shape-sync",
@@ -3898,7 +3898,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:14"
+   "source": "terykons/sound/controls.c:15"
   },
   {
    "id": "synth-analog-shape-saw-shape",
@@ -3925,7 +3925,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:14"
+   "source": "terykons/sound/controls.c:15"
   },
   {
    "id": "synth-analog-shape-saw-level",
@@ -3952,7 +3952,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:14"
+   "source": "terykons/sound/controls.c:15"
   },
   {
    "id": "synth-analog-detail-sqr-level",
@@ -3979,7 +3979,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:14"
+   "source": "terykons/sound/controls.c:15"
   },
   {
    "id": "synth-analog-detail-aux-sync",
@@ -4006,7 +4006,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:14"
+   "source": "terykons/sound/controls.c:15"
   },
   {
    "id": "filter-cutoff",
@@ -4057,34 +4057,34 @@
     {
      "by": "LFO, DEST CUTOFF",
      "reach": "+-4 octaves at DEPTH 100",
-     "source": "terykons/app/render.c:515"
+     "source": "terykons/app/render.c:508"
     },
     {
      "by": "FLT MOD, ENV AMT",
      "reach": "+-8 octaves at 50, with ENV",
-     "source": "terykons/app/render.c:517"
+     "source": "terykons/app/render.c:510"
     },
     {
      "by": "FLT MOD, KEY TRACK",
      "reach": "100: an octave an octave",
-     "source": "terykons/app/render.c:518"
+     "source": "terykons/app/render.c:511"
     },
     {
      "by": "FLT MOD, VEL",
      "reach": "up to 4 octaves down for a soft note",
-     "source": "terykons/app/render.c:519"
+     "source": "terykons/app/render.c:512"
     },
     {
      "by": "key and MIDI pressure",
      "reach": "up to 2 octaves up",
-     "source": "terykons/app/render.c:516"
+     "source": "terykons/app/render.c:509"
     }
    ],
    "belongs_to": "track_sound",
    "also_on": ["MOD, K4", "FLT MOD, K4", "OUTPUT, K4"],
-   "source": "terykons/app/voices.c:162",
+   "source": "terykons/app/voices.c:163",
    "remark": "at 100 with LP, no ENV AMT, KEY TRACK, VEL and no LFO on it the filter is not run",
-   "remark_source": "terykons/app/render.c:507"
+   "remark_source": "terykons/app/render.c:500"
   },
   {
    "id": "filter-resonance",
@@ -4131,9 +4131,9 @@
    "lock": "RESONANCE",
    "midi_cc": 71,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:162",
+   "source": "terykons/app/voices.c:163",
    "remark": "Q 0.5 .. 32",
-   "remark_source": "terykons/app/render.c:512"
+   "remark_source": "terykons/app/render.c:505"
   },
   {
    "id": "filter-type",
@@ -4175,7 +4175,7 @@
    "lock": "FLT_TYPE",
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:162"
+   "source": "terykons/app/voices.c:163"
   },
   {
    "id": "flt-mod-env-amt",
@@ -4223,7 +4223,7 @@
    "midi_cc": null,
    "belongs_to": "track_sound",
    "also_on": ["FILTER, K4"],
-   "source": "terykons/app/voices.c:163"
+   "source": "terykons/app/voices.c:164"
   },
   {
    "id": "flt-mod-key-track",
@@ -4270,7 +4270,7 @@
    "lock": "KEY_TRACK",
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:163"
+   "source": "terykons/app/voices.c:164"
   },
   {
    "id": "flt-mod-vel",
@@ -4317,7 +4317,7 @@
    "lock": "VEL",
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:163"
+   "source": "terykons/app/voices.c:164"
   },
   {
    "id": "character-drive",
@@ -4365,7 +4365,7 @@
    "midi_cc": null,
    "belongs_to": "track_sound",
    "also_on": ["SUB, K4"],
-   "source": "terykons/app/voices.c:164"
+   "source": "terykons/app/voices.c:165"
   },
   {
    "id": "character-type",
@@ -4407,7 +4407,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:164"
+   "source": "terykons/app/voices.c:165"
   },
   {
    "id": "character-drift",
@@ -4454,7 +4454,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:164"
+   "source": "terykons/app/voices.c:165"
   },
   {
    "id": "sub-level",
@@ -4502,7 +4502,7 @@
    "midi_cc": null,
    "belongs_to": "track_sound",
    "also_on": ["CHARACTER, K4 (SUB)"],
-   "source": "terykons/app/voices.c:165"
+   "source": "terykons/app/voices.c:166"
   },
   {
    "id": "sub-wave",
@@ -4544,7 +4544,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:165"
+   "source": "terykons/app/voices.c:166"
   },
   {
    "id": "sub-octave",
@@ -4587,7 +4587,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:165"
+   "source": "terykons/app/voices.c:166"
   },
   {
    "id": "unison-unison",
@@ -4629,7 +4629,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:166",
+   "source": "terykons/app/voices.c:167",
    "remark": "no more than the track's VOICES; turned on with DETUNE at 0 it sets DETUNE to 40",
    "remark_source": "terykons/app/knobs.c:119"
   },
@@ -4678,9 +4678,9 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:166",
+   "source": "terykons/app/voices.c:167",
    "remark": "the outer voices up to 50 cents, by its square",
-   "remark_source": "terykons/app/render.c:540"
+   "remark_source": "terykons/app/render.c:533"
   },
   {
    "id": "unison-spread",
@@ -4727,7 +4727,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:166"
+   "source": "terykons/app/voices.c:167"
   },
   {
    "id": "synth-output-tune",
@@ -4778,7 +4778,7 @@
     {
      "by": "LFO, DEST PITCH",
      "reach": "+-2 semitones at DEPTH 100",
-     "source": "terykons/app/render.c:447"
+     "source": "terykons/app/render.c:440"
     },
     {
      "by": "MIDI pitch bend",
@@ -4884,7 +4884,7 @@
    "belongs_to": "track_sound",
    "source": "terykons/app/params.c:243",
    "remark": "from the engine's OUT to its AUX, its other output",
-   "remark_source": "terykons/dsp/grav_plaits.cpp:497"
+   "remark_source": "terykons/dsp/grav_plaits.cpp:494"
   },
   {
    "id": "synth-waveshape-osc-fold",
@@ -4912,7 +4912,7 @@
     {
      "by": "LFO, DEST TIMBRE",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:436"
+     "source": "terykons/app/render.c:429"
     }
    ],
    "belongs_to": "track_sound",
@@ -4944,7 +4944,7 @@
     {
      "by": "LFO, DEST MORPH",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:438"
+     "source": "terykons/app/render.c:431"
     }
    ],
    "belongs_to": "track_sound",
@@ -5001,7 +5001,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:12"
+   "source": "terykons/sound/controls.c:13"
   },
   {
    "id": "synth-waveshape-shape-bias",
@@ -5028,7 +5028,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:12"
+   "source": "terykons/sound/controls.c:13"
   },
   {
    "id": "synth-fm-2-op-osc-index",
@@ -5056,7 +5056,7 @@
     {
      "by": "LFO, DEST TIMBRE",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:436"
+     "source": "terykons/app/render.c:429"
     }
    ],
    "belongs_to": "track_sound",
@@ -5088,7 +5088,7 @@
     {
      "by": "LFO, DEST MORPH",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:438"
+     "source": "terykons/app/render.c:431"
     }
    ],
    "belongs_to": "track_sound",
@@ -5144,7 +5144,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:13"
+   "source": "terykons/sound/controls.c:14"
   },
   {
    "id": "synth-fm-2-op-shape-phase-fb",
@@ -5171,7 +5171,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:13"
+   "source": "terykons/sound/controls.c:14"
   },
   {
    "id": "synth-fm-2-op-shape-amp-fb",
@@ -5198,7 +5198,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:13"
+   "source": "terykons/sound/controls.c:14"
   },
   {
    "id": "synth-fm-2-op-shape-sub-index",
@@ -5225,7 +5225,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:13"
+   "source": "terykons/sound/controls.c:14"
   },
   {
    "id": "synth-grain-osc-formant",
@@ -5253,7 +5253,7 @@
     {
      "by": "LFO, DEST TIMBRE",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:436"
+     "source": "terykons/app/render.c:429"
     }
    ],
    "belongs_to": "track_sound",
@@ -5285,7 +5285,7 @@
     {
      "by": "LFO, DEST MORPH",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:438"
+     "source": "terykons/app/render.c:431"
     }
    ],
    "belongs_to": "track_sound",
@@ -5341,7 +5341,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:16"
+   "source": "terykons/sound/controls.c:17"
   },
   {
    "id": "synth-grain-shape-formant-2",
@@ -5368,7 +5368,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:16"
+   "source": "terykons/sound/controls.c:17"
   },
   {
    "id": "synth-grain-shape-balance",
@@ -5395,7 +5395,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:16"
+   "source": "terykons/sound/controls.c:17"
   },
   {
    "id": "synth-grain-shape-z-cutoff",
@@ -5423,7 +5423,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:16"
+   "source": "terykons/sound/controls.c:17"
   },
   {
    "id": "synth-grain-detail-z-shape",
@@ -5451,7 +5451,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:16"
+   "source": "terykons/sound/controls.c:17"
   },
   {
    "id": "synth-grain-detail-z-formant",
@@ -5479,7 +5479,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:16"
+   "source": "terykons/sound/controls.c:17"
   },
   {
    "id": "synth-additive-osc-peak",
@@ -5507,7 +5507,7 @@
     {
      "by": "LFO, DEST TIMBRE",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:436"
+     "source": "terykons/app/render.c:429"
     }
    ],
    "belongs_to": "track_sound",
@@ -5539,7 +5539,7 @@
     {
      "by": "LFO, DEST MORPH",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:438"
+     "source": "terykons/app/render.c:431"
     }
    ],
    "belongs_to": "track_sound",
@@ -5595,7 +5595,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:17"
+   "source": "terykons/sound/controls.c:18"
   },
   {
    "id": "synth-additive-shape-even",
@@ -5622,7 +5622,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:17"
+   "source": "terykons/sound/controls.c:18"
   },
   {
    "id": "synth-additive-shape-odd",
@@ -5649,7 +5649,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:17"
+   "source": "terykons/sound/controls.c:18"
   },
   {
    "id": "synth-wavetable-osc-row",
@@ -5677,7 +5677,7 @@
     {
      "by": "LFO, DEST TIMBRE",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:436"
+     "source": "terykons/app/render.c:429"
     }
    ],
    "belongs_to": "track_sound",
@@ -5709,7 +5709,7 @@
     {
      "by": "LFO, DEST MORPH",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:438"
+     "source": "terykons/app/render.c:431"
     }
    ],
    "belongs_to": "track_sound",
@@ -5765,7 +5765,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:18"
+   "source": "terykons/sound/controls.c:19"
   },
   {
    "id": "synth-wavetable-shape-slew",
@@ -5792,7 +5792,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:18"
+   "source": "terykons/sound/controls.c:19"
   },
   {
    "id": "synth-wavetable-shape-phase",
@@ -5819,7 +5819,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:18"
+   "source": "terykons/sound/controls.c:19"
   },
   {
    "id": "synth-chords-osc-inversion",
@@ -5847,7 +5847,7 @@
     {
      "by": "LFO, DEST TIMBRE",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:436"
+     "source": "terykons/app/render.c:429"
     }
    ],
    "belongs_to": "track_sound",
@@ -5879,7 +5879,7 @@
     {
      "by": "LFO, DEST MORPH",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:438"
+     "source": "terykons/app/render.c:431"
     }
    ],
    "belongs_to": "track_sound",
@@ -5935,7 +5935,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:19"
+   "source": "terykons/sound/controls.c:20"
   },
   {
    "id": "synth-chords-shape-table-mix",
@@ -5962,7 +5962,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:19"
+   "source": "terykons/sound/controls.c:20"
   },
   {
    "id": "synth-chords-shape-voice-1",
@@ -5989,7 +5989,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:19"
+   "source": "terykons/sound/controls.c:20"
   },
   {
    "id": "synth-chords-shape-voice-2",
@@ -6016,7 +6016,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:19"
+   "source": "terykons/sound/controls.c:20"
   },
   {
    "id": "synth-chords-detail-voice-3",
@@ -6043,7 +6043,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:19"
+   "source": "terykons/sound/controls.c:20"
   },
   {
    "id": "synth-chords-detail-voice-4",
@@ -6070,7 +6070,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:19"
+   "source": "terykons/sound/controls.c:20"
   },
   {
    "id": "synth-chords-detail-voice-5",
@@ -6097,7 +6097,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:19"
+   "source": "terykons/sound/controls.c:20"
   },
   {
    "id": "synth-speech-osc-species",
@@ -6125,7 +6125,7 @@
     {
      "by": "LFO, DEST TIMBRE",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:436"
+     "source": "terykons/app/render.c:429"
     }
    ],
    "belongs_to": "track_sound",
@@ -6153,7 +6153,7 @@
     {
      "by": "LFO, DEST MORPH",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:438"
+     "source": "terykons/app/render.c:431"
     }
    ],
    "belongs_to": "track_sound",
@@ -6206,7 +6206,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:20"
+   "source": "terykons/sound/controls.c:21"
   },
   {
    "id": "synth-speech-shape-prosody",
@@ -6234,7 +6234,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:20"
+   "source": "terykons/sound/controls.c:21"
   },
   {
    "id": "synth-speech-shape-replay",
@@ -6256,7 +6256,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:20"
+   "source": "terykons/sound/controls.c:21"
   },
   {
    "id": "synth-speech-shape-word-bank",
@@ -6278,7 +6278,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:20"
+   "source": "terykons/sound/controls.c:21"
   },
   {
    "id": "synth-swarm-osc-density",
@@ -6306,7 +6306,7 @@
     {
      "by": "LFO, DEST TIMBRE",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:436"
+     "source": "terykons/app/render.c:429"
     }
    ],
    "belongs_to": "track_sound",
@@ -6338,7 +6338,7 @@
     {
      "by": "LFO, DEST MORPH",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:438"
+     "source": "terykons/app/render.c:431"
     }
    ],
    "belongs_to": "track_sound",
@@ -6388,7 +6388,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:21"
+   "source": "terykons/sound/controls.c:22"
   },
   {
    "id": "synth-swarm-shape-grain-tune",
@@ -6415,7 +6415,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:21"
+   "source": "terykons/sound/controls.c:22"
   },
   {
    "id": "synth-swarm-shape-linear-fm",
@@ -6442,7 +6442,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:21"
+   "source": "terykons/sound/controls.c:22"
   },
   {
    "id": "synth-noise-osc-clock",
@@ -6470,7 +6470,7 @@
     {
      "by": "LFO, DEST TIMBRE",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:436"
+     "source": "terykons/app/render.c:429"
     }
    ],
    "belongs_to": "track_sound",
@@ -6502,7 +6502,7 @@
     {
      "by": "LFO, DEST MORPH",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:438"
+     "source": "terykons/app/render.c:431"
     }
    ],
    "belongs_to": "track_sound",
@@ -6558,7 +6558,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:22"
+   "source": "terykons/sound/controls.c:23"
   },
   {
    "id": "synth-noise-shape-cutoff",
@@ -6585,7 +6585,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:15"
+   "source": "terykons/sound/controls.c:16"
   },
   {
    "id": "synth-noise-shape-band-2",
@@ -6612,7 +6612,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:22"
+   "source": "terykons/sound/controls.c:23"
   },
   {
    "id": "synth-particle-osc-density",
@@ -6640,7 +6640,7 @@
     {
      "by": "LFO, DEST TIMBRE",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:436"
+     "source": "terykons/app/render.c:429"
     }
    ],
    "belongs_to": "track_sound",
@@ -6672,7 +6672,7 @@
     {
      "by": "LFO, DEST MORPH",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:438"
+     "source": "terykons/app/render.c:431"
     }
    ],
    "belongs_to": "track_sound",
@@ -6728,7 +6728,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:23"
+   "source": "terykons/sound/controls.c:24"
   },
   {
    "id": "synth-particle-shape-diffuse",
@@ -6755,7 +6755,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:23"
+   "source": "terykons/sound/controls.c:24"
   },
   {
    "id": "synth-particle-shape-size",
@@ -6783,7 +6783,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:23"
+   "source": "terykons/sound/controls.c:24"
   },
   {
    "id": "synth-string-osc-excite",
@@ -6811,7 +6811,7 @@
     {
      "by": "LFO, DEST TIMBRE",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:436"
+     "source": "terykons/app/render.c:429"
     }
    ],
    "belongs_to": "track_sound",
@@ -6843,7 +6843,7 @@
     {
      "by": "LFO, DEST MORPH",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:438"
+     "source": "terykons/app/render.c:431"
     }
    ],
    "belongs_to": "track_sound",
@@ -6899,7 +6899,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:15"
+   "source": "terykons/sound/controls.c:16"
   },
   {
    "id": "synth-string-shape-cutoff",
@@ -6926,7 +6926,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:15"
+   "source": "terykons/sound/controls.c:16"
   },
   {
    "id": "synth-string-shape-excite-q",
@@ -6953,7 +6953,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:15"
+   "source": "terykons/sound/controls.c:16"
   },
   {
    "id": "synth-string-shape-pluck",
@@ -6980,7 +6980,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:24"
+   "source": "terykons/sound/controls.c:25"
   },
   {
    "id": "synth-string-detail-accent",
@@ -7007,7 +7007,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:15"
+   "source": "terykons/sound/controls.c:16"
   },
   {
    "id": "synth-string-detail-nonlinear",
@@ -7034,7 +7034,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:24"
+   "source": "terykons/sound/controls.c:25"
   },
   {
    "id": "synth-modal-osc-excite",
@@ -7062,7 +7062,7 @@
     {
      "by": "LFO, DEST TIMBRE",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:436"
+     "source": "terykons/app/render.c:429"
     }
    ],
    "belongs_to": "track_sound",
@@ -7094,7 +7094,7 @@
     {
      "by": "LFO, DEST MORPH",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:438"
+     "source": "terykons/app/render.c:431"
     }
    ],
    "belongs_to": "track_sound",
@@ -7150,7 +7150,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:15"
+   "source": "terykons/sound/controls.c:16"
   },
   {
    "id": "synth-modal-shape-cutoff",
@@ -7177,7 +7177,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:15"
+   "source": "terykons/sound/controls.c:16"
   },
   {
    "id": "synth-modal-shape-excite-q",
@@ -7204,7 +7204,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:15"
+   "source": "terykons/sound/controls.c:16"
   },
   {
    "id": "synth-modal-shape-accent",
@@ -7231,7 +7231,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:15"
+   "source": "terykons/sound/controls.c:16"
   },
   {
    "id": "synth-va-vcf-osc-cutoff",
@@ -7259,7 +7259,7 @@
     {
      "by": "LFO, DEST TIMBRE",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:436"
+     "source": "terykons/app/render.c:429"
     }
    ],
    "belongs_to": "track_sound",
@@ -7291,7 +7291,7 @@
     {
      "by": "LFO, DEST MORPH",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:438"
+     "source": "terykons/app/render.c:431"
     }
    ],
    "belongs_to": "track_sound",
@@ -7347,7 +7347,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:14"
+   "source": "terykons/sound/controls.c:15"
   },
   {
    "id": "synth-va-vcf-shape-sub",
@@ -7374,7 +7374,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:28"
+   "source": "terykons/sound/controls.c:29"
   },
   {
    "id": "synth-va-vcf-shape-poles",
@@ -7401,7 +7401,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:28"
+   "source": "terykons/sound/controls.c:29"
   },
   {
    "id": "synth-va-vcf-shape-drive",
@@ -7428,7 +7428,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:25"
+   "source": "terykons/sound/controls.c:26"
   },
   {
    "id": "synth-va-vcf-detail-wave",
@@ -7455,7 +7455,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:28"
+   "source": "terykons/sound/controls.c:29"
   },
   {
    "id": "synth-phase-dist-osc-amount",
@@ -7483,7 +7483,7 @@
     {
      "by": "LFO, DEST TIMBRE",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:436"
+     "source": "terykons/app/render.c:429"
     }
    ],
    "belongs_to": "track_sound",
@@ -7515,7 +7515,7 @@
     {
      "by": "LFO, DEST MORPH",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:438"
+     "source": "terykons/app/render.c:431"
     }
    ],
    "belongs_to": "track_sound",
@@ -7571,7 +7571,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:28"
+   "source": "terykons/sound/controls.c:29"
   },
   {
    "id": "synth-phase-dist-shape-alt-amount",
@@ -7599,7 +7599,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:29"
+   "source": "terykons/sound/controls.c:30"
   },
   {
    "id": "synth-phase-dist-shape-alt-pulse",
@@ -7627,7 +7627,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:29"
+   "source": "terykons/sound/controls.c:30"
   },
   {
    "id": "synth-phase-dist-shape-fine",
@@ -7654,7 +7654,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:13"
+   "source": "terykons/sound/controls.c:14"
   },
   {
    "id": "synth-6-op-fm-1-osc-brightness",
@@ -7682,7 +7682,7 @@
     {
      "by": "LFO, DEST TIMBRE",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:436"
+     "source": "terykons/app/render.c:429"
     }
    ],
    "belongs_to": "track_sound",
@@ -7714,7 +7714,7 @@
     {
      "by": "LFO, DEST MORPH",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:438"
+     "source": "terykons/app/render.c:431"
     }
    ],
    "belongs_to": "track_sound",
@@ -7936,7 +7936,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "cursor",
-   "source": "terykons/app/dials.c:507"
+   "source": "terykons/app/dials.c:470"
   },
   {
    "id": "synth-6op-fm-lfo-lfo-rate",
@@ -8832,7 +8832,7 @@
     {
      "by": "LFO, DEST TIMBRE",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:436"
+     "source": "terykons/app/render.c:429"
     }
    ],
    "belongs_to": "track_sound",
@@ -8864,7 +8864,7 @@
     {
      "by": "LFO, DEST MORPH",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:438"
+     "source": "terykons/app/render.c:431"
     }
    ],
    "belongs_to": "track_sound",
@@ -8917,7 +8917,7 @@
     {
      "by": "LFO, DEST TIMBRE",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:436"
+     "source": "terykons/app/render.c:429"
     }
    ],
    "belongs_to": "track_sound",
@@ -8949,7 +8949,7 @@
     {
      "by": "LFO, DEST MORPH",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:438"
+     "source": "terykons/app/render.c:431"
     }
    ],
    "belongs_to": "track_sound",
@@ -9002,7 +9002,7 @@
     {
      "by": "LFO, DEST TIMBRE",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:436"
+     "source": "terykons/app/render.c:429"
     }
    ],
    "belongs_to": "track_sound",
@@ -9034,7 +9034,7 @@
     {
      "by": "LFO, DEST MORPH",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:438"
+     "source": "terykons/app/render.c:431"
     }
    ],
    "belongs_to": "track_sound",
@@ -9199,7 +9199,7 @@
     {
      "by": "LFO, DEST TIMBRE",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:436"
+     "source": "terykons/app/render.c:429"
     }
    ],
    "belongs_to": "track_sound",
@@ -9231,7 +9231,7 @@
     {
      "by": "LFO, DEST MORPH",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:438"
+     "source": "terykons/app/render.c:431"
     }
    ],
    "belongs_to": "track_sound",
@@ -9287,7 +9287,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:15"
+   "source": "terykons/sound/controls.c:16"
   },
   {
    "id": "synth-string-mch-shape-ensemble",
@@ -9368,7 +9368,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:23"
+   "source": "terykons/sound/controls.c:24"
   },
   {
    "id": "synth-string-mch-detail-spread",
@@ -9422,7 +9422,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:19"
+   "source": "terykons/sound/controls.c:20"
   },
   {
    "id": "synth-string-mch-detail-voice-2",
@@ -9449,7 +9449,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:19"
+   "source": "terykons/sound/controls.c:20"
   },
   {
    "id": "synth-string-mch-detail-voice-3",
@@ -9476,7 +9476,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:19"
+   "source": "terykons/sound/controls.c:20"
   },
   {
    "id": "synth-string-mch-mix-voice-4",
@@ -9503,7 +9503,7 @@
    "lock": null,
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/sound/controls.c:19"
+   "source": "terykons/sound/controls.c:20"
   },
   {
    "id": "synth-chiptune-osc-arpeggio",
@@ -9531,7 +9531,7 @@
     {
      "by": "LFO, DEST TIMBRE",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:436"
+     "source": "terykons/app/render.c:429"
     }
    ],
    "belongs_to": "track_sound",
@@ -9563,7 +9563,7 @@
     {
      "by": "LFO, DEST MORPH",
      "reach": "+-50 of 100 at DEPTH 100",
-     "source": "terykons/app/render.c:438"
+     "source": "terykons/app/render.c:431"
     }
    ],
    "belongs_to": "track_sound",
@@ -9867,7 +9867,7 @@
    "lock": "SHAPE0",
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:153",
+   "source": "terykons/app/voices.c:154",
    "default_by_track": {
     "D1": 100
    },
@@ -9898,7 +9898,7 @@
    "lock": "SHAPE1",
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:153",
+   "source": "terykons/app/voices.c:154",
    "default_by_track": {
     "D1": 60
    },
@@ -9929,7 +9929,7 @@
    "lock": "SHAPE2",
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:153",
+   "source": "terykons/app/voices.c:154",
    "default_by_track": {
     "D1": 0
    },
@@ -9961,7 +9961,7 @@
    "midi_cc": null,
    "belongs_to": "track_sound",
    "also_on": ["OUTPUT, K4"],
-   "source": "terykons/app/voices.c:170"
+   "source": "terykons/app/voices.c:171"
   },
   {
    "id": "drum-click-color",
@@ -9987,7 +9987,7 @@
    "lock": "COLOR",
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:170"
+   "source": "terykons/app/voices.c:171"
   },
   {
    "id": "drum-output-level",
@@ -10080,7 +10080,7 @@
    "lock": "SHAPE0",
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:153",
+   "source": "terykons/app/voices.c:154",
    "default_by_track": {
     "D2": 50
    },
@@ -10111,7 +10111,7 @@
    "lock": "SHAPE1",
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:153",
+   "source": "terykons/app/voices.c:154",
    "default_by_track": {
     "D2": 0,
     "D3": 0,
@@ -10144,7 +10144,7 @@
    "lock": "SHAPE2",
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:153",
+   "source": "terykons/app/voices.c:154",
    "default_by_track": {
     "D2": 100,
     "D3": 100,
@@ -10177,7 +10177,7 @@
    "lock": "OSC2",
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:170",
+   "source": "terykons/app/voices.c:171",
    "default_by_track": {
     "D2": 0
    },
@@ -10206,7 +10206,7 @@
    "lock": "SHAPE0",
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:153",
+   "source": "terykons/app/voices.c:154",
    "default_by_track": {
     "D3": 50,
     "D4": 50
@@ -10238,7 +10238,7 @@
    "lock": "OSC2",
    "midi_cc": null,
    "belongs_to": "track_sound",
-   "source": "terykons/app/voices.c:170",
+   "source": "terykons/app/voices.c:171",
    "default_by_track": {
     "D3": 100,
     "D4": 100

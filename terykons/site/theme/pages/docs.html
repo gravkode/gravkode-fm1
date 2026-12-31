@@ -1,6 +1,6 @@
 {{>top}}
 <section class="sec tight"><div class="wrap">
-  <form class="find big" role="search" data-index="{{&index}}" data-top="{{&top_}}" data-said="{{@found}}" data-none="{{@none}}"><label for="q">{{search_l}}</label><div><input id="q" name="q" type="search" placeholder="{{@search}}" autocomplete="off" spellcheck="false"><button type="submit" class="btn go">{{!icon search}}{{find}}</button></div>
+  <form class="find big" role="search" data-index="{{&index}}" data-top="{{&top_}}" data-said="{{@found}}" data-none="{{@none}}" data-fail="{{@fail}}"><label for="q">{{search_l}}</label><div><input id="q" name="q" type="search" placeholder="{{@search}}" autocomplete="off" spellcheck="false"><button type="submit" class="btn go">{{!icon search}}{{find}}</button></div>
   <p class="small dim">{{search_t}}</p></form>
   <p class="said" role="status" id="said"></p><ol class="hits" id="hits"></ol>
 </div></section>

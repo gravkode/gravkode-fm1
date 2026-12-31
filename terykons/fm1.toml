@@ -35,12 +35,11 @@ ir_pass = "tools/ir_same.py"   # (0.67) inline local Plaits RAM helpers: the che
 # formats' buffers all in app_init's frame), 24,320 B by default. The rest is the SRAM's now. The interrupts' (5,864 B
 # of 7,936, the radio's among them) and the second core's stay as they were. (1.7) 5,272 B at its worst: the effects,
 # should the second core stop answering; a quarter over that kept. (1.10) 6,684 B: pairing with headphones (the P-256
-# key's random numbers, bt/br/bt_ssp.c), 15% over that
-main_stack = 7680
+# key's random numbers, bt/br/bt_ssp.c), 15% over that; (1.16) a quarter over it again, there is room
+main_stack = 8448
 # (1.7) functions that call themselves, by their sources: an operator envelope's level at the release asks for its level at
-# the gate's end, once; std::sort of a chord's 4 notes never splits (5 or fewer are sorted in place)
-stack_bounds = ["_ZN6plaits2fm8EnvelopeILi4ELb0EE14RenderAtSampleEff=2", "_ZN6plaits2fm8EnvelopeILi4ELb1EE14RenderAtSampleEff=2",
-                "_ZNSt3__16__sortIRNS_6__lessIffEEPfEEvT0_S5_T_=1"]
+# the gate's end, once
+stack_bounds = ["_ZN6plaits2fm8EnvelopeILi4ELb0EE14RenderAtSampleEff=2", "_ZN6plaits2fm8EnvelopeILi4ELb1EE14RenderAtSampleEff=2"]
 
 o2 = [
     "dsp/grav_engine.c",
@@ -94,8 +93,9 @@ words = "words.tsv"
 # (0.55) each glyph stored as its lit box only: the same pixels drawn, the fonts smaller in flash (font_pack would
 # shrink them more, at about three times the instructions a glyph: not while the flash has room)
 font_trim = true
-# (1.13) the largest face: TERYKONS at power-on, the track card's S1..D4, (1.14) LIVE's effect, nothing else
-font_only = ["L:ACDEKLNOPRSTUVY0123456789/ "]
+# (1.13) the largest face: TERYKONS at power-on, the track card's S1..D4, (1.14) LIVE's effect; tests/font_only_test.py
+# knows its places. The platform's own (the calibration's names) are in FONT_M: app.h, APP_BIG_FONT
+font_only = ["L:ACDEKLNOPRSTUVY123468/"]
 # (0.63) Bluetooth MIDI with a computer or a phone, on fm1-base's own stack: nothing of JieLi's radio libraries is
 # linked (the build checks). Off until GLO's BT turns it on (app/ble.c). No pairing, no devices: each asks for more of
 # the RAM and the interrupts' stack

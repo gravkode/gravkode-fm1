@@ -19,6 +19,7 @@ EMU="$APP/build/emu/app.wasm"              # (the site takes it as it lies there
     { echo "publish.sh: the emulator is older than the firmware's sources: python3 base/tools/build.py terykons --web"; exit 1; }
 OUT="$APP/build/site-new"
 python3 "$HERE/build.py" --out "$OUT" --pkg "$PKG" --version "$V" --check
+node "$APP/tests/install_page_test.mjs" "$OUT"   # its install page in Chrome, against a stand-in FM-1
 if [ "${3:-}" != "YES" ]; then
     echo
     echo "NOT published. To look at it: python3 $HERE/serve.py $OUT"

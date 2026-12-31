@@ -35,7 +35,7 @@
     var on = at && !at.d && at.s > 0 && at.s < steps.length;
     if (on) p.append(button('go', fill(W.cont, { n: at.s + 1 }), function () { start(at.s); }));
     p.append(button(on ? '' : 'go', on ? W.over : W.start, function () { start(0); }));
-    p.addEventListener('pointerdown', ready); p.addEventListener('focusin', ready);
+    p.addEventListener('pointerdown', ready);
     poster.append(p);
   }
   function ready() {                              /* the emulator's page and the player, a moment before they are needed; no sound yet */
@@ -51,7 +51,8 @@
       player.on('change', show);
       return player.fm1.loaded;
     });
-    asked.catch(function () {});
+    var mine = asked;
+    asked.catch(function () { if (asked === mine) { asked = null; if (frame) frame.remove(); frame = null; } });      /* (asked for afresh next time) */
     return asked;
   }
 

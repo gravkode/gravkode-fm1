@@ -120,11 +120,8 @@ static void track_clear(void)
     seq_lock_clear_all(&seq.pat, track_sel);
     seq.skip[track_sel] = 0;
     seq.edits++;
-    lock_seq[track_sel].mask = lock_pat[track_sel].mask = 0;   /* (0.63) and those heard: with no step left to
-                                                                * bring others, the last one's and the pattern's
-                                                                * stayed on the track's keys until STOP */
-    snd_seq[track_sel] = snd_pat[track_sel] = 0;
-    slide[track_sel].mask = 0;
+    track_unlock(track_sel);                 /* (0.63) and those heard: with no step left to bring others, the last one's
+                                              * and the pattern's stayed on the track's keys until STOP */
     plat_unlock(f);
     ui.step_held = -1;
 }

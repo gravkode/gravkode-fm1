@@ -13,7 +13,7 @@ static void draw_pattern_page(void)
     draw_dials(knob_row(&h, &r), 15u, 0);
     cv_text(8, 130, &FONT_T, "SONG  EVERY PATTERN'S", C_GRAY);
     const char *const own_text = "OWN  THIS PATTERN'S ALONE";
-    cv_text(232 - text_w(&FONT_T, own_text), 130, &FONT_T, own_text, C_GRAY);
+    cv_right(232, 130, &FONT_T, own_text, C_GRAY);
 }
 
 /* SONG: seven of its rows and END after the last: the number, the pattern, its repeats, the eight tracks (one muted
@@ -28,15 +28,14 @@ static void draw_song_page(void)
         const int32_t y = 22 + (int32_t)i * 17;
         const int plays = song.on && !song.gone && song.row == (int)at, cur = at == song.at && song.rec != 2u;
         if (cur) {
-            cv_rect(4, y, 232, 16, C_HI);
-            cv_rect(5, y + 1, 230, 14, C_BLACK);
+            cv_box(4, y, 232, 16, C_HI, C_BLACK);
         }
         if (at == song.s.n) {
             const char *const m = song.rec ? (song.rec == 2u ? "RECORDING" : "PLAY STARTS THE TAKE") :
                                   song.s.n ? "WHITE KEYS ADD A ROW" : "WHITE KEYS ADD PATTERNS";
             cv_text(8, y + 1, &FONT_XS, song.rec == 2u ? "REC" : "END", song.rec ? C_RED : C_GRAY);
             cv_text(37, y + 1, &FONT_XS, song.rec == 2u ? "" : song.s.stop ? "STOP" : "LOOP", C_WHITE);
-            cv_text(232 - text_w(&FONT_T, m), y + 3, &FONT_T, m, C_GRAY);
+            cv_right(232, y + 3, &FONT_T, m, C_GRAY);
             break;
         }
         const song_row_t *const r = &song.s.row[at];

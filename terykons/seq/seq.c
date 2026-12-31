@@ -557,6 +557,12 @@ uint32_t seq_bpm(const seq_t *s)
     return (SEQ_STEP_Q8_BPM + q8 / 2u) / q8;     /* (1.0: to the nearest. A clock of 128 measured 127.94, was 127) */
 }
 
+int seq_bpm_off(const seq_t *s, uint32_t shown)
+{
+    const float off = (float)SEQ_STEP_Q8_BPM / (float)straight_q8(s) - (float)shown;
+    return off > 0.6f || off < -0.6f;
+}
+
 int32_t seq_quantize(const seq_t *s, uint32_t track, int *ahead, int32_t *micro)
 {
     *ahead = 0;
@@ -1078,19 +1084,29 @@ static __attribute__((noinline)) void stop(seq_t *s, seq_event_t *ev, uint32_t *
     s->ext_ticks_n = 0;
 }
 
+/* a clock in: ours until now, its tempo is taken to be ours; (1.16) its first beat measured from its next tick on */
+static void ext_in(seq_t *s)
+{
+    if (!s->ext)
+        s->ext_step_q8 = straight_q8(s);
+    s->ext = 1;
+    s->ext_quiet = 0;
+    s->win_ticks = UINT32_MAX;
+}
+
 void seq_midi_clock(seq_t *s)
 {
     if (!s->ext) {                       /* a clock in again: its tempo from this beat on */
-        s->ext = 1;
-        s->ext_step_q8 = straight_q8(s);
-        s->win_samples = s->win_ticks = 0;
+        ext_in(s);
         if (s->playing) {                /* playing on our own clock: from here on the clock in's */
             s->ext_ticks = 0;
             s->due_q8 = SEQ_FAR;
         }
     }
     s->ext_quiet = 0;
-    if (++s->win_ticks == 24u) {         /* a beat (4 steps): the tempo, smoothed */
+    if (++s->win_ticks == 0)             /* (1.16) the first tick begins the beat (counted as one, 120 read as 122) */
+        s->win_samples = 0;
+    else if (s->win_ticks == 24u) {      /* a beat (4 steps): the tempo, smoothed */
         const int32_t by = (int32_t)(s->win_samples * 64u) - s->ext_step_q8;   /* x 256 / 4 */
         /* (1.0) the clocks are seen a block at a time, so a steady tempo measures up to ~1 % off, beat by beat: under
          * 1/32 off, an eighth of the way (it stays put: the tempo shown, ECHO's time); a real change, half */
@@ -1108,14 +1124,17 @@ void seq_midi_clock(seq_t *s)
 
 void seq_midi_start(seq_t *s, int cont)
 {
-    /* at once, not at the next block: the first clock may come in with it (the first step on it) */
+    /* at once, not at the next block: the first clock may come in with it (the first step on it). (1.16) A stop come just
+     * before it, in the same block, is done here (a master that jumps while it plays sends the two together: the block
+     * stopped the run just begun); its tempo is measured afresh (the silence since the stop was taken for a slow beat) */
+    const int anew = !cont || !s->playing || s->want == SEQ_WANT_STOP;
+    s->want = SEQ_WANT_NONE;
     s->all_off = 1;
-    s->ext = 1;
+    ext_in(s);
     s->count_in = 0;                     /* (the clock in's start: no count-in) */
     s->start_due = 0;
-    s->ext_quiet = 0;
     s->playing = 1;
-    if (!cont) {
+    if (anew) {                          /* (1.16: CONTINUE from a stop too: the song's row in with it) */
         steps_reset(s);
         s->count = 0;
         s->fresh = 1;
@@ -1175,6 +1194,14 @@ static void arp_kept_go(seq_arp_t *a)        /* the notes HOLD kept, gone */
         else
             i++;
     a->latched = 0;
+}
+
+int seq_sounds(const seq_t *s, uint32_t track, uint8_t note)
+{
+    for (uint32_t i = 0; i < s->nsounding; i++)
+        if (s->sounding[i].note == note && s->sounding[i].track == track)
+            return 1;
+    return 0;
 }
 
 int seq_arp_note(seq_t *s, uint32_t track, uint8_t note, uint8_t vel)
@@ -1348,7 +1375,8 @@ static __attribute__((noinline)) void arps_block(seq_t *s, int32_t span, const i
             int32_t t_tick = SEQ_FAR, t_in = ii < a->in_n ? a->in[ii].at_q8 : SEQ_FAR, t_rel = SEQ_FAR;
             if (s->ticking)
                 t_tick = ki < ntk ? tk_at[ki] : SEQ_FAR;
-            else if (a->n || t_in < span)
+            else                         /* (1.16: with nothing held too, or its clock went on behind the block, and the
+                                          * next key played every note of the pause at once) */
                 t_tick = a->free_q8;
             for (uint32_t i = 0; i < a->n; i++)
                 if (a->rel_q8[i] < t_rel)

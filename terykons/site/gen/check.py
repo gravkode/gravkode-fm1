@@ -50,7 +50,7 @@ class Page(HTMLParser):
         if tag == 'img' and 'alt' not in a:
             self.bad.append(f'an image without alt: {a.get("src", "")[:60]}')
         for k in LINKS:
-            if a.get(k) and not (tag == 'link' and a.get('rel') == 'alternate' and 0):
+            if a.get(k):
                 self.links.append(a[k])
         self.links += [x.split()[0] for x in (a.get('srcset') or '').split(',') if x.strip()]
 

@@ -8,6 +8,7 @@
 
 #define APP_NAME "TERYKONS"
 #define APP_SPLASH_RGB RGB(60, 210, 185)   /* (0.25.1) the name on the splash screen, in the theme's teal */
+#define APP_BIG_FONT FONT_M              /* the calibration's names (OCT- + OCT+ at power-on): FONT_L has a few letters */
 #define APP_SPLASH                       /* (0.36) app_splash: the logo, Terykons under its ridge */
 void app_splash(void);
 #define APP_PALETTE 10u                  /* (0.25.1) device/gfx.c PALETTES: AMBER MONO (0.47; TEAL 0.25.1..0.46,

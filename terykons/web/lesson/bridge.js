@@ -8,7 +8,7 @@
  *   fm1.highlight("PLAY");                     // a ring round a control; highlight() takes it away
  *   await fm1.waitFor({ playing: true });      // the FM-1 plays: whoever pressed PLAY
  *   await fm1.press("SEQ"); await fm1.turn("KNOB1", -5); await fm1.press("W1", 200);
- *   await fm1.loadPattern(bytes, 1); await fm1.reset(); fm1.mute(true); fm1.close();
+ *   fm1.close();
  *   await fm1.keep("a"); await fm1.back("a");  // the whole FM-1 as it was, sound and all (lesson_worklet.js)
  *   await fm1.run([[0, "enc", 0, 3], [400]]);  // input played at once and unheard, by the FM-1's own clock
  *   const fm1 = new Lesson(iframe, { from: { settings, files, pattern } });   // an FM-1 that has something in it already
@@ -327,8 +327,8 @@ export class Lesson {
     }
     return true;
   }
-  /* resolves once cond holds (at once, if it does now); timeout ms (0: never), signal: an AbortSignal */
-  waitFor(cond, { timeout = 0, signal } = {}) {
+  /* resolves once cond holds (at once, if it does now); timeout ms (0: never) */
+  waitFor(cond, { timeout = 0 } = {}) {
     return new Promise((resolve, reject) => {
       let late = 0;
       const offs = [];
@@ -336,7 +336,6 @@ export class Lesson {
       const look = (e) => { if (this.holds(cond, e)) end(resolve, { ...this.state }); };
       offs.push(this.on("said", look), this.on("state", look), this.on("frame", () => look()));
       if (timeout) late = setTimeout(() => end(reject, new Error("waitFor: too late")), timeout);
-      if (signal) signal.addEventListener("abort", () => end(reject, new Error("waitFor: given up")), { once: true });
       look();
     });
   }
@@ -376,12 +375,7 @@ export class Lesson {
       await sleep(every);
     }
   }
-  mute(on = true) {
-    const b = this.doc.getElementById("mute");
-    if ((b.getAttribute("aria-pressed") === "true") !== on) b.click();
-  }
-
-  /* ---- patterns, as the FM-1's files (pattern01..16): what was saved, seq/seq.h's seq_pattern_t */
+  /* ---- the FM-1's files (its patterns as saved, its song): companion/companion.js */
   get files() {
     if (!this.companion) {
       const midi = this.midi = new Set();
@@ -390,33 +384,12 @@ export class Lesson {
     }
     return this.companion;
   }
-  async stop() {
-    if (!this.state.playing) return;
-    await this.press("PLAY");
-    await this.waitFor({ playing: false }, { timeout: 4000 });
-  }
-  /* bytes: a pattern's file (the companion page's backup has them), or its URL; n: the pattern, 1..16, then chosen */
-  async loadPattern(bytes, n = 1) {
-    if (typeof bytes === "string") bytes = new Uint8Array(await (await fetch(bytes)).arrayBuffer());
-    await this.stop();
-    await this.files.write(n - 1, bytes);
-    await this.choosePattern(n);
-  }
   async choosePattern(n) {                 // HOME held, a white key
     this.down("HOME");
     await sleep(120);
     await this.press(`W${n}`);
     this.up("HOME");
     await sleep(120);
-  }
-  readPattern(n = 1) { return this.files.read(n - 1); }
-
-  /* ---- again from the start (a new FM-1), and away */
-  async reset() {
-    this.close();
-    this.loaded = this.load();
-    await this.loaded;
-    await this.start();
   }
   close() {
     clearInterval(this.hello);
@@ -427,13 +400,4 @@ export class Lesson {
     this.node = this.ac = this.out = this.companion = this.midi = null;
     this.state.on = false;
   }
-}
-
-/* a pattern's file in words: its tracks' lengths and steps on (seq/seq.h: 8 bytes, then 8 tracks of 4 + 64 x 8) */
-export function readSteps(bytes) {
-  return Array.from({ length: 8 }, (_, t) => {
-    const at = 8 + t * 516, on = [];
-    for (let i = 0; i < 64; i++) if (bytes[at + 4 + i * 8]) on.push({ step: i + 1, notes: [...bytes.subarray(at + 6 + i * 8, at + 6 + i * 8 + bytes[at + 5 + i * 8])] });
-    return { track: (t < 4 ? "S" : "D") + (t % 4 + 1), length: bytes[at], steps: on };
-  });
 }

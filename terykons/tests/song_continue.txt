@@ -1,0 +1,48 @@
+# (1.16) CLOCK IN's CONTINUE from a stop on SONG's page: the row chosen in with it, as with START and PLAY (it was the
+# pattern before it)
+wait 600
+tap HOME
+wait 30
+tap HOME
+wait 30
+tap HOME
+wait 100
+expect page 38
+key 4 down 100 0
+wait 30
+key 4 up
+wait 60
+expect song_n 1
+turn SELECT -1
+wait 300
+expect song_at 0
+expect pattern_next 2
+expect pattern 0
+midi FB
+midi F8
+wait 19
+midi F8
+wait 19
+midi F8
+wait 18
+midi F8
+wait 19
+midi F8
+wait 19
+midi F8
+wait 19
+midi F8
+wait 19
+midi F8
+wait 19
+midi F8
+wait 19
+midi F8
+wait 18
+midi F8
+wait 19
+midi F8
+wait 19
+expect seq_playing 1
+expect pattern 2
+expect song_on 1

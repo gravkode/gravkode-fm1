@@ -37,8 +37,7 @@ static void frame(void)
     }
     if (undo_of >= 0 && undo_of != (int8_t)seq.pattern) { /* another pattern playing: nothing to undo */
         undo_of = -1;
-        ui.rec_kept = 0;                     /* (0.63: and a take going on keeps the new one at its next change;
-                                              * it kept none, REC not pressed again, and there was no UNDO) */
+        ui.rec_kept = 0;                     /* (0.63: and a take going on keeps the new one at its next change) */
     }
     presets_poll();
     files_poll(now);
@@ -79,7 +78,8 @@ static void frame(void)
         ui.redraw = 0;
         ui.redraw_grid = 0;
         ui.redraw_band = 0;
-        ui.grid_at = ui.drawn_at = now;
+        ui.grid_at = now;
+        FOR_TESTS(seen.drawn_at = now;)
         ui.curve_dirty = 0;
         ui.urgent = 0;
         draw();
@@ -93,7 +93,7 @@ static void frame(void)
         cv_blit(0, 79);
     } else if (ui.redraw_band) {
         ui.redraw_band = 0;
-        ui.band_frames++;
+        FOR_TESTS(seen.band_frames++;)
         draw_bottom();
     } else if (active_page == PAGE_LIVE && !list_open() && !ui.splash_until && now - perf.at >= frame_ms()) {
         cv_begin(240, LV_STRIP, C_BLACK);
@@ -104,14 +104,15 @@ static void frame(void)
         /* Give a moving knob a turn before the next decorative frame. */
     } else if (ui.redraw_grid) {
         ui.redraw_grid = 0;
-        ui.grid_at = ui.grid_alone_at = now;
+        ui.grid_at = now;
         ui.grid_frames++;
+        FOR_TESTS(seen.grid_alone_at = now;)
         draw_seq_grid();
     } else if (animate_dials(now)) {
         /* (a knob's tile alone) */
     } else if (ui.live_w && now - ui.live_at >= frame_ms()) {
         ui.live_at = now;                    /* (the icon alive: its area alone) */
-        ui.live_frames++;
+        FOR_TESTS(seen.live_frames++;)
         draw_live();
     } else return;
     ui.frames++;

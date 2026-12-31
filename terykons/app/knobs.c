@@ -49,7 +49,7 @@ static void lfo_dest_turn(int32_t e)
         app_say("LFO", "S1-S4 ONLY");
         return;
     }
-    volatile int32_t *dest = &trk_mod[track_sel][2];
+    kval_t *dest = &trk_mod[track_sel][2];
     const uint32_t destination = (uint32_t)clamp((int32_t)lfo_destination(*dest) + e, 0, (int32_t)LFO_DEST_CUTOFF);
     const int32_t value = destination == LFO_DEST_CUTOFF ? 101 : (int32_t)destination * 34;
     if (value != *dest) {
@@ -76,7 +76,7 @@ static void page_knob_turn(uint32_t page, uint32_t index, int32_t e)
         app_say(page == PAGE_MOD ? "LFO" : "ENV", "S1-S4 ONLY");
         return;
     }
-    volatile int32_t *value = param_of(page, index);
+    kval_t *value = param_of(page, index);
     const int32_t previous = *value;
     char t[12];
     if (value == &no_param)                  /* (0.52: FLT MOD's K3) */
@@ -263,7 +263,8 @@ static void fourth_turn(int32_t e)
     if (ui.home_down) {
         ui.home_used = 1;
         ui.confirm = 0;
-        pattern_pick((int32_t)(seq.next != SEQ_NO_PATTERN ? seq.next : seq.pattern) + e);
+        const uint32_t next = seq.next;      /* (once: the audio interrupt takes it) */
+        pattern_pick((int32_t)(next != SEQ_NO_PATTERN ? next : seq.pattern) + e);
     } else if (ui.edit_down && grav_controls_fm(*track_engine(track_sel))) {
         ui.edit_used = 1;
         ui.fm_deep[track_sel] = e > 0;
@@ -309,7 +310,7 @@ static void encoder_turn(uint32_t k, int32_t e)
     ui.seq_used |= ui.seq_down;
     ui.edit_used |= ui.edit_down;
     pown_now();                               /* (1.3: a knob turns what it shows: the pattern's, if tails kept it back) */
-    ui.turns[k] += e;
+    FOR_TESTS(seen.turns[k] += e;)
     ui.turned_at[k] = plat_ms();
     if (k >= EN_K1 && active_page != PAGE_DEBUG && !ui.turn_pending) {
         ui.turn_at = ui.turned_at[k];

@@ -557,6 +557,8 @@
     window.addEventListener('scroll', low, { passive: true });
   }
   if (still) return;                                /* (reduced motion: that one picture) */
-  new IntersectionObserver(function (es) { es[0].isIntersecting ? start() : stop(); }).observe(cv);
-  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+  var seen = false;                                 /* (drawn only while it can be seen: in the window, the tab in front) */
+  function look() { seen && !document.hidden ? start() : stop(); }
+  new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; look(); }).observe(cv);
+  document.addEventListener('visibilitychange', look);
 })();

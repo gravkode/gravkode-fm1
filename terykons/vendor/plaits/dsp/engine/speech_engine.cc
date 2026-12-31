@@ -42,7 +42,6 @@ void SpeechEngine::Init(BufferAllocator* allocator) {
   sam_speech_synth_.Init();
   naive_speech_synth_.Init();
   lpc_speech_synth_word_bank_.Init(
-      word_banks_,
       LPC_SPEECH_SYNTH_NUM_ALL_BANKS,   // (Terykons: its own a sixth, by WORD BANK alone; HARMONICS' five as they were)
       allocator);
   lpc_speech_synth_controller_.Init(&lpc_speech_synth_word_bank_);
@@ -120,8 +119,9 @@ void SpeechEngine::Render(
     }
   } else {
     // Change phonemes/words for LPC.
-    const int word_bank = parameters.extra && parameters.extra[3] != 255 ? int(parameters.extra[3]) - 1 :
+    int word_bank = parameters.extra && parameters.extra[3] != 255 ? int(parameters.extra[3]) - 1 :
         word_bank_quantizer_.Process((group - 2.0f) * 0.275f) - 1;
+    if (word_bank >= 0 && !word_bank_at[word_bank]) word_bank = -1;   // (Terykons 1.16) not there: the vowels
     
     const bool replay_prosody = GravFlag(parameters, 2, word_bank >= 0 && \
         !(parameters.trigger & TRIGGER_UNPATCHED));

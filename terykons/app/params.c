@@ -87,7 +87,7 @@ static int bus_eq_on(void)                   /* a band up or down */
 
 /* a page's knob: K1..K3 (index 0..2) on OSC, MOD, ENV, the FX pages and a drum's SHAPE (not GLO's, nor MIX's
  * QUALITY). A drum track's OSC is its DRUM page: TUNE, DECAY (MORPH), TONE (TIMBRE) */
-static volatile int32_t *param_of(uint32_t page, uint32_t index)
+static kval_t *param_of(uint32_t page, uint32_t index)
 {
     const uint32_t d = (track_sel - SYNTH_S_TRACKS) % SYNTH_D_TRACKS;
     if (page == PAGE_OSC && SYNTH_IS_DRUM(track_sel))
@@ -219,7 +219,7 @@ static int32_t param_value(uint32_t page, uint32_t index)
     return *param_of(page, index);
 }
 
-/* drawn from the middle: DENSITY (no grains there: clocked left, random right), PITCH and a drum's TUNE (0 there) */
+/* drawn from the middle: a control that goes either way, a synth's and a drum's TUNE, the filter's ENV AMT (0 there) */
 static int param_centred(uint32_t page, uint32_t index)
 {
     if (page == PAGE_SOUND) {
@@ -376,7 +376,6 @@ static void page_said(void)
     ann_say(t, 0, ANN_NOW);
 }
 
-/* a knob's value as the screen and a screen reader give it: PITCH in semitones (Beads' law), the rest as it is */
 static void hz_text(float hz, char *t)       /* a frequency: 20 .. 990, then 1.0K .. 19.9K */
 {
     t[0] = 0;
@@ -591,6 +590,7 @@ static void param_text(uint32_t page, uint32_t index, int32_t value, char *t)
 
 static void sound_param_turn(uint32_t page, uint32_t index, int32_t e)
 {
+    const uint8_t sound = sound_revision[track_sel];
     grav_controls_t c = set.controls[track_sel];
     if (page == PAGE_SOUND) {
         grav_control_info_t i;
@@ -621,7 +621,8 @@ static void sound_param_turn(uint32_t page, uint32_t index, int32_t e)
         *v = (uint8_t)clamp_percent(*v + e);
     }
     const uint32_t f = plat_lock();
-    set.controls[track_sel] = c;
+    if (sound == sound_revision[track_sel])  /* (1.16: a pattern's own sound came in meanwhile: that one stays) */
+        set.controls[track_sel] = c;
     plat_unlock(f);
     ui.preset_edited |= (uint8_t)(1u << track_sel);   /* (0.27: its preset's name kept, marked *) */
     set_dirty = 1;

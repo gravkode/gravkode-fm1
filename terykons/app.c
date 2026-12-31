@@ -2,8 +2,9 @@
  * Copyright (C) 2026 Charles Vestal */
 /* Terykons: eight tracks, four synths on Plaits' engines and four drums, played from the keys, MIDI and the
  * sequencer, each synth with its envelope, LFO and filter (synth/, dsp/), all through the effect (HALL, TAPE, ECHO:
- * dsp/grav_fx.cpp), on the FM-1's own panel and screen. Bluetooth MIDI since 0.63 (app/ble.c, off until GLO's BT);
- * no WiFi. Part of the unity build (device/unity.c, host/plat_host.c), after the platform: gfx.c and announce.c are in scope.
+ * dsp/grav_fx.cpp), on the FM-1's own panel and screen. Bluetooth MIDI since 0.63 (app/ble.c, off until GLO's BT),
+ * Ableton Link over Wi-Fi or USB since 1.6 (app/link.c), sound to Bluetooth headphones since 1.10 (app/bt_audio.c).
+ * Part of the unity build (device/unity.c, host/plat_host.c), after the platform: gfx.c and announce.c are in scope.
  * The app itself is in app/, its parts included below in order (ui/ and files.c among them): one unit, so a part
  * sees all that the parts before it declare, and the order is the code's (moved, a part changes the build). */
 #include <stddef.h>
