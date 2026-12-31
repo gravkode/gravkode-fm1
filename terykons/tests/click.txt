@@ -89,9 +89,11 @@ turn K2 -30
 wait 30
 expect param0 40
 expect param1 40
-turn PRESET -1
-wait 30
 turn PRESET 1
+wait 30
+tap OCT+
+wait 30
+tap OCT-
 wait 30
 expect param0 100
 expect param1 70

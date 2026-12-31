@@ -1,0 +1,202 @@
+# (1.14) Synths and drums told apart: the sounds' browser opens on the kind of the sound a track plays: D1 KICK, D2 SNARE,
+# D3 HAT, D4 OPEN HAT (a hat's by its DECAY); PRESET stays in the kind, OCT-/+ walk the kinds, round, past MINE while the
+# user has none; a synth track's hold no drums; the sound of a step the same. The pictures: each track's card, the grid, the
+# browser of each kind of track.
+#   tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/kinds.txt terykons/build/host
+wait 600
+listen
+expect browser 0
+# D1: kicks alone, 14 of the 48, round
+turn SELECT 4
+wait 30
+shot card-d1.png
+wait 1600
+turn PRESET 1
+wait 30
+expect browser_n 48
+expect browser_tab 0
+expect browser_shown 14
+expect engine 13
+expect preset 0
+turn PRESET 13
+wait 30
+expect browser_tab 0
+expect engine 24
+expect preset 71
+turn PRESET 1
+wait 30
+expect engine 13
+expect preset 0
+turn PRESET 3
+wait 30
+shot browser-d1.png
+# its other kinds: SNARE, HAT, OPEN HAT; round past MINE to KICK, on the sound PRESET chose there
+tap OCT+
+wait 30
+expect browser_tab 1
+expect browser_shown 14
+expect engine 14
+expect preset 0
+tap OCT+
+wait 30
+expect browser_tab 2
+expect browser_shown 10
+expect engine 15
+expect preset 1
+tap OCT+
+wait 30
+expect browser_tab 3
+expect browser_shown 10
+expect engine 15
+expect preset 0
+tap OCT+
+wait 30
+expect browser_tab 0
+expect engine 13
+expect preset 3
+expect octave 0
+# HOME + SEQ, the browser open: D1's sound as it opened, of no preset
+press HOME
+wait 30
+expect browser 0
+tap SEQ
+wait 30
+release HOME
+wait 30
+said UNDO D1 SOUND
+expect engine 13
+expect preset -1
+# D2 on SNARE, D3 on HAT, D4 on OPEN HAT, the first step onto the engine's first of that kind
+turn SELECT 1
+wait 1600
+turn PRESET 1
+wait 30
+expect browser_tab 1
+expect engine 14
+expect preset 0
+turn SELECT 1
+wait 1600
+turn PRESET 1
+wait 30
+expect browser_tab 2
+expect engine 15
+expect preset 1
+turn SELECT 1
+wait 1600
+turn PRESET 1
+wait 30
+expect browser_tab 3
+expect engine 15
+expect preset 0
+shot browser-d4.png
+wait 3100
+expect browser 0
+expect octave 0
+# a synth track: seven kinds, 147 sounds, no drum among them
+turn SELECT -7
+wait 30
+expect track 0
+shot card-s1.png
+wait 1600
+turn PRESET 1
+wait 30
+expect browser_n 147
+expect browser_tab 1
+expect browser_shown 21
+tap OCT+
+wait 30
+expect browser_shown 28
+tap OCT+
+wait 30
+expect browser_shown 14
+tap OCT+
+wait 30
+expect browser_shown 31
+tap OCT+
+wait 30
+expect browser_shown 14
+tap OCT+
+wait 30
+expect browser_shown 28
+tap OCT+
+wait 30
+expect browser_tab 0
+expect browser_shown 11
+shot browser-s1.png
+wait 3100
+# a step's own: OWN SOUND first in every kind, OCT-/+ to a kind's first sound, not to it
+tap SEQ
+wait 30
+key 0 down 100 0
+wait 30
+turn PRESET 1
+wait 30
+expect pb_step 1
+expect browser_n 148
+tap OCT+
+wait 30
+expect browser_tab 1
+expect sound_lock.1 0
+expect sound_lock_engine.1 0
+shot browser-step.png
+turn PRESET -1
+wait 30
+said STEP 1 OWN SOUND
+expect sound_lock.1 -1
+key 0 up
+wait 30
+expect browser 0
+wait 1300
+shot grid-s.png
+turn SELECT 4
+wait 1600
+shot grid-d.png
+# a kick saved as a sound of one's own on a synth track, as one could before 1.14: MINE has it there, no other tab a drum
+tap SEQ
+wait 30
+turn SELECT -4
+wait 1600
+expect track 0
+audition 0 13 1
+wait 30
+press SAVE
+wait 400
+key 0 down 100 0
+wait 30
+key 0 up
+release SAVE
+wait 300
+expect preset_used0 1
+expect engine 13
+turn PRESET 1
+wait 30
+expect browser_n 148
+expect browser_tab 7
+expect browser_shown 1
+expect engine 13
+shot browser-mine.png
+tap OCT+
+wait 30
+expect browser_tab 0
+expect browser_shown 11
+expect engine 1
+wait 3100
+# D1 muted on the mixer (its white key): its badge a ring, its mark on the card dim
+turn SELECT 4
+wait 1600
+tap SEL
+wait 60
+key 7 down 100 0
+wait 60
+key 7 up
+wait 60
+expect mute 4112
+tap SEQ
+wait 1300
+shot muted-d1.png
+turn SELECT -1
+wait 60
+turn SELECT 1
+wait 60
+shot muted-card.png

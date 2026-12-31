@@ -144,7 +144,7 @@ static void button_press(uint32_t k)
     }
     if (ui.seq_down && !pb.open && (k == B_OCTDN || k == B_OCTUP)) {   /* (0.77) SEQ held: the track's COPY, PASTE
                                              * (asked); not in the presets' browser SEQ and PRESET opened, whose
-                                             * OCT- puts the sounds back and OCT+ shows every engine's */
+                                             * OCT-/+ turn its kinds of sound */
         const int asked = ui.confirm == CONFIRM_TRACK;
         ui.seq_used = 1;
         ui.confirm = 0;
@@ -156,14 +156,8 @@ static void button_press(uint32_t k)
         return;
     }
     if (pb.open && !(k == B_EDIT && !pb.step)) {
-        if (k == B_OCTUP) {
-            pb.all = !pb.all;
-            pb.until = plat_ms() + 3000u;
-            app_say("PRESETS", pb.all ? "ALL ENGINES" : grav_engine_name(pb_engine(pb.sel)));
-            return;
-        }
-        if (k == B_OCTDN) {
-            pb_cancel();
+        if (k == B_OCTUP || k == B_OCTDN) {  /* (1.14; until then OCT+ the engine's alone, OCT- the sound back) */
+            pb_kind(k == B_OCTUP ? 1 : -1);
             return;
         }
         pb_close();

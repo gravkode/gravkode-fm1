@@ -420,11 +420,12 @@ static void draw_battery(int batt)
 static void draw_badge(int32_t x, int32_t y)
 {
     const char *n = TRACK_NAME[track_sel];
-    const int off = seq.mute >> track_sel & 1u;
-    cv_rect(x, y, 30, 26, C_HI);
+    const int off = seq.mute >> track_sel & 1u, d = SYNTH_IS_DRUM(track_sel);   /* (1.14: a drum's round) */
+    const felucca_font_t *const f = d ? &FONT_B : &FONT_M;
+    track_mark(track_sel, x, y - d, 30, 26 + 3 * d, C_HI);
     if (off)
-        cv_rect(x + 2, y + 2, 26, 22, C_BLACK);
-    cv_text(x + 15 - text_w(&FONT_M, n) / 2, y + 1, &FONT_M, n, off ? C_HI : C_BLACK);
+        track_mark(track_sel, x + 2, y + 2 - d, 26, 22 + 3 * d, C_BLACK);
+    cv_text(x + 15 - text_w(f, n) / 2, y + 1 + 4 * d, f, n, off ? C_HI : C_BLACK);
 }
 
 /* the header: the track (1.13: on every page) and its engine; the song's tempo in the middle (the theme's colour: a MIDI clock in's, leading); the pattern
@@ -435,10 +436,9 @@ static void draw_header(void)
     cv_begin(240, 32, C_BLACK);
     const int live = perf.on && !IS_PERF(active_page);
     draw_badge(4, 3);
-    text_fit(38, live ? 3 : 8, 54, grav_engine_name(engine_shown()), sound_shown() ? C_HI : C_WHITE);   /* (a step held
-                                                             * with a sound of its own: that one's, lit) */
-    if (live)
-        cv_text(38, 18, &FONT_T, "LIVE", C_HI);
+    cv_text(38, 3, &FONT_T, live ? "LIVE" : SYNTH_IS_DRUM(track_sel) ? "DRUM" : "SYNTH", C_HI);   /* (1.14) its kind */
+    text_fit(38, 14, 54, grav_engine_name(engine_shown()), sound_shown() ? C_HI : C_WHITE);   /* (a step held with a
+                                                             * sound of its own: that one's, lit) */
     {
         const int32_t w = text_w(&FONT_B, ui.bpm_text) + 3 + text_w(&FONT_T, "BPM"), x = 120 - w / 2;
         cv_text(x, 6, &FONT_B, ui.bpm_text, ui.shown_ext ? C_HI : C_WHITE);
@@ -561,12 +561,49 @@ static void draw_midi_in(void)
     cv_text(86, 41, &FONT_XS, h, C_WHITE);
 }
 
+static void draw_browser_band(void)          /* (1.14) its foot, in the bottom band's place */
+{
+    static const char *const KEY[3] = {"PRESET", "OCT-  OCT+", "HOME+SEQ"}, *const DOES[3] = {"NEXT SOUND", "OTHER KIND", "PUT IT BACK"};
+    char t[40];
+    cv_begin(240, 60, C_BLACK);
+    cv_rect(8, 0, 224, 1, C_LINE);
+    for (int32_t i = 0; i < 3; i++) {
+        const int32_t y = 5 + i * 18, w = text_w(&FONT_XS, KEY[i]) + 8;
+        cv_rect(8, y, w, 16, C_GRAY);
+        cv_rect(9, y + 1, w - 2, 14, C_BLACK);
+        cv_text(12, y, &FONT_XS, KEY[i], C_WHITE);
+        t[0] = 0;
+        if (!i && pb.step) {                 /* a step's sound: STEP 3 (+ the others held) */
+            uint8_t st[SEQ_PAGE];
+            const uint32_t h = steps_held(st);
+            if (h && st[0] == SEQ_STEP_ALL)  /* (0.63: SEQ held, the pattern's sound of the track) */
+                text_cat(t, "ALL STEPS");
+            else
+                text_num(t, "STEP ", h ? st[0] + 1 : 0);
+            if (h > 1u)
+                text_num(t, " +", (int32_t)h - 1);
+        } else
+            text_cat(t, DOES[i]);
+        if (!i) {
+            text_num(t, "   ", pb.at + 1);
+            text_num(t, "/", pb.shown);
+        }
+        const int full = i == 2 && pb.full && band_message(t, 148);   /* (LOCKS FULL, 16 SOUNDS A PATTERN) */
+        cv_text(84, y, &FONT_XS, t, full ? C_RED : !i && pb.step ? C_HI : C_GRAY);
+    }
+    cv_blit(0, 180);
+}
+
 /* the bottom band: HOME's, SEQ's and the mixer's own; else the page's state (draw_status), the octave, the sound's
  * preset, the volume; a message, the last MIDI message in or DEBUG's queue; the load. No keys drawn: the FM-1's own
  * are under the screen */
 static void draw_bottom(void)
 {
     char t[48];
+    if (pb.open) {                            /* (1.14) */
+        draw_browser_band();
+        return;
+    }
     if (active_page == PAGE_HOME) {           /* HOME, step mode: the page's foot, then a band 32
                                               * high */
         cv_begin(240, HOME_FOOT, C_BLACK);

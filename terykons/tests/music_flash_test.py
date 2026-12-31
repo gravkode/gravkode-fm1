@@ -83,7 +83,7 @@ wait 100
 {told} SOUNDS NOT HERE
 wait 900
 expect beside_gone {gone}
-turn ALGO 17
+turn ALGO 14
 wait 30
 expect wave 18
 midi 90 3C 64
@@ -93,7 +93,7 @@ wait 600
 expect {fm}
 midi 80 3C 00
 wait 900
-turn ALGO -17
+turn ALGO -14
 wait 30
 expect wave 0
 midi 90 3C 64
@@ -195,7 +195,7 @@ def main():
         f = out / f"{stem}.txt"
         f.write_text(SOUNDS.format(beside=fm + "\n" + sounds, told="unsaid" if fm_ok and sounds_ok else "said",
                                    gone=int(not (fm_ok and sounds_ok)), fm=loud if fm_ok else quiet,
-                                   sounds=168 if sounds_ok else 96, shot=f"{stem}.png"))
+                                   sounds=147 if sounds_ok else 84, shot=f"{stem}.png"))
         r = subprocess.run([str(HOST), str(f), str(out)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, errors="replace")
         bad = [x for x in r.stdout.splitlines() if "FAIL" in x or "rror" in x]
         print(f"{'FAIL' if r.returncode else 'ok'} beside the image: {name}", *bad, sep="\n    ")

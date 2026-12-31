@@ -86,9 +86,11 @@ expect page 25
 turn K3 -40
 wait 30
 expect param2 20
-turn PRESET -1
-wait 30
 turn PRESET 1
+wait 30
+tap OCT+
+wait 30
+tap OCT-
 wait 30
 expect param2 60
 wait 3100

@@ -238,8 +238,8 @@ const char *preset_title(const preset_bank_t *b, uint32_t e, int drum, int id)
     return u->place >= 1u && u->place <= PLACES_N ? PLACES[u->place - 1u] : u->name;   /* (0.48: its place's name) */
 }
 
-const char *const PRESET_CATEGORY[PRESET_CATEGORIES] = {"SYNTH", "BASS", "LEAD", "PAD", "PLUCK", "KEYS", "DRUM", "FX",
-                                                        "USER"};
+const char *const PRESET_CATEGORY[PRESET_CATEGORIES] = {"BASS", "LEAD", "PAD", "PLUCK", "KEYS", "SYNTH", "FX", "MINE",
+                                                        "DRUM"};
 
 uint32_t preset_category(uint32_t e, int id)
 {

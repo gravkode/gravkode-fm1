@@ -1,61 +1,79 @@
 /* SPDX-License-Identifier: MPL-2.0
  * Copyright (C) 2026 Charles Vestal */
-/* The presets' browser (PRESET turned): the list, a sound chosen and heard, OCT- back; a step's own sound chosen
- * there; the steps' sounds heard; a preset saved into its slot, and the presets written once quiet.
+/* The presets' browser (PRESET turned): the kinds, a sound chosen and heard; a step's own sound chosen there; the steps'
+ * sounds heard; a preset saved into its slot, and the presets written once quiet.
  * (A part of app.c, included there in its order: one unit with the parts before it.) */
 
-/* the presets' browser (PRESET turned): every sound the selected track can play, engine after engine in
- * ALGO's order, each one's original and Three sounds then the user's saved on it; or (OCT+) its current engine's alone.
- * Each one chosen plays at once, the other tracks going on; OCT- puts the sound back as it was when it opened. It
+/* the presets' browser (PRESET turned): the sounds the selected track can play, by kind (1.14; until then all in one list,
+ * engine after engine): a synth track's BASS, LEAD, PAD ..., a drum's KICK, SNARE, HAT, OPEN HAT, the user's own last
+ * (MINE). It opens on the kind of the sound playing, PRESET staying in it, engine after engine in ALGO's order; OCT-/+ the
+ * next kind. Each one chosen plays at once, the other tracks going on; HOME + SEQ puts back the sound it opened on. It
  * closes 3 s after the last turn, or as a page opens or another track is chosen, keeping the sound chosen */
-#define PB_MAX (GRAV_ENGINE_COUNT * (PRESET_FACTORY + 3u) + PRESET_USERS)
-#define PB_ROWS 5u
+#define PB_MAX (GRAV_ENGINE_SYNTHS * (PRESET_FACTORY + 3u) + PRESET_USERS)
 static struct {
-    uint8_t open, all, track;
+    uint8_t open, track, tab, at, shown;     /* (at, shown: its sound's place in its kind, and how many) */
+    uint8_t step;                            /* a step held: its sound chosen (SEQ_LK_SOUND), not the track's */
+    uint8_t full;                            /* (no room for one more step's sound: said in its foot) */
     uint16_t list[PB_MAX + 1u];              /* engine << 8 | id (PB_OWN: the track's own sound, a step's first) */
     uint16_t n;
-    int16_t sel;
+    int16_t sel, from;                       /* the one playing; the one PRESET chose last, or it opened on */
     uint32_t until;
-    track_sound_t was;                       /* the sound as it opened (OCT-) */
-    uint8_t step;                            /* a step held: its sound chosen (SEQ_LK_SOUND), not the track's */
-    uint8_t nprev, prev_s[SEQ_PAGE], prev_e[SEQ_PAGE];   /* the steps held as it opened, their sounds (OCT-) */
-    int8_t prev_id[SEQ_PAGE];
+    track_sound_t was;                       /* the sound as it opened (HOME + SEQ) */
 } pb;
 #define PB_OWN 0xFFFFu
 
 static uint32_t pb_engine(int32_t i) { return pb.list[i] >> 8; }
 static int pb_id(int32_t i) { return pb.list[i] & 0xFF; }
-static int pb_shown(int32_t i)               /* in the list shown: all, or the current engine's */
+static uint32_t pb_tabs(void) { return SYNTH_IS_DRUM(pb.track) ? 5u : (uint32_t)PRESET_CAT_USER + 1u; }
+static const char *pb_tab_name(uint32_t i)
 {
-    return pb.all || pb.list[i] == PB_OWN || pb.list[pb.sel] == PB_OWN || pb_engine(i) == pb_engine(pb.sel);
+    static const char *const DRUMS[5] = {"KICK", "SNARE", "HAT", "OPEN HAT", "MINE"};
+    return SYNTH_IS_DRUM(pb.track) ? DRUMS[i] : PRESET_CATEGORY[i];
 }
+
+static uint32_t pb_tab(int32_t i)            /* a sound's kind: its tab */
+{
+    const int id = pb_id(i), kind = grav_drum_kind(pb_engine(i));
+    const uint32_t c = preset_category(pb_engine(i), id);
+    if (!SYNTH_IS_DRUM(pb.track))
+        return c;
+    /* (a hat's: open the banks' own open ones, and of the factory's INIT and the third, whose DECAY is 50 or more) */
+    return c == PRESET_CAT_USER ? 4u : (uint32_t)kind + (kind == 2 && (id >= PRESET_OPEN || !(id & ~2)));
+}
+static int pb_shown(int32_t i) { return pb.list[i] == PB_OWN || pb_tab(i) == pb.tab; }
 
 static void pb_open(void)
 {
-    const uint32_t t = track_sel, drum = SYNTH_IS_DRUM(t), engines = drum ? 6u : GRAV_ENGINE_COUNT;
+    const uint32_t t = track_sel, drum = SYNTH_IS_DRUM(t), e = *track_engine(t);
     preset_t p;
     pb.n = 0;
-    pb.step = 0;
-    for (uint32_t i = 0; i < engines; i++) {
-        const uint32_t e = grav_engine_at((int)drum, i);
-        for (int j = 0; j < PRESET_END - 1 && pb.n < PB_MAX; j++) {
+    pb.step = pb.full = 0;
+    pb.track = (uint8_t)t;
+    for (uint32_t i = 0; i < (drum ? 6u : GRAV_ENGINE_COUNT); i++) {
+        const uint32_t en = grav_engine_at((int)drum, i);
+        /* (a drum's engine on a synth track: only what the user saved with it there before 1.14) */
+        for (int j = i < GRAV_ENGINE_SYNTHS ? 0 : 10; j < PRESET_END - 1 && pb.n < PB_MAX; j++) {
             const int id = j < 4 ? j : j < 10 ? PRESET_CLUB + j - 4 : j - 6;
-            if (preset_get(&user_presets, e, (int)drum, id, &p))
-                pb.list[pb.n++] = (uint16_t)(e << 8 | (uint32_t)id);
+            if (preset_get(&user_presets, en, (int)drum, id, &p))
+                pb.list[pb.n++] = (uint16_t)(en << 8 | (uint32_t)id);
         }
     }
-    int32_t playing = -1, first = -1;        /* the sound playing, else its engine's first */
-    for (int32_t i = 0; i < pb.n; i++)
-        if (pb_engine(i) == *track_engine(t)) {
-            if (pb_id(i) == preset_id[t])
-                playing = i;
-            if (pb_id(i) == 0 && first < 0)
-                first = i;
-        }
-    pb.sel = (int16_t)(playing >= 0 ? playing : first >= 0 ? first : 0);
-    pb.track = (uint8_t)t;
+    /* the sound playing, else its engine's first (a hat's: of its kind, by its DECAY) */
+    const int kind = drum ? grav_drum_kind(e) : 0;
+    const uint32_t now = (uint32_t)kind + (kind == 2 && osc_params[t][1] >= 45);
+    int found = 0;
+    pb.sel = 0;
+    for (int32_t i = pb.n; i--;) {
+        if (pb_engine(i) != e)
+            continue;
+        const int hit = pb_id(i) == preset_id[t];
+        if (hit || (!found && (!drum || pb_tab(i) == now)))
+            pb.sel = (int16_t)i;
+        found |= hit;
+    }
+    pb.from = pb.sel;
+    pb.tab = (uint8_t)pb_tab(pb.sel);
     sound_keep(t, &pb.was);
-    pb.all = 1;
     pb.open = pb.n > 0;
 }
 
@@ -112,6 +130,7 @@ static void step_sound_set(int32_t i)        /* the steps held: sound i of the b
     const int own = pb.list[i] == PB_OWN;
     ui.lock_touched |= ui.lock_held;
     ui.step_edited = 1;
+    pb.full = !own;
     if (!own) {
         uint32_t extra = 0;
         for (uint32_t k = 0; k < n; k++) {
@@ -128,6 +147,7 @@ static void step_sound_set(int32_t i)        /* the steps held: sound i of the b
         }
     }
     pb.sel = (int16_t)i;
+    pb.full = 0;
     uint32_t f = plat_lock();
     for (uint32_t k = 0; k < n; k++)
         seq_lock_set_sound(&seq.pat, t, st[k], own ? 0u : pb_engine(i), own ? -1 : pb_id(i));
@@ -163,21 +183,13 @@ static void pb_close(void)
     ui.redraw = 1;
 }
 
-static void pb_move(int32_t e)               /* the next sound shown (or before), round, at once */
+static void pb_pick(int32_t i)               /* its sound i, at once */
 {
-    int32_t i = pb.sel;
-    for (int32_t k = 0; k < (e < 0 ? -e : e); k++) {
-        int32_t j = i;
-        do
-            j = (j + (e < 0 ? pb.n - 1 : 1)) % pb.n;
-        while (j != i && !pb_shown(j));
-        i = j;
-    }
     pb.until = plat_ms() + 3000u;
     if (pb.step) {                           /* the steps held: their sound */
-        if (i != pb.sel) {
+        if (i != pb.sel)
             step_sound_set(i);
-        }
+        ui.redraw = 1;
         return;
     }
     if (i == pb.sel && preset_id[pb.track] == pb_id(i) && *track_engine(pb.track) == pb_engine(i))
@@ -186,23 +198,33 @@ static void pb_move(int32_t e)               /* the next sound shown (or before)
     pb_apply(i);
 }
 
-static void pb_cancel(void)                  /* OCT-: the sound as it was when the browser opened */
+static void pb_move(int32_t e)               /* the next sound of its kind (or before), round */
 {
-    const uint32_t t = pb.track;
-    if (pb.step) {                           /* the steps' sounds as they were */
-        const uint32_t f = plat_lock();
-        for (uint32_t k = 0; k < pb.nprev; k++)
-            seq_lock_set_sound(&seq.pat, t, pb.prev_s[k], pb.prev_e[k], pb.prev_id[k]);
-        seq.edits++;
-        plat_unlock(f);
-        pb_close();
-        app_say("STEP SOUND", "CANCEL");
-        return;
+    int32_t i = pb.sel;
+    for (int32_t k = 0; k < (e < 0 ? -e : e); k++)
+        do
+            i = (i + (e < 0 ? pb.n - 1 : 1)) % pb.n;
+        while (!pb_shown(i));
+    pb.from = (int16_t)i;
+    pb_pick(i);
+}
+
+static void pb_kind(int32_t e)               /* (1.14) OCT-/+: the next kind there is a sound of, round: its first; back on
+                                              * the kind PRESET was last turned in, the sound chosen there */
+{
+    const uint32_t n = pb_tabs();
+    const uint8_t was = pb.tab;
+    int32_t at = -1;
+    while (at < 0) {
+        pb.tab = (uint8_t)((pb.tab + n + (uint32_t)e) % n);
+        for (int32_t i = pb.n; i-- > pb.step;)   /* (a step's first is OWN SOUND) */
+            if (pb_tab(i) == pb.tab && at != pb.from)
+                at = i;
     }
-    sound_put(&pb.was);
-    undo_sound = 0;                          /* (back as it was: nothing of this to undo) */
-    pb_close();
-    app_say("PRESET", "CANCEL");
+    app_say("SOUNDS", pb_tab_name(pb.tab));
+    pb_pick(at);
+    if (pb.sel != at)                        /* (a step's, no room for it: where it was) */
+        pb.tab = was;
 }
 
 /* a step held, PRESET turned: the browser for its sound, the track's own sound first (OWN SOUND: none), then
@@ -221,20 +243,17 @@ static void step_sound_open(void)
     pb.n++;
     pb.sel++;
     pb.step = 1;
-    pb.nprev = (uint8_t)n;
     const uint32_t f = plat_lock();
     undo_keep();                             /* (HOME + SEQ: the steps' sounds as they were) */
     plat_unlock(f);
-    for (uint32_t k = 0; k < n; k++) {
-        uint32_t e = 0;
-        pb.prev_s[k] = st[k];
-        pb.prev_id[k] = (int8_t)seq_lock_sound(&seq.pat, pb.track, st[k], &e);
-        pb.prev_e[k] = (uint8_t)e;
-    }
-    if (pb.prev_id[0] >= 0)                  /* (the first held's sound, where it is) */
+    uint32_t e = 0;
+    const int id = seq_lock_sound(&seq.pat, pb.track, st[0], &e);
+    if (id >= 0)                             /* (the first held's sound, where it is) */
         for (int32_t i = 1; i < pb.n; i++)
-            if (pb_engine(i) == pb.prev_e[0] && pb_id(i) == pb.prev_id[0])
+            if (pb_engine(i) == e && pb_id(i) == id)
                 pb.sel = (int16_t)i;
+    pb.from = pb.sel;
+    pb.tab = (uint8_t)pb_tab(pb.sel);
     pb.until = plat_ms() + 3000u;
 }
 
@@ -383,46 +402,21 @@ static void preset_turn(int32_t e)           /* PRESET: the browser, and the nex
     }
     if (pb.open && pb.step)
         pb_close();
-    /* EDIT + PRESET skips whole engine groups. Audition just the final
-     * item and preserve the original sound for OCT- across jumps. */
-    if (ui.edit_down && !ui.home_down) {
-        ui.edit_used = 1;
-        if (!pb.open || pb.track != track_sel) pb_open();
-        if (!pb.open) return;
-        int i = pb.sel;
-        while (e) {
-            if (e > 0) {
-                const uint32_t engine = pb_engine(i);
-                do i = (i+1) % pb.n; while (i && pb_engine(i) == engine);
-                --e;
-            } else {
-                while (i && pb_engine(i-1) == pb_engine(i)) --i;
-                i = i ? i-1 : pb.n-1;
-                while (i && pb_engine(i-1) == pb_engine(i)) --i;
-                ++e;
-            }
-        }
-        pb.sel = (int16_t)i;
-        pb.until = plat_ms() + 3000u;
-        pb_apply(i);
-        return;
-    }
     if (!pb.open || pb.track != track_sel) {
         pb_open();
-        if (pb.open && pb_id(pb.sel) != preset_id[track_sel]) {   /* (a sound of no preset: the first step lands
-                                                                  * on its engine's first, back on its last) */
-            if (e < 0) {
-                while (pb.sel + 1 < pb.n && pb_engine(pb.sel + 1) == pb_engine(pb.sel))
-                    pb.sel++;
-                e++;
-            } else
-                e--;
-            pb_apply(pb.sel);
-            pb.until = plat_ms() + 3000u;
+        if (pb.open && pb_id(pb.sel) != preset_id[track_sel] && !ui.edit_down) {   /* (a sound of no preset: the first
+                                                                  * step lands on its engine's first) */
+            pb_pick(pb.sel);
+            e -= e < 0 ? -1 : 1;
         }
     }
-    if (pb.open && e)
-        pb_move(e);
+    if (pb.open && e) {
+        if (ui.edit_down && !ui.home_down) {   /* EDIT + PRESET: the next kind, as OCT-/+ (1.14; until then engine) */
+            ui.edit_used = 1;
+            pb_kind(e < 0 ? -1 : 1);
+        } else
+            pb_move(e);
+    }
 }
 
 static void preset_save_slot(uint32_t slot)

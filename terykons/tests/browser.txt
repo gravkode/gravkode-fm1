@@ -1,9 +1,10 @@
-# HOME's terricons and the presets' browser (0.27; terricons since 0.28, rings before). HOME opens on a ridge of eight
-# terricons, a track each: one with a step on has its terricon, a sounding one moves. PRESET opens the browser over
-# the page: every sound the track can play, engine after engine (ALGO's order), each one chosen plays at once, the
-# engine changing with it; the sequencer, the mixer and the other tracks as they were, nothing written. OCT+ shows the
-# engine's alone (round), OCT- puts the sound back as it was; it closes 3 s after the last turn, or with a page's
-# button or another track, keeping it.
+# HOME's terricons and the sounds' browser (0.27; terricons since 0.28, rings before; the browser by kinds since 1.14).
+# HOME opens on a ridge of eight terricons, a track each: one with a step on has its terricon, a sounding one moves.
+# PRESET opens the browser: the sounds the track can play, by kind, on the kind of the one playing: a synth track's BASS,
+# LEAD, PAD, PLUCK, KEYS, SYNTH, FX, a drum's KICK, SNARE, HAT, OPEN HAT, and MINE, the user's own (no tab to go to while
+# there are none). PRESET stays in its kind, OCT-/+ the next kind, each one chosen playing at once; the sequencer, the mixer
+# and the other tracks as they were, nothing written. HOME + SEQ puts back the sound it opened on; it closes 3 s after the
+# last turn, or with a page's button or another track, keeping the sound.
 #   tools/build.py terykons --host, then
 #   terykons/build/host/terykons_host terykons/tests/browser.txt terykons/build/host
 wait 600
@@ -24,48 +25,94 @@ wait 30
 tap SEQ
 wait 30
 expect terricons 1
-# PRESET: the browser, all engines; WAVESHAPE's next
+# PRESET: the browser on WAVESHAPE's kind, LEAD (21 sounds), the next one; no drums on a synth track: 147 in all
 turn PRESET 1
 wait 30
 expect browser 1
-expect browser_all 1
-expect browser_n 168
+expect browser_n 147
+expect browser_tab 1
+expect browser_shown 21
 expect engine 0
 expect preset 1
 said PRESET OLHYNKA
-shot browser-all.png
-# past WAVESHAPE's seven: FM's first, the engine changing with it
+shot browser-lead.png
+# past WAVESHAPE's seven: PHASE DIST's first, the engine changing with it, still a LEAD
 turn PRESET 6
 wait 30
-expect engine 1
+expect engine 17
 expect preset 0
-# OCT-: back as it was when it opened; no octave changed
+expect browser_tab 1
+# OCT+: the next kind, PAD, its first; no octave changed
+tap OCT+
+wait 30
+expect browser 1
+expect browser_tab 2
+expect octave 0
+expect engine 7
+expect preset 0
+said SOUNDS PAD
+# OCT-: back on LEAD, on the sound left there; once more: BASS, its first
 tap OCT-
 wait 30
+expect browser_tab 1
+expect engine 17
+expect preset 0
+tap OCT-
+wait 30
+expect browser_tab 0
+expect browser_shown 11
+expect engine 1
+expect preset 2
+# round, past MINE (none saved): FX
+tap OCT-
+wait 30
+expect browser_tab 6
+expect octave 0
+# HOME + SEQ: the sound it opened on
+press HOME
+wait 30
 expect browser 0
+tap SEQ
+wait 30
+release HOME
+wait 30
 expect engine 0
 expect preset 0
-expect octave 0
-said PRESET CANCEL
-# back from WAVESHAPE's first: the engine before (ANALOG)'s third; OCT+ its engine's alone, round
-turn PRESET -5
+said UNDO S1 SOUND
+# back from LEAD's first: round to its last, of CHIPTUNE
+turn PRESET -1
+wait 30
+expect browser_tab 1
+expect engine 23
+expect preset 71
+# EDIT + PRESET: the next kind, as OCT+; back
+press EDIT
+turn PRESET 1
+wait 30
+expect browser_tab 2
+turn PRESET -1
+wait 30
+expect browser_tab 1
+expect engine 23
+release EDIT
+wait 30
+expect browser 1
+# to ANALOG's third, by its kind, SYNTH
+turn PRESET 1
+tap OCT-
+tap OCT-
+tap OCT-
+wait 30
+expect browser_tab 5
+turn PRESET 2
 wait 30
 expect engine 2
 expect preset 2
-tap OCT+
-wait 30
-expect browser_all 0
-said PRESETS
-shot browser-engine.png
-turn PRESET 5
-wait 30
-expect engine 2
-expect preset 0
-# 3 s after the last turn it closes, the sound kept
+# 3 s after the last turn it closes, the sound kept; OCT is the octave's again
 wait 3100
 expect browser 0
 expect engine 2
-expect preset 0
+expect preset 2
 # the mixer and the steps stay as they are as the sound changes, playing; nothing written
 tap SEL
 wait 30

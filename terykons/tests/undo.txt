@@ -93,14 +93,22 @@ wait 30
 release HOME
 wait 30
 expect preset_edited 1
-# OCT- in the browser: the sound back as it opened, nothing to undo of it
+# (1.14) the browser still open, another kind's sound playing: HOME + SEQ closes it, the sound back as it opened
 turn PRESET 1
 wait 30
-expect undo_sound 1
-tap OCT-
+tap OCT+
 wait 30
-said PRESET CANCEL
-expect undo_sound 0
+expect undo_sound 1
+expect engine 7
+press HOME
+wait 30
+expect browser 0
+tap SEQ
+wait 30
+release HOME
+wait 30
+said UNDO S1 SOUND
+expect engine 0
 expect preset_edited 1
 # a take recorded live: its first note keeps the pattern (the sound's undo gone)
 turn PRESET 1

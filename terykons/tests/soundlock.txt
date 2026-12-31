@@ -36,8 +36,13 @@ said STEP 3 OLHYNKA
 expect sound_lock.3 1
 expect sound_lock_engine.3 0
 expect snd_ready 1
-# on into the next engine's: FM 2-OP's SVIATOHIRSK, heard while held (its engine in the header)
-turn PRESET 7
+# on into another kind (1.14: OCT+, PAD, PLUCK, KEYS): FM 2-OP's SVIATOHIRSK, heard while held (its engine in the header)
+tap OCT+
+tap OCT+
+tap OCT+
+wait 30
+expect browser_tab 4
+turn PRESET 1
 wait 30
 said STEP 3 SVIATOHIRSK
 expect sound_lock.3 1
@@ -65,28 +70,35 @@ wait 30
 expect snd 1
 wait 4000
 expect snd -1
-# OCT-: the step's sound as it was
+# HOME + SEQ, the step let go: its sound as it was (1.14; OCT- until then)
 key 4 down 100 0
 wait 30
 said STEP 3 LOCKS 1 SVIATOHIRSK
 turn PRESET 1
 wait 30
-said STEP 3 SHAKHTARSK
-expect sound_lock.3 2
-tap OCT-
+expect browser_tab 4
+expect sound_lock.3 3
+key 4 up
 wait 30
-said STEP SOUND CANCEL
 expect pb_step 0
+press HOME
+wait 30
+tap SEQ
+wait 30
+release HOME
+wait 30
 expect sound_lock.3 1
 expect sound_lock_engine.3 1
+key 4 down 100 0
+wait 30
 # OWN SOUND (the list's first): none, the track's own heard
-turn PRESET -16
+turn PRESET -2
 wait 30
 said STEP 3 OWN SOUND
 expect sound_lock.3 -1
 expect snd -1
 shot soundlock-own.png
-turn PRESET 16
+turn PRESET 2
 wait 30
 said STEP 3 SVIATOHIRSK
 expect sound_lock.3 1

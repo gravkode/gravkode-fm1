@@ -292,8 +292,12 @@ expect page 0
 turn PRESET 1
 wait 30
 expect browser 1
+expect browser_tab 1
 tap OCT-
 wait 30
-expect browser 0
+expect browser 1
+expect browser_tab 0
 expect page 0
 expect octave 0
+wait 3100
+expect browser 0

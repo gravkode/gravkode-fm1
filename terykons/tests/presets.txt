@@ -61,12 +61,20 @@ said PRESET SAVED
 tap SEQ
 wait 30
 # Browse back to factory and forward to the saved sound, then a different engine excludes that user slot.
-turn PRESET -4
+turn PRESET 1
 wait 30
-expect preset 3
-expect osc0 85
-turn PRESET 4
+expect browser_tab 7
+tap OCT+
 wait 30
+tap OCT+
+turn PRESET 2
+wait 30
+expect wave 0
+expect preset 2
+tap OCT-
+tap OCT-
+wait 30
+expect browser_tab 7
 expect preset 4
 expect osc0 27
 expect env0 20
@@ -74,24 +82,18 @@ turn ALGO 1
 wait 30
 expect wave 1
 expect preset -1
-turn PRESET 4
+# (1.14) FM's kind, of a sound of no preset: its engine's first (KEYS), the first step onto it; then on, past the engine's
+# last in that kind to the next engine's, and back
+turn PRESET 1
 wait 30
 expect wave 1
-expect preset 3
-# (0.27) the browser shows every engine's: on, the next engine's first; OCT+ its engine's alone, round: FM's first
-turn PRESET 4
-wait 30
-expect wave 4
 expect preset 0
-turn PRESET -4
+expect browser_tab 4
+turn PRESET -1
 wait 30
-expect wave 1
-expect preset 3
-tap OCT+
-wait 30
-expect browser_all 0
+expect browser_tab 4
 expect octave 0
-turn PRESET 4
+turn PRESET 1
 wait 30
 expect wave 1
 expect preset 0
@@ -107,8 +109,11 @@ expect preset_used0 1
 # (0.37: the factory sound browsed to brought its envelope as it comes; the user's brings its own back)
 expect env0 10
 turn ALGO -1
-turn PRESET -1
+turn PRESET 1
+tap OCT-
+tap OCT-
 wait 30
+expect browser_tab 7
 expect preset 4
 expect env0 20
 expect osc0 27
@@ -167,8 +172,14 @@ release SAVE
 wait 300
 expect preset_used48 1
 expect preset 52
-turn PRESET -1
 turn PRESET 1
+wait 30
+expect browser_tab 4
+tap OCT+
+wait 30
+expect browser_tab 0
+expect tune 50
+tap OCT-
 wait 30
 expect preset 52
 expect tune 43

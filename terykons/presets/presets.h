@@ -5,8 +5,9 @@
 #define PRESET_FACTORY 4u
 #define PRESET_TITLE 17u                 /* (0.27) a factory sound's name: up to 16 (a user's record keeps its 10;
                                           * 0.48: or a place's, up to 16 too) */
-enum { PRESET_CAT_SYNTH, PRESET_CAT_BASS, PRESET_CAT_LEAD, PRESET_CAT_PAD, PRESET_CAT_PLUCK, PRESET_CAT_KEYS,
-       PRESET_CAT_DRUM, PRESET_CAT_FX, PRESET_CAT_USER, PRESET_CATEGORIES };
+enum { PRESET_CAT_BASS, PRESET_CAT_LEAD, PRESET_CAT_PAD, PRESET_CAT_PLUCK, PRESET_CAT_KEYS, PRESET_CAT_SYNTH,
+       PRESET_CAT_FX, PRESET_CAT_USER, PRESET_CAT_DRUM, PRESET_CATEGORIES };   /* (1.14: in the browser's order, the
+                                          * first eight a synth track's tabs) */
 #define PRESET_USERS 64u
 #define PRESET_CLUB 69
 #define PRESET_OPEN 72
@@ -107,7 +108,7 @@ int preset_put(preset_bank_t *b, uint32_t slot, const preset_t *p);
 void presets_at(const uint8_t *three);   /* (1.10) where the factory banks lie, packed (three_packed.h THREE_BLOB); 0: none */
 int preset_get(const preset_bank_t *b, uint32_t engine, int drum, int id, preset_t *p);
 /* (0.27) a sound's whole name (a factory one's up to 16), 0 if there is none; its kind, for the browser (a user's:
- * USER), and the kinds' names */
+ * MINE), and the kinds' names */
 const char *preset_title(const preset_bank_t *b, uint32_t engine, int drum, int id);
 uint32_t preset_category(uint32_t engine, int id);
 uint32_t preset_places(void);              /* (0.48) the places a sound can be named after (places.h), A to Z */

@@ -26,6 +26,7 @@ static void draw_step_time(int32_t x, int32_t y, int32_t h, uint32_t t, uint32_t
 static void draw_grid(int32_t dy, uint32_t now)
 {
     const uint32_t page = ui.view_page;
+    cv_rect(24, GRID_Y + dy + SEQ_S_TRACKS * GRID_DY + 1, 214, 1, C_DIM);   /* (1.14) the synths over it, the drums under */
     for (uint32_t t = 0; t < SEQ_TRACKS; t++) {
         const seq_track_t *tr = &seq.pat.track[t];
         const int32_t y = GRID_Y + dy + (int32_t)t * GRID_DY + (t >= SEQ_S_TRACKS ? GRID_DRUMS : 0), sel = t == track_sel;
@@ -48,7 +49,11 @@ static void draw_grid(int32_t dy, uint32_t now)
                 c = muted ? C_DIM : mix565(C_BLACK, hue, (sel ? 150 : 90) + (int32_t)st->vel * (sel ? 106 : 120) / 127);
             if (at == (int32_t)s)            /* its step playing: lit; a note, flashing as it begins */
                 c = st->on ? mix565(c, C_WHITE, 64 + hit * 192 / 256) : RGB(70, 70, 82);
-            cv_rect(x, y, 12, CELL_H, c);
+            if (t < SEQ_S_TRACKS || st->on)
+                track_mark(t, x, y, 12, CELL_H, c);
+            else                             /* (1.14) a drum's are pads, one off a dot, the beat's larger */
+                cv_disc((float)x + 6.0f, (float)y + 6.5f, at == (int32_t)s ? 4.0f : i % 4u ? 2.2f : 3.0f,
+                        at == (int32_t)s ? RGB(120, 120, 132) : i % 4u ? RGB(44, 44, 52) : RGB(64, 64, 74));
             if (st->on && st->n > 1u)        /* a chord: a notch */
                 cv_rect(x + 9, y, 3, 3, sel ? sel_lo : RGB(20, 20, 25));
             if (st->on)                      /* (1.2) a ratchet: cut as often; MICRO: a mark to its left or right */

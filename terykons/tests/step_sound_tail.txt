@@ -35,12 +35,12 @@ release HOME
 wait 700
 expect pattern 0
 expect seq_step 15
-expect snd 1
+expect snd 17
 expect voices_held 1
 wait 120
 expect pattern 1
 expect voices_held 1
-expect snd 1
+expect snd 17
 wait 300
 expect voices_held 1
-expect snd 1
+expect snd 17

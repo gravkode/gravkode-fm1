@@ -112,7 +112,7 @@ expect trk_vel 40
 tap EDIT
 wait 30
 expect page 0
-turn ALGO 17
+turn ALGO 14
 wait 1600
 expect engine 18
 turn K3 -100
@@ -122,7 +122,7 @@ said PATCH SOLID BASS
 turn K3 50
 wait 30
 said PATCH CS 80
-turn ALGO -11
+turn ALGO -8
 wait 1600
 expect engine 8
 turn K3 -100

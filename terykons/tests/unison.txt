@@ -183,12 +183,14 @@ turn K3 -40
 wait 30
 expect chr.8 60
 expect preset_edited 1
-turn PRESET -4
+turn PRESET 1
+wait 30
+tap OCT+
 wait 30
 expect chr.6 0
 expect chr.7 0
 expect chr.8 0
-turn PRESET 4
+tap OCT-
 wait 30
 expect preset 4
 expect chr.6 1

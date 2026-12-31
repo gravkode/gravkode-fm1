@@ -115,9 +115,10 @@ const uint8_t* fm_bank(uint32_t engine) {
 const uint8_t order[] = {
   GRAV_ENGINE_VIRTUAL_ANALOG, GRAV_ENGINE_WAVESHAPING, GRAV_ENGINE_FM, GRAV_ENGINE_GRAIN, GRAV_ENGINE_ADDITIVE,
   GRAV_ENGINE_WAVETABLE, GRAV_ENGINE_CHORDS, GRAV_ENGINE_SPEECH, GRAV_ENGINE_SWARM, GRAV_ENGINE_NOISE,
-  GRAV_ENGINE_PARTICLE, GRAV_ENGINE_STRING, GRAV_ENGINE_MODAL, GRAV_ENGINE_BASS_DRUM, GRAV_ENGINE_SNARE_DRUM,
-  GRAV_ENGINE_HI_HAT, GRAV_ENGINE_VA_VCF, GRAV_ENGINE_PHASE_DISTORTION, GRAV_ENGINE_SIX_OP_1, GRAV_ENGINE_SIX_OP_2,
-  GRAV_ENGINE_SIX_OP_3, GRAV_ENGINE_WAVE_TERRAIN, GRAV_ENGINE_STRING_MACHINE, GRAV_ENGINE_CHIPTUNE,
+  GRAV_ENGINE_PARTICLE, GRAV_ENGINE_STRING, GRAV_ENGINE_MODAL, GRAV_ENGINE_VA_VCF, GRAV_ENGINE_PHASE_DISTORTION,
+  GRAV_ENGINE_SIX_OP_1, GRAV_ENGINE_SIX_OP_2, GRAV_ENGINE_SIX_OP_3, GRAV_ENGINE_WAVE_TERRAIN, GRAV_ENGINE_STRING_MACHINE, GRAV_ENGINE_CHIPTUNE,
+  // (1.14) not chosen on a synth track any more, D1..D4's; a pattern or a sound saved with one there plays on
+  GRAV_ENGINE_BASS_DRUM, GRAV_ENGINE_SNARE_DRUM, GRAV_ENGINE_HI_HAT,
 };
 static_assert(sizeof(order) == GRAV_ENGINE_COUNT, "each engine once in ALGO's order");
 
@@ -616,8 +617,9 @@ extern "C" uint32_t grav_engine_step(uint32_t engine, int32_t steps) {
   while (at < GRAV_ENGINE_COUNT && order[at] != engine) {
     ++at;
   }
-  at = (at + steps % GRAV_ENGINE_COUNT + GRAV_ENGINE_COUNT) % GRAV_ENGINE_COUNT;
-  return order[at];
+  const int32_t n = GRAV_ENGINE_SYNTHS;
+  if (at >= n) at = steps > 0 ? -1 : 0;    // (from a drum: on to the first, back to the last)
+  return order[((at + steps) % n + n) % n];
 }
 
 extern "C" uint32_t grav_plaits_ram_used(uint32_t voice) {

@@ -161,45 +161,6 @@ midi 80 3C 00
 wait 300
 turn ALGO 1
 wait 30
-expect wave 13
-said ALGO KICK
-expect engine_ram <16385
-# KICK
-midi 90 3C 64
-wait 10
-peakreset
-wait 600
-expect peak_db_min -45
-midi 80 3C 00
-wait 300
-turn ALGO 1
-wait 30
-expect wave 14
-said ALGO SNARE
-expect engine_ram <16385
-# SNARE
-midi 90 3C 64
-wait 10
-peakreset
-wait 600
-expect peak_db_min -45
-midi 80 3C 00
-wait 300
-turn ALGO 1
-wait 30
-expect wave 15
-said ALGO HI-HAT
-expect engine_ram <16385
-# HI-HAT
-midi 90 3C 64
-wait 10
-peakreset
-wait 600
-expect peak_db_min -45
-midi 80 3C 00
-wait 300
-turn ALGO 1
-wait 30
 expect wave 16
 said ALGO VA VCF
 expect engine_ram <16385
@@ -324,3 +285,50 @@ expect engine_ram <16385
 turn ALGO 1
 wait 30
 expect wave 2
+# (1.14) a drum on a synth track, as a pattern or the settings of a Terykons before may have: it plays; ALGO goes from it to
+# the first engine, or back to the last, and does not come to it again
+audition 0 13 0
+wait 30
+expect wave 13
+midi 90 3C 64
+wait 10
+peakreset
+wait 600
+expect peak_db_min -45
+midi 80 3C 00
+wait 300
+audition 0 14 0
+wait 30
+expect wave 14
+midi 90 3C 64
+wait 10
+peakreset
+wait 600
+expect peak_db_min -45
+midi 80 3C 00
+wait 300
+audition 0 15 0
+wait 30
+expect wave 15
+midi 90 3C 64
+wait 10
+peakreset
+wait 600
+expect peak_db_min -45
+midi 80 3C 00
+wait 300
+turn PRESET 1
+wait 30
+expect browser_n 147
+expect wave 2
+wait 3100
+audition 0 15 0
+wait 30
+turn ALGO 1
+wait 30
+expect wave 2
+audition 0 13 0
+wait 30
+turn ALGO -1
+wait 30
+expect wave 23

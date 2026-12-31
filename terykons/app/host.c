@@ -677,10 +677,12 @@ int app_expect(const char *what, int *got)
     else if (!strcmp(what, "live_dj")) *got = (int)perf.delta[PF_DJ];
     else if (!strcmp(what, "mute"))          /* the mixer: the tracks muted (a bit each), the sequencer's too */
         *got = set.mute | seq.mute << 8;
-    else if (!strcmp(what, "browser"))       /* the presets' browser: open; showing all; its sounds; edited */
+    else if (!strcmp(what, "browser"))       /* the presets' browser: open; its kind (tab), its sounds in all, in the kind; edited */
         *got = pb.open;
-    else if (!strcmp(what, "browser_all"))
-        *got = pb.all;
+    else if (!strcmp(what, "browser_tab"))
+        *got = pb.tab;
+    else if (!strcmp(what, "browser_shown"))
+        *got = pb.shown;
     else if (!strcmp(what, "browser_n"))
         *got = pb.n;
     else if (!strcmp(what, "preset_edited"))

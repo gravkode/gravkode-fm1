@@ -112,7 +112,7 @@ wait 40
 key 0 up
 wait 30
 expect sound_lock.17 2
-expect sound_lock_engine.17 4
+expect sound_lock_engine.17 23
 expect snd_ready 16
 listen
 key 0 down 100 0
@@ -120,8 +120,15 @@ wait 30
 turn PRESET 1
 wait 40
 said 16 SOUNDS A PATTERN
+expect browser_tab 1
+shot locks-full.png
+# (1.14) nor another kind's: the browser stays on this one
+tap OCT+
+wait 40
+expect browser_tab 1
+said 16 SOUNDS A PATTERN
 key 0 up
 wait 30
 expect sound_lock.17 2
-expect sound_lock_engine.17 4
+expect sound_lock_engine.17 23
 expect snd_ready 16

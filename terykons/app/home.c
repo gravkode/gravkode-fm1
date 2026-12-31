@@ -223,6 +223,27 @@ static uint16_t cv_get(int32_t x, int32_t y)
     return swap16(cv_px[(uint32_t)y * cv_w + (uint32_t)x]);
 }
 
+static void cv_disc(float cx, float cy, float r, uint16_t c)   /* (1.14) a disc, its edge smooth */
+{
+    for (int32_t y = (int32_t)(cy - r) - 1; y <= (int32_t)(cy + r) + 1; y++)
+        for (int32_t x = (int32_t)(cx - r) - 1; x <= (int32_t)(cx + r) + 1; x++) {
+            const float dx = (float)x + 0.5f - cx, dy = (float)y + 0.5f - cy;
+            const int32_t a = clamp((int32_t)((r + 0.5f - fm_sqrtf(dx * dx + dy * dy)) * 256.0f), 0, 256);
+            if (a)
+                cv_pset(x, y, mix565(cv_get(x, y), c, a));
+        }
+}
+
+/* (1.14) a track's mark, w by h at (x, y): a synth's a box, a drum's a disc h across in its middle. The two kinds told
+ * apart by their shape wherever a track is shown: the badge, the track's card, SEQ's grid */
+static void track_mark(uint32_t t, int32_t x, int32_t y, int32_t w, int32_t h, uint16_t c)
+{
+    if (SYNTH_IS_DRUM(t))
+        cv_disc((float)x + (float)w * 0.5f, (float)y + (float)h * 0.5f, (float)h * 0.5f, c);
+    else
+        cv_rect(x, y, w, h, c);
+}
+
 /* a cloud, soft and see-through: eleven puffs of different sizes, each densest in its middle, thinning to its
  * edge; the sky shows through it (three quarters of it white at most), its top bright, its underside a little greyer
  * and bluer, as a lit cloud's. (x0, y0): its first puff's middle; sc its size; n its shape (each cloud its own) */

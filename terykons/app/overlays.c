@@ -124,82 +124,75 @@ static void draw_preset_slots(void)
     cv_text(10, 128, &FONT_T, "SELECT NAME  OCT-/+ PAGE  KEY SAVE", C_GRAY);
 }
 
-/* the presets' browser, over the page: PRESETS and what it shows (ALL ENGINES, or the engine's); five rows, the
- * one playing framed: its engine's icon, its name, its kind; at the foot what OCT+ and OCT- do */
+/* (1.14) the sounds' browser, the page and its foot its own: the kinds as tabs (none of one: dim), the sound playing large
+ * in the middle, its engine's icon and name, two before it and two after; under them what PRESET, OCT-/+ and HOME + SEQ
+ * do. (0.27..1.13: a frame over the page, every engine's sounds in one list) */
 static void draw_preset_browser(void)
 {
-    char t[40];
-    int32_t shown = 0, at = 0, top;
-    cv_rect(4, 20, 232, 122, C_LINE);
-    cv_rect(5, 21, 230, 120, C_BLACK);
-    if (pb.step) {                           /* a step's sound: STEP 3 (+ the others held) */
-        uint8_t st[SEQ_PAGE];
-        const uint32_t h = steps_held(st);
-        t[0] = 0;
-        if (h && st[0] == SEQ_STEP_ALL)      /* (0.63: SEQ held, the pattern's sound of the track; "STEP 256") */
-            text_cat(t, "ALL STEPS");
-        else {
-            text_num(t, "STEP ", h ? st[0] + 1 : 0);
-            if (h > 1u) {
-                text_num(t, " +", (int32_t)h - 1);
-            }
-        }
-        text_cat(t, " SOUND");
-        cv_text(12, 24, &FONT_XS, t, C_HI);
+    const uint32_t drum = SYNTH_IS_DRUM(pb.track), n = pb_tabs();
+    uint32_t has = 0;
+    int32_t x = 4, w = 232, k = 0;
+    cv_rect(0, 0, 240, 144, C_BLACK);
+    pb.shown = 0;
+    for (int32_t i = 0; i < pb.n; i++) {
+        if (pb.list[i] != PB_OWN)
+            has |= 1u << pb_tab(i);
+        if (i == pb.sel)
+            pb.at = pb.shown;
+        pb.shown = (uint8_t)(pb.shown + pb_shown(i));
     }
-    t[0] = 0;
-    if (pb.step)
-        text_cat(t, pb.all || pb.list[pb.sel] == PB_OWN ? "ALL" : "ENGINE");
-    else {
-        text_cat(t, pb.all ? "ALL  " : "ONLY  ");
-        text_cat(t, grav_engine_name(pb_engine(pb.sel)));
+    for (uint32_t i = 0; i < n; i++)
+        w -= text_w(&FONT_XS, pb_tab_name(i));
+    w /= (int32_t)n;                         /* (the room about each name) */
+    for (uint32_t i = 0; i < n; i++) {
+        const int32_t tw = text_w(&FONT_XS, pb_tab_name(i)) + w;
+        if (i == pb.tab)
+            cv_rect(x, 0, tw - 1, 16, C_HI);
+        cv_text(x + w / 2, 0, &FONT_XS, pb_tab_name(i), i == pb.tab ? C_BLACK : has >> i & 1u ? C_GRAY : C_DIM);
+        x += tw;
     }
-    cv_text(228 - text_w(&FONT_T, t), 26, &FONT_T, t, C_GRAY);
-    for (int32_t i = 0; i < pb.n; i++)       /* the one playing's place among those shown */
-        if (pb_shown(i)) {
-            if (i == pb.sel)
-                at = shown;
-            shown++;
-        }
-    if (!pb.step) {
-        int_text(at+1, t);
-        text_num(t, "/", shown);
-        cv_text(12, 24, &FONT_XS, t, C_HI);
-    }
-    cv_rect(9, 38, 222, 1, C_LINE);
-    cv_rect(9 + at * 214 / (shown > 1 ? shown-1 : 1), 37, 8, 2, C_HI);
-    top = clamp(at - (int32_t)PB_ROWS / 2, 0, shown > (int32_t)PB_ROWS ? shown - (int32_t)PB_ROWS : 0);
-    for (int32_t i = 0, k = 0; i < pb.n && k < top + (int32_t)PB_ROWS; i++) {
+    cv_rect(4, 16, 232, 1, C_HI);
+    for (int32_t i = 0; i < pb.n; i++) {
         if (!pb_shown(i))
             continue;
-        if (k++ < top)
+        const int32_t to = k++ - pb.at, sel = !to, y = to > 0 ? 72 + to * 20 : 60 + to * 20, own = pb.list[i] == PB_OWN;
+        if (to < -2 || to > 2)
             continue;
-        const int32_t y = 42 + (k - 1 - top) * 17, sel = i == pb.sel, own = pb.list[i] == PB_OWN;
         const uint32_t e = own ? *track_engine(pb.track) : pb_engine(i);
-        const int id = pb_id(i);
-        const char *name = own ? "OWN SOUND" : preset_title(&user_presets, e, SYNTH_IS_DRUM(pb.track), id);
+        const int id = own ? 0 : pb_id(i);
+        const char *name = own ? "OWN SOUND" : preset_title(&user_presets, e, (int)drum, id);
+        const char *bank = own ? preset_label(pb.track) : id < PRESET_CLUB ? "" :   /* (a bank's: its letter as a word) */
+                           (id - PRESET_CLUB) % 3 == 0 ? "CLUB" : (id - PRESET_CLUB) % 3 == 1 ? "WARM" : "INDUSTRIAL";
+        if (!name)
+            continue;
+        if (id >= PRESET_CLUB)
+            name += 2;
         icon_t ic;
-        if (sel) {
-            cv_rect(8, y - 1, 224, 17, C_HI);
-            cv_rect(11, y, 220, 15, mix565(C_BLACK, C_HI, 36));
-        }
         memset(&ic, 0, sizeof ic);           /* its engine's icon, small and still */
-        ic.x = 12; ic.y = y + 2; ic.w = 18; ic.h = 11; ic.small = 1;
+        ic.x = 9; ic.y = y + (sel ? 10 : 5); ic.w = 18; ic.h = 11; ic.small = 1;
         ic.k[0] = ic.k[1] = ic.k[2] = 0.5f;
         icon_draw(e, &ic);
-        cv_text(36, y - 1, &FONT_S, name ? name : "", sel ? C_WHITE : C_GRAY);
-        const char *cat = own ? preset_label(pb.track) :
-            id >= PRESET_CLUB && SYNTH_IS_DRUM(pb.track) && (e == GRAV_ENGINE_HI_HAT || e == GRAV_ENGINE_RING_HAT) ?
-            (id >= PRESET_OPEN ? "OPEN" : "CLOSED") : PRESET_CATEGORY[preset_category(e, id)];   /* (0.51: the
-                                                                     * track's own: its preset) */
-        cv_text(226 - text_w(&FONT_T, cat), y + 2, &FONT_T, cat, sel ? C_HI : C_DIM);
+        if (sel)                             /* the one playing: on C_HI, the icon dark on it */
+            for (int32_t v = y; v < y + 31; v++)
+                for (int32_t u = 4; u < 234; u++) {
+                    const uint32_t c = cv_get(u, v);
+                    cv_pset(u, v, mix565(C_HI, C_BLACK, clamp((int32_t)((c >> 8 & 0xF8u) + (c >> 3 & 0xFCu) + (c << 3 & 0xF8u)), 0, 256)));
+                }
+        const char *const en = grav_engine_name(e);
+        const int32_t we = text_w(&FONT_T, en), wb = text_w(&FONT_T, bank);
+        const felucca_font_t *const f = !sel ? &FONT_S : text_w(&FONT_M, name) > 190 - (we > wb ? we : wb) ? &FONT_B : &FONT_M;
+        cv_text(32, y + (sel ? f == &FONT_M ? 3 : 7 : 2), f, name, sel ? C_BLACK : C_GRAY);
+        if (sel)
+            cv_text(229 - we, y + 3, &FONT_T, en, C_BLACK);
+        cv_text(229 - wb, y + (sel ? 15 : 4), &FONT_T, bank, sel ? C_BLACK : C_DIM);
     }
-    cv_text(12, 128, &FONT_T, pb.step ? "OCT+ ALL / ENGINE    OCT- CANCEL" :
-            "EDIT+PRESET JUMP   OCT+ MODE   OCT- BACK", C_GRAY);
+    cv_rect(236, 20, 2, 112, C_LINE);
+    cv_rect(236, 20 + pb.at * 92 / (pb.shown > 1u ? pb.shown - 1 : 1), 2, 20, C_HI);
 }
 
-/* (1.13) FONT_L's text at (x, y) twice its size, the pixels between two of its own between their alphas, the edges sharp
- * again. Read from the face as it is stored (font_trim: a glyph's left, top and rows, then those rows, two a byte) */
+/* (1.13) FONT_L's text at (x, y) half as large again (1.14; twice, until then), the pixels between its own between their
+ * alphas, the edges sharp again. Read from the face as it is stored (font_trim: a glyph's left, top and rows, then those
+ * rows, two a byte) */
 static uint32_t big_alpha(const uint8_t *g, int32_t w, int32_t u, int32_t v)
 {
     if (u < 0 || v < 0 || u >= w || v >= g[2])
@@ -213,17 +206,18 @@ static void big_text(int32_t x, int32_t y, const char *s, uint16_t c)
     for (; *s; s++) {
         const uint32_t i = glyph(&FONT_L, (uint8_t)*s);
         const uint8_t *const g = FONT_L.data + FONT_L.off[i];
-        const int32_t w = FONT_L.bw[i], x0 = x + 2 * (g[0] - FONT_L.pad), y0 = y + 2 * g[1];
-        for (int32_t j = -1; j <= 2 * g[2]; j++)
-            for (int32_t k = -1; k <= 2 * w; k++) {
-                const int32_t u = k >> 1, v = j >> 1, du = k & 1 ? 1 : -1, dv = j & 1 ? 1 : -1;
-                const int32_t a = (int32_t)(9u * big_alpha(g, w, u, v) + 3u * big_alpha(g, w, u + du, v) +
-                                            3u * big_alpha(g, w, u, v + dv) + big_alpha(g, w, u + du, v + dv));   /* 0..240 */
-                const int32_t to = clamp(2 * a - 112, 0, 256);
+        const int32_t w = FONT_L.bw[i], x0 = x + 3 * (g[0] - FONT_L.pad) / 2, y0 = y + 3 * g[1] / 2;
+        for (int32_t j = -1; j <= 3 * g[2] / 2; j++)
+            for (int32_t k = -1; k <= 3 * w / 2; k++) {
+                const int32_t p = (2 * k + 1) * 256 / 6 - 64, q = (2 * j + 1) * 256 / 6 - 64;   /* (in 128ths) */
+                const int32_t u = p >> 7, v = q >> 7, fu = p & 127, fv = q & 127;
+                const int32_t a = ((int32_t)(big_alpha(g, w, u, v) * (uint32_t)(128 - fu) + big_alpha(g, w, u + 1, v) * (uint32_t)fu) * (128 - fv) +
+                                   (int32_t)(big_alpha(g, w, u, v + 1) * (uint32_t)(128 - fu) + big_alpha(g, w, u + 1, v + 1) * (uint32_t)fu) * fv) >> 10;
+                const int32_t to = clamp(2 * a - 112, 0, 256);   /* (a: 0..240) */
                 if (to)
                     cv_pset(x0 + k, y0 + j, mix565(cv_get(x0 + k, y0 + j), c, to));
             }
-        x += 2 * FONT_L.adv[i];
+        x += 3 * FONT_L.adv[i] / 2;
     }
 }
 
@@ -231,8 +225,13 @@ static void big_text(int32_t x, int32_t y, const char *s, uint16_t c)
 static void draw_card_steps(int32_t y)
 {
     const int32_t rows = ((int32_t)TRK.length + 15) / 16, h = rows == 1 ? 12 : (20 - 2 * rows) / rows;
-    for (int32_t i = 0; i < (int32_t)TRK.length; i++)
-        cv_rect(8 + (i & 15) * 13 + (i >> 2 & 3) * 6, y + (i >> 4) * (h + 2), 11, h, TRK.step[i].on ? C_HI : C_LINE);
+    for (int32_t i = 0; i < (int32_t)TRK.length; i++) {
+        const int32_t x = 8 + (i & 15) * 13 + (i >> 2 & 3) * 6, y1 = y + (i >> 4) * (h + 2);
+        if (SYNTH_IS_DRUM(track_sel) && !TRK.step[i].on)
+            cv_disc((float)x + 5.5f, (float)y1 + (float)h * 0.5f, 1.8f, C_DIM);
+        else
+            track_mark(track_sel, x, y1, 11, h, TRK.step[i].on ? C_HI : C_LINE);
+    }
 }
 
 /* SELECT turned: the track for a moment, over the whole page (1.13; a table of the eight until 1.12): the eight in a row, the
@@ -243,18 +242,27 @@ static void draw_tracks(void)
     const uint32_t tr = track_sel;
     const char *const e = grav_engine_name(*track_engine(tr));
     char t[8];
+    const int drum = SYNTH_IS_DRUM(tr);
+    cv_text(8, -2, &FONT_T, "SYNTHS", drum ? C_GRAY : C_HI);   /* (1.14) the two kinds: boxes, discs */
+    cv_text(128, -2, &FONT_T, "DRUMS", drum ? C_HI : C_GRAY);
     for (uint32_t k = 0; k < SYNTH_TRACKS; k++) {
-        const int32_t x = 6 + (int32_t)k * 28 + (k >= SYNTH_S_TRACKS ? 6 : 0);
+        const int32_t d = SYNTH_IS_DRUM(k), x = 8 + (int32_t)k * 27 + 12 * d;
         const int sel = k == tr;
-        if (sel)
-            cv_rect(x, 4, 26, 20, C_HI);
-        cv_text(x + 13 - text_w(&FONT_S, TRACK_NAME[k]) / 2, 6, &FONT_S, TRACK_NAME[k],
+        const felucca_font_t *const f = d ? &FONT_XS : &FONT_S;
+        track_mark(k, x, 11 - d, 24, 21 + 2 * d, sel ? C_HI : C_DIM);
+        if (!sel)
+            track_mark(k, x + 1, 12 - d, 22, 19 + 2 * d, C_BLACK);
+        cv_text(x + 12 - text_w(f, TRACK_NAME[k]) / 2, 13 + d, f, TRACK_NAME[k],
                 sel ? C_BLACK : seq.mute >> k & 1u ? C_DIM : C_GRAY);
         if (track_used(k))
-            cv_rect(x + 9, 26, 8, 2, sel ? C_HI : C_GRAY);
+            cv_rect(x + 8, 34, 8, 2, sel ? C_HI : C_GRAY);
     }
-    cv_rect(6, 33, 228, 1, C_LINE);
-    big_text(8, 34, TRACK_NAME[tr], C_HI);
+    cv_rect(6, 37, 228, 1, C_LINE);
+    track_mark(tr, 8, 41, 72, 50, C_HI);
+    if (drum)
+        cv_text(44 - text_w(&FONT_L, TRACK_NAME[tr]) / 2, 50, &FONT_L, TRACK_NAME[tr], C_BLACK);
+    else
+        big_text(44 - text_w(&FONT_L, TRACK_NAME[tr]) * 3 / 4, 42, TRACK_NAME[tr], C_BLACK);
     live_area(88, 40, 90, 50);
     const char *const state = track_state(tr);
     const int32_t load = ui.cpu ? (int32_t)(grav_track_load[tr] + 0.5f) : 0;
@@ -329,7 +337,7 @@ static void draw_splash(void)
         char t[12];
         const int drum = SYNTH_IS_DRUM(track_sel);
         int_text((int32_t)grav_engine_rank(drum, e) + 1, t);
-        text_num(t, " / ", drum ? 6 : GRAV_ENGINE_COUNT);
+        text_num(t, " / ", drum ? 6 : GRAV_ENGINE_SYNTHS);
         cv_text(228 - text_w(&FONT_XS, t), 24, &FONT_XS, t, C_GRAY);
     }
     {                                        /* (0.62) its cost, five bars: a guide to how heavy it is. (0.63: left

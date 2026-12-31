@@ -61,14 +61,18 @@ wait 30
 turn K1 -30
 wait 30
 expect env0 10
-turn PRESET -1
-wait 30
 turn PRESET 1
+wait 30
+tap OCT+
+wait 30
+tap OCT-
 wait 30
 expect env0 40
 expect mod1 25
 # a factory sound: the envelope and LFO as they come
-turn PRESET -5
+tap OCT+
+wait 30
+tap OCT+
 wait 30
 expect env0 10
 expect mod1 0

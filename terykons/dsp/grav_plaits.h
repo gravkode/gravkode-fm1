@@ -36,6 +36,7 @@ enum {                                   /* the engines, by the settings' engine
     GRAV_ENGINE_STRING_MACHINE,
     GRAV_ENGINE_CHIPTUNE,
     GRAV_ENGINE_COUNT,                   /* the 24 engines of Plaits' any voice takes */
+    GRAV_ENGINE_SYNTHS = GRAV_ENGINE_COUNT - 3,   /* (1.14) those ALGO and the browser offer on S1..S4: no drums */
     GRAV_ENGINE_SYN_KICK = GRAV_ENGINE_COUNT,   /* 0.19: a drum voice's alone, Plaits' second models (its AUX out) */
     GRAV_ENGINE_SYN_SNARE,
     GRAV_ENGINE_RING_HAT,

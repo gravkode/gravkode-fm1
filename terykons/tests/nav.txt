@@ -145,7 +145,7 @@ wait 30
 expect step_mode 0
 expect led.SEQ 0
 # A quick FM view and the full DX controls on demand.
-turn ALGO 18
+turn ALGO 15
 wait 1700
 expect sound_pages 9
 tap EDIT

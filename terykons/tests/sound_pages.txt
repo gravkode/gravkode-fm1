@@ -106,7 +106,7 @@ expect param0 52
 expect param1 80
 expect param2 25
 # ALGO clears engine-specific overrides, retains track output settings.
-turn ALGO 18
+turn ALGO 15
 wait 1700
 expect wave 19
 expect fm_custom 0
@@ -287,7 +287,7 @@ wait 30
 expect fm_custom 0
 expect preset 5
 expect preset_edited 1
-# (0.27) changed, its preset kept and marked *: the browser back and forth loads it again
+# (0.27) changed, its preset kept and marked *: the browser back (to the other of the user's) and forth loads it again
 turn PRESET -1
 wait 30
 turn PRESET 1
@@ -303,7 +303,13 @@ expect wave 19
 expect fm_custom 0
 expect preset_used0 1
 expect preset_used1 1
-turn PRESET -1
+turn PRESET 1
+wait 30
+tap OCT+
+tap OCT+
+tap OCT+
+wait 30
+turn PRESET 1
 wait 30
 expect fm_custom 1
 soundpage 2

@@ -36,15 +36,19 @@ turn PRESET 1
 release EDIT
 wait 100
 expect browser 1
+expect browser_tab 2
 expect preset 0
-expect engine 1
+expect engine 7
 shot jump.png
 press EDIT
 turn PRESET -1
 release EDIT
 wait 100
+expect browser_tab 1
 expect wave 0
-tap OCT-
+press HOME
+tap SEQ
+release HOME
 wait 120
 expect browser 0
 expect wave 0
@@ -52,14 +56,16 @@ expect env0 35
 turn PRESET 1
 tap OCT+
 wait 100
-expect browser_all 0
+expect browser_tab 2
 press EDIT
 turn PRESET -1
 turn PRESET 1
 release EDIT
 wait 100
-expect engine 0
-expect browser_all 0
-tap OCT-
+expect browser_tab 2
+expect browser 1
+press HOME
+tap SEQ
+release HOME
 wait 120
 expect env0 35
