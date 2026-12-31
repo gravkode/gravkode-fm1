@@ -81,7 +81,7 @@ It helps to know how this is counted. On a step without a lock the knob starts f
 Notes from an outside keyboard are recorded just like those played on the FM-1. Which channel goes to which track is told in the chapter on [MIDI](#midi).
 
 ::: limits What recording does not do
-- It does not keep your distance from the grid: `MICRO` is set by hand.
+- It does not keep your distance from the grid while `QUANTIZE` is `ON`. For that, [turn it `OFF`](#recording-quantize).
 - It does not record the arpeggiator's notes, only the keys you held.
 - It does not record changes of pattern. [Recording a song](#song-recording) does that.
 :::
