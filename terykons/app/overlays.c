@@ -280,8 +280,10 @@ static void draw_tracks(void)
     cv_text(232 - text_w(&FONT_XS, v), 40, &FONT_XS, v, C_GRAY);
     cv_text(232 - text_w(&FONT_XS, t), 56, &FONT_XS, t, load >= 25 ? C_RED : C_GRAY);
     cv_text(232 - text_w(&FONT_XS, state), 72, &FONT_XS, state, state[0] == 'S' ? C_HI : C_RED);
-    const int wide = text_w(&FONT_M, e) > 140;   /* (a long engine's name: room for the preset's) */
-    cv_text(8, wide ? 101 : 95, wide ? &FONT_B : &FONT_M, e, C_WHITE);
+    /* (a long engine's name smaller: a synth's from the box's edge, room for the preset's; a drum's under its disc's middle) */
+    const int wide = text_w(&FONT_M, e) > (drum ? 80 : 140);
+    const felucca_font_t *const f = wide ? &FONT_B : &FONT_M;
+    cv_text(drum ? 44 - text_w(f, e) / 2 : 8, wide ? 101 : 95, f, e, C_WHITE);
     if (preset_id[tr] != PRESET_CUSTOM) {
         const char *const p = preset_label(tr);
         const int32_t w = text_w(&FONT_XS, p);
