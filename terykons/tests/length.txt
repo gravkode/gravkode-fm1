@@ -1,0 +1,82 @@
+# (1.14) K3 LENGTH: to 16 a step a detent, then 32 and 64 at once, and back; a length between (SEQ held and a white key, or a
+# pattern saved with one) kept until the knob turns, then the next of them; its ends hold.
+#   tools/build.py terykons --host, then
+#   terykons/build/host/terykons_host terykons/tests/length.txt terykons/build/host
+wait 600
+listen
+tap SEQ
+wait 60
+expect seq_length 16
+turn K3 1
+wait 30
+said LENGTH 32
+expect seq_length 32
+shot length-32.png
+turn K3 1
+wait 30
+said LENGTH 64
+expect seq_length 64
+turn K3 1
+wait 30
+expect seq_length 64
+turn K3 -1
+wait 30
+expect seq_length 32
+turn K3 -1
+wait 30
+expect seq_length 16
+turn K3 -1
+wait 30
+said LENGTH 15
+expect seq_length 15
+turn K3 -3
+wait 30
+expect seq_length 12
+turn K3 4
+wait 30
+expect seq_length 16
+# several detents in one frame: each one counted
+turn K3 -2
+wait 30
+turn K3 4
+wait 30
+expect seq_length 64
+turn K3 -20
+wait 30
+expect seq_length 1
+turn K3 15
+wait 30
+expect seq_length 16
+# another by SEQ and a white key: page 2's eighth, 24; the knob on to 32, or down to 16
+turn K3 1
+wait 30
+tap OCT+
+wait 30
+press SEQ
+wait 30
+key 12 down 100 0
+wait 30
+key 12 up
+release SEQ
+wait 30
+said LENGTH 24
+expect seq_length 24
+turn K3 1
+wait 30
+expect seq_length 32
+press SEQ
+wait 30
+key 12 down 100 0
+wait 30
+key 12 up
+release SEQ
+wait 30
+expect seq_length 24
+turn K3 -1
+wait 30
+expect seq_length 16
+# only the selected track's
+turn SELECT 1
+wait 60
+expect track 1
+expect seq_length 16

@@ -681,8 +681,11 @@ static void seq_turn(uint32_t index, int32_t e)
     } else if (ui.seq_down)                  /* (0.77) SEQ held: the track doubled or halved (0.62..0.76: its SPEED,
                                               * K4's since 0.70) */
         length_double(e);
-    else {
-        length_set((int32_t)TRK.length + e);
+    else {                                   /* (1.14) to 16 a step a detent, then 32 and 64 (any other: SEQ and a key) */
+        int32_t n = TRK.length;
+        for (; e; e += e < 0 ? 1 : -1)
+            n = e < 0 ? (n > 32 ? 32 : n > 16 ? 16 : n - 1) : n < 16 ? n + 1 : n < 32 ? 32 : 64;
+        length_set(n);
         int_text(TRK.length, t);
         app_say("LENGTH", t);
     }
