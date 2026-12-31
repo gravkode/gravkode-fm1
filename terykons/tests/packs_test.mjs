@@ -108,7 +108,7 @@ test("a new FM-1: into 7..14, the song with it, played, and all of it out again"
   ok("every pattern by its CRC-32", eq(now.slice(6, 14), a.patterns.map((x) => x.crc)), now.slice(6, 14));
   ok("nothing past them", !now[14] && !now[15] && eq(now.slice(16, 80), before.slice(16, 80)));
   ok("no settings written", !s.asked.some((x) => x.op >= OP.begin && x.file === 81));
-  await s.hands("wait 4000", "tap HOME", "tap HOME", "tap HOME", "expect page 39", `expect song_n ${a.song.rows.length}`, "tap PLAY", "wait 9000", "expect song_on 1", "expect seq_playing 1", "expect seq_skip 0");
+  await s.hands("wait 4000", "tap HOME", "tap HOME", "tap HOME", "expect page 38", `expect song_n ${a.song.rows.length}`, "tap PLAY", "wait 9000", "expect song_on 1", "expect seq_playing 1", "expect seq_skip 0");
   ok("playing: told so, and nothing begun", await refused(() => T.fm1.look(), "playing") === true);
   await s.hands("tap PLAY");
   const again = await T.plan(a);

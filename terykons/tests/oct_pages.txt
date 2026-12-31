@@ -109,34 +109,39 @@ wait 30
 expect page 4
 tap OCT-
 wait 30
-expect page 38
+expect page 37
 tap OCT-
 wait 30
-expect page 37
+expect page 36
 tap HOME
 wait 30
 tap FX
 wait 30
-expect page 37
+expect page 36
 tap OCT+
 tap OCT+
 wait 30
 expect page 4
-# FX held and OCT+: one page on, none more when let go
+# FX held and OCT (1.14): LIVE's, and FX's page as it was when let go
+press FX
+tap OCT-
+release FX
+wait 30
+expect page 4
+expect mute 61680
 press FX
 tap OCT+
 release FX
 wait 30
-expect page 5
-tap OCT-
-wait 30
+expect page 4
+expect mute 0
 # ARP's five; a drum track's two, RANDOM and EUCLID (1.11; until then RANDOM alone, and OCT the octave)
 tap ARP
 wait 30
 expect page 14
 tap OCT-
 wait 30
-expect page 43
+expect page 42
 tap OCT+
 wait 30
 expect page 14
@@ -146,16 +151,16 @@ turn SELECT 4
 wait 30
 tap ARP
 wait 30
-expect page 35
+expect page 34
 tap OCT+
 wait 30
-expect page 42
+expect page 41
 tap OCT+
 wait 30
-expect page 35
+expect page 34
 tap OCT-
 wait 30
-expect page 42
+expect page 41
 expect octave 0
 turn SELECT -4
 wait 30
@@ -204,10 +209,10 @@ tap HOME
 wait 30
 tap OCT+
 wait 30
-expect page 36
+expect page 35
 tap OCT+
 wait 30
-expect page 36
+expect page 35
 said SONG TAP HOME
 tap OCT-
 wait 30
@@ -215,13 +220,13 @@ expect page 16
 tap HOME
 tap HOME
 wait 30
-expect page 39
+expect page 38
 expect song_n 0
 tapkey 0 100
 wait 30
 tap OCT+
 wait 30
-expect page 39
+expect page 38
 expect song_n 2
 tap OCT-
 wait 30
@@ -267,18 +272,20 @@ expect page 13
 tap HOME
 wait 30
 expect step_mode 0
-# LIVE and MAP
+# LIVE (1.14: one page; OCT- the drums out, OCT+ all in)
 press HOME
 tap SEL
 release HOME
 wait 30
 expect page 33
-tap OCT+
-wait 30
-expect page 34
 tap OCT-
 wait 30
 expect page 33
+expect mute 61680
+tap OCT+
+wait 30
+expect page 33
+expect mute 0
 expect octave 0
 press HOME
 tap SEL

@@ -85,7 +85,6 @@ static struct {
     uint32_t key_pat;                    /* the keys pressed as patterns (let go as such) */
     uint32_t key_midi;                   /* the keys whose notes went out over MIDI (not to an arp: its notes go) */
     uint8_t logo;                        /* the logo at power-on still shown (until LOGO_MS, or a touch) */
-    uint8_t show, show_clear;            /* the show on; it ended (the screen cleared, the page drawn again) */
     uint32_t idle_at;                    /* the last button pressed, knob turned or key played */
     uint32_t arp_sig, arp_at;            /* the ARP page: what its ladder showed, when it last changed; */
     uint8_t arp_band;                    /* its band's (held, HOLD) */
@@ -109,7 +108,9 @@ static struct {
     uint32_t sel_at;                     /* when it went down */
     uint32_t lit_btn, mid_btn;           /* the buttons lit, half lit, as lights() left them (the tests') */
     uint8_t page_down, page_moved;       /* GLO, FX or ARP held (its button + 1; 0 none); its page opened as it
-                                          * went down or SELECT turned meanwhile (let go: no next page) */
+                                          * went down, SELECT turned or LIVE called meanwhile (let go: no next page) */
+    uint8_t perf_held, perf_from;        /* (1.14) LIVE called for as long as FX is held; the page under it */
+    uint32_t fx_at;                      /* when FX went down */
     uint8_t curve_dirty;
     uint16_t peak_hold[SYNTH_TRACKS];
     uint32_t peak_at[SYNTH_TRACKS];

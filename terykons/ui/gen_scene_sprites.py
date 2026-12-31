@@ -7,7 +7,7 @@
 Each picture: 15 colours at most (RGB565) and see-through (index 0), two pixels a byte, the left one in the high
 nibble, each row starting on a byte. The big headframe's sheaves are left out (see-through): the scene draws them,
 turning in time. The pictures were drawn from fal.ai generations (docs/brand/explore/gen.py hf-classic, wh-house) and
-shrunk to the screen (2026-12-18)."""
+shrunk to the screen (2026-12-18); LIVE's ore cart was drawn by a program, large, and shrunk (2026-12-31)."""
 
 import pathlib
 from PIL import Image
@@ -21,6 +21,7 @@ SPRITES = [
     ('HEADFRAME', 'headframe-classic.png', [(20, 15, 7), (27, 39, 7)]),
     ('HEADFRAME_SMALL', 'headframe-small.png', []),
     ('WINDING_HOUSE', 'winding-house.png', []),
+    ('CART', 'cart.png', []),                # LIVE's
 ]
 
 

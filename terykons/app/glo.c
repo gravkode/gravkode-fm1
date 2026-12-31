@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MPL-2.0
  * Copyright (C) 2026 Charles Vestal */
-/* GLO's pages turned: VOICES, VELOCITY, METRONOME; SCREEN's THEME, SKY, SHOW; USB; MIDI's channels, IN and CLOCK.
+/* GLO's pages turned: VOICES, VELOCITY, METRONOME; SCREEN's THEME, SKY; USB; MIDI's channels, IN and CLOCK.
  * (A part of app.c, included there in its order: one unit with the parts before it.) */
 
 /* GLO's knobs: K1 VOICES (OFF, MONO, 2, 3, 4), K2 VELOCITY (right: on, the keys' own; left: off, fixed), K3
@@ -70,25 +70,6 @@ static void sky_turn(int32_t e)              /* SCREEN's K2: DAY, NIGHT, left to
         set_dirty = 1;
     }
     app_say("SKY", SKY_NAME[set.sky]);
-}
-
-/* SCREEN's K3: SHOW, OFF to 2 MIN, a step a turn */
-static void show_turn(int32_t e)
-{
-    const uint8_t v = (uint8_t)clamp((int32_t)set.show + (e > 0 ? 1 : -1), SHOW_OFF, SHOW_N - 1);
-    if (v != set.show) {
-        set.show = v;
-        set_dirty = 1;
-    }
-    app_say("SHOW", SHOW_NAME[set.show]);
-}
-
-/* the show ends (a button, a knob, or the sequencer stopped): the page again, the screen cleared first */
-static void show_end(void)
-{
-    ui.show = 0;
-    ui.show_clear = 1;
-    ui.redraw = 1;
 }
 
 static void theme_turn(int32_t e)

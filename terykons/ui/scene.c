@@ -123,21 +123,23 @@ static void sc_wheel(float cx, float cy, float r, float a, uint16_t c)   /* a sh
                 sc_set((int32_t)cx + x, (int32_t)cy + y, c);
 }
 
-/* the yellow ribbon through the night sky: the synths' level moves it */
-static void sc_ribbon(float n, uint32_t now, float lv)
+/* the yellow ribbon through the night sky, from row y0, bend rows of a rise, its ripples wave of HOME's: the synths'
+ * level moves it */
+static void sc_ribbon(uint32_t now, float y0, float bend, float wave)
 {
     const float time = (float)(now % 600000u);
+    const float lv = (ui.level[0] + ui.level[1] + ui.level[2] + ui.level[3]) * 0.25f;
     float py = 0.0f;
     for (int32_t x = 0; x < 240; x++) {
         const float fx = (float)x;
-        const float y = 48.0f - 18.0f * fm_sinf(fx / 240.0f * 3.1415927f * 1.3f + 0.4f) +
-                        (3.0f + 6.0f * lv) * fm_sinf(fx / 15.0f - time / 180.0f) * fm_sinf(fx / 240.0f * 3.1415927f);
+        const float y = y0 - bend * fm_sinf(fx / 240.0f * 3.1415927f * 1.3f + 0.4f) +
+                        wave * (3.0f + 6.0f * lv) * fm_sinf(fx / 15.0f - time / 180.0f) * fm_sinf(fx / 240.0f * 3.1415927f);
         if (x) {
             const int32_t a = (int32_t)(py < y ? py : y), b = (int32_t)(py < y ? y : py);
             for (int32_t yy = a; yy <= b; yy++)
-                sc_blend(x, yy, SC_LAMP, n * 0.95f);
-            sc_blend(x, a - 1, SC_LAMP, n * 0.25f);
-            sc_blend(x, b + 1, SC_LAMP, n * 0.25f);
+                sc_blend(x, yy, SC_LAMP, 0.95f);
+            sc_blend(x, a - 1, SC_LAMP, 0.25f);
+            sc_blend(x, b + 1, SC_LAMP, 0.25f);
         }
         py = y;
     }
@@ -404,7 +406,7 @@ static void scene_home(int32_t dy, uint32_t now)
     if (dy == 0) {
         draw_sky(SC_GROUND + 1, 0, now);
         if (n > 0.0f)
-            sc_ribbon(1.0f, now, (ui.level[0] + ui.level[1] + ui.level[2] + ui.level[3]) * 0.25f);
+            sc_ribbon(now, 48.0f, 18.0f, 1.0f);
         link_yield();                        /* (1.6: Link's packets meanwhile) */
         sc_works(n, now);
         link_yield();
@@ -510,24 +512,16 @@ static void sc_far_mine(int32_t hz, int32_t chx, int32_t x0, int32_t base, float
     }
 }
 
-/* the effect's pages (HALL, TAPE, ECHO): HOME's town across a pond, by night or by day as SKY has it. The sky
- * from the page's row top down to the horizon, its stars and moon (by day the sun and two clouds); on the horizon,
- * far off in the haze, the mine (a chimney, a headframe); the far bank under it, the drums' terricons on it, the
- * synths' in front on the shore, as HOME's, smaller, in their places, each growing as its track sounds, the tallest of
- * a row first. All of it mirrored in the water down to the row foot: darker the deeper, every other row darker still
- * (the water's lines), each row swayed sideways a little, and by sway px more (MOD, while the water moves); the
- * horizon flaring at each kick. The rings on the water: draw_lake. dy: the drawing's row less the page's */
-#define SL_BANK 7                            /* the far bank's rows, from the horizon to the water */
-static void scene_lake(int32_t top, int32_t shore, int32_t foot, int32_t dy, uint32_t now, float sway)
+/* the sky over a page's scene, from row top to the horizon hz (base: its drawing row); its moon, or by day its sun, at
+ * (lx, ly) */
+static void sc_sky(int32_t top, int32_t hz, int32_t lx, int32_t ly, int32_t base, uint32_t now)
 {
-    sc_dy = dy;
-    const float n = set.sky == SKY_DAY ? 0.0f : 1.0f, time = (float)(now % 600000u) * 0.001f;
-    const int32_t hz = shore - SL_BANK, base = hz + dy;   /* (the horizon's drawing row: sky_at's, the moon's, the
-                                                           * clouds') */
+    const int32_t dy = base - hz;
+    const float time = (float)(now % 600000u) * 0.001f;
     for (int32_t y = top; y < hz; y++)
         if (sc_row(y))
             cv_rect(0, y + dy, 240, 1, sky_at(y + dy, base));
-    if (n > 0.0f) {                          /* the stars, twinkling, the brighter flashing at each hi-hat; the moon */
+    if (set.sky != SKY_DAY) {                /* the stars, twinkling, the brighter flashing at each hi-hat; the moon */
         const float hat = sky_flare(LOOK_HAT, now, 90.0f);
         for (uint32_t i = 0; i < 26u; i++) {
             const uint32_t h = ic_hash(i * 977u + 31u);
@@ -543,10 +537,10 @@ static void scene_lake(int32_t top, int32_t shore, int32_t foot, int32_t dy, uin
             }
             cv_rect(x, y + dy, 1, 1, mix565(sky, star, (int32_t)(256.0f * tw * (bright ? 1.0f : 0.75f))));
         }
-        draw_moon(198, top + 24 + dy, base, time);
+        draw_moon(lx, ly + dy, base, time);
     } else {                                 /* the sun, flaring at each kick; two clouds drifting at the tempo's pace */
         const float kick = sky_flare(LOOK_KICK, now, 120.0f), speed = 3.0f * (float)seq_bpm(&seq) / 60.0f;
-        sky_light(198, top + 21 + dy, 8.0f + 1.5f * kick, 12.0f, RGB(255, 226, 110), RGB(255, 220, 90),
+        sky_light(lx, ly - 3 + dy, 8.0f + 1.5f * kick, 12.0f, RGB(255, 226, 110), RGB(255, 220, 90),
                   0.45f + 0.4f * kick, base, 0, 0, 0.0f);
         for (uint32_t c = 0; c < 2u; c++) {
             const float sc = c ? 0.42f : 0.55f;
@@ -555,6 +549,32 @@ static void scene_lake(int32_t top, int32_t shore, int32_t foot, int32_t dy, uin
             draw_cloud(pos - 40.0f, (float)(top + 17 + 8 * (int32_t)c + dy), sc, base, c);
         }
     }
+}
+
+static void sc_horizon(int32_t hz, float n, uint32_t now, float more)   /* the horizon, flaring at each kick */
+{
+    const float a = (0.3f + 0.55f * sky_flare(LOOK_KICK, now, 120.0f) + more) * (n * 0.9f + 0.1f);
+    const uint16_t glow = n > 0.0f ? RGB(255, 46, 147) : RGB(255, 200, 150);
+    if (sc_row(hz))
+        for (int32_t x = 0; x < 240; x++)
+            sc_blend(x, hz, glow, a);
+}
+
+/* the effect's pages (HALL, TAPE, ECHO): HOME's town across a pond, by night or by day as SKY has it. The sky
+ * from the page's row top down to the horizon, its stars and moon (by day the sun and two clouds); on the horizon,
+ * far off in the haze, the mine (a chimney, a headframe); the far bank under it, the drums' terricons on it, the
+ * synths' in front on the shore, as HOME's, smaller, in their places, each growing as its track sounds, the tallest of
+ * a row first. All of it mirrored in the water down to the row foot: darker the deeper, every other row darker still
+ * (the water's lines), each row swayed sideways a little, and by sway px more (MOD, while the water moves); the
+ * horizon flaring at each kick. The rings on the water: draw_lake. dy: the drawing's row less the page's */
+#define SL_BANK 7                            /* the far bank's rows, from the horizon to the water */
+static void scene_lake(int32_t top, int32_t shore, int32_t foot, int32_t dy, uint32_t now, float sway)
+{
+    sc_dy = dy;
+    const float n = set.sky == SKY_DAY ? 0.0f : 1.0f, time = (float)(now % 600000u) * 0.001f;
+    const int32_t hz = shore - SL_BANK, base = hz + dy;   /* (the horizon's drawing row: sky_at's, the moon's, the
+                                                           * clouds') */
+    sc_sky(top, hz, 198, top + 24, base, now);
     sc_turn_follow(now);
     link_yield();                            /* (1.6: Link's packets meanwhile) */
     sc_far_mine(hz, 54, 138, base, n);
@@ -573,13 +593,7 @@ static void scene_lake(int32_t top, int32_t shore, int32_t foot, int32_t dy, uin
                          : 0.72f * (28.0f + 16.0f * fm_minf(1.0f, amp[t] * 1.3f))) + 0.6f * (float)SC_VAR[t];
     }
     sc_heaps(hgt, 4.0f, hz + 3, shore, n);
-    {                                        /* the horizon, flaring at each kick */
-        const float kick = sky_flare(LOOK_KICK, now, 120.0f);
-        const uint16_t glow = n > 0.0f ? RGB(255, 46, 147) : RGB(255, 200, 150);
-        for (int32_t x = 0; x < 240; x++)
-            if (sc_row(hz))
-                sc_blend(x, hz, glow, (0.3f + 0.55f * kick) * (n * 0.9f + 0.1f));
-    }
+    sc_horizon(hz, n, now, 0.0f);
     {                                        /* the water: all of it mirrored */
         const uint16_t water = n > 0.0f ? RGB(3, 7, 20) : RGB(50, 82, 118);
         for (int32_t y = shore; y < foot; y++) {
@@ -600,4 +614,90 @@ static void scene_lake(int32_t top, int32_t shore, int32_t foot, int32_t dy, uin
             }
         }
     }
+}
+
+/* LIVE's (1.14): HOME's town again, from the mine's railway: the headframe and the chimney far off, the tracks'
+ * terricons (a muted one's grey), and in front of them the line, a sleeper a sixteenth of two bars, with an ore cart on
+ * it at x (in pixels). fire: 0..1, an effect held: the coal glows and the horizon with it; none, HOME's ribbon */
+#define SV_HZ 51
+#define SV_SHORE 62                          /* the terricons' feet */
+#define SV_RAIL 73
+#define SV_FOOT 76                           /* the scene's end */
+static void scene_live(uint32_t now, float cart, float fire)
+{
+    sc_dy = 0;                               /* (at the top of its canvas, whole) */
+    const float n = set.sky == SKY_DAY ? 0.0f : 1.0f, time = (float)(now % 600000u) * 0.001f;
+    const int32_t hz = SV_HZ;
+    sc_sky(0, hz, 214, 19, hz, now);
+    if (n > 0.0f && fire == 0.0f)
+        sc_ribbon(now, 20.0f, 9.0f, 0.667f);
+    sc_turn_follow(now);
+    link_yield();
+    sc_far_mine(hz, 186, 9, hz, n);
+    link_yield();
+    sc_motion(now);
+    for (int32_t y = hz; y < SV_RAIL - 6; y++) {   /* the plain */
+        const float t = fm_minf((float)(y - hz) / 20.0f, 1.0f);
+        cv_rect(0, y, 240, 1, sc_565(n > 0.0f ? sc_mix(sc_c(12, 18, 42), sc_c(6, 9, 22), t)
+                                              : sc_mix(sc_c(92, 104, 74), sc_c(56, 64, 48), t)));
+    }
+    sc_horizon(hz, n, now, 0.4f * fire);
+    float hgt[SEQ_TRACKS];
+    for (uint32_t t = 0; t < SEQ_TRACKS; t++) {
+        const float a = fm_minf(1.0f, sc_level[t] * 1.3f);
+        hgt[t] = (t < 4u ? 0.62f * (50.0f + 22.0f * a) : 0.66f * (28.0f + 16.0f * a)) + 0.55f * (float)SC_VAR[t];
+    }
+    sc_heaps(hgt, 4.0f, hz + 4, SV_SHORE + 3, n);
+    link_yield();
+    /* the line: its ballast, the sleepers' ends, a rail lit along its head */
+    for (int32_t y = SV_RAIL - 8; y < SV_FOOT; y++)
+        for (int32_t x = 0; x < 240; x++) {
+            const uint32_t h = ic_hash((uint32_t)(x / 2) * 131u + (uint32_t)y * 977u);
+            const float down = (float)(y - (SV_RAIL - 8));
+            if (down < (float)(ic_hash((uint32_t)(x / 3) * 71u) & 3u) * 0.7f)   /* (its edge, uneven) */
+                continue;
+            const sc_rgb p = sc_mul(sc_mix(sc_c(96, 84, 82), sc_c(46, 40, 44), down * 0.1f), 0.55f + (float)(h & 255u) * 0.00275f);
+            sc_set(x, y, sc_565(n > 0.0f ? sc_night(p) : p));
+        }
+    for (int32_t x = 2; x < 240; x += 7) {
+        const sc_rgb w = n > 0.0f ? sc_night(sc_c(122, 78, 50)) : sc_c(122, 78, 50);
+        cv_rect(x + 2, SV_RAIL, 4, 1, sc_565(sc_mul(w, 1.1f)));
+        cv_rect(x + 2, SV_RAIL + 1, 4, 2, sc_565(sc_mul(w, 0.8f)));
+    }
+    cv_rect(0, SV_RAIL - 2, 240, 1, n > 0.0f ? RGB(168, 182, 210) : RGB(210, 212, 216));
+    cv_rect(0, SV_RAIL - 1, 240, 1, n > 0.0f ? RGB(58, 64, 88) : RGB(92, 94, 104));
+    /* the cart: its shadow, its wheels on the rail, the tub over them; near, so less of the night on it */
+    const int32_t cx = (int32_t)(cart + 0.5f), x0 = cx - (int32_t)CART.w / 2, y0 = SV_RAIL - 6 - (int32_t)CART.h;
+    for (int32_t k = 0; k < 2; k++)
+        for (int32_t x = k - 21; x <= 25; x++)
+            sc_blend(cx + x, SV_RAIL - 4 + k, C_BLACK, 0.42f);
+    const float an = cart / 4.6f, co = fm_cosf(an), si = fm_sinf(an);   /* (the wheels roll as far as it goes) */
+    for (int32_t s = -12; s <= 12; s += 24)
+        for (int32_t y = -5; y <= 5; y++)
+            for (int32_t x = -5; x <= 5; x++) {
+                const float px = (float)x, py = (float)y, d = fm_sqrtf(px * px + py * py), lit = 0.75f - (px + py) * 0.07f;
+                if (d > 5.0f)
+                    continue;
+                const int spoke = fm_fabsf(px * co + py * si) < 0.6f || fm_fabsf(py * co - px * si) < 0.6f;
+                const sc_rgb c = d > 3.5f ? sc_mul(sc_c(214, 222, 240), lit) : d < 1.3f ? sc_c(255, 214, 130) :
+                                 spoke ? sc_mul(sc_c(188, 194, 214), lit) : sc_c(26, 26, 34);
+                sc_set(cx + s + x, SV_RAIL - 7 + y, sc_565(sc_mix(c, sc_night(c), n * 0.3f)));
+            }
+    for (int32_t y = 0; y < (int32_t)CART.h; y++)
+        for (int32_t x = 0; x < (int32_t)CART.w; x++) {
+            const uint32_t i = sc_px(&CART, x, y);
+            if (!i)
+                continue;
+            sc_rgb p = sc_from(CART.pal[i]);
+            p = sc_mix(p, sc_night(p), n * 0.35f);
+            if (n > 0.0f && (!sc_px(&CART, x, y - 1) || (x > 25 && !sc_px(&CART, x + 1, y))))
+                p = sc_mix(p, SC_MOON, 0.42f);
+            if (fire > 0.0f && y < 14) {     /* embers in the coal */
+                const uint32_t h = ic_hash((uint32_t)(x / 2) * 379u + (uint32_t)(y / 2) * 7919u);
+                const float e = fm_sinf(time * (3.0f + (float)(h & 3u)) + (float)(h & 63u)) * 0.5f + 0.35f;
+                p = (h >> 7) % 5u < 2u ? sc_mix(p, sc_c(255, 120, 34), fire * fm_maxf(e, 0.0f))
+                                       : sc_mix(p, sc_c(150, 52, 20), fire * 0.28f);
+            }
+            sc_set(x0 + x, y0 + y, sc_565(p));
+        }
 }

@@ -243,7 +243,7 @@ static int32_t cond_value(int32_t i)       /* (-1: none, ALWAYS) */
 /* (1.2) a step held and EDIT with it: K1..K4 the step's own, whatever the page: MICRO, RATCHET, COND, SLIDE */
 static int step_own_down(void)
 {
-    return ui.edit_down && !IS_PERF(active_page) && (ui.step_held >= 0 || (ui.step_mode && ui.lock_held));
+    return ui.edit_down && active_page != PAGE_LIVE && (ui.step_held >= 0 || (ui.step_mode && ui.lock_held));
 }
 
 static const uint8_t RATCHETS[7] = {1, SEQ_FLAM, 2, 3, 4, 6, 8};

@@ -26,7 +26,6 @@ MUSIC = HERE.parent / 'music'
 FILE = HERE / 'content' / 'pieces.json'
 AUDIO = HERE / 'audio'
 sys.path.insert(0, str(MUSIC))
-import live_play                        # noqa: E402
 import pack                             # noqa: E402
 import studio                           # noqa: E402
 
@@ -256,12 +255,6 @@ def compare(o):
         bar = 240 / 132                          # NIGHT SHIFT: the floor is gone from bar 57, all of it is back at bar 73
         cut('song', 'loop', waves['TECHNO'], 0, 12 * bar)
         cut('song', 'song', tmp / 'song' / f'{song.name}.wav', 66 * bar, 16 * bar)
-        # on the LIVE page as live_play.py plays it: bars 1..8 scene A, 9..16 the cart's way, 17..20 scene B
-        (tmp / 'live').mkdir()
-        live_play.play([(n, z) for n, (z, _) in played.items()], tmp / 'live')
-        bar = 240 / 134
-        for side, at, sec in (('a', 0, 4), ('b', 16, 4), ('ride', 8, 8)):
-            cut('morph', side, tmp / 'live' / 'acid-techno-live.wav', at * bar, sec * bar)
         for style, (bpm, was, at, n) in SINCE.items():
             old = MUSIC / 'out-1' / f'{ident(style)}-orig.wav'
             if not old.exists():

@@ -294,64 +294,6 @@ def fnv(raw):
     return h ^ n
 
 
-# ---- the LIVE sets (live.json; app/live_controls.c reads them) ---
-TRACK8 = ("VOL", "SEND", "PAN", "TIMBRE", "MORPH", "DRIVE")          # (app/state.c's PF_*: eight tracks each)
-WHOLE = {"HALL": 56, "TIME": 57, "ECHO": 58, "FEEDBACK": 59, "MASTER": 60, "WARMTH": 61, "BLEND": 62, "DJ": 63}
-
-
-def live_place(name):
-    if name in WHOLE:
-        return WHOLE[name]
-    track, what = name.split()
-    t = ("S1", "S2", "S3", "S4", "D1", "D2", "D3", "D4").index(track)
-    if what in ("CUTOFF", "RES"):
-        assert t < 4, name
-        return {"CUTOFF": 48, "RES": 52}[what] + t
-    return TRACK8.index(what) * 8 + t
-
-
-def live_value(q, i):
-    """what the pattern plays there (app/performance.c, perf_base)"""
-    from patternfile import ENGINE_NAMES
-    t, o = i % 8, q.own
-    if i < 24:
-        return getattr(o.mixer[t], ("vol", "send", "pan")[i // 8])
-    if i < 40:
-        return o.sounds[t].osc[i // 8 - 3]
-    if i < 48:
-        return o.sounds[t].chr[0] if t < 4 else o.sounds[t].shape[2 if ENGINE_NAMES[o.sounds[t].engine].endswith("KICK") else 1]
-    if i < 56:
-        return o.sounds[i % 4].flt[i // 4 - 12]
-    return ((q.fx.hall, q.fx.hall_time, q.fx.echo, q.fx.feedback) + tuple(o.master.to_bytes()[:3]))[i - 56]
-
-
-def live_set(q, d):
-    """a set's bytes: how many controls the scenes move, each (control, A's offset, B's); how many macro targets, each
-    (macro << 6 | control, depth); the four groups' mutes"""
-    def offsets(k):
-        out = {}
-        for n, v in d[k].items():
-            i = live_place(n)
-            now = live_value(q, i)
-            out[i] = int(v[1:]) - now if isinstance(v, str) else v
-            assert 0 <= now + out[i] <= 100 or not isinstance(v, str), n
-            out[i] = max(-now, min(100 - now, out[i]))
-        return out
-    a, b = offsets("A"), offsets("B")
-    moved = [(i, a.get(i, 0), b.get(i, 0)) for i in sorted({*a, *b}) if a.get(i, 0) != b.get(i, 0)]
-    routes = [(k << 6 | live_place(n), v) for k, m in enumerate(("MORPH", "FILTER", "SPACE", "HEAT")) for n, v in d.get(m, {}).items()]
-    assert all(len(d.get(m, {})) <= 4 for m in ("MORPH", "FILTER", "SPACE", "HEAT"))
-    mutes = [sum(1 << ("S1", "S2", "S3", "S4", "D1", "D2", "D3", "D4").index(t) for t in d[g].split()) for g in ("DRUMS", "BASS", "BREAK", "FULL")]
-    return [len(moved), *(v & 255 for m in moved for v in m), len(routes), *(v & 255 for r in routes for v in r), *mutes]
-
-
-def live_text(styles):
-    sets = json.loads((HERE / "live.json").read_text())
-    out = [(name, live_set(p.patterns[demo], sets[name])) for name, _, p, demo in styles]
-    rows = "".join(f"    {','.join(map(str, z))},   /* {f} */\n" for f, z in out)
-    return f"static const uint8_t FACTORY_LIVE[{sum(len(z) for _, z in out)}] = {{   /* a LIVE set for each demo (live.json) */\n{rows}}};"
-
-
 def laid(styles):
     """(names, bytes, what each goes after, songs): the demos first, then each song's other patterns; a song: the first of
     those, how many, its rows by piece"""
@@ -415,7 +357,6 @@ def make():
         k += len(rows)
     out += ["};", f"static const song_row_t FACTORY_ROWS[{k}] = {{   /* (pattern: the piece) */"]
     out += ["    " + " ".join(f"{{{a}, {b}, 0x{c:02X}}}," for a, b, c in rows) for _, _, rows, _, _ in songs] + ["};"]
-    out.append(live_text(styles))
     return "\n".join(out) + "\n", "\n".join(bits) + "\n", at
 
 
@@ -464,9 +405,9 @@ def check():
     for name, (at, after, s, c), raw, col in zip(names, its, raws, cols):
         if unpack(bits[at:], len(col), cols[after] if after >= 0 else b"") != col or restore(col) != raw or s != fnv(raw) or c != zlib.crc32(raw):
             raise SystemExit(f"{OUT.name}: {name} is not what its piece gives: python3 terykons/music/pack.py write")
-    if live_text(styles) not in text or any(" ".join(f"{{{a}, {b}, 0x{c:02X}}}," for a, b, c in s[2]) not in text for s in songs):
-        raise SystemExit(f"{OUT.name}: its LIVE sets or rows are not live.json's, the songs': python3 terykons/music/pack.py write")
-    print(f"{OUT.name}: {len(styles)} songs, {len(raws)} patterns, {len(styles)} LIVE sets, each what its piece gives")
+    if any(" ".join(f"{{{a}, {b}, 0x{c:02X}}}," for a, b, c in s[2]) not in text for s in songs):
+        raise SystemExit(f"{OUT.name}: its rows are not the songs': python3 terykons/music/pack.py write")
+    print(f"{OUT.name}: {len(styles)} songs, {len(raws)} patterns, each what its piece gives")
 
 
 def main():

@@ -3,6 +3,7 @@
 #pragma once
 #include <stdint.h>
 #include "bus.h"
+#include "cuts.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -22,6 +23,7 @@ typedef struct {
     uint8_t quality;                     /* TAPE: QUALITY, GRAV_FX_* */
     float drive, warmth, blend;          /* global master, 0..1 */
     grav_bus_t bus;                      /* (1.4) and after it GLUE, EQ */
+    grav_cut_t cut;                      /* (1.14) and LIVE's effect: while one is held it has ECHO's line, and ECHO is off */
     float dj;                           /* -100 LP ... 0 dry ... +100 HP */
     float bpm;                           /* the tempo ECHO's TIME counts in */
 } grav_fx_params_t;
@@ -41,6 +43,8 @@ float grav_echo_heard(uint32_t i, float bpm);     /* (0.33) and as it is heard: 
  * or 0 when it is more than half the line (nothing changes). ECHO starts again, its line that much shorter: a TIME that no
  * longer fits is halved. From the main loop, the audio interrupt held off (plat_lock: the second core's job ends in it) */
 void *grav_fx_echo_lend(uint32_t bytes);
+/* (1.14) ECHO's line for LIVE's effects, in stereo: how many frames it has now, and (line not 0) where it is */
+int32_t grav_fx_line(int16_t **line);
 /* (0.33) the screen's lake: the loudest sample since the last take of what was sent in and of HALL's tail; taking
  * them sets them to 0. Measured as the effect runs (off: what is sent in alone), on either core */
 void grav_fx_meters(float *in, float *hall);

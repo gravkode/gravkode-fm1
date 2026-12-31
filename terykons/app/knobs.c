@@ -21,6 +21,10 @@ static void select_turn(int32_t e)
         page_said();
     } else if (ui.page_down) {               /* GLO, FX or ARP held: its pages, round, as EDIT's */
         ui.page_moved = 1;
+        if (live_calls() && !IS_FX_PAGE(active_page)) {   /* (1.14: FX opens its page when let go, not before) */
+            ui.perf_held = 0;
+            active_page = fx_page;
+        }
         if (page_button(active_page) == ui.page_down - 1u)
             pages_turn(e);
     } else if (active_page == PAGE_SONG) {   /* (1.5) */
@@ -309,7 +313,8 @@ static void encoder_turn(uint32_t k, int32_t e)
         ui.turn_pending = 1;
     }
     ui.redraw = 1;
-    if (IS_PERF(active_page) && k >= EN_K1 && k <= EN_K4 && !ui.home_down && !ui.preset_down) {
+    if ((active_page == PAGE_LIVE || live_calls()) && k >= EN_K1 && k <= EN_K4 && !(k == EN_K4 && ui.home_down)) {
+        live_call();
         perf_turn(index, e);
         return;
     }
@@ -366,12 +371,10 @@ static void encoder_turn(uint32_t k, int32_t e)
     else if (knob && active_page == PAGE_MIX_FLT)
         mix_flt_turn(index, e);
     else if (knob && active_page == PAGE_SCREEN) {
-        if (index == 0u)                     /* (K1 THEME, K2 SKY, K3 SHOW since 0.44) */
+        if (index == 0u)
             theme_turn(e);
         else if (index == 1u)
             sky_turn(e);
-        else
-            show_turn(e);
     } else if (knob && active_page == PAGE_GLO)
         glo_turn(index, e);
     else if (knob && active_page == PAGE_MIDI)
@@ -416,7 +419,7 @@ static void encoder_turn(uint32_t k, int32_t e)
     /* Sound, filter and envelope controls have independent tiles. A
      * changed routing, patch or operator can relabel the whole row. */
     if (param && !ui.step_mode && !ui.btn && !ui.splash_until && !page_covered() &&
-        !ui.patterns_until && !pb.open && !ui.show && !ui.logo && !ui.hint &&
+        !ui.patterns_until && !pb.open && !ui.logo && !ui.hint &&
         (active_page == PAGE_FILTER || active_page == PAGE_FLT_MOD || active_page == PAGE_CHARACTER ||
          active_page == PAGE_SUB ||
          (active_page == PAGE_OSC && !grav_controls_fm(*track_engine(track_sel))) ||
@@ -431,20 +434,12 @@ static void encoder_turn(uint32_t k, int32_t e)
      * meter strip refreshes independently. Never discard a pending redraw. */
     if ((knob || (k == EN_K4 && !ui.home_down && !ui.edit_down)) && (IS_MIXER_PAGE(active_page) || IS_FX_PAGE(active_page)) &&
         !ui.step_mode && !ui.btn && !ui.splash_until && !page_covered() &&
-        !ui.patterns_until && !pb.open && !ui.show && !ui.logo) {
+        !ui.patterns_until && !pb.open && !ui.logo) {
         ui.redraw = redraw_before;
         ui.redraw_band = 1;
         ui.redraw_grid = 1;
     }
 }
-
-#ifdef PLAT_HOST
-static uint32_t input_late;                  /* (the tests' late N: the device's clock runs on through a frame, its input
-                                              * read some ms after the frame's now; the host's stands still in one) */
-#define INPUT_MS() (plat_ms() + input_late)
-#else
-#define INPUT_MS() plat_ms()
-#endif
 
 static void input(void)
 {
@@ -460,9 +455,12 @@ static void input(void)
         ui.preset_used = ui.preset_shown = ui.preset_saved = 0;
         ui.preset_at = plat_ms();
     }
-    int touched = (btn & ~ui.btn) != 0;      /* a button or a knob: the show ends (a key: it plays on) */
-    if (touched || (keys & ~ui.keys))
-        ui.idle_at = INPUT_MS();
+    if ((btn & ~ui.btn) || (keys & ~ui.keys))
+        ui.idle_at = plat_ms();
+    if (btn & ~ui.btn & 1u << B_FX) {        /* (1.14: FX before the keys too: one pressed in the same frame is LIVE's) */
+        button_press(B_FX);
+        ui.btn |= 1u << B_FX;
+    }
     keys_input(keys);
     for (uint32_t k = 0; k < NB; k++)
         if ((btn & 1u << k) && !(ui.btn & 1u << k)) {
@@ -471,16 +469,14 @@ static void input(void)
         }
     buttons_let_go(btn);
     fill_follow();
+    live_follow(plat_ms());
     for (uint32_t k = 0; k < NE; k++) {
         const int32_t e = plat_enc((int)k);
         if (e) {
             encoder_turn(k, e);
-            touched = 1;
-            ui.idle_at = INPUT_MS();
+            ui.idle_at = plat_ms();
         }
     }
-    if (touched && ui.show)
-        show_end();
     if (btn != ui.btn || (keys != ui.keys && (ui.step_mode || ui.rec || ui.home_down || ui.preset_down)))
         ui.redraw = 1;                       /* (the keys are not drawn: a key redraws where it acts) */
     ui.keys = keys;
@@ -502,18 +498,20 @@ static void input_urgent(void)
         return;
     ui.drawing = 0;                          /* (a page drawn from here: not again) */
     const uint32_t btn = plat_buttons(), play = 1u << B_PLAY;
+    const int live = active_page == PAGE_LIVE;   /* (1.14: its keys too, FX held for it: an effect comes on the beat) */
     if ((btn & play) && !ui.btn) {
         ui.btn |= play;
-        ui.idle_at = INPUT_MS();
+        ui.idle_at = plat_ms();
         play_press();
         ui.redraw = 1;
     }
-    if (!(ui.btn & ~play) && !ui.step_mode && !IS_PERF(active_page) && !IS_MIXER_PAGE(active_page) &&
-        active_page != PAGE_SONG && active_page != PAGE_TEMPO && !keys_taken()) {
+    if (!((ui.btn | btn) & ~(live ? play | 1u << B_FX : play)) &&   /* (1.14: nor with a button down since: it goes first) */
+        (live || (!ui.step_mode && !IS_MIXER_PAGE(active_page) && active_page != PAGE_SONG && active_page != PAGE_TEMPO &&
+                  !keys_taken()))) {
         touch_poll();
         const uint32_t keys = touch_keys();
         if (keys != ui.keys) {
-            ui.idle_at = INPUT_MS();
+            ui.idle_at = plat_ms();
             keys_input(keys);
             ui.keys = keys;
         }

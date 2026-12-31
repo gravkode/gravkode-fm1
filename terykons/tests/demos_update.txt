@@ -44,7 +44,7 @@ tap HOME
 wait 60
 tap HOME
 wait 60
-expect page 39
+expect page 38
 wait 60
 key 6 down 100 0
 wait 60

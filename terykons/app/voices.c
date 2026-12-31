@@ -151,7 +151,7 @@ static const char *const PARAM_NAME[PAGE_N][4] = {
     {"", "", ""},
     {"TEMPO", "SWING", "LENGTH"},
     {"PUNCH", "SWEEP", "DRIVE"},
-    [PAGE_SCREEN] = {"THEME", "SKY", "SHOW"},
+    [PAGE_SCREEN] = {"THEME", "SKY", ""},
     [PAGE_MIXER] = {"VOL", "SEND", "RETURN"},
     [PAGE_ARP] = {"MODE", "RATE", "OCTAVES"},
     [PAGE_ARP_2] = {"GATE", "HOLD", ""},

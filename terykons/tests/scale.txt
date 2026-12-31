@@ -356,7 +356,7 @@ expect track 2
 expect wave 7
 tap ARP
 wait 30
-expect page 43
+expect page 42
 turn K3 2
 wait 30
 said CHORD 7TH

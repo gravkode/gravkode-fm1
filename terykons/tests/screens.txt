@@ -392,14 +392,10 @@ turn K1 6 2
 turn SELECT -7
 wait 1600
 expect mix_flt 50
-# (0.44) the show: still playing, nothing touched for 30 s (SHOW 30 S, as it comes): the rows of terricons going back
-# to the horizon; SEL ends it (and goes back from PAN)
+# SEL back from PAN
 wait 34000
-expect show 1
-shot screen-show.png
 tap SEL
 wait 30
-expect show 0
 # (0.33; 0.47 the pond in HOME's town) the effect's pages, still playing: the lake under the terricons, the pattern dropping into it, the echoes
 # following, the tail rippling. FX: ECHO (the page shown last), again MASTER (0.66: after ECHO), again GLUE and EQ (1.4),
 # each with its knobs turned and put back, again HALL, again TAPE; then HOME
@@ -417,14 +413,14 @@ turn K1 -45 2
 turn K2 -30 2
 tap FX
 wait 300
-expect page 37
+expect page 36
 turn K1 60 2
 wait 2500
 shot screen-glue.png
 turn K1 -60 2
 tap FX
 wait 300
-expect page 38
+expect page 37
 turn K1 7 2
 turn K2 -8 2
 turn K3 6 2
@@ -857,7 +853,7 @@ tap ARP
 wait 30
 tap ARP
 wait 30
-expect page 35
+expect page 34
 turn K1 50
 turn K2 60
 turn K3 30
@@ -870,7 +866,7 @@ wait 100
 # EUCLID (1.11), the same track's
 tap ARP
 wait 30
-expect page 42
+expect page 41
 turn K1 7
 turn K4 40
 wait 1500
@@ -883,7 +879,7 @@ wait 100
 # voices, S4's lent); then all as it was
 tap ARP
 wait 30
-expect page 43
+expect page 42
 turn SELECT 2
 turn K4 -1
 turn SELECT -2
@@ -958,7 +954,7 @@ wait 30
 # the first row playing
 tap HOME
 wait 30
-expect page 39
+expect page 38
 key w0 down 100 0
 wait 30
 key w0 up
@@ -1010,7 +1006,7 @@ turn SELECT -7
 turn SELECT 5
 release GLO
 wait 60
-expect page 40
+expect page 39
 turn K1 1
 wait 700
 usbnet 1
@@ -1025,7 +1021,7 @@ press GLO
 turn SELECT -1
 release GLO
 wait 60
-expect page 41
+expect page 40
 bta add HEADPHONES
 bta add SPEAKER
 turn K1 1

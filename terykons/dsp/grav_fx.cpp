@@ -58,6 +58,7 @@ uint32_t echo_quiet, hall_quiet;          // samples each part has stayed under 
 uint32_t random_state;                    // the wow and flutter's own random stream: the same on either core
 
 int32_t echo_write;                       // the line's next sample
+int32_t echo_fill;                        // (1.14) how many it has had since ECHO's start: nothing older is heard
 float echo_delay;                         // the echoes' delay in samples, gliding to TIME's (a tape's pitch bend)
 uint32_t echo_time_was = ~0u;             // TIME and the tempo echo_target_delay is for: the delay they ask for
 float echo_bpm_was, echo_target_delay;
@@ -86,9 +87,9 @@ inline __attribute__((always_inline)) float media(float x, uint8_t quality) {
   }
 }
 
+// (1.14: the line is not cleared, 96 KB in one block each time a LIVE effect is let go: echo_fill)
 void echo_start(float delay) {
-  std::memset(echo_buffer, 0, size_t(echo_size) * sizeof echo_buffer[0]);
-  echo_write = 0;
+  echo_write = echo_fill = 0;
   echo_lp = echo_hp = 0.0f;
   echo_send = 0.0f;
   echo_delay = delay;
@@ -116,6 +117,7 @@ struct EchoIn {
   size_t size;
   float target, echo_target, feedback, loop_lp;
   uint8_t quality;
+  float scale;                            // the line's samples to 1; 0: ECHO's first echo is still to come
 };
 
 template <bool E, bool H>
@@ -138,7 +140,7 @@ inline __attribute__((always_inline)) void echo_chunk(const EchoIn& c, float* to
       const float rf = read - float(ri);
       const int32_t r0 = ri < line ? ri : ri - line, r1 = r0 + 1 < line ? r0 + 1 : 0;
       const float a = echo_buffer[r0], b = echo_buffer[r1];
-      echo = (a + (b - a) * rf) / kEchoScale;
+      echo = (a + (b - a) * rf) * c.scale;
       ONE_POLE(echo_lp, echo, c.loop_lp);
       ONE_POLE(echo_hp, echo_lp, 0.0085f);   // (~60 Hz)
       float loop = x * echo_send + (echo_lp - echo_hp) * c.feedback;
@@ -210,6 +212,13 @@ extern "C" void* grav_fx_echo_lend(uint32_t bytes) {
   return samples ? echo_buffer + echo_size : 0;
 }
 
+extern "C" int32_t grav_fx_line(int16_t** line) {
+  if (line) {
+    *line = echo_buffer;
+  }
+  return echo_size / 2;
+}
+
 extern "C" void grav_fx_meters(float* in, float* hall) {
   *in = meter_in;
   *hall = meter_hall;
@@ -230,7 +239,11 @@ extern "C" int grav_fx_busy(const grav_fx_params_t* p) {
 
 // (1.8) in RAM: it runs at every chunk, behind the voices
 extern "C" PLAT_RAM_CODE void grav_fx_process(const grav_fx_params_t* p, const float* in, float* l, float* r, uint32_t n) {
-  const bool echo_on = p->echo > 0.0f, hall_on = p->hall > 0.0f, on = echo_on || hall_on;
+  const bool echo_on = p->echo > 0.0f && !p->cut.fx, hall_on = p->hall > 0.0f, on = echo_on || hall_on;
+  if (p->cut.fx && echo_live) {             // (1.14: a LIVE effect has its line)
+    echo_live = false;
+    running = hall_live;
+  }
   if (!running && !on) {
     float sent = 0.0f;
     for (uint32_t i = 0; i < n; ++i) {
@@ -294,7 +307,11 @@ extern "C" PLAT_RAM_CODE void grav_fx_process(const grav_fx_params_t* p, const f
     const size_t size = std::min(size_t(n - base), kChunk);
     float to_hall[kChunk];
     beads::FloatFrame wet[kChunk];
-    const EchoIn c = { in + base, size, target, echo_target, feedback, loop_lp, quality };
+    const EchoIn c = { in + base, size, target, echo_target, feedback, loop_lp, quality,
+                       float(echo_fill) < echo_delay + float(kChunk + 2) ? 0.0f : 1.0f / kEchoScale };
+    if (echo_fill < echo_size) {
+      echo_fill += int32_t(size);
+    }
     if (echo_runs && hall_runs) {
       echo_chunk<true, true>(c, to_hall, wet, &sent);
     } else if (echo_runs) {

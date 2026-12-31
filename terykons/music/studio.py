@@ -142,7 +142,7 @@ class Master:
         pages = [("drive", "warmth", "blend", "gain"), ("glue", "attack", "release", "mix"), ("low", "mid", "high", "freq")]
         for n, names in enumerate(pages):
             if n:
-                out += ["tap FX", "wait 240", f"expect page {36 + n}"]
+                out += ["tap FX", "wait 240", f"expect page {35 + n}"]
             for i, k in enumerate(names):
                 a, b = MASTER_REST[k], getattr(self, k)
                 if k in ("low", "mid", "high"):
@@ -241,7 +241,7 @@ def render(piece, out, fast=False):
         image.put_song(piece.song)
     script = "wait 600\n" + f"expect patterns_used {sum(1 << n - 1 for n in piece.patterns)}\n" + piece.master.script() + "tap HOME\nwait 60\n"
     if piece.song:
-        script += "tap HOME\ntap HOME\ntap HOME\nwait 60\nexpect page 39\n" + f"expect song_n {len(piece.song.rows)}\n"
+        script += "tap HOME\ntap HOME\ntap HOME\nwait 60\nexpect page 38\n" + f"expect song_n {len(piece.song.rows)}\n"
     raw = out / f"{piece.name}.10ch.wav"
     stops = piece.song and piece.song.at_end == "STOP"       # (it has stopped by itself then: PLAY would start it again)
     script += (f"usbwav {raw.name}\ntap PLAY\nwait {int(piece.seconds() * 1000)}\n{'' if stops else 'tap PLAY'}\nwait {int(piece.tail * 1000)}\nusbwavstop\n"

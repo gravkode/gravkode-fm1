@@ -77,6 +77,9 @@ static void octave_press(int32_t e)
     if (ui.preset_down) {
         ui.preset_page = (uint8_t)clamp((int32_t)ui.preset_page + e, 0, 3);
         ui.preset_used = ui.preset_shown = ui.redraw = 1;
+    } else if (active_page == PAGE_LIVE || live_calls()) {   /* (1.14) */
+        live_call();
+        perf_oct(e);
     } else if (active_page == PAGE_SONG) {   /* (1.5) */
         song_row_press(e > 0);
     } else if (ui.step_mode && (ui.lock_held || ui.step_held >= 0)) {
@@ -110,12 +113,14 @@ static void button_press(uint32_t k)
     if (k != B_HOME) ui.home_used |= ui.home_down;   /* (1.7) another button while HOME, SEQ or EDIT is held: they are no */
     if (k != B_SEQ) ui.seq_used |= ui.seq_down;      /* taps when let go (HOME + FX opened FX, then went to HOME; SEQ + */
     if (k != B_EDIT) ui.edit_used |= ui.edit_down;   /* PLAY played, then turned step mode on) */
-    if ((ui.home_down && k == B_SEL) || (ui.sel_down && k == B_HOME)) {
-        ui.home_used = 1;
+    if (ui.home_down ? k == B_SEL || k == B_FX : k == B_HOME && (ui.sel_down || live_calls())) {   /* HOME and SEL, (1.14)
+                                              * HOME and FX: LIVE for good; from it, HOME */
+        ui.home_used = ui.page_moved = 1;
         ui.sel_down = ui.home_shown = 0;
         ui.patterns_until = ui.tracks_until = ui.splash_until = 0;
         pb_close();
-        active_page = IS_PERF(active_page) ? PAGE_HOME : PAGE_LIVE;
+        active_page = active_page == PAGE_LIVE && !ui.perf_held ? PAGE_HOME : PAGE_LIVE;
+        ui.perf_held = 0;
         page_said();
         return;
     }
@@ -171,12 +176,18 @@ static void button_press(uint32_t k)
         break;
     case B_GLO:                              /* from another page its page at once; on its own pages the next
                                               * when let go, unless SELECT jumped meanwhile (as EDIT) */
-    case B_FX:
     case B_ARP:
+        ui.perf_held = 0;
         ui.page_down = (uint8_t)(k + 1u);
         ui.page_moved = page_button(active_page) != k;
         if (ui.page_moved)
             page_open(k);
+        break;
+    case B_FX:                               /* (1.14) held: LIVE, over the page shown (live_follow); a tap: its own page,
+                                              * when let go (until 1.13 as it went down) */
+        ui.page_down = B_FX + 1u;
+        ui.page_moved = 0;
+        ui.fx_at = plat_ms();
         break;
     case B_LFO:
     case B_ENV:
@@ -402,7 +413,7 @@ static void sel_follow(uint32_t btn)
             else
                 active_page = ui.mixer_from;
         } else {
-            ui.mixer_from = active_page;
+            ui.mixer_from = ui.perf_held && active_page == PAGE_LIVE ? ui.perf_from : active_page;
             active_page = PAGE_MIXER;
         }
         if (!ui.sel_fill)
@@ -441,8 +452,6 @@ static void buttons_let_go(uint32_t btn)
     if (ui.edit_down && !(btn & 1u << B_EDIT)) {   /* (0.35; 0.46: a tap the sound's pages, a hold LOCK mode,
                                                     * until 0.52; 0.53: held, a word on where the locks went) */
         ui.edit_down = 0;
-        if (ui.confirm >= CONFIRM_LIVE)      /* (1.7: a LIVE set asked for, EDIT let go: not done) */
-            ui.confirm = 0;
         if (ui.edit_used)
             ;
         else if (plat_ms() - ui.edit_at >= HINT_MS)
@@ -464,8 +473,10 @@ static void buttons_let_go(uint32_t btn)
     if (ui.page_down && !(btn & 1u << (ui.page_down - 1u))) {   /* GLO, FX, ARP tapped on their own pages */
         const uint32_t k = ui.page_down - 1u;
         ui.page_down = 0;
-        if (!ui.page_moved && page_button(active_page) == k)
+        if (!ui.page_moved && (k == B_FX || page_button(active_page) == k))
             page_open(k);
+        if (k == B_FX && ui.perf_held)
+            live_leave();
     }
     sel_follow(btn);
 }

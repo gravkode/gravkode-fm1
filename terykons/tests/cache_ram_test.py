@@ -55,7 +55,7 @@ tap ARP
 wait 30
 tap ARP
 wait 30
-expect page 35
+expect page 34
 turn K1 50
 wait 30
 said {random}

@@ -63,7 +63,6 @@ int app_host_cmd(const char *cmd, const char *a, const char *b, const char *c, c
         return 1;
     }
     if (!strcmp(cmd, "soundpage")) { sound_activate((uint32_t)atoi(a)); return 1; }
-    if (!strcmp(cmd, "late")) { input_late = (uint32_t)atoi(a); return 1; }   /* (0.70) late N: input N ms into a frame */
     if (!strcmp(cmd, "redraw")) {            /* the whole screen drawn anew (a part drawn alone, compared) */
         ui.redraw = 1;
         return 1;
@@ -667,14 +666,14 @@ int app_expect(const char *what, int *got)
     else if (!strcmp(what, "clicks"))
         *got = (int)clicks;
     else if (!strcmp(what, "live_on")) *got = perf.on;
-    else if (!strcmp(what, "live_scenes")) *got = set.performance.saved;
-    else if (!strcmp(what, "live_groups")) *got = set.performance.groups;
-    else if (!strcmp(what, "live_morph")) *got = perf.knob[0];
-    else if (!strcmp(what, "live_cart")) *got = perf.cart;
-    else if (!strcmp(what, "live_depth")) *got = set.performance.route[perf.macro][perf.slot].depth;
-    else if (!strcmp(what, "live_volume")) *got = (int)(perf_value(PF_VOL, set.vol[0])+0.5f);
-    else if (!strcmp(what, "live_hall")) *got = (int)(perf_value(PF_HALL, fx_params[FX_HALL])+0.5f);
-    else if (!strcmp(what, "live_dj")) *got = (int)perf.delta[PF_DJ];
+    else if (!strcmp(what, "live_held")) *got = ui.perf_held;
+    else if (!strcmp(what, "live_fx")) *got = perf.fx;
+    else if (!strcmp(what, "live_cut")) *got = perf.knob[0];
+    else if (!strcmp(what, "live_hall")) *got = (int)(perf_value(LV_HALL, fx_params[FX_HALL])+0.5f);
+    else if (!strcmp(what, "live_echo")) *got = (int)(perf_value(LV_ECHO, fx_params[FX_ECHO])+0.5f);
+    else if (!strcmp(what, "live_drive")) *got = (int)(perf_value(LV_DRIVE, master_color[0])+0.5f);
+    else if (!strcmp(what, "live_dj")) *got = (int)perf.add[LV_DJ];
+    else if (!strcmp(what, "live_cart")) *got = (int)live_cart(live_pos(), plat_ms());
     else if (!strcmp(what, "mute"))          /* the mixer: the tracks muted (a bit each), the sequencer's too */
         *got = set.mute | seq.mute << 8;
     else if (!strcmp(what, "browser"))       /* the presets' browser: open; its kind (tab), its sounds in all, in the kind; edited */
@@ -712,14 +711,6 @@ int app_expect(const char *what, int *got)
         *got = set.vol[track_sel];
     else if (!strcmp(what, "pan"))           /* the selected track's PAN, 0 left .. 50 .. 100 right */
         *got = set.pan[track_sel];
-    else if (!strcmp(what, "show"))          /* the show on; SHOW (SHOW_*); its rows kept and frames drawn */
-        *got = ui.show;
-    else if (!strcmp(what, "show_set"))
-        *got = set.show;
-    else if (!strcmp(what, "show_rows"))
-        *got = (int)sh.rows;
-    else if (!strcmp(what, "show_frames"))
-        *got = (int)sh.frames;
     else if (!strcmp(what, "fx_return"))
         *got = fx_params[FX_HALL];
     else if (!strcmp(what, "meter"))         /* the selected track's meter, 0..256 */

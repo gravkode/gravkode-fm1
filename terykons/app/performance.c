@@ -1,139 +1,79 @@
 /* SPDX-License-Identifier: MPL-2.0 */
-/* Live controls never write through to the song, locks or step sounds.
- * The UI publishes a target bank. Only the audio callback touches the ramps. */
+/* LIVE (1.14, anew: until 1.13 two scenes, a morph between them, a map of macros and mute groups): four knobs and eight
+ * effects over the whole mix. Nothing of it goes into the song, its locks or a sound, nor is kept for the next start. The
+ * main loop says where to; the audio callback alone goes there. */
+enum { LV_DJ, LV_HALL, LV_ECHO, LV_DRIVE, LV_WARM, LV_N };   /* what FILTER, SPACE (two) and HEAT (two) turn */
 static struct {
-    uint8_t knob[4], on, scene_on, macro, slot;
-    volatile float target[PERF_N];       /* the macros' offsets asked for */
-    volatile float hold[PF_DJ];          /* the scenes' value for a control, 0..100; under 0: not the scenes' */
-    float turned[PERF_N], held[PF_DJ], share[PF_DJ];   /* as the audio reached them (share: 0 the song's value, 1 the
-                                          * scene's) */
-    float delta[PERF_N];                 /* what perf_value adds */
-    volatile uint8_t moving, holding;
-    uint32_t at;
-    int32_t cart;
+    uint8_t knob[4];                     /* CUT, FILTER (50: none), SPACE, HEAT */
+    uint8_t on;                          /* one of the last three changes the sound */
+    volatile uint8_t fx;                 /* the effect held, CUT_* (dsp/cuts.h) */
+    uint8_t held;                        /* the effects' keys down, a bit each */
+    float from;                          /* where in the two bars it began */
+    uint32_t fx_at, at;                  /* and when; the scene's last frame */
+    volatile float target[LV_N];
+    float add[LV_N];                     /* what they add to the values under them now */
 } perf;
-
-/* LIVE's ready sets (live_controls.c), from the power-on */
-static uint8_t perf_kept_on;                 /* a set to bring back */
-static uint8_t perf_ready, perf_kept_ready;  /* the one in use, the one kept: a factory one, turned by hand or not */
-
-static void perf_defaults(perf_bank_t *p)
-{
-    memset(p, 0, sizeof *p);
-    p->route[1][0] = (perf_route_t){PF_DJ, 100};
-    p->route[2][0] = (perf_route_t){PF_HALL, 65};
-    p->route[2][1] = (perf_route_t){PF_ECHO, 45};
-    p->route[3][0] = (perf_route_t){PF_MASTER, 85};
-    p->route[3][1] = (perf_route_t){PF_WARM, 40};
-}
-
-static int perf_valid(const perf_bank_t *p)
-{
-    if (p->saved > 3 || p->groups > 15) return 0;
-    for (unsigned i = 0; i < 2; ++i)
-        for (unsigned j = 0; j < PF_DJ; ++j)
-            if (p->scene[i][j] > 100) return 0;
-    for (unsigned i = 0; i < 4; ++i)
-        for (unsigned j = 0; j < 4; ++j) {
-            const perf_route_t r = p->route[i][j];
-            if (r.dest >= PERF_N || r.depth < -100 || r.depth > 100) return 0;
-        }
-    return 1;
-}
-
-static int perf_base(unsigned i)
-{
-    const unsigned t = i % 8;
-    if (i < PF_SEND) return set.vol[t];
-    if (i < PF_PAN) return set.send[t];
-    if (i < PF_TONE) return set.pan[t];
-    if (i < PF_DECAY) return osc_params[t][0];
-    if (i < PF_DRIVE) return osc_params[t][1];
-    if (i < PF_CUT) return t < 4 ? trk_chr[t][PRESET_CHR_DRIVE] :
-        drum_shape[t-4][grav_drum_kind(*track_engine(t)) == 0 ? 2 : 1];
-    if (i < PF_RES) return trk_flt[i-PF_CUT][PRESET_FLT_CUTOFF];
-    if (i < PF_HALL) return trk_flt[i-PF_RES][PRESET_FLT_RES];
-    if (i < PF_MASTER) {
-        static const uint8_t idx[] = {FX_HALL, FX_HALL_TIME, FX_ECHO, FX_FEEDBACK};
-        return fx_params[idx[i-PF_HALL]];
-    }
-    return i < PF_DJ ? master_color[i-PF_MASTER] : 0;
-}
 
 static void perf_publish(void)
 {
-    const perf_bank_t *p = &set.performance;
-    float target[PERF_N] = {0}, hold[PF_DJ];
-    for (unsigned i = 0; i < PF_DJ; ++i) hold[i] = -1.0f;
-    if (perf.on) {
-        if (perf.scene_on && p->saved == 3)
-            for (unsigned i = 0; i < PF_DJ; ++i) {
-                int a = p->scene[0][i], b = p->scene[1][i];
-                if (a != b) hold[i] = a + (b-a) * perf.knob[0] * 0.01f;
-            }
-        for (unsigned k = 0; k < 4; ++k)
-            for (unsigned j = 0; j < 4; ++j) {
-                perf_route_t r = p->route[k][j];
-                int pos = k == 1 ? 2 * ((int)perf.knob[k] - 50) : perf.knob[k];
-                target[r.dest] += pos * r.depth * 0.01f;
-            }
-    }
-    const uint32_t f = plat_lock();
-    for (unsigned i = 0; i < PERF_N; ++i) perf.target[i] = target[i];
-    for (unsigned i = 0; i < PF_DJ; ++i) perf.hold[i] = hold[i];
-    perf.moving = 1;
-    plat_unlock(f);
-}
-
-static void perf_ease(float *x, float target, float amount, float close)
-{
-    const float d = target - *x;
-    if (fm_fabsf(d) < close) *x = target;
-    else {
-        *x += d * amount;
-        perf.moving = 1;
-    }
-}
-
-/* What the scenes and macros add to the values now under them. A scene holds its own value: a pattern's effect, a
- * preset or a fader that changes the one under it changes the offset with it, in the same block. */
-static void perf_follow(void)
-{
-    if (!perf.holding) return;
-    for (unsigned i = 0; i < PF_DJ; ++i)
-        perf.delta[i] = perf.turned[i] + (perf.share[i] ? perf.share[i] * (perf.held[i] - perf_base(i)) : 0.0f);
+    static const uint8_t KNOB[LV_N] = {1, 2, 2, 3, 3}, DEPTH[LV_N] = {200, 65, 45, 85, 40};
+    for (uint32_t i = 0; i < LV_N; i++)
+        perf.target[i] = (float)(((int32_t)perf.knob[KNOB[i]] - (i == LV_DJ ? 50 : 0)) * (int32_t)DEPTH[i]) * 0.01f;
+    perf.on = perf.knob[1] != 50u || perf.knob[2] || perf.knob[3];
 }
 
 static void perf_ramp(uint32_t n)
 {
-    if (perf.moving) {
-        const float amount = (float)n / (n + 360.0f);
-        uint8_t holding = 0;
-        perf.moving = 0;
-        for (unsigned i = 0; i < PERF_N; ++i) {
-            float target = perf.target[i];
-            if (i == PF_DJ && target * perf.turned[i] < 0) {
-                target = 0;  /* cross the dry point before switching LP/HP */
-                perf.moving = 1;
-            }
-            perf_ease(&perf.turned[i], target, amount, 0.01f);
-            perf.delta[i] = perf.turned[i];
-            if (i == PF_DJ) break;
-            const float hold = perf.hold[i];
-            if (hold >= 0.0f) {
-                if (!perf.share[i]) perf.held[i] = hold;
-                perf_ease(&perf.held[i], hold, amount, 0.01f);
-            }
-            perf_ease(&perf.share[i], hold >= 0.0f ? 1.0f : 0.0f, amount, 0.0001f);
-            holding |= perf.share[i] != 0.0f;
-        }
-        perf.holding = holding;
+    const float amount = (float)n / (float)(n + 360u);
+    for (uint32_t i = 0; i < LV_N; i++) {
+        float to = perf.target[i];
+        if (i == LV_DJ && to * perf.add[i] < 0.0f)
+            to = 0.0f;                       /* (through the dry point, before LP turns into HP) */
+        const float d = to - perf.add[i];
+        perf.add[i] = fm_fabsf(d) < 0.01f ? to : perf.add[i] + d * amount;
     }
-    perf_follow();
 }
 
-static inline __attribute__((always_inline)) float perf_value(unsigned i, float base)
+static inline float perf_value(uint32_t i, int32_t base)
 {
-    if (!perf.delta[i]) return base;
-    return fm_clampf(base + perf.delta[i], 0.0f, 100.0f);
+    return perf.add[i] != 0.0f ? fm_clampf((float)base + perf.add[i], 0.0f, 100.0f) : (float)base;
+}
+
+/* the effects go by the song's sixteenths: where in this block one begins, which of the two bars' it is, how long it is.
+ * Stopped, they come at the song's tempo (the keys, MIDI in and a held arp are cut too) */
+static struct {
+    int32_t at, left;                    /* its sample in the block (-1: none); stopped, samples to the next */
+    uint32_t len;
+    uint8_t step;
+} cuts = {.at = -1};
+
+static void cuts_clock(uint32_t n, uint32_t count0)   /* after seq_block; count0: seq.count before it */
+{
+    const int32_t st = seq_step_q8(&seq);
+    cuts.len = (uint32_t)st >> 8;
+    cuts.at = -1;
+    if (seq.playing && !seq.count_in) {
+        if (seq.count != count0 && seq.count) {   /* (a clock in's: at the block's start) */
+            cuts.at = seq.ext ? 0 : clamp((seq.due_q8 + (int32_t)(n << 8) - st) >> 8, 0, (int32_t)n - 1);
+            cuts.step = (uint8_t)((seq.count - 1u) % CUT_STEPS);
+        }
+        cuts.left = seq.due_q8 < st ? seq.due_q8 >> 8 : (int32_t)cuts.len;
+        return;
+    }
+    if (cuts.left < (int32_t)n) {
+        cuts.at = cuts.left > 0 ? cuts.left : 0;
+        cuts.step = (uint8_t)((cuts.step + 1u) % CUT_STEPS);
+        cuts.left = cuts.at + (int32_t)cuts.len;
+    }
+    cuts.left -= (int32_t)n;
+}
+
+static grav_cut_t cuts_span(uint32_t pos, uint32_t end)   /* for the block's samples pos to end */
+{
+    const uint32_t v = perf.knob[0];
+    const grav_cut_t c = {
+        .fx = perf.fx, .fine = v < 25u ? 0u : v < 63u ? 1u : v < 88u ? 2u : 3u, .step = cuts.step, .len = cuts.len,
+        .at = (int16_t)(cuts.at >= (int32_t)pos && cuts.at < (int32_t)end ? cuts.at - (int32_t)pos : -1)
+    };
+    return c;
 }

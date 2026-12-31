@@ -61,7 +61,7 @@ static void midi_defaults(settings_t *s)    /* as before: S1..S4 on 1..4, D1..D4
 
 static void settings_defaults(void)
 {
-    perf_defaults(&set.performance);
+    memset(set.live_old, 0, sizeof set.live_old);
     set.magic = SET_MAGIC;
     midi_defaults(&set);
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {   /* the mixer: every track through the effect at its full
@@ -70,7 +70,7 @@ static void settings_defaults(void)
         set.vol[t] = 100;
         set.pan[t] = 50;
     }
-    set.show = SHOW_30;
+    set.show_old = 0;
     memset(set.show_reserved, 0, sizeof set.show_reserved);
     set.cpu = 0;
     set.mute = 0;
@@ -214,7 +214,7 @@ static int set_size_known(int n)
 /* a record an older version saved (loaded: its size): what it lacks at its defaults */
 static void settings_upgrade(settings_t *s, int loaded)
 {
-    if (loaded <= 1600) perf_defaults(&s->performance);
+    if (loaded <= 1600) memset(s->live_old, 0, sizeof s->live_old);
     if (loaded <= SET_SIZE_043) s->show_reserved[1] = 0;
     {                                        /* (0.77) the chain: none before, none if not sound */
         int ok = loaded > SET_SIZE_076 && s->chain_n >= 2u && s->chain_n <= CHAIN_MAX;
@@ -269,8 +269,8 @@ static void settings_upgrade(settings_t *s, int loaded)
     if (loaded <= SET_SIZE_042)              /* (before 0.43: no pans; each in the centre) */
         for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
             s->pan[t] = 50;
-    if (loaded <= SET_SIZE_043 || s->show >= SHOW_N)   /* (before 0.44: no show; 30 S) */
-        s->show = SHOW_30;
+    if (loaded <= SET_SIZE_043)
+        s->show_old = 0;
     if (loaded <= SET_SIZE_043 || s->cpu > 1u)
         s->cpu = 0;
     for (uint32_t t = 0; t < SYNTH_S_TRACKS; t++) {   /* (0.58: before, SUSTAIN 70 and LIN: 0, reserved) */
@@ -330,7 +330,6 @@ static int percent_ok(const uint8_t *v, uint32_t n)   /* every one 0..100 */
 /* every value of a record (brought up to date) in its range: else none of it is taken */
 static int settings_valid(const settings_t *s, int loaded)
 {
-    if (!perf_valid(&s->performance)) return 0;
     uint32_t voices = 0;
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++) {
         const uint32_t engine = t < SYNTH_S_TRACKS ? s->trk_engine[t] : s->drum_engine[t - SYNTH_S_TRACKS];
@@ -441,7 +440,7 @@ void app_init(void)
 {
     beside_init();
     memset(&perf, 0, sizeof perf);
-    perf.knob[1] = 50;
+    perf.knob[0] = perf.knob[1] = 50;
     memset(&pown, 0, sizeof pown);
     if (undo_room())
         undo_own.parts = undo_own.more = 0;
@@ -449,7 +448,6 @@ void app_init(void)
     synth_event_queue_init(&synth_queue);
     grav_engine_init(&grav_engine);
     int loaded;
-    perf_kept_on = perf_ready = 0;
     const int tempo_old = settings_load(&loaded);
     for (uint32_t t = 0; t < SYNTH_TRACKS; t++)
         for (uint32_t i = 0; i < 3; i++)

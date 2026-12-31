@@ -7,7 +7,7 @@ tap HOME
 tap HOME
 tap HOME
 wait 60
-expect page 39
+expect page 38
 key w3 down 100 0
 wait 30
 key w3 up
@@ -225,7 +225,7 @@ tap HOME
 tap HOME
 tap HOME
 wait 60
-expect page 39
+expect page 38
 turn K2 5
 wait 30
 tap SAVE

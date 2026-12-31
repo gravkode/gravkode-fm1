@@ -1,12 +1,13 @@
 # (1.7) HOME, SEQ and EDIT held while another button is pressed or a knob turned: they did their part, so let go they
 # are no taps. Until 1.6.1 HOME + FX opened FX and then went to HOME, SEQ + PLAY played and then turned step mode on.
+# (1.14: HOME + FX is LIVE, and stays.)
 wait 300
 tap EDIT
 press HOME
 tap FX
 release HOME
 wait 50
-expect page 4
+expect page 33
 tap EDIT
 press HOME
 tap PLAY
@@ -53,7 +54,7 @@ expect page 8
 turn SELECT 4
 tap ARP
 wait 50
-expect page 35
+expect page 34
 tap ARP
 wait 50
-expect page 42
+expect page 41

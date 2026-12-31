@@ -51,7 +51,7 @@ tap HOME
 wait 60
 tap HOME
 wait 60
-expect page 39
+expect page 38
 shot song-factory.png
 tap PLAY
 wait 3000

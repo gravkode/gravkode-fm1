@@ -72,25 +72,6 @@ static void frame(void)
         lcd_fill(0, 0, 240, 240, C_BLACK);
         ui.redraw = 1;
     }
-    if (ui.show && !seq.playing)             /* the show: over once stopped */
-        show_end();
-    if (ui.show_clear) {
-        ui.show_clear = 0;
-        lcd_fill(0, 0, 240, 240, C_BLACK);
-        ui.redraw = 1;
-    }
-    if (!ui.show && show_due(now))
-        show_begin(now);
-    if (ui.show) {                           /* (the page's own drawing waits) */
-        show_track(now);
-        ui.redraw = ui.redraw_grid = 0;
-        if (now - sh.frame_at >= frame_ms()) {
-            sh.frame_at = now;
-            draw_show_frame(now);
-            ui.frames++;
-        }
-        return;
-    }
     ui.drawing = 1;                          /* (1.7: PLAY and the keys between its strips: input_urgent) */
     if (ui.redraw_band && (list_open() || ui.splash_until))   /* (a list or the splash over the band: the whole) */
         ui.redraw = 1;
@@ -114,13 +95,11 @@ static void frame(void)
         ui.redraw_band = 0;
         ui.band_frames++;
         draw_bottom();
-    } else if (active_page == PAGE_LIVE && !list_open() && !ui.splash_until &&
-               (int32_t)(now - perf.at) >= (int32_t)frame_ms() && (seq.playing || perf.cart != perf.knob[0] * 2 || now - ui.idle_at < 550u)) {
-        cv_begin(240, 76, C_BLACK);
-        perf_landscape(0);
-        cv_blit(0, 56);
-        if (perf_hot != perf_turned())
-            ui.redraw = 1;
+    } else if (active_page == PAGE_LIVE && !list_open() && !ui.splash_until && now - perf.at >= frame_ms()) {
+        cv_begin(240, LV_STRIP, C_BLACK);
+        live_strip();
+        cv_blit(0, 36);
+        ui.redraw |= perf_hot != perf_turned();
     } else if (ui.dial_dirty && now - ui.grid_at < 80u && animate_dials(now)) {
         /* Give a moving knob a turn before the next decorative frame. */
     } else if (ui.redraw_grid) {

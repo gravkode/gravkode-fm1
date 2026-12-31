@@ -167,7 +167,7 @@ def installed(m, pats, wav=''):
     rec = []
     if m.get('song'):
         s = song_bytes(m, at)
-        out += [*sent(SONG, s), 'tap HOME', 'tap HOME', 'tap HOME', 'wait 60', 'expect page 39', f'expect song_n {len(m["song"]["rows"])}']
+        out += [*sent(SONG, s), 'tap HOME', 'tap HOME', 'tap HOME', 'wait 60', 'expect page 38', f'expect song_n {len(m["song"]["rows"])}']
         secs = pf.Song.parse(s).seconds({n: pats[i][1] for i, n in at.items()})
         out += [f'usbwav {wav}.wav'] * bool(wav) + ['tap PLAY', 'wait 500', 'expect song_on 1', f'wait {int(secs * 1000) - 3500}', 'expect seq_playing 1', 'expect song_on 1', 'wait 6000',
                 'expect seq_playing ' + '01'[m['song']['at_end'] == 'LOOP']] + ['usbwavstop'] * bool(wav)

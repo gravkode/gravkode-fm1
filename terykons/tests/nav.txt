@@ -57,10 +57,10 @@ wait 30
 expect page 27
 tap FX
 wait 30
-expect page 37
+expect page 36
 tap FX
 wait 30
-expect page 38
+expect page 37
 tap FX
 wait 30
 expect page 4
@@ -83,7 +83,7 @@ said PAGE ARP 2, 2 OF 5
 # (1.2) again: RANDOM; again ARP; and back to ARP 2
 tap ARP
 wait 30
-expect page 35
+expect page 34
 said PAGE RANDOM, 3 OF 5
 press ARP
 turn SELECT 4

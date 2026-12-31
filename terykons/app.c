@@ -67,7 +67,7 @@ enum { PART_SOUND, PART_MIXER, PART_EFFECT, PART_TEMPO, PARTS, PART_MASTER = PAR
 #include "app/dials.c"
 #include "app/home.c"
 #include "ui/scene.c"
-#include "app/show.c"
+#include "app/splash.c"
 #include "app/lake.c"
 #include "app/grid.c"
 #include "app/overlays.c"

@@ -11,7 +11,7 @@ tap HOME
 tap HOME
 wait 60
 said PAGE SONG, 4 OF 4
-expect page 39
+expect page 38
 shot song-empty.png
 # a white key at END adds a row, the cursor stays there: P1, P3, P2
 key 0 down 100 0
@@ -100,7 +100,7 @@ tap HOME
 tap HOME
 tap HOME
 wait 60
-expect page 39
+expect page 38
 turn SELECT 2
 wait 60
 expect song_at 2
@@ -262,7 +262,7 @@ tap HOME
 tap HOME
 tap HOME
 wait 60
-expect page 39
+expect page 38
 expect song_at 1
 tap PLAY
 wait 1000

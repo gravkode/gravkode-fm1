@@ -302,9 +302,8 @@ static void knob_page(uint32_t page, uint32_t i, knob_t *k)
             k->frac = set.sky == SKY_DAY ? 0 : 25600;
             return;
         }
-        if (i) {                             /* SHOW */
-            text_cat(k->value, SHOW_NAME[set.show < SHOW_N ? set.show : SHOW_30]);
-            k->frac = (int32_t)set.show * 25600 / (int32_t)(SHOW_N - 1u);
+        if (i) {                             /* (K3 nothing; SHOW in 0.44..1.13) */
+            k->frac = KNOB_NONE;
             return;
         }
         text_cat(k->value, PALETTES[theme_palette()].name);

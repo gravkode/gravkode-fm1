@@ -23,17 +23,6 @@ static const uint8_t FX_DEFAULT[FX_N] = {0, 40, 55, 70, 60, 0, 7, 35};   /* (bot
 #define FX_LAYOUT 1u                         /* fx_layout: the knobs as 0.32 has them */
 #define FX_OLD_REVERB 7u                     /* (Beads' REVERB, as saved before: HALL's AMOUNT now) */
 
-/* The first 1600 bytes stay identical to the 1.0 settings layout. */
-enum { PF_VOL, PF_SEND=8, PF_PAN=16, PF_TONE=24, PF_DECAY=32, PF_DRIVE=40,
-       PF_CUT=48, PF_RES=52, PF_HALL=56, PF_TIME, PF_ECHO, PF_FB, PF_MASTER,
-       PF_WARM, PF_BLEND, PF_DJ, PERF_N };
-typedef struct { uint8_t dest; int8_t depth; } perf_route_t;
-typedef struct {
-    uint8_t scene[2][PF_DJ];
-    uint8_t saved, groups, mute[4];
-    perf_route_t route[4][4];
-} perf_bank_t;
-
 #define SET_MAGIC 0x47525639u
 /* GLO's METRONOME: clicks while recording live; OFF; COUNT: and a bar's count-in when recording starts from a stop */
 enum { METRO_REC, METRO_OFF, METRO_COUNT };
@@ -44,10 +33,6 @@ enum { CLOCK_OFF, CLOCK_IN, CLOCK_OUT, CLOCK_BOTH };   /* and CLOCK (with Start,
  * tempo; NIGHT (as it comes) a moon, stars twinkling at each hi-hat. (0.46: OFF, black, gone; as saved, NIGHT) */
 enum { SKY_NIGHT = 1, SKY_DAY = 3 };         /* (0.30.2: NIGHT as it comes; 0 and 2, as saved before, are NIGHT) */
 static const char *const SKY_NAME[4] = {"NIGHT", "NIGHT", "NIGHT", "DAY"};
-/* GLO's SCREEN, K3 SHOW: how long playing with nothing touched before the show (OFF: never) */
-enum { SHOW_OFF, SHOW_10, SHOW_30, SHOW_60, SHOW_120, SHOW_N };
-static const char *const SHOW_NAME[SHOW_N] = {"OFF", "10 S", "30 S", "1 MIN", "2 MIN"};
-static const uint32_t SHOW_MS[SHOW_N] = {0u, 10000u, 30000u, 60000u, 120000u};
 #define BLE_SET_ON 2u
 /* (0.63) MIDI out: to the computer over USB and to the one connected over Bluetooth (a link no one listens on takes
  * nothing; a build without Bluetooth: USB alone) */
@@ -116,8 +101,7 @@ typedef struct {
     uint8_t usb_audio;                   /* (0.42, a byte reserved in 0.39..0.41: 0) GLO's USB: AUDIO, 0 STEREO, 1 MULTI */
     uint8_t chord_12;                    /* (1.12, reserved before: 0) S1's and S2's CHORD, CH_*, 4 bits each */
     uint8_t pan[SYNTH_TRACKS];           /* the mixer's PAN (SEL again): 0 left .. 50 centre .. 100 right */
-    uint8_t show;                        /* GLO's SCREEN, K3 SHOW (SHOW_*): playing and nothing touched so long,
-                                          * the screen a show of the music; older settings: 30 S */
+    uint8_t show_old;                    /* (0.44..1.13) SHOW, a picture of the music after a while: kept as saved, not read */
     uint8_t cpu;                         /* (0.46, reserved before: 0) DEBUG's K3: the CPU's clock from the next start,
                                           * 0 360 MHz (the stock one), 1 396 (app_cpu_396) */
     uint8_t show_reserved[2];
@@ -139,7 +123,7 @@ typedef struct {
     uint8_t chain_reserved[2];           /* (1.4) [0]: BUS_SAVED, osc[], mod[], env[] above the master bus's;
                                           * (1.7) [1]: BUS_GAIN_SAVED, env[2] its GAIN (until 1.6 whatever was there) */
     uint8_t chord_34;                    /* (1.12, reserved before: 0) S3's and S4's CHORD */
-    perf_bank_t performance;
+    uint8_t live_old[164];               /* LIVE's scenes, macros and mute groups until 1.13: kept as saved, not read */
 } settings_t;
 #define SCALES 11u                       /* the keys' scales, OFF among them (scale.c) */
 enum { CH_OFF, CH_TRIAD, CH_7TH, CH_9TH, CH_6TH, CH_SUS4, CH_POWER, CH_MINOR, CH_MINOR7, CH_MINOR9, CH_N };   /* CHORD */
@@ -165,10 +149,10 @@ enum { CH_OFF, CH_TRIAD, CH_7TH, CH_9TH, CH_6TH, CH_SUS4, CH_POWER, CH_MINOR, CH
 #define MIX_FLT_OFF 50u                  /* the mixer's FILTER at its centre: off */
 #define MIX_RES_DEFAULT 30u
 #define MIX_FLT_REST 300u                /* ms: FILTER turned on to OFF rests there while turned on (a centre detent) */
-_Static_assert(__builtin_offsetof(settings_t, performance) == 1600 && SET_SIZE_076 == __builtin_offsetof(settings_t, chain_n) &&
+_Static_assert(__builtin_offsetof(settings_t, live_old) == 1600 && sizeof(settings_t) == 1764 && SET_SIZE_076 == __builtin_offsetof(settings_t, chain_n) &&
                SET_SIZE_070 == __builtin_offsetof(settings_t, trk_chr) &&
                SET_SIZE_061 == __builtin_offsetof(settings_t, trk_vel) &&
-               SET_SIZE_043 == __builtin_offsetof(settings_t, show) &&
+               SET_SIZE_043 == __builtin_offsetof(settings_t, show_old) &&
                SET_SIZE_051 == __builtin_offsetof(settings_t, trk_flt) &&
                SET_SIZE_042 == __builtin_offsetof(settings_t, pan) &&
                SET_SIZE_037 == __builtin_offsetof(settings_t, midi_ch) &&
@@ -328,7 +312,7 @@ enum {
     PAGE_SHAPE,                          /* a drum track's: EDIT after its DRUM page (OSC's): SHAPE's knobs */
     PAGE_SOUND,
     PAGE_OUTPUT,
-    PAGE_SCREEN,                         /* GLO again: THEME, SKY, SHOW (GLO again: DEMOS) */
+    PAGE_SCREEN,                         /* GLO again: THEME, SKY (GLO again: DEMOS) */
     PAGE_MIXER,                          /* SEL: the eight tracks' LEVEL, SEND, mutes; the effect's RETURN */
     PAGE_ARP,                            /* ARP: the selected track's arpeggiator: MODE, RATE, OCTAVES */
     PAGE_ARP_2,                          /* ARP again: GATE, HOLD */
@@ -350,7 +334,7 @@ enum {
     PAGE_CHARACTER,                      /* (0.71) a synth track's sound after FLT MOD: DRIVE, TYPE, DRIFT */
     PAGE_SUB,                            /* (0.71) and its sub-oscillator's LEVEL, WAVE, OCTAVE */
     PAGE_UNISON,                         /* (0.72) and its UNISON, DETUNE, SPREAD (before OUTPUT) */
-    PAGE_LIVE, PAGE_MAP,
+    PAGE_LIVE,                           /* FX held: the whole mix played by hand (live_controls.c) */
     PAGE_RANDOM,                         /* (1.2) ARP a third time: the track's steps varied by chance (random.c) */
     PAGE_PATTERN,                        /* (1.3) HOME a third time: what of its sound is the pattern's own */
     PAGE_GLUE, PAGE_EQ,                  /* (1.4) FX 5 and 6: the master bus, a compressor and three bands */
@@ -361,7 +345,6 @@ enum {
     PAGE_KEYS,                           /* (1.12) ARP a fifth time: the keys' scale and chords (scale.c, keys_page.c) */
     PAGE_N
 };
-#define IS_PERF(p) ((p) == PAGE_LIVE || (p) == PAGE_MAP)
 #define IS_BUS_PAGE(p) ((p) == PAGE_GLUE || (p) == PAGE_EQ)
 #define IS_BUS_KNOB(p, i) (IS_BUS_PAGE(p) || ((p) == PAGE_MASTER && (i) == 3u))   /* (1.7) MASTER's K4, GAIN */
 #define IS_FX_PAGE(p) (((p) >= PAGE_FX_HALL && (p) <= PAGE_FX_ECHO) || (p) == PAGE_MASTER || IS_BUS_PAGE(p))
@@ -387,7 +370,7 @@ static const char *const PAGE_NAME[PAGE_N] = {"OSC", "MOD", "ENV", "GLO", "HALL"
                                               "HOME", "SHAPE", "DETAIL", "OUTPUT", "SCREEN", "MIXER", "ARP",
                                               "ARP 2", "TEMPO", "MIDI", "USB", "PAN", "FILTER",
                                               "FLT MOD", "FILTER", "DEMOS", "ENV 2", "CLICK", "BT", "MASTER",
-                                              "SIDECHAIN", "SC TIME", "CHARACTER", "SUB", "UNISON", "LIVE", "MAP", "RANDOM", "PATTERN",
+                                              "SIDECHAIN", "SC TIME", "CHARACTER", "SUB", "UNISON", "LIVE", "RANDOM", "PATTERN",
                                               "GLUE", "EQ", "SONG", "LINK", "BT AUDIO", "EUCLID", "KEYS"};
 static const char *page_name(uint32_t page);
 static uint32_t engine_shown(void);          /* (sound.c) */

@@ -151,13 +151,13 @@ static void draw_demos_page(void)
     cv_text(230 - text_w(&FONT_XS, t), 131, &FONT_XS, t, (!all && song.s.n) || need ? C_DIM : missing ? C_WHITE : C_HI);
 }
 
-/* GLO's SCREEN: K1 THEME, K2 SKY, K3 SHOW; under the knobs every palette's swatch in THEME's order, the one shown
+/* GLO's SCREEN: K1 THEME, K2 SKY; under the knobs every palette's swatch in THEME's order, the one shown
  * framed (below the knobs' tiles, so a knob turning never redraws them) */
 static void draw_screen_page(void)
 {
     int32_t h, r;
     const int32_t y = knob_row(&h, &r) + h + 3;
-    draw_dials(knob_row(&h, &r), 7u, 0);     /* (K3 SHOW since 0.44) */
+    draw_dials(knob_row(&h, &r), 3u, 0);
     for (uint32_t i = 0; i < THEMES; i++) {  /* (0.46: eleven, 21 apart) */
         const palette_t *pl = &PALETTES[THEME_ORDER[i]];
         const int32_t x = 7 + (int32_t)i * 21;

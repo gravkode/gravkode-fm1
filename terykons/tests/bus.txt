@@ -9,7 +9,7 @@ tap FX
 expect page 27
 tap FX
 wait 240
-expect page 37
+expect page 36
 expect param0 0
 expect param1 81
 expect param2 100
@@ -29,7 +29,7 @@ wait 700
 shot glue.png
 tap FX
 wait 240
-expect page 38
+expect page 37
 expect param0 24
 expect param1 24
 expect param2 24
@@ -65,7 +65,7 @@ press FX
 turn SELECT -1
 release FX
 wait 100
-expect page 38
+expect page 37
 turn K1 -11
 expect param0 37
 tap SAVE
@@ -78,14 +78,14 @@ tap FX
 tap FX
 tap FX
 wait 200
-expect page 37
+expect page 36
 expect param0 45
 expect param1 0
 expect param2 0
 expect param3 100
 tap FX
 wait 200
-expect page 38
+expect page 37
 expect param0 37
 expect param1 17
 expect param2 29

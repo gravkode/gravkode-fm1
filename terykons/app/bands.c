@@ -434,7 +434,7 @@ static void draw_header(void)
 {
     char t[4];
     cv_begin(240, 32, C_BLACK);
-    const int live = perf.on && !IS_PERF(active_page);
+    const int live = perf.on || active_page == PAGE_LIVE;
     draw_badge(4, 3);
     cv_text(38, 3, &FONT_T, live ? "LIVE" : SYNTH_IS_DRUM(track_sel) ? "DRUM" : "SYNTH", C_HI);   /* (1.14) its kind */
     text_fit(38, 14, 54, grav_engine_name(engine_shown()), sound_shown() ? C_HI : C_WHITE);   /* (a step held with a
@@ -491,9 +491,9 @@ static void draw_page(void)
         cv_blit(0, 36);
         return;
     }
-    if (active_page != PAGE_HOME)             /* (HOME's terricons: named in the bottom band; step mode too, 0.28) */
+    if (active_page != PAGE_HOME && active_page != PAGE_LIVE)   /* (HOME's terricons: named in the bottom band; step mode too, 0.28) */
         draw_tabs(2);                        /* (0.50; the track's line until 0.49: under them now, on the knobs' pages) */
-    if (IS_PERF(active_page))
+    if (active_page == PAGE_LIVE)
         perf_draw();
     else if (active_page == PAGE_GLO)
         draw_glo();
@@ -623,8 +623,9 @@ static void draw_bottom(void)
         return;
     }
     cv_begin(240, 60, C_BLACK);
-    cv_rect(8, 0, 224, 1, C_LINE);
-    if (IS_PERF(active_page))
+    if (active_page != PAGE_LIVE)
+        cv_rect(8, 0, 224, 1, C_LINE);
+    if (active_page == PAGE_LIVE)
         perf_footer();
     else if (IS_MIXER_PAGE(active_page))
         draw_mixer_band();

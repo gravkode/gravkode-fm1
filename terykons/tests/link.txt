@@ -24,7 +24,7 @@ tap GLO
 wait 60
 tap GLO
 wait 30
-expect page 40
+expect page 39
 expect tab 5
 said PAGE LINK, 6 OF 9
 shot link-off.png
@@ -74,7 +74,7 @@ expect link_bpm_x10 1250
 # K1 left: off, the adapter gone, the tempo stays
 tap GLO
 wait 60
-expect page 40
+expect page 39
 turn K1 -1
 wait 800
 expect abl 0
@@ -187,7 +187,7 @@ tap HOME
 wait 30
 tap HOME
 wait 60
-expect page 39
+expect page 38
 key 0 down 100 0
 wait 30
 key 0 up
@@ -268,7 +268,7 @@ tap GLO
 wait 30
 tap GLO
 wait 30
-expect page 40
+expect page 39
 turn K2 1
 wait 4000
 expect abl_over 2
