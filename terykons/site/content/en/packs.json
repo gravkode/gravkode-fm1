@@ -79,7 +79,7 @@
   "Packs go into empty patterns only. No pattern you have saved is written over or deleted.",
   "The pack's song goes in by itself only when the `SONG` page is empty. If you have a song there, it stays until you tick the box.",
   "Before the first write you get an undo file. Take it out removes the pack and brings your song back, and leaves alone every pattern you have changed since.",
-  "Terykons 1.7.0 or later is needed. The packs have no `LIVE` sets of their own, your scenes stay as they are."
+  "Terykons 1.7.0 or later is needed."
  ],
  "file_h": "From a file",
  "file_t": "A pack you have downloaded, one from somebody else, or an undo file.",

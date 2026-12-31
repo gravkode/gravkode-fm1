@@ -26,7 +26,7 @@ WORDS = {
         "HOME": "MAIN", "SAVE": "PRESETS", "ARP": "ARPEGGIO", "SEQ": "STEPS", "PLAY": "START/STOP", "REC": "RECORD",
         "OCT": "OCTAVE · STEP PAGES",
         "foot1": "WHITE KEYS: NOTES · IN STEP MODE (SEQ) THE 16 STEPS: TAP ON / OFF, HOLD + KNOB: ITS OWN VALUE",
-        "foot2": "BLACK KEYS 1–8 IN STEP MODE: THE TRACKS S1–S4, D1–D4 · HOLD HOME, SEQ, EDIT OR SAVE: ITS KEYS SHOWN",
+        "foot2": "BLACK KEYS 1–8 IN STEP MODE: THE TRACKS S1–S4, D1–D4 · FX HELD: LIVE · HOME, SEQ, EDIT, SAVE HELD: ITS KEYS",
     },
     "uk": {
         "MASTER": "ГУЧНІСТЬ", "SELECT": "ДОРІЖКА", "PRESETS": "ЗВУКИ", "ALGORITHM": "РУШІЙ",
@@ -35,7 +35,7 @@ WORDS = {
         "HOME": "ГОЛОВНА", "SAVE": "ПРЕСЕТИ", "ARP": "АРПЕДЖІО", "SEQ": "КРОКИ", "PLAY": "СТАРТ/СТОП", "REC": "ЗАПИС",
         "OCT": "ОКТАВА · СТОРІНКИ КРОКІВ",
         "foot1": "БІЛІ КЛАВІШІ: НОТИ · У ПОКРОКОВОМУ РЕЖИМІ (SEQ) 16 КРОКІВ: НАТИСНИ — Є ЧИ НЕМА, ТРИМАЙ + РУЧКА — СВОЄ ЗНАЧЕННЯ",
-        "foot2": "ЧОРНІ 1–8 У ПОКРОКОВОМУ РЕЖИМІ: ДОРІЖКИ S1–S4, D1–D4 · ЗАТИСНИ HOME, SEQ, EDIT ЧИ SAVE: ЇХНІ КЛАВІШІ НА ЕКРАНІ",
+        "foot2": "ЧОРНІ 1–8 У ПОКРОКОВОМУ РЕЖИМІ: ДОРІЖКИ S1–S4, D1–D4 · FX ЗАТИСНУТО: LIVE · HOME, SEQ, EDIT, SAVE: ПІДКАЗКА",
     },
 }
 ROW1, ROW2 = ["FX", "SEL", "ENV", "LFO", "EDIT", "GLO"], ["HOME", "SAVE", "ARP", "SEQ", "PLAY", "REC"]

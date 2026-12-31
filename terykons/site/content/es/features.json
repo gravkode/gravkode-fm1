@@ -30,7 +30,7 @@
     },
     {
      "h": "{n_sounds} sonidos de fábrica",
-     "t": "Cuatro bancos: Factory, Club, Warm e Industrial. Y 64 huecos para los tuyos."
+     "t": "La lista va por tipos: bajos, leads, pads, bombos, hats. Cuatro bancos: Factory, Club, Warm e Industrial. Y 64 huecos para los tuyos."
     },
     {
      "h": "Teclas que sienten la mano",
@@ -129,24 +129,24 @@
    "to": "live",
    "s": "live",
    "h": "LIVE",
-   "t": "Una página para tocar en directo: lo importante, bajo cuatro mandos.",
+   "t": "Mantén [[FX]] en cualquier página y toca con la propia mezcla.",
    "b": "Abrir LIVE",
    "list": [
     {
-     "h": "Dos escenas y un morph",
-     "t": "`MORPH` lleva la mezcla, los sonidos y los efectos de la escena A a la B."
+     "h": "Mutes y solos",
+     "t": "Las blancas 1–8 quitan pistas y las negras dejan una sola. [[OCT-]] quita la batería y [[OCT+]] lo devuelve todo."
     },
     {
-     "h": "Cuatro macros",
-     "t": "Cada mando mueve hasta cuatro parámetros, cada uno con su profundidad."
+     "h": "Cortes y bucles",
+     "t": "Mantén una blanca de la 9 a la 14: cuatro dibujos trocean el ritmo y dos bucles dan vueltas. Siempre a tempo."
     },
     {
-     "h": "Grupos de mute",
-     "t": "Cuatro conjuntos de pistas en las teclas 5–8: un corte o un drop con un toque."
+     "h": "Del revés y parada de cinta",
+     "t": "La blanca 15 toca cada semicorchea del revés y la 16 para la mezcla como una cinta."
     },
     {
-     "h": "Sets preparados",
-     "t": "Escenas, mandos y grupos para cada una de las seis demos: [[EDIT]] + tecla blanca 9–14."
+     "h": "Cuatro mandos",
+     "t": "`CUT`, `FILTER`, `SPACE` y `HEAT` para toda la mezcla. Siguen actuando después de salir de la página."
     }
    ]
   },

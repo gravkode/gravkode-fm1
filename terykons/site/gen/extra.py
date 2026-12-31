@@ -224,11 +224,13 @@ def views(data):
     note = lambda c: [k['note'] for k in data['keys'] if k['colour'] == c]
     n16 = [str(i) for i in range(1, 17)]
     k4 = ['K1', 'K2', 'K3', 'K4']
+    b8 = [f'key {k["key"]}' for k in data['keys'] if k['colour'] == 'black'][:8]
     return {'play': dict(screen='home-day', light=['whites', 'blacks'], white=note('white'), black=note('black')),
             'steps': dict(screen='seq-steps', light=['SEQ', 'whites'], white=n16, black=T),
             'patterns': dict(screen='hint-home', light=['HOME', 'whites'], white=['P' + n for n in n16]),
             'mixer': dict(screen='mixer', light=['SEL', 'whites'], white=['MUTE\n' + t for t in T], black=['SOLO\n' + t for t in T]),
-            'live': dict(screen='live', light=['HOME', 'SEL', 'whites', *k4], white=['A', 'B', 'ON', 'MAP', *[f'GRP\n{i}' for i in range(1, 5)], *['MUTE\n' + t for t in T]]),
+            'live': dict(screen='live-main', light=['FX', 'OCT-', 'OCT+', 'whites', *b8, *k4],
+                         white=[*['MUTE\n' + t for t in T], *[f'CUT\n{i}' for i in range(1, 5)], 'LOOP\n1/8', 'LOOP\n1/16', 'REV', 'TAPE\nSTOP'], black=['SOLO\n' + t for t in T]),
             'song': dict(screen='song', light=['HOME', 'whites', *k4], white=['P' + n for n in n16], black=['MUTE\n' + t for t in T]),
             'save': dict(screen='save-slots', light=['SAVE', 'whites'], white=n16)}
 

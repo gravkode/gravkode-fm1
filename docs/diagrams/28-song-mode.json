@@ -82,7 +82,7 @@
   {"x": 180, "y": 213, "text": "X1", "bold": true, "size": 18},
   {"x": 48, "y": 253, "text": "5", "bold": true},
   {"x": 180, "y": 253, "text": "X4", "bold": true, "size": 18},
-  {"x": 608, "y": 286, "text": {"en": "Not in a row: LIVE’s scenes, FILL, the MASTER knob.", "uk": "Немає в рядку: сцен LIVE, FILL, ручки MASTER.", "ru": "Нет в строке: сцен LIVE, FILL, ручки MASTER."}, "room": 360},
+  {"x": 608, "y": 286, "text": {"en": "Not in a row: LIVE’s knobs and effects, FILL, the MASTER knob.", "uk": "Немає в рядку: ручок та ефектів LIVE, FILL, ручки MASTER.", "ru": "Нет в строке: ручек и эффектов LIVE, FILL, ручки MASTER."}, "room": 360},
   {"x": 608, "y": 318, "text": {"en": "It comes in on the first step.", "uk": "Входить на першому кроці.", "ru": "Входит на первом шаге."}},
   {"x": 14, "y": 364, "text": {"en": "On the SONG page (HOME, page 4)", "uk": "На сторінці SONG (HOME, сторінка 4)", "ru": "На странице SONG (HOME, страница 4)"}, "bold": true}
  ],

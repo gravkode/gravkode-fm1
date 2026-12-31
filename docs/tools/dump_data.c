@@ -87,7 +87,7 @@ _Static_assert(sizeof ENGINE_ID / sizeof ENGINE_ID[0] == GRAV_ENGINE_ALL, "a nam
 static const char *const PAGE_ID[] = {
     P(OSC), P(MOD), P(ENV), P(GLO), P(FX_HALL), P(FX_TAPE), P(FX_ECHO), P(DEBUG), P(HOME), P(SHAPE), P(SOUND), P(OUTPUT),
     P(SCREEN), P(MIXER), P(ARP), P(ARP_2), P(TEMPO), P(MIDI), P(USB), P(PAN), P(FILTER), P(FLT_MOD), P(MIX_FLT), P(DEMOS),
-    P(ENV_2), P(CLICK), P(BLE), P(MASTER), P(SC), P(SC_TIME), P(CHARACTER), P(SUB), P(UNISON), P(LIVE), P(MAP), P(RANDOM),
+    P(ENV_2), P(CLICK), P(BLE), P(MASTER), P(SC), P(SC_TIME), P(CHARACTER), P(SUB), P(UNISON), P(LIVE), P(RANDOM),
     P(PATTERN), P(GLUE), P(EQ), P(SONG), P(LINK), P(BT_AUDIO), P(EUCLID), P(KEYS)};
 #undef P
 _Static_assert(sizeof PAGE_ID / sizeof PAGE_ID[0] == PAGE_N, "a name for every page");
@@ -105,11 +105,10 @@ typedef struct {
     uint16_t bpm;
     uint8_t own;
     song_t song;
-    perf_bank_t map;
     uint8_t live[4];
     uint8_t link[sizeof link.r];
     settings_t set;
-    uint8_t rnd[4], eu[4], cursor[4];
+    uint8_t rnd[4], eu[4], cursor[2];
 } dd_snap_t;
 
 static void dd_snap(dd_snap_t *s)
@@ -131,7 +130,6 @@ static void dd_snap(dd_snap_t *s)
     s->bpm = seq.bpm;
     s->own = (uint8_t)parts_own();
     s->song = song.s;
-    s->map = set.performance;
     memcpy(s->live, perf.knob, sizeof s->live);
     memcpy(s->link, &link.r, sizeof s->link);
     s->set = set;
@@ -140,9 +138,7 @@ static void dd_snap(dd_snap_t *s)
     s->rnd[3] = rnd.roll;
     memcpy(s->eu, rnd.eu, 4);
     s->cursor[0] = (uint8_t)song.at;
-    s->cursor[1] = perf.macro;
-    s->cursor[2] = perf.slot;
-    s->cursor[3] = ui.fm_op[track_sel];
+    s->cursor[1] = ui.fm_op[track_sel];
 }
 
 /* where it is kept, in PATTERN's own words: a pattern has its own SOUND, MIXER, EFFECT and TEMPO, or the song's */
@@ -158,7 +154,6 @@ static const char *dd_scope(const dd_snap_t *a, const dd_snap_t *b)
     if (a->bpm != b->bpm) return "tempo";
     if (memcmp(&a->pat, &b->pat, sizeof a->pat)) return "pattern";
     if (memcmp(&a->song, &b->song, sizeof a->song)) return "song";
-    if (memcmp(&a->map, &b->map, sizeof a->map)) return "live_map";
     if (memcmp(a->live, b->live, sizeof a->live)) return "live";
     if (memcmp(a->link, b->link, sizeof a->link)) return "link_settings";
     if (memcmp(&a->set, &b->set, sizeof a->set)) return "global_settings";
@@ -177,11 +172,15 @@ static void dd_read(dd_val_t *v)
 {
     knob_t k = {.name = "", .hint = "", .frac = KNOB_NONE};
     memset(v, 0, sizeof *v);
-    if (dd_index >= 0 && !IS_PERF(active_page) && active_page != PAGE_DEBUG)
+    if (dd_index >= 0 && active_page != PAGE_LIVE && active_page != PAGE_DEBUG)
         knob_get((uint32_t)dd_index, &k);
     snprintf(v->value, sizeof v->value, "%s", k.value);
     snprintf(v->label, sizeof v->label, "%s", ui.msg[0]);
     snprintf(v->said, sizeof v->said, "%s", ui.msg[1]);
+    if (active_page == PAGE_LIVE && dd_index >= 0) {   /* (its values are on the page itself, no message) */
+        snprintf(v->label, sizeof v->label, "%s", perf_names[dd_index]);
+        int_text((int)perf.knob[dd_index] - (dd_index == 1 ? 50 : 0), v->said);
+    }
     v->frac = k.frac;
     v->name = k.name;
     v->hint = k.hint;
@@ -200,13 +199,7 @@ static const char *dd_stands(uint32_t i)
                     link.r.net == NET_OWN ? "OWN WI-FI" : "WI-FI");
     else if (active_page == PAGE_LIVE)
         int_text((int)perf.knob[i] - (i == 1u ? 50 : 0), t);
-    else if (active_page == PAGE_MAP) {
-        const perf_route_t *r = &set.performance.route[perf.macro][perf.slot];
-        if (i == 2u)
-            perf_label(r->dest, t);
-        else
-            int_text(!i ? perf.macro + 1 : i == 1u ? perf.slot + 1 : r->depth, t);
-    } else if (active_page == PAGE_DEBUG)
+    else if (active_page == PAGE_DEBUG)
         text_cat(t, !i ? (grav_dual_core ? "2" : "1") : i == 2u ? (set.cpu ? "396 MHZ" : "360 MHZ") : "");
     return t;
 }
@@ -307,34 +300,19 @@ static void dd_probe(const char *ctx, uint32_t enc, const char *how)
             automatic = info.kind < GC_FM;
         }
     }
-    /* one detent each way: what it writes, and which LIVE targets read it */
-    int base[PF_DJ];
+    /* one detent each way: what it writes */
     dd_snap(&a);
-    for (uint32_t i = 0; i < PF_DJ; i++)
-        base[i] = perf_base(i);
     dd_turn(-1);
     dd_read(&first);
     dd_snap(&b);
     const char *scope = dd_scope(&a, &b);
-    int32_t live = -1;
-    for (uint32_t i = 0; i < PF_DJ; i++)
-        if (live < 0 && perf_base(i) != base[i])
-            live = (int32_t)i;
     if (!strcmp(scope, "none")) {
         dd_turn(1);
         dd_turn(1);
         dd_snap(&b);
         scope = dd_scope(&a, &b);
-        for (uint32_t i = 0; i < PF_DJ; i++)
-            if (live < 0 && perf_base(i) != base[i])
-                live = (int32_t)i;
     }
     dd_ks("scope", scope);
-    if (live >= 0) {
-        char t[24];
-        perf_label((unsigned)live, t);
-        dd_ks("live_target", t);
-    }
     if (!automatic)
         dd_walk(-1, 0);
     const int n = automatic ? dd_walk_auto(dd_up) : dd_walk(1, dd_up);
@@ -362,10 +340,10 @@ static void dd_knobs(const char *ctx, const char *how)   /* the page's K1..K3, a
 {
     for (uint32_t i = 0; i < 4u; i++) {
         knob_t k = {.name = ""};
-        if (i == 3u && !IS_PERF(active_page) && dial_count() < 4u &&
+        if (i == 3u && active_page != PAGE_LIVE && dial_count() < 4u &&
             active_page != PAGE_HOME)            /* (HOME's K4, SPEED, turns without a dial) */
             continue;
-        if (!IS_PERF(active_page) && active_page != PAGE_DEBUG)
+        if (active_page != PAGE_LIVE && active_page != PAGE_DEBUG)
             knob_get(i, &k);
         if (active_page == PAGE_USB || (active_page == PAGE_DEBUG && i > 2u))
             continue;
@@ -375,7 +353,7 @@ static void dd_knobs(const char *ctx, const char *how)   /* the page's K1..K3, a
             continue;
         if (k.name && !strcmp(k.name, "--"))
             continue;
-        if (k.name && k.frac == KNOB_NONE && !k.name[0] && !IS_PERF(active_page) && active_page != PAGE_DEBUG)
+        if (k.name && k.frac == KNOB_NONE && !k.name[0] && active_page != PAGE_LIVE && active_page != PAGE_DEBUG)
             continue;
         dd_probe(ctx, EN_K1 + i, how);
     }
@@ -460,22 +438,14 @@ static void dd_pages(void)
             dd_knobs(d ? "drum" : "synth", "page");
             dd_done();
         }
-    for (uint32_t m = 0; m < 2u; m++) {      /* LIVE: HOME held, SEL; on it white key 4 its MAP */
-        if (!dd_child())
-            continue;
-        dd_press(B_HOME);
-        dd_tap(B_SEL);
-        dd_release(B_HOME);
-        ui.edit_down = 1;                    /* (scenes A and B caught, or MORPH has nothing to go between) */
-        perf_key(0);
-        perf_key(1);
-        ui.edit_down = 0;
-        if (m)
-            perf_key(3);
-        if (active_page != (m ? PAGE_MAP : PAGE_LIVE))
+    if (dd_child()) {                        /* LIVE: FX held, HOME: it stays */
+        dd_press(B_FX);
+        dd_tap(B_HOME);
+        dd_release(B_FX);
+        if (active_page != PAGE_LIVE)
             _exit(1);
         dd_page_rec(active_page, 0, 1);
-        dd_knobs("synth", m ? "HOME + SEL, white key 4" : "HOME + SEL");
+        dd_knobs("synth", "FX held");
         dd_done();
     }
 }
@@ -594,7 +564,7 @@ static void dd_engines(void)
 {
     for (uint32_t e = 0; e < GRAV_ENGINE_ALL; e++) {
         int synth = 0, drum = 0;
-        for (uint32_t i = 0; i < GRAV_ENGINE_COUNT; i++)
+        for (uint32_t i = 0; i < GRAV_ENGINE_SYNTHS; i++)
             if (grav_engine_at(0, i) == e) synth = (int)i + 1;
         for (uint32_t i = 0; i < 6u; i++)
             if (grav_engine_at(1, i) == e) drum = (int)i + 1;
@@ -745,7 +715,7 @@ static void dd_presets(void)
     }
     track_select(0);
     for (uint32_t d = 0; d < 2u; d++)
-        for (uint32_t i = 0; i < (d ? 6u : (uint32_t)GRAV_ENGINE_COUNT); i++) {
+        for (uint32_t i = 0; i < (d ? 6u : (uint32_t)GRAV_ENGINE_SYNTHS); i++) {
             const uint32_t e = grav_engine_at((int)d, i);
             for (int id = 0; id < 256; id++) {
                 preset_t p;
@@ -834,29 +804,31 @@ static void dd_meta(void)
     dd_ki("user_slots", PRESET_USERS);
     dd_ki("factory_a_engine", PRESET_FACTORY);
     dd_ki("engines_all", GRAV_ENGINE_ALL);
-    dd_ki("engines_synth", GRAV_ENGINE_COUNT);
+    dd_ki("engines_synth", GRAV_ENGINE_SYNTHS);
     dd_ki("voice_ram", 16 * 1024);
     dd_ki("sample_rate", 44100);
     dd_ki("block", APP_BLOCK);
-    fputs(",\"live_targets\":[", dd);
-    for (unsigned i = 0; i < PERF_N; i++) {
-        perf_label(i, t);
+    fputs(",\"live_adds\":{", dd);           /* what LIVE's knobs add, fully up, to the values under them */
+    static const char *const LV[LV_N] = {"FILTER", "HALL", "ECHO", "DRIVE", "WARMTH"};
+    perf.knob[1] = perf.knob[2] = perf.knob[3] = 100;
+    perf_publish();
+    for (unsigned i = 0; i < LV_N; i++) {
         fputs(i ? "," : "", dd);
-        dd_s(t);
+        dd_s(LV[i]);
+        fprintf(dd, ":%d", (int)perf.target[i]);
     }
-    fputs("],\"live_routes\":[", dd);
-    for (unsigned k = 0, n = 0; k < 4; k++)
-        for (unsigned j = 0; j < 4; j++) {
-            const perf_route_t r = set.performance.route[k][j];
-            if (!r.depth)
-                continue;
-            perf_label(r.dest, t);
-            fprintf(dd, "%s{\"macro\":", n++ ? "," : "");
-            dd_s(perf_names[k]);
-            fprintf(dd, ",\"slot\":%u,\"target\":", j + 1);
-            dd_s(t);
-            fprintf(dd, ",\"depth\":%d}", r.depth);
-        }
+    perf.knob[1] = 50;                       /* (at rest again: the probes below note where each stands) */
+    perf.knob[2] = perf.knob[3] = 0;
+    perf_publish();
+    fputs("},\"live_effects\":[", dd);       /* and its effects, a letter a sixteenth of the two bars */
+    for (unsigned i = 1; i < CUTS; i++) {
+        fputs(i > 1u ? ",{\"name\":" : "{\"name\":", dd);
+        dd_s(perf_fx_names[i]);
+        fputs(",\"steps\":\"", dd);
+        for (unsigned k = 0; k < CUT_STEPS; k++)
+            fputc(grav_cut_mark(i, k), dd);
+        fputs("\"}", dd);
+    }
     fputs("],\"lfo_dest\":[", dd);
     for (unsigned i = 0; i < 4; i++) {
         fputs(i ? "," : "", dd);
@@ -888,7 +860,7 @@ int main(int argc, char **argv)
     dd_midi();
     dd_pages();
     dd_held();
-    for (uint32_t i = 0; i < GRAV_ENGINE_COUNT; i++) {
+    for (uint32_t i = 0; i < GRAV_ENGINE_SYNTHS; i++) {
         dd_sound(0, grav_engine_at(0, i), 0);
         if (grav_engine_at(0, i) == GRAV_ENGINE_SIX_OP_1)
             dd_sound(0, GRAV_ENGINE_SIX_OP_1, 1);

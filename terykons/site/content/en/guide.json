@@ -1,7 +1,7 @@
 {
  "title": "Interactive guide",
  "seo": "Interactive guide to the M-VAVE FM-1 · Terykons",
- "description": "Drawings of Terykons to be pressed: the FM-1's panel, the signal path, the sequencer, morphing, the song, USB and Link.",
+ "description": "Drawings of Terykons to be pressed: the FM-1's panel, the signal path, the sequencer, LIVE's cuts, the song, USB and Link.",
  "lead": "A place to press rather than to read. Every drawing works with a finger, a mouse or the keyboard.",
  "sections": [
   {
@@ -36,15 +36,15 @@
        "b": "Open"
       },
       {
-       "to": "live#morph",
-       "h": "LIVE's morph",
-       "t": "The mine cart rides from scene A to B and the parameters follow.",
+       "to": "live#cuts",
+       "h": "LIVE's cuts",
+       "t": "A mine cart over two bars: see what each key does to every sixteenth.",
        "b": "Open"
       },
       {
-       "to": "live#macros",
-       "h": "Macros",
-       "t": "One knob, several parameters, each with its depth.",
+       "to": "live#knobs",
+       "h": "LIVE's knobs",
+       "t": "Four knobs and what each one moves in the whole mix.",
        "b": "Open"
       },
       {

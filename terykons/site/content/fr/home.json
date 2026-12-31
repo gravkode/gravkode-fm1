@@ -13,7 +13,7 @@
    {"to": "midi", "h": "MIDI Bluetooth", "t": "joue sans câble"},
    {"to": "link#router", "h": "Wi-Fi", "t": "ta box ou son propre réseau"},
    {"to": "usb", "h": "Audio USB", "t": "10 canaux vers la DAW"},
-   {"to": "live", "h": "LIVE", "t": "scènes, morph et macros"},
+   {"to": "live", "h": "LIVE", "t": "mutes, découpes et boucles"},
    {"to": "song", "h": "Song Mode", "t": "jusqu'à 64 lignes"},
    {"to": "engines", "h": "{n_engines} moteurs", "t": "FM, cordes, grains, voix"},
    {"to": "sequencer", "h": "Séquenceur", "t": "64 pas, verrous, ratchets"},
@@ -37,9 +37,9 @@
   "b": "Comment se joue un pas", "a1": "La grille de pas des huit pistes sur l'écran du FM-1", "a2": "Un pas avec ses propres valeurs sur la page OSC"
  },
  "live": {
-  "h": "LIVE : tout le mix sous quatre potards",
-  "t": "Capture les scènes A et B, et le wagonnet emmène le son de l'une à l'autre.",
-  "t2": "À côté : le filtre, l'espace et la chaleur, jusqu'à quatre affectations de ton choix sur chaque potard, et quatre groupes de mute sur les touches.",
+  "h": "LIVE : tout le mix entre tes mains",
+  "t": "Maintiens FX sur n'importe quelle page. Les touches blanches retirent des pistes, découpent le rythme et l'arrêtent comme une bande.",
+  "t2": "Quatre potards agissent sur tout à la fois : la finesse des découpes, un filtre, l'espace et la chaleur. Relâche FX, et tu reviens où tu étais.",
   "b": "Ouvrir LIVE"
  },
  "song": {
@@ -63,7 +63,7 @@
   "list": [
    {"s": "seq", "t": "HOME : la mine, et ses terrils qui montent avec les notes des pistes"}, {"s": "filter", "t": "Le filtre dessine sa courbe"}, {"s": "mixer", "t": "Le mixeur montre les niveaux et les crêtes"}, {"s": "glue", "t": "GLUE : un compresseur sur tout le mix"},
    {"s": "eq", "t": "EQ à trois bandes"}, {"s": "fx-hall", "t": "HALL est un lac souterrain"}, {"s": "browser", "t": "Le navigateur de sons"}, {"s": "seq-notes", "t": "Les notes d'une piste"},
-   {"s": "master", "t": "MASTER : le mineur et sa lampe"}, {"s": "random", "t": "RANDOM fait varier les notes autant que tu le tournes"}, {"s": "show", "t": "Un spectacle qui suit la musique"}, {"s": "theme", "t": "La couleur de l'écran, à toi de choisir"}
+   {"s": "master", "t": "MASTER : le mineur et sa lampe"}, {"s": "random", "t": "RANDOM fait varier les notes autant que tu le tournes"}, {"s": "live-loop", "t": "LIVE découpe tout le mix"}, {"s": "theme", "t": "La couleur de l'écran, à toi de choisir"}
   ]
  },
  "visuals": {"h": "Et un écran grand comme un mur", "t": "Les visuels dessinent ce que joue le FM-1 : des terrils, un puits de mine, de la poussière de charbon. Il te faut un navigateur et le même câble USB ; après, envoie l'image au projecteur.", "b": "Ouvrir les visuels"},

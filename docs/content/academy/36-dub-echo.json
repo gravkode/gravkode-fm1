@@ -8,7 +8,7 @@
  "from": null,
  "steps": [
   {"id": "stab", "do": ["[HOME] W7 = PATTERN 7", "SELECT +2 = S3 CHORDS", "OCT- = OCTAVE -1", "PRESET +6 = PRESET I LUHANSKE", "W5 W5", "[EDIT] SELECT +5 = PAGE CHARACTER, 6 OF 9", "K1 +60 = DRIVE 100", "K2 +5 = TYPE DIRTY", "SEQ = STEP ON", "W4 = STEP 4 C3"]},
-  {"id": "ground", "do": ["B5 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +6 = PRESET W LYMAN", "W1 W5 W9 W13 = STEP 13 C2", "B8 = D4 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +10 = PRESET I KAMIANKA", "W3 W7 W11 W15 = STEP 15 C4", "PLAY = PLAY", "wait 2 bars"]},
+  {"id": "ground", "do": ["B5 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +6 = PRESET W LYMAN", "W1 W5 W9 W13 = STEP 13 C2", "B8 = D4 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +5 = PRESET I KAMIANKA", "W3 W7 W11 W15 = STEP 15 C4", "PLAY = PLAY", "wait 2 bars"]},
   {"id": "dry", "do": ["SEL = PAGE MIXER, 1 OF 5", "K1 -50 = VOL D4 50", "K2 -85 = SEND D4 15%", "SELECT -3 = D1 SYN KICK", "K1 -16 = VOL D1 84", "K2 -100 = SEND D1 0%"]},
   {"id": "echo", "do": ["[FX] SELECT +2 = PAGE ECHO, 3 OF 6", "K1 +100 = AMOUNT 100", "K3 +35 = FEEDBACK 70", "wait 4 bars", "shot"]},
   {"id": "tape", "do": ["[FX] SELECT -1 = PAGE TAPE, 2 OF 6", "K1 +3 = QUALITY DIRTY TAPE", "[FX] SELECT -1 = PAGE HALL, 1 OF 6", "K1 +50 = AMOUNT 50", "K2 +25 = TIME 65", "K3 -10 = TONE 45", "wait 4 bars", "shot"]},

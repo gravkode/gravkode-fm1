@@ -30,7 +30,7 @@
     },
     {
      "h": "{n_sounds} Werksounds",
-     "t": "Vier Bänke: Factory, Club, Warm, Industrial. Und 64 Plätze für deine eigenen."
+     "t": "Die Liste geht nach Art: Bässe, Leads, Pads, Kicks, Hats. Vier Bänke: Factory, Club, Warm, Industrial. Und 64 Plätze für deine eigenen."
     },
     {
      "h": "Tasten, die deine Hand spüren",
@@ -129,24 +129,24 @@
    "to": "live",
    "s": "live",
    "h": "LIVE",
-   "t": "Eine Seite zum Spielen vor Leuten: Das Wichtige liegt unter vier Reglern.",
+   "t": "Halte [[FX]] auf einer beliebigen Seite und spiel mit dem Mix selbst.",
    "b": "LIVE öffnen",
    "list": [
     {
-     "h": "Zwei Szenen und ein Morph",
-     "t": "`MORPH` führt den Mix, die Sounds und die Effekte von Szene A zu Szene B."
+     "h": "Mutes und Solos",
+     "t": "Die weißen Tasten 1–8 nehmen Spuren heraus, die schwarzen lassen eine allein. [[OCT-]] nimmt die Drums heraus, [[OCT+]] holt alles zurück."
     },
     {
-     "h": "Vier Makros",
-     "t": "Jeder Regler steuert bis zu vier Parameter, jeden mit eigener Tiefe."
+     "h": "Cuts und Loops",
+     "t": "Halte eine weiße Taste von 9 bis 14: Vier Muster zerschneiden den Beat, zwei Loops laufen im Kreis. Immer im Takt."
     },
     {
-     "h": "Mute-Gruppen",
-     "t": "Vier Sätze von Spuren auf den Tasten 5–8: ein Break oder ein Drop mit einem Griff."
+     "h": "Rückwärts und Bandstopp",
+     "t": "Die weiße 15 spielt jede Sechzehntel rückwärts, die weiße 16 hält den Mix an wie ein Band."
     },
     {
-     "h": "Fertige Sets",
-     "t": "Szenen, Regler und Gruppen für jedes der sechs Demos: [[EDIT]] + weiße Taste 9–14."
+     "h": "Vier Regler",
+     "t": "`CUT`, `FILTER`, `SPACE` und `HEAT` für den ganzen Mix. Sie wirken weiter, wenn du die Seite verlassen hast."
     }
    ]
   },

@@ -1,0 +1,325 @@
+{
+ "n": 53,
+ "level": 6,
+ "minutes": 14,
+ "hard": 2,
+ "bpm": 134,
+ "key": "G sharp minor",
+ "from": null,
+ "screen_words": ["ACID TECHNO"],
+ "steps": [
+  {"id": "copy", "do": ["[HOME] W5 = PATTERN 5", "[HOME] OCT- = COPY PATTERN 5", "[HOME] W7 = PATTERN 7", "[HOME] OCT+ OCT+ = PASTE P5 INTO P7"]},
+  {"id": "filter", "do": ["[HOME] SEL = PAGE LIVE", "PLAY = PLAY", "K2 -30 = FILTER -30", "wait 2 bars", "shot", "K2 +50 = FILTER 20", "wait 2 bars", "K2 -20 = FILTER 0"]},
+  {"id": "send", "do": ["SEL = PAGE MIXER, 1 OF 5", "K2 +36 = SEND S1 50%", "shot"]},
+  {"id": "space", "do": ["[HOME] SEL = PAGE LIVE", "K3 +60 = SPACE 60", "wait 2 bars", "K3 -60 = SPACE 0", "wait 1 bars"]},
+  {"id": "heat", "do": ["K4 +35 = HEAT 35", "wait 2 bars", "K4 +65 = HEAT 100", "wait 2 bars", "shot"]},
+  {"id": "rest", "do": ["HOME = PAGE HOME, 1 OF 4", "wait 1 bars", "shot", "[FX] OCT+ = PAGE HOME, 1 OF 4"]},
+  {"id": "ride", "do": ["[HOME] SEL = PAGE LIVE", "K4 +35 = HEAT 35", "wait 1 bars", "K2 +20 = FILTER 20", "K3 +60 = SPACE 60", "wait 0.97 bars", "OCT+ = ALL IN", "wait 2 bars"]},
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "plain": {"after": "save", "bars": 4},
+  "heat": {"after": "save", "do": ["K4 +100"], "bars": 4},
+  "result": {
+   "after": "save",
+   "bars": 8,
+   "play": [
+    "wait 1 bars",
+    "K4 +12",
+    "wait 0.5 bars",
+    "K4 +12",
+    "wait 0.5 bars",
+    "K4 +11",
+    "wait 0.5 bars",
+    "K2 +7",
+    "wait 0.5 bars",
+    "K2 +7",
+    "wait 0.5 bars",
+    "K2 +6",
+    "wait 0.5 bars",
+    "K3 +20",
+    "wait 0.5 bars",
+    "K3 +20",
+    "wait 0.5 bars",
+    "K3 +20",
+    "wait 0.95 bars",
+    "OCT+",
+    "wait 2.05 bars"
+   ]
+  }
+ },
+ "compare": [["plain", "heat"]],
+ "tries": [{"after": "save", "do": ["K2 -40 = FILTER -40", "OCT+ = ALL IN"]}, {"after": "heat", "do": ["W5 = D1 MUTE", "OCT+ = ALL IN"]}],
+ "text": {
+  "uk": {
+   "title": "Чотири ручки для всього міксу",
+   "short": "Фільтр, простір і жар на весь мікс одразу, і одна клавіша, яка все повертає.",
+   "goal": "Нарощувати напругу трьома ручками кілька тактів і скинути її на першу долю одним натиском.",
+   "lead": "Зводити мікс доводиться двома десятками ручок, а виступати зручно з чотирма. У `LIVE` це `CUT`, `FILTER`, `SPACE` і `HEAT`. Вони додаються до того, що вже стоїть на сторінках, і нічого не міняють у патерні. [[OCT+]] ставить усі чотири в спокій.",
+   "result": "Лінія розпеклась, низ пішов, хвіст виріс, а на сьомому такті все одним ударом стало на місце. У записі `HEAT` дійшов до 35, `FILTER` до 20, `SPACE` до 60.",
+   "steps": {
+    "copy": {"h": "Візьми кислотний трек", "t": "Демо `ACID TECHNO` стоїть у п'ятому патерні. Скопіюй його в сьомий: разом із нотами переїдуть звуки, мікшер, ефекти й темп 134."},
+    "filter": {
+     "h": "Фільтр на все",
+     "t": "[[K2]] ліворуч забирає верх: на −30 лишаються самі бочка й бас, і тихіше стає лише на 1 дБ. Праворуч забирає низ: на 20 мікс тихіший на 5 дБ, і вухо починає чекати бочку. Посередині, на 0, фільтра немає."
+    },
+    "send": {
+     "h": "Двері до залу",
+     "t": "`SPACE` відкриває зал і луну, але заходять туди лише доріжки, у яких є `SEND`. У кислотної лінії його 14 відсотків. На сторінці `MIXER` поверни [[K2]] до 50, і лінія має куди вийти."
+    },
+    "space": {"h": "Простір", "t": "[[HOME+SEL]] і [[K3]] до 60: за лінією тягнеться хвіст, а бочка лишається сухою. Поверни на 0 і послухай, як близько все стало."},
+    "heat": {
+     "h": "Жар",
+     "t": "[[K4]] розігріває майстер. На 35 мікс трохи голосніший, а піки нижчі на півтора децибела: щільніше, і бочка ще б'є. На 100 він голосніший майже на 2 дБ, а піки впали на 5: стіна, у якій від удару мало що лишилось."
+    },
+    "rest": {
+     "h": "Вони лишаються й без LIVE",
+     "t": "Натисни [[HOME]]. Лінія кричить далі, а вгорі екрана написано `LIVE`: ручки тримають своє, доки ти їх не забереш. Зробити це можна з будь-якої сторінки: [[FX+OCT+]], `ALL IN`."
+    },
+    "ride": {
+     "h": "Зіграй",
+     "t": "`HEAT` до 35, і такт так. Тоді `FILTER` до 20 і `SPACE` до 60: низ виходить, хвіст росте. [[OCT+]] перед самим тактом, і низ із сухою бочкою повертаються разом."
+    },
+    "save": {"h": "Збережи", "t": "Зупини й збережи. Ручки `LIVE` не зберігаються: після ввімкнення вони в спокої, і мікс такий, яким ти його звів."}
+   },
+   "mistakes": [
+    "`SPACE` на 100, а нічого не чути: у жодної доріжки немає `SEND`. Дай його одній чи двом на сторінці `MIXER`.",
+    "Мікс раптом тонкий або глухий: якась ручка `LIVE` лишилась повернутою. Про це каже слово `LIVE` вгорі екрана. [[FX+OCT+]] ставить її в спокій.",
+    "Дроп вийшов слабкий: ти повертав `FILTER` рукою, поволі. Нехай це зробить [[OCT+]] одним ударом."
+   ],
+   "more": [
+    "Спробуй `FILTER` в інший бік: −40, ніби за тобою зачинили двері клубу.",
+    "Відкривай `SPACE` лише на останню чверть брейку.",
+    "Підніми `HEAT` і заглуши бочку білою 5. На чому тепер тримається перевантаження?"
+   ],
+   "takes": {"plain": "Ручки в спокої", "heat": "HEAT на 100", "result": "Вісім тактів: HEAT, FILTER, SPACE і повернення"}
+  },
+  "en": {
+   "title": "Four knobs for the whole mix",
+   "short": "Filter, space and heat over the whole mix at once, and one key that puts it all back.",
+   "goal": "Raise the tension with three knobs for a few bars and drop it on the first beat with one press.",
+   "lead": "Mixing a track takes a couple of dozen knobs; playing it is easier with four. In `LIVE` they are `CUT`, `FILTER`, `SPACE` and `HEAT`. They add to whatever the pages already hold and change nothing in the pattern. [[OCT+]] puts all four at rest.",
+   "result": "The line heated up, the low end left, the tail grew, and on bar seven everything fell back into place at one stroke. In the recording `HEAT` goes to 35, `FILTER` to 20, `SPACE` to 60.",
+   "steps": {
+    "copy": {
+     "h": "Take an acid track",
+     "t": "The demo `ACID TECHNO` sits in pattern five. Copy it into the seventh: sounds, mixer, effects and the tempo of 134 move along with the notes."
+    },
+    "filter": {
+     "h": "A filter on everything",
+     "t": "[[K2]] to the left takes the top away: at −30 only the kick and the bass remain, and the mix is just 1 dB softer. To the right it takes the bottom: at 20 the mix is 5 dB down and the ear starts waiting for the kick. In the middle, at 0, there is no filter."
+    },
+    "send": {
+     "h": "A door to the hall",
+     "t": "`SPACE` opens the hall and the echo, but only tracks with some `SEND` can walk in. The acid line has 14 percent. On the `MIXER` page turn [[K2]] to 50, and the line has a way out."
+    },
+    "space": {"h": "Space", "t": "[[HOME+SEL]] and [[K3]] to 60: a tail stretches behind the line while the kick stays dry. Go back to 0 and hear how close everything has come."},
+    "heat": {
+     "h": "Heat",
+     "t": "[[K4]] drives the master. At 35 the mix is a little louder and its peaks are a decibel and a half lower: denser, and the kick still hits. At 100 it is louder by almost 2 dB and the peaks have dropped by 5: a wall with little of the punch left in it."
+    },
+    "rest": {
+     "h": "They stay on without LIVE",
+     "t": "Press [[HOME]]. The line goes on screaming, and the top of the screen says `LIVE`: the knobs hold until you take them back. You can do that from any page: [[FX+OCT+]], `ALL IN`."
+    },
+    "ride": {
+     "h": "Play it",
+     "t": "`HEAT` to 35 and a bar of that. Then `FILTER` to 20 and `SPACE` to 60: the low end walks out, the tail grows. [[OCT+]] right before the bar, and the low end and the dry kick are back together."
+    },
+    "save": {"h": "Save it", "t": "Stop and save. The knobs of `LIVE` are not saved: when the power comes on they are at rest, and the mix is the one you made."}
+   },
+   "mistakes": [
+    "`SPACE` is at 100 and you hear nothing: no track has any `SEND`. Give it to one or two on the `MIXER` page.",
+    "The mix is suddenly thin or dull: a knob of `LIVE` was left turned. The word `LIVE` at the top of the screen tells you so. [[FX+OCT+]] puts it at rest.",
+    "The drop came out weak: you brought `FILTER` back by hand, slowly. Let [[OCT+]] do it at one stroke."
+   ],
+   "more": [
+    "Try `FILTER` the other way: −40, as if the club door had closed behind you.",
+    "Open `SPACE` for the last beat of a break only.",
+    "Raise `HEAT` and mute the kick with white 5. What does the drive lean on now?"
+   ],
+   "takes": {"plain": "The knobs at rest", "heat": "HEAT at 100", "result": "Eight bars: HEAT, FILTER, SPACE and the return"}
+  },
+  "ru": {
+   "title": "Четыре ручки для всего микса",
+   "short": "Фильтр, пространство и жар на весь микс сразу, и одна клавиша, которая всё возвращает.",
+   "goal": "Наращивать напряжение тремя ручками несколько тактов и сбросить его на первую долю одним нажатием.",
+   "lead": "Сводить микс приходится двумя десятками ручек, а выступать удобно с четырьмя. В `LIVE` это `CUT`, `FILTER`, `SPACE` и `HEAT`. Они прибавляются к тому, что уже стоит на страницах, и ничего не меняют в паттерне. [[OCT+]] ставит все четыре в покой.",
+   "result": "Линия раскалилась, низ ушёл, хвост вырос, а на седьмом такте всё одним ударом встало на место. В записи `HEAT` дошёл до 35, `FILTER` до 20, `SPACE` до 60.",
+   "steps": {
+    "copy": {"h": "Возьми кислотный трек", "t": "Демо `ACID TECHNO` стоит в пятом паттерне. Скопируй его в седьмой: вместе с нотами переедут звуки, микшер, эффекты и темп 134."},
+    "filter": {
+     "h": "Фильтр на всё",
+     "t": "[[K2]] влево забирает верх: на −30 остаются одни бочка и бас, и тише становится всего на 1 дБ. Вправо забирает низ: на 20 микс тише на 5 дБ, и ухо начинает ждать бочку. Посередине, на 0, фильтра нет."
+    },
+    "send": {
+     "h": "Дверь в зал",
+     "t": "`SPACE` открывает зал и эхо, но заходят туда только дорожки, у которых есть `SEND`. У кислотной линии его 14 процентов. На странице `MIXER` поверни [[K2]] до 50, и линии есть куда выйти."
+    },
+    "space": {"h": "Пространство", "t": "[[HOME+SEL]] и [[K3]] до 60: за линией тянется хвост, а бочка остаётся сухой. Верни на 0 и послушай, как близко всё стало."},
+    "heat": {
+     "h": "Жар",
+     "t": "[[K4]] разогревает мастер. На 35 микс чуть громче, а пики ниже на полтора децибела: плотнее, и бочка ещё бьёт. На 100 он громче почти на 2 дБ, а пики упали на 5: стена, в которой от удара мало что осталось."
+    },
+    "rest": {
+     "h": "Они остаются и без LIVE",
+     "t": "Нажми [[HOME]]. Линия кричит дальше, а вверху экрана написано `LIVE`: ручки держат своё, пока ты их не заберёшь. Сделать это можно с любой страницы: [[FX+OCT+]], `ALL IN`."
+    },
+    "ride": {
+     "h": "Сыграй",
+     "t": "`HEAT` до 35, и такт так. Потом `FILTER` до 20 и `SPACE` до 60: низ выходит, хвост растёт. [[OCT+]] перед самым тактом, и низ с сухой бочкой возвращаются вместе."
+    },
+    "save": {"h": "Сохрани", "t": "Останови и сохрани. Ручки `LIVE` не сохраняются: после включения они в покое, и микс такой, каким ты его свёл."}
+   },
+   "mistakes": [
+    "`SPACE` на 100, а ничего не слышно: ни у одной дорожки нет `SEND`. Дай его одной или двум на странице `MIXER`.",
+    "Микс вдруг тонкий или глухой: какая-то ручка `LIVE` осталась повёрнутой. Об этом говорит слово `LIVE` вверху экрана. [[FX+OCT+]] ставит её в покой.",
+    "Дроп вышел слабым: ты возвращал `FILTER` рукой, медленно. Пусть это сделает [[OCT+]] одним ударом."
+   ],
+   "more": [
+    "Попробуй `FILTER` в другую сторону: −40, будто за тобой закрыли дверь клуба.",
+    "Открывай `SPACE` только на последнюю четверть брейка.",
+    "Подними `HEAT` и заглуши бочку белой 5. На чём теперь держится перегруз?"
+   ],
+   "takes": {"plain": "Ручки в покое", "heat": "HEAT на 100", "result": "Восемь тактов: HEAT, FILTER, SPACE и возвращение"}
+  },
+  "es": {
+   "title": "Cuatro mandos para toda la mezcla",
+   "short": "Filtro, espacio y calor sobre toda la mezcla a la vez, y una tecla que lo devuelve todo a su sitio.",
+   "goal": "Subir la tensión con tres mandos durante unos compases y soltarla en el primer tiempo con una sola pulsación.",
+   "lead": "Mezclar un tema pide un par de docenas de mandos; tocarlo es más cómodo con cuatro. En `LIVE` son `CUT`, `FILTER`, `SPACE` y `HEAT`. Se suman a lo que ya hay en las páginas y no cambian nada del patrón. [[OCT+]] deja los cuatro en reposo.",
+   "result": "La línea se calentó, los graves salieron, la cola creció y en el compás siete todo volvió a su sitio de un golpe. En la grabación `HEAT` llega a 35, `FILTER` a 20 y `SPACE` a 60.",
+   "steps": {
+    "copy": {
+     "h": "Coge un tema ácido",
+     "t": "La demo `ACID TECHNO` está en el patrón cinco. Cópiala en el siete: con las notas se van también los sonidos, el mezclador, los efectos y el tempo de 134."
+    },
+    "filter": {
+     "h": "Un filtro para todo",
+     "t": "[[K2]] a la izquierda se lleva los agudos: en −30 solo quedan el bombo y el bajo, y la mezcla baja apenas 1 dB. A la derecha se lleva los graves: en 20 la mezcla cae 5 dB y el oído empieza a esperar el bombo. En el centro, en 0, no hay filtro."
+    },
+    "send": {
+     "h": "Una puerta a la sala",
+     "t": "`SPACE` abre la sala y el eco, pero solo entran las pistas que tienen algo de `SEND`. La línea ácida tiene un 14 por ciento. En la página `MIXER` gira [[K2]] hasta 50, y la línea ya tiene por dónde salir."
+    },
+    "space": {"h": "Espacio", "t": "[[HOME+SEL]] y [[K3]] a 60: detrás de la línea se estira una cola y el bombo sigue seco. Vuelve a 0 y escucha qué cerca ha quedado todo."},
+    "heat": {
+     "h": "Calor",
+     "t": "[[K4]] satura el máster. En 35 la mezcla suena un poco más fuerte y sus picos bajan decibelio y medio: más densa, y el bombo aún pega. En 100 suena casi 2 dB más fuerte y los picos han caído 5: un muro en el que queda poca pegada."
+    },
+    "rest": {
+     "h": "Siguen ahí sin LIVE",
+     "t": "Pulsa [[HOME]]. La línea sigue gritando y arriba, en la pantalla, pone `LIVE`: los mandos aguantan hasta que los devuelvas. Se hace desde cualquier página: [[FX+OCT+]], `ALL IN`."
+    },
+    "ride": {
+     "h": "Tócalo",
+     "t": "`HEAT` a 35 y un compás así. Luego `FILTER` a 20 y `SPACE` a 60: los graves se van, la cola crece. [[OCT+]] justo antes del compás, y los graves y el bombo seco vuelven juntos."
+    },
+    "save": {"h": "Guárdalo", "t": "Para y guarda. Los mandos de `LIVE` no se guardan: al encender están en reposo, y la mezcla es la que tú hiciste."}
+   },
+   "mistakes": [
+    "`SPACE` está en 100 y no se oye nada: ninguna pista tiene `SEND`. Dáselo a una o dos en la página `MIXER`.",
+    "De repente la mezcla suena fina o apagada: se ha quedado girado un mando de `LIVE`. Lo dice la palabra `LIVE` arriba, en la pantalla. [[FX+OCT+]] lo deja en reposo.",
+    "El drop ha salido flojo: devolviste `FILTER` a mano, despacio. Deja que lo haga [[OCT+]] de un golpe."
+   ],
+   "more": [
+    "Prueba `FILTER` hacia el otro lado: −40, como si se cerrara detrás de ti la puerta del club.",
+    "Abre `SPACE` solo en el último tiempo de un corte.",
+    "Sube `HEAT` y silencia el bombo con la blanca 5. ¿En qué se apoya ahora la saturación?"
+   ],
+   "takes": {"plain": "Los mandos en reposo", "heat": "HEAT en 100", "result": "Ocho compases: HEAT, FILTER, SPACE y la vuelta"}
+  },
+  "fr": {
+   "title": "Quatre potards pour tout le mix",
+   "short": "Filtre, espace et chaleur sur tout le mix à la fois, et une touche qui remet tout en place.",
+   "goal": "Faire monter la tension avec trois potards pendant quelques mesures, et la lâcher sur le premier temps d'un seul appui.",
+   "lead": "Mixer un morceau demande une vingtaine de potards ; le jouer est plus facile avec quatre. Dans `LIVE`, ce sont `CUT`, `FILTER`, `SPACE` et `HEAT`. Ils s'ajoutent à ce que les pages contiennent déjà et ne changent rien au pattern. [[OCT+]] met les quatre au repos.",
+   "result": "La ligne a chauffé, le grave est sorti, la traîne a grandi, et à la mesure sept tout est retombé en place d'un seul coup. Dans l'enregistrement, `HEAT` va jusqu'à 35, `FILTER` jusqu'à 20, `SPACE` jusqu'à 60.",
+   "steps": {
+    "copy": {
+     "h": "Prends un morceau acid",
+     "t": "La démo `ACID TECHNO` est dans le pattern cinq. Copie-la dans le sept : les sons, le mixeur, les effets et le tempo de 134 suivent les notes."
+    },
+    "filter": {
+     "h": "Un filtre sur tout",
+     "t": "[[K2]] vers la gauche enlève l'aigu : à −30, il ne reste que le kick et la basse, et le mix ne perd que 1 dB. Vers la droite, il enlève le grave : à 20, le mix est 5 dB plus bas et l'oreille se met à attendre le kick. Au milieu, à 0, il n'y a pas de filtre."
+    },
+    "send": {
+     "h": "Une porte vers la salle",
+     "t": "`SPACE` ouvre la salle et l'écho, mais seules y entrent les pistes qui ont un peu de `SEND`. La ligne acid en a 14 pour cent. À la page `MIXER`, tourne [[K2]] jusqu'à 50, et la ligne a par où sortir."
+    },
+    "space": {"h": "L'espace", "t": "[[HOME+SEL]] et [[K3]] à 60 : une traîne s'étire derrière la ligne, le kick reste sec. Reviens à 0 et écoute comme tout s'est rapproché."},
+    "heat": {
+     "h": "La chaleur",
+     "t": "[[K4]] pousse le master. À 35, le mix est un peu plus fort et ses crêtes sont un décibel et demi plus bas : plus dense, et le kick frappe encore. À 100, il est plus fort de presque 2 dB et les crêtes ont perdu 5 dB : un mur où il reste peu de punch."
+    },
+    "rest": {
+     "h": "Ils tiennent sans LIVE",
+     "t": "Appuie sur [[HOME]]. La ligne crie toujours, et en haut de l'écran on lit `LIVE` : les potards tiennent jusqu'à ce que tu les reprennes. Ça se fait depuis n'importe quelle page : [[FX+OCT+]], `ALL IN`."
+    },
+    "ride": {
+     "h": "Joue-le",
+     "t": "`HEAT` à 35, et une mesure comme ça. Puis `FILTER` à 20 et `SPACE` à 60 : le grave s'en va, la traîne grandit. [[OCT+]] juste avant la mesure, et le grave et le kick sec reviennent ensemble."
+    },
+    "save": {"h": "Sauvegarde", "t": "Arrête et sauvegarde. Les potards de `LIVE` ne sont pas sauvegardés : à l'allumage ils sont au repos, et le mix est celui que tu as fait."}
+   },
+   "mistakes": [
+    "`SPACE` est à 100 et tu n'entends rien : aucune piste n'a de `SEND`. Donnes-en à une ou deux à la page `MIXER`.",
+    "Le mix devient soudain maigre ou sourd : un potard de `LIVE` est resté tourné. Le mot `LIVE` en haut de l'écran te le dit. [[FX+OCT+]] le met au repos.",
+    "Le drop est sorti mou : tu as ramené `FILTER` à la main, lentement. Laisse [[OCT+]] le faire d'un coup."
+   ],
+   "more": [
+    "Essaie `FILTER` dans l'autre sens : −40, comme si la porte du club se refermait derrière toi.",
+    "N'ouvre `SPACE` que sur le dernier temps d'un break.",
+    "Monte `HEAT` et coupe le kick avec la touche blanche 5. Sur quoi la saturation s'appuie-t-elle maintenant ?"
+   ],
+   "takes": {"plain": "Les potards au repos", "heat": "HEAT à 100", "result": "Huit mesures : HEAT, FILTER, SPACE et le retour"}
+  },
+  "de": {
+   "title": "Vier Regler für den ganzen Mix",
+   "short": "Filter, Raum und Hitze auf dem ganzen Mix zugleich, und eine Taste, die alles zurückstellt.",
+   "goal": "Ein paar Takte lang mit drei Reglern Spannung aufbauen und sie auf dem ersten Schlag mit einem Druck entladen.",
+   "lead": "Einen Track zu mischen braucht ein paar Dutzend Regler; ihn zu spielen geht leichter mit vier. In `LIVE` sind das `CUT`, `FILTER`, `SPACE` und `HEAT`. Sie kommen zu dem dazu, was schon auf den Seiten steht, und ändern nichts am Pattern. [[OCT+]] bringt alle vier in Ruhe.",
+   "result": "Die Linie ist heiß geworden, die Tiefen sind gegangen, die Fahne ist gewachsen, und in Takt sieben fiel alles mit einem Schlag an seinen Platz. In der Aufnahme geht `HEAT` bis 35, `FILTER` bis 20, `SPACE` bis 60.",
+   "steps": {
+    "copy": {"h": "Nimm einen Acid-Track", "t": "Die Demo `ACID TECHNO` liegt in Pattern fünf. Kopier sie in das siebte: Mit den Noten ziehen Sounds, Mixer, Effekte und das Tempo 134 um."},
+    "filter": {
+     "h": "Ein Filter auf allem",
+     "t": "[[K2]] nach links nimmt die Höhen weg: Bei −30 bleiben nur Kick und Bass, und der Mix ist bloß 1 dB leiser. Nach rechts nimmt er die Tiefen weg: Bei 20 ist der Mix 5 dB leiser, und das Ohr fängt an, auf die Kick zu warten. In der Mitte, bei 0, gibt es keinen Filter."
+    },
+    "send": {
+     "h": "Eine Tür zur Halle",
+     "t": "`SPACE` öffnet Hall und Echo, aber hinein kommen nur Spuren mit etwas `SEND`. Die Acid-Linie hat 14 Prozent. Dreh auf der Seite `MIXER` [[K2]] auf 50, und die Linie hat einen Weg hinaus."
+    },
+    "space": {"h": "Raum", "t": "[[HOME+SEL]] und [[K3]] auf 60: Hinter der Linie zieht sich eine Fahne, die Kick bleibt trocken. Geh zurück auf 0 und hör, wie nah alles gerückt ist."},
+    "heat": {
+     "h": "Hitze",
+     "t": "[[K4]] heizt den Master auf. Bei 35 ist der Mix etwas lauter, und seine Spitzen liegen anderthalb Dezibel tiefer: dichter, und die Kick schlägt noch. Bei 100 ist er fast 2 dB lauter, und die Spitzen sind um 5 gefallen: eine Wand, in der vom Punch wenig übrig ist."
+    },
+    "rest": {
+     "h": "Sie bleiben auch ohne LIVE",
+     "t": "Drück [[HOME]]. Die Linie schreit weiter, und oben auf dem Display steht `LIVE`: Die Regler halten, bis du sie zurücknimmst. Das geht von jeder Seite aus: [[FX+OCT+]], `ALL IN`."
+    },
+    "ride": {
+     "h": "Spiel es",
+     "t": "`HEAT` auf 35, und das einen Takt lang. Dann `FILTER` auf 20 und `SPACE` auf 60: Die Tiefen gehen, die Fahne wächst. [[OCT+]] kurz vor dem Takt, und die Tiefen und die trockene Kick sind zusammen wieder da."
+    },
+    "save": {
+     "h": "Speichern",
+     "t": "Anhalten und speichern. Die Regler von `LIVE` werden nicht gespeichert: Nach dem Einschalten sind sie in Ruhe, und der Mix ist der, den du gemacht hast."
+    }
+   },
+   "mistakes": [
+    "`SPACE` steht auf 100, und du hörst nichts: Keine Spur hat `SEND`. Gib einer oder zweien etwas davon auf der Seite `MIXER`.",
+    "Der Mix ist plötzlich dünn oder dumpf: Ein Regler von `LIVE` ist gedreht geblieben. Das Wort `LIVE` oben auf dem Display sagt es dir. [[FX+OCT+]] bringt ihn in Ruhe.",
+    "Der Drop kam schwach: Du hast `FILTER` von Hand zurückgedreht, langsam. Lass das [[OCT+]] mit einem Schlag machen."
+   ],
+   "more": [
+    "Probier `FILTER` in die andere Richtung: −40, als wäre die Clubtür hinter dir zugefallen.",
+    "Öffne `SPACE` nur auf dem letzten Schlag eines Breaks.",
+    "Dreh `HEAT` auf und schalt die Kick mit der weißen 5 stumm. Worauf stützt sich die Verzerrung jetzt?"
+   ],
+   "takes": {"plain": "Die Regler in Ruhe", "heat": "HEAT auf 100", "result": "Acht Takte: HEAT, FILTER, SPACE und die Rückkehr"}
+  }
+ }
+}

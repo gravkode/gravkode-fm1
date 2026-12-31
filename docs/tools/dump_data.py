@@ -11,7 +11,7 @@ fm_algorithms.json.
 
 How: docs/tools/dump_data.c is compiled as the host simulator's end, one unit with the whole app, by the project's own
 base/tools/build.py. It taps the panel's buttons to reach every page, turns every knob to both its ends and notes what
-the screen shows, what the turn changed, and what the firmware's tables say (locks, CC, LIVE targets, factory sounds,
+the screen shows, what the turn changed, and what the firmware's tables say (locks, CC, LIVE's effects, factory sounds,
 6-op patches). The FM algorithms come from a second small program over vendor/plaits/dsp/fm/algorithms.cc. What no
 table holds (what a MIDI message does, how an engine makes its sound) is written below, nearly all of it tied to the
 source line it stands on: a pattern that must still match, or the run fails and says which. A new line elsewhere can still
@@ -408,7 +408,6 @@ SCOPE = {
     "pattern_parts": "the pattern: which parts of the sound are its own",
     "song": "the song",
     "live": "LIVE's knobs: not kept",
-    "live_map": "LIVE's map: kept with the settings",
     "random": "RANDOM's dice, EUCLID's round: not kept; what they write is the pattern's",
     "global_settings": "the FM-1's settings",
     "link_settings": "the FM-1's Link and Wi-Fi settings",
@@ -514,7 +513,7 @@ def params(rec):
             if ENGINE[x["engine"]].get("patches") and x["name"] != "OP":
                 return at(controls, rf'\{{"{q}",{x["control_offset"] if x["control_offset"] >= 126 and x["control_offset"] != 155 else r"[0-9]+"},')
             return at(APP + "dials.c", r'"OP"') if x["name"] == "OP" else at(controls, rf'\("{q}"')
-        if p in ("PAGE_LIVE", "PAGE_MAP"):
+        if p == "PAGE_LIVE":
             return at(APP + "live_controls.c", r"^static void perf_turn")
         if p == "PAGE_DEBUG":
             return at(APP + "buttons.c", r"^static void debug_turn")
@@ -542,7 +541,7 @@ def params(rec):
 
     def add(x):
         t = "drum" if x["track"] >= 4 else "synth"
-        held = x["how"] if x["how"] != "page" and not x["how"].startswith("HOME + SEL") else None
+        held = x["how"] if x["how"] != "page" and not x["how"].startswith("FX held") else None
         name = x["name"] or x["label"]
         vals = x["values"] if any(x["values"]) else [s.split(":")[0] if s.endswith("RESTART") else s for s in x["said"]]
         if len(vals) == 1 and x["page"] in ("PAGE_PAN", "PAGE_GLO"):
@@ -565,8 +564,6 @@ def params(rec):
                 p["_tracks"].append(t)
             if (info, name) != (p["_info"], p["name"]):
                 die(f"{page} {name}: {info} and {p['_info']}")
-            if x.get("live_target") and not p["live_target"]:
-                p["live_target"] = x["live_target"]
             return p
         p = {"id": "", "page": page, "page_shown": "" if held else x["page_name"], "knob": f"K{x['knob']}", "name": name,
              "_tracks": [t], "_engines": [x["engine"]] if engine_page else [], "_info": info, "_x": x, "_t": t, "_held": held, "_fm": fm}
@@ -581,7 +578,6 @@ def params(rec):
         p["note"] = note
         p["lock"] = x["lock"]
         p["midi_cc"] = x["cc"] if x["cc"] >= 0 else None
-        p["live_target"] = x.get("live_target")
         slot = x["own_slot"]
         p["modulated_by"] = mod.get((x["own_page"], slot, t), []) if not held else []
         p["belongs_to"] = x["scope"]
@@ -633,7 +629,7 @@ def params(rec):
         held, fm = p.pop("_held"), p.pop("_fm")
         es, tracks = p.pop("_engines"), p.pop("_tracks")
         p.pop("_info")
-        if x["page"] in ("PAGE_LIVE", "PAGE_MAP", "PAGE_LINK", "PAGE_DEBUG", "PAGE_SCREEN", "PAGE_BLE", "PAGE_PATTERN",
+        if x["page"] in ("PAGE_LIVE", "PAGE_LINK", "PAGE_DEBUG", "PAGE_SCREEN", "PAGE_BLE", "PAGE_PATTERN",
                          "PAGE_SONG", "PAGE_MASTER", "PAGE_GLUE", "PAGE_EQ") or x["scope"] in ("effect", "global_settings", "tempo", "song"):
             tracks = [] if p["name"] != "CHANNEL" else tracks
         names = [ENGINE[e]["name"] for e in es] if not fm else [e["name"] for e in ENGINE.values() if e.get("patches")]
@@ -641,8 +637,8 @@ def params(rec):
         # the way there: its button, how many presses from power-on (EDIT and the engines' pages: their place)
         if held:
             reach = {"button": "SEQ", "how": "SEQ, then hold the step's white key" + (" and EDIT" if "EDIT" in held else "")}
-        elif x["how"].startswith("HOME + SEL"):
-            reach = {"button": "HOME + SEL", "how": "hold HOME, press SEL" + ("; then white key 4" if "key 4" in x["how"] else "")}
+        elif x["how"] == "FX held":
+            reach = {"button": "FX", "how": "hold FX"}
         elif x["button"] == "EDIT":
             n = {c: by_engine[(where, c)] for c in ("synth", "synth, DEEP", "drum") if (where, c) in by_engine and (c == "drum") == (t == "drum")}
             each = {ENGINE[e]["name"] + (" (DEEP)" if "DEEP" in c else ""): k for c, d in n.items() for e, k in d.items() if not names or ENGINE[e]["name"] in names}
@@ -670,8 +666,6 @@ def params(rec):
         if x.get("control_kind") and not fm:
             q["about_auto"] = "AUTO follows the OSC knobs (Plaits as it was)"
         q.update({k: v2 for k, v2 in p.items() if k not in q or k == "name"})
-        if q["live_target"]:
-            q["live_target"] = re.sub(r"^[SD]\d ", "", q["live_target"])
         if p["name"] == "CHANNEL":
             q["default_by_track"] = {t2["name"]: t2["midi_channel"] for t2 in rec["track"]}
         by = q.get("default_by_track")
@@ -695,7 +689,7 @@ def params(rec):
         ids.add(i)
         q["id"] = i
         p.clear()
-        p.update({k: v2 for k, v2 in q.items() if v2 not in (None, []) or k in ("lock", "midi_cc", "live_target", "tracks")})
+        p.update({k: v2 for k, v2 in q.items() if v2 not in (None, []) or k in ("lock", "midi_cc", "tracks")})
 
     plist = []
     for (page, pid, t, e), k in pages.items():
@@ -713,7 +707,7 @@ def params(rec):
     for p in merged:
         w = ways.get((p["page"], "drum" if p["tracks"] == "drum" else "synth"))
         if w:
-            hand = {"button": "HOME + SEL"} if w["page"] in ("PAGE_LIVE", "PAGE_MAP") else {"button": w["button"], "presses": w["presses"]}
+            hand = {"button": "FX held"} if w["page"] == "PAGE_LIVE" else {"button": w["button"], "presses": w["presses"]}
             hand["place"], hand["of"] = w["tab"] + 1, w["tabs"]
         else:
             hand = {"button": "SEQ, a step held"} if p["page"] == "STEP" else {"button": "EDIT"}
@@ -729,8 +723,8 @@ def params(rec):
     m = rec["meta"][0]
     mc = APP + "midi.c"
     actions = [
-        {"how": "ALGO", "does": "the track's engine: 24 on S1-S4, 6 on D1-D4; round at the ends", "source": at(APP + "knobs.c", r"^static void algo_turn")},
-        {"how": "PRESET", "does": "the sound browser, and the next sound in it", "source": at(APP + "browser.c", r"^static void preset_turn")},
+        {"how": "ALGO", "does": "the track's engine: 21 on S1-S4, 6 on D1-D4; round at the ends", "source": at(APP + "knobs.c", r"^static void algo_turn")},
+        {"how": "PRESET", "does": "the sound browser, and the next sound of the kind of the one playing", "source": at(APP + "browser.c", r"^static void preset_turn")},
         {"how": "SELECT", "does": "the track, S1..S4, D1..D4", "source": at(APP + "knobs.c", r"k == EN_SELECT")},
         {"how": "HOME held + K4", "does": "the pattern, 1..16", "source": at(APP + "knobs.c", r"^/\* HOME \+ K4 is the only pattern shortcut")},
         {"how": "SEQ held + K2", "does": "SWING ALL: every track's swing", "source": at(APP + "steps.c", r'"SWING ALL"')},
@@ -744,20 +738,22 @@ def params(rec):
     return {
         "about": "Every value a knob sets. 'page' is the name on the screen (MIXER FILTER: the mixer's FILTER page, called FILTER there too; OP n: "
                  "the operator OP selects). 'shown' in short, 'options' or 'range' in full. 'default': a new FM-1 without the demos "
-                 "(the demos a new one starts with bring their own). 'lock': a step can have its own value. 'live_target': LIVE's MAP "
-                 "can send a macro to it. 'also_on': the same value under another page's knob. An engine's own control stands at AUTO: "
+                 "(the demos a new one starts with bring their own). 'lock': a step can have its own value. "
+                 "'also_on': the same value under another page's knob. An engine's own control stands at AUTO: "
                  "right from there starts at 51 (0 for a list), left at 49 (the last one); under its lowest value is AUTO again. "
                  "'presses' count from power-on; a button then opens the page of its group shown last.",
         "counts": {"parameters": len(out), "not_an_engines_own": len(out) - len(engine_own), "engines_own": len(engine_own),
                    "of_them_osc_and_extra_pages": len(engine_own) - len(fm_own) - len(drum_own), "of_them_6op_fm": len(fm_own), "of_them_drums": len(drum_own),
-                   "lockable": sum(1 for p in out if p["lock"]), "with_a_cc": sum(1 for p in out if p["midi_cc"] is not None),
-                   "live_targets_in_the_map": len(m["live_targets"])},
+                   "lockable": sum(1 for p in out if p["lock"]), "with_a_cc": sum(1 for p in out if p["midi_cc"] is not None)},
         "limits": {"patterns": m["patterns"], "steps": m["steps"], "notes_a_step": m["step_notes"], "locks_a_pattern": m["locks"],
                    "step_sounds_a_pattern": m["step_sounds"], "song_rows": m["song_rows"], "song_repeats": m["song_repeats"],
                    "source": [at("terykons/seq/seq.h", r"define SEQ_STEPS\b"), at("terykons/seq/seq.h", r"define SEQ_LOCKS\b"), at(v, r"define STEP_SOUNDS\b")]},
         "belongs_to": SCOPE,
         "belongs_to_source": [at(f, p) for f, p in SCOPE_STANDS_ON],
-        "live": {"targets": m["live_targets"], "routes_of_a_new_fm1": m["live_routes"], "source": at(APP + "performance.c", r"^static void perf_defaults")},
+        "live": {"adds": m["live_adds"], "effects": m["live_effects"],
+                 "marks": {".": "as it is", "r": "its start twice", "R": "its start four times", "b": "the sixteenth before it, backwards",
+                           "u": "an octave up", "d": "an octave down", "g": "its first half alone"},
+                 "source": [at(APP + "performance.c", r"^static void perf_publish"), at("terykons/dsp/cuts.inc", r"^char grav_cut_mark")]},
         "actions": actions, "pages": merged, "params": out,
         "defaults_source": [at(APP + "settings.c", r"^static void settings_defaults"), at(mc, r"define MIDI_CC_SLOTS")]}
 
@@ -833,11 +829,11 @@ TRY = [  # what to press first, the knob, the parameter (params.json), what the 
     ("tap FX\n" * 5, "K3", "glue-release", "RELEASE"), ("tap FX\n" * 6, "K1", "eq-low", "LOW"),
     ("tap SEL\ntap SEL", "K1", "pan-pan", "PAN S1"), ("tap SEL\n" * 4, "K3", "sidechain-thresh", "THRESH"),
     ("tap HOME", "K1", "tempo-tempo", "TEMPO"), ("tap ARP", "K2", "arp-rate", "RATE"), ("tap GLO", "K3", "glo-metronome", "METRONOME"),
-    ("tap GLO\n" * 7, "K3", "screen-show", "SHOW"), ("tap EDIT", "K1", "synth-waveshape-osc-fold", "FOLD"),
+    ("tap GLO\n" * 7, "K2", "screen-sky", "SKY"), ("tap EDIT", "K1", "synth-waveshape-osc-fold", "FOLD"),
     ("tap EDIT\n" * 3, "K1", "filter-cutoff", "CUTOFF"), ("tap EDIT\n" * 5, "K2", "character-type", "TYPE"),
     ("tap EDIT\n" * 6, "K3", "sub-octave", "OCTAVE"), ("tap EDIT\n" * 8, "K1", "synth-output-tune", "TUNE"),
     ("turn SELECT 4\n" + "tap EDIT\n" * 3, "K2", "drum-click-color", "COLOR"),
-    ("turn ALGO 17\nwait 2500\ntap EDIT\ntap EDIT", "K1", "synth-6op-routing-algorithm", "ALGORITHM"),
+    ("turn ALGO 14\nwait 2500\ntap EDIT\ntap EDIT", "K1", "synth-6op-routing-algorithm", "ALGORITHM"),
 ]
 
 

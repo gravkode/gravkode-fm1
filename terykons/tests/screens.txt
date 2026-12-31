@@ -284,7 +284,7 @@ key 10 down 100 0
 wait 30
 key 10 up
 wait 30
-turn K3 16
+turn K3 1
 wait 30
 tap OCT+
 wait 30
@@ -447,11 +447,13 @@ wait 1400
 shot screen-fx-tape.png
 tap HOME
 wait 30
-# (0.27) the presets' browser over HOME, still playing: PRESET, then OCT- (the sound back as it was)
+# (0.27) the presets' browser over HOME, still playing: PRESET, then HOME held and SEQ (1.14: the sound back as it was)
 turn PRESET 1
 wait 600
 shot screen-browser.png
-tap OCT-
+press HOME
+tap SEQ
+release HOME
 wait 30
 tap PLAY
 wait 30

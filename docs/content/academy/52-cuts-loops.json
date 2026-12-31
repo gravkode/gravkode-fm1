@@ -1,0 +1,350 @@
+{
+ "n": 52,
+ "level": 6,
+ "minutes": 14,
+ "hard": 2,
+ "bpm": 132,
+ "key": "A minor",
+ "from": 51,
+ "steps": [
+  {"id": "open", "do": ["[HOME] SEL = PAGE LIVE", "PLAY = PLAY", "wait 2 bars"]},
+  {"id": "cuts", "do": ["[W9] wait 3636 = CUT 1", "[W10] wait 3636 = CUT 2", "[W11] wait 3636 = CUT 3", "[W12] wait 3636 = CUT 4"]},
+  {"id": "half", "do": ["wait 1.5 bars", "[W9] wait 909 = CUT 1"]},
+  {"id": "loop", "do": ["wait 1.5 bars", "[W13] wait 455 = LOOP 1/8", "[W14] wait 455 = LOOP 1/16"]},
+  {"id": "stack", "do": ["[W13] W14 W14 = LOOP 1/8"]},
+  {"id": "back", "do": ["[W15] wait 909 = REVERSE", "wait 1.5 bars", "[W16] wait 909 = TAPE STOP"]},
+  {"id": "grain", "do": ["K1 +25 = CUT 75", "[W9] wait 3636 = CUT 1", "K1 -55 = CUT 20", "[W9] wait 3636 = CUT 1", "OCT+ = ALL IN"]},
+  {"id": "phrase", "do": ["wait 1.5 bars", "[W9] wait 909 = CUT 1", "wait 1 bars", "[W13] wait 455 = LOOP 1/8", "[W14] wait 455 = LOOP 1/16", "wait 2 bars"]},
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "plain": {"after": "save", "bars": 2},
+  "cut": {"after": "save", "bars": 2, "play": ["[W12] wait 3560"]},
+  "result": {
+   "after": "save",
+   "bars": 8,
+   "play": [
+    "wait 1.5 bars",
+    "[W9] wait 850",
+    "wait 1.5 bars",
+    "sim key w12 down 100, wait 450, key w13 down 100, wait 10, key w12 up, wait 430, key w13 up",
+    "wait 1.5 bars",
+    "[W12] wait 850",
+    "wait 1.5 bars",
+    "[W16] wait 850"
+   ]
+  }
+ },
+ "tries": [
+  {"after": "open", "shot": "half", "do": ["sim wait 1000, key w8 down 100, wait 1700 = CUT 1"]},
+  {"after": "half", "shot": "loop", "do": ["sim wait 1000, key w13 down 100, wait 900 = LOOP 1/16"]},
+  {"after": "stack", "shot": "back", "do": ["sim wait 1000, key w15 down 100, wait 700 = TAPE STOP"]},
+  {"after": "save", "do": ["HOME = PAGE HOME, 1 OF 4", "[FX] W16 = PAGE HOME, 1 OF 4"]},
+  {"after": "save", "do": ["OCT- = DRUMS OUT", "[W13] wait 455 = LOOP 1/8", "OCT+ = ALL IN"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Нарізка й петлі в реальному часі",
+   "short": "Вісім білих клавіш ріжуть, повторюють і гальмують готовий мікс, завжди в ритмі пісні.",
+   "goal": "Вставити у вісім тактів збивки, просто тримаючи клавішу: нарізку, петлю, зупинку стрічки.",
+   "lead": "Збивку зазвичай пишуть: додаткові удари в кінці фрази. Тут її грають. Поки ти тримаєш одну з білих 9–16, FM-1 відтворює шматки міксу, який щойно прозвучав, рівно по сітці. Відпустиш, і патерн іде далі з того місця, де був би й без тебе.",
+   "result": "Вісім тактів, і в кінці кожної фрази щось стається: нарізка, петля, ще одна нарізка й стрічка, що спинилась. У патерні при цьому не змінилось нічого.",
+   "steps": {
+    "open": {"h": "Дві долоні на клавішах", "t": "[[HOME+SEL]], тоді [[PLAY]]. Смужка під сценою це два такти, і вагонетка їде над нею разом із піснею."},
+    "cuts": {
+     "h": "Чотири нарізки",
+     "t": "Тримай білу 9 два повні такти: `CUT 1`. Тоді 10, 11 і 12. Кожна це готовий ритм на два такти. Перша чіпає лише останню чверть такту, а четверта лишає в спокої тільки першу шістнадцяту кожної чверті."
+    },
+    "half": {"h": "Досить пів такту", "t": "Нарізка, яку тримають без кінця, швидко набридає. Почекай півтора такту й затисни білу 9 на останні дві чверті. У фрази з'явилась кома."},
+    "loop": {
+     "h": "Петлі",
+     "t": "Біла 13 повторює вісімку, біла 14 шістнадцяту, від тієї миті, коли ти натиснув. Чверть однієї, чверть другої: повтори стають удвічі швидшими, і це вже розгін, хоч ручок ніхто не крутив."
+    },
+    "stack": {
+     "h": "Палець на палець",
+     "t": "Тримай 13 і торкайся 14: чути ту клавішу, яку натиснуто останньою, а коли вона піднялась, повертається та, що ще внизу. Так два пальці роблять із петлі дріб."
+    },
+    "back": {
+     "h": "Назад і до зупинки",
+     "t": "Біла 15 грає кожну шістнадцяту задом наперед. Біла 16 гальмує стрічку: дві чверті, і вона стоїть. Відпусти, і грув знову тут, на повній швидкості."
+    },
+    "grain": {
+     "h": "Дрібніше й крупніше",
+     "t": "[[K1]], `CUT`, задає розмір шматка для всіх восьми клавіш. На 75 усе вдвічі дрібніше, на 20 удвічі крупніше, посередині так, як клавіші названо. [[OCT+]] повертає 50."
+    },
+    "phrase": {
+     "h": "Зіграй фразу",
+     "t": "Півтора такту груву, пів такту `CUT 1`. Ще такт груву, тоді біла 13 і біла 14, по чверті кожна. Після цього два такти нічого не чіпай: на тлі рівного груву наступна збивка знову спрацює."
+    },
+    "save": {"h": "Збережи", "t": "Зупини й збережи. Нарізка в патерн не пишеться, вона є, лише поки ти тримаєш. Щоб лишити собі виступ, запиши його через USB, як в уроці 56."}
+   },
+   "mistakes": [
+    "Тримаєш, а нічого не міняється: `CUT 1` мовчить перші три чверті такту. Дотримай до кінця або візьми білу 12.",
+    "Петля повторює порожнечу: ти натиснув там, де нічого не грало. Влучай у сам удар бочки чи малого.",
+    "Поки тримаєш клавішу, зникає луна: ефект працює в її пам'яті. Відпустиш, і луна повернеться."
+   ],
+   "more": [
+    "Став ефект на останні пів такту кожного четвертого такту. Якщо частіше, це вже не подія.",
+    "Зациклюй мелодію замість барабанів: спершу [[OCT-]], тоді біла 13.",
+    "Ті самі клавіші працюють із будь-якої сторінки, поки тримаєш [[FX]]: [[FX]] і біла 16."
+   ],
+   "takes": {"plain": "Грув", "cut": "Ті самі два такти під CUT 4", "result": "Вісім тактів: нарізка, петля, нарізка, зупинка стрічки"}
+  },
+  "en": {
+   "title": "Cuts and loops in real time",
+   "short": "Eight white keys chop, repeat and brake the finished mix, always in time with the song.",
+   "goal": "Put fills into eight bars by holding a key: a cut, a loop, a tape stop.",
+   "lead": "A fill is usually written: extra hits at the end of a phrase. Here it is played. While you hold one of white 9–16, the FM-1 plays back pieces of the mix it has just heard, right on the grid. Let go, and the pattern goes on from where it would have been without you.",
+   "result": "Eight bars, and something happens at the end of each phrase: a cut, a loop, another cut and a tape that comes to a stop. Nothing in the pattern has changed.",
+   "steps": {
+    "open": {"h": "Both hands on the keys", "t": "[[HOME+SEL]], then [[PLAY]]. The strip under the scene is two bars long, and the cart rides above it along with the song."},
+    "cuts": {
+     "h": "Four cuts",
+     "t": "Hold white 9 for two whole bars: `CUT 1`. Then 10, 11 and 12. Each is a ready rhythm two bars long. The first touches only the last beat of a bar, the fourth leaves nothing alone but the first sixteenth of each beat."
+    },
+    "half": {"h": "Half a bar is enough", "t": "A cut that never ends wears out fast. Wait a bar and a half and hold white 9 for the last two beats. Now the phrase has a comma."},
+    "loop": {
+     "h": "Loops",
+     "t": "White 13 repeats an eighth, white 14 a sixteenth, starting from the moment you press. A beat of one, a beat of the other: the repeats get twice as fast, and that is a run-up without a single knob."
+    },
+    "stack": {
+     "h": "Finger over finger",
+     "t": "Keep 13 down and tap 14: you hear the key pressed last, and when it comes up, the one still down returns. Two fingers turn the loop into a stutter."
+    },
+    "back": {
+     "h": "Backwards and to a stop",
+     "t": "White 15 plays every sixteenth back to front. White 16 brakes the tape: two beats, and it stands still. Let go, and the groove is back at full speed."
+    },
+    "grain": {
+     "h": "Finer and coarser",
+     "t": "[[K1]], `CUT`, sets the size of the pieces for all eight keys. At 75 everything is twice as fine, at 20 twice as coarse, in the middle it is as the keys are named. [[OCT+]] brings back 50."
+    },
+    "phrase": {
+     "h": "Play the phrase",
+     "t": "A bar and a half of groove, half a bar of `CUT 1`. Another bar of groove, then white 13 and white 14, a beat each. After that leave it alone for two bars: against a plain groove the next fill works again."
+    },
+    "save": {"h": "Save it", "t": "Stop and save. Cuts are not written into the pattern, they last as long as you hold. To keep a performance, record it over USB as in lesson 56."}
+   },
+   "mistakes": [
+    "You hold the key and nothing changes: `CUT 1` does nothing for the first three beats of a bar. Hold on to the end, or take white 12.",
+    "The loop repeats a hole: you pressed where nothing was playing. Hit it right on the kick or the snare.",
+    "The echo is gone while you hold a key: the effect works in its memory. Let go, and the echo returns."
+   ],
+   "more": [
+    "Put an effect on the last half bar of every fourth bar. Any more often, and it is no longer an event.",
+    "Loop the melody instead of the drums: first [[OCT-]], then white 13.",
+    "The same keys work from any page while [[FX]] is held: [[FX]] and white 16."
+   ],
+   "takes": {"plain": "The groove", "cut": "The same two bars under CUT 4", "result": "Eight bars: a cut, a loop, a cut, the tape stop"}
+  },
+  "ru": {
+   "title": "Нарезка и петли в реальном времени",
+   "short": "Восемь белых клавиш режут, повторяют и тормозят готовый микс, всегда в ритме песни.",
+   "goal": "Вставить в восемь тактов сбивки, просто удерживая клавишу: нарезку, петлю, остановку ленты.",
+   "lead": "Сбивку обычно пишут: лишние удары в конце фразы. Здесь её играют. Пока ты держишь одну из белых 9–16, FM-1 воспроизводит куски микса, который только что прозвучал, ровно по сетке. Отпустишь, и паттерн идёт дальше с того места, где был бы и без тебя.",
+   "result": "Восемь тактов, и в конце каждой фразы что-то происходит: нарезка, петля, ещё одна нарезка и лента, которая остановилась. В паттерне при этом не изменилось ничего.",
+   "steps": {
+    "open": {"h": "Обе руки на клавишах", "t": "[[HOME+SEL]], потом [[PLAY]]. Полоска под сценой это два такта, и вагонетка едет над ней вместе с песней."},
+    "cuts": {
+     "h": "Четыре нарезки",
+     "t": "Держи белую 9 два полных такта: `CUT 1`. Потом 10, 11 и 12. Каждая это готовый ритм на два такта. Первая трогает только последнюю четверть такта, а четвёртая оставляет в покое лишь первую шестнадцатую каждой четверти."
+    },
+    "half": {
+     "h": "Хватит полтакта",
+     "t": "Нарезка, которую держат без конца, быстро надоедает. Подожди полтора такта и зажми белую 9 на последние две четверти. У фразы появилась запятая."
+    },
+    "loop": {
+     "h": "Петли",
+     "t": "Белая 13 повторяет восьмую, белая 14 шестнадцатую, с того мига, когда ты нажал. Четверть одной, четверть другой: повторы становятся вдвое быстрее, и это уже разгон, хотя ручек никто не крутил."
+    },
+    "stack": {
+     "h": "Палец на палец",
+     "t": "Держи 13 и касайся 14: слышна та клавиша, которую нажали последней, а когда она поднялась, возвращается та, что ещё внизу. Так два пальца делают из петли дробь."
+    },
+    "back": {
+     "h": "Назад и до остановки",
+     "t": "Белая 15 играет каждую шестнадцатую задом наперёд. Белая 16 тормозит ленту: две четверти, и она стоит. Отпусти, и грув снова тут, на полной скорости."
+    },
+    "grain": {
+     "h": "Мельче и крупнее",
+     "t": "[[K1]], `CUT`, задаёт размер куска для всех восьми клавиш. На 75 всё вдвое мельче, на 20 вдвое крупнее, посередине так, как клавиши названы. [[OCT+]] возвращает 50."
+    },
+    "phrase": {
+     "h": "Сыграй фразу",
+     "t": "Полтора такта грува, полтакта `CUT 1`. Ещё такт грува, потом белая 13 и белая 14, по четверти каждая. После этого два такта ничего не трогай: на фоне ровного грува следующая сбивка снова сработает."
+    },
+    "save": {
+     "h": "Сохрани",
+     "t": "Останови и сохрани. Нарезка в паттерн не пишется, она есть, только пока ты держишь. Чтобы оставить себе выступление, запиши его через USB, как в уроке 56."
+    }
+   },
+   "mistakes": [
+    "Держишь, а ничего не меняется: `CUT 1` молчит первые три четверти такта. Дотяни до конца или возьми белую 12.",
+    "Петля повторяет пустоту: ты нажал там, где ничего не играло. Попадай в сам удар бочки или малого.",
+    "Пока держишь клавишу, пропадает эхо: эффект работает в его памяти. Отпустишь, и эхо вернётся."
+   ],
+   "more": [
+    "Ставь эффект на последние полтакта каждого четвёртого такта. Если чаще, это уже не событие.",
+    "Зацикливай мелодию вместо барабанов: сначала [[OCT-]], потом белая 13.",
+    "Те же клавиши работают с любой страницы, пока держишь [[FX]]: [[FX]] и белая 16."
+   ],
+   "takes": {"plain": "Грув", "cut": "Те же два такта под CUT 4", "result": "Восемь тактов: нарезка, петля, нарезка, остановка ленты"}
+  },
+  "es": {
+   "title": "Cortes y bucles en directo",
+   "short": "Ocho teclas blancas trocean, repiten y frenan la mezcla ya hecha, siempre al ritmo de la canción.",
+   "goal": "Meter redobles en ocho compases manteniendo una tecla: un corte, un bucle, una parada de cinta.",
+   "lead": "Un redoble normalmente se escribe: golpes de más al final de la frase. Aquí se toca. Mientras mantienes una de las blancas 9–16, el FM-1 vuelve a tocar trozos de la mezcla que acaba de sonar, clavados en la rejilla. Suelta, y el patrón sigue desde donde estaría sin ti.",
+   "result": "Ocho compases, y al final de cada frase pasa algo: un corte, un bucle, otro corte y una cinta que se para. En el patrón no ha cambiado nada.",
+   "steps": {
+    "open": {"h": "Las dos manos en las teclas", "t": "[[HOME+SEL]] y luego [[PLAY]]. La tira que hay bajo la escena son dos compases, y la vagoneta va por encima al paso de la canción."},
+    "cuts": {
+     "h": "Cuatro cortes",
+     "t": "Mantén la blanca 9 dos compases enteros: `CUT 1`. Después la 10, la 11 y la 12. Cada una es un ritmo ya hecho de dos compases. La primera solo toca el último tiempo del compás; la cuarta no deja en paz más que la primera semicorchea de cada tiempo."
+    },
+    "half": {"h": "Basta medio compás", "t": "Un corte que no se acaba cansa enseguida. Espera compás y medio y mantén la blanca 9 los dos últimos tiempos. La frase ya tiene una coma."},
+    "loop": {
+     "h": "Bucles",
+     "t": "La blanca 13 repite una corchea, la blanca 14 una semicorchea, desde el instante en que pulsas. Un tiempo de una, un tiempo de la otra: las repeticiones van el doble de rápido, y eso ya es una subida sin tocar un mando."
+    },
+    "stack": {
+     "h": "Dedo sobre dedo",
+     "t": "Deja la 13 pulsada y toca la 14: suena la última tecla que has pulsado y, cuando sube, vuelve la que sigue abajo. Con dos dedos el bucle se convierte en tartamudeo."
+    },
+    "back": {
+     "h": "Hacia atrás y hasta parar",
+     "t": "La blanca 15 toca cada semicorchea del revés. La blanca 16 frena la cinta: dos tiempos y se queda quieta. Suelta, y el groove vuelve a toda velocidad."
+    },
+    "grain": {
+     "h": "Más fino, más grueso",
+     "t": "[[K1]], `CUT`, marca el tamaño del trozo para las ocho teclas. En 75 todo es el doble de fino, en 20 el doble de grueso, y en el centro es como dicen las teclas. [[OCT+]] lo devuelve a 50."
+    },
+    "phrase": {
+     "h": "Toca la frase",
+     "t": "Compás y medio de groove, medio compás de `CUT 1`. Otro compás de groove y luego la blanca 13 y la blanca 14, un tiempo cada una. Después, dos compases sin tocar nada: sobre un groove liso el siguiente redoble vuelve a funcionar."
+    },
+    "save": {
+     "h": "Guárdalo",
+     "t": "Para y guarda. Los cortes no se escriben en el patrón, duran lo que mantienes la tecla. Para quedarte con la interpretación, grábala por USB como en la lección 56."
+    }
+   },
+   "mistakes": [
+    "Mantienes la tecla y no cambia nada: `CUT 1` no hace nada en los tres primeros tiempos del compás. Aguanta hasta el final o coge la blanca 12.",
+    "El bucle repite un hueco: has pulsado donde no sonaba nada. Dale justo en el golpe del bombo o de la caja.",
+    "Mientras mantienes la tecla desaparece el eco: el efecto trabaja en su memoria. Suelta y el eco vuelve."
+   ],
+   "more": [
+    "Pon un efecto en el último medio compás de cada cuatro. Más a menudo deja de ser un acontecimiento.",
+    "Haz un bucle de la melodía en vez de la batería: primero [[OCT-]], luego la blanca 13.",
+    "Las mismas teclas funcionan desde cualquier página mientras mantienes [[FX]]: [[FX]] y la blanca 16."
+   ],
+   "takes": {"plain": "El groove", "cut": "Los mismos dos compases con CUT 4", "result": "Ocho compases: corte, bucle, corte, parada de cinta"}
+  },
+  "fr": {
+   "title": "Découpes et boucles en direct",
+   "short": "Huit touches blanches découpent, répètent et freinent le mix fini, toujours en rythme avec le morceau.",
+   "goal": "Glisser des relances dans huit mesures en maintenant une touche : une découpe, une boucle, un arrêt de bande.",
+   "lead": "Une relance, d'habitude, ça s'écrit : des coups en plus à la fin d'une phrase. Ici, elle se joue. Tant que tu maintiens une des touches blanches 9–16, le FM-1 rejoue des morceaux du mix qui vient de passer, calés sur la grille. Relâche, et le pattern reprend là où il en serait sans toi.",
+   "result": "Huit mesures, et il se passe quelque chose à la fin de chaque phrase : une découpe, une boucle, une autre découpe et une bande qui s'arrête. Dans le pattern, rien n'a changé.",
+   "steps": {
+    "open": {"h": "Les deux mains sur les touches", "t": "[[HOME+SEL]], puis [[PLAY]]. La bande sous la scène fait deux mesures, et le wagonnet roule au-dessus au rythme du morceau."},
+    "cuts": {
+     "h": "Quatre découpes",
+     "t": "Maintiens la touche blanche 9 pendant deux mesures entières : `CUT 1`. Puis la 10, la 11 et la 12. Chacune est un rythme tout prêt de deux mesures. La première ne touche qu'au dernier temps de la mesure ; la quatrième ne laisse tranquille que la première double croche de chaque temps."
+    },
+    "half": {
+     "h": "Une demi-mesure suffit",
+     "t": "Une découpe qui n'en finit pas lasse vite. Attends une mesure et demie et maintiens la touche blanche 9 sur les deux derniers temps. La phrase a maintenant une virgule."
+    },
+    "loop": {
+     "h": "Boucles",
+     "t": "La touche blanche 13 répète une croche, la 14 une double croche, à partir de l'instant où tu appuies. Un temps de l'une, un temps de l'autre : les répétitions vont deux fois plus vite, et voilà une montée sans toucher un potard."
+    },
+    "stack": {
+     "h": "Un doigt sur l'autre",
+     "t": "Garde la 13 enfoncée et touche la 14 : on entend la dernière touche appuyée, et quand elle remonte, celle qui est encore en bas revient. À deux doigts, la boucle se met à bégayer."
+    },
+    "back": {
+     "h": "À l'envers, puis à l'arrêt",
+     "t": "La touche blanche 15 joue chaque double croche à l'envers. La 16 freine la bande : deux temps, et elle est immobile. Relâche, et le groove est là, à pleine vitesse."
+    },
+    "grain": {
+     "h": "Plus fin, plus gros",
+     "t": "[[K1]], `CUT`, règle la taille des morceaux pour les huit touches. À 75, tout est deux fois plus fin, à 20 deux fois plus gros, et au milieu c'est ce que disent les touches. [[OCT+]] ramène 50."
+    },
+    "phrase": {
+     "h": "Joue la phrase",
+     "t": "Une mesure et demie de groove, une demi-mesure de `CUT 1`. Encore une mesure de groove, puis les touches blanches 13 et 14, un temps chacune. Ensuite, deux mesures sans rien toucher : sur un groove tout simple, la relance suivante fera de nouveau son effet."
+    },
+    "save": {
+     "h": "Sauvegarde",
+     "t": "Arrête et sauvegarde. Les découpes ne s'écrivent pas dans le pattern, elles durent tant que tu maintiens la touche. Pour garder ta performance, enregistre-la par USB, comme dans la leçon 56."
+    }
+   },
+   "mistakes": [
+    "Tu maintiens la touche et rien ne change : `CUT 1` ne fait rien pendant les trois premiers temps de la mesure. Tiens jusqu'au bout, ou prends la touche blanche 12.",
+    "La boucle répète un trou : tu as appuyé là où rien ne jouait. Tombe pile sur le coup de kick ou de caisse claire.",
+    "L'écho disparaît tant que tu maintiens une touche : l'effet travaille dans sa mémoire. Relâche, et l'écho revient."
+   ],
+   "more": [
+    "Mets un effet sur la dernière demi-mesure de chaque quatrième mesure. Plus souvent, ce n'est plus un événement.",
+    "Boucle la mélodie plutôt que la batterie : d'abord [[OCT-]], puis la touche blanche 13.",
+    "Les mêmes touches marchent depuis n'importe quelle page tant que [[FX]] est maintenu : [[FX]] et la touche blanche 16."
+   ],
+   "takes": {"plain": "Le groove", "cut": "Les deux mêmes mesures sous CUT 4", "result": "Huit mesures : découpe, boucle, découpe, arrêt de bande"}
+  },
+  "de": {
+   "title": "Cuts und Loops in Echtzeit",
+   "short": "Acht weiße Tasten zerschneiden, wiederholen und bremsen den fertigen Mix, immer im Takt des Songs.",
+   "goal": "In acht Takte Fills einbauen, indem du eine Taste hältst: ein Cut, ein Loop, ein Tape-Stop.",
+   "lead": "Ein Fill wird sonst geschrieben: zusätzliche Hits am Ende einer Phrase. Hier wird er gespielt. Solange du eine der weißen 9–16 hältst, spielt der FM-1 Stücke des Mixes noch einmal, der gerade gelaufen ist, genau im Raster. Lass los, und das Pattern macht dort weiter, wo es ohne dich auch wäre.",
+   "result": "Acht Takte, und am Ende jeder Phrase passiert etwas: ein Cut, ein Loop, noch ein Cut und ein Band, das stehen bleibt. Am Pattern hat sich nichts geändert.",
+   "steps": {
+    "open": {"h": "Beide Hände auf die Tasten", "t": "[[HOME+SEL]], dann [[PLAY]]. Der Streifen unter der Szene ist zwei Takte lang, und die Lore fährt darüber im Takt des Songs mit."},
+    "cuts": {
+     "h": "Vier Cuts",
+     "t": "Halte die weiße 9 zwei ganze Takte lang: `CUT 1`. Dann die 10, die 11 und die 12. Jede ist ein fertiger Rhythmus über zwei Takte. Der erste fasst nur den letzten Schlag eines Takts an, der vierte lässt nur die erste Sechzehntel jedes Schlags in Ruhe."
+    },
+    "half": {
+     "h": "Ein halber Takt reicht",
+     "t": "Ein Cut, der nie aufhört, nutzt sich schnell ab. Warte anderthalb Takte und halte die weiße 9 auf den letzten zwei Schlägen. Jetzt hat die Phrase ein Komma."
+    },
+    "loop": {
+     "h": "Loops",
+     "t": "Die weiße 13 wiederholt eine Achtel, die weiße 14 eine Sechzehntel, ab dem Moment, in dem du drückst. Ein Schlag von der einen, ein Schlag von der anderen: Die Wiederholungen werden doppelt so schnell, und schon hast du eine Steigerung ohne einen einzigen Regler."
+    },
+    "stack": {
+     "h": "Finger über Finger",
+     "t": "Halte die 13 und tipp die 14 an: Du hörst die Taste, die du zuletzt gedrückt hast, und wenn sie hochkommt, kehrt die zurück, die noch unten ist. Mit zwei Fingern wird aus dem Loop ein Stottern."
+    },
+    "back": {
+     "h": "Rückwärts und bis zum Stillstand",
+     "t": "Die weiße 15 spielt jede Sechzehntel rückwärts. Die weiße 16 bremst das Band: zwei Schläge, und es steht. Lass los, und der Groove ist in vollem Tempo zurück."
+    },
+    "grain": {
+     "h": "Feiner und gröber",
+     "t": "[[K1]], `CUT`, stellt die Größe der Stücke für alle acht Tasten ein. Bei 75 ist alles doppelt so fein, bei 20 doppelt so grob, in der Mitte so, wie die Tasten heißen. [[OCT+]] holt die 50 zurück."
+    },
+    "phrase": {
+     "h": "Spiel die Phrase",
+     "t": "Anderthalb Takte Groove, ein halber Takt `CUT 1`. Noch ein Takt Groove, dann die weiße 13 und die weiße 14, je einen Schlag. Danach lass zwei Takte lang die Finger weg: Vor einem schlichten Groove wirkt der nächste Fill wieder."
+    },
+    "save": {
+     "h": "Speichern",
+     "t": "Anhalten und speichern. Cuts werden nicht ins Pattern geschrieben, sie dauern so lange, wie du hältst. Willst du deinen Auftritt behalten, nimm ihn über USB auf, wie in Lektion 56."
+    }
+   },
+   "mistakes": [
+    "Du hältst die Taste, und nichts ändert sich: `CUT 1` tut in den ersten drei Schlägen eines Takts nichts. Halte bis zum Ende oder nimm die weiße 12.",
+    "Der Loop wiederholt ein Loch: Du hast gedrückt, als gerade nichts spielte. Triff genau den Hit der Kick oder der Snare.",
+    "Solange du eine Taste hältst, ist das Echo weg: Der Effekt arbeitet in seinem Speicher. Lass los, und das Echo kommt wieder."
+   ],
+   "more": [
+    "Setz einen Effekt auf den letzten halben Takt von jedem vierten Takt. Öfter, und es ist kein Ereignis mehr.",
+    "Loope die Melodie statt der Drums: erst [[OCT-]], dann die weiße 13.",
+    "Dieselben Tasten gehen von jeder Seite aus, solange du [[FX]] hältst: [[FX]] und die weiße 16."
+   ],
+   "takes": {"plain": "Der Groove", "cut": "Dieselben zwei Takte unter CUT 4", "result": "Acht Takte: Cut, Loop, Cut, Tape-Stop"}
+  }
+ }
+}

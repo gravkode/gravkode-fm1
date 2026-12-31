@@ -3,7 +3,7 @@
  "size": [1000, 566],
  "items": [
   {"type": "box", "x": 70, "y": 12, "w": 400, "h": 32, "kind": "mod", "label": {"en": "LFO, ENV, DRIFT, pitch bend, pressure", "uk": "LFO, ENV, DRIFT, pitch bend, тиск", "ru": "LFO, ENV, DRIFT, pitch bend, давление"}},
-  {"type": "box", "x": 70, "y": 50, "w": 400, "h": 32, "kind": "control", "label": "LIVE: MORPH, FILTER, SPACE, HEAT"},
+  {"type": "box", "x": 70, "y": 50, "w": 400, "h": 32, "kind": "control", "label": "LIVE: FILTER, SPACE, HEAT"},
   {"type": "box", "x": 70, "y": 88, "w": 400, "h": 32, "kind": "seq", "label": {"en": "Lock of the step held now", "uk": "Лок кроку, який зараз тримають", "ru": "Лок шага, который сейчас держат"}},
   {"type": "box", "x": 70, "y": 126, "w": 400, "h": 32, "kind": "seq", "label": {"en": "Lock of a step", "uk": "Лок кроку", "ru": "Лок шага"}},
   {"type": "box", "x": 70, "y": 164, "w": 400, "h": 32, "kind": "seq", "label": {"en": "ALL lock: every step", "uk": "ALL-лок: усі кроки", "ru": "ALL-лок: все шаги"}},

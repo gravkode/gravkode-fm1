@@ -53,8 +53,8 @@
   {
    "id": "live",
    "n": "LIVE",
-   "enter": "[[HOME+SEL]]",
-   "t": "1 und 2 sind Szenen, 3 schaltet LIVE, 4 öffnet `MAP`, 5–8 sind Mute-Gruppen, 9–16 Mutes. Die schwarzen Tasten spielen Noten."
+   "enter": "[[FX]] halten",
+   "t": "Die weißen Tasten 1–8 schalten Spuren stumm, die schwarzen auf Solo. Die weißen 9–16 zerschneiden, loopen, drehen um oder stoppen den Mix, solange du hältst. [[OCT-]] nimmt die Drums heraus, [[OCT+]] holt alles zurück."
   },
   {
    "id": "song",
@@ -96,7 +96,7 @@
   },
   "FX": {
    "doc": "effects",
-   "t": "Raum und Master: Hall, Echo, Drive, `GLUE`, `EQ`."
+   "t": "Raum und Master: Hall, Echo, Drive, `GLUE`, `EQ`. Gehalten öffnet er LIVE über jeder Seite."
   },
   "SAVE": {
    "doc": "data",
@@ -148,7 +148,7 @@
   },
   "PRESET": {
    "doc": "presets",
-   "t": "Die Liste der Sounds, jeder ist sofort zu hören. Mit einem gehaltenen Step gibt er diesem Step einen eigenen Sound."
+   "t": "Die Liste der Sounds nach Art, jeder ist sofort zu hören; [[OCT-]] und [[OCT+]] wechseln die Art. Mit einem gehaltenen Step gibt er diesem Step einen eigenen Sound."
   },
   "ALGORITHM": {
    "doc": "engines",
@@ -160,7 +160,7 @@
   },
   "white_keys": {
    "doc": "controls",
-   "t": "Sechzehn Tasten: je nach Modus Noten, Steps, Patterns, Mutes oder Szenen."
+   "t": "Sechzehn Tasten: je nach Modus Noten, Steps, Patterns, Mutes oder Effekte von LIVE."
   },
   "black_keys": {
    "doc": "controls",

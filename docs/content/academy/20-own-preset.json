@@ -9,7 +9,7 @@
  "steps": [
   {
    "id": "role",
-   "do": ["[HOME] W7 = PATTERN 7", "K1 +4 = TEMPO 124", "SELECT +4 = D1 KICK", "PRESET +7 = PRESET I HIRNYK", "SEQ = STEP ON", "W1 W5 W9 W13 = STEP 13 C2", "B7 = D3 HI-HAT", "PRESET +5 = PRESET C SPIRNE", "W3 W7 W11 W15 = STEP 15 C4", "SEQ SEQ = STEP OFF", "SELECT -6 = S1 WAVESHAPE", "OCT- = OCTAVE -1", "[W6] wait 700", "SEQ = STEP ON", "W1 W4 W7 W10 W12 W15 = STEP 15 D3", "[W7] K1 +3 = NOTE F3", "[W12] K1 -2 = NOTE C3", "[W15] K1 +12 = NOTE D4", "PLAY = PLAY", "wait 2 bars"]
+   "do": ["[HOME] W7 = PATTERN 7", "K1 +4 = TEMPO 124", "SELECT +4 = D1 KICK", "PRESET +7 = PRESET I HIRNYK", "SEQ = STEP ON", "W1 W5 W9 W13 = STEP 13 C2", "B7 = D3 HI-HAT", "PRESET +3 = PRESET C SPIRNE", "W3 W7 W11 W15 = STEP 15 C4", "SEQ SEQ = STEP OFF", "SELECT -6 = S1 WAVESHAPE", "OCT- = OCTAVE -1", "[W6] wait 700", "SEQ = STEP ON", "W1 W4 W7 W10 W12 W15 = STEP 15 D3", "[W7] K1 +3 = NOTE F3", "[W12] K1 -2 = NOTE C3", "[W15] K1 +12 = NOTE D4", "PLAY = PLAY", "wait 2 bars"]
   },
   {"id": "wave", "do": ["EDIT = PAGE OSC, 1 OF 8", "K3 -50 = CURVE 25", "K1 +15 = FOLD 80", "wait 2 bars"]},
   {"id": "shape", "do": ["ENV = PAGE ENV, 1 OF 2", "K1 -10 = ATTACK 0", "K2 -35 = DECAY 300", "K3 -22 = RELEASE 320", "K4 -70 = SUSTAIN 0", "wait 2 bars"]},
@@ -17,7 +17,7 @@
   {"id": "alive", "do": ["[EDIT] SELECT +1 = PAGE FLT MOD, 4 OF 8", "K2 +100 = KEY TRACK 100", "K3 +30 = VEL 60", "SEQ = PAGE SEQ, 1 OF 4", "[W4] K2 -40 = VELOCITY 60", "[W10] K2 -50 = VELOCITY 50", "[W12] K2 -30 = VELOCITY 70", "wait 2 bars"]},
   {"id": "dirt", "do": ["[EDIT] SELECT +1 = PAGE CHARACTER, 5 OF 8", "K1 +50 = DRIVE 50", "K2 +1 = TYPE TUBE", "wait 2 bars"]},
   {"id": "store", "do": ["PLAY = STOP", "[SAVE] SELECT +1 W1 = PRESET SAVED"]},
-  {"id": "again", "do": ["SEQ SEQ SEQ = STEP OFF", "SELECT +1 = S2 VA VCF", "[EDIT] OCT- = OCTAVE -2", "ALGORITHM +9 = ALGO WAVESHAPE", "PRESET -1 = PRESET ANDRIIVKA", "shot", "[W6] wait 700", "SEQ = STEP ON", "W3 W8 W11 W16 = STEP 16 D2", "PLAY = PLAY", "wait 2 bars"]},
+  {"id": "again", "do": ["SEQ SEQ SEQ = STEP OFF", "SELECT +1 = S2 VA VCF", "[EDIT] OCT- = OCTAVE -2", "PRESET +1 = PRESET SHAKHOVE", "OCT- = PRESET ANDRIIVKA", "shot", "[W6] wait 700", "SEQ = STEP ON", "W3 W8 W11 W16 = STEP 16 D2", "PLAY = PLAY", "wait 2 bars"]},
   {"id": "save", "do": ["[FX] SELECT +3 = PAGE MASTER, 4 OF 6", "K4 +12 = GAIN +6 DB", "PLAY = STOP", "SAVE = SAVED"]}
  ],
  "takes": {"init": {"after": "role", "bars": 2}, "ready": {"after": "dirt", "bars": 2}, "result": {"after": "save", "bars": 4}},
@@ -67,7 +67,7 @@
     },
     "again": {
      "h": "Знайти й поставити вдруге",
-     "t": "На `S2` вибери той самий рушій, `WAVESHAPE`. Твої звуки стоять у кінці його списку з міткою `USER`, тож один клац [[PRESET]] ліворуч. Октавою нижче це вже бас: кроки 3, 8, 11 і 16, саме там, де риф мовчить."
+     "t": "Власні звуки живуть в окремому виді списку, `SOUNDS MINE`, спільному для всіх синтів. На `S2` відкрий список ручкою [[PRESET]] і натисни [[OCT-]]: рушій прийде разом зі звуком. Октавою нижче це вже бас: кроки 3, 8, 11 і 16, саме там, де риф мовчить."
     },
     "save": {"h": "Гучність і збереження", "t": "`GAIN` +6, стоп. Це збереження вже для патерна: пресет у комірці, проєкт окремо."}
    },
@@ -112,7 +112,7 @@
     },
     "again": {
      "h": "Find it and use it twice",
-     "t": "On `S2` choose the same engine, `WAVESHAPE`. Your sounds stand at the end of its list with the mark `USER`, so one click of [[PRESET]] to the left does it. An octave lower it is a bass: steps 3, 8, 11 and 16, just where the riff is silent."
+     "t": "Your own sounds live in a kind of their own, `SOUNDS MINE`, shared by all the synths. On `S2` open the list with [[PRESET]] and press [[OCT-]]: the engine comes along with the sound. An octave lower it is a bass: steps 3, 8, 11 and 16, just where the riff is silent."
     },
     "save": {"h": "Level and save", "t": "`GAIN` +6, stop. This save is for the pattern: the preset sits in its slot, the project is a thing apart."}
    },
@@ -157,7 +157,7 @@
     },
     "again": {
      "h": "Найти и поставить второй раз",
-     "t": "На `S2` выбери тот же движок, `WAVESHAPE`. Твои звуки стоят в конце его списка с меткой `USER`, так что один щелчок [[PRESET]] влево. Октавой ниже это уже бас: шаги 3, 8, 11 и 16, ровно там, где рифф молчит."
+     "t": "Свои звуки живут в отдельном виде списка, `SOUNDS MINE`, общем для всех синтов. На `S2` открой список ручкой [[PRESET]] и нажми [[OCT-]]: движок придёт вместе со звуком. Октавой ниже это уже бас: шаги 3, 8, 11 и 16, ровно там, где рифф молчит."
     },
     "save": {"h": "Громкость и сохранение", "t": "`GAIN` +6, стоп. Это сохранение уже для паттерна: пресет в ячейке, проект отдельно."}
    },
@@ -202,7 +202,7 @@
     },
     "again": {
      "h": "Encontrarlo y usarlo otra vez",
-     "t": "En `S2` elige el mismo motor, `WAVESHAPE`. Tus sonidos están al final de su lista con la marca `USER`, así que basta un clic de [[PRESET]] a la izquierda. Una octava más abajo ya es un bajo: pasos 3, 8, 11 y 16, justo donde el riff calla."
+     "t": "Tus sonidos viven en un tipo aparte de la lista, `SOUNDS MINE`, común a todos los sintes. En `S2` abre la lista con [[PRESET]] y pulsa [[OCT-]]: el motor viene con el sonido. Una octava más abajo ya es un bajo: pasos 3, 8, 11 y 16, justo donde el riff calla."
     },
     "save": {"h": "Nivel y guardar", "t": "`GAIN` +6, para. Este guardado es para el patrón: el preset está en su ranura, el proyecto va aparte."}
    },
@@ -247,7 +247,7 @@
     },
     "again": {
      "h": "Le retrouver et le réutiliser",
-     "t": "Sur `S2`, choisis le même moteur, `WAVESHAPE`. Tes sons sont à la fin de sa liste, avec la marque `USER` : un cran de [[PRESET]] à gauche suffit. Une octave plus bas, c'est une basse : pas 3, 8, 11 et 16, juste là où le riff se tait."
+     "t": "Tes sons vivent dans une famille à part, `SOUNDS MINE`, commune à tous les synthés. Sur `S2`, ouvre la liste avec [[PRESET]] et appuie sur [[OCT-]] : le moteur arrive avec le son. Une octave plus bas, c'est une basse : pas 3, 8, 11 et 16, juste là où le riff se tait."
     },
     "save": {"h": "Niveau et sauvegarde", "t": "`GAIN` +6, arrête. Cette sauvegarde-là est pour le pattern : le preset est à sa place, le projet est une chose à part."}
    },
@@ -292,7 +292,7 @@
     },
     "again": {
      "h": "Wiederfinden und zweimal benutzen",
-     "t": "Wähl auf `S2` dieselbe Engine, `WAVESHAPE`. Deine Sounds stehen am Ende ihrer Liste mit der Marke `USER`, ein Klick mit [[PRESET]] nach links genügt also. Eine Oktave tiefer ist es ein Bass: Steps 3, 8, 11 und 16, genau dort, wo das Riff schweigt."
+     "t": "Deine eigenen Sounds haben in der Liste eine eigene Art, `SOUNDS MINE`, gemeinsam für alle Synths. Öffne auf `S2` die Liste mit [[PRESET]] und drück [[OCT-]]: Die Engine kommt mit dem Sound mit. Eine Oktave tiefer ist es ein Bass: Steps 3, 8, 11 und 16, genau dort, wo das Riff schweigt."
     },
     "save": {"h": "Pegel und speichern", "t": "`GAIN` +6, stoppen. Dieses Speichern gilt dem Pattern: Das Preset liegt auf seinem Platz, das Projekt ist eine Sache für sich."}
    },

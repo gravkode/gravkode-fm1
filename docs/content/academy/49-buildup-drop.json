@@ -21,7 +21,7 @@
   {"id": "fill", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B5 = D1 SYN KICK", "[W13 EDIT] K3 +21 = COND NOT FILL", "B6 = D2 SNARE", "W15 = STEP 15 G3", "[W15 EDIT] K3 +20 = COND FILL", "[W15 EDIT] K2 +4 = RATCHET X4", "[W15] K3 +1 = DURATION 2", "PLAY = PLAY", "wait 2 bars", "[SEL] wait 1000 = FILL OFF"]},
   {
    "id": "hand",
-   "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "[HOME] W8 = PATTERN 8", "wait 4 bars", "[HOME] W9 = NEXT PATTERN 9", "wait 4 bars = PATTERN 9", "K2 +12 = FILTER 12", "wait 1 bars", "K2 +12 = FILTER 24", "shot", "[HOME] W7 = NEXT PATTERN 7", "wait 1 bars = PATTERN 7", "K2 -24 = FILTER 0", "wait 4 bars", "PLAY = STOP", "SAVE = SAVED"]
+   "do": ["[HOME] SEL = PAGE LIVE", "[HOME] W8 = PATTERN 8", "wait 4 bars", "[HOME] W9 = NEXT PATTERN 9", "wait 4 bars = PATTERN 9", "K2 +12 = FILTER 12", "wait 1 bars", "K2 +12 = FILTER 24", "shot", "[HOME] W7 = NEXT PATTERN 7", "wait 1 bars = PATTERN 7", "K2 -24 = FILTER 0", "wait 4 bars", "PLAY = STOP", "SAVE = SAVED"]
   }
  ],
  "takes": {
@@ -37,9 +37,9 @@
  "compare": [["full", "gap"]],
  "tries": [
   {"after": "copy", "do": ["K1 -1 = SOUND THE SONG'S"]},
-  {"after": "fill", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "K2 +24 = FILTER 24"]},
+  {"after": "fill", "do": ["[HOME] SEL = PAGE LIVE", "K2 +24 = FILTER 24"]},
   {"after": "riser", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B1 = S1 NOISE", "EDIT = PAGE OSC, 1 OF 8", "[W2 EDIT] K4 -13 = SLIDE OFF"]},
-  {"after": "fill", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "K3 +40 = SPACE 40"]},
+  {"after": "fill", "do": ["[HOME] SEL = PAGE LIVE", "K3 +40 = SPACE 40"]},
   {"after": "riser", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B1 = S1 NOISE", "[W1] K1 +12 = NOTE G#4"]},
   {"after": "gap", "do": ["SEQ = S4 NOTES", "B6 = D2 SNARE", "[W15 EDIT] K2 +2 = RATCHET X8"]}
  ],

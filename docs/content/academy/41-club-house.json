@@ -8,7 +8,7 @@
  "from": null,
  "steps": [
   {"id": "drums", "do": ["[HOME] W7 = PATTERN 7", "K1 +5 = TEMPO 125", "[SEQ] K2 +7 = SWING ALL 57%", "SELECT +4 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +5 = PRESET C LYMAN", "SEQ = STEP ON", "W1 W5 W9 W13 = STEP 13 C2", "PLAY = PLAY", "B6 = D2 SNARE", "PRESET +5 = PRESET C YALTA", "W5 W13 = STEP 13 G3"]},
-  {"id": "hats", "do": ["B8 = D4 HI-HAT", "PRESET +8 = PRESET C SIVERSK", "W3 W7 W11 W15 = STEP 15 C4", "B7 = D3 HI-HAT", "PRESET +5 = PRESET C SPIRNE", "W1 W2 W4 W6 W8 W9 W10 W12 W14 W16 = STEP 16 C4", "ARP = PAGE RANDOM, 1 OF 2", "K2 +60 = VELOCITY 60%", "wait 2 bars"]},
+  {"id": "hats", "do": ["B8 = D4 HI-HAT", "PRESET +3 = PRESET C SIVERSK", "W3 W7 W11 W15 = STEP 15 C4", "B7 = D3 HI-HAT", "PRESET +3 = PRESET C SPIRNE", "W1 W2 W4 W6 W8 W9 W10 W12 W14 W16 = STEP 16 C4", "ARP = PAGE RANDOM, 1 OF 2", "K2 +60 = VELOCITY 60%", "wait 2 bars"]},
   {
    "id": "bass",
    "do": ["HOME SELECT -5 = S2 VA VCF", "OCT- = OCTAVE -1", "ALGORITHM +2 = ALGO 6-OP FM 1", "PRESET +5 = PRESET C HRODIVKA", "W2 SEQ = STEP ON", "W3 W7 W8 W11 W14 W16 = STEP 16 G2", "[SEQ] K3 +1 = DOUBLE 32", "OCT+ = PAGE 2", "[W7] K1 +3 = NOTE A#2", "[W11] K1 +5 = NOTE C3", "shot"]
@@ -18,7 +18,7 @@
    "id": "chord",
    "do": ["HOME SELECT +1 = S3 CHORDS", "OCT+ = OCTAVE +0", "PRESET +4 = PRESET C LUHANSKE", "W2 SEQ = STEP ON", "OCT- = PAGE 1", "W4 W7 W12 = STEP 12 G3", "[SEQ] K3 +1 = DOUBLE 32", "OCT+ = PAGE 2", "[W7] K1 +3 = NOTE A#3", "[W12] K1 -2 = NOTE F3", "ENV = PAGE ENV, 1 OF 2", "K4 +45 = SUSTAIN 67", "wait 2 bars"]
   },
-  {"id": "riff", "do": ["HOME SELECT +1 = S4 STRING", "ALGORITHM -9 = ALGO FM 2-OP", "PRESET +7 = PRESET I PISKY", "W15 SEQ = STEP ON", "OCT- = PAGE 1", "W3 W10 W11 = STEP 11 F5", "[SEQ] W12 = LENGTH 12", "shot", "wait 3 bars"]},
+  {"id": "riff", "do": ["HOME SELECT +1 = S4 STRING", "ALGORITHM -9 = ALGO FM 2-OP", "PRESET +1 = PRESET INIT", "OCT+ = PRESET INIT", "OCT+ = PRESET INIT", "OCT+ = PRESET SHAKHTARSK", "PRESET +3 = PRESET I PISKY", "W15 SEQ = STEP ON", "OCT- = PAGE 1", "W3 W10 W11 = STEP 11 F5", "[SEQ] W12 = LENGTH 12", "shot", "wait 3 bars"]},
   {
    "id": "mix",
    "do": ["SEL = PAGE MIXER, 1 OF 5", "K1 -42 = VOL S4 58", "SELECT +4 = D4 HI-HAT", "K1 -36 = VOL D4 64", "SELECT -1 = D3 HI-HAT", "K1 -40 = VOL D3 60", "SELECT -1 = D2 SNARE", "K1 -30 = VOL D2 70", "SELECT -1 = D1 SYN KICK", "K2 -100 = SEND D1 0%", "SELECT -3 = S2 6-OP FM 1", "K2 -100 = SEND S2 0%", "shot 1500", "SELECT +1 = S3 CHORDS", "SEL = PAGE PAN, 2 OF 5", "K2 +70 = WIDTH S3 70%"]

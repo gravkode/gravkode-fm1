@@ -165,14 +165,14 @@
     "i80": "`INDEX` 80"
    }
   },
-  "morph": {
-   "h": "El morph de LIVE",
-   "t": "El set preparado para ACID TECHNO: escena A, escena B y ocho compases de camino entre ellas. Se mueve un solo mando.",
-   "to": "live#morph",
+  "live": {
+   "h": "LIVE a mano",
+   "t": "Los mismos cuatro compases de ACID TECHNO, tocados en LIVE. En el patrón no cambia ni una nota.",
+   "to": "live#drop",
    "sides": {
-    "a": "Escena A",
-    "b": "Escena B",
-    "ride": "El viaje A → B"
+    "plain": "Tal como está escrito",
+    "cuts": "Con cortes y bucles",
+    "break": "Break y drop, ocho compases"
    }
   },
   "song": {

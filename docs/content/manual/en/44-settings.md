@@ -10,7 +10,7 @@ Whatever concerns the whole instrument, and not a sound or a pattern, lives unde
 | `BT` | Bluetooth MIDI | [Bluetooth](#bluetooth) |
 | `BT AUDIO` | Sound to Bluetooth headphones | [Sound to headphones](#bt-audio) |
 | `LINK` | Ableton Link | [Link](#link) |
-| `SCREEN` | Colours, the sky, the show | below |
+| `SCREEN` | Colours and the sky | below |
 | `DEMOS` | The factory demos and songs | below |
 | `DEBUG` | The processor's load | [The processor](#cpu) |
 
@@ -45,14 +45,6 @@ Each tap of [[GLO]] opens the next page, and after the ninth comes the first. Th
 ![AMBER MONO: the whole screen in amber](screen:theme-amber-mono "row")
 ![DAY: the sun flares on the kick](screen:home-day "row")
 ![NIGHT: how a new FM-1 comes](screen:home-night "row")
-
-## The show {#settings-show}
-
-![The show: each step adds a row of terricons](screen:show)
-
-When the FM-1 plays and nobody touches it, the screen turns into a picture: each step draws a new row of terricons, and the old ones recede to the horizon. Their height follows what is sounding.
-
-`SHOW` says how long to wait: 10 or 30 seconds, a minute, two, or never. Any button or knob brings the page back and does its own job at once, so no press is wasted. The keys play during the show as well. It stays away in step mode, while recording and on the `DEBUG` page.
 
 The picture never takes time from the sound. When the processor is busy, the screen is drawn less often.
 

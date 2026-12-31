@@ -6,7 +6,7 @@ Two questions bother everyone: has it been saved, and what if the FM-1 gets lost
 
 ![The FM-1's whole memory and who lives in it](diagram:35-storage)
 
-A pattern is written with [[SAVE]], or when you go to another one. A sound of your own is written when you pick a place for it with [[SAVE]] held. The rest, meaning the song, the settings with their one `LIVE` set, Link and up to four Wi-Fi networks, is saved with [[SAVE]] or by itself while the FM-1 is stopped.
+A pattern is written with [[SAVE]], or when you go to another one. A sound of your own is written when you pick a place for it with [[SAVE]] held. The rest, meaning the song, the settings, Link and up to four Wi-Fi networks, is saved with [[SAVE]] or by itself while the FM-1 is stopped.
 
 Undo ([[HOME+SEQ]]) lives in working memory and is gone when you switch off.
 

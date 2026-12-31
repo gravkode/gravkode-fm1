@@ -30,7 +30,7 @@
     },
     {
      "h": "{n_sounds} sons d'usine",
-     "t": "Quatre banques : Factory, Club, Warm, Industrial. Et 64 places pour les tiens."
+     "t": "La liste va par genres : basses, leads, nappes, grosses caisses, charleys. Quatre banques : Factory, Club, Warm, Industrial. Et 64 places pour les tiens."
     },
     {
      "h": "Des touches qui sentent la main",
@@ -129,24 +129,24 @@
    "to": "live",
    "s": "live",
    "h": "LIVE",
-   "t": "Une page pour jouer devant des gens : l'essentiel sous quatre potards.",
+   "t": "Maintiens [[FX]] sur n'importe quelle page et joue avec le mix lui-même.",
    "b": "Ouvrir LIVE",
    "list": [
     {
-     "h": "Deux scènes et un morph",
-     "t": "`MORPH` emmène le mix, les sons et les effets de la scène A à la scène B."
+     "h": "Mutes et solos",
+     "t": "Les blanches 1–8 retirent des pistes, les noires en laissent une seule. [[OCT-]] retire la batterie, [[OCT+]] ramène tout."
     },
     {
-     "h": "Quatre macros",
-     "t": "Chaque potard pilote jusqu'à quatre paramètres, chacun avec sa profondeur."
+     "h": "Découpes et boucles",
+     "t": "Maintiens une blanche de 9 à 14 : quatre motifs découpent le rythme, deux boucles tournent. Toujours en rythme."
     },
     {
-     "h": "Groupes de mute",
-     "t": "Quatre ensembles de pistes sur les touches 5–8 : un break ou un drop d'un seul doigt."
+     "h": "À l'envers et arrêt de bande",
+     "t": "La blanche 15 joue chaque double croche à l'envers, la blanche 16 arrête le mix comme une bande."
     },
     {
-     "h": "Des sets tout prêts",
-     "t": "Scènes, potards et groupes pour chacune des six démos : [[EDIT]] + touche blanche 9–14."
+     "h": "Quatre potards",
+     "t": "`CUT`, `FILTER`, `SPACE` et `HEAT` pour tout le mix. Ils continuent d'agir quand tu as quitté la page."
     }
    ]
   },

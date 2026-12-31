@@ -11,9 +11,9 @@
    "id": "gun",
    "do": ["[HOME] W7 = PATTERN 7", "K1 +30 = TEMPO 150", "SELECT +4 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +3 = PRESET UKRAINSK", "SEQ = STEP ON", "W1 W3 W5 W7 W8 W9 W10 W11 W12 W13 W15 W16 = STEP 16 C2", "PLAY = PLAY", "wait 2 bars"]
   },
-  {"id": "snare", "do": ["[W5] PRESET +11 = STEP 5 I YALTA", "[W13] PRESET +11 = STEP 13 I YALTA", "shot 1500", "wait 1 bars"]},
-  {"id": "hats", "do": ["[W7] PRESET -11 = STEP 7 I KAMIANKA", "[W7] OCT- = COPY STEP 7", "[W9 W15] OCT+ = PASTE 2 STEPS", "wait 1 bars"]},
-  {"id": "ghosts", "do": ["[W8] PRESET +17 = STEP 8 W MARINKA", "[W8] K2 -50 = VELOCITY 50", "[W8] OCT- = COPY STEP 8", "[W10 W16] OCT+ = PASTE 2 STEPS", "wait 2 bars"]},
+  {"id": "snare", "do": ["[W5] PRESET +1 OCT+ PRESET +6 = STEP 5 I YALTA", "[W13] PRESET +1 OCT+ PRESET +6 = STEP 13 I YALTA", "shot 1500", "wait 1 bars"]},
+  {"id": "hats", "do": ["[W7] PRESET +1 OCT- PRESET +9 = STEP 7 I KAMIANKA", "[W7] OCT- = COPY STEP 7", "[W9 W15] OCT+ = PASTE 2 STEPS", "wait 1 bars"]},
+  {"id": "ghosts", "do": ["[W8] PRESET +1 OCT+ PRESET +12 = STEP 8 W MARINKA", "[W8] K2 -50 = VELOCITY 50", "[W8] OCT- = COPY STEP 8", "[W10 W16] OCT+ = PASTE 2 STEPS", "wait 2 bars"]},
   {"id": "mix", "do": ["FX = PAGE HALL, 1 OF 6", "FX = PAGE TAPE, 2 OF 6", "FX = PAGE ECHO, 3 OF 6", "FX = PAGE MASTER, 4 OF 6", "K1 +40 = DRIVE 40", "K4 +20 = GAIN +10 DB"]},
   {
    "id": "bass",
@@ -21,7 +21,7 @@
   },
   {
    "id": "stab",
-   "do": ["W6 W14 = STEP 14 F2", "[W6] K1 +19 = NOTE C4", "[W6] K2 -20 = VELOCITY 80", "[W6] PRESET +14 = STEP 6 I HRODIVKA", "[W6] OCT- = COPY STEP 6", "[W14] OCT+ = PASTE STEP 14", "shot 1500", "wait 2 bars"]
+   "do": ["W6 W14 = STEP 14 F2", "[W6] K1 +19 = NOTE C4", "[W6] K2 -20 = VELOCITY 80", "[W6] PRESET +1 OCT- OCT- OCT- PRESET +16 = STEP 6 I HRODIVKA", "[W6] OCT- = COPY STEP 6", "[W14] OCT+ = PASTE STEP 14", "shot 1500", "wait 2 bars"]
   },
   {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
  ],
@@ -52,11 +52,11 @@
     },
     "snare": {
      "h": "Малий замість бочки",
-     "t": "Затисни крок 5 і поверни [[PRESET]]. Відкриється список усіх барабанних пресетів, і вибране дістанеться лише цьому кроку. `I YALTA` на 5, те саме на 13. Молоток уже схожий на біт."
+     "t": "Затисни крок 5 і поверни [[PRESET]]: відкриється список звуків, і вибране дістанеться лише цьому кроку. Список починає з бочок. [[OCT+]], не відпускаючи кроку, гортає його до малих: `SOUNDS SNARE`. `I YALTA` на 5, те саме на 13. Молоток уже схожий на біт."
     },
     "hats": {
      "h": "Метал",
-     "t": "У другий бік список теж крутиться, через `OWN SOUND`, тобто власний звук доріжки. Одинадцять клацань ліворуч, і на кроці 7 сидить `I KAMIANKA`. Скопіюй крок і встав на 9 та 15: звук їде разом із ним."
+     "t": "[[OCT-]] гортає в інший бік: від бочок одразу до відкритих хетів. Дев'ять клацань праворуч, і на кроці 7 сидить `I KAMIANKA`. Скопіюй крок і встав на 9 та 15: звук їде разом із ним. А `OWN SOUND` у списку це власний звук доріжки."
     },
     "ghosts": {
      "h": "Привиди",
@@ -98,11 +98,11 @@
     },
     "snare": {
      "h": "A snare for a kick",
-     "t": "Hold step 5 and turn [[PRESET]]. A list of all the drum presets opens, and what you pick goes to this step alone. `I YALTA` on 5, the same on 13. The hammer already looks like a beat."
+     "t": "Hold step 5 and turn [[PRESET]]: the list of sounds opens, and what you pick goes to this step alone. It starts with the kicks. [[OCT+]], the step still held, turns it to the snares: `SOUNDS SNARE`. `I YALTA` on 5, the same on 13. The hammer already looks like a beat."
     },
     "hats": {
      "h": "Metal",
-     "t": "The list turns the other way too, past `OWN SOUND`, which is the track's own. Eleven clicks to the left, and `I KAMIANKA` sits on step 7. Copy the step and paste it on 9 and 15: the sound travels with it."
+     "t": "[[OCT-]] goes the other way: from the kicks straight to the open hats. Nine clicks to the right, and `I KAMIANKA` sits on step 7. Copy the step and paste it on 9 and 15: the sound travels with it. `OWN SOUND` in the list is the track's own."
     },
     "ghosts": {
      "h": "Ghosts",
@@ -144,11 +144,11 @@
     },
     "snare": {
      "h": "Малый вместо бочки",
-     "t": "Зажми шаг 5 и поверни [[PRESET]]. Откроется список всех барабанных пресетов, и выбранное достанется только этому шагу. `I YALTA` на 5, то же на 13. Молоток уже похож на бит."
+     "t": "Зажми шаг 5 и поверни [[PRESET]]: откроется список звуков, и выбранное достанется только этому шагу. Список начинает с бочек. [[OCT+]], не отпуская шага, листает его до малых: `SOUNDS SNARE`. `I YALTA` на 5, то же на 13. Молоток уже похож на бит."
     },
     "hats": {
      "h": "Металл",
-     "t": "В другую сторону список тоже крутится, через `OWN SOUND`, то есть собственный звук дорожки. Одиннадцать щелчков влево, и на шаге 7 сидит `I KAMIANKA`. Скопируй шаг и вставь на 9 и 15: звук едет вместе с ним."
+     "t": "[[OCT-]] листает в другую сторону: от бочек сразу к открытым хэтам. Девять щелчков вправо, и на шаге 7 сидит `I KAMIANKA`. Скопируй шаг и вставь на 9 и 15: звук едет вместе с ним. А `OWN SOUND` в списке это собственный звук дорожки."
     },
     "ghosts": {
      "h": "Призраки",
@@ -190,11 +190,11 @@
     },
     "snare": {
      "h": "Una caja en vez de un bombo",
-     "t": "Mantén el paso 5 y gira [[PRESET]]. Se abre una lista con todos los presets de batería, y lo que elijas será solo para ese paso. `I YALTA` en el 5 y lo mismo en el 13. El martillo ya se parece a un ritmo."
+     "t": "Mantén el paso 5 y gira [[PRESET]]: se abre la lista de sonidos, y lo que elijas será solo para ese paso. Empieza por los bombos. [[OCT+]], sin soltar el paso, la pasa a las cajas: `SOUNDS SNARE`. `I YALTA` en el 5 y lo mismo en el 13. El martillo ya se parece a un ritmo."
     },
     "hats": {
      "h": "Metal",
-     "t": "La lista también gira hacia el otro lado, pasando por `OWN SOUND`, que es el sonido propio de la pista. Once clics a la izquierda y en el paso 7 queda `I KAMIANKA`. Copia el paso y pégalo en 9 y 15: el sonido viaja con él."
+     "t": "[[OCT-]] va hacia el otro lado: de los bombos directamente a los hats abiertos. Nueve clics a la derecha y en el paso 7 queda `I KAMIANKA`. Copia el paso y pégalo en 9 y 15: el sonido viaja con él. `OWN SOUND`, en la lista, es el sonido propio de la pista."
     },
     "ghosts": {
      "h": "Fantasmas",
@@ -236,11 +236,11 @@
     },
     "snare": {
      "h": "Une caisse claire pour un kick",
-     "t": "Maintiens le pas 5 et tourne [[PRESET]]. Une liste de tous les presets de batterie s'ouvre, et ton choix ne va qu'à ce pas. `I YALTA` sur 5, la même sur 13. Le marteau ressemble déjà à un beat."
+     "t": "Maintiens le pas 5 et tourne [[PRESET]] : la liste des sons s'ouvre, et ton choix ne va qu'à ce pas. Elle commence par les kicks. [[OCT+]], sans lâcher le pas, la fait passer aux caisses claires : `SOUNDS SNARE`. `I YALTA` sur 5, la même sur 13. Le marteau ressemble déjà à un beat."
     },
     "hats": {
      "h": "Du métal",
-     "t": "La liste tourne aussi dans l'autre sens, au-delà de `OWN SOUND`, le son propre de la piste. Onze crans à gauche, et `I KAMIANKA` s'installe au pas 7. Copie le pas et colle-le sur 9 et 15 : le son voyage avec lui."
+     "t": "[[OCT-]] va dans l'autre sens : des kicks directement aux charleys ouverts. Neuf crans à droite, et `I KAMIANKA` s'installe au pas 7. Copie le pas et colle-le sur 9 et 15 : le son voyage avec lui. `OWN SOUND`, dans la liste, c'est le son propre de la piste."
     },
     "ghosts": {
      "h": "Notes fantômes",
@@ -271,11 +271,11 @@
     },
     "snare": {
      "h": "Eine Snare statt einer Kick",
-     "t": "Halte Step 5 und dreh [[PRESET]]. Eine Liste mit allen Drum-Presets geht auf, und was du auswählst, bekommt nur dieser Step. `I YALTA` auf 5, dasselbe auf 13. Der Hammer klingt schon fast nach einem Beat."
+     "t": "Halte Step 5 und dreh [[PRESET]]: Die Liste der Sounds geht auf, und was du auswählst, bekommt nur dieser Step. Sie fängt bei den Kicks an. [[OCT+]] blättert sie bei gehaltenem Step zu den Snares: `SOUNDS SNARE`. `I YALTA` auf 5, dasselbe auf 13. Der Hammer klingt schon fast nach einem Beat."
     },
     "hats": {
      "h": "Metall",
-     "t": "Die Liste läuft auch in die andere Richtung, an `OWN SOUND` vorbei, das ist der eigene Sound der Spur. Elf Klicks nach links, und auf Step 7 sitzt `I KAMIANKA`. Kopier den Step und füg ihn auf 9 und 15 ein: Der Sound reist mit."
+     "t": "[[OCT-]] blättert in die andere Richtung: von den Kicks direkt zu den offenen Hats. Neun Klicks nach rechts, und auf Step 7 sitzt `I KAMIANKA`. Kopier den Step und füg ihn auf 9 und 15 ein: Der Sound reist mit. `OWN SOUND` in der Liste ist der eigene Sound der Spur."
     },
     "ghosts": {
      "h": "Ghost Notes",

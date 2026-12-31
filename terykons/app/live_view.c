@@ -52,16 +52,16 @@ static void live_mark(int32_t x, int32_t y, char m, int beat, uint16_t c)   /* a
 
 static void live_strip(void)
 {
-    static const char *const NAME[CUTS] = {"", "CUT 1", "CUT 2", "CUT 3", "CUT 4", "LOOP 1/8", "LOOP 1/16", "REVERSE", "TAPE STOP"};
     const uint32_t now = plat_ms(), fx = perf.fx;
     const float pos = live_pos();
     const int32_t at = seq.playing ? (int32_t)pos : -1;
     perf.at = now;
     scene_live(now, 10.0f + 7.0f * live_cart(pos, now), fx ? 1.0f : 0.0f);
     if (fx) {
-        const int32_t x = 120 - text_w(&FONT_L, NAME[fx]) / 2;
-        cv_text(x + 2, 4, &FONT_L, NAME[fx], C_BLACK);
-        cv_text(x, 2, &FONT_L, NAME[fx], C_WHITE);
+        const char *const name = perf_fx_names[fx];
+        const int32_t x = 120 - text_w(&FONT_L, name) / 2;
+        cv_text(x + 2, 4, &FONT_L, name, C_BLACK);
+        cv_text(x, 2, &FONT_L, name, C_WHITE);
     }
     for (int32_t i = 0; i < (int32_t)CUT_STEPS; i++) {
         const char m = grav_cut_mark(fx, (uint32_t)i);

@@ -23,7 +23,7 @@
  ],
  "takes": {"line": {"after": "listen", "bars": 2}, "result": {"after": "save", "bars": 4}},
  "tries": [
-  {"after": "sound", "do": ["PRESET -1 = PRESET W MAIORSK", "OCT- = PRESET CANCEL"]},
+  {"after": "sound", "do": ["PRESET -1 = PRESET W MAIORSK", "OCT- = PRESET INIT", "[HOME] SEQ = UNDO S2 SOUND"]},
   {"after": "sound", "do": ["REC = REC STEP 1", "SELECT +1 = REC STEP 2", "W3 = REC STEP 3", "SELECT -1 = REC STEP 2"]},
   {"after": "listen", "do": ["[W2] K1 +1 = NOTE A#2"]}
  ],
@@ -53,7 +53,7 @@
     "mix": {"h": "Місце для бочки", "t": "Бас трохи тихіший за бочку: `VOL` 85. Якщо бочка губиться, прибери ще."},
     "save": {"h": "Збережи", "t": "Зупини й збережи."}
    },
-   "mistakes": ["Пауза не там: рахуй кроки за екраном, він каже, де ти: `REC STEP 6`.", "Ноти звучать високо: октава не −1. Подивись, що каже [[OCT-]].", "[[OCT-]] відразу після [[PRESET]] скасовує вибір звуку, доки список відкритий. Тому тут спершу октава, потім пресет."],
+   "mistakes": ["Пауза не там: рахуй кроки за екраном, він каже, де ти: `REC STEP 6`.", "Ноти звучать високо: октава не −1. Подивись, що каже [[OCT-]].", "[[OCT-]] відразу після [[PRESET]] перегортає список на інший вид звуків: `SOUNDS FX`. Поверне вибране [[HOME+SEQ]]. Тому тут спершу октава, потім пресет."],
    "more": ["Заміни сі-бемоль на до, п'яту білу клавішу: лінія стане добрішою.", "Вибери `W MAIORSK`: той самий рисунок, але теплий і круглий.", "Прибери ноти з кроків 6 і 14. Менше нот, більше ваги."],
    "takes": {"line": "Бас без саба", "result": "Із сабом і настроєною бочкою"}
   },
@@ -82,7 +82,7 @@
     "mix": {"h": "Room for the kick", "t": "The bass sits a little under the kick: `VOL` 85. If the kick gets lost, take off some more."},
     "save": {"h": "Save it", "t": "Stop and save."}
    },
-   "mistakes": ["A rest in the wrong place: count on the screen, it says where you are: `REC STEP 6`.", "The notes sound high: the octave is not −1. See what [[OCT-]] says.", "[[OCT-]] right after [[PRESET]] cancels the choice of sound while the list is open. That is why the octave comes first here, then the preset."],
+   "mistakes": ["A rest in the wrong place: count on the screen, it says where you are: `REC STEP 6`.", "The notes sound high: the octave is not −1. See what [[OCT-]] says.", "[[OCT-]] right after [[PRESET]] turns the list to another kind of sound: `SOUNDS FX`. [[HOME+SEQ]] brings yours back. That is why the octave comes first here, then the preset."],
    "more": ["Swap the B flat for C, the fifth white key: the line turns kinder.", "Pick `W MAIORSK`: the same figure, warm and round.", "Take the notes off steps 6 and 14. Fewer notes, more weight."],
    "takes": {"line": "The bass without a sub", "result": "With the sub and a tuned kick"}
   },
@@ -111,7 +111,7 @@
     "mix": {"h": "Место для бочки", "t": "Бас чуть тише бочки: `VOL` 85. Если бочка теряется, убери ещё."},
     "save": {"h": "Сохрани", "t": "Останови и сохрани."}
    },
-   "mistakes": ["Пауза не там: считай шаги по экрану, он говорит, где ты: `REC STEP 6`.", "Ноты звучат высоко: октава не −1. Посмотри, что говорит [[OCT-]].", "[[OCT-]] сразу после [[PRESET]] отменяет выбор звука, пока список открыт. Поэтому здесь сначала октава, потом пресет."],
+   "mistakes": ["Пауза не там: считай шаги по экрану, он говорит, где ты: `REC STEP 6`.", "Ноты звучат высоко: октава не −1. Посмотри, что говорит [[OCT-]].", "[[OCT-]] сразу после [[PRESET]] перелистывает список на другой вид звуков: `SOUNDS FX`. Выбранное вернёт [[HOME+SEQ]]. Поэтому здесь сначала октава, потом пресет."],
    "more": ["Замени си-бемоль на до, пятую белую клавишу: линия станет добрее.", "Выбери `W MAIORSK`: тот же рисунок, но тёплый и круглый.", "Убери ноты с шагов 6 и 14. Меньше нот, больше веса."],
    "takes": {"line": "Бас без саба", "result": "С сабом и настроенной бочкой"}
   },
@@ -143,7 +143,7 @@
     "mix": {"h": "Sitio para el bombo", "t": "El bajo, un poco por debajo del bombo: `VOL` 85. Si el bombo se pierde, baja más."},
     "save": {"h": "Guárdalo", "t": "Para y guarda."}
    },
-   "mistakes": ["Un silencio fuera de sitio: cuenta los pasos en la pantalla, te dice dónde estás: `REC STEP 6`.", "Las notas suenan agudas: la octava no es −1. Mira qué dice [[OCT-]].", "[[OCT-]] justo después de [[PRESET]] cancela el sonido elegido mientras la lista está abierta. Por eso aquí va primero la octava y luego el preset."],
+   "mistakes": ["Un silencio fuera de sitio: cuenta los pasos en la pantalla, te dice dónde estás: `REC STEP 6`.", "Las notas suenan agudas: la octava no es −1. Mira qué dice [[OCT-]].", "[[OCT-]] justo después de [[PRESET]] pasa la lista a otro tipo de sonidos: `SOUNDS FX`. [[HOME+SEQ]] te devuelve el tuyo. Por eso aquí va primero la octava y luego el preset."],
    "more": ["Cambia el si bemol por do, la quinta tecla blanca: la línea se vuelve más amable.", "Elige `W MAIORSK`: el mismo dibujo, cálido y redondo.", "Quita las notas de los pasos 6 y 14. Menos notas, más peso."],
    "takes": {"line": "El bajo sin subgrave", "result": "Con subgrave y bombo afinado"}
   },
@@ -172,7 +172,7 @@
     "mix": {"h": "De la place pour le kick", "t": "La basse se met un peu en dessous du kick : `VOL` 85. Si le kick se perd, enlèves-en encore."},
     "save": {"h": "Sauvegarde", "t": "Arrête et sauvegarde."}
    },
-   "mistakes": ["Un silence au mauvais endroit : compte sur l'écran, il dit où tu en es : `REC STEP 6`.", "Les notes sonnent aigu : l'octave n'est pas à −1. Regarde ce que dit [[OCT-]].", "[[OCT-]] juste après [[PRESET]] annule le choix du son tant que la liste est ouverte. C'est pour ça qu'ici l'octave vient d'abord, le preset ensuite."],
+   "mistakes": ["Un silence au mauvais endroit : compte sur l'écran, il dit où tu en es : `REC STEP 6`.", "Les notes sonnent aigu : l'octave n'est pas à −1. Regarde ce que dit [[OCT-]].", "[[OCT-]] juste après [[PRESET]] fait passer la liste à une autre famille de sons : `SOUNDS FX`. [[HOME+SEQ]] ramène le tien. C'est pour ça qu'ici l'octave vient d'abord, le preset ensuite."],
    "more": ["Remplace le si bémol par un do, la cinquième touche blanche : la ligne devient plus aimable.", "Prends `W MAIORSK` : le même dessin, chaud et rond.", "Enlève les notes des pas 6 et 14. Moins de notes, plus de poids."],
    "takes": {"line": "La basse sans sub", "result": "Avec le sub et le kick accordé"}
   },
@@ -201,7 +201,7 @@
     "mix": {"h": "Platz für die Kick", "t": "Der Bass sitzt etwas unter der Kick: `VOL` 85. Geht die Kick unter, nimm noch mehr weg."},
     "save": {"h": "Speichern", "t": "Stoppen und speichern."}
    },
-   "mistakes": ["Eine Pause sitzt falsch: Zähl auf dem Display mit, dort steht, wo du bist: `REC STEP 6`.", "Die Noten klingen hoch: Die Oktave steht nicht auf −1. Schau, was [[OCT-]] anzeigt.", "[[OCT-]] direkt nach [[PRESET]] verwirft den gewählten Sound, solange die Liste offen ist. Deshalb kommt hier zuerst die Oktave und dann das Preset."],
+   "mistakes": ["Eine Pause sitzt falsch: Zähl auf dem Display mit, dort steht, wo du bist: `REC STEP 6`.", "Die Noten klingen hoch: Die Oktave steht nicht auf −1. Schau, was [[OCT-]] anzeigt.", "[[OCT-]] direkt nach [[PRESET]] blättert die Liste zu einer anderen Art von Sounds: `SOUNDS FX`. [[HOME+SEQ]] holt deinen zurück. Deshalb kommt hier zuerst die Oktave und dann das Preset."],
    "more": ["Tausch das B gegen C, die fünfte weiße Taste: Die Linie wird freundlicher.", "Nimm `W MAIORSK`: dieselbe Figur, warm und rund.", "Nimm die Noten von Step 6 und 14 weg. Weniger Noten, mehr Gewicht."],
    "takes": {"line": "Der Bass ohne Sub", "result": "Mit Sub und gestimmter Kick"}
   }

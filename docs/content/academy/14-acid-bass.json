@@ -14,7 +14,7 @@
   {"id": "accent", "do": ["SEQ = PAGE SEQ, 1 OF 4", "[W1] K2 +27 = VELOCITY 127", "[W4] K2 +27 = VELOCITY 127", "[W11] K2 +27 = VELOCITY 127", "[EDIT] SELECT +1 = PAGE FLT MOD, 5 OF 9", "K3 +50 = VEL 100"]},
   {"id": "slide", "do": ["SEQ = PAGE SEQ, 1 OF 4", "[W7] K3 +1 = DURATION 2", "[EDIT] SELECT -4 = PAGE OSC, 1 OF 9", "[W8] K3 +23 = LOCK DETUNE 73", "[W8 EDIT] K4 +1 = SLIDE 1", "shot", "wait 2 bars"]},
   {"id": "body", "do": ["[EDIT] SELECT +5 = PAGE CHARACTER, 6 OF 9", "K1 +60 = DRIVE 60", "K2 +1 = TYPE TUBE", "EDIT = PAGE SUB, 7 OF 9", "K1 +40 = LEVEL 40"]},
-  {"id": "beat", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B5 = D1 KICK", "PRESET +5 = PRESET C HIRNYK", "W1 W5 W9 W13 = STEP 13 C2", "B7 = D3 HI-HAT", "PRESET +8 = PRESET C SIVERSK", "W3 W7 W11 W15 = STEP 15 C4", "SEL = PAGE MIXER, 1 OF 5", "K1 -40 = VOL D3 60", "SELECT -2 = D1 KICK", "K1 -25 = VOL D1 75"]},
+  {"id": "beat", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B5 = D1 KICK", "PRESET +5 = PRESET C HIRNYK", "W1 W5 W9 W13 = STEP 13 C2", "B7 = D3 HI-HAT", "PRESET +1 = PRESET ZARICHNE", "OCT+ = PRESET INIT", "PRESET +2 = PRESET C SIVERSK", "W3 W7 W11 W15 = STEP 15 C4", "SEL = PAGE MIXER, 1 OF 5", "K1 -40 = VOL D3 60", "SELECT -2 = D1 KICK", "K1 -25 = VOL D1 75"]},
   {"id": "save", "do": ["[FX] SELECT +3 = PAGE MASTER, 4 OF 6", "K4 +24 = GAIN +12 DB", "PLAY = STOP", "SAVE = SAVED"]}
  ],
  "takes": {

@@ -79,7 +79,7 @@
   "Los packs solo entran en patrones vacíos. Ningún patrón que hayas guardado se sobrescribe ni se borra.",
   "La canción del pack entra sola únicamente si la página `SONG` está vacía. Si ahí hay una tuya, se queda hasta que marques la casilla.",
   "Antes de escribir nada recibes un archivo para deshacer. El botón «Sacarlo» quita el pack y devuelve tu canción, y no toca los patrones que hayas cambiado desde entonces.",
-  "Hace falta Terykons 1.7.0 o posterior. Los packs no traen sets de `LIVE`: tus escenas se quedan como estaban."
+  "Hace falta Terykons 1.7.0 o posterior."
  ],
  "file_h": "Desde un archivo",
  "file_t": "Un pack que ya has descargado, el de otra persona o un archivo para deshacer.",

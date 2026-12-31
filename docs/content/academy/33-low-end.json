@@ -9,10 +9,10 @@
  "steps": [
   {"id": "pad", "do": ["SELECT +2 = S3 CHORDS", "OCT+ = OCTAVE -1", "ALGORITHM +2 = ALGO SWARM", "PRESET +6 = PRESET W BILENKE", "B3 B3", "SEQ = STEP ON", "W1 = STEP 1 A#2", "[W1] K3 +15 = DURATION 16"]},
   {"id": "tom", "do": ["B7 = D3 HI-HAT", "ALGORITHM +2 = ALGO KICK", "PRESET +6 = PRESET W HIRNYK", "EDIT = PAGE DRUM, 1 OF 4", "K1 -16 = TUNE -14", "SEQ = PAGE SEQ, 1 OF 4", "W4 W7 W12 W15 = STEP 15 C4", "PLAY = PLAY", "wait 2 bars"]},
-  {"id": "lamp", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "K2 -40 = FILTER -40", "wait 2 bars", "shot"]},
+  {"id": "lamp", "do": ["[HOME] SEL = PAGE LIVE", "K2 -40 = FILTER -40", "wait 2 bars", "shot"]},
   {"id": "pad-up", "do": ["SEL = PAGE MIXER, 1 OF 5", "SEL = PAGE PAN, 2 OF 5", "SEL = PAGE FILTER, 3 OF 5", "SELECT -4 = S3 SWARM", "K1 +25 = FILTER S3 HP 403", "wait 2 bars", "shot"]},
   {"id": "tom-up", "do": ["SELECT +4 = D3 KICK", "K1 +15 = FILTER D3 HP 120", "EDIT = PAGE DRUM, 1 OF 4", "K1 +14 = TUNE -7", "K2 -15 = DECAY 49", "wait 2 bars"]},
-  {"id": "levels", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "K2 +40 = FILTER 0", "SEL = PAGE MIXER, 1 OF 5", "K1 -45 = VOL D3 55", "SELECT -4 = S3 SWARM", "K1 -30 = VOL S3 70", "wait 2 bars"]},
+  {"id": "levels", "do": ["[HOME] SEL = PAGE LIVE", "K2 +40 = FILTER 0", "SEL = PAGE MIXER, 1 OF 5", "K1 -45 = VOL D3 55", "SELECT -4 = S3 SWARM", "K1 -30 = VOL S3 70", "wait 2 bars"]},
   {"id": "wide", "do": ["SEL = PAGE PAN, 2 OF 5", "K2 +60 = WIDTH S3 60%", "wait 2 bars"]},
   {"id": "loud", "do": ["[FX] SELECT +3 = PAGE MASTER, 4 OF 6", "K4 +3 = GAIN +10.5 DB", "PLAY = STOP", "SAVE = SAVED"]}
  ],
@@ -24,9 +24,9 @@
  },
  "compare": [["before", "result"], ["cellar", "cellar-after"]],
  "tries": [
-  {"after": "loud", "do": ["[HOME] SEL", "K2 -40", "K2 +40 = FILTER 0"]},
+  {"after": "loud", "do": ["[HOME] SEL = PAGE LIVE", "K2 -40 = FILTER -40", "K2 +40 = FILTER 0"]},
   {"after": "loud", "do": ["SEL = PAGE MIXER, 1 OF 5", "SEL = PAGE PAN, 2 OF 5", "SEL = PAGE FILTER, 3 OF 5", "K1 -5 = FILTER S3 HP 220"]},
-  {"after": "loud", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "K2 +20 = FILTER 20", "K2 -20 = FILTER 0"]},
+  {"after": "loud", "do": ["[HOME] SEL = PAGE LIVE", "K2 +20 = FILTER 20", "K2 -20 = FILTER 0"]},
   {"after": "loud", "do": ["SELECT -1 = S2 VA VCF", "[EDIT] SELECT +6 = PAGE SUB, 7 OF 9", "K1 +60 = LEVEL 60"]},
   {"after": "loud", "do": ["SELECT +4 = D3 KICK", "EDIT = PAGE DRUM, 1 OF 4", "K1 -14 = TUNE -14"]}
  ],

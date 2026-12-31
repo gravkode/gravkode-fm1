@@ -1,12 +1,41 @@
 {
- "morph": {
-  "label": "MORPH : de la scène A à la scène B",
-  "note": "Un exemple avec deux scènes. Seul bouge ce qui diffère de l'une à l'autre ; le reste du mix, tu continues de le jouer comme d'habitude."
+ "cuts": {
+  "label": "Deux mesures en doubles croches : ce que la touche en fait",
+  "note": "Pendant que le morceau joue, le motif suit ses mesures. `LOOP` et `TAPE STOP` partent du moment où tu appuies.",
+  "says": [
+   "Seul le dernier temps de la mesure bouge. Pour une fin de phrase.",
+   "Quelques répétitions et retours en arrière ; le rythme reste facile à suivre.",
+   "Plus de la moitié des doubles croches ne sont plus à leur place.",
+   "Seule la première double croche de chaque temps reste tranquille.",
+   "Une croche à partir du moment où tu appuies, en boucle.",
+   "Une double croche à partir du moment où tu appuies : deux fois plus souvent.",
+   "Chaque double croche à l'envers.",
+   "La bande ralentit et, au bout de deux temps, ne bouge plus."
+  ],
+  "marks": {
+   ".": "telle quelle",
+   "r": "deux fois",
+   "R": "quatre fois",
+   "b": "à l'envers",
+   "u": "à l'octave du dessus",
+   "d": "à l'octave du dessous",
+   "g": "la moitié seulement"
+  },
+  "play": "Partir",
+  "stop": "Arrêter"
  },
- "macros": {
-  "label": "Les macros de LIVE : trois potards et ce qu'ils bougent",
-  "depth": "profondeur {n}",
-  "note": "Un FM-1 neuf arrive comme ça. Sur la page `MAP`, chaque potard accepte jusqu'à quatre paramètres, chacun avec une profondeur de −100 à +100. [[K1]] a quatre places lui aussi, en plus du morph."
+ "livek": {
+  "label": "Les potards de LIVE et ce qu'ils bougent",
+  "note": "Les valeurs sous les potards sont celles d'un FM-1 neuf.",
+  "fine": [
+   "deux fois plus gros",
+   "comme le dit la touche",
+   "deux fois plus fin",
+   "quatre fois plus fin"
+  ],
+  "off": "pas de filtre",
+  "lp": "silence au-dessus",
+  "hp": "silence en dessous"
  },
  "song": {
   "label": "Mesure du morceau",
@@ -93,7 +122,7 @@
   "in": "Entrée {n}",
   "out": "Sortie 1–2",
   "spk": "Haut-parleur",
-  "d_mix": "Stéréo. Tout le mix tel qu'il sort du FM-1 : panoramique, effets, `MASTER`, `GLUE`, `EQ` et le filtre DJ de LIVE. Le niveau ne dépend pas du potard [[MASTER]].",
+  "d_mix": "Stéréo. Tout le mix tel qu'il sort du FM-1 : panoramique, effets, `MASTER`, `GLUE`, `EQ`, puis les effets et le filtre de LIVE. Le niveau ne dépend pas du potard [[MASTER]].",
   "d_trk": "Mono. La piste {t} seule : après `VOL`, le filtre du mixeur et le sidechain, sans panoramique, effets ni master.",
   "d_back": "Stéréo. Le son de l'ordinateur sort par le haut-parleur et le casque du FM-1, au volume de [[MASTER]]. Il ne revient pas dans l'enregistrement.",
   "ch": "Canal",

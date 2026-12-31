@@ -4,7 +4,7 @@ The master works on a mix that is already balanced. The last three pages of [[FX
 
 ![The last stretch: the order and the outputs](diagram:ch-master-gain)
 
-The order is fixed: `DRIVE`, `GLUE`, `EQ`, `GAIN`, then the filter of the `LIVE` page, and only after that the [[MASTER]] knob on the case and the soft limiter. So `GAIN` shares a page with `DRIVE` but works after `EQ`.
+The order is fixed: `DRIVE`, `GLUE`, `EQ`, `GAIN`, then the effects and the filter of [LIVE](#live), and only after that the [[MASTER]] knob on the case and the soft limiter. So `GAIN` shares a page with `DRIVE` but works after `EQ`.
 
 ::: warning Two different MASTERs
 The `MASTER` page is processing: you hear its `DRIVE` and `GAIN` on USB as well. The [[MASTER]] knob on the case is the volume of the headphones and speakers. It does nothing to USB, so a recording does not depend on how loud you listen.
@@ -100,6 +100,6 @@ The club mix at USB 1–2:
 
 ## What belongs where {#master-notes}
 
-- `MASTER`, `GLUE` and `EQ` cannot be locked on a step and have no MIDI CC. `DRIVE`, `WARMTH` and `MIX` can be moved by the macros of [LIVE](#live). `GAIN`, `GLUE` and `EQ` are not in `LIVE`.
+- `MASTER`, `GLUE` and `EQ` cannot be locked on a step and have no MIDI CC. `HEAT` on [LIVE](#live) adds to `DRIVE` and `WARMTH`. It works through `MIX`: at 0 you hear nothing of it.
 - The master is shared by all patterns. To give a pattern its own, `GAIN` included, set [[K3]] on the `PATTERN` page to `+MASTER`. It is a handy way to level patterns with each other.
 - `HALL` comes before the saturation, so the tail is warmed as well. If it makes mud, turn the hall down and leave `WARMTH` alone.

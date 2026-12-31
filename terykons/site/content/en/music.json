@@ -165,14 +165,14 @@
     "i80": "`INDEX` 80"
    }
   },
-  "morph": {
-   "h": "LIVE's morph",
-   "t": "The ready set for ACID TECHNO: scene A, scene B and eight bars of the way between them. One knob moves.",
-   "to": "live#morph",
+  "live": {
+   "h": "LIVE by hand",
+   "t": "The same four bars of ACID TECHNO, played on LIVE. Not a note of the pattern is changed.",
+   "to": "live#drop",
    "sides": {
-    "a": "Scene A",
-    "b": "Scene B",
-    "ride": "The ride A → B"
+    "plain": "As written",
+    "cuts": "With cuts and loops",
+    "break": "Break and drop, eight bars"
    }
   },
   "song": {

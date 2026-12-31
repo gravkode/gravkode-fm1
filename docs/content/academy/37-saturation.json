@@ -13,7 +13,7 @@
   },
   {
    "id": "drums",
-   "do": ["B5 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +5 = PRESET C LYMAN", "W1 W5 W9 W13 = STEP 13 C2", "B6 = D2 SNARE", "PRESET +7 = PRESET I YALTA", "W5 W13 = STEP 13 G3", "B8 = D4 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +10 = PRESET I KAMIANKA", "W3 W7 W11 W15 = STEP 15 C4", "SEL = PAGE MIXER, 1 OF 5", "K1 -45 = VOL D4 55", "SELECT -2 = D2 SNARE", "K1 -28 = VOL D2 72", "PLAY = PLAY", "wait 2 bars"]
+   "do": ["B5 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +5 = PRESET C LYMAN", "W1 W5 W9 W13 = STEP 13 C2", "B6 = D2 SNARE", "PRESET +7 = PRESET I YALTA", "W5 W13 = STEP 13 G3", "B8 = D4 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +5 = PRESET I KAMIANKA", "W3 W7 W11 W15 = STEP 15 C4", "SEL = PAGE MIXER, 1 OF 5", "K1 -45 = VOL D4 55", "SELECT -2 = D2 SNARE", "K1 -28 = VOL D2 72", "PLAY = PLAY", "wait 2 bars"]
   },
   {"id": "tube", "do": ["SELECT -4 = S2 VA VCF", "EDIT = PAGE CHARACTER, 6 OF 9", "K1 +60 = DRIVE 60", "wait 2 bars"]},
   {"id": "dirty", "do": ["K2 +2 = TYPE DIRTY", "wait 2 bars", "shot"]},

@@ -3,9 +3,9 @@
  "about": "Every sound engine, from the firmware's own tables. 'cost': 1 light .. 5 heavy, a guide ALGO's splash shows (measured on the simulator against WAVESHAPE's 3). 'gain': the level it is brought to the others with. 'ram_bytes_host': what its Init takes of a voice's 16384 bytes, counted in the simulator (8-byte pointers). 'pages': what EDIT shows, in order.",
  "counts": {
   "engines": 27,
-  "synth_tracks": 24,
+  "synth_tracks": 21,
   "drum_tracks": 6,
-  "both": 3,
+  "both": 0,
   "fm_patches": 96
  },
  "polyphony": {
@@ -164,7 +164,7 @@
    },
    "source": {
     "table": "terykons/dsp/grav_plaits.cpp:70",
-    "cost": "terykons/dsp/grav_plaits.cpp:630",
+    "cost": "terykons/dsp/grav_plaits.cpp:632",
     "dsp": "terykons/vendor/plaits/dsp/engine/waveshaping_engine.cc:67"
    }
   },
@@ -272,7 +272,7 @@
    },
    "source": {
     "table": "terykons/dsp/grav_plaits.cpp:71",
-    "cost": "terykons/dsp/grav_plaits.cpp:630",
+    "cost": "terykons/dsp/grav_plaits.cpp:632",
     "dsp": "terykons/vendor/plaits/dsp/engine/fm_engine.cc:63"
    }
   },
@@ -397,7 +397,7 @@
    },
    "source": {
     "table": "terykons/dsp/grav_plaits.cpp:72",
-    "cost": "terykons/dsp/grav_plaits.cpp:630",
+    "cost": "terykons/dsp/grav_plaits.cpp:632",
     "dsp": "terykons/vendor/plaits/dsp/engine/virtual_analog_engine.cc:81"
    }
   },
@@ -505,7 +505,7 @@
    },
    "source": {
     "table": "terykons/dsp/grav_plaits.cpp:73",
-    "cost": "terykons/dsp/grav_plaits.cpp:630",
+    "cost": "terykons/dsp/grav_plaits.cpp:632",
     "dsp": "terykons/vendor/plaits/dsp/engine/modal_engine.cc:51"
    }
   },
@@ -630,7 +630,7 @@
    },
    "source": {
     "table": "terykons/dsp/grav_plaits.cpp:74",
-    "cost": "terykons/dsp/grav_plaits.cpp:630",
+    "cost": "terykons/dsp/grav_plaits.cpp:632",
     "dsp": "terykons/vendor/plaits/dsp/engine/grain_engine.cc:65"
    }
   },
@@ -732,7 +732,7 @@
    },
    "source": {
     "table": "terykons/dsp/grav_plaits.cpp:75",
-    "cost": "terykons/dsp/grav_plaits.cpp:630",
+    "cost": "terykons/dsp/grav_plaits.cpp:632",
     "dsp": "terykons/vendor/plaits/dsp/engine/additive_engine.cc:120"
    }
   },
@@ -834,7 +834,7 @@
    },
    "source": {
     "table": "terykons/dsp/grav_plaits.cpp:76",
-    "cost": "terykons/dsp/grav_plaits.cpp:630",
+    "cost": "terykons/dsp/grav_plaits.cpp:632",
     "dsp": "terykons/vendor/plaits/dsp/engine/wavetable_engine.cc:116"
    }
   },
@@ -965,7 +965,7 @@
    },
    "source": {
     "table": "terykons/dsp/grav_plaits.cpp:77",
-    "cost": "terykons/dsp/grav_plaits.cpp:630",
+    "cost": "terykons/dsp/grav_plaits.cpp:632",
     "dsp": "terykons/vendor/plaits/dsp/engine/chord_engine.cc:111"
    }
   },
@@ -1154,7 +1154,7 @@
    ],
    "source": {
     "table": "terykons/dsp/grav_plaits.cpp:78",
-    "cost": "terykons/dsp/grav_plaits.cpp:630",
+    "cost": "terykons/dsp/grav_plaits.cpp:632",
     "dsp": "terykons/vendor/plaits/dsp/engine/speech_engine.cc:62"
    }
   },
@@ -1256,7 +1256,7 @@
    },
    "source": {
     "table": "terykons/dsp/grav_plaits.cpp:79",
-    "cost": "terykons/dsp/grav_plaits.cpp:630",
+    "cost": "terykons/dsp/grav_plaits.cpp:632",
     "dsp": "terykons/vendor/plaits/dsp/engine/swarm_engine.cc:53"
    }
   },
@@ -1358,7 +1358,7 @@
    },
    "source": {
     "table": "terykons/dsp/grav_plaits.cpp:80",
-    "cost": "terykons/dsp/grav_plaits.cpp:630",
+    "cost": "terykons/dsp/grav_plaits.cpp:632",
     "dsp": "terykons/vendor/plaits/dsp/engine/noise_engine.cc:60"
    }
   },
@@ -1460,7 +1460,7 @@
    },
    "source": {
     "table": "terykons/dsp/grav_plaits.cpp:81",
-    "cost": "terykons/dsp/grav_plaits.cpp:630",
+    "cost": "terykons/dsp/grav_plaits.cpp:632",
     "dsp": "terykons/vendor/plaits/dsp/engine/particle_engine.cc:53"
    }
   },
@@ -1585,7 +1585,7 @@
    },
    "source": {
     "table": "terykons/dsp/grav_plaits.cpp:82",
-    "cost": "terykons/dsp/grav_plaits.cpp:630",
+    "cost": "terykons/dsp/grav_plaits.cpp:632",
     "dsp": "terykons/vendor/plaits/dsp/engine/string_engine.cc:58"
    }
   },
@@ -1593,9 +1593,8 @@
    "id": 13,
    "enum": "GRAV_ENGINE_BASS_DRUM",
    "name": "KICK",
-   "tracks": "both",
+   "tracks": "drum",
    "algo_place": {
-    "synth": 14,
     "drum": 1
    },
    "synthesis": "analog bass drum model (bridged T), a second one on AUX",
@@ -1606,110 +1605,6 @@
    },
    "cost": 3,
    "gain": 2.5,
-   "ram_bytes_host": 0,
-   "osc_knobs": {
-    "K1": "TONE",
-    "K2": "DECAY",
-    "K3": "PUNCH"
-   },
-   "osc_defaults": [65, 50, 75],
-   "own_controls": [
-    {
-     "page": "SHAPE",
-     "knob": "K1",
-     "name": "PUNCH",
-     "kind": "auto"
-    },
-    {
-     "page": "SHAPE",
-     "knob": "K2",
-     "name": "SWEEP",
-     "kind": "auto"
-    },
-    {
-     "page": "SHAPE",
-     "knob": "K3",
-     "name": "DRIVE",
-     "kind": "auto"
-    },
-    {
-     "page": "SHAPE",
-     "knob": "K4",
-     "name": "ALT TONE",
-     "kind": "auto"
-    },
-    {
-     "page": "DETAIL",
-     "knob": "K1",
-     "name": "ALT DECAY",
-     "kind": "auto"
-    },
-    {
-     "page": "DETAIL",
-     "knob": "K2",
-     "name": "ALT DIRT",
-     "kind": "auto"
-    },
-    {
-     "page": "DETAIL",
-     "knob": "K3",
-     "name": "ALT PUNCH",
-     "kind": "auto"
-    },
-    {
-     "page": "DETAIL",
-     "knob": "K4",
-     "name": "ALT SWEEP",
-     "kind": "auto"
-    }
-   ],
-   "pages": [
-    {
-     "place": 1,
-     "name": "OSC",
-     "knobs": ["TONE", "DECAY", "PUNCH", "LEVEL"]
-    },
-    {
-     "place": 2,
-     "name": "SHAPE",
-     "knobs": ["PUNCH", "SWEEP", "DRIVE", "ALT TONE"]
-    },
-    {
-     "place": 3,
-     "name": "DETAIL",
-     "knobs": ["ALT DECAY", "ALT DIRT", "ALT PUNCH", "ALT SWEEP"]
-    },
-    {
-     "place": 4,
-     "name": "FILTER",
-     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
-    },
-    {
-     "place": 5,
-     "name": "FLT MOD",
-     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
-    },
-    {
-     "place": 6,
-     "name": "CHARACTER",
-     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
-    },
-    {
-     "place": 7,
-     "name": "SUB",
-     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
-    },
-    {
-     "place": 8,
-     "name": "UNISON",
-     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
-    },
-    {
-     "place": 9,
-     "name": "OUTPUT",
-     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
-    }
-   ],
    "drum_kind": "kick",
    "drum_pages": [
     {
@@ -1734,15 +1629,6 @@
     }
    ],
    "factory_sounds": {
-    "synth": {
-     "count": 7,
-     "by_bank": {
-      "Factory": ["INIT", "HIRNYK", "VUHLEHIRSK", "KALMIUSKE"],
-      "Club": ["C PIKUZY"],
-      "Warm": ["W PIKUZY"],
-      "Industrial": ["I PIKUZY"]
-     }
-    },
     "drum": {
      "count": 7,
      "by_bank": {
@@ -1755,7 +1641,7 @@
    },
    "source": {
     "table": "terykons/dsp/grav_plaits.cpp:83",
-    "cost": "terykons/dsp/grav_plaits.cpp:630",
+    "cost": "terykons/dsp/grav_plaits.cpp:632",
     "dsp": "terykons/vendor/plaits/dsp/engine/bass_drum_engine.cc:51",
     "drum_track_dsp": "terykons/dsp/grav_drums.h:98"
    }
@@ -1764,9 +1650,8 @@
    "id": 14,
    "enum": "GRAV_ENGINE_SNARE_DRUM",
    "name": "SNARE",
-   "tracks": "both",
+   "tracks": "drum",
    "algo_place": {
-    "synth": 15,
     "drum": 3
    },
    "synthesis": "analog snare drum model, a second one on AUX",
@@ -1777,75 +1662,6 @@
    },
    "cost": 2,
    "gain": 1.5,
-   "ram_bytes_host": 0,
-   "osc_knobs": {
-    "K1": "TONE",
-    "K2": "DECAY",
-    "K3": "SNAPPY"
-   },
-   "osc_defaults": [65, 50, 75],
-   "own_controls": [
-    {
-     "page": "SHAPE",
-     "knob": "K1",
-     "name": "ALT TONE",
-     "kind": "auto"
-    },
-    {
-     "page": "SHAPE",
-     "knob": "K2",
-     "name": "ALT DECAY",
-     "kind": "auto"
-    },
-    {
-     "page": "SHAPE",
-     "knob": "K3",
-     "name": "ALT SNAPPY",
-     "kind": "auto"
-    }
-   ],
-   "pages": [
-    {
-     "place": 1,
-     "name": "OSC",
-     "knobs": ["TONE", "DECAY", "SNAPPY", "LEVEL"]
-    },
-    {
-     "place": 2,
-     "name": "SHAPE",
-     "knobs": ["ALT TONE", "ALT DECAY", "ALT SNAPPY"]
-    },
-    {
-     "place": 3,
-     "name": "FILTER",
-     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
-    },
-    {
-     "place": 4,
-     "name": "FLT MOD",
-     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
-    },
-    {
-     "place": 5,
-     "name": "CHARACTER",
-     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
-    },
-    {
-     "place": 6,
-     "name": "SUB",
-     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
-    },
-    {
-     "place": 7,
-     "name": "UNISON",
-     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
-    },
-    {
-     "place": 8,
-     "name": "OUTPUT",
-     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
-    }
-   ],
    "drum_kind": "snare",
    "drum_pages": [
     {
@@ -1870,15 +1686,6 @@
     }
    ],
    "factory_sounds": {
-    "synth": {
-     "count": 7,
-     "by_bank": {
-      "Factory": ["INIT", "TORETSK", "ZALIZNE", "DOBROPILLIA"],
-      "Club": ["C SARTANA"],
-      "Warm": ["W SARTANA"],
-      "Industrial": ["I SARTANA"]
-     }
-    },
     "drum": {
      "count": 7,
      "by_bank": {
@@ -1891,7 +1698,7 @@
    },
    "source": {
     "table": "terykons/dsp/grav_plaits.cpp:84",
-    "cost": "terykons/dsp/grav_plaits.cpp:630",
+    "cost": "terykons/dsp/grav_plaits.cpp:632",
     "dsp": "terykons/vendor/plaits/dsp/engine/snare_drum_engine.cc:50",
     "drum_track_dsp": "terykons/dsp/grav_drums.h:127"
    }
@@ -1900,9 +1707,8 @@
    "id": 15,
    "enum": "GRAV_ENGINE_HI_HAT",
    "name": "HI-HAT",
-   "tracks": "both",
+   "tracks": "drum",
    "algo_place": {
-    "synth": 16,
     "drum": 5
    },
    "synthesis": "metallic hi-hat: six squares and noise through filters, a ring-modulated one on AUX",
@@ -1913,75 +1719,6 @@
    },
    "cost": 2,
    "gain": 2.2,
-   "ram_bytes_host": 192,
-   "osc_knobs": {
-    "K1": "TONE",
-    "K2": "DECAY",
-    "K3": "NOISE"
-   },
-   "osc_defaults": [65, 50, 75],
-   "own_controls": [
-    {
-     "page": "SHAPE",
-     "knob": "K1",
-     "name": "ALT TONE",
-     "kind": "auto"
-    },
-    {
-     "page": "SHAPE",
-     "knob": "K2",
-     "name": "ALT DECAY",
-     "kind": "auto"
-    },
-    {
-     "page": "SHAPE",
-     "knob": "K3",
-     "name": "ALT NOISE",
-     "kind": "auto"
-    }
-   ],
-   "pages": [
-    {
-     "place": 1,
-     "name": "OSC",
-     "knobs": ["TONE", "DECAY", "NOISE", "LEVEL"]
-    },
-    {
-     "place": 2,
-     "name": "SHAPE",
-     "knobs": ["ALT TONE", "ALT DECAY", "ALT NOISE"]
-    },
-    {
-     "place": 3,
-     "name": "FILTER",
-     "knobs": ["CUTOFF", "RESONANCE", "TYPE", "ENV AMT"]
-    },
-    {
-     "place": 4,
-     "name": "FLT MOD",
-     "knobs": ["ENV AMT", "KEY TRACK", "VEL", "CUTOFF"]
-    },
-    {
-     "place": 5,
-     "name": "CHARACTER",
-     "knobs": ["DRIVE", "TYPE", "DRIFT", "SUB"]
-    },
-    {
-     "place": 6,
-     "name": "SUB",
-     "knobs": ["LEVEL", "WAVE", "OCTAVE", "DRIVE"]
-    },
-    {
-     "place": 7,
-     "name": "UNISON",
-     "knobs": ["UNISON", "DETUNE", "SPREAD", "VOICES"]
-    },
-    {
-     "place": 8,
-     "name": "OUTPUT",
-     "knobs": ["TUNE", "LEVEL", "AUX MIX", "CUTOFF"]
-    }
-   ],
    "drum_kind": "hat",
    "drum_pages": [
     {
@@ -2006,15 +1743,6 @@
     }
    ],
    "factory_sounds": {
-    "synth": {
-     "count": 7,
-     "by_bank": {
-      "Factory": ["INIT", "ZARICHNE", "PAVLOPIL", "BLAHODATNE"],
-      "Club": ["C ZAITSEVE"],
-      "Warm": ["W ZAITSEVE"],
-      "Industrial": ["I ZAITSEVE"]
-     }
-    },
     "drum": {
      "count": 10,
      "by_bank": {
@@ -2027,7 +1755,7 @@
    },
    "source": {
     "table": "terykons/dsp/grav_plaits.cpp:85",
-    "cost": "terykons/dsp/grav_plaits.cpp:630",
+    "cost": "terykons/dsp/grav_plaits.cpp:632",
     "dsp": "terykons/vendor/plaits/dsp/engine/hi_hat_engine.cc:49",
     "drum_track_dsp": "terykons/dsp/grav_drums.h:156"
    }
@@ -2038,7 +1766,7 @@
    "name": "VA VCF",
    "tracks": "synth",
    "algo_place": {
-    "synth": 17
+    "synth": 14
    },
    "synthesis": "virtual analog with a sub and its own resonant filter",
    "notes": {
@@ -2147,7 +1875,7 @@
    },
    "source": {
     "table": "terykons/dsp/grav_plaits.cpp:86",
-    "cost": "terykons/dsp/grav_plaits.cpp:630",
+    "cost": "terykons/dsp/grav_plaits.cpp:632",
     "dsp": "terykons/vendor/plaits/dsp/engine2/virtual_analog_vcf_engine.cc:67"
    }
   },
@@ -2157,7 +1885,7 @@
    "name": "PHASE DIST",
    "tracks": "synth",
    "algo_place": {
-    "synth": 18
+    "synth": 15
    },
    "synthesis": "phase distortion and phase modulation, synced on OUT, free on AUX",
    "notes": {
@@ -2255,7 +1983,7 @@
    },
    "source": {
     "table": "terykons/dsp/grav_plaits.cpp:87",
-    "cost": "terykons/dsp/grav_plaits.cpp:630",
+    "cost": "terykons/dsp/grav_plaits.cpp:632",
     "dsp": "terykons/vendor/plaits/dsp/engine2/phase_distortion_engine.cc:57"
    }
   },
@@ -2265,7 +1993,7 @@
    "name": "6-OP FM 1",
    "tracks": "synth",
    "algo_place": {
-    "synth": 19
+    "synth": 16
    },
    "synthesis": "six-operator FM, DX7 patches",
    "notes": {
@@ -2661,7 +2389,7 @@
    ],
    "source": {
     "table": "terykons/dsp/grav_plaits.cpp:89",
-    "cost": "terykons/dsp/grav_plaits.cpp:630",
+    "cost": "terykons/dsp/grav_plaits.cpp:632",
     "dsp": "terykons/vendor/plaits/dsp/engine2/six_op_engine.cc:59"
    }
   },
@@ -2671,7 +2399,7 @@
    "name": "6-OP FM 2",
    "tracks": "synth",
    "algo_place": {
-    "synth": 20
+    "synth": 17
    },
    "synthesis": "six-operator FM, DX7 patches",
    "notes": {
@@ -2976,7 +2704,7 @@
    ],
    "source": {
     "table": "terykons/dsp/grav_plaits.cpp:90",
-    "cost": "terykons/dsp/grav_plaits.cpp:630",
+    "cost": "terykons/dsp/grav_plaits.cpp:632",
     "dsp": "terykons/vendor/plaits/dsp/engine2/six_op_engine.cc:59"
    }
   },
@@ -2986,7 +2714,7 @@
    "name": "6-OP FM 3",
    "tracks": "synth",
    "algo_place": {
-    "synth": 21
+    "synth": 18
    },
    "synthesis": "six-operator FM, DX7 patches",
    "notes": {
@@ -3291,7 +3019,7 @@
    ],
    "source": {
     "table": "terykons/dsp/grav_plaits.cpp:91",
-    "cost": "terykons/dsp/grav_plaits.cpp:630",
+    "cost": "terykons/dsp/grav_plaits.cpp:632",
     "dsp": "terykons/vendor/plaits/dsp/engine2/six_op_engine.cc:59"
    }
   },
@@ -3301,7 +3029,7 @@
    "name": "TERRAIN",
    "tracks": "synth",
    "algo_place": {
-    "synth": 22
+    "synth": 19
    },
    "synthesis": "wave terrain: an ellipse walked over a surface",
    "notes": {
@@ -3399,7 +3127,7 @@
    },
    "source": {
     "table": "terykons/dsp/grav_plaits.cpp:92",
-    "cost": "terykons/dsp/grav_plaits.cpp:630",
+    "cost": "terykons/dsp/grav_plaits.cpp:632",
     "dsp": "terykons/vendor/plaits/dsp/engine2/wave_terrain_engine.cc:187"
    }
   },
@@ -3409,7 +3137,7 @@
    "name": "STRING MCH",
    "tracks": "synth",
    "algo_place": {
-    "synth": 23
+    "synth": 20
    },
    "synthesis": "string machine: divide-down chords, a filter and an ensemble, in stereo",
    "notes": {
@@ -3547,7 +3275,7 @@
    },
    "source": {
     "table": "terykons/dsp/grav_plaits.cpp:93",
-    "cost": "terykons/dsp/grav_plaits.cpp:630",
+    "cost": "terykons/dsp/grav_plaits.cpp:632",
     "dsp": "terykons/vendor/plaits/dsp/engine2/string_machine_engine.cc:100"
    }
   },
@@ -3557,7 +3285,7 @@
    "name": "CHIPTUNE",
    "tracks": "synth",
    "algo_place": {
-    "synth": 24
+    "synth": 21
    },
    "synthesis": "chip sounds: square waves in a chord or an arpeggio, a triangle bass on AUX",
    "notes": {
@@ -3672,7 +3400,7 @@
    },
    "source": {
     "table": "terykons/dsp/grav_plaits.cpp:94",
-    "cost": "terykons/dsp/grav_plaits.cpp:630",
+    "cost": "terykons/dsp/grav_plaits.cpp:632",
     "dsp": "terykons/vendor/plaits/dsp/engine2/chiptune_engine.cc:72"
    }
   },
@@ -3728,7 +3456,7 @@
    },
    "source": {
     "table": "terykons/dsp/grav_plaits.cpp:97",
-    "cost": "terykons/dsp/grav_plaits.cpp:630",
+    "cost": "terykons/dsp/grav_plaits.cpp:632",
     "dsp": "terykons/vendor/plaits/dsp/drums/synthetic_bass_drum.h:129",
     "drum_track_dsp": "terykons/dsp/grav_drums.h:98"
    }
@@ -3785,7 +3513,7 @@
    },
    "source": {
     "table": "terykons/dsp/grav_plaits.cpp:98",
-    "cost": "terykons/dsp/grav_plaits.cpp:630",
+    "cost": "terykons/dsp/grav_plaits.cpp:632",
     "dsp": "terykons/vendor/plaits/dsp/drums/synthetic_snare_drum.h:70",
     "drum_track_dsp": "terykons/dsp/grav_drums.h:127"
    }
@@ -3842,7 +3570,7 @@
    },
    "source": {
     "table": "terykons/dsp/grav_plaits.cpp:99",
-    "cost": "terykons/dsp/grav_plaits.cpp:630",
+    "cost": "terykons/dsp/grav_plaits.cpp:632",
     "dsp": "terykons/vendor/plaits/dsp/drums/hi_hat.h:57",
     "drum_track_dsp": "terykons/dsp/grav_drums.h:156"
    }

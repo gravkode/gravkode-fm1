@@ -45,7 +45,7 @@ Without a song the owner ticks the patterns they want. With a song the patterns 
 
 - **The owner's presets.** A pattern that plays a sound from the user's own places would play whatever the other owner keeps there.
   Give the pattern sounds of its own instead: the `PATTERN` page then says `OWN`, and `patternfile.py` writes them too.
-- **A `LIVE` set.** It lives in the settings, and writing those would replace the owner's set, mixer and tempo.
+- **What `LIVE` does.** Its knobs and effects are played by hand and are not saved. The mutes are the mixer's, and that lives in the owner's settings.
 - **More than fits.** A new FM-1 has ten empty patterns, its demos take six. A pack of eight goes in without deleting anything.
 
 ## Making one

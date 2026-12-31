@@ -10,41 +10,18 @@
   {"id": "cable", "do": []},
   {"id": "map", "do": ["GLO = PAGE GLO, 1 OF 9", "GLO = PAGE MIDI, 2 OF 9", "GLO = PAGE USB, 3 OF 9", "shot"]},
   {"id": "check", "do": ["SEL = PAGE MIXER, 1 OF 5", "PLAY = PLAY", "W1 = S1 MUTE", "W2 = S2 MUTE", "W3 = S3 MUTE", "W4 = S4 MUTE", "W5 = D1 MUTE", "W6 = D2 MUTE", "W7 = D3 MUTE", "W8 = D4 MUTE", "PLAY = STOP"]},
-  {"id": "full", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "W8 = MUTE GROUP 4", "[EDIT] W3 = LIVE RESET", "PLAY = PLAY", "wait 4 bars", "PLAY = STOP"]},
-  {"id": "take", "do": ["PLAY = PLAY", "wait 2 bars", "W7 = MUTE GROUP 3", "K3 +60 = SPACE 60", "wait 1 bars", "[EDIT] W3 = LIVE RESET", "W8 = MUTE GROUP 4", "wait 2 bars", "W5 = MUTE GROUP 1", "wait 1 bars", "PLAY = STOP"]},
+  {"id": "full", "do": ["[HOME] SEL = PAGE LIVE", "OCT+ = ALL IN", "PLAY = PLAY", "wait 4 bars", "PLAY = STOP"]},
+  {"id": "take", "do": ["PLAY = PLAY", "wait 2 bars", "W2 W5 = D1 MUTE", "K3 +60 = SPACE 60", "wait 1 bars", "OCT+ = ALL IN", "wait 2 bars", "W1 W2 W3 W4 = S4 MUTE", "wait 1 bars", "PLAY = STOP"]},
   {"id": "grid", "do": []},
-  {"id": "room", "do": ["SAVE = SAVED"]}
+  {"id": "room", "do": ["OCT+ = ALL IN", "SAVE = SAVED"]}
  ],
  "takes": {
-  "wet": {"after": "room", "do": ["W5", "W9", "W13", "W14", "W15", "W16"], "bars": 4},
-  "dry": {"after": "room", "do": ["W5", "W9", "W13", "W14", "W15", "W16"], "bars": 4, "usb": "S1", "gain": 10},
-  "result": {
-   "after": "room",
-   "do": ["W8"],
-   "bars": 8,
-   "play": [
-    "wait 1.94 bars",
-    "W7",
-    "wait 0.3 bars",
-    "K3 +20",
-    "wait 0.5 bars",
-    "K3 +20",
-    "wait 0.5 bars",
-    "K3 +20",
-    "wait 0.4 bars",
-    "[EDIT] W3",
-    "wait 0.27 bars",
-    "W8",
-    "wait 2.03 bars",
-    "W5",
-    "wait 1 bars",
-    "PLAY",
-    "wait 1.06 bars"
-   ]
-  }
+  "wet": {"after": "room", "do": ["B1"], "bars": 4},
+  "dry": {"after": "room", "do": ["B1"], "bars": 4, "usb": "S1", "gain": 10},
+  "result": {"after": "room", "bars": 8, "play": ["wait 1.94 bars", "W2", "W5", "wait 0.3 bars", "K3 +20", "wait 0.5 bars", "K3 +20", "wait 0.5 bars", "K3 +20", "wait 0.7 bars", "OCT+", "wait 2 bars", "W1", "W2", "W3", "W4", "wait 1 bars", "PLAY", "wait 1.06 bars"]}
  },
  "compare": [["wet", "dry"]],
- "tries": [{"after": "cable", "do": ["GLO = PAGE GLO, 1 OF 9", "GLO = PAGE MIDI, 2 OF 9", "K2 +1 = MIDI IN CHANNELS"]}, {"after": "cable", "do": ["GLO = PAGE GLO, 1 OF 9", "GLO = PAGE MIDI, 2 OF 9", "GLO = PAGE USB, 3 OF 9", "GLO = PAGE BT, 4 OF 9", "GLO = PAGE BT AUDIO, 5 OF 9", "GLO = PAGE LINK, 6 OF 9", "K1 +1 = LINK ON"]}, {"after": "room", "do": ["PLAY = PLAY", "W7 = MUTE GROUP 3", "W8 = MUTE GROUP 4"]}],
+ "tries": [{"after": "cable", "do": ["GLO = PAGE GLO, 1 OF 9", "GLO = PAGE MIDI, 2 OF 9", "K2 +1 = MIDI IN CHANNELS"]}, {"after": "cable", "do": ["GLO = PAGE GLO, 1 OF 9", "GLO = PAGE MIDI, 2 OF 9", "GLO = PAGE USB, 3 OF 9", "GLO = PAGE BT, 4 OF 9", "GLO = PAGE BT AUDIO, 5 OF 9", "GLO = PAGE LINK, 6 OF 9", "K1 +1 = LINK ON"]}, {"after": "room", "do": ["PLAY = PLAY", "W2 W5 = D1 MUTE", "OCT+ = ALL IN"]}],
  "text": {
   "uk": {
    "title": "Запис восьми доріжок у DAW",
@@ -73,13 +50,13 @@
     },
     "full": {
      "h": "Дубль перший: усе без м'ютів",
-     "t": "М'ют на FM-1 пишеться як тиша: чого не зіграно, того потім не дістанеш. Тому спершу запиши повне коло, усі доріжки від початку до кінця. Із нього збереш будь-яке аранжування.",
+     "t": "М'ют на FM-1 пишеться як тиша: чого не зіграно, того потім не дістанеш. Тому спершу запиши повне коло, усі доріжки від початку до кінця. Із нього збереш будь-яке аранжування. Після перевірки заглушено всіх, тож почни з [[OCT+]] у `LIVE`.",
      "pc": ["Натисни запис у DAW, а тоді [[PLAY]] на FM-1."],
      "tip": "Ручка [[MASTER]] на запис не впливає. Слухай так тихо, як хочеш."
     },
     "take": {
      "h": "Дубль другий: виступ",
-     "t": "Тепер зіграй групами з уроку 54. Два такти всього, брейк із `SPACE`, два такти повного міксу, такт барабанів, стоп. Після стопу хай запис іде далі, поки не стихне хвіст.",
+     "t": "Тепер зіграй форму, як в уроці 54. Два такти всього, брейк без баса й бочки зі `SPACE`, [[OCT+]], два такти повного міксу, такт барабанів, стоп. Після стопу хай запис іде далі, поки не стихне хвіст.",
      "pc": ["Пиши в нові кліпи або далі по часу, перший дубль не чіпай."]
     },
     "grid": {
@@ -138,13 +115,13 @@
     },
     "full": {
      "h": "Take one: no mutes at all",
-     "t": "A mute on the FM-1 is recorded as silence: what was not played cannot be brought back later. So first record a full round, every track from start to end. Any arrangement can be cut out of it.",
+     "t": "A mute on the FM-1 is recorded as silence: what was not played cannot be brought back later. So first record a full round, every track from start to end. Any arrangement can be cut out of it. The check has left every track muted, so begin with [[OCT+]] in `LIVE`.",
      "pc": ["Press record in the DAW, then [[PLAY]] on the FM-1."],
      "tip": "The [[MASTER]] knob does not touch the recording. Listen as quietly as you like."
     },
     "take": {
      "h": "Take two: the performance",
-     "t": "Now play the groups of lesson 54. Two bars of everything, a break with `SPACE`, two bars of the full mix, a bar of drums, stop. After the stop let the recording run until the tail has died away.",
+     "t": "Now play a form, as in lesson 54. Two bars of everything, a break with `SPACE` and without the bass and the kick, [[OCT+]], two bars of the full mix, a bar of drums, stop. After the stop let the recording run until the tail has died away.",
      "pc": ["Record into new clips or further along the timeline, and leave take one alone."]
     },
     "grid": {
@@ -203,13 +180,13 @@
     },
     "full": {
      "h": "Дубль первый: всё без мьютов",
-     "t": "Мьют на FM-1 пишется как тишина: чего не сыграно, того потом не достанешь. Поэтому сначала запиши полный круг, все дорожки от начала до конца. Из него соберёшь любую аранжировку.",
+     "t": "Мьют на FM-1 пишется как тишина: чего не сыграно, того потом не достанешь. Поэтому сначала запиши полный круг, все дорожки от начала до конца. Из него соберёшь любую аранжировку. После проверки заглушены все, так что начни с [[OCT+]] в `LIVE`.",
      "pc": ["Нажми запись в DAW, а потом [[PLAY]] на FM-1."],
      "tip": "Ручка [[MASTER]] на запись не влияет. Слушай так тихо, как хочешь."
     },
     "take": {
      "h": "Дубль второй: выступление",
-     "t": "Теперь сыграй группами из урока 54. Два такта всего, брейк со `SPACE`, два такта полного микса, такт барабанов, стоп. После стопа пусть запись идёт дальше, пока не стихнет хвост.",
+     "t": "Теперь сыграй форму, как в уроке 54. Два такта всего, брейк без баса и бочки со `SPACE`, [[OCT+]], два такта полного микса, такт барабанов, стоп. После стопа пусть запись идёт дальше, пока не стихнет хвост.",
      "pc": ["Пиши в новые клипы или дальше по времени, первый дубль не трогай."]
     },
     "grid": {
@@ -268,13 +245,13 @@
     },
     "full": {
      "h": "Primera toma: sin ningún mute",
-     "t": "Un mute en la FM-1 se graba como silencio: lo que no ha sonado no se puede recuperar después. Así que graba primero una vuelta completa, con todas las pistas de principio a fin. De ahí sale cualquier arreglo.",
+     "t": "Un mute en la FM-1 se graba como silencio: lo que no ha sonado no se puede recuperar después. Así que graba primero una vuelta completa, con todas las pistas de principio a fin. De ahí sale cualquier arreglo. Tras la comprobación están todas silenciadas, así que empieza con [[OCT+]] en `LIVE`.",
      "pc": ["Pulsa grabar en el DAW y luego [[PLAY]] en la FM-1."],
      "tip": "El mando [[MASTER]] no afecta a la grabación. Escucha tan bajo como quieras."
     },
     "take": {
      "h": "Segunda toma: la actuación",
-     "t": "Ahora toca los grupos de la lección 54. Dos compases de todo, un corte con `SPACE`, dos compases de mezcla completa, uno de batería y parada. Después de parar, deja correr la grabación hasta que se apague la cola.",
+     "t": "Ahora toca una forma, como en la lección 54. Dos compases de todo, un corte con `SPACE` y sin bajo ni bombo, [[OCT+]], dos compases de mezcla completa, uno de batería y parada. Después de parar, deja correr la grabación hasta que se apague la cola.",
      "pc": ["Graba en clips nuevos o más adelante en el tiempo, y no toques la primera toma."]
     },
     "grid": {
@@ -327,13 +304,13 @@
     },
     "full": {
      "h": "Première prise : aucun mute",
-     "t": "Un mute sur le FM-1 s'enregistre comme du silence : ce qui n'a pas été joué ne se récupère pas après. Enregistre donc d'abord un tour complet, toutes les pistes du début à la fin. On peut y tailler n'importe quel arrangement.",
+     "t": "Un mute sur le FM-1 s'enregistre comme du silence : ce qui n'a pas été joué ne se récupère pas après. Enregistre donc d'abord un tour complet, toutes les pistes du début à la fin. On peut y tailler n'importe quel arrangement. Après la vérification, toutes les pistes sont coupées : commence donc par [[OCT+]] dans `LIVE`.",
      "pc": ["Lance l'enregistrement dans la DAW, puis [[PLAY]] sur le FM-1."],
      "tip": "Le potard [[MASTER]] ne touche pas à l'enregistrement. Écoute aussi bas que tu veux."
     },
     "take": {
      "h": "Deuxième prise : tu joues",
-     "t": "Joue maintenant les groupes de la leçon 54. Deux mesures de tout, un break avec `SPACE`, deux mesures de mix complet, une mesure de batterie, stop. Après le stop, laisse tourner l'enregistrement jusqu'à ce que la queue s'éteigne.",
+     "t": "Joue maintenant une forme, comme dans la leçon 54. Deux mesures de tout, un break avec `SPACE`, sans basse ni kick, [[OCT+]], deux mesures de mix complet, une mesure de batterie, stop. Après le stop, laisse tourner l'enregistrement jusqu'à ce que la queue s'éteigne.",
      "pc": ["Enregistre dans de nouveaux clips ou plus loin sur la timeline, et ne touche pas à la première prise."]
     },
     "grid": {
@@ -375,13 +352,13 @@
     },
     "full": {
      "h": "Erster Take: ganz ohne Mutes",
-     "t": "Ein Mute am FM-1 wird als Stille aufgenommen: Was nicht gespielt wurde, lässt sich später nicht zurückholen. Nimm also zuerst eine volle Runde auf, jede Spur von Anfang bis Ende. Daraus lässt sich jedes Arrangement schneiden.",
+     "t": "Ein Mute am FM-1 wird als Stille aufgenommen: Was nicht gespielt wurde, lässt sich später nicht zurückholen. Nimm also zuerst eine volle Runde auf, jede Spur von Anfang bis Ende. Daraus lässt sich jedes Arrangement schneiden. Nach der Prüfung sind alle Spuren stumm, also fang mit [[OCT+]] in `LIVE` an.",
      "pc": ["Drück in der DAW auf Aufnahme, dann [[PLAY]] am FM-1."],
      "tip": "Der Regler [[MASTER]] lässt die Aufnahme in Ruhe. Hör so leise, wie du magst."
     },
     "take": {
      "h": "Zweiter Take: der Auftritt",
-     "t": "Jetzt spiel die Gruppen aus Lektion 54. Zwei Takte alles, ein Break mit `SPACE`, zwei Takte voller Mix, ein Takt Drums, Stopp. Lass die Aufnahme nach dem Stopp weiterlaufen, bis der Ausklang verstummt ist.",
+     "t": "Jetzt spiel eine Form wie in Lektion 54. Zwei Takte alles, ein Break mit `SPACE` und ohne Bass und Kick, [[OCT+]], zwei Takte voller Mix, ein Takt Drums, Stopp. Lass die Aufnahme nach dem Stopp weiterlaufen, bis der Ausklang verstummt ist.",
      "pc": ["Nimm in neue Clips auf oder weiter hinten auf der Zeitleiste und lass den ersten Take in Ruhe."]
     },
     "grid": {

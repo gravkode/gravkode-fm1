@@ -1,12 +1,41 @@
 {
- "morph": {
-  "label": "MORPH: de la escena A a la B",
-  "note": "Un ejemplo de dos escenas. Solo se mueve lo que cambia entre ellas; el resto de la mezcla lo sigues tocando como siempre."
+ "cuts": {
+  "label": "Dos compases en semicorcheas: qué les hace cada tecla",
+  "note": "Mientras suena la canción, el dibujo sigue sus compases. `LOOP` y `TAPE STOP` empiezan en el momento en que pulsas.",
+  "says": [
+   "Solo se mueve el último tiempo del compás. Para el final de una frase.",
+   "Algunas repeticiones y saltos atrás; el ritmo aún se sigue bien.",
+   "Más de la mitad de las semicorcheas ya no están en su sitio.",
+   "Solo la primera semicorchea de cada tiempo queda en paz.",
+   "Una corchea desde el momento en que pulsas, en bucle.",
+   "Una semicorchea desde el momento en que pulsas: el doble de seguido.",
+   "Cada semicorchea del revés.",
+   "La cinta frena y a los dos tiempos se queda quieta."
+  ],
+  "marks": {
+   ".": "tal cual",
+   "r": "dos veces",
+   "R": "cuatro veces",
+   "b": "hacia atrás",
+   "u": "una octava arriba",
+   "d": "una octava abajo",
+   "g": "solo la mitad"
+  },
+  "play": "En marcha",
+  "stop": "Parar"
  },
- "macros": {
-  "label": "Macros de LIVE: tres mandos y lo que mueven",
-  "depth": "profundidad {n}",
-  "note": "Así viene un FM-1 nuevo. En la página `MAP` cada mando admite hasta cuatro parámetros, con una profundidad de −100 a +100. [[K1]] también tiene cuatro huecos, además del morph."
+ "livek": {
+  "label": "Los mandos de LIVE y lo que mueven",
+  "note": "Los valores bajo los mandos son los de un FM-1 nuevo.",
+  "fine": [
+   "el doble de grueso",
+   "como dice la tecla",
+   "el doble de fino",
+   "cuatro veces más fino"
+  ],
+  "off": "sin filtro",
+  "lp": "silencio por encima",
+  "hp": "silencio por debajo"
  },
  "song": {
   "label": "Compás de la canción",
@@ -93,7 +122,7 @@
   "in": "Entrada {n}",
   "out": "Salida 1–2",
   "spk": "Altavoz",
-  "d_mix": "Estéreo. Toda la mezcla tal como sale del FM-1: panorama, efectos, `MASTER`, `GLUE`, `EQ` y el filtro DJ de LIVE. El nivel no depende del mando [[MASTER]].",
+  "d_mix": "Estéreo. Toda la mezcla tal como sale del FM-1: panorama, efectos, `MASTER`, `GLUE`, `EQ`, y después los efectos y el filtro de LIVE. El nivel no depende del mando [[MASTER]].",
   "d_trk": "Mono. La pista {t} sola: tras `VOL`, el filtro del mezclador y el sidechain, sin panorama, efectos ni máster.",
   "d_back": "Estéreo. El sonido del ordenador sale por el altavoz y los auriculares del FM-1 al volumen de [[MASTER]]. No vuelve a la grabación.",
   "ch": "Canal",

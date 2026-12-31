@@ -39,7 +39,7 @@ A good musician who knows this box explains it to a friend at the table. Calm, e
 | pattern | патерн | паттерн |
 | song | пісня | песня (the page: `SONG`) |
 | chain | ланцюжок | цепочка |
-| scene, morph | сцена, морф | сцена, морф |
+| cut, loop, tape stop | нарізка, петля, зупинка стрічки | нарезка, петля, остановка ленты |
 | engine | рушій | движок |
 | oscillator | осцилятор | осциллятор |
 | knob | ручка | ручка |
@@ -79,7 +79,7 @@ The site alone is in Spanish, French and German too:
 | pattern | pattern (le) | Pattern (das) |
 | song | morceau (the page: `SONG`) | Song |
 | chain | chaîne | Kette |
-| scene, morph | scène, morph | Szene, Morph |
+| cut, loop, tape stop | découpe, boucle, arrêt de bande | Schnitt, Loop, Bandstopp |
 | engine | moteur | Engine (die) |
 | oscillator | oscillateur | Oszillator |
 | knob | potard | Regler |

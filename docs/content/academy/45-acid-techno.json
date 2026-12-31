@@ -18,7 +18,7 @@
   {"id": "filter", "do": ["[EDIT] SELECT +3 = PAGE FILTER, 4 OF 9", "K1 -60 = CUTOFF 311", "K2 +55 = RESONANCE 55", "K3 +4 = TYPE ACID", "[EDIT] SELECT +1 = PAGE FLT MOD, 5 OF 9", "K1 +35 = ENV AMT +35", "ENV = PAGE ENV, 1 OF 2", "K2 -15 = DECAY 700", "K4 -30 = SUSTAIN 40", "wait 2 bars"]},
   {"id": "accents", "do": ["[EDIT] SELECT +1 = PAGE CHARACTER, 6 OF 9", "K1 +70 = DRIVE 70", "K2 +1 = TYPE TUBE", "[EDIT] SELECT -1 = PAGE FLT MOD, 5 OF 9", "K3 +15 = VEL 30", "SEQ = PAGE SEQ, 1 OF 4", "[W5] K2 +27 = VELOCITY 127", "[W12] K2 +27 = VELOCITY 127", "[W6] K3 +1 = DURATION 2", "wait 2 bars"]},
   {"id": "offbeat", "do": ["HOME SELECT +1 = S2 VA VCF", "OCT- = OCTAVE -1", "OCT- = OCTAVE -2", "PRESET +4 = PRESET C MAIORSK", "W1 SEQ = STEP ON", "W3 W7 W11 W15 = STEP 15 F1", "wait 2 bars"]},
-  {"id": "hats", "do": ["B8 = D4 HI-HAT", "PRESET +10 = PRESET I SIVERSK", "W3 W7 W11 W15 = STEP 15 C4", "B7 = D3 HI-HAT", "PRESET +7 = PRESET I SPIRNE", "W1 W2 W4 W5 W6 W8 W9 W10 W12 W13 W14 W16 = STEP 16 C4", "ARP = PAGE RANDOM, 1 OF 2", "K2 +70 = VELOCITY 70%", "wait 2 bars"]},
+  {"id": "hats", "do": ["B8 = D4 HI-HAT", "PRESET +5 = PRESET I SIVERSK", "W3 W7 W11 W15 = STEP 15 C4", "B7 = D3 HI-HAT", "PRESET +5 = PRESET I SPIRNE", "W1 W2 W4 W5 W6 W8 W9 W10 W12 W13 W14 W16 = STEP 16 C4", "ARP = PAGE RANDOM, 1 OF 2", "K2 +70 = VELOCITY 70%", "wait 2 bars"]},
   {
    "id": "mix",
    "do": ["SEL = PAGE MIXER, 1 OF 5", "K1 -50 = VOL D3 50", "SELECT +1 = D4 HI-HAT", "K1 -45 = VOL D4 55", "SELECT -2 = D2 SNARE", "K1 -30 = VOL D2 70", "SELECT -1 = D1 SYN KICK", "K2 -100 = SEND D1 0%", "SELECT -3 = S2 VA VCF", "K2 -100 = SEND S2 0%", "[FX] SELECT +2 = PAGE ECHO, 3 OF 6", "K1 +30 = AMOUNT 30", "[FX] SELECT +1 = PAGE MASTER, 4 OF 6", "K1 +45 = DRIVE 45", "K4 +22 = GAIN +11 DB"]
@@ -35,7 +35,7 @@
  },
  "compare": [["plain", "acid"]],
  "tries": [
-  {"after": "offbeat", "do": ["PRESET +1 = PRESET W MAIORSK", "OCT- = PRESET CANCEL"]},
+  {"after": "offbeat", "do": ["PRESET +1 = PRESET W MAIORSK", "OCT- = PRESET INIT", "[HOME] SEQ = UNDO S2 SOUND"]},
   {"after": "accents", "do": ["[EDIT] SELECT -1 = PAGE FILTER, 4 OF 9", "[EDIT] SELECT +1 = PAGE FLT MOD, 5 OF 9", "K3 -15 = VEL 0"]},
   {"after": "hand", "do": ["K1 -40 = CUTOFF 19"]},
   {"after": "accents", "do": ["[SEQ] W15 = LENGTH 15"]},
@@ -80,7 +80,7 @@
      "t": "Став пальці на [[K1]]. `CUTOFF` униз, два такти чекай. Вгору, два такти. Ще вгору, до 1,2 кГц: лінія верещить. І назад. Крути повільно й на межі тактів. Патерн весь час той самий, а трек розвивається."
     }
    },
-   "mistakes": ["[[OCT-]] одразу після [[PRESET]] скасовує пресет: екран каже `PRESET CANCEL`. Спершу октава, потім звук.", "Акценти гучніші, але не яскравіші: `VEL` лишився на 0, і сила удару не доходить до фільтра.", "Лінія зникла: `CUTOFF` на самому дні, 19 Гц. Нижче від сотні герц від неї мало що лишається."],
+   "mistakes": ["[[OCT-]] одразу після [[PRESET]] перегортає список на інший вид: екран каже `SOUNDS FX`, а доріжка вже грає чужим звуком. [[HOME+SEQ]] повертає твій. Спершу октава, потім звук.", "Акценти гучніші, але не яскравіші: `VEL` лишився на 0, і сила удару не доходить до фільтра.", "Лінія зникла: `CUTOFF` на самому дні, 19 Гц. Нижче від сотні герц від неї мало що лишається."],
    "more": ["Дай лінії `LENGTH` 15: щотакту вона зсуватиметься на крок відносно бочки.", "Постав дев'ятому кроку `RATCHET` `X3`, і лінія затнеться.", "Поверни `SQUARE` до 75: замість пили буде квадрат, порожніший і злий."],
    "takes": {"plain": "Гола пила", "acid": "Фільтр, перевантаження, акценти", "result": "Вісім тактів однією ручкою"}
   },
@@ -124,7 +124,7 @@
      "t": "Put your fingers on [[K1]]. `CUTOFF` down, wait two bars. Up, two bars. Up again, to 1.2 kHz: the line screams. And back. Turn slowly, on the edge of a bar. The pattern stays the same all along, and the track develops."
     }
    },
-   "mistakes": ["[[OCT-]] right after [[PRESET]] takes the preset back: the screen says `PRESET CANCEL`. First the octave, then the sound.", "The accents are louder but not brighter: `VEL` is still at 0, and the strength of the hit never reaches the filter.", "The line has vanished: `CUTOFF` is at the very bottom, 19 Hz. Below a hundred hertz little is left of it."],
+   "mistakes": ["[[OCT-]] right after [[PRESET]] turns the list to another kind: the screen says `SOUNDS FX` and the track is already playing a stranger's sound. [[HOME+SEQ]] brings yours back. First the octave, then the sound.", "The accents are louder but not brighter: `VEL` is still at 0, and the strength of the hit never reaches the filter.", "The line has vanished: `CUTOFF` is at the very bottom, 19 Hz. Below a hundred hertz little is left of it."],
    "more": ["Give the line a `LENGTH` of 15: every bar it slips a step against the kick.", "Set step nine to `RATCHET` `X3`, and the line stutters.", "Turn `SQUARE` to 75: a square in place of the saw, hollower and angrier."],
    "takes": {"plain": "The bare saw", "acid": "Filter, overdrive, accents", "result": "Eight bars on one knob"}
   },
@@ -165,7 +165,7 @@
      "t": "Поставь пальцы на [[K1]]. `CUTOFF` вниз, два такта жди. Вверх, два такта. Ещё вверх, до 1,2 кГц: линия визжит. И обратно. Крути медленно и на границе тактов. Паттерн всё время тот же, а трек развивается."
     }
    },
-   "mistakes": ["[[OCT-]] сразу после [[PRESET]] отменяет пресет: экран говорит `PRESET CANCEL`. Сначала октава, потом звук.", "Акценты громче, но не ярче: `VEL` остался на 0, и сила удара не доходит до фильтра.", "Линия исчезла: `CUTOFF` на самом дне, 19 Гц. Ниже сотни герц от неё мало что остаётся."],
+   "mistakes": ["[[OCT-]] сразу после [[PRESET]] перелистывает список на другой вид: экран говорит `SOUNDS FX`, а дорожка уже играет чужим звуком. [[HOME+SEQ]] возвращает твой. Сначала октава, потом звук.", "Акценты громче, но не ярче: `VEL` остался на 0, и сила удара не доходит до фильтра.", "Линия исчезла: `CUTOFF` на самом дне, 19 Гц. Ниже сотни герц от неё мало что остаётся."],
    "more": ["Дай линии `LENGTH` 15: каждый такт она будет сдвигаться на шаг относительно бочки.", "Поставь девятому шагу `RATCHET` `X3`, и линия запнётся.", "Поверни `SQUARE` до 75: вместо пилы будет квадрат, пустее и злее."],
    "takes": {"plain": "Голая пила", "acid": "Фильтр, перегруз, акценты", "result": "Восемь тактов одной ручкой"}
   },
@@ -206,7 +206,7 @@
      "t": "Pon los dedos en [[K1]]. `CUTOFF` abajo y espera dos compases. Arriba, dos compases. Más arriba, hasta 1,2 kHz: la línea chilla. Y de vuelta. Gira despacio y en el borde del compás. El patrón es siempre el mismo, y el tema avanza."
     }
    },
-   "mistakes": ["[[OCT-]] justo después de [[PRESET]] deshace el preset: la pantalla dice `PRESET CANCEL`. Primero la octava, luego el sonido.", "Los acentos suenan más fuertes, pero no más brillantes: `VEL` sigue en 0 y la fuerza del golpe no llega al filtro.", "La línea ha desaparecido: `CUTOFF` está en el fondo, en 19 Hz. Por debajo de cien hercios queda poco de ella."],
+   "mistakes": ["[[OCT-]] justo después de [[PRESET]] pasa la lista a otro tipo: la pantalla dice `SOUNDS FX` y la pista ya toca un sonido ajeno. [[HOME+SEQ]] te devuelve el tuyo. Primero la octava, luego el sonido.", "Los acentos suenan más fuertes, pero no más brillantes: `VEL` sigue en 0 y la fuerza del golpe no llega al filtro.", "La línea ha desaparecido: `CUTOFF` está en el fondo, en 19 Hz. Por debajo de cien hercios queda poco de ella."],
    "more": ["Dale a la línea un `LENGTH` de 15: en cada compás resbala un paso respecto al bombo.", "Pon el paso nueve en `RATCHET` `X3` y la línea tartamudea.", "Gira `SQUARE` a 75: en lugar de la sierra, una cuadrada, más hueca y con más rabia."],
    "takes": {"plain": "La sierra desnuda", "acid": "Filtro, saturación, acentos", "result": "Ocho compases con una perilla"}
   },
@@ -247,7 +247,7 @@
      "t": "Pose les doigts sur [[K1]]. `CUTOFF` en bas, attends deux mesures. Monte, deux mesures. Monte encore, jusqu'à 1,2 kHz : la ligne crie. Et reviens. Tourne lentement, au bord d'une mesure. Le pattern reste le même du début à la fin, et le morceau avance."
     }
    },
-   "mistakes": ["[[OCT-]] juste après [[PRESET]] annule le preset : l'écran affiche `PRESET CANCEL`. D'abord l'octave, ensuite le son.", "Les accents sont plus forts mais pas plus brillants : `VEL` est resté à 0, et la force du coup n'arrive pas jusqu'au filtre.", "La ligne a disparu : `CUTOFF` est tout en bas, à 19 Hz. En dessous de cent hertz, il n'en reste pas grand-chose."],
+   "mistakes": ["[[OCT-]] juste après [[PRESET]] fait passer la liste à une autre famille : l'écran affiche `SOUNDS FX` et la piste joue déjà un son étranger. [[HOME+SEQ]] ramène le tien. D'abord l'octave, ensuite le son.", "Les accents sont plus forts mais pas plus brillants : `VEL` est resté à 0, et la force du coup n'arrive pas jusqu'au filtre.", "La ligne a disparu : `CUTOFF` est tout en bas, à 19 Hz. En dessous de cent hertz, il n'en reste pas grand-chose."],
    "more": ["Donne à la ligne un `LENGTH` de 15 : à chaque mesure, elle glisse d'un pas contre le kick.", "Mets le pas neuf en `RATCHET` `X3`, et la ligne bégaie.", "Tourne `SQUARE` jusqu'à 75 : un carré à la place de la dent de scie, plus creux et plus hargneux."],
    "takes": {"plain": "La dent de scie nue", "acid": "Filtre, saturation, accents", "result": "Huit mesures sur un potard"}
   },
@@ -288,7 +288,7 @@
      "t": "Leg die Finger an [[K1]]. `CUTOFF` runter, zwei Takte warten. Hoch, zwei Takte. Noch höher, bis 1,2 kHz: Die Linie kreischt. Und zurück. Dreh langsam und an der Taktgrenze. Das Pattern bleibt die ganze Zeit dasselbe, und der Track entwickelt sich."
     }
    },
-   "mistakes": ["[[OCT-]] direkt nach [[PRESET]] nimmt das Preset zurück: Auf dem Display steht `PRESET CANCEL`. Erst die Oktave, dann der Sound.", "Die Akzente sind lauter, aber nicht heller: `VEL` steht noch auf 0, und die Stärke des Hits kommt nie beim Filter an.", "Die Linie ist weg: `CUTOFF` steht ganz unten, bei 19 Hz. Unter hundert Hertz bleibt von ihr kaum etwas übrig."],
+   "mistakes": ["[[OCT-]] direkt nach [[PRESET]] blättert die Liste zu einer anderen Art: Auf dem Display steht `SOUNDS FX`, und die Spur spielt schon einen fremden Sound. [[HOME+SEQ]] holt deinen zurück. Erst die Oktave, dann der Sound.", "Die Akzente sind lauter, aber nicht heller: `VEL` steht noch auf 0, und die Stärke des Hits kommt nie beim Filter an.", "Die Linie ist weg: `CUTOFF` steht ganz unten, bei 19 Hz. Unter hundert Hertz bleibt von ihr kaum etwas übrig."],
    "more": ["Gib der Linie ein `LENGTH` von 15: Mit jedem Takt rutscht sie einen Step gegen die Kick.", "Stell Step neun auf `RATCHET` `X3`, und die Linie stottert.", "Dreh `SQUARE` auf 75: Aus dem Sägezahn wird ein Rechteck, hohler und wütender."],
    "takes": {"plain": "Der nackte Sägezahn", "acid": "Filter, Drive, Akzente", "result": "Acht Takte mit einem Regler"}
   }

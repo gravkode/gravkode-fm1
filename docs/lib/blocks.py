@@ -193,7 +193,6 @@ class Blocks(dict):
             at = p.get('default_shown') or p.get('default')
             at = self.w('patchs') if at == "the patch's" else at
             marks = (f'<i class="m lock" title="{self.w("locks")}">L</i>' if p.get('lock') else '') + \
-                    (f'<i class="m live" title="LIVE">A/B</i>' if p.get('live_target') else '') + \
                     (f'<i class="m cc">CC {p["midi_cc"]}</i>' if p.get('midi_cc') is not None else '')
             tr += (f'<tr><td>{keys(p["knob"])}</td><td><span class="scr">{html.escape(p["name"])}</span></td><td>{shown(p)}</td>'
                    f'<td class="usual" data-h="{self.w("default")}">{html.escape("" if at is None else str(at) + (" " + p["unit"] if p.get("unit") else ""))}</td>'

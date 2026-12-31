@@ -5,31 +5,49 @@
   'use strict';
   var all = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
 
-  all('[data-w=morph]').forEach(function (w) {
-    var r = w.querySelector('input'), cart = w.querySelector('.cart');
+  /* LIVE's effects: a key picked, its two bars; the cart goes over them, a sixteenth at a time */
+  all('[data-w=cuts]').forEach(function (w) {
+    var picks = all('.picks button', w), rows = all('.fxs li', w), cart = w.querySelector('.cart'), run = w.querySelector('.run'), on = 0, at = 0, t = null;
     function draw() {
-      var m = r.value / 100;
-      cart.style.setProperty('--x', m);
-      all('.now', w).forEach(function (n) { n.style.left = +n.dataset.a + (n.dataset.b - n.dataset.a) * m + '%'; });
-      all('output', w).forEach(function (o) { o.textContent = Math.round(+o.dataset.a + (o.dataset.b - o.dataset.a) * m); });
-      w.style.setProperty('--m', m);
+      rows.forEach(function (r, i) {
+        r.hidden = i !== on;
+        all('.c', r).forEach(function (c, k) { c.classList.toggle('now', !!t && i === on && k === at); });
+      });
+      picks.forEach(function (b, i) { b.setAttribute('aria-pressed', i === on); });
+      cart.classList.toggle('jump', !at);
+      cart.style.setProperty('--x', at / 31);
     }
-    r.addEventListener('input', draw);
-    draw();
+    function stop() { clearInterval(t); t = null; at = 0; run.textContent = w.dataset.play; run.setAttribute('aria-pressed', 'false'); draw(); }
+    picks.forEach(function (b, i) { b.addEventListener('click', function () { on = i; draw(); }); });
+    run.addEventListener('click', function () {
+      if (t) return stop();
+      run.textContent = w.dataset.stop; run.setAttribute('aria-pressed', 'true');
+      t = setInterval(function () { at = (at + 1) % 32; draw(); }, 125); draw();
+    });
+    w.classList.add('on'); draw();
   });
 
-  /* LIVE's macros: the target's own value and the knob's part of its depth, as performance.c adds them */
-  all('[data-w=macros] .mac').forEach(function (w) {
-    var r = w.querySelector('input'), two = r.dataset.two === '1';
-    function draw() {
-      all('output', w).forEach(function (o) {
-        var v = +o.dataset.base + o.dataset.depth * (two ? 2 * r.value : +r.value) / 100;
-        v = Math.round(Math.max(two ? -100 : 0, Math.min(100, v)));
-        o.textContent = (two && v > 0 ? '+' : '') + String(v).replace('-', '\u2212');
-        o.parentNode.querySelector('.now').style.left = (two ? 50 + v / 2 : v) + '%';
-      });
+  /* LIVE's knobs: how finely the effects cut; the filter's cutoff (dsp/grav_engine.c); what the other two add (performance.c) */
+  all('[data-w=livek]').forEach(function (w) {
+    var say = JSON.parse(w.dataset.say);
+    function hz(v) {
+      var f = 440 * Math.pow(2, ((v < 0 ? 135 : 15) + 2.1 * v - 69) / 12), s = f >= 1000 ? (f / 1000).toFixed(1) + ' kHz' : Math.round(f) + ' Hz';
+      return say.comma ? s.replace('.', ',') : s;
     }
-    r.addEventListener('input', draw); draw();
+    all('.mac', w).forEach(function (m) {
+      var r = m.querySelector('input'), kind = m.dataset.kind;
+      function draw() {
+        var v = +r.value;
+        all('output', m).forEach(function (o) {
+          var to;
+          if (kind === 'cut') { o.textContent = say.fine[v > 87 ? 3 : v > 62 ? 2 : v > 24 ? 1 : 0]; to = v; }
+          else if (kind === 'filter') { o.textContent = v ? hz(v) + ', ' + (v < 0 ? say.lp : say.hp) : say.off; to = v + 50; }
+          else { to = Math.min(100, +o.dataset.base + o.dataset.depth * v / 100); o.textContent = Math.round(to); }
+          o.parentNode.querySelector('.now').style.left = to + '%';
+        });
+      }
+      r.addEventListener('input', draw); draw();
+    });
   });
 
   /* the song: where the slider stands, the row that plays */

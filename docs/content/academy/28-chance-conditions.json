@@ -20,7 +20,7 @@
   },
   {
    "id": "first",
-   "do": ["SEQ = PAGE SEQ, 1 OF 4", "B8 = D4 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +10 = PRESET I KAMIANKA", "W1 = STEP 1 C4", "[W1] ALGORITHM +18 = COND 1ST", "EDIT = PAGE DRUM, 1 OF 4", "K2 +30 = DECAY 95", "PLAY = STOP", "PLAY = PLAY", "wait 4 bars"]
+   "do": ["SEQ = PAGE SEQ, 1 OF 4", "B8 = D4 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +5 = PRESET I KAMIANKA", "W1 = STEP 1 C4", "[W1] ALGORITHM +18 = COND 1ST", "EDIT = PAGE DRUM, 1 OF 4", "K2 +30 = DECAY 95", "PLAY = STOP", "PLAY = PLAY", "wait 4 bars"]
   },
   {"id": "eight", "do": ["SEQ = PAGE SEQ, 1 OF 4", "B2 = S2 VA VCF", "W16 = STEP 16 C4", "[W16] K1 -18 = NOTE F#2", "[W16] ALGORITHM +17 = COND 8:8", "shot 1500", "wait 1 bars"]},
   {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}

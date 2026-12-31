@@ -165,14 +165,14 @@
     "i80": "`INDEX` 80"
    }
   },
-  "morph": {
-   "h": "Le morph de LIVE",
-   "t": "Le set tout prêt pour ACID TECHNO : la scène A, la scène B et huit mesures de trajet entre les deux. Un seul potard bouge.",
-   "to": "live#morph",
+  "live": {
+   "h": "LIVE à la main",
+   "t": "Les mêmes quatre mesures d'ACID TECHNO, jouées sur LIVE. Pas une note du pattern n'a changé.",
+   "to": "live#drop",
    "sides": {
-    "a": "Scène A",
-    "b": "Scène B",
-    "ride": "Le trajet A → B"
+    "plain": "Comme écrit",
+    "cuts": "Avec découpes et boucles",
+    "break": "Break et drop, huit mesures"
    }
   },
   "song": {

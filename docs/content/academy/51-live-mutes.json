@@ -1,0 +1,298 @@
+{
+ "n": 51,
+ "level": 6,
+ "minutes": 14,
+ "hard": 1,
+ "bpm": 132,
+ "key": "A minor",
+ "from": 10,
+ "steps": [
+  {"id": "peek", "do": ["PLAY = PLAY", "[FX] wait 1500 = PAGE HOME, 1 OF 4"]},
+  {"id": "drums", "do": ["[FX] OCT- = PAGE HOME, 1 OF 4", "wait 2 bars", "[FX] OCT+ = PAGE HOME, 1 OF 4", "wait 2 bars"]},
+  {"id": "stay", "do": ["[HOME] SEL = PAGE LIVE", "shot"]},
+  {"id": "break", "do": ["W2 W5 = D1 MUTE", "wait 2 bars", "shot", "OCT+ = ALL IN"]},
+  {"id": "solo", "do": ["B4 = S4 SOLO", "wait 2 bars", "B3 = S3 SOLO", "wait 1 bars", "shot", "OCT+ = ALL IN"]},
+  {"id": "early", "do": ["W2 W5 = D1 MUTE", "wait 1.94 bars", "OCT+ = ALL IN", "wait 2 bars"]},
+  {"id": "form", "do": ["W3 W4 = S4 MUTE", "wait 1.94 bars", "OCT+ = ALL IN", "wait 2 bars", "W2 W5 = D1 MUTE", "wait 1.94 bars", "OCT+ = ALL IN", "wait 2 bars"]},
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "all": {"after": "save", "bars": 2},
+  "part": {"after": "save", "do": ["W2", "W5"], "bars": 2},
+  "result": {"after": "save", "do": ["W3", "W4"], "bars": 8, "play": ["wait 1.94 bars", "OCT+", "wait 2 bars", "W2", "W5", "wait 2 bars", "OCT+", "wait 2.06 bars"]}
+ },
+ "compare": [["all", "part"]],
+ "tries": [{"after": "peek", "do": ["FX = PAGE HALL, 1 OF 6"]}, {"after": "form", "do": ["SEL = PAGE MIXER, 1 OF 5", "W1 = S1 MUTE", "W1 = S1 ON"]}, {"after": "form", "do": ["W6 W6 = D2 ON"]}, {"after": "save", "do": ["[FX] HOME = PAGE HOME, 1 OF 4", "HOME = PAGE TEMPO, 2 OF 4"]}],
+ "text": {
+  "uk": {
+   "title": "LIVE під одним пальцем",
+   "short": "Затисни FX, і весь мікс під рукою: брейк, дроп і соло без жодного програмування.",
+   "goal": "Зіграти вісім тактів форми з одного патерна самими м'ютами, так щоб дроп влучив рівно на раз.",
+   "lead": "У патерна, що ходить по колу, є все, крім форми. Найшвидша форма виходить із тиші: забери бочку й бас, почекай, поверни. Для цього є `LIVE`. Він відкривається, поки ти тримаєш [[FX]], і зникає разом із пальцем, а патерн грає без зупинки.",
+   "result": "З однієї петлі вийшов вступ, повний склад, брейк і дроп. Для всього вистачило чотирьох білих клавіш і [[OCT+]].",
+   "steps": {
+    "peek": {
+     "h": "Затисни й відпусти",
+     "t": "Увімкни патерн і затисни [[FX]]. `LIVE` відкривається поверх будь-якої сторінки, а коли відпустиш, ти знову там, де був. Короткий дотик до [[FX]], як і раніше, відкриває його власні сторінки, тож тримай трохи довше."
+    },
+    "drums": {
+     "h": "Барабани геть",
+     "t": "Тримай [[FX]] і натисни [[OCT-]]: `DRUMS OUT`, чотири барабанні доріжки замовкли. Два такти так, тоді [[FX+OCT+]]: `ALL IN`. Самої цієї пари вистачає на брейк, який можна зіграти з будь-якої сторінки."
+    },
+    "stay": {"h": "LIVE надовше", "t": "[[HOME+SEL]] відкриває `LIVE` і залишає його відкритим, тож вільні обидві руки. Те саме робить [[FX+HOME]]. Вихід звідси: [[HOME]]."},
+    "break": {
+     "h": "Білі клавіші глушать",
+     "t": "Білі 1–4 це [[S1]]–[[S4]], білі 5–8 це [[D1]]–[[D4]]. Натисни 2 і 5: баса й бочки немає, мікс став тихішим на 5 дБ, а акорди з мелодією зависли в повітрі. [[OCT+]] повертає всіх."
+    },
+    "solo": {
+     "h": "Чорні лишають одну",
+     "t": "Чорна клавіша з тим самим номером лишає свою доріжку, а решту глушить. Чорна 4 це сама мелодія, чорна 3 додає до неї акорди. [[OCT+]] знімає соло разом із м'ютами."
+    },
+    "early": {
+     "h": "Тисни трохи раніше",
+     "t": "М'ют спрацьовує в ту мить, коли ти натиснув. На 132 BPM шістнадцята триває 114 мс: цілься в останню перед тактом, і перший удар бочки буде цілим. Спізнишся, і його не почуєш."
+    },
+    "form": {"h": "Зіграй форму", "t": "Два такти барабанів із басом: білі 3 і 4. [[OCT+]], два такти всього. Білі 2 і 5, два такти брейку. [[OCT+]] перед самим тактом, і ось він, дроп."},
+    "save": {"h": "Збережи", "t": "Зупини й збережи. М'юти тут ті самі, що в мікшері: сторінка `MIXER` їх теж показує."}
+   },
+   "mistakes": [
+    "Замість `LIVE` відкрилась сторінка `HALL`: ти відпустив [[FX]] зарано. Тримай, доки не з'явиться сцена.",
+    "Ти натиснув [[OCT+]], а чогось і далі бракує: у цієї доріжки прибрана гучність на сторінці `MIXER`. [[OCT+]] знімає м'юти й соло, гучностей не чіпає.",
+    "Не чути нічого: заглушено все, або на соло стоїть порожня доріжка. [[OCT+]] виводить із будь-якої плутанини."
+   ],
+   "more": [
+    "Розтягни брейк на чотири такти. На якому з них чекати стає нудно?",
+    "Прибери одну доріжку на одну долю, малий наприклад: двічі біла 6.",
+    "Пройдись по демо й послухай кожне з [[FX+OCT-]]: так чути, що саме тримають на собі барабани."
+   ],
+   "takes": {"all": "Увесь патерн", "part": "Без бочки й баса", "result": "Вісім тактів: вступ, усе, брейк, дроп"}
+  },
+  "en": {
+   "title": "LIVE under one finger",
+   "short": "Hold FX and the whole mix is under your hand: a break, a drop and a solo with nothing programmed.",
+   "goal": "Play eight bars of form out of one pattern with mutes alone, the drop landing right on the one.",
+   "lead": "A pattern that goes round has everything except a shape. The quickest shape is made of silence: take the kick and the bass away, wait, give them back. That is what `LIVE` is for. It opens while you hold [[FX]] and goes away with your finger, and the pattern plays on.",
+   "result": "One loop has turned into an intro, a full line-up, a break and a drop. Four white keys and [[OCT+]] were enough.",
+   "steps": {
+    "peek": {
+     "h": "Hold and let go",
+     "t": "Start the pattern and hold [[FX]]. `LIVE` opens over whatever page you are on; let go, and you are back there. A short tap of [[FX]] opens its own pages as before, so hold it a little longer."
+    },
+    "drums": {
+     "h": "The drums out",
+     "t": "Keep [[FX]] down and press [[OCT-]]: `DRUMS OUT`, the four drum tracks fall silent. Give it two bars, then [[FX+OCT+]]: `ALL IN`. This pair alone is a break you can play from any page."
+    },
+    "stay": {"h": "LIVE for longer", "t": "[[HOME+SEL]] opens `LIVE` and leaves it open, so both hands are free. [[FX+HOME]] does the same. The way out is [[HOME]]."},
+    "break": {
+     "h": "White keys mute",
+     "t": "White 1–4 are [[S1]] to [[S4]], white 5–8 are [[D1]] to [[D4]]. Press 2 and 5: no bass, no kick, the mix is 5 dB softer, and the chords and the melody hang in the air. [[OCT+]] brings everyone back."
+    },
+    "solo": {
+     "h": "Black keys leave one",
+     "t": "The black key with the same number keeps its track and silences the rest. Black 4 is the melody alone, black 3 adds the chords to it. [[OCT+]] lifts the solos together with the mutes."
+    },
+    "early": {
+     "h": "Press a little early",
+     "t": "A mute acts the moment you press. At 132 BPM a sixteenth lasts 114 ms: aim for the last one before the bar, and the first hit of the kick is whole. Be late, and you won't hear it."
+    },
+    "form": {
+     "h": "Play the form",
+     "t": "Two bars of drums and bass: white 3 and 4. [[OCT+]], two bars of everything. White 2 and 5, two bars of break. [[OCT+]] right before the bar, and there is your drop."
+    },
+    "save": {"h": "Save it", "t": "Stop and save. The mutes here are the mixer's own: the `MIXER` page shows the same ones."}
+   },
+   "mistakes": [
+    "The page `HALL` opened instead of `LIVE`: you let [[FX]] go too soon. Hold it until the scene appears.",
+    "You pressed [[OCT+]] and something is still missing: that track is turned down on the `MIXER` page. [[OCT+]] lifts mutes and solos and leaves the levels alone.",
+    "Nothing sounds at all: everything is muted, or an empty track is on solo. [[OCT+]] gets you out of any tangle."
+   ],
+   "more": [
+    "Stretch the break to four bars. In which of them does waiting get dull?",
+    "Take one track out for a single beat, the snare for instance: white 6 twice.",
+    "Go through the demos and hear each of them with [[FX+OCT-]]: that tells you what the drums are carrying."
+   ],
+   "takes": {"all": "The whole pattern", "part": "Without the kick and the bass", "result": "Eight bars: an intro, everything, a break, the drop"}
+  },
+  "ru": {
+   "title": "LIVE под одним пальцем",
+   "short": "Зажми FX, и весь микс под рукой: брейк, дроп и соло без всякого программирования.",
+   "goal": "Сыграть восемь тактов формы из одного паттерна одними мьютами, чтобы дроп попал ровно на раз.",
+   "lead": "У паттерна, который ходит по кругу, есть всё, кроме формы. Самая быстрая форма получается из тишины: забери бочку и бас, подожди, верни. Для этого есть `LIVE`. Он открывается, пока ты держишь [[FX]], и исчезает вместе с пальцем, а паттерн играет без остановки.",
+   "result": "Из одной петли получились вступление, полный состав, брейк и дроп. На всё хватило четырёх белых клавиш и [[OCT+]].",
+   "steps": {
+    "peek": {
+     "h": "Зажми и отпусти",
+     "t": "Включи паттерн и зажми [[FX]]. `LIVE` открывается поверх любой страницы, а когда отпустишь, ты снова там, где был. Короткое касание [[FX]], как и раньше, открывает его собственные страницы, так что держи чуть дольше."
+    },
+    "drums": {
+     "h": "Барабаны прочь",
+     "t": "Держи [[FX]] и нажми [[OCT-]]: `DRUMS OUT`, четыре барабанные дорожки замолчали. Два такта так, потом [[FX+OCT+]]: `ALL IN`. Одной этой пары хватает на брейк, который можно сыграть с любой страницы."
+    },
+    "stay": {"h": "LIVE надолго", "t": "[[HOME+SEL]] открывает `LIVE` и оставляет его открытым, так что свободны обе руки. То же делает [[FX+HOME]]. Выход отсюда: [[HOME]]."},
+    "break": {
+     "h": "Белые клавиши глушат",
+     "t": "Белые 1–4 это [[S1]]–[[S4]], белые 5–8 это [[D1]]–[[D4]]. Нажми 2 и 5: баса и бочки нет, микс стал тише на 5 дБ, а аккорды с мелодией повисли в воздухе. [[OCT+]] возвращает всех."
+    },
+    "solo": {
+     "h": "Чёрные оставляют одну",
+     "t": "Чёрная клавиша с тем же номером оставляет свою дорожку, а остальные глушит. Чёрная 4 это одна мелодия, чёрная 3 добавляет к ней аккорды. [[OCT+]] снимает соло вместе с мьютами."
+    },
+    "early": {
+     "h": "Жми чуть раньше",
+     "t": "Мьют срабатывает в тот миг, когда ты нажал. На 132 BPM шестнадцатая длится 114 мс: целься в последнюю перед тактом, и первый удар бочки будет целым. Опоздаешь, и его не услышишь."
+    },
+    "form": {"h": "Сыграй форму", "t": "Два такта барабанов с басом: белые 3 и 4. [[OCT+]], два такта всего. Белые 2 и 5, два такта брейка. [[OCT+]] перед самым тактом, и вот он, дроп."},
+    "save": {"h": "Сохрани", "t": "Останови и сохрани. Мьюты здесь те же, что в микшере: страница `MIXER` их тоже показывает."}
+   },
+   "mistakes": [
+    "Вместо `LIVE` открылась страница `HALL`: ты отпустил [[FX]] слишком рано. Держи, пока не появится сцена.",
+    "Ты нажал [[OCT+]], а чего-то всё равно не хватает: у этой дорожки убрана громкость на странице `MIXER`. [[OCT+]] снимает мьюты и соло, громкостей не трогает.",
+    "Не слышно ничего: заглушено всё, или на соло стоит пустая дорожка. [[OCT+]] выводит из любой путаницы."
+   ],
+   "more": [
+    "Растяни брейк на четыре такта. На каком из них ждать становится скучно?",
+    "Убери одну дорожку на одну долю, малый например: дважды белая 6.",
+    "Пройдись по демо и послушай каждое с [[FX+OCT-]]: так слышно, что именно держат на себе барабаны."
+   ],
+   "takes": {"all": "Весь паттерн", "part": "Без бочки и баса", "result": "Восемь тактов: вступление, всё, брейк, дроп"}
+  },
+  "es": {
+   "title": "LIVE con un solo dedo",
+   "short": "Mantén FX y tienes toda la mezcla en la mano: un corte, un drop y un solo sin programar nada.",
+   "goal": "Tocar ocho compases con forma a partir de un solo patrón, solo con mutes, y que el drop caiga justo en el uno.",
+   "lead": "A un patrón que da vueltas no le falta nada, salvo una forma. La más rápida se hace con silencio: quita el bombo y el bajo, espera, devuélvelos. Para eso está `LIVE`. Se abre mientras mantienes [[FX]] y se va con tu dedo, y el patrón sigue sonando.",
+   "result": "De un bucle han salido una intro, la formación completa, un corte y un drop. Han bastado cuatro teclas blancas y [[OCT+]].",
+   "steps": {
+    "peek": {
+     "h": "Mantén y suelta",
+     "t": "Pon en marcha el patrón y mantén [[FX]]. `LIVE` se abre encima de cualquier página; al soltar, vuelves a donde estabas. Un toque corto de [[FX]] abre sus propias páginas, como siempre, así que mantenlo un poco más."
+    },
+    "drums": {
+     "h": "Fuera la batería",
+     "t": "Con [[FX]] pulsado, dale a [[OCT-]]: `DRUMS OUT`, las cuatro pistas de batería se callan. Dos compases así y luego [[FX+OCT+]]: `ALL IN`. Con esta pareja ya tienes un corte que se toca desde cualquier página."
+    },
+    "stay": {"h": "LIVE para rato", "t": "[[HOME+SEL]] abre `LIVE` y lo deja abierto, con las dos manos libres. [[FX+HOME]] hace lo mismo. Se sale con [[HOME]]."},
+    "break": {
+     "h": "Las blancas silencian",
+     "t": "Las blancas 1–4 son de [[S1]] a [[S4]], las blancas 5–8 de [[D1]] a [[D4]]. Pulsa 2 y 5: sin bajo ni bombo la mezcla baja 5 dB, y los acordes y la melodía se quedan flotando. [[OCT+]] los devuelve a todos."
+    },
+    "solo": {
+     "h": "Las negras dejan una",
+     "t": "La tecla negra con el mismo número deja su pista y calla las demás. La negra 4 es la melodía sola, la negra 3 le suma los acordes. [[OCT+]] quita los solos junto con los mutes."
+    },
+    "early": {
+     "h": "Pulsa un poco antes",
+     "t": "Un mute actúa en el instante en que pulsas. A 132 BPM una semicorchea dura 114 ms: apunta a la última antes del compás y el primer golpe del bombo saldrá entero. Si llegas tarde, no lo oirás."
+    },
+    "form": {
+     "h": "Toca la forma",
+     "t": "Dos compases de batería y bajo: blancas 3 y 4. [[OCT+]], dos compases de todo. Blancas 2 y 5, dos compases de corte. [[OCT+]] justo antes del compás, y ahí está el drop."
+    },
+    "save": {"h": "Guárdalo", "t": "Para y guarda. Los mutes de aquí son los del mezclador: la página `MIXER` muestra los mismos."}
+   },
+   "mistakes": [
+    "Se ha abierto la página `HALL` en vez de `LIVE`: has soltado [[FX]] demasiado pronto. Mantenlo hasta que aparezca la escena.",
+    "Has pulsado [[OCT+]] y sigue faltando algo: esa pista tiene el volumen bajado en la página `MIXER`. [[OCT+]] quita mutes y solos y no toca los volúmenes.",
+    "No suena nada: está todo silenciado, o hay una pista vacía en solo. [[OCT+]] te saca de cualquier enredo."
+   ],
+   "more": [
+    "Alarga el corte a cuatro compases. ¿En cuál de ellos empieza a aburrir la espera?",
+    "Quita una pista durante un solo tiempo, la caja por ejemplo: dos veces la blanca 6.",
+    "Recorre las demos y escucha cada una con [[FX+OCT-]]: así se oye qué sostiene la batería."
+   ],
+   "takes": {"all": "El patrón entero", "part": "Sin el bombo ni el bajo", "result": "Ocho compases: intro, todo, corte, drop"}
+  },
+  "fr": {
+   "title": "LIVE sous un seul doigt",
+   "short": "Maintiens FX et tout le mix est sous ta main : un break, un drop et un solo sans rien programmer.",
+   "goal": "Jouer huit mesures qui ont une forme avec un seul pattern et rien que des mutes, le drop tombant pile sur le un.",
+   "lead": "Un pattern qui tourne a tout, sauf une forme. La plus rapide se fait avec du silence : enlève le kick et la basse, attends, rends-les. `LIVE` est là pour ça. Il s'ouvre tant que tu maintiens [[FX]] et s'en va avec ton doigt, pendant que le pattern continue.",
+   "result": "Une seule boucle a donné une intro, l'effectif complet, un break et un drop. Quatre touches blanches et [[OCT+]] ont suffi.",
+   "steps": {
+    "peek": {
+     "h": "Maintiens, relâche",
+     "t": "Lance le pattern et maintiens [[FX]]. `LIVE` s'ouvre par-dessus n'importe quelle page ; relâche, et tu es de retour où tu étais. Un appui court sur [[FX]] ouvre ses propres pages, comme avant : garde donc le doigt un peu plus longtemps."
+    },
+    "drums": {
+     "h": "La batterie dehors",
+     "t": "Garde [[FX]] enfoncé et appuie sur [[OCT-]] : `DRUMS OUT`, les quatre pistes de batterie se taisent. Laisse passer deux mesures, puis [[FX+OCT+]] : `ALL IN`. Cette paire suffit pour un break, et il se joue depuis n'importe quelle page."
+    },
+    "stay": {"h": "LIVE pour de bon", "t": "[[HOME+SEL]] ouvre `LIVE` et le laisse ouvert, tes deux mains sont libres. [[FX+HOME]] fait la même chose. Pour sortir, c'est [[HOME]]."},
+    "break": {
+     "h": "Les blanches coupent",
+     "t": "Les touches blanches 1–4 sont [[S1]] à [[S4]], les 5–8 [[D1]] à [[D4]]. Appuie sur 2 et 5 : plus de basse, plus de kick, le mix perd 5 dB, et les accords et la mélodie restent suspendus. [[OCT+]] ramène tout le monde."
+    },
+    "solo": {
+     "h": "Les noires en gardent une",
+     "t": "La touche noire du même numéro garde sa piste et fait taire les autres. La noire 4, c'est la mélodie seule ; la noire 3 lui ajoute les accords. [[OCT+]] retire les solos en même temps que les mutes."
+    },
+    "early": {
+     "h": "Appuie un peu avant",
+     "t": "Un mute agit à l'instant où tu appuies. À 132 BPM, une double croche dure 114 ms : vise la dernière avant la mesure, et le premier coup de kick sera entier. En retard, tu ne l'entendras pas."
+    },
+    "form": {
+     "h": "Joue la forme",
+     "t": "Deux mesures de batterie et de basse : touches blanches 3 et 4. [[OCT+]], deux mesures de tout. Touches blanches 2 et 5, deux mesures de break. [[OCT+]] juste avant la mesure, et voilà ton drop."
+    },
+    "save": {"h": "Sauvegarde", "t": "Arrête et sauvegarde. Les mutes d'ici sont ceux du mixeur : la page `MIXER` montre les mêmes."}
+   },
+   "mistakes": [
+    "La page `HALL` s'est ouverte à la place de `LIVE` : tu as relâché [[FX]] trop tôt. Maintiens-le jusqu'à ce que la scène apparaisse.",
+    "Tu as appuyé sur [[OCT+]] et il manque encore quelque chose : cette piste est baissée à la page `MIXER`. [[OCT+]] retire les mutes et les solos, il ne touche pas aux niveaux.",
+    "On n'entend rien du tout : tout est coupé, ou une piste vide est en solo. [[OCT+]] te sort de n'importe quel nœud."
+   ],
+   "more": [
+    "Étire le break à quatre mesures. Dans laquelle l'attente devient-elle ennuyeuse ?",
+    "Enlève une piste pendant un seul temps, la caisse claire par exemple : deux fois la touche blanche 6.",
+    "Passe les démos en revue et écoute chacune avec [[FX+OCT-]] : on entend alors ce que porte la batterie."
+   ],
+   "takes": {"all": "Le pattern entier", "part": "Sans le kick ni la basse", "result": "Huit mesures : intro, tout, break, drop"}
+  },
+  "de": {
+   "title": "LIVE unter einem Finger",
+   "short": "Halte FX, und der ganze Mix liegt unter deiner Hand: Break, Drop und Solo, ohne etwas zu programmieren.",
+   "goal": "Acht Takte mit einer Form aus einem einzigen Pattern spielen, nur mit Mutes, und der Drop landet genau auf der Eins.",
+   "lead": "Ein Pattern, das im Kreis läuft, hat alles, nur keine Form. Die schnellste Form entsteht aus Stille: Nimm Kick und Bass weg, warte, gib sie zurück. Dafür ist `LIVE` da. Es geht auf, solange du [[FX]] hältst, und verschwindet mit deinem Finger, und das Pattern spielt weiter.",
+   "result": "Aus einem Loop sind ein Intro, die volle Besetzung, ein Break und ein Drop geworden. Vier weiße Tasten und [[OCT+]] haben gereicht.",
+   "steps": {
+    "peek": {
+     "h": "Halten und loslassen",
+     "t": "Starte das Pattern und halte [[FX]]. `LIVE` geht über jeder Seite auf; lass los, und du bist wieder, wo du warst. Ein kurzer Druck auf [[FX]] öffnet wie bisher seine eigenen Seiten, also halte etwas länger."
+    },
+    "drums": {
+     "h": "Drums raus",
+     "t": "Halte [[FX]] und drück [[OCT-]]: `DRUMS OUT`, die vier Drum-Spuren schweigen. Gib dem zwei Takte, dann [[FX+OCT+]]: `ALL IN`. Dieses Paar allein ist schon ein Break, den du von jeder Seite aus spielen kannst."
+    },
+    "stay": {"h": "LIVE für länger", "t": "[[HOME+SEL]] öffnet `LIVE` und lässt es offen, so hast du beide Hände frei. [[FX+HOME]] macht dasselbe. Hinaus geht es mit [[HOME]]."},
+    "break": {
+     "h": "Weiße Tasten schalten stumm",
+     "t": "Die weißen 1–4 sind [[S1]] bis [[S4]], die weißen 5–8 [[D1]] bis [[D4]]. Drück 2 und 5: kein Bass, keine Kick, der Mix ist 5 dB leiser, und Akkorde und Melodie hängen in der Luft. [[OCT+]] holt alle zurück."
+    },
+    "solo": {
+     "h": "Schwarze lassen eine übrig",
+     "t": "Die schwarze Taste mit derselben Nummer behält ihre Spur und bringt die anderen zum Schweigen. Die schwarze 4 ist die Melodie allein, die schwarze 3 nimmt die Akkorde dazu. [[OCT+]] hebt Solos und Mutes zusammen auf."
+    },
+    "early": {
+     "h": "Drück etwas zu früh",
+     "t": "Ein Mute wirkt in dem Moment, in dem du drückst. Bei 132 BPM dauert eine Sechzehntel 114 ms: Ziel auf die letzte vor dem Takt, dann ist der erste Hit der Kick ganz. Kommst du zu spät, hörst du ihn nicht."
+    },
+    "form": {
+     "h": "Spiel die Form",
+     "t": "Zwei Takte Drums und Bass: die weißen 3 und 4. [[OCT+]], zwei Takte alles. Die weißen 2 und 5, zwei Takte Break. [[OCT+]] kurz vor dem Takt, und da ist dein Drop."
+    },
+    "save": {"h": "Speichern", "t": "Anhalten und speichern. Die Mutes hier sind die des Mixers: Die Seite `MIXER` zeigt dieselben."}
+   },
+   "mistakes": [
+    "Statt `LIVE` ist die Seite `HALL` aufgegangen: Du hast [[FX]] zu früh losgelassen. Halte die Taste, bis die Szene erscheint.",
+    "Du hast [[OCT+]] gedrückt, und es fehlt immer noch etwas: Diese Spur ist auf der Seite `MIXER` heruntergedreht. [[OCT+]] hebt Mutes und Solos auf und lässt die Pegel in Ruhe.",
+    "Gar nichts ist zu hören: Alles ist stumm, oder eine leere Spur steht auf Solo. [[OCT+]] holt dich aus jedem Durcheinander."
+   ],
+   "more": [
+    "Zieh den Break auf vier Takte. In welchem davon wird das Warten langweilig?",
+    "Nimm eine Spur für einen einzigen Schlag raus, die Snare zum Beispiel: zweimal die weiße 6.",
+    "Geh die Demos durch und hör dir jede mit [[FX+OCT-]] an: So hörst du, was die Drums tragen."
+   ],
+   "takes": {"all": "Das ganze Pattern", "part": "Ohne Kick und Bass", "result": "Acht Takte: Intro, alles, Break, Drop"}
+  }
+ }
+}

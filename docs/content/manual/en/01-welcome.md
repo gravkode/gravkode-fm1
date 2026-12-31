@@ -8,13 +8,13 @@ This book takes you from the first switch-on to a finished recording. If the ins
 
 ## What is inside {#welcome-inside}
 
-- **24 sound engines** from Mutable Instruments Plaits: virtual analogue, FM, wavetables, chords, speech, strings, noise. An engine is a way of making sound, and each synth track has its own. One of them is a six-operator FM with three banks of patches.
+- **21 synth engines** from Mutable Instruments Plaits: virtual analogue, FM, wavetables, chords, speech, strings, noise. An engine is a way of making sound, and each synth track has its own. One of them is a six-operator FM with three banks of patches.
 - **Six drum models** for D1–D4: two kicks, two snares, two hi-hats.
-- **216 factory sounds** and 64 places for yours.
+- **195 factory sounds**, sorted by kind, and 64 places for yours.
 - **A sequencer:** 16 patterns, each with eight tracks of up to 64 steps. A knob can be locked, which gives it a value of its own on one step.
 - **A song** of 64 rows, to put the patterns in order.
 - **A mixer and effects:** pan, a filter on every track, sidechain, reverb, echo, saturation, the GLUE compressor, an equaliser.
-- **LIVE:** two scenes, a morph between them, four macros and mute groups.
+- **LIVE** under one held button: tracks out and in, cuts, loops, a tape stop and four knobs for the whole mix.
 - **Connections:** MIDI over USB, the MIDI IN jack and Bluetooth, ten channels of audio into the computer, sound to Bluetooth headphones, Ableton Link.
 
 ![All of Terykons: what is connected to what](diagram:01-architecture)
@@ -25,7 +25,7 @@ This book takes you from the first switch-on to a finished recording. If the ins
 
 **A groove for the evening.** One pattern, eight tracks of different lengths, locks and conditions on the steps. A track of 16 steps against one of 12 meets it once in three bars.
 
-**A set on stage.** Scene A is quiet, scene B is loud, and there is one knob between them. Mutes under the right hand, the filter under the left.
+**A set on stage.** One hand holds [[FX]], the other plays the keys: the drums go out, the beat is cut to pieces, the filter closes, and one press brings everything back.
 
 **A synth to play.** Give one track all four voices, the others none, and play chords from a MIDI keyboard, through the MIDI IN jack or through a computer.
 
@@ -60,13 +60,9 @@ HOME shows the whole song at a glance. It is a mining town in which every hill i
 
 The headframe is the tower over the shaft. Its wheels, the sheaves, pull the cage up and down. The windows of the winding house glow at night for no musical reason: that is the night shift. `SKY` on the `SCREEN` page of [[GLO]] switches between night and day.
 
-## The lake and the show {#welcome-lake}
+## The lake {#welcome-lake}
 
 The pages `HALL`, `TAPE` and `ECHO` stand on the shore of a lake. A note falls into the water as a drop. The rings show the reverb spreading, thicker rings are the echo's repeats. A long tail draws more of them.
-
-If a pattern plays and you touch nothing for 30 seconds, the screen goes over to the show: rows of terricons drift to the horizon, a row a step. A button or a knob brings the page back; the keys go on playing. `SHOW` on the same `SCREEN` page sets the wait or turns the show off.
-
-![The show: each row is one step](screen:show)
 
 ## The names of the sounds {#welcome-places}
 

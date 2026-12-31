@@ -23,7 +23,7 @@
   },
   {
    "id": "bell",
-   "do": ["HOME SELECT +3 = S4 STRING", "ALGORITHM +8 = ALGO 6-OP FM 2", "PRESET +7 = PRESET I PAVLIVKA", "W3 SEQ = STEP ON", "W2 W5 W9 = STEP 9 A3", "[SEQ] K4 +2 = SPEED 1/4", "[SEQ] W11 = LENGTH 11", "[W5] K1 -4 = NOTE F3", "[W9 EDIT] K3 -10 = COND 50%", "[FX] SELECT +2 = PAGE ECHO, 3 OF 6", "K1 +40 = AMOUNT 40", "K2 +1 = TIME 1/4", "K3 +25 = FEEDBACK 60", "wait 4 bars"]
+   "do": ["HOME SELECT +3 = S4 STRING", "ALGORITHM +5 = ALGO 6-OP FM 2", "PRESET +7 = PRESET I PAVLIVKA", "W3 SEQ = STEP ON", "W2 W5 W9 = STEP 9 A3", "[SEQ] K4 +2 = SPEED 1/4", "[SEQ] W11 = LENGTH 11", "[W5] K1 -4 = NOTE F3", "[W9 EDIT] K3 -10 = COND 50%", "[FX] SELECT +2 = PAGE ECHO, 3 OF 6", "K1 +40 = AMOUNT 40", "K2 +1 = TIME 1/4", "K3 +25 = FEEDBACK 60", "wait 4 bars"]
   },
   {"id": "mix", "do": ["SEL = PAGE MIXER, 1 OF 5", "K1 -30 = VOL S4 70", "SELECT -1 = S3 CHORDS", "K1 -20 = VOL S3 80", "SELECT -2 = S1 NOISE", "K1 -15 = VOL S1 85", "shot 1500", "[FX] SELECT +1 = PAGE MASTER, 4 OF 6", "K1 +20 = DRIVE 20", "K4 +6 = GAIN +3 DB", "PLAY = STOP", "SAVE = SAVED"]}
  ],

@@ -1,0 +1,37 @@
+{
+ "title": {"en": "The four knobs of LIVE", "uk": "Чотири ручки LIVE", "ru": "Четыре ручки LIVE"},
+ "size": [1000, 512],
+ "items": [
+  {"type": "dial", "x": 62, "y": 62, "r": 26, "at": 0.5, "zero": 0, "kind": "mod"},
+  {"type": "dial", "x": 62, "y": 176, "r": 26, "at": 0.5, "zero": 0.5, "kind": "mod"},
+  {"type": "dial", "x": 62, "y": 290, "r": 26, "at": 0.0, "zero": 0, "kind": "mod"},
+  {"type": "dial", "x": 62, "y": 404, "r": 26, "at": 0.0, "zero": 0, "kind": "mod"},
+  {"type": "box", "x": 230.0, "y": 36, "w": 181.6, "h": 50, "kind": "fx", "fill": "tint", "label": {"en": "twice as coarse", "uk": "удвічі крупніше", "ru": "вдвое крупнее"}, "sub": "0–24", "size": 17},
+  {"type": "box", "x": 415.6, "y": 36, "w": 278.2, "h": 50, "kind": "fx", "fill": "mid", "label": {"en": "as the keys are named", "uk": "як названо клавіші", "ru": "как названы клавиши"}, "sub": "25–62", "size": 17},
+  {"type": "box", "x": 697.8, "y": 36, "w": 181.6, "h": 50, "kind": "fx", "fill": "tint", "label": {"en": "twice as fine", "uk": "удвічі дрібніше", "ru": "вдвое мельче"}, "sub": "63–87", "size": 17},
+  {"type": "box", "x": 883.5, "y": 36, "w": 92.5, "h": 50, "kind": "fx", "fill": "tint", "label": {"en": "four times", "uk": "учетверо", "ru": "вчетверо"}, "sub": "88–100", "size": 17},
+  {"type": "box", "x": 230, "y": 150, "w": 352, "h": 50, "kind": "master", "label": {"en": "low-pass: the top goes", "uk": "зрізає верх", "ru": "срезает верх"}, "sub": "−30: 591 Hz,  −20: 1.8 kHz", "size": 17},
+  {"type": "box", "x": 586, "y": 150, "w": 38, "h": 50, "kind": "control", "fill": "none", "label": "0", "size": 17},
+  {"type": "box", "x": 628, "y": 150, "w": 348, "h": 50, "kind": "master", "label": {"en": "high-pass: the bottom goes", "uk": "зрізає низ", "ru": "срезает низ"}, "sub": "+10: 65 Hz,  +20: 220 Hz", "size": 17},
+  {"type": "box", "x": 230, "y": 264, "w": 370, "h": 50, "kind": "fx", "label": "HALL AMOUNT", "sub": {"en": "up to +65", "uk": "до +65", "ru": "до +65"}, "size": 17},
+  {"type": "box", "x": 606, "y": 264, "w": 370, "h": 50, "kind": "fx", "label": "ECHO AMOUNT", "sub": {"en": "up to +45", "uk": "до +45", "ru": "до +45"}, "size": 17},
+  {"type": "box", "x": 230, "y": 378, "w": 370, "h": 50, "kind": "master", "label": "DRIVE (MASTER)", "sub": {"en": "up to +85", "uk": "до +85", "ru": "до +85"}, "size": 17},
+  {"type": "box", "x": 606, "y": 378, "w": 370, "h": 50, "kind": "master", "label": "WARMTH (MASTER)", "sub": {"en": "up to +40", "uk": "до +40", "ru": "до +40"}, "size": 17}
+ ],
+ "texts": [
+  {"x": 104, "y": 52, "text": "CUT", "bold": true, "size": 19},
+  {"x": 104, "y": 74, "text": "K1"},
+  {"x": 104, "y": 166, "text": "FILTER", "bold": true, "size": 19},
+  {"x": 104, "y": 188, "text": "K2"},
+  {"x": 104, "y": 280, "text": "SPACE", "bold": true, "size": 19},
+  {"x": 104, "y": 302, "text": "K3"},
+  {"x": 104, "y": 394, "text": "HEAT", "bold": true, "size": 19},
+  {"x": 104, "y": 416, "text": "K4"},
+  {"x": 230, "y": 106, "text": {"en": "How finely the held effect cuts. At rest it stands at 50.", "uk": "Наскільки дрібно ріже затиснутий ефект. У спокої стоїть на 50.", "ru": "Насколько мелко режет зажатый эффект. В покое стоит на 50."}},
+  {"x": 230, "y": 220, "text": {"en": "On the whole mix, last in the chain. USB 1–2 hears it, USB 3–10 does not.", "uk": "На весь мікс, останній у ланцюзі. USB 1–2 його чує, USB 3–10 ні.", "ru": "На весь микс, последний в цепи. USB 1–2 его слышит, USB 3–10 нет."}},
+  {"x": 230, "y": 334, "text": {"en": "Added to the FX pages. Only a track with some SEND walks into the hall.", "uk": "Додається до сторінок FX. До залу заходить лише доріжка, що має SEND.", "ru": "Прибавляется к страницам FX. В зал входит только дорожка, у которой есть SEND."}},
+  {"x": 230, "y": 448, "text": {"en": "Added to the MASTER page. With MIX at 0 there the knob is silent.", "uk": "Додається до сторінки MASTER. Коли там MIX 0, ручка мовчить.", "ru": "Прибавляется к странице MASTER. Когда там MIX 0, ручка молчит."}},
+  {"x": 14, "y": 492, "text": {"en": "The knobs keep working after you leave LIVE. OCT+ puts all four at rest; nothing of theirs is written into the song.", "uk": "Ручки діють і після виходу з LIVE. OCT+ повертає всі чотири в спокій; у пісню від них нічого не записується.", "ru": "Ручки действуют и после выхода из LIVE. OCT+ возвращает все четыре в покой; в песню от них ничего не записывается."}}
+ ],
+ "legend": true
+}

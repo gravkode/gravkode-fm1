@@ -48,12 +48,13 @@ print("readme-playing.png, readme-pages.png")
 
 icons = sorted(HERE.glob("icon-*.png"))   # tests/icon_sheet.txt's: each engine's splash, a moment after a note
 if icons:
-    # (0.28) a poster: each engine's icon at its biggest and its name, six across, as the engines' poster has them
-    tiles = [Image.open(p).convert("RGB").crop((44, 58, 196, 150)) for p in icons]
+    # (0.28) a poster: each engine's icon at its biggest and its name; the 21 synth engines seven across, the drums a row
+    # of their own (1.14)
+    tiles = [Image.open(p).convert("RGB").crop((50, 58, 190, 150)) for p in icons]
     tw, th = tiles[0].size
-    sheet = Image.new("RGB", (6 * tw + 5 * GAP, 5 * th + 4 * GAP), BACK)
+    sheet = Image.new("RGB", (7 * tw + 6 * GAP, 4 * th + 3 * GAP), BACK)
     for i, im in enumerate(tiles):
-        sheet.paste(im, ((i % 6) * (tw + GAP), (i // 6) * (th + GAP)))
+        sheet.paste(im, ((i % 7) * (tw + GAP) + (i > 20) * (tw + GAP) // 2, (i // 7) * (th + GAP)))
     sheet.save(HERE / "readme-icons.png", optimize=True)
     for p in icons:
         p.unlink()

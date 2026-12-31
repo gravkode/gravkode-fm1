@@ -8,7 +8,7 @@ The FM-1 is a sound card as well. Plug in the cable and the computer finds a dev
 
 | Channel | What is in it | In the DAW |
 | --- | --- | --- |
-| 1–2 | The finished mix: with the effect, `MASTER`, `GLUE`, `EQ` and the DJ filter of the `LIVE` page | stereo |
+| 1–2 | The finished mix: with the effect, `MASTER`, `GLUE`, `EQ` and the effects and the filter of `LIVE` | stereo |
 | 3, 4, 5, 6 | [[S1]], [[S2]], [[S3]], [[S4]] | mono |
 | 7, 8, 9, 10 | [[D1]], [[D2]], [[D3]], [[D4]] | mono |
 

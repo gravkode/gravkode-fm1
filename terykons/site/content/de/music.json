@@ -165,14 +165,14 @@
     "i80": "`INDEX` 80"
    }
   },
-  "morph": {
-   "h": "Der Morph in LIVE",
-   "t": "Das fertige Set zu ACID TECHNO: Szene A, Szene B und acht Takte Weg dazwischen. Es bewegt sich ein einziger Regler.",
-   "to": "live#morph",
+  "live": {
+   "h": "LIVE von Hand",
+   "t": "Dieselben vier Takte ACID TECHNO, auf LIVE gespielt. Im Pattern ist keine Note geändert.",
+   "to": "live#drop",
    "sides": {
-    "a": "Szene A",
-    "b": "Szene B",
-    "ride": "Die Fahrt A → B"
+    "plain": "Wie geschrieben",
+    "cuts": "Mit Cuts und Loops",
+    "break": "Break und Drop, acht Takte"
    }
   },
   "song": {

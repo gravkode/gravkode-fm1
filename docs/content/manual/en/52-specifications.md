@@ -10,9 +10,9 @@ The figures come from the firmware's code and from measurements on a first-batch
 | --- | --- |
 | Tracks | 8: S1–S4 synths, D1–D4 drums |
 | Voices | 4 for the synths together, 1 for each drum |
-| Engines | 24 on the synth tracks |
+| Engines | 21 on the synth tracks |
 | Drum models | 6: `KICK`, `SYN KICK`, `SNARE`, `SYN SNARE`, `HI-HAT`, `RING HAT` |
-| Factory sounds | 216, of them 168 in the synths' list |
+| Factory sounds | 195: 147 for the synths, 48 for the drums |
 | Sounds of your own | 64 |
 | Patterns | 16 |
 | Steps | up to 64 a track, up to 4 notes a step |
@@ -22,7 +22,7 @@ The figures come from the firmware's code and from measurements on a first-batch
 | Swing | 50–75 %, each track's own |
 | Tempo | 30–300 BPM |
 | Song | 64 rows, repeats 1–32, mutes for each row |
-| LIVE | 2 scenes of 63 parameters, 4 macros with 4 targets each, 4 mute groups |
+| LIVE | 8 effects under the keys, 4 knobs for the whole mix, mutes and solos |
 | Undo | 1 step, until switch-off |
 
 ## Audio {#spec-audio}

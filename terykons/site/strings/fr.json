@@ -34,7 +34,7 @@
  "navs": {
   "features": "Ce que fait un FM-1 avec Terykons",
   "engines": "{n_synth} pour les synthés, {n_drum} pour la batterie",
-  "live": "Morphing, macros, groupes de mute",
+  "live": "Mutes, découpes, boucles, quatre potards",
   "song": "Un morceau fait de patterns",
   "link": "Un même tempo avec Live et le téléphone",
   "usb": "Dix canaux vers la DAW",

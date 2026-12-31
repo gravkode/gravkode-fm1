@@ -252,13 +252,13 @@
    "message": "note on, note off",
    "bytes": "9n, 8n",
    "when": "the keys and the sequencer, on the track's channel; an arp's notes as it plays them",
-   "source": ["terykons/app/keys.c:547", "terykons/app/render.c:54"]
+   "source": ["terykons/app/keys.c:543", "terykons/app/render.c:54"]
   },
   {
    "message": "polyphonic pressure",
    "bytes": "An",
    "when": "a key held and pressed harder",
-   "source": "terykons/app/keys.c:624"
+   "source": "terykons/app/keys.c:622"
   },
   {
    "message": "clock, start, stop",
@@ -270,7 +270,7 @@
  "never_sent": ["control changes", "pitch bend", "program change", "channel pressure", "song position"],
  "out_ports": {
   "to": ["USB", "Bluetooth"],
-  "source": "terykons/app/state.c:54"
+  "source": "terykons/app/state.c:39"
  },
  "settings": {
   "CLOCK": ["OFF", "IN", "OUT", "IN+OUT"],
@@ -281,7 +281,7 @@
    "id": "F0 7D 47 44",
    "port": "USB",
    "does": "DEBUG's figures, read only",
-   "source": "terykons/app/frame.c:154"
+   "source": "terykons/app/frame.c:133"
   },
   {
    "id": "F0 7D 53 52",

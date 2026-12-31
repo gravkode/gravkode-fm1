@@ -13,7 +13,7 @@
    {"to": "midi", "h": "MIDI Bluetooth", "t": "toca sin cable"},
    {"to": "link#router", "h": "Wi-Fi", "t": "tu router o su propia red"},
    {"to": "usb", "h": "Audio USB", "t": "10 canales hacia el DAW"},
-   {"to": "live", "h": "LIVE", "t": "escenas, morph y macros"},
+   {"to": "live", "h": "LIVE", "t": "mutes, cortes y bucles"},
    {"to": "song", "h": "Song Mode", "t": "hasta 64 filas"},
    {"to": "engines", "h": "{n_engines} motores", "t": "FM, cuerdas, granos, voz"},
    {"to": "sequencer", "h": "Secuenciador", "t": "64 pasos, locks, ratchets"},
@@ -37,9 +37,9 @@
   "b": "Cómo suena un paso", "a1": "La rejilla de pasos de ocho pistas en la pantalla del FM-1", "a2": "Un paso con valores propios en la página OSC"
  },
  "live": {
-  "h": "LIVE: toda la mezcla en cuatro mandos",
-  "t": "Captura las escenas A y B, y la vagoneta lleva el sonido de una a otra.",
-  "t2": "Al lado: filtro, espacio y calor, hasta cuatro asignaciones tuyas en cada mando y cuatro grupos de mute en las teclas.",
+  "h": "LIVE: toda la mezcla en tus manos",
+  "t": "Mantén FX en cualquier página. Las teclas blancas quitan pistas, trocean el ritmo y lo paran como una cinta.",
+  "t2": "Cuatro mandos mueven todo a la vez: lo fino de los cortes, un filtro, el espacio y el calor. Suelta FX y vuelves a donde estabas.",
   "b": "Abrir LIVE"
  },
  "song": {
@@ -63,7 +63,7 @@
   "list": [
    {"s": "seq", "t": "HOME: la mina, y sus montículos crecen con las notas de las pistas"}, {"s": "filter", "t": "El filtro dibuja su curva"}, {"s": "mixer", "t": "El mezclador muestra niveles y picos"}, {"s": "glue", "t": "GLUE: un compresor para toda la mezcla"},
    {"s": "eq", "t": "EQ de tres bandas"}, {"s": "fx-hall", "t": "HALL es un lago subterráneo"}, {"s": "browser", "t": "El buscador de sonidos"}, {"s": "seq-notes", "t": "Las notas de una pista"},
-   {"s": "master", "t": "MASTER: el minero y su lámpara"}, {"s": "random", "t": "RANDOM varía las notas tanto como lo gires"}, {"s": "show", "t": "Un espectáculo que sigue la música"}, {"s": "theme", "t": "El color de la pantalla, a tu gusto"}
+   {"s": "master", "t": "MASTER: el minero y su lámpara"}, {"s": "random", "t": "RANDOM varía las notas tanto como lo gires"}, {"s": "live-loop", "t": "LIVE trocea toda la mezcla"}, {"s": "theme", "t": "El color de la pantalla, a tu gusto"}
   ]
  },
  "visuals": {"h": "Y una pantalla tan grande como una pared", "t": "Los visuales dibujan lo que toca el FM-1: escombreras, una mina y polvo de carbón. Bastan un navegador y el mismo cable USB; luego, al proyector.", "b": "Abrir los visuales"},

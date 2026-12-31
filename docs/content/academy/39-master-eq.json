@@ -13,7 +13,7 @@
   },
   {
    "id": "drums",
-   "do": ["B5 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +5 = PRESET C LYMAN", "W1 W5 W9 W13 = STEP 13 C2", "B6 = D2 SNARE", "PRESET +5 = PRESET C YALTA", "W5 W13 = STEP 13 G3", "B7 = D3 HI-HAT", "PRESET +5 = PRESET C SPIRNE", "W3 W7 W11 W15 = STEP 15 C4", "SEL = PAGE MIXER, 1 OF 5", "K1 -35 = VOL D3 65", "SELECT -1 = D2 SNARE", "K1 -34 = VOL D2 66", "SELECT -3 = S3 SWARM", "K1 -10 = VOL S3 90"]
+   "do": ["B5 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +5 = PRESET C LYMAN", "W1 W5 W9 W13 = STEP 13 C2", "B6 = D2 SNARE", "PRESET +5 = PRESET C YALTA", "W5 W13 = STEP 13 G3", "B7 = D3 HI-HAT", "PRESET +3 = PRESET C SPIRNE", "W3 W7 W11 W15 = STEP 15 C4", "SEL = PAGE MIXER, 1 OF 5", "K1 -35 = VOL D3 65", "SELECT -1 = D2 SNARE", "K1 -34 = VOL D2 66", "SELECT -3 = S3 SWARM", "K1 -10 = VOL S3 90"]
   },
   {"id": "ear", "do": ["[FX] SELECT +3 = PAGE MASTER, 4 OF 6", "K1 +50 = DRIVE 50", "K4 +20 = GAIN +10 DB", "PLAY = PLAY", "wait 4 bars"]},
   {"id": "find", "do": ["FX = PAGE GLUE, 5 OF 6", "FX = PAGE EQ, 6 OF 6", "K2 +24 = MID +12 DB", "K4 -50 = MID FREQ 200 HZ", "wait 2 bars", "K4 +20 = MID FREQ 380 HZ", "wait 2 bars", "shot", "K4 +50 = MID FREQ 1.9 KHZ", "wait 2 bars"]},

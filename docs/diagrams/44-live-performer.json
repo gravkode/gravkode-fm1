@@ -12,9 +12,9 @@
   {"id": "sp", "x": 838, "y": 28, "w": 84, "h": 86, "kind": "audio", "label": {"en": "Mixer and PA", "uk": "Пульт і колонки", "ru": "Пульт и колонки"}, "shape": "speaker"},
   {"id": "pc", "x": 805, "y": 216, "w": 150, "h": 104, "kind": "audio", "label": {"en": "Computer records", "uk": "Комп’ютер пише", "ru": "Компьютер пишет"}, "shape": "computer"},
   {"id": "h0", "x": 26, "y": 430, "w": 182, "h": 78, "kind": "seq", "label": {"en": "Patterns", "uk": "Патерни", "ru": "Паттерны"}, "sub": {"en": "HOME held + white key", "uk": "затиснута HOME + біла клавіша", "ru": "зажатая HOME + белая клавиша"}},
-  {"id": "h1", "x": 217, "y": 430, "w": 182, "h": 78, "kind": "seq", "label": {"en": "Mute groups", "uk": "Групи м’ютів", "ru": "Группы мьютов"}, "sub": {"en": "LIVE, white keys 5–8", "uk": "LIVE, білі клавіші 5–8", "ru": "LIVE, белые клавиши 5–8"}},
-  {"id": "h2", "x": 408, "y": 430, "w": 182, "h": 78, "kind": "mod", "label": {"en": "Scenes", "uk": "Сцени", "ru": "Сцены"}, "sub": {"en": "LIVE, white 1 and 2, K1", "uk": "LIVE, білі 1 і 2, K1", "ru": "LIVE, белые 1 и 2, K1"}},
-  {"id": "h3", "x": 599, "y": 430, "w": 182, "h": 78, "kind": "mod", "label": {"en": "Macros", "uk": "Макроси", "ru": "Макросы"}, "sub": "LIVE, K2, K3, K4"},
+  {"id": "h1", "x": 217, "y": 430, "w": 182, "h": 78, "kind": "seq", "label": {"en": "Tracks out and in", "uk": "Доріжки геть і назад", "ru": "Дорожки прочь и назад"}, "sub": {"en": "LIVE, white keys 1–8", "uk": "LIVE, білі клавіші 1–8", "ru": "LIVE, белые клавиши 1–8"}},
+  {"id": "h2", "x": 408, "y": 430, "w": 182, "h": 78, "kind": "fx", "label": {"en": "Cuts and loops", "uk": "Нарізка й петлі", "ru": "Нарезка и петли"}, "sub": {"en": "LIVE, white keys 9–16", "uk": "LIVE, білі клавіші 9–16", "ru": "LIVE, белые клавиши 9–16"}},
+  {"id": "h3", "x": 599, "y": 430, "w": 182, "h": 78, "kind": "mod", "label": {"en": "Filter, space, heat", "uk": "Фільтр, простір, жар", "ru": "Фильтр, простор, жар"}, "sub": "LIVE, K2, K3, K4"},
   {"id": "h4", "x": 790, "y": 430, "w": 182, "h": 78, "kind": "seq", "label": "FILL", "sub": {"en": "SEL held", "uk": "затиснута SEL", "ru": "зажатая SEL"}}
  ],
  "edges": [

@@ -88,5 +88,5 @@ A step keeps what you heard. Hold it and turn [[K1]]: `NOTE` walks along the sca
 - `ROOT`, `SCALE` and `CHORD` are settings of the FM-1, not of a pattern or a preset. They stay when you switch it off.
 - The three engines with one voice take the nearest of [their own chords](#engines-chords). A diminished one and a major with a minor seventh are not among them: you hear something close.
 - What comes in over MIDI plays as it is, with no scale and no chord. Out go the notes of your chord; from those three engines, only its first.
-- On `LIVE` the white keys are scenes and mutes. While a scale is on, no key plays notes there.
+- On `LIVE` the keys are mutes, solos and effects. They play no notes there.
 :::

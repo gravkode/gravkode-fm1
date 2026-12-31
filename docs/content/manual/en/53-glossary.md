@@ -22,6 +22,7 @@ The words this book uses, in alphabetical order, each explained far enough to go
 | **Chord** | Several notes at once, three or four as a rule. `CHORD` on the `KEYS` page gives one to each key. |
 | **Compressor** | Turns the loud moments down a little, so everything sits closer together. On the FM-1 it is `GLUE`. |
 | **Condition** | A rule for when a step plays: one time round in four, half the time, only in a fill. `COND`. |
+| **Cut** | The beat chopped into short pieces, some of them repeated or backwards. Four patterns of cuts are on [LIVE](#live-effects). |
 | **Cutoff** | The place where a filter starts to take away. `CUTOFF`. |
 | **DAW** | A program for recording and arranging music: Ableton Live, Logic, Reaper, Bitwig. |
 | **Decay** | The time a note takes to fall from its loudest to the sustain level. `DECAY`. |
@@ -31,7 +32,7 @@ The words this book uses, in alphabetical order, each explained far enough to go
 | **Drive** | A sound pushed until it bends: harmonics appear and it growls. `DRIVE`. |
 | **Echo** | Repeats of a sound at even intervals. The `ECHO` page. |
 | **Encoder** | A knob that turns for ever and counts clicks. All the FM-1's knobs are encoders but [[MASTER]]. |
-| **Engine** | The way a track makes its sound. There are 24, and [[ALGORITHM]] picks one. |
+| **Engine** | The way a track makes its sound. There are 21 for synths and 6 for drums, and [[ALGORITHM]] picks one. |
 | **Envelope** | The curve a sound is born, lives and dies by. It can drive the level, the filter, the pitch. |
 | **Euclidean rhythm** | So many hits spread as evenly as they go over so many steps: 3 over 8, 5 over 16. The `EUCLID` page. |
 | **Equaliser** | Makes the lows, the middle or the highs louder or quieter. The `EQ` page works on the whole mix. |
@@ -51,16 +52,14 @@ The words this book uses, in alphabetical order, each explained far enough to go
 | **LFO** | A slow oscillator you do not hear itself. It moves a knob for you: vibrato, a filter that breathes. |
 | **Limiter** | The last guard before the output: it keeps the level under the ceiling. |
 | **Lock** | A knob's own value on one step. The step passes and the knob is back. |
-| **Macro** | One knob that moves several others, each by its own depth. |
+| **Loop** | A short piece going round. In LIVE it is an eighth or a sixteenth from the moment you press the key, for as long as you hold it. |
 | **Master** | The last processing, on the whole mix together. Also the [[MASTER]] knob, the speaker's volume. |
 | **Microtiming** | Moving a step a little ahead of the grid or behind it. `MICRO`, up to half a sixteenth. |
 | **MIDI** | The language instruments use for notes, knob moves and tempo. It carries no sound, only instructions. |
 | **Modulation** | Any movement of a parameter without a hand on it: by an LFO, an envelope, pressure, a lock. |
 | **Modulator** | In FM, an operator you do not hear itself: it changes the carrier's timbre. |
 | **Mono and stereo** | Mono is the same in both ears, stereo differs, so it has width. Bass and kick stay mono. |
-| **Morph** | A smooth passage of every knob from scene A to scene B. |
 | **Mute** | A track silenced for now. Its steps go on, without sound. |
-| **MUTE group** | One of four stored sets of mutes in LIVE. One key leaves the beat alone, or the tune. |
 | **Noise** | Every frequency at once. Hats, wind and breath are made of it. |
 | **Octave** | Twelve semitones. An octave up is twice the frequency. |
 | **Operator** | An oscillator with an envelope of its own, the brick FM is built of. The `6-OP FM` engine has six. |
@@ -84,7 +83,6 @@ The words this book uses, in alphabetical order, each explained far enough to go
 | **Sample rate** | How many times a second the sound is measured. The FM-1 works at 44.1 kHz. |
 | **Saturation** | Gentle drive, as on tape or a valve: warmer and denser. |
 | **Scale** | The notes a piece keeps to, in order: seven in the major and the minor, five in a pentatonic. `SCALE` on the `KEYS` page lays them on the white keys. |
-| **Scene** | A snapshot of the sound, mix and effect knobs in LIVE. There are two, A and B. |
 | **Semitone** | The smallest move on a keyboard, from one key to the next. |
 | **Send** | How much of its sound a track gives to the effect. `SEND`. |
 | **Sequencer** | The part of an instrument that remembers notes and plays them in time. |
@@ -99,6 +97,7 @@ The words this book uses, in alphabetical order, each explained far enough to go
 | **Sustain** | The level a note rests at while the key is held. `SUSTAIN`. |
 | **Swing** | Every second sixteenth comes late. 50 % is straight, 58 % already dances, 66 % is a triplet. |
 | **SysEx** | MIDI messages of a maker's own. Firmware and files travel in them. |
+| **Tape stop** | The music slows down and sinks, as when a tape machine is switched off. In LIVE it is white key 16. |
 | **Threshold** | The level at which a compressor or a sidechain starts to work. `THRESH`. |
 | **Timbre** | The colour of a sound: what makes two notes of the same pitch and loudness differ. |
 | **Tonic** | The first note of a scale, the one a tune wants to come home to. `ROOT` on the `KEYS` page. |

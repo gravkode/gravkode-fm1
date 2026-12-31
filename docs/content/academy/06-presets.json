@@ -11,12 +11,12 @@
    "id": "banks",
    "do": ["PLAY = PLAY", "SELECT +3 = S4 PHASE DIST", "PRESET -2 = PRESET C SYDOROVE", "wait 2 bars", "PRESET +1 = PRESET W SYDOROVE", "wait 2 bars", "PRESET +1 = PRESET I SYDOROVE", "wait 2 bars"]
   },
-  {"id": "cancel", "do": ["PRESET -4 = PRESET KURAKHOVE", "wait 1 bars", "shot", "OCT- = PRESET CANCEL"]},
+  {"id": "cancel", "do": ["PRESET -4 = PRESET KURAKHOVE", "wait 1 bars", "shot", "[HOME] SEQ = UNDO S4 SOUND"]},
   {"id": "change", "do": ["EDIT = PAGE OSC, 1 OF 8", "K1 -25 = AMOUNT 40", "K2 -30 = ASYMMETRY 31", "shot"]},
   {"id": "own", "do": ["PLAY = STOP", "[SAVE] SELECT +3 W1 = PRESET SAVED"]},
   {
    "id": "undo",
-   "do": ["PLAY = PLAY", "PRESET -1 = PRESET I SYDOROVE", "wait 1 bars", "shot", "[HOME] SEQ = UNDO S4 SOUND", "wait 1 bars", "[HOME] SEQ = REDO S4 SOUND", "wait 1 bars", "[HOME] SEQ = UNDO S4 SOUND"]
+   "do": ["PLAY = PLAY", "PRESET +1", "OCT+ = PRESET SHAKHTARSK", "OCT+ = PRESET INIT", "PRESET +13 = PRESET I SYDOROVE", "wait 1 bars", "shot", "[HOME] SEQ = UNDO S4 SOUND", "wait 1 bars", "[HOME] SEQ = REDO S4 SOUND", "wait 1 bars", "[HOME] SEQ = UNDO S4 SOUND"]
   },
   {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
  ],
@@ -28,24 +28,24 @@
  "tries": [
   {
    "after": "change",
-   "do": ["[HOME] SEQ = UNDO NOTHING", "[SAVE] SELECT +1 = PRESET NOT SAVED", "[SAVE] SELECT +3 W2 = PRESET QUEUED STOP TO SAVE", "PLAY = STOP"]
+   "do": ["[HOME] SEQ = REDO S4 SOUND", "[HOME] SEQ = UNDO S4 SOUND", "[SAVE] SELECT +1 = PRESET NOT SAVED", "[SAVE] SELECT +3 W2 = PRESET QUEUED STOP TO SAVE", "PLAY = STOP"]
   },
-  {"after": "own", "do": ["PRESET -1 = PRESET I SYDOROVE", "PRESET +1 = PRESET BAKHMUT"]},
-  {"after": "banks", "do": ["PRESET -7 = PRESET I MAIORSK"]}
+  {"after": "own", "do": ["PRESET +1", "OCT+ = PRESET SHAKHTARSK", "OCT+ = PRESET INIT", "PRESET +13 = PRESET I SYDOROVE", "OCT- = PRESET SHAKHTARSK", "OCT- = PRESET BAKHMUT"]},
+  {"after": "banks", "do": ["PRESET -7 = PRESET I BUNHE"]}
  ],
  "text": {
   "uk": {
    "title": "Робота з пресетами",
    "short": "Чотири банки, скасування одним рухом і власний звук із власною назвою.",
    "goal": "Вибирати звук у міксі, а не окремо, повертатися до попереднього і зберегти свій.",
-   "lead": "Пресет це звук, який хтось уже накрутив за тебе. У FM-1 їх 216, і назви в них з карти Донеччини. Добрий спосіб учитися синтезу: взяти готовий звук, змінити дві ручки й почути, що сталося.",
+   "lead": "Пресет це звук, який хтось уже накрутив за тебе. У FM-1 їх 195, і назви в них з карти Донеччини. Добрий спосіб учитися синтезу: взяти готовий звук, змінити дві ручки й почути, що сталося.",
    "result": "Мелодія тепер грає твоїм звуком: він трохи м'якший за заводський, має назву й лежить у твоїй комірці. Патерн звучить далі так само щільно.",
    "steps": {
     "banks": {
      "h": "Той самий звук у трьох банках",
      "t": "Увімкни патерн і гортай пресети мелодії під нього. `C` це клубний банк, `W` теплий, `I` індустріальний. Послухай кожен по два такти й зверни увагу, як він сидить поряд із басом."
     },
-    "cancel": {"h": "Передумав", "t": "Поки список відкритий, [[OCT-]] повертає звук, з якого ти почав. Гортай сміливо: список сам закриється за три секунди."},
+    "cancel": {"h": "Передумав", "t": "[[HOME+SEQ]] повертає звук, з якого ти почав, і працює навіть тоді, коли список уже закрився. Гортай сміливо: список сам зникне за три секунди."},
     "change": {
      "h": "Дві ручки",
      "t": "`AMOUNT` робить тембр яснішим або темнішим, `ASYMMETRY` змінює форму хвилі. Поверни обидві ліворуч: пила стає круглішою. Зірочка біля назви каже, що звук уже не заводський."
@@ -57,7 +57,7 @@
     },
     "undo": {
      "h": "Порівняй із заводським",
-     "t": "Твій звук стоїть у списку після заводських. Клацни назад і послухай `I SYDOROVE`, тоді [[HOME+SEQ]]: `UNDO` повертає твій, ще раз [[HOME+SEQ]] знову заводський. Закінчи на своєму."
+     "t": "Список ділить звуки за видами. Твій стоїть у виді `MINE`, заводський у `LEAD`. Поверни [[PRESET]], двічі натисни [[OCT+]] і дійди до `I SYDOROVE`. Тоді [[HOME+SEQ]]: `UNDO` повертає твій, ще раз [[HOME+SEQ]] знову заводський. Закінчи на своєму."
     },
     "save": {"h": "Збережи все", "t": "Пресет уже в пам'яті, а [[SAVE]] запише патерн і те, що він грає цим звуком."}
    },
@@ -69,7 +69,7 @@
    "title": "Working with presets",
    "short": "Four banks, undo in one move and a sound of your own with a name of its own.",
    "goal": "Choose a sound inside the mix instead of by itself, go back to the last one and save your own.",
-   "lead": "A preset is a sound someone has already dialled in for you. The FM-1 has 216 of them, named after places in the Donetsk region. A good way to learn synthesis: take a finished sound, move two knobs and hear what happened.",
+   "lead": "A preset is a sound someone has already dialled in for you. The FM-1 has 195 of them, named after places in the Donetsk region. A good way to learn synthesis: take a finished sound, move two knobs and hear what happened.",
    "result": "The melody now plays with your sound: a little rounder than the factory one, with a name, in a slot of yours. The pattern is as dense as before.",
    "steps": {
     "banks": {
@@ -78,7 +78,7 @@
     },
     "cancel": {
      "h": "Changed your mind",
-     "t": "While the list is open, [[OCT-]] brings back the sound you started from. Browse without fear: the list closes by itself after three seconds."
+     "t": "[[HOME+SEQ]] brings back the sound you started from, even after the list has closed. Browse without fear: the list goes away by itself after three seconds."
     },
     "change": {
      "h": "Two knobs",
@@ -91,7 +91,7 @@
     },
     "undo": {
      "h": "Against the factory one",
-     "t": "Your sound stands in the list after the factory's. Click back and hear `I SYDOROVE`, then [[HOME+SEQ]]: `UNDO` brings yours back, [[HOME+SEQ]] again the factory one. End on yours."
+     "t": "The list sorts sounds by kind. Yours stands in `MINE`, the factory one in `LEAD`. Turn [[PRESET]], press [[OCT+]] twice and go on to `I SYDOROVE`. Then [[HOME+SEQ]]: `UNDO` brings yours back, [[HOME+SEQ]] again the factory one. End on yours."
     },
     "save": {"h": "Save everything", "t": "The preset is in memory already; [[SAVE]] writes the pattern and the fact that it plays with this sound."}
    },
@@ -103,14 +103,14 @@
    "title": "Работа с пресетами",
    "short": "Четыре банка, отмена одним движением и свой звук со своим названием.",
    "goal": "Выбирать звук в миксе, а не отдельно, возвращаться к предыдущему и сохранить свой.",
-   "lead": "Пресет это звук, который кто-то уже накрутил за тебя. В FM-1 их 216, и названия у них с карты Донетчины. Хороший способ учиться синтезу: взять готовый звук, изменить две ручки и услышать, что случилось.",
+   "lead": "Пресет это звук, который кто-то уже накрутил за тебя. В FM-1 их 195, и названия у них с карты Донетчины. Хороший способ учиться синтезу: взять готовый звук, изменить две ручки и услышать, что случилось.",
    "result": "Мелодия теперь играет твоим звуком: он чуть мягче заводского, у него есть имя и твоя ячейка. Паттерн звучит так же плотно.",
    "steps": {
     "banks": {
      "h": "Один звук в трёх банках",
      "t": "Включи паттерн и листай пресеты мелодии под него. `C` это клубный банк, `W` тёплый, `I` индустриальный. Послушай каждый по два такта и обрати внимание, как он сидит рядом с басом."
     },
-    "cancel": {"h": "Передумал", "t": "Пока список открыт, [[OCT-]] возвращает звук, с которого ты начал. Листай смело: список сам закроется через три секунды."},
+    "cancel": {"h": "Передумал", "t": "[[HOME+SEQ]] возвращает звук, с которого ты начал, и работает даже тогда, когда список уже закрылся. Листай смело: список сам исчезнет через три секунды."},
     "change": {
      "h": "Две ручки",
      "t": "`AMOUNT` делает тембр ярче или темнее, `ASYMMETRY` меняет форму волны. Поверни обе влево: пила становится круглее. Звёздочка у названия говорит, что звук уже не заводской."
@@ -122,7 +122,7 @@
     },
     "undo": {
      "h": "Сравни с заводским",
-     "t": "Твой звук стоит в списке после заводских. Щёлкни назад и послушай `I SYDOROVE`, потом [[HOME+SEQ]]: `UNDO` возвращает твой, ещё раз [[HOME+SEQ]] снова заводской. Закончи на своём."
+     "t": "Список делит звуки по видам. Твой стоит в виде `MINE`, заводской в `LEAD`. Поверни [[PRESET]], дважды нажми [[OCT+]] и дойди до `I SYDOROVE`. Потом [[HOME+SEQ]]: `UNDO` возвращает твой, ещё раз [[HOME+SEQ]] снова заводской. Закончи на своём."
     },
     "save": {"h": "Сохрани всё", "t": "Пресет уже в памяти, а [[SAVE]] запишет паттерн и то, что он играет этим звуком."}
    },
@@ -134,7 +134,7 @@
    "title": "Trabajar con presets",
    "short": "Cuatro bancos, deshacer en un gesto y un sonido tuyo con su propio nombre.",
    "goal": "Elegir un sonido dentro de la mezcla y no aislado, volver al anterior y guardar el tuyo.",
-   "lead": "Un preset es un sonido que alguien ya ha ajustado por ti. El FM-1 trae 216, con nombres de lugares de la región de Donetsk. Una buena forma de aprender síntesis: coge un sonido hecho, mueve dos mandos y escucha qué ha pasado.",
+   "lead": "Un preset es un sonido que alguien ya ha ajustado por ti. El FM-1 trae 195, con nombres de lugares de la región de Donetsk. Una buena forma de aprender síntesis: coge un sonido hecho, mueve dos mandos y escucha qué ha pasado.",
    "result": "La melodía suena ahora con tu sonido: algo más redondo que el de fábrica, con nombre y en un hueco tuyo. El patrón sigue igual de denso.",
    "steps": {
     "banks": {
@@ -143,7 +143,7 @@
     },
     "cancel": {
      "h": "Has cambiado de idea",
-     "t": "Mientras la lista está abierta, [[OCT-]] devuelve el sonido del que partiste. Curiosea sin miedo: la lista se cierra sola a los tres segundos."
+     "t": "[[HOME+SEQ]] devuelve el sonido del que partiste, incluso cuando la lista ya se ha cerrado. Curiosea sin miedo: la lista desaparece sola a los tres segundos."
     },
     "change": {
      "h": "Dos mandos",
@@ -156,7 +156,7 @@
     },
     "undo": {
      "h": "Frente al de fábrica",
-     "t": "Tu sonido está en la lista después de los de fábrica. Un clic atrás y oyes `I SYDOROVE`; luego [[HOME+SEQ]]: `UNDO` trae el tuyo, y otra vez [[HOME+SEQ]] vuelve al de fábrica. Termina en el tuyo."
+     "t": "La lista ordena los sonidos por tipos. El tuyo está en `MINE`, el de fábrica en `LEAD`. Gira [[PRESET]], pulsa [[OCT+]] dos veces y sigue hasta `I SYDOROVE`. Luego [[HOME+SEQ]]: `UNDO` trae el tuyo, y otra vez [[HOME+SEQ]] vuelve al de fábrica. Termina en el tuyo."
     },
     "save": {"h": "Guárdalo todo", "t": "El preset ya está en la memoria; [[SAVE]] escribe el patrón y que suena con este sonido."}
    },
@@ -168,14 +168,14 @@
    "title": "Travailler avec les presets",
    "short": "Quatre banques, une annulation d'un seul geste et un son à toi, avec son propre nom.",
    "goal": "Choisir un son dans le mix et pas tout seul, revenir au précédent et enregistrer le tien.",
-   "lead": "Un preset, c'est un son que quelqu'un a déjà réglé pour toi. Le FM-1 en a 216, qui portent des noms de lieux de la région de Donetsk. Une bonne façon d'apprendre la synthèse : prends un son fini, bouge deux potards et écoute ce qui s'est passé.",
+   "lead": "Un preset, c'est un son que quelqu'un a déjà réglé pour toi. Le FM-1 en a 195, qui portent des noms de lieux de la région de Donetsk. Une bonne façon d'apprendre la synthèse : prends un son fini, bouge deux potards et écoute ce qui s'est passé.",
    "result": "La mélodie joue maintenant avec ton son : un peu plus rond que celui d'usine, avec un nom et une place à toi. Le pattern est aussi dense qu'avant.",
    "steps": {
     "banks": {
      "h": "Un même son dans trois banques",
      "t": "Lance le pattern et fais défiler par-dessus les presets de la mélodie. `C` est la banque club, `W` la chaude, `I` l'industrielle. Donne deux mesures à chacun et écoute comment il s'entend avec la basse."
     },
-    "cancel": {"h": "Tu as changé d'avis", "t": "Tant que la liste est ouverte, [[OCT-]] ramène le son d'où tu es parti. Fouille sans crainte : la liste se ferme toute seule au bout de trois secondes."},
+    "cancel": {"h": "Tu as changé d'avis", "t": "[[HOME+SEQ]] ramène le son d'où tu es parti, même quand la liste s'est déjà refermée. Fouille sans crainte : la liste disparaît toute seule au bout de trois secondes."},
     "change": {
      "h": "Deux potards",
      "t": "`AMOUNT` éclaircit ou assombrit le timbre, `ASYMMETRY` tord la forme de l'onde. Tourne les deux à gauche et la scie s'arrondit. L'astérisque à côté du nom dit que le son n'est plus celui d'usine."
@@ -187,7 +187,7 @@
     },
     "undo": {
      "h": "Face à celui d'usine",
-     "t": "Ton son est dans la liste, après ceux d'usine. Un cran en arrière et tu entends `I SYDOROVE`, puis [[HOME+SEQ]] : `UNDO` ramène le tien, [[HOME+SEQ]] encore une fois ramène celui d'usine. Finis sur le tien."
+     "t": "La liste range les sons par familles. Le tien est dans `MINE`, celui d'usine dans `LEAD`. Tourne [[PRESET]], appuie deux fois sur [[OCT+]] et va jusqu'à `I SYDOROVE`. Puis [[HOME+SEQ]] : `UNDO` ramène le tien, [[HOME+SEQ]] encore une fois ramène celui d'usine. Finis sur le tien."
     },
     "save": {"h": "Sauvegarde tout", "t": "Le preset est déjà en mémoire ; [[SAVE]] écrit le pattern, et le fait qu'il joue avec ce son."}
    },
@@ -199,14 +199,14 @@
    "title": "Mit Presets arbeiten",
    "short": "Vier Bänke, ein Undo mit einem Griff und ein eigener Sound mit eigenem Namen.",
    "goal": "Einen Sound im Mix aussuchen statt für sich allein, zum vorigen zurückgehen und den eigenen speichern.",
-   "lead": "Ein Preset ist ein Sound, den schon jemand für dich eingestellt hat. Der FM-1 hat 216 davon, benannt nach Orten in der Region Donezk. So lernst du Synthese gut: Nimm einen fertigen Sound, beweg zwei Regler und hör, was passiert ist.",
+   "lead": "Ein Preset ist ein Sound, den schon jemand für dich eingestellt hat. Der FM-1 hat 195 davon, benannt nach Orten in der Region Donezk. So lernst du Synthese gut: Nimm einen fertigen Sound, beweg zwei Regler und hör, was passiert ist.",
    "result": "Die Melodie spielt jetzt mit deinem Sound: etwas runder als der ab Werk, mit einem Namen und einem eigenen Platz. Das Pattern ist so dicht wie vorher.",
    "steps": {
     "banks": {
      "h": "Ein Sound in drei Bänken",
      "t": "Starte das Pattern und geh dazu die Presets der Melodie durch. `C` ist die Club-Bank, `W` die warme, `I` die Industrial-Bank. Gib jedem zwei Takte und achte darauf, wie es neben dem Bass sitzt."
     },
-    "cancel": {"h": "Anders überlegt", "t": "Solange die Liste offen ist, holt [[OCT-]] den Sound zurück, bei dem du angefangen hast. Stöbere ohne Angst: Nach drei Sekunden schließt sich die Liste von selbst."},
+    "cancel": {"h": "Anders überlegt", "t": "[[HOME+SEQ]] holt den Sound zurück, bei dem du angefangen hast, auch wenn die Liste schon zu ist. Stöbere ohne Angst: Nach drei Sekunden verschwindet die Liste von selbst."},
     "change": {
      "h": "Zwei Regler",
      "t": "`AMOUNT` macht den Klang heller oder dunkler, `ASYMMETRY` verbiegt die Form der Welle. Dreh beide nach links, und die Säge wird runder. Der Stern neben dem Namen sagt, dass der Sound nicht mehr der ab Werk ist."
@@ -218,7 +218,7 @@
     },
     "undo": {
      "h": "Gegen den Werksound",
-     "t": "Dein Sound steht in der Liste hinter denen ab Werk. Klick zurück und hör dir `I SYDOROVE` an, dann [[HOME+SEQ]]: `UNDO` bringt deinen zurück, noch einmal [[HOME+SEQ]] wieder den ab Werk. Hör bei deinem auf."
+     "t": "Die Liste sortiert Sounds nach Art. Deiner steht unter `MINE`, der ab Werk unter `LEAD`. Dreh [[PRESET]], drück zweimal [[OCT+]] und geh weiter bis `I SYDOROVE`. Dann [[HOME+SEQ]]: `UNDO` bringt deinen zurück, noch einmal [[HOME+SEQ]] wieder den ab Werk. Hör bei deinem auf."
     },
     "save": {"h": "Alles speichern", "t": "Das Preset liegt schon im Speicher; [[SAVE]] schreibt das Pattern und dazu, dass es mit diesem Sound spielt."}
    },

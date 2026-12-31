@@ -3,6 +3,18 @@
  * pressed meanwhile brings it at once. FX and HOME (or HOME and SEL) leave it open; HOME goes away from it. */
 #define LIVE_MS 180u                         /* FX held this long: LIVE; let go sooner, untouched: FX's own pages */
 static const char *const perf_names[4] = {"CUT", "FILTER", "SPACE", "HEAT"};
+static const char *const perf_fx_names[CUTS] = {"", "CUT 1", "CUT 2", "CUT 3", "CUT 4", "LOOP 1/8", "LOOP 1/16", "REVERSE", "TAPE STOP"};
+
+static void perf_said(const char *a, const char *b)   /* to a screen reader alone: the page shows it, large */
+{
+    char t[24];
+    if (!ann_on())
+        return;
+    t[0] = 0;
+    text_cat(t, a);
+    text_cat(t, b);
+    ann_say(t, 0, ANN_NOW);
+}
 
 static int live_calls(void) { return ui.page_down == B_FX + 1u; }   /* FX held */
 
@@ -15,7 +27,7 @@ static void live_call(void)
     ui.perf_held = 1;
     ui.patterns_until = ui.tracks_until = ui.splash_until = 0;
     active_page = PAGE_LIVE;
-    ui.redraw = 1;
+    page_said();
 }
 
 static void live_leave(void)                 /* back to the page it was called from (another opened meanwhile: that one) */
@@ -25,6 +37,7 @@ static void live_leave(void)                 /* back to the page it was called f
             sound_activate(ui.sound_page[track_sel]);
         else
             active_page = ui.perf_from;
+        page_said();
     }
     ui.perf_held = 0;
     ui.redraw = 1;
@@ -43,6 +56,7 @@ static void perf_effect(uint32_t fx)         /* CUT_NONE: none */
     if (fx) {
         perf.from = live_pos();
         perf.fx_at = plat_ms();
+        perf_said(perf_fx_names[fx], "");
     }
     perf.fx = (uint8_t)fx;
     ui.redraw = 1;
@@ -91,7 +105,10 @@ static void perf_oct(int32_t e)              /* OCT-: the drums out. OCT+: every
 
 static void perf_turn(uint32_t k, int32_t e)
 {
+    char t[12] = " ";
     perf.knob[k] = (uint8_t)clamp_percent(perf.knob[k] + e);
     perf_publish();
+    int_text((int32_t)perf.knob[k] - (k == 1u ? 50 : 0), t + 1);
+    perf_said(perf_names[k], t);
     ui.redraw = 1;
 }

@@ -3,7 +3,7 @@
  "size": [1000, 1264],
  "groups": [
   {"x": 8, "y": 8, "w": 644, "h": 144, "label": "HOME", "kind": "seq"},
-  {"x": 660, "y": 8, "w": 328, "h": 144, "label": "HOME + SEL", "kind": "mod"},
+  {"x": 660, "y": 8, "w": 328, "h": 144, "label": {"en": "FX held, or HOME + SEL", "uk": "FX затиснуто або HOME + SEL", "ru": "FX зажата или HOME + SEL"}, "kind": "mod"},
   {"x": 8, "y": 158, "w": 802, "h": 144, "label": "SEL", "kind": "audio"},
   {"x": 818, "y": 158, "w": 170, "h": 144, "label": "LFO", "kind": "mod"},
   {"x": 8, "y": 308, "w": 960, "h": 144, "label": "FX", "kind": "fx"},
@@ -21,8 +21,7 @@
   {"type": "card", "x": 176, "y": 40, "w": 150, "label": "TEMPO", "knobs": ["TEMPO", "SWING", "LENGTH", "SPEED"], "kind": "seq"},
   {"type": "card", "x": 334, "y": 40, "w": 150, "label": "PATTERN", "knobs": ["SOUND", "MIXER", "EFFECT", "TEMPO"], "kind": "seq"},
   {"type": "card", "x": 492, "y": 40, "w": 150, "label": "SONG", "knobs": ["PATTERN", "REPEAT", "AT END", "MOVE"], "kind": "seq"},
-  {"type": "card", "x": 670, "y": 40, "w": 150, "label": "LIVE", "knobs": ["MORPH", "FILTER", "SPACE", "HEAT"], "kind": "mod"},
-  {"type": "card", "x": 828, "y": 40, "w": 150, "label": "MAP", "knobs": ["MACRO", "SLOT", "TARGET", "DEPTH"], "kind": "mod"},
+  {"type": "card", "x": 670, "y": 40, "w": 150, "label": "LIVE", "knobs": ["CUT", "FILTER", "SPACE", "HEAT"], "kind": "mod"},
   {"type": "card", "x": 18, "y": 190, "w": 150, "label": "MIXER", "knobs": ["VOL", "SEND", "RETURN", "PAN"], "kind": "audio"},
   {"type": "card", "x": 176, "y": 190, "w": 150, "label": "PAN", "knobs": ["PAN", "WIDTH", null, "VOL"], "kind": "audio"},
   {"type": "card", "x": 334, "y": 190, "w": 150, "label": "FILTER", "knobs": ["FILTER", "RESONANCE", null, "VOL"], "kind": "audio"},
@@ -48,7 +47,7 @@
   {"type": "card", "x": 492, "y": 640, "w": 150, "label": "BT", "knobs": ["BLUETOOTH", null, null, "PAGE"], "kind": "control"},
   {"type": "card", "x": 650, "y": 640, "w": 150, "label": "BT AUDIO", "knobs": ["ON", "PICK", "CONNECT", "PAGE"], "kind": "control"},
   {"type": "card", "x": 808, "y": 640, "w": 150, "label": "LINK", "knobs": ["LINK", "OVER", null, "PAGE"], "kind": "control"},
-  {"type": "card", "x": 18, "y": 790, "w": 150, "label": "SCREEN", "knobs": ["THEME", "SKY", "SHOW", "PAGE"], "kind": "control"},
+  {"type": "card", "x": 18, "y": 790, "w": 150, "label": "SCREEN", "knobs": ["THEME", "SKY", null, "PAGE"], "kind": "control"},
   {"type": "card", "x": 176, "y": 790, "w": 150, "label": "DEMOS", "knobs": ["LOAD", "PICK", "UPDATE", "PAGE"], "kind": "control"},
   {"type": "card", "x": 334, "y": 790, "w": 150, "label": "DEBUG", "knobs": ["CORES", "RESET", "CPU", "PAGE"], "kind": "control"},
   {"type": "card", "x": 512, "y": 790, "w": 150, "label": "SEQ", "knobs": ["TEMPO", "SWING", "LENGTH", "SPEED"], "kind": "seq"},
@@ -68,6 +67,8 @@
   {"type": "card", "x": 828, "y": 1090, "w": 150, "label": "OUTPUT", "knobs": ["LEVEL", "ACCENT", "HOLD", "CLICK"], "kind": "audio"}
  ],
  "texts": [
+  {"x": 834, "y": 64, "text": {"en": "white keys 1–8: tracks out and in", "uk": "білі клавіші 1–8: доріжки геть і назад", "ru": "белые клавиши 1–8: дорожки прочь и назад"}, "room": 148},
+  {"x": 834, "y": 116, "text": {"en": "white keys 9–16: effects while held", "uk": "білі клавіші 9–16: ефекти, доки тримаєш", "ru": "белые клавиши 9–16: эффекты, пока держишь"}, "room": 148},
   {"x": 14, "y": 1222, "text": {"en": "1–4 are K1–K4. The next press of the button is the next page; K4 on GLO’s pages turns them. 6-OP FM has 9 pages, 18 with DEEP.", "uk": "1–4 це K1–K4. Наступне натискання кнопки дає наступну сторінку; на сторінках GLO їх гортає K4. У 6-OP FM 9 сторінок, з DEEP 18.", "ru": "1–4 это K1–K4. Следующее нажатие кнопки даёт следующую страницу; на страницах GLO их листает K4. У 6-OP FM 9 страниц, с DEEP 18."}},
   {"x": 14, "y": 1246, "text": {"en": "EDIT, D1–D4: SHAPE’s K1 is PUNCH on kicks, SNAPPY on snares, NOISE on hats; the first of two names is the kicks’.", "uk": "EDIT, D1–D4: K1 у SHAPE це PUNCH у бочок, SNAPPY у малих, NOISE у хай-хетів; перша з двох назв для бочок.", "ru": "EDIT, D1–D4: K1 в SHAPE это PUNCH у бочек, SNAPPY у малых, NOISE у хай-хэтов; первое из двух названий для бочек."}}
  ],

@@ -34,7 +34,7 @@
  "navs": {
   "features": "Was ein FM-1 mit Terykons kann",
   "engines": "{n_synth} für Synths, {n_drum} für Drums",
-  "live": "Morphing, Makros, Mute-Gruppen",
+  "live": "Mutes, Cuts, Loops, vier Regler",
   "song": "Ein Song aus Patterns",
   "link": "Ein Tempo mit Live und Handy",
   "usb": "Zehn Kanäle in die DAW",

@@ -6,7 +6,7 @@
  "bpm": 132,
  "key": "A minor",
  "from": null,
- "screen_words": ["ALONE", "CONNECTING"],
+ "screen_words": ["ALONE", "CONNECTING", "TECHNO"],
  "steps": [
   {"id": "copy", "do": ["[HOME] W7 = PATTERN 7", "[HOME] W1 = PATTERN 1", "[HOME] OCT- = COPY PATTERN 1", "[HOME] W7 = PATTERN 7", "[HOME] OCT+ OCT+ = PASTE P1 INTO P7"]},
   {"id": "on", "do": ["GLO = PAGE GLO, 1 OF 9", "GLO = PAGE MIDI, 2 OF 9", "GLO = PAGE USB, 3 OF 9", "GLO = PAGE BT, 4 OF 9", "GLO = PAGE BT AUDIO, 5 OF 9", "GLO = PAGE LINK, 6 OF 9", "K1 +1 = LINK ON"]},
@@ -66,8 +66,7 @@
     "sim link_peer play 0, wait 2500 = STOP LINK"
    ]
   },
-  {"after": "save", "do": ["HOME = PAGE HOME, 1 OF 4", "HOME = PAGE TEMPO, 2 OF 4", "HOME = PAGE PATTERN, 3 OF 4", "K4 -1 = TEMPO THE SONG'S"]},
-  {"after": "copy", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "[EDIT] W9 = LIVE SET TECHNO"]}
+  {"after": "save", "do": ["HOME = PAGE HOME, 1 OF 4", "HOME = PAGE TEMPO, 2 OF 4", "HOME = PAGE PATTERN, 3 OF 4", "K4 -1 = TEMPO THE SONG'S"]}
  ],
  "text": {
   "uk": {

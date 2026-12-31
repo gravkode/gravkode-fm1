@@ -53,8 +53,8 @@
   {
    "id": "live",
    "n": "LIVE",
-   "enter": "[[HOME+SEL]]",
-   "t": "1 et 2 sont les scènes, 3 active LIVE, 4 ouvre `MAP`, 5–8 sont les groupes de mute et 9–16 les mutes. Les noires jouent des notes."
+   "enter": "Maintiens [[FX]]",
+   "t": "Les blanches 1–8 coupent les pistes et les noires les mettent en solo. Les blanches 9–16 découpent, bouclent, inversent ou arrêtent le mix tant que tu les maintiens. [[OCT-]] retire la batterie, [[OCT+]] ramène tout."
   },
   {
    "id": "song",
@@ -96,7 +96,7 @@
   },
   "FX": {
    "doc": "effects",
-   "t": "Espace et master : réverbe, écho, saturation, `GLUE` et `EQ`."
+   "t": "Espace et master : réverbe, écho, saturation, `GLUE` et `EQ`. Maintenu, il ouvre LIVE par-dessus n'importe quelle page."
   },
   "SAVE": {
    "doc": "data",
@@ -148,7 +148,7 @@
   },
   "PRESET": {
    "doc": "presets",
-   "t": "La liste des sons, qu'on entend aussitôt. Avec un pas maintenu, il donne à ce pas son propre son."
+   "t": "La liste des sons par genre, qu'on entend aussitôt ; [[OCT-]] et [[OCT+]] changent de genre. Avec un pas maintenu, il donne à ce pas son propre son."
   },
   "ALGORITHM": {
    "doc": "engines",
@@ -160,7 +160,7 @@
   },
   "white_keys": {
    "doc": "controls",
-   "t": "Seize touches : notes, pas, patterns, mutes ou scènes, selon le mode."
+   "t": "Seize touches : notes, pas, patterns, mutes ou effets de LIVE, selon le mode."
   },
   "black_keys": {
    "doc": "controls",

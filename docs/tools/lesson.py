@@ -242,7 +242,7 @@ class Tool:
         img = FlashImage.load(x.flash)
         out = {"about": "Made by docs/tools/lesson.py check --make: not written by hand.", "acts": [], "sounds": {}, "values": [], "tracks": {}, "before": {}}
         rows = [[] for _ in x.steps]
-        before, vals, slot, maps = x.first, {}, [1, 1], {}
+        before, vals = x.first, {}
         for i, a, said, st in x.done:
             rows[i].append({"until": self.until(a, said, before, st), "said": said[-1] if said else "", "page": st["page_name"], "track": st["trk"],
                             **({"now": st["grid"]} if st["grid"] != before["grid"] else {})})
@@ -251,13 +251,7 @@ class Tool:
                 name, _, trk = u["heard"].rpartition(" ")
                 if trk not in TRACKS:
                     name, trk = u["heard"], st["trk"] if x_track(page) or u["heard"] in ("LENGTH", "DOUBLE") else ""
-                if page == "MAP":                        # (a slot of a macro: one row)
-                    what, _, to = said[-1].partition(" ")
-                    if what in ("MACRO", "SLOT"):
-                        slot[what == "SLOT"] = int(to)
-                    else:
-                        maps.setdefault(tuple(slot), {})[what] = to
-                elif page != "LIVE":                     # (MORPH is played, not set)
+                if page != "LIVE":                       # (LIVE is played, not set)
                     for p in ("SIDECHAIN", "SC TIME") if page in ("SIDECHAIN", "SC TIME") else (page,):
                         vals.pop((trk, p, name), None)         # (the sidechain's knobs are on two pages)
                     vals[(trk, page, name)] = u["value"]
@@ -265,8 +259,7 @@ class Tool:
                 out["sounds"][st["trk"]] = {"engine": st["engine"], "preset": st["preset"]}
             before = st
         out["acts"] = rows
-        out["values"] = [[t, p, n, v] for (t, p, n), v in vals.items()] + \
-                        [["", "MAP", f"{MACROS[m - 1]}, SLOT {k}", f"{v.get('TARGET') or MAPPED.get((m, k), '')} {v.get('DEPTH', '')}".strip()] for (m, k), v in sorted(maps.items())]
+        out["values"] = [[t, p, n, v] for (t, p, n), v in vals.items()]
         main = x.data.get("pattern", 7)
         out["first"], out["tracks"] = x.first["grid"], grid(img, main)
         more = {n: g for n in USERS if n != main and (g := grid(img, n))}
@@ -339,12 +332,8 @@ def named(said):
     return {"heard": " ".join(words[:n]), "value": " ".join(words[n:])}
 
 
-MACROS = ("MORPH", "FILTER", "SPACE", "HEAT")
-MAPPED = {(2, 1): "DJ FILTER", (3, 1): "HALL", (3, 2): "ECHO", (4, 1): "DRIVE", (4, 2): "WARMTH"}      # (a new FM-1's slots: terykons/app/performance.c)
-
-
 def x_track(page):
-    return page not in ("TEMPO", "HALL", "TAPE", "ECHO", "MASTER", "GLUE", "EQ", "GLO", "LIVE", "MAP", "PATTERN", "SONG", "MIXER", "MIDI", "USB", "LINK", "DEMOS")
+    return page not in ("TEMPO", "HALL", "TAPE", "ECHO", "MASTER", "GLUE", "EQ", "GLO", "LIVE", "PATTERN", "SONG", "MIXER", "MIDI", "USB", "LINK", "DEMOS")
 
 
 def grid(img, n=7):

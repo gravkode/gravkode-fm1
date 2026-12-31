@@ -1,12 +1,41 @@
 {
- "morph": {
-  "label": "MORPH: from scene A to scene B",
-  "note": "An example of two scenes. Only what differs between them moves; the rest of the mix stays under your hands as usual."
+ "cuts": {
+  "label": "Two bars in sixteenths: what a key does to them",
+  "note": "While the song plays the pattern follows its bars. `LOOP` and `TAPE STOP` start from the moment you press.",
+  "says": [
+   "Only the last beat of a bar moves. Made for the end of a phrase.",
+   "A few repeats and jumps back; the beat is still easy to follow.",
+   "More than half of the sixteenths are no longer in their place.",
+   "Only the first sixteenth of each beat is left in peace.",
+   "An eighth from the moment you press, round and round.",
+   "A sixteenth from the moment you press: twice as often.",
+   "Every sixteenth back to front.",
+   "The tape slows down and stands still after two beats."
+  ],
+  "marks": {
+   ".": "as it is",
+   "r": "twice",
+   "R": "four times",
+   "b": "backwards",
+   "u": "an octave up",
+   "d": "an octave down",
+   "g": "only half of it"
+  },
+  "play": "Go",
+  "stop": "Stop"
  },
- "macros": {
-  "label": "LIVE macros: three knobs and what they drive",
-  "depth": "depth {n}",
-  "note": "This is how a new FM-1 comes. On the `MAP` page each knob takes up to four parameters, each with a depth from −100 to +100. [[K1]] has four places too, on top of the morph."
+ "livek": {
+  "label": "LIVE's knobs and what they move",
+  "note": "The values under the knobs are those of a new FM-1.",
+  "fine": [
+   "twice as coarse",
+   "as named",
+   "twice as fine",
+   "four times finer"
+  ],
+  "off": "no filter",
+  "lp": "quiet above",
+  "hp": "quiet below"
  },
  "song": {
   "label": "Bar of the song",
@@ -93,7 +122,7 @@
   "in": "Input {n}",
   "out": "Output 1–2",
   "spk": "Speaker",
-  "d_mix": "Stereo. The whole mix as it leaves the FM-1: pan, effects, `MASTER`, `GLUE`, `EQ` and LIVE's DJ filter. The level does not follow the [[MASTER]] knob.",
+  "d_mix": "Stereo. The whole mix as it leaves the FM-1: pan, effects, `MASTER`, `GLUE`, `EQ`, then LIVE's effects and filter. The level does not follow the [[MASTER]] knob.",
   "d_trk": "Mono. Track {t} alone: after `VOL`, the mixer's filter and the sidechain, without pan, effects or master.",
   "d_back": "Stereo. The computer's sound plays through the FM-1's speaker and headphones at the [[MASTER]] volume. It does not come back into the recording.",
   "ch": "Channel",

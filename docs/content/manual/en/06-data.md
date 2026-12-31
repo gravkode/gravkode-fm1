@@ -12,7 +12,7 @@ There are four kinds of things in Terykons worth telling apart: sound, pattern, 
 
 **The song** is a list: which pattern, how many times, which tracks are silent. Up to 64 rows. It holds no notes, it points to patterns. Change a pattern and the song plays the change.
 
-**The settings** are everything shared: the eight sounds, the mixer, the effect, the master, the tempo, the chain, LIVE, the theme, the metronome, the MIDI channels.
+**The settings** are everything shared: the eight sounds, the mixer, the effect, the master, the tempo, the chain, the theme, the metronome, the MIDI channels.
 
 ## When a pattern wants its own {#data-own}
 

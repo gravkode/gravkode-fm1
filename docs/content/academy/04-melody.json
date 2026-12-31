@@ -7,8 +7,8 @@
  "key": "A minor",
  "from": 3,
  "steps": [
-  {"id": "sound", "do": ["SELECT +3 = S4 STRING", "ALGORITHM +6 = ALGO PHASE DIST", "PRESET +7 = PRESET I SYDOROVE", "W3 W5 W6 W7 W9"]},
-  {"id": "length", "do": ["K3 +16 = LENGTH 32"]},
+  {"id": "sound", "do": ["SELECT +3 = S4 STRING", "ALGORITHM +3 = ALGO PHASE DIST", "PRESET +7 = PRESET I SYDOROVE", "W3 W5 W6 W7 W9"]},
+  {"id": "length", "do": ["K3 +1 = LENGTH 32"]},
   {
    "id": "question",
    "do": ["REC = REC STEP 1", "SELECT +2 = REC STEP 3", "W10 = REC STEP 4", "SELECT +2 = REC STEP 6", "W10 = REC STEP 7", "SELECT +2 = REC STEP 9", "W12 = REC STEP 10", "SELECT +2 = REC STEP 12", "W10 = REC STEP 13", "SELECT +2 = REC STEP 15", "W9 = REC STEP 16"]

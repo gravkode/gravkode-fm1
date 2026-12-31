@@ -28,6 +28,7 @@ AUDIO = HERE / 'audio'
 sys.path.insert(0, str(MUSIC))
 import pack                             # noqa: E402
 import studio                           # noqa: E402
+import patternfile                      # noqa: E402  (docs/tools, as studio finds it)
 
 BINS = 240
 BARS = {'TECHNO': 24, 'AMBIENT': 24, 'DUB TECHNO': 24}         # how long a demo goes before it is all heard (else 16): the composers' notes.md
@@ -221,7 +222,36 @@ PAIRS = {
     'fm': (4, {'i0': lambda: fm(0), 'i40': lambda: fm(40), 'i80': lambda: fm(80)}),
 }
 SINCE = {'AMBIENT': (82, 10, 16, 8), 'ELECTRO': (126, 8, 0, 8), 'HARD TECHNO': (152, 8, 0, 8), 'ACID TECHNO': (134, 8, 0, 8)}     # 1.6's tempo, how many bars; the present one from which bar, how many
-ORDER = ['wet', 'sidechain', 'glue', 'eq', 'drive', 'filter', 'fm', 'morph', 'song'] + ['was-' + ident(s) for s in SINCE]
+ORDER = ['wet', 'sidechain', 'glue', 'eq', 'drive', 'filter', 'fm', 'live', 'song'] + ['was-' + ident(s) for s in SINCE]
+
+
+# LIVE played over ACID TECHNO (HOME and white 5): how many bars, and what is done at which beat of them
+PLAYED = {'plain': (4, []),
+          'cuts': (4, [(6, 'key w8 down 100'), (7.98, 'key w8 up'), (14, 'key w12 down 100'), (14.98, 'key w13 down 100'), (15, 'key w12 up'), (15.98, 'key w13 up')]),
+          'break': (8, [(6, 'key w15 down 100'), (7.9, 'tap OCT-'), (7.98, 'key w15 up'), *[(8.5 + i / 2, 'turn K2 3 8') for i in range(10)], (15, 'key w13 down 100'), (15.94, 'tap OCT+'), (15.98, 'key w13 up')])}
+
+
+def played_live(tmp, side):
+    """one of them through the simulator: its mix as a WAV, and its length"""
+    bars, does = PLAYED[side]
+    beat = 60000 / next(p['bpm'] for p in json.loads(FILE.read_text(encoding='utf-8'))['pieces'] if p['style'] == 'ACID TECHNO')
+    s = ['demos_new 1', 'power', 'wait 1500', 'press HOME', 'wait 40', 'tapkey w4 100', 'wait 40', 'release HOME', 'wait 1500', 'press HOME', 'wait 40', 'tap SEL', 'wait 40', 'release HOME', 'wait 600',
+         'expect page 33', f'expect bpm {60000 / beat:.0f}', 'usbwav take.wav', 'press PLAY', 'wait 60', 'release PLAY']
+    clock = 60
+    for at, do in does + [(bars * 4, '')]:
+        s.append(f'wait {max(1, round(at * beat) - clock)}')
+        clock = max(clock + 1, round(at * beat))
+        w = do.split()
+        s += [do] if do else []
+        clock += {'tap': 30, 'turn': abs(int(w[2])) * int(w[3]) if w[:1] == ['turn'] else 0}.get(w[0], 0) if w else 0
+    out = tmp / f'live-{side}'
+    out.mkdir()
+    (out / 'go.txt').write_text('\n'.join(s + ['usbwavstop']) + '\n')
+    r = subprocess.run([patternfile.host(), str(out / 'go.txt'), str(out)], capture_output=True, text=True)
+    if r.returncode or not (out / 'take.wav').exists():
+        raise SystemExit(f'live, {side}: {r.stdout[-600:]}{r.stderr[-600:]}')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(out / 'take.wav'), '-af', 'pan=stereo|c0=c0|c1=c1', '-c:a', 'pcm_s16le', str(out / 'mix.wav')], check=True)
+    return out / 'mix.wav', bars * 4 * beat / 1000
 
 
 def compare(o):
@@ -263,10 +293,15 @@ def compare(o):
             bar = 240 / played[style][0].patterns[1].bpm
             cut('was-' + ident(style), 'old', old, 0, was * 240 / bpm)
             cut('was-' + ident(style), 'new', waves[style], at * bar, n * bar)
+        for side in PLAYED:
+            wav, sec = played_live(tmp, side)
+            done.append((('live', side, None, 0), wav, studio.measure(wav), sec))
         out = {}
         for (name, side, *_), wav, m, sec in done:
             level = min([LOUD] + [q['lufs_i'] for (n, *_), _, q, _ in done if n == name])
             gain = level - m['lufs_i']
+            if name == 'live':                   # (one performance: what it does to the level is heard)
+                gain = min(0, LOUD - next(q['lufs_i'] for (n, z, *_), _, q, _ in done if (n, z) == ('live', 'plain')))
             to = AUDIO / f'cmp-{name}-{side}.mp3'
             mp3(wav, to, ('-t', f'{sec:.3f}'), f'pan=stereo|c0=c0|c1=c1,volume={gain:.2f}dB,afade=t=out:st={sec - .05:.3f}:d=0.05', q=5 if sec > 14 else 4)
             out.setdefault(name, []).append(dict(side=side, file=to.name, seconds=round(sec, 2), gain=round(gain, 1)))

@@ -1,124 +1,85 @@
 {
  "title": "LIVE: the whole mix in your hands",
- "seo": "LIVE on the FM-1: morphing, macros, mute groups · Terykons",
- "description": "LIVE on the FM-1: two scenes with a morph, macros, four mute groups and a DJ filter. How to set it up and how to play it.",
- "lead": "[[HOME+SEL]] opens a page where one knob carries the mix from scene to scene and the keys take tracks out and bring them back.",
+ "seo": "LIVE on the FM-1: mutes, cuts, loops, a filter · Terykons",
+ "description": "LIVE on the FM-1: hold FX on any page for mutes, solos, four beat cuts, loops, a tape stop and a filter over the whole mix.",
+ "lead": "Hold [[FX]] on any page. The keys take tracks out and cut up the beat, and four knobs work on the whole mix.",
  "jump": true,
  "sections": [
   {
-   "id": "morph",
+   "id": "hold",
    "look": "fire",
-   "short": "Scenes",
-   "h": "Two scenes, one mine cart",
-   "t": "A scene remembers level, send, pan, tone, filters, drive, effects and master. `MORPH` takes all of it from A to B with one knob. Move it and see.",
+   "short": "Hold FX",
+   "h": "One button, from any page",
+   "t": "While you hold [[FX]], LIVE lies over whatever you were doing. Let go and you are back there.",
    "b": [
     {
-     "w": "morph"
-    },
-    {
      "left": {
-      "sub": "Capture your own",
       "steps": [
-       "Set the mix the way it should begin. Press [[HOME+SEL]].",
-       "Hold [[EDIT]] and press white key 1. That is scene A.",
-       "Go to the usual pages and make the mix what it should become.",
-       "Come back to LIVE, hold [[EDIT]] and press key 2. Now turn [[K1]]."
+       "Press [[PLAY]]. It does not matter which page is open.",
+       "Hold [[FX]] and tap white key 5: the first drum track is out. Tap it again and it is back.",
+       "Let [[FX]] go. Your page returns, and what you muted stays muted.",
+       "Need both hands? Hold [[FX]] and press [[HOME]]: LIVE stays open. [[HOME]] closes it."
       ]
      },
      "right": {
-      "shot": "live | The LIVE page: the mine cart between scenes A and B",
-      "say": "Only what differs between the scenes moves. Step locks keep playing, and the scenes are shared by all the patterns."
-     }
-    }
-   ]
-  },
-  {
-   "id": "macros",
-   "look": "plain",
-   "short": "Macros",
-   "h": "Macros: one knob, several moves",
-   "t": "`FILTER`, `SPACE` and `HEAT` work from the start. Turn them to see where they go.",
-   "b": [
-    {
-     "w": "macros"
-    },
-    {
-     "left": {
-      "sub": "Try it: fade the bass into a break",
-      "steps": [
-       "In LIVE press white key 4: `MAP` opens.",
-       "[[K1]] picks the knob, [[K2]] an empty slot.",
-       "Set [[K3]] to `S1 VOL` and [[K4]] to −25.",
-       "Key 4 brings LIVE back. The knob now takes up to 25 off the first track's level."
-      ]
-     },
-     "right": {
-      "shot": "live-map | The MAP page: a macro's targets",
-      "say": "Targets are each track's level, send, pan, tone, `MORPH`, drive, cutoff and resonance, plus the effects and the master. A depth of 0 removes one."
+      "shot": "live-main | The LIVE page: the cart over two bars, the tracks, the effects and the four knobs",
+      "say": "A short tap on [[FX]] opens its own pages, as before. [[HOME+SEL]] opens LIVE too."
      }
     }
    ]
   },
   {
    "id": "mutes",
+   "look": "plain",
    "short": "Mutes",
    "h": "Mutes: a break with one touch",
-   "t": "Keys 9–16 take tracks out and bring them back one by one. Four groups do it together.",
+   "t": "White keys 1–8 take tracks out and bring them back. The black ones leave one track on its own.",
    "b": [
     {
      "left": {
       "steps": [
-       "With keys 9–16 mute what should fall silent, say the kick and the bass.",
-       "Hold [[EDIT]] and press key 5. The first group is stored.",
-       "Bring every track back and store that on key 6.",
-       "Now 5 is the break and 6 the drop."
+       "Start a demo and hold [[FX]].",
+       "Press [[OCT-]]: all four drum tracks are out.",
+       "Wait four bars and press [[OCT+]] on the first beat: everything is back."
       ]
      },
      "right": {
       "rows": [
        [
-        "White key",
+        "Key",
         "What it does"
        ],
        [
-        "1, 2",
-        "Scene A, scene B"
-       ],
-       [
-        "3",
-        "LIVE on or bypassed"
-       ],
-       [
-        "4",
-        "Opens and closes `MAP`"
-       ],
-       [
-        "5–8",
-        "Mute groups 1–4"
-       ],
-       [
-        "9–16",
+        "White 1–8",
         "Mutes tracks S1–S4, D1–D4"
        ],
        [
-        "[[EDIT]] + 1, 2",
-        "Capture scene A or B"
+        "Black 1–8",
+        "Solos the same tracks"
        ],
        [
-        "[[EDIT]] + 3",
-        "LIVE bypassed, knobs back at rest"
+        "White 9–12",
+        "`CUT 1` to `CUT 4`, while held"
        ],
        [
-        "[[EDIT]] + 5–8",
-        "Store a mute group"
+        "White 13, 14",
+        "`LOOP 1/8` and `LOOP 1/16`, while held"
        ],
        [
-        "[[EDIT]] + 9–14",
-        "The ready set for demos 1–6"
+        "White 15",
+        "`REVERSE`, while held"
        ],
        [
-        "[[EDIT]] + 16",
-        "Bring back what was there before the set"
+        "White 16",
+        "`TAPE STOP`, while held"
+       ],
+       [
+        "[[OCT-]]",
+        "Takes the drums out"
+       ],
+       [
+        "[[OCT+]]",
+        "Brings every track back, lifts the solos, puts the knobs at rest"
        ]
       ]
      }
@@ -129,23 +90,77 @@
    ]
   },
   {
-   "id": "sets",
-   "short": "Sets",
-   "h": "A ready set for each demo",
-   "t": "Scenes A and B, the knobs' assignments and four mute groups are made for all six demos. All that is left is to play.",
+   "id": "cuts",
+   "short": "Cuts",
+   "h": "Cuts, loops and a tape stop",
+   "t": "Hold a white key from 9 to 16 and the mix itself is cut up, in time with the song. Let go and the song goes on from where it would have been without you.",
+   "b": [
+    {
+     "w": "cuts"
+    },
+    {
+     "left": {
+      "sub": "Try it: a fill nobody wrote",
+      "steps": [
+       "Open LIVE and press [[PLAY]]. Listen for a bar and a half.",
+       "Hold white 9 for the last two beats, then let go.",
+       "A bar later hold white 13 for a beat and white 14 for a beat.",
+       "Leave two bars alone. After a plain beat the next fill works again."
+      ]
+     },
+     "right": {
+      "shot": "live-loop | LOOP 1/8 held: its name over the scene",
+      "say": "Several keys down? You hear the one pressed last, and when it comes up, the one still held is back."
+     }
+    }
+   ]
+  },
+  {
+   "id": "knobs",
+   "look": "plain",
+   "short": "Knobs",
+   "h": "Four knobs for the whole mix",
+   "t": "They add to what the pages are set to. Turn them and see what moves.",
+   "b": [
+    {
+     "w": "livek"
+    },
+    {
+     "ticks": [
+      "`FILTER` comes last, after `GLUE` and `EQ`.",
+      "`SPACE` is heard on tracks that have some `SEND`.",
+      "`HEAT` goes through `MIX` on the `MASTER` page: with that at 0 there is no heat.",
+      "Close LIVE and the knobs go on working, with `LIVE` in the header. [[OCT+]] puts all four at rest."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drop",
+   "look": "fire",
+   "short": "Break and drop",
+   "h": "A break and a drop in eight bars",
+   "t": "Everything above in one move. Play along with `ACID TECHNO`.",
    "b": [
     {
      "left": {
       "steps": [
-       "Pick a demo: [[HOME]] + white key 1–6. Open LIVE: [[HOME+SEL]].",
-       "Hold [[EDIT]] and press white 9 for the first demo, 10 for the second, and so on to 14. The screen says `LIVE SET` and the style.",
-       "The set comes in bypassed, the sound is still the same. Press [[PLAY]], then key 1, and turn [[K1]].",
-       "Keys 5–8: drums alone, bass and drums, a break, everything."
+       "Pick the fifth demo: [[HOME]] + white key 5. Then [[HOME+SEL]] and [[PLAY]].",
+       "On the last two beats of the second bar hold white 16: the tape stops.",
+       "On the new bar let it go and press [[OCT-]]. Take [[K2]] slowly left to −30.",
+       "On the last beat of the fourth bar hold white 14. On the one let go and press [[OCT+]]."
       ]
      },
      "right": {
-      "shot": "live-ask | The FM-1 asks before it replaces your scenes",
-      "say": "If LIVE already holds scenes of yours, the FM-1 asks first. Keep [[EDIT]] down and press the same key again. [[EDIT]] + 16 brings yours back until you switch the power off."
+      "shot": "live-tape | White 16 held: TAPE STOP",
+      "say": "The same moves in a recording.",
+      "go": [
+       {
+        "to": "music#live",
+        "b": "Hear it",
+        "main": true
+       }
+      ]
      }
     }
    ]
@@ -158,10 +173,12 @@
    "b": [
     {
      "ticks": [
-      "Leave LIVE and it goes on working. To get the mix back press 3 (bypass) or [[EDIT]] + 3 (knobs at rest).",
-      "While a scene plays it holds its values: a preset, a fader or another pattern will not move them. What you turn is heard once LIVE is bypassed.",
-      "The DJ filter comes last, after `GLUE` and `EQ`. It is on the output and in the USB 1–2 mix; the separate tracks 3–10 leave without it.",
-      "Scenes, targets and groups are kept by [[SAVE]] while stopped. After power-on LIVE is bypassed."
+      "Mutes and solos here are the mixer's own. They stay when the pattern changes, and [[SAVE]] keeps the mutes.",
+      "An effect lasts while its key is down, even with [[FX]] already up.",
+      "While an effect is held `ECHO` is silent: the two share their memory.",
+      "The effects and the filter are on the output and in the USB 1–2 mix. The separate tracks 3–10 leave without them.",
+      "None of this is written into the pattern. After power-on the four knobs are at rest.",
+      "The scenes, `MAP` and mute groups of 1.13 and before are gone. Patterns, sounds and songs play as they did."
      ]
     },
     {

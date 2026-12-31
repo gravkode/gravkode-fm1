@@ -11,10 +11,10 @@
   {"id": "sound", "do": ["SELECT +4 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +7 = PRESET I LYMAN", "W1"]},
   {"id": "kick", "do": ["SEQ = STEP ON", "W1 W5 W9 W13 = STEP 13 C2", "shot", "PLAY = PLAY"]},
   {"id": "snare", "do": ["B6 = D2 SNARE", "PRESET +7 = PRESET I YALTA", "W5 W13 = STEP 13 G3"]},
-  {"id": "open", "do": ["B8 = D4 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +10 = PRESET I KAMIANKA", "W3 W7 W11 W15 = STEP 15 C4"]},
+  {"id": "open", "do": ["B8 = D4 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +5 = PRESET I KAMIANKA", "W3 W7 W11 W15 = STEP 15 C4"]},
   {
    "id": "hats",
-   "do": ["B7 = D3 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +7 = PRESET I SOLEDAR", "W2 W4 W6 W8 W10 W12 W14 W16 = STEP 16 C4", "shot 3200"]
+   "do": ["B7 = D3 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +5 = PRESET I SOLEDAR", "W2 W4 W6 W8 W10 W12 W14 W16 = STEP 16 C4", "shot 3200"]
   },
   {
    "id": "mix",

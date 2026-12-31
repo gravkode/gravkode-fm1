@@ -15,7 +15,7 @@ def esc(t):
 
 
 def register(site):
-    site.functions.update(morph=morph, macros=macros, song=songline, stepflow=steps, usbmap=usbmap, net=linknet, cctable=cctable)
+    site.functions.update(cuts=cuts, livek=livek, song=songline, stepflow=steps, usbmap=usbmap, net=linknet, cctable=cctable)
 
 
 def words(site, ctx, name):
@@ -28,43 +28,58 @@ def heap(x, base, w, h, cls=''):
             f'<path class="hg" d="M{x - 4} {base - h + 16}L{x - w * .46:.0f} {base}M{x + 5} {base - h + 18}L{x + w * .3:.0f} {base}M{x + 1} {base - h + 30}L{x - w * .1:.0f} {base}"/></g>')
 
 
-# what the example's two scenes hold: page, knob, A, B (0..100, but where the FM-1 shows otherwise), its shown words
-SCENES = [('S2 FILTER', 'CUTOFF', 30, 85, ''), ('FX HALL', 'AMOUNT', 15, 70, ''), ('MIXER S3', 'VOL', 0, 90, ''), ('CHARACTER S1', 'DRIVE', 10, 60, '')]
+def cells(marks, stop=False):
+    """two bars of sixteenths, a row each: what is heard of each one (dsp/cuts.inc's marks)"""
+    out = []
+    for i, m in enumerate(marks):
+        x, y = i % 16 * 38 + i % 16 // 4 * 12, i // 16 * 56
+        if stop:                                  # TAPE STOP: slower and slower, two beats
+            k = i / 8
+            out.append(f'<g class="c{" cut" if i < 8 else " off"}"><path d="M{x} {y + 44 * (k if i < 8 else 1) * .8:.0f}h34v{44 - 44 * (k if i < 8 else 1) * .8:.0f}h-34z"/></g>')
+            continue
+        n = {'r': 2, 'R': 4}.get(m, 0)
+        d = (''.join(f'M{x + k * 34 / n:.1f} {y}h{34 / n - 3:.1f}v44h-{34 / n - 3:.1f}z' for k in range(n)) if n else f'M{x + 34} {y}v44l-34 -22z' if m == 'b' else f'M{x} {y + 44}l17 -44l17 44z' if m == 'u' else
+             f'M{x} {y}l17 44l17 -44z' if m == 'd' else f'M{x} {y}h15v44h-15z' if m == 'g' else f'M{x} {y}h34v44h-34z')
+        out.append(f'<g class="c{"" if m == "." else " cut"}"><path d="{d}"/></g>')
+    return f'<svg viewBox="0 0 641 100" class="cells16" aria-hidden="true">{"".join(out)}</svg>'
 
 
-def morph(site, ctx, args, *_):
-    """the mine cart between scene A and scene B: one slider, four values"""
-    w = words(site, ctx, 'morph')
-    small = args == 'small'
-    rows = ''.join(f'<li><span class="nm"><i>{esc(p)}</i><b class="scr">{esc(k)}</b></span><span class="lane"><i class="ab" style="left:{a}%"></i><i class="ab b" style="left:{b}%"></i><i class="now" data-a="{a}" data-b="{b}" style="left:{a}%"></i></span>'
-                   f'<output data-a="{a}" data-b="{b}">{a}</output></li>' for p, k, a, b, _ in SCENES)
-    art = (f'<svg viewBox="0 0 560 190" class="mine" aria-hidden="true">{heap(96, 150, 92, 108, "ha")}{heap(464, 150, 92, 108, "hb2")}<path class="rail" d="M60 156H500M60 164H500"/>'
-           + ''.join(f'<path class="tie" d="M{x} 153v14"/>' for x in range(74, 500, 26)) +
-           '<text x="96" y="30" class="ab">A</text><text x="464" y="30" class="ab">B</text>'
+def cuts(site, ctx, args, *_):
+    """LIVE's eight effects over two bars (docs/data/params.json: live): a key picked, the cart goes over what is heard"""
+    w, live = words(site, ctx, 'cuts'), load(DOCS / 'data' / 'params.json')['live']
+    small, fx = args == 'small', live['effects']
+    art = (f'<svg viewBox="0 0 560 190" class="mine" aria-hidden="true">{heap(96, 150, 92, 108)}{heap(292, 150, 70, 74)}{heap(464, 150, 92, 108)}<path class="rail" d="M20 156H540M20 164H540"/>'
+           + ''.join(f'<path class="tie" d="M{x} 153v14"/>' for x in range(34, 540, 26)) +
            '<g class="cart" style="--x:0"><path class="load" d="M-24 -26Q-14 -42 0 -36 14 -46 25 -26z"/><path class="tub" d="M-31 -27H31L23 -7H-23z"/><circle cx="-13" cy="-2" r="7"/><circle cx="13" cy="-2" r="7"/></g></svg>')
-    return (f'<figure class="w-morph{" small" if small else ""}" data-w="morph">{art}'
-            f'<label><span>{esc(w["label"])}</span><input type="range" min="0" max="100" value="0" aria-describedby="mw{ctx.setdefault("_n", 0)}"></label><ul class="vals">{rows}</ul>'
-            f'<figcaption id="mw{ctx["_n"]}">{site.line(ctx, w["note"])}</figcaption></figure>')
+    pick = ''.join(f'<button type="button" aria-pressed="{str(i == 0).lower()}"><kbd class="key">{i + 9}</kbd> <b class="scr">{esc(f["name"])}</b></button>' for i, f in enumerate(fx))
+    rows = ''
+    for i, f in enumerate(fx):
+        used = [m for m in '.rRbgud' if m in f['steps']] if f['name'] != 'TAPE STOP' else []
+        say = [f'{w["marks"][m]}: {", ".join(str(k + 1) for k, q in enumerate(f["steps"]) if q == m)}' for m in used if m != '.' and len(used) > 1]
+        rows += (f'<li><p class="fxn"><kbd class="key">{i + 9}</kbd> <b class="scr">{esc(f["name"])}</b></p>{cells(f["steps"], f["name"] == "TAPE STOP")}<p>{lines(site, ctx, w["says"][i])}</p>'
+                 + (f'<p class="sr">{esc("; ".join(say))}</p>' if say else '') + '</li>')
+    glyph = ''.join(f'<li><svg viewBox="0 0 34 44" aria-hidden="true">{re.search("<g.*?</g>", cells(m))[0]}</svg> {esc(w["marks"][m])}</li>' for m in '.rRbgud')
+    return (f'<figure class="w-cuts{" small" if small else ""}" data-w="cuts" data-play="{esc(w["play"])}" data-stop="{esc(w["stop"])}">{art}<p class="wl">{esc(w["label"])}</p>'
+            f'<div class="picks" role="group" aria-label="{esc(w["label"])}">{pick}</div><ul class="fxs">{rows}</ul><ul class="glyphs">{glyph}</ul>'
+            f'<p class="acts"><button type="button" class="btn small run" aria-pressed="false">{esc(w["play"])}</button></p>'
+            + ('' if small else f'<figcaption>{lines(site, ctx, w["note"])}</figcaption>') + '</figure>')
 
 
 def lines(site, ctx, t):
     return site.line(ctx, t)
 
 
-def macros(site, ctx, *_):
-    """LIVE's knobs K2..K4 and what a new FM-1 has on them (docs/data/params.json: live), the target's value as the knob goes"""
-    w, live = words(site, ctx, 'macros'), load(DOCS / 'data' / 'params.json')['live']
+def livek(site, ctx, *_):
+    """LIVE's four knobs and what each moves (docs/data/params.json: live), on a new FM-1"""
+    w, adds = words(site, ctx, 'livek'), load(DOCS / 'data' / 'params.json')['live']['adds']
     base = {'WARMTH': 40}                         # (MASTER's WARMTH as it comes; the others 0)
-    out = []
-    for k, name in (('K2', 'FILTER'), ('K3', 'SPACE'), ('K4', 'HEAT')):
-        two = name == 'FILTER'
-        rows = ''
-        for r in live['routes_of_a_new_fm1']:
-            if r['macro'] == name:
-                b, d = base.get(r['target'], 0), r['depth']
-                rows += (f'<li><span class="nm"><b class="scr">{esc(r["target"])}</b><i>{esc(w["depth"].replace("{n}", f"+{d}"))}</i></span><span class="lane{" mid" if two else ""}"><i class="now"></i></span><output data-base="{b}" data-depth="{d}"></output></li>')
-        out.append(f'<div class="mac"><label><span><kbd class="knob">{k}</kbd> {name}</span><input type="range" min="{-50 if two else 0}" max="{50 if two else 100}" value="0" data-two="{int(two)}"></label><ul class="vals">{rows}</ul></div>')
-    return f'<figure class="w-mac" data-w="macros" role="group" aria-label="{esc(w["label"])}">{"".join(out)}<figcaption>{lines(site, ctx, w["note"])}</figcaption></figure>'
+    row = lambda name, out, more='', mid=False: f'<li><span class="nm"><b class="scr">{esc(name)}</b></span><span class="lane{" mid" if mid else ""}"><i class="now"></i></span><output{more}>{esc(out)}</output></li>'
+    knob = lambda k, name, lo, hi, at, rows, more='': (f'<div class="mac" data-kind="{more or "add"}"><label><span><kbd class="knob">{k}</kbd> {name}</span><input type="range" min="{lo}" max="{hi}" value="{at}"></label><ul class="vals{" wide" if more else ""}">{rows}</ul></div>')
+    add = lambda *names: ''.join(row(n, base.get(n, 0), f' data-base="{base.get(n, 0)}" data-depth="{adds[n]}"') for n in names)
+    out = (knob('K1', 'CUT', 0, 100, 50, row('CUT', w['fine'][1], mid=True), 'cut') + knob('K2', 'FILTER', -50, 50, 0, row('FILTER', w['off'], mid=True), 'filter')
+           + knob('K3', 'SPACE', 0, 100, 0, add('HALL', 'ECHO')) + knob('K4', 'HEAT', 0, 100, 0, add('DRIVE', 'WARMTH')))
+    say = json.dumps({k: w[k] for k in ('fine', 'off', 'lp', 'hp')} | {'comma': ctx['_lang'] != 'en'}, ensure_ascii=False)
+    return f'<figure class="w-mac" data-w="livek" data-say="{esc(say)}" role="group" aria-label="{esc(w["label"])}">{out}<figcaption>{lines(site, ctx, w["note"])}</figcaption></figure>'
 
 
 #        part  pattern times  tracks resting

@@ -1,6 +1,6 @@
 # All the engines {#engines}
 
-The engine makes a track's raw sound. [[ALGO]] chooses it: turn, and at every click the track sounds like something else. There are 27 of them. Twenty-four play on synth tracks and six on drum tracks; `KICK`, `SNARE` and `HI-HAT` are in both lists.
+The engine makes a track's raw sound. [[ALGO]] chooses it: turn, and at every click the track sounds like something else. There are 27 of them: 21 for synth tracks and six for drum tracks. An older pattern with a drum model on a synth track keeps it and plays as before.
 
 ![A new engine introduces itself: a picture, a name, its three main knobs](screen:engine-splash)
 
@@ -26,7 +26,7 @@ Every engine has three main knobs on the `OSC` page and two to nine of its own o
 | Something you haven't heard yet | [`TERRAIN`](#engine-terrain) |
 
 ::: note How to read a card
-The strip at the top says which tracks the engine works on and how much it weighs for the processor. **L** by a knob: it can be locked on a step. **A/B**: LIVE scenes remember it. **CC**: its number for MIDI. An engine's own knobs change only for the whole track. In the examples the other pages are as `INIT` leaves them.
+The strip at the top says which tracks the engine works on and how much it weighs for the processor. **L** by a knob: it can be locked on a step. **CC**: its number for MIDI. An engine's own knobs change only for the whole track. In the examples the other pages are as `INIT` leaves them.
 :::
 
 ## The analogue family {#engines-analog}

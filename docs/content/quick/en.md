@@ -77,7 +77,7 @@ The synths [[S1]]–[[S4]] play notes, the drums [[D1]]–[[D4]] play hits. The 
 ![The list opens by itself](screen:q-preset)
 
 ## Pick a sound {#qs-preset}
-Turn [[PRESET]] five clicks right, to `C HIRNYK`. You hear each sound as soon as you land on it.
+Turn [[PRESET]] five clicks right, to `HIRNYK` with `CLUB` beside it. You hear each sound as soon as you land on it.
 
 Take your hand away. In three seconds the list closes and the sound stays.
 :::
@@ -124,7 +124,7 @@ D4 ..X...X...X...X.
 ## Write a bass {#qs-bass}
 1. [[PLAY]] to stop. [[HOME]]: the grid closes and the keys play notes again.
 2. [[SELECT]] left to [[S2]]. [[OCT-]] twice: `OCTAVE -2`.
-3. [[PRESET]] four clicks right: `C MAIORSK`.
+3. [[PRESET]] four clicks right: `MAIORSK` `CLUB`.
 4. [[REC]]: `REC STEP 1`. Each note fills a step, each click of [[SELECT]] skips one.
 5. White **3**, [[SELECT]] by 2, white **3**, by 2, white **3**, by 3, white **5**, by 2, white **2**.
 6. [[REC]]. Done. [[PLAY]] and listen.
@@ -143,7 +143,7 @@ S2 A1 . . A1 . . A1 . . . C2 . . G1 . .
 The `CHORDS` engine on [[S3]] plays a whole chord from one key.
 
 1. Stop. [[SELECT]] one click right: [[S3]]. [[OCT+]] twice: `OCTAVE +0`.
-2. [[PRESET]] four clicks: `C LUHANSKE`.
+2. [[PRESET]] four clicks: `LUHANSKE` `CLUB`.
 3. [[REC]], [[SELECT]] by 3, white **3**, [[SELECT]] by 6, white **3**, [[REC]].
 
 ```grid
@@ -156,7 +156,7 @@ S3 . . . A3 . . . . . . A3 . . . . .
 
 ## Play a tune {#qs-melody}
 1. [[GLO]], [[K3]] right: `METRONOME COUNT`. Four clicks will come before a recording.
-2. [[HOME]], [[SELECT]] by one: [[S4]]. [[PRESET]] by four: `C TORSKE`. [[K3]] to `LENGTH 32`: two bars.
+2. [[HOME]], [[SELECT]] by one: [[S4]]. [[PRESET]] by four: `TORSKE` `CLUB`. [[K3]] to `LENGTH 32`: two bars.
 3. [[REC]], [[PLAY]]. After `IN 1`, play.
 4. Enough? [[REC]], then [[PLAY]]. The notes have found their steps by themselves.
 
@@ -299,27 +299,30 @@ A groove without the tune, a breakdown, a groove with it. That is a form already
 # Live, and beyond {#qs-live}
 
 ::: go
-![Scene A is remembered](screen:q-scene-a)
+![The kick is out, everything else plays on](screen:q-live)
 
-![Hold HOME, press SEL](press:HOME+SEL)
+![Hold FX, press a white key](press:FX)
 
-## Keep two scenes {#qs-scenes}
-A scene remembers how all the music sounds right now.
+## Take tracks out, bring them back {#qs-tracks}
+While [[FX]] is held, the `LIVE` page is open. Let go, and you are where you were.
 
-1. [[HOME]] + white 7. Hold [[HOME]] and press [[SEL]]: the `LIVE` page.
-2. Hold [[EDIT]], white 1: `SCENE A CAPTURED`.
-3. Change three knobs: `HALL` `AMOUNT` 60, `CUTOFF` on [[S3]] `6.1K`, the level of [[D1]] 0.
-4. `LIVE` again. [[EDIT]] + white 2: `SCENE B CAPTURED`.
-5. Put those knobs back to 25, `1.1K` and 85. The scenes remember both states by now.
+1. [[HOME]] + white 7, [[PLAY]].
+2. Hold [[FX]] and press white 5: `D1 MUTE`, the kick is out. White 5 again: `D1 ON`.
+3. White 1–4 are the synths, 5–8 the drums.
+4. With [[FX]] held, [[OCT-]]: `DRUMS OUT`. After a bar [[OCT+]]: `ALL IN`.
 :::
 
 ::: go
-![The mine cart rides from A to B](screen:q-morph)
+![CUT 3 is held: the strip shows where it cuts](screen:q-cut)
 
-## Ride from A to B {#qs-morph}
-[[PLAY]]. White 1: `SCENE A`. Now slowly turn [[K1]]: `MORPH 10`, `20`, `60`…
+## Cut the beat {#qs-cut}
+Still holding [[FX]], try the right half of the white keys. Each works for as long as it is down.
 
-The kick melts away, the chord brightens, the hall grows, all with one knob. White 1 puts the groove back in one stroke.
+1. White 9–12 cut the beat in four different ways.
+2. White 13 and 14 loop a short piece. White 16 stops the tape.
+3. Turn [[K2]] left to `FILTER -30`: the music goes dark. On beat one press [[OCT+]], and it opens.
+
+[[FX]] + [[HOME]] leaves `LIVE` open, and both hands are free. [[HOME]] takes you out.
 :::
 
 ::: go
@@ -346,7 +349,7 @@ Over the same cable the FM-1 is a sound card, with no driver to install.
 :::
 
 ::: next Where to next
-You have a track made with your own hands. The user manual tells the rest: 24 engines for synths and 6 for drums, locks for every step, arranging, playing live. A cheat sheet on a single page lies beside it.
+You have a track made with your own hands. The user manual tells the rest: 21 engines for synths and 6 for drums, locks for every step, arranging, playing live. A cheat sheet on a single page lies beside it.
 
 | If… | Press |
 | --- | --- |

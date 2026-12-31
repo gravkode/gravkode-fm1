@@ -30,7 +30,7 @@
     },
     {
      "h": "{n_sounds} factory sounds",
-     "t": "Four banks: Factory, Club, Warm, Industrial. And 64 places for your own."
+     "t": "The list goes by kind: basses, leads, pads, kicks, hats. Four banks: Factory, Club, Warm, Industrial. And 64 places for your own."
     },
     {
      "h": "Keys that feel your hand",
@@ -129,24 +129,24 @@
    "to": "live",
    "s": "live",
    "h": "LIVE",
-   "t": "A page for playing to people: what matters is under four knobs.",
+   "t": "Hold [[FX]] on any page and play the mix itself.",
    "b": "Open LIVE",
    "list": [
     {
-     "h": "Two scenes and a morph",
-     "t": "`MORPH` takes the mix, the sounds and the effects from scene A to scene B."
+     "h": "Mutes and solos",
+     "t": "White keys 1–8 take tracks out, the black ones leave one alone. [[OCT-]] takes the drums out, [[OCT+]] brings all of it back."
     },
     {
-     "h": "Four macros",
-     "t": "Each knob drives up to four parameters, each with its own depth."
+     "h": "Cuts and loops",
+     "t": "Hold a white key from 9 to 14: four patterns cut up the beat, two loops go round. Always in time."
     },
     {
-     "h": "Mute groups",
-     "t": "Four sets of tracks on keys 5–8: a break or a drop with one touch."
+     "h": "Reverse and tape stop",
+     "t": "White 15 plays each sixteenth back to front, white 16 stops the mix like a tape."
     },
     {
-     "h": "Ready sets",
-     "t": "Scenes, knobs and groups for each of the six demos: [[EDIT]] + white key 9–14."
+     "h": "Four knobs",
+     "t": "`CUT`, `FILTER`, `SPACE` and `HEAT` over the whole mix. They go on working after you leave the page."
     }
    ]
   },

@@ -6,7 +6,7 @@ On its way from the key to the speaker a sound passes a dozen places, and each d
 
 ![One voice of tracks S1–S4. Orange is sound, violet is movement](diagram:03-synth-track)
 
-It starts with the **engine**, which makes the raw tone. There are 24 of them here, and [chapter 9](#engines) describes each. After that, always in the same order:
+It starts with the **engine**, which makes the raw tone. Synth tracks have 21 of them, and [chapter 9](#engines) describes each. After that, always in the same order:
 
 1. **OUTPUT** takes the engine's main output, its second one (`AUX MIX`) or a blend, and sets the level.
 2. **SUB** adds an octave or two below.

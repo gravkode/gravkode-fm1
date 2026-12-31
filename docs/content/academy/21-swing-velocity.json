@@ -13,7 +13,7 @@
   },
   {
    "id": "hats",
-   "do": ["B7 = D3 HI-HAT", "PRESET +5 = PRESET C SPIRNE", "W1 W2 W3 W4 W5 W6 W7 W8 W9 W10 W11 W12 W13 W14 W15 W16 = STEP 16 C4", "PLAY = PLAY", "wait 2 bars"]
+   "do": ["B7 = D3 HI-HAT", "PRESET +3 = PRESET C SPIRNE", "W1 W2 W3 W4 W5 W6 W7 W8 W9 W10 W11 W12 W13 W14 W15 W16 = STEP 16 C4", "PLAY = PLAY", "wait 2 bars"]
   },
   {
    "id": "bass",

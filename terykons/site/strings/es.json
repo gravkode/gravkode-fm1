@@ -9,7 +9,7 @@
   "midi": "Tabla MIDI", "faq": "Preguntas frecuentes", "trouble": "Si algo falla", "feedback": "Fallo o idea", "panel": "Mapa de controles", "signal": "Recorrido del sonido", "sequencer": "Cómo suena un paso"
  },
  "navs": {
-  "features": "Lo que hace un FM-1 con Terykons", "engines": "{n_synth} para sintes, {n_drum} para percusión", "live": "Morphing, macros, grupos de mute", "song": "Una canción hecha de patrones", "link": "Un mismo tempo con Live y el móvil", "usb": "Diez canales hacia el DAW",
+  "features": "Lo que hace un FM-1 con Terykons", "engines": "{n_synth} para sintes, {n_drum} para percusión", "live": "Mutes, cortes, bucles, cuatro mandos", "song": "Una canción hecha de patrones", "link": "Un mismo tempo con Live y el móvil", "usb": "Diez canales hacia el DAW",
   "music": "Seis estilos, cada uno con demo y canción", "visuals": "Escenas para un proyector, al son del FM-1", "packs": "{n_sounds} sonidos en cuatro bancos", "story": "Toretsk y los nombres de los sonidos",
   "docs": "Manuales, PDF, búsqueda", "guide": "Panel, sonido, secuenciador", "academy": "Lecciones en el emulador", "changelog": "Todas las versiones en breve",
   "install": "Desde el navegador", "emu": "Un FM-1 en una pestaña", "companion": "Copia de patrones y sonidos", "wifi": "Dale una red al FM-1"

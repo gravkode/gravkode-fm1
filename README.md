@@ -2,7 +2,7 @@
 
 <p align="center"><img src="terykons/docs/img/screen-logo.png" width="240" alt="Terykons' logo: five terricons in ink, the name under them"></p>
 
-**A polyphonic synthesizer firmware for the M-VAVE FM-1, on all 24 sound engines of Mutable Instruments' Plaits,
+**A polyphonic synthesizer firmware for the M-VAVE FM-1, on the sound engines of Mutable Instruments' Plaits,
 with an echo and the reverb of Mutable Instruments' Beads.**
 
 Up to four voices, each its own engine, played from the FM-1's keys with velocity, over MIDI or by a 64-step
@@ -15,7 +15,7 @@ reverb, all on the FM-1's own panel and screen.
 
 ---
 
-Current version **1.13.0**: the selected track stands large at the top left of every page, and turning SELECT shows its card over the whole screen. **SEQ + REC** clears a track, **HOME + REC** a pattern, at once; REC kept down for a second takes the sound too, and HOME + SEQ brings everything back. New in 1.12: scales and chords on ARP's page KEYS, one of ten scales on the white keys and a whole chord under each. New in 1.11: Euclidean rhythms on ARP's page EUCLID, and FLAM in a step's RATCHET, a soft hit just before the loud one. New in 1.10: the sound to Bluetooth headphones or a speaker, on GLO's page BT AUDIO, 0.15 to 0.3 s late: to listen by. Since 1.9.1 it installs straight over Skiff and FMini-1. New in 1.9: `OCT-` and `OCT+` turn a menu's pages, back and on; the octave is theirs on HOME, and with `EDIT` held on every page. New in 1.8: the same sound for less of the processor. New in 1.7: music in six styles, a demo and a whole song in each. On [the site](https://gravkode.github.io/gravkode-fm1/en/): a manual as a PDF, the Academy with sixty lessons, four packs of music. Everything you saved loads as before. [What is new](terykons/docs/RELEASE_1.13.0.md)
+Current version **1.14.0**: hold **FX** on any page and LIVE is there: mutes and solos on the keys, the beat cut, looped or stopped like a tape while a key is held, a filter, space and heat for the whole mix. Sounds are picked by kind (BASS, LEAD, PAD, KICK, HAT ...), synths are squares and drums discs, and the FM-1 switches on without a click. New in 1.13: the selected track stands large at the top left of every page, and turning SELECT shows its card over the whole screen. **SEQ + REC** clears a track, **HOME + REC** a pattern, at once; REC kept down for a second takes the sound too, and HOME + SEQ brings everything back. New in 1.12: scales and chords on ARP's page KEYS, one of ten scales on the white keys and a whole chord under each. New in 1.11: Euclidean rhythms on ARP's page EUCLID, and FLAM in a step's RATCHET, a soft hit just before the loud one. New in 1.10: the sound to Bluetooth headphones or a speaker, on GLO's page BT AUDIO, 0.15 to 0.3 s late: to listen by. Since 1.9.1 it installs straight over Skiff and FMini-1. New in 1.9: `OCT-` and `OCT+` turn a menu's pages, back and on; the octave is theirs on HOME, and with `EDIT` held on every page. New in 1.8: the same sound for less of the processor. New in 1.7: music in six styles, a demo and a whole song in each. On [the site](https://gravkode.github.io/gravkode-fm1/en/): a manual as a PDF, the Academy with sixty lessons, four packs of music. Everything you saved loads as before. [What is new](terykons/docs/RELEASE_1.14.0.md)
 
 Since 1.6: Ableton Link. The FM-1 shares one tempo, one beat and start and stop with Ableton Live, music apps on a phone and other FM-1s: over the USB cable, your Wi-Fi or a network of its own. Turn it on in GLO, on the **LINK** page; it is off until you do. The firmware as a whole is under the GPL-3.0 since 1.6. [How](terykons/docs/MANUAL.md#link-glo-again) · [1.6.0](terykons/docs/RELEASE_1.6.0.md)
 
@@ -28,8 +28,8 @@ What every version brought: [the releases](https://github.com/gravkode/gravkode-
 
 ## What it does
 
-- **24 engines from Plaits:** virtual analog, waveshaping, 2-operator FM, granular formants, additive, wavetables,
-  chords, speech, swarms, filtered noise, particles, inharmonic strings, modal resonators, bass drum, snare, hi-hat,
+- **Plaits' engines,** 21 for the synth tracks and its bass drum, snare and hi-hat for the drum tracks: virtual analog, waveshaping, 2-operator FM, granular formants, additive, wavetables,
+  chords, speech, swarms, filtered noise, particles, inharmonic strings, modal resonators,
   and the eight of Plaits 1.2: virtual analog with a filter, phase distortion, three banks of 6-operator FM (DX7
   patches), wave terrains, a string machine and chiptune. Each with Plaits' own TIMBRE, MORPH and HARMONICS, and an
   icon of its own, drawn by code, that moves with them.
@@ -38,8 +38,6 @@ What every version brought: [the releases](https://github.com/gravkode/gravkode-
   pages show it as rings on a lake under the terricons.
 - **The whole mix finished:** saturation (MASTER), a compressor that keeps the loudness (GLUE) and a three-band EQ,
   with a pressure gauge and the curve on the screen.
-- **A show** for the screen: left playing untouched, the whole screen becomes a picture of the music, a row of
-  terricons a step going back to the horizon under HOME's sky.
 - **A sequencer of eight tracks:** four synth tracks (S1–S4), each its own engine and sound, voices (the four shared
   out: MONO, POLY or none), and four drum tracks (D1–D4), each a kick, snare or hi-hat of Plaits' (two models each)
   with four pages of knobs (TUNE, DECAY, TONE; the kick's PUNCH, SWEEP, DRIVE; CLICK and COLOR; LEVEL, ACCENT, HOLD), in a voice of its own. Each its steps: 64 in four pages of 16, played on the white keys like a TR, a length of 1 to 64 each
@@ -50,8 +48,11 @@ What every version brought: [the releases](https://github.com/gravkode/gravkode-
   a step's own condition, micro-timing, ratchet or flam, and slide; fills while SEL is held; a track varied by chance (RANDOM); hits spread evenly, 3 over 8 or 5 over 16 (EUCLID).
 - **Scales and chords on the keys** (ARP's KEYS page): one of ten scales on the white keys, the black ones silent; a chord under each key,
   from a triad to a minor ninth, each synth track its own; a step's note goes along the scale.
-- **LIVE** (HOME + SEL), for the stage: two scenes, A and B, and one knob that glides between them; a DJ filter, a knob
-  for space and one for heat; four macros of your own, up to four targets each; four mute groups on the keys.
+- **LIVE** (hold FX), for the stage: over any page, mutes and solos on the keys, all the drums out or everything back in
+  with one button; four ways to cut the beat, two loops, a reverse and a tape stop while a key is held; one knob each for the cut, a
+  filter, space and heat.
+- **Sounds by kind:** 195 factory sounds, picked with PRESET among BASS, LEAD, PAD, PLUCK, KEYS, SYNTH and FX, a drum
+  track's among KICK, SNARE, HAT and OPEN HAT, your own under MINE.
 - **An arpeggiator** on each synth track (ARP): six modes, a note value in time, 1–4 octaves, GATE and HOLD; the keys,
   MIDI in and the sequencer's chords through it, its notes out over MIDI; saved with the sound.
 - **Polyphony:** up to four voices (POLY), or one, the last note (MONO); UNISON plays each note on 2 to 4 of a track's
@@ -81,7 +82,7 @@ What every version brought: [the releases](https://github.com/gravkode/gravkode-
 
 <p align="center"><img src="terykons/docs/img/readme-pages.png" width="488" alt="Eight pages, each but HOME under its button's tabs, the open one filled: HOME (the terricons and the mine at night), OSC (FOLD, ASYMMETRY, CURVE, LEVEL; the first four of its eight tabs: OSC, SHAPE, FILTER, FLT MOD), MOD (LFO RATE, DEPTH, DEST, CUTOFF), ENV (its curve; ATTACK, DECAY, RELEASE, SUSTAIN), HALL (AMOUNT, TIME, TONE, DIFFUSE), ECHO (AMOUNT, TIME as a note value, FEEDBACK, HALL), GLO (VOICES, VELOCITY, METRONOME, the identity; the first five of its nine tabs: GLO, MIDI, USB, BT, BT AUDIO) and ARP (the arp's ladder, MODE, RATE, OCTAVES, GATE)"></p>
 
-<p align="center"><img src="terykons/docs/img/readme-icons.png" width="560" alt="The engines' poster: each engine's neon icon in its own colour, with its name"></p>
+<p align="center"><img src="terykons/docs/img/readme-icons.png" width="560" alt="The engines' poster: the 21 synth engines and the six drums, each with an icon in its own colour and its name"></p>
 
 | Button | Page | K1 | K2 | K3 | K4 |
 | --- | --- | --- | --- | --- | --- |
@@ -89,8 +90,7 @@ What every version brought: [the releases](https://github.com/gravkode/gravkode-
 | HOME again | TEMPO (its knobs shown; any key taps the tempo) | TEMPO | SWING | LENGTH | SPEED |
 | HOME again | PATTERN: this pattern's own, or the song's (OWN, SONG) | SOUND | MIXER | EFFECT (+MASTER: MASTER, GLUE and EQ too) | TEMPO |
 | HOME again | SONG: the patterns in order, each row its repeats and mutes; PLAY there plays it, REC records it; HOME again: back | PATTERN | REPEAT | AT END (LOOP, STOP) | MOVE |
-| HOME + SEL | LIVE: white keys 1, 2 the scenes, 3 bypass, 5–8 mute groups, 9–16 mutes; EDIT held: 1, 2, 5–8 capture them, 9–14 a ready set for each demo, 16 back to yours | MORPH (A to B) | DJ FILTER | SPACE (HALL and ECHO) | HEAT (DRIVE and WARMTH) |
-| LIVE, white key 4 | MAP: what each of LIVE's four knobs turns | the macro | its assignment, 1 to 4 | the target | the depth (-100 to +100) |
+| FX held (or HOME + SEL, to stay) | LIVE: white keys 1–8 mute the tracks, black 1–8 solo them; white 9–12 CUT 1–4, 13, 14 LOOP 1/8 and 1/16, 15 REVERSE, 16 TAPE STOP while held; OCT- the drums out, OCT+ all back in | CUT (how fine) | FILTER (the whole mix) | SPACE (HALL and ECHO) | HEAT (DRIVE and WARMTH) |
 | EDIT | OSC, then the sound's other pages: the engine's own, then those below (EDIT again; held with SELECT: a jump) | TIMBRE | MORPH | HARMONICS | LEVEL |
 | EDIT on | FILTER (a synth track's) | CUTOFF (19 Hz to 19.9 kHz) | RESONANCE | TYPE (LP, BP, HP, LADDER, ACID, DIRTY) | ENV AMT |
 | EDIT on | FLT MOD | ENV AMT (-50 to +50: the envelope on the cutoff) | KEY TRACK (0 to 100 %) | VEL | CUTOFF |
@@ -111,7 +111,7 @@ What every version brought: [the releases](https://github.com/gravkode/gravkode-
 | GLO again | BT | Bluetooth MIDI (OFF, ON) | — | — | next page |
 | GLO again | BT AUDIO | The mix to Bluetooth headphones or a speaker (OFF, ON) | PICK: a remembered device, a found one, SEARCH | CONNECT: right connects or searches, left disconnects or forgets | next page |
 | GLO again | LINK | Ableton Link (OFF, ON) | OVER: USB CABLE, WI-FI, OWN WI-FI | — | next page |
-| GLO again | SCREEN | THEME: the screen's colours (AMBER MONO as it comes, TEAL, AMBER, CYAN, ICE, GREEN, LIME, VIOLET, PINK, RED, MONO) | SKY: the sky of HOME, FX and the show (DAY, NIGHT) | SHOW: the show after so long playing untouched (OFF, 10 S, 30 S, 1 MIN, 2 MIN) | next page |
+| GLO again | SCREEN | THEME: the screen's colours (AMBER MONO as it comes, TEAL, AMBER, CYAN, ICE, GREEN, LIME, VIOLET, PINK, RED, MONO) | SKY: the sky of HOME, LIVE and FX (DAY, NIGHT) | — | next page |
 | GLO again | DEMOS | LOAD: what K2 has picked, into empty patterns | PICK: all the demos, or one song (into an empty SONG) | UPDATE: new demos for old ones left as they came | next page |
 | GLO again | DEBUG | one/two cores | reset peaks/counters | MHZ: the CPU from the next start (360, 396; SAVE) | the last: back to the left |
 | FX | HALL | AMOUNT (into the reverb) | TIME (the tail) | TONE (dark to bright) | DIFFUSE |
@@ -139,7 +139,7 @@ What every version brought: [the releases](https://github.com/gravkode/gravkode-
 SELECT picks the track (S1–S4, D1–D4; on SONG, the row) the keys, ALGO, PRESET, OSC, VOICES and the steps are for: its card fills the screen for a moment, and its name stands at the left of the header; ALGO picks its
 engine (on a drum track: bass drum, snare, hi-hat), OCT- and OCT+ the octave (-2 to +2; on a page with tabs they turn the pages, EDIT held gives the octave there), MASTER the volume, SAVE
 stores the settings and pattern, EDIT opens the sound's pages. Sound pages include the engine's extra controls and OUTPUT (tune, level, AUX mix);
-PRESET browses the factory banks and the user presets for this engine; with a step held, the step's own sound.
+PRESET browses the sounds by kind, factory and your own (OCT-/+ another kind, HOME + SEQ puts the sound back); with a step held, the step's own sound.
 Hold SAVE for the 64 user slots (four pages, OCT-/+); SELECT picks the sound's name, a place of Donetsk oblast; a white key saves or replaces that slot once they show (let go with nothing chosen, the settings are saved). A queued preset
 is written after stopping and releasing the notes; wait for PRESET SAVED before powering off. SEQ turns step mode on (the white keys are the steps; hold one and turn K1..K3 for its note,
 velocity, duration; on another page, EDIT's, LFO, ENV or the mixer's, step mode stays on and a step held locks the
@@ -157,7 +157,7 @@ still trigger voice cuts above 90% of an audio block; the smoothed CPU meter can
 
 ## The engines
 
-K1 TIMBRE, K2 MORPH, K3 HARMONICS (shown with engine-specific names); in ALGO's order (Plaits' own):
+K1 TIMBRE, K2 MORPH, K3 HARMONICS (shown with engine-specific names); in ALGO's order (Plaits' own; its KICK, SNARE and HI-HAT are the drum tracks'):
 
 | # | Engine | TIMBRE | MORPH | HARMONICS |
 | --- | --- | --- | --- | --- |
@@ -174,17 +174,14 @@ K1 TIMBRE, K2 MORPH, K3 HARMONICS (shown with engine-specific names); in ALGO's 
 | 11 | PARTICLE | Density | Reverb to band-pass | Randomness |
 | 12 | STRING | Excitation | Decay | Material |
 | 13 | MODAL | Excitation | Decay | Material |
-| 14 | KICK | Brightness | Decay | Attack, overdrive |
-| 15 | SNARE | Drum modes | Decay | Tone against noise |
-| 16 | HI-HAT | High-pass | Decay | Metal against noise |
-| 17 | VA VCF | Cutoff | Waveform, sub | Resonance |
-| 18 | PHASE DIST | Amount | Asymmetry | Frequency |
-| 19 | 6-OP FM 1 | Brightness | Envelope times | Patch: basses, synths |
-| 20 | 6-OP FM 2 | Brightness | Envelope times | Patch: keys, plucks, percussion |
-| 21 | 6-OP FM 3 | Brightness | Envelope times | Patch: organs, pads, strings, brass |
-| 22 | TERRAIN | Path radius | Path offset | Terrain |
-| 23 | STRING MCH | Chorus, filter | Waveform | Chord |
-| 24 | CHIPTUNE | Inversion, or an arpeggio | Pulse width, sync | Chord |
+| 14 | VA VCF | Cutoff | Waveform, sub | Resonance |
+| 15 | PHASE DIST | Amount | Asymmetry | Frequency |
+| 16 | 6-OP FM 1 | Brightness | Envelope times | Patch: basses, synths |
+| 17 | 6-OP FM 2 | Brightness | Envelope times | Patch: keys, plucks, percussion |
+| 18 | 6-OP FM 3 | Brightness | Envelope times | Patch: organs, pads, strings, brass |
+| 19 | TERRAIN | Path radius | Path offset | Terrain |
+| 20 | STRING MCH | Chorus, filter | Waveform | Chord |
+| 21 | CHIPTUNE | Inversion, or an arpeggio | Pulse width, sync | Chord |
 
 A note plays an engine as Plaits' trigger would: most engines sound while the note is held; STRING and MODAL are
 struck, then keep sounding; the drums, the 6-OP FM banks, SPEECH's words and PARTICLE take each note as a gate. The
@@ -196,7 +193,7 @@ In Chrome or Edge, open [https://gravkode.github.io/gravkode-fm1/install/](https
 and press Install. The page also leads to [The Firmware Hub](https://thefirmwarehub.com/?q=terykons), which installs the same release. The site also has the manual and Terykons in the browser, played with the mouse or the keyboard.
 
 From a build of your own: `python3 terykons/site/build.py --out terykons/build/site --pkg
-terykons/build/terykons-1.13.0.fwsc --version 1.13.0`, then `python3 -m http.server 8080 --directory terykons/build/site`
+terykons/build/terykons-1.14.0.fwsc --version 1.14.0`, then `python3 -m http.server 8080 --directory terykons/build/site`
 and `http://localhost:8080/install/`.
 
 The same page writes M-VAVE's stock firmware back. Installing is at your own risk.
@@ -214,7 +211,7 @@ Docker), JieLi's AC79 SDK and Python with Pillow.
 ```bash
 git clone --recursive https://github.com/gravkode/gravkode-fm1
 export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/fw-AC79_AIoT_SDK"
-python3 base/tools/build.py terykons --release 1.13.0  # terykons/build/terykons-1.13.0.fwsc
+python3 base/tools/build.py terykons --release 1.14.0  # terykons/build/terykons-1.14.0.fwsc
 python3 base/tools/build.py terykons --host             # the simulator, for the tests:
 python3 terykons/tests/run_all.py                       # every test that needs no FM-1
 python3 base/tools/build.py terykons --web              # the browser emulator (Emscripten)

@@ -14,13 +14,13 @@
   },
   {
    "id": "line",
-   "do": ["HOME SELECT +2 = S4 STRING", "OCT+ = OCTAVE +0", "ALGORITHM +10 = ALGO TERRAIN", "PRESET +7 = PRESET I UDACHNE", "B1 SEQ = STEP ON", "W1 W4 W6 W9 W12 = STEP 12 F#3", "[W6] K1 +3 = NOTE A3", "[W12] K1 +1 = NOTE G3", "[SEQ] W14 = LENGTH 14", "wait 7 bars", "shot"]
+   "do": ["HOME SELECT +2 = S4 STRING", "OCT+ = OCTAVE +0", "ALGORITHM +7 = ALGO TERRAIN", "PRESET +7 = PRESET I UDACHNE", "B1 SEQ = STEP ON", "W1 W4 W6 W9 W12 = STEP 12 F#3", "[W6] K1 +3 = NOTE A3", "[W12] K1 +1 = NOTE G3", "[SEQ] W14 = LENGTH 14", "wait 7 bars", "shot"]
   },
   {"id": "stab", "do": ["HOME SELECT -1 = S3 CHORDS", "PRESET +6 = PRESET I LUHANSKE", "B1 SEQ = STEP ON", "W4 = STEP 4 F#3", "[SEQ] W7 = LENGTH 7", "[FX] SELECT +2 = PAGE ECHO, 3 OF 6", "K1 +45 = AMOUNT 45", "K3 +20 = FEEDBACK 55", "wait 2 bars"]},
   {"id": "breath", "do": ["HOME SELECT +1 = S4 TERRAIN", "LFO = PAGE MOD", "K3 +2 = LFO DEST CUTOFF", "K1 -17 = LFO RATE 0", "K2 +25 = LFO DEPTH 39", "wait 6 bars", "shot"]},
   {
    "id": "tops",
-   "do": ["SEQ = STEP ON", "B8 = D4 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +10 = PRESET I KAMIANKA", "W3 W7 W11 W15 = STEP 15 C4", "B7 = D3 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +7 = PRESET I SOLEDAR", "W1 W2 W3 W4 W5 W6 W7 W8 W9 W10 W11 W12 W13 W14 W15 W16 = STEP 16 C4", "ARP = PAGE RANDOM, 1 OF 2", "K2 +80 = VELOCITY 80%", "wait 2 bars"]
+   "do": ["SEQ = STEP ON", "B8 = D4 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +5 = PRESET I KAMIANKA", "W3 W7 W11 W15 = STEP 15 C4", "B7 = D3 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +5 = PRESET I SOLEDAR", "W1 W2 W3 W4 W5 W6 W7 W8 W9 W10 W11 W12 W13 W14 W15 W16 = STEP 16 C4", "ARP = PAGE RANDOM, 1 OF 2", "K2 +80 = VELOCITY 80%", "wait 2 bars"]
   },
   {"id": "mix", "do": ["SEL = PAGE MIXER, 1 OF 5", "K1 -55 = VOL D3 45", "SELECT +1 = D4 RING HAT", "K1 -45 = VOL D4 55", "SELECT -4 = S4 TERRAIN", "K1 -20 = VOL S4 80", "SELECT +1 = D1 SYN KICK", "K2 -100 = SEND D1 0%", "SELECT -3 = S2 VA VCF", "K2 -100 = SEND S2 0%", "SELECT +1 = S3 CHORDS", "SEL = PAGE PAN, 2 OF 5", "K2 +80 = WIDTH S3 80%"]},
   {"id": "master", "do": ["[FX] SELECT +1 = PAGE MASTER, 4 OF 6", "K1 +35 = DRIVE 35", "K4 +20 = GAIN +10 DB", "PLAY = STOP", "SAVE = SAVED"]}

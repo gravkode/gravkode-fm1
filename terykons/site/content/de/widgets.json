@@ -1,12 +1,41 @@
 {
- "morph": {
-  "label": "MORPH: von Szene A zu Szene B",
-  "note": "Ein Beispiel mit zwei Szenen. Es bewegt sich nur, was in ihnen verschieden ist; den Rest des Mixes hast du wie immer selbst in der Hand."
+ "cuts": {
+  "label": "Zwei Takte in Sechzehnteln: was die Taste mit ihnen macht",
+  "note": "Läuft der Song, folgt das Muster seinen Takten. `LOOP` und `TAPE STOP` beginnen in dem Moment, in dem du drückst.",
+  "says": [
+   "Nur der letzte Schlag des Takts bewegt sich. Gemacht für das Ende einer Phrase.",
+   "Ein paar Wiederholungen und Sprünge zurück, der Beat ist noch gut zu erkennen.",
+   "Mehr als die Hälfte der Sechzehntel ist nicht mehr an ihrem Platz.",
+   "Nur die erste Sechzehntel jedes Schlags bleibt in Ruhe.",
+   "Eine Achtel ab dem Moment, in dem du drückst, im Kreis.",
+   "Eine Sechzehntel ab dem Moment, in dem du drückst: doppelt so oft.",
+   "Jede Sechzehntel rückwärts.",
+   "Das Band wird langsamer und steht nach zwei Schlägen still."
+  ],
+  "marks": {
+   ".": "wie sie ist",
+   "r": "zweimal",
+   "R": "viermal",
+   "b": "rückwärts",
+   "u": "eine Oktave höher",
+   "d": "eine Oktave tiefer",
+   "g": "nur die Hälfte"
+  },
+  "play": "Los",
+  "stop": "Stopp"
  },
- "macros": {
-  "label": "Makros in LIVE: drei Regler und was sie steuern",
-  "depth": "Tiefe {n}",
-  "note": "So kommt ein neuer FM-1. Auf der Seite `MAP` nimmt jeder Regler bis zu vier Parameter, jeden mit einer Tiefe von −100 bis +100. [[K1]] hat auch vier Plätze, zusätzlich zum Morph."
+ "livek": {
+  "label": "Die Regler von LIVE und was sie bewegen",
+  "note": "Die Werte unter den Reglern sind die eines neuen FM-1.",
+  "fine": [
+   "doppelt so grob",
+   "wie die Taste heißt",
+   "doppelt so fein",
+   "viermal feiner"
+  ],
+  "off": "kein Filter",
+  "lp": "darüber still",
+  "hp": "darunter still"
  },
  "song": {
   "label": "Takt des Songs",
@@ -93,7 +122,7 @@
   "in": "Eingang {n}",
   "out": "Ausgang 1–2",
   "spk": "Lautsprecher",
-  "d_mix": "Stereo. Der ganze Mix, wie er aus dem FM-1 kommt: Panorama, Effekte, `MASTER`, `GLUE`, `EQ` und der DJ-Filter von LIVE. Der Pegel hängt nicht am Regler [[MASTER]].",
+  "d_mix": "Stereo. Der ganze Mix, wie er aus dem FM-1 kommt: Panorama, Effekte, `MASTER`, `GLUE`, `EQ`, danach die Effekte und das Filter von LIVE. Der Pegel hängt nicht am Regler [[MASTER]].",
   "d_trk": "Mono. Spur {t} allein: nach `VOL`, dem Filter im Mixer und dem Sidechain, ohne Panorama, Effekte und Master.",
   "d_back": "Stereo. Der Ton des Computers läuft über Lautsprecher und Kopfhörer des FM-1, so laut, wie [[MASTER]] steht. In die Aufnahme kommt er nicht zurück.",
   "ch": "Kanal",

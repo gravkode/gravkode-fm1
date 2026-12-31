@@ -79,7 +79,7 @@
   "Packs gehen nur in leere Patterns. Kein Pattern, das du gespeichert hast, wird überschrieben oder gelöscht.",
   "Der Song des Packs kommt nur dann von selbst mit, wenn die Seite `SONG` leer ist. Liegt dort einer von dir, bleibt er, bis du das Häkchen setzt.",
   "Vor dem ersten Schreiben bekommst du eine Undo-Datei. „Herausnehmen“ entfernt das Pack, bringt deinen Song zurück und lässt jedes Pattern in Ruhe, das du seitdem geändert hast.",
-  "Du brauchst Terykons 1.7.0 oder neuer. Eigene `LIVE`-Sets haben die Packs nicht, deine Szenen bleiben, wie sie sind."
+  "Du brauchst Terykons 1.7.0 oder neuer."
  ],
  "file_h": "Aus einer Datei",
  "file_t": "Ein Pack, das du heruntergeladen hast, eins von jemand anderem oder eine Undo-Datei.",

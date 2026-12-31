@@ -1,7 +1,7 @@
 {
  "title": "Guide interactif",
  "seo": "Guide interactif du M-VAVE FM-1 · Terykons",
- "description": "Des schémas de Terykons à toucher : la façade du FM-1, le trajet du son, le séquenceur, le morph, le morceau, l'USB et Link.",
+ "description": "Des schémas de Terykons à toucher : la façade du FM-1, le trajet du son, le séquenceur, les découpes de LIVE, le morceau, l'USB et Link.",
  "lead": "Ici, on vient appuyer. Chaque schéma marche au doigt, à la souris ou au clavier.",
  "sections": [
   {
@@ -36,15 +36,15 @@
        "b": "Ouvrir"
       },
       {
-       "to": "live#morph",
-       "h": "Le morph de LIVE",
-       "t": "Le wagonnet va de la scène A à la scène B et les paramètres le suivent.",
+       "to": "live#cuts",
+       "h": "Les découpes de LIVE",
+       "t": "Un wagonnet au-dessus de deux mesures : vois ce que chaque touche fait de chaque double croche.",
        "b": "Ouvrir"
       },
       {
-       "to": "live#macros",
-       "h": "Macros",
-       "t": "Un potard, plusieurs paramètres, chacun avec sa profondeur.",
+       "to": "live#knobs",
+       "h": "Les potards de LIVE",
+       "t": "Quatre potards et ce que chacun bouge dans tout le mix.",
        "b": "Ouvrir"
       },
       {

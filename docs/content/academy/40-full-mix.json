@@ -13,7 +13,7 @@
   },
   {
    "id": "drums",
-   "do": ["B5 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +5 = PRESET C LYMAN", "W1 W5 W9 W13 = STEP 13 C2", "B6 = D2 SNARE", "PRESET +7 = PRESET I YALTA", "W5 W13 = STEP 13 G3", "B7 = D3 HI-HAT", "PRESET +6 = PRESET W SPIRNE", "W1 W2 W4 W5 W6 W8 W9 W10 W12 W13 W14 W16 = STEP 16 C4", "B8 = D4 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +10 = PRESET I KAMIANKA", "W3 W7 W11 W15 = STEP 15 C4", "PLAY = PLAY", "wait 2 bars"]
+   "do": ["B5 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +5 = PRESET C LYMAN", "W1 W5 W9 W13 = STEP 13 C2", "B6 = D2 SNARE", "PRESET +7 = PRESET I YALTA", "W5 W13 = STEP 13 G3", "B7 = D3 HI-HAT", "PRESET +4 = PRESET W SPIRNE", "W1 W2 W4 W5 W6 W8 W9 W10 W12 W13 W14 W16 = STEP 16 C4", "B8 = D4 HI-HAT", "ALGORITHM +1 = ALGO RING HAT", "PRESET +5 = PRESET I KAMIANKA", "W3 W7 W11 W15 = STEP 15 C4", "PLAY = PLAY", "wait 2 bars"]
   },
   {"id": "levels", "do": ["SEL = PAGE MIXER, 1 OF 5", "K1 -52 = VOL D4 48", "SELECT -1 = D3 HI-HAT", "K1 -50 = VOL D3 50", "SELECT -1 = D2 SNARE", "K1 -42 = VOL D2 58", "wait 2 bars"]},
   {"id": "chord", "do": ["SEL = PAGE PAN, 2 OF 5", "SELECT -3 = S3 CHORDS", "K2 +80 = WIDTH S3 80%", "SEL = PAGE FILTER, 3 OF 5", "K1 +20 = FILTER S3 HP 220", "wait 2 bars"]},
@@ -24,7 +24,7 @@
    "do": ["SEL = PAGE MIXER, 1 OF 5", "K2 -100 = SEND S2 0%", "SELECT +3 = D1 SYN KICK", "K2 -100 = SEND D1 0%", "SELECT +1 = D2 SNARE", "K2 -70 = SEND D2 30%", "SELECT +1 = D3 HI-HAT", "K2 -100 = SEND D3 0%", "K4 -35 = PAN D3 L35", "SELECT +1 = D4 RING HAT", "K2 -85 = SEND D4 15%", "K4 +30 = PAN D4 R30", "FX = PAGE HALL, 1 OF 6", "K1 +45 = AMOUNT 45", "FX = PAGE TAPE, 2 OF 6", "K1 +3 = QUALITY DIRTY TAPE", "FX = PAGE ECHO, 3 OF 6", "K1 +35 = AMOUNT 35", "wait 4 bars", "shot"]
   },
   {"id": "master", "do": ["FX = PAGE MASTER, 4 OF 6", "K1 +50 = DRIVE 50", "K4 +22 = GAIN +11 DB", "FX = PAGE GLUE, 5 OF 6", "K1 +45 = GLUE 45", "wait 2 bars", "shot"]},
-  {"id": "check", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "K2 -40 = FILTER -40", "wait 2 bars", "K2 +60 = FILTER 20", "wait 2 bars", "K2 -20 = FILTER 0", "PLAY = STOP", "SAVE = SAVED"]}
+  {"id": "check", "do": ["[HOME] SEL = PAGE LIVE", "K2 -40 = FILTER -40", "wait 2 bars", "K2 +60 = FILTER 20", "wait 2 bars", "K2 -20 = FILTER 0", "PLAY = STOP", "SAVE = SAVED"]}
  ],
  "takes": {
   "before": {"after": "drums", "do": ["[FX] SELECT +3", "K4 +17"], "bars": 4},
@@ -34,7 +34,7 @@
  "compare": [["before", "levels"], ["levels", "result"]],
  "tries": [
   {"after": "check", "do": ["SEL = PAGE MIXER, 1 OF 5", "K1 -8 = VOL D4 40"]},
-  {"after": "check", "do": ["B2 = S2 VA VCF", "SEL = PAGE MIXER, 1 OF 5", "SEL = PAGE PAN, 2 OF 5", "SEL = PAGE FILTER, 3 OF 5", "SEL = PAGE SIDECHAIN, 4 OF 5", "K2 -30 = DEPTH 70%"]},
+  {"after": "check", "do": ["SEL = PAGE MIXER, 1 OF 5", "SELECT -6 = S2 VA VCF", "SEL = PAGE PAN, 2 OF 5", "SEL = PAGE FILTER, 3 OF 5", "SEL = PAGE SIDECHAIN, 4 OF 5", "K2 -30 = DEPTH 70%"]},
   {"after": "check", "do": ["[FX] SELECT -1 = PAGE MASTER, 4 OF 6", "K4 +2 = GAIN +12 DB", "K4 -2 = GAIN +11 DB"]},
   {"after": "check", "do": ["FX = PAGE GLUE, 5 OF 6", "K1 -45 = GLUE OFF", "K1 +45 = GLUE 45"]},
   {"after": "check", "do": ["FX = PAGE GLUE, 5 OF 6", "FX = PAGE EQ, 6 OF 6", "FX = PAGE HALL, 1 OF 6", "K1 +15 = AMOUNT 60", "K2 +20 = TIME 60"]}

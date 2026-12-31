@@ -1,124 +1,85 @@
 {
  "title": "LIVE: toda la mezcla en tus manos",
- "seo": "LIVE en el FM-1: morph, macros y grupos de mute · Terykons",
- "description": "LIVE en el FM-1: dos escenas con morph, macros, cuatro grupos de mute y un filtro DJ. Cómo prepararlo y cómo tocarlo.",
- "lead": "[[HOME+SEL]] abre una página donde un mando lleva la mezcla de una escena a otra y las teclas quitan y devuelven pistas.",
+ "seo": "LIVE en el FM-1: mutes, cortes, bucles y filtro · Terykons",
+ "description": "LIVE en el FM-1: mantén FX en cualquier página y tendrás mutes, solos, cuatro cortes, bucles, una parada de cinta y un filtro para toda la mezcla.",
+ "lead": "Mantén [[FX]] en cualquier página. Las teclas quitan pistas y trocean el ritmo, y cuatro mandos mueven toda la mezcla.",
  "jump": true,
  "sections": [
   {
-   "id": "morph",
+   "id": "hold",
    "look": "fire",
-   "short": "Escenas",
-   "h": "Dos escenas, una vagoneta",
-   "t": "Una escena recuerda nivel, envío, panorama, timbre, filtros, saturación, efectos y máster. `MORPH` lo lleva todo de A a B con un mando. Muévelo y mira.",
+   "short": "Mantener FX",
+   "h": "Un botón, desde cualquier página",
+   "t": "Mientras mantienes [[FX]], LIVE se pone encima de lo que estabas haciendo. Suelta y vuelves ahí.",
    "b": [
     {
-     "w": "morph"
-    },
-    {
      "left": {
-      "sub": "Captura las tuyas",
       "steps": [
-       "Deja la mezcla como debe empezar. Pulsa [[HOME+SEL]].",
-       "Mantén [[EDIT]] y pulsa la tecla blanca 1. Ya tienes la escena A.",
-       "Ve a las páginas de siempre y deja la mezcla como debe terminar.",
-       "Vuelve a LIVE, mantén [[EDIT]] y pulsa la tecla 2. Ahora gira [[K1]]."
+       "Pulsa [[PLAY]]. Da igual qué página esté abierta.",
+       "Mantén [[FX]] y toca la blanca 5: la primera pista de batería desaparece. Tócala otra vez y vuelve.",
+       "Suelta [[FX]]. Vuelve tu página, y lo que has silenciado sigue en silencio.",
+       "¿Necesitas las dos manos? Mantén [[FX]] y pulsa [[HOME]]: LIVE se queda abierta. [[HOME]] la cierra."
       ]
      },
      "right": {
-      "shot": "live | La página LIVE: la vagoneta entre las escenas A y B",
-      "say": "Solo se mueve lo que cambia entre las escenas. Los locks de los pasos siguen sonando y las escenas valen para todos los patrones."
-     }
-    }
-   ]
-  },
-  {
-   "id": "macros",
-   "look": "plain",
-   "short": "Macros",
-   "h": "Macros: un mando, varios movimientos",
-   "t": "`FILTER`, `SPACE` y `HEAT` funcionan desde el principio. Gíralos para ver adónde van.",
-   "b": [
-    {
-     "w": "macros"
-    },
-    {
-     "left": {
-      "sub": "Pruébalo: quita el bajo hacia un corte",
-      "steps": [
-       "En LIVE pulsa la tecla blanca 4: se abre `MAP`.",
-       "[[K1]] elige el mando y [[K2]] un hueco libre.",
-       "Pon [[K3]] en `S1 VOL` y [[K4]] en −25.",
-       "La tecla 4 vuelve a LIVE. El mando quita hasta 25 puntos al nivel de la primera pista."
-      ]
-     },
-     "right": {
-      "shot": "live-map | La página MAP: los destinos de un macro",
-      "say": "Se puede asignar nivel, envío, panorama, timbre, `MORPH`, saturación, corte y resonancia de cada pista, además de los efectos y el máster. Con profundidad 0 se quita."
+      "shot": "live-main | La página LIVE: la vagoneta sobre dos compases, las pistas, los efectos y los cuatro mandos",
+      "say": "Un toque corto de [[FX]] abre sus páginas, como antes. [[HOME+SEL]] también abre LIVE."
      }
     }
    ]
   },
   {
    "id": "mutes",
+   "look": "plain",
    "short": "Mutes",
-   "h": "Mutes: un corte con un toque",
-   "t": "Las teclas 9–16 quitan y devuelven las pistas una a una. Cuatro grupos lo hacen de golpe.",
+   "h": "Mutes: un break con un toque",
+   "t": "Las blancas 1–8 quitan pistas y las devuelven. Las negras dejan una pista sola.",
    "b": [
     {
      "left": {
       "steps": [
-       "Con las teclas 9–16 silencia lo que debe callar, por ejemplo el bombo y el bajo.",
-       "Mantén [[EDIT]] y pulsa la tecla 5. Primer grupo guardado.",
-       "Devuelve todas las pistas y guárdalo en la tecla 6.",
-       "Ahora la 5 es el corte y la 6, el drop."
+       "Pon una demo y mantén [[FX]].",
+       "Pulsa [[OCT-]]: desaparecen las cuatro pistas de batería.",
+       "Espera cuatro compases y pulsa [[OCT+]] en el primer tiempo: vuelve todo."
       ]
      },
      "right": {
       "rows": [
        [
-        "Tecla blanca",
+        "Tecla",
         "Qué hace"
        ],
        [
-        "1, 2",
-        "Escena A, escena B"
+        "Blancas 1–8",
+        "Mute de las pistas S1–S4, D1–D4"
        ],
        [
-        "3",
-        "LIVE activo o en bypass"
+        "Negras 1–8",
+        "Solo de esas mismas pistas"
        ],
        [
-        "4",
-        "Abre y cierra `MAP`"
+        "Blancas 9–12",
+        "`CUT 1` a `CUT 4`, mientras mantienes"
        ],
        [
-        "5–8",
-        "Grupos de mute 1–4"
+        "Blancas 13, 14",
+        "`LOOP 1/8` y `LOOP 1/16`, mientras mantienes"
        ],
        [
-        "9–16",
-        "Silencia las pistas S1–S4, D1–D4"
+        "Blanca 15",
+        "`REVERSE`, mientras mantienes"
        ],
        [
-        "[[EDIT]] + 1, 2",
-        "Captura la escena A o B"
+        "Blanca 16",
+        "`TAPE STOP`, mientras mantienes"
        ],
        [
-        "[[EDIT]] + 3",
-        "LIVE en bypass y los mandos en reposo"
+        "[[OCT-]]",
+        "Quita la batería"
        ],
        [
-        "[[EDIT]] + 5–8",
-        "Guarda un grupo de mute"
-       ],
-       [
-        "[[EDIT]] + 9–14",
-        "El set preparado de las demos 1–6"
-       ],
-       [
-        "[[EDIT]] + 16",
-        "Recuperar lo que había antes del set"
+        "[[OCT+]]",
+        "Devuelve todas las pistas, quita los solos y deja los mandos en reposo"
        ]
       ]
      }
@@ -129,23 +90,77 @@
    ]
   },
   {
-   "id": "sets",
-   "short": "Sets",
-   "h": "Un set preparado para cada demo",
-   "t": "Las escenas A y B, las asignaciones de los mandos y cuatro grupos de mute ya están hechos para las seis demos. Solo falta tocar.",
+   "id": "cuts",
+   "short": "Cortes",
+   "h": "Cortes, bucles y una parada de cinta",
+   "t": "Mantén una blanca de la 9 a la 16 y se trocea la propia mezcla, al tempo de la canción. Suelta y la canción sigue desde donde estaría sin ti.",
+   "b": [
+    {
+     "w": "cuts"
+    },
+    {
+     "left": {
+      "sub": "Pruébalo: un redoble que nadie ha escrito",
+      "steps": [
+       "Abre LIVE y pulsa [[PLAY]]. Escucha compás y medio.",
+       "Mantén la blanca 9 los dos últimos tiempos y suelta.",
+       "Un compás después, mantén la blanca 13 un tiempo y la blanca 14 otro.",
+       "No toques nada durante dos compases. Tras un ritmo liso, el siguiente redoble vuelve a funcionar."
+      ]
+     },
+     "right": {
+      "shot": "live-loop | LOOP 1/8 mantenido: su nombre sobre la escena",
+      "say": "¿Varias teclas a la vez? Suena la última que has pulsado y, cuando sube, vuelve la que sigue abajo."
+     }
+    }
+   ]
+  },
+  {
+   "id": "knobs",
+   "look": "plain",
+   "short": "Mandos",
+   "h": "Cuatro mandos para toda la mezcla",
+   "t": "Suman a lo que está puesto en las páginas. Gíralos y mira qué se mueve.",
+   "b": [
+    {
+     "w": "livek"
+    },
+    {
+     "ticks": [
+      "`FILTER` va el último, después de `GLUE` y `EQ`.",
+      "`SPACE` se oye en las pistas que tienen algo de `SEND`.",
+      "`HEAT` pasa por el `MIX` de la página `MASTER`: con ese mando a 0 no hay calor.",
+      "Al cerrar LIVE los mandos siguen actuando, y en la cabecera pone `LIVE`. [[OCT+]] deja los cuatro en reposo."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drop",
+   "look": "fire",
+   "short": "Break y drop",
+   "h": "Un break y un drop en ocho compases",
+   "t": "Todo lo anterior en un solo gesto. Toca con `ACID TECHNO`.",
    "b": [
     {
      "left": {
       "steps": [
-       "Elige una demo: [[HOME]] + tecla blanca 1–6. Abre LIVE: [[HOME+SEL]].",
-       "Mantén [[EDIT]] y pulsa la blanca 9 para la primera demo, la 10 para la segunda y así hasta la 14. La pantalla dice `LIVE SET` y el estilo.",
-       "El set entra en bypass y el sonido no cambia. Pulsa [[PLAY]], luego la tecla 1, y gira [[K1]].",
-       "Teclas 5–8: solo batería, bajo y batería, break, todo."
+       "Elige la quinta demo: [[HOME]] + blanca 5. Después, [[HOME+SEL]] y [[PLAY]].",
+       "En los dos últimos tiempos del segundo compás mantén la blanca 16: la cinta se para.",
+       "Con el nuevo compás, suéltala y pulsa [[OCT-]]. Lleva [[K2]] despacio a la izquierda, hasta −30.",
+       "En el último tiempo del cuarto compás mantén la blanca 14. En el primer tiempo suelta y pulsa [[OCT+]]."
       ]
      },
      "right": {
-      "shot": "live-ask | El FM-1 pregunta antes de cambiar tus escenas",
-      "say": "Si LIVE ya guarda escenas tuyas, el FM-1 pregunta antes. No sueltes [[EDIT]] y pulsa la misma tecla otra vez. [[EDIT]] + 16 recupera lo tuyo hasta que apagues."
+      "shot": "live-tape | La blanca 16 mantenida: TAPE STOP",
+      "say": "Los mismos gestos en una grabación.",
+      "go": [
+       {
+        "to": "music#live",
+        "b": "Escucharlo",
+        "main": true
+       }
+      ]
      }
     }
    ]
@@ -153,15 +168,17 @@
   {
    "id": "stage",
    "look": "plain",
-   "short": "En directo",
-   "h": "Lo que conviene saber antes de salir",
+   "short": "En el escenario",
+   "h": "Lo que conviene saber antes de tocar",
    "b": [
     {
      "ticks": [
-      "Sales de LIVE y sigue actuando. Para recuperar la mezcla pulsa 3 (bypass) o [[EDIT]] + 3 (mandos en reposo).",
-      "Mientras suena una escena, mantiene sus valores: ni un preset, ni un fader, ni otro patrón los mueven. Lo que gires se oirá al salir del bypass.",
-      "El filtro DJ va el último, tras `GLUE` y `EQ`. Se oye en la salida y en la mezcla USB 1–2; las pistas sueltas 3–10 salen sin él.",
-      "[[SAVE]] guarda escenas, destinos y grupos con el FM-1 parado. Al encender, LIVE está en bypass."
+      "Los mutes y los solos son los mismos del mezclador. Se quedan al cambiar de patrón, y [[SAVE]] guarda los mutes.",
+      "Un efecto dura mientras su tecla está abajo, aunque ya hayas soltado [[FX]].",
+      "Mientras mantienes un efecto, `ECHO` calla: comparten la memoria.",
+      "Los efectos y el filtro están en la salida y en la mezcla USB 1–2. Las pistas sueltas 3–10 salen sin ellos.",
+      "Nada de esto se escribe en el patrón. Al encender, los cuatro mandos están en reposo.",
+      "Las escenas, `MAP` y los grupos de mute de las versiones hasta la 1.13 ya no están. Los patrones, los sonidos y las canciones suenan igual."
      ]
     },
     {
@@ -173,7 +190,7 @@
       },
       {
        "to": "manual:#live",
-       "b": "LIVE en el manual (en inglés)"
+       "b": "LIVE en el manual"
       }
      ]
     }

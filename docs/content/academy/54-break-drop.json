@@ -1,0 +1,311 @@
+{
+ "n": 54,
+ "level": 6,
+ "minutes": 16,
+ "hard": 3,
+ "bpm": 148,
+ "key": "G sharp minor",
+ "from": null,
+ "screen_words": ["HARD TECHNO"],
+ "steps": [
+  {"id": "copy", "do": ["[HOME] W4 = PATTERN 4", "[HOME] OCT- = COPY PATTERN 4", "[HOME] W7 = PATTERN 7", "[HOME] OCT+ OCT+ = PASTE P4 INTO P7"]},
+  {"id": "groove", "do": ["[HOME] SEL = PAGE LIVE", "PLAY = PLAY", "wait 2 bars"]},
+  {"id": "break", "do": ["W2 W5 = D1 MUTE", "wait 2 bars", "W4 = S4 MUTE", "wait 2 bars", "shot"]},
+  {"id": "roll", "do": ["wait 1 bars", "[W13] wait 811 = LOOP 1/8", "[W14] wait 811 = LOOP 1/16"]},
+  {"id": "stop", "do": ["wait 1.5 bars", "[W16] wait 811 = TAPE STOP"]},
+  {"id": "drop", "do": ["wait 1.5 bars", "[W16] wait 700 = TAPE STOP", "OCT+ = ALL IN", "wait 2 bars"]},
+  {"id": "play", "do": ["W1 W3 W4 = S4 MUTE", "wait 1.94 bars", "OCT+ = ALL IN", "wait 2 bars", "W2 W4 W5 = D1 MUTE", "wait 1 bars", "[W13] wait 811 = LOOP 1/8", "[W14] wait 700 = LOOP 1/16", "OCT+ = ALL IN", "wait 2 bars"]},
+  {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
+ ],
+ "takes": {
+  "siren": {"after": "save", "do": ["W2", "W5"], "bars": 2},
+  "quiet": {"after": "save", "do": ["W2", "W4", "W5"], "bars": 2},
+  "late": {"after": "save", "do": ["W2", "W4", "W5"], "bars": 4, "play": ["wait 2.12 bars", "OCT+", "wait 1.88 bars"]},
+  "result": {
+   "after": "save",
+   "do": ["W1", "W3", "W4"],
+   "bars": 8,
+   "play": [
+    "wait 1.94 bars",
+    "OCT+",
+    "wait 2 bars",
+    "W2",
+    "W4",
+    "W5",
+    "wait 1.06 bars",
+    "sim key w12 down 100, wait 800, key w15 down 100, wait 10, key w12 up, wait 720, tap OCT+, wait 40, key w15 up",
+    "wait 3 bars"
+   ]
+  }
+ },
+ "compare": [["siren", "quiet"]],
+ "tries": [
+  {"after": "break", "shot": "roll", "do": ["sim wait 1000, key w12 down 100, wait 900 = LOOP 1/8"]},
+  {"after": "roll", "shot": "stop", "do": ["sim wait 1000, key w15 down 100, wait 600 = TAPE STOP"]},
+  {"after": "save", "do": ["W5 = D1 MUTE", "OCT+ = ALL IN"]},
+  {"after": "save", "do": ["K3 +50 = SPACE 50", "OCT+ = ALL IN"]},
+  {"after": "save", "do": ["[HOME] W5 = PATTERN 5", "W2 W5 = D1 MUTE", "OCT+ = ALL IN", "[HOME] W7 = PATTERN 7"]}
+ ],
+ "text": {
+  "uk": {
+   "title": "Брейк і дроп двома руками",
+   "short": "Одна рука на м'ютах, друга на ефектах: брейк без низу, розгін і дроп рівно на раз.",
+   "goal": "Зіграти вісім тактів із брейком, розгоном на петлях і дропом, який влучає точно в першу долю.",
+   "lead": "Дроп гучний настільки, наскільки тихо було перед ним. Тож уся робота в брейку: менше низу, менше крику і розгін, який попереджає. Тут усе робиться на одній сторінці `LIVE`: ліва рука глушить доріжки, права тримає ефекти.",
+   "result": "Патерн той самий, а в нього вже є вступ, розвиток, брейк і дроп. Перед дропом стрічка спиняється, і бочка б'є з повної тиші.",
+   "steps": {
+    "copy": {"h": "Візьми гучний матеріал", "t": "Демо `HARD TECHNO` стоїть у четвертому патерні, і в ньому зайняті всі вісім доріжок. Скопіюй його в сьомий."},
+    "groove": {"h": "Розклади руки", "t": "[[HOME+SEL]], [[PLAY]]. Ліва половина клавіш, білі 1–8, це доріжки. Права, білі 9–16, це ефекти. Поклади по руці на кожну."},
+    "break": {
+     "h": "Брейк, який тихіший за дроп",
+     "t": "Натисни білі 2 і 5: баса й бочки немає. Послухай: низу нема, а на слух стало навіть голосніше, десь на 1 дБ. Кричить сирена на [[S4]]. Біла 4 глушить і її, тоді брейк на 1,3 дБ тихіший за повний мікс, і дропу є куди вирости."
+    },
+    "roll": {"h": "Розгін", "t": "Біла 13 на пів такту, тоді біла 14 на пів такту. Повтори стають удвічі частішими, і всі в залі розуміють: зараз щось буде."},
+    "stop": {"h": "Або хай падає", "t": "Дроп можна оголосити й інакше: забрати землю з-під ніг. Біла 16 на останні дві чверті, і стрічка гальмує так, що стає рівно на такт."},
+    "drop": {
+     "h": "Відпусти на раз",
+     "t": "Тримай білу 16, а за шістнадцяту до такту другою рукою натисни [[OCT+]]: доріжки вже повернулись, тільки цього ще ніхто не чує. Відпусти клавішу на першу долю, і бочка, бас та сирена вдарять разом. На 148 BPM шістнадцята це десята частка секунди."
+    },
+    "play": {
+     "h": "Зіграй форму",
+     "t": "Два такти барабанів із басом: білі 1, 3 і 4. [[OCT+]], два такти всього. Білі 2, 4 і 5, це брейк, у його другому такті петлі. [[OCT+]], і два такти дропу."
+    },
+    "save": {"h": "Збережи", "t": "Зупини й збережи. У патерні не змінилася жодна нота: форма тепер у твоїх руках."}
+   },
+   "mistakes": [
+    "Дроп слабший за брейк: у брейку далі грала сирена. Заглуши і її.",
+    "Немає першого удару бочки: [[OCT+]] прийшов після такту. Тисни раніше, ефект тебе прикриє.",
+    "Петля починається з діри: ти натиснув між ударами. Цілься в долю."
+   ],
+   "more": [
+    "Розтягни брейк на чотири такти й веди в ньому [[K3]], `SPACE`, до 50. [[OCT+]] забере його разом із м'ютами.",
+    "Перед дропом прибери саму бочку на останню чверть, без жодного ефекту: біла 5, тоді [[OCT+]]. Часом це сильніше.",
+    "Перейди на патерн 5: там біла 2 теж бас, а біла 5 бочка. Тримай ролі доріжок однаковими, і руки знатимуть кожен твій трек."
+   ],
+   "takes": {"siren": "Брейк із сиреною", "quiet": "Брейк без сирени", "late": "Дроп із запізненням на пів чверті", "result": "Вісім тактів: вступ, усе, брейк, дроп"}
+  },
+  "en": {
+   "title": "Break and drop with both hands",
+   "short": "One hand on the mutes, the other on the effects: a break with no low end, a run-up and a drop right on the one.",
+   "goal": "Play eight bars with a break, a run-up of loops and a drop that lands exactly on the first beat.",
+   "lead": "A drop is as loud as what came before it was quiet. So the work is in the break: less low end, less shouting, and a run-up that gives a warning. All of it happens on one `LIVE` page: the left hand mutes tracks, the right one holds the effects.",
+   "result": "It is the same pattern, and now it has an intro, a build, a break and a drop. Before the drop the tape comes to a stop, and the kick hits out of complete silence.",
+   "steps": {
+    "copy": {"h": "Take something loud", "t": "The demo `HARD TECHNO` sits in pattern four and keeps all eight tracks busy. Copy it into the seventh."},
+    "groove": {"h": "Place your hands", "t": "[[HOME+SEL]], [[PLAY]]. The left half of the keys, white 1–8, is the tracks. The right half, white 9–16, is the effects. Put a hand on each."},
+    "break": {
+     "h": "A break softer than the drop",
+     "t": "Press white 2 and 5: no bass, no kick. Listen: the low end is gone, yet to the ear it got louder, by about 1 dB. The siren on [[S4]] is doing the shouting. White 4 mutes it too; now the break is 1.3 dB softer than the full mix, and the drop has somewhere to rise."
+    },
+    "roll": {
+     "h": "The run-up",
+     "t": "White 13 for half a bar, then white 14 for half a bar. The repeats come twice as often, and everybody in the room understands that something is about to happen."
+    },
+    "stop": {
+     "h": "Or let it fall",
+     "t": "A drop can be announced another way: take the ground from under it. White 16 for the last two beats, and the tape slows down so that it stands still exactly on the bar."
+    },
+    "drop": {
+     "h": "Let go on the one",
+     "t": "Hold white 16, and a sixteenth before the bar press [[OCT+]] with the other hand: the tracks are back already, only nobody hears it yet. Let the key go on the first beat, and the kick, the bass and the siren hit together. At 148 BPM a sixteenth is a tenth of a second."
+    },
+    "play": {
+     "h": "Play the form",
+     "t": "Two bars of drums and bass: white 1, 3 and 4. [[OCT+]], two bars of everything. White 2, 4 and 5 are the break, with the loops in its second bar. [[OCT+]], and two bars of drop."
+    },
+    "save": {"h": "Save it", "t": "Stop and save. Not a note of the pattern has changed: the form is in your hands now."}
+   },
+   "mistakes": [
+    "The drop is weaker than the break: the siren went on playing in the break. Mute it too.",
+    "The first kick is missing: [[OCT+]] came after the bar. Press earlier, the effect will cover for you.",
+    "The loop starts with a hole: you pressed between two hits. Aim at the beat."
+   ],
+   "more": [
+    "Stretch the break to four bars and ride [[K3]], `SPACE`, up to 50 in it. [[OCT+]] takes it away together with the mutes.",
+    "Before the drop take out the kick alone for the last beat, with no effect at all: white 5, then [[OCT+]]. Sometimes that is stronger.",
+    "Go to pattern 5: white 2 is the bass there as well, and white 5 the kick. Keep the same roles on the same tracks, and your hands will know every track you make."
+   ],
+   "takes": {
+    "siren": "The break with the siren",
+    "quiet": "The break without the siren",
+    "late": "The drop, half a beat late",
+    "result": "Eight bars: an intro, everything, a break, the drop"
+   }
+  },
+  "ru": {
+   "title": "Брейк и дроп двумя руками",
+   "short": "Одна рука на мьютах, другая на эффектах: брейк без низа, разгон и дроп ровно на раз.",
+   "goal": "Сыграть восемь тактов с брейком, разгоном на петлях и дропом, который попадает точно в первую долю.",
+   "lead": "Дроп громок настолько, насколько тихо было перед ним. Поэтому вся работа в брейке: меньше низа, меньше крика и разгон, который предупреждает. Здесь всё делается на одной странице `LIVE`: левая рука глушит дорожки, правая держит эффекты.",
+   "result": "Паттерн тот же, а у него уже есть вступление, развитие, брейк и дроп. Перед дропом лента останавливается, и бочка бьёт из полной тишины.",
+   "steps": {
+    "copy": {"h": "Возьми громкий материал", "t": "Демо `HARD TECHNO` стоит в четвёртом паттерне, и в нём заняты все восемь дорожек. Скопируй его в седьмой."},
+    "groove": {"h": "Разложи руки", "t": "[[HOME+SEL]], [[PLAY]]. Левая половина клавиш, белые 1–8, это дорожки. Правая, белые 9–16, это эффекты. Положи по руке на каждую."},
+    "break": {
+     "h": "Брейк, который тише дропа",
+     "t": "Нажми белые 2 и 5: баса и бочки нет. Послушай: низа нет, а на слух стало даже громче, примерно на 1 дБ. Кричит сирена на [[S4]]. Белая 4 глушит и её, тогда брейк на 1,3 дБ тише полного микса, и дропу есть куда вырасти."
+    },
+    "roll": {"h": "Разгон", "t": "Белая 13 на полтакта, потом белая 14 на полтакта. Повторы становятся вдвое чаще, и все в зале понимают: сейчас что-то будет."},
+    "stop": {"h": "Или пусть падает", "t": "Дроп можно объявить и иначе: забрать землю из-под ног. Белая 16 на последние две четверти, и лента тормозит так, что встаёт ровно на такт."},
+    "drop": {
+     "h": "Отпусти на раз",
+     "t": "Держи белую 16, а за шестнадцатую до такта другой рукой нажми [[OCT+]]: дорожки уже вернулись, только этого ещё никто не слышит. Отпусти клавишу на первую долю, и бочка, бас и сирена ударят вместе. На 148 BPM шестнадцатая это десятая доля секунды."
+    },
+    "play": {
+     "h": "Сыграй форму",
+     "t": "Два такта барабанов с басом: белые 1, 3 и 4. [[OCT+]], два такта всего. Белые 2, 4 и 5, это брейк, во втором его такте петли. [[OCT+]], и два такта дропа."
+    },
+    "save": {"h": "Сохрани", "t": "Останови и сохрани. В паттерне не изменилась ни одна нота: форма теперь в твоих руках."}
+   },
+   "mistakes": [
+    "Дроп слабее брейка: в брейке дальше играла сирена. Заглуши и её.",
+    "Нет первого удара бочки: [[OCT+]] пришёл после такта. Жми раньше, эффект тебя прикроет.",
+    "Петля начинается с дыры: ты нажал между ударами. Целься в долю."
+   ],
+   "more": [
+    "Растяни брейк на четыре такта и веди в нём [[K3]], `SPACE`, до 50. [[OCT+]] заберёт его вместе с мьютами.",
+    "Перед дропом убери одну бочку на последнюю четверть, без всяких эффектов: белая 5, потом [[OCT+]]. Иногда это сильнее.",
+    "Перейди на паттерн 5: там белая 2 тоже бас, а белая 5 бочка. Держи роли дорожек одинаковыми, и руки будут знать каждый твой трек."
+   ],
+   "takes": {"siren": "Брейк с сиреной", "quiet": "Брейк без сирены", "late": "Дроп с опозданием на полчетверти", "result": "Восемь тактов: вступление, всё, брейк, дроп"}
+  },
+  "es": {
+   "title": "Corte y drop a dos manos",
+   "short": "Una mano en los mutes, la otra en los efectos: un corte sin graves, una subida y un drop justo en el uno.",
+   "goal": "Tocar ocho compases con un corte, una subida hecha de bucles y un drop que caiga exacto en el primer tiempo.",
+   "lead": "Un drop es tan fuerte como silencioso fue lo de antes. Así que el trabajo está en el corte: menos graves, menos gritos y una subida que avise. Todo se hace en una sola página, `LIVE`: la mano izquierda silencia pistas, la derecha mantiene los efectos.",
+   "result": "El patrón es el mismo y ya tiene intro, desarrollo, corte y drop. Antes del drop la cinta se para, y el bombo golpea desde el silencio total.",
+   "steps": {
+    "copy": {"h": "Coge algo fuerte", "t": "La demo `HARD TECHNO` está en el patrón cuatro y tiene ocupadas las ocho pistas. Cópiala en el siete."},
+    "groove": {
+     "h": "Coloca las manos",
+     "t": "[[HOME+SEL]], [[PLAY]]. La mitad izquierda del teclado, blancas 1–8, son las pistas. La derecha, blancas 9–16, los efectos. Pon una mano en cada una."
+    },
+    "break": {
+     "h": "Un corte más suave que el drop",
+     "t": "Pulsa las blancas 2 y 5: fuera el bajo y el bombo. Escucha: no hay graves y, aun así, al oído suena más fuerte, cerca de 1 dB. Quien grita es la sirena de [[S4]]. La blanca 4 la silencia también: el corte queda 1,3 dB por debajo de la mezcla completa, y el drop tiene hacia dónde crecer."
+    },
+    "roll": {
+     "h": "La subida",
+     "t": "La blanca 13 medio compás y luego la blanca 14 medio compás. Las repeticiones van el doble de seguidas, y toda la sala entiende que está a punto de pasar algo."
+    },
+    "stop": {
+     "h": "O deja que caiga",
+     "t": "Hay otra forma de anunciar un drop: quitarle el suelo. La blanca 16 los dos últimos tiempos, y la cinta frena hasta quedarse quieta justo en el compás."
+    },
+    "drop": {
+     "h": "Suelta en el uno",
+     "t": "Mantén la blanca 16 y, una semicorchea antes del compás, pulsa [[OCT+]] con la otra mano: las pistas ya han vuelto, solo que aún no las oye nadie. Suelta la tecla en el primer tiempo, y el bombo, el bajo y la sirena golpean juntos. A 148 BPM una semicorchea es una décima de segundo."
+    },
+    "play": {
+     "h": "Toca la forma",
+     "t": "Dos compases de batería y bajo: blancas 1, 3 y 4. [[OCT+]], dos compases de todo. Blancas 2, 4 y 5: el corte, con los bucles en su segundo compás. [[OCT+]], y dos compases de drop."
+    },
+    "save": {"h": "Guárdalo", "t": "Para y guarda. En el patrón no ha cambiado ni una nota: la forma está ahora en tus manos."}
+   },
+   "mistakes": [
+    "El drop es más flojo que el corte: la sirena seguía sonando en el corte. Silénciala también.",
+    "Falta el primer golpe del bombo: [[OCT+]] llegó después del compás. Pulsa antes, el efecto te cubre.",
+    "El bucle empieza con un hueco: has pulsado entre dos golpes. Apunta al tiempo."
+   ],
+   "more": [
+    "Alarga el corte a cuatro compases y sube en él [[K3]], `SPACE`, hasta 50. [[OCT+]] se lo lleva junto con los mutes.",
+    "Antes del drop quita solo el bombo en el último tiempo, sin ningún efecto: la blanca 5 y luego [[OCT+]]. A veces eso es más fuerte.",
+    "Ve al patrón 5: también ahí la blanca 2 es el bajo y la blanca 5 el bombo. Da a cada pista siempre el mismo papel, y tus manos conocerán todos tus temas."
+   ],
+   "takes": {"siren": "El corte con la sirena", "quiet": "El corte sin la sirena", "late": "El drop, medio tiempo tarde", "result": "Ocho compases: intro, todo, corte, drop"}
+  },
+  "fr": {
+   "title": "Break et drop à deux mains",
+   "short": "Une main sur les mutes, l'autre sur les effets : un break sans grave, une montée et un drop pile sur le un.",
+   "goal": "Jouer huit mesures avec un break, une montée faite de boucles et un drop qui tombe exactement sur le premier temps.",
+   "lead": "Un drop est aussi fort que ce qui le précédait était calme. Tout le travail est donc dans le break : moins de grave, moins de cris, et une montée qui prévient. Tout se passe sur une seule page, `LIVE` : la main gauche coupe des pistes, la droite tient les effets.",
+   "result": "C'est le même pattern, et il a maintenant une intro, une progression, un break et un drop. Avant le drop la bande s'arrête, et le kick frappe dans un silence complet.",
+   "steps": {
+    "copy": {"h": "Prends quelque chose de fort", "t": "La démo `HARD TECHNO` est dans le pattern quatre et occupe les huit pistes. Copie-la dans le sept."},
+    "groove": {
+     "h": "Place tes mains",
+     "t": "[[HOME+SEL]], [[PLAY]]. La moitié gauche du clavier, touches blanches 1–8, ce sont les pistes. La droite, touches blanches 9–16, les effets. Pose une main sur chacune."
+    },
+    "break": {
+     "h": "Un break plus bas que le drop",
+     "t": "Appuie sur les touches blanches 2 et 5 : plus de basse, plus de kick. Écoute : le grave est parti, et pourtant l'oreille trouve ça plus fort, d'environ 1 dB. C'est la sirène de [[S4]] qui crie. La touche blanche 4 la coupe aussi : le break est alors 1,3 dB sous le mix complet, et le drop a de quoi monter."
+    },
+    "roll": {
+     "h": "La montée",
+     "t": "La touche blanche 13 pendant une demi-mesure, puis la 14 pendant une demi-mesure. Les répétitions se resserrent du double, et toute la salle comprend qu'il va se passer quelque chose."
+    },
+    "stop": {
+     "h": "Ou laisse tomber",
+     "t": "On peut annoncer un drop autrement : retirer le sol. La touche blanche 16 sur les deux derniers temps, et la bande ralentit jusqu'à s'immobiliser pile sur la mesure."
+    },
+    "drop": {
+     "h": "Relâche sur le un",
+     "t": "Maintiens la touche blanche 16 et, une double croche avant la mesure, appuie sur [[OCT+]] de l'autre main : les pistes sont déjà revenues, mais personne ne les entend encore. Relâche sur le premier temps, et le kick, la basse et la sirène frappent ensemble. À 148 BPM, une double croche dure un dixième de seconde."
+    },
+    "play": {
+     "h": "Joue la forme",
+     "t": "Deux mesures de batterie et de basse : touches blanches 1, 3 et 4. [[OCT+]], deux mesures de tout. Les touches blanches 2, 4 et 5, c'est le break, avec les boucles dans sa deuxième mesure. [[OCT+]], et deux mesures de drop."
+    },
+    "save": {"h": "Sauvegarde", "t": "Arrête et sauvegarde. Pas une note du pattern n'a changé : la forme est maintenant dans tes mains."}
+   },
+   "mistakes": [
+    "Le drop est plus faible que le break : la sirène jouait encore dans le break. Coupe-la aussi.",
+    "Il manque le premier coup de kick : [[OCT+]] est arrivé après la mesure. Appuie plus tôt, l'effet te couvre.",
+    "La boucle commence par un trou : tu as appuyé entre deux coups. Vise le temps."
+   ],
+   "more": [
+    "Étire le break à quatre mesures et montes-y [[K3]], `SPACE`, jusqu'à 50. [[OCT+]] l'enlève en même temps que les mutes.",
+    "Avant le drop, enlève seulement le kick sur le dernier temps, sans aucun effet : la touche blanche 5, puis [[OCT+]]. Parfois, c'est plus fort.",
+    "Va au pattern 5 : là aussi, la touche blanche 2 est la basse et la 5 le kick. Garde les mêmes rôles sur les mêmes pistes, et tes mains connaîtront tous tes morceaux."
+   ],
+   "takes": {"siren": "Le break avec la sirène", "quiet": "Le break sans la sirène", "late": "Le drop, un demi-temps en retard", "result": "Huit mesures : intro, tout, break, drop"}
+  },
+  "de": {
+   "title": "Break und Drop mit beiden Händen",
+   "short": "Eine Hand auf den Mutes, die andere auf den Effekten: ein Break ohne Tiefen, eine Steigerung und ein Drop genau auf der Eins.",
+   "goal": "Acht Takte spielen, mit einem Break, einer Steigerung aus Loops und einem Drop, der exakt auf dem ersten Schlag landet.",
+   "lead": "Ein Drop ist so laut, wie es davor leise war. Die Arbeit steckt also im Break: weniger Tiefen, weniger Geschrei und eine Steigerung, die vorwarnt. Alles passiert auf einer Seite, `LIVE`: Die linke Hand schaltet Spuren stumm, die rechte hält die Effekte.",
+   "result": "Es ist dasselbe Pattern, und jetzt hat es ein Intro, einen Aufbau, einen Break und einen Drop. Vor dem Drop bleibt das Band stehen, und die Kick schlägt aus völliger Stille heraus.",
+   "steps": {
+    "copy": {"h": "Nimm etwas Lautes", "t": "Die Demo `HARD TECHNO` liegt in Pattern vier und beschäftigt alle acht Spuren. Kopier sie in das siebte."},
+    "groove": {
+     "h": "Leg die Hände hin",
+     "t": "[[HOME+SEL]], [[PLAY]]. Die linke Hälfte der Tasten, die weißen 1–8, sind die Spuren. Die rechte, die weißen 9–16, sind die Effekte. Leg auf jede eine Hand."
+    },
+    "break": {
+     "h": "Ein Break, leiser als der Drop",
+     "t": "Drück die weißen 2 und 5: kein Bass, keine Kick. Hör hin: Die Tiefen sind weg, und doch ist es fürs Ohr lauter geworden, um etwa 1 dB. Da schreit die Sirene auf [[S4]]. Die weiße 4 schaltet sie auch stumm, dann ist der Break 1,3 dB leiser als der volle Mix, und der Drop hat Platz nach oben."
+    },
+    "roll": {
+     "h": "Die Steigerung",
+     "t": "Die weiße 13 einen halben Takt lang, dann die weiße 14 einen halben Takt lang. Die Wiederholungen kommen doppelt so oft, und alle im Raum verstehen: Gleich passiert etwas."
+    },
+    "stop": {
+     "h": "Oder lass es fallen",
+     "t": "Einen Drop kann man auch anders ankündigen: Nimm ihm den Boden weg. Die weiße 16 auf den letzten zwei Schlägen, und das Band wird langsamer, bis es genau auf dem Takt steht."
+    },
+    "drop": {
+     "h": "Lass auf der Eins los",
+     "t": "Halte die weiße 16 und drück eine Sechzehntel vor dem Takt mit der anderen Hand [[OCT+]]: Die Spuren sind schon zurück, nur hört es noch niemand. Lass die Taste auf dem ersten Schlag los, und Kick, Bass und Sirene schlagen zusammen ein. Bei 148 BPM ist eine Sechzehntel eine Zehntelsekunde."
+    },
+    "play": {
+     "h": "Spiel die Form",
+     "t": "Zwei Takte Drums und Bass: die weißen 1, 3 und 4. [[OCT+]], zwei Takte alles. Die weißen 2, 4 und 5 sind der Break, mit den Loops in seinem zweiten Takt. [[OCT+]], und zwei Takte Drop."
+    },
+    "save": {"h": "Speichern", "t": "Anhalten und speichern. Am Pattern hat sich keine Note geändert: Die Form liegt jetzt in deinen Händen."}
+   },
+   "mistakes": [
+    "Der Drop ist schwächer als der Break: Im Break lief die Sirene weiter. Schalt sie auch stumm.",
+    "Der erste Hit der Kick fehlt: [[OCT+]] kam nach dem Takt. Drück früher, der Effekt deckt dich.",
+    "Der Loop fängt mit einem Loch an: Du hast zwischen zwei Hits gedrückt. Ziel auf den Schlag."
+   ],
+   "more": [
+    "Zieh den Break auf vier Takte und fahr darin [[K3]], `SPACE`, hoch bis 50. [[OCT+]] nimmt es zusammen mit den Mutes weg.",
+    "Nimm vor dem Drop auf dem letzten Schlag nur die Kick raus, ganz ohne Effekt: die weiße 5, dann [[OCT+]]. Manchmal ist das stärker.",
+    "Geh zu Pattern 5: Auch dort ist die weiße 2 der Bass und die weiße 5 die Kick. Gib den Spuren immer dieselben Rollen, und deine Hände kennen jeden deiner Tracks."
+   ],
+   "takes": {"siren": "Der Break mit der Sirene", "quiet": "Der Break ohne die Sirene", "late": "Der Drop, einen halben Schlag zu spät", "result": "Acht Takte: Intro, alles, Break, Drop"}
+  }
+ }
+}

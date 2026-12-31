@@ -29,7 +29,7 @@
   {"after": "mutes", "do": ["PLAY = PATTERN 7"]},
   {"after": "mutes", "do": ["SELECT -4 = ROW 3 P7 X4", "K2 +4 = ROW 3 P7 X8"]},
   {"after": "mutes", "do": ["SELECT -4 = ROW 3 P7 X4", "OCT+ = ROW 4 P7 X4", "B4 = S4 MUTE"]},
-  {"after": "seams", "do": ["SELECT -9 = ROW 1 P7 X4", "PLAY = PATTERN 7", "[HOME] SEL = PAGE LIVE, 1 OF 2", "K2 -20 = FILTER -20"]}
+  {"after": "seams", "do": ["SELECT -9 = ROW 1 P7 X4", "PLAY = PATTERN 7", "[HOME] SEL = PAGE LIVE", "K2 -20 = FILTER -20"]}
  ],
  "text": {
   "uk": {

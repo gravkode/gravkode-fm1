@@ -26,7 +26,7 @@ One more small kindness. If you pressed or turned something while holding [[HOME
 | [[ENV]] | The envelope: `ENV`, `ENV 2` | |
 | [[LFO]] | `MOD`: the LFO, slow movement of a parameter | |
 | [[ARP]] | `ARP`, `ARP 2`, `RANDOM`, `EUCLID`, `KEYS` | With [[SELECT]] jumps through its pages |
-| [[FX]] | `HALL`, `TAPE`, `ECHO`, `MASTER`, `GLUE`, `EQ` | With [[SELECT]] jumps through its pages |
+| [[FX]] | `HALL`, `TAPE`, `ECHO`, `MASTER`, `GLUE`, `EQ` | [LIVE](#live) for as long as you hold it. With [[SELECT]] jumps through its pages |
 | [[GLO]] | Settings, nine pages | With [[SELECT]] jumps through its pages |
 | [[SEQ]] | Steps: the grid, then one track, then out | Length, copying and clearing a track, one lock for all steps |
 | [[SAVE]] | Saves everything | 64 places for sounds |
@@ -53,8 +53,8 @@ The buttons remember where you were. [[EDIT]], [[FX]], [[ENV]], [[ARP]] and [[GL
 [[K1]] to [[K4]] are endless. A knob does not know where it "stands", so no value ever jumps. Turn slowly and the steps are fine. Spin it and it runs through the whole range. Switches such as `THEME` or `SOURCE` always go one at a time.
 
 - [[SELECT]] picks the track. As you turn, the track's card fills the screen: all eight in a row, the chosen one large, with its engine, sound, voices and steps. It stops at the ends: all the way left is always [[S1]].
-- [[PRESET]] opens the list of sounds. [[EDIT+PRESET]] jumps to the next engine. [[OCT-]] brings back the sound you had before the list opened.
-- [[ALGORITHM]] changes the engine. There are 24 on [[S1]]–[[S4]] and six drum models on [[D1]]–[[D4]].
+- [[PRESET]] opens the list of sounds, sorted by kind. While it is open, [[OCT-]] and [[OCT+]] go to another kind, and [[HOME+SEQ]] brings back the sound you had before. [[EDIT+PRESET]] goes straight to the next kind.
+- [[ALGORITHM]] changes the engine. There are 21 on [[S1]]–[[S4]] and six drum models on [[D1]]–[[D4]].
 - [[MASTER]] sets the speaker and the headphones. The sound that goes to a computer over USB does not depend on it.
 
 ::: note Getting an engine's knobs back
@@ -80,7 +80,7 @@ In the other modes the white keys count to sixteen, and the first eight black ke
 | Mixer | 1–8 mute | 1–8 solo |
 | `TEMPO` | Tap the tempo | Tap the tempo |
 | `SONG` | A pattern for the row | Mute a track in the row |
-| `LIVE` | Scenes, `MAP`, mute groups, mutes | Notes |
+| `LIVE` | 1–8 mute, 9–16 an effect while held | 1–8 solo |
 | Holding [[SAVE]] | A place for the sound | |
 
 ## Steps on top of any page {#controls-step-mode}
@@ -95,7 +95,7 @@ There are two ways out. [[HOME]] always turns the steps off. [[SEQ]] goes round:
 
 At the top: the selected track, large, its engine, the tempo, the pattern's number, playing or stopped, the battery. A small square by the pattern's number means that it has something of its own: sound, mix, effect or tempo.
 
-The track's name stands on a filled square. When only a frame is left, the track is silent: it is muted, or another one is soloed.
+The track's name stands on a filled shape: a square for a synth, a disc for a drum. When only the outline is left, the track is silent: it is muted, or another one is soloed.
 
 ![SELECT turned: the card of S2](screen:tracks)
 

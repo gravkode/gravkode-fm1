@@ -79,7 +79,7 @@
   "Les packs ne vont que dans des patterns vides. Aucun pattern que tu as sauvegardé n'est écrasé ni effacé.",
   "Le morceau du pack n'entre de lui-même que si la page `SONG` est vide. S'il y a le tien, il reste jusqu'à ce que tu coches la case.",
   "Avant la première écriture, tu reçois un fichier d'annulation. Le bouton « Retirer » enlève le pack et ramène ton morceau, sans toucher aux patterns que tu as changés depuis.",
-  "Il faut Terykons 1.7.0 ou plus récent. Les packs n'ont pas de sets `LIVE` : tes scènes restent comme elles étaient."
+  "Il faut Terykons 1.7.0 ou plus récent."
  ],
  "file_h": "Depuis un fichier",
  "file_t": "Un pack que tu as téléchargé, celui de quelqu'un d'autre, ou un fichier d'annulation.",

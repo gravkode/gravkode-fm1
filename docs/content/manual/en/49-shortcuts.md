@@ -54,10 +54,6 @@ To save turning pages, hold [[HOME]], [[SEQ]] or [[EDIT]] for half a second: the
 
 {{shortcuts LIVE}}
 
-## Mute groups {#keys-mute-groups}
-
-{{shortcuts MUTE groups}}
-
 ## Presets {#keys-presets}
 
 {{shortcuts presets}}

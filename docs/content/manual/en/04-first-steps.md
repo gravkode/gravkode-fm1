@@ -27,7 +27,7 @@ You need an empty pattern now. Hold [[HOME]] and press the seventh white key: `P
 
 Play the keys. You hear the selected track, the first synth, [[S1]]. A harder strike gives a louder note. [[OCT-]] and [[OCT+]] move the keys by an octave.
 
-Turn [[PRESET]] right. A list opens, and each sound plays as you land on it. Three seconds after the last turn the list closes and the sound stays.
+Turn [[PRESET]] right. A list opens, and each sound plays as you land on it. The words at the top are kinds of sounds: `BASS`, `LEAD`, `PAD` and so on. While the list is open, [[OCT-]] and [[OCT+]] go from one kind to another. Three seconds after the last turn the list closes and the sound stays.
 
 Turn [[ALGORITHM]] by one click: `ALGO FM 2-OP`. That is another engine, another way of making sound. Turn it back: `ALGO WAVESHAPE`.
 

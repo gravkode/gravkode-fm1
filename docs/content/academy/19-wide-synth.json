@@ -9,7 +9,7 @@
  "steps": [
   {
    "id": "floor",
-   "do": ["[HOME] W7 = PATTERN 7", "K1 -2 = TEMPO 118", "SELECT +1 = S2 VA VCF", "OCT- OCT- = OCTAVE -2", "PRESET +6 = PRESET I MAIORSK", "[W4] wait 500", "SEQ = STEP ON", "W3 W6 W8 W11 W14 = STEP 14 B1", "[W14] K1 +3 = NOTE D2", "B5 = D1 KICK", "PRESET +7 = PRESET I HIRNYK", "W1 W5 W9 W13 = STEP 13 C2", "B7 = D3 HI-HAT", "PRESET +5 = PRESET C SPIRNE", "W3 W7 W11 W15 = STEP 15 C4"]
+   "do": ["[HOME] W7 = PATTERN 7", "K1 -2 = TEMPO 118", "SELECT +1 = S2 VA VCF", "OCT- OCT- = OCTAVE -2", "PRESET +6 = PRESET I MAIORSK", "[W4] wait 500", "SEQ = STEP ON", "W3 W6 W8 W11 W14 = STEP 14 B1", "[W14] K1 +3 = NOTE D2", "B5 = D1 KICK", "PRESET +7 = PRESET I HIRNYK", "W1 W5 W9 W13 = STEP 13 C2", "B7 = D3 HI-HAT", "PRESET +3 = PRESET C SPIRNE", "W3 W7 W11 W15 = STEP 15 C4"]
   },
   {"id": "wave", "do": ["SEQ SEQ = STEP OFF", "SELECT -6 = S1 WAVESHAPE", "OCT+ = OCTAVE -1", "ALGORITHM +4 = ALGO WAVETABLE", "EDIT = PAGE OSC, 1 OF 8", "K1 -35 = ROW 30", "K2 +40 = COLUMN 90", "[W4] wait 1200"]},
   {"id": "riff", "do": ["ENV = PAGE ENV, 1 OF 2", "K1 -10 = ATTACK 0", "K3 -20 = RELEASE 400", "SEQ = STEP ON", "W1 W4 W7 W11 W14 = STEP 14 B2", "[W4] K1 +3 = NOTE D3", "[W11] K1 +7 = NOTE F#3", "[W14] K1 -2 = NOTE A2", "[W7] K3 +2 = DURATION 3", "PLAY = PLAY", "wait 2 bars"]},

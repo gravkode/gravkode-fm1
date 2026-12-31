@@ -1,124 +1,85 @@
 {
  "title": "LIVE: der ganze Mix in deinen Händen",
- "seo": "LIVE am FM-1: Morphing, Makros, Mute-Gruppen · Terykons",
- "description": "LIVE am FM-1: zwei Szenen mit Morph, Makros, vier Mute-Gruppen und ein DJ-Filter. Wie du es einrichtest und wie du damit spielst.",
- "lead": "[[HOME+SEL]] öffnet eine Seite, auf der ein Regler den Mix von Szene zu Szene fährt und die Tasten Spuren herausnehmen und zurückholen.",
+ "seo": "LIVE auf dem FM-1: Mutes, Cuts, Loops, Filter · Terykons",
+ "description": "LIVE auf dem FM-1: Halte FX auf einer beliebigen Seite und du hast Mutes, Solos, vier Cuts, Loops, einen Bandstopp und ein Filter für den ganzen Mix.",
+ "lead": "Halte [[FX]] auf einer beliebigen Seite. Die Tasten nehmen Spuren heraus und zerschneiden den Beat, vier Regler wirken auf den ganzen Mix.",
  "jump": true,
  "sections": [
   {
-   "id": "morph",
+   "id": "hold",
    "look": "fire",
-   "short": "Szenen",
-   "h": "Zwei Szenen, eine Lore",
-   "t": "Eine Szene merkt sich Pegel, Send, Panorama, Klang, Filter, Drive, Effekte und Master. `MORPH` fährt das alles mit einem Regler von A nach B. Beweg ihn und schau zu.",
+   "short": "FX halten",
+   "h": "Ein Knopf, von jeder Seite aus",
+   "t": "Solange du [[FX]] hältst, liegt LIVE über dem, was du gerade gemacht hast. Lass los, und du bist wieder dort.",
    "b": [
     {
-     "w": "morph"
-    },
-    {
      "left": {
-      "sub": "Speichere deine eigenen",
       "steps": [
-       "Stell den Mix so ein, wie er anfangen soll. Drück [[HOME+SEL]].",
-       "Halte [[EDIT]] und drück die weiße Taste 1. Das ist Szene A.",
-       "Geh auf die gewohnten Seiten und mach aus dem Mix, was er werden soll.",
-       "Komm zurück zu LIVE, halte [[EDIT]] und drück Taste 2. Jetzt dreh [[K1]]."
+       "Drück [[PLAY]]. Welche Seite offen ist, spielt keine Rolle.",
+       "Halte [[FX]] und tipp die weiße 5 an: Die erste Drumspur ist weg. Noch einmal, und sie ist wieder da.",
+       "Lass [[FX]] los. Deine Seite kommt zurück, und was stumm ist, bleibt stumm.",
+       "Brauchst du beide Hände? Halte [[FX]] und drück [[HOME]]: LIVE bleibt offen. [[HOME]] schließt sie."
       ]
      },
      "right": {
-      "shot": "live | Die Seite LIVE: die Lore zwischen den Szenen A und B",
-      "say": "Es bewegt sich nur, was in den Szenen verschieden ist. Die Locks der Steps spielen weiter, und die Szenen gelten für alle Patterns."
-     }
-    }
-   ]
-  },
-  {
-   "id": "macros",
-   "look": "plain",
-   "short": "Makros",
-   "h": "Makros: ein Regler, mehrere Bewegungen",
-   "t": "`FILTER`, `SPACE` und `HEAT` funktionieren von Anfang an. Dreh daran und sieh, wohin sie gehen.",
-   "b": [
-    {
-     "w": "macros"
-    },
-    {
-     "left": {
-      "sub": "Probier es: Bass raus für den Break",
-      "steps": [
-       "Drück in LIVE die weiße Taste 4: `MAP` öffnet sich.",
-       "[[K1]] wählt den Regler, [[K2]] einen freien Platz.",
-       "Stell [[K3]] auf `S1 VOL` und [[K4]] auf −25.",
-       "Taste 4 bringt dich zurück zu LIVE. Der Regler nimmt jetzt bis zu 25 vom Pegel der ersten Spur weg."
-      ]
-     },
-     "right": {
-      "shot": "live-map | Die Seite MAP: die Ziele eines Makros",
-      "say": "Als Ziel gehen Pegel, Send, Panorama, Klang, `MORPH`, Drive, Cutoff und Resonanz jeder Spur, dazu die Effekte und der Master. Tiefe 0 nimmt ein Ziel wieder heraus."
+      "shot": "live-main | Die Seite LIVE: die Lore über zwei Takten, die Spuren, die Effekte und die vier Regler",
+      "say": "Ein kurzer Druck auf [[FX]] öffnet wie bisher seine eigenen Seiten. Auch [[HOME+SEL]] öffnet LIVE."
      }
     }
    ]
   },
   {
    "id": "mutes",
+   "look": "plain",
    "short": "Mutes",
    "h": "Mutes: ein Break mit einem Griff",
-   "t": "Die Tasten 9–16 nehmen Spuren einzeln heraus und holen sie zurück. Vier Gruppen machen das auf einmal.",
+   "t": "Die weißen Tasten 1–8 nehmen Spuren heraus und holen sie zurück. Die schwarzen lassen eine Spur allein.",
    "b": [
     {
      "left": {
       "steps": [
-       "Schalte mit den Tasten 9–16 stumm, was schweigen soll, zum Beispiel Kick und Bass.",
-       "Halte [[EDIT]] und drück Taste 5. Die erste Gruppe ist gespeichert.",
-       "Hol alle Spuren zurück und speichere das auf Taste 6.",
-       "Jetzt ist die 5 der Break und die 6 der Drop."
+       "Starte ein Demo und halte [[FX]].",
+       "Drück [[OCT-]]: Alle vier Drumspuren sind weg.",
+       "Warte vier Takte und drück auf der Eins [[OCT+]]: Alles ist wieder da."
       ]
      },
      "right": {
       "rows": [
        [
-        "Weiße Taste",
-        "Was sie macht"
+        "Taste",
+        "Was sie tut"
        ],
        [
-        "1, 2",
-        "Szene A, Szene B"
+        "Weiße 1–8",
+        "Mute der Spuren S1–S4, D1–D4"
        ],
        [
-        "3",
-        "LIVE an oder im Bypass"
+        "Schwarze 1–8",
+        "Solo derselben Spuren"
        ],
        [
-        "4",
-        "Öffnet und schließt `MAP`"
+        "Weiße 9–12",
+        "`CUT 1` bis `CUT 4`, solange du hältst"
        ],
        [
-        "5–8",
-        "Mute-Gruppen 1–4"
+        "Weiße 13, 14",
+        "`LOOP 1/8` und `LOOP 1/16`, solange du hältst"
        ],
        [
-        "9–16",
-        "Schaltet S1–S4, D1–D4 stumm"
+        "Weiße 15",
+        "`REVERSE`, solange du hältst"
        ],
        [
-        "[[EDIT]] + 1, 2",
-        "Szene A oder B speichern"
+        "Weiße 16",
+        "`TAPE STOP`, solange du hältst"
        ],
        [
-        "[[EDIT]] + 3",
-        "LIVE im Bypass, Regler in Ruhelage"
+        "[[OCT-]]",
+        "Nimmt die Drums heraus"
        ],
        [
-        "[[EDIT]] + 5–8",
-        "Mute-Gruppe speichern"
-       ],
-       [
-        "[[EDIT]] + 9–14",
-        "Das fertige Set zu den Demos 1–6"
-       ],
-       [
-        "[[EDIT]] + 16",
-        "Zurück zu dem, was vor dem Set da war"
+        "[[OCT+]]",
+        "Holt alle Spuren zurück, hebt die Solos auf und stellt die Regler in Ruhe"
        ]
       ]
      }
@@ -129,23 +90,77 @@
    ]
   },
   {
-   "id": "sets",
-   "short": "Sets",
-   "h": "Ein fertiges Set zu jedem Demo",
-   "t": "Die Szenen A und B, die Zuweisungen der Regler und vier Mute-Gruppen sind für alle sechs Demos schon gemacht. Du musst nur noch spielen.",
+   "id": "cuts",
+   "short": "Cuts",
+   "h": "Cuts, Loops und ein Bandstopp",
+   "t": "Halte eine weiße Taste von 9 bis 16, und der Mix selbst wird zerschnitten, genau im Tempo des Songs. Lass los, und der Song läuft dort weiter, wo er ohne dich auch wäre.",
+   "b": [
+    {
+     "w": "cuts"
+    },
+    {
+     "left": {
+      "sub": "Probier es: ein Fill, den niemand geschrieben hat",
+      "steps": [
+       "Öffne LIVE und drück [[PLAY]]. Hör anderthalb Takte zu.",
+       "Halte auf den letzten zwei Schlägen die weiße 9, dann lass los.",
+       "Halte einen Takt später einen Schlag lang die weiße 13 und einen Schlag lang die weiße 14.",
+       "Lass zwei Takte lang die Finger weg. Nach einem schlichten Beat wirkt der nächste Fill wieder."
+      ]
+     },
+     "right": {
+      "shot": "live-loop | LOOP 1/8 gehalten: sein Name über der Szene",
+      "say": "Mehrere Tasten unten? Du hörst die zuletzt gedrückte, und wenn sie hochkommt, kehrt die zurück, die noch unten ist."
+     }
+    }
+   ]
+  },
+  {
+   "id": "knobs",
+   "look": "plain",
+   "short": "Regler",
+   "h": "Vier Regler für den ganzen Mix",
+   "t": "Sie kommen zu dem dazu, was auf den Seiten eingestellt ist. Dreh sie und sieh, was sich bewegt.",
+   "b": [
+    {
+     "w": "livek"
+    },
+    {
+     "ticks": [
+      "`FILTER` kommt zuletzt, nach `GLUE` und `EQ`.",
+      "`SPACE` hörst du auf Spuren, die etwas `SEND` haben.",
+      "`HEAT` läuft durch `MIX` auf der Seite `MASTER`: Steht der auf 0, gibt es keine Hitze.",
+      "Schließ LIVE, und die Regler wirken weiter, mit `LIVE` in der Kopfzeile. [[OCT+]] stellt alle vier in Ruhe."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drop",
+   "look": "fire",
+   "short": "Break und Drop",
+   "h": "Ein Break und ein Drop in acht Takten",
+   "t": "Alles von oben in einem Zug. Spiel mit `ACID TECHNO` mit.",
    "b": [
     {
      "left": {
       "steps": [
-       "Wähl ein Demo: [[HOME]] + weiße Taste 1–6. Öffne LIVE: [[HOME+SEL]].",
-       "Halte [[EDIT]] und drück die weiße 9 für das erste Demo, die 10 für das zweite und so weiter bis 14. Auf dem Display stehen `LIVE SET` und der Stil.",
-       "Das Set kommt im Bypass, der Klang bleibt erst einmal gleich. Drück [[PLAY]], dann Taste 1, und dreh [[K1]].",
-       "Tasten 5–8: nur Drums, Bass und Drums, ein Break, alles."
+       "Wähle das fünfte Demo: [[HOME]] + weiße Taste 5. Dann [[HOME+SEL]] und [[PLAY]].",
+       "Halte auf den letzten zwei Schlägen des zweiten Takts die weiße 16: Das Band bleibt stehen.",
+       "Lass sie mit dem neuen Takt los und drück [[OCT-]]. Dreh [[K2]] langsam nach links bis −30.",
+       "Halte auf dem letzten Schlag des vierten Takts die weiße 14. Lass auf der Eins los und drück [[OCT+]]."
       ]
      },
      "right": {
-      "shot": "live-ask | Der FM-1 fragt, bevor er deine Szenen ersetzt",
-      "say": "Wenn in LIVE schon eigene Szenen liegen, fragt der FM-1 vorher. Halte [[EDIT]] weiter gedrückt und drück dieselbe Taste noch einmal. [[EDIT]] + 16 holt deine zurück, bis du ausschaltest."
+      "shot": "live-tape | Die weiße 16 gehalten: TAPE STOP",
+      "say": "Dieselben Griffe als Aufnahme.",
+      "go": [
+       {
+        "to": "music#live",
+        "b": "Anhören",
+        "main": true
+       }
+      ]
      }
     }
    ]
@@ -154,14 +169,16 @@
    "id": "stage",
    "look": "plain",
    "short": "Auf der Bühne",
-   "h": "Gut zu wissen, bevor du rausgehst",
+   "h": "Gut zu wissen, bevor es losgeht",
    "b": [
     {
      "ticks": [
-      "Verlass LIVE, und es wirkt weiter. Den Mix bekommst du mit 3 (Bypass) oder [[EDIT]] + 3 (Regler in Ruhelage) zurück.",
-      "Solange eine Szene spielt, hält sie ihre Werte: Kein Preset, kein Fader und kein anderes Pattern verschiebt sie. Was du drehst, hörst du, sobald LIVE im Bypass ist.",
-      "Der DJ-Filter kommt ganz am Schluss, nach `GLUE` und `EQ`. Er liegt auf dem Ausgang und im USB-Mix 1–2; die einzelnen Spuren 3–10 gehen ohne ihn hinaus.",
-      "[[SAVE]] speichert Szenen, Ziele und Gruppen, wenn der FM-1 gestoppt ist. Nach dem Einschalten steht LIVE im Bypass."
+      "Mutes und Solos sind die des Mixers. Sie bleiben, wenn das Pattern wechselt, und [[SAVE]] behält die Mutes.",
+      "Ein Effekt dauert, solange seine Taste unten ist, auch wenn [[FX]] schon losgelassen ist.",
+      "Solange ein Effekt gehalten wird, schweigt `ECHO`: Die beiden teilen sich den Speicher.",
+      "Effekte und Filter sind am Ausgang und im Mix auf USB 1–2. Die einzelnen Spuren 3–10 gehen ohne sie hinaus.",
+      "Nichts davon wird ins Pattern geschrieben. Nach dem Einschalten stehen die vier Regler in Ruhe.",
+      "Die Szenen, `MAP` und die Mute-Gruppen der Versionen bis 1.13 gibt es nicht mehr. Patterns, Sounds und Songs spielen wie zuvor."
      ]
     },
     {
@@ -173,7 +190,7 @@
       },
       {
        "to": "manual:#live",
-       "b": "LIVE im Handbuch (englisch)"
+       "b": "LIVE im Handbuch"
       }
      ]
     }

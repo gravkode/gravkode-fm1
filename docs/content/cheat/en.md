@@ -32,11 +32,11 @@
 | | |
 | --- | --- |
 | [[SELECT]] | the track |
-| [[ALGORITHM]] | the engine: 24 synths, 6 drums |
+| [[ALGORITHM]] | the engine: 21 synths, 6 drums |
 | [[PRESET]] | sounds, each heard at once |
-| [[OCT-]] | in the list: the old sound back |
-| [[OCT+]] | in the list: this engine or all |
-| [[EDIT+PRESET]] | the next engine |
+| [[OCT-]] [[OCT+]] | in the list: another kind |
+| [[EDIT+PRESET]] | the next kind at once |
+| [[HOME+SEQ]] | in the list: the old sound back |
 :::
 ::: c-keep Save and take back
 | | |
@@ -120,10 +120,10 @@ Terykons {version}. Manual, sounds and emulator: **gravkode.github.io/gravkode-f
 | | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Mixer, mute | [[S1]] | [[S2]] | [[S3]] | [[S4]] | [[D1]] | [[D2]] | [[D3]] | [[D4]] | | | | | | | | |
-| `LIVE` | scene A | scene B | bypass | `MAP` | mutes 1 | mutes 2 | mutes 3 | mutes 4 | [[S1]] | [[S2]] | [[S3]] | [[S4]] | [[D1]] | [[D2]] | [[D3]] | [[D4]] |
+| `LIVE` | [[S1]] | [[S2]] | [[S3]] | [[S4]] | [[D1]] | [[D2]] | [[D3]] | [[D4]] | `CUT 1` | `CUT 2` | `CUT 3` | `CUT 4` | `LOOP 1/8` | `LOOP 1/16` | `REV` | `TAPE STOP` |
 
 ::: under
-**The key's number** is the step in step mode, the pattern with [[HOME]], the track's length with [[SEQ]], the place for a sound with [[SAVE]], the row's pattern on `SONG`. **Black 1–8** are the tracks from [[S1]] to [[D4]]: chosen in step mode, soloed in the mixer, muted in the row on `SONG`.
+**The key's number** is the step in step mode, the pattern with [[HOME]], the track's length with [[SEQ]], the place for a sound with [[SAVE]], the row's pattern on `SONG`. **Black 1–8** are the tracks from [[S1]] to [[D4]]: chosen in step mode, soloed in the mixer and on `LIVE`, muted in the row on `SONG`.
 :::
 ::: map What the knobs do
 ::: k4
@@ -183,26 +183,26 @@ Terykons {version}. Manual, sounds and emulator: **gravkode.github.io/gravkode-f
 | [[GLO]] | | | | |
 | `GLO` | `VOICES` | `VELOCITY` | `METRONOME` |  |
 | `MIDI` | `CHANNEL` | `IN` | `CLOCK` |  |
-| `SCREEN` | `THEME` | `SKY` | `SHOW` |  |
+| `SCREEN` | `THEME` | `SKY` |  |  |
 | `DEMOS` | `LOAD` | `PICK` | `UPDATE` |  |
 :::
 :::
 ::: row
-::: c-live LIVE [[HOME+SEL]]
+::: c-live LIVE: hold [[FX]]
 | | |
 | --- | --- |
-| [[EDIT]] + 1, 2 | capture scene A, B |
-| [[K1]] `MORPH` | from scene A to scene B |
+| [[FX]] + [[HOME]] | stays open; [[HOME]] leaves |
+| white 1–8 | a track out, and in again |
+| black 1–8 | solo |
+| white 9–12 | `CUT`: the beat in pieces |
+| white 13, 14 | a loop: 1/8, 1/16 |
+| white 15, 16 | backwards, the tape stops |
+| [[OCT-]] | all the drums out |
+| [[OCT+]] | all in, the knobs at rest |
+| [[K1]] `CUT` | coarser, finer |
 | [[K2]] `FILTER` | left dark, right thin |
 | [[K3]] `SPACE` | more `HALL` and `ECHO` |
 | [[K4]] `HEAT` | more `DRIVE` and `WARMTH` |
-| white 3 | bypass; with [[EDIT]] reset too |
-| white 4 | `MAP`: what each knob moves |
-| [[EDIT]] + 5–8 | store a group of mutes |
-| white 5–8 | call the group up |
-| [[EDIT]] + 9–14 | a ready set for demo 1–6 |
-| [[EDIT]] + 16 | back to what was there |
-| [[HOME+SEL]] | out; it all sounds on |
 :::
 ::: c-song Song: `SONG`
 | | |
@@ -239,7 +239,7 @@ Music to start from, on `DEMOS`: [[K2]] picks all the demos or one song, [[K1]] 
 ::: c-aid No sound? Something off?
 | | |
 | --- | --- |
-| Silence | [[MASTER]] up; `LIVE`: [[EDIT]] + 3; `BT AUDIO` `OFF` |
+| Silence | [[MASTER]] up; [[FX]] + [[OCT+]]; `BT AUDIO` `OFF` |
 | A silent track | a mute, another's solo, `VOL`, `VOICES` at `OFF` |
 | No notes | steps are on: [[HOME]] ends them |
 | Steps missing | a short `LENGTH`, or `COND` at work |

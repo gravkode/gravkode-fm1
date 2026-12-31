@@ -21,7 +21,7 @@
     "PRESET +7 = PRESET I YALTA",
     "W5 W13 = STEP 13 G3",
     "B7 = D3 HI-HAT",
-    "PRESET +6 = PRESET W SPIRNE",
+    "PRESET +4 = PRESET W SPIRNE",
     "W1 W3 W5 W7 W9 W11 W13 W15 = STEP 15 C4"
    ]
   },

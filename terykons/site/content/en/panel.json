@@ -53,8 +53,8 @@
   {
    "id": "live",
    "n": "LIVE",
-   "enter": "[[HOME+SEL]]",
-   "t": "1 and 2 are scenes, 3 switches LIVE, 4 opens `MAP`, 5–8 are mute groups, 9–16 mutes. The black keys play notes."
+   "enter": "Hold [[FX]]",
+   "t": "White 1–8 mute the tracks and the black keys solo them. White 9–16 cut, loop, reverse or stop the mix while held. [[OCT-]] takes the drums out, [[OCT+]] brings everything back."
   },
   {
    "id": "song",
@@ -96,7 +96,7 @@
   },
   "FX": {
    "doc": "effects",
-   "t": "Space and master: reverb, echo, drive, `GLUE`, `EQ`."
+   "t": "Space and master: reverb, echo, drive, `GLUE`, `EQ`. Held, it opens LIVE over any page."
   },
   "SAVE": {
    "doc": "data",
@@ -148,7 +148,7 @@
   },
   "PRESET": {
    "doc": "presets",
-   "t": "The list of sounds, each heard at once. With a step held it gives that step a sound of its own."
+   "t": "The list of sounds by kind, each heard at once; [[OCT-]] and [[OCT+]] change the kind. With a step held it gives that step a sound of its own."
   },
   "ALGORITHM": {
    "doc": "engines",
@@ -160,7 +160,7 @@
   },
   "white_keys": {
    "doc": "controls",
-   "t": "Sixteen keys: notes, steps, patterns, mutes or scenes, by mode."
+   "t": "Sixteen keys: notes, steps, patterns, mutes or LIVE's effects, by mode."
   },
   "black_keys": {
    "doc": "controls",

@@ -2,15 +2,15 @@
  "made_by": "docs/tools/dump_data.py",
  "about": "Every factory sound as the browser (PRESET) lists it, in its order. Knobs as the sound keeps them, 0..100, TUNE 50 = no transposition; 'character_sub_unison' in the order of presets.h's PRESET_CHR_*.",
  "counts": {
-  "in_the_browser": 216,
-  "synth_tracks": 168,
+  "in_the_browser": 195,
+  "synth_tracks": 147,
   "drum_tracks": 48,
   "hidden": 1,
   "by_bank": {
-   "Factory": 120,
-   "Club": 32,
-   "Warm": 32,
-   "Industrial": 32
+   "Factory": 108,
+   "Club": 29,
+   "Warm": 29,
+   "Industrial": 29
   },
   "by_category": {
    "SYNTH": 14,
@@ -20,7 +20,7 @@
    "FX": 28,
    "PAD": 28,
    "PLUCK": 14,
-   "DRUM": 69
+   "DRUM": 48
   },
   "by_category_synth": {
    "SYNTH": 14,
@@ -29,8 +29,7 @@
    "BASS": 11,
    "FX": 28,
    "PAD": 28,
-   "PLUCK": 14,
-   "DRUM": 21
+   "PLUCK": 14
   },
   "by_engine": {
    "ANALOG": 7,
@@ -46,9 +45,6 @@
    "PARTICLE": 7,
    "STRING": 7,
    "MODAL": 7,
-   "KICK": 14,
-   "SNARE": 14,
-   "HI-HAT": 17,
    "VA VCF": 7,
    "PHASE DIST": 7,
    "6-OP FM 1": 7,
@@ -57,39 +53,42 @@
    "TERRAIN": 7,
    "STRING MCH": 7,
    "CHIPTUNE": 7,
+   "KICK": 7,
    "SYN KICK": 7,
+   "SNARE": 7,
    "SYN SNARE": 7,
+   "HI-HAT": 10,
    "RING HAT": 10
   }
  },
- "categories": ["SYNTH", "BASS", "LEAD", "PAD", "PLUCK", "KEYS", "DRUM", "FX", "USER"],
+ "categories": ["BASS", "LEAD", "PAD", "PLUCK", "KEYS", "SYNTH", "FX", "MINE", "DRUM"],
  "banks": [
   {
    "name": "Factory",
    "letter": null,
-   "sounds": 120
+   "sounds": 108
   },
   {
    "name": "Club",
    "letter": "C",
-   "sounds": 32
+   "sounds": 29
   },
   {
    "name": "Warm",
    "letter": "W",
-   "sounds": 32
+   "sounds": 29
   },
   {
    "name": "Industrial",
    "letter": "I",
-   "sounds": 32
+   "sounds": 29
   }
  ],
  "user_slots": {
   "count": 64,
   "category": "USER",
   "pages_of_16": 4,
-  "source": "terykons/presets/presets.h:10"
+  "source": "terykons/presets/presets.h:11"
  },
  "source": ["terykons/presets/presets.c:32", "terykons/presets/three.h:2", "terykons/presets/presets.c:244"],
  "presets": [
@@ -2207,489 +2206,6 @@
     "tune": 50,
     "level": 23,
     "aux_mix": 0
-   }
-  },
-  {
-   "name": "INIT",
-   "engine": "KICK",
-   "tracks": "synth",
-   "category": "DRUM",
-   "bank": "Factory",
-   "id": 0,
-   "in_browser": true,
-   "knobs": {
-    "osc": [65, 50, 75],
-    "env": [10, 50, 30],
-    "sustain": 70,
-    "curve": 0,
-    "range": 0,
-    "lfo": [50, 0, 0],
-    "filter": [100, 0, 0, 50, 0],
-    "vel": 0,
-    "character_sub_unison": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    "tune": 50,
-    "level": 100,
-    "aux_mix": 0
-   }
-  },
-  {
-   "name": "HIRNYK",
-   "engine": "KICK",
-   "tracks": "synth",
-   "category": "DRUM",
-   "bank": "Factory",
-   "id": 1,
-   "in_browser": true,
-   "knobs": {
-    "osc": [35, 20, 35],
-    "env": [10, 50, 30],
-    "sustain": 70,
-    "curve": 0,
-    "range": 0,
-    "lfo": [50, 0, 0],
-    "filter": [100, 0, 0, 50, 0],
-    "vel": 0,
-    "character_sub_unison": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    "tune": 50,
-    "level": 100,
-    "aux_mix": 0
-   }
-  },
-  {
-   "name": "VUHLEHIRSK",
-   "engine": "KICK",
-   "tracks": "synth",
-   "category": "DRUM",
-   "bank": "Factory",
-   "id": 2,
-   "in_browser": true,
-   "knobs": {
-    "osc": [50, 65, 65],
-    "env": [10, 50, 30],
-    "sustain": 70,
-    "curve": 0,
-    "range": 0,
-    "lfo": [50, 0, 0],
-    "filter": [100, 0, 0, 50, 0],
-    "vel": 0,
-    "character_sub_unison": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    "tune": 50,
-    "level": 100,
-    "aux_mix": 0
-   }
-  },
-  {
-   "name": "KALMIUSKE",
-   "engine": "KICK",
-   "tracks": "synth",
-   "category": "DRUM",
-   "bank": "Factory",
-   "id": 3,
-   "in_browser": true,
-   "knobs": {
-    "osc": [85, 45, 95],
-    "env": [10, 50, 30],
-    "sustain": 70,
-    "curve": 0,
-    "range": 0,
-    "lfo": [50, 0, 0],
-    "filter": [100, 0, 0, 50, 0],
-    "vel": 0,
-    "character_sub_unison": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    "tune": 50,
-    "level": 100,
-    "aux_mix": 0
-   }
-  },
-  {
-   "name": "C PIKUZY",
-   "engine": "KICK",
-   "tracks": "synth",
-   "category": "DRUM",
-   "bank": "Club",
-   "id": 69,
-   "in_browser": true,
-   "knobs": {
-    "osc": [45, 49, 41],
-    "env": [0, 60, 18],
-    "sustain": 70,
-    "curve": 0,
-    "range": 1,
-    "lfo": [50, 0, 0],
-    "filter": [100, 0, 0, 50, 0],
-    "vel": 0,
-    "character_sub_unison": [30, 1, 0, 0, 0, 0, 0, 0, 0, 0],
-    "tune": 40,
-    "level": 100,
-    "aux_mix": 23
-   }
-  },
-  {
-   "name": "W PIKUZY",
-   "engine": "KICK",
-   "tracks": "synth",
-   "category": "DRUM",
-   "bank": "Warm",
-   "id": 70,
-   "in_browser": true,
-   "knobs": {
-    "osc": [33, 71, 36],
-    "env": [0, 70, 12],
-    "sustain": 70,
-    "curve": 0,
-    "range": 0,
-    "lfo": [50, 0, 0],
-    "filter": [100, 0, 0, 50, 0],
-    "vel": 0,
-    "character_sub_unison": [30, 2, 0, 0, 0, 0, 0, 0, 0, 0],
-    "tune": 38,
-    "level": 100,
-    "aux_mix": 14
-   }
-  },
-  {
-   "name": "I PIKUZY",
-   "engine": "KICK",
-   "tracks": "synth",
-   "category": "DRUM",
-   "bank": "Industrial",
-   "id": 71,
-   "in_browser": true,
-   "knobs": {
-    "osc": [76, 54, 81],
-    "env": [0, 50, 12],
-    "sustain": 70,
-    "curve": 0,
-    "range": 1,
-    "lfo": [50, 0, 0],
-    "filter": [100, 0, 0, 50, 0],
-    "vel": 0,
-    "character_sub_unison": [60, 3, 0, 0, 0, 0, 0, 0, 0, 0],
-    "tune": 42,
-    "level": 47,
-    "aux_mix": 28
-   }
-  },
-  {
-   "name": "INIT",
-   "engine": "SNARE",
-   "tracks": "synth",
-   "category": "DRUM",
-   "bank": "Factory",
-   "id": 0,
-   "in_browser": true,
-   "knobs": {
-    "osc": [65, 50, 75],
-    "env": [10, 50, 30],
-    "sustain": 70,
-    "curve": 0,
-    "range": 0,
-    "lfo": [50, 0, 0],
-    "filter": [100, 0, 0, 50, 0],
-    "vel": 0,
-    "character_sub_unison": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    "tune": 50,
-    "level": 100,
-    "aux_mix": 0
-   }
-  },
-  {
-   "name": "TORETSK",
-   "engine": "SNARE",
-   "tracks": "synth",
-   "category": "DRUM",
-   "bank": "Factory",
-   "id": 1,
-   "in_browser": true,
-   "knobs": {
-    "osc": [40, 20, 45],
-    "env": [10, 50, 30],
-    "sustain": 70,
-    "curve": 0,
-    "range": 0,
-    "lfo": [50, 0, 0],
-    "filter": [100, 0, 0, 50, 0],
-    "vel": 0,
-    "character_sub_unison": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    "tune": 50,
-    "level": 100,
-    "aux_mix": 0
-   }
-  },
-  {
-   "name": "ZALIZNE",
-   "engine": "SNARE",
-   "tracks": "synth",
-   "category": "DRUM",
-   "bank": "Factory",
-   "id": 2,
-   "in_browser": true,
-   "knobs": {
-    "osc": [65, 45, 80],
-    "env": [10, 50, 30],
-    "sustain": 70,
-    "curve": 0,
-    "range": 0,
-    "lfo": [50, 0, 0],
-    "filter": [100, 0, 0, 50, 0],
-    "vel": 0,
-    "character_sub_unison": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    "tune": 50,
-    "level": 100,
-    "aux_mix": 0
-   }
-  },
-  {
-   "name": "DOBROPILLIA",
-   "engine": "SNARE",
-   "tracks": "synth",
-   "category": "DRUM",
-   "bank": "Factory",
-   "id": 3,
-   "in_browser": true,
-   "knobs": {
-    "osc": [80, 85, 65],
-    "env": [10, 50, 30],
-    "sustain": 70,
-    "curve": 0,
-    "range": 0,
-    "lfo": [50, 0, 0],
-    "filter": [100, 0, 0, 50, 0],
-    "vel": 0,
-    "character_sub_unison": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    "tune": 50,
-    "level": 100,
-    "aux_mix": 0
-   }
-  },
-  {
-   "name": "C SARTANA",
-   "engine": "SNARE",
-   "tracks": "synth",
-   "category": "DRUM",
-   "bank": "Club",
-   "id": 69,
-   "in_browser": true,
-   "knobs": {
-    "osc": [57, 42, 72],
-    "env": [0, 62, 23],
-    "sustain": 60,
-    "curve": 0,
-    "range": 1,
-    "lfo": [50, 0, 0],
-    "filter": [100, 0, 0, 50, 0],
-    "vel": 0,
-    "character_sub_unison": [25, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    "tune": 50,
-    "level": 100,
-    "aux_mix": 37
-   }
-  },
-  {
-   "name": "W SARTANA",
-   "engine": "SNARE",
-   "tracks": "synth",
-   "category": "DRUM",
-   "bank": "Warm",
-   "id": 70,
-   "in_browser": true,
-   "knobs": {
-    "osc": [38, 55, 56],
-    "env": [0, 45, 16],
-    "sustain": 60,
-    "curve": 0,
-    "range": 0,
-    "lfo": [50, 0, 0],
-    "filter": [100, 0, 0, 50, 0],
-    "vel": 0,
-    "character_sub_unison": [25, 2, 0, 0, 0, 0, 0, 0, 0, 0],
-    "tune": 48,
-    "level": 100,
-    "aux_mix": 22
-   }
-  },
-  {
-   "name": "I SARTANA",
-   "engine": "SNARE",
-   "tracks": "synth",
-   "category": "DRUM",
-   "bank": "Industrial",
-   "id": 71,
-   "in_browser": true,
-   "knobs": {
-    "osc": [73, 56, 91],
-    "env": [0, 68, 27],
-    "sustain": 70,
-    "curve": 0,
-    "range": 1,
-    "lfo": [50, 0, 0],
-    "filter": [100, 0, 0, 50, 0],
-    "vel": 0,
-    "character_sub_unison": [55, 3, 0, 0, 0, 0, 0, 0, 0, 0],
-    "tune": 54,
-    "level": 100,
-    "aux_mix": 52
-   }
-  },
-  {
-   "name": "INIT",
-   "engine": "HI-HAT",
-   "tracks": "synth",
-   "category": "DRUM",
-   "bank": "Factory",
-   "id": 0,
-   "in_browser": true,
-   "knobs": {
-    "osc": [65, 50, 75],
-    "env": [10, 50, 30],
-    "sustain": 70,
-    "curve": 0,
-    "range": 0,
-    "lfo": [50, 0, 0],
-    "filter": [100, 0, 0, 50, 0],
-    "vel": 0,
-    "character_sub_unison": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    "tune": 50,
-    "level": 100,
-    "aux_mix": 0
-   }
-  },
-  {
-   "name": "ZARICHNE",
-   "engine": "HI-HAT",
-   "tracks": "synth",
-   "category": "DRUM",
-   "bank": "Factory",
-   "id": 1,
-   "in_browser": true,
-   "knobs": {
-    "osc": [45, 10, 40],
-    "env": [10, 50, 30],
-    "sustain": 70,
-    "curve": 0,
-    "range": 0,
-    "lfo": [50, 0, 0],
-    "filter": [100, 0, 0, 50, 0],
-    "vel": 0,
-    "character_sub_unison": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    "tune": 50,
-    "level": 100,
-    "aux_mix": 0
-   }
-  },
-  {
-   "name": "PAVLOPIL",
-   "engine": "HI-HAT",
-   "tracks": "synth",
-   "category": "DRUM",
-   "bank": "Factory",
-   "id": 2,
-   "in_browser": true,
-   "knobs": {
-    "osc": [65, 80, 65],
-    "env": [10, 50, 30],
-    "sustain": 70,
-    "curve": 0,
-    "range": 0,
-    "lfo": [50, 0, 0],
-    "filter": [100, 0, 0, 50, 0],
-    "vel": 0,
-    "character_sub_unison": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    "tune": 50,
-    "level": 100,
-    "aux_mix": 0
-   }
-  },
-  {
-   "name": "BLAHODATNE",
-   "engine": "HI-HAT",
-   "tracks": "synth",
-   "category": "DRUM",
-   "bank": "Factory",
-   "id": 3,
-   "in_browser": true,
-   "knobs": {
-    "osc": [90, 40, 90],
-    "env": [10, 50, 30],
-    "sustain": 70,
-    "curve": 0,
-    "range": 0,
-    "lfo": [50, 0, 0],
-    "filter": [100, 0, 0, 50, 0],
-    "vel": 0,
-    "character_sub_unison": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    "tune": 50,
-    "level": 100,
-    "aux_mix": 0
-   }
-  },
-  {
-   "name": "C ZAITSEVE",
-   "engine": "HI-HAT",
-   "tracks": "synth",
-   "category": "DRUM",
-   "bank": "Club",
-   "id": 69,
-   "in_browser": true,
-   "knobs": {
-    "osc": [85, 25, 57],
-    "env": [0, 66, 12],
-    "sustain": 57,
-    "curve": 0,
-    "range": 1,
-    "lfo": [50, 0, 0],
-    "filter": [100, 0, 0, 50, 0],
-    "vel": 0,
-    "character_sub_unison": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    "tune": 50,
-    "level": 100,
-    "aux_mix": 39
-   }
-  },
-  {
-   "name": "W ZAITSEVE",
-   "engine": "HI-HAT",
-   "tracks": "synth",
-   "category": "DRUM",
-   "bank": "Warm",
-   "id": 70,
-   "in_browser": true,
-   "knobs": {
-    "osc": [80, 46, 80],
-    "env": [0, 43, 15],
-    "sustain": 60,
-    "curve": 0,
-    "range": 0,
-    "lfo": [50, 0, 0],
-    "filter": [100, 0, 0, 50, 0],
-    "vel": 0,
-    "character_sub_unison": [0, 2, 10, 0, 0, 0, 0, 0, 0, 0],
-    "tune": 50,
-    "level": 100,
-    "aux_mix": 57
-   }
-  },
-  {
-   "name": "I ZAITSEVE",
-   "engine": "HI-HAT",
-   "tracks": "synth",
-   "category": "DRUM",
-   "bank": "Industrial",
-   "id": 71,
-   "in_browser": true,
-   "knobs": {
-    "osc": [93, 38, 29],
-    "env": [0, 81, 17],
-    "sustain": 70,
-    "curve": 0,
-    "range": 1,
-    "lfo": [50, 0, 0],
-    "filter": [100, 0, 0, 50, 0],
-    "vel": 0,
-    "character_sub_unison": [25, 3, 0, 0, 0, 0, 0, 0, 0, 0],
-    "tune": 54,
-    "level": 100,
-    "aux_mix": 38
    }
   },
   {

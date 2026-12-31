@@ -22,7 +22,7 @@
   {"id": "room", "do": ["B5 = D1 KICK", "[EDIT] SELECT -2 = PAGE DRUM, 1 OF 4", "K2 -12 = DECAY 38", "shot"]},
   {
    "id": "mix",
-   "do": ["SEQ = PAGE SEQ, 1 OF 4", "B7 = D3 HI-HAT", "PRESET +7 = PRESET I SPIRNE", "W3 W7 W11 W15 = STEP 15 C4", "SEL = PAGE MIXER, 1 OF 5", "K1 -20 = VOL D3 80", "SELECT -2 = D1 KICK", "K1 -42 = VOL D1 58", "[FX] SELECT +3 = PAGE MASTER, 4 OF 6", "K4 +22 = GAIN +11 DB"]
+   "do": ["SEQ = PAGE SEQ, 1 OF 4", "B7 = D3 HI-HAT", "PRESET +5 = PRESET I SPIRNE", "W3 W7 W11 W15 = STEP 15 C4", "SEL = PAGE MIXER, 1 OF 5", "K1 -20 = VOL D3 80", "SELECT -2 = D1 KICK", "K1 -42 = VOL D1 58", "[FX] SELECT +3 = PAGE MASTER, 4 OF 6", "K4 +22 = GAIN +11 DB"]
   },
   {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
  ],

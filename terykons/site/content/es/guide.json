@@ -1,7 +1,7 @@
 {
  "title": "Guía interactiva",
  "seo": "Guía interactiva del M-VAVE FM-1 · Terykons",
- "description": "Esquemas de Terykons para pulsar: el panel del FM-1, la señal, el secuenciador, el morph, la canción, USB y Link.",
+ "description": "Esquemas de Terykons para pulsar: el panel del FM-1, la señal, el secuenciador, los cortes de LIVE, la canción, USB y Link.",
  "lead": "Aquí se viene a pulsar. Cada esquema funciona con el dedo, el ratón o el teclado.",
  "sections": [
   {
@@ -36,15 +36,15 @@
        "b": "Abrir"
       },
       {
-       "to": "live#morph",
-       "h": "El morph de LIVE",
-       "t": "La vagoneta va de la escena A a la B y los parámetros la siguen.",
+       "to": "live#cuts",
+       "h": "Los cortes de LIVE",
+       "t": "Una vagoneta sobre dos compases: mira qué hace cada tecla con cada semicorchea.",
        "b": "Abrir"
       },
       {
-       "to": "live#macros",
-       "h": "Macros",
-       "t": "Un mando, varios parámetros, cada uno con su profundidad.",
+       "to": "live#knobs",
+       "h": "Los mandos de LIVE",
+       "t": "Cuatro mandos y lo que mueve cada uno en toda la mezcla.",
        "b": "Abrir"
       },
       {

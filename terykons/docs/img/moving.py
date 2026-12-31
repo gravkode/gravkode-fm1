@@ -105,27 +105,35 @@ def sound_dials(d):                              # the sound page: a knob after 
     gif("sound-dials.gif", load(d, "a", 10) + load(d, "b", 20) + load(d, "c", 20) + load(d, "d", 20), 30)
 
 
+# a new FM-1's TECHNO on LIVE, playing
+LIVE = ["wait 600"] + tap(*["GLO"] * 8) + ["turn K1 1", "wait 1600", "tap HOME", "wait 60", "press HOME", "wait 60", "tap SEL",
+                                           "wait 60", "release HOME", "wait 300", "tap PLAY"]
+
+
+def live(d):                                     # two bars at 132: the pattern as it is, then CUT 3 held
+    run(LIVE + ["wait 7212"] + film("a", 30, 60) + ["key w10 down 100"] + film("b", 31, 60) + ["key w10 up"], d)
+    gif("live.gif", load(d, "a", 30) + load(d, "b", 31), 60)
+
+
 def stills(d):
     kick = ["tap SEQ", "wait 30"] + key(10) + key(0) + key(7) + key(14) + key(21) + key(3) + key(1) + ["tap HOME", "wait 30"]
     duck = ["tap SEL", "wait 200"] + ["tap SEL", "wait 60"] * 3
     d1 = ["turn K1 5", "wait 60", "turn K2 15", "wait 60", "turn K3 -6", "wait 60", "turn K4 -4", "wait 60"]   # the manual's:
     time = ["turn K1 -2", "wait 60", "turn K3 2", "wait 60"]     # DEPTH 90, THRESH -36, RELEASE 160; ATTACK 3, RATIO 6:1
     run(["wait 600", "tap EDIT", "wait 900", "turn K1 5", "wait 160", "shot sound-dials.png"], d)
-    run(["wait 600", "turn ALGO 18", "wait 5000", "tap EDIT", "wait 100", "tap EDIT", "wait 100", "tap EDIT", "wait 5000",
+    run(["wait 600", "turn ALGO 15", "wait 5000", "tap EDIT", "wait 100", "tap EDIT", "wait 100", "tap EDIT", "wait 5000",
          "shot sound-op1.png"], d)
     run(["wait 600"] + kick + duck + d1 + ["turn SELECT 1", "wait 60"] + d1 + ["turn SELECT -1", "wait 60", "tap PLAY",
          "wait 5060", "shot sidechain.png", "tap SEL", "wait 100"] + time + ["wait 4900", "shot pressure.png"], d)
-    keep = [x for k in (0, 2) for x in ["press EDIT", "wait 60"] + key(k) + ["release EDIT", "wait 200"]]    # A, B kept
-    run(["wait 600", "press HOME", "wait 60", "tap SEL", "wait 60", "release HOME", "wait 300"] + keep +
-        key(4) + ["turn K1 50", "wait 5000", "shot screen-live.png", "key 6 down 100 0", "wait 80", "key 6 up", "wait 5000",
-         "turn K4 -25", "wait 200", "shot screen-live-map.png"], d)
-    for n in ("sound-dials", "sound-op1", "sidechain", "pressure", "screen-live", "screen-live-map"):
+    run(LIVE + ["wait 5000", "key w1 down 100", "wait 60", "key w1 up", "key w4 down 100", "wait 60", "key w4 up",
+         "wait 3060", "shot screen-live.png", "tap OCT+", "wait 3000", "key w12 down 100", "wait 500", "shot screen-live-loop.png"], d)
+    for n in ("sound-dials", "sound-op1", "sidechain", "pressure", "screen-live", "screen-live-loop"):
         Image.open(Path(d) / f"{n}.png").convert("RGB").save(HERE / f"{n}.png", optimize=True)
 
 
 ALL = {"seq-playing": seq_playing, "seq-notes": seq_notes, "home-night": lambda d: home(d, 1, "home-night.gif"),
        "home-day": lambda d: home(d, 3, "home-day.gif"), "fx-lake": fx_lake, "arp-ladder": arp_ladder,
-       "sound-dials": sound_dials, "stills": stills}
+       "sound-dials": sound_dials, "live": live, "stills": stills}
 
 
 def one(n):

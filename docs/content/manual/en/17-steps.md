@@ -122,7 +122,7 @@ A track has up to 64 steps and there are sixteen keys, so the steps come in four
 `LENGTH` says how many steps a track plays before it starts over. There are two ways to set it:
 
 - Hold [[SEQ]] and press a white key. That becomes the last step. On page two, key 4 means step 20.
-- Turn [[K3]] on the grid, on `HOME` or on `TEMPO`.
+- Turn [[K3]] on the grid, on `HOME` or on `TEMPO`. Up to 16 it goes a step at a time, then straight to 32 and 64. For 20 or 48 steps use the first way.
 
 Each track has a length **of its own**. Give the hats 12 steps against the kick's 16 and they slip by a beat every bar, coming home after three. This is called polymeter. Nobody listening counts it; they only notice that the loop does not wear thin.
 

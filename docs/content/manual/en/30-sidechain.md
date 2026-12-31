@@ -17,7 +17,7 @@ On the FM-1 every track has a sidechain, and each one chooses whom to listen to.
 The screen shows it with pistons: the track is pressed down, the piston is at the bottom. Under it `SIDECHAIN` shows the source, and `SC TIME` how many decibels are being taken off right now. The level on the `MIXER` page does not show the sidechain, because it is measured earlier.
 
 ::: limits What the sidechain does not do
-It cannot be locked on a step, it is not among the targets of `LIVE`, and it has no filter of its own at the input. Two tracks may pump each other: there is no feedback, because each compressor listens to the signal before any squeezing.
+It cannot be locked on a step, the knobs of `LIVE` do not reach it, and it has no filter of its own at the input. Two tracks may pump each other: there is no feedback, because each compressor listens to the signal before any squeezing.
 :::
 
 ## How it counts {#sidechain-math}

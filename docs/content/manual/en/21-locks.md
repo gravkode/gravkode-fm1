@@ -70,7 +70,7 @@ On the mixer's pages, while the pattern plays, a small square marks such a lock.
 
 ![Step 11 plays another preset](screen:seq-step-sound)
 
-Hold a step and turn [[PRESET]]. A list opens, and what you pick goes to this step alone. The first line, `OWN SOUND`, brings back the track's own. That way one drum track plays a click, a tom and a cymbal in turn while the other seven are busy elsewhere.
+Hold a step and turn [[PRESET]]. The [list of sounds](#presets-browse) opens, and what you pick goes to this step alone. [[OCT-]] and [[OCT+]] turn the kinds here too. The first line, `OWN SOUND`, brings back the track's own, and [[HOME+SEQ]] puts back what the step had. That way one drum track plays a click, a tom and a cymbal in turn while the other seven are busy elsewhere.
 
 [[SEQ]] + [[PRESET]] changes the sound for the whole pattern, and the track's own sound stays untouched.
 

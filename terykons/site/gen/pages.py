@@ -164,8 +164,22 @@ def bar(site, block):
     return between(block, 'st.textContent =', 'document.head.appendChild(st);', '\n        ' + js(css) + ';\n      ', what)
 
 
+MOVED = {'two-scenes': 51, 'musical-morph': 52, 'macros': 53, 'mute-groups': 54}      # (lessons whose place another has taken in 1.14.0)
+
+
+def moved(site):
+    """a lesson's old address, in every language: a page that leads on to the one there now"""
+    for old, n in MOVED.items():
+        for lang in site.langs:
+            here = f'{site.langs[lang]["lang"]["prefix"]}academy/{old}/'
+            to, x = '../' + site.lessons[n]['path'].removeprefix('academy/'), html.escape(re.sub('[`*]', '', site.lessons[n]['x'].data['text'][lang]['title']))
+            site.write(here + 'index.html', f'<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8"><title>{x} · Terykons</title><meta name="viewport" content="width=device-width">'
+                       f'<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={to}"></head><body><p><a href="{to}">{x}</a></p></body></html>\n')
+
+
 def finish(site):
     """the search's index, sitemap, robots; the addresses that were"""
+    moved(site)
     docs.index(site)
     seo.finish(site)
     site.write('.nojekyll', '')

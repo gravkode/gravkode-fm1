@@ -13,7 +13,7 @@
    {"to": "midi", "h": "Bluetooth MIDI", "t": "play it without a cable"},
    {"to": "link#router", "h": "Wi-Fi", "t": "your router or its own"},
    {"to": "usb", "h": "USB audio", "t": "10 channels into a DAW"},
-   {"to": "live", "h": "LIVE", "t": "scenes, a morph, macros"},
+   {"to": "live", "h": "LIVE", "t": "mutes, cuts, loops"},
    {"to": "song", "h": "Song Mode", "t": "up to 64 rows"},
    {"to": "engines", "h": "{n_engines} engines", "t": "FM, strings, grains, speech"},
    {"to": "sequencer", "h": "Sequencer", "t": "64 steps, locks, ratchets"},
@@ -37,9 +37,9 @@
   "b": "How a step runs", "a1": "The step grid of eight tracks on the FM-1's screen", "a2": "A step with knob values of its own on the OSC page"
  },
  "live": {
-  "h": "LIVE: the whole mix under four knobs",
-  "t": "Capture scenes A and B, and the mine cart carries the sound from one to the other.",
-  "t2": "Beside it: filter, space and heat, up to four assignments of your own on each knob, and four mute groups on the keys.",
+  "h": "LIVE: the whole mix in your hands",
+  "t": "Hold FX on any page. The white keys take tracks out, cut up the beat and stop it like a tape.",
+  "t2": "Four knobs work on all of it at once: how finely it is cut, a filter, space and heat. Let go of FX and you are back where you were.",
   "b": "Open LIVE"
  },
  "song": {
@@ -63,7 +63,7 @@
   "list": [
    {"s": "seq", "t": "HOME: the mine, its heaps growing with the tracks' notes"}, {"s": "filter", "t": "The filter draws its curve"}, {"s": "mixer", "t": "The mixer shows levels and peaks"}, {"s": "glue", "t": "GLUE: a compressor over the whole mix"},
    {"s": "eq", "t": "EQ with three bands"}, {"s": "fx-hall", "t": "HALL is a lake underground"}, {"s": "browser", "t": "The sound browser"}, {"s": "seq-notes", "t": "A track's notes"},
-   {"s": "master", "t": "MASTER: the miner and his lamp"}, {"s": "random", "t": "RANDOM varies the notes as far as you turn it"}, {"s": "show", "t": "A show that follows the music"}, {"s": "theme", "t": "The screen's colour is yours"}
+   {"s": "master", "t": "MASTER: the miner and his lamp"}, {"s": "random", "t": "RANDOM varies the notes as far as you turn it"}, {"s": "live-loop", "t": "LIVE cuts up the whole mix"}, {"s": "theme", "t": "The screen's colour is yours"}
   ]
  },
  "visuals": {"h": "And a screen as big as a wall", "t": "The visuals draw what the FM-1 plays: spoil heaps, a mine shaft and coal dust. All it takes is a browser and the same USB cable; then put it on a projector.", "b": "Open the visuals"},

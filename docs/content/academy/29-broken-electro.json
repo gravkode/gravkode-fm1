@@ -30,7 +30,7 @@
    "id": "break",
    "do": ["B5 = D1 SYN KICK", "W5 W9 W13 = STEP 13 OFF", "wait 1 bars", "W7 W11 = STEP 11 C2", "wait 2 bars", "W14 = STEP 14 C2", "[W14] ALGORITHM +2 = COND 2:2", "wait 2 bars"]
   },
-  {"id": "hats", "do": ["B7 = D3 HI-HAT", "PRESET +7 = PRESET I SPIRNE", "W1 W3 W4 W6 W7 W9 W11 W12 W14 W15 = STEP 15 C4", "shot 1500", "wait 2 bars"]},
+  {"id": "hats", "do": ["B7 = D3 HI-HAT", "PRESET +5 = PRESET I SPIRNE", "W1 W3 W4 W6 W7 W9 W11 W12 W14 W15 = STEP 15 C4", "shot 1500", "wait 2 bars"]},
   {"id": "bell", "do": ["B8 = D4 HI-HAT", "W3 W8 W16 = STEP 16 C4", "EDIT = PAGE DRUM, 1 OF 4", "K3 -20 = TONE 65", "EDIT = PAGE SHAPE, 2 OF 4", "K1 -100 = NOISE 0", "wait 2 bars"]},
   {
    "id": "bass",

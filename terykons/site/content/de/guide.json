@@ -1,7 +1,7 @@
 {
  "title": "Interaktiver Guide",
  "seo": "Interaktiver Guide zum M-VAVE FM-1 · Terykons",
- "description": "Terykons in Schaubildern zum Anklicken: das Bedienfeld des FM-1, der Signalweg, der Sequenzer, das Morphing, der Song, USB und Link.",
+ "description": "Terykons in Schaubildern zum Anklicken: das Bedienfeld des FM-1, der Signalweg, der Sequenzer, die Cuts von LIVE, der Song, USB und Link.",
  "lead": "Hier wird gedrückt statt gelesen. Jedes Schaubild lässt sich mit Finger, Maus oder Tastatur bedienen.",
  "sections": [
   {
@@ -36,15 +36,15 @@
        "b": "Öffnen"
       },
       {
-       "to": "live#morph",
-       "h": "Der Morph in LIVE",
-       "t": "Die Lore fährt von Szene A nach B, und die Parameter fahren mit.",
+       "to": "live#cuts",
+       "h": "Die Cuts von LIVE",
+       "t": "Eine Lore über zwei Takten: Sieh, was jede Taste mit jeder Sechzehntel macht.",
        "b": "Öffnen"
       },
       {
-       "to": "live#macros",
-       "h": "Makros",
-       "t": "Ein Regler, mehrere Parameter, jeder mit seiner eigenen Tiefe.",
+       "to": "live#knobs",
+       "h": "Die Regler von LIVE",
+       "t": "Vier Regler und was jeder im ganzen Mix bewegt.",
        "b": "Öffnen"
       },
       {

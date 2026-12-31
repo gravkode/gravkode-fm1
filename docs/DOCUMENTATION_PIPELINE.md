@@ -27,9 +27,9 @@ The first line is `# Title {#id}`. **Ids are English and the same in every langu
 - `::: tip`, `note`, `warning`, `example`, `steps`, `limits`, each with a title of its own after it if need be, closed by `:::`.
 - ```` ```grid ```` a step grid: `D1 X...x...o...X---` (loud, softer, ghost, longer), or notes with spaces: `S2 C2 . . E2 - .`; `# words` under it.
 - `{{params HALL}}` a page's knobs out of `docs/data/params.json`; `{{params OSC ANALOG}}` an engine's page, `{{params CLICK drum}}` the drums'. What each knob does in words: `docs/content/words/params.json`.
-- `{{shortcuts locks}}` every combination of a theme out of `docs/data/controls.json` (navigation, tracks, steps, timing, locks, recording, undo, patterns, chain, song, mixer, LIVE, `MUTE groups`, presets, save, system); its words: `words/shortcuts.json`.
+- `{{shortcuts locks}}` every combination of a theme out of `docs/data/controls.json` (navigation, tracks, steps, timing, locks, recording, undo, patterns, chain, song, mixer, LIVE, presets, save, system); its words: `words/shortcuts.json`.
 - `{{engine VA VCF}}` an engine's card, a page long: its data from `docs/data/engines.json`, its words from `words/engines.json`, its drawing `docs/diagrams/engine-va-vcf.json`. `{{presets BASS}}` the factory's sounds of a category. `{{cc}}` the control changes.
-- `![The panel](panel:overview)` the FM-1 drawn with what the view lights up (`docs/panels`); `![Hold HOME, tap SEL](press:HOME+SEL)` a little one in the margin.
+- `![The panel](panel:overview)` the FM-1 drawn with what the view lights up (`docs/panels`); `![Hold FX, tap OCT-](press:FX+OCT-)` a little one in the margin.
 - `{{qr PATH Words}}` a QR code to the site.
 - `[words](#id)` a link inside; in print the page's number follows it by itself.
 
@@ -84,7 +84,7 @@ After a change of the firmware: `lesson.py check` with no number. It names the s
 
 **The interactive lesson** needs nothing of its own: `terykons/site/gen/academy.py` gives `terykons/web/lesson/player.js` the same actions, and it ticks one when the emulator's FM-1 has really done it (`until` in `made/`: a page, a track, a value near enough, steps switched on, notes recorded, words said). The emulator is the firmware itself; there is no second sound engine. What the FM-1 does not say cannot be waited for: give such an action a neighbour that is said.
 
-**What the FM-1 taught us**: after `PRESET`, `OCT-` within three seconds takes the choice back, so set the octave first. `SAVE` shows its slots after 0.3 s. Mixer and effects are one for all patterns until `MIXER` and `EFFECT` on the page `PATTERN` say `THIS PATTERN'S`; scenes of two patterns differ only then. With several steps held on the grid a knob changes the last one pressed: a turn for each step. `SEQ` goes on, then notes, then off. `HOME+SEQ` takes back a sound, not a knob's turn.
+**What the FM-1 taught us**: for three seconds after `PRESET`, `OCT-` and `OCT+` turn the kinds of sounds, so set the octave first. `SAVE` shows its slots after 0.3 s. Mixer and effects are one for all patterns until `MIXER` and `EFFECT` on the page `PATTERN` say `THIS PATTERN'S`. `FX` opens its page when it is let go: held, it is `LIVE`. With several steps held on the grid a knob changes the last one pressed: a turn for each step. `SEQ` goes on, then notes, then off. `HOME+SEQ` takes back a sound, not a knob's turn.
 
 ## One page to look at everything
 

@@ -1,7 +1,7 @@
 {
  "about": {
   "what": "Every control of the FM-1 in Terykons: what it does in each mode, the shortcuts, the pages, the panel's layout. Read out of the code and run in the simulator.",
-  "firmware": "1.6.1",
+  "firmware": "1.14.0",
   "commit": "21cec54",
   "check": "python3 docs/tools/check_controls.py --host terykons/build/host/terykons_host",
   "fields": {
@@ -76,26 +76,26 @@
     {
      "id": "live.toggle",
      "context": "any page",
-     "gesture": ["hold HOME", "tap SEL"],
+     "gesture": ["hold HOME", "tap FX"],
      "kind": "hold + button",
-     "result": "Opens LIVE; on LIVE or MAP goes to HOME. The two can be pressed in either order.",
+     "result": "LIVE opens and stays. The two in either order; HOME and SEL do the same.",
      "screen": ["LIVE"],
-     "source": ["terykons/app/buttons.c:105"],
+     "source": ["terykons/app/buttons.c"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": [], "do": ["press HOME", "tap SEL", "release HOME"], "says": ["PAGE LIVE"], "expect": ["page 33"]}
+     "script": {"setup": [], "do": ["press HOME", "tap FX", "release HOME"], "says": ["PAGE LIVE"], "expect": ["page 33", "live_held 0"]}
     },
     {
      "id": "live.leave",
-     "context": "LIVE or MAP",
-     "gesture": ["hold HOME", "tap SEL"],
-     "kind": "hold + button",
-     "result": "Goes back to HOME; what LIVE does stays on.",
+     "context": "LIVE",
+     "gesture": ["tap HOME"],
+     "kind": "tap",
+     "result": "Goes to HOME; what LIVE's knobs do stays on.",
      "screen": ["(the scene; no tabs)"],
-     "source": ["terykons/app/buttons.c:110"],
+     "source": ["terykons/app/buttons.c"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": ["press HOME", "tap SEL", "release HOME"], "do": ["press HOME", "tap SEL", "release HOME"], "says": ["PAGE HOME"], "expect": ["page 8"]}
+     "script": {"setup": ["press FX", "tap HOME", "release FX", "turn K2 -20"], "do": ["tap HOME"], "says": ["PAGE HOME"], "expect": ["page 8", "live_on 1"]}
     },
     {
      "id": "random.undo",
@@ -124,7 +124,12 @@
      "source": ["terykons/app/patterns.c:172"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP"], "do": ["turn K1 5", "press HOME", "tap SEQ", "release HOME"], "says": ["EUCLID 5 OF 16", "UNDO PATTERN 1"], "expect": ["steps_on 0"]}
+     "script": {
+      "setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP"],
+      "do": ["turn K1 5", "press HOME", "tap SEQ", "release HOME"],
+      "says": ["EUCLID 5 OF 16", "UNDO PATTERN 1"],
+      "expect": ["steps_on 0"]
+     }
     },
     {
      "id": "pat.pick",
@@ -413,16 +418,16 @@
     },
     {
      "id": "live.pattern_k4",
-     "context": "LIVE or MAP",
+     "context": "LIVE",
      "gesture": ["hold HOME", "turn K4"],
      "kind": "hold + knob",
      "result": "The next pattern, as on every page: HOME held takes K4 from LIVE.",
      "screen": ["PATTERN 2"],
-     "source": ["terykons/app/knobs.c:320"],
+     "source": ["terykons/app/knobs.c"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
-      "setup": ["press HOME", "tap SEL", "release HOME"],
+      "setup": ["press FX", "tap HOME", "release FX"],
       "do": ["press HOME", "turn K4 1", "release HOME", "wait 200"],
       "says": ["PATTERN 2"],
       "expect": ["pattern 1", "live_on 0", "page 33"]
@@ -431,14 +436,14 @@
     {
      "id": "home.other",
      "context": "any page",
-     "gesture": ["hold HOME", "tap FX, GLO, ARP, ENV or LFO"],
+     "gesture": ["hold HOME", "tap GLO, ARP, ENV or LFO"],
      "kind": "hold + button",
      "result": "The page opens and stays: HOME let go is no tap then.",
-     "screen": ["HALL"],
-     "source": ["terykons/app/buttons.c:433"],
+     "screen": ["GLO"],
+     "source": ["terykons/app/buttons.c"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": [], "do": ["press HOME", "tap FX", "release HOME"], "says": ["PAGE HALL"], "expect": ["page 4"]}
+     "script": {"setup": [], "do": ["press HOME", "tap GLO", "release HOME"], "says": ["PAGE GLO"], "expect": ["page 3"]}
     },
     {
      "id": "home.knob",
@@ -492,30 +497,30 @@
      "checked": true,
      "checked_by": ["state"],
      "script": {"setup": ["tap FX"], "do": ["press HOME", "tapkey 1 100", "release HOME"], "says": [], "expect": ["page 4", "voices_held 0"]}
+    },
+    {
+     "id": "preset.cancel",
+     "context": "the browser open",
+     "gesture": ["hold HOME", "tap SEQ"],
+     "kind": "hold + button",
+     "result": "The sound as it was when the list opened.",
+     "screen": ["UNDO S1 SOUND"],
+     "source": ["terykons/app/patterns.c"],
+     "checked": true,
+     "checked_by": ["words", "state"],
+     "script": {"setup": ["turn PRESET 3"], "do": ["press HOME", "tap SEQ", "release HOME"], "says": ["UNDO S1 SOUND"], "expect": ["browser 0"]}
     }
    ],
-   "also": ["live.toggle_sel_first", "save.home"]
+   "also": ["save.home", "live.toggle_sel", "lock.sound_cancel"]
   },
   {
    "id": "SEL",
    "printed": "SEL",
    "manual_name": "SEL",
    "type": "button",
-   "summary": "The mixer's five pages; held while playing: a fill; with HOME: LIVE.",
+   "summary": "The mixer's five pages; held while playing: a fill.",
    "light": "The page's button is lit while one of its pages is open.",
    "entries": [
-    {
-     "id": "live.toggle_sel_first",
-     "context": "any page",
-     "gesture": ["hold SEL", "tap HOME"],
-     "kind": "hold + button",
-     "result": "The same as HOME held and SEL.",
-     "screen": ["LIVE"],
-     "source": ["terykons/app/buttons.c:105"],
-     "checked": true,
-     "checked_by": ["words", "state"],
-     "script": {"setup": [], "do": ["press SEL", "tap HOME", "release SEL"], "says": ["PAGE LIVE"], "expect": ["page 33"]}
-    },
     {
      "id": "sel.next",
      "context": "any page",
@@ -564,21 +569,16 @@
      "script": {"setup": [], "do": ["press SEL", "wait 700", "release SEL"], "says": ["PAGE MIXER"], "never_says": ["FILL"], "expect": ["page 13"]}
     },
     {
-     "id": "show.end",
-     "context": "the show on the screen (playing, untouched for SHOW's time)",
-     "gesture": ["tap a button"],
-     "kind": "tap",
-     "result": "The show ends and the button does what it always does; a key only plays, the show goes on.",
-     "screen": ["MIXER"],
-     "source": ["terykons/app/knobs.c:485"],
+     "id": "live.toggle_sel",
+     "context": "any page",
+     "gesture": ["hold HOME", "tap SEL"],
+     "kind": "hold + button",
+     "result": "The same as HOME held and FX.",
+     "screen": ["LIVE"],
+     "source": ["terykons/app/buttons.c"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {
-      "setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100", "tap HOME", "tap PLAY", "wait 40000"],
-      "do": ["expect show 1", "tapkey 4 100", "expect show 1", "tap SEL"],
-      "says": ["PAGE MIXER"],
-      "expect": ["show 0", "page 13"]
-     }
+     "script": {"setup": [], "do": ["press HOME", "tap SEL", "release HOME"], "says": ["PAGE LIVE"], "expect": ["page 33"]}
     }
    ],
    "also": ["live.toggle", "live.leave", "lock.mixer"]
@@ -647,12 +647,7 @@
      "source": ["terykons/app/buttons.c:413"],
      "checked": true,
      "checked_by": ["words"],
-     "script": {
-      "setup": [],
-      "do": ["tap EDIT", "tap EDIT", "tap HOME", "tap EDIT"],
-      "says": ["PAGE OSC, 1 OF 8", "PAGE SHAPE, 2 OF 8", "PAGE HOME", "PAGE SHAPE, 2 OF 8"],
-      "expect": []
-     }
+     "script": {"setup": [], "do": ["tap EDIT", "tap EDIT", "tap HOME", "tap EDIT"], "says": ["PAGE OSC, 1 OF 8", "PAGE SHAPE, 2 OF 8", "PAGE HOME", "PAGE SHAPE, 2 OF 8"], "expect": []}
     },
     {
      "id": "edit.next",
@@ -717,11 +712,11 @@
      "source": ["terykons/app/knobs.c:277"],
      "checked": true,
      "checked_by": ["words"],
-     "script": {"setup": ["turn ALGO 17", "wait 1600", "tap EDIT"], "do": ["press EDIT", "turn K4 1", "turn K4 -1", "release EDIT"], "says": ["FM DEEP", "FM QUICK"], "expect": []}
+     "script": {"setup": ["turn ALGO 14", "wait 1600", "tap EDIT"], "do": ["press EDIT", "turn K4 1", "turn K4 -1", "release EDIT"], "says": ["FM DEEP", "FM QUICK"], "expect": []}
     },
     {
      "id": "lock.clear",
-     "context": "any page except LIVE and MAP",
+     "context": "any page except LIVE",
      "gesture": ["hold EDIT", "press a white key"],
      "kind": "hold + key",
      "result": "Clears that step's locks, sound, condition, SLIDE, MICRO and RATCHET (in step mode on the page shown, elsewhere steps 1 to 16).",
@@ -737,86 +732,16 @@
      }
     },
     {
-     "id": "live.capture",
-     "context": "LIVE or MAP",
-     "gesture": ["hold EDIT", "press white key 1 or 2"],
-     "kind": "hold + key",
-     "result": "Captures scene A or B: the mix, the sound and the effect as they are now.",
-     "screen": ["SCENE A CAPTURED", "SCENE B CAPTURED"],
-     "source": ["terykons/app/live_controls.c:37"],
-     "checked": true,
-     "checked_by": ["words", "state"],
-     "script": {
-      "setup": ["press HOME", "tap SEL", "release HOME"],
-      "do": ["press EDIT", "tapkey 0 100", "tapkey 2 100", "release EDIT"],
-      "says": ["SCENE A CAPTURED", "SCENE B CAPTURED"],
-      "expect": ["live_scenes 3", "page 33"]
-     }
-    },
-    {
-     "id": "live.reset",
-     "context": "LIVE or MAP",
-     "gesture": ["hold EDIT", "press white key 3"],
-     "kind": "hold + key",
-     "result": "LIVE bypassed and its four knobs back at rest.",
-     "screen": ["LIVE RESET"],
-     "source": ["terykons/app/live_controls.c:45"],
-     "checked": true,
-     "checked_by": ["words", "state"],
-     "script": {
-      "setup": ["press HOME", "tap SEL", "release HOME", "turn K4 30"],
-      "do": ["press EDIT", "tapkey 4 100", "release EDIT"],
-      "says": ["LIVE RESET"],
-      "expect": ["live_on 0", "page 33"]
-     }
-    },
-    {
-     "id": "live.group_store",
-     "context": "LIVE or MAP",
-     "gesture": ["hold EDIT", "press white key 5 to 8"],
-     "kind": "hold + key",
-     "result": "Stores the mutes as they are now in group 1 to 4.",
-     "screen": ["CAPTURE GROUP 1"],
-     "source": ["terykons/app/live_controls.c:61"],
-     "checked": true,
-     "checked_by": ["words", "state"],
-     "script": {"setup": ["press HOME", "tap SEL", "release HOME"], "do": ["press EDIT", "tapkey 7 100", "release EDIT"], "says": ["CAPTURE GROUP 1"], "expect": ["live_groups 1"]}
-    },
-    {
-     "id": "live.set",
-     "context": "LIVE or MAP",
-     "gesture": ["hold EDIT", "press white key 9 to 14"],
-     "kind": "hold + key",
-     "result": "The ready LIVE set of demo 1 to 6: its scenes, macros and mute groups. Scenes of your own: it asks, the key again.",
-     "screen": ["LIVE SET ELECTRO", "OVER YOUR SCENES? KEY AGAIN"],
-     "source": ["terykons/app/live_controls.c:52"],
-     "checked": true,
-     "checked_by": ["words", "state"],
-     "script": {"setup": ["press HOME", "tap SEL", "release HOME"], "do": ["press EDIT", "tapkey 18 100", "release EDIT"], "says": ["LIVE SET ELECTRO"], "expect": ["live_groups 15", "page 33"]}
-    },
-    {
-     "id": "live.set_back",
-     "context": "LIVE or MAP",
-     "gesture": ["hold EDIT", "press white key 16"],
-     "kind": "hold + key",
-     "result": "The scenes, macros and groups from before the ready set, until the power goes off.",
-     "screen": ["LIVE SET AS BEFORE", "LIVE SET NONE BEFORE"],
-     "source": ["terykons/app/live_controls.c:76"],
-     "checked": true,
-     "checked_by": ["words", "state"],
-     "script": {"setup": ["press HOME", "tap SEL", "release HOME", "press EDIT", "tapkey 18 100"], "do": ["tapkey 26 100", "release EDIT"], "says": ["LIVE SET AS BEFORE"], "expect": ["live_groups 0", "page 33"]}
-    },
-    {
      "id": "preset.engine",
      "context": "any page",
      "gesture": ["hold EDIT", "turn PRESET"],
      "kind": "hold + knob",
-     "result": "Jumps to the first sound of the next or previous engine.",
-     "screen": ["(the list)"],
-     "source": ["terykons/app/browser.c:388"],
+     "result": "The next kind of sounds, as OCT- and OCT+ with the list open.",
+     "screen": ["SOUNDS PLUCK"],
+     "source": ["terykons/app/browser.c"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": [], "do": ["press EDIT", "turn PRESET 1", "release EDIT"], "says": ["PRESET INIT"], "expect": ["browser 1", "page 8"]}
+     "script": {"setup": [], "do": ["press EDIT", "turn PRESET 1", "release EDIT"], "says": ["SOUNDS "], "expect": ["browser 1", "page 8"]}
     },
     {
      "id": "edit.play",
@@ -913,7 +838,7 @@
    "printed": "FX",
    "manual_name": "FX",
    "type": "button",
-   "summary": "The effect and the master, six pages.",
+   "summary": "The effect and the master, six pages; held: LIVE.",
    "light": "The page's button is lit while one of its pages is open. Half lit while the effect runs.",
    "entries": [
     {
@@ -921,9 +846,9 @@
      "context": "any page",
      "gesture": ["tap FX"],
      "kind": "tap",
-     "result": "Opens the effect's page shown last; on its pages the next: HALL, TAPE, ECHO, MASTER, GLUE, EQ, and round.",
+     "result": "Opens the effect's page shown last, when let go; on its pages the next: HALL, TAPE, ECHO, MASTER, GLUE, EQ, and round.",
      "screen": ["HALL", "TAPE", "ECHO", "MASTER", "GLUE", "EQ"],
-     "source": ["terykons/app/keys.c:316"],
+     "source": ["terykons/app/buttons.c"],
      "checked": true,
      "checked_by": ["words"],
      "script": {
@@ -956,9 +881,33 @@
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["turn PRESET 3"], "do": ["tap FX"], "says": ["PAGE HALL"], "expect": ["browser 0", "page 4"]}
+    },
+    {
+     "id": "live.hold",
+     "context": "any page",
+     "gesture": ["hold FX"],
+     "kind": "hold",
+     "result": "LIVE over the page shown, for as long as FX is held. Let go: the page from before.",
+     "screen": ["LIVE"],
+     "source": ["terykons/app/live_controls.c"],
+     "checked": true,
+     "checked_by": ["words", "state"],
+     "script": {"setup": ["tap EDIT"], "do": ["press FX", "wait 300", "expect page 33", "release FX"], "says": ["PAGE LIVE", "PAGE OSC"], "expect": ["page 0"]}
+    },
+    {
+     "id": "live.quick",
+     "context": "any page",
+     "gesture": ["hold FX", "press a key, turn a knob or tap OCT-, OCT+"],
+     "kind": "hold + key",
+     "result": "LIVE's at once: no need to wait for the page.",
+     "screen": ["S1 MUTE"],
+     "source": ["terykons/app/live_controls.c"],
+     "checked": true,
+     "checked_by": ["words", "state"],
+     "script": {"setup": ["tap EDIT"], "do": ["press FX", "tapkey 0 100", "release FX"], "says": ["PAGE LIVE", "S1 MUTE", "PAGE OSC"], "expect": ["page 0", "mute 257", "voices_held 0"]}
     }
    ],
-   "also": ["home.other"]
+   "also": ["home.other", "live.toggle"]
   },
   {
    "id": "SAVE",
@@ -1114,7 +1063,7 @@
      "source": ["terykons/app/keys.c:343"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": ["turn SELECT 4", "wait 1600"], "do": ["tap ARP", "tap ARP"], "says": ["PAGE RANDOM, 1 OF 2", "PAGE EUCLID, 2 OF 2"], "expect": ["page 42"]}
+     "script": {"setup": ["turn SELECT 4", "wait 1600"], "do": ["tap ARP", "tap ARP"], "says": ["PAGE RANDOM, 1 OF 2", "PAGE EUCLID, 2 OF 2"], "expect": ["page 41"]}
     },
     {
      "id": "arp.select",
@@ -1126,7 +1075,7 @@
      "source": ["terykons/app/knobs.c:22"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": [], "do": ["press ARP", "turn SELECT 2", "release ARP"], "says": ["PAGE RANDOM, 3 OF 5"], "expect": ["page 35"]}
+     "script": {"setup": [], "do": ["press ARP", "turn SELECT 2", "release ARP"], "says": ["PAGE RANDOM, 3 OF 5"], "expect": ["page 34"]}
     }
    ],
    "also": []
@@ -1513,10 +1462,15 @@
      "source": ["terykons/app/steps.c:457"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": ["turn K3 20"], "do": ["press SEQ", "turn K3 1", "release SEQ"], "says": ["LENGTH NO DOUBLE PAST 64"], "expect": ["seq_length 36", "step_mode 0"]}
+     "script": {
+      "setup": ["tap SEQ", "tap OCT+", "tap OCT+", "press SEQ", "tapkey 4 100", "release SEQ", "tap HOME"],
+      "do": ["press SEQ", "turn K3 1", "release SEQ"],
+      "says": ["LENGTH NO DOUBLE PAST 64"],
+      "expect": ["seq_length 35", "step_mode 0"]
+     }
     }
    ],
-   "also": ["random.undo", "undo.pattern", "undo.redo", "undo.clear", "undo.sound", "undo.none", "song.undo"]
+   "also": ["random.undo", "undo.pattern", "undo.redo", "undo.clear", "undo.sound", "undo.none", "song.undo", "preset.cancel", "lock.sound_cancel"]
   },
   {
    "id": "PLAY",
@@ -1666,12 +1620,7 @@
      "source": ["terykons/app/steps.c:164"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {
-      "setup": ["tap EDIT", "tap PLAY", "tap REC", "wait 200"],
-      "do": ["press REC", "turn K1 1", "release REC"],
-      "says": ["LOCK FOLD 66"],
-      "expect": ["rec 1", "locks >0"]
-     }
+     "script": {"setup": ["tap EDIT", "tap PLAY", "tap REC", "wait 200"], "do": ["press REC", "turn K1 1", "release REC"], "says": ["LOCK FOLD 66"], "expect": ["rec 1", "locks >0"]}
     },
     {
      "id": "rec.arm_play",
@@ -1707,12 +1656,7 @@
      "source": ["terykons/app/song.c:392"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {
-      "setup": ["tap HOME", "tap HOME", "tap HOME"],
-      "do": ["tap REC", "tap PLAY", "wait 300"],
-      "says": ["SONG REC PLAY STARTS", "PLAY"],
-      "expect": ["song_rec 2", "seq_playing 1"]
-     }
+     "script": {"setup": ["tap HOME", "tap HOME", "tap HOME"], "do": ["tap REC", "tap PLAY", "wait 300"], "says": ["SONG REC PLAY STARTS", "PLAY"], "expect": ["song_rec 2", "seq_playing 1"]}
     },
     {
      "id": "song.rec_end",
@@ -1724,12 +1668,7 @@
      "source": ["terykons/app/song.c:134"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {
-      "setup": ["tap HOME", "tap HOME", "tap HOME", "tap REC", "tap PLAY", "wait 300"],
-      "do": ["wait 2200", "tap REC"],
-      "says": ["SONG REC 1 ROWS"],
-      "expect": ["song_rec 0"]
-     }
+     "script": {"setup": ["tap HOME", "tap HOME", "tap HOME", "tap REC", "tap PLAY", "wait 300"], "do": ["wait 2200", "tap REC"], "says": ["SONG REC 1 ROWS"], "expect": ["song_rec 0"]}
     },
     {
      "id": "song.rec_playing_song",
@@ -1768,7 +1707,7 @@
    "printed": "OCT-",
    "manual_name": "OCT-",
    "type": "button",
-   "summary": "The octave down; the page before; the page of steps before; copies with HOME, SEQ or a step held.",
+   "summary": "The octave down; the page before; the page of steps before; in the browser the kind before; copies with HOME, SEQ or a step held; on LIVE the drums out.",
    "entries": [
     {
      "id": "oct.octave",
@@ -1789,7 +1728,7 @@
     },
     {
      "id": "page.turn",
-     "context": "the sound's pages, ENV, ARP, FX, GLO, the mixer's, LIVE, MAP, TEMPO, PATTERN; step mode off (the mixer's: in it too)",
+     "context": "the sound's pages, ENV, ARP, FX, GLO, the mixer's, TEMPO, PATTERN; step mode off (the mixer's: in it too)",
      "gesture": ["tap OCT- or OCT+"],
      "kind": "tap",
      "result": "The page before or after of the same button, round; from PATTERN on to SONG only HOME.",
@@ -1851,26 +1790,26 @@
      }
     },
     {
-     "id": "preset.cancel",
-     "context": "the browser open",
+     "id": "live.drums",
+     "context": "LIVE",
      "gesture": ["tap OCT-"],
      "kind": "tap",
-     "result": "The sound as it was when the browser opened; the browser closes.",
-     "screen": ["PRESET CANCEL"],
-     "source": ["terykons/app/browser.c:205"],
+     "result": "Every drum track muted.",
+     "screen": ["DRUMS OUT"],
+     "source": ["terykons/app/live_controls.c"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": ["turn PRESET 3"], "do": ["tap OCT-"], "says": ["PRESET CANCEL"], "expect": ["browser 0", "octave 0"]}
+     "script": {"setup": ["press FX", "tap HOME", "release FX"], "do": ["tap OCT-"], "says": ["DRUMS OUT"], "expect": ["mute 61680", "octave 0"]}
     }
    ],
-   "also": ["step.copy", "lock.sound_cancel", "pat.copy", "track.copy", "save.page"]
+   "also": ["step.copy", "pat.copy", "track.copy", "save.page", "live.quick", "preset.kind"]
   },
   {
    "id": "OCT+",
    "printed": "OCT+",
    "manual_name": "OCT+",
    "type": "button",
-   "summary": "The octave up; the next page; the next page of steps; pastes with HOME, SEQ or a step held.",
+   "summary": "The octave up; the next page; the next page of steps; in the browser the next kind; pastes with HOME, SEQ or a step held; on LIVE every track in.",
    "entries": [
     {
      "id": "song.copy_row",
@@ -1890,19 +1829,31 @@
      }
     },
     {
-     "id": "preset.all",
-     "context": "the browser open",
+     "id": "live.all",
+     "context": "LIVE",
      "gesture": ["tap OCT+"],
      "kind": "tap",
-     "result": "The list of this engine's sounds alone, or of every engine's.",
-     "screen": ["PRESETS WAVESHAPE", "PRESETS ALL ENGINES"],
-     "source": ["terykons/app/buttons.c:153"],
+     "result": "Every track in, solos off, the four knobs back at rest.",
+     "screen": ["ALL IN"],
+     "source": ["terykons/app/live_controls.c"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": ["turn PRESET 1"], "do": ["tap OCT+", "tap OCT+"], "says": ["PRESETS WAVESHAPE", "PRESETS ALL ENGINES"], "expect": ["browser 1", "octave 0"]}
+     "script": {"setup": ["press FX", "tap HOME", "release FX", "tapkey 0 100", "turn K4 30"], "do": ["tap OCT+"], "says": ["ALL IN"], "expect": ["mute 0", "live_on 0", "octave 0"]}
+    },
+    {
+     "id": "preset.kind",
+     "context": "the browser open",
+     "gesture": ["tap OCT- or OCT+"],
+     "kind": "tap",
+     "result": "The kind before or after: BASS, LEAD, PAD, PLUCK, KEYS, SYNTH, FX on a synth track, KICK, SNARE, HAT, OPEN HAT on a drum track, and MINE, your own.",
+     "screen": ["SOUNDS PLUCK"],
+     "source": ["terykons/app/browser.c"],
+     "checked": true,
+     "checked_by": ["words", "state"],
+     "script": {"setup": ["turn PRESET 1"], "do": ["tap OCT+", "tap OCT-"], "says": ["SOUNDS ", "SOUNDS "], "expect": ["browser 1", "octave 0"]}
     }
    ],
-   "also": ["oct.octave", "step.page", "step.paste", "seq.length_page", "pat.paste", "pat.paste_none", "track.paste", "track.paste_kind", "save.page", "edit.oct"]
+   "also": ["oct.octave", "step.page", "step.paste", "seq.length_page", "pat.paste", "pat.paste_none", "track.paste", "track.paste_kind", "save.page", "edit.oct", "live.quick"]
   },
   {
    "id": "K1",
@@ -2015,12 +1966,7 @@
      "source": ["terykons/app/song.c:328"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {
-      "setup": ["tap HOME", "tap HOME", "tap HOME", "tapkey 0 100", "tapkey 2 100", "turn SELECT -1"],
-      "do": ["turn K1 1"],
-      "says": ["ROW 2 P3 X1"],
-      "expect": ["song_n 2"]
-     }
+     "script": {"setup": ["tap HOME", "tap HOME", "tap HOME", "tapkey 0 100", "tapkey 2 100", "turn SELECT -1"], "do": ["turn K1 1"], "says": ["ROW 2 P3 X1"], "expect": ["song_n 2"]}
     },
     {
      "id": "song.end_knob",
@@ -2074,40 +2020,6 @@
      "checked": true,
      "checked_by": ["words"],
      "script": {"setup": ["tap SEL", "tap SEL", "tap SEL", "tap SEL"], "do": ["turn K1 5"], "says": ["SOURCE D1"], "expect": []}
-    },
-    {
-     "id": "live.morph",
-     "context": "LIVE, both scenes captured",
-     "gesture": ["turn K1"],
-     "kind": "turn",
-     "result": "MORPH from scene A (0) to scene B (100).",
-     "screen": ["MORPH 30"],
-     "source": ["terykons/app/live_controls.c:75"],
-     "checked": true,
-     "checked_by": ["words", "state"],
-     "script": {
-      "setup": ["press HOME", "tap SEL", "release HOME", "press EDIT", "tapkey 0 100", "tapkey 2 100", "release EDIT"],
-      "do": ["turn K1 30"],
-      "says": ["MORPH 30"],
-      "expect": ["live_on 1", "live_morph 30"]
-     }
-    },
-    {
-     "id": "map.knobs",
-     "context": "MAP",
-     "gesture": ["turn K1 to K4"],
-     "kind": "turn",
-     "result": "MACRO 1 to 4, its SLOT 1 to 4, the slot's TARGET and its DEPTH, -100 to +100.",
-     "screen": ["MACRO 2", "SLOT 2", "TARGET S2 VOL", "DEPTH 20"],
-     "source": ["terykons/app/live_controls.c:101"],
-     "checked": true,
-     "checked_by": ["words"],
-     "script": {
-      "setup": ["press HOME", "tap SEL", "release HOME", "tapkey 6 100"],
-      "do": ["turn K1 1", "turn K2 1", "turn K3 1", "turn K4 20"],
-      "says": ["MACRO 2", "SLOT 2", "TARGET", "DEPTH 20"],
-      "expect": []
-     }
     },
     {
      "id": "glo.voices",
@@ -2172,19 +2084,14 @@
     {
      "id": "screen.knobs",
      "context": "SCREEN",
-     "gesture": ["turn K1, K2 or K3"],
+     "gesture": ["turn K1 or K2"],
      "kind": "turn",
-     "result": "THEME, one of eleven palettes; SKY, left DAY, right NIGHT; SHOW, when the show starts.",
-     "screen": ["THEME TEAL", "SKY DAY", "SHOW 1 MIN"],
+     "result": "THEME, one of eleven palettes; SKY, left DAY, right NIGHT.",
+     "screen": ["THEME TEAL", "SKY DAY"],
      "source": ["terykons/app/glo.c:93"],
      "checked": true,
      "checked_by": ["words"],
-     "script": {
-      "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
-      "do": ["turn K1 1", "turn K2 -1", "turn K3 1"],
-      "says": ["THEME TEAL", "SKY DAY", "SHOW 1 MIN"],
-      "expect": []
-     }
+     "script": {"setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"], "do": ["turn K1 1", "turn K2 -1"], "says": ["THEME TEAL", "SKY DAY"], "expect": []}
     },
     {
      "id": "demos.k1",
@@ -2230,12 +2137,7 @@
      "source": ["terykons/app/patterns.c:660"],
      "checked": true,
      "checked_by": ["words"],
-     "script": {
-      "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
-      "do": ["turn K3 1"],
-      "says": ["DEMOS NOTHING TO UPDATE"],
-      "expect": []
-     }
+     "script": {"setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"], "do": ["turn K3 1"], "says": ["DEMOS NOTHING TO UPDATE"], "expect": []}
     },
     {
      "id": "debug.k1",
@@ -2451,10 +2353,22 @@
      "source": ["terykons/app/keys.c"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": ["turn SELECT 4", "wait 1600", "tap ARP"], "do": ["tap ARP"], "says": ["PAGE EUCLID, 2 OF 2"], "expect": ["page 42"]}
+     "script": {"setup": ["turn SELECT 4", "wait 1600", "tap ARP"], "do": ["tap ARP"], "says": ["PAGE EUCLID, 2 OF 2"], "expect": ["page 41"]}
+    },
+    {
+     "id": "live.cut",
+     "context": "LIVE",
+     "gesture": ["turn K1"],
+     "kind": "turn",
+     "result": "CUT: how finely the effects cut. Left coarser, right two and four times finer; 50 as they are.",
+     "screen": ["CUT 80"],
+     "source": ["terykons/app/live_controls.c"],
+     "checked": true,
+     "checked_by": ["words", "state"],
+     "script": {"setup": ["press FX", "tap HOME", "release FX"], "do": ["turn K1 30"], "says": ["CUT 80"], "expect": ["live_cut 80", "live_on 0"]}
     }
    ],
-   "also": ["rec.lock", "step.note", "scale.note", "step.micro", "lock.knob", "lock.no_note", "lock.none", "lock.mixer", "lock.all", "home.knob", "step.many", "seq.tempo"]
+   "also": ["rec.lock", "step.note", "scale.note", "step.micro", "lock.knob", "lock.no_note", "lock.none", "lock.mixer", "lock.all", "home.knob", "step.many", "seq.tempo", "live.quick"]
   },
   {
    "id": "K2",
@@ -2485,12 +2399,7 @@
      "source": ["terykons/app/random.c:107"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {
-      "setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100", "tap HOME", "tap ARP", "tap ARP", "tap ARP"],
-      "do": ["turn K2 50"],
-      "says": ["VELOCITY 50%"],
-      "expect": ["random1 50"]
-     }
+     "script": {"setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100", "tap HOME", "tap ARP", "tap ARP", "tap ARP"], "do": ["turn K2 50"], "says": ["VELOCITY 50%"], "expect": ["random1 50"]}
     },
     {
      "id": "euclid.steps",
@@ -2538,12 +2447,7 @@
      "source": ["terykons/app/song.c:328"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {
-      "setup": ["tap HOME", "tap HOME", "tap HOME", "tapkey 0 100", "tapkey 2 100", "turn SELECT -1"],
-      "do": ["turn K2 3"],
-      "says": ["ROW 2 P2 X4"],
-      "expect": ["song_reps1 4"]
-     }
+     "script": {"setup": ["tap HOME", "tap HOME", "tap HOME", "tapkey 0 100", "tapkey 2 100", "turn SELECT -1"], "do": ["turn K2 3"], "says": ["ROW 2 P2 X4"], "expect": ["song_reps1 4"]}
     },
     {
      "id": "mix.send",
@@ -2576,10 +2480,10 @@
      "kind": "turn",
      "result": "FILTER on the whole mix: left low-pass, right high-pass, 0 none.",
      "screen": ["FILTER -20"],
-     "source": ["terykons/app/live_controls.c:75"],
+     "source": ["terykons/app/live_controls.c"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": ["press HOME", "tap SEL", "release HOME"], "do": ["turn K2 -20"], "says": ["FILTER -20"], "expect": ["live_on 1"]}
+     "script": {"setup": ["press FX", "tap HOME", "release FX"], "do": ["turn K2 -20"], "says": ["FILTER -20"], "expect": ["live_on 1"]}
     },
     {
      "id": "glo.velocity",
@@ -2603,7 +2507,12 @@
      "source": ["terykons/app/bt_audio.c:154"],
      "checked": true,
      "checked_by": ["words"],
-     "script": {"setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "bta add ONE", "bta add TWO", "turn K1 1", "wait 1200"], "do": ["turn K2 1", "turn K2 1"], "says": ["TWO 2 OF 3", "SEARCH 3 OF 3"], "expect": []}
+     "script": {
+      "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "bta add ONE", "bta add TWO", "turn K1 1", "wait 1200"],
+      "do": ["turn K2 1", "turn K2 1"],
+      "says": ["TWO 2 OF 3", "SEARCH 3 OF 3"],
+      "expect": []
+     }
     },
     {
      "id": "link.k2",
@@ -2838,13 +2747,13 @@
     "lock.all",
     "pattern.back",
     "song.end_knob",
-    "map.knobs",
     "midi.knobs",
     "screen.knobs",
     "home.knob",
     "drum.env",
     "drum.arp",
-    "step.many"
+    "step.many",
+    "live.quick"
    ]
   },
   {
@@ -2859,12 +2768,12 @@
      "context": "HOME, TEMPO or the grid, no step held",
      "gesture": ["turn K3"],
      "kind": "turn",
-     "result": "The selected track's LENGTH, 1 to 64 steps.",
-     "screen": ["LENGTH 17"],
+     "result": "The selected track's LENGTH: 1 to 16 a step a click, then 32 and 64.",
+     "screen": ["LENGTH 32"],
      "source": ["terykons/app/steps.c:664"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": [], "do": ["turn K3 1"], "says": ["LENGTH 17"], "expect": ["seq_length 17"]}
+     "script": {"setup": [], "do": ["turn K3 1"], "says": ["LENGTH 32"], "expect": ["seq_length 32"]}
     },
     {
      "id": "random.sound",
@@ -2917,7 +2826,12 @@
      "source": ["terykons/app/pattern_own.c:45"],
      "checked": true,
      "checked_by": ["words"],
-     "script": {"setup": ["tap HOME", "tap HOME"], "do": ["turn K3 1", "turn K3 1", "turn K3 -1", "turn K3 -1"], "says": ["EFFECT THIS PATTERN'S", "MASTER THIS PATTERN'S", "MASTER THE SONG'S", "EFFECT THE SONG'S"], "expect": []}
+     "script": {
+      "setup": ["tap HOME", "tap HOME"],
+      "do": ["turn K3 1", "turn K3 1", "turn K3 -1", "turn K3 -1"],
+      "says": ["EFFECT THIS PATTERN'S", "MASTER THIS PATTERN'S", "MASTER THE SONG'S", "EFFECT THE SONG'S"],
+      "expect": []
+     }
     },
     {
      "id": "song.k3",
@@ -2950,10 +2864,10 @@
      "kind": "turn",
      "result": "SPACE: more HALL and ECHO.",
      "screen": ["SPACE 30"],
-     "source": ["terykons/app/live_controls.c:75"],
+     "source": ["terykons/app/live_controls.c"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": ["press HOME", "tap SEL", "release HOME"], "do": ["turn K3 30"], "says": ["SPACE 30"], "expect": ["live_on 1"]}
+     "script": {"setup": ["press FX", "tap HOME", "release FX"], "do": ["turn K3 30"], "says": ["SPACE 30"], "expect": ["live_on 1"]}
     },
     {
      "id": "glo.metro",
@@ -2977,7 +2891,12 @@
      "source": ["terykons/app/bt_audio.c:95"],
      "checked": true,
      "checked_by": ["words"],
-     "script": {"setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "bta add ONE", "bta add TWO", "turn K1 1", "wait 1200", "turn K2 1"], "do": ["turn K3 1", "wait 500", "turn K3 -1", "wait 600", "turn K3 -1", "wait 600", "turn K3 -1"], "says": ["CONNECTING TWO", "PLAYS TWO", "DISCONNECTED TWO", "FORGET? LEFT AGAIN TWO", "FORGOTTEN TWO"], "expect": []}
+     "script": {
+      "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "bta add ONE", "bta add TWO", "turn K1 1", "wait 1200", "turn K2 1"],
+      "do": ["turn K3 1", "wait 500", "turn K3 -1", "wait 600", "turn K3 -1", "wait 600", "turn K3 -1"],
+      "says": ["CONNECTING TWO", "PLAYS TWO", "DISCONNECTED TWO", "FORGET? LEFT AGAIN TWO", "FORGOTTEN TWO"],
+      "expect": []
+     }
     },
     {
      "id": "debug.k3",
@@ -3183,14 +3102,13 @@
     "lock.none",
     "lock.all",
     "pattern.back",
-    "map.knobs",
     "midi.knobs",
-    "screen.knobs",
     "home.knob",
     "drum.env",
     "drum.arp",
     "step.many",
-    "home.double_none"
+    "home.double_none",
+    "live.quick"
    ]
   },
   {
@@ -3282,12 +3200,7 @@
      "source": ["terykons/app/song.c:341"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {
-      "setup": ["tap HOME", "tap HOME", "tap HOME", "tapkey 0 100", "tapkey 2 100", "turn SELECT -1"],
-      "do": ["turn K4 -1"],
-      "says": ["ROW 1 P2 X1"],
-      "expect": ["song_at 0"]
-     }
+     "script": {"setup": ["tap HOME", "tap HOME", "tap HOME", "tapkey 0 100", "tapkey 2 100", "turn SELECT -1"], "do": ["turn K4 -1"], "says": ["ROW 1 P2 X1"], "expect": ["song_at 0"]}
     },
     {
      "id": "mix.pan",
@@ -3308,10 +3221,10 @@
      "kind": "turn",
      "result": "HEAT: more DRIVE and WARMTH.",
      "screen": ["HEAT 30"],
-     "source": ["terykons/app/live_controls.c:75"],
+     "source": ["terykons/app/live_controls.c"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": ["press HOME", "tap SEL", "release HOME"], "do": ["turn K4 30"], "says": ["HEAT 30"], "expect": ["live_on 1"]}
+     "script": {"setup": ["press FX", "tap HOME", "release FX"], "do": ["turn K4 30"], "says": ["HEAT 30"], "expect": ["live_on 1"]}
     },
     {
      "id": "osc.k4",
@@ -3519,12 +3432,12 @@
     "pat.k4",
     "pattern.back",
     "song.end_knob",
-    "map.knobs",
     "live.pattern_k4",
     "seq.speed",
     "drum.env",
     "drum.arp",
-    "step.many"
+    "step.many",
+    "live.quick"
    ]
   },
   {
@@ -3583,19 +3496,19 @@
    "printed": "PRESETS",
    "manual_name": "PRESET",
    "type": "encoder, endless, with detents; it does not press",
-   "summary": "The browser of sounds; with a step held the step's own sound.",
+   "summary": "The browser of sounds, by kind; with a step held the step's own sound.",
    "entries": [
     {
      "id": "preset.turn",
      "context": "no step held",
      "gesture": ["turn PRESET"],
      "kind": "turn",
-     "result": "Opens the presets' browser and plays each sound as it is chosen; the list closes 3 s after the last turn.",
+     "result": "The next sound of the kind of the one playing, heard as it is chosen; the list closes 3 s after the last turn.",
      "screen": ["PRESET OLHYNKA"],
-     "source": ["terykons/app/browser.c:373"],
+     "source": ["terykons/app/browser.c"],
      "checked": true,
-     "checked_by": ["words", "state", "screenshot"],
-     "script": {"setup": [], "do": ["turn PRESET 1"], "says": ["PRESET OLHYNKA"], "expect": ["browser 1"]}
+     "checked_by": ["words", "state"],
+     "script": {"setup": [], "do": ["turn PRESET 1"], "says": ["PRESET "], "expect": ["browser 1"]}
     },
     {
      "id": "preset.closes",
@@ -3672,7 +3585,7 @@
    "printed": "",
    "manual_name": "white keys 1 to 16",
    "type": "16 keys, sensing velocity and pressure",
-   "summary": "Notes; steps in step mode; patterns with HOME held; mutes on the mixer; rows on SONG; scenes and mutes on LIVE.",
+   "summary": "Notes; steps in step mode; patterns with HOME held; mutes on the mixer; rows on SONG; mutes and effects on LIVE.",
    "light": "The mode's own: steps, patterns, places, mutes; else the keys held.",
    "entries": [
     {
@@ -3769,7 +3682,12 @@
      "source": ["terykons/app/steps.c:622"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP", "tap ARP", "turn K2 1", "tap SEQ", "tapkey 0 100"], "do": ["key 0 down 100 0", "turn K1 1", "key 0 up"], "says": ["NOTE D4"], "expect": ["stepnote0 62"]}
+     "script": {
+      "setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP", "tap ARP", "turn K2 1", "tap SEQ", "tapkey 0 100"],
+      "do": ["key 0 down 100 0", "turn K1 1", "key 0 up"],
+      "says": ["NOTE D4"],
+      "expect": ["stepnote0 62"]
+     }
     },
     {
      "id": "step.vel",
@@ -3805,12 +3723,7 @@
      "source": ["terykons/app/steps.c:360"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {
-      "setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100"],
-      "do": ["key 0 down 100 0", "tap OCT-", "key 0 up"],
-      "says": ["COPY STEP 1"],
-      "expect": ["step_clip >-1", "step0 1"]
-     }
+     "script": {"setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100"], "do": ["key 0 down 100 0", "tap OCT-", "key 0 up"], "says": ["COPY STEP 1"], "expect": ["step_clip >-1", "step0 1"]}
     },
     {
      "id": "step.paste",
@@ -3851,12 +3764,7 @@
      "source": ["terykons/app/keys.c:368"],
      "checked": true,
      "checked_by": ["words"],
-     "script": {
-      "setup": ["tap HOME"],
-      "do": ["tapkey 0 100", "wait 350", "tapkey 0 100", "wait 350", "tapkey 0 100"],
-      "says": ["TAP AGAIN", "TAP AGAIN", "TAP TEMPO 120"],
-      "expect": []
-     }
+     "script": {"setup": ["tap HOME"], "do": ["tapkey 0 100", "wait 350", "tapkey 0 100", "wait 350", "tapkey 0 100"], "says": ["TAP AGAIN", "TAP AGAIN", "TAP TEMPO 120"], "expect": []}
     },
     {
      "id": "step.hint",
@@ -4060,17 +3968,17 @@
     {
      "id": "lock.sound_cancel",
      "context": "the browser for a step",
-     "gesture": ["hold a white key", "turn PRESET", "tap OCT-"],
+     "gesture": ["hold a white key", "turn PRESET", "hold HOME", "tap SEQ"],
      "kind": "hold + knob",
-     "result": "The steps' sounds as they were when the browser opened.",
-     "screen": ["STEP SOUND CANCEL"],
-     "source": ["terykons/app/browser.c:199"],
+     "result": "The steps' sounds as they were when the list opened.",
+     "screen": ["UNDO"],
+     "source": ["terykons/app/browser.c"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
       "setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100", "tap EDIT"],
-      "do": ["key 0 down 100 0", "turn PRESET 1", "tap OCT-", "key 0 up"],
-      "says": ["STEP SOUND CANCEL"],
+      "do": ["key 0 down 100 0", "turn PRESET 1", "key 0 up", "press HOME", "tap SEQ", "release HOME"],
+      "says": ["UNDO"],
       "expect": ["locks 0"]
      }
     },
@@ -4101,12 +4009,7 @@
      "source": ["terykons/app/song.c:318"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {
-      "setup": ["tap HOME", "tap HOME", "tap HOME", "tapkey 0 100", "tapkey 2 100", "turn SELECT -1"],
-      "do": ["tapkey 7 100"],
-      "says": ["ROW 2 P5 X1"],
-      "expect": ["song_pat1 4"]
-     }
+     "script": {"setup": ["tap HOME", "tap HOME", "tap HOME", "tapkey 0 100", "tapkey 2 100", "turn SELECT -1"], "do": ["tapkey 7 100"], "says": ["ROW 2 P5 X1"], "expect": ["song_pat1 4"]}
     },
     {
      "id": "mix.mute",
@@ -4133,98 +4036,16 @@
      "script": {"setup": ["tap SEL"], "do": ["tapkey 14 100", "tapkey 20 100"], "says": [], "expect": ["voices_held 0", "mute 0", "solo 0"]}
     },
     {
-     "id": "live.recall",
-     "context": "LIVE or MAP, both scenes captured",
-     "gesture": ["press white key 1 or 2"],
-     "kind": "key",
-     "result": "Goes to scene A or B.",
-     "screen": ["SCENE B", "SCENE A"],
-     "source": ["terykons/app/live_controls.c:42"],
-     "checked": true,
-     "checked_by": ["words", "state"],
-     "script": {
-      "setup": ["press HOME", "tap SEL", "release HOME", "press EDIT", "tapkey 0 100", "tapkey 2 100", "release EDIT"],
-      "do": ["tapkey 2 100", "tapkey 0 100"],
-      "says": ["SCENE B", "SCENE A"],
-      "expect": ["live_on 1", "live_morph 0"]
-     }
-    },
-    {
-     "id": "live.recall_none",
-     "context": "LIVE or MAP, a scene missing",
-     "gesture": ["press white key 1 or 2"],
-     "kind": "key",
-     "result": "Nothing: both scenes are needed.",
-     "screen": ["EDIT + 1/2 CAPTURE BOTH"],
-     "source": ["terykons/app/live_controls.c:43"],
-     "checked": true,
-     "checked_by": ["words", "state"],
-     "script": {"setup": ["press HOME", "tap SEL", "release HOME"], "do": ["tapkey 0 100"], "says": ["EDIT + 1/2 CAPTURE BOTH"], "expect": ["live_on 0"]}
-    },
-    {
-     "id": "live.bypass",
-     "context": "LIVE or MAP",
-     "gesture": ["press white key 3"],
-     "kind": "key",
-     "result": "LIVE on or bypassed.",
-     "screen": ["LIVE ON", "LIVE BYPASS"],
-     "source": ["terykons/app/live_controls.c:47"],
-     "checked": true,
-     "checked_by": ["words", "state"],
-     "script": {"setup": ["press HOME", "tap SEL", "release HOME"], "do": ["tapkey 4 100", "tapkey 4 100"], "says": ["LIVE ON", "LIVE BYPASS"], "expect": ["live_on 0"]}
-    },
-    {
-     "id": "live.map",
-     "context": "LIVE or MAP",
-     "gesture": ["press white key 4"],
-     "kind": "key",
-     "result": "Opens MAP; on MAP, LIVE.",
-     "screen": ["MAP", "LIVE"],
-     "source": ["terykons/app/live_controls.c:52"],
-     "checked": true,
-     "checked_by": ["words", "state"],
-     "script": {"setup": ["press HOME", "tap SEL", "release HOME"], "do": ["tapkey 6 100", "tapkey 6 100"], "says": ["PAGE MAP", "PAGE LIVE"], "expect": ["page 33"]}
-    },
-    {
-     "id": "live.group",
-     "context": "LIVE or MAP, a group stored",
-     "gesture": ["press white key 5 to 8"],
-     "kind": "key",
-     "result": "The group's mutes, every solo off.",
-     "screen": ["MUTE GROUP 1"],
-     "source": ["terykons/app/live_controls.c:66"],
-     "checked": true,
-     "checked_by": ["words", "state"],
-     "script": {
-      "setup": ["press HOME", "tap SEL", "release HOME", "tapkey 16 100", "press EDIT", "tapkey 7 100", "release EDIT", "tapkey 16 100"],
-      "do": ["tapkey 7 100"],
-      "says": ["MUTE GROUP 1"],
-      "expect": ["mute 514"]
-     }
-    },
-    {
-     "id": "live.group_none",
-     "context": "LIVE or MAP, the group empty",
-     "gesture": ["press white key 5 to 8"],
-     "kind": "key",
-     "result": "Nothing: the group is empty.",
-     "screen": ["EMPTY EDIT + 5-8"],
-     "source": ["terykons/app/live_controls.c:67"],
-     "checked": true,
-     "checked_by": ["words", "state"],
-     "script": {"setup": ["press HOME", "tap SEL", "release HOME"], "do": ["tapkey 9 100"], "says": ["EMPTY EDIT + 5-8"], "expect": ["mute 0"]}
-    },
-    {
      "id": "live.mute",
-     "context": "LIVE or MAP",
-     "gesture": ["press white key 9 to 16"],
+     "context": "LIVE",
+     "gesture": ["press white key 1 to 8"],
      "kind": "key",
-     "result": "Mutes track S1 to S4, D1 to D4, or not; every solo off.",
+     "result": "Mutes track S1 to S4, D1 to D4, or not.",
      "screen": ["S2 MUTE"],
-     "source": ["terykons/app/live_controls.c:71"],
+     "source": ["terykons/app/live_controls.c"],
      "checked": true,
      "checked_by": ["words", "state"],
-     "script": {"setup": ["press HOME", "tap SEL", "release HOME"], "do": ["tapkey 16 100"], "says": ["S2 MUTE"], "expect": ["mute 514"]}
+     "script": {"setup": ["press FX", "tap HOME", "release FX"], "do": ["tapkey 2 100"], "says": ["S2 MUTE"], "expect": ["mute 514"]}
     },
     {
      "id": "step.held_select",
@@ -4261,20 +4082,20 @@
      }
     },
     {
-     "id": "live.step_mode",
-     "context": "LIVE or MAP, step mode on",
-     "gesture": ["press a key"],
+     "id": "live.effect",
+     "context": "LIVE",
+     "gesture": ["hold white key 9 to 16"],
      "kind": "key",
-     "result": "The white keys stay LIVE's; the black keys select tracks as in step mode.",
-     "screen": ["S2 VA VCF", "LIVE ON"],
-     "source": ["terykons/app/keys.c:455"],
+     "result": "An effect on the whole mix while the key is down: CUT 1 to 4, LOOP 1/8, LOOP 1/16, REVERSE, TAPE STOP. Of several held the last one pressed sounds.",
+     "screen": ["CUT 1", "CUT 2", "CUT 3", "CUT 4", "LOOP 1/8", "LOOP 1/16", "REVERSE", "TAPE STOP"],
+     "source": ["terykons/app/live_controls.c"],
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {
-      "setup": ["tap SEQ", "press HOME", "tap SEL", "release HOME"],
-      "do": ["tapkey 3 100", "tapkey 4 100"],
-      "says": ["S2 VA VCF", "LIVE ON"],
-      "expect": ["track 1", "step_mode 1", "live_on 1"]
+      "setup": ["press FX", "tap HOME", "release FX"],
+      "do": ["key 14 down 100 0", "expect live_fx 1", "key 24 down 100 0", "expect live_fx 7", "key 24 up", "expect live_fx 1", "key 14 up"],
+      "says": ["CUT 1", "REVERSE", "CUT 1"],
+      "expect": ["live_fx 0", "voices_held 0"]
      }
     }
    ],
@@ -4287,16 +4108,12 @@
     "chain.make",
     "chain.once",
     "chain.end",
-    "live.capture",
-    "live.reset",
-    "live.group_store",
-    "live.set",
-    "live.set_back",
     "save.preset",
     "save.key_early",
     "save.playing",
     "song.leave",
-    "seq.length_song"
+    "seq.length_song",
+    "live.quick"
    ]
   },
   {
@@ -4304,21 +4121,9 @@
    "printed": "",
    "manual_name": "black keys 1 to 11",
    "type": "11 keys, sensing velocity and pressure",
-   "summary": "Notes; the first eight are the tracks: selected in step mode, soloed on the mixer, muted in a row on SONG.",
+   "summary": "Notes; the first eight are the tracks: selected in step mode, soloed on the mixer and on LIVE, muted in a row on SONG.",
    "light": "The mode's own: tracks, solos, mutes; else the keys held.",
    "entries": [
-    {
-     "id": "keys.live_play",
-     "context": "LIVE or MAP, step mode off",
-     "gesture": ["press a black key"],
-     "kind": "key",
-     "result": "Plays its note as on other pages: only the white keys are LIVE's.",
-     "screen": [],
-     "source": ["terykons/app/keys.c:455"],
-     "checked": true,
-     "checked_by": ["state"],
-     "script": {"setup": ["press HOME", "tap SEL", "release HOME"], "do": ["key 1 down 100 0"], "says": [], "expect": ["voices_held 1"]}
-    },
     {
      "id": "scale.black",
      "context": "SCALE on, synth track; step mode off",
@@ -4371,9 +4176,38 @@
      "checked": true,
      "checked_by": ["words", "state"],
      "script": {"setup": ["tap SEL"], "do": ["tapkey 3 100", "tapkey 3 100", "tapkey 3 100"], "says": ["S2 SOLO", "S2 SOLO OFF", "S2 SOLO"], "expect": ["solo 2"]}
+    },
+    {
+     "id": "live.solo",
+     "context": "LIVE",
+     "gesture": ["press black key 1 to 8"],
+     "kind": "key",
+     "result": "Soloes track S1 to S4, D1 to D4, or not.",
+     "screen": ["S2 SOLO"],
+     "source": ["terykons/app/live_controls.c"],
+     "checked": true,
+     "checked_by": ["words", "state"],
+     "script": {"setup": ["press FX", "tap HOME", "release FX"], "do": ["tapkey 3 100"], "says": ["S2 SOLO"], "expect": ["solo 2", "voices_held 0"]}
+    },
+    {
+     "id": "live.step_mode",
+     "context": "LIVE, step mode on",
+     "gesture": ["press a key"],
+     "kind": "key",
+     "result": "The keys are LIVE's here too; the steps are back once LIVE is left.",
+     "screen": ["S2 SOLO", "S1 MUTE"],
+     "source": ["terykons/app/keys.c"],
+     "checked": true,
+     "checked_by": ["words", "state"],
+     "script": {
+      "setup": ["tap SEQ", "press FX", "tap HOME", "release FX"],
+      "do": ["tapkey 3 100", "tapkey 0 100"],
+      "says": ["S2 SOLO", "S1 MUTE"],
+      "expect": ["track 0", "step_mode 1", "solo 2"]
+     }
     }
    ],
-   "also": ["keys.play", "rec.live_note", "tempo.tap", "mix.silent", "live.step_mode", "home.key_black"]
+   "also": ["keys.play", "rec.live_note", "tempo.tap", "mix.silent", "live.step_mode", "home.key_black", "live.quick"]
   }
  ],
  "keys": [
@@ -4389,19 +4223,9 @@
    "preset_place": 1,
    "mixer": "mutes S1",
    "song": "pattern 1",
-   "live": "scene A (EDIT: capture it)"
+   "live": "mutes S1"
   },
-  {
-   "key": 1,
-   "colour": "black",
-   "number": 1,
-   "midi": 54,
-   "note": "F#3",
-   "step_mode": "selects S1",
-   "mixer": "solos S1",
-   "song": "mutes S1 in the row",
-   "live": "plays its note (in step mode as there)"
-  },
+  {"key": 1, "colour": "black", "number": 1, "midi": 54, "note": "F#3", "step_mode": "selects S1", "mixer": "solos S1", "song": "mutes S1 in the row", "live": "solos S1"},
   {
    "key": 2,
    "colour": "white",
@@ -4414,19 +4238,9 @@
    "preset_place": 2,
    "mixer": "mutes S2",
    "song": "pattern 2",
-   "live": "scene B (EDIT: capture it)"
+   "live": "mutes S2"
   },
-  {
-   "key": 3,
-   "colour": "black",
-   "number": 2,
-   "midi": 56,
-   "note": "G#3",
-   "step_mode": "selects S2",
-   "mixer": "solos S2",
-   "song": "mutes S2 in the row",
-   "live": "plays its note (in step mode as there)"
-  },
+  {"key": 3, "colour": "black", "number": 2, "midi": 56, "note": "G#3", "step_mode": "selects S2", "mixer": "solos S2", "song": "mutes S2 in the row", "live": "solos S2"},
   {
    "key": 4,
    "colour": "white",
@@ -4439,19 +4253,9 @@
    "preset_place": 3,
    "mixer": "mutes S3",
    "song": "pattern 3",
-   "live": "LIVE on or bypassed (EDIT: reset)"
+   "live": "mutes S3"
   },
-  {
-   "key": 5,
-   "colour": "black",
-   "number": 3,
-   "midi": 58,
-   "note": "A#3",
-   "step_mode": "selects S3",
-   "mixer": "solos S3",
-   "song": "mutes S3 in the row",
-   "live": "plays its note (in step mode as there)"
-  },
+  {"key": 5, "colour": "black", "number": 3, "midi": 58, "note": "A#3", "step_mode": "selects S3", "mixer": "solos S3", "song": "mutes S3 in the row", "live": "solos S3"},
   {
    "key": 6,
    "colour": "white",
@@ -4464,7 +4268,7 @@
    "preset_place": 4,
    "mixer": "mutes S4",
    "song": "pattern 4",
-   "live": "opens or closes MAP"
+   "live": "mutes S4"
   },
   {
    "key": 7,
@@ -4478,19 +4282,9 @@
    "preset_place": 5,
    "mixer": "mutes D1",
    "song": "pattern 5",
-   "live": "mute group 1 (EDIT: store it)"
+   "live": "mutes D1"
   },
-  {
-   "key": 8,
-   "colour": "black",
-   "number": 4,
-   "midi": 61,
-   "note": "C#4",
-   "step_mode": "selects S4",
-   "mixer": "solos S4",
-   "song": "mutes S4 in the row",
-   "live": "plays its note (in step mode as there)"
-  },
+  {"key": 8, "colour": "black", "number": 4, "midi": 61, "note": "C#4", "step_mode": "selects S4", "mixer": "solos S4", "song": "mutes S4 in the row", "live": "solos S4"},
   {
    "key": 9,
    "colour": "white",
@@ -4503,19 +4297,9 @@
    "preset_place": 6,
    "mixer": "mutes D2",
    "song": "pattern 6",
-   "live": "mute group 2 (EDIT: store it)"
+   "live": "mutes D2"
   },
-  {
-   "key": 10,
-   "colour": "black",
-   "number": 5,
-   "midi": 63,
-   "note": "D#4",
-   "step_mode": "selects D1",
-   "mixer": "solos D1",
-   "song": "mutes D1 in the row",
-   "live": "plays its note (in step mode as there)"
-  },
+  {"key": 10, "colour": "black", "number": 5, "midi": 63, "note": "D#4", "step_mode": "selects D1", "mixer": "solos D1", "song": "mutes D1 in the row", "live": "solos D1"},
   {
    "key": 11,
    "colour": "white",
@@ -4528,7 +4312,7 @@
    "preset_place": 7,
    "mixer": "mutes D3",
    "song": "pattern 7",
-   "live": "mute group 3 (EDIT: store it)"
+   "live": "mutes D3"
   },
   {
    "key": 12,
@@ -4542,19 +4326,9 @@
    "preset_place": 8,
    "mixer": "mutes D4",
    "song": "pattern 8",
-   "live": "mute group 4 (EDIT: store it)"
+   "live": "mutes D4"
   },
-  {
-   "key": 13,
-   "colour": "black",
-   "number": 6,
-   "midi": 66,
-   "note": "F#4",
-   "step_mode": "selects D2",
-   "mixer": "solos D2",
-   "song": "mutes D2 in the row",
-   "live": "plays its note (in step mode as there)"
-  },
+  {"key": 13, "colour": "black", "number": 6, "midi": 66, "note": "F#4", "step_mode": "selects D2", "mixer": "solos D2", "song": "mutes D2 in the row", "live": "solos D2"},
   {
    "key": 14,
    "colour": "white",
@@ -4567,19 +4341,9 @@
    "preset_place": 9,
    "mixer": "nothing",
    "song": "pattern 9",
-   "live": "mutes S1"
+   "live": "CUT 1 while held"
   },
-  {
-   "key": 15,
-   "colour": "black",
-   "number": 7,
-   "midi": 68,
-   "note": "G#4",
-   "step_mode": "selects D3",
-   "mixer": "solos D3",
-   "song": "mutes D3 in the row",
-   "live": "plays its note (in step mode as there)"
-  },
+  {"key": 15, "colour": "black", "number": 7, "midi": 68, "note": "G#4", "step_mode": "selects D3", "mixer": "solos D3", "song": "mutes D3 in the row", "live": "solos D3"},
   {
    "key": 16,
    "colour": "white",
@@ -4592,19 +4356,9 @@
    "preset_place": 10,
    "mixer": "nothing",
    "song": "pattern 10",
-   "live": "mutes S2"
+   "live": "CUT 2 while held"
   },
-  {
-   "key": 17,
-   "colour": "black",
-   "number": 8,
-   "midi": 70,
-   "note": "A#4",
-   "step_mode": "selects D4",
-   "mixer": "solos D4",
-   "song": "mutes D4 in the row",
-   "live": "plays its note (in step mode as there)"
-  },
+  {"key": 17, "colour": "black", "number": 8, "midi": 70, "note": "A#4", "step_mode": "selects D4", "mixer": "solos D4", "song": "mutes D4 in the row", "live": "solos D4"},
   {
    "key": 18,
    "colour": "white",
@@ -4617,7 +4371,7 @@
    "preset_place": 11,
    "mixer": "nothing",
    "song": "pattern 11",
-   "live": "mutes S3"
+   "live": "CUT 3 while held"
   },
   {
    "key": 19,
@@ -4631,19 +4385,9 @@
    "preset_place": 12,
    "mixer": "nothing",
    "song": "pattern 12",
-   "live": "mutes S4"
+   "live": "CUT 4 while held"
   },
-  {
-   "key": 20,
-   "colour": "black",
-   "number": 9,
-   "midi": 73,
-   "note": "C#5",
-   "step_mode": "nothing",
-   "mixer": "nothing",
-   "song": "nothing",
-   "live": "plays its note (in step mode as there)"
-  },
+  {"key": 20, "colour": "black", "number": 9, "midi": 73, "note": "C#5", "step_mode": "nothing", "mixer": "nothing", "song": "nothing", "live": "nothing"},
   {
    "key": 21,
    "colour": "white",
@@ -4656,19 +4400,9 @@
    "preset_place": 13,
    "mixer": "nothing",
    "song": "pattern 13",
-   "live": "mutes D1"
+   "live": "LOOP 1/8 while held"
   },
-  {
-   "key": 22,
-   "colour": "black",
-   "number": 10,
-   "midi": 75,
-   "note": "D#5",
-   "step_mode": "nothing",
-   "mixer": "nothing",
-   "song": "nothing",
-   "live": "plays its note (in step mode as there)"
-  },
+  {"key": 22, "colour": "black", "number": 10, "midi": 75, "note": "D#5", "step_mode": "nothing", "mixer": "nothing", "song": "nothing", "live": "nothing"},
   {
    "key": 23,
    "colour": "white",
@@ -4681,7 +4415,7 @@
    "preset_place": 14,
    "mixer": "nothing",
    "song": "pattern 14",
-   "live": "mutes D2"
+   "live": "LOOP 1/16 while held"
   },
   {
    "key": 24,
@@ -4695,19 +4429,9 @@
    "preset_place": 15,
    "mixer": "nothing",
    "song": "pattern 15",
-   "live": "mutes D3"
+   "live": "REVERSE while held"
   },
-  {
-   "key": 25,
-   "colour": "black",
-   "number": 11,
-   "midi": 78,
-   "note": "F#5",
-   "step_mode": "nothing",
-   "mixer": "nothing",
-   "song": "nothing",
-   "live": "plays its note (in step mode as there)"
-  },
+  {"key": 25, "colour": "black", "number": 11, "midi": 78, "note": "F#5", "step_mode": "nothing", "mixer": "nothing", "song": "nothing", "live": "nothing"},
   {
    "key": 26,
    "colour": "white",
@@ -4720,7 +4444,7 @@
    "preset_place": 16,
    "mixer": "nothing",
    "song": "pattern 16",
-   "live": "mutes D4"
+   "live": "TAPE STOP while held"
   }
  ],
  "shortcuts": [
@@ -4781,7 +4505,7 @@
   {
    "theme": "navigation",
    "gesture": ["tap OCT- or OCT+"],
-   "context": "the sound's pages, ENV, ARP, FX, GLO, the mixer's, LIVE, MAP, TEMPO, PATTERN; step mode off (the mixer's: in it too)",
+   "context": "the sound's pages, ENV, ARP, FX, GLO, the mixer's, TEMPO, PATTERN; step mode off (the mixer's: in it too)",
    "result": "The page before or after of the same button, round; from PATTERN on to SONG only HOME.",
    "screen": ["FILTER"],
    "checked": true,
@@ -4800,7 +4524,7 @@
    "theme": "navigation",
    "gesture": ["tap FX"],
    "context": "any page",
-   "result": "Opens the effect's page shown last; on its pages the next: HALL, TAPE, ECHO, MASTER, GLUE, EQ, and round.",
+   "result": "Opens the effect's page shown last, when let go; on its pages the next: HALL, TAPE, ECHO, MASTER, GLUE, EQ, and round.",
    "screen": ["HALL", "TAPE", "ECHO", "MASTER", "GLUE", "EQ"],
    "checked": true,
    "entry": "fx.next"
@@ -5066,7 +4790,15 @@
    "checked": true,
    "entry": "play.start"
   },
-  {"theme": "recording", "gesture": ["tap PLAY"], "context": "playing", "result": "Stops; recording ends too.", "screen": ["STOP"], "checked": true, "entry": "play.stop"},
+  {
+   "theme": "recording",
+   "gesture": ["tap PLAY"],
+   "context": "playing",
+   "result": "Stops; recording ends too.",
+   "screen": ["STOP"],
+   "checked": true,
+   "entry": "play.stop"
+  },
   {
    "theme": "recording",
    "gesture": ["tap REC"],
@@ -5368,8 +5100,8 @@
    "theme": "steps",
    "gesture": ["turn K3"],
    "context": "HOME, TEMPO or the grid, no step held",
-   "result": "The selected track's LENGTH, 1 to 64 steps.",
-   "screen": ["LENGTH 17"],
+   "result": "The selected track's LENGTH: 1 to 16 a step a click, then 32 and 64.",
+   "screen": ["LENGTH 32"],
    "checked": true,
    "entry": "home.length"
   },
@@ -5664,7 +5396,7 @@
   {
    "theme": "locks",
    "gesture": ["hold EDIT", "press a white key"],
-   "context": "any page except LIVE and MAP",
+   "context": "any page except LIVE",
    "result": "Clears that step's locks, sound, condition, SLIDE, MICRO and RATCHET (in step mode on the page shown, elsewhere steps 1 to 16).",
    "screen": ["LOCKS CLEARED 1"],
    "checked": true,
@@ -5708,10 +5440,10 @@
   },
   {
    "theme": "locks",
-   "gesture": ["hold a white key", "turn PRESET", "tap OCT-"],
+   "gesture": ["hold a white key", "turn PRESET", "hold HOME", "tap SEQ"],
    "context": "the browser for a step",
-   "result": "The steps' sounds as they were when the browser opened.",
-   "screen": ["STEP SOUND CANCEL"],
+   "result": "The steps' sounds as they were when the list opened.",
+   "screen": ["UNDO"],
    "checked": true,
    "entry": "lock.sound_cancel"
   },
@@ -6111,8 +5843,24 @@
    "checked": true,
    "entry": "mix.send"
   },
-  {"theme": "mixer", "gesture": ["turn K3"], "context": "MIXER", "result": "RETURN, HALL's AMOUNT.", "screen": ["RETURN 5%"], "checked": true, "entry": "mix.return"},
-  {"theme": "mixer", "gesture": ["turn K4"], "context": "MIXER", "result": "PAN, the selected track's.", "screen": ["PAN S1 R5"], "checked": true, "entry": "mix.pan"},
+  {
+   "theme": "mixer",
+   "gesture": ["turn K3"],
+   "context": "MIXER",
+   "result": "RETURN, HALL's AMOUNT.",
+   "screen": ["RETURN 5%"],
+   "checked": true,
+   "entry": "mix.return"
+  },
+  {
+   "theme": "mixer",
+   "gesture": ["turn K4"],
+   "context": "MIXER",
+   "result": "PAN, the selected track's.",
+   "screen": ["PAN S1 R5"],
+   "checked": true,
+   "entry": "mix.pan"
+  },
   {
    "theme": "mixer",
    "gesture": ["turn K2"],
@@ -6142,102 +5890,93 @@
   },
   {
    "theme": "LIVE",
-   "gesture": ["hold HOME", "tap SEL"],
+   "gesture": ["hold FX"],
    "context": "any page",
-   "result": "Opens LIVE; on LIVE or MAP goes to HOME. The two can be pressed in either order.",
+   "result": "LIVE over the page shown, for as long as FX is held. Let go: the page from before.",
+   "screen": ["LIVE"],
+   "checked": true,
+   "entry": "live.hold"
+  },
+  {
+   "theme": "LIVE",
+   "gesture": ["hold FX", "press a key, turn a knob or tap OCT-, OCT+"],
+   "context": "any page",
+   "result": "LIVE's at once: no need to wait for the page.",
+   "screen": ["S1 MUTE"],
+   "checked": true,
+   "entry": "live.quick"
+  },
+  {
+   "theme": "LIVE",
+   "gesture": ["hold HOME", "tap FX"],
+   "context": "any page",
+   "result": "LIVE opens and stays. The two in either order; HOME and SEL do the same.",
    "screen": ["LIVE"],
    "checked": true,
    "entry": "live.toggle"
   },
   {
    "theme": "LIVE",
-   "gesture": ["hold SEL", "tap HOME"],
-   "context": "any page",
-   "result": "The same as HOME held and SEL.",
-   "screen": ["LIVE"],
-   "checked": true,
-   "entry": "live.toggle_sel_first"
-  },
-  {
-   "theme": "LIVE",
-   "gesture": ["hold HOME", "tap SEL"],
-   "context": "LIVE or MAP",
-   "result": "Goes back to HOME; what LIVE does stays on.",
+   "gesture": ["tap HOME"],
+   "context": "LIVE",
+   "result": "Goes to HOME; what LIVE's knobs do stays on.",
    "screen": ["(the scene; no tabs)"],
    "checked": true,
    "entry": "live.leave"
   },
   {
    "theme": "LIVE",
-   "gesture": ["press a black key"],
-   "context": "LIVE or MAP, step mode off",
-   "result": "Plays its note as on other pages: only the white keys are LIVE's.",
-   "screen": [],
+   "gesture": ["press white key 1 to 8"],
+   "context": "LIVE",
+   "result": "Mutes track S1 to S4, D1 to D4, or not.",
+   "screen": ["S2 MUTE"],
    "checked": true,
-   "entry": "keys.live_play"
+   "entry": "live.mute"
   },
   {
    "theme": "LIVE",
-   "gesture": ["hold EDIT", "press white key 1 or 2"],
-   "context": "LIVE or MAP",
-   "result": "Captures scene A or B: the mix, the sound and the effect as they are now.",
-   "screen": ["SCENE A CAPTURED", "SCENE B CAPTURED"],
+   "gesture": ["press black key 1 to 8"],
+   "context": "LIVE",
+   "result": "Soloes track S1 to S4, D1 to D4, or not.",
+   "screen": ["S2 SOLO"],
    "checked": true,
-   "entry": "live.capture"
+   "entry": "live.solo"
   },
   {
    "theme": "LIVE",
-   "gesture": ["press white key 1 or 2"],
-   "context": "LIVE or MAP, both scenes captured",
-   "result": "Goes to scene A or B.",
-   "screen": ["SCENE B", "SCENE A"],
+   "gesture": ["hold white key 9 to 16"],
+   "context": "LIVE",
+   "result": "An effect on the whole mix while the key is down: CUT 1 to 4, LOOP 1/8, LOOP 1/16, REVERSE, TAPE STOP. Of several held the last one pressed sounds.",
+   "screen": ["CUT 1", "CUT 2", "CUT 3", "CUT 4", "LOOP 1/8", "LOOP 1/16", "REVERSE", "TAPE STOP"],
    "checked": true,
-   "entry": "live.recall"
+   "entry": "live.effect"
   },
   {
    "theme": "LIVE",
-   "gesture": ["press white key 1 or 2"],
-   "context": "LIVE or MAP, a scene missing",
-   "result": "Nothing: both scenes are needed.",
-   "screen": ["EDIT + 1/2 CAPTURE BOTH"],
+   "gesture": ["tap OCT-"],
+   "context": "LIVE",
+   "result": "Every drum track muted.",
+   "screen": ["DRUMS OUT"],
    "checked": true,
-   "entry": "live.recall_none"
+   "entry": "live.drums"
   },
   {
    "theme": "LIVE",
-   "gesture": ["press white key 3"],
-   "context": "LIVE or MAP",
-   "result": "LIVE on or bypassed.",
-   "screen": ["LIVE ON", "LIVE BYPASS"],
+   "gesture": ["tap OCT+"],
+   "context": "LIVE",
+   "result": "Every track in, solos off, the four knobs back at rest.",
+   "screen": ["ALL IN"],
    "checked": true,
-   "entry": "live.bypass"
-  },
-  {
-   "theme": "LIVE",
-   "gesture": ["hold EDIT", "press white key 3"],
-   "context": "LIVE or MAP",
-   "result": "LIVE bypassed and its four knobs back at rest.",
-   "screen": ["LIVE RESET"],
-   "checked": true,
-   "entry": "live.reset"
-  },
-  {
-   "theme": "LIVE",
-   "gesture": ["press white key 4"],
-   "context": "LIVE or MAP",
-   "result": "Opens MAP; on MAP, LIVE.",
-   "screen": ["MAP", "LIVE"],
-   "checked": true,
-   "entry": "live.map"
+   "entry": "live.all"
   },
   {
    "theme": "LIVE",
    "gesture": ["turn K1"],
-   "context": "LIVE, both scenes captured",
-   "result": "MORPH from scene A (0) to scene B (100).",
-   "screen": ["MORPH 30"],
+   "context": "LIVE",
+   "result": "CUT: how finely the effects cut. Left coarser, right two and four times finer; 50 as they are.",
+   "screen": ["CUT 80"],
    "checked": true,
-   "entry": "live.morph"
+   "entry": "live.cut"
   },
   {
    "theme": "LIVE",
@@ -6248,21 +5987,28 @@
    "checked": true,
    "entry": "live.filter"
   },
-  {"theme": "LIVE", "gesture": ["turn K3"], "context": "LIVE", "result": "SPACE: more HALL and ECHO.", "screen": ["SPACE 30"], "checked": true, "entry": "live.space"},
-  {"theme": "LIVE", "gesture": ["turn K4"], "context": "LIVE", "result": "HEAT: more DRIVE and WARMTH.", "screen": ["HEAT 30"], "checked": true, "entry": "live.heat"},
   {
    "theme": "LIVE",
-   "gesture": ["turn K1 to K4"],
-   "context": "MAP",
-   "result": "MACRO 1 to 4, its SLOT 1 to 4, the slot's TARGET and its DEPTH, -100 to +100.",
-   "screen": ["MACRO 2", "SLOT 2", "TARGET S2 VOL", "DEPTH 20"],
+   "gesture": ["turn K3"],
+   "context": "LIVE",
+   "result": "SPACE: more HALL and ECHO.",
+   "screen": ["SPACE 30"],
    "checked": true,
-   "entry": "map.knobs"
+   "entry": "live.space"
+  },
+  {
+   "theme": "LIVE",
+   "gesture": ["turn K4"],
+   "context": "LIVE",
+   "result": "HEAT: more DRIVE and WARMTH.",
+   "screen": ["HEAT 30"],
+   "checked": true,
+   "entry": "live.heat"
   },
   {
    "theme": "LIVE",
    "gesture": ["hold HOME", "turn K4"],
-   "context": "LIVE or MAP",
+   "context": "LIVE",
    "result": "The next pattern, as on every page: HOME held takes K4 from LIVE.",
    "screen": ["PATTERN 2"],
    "checked": true,
@@ -6271,74 +6017,47 @@
   {
    "theme": "LIVE",
    "gesture": ["press a key"],
-   "context": "LIVE or MAP, step mode on",
-   "result": "The white keys stay LIVE's; the black keys select tracks as in step mode.",
-   "screen": ["S2 VA VCF", "LIVE ON"],
+   "context": "LIVE, step mode on",
+   "result": "The keys are LIVE's here too; the steps are back once LIVE is left.",
+   "screen": ["S2 SOLO", "S1 MUTE"],
    "checked": true,
    "entry": "live.step_mode"
-  },
-  {
-   "theme": "MUTE groups",
-   "gesture": ["hold EDIT", "press white key 5 to 8"],
-   "context": "LIVE or MAP",
-   "result": "Stores the mutes as they are now in group 1 to 4.",
-   "screen": ["CAPTURE GROUP 1"],
-   "checked": true,
-   "entry": "live.group_store"
-  },
-  {
-   "theme": "MUTE groups",
-   "gesture": ["press white key 5 to 8"],
-   "context": "LIVE or MAP, a group stored",
-   "result": "The group's mutes, every solo off.",
-   "screen": ["MUTE GROUP 1"],
-   "checked": true,
-   "entry": "live.group"
-  },
-  {
-   "theme": "MUTE groups",
-   "gesture": ["press white key 5 to 8"],
-   "context": "LIVE or MAP, the group empty",
-   "result": "Nothing: the group is empty.",
-   "screen": ["EMPTY EDIT + 5-8"],
-   "checked": true,
-   "entry": "live.group_none"
-  },
-  {
-   "theme": "MUTE groups",
-   "gesture": ["press white key 9 to 16"],
-   "context": "LIVE or MAP",
-   "result": "Mutes track S1 to S4, D1 to D4, or not; every solo off.",
-   "screen": ["S2 MUTE"],
-   "checked": true,
-   "entry": "live.mute"
-  },
-  {
-   "theme": "LIVE",
-   "gesture": ["hold EDIT", "press white key 9 to 14"],
-   "context": "LIVE or MAP",
-   "result": "The ready LIVE set of demo 1 to 6: its scenes, macros and mute groups. Scenes of your own: it asks, the key again.",
-   "screen": ["LIVE SET ELECTRO"],
-   "checked": true,
-   "entry": "live.set"
-  },
-  {
-   "theme": "LIVE",
-   "gesture": ["hold EDIT", "press white key 16"],
-   "context": "LIVE or MAP",
-   "result": "The scenes, macros and groups from before the ready set, until the power goes off.",
-   "screen": ["LIVE SET AS BEFORE"],
-   "checked": true,
-   "entry": "live.set_back"
   },
   {
    "theme": "presets",
    "gesture": ["turn PRESET"],
    "context": "no step held",
-   "result": "Opens the presets' browser and plays each sound as it is chosen; the list closes 3 s after the last turn.",
+   "result": "The next sound of the kind of the one playing, heard as it is chosen; the list closes 3 s after the last turn.",
    "screen": ["PRESET OLHYNKA"],
    "checked": true,
    "entry": "preset.turn"
+  },
+  {
+   "theme": "presets",
+   "gesture": ["tap OCT- or OCT+"],
+   "context": "the browser open",
+   "result": "The kind before or after: BASS, LEAD, PAD, PLUCK, KEYS, SYNTH, FX on a synth track, KICK, SNARE, HAT, OPEN HAT on a drum track, and MINE, your own.",
+   "screen": ["SOUNDS PLUCK"],
+   "checked": true,
+   "entry": "preset.kind"
+  },
+  {
+   "theme": "presets",
+   "gesture": ["hold EDIT", "turn PRESET"],
+   "context": "any page",
+   "result": "The next kind of sounds, as OCT- and OCT+ with the list open.",
+   "screen": ["SOUNDS PLUCK"],
+   "checked": true,
+   "entry": "preset.engine"
+  },
+  {
+   "theme": "presets",
+   "gesture": ["hold HOME", "tap SEQ"],
+   "context": "the browser open",
+   "result": "The sound as it was when the list opened.",
+   "screen": ["UNDO S1 SOUND"],
+   "checked": true,
+   "entry": "preset.cancel"
   },
   {
    "theme": "presets",
@@ -6348,33 +6067,6 @@
    "screen": [],
    "checked": true,
    "entry": "preset.closes"
-  },
-  {
-   "theme": "presets",
-   "gesture": ["hold EDIT", "turn PRESET"],
-   "context": "any page",
-   "result": "Jumps to the first sound of the next or previous engine.",
-   "screen": ["(the list)"],
-   "checked": true,
-   "entry": "preset.engine"
-  },
-  {
-   "theme": "presets",
-   "gesture": ["tap OCT+"],
-   "context": "the browser open",
-   "result": "The list of this engine's sounds alone, or of every engine's.",
-   "screen": ["PRESETS WAVESHAPE", "PRESETS ALL ENGINES"],
-   "checked": true,
-   "entry": "preset.all"
-  },
-  {
-   "theme": "presets",
-   "gesture": ["tap OCT-"],
-   "context": "the browser open",
-   "result": "The sound as it was when the browser opened; the browser closes.",
-   "screen": ["PRESET CANCEL"],
-   "checked": true,
-   "entry": "preset.cancel"
   },
   {
    "theme": "presets",
@@ -6657,10 +6349,10 @@
   },
   {
    "theme": "system",
-   "gesture": ["turn K1, K2 or K3"],
+   "gesture": ["turn K1 or K2"],
    "context": "SCREEN",
-   "result": "THEME, one of eleven palettes; SKY, left DAY, right NIGHT; SHOW, when the show starts.",
-   "screen": ["THEME TEAL", "SKY DAY", "SHOW 1 MIN"],
+   "result": "THEME, one of eleven palettes; SKY, left DAY, right NIGHT.",
+   "screen": ["THEME TEAL", "SKY DAY"],
    "checked": true,
    "entry": "screen.knobs"
   },
@@ -6669,7 +6361,7 @@
    "gesture": ["turn K1"],
    "context": "DEMOS",
    "result": "Loads what K2 picked: the demos missing, or a style's song, into the empty patterns; the song's rows into an empty song.",
-   "screen": ["DEMOS LOADING", "DEMOS IN 1 2 3 4 5 6"],
+   "screen": ["DEMOS LOADING", "DEMOS IN 1 2 3 4 5 6", "SONG IN: SEE HOME, SONG", "SONG NOT EMPTY: CLEAR IT"],
    "checked": true,
    "entry": "demos.k1"
   },
@@ -6678,7 +6370,7 @@
    "gesture": ["turn K2"],
    "context": "DEMOS",
    "result": "Picks what K1 loads: all the demos, or the song of one style.",
-   "screen": ["PICK ELECTRO SONG"],
+   "screen": ["PICK ELECTRO SONG", "PICK ALL DEMOS"],
    "checked": true,
    "entry": "demos.k2"
   },
@@ -6687,7 +6379,7 @@
    "gesture": ["turn K3"],
    "context": "DEMOS",
    "result": "The new demos over those of 0.75 to 1.6 still as they came. Stopped only.",
-   "screen": ["DEMOS UPDATED"],
+   "screen": ["DEMOS LOADING", "DEMOS UPDATED", "DEMOS NOTHING TO UPDATE"],
    "checked": true,
    "entry": "demos.k3"
   },
@@ -6720,10 +6412,10 @@
   },
   {
    "theme": "system",
-   "gesture": ["hold HOME", "tap FX, GLO, ARP, ENV or LFO"],
+   "gesture": ["hold HOME", "tap GLO, ARP, ENV or LFO"],
    "context": "any page",
    "result": "The page opens and stays: HOME let go is no tap then.",
-   "screen": ["HALL"],
+   "screen": ["GLO"],
    "checked": true,
    "entry": "home.other"
   },
@@ -6780,15 +6472,6 @@
    "screen": ["VOL 50%"],
    "checked": true,
    "entry": "master.turn"
-  },
-  {
-   "theme": "system",
-   "gesture": ["tap a button"],
-   "context": "the show on the screen (playing, untouched for SHOW's time)",
-   "result": "The show ends and the button does what it always does; a key only plays, the show goes on.",
-   "screen": ["MIXER"],
-   "checked": true,
-   "entry": "show.end"
   },
   {
    "theme": "system",
@@ -6904,12 +6587,7 @@
    "name": "PAN",
    "said": "PAGE PAN, 2 OF 5",
    "tracks": "all",
-   "knobs": [
-    {"knob": "K1", "name": "PAN", "locks": true},
-    {"knob": "K2", "name": "WIDTH", "locks": false},
-    null,
-    {"knob": "K4", "name": "VOL", "same_as": "MIXER's K1", "locks": true}
-   ],
+   "knobs": [{"knob": "K1", "name": "PAN", "locks": true}, {"knob": "K2", "name": "WIDTH", "locks": false}, null, {"knob": "K4", "name": "VOL", "same_as": "MIXER's K1", "locks": true}],
    "keys": "White keys 1 to 8 mute the tracks, black keys 1 to 8 solo them, the others are silent; in step mode too.",
    "note": "WIDTH on synth tracks only.",
    "source": ["terykons/app/state.c:322"],
@@ -6977,12 +6655,7 @@
    "note": "SEL once more goes back to the page MIXER was opened from.",
    "source": ["terykons/app/state.c:332"],
    "checked": true,
-   "script": {
-    "setup": ["tap SEL", "tap SEL", "tap SEL", "tap SEL", "tap SEL"],
-    "page": "PAGE SC TIME, 5 OF 5",
-    "turns": [1, 1, -1],
-    "says": ["ATTACK", "RELEASE", "RATIO", "DEPTH"]
-   },
+   "script": {"setup": ["tap SEL", "tap SEL", "tap SEL", "tap SEL", "tap SEL"], "page": "PAGE SC TIME, 5 OF 5", "turns": [1, 1, -1], "says": ["ATTACK", "RELEASE", "RATIO", "DEPTH"]},
    "lock_setup": ["tap SEQ", "tapkey 0 100", "tap EDIT", "key 0 down 100 0", "tap SEL", "tap SEL", "tap SEL", "tap SEL", "tap SEL"]
   },
   {
@@ -7203,12 +6876,7 @@
    "name": "ARP 2",
    "said": "PAGE ARP 2, 2 OF 5",
    "tracks": "synth",
-   "knobs": [
-    {"knob": "K1", "name": "GATE", "locks": false},
-    {"knob": "K2", "name": "HOLD", "locks": false},
-    null,
-    {"knob": "K4", "name": "RATE", "same_as": "ARP's K2", "locks": false}
-   ],
+   "knobs": [{"knob": "K1", "name": "GATE", "locks": false}, {"knob": "K2", "name": "HOLD", "locks": false}, null, {"knob": "K4", "name": "RATE", "same_as": "ARP's K2", "locks": false}],
    "keys": "Notes on the selected track; in step mode the white keys are its steps and black keys 1 to 8 select the track.",
    "note": "On a drum track as ARP.",
    "source": ["terykons/app/state.c:317"],
@@ -7286,12 +6954,7 @@
    "note": "An empty track takes the chord played last.",
    "source": ["terykons/app/random.c:168"],
    "checked": true,
-   "script": {
-    "setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP"],
-    "page": "PAGE EUCLID, 4 OF 5",
-    "turns": [5, -3, 3, 5],
-    "says": ["EUCLID 5 OF 16", "EUCLID 10 OF 13", "ROTATE", "ACCENT"]
-   },
+   "script": {"setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP"], "page": "PAGE EUCLID, 4 OF 5", "turns": [5, -3, 3, 5], "says": ["EUCLID 5 OF 16", "EUCLID 10 OF 13", "ROTATE", "ACCENT"]},
    "lock_setup": ["tap SEQ", "tapkey 0 100", "tap ARP", "tap ARP", "tap ARP", "tap ARP", "key 0 down 100 0"]
   },
   {
@@ -7338,12 +7001,7 @@
    "note": "Open when SELECT goes to a drum track, it stays; its knobs do nothing there: KEYS S1-S4 ONLY.",
    "source": ["terykons/app/keys_page.c:88"],
    "checked": true,
-   "script": {
-    "setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP", "tap ARP"],
-    "page": "PAGE KEYS, 5 OF 5",
-    "turns": [1, -1, -1, 1],
-    "says": ["ROOT", "SCALE", "CHORD", "S1 VOICES"]
-   },
+   "script": {"setup": ["tap ARP", "tap ARP", "tap ARP", "tap ARP", "tap ARP"], "page": "PAGE KEYS, 5 OF 5", "turns": [1, -1, -1, 1], "says": ["ROOT", "SCALE", "CHORD", "S1 VOICES"]},
    "lock_setup": ["tap SEQ", "tapkey 0 100", "tap ARP", "tap ARP", "tap ARP", "tap ARP", "tap ARP", "key 0 down 100 0"]
   },
   {
@@ -7425,7 +7083,12 @@
    "note": "The mix to Bluetooth headphones or a speaker. Off at every power-on.",
    "source": ["terykons/app/bt_audio.c:223"],
    "checked": true,
-   "script": {"setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"], "page": "PAGE BT AUDIO, 5 OF 9", "turns": [1, -1], "says": ["BT AUDIO ON", "BT AUDIO K1 RIGHT FIRST", "BT AUDIO K1 RIGHT FIRST", "PAGE LINK"]}
+   "script": {
+    "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
+    "page": "PAGE BT AUDIO, 5 OF 9",
+    "turns": [1, -1],
+    "says": ["BT AUDIO ON", "BT AUDIO K1 RIGHT FIRST", "BT AUDIO K1 RIGHT FIRST", "PAGE LINK"]
+   }
   },
   {
    "id": "link",
@@ -7440,7 +7103,12 @@
    "note": "Ableton Link.",
    "source": ["terykons/app/state.c:341"],
    "checked": true,
-   "script": {"setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"], "page": "PAGE LINK, 6 OF 9", "turns": [1, -1, -1, 1], "says": ["LINK", "OVER", null, "PAGE SCREEN"]}
+   "script": {
+    "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
+    "page": "PAGE LINK, 6 OF 9",
+    "turns": [1, -1, -1, 1],
+    "says": ["LINK", "OVER", null, "PAGE SCREEN"]
+   }
   },
   {
    "id": "screen",
@@ -7450,7 +7118,7 @@
    "name": "SCREEN",
    "said": "PAGE SCREEN, 7 OF 9",
    "tracks": "all",
-   "knobs": [{"knob": "K1", "name": "THEME"}, {"knob": "K2", "name": "SKY"}, {"knob": "K3", "name": "SHOW"}, {"knob": "K4", "name": "PAGE"}],
+   "knobs": [{"knob": "K1", "name": "THEME"}, {"knob": "K2", "name": "SKY"}, null, {"knob": "K4", "name": "PAGE"}],
    "keys": "Notes on the selected track; in step mode the white keys are its steps and black keys 1 to 8 select the track.",
    "note": "",
    "source": ["terykons/app/state.c:314"],
@@ -7459,7 +7127,7 @@
     "setup": ["tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO", "tap GLO"],
     "page": "PAGE SCREEN, 7 OF 9",
     "turns": [1, -1, -1, 1],
-    "says": ["THEME", "SKY", "SHOW", "PAGE DEMOS"]
+    "says": ["THEME", "SKY", null, "PAGE DEMOS"]
    }
   },
   {
@@ -7504,38 +7172,18 @@
   },
   {
    "id": "live",
-   "button": "HOME + SEL",
+   "button": "FX held",
    "press": 1,
-   "of": 2,
+   "of": 1,
    "name": "LIVE",
-   "said": "PAGE LIVE, 1 OF 2",
+   "said": "PAGE LIVE",
    "tracks": "all",
-   "knobs": [{"knob": "K1", "name": "MORPH"}, {"knob": "K2", "name": "FILTER"}, {"knob": "K3", "name": "SPACE"}, {"knob": "K4", "name": "HEAT"}],
-   "keys": "White keys: 1 and 2 scenes A and B, 3 LIVE on or bypassed, 4 MAP, 5 to 8 the mute groups, 9 to 16 the tracks' mutes. Black keys play notes (in step mode 1 to 8 select the track).",
-   "note": "MORPH needs both scenes captured.",
-   "source": ["terykons/app/state.c:336"],
+   "knobs": [{"knob": "K1", "name": "CUT"}, {"knob": "K2", "name": "FILTER"}, {"knob": "K3", "name": "SPACE"}, {"knob": "K4", "name": "HEAT"}],
+   "keys": "White keys: 1 to 8 the tracks' mutes, 9 to 16 an effect while held. Black keys: 1 to 8 the tracks' solos.",
+   "note": "FX held shows it over any page; HOME and FX leave it open. OCT-: the drums out, OCT+: every track in, the knobs at rest.",
+   "source": ["terykons/app/live_view.c"],
    "checked": true,
-   "script": {
-    "setup": ["press HOME", "tap SEL", "release HOME"],
-    "page": "PAGE LIVE, 1 OF 2",
-    "turns": [1, -1, -1, 1],
-    "says": ["EDIT + 1/2 CAPTURE BOTH", "FILTER", "SPACE", "HEAT"]
-   }
-  },
-  {
-   "id": "map",
-   "button": "HOME + SEL, white key 4",
-   "press": 2,
-   "of": 2,
-   "name": "MAP",
-   "said": "PAGE MAP, 2 OF 2",
-   "tracks": "all",
-   "knobs": [{"knob": "K1", "name": "MACRO"}, {"knob": "K2", "name": "SLOT"}, {"knob": "K3", "name": "TARGET"}, {"knob": "K4", "name": "DEPTH"}],
-   "keys": "White keys: 1 and 2 scenes A and B, 3 LIVE on or bypassed, 4 MAP, 5 to 8 the mute groups, 9 to 16 the tracks' mutes. Black keys play notes (in step mode 1 to 8 select the track).",
-   "note": "White key 4 opens and closes it; the header shows LIVE, MAP and BYPASS, the last a sign, not a page.",
-   "source": ["terykons/app/state.c:336"],
-   "checked": true,
-   "script": {"setup": ["press HOME", "tap SEL", "release HOME", "tapkey 6 100"], "page": "PAGE MAP, 2 OF 2", "turns": [1, -1, -1, 1], "says": ["MACRO", "SLOT", "TARGET", "DEPTH"]}
+   "script": {"setup": ["press FX", "tap HOME", "release FX"], "page": "PAGE LIVE", "turns": [1, -1, -1, 1], "says": ["CUT", "FILTER", "SPACE", "HEAT"]}
   },
   {
    "id": "grid",
@@ -7600,12 +7248,7 @@
    "note": "In step mode on every page.",
    "source": ["terykons/app/state.c:309"],
    "checked": true,
-   "script": {
-    "setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100", "key 0 down 100 0", "press EDIT"],
-    "page": null,
-    "turns": [5, -3, 3],
-    "says": ["MICRO", "RATCHET", "COND", "SLIDE"]
-   }
+   "script": {"setup": ["tap SEQ", "tapkey 0 100", "tapkey 4 100", "key 0 down 100 0", "press EDIT"], "page": null, "turns": [5, -3, 3], "says": ["MICRO", "RATCHET", "COND", "SLIDE"]}
   },
   {
    "id": "sound.osc",
@@ -7902,34 +7545,9 @@
    "pages": [{"name": "OSC", "knobs": ["EXCITE", "DECAY", "MATERIAL", "LEVEL"]}, {"name": "SHAPE", "knobs": ["DENSITY", "CUTOFF", "EXCITE Q", "ACCENT"]}]
   },
   {
-   "name": "KICK",
-   "track": "synth",
-   "turns_of_algorithm": 12,
-   "pages_in_all": 9,
-   "pages": [
-    {"name": "OSC", "knobs": ["TONE", "DECAY", "PUNCH", "LEVEL"]},
-    {"name": "SHAPE", "knobs": ["PUNCH", "SWEEP", "DRIVE", "ALT TONE"]},
-    {"name": "DETAIL", "knobs": ["ALT DECAY", "ALT DIRT", "ALT PUNCH", "ALT SWEEP"]}
-   ]
-  },
-  {
-   "name": "SNARE",
-   "track": "synth",
-   "turns_of_algorithm": 13,
-   "pages_in_all": 8,
-   "pages": [{"name": "OSC", "knobs": ["TONE", "DECAY", "SNAPPY", "LEVEL"]}, {"name": "SHAPE", "knobs": ["ALT TONE", "ALT DECAY", "ALT SNAPPY", null]}]
-  },
-  {
-   "name": "HI-HAT",
-   "track": "synth",
-   "turns_of_algorithm": 14,
-   "pages_in_all": 8,
-   "pages": [{"name": "OSC", "knobs": ["TONE", "DECAY", "NOISE", "LEVEL"]}, {"name": "SHAPE", "knobs": ["ALT TONE", "ALT DECAY", "ALT NOISE", null]}]
-  },
-  {
    "name": "VA VCF",
    "track": "synth",
-   "turns_of_algorithm": 15,
+   "turns_of_algorithm": 12,
    "pages_in_all": 9,
    "pages": [
     {"name": "OSC", "knobs": ["CUTOFF", "WAVE", "RESONANCE", "LEVEL"]},
@@ -7940,14 +7558,14 @@
   {
    "name": "PHASE DIST",
    "track": "synth",
-   "turns_of_algorithm": 16,
+   "turns_of_algorithm": 13,
    "pages_in_all": 8,
    "pages": [{"name": "OSC", "knobs": ["AMOUNT", "ASYMMETRY", "FREQUENCY", "LEVEL"]}, {"name": "SHAPE", "knobs": ["WAVE", "ALT AMOUNT", "ALT PULSE", "FINE"]}]
   },
   {
    "name": "6-OP FM 1",
    "track": "synth",
-   "turns_of_algorithm": 17,
+   "turns_of_algorithm": 14,
    "pages_in_all": 9,
    "pages": [
     {"name": "OSC", "knobs": ["BRIGHTNESS", "ENVELOPE", "PATCH", "LEVEL"]},
@@ -7973,7 +7591,7 @@
   {
    "name": "6-OP FM 2",
    "track": "synth",
-   "turns_of_algorithm": 18,
+   "turns_of_algorithm": 15,
    "pages_in_all": 9,
    "pages": [
     {"name": "OSC", "knobs": ["BRIGHTNESS", "ENVELOPE", "PATCH", "LEVEL"]},
@@ -7999,7 +7617,7 @@
   {
    "name": "6-OP FM 3",
    "track": "synth",
-   "turns_of_algorithm": 19,
+   "turns_of_algorithm": 16,
    "pages_in_all": 9,
    "pages": [
     {"name": "OSC", "knobs": ["BRIGHTNESS", "ENVELOPE", "PATCH", "LEVEL"]},
@@ -8025,14 +7643,14 @@
   {
    "name": "TERRAIN",
    "track": "synth",
-   "turns_of_algorithm": 20,
+   "turns_of_algorithm": 17,
    "pages_in_all": 8,
    "pages": [{"name": "OSC", "knobs": ["RADIUS", "OFFSET", "TERRAIN", "LEVEL"]}, {"name": "SHAPE", "knobs": ["Y OFFSET", "ASPECT", "X SCALE", "ROTATE"]}]
   },
   {
    "name": "STRING MCH",
    "track": "synth",
-   "turns_of_algorithm": 21,
+   "turns_of_algorithm": 18,
    "pages_in_all": 10,
    "pages": [
     {"name": "OSC", "knobs": ["CHORUS", "WAVE", "CHORD", "LEVEL"]},
@@ -8044,7 +7662,7 @@
   {
    "name": "CHIPTUNE",
    "track": "synth",
-   "turns_of_algorithm": 22,
+   "turns_of_algorithm": 19,
    "pages_in_all": 9,
    "pages": [
     {"name": "OSC", "knobs": ["ARPEGGIO", "PULSE", "CHORD", "LEVEL"]},
@@ -8055,7 +7673,7 @@
   {
    "name": "ANALOG",
    "track": "synth",
-   "turns_of_algorithm": 23,
+   "turns_of_algorithm": 20,
    "pages_in_all": 9,
    "pages": [
     {"name": "OSC", "knobs": ["SQUARE", "SAW", "DETUNE", "LEVEL"]},
@@ -8244,11 +7862,7 @@
   ],
   "inside": [
    {"name": "Speaker", "source": ["base/include/plat.h:82"]},
-   {
-    "name": "Battery",
-    "what": "Four levels read by the firmware and shown as bars in the header, a lightning bolt while USB powers it.",
-    "source": ["base/include/plat.h:72"]
-   },
+   {"name": "Battery", "what": "Four levels read by the firmware and shown as bars in the header, a lightning bolt while USB powers it.", "source": ["base/include/plat.h:72"]},
    {
     "name": "Bluetooth and Wi-Fi radio",
     "what": "Bluetooth MIDI (GLO, BT); the mix to Bluetooth headphones (GLO, BT AUDIO); Wi-Fi for Ableton Link (GLO, LINK).",

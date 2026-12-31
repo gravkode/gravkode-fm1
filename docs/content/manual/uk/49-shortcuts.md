@@ -54,10 +54,6 @@
 
 {{shortcuts LIVE}}
 
-## Групи м'ютів {#keys-mute-groups}
-
-{{shortcuts MUTE groups}}
-
 ## Пресети {#keys-presets}
 
 {{shortcuts presets}}

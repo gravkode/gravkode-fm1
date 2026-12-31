@@ -6,48 +6,26 @@
  "bpm": 128,
  "key": "F sharp minor",
  "from": null,
- "screen_words": ["ALONE", "CONNECTING", "NO NETWORK YET", "NAME", "PASSWORD"],
+ "screen_words": ["ALONE", "CONNECTING", "NO NETWORK YET", "NAME", "PASSWORD", "DUB TECHNO"],
  "steps": [
-  {"id": "copy", "do": ["[HOME] W6 = PATTERN 6", "[HOME] OCT- = COPY PATTERN 6", "[HOME] W7 = PATTERN 7", "[HOME] OCT+ OCT+ = PASTE P6 INTO P7", "[HOME] SEL = PAGE LIVE, 1 OF 2", "[EDIT] W14 = LIVE SET DUB TECHNO"]},
+  {"id": "copy", "do": ["[HOME] W6 = PATTERN 6", "[HOME] OCT- = COPY PATTERN 6", "[HOME] W7 = PATTERN 7", "[HOME] OCT+ OCT+ = PASTE P6 INTO P7"]},
   {"id": "road", "do": ["GLO = PAGE GLO, 1 OF 9", "GLO = PAGE MIDI, 2 OF 9", "GLO = PAGE USB, 3 OF 9", "GLO = PAGE BT, 4 OF 9", "GLO = PAGE BT AUDIO, 5 OF 9", "GLO = PAGE LINK, 6 OF 9", "K2 +1 = OVER WI-FI", "K1 +1 = LINK ON", "shot"]},
   {"id": "net", "do": []},
   {"id": "friends", "do": []},
   {"id": "start", "do": ["PLAY = PLAY", "wait 4 bars"]},
-  {"id": "leave", "do": ["[HOME] SEL = PAGE LIVE, 1 OF 2", "W7 = MUTE GROUP 3", "K3 +80 = SPACE 80", "wait 2 bars", "[EDIT] W3 = LIVE RESET", "W8 = MUTE GROUP 4", "wait 2 bars"]},
+  {"id": "leave", "do": ["[HOME] SEL = PAGE LIVE", "W2 W5 = D1 MUTE", "K3 +80 = SPACE 80", "wait 2 bars", "OCT+ = ALL IN", "wait 2 bars"]},
   {"id": "own", "do": ["GLO = PAGE LINK, 6 OF 9", "K2 +1 = OVER OWN WI-FI", "K2 -1 = OVER WI-FI"]},
   {"id": "save", "do": ["PLAY = STOP", "SAVE = SAVED"]}
  ],
  "takes": {
-  "all": {"after": "leave", "do": ["W8"], "bars": 4},
-  "away": {"after": "leave", "do": ["W7"], "bars": 4},
-  "result": {
-   "after": "leave",
-   "do": ["W8"],
-   "bars": 8,
-   "play": [
-    "wait 1.94 bars",
-    "W7",
-    "wait 1 bars",
-    "K3 +20",
-    "wait 0.5 bars",
-    "K3 +20",
-    "wait 0.5 bars",
-    "K3 +20",
-    "wait 0.5 bars",
-    "K3 +20",
-    "wait 1.3 bars",
-    "[EDIT] W3",
-    "wait 0.2 bars",
-    "W8",
-    "wait 2.06 bars"
-   ]
-  }
+  "all": {"after": "leave", "bars": 4},
+  "away": {"after": "leave", "do": ["W2", "W5"], "bars": 4},
+  "result": {"after": "leave", "bars": 8, "play": ["wait 1.94 bars", "W2", "W5", "wait 1 bars", "K3 +20", "wait 0.5 bars", "K3 +20", "wait 0.5 bars", "K3 +20", "wait 0.5 bars", "K3 +20", "wait 1.5 bars", "OCT+", "wait 2.06 bars"]}
  },
  "compare": [["all", "away"]],
  "tries": [
   {"after": "road", "do": ["sim wifi_net NETWORK PASSWORD 6, link_peer 126, wifi scan, wait 3000, wifi join NETWORK PASSWORD, wait 9000 = LINK 1 PEER", "PLAY = PLAY AT THE BAR", "sim wait 2500", "PLAY = STOP"]},
-  {"after": "copy", "do": ["HOME = PAGE HOME, 1 OF 4", "K1 -4 = TEMPO 124"]},
-  {"after": "copy", "do": ["[EDIT] W16 = LIVE SET AS BEFORE"]}
+  {"after": "copy", "do": ["HOME = PAGE TEMPO, 2 OF 4", "K1 -4 = TEMPO 124"]}
  ],
  "text": {
   "uk": {
@@ -63,9 +41,8 @@
    "result": "Даб-техно на 128. Два такти повного міксу, потім бочка й бас ідуть, а акорд чотири такти розчиняється в залі. На сьомому такті все повертається рівно на перший удар. Сусіди весь цей час грають далі.",
    "steps": {
     "copy": {
-     "h": "Матеріал і групи",
-     "t": "Демо `DUB TECHNO` скопіюй у сьомий і візьми до нього готовий сет: [[EDIT]] і біла 14. Групи в ньому вже розкладено, сьома клавіша це брейк, восьма все.",
-     "tip": "Якщо в `LIVE` лежить щось твоє, FM-1 перепитає. [[EDIT]] і біла 16 потім поверне твої сцени й групи."
+     "h": "Матеріал",
+     "t": "Демо `DUB TECHNO` скопіюй із шостого патерна в сьомий. І запам'ятай дві клавіші `LIVE`: біла 2 тут бас, біла 5 бочка. Саме вони будуть виходити з гри."
     },
     "road": {"h": "Дорога через роутер", "t": "На сторінці `LINK` поверни [[K2]] на `WI-FI`, тоді [[K1]] праворуч. Поки мережі нема, екран так і каже: `NO NETWORK YET`, і куди по неї йти."},
     "net": {
@@ -90,7 +67,7 @@
     "start": {"h": "Увійди в такт", "t": "Якщо в сесії хтось є, після [[PLAY]] екран каже `PLAY AT THE BAR`, і FM-1 рушає з початку такту. Чужий темп він бере собі сам."},
     "leave": {
      "h": "Піди й повернися",
-     "t": "[[PLAY]] у сесії спиняє всіх, тому йди м'ютом. Біла 7 перед тактом: бочки й басу нема, акорд лишився. [[K3]] до 80 топить його в залі, а [[EDIT]] і біла 3 забирає зал назад. Патерн тим часом іде далі, і біла 8 перед тактом ставить тебе рівно на раз."
+     "t": "[[PLAY]] у сесії спиняє всіх, тому йди м'ютом. Білі 2 і 5 перед тактом: баса й бочки нема, акорд лишився. [[K3]] до 80 топить його в залі. Патерн тим часом іде далі, і [[OCT+]] перед тактом усе повертає: зал згорнуто, доріжки на місці, і ти стоїш рівно на раз."
     },
     "own": {
      "h": "Коли роутера нема",
@@ -107,9 +84,9 @@
    "more": [
     "Крути темп на `HOME`: повтори `ECHO` йдуть за спільним темпом, хто б його не крутив.",
     "Додай другий FM-1. Дай йому ту саму мережу один раз, і в кожного буде свій патерн, а такт один.",
-    "Повертайся у два кроки: спершу біла 6, бас і барабани, а за два такти біла 8."
+    "Повертайся у два кроки: спершу сама бочка, біла 5, а за два такти [[OCT+]]."
    ],
-   "takes": {"all": "Усі грають", "away": "Ти відійшов: біла 7", "result": "Вихід на чотири такти й повернення на раз"}
+   "takes": {"all": "Усі грають", "away": "Ти відійшов: білі 2 і 5", "result": "Вихід на чотири такти й повернення на раз"}
   },
   "en": {
    "title": "Ableton Link over Wi-Fi",
@@ -124,9 +101,8 @@
    "result": "Dub techno at 128. Two bars of the full mix, then the kick and the bass walk out and the chord dissolves in the hall for four bars. On bar seven everything returns, exactly on the first hit. All that time the others keep playing.",
    "steps": {
     "copy": {
-     "h": "Material and groups",
-     "t": "Copy the demo `DUB TECHNO` into the seventh and take its ready set: [[EDIT]] with white 14. Its groups are laid out already: key seven is the break, key eight is everything.",
-     "tip": "If `LIVE` holds something of yours, the FM-1 asks first. [[EDIT]] with white 16 brings your scenes and groups back afterwards."
+     "h": "Material",
+     "t": "Copy the demo `DUB TECHNO` from pattern six into the seventh. And remember two keys of `LIVE`: white 2 is the bass here, white 5 the kick. Those are the two that will leave the room."
     },
     "road": {
      "h": "The road through a router",
@@ -154,7 +130,7 @@
     "start": {"h": "Step into the bar", "t": "If anyone is in the session, after [[PLAY]] the screen says `PLAY AT THE BAR` and the FM-1 sets off when the bar begins. It takes on their tempo by itself."},
     "leave": {
      "h": "Leave and return",
-     "t": "In a session [[PLAY]] stops everybody, so leave with a mute. White 7 before the bar: the kick and the bass are gone, the chord remains. [[K3]] up to 80 drowns it in the hall, and [[EDIT]] with white 3 takes the hall back. The pattern runs on meanwhile, and white 8 before the bar puts you right on the one."
+     "t": "In a session [[PLAY]] stops everybody, so leave with a mute. White 2 and 5 before the bar: the bass and the kick are gone, the chord remains. [[K3]] up to 80 drowns it in the hall. The pattern runs on meanwhile, and [[OCT+]] before the bar brings it all back: the hall folds up, the tracks are in, and you stand right on the one."
     },
     "own": {
      "h": "When there is no router",
@@ -171,9 +147,9 @@
    "more": [
     "Turn the tempo on `HOME`: the repeats of `ECHO` follow the shared tempo, whoever is turning it.",
     "Add a second FM-1. Give it the same network once, and each has its own pattern while the bar is shared.",
-    "Come back in two moves: first white 6, bass and drums, and two bars later white 8."
+    "Come back in two moves: first the kick alone, white 5, and two bars later [[OCT+]]."
    ],
-   "takes": {"all": "Everyone plays", "away": "You stepped out: white 7", "result": "Out for four bars and back on the one"}
+   "takes": {"all": "Everyone plays", "away": "You stepped out: white 2 and 5", "result": "Out for four bars and back on the one"}
   },
   "ru": {
    "title": "Ableton Link через Wi-Fi",
@@ -188,9 +164,8 @@
    "result": "Даб-техно на 128. Два такта полного микса, потом бочка и бас уходят, а аккорд четыре такта растворяется в зале. На седьмом такте всё возвращается ровно на первый удар. Соседи всё это время играют дальше.",
    "steps": {
     "copy": {
-     "h": "Материал и группы",
-     "t": "Демо `DUB TECHNO` скопируй в седьмой и возьми к нему готовый сет: [[EDIT]] и белая 14. Группы в нём уже разложены, седьмая клавиша это брейк, восьмая всё.",
-     "tip": "Если в `LIVE` лежит что-то твоё, FM-1 переспросит. [[EDIT]] и белая 16 потом вернёт твои сцены и группы."
+     "h": "Материал",
+     "t": "Демо `DUB TECHNO` скопируй из шестого паттерна в седьмой. И запомни две клавиши `LIVE`: белая 2 здесь бас, белая 5 бочка. Именно они будут выходить из игры."
     },
     "road": {"h": "Дорога через роутер", "t": "На странице `LINK` поверни [[K2]] на `WI-FI`, потом [[K1]] вправо. Пока сети нет, экран так и говорит: `NO NETWORK YET`, и куда за ней идти."},
     "net": {
@@ -215,7 +190,7 @@
     "start": {"h": "Войди в такт", "t": "Если в сессии кто-то есть, после [[PLAY]] экран говорит `PLAY AT THE BAR`, и FM-1 трогается с начала такта. Чужой темп он берёт себе сам."},
     "leave": {
      "h": "Уйди и вернись",
-     "t": "[[PLAY]] в сессии останавливает всех, поэтому уходи мьютом. Белая 7 перед тактом: бочки и баса нет, аккорд остался. [[K3]] до 80 топит его в зале, а [[EDIT]] и белая 3 забирает зал назад. Паттерн тем временем идёт дальше, и белая 8 перед тактом ставит тебя ровно на раз."
+     "t": "[[PLAY]] в сессии останавливает всех, поэтому уходи мьютом. Белые 2 и 5 перед тактом: баса и бочки нет, аккорд остался. [[K3]] до 80 топит его в зале. Паттерн тем временем идёт дальше, и [[OCT+]] перед тактом всё возвращает: зал свёрнут, дорожки на месте, и ты стоишь ровно на раз."
     },
     "own": {
      "h": "Когда роутера нет",
@@ -232,9 +207,9 @@
    "more": [
     "Крути темп на `HOME`: повторы `ECHO` идут за общим темпом, кто бы его ни крутил.",
     "Добавь второй FM-1. Дай ему ту же сеть один раз, и у каждого будет свой паттерн, а такт один.",
-    "Возвращайся в два шага: сначала белая 6, бас и барабаны, а через два такта белая 8."
+    "Возвращайся в два шага: сначала одна бочка, белая 5, а через два такта [[OCT+]]."
    ],
-   "takes": {"all": "Все играют", "away": "Ты отошёл: белая 7", "result": "Уход на четыре такта и возвращение на раз"}
+   "takes": {"all": "Все играют", "away": "Ты отошёл: белые 2 и 5", "result": "Уход на четыре такта и возвращение на раз"}
   },
   "es": {
    "title": "Ableton Link por Wi-Fi",
@@ -249,9 +224,8 @@
    "result": "Dub techno a 128. Dos compases de mezcla completa, luego el bombo y el bajo se van y el acorde se disuelve en la sala durante cuatro compases. En el séptimo vuelve todo, justo en el primer golpe. Mientras tanto los demás siguen tocando.",
    "steps": {
     "copy": {
-     "h": "Material y grupos",
-     "t": "Copia la demo `DUB TECHNO` en el siete y coge su set preparado: [[EDIT]] con la blanca 14. Sus grupos ya están repartidos: la tecla siete es el corte, la ocho lo es todo.",
-     "tip": "Si en `LIVE` hay algo tuyo, la FM-1 pregunta antes. [[EDIT]] con la blanca 16 devuelve después tus escenas y grupos."
+     "h": "El material",
+     "t": "Copia la demo `DUB TECHNO` del patrón seis al siete. Y recuerda dos teclas de `LIVE`: la blanca 2 es aquí el bajo, la blanca 5 el bombo. Son los dos que van a salir de la sala."
     },
     "road": {
      "h": "El camino por el router",
@@ -282,7 +256,7 @@
     },
     "leave": {
      "h": "Vete y vuelve",
-     "t": "En una sesión [[PLAY]] para a todos, así que vete con un mute. La blanca 7 antes del compás: sin bombo ni bajo, queda el acorde. [[K3]] hasta 80 lo ahoga en la sala, y [[EDIT]] con la blanca 3 se la quita. El patrón sigue corriendo mientras tanto, y la blanca 8 antes del compás te deja justo en el uno."
+     "t": "En una sesión [[PLAY]] para a todos, así que vete con un mute. Las blancas 2 y 5 antes del compás: sin bajo ni bombo, queda el acorde. [[K3]] hasta 80 lo ahoga en la sala. El patrón sigue corriendo mientras tanto, y [[OCT+]] antes del compás lo devuelve todo: la sala se recoge, las pistas entran y tú estás justo en el uno."
     },
     "own": {
      "h": "Cuando no hay router",
@@ -299,9 +273,9 @@
    "more": [
     "Gira el tempo en `HOME`: las repeticiones de `ECHO` siguen el tempo común, lo mueva quien lo mueva.",
     "Añade una segunda FM-1. Dale la misma red una vez, y cada una tendrá su patrón, pero un solo compás.",
-    "Vuelve en dos pasos: primero la blanca 6, bajo y batería, y dos compases después la blanca 8."
+    "Vuelve en dos pasos: primero solo el bombo, la blanca 5, y dos compases después [[OCT+]]."
    ],
-   "takes": {"all": "Tocan todos", "away": "Te has ido: blanca 7", "result": "Cuatro compases fuera y vuelta en el uno"}
+   "takes": {"all": "Tocan todos", "away": "Te has ido: blancas 2 y 5", "result": "Cuatro compases fuera y vuelta en el uno"}
   },
   "fr": {
    "title": "Ableton Link par Wi-Fi",
@@ -312,9 +286,8 @@
    "result": "De la dub techno à 128. Deux mesures de mix complet, puis le kick et la basse s'en vont et l'accord se dissout dans la salle pendant quatre mesures. À la mesure sept, tout revient, pile sur le premier coup. Pendant tout ce temps, les autres continuent de jouer.",
    "steps": {
     "copy": {
-     "h": "Matière et groupes",
-     "t": "Copie la démo `DUB TECHNO` dans le sept et prends son set tout prêt : [[EDIT]] avec la touche blanche 14. Ses groupes sont déjà répartis : la touche sept est le break, la touche huit est tout.",
-     "tip": "Si `LIVE` contient quelque chose à toi, le FM-1 demande d'abord. [[EDIT]] avec la touche blanche 16 ramène ensuite tes scènes et tes groupes."
+     "h": "La matière",
+     "t": "Copie la démo `DUB TECHNO` du pattern six dans le sept. Et retiens deux touches de `LIVE` : la blanche 2 est ici la basse, la blanche 5 le kick. Ce sont elles qui vont quitter la pièce."
     },
     "road": {
      "h": "La route par un routeur",
@@ -334,7 +307,7 @@
     "start": {"h": "Entre dans la mesure", "t": "S'il y a quelqu'un dans la session, l'écran affiche `PLAY AT THE BAR` après [[PLAY]], et le FM-1 part quand la mesure commence. Il prend leur tempo tout seul."},
     "leave": {
      "h": "Pars et reviens",
-     "t": "Dans une session, [[PLAY]] arrête tout le monde : sors donc avec un mute. La touche blanche 7 avant la mesure : le kick et la basse sont partis, l'accord reste. [[K3]] jusqu'à 80 le noie dans la salle, et [[EDIT]] avec la touche blanche 3 reprend la salle. Pendant ce temps le pattern continue de tourner, et la touche blanche 8 avant la mesure te remet pile sur le un."
+     "t": "Dans une session, [[PLAY]] arrête tout le monde : sors donc avec un mute. Les touches blanches 2 et 5 avant la mesure : la basse et le kick sont partis, l'accord reste. [[K3]] jusqu'à 80 le noie dans la salle. Pendant ce temps le pattern continue de tourner, et [[OCT+]] avant la mesure ramène tout : la salle se replie, les pistes sont là, et tu es pile sur le un."
     },
     "own": {
      "h": "Quand il n'y a pas de routeur",
@@ -344,8 +317,8 @@
     "save": {"h": "Sauvegarde", "t": "Le FM-1 se souvient de la route et que Link est activé. À la maison, il trouvera le réseau tout seul."}
    },
    "mistakes": ["`CONNECTING` n'en finit pas : le routeur est loin, ou il n'émet qu'en 5 GHz alors que le FM-1 n'entend que le 2,4.", "`ALONE`, alors que tout le monde est sur le réseau : les réseaux invités empêchent souvent les appareils de se voir. Prends le réseau ordinaire, ou `OWN WI-FI`.", "Tu voulais te taire et tu as appuyé sur [[PLAY]], et tout le monde s'est tu. Dans une session, on sort avec un mute."],
-   "more": ["Tourne le tempo sur `HOME` : les répétitions d'`ECHO` suivent le tempo commun, peu importe qui le tourne.", "Ajoute un deuxième FM-1. Donne-lui une fois le même réseau : chacun a son pattern, et la mesure est commune.", "Reviens en deux temps : d'abord la touche blanche 6, basse et batterie, et deux mesures plus tard la touche blanche 8."],
-   "takes": {"all": "Tout le monde joue", "away": "Sans toi : touche blanche 7", "result": "Quatre mesures dehors et retour sur le un"}
+   "more": ["Tourne le tempo sur `HOME` : les répétitions d'`ECHO` suivent le tempo commun, peu importe qui le tourne.", "Ajoute un deuxième FM-1. Donne-lui une fois le même réseau : chacun a son pattern, et la mesure est commune.", "Reviens en deux temps : d'abord le kick seul, touche blanche 5, et deux mesures plus tard [[OCT+]]."],
+   "takes": {"all": "Tout le monde joue", "away": "Sans toi : touches blanches 2 et 5", "result": "Quatre mesures dehors et retour sur le un"}
   },
   "de": {
    "title": "Ableton Link über WLAN",
@@ -356,9 +329,8 @@
    "result": "Dub Techno bei 128. Zwei Takte voller Mix, dann gehen Kick und Bass raus, und der Akkord löst sich vier Takte lang im Hall auf. In Takt sieben kommt alles zurück, genau auf dem ersten Hit. Die anderen spielen die ganze Zeit weiter.",
    "steps": {
     "copy": {
-     "h": "Material und Gruppen",
-     "t": "Kopier das Demo `DUB TECHNO` in das siebte und nimm das fertige Set dazu: [[EDIT]] mit der weißen 14. Seine Gruppen sind schon verteilt: Taste sieben ist der Break, Taste acht ist alles.",
-     "tip": "Liegt in `LIVE` etwas von dir, fragt der FM-1 vorher nach. [[EDIT]] mit der weißen 16 holt deine Szenen und Gruppen danach zurück."
+     "h": "Material",
+     "t": "Kopier das Demo `DUB TECHNO` aus Pattern sechs in das siebte. Und merk dir zwei Tasten von `LIVE`: Die weiße 2 ist hier der Bass, die weiße 5 die Kick. Diese beiden werden den Raum verlassen."
     },
     "road": {
      "h": "Der Weg über einen Router",
@@ -381,7 +353,7 @@
     },
     "leave": {
      "h": "Geh und komm wieder",
-     "t": "In einer Session hält [[PLAY]] alle an, also geh mit einem Mute. Die weiße 7 vor dem Takt: Kick und Bass sind weg, der Akkord bleibt. [[K3]] hoch auf 80 ertränkt ihn im Hall, und [[EDIT]] mit der weißen 3 nimmt den Hall wieder weg. Das Pattern läuft währenddessen weiter, und die weiße 8 vor dem Takt setzt dich genau auf die Eins."
+     "t": "In einer Session hält [[PLAY]] alle an, also geh mit einem Mute. Die weißen 2 und 5 vor dem Takt: Bass und Kick sind weg, der Akkord bleibt. [[K3]] hoch auf 80 ertränkt ihn im Hall. Das Pattern läuft währenddessen weiter, und [[OCT+]] vor dem Takt holt alles zurück: Der Hall zieht sich zusammen, die Spuren sind da, und du stehst genau auf der Eins."
     },
     "own": {
      "h": "Wenn kein Router da ist",
@@ -391,8 +363,8 @@
     "save": {"h": "Speichern", "t": "Der FM-1 merkt sich den Weg und dass Link an ist. Zu Hause findet er das Netz von selbst."}
    },
    "mistakes": ["`CONNECTING` hört nicht auf: Der Router ist weit weg, oder er bietet nur 5 GHz, und der FM-1 hört nur 2,4.", "`ALONE`, obwohl alle im Netz sind: Gastnetze trennen die Geräte oft voneinander. Nimm das normale oder `OWN WI-FI`.", "Du wolltest schweigen und hast [[PLAY]] gedrückt, und alle sind verstummt. Aus einer Session gehst du mit einem Mute."],
-   "more": ["Dreh auf `HOME` am Tempo: Die Wiederholungen von `ECHO` folgen dem gemeinsamen Tempo, egal wer daran dreht.", "Nimm einen zweiten FM-1 dazu. Gib ihm einmal dasselbe Netz, dann hat jeder sein eigenes Pattern, und der Takt ist gemeinsam.", "Komm in zwei Schritten zurück: zuerst die weiße 6, Bass und Drums, und zwei Takte später die weiße 8."],
-   "takes": {"all": "Alle spielen", "away": "Du bist raus: die weiße 7", "result": "Vier Takte raus und auf der Eins zurück"}
+   "more": ["Dreh auf `HOME` am Tempo: Die Wiederholungen von `ECHO` folgen dem gemeinsamen Tempo, egal wer daran dreht.", "Nimm einen zweiten FM-1 dazu. Gib ihm einmal dasselbe Netz, dann hat jeder sein eigenes Pattern, und der Takt ist gemeinsam.", "Komm in zwei Schritten zurück: zuerst nur die Kick, die weiße 5, und zwei Takte später [[OCT+]]."],
+   "takes": {"all": "Alle spielen", "away": "Du bist raus: die weißen 2 und 5", "result": "Vier Takte raus und auf der Eins zurück"}
   }
  }
 }

@@ -9,7 +9,7 @@
  "steps": [
   {
    "id": "pulse",
-   "do": ["[HOME] W7 = PATTERN 7", "K1 +10 = TEMPO 130", "SELECT +4 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +3 = PRESET UKRAINSK", "EDIT = PAGE DRUM, 1 OF 4", "K1 +2 = TUNE +1", "SEQ = STEP ON", "W1 W5 W9 W13 = STEP 13 C2", "B7 = D3 HI-HAT", "PRESET +7 = PRESET I SPIRNE", "W3 W7 W11 W15 = STEP 15 C4", "PLAY = PLAY"]
+   "do": ["[HOME] W7 = PATTERN 7", "K1 +10 = TEMPO 130", "SELECT +4 = D1 KICK", "ALGORITHM +1 = ALGO SYN KICK", "PRESET +3 = PRESET UKRAINSK", "EDIT = PAGE DRUM, 1 OF 4", "K1 +2 = TUNE +1", "SEQ = STEP ON", "W1 W5 W9 W13 = STEP 13 C2", "B7 = D3 HI-HAT", "PRESET +5 = PRESET I SPIRNE", "W3 W7 W11 W15 = STEP 15 C4", "PLAY = PLAY"]
   },
   {
    "id": "low",
@@ -17,7 +17,7 @@
   },
   {
    "id": "five",
-   "do": ["HOME SELECT +2 = S4 STRING", "OCT+ OCT+ = OCTAVE +0", "ALGORITHM +7 = ALGO 6-OP FM 1", "PRESET +7 = PRESET I HRODIVKA", "B4", "SEQ = STEP ON", "W1 W3 W4 = STEP 4 C#4", "[W3] K1 +3 = NOTE E4", "[W4] K1 -2 = NOTE B3", "[SEQ] W5 = LENGTH 5", "shot 1500", "wait 5 bars"]
+   "do": ["HOME SELECT +2 = S4 STRING", "OCT+ OCT+ = OCTAVE +0", "ALGORITHM +4 = ALGO 6-OP FM 1", "PRESET +7 = PRESET I HRODIVKA", "B4", "SEQ = STEP ON", "W1 W3 W4 = STEP 4 C#4", "[W3] K1 +3 = NOTE E4", "[W4] K1 -2 = NOTE B3", "[SEQ] W5 = LENGTH 5", "shot 1500", "wait 5 bars"]
   },
   {"id": "twelve", "do": ["B3 = S3 CHORDS", "PRESET +6 = PRESET I LUHANSKE", "W4 W7 = STEP 7 C#4", "[SEQ] W12 = LENGTH 12", "wait 3 bars"]},
   {"id": "cond", "do": ["B4 = S4 6-OP FM 1", "[W4] ALGORITHM +2 = COND 2:2", "B2 = S2 VA VCF", "[W16] K1 +12 = NOTE C#3", "[W16] ALGORITHM +9 = COND 4:4", "wait 4 bars"]},

@@ -2,7 +2,7 @@
 
 Every knob is here except the engines' own, which are in the [engine cards](#engines). The pages go by their buttons. To see them all on one sheet, open [Buttons and knobs](#controls-buttons).
 
-How to read the tables. "Default" is the value on a new FM-1. **L** means that the knob can be locked on a step. **A/B** means that LIVE's scenes remember it. **CC** with a number means that a MIDI controller can turn it.
+How to read the tables. "Default" is the value on a new FM-1. **L** means that the knob can be locked on a step. **CC** with a number means that a MIDI controller can turn it.
 
 ## HOME {#par-home}
 
@@ -174,15 +174,11 @@ These knobs appear while you hold a step on the grid. Hold [[EDIT]] as well and 
 
 ## LIVE {#par-live}
 
-What you do here lies on top of the mix and erases nothing in it.
+What you do here lies on top of the mix and erases nothing in it. After the FM-1 is switched on these knobs are at rest.
 
 ### LIVE
 
 {{params LIVE}}
-
-### MAP
-
-{{params MAP}}
 
 ## GLO: settings {#par-glo}
 
