@@ -228,9 +228,9 @@ static void cv_disc(float cx, float cy, float r, uint16_t c)   /* (1.14) a disc,
     for (int32_t y = (int32_t)(cy - r) - 1; y <= (int32_t)(cy + r) + 1; y++)
         for (int32_t x = (int32_t)(cx - r) - 1; x <= (int32_t)(cx + r) + 1; x++) {
             const float dx = (float)x + 0.5f - cx, dy = (float)y + 0.5f - cy;
-            const int32_t a = clamp((int32_t)((r + 0.5f - fm_sqrtf(dx * dx + dy * dy)) * 256.0f), 0, 256);
-            if (a)
-                cv_pset(x, y, mix565(cv_get(x, y), c, a));
+            const float d = dx * dx + dy * dy, in = r - 0.5f;
+            if (d < in * in + 2.0f * r)      /* (the root and the mix for its edge alone: SEQ draws 64 at 30 a second) */
+                cv_pset(x, y, d <= in * in ? c : mix565(cv_get(x, y), c, (int32_t)((r + 0.5f - fm_sqrtf(d)) * 256.0f)));
         }
 }
 
