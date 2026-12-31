@@ -1,0 +1,4 @@
+# Read only at the top of a host: the one that counts is https://gravkode.github.io/robots.txt (terykons/site/root/)
+User-agent: *
+Allow: /
+Sitemap: https://gravkode.github.io/gravkode-fm1/sitemap.xml
